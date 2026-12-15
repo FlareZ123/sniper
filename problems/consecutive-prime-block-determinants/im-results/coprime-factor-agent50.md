@@ -66,4 +66,4 @@ This converts the unresolved opposite-sign case into a constrained coprime facto
 
 ## Next mathematical obligation
 
-Exploit the coprime factorization rather than re-running bounded parameter scans. The factors A and B are pairwise coprime with M, have the same residue c-t modulo M, and differ by M. Seek a restriction from the prime divisors of A and B that conflicts with the fact that p and q are consecutive primes in the same prime block, or derive an effective bound on the possible factor allocation. The h=2 boundary is excluded from this positive-factor statement and must be treated separately if the parameterization is extended there.
+Exploit the coprime factorization rather than re-running bounded parameter scans. The factors A and B are pairwise coprime with M, have the same residue c-t modulo M, and differ by M. Seek a restriction from the prime divisors of A and B that conflicts with the primality and mutual-order constraints on p and q, or derive an effective bound on the possible factor allocation. The h=2 boundary is excluded from this positive-factor statement and must be treated separately if the parameterization is extended there.
