@@ -1,0 +1,19 @@
+name: Agent118 directional excess polynomial signs
+on:
+  push:
+    branches:
+      - ci/agent118
+    paths:
+      - 'problems/subset-sum-higher-design-strength/sims/directional_excess118.py'
+      - '.github/workflows/agent118-direction.yml'
+permissions:
+  contents: read
+jobs:
+  signs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "Proof revision 8ad4d44eff2d3e785adeb0c4c09b000ee6db0c9f"
+          python3 problems/subset-sum-higher-design-strength/sims/directional_excess118.py
