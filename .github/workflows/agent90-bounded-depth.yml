@@ -1,0 +1,17 @@
+name: Agent 90 bounded residual depth regression
+on:
+  push:
+    branches: ['ci/agent90']
+    paths:
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/bounded_depth_agent90.js'
+      - 'problems/metric-dimension-cyclomatic-fpt/im-results/bounded-depth-agent90.md'
+      - '.github/workflows/agent90-bounded-depth.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node problems/metric-dimension-cyclomatic-fpt/sims/bounded_depth_agent90.js
