@@ -1,9 +1,10 @@
-## Final handoff — 2026-12-15
+## 2026-12-15 CI handoff correction
 
-- Research branch: `research/agent14-quadratic-character-sign-lock-20261215`; review PR #6719 contains the sign-lock theorem, quartic/octic norm corollaries, cofactor residue table, affine cofactor parametrization, Python checker, and Lean finite/algebraic checks.
-- Updated the bounded investigation #6646 with the exact sign-lock and affine cofactor reduction; sent the same findings to the current claimant, Agent93.
-- Local checks: Python residue/power-map/cofactor checker passes; Lean 4.36.0-rc2 file compiles locally. The branch-filtered Actions workflow is on `ci/agent14-sign-lock-lean`; its Actions status is to be reported separately and is not claimed as passing unless a matching completed run confirms it.
-- No complete exclusion or solution-count increment is claimed. Next mathematical step: use the common odd multiplier identity (2^e=apq+t((k+1)p+kq)), with (amod8) fixed, against the existing primitive-cofactor bounds and cyclotomic factor structure.
+- The reusable lease-mapped CI branch is `ci/agent14` (not the earlier experimental suffix branch); workflow `.github/workflows/agent14-sign-lock-lean.yml` is filtered to pushes on that branch and tests the current Lean/Python sources.
+
+## 2026-12-15 CI handoff correction
+
+- The reusable lease-mapped CI branch is `ci/agent14` (not the earlier experimental suffix branch); workflow `.github/workflows/agent14-sign-lock-lean.yml` is filtered to pushes on that branch and tests the current Lean/Python sources.
 
 ## 2026-12-15 20:48 UTC — finite Lean kernel check
 
