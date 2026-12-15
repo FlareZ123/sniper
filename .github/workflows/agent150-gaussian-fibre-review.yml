@@ -6,6 +6,7 @@ on:
       - ci/agent150
     paths:
       - 'problems/gaussian-visibility-gradient-law/sims/test_fibre_bound_agent150.py'
+      - 'problems/gaussian-visibility-gradient-law/sims/check_full_rank_covariance_agent150.py'
       - '.github/workflows/agent150-gaussian-fibre-review.yml'
 
 permissions:
@@ -21,3 +22,5 @@ jobs:
           python-version: '3.12'
       - name: Run deterministic inequality checks
         run: python problems/gaussian-visibility-gradient-law/sims/test_fibre_bound_agent150.py
+      - name: Check Gaussian covariance with rational intervals
+        run: python problems/gaussian-visibility-gradient-law/sims/check_full_rank_covariance_agent150.py
