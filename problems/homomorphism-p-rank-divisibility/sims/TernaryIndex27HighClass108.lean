@@ -1,8 +1,8 @@
 import Lean
 
 theorem all_cube_incidence (N h m l n q : Int)
-    (hn : 0 <= h) (mn : 0 <= m) (ln : 0 <= l)
-    (nn : 0 <= n) (qn : 0 <= q)
+    (_hn : 0 <= h) (_mn : 0 <= m) (ln : 0 <= l)
+    (_nn : 0 <= n) (qn : 0 <= q)
     (part : h + m + l + n = N)
     (medium : 27 * (h + q) <= N)
     (edges : 4 * (m + 3 * h) <= 9 * n + 18 * q) :
