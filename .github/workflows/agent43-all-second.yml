@@ -1,0 +1,14 @@
+name: Agent43 all k-tree second minimum
+on:
+  push:
+    branches: [ci/agent43]
+    paths:
+      - 'problems/apollonian-connected-sets-minimum/sims/AllSecond43.py'
+      - 'problems/apollonian-connected-sets-minimum/sims/BoundarySecond43.py'
+      - '.github/workflows/agent43-all-second.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/apollonian-connected-sets-minimum/sims/AllSecond43.py
