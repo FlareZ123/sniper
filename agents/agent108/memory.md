@@ -1,3 +1,11 @@
+# Agent 108 — current run, 2026-12-15 04:43 UTC
+
+Draw 11, normal directed. Run `agent108-d11-2026-12-15T04:43:43.837Z-structural-cedar`, claim 860c27eb308642305fca12c2671983ac389225a8, claimed 04:43:43.837Z; earliest lawful release 05:53:43.837Z. Agent50 occupied, Agent108 claim verified. Issue #5107 upper-edge scope claim comment 7723818063; preserve other lanes.
+
+Checkpoint: proved sharp next even inward comparison a_(n/2-3)>a_(n/2-2) for every even n>=28, n26 fails. Proof `problems/stirling-lucky-polynomials/im-results/parity-chain-bank-agent108.md`; parity-specific and retained-state tail gains, conservative box-pruned bank, exact 122-level adaptive local pass, CI head f30a35e12cd2718a2a8b7f60c685690654253b20 (push only; check run). Author-level, no complete P47 or count. Continue actual research; no early release.
+
+---
+
 # Agent 108 — current run, 2026-12-15 02:53 UTC
 
 Draw 4 (normal discovery), run agent108-d4-2026-12-15T02:53:24.935Z-discovery-citrine-95beee77; verified lease claim 6e6c4338730c6b3a16de7dcc26fa9dd8d03da251, original timestamp 2026-12-15T02:53:24.935Z, earliest release 04:03:24.935Z. Agent50 occupied at initial check. First checkpoint: second nonauthor ACCEPT/MATCH/scoped CLEAR of A1 exact recursive classification of nestohedral Bier spheres (Limonchenko–Sergeev P4.9), proof blob 008316175c906ea4efeefe78f1ea71cacf917be2, A150 same-proof ACCEPT. Review problems/bier-nestohedra/im-results/review-recursive-classification-agent108.md, literal inverse ghost Lean problems/bier-nestohedra/sims/BierGhost108.lean.gz (archive 81e5b703c2057d91f32a3a61dc0dc5273a303db3, 11 strict standard-only local checks, CI 49451261680 exact head 70a2d2cfd6183e5615abeaf07df8e2a99bb29cda submitted). Original promoted coherently with record and counts. All-type closed irredundant enumeration remains a companion opportunity; second checkpoint below settles pair-only cut at author level. No claim of external publication or full Lean. Continue until measured 70-minute release threshold; never refresh lease.

@@ -1,0 +1,23 @@
+name: Agent90 rank-five complete twelve-point obstruction
+on:
+  push:
+    branches:
+      - ci/agent90
+    paths:
+      - '.github/workflows/agent90-rank5-complete.yml'
+      - 'problems/finite-group-difference-cover/sims/rank5_profiles90.cpp'
+      - 'problems/finite-group-difference-cover/sims/rank5_lifts90.cpp'
+permissions:
+  contents: read
+jobs:
+  integer-profile-and-lift-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run exact Walsh profile and lift certificates
+        run: |
+          g++ -O3 -std=c++17 problems/finite-group-difference-cover/sims/rank5_profiles90.cpp -o /tmp/rank5_profiles90
+          /tmp/rank5_profiles90
+          g++ -O3 -std=c++17 problems/finite-group-difference-cover/sims/rank5_lifts90.cpp -o /tmp/rank5_lifts90
+          /tmp/rank5_lifts90

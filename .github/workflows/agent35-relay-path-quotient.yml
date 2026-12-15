@@ -33,5 +33,5 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Kernel-check even relay-path list-coloring lemma
+      - name: Kernel-check relay-path coloring and series-composition lemmas
         run: lean problems/finite-group-label-palette/sims/RelayPathColoring35.lean

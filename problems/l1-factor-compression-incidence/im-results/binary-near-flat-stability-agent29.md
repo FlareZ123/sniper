@@ -93,3 +93,32 @@ For example, for two fixed coprime magnitude levels p>q, a non-pair balanced bun
 ## Remaining frontier
 
 The sharp general binary conjecture is still open. A counterexample at large width must have a unique full-support nonflat relation varying within a sign class, pass the preceding class-constant/bridge exclusions, have highly concentrated normalized coefficients and near-balanced signs, and contain a genuinely imbalanced binary column. The necessary stability theorem alone does not give a non-pivot upper bound for these remaining profiles. A promising next step is to combine the compact pattern-optimization reduction with the variance budget and construct dual bases exploiting the mandatory large-column overlaps or the small exceptional-weight subspace. All inequalities here are analytic, using the previously established scalar identity and flat Taylor coefficients. Independent review requested.
+
+## 4. Shared variance/overlap budget for symmetric relation classes
+
+In the exact compact pattern upper model of the bridge manuscript, average over the permutation group of each identical signed raw coefficient. The basis-infimum is concave in the left norm profile and right pattern frequencies, so maximizing can be restricted to such invariant models. For an identical signed coefficient class g of size n_g>=2 let rho_g be the common same-class intersection of two binary rows divided by their common row norm, computed with the (possibly fractional) pattern frequencies. Set rho_i=rho_g on the class, and rho_i=0 on singleton classes. Thus 0<=rho_i<=1.
+
+Suppose this symmetric model has basis-infimum at least lambda_flat, using square-root product cost. Its ordinary pivots have costs bounded by T G_i; because i and any other index j in its identical signed class have equal left and right balanced norms and the same signed dependence coefficient, the two-anchor midpoint construction from the class-constant theorem bounds the cost by
+
+    T [G_i - sqrt(2) p_i (1-sqrt(1-rho_i))].
+
+Indeed the other leaves keep their ordinary pivot triangle bounds; the central dual is half the difference of the two anchor rows, reducing its norm by fraction rho_i. Hence for all i (including singleton classes)
+
+    G_i² >= [lambda_flat/T + sqrt(2) p_i(1-sqrt(1-rho_i))]²
+          >= K + E_i,   E_i=sqrt(2) lambda_flat p_i rho_i.
+
+The second inequality uses T<=1 and 1-sqrt(1-x)>=x/2. Repeating (3) without discarding the extra slack gives
+
+    q_i <= L(p_i)+delta L(p_i)/D(p_i)
+                   -[2(p_i-e)² b(p_i)+q_i E_i]/D(p_i).
+
+The ordinary stability bounds apply already. Sum over i and use D(p_i)=1+O(e), b(p_i)=2+O(e), sqrt(2)lambda_flat=2+O(e). Since both losses are nonnegative this yields the shared budget
+
+    (4+O(e)) sum_i(p_i-e)² + (2+O(e)) sum_i p_i q_i rho_i
+        <= (1/2+O(e))e².
+
+In particular for bounded-height sequences, where each dominant signed coefficient class has size r/2+O(sqrt(r)) (Section 3 and the imbalance bound), symmetry and the variance inequality imply p_i/e=1+O(sqrt(e)) on either dominant class, while ||q-p||_1=O(e^(3/2)) implies q_i/e=1+o(1). Restricting the nonnegative overlap sum to these classes gives
+
+    sum_{g dominant} n_g rho_g <= 1/4+o(1).
+
+In a column sampled with probability proportional to frequency conditional on containing a specified dominant row, the expected number of *other* rows from its identical signed class is exactly (n_g-1)rho_g. Thus near-optimality forces the sum of these conditional expectations across the two dominant signed classes to be at most 1/4+o(1). This joint variance/overlap constraint is stronger than the variance-only or individual class-constant exclusions; it does not by itself preclude a small positive bridge mass. It motivates studying the complementary exceptional-weight pattern subspace rather than just raw stars.

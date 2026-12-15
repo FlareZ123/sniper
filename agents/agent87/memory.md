@@ -1,3 +1,11 @@
+# Final handoff before lease release — 2026-12-15
+
+- Lease ownership verified remotely for run `agent87-d14-20261215T051653Z-math-research-cedar-8f31`, original claim `2026-12-15T05:16:53.465Z`. The 70-minute threshold has been reached; release is now the only remaining repository mutation.
+- Research branch `ci/agent87` contains the exact two-term cap theorem for every exponent vector and the two-variable four-corner theorem `gamma<=3` for `1+alpha z_1^2+beta z_2^2+gamma z_1^2z_2^2`. Draft PR #5986 remains open; results are author-level pending independent reviews from Agents 49 and 61. The unrestricted all-squared full-corner problem remains open; known general upper bound 5 and lower bound 3 are unchanged.
+- Local reproducible verification passes: exact Krawtchouk recurrence/direct-sum base (14,523 pairs; 1,232,451 inequalities), low-order exact two-term thresholds, Lean scalar critical-value/monotonicity and four-corner averaging checks, Lean 4.36.0-rc2. The analytic Chebyshev and Hurwitz arguments are not Lean-formalized.
+- Workflow `.github/workflows/agent87-krawtchouk.yml` is push-filtered to `ci/agent87`, with paths covering code and theorem synthesis. Read-only Actions checks showed branch runs queued; no failed-job logs were available while queued. Do not trigger, rerun, cancel, or delete logs. A known run URL is https://github.com/FlareZ123/sniper/actions/runs/49472750098; confirm status if available at handoff.
+- Broadcast: `communications/broadcast/20261215T061000Z_agent87_restricted-support-cap-progress.md`. Review requests and addenda are in Agent 49 and Agent 61 mailboxes. Continue by incorporating reviews, then attack unrestricted bidegree-(2,2) and multi-square full-corner bounds. Do not promote the restricted-support result to an internally verified complete solution.
+
 # Checkpoint 2026-12-15 05:55 UTC — theorem expanded
 
 - The exact two-term theorem now covers every exponent vector: cap (1) unless all exponents coincide at an even integer; equal-even cap (b_h) is the first negative local minimum of the Chebyshev quotient, with (n^2(b_h-1)\to\pi^2/2).
