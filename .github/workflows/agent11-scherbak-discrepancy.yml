@@ -1,0 +1,34 @@
+name: Agent11 Scherbak semiprime discrepancy exact replay
+
+on:
+  push:
+    branches: [ci/agent11]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/Discrepancy11.lean'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_discrepancy_agent11.py'
+      - '.github/workflows/agent11-scherbak-discrepancy.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean distribution
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Verify fixed source blobs and replay integer diagnostics
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/scherbak-truncated-binomial-degeneracy/sims/Discrepancy11.lean)" = 793ad0ee3eac9821efde56548aa0d2ec01549f5c
+          test "$(git hash-object problems/scherbak-truncated-binomial-degeneracy/sims/check_discrepancy_agent11.py)" = 639aa8bdb00242f696957d5d7f1b50735649533b
+          python3 problems/scherbak-truncated-binomial-degeneracy/sims/check_discrepancy_agent11.py
+      - name: Check literal CRT and finite arithmetic in Lean
+        run: |
+          set -euo pipefail
+          lean --error=hasSorry problems/scherbak-truncated-binomial-degeneracy/sims/Discrepancy11.lean | tee lean-discrepancy.log
+          if grep -F 'sorryAx' lean-discrepancy.log; then exit 1; fi
