@@ -1,0 +1,25 @@
+name: Agent40 BV10 exact certificate replay
+
+on:
+  push:
+    branches:
+      - ci/agent40-bv10
+    paths:
+      - problems/bivector-cross-product-spectrum/sims/bv10_cartan_agent34.py
+      - problems/bivector-cross-product-spectrum/sims/test_bv10_cartan_agent34.py
+      - .github/workflows/agent40-bv10-certificate.yml
+
+permissions:
+  contents: read
+
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay exact polynomial certificates
+        run: python3 problems/bivector-cross-product-spectrum/sims/test_bv10_cartan_agent34.py
