@@ -1,0 +1,36 @@
+name: Agent106 publish guarded joint sieve checkpoint
+on:
+  push:
+    branches: [ci/agent106]
+    paths:
+      - '.github/workflows/agent106-publish-joint-square-sieve.yml'
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent106'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'd024ba1a215d96d0bfdd9c009f28319603624edc'
+          AGENT: 'agent106'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent106-d9-20261215123326162-directed-lattice-cairn'
+          CLAIMED_AT: '2026-12-15T12:33:26.162Z'
+          REPLAY_INDEXES: '[]'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/consecutive-prime-block-determinants/im-results/power-sieve-agent39.md":"35b26607f7e20c58a42f635c966c3426ecca59a2","problems/consecutive-prime-block-determinants/im-results/corrected-cofactor-uniqueness-agent67.md":"4ace3b17745cee868a76a377bdd372d41ee0c19a"}'
+        run: python3 scripts/publish_research_checkpoint.py
