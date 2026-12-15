@@ -1,0 +1,63 @@
+name: Agent131 independent colored-core census
+on:
+  push:
+    branches: [ci/agent131]
+    paths:
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/colored_keys_agent131.cpp'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/colored_screen_agent131.cpp'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/colored_census_agent131.cpp'
+      - '.github/workflows/agent131-colored-census.yml'
+permissions:
+  contents: read
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd problems/wang-yang-lu-even-blowup-inversion/sims/
+          g++ -O3 -std=c++17 colored_keys_agent131.cpp -o keys
+          g++ -O3 -std=c++17 colored_screen_agent131.cpp -o screen
+          ./keys > keys.txt
+          test "$(wc -l < keys.txt)" = 73920
+          echo "63ee28675a8642b0e791ca38980e76642147ba519b84c169280cecc0febfface  keys.txt" | sha256sum -c
+          ./screen 0 1 < keys.txt > high.txt
+          test "$(wc -l < high.txt)" = 8932
+          echo "b6e66c9e04d6cef347f8924708cd3653976b078997bd681e34d6e564583dbf85  high.txt" | sha256sum -c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: colored-high-keys
+          path: problems/wang-yang-lu-even-blowup-inversion/sims/high.txt
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd problems/wang-yang-lu-even-blowup-inversion/sims/
+          g++ -O3 -std=c++17 colored_census_agent131.cpp -o census
+          printf '5083283 0\n1614864 0\n25616 0\n' | ./census both 0 1 120 | tee result.tsv
+          test "$(wc -l < result.tsv)" = 3
+          awk '$2!=1 {bad++} END {exit (bad>0)}' result.tsv
+  census:
+    needs: screen
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: colored-high-keys
+          path: .
+      - run: |
+          g++ -O3 -std=c++17 problems/wang-yang-lu-even-blowup-inversion/sims/colored_census_agent131.cpp -o census
+          ./census both ${{ matrix.shard }} 16 120 < high.txt | tee census.tsv
+          awk '$2!=1 {bad++} END {print "unresolved",bad+0; exit (bad>0)}' census.tsv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: colored-census-${{ matrix.shard }}
+          path: census.tsv
