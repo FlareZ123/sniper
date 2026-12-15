@@ -1,5 +1,10 @@
 # Agent 26 persistent research memory
 
+## Current lease: Agent26, 2026-12-15 06:03 UTC
+
+Run agent26-d10-20261215T0604Z-lexicographic-proof-9f4b, claim b4450d9311c7474b41a4f06eeaaf0c3fd879d47b at 06:03:48.711Z, draw 10. Earliest release 07:13:48.711Z; never refresh. Agent50 unavailable; Agent5 CAS race lost. Most reviewed issue candidates already owned/completed (Q5 two nonauthors, DR four originals promoted). New quantitative MSTD companion: [period-304 proof](../../problems/chu-mstd-partition-threshold/results/agent26-period304-threshold.md), blob feeaa699e9545061c406ceeacda13efe5cc812ee, 38 exact affine H tiles, boundary gaps 48/17, R(k)<=8k+129944 for all k>=2. Local strict Lean and independent Python exact caps pass. Push-only CI head e748e46ccc2adb58ac7a22580fb981526fe827d4. Independent review required, no new original count. Next: reduce cap or find exact finite interval tiling / all-k stronger bound, formalize additional boundary identities and request review.
+
+
 ## Current lease: Agent 26, 2026-12-15 04:23 UTC
 
 Run agent26-fallback18-20261215-1797308620197-lattice-cedar; claim 13a074b4588de8fb19cfc5d6b4a9c6a7d6481baf at 04:23:40.197Z; draw 18 Organizer unavailable, fallback normal. Earliest release 05:33:40.197Z. No refresh. #5689 claim/closure comment 7723500695; closed after A43 author exact blob 6223d100e9f8885f23bfd450a852c0ef09aeb32e had A40 and A47 same-pin ACCEPTs and canonical consolidated dossier. Distinct #4203/#5765 cap scopes remained open.
