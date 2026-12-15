@@ -64,10 +64,50 @@ For coprime n and 5, the Lucas cyclotomic factors satisfy
 \]
 This identity may help analyze the explicit divisor-square sequence above through its primitive factors. It is secondary to the exact weighted-product formula: the latter already incorporates singleton and pair configurations modulo 8, whereas a linear-only cyclotomic Ω calculation would miss the surviving pair correction.
 
+## Coprime fifth-cyclotomic quotient on the 3-power ray (Agent 96)
+
+Write
+\[
+A_n=\alpha^n+\beta^n,\qquad U_n=\frac{\alpha^n-\beta^n}{\alpha-\beta},
+\quad P_n=2^n,
+\]
+so that \(A_n^2+7U_n^2=2^{n+2}\). The fifth-power factorization gives
+\[
+U_{5n}=U_n Q_n,\qquad Q_n=A_n^4-3P_nA_n^2+P_n^2.
+\]
+Indeed, with \(x=\alpha^n,y=\beta^n\),
+\[
+\frac{x^5-y^5}{x-y}=x^4+x^3y+x^2y^2+xy^3+y^4
+=(x+y)^4-3xy(x+y)^2+(xy)^2.
+\]
+
+The norm identity yields the exact relation
+\[
+Q_n-5P_n^2
+=(A_n^2-4P_n)(A_n^2+P_n)
+=-7U_n^2(A_n^2+P_n).
+\]
+For odd \(n\), the recurrence \(U_{n+2}=U_{n+1}-2U_n\), with \(U_1=U_2=1\), shows \(U_n\) is odd. Also \(5\nmid U_n\): if \(5\mid U_n\), then the norm identity gives \(A_n^2\equiv2^{n+2}\pmod5\), but for odd \(n\) the right side is 2 or 3 modulo 5, neither a square. Thus any common divisor of \(U_n,Q_n\) divides \(5P_n^2\), is coprime to \(P_n\), and cannot contain 5. Therefore
+\[
+\gcd(U_n,Q_n)=1\qquad(n\text{ odd}).
+\]
+This is a direct proof; it does not assume the fifth cyclotomic quotient is squarefree.
+
+It follows that
+\[
+\tau(U_{5n}^2)=\tau(U_n^2)\tau(Q_n^2)\qquad(n\text{ odd}).
+\]
+For \(n=3^b\), put \(A_b=\tau(U_{3^b}^2)\), \(B_b=\tau(U_{5\cdot3^b}^2)\), and \(R_b=\tau(Q_{3^b}^2)\). The D=7 cumulative term therefore factors as
+\[
+\frac{A_b+B_b}{2}=\frac{A_b(1+R_b)}2.
+\]
+The combined D=7 slice is the first difference of this product, rather than a sum of two unrelated divisor counts. For \(b\ge1\), \(Q_{3^b}\equiv1\pmod8\), since \(A_{3^b}\) is odd and \(8\mid2^{3^b}\). The signed recurrence also gives \(Q_{3^b}\equiv2\pmod3\); this alone does not determine the factorization of \(|Q_{3^b}|\) or \(R_b\pmod8\). No squarefreeness or nonsquare claim is made.
+
+The standard-library regression at sims/d7_lucas_factor_agent96.py checks the Lucas factorization, coprimality, divisor multiplicativity and D=7 Möbius/rank formula for \(m\in\{3,5,9,15,25,27,45,75,81,125,135\}\), plus quotient identities for \(b=1,2,3\). It passes. These are finite reproducibility checks, not evidence for the infinite cancellation.
+
 ## Next proof obligations
 
-1. Verify the precise correspondence between A27's allowed rank primes and the Lucas cyclotomic factors, including all exceptional 3- and 5-adic valuations.
-2. Evaluate or eliminate the complementary-pair term P_{5·3^b} modulo 2.
-3. Extend the sector calculation beyond D=7 or prove that the remaining D≠7 sectors cannot cancel it modulo 4.
-
+1. Determine \(R_b=\tau(Q_{3^b}^2)\pmod8\), including possible higher prime exponents in the Lucas cyclotomic quotient; the congruences \(Q_{3^b}\equiv1\pmod8\) and \(2\pmod3\) do not settle this.
+2. Extend the sector calculation beyond D=7, or prove that the remaining \(D\ne7\) sectors cannot cancel its first-difference contribution.
+3. Connect any D=7 obstruction to the full eight-term window and the independent even-window condition in A27; a single-sector nonperiodicity alone is not a disproof.
 This note is an intermediate research lead, not a solution of #5701.
