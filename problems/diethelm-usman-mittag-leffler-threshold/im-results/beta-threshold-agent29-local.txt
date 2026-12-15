@@ -1,0 +1,14 @@
+Local run, 2026-12-15 03:49 UTC, Lean 4.36.0-rc2, MPFR 4.2.2
+MPFR 4.2.2 prec 384 scale 512
+lower beta: upper E bound < -1e-23 at 95351585955191670311/10000000000000000000 approx -1.8830386567645043e-22
+upper beta: convex tangent lower f0>2e-24, |d0|<1e-23, radius<1/100
+uniform band: E on [0,xL] positive, leaves 1 max depth 0
+uniform band: E on [xU,30] positive, leaves 1 max depth 0
+uniform band: E second derivative on [xL,xU] positive, leaves 1 max depth 0
+uniform band derivative signs at refined endpoints -1.6608205041270208e-16 3.2946942096587283e-16
+PASS: exact threshold bracket, unique double and root localization 1601730640568491077767/1000000000000000000000 200216330071061384721/125000000000000000000 95351585955191/10000000000000 95351585955193/10000000000000
+'BetaThreshold29.exact_point_certificate' does not depend on any axioms
+'BetaThreshold29.exact_left_certificate' does not depend on any axioms
+'BetaThreshold29.exact_right_certificate' does not depend on any axioms
+'BetaThreshold29.exact_convex_certificate' does not depend on any axioms
+Core: 11 printed declarations passed --trust=0 -DwarningAsError=true.

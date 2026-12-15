@@ -1,0 +1,44 @@
+name: Agent29 beta-boundary certificate and Lean
+on:
+  push:
+    branches: [ci/agent29]
+    paths:
+      - 'problems/diethelm-usman-mittag-leffler-threshold/sims/BetaThreshold29.lean'
+      - 'problems/diethelm-usman-mittag-leffler-threshold/sims/beta_threshold29.py'
+      - '.github/workflows/agent29-beta-boundary.yml'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/diethelm-usman-mittag-leffler-threshold/sims
+          sparse-checkout-cone-mode: true
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Recompute MPFR bounds and independent Lean integer certificate
+        run: |
+          set -euo pipefail
+          src=problems/diethelm-usman-mittag-leffler-threshold/sims
+          work="$RUNNER_TEMP/agent29-beta"
+          mkdir -p "$work"
+          cp "$src/BetaThreshold29.lean" "$src/beta_threshold29.py" "$work/"
+          cd "$work"
+          python3 beta_threshold29.py BetaThreshold29Data.lean
+          lean --version
+          lean --trust=0 -DwarningAsError=true -o BetaThreshold29.olean BetaThreshold29.lean | tee core.log
+          LEAN_PATH="$work" lean --trust=0 -DwarningAsError=true BetaThreshold29Data.lean | tee cert.log
+          test "$(grep -c 'does not depend on any axioms\|depends on axioms:' core.log)" -eq 11
+          test "$(grep -c 'does not depend on any axioms' cert.log)" -eq 4
+          if grep -F 'depends on axioms:' core.log | grep -vF '[propext, Classical.choice, Quot.sound]'; then exit 1; fi
