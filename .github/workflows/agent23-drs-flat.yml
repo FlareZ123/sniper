@@ -1,0 +1,19 @@
+name: Agent23 DRS flat-incomparability regression
+on:
+  push:
+    branches: [ci/agent23]
+    paths:
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/drs_flat_core_agent23.js'
+      - '.github/workflows/agent23-drs-flat.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node problems/metric-dimension-cyclomatic-fpt/sims/drs_flat_core_agent23.js
