@@ -53,6 +53,68 @@ Label label_F(const Perm& p) {
   return {rmin, u, n == 0 ? 0 : p[0], asc, lmin};
 }
 
+// b(P) is the first 1-based position j at which a 23-1 prepattern ends,
+// or n+1 if no such prepattern exists.
+int active_bound(const Perm& p) {
+  const int n = static_cast<int>(p.size());
+  int bound = n + 1;
+  for (int j = 0; j < n; ++j)
+    for (int i = 0; i + 1 < j; ++i)
+      if (p[j] < p[i] && p[i] < p[i + 1]) bound = std::min(bound, j + 1);
+  return bound;
+}
+
+// Descent positions are 1-based: d is a descent iff p[d-1] > p[d].
+std::vector<int> descents(const Perm& p) {
+  std::vector<int> out;
+  for (int i = 1; i < static_cast<int>(p.size()); ++i)
+    if (p[i - 1] > p[i]) out.push_back(i);
+  return out;
+}
+
+std::vector<int> update_descents(const std::vector<int>& d, int n, int slot) {
+  std::vector<int> out;
+  for (int x : d) {
+    if (x < slot) out.push_back(x);
+    else if (x > slot) out.push_back(x + 1);
+  }
+  if (slot < n) out.push_back(slot + 1);
+  std::sort(out.begin(), out.end());
+  return out;
+}
+
+void check_active_site_rule() {
+  const std::array<unsigned long long, 9> expected = {
+      1, 1, 2, 6, 23, 105, 549, 3207, 20577};
+  for (int n = 0; n <= 8; ++n) {
+    Perm p(n);
+    std::iota(p.begin(), p.end(), 1);
+    unsigned long long count = 0;
+    do {
+      if (!avoids_23_1_4(p)) continue;
+      ++count;
+      const int b = active_bound(p);
+      const auto d = descents(p);
+      for (int slot = 0; slot <= n; ++slot) {
+        Perm child = p;
+        child.insert(child.begin() + slot, n + 1);
+        const bool legal = avoids_23_1_4(child);
+        assert(legal == (slot < b));
+        if (legal) {
+          int expected_b = b + 1;
+          if (std::binary_search(d.begin(), d.end(), slot))
+            expected_b = std::min(expected_b, slot + 2);
+          assert(active_bound(child) == expected_b);
+          assert(descents(child) == update_descents(d, n, slot));
+        }
+      }
+    } while (std::next_permutation(p.begin(), p.end()));
+    assert(count == expected[n]);
+    std::cout << "23-1-4 n=" << n << " avoiders=" << count
+              << " active-site rule PASS\n";
+  }
+}
+
 int max_insertion_child_count(const Perm& p) {
   const int n = static_cast<int>(p.size());
   int count = 0;
@@ -80,8 +142,10 @@ int main() {
                 << " expected=" << expected[n] << '\n';
       return 1;
     }
-    std::cout << "n=" << n << " avoiders=" << avoid_a << '\n';
+    std::cout << "13-24/24-13 n=" << n << " avoiders=" << avoid_a << '\n';
   }
+
+  check_active_site_rule();
 
   const Perm p = {3, 2, 4, 1};
   const Perm q = {3, 4, 2, 1};
