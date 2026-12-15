@@ -1,15 +1,25 @@
-name: Agent146 gap (3,3) exact certificates
+name: Agent146 gap (3,3) and fixed-gap exact certificates
 on:
   push:
-    branches: ['ci/agent146']
+    branches: [ci/agent146]
+    paths:
+      - '.github/workflows/agent146-gap33.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_gap33_sector_agent146.py'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_gap33_all_agent146.cpp'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakFixedGaps146.lean'
 permissions:
   contents: read
 jobs:
-  check:
+  exact:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/scherbak-truncated-binomial-degeneracy/sims
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -18,3 +28,28 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y libgmp-dev
       - run: g++ -O2 -std=c++17 problems/scherbak-truncated-binomial-degeneracy/sims/check_gap33_all_agent146.cpp -lgmpxx -lgmp -o /tmp/check33
       - run: /tmp/check33 4 200
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/scherbak-truncated-binomial-degeneracy/sims
+      - name: Check source and installer pins
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakFixedGaps146.lean)" = 5e85090bb3c2d2031f55be086edfa40a71e80110
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel and independent replay
+        working-directory: problems/scherbak-truncated-binomial-degeneracy/sims
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ScherbakFixedGaps146.olean ScherbakFixedGaps146.lean | tee axioms.txt
+          test "$(grep -c 'ScherbakFixedGaps146\.' axioms.txt)" = 5
+          ! grep -E 'sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler' axioms.txt
+          LEAN_PATH="$PWD" leanchecker --verbose ScherbakFixedGaps146

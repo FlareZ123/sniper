@@ -293,3 +293,7 @@ For each of the 140 integer values b=4,...,143, the exact checker computes M in 
 ## 9. Complete gap (3,3)
 
 The remaining low-index sector is closed in [the boundary-variation proof](gap33-sector-agent146.md), with an exact Schur and Routh-Hurwitz certificate for b>=200 and a symbolic determinant certificate covering all 196 smaller middle indices uniformly in the ambient degree. Thus gaps (3,3) are excluded for every admissible integer d. Independent review requested.
+
+## 10. General fixed-gap finite reduction
+
+For arbitrary positive adjacent gaps (k,l), [the fixed-gap theorem](fixed-gap-finiteness-agent146.md) proves that the possible integer parameter pairs form a finite, effectively reducible set. It uses a uniform weighted near-unit-circle estimate, a strict trinomial root inequality and exponentially negligible full-binomial contribution for exterior roots, a Lindemann argument at fixed ambient gap q, and the fixed-index resultant. This does not claim the finite exceptional sets are empty; the three complete gap families above remain the explicit all-ambient-degree results. Independent review requested.
