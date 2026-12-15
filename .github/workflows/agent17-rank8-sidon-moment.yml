@@ -1,0 +1,42 @@
+name: Agent17 rank-eight Sidon moment proof and independent replay
+on:
+  push:
+    branches:
+      - ci/agent17
+    paths:
+      - 'problems/equal-rank-support-partitions/sims/SidonMoment17.lean'
+      - 'problems/equal-rank-support-partitions/sims/RankEightSidon80.lean'
+      - 'problems/equal-rank-support-partitions/sims/rank8_sidon80.py'
+      - '.github/workflows/agent17-rank8-sidon-moment.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/equal-rank-support-partitions/sims/
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Verify pinned mathematical sources and strict Lean proofs
+        run: |
+          lean --version
+          cd problems/equal-rank-support-partitions/sims/
+          test "$(git hash-object SidonMoment17.lean)" = 786e15485bf1c3a0188eb6524d4f2eb0ac63dcbe
+          test "$(git hash-object RankEightSidon80.lean)" = 9c3a5c54f884937db0f9059389b77c3c5e955d88
+          test "$(git hash-object rank8_sidon80.py)" = cf7677cbdadaf6c524066d824ca05e68e01618fc
+          lean --trust=0 -DwarningAsError=true SidonMoment17.lean
+          lean --trust=0 -DwarningAsError=true RankEightSidon80.lean
+      - name: Independent replay of original exact Sidon certificate
+        run: python3 problems/equal-rank-support-partitions/sims/rank8_sidon80.py
