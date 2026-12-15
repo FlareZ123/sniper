@@ -1,0 +1,35 @@
+name: Agent130 effective universal odd classification
+on:
+  push:
+    branches: [ci/agent130]
+    paths:
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/odd_fixed_effective130.py'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/OddFixedEffective130.lean'
+      - '.github/workflows/agent130-odd-fixed-effective.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/nested-binomial-hypergraph-log-concavity
+      - name: Polylogarithmic and logarithmic interval checks
+        run: |
+          python3 problems/nested-binomial-hypergraph-log-concavity/sims/odd_polylog130.py
+          python3 problems/nested-binomial-hypergraph-log-concavity/sims/odd_log130.py
+      - name: Small and fixed t interval checks
+        run: |
+          python3 problems/nested-binomial-hypergraph-log-concavity/sims/odd_small_t130.py
+          python3 problems/nested-binomial-hypergraph-log-concavity/sims/odd_fixed_effective130.py --full
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - name: Trust-zero scalar kernel checks
+        run: |
+          lean --trust=0 -DwarningAsError=true problems/nested-binomial-hypergraph-log-concavity/sims/OddPolylog130.lean
+          lean --trust=0 -DwarningAsError=true problems/nested-binomial-hypergraph-log-concavity/sims/OddLog130.lean
+          lean --trust=0 -DwarningAsError=true problems/nested-binomial-hypergraph-log-concavity/sims/OddSmallT130.lean
+          lean --trust=0 -DwarningAsError=true problems/nested-binomial-hypergraph-log-concavity/sims/OddFixedEffective130.lean
