@@ -88,6 +88,10 @@ def check_small_monoid(p: int, a: int, g: int = 1) -> tuple[int, int]:
 if __name__ == "__main__":
     cases, positions = check_residues()
     print(f"PASS: {cases:,} exact residues; {positions:,} strict-record positions; h=3..5000")
-    for profile in [(8, 1, 1), (8, 2, 1), (11, 1, 1), (11, 2, 1), (14, 1, 1)]:
+    profiles = [
+        (8, 1, 1), (8, 2, 1), (8, 1, 2), (8, 2, 2),
+        (11, 1, 1), (11, 2, 1), (14, 1, 1), (17, 1, 1),
+    ]
+    for profile in profiles:
         cells, atoms = check_small_monoid(*profile)
         print(f"PASS: literal monoid p,a,g={profile}, {cells:,} members, {atoms} ordinary tall atoms")
