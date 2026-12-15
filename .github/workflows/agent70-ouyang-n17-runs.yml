@@ -1,0 +1,22 @@
+name: Agent70 Ouyang n17 high-multiplicity run classification
+on:
+  push:
+    branches: [ci/agent70]
+    paths:
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-seventeen-runs-agent70/**'
+      - '.github/workflows/agent70-ouyang-n17-runs.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-seventeen-runs-agent70
+          sparse-checkout-cone-mode: true
+      - run: python3 problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-seventeen-runs-agent70/replay.py ${{ matrix.shard }}
