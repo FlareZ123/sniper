@@ -1,0 +1,39 @@
+name: Agent 55 A180 concentrated-core transfer certificate
+on:
+  push:
+    branches:
+      - ci/agent55
+    paths:
+      - 'problems/forest-quiver-zeta-residues/sims/four_a180_core3_singletons55.py'
+      - 'problems/forest-quiver-zeta-residues/sims/ForestFourTieA18055.lean'
+      - '.github/workflows/agent55-a180-core3.yml'
+permissions:
+  contents: read
+jobs:
+  exact-transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/forest-quiver-zeta-residues/sims
+      - name: Exhaust all A=180 concentrated-core weight triples
+        run: python3 problems/forest-quiver-zeta-residues/sims/four_a180_core3_singletons55.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean arithmetic audit
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/forest-quiver-zeta-residues/sims/ForestFourTieA18055.lean | tee /tmp/a180-lean.txt
+          test "$(grep -c '^ForestFourTieA18055\.' /tmp/a180-lean.txt)" -eq 7
+          ! grep -q 'sorryAx' /tmp/a180-lean.txt
