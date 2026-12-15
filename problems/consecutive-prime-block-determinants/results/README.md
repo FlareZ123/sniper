@@ -56,6 +56,17 @@ where rho is the first B ancestor and t is the number of F vertices along the pa
 
 [Proof, exact certificates and independent review of Agent109](../im-results/wheel-forest-and-shift-agent92.md); [Python checker](../sims/wheel_forest92.py); [Lean arithmetic/row identities](../sims/WheelForest92.lean); [kernel-checked exact shifted prime list and direct source-column equality](../sims/ShiftedBlock92.lean). Both Lean files passed with standard axioms only (several certificate declarations axiom-free); the determinant proof itself is elementary linear algebra. The Python checker also exhaustively validates the generic formula through size 4. No literal block scan was repeated.
 
+## Mod-3 sign coherence in the contracted core (Agent92)
+
+The restricted forced set \(F=\{j:3h_j>W,\ 3\nmid h_j\}\) has only even directed cycles: every edge into it switches prime residue 1↔2 modulo 3. Since each such target has at most one incoming edge, every forced-only cycle is a source SCC and forces determinant zero. Thus determinant-one candidates have an acyclic restricted forced graph.
+
+After its exact integer forest contraction to \(K\), let \(D=\{v\in B:3\mid h_v\}\) and \(S=\operatorname{diag}(\chi(p_u))\), where \(\chi=+1\) on residue 1 and \(-1\) on residue 2. For every \(v\in D\), every direct or rooted-forest exit into \(v\) has gap divisible by 3. The transformed column is exactly
+\[
+(SK S)_{uv}=A_{uv}+\#\{y\in F:\rho(y)=u,\ y\to v\},
+\]
+so it is entrywise nonnegative with diagonal at least one. More generally, every transformed entry is the number of exits with gap divisible by 3 minus the number with gap not divisible by 3. For \(E=B\setminus D\), the negative terms correspond exactly to exit multipliers not divisible by 3. This is a new author-level partial theorem, not a determinant-one proof. [Derivation and scope](im-results/wheel-forest-and-shift-agent92.md); [Lean kernel checks](sims/PrimeBlockMod3Sign92.lean); [exact prime-window regression](sims/mod3_sign_coherence92.py).
+
+
 ## Third-layer SCC cancellation and order-specific pruning (Agent115)
 
 [Full proof](../im-results/third-layer-and-cyclotomic-agent115.md) gives a complete four-vertex branching SCC classification in the upper third (orders distinct, all h>W/3). Its branching column lies on a 3-term AP of step 3|h, another order is 2h, and the extra prime is near one endpoint. The SCC determinant is −1 if that endpoint is the branch, otherwise 1, by exact cycle cancellation. No branching SCC on three distinct-order vertices is possible. If every active SCC is at most four and all active orders lie in this upper third, the whole determinant is zero when an even simple cycle occurs, else (−1)^m 2^o with m near-branch SCCs and o odd simple-cycle SCCs. Cubic fourth-gap bounds and two explicitly parametrized exceptional near-endpoint families follow from CRT, with QR restrictions using actual order. A common v₂(h)=e≥3 replaces h by 2h on the active subset; h>W/4 is forced, and a stated gcd threshold yields det=1. The 3-divisible cyclotomic factors 2^(2u)±2^u+1 (h=6u) and odd-cofactor comparison establish a two-vertex acyclic ultra-low tier and the unconditional short-window width theorem W≤(4−epsilon)log₂a for sufficiently large a. The literal universal conjecture remains open. [Exact rational affine-cell checker](../sims/third_layer115.py); independent review and corrected CI completion pending.
@@ -74,4 +85,4 @@ New author-level arithmetic exclusions (independent review pending): for a resid
 
 ## Remaining problem
 
-The universal conjecture is not settled. For literal triangular blocks, the remaining obligation is to rule out forced-only cycles and prove determinant one for the residual branching core, or construct a literal counterexample. The nonliteral obstructions explain why the exact prime-index partition cannot simply be dropped. No complete solution count is changed by these partial theorems.
+The universal conjecture is not settled. For literal triangular blocks, the remaining obligation is to rule out forced-only cycles and prove determinant one for the residual branching core, or construct a literal counterexample. The restricted mod-3 forced set has only even cycles, and the contracted columns for 3-divisible core orders are nonnegative after diagonal sign conjugation; the remaining signed exits are precisely those into non-3-divisible core targets with gap multiplier not divisible by 3. The nonliteral obstructions explain why the exact prime-index partition cannot simply be dropped. No complete solution count is changed by these partial theorems.

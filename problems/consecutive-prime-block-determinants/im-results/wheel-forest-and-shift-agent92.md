@@ -35,6 +35,53 @@ Consequences: if B is empty, the determinant is zero or a power of two, and equa
 
 If a>3, two primes x<y in the interval have h_x=h, h_y=2h, h>W/3, and 3 does not divide h, and their arcs are mutual, then y-x=2h (since 2h divides the positive gap and W<3h). Their intermediate candidate x+h is composite, since x and x+2h are prime and the three residues modulo 3 are distinct. By Theorem 1 both full columns have at most two ones, which are already their diagonal and mutual entry. Hence the columns coincide, and det M=0. Distinct effective orders do not prevent singularity.
 
+## Theorem 3 (mod-3 sign coherence in the contracted core)
+
+Write \(\chi(p)=+1\) when \(p\equiv1\pmod3\) and \(\chi(p)=-1\) when \(p\equiv2\pmod3\). Restrict the forced set to
+\[
+F=\{j\in C:3h_j>W,\ 3\nmid h_j\},\qquad B=C\setminus F.
+\]
+All primes here exceed 3. If \(i\to j\) with \(j\in F\), then \(p_i-p_j=kh_j\) with \(0<|k|\le2\). Hence the gap is nonzero modulo 3, so its two prime endpoints have opposite nonzero residues. Thus every edge entering \(F\) flips \(\chi\).
+
+The same four possible positions \(p_j\pm h_j,p_j\pm2h_j\) show that a target in \(F\) has at most one incoming prime: two positions are divisible by 3, and the other two are separated by \(3h_j>W\). Every \(F\)-only directed cycle therefore has even length. Since its vertices already use their unique incoming edges on the cycle, it is a whole source strongly connected component, with diagonal block \(I+P\) and determinant \(1-(-1)^m=0\). In particular, **any determinant-one candidate has an acyclic \(F\)-subgraph**. This removes the odd-cycle factor-2 branch that can occur for the larger wheel-forced set when it includes 3-divisible orders.
+
+Assume henceforth that \(F\) is acyclic and use the exact integral forest contraction from Theorem 1:
+\[
+K_{uv}=A_{uv}+\sum_{\substack{y\in F:\rho(y)=u,\ y\to v}}(-1)^{t(y)},\qquad u,v\in B.
+\]
+Here \(A\) includes its unit diagonal, \(\rho(y)\) is the first \(B\)-ancestor, and \(t(y)\) counts the \(F\)-vertices on the path from that ancestor to \(y\). For a path ending at \(y\), residue alternation gives
+\[
+\chi(p_u)(-1)^{t(y)}=\chi(p_y).
+\]
+For an exit \(y\to v\), the divisibility condition gives \(h_v\mid p_y-p_v\). Therefore
+\[
+\chi(p_u)(-1)^{t(y)}\chi(p_v)
+=\chi(p_y)\chi(p_v)
+=\begin{cases}
++1,&3\mid p_y-p_v,\\
+-1,&3\nmid p_y-p_v.
+\end{cases}
+\]
+The same formula applies to a direct \(B\to B\) term by taking \(y=u\) and path depth zero.
+
+Let \(S=\operatorname{diag}(\chi(p_u):u\in B)\). For every \(u,v\in B\), the entry \((SKS)_{uv}\) is exactly
+\[
+N_0(u,v)-N_1(u,v),
+\]
+where \(N_0\) counts the direct term (when present) and rooted-forest exits whose final prime gap is divisible by 3, and \(N_1\) counts those whose final gap is not divisible by 3. This is an exact signed-count identity, not an estimate.
+
+Now put \(D=\{v\in B:3\mid h_v\}\). Since \(h_v\mid p_v-1\), every \(p_v\) in \(D\) is 1 modulo 3. Every incoming gap to such a target is divisible by \(h_v\), hence by 3. Thus \(N_1(u,v)=0\) for \(v\in D\), and the stronger entry formula is
+\[
+(SK S)_{uv}=A_{uv}
++\#\{y\in F:\rho(y)=u,\ y\to v\}\ge0,
+\qquad v\in D.
+\]
+The diagonal entries of this block are at least one. Equivalently, every \(D\)-column is nonnegative after diagonal sign conjugation, and its entries are explicit counts of direct edges and rooted exits.
+
+For the complementary targets \(E=B\setminus D=\{v\in B:3\nmid h_v\}\), negative terms are now characterized exactly: if an exit gap is \(kh_v\), it contributes negatively precisely when \(3\nmid k\). The theorem therefore isolates the remaining sign cancellation to the non-3-divisible low-core targets. It does **not** imply that \(\det K\) is nonnegative or one: entrywise nonnegative integer matrices with positive diagonal can still have negative determinant (for example \(\begin{pmatrix}1&0&1\\0&1&1\\1&1&1\end{pmatrix}\)). A further arithmetic restriction on the actual prime realization is necessary.
+
+The proof uses only the existing exact forest contraction, the mod-3 residue switch, and integer path signs. The Lean file formalizes the parity, cycle, path-sum, and signed-exit identities; it does not claim to formalize the number-theoretic correspondence or the original determinant conjecture. The independent small-window checker is finite validation only.
+
 ## Exact counterexamples to strengthened statements
 
 All ranks below are zero-based. The first is a shifted triangular block, not a literal one; the other windows also are not literal blocks.
@@ -59,6 +106,9 @@ These are obstructions to broad structural routes, not evidence that the actual 
 - [WheelForest92.lean](../sims/WheelForest92.lean) checks exact step size, mod-3 exclusion, midpoint compositeness, the row-subtraction identity, preservation of other forest columns, depth-sign recurrence, basin cancellation, and half-step sign. The full determinant proof is the elementary argument above, not a claim that the Lean file contains a determinant library.
 - [ShiftedBlock92.lean](../sims/ShiftedBlock92.lean) proves the equivalence of its square-root trial divisor test and primality; kernel-reduces the entire shifted rank list and the equality of the two literal source-definition columns (direct modular powers, not the effective-order shortcut); proves membership, distinctness, and the two order certificates. The rank-list, column-equality and modular-power declarations use no axioms. The trial-test equivalence and membership declaration use only standard Lean axioms. The mathematical implication of equal distinct columns is elementary linear algebra.
 - Both files ran locally with Lean 4.36.0-rc2 (b35cb10c), --trust=0 -DwarningAsError=true, no sorry or native_decide. All declarations passed. The Python script passed independently. No change to the original verified-problem count.
+
+- [PrimeBlockMod3Sign92.lean](../sims/PrimeBlockMod3Sign92.lean) kernel-checks the two-color path parity, even-cycle implication, exact signed exit-path sum, and nonnegative 3-divisible-target column formula. Lean 4.36.0-rc2 with `-DwarningAsError=true` passes; printed dependencies are only the standard `propext` and `Quot.sound` axioms.
+- [mod3_sign_coherence92.py](../sims/mod3_sign_coherence92.py) independently builds exact multiplicative orders and forest contractions on 3,993 consecutive-prime windows (primes 5 through 1,200; lengths 3..24). It checks 10 even forced cycles and 137,185 contracted D-column entries. This is reproducibility evidence for the implementation, not a universal proof.
 
 ## Remaining precise route
 
