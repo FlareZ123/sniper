@@ -1,0 +1,14 @@
+name: Agent54 fixed-nullity transfer regression
+on:
+  push:
+    branches: [ci/agent54]
+    paths:
+      - 'problems/dau-skachek-chee-near-extreme-digraph-minrank/sims/fixed-nullity54.js'
+      - '.github/workflows/agent54-fixed-nullity.yml'
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: node 'problems/dau-skachek-chee-near-extreme-digraph-minrank/sims/fixed-nullity54.js'
