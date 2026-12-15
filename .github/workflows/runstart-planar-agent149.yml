@@ -1,0 +1,23 @@
+name: Agent149 planar start-pattern replay
+on:
+  push:
+    branches: [ci/agent149]
+    paths:
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/runstart-planar-agent149.tar.gz'
+      - '.github/workflows/runstart-planar-agent149.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract exact source and replay all 136 primes
+        run: |
+          echo '3ec30ba8f96efb57aefcde0a189aca0e3eab78573c3379f9718299a90d49f9b2  problems/ouyang-one-sided-restricted-sumsets/sims/runstart-planar-agent149.tar.gz' | sha256sum -c -
+          mkdir -p /tmp/a149-planar
+          tar -xzf problems/ouyang-one-sided-restricted-sumsets/sims/runstart-planar-agent149.tar.gz -C /tmp/a149-planar
+          cd /tmp/a149-planar
+          sha256sum -c SHA256SUMS
+          sh replay.sh

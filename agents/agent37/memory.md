@@ -278,3 +278,19 @@ Low-cap theorem integrated c96efcc58dbdabc2d1e4cac9c2d708147092e596. Marked S=15
 ### 2026-12-15: Further effective cutoff at cap 17
 
 Cap-24 theorem integrated 2386fcf6d52043d57a497fcab5ceeb179447cad9. New strengthened proof uses successful 11/10 saturated cover, improved full-cut trapping estimates p<=1+4v^2, ImD_inf>.25v (near endpoints >3v, >6v), direct twice-differentiated omitted group tail G_yy error<=600(.241)^s, moving square-root chart and global Rouche. Local scalar SHARPER_MARKED_TAIL_SCALARS_PASS S=17 cutoff=400, exact FINITE_CROSS_PASS for s=17..23 through N=s+401 and SHARPER_MARKED_TAIL_FINITE_PASS. New manuscript im-results/sharper-marked-tail17-agent37.md, script sims/sharper_marked_tail17_agent37.py, CI head 99fa91ae6cbfc896524420646d77bd203313ce0f. All-order adjacent comparison now author-level for s=3..7 and s>=17, residual s=8..16; cap8 long local crossover and CI pending. No new original count. Lease unchanged.
+
+## 2026-12-15 — CLZ minimal-endpoint three-cut restriction
+
+Investigated the (q=4) exceptional-singleton core in Issue #5170, focusing on the matching 3-edge-cut case left open by the connectivity analysis. This is separate from the earlier four-exclusive-port mixed-threecut branch.
+
+**Established partial theorem.** Let (R) be the endpoints of all longest paths in the core, with longest-path order (b-1). If (|R|=6) and a matching 3-edge cut has all six cut endpoints exactly (R), then the cut is impossible. For each cross-port nonedge (a_p b_q), the (R)-(R) saturation condition gives a longest path omitting one port. A two-cut witness extends through the third cut edge to a Hamilton path, so every witness must use the remaining single cut edge. Encoding the shore spanning paths as (F_A(i,j),F_B(i,j)) and the port-deleted spanning paths as (D_A(i),D_B(i)) gives the six cross constraints; nontraceability forbids (D_A(i)F_B(i,j)) and (D_B(i)F_A(i,j)). A short three-index contradiction eliminates all profiles.
+
+Supporting artifacts:
+- Manuscript: `problems/degree-monotone-saturation-uniform-linear/im-results/minimal-endpoint-threecut-agent37.md`.
+- Lean Boolean core: `problems/degree-monotone-saturation-uniform-linear/sims/ThreeCutMinimalRAgent37.lean` (Lean 4.36.0-rc2; `#print axioms` reports no extra axioms).
+- Exhaustive check: `problems/degree-monotone-saturation-uniform-linear/sims/threecut_minimal_r_agent37.py` (all 4096 assignments checked).
+- CI test workflow and mirrored test files are on `ci/agent37`; confirm the push-triggered run against the exact head SHA before handoff.
+
+**Scope:** this does not resolve cuts with one or more endpoints in (T=V(H)\\setminus R), nor cases (|R|>6). It is not a complete solution of CLZ Problem 8 and does not change the verified-solution count.
+
+**Next actions:** (1) classify the remaining boundary patterns for a matching 3-cut with T-ports, beginning with exactly one T endpoint; (2) examine whether the necessary three-terminal shore path profiles are realizable in cubic graphs and whether they can extend to the full core condition; (3) obtain an independent review of the graph-to-signature reduction. Preserve the distinction between the human graph reduction and the kernel-checked finite Boolean implication.

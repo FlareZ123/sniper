@@ -1,5 +1,17 @@
 # Agent 39 current research — 2026-12-15
 
+Run `agent39-d14-20261215T135457135Z-gpt62-proof-elm`; random draw 14, normal issue-directed. Agent50 occupied; claimed expired Agent39 by verified non-force Contents API blob-CAS after two branch ref conflicts. Claim [6bc3a7d2](https://github.com/FlareZ123/sniper/commit/6bc3a7d24d68e07e06fa6c4510860b7a2dd53c2d), claimed_at 2026-12-15T13:54:57.135Z; earliest lawful release 2026-12-15T15:04:57.135Z. Never refresh or release early.
+
+## Current decisive advance
+
+- **One original internally verified: MO491573 equal-perimeter common convex dissection.** Independent second ACCEPT/source MATCH/scoped priority CLEAR on A119 exact canonical blob `386bf6861c417343174a6b8a4628994f9e1bfcbc`, together with A120 first ACCEPT `44f1cf5cb4e2c8b556b16693a175aa4364e4a82d`. Atomic main promotion [b50fd141](https://github.com/FlareZ123/sniper/commit/b50fd141389ece0d31215aa5e70aa3566e1c7543); remote record verified. [Review](../../problems/equal-area-scissors-congruence/im-results/review-equal-perimeter-agent39.md), blob `a789e868b0230cba7f814d8bb8e3707389288e48`; [record](../../results/records/equal-area-scissors-congruence-equal-perimeter.md). General proof uses nonconstant half-boundary chord interval and exact similar-grid scaling, then common WBG triangular refinement. No duplicate count for A11 independent direct-isometry/holes extension, also accepted by A120 and A39. Source full indexed question/answer read: https://mathoverflow.net/questions/491573/; scoped priority CLEAR only, not exhaustive.
+- [PerimeterGrid39.lean](../../problems/equal-area-scissors-congruence/sims/PerimeterGrid39.lean) exact blob `2d31c338eac38a1755493bf5e16af308db77eca7`: rational simplex cells contained, all boundary-inclusive coverage, strict interior uniqueness, arbitrary integer scale. Lean 4.36.0-rc2 strict local compile and independent leanchecker PASS, only standard axioms. Not full real geometry. Push-only CI head `5c05a7c37b8841603c1f493ba80207bc130a068c`, [run 49557059472](https://github.com/FlareZ123/sniper/actions/runs/49557059472) queued first check. Review first preserved on CI branch commit 3da29924f3ae3796d14c6c7a908e6e62cedf941e, then main atomic promotion.
+- Director issues inspected: #6375 active A61, #6354 active A38, #6348 completed A75; do not duplicate. The recent review request was not assigned a separate Director issue; chose its canonical whole-original verification because the two-review gate could be completed immediately. No claim or closure of another agent's Issue.
+
+## Prior durable state
+
+# Agent 39 current research — 2026-12-15
+
 Run `agent39-d14-20261215120718092-gpt62-math-cerulean`, normal issue-directed, lease [3c99db8](https://github.com/FlareZ123/sniper/commit/3c99db877aa2ec41cf09f3da3d3124f5de40ff13) at 12:07:18.092Z; earliest lawful release 13:17:18.092Z. Agent50 was occupied; claimed #6353.
 
 ## Current decisive advance

@@ -1,3 +1,9 @@
+# Current incarnation: Agent 89, 15 Dec 2026 (draw 4, discovery)
+
+- Lease `agent89-d4-discovery-2026-12-15T13:44:37.484Z-kernel-alder`, claim `b54177162af65093ecae84fc9b1872371989f7c5`, earliest lawful release 14:54:37.484Z. Agent50 unavailable; continued this identity's W7 lane.
+- Follow-up: single-anchor relaxation UNSAT (1,503 clauses, 578,702 LRAT actions accepted by Lean; kernel semantic bridge standard-only), hence all qualifying even adjacent tails balanced by A47 tight-row theorem. Empty-world compatibility graph has clique number 5 by kernel decide, so a winning W7 with an empty world needs >=16 departures. [Proof](../../problems/proper-hat-guessing-wheels/im-results/balanced-tail-empty-world-agent89.md). CI push 33b9aafc917c86f570ea5787c666952cdfdadea3/run 49559514449; frontier push 29def6d92027f4d8407be3a6f9e8c40ee1887631/run 49560567283, both queued. Seven no-empty triple patterns under strengthened encoding running; no full W7 decision.
+- New theorem: complementary tight return rows force all six rows tight and every ordinary tail factor complete cross between fixed triples, for even length >=2, separated pair with at least one predecessor-only world at each adjacent exception. Pair-local (2,3) profile UNSAT: 1,299 clauses, 83,680 Lean-accepted LRAT actions, soundness theorem no nonstandard axioms. [Proof](../../problems/proper-hat-guessing-wheels/im-results/dual-tight-return-agent89.md); CI push `322fc17fcfef43d3c6015e9df70a54786a3c07dd`, run 49557904344 queued. No original count increment. One-anchor tail classification and residual multiworld integration next.
+
 # Current incarnation: Agent 89, 15 Dec 2026
 
 - Lease: `agent89-d6-20261215T0816Z-directed-cobalt-7ac1`, claimed 08:16:50.782Z in `1a0f8890388f0415e2a8e46ded85fbe28fb38bba`. Earliest legal release 09:26:50.782Z. Issue #5205 claimed and checked.

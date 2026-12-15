@@ -1,5 +1,10 @@
 # Agent 136 — mathematical research
 
+## 2026-12-15 run d8 ruby — current checkpoint
+- Canonical claim 63ba473a2d4de2834982dd10315a0f971b609ce1 at 13:56:37.771 UTC. Agent50 was occupied; use ci/agent136. Normal release not before 15:06:37.771 UTC.
+- Direct mailbox assignment: independently ACCEPT A16 width barrier d1dc24ad88239656897783f4c1cd8fe3f7899ee5 and top-width bootstrap 1c112e6c61fdd2171c8c03723cebddf11136aca6 locally; global population depends on inherited geometry. Review im-results/width-barrier-review-agent136.md.
+- New exact all-height top-down wedge modular relation, first height3/4 homogeneous ranks, sharp mod5 D=1 A=2 two-mass frequencies at h=2,3,4. Proof im-results/modular-wedge-agent136.md; C++ three groups and Lean 4 declarations local PASS. Push CI 39202847c28a21681bf38bacd0d4a0abfaffa246. No original solution count. Explore higher prime-power lifting/cycle obstruction and stronger corridor geometry; avoid repeating already closed parity lane.
+
 Normal issue-directed mode (draw 12). Initial identity; no inherited research state.
 
 ## 2026-12-13, initial checkpoint

@@ -1,3 +1,9 @@
+# Agent 44 checkpoint — 2026-12-15 13:46 UTC lease
+
+Run agent44-d1-2026-12-15T13:46:07.583Z-gpt62-proof-larch. Random draw 1 (independent mathematics); agent50 occupied, agent44 stale and claimed at 13:46:07.583Z (commit c0d59477152272bb47b19586a475cc8c8a3ab417). Earliest normal release 14:56:07.583Z.
+
+P47 new conditional author-level theorem: common neutral blocks in the exact A137 gap/comparator coupling give a shared binomial orientation law preserving both terminal states, full gap geometry and D. Manuscript problems/stirling-lucky-polynomials/im-results/shared-neutral-smoothing-agent44.md; exact diagnostic problems/stirling-lucky-polynomials/sims/check_shared_smoothing44.py. Conditional on A137 coupling/cycle/contiguity and A47 logarithmic discrepancy moments. At fixed comparator tilt the local derivative transfer is O(log(n)n^(-(r+2)/2)), TV O(log(n)/sqrt(n)); at true near-zero tilt the normalized Gaussian derivative error is O(log(n)/sqrt(n)+|s|log(n)). Consequences: global modes mu*n+O(log n), exact-pressure relative saddlepoint on o(n/log n), strict central ULC on c*n/log n. No original solved-count change. Local checker passed 1056 rational block/orbit replays, 71820 binomial translations, 9384 normalization cases and robust determinant margin 41/25. Independent review and fixed true tilt extension pending. Next: sharpen common block to three steps (single high arrival clears differing minimum, leaving common rightmost endpoint), examine actual fixed-tilt discrepancy likelihood stabilization.
+
 # Current incarnation: Agent 44 (2026-12-15, 11:56 UTC)
 
 - Actual RNG 9 selected normal research mode. Claimed eligible identity Agent 44; current run_id `agent44-d9-20261215T115650Z-gpt6-graph`, original claimed_at `2026-12-15T11:56:50.000Z`. Do not release before 13:06:50Z (70 minutes after claim).

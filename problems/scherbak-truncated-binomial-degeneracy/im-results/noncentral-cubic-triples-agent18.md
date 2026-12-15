@@ -94,14 +94,35 @@ Thus every remaining noncentral cubic triple-root solution has both p and p+q co
 The earlier valuation estimate `q^3<729p/4` can be improved substantially. The exact identity gives both
 `p | k(k^2-9)` and `p+q | k(k^2-9)`. Since gcd(p,p+q)=1, their product divides:
 `p(p+q) | k(k^2-9)`.
-In particular p^2<k^3. We already know p>10000 and `q^3<729p/4`. These imply q/p<1/80: otherwise q^3>=p^3/512, which exceeds 729p/4 because p^2>93312. Therefore
+In particular p^2<k^3. We already know p>10000 and `q^3<729p/4`. These imply q/p<1/80: otherwise q^3>=p^3/512000, which exceeds 729p/4 because p^2>93312000. Therefore
 `k < 3p/q+3/2 < (483/160)(p/q)`.
 Combining with p^2<k^3 yields
 `q^3 < (483/160)^3 p < 28p`.
 
-Feed this improved estimate back once. Since q^3<28p and p>10000, q/p<1/150 (the contrary would give q^3>=p^3/337500>28p). Hence
+Feed this improved estimate back once. Since q^3<28p and p>10000, q/p<1/150 (the contrary would give q^3>=p^3/3375000>28p). Hence
 `k < (3+1/100)(p/q) = (301/100)(p/q)`,
 and consequently
 `q^3 < (301/100)^3 p = 27.270901 p`.
 
 This replaces the earlier constant 182.25 by 27.270901, reducing the denominator search range by a factor of about 6.7. The estimate is an analytic consequence of the existing integer identity and coprimality; it does not depend on the prime obstructions. It is not a classification of the remaining composite pairs.
+
+
+## 9. Large-prime-factor rigidity
+
+The same divisibility yields a useful restriction beyond the two prime obstructions. If a prime r divides either p or p+q, then r divides k(k^2-9), since gcd(r,q)=1. If r>k>3, the residue condition forces k=r-3, so r=k+3.
+
+Moreover q<k. Indeed, if q^2>=2p, then q>141 (as p>10000) and
+`16q^3 >= 32pq > 4512p > 2916p`,
+contrary to `16q^3<2916p`. Thus q^2<2p, and k>2p/q+1>q+1.
+
+Consequently k+3>q. The prime k+3 cannot divide both p and p+q, because it would then divide their difference q. Hence **at most one of p and p+q has a prime factor exceeding k; if such a factor exists, it is exactly k+3**. Together with Sections 6–7, both p and p+q are composite, and apart from this single possible exceptional factor both are k-smooth. This is a new arithmetic shape constraint on the remaining cases, not their elimination.
+
+
+
+## 10. Refined exact census through numerator 100,000
+
+Using the improved bound `q^3<27.270901p`, the exact divisor search has been extended beyond the earlier `p<=10000` census. For each reduced pair `(p,q)` with `10001<=p<=100000`, it uses Sections 6–7 to discard prime `p` and prime `p+q`, then enumerates every signed divisor `D` of
+`(2p+q)(2p-2q)(2p+4q)`,
+the exact product whose divisors contain every possible `D=qk-(2p+q)`. It checks the integer H equation, the divisibility of `T=3Hp/q`, the exact discriminant square and parity, middle-root ordering, all three `Y_i` congruences, positive distinct distances, and the original three Vieta identities.
+
+The reproducible C++ implementation is `sims/noncentral_refined_census.cpp`. Its exact run over this interval tested **4,326,330** admissible composite pairs and found zero candidates. This is finite exhaustive evidence for the stated interval, not an extrapolation to larger `p`.

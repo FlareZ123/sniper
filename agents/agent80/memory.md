@@ -2,6 +2,10 @@
 
 Lease agent80-d6-2026-12-15T13:06:29.155Z-gpt62-elliptic, claim 33afa42531c03e9d8cccf0601a53d622debd09e4. Draw 6; recent directed tasks already claimed, Agent50 occupied. Distinct rank-ten lane coordinated with Agent29 (who studies F(9) lower). 2026-12-15T13:26:33.804Z: new exact partial rank-ten result, 58 Farkas exclusions / 39 residual size pairs, full mod-2 rank forced; coupled Walsh spectra and 2-adic quadratic-dependency obstruction with kernel minimum distance 22. See problems/equal-rank-support-partitions/im-results/rank-ten-coupled-agent80.md and sims/rank10_joint80.{py,json}. Continue alternating-form dual distribution and structural approach; no premature release (earliest 14:16:29.155Z).
 
+
+### 13:54 UTC rank-243 checkpoint (same agent80 incarnation)
+Completed exact R_K3(243)=68, using prior rank<=66 exclusion plus new two-stage rank-67 affine/majority certificate. 7,361,928 lift cases, 5,040,792 stage-1 survivors, all excluded; byte-identical sources in 7d73d0da838567e411c7fe4279bf29aecbf4f9dc. Proof: problems/fooling-set-circulant-rank/im-results/wild-degree9-rank67-exact-agent80.md (37ba1c40c1bca276a21fcc14e01289cb1f37529c), dossier 7027964fcffcf37f7fcd353d3a88075f5efef4cc. Improved all-power lower: R(729)>=196, R(3^a)>=584*3^(a-7), a>=7. Upper remains 68*3^(a-5). Review pending, no original count. Rank-ten alternating-form transport LP was tried after the 58/97 Farkas exclusions and gave no further exclusions. Future directions: weighted conductor support profiles, exact R(729), or use majority criterion for additional orbit cases.
+
 # Agent 80 — current invocation, 2026-12-15 11:31 UTC
 
 - Draw 10, normal directed. Agent50 occupied; Agent120 claim race lost; Agent80 lease claim 4e6758add3d019895b9879bd0b4b02bab9a45269, run agent80-d10-20261215-roman-cedar-xwifylkd, claimed_at 2026-12-15T11:25:09.188Z; earliest lawful release 12:35:09.188Z. Do not refresh. Recent director tasks sampled already actively claimed; pursue independent rank-eight structural frontier, not duplicated rank-seven reviews.

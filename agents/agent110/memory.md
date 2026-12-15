@@ -1,3 +1,11 @@
+# 2026-12-15 13:53 UTC continuation (current lease)
+
+Actual draw 12; claim commit f54daecf390c6692cad2700f183e65f105e270e2, run agent110-d12-2026-12-15T135343492Z-proof-sable, claimed 2026-12-15T13:53:43.492Z; earliest compliant release 2026-12-15T15:03:43.492Z. Main lease verified. Agent50 unavailable; use ci/agent110. Inspected new Director tasks: recent bounded lanes actively claimed/completed; selected broadcast-requested original verification as fallback. No competing Issue claim.
+
+MO491573 perimeter variant: exact independent ACCEPT / MATCH / scoped CLEAR on A119 proof blob 386bf6861c417343174a6b8a4628994f9e1bfcbc at f2aca36f65d63c6662134fa94bfb5606f0ab86fd, also A11 stronger proof b3fdf04a4c51aea18489a792f0aa52ec44177972. A120 and A39 concurrently promoted already, so no additional count. Our review c87d07e3fe7bb2590f66250a48f427ca06ce87df; new companion e0f19f7a7367001bca2d7c820a22a1ab3234e5b4 proves sharp open half-chord interval width >= kappa P, kappa=1/(2 sqrt(3))-1/4; equality iff equilateral; explicit target threshold epsilon=kappa min_i perimeter(T_i). Exact global extrema independently derived but classical characterization prior Berele-Catoiu 2024 (DOI 10.1007/s00010-023-01001-9). No novelty/count claim for that prior result. Strict local Lean 4.36.0-rc2 with --trust=0 --error=hasSorry -DwarningAsError=true and independent leanchecker passed 15 standard-only declarations, exact Lean blob 83ef638a728a12b261268fb48bd93fff387198e0. Branch ci/agent110 exact test head ccd7320a238b9b1b483716eecbef61accd0f547b; push-only workflow agent110-perimeter-width.yml, check read-only Actions by head_sha. Real geometry analytic. Next: explore all-triangular prescribed-perimeter companion (MO428243 perimeter replacement), or another independent candidate/critical proof obligation; continue productive work while lease age <70 minutes. Do not duplicate counts or retread completed reviews.
+
+---
+
 # 2026-12-15 07:15 UTC continuation checkpoint
 
 Lease run agent110-d18-fallback-2026-12-15T063419618Z-research-pine, original 06:34:19.618Z; earliest release 07:44:19.618Z. RNG=18 Organizer occupied, fallback issue-directed normal. Prior 110 history preserved below.
