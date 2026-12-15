@@ -19,9 +19,13 @@ def ceil_log2(p: int) -> int:
 def check_parameters(p: int, a: int) -> tuple[int, int, int]:
     assert p >= 1000 and p % 2 == 1
     q = p**a
-    H, b = q // 2, q // 10
+    H = q // 2
     L = ceil_log2(p)
-    denominator = 20 * L if a == 1 else 50
+    if a == 1:
+        assert L >= 50
+        b, denominator = (2 * q) // 5, 4 * L
+    else:
+        b, denominator = q // 10, 50
     limit = q * p // denominator
     n = limit - ((limit - H) % q)
     k = q - 1
@@ -29,23 +33,21 @@ def check_parameters(p: int, a: int) -> tuple[int, int, int]:
     assert n % q == H
     assert n >= k and b > 0
     low_h, high_h = H - b + 1, H
-    assert 5 * low_h >= 2 * q
+    assert (10 * low_h >= q) if a == 1 else (5 * low_h >= 2 * q)
     assert 2 * high_h <= q
 
     # The two selected subtree-size residues are q-1 and h+1.
-    # Leaf sizes and one-child residuals are all at least 2q/5.
     delta = min(q - 1, low_h + 1, low_h + 2, q - high_h - 2)
-    assert 5 * delta >= 2 * q
+    assert (10 * delta >= q) if a == 1 else (5 * delta >= 2 * q)
 
-    # c <= 2n/delta <= 5n/q <= p/10.
-    assert 50 * n <= p * q
+    # c <= 2n/delta; the cap on n_* gives c <= p/10.
+    assert (200 * n <= p * q) if a == 1 else (50 * n <= p * q)
 
     # U_(n-b)/G_n <= (n/k) * exp(-k*b/n) < 1.
     if a == 1:
-        assert 19 * L * n <= p * k
-        assert 5 * k * b >= 9 * L * n
-        # exp(9L/5) > 2^(9L/5) >= p^(9/5),
-        # so the prefactor p/(19L) is dominated.
+        assert 3 * L * n <= p * k
+        assert 2 * k * b >= 3 * L * n
+        # exp(3L/2) > 2^(3L/2) >= p^(3/2), dominating p/(3L).
     else:
         assert 49 * n <= p * k
         assert k * b >= 4 * p * n
@@ -55,13 +57,19 @@ def check_parameters(p: int, a: int) -> tuple[int, int, int]:
 
 def main() -> None:
     cases = 0
+    # These odd inputs exercise the prime branch's numerical inequalities;
+    # primality is irrelevant to this parameter-only regression.
+    for p in (2**50 + 1, 2**51 + 1, 2**60 + 1, 2**100 + 1, 2**120 + 1):
+        check_parameters(p, 1)
+        cases += 1
+    # Higher prime powers are tested at actual odd primes.
     for p in primes_up_to(20_000):
         if p < 1000:
             continue
-        for a in range(1, 7):
+        for a in range(2, 7):
             check_parameters(p, a)
             cases += 1
-    print(f"PASS: {cases} exact prime-power parameter cases (1000 <= p <= 20000, 1 <= a <= 6)")
+    print(f"PASS: {cases} exact parameter cases (5 large odd prime-branch inputs; p<=20000, 2<=a<=6 prime powers)")
 
 
 if __name__ == "__main__":
