@@ -131,7 +131,6 @@ def boundary(exponents):
 
 
 def main():
-    # Independently replay the recurrence-state equality for every level.
     for level, polynomial in T2.items():
         degree = 2 * (len(polynomial) - 1)
         if degree:
@@ -139,28 +138,15 @@ def main():
             assert traces[11:11 + degree] == traces[43:43 + degree], level
 
     pair_tables = (
-        ((1, 1, 0), (0, 0, 2, 2, 2, 2, 2, 2)),
-        ((1, 0, 1), (0, 2, 0, 2, 2, 2, 2, 2)),
-        ((0, 1, 1), (0, 2, 2, 0, 0, 2, 0, 2)),
+        ((3, 5), (0, 0, 2, 2, 2, 2, 2, 2)),
+        ((3, 11), (0, 2, 0, 2, 2, 2, 2, 2)),
+        ((5, 11), (0, 2, 2, 0, 0, 2, 0, 2)),
     )
     pair_cases = 0
     for a, b in product(range(2, 11), repeat=2):
         for axes, expected in pair_tables:
-            exponents = tuple(a if axes[0] else b if axes[1] else 0
-                              for _ in range(0))  # replaced below
-            exponents = tuple(
-                a if i == next((j for j, flag in enumerate(axes) if flag), -1)
-                else b if i == next((j for j, flag in enumerate(axes) if flag and j != next((k for k, f in enumerate(axes) if f), -1)), -1)
-                else 0
-                for i in range(3)
-            )
-            # Explicit construction avoids any ambiguity about coordinate order.
-            if axes == (1, 1, 0):
-                exponents = (a, b, 0)
-            elif axes == (1, 0, 1):
-                exponents = (a, 0, b)
-            else:
-                exponents = (0, a, b)
+            exponents = tuple(a if p == axes[0] else b if p == axes[1] else 0
+                              for p in PRIMES)
             got = tuple(value % 4 for value in boundary(exponents))
             assert got == expected, (exponents, got, expected)
             pair_cases += 1
