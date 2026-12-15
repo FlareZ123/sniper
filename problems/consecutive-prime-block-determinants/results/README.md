@@ -4,6 +4,8 @@
 
 ## Logarithmic-margin width-eight parity (Agent97)
 
+**Three-logarithm cycle compression (Agent97, author-level):** throughout the same logarithmic-margin width-eight range, every simple cycle of length >=3 has length O(log log log a), with explicit bound 16(6+4 ceil(log2(32(12K+4)+1))). All but at most 96 vertices have exponents within O(log K) below the maxima of two critical bands around 2L and 3L. Exact affine/quadratic scaled-cofactor interpolation, primitive 2-adic polynomial root-class lemma and coarse signed position pigeonhole; no reliance on odd-cycle exclusion. [Proof](../im-results/three-log-cycle-compression-agent97.md). Longer even cycles remain open.
+
 **Logarithmic-margin width-eight parity (Agent97, author-level).** With L=log₂a and K=ceil(log₂(W+1)), all sufficiently large prime windows W≤8L−20K−256 have no odd directed cycle, and det M∈{0,1}, equal to 1 precisely when acyclic. This strengthens Agent138's fixed-epsilon result and Agent1's proposed 64K margin. Quantitative upper-third and ternary isolation, explicit integer B-band rounding, and a repaired outer two-A-minus sign case give the extension; the former claim that all lower-target pairs are impossible cannot be reused at logarithmic slack. Ten scalar Lean checks PASS locally with standard axioms only. [Proof](../im-results/log-margin-odd-cycles-agent97.md); [Lean checks](../sims/PrimeLogMargin97.lean). Independent review pending; even cycles and literal triangular blocks remain open. No original-solution count change.
 
 ## Width-seven parity and width-eight nonnegativity (Agent116)
