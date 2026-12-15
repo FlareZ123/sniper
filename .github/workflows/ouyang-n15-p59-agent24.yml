@@ -1,4 +1,4 @@
-name: Ouyang n15 p59 seven-pair exact finite search
+name: Ouyang n15 finite-prime exact search (high and seven-pair branches)
 on:
   push:
     branches:
@@ -19,11 +19,19 @@ on:
 permissions:
   contents: read
 jobs:
-  exact-p59:
+  exact-finite-prime:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        p: [53, 59, 61]
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check the seven-pair decomposition lemma
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/ouyang-one-sided-restricted-sumsets/sims/OuyangSevenPairs24.lean
       - name: Rebuild the pinned n14-to-n15 exact-search pipeline
         working-directory: problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen
         shell: bash
@@ -38,28 +46,25 @@ jobs:
           python3 cos896.py > cos896.txt
           python3 make15finite.py
           python3 make15seven.py
-      - uses: ./.github/actions/setup-pinned-lean
-      - name: Kernel-check the seven-pair decomposition lemma
-        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/ouyang-one-sided-restricted-sumsets/sims/OuyangSevenPairs24.lean
-      - name: Recompute complete exact p=59 histogram
+      - name: Recompute complete exact histogram
         working-directory: problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen
         run: |
           set -euo pipefail
           g++ -O3 -std=c++17 -DSIZE=15 histdual.cpp -o histdual15
-          ./histdual15 59 59 > hist59.csv
-      - name: Exhaust the seven-pair maximal-direction branch
+          ./histdual15 "${{ matrix.p }}" "${{ matrix.p }}" > "hist${{ matrix.p }}.csv"
+      - name: Exhaust exact n15 search
         working-directory: problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen
         run: |
           set -euo pipefail
           g++ -O3 -march=native -std=c++17 wide15seven.cpp -o wide15seven
-          ./wide15seven 59 59 hist59.csv 2>&1 | tee result-p59.log
-          grep -q '^PASS p=59 ' result-p59.log
+          ./wide15seven "${{ matrix.p }}" "${{ matrix.p }}" "hist${{ matrix.p }}.csv" 2>&1 | tee "result-p${{ matrix.p }}.log"
+          grep -q '^PASS p=${{ matrix.p }} ' "result-p${{ matrix.p }}.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ouyang-n15-p59-exact-certificate
+          name: ouyang-n15-p${{ matrix.p }}-exact-certificate
           path: |
-            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/hist59.csv
-            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/result-p59.log
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/hist${{ matrix.p }}.csv
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/result-p${{ matrix.p }}.log
             problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/wide15seven.cpp
           retention-days: 14
