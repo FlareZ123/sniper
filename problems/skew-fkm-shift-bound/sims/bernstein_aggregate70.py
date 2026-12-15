@@ -102,11 +102,36 @@ def regular(num,H,k,K,alt):
         assert a[c+1]==d*out[c]
     return out
 
+
+def split_critical(c,k,K,H):
+    assert c%2==1 and K==c
+    d=K-k
+    if not d:
+        return [(c+1,F(H,k**(c+1)),k**(c+1))]
+    T=[F(0)]*(c+2)
+    T[0]=F(-H,k)
+    T[1]=F(H,k)*(c+1+F(d,k))
+    for j in range(3,c-1,2):
+        T[j]=F(H,k)*comb(c+1,j)
+    T[c]=-F(H,d)
+    T[c-1]=F(H,d)*(c+1+F(k,d))
+    V=[k*T[j]+(d*T[j-1] if j else 0)+(-1)**j*H*comb(c+1,j)
+       for j in range(c+2)]
+    us=list(range(2,c,2))
+    assert V[0]==V[c+1]==0
+    assert all(V[j]==0 for j in range(1,c+2,2))
+    assert all(V[u]>=0 for u in us)
+    out=[(u,V[u]/K**(c+1),k**u*d**(c+1-u)) for u in us]
+    assert sum(m*a for u,m,a in out)==H
+    return out
+
 def construct(r,s,c,near):
     S,R=min(r,s),max(r,s)
+    critical=(r==s==c+1 and c%2==1)
+    K=R-1+int(r==s and c%2==0)
     if near:
-        assert c>=512 and S>=c+2
-        margin=32*(c+1)
+        assert c>=512 and S>=c and (K>=c+1 or critical)
+        margin=32*c*(c+1) if critical else 32*(c+1)
     else:
         assert c>=10 and S>=2*(c+2)
         margin=32
@@ -119,7 +144,7 @@ def construct(r,s,c,near):
         d=K-k;rem=H
         num=[0]*(c+2)
         if k:
-            mix=split(c,k,K,H)
+            mix=(split_critical if critical else split)(c,k,K,H)
             for u,m,a in mix:
                 mm=m.numerator//m.denominator
                 rem-=mm*a
@@ -136,7 +161,9 @@ def construct(r,s,c,near):
         rec=add(rec,q)
     assert b[0]>0
     core=bernstein(polyword(range(c)),K)
-    assert all(margin*factorial(c)*b[j]>=C*core[j] for j in range(1,c+1)),(r,s,c,"margin")
+    assert all(margin*factorial(c)*b[j]>=C*core[j] for j in range(1,c if critical else c+1)),(r,s,c,"margin")
+    if critical:
+        assert 2*comb(r+s,S)*b[c]>=C,(r,s,c,"top reserve")
     assert all(2*b[j]>c*(c+1)*K**c for j in range(1,c+1))
     print("RESERVES PASS",r,s,c,"pole word types",count,flush=True)
     for i in range(c+1):
@@ -154,7 +181,7 @@ def main():
     for c in (10,16,32):
         S=2*(c+2)
         print("PASS",S,S,c,construct(S,S,c,False),flush=True)
-    for r,s,c in [(514,514,512),(515,515,513),(514,642,512)]:
+    for r,s,c in [(513,513,512),(514,514,513),(512,514,512),(514,512,512)]:
         print("NEAR PASS",r,s,c,construct(r,s,c,True),flush=True)
     print("ALL AGGREGATE PASS",flush=True)
 if __name__=="__main__":
