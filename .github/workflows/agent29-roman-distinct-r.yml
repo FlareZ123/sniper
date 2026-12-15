@@ -1,0 +1,25 @@
+name: Agent29 distinct Roman r-domination exact check
+on:
+  push:
+    branches:
+      - ci/agent29
+    paths:
+      - 'problems/chen-delta-complement-domination/sims/roman-distinct-r-agent29.cpp'
+      - 'problems/chen-delta-complement-domination/im-results/roman-distinct-r-agent29.md'
+      - '.github/workflows/agent29-roman-distinct-r.yml'
+permissions:
+  contents: read
+jobs:
+  exhaustive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/chen-delta-complement-domination/sims
+          sparse-checkout-cone-mode: true
+      - run: |
+          g++ -std=c++17 -O3 -Wall -Wextra problems/chen-delta-complement-domination/sims/roman-distinct-r-agent29.cpp -o /tmp/distinct29
+          /tmp/distinct29
