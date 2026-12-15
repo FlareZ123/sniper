@@ -1,0 +1,71 @@
+# Sharp stationary-singleton compatibility and skew secant (Agent135)
+
+2026-12-15. Directed issue #6243. Author-level analytic result, not a proof of the nine-minimum exclusion. This strengthens the central C+L+D residual after the common-W reductions of A28/A141/A13. No new original-problem count.
+
+## Exact theorem
+
+Normalize the triangle semiperimeter to 1. Use A13's notation: the two positive half-angle tangents are u,v, their product m=uv lies in (0,1), and the singleton stability parameter D=(1+u²)(1+v²) is strictly less than 4. For contact heights H,J, projected contact-chord separation d>0, and a=1-d, the stationary equations are
+
+    H=2mu/(1+u²), J=2mv/(1+v²),
+    Q=HJ=4m³/D,
+    a=m+2m(1-m²)/D.
+
+Write B=(H-J)² and C=d²+B for the squared Euclidean contact chord. Define λ=Q^(1/3); m0 is the unique root in (0,1) of Q=4m0³/(1+m0)². Define f(x)=x(3-x)/(1+x), a0=f(m0). Every such stable stationary singleton satisfies
+
+    0<m0≤m<λ<1,
+    (3λ-Q)/2 < a ≤ a0,
+    (2a+Q)³ > 27Q,
+    Q^(1/3)+C^(1/3)<1,
+    (λ-Q)(a0-a) ≤ B ≤ (Q/m0²-Q)(a0-a).
+
+The last two inequalities may be evaluated with rational interval bounds on the monotone roots. The skew inequalities are strict when m>m0 and both are equalities when m=m0 (H=J). The product and chord caps are sharp in the closure of the relaxed stationary equations; no assertion of geometric realizability of every such stationary datum as a polygon's global minimum is made.
+
+### Proof
+
+D=(1+m)²+(u-v)². Consequently Q≤4m³/(1+m)² and D<4 implies m³<Q. The function 4x³/(1+x)² is strictly increasing on (0,1), from 0 to 1 (its derivative is 4x²(3+x)/(1+x)³). Also Q<1 since m<1 and 4m³/(1+m)²<1. Thus m0≤m<λ, and m0<λ since 4λ³/(1+λ)²>λ³.
+
+At fixed Q the stationary equations give
+
+    a(m)=m+Q/(2m²)-Q/2,       a'(m)=1-Q/m³<0.
+    a(m0)=f(m0),              a(λ)=(3λ-Q)/2.
+
+This proves the a-range and the sharp product cap. The lower endpoint is approached by taking m→λ from below, with D=4m³/Q and D≥(1+m)².
+
+Subtracting the height equations yields H-J=2m(1-m)(u-v)/D. In particular
+
+    B(m)=Q(1-m)²/m - Q²(1-m²)²/(4m⁴)
+        =(a-m)(f(m)-a).
+    B'(m)=Q(1-m²)/m² · (Q/m³-1).
+
+The chain rule gives dB/da=−(Q/m²−Q). As m increases from m0 to λ, Q/m²−Q decreases strictly from Q/m0²−Q to λ−Q. Integration from a to a0, using B(m0)=0, proves both skew secants including strictness.
+
+For the chord, substitute d=1-a and the expression for B to obtain
+
+    C=(1-m)²(1-Q/m²)=(1-m)²(1-4m/D).
+
+Since D<4, C<(1-m)³. For fixed C>0 and any feasible m, Q=m²(1-C/(1-m)²); its derivative is 2m[1-C/(1-m)³]>0 throughout m<1-C^(1/3). Hence Q<(1-C^(1/3))³, proving the claimed chord cap. Equivalently, 1-Q-C>0 and (1-Q-C)³>27QC: set x=Q^(1/3), y=C^(1/3) and use (x+y)³=Q+C+3xy(x+y). If x+y<1 then 1-Q-C>3xy; conversely if 1-Q-C>3xy then (x+y)³<1+3xy(x+y-1), whose difference factors as (x+y-1)((x+y)²+(x+y)+1-3xy); the second factor is positive. Equality in the limit D→4 gives Q=m³, C=(1-m)³, proving sharpness in the relaxed closure.
+
+### Exact compatibility without the quadratic discriminant
+
+Conversely let H,J>0, 0<a<1, Q=HJ<1, B=(H-J)², and define m0,λ as above. If the a-range holds, the cubic
+
+    2m³-(2a+Q)m²+Q=0
+
+has exactly one root m in [m0,λ), by the strict monotonicity of a(m). At this root the single remaining compatibility equation is B=(a-m)(f(m)-a). Indeed set D=4m³/Q. Then (1+m)²≤D<4, and choose u,v from
+
+    u+v=√(D-(1-m)²),
+    u-v=sign(H-J)√(D-(1+m)²).
+
+If H=J the compatibility equation forces D=(1+m)² (since a-m>0), so the second square root vanishes. Otherwise the sign specifies the orientation. The reconstructed u,v are positive, with product m. Their generated heights have product Q and squared difference B with correct ordering, hence are H,J. Their generated a also agrees. This is a necessary-and-sufficient scalar compatibility test for the displayed relaxed stationary equations, not sufficient for geometric containment, contact order, or global optimality.
+
+### A rational obstruction missed by the old coarse product test
+
+Take H=J=49/1000, a=1/5. Then Q=2401/1000000, and A13's necessary inequality 27Q(1-a²)<8a³ holds (0.06223392<0.064). But Q>4(2/25)³/(1+2/25)², so m0>2/25. Since f is strictly increasing on (0,1), a0>f(2/25)=146/675>1/5. Hence (λ−Q)(a0−a)>0=B: the new skew secant excludes these rational data. This example is synthetic stationary data, not a proposed polygon.
+
+## Integration into central residual
+
+The exact-integer interval checker [heptagon_central135.cpp](../sims/heptagon_central135.cpp) (source blob bff2631f5ae4b4645adb2bd3b23eb089240e49b5) inherits A141's peak/interval primitives from exact blob 99efe96d01c0275b1b7a290176d275bb2f14c66e. It includes the caps and skew secant, then brackets the unique stable cubic root by monotone interval bisection and tests the residual compatibility. It also exploits the far-contact equation's monotonicity and avoids normalizing the L edge until the unnormalized support/order tests have been applied. No sampled point is used to exclude a closed interval.
+
+Push-triggered strict C++17/UBSan replay on ci/agent135: [commit 826cb522](https://github.com/FlareZ123/sniper/commit/826cb5223ebf34f87e525da7637d56b66d44433e), [Actions run 49610776872](https://github.com/FlareZ123/sniper/actions/runs/49610776872), head matched, queued at publication. Local compilation succeeded against transcribed A141 arithmetic/geometry definitions; a bounded 100,000-visit shard-7 exploration stopped at its cap (depth 62); it did not cover the shard. The full cover remains unproved. Near-coincident peak parameter boxes are the main difficult region observed. The exterior common-W and distinct-free-contact cases remain separate. The heptagon 8-versus-9 question is open on this evidence.
+
+Dependencies: [A13 singleton reduction](perimeter-heptagon-central-singletons-agent13.md), [A141 wrong-contact reduction](perimeter-heptagon-central-wrong-contact-agent141.md), [A141 shared-far exclusion](perimeter-heptagon-central-shared-far-exclusion-agent141.md). Independent review and exact CI replay pending.
