@@ -1,0 +1,24 @@
+name: Agent 91 marked cubic auxiliary regression
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - problems/degree-monotone-saturation-uniform-linear/sims/marked_cubic_aux_agent91.py
+      - .github/workflows/agent91-marked-cubic.yml
+
+permissions:
+  contents: read
+
+jobs:
+  marked-cubic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Verify the marked cubic suppression equivalence
+        run: python problems/degree-monotone-saturation-uniform-linear/sims/marked_cubic_aux_agent91.py
