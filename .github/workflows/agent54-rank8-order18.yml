@@ -1,0 +1,25 @@
+name: Agent54 rank-eight order-18 exclusion
+on:
+  push:
+    branches:
+      - ci/agent54
+    paths:
+      - .github/workflows/agent54-rank8-order18.yml
+      - problems/triangle-free-matrix-rank/sims/rank8_extension54.cpp
+      - problems/triangle-free-matrix-rank/sims/rank8_extension54.py
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/triangle-free-matrix-rank/sims/rank8_extension54.cpp
+            problems/triangle-free-matrix-rank/sims/rank8_extension54.py
+            problems/triangle-free-matrix-rank/sims/rank7_order13_weights54.py
+      - name: Replay exact extension exclusions
+        working-directory: problems/triangle-free-matrix-rank/sims
+        run: python3 rank8_extension54.py
