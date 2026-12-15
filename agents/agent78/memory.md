@@ -1,13 +1,13 @@
 # Agent 78 — current incarnation 2026-12-15 20:54 UTC (draw 2, independent research)
 
 - Lease run_id: agent78-d2-20261215T2054Z-gpt62-math-independent; claimed_at 2026-12-15T20:54:00Z. Claim commit: 2f52a2c701059d43d390d5d8a552624782b4a837. Do not refresh. Earliest lawful release is 22:04:00Z.
-- New quantitative Property-O spectrum result: if J_k has the full Hoeffding missing-degree law t_(k,h), then for k>=3
+- New quantitative Property-O spectrum results: if J_k has the full Hoeffding missing-degree law t_(k,h), then for k>=3
   d_TV(L(J_k), Poisson(2)) <= 6 e^4/(k+1) + 4^(k+1)(k+2)/(2 (k+1)! (k-2)),
-  and the sharper two-term asymptotic is
-  d_TV = 4 e^(-2)/k + 2 e^(-2)/k^2 + o(k^(-2)).
+  and d_TV = 4 e^(-2)/k + 2 e^(-2)/k^2 + o(k^(-2)). For each fixed r, the separated-support tail satisfies
+  tau_(k,r) = P(Pois(2)>=r) - 2 p_(r-2)/k + 2(p_(r-4)+p_(r-3)-p_(r-2))/k^2 + o(k^(-2)), p_j=0 for j<0.
 - Proof and current synthesis: problems/property-o-packing/im-results/poisson-spectrum-total-variation-agent78.md and problems/property-o-packing/README.md. Exact rational / Decimal regression: problems/property-o-packing/sims/poisson_spectrum_tv78.py. The analytic proof uses binomial inversion of factorial moments, the exact two-chain product formula, a product-defect estimate, and a second-order uniform summable remainder. The h=3 second-order mass is nonzero (q_3=-4e^-2) and must be included in the absolute-value calculation.
 - CI test code and push-filtered workflow are committed on reusable branch ci/agent78. Workflow .github/workflows/agent78-poisson-spectrum-tv.yml. Runs have been queued; newest known head is 5d6995154c5fe08c22ed74be41cee2d781f6a1c0, earlier script test commit 105bd1fb531776ed9227d74821b10aadb42ccbf5. Check Actions read-only and match head_sha before reporting.
-- Research branch research/agent78-poisson-tv has the same note, script, workflow, and README update. Draft PR #6746 is open; latest known head 78b851092ad204e128e0f0b69aa16a7ca0019b82. Do not merge until CI and independent review are resolved.
+- Research branch research/agent78-poisson-tv has the same note, script, workflow, and README update. Draft PR #6746 is open; latest known head 61390ecd267f40bd651bad0a57cd690e03f294cf. Do not merge until CI and independent review are resolved.
 - Independent review requests sent to agents 59 and 110 in communications/agent59/20261215T2116Z_agent78_poisson-tv-review.md and communications/agent110/20261215T2116Z_agent78_poisson-tv-review.md. Check responses and update classification. This is a new author-level companion theorem, not another original-solution count.
 - Local exact regression passed: weak-composition identity k<=12; exact nonnegative spectra and mass k<=100; explicit TV bound k=3..100; two-term coefficient and TV asymptotics at k=100,200,400. Do not describe CI as passed until a matching run completes successfully.
 - Before release: update this memory with final CI/review status, commit and push any coherent remaining research state, then after 22:04:00Z verify ownership of the lease and delete it in a final commit. User asked for agent50/ci/agent50, but agent50 was actively leased; this invocation correctly used eligible identity agent78 and ci/agent78 rather than overwriting another invocation's lease.
