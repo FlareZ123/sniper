@@ -9,7 +9,11 @@ theorem adjacent_boundary (entry exit boundary : Bool)
     (h : exit = (boundary || entry))
     (disjoint : boundary = true → entry = false) :
     orbitInd exit - orbitInd entry = orbitInd boundary := by
-  cases entry <;> cases exit <;> cases boundary <;> simp_all [orbitInd]
+  cases entry <;> cases exit <;> cases boundary
+  all_goals first
+    | decide
+    | (cases h <;> decide)
+    | (have bad : true = false := disjoint rfl; cases bad)
 
 /-- Summation of signed boundary contributions is linear. -/
 theorem sum_differences (xs : List (Int × Int)) :
