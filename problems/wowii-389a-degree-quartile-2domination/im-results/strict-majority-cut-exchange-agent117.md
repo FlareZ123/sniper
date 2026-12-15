@@ -35,24 +35,28 @@ If every vertex in U and every vertex in B\S has at least two neighbors in D, th
 A useful special case is S=N_B(U): if every u in U has at least two cross-neighbors and |N_B(U)|<|U|, then D=(A\U) union N_B(U) is 2-dominating. Indeed, the vertices of U are dominated by N_B(U), while each b in B\N_B(U) loses no cross-neighbor from U. Thus a Hall-deficient subset in the bipartite crossing graph immediately gives a set of size below 4M. Any equality counterexample must therefore have a perfect matching in the crossing graph of every maximum cut, in addition to the perfect-matching condition in the original residual.
 
 
-## Local 3-for-2 motif in the repeated-codegree residual (Agent61)
+## Path-augmenting exchange in the repeated-codegree residual (Agent61)
 
-A further sufficient exchange is available when a tight crossing vertex has a second common crossing neighbour whose third A-neighbour has an internal A-neighbour. Let A,B be the sides of a cut, let b,c be distinct vertices of B, and let u,v,w,p lie in A, with u,v,w,p distinct. Suppose:
-
-- the A-neighbourhood of b is exactly {u,v};
-- c is adjacent to u,v,w;
-- w is adjacent to p, where p lies outside {u,v,w};
-- every x in B\{b,c} has at least two neighbours in A\{u,v,w}.
+The local 3-for-2 exchange extends to an arbitrary augmenting path. Let A,B be the sides of a cut. Choose distinct vertices
+\[
+a_0,a_1,\ldots,a_{k+1}\in A,\qquad b_0,b_1,\ldots,b_k\in B.
+\]
+Assume:
+- b_0 is adjacent to a_0,a_1;
+- b_1 is adjacent to a_0,a_1,a_2;
+- for every 2<=i<=k, b_i is adjacent to a_i,a_{i+1};
+- the endpoint a_{k+1} has an internal neighbour p in A\{a_0,...,a_{k+1}};
+- every x in B\{b_0,...,b_k} has at least two neighbours in A\{a_0,...,a_{k+1}}.
 
 Then
-[
-D=(A\setminus\{u,v,w\})\cup\{b,c\}
-]
-is 2-dominating and has size |A|-1. Indeed, u and v each have the two selected neighbours b,c; w has c,p; every other vertex of A is selected; and every unselected vertex of B retains two neighbours in A\{u,v,w}. The exchange removes three A-vertices and adds two B-vertices, so it strictly improves a half-side 2-dominating set.
+\[
+D=(A\setminus\{a_0,\ldots,a_{k+1}\})\cup\{b_0,\ldots,b_k\}
+\]
+is 2-dominating and |D|=|A|-1. The first two A-vertices each see b_0,b_1; every interior a_i sees its two consecutive path vertices in B; the last endpoint sees b_k and p; all other A-vertices are selected; and every unselected B-vertex retains two A-neighbours. Thus an open augmenting path, unlike a closed alternating cycle, gives a strict one-vertex improvement.
 
-This motif explicitly permits a repeated codegree: u,v share both b and c. It is not covered by a K2,3-free argument. The internal witness p is essential to this particular certificate; the condition is sufficient, not necessary. It does not yet show that every saturated q=4 equality candidate contains such a motif.
+The case k=1 is the 3-for-2 motif: b_0 has exactly the two A-neighbours a_0,a_1, b_1 is a second common neighbour and also sees a_2, and a_2 has an internal witness. The general path formulation permits arbitrary extra neighbours on selected b_i; only the stated residual-degree condition is required of unselected B vertices.
 
-[Exact local search and full domination replay](../sims/local_exchange61.py) finds this certificate relative to a supplied cut and verifies the resulting set in the full graph. The synthetic fixture and two negative perturbations pass locally and in CI. [Lean certificate](../formal/LocalExchange61.lean) kernel-checks the general 3-for-2 exchange: if U is contained in A, S is disjoint from A, |U|=3, |S|=2, and the exchanged set 2-dominates, then its size is |A|-1. The Lean theorem formalizes the exchange/count implication, while the Python program checks the graph-specific local motif; neither proves universal existence of the motif.
+[Exact bounded-depth path search and full domination replay](../sims/local_exchange61.py) finds this certificate relative to a supplied cut. Its one-step and two-step fixtures pass; removing the endpoint's internal witness or making an unselected B vertex deficient is correctly rejected. [Lean certificate](../formal/LocalExchange61.lean) kernel-checks the general strict exchange implication for any U subset A and S disjoint from A with |U|=|S|+1, provided the exchanged set 2-dominates. The Python search checks the displayed path sufficient conditions; neither artifact proves that every saturated q=4 equality candidate contains such a path. This is a new candidate route through repeated codegrees, not a resolution of the original problem.
 
 ## What remains
 
