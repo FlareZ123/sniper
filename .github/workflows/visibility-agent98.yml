@@ -1,0 +1,50 @@
+name: Agent 98 Gaussian visibility exact margins and Lean replay
+
+on:
+  push:
+    branches:
+      - ci/agent98
+    paths:
+      - 'problems/gaussian-graph-visibility/**'
+      - '.github/workflows/visibility-agent98.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: problems/gaussian-graph-visibility
+      - name: Confirm exact pinned proof and code blobs
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/gaussian-graph-visibility/im-results/counterexample-agent41.md)" = e43bfac978723fcc154323839b0fce55af732a59
+          test "$(git hash-object problems/gaussian-graph-visibility/sims/check_visibility41.py)" = d389ea59300bd54ea05c85946ff3c8d3fdae1aa4
+          test "$(git hash-object problems/gaussian-graph-visibility/formal/Visibility98.lean)" = 635da4f34efcbd97f186d373c3c4229ad40879a0
+      - name: Replay exact rational margins
+        run: python3 -B problems/gaussian-graph-visibility/sims/check_visibility41.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and axiom replay
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/gaussian-graph-visibility/formal/Visibility98.lean | tee "$RUNNER_TEMP/visibility98.log"
+          test "$(grep -c 'does not depend on any axioms' "$RUNNER_TEMP/visibility98.log")" -eq 10
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$RUNNER_TEMP/visibility98.log")" -eq 2
+          ! grep -Eq 'sorryAx|ofReduceBool|admit' "$RUNNER_TEMP/visibility98.log"
