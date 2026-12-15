@@ -1,0 +1,22 @@
+name: Agent 130 actual orders 23 and 24 degree-five certificate
+on:
+  push:
+    branches: [ci/agent130]
+    paths:
+      - 'problems/dual-server-nordhaus-gaddum/sims/order24_degree5_agent130.py'
+      - '.github/workflows/agent130-order24-degree5.yml'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 146b378faa6a2904b96d2de519213e08b98bc1bb
+          persist-credentials: false
+      - name: Replay actual-order trace and small-anchor certificates
+        run: |
+          cd problems/dual-server-nordhaus-gaddum/sims
+          python3 order24_degree5_agent130.py
