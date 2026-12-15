@@ -48,6 +48,7 @@ The standalone Lean file `im-results/lucas_integer_trace_certificates_agent27.le
 2. Seek a structural description of the degree-one factors of (E_p) and the vanishing condition for their next (p)-adic digit. The heuristic expects the depth-three events to arise mainly from (f_j^*=1).
 3. Separate the two conjectural mechanisms: infinitude of depth-three rows versus uniform finiteness of depth-four rows. Avoid treating the Fibonacci/Wall–Sun–Sun trace as representative of all rows; the source already exhibits depth-three rows at other traces.
 4. Formalize the integer recurrence and the finite modular certificates in Lean. The p-adic canonical-lift and infinitude arguments require additional mathematics beyond these finite checks.
+5. The cited Voloch 1999 theorem applies to (f(z,w)=zwH(z,w)): it is irreducible, degree 3, and non-binomial modulo every odd prime, so there are at most (9p) torsion pairs of depth at least two for each (p>11). This is only a fixed-prime bound, growing with (p); see `im-results/voloch-bound-specialization-agent27.md`. It does not imply the global finiteness in part (b).
 
 ## Verification boundary
 
