@@ -44,17 +44,20 @@ theorem stationary_height_product
     leftHeight u v * rightHeight u v
       = 4 * (u * v)^3 / ((1 + u^2) * (1 + v^2)) := by
   unfold leftHeight rightHeight
+  have hu2 : 1 + u^2 ≠ 0 := by positivity
+  have hv2 : 1 + v^2 ≠ 0 := by positivity
+  field_simp [hu2, hv2]
   ring
 
 /-- The stable-singleton inequality forces a strict lower bound on
     the product of the two contact heights. -/
 theorem stable_height_product_lower_bound
-    (u v : ℝ)
-    (hstable : (1 + u^2) * (1 + v^2) < 4)
-    (hprod : 0 < (u * v)^3) :
+    (u v : ℝ) (hu : 0 < u) (hv : 0 < v)
+    (hstable : (1 + u^2) * (1 + v^2) < 4) :
     (u * v)^3 < leftHeight u v * rightHeight u v := by
   rw [stationary_height_product]
   have hden : 0 < (1 + u^2) * (1 + v^2) := by positivity
+  have hprod : 0 < (u * v)^3 := by positivity
   rw [lt_div_iff₀ hden]
   have hm := mul_lt_mul_of_pos_left hstable hprod
   nlinarith [hm]
