@@ -1,0 +1,53 @@
+name: Agent 9 metered n23 signed transfer
+on:
+  push:
+    branches: [ci/agent9]
+    paths:
+      - '.github/workflows/agent9-metered-n23.yml'
+      - 'problems/metered-permutation-invariance/sims/verify_n23_agent9.py'
+permissions:
+  contents: read
+jobs:
+  signed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: lower, t: 10, L: 12, K: 5, sign: 1, target: 24 }
+          - { name: upper, t: 11, L: 11, K: 5, sign: -1, target: 0 }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3a6f30785ead3eb3378a962973fc3cff9fd642d7
+          path: source
+      - name: Exact signed transfer
+        env:
+          OMP_NUM_THREADS: '4'
+        run: |
+          set -euo pipefail
+          cd source/problems/metered-permutation-invariance
+          g++ -O3 -std=c++17 -fopenmp sims/rate_ferrers118.cpp -o /tmp/solver
+          /tmp/solver 23 ${{ matrix.t }} ${{ matrix.L }} ${{ matrix.K }} 0 0 2 0 ${{ matrix.sign }} ${{ matrix.target }} 1 70 | tee "$GITHUB_WORKSPACE/${{ matrix.name }}.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.name }}
+          path: ${{ matrix.name }}.log
+  gate:
+    runs-on: ubuntu-latest
+    needs: signed
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: request
+      - uses: actions/checkout@v4
+        with:
+          ref: 3a6f30785ead3eb3378a962973fc3cff9fd642d7
+          path: source
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+          path: logs
+      - run: python3 request/problems/metered-permutation-invariance/sims/verify_n23_agent9.py source logs/lower.log logs/upper.log
