@@ -58,7 +58,7 @@ jobs:
         run: |
           set -euo pipefail
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/franel-prime-power-valuation/sims/Franel3adic144.lean | tee p3-lean-output.txt
-          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' p3-lean-output.txt)" -eq 13
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' p3-lean-output.txt)" -eq 14
           ! grep -E 'sorryAx|ofReduceBool|admit' p3-lean-output.txt
       - name: Exact prime-3 lifting regression
         run: python3 problems/franel-prime-power-valuation/sims/verify_franel_3adic_rate144.py
