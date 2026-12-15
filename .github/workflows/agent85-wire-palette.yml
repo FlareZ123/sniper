@@ -1,0 +1,28 @@
+name: Agent85 nested wire palette replay
+on:
+  push:
+    branches:
+      - ci/agent85
+    paths:
+      - 'problems/finite-group-label-palette/sims/wire_sp_agent85.cpp'
+      - 'problems/finite-group-label-palette/sims/wire_verify_agent85.cpp'
+      - '.github/workflows/agent85-wire-palette.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile independent generator and verifier
+        run: |
+          cd problems/finite-group-label-palette/sims
+          g++ -O3 -std=c++17 wire_sp_agent85.cpp -o /tmp/wire85
+          g++ -O3 -std=c++17 wire_verify_agent85.cpp -o /tmp/wireverify85
+      - name: Exhaust closure and verify all transitions
+        run: |
+          /tmp/wire85 >/tmp/wire85.txt
+          head -1 /tmp/wire85.txt
+          sha256sum /tmp/wire85.txt
+          /tmp/wireverify85 /tmp/wire85.txt
