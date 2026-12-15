@@ -168,11 +168,28 @@ def check_endpoint_coefficient_ratio():
         bad_by_cap[C] = bad
     assert bad_by_cap[146] == list(range(547, 580))
     assert bad_by_cap[147] == []
+    boundary_margins = {}
+    for C in (146, 147):
+        reversed_coeffs = list(reversed(coeffs_by_cap[C]))
+        a0 = reversed_coeffs[0]
+        a1 = reversed_coeffs[1] - N*reversed_coeffs[0]
+        a2 = (reversed_coeffs[2] - (N-1)*reversed_coeffs[1]
+              + Q(N*(N-1), 2)*reversed_coeffs[0])
+        boundary_margins[C] = (
+            a1 - Q(N, C)*a0,
+            2*a2 - Q(N*(N-1), C**2)*a0)
+    assert boundary_margins[146][0] == Q(
+        -17430954701167495041317402167210016280344126569463777807161532851062911,
+        1824631729882801141417066490633763047693977681650686739570893007000)
+    assert boundary_margins[146][1] == Q(
+        -6777896307332184895791312514792024400918398925895263515453793596112921788268257976946222973528652635000253771416228861400280683854819788599,
+        12308100976466505463488553947966916006995316753234604811865792380303278208676272442112303733881233525542321195971416416542441712000000)
+    assert all(x >= 0 for x in boundary_margins[147])
     margin = 580*coeffs_by_cap[146][580] - Q(146, 147)*coeffs_by_cap[146][579]
     assert margin == Q(
         1272459693185227138016170358206331188465121239570855779922791898127592503,
         134110432146385883894154387061581584005507359601325475358460636014500)
-    print("endpoint coefficient-ratio cone: cap146 violates exactly k=547..579; exact k=579 margin verified; cap147 passes all k")
+    print("endpoint coefficient-ratio cone: cap146 violates exactly k=547..579; exact k=579 margin and boundary r=1,2 failures verified; cap147 passes all k")
 
 def check_derivative_cone():
     d, m, N = 9, 145, 580
