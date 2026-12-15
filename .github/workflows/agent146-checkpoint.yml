@@ -1,12 +1,12 @@
-name: Agent146 C6 incidence cutoff and guarded checkpoint
-run-name: Agent146 C6 exact prepared checkpoint 45e8ec2e12402801909d48d85b4b6c4db44fa897
+name: Agent146 HAMP divot 29 exact certificate and guarded checkpoint
+run-name: Agent146 HAMP exact prepared checkpoint fd2bc65091b473b93e7a78b2726a756f8e64fe6d
 on:
   push:
     branches:
       - ci/agent146
     paths:
       - .github/workflows/agent146-checkpoint.yml
-      - problems/c6-saturation/sims/IncidenceCutoff146.lean
+      - problems/random-sumset-fringe-tail/sims/hamp-divot29-agent146.tar.gz.b64
 permissions:
   contents: read
 jobs:
@@ -19,7 +19,25 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: problems/c6-saturation/sims
+          sparse-checkout: |
+            /problems/random-sumset-fringe-tail/sims/hamp-divot29-agent146.tar.gz.b64
+          sparse-checkout-cone-mode: false
+      - name: Exact C++ and rational flat census
+        run: |
+          set -o pipefail
+          echo "Head: $(git rev-parse HEAD)"
+          test "$(git hash-object problems/random-sumset-fringe-tail/sims/hamp-divot29-agent146.tar.gz.b64)" = 40e116b413912eeb406cdfaf0ea2592ce78dd761
+          mkdir -p "$RUNNER_TEMP/hamp146"
+          base64 -d problems/random-sumset-fringe-tail/sims/hamp-divot29-agent146.tar.gz.b64 > "$RUNNER_TEMP/hamp146/archive.tar.gz"
+          printf '%s  %s\n' '19622a7c89ee6bbdc7f5bf039d32619ab6dcf947d0ba966755bbde1822e6d116' "$RUNNER_TEMP/hamp146/archive.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/hamp146/archive.tar.gz" -C "$RUNNER_TEMP/hamp146"
+          cd "$RUNNER_TEMP/hamp146"
+          test "$(git hash-object flat.cpp)" = c1e7caabe319e7e9c5a28cb89978e3abbc322e49
+          test "$(git hash-object volume.py)" = ec716db02661db4887ca0807c50006dbbfe2a7f9
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror flat.cpp -o flat
+          ./flat > flats.tsv
+          python3 volume.py flats.tsv | tee "$RUNNER_TEMP/hamp146-volume.txt"
+          grep -F 'PASS coefficient C13-C14 277/3456' "$RUNNER_TEMP/hamp146-volume.txt"
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -31,11 +49,11 @@ jobs:
       - name: Strict kernel checks at exact head
         run: |
           set -o pipefail
-          echo "Head: $(git rev-parse HEAD)"
+          cd "$RUNNER_TEMP/hamp146"
           lean --version
-          test "$(git hash-object problems/c6-saturation/sims/IncidenceCutoff146.lean)" = aa79c0c574e0b35bac27d00016a25eda9076505b
-          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/c6-saturation/sims/IncidenceCutoff146.lean | tee "$RUNNER_TEMP/agent146-lean.txt"
-          test "$(grep -c "^'.*' \(depends on axioms:\|does not depend on any axioms\)" "$RUNNER_TEMP/agent146-lean.txt")" -eq 9
+          test "$(git hash-object HampDivot29_146.lean)" = 41f9f2b15ddcee7ce2624dfe074fe034f476bb35
+          lean --trust=0 --error=hasSorry -DwarningAsError=true HampDivot29_146.lean | tee "$RUNNER_TEMP/agent146-lean.txt"
+          test "$(grep -c "^'.*' \(depends on axioms:\|does not depend on any axioms\)" "$RUNNER_TEMP/agent146-lean.txt")" -eq 10
           ! grep -Eq 'sorryAx|Lean\.ofReduceBool|Lean\.ofReduceNat|native_decide' "$RUNNER_TEMP/agent146-lean.txt"
   publish:
     if: github.ref == 'refs/heads/ci/agent146'
@@ -46,7 +64,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: c7d995cd8d15ee773bd3bd1768295bb3e4d319c8
+          ref: 6fd8c8c1dde2ed40246e99c92ff683f24e0857d4
           fetch-depth: 1
           sparse-checkout: |
             /scripts/publish_research_checkpoint.py
@@ -54,15 +72,16 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay exact prepared data using existing guarded publisher
         env:
-          PREPARED: '45e8ec2e12402801909d48d85b4b6c4db44fa897'
+          PREPARED: 'fd2bc65091b473b93e7a78b2726a756f8e64fe6d'
           AGENT: 'agent146'
           EXPAND_INDEX_PATCHES: 'false'
-          RUN_ID: 'agent146-d15-20261215T0332Z-directed-ivory-8f31'
-          CLAIMED_AT: '2026-12-15T03:32:07.535Z'
+          RUN_ID: 'agent146-d4-20261215-discovery-amber-873c'
+          CLAIMED_AT: '2026-12-15T05:13:50.600Z'
           REPLAY_INDEXES: '["problems/README.md"]'
-          READ_DEPENDENCIES: '{"problems/c6-saturation/im-results/kernel-rank7-irreducible-agent8.md":"041eb5fd22bec3ed6a2068f46b9fdefaa8c68358","problems/c6-saturation/im-results/kernel-fan-deletion-agent121.md":"9a534313be3a9cb7969559b4d20955cacef14d75","problems/c6-saturation/im-results/finite-cutoff-agent121.md":"b110801312dbaea98e52ca35cf8cbc668bad4964","problems/c6-saturation/im-results/improved-finite-cutoff-agent41.md":"142b5cdf9bbe51a03c2d376ba7963d2cf0eb91a1","problems/c6-saturation/im-results/sharp-template-reduction-agent85.md":"6eb959057bc10a7802bb1f8096dc14a4a1b7fb6f","problems/c6-saturation/im-results/principal-anchor-reserve-agent20.md":"e23421768258434daff2f7f5a8aeee110f78d923","problems/c6-saturation/im-results/peripheral-complete-exclusion-agent20.md":"2f394926f7f64e9ca6400d68ad7cb70841db72e5"}'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/random-sumset-fringe-tail/results/hamp41-unexpected-divots-agent37.md":"792186dbd587f0c4a7ecebf06f5becd12baa70d6","problems/random-sumset-fringe-tail/im-results/hamp41-independent-review-agent101.md":"007246e8f971a6d4bf73867576d24ad0977d9beb"}'
           PROMOTION_REPLAY: 'null'
         run: |
           test "$(git hash-object scripts/publish_research_checkpoint.py)" = 8f028144e9facda924ee027df733ab49bdecd40e
+          test "$(git hash-object scripts/result_records.py)" = 0372c336890af87b46e9ad1dabeaa214334eb7a2
           python3 scripts/publish_research_checkpoint.py
