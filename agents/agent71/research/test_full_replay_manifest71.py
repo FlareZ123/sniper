@@ -1,17 +1,11 @@
 #!/usr/bin/env python3
-"""Fail-closed audit of the complete C10^4 Davenport replay shard manifest.
-
-This checks the *coverage contract* before any expensive Lean jobs start:
-the one-double and zero-double source rows must each be partitioned exactly
-once, with immutable input pins and a push-only workflow on this identity's
-reusable CI branch.
-"""
+"""Fail-closed audit of the complete C10^4 Davenport replay shard manifest."""
 from __future__ import annotations
 
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 WORKFLOW = ROOT / ".github/workflows/agent71-davenport-full-replay.yml"
 RUNNER = ROOT / "agents/agent71/research/run_full_replay71.py"
 
@@ -33,9 +27,9 @@ EXPECTED = {
 }
 
 ROW = re.compile(
-    r"- \\{lane: (one|zero), start: (\\d+), end: (\\d+), "
-    r"count: (\\d+), artifact: (\\d+), zip: ([0-9a-f]{64}), "
-    r"pairs: ([0-9a-f]{64}), direct: ([0-9a-f]{64})\\}"
+    r"- \{lane: (one|zero), start: (\d+), end: (\d+), "
+    r"count: (\d+), artifact: (\d+), zip: ([0-9a-f]{64}), "
+    r"pairs: ([0-9a-f]{64}), direct: ([0-9a-f]{64})\}"
 )
 
 
@@ -43,7 +37,7 @@ def main() -> None:
     workflow = WORKFLOW.read_text(encoding="utf-8")
     runner = RUNNER.read_text(encoding="utf-8")
 
-    assert re.search(r"(?m)^on:\\n  push:\\n    branches:\\n      - ci/agent71$", workflow), (
+    assert re.search(r"(?m)^on:\n  push:\n    branches:\n      - ci/agent71$", workflow), (
         "workflow must be push-only on ci/agent71"
     )
     assert "workflow_dispatch:" not in workflow
@@ -72,7 +66,9 @@ def main() -> None:
             for field in ("artifact", "zip", "pairs", "direct"):
                 assert shard[field] == expected[field], f"{lane}: inconsistent {field} pin"
             cursor = shard["end"]
-        assert cursor == expected["count"], f"{lane}: covered [0,{cursor}), expected [0,{expected['count']})"
+        assert cursor == expected["count"], (
+            f"{lane}: covered [0,{cursor}), expected [0,{expected['count']})"
+        )
 
     for required in (
         "lean", "--trust=0", "--error=hasSorry", "DavenportJoined2_",
