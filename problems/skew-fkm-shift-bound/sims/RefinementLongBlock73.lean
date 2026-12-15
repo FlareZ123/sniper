@@ -61,3 +61,65 @@ theorem three_blocks_sum_le_three_times_upper_bound {a b c K : Nat}
     (ha : a <= K) (hb : b <= K) (hc : c <= K) :
     a + b + c <= 3 * K := by
   omega
+
+
+theorem pair_surplus_crossmult {s t : Nat}
+    (hs : 1 <= s) (ht : 1 <= t) (hsum : 3 <= s + t) :
+    4 * (s + 1) * (t + 1) <= 3 * (t * (t + 1) + s * (s + 1)) := by
+  by_cases hs1 : s = 1
+  · subst s
+    have ht2 : 2 <= t := by omega
+    by_cases htEq : t = 2
+    · subst t
+      norm_num
+    · have ht3 : 3 <= t := by omega
+      have hmul : 3 * t <= t * t := Nat.mul_le_mul_right t ht3
+      have hmul' : 9 * t <= 3 * (t * t) := Nat.mul_le_mul_left 3 hmul
+      have hlin : 5 * t + 2 <= 9 * t := by omega
+      have hcore : 5 * t + 2 <= 3 * (t * t) := by omega
+      calc
+        4 * (1 + 1) * (t + 1) = 8 * t + 8 := by omega
+        _ <= 3 * (t * t) + 3 * t + 6 := by omega
+        _ = 3 * (t * (t + 1) + 1 * (1 + 1)) := by
+          simp [Nat.mul_add, Nat.add_mul, Nat.mul_assoc]
+  · have hs2 : 2 <= s := by omega
+    by_cases ht1 : t = 1
+    · subst t
+      by_cases h : s = 2
+      · subst s
+        norm_num
+      · have hs3 : 3 <= s := by omega
+        have hmul : 3 * s <= s * s := Nat.mul_le_mul_right s hs3
+        have hmul' : 9 * s <= 3 * (s * s) := Nat.mul_le_mul_left 3 hmul
+        have hlin : 5 * s + 2 <= 9 * s := by omega
+        have hcore : 5 * s + 2 <= 3 * (s * s) := by omega
+        calc
+          4 * (s + 1) * (1 + 1) = 8 * s + 8 := by omega
+          _ <= 3 * (s * s) + 3 * s + 6 := by omega
+          _ = 3 * (1 * (1 + 1) + s * (s + 1)) := by
+            simp [Nat.mul_add, Nat.add_mul, Nat.mul_assoc]
+    · have ht2 : 2 <= t := by omega
+      have hst : 2 * (s * t) <= s * s + t * t := by
+        by_cases h : s <= t
+        · have h1 : s * s <= s * t := Nat.mul_le_mul_left s h
+          have h2 : s * t <= t * t := Nat.mul_le_mul_right t h
+          omega
+        · have h : t <= s := by omega
+          have h1 : t * t <= t * s := Nat.mul_le_mul_left t h
+          have h2 : t * s <= s * s := Nat.mul_le_mul_right s h
+          omega
+      have hmul1 : 2 * s <= s * t := Nat.mul_le_mul_left s ht2
+      have hmul2 : 2 * t <= s * t := Nat.mul_le_mul_left t hs2
+      have hsum2 : s + t + 4 <= 2 * (s * t) := by omega
+      have hmid : 4 * (s * t) + s + t + 4 <= 6 * (s * t) := by omega
+      have hst3 : 6 * (s * t) <= 3 * (s * s) + 3 * (t * t) := by
+        have h := Nat.mul_le_mul_left 3 hst
+        simpa [Nat.mul_add, Nat.mul_assoc] using h
+      have hfinal : 4 * (s * t) + s + t + 4 <= 3 * (s * s) + 3 * (t * t) := by omega
+      calc
+        4 * (s + 1) * (t + 1) = 4 * (s * t) + 4 * s + 4 * t + 4 := by
+          simp [Nat.add_mul, Nat.mul_add, Nat.mul_assoc]
+          omega
+        _ <= 3 * (s * s) + 3 * (t * t) + 3 * s + 3 * t := by omega
+        _ = 3 * (t * (t + 1) + s * (s + 1)) := by
+          simp [Nat.mul_add, Nat.add_mul, Nat.mul_assoc]
