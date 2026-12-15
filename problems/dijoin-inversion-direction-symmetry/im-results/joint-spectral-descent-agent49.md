@@ -186,3 +186,91 @@ where NilMax is A132/A117's exact maximum invariant-subspace count over nilpoten
 the A132 Hermitian highest-layer recurrence. (If the chain cap is at least the whole field dimension one may use the old semisimple upper bound.) Maximize products over all dimension partitions and retain the independent exact binary/quad-primary factors. This only tightens the old pointwise integer bound; all incidence denominators and rank census capacities are unchanged.
 
 [spectral_full49.py](../sims/agent49/spectral_full49.py) implements the exact full-spectrum upper count using the imported A132 rank-map and group-order arithmetic. [test_full_spectrum49.py](../sims/agent49/test_full_spectrum49.py) searches for literal simultaneous borders through dimension 3 exhaustively and higher dimensions by deterministic samples, and compares the new integer caps with the old cap at small sizes. [run_marked_spectral49.py --full-spectrum](../sims/agent49/run_marked_spectral49.py) enables the extension. Initial push test commit [2a29d51](https://github.com/FlareZ123/sniper/commit/2a29d51bf70bfb4c04cb54c3f81f96462e1bd5a4) targets order-45 sharp ranks 82..90 and the diagnostic. This is a new analytic all-dimensional theorem with an executable counting refinement, pending independent review and completed CI. No finite existence improvement claimed from partial ranks.
+
+## 7. Perpendicular-witness Schur reduction and exact radical-rank incidence
+
+This is a further analytic reduction, applicable to arbitrary bilinear forms with prescribed symplectic polar form. It combines the external perpendicular-witness idea of the earlier A38 argument with a rank deduction on the intersection with the perturbation space and the spectral extension bounds above. In particular it can improve the correction budget even for coisotropic perturbation spaces, where quotienting by perpendicular vectors alone gives no such improvement.
+
+Let V have dimension 2n, W dimension d, R=rad(Omega|W) dimension r, c=2n-d, m=(d-r)/2, h+h^T=Omega|W, a=nullity h, and C=ker_left(h) intersect ker_right(h) dimension s. Thus C<=R. Let L be a graph Lagrangian (transverse to the fixed vertical Lagrangian). Put U=L intersect W, t=dim U. The badness inequality is
+
+    rank(h|U) <= 2t-d+g-1.
+
+Write B=rad(h|R), and rho=rank(h|R)=r-dim B; C<=B. The restriction h|R is symmetric because R is polar radical. Record also whether its nonsingular quotient is alternating. Suppose for all nonbinary lambda we have k_lambda-c<=K, where k_lambda=nullity(h+lambda Omega|W).
+
+### 7.1. Reduction at an external witness
+
+The annihilator identity gives dim(L intersect W^perp)=n-d+t. Since rank(h|U)>=0, every bad L has at least
+
+    kappa=max(0,ceil((c-g+1)/2))
+
+dimensions in W^perp. Fix a z-space Z<=W^perp, isotropic, and consider only bad L containing Z. Write A=Z intersect W=Z intersect R, j=dim A, i=dim(A intersect C), and b=rank(h|A). Choose a nonsingular b-dimensional complement A_0 to rad(h|A) in A. Because A_0<=R, h pairs symmetrically with A_0. Its nonsingularity gives an orthogonal direct sum for h on W,
+
+    W=A_0 direct_sum W_1,     h=h|A_0 orthogonal_sum h_1,
+
+which is also a polar-orthogonal sum (A_0 is polar zero). This splitting is by basis choice, not a rank correction.
+
+Choose a complement W_0 to A intersect W_1 in W_1. It identifies with the image W' of W in the symplectic quotient V'=Z^perp/Z. Put h'=h|W_0. These choices depend only on Z and h, not on L. The dimensions are
+
+    n'=n-z,  d'=d-j,  r'=r-j,  c'=c-2z+j.
+
+The quotient L'=L/Z has intersection U'=U/A with W', of dimension t'=t-j. Since A<=U, the orthogonal direct sum on W restricts to U. The rank on U is at least b plus the rank of the restriction to its W_0 component. Thus
+
+    rank(h'|U') <= rank(h|U)-b <= 2t'-d'+g'-1,
+    g'=g+j-b.
+
+In particular the full ambient correction budget for the quotient is
+
+    c'+g'-1 = c+g-1-2(z-j)-b.                                  (7)
+
+This is the extra Schur deduction b in addition to the usual perpendicular deduction 2(z-j). It does not require A to be h-null.
+
+The removal of A_0 leaves all pencil nullities unchanged (the summand h|A_0 is nonsingular and its polar part zero). Next remove the i common-kernel directions inside A intersect W_1; they are zero rows and columns in every pencil and their removal subtracts i from every nullity. The remaining j-b-i deletions of principal rows/columns change nullity by at most j-b-i. Choosing W_0 as a complement does not change this argument. Hence
+
+    max(0,a-j+b) <= a' <= a+j-b-2i,
+    k'_lambda <= k_lambda+j-b-2i,
+    k'_lambda-c' <= K+2(z-i)-b.                                (8)
+
+By the simultaneous-border theorem the quadratic cap after full extension is at most K'=max(0,K+2(z-i)-b); the other-primary chain cap is at most max(1,K'). The binary interval in (8) may be clipped to the geometrically possible interval [0,(d'+r')/2]. The same formula can be applied *after* joint kernel witnesses, since their spectral invariant k_lambda-c is exactly preserved; common-kernel metadata can be bounded conservatively when only intervals survive.
+
+If the vertical Lagrangian meets Z nontrivially, no graph L contains Z. Otherwise the image of its intersection with Z^perp is a vertical Lagrangian of V'. For any graph L containing Z, a vector of L' in that image lifts to a vector of L in the original vertical, so it is zero. Conversely quotienting gives an injection of the original graphs containing Z into quotient graphs. Thus the usual symmetric-graph upper counts apply to L', not merely counts of all Lagrangians.
+
+### 7.2. Exact witness counts with radical restriction type
+
+Let e=dim(A intersect B), so j-e is the dimension v of its projection into the nonsingular symmetric quotient R/B of dimension rho. The number of j-spaces A<=R with these i,e and b is
+
+    G(s,i) G(r-rho-s,e-i) 2^((e-i)(s-i))
+      * T(rho,type,v,b) * 2^(v*(r-rho-e)),                      (9)
+
+where G is the binary Gaussian coefficient and T counts v-spaces of restriction rank b in a nonsingular symmetric space of the indicated type.
+
+Here is an exact formula for T. Let p=v-b. First choose the radical P of the v-space, a totally h-isotropic p-space. The quotient P^perp/P is nonsingular symmetric of dimension rho-2p; record its alternating/nonalternating type tau. Then choose a nonsingular b-space in that quotient. The inverse image has dimension v and radical exactly P, so this is bijective. Therefore
+
+    T(rho,type,v,b) = sum_tau I_sym(rho,type,p,tau)
+                              * N_sym(rho-2p,tau,b).
+
+The refined isotropic counts I_sym are the same as the exact A49 active-radical counts: in alternating dimension rho use I(rho/2,p) and alternating quotient. In odd nonalternating dimension use I((rho-1)/2,p) and nonalternating quotient. In even nonalternating dimension use I((rho-2)/2,p-1) for alternating quotient and 2^p I((rho-2)/2,p) for nonalternating quotient. Here I counts isotropic subspaces of a symplectic space; impossible indices contribute zero. This follows by the canonical vector of the symmetric form: in the even nonalternating case it lies in its own perpendicular, and the quotient type is alternating precisely when P contains it. In the odd case that vector is anisotropic.
+
+To compute N_sym(D,tau,b), sum over possible types tau_1,tau_2 of a nonsingular b-space and its nonsingular orthogonal complement of dimension D-b, with their orthogonal sum having type tau. Each type pair is one orbit, by concatenating isometries of the summands. Its cardinality is
+
+    |O(D,tau)| / (|O(b,tau_1)| |O(D-b,tau_2)|).
+
+Use the exact symplectic group order for alternating type, and the binary nonalternating orthogonal order used by A132 for nonalternating type. Dimension zero has only alternating type. These formulas also prove (9): choose A intersect B by its intersection with C, choose its projected subspace of rank b, and choose its arbitrary graph lifts modulo A intersect B.
+
+Finally W^perp has radical R and nondegenerate quotient dimension c-r. For a fixed A there are
+
+    I((c-r)/2,z-j) * 2^((z-j)*(r-j))                           (10)
+
+isotropic z-spaces Z with Z intersect R=A. This follows by projecting to W^perp/R and taking arbitrary lifts modulo A. Multiplying (9) and (10), and summing e, gives an exact multiplicity M_z(j,i,b), with no independence assumption.
+
+### 7.3. Averaged upper count
+
+Let Q(n',d',r',g',lo,hi,K') be any valid graph upper count for the indicated nullity interval and nonbinary cap, for example the minimum of the A6 interval count, the simultaneous full-spectrum count, and the total number of symmetric graphs. For every integer 0<=z<=kappa, count pairs (L,Z) with L bad and Z a z-space in L intersect W^perp. Each L contributes at least G(kappa,z) pairs. The preceding quotient argument gives the upper count
+
+    floor( sum_(j,i,b) M_z(j,i,b) *
+       Q(n-z,d-j,r-j,g+j-b,max(0,a-j+b),a+j-b-2i,
+         max(0,K+2(z-i)-b))
+       / G(kappa,z) ).                                         (11)
+
+Take the minimum over z, including z=0. If rho/type is unknown, take the maximum of this minimum over all geometrically admissible rho/type, or include any independent active-radical cap by taking a minimum for each *same* profile. The rank budget (7) can drop even when W is coisotropic (r=c, so every external witness lies in R), provided its intersection has positive symmetric rank. In the totally h-null radical case b=0 this specializes to the perpendicular-witness incidence, still with the exact common-kernel intersection and denominator. In impossible profiles the quotient count is zero. This is an upper bound, not a lower count or an enumeration of realizable perturbations.
+
+Implementation and literal small-dimensional diagnostics are provided separately below. The proof of (7)--(11) is analytic and does not depend on a CI pass. No new finite size or original-count result is claimed.
