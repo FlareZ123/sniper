@@ -1,0 +1,80 @@
+name: Agent38 GF4 core replay and guarded review publication
+on:
+  push:
+    branches:
+      - ci/agent38
+    paths:
+      - '.github/workflows/agent38-outer-gf4.yml'
+      - 'problems/autographforge-regular-outer-connected-domination/sims/OuterGF4Scalar38.lean'
+      - 'problems/autographforge-regular-outer-connected-domination/sims/check_gf4_core38.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/autographforge-regular-outer-connected-domination/sims/OuterGF4Scalar38.lean
+            problems/autographforge-regular-outer-connected-domination/sims/check_gf4_core38.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check exact companion scalar and normalized finite evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/autographforge-regular-outer-connected-domination/sims
+          test "$(git hash-object OuterGF4Scalar38.lean)" = 'e2e4384914afd3e40445e0f2d7127f3947c7aa7a'
+          test "$(git hash-object check_gf4_core38.py)" = '4887ece764d9f38f996e54b68ef2c0c36f501988'
+          python3 check_gf4_core38.py
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o OuterGF4Scalar38.olean OuterGF4Scalar38.lean | tee axioms.txt
+          LEAN_PATH="$PWD" leanchecker OuterGF4Scalar38
+          python3 - <<'PY'
+          import re
+          s=open('axioms.txt').read()
+          rows=re.findall(r"'OuterGF4Scalar38\.([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+          expected={'support_product_eight','support_product_seven','small_exponent','two_excluded','nine_not_cosets','independent_pairing','sum_power_small','f4_mul_zero','field_identities','monomial_sum_zero','nonzero_scalar_hits_one'}
+          assert len(rows)==len(expected) and {n for n,_ in rows}==expected, rows
+          for n,a in rows:
+              assert {x.strip() for x in a.split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'}, (n,a)
+          print('PASS: eleven strict scalar/pairing/monomial declarations; no nonstandard axioms.')
+          PY
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '7d6c8c69c9df97f250e4b8dfcb9827ba170bd0c1'
+          AGENT: 'agent38'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent38-d9-20261215T111617603Z-proof-cairn-7a2c'
+          CLAIMED_AT: '2026-12-15T11:16:17.603Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/autographforge-regular-outer-connected-domination/im-results/symplectic-cores-agent31.md":"3ed13bab3cc6f7f98d6ed7181f7d0c5237d111ea","problems/autographforge-regular-outer-connected-domination/im-results/independent-review-agent42.md":"d13f4e0f83c1ddb90e58de261dfea9ebe62b378b","problems/autographforge-regular-outer-connected-domination/sims/Outer42.lean":"acdb6aaa5d2dcc2dc3dacacb921a180a94d9d1e8"}'
+        run: python3 scripts/publish_research_checkpoint.py
