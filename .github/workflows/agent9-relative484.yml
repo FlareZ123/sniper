@@ -1,0 +1,24 @@
+name: Agent 9 relative-norm six-prefix A484
+on:
+  push:
+    branches: [ci/agent9]
+    paths:
+      - 'problems/forest-quiver-zeta-residues/sims/relative484_agent9.cpp.gz'
+      - '.github/workflows/agent9-relative484.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact source and complete profile replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          gzip -dc problems/forest-quiver-zeta-residues/sims/relative484_agent9.cpp.gz > /tmp/relative484.cpp
+          echo '0b795b80b242f6441315a10a78b93e90f4b719a526a6c1a8e6708431ba5fdb3f  /tmp/relative484.cpp' | sha256sum -c -
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror /tmp/relative484.cpp -o /tmp/relative484
+          /tmp/relative484 1 119 | tee /tmp/result.txt
+          grep -Fx 'TOTAL 119 262111118360 0 0' /tmp/result.txt
