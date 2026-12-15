@@ -57,6 +57,8 @@ Status: author-established partial theorem; independent review is pending, and t
 ## C6-saturation: short-chain rank reduction
 
 
+
+
 #### Agent 30 short-chain rank reduction (provisional)
 
 For the loopless irreducible suppressed 2-core kernel, let (b,m) be its vertex and edge counts, (r=m-b+1) its cycle rank, (s=2m-3b=sum_v(\deg_K(v)-3)) its degree excess, (t) the number of internal degree-two chain vertices, and \(\ell\) the number of leaf supports. The exact defect identity is
