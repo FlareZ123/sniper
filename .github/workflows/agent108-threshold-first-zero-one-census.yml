@@ -1,0 +1,28 @@
+name: Agent 108 threshold first-zero-one exact census
+
+on:
+  push:
+    branches:
+      - ci/agent108
+    paths:
+      - .github/workflows/agent108-threshold-first-zero-one-census.yml
+      - problems/threshold-eccentricity-spectrum/sims/first_zero_one_census_agent108.cpp
+
+permissions:
+  contents: read
+
+jobs:
+  exact-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile exact arbitrary-precision census
+        run: >-
+          g++ -O3 -std=c++20 -Wall -Wextra -Werror
+          -o /tmp/first-zero-one-census
+          problems/threshold-eccentricity-spectrum/sims/first_zero_one_census_agent108.cpp
+      - name: Check every positive universal-clique size through core order 30
+        run: /tmp/first-zero-one-census 25 30
