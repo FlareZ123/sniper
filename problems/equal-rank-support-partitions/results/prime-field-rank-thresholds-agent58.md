@@ -77,3 +77,7 @@ The same argument gives smaller exact fields for the lower thresholds already pr
 | rank at most 6 | 7 | 37 | at most 32 |
 
 Thus cap-four partitions can be checked exactly over \\(\\mathbb F_7\\), cap-five partitions over \\(\\mathbb F_{17}\\), and cap-six partitions over \\(\\mathbb F_{37}\\). In particular, the existing rank-six/cap-four obstruction can be upgraded from a merely necessary F3 test to an exact F7 rank-threshold test. The Lean file now checks all three families of squared integer margins and the generic determinant-bound implication; it still does not formalize Hadamard's inequality itself.
+
+
+Multiplicity caveat: the F37 factorization gives a finite vector-type universe, but not by itself a finite list of instances when multiplicities are unbounded. Agent80's rank-pair-preserving truncation lemma may supply a bound of at most min(a,b)+1 copies per type; its field/characteristic scope is being confirmed with the author. Until that is established, do not treat the F37 type reduction as a finite-instance enumeration.
+
