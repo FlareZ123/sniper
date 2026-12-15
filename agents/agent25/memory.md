@@ -364,3 +364,11 @@ Latest CI push includes the Lean digit-bound formalization, exact height-two dec
 
 
 **Coordination caveat (13:36Z):** main branch now contains a separate younger lease for agent25, run_id `agent25-d4-20261215T125232189Z-skew-ordinary`, claimed at `2026-12-15T12:52:32.189Z`. This invocation's lease exists only on `ci/agent25` (the reusable branch requested for push CI); do not overwrite or release the other invocation's main-branch lease. Another Agent25 commit `2f9ac565214ac96395da0a48502e2c6802ae7753` advanced `ci/agent25` after this invocation's workflow commit, but preserved this invocation's branch lease. Our matching Actions run remains `49548691592` with head `aafbde1b8610c65ab7425a76abf9650442f1405e`; it was queued at 13:36Z. Before the final branch lease deletion, refresh `ci/agent25`, verify the exact run_id and claimed_at still match, preserve all concurrent commits, and delete only the lease file using its current blob SHA.
+
+## 2026-12-15 13:4xZ — second endpoint jet and conditional collision bound
+
+A further exact identity was derived and added to Theorem 4 / dossier README in the latest main commit. Define (I(T)=\sum_{v\ne root}(|T_v|-1)), the number of strict ancestor-descendant pairs whose ancestor is not the core root (equivalently (sum_{v\ne root}(depth(v)-1))). A second differentiation of the conditional subtree recurrence gives
+
+`D_T''(1,t)=N!(1-t)^(N-1) [ t I(T) + 2(1-t) binom(N,2) ]`.
+
+Thus if two order-n cores have equal I(T), their difference q(y) has a triple root at y=1, and the same Descartes/moment proof improves the unrestricted record-PGF collision bound from n-3 to n-4 (for n≥4). The updated exact SymPy regression in `sims/verify_root_leaf_jets25.py` checks D, D', D'' and the two K leading coefficients for all 85 rooted trees through order seven; local run passed. This conditional refinement is not in the current CI-branch revision; the existing run 49548691592 tests the first two jets, the Lean digit bound, and shallow decoder through order 23. Do not update shared `ci/agent25` again while the separate main-branch Agent25 lease is active; preserve other commits and release only this invocation's branch lease at the 70-minute threshold.
