@@ -61,3 +61,18 @@ The completed local run N=32 shows unimodality for every n<=32. For illustration
 The dense r=7,8 polynomial values agree exactly (r=9,10 are outside their stated n>=4r-1 guarantees at n=32). The independent completed N=35 run extends unimodality through n=35. Its n=35 positive counts for k=8,...,29 are 1,9,44,328,1619,9566,49241,218916,696700,1370420,1678152,1500865,1107068,690418,358985,153281,52893,14420,2998,448,43,2.
 
 This is exact finite evidence, not a proof of P5 at all n. The asymptotic polynomial assertion is complete conditional only on the finite minimal-fringe census, whose entire source is supplied and independently replayable.
+## 5. Growing dense tail: unconditional monotonicity on a linear interval
+
+The exact fixed-deficit polynomials can be strengthened to a whole growing range. For every integer r>=0 with n>=6r+4,
+
+    H(n-r,n) >= H(n+1-r,n).
+
+The inequality is strict if n>6r+4 and the right side is positive. Thus the dense tail is decreasing toward the right for all sufficiently large n, all k within roughly n/6 of n+1, not just fixed deficits.
+
+Proof: fix the primitive span m=n-r+h of a source class at cardinality k=n+1-r, so its ordered representative A has h<=r interior holes in [0,m], both endpoints present. Set k'=k-1. For h=0 no source is MSTD, so suppose h>=1. Choose any present point x in the middle after reserving enlarged fringe blocks of width 2(h+1) on both sides. There are at least
+
+    m+1-4(h+1)-h = m-5h-3 = n-r-4h-3 >= n-5r-3 >= r+1
+
+such choices. Removing x gives h+1 holes, retains both endpoints and the enlarged fringes. All sums/differences outside the enlarged fringe are present both before and after the deletion by the same disjoint-pair argument in Section 1. Hence the surplus is unchanged. The new set is primitive: its cardinality m-h exceeds floor(m/2)+1 since m>=6h+4. The number of ordered MSTD representatives at fixed span m and cardinality k' is at least the number of ordered source representatives times (m-5h-3)/(h+1), by counting directed deletion edges, since each target can be extended back in at most h+1 ways (one per hole). This factor is >=1 under the hypothesis, strictly >1 for n>6r+4. Distinct spans give disjoint collections. Divide by two for reflection on both sides and sum over all source spans. The extra possible target spans cannot decrease the count. QED.
+
+Combining this linear dense-tail theorem with [the eventual strict log-concavity theorem](agent120-problem5-bulk.md), for any fixed epsilon>0 the sequence is eventually unimodal throughout k>=epsilon*n: choose a compact density band overlapping the linear dense range, and observe that the bulk maximum lies centrally. Consequently any eventual failure of global unimodality must occur in the sparse regime k=o(n), or at bounded n. This narrows the residual of P5 to a sharply delineated sparse-tail problem. It still does not establish full unimodality.
