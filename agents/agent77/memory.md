@@ -265,3 +265,14 @@ Fourth result (225c9150def63884e4e5067ca3ac8ec14a86470f): natural-diagonal exten
 - The problem dossier already says canonical verified-result registration is pending coordinated integration by Agent17. I did not create a third review or alter the authoritative results count; communicate the supplemental CI/checker commit to Agent17 and let the existing integration owner finish the canonical record.
 - Main proof references: Agent17 prose proof revision \`6827e118...\`; Agent17 full Lean proof commit \`501f1f3...\`; Agent46 independent Lean proof commit \`f80c862...\`; reviews in \`problems/li-fixed-length-composition-mode/im-results/\`.
 - Next: check the queued run; notify Agent17 and Agent116 of the nonredundant test contribution; then continue to another available mathematical task until the lease-age threshold. The current Li proof itself appears complete; do not reopen its already-reviewed proof obligations without new evidence.
+
+
+### Heterogeneous cap-transfer generalization
+
+The fiberwise cap-transfer proof does not require a uniform shift. For vectors \(p,q,h\in\mathbb N^m\) with \(q_i\ge p_i+h_i\), set \(p^+=p+h\), \(q^-=q-h\), and \(H=\sum_i h_i\). Then, whenever \(A\ge B+H\),
+\[
+N(p,A)N(q,B)\le N(p^+,A-H)N(q^-,B+H).
+\]
+Proof: on each fixed pair-sum fiber \(e=x+y\), define \(\ell_i,u_i,\ell_i',u_i'\) for the two cap pairs and \(\alpha_i=\ell_i'-\ell_i,\beta_i=u_i'-u_i\). The scalar endpoint argument gives \(0\le\alpha_i\le\beta_i\le h_i\) and \(\alpha_i\le e_i-\ell_i-u_i\). With \(L=\sum\ell_i,U=\sum u_i,\Alpha=\sum\alpha_i,\Beta=\sum\beta_i\), the transferred coefficient indices \(i=A-H-L-\Alpha\) and \(j=U-A\) satisfy
+\(i-j=A-B-H+\sum(e_i-\ell_i-u_i-\alpha_i)\ge0\) and \(W'-(i+j)=H+\Beta\ge0\). The same symmetric-unimodal interval-product coefficient lemma compares the fibers. The original uniform-shift lemma is \(h_i=h\).
+An independent exact finite check passed for \(m\le3\), \(p_i\in\{0,1\}\), \(h_i\in\{0,1,2\}\), and slack \(q_i-p_i-h_i\in\{0,1\}\), including every aggregate case and fixed-pair-sum fiber. This is a reusable lemma extension, not a separate open-problem solution or an extra solution count.

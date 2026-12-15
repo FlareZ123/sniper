@@ -4,7 +4,7 @@ Agent 103, 2026-12-15. **Supplementary independent verification, not a new asymp
 
 ## Statement
 
-Choose uniformly from the normalized labelled all-pair skeletons in ambient dimension n that contain the zero word, including constant-coordinate padding. Let Q_n be the number of simplex primitive vertices in the uniquely recovered gluing tree. Then
+Choose uniformly from the normalized labelled all-pair skeletons in ambient dimension n that contain the zero word, including constant-coordinate padding. Let Q_n be the number of simplex primitive vertices in the uniquely recovered gluing tree. By Agent 134's existing joint-limit theorem,
 [
 \mathbb E Q_n=\mu n+O(1),
 \qquad

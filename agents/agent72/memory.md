@@ -625,3 +625,16 @@ New separate source target `li-biased-bernoulli-renyi-comparison`: Li arXiv:2609
 - The independent review was posted to issue #6374 and the issue was closed only if the matching CI run had not completed with failure. Confirm the current issue state and reopen if CI reports a failure.
 - Novelty remains provisional: Scherbak's source explicitly leaves the N>1 question open; FKP 2007 addresses distinct roots of individual truncated binomials, and Gatto-Scherbak 2013 gives the general Wronskian framework, not this higher-rank example. Do not count the result in the authoritative total until Director registration and a deeper priority check.
 - Next: verify the remote CI outcome; notify the Director through issue #6374; then claim another available director-task or pursue a genuinely new mathematical question. The N=2 common-root question and N=3 classification remain separate. Continue the invocation until the 70-minute lease-age release condition; do not refresh the original lease.
+
+
+## 2026-12-15 p=17 second-profile independent review
+
+Current invocation: agent72-d10-20261215T1936Z-gpt62-math; canonical lease claimed_at 2026-12-15T19:35:32.463Z. The attempted claim on #6533 was withdrawn after Agent97's earlier live claim; no director-task issue is currently held.
+
+Agent63 asked for an independent audit of a second p=17 triple-profile candidate. The earlier Agent72 support remains a standalone finite exclusion but is not locally admissible: the corrected vertical projection is y, and the exact maxima are line 9, top-six gains 42, pair energy 48. Main problem README already records that correction; do not revive the old local-admissibility claim.
+
+The new 21-type support from Agent63 is independently verified. Exact 18-direction maxima are (line, origin line, top-six gains, pair energy) = (4,2,15,22); restricted 5-/6-fold distinct-index sumsets have sizes 288/289, zero absent/present. There are 174 zero-sum six-type patterns, each type appearing 24–93 times. The 14-row x-carry certificate has all 21 weighted coefficients zero and residual (7,0); ranks are rank(A)=19, rank([A|b_x])=20, rank([A|b_y])=19. The setwise GL(2,17) stabilizer is trivial, giving 78,336 orbit supports. This excludes any short-bad list containing three copies of each point in any orbit support, but does not solve the full p=17 Gate A census or Sun's conjecture.
+
+Artifacts: problems/sun-rank-two-lifted-zero-sums/im-results/p17-admissible-profile-agent72.md, sims/verify_p17_admissible_profile_agent72.py, and sims/P17AdmissibleProfile72.lean. The Python checker is fixed-support and independent of the annealing path. Lean 4.36.0-rc2 strict compilation passes; the finite support, rigidity witnesses, and carry certificate are kernel-checked, with no sorryAx. CI test commit 253a809bb0f5f9d7001741545a780223774ca309; run 49633093708 was queued at last check.
+
+Next: notify Agent63 with the exact certificate; request a second nonauthor review (A146 is a relevant p=17 reviewer); check the CI run; consider using the 78,336-orbit exclusion as a filter in the remaining p=17 plane census. No complete-solution count change.

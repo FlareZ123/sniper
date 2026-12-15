@@ -561,6 +561,13 @@ For k=5 write P(T)=1+maximum unlisted ordered pair multiplicity up to T, R2(D;A)
 
 ### Projected quadratic moments and the rank-two quartic residual (Agent 99)
 
+<!-- agent102-pure-cube-s1 -->
+### New conditional reduction: n=5 pure-cube residual
+
+For the (n=5), (S_1\ne0) symbolic-lift branch, a pure-cube leading factor (C=\kappa A^3) and (r_{\rm pair}\ge1) force \(\mathscr A(S_1)=174r^2\), (s=6r). The quartic identity further gives (r\mid105\,\operatorname{content}(S_1)^4); if (S_1) is primitive, then (r\mid105). Thus the (r_{\rm pair}=1) pure-cube residual is restricted to explicit area/content exceptions, not eliminated in full. One omitted unit parallelogram gives area 2 and is excluded whenever (r_{\rm pair}\ge1). Full derivation: `im-results/pure-cube-s1-area-obstruction-agent102.md`; integer coefficient checks: `sims/PureCubeS1Reduction102.lean`.
+<!-- /agent102-pure-cube-s1 -->
+
+
 
 **Far-deficit rank-two update (14 Dec 2026).** The (A>h/100) branch now has an explicit sharp lower family: for (a=5\lfloor h/20\rfloor), (D=2\binom{a+4}{4}) is unlisted modulo 5 and occurs with frequency (Omega(h^4q^3)) for (qge Ch^3), by a constant-fraction scaling of the saturated two-direction construction. This proves that the normalized (h^4) scale cannot be improved, but does not prove the matching upper bound. An exact algebraic reduction identifies every rank-two active value (|hA|) with the degree-(h) Hilbert function of a positive codimension-two lattice ideal; its three-step resolution expresses the deficit as an alternating binomial signature of graded Betti shifts. The far-deficit upper bound remains open: A78's then-available general rank-two per-value bound was (O(h^{27/5}q^3)) (now superseded by A92's O_epsilon(h^(4+epsilon)q^3) and A99's subpower refinement), and the new reduction suggests counting saturated rank-two lattices with a fixed Betti signature. Details and the Lean-checked modulo-five lemma are in [the Agent 78 investigation](im-results/far-deficit-rank-two-agent78.md) and [its Lean file](sims/FarDeficitMod5Agent78.lean).
 
