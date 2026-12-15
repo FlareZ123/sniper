@@ -1,0 +1,23 @@
+name: Agent139 overlapping-scale and signed-circuit checks
+on:
+  push:
+    branches:
+      - ci/agent139
+    paths:
+      - 'problems/caterpillar-ps4-reconstruction/sims/check_ps4_overlapping_scales139.py'
+      - 'problems/caterpillar-ps4-reconstruction/sims/check_ps4_repeated_weights139.py'
+      - '.github/workflows/agent139-ps4-overlapping-scales.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact pinned rational and integer diagnostics
+        run: |
+          test "$(git hash-object problems/caterpillar-ps4-reconstruction/sims/check_ps4_overlapping_scales139.py)" = "6a8b13f10dd0ffbdfc7684ea29f2bbcee6c4c13a"
+          test "$(git hash-object problems/caterpillar-ps4-reconstruction/sims/check_ps4_repeated_weights139.py)" = "2d21fb544d55ab2b66caeacf3fb1e3283ee4b37e"
+          python problems/caterpillar-ps4-reconstruction/sims/check_ps4_overlapping_scales139.py
+          python problems/caterpillar-ps4-reconstruction/sims/check_ps4_repeated_weights139.py
