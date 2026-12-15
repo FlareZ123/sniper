@@ -151,3 +151,43 @@ theorem points_normalized : ∀ p ∈ points, normalized p := by decide
 theorem lines_normalized : ∀ l ∈ lines, normalized l := by decide
 theorem every_point_degree_four : ∀ p ∈ points, pointDegree p = 4 := by decide
 theorem every_line_degree_five : ∀ l ∈ lines, lineDegree l = 5 := by decide
+
+
+-- The certificate is generated from a perfect matching between the eight
+-- exceptional lines (those through either extra point) and the eight base
+-- points on y=0 or y=1.
+def basePoints : List Vec3 :=
+  [⟨1,0,0⟩,⟨1,0,1⟩,⟨1,0,2⟩,⟨1,0,3⟩,
+   ⟨1,1,0⟩,⟨1,1,1⟩,⟨1,1,2⟩,⟨1,1,3⟩]
+
+def extraPoints : List Vec3 := [⟨1,3,0⟩, ⟨1,3,2⟩]
+
+def extraLines : List Vec3 :=
+  [⟨0,0,1⟩,⟨1,2,1⟩,⟨1,2,3⟩,⟨1,2,2⟩,
+   ⟨1,0,3⟩,⟨1,1,1⟩,⟨1,3,2⟩,⟨0,1,2⟩]
+
+def matching : List (Vec3 × Vec3) :=
+  [(⟨0,0,1⟩,⟨1,0,0⟩),
+   (⟨1,2,1⟩,⟨1,0,1⟩),
+   (⟨1,2,3⟩,⟨1,0,2⟩),
+   (⟨1,2,2⟩,⟨1,0,3⟩),
+   (⟨1,0,3⟩,⟨1,1,2⟩),
+   (⟨1,1,1⟩,⟨1,1,0⟩),
+   (⟨1,3,2⟩,⟨1,1,1⟩),
+   (⟨0,1,2⟩,⟨1,1,3⟩)]
+
+def matchingLineCount (l : Vec3) : Nat :=
+  (matching.filter (fun e => e.1 = l)).length
+
+def matchingPointCount (p : Vec3) : Nat :=
+  (matching.filter (fun e => e.2 = p)).length
+
+theorem base_points_card : basePoints.length = 8 := by decide
+theorem extra_points_card : extraPoints.length = 2 := by decide
+theorem extra_lines_card : extraLines.length = 8 := by decide
+theorem matching_card : matching.length = 8 := by decide
+theorem matching_incident : ∀ e ∈ matching, incident e.2 e.1 = true := by decide
+theorem matching_covers_extra_lines :
+    ∀ l ∈ extraLines, matchingLineCount l = 1 := by decide
+theorem matching_covers_base_points :
+    ∀ p ∈ basePoints, matchingPointCount p = 1 := by decide
