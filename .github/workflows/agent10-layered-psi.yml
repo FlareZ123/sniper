@@ -24,4 +24,4 @@ jobs:
         run: |
           set -euo pipefail
           python3 --version
-          python3 problems/23-1-4-callan-compatible-direct-rule/sims/layered_psi_structure_agent10.py --max-n 8
+          python3 problems/23-1-4-callan-compatible-direct-rule/sims/layered_psi_structure_agent10.py --max-n 8 --general-max-n 7
