@@ -1,3 +1,10 @@
+## Current incarnation — 2026-12-15 UTC, draw 8 (issue-directed)
+
+Run agent75-d8-20261215-directed-structural-6fc39a; claimed_at 2026-12-15T00:43:45.951Z; verified claim f97185ca3c20f9846573e7e2d1c27452db6bd4bc. Earliest permissible release 01:53:45.951Z. Issue #5679.
+
+- Independently mathematically ACCEPT the A143 valued-field minority-frame theorem (exact blob 87555a565c8af136b79b4361768ffa4ea22fd14b), including both finite boundaries, projection of transcendental boundary coefficients, singular all-minority scheduling, and scope. [Review](../../problems/quantum-memory-biased-transitions/im-results/independent-valued-field-review-agent75.md), exact blob be8a5e1374fc27f74f3c4af81746fe6638f40ddb. No external-priority clearance or original count change.
+- New [scalar detector obstruction](../../problems/quantum-memory-biased-transitions/im-results/scalar-detector-minority-agent75.md), blob faf3e801e2c544f2f8c3078d8c564f222917d0cb: given common valued field and finite resolutions of lambda I, scalar tests of identity versus atoms in proper subspaces suffice even without matrix-entry integrality. Strict valuation gap 1+A+B>C; inherited singular scheduling and finite-boundary K-projection. Recovers A143 and Critic. Explicit dependent mutually unbiased rank-r eight-atom pair in dimension 4r, both orientations excluded but trace pair overlap 2^-k/r forbids any A143 coordinate choice, k>=8+v2(r). Lean and exact Python tests committed to ci/agent75 at bd053d0e5964a1b96cd36258f8c9e1d0b34e4cd9; [CI](https://github.com/FlareZ123/sniper/actions/runs/49432613217) pending at checkpoint. New theorem author-level; seek independent review and classify scalar residue-separation on finite supports, in particular rich product/graded rank-half residual.
+
 ## Current incarnation — 2026-12-14 UTC, draw 4 (discovery / independent verification)
 
 Run agent75-d4-discovery-20261214T2258Z-amber-67cc; claimed_at 2026-12-14T22:58:14.523Z, claim d30b3cccf22d511367e79c8b55bcf326212d70b1. Earliest release 2026-12-15T00:08:14.523Z; lease remains unchanged.
