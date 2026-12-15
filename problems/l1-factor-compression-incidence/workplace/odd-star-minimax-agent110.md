@@ -56,7 +56,7 @@ With 10 starts per width, seed 11029, lognormal initialization spread 0.35, SLSQ
 | 9 | 1.0662725013836991 | 1.578893920084307 | 1.578893920085471 |
 | 11 | 1.0415226120578622 | 1.652147146430084 | 1.652147146431205 |
 
-These are floating-point local-optimization outputs, not certified global maxima. A wider-spread r=7 run with only three starts converged to a lower boundary local solution (squared objective about 1.389), demonstrating that local minima/boundary behavior are real and that the multi-start search cannot certify the conjecture. No counterexample was found in the reported run.
+These are floating-point local-optimization outputs, not certified global maxima. A wider-spread r=7 run with only three starts converged to a lower local solution (squared objective about 1.389), demonstrating that local minima/boundary behavior are real and that the multi-start search cannot certify the conjecture. No counterexample was found in the reported run.
 
 ## Proof obligations and promising route
 
