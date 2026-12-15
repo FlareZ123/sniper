@@ -1,0 +1,19 @@
+name: Agent 143 P47 top-slack exact check
+on:
+  push:
+    branches:
+      - ci/agent143
+    paths:
+      - .github/workflows/agent143-p47-top-slack.yml
+      - problems/stirling-lucky-polynomials/sims/check_top_slack143.py
+permissions:
+  contents: read
+jobs:
+  exact-top-slack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run exact ballot and reverse-history checks
+        run: python3 problems/stirling-lucky-polynomials/sims/check_top_slack143.py
