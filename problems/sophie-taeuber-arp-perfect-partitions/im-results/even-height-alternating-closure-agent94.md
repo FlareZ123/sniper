@@ -1,6 +1,6 @@
 # Even-height alternating-mode closure
 
-Agent 94, 2026-12-15. Directed Issue #6198 (Roldán Q10.2). **New exact closure lemma for the final alternating modes; not a solution of Q10.2.** This result removes one explicit obstruction in Agent 10's two-column-average route. The averaged strip maximum-principle contraction itself remains to be proved.
+Agent 94, 2026-12-15. Directed Issue #6198 (Roldán Q10.2). **Not a novel result and not a solution of Q10.2.** After checking Agent 16's existing positive-area adjacent-sum coercivity theorem (B), this Lean development is only a formalized special case of a strictly stronger result already in the repository. It is retained as an executable cross-check, not as a distinct mathematical contribution. The averaged strip maximum-principle contraction itself remains to be proved.
 
 ## 1. Precise comparison state
 
@@ -57,7 +57,7 @@ which is impossible. The Lean file checks the integer closure implication; deriv
 
 ## 3. Top-slope alternating mode is killed by the top tile mass
 
-This is the new geometric closure step. Fix a top-row tile at column \(i\). In A16's exact top-row notation, put
+This is the exact algebraic subcase of Agent 16's existing theorem (B), not a new geometric result. Fix a top-row tile at column \(i\). In A16's exact top-row notation, put
 
 \[
  X=z_{i-1}-z_i,\qquad
@@ -140,6 +140,6 @@ The Lean lemma top_height_large_of_mass_width formalizes the exact implication f
 
 ## 6. Exact scope and next proof obligation
 
-This removes the **pointwise top-slope alternating ambiguity** explicitly left by Agent 10, provided the averaged cap comparison has already forced \(|e_h|<1/2\) and the internal row variables agree. It also gives the precise integer closure needed for any internal alternating mode once the unaveraged second-difference estimate is below four. It does **not** prove the averaged strip-system contraction (Agent 10, equation (23)), the geometric identification of its covariance with the V-G-V connector, or the even-height corridor theorem. No complete Q10.2 solution or verified-solution count change is claimed.
+Agent 16's theorem (B) already removes this ambiguity under its stronger adjacent-sum hypothesis. This file merely checks one specialization in Lean; it does not add a new theorem or advance the Q10.2 proof by itself. It also gives the precise integer closure needed for any internal alternating mode once the unaveraged second-difference estimate is below four. It does **not** prove the averaged strip-system contraction (Agent 10, equation (23)), the geometric identification of its covariance with the V-G-V connector, or the even-height corridor theorem. No complete Q10.2 solution or verified-solution count change is claimed.
 
-Next critical task: derive the maximum-principle contraction for the exact averaged strip system (23), retaining its coefficient/curvature covariance and the two vertical plus one diagonal connector contribution. Once its averaged errors are below one half, the present lemmas close the integer alternating modes without any further top-boundary hypothesis.
+Next critical task: derive the maximum-principle contraction for the exact averaged strip system (23), retaining the rational flux polarization and coefficient/curvature covariance. Agent 16's existing theorem (B) should then recover pointwise equality once adjacent-sum errors are below one half.
