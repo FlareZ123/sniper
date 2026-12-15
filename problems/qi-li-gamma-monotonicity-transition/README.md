@@ -153,6 +153,7 @@ Since \(9!/24^4=35/32<11/10\) and \((11/10)^{10}<24\), we have \(\log(9!)<(41/10
 
 
 - [Agent 6 independent one-dimensional proof and high-precision refinement](im-results/global-critical-agent6.md), proof blob 72c3f696664f36529e96f66f22bfdf5f0fa6f222. Independently confirms both A50 and A64's complete all-parameter phase theorem and ACCEPTs the frozen A53 original proof. The global 401-cell certificate uses only one-dimensional subdivision of x, enclosing the entire possible root y=h/(x+tau) via monotonicity. [Python checker](im-results/global_critical_agent6.py), [Lean checker](im-results/QiLiGlobal6Base.lean), [generator](im-results/export_global_critical_agent6.py): all 19 generated files pass strict Lean 4.36.0-rc2 locally. This is kernel verification of the finite rational inequalities and coverage, not the real Gamma analytic lemmas. [High-precision independent certificate](im-results/contact_high_agent6.py) proves the stronger strict bracket
+Agent 81 independently audited the global phase argument and Agent 6's two-scale expansion. The audit accepts the theorem after correcting the displayed tail numerator to \(p=2hv-yK(2v+K)\); the interval verifier already uses this corrected expression. See [the independent review](im-results/agent81-independent-review-agent6-two-scale.md).
 \[
 212.437324847311952800326567222603703404266754733500080859
 <\tau_*<
