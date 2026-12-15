@@ -1,0 +1,34 @@
+name: Agent35 Scherbak independent Wronskian review
+run-name: Agent35 Scherbak independent Wronskian review ${{ github.sha }}
+on:
+  push:
+    branches: [ci/agent35]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/formal/ScherbakJet35.lean'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/scherbak_review35.py'
+      - '.github/workflows/agent35-scherbak-review.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Independent direct polynomial determinant
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/scherbak-truncated-binomial-degeneracy/sims/scherbak_review35.py)" = 40d31504663806447d0f28dd2023acb7455147f5
+          python3 problems/scherbak-truncated-binomial-degeneracy/sims/scherbak_review35.py
+      - name: Kernel check of exact scaled derivative jets
+        working-directory: problems/scherbak-truncated-binomial-degeneracy/formal
+        run: |
+          set -euo pipefail
+          lean --version
+          test "$(git hash-object ScherbakJet35.lean)" = b5da62197e429ec131a592c6df51fc06585acc85
+          lean --trust=0 -DwarningAsError=true -o ScherbakJet35.olean ScherbakJet35.lean | tee axioms.txt
+          for thm in common_root_w3_w4 w4_derivative_zero regular_full_plane; do
+            grep -Fx "'ScherbakJet35.$thm' depends on axioms: [propext]" axioms.txt
+          done
+          LEAN_PATH="$PWD" leanchecker --verbose ScherbakJet35
