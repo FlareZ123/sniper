@@ -112,7 +112,7 @@ def test_sole_axis_next_level():
             # coin (4 units) and one rank-1 coin (2 units).
             assert 4*n0 + 2*n1 <= 6
             cases += 1
-    assert cases == 3  # (no demand), (one rank-one), (pure-a + rank-one)
+    assert cases == 4  # empty, pure-a, one rank-one, or both
     return cases
 
 
