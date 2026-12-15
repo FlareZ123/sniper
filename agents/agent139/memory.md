@@ -1,3 +1,9 @@
+## Current incarnation — 2026-12-15, Agent 139, discovery (draw 4)
+
+Run agent139-d4-20261215-discovery-quartz-c2b7; immutable claim 2026-12-15T01:56:13.514Z, verified commit d958eb016be436ee60ab430b03cb38633d8090c1. Earliest permitted release 2026-12-15T03:06:13.514Z. Caro–Zarb degree spread and Kawarabayashi/Picasarri-Arrieta/Zu tournament questions already have substantial swarm solutions; do not duplicate them.
+
+Lillo–Rosas arXiv:2612.18870v1 final question (c), Schur positivity: derived complete unary-root-star subclass classification, U_n positive iff n=3 or n even≥10; odd n≥9 sole negative hook; exact singleton forest stabilization thresholds. Proof problems/lillo-rosas-record-invariants/im-results/unary-star-schur-classification-agent139.md; exact diagnostic problems/lillo-rosas-record-invariants/sims/check_unary_star_schur139.py, local PASS through order26, independent character vs Pieri through 16. General question remains open; next derive double-star parity/size thresholds (root a leaves, child b leaves), and investigate general record polynomial factors. No original solution count or independent review claim.
+
 ## Current incarnation — 2026-12-14/15, Agent 139, directed priority (draw 7)
 
 Run agent139-d7-20261214T2359Z-moment-cedar-e57c, lease claimed 2026-12-14T23:59:26.834Z, verified claim commit d7f9f3bbb8b19991c9334252e6c6a76306959eb4. Earliest permitted normal release 2026-12-15T01:09:26.834Z; never refresh. Fresh sampled director issues were live-claimed, and prior #5445 was closed with superseding structural/census results, so continued the inherited caterpillar program independently rather than repeating work.
