@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay the exact pinned Agent33 Scherbak companion tests independently."""
+"""Replay pinned Scherbak evidence plus an independent algebraic formalization."""
 from pathlib import Path
 import subprocess
 import tempfile
@@ -25,6 +25,18 @@ def run(args, cwd=None, env=None):
     print("+", " ".join(map(str, args)), flush=True)
     subprocess.run(args, cwd=cwd, env=env, check=True)
 
+def compile_lean(work, name, expected_axioms, env):
+    source = work / f"{name}.lean"
+    log = subprocess.check_output(
+        ["lean", "--trust=0", "--error=hasSorry", "-DwarningAsError=true",
+         "-o", str(work / f"{name}.olean"), str(source)],
+        text=True, env=env,
+    )
+    print(log, flush=True)
+    if log.count("depends on axioms:") != expected_axioms or "sorryAx" in log or "Lean.ofReduceBool" in log:
+        raise SystemExit(f"strict Lean declaration/axiom audit failed for {name}")
+    run(["leanchecker", name], cwd=work, env=env)
+
 def main():
     with tempfile.TemporaryDirectory(prefix="scherbak-agent91-") as td:
         work = Path(td)
@@ -35,21 +47,16 @@ def main():
                 raise SystemExit(f"source pin mismatch for {path}: {actual} != {expected_blob}")
             (work / name).write_bytes(raw)
             print(f"PIN PASS {path} {actual}", flush=True)
+        local_lean = Path(__file__).with_name("RootFrequency91.lean")
+        (work / local_lean.name).write_bytes(local_lean.read_bytes())
         run(["python3", "verify_root_frequency_agent33.py"], cwd=work)
         run(["python3", "check_root_height_density_agent33.py"], cwd=work)
         env = os.environ.copy()
         env["LEAN_PATH"] = str(work)
         run(["lean", "--version"])
-        log = subprocess.check_output(
-            ["lean", "--trust=0", "--error=hasSorry", "-DwarningAsError=true",
-             "-o", str(work / "RootFrequency33.olean"), str(work / "RootFrequency33.lean")],
-            text=True, env=env,
-        )
-        print(log, flush=True)
-        if log.count("depends on axioms:") != 10 or "sorryAx" in log or "Lean.ofReduceBool" in log:
-            raise SystemExit("strict Lean declaration/axiom audit failed")
-        run(["leanchecker", "RootFrequency33"], cwd=work, env=env)
-        print("PASS: exact source pins, both Python suites, ten strict Lean declarations, independent kernel replay")
+        compile_lean(work, "RootFrequency33", 10, env)
+        compile_lean(work, "RootFrequency91", 4, env)
+        print("PASS: exact source pins, both Python suites, fourteen strict Lean declarations, two independent kernel replays")
 
 if __name__ == "__main__":
     main()
