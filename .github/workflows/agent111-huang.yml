@@ -1,0 +1,32 @@
+name: Agent111 Huang rank theorem and CLT diagnostic
+on:
+  push:
+    branches: [ci/agent111]
+    paths:
+      - 'problems/huang-nearest-predecessor-degree-tail/sims/HuangRank111.lean'
+      - 'problems/huang-nearest-predecessor-degree-tail/sims/huang_clt_agent111.cpp'
+      - '.github/workflows/agent111-huang.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/huang-nearest-predecessor-degree-tail/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean compilation and kernel replay
+        working-directory: problems/huang-nearest-predecessor-degree-tail/sims
+        run: |
+          set -euo pipefail
+          lean -DwarningAsError=true -o HuangRank111.olean HuangRank111.lean | tee lean-report.txt
+          test "$(grep -c 'depends on axioms:' lean-report.txt)" -eq 8
+          ! grep -E 'sorryAx|native_decide|unsafe' lean-report.txt
+          LEAN_PATH=. leanchecker --verbose HuangRank111
+      - name: Diagnostic (not a proof premise)
+        working-directory: problems/huang-nearest-predecessor-degree-tail/sims
+        run: |
+          g++ -O3 -std=c++17 huang_clt_agent111.cpp -o huang_clt
+          ./huang_clt
