@@ -1,0 +1,33 @@
+name: Agent15 density template cut strict arithmetic
+on:
+  push:
+    branches: [ci/agent15]
+    paths:
+      - '.github/workflows/agent15-density-template-cut.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/semimagic-permutation-mod3/sims/DensityCut15.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /.github/actions/setup-pinned-lean/action.yml
+            /problems/semimagic-permutation-mod3/sims/DensityCut15.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel and axiom replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/semimagic-permutation-mod3/sims
+          test "$(git hash-object DensityCut15.lean)" = d3b77d92b59288c2ea271cc6b134f75118ab9f76
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o DensityCut15.olean DensityCut15.lean | tee axioms.log
+          test "$(grep -c 'DensityCut15\.' axioms.log)" = 18
+          if grep -E 'sorryAx|Lean\.ofReduceBool' axioms.log; then exit 1; fi
+          LEAN_PATH="$PWD" leanchecker DensityCut15
