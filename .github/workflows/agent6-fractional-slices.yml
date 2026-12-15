@@ -1,10 +1,11 @@
-name: Agent 6 all-slice fractional rank exact regression
+name: Agent 6 all-slice integral and fractional rank exact regression
 on:
   push:
     branches:
       - ci/agent6
     paths:
       - problems/binary-rank-six/sims/agent6_fractional_slices.py
+      - problems/binary-rank-six/sims/agent6_integral_slices.py
       - .github/workflows/agent6-fractional-slices.yml
 permissions:
   contents: read
@@ -16,3 +17,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Exact rational certificates
         run: python3 problems/binary-rank-six/sims/agent6_fractional_slices.py
+      - name: Exact integral base and small-order witness
+        run: python3 problems/binary-rank-six/sims/agent6_integral_slices.py
