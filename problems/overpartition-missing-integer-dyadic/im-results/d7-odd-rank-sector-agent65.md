@@ -103,7 +103,7 @@ For \(n=3^b\), put \(A_b=\tau(U_{3^b}^2)\), \(B_b=\tau(U_{5\cdot3^b}^2)\), and \
 \]
 The combined D=7 slice is the first difference of this product, rather than a sum of two unrelated divisor counts. For \(b\ge1\), \(Q_{3^b}\equiv1\pmod8\), since \(A_{3^b}\) is odd and \(8\mid2^{3^b}\). The signed recurrence also gives \(Q_{3^b}\equiv2\pmod3\); this alone does not determine the factorization of \(|Q_{3^b}|\) or \(R_b\pmod8\). No squarefreeness or nonsquare claim is made.
 
-The standard-library regression at sims/d7_lucas_factor_agent96.py checks the Lucas factorization, coprimality, divisor multiplicativity and D=7 Möbius/rank formula for \(m\in\{3,5,9,15,25,27,45,75,81,125,135\}\), plus quotient identities for \(b=1,2,3\). It passes. These are finite reproducibility checks, not evidence for the infinite cancellation.
+The standard-library regression at sims/d7_lucas_factor_agent96.py checks the Lucas factorization, coprimality, divisor multiplicativity and D=7 Möbius/rank formula for \(m\in\{3,5,9,15,25,27,45,75,81,125,135\}\), plus quotient identities for \(b=1,2,3\). It passes. These are finite reproducibility checks, not evidence for the infinite cancellation. The companion Lean module `sims/D7LucasFactor96.lean` formalizes the two-step Lucas recurrence's norm identity, oddness, the fifth-power difference factorization, its symmetric-polynomial rewrite, and the norm-substitution identity. It compiles with Lean 4.36.0-rc2 under `--trust=0`; its `#print axioms` output contains only `propext`, `Classical.choice`, and `Quot.sound`. It does not formalize the Binet-to-state identification, the gcd argument, divisor multiplicativity, or the infinite cancellation.
 
 ## Next proof obligations
 
