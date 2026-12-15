@@ -18,7 +18,7 @@ Let G(T)=binom(h+n-T,n), n>=5. The proper-deficit level F has F(0)!=0.
 
 ## 2. Degenerate words and the exact separated restriction
 
-If the whole word has at most one switch, use [the one-switch theorem](one-switch-monodromy-agent142.md). For completeness the pure a-run with arbitrary masks is also covered: when e1=1 the private root difference in the one-tail proof is irreducible; when e1=0 the coordinate Z=p0.c occurs in exactly one term, G(Z-q0.c). The rest is nonconstant: at q0.a=q0.c=0 the degree-n part in A=p0.a,C=q0.b is, up to g_n,
+If the whole word has at most one switch, use [the explicit A66 one-switch replacement proof](sharp-seven-point-exponent-agent66.md). For completeness the pure a-run with arbitrary masks is also covered: when e1=1 the private root difference in the one-tail proof is irreducible; when e1=0 the coordinate Z=p0.c occurs in exactly one term, G(Z-q0.c). The rest is nonconstant: at q0.a=q0.c=0 the degree-n part in A=p0.a,C=q0.b is, up to g_n,
 \[
  (1-e_2+\sum(1-j_R))A^n+C^n+\sum(d-j_D)(A+C)^n.
 \]
@@ -99,7 +99,7 @@ If e1=0, set L1=0, L0=X, R1=Y and R0=(K+Q_xY)/p for an arbitrary real constant K
 \[
  G(\alpha X+\beta)-m_LG(X),
 \]
-and the right member is a negative sum of G with positive slopes mu+j, hence degree n. The left degree-n coefficient is nonzero because alpha^n is a noninteger rational (p^2 and p^2-1 are coprime). As beta tends to +infinity, scale X by beta; the leading limit is a real two-center sum of nth powers of degree n. The elementary critical-value argument in [the one-switch theorem](one-switch-monodromy-agent142.md) gives simple critical points, critical values of multiplicity <=2 and a singleton, persisting for large finite beta. Hence S_n or the full pair wreath monodromy, with triple orbits >n. Base change again excludes cubic factors. This proves the negative-only case, even with missing root J1.
+and the right member is a negative sum of G with positive slopes mu+j, hence degree n. The left degree-n coefficient is nonzero because alpha^n is a noninteger rational (p^2 and p^2-1 are coprime). As beta tends to +infinity, scale X by beta; the leading limit is a real two-center sum of nth powers of degree n. The elementary critical-value argument in [A66's explicit two-center critical-value argument](same-side-terminal-separation-agent66.md) gives simple critical points, critical values of multiplicity <=2 and a singleton, persisting for large finite beta. Hence S_n or the full pair wreath monodromy, with triple orbits >n. Base change again excludes cubic factors. This proves the negative-only case, even with missing root J1.
 
 ## 5. All remaining leading cancellations
 
