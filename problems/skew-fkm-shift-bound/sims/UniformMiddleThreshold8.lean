@@ -1,33 +1,33 @@
 import Std
 set_option warningAsError true
-namespace UniformMiddleThreshold8
+namespace UniformMiddleThreshold4
 
--- The arm threshold leaves a quadratic margin for both radix-carry stages.
+-- The four-times quadratic arm threshold leaves the carry budget intact.
 theorem armDominatesCarry (c S K : Nat) (hc : 1 <= c)
-    (hs : 8 * (c + 2)^2 <= S) (hk : S <= K + 1) :
-    8 * (c * c) <= K := by
+    (hs : 4 * (c + 2)^2 <= S) (hk : S <= K + 1) :
+    4 * (c * c) <= K := by
   grind
 
 theorem stageZeroBudget (c S K : Nat) (hc : 1 <= c)
-    (hs : 8 * (c + 2)^2 <= S) (hk : S <= K + 1) :
-    8 * (c * c) <= K := by
+    (hs : 4 * (c + 2)^2 <= S) (hk : S <= K + 1) :
+    4 * (c * c) <= K := by
   exact armDominatesCarry c S K hc hs hk
 
 theorem laterCarryArgument (c S K : Nat) (hc : 1 <= c)
-    (hs : 8 * (c + 2)^2 <= S) (hk : S <= K + 1) :
-    8 * (c * (c - 1)) <= K := by
+    (hs : 4 * (c + 2)^2 <= S) (hk : S <= K + 1) :
+    4 * (c * (c - 1)) <= K := by
   have hcc : c * (c - 1) <= c * c :=
     Nat.mul_le_mul_left c (Nat.sub_le c 1)
   have hmain := armDominatesCarry c S K hc hs hk
   calc
-    8 * (c * (c - 1)) <= 8 * (c * c) := Nat.mul_le_mul_left 8 hcc
+    4 * (c * (c - 1)) <= 4 * (c * c) := Nat.mul_le_mul_left 4 hcc
     _ <= K := hmain
 
 theorem balancedOrUnequalResidueBound (r s c : Nat)
-    (h : 8 * (c + 2)^2 <= min r s) :
-    16 * (c * c) <= r + s + c := by
-  have hr : 8 * (c + 2)^2 <= r := Nat.le_trans h (Nat.min_le_left r s)
-  have hs : 8 * (c + 2)^2 <= s := Nat.le_trans h (Nat.min_le_right r s)
+    (h : 4 * (c + 2)^2 <= min r s) :
+    8 * (c * c) <= r + s + c := by
+  have hr : 4 * (c + 2)^2 <= r := Nat.le_trans h (Nat.min_le_left r s)
+  have hs : 4 * (c + 2)^2 <= s := Nat.le_trans h (Nat.min_le_right r s)
   grind
 
 #print axioms armDominatesCarry
@@ -35,4 +35,4 @@ theorem balancedOrUnequalResidueBound (r s c : Nat)
 #print axioms laterCarryArgument
 #print axioms balancedOrUnequalResidueBound
 
-end UniformMiddleThreshold8
+end UniformMiddleThreshold4
