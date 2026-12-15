@@ -1,0 +1,29 @@
+name: Agent 41 sharp-threshold high-degree exclusion
+on:
+  push:
+    branches: [ci/agent41]
+    paths:
+      - '.github/workflows/agent41-double-star-high.yml'
+      - 'problems/khamseh-safareh-double-star-ramsey/sims/agent41/verify_high41.py'
+      - 'problems/khamseh-safareh-double-star-ramsey/sims/agent41/high_exclusion_1_8.txt.zlib.b64'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/khamseh-safareh-double-star-ramsey/sims/agent41
+      - name: Exact source and certificate replay
+        working-directory: problems/khamseh-safareh-double-star-ramsey/sims/agent41/
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object verify_psd41.py)" = 1eef19388f1f01cbe6637291638d14c2103ed72c
+          test "$(git hash-object exceptional_certificate.txt)" = 17605b39068d8ff603651023ed15ed966180b1b8
+          test "$(git hash-object verify_high41.py)" = d766323e153ddcbe919a289f019074899e30584b
+          test "$(git hash-object high_exclusion_1_8.txt.zlib.b64)" = ac1c4a10bb857d0f1337b1828b49b285d1475d8e
+          python3 verify_high41.py high_exclusion_1_8.txt.zlib.b64 exceptional_certificate.txt
