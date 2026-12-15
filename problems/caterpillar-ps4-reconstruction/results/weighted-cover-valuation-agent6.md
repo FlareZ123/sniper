@@ -5,24 +5,24 @@
 ## Statement
 
 Let a caterpillar have spine path (P_s), where (s\geq4), and let (L_i\geq1) be the number of leaves attached to spine vertex (i). Define
-[
+\\[
 B=\{i:L_i\geq2\},
-]
+\\]
 and let (P_s[B]) denote the subgraph induced by these spine positions. It is a disjoint union of paths. Write
-[
+\\[
 \tau(B)=\tau(P_s[B])
 =\sum_{R}\left\lfloor\frac{|R|}{2}\right\rfloor,
-]
+\\]
 where the sum is over maximal consecutive runs (R) of positions in (B).
 
 For
-[
+\\[
 F_4(q)=[t^4]Z_T(1,q,q^2,q^3,0,\ldots;t),
-]
+\\]
 the exact valuation is
-[
+\\[
 \boxed{\operatorname{val}(F_4)=s+\max\{3,\tau(B)+1\}.}
-]
+\\]
 Thus the first nonzero degree depends on the leaf-count vector only through the positions carrying at least two leaves, and through the minimum vertex-cover number of their induced path subgraph.
 
 **Corollaries.**
@@ -50,9 +50,9 @@ If (k=1), let (j) be the unique position in (S\cap B). The colours 2 and 3 canno
 If (k=0), every selected spine position has exactly one leaf. Both colours 2 and 3 must then be supplied by spine vertices in (S) or by leaves. A spine 2 costs at least one above its block baseline, a spine 3 costs at least two, a leaf 2 costs at least one, and a leaf 3 costs at least two. They cannot be supplied by the same vertex, so (\sum_i a_i\geq3). The total is again at least (s+3).
 
 It follows that every surjective proper colouring has weight at least
-[
+\\[
 s+\max\{3,k+1\}.
-]
+\\]
 Since (S\cap B) is a vertex cover of (P_s[B]), (k\geq\tau(B)). This proves the claimed lower bound.
 
 For equality, choose a minimum vertex cover C of P_s[B]. If B is nonempty, set S=([s] \\ B) union C; this covers every edge meeting a singleton position and every edge with both endpoints in B. Also S intersect B=C, so k=|C|=tau(B). Its complement is B\\C, which is nonempty because a minimum vertex cover of a nonempty disjoint union of paths never contains every vertex. If B is empty, choose an ordinary minimum vertex cover of P_s, which has size floor(s/2) and nonempty complement. In either case S is a vertex cover of P_s; since s>=4, it has at least two vertices and its complement is nonempty.
