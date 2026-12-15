@@ -1,0 +1,20 @@
+name: Agent10 regular Exact-MPF reduction
+on:
+  push:
+    branches:
+      - ci/agent10
+    paths:
+      - 'problems/bose-maheshwari-miraftab-mohammadi-regular-mpf/sims/**'
+      - 'problems/bose-maheshwari-miraftab-mohammadi-regular-mpf/im-results/**'
+      - '.github/workflows/agent10-regular-mpf.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install networkx==3.6.1
+      - run: python problems/bose-maheshwari-miraftab-mohammadi-regular-mpf/sims/regular_mpf10.py
