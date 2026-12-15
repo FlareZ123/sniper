@@ -4,7 +4,7 @@ Agent115, 2026-12-15, issue #4203 (singleton-b literal-axis lane). Author-level 
 
 ## Theorem: exact near-window packing
 
-Let C be a finite binary uniquely decipherable (UD) code containing b, with no pure-a word and 1<=B(w)<=2. Write A(w),B(w) for letter counts. Suppose that for e>=1 the head C0={w in C:A(w)<e} consists of exactly one rank-one word at each a-degree 0,...,e-1, and no other words. Define X={x:a^x b in C0}, Y={y:b a^y in C0}. Let 0<=L<e. If either axis has no positive element <=L, then the subcode with A<=e+L has a prefix-code replacement with exactly the same Parikh histogram, retaining the entire pure-a axis. This holds even when C0 is neither prefix-free nor suffix-free, with arbitrary rank-one/rank-two high words.
+Let C be a finite binary uniquely decipherable (UD) code containing b, with B(w)>=1, with no upper bound on B(w). Write A(w),B(w) for letter counts. Suppose that for e>=1 the head C0={w in C:A(w)<e} consists of exactly one rank-one word at each a-degree 0,...,e-1, and no other words. Define X={x:a^x b in C0}, Y={y:b a^y in C0}. Let 0<=L<e. If either axis has no positive element <=L, then the subcode with A<=e+L has a prefix-code replacement with exactly the same Parikh histogram, retaining the entire pure-a axis. This holds even when C0 is neither prefix-free nor suffix-free, with arbitrary positive-b-rank high words.
 
 By reversal assume X intersect [1,L] is empty.
 
@@ -16,7 +16,7 @@ contradict UD. Thus x_i+y_j=s, forcing y_i=x_j=0. In particular [0,L] is contain
 
 **Two-context lemma.** Suppose distinct high words have decompositions w_i=L_i H R_i sharing the same literal string H, with A(L_i)+A(R_i)<=L and R_i in T*. Define rho(b a^t)=a^t b and extend to T-token sequences. The image tokens are prefix-free and the T-token sequence of a string starting b is uniquely determined by its runs. Hence comparable rho(R_i) imply R_1=R_2 T' or R_2=R_1 T', T' in T*. The pairs (reverse(L_i),rho(R_i)) are pairwise rectangle-separated: two distinct pairs cannot be prefix-comparable in both coordinates. Otherwise reorder so L_2=Z L_1. The string bZ belongs to T* since it starts b and has at most L a's. If R_2=R_1 T', use b w_2=(bZ)w_1 T'; if R_1=R_2 T', use b w_2 T'=(bZ)w_1. Each equality contradicts UD, since the two factor lists contain different high factors and otherwise only C0 factors. This does not require L_i to belong to C0*.
 
-**Charge case.** For a high word w with e<=A(w)<=e+L<2e let i_0,...,i_r be its a-run lengths around its r=1 or 2 b's. If all i_j lie in S, write i_j=x_j+y_j in the unique low-axis representation. The word b w b has the candidate decomposition with outer factors b a^y_0 and a^x_r b, and r inner factors a^x_j b a^y_(j+1), 0<=j<r. If every inner a-degree were <e, this would be a C0-factorization contradicting b,w,b. The sum of those degrees is at most A(w)<2e, so exactly one inner factor H=a^x b a^y has n=x+y>=e. Write w=L_w H R_w. Then A(L_w)+A(R_w)=A(w)-n<=L. The initial a-run of R_w is x_(j+1), which is at most L and is in X, so is zero. Consequently R_w belongs to T* (or is empty). Assign the pair
+**Charge case.** For a high word w with e<=A(w)<=e+L<2e let i_0,...,i_r be its a-run lengths around its r>=1 b's. If all i_j lie in S, write i_j=x_j+y_j in the unique low-axis representation. The word b w b has the candidate decomposition with outer factors b a^y_0 and a^x_r b, and r inner factors a^x_j b a^y_(j+1), 0<=j<r. If every inner a-degree were <e, this would be a C0-factorization contradicting b,w,b. The sum of those degrees is at most A(w)<2e, so exactly one inner factor H=a^x b a^y has n=x+y>=e. Write w=L_w H R_w. Then A(L_w)+A(R_w)=A(w)-n<=L. The initial a-run of R_w is x_(j+1), which is at most L and is in X, so is zero. Consequently R_w belongs to T* (or is empty). Assign the pair
 ```
 (a^(n-e) b reverse(L_w), rho(R_w)).
 ```
@@ -40,7 +40,7 @@ The simultaneous use of both contexts matters. For the genuine UD head X={0,3},Y
 
 ## First-defect type and improved pressure
 
-Now let e be the actual first nonzero coefficient of f(z)=(1-sum_C z^A(1-z)^B)/(1-z)^2. Assume C0 consists solely of rank-one words. Then f_s=0 for s<e forces exactly one at each a-degree there, and f_e=1-d_e-v_e>0, where d_e,v_e are rank-one/rank-two counts. Hence h=f_e=1 and there are no degree-e words. The unique missing core at degree e has internal b-degree j=0 or 1:
+For this pressure corollary only, restrict to B(w)<=2. Now let e be the actual first nonzero coefficient of f(z)=(1-sum_C z^A(1-z)^B)/(1-z)^2. Assume C0 consists solely of rank-one words. Then f_s=0 for s<e forces exactly one at each a-degree there, and f_e=1-d_e-v_e>0, where d_e,v_e are rank-one/rank-two counts. Hence h=f_e=1 and there are no degree-e words. The unique missing core at degree e has internal b-degree j=0 or 1:
 * If e not in S, a^e is missing: a realization would make b a^e b factorable by C0, whose two rank-one factors would decompose e in X+Y.
 * If e=x+y in S, then x,y>0 since low axes have no element >=e. The core a^x b a^y is missing. If realized, b a^x b a^y b would factor in C0; its two internal runs have unique axis decompositions x=x+0 and y=0+y, forcing the missing middle factor a^x b a^y. Both arguments use that all positive-a factors of a degree-e core have A<=e and there is no degree-e word. The A4 first-defect theorem says there is exactly one missing core.
 
@@ -70,6 +70,8 @@ Exact constants: beta_5/972>=p^17, beta_7/324>=p^14, beta_4/108>=p^12, beta_4/36
 These are genuinely noncanonical. For example X={0,m},Y=[0,m-1],e=m+1 (represented) or e=2m (missing), m>=18, gives rank-one Cartesian low heads having both prefix and suffix conflicts (b versus b a and a^m b). They admit the theorem whenever e is the first defect; any UD higher words A>e may be adjoined, with no restriction on their orientations. In the first family every run through e+16 is represented for m>=18; the second has no represented sums >=e and permits arbitrary missing-run high words.
 
 ## Reproducibility and status
+
+The near-window proof does not use a bound on the number of b's in a high word: the uniqueness of the crossed charge uses only A(w)<2e, and the context lemma handles arbitrary T-token sequences. Thus it applies at all high ranks, provided the low head remains rank one. The rank-two pressure/cutoff and bounded-rank corollaries above are not asserted at higher ranks. An extra local replay of 296 mixed-rank UD fixtures (268 words with B>2) passed exact rectangle packing.
 
 - [Exact literal SP/rectangle/Parikh replay](../sims/axis_small_side115.py), reusing axis_core_propagation115.py and island_pressure115.py. Local PASS: 1,980 small UD fixtures (1,425 genuinely noncanonical heads, 488 with both high-word classes); 90 large noncanonical fixtures with actual first defect; 2,070 first-type pressure checks (1,208 represented, 862 missing).
 - [Lean exact arithmetic](../sims/AxisSmallSide115.lean): five checked declarations; the four constant comparisons are axiom-free; cross-class arithmetic uses only standard axioms (propext, Classical.choice, Quot.sound). The analytic UD and rectangle arguments are not claimed fully formalized.
