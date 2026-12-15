@@ -24,3 +24,9 @@ theorem h30_gap_endpoint_lower (d x y m : Nat)
     (hxy : x <= 2 * y + d)
     (hmy : 3 * m < 5 * x + 5 * d) : 25 * y >= 7 * m := by
   omega
+
+
+theorem h30_gap_endpoint_upper (d x y m : Nat)
+    (hx : 30 * d <= x) (hxy : 2 * y <= x + d)
+    (hmy : 5 * x <= 7 * m) : 300 * y <= 217 * m := by
+  omega
