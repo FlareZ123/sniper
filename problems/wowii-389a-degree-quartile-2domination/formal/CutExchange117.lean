@@ -145,4 +145,11 @@ theorem one_side_blocker_budget (M left right : Nat)
     omega
   · rw [Nat.max_eq_left (Nat.le_of_not_ge h)]
     omega
+theorem tight_internal_one (d c : Nat)
+    (hd : 3 ≤ d) (hc : c = 2) (hcross : 2 * c ≥ d)
+    (heven_excluded : d % 2 = 0 → False) :
+    d - c = 1 := by
+  have hd3 : d = 3 := tight_cross_is_cubic d hd (by omega) heven_excluded
+  omega
+
 end Exchange117
