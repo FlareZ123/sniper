@@ -1,0 +1,28 @@
+name: Agent70 Ouyang n17 final Fourier and forest closure
+on:
+  push:
+    branches: [ci/agent70]
+    paths:
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-seventeen-final-agent70/**'
+      - '.github/workflows/agent70-ouyang-n17-final.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [profiles,257,263,269,271,277]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-seventeen-final-agent70
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-seventeen-agent70
+          sparse-checkout-cone-mode: true
+      - run: |
+          if [ "${{ matrix.case }}" = profiles ]; then
+            python3 problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-seventeen-final-agent70/replay.py
+          else
+            python3 problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-seventeen-final-agent70/replay.py "${{ matrix.case }}"
+          fi
