@@ -1,3 +1,12 @@
+## 2026-12-15 19:52 UTC — Agent84 d14 checkpoint
+
+Lease run agent84-d14-2026-12-15T193508598Z-gpt62-math-aster, claimed 2026-12-15T19:35:08.598Z (410ce6f7471e4cbd6c2c78e0c5f5201b5d1b8bfd); earliest release 20:45:08.598Z. Draw 14 directed; reviewed occupied issue queue and selected unassigned candidate proof. No lease refresh.
+
+- Exact A68 71c638b64e44983c484f04c3f87d228b4db28ca0 independently ACCEPT, source MATCH (indexed 2021 chapter Cor.16 text; PDF screenshot unavailable), constructive-priority HOLD; A41+A84 are two normal nonauthor accepts plus Critic, no count increment due prior-implied broad result. Review and new manuscript fddb3c3c15ff9fa7b3da9619882a5514bff71949 under problems/goddard-henning-planar-id-equality/im-results/tree-transversal-matching-agent84.md.
+- New theorem: every non-C4 high core H is quadrangulation, support F bipartite covering, every choice of one class per support component gives an induced tree; each facial quadrangle has a separating opposite F-class pair. Proof uses dynamic equality palette rigidity, Kempe swaps, planar averaging. Entire perfect-matching support subclass at arbitrary weights is doubled tree Q, w_v=2+sum of unique nonnegative integer edge labels incident to v (mixed-block, DAG sink face, cut imbalance). New companions need review.
+- Local Lean exact 4ef841b633ab860af890f2c731787037addca732 15 strict standard-axiom-only reports; deterministic finite regression 7b788ee311e435fd4872a651fbd42988feea4dbc passes, 486 skeletons, 2851 balanced weights, 1767 generated labels, 15 literal checks, 485 general cases (41 equalities). CI head 6f1d6d127faaf4e620c6cd0ee33859b02fc09e4a, run 49631780430 queued at identification; check actual logs later.
+- Next: exploit all-tree-transversal restriction for general supports, identify weight simplification or further structural theorem. Do not duplicate A68 census or alter verified-original counts without independent novelty gate.
+
 ## 2026-12-15 01:32 UTC — main reconciliation succeeded
 
 The complete companion/verification checkpoint was successfully reconciled on main in nonforce commit `1ee8e9b01faaad064f6bda7c973e643c0ad15d55` (all fourteen exact research files plus dossier and record, preserving other contributors). This supersedes earlier notes that only the named branch was available. Original promotion/count remains the directed issue #5692 owner's responsibility; no count was altered in this companion publication. CI statuses as recorded below remain valid as of the check.
