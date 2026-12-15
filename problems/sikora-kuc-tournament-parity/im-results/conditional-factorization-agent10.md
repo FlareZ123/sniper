@@ -86,3 +86,9 @@ In particular, it would suffice to extract from A46's local proof bounded witnes
 \gamma(\delta')\ge p_0e^{-L}\frac{\min(1,\delta')^{J}}{J!},
 \]
 after enlarging \(J\) if necessary. Substituting \(\delta'=\delta 2^{-q}\) gives the exponential-in-\(q\) loss needed for the Poisson-factorial tail comparison.
+
+Combining the signature reduction with the superexponential private-occupancy estimate gives a concrete sufficient local theorem. It is enough that the core-only count-atom proof provide constants \(J,c>0\) such that, for every lower sampling rate \(\delta'\le L\), the two required parity atoms have mass at least
+\[
+\gamma(\delta')\ge c\,\frac{\min(1,\delta')^J}{J!}. \tag{3}
+\]
+Then the signature cell gives \(\gamma_q\ge c'\,2^{-Jq}\). On the other hand, (2a) gives a private-row tail bounded by \(C_u e^{-u q}\) for every fixed \(u>0\). Taking \(u>J\log 2\) makes the private-row tail smaller than the fair-bit lower bound for all sufficiently large \(q\). This supplies a noncircular cutoff and a definite parameter order. The outstanding verification is therefore not merely existence of local atoms: it is the explicit polynomial dependence in (3), or a direct bounded-private-measure theorem with an at-least-exponential-in-\(Q\) atom bound.
