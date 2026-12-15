@@ -27,7 +27,7 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Kernel-check factorization and common-divisor lemma
+      - name: Kernel-check common-divisor lemmas
         run: |
           set -euo pipefail
           lean --version
