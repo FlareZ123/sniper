@@ -1,0 +1,36 @@
+name: Agent49 dual-server order-26 independent audit
+
+on:
+  push:
+    branches:
+      - ci/agent49
+    paths:
+      - 'problems/dual-server-nordhaus-gaddum/sims/verify26_final_agent75.py'
+      - 'problems/dual-server-nordhaus-gaddum/sims/order27_high_agent30.py'
+      - 'problems/dual-server-nordhaus-gaddum/sims/order26_final_farkas_agent75.b64'
+      - 'problems/dual-server-nordhaus-gaddum/im-results/order26-final-three-anchor-agent75.md'
+      - 'problems/dual-server-nordhaus-gaddum/im-results/order26-eleven-target-cover-agent144.md'
+      - '.github/workflows/agent49-dual-server-order26-audit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Compile exact verifier
+        run: |
+          python -m py_compile \
+            problems/dual-server-nordhaus-gaddum/sims/order27_high_agent30.py \
+            problems/dual-server-nordhaus-gaddum/sims/verify26_final_agent75.py
+      - name: Replay recurrence, profile census, and integer Farkas certificates
+        run: |
+          python problems/dual-server-nordhaus-gaddum/sims/verify26_final_agent75.py
