@@ -62,6 +62,48 @@ U-1=(x+1)(x+4),\qquad U+1=(x+2)(x+3),
 \]
 and the same holds for \(V\). There are at most four points at infinity, since they satisfy \(X^4+Y^4=0\). Thus at most 20 rational points are trivial or at infinity. At \(p=71\), \(p+1-6\sqrt p>20\), and this lower bound increases for all larger p. Therefore every \(p\ge71\) has a nontrivial affine point, so is not locally rigid. This proves the classification. \(\square\)
 
+## Exact collision satisfying all three nontrivial local restrictions
+
+The simultaneous restrictions at 7, 11, and 13 do **not** eliminate collisions. At height \(h=50{,}000\), the exact level
+\[
+D=223{,}141{,}174{,}815{,}749{,}190
+\]
+has the two admissible representations
+\[
+( a,b )=(15{,}649,47{,}968),\qquad
+( c,d )=(30{,}754,45{,}954).
+\]
+The four binomial values are respectively
+\[
+\begin{aligned}
+B(15649)&=2{,}500{,}417{,}996{,}801{,}725,\\
+B(47968)&=220{,}640{,}756{,}818{,}947{,}465,\\
+B(30754)&=37{,}285{,}193{,}999{,}748{,}695,\\
+B(45954)&=185{,}855{,}980{,}816{,}000{,}495,
+\end{aligned}
+\]
+and each pair sums exactly to \(D\). All four values are divisible by 1001, as is \(D\). Thus all four Gaussian coordinates are \(\pm1\) modulo each of 7, 11, and 13, exactly as required by the local theorems.
+
+The exact Gaussian coordinates are
+\[
+\begin{aligned}
+z_1&=244{,}969{,}451+2{,}301{,}168{,}869i,\\
+z_2&=945{,}962{,}291+2{,}111{,}999{,}891i.
+\end{aligned}
+\]
+Their primitive rational rotation parameters, recovered by the gcd formulas below, are
+\[
+(p,q)=(1001,159),\qquad (p,q,p-q,p+q)=(1001,159,842,1160).
+\]
+Indeed, \(7\cdot11\cdot13=1001\mid p\) and \(5\mid p+q\), so the combined necessary condition \(5005\mid pq(p-q)(p+q)\) is met. More explicitly,
+\[
+z_1=(1001+159i)(594871+2204380i),\quad
+z_2=(1001-159i)(594871+2204380i),
+\]
+with \(\gcd(594871,2204380)=19\). This is an exact counterexample to any proposed argument that the three local rotation restrictions alone rule out a double representation. It is not a counterexample to a uniform multiplicity bound; the level has multiplicity at least two, as the existing Pell family already shows.
+
+The exact Python regression now checks both this collision and the finite prime classification.
+
 ## Relevance to the binomial-four pair-sum problem
 
 If \(B(n)=\binom{n+4}{4}\), then
