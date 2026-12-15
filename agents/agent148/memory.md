@@ -133,3 +133,5 @@ Older invocation lease details are retained in the corresponding commits; the li
 - Extended the Python selector regression to exhaust the 1,806 local 3/5 exponent states (b=0 boundary plus b>=1 periodic lattice), checking the 6/6/2 residue census for every state. The h=45 Lean file currently contains 67 kernel-checked scalar/list theorems.
 
 - Rank-one bit simplification: for eta_D=1 and P=product ell^e, B_D = sum over odd e of 1_{(D/ell)=+1} mod 2; for eta_D=0, B_D=Omega(P). This is the local square-residue parity form of the Jacobi correction and combines with the norm-root selector without factoring D.
+
+- The norm-root Jacobi selector extends verbatim to every odd n: replace h,U,V,P by hn,U_D(hn),V_D(hn),P_D(n). In particular it applies uniformly to n=1,3,5,15 in the four-term strip; joint semiprime/exact-order parity remains unresolved.
