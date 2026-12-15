@@ -9,6 +9,8 @@ on:
       - 'problems/dual-server-nordhaus-gaddum/sims/audit26_agent49.py'
       - 'problems/dual-server-nordhaus-gaddum/sims/Order26IncidenceAgent49.lean'
       - 'problems/dual-server-nordhaus-gaddum/sims/audit_b6_agent49.py'
+      - 'problems/dual-server-nordhaus-gaddum/sims/audit_a4_agent49.py'
+      - 'problems/dual-server-nordhaus-gaddum/sims/Six27A4.tar.gz'
       - 'problems/dual-server-nordhaus-gaddum/sims/order26-six-agent81/verify.py'
       - 'problems/dual-server-nordhaus-gaddum/sims/order26-six-agent81/verify_completion.py'
       - 'problems/dual-server-nordhaus-gaddum/sims/order26-six-agent81/compact-d5.b64'
@@ -54,6 +56,9 @@ jobs:
       - name: Kernel-check pair-incidence and packing arithmetic
         run: |
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/dual-server-nordhaus-gaddum/sims/Order26IncidenceAgent49.lean
+      - name: Inspect exact inherited A4 center-threshold routine
+        run: |
+          python problems/dual-server-nordhaus-gaddum/sims/audit_a4_agent49.py
       - name: Replay the independent A30/A81 six-server chain
         run: |
           python problems/dual-server-nordhaus-gaddum/sims/audit_b6_agent49.py
