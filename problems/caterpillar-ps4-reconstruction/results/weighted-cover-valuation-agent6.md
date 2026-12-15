@@ -68,3 +68,30 @@ Finally, minimizing (k=|S\cap B|) over vertex covers (S\) of (P_s) gives exactly
 The exact transfer-DP regression is `sims/agent50/weighted_cover_valuation.py`. It enumerates all proper four-colourings through a spine-state dynamic program and compares the first surjective degree with the closed formula in 1,233 cases: all leaf vectors in \(\{1,2,3\}^s\) for (4\leq s\leq6), plus 60 deterministic nonuniform vectors at each (7\leq s\leq9). The experiment is corroboration; the proof above is analytic.
 
 This result supplies a new cross-spine and mixed-leaf lower-degree invariant. It is not a reconstruction theorem: distinct leaf vectors can have the same (B\), and the full coefficient data beyond the valuation remain necessary.
+
+
+## Leading coefficient when the weighted-cover number is at least two
+
+Assume \(\tau(B)\geq2\), and let
+\[
+\mathcal C_B=\{S\subseteq[s]: S\text{ is a vertex cover of }P_s,\ |S\cap B|=\tau(B)\}.
+\]
+For \(S\in\mathcal C_B\) and \(p\in S\cap B\), let \(N(S,p;L)\) be the number of maps
+\[
+\psi:S\setminus\{p\}\longrightarrow\{0,2\}
+\]
+satisfying:
+1. \(\psi(i)=0\) for every \(i\in S\setminus B\) (these are the singleton-leaf positions);
+2. for \(i\in(S\cap B)\setminus\{p\}\), the value 0 is allowed exactly when \(L_i=2\), and otherwise \(\psi(i)=2\);
+3. adjacent selected positions receive different values: if \(i,i+1\in S\setminus\{p\}\), then \(\psi(i)\ne\psi(i+1)\);
+4. at least one value of \(\psi\) is 2.
+
+Then the coefficient of the first nonzero term is exactly
+\[
+[q^{s+\tau(B)+1}]F_4(q)
+=\sum_{S\in\mathcal C_B}\ \sum_{p\in S\cap B}N(S,p;L).
+\]
+
+**Proof.** Equality in the valuation lower bound when \(\tau(B)\geq2\) forces \(S\cap B\) to be a minimum vertex cover of \(P_s[B]\), and forces the total excess over the block baselines to be exactly one. This can only be supplied by a spine vertex of colour 3 at a position \(p\in S\cap B\): a spine 3 at a singleton position, or a leaf 3, costs at least two extra units. Every other block must attain its baseline. At a singleton position in \(S\), this forces spine colour 0 and its unique leaf colour 1. At a position in \((S\cap B)\setminus\{p\}\), baseline 2 is attained either by spine colour 2 with all leaves 0, or by spine colour 0 with all leaves 1, the latter possible exactly when \(L_i=2\). The adjacent-spine properness condition is precisely condition 3. Surjectivity requires colour 2, giving condition 4; colours 0 and 1 already occur on the leaves and spine complement because \(B\setminus(S\cap B)\ne\varnothing\). Conversely every tuple \((S,p,\psi)\) counted above gives one proper surjective colouring of weight \(s+\tau(B)+1\). This is a bijection, proving the formula.
+
+For \(B=[s]\), this specializes to the dense minimum-vertex-cover formula: zero is allowed at a selected position exactly when it has two leaves. For mixed singleton/doubleton/dense leaf patterns it additionally records which singleton positions must be zero and which doubleton positions can be zero.
