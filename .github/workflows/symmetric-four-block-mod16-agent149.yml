@@ -44,6 +44,10 @@ jobs:
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/threshold-adjacency-integral-synthesis/sims/ThresholdGalois149.lean
       - name: Replay exact simultaneous Galois obstruction
         run: python3 problems/threshold-adjacency-integral-synthesis/sims/threshold_galois_agent149.py
+      - name: Check corrected ordinary-distance four-block Vieta obstruction
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/threshold-adjacency-integral-synthesis/sims/DistanceFourBlockTwoModFour149.lean
+      - name: Replay ordinary-distance four-block 2-adic obstruction
+        run: python3 problems/threshold-adjacency-integral-synthesis/sims/distance_four_block_two_mod_four_agent149.py
       - name: Check universal quartic integer splitting criterion and quotient formulas
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/threshold-adjacency-integral-synthesis/sims/FourRunQuartic149.lean
       - name: Replay exact quartic criterion for all six matrices
