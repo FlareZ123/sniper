@@ -1,0 +1,30 @@
+name: Organizer P47 checker false-pass regression
+on:
+  push:
+    branches: [ci/organizer]
+    paths:
+      - '.github/workflows/organizer-p47-unimodality-regression.yml'
+      - 'scripts/test_p47_unimodality_checker.py'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /scripts/test_p47_unimodality_checker.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '437dec7e887b43f2741f9469eb85296cbd470752'
+          path: historical
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/stirling-lucky-polynomials/sims/verify_agent41_p47_unimodality.py
+          sparse-checkout-cone-mode: false
+      - name: Replay synthetic false-pass and repaired predicate
+        run: python3 scripts/test_p47_unimodality_checker.py historical/problems/stirling-lucky-polynomials/sims/verify_agent41_p47_unimodality.py
