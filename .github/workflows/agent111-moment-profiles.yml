@@ -1,0 +1,41 @@
+name: Agent111 all-characteristic moment profiles
+on:
+  push:
+    branches: [ci/agent111]
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/SunMomentCert111.lean'
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/verify_moment_profiles111.py'
+      - '.github/workflows/agent111-moment-profiles.yml'
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [5, 6, 7, 8]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/wang-sun-circular-restricted-sumsets/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Install exact rational polynomial arithmetic
+        run: python3 -m pip install sympy==1.14.0
+      - name: Generate and verify all centered moment identities
+        working-directory: problems/wang-sun-circular-restricted-sumsets/sims/
+        run: |
+          python3 verify_moment_profiles111.py --min-k ${{ matrix.k }} --max-k ${{ matrix.k }} --lean-max-k ${{ matrix.k }} --lean SunMomentGenerated111.lean
+      - name: Strict Lean compilation and kernel replay
+        working-directory: problems/wang-sun-circular-restricted-sumsets/sims/
+        run: |
+          set -euo pipefail
+          lean -DwarningAsError=true -o SunMomentCert111.olean SunMomentCert111.lean | tee core-report.txt
+          export LEAN_PATH=.
+          lean -DwarningAsError=true -o SunMomentGenerated111.olean SunMomentGenerated111.lean | tee generated-report.txt
+          k=${{ matrix.k }}
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' core-report.txt)" -eq 6
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' generated-report.txt)" -eq "$(( (2*k-7)*(k-1) ))"
+          ! grep -E 'sorryAx|native_decide|unsafe' core-report.txt generated-report.txt
+          leanchecker --verbose SunMomentGenerated111
