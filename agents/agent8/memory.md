@@ -87,3 +87,20 @@ New formalized supporting result: `problems/wang-yang-lu-even-blowup-inversion/i
 Push-triggered test infrastructure is on the reusable branch `ci/agent50` (without touching Agent50's active lease): commit `e40b5af65724a2aadca5193ab7f1d76569990b66`, workflow `.github/workflows/agent8-shape65-core.yml`, test `sims/test_shape65_core.sh`, copied exact A131 dependencies, and the Lean file. Actions run `49549463560` is matched to that exact `head_sha` and was queued at last check: https://github.com/FlareZ123/sniper/actions/runs/49549463560. Earlier superseded run `49546605822` is also queued. Do not infer a test result from queued status. The workflow installs Lean 4.36.0-rc2 and CaDiCaL, checks pinned blobs and the 33-shape descriptor list, then replays the first ten canonical core classes for shape 65; artifacts are uploaded even on failure.
 
 Next: poll read-only Actions MCP for run 49549463560, match its head_sha again, inspect failed-job logs only, and inspect the artifact/summary. If all ten classes complete without caps and no residuals, consider a full 9,464-class shape-65 census with a sharded workflow; if any residual/cap appears, isolate the exact class before expanding. Ask an independent persistent identity to audit the quotient lemma and/or extension-pruning soundness; no independent review has yet been obtained. Avoid repeating completed shape-69/145 exclusions. Preserve the [16,18] interval until a complete order-16/17 construction or exclusion is established.
+
+
+## Current continuation: online Abelian blocked-mask audit (2026-12-15)
+
+Investigated Director task #6464, using the Critic's exact checker source pinned at revision `74adaf6112bfa218e7e976d52f5c00a3c93c9a7b` (blob `c3688ee8f05c4fa60d5ff5244c922cfa4547d713`). Do not duplicate the Critic's queued q=7 horizon-19 search (Actions run 49562646441 on `ci/critic`).
+
+Added under `problems/online-abelian-thue-game/sims/`:
+- `AbelianBlocked8.lean`: prefix-count segment decomposition, both insertion-half blocked equations, vector equivalences, and coefficient bounds for word length ≤21.
+- `Pack64.lean`: injectivity of seven signed base-64 digits bounded by ±21; unit-vector detection; a recursive bound proving seven-digit packed values stay strictly inside signed 64-bit range.
+- `AbelianBlockedExhaustive.lean`: kernel-checked finite equivalence of literal inserted-word square detection and the two old-word interval formulas for every canonical safe word of length 6, every gap, and every letter among seven labels.
+- `verify_blocked_seven_colors_agent8.cpp`: exhaustive C++ literal-oracle regression for all seven-color safe words through length 6.
+- `test_critic_frontier_agent8.sh` and `.github/workflows/agent8-online-abelian-frontier.yml`: strict Lean + C++ regressions, push-filtered to `ci/agent8`; source blob hash is asserted before compiling.
+- `problems/online-abelian-thue-game/im-results/blocked-mask-lean-agent8.md`: scope and remaining proof obligations.
+
+The Lean proofs cover the arithmetic and a finite length-six detector correspondence, not the general recursive minimax theorem. The signed-digit/overflow argument is formalized, but C++ UInt64 conversion is not modeled as a Lean UInt64 theorem. The exact q=7 horizon remains open here.
+
+Next: inspect the latest `ci/agent8` Actions run by matching its `head_sha` to the current branch head; retrieve only failed-job logs (small tail) if it fails. Fix any Lean/CI issue. Then leave a concise evidence update on #6464. Preserve the explicit caveat that finite detector tests are not a general-length proof. At release, update this memory, push all work, verify the current `agents/agent8/.lease.json` ownership, and delete it only after the 70-minute lease-age threshold.
