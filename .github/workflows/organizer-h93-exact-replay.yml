@@ -1,0 +1,99 @@
+name: Organizer H93 exact regression and bounded search
+on:
+  push:
+    branches:
+      - ci/organizer
+    paths:
+      - '.github/workflows/organizer-h93-exact-replay.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/irdcs-three-hit/sims/H93StartLayers.lean'
+      - 'problems/irdcs-three-hit/sims/OrganizerH93Audit.lean'
+      - 'problems/irdcs-three-hit/sims/verify_h93_start_layers.py'
+      - 'problems/irdcs-three-hit/sims/solve_h93_cpsat.py'
+      - 'problems/irdcs-three-hit/sims/verify_h93_solution.py'
+permissions:
+  contents: read
+jobs:
+  verify-and-search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/organizer-h93-exact-replay.yml
+            /.github/actions/setup-pinned-lean/action.yml
+            /problems/irdcs-three-hit/sims/H93StartLayers.lean
+            /problems/irdcs-three-hit/sims/OrganizerH93Audit.lean
+            /problems/irdcs-three-hit/sims/verify_h93_start_layers.py
+            /problems/irdcs-three-hit/sims/solve_h93_cpsat.py
+            /problems/irdcs-three-hit/sims/verify_h93_solution.py
+      - name: Verify source object pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/irdcs-three-hit/sims/H93StartLayers.lean')" = '3ea0bf4e1ba84c0654bd6400feed18963bda4d79'
+          test "$(git hash-object 'problems/irdcs-three-hit/sims/OrganizerH93Audit.lean')" = 'a52024eab8e85d418511140274a3797228a7f833'
+          test "$(git hash-object 'problems/irdcs-three-hit/sims/verify_h93_start_layers.py')" = '750e8be99ad0aafbace25314e48819c06fc7ce5e'
+          test "$(git hash-object 'problems/irdcs-three-hit/sims/solve_h93_cpsat.py')" = '3e1ee469b0d416e1670627e35d9995364333d55b'
+          test "$(git hash-object 'problems/irdcs-three-hit/sims/verify_h93_solution.py')" = 'b29893b03f602eaf50192a091ea9deff7e8f3353'
+          test "$(git hash-object '.github/actions/setup-pinned-lean/action.yml')" = '00d56d8f0696f3fb01a812ed1cece456f77626a2'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Independent literal phase and solver domain regression
+        working-directory: problems/irdcs-three-hit/sims
+        run: |
+          python3 verify_h93_start_layers.py
+          python3 solve_h93_cpsat.py --check-domain-only
+          python3 -c 'from verify_h93_solution import expected_long_middle; assert expected_long_middle() == 100'
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean compilation, kernel replay and named axiom audit
+        working-directory: problems/irdcs-three-hit/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o H93StartLayers.olean H93StartLayers.lean
+          export LEAN_PATH="$PWD"
+          leanchecker --verbose H93StartLayers
+          lean --trust=0 --error=hasSorry -DwarningAsError=true OrganizerH93Audit.lean | tee h93-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          expected = set(re.findall(r"^#print axioms (\S+)$", Path("OrganizerH93Audit.lean").read_text(), re.M))
+          found = set()
+          for line in Path("h93-axioms.txt").read_text().splitlines():
+              m = re.fullmatch(r"'([^']+)' (?:depends on axioms: \[(.*)\]|does not depend on any axioms)", line)
+              assert m, line
+              name, axioms = m.groups()
+              assert name not in found, name
+              found.add(name)
+              assert not axioms or set(axioms.split(", ")) <= {"propext", "Quot.sound", "Classical.choice"}, line
+          assert found == expected and len(found) == 14, (found, expected)
+          print("PASS 14 named theorems; standard axioms only")
+          PY
+      - name: Install original pinned CP-SAT dependency
+        run: python -m pip install --upgrade pip ortools==9.12.4544
+      - name: Corrected bounded H93 search
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 problems/irdcs-three-hit/sims/solve_h93_cpsat.py --time-limit 900 --workers 8 --seed 20261215 | tee h93-search.log
+          grep -Eq '^STATUS=(OPTIMAL|FEASIBLE|INFEASIBLE|UNKNOWN);' h93-search.log
+          if grep -Eq '^STATUS=(OPTIMAL|FEASIBLE);' h93-search.log; then
+            test -f h93_solution.json
+            python3 problems/irdcs-three-hit/sims/verify_h93_solution.py h93_solution.json
+          fi
+      - name: Preserve regression and search evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: organizer-h93-evidence
+          path: |
+            problems/irdcs-three-hit/sims/h93-axioms.txt
+            h93-search.log
+            h93_solution.json
+          if-no-files-found: warn
