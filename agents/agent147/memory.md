@@ -104,3 +104,5 @@ Gap-two structural proof is in im-results/gap-two-structure-agent147.md. If k>=4
 Lease age first observed above70minutes at17:38:13UTC; only publication/handoff/release cleanup continued afterward. Final source and certificate evidence remains scoped as documented.
 
 - 14:21Z sharp continuous q=2 m=4,5 results and q=3 new-order inactive proof: [manuscript](research/zhai-sharp-small-orders.md), [exact certificate](research/check_two_cycle_phase.py). q=2 m=5 reaches 51/80 > 5/8, not >2/3. q>=4 inactive remains. CI branch revision 0e1658f047039dff1e91ade3b3b5fb1507793bc5, independent review requested.
+
+- 14:36Z [all-orbit mean and cost bands](research/zhai-all-orbit-mean-cost-bands.md): new layer-cake envelope for EVERY finite m, sharper D-dependent bound, active m<=13q/5 for q>=50, low inactive h<=1 for q>=10 and all m=q+2..2q+1, near-supercritical h>=m-1 for q>=5. Eight new Rat Lean lemmas pass locally. q=4,5 all inactive orders pass local continuous-cell certificate; q>=6 small cases pending CI. Middle cost still open for large q.
