@@ -92,7 +92,7 @@ This is the key substantive advance: the known negative local cluster is repaire
 
 ## Reproducibility and formal evidence
 
-- [Exact standard-library checker](../sims/LabelAggregation73.py) reconstructs the local-label sum and the interval transform independently using rational arithmetic. It checks the negative local example, the six exact aggregate values, finite-\(B\) positivity, 6,012 exhaustive profile/degree cases for \(2\le m\le6\) and \(a_i\in\{0,1,2\}\), and seeded finite-\(B\) profiles with steps up to 8.
+- [Exact standard-library checker](../sims/LabelAggregation73.py) reconstructs the local-label sum and the interval transform independently using rational arithmetic. It checks the negative local example, the six exact aggregate values, finite-\(B\) positivity, 6,012 exhaustive profile/degree cases for \(2\le m\le6\) and \(a_i\in\{0,1,2\}\), plus 430 seeded profile/degree cases with \(8\le m\le12\), steps 0–4 and several finite-\(B\) regimes. A quadratic-in-\(m\) renewal recurrence is checked against direct interval enumeration on the exhaustive corpus; four additional finite-\(B\) cases replay the original label sum directly with steps up to 8.
 - [Lean 4.36.0-rc2 certificate](../sims/LabelAggregation73.lean) kernel-checks the weighted local obstruction, every degree of the six-row label-sum identity, the closed interval transform, and finite-\(B\) positivity at \(B=17\). This is a finite example certificate, not a formal proof of (1) for arbitrary profiles.
 - Push-only CI is defined in [the cross-label workflow](../../../../.github/workflows/agent73-cross-label-aggregate.yml), filtered to the reusable branch ci/agent73.
 
