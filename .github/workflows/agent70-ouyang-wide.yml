@@ -1,0 +1,58 @@
+name: Agent70 independent Ouyang n15 bounded-extension replay
+on:
+  push:
+    branches: [ci/agent70]
+    paths:
+      - '.github/workflows/agent70-ouyang-wide.yml'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-wide-agent70/**'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-wide-agent70/
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-high-agent70/
+      - name: Replay exact bounded prime and multiplicity shard
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-high-agent70/runs70.cpp')" = 'f7d8977392c66ea7aedeed84dca65886d0d94b6d'
+          test "$(git hash-object 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-wide-agent70/wide-replay.py')" = '4c4910610ba65fdaedc5338632b0b6083e3d7118'
+          cd 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-wide-agent70/'
+          python3 wide-replay.py --shard "$SHARD"
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-wide-agent70/
+      - name: Check pinned action and exact Lean source
+        run: |
+          set -euo pipefail
+          test "$(git hash-object '.github/actions/setup-pinned-lean/action.yml')" = '00d56d8f0696f3fb01a812ed1cece456f77626a2'
+          test "$(git hash-object 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-wide-agent70/OuyangDomain70.lean')" = 'b5fb4a350e01e9e8022521f12a7d8654cb4bb299'
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean elaboration and separate kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-wide-agent70/'
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o OuyangDomain70.olean OuyangDomain70.lean
+          LEAN_PATH="$PWD" leanchecker --verbose OuyangDomain70
