@@ -23,7 +23,6 @@ Here M_d is the degree-d Macaulay raise, and G is the central-derived all-cost e
 For clarity, write T_m=m(m+1)/2. For n>=1, let m be maximal with T_m<=n and put v=n-T_m (so 0<=v<=m). Then
 \[
 M_2(n)=\binom{m+2}{3}+\binom{v+1}{2},\qquad
-F(n)=\binom{m+2}{3}+\binom{v+1}{2}-m+1,
 \]
 and G(n)=max(F(n),M_2(n-1)); set all three functions to zero at n=0. M_3 is the degree-three Macaulay raise: if n=\sum_{i=1}^3\binom{a_i}{i} is its decreasing-index Macaulay expansion, then M_3(n)=\sum_{i=1}^3\binom{a_i+1}{i+1}. 
 
