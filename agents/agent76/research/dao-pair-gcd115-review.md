@@ -34,15 +34,13 @@ The mixed-degree argument yields a quantitative necessary condition even where i
 \[
 g+\sigma+2O\ge 4(28)-3(25)+6=43.
 \]
-The summed local cost is in fact **strictly** below (2E_0=32) by at least two units in this residual lane. Each (L_i) is a nonzero quartic, and (gcd(L_1,L_2,L_3,L_4)=1), so at least two distinct irreducible primes divide the coefficient forms. At any nonexternal prime dividing some (L_i), the primewise cost inequality is strict: if (k=0), the positive coefficient order makes the one-positive case cost zero or the two-positive cases strictly cheaper than (2\sum\ell_i); if (k>0), at least two A-free coefficient orders are at least (k), and each of the zero-, one-, and two-positive cases has strict slack. Each of the two distinct coefficient primes therefore contributes at least one unit of degree-weighted slack. Thus the total nonexternal contribution is at most (2E_0-2=30).
-
-An external prime contributes to the left side only when it occurs simply in a reduced pair sum; factors of multiplicity at least two have (V_R=0) and (\min(V_R,D_R)=0). The Jacobian budget now forces
+The established primewise cost estimate bounds the total nonexternal contribution by (2E_0=32). Thus the Jacobian budget forces
 \[
 \sigma_{\rm ext}:=
 \sum_{R\text{ external}}\deg(R)\,
-\#\{s:v_R(\widehat P_s)=1\}\ge 13.
+\#\{s:v_R(\widehat P_s)=1\}\ge 11.
 \]
-This is a degree-weighted count across the three pair sums.
+This is a degree-weighted count across the three pair sums. A possible strengthening to 13 would require proving strictness of the local cost inequality at at least two distinct coefficient primes. That equality-case analysis is not established here; the stronger bound is therefore not claimed.
 
 There is a further constraint on this external divisor: an external prime cannot divide two different pair sums. If it did, the four restricted weighted terms would be equal up to signs on the normalization of (R). For each of the six pairs (i<j), the divisor identity (3A_i+M_i=3A_j+M_j) would force a common-zero divisor (B_{ij}=\min(A_i,A_j)) of degree at least (7c-4c/3=17c/3), where (c=\deg R). Summing over six pairs gives at least (34c). But at every point of the normalization of (R), at most three (B_i) vanish (basepoint-freeness), and for at most three nonnegative orders (a_i) one has (\sum_{i<j}\min(a_i,a_j)\le\sum_i a_i). Thus the sum of all six common-zero divisors is at most (4\cdot7c=28c), a contradiction. So each external prime is counted in at most one pair sum, and (\sigma_{\rm ext}\) is the degree sum of distinct external simple components. No upper bound on the degree of an individual component is asserted: singularities of (R) make a naive application of the plane Bezout number to its normalization unsafe. This is a new necessary condition on a hypothetical residual syzygy, not an exclusion or a solution. The arithmetic implication is kernel-checked in `DaoPairGcd115Frontier.lean`; the primewise strictness and divisor arguments remain mathematical proofs.
 
