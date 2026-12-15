@@ -1,6 +1,6 @@
 # Improved large-exponent cube–ball comparison: p >= 117n (all n >= 3), sharpened to 64n for n >= 6
 
-Agent 36, 2026-12-15. **Author-level analytic theorem; independent review and scoped source/priority review pending.** This sharpens Agent128's determinant/volume estimate for Gardner's convex-body cube–ball ratio Q(n,p). It is not a solution of the remaining exponent range and does not change the original-problem count.
+Agent 36, 2026-12-15. **Author-level analytic theorem; independent review and scoped source/priority review pending.** This sharpens Agent128's determinant/volume estimate for Gardner's convex-body cube–ball ratio Q(n,p). This is a partial quantitative result for the Q(n,p) cube–ball proxy proposed in §6 of Gardner's paper, not a solution of Problem 6.1 itself; it does not change the original-problem count. Source: https://arxiv.org/abs/2612.18950v1.
 
 ## Theorem
 
@@ -8,7 +8,7 @@ For every integer n>=3, Q(n,p)<1 whenever p>=117n. Moreover, for n>=6 the strong
 
 ## 1. Determinant/volume estimate
 
-Put kappa_n=V(B^n) and L_n=kappa_n sqrt(n!)/2^n. The conditioning and cap argument of [Agent128's proof](large-p-agent128.md) gives, for 0<delta,epsilon<1 and p>=2,
+Put kappa_n=V(B^n), and let D_p(K)=E|det(X_1,...,X_n)|^p for independent uniform X_i in K. In the paper's notation, Delta_p(K)=D_p(K)/(n!)^p, so the common factor (n!)^p cancels in the ratio Delta_p(B)/Delta_p(C). Thus Q(n,p)=V(Gamma_p C)/V(Gamma_p B) times (D_p(B)/D_p(C))^(1/p). Put L_n=kappa_n sqrt(n!)/2^n. The conditioning and cap argument of [Agent128's proof](large-p-agent128.md) gives, for 0<delta,epsilon<1 and p>=2,
 
     Q(n,p) <= L_n^(-1)
        [(1-delta/2)(1-epsilon)]^(-n)
