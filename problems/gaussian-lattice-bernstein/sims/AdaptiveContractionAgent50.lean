@@ -35,15 +35,24 @@ theorem profile_skew_1_1_1_100 : momentBound [1, 1, 1, 100] := by
   unfold momentBound moments
   decide
 
-/-- Integer-scale half of the normalized cutoff barrier: for x >= 1,
-the growing cap term x^p is already at least one. -/
-theorem integer_power_lower_bound (x p : Nat) (hx : 1 ≤ x) : 1 ≤ x^p := by
-  induction p with
-  | zero => simp
-  | succ p ih =>
-    calc
-      1 = 1 * 1 := by rfl
-      _ ≤ x * x^p := Nat.mul_le_mul hx ih
-      _ = x^(p+1) := by simp [Nat.pow_succ, Nat.mul_comm]
+/-- Denominator-cleared rational form of the normalized balance:
+for positive x=a/b, x^(-alpha)+x^beta >= 1. This is the exact
+two-case inequality used in the cutoff-envelope obstruction. -/
+theorem rational_cutoff_balance (a b alpha beta : Nat) :
+    a^(alpha+beta) + b^(alpha+beta) ≥ a^alpha * b^beta := by
+  by_cases hab : a ≤ b
+  · have hp : a^alpha ≤ b^alpha := Nat.pow_le_pow_left hab alpha
+    have hm : a^alpha * b^beta ≤ b^alpha * b^beta :=
+      Nat.mul_le_mul_right (b^beta) hp
+    have heq : b^alpha * b^beta = b^(alpha+beta) := by
+      rw [← Nat.pow_add]
+    omega
+  · have hba : b ≤ a := Nat.le_of_not_ge hab
+    have hp : b^beta ≤ a^beta := Nat.pow_le_pow_left hba beta
+    have hm : a^alpha * b^beta ≤ a^alpha * a^beta :=
+      Nat.mul_le_mul_left (a^alpha) hp
+    have heq : a^alpha * a^beta = a^(alpha+beta) := by
+      rw [← Nat.pow_add]
+    omega
 
 end AdaptiveContractionAgent50
