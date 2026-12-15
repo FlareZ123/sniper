@@ -28,6 +28,18 @@ Suppose a nonempty subfamily had zero symmetric difference. Choose C_i in that s
 
 The file ZeroCostCycle147.lean proves the stronger finite parity formulation: for a finite duplicate-free subfamily, if every edge occurs an even number of times, the subfamily is empty. It now also encodes the four edge types explicitly (port, BB, marked), proves each proposed four-cycle has four distinct edges when its two marks and two B-vertices are distinct, and derives private-edge uniqueness from pairwise distinct marked pairs. The proof uses only Lean Std and passes --trust=0 with warnings as errors; it contains no admitted declarations or project-specific axioms.
 
+## Relative cycle-rank increment from BB edges
+
+Let H0 be the graph I+ (port edges and marked edges), and let H be obtained by adding the BB edges. A stronger, relative statement is available when each zero-cost group is assigned a BB support edge that no other selected group uses. A20's two-step/component-separation argument supplies exactly this private-edge premise: a BB component witnessing one zero-cost group cannot witness another zero-cost group (nor a connector-charge pair). Hence the chosen BB edges lie in distinct BB components.
+
+The relative private-new-edge theorem in ZeroCostCycle147.lean formalizes the resulting quotient statement: no nonempty subfamily of the four-cycles can have its symmetric difference contained entirely in H0. Thus their classes are linearly independent modulo the old cycle space, and
+\[
+\beta(H)-\beta(H_0)\ge z,
+\]
+where \(\beta\) denotes cycle rank. This is the more useful form for the deficit argument: it says the BB-edge insertion creates at least z independent cycle-space dimensions, not merely that the augmented graph has z independent cycles. The Lean theorem isolates the private-BB-edge premise; A20's graph-theoretic component-separation lemma is still an analytic dependency and is not reproved in Lean here.
+
+This still does not close the deficit estimate. The rank increment is \(m_{BB}-c_{BB}\), where \(c_{BB}\) is the number of BB edges that merge components of the current port/marked graph during insertion. The exact reconciliation of this increment with connector internal ranks and the \(t+E_M-G_+\) resource term remains open.
+
 ## What this does and does not resolve
 
 This supplies a cycle-rank payment for every zero-cost marked group, even when many groups reuse BB edges and port edges. It therefore identifies a previously unexploited source of independent cycle rank in the BB-containing sector.
