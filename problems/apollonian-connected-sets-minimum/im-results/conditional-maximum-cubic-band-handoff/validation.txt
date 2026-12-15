@@ -1,0 +1,12 @@
+Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)
+'CubicBand.choose_mono' depends on axioms: [propext, Quot.sound]
+'CubicBand.choose_add_lower' depends on axioms: [propext, Quot.sound]
+'CubicBand.choose_mul' depends on axioms: [propext, Quot.sound]
+'CubicBand.choose_three_nested' depends on axioms: [propext, Quot.sound]
+'CubicBand.marked_pair_bound' depends on axioms: [propext, Quot.sound]
+'CubicBand.triple_budget' depends on axioms: [propext, Quot.sound]
+'CubicBand.late_insertion' depends on axioms: [propext, Quot.sound]
+'CubicBand.cutoff_ge_r' depends on axioms: [propext, Quot.sound]
+'CubicBand.early_prefix' depends on axioms: [propext, Quot.sound]
+leanchecker replay: PASS
+PASS: 119,133 cubic-band arithmetic inequalities; 35,217 endpoint intervals; 450 saturated graph systems; 17,925 local cardinality checks.
