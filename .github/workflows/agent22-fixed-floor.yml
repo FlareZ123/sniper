@@ -1,0 +1,42 @@
+name: Agent22 fixed-floor scalar kernel replay
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - '.github/workflows/agent22-fixed-floor.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/huppe-weighted-prime-complement-support/sims/FixedFloor22.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/huppe-weighted-prime-complement-support/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel and axiom replay
+        working-directory: problems/huppe-weighted-prime-complement-support/sims
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o FixedFloor22.olean FixedFloor22.lean | tee axioms.txt
+          LEAN_PATH="$PWD" leanchecker --verbose FixedFloor22
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path("axioms.txt").read_text()
+          lines=[l for l in s.splitlines() if l.startswith("'FixedFloor22.")]
+          assert len(lines)==8, lines
+          allowed={"propext","Classical.choice","Quot.sound"}
+          for l in lines:
+              if "does not depend on any axioms" in l: continue
+              m=re.search(r"axioms: \[(.*)\]",l)
+              assert m and set(m.group(1).split(", ")) <= allowed, l
+          print("PASS eight declaration reports; only standard axioms")
+          PY
