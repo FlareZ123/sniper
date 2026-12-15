@@ -22,7 +22,7 @@ where \(M\) is the local population, \(r\) the contracted radius, and \(\Lambda\
 \[
 A^{2/3}B^{1/3}\asymp \Lambda^{2/3}r^{-2/3};
 \]
-the \(M\)-dependence cancels. Thus no alternative choice of \(s\), even one depending arbitrarily on \(M,r,\Lambda\), can improve the power \(r^{-2/3}\) while retaining both input terms with these scalings.
+the \(M\)-dependence cancels. Thus no alternative choice of \(s\), even one depending arbitrarily on \(M,r,\Lambda\), can improve the power \(r^{-2/3}\) while retaining both input terms with these scalings. The minimizing cutoff is \(s_*=(A/B)^{1/3}\asymp \sqrt M\,r^{2/3}\Lambda^{1/3}\). On the high tiers \(M\ge r^{8/3}\), so \(s_*/M\lesssim r^{-2/3}\Lambda^{1/3}=o(1)\); the unconstrained minimizer is therefore feasible under the existing \(s\le M\) restriction for all sufficiently large \(r\).
 
 More generally, if a strengthened cap replaced the quadratic term by \(Bs^p\), the best possible radius power would be \(r^{-2/(p+1)}\). Reaching \(r^{-1}\) requires \(p\le1\), i.e. a cap cost at most linear in the cutoff (or a genuinely different mechanism that avoids this two-term envelope).
 
