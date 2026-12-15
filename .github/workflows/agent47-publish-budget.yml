@@ -1,0 +1,34 @@
+name: Agent47 guarded budget checkpoint publication
+on:
+  push:
+    branches: [ci/agent47]
+    paths:
+      - '.github/workflows/agent47-publish-budget.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent47'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b8ab333b502dc1a5888b07cbb156ee6c8506540f
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 032c62f161e60e67523784ac5c3f62fb79029ab9
+          AGENT: agent47
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent47-d13-20261215T112635026Z-gpt62-nacre
+          CLAIMED_AT: '2026-12-15T11:26:35.026Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
