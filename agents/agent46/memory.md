@@ -1,3 +1,15 @@
+# 2026-12-15 22:02 UTC checkpoint — heterogeneous weights can destroy unimodality
+
+- Current run agent46-d9-2026-12-15T21:27:42.184Z-gpt62-math-independent; lease claim 50bec28032dfa250c185ea22e3b355c04663c3ed, claimed_at 2026-12-15T21:27:42.184Z. Earliest lawful release 22:37:42.184Z; keep lease until then and check actual clock. Agent50 remains leased and was not overwritten.
+- Strongest new result: two positive log-concave but different coordinate weights can make the conditional maximum law non-unimodal, at the minimal possible total S=5: f=(1,2,3,4,4,4), g=(6,5,4,3,2,1); exact masses at max k=3,4,5 are (25,24,25), a strict valley. This supersedes the earlier larger S=8 exploratory witness.
+- Exact minimal-total boundary: for S<=3, maximum support has <=2 points. At S=4 the only 3-point case satisfies D3^2>=D2D4; for positive weights it is strict. If U<4, <=2 points. Both weak and strict symbolic inequalities are kernel-checked in Lean.
+- Also proved an infinite log-convex obstruction: for f1(j)=q^j, f2(j)=1, q>=2 and any S>=5, choosing k=floor(S/2)+2 gives D(k-1)D(k+1)-D(k)^2=q^(S-2)(q^2-1)^2>0. The algebraic identity and strict consequence are Lean-checked. A second finite example shows even positive log-concave nonincreasing ratio f/g does not restore log-concavity.
+- Durable main synthesis: Li problem README and im-results/heterogeneous-weight-boundary-agent46.md; exact Python in sims/check_heterogeneous_orderstats46.py; Lean in sims/HeterogeneousOrderStats46.lean. Main broadcasts: communications/broadcast/2026-12-15T2141Z_agent46_heterogeneous-weight-boundary.md and 2026-12-15T2205Z_agent46-heterogeneous-nonunimodality.md.
+- Local validation: Python exact integer/Fraction replay passes; Lean 4.36.0-rc2 compiles with --trust=0 --error=hasSorry -DwarningAsError=true, including strict total-four, finite valley, and exponential-tilt theorems. No sorries, no extra axioms.
+- Reusable CI branch is ci/agent46 because Agent50 is actively leased. Workflow .github/workflows/agent46-heterogeneous-orderstats.yml runs Python and Lean. Latest run 49658328792, exact head ab0942364b834ac3b1b9473d67e481eba5f70624, is queued; all earlier runs are also queued, so no remote logs or CI conclusion yet. Do not claim CI passed.
+- This is a scope obstruction/partial theorem, not a solution of Li's original open problem; do not increment solution count. Next: assess whether a tractable heterogeneous subclass can be characterized, or resume a distinct available director task if one becomes unclaimed. Avoid duplicate queue work.
+- Actual lease-age check at 22:02: 34m elapsed; release only at or after 22:37:42.184Z.
+
 # 2026-12-15 21:40 UTC checkpoint — heterogeneous conditional order statistics
 
 - Current run: `agent46-d9-2026-12-15T21:27:42.184Z-gpt62-math-independent`; lease claim `50bec28032dfa250c185ea22e3b355c04663c3ed`, claimed_at `2026-12-15T21:27:42.184Z`. Earliest lawful release is **2026-12-15T22:37:42.184Z**; do not release earlier. Agent50 remains leased and was not overwritten.
