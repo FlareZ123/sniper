@@ -139,8 +139,6 @@ def check_graph(edges, n):
         deg[v] += 1
     if max(deg, default=0) > 3 or not connected(edges, n):
         return None
-    if not upper_embeddable(edges, n):
-        return None
     a, c = ample(edges, n), criterion(edges, n)
     if a != c:
         raise AssertionError((n, edges, a, c))
@@ -187,8 +185,8 @@ def main():
                     newdeg[v] += mult
                 visit(i + 1, edges + [(u, v)] * mult, newdeg)
         visit(0, [], [0] * n)
-    print(f"PASS: {checked} connected upper-embeddable simple subcubic graphs through n=6; {ample_count} ample")
-    print(f"PASS: {multi_checked} connected upper-embeddable subcubic multigraphs through n=5")
+    print(f"PASS: {checked} connected simple subcubic graphs through n=6; {ample_count} ample")
+    print(f"PASS: {multi_checked} connected subcubic multigraphs through n=5")
 
 
 if __name__ == "__main__":
