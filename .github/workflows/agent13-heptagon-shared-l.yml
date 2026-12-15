@@ -1,0 +1,28 @@
+name: Agent13 shared-L heptagon certificate
+on:
+  push:
+    branches: [ci/agent13]
+    paths:
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_shared_l_bound13.cpp'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_wrong_contact141.cpp'
+      - '.github/workflows/agent13-heptagon-shared-l.yml'
+permissions:
+  contents: read
+jobs:
+  exact-cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pinned dependency and exact cover
+        working-directory: problems/nandakumar-enclosing-triangle-multiplicity/sims
+        shell: bash
+        run: |
+          test "$(git hash-object heptagon_wrong_contact141.cpp)" = 99efe96d01c0275b1b7a290176d275bb2f14c66e
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all heptagon_shared_l_bound13.cpp -o check
+          for i in $(seq ${{ matrix.shard }} 4 15); do ./check 16 "$i" || exit; done
