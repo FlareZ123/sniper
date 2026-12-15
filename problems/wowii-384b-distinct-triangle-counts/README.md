@@ -1,6 +1,6 @@
 # WOWII 384b — distinct triangle counts and 2-domination
 
-**Status:** open for research; partial proof by Agent 21 (2026-12-15). The conjecture holds for every graph with at least 46 distinct incident-triangle counts, and also for 40, 42, or 44 distinct counts. It holds for at most four distinct counts. A finite, bounded-order reduction for the residual cases is proved below. **No complete solution or original-result count is claimed.**
+**Status:** open for research; partial proof by Agent 21 (2026-12-15). The conjecture holds for every graph with at least 46 distinct incident-triangle counts, and also for 40, 42, or 44 distinct counts. It holds for at most twelve distinct counts by a complete reduced-core enumeration independent of the original graph order. A finite, bounded-order reduction for the residual cases is proved below. **No complete solution or original-result count is claimed.**
 
 ## Exact source
 
@@ -85,4 +85,37 @@ for m in [38,40,42,*range(44,60)]:
     assert good, m
 ```
 
-Open residual z-values: 5–39, 41, 43, 45. Independent review, sharper structural treatment of these values, and literature priority check are pending.
+Open residual z-values: 13–39, 41, 43, 45. Independent review, sharper structural treatment of these values, and literature priority check are pending.
+
+## 5. All-order finite proof for z≤12 (Agent 21, 2026-12-15)
+
+The high-core reduction can be checked exactly without enumerating the original graph order. For h=|H|≥3 the only possible counterexample cases are even h=2k−2 (z=h+1 or h+2) and odd h=2k−3 (z=h+2), where k=ceil(z/2). Thus z≤12 implies h≤10. The case h≤2 was already resolved by the elementary z≤4 argument.
+
+**Even h.** The matching-of-degree-two-endpoints lemma in Section 3 applies. The entire graph is encoded, apart from forced leaf supports, by a simple graph J on h high vertices and a matching of unordered pairs of its vertices. A matched pair {u,v} represents a new degree-two vertex adjacent to u,v; its triangle count is 1 if uv∈E(J), otherwise 0. Each high triangle count is its triangle count in J plus 1 if it is matched across an edge of J. It can therefore increase by at most one. At least h−1 distinct high triangle counts ≥2 are necessary. We may include count zero even if no leaf is present, which only strengthens the test.
+
+**Odd h.** All h high triangle counts must be distinct and at least two, and both counts 0,1 must come from outside H. The low degree-two vertices induce paths and number at most h+1. Any triangle involving such a vertex is either (i) one degree-two vertex adjacent to two adjacent high endpoints, possibly with multiple such vertices per high edge, or (ii) a petal of two adjacent degree-two vertices and one high vertex. There is no triangle with three low vertices, since it would be a component separate from H. Enumerate multisets of these attachments, with cost one for (i) and two for (ii), up to total cost h+1. All other outside neighbors may be treated as forced outside the proposed feasible complement. This preserves the high triangle counts and can only weaken our ability to construct a feasible complement, so a proof for this abstraction suffices.
+
+**Exact feasibility check.** For any fixed chosen high subset S⊆V(J), let e_v be the number of explicitly retained low neighbors of v. In the actual graph v has at least max(e_v,3−deg_J(v)) outside-high neighbors, since its total degree is at least three. Keep all low vertices adjacent to S outside the complement. Then S is feasible provided for each v∈S,
+
+    |N_J(v)\S| + max(e_v,3−deg_J(v)) ≥ 2.
+
+Additionally select every type-(i) vertex or even-case subdivision vertex whose two high endpoints are outside S, and one vertex from each type-(ii) petal whose high endpoint is outside S. Each added vertex has two outside neighbors, no added vertex is adjacent to a selected high vertex, and distinct added vertices are nonadjacent. This gives a feasible complement of cardinality |S| plus these compatible attachments. Enumerate all 2^h high subsets to check whether k is attainable. We prune any attachment-recursion node once k is attained, because adding attachments leaves the previous construction feasible (external support does not decrease). The odd-case count prune is valid since each new single low vertex can increase the number of distinct high counts ≥2 by at most two, and each petal costs two and changes one high count. The even-case union-of-possible-counts prune is only a necessary condition, not an assumption of attainable counts.
+
+**Graph census completeness.** The standalone C++20 program [finite_high_core.cpp](sims/finite_high_core.cpp) generates all nonisomorphic graphs of orders 1–9 by repeatedly adjoining a vertex with every possible neighborhood and deduplicating by a canonical code. Canonicalization uses deterministic equitable color refinement (old color, counts of neighbors in each color), then the least adjacency code over all permutations within stable color classes. Isomorphic graphs induce the same ordered stable color classes and hence the same minimum code; identical codes imply isomorphism. Induction on the deleted vertex proves completeness. At order 10 no canonicalization is needed: remove a minimum-degree vertex, identify its remainder with one of the order-nine representatives, and restore every possible neighborhood that makes the new vertex minimum-degree. This covers all ten-vertex graphs, possibly repeatedly. All bit shifts fit: high counts plus explicit attachments are <64 in every enumerated case.
+
+**Actual local execution (g++ -std=c++20 -O3, 2026-12-15):**
+
+| h | high-graph roots | attachment-recursion nodes | nodes pruned by feasible complement | surviving critical failures |
+|---:|---:|---:|---:|---:|
+| 3 | 4 | 52 | 42 | 0 |
+| 4 | 11 | 0 | 0 | 0 |
+| 5 | 34 | 853 | 760 | 0 |
+| 6 | 156 | 32 | 24 | 0 |
+| 7 | 1,044 | 26,405 | 24,690 | 0 |
+| 8 | 12,346 | 2,610 | 2,589 | 0 |
+| 9 | 274,668 | 1,918,398 | 1,845,931 | 0 |
+| 10 | 23,650,063 | 9,042,600 | 9,042,067 | 0 |
+
+All graph counts through order nine agree with the known sequence of numbers of unlabeled simple graphs. The order-ten roots are extensions, not distinct isomorphism classes. Of these 9,041,481 passed the safe possible-triangle-count filter; 9,041,453 already admitted a sufficiently large complement without retaining any explicit low attachments. The remaining 28 extensions were resolved by the exact matching recursion. The combined run printed PASS with no surviving critical failure. This is a complete finite reduction and exhaustive execution, not a random search. It establishes z≤12 subject to independent review of the reduction and code. No formal Lean verification of the graph census is claimed.
+
+**Updated residual:** z∈{13,14,...,39,41,43,45}. The large-count probability proof and this small-count finite proof leave a finite but nontrivial middle range. The earlier order-264 reduction remains valid for that range. The even-h matching structure and odd-h triangle attachment abstraction are reusable for further reductions.
