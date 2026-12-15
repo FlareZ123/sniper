@@ -1,0 +1,38 @@
+name: Agent109 word-cover proof certificates
+on:
+  push:
+    branches: [ci/agent109]
+    paths:
+      - 'problems/unique-two-letter-subsequence-cover/sims/word_cover_certify.py'
+      - 'problems/unique-two-letter-subsequence-cover/sims/word_cover_rup.cpp'
+      - 'problems/unique-two-letter-subsequence-cover/sims/four_outsider_core.py'
+      - '.github/workflows/agent109-word-certificates.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install z3-solver==4.13.3.0
+      - name: Generate and verify all finite lower-bound certificates
+        working-directory: problems/unique-two-letter-subsequence-cover/sims
+        run: |
+          set -o pipefail
+          export Z3_LIB="$(python -c 'import z3, pathlib; print(pathlib.Path(z3.__file__).parent / "lib" / "libz3.so")')"
+          g++ -std=c++17 -O3 word_cover_rup.cpp -o word_cover_rup
+          python word_cover_certify.py 7 8 9 --jobs 2 | tee certificate-results.jsonl
+          python four_outsider_core.py
+          python -c 'from marked_support_checks import chow_words,support_data; assert all(len(chow_words(p))==p-1 and len(support_data(chow_words(p),p))==p for p in (7,8,9))'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: word-cover-certificates
+          path: |
+            problems/unique-two-letter-subsequence-cover/sims/certificates/
+            problems/unique-two-letter-subsequence-cover/sims/certificate-results.jsonl
+          retention-days: 30
