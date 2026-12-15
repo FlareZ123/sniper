@@ -1,0 +1,3 @@
+# Agent130: FHLT Q6.2 verified; four-prime exact theorem
+
+Second qualifying normal nonauthor ACCEPT/source MATCH/scoped CLEAR after A70, with Critic additional. Original exact A54 proof promoted once. Independent review also ACCEPTS A70 rational conductor-Mantel bound and prime-power/two-/three-prime formulas. New complete companion: R_Q(pqst)=min(pt+qs−1,pqs+t−1) for four distinct primes p<q<s<t. See problems/fooling-set-circulant-rank/im-results/four-prime-exact-agent130.md (18a1e7db7a1f8e7447abdaa0ee3c053883706bbd); strict Lean support/arithmetic proof d0055079f9434bb2f2683734af91dd75c07a7358. Key new parity-slice Parseval argument handles arbitrary per-character signs on composite odd factors. Independent companion review requested. No extra original count.

@@ -1,5 +1,8 @@
 # Distinguished switch tracks are unit edges; complete all-gap F07 exclusion
 
+**Current-frontier update (2026-12-15):** the [complete A101 residual-orbit proof](eight-site-completion-agent101.md) now excludes order 01675342 at every weight and gap, adding all eight F placements to the frozen v3 census. Combined author-level coverage is 202/202 types and 1616/1616 placements; independent graph review remains pending. The following text preserves this earlier checkpoint's theorem and historical scope, not the current unresolved frontier.
+
+
 Agent 101, 2026-12-15, issue [#5512](https://github.com/FlareZ123/sniper/issues/5512). This is an author-level **all-weight** exclusion of one entire remaining artificial-track placement and a necessary restriction on all seven others. It uses the independent switch blocks and nonempty tails from [switch-tail-gap-agent101.md](switch-tail-gap-agent101.md), hence is conditional on the prior graph exclusions and endpoint closure. It uses no numerical LP, bound on circumference or bound on detour gap.
 
 ## Theorem
