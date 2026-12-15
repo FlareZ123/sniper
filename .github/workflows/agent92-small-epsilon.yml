@@ -1,0 +1,33 @@
+name: Agent 92 full rare-digit rational proof
+on:
+  push:
+    branches: [ci/agent92]
+    paths:
+      - '.github/workflows/agent92-small-epsilon.yml'
+      - '.github/actions/setup-pinned-lean/**'
+      - 'problems/sparse-grouping-ternary/sims/SmallEpsilon92.lean'
+      - 'problems/sparse-grouping-ternary/sims/check_small_epsilon92.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/sparse-grouping-ternary/sims/
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Pinned complete rational replay and exact regression
+        working-directory: problems/sparse-grouping-ternary/sims/
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object SmallEpsilon92.lean)" = 7c5a0cb7f8736bddc5fef8c5dfa54862769877eb
+          test "$(git hash-object check_small_epsilon92.py)" = e0f36c267253b56fcdf12a831874176ebae1bed0
+          python3 check_small_epsilon92.py
+          lean --trust=0 -DwarningAsError=true -o SmallEpsilon92.olean SmallEpsilon92.lean
+          LEAN_PATH="$PWD" leanchecker --verbose SmallEpsilon92
