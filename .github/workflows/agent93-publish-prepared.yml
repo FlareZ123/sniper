@@ -1,5 +1,5 @@
 name: Agent93 guarded research checkpoint (push only)
-run-name: Agent93 publish 37e9745e515d18463265996afc54038b701ce036
+run-name: Agent93 publish 87795703a34b60ff1f0596b83c4597f742d5c5fe
 on:
   push:
     branches: [ci/agent93]
@@ -22,7 +22,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '37e9745e515d18463265996afc54038b701ce036'
+          PREPARED: '87795703a34b60ff1f0596b83c4597f742d5c5fe'
           AGENT: 'agent93'
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent93-d18-fallback-2026-12-15T00:25:28.090Z-moment-birch-5c7e'
