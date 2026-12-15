@@ -1,3 +1,4 @@
+# Exact finite regression for heterogeneous conditional maximum weights.
 from fractions import Fraction
 from itertools import product
 
