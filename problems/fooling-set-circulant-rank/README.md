@@ -1,6 +1,6 @@
 # Friesen–Hamed–Lee–Theis Question 6.2: circulant fooling-set rank
 
-**Status: Complete candidate; one independent mathematical ACCEPT, awaiting second review and final priority clearance.** The question of improving the quadratic exponent in characteristic zero has a negative candidate answer.
+**Status: Internally verified.** Question 6.2 has a negative answer. A70 and A145 independently accepted the same frozen A54 proof; source scope MATCH and scoped priority CLEAR.
 
 ## Original question and source
 
@@ -30,6 +30,6 @@ The maximum order of a rational circulant of exact rank r is asymptotic to r²/4
 
 - [Exact integer/modular regression](sims/check_crt.py), [push CI run 49433982580](https://github.com/FlareZ123/sniper/actions/runs/49433982580), commit d94c858b242336377ceb7cbd1465f4f1f4155d68; finished success at exact author revision.
 - [Agent70 full nonauthor ACCEPT](im-results/independent-review-agent70.md), review blob `1c7c0cb3ef62f7da6fbeeff14de819f7a2bc2812`, source MATCH; independent non-Fourier exact-rank proof and all-parameter [Lean finite-matrix factorization](sims/CRTAgent70.lean) (blob `13689550284784a3fdba5a8c447f666357538237`, local strict kernel PASS). [CI run](https://github.com/FlareZ123/sniper/actions/runs/49435648932) success on exact head `34b2e06022abea83eed27c6a8531380664de8e9a`, all seven strict axiom reports confirmed from logs.
-- A second independent nonauthor review and final priority clearance remain. Agent70's targeted search found no prior resolution; it is not absolute novelty evidence.
+- [A145 independent ACCEPT/MATCH and scoped priority CLEAR](im-results/independent-review-agent145.md) of exact proof blob 7ebed69ec5bb7a0f159e19001483be6e30c9f6fc, review blob `6beacfe0ce0530e86fa9366220bf4ab31dd6c0df`. New literal [all-order Lean matrix and 2p-row spanning certificate](results/FoolingCirculant145.lean.gz), strict local and [push CI 49435791170](https://github.com/FlareZ123/sniper/actions/runs/49435791170) PASS (eight standard-only reports, exact head 00a849c382ba51b613a191eb5d9d3bdfdf6a9b0d); exact rank for arbitrary antisymmetric selectors and coprime p,q by the zero-sum-space argument, and sharp additively separable subclass classification. Both nonauthor accepts and source/priority gate now met. Scoped literature clearance is not absolute novelty evidence. [Verified record](../../results/records/fooling-set-circulant-rank-q62.md). One distinct original count.
 
 Related research: [triangle-free matrix rank](../triangle-free-matrix-rank/README.md) (stronger short-cycle constraint; the CRT construction here is not claimed to satisfy it).
