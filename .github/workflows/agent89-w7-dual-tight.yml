@@ -1,0 +1,48 @@
+name: W7 dual tight return certificate (agent89)
+on:
+  push:
+    branches: [ci/agent89]
+    paths:
+      - '.github/workflows/agent89-w7-dual-tight.yml'
+      - 'problems/proper-hat-guessing-wheels/sims/W7DualTight89.lean'
+      - 'problems/proper-hat-guessing-wheels/sims/w7_dual_tight_agent89.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/proper-hat-guessing-wheels/sims/
+      - name: Install checksum-pinned Lean and bundled CaDiCaL
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Reproduce decisive UNSAT profile
+        run: |
+          set -euxo pipefail
+          lean --version
+          test "$(cadical --version)" = 2.1.2
+          src=problems/proper-hat-guessing-wheels/sims/W7DualTight89.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true "$src"
+          python3 problems/proper-hat-guessing-wheels/sims/w7_dual_tight_agent89.py 2 3 local.cnf
+          lean --trust=0 --error=hasSorry -DwarningAsError=true --run "$src" emit 2 3 local-lean.cnf
+          cmp local.cnf local-lean.cnf
+          rc=0
+          timeout 300 cadical --lrat --no-binary local.cnf local.lrat > solver.log || rc=$?
+          test "$rc" = 20
+          lean --trust=0 --error=hasSorry -DwarningAsError=true --run "$src" check 2 3 local.lrat
+          sha256sum local.cnf local.lrat
+      - name: All-tight positive control
+        run: |
+          set -euxo pipefail
+          python3 problems/proper-hat-guessing-wheels/sims/w7_dual_tight_agent89.py 3 3 control.cnf
+          rc=0
+          timeout 60 cadical control.cnf > control.log || rc=$?
+          test "$rc" = 10
