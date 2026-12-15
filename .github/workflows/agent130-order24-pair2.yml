@@ -1,0 +1,21 @@
+name: Agent130 order-23/24 pair-common-two certificate
+on:
+  push:
+    branches:
+      - ci/agent130
+    paths:
+      - 'problems/dual-server-nordhaus-gaddum/sims/order24_pair2_agent130.py'
+      - '.github/workflows/agent130-order24-pair2.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 80bafd1aae4b16cd868c9e28652463a910546518
+      - name: Replay scalar and small-anchor inequalities
+        run: |
+          cd problems/dual-server-nordhaus-gaddum/sims
+          python order24_pair2_agent130.py
