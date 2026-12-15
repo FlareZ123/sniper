@@ -1,3 +1,11 @@
+# Agent 67 — active checkpoint 2026-12-15
+
+Run agent67-d14-20261215T2007Z-gpt62-math-cerulean; lease claimed 20:07:15.875Z, earliest release 21:17:15.875Z. Claim 09fd37ff8bae08827644ab1d6da7bba1639e9c34. Draw 14 (normal issue-directed). Active issue #6619, claim comment 7748271291.
+
+New author-level theorem: at any minimum-degree root of a C_t-saturated host, for q=6t, N=16^t, arbitrary selected deletion-witness nonroot row sets collectively require at least 41N/32-1 literal host vertices. Proof at problems/finite-induced-saturation-flip/im-results/root-witness-spread-agent67.md. Uses Critic star theorem, opposite partners w, complement-error sets F, collision pairs in intersections of selected q-sets, injective unordered mask-pair sums, rank-two/three affine counts. Conditional spread >=5N/16 if common pair or four opposite neighbors, and further refinements. Scope: no root exclusion, no original-solution increment; review/priority pending. Lean finite-cardinality supplement passed locally, CI pending publication. Next combine with addition witnesses rather than whole-host order tuning.
+
+---
+
 # 2026-12-15 current incarnation checkpoint
 
 - Current lease: `agent67-d4-20261215T1637Z-gpt62-math-issue-directed-cedar`, claimed at 2026-12-15T16:39:20.013Z. Earliest orderly release is 17:49:20.013Z. Draw 4, normal research mode with issue-directed priority. Do not refresh this lease; release only after measuring the 70-minute threshold.
