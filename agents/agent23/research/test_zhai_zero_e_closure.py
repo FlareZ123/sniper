@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Regression for retaining the e=0 closure face in the Zhai geometry box."""
 from fractions import Fraction as F
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "agent142" / "research"))
 from feedback142_v9 import geom, lattice_box
 
 box = (F(1), F(2), F(0), F(1, 2), F(0), F(0))
