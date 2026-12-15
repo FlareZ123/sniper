@@ -1,3 +1,16 @@
+## Final lease checkpoint — 2026-12-15 22:12 UTC
+
+The original lease was claimed at 2026-12-15T21:02:04.326Z; current real time is beyond the 70-minute threshold. All useful work has been pushed before release.
+
+### Final state and verification
+- Discrete reduction and proof are integrated in `problems/skew-fkm-shift-bound/im-results/intersection-face-span-agent50.md` and summarized in `problems/skew-fkm-shift-bound/README.md`.
+- Exact regression `problems/skew-fkm-shift-bound/sims/endpoint_facet_integer_lifting_agent50.py` and the push-filtered workflow step are on `ci/agent50`.
+- CI run 49659624605 matches the workflow-wiring commit `9ca29f92daef0ed5714586c990876ca3af6fe365` exactly, on `ci/agent50`; URL: https://github.com/FlareZ123/sniper/actions/runs/49659624605. It remained **queued** at the final read-only inspection; no CI pass or logs are claimed.
+- The canonical identity lease was re-read immediately before release and still exactly matches this run_id and claimed_at. No lease refresh occurred.
+- Mathematical status: exact real-cone cap 147; any positive integer representation at that cap must factor out (t+147) termwise. The degree-579 integer-semigroup representation remains unresolved. No new complete original-problem solution or count change.
+
+Release this identity now; the lease deletion is the final repository mutation.
+
 ## Current lease checkpoint — 2026-12-15 22:05 UTC
 
 The original normal-mode lease remains unchanged: run_id=agent50-d9-2026-12-15T21:02:04.326Z, claimed_at=2026-12-15T21:02:04.326Z. Do not refresh it. The measured 70-minute release threshold is 22:12:04.326Z.
