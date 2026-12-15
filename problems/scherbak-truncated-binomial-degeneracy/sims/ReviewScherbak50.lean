@@ -63,3 +63,21 @@ theorem ratio_family_margin_identity (a b t : Int) :
 #print axioms ratio_family_divisor_identity
 #print axioms ratio_family_D_identity
 #print axioms ratio_family_margin_identity
+
+
+theorem tau2_le_tau3_factorization (a : Int) :
+    (a+1)*(a+2)-2*(2*a+1) = a*(a-1) := by grind
+
+theorem tau3_square_le_tau9_factorization (a : Int) :
+    (a+3)*(a+4)*(a+5)*(a+6)*(a+7)*(a+8) -
+      10080*(a+1)*(a+2) =
+        a*(a-1)*(a^4+34*a^3+479*a^2+3614*a+5688) := by grind
+
+theorem tau3_submultiplicative_factorization (a b : Int) :
+    (a+1)*(a+2)*(b+1)*(b+2) -
+      2*(a+b+1)*(a+b+2) =
+        a*b*(a*b+3*a+3*b+5) := by grind
+
+#print axioms tau2_le_tau3_factorization
+#print axioms tau3_square_le_tau9_factorization
+#print axioms tau3_submultiplicative_factorization
