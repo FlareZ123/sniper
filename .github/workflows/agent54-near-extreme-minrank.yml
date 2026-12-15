@@ -1,0 +1,13 @@
+name: agent54 near-extreme digraph minrank
+on:
+  push:
+    branches: [ci/agent54]
+    paths:
+      - 'problems/dau-skachek-chee-near-extreme-digraph-minrank/sims/quotient54.js'
+      - '.github/workflows/agent54-near-extreme-minrank.yml'
+jobs:
+  quotient:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node problems/dau-skachek-chee-near-extreme-digraph-minrank/sims/quotient54.js
