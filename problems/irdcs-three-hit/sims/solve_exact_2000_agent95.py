@@ -141,6 +141,7 @@ def literal_rows(n, den, wv, fv, budget):
 def encode(n, rows, forced, cnf_path):
     body = Path(str(cnf_path) + ".body")
     cnf = CNF(body)
+    cnf.variables = len(rows)  # row variables occupy the initial contiguous IDs
     point_rows = [[] for _ in range(n + 1)]
     mod_rows = {}
     nine_rows = []
