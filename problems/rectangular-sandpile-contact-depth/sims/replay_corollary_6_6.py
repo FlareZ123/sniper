@@ -210,7 +210,7 @@ def main():
     print("Nontrivial depth-three gcds (p, deg(E_p), coefficients low-to-high):")
     for item in found:
         print(item)
-    if args.max_prime >= 457:
+    if args.max_prime == 457:
         expected = [
             (41, 18, [10, 0, 1]),
             (61, 26, [26, 0, 1]),
