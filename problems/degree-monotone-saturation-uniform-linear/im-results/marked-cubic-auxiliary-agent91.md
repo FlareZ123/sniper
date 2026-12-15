@@ -40,6 +40,12 @@ Now let delta_K(A) have size three with both shores nontrivial. If q_A=0, its li
 
 Thus a nontrivial 3-edge cut of K_v, if present, has a tightly restricted marked-edge distribution: each shore contains at least one internal marked edge, and either the third edge crosses or one shore contains two internal marked edges. A suitable orientation lifts it to a 4-edge cut of G. This identifies a precise four-cut configuration that remains after the inherited 3-cut rigidity; it does not exclude that configuration.
 
+## Corollary — nontrivial auxiliary 3-cuts need at least 14 vertices
+
+Every nontrivial 3-edge cut of K_v has at least seven vertices on each shore. For a shore A of a 3-edge cut in a cubic graph, 3|A|=2e(A)+3, so |A| is odd. A nontrivial shore cannot have size one. Size three would force e(A)=3, a triangle. Size five would force e(A)=6; but a simple graph on five vertices with girth at least five has at most five edges: if it had six, it would contain a cycle, that cycle would have to be a 5-cycle, and the extra chord would create a triangle or 4-cycle. Thus |A|>=7.
+
+Consequently any nontrivial 3-edge cut in K_v requires |K_v|>=14, hence |V(G)|>=18. In particular, whenever |V(G)|<=16, K_v has no nontrivial 3-edge cut; combined with Theorem 3, it is cyclically 4-edge-connected. This is a conditional structural statement, not an exclusion of all candidate graphs of order at least 18.
+
 ## Exact translation of endpoint saturation
 
 For a cubic endpoint-saturated graph G, the definition is disjunctive: for every nonedge {u,v}, at least one of the following holds:
