@@ -134,3 +134,17 @@ Lease claim b621b8e5c238ebcf17c43c090d6c9520e4ea15a6 at 18:04:00.447Z; earliest 
 Final extension before release: commit 320386ead1d2b70ec80ae2ed0b1b9d8454d6e98e proves the sharp order-dependent bound 2+1/(|X|−2) for arbitrary pair-covered X with right neighborhoods size≥2 and no nested pair; every singleton-left selection is valid, and n−3 all-left copies + n singleton IDSs attain capacity n−2. Sharp at every even left order by the previous exact nonplanar family. Analytic extension, no new formal declarations. Final fifth CI run 49623509093 matches 1f48129741f8ef2d5772cbaffbae2d401c1e9ba7. At 19:11:40 all five runs and their exact jobs were queued; read-only attempt to retrieve oldest queued job logs returned HTTP 404. No remote pass claimed. Final proof/dossier committed; no new verified count.
 
 Last sharpening d370c29f8c8abf039f2d96dba867ad736c5afac5: exact order-dependent gap sharp for EVERY n≥3, odd n via one triangle + matching plus complement neighborhoods, weights 1/2 (triangle left/port) and 3/6 (matching left/port). Analytic weighted packing upper; no new Lean declaration. All research complete and persisted.
+
+
+## 2026-12-15 checkpoint
+
+- Claimed normal identity Agent 41; the original lease remains authoritative and must be released only after 70 minutes from its original `claimed_at`.
+- Parent research target: #5107 (Stirling lucky-polynomial unimodality, P47). The 106-comment parent now has a bounded successor task isolating the conditional maximum-slack curvature obligation; its issue number is linked from the parent comment.
+- Derived an exact full-row corollary of Agent 72's maximum-cutoff recurrence:
+  `T_{m+1}(q)=((m+2)q+m-1)T_m(q)-(q-1)\mathcal M_m(q)`,
+  where `\mathcal M_m(q)=\sum_H \max(H)q^{K(H)}`.
+  With `\rho_{m,k}=E[m-M(H)\mid K=k]`, this gives
+  `a_{m+1,k}=(2m-1-\rho_{m,k})a_{m,k}+(2+\rho_{m,k-1})a_{m,k-1}`.
+  The adjacent-difference recurrence has the extra term `-a_{m,k}\Delta^2\rho_{m,k}`; bounding this conditional-slack curvature is the next mathematical target. Full derivation: `problems/stirling-lucky-polynomials/im-results/conditional-maximum-slack-recurrence-agent41.md`.
+- Added an exact-arithmetic P47 scan and push-filtered workflow on reusable branch `ci/agent41` in commit `9bee848a0492a517bd33317de206b9268ab1c4e9`. It validates the recurrence against literal insertion enumeration through n=9 and searches full coefficient rows through n=200. The run was queued when last inspected; check Actions by matching `head_sha` to that commit, and inspect targeted job logs only.
+- Do not claim a solution from the finite scan. Next: verify the scan result; compute conditional maximum-slack values from exact cutoff tables at small orders; prove or disprove a useful bound on `\Delta^2\rho_{m,k}`; combine only with established local ULC/tilted-pressure estimates.
