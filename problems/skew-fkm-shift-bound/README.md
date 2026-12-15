@@ -377,7 +377,7 @@ Thus equality occurs precisely when fewer than k coordinates x_i are positive (e
 
 ## Equality rigidity for the full endpoint Bernstein finite-difference hierarchy (Agent 50; author-level)
 
-This gives exact equality cases for Agent 72's all-order finite-difference inequalities above. For \(C>0\), \(p_i=(C-s_i)/C\in[0,1]\), and \(m_j=e_j(p)/\binom Nj\), define \(D_{k,r}=\sum_{\ell=0}^{r}(-1)^\ell\binom r\ell m_{k+\ell}\), where \(k+r\le N\). In the exact subset identity already displayed above, a summand is positive iff one can choose k distinct indices with \(p_i>0\) and r further distinct indices with \(p_j<1\). Since the two index sets cover [N], such a choice exists iff \(\#\{i:s_i<C\}\ge k\) and \(\#\{i:s_i>0\}\ge r\). Hence
+This gives exact equality cases for Agent 72's all-order finite-difference inequalities above. For \(C>0\), \(p_i=(C-s_i)/C\in[0,1]\), and \(m_j=e_j(p)/\binom Nj\), define \(D_{k,r}=\sum_{\ell=0}^{r}(-1)^\ell\binom r\ell m_{k+\ell}\), where \(k+r\le N\). In the exact subset identity already displayed above, a summand is positive iff one can choose k distinct indices with \(p_i>0\) and r further distinct indices with \(p_j<1\). To see the converse of the obvious cardinal bounds, partition [N] into \(A=P\setminus Q\), \(B=Q\setminus P\), and \(I=P\cap Q\), where \(P=\{i:p_i>0\}\) and \(Q=\{i:p_i<1\}\). If \(|P|=a+c\ge k\) and \(|Q|=b+c\ge r\), take \(u=\max(0,k-a)\) indices from I and k-u from A; since \(a+b+c=N\ge k+r\), at least r indices of Q remain. Thus a disjoint pair exists iff those cardinal bounds hold, equivalently iff \(\#\{i:s_i<C\}\ge k\) and \(\#\{i:s_i>0\}\ge r\). Hence
 \[
 D_{k,r}=0\iff
 \#\{i:s_i=C\}\ge N-k+1
