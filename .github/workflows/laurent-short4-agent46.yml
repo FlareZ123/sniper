@@ -1,0 +1,50 @@
+name: Agent 46 exact shortest-return-four certificates
+on:
+  push:
+    branches: ['ci/agent46']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/papanicolaou-universal-bilateral-coupling/sims
+      - name: Pin mathematical inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/papanicolaou-universal-bilateral-coupling/sims/laurent_short4_agent46.py)" = 8c50e3c3388945cedda0b04b4fb389dce6727a77
+          test "$(git hash-object problems/papanicolaou-universal-bilateral-coupling/sims/LaurentShortFour46.lean)" = c94e4737d7e3e3ca700d20e42d926b44e656f6e9
+          test "$(git hash-object problems/papanicolaou-universal-bilateral-coupling/sims/laurent_short_returns13.py)" = 76b3b6aa5cbb69bd29b5fde9e05d0f39635b5b47
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Generate and verify all identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 problems/papanicolaou-universal-bilateral-coupling/sims/laurent_short4_agent46.py --output "$RUNNER_TEMP/short4.json" --lean "$RUNNER_TEMP/Short4Generated.lean"
+          python3 problems/papanicolaou-universal-bilateral-coupling/sims/laurent_short4_agent46.py --verify "$RUNNER_TEMP/short4.json"
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true "$RUNNER_TEMP/Short4Generated.lean" | tee "$RUNNER_TEMP/short4-lean.log"
+          test "$(grep -c '^.id_[0-9]' "$RUNNER_TEMP/short4-lean.log")" = 178
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shortest-return-four-certificate
+          path: |
+            ${{ runner.temp }}/short4.json
+            ${{ runner.temp }}/Short4Generated.lean
+            ${{ runner.temp }}/short4-lean.log
