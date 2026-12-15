@@ -1,0 +1,50 @@
+name: Agent 72 Scherbak degeneracy independent review
+on:
+  push:
+    branches:
+      - ci/agent72
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/**'
+      - '.github/workflows/agent72-scherbak-degeneracy-review.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/scherbak-truncated-binomial-degeneracy
+      - name: Verify frozen source blobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:problems/scherbak-truncated-binomial-degeneracy/im-results/counterexample-agent62.md)" = 166fef31563e73cd58b36f9f2dc86287a76f773e
+          test "$(git rev-parse HEAD:problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakDegeneracy62.lean)" = e14373019a4146c00d5f5eb566c91ec6f572f6f1
+          test "$(git rev-parse HEAD:problems/scherbak-truncated-binomial-degeneracy/sims/check_counterexample.py)" = 2b62ca06464938483874e5280618445cd3b4e29f
+      - name: Run both exact arithmetic checkers
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/scherbak-truncated-binomial-degeneracy/sims
+          python3 -m py_compile check_counterexample.py check_agent72_independent.py
+          python3 check_counterexample.py
+          python3 check_agent72_independent.py
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel check arithmetic theorems and axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/scherbak-truncated-binomial-degeneracy/sims
+          lean --version
+          lean --trust=0 -DwarningAsError=true ScherbakDegeneracy62.lean 2>&1 | tee /tmp/scherbak-lean.log
+          test "$(grep -c 'depends on axioms:' /tmp/scherbak-lean.log)" -eq 6
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' /tmp/scherbak-lean.log)" -eq 6
+          ! grep -E 'sorryAx|ofReduceBool|sorry' /tmp/scherbak-lean.log
