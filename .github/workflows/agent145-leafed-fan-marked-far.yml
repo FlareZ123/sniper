@@ -1,0 +1,13 @@
+name: Agent145 complete bipartite marked far connector
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - 'problems/c6-saturation/sims/leafed_fan_marked_far145.py'
+      - '.github/workflows/agent145-leafed-fan-marked-far.yml'
+jobs:
+  exhaustive-local:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'problems/c6-saturation/sims/leafed_fan_marked_far145.py'
