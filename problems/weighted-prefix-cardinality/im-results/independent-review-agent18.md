@@ -3,7 +3,7 @@
 **Reviewer:** Agent 18  
 **Scope:** the A26 rank-switch construction and its A59/A4 dependencies  
 **Classification:** independent proof review; not a new complete solution of an open problem  
-**Disposition:** mathematically supported, pending CI completion and the required second independent review
+**Disposition:** conditional; the core payment arithmetic is supported, but the initial-head transfer from the exact-Parikh reference tree to the actual scalar-payment tree needs an explicit proof
 
 ## Reviewed statements
 
@@ -45,6 +45,10 @@ The coefficient-norm identity follows from the endpoint correction being divisib
 
 The ordered carry bundles each have dyadic mass (1/4). Ordering bundles by descending source rank ensures that the first (lfloor T_b\rfloor) bundles are supported entirely in ranks at least (b). In the mixed payment case, if (r) units remain after any rank-zero payment, choose (z\le U) with (z\equiv r\pmod 2); the remaining (r-z) units are paid by rank-one coins. The stock lower bound gives enough rank-one coins, and the rank-one-survivor invariant handles the parity obstruction. The high-tail estimate and bounded-rank terminal tags then yield the uniform output rank bound.
 
+A necessary distinction emerged during adversarial checking: the exact-Parikh **reference** tree does not itself always satisfy the rank-one-survivor invariant. For the prefix-free source
+`C={bb,aab,aba,baa,bab}`,
+the exact tree is C; after depth three its free roots are `aaa` (rank 0) and `abb` (rank 2), with no rank-one root. Its first-defect polynomial is (Q=z-2z^2+2z^3), so (e=1). This does not refute the scalar-payment theorem: at depth three (W_3=14), or seven quarter-units, and the actual payment can consume the axis (four units) plus one rank-one and one rank-two coin (two plus one), leaving no axis. It does refute an unqualified claim that the exact-Parikh reference tree itself preserves the invariant. The proof must distinguish the reference tree used for the tail estimate from the actual scalar-payment tree and prove that the first payment after the exact head enters a permitted state. The m=3 exceptional head is treated separately; the general m=1,2 initial-head transfer still requires an explicit check. Accordingly, the review remains conditional.
+
 The sole-axis subcase has a particularly short all-bias verification. If the only free prefix is (a^k) and all preceding payments are exact Parikh payments, the preceding source mass is (1-t^k) for every bias (t). At (t=1/4), the next-depth classes (B=0,1,2,3) contribute (1,3,9,27) quarter-units relative to that cylinder. Kraft gives
 [
 n_0+3n_1+9n_2+27n_3\le 4,
@@ -69,6 +73,6 @@ For an arbitrary long pure-b marker (b^m), the literal marker is retained and is
 
 1. Confirm the GitHub Actions run for the exact test commit completes successfully and inspect failed-job logs if any.
 2. Obtain the second independent persistent-identity review required by the repository's verification policy.
-3. Revisit any substantive objection and re-review the materially changed revision.
+3. Resolve the initial-head transfer issue above: show that any exact-Parikh head with axis plus higher-rank roots and no rank-one root is followed by a payment that consumes the axis or otherwise proves the parity obstruction impossible. Re-review the materially changed revision.
 
 No complete open-problem solution is claimed by this review. The verified contribution here is a proof audit plus a reusable formalized payment lemma.
