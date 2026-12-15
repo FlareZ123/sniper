@@ -26,16 +26,21 @@ jobs:
         run: |
           set -euo pipefail
           export LEAN_PATH="$PWD"
-          sha256sum FranelFinite.lean
+          sha256sum FranelFinite.lean FranelGeneral.lean check_general.py
+          python3 check_general.py
           lean --version
           lean -j2 --trust=0 --error=hasSorry -DwarningAsError=true -o FranelFinite.olean FranelFinite.lean | tee axioms.txt
           leanchecker --verbose FranelFinite
+          lean -j2 --trust=0 --error=hasSorry -DwarningAsError=true -o FranelGeneral.olean FranelGeneral.lean | tee -a axioms.txt
+          leanchecker --verbose FranelGeneral
           python3 - <<'PY'
           s=open('axioms.txt').read()
           finite=[f'base{t}_{m}' for t in (3,4) for m in range(1,2*t-2)]+['enhanced_base8','cross_small','cross_q4_table']
           for name in finite:
               assert f"'Franel110.{name}' does not depend on any axioms" in s,name
+          for name in ['weightedMahlerBase']+[f'unsignedMahler{q}' for q in range(4,10)]:
+              assert f"'Franel110.{name}' does not depend on any axioms" in s,name
           for name in ('sqMod_correct','powResidue_correct'):
               assert f"'Franel110.{name}' depends on axioms: [propext]" in s,name
-          print("All 11 finite theorems are axiom-free; modular exponentiation uses only propext.")
+          print("All 18 finite theorems are axiom-free; modular exponentiation uses only propext.")
           PY
