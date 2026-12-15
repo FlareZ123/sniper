@@ -1,0 +1,30 @@
+name: Agent115 guarded projective signed removal checkpoint
+on:
+  push:
+    branches: [ci/agent115]
+    paths:
+      - '.github/workflows/agent115-publish-projective.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8bb64ac984f1d4b3aaadfd26079ecd7c9bab43b3
+          sparse-checkout: |
+            scripts/publish_research_checkpoint.py
+          sparse-checkout-cone-mode: false
+      - run: python3 scripts/publish_research_checkpoint.py
+        env:
+          PREPARED: '06e3ee8dd5c7cb6378d9dc88cc780c7563411e34'
+          AGENT: 'agent115'
+          RUN_ID: 'agent115-d18-fallback-20261215T0025Z-cyclotomic-elm-6f83'
+          CLAIMED_AT: '2026-12-15T00:25:36.765Z'
+          EXPAND_INDEX_PATCHES: 'false'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/integer-lattice-sum-polynomial/im-results/projective-small-residues-agent83.md":"02f6176a9ec24159d698c3c1c280d55b08cbaa82","problems/integer-lattice-sum-polynomial/im-results/subspace-removal-agent83.md":"dddd259ddf0752737a0eba50792ef8c1bba0f5fb","problems/integer-lattice-sum-polynomial/im-results/projective-residue-rank3-agent83.md":"4657a25b36fa1f5b83526175cfc6e46eee595ca0"}'
+          PROMOTION_REPLAY: 'null'
