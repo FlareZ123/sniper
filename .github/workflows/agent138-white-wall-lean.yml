@@ -1,0 +1,32 @@
+name: Agent 138 White wall independent Lean audit
+on:
+  push:
+    branches:
+      - ci/agent138
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/ternary-box-double-cover/sims
+            .github/actions/setup-pinned-lean
+      - name: Install pinned official Lean distribution
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Verify the exact independent source and kernel-check
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=problems/ternary-box-double-cover/sims/WallC3Audit138.lean
+          test "$(git hash-object "$src")" = 6c7591e815eefe87611b9f9ad629e558443f8eab
+          cp "$src" "$RUNNER_TEMP/WallC3Audit138.lean"
+          cd "$RUNNER_TEMP"
+          lean -DwarningAsError=true -o WallC3Audit138.olean WallC3Audit138.lean | tee lean-audit.txt
+          LEAN_PATH=. leanchecker WallC3Audit138
+          test "$(grep -Ec 'WallC3Audit138.*does not depend on any axioms|WallC3Audit138.*depends on axioms:' lean-audit.txt)" -eq 8
+          if grep -E 'sorryAx|ofReduceBool|admit|Lean\.trust' lean-audit.txt; then exit 1; fi
