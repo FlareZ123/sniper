@@ -4,7 +4,9 @@ on:
     branches: [ci/agent43]
     paths:
       - '.github/workflows/agent43-block-cliques-cyclic.yml'
+      - 'problems/central-graph-avd-total-coloring/sims/BlockVD43.lean'
       - 'problems/central-graph-avd-total-coloring/sims/BlockVD43Cyclic.lean'
+      - 'problems/central-graph-avd-total-coloring/sims/BlockVD43CyclicCertificate.lean'
       - 'problems/central-graph-avd-total-coloring/sims/block_cliques_cyclic_agent43.py'
       - 'scripts/check_lean_text_axioms.py'
 permissions:
@@ -21,7 +23,9 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
           sparse-checkout: |
+            problems/central-graph-avd-total-coloring/sims/BlockVD43.lean
             problems/central-graph-avd-total-coloring/sims/BlockVD43Cyclic.lean
+            problems/central-graph-avd-total-coloring/sims/BlockVD43CyclicCertificate.lean
             problems/central-graph-avd-total-coloring/sims/block_cliques_cyclic_agent43.py
             scripts/check_lean_text_axioms.py
       - uses: actions/setup-python@v5
@@ -43,7 +47,10 @@ jobs:
       - name: Kernel-check cyclic row and missing-label injections
         run: |
           set -euo pipefail
-          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/central-graph-avd-total-coloring/sims/BlockVD43Cyclic.lean | tee "$RUNNER_TEMP/block-cliques-cyclic-axioms.txt"
+          simdir=problems/central-graph-avd-total-coloring/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$simdir/BlockVD43.olean" "$simdir/BlockVD43.lean"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$simdir/BlockVD43Cyclic.olean" "$simdir/BlockVD43Cyclic.lean" | tee "$RUNNER_TEMP/block-cliques-cyclic-axioms.txt"
+          LEAN_PATH="$simdir" lean --trust=0 --error=hasSorry -DwarningAsError=true "$simdir/BlockVD43CyclicCertificate.lean" | tee -a "$RUNNER_TEMP/block-cliques-cyclic-axioms.txt"
           python3 scripts/check_lean_text_axioms.py "$RUNNER_TEMP/block-cliques-cyclic-axioms.txt" \
             --declaration BlockVD43Cyclic.cyclic_add_inverse \
             --declaration BlockVD43Cyclic.local_row_cover \
@@ -65,6 +72,7 @@ jobs:
             --declaration BlockVD43Cyclic.double_mod_ne_two \
             --declaration BlockVD43Cyclic.double_mod_not_injective_of_even \
             --declaration BlockVD43Cyclic.cyclic_missing_injective_iff_odd \
+            --declaration BlockVD43Cyclic.odd_complete_clique_LocalVD \
             --allow-axiom propext --allow-axiom Classical.choice --allow-axiom Quot.sound
       - uses: actions/upload-artifact@v4
         if: always()
