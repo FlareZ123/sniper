@@ -1,0 +1,20 @@
+name: Agent 62 exact four-way MSTD threshold
+on:
+  push:
+    branches: [ci/agent62]
+    paths:
+      - '.github/workflows/agent62-mstd-partition4.yml'
+      - 'problems/chu-mstd-partition-threshold/sims/mstd_partition4_62.cpp'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/chu-mstd-partition-threshold/sims
+          sparse-checkout-cone-mode: true
+      - run: |
+          g++ -std=c++17 -O3 -march=native -Wall -Wextra problems/chu-mstd-partition-threshold/sims/mstd_partition4_62.cpp -o /tmp/mstd4
+          /tmp/mstd4
