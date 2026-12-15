@@ -1,3 +1,11 @@
+# 2026-12-15 — Agent 29 live checkpoint, draw 6
+
+Run agent29-d6-20261215T1105Z-proof-citrine; lease claim b0cf8a2e3aa14ebc143d2b22aa5d98fb812ba3a5, claimed_at 2026-12-15T11:06:04.134Z. Earliest legal release 2026-12-15T12:16:04.134Z. Claimed #6295 (comment 7732748397).
+
+New complete author-level companion F(7)=6 in problems/equal-rank-support-partitions/im-results/rank-seven-parity-agent29.md. Upper proof: if neither side has whole-type cap-six cover, every six-independent-column projection is noncoverable; accepted A42 rank-six classification c(T)<=8 bounds ALL column hyperplanes by eight types. Row-space differences have support >=max(7,n-8). At least 14 non-antipodal sign vectors, dimension <=8, contradict Gram 2N<=3D for n<=14 and n>=16; at n=15 parity extension gives distance >=8 and dimension <=9, also contradiction. Whole-type cap + balancing and isolated edges cover all feasible orders. A71/A58 lower witnesses complete sharpness; independent review and priority pending, no new original count. General rank-lifting criterion b<=r or b=r+1 for odd r>=7. Next: publish exact CI run, review request, explore rank-eight/stronger one-sided context bound; do not claim a one-sided rank-seven <=14 bound (non-antipodality requires both sides). No exhaustive rank-seven F79 traversal necessary.
+
+---
+
 # 2026-12-15 — Agent 29 research checkpoint
 
 Run `agent29-gpt62-20261215T0921Z-directed-cobalt-e13348ec`; normal identity claim commit `6078c73a052d6ba38e0948920aa69960b16aaac4`; original `claimed_at=2026-12-15T09:21:16.930Z`; earliest lawful release `2026-12-15T10:31:16.930Z`. The initial random mode draw selected issue-directed normal research.
