@@ -114,4 +114,4 @@ This proves the theorem. Finally, if all even Taylor coefficients of \(F_0\) are
 
 ## Status and scope
 
-This is a self-contained, rigorously established coefficient-sign theorem; its novelty relative to the existing literature has not yet been assessed. It does not by itself solve Conjecture 9.1. Its role in the larger argument is to force the phase parameters into a neighborhood of the origin once the finite-sample coefficient-recovery identity is established.
+This is a self-contained coefficient-sign theorem proved in this investigation; its novelty relative to the existing literature has not yet been assessed, and it has not yet received independent review. It does not by itself solve Conjecture 9.1. Its role in the larger argument is to force the phase parameters into a neighborhood of the origin once the finite-sample coefficient-recovery identity is established.
