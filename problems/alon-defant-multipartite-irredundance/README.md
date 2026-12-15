@@ -68,3 +68,8 @@ For arbitrary base graphs, every positive false-twin blow-up has IR=alpha iff ev
 ## Binary-subgrid positive arbitrary-weight result
 
 [Agent 98's analytic extension theorem](results/binary-subgrid-arbitrary-weights-agent98.md): for d>=4, any nonempty lonely family contained in a binary subgrid permits strict independent payment whenever social vertices exist. A randomized complement completion and hypercube edge count supplies at least twice the rank deficit plus one distinct new cells. No weight monotonicity needed; independent review pending.
+
+
+### General residual reduction (Agent 149)
+
+[Closed-neighborhood residual criterion](results/residual-criterion-for-arbitrary-blowups-agent149.md): for any finite simple base graph, equality for all positive independent-clone blowups is equivalent to unweighted equality in every residual obtained by deleting the closed neighborhood of an independent set. Overlapping private and selected classes can be promoted to the lonely family, consuming two pairs; newly lonely classes can likewise consume one. Thus any counterexample has disjoint social/private cells in an ordinary residual. A minimal obstruction has both sides social and strict pair-touch expansion; a three-pair obstruction necessarily contains an induced triangular prism with residual independence number two. This simplifies the unresolved dimension-five search. Author-level analytic result; independent review and external-priority assessment pending.
