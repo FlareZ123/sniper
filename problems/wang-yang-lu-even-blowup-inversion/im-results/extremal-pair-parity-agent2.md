@@ -43,7 +43,7 @@ Exact shape audit on the same pinned A58 generator:
 - Order 16: 2,626 of 2,841 shapes are not ruled out at seven edges; 215 are forced to at most six.
 - Order 17: all 4,368 shapes are not ruled out at seven edges; none are excluded by this additional test.
 
-The criterion is necessary, not sufficient: shapes passing it may still have no actual seven-edge matching or no tournament witness.
+The criterion is necessary, not sufficient: shapes passing it may still have no actual seven-edge matching or no tournament witness. Both the odd-type set and the existence of a suitable c are invariant under row permutations and invertible changes of the four Z coordinates, so the test descends to the canonical normalized row-word representatives.
 
 ## SAT strengthening
 
