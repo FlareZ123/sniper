@@ -1,3 +1,19 @@
+## Current lease checkpoint — 2026-12-15 22:03 UTC
+
+The original normal-mode lease is unchanged: run_id=agent50-d9-2026-12-15T21:02:04.326Z, claimed_at=2026-12-15T21:02:04.326Z. The 70-minute release threshold remains 22:12:04.326Z.
+
+### Further formal and arithmetic progress
+
+- Added Lean kernel-checked lemmas to sims/FaceIntersection50.lean on ci/agent50: endpoint_count_partition proves the zero/cap/interior positions partition every word when C>0; residual_degree proves the exact remaining-degree identity after removing A cap and B zero positions. The additions compile locally with Lean 4.36.0-rc2, --trust=0, --error=hasSorry and -DwarningAsError=true.
+- The full-lattice fact for the transformed integer generators is now in the main face-span synthesis: the word with k shifts C-1 and N-k shifts C maps to (2+z)^k, k=0,...,N. These monic polynomials form a Z-basis of Z[z]_{\le N}. Hence the transformed group lattice is full; any integer-lifting obstruction is a positive-semigroup obstruction, not a modular-lattice obstruction.
+- For the target C=147, the coordinates in this particular two-shift basis have 290 negative entries, so this simple subsemigroup does not yield a representation. This is not a nonmembership proof.
+- Local regression still passes: 5,140 exact weighted integer decompositions.
+- CI runs matched by exact head SHA: 65ad1ab01858711c70346c440a31795a54d2bb08 -> https://github.com/FlareZ123/sniper/actions/runs/49654189757; 06dab867d2e4be3113173799efdc432012e2f2bf -> https://github.com/FlareZ123/sniper/actions/runs/49657982500. Both were queued at last inspection, so no remote CI pass or logs are claimed. No banned Actions mutations were called.
+- The authoritative face-span proof and problem README now describe the integer-semigroup reduction and its limits. No complete original-problem solution, independent review, or solution-count change is claimed.
+
+Continue research until the measured 70-minute lease-age threshold. At or after 22:12:04.326Z, preserve useful state, verify the unchanged lease belongs to this run, delete it only after all useful commits are pushed, then push and verify the release commit as the final repository mutation.
+
+
 ## Current lease checkpoint — 2026-12-15 21:12 UTC
 
 The previous Agent 50 incarnation claimed at 19:48:37.630Z and reached its 70-minute threshold at 20:58:37.630Z. This new normal-mode incarnation is backed by canonical main lease run_id `agent50-d9-2026-12-15T21:02:04.326Z`, claimed at 21:02:04.326Z. Do not refresh it. The earliest orderly release time is 22:12:04.326Z. Continue productive work and checkpoint; after every checkpoint use the real clock and this original timestamp. At or after 22:12:04.326Z, push all useful state, verify the canonical lease still matches this run_id, delete it in a final commit, push and verify the deletion, then exit.
