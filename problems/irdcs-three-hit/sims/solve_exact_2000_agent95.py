@@ -379,7 +379,7 @@ def add_crt_residue_conflicts(cnf, rows):
 
     Every forced 223..374 row (4..8 hits), high 501..629 four-hit row,
     and low 201..222 nine-hit row contains [629,1497]. If two such rows
-    have starts congruent modulo gcd(d,e) and lcm(d,e)<=869, CRT gives
+    have starts congruent modulo gcd(d,e) and lcm(d,e)<=1008, CRT gives
     a common point in that interval. Hence their residue choices conflict.
     """
     from math import gcd
@@ -397,7 +397,7 @@ def add_crt_residue_conflicts(cnf, rows):
     for i, d in enumerate(mods):
         for e in mods[i + 1:]:
             g = gcd(d, e)
-            if d // g * e > 869:
+            if d // g * e > 1008:
                 continue
             pairs += 1
             left_by_residue = {}

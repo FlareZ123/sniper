@@ -7,7 +7,7 @@ from pathlib import Path
 
 import solve_exact_2000_agent95 as model
 
-N, LO, HI = 2000, 629, 1497
+N, LO, HI = 2000, 497, 1504
 
 
 def read_cnf(path):
@@ -123,12 +123,12 @@ def test_crt_interval_theorem():
                         assert x is not None, (d, e, g, period, a, b)
                         assert x % d == a % d and x % e == b % e
                         compatible_start_pairs += 1
-    assert pairs == 103
-    assert compatible_start_pairs == 62899
+    assert pairs == 118
+    assert compatible_start_pairs == 77218
     print(json.dumps({"crt_pairs": pairs,
                       "compatible_start_pairs_checked": compatible_start_pairs,
                       "common_interval": [LO, HI],
-                      "max_period": 864}, sort_keys=True))
+                      "max_period": 1008}, sort_keys=True))
 
 
 def test_model_hook():
@@ -153,7 +153,7 @@ def test_model_hook():
         cnf.variables = len(rows)
         stats = model.add_crt_residue_conflicts(cnf, rows)
         cnf.close()
-    assert stats["crt_modulus_pairs"] == 103
+    assert stats["crt_modulus_pairs"] == 118
     assert stats["crt_residue_groups"] > 0
     assert stats["crt_row_occurrences"] >= 2 * stats["crt_residue_groups"]
     print(json.dumps({"synthetic_crt_encoding": stats}, sort_keys=True))
