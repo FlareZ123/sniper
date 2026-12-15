@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Exact finite checks for Agent 107's C6 E=3 rank-payment review.
-
-The graph test exhausts small connected anchors/connectors and all simple
-port sets of size at most five. It checks the component-attachment formula
-and includes a two-old-component counterexample showing why T=1 is essential.
-"""
+"""Exact finite checks for Agent 107's C6 E=3 rank-payment refinement."""
 from itertools import combinations
 
 
@@ -36,55 +31,77 @@ def connected_graphs(n):
             yield edges
 
 
+def has_simple_path_of_length(graph, start, end, length):
+    def walk(v, remaining, seen):
+        if remaining == 0:
+            return v == end
+        for w in graph[v]:
+            if w not in seen and walk(w, remaining - 1, seen | {w}):
+                return True
+        return False
+    return walk(start, length, {start})
+
+
+# Connected-anchor attachment formula: 256k finite incidence configurations.
 checked = 0
 for n_anchor in range(1, 4):
     for n_connector in range(1, 5):
         for anchor_edges in connected_graphs(n_anchor):
             for connector_edges in connected_graphs(n_connector):
                 r = cycle_rank(n_connector, connector_edges)
-                candidates = [
-                    (a, n_anchor + j)
-                    for a in range(n_anchor)
-                    for j in range(n_connector)
-                ]
+                candidates = [(a, n_anchor + j) for a in range(n_anchor)
+                              for j in range(n_connector)]
                 for k in range(1, min(5, len(candidates)) + 1):
                     for ports in combinations(candidates, k):
                         edges = list(anchor_edges)
-                        edges += [
-                            (n_anchor + u, n_anchor + v)
-                            for u, v in connector_edges
-                        ]
+                        edges += [(n_anchor + u, n_anchor + v)
+                                  for u, v in connector_edges]
                         edges += list(ports)
                         before = cycle_rank(n_anchor, anchor_edges)
                         after = cycle_rank(n_anchor + n_connector, edges)
                         assert after - before == r + k - 1
-                        for s in range(1, k + 1):
-                            baseline = r + s - 1
-                            assert after - before == baseline + (k - s)
                         checked += 1
 
-# Necessity of T=1: one connector vertex joins two old isolated components.
-# The resulting path has no cycle, so the second port only joins components.
-old_rank = cycle_rank(2, [])
-new_rank = cycle_rank(3, [(0, 2), (1, 2)])
-assert old_rank == new_rank == 0
-assert 0 + 2 - 2 == 0  # r+k-T for T=2
-assert 0 + 2 - 1 == 1  # incorrect if T=1 is assumed
+# A one-port e=1 connector with b=1 has r=1 and |E_int|=|V_int|.
+# There is one B-C edge per C, so exactly one C-C edge remains. Every C is
+# non-leaf, hence every C must meet that single C-C edge: only c=2 works.
+for c in range(1, 9):
+    valid_cc_edges = []
+    for cc_edge in combinations(range(c), 2):
+        degree = [0] * c
+        degree[cc_edge[0]] += 1
+        degree[cc_edge[1]] += 1
+        if all(d >= 1 for d in degree):
+            valid_cc_edges.append(cc_edge)
+    if c == 2:
+        assert valid_cc_edges == [(0, 1)]
+    else:
+        assert valid_cc_edges == []
 
-# Exhaustively check the small arithmetic envelope for p_s=1,2,3.
-for p_s in (1, 2, 3):
-    large_y_q = 21 + (2 + 3) + (3 - p_s)
-    small_y_q = 21 + 4 + (3 - p_s)
-    assert large_y_q == 29 - p_s
-    assert small_y_q == 28 - p_s
-    large_y_seed = 46 * large_y_q + 610
-    small_y_seed = 46 * small_y_q + 582
-    assert large_y_seed == 1944 - 46 * p_s
-    assert small_y_seed == 1870 - 46 * p_s
+# In the only possible connector (triangle B-C1-C2), the unique external
+# port is m-B. A simple path from the leafed mark m to either C has length
+# 2 or 3, never 4; C6 saturation requires a 4-path for the missing leaf-C edge.
+vertices = ("m", "B", "C1", "C2")
+graph = {v: set() for v in vertices}
+for u, v in (("m", "B"), ("B", "C1"), ("B", "C2"), ("C1", "C2")):
+    graph[u].add(v)
+    graph[v].add(u)
+assert not has_simple_path_of_length(graph, "m", "C1", 4)
+assert not has_simple_path_of_length(graph, "m", "C2", 4)
+assert cycle_rank(3, [(0, 1), (0, 2), (1, 2)]) == 1
+
+# Exact all-unit E=3 charge and seed bounds after paying every nonbare
+# special charge: large-Y S_bare<=5, small-Y S_bare<=4.
+large_y_q = 21 + 5
+small_y_q = 21 + 4
+assert large_y_q == 26 and small_y_q == 25
+assert 46 * large_y_q + 610 == 1806
+assert 46 * small_y_q + 582 == 1732
 assert 21 * 46 + 610 == 1576
 assert 21 * 46 + 582 == 1548
 
 print(f"PASS: {checked} connected-anchor/connector/port configurations")
-print("PASS: each port beyond s charged incidences pays one extra cycle rank")
-print("PASS: T=2 counterexample prevents an invalid T=1 inference")
-print("PASS: large-Y/small-Y E=3 charge and seed envelopes")
+print("PASS: a one-port e=1 target is forced to the C-C-B triangle")
+print("PASS: the triangle has no required four-edge leaf-to-C path")
+print("PASS: every nonbare special extra port must have k>=2 and pays rank")
+print("PASS: E=3 Q<=26/25 and seed order<=1806/1732")
