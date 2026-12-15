@@ -1,0 +1,54 @@
+import Std
+namespace StrideWindow65
+
+/-- The combined 3/5 slice is a first difference of a single sequence. -/
+def F (H : Nat → Int) (b : Nat) : Int :=
+  H (3 ^ b) + H (5 * 3 ^ b)
+
+def G3 (H : Nat → Int) (b : Nat) : Int :=
+  H (3 ^ b) - H (3 ^ (b - 1))
+
+def G5 (H : Nat → Int) (b : Nat) : Int :=
+  H (5 * 3 ^ b) - H (5 * 3 ^ (b - 1)) - H (3 ^ b) + H (3 ^ (b - 1))
+
+def D (H : Nat → Int) (b : Nat) : Int :=
+  F H b - F H (b - 1)
+
+def C (H : Nat → Int) (a : Nat) : Int :=
+  (2 * G3 H (a + 1) + G5 H (a + 1)) +
+  (2 * G3 H (a + 3) + G5 H (a + 3)) +
+  (2 * G3 H (a + 5) + G5 H (a + 5)) +
+  (2 * G3 H (a + 7) + G5 H (a + 7))
+
+theorem combined_slice_is_first_difference (H : Nat → Int) (b : Nat) :
+    2 * G3 H b + G5 H b = D H b := by
+  simp [G3, G5, D, F]
+  omega
+
+theorem combined_window_is_stride_sum (H : Nat → Int) (a : Nat) :
+    C H a = D H (a + 1) + D H (a + 3) + D H (a + 5) + D H (a + 7) := by
+  simp [C, combined_slice_is_first_difference]
+
+theorem window_shift_difference (H : Nat → Int) (a : Nat) :
+    (D H (a + 1) + D H (a + 3) + D H (a + 5) + D H (a + 7)) -
+      (D H (a + 3) + D H (a + 5) + D H (a + 7) + D H (a + 9)) =
+      D H (a + 1) - D H (a + 9) := by
+  omega
+
+theorem eventual_zero_forces_period8 (H : Nat → Int) (N : Nat)
+    (h : ∀ a, N ≤ a → C H a = 0) :
+    ∀ a, N ≤ a → D H (a + 1) = D H (a + 9) := by
+  intro a ha
+  have h0 := h a ha
+  have h2 := h (a + 2) (by omega)
+  have h0' := combined_window_is_stride_sum H a
+  have h2' := combined_window_is_stride_sum H (a + 2)
+  rw [h0'] at h0
+  rw [h2'] at h2
+  have hz :
+      (D H (a + 1) + D H (a + 3) + D H (a + 5) + D H (a + 7)) -
+      (D H (a + 3) + D H (a + 5) + D H (a + 7) + D H (a + 9)) = 0 := by omega
+  rw [window_shift_difference] at hz
+  exact sub_eq_zero.mp hz
+
+end StrideWindow65
