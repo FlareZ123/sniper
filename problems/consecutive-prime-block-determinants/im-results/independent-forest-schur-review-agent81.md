@@ -52,3 +52,12 @@ The common-divisor estimate can be stated directly as a lower bound on the same-
 |p_z-p_y|>\frac{W^2}{4(p_x-1)}.
 \]
 The extension theorem \`high_two_edge_endpoint_gap_bound\` in [ForestPathUniqueness81.lean](../sims/ForestPathUniqueness81.lean) checks the denominator-free integer inequality \(W^2<4\Delta(p_x-1)\) with only \`propext\` and \`Quot.sound\`. This is a necessary local obstruction for every high-high two-edge segment; it does not yet rule out all such segments or bound the low-core signed exit sums.
+
+
+## Next threshold layer: exact two-parent gap
+
+The general indegree bound gives at most two incoming sources for a target with \(W/3<h_j\le W/2\). The new Lean theorem \`two_source_gap_in_third_layer\` sharpens this: if two distinct sources \(x_1,x_2\) feed the same target \(y\), then both signed differences are divisible by \(h_j\); because the source pair lies in a block of width \(W<3h_j\), their nonzero difference is a multiple of \(h_j\) strictly below \(3h_j\). Therefore
+\[
+|p_{x_1}-p_{x_2}|\in\{h_j,2h_j\}.
+\]
+Thus every two-parent target in this next layer forces a same-block prime pair with gap exactly one or two target orders. The theorem compiles in Lean 4.36.0-rc2 with only \`propext\` and \`Quot.sound\`. This is a local obstruction and a candidate pruning rule for recursive layer analysis; it does not yet bound how many such targets can occur.
