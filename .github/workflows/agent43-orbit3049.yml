@@ -122,6 +122,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: agent43-prime-orbit-cuts-axioms
-          path: ${{ runner.temp }}/prime-orbit-cuts-axioms.txt
+          name: agent43-prime-orbit-cuts-evidence
+          path: |
+            ${{ runner.temp }}/prime-orbit-cuts-axioms.txt
+            ${{ runner.temp }}/prime-orbit-cuts-replay.txt
           if-no-files-found: warn
