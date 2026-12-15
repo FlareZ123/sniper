@@ -145,9 +145,34 @@ For each nonempty term, the pole set has size one or two and the excess degree i
 \]
 The denominator is one because the two-pole sets are adjacent. Each term therefore contributes at most \(K^3\) in absolute value at each of at most two poles. Flooring its rational multiplicity leaves a total residual pole mass at most \(2MK^3\).
 
-A negative unit residue at \(k\) is repaired by shifts \(k-1,k+1\); a positive one by two copies of \(k+1\), with the upper endpoint repaired by two copies of \(K-1\). Each unit consumes one unit of leading coefficient and at most \(K+1\) units of constant coefficient. The available empty-word capacities are \(a_0+b_0\) in leading degree and \(Kb_0\) in constant degree. The bound \(a_0,b_0\ge2M+4MK^3\) dominates both total repair costs, after which the remaining affine polynomial is completed by the endpoint words at shifts zero and \(K\).
+A negative unit residue at \(k\) is repaired by shifts \(k-1,k+1\); a positive one by two copies of \(k+1\), with the upper endpoint repaired by two copies of \(K-1\). The repair shift sum \(z_{\rm rep}=x+y-k\) satisfies \(0\le z_{\rm rep}\le K+1\). The available empty-word capacities are \(a_0+b_0\) in leading degree and \(Kb_0\) in constant degree.
 
-Thus the universal common-word reserve and the rounding-capacity part of the candidate are proved. The exact local binomial-flux identity, the coefficientwise top/previous comparison, the determinant-to-pole identity and its original-normalization correspondence remain independent obligations. No full theorem or verified-solution count is claimed.
+Here is the remaining affine-completion check, including the fractional word constants. For every nonempty word, its constant is \(z=(d-j)K-\sum S\), where \(d=|S|+1\le3\), \(0\le j\le d\), and \(S\) is a singleton or adjacent pair. Thus \(-2K\le z\le3K\). If \(F\) is the sum of the fractional parts of the \(M\) nonempty multiplicities, \(T\) their signed constant contribution, \(R\) the total absolute residual pole mass, and \(Z\) the total repair constant cost, then
+\[
+0\le F\le M,\quad |T|\le3KM,\quad
+R\le2MK^3,\quad 0\le Z\le(K+1)R.
+\]
+The remaining affine polynomial is \(At+C\), with
+\[
+A=a_0+b_0+F-R,\qquad C=Kb_0+T-Z.
+\]
+Using \(a_0,b_0\ge2M+4MK^3\) gives
+\[
+A\ge a_0+b_0-R\ge0,
+\]
+\[
+C\ge Kb_0-3KM-(K+1)2MK^3
+ \ge MK(2K^3-2K^2-1)\ge0,
+\]
+and
+\[
+KA-C=Ka_0+KF-KR-T+Z
+ \ge Ka_0-2MK^4-3MK
+ \ge MK(2K^3-1)\ge0.
+\]
+All final inequalities hold for \(K\ge33\). Hence \(0\le C\le KA\). Write \(C=qK+u\), \(0\le u<K\). If \(u=0\), use \(q\) copies of \(t+K\) and \(A-q\) copies of \(t\). If \(u>0\), use \(q\) copies of \(t+K\), one copy of \(t+u\), and \(A-q-1\) copies of \(t\). This is a nonnegative integer completion using only permitted shifts \(0,\ldots,K\).
+
+Thus the universal common-word reserve, residual-residue budget, and final affine integer completion are proved. The exact local binomial-flux identity, the coefficientwise top/previous comparison, the determinant-to-pole identity and its original-normalization correspondence remain independent obligations. No full theorem or verified-solution count is claimed.
 
 ## Reproducibility
 
