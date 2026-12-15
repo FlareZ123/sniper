@@ -1,0 +1,57 @@
+name: Critic exact prefix interval capacity
+on:
+  push:
+    branches: [ci/critic]
+    paths:
+      - 'problems/chu-largest-mstd-subset/sims/prefix_band_critic.cpp'
+      - '.github/workflows/ci-critic-prefix-band.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/chu-largest-mstd-subset/sims/prefix_band_critic.cpp
+          sparse-checkout-cone-mode: false
+      - name: Pinned continuous-box checker (zero and robust slack)
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/chu-largest-mstd-subset/sims/prefix_band_critic.cpp)" = d37c2a8c18cab54576610d6fd5df38af6cc254b9
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/chu-largest-mstd-subset/sims/prefix_band_critic.cpp -o /tmp/prefix-band
+          /tmp/prefix-band 593 100000 0 | tee /tmp/zero
+          grep -Fx 'M=593/1000 IMPOSSIBLE slack=0ppm nodes=4121 leaves=2061 depth=19' /tmp/zero
+          /tmp/prefix-band 593 100000 200 | tee /tmp/robust
+          grep -Fx 'M=593/1000 IMPOSSIBLE slack=200ppm nodes=4933 leaves=2467 depth=19' /tmp/robust
+  frontier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/chu-largest-mstd-subset/sims/prefix_band_critic.cpp
+          sparse-checkout-cone-mode: false
+      - name: Bounded exploratory 594/1000 target (not a theorem unless complete)
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/chu-largest-mstd-subset/sims/prefix_band_critic.cpp)" = d37c2a8c18cab54576610d6fd5df38af6cc254b9
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/chu-largest-mstd-subset/sims/prefix_band_critic.cpp -o /tmp/prefix-band
+          set +e
+          timeout 180s /tmp/prefix-band 594 1000000 0 | tee /tmp/frontier
+          status=${PIPESTATUS[0]}
+          set -e
+          if [ "$status" = 124 ]; then
+            echo "Target 594/1000 inconclusive: bounded timeout"
+          elif [ "$status" = 1 ]; then
+            grep '^M=594/1000 UNKNOWN ' /tmp/frontier
+          elif [ "$status" = 0 ]; then
+            grep '^M=594/1000 IMPOSSIBLE ' /tmp/frontier
+          else
+            exit "$status"
+          fi
