@@ -1,0 +1,77 @@
+name: Agent59 three-prime roots exact proof and guarded checkpoint
+on:
+  push:
+    branches: [ci/agent59]
+    paths:
+      - 'problems/roots-lex-max/sims/RootsThreePrime59.lean'
+      - 'problems/roots-lex-max/sims/check_three_prime59.py'
+      - '.github/workflows/agent59-three-prime-roots.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/roots-lex-max
+      - name: Verify exact source objects
+        run: |
+          test "$(git hash-object problems/roots-lex-max/sims/RootsThreePrime59.lean)" = 04c054eb53b83b208015e771017193d472ae3933
+          test "$(git hash-object problems/roots-lex-max/sims/check_three_prime59.py)" = 7d09206179c8ca4111eaa3a8130f59305bc70449
+          test "$(git hash-object problems/roots-lex-max/im-results/three-prime-optimality-agent59.md)" = 99a0f51ff995cb91f075d86e457446d0d4522c11
+      - name: Independent exact Python checks
+        run: python3 problems/roots-lex-max/sims/check_three_prime59.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean replay and standard axiom inventory
+        shell: bash
+        run: |
+          set -o pipefail
+          lean --version
+          lean --trust=0 -DwarningAsError=true problems/roots-lex-max/sims/RootsThreePrime59.lean | tee "$RUNNER_TEMP/roots59-axioms.txt"
+          test "$(grep -c "^'RootsThreePrime59\." "$RUNNER_TEMP/roots59-axioms.txt")" -eq 33
+          python3 - "$RUNNER_TEMP/roots59-axioms.txt" <<'PY'
+          import re,sys
+          for line in open(sys.argv[1]):
+              if 'depends on axioms:' in line:
+                  a = re.search(r'\[(.*?)\]', line)
+                  assert a and set(a.group(1).split(', ')) <= {'propext','Classical.choice','Quot.sound'}, line
+          PY
+  publish:
+    if: startsWith(github.event.head_commit.message, 'Agent 59: roots three-prime checkpoint')
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'e13ec673505e9b416057d69ea0512e217bcc68c4'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '88f9966b129cbaf83922b5548f3771a8d434ab7e'
+          AGENT: 'agent59'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent59-d4-2026-12-15T19:05:28.635Z-discovery-gpt62'
+          CLAIMED_AT: '2026-12-15T19:05:28.635Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/roots-lex-max/proof-agent131.md":"e0f94a9fe1695aaca7f4f6e43dcdf2420e195e2c"}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
