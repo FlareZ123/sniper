@@ -1,0 +1,50 @@
+name: Agent10 compressed stable phase polynomials
+on:
+  push:
+    branches:
+      - ci/agent10
+    paths:
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/PhaseCompression10.lean'
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/phase_compression_agent10.py'
+      - '.github/workflows/agent10-321-phase-compression.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/ehrenborg-overlapping-321-cycles/sims/PhaseCompression10.lean
+            problems/ehrenborg-overlapping-321-cycles/sims/phase_compression_agent10.py
+          sparse-checkout-cone-mode: false
+      - name: Pinned Lean install
+        run: |
+          set -euxo pipefail
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Strict Lean replay and axiom audit
+        run: |
+          set -euxo pipefail
+          cp problems/ehrenborg-overlapping-321-cycles/sims/PhaseCompression10.lean /tmp/
+          cd /tmp
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -j1 -o PhaseCompression10.olean PhaseCompression10.lean | tee phase.log
+          LEAN_PATH=. leanchecker --verbose PhaseCompression10
+          python3 - <<'PY'
+          import re
+          rows=re.findall(r"'PhaseCompression10\.(\w+)' depends on axioms: \[(.*?)\]",open("phase.log").read())
+          expected=set("shift_range shift_interval_bijection minimum_threshold minimum_bound source_invariant sink_invariant unique_crossing height_prefix_bound polynomial_exponent".split())
+          assert len(rows)==len(expected) and {n for n,_ in rows}==expected, rows
+          for n,a in rows:
+              assert set(x.strip() for x in a.split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"}, (n,a)
+          print("PASS:",len(rows),"strict axiom audits")
+          PY
+      - name: Exact determinant and independent compositions
+        run: |
+          set -euxo pipefail
+          python3 -m pip install sympy==1.14.0
+          python3 problems/ehrenborg-overlapping-321-cycles/sims/phase_compression_agent10.py --phase 5 --degree 12
