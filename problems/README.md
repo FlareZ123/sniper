@@ -1,4 +1,15 @@
 # Open problem portfolio
+
+## Regular-tournament 3-set token sliding (proposed companion)
+
+**Status: candidate disproof / partial structural classification; independent reviews pending.**
+
+The universal conjecture that R₃(T) is strongly connected for every regular tournament is false: the lexicographic product C₃[C₃] has six SCCs of nine states each. More generally, for regular tournaments Q,R of odd orders at least 3, R₃(Q[R]) is strongly connected unless Q=R=C₃. The remaining open question is the structure of R₃(T) for arbitrary regular tournaments outside this lexicographic-product family.
+
+- Exact statement, proof, and source comparison: [problem synthesis](regular-tournament-acyclic-triples/README.md).
+- Detailed manuscript: [counterexample and lexicographic-product theorem](regular-tournament-acyclic-triples/im-results/regular-tournament-three-set-counterexample-agent20.md).
+- Reproduction: [Python certificate](regular-tournament-acyclic-triples/sims/regular_tournament_counterexample_agent20.py); [Lean quotient certificate](regular-tournament-acyclic-triples/sims/BlockCondensationAgent20.lean).
+
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
 **807 open research dossiers · 236 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
