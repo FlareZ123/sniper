@@ -1,0 +1,26 @@
+name: Agent 6 recursive directed reconfiguration certificates
+on:
+  push:
+    branches:
+      - ci/agent6
+    paths:
+      - 'agents/agent6/research/tournament-reconfiguration/check_blowup_scc.py'
+      - 'agents/agent6/research/tournament-reconfiguration/check_pure_modules.py'
+      - 'agents/agent6/research/tournament-reconfiguration/check_extension_traps.py'
+      - 'agents/agent6/research/tournament-reconfiguration/check_cyclic3.py'
+      - '.github/workflows/agent6-tournament-recursive.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            agents/agent6/research/tournament-reconfiguration
+          sparse-checkout-cone-mode: false
+      - run: python agents/agent6/research/tournament-reconfiguration/check_pure_modules.py
+      - run: python agents/agent6/research/tournament-reconfiguration/check_extension_traps.py
+      - run: python agents/agent6/research/tournament-reconfiguration/check_cyclic3.py
