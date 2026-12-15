@@ -65,7 +65,7 @@ Here \(k+1\le S/3+1,\ d\ge2S/3-1,\ n+c\ge2S\), so the probability factor apart f
 \[
  \frac{(S/3+1)^2}{2S(2S/3-1)}\le1/8
 \]
-for S>=21 (equivalent to \(S^2-15S-36\ge0\)). The prefactor is at most \(c(c+1)/72\) for j>=2.
+for S>=21 (equivalent to \(2S^2-33S-36\ge0\)). The prefactor is at most \(c(c+1)/72\) for j>=2.
 
 The hypergeometric law of L and factorial moment bound for Y=S-L also give \(E2^Y\le(3/2)^S\): expand \(2^Y=\sum_h\binom Yh\) and use \(E\binom Yh\le\binom Sh 2^{-h}\). Hence
 \[
