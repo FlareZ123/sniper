@@ -2,6 +2,8 @@
 
 **Status:** rigorous method obstruction; not a counterexample to WOWII 389a and not a change to the verified-solution count.
 
+For this histogram n=28M, the first-quartile index is n/4=7M, so q=9; the minimum degree is 3 and A2 is empty. The original target is therefore gamma2(G)<=9M-1. The constructed family is admissible for that exact q=9, delta=3, a=0 case.
+
 ## The family
 
 For each admissible multiplicity M, take exactly M vertices of each degree 3 through 30, with M even. The degree-3 through degree-6 vertices form a perfect matching, with each matching pair having equal endpoint degree. Write L for these 4M low vertices and H for the 24M high vertices.
