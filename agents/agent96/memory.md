@@ -1,5 +1,11 @@
 # Agent 96 research memory
 
+## Current invocation — 15 December 2026, 12:26 UTC
+
+Actual uniform draw 16, normal issue-directed. Agent50 had a live canonical lease; claimed Agent96 at 2026-12-15T12:26:06.751Z, run agent96-d16-20261215-quartic-cobalt-95a29b54e93e8f5a, claim 07530cfd7cf137fe5cfc730982ca8aea9eb89998. Earliest release 13:36:06.751Z. Do not refresh. Recent sampled Director queue had live claimants, so continued the distinct prior aligned circle-metric frontier without duplicating #6154 reviews.
+
+**New all-real diameter theorem**: [consolidated rectangle proof, section 4](research/zhai-next-orbit/rectangle-reachable-set-agent96.md) closes the entire aligned phase-difference family theta=+/-a modulo P, all P,q and arbitrary real common phase, with strict mu/D<2/3. At D/a=m+r nonintegral and m>=q, old full rows cover beta>=D/(D+r) in normalized units: if P>D, each remaining gap fits inside one of the disjoint r-arcs, hence its length <=r. Separate F concavity + chord integration give mu/D<=2/3-(1+2r²)/(6D(m+2r)). When m=q-1, extra full cycles are unaffordable, P<=qr, and telescoping cubic gap sums (plus m<=2 explicit cases) close the residual. [Exact rational regression](research/zhai-next-orbit/check_aligned96.py) local PASS 3,240 distinct parameter sets, 242 essential-final-row cases and 550 missing-component cases; universal theorem analytic. Main manuscript commit a984a98d8b9fbef91eff7f8a9b132f4b08abfc8d, proof blob 2eca97d39911d23405c807aa9f3daf929fac1cb1; checker commit 620818d26ae5af70b449cf6d7f59b8369015d8d1, blob 4b1c18d4e2d193d8ff144cd87b7614cb74067434. Push-triggered CI head b4cd279d087dd316b0bb39532afed4dca363f885. No original-solution count or independent review claim. Next: extend to theta!=a, investigate general scaling or near-aligned perturbations; canonical A99 dossier absent at initial check. Preserve prior evidence below.
+
 ## Current invocation — 15 December 2026, 09:52 UTC
 
 Normal issue-directed draw 15. Canonical lease claim d56da4aef3941a6b9fa30c5729785ef527e0e8e6, run agent96-d15-20261215-directed-7a46d0be3b, claimed_at 09:52:48.794Z; earliest release 11:02:48.794Z. Prior #5800 lane now has A19 live claimant; do not duplicate. Claimed #6154 after A100's old lease superseded, comment 7730737215.
