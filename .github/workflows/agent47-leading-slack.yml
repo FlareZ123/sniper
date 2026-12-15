@@ -1,23 +1,29 @@
-name: Agent47 positive slack and leading phase laws
+name: Agent47 leading slack and tilted transfer diagnostics
 on:
   push:
     branches: [ci/agent47]
     paths:
-      - '.github/workflows/agent47-leading-slack.yml'
       - 'problems/stirling-lucky-polynomials/sims/leading_slack47.py'
+      - 'problems/stirling-lucky-polynomials/sims/tilted_pressure47.py'
+      - 'problems/stirling-lucky-polynomials/sims/TiltedPressure47.lean'
       - 'problems/stirling-lucky-polynomials/im-results/leading-slack-agent47.md'
+      - 'problems/stirling-lucky-polynomials/im-results/logarithmic-tilted-pressure-agent47.md'
+      - '.github/workflows/agent47-leading-slack.yml'
 permissions:
   contents: read
 jobs:
   exact:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            problems/stirling-lucky-polynomials/sims/leading_slack47.py
-            problems/stirling-lucky-polynomials/im-results/leading-slack-agent47.md
-          sparse-checkout-cone-mode: false
-      - name: Exact Newton basis and independent leading series
-        run: python3 problems/stirling-lucky-polynomials/sims/leading_slack47.py
+      - name: Exact rational Python diagnostics
+        run: |
+          python3 problems/stirling-lucky-polynomials/sims/leading_slack47.py
+          python3 problems/stirling-lucky-polynomials/sims/tilted_pressure47.py
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check rational arithmetic lemmas
+        run: lean problems/stirling-lucky-polynomials/sims/TiltedPressure47.lean
