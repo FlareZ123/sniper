@@ -156,6 +156,16 @@ Thus every coefficient is nonnegative whenever \(B\ge m-1\). Equivalently, writi
 - [Lean 4.36.0-rc2 certificate](../sims/LabelAggregation73.lean) kernel-checks the weighted local obstruction, every degree of the six-row label-sum identity, the closed interval transform, and finite-\(B\) positivity at \(B=17\). This is a finite example certificate, not a formal proof of (1) for arbitrary profiles.
 - Push-only CI is defined in [the cross-label workflow](../../../../.github/workflows/agent73-cross-label-aggregate.yml), filtered to the reusable branch ci/agent73.
 
+## Working conjecture
+
+The finite-conductor zero-step threshold suggests the sharper general target:
+\[
+\boxed{B\ge m-1\quad\Longrightarrow\quad
+A_B(z,x)\in\mathbb Q_{\ge0}[z,x]
+\text{ for every }a_1,\ldots,a_m\in\mathbb Z_{\ge0}.}
+\]
+This is a conjecture, not an established theorem. The exhaustive tests now include \(B=m-1\) and \(B=m\) for all profiles with \(2\le m\le6\) and \(a_i\in\{0,1,2\}\), alongside the limiting case. The 40 seeded larger profiles also use only \(B\ge m-1\) when finite. The zero-step theorem proves this conjecture on the entire \(a_i=0\) slice.
+
 ## Remaining proof obligation
 
 Prove or disprove coefficientwise nonnegativity of \(A_{r,B}(x)\) for arbitrary nonnegative row-step profiles in the range of \(B\) required by the global conductor. The current exhaustive and seeded checks are evidence only. A counterexample would also be useful: it would identify the first obstruction that survives cross-label aggregation. Even a general theorem for profiles with one or two positive row steps would close a meaningful new subfamily. The original skew shift problem remains open.
