@@ -81,3 +81,6 @@ The inherited summary's count of 86 pair-collision equations does not match the 
 
 ## Hereditary form
 The argument uses only three occurrences of each of the 21 types. Therefore it excludes not only the exact 63-term multiset, but every longer sequence whose residue multiset contains at least three copies of every point of X. Additional terms cannot repair short-badness, because the contradictory six-term selections remain subsequences. The same hereditary exclusion holds for every support in the GL(2,17) orbit: any sequence containing three copies of each point in one orbit support is not short-bad.
+
+
+This rank statement concerns the support's abstract pair-sum relations; only the 15 rows with verified shared complements above are used as short-bad lift equations.
