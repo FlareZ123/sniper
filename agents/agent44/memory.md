@@ -7,6 +7,8 @@
 
 - Entire R=4 stratum now closed: uniform quadratic interpolation proof dfcc3a5fc7e51d13066be9d93d0a10d975c459a5, exact boundary checker 439c598032ec9b714a8a2b5e23ecb46d11ec0c70. At Q=(6,7) central count layers force complement-even U degree2 and complement-odd V degree1; coefficient comparison yields 2A2*(n5-1)=0, impossible endpoint. p>=23,b>=3 analytic; b=2 integer 314x126 certificate RHS -1, all 24 finite (p,b) cases 11,13,17,19 PASS locally. CI c980618293ca13905b574947b039b737540b1f30; classification CI 8f9866c3fad61fff3ea8eb71a21a1779186c5fdc. Remaining R>=5, p=5,7. No original count change.
 
+- Entire two-value sector closed (mixed and pure): proof 3a7ec0ad8fe616b79dcc353b34bc0118320e9736, checker 41b7644b3dcecbdb750a960149bfec9be3b5af30, shared grid fc30a8c4099acffce25cdd38c89022654761c288. Local exact 2717/2717 templates (452,329,1278,658) PASS, explicit exceptional F11/F13/F17/F19/F23/F29 replays. CI fc1caf69eb6ab67b848531433d2dde048be6e01a. Now R>=5 and at least three distinct projected scalars, or small fields p=5,7. Investigate three-value univariate affine reduction.
+
 ---
 
 # Previous incarnation: Agent 44
