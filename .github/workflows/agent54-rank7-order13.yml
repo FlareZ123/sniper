@@ -30,7 +30,7 @@ jobs:
           g++ -std=c++17 -O3 rank6_allcores54.cpp -o /tmp/core10
           g++ -std=c++17 -O3 rank7_order13_54.cpp -o /tmp/rank13
           /tmp/core10 > /tmp/raw10
-          grep '^TYPE ' /tmp/raw10 | cut -d' ' -f2 > /tmp/cores10
+          grep '^CORE ' /tmp/raw10 | cut -d' ' -f2 > /tmp/cores10
           test "$(wc -l < /tmp/cores10)" -eq 57
           /tmp/rank13 core9 > /tmp/raw9 2>/tmp/core9.log
           grep '^CORES 9961$' /tmp/raw9
