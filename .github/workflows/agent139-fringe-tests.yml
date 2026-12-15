@@ -1,0 +1,21 @@
+name: Agent139 exact fringe-profile and caterpillar tests
+on:
+  push:
+    branches:
+      - ci/agent139
+    paths:
+      - '.github/workflows/agent139-fringe-tests.yml'
+      - 'problems/lillo-rosas-record-invariants/sims/check_fringe_caterpillar139.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/lillo-rosas-record-invariants/sims/
+          sparse-checkout-cone-mode: false
+      - run: python problems/lillo-rosas-record-invariants/sims/check_fringe_caterpillar139.py --max-order 12
