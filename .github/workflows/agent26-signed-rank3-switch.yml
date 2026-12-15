@@ -1,0 +1,54 @@
+name: Agent 26 signed rank-three reset and switch
+
+on:
+  push:
+    branches:
+      - 'ci/agent26'
+    paths:
+      - 'problems/weighted-prefix-cardinality/sims/signed_switch_rank3_26.py'
+      - 'problems/weighted-prefix-cardinality/sims/SignedRankSwitch26.lean'
+      - '.github/workflows/agent26-signed-rank3-switch.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/weighted-prefix-cardinality/sims/switch_rank26.py
+            /problems/weighted-prefix-cardinality/sims/signed_switch_rank3_26.py
+            /problems/weighted-prefix-cardinality/sims/SignedRankSwitch26.lean
+      - name: Replay signed and protected exact stock diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Checkout $(git rev-parse HEAD)"
+          test "$(git hash-object problems/weighted-prefix-cardinality/sims/switch_rank26.py)" = 8c9135a94764184297cd93141f2fe6cee58dcf5a
+          test "$(git hash-object problems/weighted-prefix-cardinality/sims/signed_switch_rank3_26.py)" = ce0e58e4620781e578485d63fc68c9ea6a411dfe
+          python3 -u problems/weighted-prefix-cardinality/sims/signed_switch_rank3_26.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check Lean arithmetic declarations and axiom reports
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          test "$(git hash-object problems/weighted-prefix-cardinality/sims/SignedRankSwitch26.lean)" = 2530a729c8da76214ab79b65ec6ed2ef25b0e754
+          lean problems/weighted-prefix-cardinality/sims/SignedRankSwitch26.lean | tee "$RUNNER_TEMP/signed-rank-switch-lean.log"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/signed-rank-switch-lean.log")" = 11
+          if grep -Eq 'sorryAx|warning:|error:' "$RUNNER_TEMP/signed-rank-switch-lean.log"; then exit 1; fi
