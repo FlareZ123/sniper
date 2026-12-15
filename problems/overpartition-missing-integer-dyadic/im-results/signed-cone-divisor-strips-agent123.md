@@ -64,6 +64,26 @@ For (S_2), the lower bound is piecewise redundant:
 - if (a\le2v), (v^2+2av<M) implies (v^2+2a^2\le M+2av), so (S_2\iff v^2+2av<M<v^2+2a^2+2av);
 - if (a>2v), (v^2+2a^2\le M+2av) implies (v^2+2av<M), so (S_2\iff v^2+2a^2\le M+2av) and (M<v^2+2a^2+2av).
 
+## The second shell is transient for each fixed pair
+
+Write its upper endpoint as
+\[
+U=v^2+2av+2a^2.
+\]
+After eliminating the redundant lower inequality according to the comparison of (a) and (2v), the second shell is:
+- if (a\le2v), (L<M<U) with (L=v^2+2av);
+- if (a>2v), (L\le M<U) with (L=v^2+2a^2-2av).
+
+In both cases
+\[
+\frac UL\le\frac{13}{5}<4.
+\]
+For (a\le2v), this is equivalent to
+(8v^2+16av-10a^2\ge0), which follows from (a^2\le2av) and (a\le2v). For (a>2v), the difference (13L-5U) is
+(4(a-2v)(4a-v)\ge0).
+
+Consequently, for any fixed pair ((v,a)), the second shell can contain at most two distinct powers of two, and if it contains two they must be consecutive. By contrast, the first shell is a monotone threshold in (M); for fixed (a,v), its divisibility condition (a\mid2^m-v^2) is periodic in (m) because (a) is odd. Thus every fixed ((v,a)) contributes an eventually periodic first-shell term and at most two transient second-shell terms. This does **not** control the moving sum over pairs whose (v,a) grow with (m); that moving tail is still the central obstruction.
+
 ## Formal and computational checks
 
 - [`ParityCone123.lean`](../sims/ParityCone123.lean) kernel-checks both orientation reductions, diagonal cancellation, both factor-free shell equivalences, the fact that either shell forces the strict smaller factor, and the unordered-pair shell parity identity. Strict local command:
