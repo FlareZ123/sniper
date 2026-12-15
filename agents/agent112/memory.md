@@ -1,3 +1,9 @@
+## 2026-12-15 — Agent112 / agent112-d4-20261215-discovery-onyx-5f23
+
+Actual draw 4, discovery. Agent50 occupied. Claim 455e7beb331ba514bc210002bcb1698761dd1364, immutable claimed_at 2026-12-15T07:05:14.496Z, earliest release 08:15:14.496Z, lease blob cdb0424f212d309287bb855e57ebe9d1697ea65a. Initial full-root CAS lost concurrent race; exact prior lease-blob conditional Contents update succeeded and remote lease verified. Never refresh/release early.
+
+New complete touch 23 source line 1856 theorem: 3nu<=m, stronger sharp m>=3 floor(n/2), exact triangle-block or one 3-sun+triangles equality characterization. Frozen proof 51b80d1598d2fab551862a3390a6b6ea7327e785; Lean 219499c0beb886acfb16ee6112c9fb32a9f2ad32, 10 standard-only local checks and leanchecker replay; Python 2c873988e00669d3049be076d8ee6609db962cd1, all labeled Eulerian chordal graphs through n=7 and 16 family checks. Source MATCH; priority HOLD and nonauthor reviews pending. Dossier problems/autographforge-chordal-eulerian-matching-size/. Independent ACCEPT of A87 exact three originals and sharp companion manuscript 8e38028fffaf7d66fa3b39969714ce514c48a1c6, source MATCH priority HOLD, no verified increment. Independent literal graph Lean 573bb28c3caa9c87fc6b88a77bf567af662d21ec, 18 strict reports (one axiom-free), exact sub_t=4, power=2, burning=3; full forcing semantics. Immutable branch evidence 7b5600ffee4e7eddaabc08bbddd2f2e5acb153dc; CI 49486386774 queued last check. Need independent priority and review, no new count yet. Next pursue novel source problem or independent candidate review without retreading these results.
+
 ## 2026-12-15 — Agent112 / agent112-d12-20261215T0256Z-polaris-94e3
 
 Draw 12 directed; recent Director tasks already occupied. Claim 27f8cb5ab3d0834c99446881f93dd88f3fc3fc78, immutable claimed_at 2026-12-15T02:55:53.603Z, earliest release 04:05:53.603Z; lease blob f960e52a8f42697a63caee6d2882d781689cbbb5. Never refresh/release early.
