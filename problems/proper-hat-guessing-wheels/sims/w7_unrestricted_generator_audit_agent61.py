@@ -4,19 +4,18 @@
 The reference side does not call the C++ generator's word enumerator, variable
 indexing, or clause construction. It enumerates every proper rim word for
 every unordered absent-hub pair and independently builds the exactly-one
-legal-guess constraints for every local view. SQLite keeps the 2M+ clause
-comparison bounded in memory.
+legal-guess constraints for every local view. It also decodes every witness
+record and checks that Lean's witness formula and the DIMACS CNF coincide.
+SQLite keeps the 2M+ clause comparison bounded in memory.
 """
 from __future__ import annotations
 
 import argparse
 import itertools
 import pathlib
-import re
 import sqlite3
 import subprocess
 import sys
-
 
 N = 7
 Q = 8
@@ -24,6 +23,7 @@ EXPECTED_WORDS = 28 * (5**7 - 5)
 
 
 def var(site: int, hub: int, left: int, right: int, guess: int) -> int:
+    """DIMACS 1-based id; Lean's atom is exactly this value minus one."""
     return ((((site * Q + hub) * Q + left) * Q + right) * Q + guess) + 1
 
 
@@ -33,9 +33,77 @@ def key(literals) -> str:
 
 def insert_many(db, table: str, rows) -> None:
     db.executemany(
-        f"INSERT OR IGNORE INTO {table}(clause) VALUES (?)",
+        f"INSERT INTO {table}(clause) VALUES (?)",
         ((key(row),) for row in rows),
     )
+
+
+def witness_clause(line: str):
+    fields = line.split()
+    if not fields:
+        raise AssertionError("empty witness record")
+    kind, *raw = fields
+    values = [int(x) for x in raw]
+    if kind == "w" and len(values) == 3:
+        hub, partner, encoded = values
+        if not (0 <= hub < partner < Q and 0 <= encoded < Q**N):
+            raise AssertionError(f"invalid world witness: {line}")
+        word = [(encoded // (Q**i)) % Q for i in range(N)]
+        if any(word[i] == word[(i + 1) % N] for i in range(N)):
+            raise AssertionError(f"improper rim word in witness: {line}")
+        if hub in word or partner in word:
+            raise AssertionError(f"hub occurs on rim in witness: {line}")
+        clause = []
+        for site in range(N):
+            left, right, colour = (
+                word[(site - 1) % N], word[(site + 1) % N], word[site]
+            )
+            clause.extend((
+                var(site, hub, left, right, colour),
+                var(site, partner, left, right, colour),
+            ))
+        return clause
+    if kind == "d" and len(values) == 4:
+        site, hub, left, right = values
+        if not (0 <= site < N and 0 <= hub < Q and
+                0 <= left < Q and 0 <= right < Q and
+                left != hub and right != hub):
+            raise AssertionError(f"invalid domain witness: {line}")
+        return [
+            var(site, hub, left, right, x)
+            for x in range(Q) if x != hub and x != left and x != right
+        ]
+    if kind == "m" and len(values) == 6:
+        site, hub, left, right, x, y = values
+        if not (0 <= site < N and 0 <= hub < Q and
+                0 <= left < Q and 0 <= right < Q and
+                left != hub and right != hub and
+                0 <= x < y < Q and
+                x not in (hub, left, right) and
+                y not in (hub, left, right)):
+            raise AssertionError(f"invalid mutex witness: {line}")
+        return [
+            -var(site, hub, left, right, x),
+            -var(site, hub, left, right, y),
+        ]
+    raise AssertionError(f"unrecognized witness record: {line}")
+
+
+def assert_same(db, left: str, right: str) -> None:
+    missing = db.execute(
+        f"SELECT l.clause FROM {left} l "
+        f"LEFT JOIN {right} r ON r.clause=l.clause "
+        f"WHERE r.clause IS NULL LIMIT 1"
+    ).fetchone()
+    extra = db.execute(
+        f"SELECT r.clause FROM {right} r "
+        f"LEFT JOIN {left} l ON l.clause=r.clause "
+        f"WHERE l.clause IS NULL LIMIT 1"
+    ).fetchone()
+    if missing or extra:
+        raise AssertionError(
+            f"{left}/{right} differ: missing={missing}, extra={extra}"
+        )
 
 
 def main() -> int:
@@ -74,8 +142,10 @@ def main() -> int:
         db.execute("PRAGMA journal_mode=OFF")
         db.execute("PRAGMA synchronous=OFF")
         db.execute("PRAGMA temp_store=FILE")
-        db.execute("CREATE TABLE expected(clause TEXT PRIMARY KEY) WITHOUT ROWID")
-        db.execute("CREATE TABLE actual(clause TEXT PRIMARY KEY) WITHOUT ROWID")
+        for table in ("expected", "actual", "witness"):
+            db.execute(
+                f"CREATE TABLE {table}(clause TEXT PRIMARY KEY) WITHOUT ROWID"
+            )
 
         actual_rows = []
         parsed = 0
@@ -111,8 +181,9 @@ def main() -> int:
                             continue
                         legal = [x for x in range(Q)
                                  if x != hub and x != left and x != right]
-                        local_rows.append([var(site, hub, left, right, x)
-                                           for x in legal])
+                        local_rows.append([
+                            var(site, hub, left, right, x) for x in legal
+                        ])
                         local_rows.extend(
                             [-var(site, hub, left, right, x),
                              -var(site, hub, left, right, y)]
@@ -120,7 +191,7 @@ def main() -> int:
                         )
         insert_many(db, "expected", local_rows)
 
-        # Independently enumerate all cyclically proper words over Q\\{h,k}.
+        # Independently enumerate every proper word on the six non-hub colours.
         world_count = 0
         pair_rows = []
         for hub, partner in itertools.combinations(range(Q), 2):
@@ -137,8 +208,10 @@ def main() -> int:
                         left = prefix[(site - 1) % N]
                         right = prefix[(site + 1) % N]
                         colour = prefix[site]
-                        clause.append(var(site, hub, left, right, colour))
-                        clause.append(var(site, partner, left, right, colour))
+                        clause.extend((
+                            var(site, hub, left, right, colour),
+                            var(site, partner, left, right, colour),
+                        ))
                     pair_rows.append(clause)
                     if len(pair_rows) == 10000:
                         insert_many(db, "expected", pair_rows)
@@ -157,41 +230,43 @@ def main() -> int:
                 f"reference enumerated {world_count}, expected {EXPECTED_WORDS}"
             )
 
-        expected_count = db.execute(
-            "SELECT COUNT(*) FROM expected"
-        ).fetchone()[0]
-        actual_count = db.execute(
-            "SELECT COUNT(*) FROM actual"
-        ).fetchone()[0]
-        if expected_count != actual_count:
+        # Reconstruct the Lean Witness.clause formula from every .wit record.
+        witness_rows = []
+        witness_count = 0
+        with witness.open(encoding="ascii") as wf:
+            for line_no, line in enumerate(wf, 1):
+                line = line.strip()
+                if not line:
+                    continue
+                witness_rows.append(witness_clause(line))
+                witness_count += 1
+                if len(witness_rows) == 10000:
+                    insert_many(db, "witness", witness_rows)
+                    witness_rows.clear()
+        if witness_rows:
+            insert_many(db, "witness", witness_rows)
+        db.commit()
+        if witness_count != nclauses:
             raise AssertionError(
-                f"clause count mismatch: reference={expected_count}, C++={actual_count}"
+                f"{witness_count} witness records != {nclauses} CNF clauses"
             )
-        missing = db.execute(
-            "SELECT e.clause FROM expected e "
-            "LEFT JOIN actual a ON a.clause=e.clause "
-            "WHERE a.clause IS NULL LIMIT 1"
-        ).fetchone()
-        extra = db.execute(
-            "SELECT a.clause FROM actual a "
-            "LEFT JOIN expected e ON e.clause=a.clause "
-            "WHERE e.clause IS NULL LIMIT 1"
-        ).fetchone()
-        if missing or extra:
-            raise AssertionError(f"clause-set mismatch: missing={missing}, extra={extra}")
 
-        with witness.open(encoding="ascii") as f:
-            witness_lines = sum(1 for _ in f)
-        if witness_lines != nclauses:
-            raise AssertionError(
-                f"witness lines {witness_lines} != distinct clauses {nclauses}"
-            )
+        counts = {
+            table: db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+            for table in ("expected", "actual", "witness")
+        }
+        if len(set(counts.values())) != 1:
+            raise AssertionError(f"distinct clause counts differ: {counts}")
+        assert_same(db, "expected", "actual")
+        assert_same(db, "actual", "witness")
         db.close()
+        (args.work / "w7-audit.sqlite").unlink()
 
     print(
-        "PASS: exact unrestricted W7 CNF clause-set equality; "
+        "PASS: exact three-way clause-set equality (independent reference, "
+        "C++ DIMACS, and Lean witness records); "
         f"{world_count:,} pair-word obligations; "
-        f"{expected_count:,} distinct clauses; {nvars:,} variables."
+        f"{counts['expected']:,} distinct clauses; {nvars:,} variables."
     )
     return 0
 
