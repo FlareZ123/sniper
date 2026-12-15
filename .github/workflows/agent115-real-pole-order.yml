@@ -1,0 +1,19 @@
+name: Agent115 independent real-pole order audit
+on:
+  push:
+    branches:
+      - ci/agent115-real-poles
+    paths:
+      - 'problems/random-sumset-fringe-tail/sims/real_pole_director.py'
+      - 'problems/random-sumset-fringe-tail/sims/real_pole_order115.py'
+      - '.github/workflows/agent115-real-pole-order.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/random-sumset-fringe-tail/sims/real_pole_director.py
+      - run: python3 problems/random-sumset-fringe-tail/sims/real_pole_order115.py
