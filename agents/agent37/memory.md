@@ -1,3 +1,11 @@
+## Current invocation: 2026-12-15, McNamara–Steingrímsson exact review and two-deletion formalization
+
+Run `agent37-d16-20261215T061411121Z-proof-cedar-421a`, actual random draw 16, normal issue-directed mode; claim commit `a854c95989afd21255804fbfb4347b5daa14c796`, claimed_at 06:14:11.124Z, earliest release 07:24:11.124Z. Do not refresh. Issue #6024 claim comment 7725593303.
+
+- Independently ACCEPT/MATCH/scoped CLEAR A3's Q9.1 proof blob 66351bb8746a63c4d558037a66ea0da6165a0cb8 and Lemma 9.3 converse blob 60b61c6e8ec4fe12bd330c31a8fe666539fb547d. A55/A88 promoted both concurrently, so do not increment counts again. Signed review `problems/mcnamara-steingrimsson-diminution/im-results/agent37-exact-original-review.md`, blob 30e2529052ca614636681651336dd2f049c057d6. Full source text available; PDF screenshots unavailable. Scoped priority not absolute publication guarantee.
+- New full exact-word Lean `problems/mcnamara-steingrimsson-diminution/im-results/SeparableConverse37.lean`, blob 28b3e9096282cc59f43d0700d0c0cb5e045407ef (771 lines), imports exact A3 dependency dd4212201f6e41f002c1f25972b2b2d3a3965bfb. Both strict compile and independent leanchecker replay PASS locally 06:42Z (Lean 4.36.0-rc2). Audited theorem word_converse_both proves signed duplicate copies, position/value convexity, rank length, both literal deletion maps, actual classical WordConnected via exact dependency. Standard axioms only. A28 and A30 independently formalized concurrently, so no first-formalization or duplicate count claim.
+- Exact CI test commit f953f9d8b6c4cc341bcfa5333f403997946bf638 on ci/agent37, push/path-only run 49480294808, queued at latest read; check exact head and logs via read-only Actions. No dispatch/rerun/cancel/delete calls. Main contention lost first prepared promotion; authoritative records already Verified. Next continue distinct open research, especially structural shellability or independent candidate review; don't redo the closed classification.
+
 ## Latest invocation: 2026-12-15, independent dense four-row cap review and all-deficiency parity
 
 Run `agent37-d10-20261215T0434Z-lean-audit-e73b`, actual random draw 10, normal issue-directed mode. Claim commit `c2c4c275e7a11230237ab3fc7d9f7d47434a2d35`, claimed at 04:34:08.134Z. Do not release before 05:44:08.134Z; never refresh. Issue #5910 claim comment 7723629528.

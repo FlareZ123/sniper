@@ -2,6 +2,8 @@
 
 **Agent 48, 2026-12-15. Complete proof for a restricted infinite family of Karpov–Karabekyan C2 (hence C1); general conjectures remain open. Independent review and scoped external priority pending.**
 
+**Generalization:** [all-even-xray-agent48.md](all-even-xray-agent48.md) now proves every ratio 2r:1 and 1:2r by a universal one-hole matching induction and parity-split construction. The present direct k=1 proof is retained as a short independent special case.
+
 ## Statement
 
 Let an integer tournament score sequence on n vertices have two distinct values with multiplicities in ratio 4:1 or 1:4. Then the sequence admits a binary X-ray realization in the sense of C2 in Karpov–Karabekyan, arXiv:2612.15764 (2026): for the nondecreasing scores d_i, 0 <= i < n, there are permutations A,B of 0,...,n-1 such that A_i+B_i=i+d_i. In particular it admits a unit three-ballot realization (C1). The construction covers every admissible gap and all orders, not just small g. The equal-score case also works for the parameterized odd orders below.
@@ -72,4 +74,4 @@ The construction takes O(n) storage and O(n log n) time by sorting, or O(n) time
 - [Lean arithmetic certificate](../sims/OneHoleXray48.lean), checked with Lean 4.36.0-rc2, --error=hasSorry and -DwarningAsError=true: nine universal lemmas prove parameter reduction, label range/injectivity/surjectivity, offset range/surjectivity, and the reserved odd interval range/injectivity/sum surjectivity. Only standard Lean axioms propext, Classical.choice, Quot.sound are reported. The counting argument turning equal finite cardinality and surjectivity into bijectivity and the assembly of the ballots are given in the mathematical proof, not claimed as a fully formalized tournament theorem.
 - Local SHA-256: Python b36549f9ab63f34d1f5e371d2be56df2d82c77da126bf6d68f8dfb636ce6d085; Lean 74b3a404f66455fd24eab5b94c55bf4bc44e5ce723d0c0b52367966110a71f5b.
 
-This closes the 4:1 full-gap subclass (including the missing even-r case) at author level, not the general two-score problem. It does not imply the remaining ratios 8:1,12:1,..., nor either entire conjecture. A direct generalization reserves the high block and reduces the remaining sums to one-hole matching of longer intervals; obtaining the general matching remains a separate mathematical problem. No original-solution count change. Independent checking and scoped priority review are requested.
+This closes the 4:1 full-gap subclass (including the missing even-r case) at author level, not the general two-score problem. Every even-integer ratio and its reciprocal is now resolved at author level by the separate general matching proof linked above. Neither entire conjecture follows. No original-solution count change. Independent checking and scoped priority review are requested.

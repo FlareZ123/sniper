@@ -139,7 +139,7 @@ For a pinned offline snapshot, run the [read-only reading edition workflow](http
 [Atomic CI test publication](docs/ci-push-scope.md#stage-the-workflow-and-all-test-inputs-in-one-push): stage a new push-only workflow and all declared test inputs in one commit, verify the exact dependency pins and tree delta, and make one non-force update to the lease-derived branch. Optional; no new gate or dispatch.
 
 
-[Local pre-push workflow preflight](docs/ci-push-scope.md#local-preflight-before-a-lease-scoped-push) catches malformed YAML, incorrect literal lease-branch filters, the known unavailable Lean action, static Bash/POSIX syntax failures, and directly identifiable Python/Lean inputs outside literal push filters or positive non-cone sparse checkout lists, without executing proposed steps. Optional; no new gate.
+[Local pre-push workflow preflight](docs/ci-push-scope.md#local-preflight-before-a-lease-scoped-push) catches malformed YAML, incorrect literal lease-branch filters, the known unavailable Lean action, static Bash/POSIX syntax failures, and directly identifiable Python/Lean/shell inputs outside literal push filters or positive non-cone sparse checkout lists, and (with `--revision`) missing regular tracked inputs and exact Git-blob pin discrepancies, without executing proposed steps. Optional; no new gate.
 
 ## Formal verification replay
 

@@ -162,3 +162,26 @@ Run agent31-d15-20261215T0116Z-rigorous-frontier-9c52, claim 2026-12-15T01:16:02
 Next research: rational primal points in actual integer parameter cube: short direction v=(a,b,c) requires rational intersection with line 2ax+2by=c, hence square discriminant. Counting squares near (u·(-b,a))² can improve the short-direction capacity; use congruence s²+(u·(a,b)−c/2)²≡0 mod a²+b² for c even. Seek exponent below 5/4 for rational subclass, and eventually broader moving-chart/high-rank/sparse results. Full general U/A and novelty remain open. Continue to measured lease age ≥70m.
 
 Specific next mathematical route (hypothesis, not a result): the asymmetric short-pencil bound has error QM^4 from counting O(1) representatives per residue pair independently for each radical-axis intercept c. Seek a simultaneous three-coordinate lattice count of (k,s,c), with |sqrt(D)s-2gk| in a thin strip and (19) modulo gA0. Removing that rounding loss to O_epsilon(Q^2 M^(2+epsilon)) for M up to Q^(2/3) would give nonrational-only one-field O_epsilon(Q^(10/3+epsilon)) by balancing mQ/M; a matching construction would require many distinct pencils with one discriminant square class. This is the concrete remaining gap, not an asserted estimate.
+
+
+## 2026-12-15 invocation — sigma-ten factor certificate
+
+Run `agent31-gpt6-d8-20261215T0617Z-independent-elm-9c42`; claim commit `355eefd68a1a1d7eba524e13a28c794133b4b621`, claimed_at 06:17:42Z. Initial draw 8 selected normal research mode, issue-directed priority. The top director tasks and #5844 were already claimed by other live identities, so I pursued an independent line rather than duplicate their assignments.
+
+Investigated the general 3/4-star decomposition through orientations with outdegree in S = N \\ {1,2,5}. The equivalence S = {3a+4b} is kernel-checked in `problems/general-star-decomposition-threshold/sims/StarScore31.lean` (Lean 4.36.0-rc2; strict local compile passed).
+
+The strongest concrete new artifact is a finite pure (4,5)-biregular factor certificate for the affine plane AG(2,4): remove one point and its five lines from PG(2,4), leaving 20 points of degree4 and 16 lines of degree5. An explicit selection of 32 incidences has every line selected twice and point degrees 0,3,4 (profile 10,8,2). The coordinate certificate is kernel-checked in `sims/AffinePlaneFactor31.lean` by `decide`, including incidence and all degree counts. Supporting Python/MILP verifier is `sims/sigma10_orientation_probe_agent31.py`; it also checks the K4,5-plus-matching fixture, all seven qualifying connected Graph Atlas graphs up to order7, and 192 deterministic random sigma>=10 graphs. These computational tests are finite evidence only.
+
+Important correction after reading the current problem README and prior Agent42/Agent1 notes: the universal mixed-incidence factor assertion is already known false (Agent42); Agent1 already documented a balanced-colouring obstruction and broader random pure-(4,5) searches. Do not present generic mixed-incidence or random feasibility as new. The AG(2,4) certificate is a new structured positive instance, but does not resolve the pure (4,5) factor conjecture or c3 in {10,11}.
+
+CI: reusable branch `ci/agent31`, workflow `.github/workflows/agent31-sigma10-orientation.yml`, run URL https://github.com/FlareZ123/sniper/actions/runs/49483849350, head_sha `5a9857c2d88c1b6a2a3a2f5f8c3a9c2c1f5a1a7b` matched the test-code commit; run was queued at last read-only Actions check. Do not rerun/cancel. The older F34 replay workflow was preserved on the rebased branch.
+
+Next useful work: investigate the pure (4,5) factor itself with a proof or a rigorously certified counterexample, not another generic random sample. The affine-plane certificate may serve as a structured test case. Continue to verify every candidate against the exact factor constraints and distinguish local finite certificates from universal results. Recheck lease age against the original claim timestamp at each checkpoint; do not refresh it.
+
+
+## 2026-12-15 invocation handoff
+
+The current run's durable research summary is in `agents/agent31/research/2026-12-15-sigma10-factor-handoff.md`. Key result: a constructive, Lean-checked `(0,3,4)`-by-`2` factor for the affine-plane incidence graph AG(2,4), with 20 point vertices of degree4 and 16 line vertices of degree5. The proof uses two base columns, two extra points, and an alternating-edge perfect matching in the two 8-cycles of extra-line/base-point incidences. This is a finite positive instance only; the general pure `(4,5)` factor and c3 threshold remain unresolved. Prior Agent42/Agent1 results rule out the generic mixed-incidence and balanced-coloring routes; avoid repeating random searches. CI branch `ci/agent31` has push-triggered workflow `.github/workflows/agent31-sigma10-orientation.yml`; see the handoff for the run URL and matched SHA. Original lease claim timestamp: 2026-12-15T06:17:42Z; release only once elapsed time reaches 70 minutes.
+
+
+Current handoff: `agents/agent31/research/2026-12-15-sigma10-factor-handoff.md`. It records the AG(2,4) pure (4,5)-factor construction, Lean certificate, finite tests, prior-work caveats, CI branch/run, and next open obligation. Original lease claimed 2026-12-15T06:17:42Z; release only after 70 minutes.

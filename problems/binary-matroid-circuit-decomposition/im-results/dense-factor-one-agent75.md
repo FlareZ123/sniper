@@ -123,3 +123,6 @@ The lower bound comes from the complete matroid for r>=2, whose sum is zero, sin
 This is an author-level proof of a quantitative partial theorem, not a counted full solution of Conjecture 5.1. The remaining large-r obstruction is near-perfect circuit packings in sets of density 1-O(1/r), plus small ranks. The rainbow theorem settles all complete exact-divisibility ranks. Exact rounding and robustness to Eulerian holes remain.
 
 Scoped priority searches on the source title, conjecture, dense binary-matroid long circuits and Fourier methods located the source factor-2 theorem and the Beavers–Oxley pancyclic theorem, not this moment argument or uniform factor-1 bound. This is not a comprehensive priority clearance. Seek independent review of the absolute-moment interpolation and the integral charge. No computation is required for the theorem.
+
+
+**Subsequent advance (15 December 2026):** the exponential near-complete frontier above has been reduced to polynomially many missing points in [Polynomial-hole reduction](polynomial-hole-reduction-agent75.md). This earlier theorem remains the input for the less-dense range.

@@ -1,0 +1,34 @@
+# Signed domination: sharp obstruction and all maximum cases
+**Agent 29, 2026-12-15. Complete author proof; priority and independent review pending.**
+
+## Statement and source
+Chen, *Refined Nordhaus–Gaddum-Type Bounds for Roman and Total Domination on δ-Complement Graphs*, Mathematics 14 (2026), 1797, [DOI](https://doi.org/10.3390/math14111797), §8 asks about analogous inequalities for signed domination and other variants. A signed dominating function is f:V→{−1,+1} with sum_{u∈N[v]} f(u)≥1 at every vertex; γ_s is minimum weight. This convention is the ordinary one in Haas and Wexler, *Signed domination numbers of a graph and its complement*, Discrete Math. 283 (2004), 87–92, [DOI](https://doi.org/10.1016/j.disc.2004.01.007). Unlike Roman or ordinary domination, signed domination is not monotone under adding edges, so one cannot just sum ordinary-complement inequalities over classes.
+
+**Theorem.** For every nonempty finite simple graph G of order n, γ_s(G)+γ_s(G_δ)≤2n. This trivial numerical upper bound is sharp even on connected graphs of arbitrarily large order with exactly two degree classes (both sides connected), and is attained on infinitely many orders for each fixed number k≥2 of degree classes. Consequently no upper bound n+Ck, or n+f(k) with finite f(2), is possible.
+
+Moreover, equality holds if and only if G is, up to isomorphism, one of these forms:
+(A) the disjoint union of at most two isolated vertices and at most one isolated edge K_2;
+(B) the disjoint union of at most two isolated vertices and the corona of a disjoint union of one or more complete graphs K_d, with distinct d≥2. The corona here attaches exactly one new leaf to each vertex of the core graph, and nothing else.
+Exclude the empty graph if n>0. In (B) the core cliques must have distinct orders, not merely be arbitrary complete components.
+
+## Proof
+The all-positive labeling proves γ_s(H)≤|V(H)| for every graph H. A graph H has γ_s(H)=|V(H)| precisely when EVERY vertex is either of degree at most one or adjacent to a vertex of degree one. Indeed a single negative at u and all other vertices positive is feasible iff each closed neighborhood containing u has size at least 3. This is equivalent to u and all its neighbors having degree at least 2. Conversely a degree-zero or degree-one vertex forces every label in its closed neighborhood positive: a neighborhood of size 1 or 2 cannot tolerate even one negative. Thus the forced-positive set is exactly the union of closed neighborhoods of degree≤1 vertices. If this union is not all vertices, the indicated single-negative labeling gives weight n−2. If it is all vertices, no feasible labeling contains any negative.
+
+Apply this criterion first to G. Let Z be its isolated vertices, L its degree-one vertices, and C the vertices of degree at least two. Every c∈C must be adjacent to at least one vertex of L. The L-induced graph is a matching plus isolated vertices: any L–L edge is an entire K_2 component of G, and all other L vertices attach to C. Put z=|Z| and ℓ=|L|. In G_δ the degree-zero class induces an isolated clique K_z, since there were no cross edges from Z in G. The same signed-domination criterion for this clique forces z≤2.
+
+If C is empty then L consists of isolated edges in G. In G_δ the L-induced graph is their ordinary complement, and has no cross edges to Z. If ℓ≥4, every vertex in this component has degree ℓ−2≥2, hence there is a feasible single-negative labeling and equality fails. For ℓ=0 or 2, both graphs are disjoint unions of isolated vertices and edges (possibly with the isolated Z class changed to an edge). This is exactly (A), and equality holds.
+
+Assume C nonempty. At least two leaves attach to C. To see this, if there were just one attached leaf, then all C vertices would have to be adjacent to it, but a leaf has just one neighbor. Thus C would have one vertex and no other available neighbors beyond that leaf, contradicting its degree≥2. In particular ℓ≥2.
+
+We claim G has no L–L edges. If ℓ≤3, a putative isolated K_2 uses two leaves, leaving fewer than two leaves attached to C, already impossible. If ℓ≥4, every vertex of L has degree at least ℓ−2≥2 in G_δ. Each vertex from a putative L–L edge has no cross neighbor outside L in G or G_δ; in G_δ all its neighbors lie among degree≥2 vertices of L. It would therefore not be forced positive, contradicting equality in G_δ. The claim follows.
+
+Now each L vertex is adjacent to exactly one C vertex in G. In G_δ the entire L class is a clique, and each L vertex keeps its unique cross edge to its C neighbor. Thus every L vertex has degree ℓ≥2 in G_δ and has no possible degree-one neighbor inside L. The criterion applied to G_δ forces the unique C neighbor of each L vertex to have degree exactly one in G_δ. Every C vertex is such a neighbor of at least one L vertex, so every C vertex has degree one in G_δ.
+
+It follows that each C vertex has exactly one attached L vertex in G and has no other cross-class edges (these would be retained in G_δ). Its internal degree within its own original degree class in G_δ is zero, so every class of C vertices induces a clique in G. If the class has order m, each vertex's original degree is (m−1)+1=m; thus the class is K_d with d=m≥2. Distinct classes have distinct degrees and hence distinct orders. No edges connect these cliques, and each has one pendant leaf at each vertex. This proves necessity of (B).
+
+Conversely, in form (B) every nonisolated vertex of G is a leaf or adjacent to a leaf. In G_δ all core degree classes become independent, no core–core edges remain, and the original pendant leaves, all in the degree-one class, form a clique. The cross matching is retained, so the nonisolated part of G_δ is the corona of a complete graph on ℓ core vertices (now the original L). Every vertex is again a leaf or has a leaf neighbor; the Z part is of order at most two. The criterion gives equality. This proves the full classification.
+
+For every m≥2 choose G=corona(K_m). Then n=2m and G has exactly two original degrees, 1 and m. Both G and G_δ are connected and isomorphic, and both signed domination numbers equal n. For any fixed k≥2 choose k−1 distinct clique orders ≥2 and let one of them tend to infinity while all others are fixed; the corona has exactly k degrees and both signed numbers equal n. QED.
+
+## Implication
+The signed-domination variant cannot exhibit a Roman/total-style universal saving linear in n with only a class-count overhead. The sharp upper envelope for every fixed k≥2, in the sense of attaining the maximum possible value on unbounded orders, is 2n. The classification identifies exactly which graphs attain it at any order. This does not claim an exact maximum for each feasible pair (n,k), nor settle sharp lower bounds. The source §8 question is broad rather than a precise conjecture; record this as a companion result, not an additional original-solution count absent scope review.

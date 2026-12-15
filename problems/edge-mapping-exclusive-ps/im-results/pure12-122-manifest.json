@@ -1,0 +1,163 @@
+{
+  "generator_commit": "9e43301b719b8a2ecc59f02e611bf3eb5f1c845a",
+  "checker_blob": "b2009d49053c698eda8f7f8c0e87de0cca367e82",
+  "lean": "4.36.0-rc2",
+  "cadical": "2.1.2",
+  "environment": "local strict Lean Std.LRAT checker",
+  "rows": [
+    {
+      "shape": [
+        12
+      ],
+      "deficient": [
+        0,
+        1
+      ],
+      "cnf_sha256": "421f4e122affe4650e714ca90acaa72fc51d7a1afc3dbd0f980a023767daddbb",
+      "lrat_sha256": "409a4308dbf50fd31ddeceb5337bf8649f9f27586aa9e7606dafb7530e7407e7",
+      "vars": 24257,
+      "clauses": 83517,
+      "steps": 14812,
+      "status": "LEAN_UNSAT"
+    },
+    {
+      "shape": [
+        12
+      ],
+      "deficient": [
+        0,
+        2
+      ],
+      "cnf_sha256": "3a5df432e8b5870cc98a7539356ab8ede49e3906fde33ed8fdee864aaa4f5655",
+      "lrat_sha256": "daa9f8fd4071695c45c443f3b8288ccba11a353b8db3fe529213d11a13ade6fc",
+      "vars": 24257,
+      "clauses": 83517,
+      "steps": 14433,
+      "status": "LEAN_UNSAT"
+    },
+    {
+      "shape": [
+        12
+      ],
+      "deficient": [
+        0,
+        3
+      ],
+      "cnf_sha256": "fb193a2a3aaa9c97da5df96331d392e78d2721c6c3284bbe43068b5b6ad111cf",
+      "lrat_sha256": "0436a8925d09d583e847c998824747fbd986eb23f70cfc55f20503c0400e334d",
+      "vars": 24257,
+      "clauses": 83517,
+      "steps": 15483,
+      "status": "LEAN_UNSAT"
+    },
+    {
+      "shape": [
+        12
+      ],
+      "deficient": [
+        0,
+        4
+      ],
+      "cnf_sha256": "df5ae3f54f149ba2bee00eb6f814e42e3c6b2b4b93f941bbd0e642f843937981",
+      "lrat_sha256": "bc050855fbfd6034acd252c9a14a4995cf5d5427beb6815f42e420b91236f726",
+      "vars": 24257,
+      "clauses": 83517,
+      "steps": 15249,
+      "status": "LEAN_UNSAT"
+    },
+    {
+      "shape": [
+        12
+      ],
+      "deficient": [
+        0,
+        5
+      ],
+      "cnf_sha256": "e24a52a170dac057db564879becf7906b991e148bbac7ff1aae48356b35cd2bd",
+      "lrat_sha256": "64c767b2d90a5d500214055eff46de1ed1b41122b93efb86d108e0d808d96c52",
+      "vars": 24257,
+      "clauses": 83517,
+      "steps": 15181,
+      "status": "LEAN_UNSAT"
+    },
+    {
+      "shape": [
+        12
+      ],
+      "deficient": [
+        0,
+        6
+      ],
+      "cnf_sha256": "1a68f09e6f8a147f00cbc746c17dec1d63e16ce4519966b1317747533b933890",
+      "lrat_sha256": "698c3eb8e8a126540ed4125b3ceaedafc07e6b955d7d7eb0eb291f22a9c603f8",
+      "vars": 24257,
+      "clauses": 83517,
+      "steps": 14395,
+      "status": "LEAN_UNSAT"
+    },
+    {
+      "shape": [
+        6,
+        6
+      ],
+      "deficient": [
+        0,
+        1
+      ],
+      "cnf_sha256": "1028d869854cf81d84ba25ad3bc0545a5ae3dd8046a62e3ee5dcd17771b46940",
+      "lrat_sha256": "7847b81474a0e75eb806ecfe5c7f72ea2dfaff7e05742433ecf25df3cd592bf9",
+      "vars": 24257,
+      "clauses": 83493,
+      "steps": 12607,
+      "status": "LEAN_UNSAT"
+    },
+    {
+      "shape": [
+        6,
+        6
+      ],
+      "deficient": [
+        0,
+        2
+      ],
+      "cnf_sha256": "e15f8081cee871aae46820d86d06b883e98089c98cac5bdbe40f79cd4b0454f9",
+      "lrat_sha256": "d8f170b98e0a016332ce583a5694a92930edcc1efd3ce091a764fe645a2e1a2a",
+      "vars": 24257,
+      "clauses": 83493,
+      "steps": 15610,
+      "status": "LEAN_UNSAT"
+    },
+    {
+      "shape": [
+        6,
+        6
+      ],
+      "deficient": [
+        0,
+        3
+      ],
+      "cnf_sha256": "78de21c028bb177271f5d5370e784ebe5d4b17f3d61ca61f600d523628e62c07",
+      "lrat_sha256": "8c303137024ec01bc5e12a2e399ad215987506a6d7c5fe91e5224c669af5cc39",
+      "vars": 24257,
+      "clauses": 83493,
+      "steps": 13893,
+      "status": "LEAN_UNSAT"
+    },
+    {
+      "shape": [
+        6,
+        6
+      ],
+      "deficient": [
+        0,
+        6
+      ],
+      "cnf_sha256": "7090f0f8d7051184d668cc75b7adb7fd99751f8d67c65f8d9c9a5b010f266391",
+      "lrat_sha256": "b239182918f3fff0ce11e85baf82e3735788f0da7d944acb658126f448162787",
+      "vars": 24257,
+      "clauses": 83493,
+      "steps": 12409,
+      "status": "LEAN_UNSAT"
+    }
+  ]
+}
