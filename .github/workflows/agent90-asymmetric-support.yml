@@ -1,0 +1,21 @@
+name: Agent90 asymmetric support reserve
+on:
+  push:
+    branches:
+      - ci/agent90
+    paths:
+      - '.github/workflows/agent90-asymmetric-support.yml'
+      - 'problems/edge-mapping-exclusive-ps/sims/asymmetric_support_anchor90.py'
+      - 'problems/edge-mapping-exclusive-ps/sims/three_ledger122_k6.py'
+permissions:
+  contents: read
+jobs:
+  exact-ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay exact integer ledger and reserve
+        run: |
+          cd problems/edge-mapping-exclusive-ps/sims
+          python3 asymmetric_support_anchor90.py
