@@ -1,0 +1,48 @@
+name: Agent128 arbitrary-weight four-factor theorem and affine plane
+on:
+  push:
+    branches:
+      - ci/agent128
+    paths:
+      - '.github/workflows/agent128-alon-defant-four.yml'
+      - 'problems/alon-defant-multipartite-irredundance/sims/AD128FourFactor.cpp'
+      - 'problems/alon-defant-multipartite-irredundance/sims/AD128Affine.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/alon-defant-multipartite-irredundance/sims
+      - name: Exhaustive four-factor pattern certificate
+        run: |
+          set -euo pipefail
+          cd problems/alon-defant-multipartite-irredundance/sims
+          test "$(git hash-object AD128FourFactor.cpp)" = 7693d96bf99443054852c8f9aeb07429aa5ff80d
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror AD128FourFactor.cpp -o /tmp/ad128four
+          /tmp/ad128four | tee /tmp/ad128four.txt
+          grep -Fx 'k=6 parts=202 considered=71452955 compatible=441870 fullrank=393290 dependent=48580 retries=841 slice pass=393270 certified exceptions=20' /tmp/ad128four.txt
+          grep -Fx 'PASS all four-factor equality patterns' /tmp/ad128four.txt
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel-check affine-plane full-grid theorem
+        run: |
+          set -euo pipefail
+          cd problems/alon-defant-multipartite-irredundance/sims
+          test "$(git hash-object AD128Affine.lean)" = da68df45b5126d5b22306960fe050184d239e13b
+          lean --trust=0 --error=hasSorry -DwarningAsError=true AD128Affine.lean | tee /tmp/ad128affine.txt
+          python3 -c 'import re; t=open("/tmp/ad128affine.txt").read(); a=re.findall(r"depends on axioms: \[(.*?)\]",t); assert len(a)==7 and all(set(x.split(", "))<=set(["propext","Quot.sound"]) for x in a),a; print("seven strict affine-plane axiom reports PASS")'
