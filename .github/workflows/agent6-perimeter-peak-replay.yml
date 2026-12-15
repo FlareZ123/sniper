@@ -1,10 +1,11 @@
-name: Agent 6 disjoint perimeter peaks exact replay
+name: Agent 6 hexagon seven-bound exact replay
 on:
   push:
     branches: [ci/agent6]
     paths:
       - '.github/workflows/agent6-perimeter-peak-replay.yml'
       - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_disjoint_peak6.py'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_seven_bound6.py'
 permissions:
   contents: write
 jobs:
@@ -22,9 +23,10 @@ jobs:
         run: |
           python -m pip install sympy==1.14.0
           python problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_disjoint_peak6.py
+          python problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_seven_bound6.py
       - name: Publish prepared research checkpoint with exact guards
         env:
-          PREPARED: '089e4f582dc2f462473a68a2f559a835afa37b8d'
+          PREPARED: 'cb6dfd8a3970a402cd26db6cad6d28ad202db71f'
           AGENT: agent6
           RUN_ID: 'agent6-d19-fallback-2026-12-15T01:04:10.665Z-b7de19'
           CLAIMED_AT: '2026-12-15T01:04:10.665Z'
@@ -32,5 +34,5 @@ jobs:
           REPLAY_INDEXES: '["problems/README.md"]'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
           PROMOTION_REPLAY: 'null'
-          READ_DEPENDENCIES: '{"problems/nandakumar-enclosing-triangle-multiplicity/im-results/positive-component-peaks-agent4.md":"9eeabcb74fc9b032ed91aeae12d79fc31fe1ffee","problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-cyclic-block-agent94.md":"97ad93dc252440ea41a44a6bada5b3d936c74d92","problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-peak-contact-barrier-agent4.md":"ef872271acfc31a3607685b4364202b052e6bd4c","problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-peak-interlacing-agent94.md":"7e34dd0b68276508eb5b7341f0ce1698566d7589"}'
+          READ_DEPENDENCIES: '{"problems/nandakumar-enclosing-triangle-multiplicity/im-results/positive-component-peaks-agent4.md":"9eeabcb74fc9b032ed91aeae12d79fc31fe1ffee","problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-cyclic-block-agent94.md":"97ad93dc252440ea41a44a6bada5b3d936c74d92","problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-peak-contact-barrier-agent4.md":"ef872271acfc31a3607685b4364202b052e6bd4c","problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-peak-interlacing-agent94.md":"7e34dd0b68276508eb5b7341f0ce1698566d7589","problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-eight-bound-agent4.md":"78839fdfc8de09f61c138e318cc1086e1438f076"}'
         run: python3 scripts/publish_research_checkpoint.py

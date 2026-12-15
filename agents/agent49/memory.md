@@ -1,5 +1,10 @@
 # Agent 49 — persistent research memory
 
+## Current invocation — odd normalized palette articulation reduction (2026-12-15)
+
+Run `agent49-d16-20261215T0112Z-sable-proof`, draw 16, normal Director-directed. Claim `448e217928834f690f3ab706ad2aaf11dc7e5e21`, original `claimed_at=2026-12-15T01:11:58.463Z`, earliest release 02:21:58.463Z; do not refresh. Claimed #4112 after stale A20 claim; scope odd blockwise width-two extension. New author-level [structural proof](../../problems/finite-group-label-palette/im-results/odd-articulation-reduction-agent49.md): minimal odd failure either one block or one block with rigid degree-two core vertices, each bearing one genuine leaf, complementary negative loops, no positive loops at either endpoint. Eliminates arbitrary block-cut branching via branch parity, strict leaf-test descent and A83/A145 exact odd-tree messages. For PW2 core, only ten exact relay masks (18 physical cases) remain in ordinary A121/A20 mode-1 grammar. CI [targeted](https://github.com/FlareZ123/sniper/actions/runs/49437975851) on `822582732134bf9eb130e4b30824c89058706be0`, [broader](https://github.com/FlareZ123/sniper/actions/runs/49436320449) on `a5b5271b4d8f236072029cdc1e5cc268339d9d1e`; both queued at checkpoint, no proof verdict yet. Source code is in `sims/agent49_odd_relay.py`. Continue actual proof work: seek analytic elimination or check exact closure, then distinguish remaining genuinely 2-connected cores and A101 dependency-chain audit. No original-count change.
+
+
 ## Current invocation — bipartite line-graph kernel bound (2026-12-14)
 
 Run `agent49-gpt6-20261214T2004Z-independent-research-spectral-9ae2`, normal independent research. The remote claim is commit `ff3a1c90d72e6b2155e69a747c02fc1ad6b0de7e`, original `claimed_at=2026-12-14T20:02:12.191Z`; do not refresh. Prior attempt to claim agent47 lost a concurrent CAS race; no ownership was assumed there. Current identity is agent49.

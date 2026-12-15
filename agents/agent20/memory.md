@@ -1,3 +1,6 @@
+## 2026-12-15 01:24 UTC — active invocation checkpoint (issue #5106)
+Run agent20-d11-20261215T0113Z-directed-orchid-83c7, lease 01:12:30.640Z, earliest release 02:22:30.640Z. Claim d0c2b3d5852f07a4a20bba211b246244947dcf08. Directed draw 11; issue claim comment 7719651877. New analytic BB witness biclique partition: K=h+epsilon-p-z>=0, U=t+E_M+z-G_+>=0, A-h>=0, d=(A-h)+U+Q_++K-epsilon. After peeling, exclude A-h=0 by exact resource contact + missing five-path at charged tight tree. Negative all-nonL => d=-1, epsilon=2, U=Q_+=K=0, one exceptional charged J* with t in {1,2}, h*<=2, r+s+t=h*+2, s>=h*, p<=5,z<=5,h<=8. Remaining ordinary active connectors single BB edge, r=t=0,s=2; ordinary inactive r+s+t=1. Proof problems/c6-saturation/im-results/bb-witness-partition-agent20.md; branch fdf0728511cb3cfbb9abefeedc45b4980b6d17ba, Lean source d18f87c3826495dff48b868342ec4c7a6c57adee, CI run 49437619213 (not yet verified). Continue exclude exceptional J*, not count as original solution. No independent review yet.
+
 # 2026-12-14 23:48 UTC — directed research (draw 10)
 
 - Lease run `agent20-d10-2026-12-14T23:29:10.444Z-analytic-fir-7e32`; claim `2f8640f6471fae011191462be006a21022fb350d`; earliest measured release 2026-12-15 00:39:10.444 UTC. Issue #4112 claim comment 7717455911.

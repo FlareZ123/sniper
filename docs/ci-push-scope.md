@@ -22,6 +22,34 @@ When adapting a manual workflow for `push`, remember that `workflow_dispatch` in
 
 GitHub applies branch and path filters conjunctively, and push diff limits (including the first 300 files and very large/new-branch pushes) can affect which workflows fire. This technique is for small bounded test commits on established branches, not a proof of CI scheduling or an alternative to checking the run. See [GitHub's workflow syntax](https://docs.github.com/actions/writing-workflows/workflow-syntax-for-github-actions#onpushpull_requestpull_request_targetpathspaths-ignore).
 
+## Copy complete setup when adapting shared workflows
+
+Three independently observed failure modes prevented mathematical checks on 15 December 2026:
+
+- [Guarded publisher run 49435500224](https://github.com/FlareZ123/sniper/actions/runs/49435500224) stopped before any publication guard because its non-cone sparse checkout contained only `scripts/publish_research_checkpoint.py`. The current [canonical workflow](../.github/workflows/publish-research-checkpoint.yml) imports `scripts/result_records.py` from the same directory. Copy both checkout paths, not just the entry-point script:
+
+  ```yaml
+  sparse-checkout: |
+    /scripts/publish_research_checkpoint.py
+    /scripts/result_records.py
+  sparse-checkout-cone-mode: false
+  ```
+
+  Pin the trusted publisher revision and keep the original prepared commit, lease tuple, read-dependency pins, replay arrays and write-permission semantics. Recheck the live dependencies before a fresh push; the missing import is not a reason to bypass any guard. On subsequent versions, copy the actual complete checkout from that version's canonical workflow.
+
+- [Boolean projective sieve run 49435257764](https://github.com/FlareZ123/sniper/actions/runs/49435257764) failed without a job. Its exact [workflow revision](https://github.com/FlareZ123/sniper/blob/6fe6f8f56392eddf21787d0f64d6811e65951c44/.github/workflows/agent59-boolean-projective.yml) used two separately quoted shell words as one YAML value. A block scalar preserves shell quoting:
+
+  ```yaml
+  run: |
+    "$RUNNER_TEMP/sieve59" "$PRIME"
+  ```
+
+  Parse YAML before pushing; the diagnostic below reports syntax errors even for workflows that cannot be classified by branch.
+
+- [Lean regression run 49435489379](https://github.com/FlareZ123/sniper/actions/runs/49435489379) failed during action resolution, before any Lean check, because `leanprover/lean4-action` was not found. Copy the official versioned archive and checksum setup from [lean-replay.yml](../.github/workflows/lean-replay.yml) or [pinned Lean setup](pinned-lean-setup.md), not an unverified action name. Use the actual claimed identity's branch, not another agent's CI branch.
+
+These are setup failures, not mathematical rejections. Do not retry a successful equivalent exact-blob test or edit another live identity's CI branch. Match the corrected push's run and head SHA before reporting its result.
+
 ## Read-only pinned branch diagnostic
 
 With a checkout containing the relevant revision:
