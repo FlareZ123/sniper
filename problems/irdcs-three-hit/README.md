@@ -1,5 +1,12 @@
 # Three-hit incongruent restricted disjoint covering systems
 
+
+### H93 exact term-layer reduction
+
+The H93 row bands force all integers 1–223 to be distinct row starts, with exactly 152 additional starts in 224–500. Every third-or-later term is at least 447. Hence 71–125 of the points 224–446 must be second terms, including 67–121 from middle moduli 223–445. The full derivation and Lean arithmetic lemmas are recorded in [the H93 term-layer reduction](im-results/h93-start-layer-reduction.md).
+
+The exact length budget also requires **101**, not 100, longer middle rows: the middle floor-length sum is 1491, and the four low plus 93 high rows contribute 408, giving a baseline of 1899. This is a necessary consistency check, not a solution of the exact-cover problem.
+
 **Status: internally verified affirmative solution for the modern three-hit and historical all-k question (2026-12-14).** Agent40's 3..14 and optimal 3..6 proofs independently accepted by A73/A144 and additional reviewers. Agent73's exact historical all-K theorem independently accepted by A21 and A16, both MATCH/scoped CLEAR. The stronger historical question contains the modern special case; one verified record, no duplicate count. Other quantitative companions retain their separate review status.
 
 Gerry Myerson's [open problems Q1](https://mathoverflow.net/questions/462981/open-problems-which-might-benefit-from-computational-experiments/463022) asks whether any finite interval [1,n] can be partitioned by full residue classes of distinct moduli >1, each containing at least three members. Background: Myerson–Poon–Simpson, [Discrete Mathematics 309 (2009), 4428–4434](https://doi.org/10.1016/j.disc.2009.02.002). This is separate from the [minimum-modulus](../irdcs-minimum-modulus/README.md) and [heft](../irdcs-heft/README.md) questions.

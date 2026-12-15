@@ -1,34 +1,37 @@
-name: Agent35 odd Catalan Q3 proof diagnostic and guarded publication
-run-name: Agent35 Q3 diagnostic and promotion 18d5e760d9d4
+name: Agent35 odd Catalan all-degree modular exclusion
+run-name: Agent35 odd Catalan modular exclusion ${{ github.sha }}
 on:
   push:
-    branches:
-      - ci/agent35
+    branches: [ci/agent35]
+    paths:
+      - 'problems/boolean-zeta-catalan-eigenspaces/formal/BooleanOddModFive35.lean'
+      - '.github/workflows/agent35-odd-modfive.yml'
 permissions:
   contents: read
 jobs:
-  exact-diagnostic:
+  kernel:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            /problems/boolean-zeta-catalan-eigenspaces/sims/check_odd_catalan59.py
-            /problems/boolean-zeta-catalan-eigenspaces/results/odd-catalan-agent59.md
-          sparse-checkout-cone-mode: false
-      - name: Check immutable proof and diagnostic blobs
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check literal rational and modular operators
+        working-directory: problems/boolean-zeta-catalan-eigenspaces/formal
         run: |
-          test "$(git hash-object problems/boolean-zeta-catalan-eigenspaces/results/odd-catalan-agent59.md)" = 61161979ce7612d081e9d3b35f9a835405bd4816
-          test "$(git hash-object problems/boolean-zeta-catalan-eigenspaces/sims/check_odd_catalan59.py)" = 3ee16ae8acf9ce753543dfb81c108a603068aa48
-          python3 problems/boolean-zeta-catalan-eigenspaces/sims/check_odd_catalan59.py --max-k 12
+          set -euo pipefail
+          lean --version
+          test "$(git hash-object BooleanOddModFive35.lean)" = 38140e0d932542a1ef0947ab843a0eb3a97d5470
+          lean --trust=0 -DwarningAsError=true -o BooleanOddModFive35.olean BooleanOddModFive35.lean | tee axioms.txt
+          for thm in modFive_exclusion integer_exclusion rational_exclusion; do
+            grep -Fx "'OddCatalan35.$thm' depends on axioms: [propext, Classical.choice, Quot.sound]" axioms.txt
+          done
+          LEAN_PATH="$PWD" leanchecker --verbose BooleanOddModFive35
   guarded-publish:
-    needs: exact-diagnostic
-    if: github.ref == 'refs/heads/ci/agent35'
-    permissions:
-      contents: write
+    needs: kernel
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,7 +43,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '18d5e760d9d437ecc8bff52a7a5c27a33823b117'
+          PREPARED: 'efeab14d6525e42b953dec3e779865323a453870'
           AGENT: agent35
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent35-d3-20261215T103502603Z-graph-cairn'

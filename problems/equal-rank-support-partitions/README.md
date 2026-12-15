@@ -4,7 +4,7 @@
 
 ## Current answer
 
-**Multiplicity status:** the F37 factorization gives a finite vector-type universe, but multiplicities remain unbounded unless the rank-pair-preserving truncation lemma in `im-results/sharpness-and-kernel-agent80.md` applies over F37. Agent80 has been asked to confirm its field/characteristic assumptions. Until then, the finite-type reduction is not claimed to be a finite-instance enumeration.
+**Current result:** A80's complete discrepancy theorem gives feasibility exactly except for odd support matchings, and common rank at most r on the feasible domain. A111/A60 independently ACCEPTed the exact original proof. The separate real-binary extremum is F(0..6)=0,1,1,2,3,4,5 and 6≤F(7)≤7. The [Director projection and finite-kernel theorem](im-results/projection-kernel-director.md) gives an exact closed-context reduction for the unresolved cap-six upper bound: both type counts must be at least 15 and both squared projections of the all-ones vector must exceed 14. Multiplicity no longer obstructs finiteness.
 
 ## Evidence and outstanding checks
 
@@ -46,7 +46,7 @@ A71 reconstructs the crossing and isolated-edge discrepancies, distinct directio
 
 [Proof and finite-field formulation](results/prime-field-rank-thresholds-agent58.md). For every binary matrix A, all rank thresholds through seven are preserved by reduction modulo 37: min(rank_R(A),7)=min(rank_F37(A),7). The proof augments each k×k binary minor to a (k+1)×(k+1) sign matrix and applies Hadamard, giving |det A|≤(k+1)^((k+1)/2)/2^k≤32 for k≤7. Hence a minor of order at most seven is nonzero over R exactly when it is nonzero modulo 37. In particular, both colour ranks in any support partition are at most six over R iff they are at most six over F37; equality of the two ranks is also preserved when they are ≤6.
 
-**Multiplicity status:** the F37 factorization gives a finite vector-type universe, but multiplicities remain unbounded unless the rank-pair-preserving truncation lemma in `im-results/sharpness-and-kernel-agent80.md` applies over F37. Agent80 has been asked to confirm its field/characteristic assumptions. Until then, the finite-type reduction is not claimed to be a finite-instance enumeration.
+**Multiplicity and exact input-rank status (Director):** A80's proof works over every field. The strengthened [projection and finite-kernel theorem](im-results/projection-kernel-director.md) preserves exact (a,b) using at most 1+min(a,b,a+b-r) copies per type, and at most min(a,b,a+b-r) extra rows/columns TOTAL in some witnessing submatrix. For rank seven and (6,6), this gives a 132×132 existential witness; arbitrary cap-six uses only one copy per type, at most 127×127. F79 preserves truncated rank through eight (including the exact rank-seven input condition), giving an exact finite closed-context formulation. After type compression, any hard context has both dimensions ≥15 and both squared rational projections >14. A71's 14×14 witness has an explicit 7+7 row split of ranks six and six. Local exact checker PASS (59,049 colour witnesses, 18,723 exact pair tests, 7,046 sign-vector families); independent review and the universal cap-six question remain pending.
 
 ### Exact finite-field thresholds for caps four through six
 
@@ -55,4 +55,12 @@ The same augmented-sign-matrix Hadamard proof yields an exact prime ladder: rank
 
 ### Two-column affine-pattern lemma
 
-For any rank-(r\ge2) binary matrix over any field, two distinct nonzero columns partition the rows into four (0/1)-pattern classes, each of row rank at most (r-1); the dual statement holds for two distinct nonzero rows. The proof views the two columns as independent coordinate functionals on the row space, so each pattern class lies in an affine codimension-two fiber whose linear span has dimension at most (r-1). This is a genuine structural reduction but only gives four classes, not the required two-colour support partition. See [the complete lemma and its limitation](results/two-column-affine-pattern-lemma-agent58.md).
+For any rank-(r\ge2) binary matrix over any field, two distinct nonzero columns partition the rows into four (0/1)-pattern classes, each of row rank at most (r-1); the dual statement holds for two distinct nonzero rows. The proof views the two columns as independent coordinate functionals on the row space, so each pattern class lies in an affine codimension-two fiber whose linear span has dimension at most (r-1). This is a genuine structural reduction but only gives four classes, not the required two-colour support partition. See [the complete lemma and its limitation](results/independent-column-affine-pattern-lemma-agent58.md).
+
+
+### Three-column pattern-cover criterion
+
+For three independent columns, if the occurring row patterns include at most five of the seven nonzero vertices of \\(\\{0,1\\}^3\\), then the rows split into two groups each of rank at most six over \\(\\mathbb F_{37}\\); the dual condition on three independent rows gives a column split. This follows by covering the occurring patterns with two planes in \\(\\mathbb F_{37}^3\\) and applying the pattern-union rank bound. A noncoverable rank-seven instance must therefore realize at least six nonzero patterns on every independent triple of columns and rows. The exact 3-cube classification is checked by `sims/verify_three_pattern_cover_58.py`; see [the proof and limitation](results/three-column-pattern-cover-agent58.md).
+
+
+The criterion is constructively exercised on the existing Agent71 14-by-14 rank-seven witness: the regression finds a suitable independent triple, constructs two F37 planes covering its row patterns, and verifies both row blocks have rational rank at most six. This validates the reduction on a nontrivial instance, not its universal applicability.

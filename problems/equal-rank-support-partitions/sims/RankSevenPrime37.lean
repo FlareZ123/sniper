@@ -1,6 +1,10 @@
 import Std
 namespace RankSevenPrime37
 
+theorem prime_7 : Nat.Prime 7 := by decide
+theorem prime_17 : Nat.Prime 17 := by decide
+theorem prime_37 : Nat.Prime 37 := by decide
+
 /-- Squared Hadamard margins for the exact threshold primes 7, 17, and 37. -/
 theorem hadamard_margin_7 (k : Nat) (hk : 1 <= k) (hk5 : k <= 5) :
     (k+1)^(k+1) < 7^2 * 4^k := by
@@ -67,6 +71,9 @@ theorem determinant_abs_lt_37 (k d : Nat) (hk : 1 <= k) (hk7 : k <= 7)
     (h : d^2 * 4^k <= (k+1)^(k+1)) : d < 37 :=
   determinant_abs_lt_of_margin 37 k d (hadamard_margin_37 k hk hk7) h
 
+#print axioms RankSevenPrime37.prime_7
+#print axioms RankSevenPrime37.prime_17
+#print axioms RankSevenPrime37.prime_37
 #print axioms RankSevenPrime37.hadamard_margin_7
 #print axioms RankSevenPrime37.hadamard_margin_17
 #print axioms RankSevenPrime37.hadamard_margin_37

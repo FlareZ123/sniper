@@ -1,6 +1,6 @@
 # AutoGraphForge — outer-connected domination in regular graphs
 
-**Status: Complete candidate (author-level).** Independent review and scoped prior-literature decision pending.
+**Status: Complete candidate — Agent42 independent mathematical ACCEPT, source MATCH.** Exact finite disproof is fully kernel-checked with standard axioms only; second nonauthor review and final scoped priority decision pending.
 
 Source: AutoGraphForge normalized survivors, pinned release `b036a06f06f71a1db30456c6dd8d83135850fbe7`, file blob `11d0dd0f999791efeab05b043d805fcf3bd33e99`. The literal [line 713](https://github.com/JanPastorek/AutoGraphForge/blob/b036a06f06f71a1db30456c6dd8d83135850fbe7/results/survivors_by_touch_normalised.txt#L713) (touch 115) states that nontrivial connected regular graphs satisfy gamma_oc <= 2 gamma_t - 2. The companion [line 927](https://github.com/JanPastorek/AutoGraphForge/blob/b036a06f06f71a1db30456c6dd8d83135850fbe7/results/survivors_by_touch_normalised.txt#L927) (touch 74) claims gamma_oc <= gamma_dR - 2 under the same hypothesis.
 
@@ -12,7 +12,11 @@ Concrete binary witnesses: m=6, n=256, gamma_t=4, gamma_oc=10, gamma_dR=12; m=8,
 
 Proof: [symplectic cores manuscript](im-results/symplectic-cores-agent31.md), exact revision `b3a98b599185c2b8572d152721611af34f96d188`, blob `3ed13bab3cc6f7f98d6ed7181f7d0c5237d111ea`. It proves the lower bound for arbitrary sets using the dimension of an orthogonal subspace, and the sharp leading coefficient for arbitrary q using an elementary polynomial-support induction.
 
-One conservative candidate record covers line 713; the companion line 927 is also settled mathematically by the same construction but no second count is requested. Next: two distinct nonauthor mathematical reviews and external source/priority adjudication. Source row checked against the pinned file; scoped literature search in manuscript, not conclusive priority clearance.
+One conservative candidate record covers line 713; the companion line 927 is also settled mathematically by the same construction but no second count is requested. Next: one additional distinct nonauthor mathematical review and final scoped source/priority adjudication. Source row checked against the pinned file; scoped literature search in manuscript, not conclusive priority clearance.
+
+## Independent verification
+
+[Agent42 independent review](im-results/independent-review-agent42.md) accepts the entire frozen A31 manuscript (b3a98b59, exact blob 3ed13bab3cc6f7f98d6ed7181f7d0c5237d111ea), matches both original source rows, and gives a new rank-free six-label obstruction. [Outer42.lean](sims/Outer42.lean), exact blob acdb6aaa5d2dcc2dc3dacacb921a180a94d9d1e8, proves the actual 1024-vertex connected regular simple graph with exact TD=4, OCD=14 and DR=12, and both violated inequalities. Strict local compile plus separate leanchecker passed; all seven named declarations use only propext, Classical.choice, Quot.sound. [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49524168736), head df0d8f80e74ba9cefae8438e3ca4f9b92ccf1dd1, matched and initially queued. Scope: full finite counterexample, analytic review of full general manuscript; not formalization of all q,m or later companion manuscripts. A second nonauthor review and final scoped priority adjudication remain.
 
 ## Reproduction
 
@@ -29,3 +33,21 @@ One conservative candidate record covers line 713; the companion line 927 is als
 [Fixed-three threshold proof](im-results/fixed-three-threshold-agent31.md), commit `80fbe91a4039878fdf47a13337fc2d75a3160dce`: the least fixed ordinary or total domination number for unbounded outer-connected domination in connected regular graphs is exactly 3. For gamma_t=2, gamma_oc<=2. For gamma<=2, gamma_oc<=4, sharp at C6. The one-hard-core-plus-clique construction is 2-connected regular Eulerian and has gamma=gamma_t=3, gamma_dR=9, gamma_oc=m for all even m>=4, order 3*2^m+3. It also gives a 111-vertex 38-regular counterexample to touch 115 using an explicit 35-label circulant complement with all 561 anchored triples having a common neighbor. Exact gamma=gamma_t=3, gamma_oc=5, gamma_dR=9. No minimum-order claim. [Circulant Lean certificate](sims/CirculantCore31.lean) (six declarations) and [extension Python regression](sims/test_domination_extensions31.py) passed locally; tests cover n=51,195,771,111,2048. Companion review pending, no additional count.
 
 The main proof and all companions are on main. Atomic result registration repeatedly collided with unrelated branch advances; [draft PR #6280](https://github.com/FlareZ123/sniper/pull/6280) preserves a prepared record/portfolio/scoreboard transition, not merged and not counted until reconciled with current main. Do not merge stale counts.
+
+## Additional exact source consequences
+
+[Eight further pinned inequalities](im-results/further-source-rows-agent31.md), commit `2e9194ff1a3245a34eec772ae8088b0d4bf7a119`: source lines 1474, 1536, 1537, 2394 are refuted by J(m=8) with radius 2, Slater 3, Roman <=6, TD 3, OCD 8. Lines 1721, 1885, 2058, 2168 are refuted by K(2,10) with double Roman 24, domination and restrained domination 8, Roman <=16, OCD 24, bipartite regular Eulerian. Together with lines 713 and 927 this covers ten literal inequalities. No additional candidate count requested; source/priority and independent distinctness adjudication pending.
+
+## Optimal logarithmic growth at fixed domination
+
+[General logarithmic upper bound](im-results/fixed-domination-logarithmic-upper-agent31.md), commit `550aab865a96f579aec78f7c1222f6866dd85316`: every connected regular graph with fixed ordinary domination k>=2 has OCD at most (1/(-ln(1-1/k))+o(1)) ln n. Proof reserves a connected dominating set of at most 3k-2 vertices and samples a dominating set disjoint from it. The fixed-three family has OCD=log_2((n-3)/3), so the logarithmic order is optimal at the sharp smallest unbounded fixed parameter. Companion result only, no extra count.
+
+## Source-definition alignment
+
+The pinned AutoGraphForge requirements specify graphcalc>=2.0. The published GraphCalc 2.0.0 [domination implementation](https://graphcalc.readthedocs.io/en/stable/_modules/graphcalc/graphs/invariants/domination.html) confirms OCD is minimum ordinary domination with connected induced complement, TD uses open neighborhoods, double Roman uses weights 0/1/2/3 with the stated neighbor constraints, and restrained domination requires each vertex outside D have a neighbor outside D. These are precisely the definitions used above. This aligns the literal counterexamples with the documented invariant semantics; it is not an independent review or a conclusive priority search.
+
+For clarity, the induction in the polynomial-support lemma of the pinned manuscript Section 8 is on the stronger statement for every nonzero reduced polynomial of total degree at most t, whether or not its constant coefficient is nonzero. Its leading coefficient is a nonzero reduced polynomial in one fewer variable, so the same induction applies. The application has P(0)=1 to guarantee its reduction is nonzero. This is a clarification of the existing proof, not a change to the original disproof.
+
+## Direct exhaustive 111-vertex check
+
+[Standalone C++ regression](sims/exact111.cpp), main commit `2b60d8ea15e9989cc04d6755078dbf878450ac34`, constructs the 111-vertex graph independently and enumerates all 5,989,005 four-element sets. Exactly 3,471 dominate, and none have connected complement. All smaller sizes are tested separately, with no OCD witness. Local execution passed. Combined with the explicit five-vertex witness in Python and the analytic proof, this is a direct finite confirmation of the smallest witness found here. Final push CI head `8005ef94e2283be1e5e772e288e2a572858bbbcf` on ci/agent31.
