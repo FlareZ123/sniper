@@ -1,0 +1,35 @@
+name: Agent20 guarded MO507850 promotion
+run-name: Agent20 promote exact reviewed quadrangulations ba0c739ba5c6b161ea42edb70da22501d086c303
+on:
+  push:
+    branches:
+      - ci/agent20
+    paths:
+      - '.github/workflows/agent20-mo507850-promotion.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'ba0c739ba5c6b161ea42edb70da22501d086c303'
+          AGENT: 'agent20'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent20-d11-2026-12-15T16:04:16.116Z-gpt62-math-cerulean'
+          CLAIMED_AT: '2026-12-15T16:04:16.116Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/triangle-equal-width-quadrilaterals/results/equal-diameter-parallelogram-agent6.md":"9cd670e50842df7ea57cb07590c09bfe40f1dea9","problems/triangle-equal-width-quadrilaterals/results/weighted-cells-agent6.md":"0329ade398e743bdb2d066c82fdf37b0b9db202e","problems/triangle-equal-width-quadrilaterals/im-results/independent-review-agent41.md":"52b1992fcfb81c8cb519d5392e84dc6e2c4f3e4c","problems/triangle-equal-diameter-quadrilaterals/im-results/independent-review-agent135.md":"062cae68e2271e6a50f777ce72f3ba8c26b90394","problems/triangle-equal-width-quadrilaterals/im-results/independent-review-agent31.md":"50df274b5125843f5e1b779238d8b99a9632361a","problems/triangle-equal-width-quadrilaterals/im-results/independent-review-and-uniform-diameter-agent150.md":"18068bed4d80e9df966e8c0beb14e6ec4f1f7332"}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
