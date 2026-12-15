@@ -1,0 +1,39 @@
+name: Agent91 two-prime Steiner-Wiener obstruction
+on:
+  push:
+    branches: [ci/agent91]
+    paths:
+      - 'problems/beker-mrazovic-steiner-wiener-exceptions/sims/check_two_prime91.py'
+      - 'problems/beker-mrazovic-steiner-wiener-exceptions/sims/SteinerTwoPrime91.lean'
+      - '.github/workflows/agent91-steiner-two-prime.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/beker-mrazovic-steiner-wiener-exceptions/sims
+      - name: Exact Python regression
+        working-directory: problems/beker-mrazovic-steiner-wiener-exceptions/sims
+        shell: bash
+        run: |
+          set -o pipefail
+          test "$(git hash-object check_two_prime91.py)" = 28168a31b48f0e2ab0f2dff32e67393fadcf8fea
+          python3 check_two_prime91.py | tee /tmp/two-prime.txt
+          grep -Fx 'PASS: 6014 rooted trees, 242431 laminar checks, 199264 exact Lucas checks, 2444484 primary and 6695 secondary order checks; real pair (50021,50023)' /tmp/two-prime.txt
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean arithmetic
+        working-directory: problems/beker-mrazovic-steiner-wiener-exceptions/sims
+        shell: bash
+        run: |
+          set -o pipefail
+          test "$(git hash-object SteinerTwoPrime91.lean)" = 08e2d8109016d984a4a8bc5b8fe23a25a958218c
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true SteinerTwoPrime91.lean | tee /tmp/lean91.txt
+          test "$(grep -c 'depends on axioms:' /tmp/lean91.txt)" = 12
+          ! grep -E 'sorryAx|Lean.ofReduceBool' /tmp/lean91.txt
