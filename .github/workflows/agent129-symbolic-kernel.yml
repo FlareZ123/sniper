@@ -1,4 +1,4 @@
-name: Agent129 signed-moment diagnostics
+name: Agent129 cubic jet diagnostics
 on:
   push:
     branches:
@@ -14,4 +14,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python problems/awan-sumset-popularity/sims/symbolic_kernel129.py
+      - run: python problems/awan-sumset-popularity/sims/cubic_jet129.py
