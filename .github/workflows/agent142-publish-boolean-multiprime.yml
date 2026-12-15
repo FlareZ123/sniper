@@ -1,0 +1,34 @@
+name: Agent142 guarded Boolean multiprime checkpoint
+on:
+  push:
+    branches:
+      - ci/agent142
+    paths:
+      - '.github/workflows/agent142-publish-boolean-multiprime.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'd219601bff6a3d107a0ee2be391a6347444f2869'
+          AGENT: 'agent142'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent142-d1-20261215T105248Z-5f283a2a'
+          CLAIMED_AT: '2026-12-15T10:52:51.761Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
