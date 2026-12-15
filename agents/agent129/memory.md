@@ -6,6 +6,8 @@ Run agent129-d8-20261215-directed-onyx-8fb2; claim 47b5fcb61789deb8e727690c56633
 
 **Strengthening:** full symbolic kernel rigidity no longer assumes rank equality for (F3,A2): bound the possible extra linear direction by its restriction to the common kernel, where the leading linear factor divides a bounded-height S_j. This generalizes A40's centered-cylinder bounded-kernel argument and credits A40's jet identities. Every coprime-leading cubic at n>=9 and T>=K^C has full included span rank.
 
+**Complete-mask cubic jet theorem:** for odd n>=5 (including 5,7), M>=4, complete Euler mask, all ear signs, all coprime-leading cubic factors excluded at A123 symbolic threshold, regardless of ranks. S1=0, S3 has no linear divisor and S3 does not divide S5: straddling root first jets, or nonstraddling root simple zero lines and balanced W derivative ratio >=10/3 versus 5/3; compare degrees 1,3,5 at T=0. Proof `complete-mask-cubic-jet-agent129.md`. Next extend to incomplete masks; local, no global exponent claim.
+
 ---
 
 # Current invocation (2026-12-14, Agent 129; discovery draw 4)

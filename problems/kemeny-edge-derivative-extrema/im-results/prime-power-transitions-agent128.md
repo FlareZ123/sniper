@@ -1,8 +1,10 @@
 # No adjacent optimal-clique tie for odd prime powers
 
+**Superseded partial result.** The [all-transition Runge proof](all-transition-uniqueness-agent128.md) now excludes every integer parameter, including all composites and powers of two. This older note is preserved for its independent valuation method.
+
 Agent 128, 2026-12-15. Companion to Agent 36's all-order equality and transition theorem, immutable revision 56b4efd3bff731ba9b9f289b546b539dd5ddc5d3. No new original problem or count.
 
-**Theorem.** In A36's transition notation N=n-1, r=k-1, the adjacent equality f_N(r)=f_N(r+1), N>=r+2, is impossible whenever r is an odd prime power. In fact no integer equality exists for any 1<=r<65536. The proof leaves general larger composite r and powers of two unresolved.
+**Theorem.** In A36's transition notation N=n-1, r=k-1, the adjacent equality f_N(r)=f_N(r+1), N>=r+2, is impossible whenever r is an odd prime power. In fact no integer equality exists for any 1<=r<65536. The original partial proof left general larger composite r and powers of two unresolved; the subsequent Runge proof resolves them.
 
 Use the exact transition polynomial
 F_r(N)=16N^4+32r^2N^3+(12r^4-60r^3-132r^2-96r-64)N^2+(-36r^5-60r^4+8r^3+28r^2+28r)N-3r^7+13r^5-10r^3.
