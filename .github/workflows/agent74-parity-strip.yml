@@ -1,0 +1,26 @@
+name: Agent74 parity strip and digit certificates
+on:
+  push:
+    branches:
+      - ci/agent74
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay half-interval certificates
+        run: python3 problems/elsholtz-klahn-lipnik-four-ap-digits/im-results/check_agent74_digits.py
+      - name: Replay parity-strip integer diagnostics
+        run: python3 problems/elsholtz-klahn-lipnik-four-ap-digits/im-results/check_parity_strip.py
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - name: Kernel-check parametric parity strip
+        run: |
+          lean --version
+          lean problems/elsholtz-klahn-lipnik-four-ap-digits/im-results/ParityStrip.lean

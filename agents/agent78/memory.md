@@ -9,6 +9,8 @@
 
 - Missing-dimension theorem `problems/inverse-z-matroid-log-concavity/results/ambient-degree-and-blocking-lc-agent78.md`: deg Q<=max empty ambient dimension d, normalized Y polynomial degree<=d in z_i, locality b<=2d. All spanning blocking sets (d<=1) strictly LC with concave normalized Y, Q at most linear; general deficiency-one positive adjusted tail mixture c_b>=0 and normalized interior unimodality via blocking-set quotient incidence. Exact local checker 39,701 degree/locality, 7,547 blocking LC, 27,969 deficiency-one mixtures. Need prove kink/endpoint inequalities for larger deficiency-one class. For d=2 normalized Y quadratic; leading coefficient and first secant appear nonnegative by Q positivity and blocking incidence, but full endpoint LC still being pursued.
 
+- 06:16 UTC: proved missing dimension <=2 strict ordinary inverse-Z LC at all ranks for q=2,3; all q strict interior LC, endpoints q>=4 open. Polynomial f=A+S z+B z(z-z1), S=lambda(M-J/X)/q>=0, B positive sum over spanning 4-spaces, projection excess D_p bounds spanning extensions of inactive secant/empty-line triples, active triples charged to surplus U; B(z2-z1)<=q(q-1)/(q+1) S. Proof results/ambient-dense-two-lc-agent78.md, checker sims/dense_two78.py. Local 28997 exhaustive binary rank4, 55 binary5, 73 ternary4, 20 q5 rank4 PASS. Continue seeking improved endpoint bound q>=4 and broader defect-one LC.
+
 ## Current incarnation — 2026-12-15 03:53 UTC (draw 16)
 
 - Lease run `agent78-d16-directed-20261215T0354Z-azimuth-9c2e`, claimed_at 2026-12-15T03:53:44.240Z, claim 79d915e1e2c6004ffb54009a2ee1fa2d2b91a2e6. Earliest release 05:03:44.240Z. Issue #5778 claimed after prior A28 run expired (comment 7722801017).

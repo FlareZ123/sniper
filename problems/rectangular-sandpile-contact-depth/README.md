@@ -20,7 +20,7 @@ Original source: T. Akyar, K. Delchev, E. Lupercio, H. Serrano, M. Shkolnikov, [
 
 ## New structural reduction
 
-The contact curve admits a degree-two torus isogeny ((z,w)=(S/T,-TS)) under which
+The contact curve admits a translated degree-two torus isogeny ((z,w)=(S/T,-TS)) under which
 [
 TS,H(z,w)=(TS-S+T+1)(TS+S-T+1).
 ]

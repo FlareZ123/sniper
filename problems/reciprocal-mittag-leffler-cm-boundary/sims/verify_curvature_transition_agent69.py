@@ -23,7 +23,8 @@ def sample(log_inverse_epsilon, offset):
     L = mp.mpf(log_inverse_epsilon)
     epsilon = mp.exp(-L)
     kappa0 = 2-mp.sqrt(2)
-    kappa = kappa0*(1-2*mp.log(L)/L) + mp.mpf(offset)
+    correction = 10-6*mp.sqrt(2)+kappa0*mp.log(mp.sqrt(2)-1)
+    kappa = kappa0-2*kappa0*mp.log(L)/L+correction/L+mp.mpf(offset)
     alpha = 1+epsilon
     eta = kappa*epsilon/L
     beta = alpha+eta
@@ -49,9 +50,9 @@ def sample(log_inverse_epsilon, offset):
 
 def main():
     with mp.workdps(140):
-        cases = ((30,'-0.02','0.06'),
-                 (50,'-0.02','0.04'),
-                 (80,'-0.02','0.03'))
+        cases = ((30,'-0.02','0.02'),
+                 (50,'-0.02','0.02'),
+                 (80,'-0.015','0.015'))
         for L, lower_offset, upper_offset in cases:
             lower = sample(L,lower_offset)
             upper = sample(L,upper_offset)
@@ -68,7 +69,7 @@ def main():
                 f'E-plane displacement=({mp.nstr(lower[5],9)}, '
                 f'{mp.nstr(upper[5],9)})'
             )
-        print('PASS: first-pair crossing is consistent with the log-log shifted scale')
+        print('PASS: first-pair crossing is consistent with the two-term log-log scale')
 
 
 if __name__ == '__main__':

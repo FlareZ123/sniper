@@ -123,3 +123,82 @@ This bound is attained in the consecutive-parent path ordering, since deleting t
 For n<=2k+4, every cardinality j>=5 satisfies n-j<2k and is covered by Theorem 2; j<=4 is covered by fixed vertices/edges and Theorems 1 and 3. Scalar equality forces equality at j=3, hence the path power, including the trivial smaller complete orders.
 
 This is an unbounded proof for cardinality four, not merely a bounded-order test. The next precise obligation is a deletion-excess inequality like (1) for U_4 (or directly the marked bound for unique-source quadruples). It does not follow merely from global U_4 minimality. The three-way intersection of marked sets is a possible but unproved route.
+
+## Theorem 4: sharp connected five-sets via a rigidity-rank intersection bound
+
+For every k>=1, n>=max(k,5), and maximal k-degenerate G,
+
+    C_5(G) >= C_5(P_n^k).
+
+In particular the entire coefficientwise comparison holds for all maximal k-degenerate graphs of order n<=2k+5, with scalar equality only at the path power. The proof uses a three-mark edge inequality and a two-mark triple inequality, neither of which requires the parents to form cliques.
+
+### A. Three-mark edge inequality
+
+For a saturated D of order n and any r=1,2,3 marked sets A_1,...,A_r, let U_l(D;A_1,...,A_r) count unique-source l-subsets meeting every mark. Write A_J=union_{i in J} A_i (A_empty=empty). Then
+
+    U_2(D;A_1,...,A_r) >= sum_{J subset [r]} (-1)^|J| E(n-|A_J|).       (3)
+
+Here is a self-contained linear-rank proof. Choose points p_v in R^k in affine general position (every set of at most k+1 points is affinely independent). For each unordered pair uv use the usual rigidity row: p_u-p_v in the k columns for u, p_v-p_u in those for v, and zero elsewhere. Write rank(F) for the real linear row rank of an edge set F.
+
+Every k-degenerate edge set is independent in this row matroid: in a linear dependence, look at a vertex of degree at most k in a deletion ordering. The difference vectors for its incident edges are independent by affine general position, forcing their coefficients zero; repeat. For a complete graph on m vertices the rank is E(m). For m<=k+1 independence already proves this. For m>=k+1, translations and infinitesimal skew-symmetric rotations give k+k(k-1)/2 independent kernel vectors (affine spanning ensures independence), so rank is at most km-k(k+1)/2; a saturated k-degenerate subgraph attains that value.
+
+For any vertex sets X,Y, denote their complete edge sets by K_X,K_Y. We have the exact identity
+
+    rank(K_X union K_Y)=E(|X|)+E(|Y|)-E(|X intersect Y|).
+
+The upper bound is ordinary rank submodularity (dimension of a sum of vector spaces). For the lower bound order the common vertices first, then X\Y, then Y\X. Use a saturated construction on the common set, and attach each exclusive vertex to min(k, number of earlier vertices of its own clique) earlier vertices of that clique. The resulting subgraph is k-degenerate and has exactly the displayed edge count, proving independence and the lower bound.
+
+For three complete edge sets L_1,L_2,L_3, rank submodularity gives
+
+    rank(L_1 union L_2 union L_3)
+      <= rank(L_1 union L_2)+rank(L_3)
+         -rank((L_1 intersect L_3) union (L_2 intersect L_3))
+      = sum_i rank(L_i) - sum_{i<j} rank(L_i intersect L_j)
+         + rank(L_1 intersect L_2 intersect L_3).
+
+The last equality uses the exact two-clique identity twice, since all edge intersections are complete edge sets on the vertex intersections. For r=1,2 the analogous rank bound is immediate.
+
+An edge fails to meet at least one mark A_i exactly when it lies in L_i=K_{V\A_i}. The edges of D lying in the union of these L_i are independent, so their number is at most its row rank, bounded by the inclusion-exclusion expression just proved. Subtract from the fixed total E(n). This proves (3), including overlapping, empty, or coincident marks. No rigidity theorem beyond the elementary row arguments above is used.
+
+### B. Two-mark triple inequality
+
+For any two marked sets A,B in saturated D,
+
+    U_3(D;A,B) >= p_3(n)-p_3(n-|A|)-p_3(n-|B|)
+                         +p_3(n-|A union B|).                      (4)
+
+Fix the greatest vertex v of a triple, with full earlier prefix T of size t and parent set P of size min(k,t). A unique-source triple ending at v is an earlier edge meeting P. Marks containing v are already met; let R be the remaining list (0,1,or 2 marks), restricted to T. Apply (3) to P and all remaining marks. For J subset R let T_J=T\(union_{i in J} A_i), t_J=|T_J|, a_J=|P intersect T_J|. The number of qualifying earlier edges is at least
+
+    sum_{J subset R} (-1)^|J| [E(t_J)-E(t_J-a_J)].                   (5)
+
+On the other hand expand the right side of (4) by greatest vertex v, using the path identity p_3(s)=sum_{t=0}^{s-1} [E(t)-E((t-k)_+)]. Its local contribution at v is
+
+    sum_{J subset R} (-1)^|J| [E(t_J)-E((t_J-k)_+)].                (6)
+
+We show (5)>=(6). Define D_J=E(t_J-a_J)-E((t_J-k)_+)>=0; D_empty=0. If t<k, P=T and all D_J=0. Otherwise |P|=k, and writing q_J=|P\T_J| and b_J=|T_J\P| gives
+
+    D_J = D(q_J,b_J),    D(q,b)=E(b)-E((b-q)_+).
+
+Because the increments E(z)-E(z-1)=min(k,z-1) are nonnegative and nondecreasing, D(q,b) is nondecreasing in q and b, and subadditive in q for fixed b: the second removed interval lies at no larger increments than the first interval of the same length. If R has two marks, q_{12}<=q_1+q_2 and b_{12}<=min(b_1,b_2), whence D_{12}<=D_1+D_2. The difference (5)-(6) is 0 for |R|=0, D_1>=0 for |R|=1, and D_1+D_2-D_{12}>=0 for |R|=2. This proves the desired local bound. Sum over v to establish (4).
+
+### C. Deletion excess for quadruples and the five-set theorem
+
+For every induced H of saturated D with inherited order,
+
+    U_4(H)-p_4(|H|) <= U_4(D)-p_4(|D|).                             (7)
+
+Fix a retained vertex v, its full earlier prefix T of order t, retained earlier prefix T'=H_{<v} of order h, parent mark P=P_v and missing mark B=T\T'. The difference u_4(v,D)-u_4(v,H) is exactly the number of earlier unique-source triples meeting both P and B. Apply (4) in saturated T:
+
+    u_4(v,D)-u_4(v,H)
+       >= p_3(t)-p_3(t-|P|)-p_3(h)+p_3(h-|P intersect T'|)
+       >= b_4(t)-b_4(h),
+
+where b_4(z)=p_3(z)-p_3((z-k)_+) is the path count ending at a new greatest vertex. The second inequality follows from |P intersect T'|<=min(k,h) and monotonicity of p_3. Thus each retained vertex's excess over its path baseline in H is at most its full excess in D. By Theorem 3's local proof the full excess at every omitted vertex is nonnegative. Summation gives (7).
+
+For each greatest vertex v in D, u_5(v,D)=U_4(T)-U_4(T\P_v). By (7) for saturated T this is at least p_4(t)-p_4((t-k)_+), exactly the path contribution. Summing proves U_5(D)>=p_5(n), hence C_5(G)>=p_5(n).
+
+Together with the fixed C_1,C_2, Theorems 1 and 3, and the omission bound Theorem 2, this settles every coefficient for n<=2k+5. The scalar equality case is again forced by C_3.
+
+### D. Exact obstruction to naive further iteration
+
+The three-mark rigidity argument is special to three clique edge sets; a general inclusion-exclusion lower bound for arbitrarily many marks is false. For k=1, take n=4 and four singleton marks covering all vertices. No edge meets all four, but the alternating expression using E(s)=(s-1)_+ equals 3-4*2+6*1=1. Hence a fourth-mark edge bound cannot be assumed. The remaining unrestricted-order maximal-degenerate problem is not solved here. A new argument for U_5 deletion excess, avoiding unrestricted higher inclusion-exclusion, would yield cardinality six and further progress.
