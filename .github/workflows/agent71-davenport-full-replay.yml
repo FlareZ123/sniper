@@ -1,4 +1,4 @@
-name: Agent 71 full C10^4 Davenport kernel replay
+name: Agent 71 upstream classification and full C10^4 Davenport kernel replay
 on:
   push:
     branches:
