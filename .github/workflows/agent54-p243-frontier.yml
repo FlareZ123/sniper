@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/agent54-p243-frontier.yml'
       - 'problems/fooling-set-circulant-rank/sims/p243_frontier54.py'
+      - 'problems/fooling-set-circulant-rank/sims/test_cover_engine54.py'
 permissions:
   contents: read
 jobs:
@@ -19,6 +20,7 @@ jobs:
           path: agent
           sparse-checkout: |
             problems/fooling-set-circulant-rank/sims/p243_frontier54.py
+            problems/fooling-set-circulant-rank/sims/test_cover_engine54.py
           sparse-checkout-cone-mode: false
       - uses: actions/checkout@v4
         with:
@@ -36,6 +38,8 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Compile the frozen exact partition engine
         run: g++ -std=c++17 -O3 frozen/problems/fooling-set-circulant-rank/sims/dyadic_cover_partition45.cpp -o /tmp/cover45
+      - name: Differential-check the exact partition engine
+        run: python3 agent/problems/fooling-set-circulant-rank/sims/test_cover_engine54.py /tmp/cover45
       - name: Run P243 strict-support frontier
         run: |
           cp source/problems/fooling-set-circulant-rank/sims/dyadic8_frontier38.py frozen/problems/fooling-set-circulant-rank/sims/
