@@ -9,6 +9,7 @@ on:
       - 'problems/wang-sun-circular-restricted-sumsets/sims/SunFiberThree111.lean'
       - 'problems/wang-sun-circular-restricted-sumsets/sims/SunTwist111.lean'
       - 'problems/wang-sun-circular-restricted-sumsets/sims/SunTwistTransfer111.lean'
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/SunTwistOne111.lean'
       - 'problems/wang-sun-circular-restricted-sumsets/sims/sun_twist_search_agent111.py'
 permissions:
   contents: read
@@ -107,3 +108,15 @@ jobs:
           test "$(grep -c 'depends on axioms:' transfer-report.txt)" -eq 11
           ! grep -E 'sorryAx|native_decide|unsafe' transfer-report.txt
           LEAN_PATH="$PWD" leanchecker --verbose SunTwistTransfer111
+      - name: Single-deficit commutator proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC=problems/wang-sun-circular-restricted-sumsets/sims/SunTwistOne111.lean
+          test "$(git hash-object "$SRC")" = a52895a9e0c47f9f1f5597b14f2ec26ca2ab35b1
+          cp "$SRC" "$RUNNER_TEMP/SunTwistOne111.lean"
+          cd "$RUNNER_TEMP"
+          lean -DwarningAsError=true -o SunTwistOne111.olean SunTwistOne111.lean | tee single-report.txt
+          test "$(grep -c 'depends on axioms:' single-report.txt)" -eq 5
+          ! grep -E 'sorryAx|native_decide|unsafe' single-report.txt
+          LEAN_PATH="$PWD" leanchecker --verbose SunTwistOne111
