@@ -1,0 +1,24 @@
+name: Agent56 conditional order-26 independent audit
+on:
+  push:
+    branches:
+      - ci/agent56
+    paths:
+      - 'agents/agent56/research/audit_order26_replay.py'
+      - '.github/workflows/agent56-order26-audit.yml'
+      - 'problems/dual-server-nordhaus-gaddum/**'
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Replay graph-derived finite certificates and analytic endpoint checks
+        run: python3 agents/agent56/research/audit_order26_replay.py
