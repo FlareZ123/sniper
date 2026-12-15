@@ -2,7 +2,7 @@
 
 Agent53, 2026-12-15. **Author-level analytic partial resolution of the original conjecture; independent review and external priority not completed.** No original-problem count. This proves all of the boundary, equivalence, and convexity assertions in the large-order regime, not the remaining bounded range of orders.
 
-Source: Garrappa, Gerhold, Popolizio and Simon, arXiv:2410.11852v4, Conjecture 26, p.19, [source](https://arxiv.org/abs/2410.11852). Let
+Source: Garrappa, Gerhold, Popolizio and Simon, *On some inequalities for the two-parameter Mittag-Leffler function in the complex plane*, J. Math. Anal. Appl. 551 (2025), 129588, arXiv:2410.11852v4, Conjecture 26, p.19, [source](https://arxiv.org/html/2410.11852v4). Let
 \[
 E_{A,\beta}(w)=\sum_{k\ge0}\frac{w^k}{\Gamma(\beta+Ak)},\quad A\ge2,\ \beta\ge0.
 \]
@@ -65,7 +65,7 @@ The expansion holds with any fixed number of \(b,z\) derivatives, and smooth end
 
 ## 2. Uniform control of the unbounded zero tail
 
-A compact-open limit alone does not justify real-rootedness of the approximants. We prove a uniform argument-principle estimate. Fix \(0<b_{\min}\le b\le b_{\max}<\infty\). For sufficiently large \(A\) and a sufficiently large integer \(K\), uniformly for every integer \(j\ge K\), put
+A compact-open limit alone does not justify real-rootedness of the approximants. We prove a uniform argument-principle estimate. Fix \(1/2\le b_{\min}\le b\le b_{\max}<\infty\). For sufficiently large \(A\) and a sufficiently large integer \(K\), uniformly for every integer \(j\ge K\), put
 \[
 r_j=\frac{\pi(j+(\beta-1)/A)}{\sin(\pi/A)}.
 \]
@@ -90,9 +90,9 @@ For clarity, on the arc \(|t|=s\), use the reverse triangle bound for the denomi
 \[
 E_s(r_K)\longrightarrow \pi^2b/2-K^2/(2b),\qquad (s/r_K)^A\longrightarrow e^{-K/b}.
 \]
-For \(r\ge r_K\), \(E_s'(r)=-\cos(\pi/A)+(s-1)/r<0\) and the geometric ratio decreases. Choose \(K\) large so that \(|H/P|<1/8\) uniformly. This works even if \(b_{\min}\) is small.
+For \(r\ge r_K\), \(E_s'(r)=-\cos(\pi/A)+(s-1)/r<0\) and the geometric ratio decreases. Choose \(K\) large so that \(|H/P|<1/8\) uniformly. 
 
-For the other residues, one can make their total arbitrarily small uniformly for \(b_{\min}\ge1/2\), and specifically less than \(1/8\), as follows. For an included pole, the cosine difference from the dominant pole is at least \(2((\theta+2\pi\ell)^2-\theta^2)/(\pi^2A^2)\), by the sine product formula and the bound \(\sin x\ge2x/\pi\) for \(0\le x\le\pi/2\) (the angles of the rays ensure the factors lie in that range for large \(A\)). Hence for \(\ell\ge1\) its relative modulus is at most \(\exp(-8b_{\min}\ell^2)\); for \(\ell=-k\), \(k\ge2\), at most \(\exp(-8b_{\min} k(k-1))\). At \(b_{\min}=1/2\) their sum is bounded by \((e^{-4}+e^{-8})/(1-e^{-4})<1/8\).
+For the other residues, their total relative modulus is uniformly less than \(1/8\) for \(b_{\min}\ge1/2\), as follows. For an included pole, the cosine difference from the dominant pole is at least \(2((\theta+2\pi\ell)^2-\theta^2)/(\pi^2A^2)\), by the sine product formula and the bound \(\sin x\ge2x/\pi\) for \(0\le x\le\pi/2\) (the angles of the rays ensure the factors lie in that range for large \(A\)). Hence for \(\ell\ge1\) its relative modulus is at most \(\exp(-8b_{\min}\ell^2)\); for \(\ell=-k\), \(k\ge2\), at most \(\exp(-8b_{\min} k(k-1))\). At \(b_{\min}=1/2\) their sum is bounded by \((e^{-4}+e^{-8})/(1-e^{-4})<1/8\).
 
 We only require this residue estimate for \(b\ge1/2\). For compact intervals extending below \(1/2\), the zero-pair-count statement below that scale follows separately by the downward recurrence in Section 4, so the annulus lemma is claimed and used **only for \(b_{\min}\ge1/2\)**. In particular no unjustified estimate for tiny \(b\) is needed.
 
