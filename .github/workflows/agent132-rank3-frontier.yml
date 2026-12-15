@@ -3,7 +3,7 @@ name: Agent132 rank-three frontier arithmetic replay
 on:
   push:
     branches:
-      - ci/agent132-run-20261215
+      - 'ci/agent132*'
 
 permissions:
   contents: read
@@ -24,9 +24,15 @@ jobs:
           set -euo pipefail
           lean --version
           lean --error=hasSorry -DwarningAsError=true problems/weighted-prefix-cardinality/sims/Rank3GreedyAgent132.lean
+          lean --error=hasSorry -DwarningAsError=true problems/weighted-prefix-cardinality/sims/MixedCoreCapacityAgent132.lean
 
-      - name: Exhaustively compare one-step greedy and all allocations
+      - name: Exhaustively replay rank-three frontier dominance
         run: |
           set -euo pipefail
           python3 problems/weighted-prefix-cardinality/sims/test_rank3_agent132.py
           python3 problems/weighted-prefix-cardinality/sims/test_rank3_agent132_frontier.py
+
+      - name: Replay mixed-rank all-depth core capacity
+        run: |
+          set -euo pipefail
+          python3 problems/weighted-prefix-cardinality/sims/mixed_rank_core_capacity_agent132.py
