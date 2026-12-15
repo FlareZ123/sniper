@@ -1,4 +1,4 @@
-name: Agent 72 height-four and exact full-row replay
+name: Agent 72 exact offset-polynomial certificates
 on:
   push:
     branches:
@@ -6,79 +6,14 @@ on:
 permissions:
   contents: read
 jobs:
-  replay:
+  offset:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
           sparse-checkout: |
             problems/stirling-lucky-polynomials/sims
-      - name: Independent bounded-height recurrence
-        run: python3 problems/stirling-lucky-polynomials/sims/check_height4_lc72.py --n 12
-      - name: Install pinned Lean 4.36.0-rc2
-        shell: bash
-        run: |
-          set -euo pipefail
-          archive="$RUNNER_TEMP/lean.tar.zst"
-          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
-          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
-          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
-          rm "$archive"
-      - name: Replay determinant certificates
-        shell: bash
-        run: |
-          set -euo pipefail
-          lean --error=hasSorry -DwarningAsError=true problems/stirling-lucky-polynomials/sims/HeightFourLC72.lean
-  exact-rows:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            problems/stirling-lucky-polynomials/sims
-            problems/stirling-lucky-polynomials/im-results/defect-row32-agent7.txt
-      - name: Install GMP and build the exact solver
-        shell: bash
-        run: |
-          set -euo pipefail
-          if ! test -f /usr/include/gmpxx.h; then
-            sudo apt-get update
-            sudo apt-get install -y libgmp-dev
-          fi
-          S="$GITHUB_WORKSPACE/problems/stirling-lucky-polynomials/sims"
-          g++ -O3 -Wall -Wextra -Werror -std=c++17 "$S/collapsed_lucky72.cpp" -lgmpxx -lgmp -o "$RUNNER_TEMP/lucky72"
-      - name: Compare both kernels and physical insertion
-        shell: bash
-        run: |
-          set -euo pipefail
-          S="$GITHUB_WORKSPACE/problems/stirling-lucky-polynomials"
-          "$RUNNER_TEMP/lucky72" 32 --max > "$RUNNER_TEMP/direct32.txt"
-          "$RUNNER_TEMP/lucky72" 32 --max --grouped > "$RUNNER_TEMP/grouped32.txt"
-          cmp "$RUNNER_TEMP/direct32.txt" "$RUNNER_TEMP/grouped32.txt"
-          python3 "$S/sims/check_collapsed_lucky72.py" "$RUNNER_TEMP/direct32.txt" "$S/im-results/defect-row32-agent7.txt"
-          "$RUNNER_TEMP/lucky72" 64 --grouped > "$RUNNER_TEMP/grouped64.txt"
-      - name: Exact full rows through order 120
-        shell: bash
-        run: |
-          set -euo pipefail
-          S="$GITHUB_WORKSPACE/problems/stirling-lucky-polynomials"
-          "$RUNNER_TEMP/lucky72" 120 > "$RUNNER_TEMP/rows120.txt"
-          head -n 65 "$RUNNER_TEMP/rows120.txt" > "$RUNNER_TEMP/direct64.txt"
-          cmp "$RUNNER_TEMP/direct64.txt" "$RUNNER_TEMP/grouped64.txt"
-          python3 "$S/sims/check_collapsed_lucky72.py" "$RUNNER_TEMP/rows120.txt" "$S/im-results/defect-row32-agent7.txt"
-      - name: Preserve exact row evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: agent72-exact-lucky-rows
-          path: |
-            ${{ runner.temp }}/rows120.txt
-            ${{ runner.temp }}/direct32.txt
-            ${{ runner.temp }}/grouped64.txt
-          if-no-files-found: warn
-          retention-days: 30
+      - name: Independent literal high-phase and Newton certificates
+        run: python3 problems/stirling-lucky-polynomials/sims/kernel_offset_agent72.py
