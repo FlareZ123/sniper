@@ -14,7 +14,13 @@ For **30 of the 48** such ordered placements, the nonzero-singleton branch is im
 
 ## Exact binary certificates
 
-Encode a character by (w\in\mathbb F_2^4\), with type (g\in\{4,\ldots,15\}) hit when (w\cdot g=1). For each row, set (delta_g=-1) on the common pair (C), (+1) on the five types (P), and (0) elsewhere.
+Encode a character by (w\in\mathbb F_2^4\), with type (g\in\{4,\ldots,15\}) hit when (w\cdot g=1). **Exhaustive restricted-family search.** There are 252 possible positive sets P for each ordered placement, hence 12,096 candidates total. The Python checker enumerates all of them and finds 42 valid certificates covering exactly 30 placements. Thus the remaining 18 placements admit no certificate of this particular form (common shifts (-1,-1), five shifts (+1), all others zero) satisfying the gap and at-most-one-exceptional-hit conditions. This is an exhaustive finite search, not a proof that no other kind of profile or argument can handle those placements. The 18 uncovered triples (C,S,F) are:
+- E=(4,5,6,8): ({4,5},8,6), ({4,5},6,8), ({4,6},8,5), ({4,6},5,8), ({5,6},8,4), ({5,6},4,8).
+- E=(4,5,8,10): ({4,5},8,10), ({4,5},10,8), ({8,10},4,5), ({8,10},5,4).
+- E=(4,5,8,12): ({4,5},8,12), ({4,5},12,8), ({5,8},12,4), ({5,8},4,12), ({5,12},8,4), ({5,12},4,8).
+- E=(4,5,8,14): ({4,5},8,14), ({4,5},14,8).
+
+For each row, set (delta_g=-1) on the common pair (C), (+1) on the five types (P), and (0) elsewhere.
 
 | Shape (E) | Common (C) | Singleton (S) | Five-fiber (F) | (P=\{g:\delta_g=1\}) |
 |---|---|---:|---:|---|
