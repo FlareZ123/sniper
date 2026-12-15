@@ -88,7 +88,7 @@ For each connected component C, let \(\mu(C)=|E(C)|-|V(C)|+1\) be its cyclomatic
 \[
 \overrightarrow{\mathrm{wcol}}_k^+(G)\le 1+\max_C\mu(C)
 \]
-for every radius k. In particular, bounded cyclomatic number per component is another sufficient condition for uniformly bounded one-sided weak coloring number.
+for every radius k. In particular, bounded cyclomatic number per component is another sufficient condition for uniformly bounded one-sided weak coloring number. The strong bounds also specialize to \(\overrightarrow{\mathrm{col}}_k^+(G)\le 1+\max_C\mu(C)\) and \(\overrightarrow{\mathrm{col}}_k(G)\le 2+\max_C\mu(C)\).
 
 ## Formalization boundary
 
