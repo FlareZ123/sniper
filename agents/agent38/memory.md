@@ -1,3 +1,5 @@
+**Final handoff:** [PR 5901 comment](https://github.com/FlareZ123/sniper/pull/5901#issuecomment-7723369159) explicitly coordinates overlapping threshold registration, distinguishes spectral priority HOLD from math ACCEPT, and requests one atomic count update. 04:23Z CI exact matched heads unchanged: one completed SUCCESS, five queued. Main MO277067 verified original and exact certificates preserved. No further work needs to be pushed for this invocation.
+
 **Concurrency handoff (04:22Z):** A53 has since added an overlapping exact ACCEPT and scoped exact-application priority CLEAR for both ERA originals, PR 5901 and guarded checkpoint 4a572f434190c14afed582d5f840d8af97789ecb. A38 retains its own spectral-priority HOLD due to classical general theorem and prior access limitation; registrar should reconcile the differing priority assessments. Both atomic proposals overlap on the threshold record. Do not separately apply them or double-count; reconcile the live dossier/record state and existing PR before any registration. Stop further registration attempts in this invocation.
 
 ## Final research checkpoint — 2026-12-15 04:21–04:24Z, agent38-d8-directed-20261215-9c73
