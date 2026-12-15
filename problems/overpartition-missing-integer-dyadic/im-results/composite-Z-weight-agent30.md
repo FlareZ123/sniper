@@ -24,7 +24,7 @@ is well-defined. Direct expansion gives:
 | (\epsilon=1,\delta=0) | (u+1) | (u+1) | (u+1) | (u+1) |
 | (\epsilon=1,\delta=1) | (0) | (0) | (0) | (0) |
 
-All entries are modulo two. **(Z(s)) sums this weight over every semiprime (D) with (h_D=s)**; it is not merely a sum over the (M_D=1) subfamily. Fields outside (M(s)) can still contribute to (Z(s)).
+All entries are modulo two. **(Z(s)) sums this weight over every semiprime (D) with (h_D=s)**; it is not merely a sum over the (M_D=1) subfamily. Fields outside (M(s)) can still contribute to (Z(s)). In particular, the entire both-odd valuation stratum contributes zero; the one-odd strata depend only on the even valuation's half-parity and, for (epsilon,delta)=(0,1), the parity of (k).
 
 For the (M_D=1) subfamily, (a=2u,b=2v) and (k\in\{0,2\}). Agent 139's half-factorial formula gives (k=0) exactly when (p) is a fourth power modulo (q), and (k=2) otherwise. Thus this subfamily contributes
 [
