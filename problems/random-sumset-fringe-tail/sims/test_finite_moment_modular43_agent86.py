@@ -2,11 +2,33 @@
 from fractions import Fraction
 from math import gcd
 from pathlib import Path
-import random
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import finite_moment_modular43 as fm
+
+
+def direct_fraction_moment(N, A, B):
+    """O(N^2) rational reference from the pair graph, no modular arithmetic."""
+    M = N + 1
+    S = A + B
+    p, q = Fraction(A, S), Fraction(B, S)
+    a = [Fraction(1), Fraction(1)]
+    for j in range(2, 2 * M + 3):
+        a.append(q * a[-1] + p * q * a[-2])
+    t = 1 - p * p
+    mean = q * sum((t**j for j in range(N // 2 + 1)), Fraction(0))
+    mean += t * sum((t**j for j in range((N + 1) // 2)), Fraction(0))
+    pair_sum = Fraction(0)
+    for s in range(M):
+        for n in range(s):
+            d = s - n
+            k, x = divmod(s + 1, d)
+            y = d - x
+            pair = (a[2*k+2]**(x//2) * (q*a[k])**(x%2)
+                    * a[2*k]**(y//2) * (q*a[k-1])**(y%2))
+            pair_sum += pair
+    return mean + 2 * pair_sum
 
 
 def check_triangle():
@@ -41,14 +63,13 @@ def check_geometric():
 def check_exact_moments():
     cases = [(1, 1), (1, 2), (2, 1), (2, 3), (3, 7), (4, 9), (7, 5)]
     for A, B in cases:
-        for N in range(0, 25):
-            numerator = fm.integer_reference(N, A, B)
-            expected = Fraction(numerator, (A + B) ** (N + 1))
+        for N in range(0, 29):
+            expected = direct_fraction_moment(N, A, B)
             assert fm.exact(N, A, B) == expected
             if N <= 9:
-                assert numerator == fm.brute(N, A, B)
+                assert expected == Fraction(fm.brute(N, A, B), (A+B)**(N+1))
             # Exercise the split boundary and the no-high-block regime.
-            if N in (0, 1, 2, 3, 7, 15, 23):
+            if N in (0, 1, 2, 3, 7, 15, 23, 27):
                 for K in (2, 3, 5, N + 2):
                     assert fm.exact(N, A, B, K) == expected
 
@@ -87,8 +108,8 @@ def main():
     check_exact_moments()
     check_composite_moduli()
     check_modulus_reconstruction()
-    print("PASS: independent exhaustive triangle, geometric, exact-moment, "
-          "composite-ring, and unique-reconstruction regressions")
+    print("PASS: independent rational pair reference, exhaustive triangle, "
+          "geometric, exact-moment, composite-ring, and unique-reconstruction checks")
 
 
 if __name__ == "__main__":
