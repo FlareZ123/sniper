@@ -1,0 +1,38 @@
+name: Agent 51 odd determinant and prime layer classification
+on:
+  push:
+    branches:
+      - ci/agent51
+    paths:
+      - 'problems/ternary-orthogonal-full-row/im-results/prime-layer-classification-agent51.md'
+      - 'problems/ternary-orthogonal-full-row/sims/prime_layer51.py'
+      - 'problems/ternary-orthogonal-full-row/sims/PrimeLayer51.lean'
+      - '.github/workflows/agent51-prime-layer.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/ternary-orthogonal-full-row/sims/prime_weight_screen51.py
+            problems/ternary-orthogonal-full-row/sims/prime_layer51.py
+            problems/ternary-orthogonal-full-row/sims/PrimeLayer51.lean
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Exact prime-layer and determinant regression
+        working-directory: problems/ternary-orthogonal-full-row/sims
+        run: |
+          test "$(git hash-object prime_weight_screen51.py)" = 5d11f1050087e9f0d1d0249448cd1a0ea0a4be5e
+          test "$(git hash-object prime_layer51.py)" = f027133b7a7d5435be7bbd9e06e72cffd5faef2f
+          python3 -u prime_layer51.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict scalar kernel checks
+        working-directory: problems/ternary-orthogonal-full-row/sims
+        run: |
+          test "$(git hash-object PrimeLayer51.lean)" = 0fb6f64e9eba68944e88c987bfc6086c98d635bf
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o PrimeLayer51.olean PrimeLayer51.lean
+          LEAN_PATH=. leanchecker --verbose PrimeLayer51
