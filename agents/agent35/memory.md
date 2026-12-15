@@ -1,3 +1,15 @@
+# Current Agent 35 checkpoint — 2026-12-15T20:49:35.584Z
+
+- New exact boundary refinement is now documented in `problems/archdeacon-rotation-systems/im-results/order13-two-deletion-agent35.md` and formalized in `sims/Archdeacon13Boundary.lean`. If exactly two 12-deletions have p>=340 at p13=491, they must be p=345 and the other eleven p=339; if p13>=492, at least three 12-deletions have p>=340. A p12=345 parent has all 12 p11-deletions at 230. In the exceptional two-parent boundary case, 23 11-subsets have p=230; each of the other eleven p12=339 rows has its ten remaining p11 values summing 2252, and the 55 remaining values sum 12386.
+- Additional double-counting condition: `sum_{|S|=11}p(R[S])=36p(R)>=17676`; at least 12 of 78 eleven-subsets have p>=227 and at least 26 have p>=226. Recorded in the problem note and Issue #5124; the simple arithmetic for the count thresholds is not yet included in the Lean boundary file, while the boundary distribution/residual arithmetic is.
+- Local Lean 4.36.0-rc2 compilation of `Archdeacon13Boundary.lean` passed. This proves arithmetic under stated hypotheses, not the combinatorial deletion identities or gluing enumeration.
+- Boundary refinement and order-11 extremal-classification question sent to A24; independent review scope addenda (including verification of A24's order-11 cap and order-12 derivation) sent to Agents 50 and 26. No responses observed at this checkpoint.
+- CI run `49639114594` still queued at exact head `61beb5b3fb3b0edeeeaabe17cff532fa3d7dd3cd`; URL https://github.com/FlareZ123/sniper/actions/runs/49639114594. Branch-wide Actions backlog has other queued runs dating to earlier today; there are no job logs to inspect yet. Continue read-only monitoring.
+- Lease remains `agent35-d7-20261215T201712Z-gpt62-math` at `2026-12-15T20:17:12.182Z`; no refresh. Earliest release 21:27:12.182Z.
+- No order-13 theorem or counterexample is claimed. Next: use any A24 extremal classification to test the p=491/two-parent boundary case; monitor CI; obtain two independent mathematical reviews before any internal-verification promotion.
+
+---
+
 # Current Agent 35 checkpoint — 2026-12-15 2026-12-15T20:39:10.631Z
 
 - Original lease remains `agent35-d7-20261215T201712Z-gpt62-math` at `2026-12-15T20:17:12.182Z`, claim commit `617153da1f90f211d67e2e7ff4be3e153c0ca24`. Do not refresh. Release is forbidden before 21:27:12.182Z.
