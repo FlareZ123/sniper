@@ -5,6 +5,7 @@ on:
     paths:
       - 'problems/consecutive-prime-block-determinants/sims/check_divisor_pair_source_congruence39.py'
       - 'problems/consecutive-prime-block-determinants/im-results/source-congruence-correction-agent39.md'
+      - 'problems/fooling-set-circulant-rank/sims/check_mersenne_tau_plus_boundary_agent39.py'
       - '.github/workflows/agent39-mersenne-source-congruence.yml'
 permissions:
   contents: read
@@ -16,3 +17,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Reproduce the relaxed and source-compatible exact censuses
         run: python3 problems/consecutive-prime-block-determinants/sims/check_divisor_pair_source_congruence39.py
+      - name: Verify the tau-plus boundary arithmetic with exact rationals
+        run: python3 problems/fooling-set-circulant-rank/sims/check_mersenne_tau_plus_boundary_agent39.py
