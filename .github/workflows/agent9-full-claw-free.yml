@@ -1,0 +1,72 @@
+name: Agent9 complete source-level claw-free Roman domination
+on:
+  push:
+    branches:
+      - ci/agent9
+    paths:
+      - '.github/workflows/agent9-full-claw-free.yml'
+      - 'problems/autographforge-planar-subcubic-double-roman-total/sims/RomanTotal123.lean'
+      - 'problems/autographforge-planar-subcubic-double-roman-total/sims/RomanPacking73.lean.gz.b64'
+      - 'problems/autographforge-planar-subcubic-double-roman-total/sims/TypedOddCycle9.lean'
+      - 'problems/autographforge-planar-subcubic-double-roman-total/sims/RomanCoreBridge9.lean'
+      - 'problems/autographforge-planar-subcubic-double-roman-total/sims/RomanPeel9.lean'
+      - 'problems/autographforge-planar-subcubic-double-roman-total/sims/RomanClawFree9.lean'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/autographforge-planar-subcubic-double-roman-total/sims/RomanTotal123.lean
+            problems/autographforge-planar-subcubic-double-roman-total/sims/RomanPacking73.lean.gz.b64
+            problems/autographforge-planar-subcubic-double-roman-total/sims/TypedOddCycle9.lean
+            problems/autographforge-planar-subcubic-double-roman-total/sims/RomanCoreBridge9.lean
+            problems/autographforge-planar-subcubic-double-roman-total/sims/RomanPeel9.lean
+            problems/autographforge-planar-subcubic-double-roman-total/sims/RomanClawFree9.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel checking, independent leanchecker replay, axiom audit
+        run: |
+          set -euo pipefail
+          lean --version
+          cd 'problems/autographforge-planar-subcubic-double-roman-total/sims/'
+          test "$(git hash-object 'RomanTotal123.lean')" = 123d74e33d6eef68a446f99dac03473eaaa1b5da
+          test "$(git hash-object 'RomanPacking73.lean.gz.b64')" = 40af177a97c2823ad43eaa51a8c1bdc62816b241
+          test "$(git hash-object 'TypedOddCycle9.lean')" = 2a8da6fff91564b25143b74a355d9a928c86f9b3
+          test "$(git hash-object 'RomanCoreBridge9.lean')" = 12a04df6e11a6a22b560516a60925b77b64b7a24
+          test "$(git hash-object 'RomanPeel9.lean')" = 0b81d0a6b75192c27b84841992c3a6f8e5db9199
+          test "$(git hash-object 'RomanClawFree9.lean')" = f8edc0d2b3104e17619dce481a4a62d37f73b1bc
+          base64 -d RomanPacking73.lean.gz.b64 | gzip -d > RomanPacking73.lean
+          test "$(git hash-object RomanPacking73.lean)" = 09a53e4f9959f4e461f685614b2c0fd0f32742e6
+          export LEAN_PATH=.
+          : > "$RUNNER_TEMP/full-claw-audit.log"
+          for m in RomanTotal123 RomanPacking73 TypedOddCycle9 RomanCoreBridge9 RomanPeel9 RomanClawFree9; do
+            lean --trust=0 -DwarningAsError=true --error=hasSorry -o "$m.olean" "$m.lean" 2>&1 | tee -a "$RUNNER_TEMP/full-claw-audit.log"
+            leanchecker "$m"
+            echo "PASS leanchecker $m"
+          done
+          python3 - "$RUNNER_TEMP/full-claw-audit.log" <<'PY'
+          import re, sys
+          from pathlib import Path
+          rows = re.findall(r"'([^']+)' depends on axioms: \[(.*?)\]", Path(sys.argv[1]).read_text())
+          assert len(rows) == 57 and len({name for name, _ in rows}) == 57, len(rows)
+          for name, ax in rows:
+              assert {x.strip() for x in ax.split(",") if x.strip()} <= {"propext", "Classical.choice", "Quot.sound"}, (name, ax)
+          names = {name for name, _ in rows}
+          assert {"RomanClawFree9.clawFreeDRtoTotal", "RomanClawFree9.finiteGammaTExists", "RomanClawFree9.finiteGammaDRExists", "RomanClawFree9.clawFreeThreeHalves", "RomanClawFree9.sourceTouch365"} <= names
+          print("PASS: 57 exact named declarations; complete source theorem; standard axioms only")
+          PY
