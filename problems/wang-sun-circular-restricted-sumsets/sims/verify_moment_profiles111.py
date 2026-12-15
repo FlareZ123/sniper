@@ -9,6 +9,9 @@ from itertools import product
 from math import gcd, lcm, prod
 from pathlib import Path
 import sympy as sp
+import sys
+if hasattr(sys, "set_int_max_str_digits"):
+    sys.set_int_max_str_digits(0)
 
 Z = sp.Symbol('z')
 
@@ -140,10 +143,14 @@ def bezout(a, b):
 
 
 def egcd(a,b):
-    if b == 0:
-        return abs(a), (1 if a >= 0 else -1), 0
-    g,x,y = egcd(b,a%b)
-    return g,y,x-(a//b)*y
+    x0,x1,y0,y1=1,0,0,1
+    while b:
+        q,a,b=a//b,b,a%b
+        x0,x1=x1,x0-q*x1
+        y0,y1=y1,y0-q*y1
+    if a<0:
+        a,x0,y0=-a,-x0,-y0
+    return a,x0,y0
 
 
 def verify_profile(n,k,r,full=True):
