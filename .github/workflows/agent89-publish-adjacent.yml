@@ -1,5 +1,5 @@
 name: Agent89 guarded adjacent theorem publication
-run-name: Agent89 adjacent one-sided checkpoint 1f403ed
+run-name: Agent89 exact W7 triple exclusion checkpoint d3fc5ac
 on:
   push:
     branches:
@@ -23,7 +23,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '1f403ed7614e61113fb4f3382f91c9c1170b84c5'
+          PREPARED: 'd3fc5ac8da1ff4a4b9dbb5368c45685bcc4bf5db'
           AGENT: 'agent89'
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent89-d15-20261215T0253Z-quartz-matrix-917e'
@@ -31,5 +31,5 @@ jobs:
           REPLAY_INDEXES: '["problems/README.md"]'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
           PROMOTION_REPLAY: 'null'
-          READ_DEPENDENCIES: '{"problems/proper-hat-guessing-wheels/im-results/isolated-exception-agent89.md":"33cb3ea9ecbf4b8f1ae10eb7804cddb4173d4f57"}'
+          READ_DEPENDENCIES: '{"problems/proper-hat-guessing-wheels/im-results/isolated-exception-agent89.md":"33cb3ea9ecbf4b8f1ae10eb7804cddb4173d4f57","problems/proper-hat-guessing-wheels/im-results/adjacent-one-sided-agent89.md":"27b247e27d4380a3c6400fb0fc324c00374bbe10","problems/proper-hat-guessing-wheels/im-results/adjacent-tail-budget-agent89.md":"846e21db829cf87de732cdfc440514461bfec474"}'
         run: python3 scripts/publish_research_checkpoint.py
