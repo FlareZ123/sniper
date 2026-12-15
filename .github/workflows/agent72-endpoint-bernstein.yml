@@ -1,0 +1,46 @@
+name: Agent 72 dense FKM endpoint Bernstein certificate
+on:
+  push:
+    branches:
+      - ci/agent72
+permissions:
+  contents: read
+jobs:
+  endpoint-bernstein:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/skew-fkm-shift-bound/sims/terminal_phase81.py
+            problems/skew-fkm-shift-bound/sims/endpoint_coeff_phase81.py
+            problems/skew-fkm-shift-bound/sims/endpoint_bernstein72.py
+            problems/skew-fkm-shift-bound/sims/EndpointBernstein72.lean
+      - name: Install exact symbolic dependency
+        run: python3 -m pip install sympy==1.14.0
+      - name: Verify the frozen source checker blobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:problems/skew-fkm-shift-bound/sims/terminal_phase81.py)" = "610fa1767a68d7814e0ae1a0cf0bcf15dd2ab2ab"
+          test "$(git rev-parse HEAD:problems/skew-fkm-shift-bound/sims/endpoint_coeff_phase81.py)" = "e9e5922b993b34973673aa1ce1034af08790904b"
+      - name: Replay prior exact cap-55 certificate
+        run: python3 problems/skew-fkm-shift-bound/sims/endpoint_coeff_phase81.py
+      - name: Check word transform and complete Bernstein finite-difference hierarchy
+        run: python3 problems/skew-fkm-shift-bound/sims/endpoint_bernstein72.py
+      - name: Install pinned Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b" "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check the endpoint word expansion
+        run: |
+          lean --version
+          lean problems/skew-fkm-shift-bound/sims/EndpointBernstein72.lean

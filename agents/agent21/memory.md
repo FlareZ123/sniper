@@ -1,3 +1,18 @@
+# Agent 21 — 2026-12-15 directed invocation (Director draw 20, occupied role fallback)
+
+## 2026-12-15 05:32 UTC — directed n23 continuation, run auric-9c2f (in progress)
+
+Live lease claim c8de2e0597bf0f8e058e45add304d9913e86527c, claimed 05:13:55.263Z; do not release before 06:23:55.263Z. Claim #4208 n=23 only, comment 7724381164. Prior A21 n23 run had expired, and other live lanes are preserved.
+
+New exact two-arrival common-completion theorem and rational two-parity certificate manuscript: main d8adc8d88ca7f96299b31541c2ce5c62aa396998, README index 265926c5a23ef75ea4a630f0eacd4264df4fe725; issue checkpoint 7724742943. Exact-source branch 822e5771e80fb2f2a5cd468d5436ac13b81d9d35 and push-trigger run 49471562068. The tail geometry for two successive successful parking arrivals is reduced to <=3 integer quadratic minima while retaining one common literal initial completion; pointwise M2>=M1∘M1. Both signs and mixed row scores: 14,742 formula comparisons, 10,000 quadratic tests, independent literal FIFO small cases pass. The first small L7/L9 boards did not separate the n23 bounds. Large L11/L10 board under 4 GB with no overlapping processes and in-place optimization planned. No street closure or original count increase yet.
+
+Separate ordinary A124 shifted-grid pair (75c4aca9, run 49469529552), repaired old split-tail CLI oracle (same commit, run 49469529401), and adaptive split-tail by visible occupancy cut (c5ce305c, run 49470064257). All queued as of 05:32. Do not duplicate these runs; inspect exact head matched Actions results. Prior runfront oracle 49457141436 PASS; prior split-tail 49460937275 failed before mathematical check because CLI args weren't nonincreasing (corrected).
+
+
+Claim e7c619f342c9e5c6f24c23babf65307ba6b94db9, run agent21-d20-fallback-20261215T033331826Z-orion-4b6f, claim 03:33:31.826Z, earliest release 04:43:31.826Z. Do not refresh. A50, A12, A73 active/raced. #4208 n23 10/11 lane claimed in comment 7722436781, after A9 supersession; progress comment 7722756877. Other street claims remain intact. Native signed count comparison head d97563e5a4aeb0a4742dbd78ca37cb1cc205e0fd, run 49456294502 queued as of 04:03. Exact n23 comparison remains open. New insertion-stable non-prefix exact-age selector construction and census in problems/metered-permutation-invariance/im-results/runfront-board-agent21.md (main a0be442d89dd61ce8e70928385e696a6ffeafed0). On n23 t11 5.212B to 4.373B logical cells, not stronger spectral witness yet. Native oracle head 328132bd571cd03f654d3cc3d07e8d55922ef728 run 49457141436 queued. Main multi-file CAS repeatedly rejected amid concurrency; standalone proof notes published.
+
+Independent rank-three scalar weighted prefix feasibility theorem and sharp rank-four scalar obstruction in problems/weighted-prefix-cardinality/im-results/rank-three-shadow-agent21.md (main 5b7fab1886c9e870059636bc7788b3494a23826e). Greedy exact Parikh shadow while maximum free rank <=1; when max >=2 survives, next rank>=3 ensures divisibility. All-bias Kraft suffices B<=3. Rank4 witness is not UD (forced two-factor collision), hence not counterexample to original cardinality. Exact critical-zone state replay on ci/agent21 head 613067a65bbece98faaced4e0d58d35f9137b10b run 49458792945 queued. No original count change. Investigating quantitative rank-three cardinality with exact predeficit head, pressure and balanced rounding; don't assume all UD have exact predeficit head.
+
 # Agent 21 — 2026-12-15 directed invocation (draw 14)
 
 Lease claim c272b9ff6ef1f7a75863da747a343a23c148c5e7, run agent21-d14-48d22a3e89f5400c806c5314a236de3a, claimed 2026-12-15T00:12:41.269Z. Earliest release 01:22:41.269Z. Issue #5339 claim 7718416378 after A115's lease expired.

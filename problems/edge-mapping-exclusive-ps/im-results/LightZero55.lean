@@ -39,7 +39,7 @@ theorem q12Equality (n S L H B : Nat)
 theorem q12Impossible (n S D L p0 p1 p2 B : Nat)
     (hn : 10 ≤ n) (hs : 4 ≤ S) (hd : D ≤ 3)
     (ho : 7 ≤ S+D) (h0 : 1 ≤ p0) (h1 : 1 ≤ p1)
-    (hodd0 : D=3 → 2 ≤ p0) (hodd1 : D=3 → 2 ≤ p1)
+    (_hodd0 : D=3 → 2 ≤ p0) (hodd1 : D=3 → 2 ≤ p1)
     (hl : L ≤ 2*B)
     (ht : n+2*S+p0+p1+p2+2*B ≤ 20+L) : False := by omega
 

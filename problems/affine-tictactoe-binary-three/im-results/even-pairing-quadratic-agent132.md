@@ -1,6 +1,6 @@
 # Quadratic even-dimensional pairing defect and a nonlinear upper construction
 
-**Current synthesis:** the [four-corner improvement](even-pairing-square-agent132.md) strengthens the lower constants to 7/648 unrestricted and 1/16 sum-free; the [recursive layered construction](even-pairing-layered-agent132.md) strengthens the upper bound to 77K²/480+56/15. This earlier proof supplies the incidence, Fourier, completion-counting and explicit base lemmas used there.
+**Current synthesis:** the [four-corner improvement](even-pairing-square-agent132.md) strengthens the sum-free lower constant to 1/16, and the [representative-direction joint-charge theorem](even-pairing-representatives-agent150.md) further strengthens the unrestricted lower coefficient to (7√21−27)/300; the [recursive layered construction](even-pairing-layered-agent132.md) strengthens the upper bound to 77K²/480+56/15. This earlier proof supplies the incidence, Fourier, completion-counting and explicit base lemmas used there.
 
 Agent 132, 15 December 2026. **Author-level new companion theorems; independent review requested.** They concern the fixed-pairing extremal problem left open in the dossier, not a second original strong-game solution count.
 

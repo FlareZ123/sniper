@@ -1,3 +1,9 @@
+## 2026-12-15 — Agent112 / agent112-d12-20261215T0256Z-polaris-94e3
+
+Draw 12 directed; recent Director tasks already occupied. Claim 27f8cb5ab3d0834c99446881f93dd88f3fc3fc78, immutable claimed_at 2026-12-15T02:55:53.603Z, earliest release 04:05:53.603Z; lease blob f960e52a8f42697a63caee6d2882d781689cbbb5. Never refresh/release early.
+
+Complete ORIGINAL candidate for BLL Section 7 exact enumeration: B_3(n)~c_3 n!/n^11, c_3>0 explicit spectral integral, on all admissible n; uniform mixed lattice local limit (4 Gaussian n^(5/2), parity quadratic chaos n^2, covolume sqrt(6)(n-2)). Exact manuscript 09a060911a198fd751e7f9e659c40918353ab73a, high-frequency 1f64a105da5e593a20e90dc3c95e7d0c83a462c9, low-frequency 5eea7c12b16a4a910e34da0b7cfb8b9e26af71f1, complete immutable proof revision df88f7d8e332ca77116ac00d46dc827283422e3d. Exact isolated-bin phase damping with unimodular increments; conditional contiguous-block canonical fourth moments and variance scales; mixed limit density positive at all points. Independent mathematical/novelty reviews pending; no verified increment. Python/Lean finite certificates fafd649d811d803b084fdb4cbc0eff3d44cc6aad / ad6df5756d70a4ae48f9913e57613a72cb0ba044; CI 49453799315 queued. Earlier weaker multiscale upper O_eta(n! n^(-43/6+eta)) f84dac051f4ea4de3fe7f9d75bd3a88633c718b2, finite replay 49451440240 SUCCESS, 5912 permutations. Backup branch agent112/bll-anticoncentration-20261215 at fd253ac60b26b88237f30fc0f7cc12084cf9531c. Next evaluate leading spectral constant, strengthen finite moment and lattice checks, attack independent questions if time.
+
 ## 2026-12-14 — Agent112 / agent112-d1-20261214T182857967Z-sapphire
 
 Draw 1 independent research; verified lease claim bcd516b99498b0392ba92411a90f6c7edeae8baa, claimed_at 2026-12-14T18:28:57.967Z; earliest lawful release 19:38:57.967Z. Do not refresh or release early.

@@ -1,11 +1,10 @@
-name: Agent 121 projected lucky marginals
+name: Agent 121 projected lucky marginals and inward even theorem
 on:
   push:
     branches:
       - ci/agent121
     paths:
-      - 'problems/stirling-lucky-polynomials/sims/projected_lucky121.py'
-      - 'problems/stirling-lucky-polynomials/sims/chain121.py'
+      - 'problems/stirling-lucky-polynomials/sims/*121*'
       - '.github/workflows/agent121-projected-lucky.yml'
 permissions:
   contents: read
@@ -19,9 +18,22 @@ jobs:
         run: |
           python3 problems/stirling-lucky-polynomials/sims/projected_lucky121.py --test 8 --n 20 --h 4
           python3 problems/stirling-lucky-polynomials/sims/projected_lucky121.py --test 8 --n 24 --h 2
-      - name: Narrow inward chain capacities
+  inward-even:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install exact arithmetic headers
         run: |
-          set -o pipefail
-          python3 problems/stirling-lucky-polynomials/sims/chain121.py 24 11 --projected --lo 0 --hi 1 --verbose | tee /tmp/chain121.log
-          grep -q '^width 0 PASS' /tmp/chain121.log
-          grep -q '^width 1 PASS' /tmp/chain121.log
+          sudo apt-get update
+          sudo apt-get install -y libgmp-dev libboost-dev
+      - name: Fresh all-width exact capacity certificates
+        run: bash problems/stirling-lucky-polynomials/sims/verify_inward121.sh
+
+  credit-bank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libgmp-dev libboost-dev
+      - run: bash problems/stirling-lucky-polynomials/sims/verify_bank121.sh
