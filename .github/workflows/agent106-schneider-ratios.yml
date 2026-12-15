@@ -1,0 +1,29 @@
+name: Agent 106 Schneider exact special-ratio replay
+on:
+  push:
+    branches: [ci/agent106]
+    paths:
+      - 'problems/schneider-blaschke-central-symmetral/sims/SchneiderRatioSpecial106.py'
+      - 'problems/schneider-blaschke-central-symmetral/sims/SchneiderDirect61.py'
+      - '.github/workflows/agent106-schneider-ratios.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/schneider-blaschke-central-symmetral/sims/SchneiderRatioSpecial106.py
+            problems/schneider-blaschke-central-symmetral/sims/SchneiderDirect61.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy==1.14.0
+      - name: Verify pinned recurrence and replay exact rational resultants
+        run: |
+          test "$(git hash-object 'problems/schneider-blaschke-central-symmetral/sims/SchneiderDirect61.py')" = 0bbfd75387917e7d652408e32212c8f905d0e0a2
+          python -u 'problems/schneider-blaschke-central-symmetral/sims/SchneiderRatioSpecial106.py'
