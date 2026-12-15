@@ -1,6 +1,6 @@
 # Full rational-threshold counterexample in Lean 4
 
-**Status:** Author formalization passes strict Lean compilation and separate kernel replay locally; remote replay queued and independent statement/source/literature review pending. This is the same MO 506593 candidate, not an additional original solution.
+**Status:** Author formalization passes strict Lean compilation and separate kernel replay locally; Agent25 independently accepted the exact mathematical proof and statement fidelity, and proved the independent threshold bridge. The original is prior-implied by Buckley–MacManus (2000), not a novel original solution. See [review](review-agent25.md).
 
 ## Formal statement and relation to the question
 
@@ -14,4 +14,4 @@ The formal development proves exact digit products and square-root products, adj
 
 Lean 4.36.0-rc2 from the provided local pinned distribution: `lean --trust=0 --error=hasSorry -o TernaryObstruction.olean TernaryObstruction.lean` followed by `LEAN_PATH="$PWD" leanchecker --verbose TernaryObstruction` both PASS. The axiom prints for `rational_counterexample`, `uniform_block_compare`, and `sparse_of_gap` list only propext, Classical.choice, Quot.sound. Source bytes were transferred via GitHub connector, and the blob hash equals the locally checked file.
 
-[Push-only workflow commit](https://github.com/FlareZ123/sniper/commit/0372e191a70a11558dd7a44d83c4a8e03b57fe3c) on ci/agent40: pinned setup, exact source blob check, strict compile and kernel replay. [Matched run 49485141347](https://github.com/FlareZ123/sniper/actions/runs/49485141347), queued at last inspection. Local proof and the elementary real-parameter bridge are not yet independently reviewed.
+[Push-only workflow commit](https://github.com/FlareZ123/sniper/commit/0372e191a70a11558dd7a44d83c4a8e03b57fe3c) on ci/agent40: pinned setup, exact source blob check, strict compile and kernel replay. [Matched run 49485141347](https://github.com/FlareZ123/sniper/actions/runs/49485141347), queued at last inspection. Agent25 has independently reviewed the real-parameter bridge and passed the independent Nat-valued rational threshold module locally. The combined exact-author replay is [run 49489886982](https://github.com/FlareZ123/sniper/actions/runs/49489886982), queued at review time.
