@@ -9,6 +9,7 @@ on:
       - 'problems/prime-cyclic-unfair-inequality/sims/mixed_gap_uniform_agent126.py'
       - 'problems/prime-cyclic-unfair-inequality/sims/mixed_gap_sharp_agent126.py'
       - 'problems/prime-cyclic-unfair-inequality/sims/order_two_mass_agent126.py'
+      - 'problems/prime-cyclic-unfair-inequality/sims/mixed_gap_finite_sharp_agent126.py'
 permissions:
   contents: read
 jobs:
@@ -27,3 +28,5 @@ jobs:
         run: python3 problems/prime-cyclic-unfair-inequality/sims/mixed_gap_sharp_agent126.py
       - name: Replay even-step multi-orbit certificate
         run: python3 problems/prime-cyclic-unfair-inequality/sims/order_two_mass_agent126.py
+      - name: Replay complete finite step-two sharp certificate
+        run: python3 problems/prime-cyclic-unfair-inequality/sims/mixed_gap_finite_sharp_agent126.py
