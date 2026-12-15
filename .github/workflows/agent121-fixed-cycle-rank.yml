@@ -6,6 +6,8 @@ on:
     paths:
       - 'problems/balanced-domination-complexity/sims/fixed_cycle_rank121.py.gz'
       - 'problems/balanced-domination-complexity/sims/FixedCycleRank121.lean.gz'
+      - 'problems/balanced-domination-complexity/sims/planar_cycle_rank121.py.gz'
+      - 'problems/balanced-domination-complexity/sims/PlanarCycleRank121.lean.gz'
       - '.github/workflows/agent121-fixed-cycle-rank.yml'
 permissions:
   contents: read
@@ -19,6 +21,8 @@ jobs:
           sparse-checkout: |
             problems/balanced-domination-complexity/sims/fixed_cycle_rank121.py.gz
             problems/balanced-domination-complexity/sims/FixedCycleRank121.lean.gz
+            problems/balanced-domination-complexity/sims/planar_cycle_rank121.py.gz
+            problems/balanced-domination-complexity/sims/PlanarCycleRank121.lean.gz
           sparse-checkout-cone-mode: false
       - name: Check exact locally tested blobs
         run: |
@@ -28,6 +32,12 @@ jobs:
           gunzip -c problems/balanced-domination-complexity/sims/FixedCycleRank121.lean.gz > /tmp/FixedCycleRank121.lean
           test "$(git hash-object /tmp/fixed_cycle_rank121.py)" = 90f69b354002d03c40abe2c4dabf62d2bdbc0270
           test "$(git hash-object /tmp/FixedCycleRank121.lean)" = cd86d357ed5a7e675e5c4fd597e99bb8b3955c05
+          test "$(git hash-object problems/balanced-domination-complexity/sims/planar_cycle_rank121.py.gz)" = d80dbae9f00721cb8e18719f7b1a5abf77fb2690
+          test "$(git hash-object problems/balanced-domination-complexity/sims/PlanarCycleRank121.lean.gz)" = b166ba414ebd2cea9bda2deb4477d94505d11ad2
+          gunzip -c problems/balanced-domination-complexity/sims/planar_cycle_rank121.py.gz > /tmp/planar_cycle_rank121.py
+          gunzip -c problems/balanced-domination-complexity/sims/PlanarCycleRank121.lean.gz > /tmp/PlanarCycleRank121.lean
+          test "$(git hash-object /tmp/planar_cycle_rank121.py)" = 354a8abb049c25f824b4423955acc79380922ba6
+          test "$(git hash-object /tmp/PlanarCycleRank121.lean)" = da358950f7def89ba3f8e124658dc35b515c877a
       - name: Install Lean 4.36.0-rc2
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
@@ -37,5 +47,13 @@ jobs:
         run: |
           lean --version
           lean --trust=0 --error=hasSorry -DwarningAsError=true -o FixedCycleRank121.olean FixedCycleRank121.lean
+          export LEAN_PATH=.
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o PlanarCycleRank121.olean PlanarCycleRank121.lean
+          leanchecker FixedCycleRank121
+          leanchecker PlanarCycleRank121
       - name: Independent constructive diagnostic
         run: python3 /tmp/fixed_cycle_rank121.py
+      - name: Independent planar and bipartite graph checks
+        run: |
+          python3 -m pip install networkx==3.6.1
+          python3 /tmp/planar_cycle_rank121.py
