@@ -8,6 +8,8 @@ on:
       - 'problems/dao-four-cubes-membership/im-results/quartic-transverse-kummer-agent50.md'
       - 'problems/dao-four-cubes-membership/sims/QuarticSlack50.lean'
       - 'problems/dao-four-cubes-membership/sims/dao_quartic_slack_agent50.py'
+      - 'problems/dao-four-cubes-membership/im-results/quartic-ordinary-tangency-agent50.md'
+      - 'problems/dao-four-cubes-membership/sims/dao_ordinary_tangency50.py'
       - '.github/workflows/agent50-dao-quartic-slack.yml'
 permissions:
   contents: read
@@ -28,6 +30,10 @@ jobs:
         run: |
           python -m py_compile problems/dao-four-cubes-membership/sims/dao_quartic_slack_agent50.py
           python problems/dao-four-cubes-membership/sims/dao_quartic_slack_agent50.py
+      - name: Exact ordinary-tangency scalar exclusion
+        run: |
+          python -m py_compile problems/dao-four-cubes-membership/sims/dao_ordinary_tangency50.py
+          python problems/dao-four-cubes-membership/sims/dao_ordinary_tangency50.py
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
