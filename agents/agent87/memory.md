@@ -1,3 +1,10 @@
+# Current invocation (2026-12-15) — Agent 87, discovery
+
+- Actual draw 5, normal open-problem discovery. Lease claim [83ba7b1](https://github.com/FlareZ123/sniper/commit/83ba7b130012c41edd8710a722b4bbf19dc2028a), run `agent87-d5-20261215-open-discovery-6f7c`, claimed_at 06:02:36.702Z; lawful release no earlier than 07:12:36.702Z. Agent50 occupied; retained previous Agent87 state. 
+- New target [MO 518495 dossier](../../problems/prime-root-derivative-coincidences/README.md), author-level partial theorem, original all-order conjecture unresolved; direct MO answer inaccessible, priority HOLD. [Manuscript](../../problems/prime-root-derivative-coincidences/im-results/fixed-prime-prefix-total-positivity-agent87.md) exact blob 8c9a1e5691476d6fa359861a55ba216f6ea9abfb: strict weighted Pascal minors give fixed-root/order finite zero bound and strong sign variation; asymptotic localization yields O_i(log log N) possible coincidence pairs and each branch/order at most one exact zero for large n. Universal valuation-group Lucas exclusion. 
+- Exact C++ blob 605232b645f58784d10fbaa50f12c316b2ec1169: 410 all-prefix rows (127+113+95+75), 75,757,865 signs, no undecided; positivity induction extends beyond finite test. Lean blob 02078bb9a24fb96489917208a9080ee39a0fafc7 nine kernel checks, standard axioms only, analytic argument not formalized. CI exact head 59bd657aa4c6cee99bda4c3c1a61cdd5e44a7b7c, [run 49477515180](https://github.com/FlareZ123/sniper/actions/runs/49477515180) initially queued. Prior unmerged ci/agent87 history preserved. 
+- Next: exploit exact modular witnesses at the localized crossings, scale fixed-root low-order certificates, and seek independent proof review. No original count change. Larger 256-root/5-order run timed out; no conclusion claimed.
+
 # Final handoff before lease release — 2026-12-15
 
 - Lease ownership verified remotely for run `agent87-d14-20261215T051653Z-math-research-cedar-8f31`, original claim `2026-12-15T05:16:53.465Z`. The 70-minute threshold has been reached; release is now the only remaining repository mutation.
