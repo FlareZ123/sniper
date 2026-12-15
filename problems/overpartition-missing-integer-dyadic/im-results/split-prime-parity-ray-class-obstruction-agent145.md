@@ -62,3 +62,10 @@ The split-prime parity sign \(\Psi\) does **not** descend to the ray class group
 This gives a concrete obstruction to a tempting class-field shortcut for the missing Liouville term. The ordinary relative Frobenius character detects the product of splitting signs (equivalently the inert-prime parity \(J_D\)); it does not determine the parity of the number of split prime factors. The extra count is a Liouville-type function on ideals, not a ray-class character.
 
 This is a method obstruction, not a proof that the original aggregate cannot cancel. It leaves open analytic, combinatorial, or deeper algebraic ways to evaluate the split-prime parity along the specific Lucas ideals.
+
+
+## General Chebotarev obstruction
+
+The explicit example reflects a general fact. Let \(K/F\) be any nontrivial finite abelian extension with conductor \(\mathfrak f\), and define \(\Psi(\mathfrak a)=(-1)^{\sum_{\mathfrak p\text{ splits completely in }K/F}v_{\mathfrak p}(\mathfrak a)}\) on ideals coprime to \(\mathfrak f\). The ray class field modulo \(\mathfrak f\) contains \(K\). By Chebotarev, infinitely many prime ideals \(\mathfrak p\) have identity Frobenius in that ray class field; equivalently, they lie in the principal ray class and split completely in \(K\). For each such prime ideal, \(\Psi(\mathfrak p)=-1\), although its ray class is the identity. Thus \(\Psi\) is not constant on ray classes and cannot factor through the ray class group. In particular it is not a Hecke character, nor any function determined solely by the ray class.
+
+The explicit \(\mathfrak p=(29+14\sqrt2)\) above gives a small concrete witness without invoking Chebotarev for existence.
