@@ -9,6 +9,9 @@ on:
       - 'problems/weighted-prefix-cardinality/sims/axis_core_propagation115.py'
       - 'problems/weighted-prefix-cardinality/sims/AxisCorePropagation115.lean'
       - 'problems/weighted-prefix-cardinality/im-results/axis-core-propagation-agent115.md'
+      - 'problems/weighted-prefix-cardinality/im-results/island-pressure-agent115.md'
+      - 'problems/weighted-prefix-cardinality/sims/island_pressure115.py'
+      - 'problems/weighted-prefix-cardinality/sims/IslandPressure115.lean'
 
 permissions:
   contents: read
@@ -26,6 +29,8 @@ jobs:
           python-version: '3.12'
       - name: Replay literal cores and scalar-family exclusion
         run: python -B problems/weighted-prefix-cardinality/sims/axis_core_propagation115.py
+      - name: Replay exact island pressure and canonical-head packing
+        run: python -B problems/weighted-prefix-cardinality/sims/island_pressure115.py
       - name: Install pinned Lean 4.36.0-rc2
         shell: bash
         run: |
@@ -38,3 +43,5 @@ jobs:
           rm "$archive"
       - name: Check Lean collision and arithmetic
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/weighted-prefix-cardinality/sims/AxisCorePropagation115.lean
+      - name: Check Lean island norm and window arithmetic
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/weighted-prefix-cardinality/sims/IslandPressure115.lean
