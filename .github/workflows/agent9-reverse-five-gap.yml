@@ -31,6 +31,4 @@ jobs:
         run: |
           set -euo pipefail
           lo=${RANGE%:*}; hi=${RANGE#*:}
-          for a in $(seq "$lo" "$hi"); do
-            /tmp/five9 "$a"
-          done
+          /tmp/five9 "$lo" "$hi"
