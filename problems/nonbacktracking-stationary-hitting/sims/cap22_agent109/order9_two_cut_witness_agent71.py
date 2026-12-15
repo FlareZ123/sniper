@@ -1,7 +1,7 @@
 """Explicit 9|13, two-edge-cut witness for the order-22 degree-eight cap audit."""
 from collections import deque
 from cap22_profiles109 import profiles
-from cut2_analytic109 import pair, cap_target
+from cut2_analytic109 import pair, cap_target, two_cut_certificate
 
 N = 22
 edges = set()
@@ -99,3 +99,5 @@ print("B core: complement degree sequence (5,5,4^11); B port incidences (1,1).")
 print("Two-port upper bound:", bound)
 print("Target:", target)
 print("Strict margin:", target - bound)
+rows = two_cut_certificate()
+print("PASS: extended all-order-22 two-cut profile census", rows)
