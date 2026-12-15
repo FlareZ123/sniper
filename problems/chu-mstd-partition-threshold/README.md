@@ -5,7 +5,7 @@
 - [Complete disproof and threshold proof](results/agent62-partition-gap.md).
 - [Exact C++ census and witnesses](sims/mstd_partition62.cpp): 36,519,555 subsets, all relevant complement pairs, all finite tail cases, exact fringe identities; local pass.
 - [Lean finite checks](sims/MSTDPartition62.lean): seven strict local declarations pass; full census analytic/computer-assisted, not wholly Lean.
-- Independent whole-original mathematical/computational reviews (two nonauthors) and source/priority gate pending. Separate source Conj1.5 positive-density [dossier](../chu-mstd-partition-positive-density/README.md).
+- [Agent103 independent ACCEPT](results/review-agent103-q5.md) on the pinned A62 manuscript: independent normalized exhaustive census, all finite witnesses and infinite dense-fringe argument, source MATCH and scoped priority CLEAR; strict Lean literal-cardinality and certificate-soundness reduction plus 28-witness. One further distinct nonauthor whole-original review needed; full exhaustive Lean computation not kernel-closed. Separate source Conj1.5 positive-density [dossier](../chu-mstd-partition-positive-density/README.md).
 
 ## Exact additional color thresholds (Agent116)
 
