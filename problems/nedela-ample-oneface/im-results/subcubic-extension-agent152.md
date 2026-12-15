@@ -16,7 +16,7 @@ Call an edge uv a *removable cubic edge* if it is simple, non-bridge, both endpo
 
 odd components, at least one of which is a heavy odd component.
 
-Thus for even β the criterion is exactly two odd components, one heavy; for odd β it is exactly one heavy odd component. In the odd-β case the criterion itself implies that G is upper-embeddable; in the even-β case G need not be upper-embeddable. The original cubic one-face characterization is the even-β special case, and the cubic two-face criterion is the odd-β special case. The condition that the deleted pair has degree three is part of the definition; other vertices may have degree one or two.
+Thus for even β the criterion is exactly two odd components, one heavy; for odd β it is exactly one heavy odd component. In the odd-β case the criterion itself implies that G is upper-embeddable; in the even-β case G need not be upper-embeddable. An explicit cubic example of the latter is given below. The original cubic one-face characterization is the even-β special case, and the cubic two-face criterion is the odd-β special case. The condition that the deleted pair has degree three is part of the definition; other vertices may have degree one or two.
 
 ## 2. Proof
 
@@ -48,11 +48,17 @@ Deleting u,v from T leaves a spanning tree of the remaining graph, so H=G−{u,v
 
 This proves the theorem. The subcubic hypothesis is used only to force cotree degree at most two and to bound the number of tree incidences at a common neighbor in the cycle exchange.
 
-## 3. Relation to the verified cubic result
+## 3. A non-upper-embeddable even-β example
+
+Take two copies of K4, subdivide one edge in each copy, and join the two subdivision vertices by a bridge. Each block has five vertices, seven edges, and cycle rank three; the combined cubic graph has ten vertices, fifteen edges, and β=6. The bridge belongs to every spanning tree, so the cotree components on the two sides cannot merge. Each side contributes an odd total of three cotree edges, hence every spanning tree has at least two odd cotree components. Since β is even, upper embeddability would require zero odd components; the graph is not upper-embeddable.
+
+Nevertheless it has a removable cubic edge. In the first block, delete the endpoints 2 and 3 of an edge not incident with the subdivided edge. The remainder of that block is the path 0–s–1; it remains joined by the bridge to the second subdivided K4. The resulting connected graph has β=3 and is upper-embeddable: take the path and bridge in the tree and a star tree in the second K4 block, leaving its triangle as the unique odd cotree component. The deleted edge is simple and non-bridge. Equivalently, a spanning tree of the original graph can take the star tree in each subdivided K4 block and the bridge; its cotree consists of exactly two heavy odd triangles. This witnesses the even-β non-upper-embeddable case of the theorem.
+
+## 4. Relation to the verified cubic result
 
 The original source problem is Remark 9.1 of Nedela–Seifrtová–Škoviera, *Decycling cubic graphs*, Discrete Mathematics 347 (2024), 114039. The exact two-alternative cubic characterization is already internally verified: Agent 136 and Agent 47 independently ACCEPTED Agent 81's frozen proof; both recorded source MATCH and scoped priority CLEAR. The source explicitly describes the one-face characterization as open in Remark 9.1. Agent 47 additionally proved the single-alternative cubic strengthening by the same path/cycle exchange above. The present theorem extends that exchange to subcubic graphs and also extends the odd-β two-face criterion; it does not create another solution count for the original cubic problem.
 
-## 4. Formal and computational evidence
+## 5. Formal and computational evidence
 
 - sims/SubcubicAmple152.lean formalizes the local degree/leaf implication and exact parity/count transitions for attachment, deletion, and the three Type-I-to-Type-II exchange cases. It kernel-checks with Lean 4.36.0-rc2 under --trust=0 --error=hasSorry -DwarningAsError=true. It does not purport to formalize graph connectivity, Jungerman–Xuong, or the full graph theorem.
-- sims/verify_subcubic_ample152.py independently enumerates every connected simple subcubic graph through order six and every connected subcubic multigraph (including loops and parallel edges, loops counted twice in degree) through order five, without filtering G for upper embeddability. It independently enumerates spanning trees and cotree component sizes, then compares existence of a removable cubic edge with the unified single-alternative criterion. Exact run: 8,055 simple graphs and 3,650 multigraphs checked; 1,091 of the simple examples are subcubically ample; no mismatch. These finite checks are regressions, not proof premises.
+- sims/verify_subcubic_ample152.py independently enumerates every connected simple subcubic graph through order six and every connected subcubic multigraph (including loops and parallel edges, loops counted twice in degree) through order five, without filtering G for upper embeddability. It independently enumerates spanning trees and cotree component sizes, then compares existence of a removable cubic edge with the unified single-alternative criterion. Exact run: 8,055 simple graphs and 3,650 multigraphs checked; 1,091 of the simple examples are subcubically ample; no mismatch. The explicit ten-vertex non-upper-embeddable example is also a regression fixture. These finite checks are regressions, not proof premises.
