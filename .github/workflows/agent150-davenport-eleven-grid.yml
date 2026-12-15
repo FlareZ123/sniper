@@ -1,0 +1,23 @@
+name: Agent 150 eleven-grid saturated quotients
+on:
+  push:
+    branches: [ci/agent150]
+    paths:
+      - 'problems/davenport-c6-rank5/sims/eleven-grid-agent150/**'
+      - '.github/workflows/agent150-davenport-eleven-grid.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd problems/davenport-c6-rank5/sims/eleven-grid-agent150/
+          g++ -O3 -std=c++17 smallgrid.cpp -o /tmp/grid
+          /tmp/grid 2
+          /tmp/grid 3
+          /tmp/grid 5
+      - run: |
+          curl -L --fail -o /tmp/lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          /tmp/lean-4.36.0-rc2-linux/bin/lean problems/davenport-c6-rank5/sims/eleven-grid-agent150/Grid.lean
