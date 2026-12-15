@@ -1,4 +1,4 @@
-# Deficient-shell lift obstruction for one-repeated-primary connected support
+# Deficient-shell lifts and spectral-energy obstruction for one-repeated connected support
 
 Agent 120, issue #5561, 2026-12-15. **Author-level analytic partial theorem.** This is a new rank-support restriction, not a resolution of Liu's Conjecture 1.2. The elementary certificates below are scope-limited; the analytic Fourier argument requires independent review. No original-solution count changes.
 
@@ -31,7 +31,19 @@ In particular, no such counterexample has only unit-bearing p-active first frequ
 
 Thus for e=2 and theta not congruent to eta modulo p, every surviving axis-free connected one-repeated-primary case has a fibre
     M1, M1, M3
-on 0,1,2 at p, with at least two thin active coordinates, and the p-residue collisions 2=3, 1=4. This strengthens the support restriction by fixing a nonunit-to-unit grade jump. It does not exclude either collision alternative in general.
+on 0,1,2 at p, with at least two thin active coordinates, and the p-residue collisions 2=3, 1=4. This strengthens the support restriction by fixing a nonunit-to-unit grade jump. The next theorems use it to eliminate substantially more of the connected case.
+
+**Theorem D (contrast and rank-location theorem).** In Theorem B let b be the least and c the greatest deficient p-rank. Form the hypergraph on the thin primes alone by deleting p from the nonzero-coordinate first-support masks. A component is *high-attached* if some first orbit meeting it has p-rank at least b; otherwise call it low-only. If every component is high-attached, then
+    phi(p^c) + sum_(q thin)(q-1) < p^(2b-2).             (4)
+Furthermore c<=2b-2, with c<=2b-3 if p>=29. For b=2 and five thin primes the every-component-high-attached case is impossible, irrespective of e and d.
+
+If theta-eta is not divisible by p^ceil((e-b+1)/2), no low-only component can exist. In particular with one repeated primary, five thin primes, b=2, all no-grid examples must satisfy the merged congruence theta=eta modulo p (in fact modulo p^ceil((e-1)/2)).
+
+**Theorem E (complete first-deficient-rank-two low-grade obstruction).** With one repeated primary, five thin primes, connected axis-free first support, and b=2, any no-grid example must have d>=5 and
+    theta = eta = xi = lambda_4  (mod p).
+In particular, this eliminates the **entire d<=4** connected axis-free one-repeated-primary case whenever the first deficient rank is 2. At e=2 that is automatic, so no odd rational-first full-Q bicirculant with exactly five thin primes and one squared prime, connected axis-free support, and d<=4 fails Liu's conclusion. This is a genuine new restricted exclusion, not the original conjecture.
+
+More generally if theta=eta=xi modulo p but lambda_4 differs, or if d<=3, then any low-only thin component forces a contradiction whenever c>=2b-2. In that merged low-grade branch all high-attached components likewise give a contradiction if c>=2b-2 and p>=29.
 
 ## 2. Fourier setup and inherited inputs
 
@@ -99,8 +111,76 @@ Take any unmatched rank-(b-1) first orbit and hold its complementary coordinates
 
 For any lower rank a<b with this same complementary w, a difference from the rank-(b-1) witness lies in K. If it is nonzero, its axis is full scalar S2 by minimality of b; multiplying that full plane by the witness's mixed first line makes the target block full by degree 3. If the difference is zero the target is already first. All possible nonfirst states of a target full by degree 3 have traces 2 eta, eta+xi or 2 xi. Each is congruent to 2 eta modulo D. If theta is not congruent to eta modulo D, the trace congruence excludes all these possibilities. Thus *every* lower rank is M1, including rank zero. Since rank zero with complementary w is a first frequency, w cannot involve only a single other primary (axis-free). This proves Theorem C.
 
-## 7. Exact scope and next obligation
+## 7. Contrast divisibility and combined Parseval/energy bound
 
-This is a necessary-condition theorem at arbitrary odd prime-power exponents, no graph-order cutoff. It addresses connected axis-free one-repeated-primary examples, which are not covered by the disconnected-component results or the squarefree theorem. The ratio/lift obstruction itself is more general. Neither residue alternative is asserted impossible, and the argument does not resolve axis-present cases. The immediate next step is to exploit the forced M1...M1/M3 fibre in the separated branch using actual trace transport across thin primaries; in the merged branch one must use a primary-power triple-collision argument without assuming primitive first support. The newly required rank-asymmetric fibre can also be added as a sound pruning constraint to future six-primary retained-rank searches.
+Fix the one-repeated-primary setting of Theorem B. All nonzero first blocks are mixed M1, by Section 5. At any deficient p-axis shell of rank at least b its degree-two products from the p-unit first orbit have slope modulus m (where m is the squared first slope modulus of Section 3). The same holds for a thin q-axis whenever q belongs to a high-attached thin component: products from a first orbit of p-rank >=b give that modulus on each thin axis it meets. Any first orbit meeting two thin primes meets a thin prime >=5, so the modulus lemma applied to that thin axis gives constant squared first-slope modulus on the orbit. Its two-factor products yield equal slope moduli on both deficient thin axes. Propagating these equalities along the thin cooccurrence graph proves that every q-axis of every high-attached component has the same degree-two slope modulus m. No claim is made about first orbits meeting only one thin prime outside these components.
 
-Reproducible elementary tests: [deficient_shell_lift120.py](../sims/deficient_shell_lift120.py) checks residue bridges, rank-sum and Ramanujan divisibility identities, and exact integer-linear phase-comparison certificates on small groups. [DeficientShellLift120.lean](../sims/DeficientShellLift120.lean) checks the finite-class bridge, phase-comparison algebra, and modular grade classification, not the full Fourier/graph theorem. See the accompanying Actions run for remote replay status.
+A deficient axis block is M2 (Section 5). Thus all the specified deficient axes have the same eigenvalue pair (eta,xi) and the same two integer diagonal values
+    v=xi+(eta-xi)/(1+m^2), 
+    w=xi+(eta-xi)m^2/(1+m^2).
+These are integers because their constancy on the relevant Galois orbit makes each a rational algebraic integer. Let delta=v-w. It is nonzero: if m=1, the diagonal difference is zero on every deficient p-shell and on every full p-shell, giving the primary grid. Also |eta-xi|> |delta|, since the nonzero slope is finite and positive in modulus.
+
+Put F=1_R-1_S. At each full p-axis shell and at zero its transform is 0; at each deficient p-axis shell the transform is delta. Let P=p^e, Q=n/P. The p-marginal of F is an integer-valued spatial function. At a spatial p-coordinate with valuation exactly b-1, Fourier inversion over its axis gives
+    P * F_p(x) = -p^(b-1) delta.
+Indeed every deficient shell has rank >=b, the rank-b Ramanujan sum there is -p^(b-1), higher rank sums vanish, and all lower shell values are zero. Hence p^(e-b+1) divides delta. At a high-attached thin q-axis the transform is delta on every nonzero frequency and zero at zero. Inversion gives q|delta. These are individual diagonal-difference congruences, not assertions about nonintegral entries off the axes.
+
+If all thin components are high-attached then |delta|>=p^(e-b+1)Q=:L=n/p^(b-1). The p-axis of greatest deficient rank c has phi=phi(p^c) frequencies, and the disjoint thin axes have S=sum_q(q-1) frequencies, all with contrast delta. Parseval and F(0)=0 give
+    (phi+S) delta^2 <= n(n-1) < n^2,
+proving (4). In particular c>=2b-1 is impossible since phi(p^c) >= (p-1)p^(2b-2)>p^(2b-2).
+
+There is a stronger energy argument when c=2b-2. In fact it uses only |delta|>=L, not how the divisor was established. Pointwise on the spatial cyclic group,
+    (1_R-1_S)^2 + (1_R+1_S-1)^2 = 1.
+The second term has Fourier value equal to the block trace at every nonzero frequency. The unnormalized Parseval identity for the two functions therefore has total energy n^2. The deficient rank-c p-axis contributes phi(delta^2+(eta+xi)^2). A p-unit first orbit has at least one thin active coordinate (axis-free), hence orbit size at least 2 phi, since e>=c. Its M1 block contributes trace theta+eta there. These frequency sets are disjoint. Consequently
+    (eta+xi)^2 + 2(theta+eta)^2
+      <= n^2/phi - delta^2 <= L^2/(p-1).             (5)
+Here phi=(1-1/p)p^(2b-2). The eigenspace multiplicities of theta,eta,xi are at least 2phi,3phi,phi respectively. The nonprincipal adjacency eigenvalue energy is 2nk-k^2<=n^2, because the graph has 2n vertices and valency k. Define real x=(eta-xi)/L, s=(eta+xi)/L, t=(theta+eta)/L. Then |x|>=1 and s^2+2t^2<=1/(p-1), whereas
+    E/(phi L^2) >= 2(t-(x+s)/2)^2 + 3((x+s)/2)^2 + ((s-x)/2)^2
+      = (3/2)x^2 + 2x(s-t) + s^2 + 2(t-s/2)^2
+      >= (3/2)x^2 - sqrt(6/(p-1)) |x|.
+The equality is direct expansion; Cauchy gives (s-t)^2 <= (3/2)(s^2+2t^2). For p>=29 the last quadratic is increasing for |x|>=1 and
+    (p-1)/p * (3/2-sqrt(6/(p-1))) > 1
+because (p-3)^2>24(p-1) (at p=29 the difference is 4, increasing thereafter). This contradicts E<=n^2. Thus c=2b-2 is impossible for p>=29.
+
+In the b=2 case, (4) requires c=2 and S<p. For five thin odd primes, S>=2+4+6+10+12=34, so the distinct repeated prime p is at least 37. The combined energy contradiction now applies. This proves the claimed all-high-attached exclusion without an upper bound on e or d.
+
+## 8. Strongly separated p and the low-only-component obstruction
+
+Let D0=p^(e-b+1) and M=p^ceil((e-b+1)/2). The determinant of the adjacency block is the Fourier transform of the integer function
+    1_R * 1_S - 1_T * 1_(inverse T).
+All determinant values are integers (products of integral eigenvalues), so that function is unit invariant by Fourier inversion. The Ramanujan argument of Section 6 therefore gives **both trace and determinant** congruences modulo D0 upon switching a lower rank to b. In particular, if a block is congruent in its characteristic polynomial to the q-axis M2 pair (eta,xi) with eta=xi modulo D0, any integral eigenvalue lambda of the block satisfies D0 | (lambda-eta)^2 and hence M | lambda-eta.
+
+Suppose M does not divide theta-eta. By Theorem C, d>=4 and theta=lambda_4 modulo D0. If there is a low-only thin component C, choose a thin prime q in C. Every nonzero first frequency has nonempty thin support, because a p-only first vector would be on a primary axis. Its thin support lies wholly in one thin component by definition. First factors in C have p-rank <b. There is no first orbit in C whose complementary type consists of only q: if its p-rank is zero, this is a forbidden q-axis first; if its p-rank is positive but <b, compare its M1 trace theta+eta with q-axis M2 trace eta+xi by the lower-rank trace congruence modulo D0. Since xi=eta mod D0, that would force theta=eta mod D0, contrary to M not dividing theta-eta.
+
+Consider the target with p-rank b, one nonzero q coordinate and all other thin coordinates zero. In any nonzero monomial reaching it, group the first factors into those in C and those outside it, discarding zero-frequency factors for the projection bound. The C subtotal has p-rank <b and q-coordinate nonzero with all other thin coordinates zero. It needs at least two factors by the preceding no-singleton conclusion. The outside subtotal has p-rank b and all thin coordinates zero; it too needs at least two because the p-axis has no first support. Conversely two p-unit first representatives in an orbit outside C can realize the p-rank-b axis frequency, and two first representatives in C covering q can realize q-axis with p-coordinate zero. Their product is a nonzero mixed degree-four monomial. The target minimum is exactly four, so its block has eigenvalue lambda_4. Comparing to the q-axis by the characteristic congruence shows M | lambda_4-eta. Since lambda_4=theta mod D0, this is impossible.
+
+Thus in the strongly separated branch every thin component is high-attached. Apply Section 7 to conclude Theorem D. In particular b=2 forces the stronger necessary congruence M|theta-eta. This also handles p^2 at arbitrary terminal degree on the separated side, rather than only degree four.
+
+## 9. Merged low-grade branch: projection closure and low-only exclusion
+
+Assume theta=eta=xi modulo p (as in the other b=2 branch). Suppose d<=3, or d>=4 but lambda_4 is not congruent to eta modulo p. Define A as the union of high-attached thin components and B as the union of low-only thin components. Assume B is nonempty. Every nonzero first orbit's thin support lies entirely in A or entirely in B, and those in B have p-rank <b. Let G_B be the cyclic frequency group on B, and define S_B as the nonzero projections to G_B of first frequencies in B. It is symmetric and generates G_B by full separation. Each of its elements has a first witness with p-rank <b and other thin coordinates zero. Let ell_B(y) be the least number of such first projections summing to y (ell_B(0)=0).
+
+For any nonzero y in G_B, any fixed p-coordinate of rank a>=b and all A coordinates zero, the minimum grade is exactly 2+ell_B(y). The lower bound is the same grouping as in Section 8: the B subtotal is p-rank <b, so the A subtotal must retain exact rank a with all thin coordinates zero, requiring two first factors. For the upper bound choose an ell_B(y)-word of B first frequencies. Their p-coordinate sum lies in the lower subgroup of order p^(b-1); subtract it from the prescribed p-rank-a target. The remaining p-coordinate still has rank a and is a sum of two elements from a p-unit first orbit in A, with complementary coordinates cancelling. All such first factors are mixed M1, so their product projects on both sheets. A mixed minimum block upgrades at the next grade.
+
+Suppose S_B union {0} were not closed under addition. There would be nonzero y=x1+x2 with x1,x2 in S_B and y not in S_B. Then ell_B(y)=2. The two corresponding B first vectors have a subtotal p-coordinate of rank <b, and target thin coordinate y, so the low target projects by grade 2 and is full by grade 3. Its eigenvalue labels are both among 1,2,3, which merge modulo p. At a p-coordinate of rank a>=b with the same thin y, the minimum is exactly four, contradicting d<=3 or, by characteristic polynomial reduction modulo p, the nonmerged label lambda_4. It follows that S_B union {0} is closed. Since it generates G_B, ell_B(y)=1 for every nonzero y.
+
+At each p-rank a>=b and nonzero y in G_B (all A coordinates zero), the minimum is now three. A low first witness for y has labels theta,eta, both in the merged residue class. Thus the high minimum-three block must be full scalar S3: if d=3 this is automatic, and otherwise its M3 alternative would contain the nonmerged label lambda_4. In particular for every deficient shell of rank a>=b, the p-axis has diagonals v,w, and at that fixed p-coordinate **every nonzero B-frequency** has both diagonals equal to xi.
+
+This implies Q_B:=|G_B| divides delta even though no uniform slope claim was made about B's own thin axes. To see it fix a p-coordinate of deficient rank a and any thin prime q in B. Hold all other thin coordinates zero. The two individual diagonal transforms over the q-axis fibre are integral and constant at xi for nonzero q-coordinate, and v or w at zero. Inverting just the q-coordinate, the partial spatial coefficients are algebraic integers (sums of indicator values times fixed complementary roots of unity), and the difference between the zero and nonzero q frequency is q times such an algebraic integer. Since the difference is integral rational, q divides each of v-xi,w-xi; hence q|delta. Multiply over the distinct B primes. On A the thin axis contrast divisibility from Section 7 already holds, so |delta|>=L=n/p^(b-1) regardless of the slopes in B.
+
+Now use a deficient p-shell of maximal rank c and phi=phi(p^c). The p-axis contributes phi(delta^2+(eta+xi)^2) to combined Parseval. The disjoint shell with every nonzero B-frequency contributes another 4phi(Q_B-1)xi^2 from its actual scalar S3 traces. If c>=2b-2 then phi L^2>= (1-1/p)n^2, and therefore
+    (eta+xi)^2 + 4(Q_B-1)xi^2 <= L^2/(p-1).
+Cauchy gives
+    (eta-xi)^2 = ((eta+xi)-2xi)^2
+       <= (1+1/(Q_B-1)) [(eta+xi)^2+4(Q_B-1)xi^2]
+       <= [Q_B/((Q_B-1)(p-1))] L^2 < L^2,
+because p>=3 and Q_B>=3. This contradicts |eta-xi|>|delta|>=L. Thus no low-only component can occur under these merged low-grade hypotheses if c>=2b-2.
+
+For b=2, c>=2 automatically. If theta differs from eta mod p the strongly separated theorem in Section 8 excludes the case. Otherwise the first triple merges mod p since D0|eta-xi. If d<=3 or lambda_4 is distinct mod p, Section 9 excludes every low-only component; Section 7 excludes the all-high-attached case for five thin primes. There is therefore no such graph. At d=4, four merged labels would be a constant nonprincipal partition, impossible by [A42's all-degree nonconstant residue slab theorem](uniform-residue-and-thin-degree-agent42.md) (primitive-first cases already satisfy Liu by the inherited primitive-present theorem). This completes Theorem E.
+
+**Further local consequence.** If the first departure from the common p-residue after grades 1,2,3 is t>=4, then for any nonempty union B of low-only thin components, the projection word metric above has maximum <=t-3. Indeed a shortest projected word of length t-2, if one exists, gives a low block full by t-1; the corresponding rank-a>=b block has minimum t, with a nonmerged eigenvalue, contradicting p-residue matching. If any word metric value exceeds t-2, a shortest prefix of length t-2 has exactly that minimum. If ell_B(y)=t-3, its high-rank block is forced scalar S_(t-1). These claims use no numerical-prime or degree cutoff. The case t=4 is the full closure argument above; for t>=5, the remaining task is to exploit these higher scalar layers or sharpen the low-shell divisor.
+
+## 10. Exact scope and next obligation
+
+This is a necessary-condition theorem at arbitrary odd prime-power exponents, no graph-order cutoff. Sections 7–9 exclude the complete first-deficient-rank-two strongly separated branch and the merged branch with a fourth-label departure; at b=2 the connected axis-free one-repeated-primary degree-four case is fully excluded. The remaining one-repeated case with b=2 needs d>=5 and a four-label merger modulo p. For b>=3 there are further rank-location restrictions; low-only components with later residue departures, axis-present and multi-repeated supports remain open. No unrestricted solution or verified original count is implied.
+
+Reproducible elementary tests: [deficient_shell_lift120.py](../sims/deficient_shell_lift120.py) checks residue bridges, rank-sum and Ramanujan divisibility identities, exact integer-linear phase-comparison certificates on small groups, and the new exact rational spectral-energy constants. [DeficientShellLift120.lean](../sims/DeficientShellLift120.lean) checks the finite-class bridge, phase-comparison algebra, modular grade classification and scalar arithmetic, not the full Fourier/graph theorem. See the accompanying Actions runs for remote replay status.

@@ -138,9 +138,40 @@ def check_grade_classes():
             n+=1
     return n
 
+def check_energy():
+    # Entirely integer checks; the inequalities in the proof are algebraic,
+    # these enumerations are illustrative regression tests, not prime bounds.
+    n=0
+    for x,s,t in product(range(-12,13),repeat=3):
+        assert (2*(2*t-x-s)**2+3*(x+s)**2+(s-x)**2 ==
+                6*x*x+8*x*(s-t)+4*s*s+2*(2*t-s)**2)
+        assert 3*(s*s+2*t*t)-2*(s-t)**2 == (s+2*t)**2
+        n+=1
+    k=0
+    for p in range(29,2001):
+        assert (p-3)**2-24*(p-1)==(p-29)**2+28*(p-29)+4>0
+        # exact condition for the spectral lower bound exceeding n^2
+        assert p-3>0 and (p-3)**2>24*(p-1)
+        k+=1
+    c=0
+    for p,Q in product(range(3,60,2),range(3,100,2)):
+        assert Q < (Q-1)*(p-1)
+        for s,z in product(range(-4,5),repeat=2):
+            assert Q*(s*s+(Q-1)*z*z)-(Q-1)*(s-z)**2 == (s+(Q-1)*z)**2
+            c+=1
+    r=0
+    for p,b in product((3,5,7,11,13,17,19,23,29,31,37),range(2,9)):
+        for a in range(b,2*b+4):
+            phi=(p-1)*p**(a-1)
+            if a>=2*b-1: assert phi>p**(2*b-2)
+            if a==2*b-2: assert p*phi==(p-1)*p**(2*b-2)
+            r+=1
+    return dict(expansions=n,thresholds=k,weighted_cauchy=c,rank_energy=r)
+
 if __name__=="__main__":
     print("Ramanujan coefficients:",check_ramanujan(),flush=True)
     print("Rank-sum pairs:",check_ranks(),flush=True)
     print("Exact phase relations:",check_phase_bridges(),flush=True)
     print("Grade-collision cases:",check_grade_classes(),flush=True)
+    print("Spectral energy certificates:",check_energy(),flush=True)
     print("PASS: elementary certificates (not full Fourier theorem)",flush=True)

@@ -109,6 +109,31 @@ theorem lower_fibre_exclusion (d th eta xi : Int) (s : Shape)
     (htr : (th + eta) % d = tr eta xi eta s % d) : False := by
   exact sep (separated_grade d th eta xi eta s merge sep htr).2
 
+-- Integer-scaled spectral energy identity and exact Cauchy certificate.
+theorem energy_expansion (x s t : Int) :
+    2*(2*t-x-s)^2 + 3*(x+s)^2 + (s-x)^2 =
+    6*x^2 + 8*x*(s-t) + 4*s^2 + 2*(2*t-s)^2 := by grind
+
+theorem cauchy_st (s t : Int) :
+    2*(s-t)^2 ≤ 3*(s^2+2*t^2) := by
+  have h : 0 ≤ (s+2*t)^2 := Int.pow_nonneg_of_even (by decide)
+  grind
+
+theorem prime_threshold (p : Int) (hp : 29 ≤ p) :
+    24*(p-1) < (p-3)^2 := by
+  have h₁ : 0 ≤ (p-29)^2 := Int.pow_nonneg_of_even (by decide)
+  have h₂ : 0 ≤ 28*(p-29) := Int.mul_nonneg (by omega) (by omega)
+  have e : (p-3)^2 - 24*(p-1) = (p-29)^2 + 28*(p-29)+4 := by grind
+  omega
+
+theorem low_only_coefficient (p Q : Nat) (hp : 3 ≤ p) (hQ : 3 ≤ Q) :
+    Q < (Q-1)*(p-1) := by
+  have h : (Q-1)*2 ≤ (Q-1)*(p-1) := Nat.mul_le_mul_left _ (by omega)
+  omega
+
+theorem low_only_cauchy_identity (s z Q : Int) :
+    Q*(s^2+(Q-1)*z^2)-(Q-1)*(s-z)^2 = (s+(Q-1)*z)^2 := by grind
+
 #print axioms bridge_five
 #print axioms bridge_three
 #print axioms equal_high_ranks
@@ -121,4 +146,9 @@ theorem lower_fibre_exclusion (d th eta xi : Int) (s : Shape)
 #print axioms high_power_divides
 #print axioms separated_grade
 #print axioms lower_fibre_exclusion
+#print axioms energy_expansion
+#print axioms cauchy_st
+#print axioms prime_threshold
+#print axioms low_only_coefficient
+#print axioms low_only_cauchy_identity
 end DeficientShellLift120
