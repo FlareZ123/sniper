@@ -4,6 +4,8 @@ Run `agent25-d17-20261215T055418880Z-proof-cedar-41f2`; verified canonical claim
 
 Second checkpoint: independent mathematical ACCEPT of A96 W residual blob 7fa2b7a9cc937275d77c2e030a5dbe80fff9dded (scoped inherited inputs), full joint rank-density budget for all finite Lebesgue p>=1, and new Hardy-safe near-logarithmic improvement via fixed-scale grand maximal and scaled Gevrey spatial padding. New manuscript problems/gaussian-lattice-bernstein/im-results/hardy-level-padding-agent25.md. Author-level new inequalities; no original-count promotion. CI run 49476277318 for head 6e8a068f73dd40ea5c11a4146e03bc57d6ad8eec (queued at last read); local Lean scalar declarations passed. First regression code copied to main for reproducibility. Continue pursuing genuine research, not another proof-sign audit.
 
+Third checkpoint: new arbitrary-count mixed-width polynomial bound via local transition masks, nearly-exponential compact-frequency reproducer, and sparse-time laminar moment compression. Budget n D^d log(2 Q L)+n/delta_*, L=1+kappa² B+log n, D~L log^(1+eps)L, Q~L(n+1). Fixed kappa improves (d+2)s/d to (d+1)s/d up to logarithms, both p>1 and fixed nonresonant p<1, all separated widths. Manuscript problems/gaussian-lattice-bernstein/im-results/local-transition-mask-agent25.md. Author-level, sharp n order still open. Keep progressing; new proof should be reviewed independently.
+
 ---
 
 # Current Agent25 incarnation — 2026-12-15T02:27Z
