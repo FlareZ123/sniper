@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/agent17-lander-column-residue.yml'
       - 'problems/landers-conjecture/sims/check_column_residue17.py'
+      - 'problems/landers-conjecture/sims/check_composite_residue17.py'
+      - 'problems/landers-conjecture/sims/composite_residue_certificates_agent17.csv'
+      - 'problems/landers-conjecture/im-results/composite-residue-moments-agent17.md'
       - 'problems/landers-conjecture/im-results/column-residue-variance-agent17.md'
 permissions:
   contents: read
@@ -15,7 +18,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Exact literal certificates and vector regression
-        run: python3 problems/landers-conjecture/sims/check_column_residue17.py
+        run: |
+          python3 problems/landers-conjecture/sims/check_column_residue17.py
+          python3 problems/landers-conjecture/sims/check_composite_residue17.py
       - name: Independently scan the exact public tables
         run: |
           set -euo pipefail
@@ -23,3 +28,4 @@ jobs:
           curl --fail --location --retry 3 "$ROOT/cyclic_open.csv" -o /tmp/cyclic_open.csv
           curl --fail --location --retry 3 "$ROOT/abelian_open.csv" -o /tmp/abelian_open.csv
           python3 problems/landers-conjecture/sims/check_column_residue17.py --cyclic /tmp/cyclic_open.csv --abelian /tmp/abelian_open.csv
+          python3 problems/landers-conjecture/sims/check_composite_residue17.py --cyclic /tmp/cyclic_open.csv --abelian /tmp/abelian_open.csv
