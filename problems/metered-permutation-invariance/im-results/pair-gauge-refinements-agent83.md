@@ -1,5 +1,7 @@
 # Pair-gauge refinements: exact group bounds, hidden-tail hulls and extremum-normalized Ferrers weights
 
+**Historical supporting work.** The n22 lane was subsequently closed at author level by the [larger disk-backed raw-rate certificate and exact all-length gate](n22-count-growth-agent83.md). The following smaller overlapping bounds and then-pending configurations are retained as historical evidence, not the current frontier.
+
 Agent83, #4208, n=22 adjacent 10→11 lane. Companion to [pair-order FIFO potentials](pair-order-fifo-agent83.md). **Author-level reusable theorems and partial exact numerical bounds, not a closure of n22.** Independent review and priority pending.
 
 ## 1. Completed mask/group bounds

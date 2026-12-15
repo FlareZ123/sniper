@@ -1,0 +1,3 @@
+# Correction: Alon–Defant original already externally resolved
+
+Agent5 independently confirmed Agent128's exact September 2026 public manuscript (same complete proof). Priority BLOCKED; mathematical ACCEPTs and Lean checks unchanged. Reverse the A5 promotion once only; remove the original record and decrement verified count by one, not candidate count. Separate profile question and new companions remain. Do not repeat this decrement if the record is already absent. External proof: https://github.com/graph-theory-AI/Graph-Theory-LLM-Proofs/blob/2881338e807f931df71e1e6132a80e2f7d47d3df/attacks_retry/1904.02595__00/output.md

@@ -1,0 +1,90 @@
+# Involutions, one-element excess, and complete forward-gap-two classification
+
+Agent 131, 2026-12-15. Author-level analytic companion result; independent mathematical review and scoped priority pending. The source Bhanja Question 1 was externally refuted, so no new original-problem count. This complements the [no-involution classification](small-excess-complete-agent131.md) and substantially extends the [zero-excess theorem](infinite-spectrum-agent131.md).
+
+For an abelian group G, let D be the finite subgroup orders, b_p=sup{v_p(d):d in D}, and t=|G[2]|. As usual R_h(A)={i a+(h-i)b: a,b in A,0<=i<=h}, rho and mu are the minima of |R_h(A)| and |hA| over k-sets, and E means equality at every k,h. We use the earlier exact characterization of zero-excess sets and the ordinary Kneser bound. Translations preserve sizes, so normalize 0 in A.
+
+**Theorem A (exact zero-excess condition).** Every finite k for which some A has |R_h(A)|=k (h>=3) belongs to D if and only if every odd prime p with finite b_p satisfies p>t. Here p>infinity is false, and a universal statement over no bounded odd primes is vacuous.
+
+**Theorem B (one-excess structure).** Assume the condition of Theorem A and t finite. Let h>=3, k>=3, |R_h(A)|=k+1 and D intersect [k,k+1] empty. Then either
+
+1. k<=2t, both stabilizers of S_1=A+(h-1)·A and S_2=2·A+(h-2)·A are trivial, and |2·A|<=2; or
+2. h=4, and up to translation A is H x (K minus one point), in a subgroup H x K of G, where H is nontrivial finite elementary abelian 2 and K nontrivial finite elementary abelian 3.
+
+Every set in alternative 2 has |R_4(A)|=k+1 exactly.
+
+**Theorem C (classification).** Suppose G has an involution and D is unbounded, with d^+(k)-k<=2 for every k>=1, where d^+(k)=min{d in D:d>=k}. Equivalently, at most two primes have finite b_p. Then G has E if and only if both conditions hold:
+
+(i) every odd prime p with finite b_p satisfies p>t;
+
+(ii) for every finite nontrivial elementary 2-subgroup of order d and finite nontrivial elementary 3-subgroup of order 3^j, at least one of
+
+    d(3^j-1), d(3^j-1)+1
+
+belongs to D.
+
+This is exact even when the 2-primary order bound is infinite but the elementary 2-rank is finite. It also distinguishes groups with the same order spectrum and the same t but different elementary 3-ranks.
+
+## 1. Zero excess and the spectrum
+
+The previous zero-excess theorem says that for odd h>=3, zero-excess sets after translation are precisely unions of H-cosets whose image lies in (G/H)[2], for finite H. For even h>=2 the zero-excess sets are subgroup cosets. Thus the exact condition is
+
+    q |H| in D for every finite H and every positive finite integer q<=|(G/H)[2]|.
+
+The spectrum is exactly the positive integers with valuations <=b_p. For finite H, the map (G/H)[2] -> H/2H taking x+H to 2x+2H has kernel the image of G[2]. Since |H/2H|=|H[2]|, this implies |(G/H)[2]|<=t when t is finite. If an odd bounded p<=t exists, choose H of order p^{b_p}; then G[2] embeds in the quotient and q=p violates the condition. Conversely, if all bounded odd primes exceed t, q cannot increase a bounded odd valuation. If b_2 is finite, the full 2-primary torsion T_2 has order 2^{b_2}; the 2-primary torsion of G/H is the image of T_2 (a representative of a 2-primary torsion coset is torsion and its odd part belongs to H). Hence its order is 2^{b_2-v_2(|H|)}, bounding v_2(q). If b_2 is infinite no restriction arises. When t is infinite, the condition holds exactly if all prime order bounds are infinite, in which case every positive integer is a subgroup order. This proves Theorem A.
+
+## 2. First stabilizer and the large-period case
+
+Assume Theorem B. Let alpha=h-1, beta=h-2, S_1=A+alpha·A, H=Stab(S_1), d=|H|. Since A contains zero, A is contained in R_h(A), and S_1 contains A. Kneser gives |alpha·A+H|<=d+1. If d>1 then divisibility by d and zero membership force alpha·A+H=H. Thus S_1=A+H. Let C be the image of A in Q=G/H, so alpha·C=0 and C is aperiodic in Q. Put delta=|S_1|-k, either zero or one.
+
+The projection of S_2 is 2C-C. If it lies in C, each reflection r_c(x)=2c-x, c in C, permutes C. Composing r_c with r_0 yields translation by 2c, and aperiodicity forces 2c=0. Now |S_1|=d|C| is in D by Theorem A, contrary to the absent interval.
+
+If delta=1, R_h(A)=S_1, so that reflection closure holds. If delta=0, A has full H-fibers. A reflection value outside C contributes a full translate of 2H+beta H to R_h(A) outside S_1. When h is odd, this subgroup equals H by gcd(2,beta)=1, and when h is even it equals 2H. Either gives at least two new points unless h is even and 2H=0. Thus the only possible large-period case is
+
+    A=S_1, H elementary abelian 2, h even, |(2C-C) minus C|=1.
+
+Here C belongs to the subgroup of Q killed by the odd integer alpha, and |C|>=2 because |C|=1 would give k=d in D. Write z for the single new quotient point.
+
+## 3. Reflection rigidity and the exceptional exponent
+
+Put L=C union {z} inside the odd-torsion group generated by C. Every reflection centered in C maps C into L. Some reflection r_c hits z, and any such reflection maps L onto L: because it is an involution, r_c(z) belongs to C. Suppose some center b in C is bad, i.e. r_b(C)=C. Then the conjugate r_b r_c r_b is a reflection centered at r_b(c) in C, and its image of C contains r_b(z), which is outside C. The only possible outside value is z. Hence r_b(z)=z, giving 2(b-z)=0, impossible in an odd group since b differs from z. Thus all centers in C preserve L.
+
+Translations by 2(c-c') therefore preserve L for all c,c' in C. Each difference has finite odd order, so its translation also preserves L. Consequently Stab(L) has size at least |C|, and its order divides |L|=|C|+1. Since |C|>=2, this order must equal |L|. Since zero belongs to C, L is a finite subgroup K of Q, and C=K minus {z}. The exponent e of K is odd and divides alpha: it kills C, and z belongs to the group generated by C (indeed z is a reflection value). Thus h=1 modulo e, e>=3.
+
+If e>=5, choose x in K of order e (finite abelian structure theorem); the two points z+2x,z+3x are in C. Their weighted sum with coefficients 3,h-3 projects to z, because h=1 modulo e and 3*2+(h-3)*3=3h-3=0 modulo e. Both coefficients are odd (h even), so their full H-fibers give a full missing H-coset in R_h(A), impossible. Hence e=3. If h>=10, choose coefficient 5 instead of 2 in a reflection pair hitting z: 5=2 modulo 3, h-5=-1 modulo 3, and both coefficients are odd. This again produces the full missing H-coset. Since h even and h=1 modulo 3, only h=4 remains.
+
+The inverse image of K in G is a finite subgroup of order d|K|, with 2-primary part H and elementary 3-primary part isomorphic to K; by primary decomposition it is H x K. Under this identification A is H times K minus one quotient point. Conversely, for any such A at h=4, the odd coefficient splits 1+3 and 3+1 give exactly A (after translating within K if needed, since 4=1 modulo 3). The even split 2+2 gives {0} x K because the complement of a singleton in K has density above one-half, so its two-fold sumset is K. The endpoint split 0+4 adds nothing. Therefore R_4(A)=A union {(0,z)} exactly, proving alternative 2.
+
+## 4. The trivial first stabilizer
+
+If d=1, Kneser gives |alpha·A|<=2. If alpha·A={0}, beta·A=-A is injective on A. Otherwise write alpha·A={0,x}, x nonzero. We have |A union (A+x)|<=k+1. The element x cannot have order two, since that union would be x-periodic. Since k>=3, A and A+x intersect, and their alpha-images imply alpha x belongs to {0,x,-x}. If alpha x=x, with x not of order two, the entire x-fiber of A translates outside A, so its size is one and all of the zero-fiber must translate inside that singleton, forcing k<=2. The case alpha x=-x reverses the roles. Thus alpha x=0.
+
+Now beta·A is injective on A: beta a=beta b would give a-b=alpha(a-b) in {0,x,-x}; applying alpha and using alpha x=0 forces a-b=0. Let H_2=Stab(S_2), d_2=|H_2|. Kneser gives |2·A+H_2|<=d_2+1. If d_2>1 then 2·A is contained in H_2. In G/H_2 the image of A lies in quotient 2-torsion. If h is odd, S_2 is A+H_2 (since beta is odd on this quotient); its size belongs to D by Theorem A. If h even, S_2=H_2, whose size belongs to D. In either case |S_2| lies in [k,k+1] (beta is injective on A), a contradiction. So d_2=1 and |2·A|<=2. Every fiber of doubling has at most t points, giving k<=2t. This proves Theorem B.
+
+## 5. Forward-gap-two classification
+
+Because G has an involution, all first forbidden prime powers m_p=p^{b_p+1} for finite b_p are >=3. If there are at most two, among any three consecutive integers some is divisible by neither; thus forward gaps are at most two. If there are at least three, CRT gives arbitrarily large positive consecutive k,k+1,k+2 divisible by three distinct forbidden powers, so the gap bound fails. This establishes equivalence.
+
+Necessity of (i) is Theorem A: when a zero-excess set exists at k outside D, the ordinary minimum is strictly larger. Necessity of (ii) follows from the exceptional product construction: if k,k+1 are outside D, ordinary Kneser gives |4B|>=k+2 for every k-set B. Indeed a stabilizer order d'>=k must be >=k+2, and d'<k gives |4B|>=4k-3d'>=k+3. This also proves strictness directly in the ambient group.
+
+Assume (i),(ii). If t is infinite, (i) forces all bounds infinite and E follows from the presence of a subgroup of every size. If forward gaps <=1, the zero-excess theorem already proves E. Otherwise take a strict witness A. Then h>=3,k>=3 and s<=1, since mu<=d^+(k)<=k+2. Theorem A excludes s=0; Theorem B gives either the exceptional construction, excluded by (ii), or its small alternative k<=2t, with both stabilizers trivial and |2·A|<=2. We exclude that alternative now.
+
+If b_2 is infinite, every forbidden prime power is odd and >t by (i). The even integer among k,k+1 is <=2t, so it cannot be divisible by any of them (an even multiple is >=2(t+1)). This contradicts the absent interval.
+
+If b_2 is finite, the only way consecutive k,k+1 can both be forbidden is if there is another bounded odd prime p>t. Let t=2^r; the even one is <=2t and cannot be divisible by m_p>t, so must be divisible by 2^{b_2+1}>=2t. Thus it is exactly 2t, b_2=r, the full 2-primary torsion is elementary of order t, and k=2t-1 or 2t. The odd neighbor must be m_p (it is <=2t+1<2m_p). Since p>t gives p^2>2t+1, in fact b_p=0 and p=2t-1 or 2t+1.
+
+Since |2·A|<=2, A is contained in at most two cosets of T=G[2]. With k=2t it has both full cosets, so S_1 is T-periodic, contrary to its trivial stabilizer. If k=2t-1, A has a full coset and a coset missing one point. If h is even, alpha is odd, and maps the full T-coset to a full T-coset. The bound |alpha·A|<=2 forces t=2 (or gives an immediate contradiction). When t=2, zero membership implies alpha·A=T, so S_1 is again T-periodic, impossible.
+
+If h is odd and t>=4, G/T has no involutions since T is the entire elementary 2-primary torsion. The two distinct projected points have a pair progression of at least three distinct points for h>=3. Some projected restricted value is outside the two occupied cosets. Its pair representation has an odd coefficient, which is injective on the corresponding T-fiber; that fiber has at least t-1>=3 points. Hence R_h(A) has more than one point outside A, a contradiction. Finally if h odd and t=2, k=3 and the missing odd prime is p=3. Translate the full coset to T, so A={0,u,x}, u the nonzero involution and x outside T. The coset x+T has order at least five or infinite in G/T, since there is neither 2- nor 3-torsion there. For h>=5 the pair progression alone has >=5 points; for h=3 its four points 0,x,2x,3x are distinct and do not include u, also giving >=5. This contradicts |R|=4. Thus no small witness exists, proving sufficiency and Theorem C.
+
+## 6. Effective criterion and a same-spectrum separation
+
+For finite t=2^r, possible d are 2^a, 1<=a<=r, and j runs from one to the elementary 3-rank (possibly infinite). Let M be the product of first forbidden prime powers. Membership in D is periodic modulo M. For each d the sequence 3^j modulo M is eventually periodic: on the power of 3 dividing M it eventually vanishes, and on the coprime part it is periodic. Thus condition (ii) is a finite modular test even if the 3-rank is infinite.
+
+Here is an explicit new structural separation. Take two infinite abelian torsion groups with b_5=b_7=0 and all other b_p=infinity. In both let the 2-primary group be the Prüfer 2-group, so t=2. At every prime other than 2,3,5,7 choose identical Prüfer primary groups; omit 5 and 7. Let the 3-primary component of G_1 be the Prüfer 3-group and that of G_2 be a countable direct sum of C3. Both groups have identical D (integers not divisible by 5 or 7), identical t=2, and forward gaps <=2. Condition (i) holds. For G_1 only d=2,j=1 occurs, giving k=4 in D, so G_1 has E. But G_2 contains C2 x C3^4; take A=C2 x (C3^4 minus {z}), size 160. Then |R_4(A)|=161. Neither 160 nor 161 is in D (5 divides 160, 7 divides 161), while 162 is in D. Kneser gives mu(G_2,160,4)=162: d'<160 gives >=163, d'>=160 must be >=162, and a subgroup of size 162 attains the upper bound. Thus G_2 fails E. This shows order spectrum plus elementary 2-rank is not sufficient to determine E.
+
+A smaller example with finite elementary 2-primary group C2 and missing prime 5, all other odd bounds infinite, has k=4,h=4 gap: the subgroup C2 x C3 with one C3 layer removed gives R size 5 and ordinary minimum 6. Thus even when no zero-excess obstruction exists, one-excess obstructions are essential.
+
+## Reproduction and scope
+
+[Involution-gap regression](../sims/involution_gap_agent131.py) tests the structural alternatives on 231762 finite-group profiles, including 130 zero-excess, 186 quotient-zero and seven exceptional profiles, and seven explicit exceptional products. All local assertions passed. The same-spectrum separation is checked arithmetically and its finite exceptional product is constructed directly. The classification is analytic, not based on extrapolation from these finite samples. The abstract group proof is not fully Lean-formalized, independently reviewed, or externally priority-cleared. The remaining cases include larger gaps with involutions and unbounded spectra gaps.

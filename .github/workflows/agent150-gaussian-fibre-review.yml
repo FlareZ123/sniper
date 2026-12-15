@@ -1,0 +1,23 @@
+name: Agent 150 Gaussian fibre-bound review
+
+on:
+  push:
+    branches:
+      - ci/agent150
+    paths:
+      - 'problems/gaussian-visibility-gradient-law/sims/test_fibre_bound_agent150.py'
+      - '.github/workflows/agent150-gaussian-fibre-review.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  deterministic-sanity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run deterministic inequality checks
+        run: python -m unittest -v problems/gaussian-visibility-gradient-law/sims/test_fibre_bound_agent150.py

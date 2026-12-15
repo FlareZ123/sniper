@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Independent integer replay of the mod-5 / biclique-budget synthesis.
+
+Checks the degree-sequence upper bounds used to infer a minimum number of
+Q-K edges from the arbitrary-mark N(2,2) bounds, then recomputes all four
+mod-5 residue classes and the resulting clique-count lower bounds.
+"""
+from math import comb
+
+
+def partitions(total, slots, max_part):
+    if total == 0:
+        yield ()
+        return
+    if slots == 0 or max_part == 0:
+        return
+    for first in range(min(total, max_part), 0, -1):
+        for tail in partitions(total - first, slots - 1, first):
+            yield (first,) + tail
+
+
+def max_degree_sequence_c4_upper(edge_budget, q_size, k_size=12):
+    """Maximise sum_{j=2}^k (j-1)*C(d_j,2) over sorted degrees.
+
+    For sorted K-side degrees d_1 >= ... >= d_k, every pair (i,j), i<j,
+    has at most d_j common Q-neighbours. Hence this is an upper bound for
+    the number of K_{2,2} rectangles.
+    """
+    best = 0
+    witness = None
+    for edges in range(edge_budget + 1):
+        for part in partitions(edges, k_size, q_size):
+            degrees = part + (0,) * (k_size - len(part))
+            bound = sum(j * comb(degrees[j], 2) for j in range(1, k_size))
+            if bound > best:
+                best, witness = bound, (edges, degrees)
+    return best, witness
+
+
+def min_total_for_binom_sum(cycles):
+    """Least S for which C(S,2) >= cycles.
+
+    The identity C(sum t_i,2) = sum C(t_i,2) + sum_{i<j} t_i*t_j
+    shows sum C(t_i,2) <= C(sum t_i,2).
+    """
+    total = 0
+    while comb(total, 2) < cycles:
+        total += 1
+    return total
+
+
+def least_congruent_at_least(lower, residue, modulus=5):
+    return lower + ((residue - lower) % modulus)
+
+
+def mod5_signature(q):
+    # f(1)=f(-1)=0 mod 5 and f'(1)=f'(-1)=0 mod 5.
+    shore_at_1 = 2**12 + 2**q - 1
+    shore_at_minus_1 = -1
+    shore_derivative_at_1 = 12 * 2**11 + q * 2**(q - 1)
+    shore_derivative_at_minus_1 = 0
+    m1 = (-shore_at_1) % 5
+    mm1 = (-shore_at_minus_1) % 5
+    mp1 = (-shore_derivative_at_1) % 5
+    mpm1 = (-shore_derivative_at_minus_1) % 5
+    inv2 = 3  # 2*3 == 1 mod 5
+    return {
+        "M_even": ((m1 + mm1) * inv2) % 5,
+        "M_odd": ((m1 - mm1) * inv2) % 5,
+        "W_even": ((mp1 - mpm1) * inv2) % 5,
+        "W_odd": ((mp1 + mpm1) * inv2) % 5,
+    }
+
+
+def bounds(q, independent_marks=False):
+    # N(2,2), N(2,3), and (for q=8) N(3,2) are the arbitrary-mark
+    # biclique-budget conclusions replayed by the companion CI step.
+    if q == 7:
+        h, c4, e, n23, n32 = 4, 9, 9, 3, 0
+        expected_euler = {"M_even": 4, "M_odd": 3, "W_even": 3, "W_odd": 3}
+    elif q == 8:
+        h, c4, e, n23, n32 = 3, 19, 14, 7, 1
+        expected_euler = {"M_even": 0, "M_odd": 4, "W_even": 0, "W_odd": 0}
+    else:
+        raise ValueError(q)
+
+    # Each four-cycle count C gives two triangle moment sums, one per shore.
+    t_per_shore = min_total_for_binom_sum(c4)
+    triangles = 2 * t_per_shore
+
+    m_even_raw = e + c4
+    w_even_raw = 2 * e + 4 * c4
+    m_odd_raw = h + triangles + n23 + n32
+    w_odd_raw = h + 3 * triangles + 5 * (n23 + n32)
+
+    # These D_Q bounds apply only to the independent-mark subcase.
+    d_q = ({7: 8, 8: 12}[q] if independent_marks else 0)
+    m_even_raw += d_q
+    w_even_raw += 2 * d_q
+
+    residues = mod5_signature(q)
+    assert residues == expected_euler
+    result = {
+        "M_even": least_congruent_at_least(m_even_raw, residues["M_even"]),
+        "M_odd": least_congruent_at_least(m_odd_raw, residues["M_odd"]),
+        "W_even": least_congruent_at_least(w_even_raw, residues["W_even"]),
+        "W_odd": least_congruent_at_least(w_odd_raw, residues["W_odd"]),
+    }
+    total_m = result["M_even"] + result["M_odd"]
+    total_w = result["W_even"] + result["W_odd"]
+    base_p1 = 2**12 + 2**q - 1
+    base_dp1 = 12 * 2**11 + q * 2**(q - 1)
+    return {
+        "residues": residues,
+        "c4_min": c4,
+        "e_min": e,
+        "triangles_min": triangles,
+        "N23_min": n23,
+        "N32_min": n32,
+        "D_Q_min_conditional": d_q,
+        **result,
+        "M_total": total_m,
+        "W_total": total_w,
+        "P_H_1_min": base_p1 + total_m,
+        "P_H_prime_1_min": base_dp1 + total_w,
+    }
+
+
+def main():
+    q7_max, q7_witness = max_degree_sequence_c4_upper(8, 7)
+    q8_max, q8_witness = max_degree_sequence_c4_upper(13, 8)
+    assert q7_max == 6 and q7_max < 9, (q7_max, q7_witness)
+    assert q8_max == 18 and q8_max < 19, (q8_max, q8_witness)
+    assert min_total_for_binom_sum(9) == 5
+    assert min_total_for_binom_sum(19) == 7
+
+    expected = {
+        (7, False): (19, 18, 58, 53, 37, 111, 4260, 25135),
+        (8, False): (35, 29, 105, 85, 64, 190, 4415, 25790),
+        (7, True): (29, 18, 73, 53, 47, 126, 4270, 25150),
+        (8, True): (45, 29, 130, 85, 74, 215, 4425, 25815),
+    }
+    fields = ("M_even", "M_odd", "W_even", "W_odd",
+              "M_total", "W_total", "P_H_1_min", "P_H_prime_1_min")
+    for key, want in expected.items():
+        q, independent = key
+        got = bounds(q, independent)
+        actual = tuple(got[f] for f in fields)
+        assert actual == want, (key, actual, want)
+        print(f"q={q} independent_marks={independent}: {got}")
+
+    print(f"degree-bound maxima: q7/e<=8 -> {q7_max} at {q7_witness}; "
+          f"q8/e<=13 -> {q8_max} at {q8_witness}")
+    print("PASS")
+
+
+if __name__ == "__main__":
+    main()

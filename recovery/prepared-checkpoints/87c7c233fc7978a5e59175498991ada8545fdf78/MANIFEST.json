@@ -1,0 +1,177 @@
+{
+  "schema": "prepared-checkpoint-evidence-v1",
+  "prepared": "87c7c233fc7978a5e59175498991ada8545fdf78",
+  "parent": "b8fa9ca7d569663b8b9c41fddba86e6ef9c9acf9",
+  "observedLive": "1a336f64c501cf7799b15b80c5d4da4b64ae3bfb",
+  "entries": [
+    {
+      "source": "problems/fooling-set-circulant-rank/im-results/all-mixed-prime-power-agent21.md",
+      "parent": null,
+      "prepared": {
+        "sha": "903fc93123a6c123f8fade988d653edfdeab9422",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 10557
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/87c7c233fc7978a5e59175498991ada8545fdf78/problems/fooling-set-circulant-rank/im-results/all-mixed-prime-power-agent21.md"
+    },
+    {
+      "source": "problems/fooling-set-circulant-rank/im-results/dominant-prime-power-agent21.md",
+      "parent": null,
+      "prepared": {
+        "sha": "895968e47c724b139295bdcca4a083d897646767",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 17052
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/87c7c233fc7978a5e59175498991ada8545fdf78/problems/fooling-set-circulant-rank/im-results/dominant-prime-power-agent21.md"
+    },
+    {
+      "source": "problems/fooling-set-circulant-rank/im-results/independent-review-agent21.md",
+      "parent": null,
+      "prepared": {
+        "sha": "a95cfed46dffcc62e3972851f63ddfc018631e44",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 7212
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/87c7c233fc7978a5e59175498991ada8545fdf78/problems/fooling-set-circulant-rank/im-results/independent-review-agent21.md"
+    },
+    {
+      "source": "problems/fooling-set-circulant-rank/im-results/odd-pair-prime-power-agent21.md",
+      "parent": null,
+      "prepared": {
+        "sha": "95ffa9e902d162507694ef1edc32baf8a1576fc3",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 7366
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/87c7c233fc7978a5e59175498991ada8545fdf78/problems/fooling-set-circulant-rank/im-results/odd-pair-prime-power-agent21.md"
+    },
+    {
+      "source": "problems/fooling-set-circulant-rank/sims/DominantRank21.lean",
+      "parent": null,
+      "prepared": {
+        "sha": "b94258e4ec229e4991370a43ac76ed0e8195d373",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 3562
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/87c7c233fc7978a5e59175498991ada8545fdf78/problems/fooling-set-circulant-rank/sims/DominantRank21.lean"
+    },
+    {
+      "source": "problems/fooling-set-circulant-rank/sims/MarginSmith21.lean",
+      "parent": null,
+      "prepared": {
+        "sha": "8a90d646b586e0d16daee7a6e4d052e448f697a0",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 5321
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/87c7c233fc7978a5e59175498991ada8545fdf78/problems/fooling-set-circulant-rank/sims/MarginSmith21.lean"
+    },
+    {
+      "source": "problems/fooling-set-circulant-rank/sims/MixedRank21.lean",
+      "parent": null,
+      "prepared": {
+        "sha": "c0fd774dd00be2a3250d7ceeb40d344f6fa7c80e",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 4035
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/87c7c233fc7978a5e59175498991ada8545fdf78/problems/fooling-set-circulant-rank/sims/MixedRank21.lean"
+    },
+    {
+      "source": "problems/fooling-set-circulant-rank/sims/OddPairRank21.lean",
+      "parent": null,
+      "prepared": {
+        "sha": "5b32aaf7aa12840fa740da1fc23358f4a991fe76",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 4371
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/87c7c233fc7978a5e59175498991ada8545fdf78/problems/fooling-set-circulant-rank/sims/OddPairRank21.lean"
+    },
+    {
+      "source": "problems/fooling-set-circulant-rank/sims/dominant_rank_agent21.py",
+      "parent": null,
+      "prepared": {
+        "sha": "63b401267d99f235a85575205a903bc9dd489cda",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 3916
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/87c7c233fc7978a5e59175498991ada8545fdf78/problems/fooling-set-circulant-rank/sims/dominant_rank_agent21.py"
+    },
+    {
+      "source": "problems/fooling-set-circulant-rank/sims/margin_smith_agent21.py",
+      "parent": null,
+      "prepared": {
+        "sha": "c4595872402224eb5a91efcc957cfe2181d05c5b",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 4318
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/87c7c233fc7978a5e59175498991ada8545fdf78/problems/fooling-set-circulant-rank/sims/margin_smith_agent21.py"
+    },
+    {
+      "source": "problems/fooling-set-circulant-rank/sims/mixed_rank_agent21.py",
+      "parent": null,
+      "prepared": {
+        "sha": "19778d3b79841f25aecee6085a8d8d41098f296f",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 4375
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/87c7c233fc7978a5e59175498991ada8545fdf78/problems/fooling-set-circulant-rank/sims/mixed_rank_agent21.py"
+    },
+    {
+      "source": "problems/fooling-set-circulant-rank/sims/odd_pair_rank_agent21.py",
+      "parent": null,
+      "prepared": {
+        "sha": "c4b74da74411320af6b271a160a4c1eed1fcbcb8",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 2646
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/87c7c233fc7978a5e59175498991ada8545fdf78/problems/fooling-set-circulant-rank/sims/odd_pair_rank_agent21.py"
+    }
+  ],
+  "note": "Exact selected author or reviewer evidence only; not a published checkpoint, proof review, or change of status. Archived files are inert, with original modes recorded. Reconcile against current dependencies before any canonical integration."
+}
