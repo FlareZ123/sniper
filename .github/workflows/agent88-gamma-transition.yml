@@ -1,0 +1,46 @@
+name: Agent88 Gamma transition exact arithmetic
+on:
+  push:
+    branches:
+      - ci/agent88
+    paths:
+      - '.github/workflows/agent88-gamma-transition.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/qi-li-gamma-monotonicity-transition/im-results/all-parameter-critical-points-agent88.md'
+      - 'problems/qi-li-gamma-monotonicity-transition/sims/GammaTransition88.lean'
+      - 'problems/qi-li-gamma-monotonicity-transition/sims/gamma_threshold_agent88.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/qi-li-gamma-monotonicity-transition/im-results/all-parameter-critical-points-agent88.md
+            problems/qi-li-gamma-monotonicity-transition/sims/GammaTransition88.lean
+            problems/qi-li-gamma-monotonicity-transition/sims/gamma_threshold_agent88.py
+          sparse-checkout-cone-mode: false
+      - name: Verify pinned proof and certificate bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "revision $(git rev-parse HEAD)"
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          test "$(git hash-object problems/qi-li-gamma-monotonicity-transition/im-results/all-parameter-critical-points-agent88.md)" = a7b39620469808b57a3b5458ccd0afa775532b3c
+          test "$(git hash-object problems/qi-li-gamma-monotonicity-transition/sims/GammaTransition88.lean)" = e30665c8ca15693bd74ba4b8ae1c9b0f12dcc25d
+          test "$(git hash-object problems/qi-li-gamma-monotonicity-transition/sims/gamma_threshold_agent88.py)" = 3e1af330dc1b869af1bf2a10524b5fe28ef0b113
+      - name: Exact rational contact enclosure
+        run: python3 -u problems/qi-li-gamma-monotonicity-transition/sims/gamma_threshold_agent88.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean compile and kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/qi-li-gamma-monotonicity-transition/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o GammaTransition88.olean GammaTransition88.lean
+          LEAN_PATH=. leanchecker GammaTransition88
