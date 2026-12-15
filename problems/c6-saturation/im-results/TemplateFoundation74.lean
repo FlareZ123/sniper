@@ -113,10 +113,10 @@ theorem nonleaf_A_large (d s : Int) (hd : 3 <= d) (hs : 1 <= s)
 theorem leafed_A_large (d s : Int) (hd : 3 <= d) (hs : 1 <= s)
     (h : 5 <= d \/ 2 <= s) : s <= 4*d+14*s-30 := by omega
 
-theorem leafed_A_small_with_low_A (d : Int) (_hd : 3 <= d) :
+theorem leafed_A_small_with_low_A (d : Int) (hd : 3 <= d) :
     1 <= 9*(d+1)-30-5*(d-2) := by omega
 
-theorem clean_far_charge (d r s : Int) (hd : 3 <= d) (hr : 0 <= r)
+theorem clean_far_charge (d r s : Int) (_hd : 3 <= d) (hr : 0 <= r)
     (hs : 0 <= s) (hu : r+s <= d)
     (h : 5 <= d \/ (d = 4 /\ 1 <= r) \/ (d = 3 /\ r = 3)) :
     1 <= 6*d-24+3*r /\ s <= 6*d-24+3*r := by omega
