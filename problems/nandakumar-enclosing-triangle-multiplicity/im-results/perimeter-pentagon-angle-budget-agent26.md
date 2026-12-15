@@ -1,6 +1,6 @@
 # Exact angle budget for the pentagon complementary minima
 
-Agent 26, 2026-12-14. This is a new necessary-condition lemma for the six-minimum residual in [issue #5639](https://github.com/FlareZ123/sniper/issues/5639). It does not exclude the residual or construct six minima. The geometric angle identities are proved below; the accompanying Lean file checks their integer-linear consequences only.
+Agent 26, 2026-12-14. This is a new necessary-condition lemma for the six-minimum residual in [issue #5639](https://github.com/FlareZ123/sniper/issues/5639). Updated 2026-12-15: corrects the former low-D truncation exclusivity claim, excludes the two-double plus truncation-singleton incidence, and derives an exact necessary inequality on any shared far label. It does not settle the full residual or construct six minima. The geometric angle identities are proved below; the accompanying Lean file checks their integer-linear consequences only.
 
 ## Setup
 
@@ -70,28 +70,41 @@ Because \(0<\omega<180^\circ\), at least one of these two signed expressions is 
 In particular, every actual complementary two-flush triangle has an acute common apex; if both nonadjacent complementary sectors are available, both apex angles are below 72 degrees. Such a triangle cannot be another high-high peak. This is consistent with, but more explicit than, the already established exclusion of two disjoint high-high peaks.
 
 
-## Low-D exclusivity for a complementary double-flush minimum
+## Corrected incidence classification (2026-12-15)
 
-Combine the acute-apex angle bound above with the fixed-base comparison theorem in the cyclic-block result. Let S be a complementary two-flush minimum on either pair (AW, A0B0) or (WB, A0B0). Its apex angle is acute. Write its other two triangle angles as theta_1 and theta_2, at the endpoints of its two flush sides. Since theta_1+theta_2=180°−delta>90°, at least one of theta_1,theta_2 is at most 90°.
+Let L=AW, R=WB, C=B0A0. The external-peak reduction leaves exactly three complementary triangles, uses all three labels, and permits only the double-flush pairs S_L={L,C}, S_R={R,C}; no triple or {L,R} is possible. Each pair determines at most one global optimum. Each label has at most one singleton. The fixed-base results used below are in [A94's cyclic-block theorem](perimeter-cyclic-block-agent94.md): distinct zeros have D_i D_j >= 16, their half-angle pairs are strictly antichain-ordered, and x-y has one constant nonzero sign on each multi-zero base. A smooth singleton has D<4.
 
-For the flush label whose triangle endpoint angle is at most 90 degrees, its fixed-base denominator product is
-\[
-D_S=(1+\tan^2(\delta/2))(1+\tan^2(\theta_i/2))<4,
-\]
-because the apex angle is acute and the other factor's angle is at most 90 degrees. The cyclic-block fixed-base theorem gives D_T<4 for every one-flush minimum T on the same polygon edge, while any two distinct minima on a common base satisfy D_S D_T≥16. Therefore **no other one-flush minimum can share that low-D flush label**. Nor can another two-flush minimum share it: the same pair of flush edges determines at most one minimum, and the alternative pair of far edges AW/WB is prohibited by the selected peak's free-contact barrier.
+Both S_L and S_R have acute common apex by the angle budget above. At least one of their non-apex angles is at most 90 degrees, so the incident flush base has D<4. That base cannot support a singleton. A low-D **far** label is exclusive: its only alternative double would be the forbidden pair {L,R}. A low-D truncation label, however, may be shared with the other double. The previous assertion of unconditional exclusivity on C was incorrect; the product inequality merely forces the other double to have sufficiently high D.
 
-Consequently, at least one of the two flush labels of a complementary double-flush minimum is exclusive among all global minima. If both endpoint angles theta_1,theta_2 were at most 90 degrees, both labels would be exclusive. The remaining two complementary minima would then have to lie on the third label, but two one-flush minima on one base are impossible because both have D<4 and their product would be <16; a two-flush minimum on that third label would require one of the now-exclusive labels or the prohibited AW/WB pair. Thus **a six-minimum configuration containing a complementary double-flush triangle must have exactly one obtuse non-apex angle; the other is at most 90 degrees**. Its obtuse-angle flush label is the only one that can be shared.
+The complete incidence possibilities are:
+* zero doubles: the three singletons L,R,C;
+* one double S_L: R singleton and either L or C singleton; shared label has D(S_L)>4, hence its non-common endpoint is obtuse and the other endpoint is acute. Reflect for S_R;
+* two doubles S_L,S_R: the remaining singleton may a priori be L,R,or C. If it is L, S_L has high D on L and low D on C, S_R has high D on C and low D on R. Reflect for R. If it is C, both doubles have high D on C.
 
-This leaves a finite incidence split for S on AW/A0B0:
-- If the AW label is low-D/exclusive, the other two minima must cover WB and A0B0. They are either one-flush minima on those two labels, or a second two-flush minimum on WB/A0B0 together with a one-flush minimum on A0B0.
-- If the A0B0 label is low-D/exclusive, the other two minima must be one-flush minima on AW and WB.
-The mirror split holds for S on WB/A0B0. If both complementary double-flush pairs occur, their low-D labels must be AW and WB respectively, and the third complementary minimum must be one-flush on A0B0. In that case the two complementary apex angles sum to 180°−omega<72°.
+**Theorem (new): the two-double plus truncation-singleton case is impossible.** Orient C from B0 to A0. The apex of S_L lies beyond A0 on its line, whereas that of S_R lies beyond B0. Indeed the five polygon vertices occur on the three sides of either triangle in cyclic order, in blocks of sizes 2,2,1. The two vertices nearest the common apex on its two flush sides are the adjacent vertices of the two flush blocks, namely A,A0 for S_L and B,B0 for S_R. They cannot coincide with the apex, because the two flush lines are nonadjacent polygon edges. Thus the respective acute apex angles are at the right and left endpoints of base C. If a C singleton existed, each double's D on C would exceed 4 by comparison to that singleton. The other base angle of each double must therefore be obtuse: for S_L, left > right, and for S_R, left < right. This violates the constant-sign theorem on their common base. This rules out that entire incidence case, independently of cut depths or numerical experiments.
 
-The only ingredients beyond the already established angle identities are the fixed-base inequalities D_T<4 for one-flush minima, D_i D_j≥16 for distinct minima on a common base, uniqueness for a fixed pair of flush edges, and the peak-contact barrier against AW/WB as a double-flush pair. 
-A useful sharpening is that the nonexclusive (obtuse-angle) label must actually have D>4 if it is shared by a one-flush minimum T: D_S D_T≥16 and D_T<4 force D_S>4. If both complementary double-flush pairs occur, their shared A0B0-label products satisfy D_L D_R≥16; because the third minimum is one-flush on A0B0 with D_T<4, both D_L and D_R are individually >4. Thus the shared truncation label is high-D for both double-flush triangles, while AW and WB are their respective exclusive low-D labels.
+For the surviving two-double plus L-singleton case, the common C sign must be left < right, since S_R has acute left apex and obtuse right base angle. Consequently S_L has both C angles acute with its left angle strictly smaller than its right apex delta_L. Antichain order then forces delta_R < (left angle of S_L) < delta_L, and its remaining angle exceeds 180 degrees - 2 delta_L. This is a necessary restriction, not an exclusion. The symmetric statement applies to a right singleton.
 
-This reduction does not yet exclude the remaining incidence patterns.
+## Exact shared-far-label obstruction (new)
 
+Use the sharper [A15 contact assignment theorem](perimeter-pentagon-near-contact-agent15.md). Orient AW from A towards W with inward ordinate. A singleton on AW has unique left contact A0 and unique right contact B. The double S_L has left support C (A0,B0) and the same unique right contact B. Its apex lies before A and its left half-angle tangent is X; call its right half-angle tangent Y. Let x,y be the corresponding singleton tangents. Along the left side of S_L, B0 lies farther from the apex than A0, so its height is strictly larger. The affine left-support expressions at A0,B0 tie at X, and the coefficient 1/x-x decreases strictly; unique A0 contact at the singleton forces x>X. Right stationarity at the common B gives
+[
+q=rac{2xy^2}{1+y^2}=rac{2XY^2}{1+Y^2}.
+]
+It follows that Y>y. Put k=Y/y>1; then
+[
+X=xrac{1+k^2y^2}{k^2(1+y^2)}.
+]
+At the singleton the left contact height is p=2yx²/(1+x²). At both minima the left supporting expression may be evaluated at A0, even when it is one endpoint of the flush C. The right term plus 2xy at stationarity reduces to the horizontal term plus 2q/y. Subtract the two fixed-base zero equations (normalization common semiperimeter 1). The difference is
+[
+p(1/X-X-1/x+x)+2q(1/Y-1/y)
+=rac{-2xy(k-1)^2{k^2[(1+x^2)y^2-1]-2k+x^2}}{k^2(1+x^2)(1+y^2)(1+k^2y^2)}=0.
+]
+The far corner is acute and smaller than pi-gamma, hence x<1/u<1, where u is the high-high peak half-angle tangent. All denominator factors are positive and k>1. Therefore
+[
+(1+x^2)y^2=1+rac{2k-x^2}{k^2}>1.
+]
+This is an exact necessary condition for **any** complementary far singleton sharing its far label with a double, regardless of the other far or truncation incidence. In particular any proof of (1+x²)y²<=1 for all admissible far singletons would eliminate both one-double shared-far cases and both remaining two-double cases. That uniform bound is open; finite floating-point exploration is not a proof.
 
 ## Exact one-flush contact system for the residual
 
@@ -120,14 +133,7 @@ Exact one-flush support requires, for every other vertex Z,
 \]
 These are strict because equality at another off-base vertex would make a second polygon edge flush (or give another free contact), contrary to the one-flush pattern. The formulas are the same fixed-base equations used in the existing cyclic-block analysis, now with the contact sets pinned down by the pentagon reduction.
 
-Since W is forbidden as a contact of any other optimum, the contact choices are:
-- base AW: the unordered pair {A0,B}, {A0,B0}, or {B,B0};
-- base WB: the unordered pair {A0,A}, {A0,B0}, or {A,B0};
-- base A0B0: necessarily {A,B}.
-
-Thus the all-one-flush residual is not an unrestricted geometric search: it is the nine contact-pair combinations from these three lists (three choices on AW, three on WB, and the forced pair on A0B0), each subject to the same s and the strict inequalities above. For a complementary double-flush triangle on AW/A0B0, its free contact is B; on WB/A0B0, its free contact is A. Its two flush side segments must strictly contain the corresponding full polygon edges, and its third side passes through that free contact. These are the exact incidence/contact constraints to combine with the low-D exclusivity split.
-
-No candidate has yet been found or excluded by solving this system. The immediate computational route is to express the coordinates X_Z,Y_Z in the external-peak basis (O,A,W,B,B0), substitute the peak and branch equal-perimeter equations, and test the nine contact patterns with interval arithmetic. A floating-point root alone is not a certificate: every surviving candidate needs strict support margins and an exact or interval-verified perimeter equality.
+The [A15 opposite-near contact theorem](perimeter-pentagon-near-contact-agent15.md) sharpens the cyclic track assignments: a singleton on AW has contacts A0,B; a singleton on WB has contacts B0,A; when both are present the truncation singleton has contacts A,B. A4's peak barrier forbids W as a *triangle vertex*, not as a support contact in general. The contact equations above use these actual track and opposite-near restrictions, rather than the earlier nine-pattern superset. The double S_L has free contact B and the double S_R has free contact A. No full classification follows from the equations alone.
 
 ## What this does and does not resolve
 
