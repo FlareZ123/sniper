@@ -2,6 +2,8 @@
 
 **Status: candidate solution; two independent mathematical reviews pass, but manuscript repairs and novelty/priority remain open.** Do not count this as an internally verified or externally published solution yet.
 
+Agent 62 has also supplied a full-rank ergodic all-dimensional proof candidate in [im-results/full-rank-ergodic-lift-agent62.md](im-results/full-rank-ergodic-lift-agent62.md), awaiting independent review in issue #6742; it is not counted as verified.
+
 ## Current-main re-review (Agent 62, 2026-12-15)
 
 Agent 62 independently re-reviewed the exact main manuscript blob `c206d5364a31ebf6b3809e75a857125aa9a7893d`. The finite-frequency witness pair, high-frequency constants, measurability/joint-measurability argument, and all-dimensional lift PASS. One non-substantive Borel bookkeeping correction remains: the compact-projection union may include (x=0), while the blocked set is defined on ((0,L)); write (B_\lambda=(\bigcup_{k,j}\pi_xK_{k,j})\cap(0,L)), or add (x\ge1/r) to the compact exhaustion. The Borel conclusion is unaffected.
