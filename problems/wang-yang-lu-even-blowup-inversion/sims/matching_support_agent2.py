@@ -48,7 +48,7 @@ ROW_PARITY_CUT = r"""
    else if (bound == 0) {
      for (int v : edge_vars) s.clause({-v});
    } else if (bound < (int)edge_vars.size()) {
-     int count = (int)edge_vars.size();
+     int edge_var_count = (int)edge_vars.size();
      vector<vector<int>> seq(count, vector<int>(bound+1, 0));
      for (int i=0; i<count-1; ++i) {
        int upto = min(bound, i+1);
@@ -63,20 +63,20 @@ ROW_PARITY_CUT = r"""
          }
        }
      }
-     for (int i=1; i<count; ++i)
+     for (int i=1; i<edge_var_count; ++i)
        if (seq[i-1][bound]) s.clause({-edge_vars[i], -seq[i-1][bound]});
    }
  }
  // With m matching edges, col([Z,U])/W has dimension 8-m.
  // Hence the span of selected Z-row differences has dimension at most 8-m.
  // The threshold flags below activate rank-at-most-3/2/1 cuts for m>=5/6/7.
- int count = (int)edge_vars.size();
+ int edge_var_count = (int)edge_vars.size();
  int need5 = 5 - constant_edges, need6 = 6 - constant_edges, need7 = 7 - constant_edges;
- int max_need = max(0, min(need7, count));
+ int max_need = max(0, min(need7, edge_var_count));
  vector<vector<int>> threshold_seq;
  if (max_need > 0) {
-   threshold_seq.assign(count, vector<int>(max_need+1, 0));
-   for (int i=0; i<count; ++i) {
+   threshold_seq.assign(edge_var_count, vector<int>(max_need+1, 0));
+   for (int i=0; i<edge_var_count; ++i) {
      int upto = min(max_need, i+1);
      for (int j=1; j<=upto; ++j) {
        threshold_seq[i][j] = s.var();
@@ -93,8 +93,8 @@ ROW_PARITY_CUT = r"""
  auto threshold_flag = [&](int need) {
    int flag = s.var();
    if (need <= 0) s.clause({flag});
-   else if (need > count) s.clause({-flag});
-   else s.clause({-threshold_seq[count-1][need], flag});
+   else if (need > edge_var_count) s.clause({-flag});
+   else s.clause({-threshold_seq[edge_var_count-1][need], flag});
    return flag;
  };
  int at_least_5 = threshold_flag(need5);
