@@ -25,7 +25,7 @@ horizon = int(os.environ.get("HORIZON", "120"))
 threads = int(os.environ.get("THREADS", "4"))
 lower_l = int(os.environ.get("LOWER_L", "8"))
 upper_l = int(os.environ.get("UPPER_L", "7"))
-thresholds = [(9, 10), (19, 20), (1, 1), (21, 20), (11, 10)]
+thresholds = [(9, 10), (19, 20), (1, 1), (21, 20), (107, 100), (108, 100), (109, 100), (11, 10), (111, 100), (112, 100)]
 
 def parse_rows(path: Path):
     rows = []
