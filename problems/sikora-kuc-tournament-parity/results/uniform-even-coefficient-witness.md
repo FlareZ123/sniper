@@ -19,7 +19,11 @@ at least one of its first \(N\) nonconstant even Taylor coefficients is strictly
 \[
 (2m)![t^{2m}]F_0(t)=E_m(a,b).
 \]
-In particular, if every even Taylor coefficient of \(F_0\) is nonnegative, then \(a=b=0\).
+In particular, if every even Taylor coefficient of \(F_0\) is nonnegative, then \(a=b=0\). The coefficient identity follows directly by expanding
+\[
+(2m)![t^{2m}]\cosh(t)\cos(at)=\operatorname{Re}(1+ia)^{2m},\qquad
+(2m)![t^{2m}]\sinh(t)\sin(bt)=\operatorname{Im}(1+ib)^{2m}.
+\]
 
 ## Explicit constants
 
