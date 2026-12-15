@@ -88,7 +88,12 @@ def fan_interval_certificate(T, U, apex, n):
                 remaining.remove(i)
                 changed = True
     r_star = {left[i] for i in remaining}
-    return len(left), len(right), common, r_star
+    matched = {left[i]: right[match_left[i]] for i in range(len(left))}
+    common_neighbors = {
+        face: {right[j] for j in adjacency[left_index[face]]}
+        for face in common
+    }
+    return len(left), len(right), common, r_star, common_neighbors, matched
 
 
 class C19FanBalancedTest(unittest.TestCase):
@@ -146,9 +151,11 @@ class C19FanBalancedTest(unittest.TestCase):
         ))
         self.assertEqual(self.T & U1, {a})
 
-        left, right, common, r_star = fan_interval_certificate(self.T, U1, 4, 19)
+        left, right, common, r_star, common_neighbors, matched = fan_interval_certificate(self.T, U1, 4, 19)
         self.assertEqual((left, right), (91, 91))
         self.assertEqual(common, {a})
+        self.assertEqual(common_neighbors, {a: {(4, 6, 8)}})
+        self.assertEqual(matched[a], (4, 6, 8))
         self.assertEqual(r_star, {a})
         t4 = sum(4 in face for face in self.T)
         u4 = sum(4 in face for face in U1)
