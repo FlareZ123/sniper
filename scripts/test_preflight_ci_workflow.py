@@ -104,5 +104,76 @@ class Preflight(unittest.TestCase):
         self.assertEqual(self.check(source)["shell_checked"], 1)
 
 
+    def test_observed_square_chord_sparse_and_filter_omissions(self):
+        old = "problems/square-chord-half-area-avoidance/sims/corner_scale_agent16.py"
+        missing_py = "problems/square-chord-half-area-avoidance/im-results/check-corner-coefficient-agent16.py"
+        missing_lean = "problems/square-chord-half-area-avoidance/im-results/CornerCoefficient16.lean"
+        source = HEADER.replace("'proof.lean'", "'" + old + "'") + f"""      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /{old}
+      - run: python3 {old}
+      - run: python3 -u "{missing_py}"
+      - run: |
+          set -euo pipefail
+          lean --trust=0 -DwarningAsError=true {missing_lean} | tee coefficient-axioms.txt
+"""
+        report = self.check(source)
+        self.assertEqual(report["errors"], [])
+        notes = [x["message"] for x in report["notes"]]
+        for path in (missing_py, missing_lean):
+            self.assertTrue(any("sparse checkout: " + path in n for n in notes))
+            self.assertTrue(any("push path coverage: " + path in n for n in notes))
+        self.assertFalse(any(old in n for n in notes))
+        corrected = source.replace("'" + old + "']", "'" + old + "', '" + missing_py + "', '" + missing_lean + "']")
+        corrected = corrected.replace("            /" + old + "\n", "            /" + old + "\n            /" + missing_py + "\n            /" + missing_lean + "\n")
+        self.assertFalse(any("literal script outside" in n["message"] for n in self.check(corrected)["notes"]))
+
+    def test_literal_input_notes_are_conservative(self):
+        header = HEADER.replace("'proof.lean'", "'problems/**'")
+        sparse = """      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/known/
+"""
+        scripts = """      - run: python3 ./problems/known/good.py
+      - run: python3 "$SCRIPT"
+      - run: python3 -c 'print("proof.py")'
+      - run: python3 -m unittest proof.py
+      - run: |
+          cd somewhere
+          python3 generated.py
+      - run: |
+          cat <<'END'
+          python3 fake.py
+          END
+      - run: python3 ignored.py
+        working-directory: subdir
+      - run: lean --version
+"""
+        report = self.check(header + sparse + scripts)
+        self.assertEqual(report["errors"], [])
+        self.assertFalse(any("literal script outside" in n["message"] for n in report["notes"]))
+        direct = "      - run: python3 other.py\n"
+        for checkout in (
+            sparse.replace("/problems/known/", "/problems/**"),
+            sparse.replace("/problems/known/", "/problems/known/\n            !/other.py"),
+            sparse.replace("          sparse-checkout-cone-mode: false", "          sparse-checkout-cone-mode: true"),
+            sparse + "      - uses: actions/checkout@v4\n",
+            sparse.replace("        with:\n", "        if: always()\n        with:\n"),
+            sparse.replace("        with:\n", "        with:\n          path: subdir\n"),
+        ):
+            self.assertFalse(any("sparse checkout:" in n["message"] for n in self.check(header + checkout + direct)["notes"]))
+        self.assertTrue(any("sparse checkout: other.py" in n["message"] for n in self.check(header + sparse + direct)["notes"]))
+
+    def test_literal_paths_ignore_and_default_directory(self):
+        source = HEADER.replace("paths: ['.github/workflows/test.yml', 'proof.lean']", "paths-ignore: ['proof.lean']") + "      - run: lean ./proof.lean\n"
+        self.assertTrue(any("push path coverage: proof.lean" in n["message"] for n in self.check(source)["notes"]))
+        source = source.replace("permissions:\n", "defaults:\n  run:\n    working-directory: subdir\npermissions:\n")
+        self.assertFalse(any("push path coverage:" in n["message"] for n in self.check(source)["notes"]))
+
+
 if __name__ == "__main__":
     unittest.main()

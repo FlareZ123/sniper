@@ -1,0 +1,25 @@
+name: Agent 145 JKMY exact norm and modular regressions
+on:
+  push:
+    branches:
+      - ci/agent145
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/random-sumset-fringe-tail/sims
+          sparse-checkout-cone-mode: false
+      - name: Exact independent finite graph, triangle, norm, CRT and interpolation tests
+        run: |
+          gzip -dc problems/random-sumset-fringe-tail/sims/jkmy_bit145.py.gz > /tmp/jkmy_bit145.py
+          echo '6b3cb8fb48c1fe32d84b61037d790d8ca886c31f3dc702904576f20361f0ee19  /tmp/jkmy_bit145.py' | sha256sum -c
+          python /tmp/jkmy_bit145.py
+      - name: Pinned Lean strict check
+        run: |
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          /tmp/lean-4.36.0-rc2-linux/bin/lean --trust=0 --error=hasSorry -DwarningAsError=true problems/random-sumset-fringe-tail/sims/JKMYBit145.lean

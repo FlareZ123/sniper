@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import shlex
 import subprocess
 import sys
 
@@ -21,6 +22,117 @@ from ci_push_scope import WorkflowLoader, push_config, as_patterns, EXPRESSION
 
 LEASE = re.compile(r"agents/(agent[1-9][0-9]*|director|critic|organizer)/\.lease\.json")
 KNOWN_UNAVAILABLE = "leanprover/lean4-action"
+
+
+# Only recognize unambiguous relative paths and a small set of direct interpreter
+# invocations. These are navigation leads, not a shell parser or a dependency
+# closure. Generated files and conditional steps may legitimately be excluded.
+LITERAL_PATH = re.compile(r"[A-Za-z0-9._/-]+")
+DIRECT_PYTHON = re.compile(r"python(?:3(?:\.[0-9]+)?)?")
+PYTHON_FLAGS = {"-u", "-B", "-E", "-I", "-s", "-S", "-O", "-OO", "-q"}
+
+
+def literal_path(value):
+    return (isinstance(value, str) and LITERAL_PATH.fullmatch(value)
+            and all(part not in ("", ".", "..") for part in value.split("/")))
+
+
+def direct_script_inputs(script):
+    # Skip heredocs, continuations and working-directory changes rather than
+    # interpreting embedded data or paths relative to an uncertain directory.
+    if "<<" in script or "\\\n" in script or re.search(
+            r"\b(?:cd|pushd|popd|source|eval)\b", script):
+        return []
+    found = set()
+    for line in script.splitlines():
+        try:
+            words = shlex.split(line, comments=True, posix=True)
+        except ValueError:
+            continue
+        if not words:
+            continue
+        command, *args = words
+        if DIRECT_PYTHON.fullmatch(command):
+            while args and args[0] in PYTHON_FLAGS:
+                args.pop(0)
+            suffix = ".py"
+        elif command == "lean":
+            while args and (re.fullmatch(r"--(?:trust|error|timeout|memory)=[A-Za-z0-9_-]+", args[0])
+                            or re.fullmatch(r"-D[A-Za-z0-9_.]+=[A-Za-z0-9_-]+", args[0])):
+                args.pop(0)
+            suffix = ".lean"
+        else:
+            continue
+        if args and args[0] == "--":
+            args.pop(0)
+        if not args:
+            continue
+        path = args[0].removeprefix("./")
+        if literal_path(path) and path.endswith(suffix):
+            found.add(path)
+    return sorted(found)
+
+
+def literal_sparse_roots(steps):
+    # Exact positive, root-anchored non-cone entries only. Arbitrary patterns,
+    # negations, multiple checkouts, another repository and custom checkout
+    # destinations are intentionally unknown, not approximated with fnmatch.
+    checkouts = [(i, s) for i, s in enumerate(steps) if isinstance(s, dict)
+                 and isinstance(s.get("uses"), str)
+                 and s["uses"].startswith("actions/checkout@")]
+    if len(checkouts) != 1:
+        return None
+    i, checkout = checkouts[0]
+    config = checkout.get("with")
+    if ("if" in checkout or not isinstance(config, dict)
+            or any(key in config for key in ("path", "repository"))
+            or config.get("sparse-checkout-cone-mode") != "false"):
+        return None
+    raw = config.get("sparse-checkout")
+    if not isinstance(raw, str):
+        return None
+    roots = [line.strip() for line in raw.splitlines() if line.strip()]
+    if not roots or any(not p.startswith("/") or not literal_path(p[1:].rstrip("/"))
+                        for p in roots):
+        return None
+    return i, [p[1:].rstrip("/") for p in roots]
+
+
+def literal_input_notes(root, job, steps, push, note, where):
+    # Only the default workspace is interpreted. A workflow or job default
+    # working-directory, step-specific directory, or unsupported shell is unknown.
+    for scope in (root, job):
+        defaults = scope.get("defaults")
+        run = defaults.get("run") if isinstance(defaults, dict) else None
+        if isinstance(run, dict) and "working-directory" in run:
+            return
+    sparse = literal_sparse_roots(steps)
+    includes = push.get("paths")
+    excludes = push.get("paths-ignore")
+    if not isinstance(includes, list) or not all(literal_path(p) for p in includes):
+        includes = None
+    if not isinstance(excludes, list) or not all(literal_path(p) for p in excludes):
+        excludes = None
+    runner = job.get("runs-on")
+    fallback = "bash" if isinstance(runner, str) and re.fullmatch(r"(ubuntu|macos)-[A-Za-z0-9.-]+", runner) else None
+    def shell_default(scope, inherited):
+        defaults = scope.get("defaults")
+        run = defaults.get("run") if isinstance(defaults, dict) else None
+        return run.get("shell", inherited) if isinstance(run, dict) else inherited
+    shell = shell_default(job, shell_default(root, fallback))
+    for i, step in enumerate(steps):
+        if (not isinstance(step, dict) or not isinstance(step.get("run"), str)
+                or "working-directory" in step or step.get("shell", shell) not in ("bash", "sh")):
+            continue
+        loc = where + ".steps[" + str(i + 1) + "]"
+        for path in direct_script_inputs(step["run"]):
+            if sparse is not None and i > sparse[0] and not any(
+                    path == p or path.startswith(p + "/") for p in sparse[1]):
+                note(loc, "literal script outside positive root-anchored sparse checkout: " + path
+                     + "; include it if tracked (or explain its generation)")
+            if (includes is not None and path not in includes) or (excludes is not None and path in excludes):
+                note(loc, "literal script outside literal push path coverage: " + path
+                     + "; include it if a tracked replay dependency")
 
 
 def preflight(source, lease_path):
@@ -108,6 +220,7 @@ def preflight(source, lease_path):
         if not isinstance(steps, list) or not steps:
             error(where, "expected a nonempty steps list")
             continue
+        literal_input_notes(root, job, steps, push, note, where)
         runner = job.get("runs-on")
         # Only infer the default shell for explicit GitHub-hosted Unix labels.
         fallback = ("bash" if isinstance(runner, str) and

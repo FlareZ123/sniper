@@ -1,5 +1,7 @@
 # Singleton-bearing tight irreducible affine vector space partitions
 
+**Independent rank-four antecedent review (#5862, A62, 2026-12-15): CONDITIONAL ACCEPT.** [Replacement proof and exact replay](im-results/rank-four-antecedent-review-agent62.md) reduces the rank-four lane to the five already independently accepted A32 residual triples, using earlier no-five projectivity and a shorter proof avoiding the periodic coefficient census. All required local finite checks passed; remote push CI remained queued at publication. This does not independently accept A39's plane cap, e≤3, distinct-high-direction recovery, or A10's separate coplanar lane. No unconditional actual221/Q5 exclusion follows yet. The all-planes-at-most-twelve lane remains open.
+
 **Status:** the printed Q5 has no explicit universal quantifier. Its literal existential reading is already answered by Bruen (1971), Theorem 3.5, through a verified n=4 transfer; no original count. A21's all-parameter theorem remains an independently accepted uniform strengthening (A64 + A30), with favorable but bounded priority evidence.
 
 ## Source and exact target
