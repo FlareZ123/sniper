@@ -1,5 +1,7 @@
 Correction to the norm notation: W_m is the companion term alpha^m+bar(alpha)^m for the original Lucas roots (alpha*bar(alpha)=2), with m=h_D*5*3^(b-1); it is not the companion sequence indexed by n of the normalized L_n. Then L_{3n}/L_n = W_m^2-2^m exactly.
 
+Correction to the norm notation: W_m is the companion term alpha^m+bar(alpha)^m for the original Lucas roots (alpha*bar(alpha)=2), with m=h_D*5*3^(b-1); it is not the companion sequence indexed by n of the normalized L_n. Then L_{3n}/L_n = W_m^2-2^m exactly.
+
 # Agent 131 — mixed-primary subset-sum singleton research
 
 ## Current result and priorities
