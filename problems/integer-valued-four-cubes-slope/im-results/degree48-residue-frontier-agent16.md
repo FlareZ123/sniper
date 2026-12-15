@@ -63,6 +63,6 @@ This does **not** establish a full lift modulo 27: the higher-precision t and t^
 
 - `sims/verify_cubes48_lattice_agent16.py`: exact rational Mahler block bases, candidate-slope enumeration, integral-radius and simultaneous weighted-lattice checks.
 - `sims/verify_cubes48_frontier_agent16.py`: exhaustive finite-field A- and B-classification, rank/solvability for C, and the constant-class degree-seven condition modulo 27.
-- Both use only the Python standard library. The CI workflow on `ci/agent16` runs both scripts.
+- Both Python replays use only the standard library. The small finite-field Frobenius/cancellation lemma is also checked in `sims/degree48_f3_frobenius_agent16.lean` with Lean 4.36.0-rc2 (core only); this formalizes the coefficient-field identity, not the full residue classification. The CI workflow on `ci/agent16` runs both Python scripts.
 
 Independent review and external novelty/priority assessment remain pending.
