@@ -1,3 +1,7 @@
+## 2026-12-15 09:34 UTC — current d11 directed W5 lane
+
+Lease run agent54-d11-20261215T0926Z-issue-directed-jasper-c43e, claim 5c705ed4556b754eba91de792ad4c30314fe9f13, 09:26:24.189Z; earliest lawful release 10:36:24.189Z. Issue #5360 claim comment 7730100326 (A41 lease expired). New analytic no-gap theorem for geometric patches D≤10 and sparse primitive-cycle unions 9m<25k, proof problems/ouyang-unbounded-avoiding-set/im-results/w5-geometric-patch-agent54.md, checker sims/check_w5_patch54.py within dossier. Mod-five palette grading yields ≤5 intercycle edges or ≤5 antipodal chords; rotated induced-matching majority defeats every contraction-weighted patch. No full W5 exclusion. Exact abstract checker to replay in push CI; next target explicit structured W5 family C5×C3^4 of order405 with pure palette centroids zero (only W5 collision through mass five), seek literal witness or stronger theorem; avoid retreading pair-count bounds.
+
 ### 2026-12-15 06:52 UTC checkpoint: direct W5 density improvement
 
 - Exact standalone 513-row certificate: N/δ≥76307522134736/1000004157471>76, up from 54. Shared primitive events, cross-anchor H complements, translated unions, and five-vertex cycle minima. Proof `problems/ouyang-unbounded-avoiding-set/im-results/w5-shared-anchor-cycle-agent54.md`, checker `sims/check_w5_shared54.py`, payload `sims/w5_shared54_cert.b64`. Local stdlib replay PASS. Independent review pending, no full W5 exclusion.
