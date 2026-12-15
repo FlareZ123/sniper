@@ -66,12 +66,37 @@ def rows(columns: list[int], n: int) -> list[int]:
             for i in range(n)]
 
 
+def seven_edge_columns(n: int, rng: random.Random) -> list[int]:
+    # Seven pair-sums plus a vector with odd parity on three pair blocks.
+    basis = [(1 << (2*k)) | (1 << (2*k+1)) for k in range(7)]
+    basis.append((1 << 0) | (1 << 2) | (1 << 4))
+    change = inverse_columns(rng)
+    out = []
+    for j in range(8):
+        col = 0
+        for k in range(8):
+            if (change[j] >> k) & 1:
+                col ^= basis[k]
+        out.append(col)
+    assert rank(out, n) == 8
+    return out
+
+
+def seven_row_condition(columns: list[int], n: int, edges: list[tuple[int, int]]) -> None:
+    rr = rows(columns, n)
+    ztypes = [r & 0xF for r in rr]
+    differences = {ztypes[i] ^ ztypes[j] for i, j in edges}
+    assert len(differences - {0}) <= 1, (n, edges, differences)
+
+
 def check(columns: list[int], n: int) -> tuple[int, bool]:
     assert len(columns) == 8 and rank(columns, n) == 8
     edges = pair_edges(columns, n)
     matching = is_matching(edges)
     if matching:
         assert len(edges) <= 8
+        if len(edges) == 7:
+            seven_row_condition(columns, n, edges)
         if len(edges) == 8:
             rr = rows(columns, n)
             paired: set[int] = set()
@@ -96,13 +121,17 @@ def main() -> None:
             m, ok = check(e, n)
             assert ok and m == 8
         for _ in range(64):
+            e = seven_edge_columns(n, rng)
+            m, ok = check(e, n)
+            assert ok and m == 7
+        for _ in range(64):
             cols = []
             while rank(cols, n) != 8:
                 cols = [rng.getrandbits(n) for _ in range(8)]
             m, ok = check(cols, n)
             if ok:
                 assert m <= 8
-    print("PASS: 128 constructed maximum matchings and 128 random full-rank matrices (n=16,17)")
+    print("PASS: 128 constructed 8-edge cases, 128 constructed 7-edge cases, and 128 random full-rank matrices (n=16,17)")
 
 
 if __name__ == "__main__":
