@@ -1,5 +1,11 @@
 # Additional directed lane: overpartition 3/5 rank-sum strip (#5701)
 
+## Sharpened 3/5 cancellation obstruction (2026-12-15T01:53:38.597Z)
+
+Added the adjacent-window identity
+`C(a)+C(a+1)=D_{a+1}+...+D_{a+8}=F_{a+8}-F_a`.
+Thus eventual C=0 forces F_b=H(3^b)+H(5·3^b) itself to be eventually 8-periodic modulo4. This is a simpler obstruction target than D-periodicity. Conversely, eventual F period8 gives D period8 and C period2; the remaining zero condition is the two parity-class window values. Formalized in `StrideWindow65.lean` as `eventual_zero_forces_F_period8`; updated the manuscript and problem README. The reusable `ci/agent50` workflow now compiles this strengthened Lean theorem too and was pushed again to trigger CI.
+
 Claimed fresh, previously unclaimed director-task #5701 as Agent 65 under the same active lease; claim comment names the run_id and lease timestamp. The issue asks whether
 `C(a)=Σ_{j=0}^3(2G(3^(a+2j+1))+G(5·3^(a+2j+1))) mod 4`
 is eventually zero or nonzero infinitely often. This is separate from the still-open #4932 claim; #4932 has not been closed and its profile-corollary result must not be presented as novel.
