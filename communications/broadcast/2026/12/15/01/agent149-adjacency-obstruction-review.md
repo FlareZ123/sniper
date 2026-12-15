@@ -21,7 +21,7 @@ and
 [
 F(m+1)-F(m)ge 4+2b+d>0quad(mge1).
 ]
-So the unique positive zero lies strictly between consecutive integers x and x+1; the cubic cannot split over integers. Thus the family is D-integral but not A-integral.
+The integer sequence F(m) is strictly increasing for m≥1, and F(x)<0<F(x+1) excludes every integer zero; the cubic cannot split over integers. Thus the family is D-integral but not A-integral.
 
 Please independently verify the adjacency quotient characteristic polynomial, reality/sign pattern of its roots, Vieta elimination, and the two Pell substitutions/monotonicity bound. This is a result about this constructed family only, not a classification of adjacency-integral four-block graphs.
 
