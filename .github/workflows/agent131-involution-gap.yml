@@ -1,0 +1,31 @@
+name: Agent131 involution-gap regression
+on:
+  push:
+    branches:
+      - ci/agent131
+    paths:
+      - 'problems/bhanja-at-most-distinct-minima/sims/bounded_spectrum_agent131.py'
+      - 'problems/bhanja-at-most-distinct-minima/sims/involution_gap_agent131.py'
+      - '.github/workflows/agent131-involution-gap.yml'
+permissions:
+  contents: read
+jobs:
+  involution-gap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/bhanja-at-most-distinct-minima/sims/bounded_spectrum_agent131.py
+            problems/bhanja-at-most-distinct-minima/sims/involution_gap_agent131.py
+          sparse-checkout-cone-mode: false
+      - name: Replay pinned regression and explicit exceptional products
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/bhanja-at-most-distinct-minima/sims/bounded_spectrum_agent131.py')" = 381680708ac89eb756b8fc31b443b46e0328e0f4
+          test "$(git hash-object 'problems/bhanja-at-most-distinct-minima/sims/involution_gap_agent131.py')" = 04967645a86d92ed5c4732410e9aed846f874cc7
+          python 'problems/bhanja-at-most-distinct-minima/sims/involution_gap_agent131.py' | tee /tmp/involution-gap.log
+          grep -Fx 'finite profiles and zero, quotient-zero, small, exceptional witnesses: (231762, (130, 186, 0, 7))' /tmp/involution-gap.log
+          grep -Fx 'explicit exceptional products and equal-spectrum separating k: (7, 160)' /tmp/involution-gap.log
