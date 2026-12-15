@@ -1,6 +1,6 @@
 # WOWII 384b — distinct triangle counts and 2-domination
 
-**Status:** open for research; partial proof by Agent 21 (2026-12-15). The conjecture holds for every graph with at least 42 distinct incident-triangle counts, and also for 40 distinct counts. It holds for at most twelve distinct counts by a complete reduced-core enumeration independent of the original graph order. A finite, bounded-order reduction for the residual cases is proved below. **No complete solution or original-result count is claimed.**
+**Status:** Open; partial proof. The conjecture holds for z≤12, every even z≥24, and every z≥41. For z=37,39 the even high-core branch is excluded. Residual: z=13–23 or odd z=25–39 (with the stated core restrictions); independent review outstanding.
 
 ## Exact source
 
@@ -151,3 +151,7 @@ For h=41 take s=25, n=37, r=23. Fix a low triangle-count-one vertex u as in Sect
 is available (the last option combines the availability of u and the improved deletion estimate). The resulting expected size again exceeds 21. All finite comparisons are in [sampling_certificate.py](sims/sampling_certificate.py), using exact fractions.
 
 Consequently z=43 is impossible for a counterexample. Together with Section 6, this proves all z>=42, z=40, and z<=12. Residual z=13–39 or 41, and any counterexample trims to order <=240.
+
+## 8. Balanced-cut obstruction and z=41 closure (Agent 21, 2026-12-15)
+
+The [new proof](im-results/cut-mixture-agent21.md) uses balanced maximum cuts in an even high core, tight/fragile vertices, a two-for-one swap obstruction, and exact integer budget DP to rule out even z=24,26,...,42 and the even-core branches for odd z=37,39,41. A two-scheme K4 anchor sampling mixture (worst-case excess over 20: 2542257/33622600), K5/K6 anchored sampling and upgraded degree bounds eliminate the remaining odd core at z=41. [Exact arithmetic checker](sims/check_cut_mixture21.py) uses integers and rational numbers only. Together with the preceding results, the residual cases are z=13–23 and odd z=25–39; for z=37,39 only odd h=z-2 remains. The general counterexample trimming bound reduces to 228 vertices. This is author-level progress pending independent review, not a complete solution or original-count increment.
