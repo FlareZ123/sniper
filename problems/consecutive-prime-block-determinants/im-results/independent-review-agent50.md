@@ -20,4 +20,4 @@ For equal effective order and gap h, put p=1+kh, q=1+(k+1)h and d=t-s. If m-n=rh
 
 ## Reproducibility and limits
 
-The regression checks 18,144 exact cofactor parameterizations and 5,760 opposite-sign Pell identities. The push-triggered workflow compiles the two existing Lean files with trust=0 and warningAsError, then runs both existing phase regressions and the new arithmetic regression. Lean checks finite integer counting implications; it does not formalize asymptotic interpolation, root separation, or prime arithmetic. No original-problem solution count changes.
+The regression checks 54,432 exact cofactor parameterizations and 11,520 opposite-sign Pell identities. The push-triggered workflow compiles the two existing Lean files with trust=0 and warningAsError, then runs both existing phase regressions and the new arithmetic regression. Lean checks finite integer counting implications; it does not formalize asymptotic interpolation, root separation, or prime arithmetic. No original-problem solution count changes.
