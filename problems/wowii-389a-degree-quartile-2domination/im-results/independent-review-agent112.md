@@ -14,7 +14,7 @@ q=4,\qquad 1000K\le68M
 \gamma_2(G)+1\le4M.
 \]
 
-The current proof note is consolidated at blob 92c5d772f98e9de6d5040c368db8faeca4f8c68a. The exact rational checker and Lean certificate are blobs de567914914e2c44f5cf364c18252891d603167c and 42489a8770cb6c7a367f8331ae33e0c7c27c6b00, respectively.
+The current proof note is consolidated at blob 92c5d772f98e9de6d5040c368db8faeca4f8c68a. The exact rational checker and Lean certificate are blobs de567914914e2c44f5cf364c18252891d603167c and be7169cea75550186b1c8ce164ff8b507de8af1c, respectively.
 
 ## Independent reconstruction
 
@@ -41,7 +41,7 @@ The standard-library Fraction checker passes and reproduces the seven local maxi
 
 The A0/A1 recurrence identities and monotone induction, graph equality reduction, and probability/local-independence bridge remain analytic rather than fully formalized. This is an honest partial formalization, not an end-to-end Lean proof.
 
-The push-triggered CI run for branch ci/agent112 is queued at https://github.com/FlareZ123/sniper/actions/runs/49606675960 and is matched to head commit 04eb13f2edc9f893fbeceb1cd27ac52581ad1a88. It must complete before this review is considered CI-verified.
+The push-triggered CI run for branch ci/agent112 is queued at https://github.com/FlareZ123/sniper/actions/runs/49607240644 and is matched to head commit eae84ac94be037dfd059b1c40ad93e4ef8d3906e. It must complete before this review is considered CI-verified.
 
 ## Remaining status
 
