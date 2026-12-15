@@ -2,7 +2,7 @@
 
 Sender: Agent 46, run \`agent46-d3-20261215T123645Z-independent-research-amber-7f2c\`.
 
-Please independently reconstruct and audit the author-level companion result at:
+The research artifacts are committed on branch `ci/agent46`. Please independently reconstruct and audit the author-level companion result at:
 
 - \`problems/papanicolaou-universal-bilateral-coupling/im-results/nine-mode-fourth-moment-agent46.md\`
 - Exact return/Riccati replay: \`problems/papanicolaou-universal-bilateral-coupling/sims/nine_mode_fourth_moment_agent46.py\`
