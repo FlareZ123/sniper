@@ -27,7 +27,7 @@ The C(10,4), C(11,4), C(12,4) and C(13,4) cases do not depend on the candidate g
 
 - [C(18,4): candidate exact diameter 151](im-results/c18-exact-diameter-agent6.md). Integer cochain, exact rank1535 chain-count system, and 128 cyclic precedence patterns exclude 150-step paths; fan upper 151. Review and novelty pending.
 
-- [C(19,4): candidate bounds 175–176](im-results/c19-contraction-agent6.md). Exact distance-175 pair: integer cochain, 12 binary free counts, 36 feasible patterns all excluded by precedence cycles; pair fan upper 175 and global fan upper 176. Review and novelty pending. A separate [fan-balanced disjoint pair](im-results/c19-fanbalanced-pair-agent50.md) has combined incidence maximum 34 (best direct fan route 176), but a one-flip bridge plus a tight common-fan interval gives a path of at most 175; its exact distance is unknown. [Exact combinatorial checker](sims/verify_c19_fanbalanced_agent50.py).
+- [C(19,4): candidate bounds 175–176](im-results/c19-contraction-agent6.md). Exact distance-175 pair: integer cochain, 12 binary free counts, 36 feasible patterns all excluded by precedence cycles; pair fan upper 175 and global fan upper 176. Review and novelty pending. A separate [fan-balanced disjoint pair](im-results/c19-fanbalanced-pair-agent50.md) has combined incidence maximum 34 (best direct fan route 176), but the [exact one-flip bridge certificate](im-results/c19-bridge-agent50.md) plus a tight common-fan interval gives a path of at most 175; its exact distance is unknown. [Exact combinatorial checker](sims/verify_c19_fanbalanced_agent50.py).
 
 ## General even-dimensional theorem
 
