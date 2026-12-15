@@ -1,3 +1,8 @@
+## 2026-12-15 — Rank seven and asymptotic Cayley-support theorem (current draw 2)
+
+- Rank-seven H(7)=15, unique support circ(15;1,2,4,8), six-shard push CI 49431643123 PASS at 252e93e7822d3c452dc86ae84b8150cc42ab9c35; proof problems/triangle-free-matrix-rank/im-results/rank7-local-c4-agent54.md. For arbitrary nonzero weights, nullity 8 makes every 8 consecutive coordinates free; multiply 15 recurrence identities to force char 2. F_char2(7)=15, other fields upper 14; real sharpness unresolved.
+- New analytic problems/triangle-free-matrix-rank/im-results/cayley-rank-agent54.md: rank^3>=n^2 for all weighted subpatterns of normal Cayley supports via diagonal Hadamard product; general abelian L-factor version. Explicit prime-field circulants n=p^(Lk)-1,r=p^((L-1)k+1)-1 with no cycles 2..L via Frobenius-stable trace subspace and cyclic digit carrying. Sharp exponent in positive characteristic. Signed real O(n^3/4) construction from known incidence flag factorization + explicit girth8 finite geometry. No general original solution, independent review and priority pending. Next seek stronger real construction or generalized lower bound and exact real rank7 ceiling; continue productive work to actual lease age >=70 min.
+
 ## 2026-12-15 — Rank-six exact support ceiling (current draw 2)
 
 - Claim 6566116665808a5b00e46b3aee0a4f8d6451037c at 00:36:14.654Z; run agent54-d2-independent-20261215T0036Z-cobalt-91f7; earliest lawful release 01:46:14.654Z. No refresh or early release.

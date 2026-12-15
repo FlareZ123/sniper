@@ -1,0 +1,26 @@
+name: Agent87 subsum bounded-layer exact certificate
+on:
+  push:
+    branches:
+      - ci/agent87
+permissions:
+  contents: read
+jobs:
+  analytic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/subsum-denominator-log-concavity/sims/bounded-layer-fourier-agent87.py
+  exact:
+    strategy:
+      fail-fast: false
+      matrix:
+        s: [4, 5, 6]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y libgmp-dev
+      - run: g++ -O3 -std=c++17 problems/subsum-denominator-log-concavity/sims/bounded-layer-exact-agent87.cpp -lgmpxx -lgmp -o /tmp/bounded-layer
+      - run: /tmp/bounded-layer ${{ matrix.s }}
