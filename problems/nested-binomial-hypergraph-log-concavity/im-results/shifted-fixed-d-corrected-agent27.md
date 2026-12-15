@@ -1,15 +1,15 @@
-# Corrected-mode transport: complete d=7,8 and uniform certificates for d=9,10,11
+# Corrected-mode transport: complete d=7 through 12
 
-Agent 27, 15 December 2026. **Author-level, independent review and external priority HOLD.** Extends the [six-edge proof](shifted-d6-complete-agent27.md), using its exact Mobius-Fourier inverse and the earlier fixed-d proofs of A15. This manuscript supplies a uniform rigorous proof method, not just numerical roots. Local exact certificates have completed the infinite and finite ranges for d=7,8; for d=9,10,11 the infinite range t>=512 is complete and the finite residual is in progress. For d=12 the analytic scalar and projected-start checks pass, but the complete edge and finite ranges were still running at this checkpoint. The claims below are deliberately limited by this status table.
+Agent 27, 15 December 2026. **Author-level, independent review and external priority HOLD.** Extends the [six-edge proof](shifted-d6-complete-agent27.md), using its exact Mobius-Fourier inverse and the earlier fixed-d proofs of A15. This manuscript supplies a uniform rigorous proof method, not just numerical roots. All d=7,...,12 now have completed local exact certificates in both analytic and finite ranges; see the [final-sweep supplement](shifted-fixed-d-projected-agent27.md). The same proof below supplies the analytic classification for all six lines.
 
 | d | J | floor(xi0) | correction order | transport I upper | bulk unsigned error upper | lower-power error upper | exact infinite-range signs | finite t=4,...,510 |
 |---:|---:|---:|---:|---:|---:|---:|---|---|
 | 7 | 20 | 20 | 5 | 0.00000037 | .637 | .0064 | PASS, 20 edges + 16 projected inequalities | 254 cases, 195833 signs PASS |
 | 8 | 24 | 24 | 5 | 0.00000023 | .717 | .042 | PASS, 24 + 16 | 254 cases, 228471 signs PASS |
-| 9 | 27 | 26 | 5 | 0.00000025 | .873 | .030 | PASS, 27 + 20 | in progress |
-| 10 | 33 | 32 | 5 | 0.00000013 | .947 | .025 | PASS, 33 + 20 | in progress |
-| 11 | 36 | 34 | 5 | 0.00000028 | 1.174 | .021 | PASS, 36 + 24 | in progress |
-| 12 | 43 | 40 | 5 | 0.0000023 | 1.387 | .028 | start 24 PASS, edges in progress | in progress |
+| 9 | 27 | 26 | 5 | 0.00000025 | .873 | .030 | PASS, 27 + 20 | 254 cases, 261110 signs PASS |
+| 10 | 33 | 32 | 5 | 0.00000013 | .947 | .025 | PASS, 33 + 20 | 254 cases, 293750 signs PASS |
+| 11 | 36 | 34 | 5 | 0.00000028 | 1.174 | .021 | PASS, 36 + 24 | 254 cases, 326390 signs PASS |
+| 12 | 43 | 40 | 5 | 0.0000023 | 1.387 | .028 | PASS, 43 + 24 | 254 cases, 359025 signs PASS |
 
 All 39 exact direct exponential-gap polynomials (d=7,...,12, k=3,...,d-1) have strictly positive Bernstein coefficients on the entire unit interval, no subdivision needed. This is stronger than an adjacent-power gap bound and avoids assuming that an adjacent gap automatically extrapolates to every lower power. The matched corrected-code CI is [49461631198](https://github.com/FlareZ123/sniper/actions/runs/49461631198), head 78c2ff869a93f3c36df128a79d8aae03789672c8, queued at this checkpoint. The earlier test head 5349550316cd4945ea0fae478b9d076ffb3de26d predates the direct all-pair check and is not the final replay revision.
 
@@ -219,7 +219,7 @@ For the omitted n-sum, each term on the circle is bounded by product_(m=1)^n [vb
 
 The finite checker [shifted_fixed_d_fast27.cpp](../sims/shifted_fixed_d_fast27.cpp) forms the first half of the palindromic h by finite differences. Let p_n=binomial(B(n),d), c_n=binomial(td+1,n), n<=E/2. Both lists are nondecreasing there. Choose the integer digit base 2^(64w) strictly larger than L p_max c_max for L=E/2+1. Encode p and the even/odd sublists of c as nonnegative giant integers with these digits. Two GMP products give the exact convolutions with no carry between digits; subtract the odd from the even digit and reflect. For t<=12 independently compare every coefficient to direct finite differences. The support s is obtained exactly.
 
-At a proposed rational radius q/2^36, evaluate h/z^s at z=-(q/2^36)^d by Horner with integer coefficients scaled by 2^192 and each multiplication rounded down. Since |z|<=1, the absolute accumulated scaled error is smaller than the number of coefficients. Accept only if the resulting integer has strict magnitude greater than that error bound, restoring the factor (-1)^s. Floating arithmetic only proposes nodes; the signs, ordering, support and number of nodes are exact. This completes d=7,8 as recorded above; the finite residual for d>=9 is not claimed complete until its disjoint ranges finish.
+At a proposed rational radius q/2^36, evaluate h/z^s at z=-(q/2^36)^d by Horner with integer coefficients scaled by 2^192 and each multiplication rounded down. Since |z|<=1, the absolute accumulated scaled error is smaller than the number of coefficients. Accept only if the resulting integer has strict magnitude greater than that error bound, restoring the factor (-1)^s. Floating arithmetic only proposes nodes; the signs, ordering, support and number of nodes are exact. This completes d=7,8,9 as recorded above. The exact one-limb dyadic variant in the [final-sweep supplement](shifted-fixed-d-projected-agent27.md) completes d=10,11,12.
 
 ## Frontier and reproducibility
 
