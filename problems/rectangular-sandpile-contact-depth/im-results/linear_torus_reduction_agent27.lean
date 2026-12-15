@@ -85,3 +85,12 @@ theorem param_lambda (t : Rat) (ht : t ≠ 0) (hp : t + 1 ≠ 0)
   unfold zParam
   field_simp [ht, hp, hm, htm1]
   ring
+
+
+theorem param_quartic (t : Rat) (ht : t ≠ 0) (hp : t + 1 ≠ 0)
+    (hm : t - 1 ≠ 0) :
+    (2 - zParam t - (zParam t)⁻¹) * t * (t ^ 2 - 1) +
+      (t ^ 2 + 1) ^ 2 = 0 := by
+  rw [param_lambda t ht hp hm]
+  field_simp
+  ring
