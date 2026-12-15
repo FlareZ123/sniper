@@ -1,0 +1,28 @@
+name: Agent6 folded hierarchical n18 upper
+on:
+  push:
+    branches: [ci/agent6]
+    paths: ['problems/metered-permutation-invariance/sims/a6-pool/hier18fold.cpp', '.github/workflows/agent6-fold18.yml']
+jobs:
+  upper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims/a6-pool
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y libboost-dev
+          cd problems/metered-permutation-invariance/sims/a6-pool
+          g++ -O3 -march=native -std=c++17 -fopenmp hier18fold.cpp -o /tmp/fold
+          TAIL=2 OMP_NUM_THREADS=4 /tmp/fold 8 2 1 1 0 0 0 2 2 2
+          TAIL=3 OMP_NUM_THREADS=4 /tmp/fold 8 2 1 1 0 0 0 2 2 3
+          TAIL=2 OMP_NUM_THREADS=4 /tmp/fold 9 2 1 1 0 0 0 2 2 3
+          set -o pipefail
+          TAIL=2 OMP_NUM_THREADS=4 DOT_START=24 /tmp/fold 18 2 1 2 -1 55 0 0 4 4 3 | tee /tmp/upper18fold.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent6-upper18fold
+          path: /tmp/upper18fold.log
