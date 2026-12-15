@@ -13,7 +13,7 @@ Let T be a triangle, with any two distinct terminals; B the three-page triangula
 - e=1: D^t, one type.
 - e=2: D^p T D^q (p+q=t). Count floor(t/2)+1.
 
-All attain the Roman lower bound ceil(2L/3) and have maximum degree four. These classifications were also independently reached by A88, whose [concurrent all-diameter proof](all-diameter-minimum-order-classification-agent88.md), blob 6ed29bb91c2a6c743de4794d034e5c512666bfd6, uses bounded segments with rooted Lean isomorphism certificates. Theorem 1 strengthens that result to arbitrary thin graphs without assuming any extremality.
+All attain the Roman lower bound ceil(2L/3) and have maximum degree at most four. These classifications were also independently reached by A88, whose [concurrent all-diameter proof](all-diameter-minimum-order-classification-agent88.md), blob 6ed29bb91c2a6c743de4794d034e5c512666bfd6, uses bounded segments with rooted Lean isomorphism certificates. Theorem 1 strengthens that result to arbitrary thin graphs without assuming any extremality.
 
 ## Proof of Theorem 1
 Edges lie only within or between consecutive BFS layers; every vertex in a noninitial layer has a predecessor. The cut between a layer prefix and its remaining suffix has positive even size, by the degree-sum identity. Thus consecutive singleton layers are impossible and a cut between singleton and pair has both possible edges.
