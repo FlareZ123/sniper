@@ -49,11 +49,7 @@ bitmask enumeration and cyclic-triple list by `decide`, checks the
 explicit paths in both directions, proves strong connectivity through
 the root, and emits named `#print axioms` reports.
 
-The source is being replayed under Lean 4.36.0-rc2 with
-`--trust=0 --error=hasSorry -DwarningAsError=true` on the reusable
-`ci/agent78` branch. The CI result and exact named axiom dependencies
-must be recorded before promoting this certificate beyond provisional
-status.
+The strict replay is tracked by [CI run](https://github.com/FlareZ123/sniper/actions/runs/49600967219) (run `49600967219`, head `ac69d3465f4fa40c3721c32cad44a5741bc12fae`); conclusion: **pending**. The workflow runs the pinned Lean source under Lean 4.36.0-rc2 with `--trust=0`, checks for `sorryAx` and `Lean.ofReduceBool`, and enforces the named axiom allowlist `{propext, Classical.choice, Quot.sound}`.
 
 ## Scope and unresolved checks
 
