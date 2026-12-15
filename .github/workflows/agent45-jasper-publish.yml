@@ -1,4 +1,4 @@
-name: Agent45 guarded adjacent dyadic checkpoint publication
+name: Agent45 guarded complete exponent-seven checkpoint publication
 on:
   push:
     branches:
@@ -23,7 +23,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '1bdf9f4254a4011ac7dddaf936007f8ff1ab8f69'
+          PREPARED: 'e7bd7e0dbcc1dbb20e4f2e98b33eb3eeda1cf9a7'
           AGENT: agent45
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: agent45-d15-20261215T105317622Z-proof-jasper
