@@ -1,0 +1,34 @@
+name: Agent145 exact double-star Lean bridge
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - 'problems/khamseh-safareh-double-star-ramsey/im-results/DoubleStarCriterion145.lean.gz'
+      - '.github/workflows/agent145-double-star-criterion.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pinned Lean 4.36.0-rc2
+        run: |
+          set -euxo pipefail
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Check literal spanning equivalence
+        run: |
+          set -euxo pipefail
+          gzip -dc 'problems/khamseh-safareh-double-star-ramsey/im-results/DoubleStarCriterion145.lean.gz' > /tmp/DoubleStarCriterion145.lean
+          echo '6cb5c412db7d484e2dcf224a2809d34c9011b5af202f5ea8aeb3a514ddc08d29  /tmp/DoubleStarCriterion145.lean' | sha256sum -c
+          lean --version
+          lean /tmp/DoubleStarCriterion145.lean | tee /tmp/lean.log
+          for thm in choose_side partition criterion_iff degree_plus_allowed exact_obstruction bad_coloring_iff; do
+            grep -F "DoubleStarCriterion145.$thm" /tmp/lean.log
+          done
+          if grep -E 'sorryAx|ofReduceBool|warning:|error:' /tmp/lean.log; then exit 1; fi
