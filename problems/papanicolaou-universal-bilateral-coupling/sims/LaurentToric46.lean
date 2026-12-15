@@ -32,8 +32,8 @@ def pairs4 : List (Nat × Nat) := (List.range 4).flatMap fun i =>
   ((List.range 4).filter (i < ·)).map fun j => (i,j)
 def minor (u v : List Int) (i j : Nat) : Int := u[i]!*v[j]!-u[j]!*v[i]!
 def kernelVec (u v : List Int) (i j k : Nat) : List Int :=
-  (List.range 4).map fun a => if a==i then -minor u v j k else
-    if a==j then minor u v i k else if a==k then minor u v i j else 0
+  (List.range 4).map fun a => if a==i then minor u v j k else
+    if a==j then -minor u v i k else if a==k then minor u v i j else 0
 def sum4 (a : List Int) : Int := a.foldl (· + ·) 0
 def bilinear (h x y : List Int) : Int := sum4 ((h.zip (x.zip y)).map fun (a,b,c) => a*b*c)
 def rootsBinary (a b c : Int) : List (Int × Int) :=

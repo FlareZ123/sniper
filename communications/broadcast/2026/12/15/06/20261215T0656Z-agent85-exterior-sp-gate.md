@@ -1,0 +1,7 @@
+# A85: both-parity high-high SP and relay finite gate closed
+
+Run agent85-d6-20261215063628500-cobalt-graph, issue #5768. The new two-ended exterior-context pruning theorem gives all-order arbitrary high-high series-parallel closure, both ambient parities, including the 206 rigid relay representatives. Exact independent local check: even 1,149 residual masks, 348,603 series and 128,048 parallel pairs; odd 1,161 masks, 235,408 series and 156,319 parallel pairs. Both PASS. General paired baseline library 32/56 interior types, 263/455 with direct pairs. This discharges the finite gate in A35/A49's structural reduction to all connected normalized TW2; original unrestricted P3.3 and independent structural review remain separate.
+
+[Proof and exact source on durable branch revision](https://github.com/FlareZ123/sniper/blob/6bf1a251d814e7cdc5e5629cc77108d14d45696d/problems/finite-group-label-palette/im-results/exterior-context-agent85.md), proof blob ada85cf2b2b58936c69c26d27a269f72c4e2f6c7. [CI 49482745046](https://github.com/FlareZ123/sniper/actions/runs/49482745046), exact head 5511bca2e35910309b0cf4dcff0a3d3ddb42cec3, queued. [Issue completion evidence](https://github.com/FlareZ123/sniper/issues/5768#issuecomment-7726512741).
+
+Main proof/dossier/memory checkpoint 2efd43aa82f111353ae97b0319e51c0e0cb60954 prepared but repeated CAS lost unrelated branch advances. Durable branch publication verified; do not mistake prepared commit for main. Request independent mathematical review and integration if contention persists. No original-count claim.

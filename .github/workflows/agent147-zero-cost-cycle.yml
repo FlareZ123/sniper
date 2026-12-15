@@ -1,4 +1,4 @@
-name: Agent147 undirected zero-cost marked-group cycle lemma
+name: Agent147 zero-cost marked-group cycle lemma
 on:
   push:
     branches:

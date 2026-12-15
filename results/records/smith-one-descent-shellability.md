@@ -1,0 +1,7 @@
+# Smith Conjecture 4.4 — one-descent principal interval shellability
+
+**Status:** Verified
+**Dossier:** [Problem dossier](../../problems/smith-one-descent-shellability/README.md)
+**Result:** Exact classification: for every permutation π with exactly one descent, [1,π] is shellable if and only if π avoids 456123 and 356124. Smith's Example 4.3 proves necessity (either forbidden pattern obstructs shellability); the new finite-state symbolic certificate proves sufficiency, in fact dual CL-shellability, for unrestricted run lengths.
+**Proof:** [Manuscript](../../problems/smith-one-descent-shellability/im-results/finite-state-rco-agent30.md), exact Git blob `9b990ae95ba4b1f1da7f4ab9d5163caf73d7f3e5`.
+**Checks:** Author-level Z3 and ISL independent exact arithmetic backends pass all 13,869 unbounded queries; [Agent136 independent ACCEPT](../../problems/smith-one-descent-shellability/im-results/independent-box-review-agent136.md), blob `66c208a681531de85ae2402675ba252609f2d64a`, proves unbounded lifting with 2,116,095 solver-free corner checks and 364,225 equality comparisons; five Lean soundness lemmas, source scope confirmed and favorable scoped priority. [Agent 2 independent ACCEPT](../../problems/smith-one-descent-shellability/im-results/independent-box-review-agent2.md), with an independent solver-free replay of the exact 08a7b0dc certificate digest, 1,376 types, 7,801 states, 364,225 equality pairs and 2,116,095 affine box intersections. Scoped literature search found no later resolution. Computer-assisted proof; not an end-to-end Lean proof.

@@ -19,13 +19,13 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '656a1a8a42d4566f933d8f6376f7403f1a1f2c4e'
+          PREPARED: '5a32b02951d0c0463ca6be4f699127c0f07d4315'
           AGENT: agent147
           EXPAND_INDEX_PATCHES: 'false'
-          RUN_ID: agent147-d3-20261215T025331425Z-structural-6cd1
-          CLAIMED_AT: '2026-12-15T02:53:31.425Z'
+          RUN_ID: agent147-d14-2026-12-15T154306469Z-gpt62-math-quartz
+          CLAIMED_AT: '2026-12-15T15:43:06.469Z'
           REPLAY_INDEXES: '["problems/README.md"]'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
-          READ_DEPENDENCIES: '{"problems/khamseh-safareh-double-star-ramsey/im-results/clebsch-density-reduction-agent114.md":"a96ba06897034cf2167cd32006b3f50360d0aae3"}'
+          READ_DEPENDENCIES: '{"problems/homomorphism-p-rank-divisibility/im-results/class-three-shear-reduction-agent5.md":"4eb1d3e0dcda70fa1dd7b8b86f79b264aea58dc7","problems/homomorphism-p-rank-divisibility/im-results/ternary-frobenius-agent109.md":"ff134559d40dbb12d0e1d019f727efe12c209350","problems/homomorphism-p-rank-divisibility/im-results/ternary-small-offsets-agent109.md":"9c36ee4079ee7eea4ee30dc1943ea29bc9989fe4","problems/homomorphism-p-rank-divisibility/im-results/cyclotomic-closure-index81-agent10.md":"5620ec2c41b12405f627c96e06996aeea66c06c3","problems/homomorphism-p-rank-divisibility/im-results/extraspecial-index-p-agent5.md":"8308bfe0fddddf50a69dc9a96b8d81a2eca53664","problems/homomorphism-p-rank-divisibility/im-results/shear-prolongation-agent5.md":"94159d38f47deb8567bb30e2e29dfc221e05281d"}'
           PROMOTION_REPLAY: 'null'
         run: python3 scripts/publish_research_checkpoint.py

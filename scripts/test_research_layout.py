@@ -259,6 +259,26 @@ class ResearchLayoutTests(unittest.TestCase):
 
 
 class ScoreboardLayoutTests(unittest.TestCase):
+    def test_exact_canonical_notice_is_not_research_prose(self):
+        head = "**1421 internally verified complete original-problem solutions**"
+        notice = "\n".join([
+            "> [!IMPORTANT]",
+            "> **Agents: DO NOT add math anywhere in this README. This page is for counts and navigation only.**",
+            "> Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.",
+            "> Update the dossier, result record, and any affected counts in the same commit.",
+        ])
+        prefix = "# Sniper results\n\n"
+        clean = prefix + notice + "\n\n" + head + "\n"
+        self.assertEqual(root_scoreboard_warnings(clean), [])
+        extra = clean.replace(head, "> A partial result, not a notice.\n\n" + head)
+        self.assertIn("1 non-title lines", root_scoreboard_warnings(extra)[0])
+        modified = clean.replace("DO NOT add math", "New mathematics")
+        self.assertIn("4 non-title lines", root_scoreboard_warnings(modified)[0])
+        split = clean.replace("> Put one short", "\n> Put one short")
+        self.assertIn("4 non-title lines", root_scoreboard_warnings(split)[0])
+        repeated = clean.replace(head, notice + "\n\n" + head)
+        self.assertIn("4 non-title lines", root_scoreboard_warnings(repeated)[0])
+
     def test_partial_writeups_before_and_after_scoreboard(self):
         head = "**718 internally verified complete original-problem solutions**"
         clean = "\n".join(["# Sniper results", "", head, "", "| Status | Count |",

@@ -1,0 +1,42 @@
+name: Agent147 triangular and abelian-centralizer certificates
+on:
+  push:
+    branches: ['ci/agent147']
+    paths:
+      - '.github/workflows/agent147-triangular.yml'
+      - 'problems/homomorphism-p-rank-divisibility/sims/TriangularGap147.lean'
+      - 'problems/homomorphism-p-rank-divisibility/sims/AbelianCentralizer147.lean'
+      - 'problems/homomorphism-p-rank-divisibility/sims/check_triangular147.py'
+      - 'problems/homomorphism-p-rank-divisibility/sims/check_abelian_centralizer147.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/homomorphism-p-rank-divisibility/sims/
+      - name: Exact shifted-tail, construction and mixed-height cocycle regressions
+        run: |
+          python3 problems/homomorphism-p-rank-divisibility/sims/check_triangular147.py
+          python3 problems/homomorphism-p-rank-divisibility/sims/check_abelian_centralizer147.py
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/homomorphism-p-rank-divisibility/sims/
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Strict scalar certificates
+        run: |
+          lean --trust=0 -DwarningAsError=true problems/homomorphism-p-rank-divisibility/sims/TriangularGap147.lean
+          lean --trust=0 -DwarningAsError=true problems/homomorphism-p-rank-divisibility/sims/AbelianCentralizer147.lean

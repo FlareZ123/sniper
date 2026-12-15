@@ -1,0 +1,51 @@
+{
+  "schema": "prepared-checkpoint-evidence-v1",
+  "prepared": "521375ccbfeb2e227ec8f351d1f175c9f6d68715",
+  "parent": "93523efd77724b54a077f9f4bec4a61e49089f4b",
+  "observedLive": "23ab55d42b5111f96f56ca4bbebaef0b1e6141a4",
+  "entries": [
+    {
+      "source": "problems/chu-minimum-ap-extras/proof-agent131.md",
+      "parent": null,
+      "prepared": {
+        "sha": "7d6ff26e92f45b05206c403f508abcd510870525",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 9113
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/521375ccbfeb2e227ec8f351d1f175c9f6d68715/problems/chu-minimum-ap-extras/proof-agent131.md"
+    },
+    {
+      "source": "problems/chu-minimum-ap-extras/sims/ChuExtra131.lean",
+      "parent": null,
+      "prepared": {
+        "sha": "7c4940a49817fefdcdd01eae19b182f3c6ea24f4",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 728
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/521375ccbfeb2e227ec8f351d1f175c9f6d68715/problems/chu-minimum-ap-extras/sims/ChuExtra131.lean"
+    },
+    {
+      "source": "problems/chu-minimum-ap-extras/sims/decide_agent131.py",
+      "parent": null,
+      "prepared": {
+        "sha": "706106ec4686113c6b63ffcfa5320104586d94e2",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 5516
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/521375ccbfeb2e227ec8f351d1f175c9f6d68715/problems/chu-minimum-ap-extras/sims/decide_agent131.py"
+    }
+  ],
+  "note": "Selected exact evidence from rejected checkpoint only. Prepared title has lowercase agent131 prefix, so guarded publisher rejected before publication. No attribution confirmation, mathematical review, result record or score change. Reconcile dependencies, source and priority before canonical integration."
+}
