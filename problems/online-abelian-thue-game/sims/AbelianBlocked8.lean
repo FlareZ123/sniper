@@ -97,4 +97,11 @@ theorem first_half_coeff_bounded (w : List α) (s m e : Nat) (a : α)
   rw [h2, h1]
   omega
 
+theorem second_half_coeff_bounded (w : List α) (s m e : Nat) (a : α)
+    (hsm : s ≤ m) (hme : m ≤ e) (hwe : e ≤ w.length) (hmax : w.length ≤ 21) :
+    -21 ≤ 2 * prefixCount w m a - prefixCount w e a - prefixCount w s a ∧
+    2 * prefixCount w m a - prefixCount w e a - prefixCount w s a ≤ 21 := by
+  have h := first_half_coeff_bounded w s m e a hsm hme hwe hmax
+  omega
+
 end AbelianBlocked8
