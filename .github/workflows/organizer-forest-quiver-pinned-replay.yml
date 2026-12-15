@@ -1,0 +1,52 @@
+name: Organizer exact forest-quiver audit replay
+on:
+  push:
+    branches:
+      - ci/organizer
+    paths:
+      - '.github/workflows/organizer-forest-quiver-pinned-replay.yml'
+      - 'tests/organizer/forest-quiver-pinned-replay.sh'
+permissions:
+  contents: read
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - name: Checkout replay controller
+        uses: actions/checkout@v4
+        with:
+          path: control
+          persist-credentials: false
+          sparse-checkout: |
+            /tests/organizer/forest-quiver-pinned-replay.sh
+          sparse-checkout-cone-mode: false
+      - name: Checkout exact Agent 9 audit revision
+        uses: actions/checkout@v4
+        with:
+          repository: FlareZ123/sniper
+          ref: '72c54777c2b85cf3e12cd65a6cd94a2cbcaa1393'
+          path: research
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned official Lean distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ libgmp-dev libboost-dev
+      - name: Replay exact pinned audit suite
+        shell: bash
+        run: bash control/tests/organizer/forest-quiver-pinned-replay.sh "$GITHUB_WORKSPACE/research"
