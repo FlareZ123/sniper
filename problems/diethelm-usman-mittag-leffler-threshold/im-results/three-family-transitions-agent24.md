@@ -148,5 +148,25 @@ Finally for a=2-delta let J be the number of occupied full lobes. The strict seq
 
 First J~2(p+1)L/(pi^2 delta), L=log(1/delta), then log J=L+log L+log(2(p+1)/pi^2)+o(1). Substitute back, multiply by 2, and add the initial one for b=1,a (absorbed by the o(1)/delta scale). This proves the claimed three-term count asymptotic.
 
+## 7. Direct proof for b=2 on the whole interval; no threshold theorem needed
+The sharp moment bound also gives a self-contained construction of the b=2 birth sequence, removing the appeal to the previously known threshold theorem in the earlier manuscript. For b=2 the normalization is G=cos(z)+H, z=wt-theta, and the density in H is u^(a-2)/D. Equivalently use kappa=-1 in the moment formulas. At zero H(0)=d, G(0)=0, and the right derivative in time is a/2>0 because F_2(t)=t+o(t) and the normalization is smooth. Throughout the initial negative partial lobe (-theta<=z<=-pi/2), G is strictly convex, hence positive for t>0 there. No real roots can occur outside the full negative lobes because H>0.
+
+For fixed z>=pi/2, let y=z+theta and t=y/w. Then t'=-q(1+d t)/w. The same negative parameter derivative of R gives
+
+    (w^2/q) d_a log H
+      <= -y - wd + w M(1+dt) + C,
+    C=(w^2/q) A'/A.
+
+For a<=3/2, the sharp moment bound with kappa=-1 is tM<=a/h-1, h=sin(pi(a-1)). Inserting this yields
+
+    -y - 2wd + (w^2/y)(a/h-1) + a wd/h + C
+      <= -y + a w/y + a d + C.
+
+Here w<=h, 0<d<=1, a<=3/2, and C<=3/2 as already proved. Also y>=pi/2+2pi/3=7pi/6>7/2. Therefore the positive part is at most 3/7+3=24/7<7/2, proving strict negativity. For a>=3/2, tM<=a-1<=1, C<=2/pi<2/3 and y>=pi. Consequently the original bound is at most -y+w^2/y+C<=-y+1/y+2/3<0. This proves strict decrease at fixed phase on every full negative lobe for all 1<a<2.
+
+The full negative-lobe minimum G is thus strictly decreasing in a. As a approaches 1 the cut tends uniformly to infinity on any fixed full negative lobe, by the same small-u lower bound in section 4 with exponent a-1; as a approaches 2 it tends uniformly to zero. The minimum crosses zero uniquely, with G_zz>0, G_a<0 at the birth. The first minimum is therefore precisely the existence threshold, derived directly rather than assumed. The order of all births follows by H(0)=d<1 and strict convexity as before. This completes a single self-contained all-parameter construction for all three families.
+
+The algebraic sharp inequality in section 2 is kernel-checked over a general ordered field in [Resonance24.lean](../sims/Resonance24.lean), immutable blob e0e00687d218022362d589bce53b61528c7d4e44, Lean 4.36.0-rc2, only propext, Classical.choice and Quot.sound. The formal theorem `density_bound` is exactly the cross-multiplied inequality h*2x(k-x)<=(1-h)D under h>0 and h^2+k^2=1. The probability/integration and trigonometric identification steps remain analytic.
+
 ## Scope and next review
 Hanneken, Achar and Vaught (2013), doi:10.1155/2013/421685, give a numerical alpha-beta phase diagram and finite/infinite root classification. The present proof uses exact integral identities, a new resonance-safe moment bound, strict parameter monotonicity in full-lobe coordinates, derivative interlacing, and asymptotic inversion; it does not depend on numeric phase tables. A scoped search found prior zero-distribution work by Popov–Sedletskii and the 2013 numerical phase classification, but this companion has not passed independent mathematical/novelty review. The previous A11/A24 E_(a,2) results are credited and not double-counted. The new statements for b=1,a are complete analytic theorems; no assertion about complex zeros, general beta, or exact minima of the first partial-lobe roots is made.
