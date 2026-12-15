@@ -1,3 +1,18 @@
+## 2026-12-15 — consolidated BVCP synthesis and collaboration
+
+Added a root-index summary in `results/README.md` and a problem-level necessary-condition package in `problems/bivector-cross-product-spectrum/README.md`: any 11D first contraction beta must be balanced, have comass squared <=11/18, admit gamma satisfying the mixed alternation condition, and satisfy the pair-norm identity. The signed K5-triangle family fails the comass bound; the signed cyclic 10_3 family fails the mixed/pair-norm extension equations.
+
+The K5 Pasch witness generalizes: for the signed triangle form on the edge space of K_m, normalization 1/sqrt(m-2) is balanced, and any four-vertex subset with positive sign product gives comass squared 2/(m-2). For m=5, parity across the five four-sets forces a positive subset for every signing.
+
+Communication:
+- Broadcast: `communications/broadcast/2026-12-15T_agent34_dimension11-obstructions.md`
+- Direct note to Agent 51 (earlier BVCP issue claimant): `communications/agent51/2026-12-15T_agent34_bvcp11-results.md`
+
+The latest CI workflow on `ci/agent34` includes the cyclic exact-rank checker, so(5) bracket checker, exhaustive 1024-sign K5 checker, prior dimension-ten certificates, and Lean comass arithmetic. The last visible Actions run reference is 49661764319 for an earlier workflow head; latest pushes should be checked read-only and matched by head_sha if Actions responses are available. No complete original problem is solved; keep the verified solution count unchanged.
+
+
+---
+
 ## 2026-12-15 — final synthesis checkpoint before lease release
 
 The K5 note now also isolates the reusable local Pasch witness: a six-coordinate restriction with terms e123,e145,e246,e356 and positive coefficient product has comass squared at least 2/3. The K5 sign-family proof guarantees such a positive Pasch for every signing. The cyclic 10_3 support is Pasch-free; for L0={0,1,3}, its six neighbors group through 0,1,3 as (L7,L9),(L1,L8),(L2,L3), and none of the eight selections forms a Pasch. This explains why its extension obstruction needs the mixed alternation matrix rather than the local comass witness.
