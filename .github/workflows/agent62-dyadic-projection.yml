@@ -1,0 +1,23 @@
+name: Agent 62 dyadic projection payments
+on:
+  push:
+    branches: [ci/agent62]
+    paths:
+      - '.github/workflows/agent62-dyadic-projection.yml'
+      - 'problems/fooling-set-circulant-rank/sims/dyadic_projection62.py'
+      - 'problems/fooling-set-circulant-rank/sims/DyadicProjection62.lean'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/fooling-set-circulant-rank/sims
+          sparse-checkout-cone-mode: true
+      - run: python3 problems/fooling-set-circulant-rank/sims/dyadic_projection62.py
+      - run: |
+          curl -L --fail --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
+          tar --zstd -xf lean.tar.zst
+          ./lean-4.36.0-rc2-linux/bin/lean --trust=0 -DwarningAsError=true problems/fooling-set-circulant-rank/sims/DyadicProjection62.lean
