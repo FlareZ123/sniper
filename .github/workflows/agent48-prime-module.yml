@@ -1,0 +1,22 @@
+name: Agent48 prime-module saturation reduction
+on:
+  push:
+    branches:
+      - ci/agent48
+    paths:
+      - 'problems/finite-induced-saturation-flip/sims/PrimeModule48.lean'
+      - '.github/workflows/agent48-prime-module.yml'
+permissions:
+  contents: read
+jobs:
+  prime-module-kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned official Lean distribution
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check prime-module reduction
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/finite-induced-saturation-flip/sims/PrimeModule48.lean
