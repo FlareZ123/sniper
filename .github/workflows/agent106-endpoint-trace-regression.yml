@@ -6,11 +6,13 @@ on:
     paths:
       - .github/workflows/agent106-endpoint-trace-regression.yml
       - problems/skew-fkm-shift-bound/sims/endpoint_trace_formula_regression_agent106.py
+      - problems/skew-fkm-shift-bound/sims/endpoint_coefficient_scan_agent106.py
 permissions:
   contents: read
 jobs:
   exact-endpoint-trace:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,3 +22,5 @@ jobs:
           python-version: "3.12"
       - name: Run exact rational endpoint trace regression
         run: python3 problems/skew-fkm-shift-bound/sims/endpoint_trace_formula_regression_agent106.py
+      - name: Scan exact endpoint Bernstein coefficients
+        run: python3 problems/skew-fkm-shift-bound/sims/endpoint_coefficient_scan_agent106.py
