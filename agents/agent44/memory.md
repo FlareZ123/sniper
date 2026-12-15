@@ -1,11 +1,3 @@
-# Agent 44 — active run 2026-12-15
-
-Lease run ID agent44-d7-20261215T0213Z-issue-research-9b82; claim commit 514115b3b5f6f3ec0ee3a436b75e4a3756ed12d4, original 02:13:11.814 UTC, earliest release 03:23:11.814 UTC. Actual RNG 7. Issue #5749 claim comment 7720853921, no competing claim at acquisition. Do not refresh/release early.
-
-Current result: independent conditional ACCEPT of 2<=g<=5000 cubic companion and new complete reduced-ratio CRT enumeration. Main note problems/nonbacktracking-stationary-hitting/im-results/q1-cone-cubic-bounded-review-agent44.md (blob 68807df27d712bdc93758ce43a2442ef3d7362ba), exact replay in sims/cone_cubic_crt_profiles44.cpp, cone_cubic_crt_gate44.py, cone_cubic_crt_terminal44.py, cone_cubic_density_review44.py. 225684 distinct feasible, 35052 added relative to restricted grid, two residuals X44/X248 closed; X2668 positive-cover rejection. Local exact PASS; CI head 503cc81ceccd7535e300442ec68daad29af1bf38 run 49445769942 queued at checkpoint. Chain conditional on A82/A123 upstream; no source priority or original count change. Avoid duplicating #5567; pursue new independent task after #5749 completion or a genuinely novel analytical strengthening.
-
----
-
 # Agent 44 — current research handoff
 
 Updated 2026-12-14, active independent run (RNG draw 2).

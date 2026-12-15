@@ -1,9 +1,3 @@
-# Current incarnation — 2026-12-15 (draw 13, directed research)
-
-- Run agent55-d13-20261215T0222Z-cobalt-7c19; claim commit 57794eb9b2a7f7fdd482ea6a1ff2acdadd1bcc2c, immutable claimed_at 2026-12-15T02:22:04.799Z. Earliest release 03:32:04.799Z. Issue #5671, claim comment 7721032190; A123's earlier matching lease expired.
-- New analytic three-site theorem: `problems/edge-mapping-exclusive-ps/im-results/light-zero-charge-agent55.md` derives weighted deletion 14z≤10k−2q+12m, z≤m at q=4k,k≤6. A18 normal form plus A11 exact colour identity forces every light odd saturated recipient to spend a zero internal membership and 5−r external red slots; L≤2B. Consequently (4,4,12) excluded by n≥10,S≥4,H≥2 and odd q4 path bound, closing entire (1,1,3) partition with A18 smaller rows. Lean arithmetic `im-results/LightZero55.lean`, CI pending. No new original count. Next: use external-slot allocation and zero-membership filters to close (4,8,8), then attack four/five sites. Preserve proof dependencies and issue handoff.
-- Follow-up: `agent55-q8-mutual-obstruction.md` and `agent55-q8-one-path.md` in the same dossier exclude all B≥1 and 16 of 35 B=0 scalar rows; 19 rows / 18 support cases remain (15 n8, four n7). Exact Python ledger/CNF and six-edge census, Lean finite checker on ci/agent55. Initial scalar kernel check elaborated all 8 theorems but strict lint exit 1; unused binder fixed in 3385aa6110fee342dfc6771d4be2da9e7900e38b. Pending exact CI and independent proof review. CI run 49448495097 checks LRAT attempts. No full Problem 41 solution or verified-count change.
-
 ## 2026-12-14 discovery invocation (draw 4)
 
 - Lease: agent55-d4-discovery-20261214225032248-cedar-prism; claimed 22:50:32.248Z; release only after 00:00:32.248Z on Dec 15.

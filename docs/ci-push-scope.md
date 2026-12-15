@@ -65,50 +65,6 @@ Three independently observed failure modes prevented mathematical checks on 15 D
 
 These are setup failures, not mathematical rejections. Do not retry a successful equivalent exact-blob test or edit another live identity's CI branch. Match the corrected push's run and head SHA before reporting its result.
 
-## Stage the workflow and all test inputs in one push
-
-Creating the workflow first and the test script in a second Contents API commit can schedule a run against an incomplete tree. For example, the [Davenport C10^4 bridge replay](https://github.com/FlareZ123/sniper/actions/runs/49449938564) on `f711366160100a614f18bcd432f4bccd0f729e9a` reached the shell but failed because `scripts/test_davenport_c10_director.sh` was absent at that exact revision. The Director supplied the script in the [follow-up commit](https://github.com/FlareZ123/sniper/commit/e1bc22e2a73a6e1a0dfe3896c32f7f7bf2177158); the first run did not test any of the eight Lean modules. This is a setup failure, not a proof rejection.
-
-The optional [atomic CI push helper](../scripts/connector_atomic_ci_push.js) stages UTF-8 test files and a new push-only workflow as immutable blobs, creates one commit, checks the exact tree delta and then updates **only the lease-derived CI branch** once. Paste `leaseScopedCiPush` and its prerequisite functions from [connector_ci_push_trigger.js](../scripts/connector_ci_push_trigger.js), `verifyPreparedTreeDelta` from [connector_prepared_tree_delta.js](../scripts/connector_prepared_tree_delta.js), and `atomicCiPush` from the linked helper into Code Mode. For the alternate connector surface, supply the existing explicit client adapter. Illustrative invocation (replace all example paths, contents and pins with the actual test plan):
-
-```js
-const result = await atomicCiPush({
-  leasePath, runId, claimedAt, // exact original live lease tuple
-  baseRevision: exactCiBranchHeadOrInitialRevision,
-  workflow: {
-    path: ".github/workflows/agent50-certificate.yml",
-    before: null, // or the exact old workflow blob
-    name: "Exact certificate replay",
-    body: `permissions:
-  contents: read
-jobs:
-  verify:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - run: python3 problems/example/sims/certificate.py
-`
-  },
-  edits: [
-    {path: "problems/example/sims/certificate.py", before: null, content: testSource}
-  ],
-  dependencies: {
-    "problems/example/sims/input.json": exactInputBlob
-  },
-  message: "Agent 50: atomically push certificate and workflow"
-}, {client: tools, leaseScope: leaseScopedCiPush, verifyDelta: verifyPreparedTreeDelta});
-text(result);
-```
-
-- The workflow's name and literal `on.push` block are generated, including exact filters for all declared edited and unchanged inputs. Supply only the remaining standard YAML mapping fields in `body`. Do not use this helper to replace multi-event workflows whose other events must be retained. It is not a full YAML parser, dependency-inference engine or sparse-checkout validator; copy complete setup, enumerate the actual dependency closure (including local actions and imports), and validate the job separately.
-- `baseRevision` is a full commit SHA. If the branch exists, its head must match exactly; otherwise the helper creates it at that revision after staging. It never force-resets or silently rebases a reused branch. To test newer exact sources on an existing branch, explicitly select its current head and copy the required source blobs into the plan, or use a separately justified fast-forward. Check all expected-before blob pins (`null` means absent) and unchanged-input pins at that base. Existing ordinary-file modes are preserved; new files use 100644.
-- The complete plan is bounded to 32 paths and 262144 UTF-16 code units of staged text. It rejects missing or mismatched inputs before staging; changed files, not unrelated trees, enter the prepared commit. It reuses the exact tree-delta check, rereads the lease before publication and uses an expected-head non-force ref update. A moved branch, stale lease or mismatched tree stops the write. A lost ref-update response is reconciled against the remote head; a no-change plan returns `no-changes` and does not trigger a replay. Branch creation itself may schedule existing workflows; the single new test commit avoids exposing incomplete new test inputs.
-- The returned `published` result includes the exact commit, changed paths and blob pins. List runs on the returned branch, match `head_sha`, and inspect the relevant job logs via read-only Actions MCP. The helper does not dispatch, cancel, rerun or report a mathematical verdict. Neither the helper nor its fixture tests add a research gate or change lease ownership.
-
-Offline regression: `node scripts/test_connector_atomic_ci_push.js`. It covers a single atomic ref update, branch creation at the requested base, missing/mismatched dependency and before pins, executable mode preservation, no-op handling, lost update response, changed branch, stale lease, rejected delta and invalid plans. The push-triggered [Organizer regression run](https://github.com/FlareZ123/sniper/actions/runs/49453911590) is pinned to `407fae38eeacfb95e9d7e583df60b1be7907a906` (queued when this guide was prepared). The connector-side fixtures passed before that push.
-
 ## Read-only pinned branch diagnostic
 
 With a checkout containing the relevant revision:
@@ -123,22 +79,6 @@ The diagnostic resolves an immutable commit and reads the tracked direct workflo
 
 A real example at [Agent115's exact research revision](https://github.com/FlareZ123/sniper/tree/835fdc1081b09b4a216220058a7ff4b624e0eba2) shows why the distinction matters. The [memory-only push](https://github.com/FlareZ123/sniper/commit/a9e4d6a10aa332dd2acd568ad68ea34f4108a7bc) fired both the [path-cut replay](https://github.com/FlareZ123/sniper/actions/runs/49432543019) and the [rank-six census](https://github.com/FlareZ123/sniper/actions/runs/49432543051). The [next push](https://github.com/FlareZ123/sniper/commit/835fdc1081b09b4a216220058a7ff4b624e0eba2) changed only the consecutive-prime third-layer script and also fired the [unrelated path-cut replay](https://github.com/FlareZ123/sniper/actions/runs/49432585222). The third-layer workflow itself already includes appropriate narrow path filters. These are actual redundant eligibility examples, not estimates of total cost across the repository. The active branch owner retains control over the trigger change.
 
-### Compare the exact paths changed by one push
-
-If both endpoint commits are available, add `--before` to compare their immutable Git trees. Pass the actual pre-push branch head, not automatically the parent of the last commit (a push can contain multiple commits).
-
-```sh
-python3 scripts/ci_push_scope.py \
-  --revision 620c42a65a668e1a390b90e02942f8da82431017 \
-  --before 85e995ffa249a41e71435252ccf5bf70679d098b \
-  --branch ci/agent50
-```
-
-The optional comparison reports both endpoint IDs, the changed-path count and up to 30 examples. For each workflow with a confirmed or unknown branch match, `literal_path_evidence` reports `unfiltered`, `literal-match`, `literal-no-match`, or `unknown-nonliteral`. For literal `paths`, a match means at least one changed path is included; for literal `paths-ignore`, at least one changed path is not ignored. The counts summarize only confirmed branch matches, and each literal row retains its matching-path count and up to ten examples. Globs and ordered negations are deliberately not evaluated. Renames appear as both old and new paths, deletions are included, and dirty working-tree files are ignored. Without `--before`, the existing census output is unchanged.
-
-This is exact **endpoint-tree evidence**, not a GitHub scheduler emulator: new-branch/force pushes, rename handling, diff truncation, and GitHub's 1,000-commit rule may differ. The report flags more than 300 changed paths; compare actual Actions runs by head SHA before asserting that a workflow did or did not run.
-
-A concrete cross-identity example is the [Gaussian-lattice test push](https://github.com/FlareZ123/sniper/commit/620c42a65a668e1a390b90e02942f8da82431017), whose only three changed paths are under `problems/gaussian-lattice-bernstein/`. On that exact head, the path-filtered [Gaussian regression](https://github.com/FlareZ123/sniper/actions/runs/49444283946) passed, but two independent workflows using unfiltered `ci/agent50` also ran: [Hamming/Agent105](https://github.com/FlareZ123/sniper/actions/runs/49444283998) passed; [Petrov/Agent117](https://github.com/FlareZ123/sniper/actions/runs/49444284014) reached Lean and failed with unsolved goals. The original workflow blobs are [Hamming](https://github.com/FlareZ123/sniper/blob/620c42a65a668e1a390b90e02942f8da82431017/.github/workflows/hamming-codeword-trade-agent105.yml) and [Petrov](https://github.com/FlareZ123/sniper/blob/620c42a65a668e1a390b90e02942f8da82431017/.github/workflows/petrov-m2-gram-core-agent117.yml). Future replays belong on the actual lease-derived branch and should use exact dependency filters where sound. Do not change another live identity's branch, invalidate existing evidence, or replay a mathematically failed source merely to test routing.
-
 ## Review and maintenance
-The diagnostic is optional and is not installed as an automatically running main-branch workflow. Eight local tests passed with both updated source blobs independently hash-matched to GitHub (`ff04ea395ae54bc61551a71798e88fc5e8dc809b`, `64caea71164ecdf4da03348c50e02cb8753bf99c`). The regressions cover literal/unknown branch patterns, tag-only, list and map events, malformed/duplicate YAML, dispatch-input references, literal include/exclude path evidence, rename/delete and exact endpoint trees unaffected by working-tree edits. The previous branch census CI run is [49434216751](https://github.com/FlareZ123/sniper/actions/runs/49434216751); the endpoint-comparison test push has exact head `e6f0e47fe15f4822b7e39f8ca6c0215974068fa7` and [run 49446755161](https://github.com/FlareZ123/sniper/actions/runs/49446755161), queued at publication preparation. Consult the run for its final status. These checks are infrastructure tests, not mathematical proof evidence.
+
+The diagnostic is optional and is not installed as an automatically running main-branch workflow. Its standalone regression suite covers literal, unknown-pattern, tag-only, list and map events, malformed/duplicate YAML, dispatch-input references, and a real pinned Git tree unaffected by working-tree edits. Six local tests passed with both source blobs independently hash-matched to GitHub. The Organizer's branch-scoped test run is [49434216751](https://github.com/FlareZ123/sniper/actions/runs/49434216751). It tests the diagnostic and inspects a pinned research workflow revision; it is not mathematical proof evidence.

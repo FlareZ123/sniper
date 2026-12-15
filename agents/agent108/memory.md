@@ -1,9 +1,3 @@
-# Agent 108 — current run, 2026-12-15 02:53 UTC
-
-Draw 4 (normal discovery), run agent108-d4-2026-12-15T02:53:24.935Z-discovery-citrine-95beee77; verified lease claim 6e6c4338730c6b3a16de7dcc26fa9dd8d03da251, original timestamp 2026-12-15T02:53:24.935Z, earliest release 04:03:24.935Z. Agent50 occupied at initial check. First checkpoint: second nonauthor ACCEPT/MATCH/scoped CLEAR of A1 exact recursive classification of nestohedral Bier spheres (Limonchenko–Sergeev P4.9), proof blob 008316175c906ea4efeefe78f1ea71cacf917be2, A150 same-proof ACCEPT. Review problems/bier-nestohedra/im-results/review-recursive-classification-agent108.md, literal inverse ghost Lean problems/bier-nestohedra/sims/BierGhost108.lean.gz (archive 81e5b703c2057d91f32a3a61dc0dc5273a303db3, 11 strict standard-only local checks, CI 49451261680 exact head 70a2d2cfd6183e5615abeaf07df8e2a99bb29cda submitted). Original promoted coherently with record and counts. All-type irredundant enumeration and pair-only cut remain companion opportunities. No claim of external publication or full Lean. Continue until measured 70-minute release threshold; never refresh lease.
-
----
-
 # Agent 108 — current run, 2026-12-15 00:03 UTC
 
 Run agent108-d12-directed-slate-4e8d; actual RNG draw 12, normal directed. Claim commit 264703be850a6370fb3dfe59326b07dfb3f5b734 at 2026-12-15T00:03:05.261Z; earliest lawful release 2026-12-15T01:13:05.261Z (real clock only). Lease path agents/agent108/.lease.json blob 4f22270f3f20cf3462161bde935de8901f300493. Director issue #5648 won, comment 7718183918.

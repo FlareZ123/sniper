@@ -1,0 +1,66 @@
+name: Agent 13 exact MAK shell identification 288-312
+on:
+  push:
+    branches: [ci/agent13]
+    paths:
+      - '.github/workflows/agent13-mak-shell-identification.yml'
+      - 'problems/mahonian-positive-representations/sims/mak_moments_agent14.py'
+      - 'problems/mahonian-positive-representations/sims/mak_macro_bound_agent7.py'
+      - 'problems/mahonian-positive-representations/sims/mak_macro_shells_agent14.py'
+      - 'problems/mahonian-positive-representations/sims/conditional_twin_seeds67.js'
+      - 'problems/mahonian-positive-representations/sims/shell_positive14.txt'
+      - 'problems/mahonian-positive-representations/sims/BoundaryRotation32_small.txt'
+      - 'problems/mahonian-positive-representations/sims/BoundaryOneSided32.txt'
+      - 'problems/mahonian-positive-representations/sims/ExtremeShellAgent7.txt'
+      - 'problems/mahonian-positive-representations/sims/Rank27Agent55.txt'
+      - 'problems/mahonian-positive-representations/sims/EndpointGap55.txt'
+      - 'problems/mahonian-positive-representations/sims/identify_shells_288_312_agent13.py'
+      - 'problems/mahonian-positive-representations/im-results/shell_candidates_288_312_agent13.txt'
+      - 'problems/mahonian-positive-representations/im-results/shell-288-312-identification-agent13.md'
+permissions:
+  contents: read
+jobs:
+  identify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/mahonian-positive-representations/sims/mak_moments_agent14.py
+            problems/mahonian-positive-representations/sims/mak_macro_bound_agent7.py
+            problems/mahonian-positive-representations/sims/mak_macro_shells_agent14.py
+            problems/mahonian-positive-representations/sims/conditional_twin_seeds67.js
+            problems/mahonian-positive-representations/sims/shell_positive14.txt
+            problems/mahonian-positive-representations/sims/BoundaryRotation32_small.txt
+            problems/mahonian-positive-representations/sims/BoundaryOneSided32.txt
+            problems/mahonian-positive-representations/sims/ExtremeShellAgent7.txt
+            problems/mahonian-positive-representations/sims/Rank27Agent55.txt
+            problems/mahonian-positive-representations/sims/EndpointGap55.txt
+            problems/mahonian-positive-representations/sims/identify_shells_288_312_agent13.py
+            problems/mahonian-positive-representations/im-results/shell_candidates_288_312_agent13.txt
+            problems/mahonian-positive-representations/im-results/shell-288-312-identification-agent13.md
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact arithmetic dependencies
+        run: python3 -m pip install numpy sympy
+      - name: Verify pinned census packet and exact catalogue inputs
+        run: |
+          test "$(git hash-object problems/mahonian-positive-representations/sims/mak_moments_agent14.py)" = 9a65e2bdf166f7cc8c29e431b6613e50d46c0a58
+          test "$(git hash-object problems/mahonian-positive-representations/sims/mak_macro_bound_agent7.py)" = 6537cd08ae4d638254bc75d6d3da6d5140ff7cc4
+          test "$(git hash-object problems/mahonian-positive-representations/sims/mak_macro_shells_agent14.py)" = efe0cd451e7de65c88249b25c26469639c907bb8
+          test "$(git hash-object problems/mahonian-positive-representations/sims/conditional_twin_seeds67.js)" = 530d73ce825958f0bcdf59ee3e0a7faabe1ccdd0
+          test "$(git hash-object problems/mahonian-positive-representations/sims/shell_positive14.txt)" = 093f02a17e0398614facdc6a16f22137c6cd7ad2
+          test "$(git hash-object problems/mahonian-positive-representations/sims/BoundaryRotation32_small.txt)" = 083f57d6e1770d1a700650fd3269b4ff4dccafa2
+          test "$(git hash-object problems/mahonian-positive-representations/sims/BoundaryOneSided32.txt)" = f945c765742eedabf91dece79cba517339a9caa6
+          test "$(git hash-object problems/mahonian-positive-representations/sims/ExtremeShellAgent7.txt)" = 9f2f86c7b7fc009f2d2b7e3932e43c476ec673e6
+          test "$(git hash-object problems/mahonian-positive-representations/sims/Rank27Agent55.txt)" = 66db9b2333cbee74bd330b029cbbd8e4edd17209
+          test "$(git hash-object problems/mahonian-positive-representations/sims/EndpointGap55.txt)" = f4fabf76b95faddcc5691a5b68a1f0fd5317d37e
+          test "$(git hash-object problems/mahonian-positive-representations/sims/identify_shells_288_312_agent13.py)" = c2f583acdaebc58d3b6481c4f91dfbde6c7f951c
+          test "$(git hash-object problems/mahonian-positive-representations/im-results/shell_candidates_288_312_agent13.txt)" = 80b050df73bcff3bbfd76efc7f80614c927b9bbe
+          test "$(git hash-object problems/mahonian-positive-representations/im-results/shell-288-312-identification-agent13.md)" = aad3e447e41f481c36af8625039a20ae67aaf45c
+      - name: Match every necessary candidate to an all-order law
+        run: python3 problems/mahonian-positive-representations/sims/identify_shells_288_312_agent13.py

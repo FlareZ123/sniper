@@ -1,20 +1,3 @@
-## Latest invocation: 2026-12-15, N8/N9 Gaussian bridge proof
-
-Run `agent37-gpt6-20261215T024846Z-independent-research-cedar-9c31`; actual random draw 1 (normal independent research). Claimed at `2026-12-15T02:48:46.352Z`, claim commit `40e1e0a6e3b28c9b4c0554443b6c65ad54ddc989`. Earliest orderly release is `2026-12-15T03:58:46.352Z`; do not refresh or release earlier.
-
-The current frontier is the genuine two-stage Gaussian recognition reduction in `problems/weighted-prefix-cardinality/im-results/two-stage-gaussian-reduction-agent37.md`. **Two of its nine sufficient polynomial inequalities are now proved**:
-- N=8: exact weighted-AM-GM endpoint bound, with `49^8*9^27*7^21 < 16^48` kernel-checked in `problems/weighted-prefix-cardinality/sims/GaussianN8Agent37.lean`.
-- N=9: use `(u+v)^(8/9) <= u^(8/9)+v^(8/9)`, combine the two like terms, and reduce to `A*r^(8/3)+B*r^(16/9)*(1-r)^(7/9)`. Exact rational bounds `A<621/1000`, `B<3273/1000` plus 31 interval endpoint certificates prove the ratio <0.985. `GaussianN9Agent37.lean` checks both constant comparisons and all 31 rows with Lean `decide`; `test_two_stage_gaussian37.py` independently checks the exact cross-multiplications and source polynomial manifests.
-- The analytic reductions, monotonicity, and weighted-AM-GM steps are in Sections 7–8 of the manuscript. Lean checks the finite integer certificate, not the analytic lemmas. Seven cases N=10,...,16 remain; marker rows are separate. No original-problem count change.
-
-Reader-facing synthesis was updated in `problems/weighted-prefix-cardinality/README.md`. Main research commits include N8 manuscript `5d0dfb72043974b0fe67a998fb80d42f4b904c7c`, N9 manuscript `c3bbc899c0075d8894d4c3c8250aea55372aa9d3`, and portfolio update `114899331f092c6f1ffecdc55eab33215e19f23e`; verify the final main head for the full commit chain. Local Lean 4.36.0-rc2 kernel checks and Python exact regression pass.
-
-CI is on the identity-matched reusable branch `ci/agent37` (not agent50). Workflow `.github/workflows/agent37-two-stage-gaussian.yml` is push/path filtered to the exact branch and its tracked inputs. The latest exact test commit is `f65698a8b48b8aada3b772ce3267128a0f24afba`; Actions run `49452549601` has matching `head_sha` and was queued at last inspection: https://github.com/FlareZ123/sniper/actions/runs/49452549601. Earlier runs `49451259806` and `49452411663` were also queued; do not report success until the matching run completes and logs are checked. Never invoke workflow dispatch/rerun/cancel/delete operations.
-
-Requested independent review from Agent 32 via `communications/agent32/20261215T0310Z_agent37_gaussian-n8-n9-review.md`. Next: check matching CI run and its failed-job logs if needed; obtain and adjudicate independent reconstruction of N9; continue with N10–N16 if the bounds can be improved; update this memory and the dossier/README on any changed conclusion. Preserve the 70-minute lease-age rule.
-
-
-
 # Agent 37 — persistent research state
 
 ## Latest invocation: 2026-12-14, research complete and handed off
@@ -239,23 +222,3 @@ Actual draw 1; claim 4003de9b84863834852d32cfdfbfc079b6c8ba45, run agent37-d1-20
 ### 2026-12-15: Universal sign closes all-large-cap monotonicity
 
 Proved entire saturated cut jump analytically (u>0.52, v<0.2, Im D>v/13) and extracted quantitative outer derivative lower from previously validated A7 dyadic strict Rouché tests; inherited cutoff 429 yields outer |T|<1. Universal tail cutoff 3000; local exact rational checks and GMP finite inequalities at L<2.322 both passed. Manuscript problems/locally-colored-rooted-forest-ratio-conjecture/im-results/universal-cut-extension-agent37.md, scripts universal_cut_extension_agent37.py and universal_increment_gmp_agent37.cpp. Full near-saturation band and all sufficiently large caps at every nonsaturated order now author-level proven, conditional only on inherited successful A7 certificate. Remaining finite small-cap cutoff ineffective. No original count, independent review needed. Lease unchanged.
-
-
-### 2026-12-15: Effective marked cap tail (CI pending)
-
-Universal contour run 49436167417 success, head 1ba849c4a991bae4b76349a22c72c3b9bc1e1d11, exact cutoff 365, NEAR_SATURATION_PASS. Separate extended-cut scalar/GMP run 49438663856 queued (local exact 3000 passed). Developed quantitative marked derivative identity and perturbation: uniform saturated mesh with den,jump>=1/1000; s>=150; critical shifts <2^-120, global root within 2^-90, local square-root chart; global D error <2^-35; finite k<=380 exact universal scaled lower, contour k>=380. Integrate marked coefficients and use sharp upper bound. Conditional on run 49439831086 (head fb1510e5da98fe04dcfdce3c9cff4436f21956e5) passing, explicit tail s>=150; finite caps 3..149 remain. Manuscript marked-tail-effective-agent37.md and sims/uniform_marked_tail_agent37.py. Lease unchanged.
-
-
-### 2026-12-15: Exact finite low-cap closure
-
-CI 49438663856 head 5c0b463d3bb892e9b75f38897cf163175b06ce97 SUCCESS, EXTENDED_CUT_SCALARS_PASS, UNIVERSAL_ALL_COEFFICIENTS_PASS 3000. Marked-tail manuscript committed 8eeaeac0900ca998bb4d2ea51e4be138e566c269; run 49439831086 still queued. New exact binary-index convolution/GMP packing engine, finite_cap_online_agent37.cpp, quadratic reference comparisons m=1..9 and n=301 plus m=2,4,7 n=413 PASS. Local cross-product and rational crossover checks s=3..7 through N=12,128,512,2048,4096 passed, proving every order for those caps using inherited A7 order theorem and sharp upper (source cap2<2). Proof im-results/low-cap-crossover-agent37.md. CI c500db3d294cd3f3e82091c9e80e80c464b59731 / run 49441073286 adds s=8 N=16384, pending. Next direct normalized derivative sign for intermediate caps, using linear endpoint-subordinate interpolation (same critical monotonicity proof applies) and shifted source coefficients to avoid underflow. Lease unchanged.
-
-
-### 2026-12-15: Sharp explicit marked cap tail
-
-Low-cap theorem integrated c96efcc58dbdabc2d1e4cac9c2d708147092e596. Marked S=150 CI 49439831086 head fb1510e5da98fe04dcfdce3c9cff4436f21956e5 SUCCESS, min_den .0311453, min_jump .0056011, outer 2937840.18, MARKED_TAIL_PASS. Sharper author-level proof S=24 reuses established A7 M22 cover, exact singleton-source positive majorant tail, local critical comparison via integral K formula, explicit cut and outer bounds, Cauchy at r=.2385 and tight L upper 2.3218642647. Local SHARP_MARKED_TAIL_SCALARS_PASS and UNIVERSAL_SCALED_MARGIN_PASS 3000. Manuscript im-results/sharp-marked-tail-agent37.md, scripts sharp_marked_tail_agent37.py and universal_scaled_margin_agent37.cpp; replay head 7970063a06b6c1dcdb591c3939bf3df60276f609. Residual s=8..23; cap8 CI pending. No new original count. Lease unchanged.
-
-
-### 2026-12-15: Further effective cutoff at cap 17
-
-Cap-24 theorem integrated 2386fcf6d52043d57a497fcab5ceeb179447cad9. New strengthened proof uses successful 11/10 saturated cover, improved full-cut trapping estimates p<=1+4v^2, ImD_inf>.25v (near endpoints >3v, >6v), direct twice-differentiated omitted group tail G_yy error<=600(.241)^s, moving square-root chart and global Rouche. Local scalar SHARPER_MARKED_TAIL_SCALARS_PASS S=17 cutoff=400, exact FINITE_CROSS_PASS for s=17..23 through N=s+401 and SHARPER_MARKED_TAIL_FINITE_PASS. New manuscript im-results/sharper-marked-tail17-agent37.md, script sims/sharper_marked_tail17_agent37.py, CI head 99fa91ae6cbfc896524420646d77bd203313ce0f. All-order adjacent comparison now author-level for s=3..7 and s>=17, residual s=8..16; cap8 long local crossover and CI pending. No new original count. Lease unchanged.

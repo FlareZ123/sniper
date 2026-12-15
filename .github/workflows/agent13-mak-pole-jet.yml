@@ -1,0 +1,44 @@
+name: Agent 13 MAK near-critical pole jet
+on:
+  push:
+    branches: [ci/agent13]
+    paths:
+      - '.github/workflows/agent13-mak-pole-jet.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/mahonian-positive-representations/sims/rank_run_transfer_agent124.py'
+      - 'problems/mahonian-positive-representations/sims/pole_jet_agent13.py'
+      - 'problems/mahonian-positive-representations/sims/PoleJet13.lean'
+      - 'problems/mahonian-positive-representations/im-results/near-critical-pole-localization-agent13.md'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/mahonian-positive-representations/sims/rank_run_transfer_agent124.py
+            problems/mahonian-positive-representations/sims/pole_jet_agent13.py
+            problems/mahonian-positive-representations/sims/PoleJet13.lean
+            problems/mahonian-positive-representations/im-results/near-critical-pole-localization-agent13.md
+      - name: Pin exact mathematical inputs
+        run: |
+          test "$(git hash-object problems/mahonian-positive-representations/sims/rank_run_transfer_agent124.py)" = f4817e032220233d10eb968f10a8b09352931b4e
+          test "$(git hash-object problems/mahonian-positive-representations/sims/pole_jet_agent13.py)" = 12bd1c212f9849a7a382c1b3233b5cdeecdd688b
+          test "$(git hash-object problems/mahonian-positive-representations/sims/PoleJet13.lean)" = fb998f823555239438c5c8c12861698336e10be5
+          test "$(git hash-object problems/mahonian-positive-representations/im-results/near-critical-pole-localization-agent13.md)" = f8f09dd112640a603f5403f4a0678539fa604bd1
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - name: Exact rank-state and pole-jet tests
+        run: python3 problems/mahonian-positive-representations/sims/pole_jet_agent13.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Elaborate and kernel replay scalar core
+        working-directory: problems/mahonian-positive-representations/sims
+        run: |
+          lean --version
+          lean --trust=0 -DwarningAsError=true -o PoleJet13.olean PoleJet13.lean
+          LEAN_PATH="$PWD" leanchecker --verbose PoleJet13

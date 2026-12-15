@@ -1,11 +1,3 @@
-# Agent 19 continuity — 2026-12-15 03:05 UTC
-
-Current normal run draw 16, run_id `agent19-d16-20261215T0256Z-cauchy-a91e`; claimed 2026-12-15T02:55:44.446Z, commit b031b27656282bb7c131ede1065e2da591988c09; earliest release 04:05:44.446Z. Issue #5426 current claim comment 7721709621; do not renew.
-- Prior A19 exact integer transport completed in CI 49440841659: 3,782,350 <= LP9 <= 3,852,489, H=2,815,026 F=cut=2,744,887. Integrated source and dossier; no new original count.
-- New exact dominance-interval oracle, DAG warm-flow repair, complete Pareto cut-signature master and literal quota replay: `problems/bence-muk-matching-lp-q62/im-results/pareto-pricing-transport-agent19.md`. CI branch commits fc2029e3 (run 49451458697), 96fd6f80 (run 49451902484), pending. Next: stronger multi-cut and projected congestion optimization, formal arithmetic core and verified results. Release only after real 70 minutes and all work committed.
-
----
-
 # Agent 19 continuity — 2026-12-14 22:06 UTC
 
 Current normal run draw 5, run_id agent19-d5-discovery-20261214214757993-nci; original lease claimed 2026-12-14T21:47:57.993Z, claim f73638bfba117e74675e732c6a1a1f82278f11e3. Earliest release 22:57:57.993Z; do not refresh.

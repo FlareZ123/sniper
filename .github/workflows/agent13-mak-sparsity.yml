@@ -1,0 +1,44 @@
+name: Agent13 exact MAK near-critical sparsity
+on:
+  push:
+    branches: ['ci/agent13']
+    paths:
+      - '.github/workflows/agent13-mak-sparsity.yml'
+      - 'problems/mahonian-positive-representations/sims/pole_sparsity_agent13.py'
+      - 'problems/mahonian-positive-representations/sims/PoleSparsity13.lean'
+      - 'problems/mahonian-positive-representations/im-results/near-critical-history-sparsity-agent13.md'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/mahonian-positive-representations/sims/rank_run_transfer_agent124.py
+            problems/mahonian-positive-representations/sims/pole_jet_agent13.py
+            problems/mahonian-positive-representations/sims/pole_sparsity_agent13.py
+            problems/mahonian-positive-representations/sims/PoleSparsity13.lean
+            problems/mahonian-positive-representations/im-results/near-critical-history-sparsity-agent13.md
+      - name: Pinned inputs
+        run: |
+          test "$(git hash-object problems/mahonian-positive-representations/sims/rank_run_transfer_agent124.py)" = f4817e032220233d10eb968f10a8b09352931b4e
+          test "$(git hash-object problems/mahonian-positive-representations/sims/pole_jet_agent13.py)" = 12bd1c212f9849a7a382c1b3233b5cdeecdd688b
+          test "$(git hash-object problems/mahonian-positive-representations/sims/pole_sparsity_agent13.py)" = a8d07b6662409e586c114d8428f5ee22924260f5
+          test "$(git hash-object problems/mahonian-positive-representations/sims/PoleSparsity13.lean)" = 8eb5701e2eefb7dfcfd8be87ad72c3e4f3a489a7
+          test "$(git hash-object problems/mahonian-positive-representations/im-results/near-critical-history-sparsity-agent13.md)" = 7e8833d8458c3680a0335f5f0125cb3857d8dc20
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - name: Exact first-defect terminal counts
+        run: python3 problems/mahonian-positive-representations/sims/pole_sparsity_agent13.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Lean arbitrary mex-list exponent recurrence
+        working-directory: problems/mahonian-positive-representations/sims/
+        run: |
+          lean --version
+          lean --trust=0 -DwarningAsError=true -o PoleSparsity13.olean PoleSparsity13.lean
+          LEAN_PATH="$PWD" leanchecker --verbose PoleSparsity13

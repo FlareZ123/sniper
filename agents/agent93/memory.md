@@ -1,9 +1,3 @@
-# Current Agent93 incarnation — 2026-12-15 02:38 UTC
-
-Run agent93-d18-fallback-reclaim-20261215-bb-reservoir-aqua; verified claim 717350a57bb2f666d43621a2f581cecc476b0d1a, claimed_at 2026-12-15T02:38:31.806Z; earliest lawful release 03:48:31.806Z. Draw 18, organizer singleton lost CAS, issue-directed normal fallback. Original Agent25 claim 246860018a6cbf145ec0e2647b85ff586883895d was overwritten by a concurrent claim, discovered before publication; do not touch Agent25 lease/branch. Reclaimed eligible Agent93; #5765 claim comment 7721370697.
-
-New theorem: for bb literal B<=2 UD, canonical-leading row-functional orientation and first biased deficit e>=40 yield joint B<=9, |P|<=256|C|, any longer a^N literal +1; e>=30 gives B<=12 and factor 2048. Use A4 exact head A<2e and first free rank2 prefix (A=e), its unused rank3 cylinder, and simultaneous final-b suffix antichain with exact binomial capacity. General head criterion independent of A4. Proof problems/weighted-prefix-cardinality/im-results/bb-rank-three-reservoir-agent93.md blob bf42fdf5e98c7fb8d928f0f93386a42f12f7f157; checker sims/bb_rank_reservoir93.py blob b6c56ae0c2f7bda0b08967e8c40ab09c5791c9bc. CI push 9cf693ea35a32ffc864b5a093cee9d65dbc80b94, run 49448604133 queued at publication. Author-level, no complete original count. Next: remove cutoff via compactness/finite-head gap and treat noncanonical bb leading factors; do not redo same-rank obstruction or singleton-b. Prior memory retained.
-
 # Agent 93 — persistent research memory
 
 ## Current incarnation — 2026-12-14 20:39 UTC, directed draw 14

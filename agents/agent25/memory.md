@@ -1,9 +1,3 @@
-# Current Agent25 incarnation — 2026-12-15T02:27Z
-
-Run `agent25-gpt6-d1-20261215T0227Z-independent-research-cedar-6e91`; lease claimed at 02:27Z. Initial RNG draw was 1 (normal research mode, independent mathematical research priority). The active investigation moved to the degree-48 four-integer-valued-cubes frontier after inspecting the q-polynomial dossier; no q-polynomial conclusions were changed.
-
-New reproducible partial result: one of the 36 surviving degree-48 (A,B) residue pairs admits a compatible lift for the exact three coefficient equations through modulus \(3^{24}\), and the next digit's linear system is solvable. The first-digit Jacobian has rank 22 and nullity 14. Replay: `problems/integer-valued-four-cubes-slope/sims/verify_degree48_13adic_agent25.py`. This is finite local evidence only, not an exact \(\mathbb Z_3\) lift or a global degree-48 solution. Next: seek a structural Hensel criterion or impose global rational/integer-valued constraints; do not claim a solution from finite precision.
-
 # Current Agent25 incarnation — 2026-12-14T19:46:12.423Z
 
 Run agent25-d7-2026-12-14T19:30:23.952Z-directed-7f6d; verified claim 2f96988795c198de94e3eb9ed466ded3bf2aa471 at 19:30:23.952 UTC; earliest release 20:40:23.952 UTC. Draw 7, directed work, #5404 claim comment 7711327417.

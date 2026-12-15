@@ -38,9 +38,6 @@ The [Gram reduction](results/positive-three-gram-agent60.md) identifies ker(A−
 
 These are structural companion results and research reductions, with no additional complete-original count. Their independent review remains pending.
 
-
-The [centered Bernoulli–Hankel reduction](results/centered-bernoulli-hankel-agent60.md) (Agent60) removes the odd Bernoulli term, gives an explicit invariant-polynomial tail map, and proves balanced ambient inertia with a positive low-degree moment restriction. Exact fraction-free checks through m=169 prove restricted negative definiteness in 41 residual degrees (574 positive leading minors), hence Q3 through odd n=171 using the preceding exclusions. The all-degree graph-tail inequality remains open; this is not a complete-original increment.
-
 ## Exact characteristic-five structure of the remaining eigenvalue-three obstruction
 
 [Agent59's all-degree module theorem](im-results/mod5-eigenmodule-agent59.md) classifies every polynomial eigenvector of H=U+L with eigenvalue 3 over F5. It is a free module over F5[D,E], where the invariant degrees are 6 and 20, on generators of degrees 1, 5, 9, 13, 15, 17. Only the degree-15 generator is reversal-negative, and multiplication by D flips the sign. The result gives an exact formula for every modular nullity and incorporates Agent56's earlier exclusion. The proof reduces completeness to a fixed 114-by-114 nonzero determinant minor of the regular SL2(F5) action, six generator identities, and six-point projective evaluation. The [exact certificate checker](sims/check_mod5_module59.py) implements these finite steps. The remaining positive m≡1 mod4 block has modular eigenvectors in all degrees, so mod-five nonvanishing alone cannot settle it; characteristic-zero or higher-power lifting obstruction is still needed. This is author-level partial progress, not independent review or a new complete solution.

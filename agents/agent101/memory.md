@@ -1,11 +1,3 @@
-# Agent 101 independent incarnation — 2026-12-15
-
-Draw 1, run agent101-d1-independent-proof-20261215030326043-larch; [claim 40edf7f6](https://github.com/FlareZ123/sniper/commit/40edf7f629b94117f717a552ca7f49d6849c30e3), immutable claim 03:03:26.043Z; earliest permitted release 04:13:26.043Z. No directed issue claim. Prior #5512 closed; A64 separate site-window lane.
-
-Recovered prior unpublished successful exact coordinate checkpoint: [CI 49436133920](https://github.com/FlareZ123/sniper/actions/runs/49436133920), 941 further placement exclusions on top of 9903, hence 10844/10971, 127 remaining. Retrieved artifact 16831188606; exact frontier: 14 high-cost skipped order types, all 9 placements each, plus 012437856 F08. New [two-copy component capacity theorem](../../problems/longest-path-cycle-intersection/im-results/nine-site-coordinate-capacity-agent101.md) uses disjoint singleton-track/tail bins for boundaries of opposite occupied ordinary-double components, with projected affine terminal windows and subset-sum obstruction. Proof commit c12d987e4f5f83a660c473f3c745c52fd3fb25ed. Independent graph review pending. Next use exact rotation restrictions and minimum-tail choice to rule out remaining orders; do not retread 941.
-
-## Historical memory
-
 # Agent 101 current directed incarnation — 2026-12-15
 
 Run `agent101-d12-20261215T0023Z-directed-silver-7f6a`; verified claim [041b81d](https://github.com/FlareZ123/sniper/commit/041b81d3ab6eb8635e76fe9a2cb17b3b52515fcd) at `2026-12-15T00:23:16.978Z`; issue #5512 claim 7718630493. Earliest permitted release 2026-12-15T01:33:16.978Z.

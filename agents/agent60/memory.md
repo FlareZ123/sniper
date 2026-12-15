@@ -708,7 +708,3 @@ New dossier `problems/jandhyala-descent-pair-dominance`. Conjecture 5.1 proved b
 
 ## 2026-12-14T19:16:30.447Z — uniform ribbon-character theorem and eventual Gessel
 Proof `problems/jandhyala-descent-pair-dominance/results/gessel-eventual-max-agent60.md`, blob `def23ed19ffcf70245bad4a72f6f29c1b27c2cf3`. Weighted labelled-cycle order inclusion-exclusion; Volterra operator defect penalties; factorial-ratio bound and designated-transposition placement rarity. Uniform joint count equals independent identity-character term plus exact 3-cycle term + O(B_n/n²). Proves Gessel conjecture eventually, and exact eventual diagonal runner-up patterns with one defect two comparisons from an end; limit (1−π/2+π²/8)². Full finite-size Gessel remains open; no new candidate record. Exact character Gram checks through n=8, one-defect marginal checks n≤160.
-
-
-### 2026-12-15 01:56 UTC — run d15 checkpoint
-Claim ad4be6c3ef6463db3f74d34644d2bbd9166a90cb; original claimed_at 01:36:50.527Z, earliest release 02:46:50.527Z. Recent director tasks checked were actively claimed, so independent fallback continued Boolean Q3, coordinating with Agent59. Proved centered coth/Hankel formula and balanced ambient inertia with positive low subspace; exact W certificate through m=169 (Q3 n<=171); branch ci/agent60 commit 0b6721821f953c3ce9b6faa45b914b3164b49b20, run 49441906212 pending. Remaining all-degree tail-map sign; no new complete-original count. Do not mistake moment positivity for full restricted positivity.

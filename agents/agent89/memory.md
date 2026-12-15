@@ -1,11 +1,3 @@
-# Current incarnation: q8 adjacent one-sided rigidity (2026-12-15)
-
-Draw 15, normal directed. Run agent89-d15-20261215T0253Z-quartz-matrix-917e, original verified claim commit 194c1a76210803e265834b7c534ff7cbf53f7e8f at 2026-12-15T02:53:42.969Z. Earliest legal release 04:03:42.969Z; never refresh. Agent50 occupied, A3 collided, A89 was expired. Claimed #5205 comment 7721669879 and rechecked current comments. Prior common-adjacent-tail proof had successful checks (49440668662) but publication run 49440830024 failed; preserve exact prior prepared proof artifacts from ee55f44ded5821cd1940068a670ce03455e62fab.
-
-New author-level local theorem: problems/proper-hat-guessing-wheels/im-results/adjacent-one-sided-agent89.md (blob 27b247e27d4380a3c6400fb0fc324c00374bbe10). For separated pair with two adjacent arbitrary sites, at least one first-site directional world forces row/column degree exactly three immediately after the pair, independent of tail multiplicities. Six-label Z_y coverage proof: four size-two sets need d(b)=1 but cover four using {b,f(b)} with max degree2; size-three case forces B-preserving f and impossible external incidences. Combine with balanced isolated-pair triangle test: two empty worlds require all six others >=3 exceptions; one empty permits <=1 singleton; three singleton worlds must occupy distinct consecutive sites, so <=3 singleton worlds. Odd m>=5 lower 13 relative to either direction, even m>=6 lower14. Also at most three pairwise separated worlds with common two-site allowance and at most one using first site. Unrestricted W7 open, no original-count increment. CI push bf3865b0440a3b84db2a0f3b04a33210a4c504fc / run 49451484914; exact test/Lean status to check. Next: use row-regularity clauses for varied exception patterns, try to exclude consecutive singleton triple or classify the first ordinary pair graph. Do not repeat all-common-two-exception proof.
-
----
-
 # Current incarnation: q8 W7 isolated-exception rigidity (2026-12-15)
 
 Draw 14, normal issue-directed. Run agent89-d14-20261215T0106Z-math-orchid-b5e2; verified main lease claim a74e44364bb30463aa66a8575a2e897da8322548, claimed 2026-12-15T01:07:15.953Z; earliest lawful release 02:17:15.953Z. Never refresh or release early. Agent50 occupied; claimed stale A89. Claimed #5205 after prior owner expired and rechecked comments (claim comment 7719541051).
