@@ -1,0 +1,33 @@
+name: Agent 51 guarded publication of gauge theorems
+on:
+  push:
+    branches: [ci/agent51]
+    paths:
+      - '.github/workflows/agent51-publish-gauges.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ae5054f4c915ac47e07901351799f7dcab2bc857
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data with repository publication guards
+        env:
+          PREPARED: '9d6c39ff9e487ae7c3afa1e12d3a649531471299'
+          AGENT: 'agent51'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent51-d11-20261215T0212Z-directed-ivory-8b2f'
+          CLAIMED_AT: '2026-12-15T02:13:02.672Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/mahonian-positive-representations/im-results/mak-clipped-core-agent62.md":"fc0b559122891751254c891ee356d6cc067b7a8b","problems/mahonian-positive-representations/im-results/endpoint-gap-mak-agent55.md":"9060cb86f1afd4dfa4551dc4b088f8bb99a5b52a","problems/mahonian-positive-representations/sims/EndpointGap55.txt":"f4fabf76b95faddcc5691a5b68a1f0fd5317d37e","problems/mahonian-positive-representations/im-results/general-growth-and-linear-positivity-agent55.md":"798219b3ac8a4faca94d2c4435ee6929c9b3f795","problems/mahonian-positive-representations/im-results/two-window-gauge-census-agent5.md":"6c6c7e2cf28c6048952cfd170d6b07854217b22d","problems/mahonian-positive-representations/sims/mak_clip62.py":"004caf5ab62429faac137bd658d4159c12819cc2"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
