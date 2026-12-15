@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/agent106-h10-rank-screen.yml
       - problems/pythapotent-hl-pairs/sims/rank_screen_h10.gp
+      - problems/pythapotent-hl-pairs/sims/rank_sweep_h10_agent106.gp
       - problems/pythapotent-hl-pairs/sims/degree10_pythagorean_search_agent106.cpp
 permissions:
   contents: read
@@ -26,6 +27,7 @@ jobs:
           set -euxo pipefail
           gp --version
           gp -q problems/pythapotent-hl-pairs/sims/rank_screen_h10.gp
+          gp -q problems/pythapotent-hl-pairs/sims/rank_sweep_h10_agent106.gp
       - name: Exhaust small Pythagorean-pair parameters exactly
         run: |
           set -euxo pipefail
