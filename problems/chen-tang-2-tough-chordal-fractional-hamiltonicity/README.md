@@ -67,6 +67,11 @@ No full Lean formalization of the graph theorem is claimed. The paper's own decl
 - Formalize key finite combinatorial lemmas in Lean where practical; a full formalization of the 21-page proof is not currently available.
 - Until these obligations are complete, both results remain candidates awaiting verification, not internally verified solutions.
 
+## Candidate records
+
+- Q1: [Hamiltonicity of 2-tough chordal graphs](../../results/records/chen-tang-2-tough-chordal-hamiltonicity.md).
+- Q2: [Fractional Hamiltonicity of 2-tough graphs](../../results/records/chen-tang-2-tough-fractional-hamiltonicity.md).
+
 ## Classification
 
-Two separate original questions, one candidate proof manuscript, no internally verified count increment yet. Keep Q1 and Q2 distinct in later review records; a successful verification of Q1's proof does not automatically verify Q2's use of Wang's lemma.
+Two separate original questions and two complete candidate records; neither contributes to the internally verified solution count. Keep Q1 and Q2 distinct in later review records; a successful verification of Q1's proof does not automatically verify Q2's use of Wang's lemma.
