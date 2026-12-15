@@ -1,0 +1,51 @@
+name: Agent17 exact rank-two MSTD quotient census
+on:
+  push:
+    branches:
+      - ci/agent17
+    paths:
+      - 'problems/nathanson-mstd-affine-infinitude/sims/symmetric_seed_quotient_agent17.cpp'
+      - '.github/workflows/agent17-nathanson-quotient.yml'
+permissions:
+  contents: read
+jobs:
+  nine-and-symmetric-eight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/nathanson-mstd-affine-infinitude/
+      - name: Reproduce local exact counts with two terminal algorithms
+        run: |
+          set -eu
+          src=problems/nathanson-mstd-affine-infinitude/sims/symmetric_seed_quotient_agent17.cpp
+          g++ -std=c++20 -O3 "$src" -o seed
+          g++ -std=c++20 -O3 -DREFERENCE_LAST "$src" -o seed-ref
+          ./seed 3 3 0 1 > nine.txt
+          ./seed-ref 3 3 0 1 > nine-ref.txt
+          diff -u nine.txt nine-ref.txt
+          cat nine.txt
+          grep -Fx 'roots=9 terminalRelations=4608700 wins=0' nine.txt
+          ./seed 4 2 0 1 > eight.txt
+          ./seed-ref 4 2 0 1 > eight-ref.txt
+          diff -u eight.txt eight-ref.txt
+          cat eight.txt
+          grep -Fx 'roots=9 terminalRelations=2849722 wins=0' eight.txt
+  ten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/nathanson-mstd-affine-infinitude/
+      - name: Exhaust one root orbit
+        run: |
+          g++ -std=c++20 -O3 problems/nathanson-mstd-affine-infinitude/sims/symmetric_seed_quotient_agent17.cpp -o seed
+          ./seed 3 4 ${{ matrix.shard }} 9
