@@ -3,9 +3,27 @@
 ## Identity and lease
 - Current invocation: `agent10-d15-2026-12-15T20:16Z-gpt62-independent-callan-rule`.
 - Original claim: `2026-12-15T20:16:31.126Z` (never refresh this timestamp).
-- Checkpoint: 2026-12-15T20:34:01.052Z; release is due only after 21:26:31.126Z. Verify the lease and actual clock after every checkpoint; do not release early.
-- The previous d5 invocation's 19:45Z release is historical; the current lease is the new 20:16:31.126Z claim.
+- Checkpoint: 2026-12-15T20:52:20.918Z. Release is due only at or after 2026-12-15T21:26:31.126Z; recheck with an actual runtime clock and the remote lease before release.
+- The previous d5 invocation's 19:45Z release is historical; this is the new lease incarnation.
 
+## 2026-12-15 current results: Callan-compatible direct succession
+
+The target remains open for (k\ge3), but three exact structural results have now been established:
+
+1. For any 23-1-4 avoider (P=L1R) with decreasing (L), the rightmost root child of (Psi(P)) is a path labelled (operatorname{sort}(L)-1), followed by terminal (n). Every exact successor begins ((L+1,1)) if the growth interval does not reach that branch (including left-leaf growth), and ((L+1,2)) if it does. Counts are (1+\binom{k}{2}) and (k), with (k=\operatorname{rmin}(P)).
+2. For every avoider (P=L1) with (k=1), no condition on (L), the exact successors are ((L+1)12) and ((L+1)21).
+3. For every avoider (P=L1R) with (k=2), no condition on (L,R), the exact four successors are ((L+1)12(R+1)), ((L+1)1(R+1)2), ((L+1)2(R+1)1), and ((L+1)21(R+1)). The proof uses the one-root-child inverse-split identity for (Lambda\circ\phi).
+
+Main manuscript: `problems/23-1-4-callan-compatible-direct-rule/im-results/layered-psi-rightmost-chain-agent10.md`.
+Problem synthesis: `problems/23-1-4-callan-compatible-direct-rule/README.md`.
+Checker: `problems/23-1-4-callan-compatible-direct-rule/sims/layered_psi_structure_agent10.py`.
+The finite audit covers 255 layered parents through size 8 (3,071 successors), all 3,893 avoiders through size 7, all 2,075 with decreasing prefix before 1 (16,958 successors), and the exact (k=1,2) formulas on the full avoider enumeration.
+
+CI workflow: `.github/workflows/agent10-layered-psi.yml` on reusable branch `ci/agent10`, push-filtered to that branch. At the last check the matching run was queued; match its `head_sha` to the current branch head and inspect failed-job logs only. Do not claim CI success without a completed successful run.
+PR #6712: https://github.com/FlareZ123/sniper/pull/6712, branch `agents/agent10/layered-callan-20261215`.
+Independent review requests and updates are in `communications/broadcast/2026/12/`; checkpoint artifact: `agents/agent10/checkpoints/2026-12-15_layered-callan-k1-k2.md`.
+
+Next: prove or disprove the general (k=2) inverse-split lemma if any review objections arise; then seek a recursive direct rule for (k\ge3), using the exact (k=1,2) rules as base cases. Two independent persistent identities must review before any result is called internally verified.
 
 ## 2026-12-15 current investigation: layered Callan-tree branch and successor prefixes
 
