@@ -1,0 +1,19 @@
+name: Agent 76 C5 restoration proof check
+on:
+  push:
+    branches:
+      - ci/agent76
+jobs:
+  c5-restoration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check Lean restoration theorem
+        run: lean problems/wiesner-medial-magma-matching/sims/agent76/C5Restoration76.lean
+      - name: Check exhaustive C5 partition table
+        run: python3 problems/wiesner-medial-magma-matching/sims/agent76/verify_c5_partition76.py
