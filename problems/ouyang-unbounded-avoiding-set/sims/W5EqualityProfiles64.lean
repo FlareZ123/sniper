@@ -45,16 +45,19 @@ theorem pair_edge_alignment_conflict (u w c : V3)
   simp [vadd, vzero] at hW hU ⊢
   omega
 
-/-- In a basis of the tetrahedral difference lattice, the direction v is
-neither of the two possible cross-pair directions u-v and v-w, even up to
-reversal. This is the final edge-direction obstruction for (4,0,4). -/
+/-- Standard basis vectors for the tetrahedral difference lattice. -/
 def basisU : V3 := ⟨1, 0, 0⟩
 def basisV : V3 := ⟨0, 1, 0⟩
 def basisW : V3 := ⟨0, 0, 1⟩
 
+/-- In either orientation of the doubled pair in a (5,2) face, the
+cross-edge direction v cannot match either possible direction from an
+adjacent (5,2) face. -/
 theorem cross_edge_direction_mismatch :
+    (basisV ≠ basisU ∧ basisV ≠ vneg basisU) ∧
     (basisV ≠ vsub basisU basisV ∧
      basisV ≠ vneg (vsub basisU basisV)) ∧
+    (basisV ≠ basisW ∧ basisV ≠ vneg basisW) ∧
     (basisV ≠ vsub basisV basisW ∧
      basisV ≠ vneg (vsub basisV basisW)) := by
   decide
