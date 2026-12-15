@@ -1,46 +1,25 @@
 import Std
-
 namespace SubcubicAmple152
-
 def oddCount : List Nat → Nat
   | [] => 0
   | a :: xs => a % 2 + oddCount xs
-
 def heavyOdd (xs : List Nat) : Prop := ∃ a ∈ xs, 3 ≤ a ∧ a % 2 = 1
-
 def typeI (xs : List Nat) : Prop :=
   oddCount xs = 0 ∧ ∃ a ∈ xs, 4 ≤ a ∧ a % 2 = 0
-
 def typeII (xs : List Nat) : Prop := oddCount xs = 2 ∧ heavyOdd xs
-
+def typeOne (xs : List Nat) : Prop := oddCount xs = 1 ∧ heavyOdd xs
 def extension (d k : Nat) : Nat := d - k + (k + 3) % 2
+def requiredOddCount (beta : Nat) : Nat := 2 - beta % 2
+
+theorem required_count_cases (beta : Nat) :
+    requiredOddCount beta = 2 ∨ requiredOddCount beta = 1 := by
+  unfold requiredOddCount
+  omega
 
 theorem absorbed_odd_component (d : Nat) (_hd : 1 <= d) :
-    extension d 1 = d - 1 := by
-  simp [extension]
-
+    extension d 1 = d - 1 := by simp [extension]
 theorem unabsorbed_odd_component (d : Nat) :
-    extension d 0 = d + 1 := by
-  simp [extension]
-
-theorem oneface_extension_cases (k : Nat) (hk : k <= 1) :
-    (k = 0 -> extension 1 k = 2) /\
-    (k = 1 -> extension 1 k = 0) := by
-  cases k with
-  | zero =>
-    constructor
-    · intro _
-      simp [extension]
-    · intro h
-      omega
-  | succ k =>
-    have hk0 : k = 0 := by omega
-    subst k
-    constructor
-    · intro h
-      omega
-    · intro _
-      simp [extension]
+    extension d 0 = d + 1 := by simp [extension]
 
 theorem oddCount_append (xs ys : List Nat) :
     oddCount (xs ++ ys) = oddCount xs + oddCount ys := by
@@ -54,6 +33,17 @@ theorem sum_parity (xs : List Nat) : xs.sum % 2 = oddCount xs % 2 := by
   | cons a xs ih =>
     simp only [List.sum_cons, oddCount]
     omega
+
+theorem attach_pair_odd (absorbed rest : List Nat)
+    (h : oddCount (absorbed ++ rest) = 0) :
+    typeOne ((absorbed.sum + 3) :: rest) := by
+  rw [oddCount_append] at h
+  have hp := sum_parity absorbed
+  have ho : (absorbed.sum + 3) % 2 = 1 := by omega
+  constructor
+  · simp [oddCount, ho]
+    omega
+  · exact ⟨absorbed.sum + 3, by simp, by omega, ho⟩
 
 theorem attach_pair (absorbed rest : List Nat)
     (h : oddCount (absorbed ++ rest) = 1) :
@@ -75,24 +65,29 @@ theorem attach_pair (absorbed rest : List Nat)
       omega
     · exact ⟨absorbed.sum + 3, by simp, by omega, ho⟩
 
-/-- In a subcubic graph, cotree degree two forces tree degree one. -/
 theorem cotree_degree_two_is_tree_leaf
     (treeDegree cotreeDegree totalDegree : Nat)
     (hpositive : 1 <= treeDegree)
     (hsubcubic : totalDegree <= 3)
     (hpartition : treeDegree + cotreeDegree = totalDegree)
     (hcotree : cotreeDegree = 2) :
-    treeDegree = 1 := by
-  omega
+    treeDegree = 1 := by omega
 
 theorem residual_parity (size : Nat) (hsize : 3 <= size) :
-    (size - 3) % 2 = 1 - size % 2 := by
-  omega
+    (size - 3) % 2 = 1 - size % 2 := by omega
 
 theorem remove_typeII (a : Nat) (rest : List Nat)
     (ha : 3 <= a) (he : a % 2 = 1) (hr : oddCount (a :: rest) = 2) :
     oddCount ((a - 3) :: rest) = 1 := by
   simp only [oddCount] at hr ⊢
+  omega
+
+theorem remove_uniform (beta a : Nat) (rest : List Nat)
+    (ha : 3 <= a) (he : a % 2 = 1)
+    (hc : oddCount (a :: rest) = requiredOddCount beta) :
+    oddCount ((a - 3) :: rest) = 1 - beta % 2 := by
+  simp only [oddCount] at hc ⊢
+  unfold requiredOddCount at hc
   omega
 
 theorem path_parent_elsewhere (L b : Nat) (rest : List Nat)
@@ -135,11 +130,11 @@ theorem different_adjacent_parent (p0 p1 p2 p3 : Nat)
 
 #print axioms cotree_degree_two_is_tree_leaf
 #print axioms residual_parity
-#print axioms remove_typeII
+#print axioms remove_uniform
+#print axioms attach_pair_odd
 #print axioms attach_pair
 #print axioms path_parent_elsewhere
 #print axioms path_parent_first
 #print axioms cycle_exchange
 #print axioms different_adjacent_parent
-
 end SubcubicAmple152
