@@ -31,7 +31,35 @@ theorem fiber_difference_in_both :
 theorem two_point_defect_is_two :
     symDiffCount (sumSet core [0, 1]) (sumSet (negSet core) [0, 1]) = 2 := by decide
 
+def x0 : List Int := [0, 3]
+def x1 : List Int := [0, 2, 3]
+def y0 : List Int := [1, 2, 4]
+def y1 : List Int := [1, 4]
+def p012 : List Int := [0, 1, 2]
+def disjoint (s t : List Int) : Bool := s.all fun x => !(t.contains x)
+
+theorem three_point_cross_counterexample :
+    sameSet (sumSet x0 p012) (sumSet x1 p012) = true ∧
+    sameSet (sumSet y0 p012) (sumSet y1 p012) = true ∧
+    disjoint x0 y0 = true ∧ disjoint x1 y1 = true ∧
+    x1.contains 2 = true ∧ y0.contains 2 = true := by decide
+
+theorem sum_layer_count_formula (r : Nat) :
+    26 + 44*r + 13*r*(r-1) = 13*r*r + 31*r + 26 := by
+  cases r with
+  | zero => rfl
+  | succ r => simp only [Nat.succ_sub_one, Nat.succ_mul, Nat.mul_succ, Nat.mul_comm]; omega
+
+theorem diff_layer_count_formula (r : Nat) :
+    25 + 44*r + 13*r*(r-1) = 13*r*r + 31*r + 25 := by
+  cases r with
+  | zero => rfl
+  | succ r => simp only [Nat.succ_sub_one, Nat.succ_mul, Nat.mul_succ, Nat.mul_comm]; omega
+
 #print axioms core_mstd
 #print axioms exact_three_point_symmetrization
 #print axioms fiber_difference_in_both
+#print axioms three_point_cross_counterexample
+#print axioms sum_layer_count_formula
+#print axioms diff_layer_count_formula
 end ThreePointMSTD134
