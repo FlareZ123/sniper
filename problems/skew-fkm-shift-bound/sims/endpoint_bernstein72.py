@@ -81,18 +81,18 @@ def main():
     print("d=9,m=145: C=146 has unique negative Taylor coefficient j=2.")
     print("d=9,m=145: C=147 passes all 581 coefficients and all 168490 nontrivial Bernstein finite differences.")
 
-    # Regression/counterexample: ULC is not preserved by positive sums.
-    # A81's independently verified exact real/integer cap is 55 here.
+    # Regression/counterexample: Newton ULC is not preserved by positive sums.
+    # A81's exact real/integer cap is 55 here; its checker runs in the workflow.
     d2,m2,C2=7,54,55
     omega2=exact_order_polynomial(d2,m2)
     q2=taylor_integer_coefficients(omega2,C2,m2)
     N2=4*m2
     assert all(v>0 for v in q2)
-    ulc_delta=q2[1]**2*1*(N2-1)-q2[0]*q2[2]*2*N2
+    ulc_delta=(N2-1)*q2[1]**2-2*N2*q2[0]*q2[2]
     assert ulc_delta<0
     differences2=check_all_differences(q2,C2)
     print("d=7,m=54,C=55: all 217 coefficients and all 23436 Bernstein finite differences are nonnegative.")
-    print("d=7,m=54,C=55: the first Newton/ULC inequality fails; ULC is not a cone constraint.")
+    print("d=7,m=54,C=55: the first Newton/ULC inequality fails (exact negative 2099-bit witness).")
     print(f"PASS: word identity; 4 literal determinant checks; {differences} + {differences2} exact finite differences.")
 
 
