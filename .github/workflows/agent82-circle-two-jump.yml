@@ -1,0 +1,27 @@
+name: Agent 82 exact rational circle counterexample search
+on:
+  push:
+    branches:
+      - ci/agent82
+    paths:
+      - 'problems/zhai-asymptotic-density/sims/circle_search_agent82.cpp'
+      - '.github/workflows/agent82-circle-two-jump.yml'
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [82, 6026, 991204, 1234567]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/zhai-asymptotic-density/sims
+          sparse-checkout-cone-mode: true
+      - name: Compile exact integer evaluator
+        run: g++ -std=c++17 -O3 -Wall -Wextra problems/zhai-asymptotic-density/sims/circle_search_agent82.cpp -o /tmp/circle-search
+      - name: Search and independently validate aligned identity
+        run: /tmp/circle-search ${{ matrix.seed }} 50000
