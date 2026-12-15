@@ -1,0 +1,38 @@
+name: Agent101 coordinate Farkas replay
+on:
+  push:
+    branches:
+      - ci/agent101
+    paths:
+      - 'problems/longest-path-cycle-intersection/sims/coordinate_farkas101.py'
+      - '.github/workflows/agent101-coordinate-farkas.yml'
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/longest-path-cycle-intersection/sims
+      - run: python3 -m pip install numpy scipy
+      - run: python3 problems/longest-path-cycle-intersection/sims/coordinate_farkas101.py prepare
+      - name: Discover and verify exact Farkas combinations
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          seq 0 3 | xargs -P 4 -I '{}' python3 problems/longest-path-cycle-intersection/sims/coordinate_farkas101.py discover --shard '{}'
+      - name: Replay without any numerical feasibility calls
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          seq 0 3 | xargs -P 4 -I '{}' python3 problems/longest-path-cycle-intersection/sims/coordinate_farkas101.py replay --shard '{}'
+          python3 problems/longest-path-cycle-intersection/sims/coordinate_farkas101.py summarize
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent101-nine-site-integer-certificates
+          path: |
+            residual.json
+            certificates/
