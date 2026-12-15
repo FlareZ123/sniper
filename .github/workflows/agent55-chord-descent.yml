@@ -1,0 +1,59 @@
+name: Agent 55 chord descent scalar and collision checks
+on:
+  push:
+    branches:
+      - ci/agent55
+    paths:
+      - '.github/workflows/agent55-chord-descent.yml'
+      - 'problems/awan-sumset-popularity/sims/ChordDescent55.lean'
+      - 'problems/awan-sumset-popularity/sims/chord_descent55.py'
+permissions:
+  contents: read
+jobs:
+  scalar-kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/awan-sumset-popularity/sims
+      - name: Install pinned Lean
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check exact scalar lemmas
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/awan-sumset-popularity/sims/ChordDescent55.lean | tee /tmp/chord-descent55.txt
+          test "$(grep -c '^.ChordDescent55\.' /tmp/chord-descent55.txt)" -eq 15
+          ! grep -q 'sorryAx' /tmp/chord-descent55.txt
+  arithmetic-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/awan-sumset-popularity/sims
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay 596 known collisions against new chord identities
+        run: |
+          set -euo pipefail
+          python -m pip install sympy==1.14.0
+          cd problems/awan-sumset-popularity/sims
+          sed -e 's/one(v,bounds\[i-first\],bounds\[i-first+1\],bits,t,false)/one(v,bounds[i-first],bounds[i-first+1],bits,t,true)/' -e 's/"TRIPLE "/"REPEAT "/' quartic_triple55.cpp > /tmp/chord-census.cpp
+          g++ -O3 -std=c++17 -pthread /tmp/chord-census.cpp -o /tmp/chord-census
+          /tmp/chord-census 10000 4 0 1 27 2 2 > /tmp/collisions
+          test "$(grep -c '^REPEAT ' /tmp/collisions)" -eq 596
+          python chord_descent55.py < /tmp/collisions | tee /tmp/chord-regression
+          grep -F 'PASS levels: 596' /tmp/chord-regression
