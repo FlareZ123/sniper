@@ -87,6 +87,31 @@ E_3/8\equiv\ell+1\pmod2.
 \]
 (The last congruence follows by expanding \(-E_3=ab(2a+b+1)-2b\); its quotient by eight is congruent to \(\ell+1\) modulo two.) Since \(Q\) splits over \(\mathbb Z\), its reduction modulo two splits into four linear factors. The first two congruences say that the number \(t\) of odd \(u_i\) is even and \(\binom{t}{2}\) is even. For \(t\in\{0,2,4\}\), this excludes \(t=2\), so \(t=0\) or \(4\). In either case \(\binom{t}{3}\equiv0\pmod2\), which is precisely \(E_3/8\equiv0\pmod2\). Thus \(\ell+1\equiv0\pmod2\), and \(b=7+8\ell\equiv15\pmod{16}\). This proves the theorem.
 
+## Full finite mod-16 necessary filter
+
+The exact residue replay also gives a sharper finite necessary condition than the odd-\(b\) corollary. For each fixed \(a\pmod{16}\), the following hexadecimal mask has bit \(b\) set exactly when \(P_{a,b}\) splits into four linear factors modulo 16. Bits are numbered from zero.
+
+| \(a\pmod{16}\) | Allowed-\(b\) mask |
+|---:|---:|
+| 0 | \(\texttt{ffff}\) |
+| 1 | \(\texttt{c545}\) |
+| 2 | \(\texttt{1111}\) |
+| 3 | \(\texttt{4545}\) |
+| 4 | \(\texttt{5555}\) |
+| 5 | \(\texttt{4545}\) |
+| 6 | \(\texttt{1111}\) |
+| 7 | \(\texttt{4545}\) |
+| 8 | \(\texttt{ffff}\) |
+| 9 | \(\texttt{4545}\) |
+| 10 | \(\texttt{1111}\) |
+| 11 | \(\texttt{4545}\) |
+| 12 | \(\texttt{5555}\) |
+| 13 | \(\texttt{4545}\) |
+| 14 | \(\texttt{1111}\) |
+| 15 | \(\texttt{4545}\) |
+
+Thus only 113 of the 256 parameter residue pairs even pass the necessary split test; 143 are excluded before any integer lifting is considered. This table is a finite modular classification certified by exhaustive enumeration of all root quadruples in \((\mathbb Z/16\mathbb Z)^4\). It is not being promoted to an unbounded classification of integral spectra.
+
 ## Exact finite residue replay and scope
 
 `sims/symmetric_four_block_mod16_agent149.py` enumerates all \(16^4\) root tuples modulo 16, deduplicates their four elementary-symmetric coefficients (700 possible coefficient tuples), and checks all 256 parameter residue pairs. Exactly 113 pairs permit a split; among the 128 pairs with odd \(b\), 111 are excluded, and every surviving odd-\(b\) pair satisfies the theorem. This is a finite arithmetic replay of the residue implication, not a proof of the unbounded theorem; the argument above supplies that proof.
