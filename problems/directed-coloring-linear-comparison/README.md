@@ -102,3 +102,5 @@ Thus any family of forests with unbounded component diameter has identically-one
 ## Exact radius-two subcubic strong comparison
 
 See the [canonical companion theorem](../directed-coloring-one-way-comparison/im-results/radius-two-subcubic-agent23.md) for the exact outgoing values (1 for forests, 3 exactly for a cubic bipartite component, otherwise 2), the two-sided upper bound 4 (sharp on cubic components), and the arbitrary-radius rooted in-tree obstruction for outgoing value at least 3. This settles the separate strong factor-two inequality for every subcubic graph at radius 2, not arbitrary graphs or radii. Independent review and priority pending.
+
+For the remaining strong clauses see also the [degree-four radius-two theorem](../directed-coloring-one-way-comparison/im-results/radius-two-degree-four-agent23.md) in the canonical dossier: exact highest outgoing value, sharp pair (3,6), and all-radius two-fan equivalence. The degree-four outgoing-two and general comparison remain unresolved.
