@@ -77,7 +77,7 @@ The fourth-moment difference is
 &=-1,689,408-24,768t<0.
 \end{aligned}
 \]
-The common negative frequency cancels from the difference. These identities are checked at the base point in Lean; the linear shifted gap is proved there for every nonnegative integer \(t\). The Python verifier additionally exhausts the return sets for \(t=0,\ldots,8\).
+The common negative frequency cancels from the difference. These identities are checked at the base point in Lean; the linear shifted gap is proved there for every nonnegative integer \(t\). The Python verifier additionally exhausts the return sets and independently computes the sparse Riccati coefficients at indices 9, 11, and 13 for \(t=0,\ldots,8\), checking them against the fourth-moment formula.
 
 Put
 \[
