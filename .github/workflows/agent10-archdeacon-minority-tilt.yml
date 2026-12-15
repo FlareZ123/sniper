@@ -1,0 +1,50 @@
+name: Agent10 Archdeacon minority-position tilt
+on:
+  push:
+    branches:
+      - ci/agent10
+    paths:
+      - 'problems/archdeacon-rotation-systems/sims/ArchdeaconMinorityTilt10.lean'
+      - 'problems/archdeacon-rotation-systems/sims/ArchdeaconMinorityTilt10.py'
+      - 'problems/archdeacon-rotation-systems/sims/ArchdeaconOddTilt80.cpp.gz.b64'
+      - '.github/workflows/agent10-archdeacon-minority-tilt.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/archdeacon-rotation-systems/sims/ArchdeaconMinorityTilt10.lean
+            problems/archdeacon-rotation-systems/sims/ArchdeaconMinorityTilt10.py
+            problems/archdeacon-rotation-systems/sims/ArchdeaconOddTilt80.cpp.gz.b64
+          sparse-checkout-cone-mode: false
+      - name: Pinned Lean install
+        run: |
+          set -euxo pipefail
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Strict Lean replay and axiom audit
+        run: |
+          set -euxo pipefail
+          verify_dir=$(mktemp -d)
+          cp problems/archdeacon-rotation-systems/sims/ArchdeaconMinorityTilt10.lean "$verify_dir/"
+          cd "$verify_dir"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -j1 -o ArchdeaconMinorityTilt10.olean ArchdeaconMinorityTilt10.lean | tee cert.log
+          LEAN_PATH=. leanchecker --verbose ArchdeaconMinorityTilt10
+          python3 - <<'PY'
+          import re
+          rows=re.findall(r"'ArchdeaconMinorityTilt10\.(\w+)' (?:depends on axioms: \[(.*?)\]|does not depend on any axioms)",open("cert.log").read())
+          expected=set("squareIdentity diagonalBudget strictCuts coefficientExact coefficientImproves".split())
+          assert len(rows)==len(expected) and {n for n,_ in rows}==expected, rows
+          for n,a in rows:
+              assert set(x.strip() for x in a.split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"}, (n,a)
+          print("PASS:",len(rows),"strict axiom audits")
+          PY
+      - name: Exact Python replay
+        run: python3 problems/archdeacon-rotation-systems/sims/ArchdeaconMinorityTilt10.py
