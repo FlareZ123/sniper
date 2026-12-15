@@ -33,14 +33,23 @@ jobs:
           g++ -O3 -march=native -fopenmp -std=c++20 residual27.cpp -o residual27
   transport-control:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Verify the independent rank-seven transport control
+      - name: Run exact rank-seven control and rank-nine neutral transport probe
         working-directory: problems/bence-muk-matching-lp-q62/sims
-        run: |
-          python3 neutral_transport27.py transactional_layered_agent138.cpp neutral27.cpp
-          python3 cut_oracle27.py neutral27.cpp cut27.cpp
-          g++ -O3 -march=native -fopenmp -std=c++20 cut27.cpp -o cut27
-          OMP_NUM_THREADS=2 ./cut27 7 6 27 64 16384 /dev/null 200 | tee control27.log
-          grep -q 'VERIFIED LAYERED rank 7.*gap 0 bound 93024' control27.log
+        run: bash agent27_transport_regression.sh
+      - name: Preserve exact transport logs and cut artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent27-neutral-transport-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            problems/bence-muk-matching-lp-q62/sims/control27.log
+            problems/bence-muk-matching-lp-q62/sims/rank9-neutral.log
+            problems/bence-muk-matching-lp-q62/sims/layerbest7_27.txt
+            problems/bence-muk-matching-lp-q62/sims/layercut7_27.txt
+            problems/bence-muk-matching-lp-q62/sims/layerbest9_141.txt
+            problems/bence-muk-matching-lp-q62/sims/layercut9_141.txt
+          if-no-files-found: warn
+          retention-days: 30
