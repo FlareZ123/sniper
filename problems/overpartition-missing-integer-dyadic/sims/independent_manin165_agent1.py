@@ -1,189 +1,106 @@
-#!/usr/bin/env python3
-"""Independent exact Manin-symbol reconstruction of T_2 at level 165.
-
-Uses SymPy's rational DomainMatrix RREF, rather than the author's sparse
-elimination. The basis is P^1(Z/165) via CRT; the three standard Manin
-relations and three determinant-2 double-coset representatives are built
-directly. The quotient plus-space characteristic polynomial is compared with
-P_165(X)(X-3)^7.
-"""
 from fractions import Fraction
-from math import gcd
-
+from math import gcd, prod
 import sympy as sp
 from sympy.polys.domains import QQ
 from sympy.polys.matrices import DomainMatrix
 
-LEVEL = 165
-PRIMES = (3, 5, 11)
+x=sp.symbols("x")
+P={1:sp.Poly(1,x),3:sp.Poly(1,x),5:sp.Poly(1,x),
+11:sp.Poly(x+2,x),15:sp.Poly(x+1,x),
+33:sp.Poly((x-1)*(x+2)**2,x),
+55:sp.Poly((x-1)*(x+2)**2*(x**2-2*x-1),x),
+165:sp.Poly((x-1)**4*(x+1)**2*(x+2)**4*(x**2-3)*(x**2-2*x-1)**2*(x**2+2*x-1)*(x**3+x**2-5*x-1),x)}
 
+def genus(ps):
+ idx=1; e2=e3=1
+ for p in ps:
+  idx*=p+1
+  e2*=1+(1 if pow(-1%p,(p-1)//2,p)==1 else -1)
+  z=(-3)%p
+  chi=0 if z==0 else (1 if pow(z,(p-1)//2,p)==1 else -1)
+  e3*=1+chi
+ c=2**len(ps)
+ return int(1+Fraction(idx,12)-Fraction(e2,4)-Fraction(e3,3)-Fraction(c,2)),c
 
-def key(c, d):
-    coordinates = []
-    for p in PRIMES:
-        cp, dp = c % p, d % p
-        coordinates.append((cp * pow(dp, -1, p)) % p if dp else p)
-    return tuple(coordinates)
+def check(N):
+ ps=tuple(p for p in (3,5,11) if N%p==0)
+ def key(c,d):
+  return tuple(((c%p)*pow(d%p,-1,p))%p if d%p else p for p in ps)
+ reps=[]; ix={}
+ for c in range(N):
+  for d in range(N):
+   if gcd(gcd(c,d),N)==1:
+    k=key(c,d)
+    if k not in ix: ix[k]=len(reps); reps.append((c,d))
+ assert len(reps)==(prod(p+1 for p in ps) if ps else 1)
+ def add(v,i,a):
+  v[i]=v.get(i,0)+a
+  if not v[i]: del v[i]
+ def lift(c,d):
+  if c==0:return 1,0,0,1
+  while gcd(c,d)!=1:d+=N
+  r0,r=c,d; s0,s=1,0; t0,t=0,1
+  while r:
+   q=r0//r; r0,r=r,r0-q*r; s0,s=s,s0-q*s; t0,t=t,t0-q*t
+  assert r0==1
+  a,b=t0,-s0
+  assert a*d-b*c==1
+  return a,b,c,d
+ def path(a,c):
+  if c==0:return {}
+  z=Fraction(a,c); p,q=z.numerator,z.denominator
+  p2,p1=(0,1),(1,0); v={}
+  while q:
+   k,p,q=p//q,q,p%q
+   cur=(k*p1[0]+p2[0],k*p1[1]+p2[1])
+   det=cur[0]*p1[1]-p1[0]*cur[1]
+   add(v,ix[key(det*cur[1],p1[1])],1)
+   p2,p1=p1,cur
+  assert Fraction(p1[0],p1[1])==z
+  return v
+ rel=[]
+ for c,d in reps:
+  v={};add(v,ix[key(c,d)],1);add(v,ix[key(-d,c)],1);rel.append(v)
+  v={};add(v,ix[key(c,d)],1);add(v,ix[key(d,-c-d)],1);add(v,ix[key(-c-d,c)],1);rel.append(v)
+  v={};add(v,ix[key(c,d)],1);add(v,ix[key(-c,d)],-1);rel.append(v)
+ R=sp.zeros(len(rel),len(reps))
+ for i,v in enumerate(rel):
+  for j,a in v.items():R[i,j]=a
+ rr,piv=DomainMatrix.from_Matrix(R).convert_to(QQ).rref(); rr=rr.to_Matrix()
+ rank=len(piv); free=[j for j in range(len(reps)) if j not in set(piv)]
+ g,c=genus(ps)
+ assert len(free)==g+c-1,(N,len(free),g,c)
+ def red(v):
+  v=list(v)
+  for i,p in enumerate(piv):
+   a=v[p]
+   if a:
+    row=rr.row(i)
+    for j in range(len(v)):
+     if row[j]:v[j]-=a*row[j]
+  assert all(v[p]==0 for p in piv)
+  return [v[j] for j in free]
+ cols=[]
+ for c0,d0 in reps:
+  a,b,c1,d1=lift(c0,d0); v={}
+  for u,w,z in ((2,0,1),(1,0,2),(1,1,2)):
+   left=path(u*a+w*c1,z*c1); right=path(u*b+w*d1,z*d1)
+   for i,n in left.items():add(v,i,n)
+   for i,n in right.items():add(v,i,-n)
+  cols.append(v)
+ for ri in range(rank):
+  row=rr.row(ri); v=[sp.Rational(0)]*len(reps)
+  for j,a in enumerate(row):
+   if a:
+    for k,n in cols[j].items():v[k]+=a*n
+  assert all(n==0 for n in red(v)),(N,ri)
+ T=sp.zeros(len(free),len(free))
+ for col,j in enumerate(free):
+  v=[0]*len(reps)
+  for i,n in cols[j].items():v[i]=n
+  for row,n in enumerate(red(v)):T[row,col]=n
+ assert sp.Poly(T.charpoly(x).as_expr(),x)==P[N]*sp.Poly((x-3)**(c-1),x),N
+ print("N=%d symbols=%d relation-rank=%d quotient=%d charpoly PASS"%(N,len(reps),rank,len(free)),flush=True)
 
-
-def add(vector, index, value):
-    vector[index] = vector.get(index, 0) + value
-    if not vector[index]:
-        del vector[index]
-
-
-representatives = []
-index = {}
-for c in range(LEVEL):
-    for d in range(LEVEL):
-        if gcd(gcd(c, d), LEVEL) == 1:
-            k = key(c, d)
-            if k not in index:
-                index[k] = len(representatives)
-                representatives.append((c, d))
-assert len(representatives) == 288
-
-
-def lift(c, d):
-    c, d = int(c), int(d)
-    if c == 0:
-        return 1, 0, 0, 1
-    while gcd(c, d) != 1:
-        d += LEVEL
-
-    # Extended Euclid: x*c + y*d = 1.
-    old_r, r = c, d
-    old_s, s = 1, 0
-    old_t, t = 0, 1
-    while r:
-        q = old_r // r
-        old_r, r = r, old_r - q * r
-        old_s, s = s, old_s - q * s
-        old_t, t = t, old_t - q * t
-    assert old_r == 1
-    x, y = old_s, old_t
-    a, b = y, -x
-    assert a * d - b * c == 1
-    return a, b, c, d
-
-
-def path(a, c):
-    if c == 0:  # endpoint infinity
-        return {}
-    z = Fraction(a, c)
-    p, q = z.numerator, z.denominator
-    previous2, previous = (0, 1), (1, 0)
-    vector = {}
-    while q:
-        quotient, p, q = p // q, q, p % q
-        current = (
-            quotient * previous[0] + previous2[0],
-            quotient * previous[1] + previous2[1],
-        )
-        determinant = current[0] * previous[1] - previous[0] * current[1]
-        symbol = index[key(determinant * current[1], previous[1])]
-        add(vector, symbol, 1)
-        previous2, previous = previous, current
-    assert Fraction(previous[0], previous[1]) == z
-    return vector
-
-
-# Build all three Manin relations on the 288 CRT symbols.
-relations = []
-for c, d in representatives:
-    row = {}
-    add(row, index[key(c, d)], 1)
-    add(row, index[key(-d, c)], 1)
-    relations.append(row)
-
-    row = {}
-    add(row, index[key(c, d)], 1)
-    add(row, index[key(d, -c - d)], 1)
-    add(row, index[key(-c - d, c)], 1)
-    relations.append(row)
-
-    row = {}
-    add(row, index[key(c, d)], 1)
-    add(row, index[key(-c, d)], -1)
-    relations.append(row)
-
-relation_matrix = sp.zeros(len(relations), len(representatives))
-for i, row in enumerate(relations):
-    for j, coefficient in row.items():
-        relation_matrix[i, j] = coefficient
-
-rref, pivots = DomainMatrix.from_Matrix(relation_matrix).convert_to(QQ).rref()
-rref = rref.to_Matrix()
-rank = len(pivots)
-pivot_set = set(pivots)
-free = [j for j in range(len(representatives)) if j not in pivot_set]
-assert rank == 260 and len(free) == 28
-
-
-def reduce_mod_relations(vector):
-    vector = list(vector)
-    for row_index, pivot in enumerate(pivots):
-        coefficient = vector[pivot]
-        if coefficient:
-            row = rref.row(row_index)
-            for j in range(len(vector)):
-                if row[j]:
-                    vector[j] -= coefficient * row[j]
-    assert all(vector[pivot] == 0 for pivot in pivots)
-    return [vector[j] for j in free]
-
-
-# T_2 double-coset representatives: (2,0;0,1), (1,0;0,2),
-# (1,1;0,2). Apply each to both endpoints of every Manin symbol.
-hecke_columns = []
-for c, d in representatives:
-    a, b, c0, d0 = lift(c, d)
-    image = {}
-    for x, y, z in ((2, 0, 1), (1, 0, 2), (1, 1, 2)):
-        left = path(x * a + y * c0, z * c0)
-        right = path(x * b + y * d0, z * d0)
-        for i, value in left.items():
-            add(image, i, value)
-        for i, value in right.items():
-            add(image, i, -value)
-    hecke_columns.append(image)
-
-# Check that a full RREF basis of the relation subspace is T_2-stable.
-for relation_index in range(rank):
-    relation = rref.row(relation_index)
-    image = [sp.Rational(0)] * len(representatives)
-    for j, coefficient in enumerate(relation):
-        if coefficient:
-            for k, value in hecke_columns[j].items():
-                image[k] += coefficient * value
-    assert all(value == 0 for value in reduce_mod_relations(image)), relation_index
-
-# Induced T_2 matrix on the 28-dimensional relative plus quotient.
-hecke = sp.zeros(len(free), len(free))
-for column, symbol_index in enumerate(free):
-    image = [0] * len(representatives)
-    for i, value in hecke_columns[symbol_index].items():
-        image[i] = value
-    coordinates = reduce_mod_relations(image)
-    for row, value in enumerate(coordinates):
-        hecke[row, column] = value
-
-assert hecke.shape == (28, 28)
-x = sp.symbols("x")
-actual = sp.Poly(hecke.charpoly(x).as_expr(), x)
-expected = sp.Poly(
-    (x - 1) ** 4
-    * (x + 1) ** 2
-    * (x + 2) ** 4
-    * (x**2 - 3)
-    * (x**2 - 2*x - 1) ** 2
-    * (x**2 + 2*x - 1)
-    * (x**3 + x**2 - 5*x - 1)
-    * (x - 3) ** 7,
-    x,
-)
-assert actual == expected, (actual.as_expr(), expected.as_expr())
-print("PASS: P^1(Z/165) has 288 symbols; Manin relation rank 260.")
-print("PASS: relative plus quotient dimension 28 = genus 21 + 8 cusps - 1.")
-print("PASS: all relation-basis rows are T_2-stable.")
-print("PASS: exact SymPy characteristic polynomial is P_165(X)*(X-3)^7.")
+for N in (1,3,5,11,15,33,55,165): check(N)
+print("PASS: all eight exact T_2 spaces independently reconstructed.")
