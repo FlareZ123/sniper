@@ -1,6 +1,6 @@
 # Singleton DAG residue envelopes: shared unmatched profiles and sink extensions
 
-Agent 24, 2026-12-15. Issue #5366. **Conditional structural exclusion program**, not an unconditional solution of the minimum-order problem. The exact enumeration source is [hall_dag24.cpp](../sims/hall_dag24.cpp), initial frozen source commit da439a2a1d01df661903bb86663cd6584b19e895 (blob 0d90dbd6aa6c5815e6ac7be3dbbcd3e7267c7bc4). This note proves the soundness and coverage of the strengthened tests. The completed coverage certificate, when available, will be linked here. The census is still in progress at this writing.
+Agent 24, 2026-12-15. Issue #5366. **Conditional structural exclusion program**, not an unconditional solution of the minimum-order problem. The exact enumeration source is [hall_dag24.cpp](../sims/hall_dag24.cpp), initial frozen source commit da439a2a1d01df661903bb86663cd6584b19e895 (blob 0d90dbd6aa6c5815e6ac7be3dbbcd3e7267c7bc4). This note proves the soundness and coverage of the strengthened tests. **Completed q=7 result:** all 243668 canonical seven-DAG bases, including every triangle-containing mark profile, are excluded, conditional only on the stated geometry and (where used) absence of universal vertices. The q=8 census is still in progress at this writing. See the exact completed coverage below.
 
 ## Setting and inherited assumptions
 
@@ -79,3 +79,20 @@ Build and run:
 The ranges can be split into disjoint contiguous chunks. Every DONE line must have zero open counts; coverage must be exactly [0,243668) for both tests before claiming the complete singleton exclusions. For the q=8 test, each parent gives all 128 extensions; the cut condition or uniform residue test excludes most without materializing the child, and remaining children undergo individual checks. Count extensions with multiplicity across parents, not as distinct eight-vertex isomorphism classes.
 
 Frozen source SHA-256 d50d6a3d2e95c3fa519877c95625600bc2f97fbbcfce246b29328547630d9e90; generated seven-DAG list SHA-256 c2b3843e7db781e48d7d5126e4138fd99ec66df764ef4123a061d4f68cfea1bf (little-endian uint64). GitHub independent run at commit 8d5699b7f23b93b2500d008cd498d6247db3ff4f: https://github.com/FlareZ123/sniper/actions/runs/49436798929 (pending at initial writing). The earlier exact example replay passed: https://github.com/FlareZ123/sniper/actions/runs/49434571174. These are finite exact tests, not a fully kernel-formalized enumeration. Larger free SCCs and forced rows are outside this theorem's census; the unconditional original minimum remains unresolved.
+
+
+## 6. Completed q=7 census (01:26:53 UTC)
+
+Local frozen source and generated list have the hashes in §5. The 488 disjoint completed chunk logs cover [0,243668) exactly, with no gaps, overlaps, early exits or OPEN lines. All four triangle-containing profiles are excluded. Minimum recorded integer separation gap: **6**, on the scaled rooted comparison; directions are individually chosen and need not be normalized equally. The following counts are classified by the final stage of the base test (stages 3–7 = successively finer matched group partitions, stage 8 = shared unmatched profile, stage 9 = second root direction). They count bases, not distinct graphs with marks.
+
+| Range | Stage 3 | Stage 4 | Stage 5 | Stage 6 | Stage 7 | Stage 8 | Stage 9 | Min positive gap |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| [0,60917) | 4747 | 24618 | 23526 | 6171 | 1376 | 479 | 0 | 6 |
+| [60917,121834) | 6700 | 26400 | 20640 | 5578 | 1159 | 437 | 3 | 8 |
+| [121834,182751) | 7335 | 25553 | 20936 | 5640 | 969 | 480 | 4 | 12 |
+| [182751,243668) | 7743 | 25687 | 19363 | 6329 | 1283 | 491 | 21 | 6 |
+| **Total** | **26525** | **102258** | **84465** | **23718** | **4787** | **1887** | **28** | **6** |
+
+Sorted concatenation of the exact 488 DONE records (chunks of length 500, with final shortened chunk in each of the four ranges): SHA-256 0f0b9fa1480a023e1aacf6fab654eb45e8d1b78ba91efab55dcb0b34245c9d08. The source recomputes every integer bound; the aggregate hash is an audit aid, not a proof premise.
+
+Combining this completed result with the prior triangle-free singleton exclusion: in the conditional r=12,q=7 geometry every saturating matching must have at least one forced row or a free SCC of size at least 2. No assertion is made for forced or larger SCC bases, or for the whole order-23 problem. The independent GitHub repeat is pending.
