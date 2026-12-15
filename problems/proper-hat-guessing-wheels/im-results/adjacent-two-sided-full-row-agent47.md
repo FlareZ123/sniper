@@ -6,7 +6,7 @@ Agent 47, 2026-12-15. **New author-level analytic necessary condition**, complem
 
 Fix the two distinct hubs and six remaining labels D. Number the potentially exceptional sites 0,1; let the simultaneous-miss relation at the following ordinary site 2 be R, and the remaining ordinary return relation from site 2 to m-1 be T. All rows and columns of R have cardinality 3 by [A89's one-sided theorem](adjacent-one-sided-agent89.md#2-transfer-to-wheel-pair-separation). Write X_a={y:y R a}. Call a row a full if T(a)=D.
 
-**Theorem.** At most THREE rows of T can be full, and at least NINE of its 36 ordered entries are missing. If the ordinary return has an even number of steps (at least two), as on W7, at least TWELVE entries are missing and at most TWO rows are full. No assumptions of bijectivity, common exception sets, or a homogeneous directional tail are needed. Sections 2–3 give the independent full-row argument; Sections 4–7 establish the stronger deficit theorem.
+**Theorem.** At most THREE rows of T can be full, and at least NINE of its 36 ordered entries are missing. If the ordinary return has an even number of steps (at least two), as on W7, at least TWELVE entries are missing and at most TWO rows are full. For ANY return length, at least one row has size exactly three. No assumptions of bijectivity, common exception sets, or a homogeneous directional tail are needed. Sections 2–3 give the independent full-row argument; Sections 4–8 establish the stronger deficit and tight-row theorems.
 
 The theorem also holds with the six-label set abstract, provided R is 3-regular, each return edge has an actual ordinary miss path, and the stated two local one-sided restrictions hold. It applies to an empty/singleton directional world paired with a double-exception world when the union is adjacent and each exceptional site is one-sided; in particular to the empty-versus-adjacent-double and adjacent-singleton-versus-singleton pairs of W7.
 
@@ -166,13 +166,40 @@ All four profiles are excluded. Therefore, for an even ordinary return of length
 
 This is stronger than the original common-star full-row theorem and is purely analytic. The exact sharpness of the 24-entry bound is unresolved. The local optimizer can search for actual separated pair witnesses with a four-step return, rather than only a free endpoint relaxation.
 
-## 8. Exact SAT cut
+## 8. A tight return row is unavoidable (all tail lengths)
+
+By H<=S, if there is no size-three return row, there can be no row of size >=5. Thus it suffices to exclude a profile in which all six return rows have size four. Then every G_a=3 and all the middle-row facts of Section 6 hold. In particular every B_a=T(a) is an f-invariant four-set containing a, with a bipartition into two pairs P,Q such that f crosses the pairs. The missing pair D minus B_a is contained in X_a. For each a the three blocker two-sets include disjoint P,Q whose union is B_a, and a third two-set Z contained in B_a. Coverage is tight:
+
+    d(x)+[g(x) in X_a]+1 = 3-[x in X_a].                (6)
+
+In particular f is effective throughout D because the invariant B_a cover D.
+
+The functional digraph of f has only even cycles of length at most four, since each vertex lies in such a bipartite invariant four-set. A 4-cycle is impossible: the two other labels cannot flow into it (their invariant four-set would contain at least five labels); hence they would form a separate 2-cycle. A closed four-set containing a member of that 2-cycle would then need to include the 4-cycle as well, impossible. Thus all cycles have length two.
+
+**One or two cycles.** There is a common 2-cycle A contained in every B_a. With one cycle this is immediate. With two cycles and two noncycle labels, both noncycle labels must flow to the same cycle A: otherwise a closed four-set containing either noncycle label must include its own 2-cycle and cannot fill the fourth position without including the other cycle, exceeding four. Once both flow to A, every closed four-set contains A, since the only labels outside its basin form the other two-cycle.
+
+Every missing pair therefore lies among the four labels outside A. Across the six columns there are 12 missing incidences; each label occurs in at most three because missing pairs are subsets of the 3-regular columns X_a. Hence each non-A label occurs in exactly three missing pairs, exhausting its row incidences in R. Every X_a is consequently the missing pair plus one extra label r in A. In the disjoint blockers P,Q partitioning B_a, the cycle A is split, as f crosses them. The third blocker Z must meet A; if disjoint, at a predecessor b in A both members of Z would need to be hit by the sole arbitrary first-site rule. If Z=A, the extra label r in X_a would have d(r)=2, contradicting (6), which implies d(r)<=1. Thus Z meets A in exactly one label, so d on the two A labels is 1 and 2. At r we must have d(r)=1, and (6) forces g(r) outside X_a; at the other A label d=2 and (6) forces its g-image outside X_a as well. This holds for every a, impossible because the union of X_a is D and g is effective.
+
+**Three cycles.** Write their label pairs as A,B,C. Each B_a is a union of two cycle pairs (closure under f), and its missing pair is the third. For any of its three blocker two-sets, exactly one member belongs to each included cycle pair: disjointness from a whole cycle is impossible by f-invariance as above. Thus on each included cycle pair J the two d-values are 1 and 2. The column X_a is the missing pair plus one extra label r in one of the included cycles, the *extra cycle*. Equation (6) implies:
+- g maps both members of the missing cycle into X_a (each has d=0 and belongs to X_a);
+- g maps neither member of the extra cycle into X_a (its label r has d=1 and the other d=2);
+- g maps exactly one member of the other included cycle into X_a (both are outside X_a, with d=1,2).
+
+Let n_A,n_B,n_C be the numbers of columns missing each cycle. They sum to six, each is at most three, and each label in a cycle J must occur as an extra label exactly 3-n_J times. Up to renaming there are only three possibilities.
+
+* (2,2,2): each label occurs as an extra exactly once. The two columns missing any fixed cycle have different extra labels, hence their intersection equals the missing cycle. Both g-images of that cycle must belong to this intersection, so g maps every cycle to itself, as a transposition by looplessness. At any extra cycle it then hits its extra label, contrary to the no-hit requirement above.
+* (3,2,1): let A,B,C have the indicated counts. Each label occurs as an extra at most twice, so the three columns missing A cannot have identical extras. Their intersection is A, hence g maps A into A. In the single column missing C the extra cannot lie in A (its extra capacity is zero), so lies in B. The other included cycle is A, whose g-images miss this column entirely, contrary to the required one hit.
+* (3,3,0): all extras lie in C, since A,B have zero extra capacity. Every column has C as its extra cycle and requires g(C) to avoid it. Their union is D, contradiction.
+
+This proves that at least one return row has size three for every separated pair with two one-sided adjacent exceptions, independently of the factor length. On an even tail of length >=2, a tight row gives a partition S,C into triples, with a in C; the first return relation sends a to S, the next sends all S to C, the next sends C to S, and so on. Each of the two hub-world directional maps preserves the relevant input triple at every step after the first. On W7 this forces invariant S,C,S at the last three ordinary sites. It is a new pair-local structural obstruction, not just a density estimate.
+
+## 9. Exact SAT cut
 
 For each adjacent-union pair with a directional rule at both sites, use exact reachability variables r(a,b) for T. Forward-only reachability, as in [A89's generator](../sims/w7_triple_patterns_agent89.py), is sufficient if extended with exact values in the completeness direction. For every four-element subset F of D (three-element on an even ordinary tail), add the single clause
 
     OR_{u in F, v in D} not r(u,v).
 
-There are exactly binom(6,4)=15 clauses of length 24 in the generic case, or binom(6,3)=20 clauses of length 18 on an even tail. Additionally impose at most 27 true reach entries (24 on an even tail) by any sound cardinality encoding. Forward reachability ensures that actual paths cannot evade these constraints; in the completeness direction set the variables to exact reachability.
+There are exactly binom(6,4)=15 clauses of length 24 in the generic case, or binom(6,3)=20 clauses of length 18 on an even tail. Additionally at least one reach row must have exactly three true entries (the ordinary minimum row size is three), and impose at most 27 true reach entries (24 on an even tail) by any sound cardinality encoding. Forward reachability ensures that actual paths cannot evade these constraints; in the completeness direction set the variables to exact reachability.
 
 Every genuine separating strategy extends to these cuts by exact reachability values. They are necessary constraints only; they neither assert that any remaining strategy exists nor alter the literal all-word check.
 
