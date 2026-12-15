@@ -1,0 +1,31 @@
+name: Agent37 exact online low-cap crossover
+on:
+  push:
+    branches: [ci/agent37]
+    paths:
+      - 'problems/locally-colored-rooted-forest-ratio-conjecture/sims/finite_cap_online_agent37.cpp'
+      - 'problems/locally-colored-rooted-forest-ratio-conjecture/sims/low_cap_crossover_agent37.py'
+      - '.github/workflows/agent37-low-cap-crossover.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {s: 3, n: 12, p: 2, q: 1}
+          - {s: 4, n: 128, p: 2235, q: 1000}
+          - {s: 5, n: 512, p: 2300, q: 1000}
+          - {s: 6, n: 2048, p: 23165, q: 10000}
+          - {s: 7, n: 4096, p: 23206, q: 10000}
+          - {s: 8, n: 16384, p: 23216, q: 10000}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y libgmp-dev
+      - run: |
+          cd 'problems/locally-colored-rooted-forest-ratio-conjecture/sims'
+          python low_cap_crossover_agent37.py ${{ matrix.s }}
+          g++ -O3 -std=c++17 finite_cap_online_agent37.cpp -lgmpxx -lgmp -o /tmp/cap
+          /tmp/cap
+          /tmp/cap ${{ matrix.s }} ${{ matrix.n }} ${{ matrix.p }} ${{ matrix.q }}
