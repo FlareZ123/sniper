@@ -2,9 +2,9 @@ import Lean.Elab.Tactic.Omega
 import Lean
 
 /-
-Exact algebraic bridge for the maximum-slack transfer in P47.
-This file does not formalize the combinatorial recurrence or the curvature
-conjecture; it isolates the sign argument once those inputs are proved.
+Exact algebraic bridge for the maximum-slack transfer in the admissible-set
+recurrence. This file does not formalize the combinatorial recurrence or the
+curvature conjecture; it isolates the sign argument once those inputs are proved.
 All rational transfer coefficients may be cleared to a common positive
 denominator, leaving the integer sign statements below.
 -/
@@ -123,3 +123,10 @@ theorem no_negative_then_positive
   rcases hcentral with hpos | hneg
   · exact (Int.not_lt_of_ge hpos) hsign.1
   · exact (Int.not_lt_of_ge hneg) hsign.2
+#check transfer_left_nonneg
+#check transfer_right_nonpos
+#check maxSlack_left_sign
+#check maxSlack_right_sign
+#check logconcavity_forbids_negative_then_positive
+#check no_negative_then_positive_tight
+#check no_negative_then_positive

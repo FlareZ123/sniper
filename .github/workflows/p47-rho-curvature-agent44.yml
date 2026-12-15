@@ -1,4 +1,4 @@
-name: P47 maximum-slack curvature regression
+name: Admissible-set maximum-slack curvature regression
 
 on:
   push:

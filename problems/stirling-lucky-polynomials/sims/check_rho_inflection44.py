@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact finite regression for the P47 conditional maximum-slack curvature.
+"""Exact finite regression for the admissible-set conditional maximum-slack curvature.
 
 This checks an observed one-inflection pattern through order 13 only. It is
 finite evidence, not an all-order proof of the curvature conjecture.
@@ -77,12 +77,10 @@ def enumerate_rows(limit):
 
 
 def curvature_numerator(total, max_weighted, n, k):
-    # rho_k = (n*a_k - sum_H max(H)[q^k]F_H) / a_k.
     a0, a1, a2 = total[k - 1], total[k], total[k + 1]
     s0 = n * a0 - max_weighted[k - 1]
     s1 = n * a1 - max_weighted[k]
     s2 = n * a2 - max_weighted[k + 1]
-    # Exact numerator of rho_(k+1) - 2 rho_k + rho_(k-1).
     return s2 * a0 * a1 - 2 * s1 * a0 * a2 + s0 * a1 * a2
 
 
@@ -95,6 +93,8 @@ def main():
         assert total.count(max(total)) == 1, (n, "non-unique peak")
         switch = n // 2 + 1
         for k in range(2, n):
+            a0, a1, a2 = total[k - 1], total[k], total[k + 1]
+            assert min(a0, a1, a2) > 0
             numerator = curvature_numerator(total, max_weighted, n, k)
             if k <= switch:
                 assert numerator < 0, (n, peak, k, "expected negative curvature")
@@ -104,7 +104,7 @@ def main():
               f"curvature switch={switch + 1 if switch + 1 < n else 'none'} PASS")
     print("PASS: exact recurrence totals, first coefficient, and maximum-n q^2 stratum")
     print("PASS: strict one-inflection curvature pattern for every order 3..13")
-    print("SCOPE: finite exact evidence only; no all-order curvature or P47 proof")
+    print("SCOPE: finite exact evidence only; no all-order curvature proof")
 
 
 if __name__ == "__main__":
