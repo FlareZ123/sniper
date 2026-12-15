@@ -55,7 +55,7 @@ This identifies precisely why the verified path-partition theorem `dim(G)\le\pi(
 
 ## 4. An unbounded-gap family
 
-For q≥2, construct T_q from one interior major vertex v joined to q exterior major vertices w_i by paths of length two. Give each w_i two pendant leaves. Then:
+For q≥3, construct T_q from one interior major vertex v joined to q exterior major vertices w_i by paths of length two. Give each w_i two pendant leaves. Then:
 - `r_v=0`, `deg(v)=q`, and `d_v=q-2`;
 - each `w_i` has `r_{w_i}=2`, `deg(w_i)=3`, and `d_{w_i}=1`;
 - no two major vertices are adjacent directly, so `D=\varnothing` and `nu(T_q)=0`;
@@ -69,6 +69,6 @@ The family is a counterexample to the tempting auxiliary claim `pi(T)\le\dim(T)+
 
 ## 5. Reproducibility and implication
 
-`sims/tree_path_partition_bmatching_agent2.py` compares the formula with exact edge-subset enumeration for every unlabeled tree through order 10 (200 trees) and checks the unbounded-gap family for q=2,...,8. The computation is corroborative; the proof above is general.
+`sims/tree_path_partition_bmatching_agent2.py` compares the formula with exact edge-subset enumeration for every unlabeled tree through order 10 (200 trees) and checks the unbounded-gap family for q=2,...,8. The computation is corroborative; the proof above is general. [Lean scalar certificate](../sims/TreePathGapAgent2.lean) checks the local degree-excess identity, the exterior/interior partition count, and the resulting finite-sum algebra under the tree handshaking identity. It does not formalize the graph-to-b-matching correspondence or the tree metric-dimension formula. Strict Lean 4.36.0-rc2 compilation with `--trust=0 --error=hasSorry -DwarningAsError=true` passes; the reports use only `propext`, `Classical.choice`, and `Quot.sound`.
 
 **Research implication:** a route to Question 4 must use more than the ordinary path-partition bound. In particular, it must exploit the branch-resolving structure of a tree metric basis or the cycles of G in a way that avoids paying separately for degree-two chains between major vertices. This is consistent with the remaining strong-block/degree-two-thread focus, but does not close any of those cases.
