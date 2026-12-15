@@ -1,0 +1,44 @@
+name: Agent41 unrestricted penultimate-rank zero-threshold replay
+on:
+  push:
+    branches: [ci/agent41]
+    paths:
+      - '.github/workflows/agent41-tp2-penultimate-zero.yml'
+      - 'problems/multinomial-top-k-increment-monotonicity/sims/RankPenultimateZero41.lean'
+      - 'problems/multinomial-top-k-increment-monotonicity/sims/rank_penultimate_zero41.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/multinomial-top-k-increment-monotonicity/sims/RankPenultimateZero41.lean
+            problems/multinomial-top-k-increment-monotonicity/sims/rank_penultimate_zero41.py
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay literal source norms and exact scalar tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/multinomial-top-k-increment-monotonicity/sims
+          test "$(git hash-object rank_penultimate_zero41.py)" = 13a6197c9559d804a0a54152bd604ed98c28a6d6
+          python rank_penultimate_zero41.py
+      - name: Strict Lean compilation and separate kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/multinomial-top-k-increment-monotonicity/sims
+          test "$(git hash-object RankPenultimateZero41.lean)" = eebb721db495a114ca97dcdd4b3bbd281412e513
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o RankPenultimateZero41.olean RankPenultimateZero41.lean | tee lean.log
+          test "$(grep -c 'depends on axioms:' lean.log)" -eq 4
+          ! grep -Eq 'sorryAx|ofReduceBool' lean.log
+          ! grep 'depends on axioms:' lean.log | grep -Ev '\[(propext, Classical.choice, Quot.sound|propext, Quot.sound)\]$'
+          LEAN_PATH="$PWD" leanchecker RankPenultimateZero41
