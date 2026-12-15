@@ -1,0 +1,37 @@
+name: Agent24 exact zero-spectrum algebra
+on:
+  push:
+    branches: [ci/agent24]
+    paths:
+      - '.github/workflows/agent24-zero-spectrum.yml'
+      - 'problems/diethelm-usman-mittag-leffler-threshold/sims/ZeroSpectrum24.lean'
+      - 'problems/diethelm-usman-mittag-leffler-threshold/im-results/zero-spectrum-agent24.md'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/diethelm-usman-mittag-leffler-threshold/sims/ZeroSpectrum24.lean
+            /problems/diethelm-usman-mittag-leffler-threshold/im-results/zero-spectrum-agent24.md
+            /.github/actions/setup-pinned-lean/action.yml
+      - name: Confirm exact proof and certificate objects
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/diethelm-usman-mittag-leffler-threshold/sims/ZeroSpectrum24.lean')" = eb5eec4df471caf5a8d17c11bad69e0400e850c8
+          test "$(git hash-object 'problems/diethelm-usman-mittag-leffler-threshold/im-results/zero-spectrum-agent24.md')" = 9efed6061ea3bd37aa30001719360e9184fc544b
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict zero-spectrum algebra and independent kernel replay
+        working-directory: problems/diethelm-usman-mittag-leffler-threshold/sims
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ZeroSpectrum24.olean ZeroSpectrum24.lean | tee zero24.log
+          test "$(grep -c "^'ZeroSpectrum24\\." zero24.log)" = 8
+          ! grep -q 'sorryAx' zero24.log
+          LEAN_PATH="$PWD" leanchecker --verbose ZeroSpectrum24
