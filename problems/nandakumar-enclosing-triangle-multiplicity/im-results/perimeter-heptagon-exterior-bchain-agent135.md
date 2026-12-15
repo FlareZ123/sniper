@@ -1,0 +1,48 @@
+# Exterior repeated-b chain: exact small-Z bound
+
+Agent135, 2026-12-15. Author-level analytic and exact-interval partial result for #6243. Use the notation and eight necessary exterior patterns of [exterior paths](perimeter-heptagon-exterior-paths-agent135.md). If T has the extended chain b-singleton, bC double, T peak, then **|Z| < h_b^2/4**, with W=0, Z=(L,C). This bound does not require either shape or singleton ties for S. It excludes any D-singleton with Z contact. Moreover any D-singleton and DL double cannot coexist, by the fixed-base sign and pair comparison. See Section 4.
+
+## 1. Compact one-tie domain
+
+For T, write U=cot(b/2), p=tan(t/2), q=tan((b-t)/2), U(p+q)+pq=1; both high conditions hold. Put kappa=2U^2/(1+U^2). The singleton on 0 retains W and contacts Q on b, so A6's single-tie equation and bound hold:
+U^2=E(K,p), 1<K<U/(U-q), E(K,p)=K^2(1+p^2)(2K+1-K^2p^2)/(1+K^2p^2)^2.
+In particular U^2<K^2(2K+1-p^2)/(1+p^2).
+We have 79/50<U<23/10 and q>1/10. For the upper bound, if U>=23/10 then K<U^2/(U^2-1)<=529/429, giving U^2< (529/429)^2*(2*529/429+1)=416123567/78953589 <529/100, contradiction.
+For q<=1/10, the high condition implies U^2>299/101 and U>17/10. Hence K<17/16 and the crude E cap yields U<2. Then p>8/21 and the sharper E cap gives U^2<3038257/1034240<299/101, contradiction. Reflection gives the corresponding p lower bound for a peak with a W-retaining far singleton. All rational comparisons can be checked by positive cross multiplication.
+
+## 2. Two exact equalities
+
+On bC, let u be the large tangent at G (contact P), w=tan((b-r)/2) the tangent at C. From the increasing b-links before T, q<w<kappa*q, 1<u<U, and D_b(bC)>4. The P-height on b is H=2w u^2/(1+u^2)>=kappa*q, because P precedes T's near extouch N on 0. At T the W height is h_b=2Uq^2/(1+q^2).
+
+Both P and W are active support points at both bC and T: P is smooth at bC and on the 0-face at T, W on C at bC and smooth at T. Subtract the fixed-base cost equalities (projected chord terms cancel):
+H(1/u-u-1/U+U)+h_b(1/w-w-1/q+q)+2uw-2Uq=0.
+Using H stationarity and the W stationarity at T, this simplifies to
+(U-u)^2=U^2(1-q/w)^2(1+u^2)/(1+q^2).
+All factors have the known positive signs, hence with e=1-u/U, A=sqrt((1+q^2)/(1+u^2)), delta=e*A, we have w=q/(1-delta). Also H>=kappa*q is exactly (1+q^2)(1+u^2)>=(1+u/U)^2, by cancellation of U-u>0.
+
+The preceding b-singleton contacts P,Z (proved in the exterior path reduction); its P tangent is a=ku with 0<k<1, its Z tangent v=w(1+k^2u^2)/(k^2(1+u^2)), since P is smooth in both. Z is active on C at bC. Subtract the two fixed-base cost equalities, use P stationarity and the singleton's Z stationarity. Writing F=2k+1-k^2u^2, cancellation of the nonzero factor (k-1)^2 yields
+w^2(1+k^2u^2)^2=k^2(1+u^2)F.
+Thus v^2=F/[k^2(1+u^2)] and J=2a v^2/(1+v^2)=2ku F/(k+1)^2. In particular F>0. Stability D_s=(1+a^2)(1+v^2)<4 simplifies to
+D_s-4=(k-1)[k^2u^2(k+3)-3k-1]/[k^2(1+u^2)]<0.
+The bracket is positive, so k>1/3: for k<=1/3 the ratio (3k+1)/(k^2(k+3)) is at least 27/5> (23/10)^2 (the ratio decreases, by differentiation). Also a>v by the invariant b sign, av<1, and J>H^2 by strict singleton stability.
+
+## 3. Exact interval bound
+
+Write Jw=2u w^2/(1+w^2). This is the stationary weighted C-contact height on bC; it lies between the actual endpoint heights J and h_b by the weighted subgradient stationarity (or extouch-on-segment condition). Since Z lies on C, Z=ell*e_r, and J=h_b-ell*sin(b-r). It suffices to show
+4*(h_b-J)/h_b < h_b*2w/(1+w^2).
+The following exact factorization avoids cancellation in near-coincident limits:
+(h_b-Jw)/h_b = e*(1+q^2-2A+e*A^2)/((1-delta)^2+q^2),
+(Jw-J)/Jw = (1-k)^2*(ku^2-1)/(k*(k+1)*(1+u^2)).
+Both summands nonnegative by J<=Jw<=h_b. Their sum bounds (h_b-J)/h_b above. These identities follow by substitution of w=q/(1-delta) and the displayed exact tie identity, respectively. No approximation in either.
+
+The checker [heptagon_exterior_bchain135.cpp](../sims/heptagon_exterior_bchain135.cpp) (main commit 20abc204bc16432adcba0d4cbeab103974870b14) encloses U in [79/50,23/10], q in [1/10,50/79], u in [1,23/10], k in [1/3,1], and tests the displayed necessary inequalities and equalities with outward-rounded exact 2^-44 intervals. It proves the desired strict inequality on every surviving box. Dependency: A141's interval primitives, blob 99efe96d01c0275b1b7a290176d275bb2f14c66e. Local compile -std=c++17 -O3 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all against the transcribed identical arithmetic primitives passed; all 16 closed shards completed, visited counts 37,65,187,273,411,651,961,1225,1503,1799,2059,1749,2015,1757,1855,1267, max depth 21. No unresolved leaves or floating-point rejection. Pinned upstream CI push commit [67560c61](https://github.com/FlareZ123/sniper/commit/67560c6171ca68b65985ad3d84072f41fb888057), run pending registration at publication. The local arithmetic implementation transcription and independent review are limitations; CI replays the frozen upstream dependency. The conclusion is ell<h_b^2/4.
+
+## 4. Pattern exclusions
+
+The exterior projection theorem, applied to a D-singleton (without assuming a C-singleton), forces h_b<h_c. If its free contact on the outer side is Z, its D-height is n_s dot Z=ell sin(s-r)<h_b^2/4<h_b^2. The K contact has height n_s dot K>=min(h_c,h_b)=h_b, since c<s<b. This contradicts the strict singleton inequality (K-height)^2<Z-height. Thus D-singleton cannot follow any L-use in the cyclic track when T extends: B>L would force the Z contact.
+
+There is a second analytic obstruction independent of the b-chain. Any D-singleton in the exterior setting has both angles acute, larger at K, by the exterior singleton projection argument (reflect C). In a DL double the K angle has tangent tan((s-A)/2)<tan((d-c)/2)=1/U'<1, since c<A<s. If there is a D-singleton, the invariant sign of the fixed-base angles requires the K angle to remain larger at DL, so both D angles of DL are acute. Thus both nodes have D_D<4, contradicting pair comparison D_iD_j>=16. Hence D and DL cannot coexist.
+
+These exclude c,L,D,b,bC; c,D,LD,b,bC; c,LD,D,b,bC, and their reflected configurations. Of the eight exterior extended patterns the five still necessary are
+cD,cL,L,C,b; cD,cL,L,b,bC; c,D,L,b,bC; c,L,LD,b,bC; c,LD,L,b,bC.
+No claim of feasibility or complete exclusion. The central C+L+D and distinct-W cases remain open. No original count change.
