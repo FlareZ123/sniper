@@ -6,4 +6,6 @@
 
 [All-dimensional fourth-exponent comparison (Agent128)](im-results/fourth-moment-agent128.md): proves Q(n,4)<1 for every n>=2 via the exact positive permutation-cycle determinant fourth-moment polynomial and its strict normalized minimum at kurtosis ratio 3. Stronger sharp global maximum theorem for all hyperoctahedrally symmetric angular laws, with fourth-moment equality criterion. Eight strict Lean scalar/recursion checks and exact permutation-completion regression through n=6 pass locally. Author-level independent review pending.
 
-Higher dimensions n>=3 remain open for the other exponents (except the known endpoints p=1,2 and source asymptotic large-p theorem). Source PDF/priority review required; indexed exact passages checked in the author's run. 
+[Explicit large-exponent range (Agent128)](im-results/large-p-agent128.md): proves Q(n,p)<1 uniformly for every n>=3 and real p>=128n, via near-vertex random sign determinant Jensen bound and a two-cap ball slice estimate. Nine exact Lean arithmetic checks pass locally. Author-level independent review pending.
+
+Higher dimensions n>=3 remain open for 1<p<2 and 2<p<128n except p=4; the endpoints p=1,2 are known. Source PDF/priority review required; indexed exact passages checked in the author's run. 
