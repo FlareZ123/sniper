@@ -46,6 +46,24 @@ For a legal slot \(s<b(\pi)\), every old prepattern ending at or after \(b(\pi)\
 
 This gives a direct, complete generating tree for the permutation class, with an unbounded descent-word label. It does **not** reproduce the Callan-tree rule \(\Omega_T\): for \(\pi=123\), ordinary maximum insertion has four children, whereas the tree-transport rule in the paper has seven. Thus the compact/Callan-tree-compatible direct rule remains open.\n\nA further immediate obstruction follows from the same interval description. If (P=12cdots n), then (k=operatorname{rmin}(P)=n), so the Callan-tree rule has (1+n(n+1)/2) successors. For every (nge2), this exceeds the (n+1) possible slots for inserting a single new entry while preserving the relative order of all old entries. Thus a direct realization of (Omega_T) cannot be any ordinary one-entry insertion scheme; it must rearrange existing entries or use a genuinely different parent operation.
 
+### Layered subfamily: explicit five-statistic formula
+
+Write a layered avoider as \(\pi_{\mathbf a}=\delta_{a_1}\oplus\cdots\oplus\delta_{a_k}\), where \(\mathbf a=(a_1,\ldots,a_k)\) is a composition of \(n\) and \(\delta_m=m(m-1)\cdots1\). Then
+\[
+b(\pi_{\mathbf a})=n+1,\quad
+D(\pi_{\mathbf a})=\bigcup_{r=1}^k
+\{a_1+\cdots+a_{r-1}+1,\ldots,a_1+\cdots+a_r-1\},
+\]
+and
+\[
+F(\pi_{\mathbf a})=
+\begin{cases}
+(k,n,a_1,k-1,a_1),&k=1,\\
+(k,a_1+a_2-1,a_1,k-1,a_1),&k\ge2.
+\end{cases}
+\]
+Indeed, there is one right-to-left minimum per block, ascents occur exactly at block boundaries, left-to-right minima are precisely the entries of the first decreasing block, and the smallest ascent top is \(a_1+a_2\). Thus the five-statistic label sees only \(k,a_1,a_2\) on this \(2^{n-1}\)-element subfamily; the remaining block lengths are invisible to \(F\). Characterizing \(\Psi(\pi_{\mathbf a})\) directly is a concrete subproblem for understanding the interval-of-root-children operation.
+
 The Callan-tree rule provides a sharper target for future work: for a tree with (k) ordered root children, it creates one new root leaf and one child for each nonempty interval of root children, giving (1+k(k+1)/2) successors. Since (k=operatorname{rmin}(pi)), a direct permutation rule should identify the operation corresponding to each interval of consecutive right-to-left minima and prove that these operations realize (Omega_T). This is a plausible structural route, not a result established here.
 
  The C++ audit checks the active-slot and child-label formulas exhaustively for every avoider through \(n=8\); the proof above is the all-\(n\) argument.
