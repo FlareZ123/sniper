@@ -50,7 +50,7 @@ sharing the BB edge uv. Their symmetric difference cancels uv and is the old-edg
 \[
 u-a-b-v-d-c-u,
 \]
-using only port and marked edges. Thus their classes modulo the old cycle space are dependent. This is why the relative theorem explicitly requires a private BB edge for each selected group; A20's BB-component separation is a substantive hypothesis, not a cosmetic convenience.
+using only port and marked edges. Thus their classes modulo the old cycle space are dependent. This is why the relative theorem explicitly requires a private BB edge for each selected group; A20's BB-component separation is a substantive hypothesis, not a cosmetic convenience. The exact two-cycle counterexample is also checked by `shared_bb_edge_counterexample_old_cycle` and `shared_bb_edge_counterexample_is_old` in the Lean file.
 
 ## What this does and does not resolve
 
