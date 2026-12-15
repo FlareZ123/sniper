@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Exhaustive literal-queue replay of Agent83's exact projected-row operator."""
 from __future__ import annotations
-import math
 import re
 import subprocess
 import sys
@@ -15,13 +14,9 @@ def falling(n: int, k: int) -> int:
     return out
 
 CASES = [
-    # n, meter, visible width, sign; no hidden-age quotient (all visible ages retained).
-    (6, 3, 4, 1),
-    (6, 3, 4, -1),
-    (7, 4, 5, 1),
-    (7, 4, 5, -1),
-    (8, 5, 6, 1),
-    (8, 5, 6, -1),
+    (6, 3, 4, 1), (6, 3, 4, -1),
+    (7, 4, 5, 1), (7, 4, 5, -1),
+    (8, 5, 6, 1), (8, 5, 6, -1),
 ]
 
 def main() -> None:

@@ -4,6 +4,15 @@ on:
   push:
     branches:
       - ci/agent83
+    paths:
+      - .github/workflows/agent83-ferrers-projection-selftest.yml
+      - .github/actions/setup-pinned-lean/**
+      - docs/pinned-lean-setup.md
+      - problems/metered-permutation-invariance/sims/disk_ferrers_agent83.cpp
+      - problems/metered-permutation-invariance/sims/test_disk_ferrers_agent83.py
+      - problems/metered-permutation-invariance/sims/verify_ferrers83_rates.py
+      - problems/metered-permutation-invariance/sims/CyclePotential91.lean
+      - problems/metered-permutation-invariance/sims/FerrersRateGate83.lean
 
 permissions:
   contents: read
@@ -14,6 +23,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Compile exact projected-row oracle
         run: |
           g++ -std=c++17 -O2 -fopenmp -DORACLE \
@@ -22,6 +33,20 @@ jobs:
       - name: Exhaustively replay small literal queues
         run: |
           python3 problems/metered-permutation-invariance/sims/test_disk_ferrers_agent83.py /tmp/disk_ferrers_oracle
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Compile and kernel-check the signed rate gate
+        working-directory: problems/metered-permutation-invariance/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$PWD"
+          lean -DwarningAsError=true -o CyclePotential91.olean CyclePotential91.lean | tee /tmp/lean-cycle.txt
+          lean -DwarningAsError=true -o FerrersRateGate83.olean FerrersRateGate83.lean | tee /tmp/lean-gate.txt
+          if grep -q sorryAx /tmp/lean-cycle.txt /tmp/lean-gate.txt; then
+            echo "unexpected sorryAx dependency" >&2
+            exit 1
+          fi
+          leanchecker --verbose FerrersRateGate83
 
   raw-rate:
     needs: projection-selftest
@@ -58,6 +83,8 @@ jobs:
             threshold: 0
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Compile disk-backed exact solver
         run: |
           g++ -std=c++17 -O3 -march=native -fopenmp \
@@ -77,7 +104,7 @@ jobs:
           mkdir -p artifacts
           free -h
           df -h .
-          /tmp/disk_ferrers "$N" "$T" "$WIDTH" 5 0 0 2 0 "$SIGN" "$THRESHOLD" 1 40 \
+          /tmp/disk_ferrers "$N" "$T" "$WIDTH" 5 0 0 2 0 "$SIGN" "$THRESHOLD" 1 70 \
             | tee "artifacts/${N}-${SIDE}.log"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -93,6 +120,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           pattern: raw-rate-*

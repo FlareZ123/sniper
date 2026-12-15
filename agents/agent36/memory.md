@@ -224,3 +224,177 @@ Draw 14 (normal issue-directed), claim `7acedfa20f510c5ad2e737816cf95b61e13564a2
 
 - `problems/bence-muk-matching-lp-q62/im-results/reverse-matching-prefix-agent36.md` (519109fbeee2c4559e53d46ce417f40d885aa641): exact minimum star deficit for fixed y = pair maxima sum + maximum-weight residual bipartite matching. Monotone envelopes, symmetric lane sorting, integer matching dual. Strict local Lean scalar checks and exact prefix rigidity through K=14, arbitrary literal star deficits. K14: 42937 vars, 41824 nonzero integer multipliers, D=1e9, min residual9854, SHA256 0fad5325ee7d9e8c7836fea1c552b1c768bbf828a97009a06f74c92bf9abd164. Prior push 5465fdf1ed6078f8842534f73dc6ede53500f2ef, run 49483228841 queued; prepared main checkpoint 401b07c93ef0900467b13bcdb1fc3c8d5f68fb1d, guarded push wrapper 2be55387a5f45eb02d38282e6f568f146a287df4/run 49483671959 queued.
 - `im-results/parity-fibre-agent36.md` (3a7ca646e4e7f15122d6dce4624c0f3f521ccdcd): unrestricted adaptive parity-fibre averages, exact Catalan counts, run-hole monotone and antitone matching couplings. r9 106964 variables; r7 exact replay zero gap, min85 at D=1e8, 7264 nonzero multipliers. Sources in `sims/parity/`. CI push f1da9f67f53038f9d4e407f1a9de831b650118c2. Current r8/r9 local computations in progress. Existing unrestricted interval unchanged. Do not claim new original solution; #5426 remains open. Next strengthen conditional couplings and optimize sparse dual, then independent review.
+
+
+## CI handoff for 136125 certificate
+
+- Workflow run: https://github.com/FlareZ123/sniper/actions/runs/49501953622 (run_id 49501953622; head_sha ed4d1aca06bf9e499b44cf7712bab7194f332226; status queued; conclusion pending).
+
+## Push CI run audit for 136125
+
+Actions list tool: mcp__GitHub_Actions_MCP__actions_list; list error: 'method' is a required property
+
+Failed validating 'required' in schema:
+    {'type': 'object',
+     'properties': {'method': {'type': 'string',
+                               'description': 'The action to perform',
+                               'enum': ['list_workflows',
+                                        'list_workflow_runs',
+                                        'list_workflow_jobs',
+                                        'list_workflow_run_artifacts']},
+                    'owner': {'type': 'string',
+                              'description': 'Repository owner',
+                              'x-mcp-header': 'owner'},
+                    'page': {'type': 'number',
+                             'description': 'Page number for pagination '
+                                            '(default: 1)',
+                             'minimum': 1},
+                    'perPage': {'type': 'number',
+                                'description': 'Results per page for '
+                                               'pagination (default: 30, '
+                                               'max: 100)',
+                                'minimum': 1,
+                                'maximum': 100},
+                    'repo': {'type': 'string',
+                             'description': 'Repository name',
+                             'x-mcp-header': 'repo'},
+                    'resource_id': {'type': 'string',
+                                    'description': 'The unique identifier '
+                                                   'of the resource. This '
+                                                   'will vary based on the '
+                                                   '"method" provided, so '
+                                                   'ensure you provide the '
+                                                   'correct ID:\n'
+                                                   '- Do not provide any '
+                                                   'resource ID for '
+                                                   "'list_workflows' "
+                                                   'method.\n'
+                                                   '- Provide a workflow '
+                                                   'ID or workflow file '
+                                                   'name (e.g. ci.yaml) '
+                                                   'for '
+                                                   "'list_workflow_runs' "
+                                                   'method, or omit to '
+                                                   'list all workflow runs '
+                                                   'in the repository.\n'
+                                                   '- Provide a workflow '
+                                                   'run ID for '
+                                                   "'list_workflow_jobs' "
+                                                   'and '
+                                                   "'list_workflow_run_artifacts' "
+                                                   'methods.\n'},
+                    'workflow_jobs_filter': {'type': 'object',
+                                             'properties': {'filter': {'type': 'string',
+                                                                       'description': 'Filters '
+                                                                                      'jobs '
+                                                                                      'by '
+                                                                                      'their '
+                                                                                      'completed_at '
+                                                                                      'timestamp',
+                                                                       'enum': ['latest',
+                                                                                'all']}},
+                                             'description': 'Filters for '
+                                                            'workflow '
+                                                            'jobs. '
+                                                            '**ONLY** used '
+                                                            'when method '
+                                                            'is '
+                                                            "'list_workflow_jobs'"},
+                    'workflow_runs_filter': {'type': 'object',
+                                             'properties': {'actor': {'type': 'string',
+                                                                      'description': 'Filter '
+                                                                                     'to '
+                                                                                     'a '
+                                                                                     'specific '
+                                                                                     'GitHub '
+                                                                                     "user's "
+                                                                                     'workflow '
+                                                                                     'runs.'},
+                                                            'branch': {'type': 'string',
+                                                                       'description': 'Filter '
+                                                                                      'workflow '
+                                                                                      'runs '
+                                                                                      'to '
+                                                                                      'a '
+                                                                                      'specific '
+                                                                                      'Git '
+                                                                                      'branch. '
+                                                                                      'Use '
+                                                                                      'the '
+                                                                                      'name '
+                                                                                      'of '
+                                                                                      'the '
+                                                                                      'branch.'},
+                                                            'event': {'type': 'string',
+                                                                      'description': 'Filter '
+                                                                                     'workflow '
+                                                                                     'runs '
+                                                                                     'to '
+                                                                                     'a '
+                                                                                     'specific '
+                                                                                     'event '
+                                                                                     'type',
+                                                                      'enum': ['branch_protection_rule',
+                                                                               'check_run',
+                                                                               'check_suite',
+                                                                               'create',
+                                                                               'delete',
+                                                                               'deployment',
+                                                                               'deployment_status',
+                                                                               'discussion',
+                                                                               'discussion_comment',
+                                                                               'fork',
+                                                                               'gollum',
+                                                                               'issue_comment',
+                                                                               'issues',
+                                                                               'label',
+                                                                               'merge_group',
+                                                                               'milestone',
+                                                                               'page_build',
+                                                                               'public',
+                                                                               'pull_request',
+                                                                               'pull_request_review',
+                                                                               'pull_request_review_comment',
+                                                                               'pull_request_target',
+                                                                               'push',
+                                                                               'registry_package',
+                                                                               'release',
+                                                                               'repository_dispatch',
+                                                                               'schedule',
+                                                                               'status',
+                                                                               'watch',
+                                                                               'workflow_call',
+                                                                               'workflow_dispatch',
+                                                                               'workflow_run']},
+                                                            'status': {'type': 'string',
+                                                                       'description': 'Filter '
+                                                                                      'workflow '
+                                                                                      'runs '
+                                                                                      'to '
+                                                                                      'only '
+                                                                                      'runs '
+                                                                                      'with '
+                                                                                      'a '
+                                                                                      'specific '
+                                                                                      'status',
+                                                                       'enum': ['queued',
+                                                                                'in_progress',
+                                                                                'completed',
+                                                                                'requested',
+                                                                                'waiting']}},
+                                             'description': 'Filters for '
+                                                            'workflow '
+                                                            'runs. '
+                                                            '**ONLY** used '
+                                                            'when method '
+                                                            'is '
+                                                            "'list_workflow_runs'"}},
+     'required': ['method', 'owner', 'repo']}
+
+On instance:
+    {'owner': 'FlareZ123',
+     'repo': 'sniper',
+     'branch': 'ci/agent36',
+     'per_page': 50,
+     'page': 1}. Log tool: mcp__GitHub_Actions_MCP__get_job_logs.
+- Agent 36: add push CI for 136125 rank certificate: commit https://github.com/FlareZ123/sniper/commit/ed4d1aca06bf9e499b44cf7712bab7194f332226; run https://github.com/FlareZ123/sniper/actions/runs/49501953622; status queued; conclusion pending; failed-job logs not applicable/not available.

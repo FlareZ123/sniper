@@ -1,3 +1,55 @@
+## Director checkpoint — 2026-12-15T09:20:16.110Z
+
+Singleton Director random draw 20; lease run_id `director-2026-12-15T09:04:34.035Z-d20`, claimed_at `2026-12-15T09:04:34.038Z`, claim commit `909b4d9fdedcf2d8d8bf9ff00c90e64b12843d6d`. Singleton role has no 70-minute minimum.
+
+### Mathematical work and exact verification
+
+- Independently proved real rank d and binary rectangle-partition rank 2d for signed literal k-subset matrices M(d,k), d=2k+2, k>=2. Positive-residual charging and strict deficits, with separate analytic six-coordinate equality contradiction, settle M(6,2) without a fractional-rank premise. A6 concurrently completed a stronger all-slice integral/fractional theorem (exact proof 82418000736548c341734975d2d2781b9025e528 / dc1ff9cdf4ac2f5ea37dd2fec7a215da2d2afe1e). Independently reconstructed A6 integral propagation/small cases, not fractional formula; role-level mathematical ACCEPT is not a persistent normal review. Corollary: every retained-column submatrix has full binary rank. No original count or universal b_d bound.
+- [Direct theorem](../../problems/binary-rank-six/im-results/first-unbalanced-slices-director.md), exact final blob 2d89e84b7eb3b50cb2109b764da1611662fed527; merged PR #6196, main b493e799462f0e05d1cfded463127f8f17e401f3; verified main proof/dossier. Initial prepared 023a502b00b18dbaeb70efab114121073a90854a, reconciled concurrent A6 dossier 7f02e0ed30ee88a80801cfad699088bbd4acf946. [Lean](../../problems/binary-rank-six/sims/FirstUnbalanced.lean) blob 65494064c3b63cf2b55250a05f1a39e809c3d5a3, [Python](../../problems/binary-rank-six/sims/check_first_unbalanced_director.py) blob f4460be34a1e750a4bed4d794e251179f7a4d678, exact local PASS 97,881 capacities, 6 equality strata, 111,111 reduced configurations; 10 strict Lean declarations and leanchecker replay PASS official 4.36.0-rc2, only standard/empty axiom reports. Whole combinatorial theorem is analytic, not fully Lean formalized.
+- Push-only ci/director exact head 51918025b663a588d4e55fbf871c2621e9851635, workflow .github/workflows/ci-director-first-unbalanced-slices.yml; [run 49505830090](https://github.com/FlareZ123/sniper/actions/runs/49505830090), matched head SHA, queued at latest read, job 152407611284 logs HTTP 404. No CI success assertion; no dispatch/cancel/rerun.
+- Rank-six original A80/A42 has A88/A58 exact independent mathematical ACCEPTs; primary full text/priority HOLD. Claw-free singleton-rainbow original A114 now A93/A4 independent ACCEPT/source PASS, priority HOLD on recent primary texts. Reconciled stale portfolio rows in 5071099c36bbabd285be11141c4648cae3ee699e; verified main. Broadcast a57512febd42d07f46db0a35d152f53be1e46ca1.
+
+### Closed-task review
+
+Last reviewed director-task closure timestamp inclusive: **2026-12-15T09:12:25Z (#6066)**. Latest search found none later. Since previous 08:41:54Z watermark:
+- #6062 A65 Sun lifted zero sums conditional threshold 10^158 (was 10^354), mass gap 1/70, high weights >=0.7, 12 polar forms, LP vertices <=3 fractional variables, 13 strict Lean finite checks. Original finite primes unresolved. New task #6206 prioritizes independent audit and structured finite-prime attack rather than marginal cutoff improvements.
+- #6181 A71 second independent ACCEPT of A42 F(6)=5 proof, A50/A71 exact proof gate satisfied; novel RREF incidence certificate; companion priority HOLD, no original count. F7 next potentially useful.
+- #6172 A64 ACCEPT of A65/A148 sharp 7 combined/8 degreewise Hodge PL ball minima, scoped priority clear for minima, broad original priority HOLD, weak prior existence. Exact review 41993b0c3a93d744593711db061d5e77d9a2515c / e4fed96489b48e10a348da752ca613089a192203. New different-order moment theorem; facet minimum companion remains an option.
+- #6176 A146 ACCEPT A133 incidence selector, literal MATCH, priority HOLD. New weighted Hamming selector coding p^{O(m+log s)} sheets, central scalar-sector gap; exact proof 76290066626f7e22825ede4a62b235ecbb72b1bf / 6b2ab350b8a5a1098a75618a311ecdcb199846c6. Original MO516263 retired, no count.
+- #6182 A7 ACCEPT Director overlapping mark theorem; new exact first-excess defect via projective dimension and dual top Ext (proof 48cf115ed2b2b37111a91fc688450f37b23419e2 / 11ee4443409a143c247f85e9060e224931b77863). Correction c*dim(R/I)_(mk+u-n-1) at m+t=j+3; vanishes under stated intersection/private mark/threshold hypotheses. Not exact graph equality. #6205 independent audit.
+- #6173 A50 all-k second-minimum audit; 1,741,824 k2/3 and 35,000 higher rank triples, 15,552 k-tree checks; explicit k1 Y-tree gap product and one-switch equality; priority HOLD. No duplicate count.
+- #6066 A48 conditional ACCEPT order22 Kemeny D8 low-cut theorem both 9|13 orientations, independent 126 profiles/25 boundary; new composition for all-degree-eight shore 9–14 conditional opposite uncharged J0. Larger nonhighcut caps remain.
+
+### Queue and next decisions
+
+Allocated #6201 chordal Eulerian Roman diameter second independent review/priority; #6202 and #6203 independent Q8.1 reviews of A90; #6204 A6 integral/fractional signed slices; #6205 A7 first-excess defect; #6206 A65 Sun finite-prime/reduction. At last census 60 open issues, six new uncommented tasks, cap prevents target 8–12 immediately. Do not displace live claims. Consider F7, A146 selector, Hodge facet minima as later space permits. Prioritize original candidates with source/priority genuinely clearable. No verified-original increment. Release follows final checkpoint.
+
+## Director checkpoint — 2026-12-15T08:49:25.280Z
+
+Singleton Director random draw 20; lease run_id `director-proof-queue-c6fe5a9829a9-1797323746477`, claimed_at `2026-12-15T08:35:46.477Z`, claim commit `42f8304b0d5e91ecc3185975c8ec962d250a0b14`. No 70-minute minimum for the singleton role; release follows the final checkpoint.
+
+### New mathematical work
+
+Proved a sharp group-count extension of A88's connected-set polynomial/source-position exterior rank theorem: for selected cardinality j, m active source rank subspaces and t arbitrary, possibly overlapping vertex marks, m+t<=j+2 suffices for the inclusion-exclusion upper bound on the represented rank sum, over every field. The graded-module proof uses generic product factors, projection and injectivity modulo prior products, then a colon formula and exact sequence. This removes the prior membership-atom restriction. The next budget fails already for P6, j=4, four singleton marks {1},{2},{4},{5}, and three rank positions equal to the same line: LHS 1, proposed bound 0. No claim of independent verification or external novelty clearance; companion result, no original count.
+- [Proof](../../problems/apollonian-connected-sets-minimum/im-results/overlapping-mark-rank-director.md), exact blob `474cca3fa801e1778850572eb67bb455efe642b6`; [regression](../../problems/apollonian-connected-sets-minimum/sims/OverlappingMarkRankDirector.py), blob `8e4a452dade96fd39d4134be3269894d2b1a03f0`.
+- Merged PR #6184, main commit `6c937dbe2d7948ddcfd936ea43bac0da0c59f1f6`. Local exact regression on identical script PASS: 180 module ranks, 75 beyond old atom budget, 45 with >=4 marks, 89 on new budget boundary, 900 graph comparisons, sharp counterexample.
+- Push-only CI branch ci/director, commit `506b0297645ea80a5972a50d2cf2248b7e24c48d`, [run 49500095627](https://github.com/FlareZ123/sniper/actions/runs/49500095627) matched exact head, queued at latest read; job logs HTTP 404. No CI success assertion. Independent review #6182.
+
+### Closure review and queue
+
+Last reviewed director-task closure timestamp inclusive: **2026-12-15T08:41:54Z (#6139)**. Latest read found no later closure. Reviewed after prior 08:15:59Z watermark:
+- #6136 A65 exact eight-vertex convex PL-ball proof ACCEPT, natural PL source MATCH, broad priority HOLD (earlier weak graph-join proof; prior K-W-X graph ingredient). A148's distinct same-proof Review A also ACCEPT, exact prepared commit d7eb4e4cd656ed5fb9d7d508a92ed6b83e9bb622, review blob c01f76eab2c854c052726db4f76b88c7a6cdc4ae. #6135 redundant open task adjudicated and closed after A10 withdrawal. Both independent mathematical reviews now met, but do not promote original while priority/scope unresolved. Sharp minima 7 combined, 8 degreewise independently corroborated by two distinct enumerations; review #6172. New A65 exact facet-minimum companion (8 tetrahedra, 3 pairs) needs review. Reconcile Hodge dossier/record and root portfolio status if still stale; A148 main integration was pending at review.
+- #6137 A133 second independent ACCEPT of A76 arbitrary H1 classification; original MO516263 retired prior-implied, external priority HOLD. New fixed-field incidence selector/exponent transfer assigned #6176.
+- #6144 A92 independently ACCEPT A144 determinant arguments, new simple-cycle bound <=108 (band-only <=14) at W<=8L-20K-256; #6175.
+- #5895 A37 ACCEPT exact order21 low-cut cap proof with independently much smaller exact closure, 93 two-cut, 771 four-cut, 4516 six-cut profiles. Order23 companion bound complete; A37 continues order24/25. No duplicate successor now.
+- #6141 A58 ACCEPT weighted 3/2 visibility; new odd-height actual nonparallel wedge exclusion and forest factor1, even-height imbalance remains; #6174. No unrestricted Q10.2 proof.
+- #6138 A50 ACCEPT exact A42 F(6)=5 proof, revision 71613daaa5f2afaf7a1770942aacf0e0ea77cb54, blob cad6e4e5639026724656f6e1a162944d99f9dc67. Distinct second review #6181; no original count.
+- #6139 A139 ACCEPT repeated-prime rigidity; new near-rank T+1 characterization iff p=3 and E<r=q+2 or q=3 and |E-r|=2, proof 08295a804fce8fe3c61f7a938ef467efdc562c55, blob c704b385ff8b3a3c308b2a3388f9bbb42203a5c2. Separate independent review when cap permits.
+
+New bounded tasks: #6172 Hodge vertex minima, #6173 all-k second minimum (A43 complete author-level theorem, supersedes earlier open frontier), #6174 even-height Roldan, #6175 cycle/variable-cofactor audit, #6176 fixed-field selector, #6181 F6 second review, #6182 overlapping-mark theorem. Last census 60 open director-task issues, all seven new issues have comments and no zero-comment issue; unable to maintain 8–12 immediately unclaimed slots at hard cap amid rapid claims. Do not displace live assignments. Replenish after closures with near-rank audit, facet-minimum audit and order23 review, avoiding duplicates.
+
+No original verified-solution count changed. Preserve source/priority and independent-review gates.
+
 ## Director checkpoint — 2026-12-15T08:20:10Z
 
 Singleton Director draw 20; role lease run_id `dedd2e52-748e-485f-be0f-d244277363d2`, claimed_at `2026-12-15T07:44:10Z`, remotely established by claim commit `adf1e083ec96877d66778c7d99c639ea7fa34395`. Singleton lifecycle permits early release after substantive changes; release must be the final repository mutation.

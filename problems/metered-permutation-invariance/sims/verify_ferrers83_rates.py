@@ -30,53 +30,56 @@ def read(path: Path, n: int, t: int, width: int, sign: int, threshold: int):
             assert d > 0
             product *= d
         rows[h] = (Fraction(product * sign * empty, CAP), Fraction(rn, rd))
-    assert len(rows) == 41, (path, len(rows))
+    assert len(rows) == 71, (path, len(rows))
     return rows
 
 def seek(lower, upper):
     best = None
     rates_l = [(h, r) for h, (_, r) in lower.items() if r > 0]
     rates_u = [(h, r) for h, (_, r) in upper.items() if r > 0]
-    for hl, rl in rates_l:
-        for hu, ru in rates_u:
+    for hl, (_, rl) in rates_l:
+        for hu, (_, ru) in rates_u:
             if rl <= ru:
                 continue
-            lam = (rl + ru) / 2
+            gap = rl - ru
             a, b = hl - 1, hu - 1
             M = max(a, b)
             if a not in lower or b not in upper:
                 continue
             la, ub = lower[a][0], upper[b][0]
-            permanent = la * lam ** (M-a) > ub * lam ** (M-b)
-            if not permanent:
-                continue
-            weakest = None
-            valid = True
-            for m in range(12, M + 1):
-                lows, highs = [], []
-                if m in lower:
-                    lows.append(lower[m][0])
-                if m >= a:
-                    lows.append(la * lam ** (m-a))
-                if m in upper:
-                    highs.append(upper[m][0])
-                if m >= b:
-                    highs.append(ub * lam ** (m-b))
-                if not lows or not highs:
-                    valid = False
-                    break
-                ratio = max(lows) / min(highs)
-                if ratio <= 1:
-                    valid = False
-                    break
-                weakest = ratio if weakest is None else min(weakest, ratio)
-            if valid:
-                return {"lower_row": hl, "upper_row": hu, "lower_anchor": a,
-                        "upper_anchor": b, "lambda": lam, "permanent_ratio": la * lam**(M-a) / (ub * lam**(M-b)),
-                        "weakest_finite_ratio": weakest}
-            gap = rl - ru
-            if best is None or gap > best[0]:
-                best = (gap, hl, hu, rl, ru, lam)
+            for k in range(1, 32):
+                lam = ru + (rl - ru) * Fraction(k, 32)
+                if best is None or gap > best[0]:
+                    best = (gap, hl, hu, rl, ru, lam, "candidate-not-yet-gated")
+                if not (la * lam**(M-a) > ub * lam**(M-b)):
+                    continue
+                weakest = None
+                valid = True
+                failed_at = None
+                for m in range(12, M + 1):
+                    lows, highs = [], []
+                    if m in lower:
+                        lows.append(lower[m][0])
+                    if m >= a:
+                        lows.append(la * lam**(m-a))
+                    if m in upper:
+                        highs.append(upper[m][0])
+                    if m >= b:
+                        highs.append(ub * lam**(m-b))
+                    if not lows or not highs:
+                        valid, failed_at = False, m
+                        break
+                    ratio = max(lows) / min(highs)
+                    if ratio <= 1:
+                        valid, failed_at = False, m
+                        break
+                    weakest = ratio if weakest is None else min(weakest, ratio)
+                if valid:
+                    return {"lower_row": hl, "upper_row": hu,
+                            "lower_anchor": a, "upper_anchor": b,
+                            "lambda": lam,
+                            "permanent_ratio": la * lam**(M-a) / (ub * lam**(M-b)),
+                            "weakest_finite_ratio": weakest}
     return best
 
 def main():
@@ -96,9 +99,9 @@ def main():
         elif result is None:
             print(f"PARTIAL n={n}: no lower raw rate exceeds an upper raw rate in sampled rows")
         else:
-            gap, hl, hu, rl, ru, lam = result
+            gap, hl, hu, rl, ru, lam, _ = result
             print(f"PARTIAL n={n}: best raw-rate gap {gap} at rows {hl}/{hu}: "
-                  f"{rl} vs {ru}; midpoint {lam} failed the exact finite/permanent gate")
+                  f"{rl} vs {ru}; tested separator {lam} did not pass the exact finite/permanent gate")
     if not any_pass:
         print("No all-length closure certified by this exploratory run; exact logs remain useful rate evidence.")
 
