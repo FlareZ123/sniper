@@ -1,0 +1,25 @@
+name: Agent88 literal word-cover interval packing
+on:
+  push:
+    branches: [ci/agent88]
+    paths:
+      - 'problems/unique-two-letter-subsequence-cover/im-results/WordCoverLinear88.lean'
+      - '.github/workflows/agent88-word-cover-linear.yml'
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/unique-two-letter-subsequence-cover/im-results/WordCoverLinear88.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel checking
+        shell: bash
+        run: |
+          cd problems/unique-two-letter-subsequence-cover/im-results
+          test "$(git hash-object WordCoverLinear88.lean)" = a558787d95c8ea7ff5d252ce32d7258e683dbda2
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o WordCoverLinear88.olean WordCoverLinear88.lean
+          LEAN_PATH=. leanchecker WordCoverLinear88
