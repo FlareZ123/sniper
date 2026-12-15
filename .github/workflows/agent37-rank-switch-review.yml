@@ -1,0 +1,29 @@
+name: Agent 37 rank-switch theorem replay
+on:
+  push:
+    branches:
+      - ci/agent37
+    paths:
+      - 'problems/weighted-prefix-cardinality/sims/agent37_rank_switch_ci.py'
+      - 'problems/weighted-prefix-cardinality/sims/switch_rank26.py'
+      - 'problems/weighted-prefix-cardinality/sims/rank_head_review44.py'
+      - 'problems/weighted-prefix-cardinality/sims/RankSwitch26.lean'
+      - 'problems/weighted-prefix-cardinality/sims/RankHeadReview44.lean'
+      - '.github/workflows/agent37-rank-switch-review.yml'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run exact Python regression suites
+        run: python problems/weighted-prefix-cardinality/sims/agent37_rank_switch_ci.py
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean_version: leanprover/lean4:v4.36.0-rc2
+      - name: Kernel-check arithmetic lemmas
+        run: |
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/weighted-prefix-cardinality/sims/RankSwitch26.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/weighted-prefix-cardinality/sims/RankHeadReview44.lean
