@@ -1,0 +1,77 @@
+name: Agent 90 four-site K6 q88 support sweep
+on:
+  push:
+    branches: ['ci/agent90']
+    paths:
+      - '.github/workflows/agent90-four6-q88.yml'
+      - 'problems/edge-mapping-exclusive-ps/sims/run_q88_batch90.py'
+      - 'problems/edge-mapping-exclusive-ps/sims/four6_projection90.py'
+      - 'problems/edge-mapping-exclusive-ps/sims/Mask594LRAT33.lean'
+
+permissions:
+  contents: read
+
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Build pinned CaDiCaL 2.1.3
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch rel-2.1.3 https://github.com/arminbiere/cadical.git "$RUNNER_TEMP/cadical"
+          test "$(git -C "$RUNNER_TEMP/cadical" rev-parse HEAD)" = "f13d74439a5b5c963ac5b02d05ce93a8098018b8"
+          cd "$RUNNER_TEMP/cadical"
+          ./configure
+          make -j2
+          build/cadical --version
+
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+
+      - name: Pin and compile the strict Lean LRAT checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          generator="problems/edge-mapping-exclusive-ps/sims/four6_projection90.py"
+          checker="problems/edge-mapping-exclusive-ps/sims/Mask594LRAT33.lean"
+          test "$(git hash-object "$generator")" = "2bc9866c88a78169f7f7a2a7cbc8f7af74ea057e"
+          test "$(git hash-object "$checker")" = "b2009d49053c698eda8f7f8c0e87de0cca367e82"
+          python -m py_compile "$generator" problems/edge-mapping-exclusive-ps/sims/run_q88_batch90.py
+          lean --trust=0 --error=hasSorry -c "$RUNNER_TEMP/Mask594LRAT33.c" "$checker"
+          leanc -O3 -o "$RUNNER_TEMP/Mask594LRAT33" "$RUNNER_TEMP/Mask594LRAT33.c"
+
+      - name: Exhaust all q88 support sizes and mutual-pair counts
+        env:
+          CADICAL: ${{ runner.temp }}/cadical/build/cadical
+          CHECKER: ${{ runner.temp }}/Mask594LRAT33
+          Q88_OUT: ${{ runner.temp }}/agent90-q88
+          Q88_WORKERS: '6'
+          Q88_CASE_LIMIT: '150'
+        run: python3 problems/edge-mapping-exclusive-ps/sims/run_q88_batch90.py
+
+      - name: Preserve exact manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent90-q88-support-sweep
+          path: ${{ runner.temp }}/agent90-q88/manifest.json
+          if-no-files-found: warn
+          retention-days: 14
