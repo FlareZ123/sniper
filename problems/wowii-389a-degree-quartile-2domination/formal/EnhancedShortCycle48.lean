@@ -107,6 +107,9 @@ theorem tail_protected_slack :
     lam-(u-v) > s*B 6 0 u := by decide
 
 def total : Q := weight 0+weight 1+weight 2+weight 3+weight 4+3*(p-u)
+theorem tail_denominators :
+    0 < q.den ∧ 0 < (A0 10).den ∧ 0 < (A1 9).den ∧
+    0 < (s*B 6 0 u).den ∧ 0 < total.den := by decide
 theorem exact_sum : total ≈q -214209714727/8000000000000 := by decide
 theorem strict_65_per_1000_margin :
     total+(51/125)*(65/1000) ≈q -2049714727/8000000000000 ∧
@@ -129,6 +132,7 @@ theorem charge_dominates_other_case : 2*v > 3*u/2 := by decide
 #print axioms A1_middle_factor
 #print axioms A0_last_factor
 #print axioms tail_protected_slack
+#print axioms tail_denominators
 #print axioms exact_sum
 #print axioms strict_65_per_1000_margin
 #print axioms exact_threshold
