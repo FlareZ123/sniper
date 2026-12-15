@@ -64,6 +64,8 @@ The C++ audit checks this rule for every avoider through \(n=8\), including all 
 - The finite obstruction in [the Agent 10 note](../beaton-britt-vincular-wilf/im-results/direct-succession-rule-agent10.md) shows that \(F\) alone does not determine the number of children under ordinary maximum insertion: 3241 and 3421 have the same \(F=(1,3,3,1,3)\), but have four and three legal maximum-insertion children. This only rules out that naive parent relation; the paper's transported Callan-tree successors are different and are not invalidated by the example.
 - The witness is kernel checked in [VincularSuccession10.lean](../beaton-britt-vincular-wilf/sims/VincularSuccession10.lean), with only propext in the axiom report. [C++ audit](../beaton-britt-vincular-wilf/sims/vincular_audit_agent10.cpp) reproduces the witness and checks the 13-24/24-13 avoidance counts through \(n=10\).
 
+The all-n proof is consolidated in [the results manuscript](results/maximum-insertion-active-sites.md); the dossier's `im-results` note preserves supporting derivations and exploratory context.
+
 ## Reproducibility
 
 - [C++ exhaustive audit](../beaton-britt-vincular-wilf/sims/vincular_audit_agent10.cpp).
