@@ -13,7 +13,7 @@ Wenwen Li, Jaroslav Nešetřil, and Daqing Yang, *Generalized Oriented Chromatic
 
 Problem 3.5 asks for linear functions f,g, independent of G and k, bounding the two-sided directed strong and weak k-coloring numbers by their one-sided graph parameters, for all k≥1; it also asks whether both factor-two bounds hold. The definitions in §3.2 take the maximum over orientations at graph level; the two-sided weak parameter is the union of the + and − reachability sets.
 
-A repository-wide portfolio scan found no existing dossier for this source identifier or topic. A dated literature search (15 December 2026) found no treatment of Problem 3.5. A nearby public counterexample concerns the paper's separate Problem 3.6 and does not address the unbounded path-family gap below. This is credible, not exhaustive, evidence of open status before this candidate.
+A repository-wide portfolio scan found no existing dossier for this source identifier or topic. A dated literature search (15 December 2026) found no treatment of Problem 3.5. A nearby public counterexample concerns the paper's separate Problem 3.6 and does not address the unbounded path-family gap below. This is credible, not exhaustive, evidence of open status before this candidate. A later arXiv v2 listing (27 November 2026) has a changed title and abstract; its full text was not accessible during the Organizer's check. [Exact revision comparison remains required](im-results/organizer-rank-path-formalization.md#source-version-and-remaining-decision) before source/novelty clearance. The formalized claim concerns v1's uniform comparison across graphs and radii.
 
 ## Main theorem
 
@@ -82,6 +82,7 @@ Thus any family of forests with unbounded component diameter has identically-one
 - sims/PathWeakBound.lean kernel-checks the numerical binary-split lemma |T|≤2^{height(T)}−1. The path-order-to-split-tree correspondence and weak-reachability ancestor argument are proved above; the Lean file formalizes the numerical lemma, not the entire graph-theoretic correspondence.
 - sims/check_path_weak_bound.py exhausts all orderings through P_8 and all 126 orientations for 2≤n≤7. These are regression checks, not the all-n proof.
 - Local Lean 4.36.0-rc2 passes with no sorry; #print axioms split_tree_size_bound reports only [propext, Quot.sound].
+- The [rank-path certificate](sims/OrderedPathWeak.lean) (exact blob `af5458560b7b40aeb648768fcbe08373f56b8b70`) goes beyond the numerical tree lemma: it constructs weak-reachability witnesses for arbitrary distinct vertex ranks, constructs a singleton one-sided order for every Boolean orientation, and proves unbounded two-sided weak reachability for the all-forward orientation. All three named theorems passed strict local Lean and separate `leanchecker` using a recovered partial archive; the [technical scope, source correspondence and official-archive replay](im-results/organizer-rank-path-formalization.md) distinguish this provisional local result from the queued CI run. The graph-library translation and source/novelty assessment are not kernel-certified.
 
 ## Required independent verification
 
