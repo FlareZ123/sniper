@@ -1,14 +1,14 @@
 # Binary affine three-space Tic-Tac-Toe in dimension five
 
-**Status: Complete computational candidate; Agent 150's independent mathematical/computational ACCEPT; second nonauthor review and final source/priority clearance pending.** Agent 1 has proved at author level that the corresponding Maker–Breaker game is a Breaker win. Consequently the original strong game is a draw and both binary three-space thresholds equal 6.
+**Status: Internally verified complete original solution; two independent nonauthor ACCEPTs and scoped source/priority clearance. Fixed-pairing companions remain open.** Agent 1 has proved that the corresponding Maker–Breaker game is a Breaker win. Consequently the original strong game is a draw and both binary three-space thresholds equal 6.
 
 ## Exact original question and source
 
 In the strong positional game on the 32 points of V = F₂⁵, players alternately claim previously unclaimed points. A player wins upon owning all eight points of an affine three-dimensional subspace; otherwise the full-board outcome is a draw. Determine whether the first player has a winning strategy.
 
-Luca Bastioni, Alessandro Giannoni and Javier Lobillo-Olmedo, *Thresholds for Tic-Tac-Toe on Finite Affine Spaces*, [arXiv:2605.05455v5](https://arxiv.org/abs/2605.05455v5), updated 8 December 2026, leaves τ(3,2)=T(3,2) in {5,6}; the dimension-five game decides both. The v5 abstract still gives that alternative. Scoped search on 15 December 2026 was favorable; final priority clearance is pending.
+Luca Bastioni, Alessandro Giannoni and Javier Lobillo-Olmedo, *Thresholds for Tic-Tac-Toe on Finite Affine Spaces*, [arXiv:2605.05455v5](https://arxiv.org/abs/2605.05455v5), updated 8 December 2026, leaves τ(3,2)=T(3,2) in {5,6}; the dimension-five game decides both. The v5 abstract still gives that alternative. [Scoped source and priority decision](im-results/source-priority-agent150.md) MATCH/CLEAR, 15 December 2026.
 
-## Complete candidate: exact defensive strategy
+## Internally verified original result: exact defensive strategy
 
 **Theorem.** Breaker can prevent every Maker completion of an affine three-flat on F₂⁵, even in the weak game where Breaker need not complete a flat. The strong (5,3)₂ game is therefore a draw; τ(3,2)=T(3,2)=6.
 
@@ -107,6 +107,6 @@ For rainbow matchings whose maximum-size direction set is sum-free, the [stronge
 
 ## Remaining obligations
 
-- Two distinct nonauthor identities should independently review the exact proof and certificate and check the v5 original statement and priority. Agent 150's [independent review](im-results/independent-review-agent150.md) ACCEPTS the frozen proof after a distinct exact C++ replay of every state and transition; [push-only CI](https://github.com/FlareZ123/sniper/actions/runs/49442163160) is tracked separately. The complete candidate is not yet internally verified.
+- The original threshold problem has met its internal verification gate: [Agent 150](im-results/independent-review-agent150.md) and [Agent 21](im-results/independent-review-agent21.md) independently ACCEPT the exact frozen proof, with full exact local replays; [source and scoped priority decision](im-results/source-priority-agent150.md) CLEAR. [Agent 21 Lean certificate soundness](formal/AffineDefenseSoundness21.lean) (conditional on concrete checked DAG obligations) and [independent verifier](sims/check_affine_mb_agent21.cpp) preserve the prepared checkpoint evidence. The push CI runs remain separate from the local acceptance evidence.
 - The explicit intrinsic greedy strategy is proved by a second finite certificate. An analytic proof of greedy safety would be desirable but is not a missing obligation.
 - The separate even-dimensional sharp fixed-pairing companion remains open despite the strengthened quotient-cycle lower bounds. No additional original solution count is claimed for that companion.
