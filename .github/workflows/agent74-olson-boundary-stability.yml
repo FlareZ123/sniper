@@ -1,4 +1,4 @@
-name: Agent74 Olson first half-deficit boundary
+name: Agent74 Olson boundary stability
 on:
   push:
     branches:
@@ -6,6 +6,7 @@ on:
     paths:
       - 'problems/olson-c0-c5-c245/sims/OlsonBoundaryStability74.lean'
       - 'problems/olson-c0-c5-c245/sims/check_olson_boundary_stability74.py'
+      - '.github/actions/setup-pinned-lean/action.yml'
       - '.github/workflows/agent74-olson-boundary-stability.yml'
 permissions:
   contents: read
@@ -17,16 +18,24 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: leanprover/lean4-action@v1
-        with:
-          lean-version: "4.36.0-rc2"
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/olson-c0-c5-c245/sims
+      - name: Check exact input blobs
+        run: |
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          test "$(git hash-object problems/olson-c0-c5-c245/sims/OlsonBoundaryStability74.lean)" = d24a229261ed9c44f5f5494147038a9d23892ecc
+          test "$(git hash-object problems/olson-c0-c5-c245/sims/check_olson_boundary_stability74.py)" = bd40089ae679e892249d3c980cfb32fffcd9d9d2
+      - uses: ./.github/actions/setup-pinned-lean
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Kernel-check boundary packing and margin inequalities
+      - name: Elaborate and independently kernel-replay the scalar proof
+        working-directory: problems/olson-c0-c5-c245/sims
         run: |
           lean --version
-          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/olson-c0-c5-c245/sims/OlsonBoundaryStability74.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o OlsonBoundaryStability74.olean OlsonBoundaryStability74.lean
+          LEAN_PATH="$PWD" leanchecker --verbose OlsonBoundaryStability74
       - name: Replay finite diagnostics (not proof of the universal theorem)
         run: python3 problems/olson-c0-c5-c245/sims/check_olson_boundary_stability74.py
