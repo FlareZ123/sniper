@@ -1,0 +1,48 @@
+name: Agent10 Archdeacon two-root certificate
+on:
+  push:
+    branches:
+      - ci/agent10
+    paths:
+      - 'problems/archdeacon-rotation-systems/sims/ArchdeaconStarCuts10.lean'
+      - 'problems/archdeacon-rotation-systems/sims/ArchdeaconStarCuts10.py'
+      - '.github/workflows/agent10-archdeacon-star-cuts.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/archdeacon-rotation-systems/sims/ArchdeaconStarCuts10.lean
+            problems/archdeacon-rotation-systems/sims/ArchdeaconStarCuts10.py
+          sparse-checkout-cone-mode: false
+      - name: Pinned Lean install
+        run: |
+          set -euxo pipefail
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Strict Lean replay and axiom audit
+        run: |
+          set -euxo pipefail
+          verify_dir=$(mktemp -d)
+          cp problems/archdeacon-rotation-systems/sims/ArchdeaconStarCuts10.lean "$verify_dir/"
+          cd "$verify_dir"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -j1 -o ArchdeaconStarCuts10.olean ArchdeaconStarCuts10.lean | tee cert.log
+          LEAN_PATH=. leanchecker --verbose ArchdeaconStarCuts10
+          python3 - <<'PY'
+          import re
+          rows=re.findall(r"'ArchdeaconStarCuts10\.(\w+)' (?:depends on axioms: \[(.*?)\]|does not depend on any axioms)",open("cert.log").read())
+          expected=set("motifIdentity motifNonnegative lightWeight improvedWeight squareIdentity".split())
+          assert len(rows)==len(expected) and {n for n,_ in rows}==expected, rows
+          for n,a in rows:
+              assert set(x.strip() for x in a.split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"}, (n,a)
+          print("PASS:",len(rows),"strict axiom audits")
+          PY
+      - name: Exact Python replay
+        run: python3 problems/archdeacon-rotation-systems/sims/ArchdeaconStarCuts10.py
