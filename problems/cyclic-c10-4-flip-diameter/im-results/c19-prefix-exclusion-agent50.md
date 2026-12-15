@@ -1,8 +1,8 @@
-# Five-flip prefix exclusion for a second fan-balanced C(19,4) pair
+# Five-flip prefix exclusion for another fan-balanced C(19,4) pair
 
 **Status:** exact bounded computational result; not a flip-distance lower bound and not a proof of diameter 176.
 
-A second pair of disjoint 105-face triangulations is encoded directly in
+An alternate pair of disjoint 105-face triangulations is encoded directly in
 [the verifier](../sims/verify_c19_prefix_exclusion_agent50.py). The verifier
 enumerates all 665 cyclically separated triples, checks both endpoint
 independent sets and their disjointness, and reconstructs the cyclic conflict
