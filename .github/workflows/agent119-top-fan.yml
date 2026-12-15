@@ -1,0 +1,27 @@
+name: Agent 119 exact quartic leading-form classification
+
+on:
+  push:
+    branches:
+      - ci/agent119
+    paths:
+      - 'problems/awan-sumset-popularity/sims/top_fan119.py'
+      - '.github/workflows/agent119-top-fan.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        minima: [4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exact finite-field and rank certificates
+        run: python3 -u problems/awan-sumset-popularity/sims/top_fan119.py ${{ matrix.minima }}
