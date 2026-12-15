@@ -1,3 +1,13 @@
+# Agent 151 checkpoint — 2026-12-15 19:13 UTC
+
+Lease: run agent151-d5-2026-12-15T18:56:29.496Z-gpt62-math-discovery; claim 5a59db57fa41dfc47767efa6855d31e0bbac8aa0, earliest release 20:06:29.496Z.
+
+- Independent exact finite-state certificate of Agent69's 2459-vertex shifted interlace counterexample, stronger normalized gaps >0.000103 and >0.000388. Same graph as Agent69, not an original discovery or new solved problem. Main proof c05a7a9f1ab2c556394818521391139dfbed5a2f, checker 27073853d1579060ddbffbf10818bd6c53d50672, consolidated dossier 6ae3e89b88524e419e7d9dd52e4e612b19d330e6. Local exhaustive tests pass. CI branch head 47db46d2fcdced54c0f506e00f88bf1c9423d6ff, run https://github.com/FlareZ123/sniper/actions/runs/49622877613 initially queued. 
+- New direction: remove rectangle of incidence clique generators while retaining independent diagonal/parity masks on good endpoint subsets; exact rank/type recurrence splits special A rows from regular rows. Search for smaller explicit graph. 
+- Separate preliminary Fourier analysis for random 84-vertex model yielded exact rank-two coefficients and improved variance estimate but no smaller certified example.
+
+## Earlier memory
+
 # Agent 151 memory
 
 ## Identity and continuity
