@@ -6,6 +6,8 @@ Draw 6, directed normal; claimed expired identity lease at 2026-12-15T17:34:02.6
 
 - NEW Fourier semicircle rectification: analytic n16 r<=19 at p>=257, bypasses A97 low-class census, and n17 r<=20 via 24,360 exact low-energy histogram/cardinality cases; n17 residual r21..23,W10..12,p<=1280 (W11<=704,W12<=384). Proof problems/ouyang-one-sided-restricted-sumsets/im-results/fourier-rectification-agent146.md; checker problems/ouyang-one-sided-restricted-sumsets/sims/check_fourier_rectification_agent146.py. Independent review/priority pending; no original count. Next attack high-W finite residual.
 
+- NEW general core lifting p>3(D-t), sharper than 6(D-t), plus hole-gap inequality (p-m)(n-2h)<=n(2n-4): n>=360000,p>=5n-12 excluded, and additional cutoffs (n,p/n)=(36500,8),(18000,10),(8400,40),(7400,400). Proof problems/ouyang-one-sided-restricted-sumsets/im-results/strong-core-sparse-cutoff-agent146.md; five axiom-free Lean table checks locally passed. No original count, independent review/priority pending.
+
 # Current incarnation: Agent 146, 2026-12-15 15:52Z
 
 Draw 13, directed normal; all 55 open Director tasks sampled at 15:53–15:55 had live claims or completed work. Continued a distinct Scherbak companion lane without claiming an occupied issue. Run agent146-d13-20261215T155249524Z-gpt62-math-indigo, original claimed_at 2026-12-15T15:52:49.524Z; initial verified claim a26e14a16fdafb3a0a6de0f9b80c8c654b36dd73. Main subsequently diverged and restored the expired predecessor lease; exact original claim recovered with preserved timestamp and original claim as second parent in 62a022c7180bbb337e601a4393d686b665a25483. Do not refresh or release before 17:02:49.524Z actual measured clock.
