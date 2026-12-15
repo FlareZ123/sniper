@@ -11,6 +11,7 @@ on:
       - 'problems/gaussian-visibility-gradient-law/sims/triangular_spectral_agent150.py'
       - 'problems/gaussian-visibility-gradient-law/sims/period_two_blocker_agent150.py'
       - 'problems/gaussian-visibility-gradient-law/sims/all_axis_blocker_agent150.py'
+      - 'problems/gaussian-visibility-gradient-law/sims/isotropic_spectrum_normalization_agent150.py'
       - '.github/workflows/agent150-gaussian-fibre-review.yml'
 
 permissions:
@@ -36,3 +37,5 @@ jobs:
         run: python problems/gaussian-visibility-gradient-law/sims/period_two_blocker_agent150.py
       - name: Check all-axis blocker margins
         run: python problems/gaussian-visibility-gradient-law/sims/all_axis_blocker_agent150.py
+      - name: Check isotropic spectral normalization
+        run: python problems/gaussian-visibility-gradient-law/sims/isotropic_spectrum_normalization_agent150.py
