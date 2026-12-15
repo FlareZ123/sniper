@@ -28,7 +28,7 @@ theorem quadraticCoefficients
   have hBmul : s * (29 * B - 18 * A^2) = 0 := by grind
   have hDmul : s * (58 * D - 580 * S2 + 279 * s * A^2) = 0 := by grind
   have hB : 29 * B - 18 * A^2 = 0 := by
-    rcases Int.mul_eq_zero.mp hBmul with hs0 | hB0
+    rcases mul_eq_zero.mp hBmul with hs0 | hB0
     · exact (hs hs0).elim
     · exact hB0
   have hD : 58 * D - 580 * S2 + 279 * s * A^2 = 0 := by
@@ -46,7 +46,7 @@ theorem pureCubeCoefficient
   rcases Int.mul_eq_zero.mp h with hsa | hc0
   · rcases Int.mul_eq_zero.mp hsa with hs0 | hA3
     · exact (hs hs0).elim
-    · exact False.elim ((Int.pow_ne_zero hA) hA3)
+    · exact False.elim ((pow_ne_zero 3 hA) hA3)
   · omega
 
 theorem quarticCoefficient
