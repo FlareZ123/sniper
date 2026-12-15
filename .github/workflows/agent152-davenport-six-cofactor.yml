@@ -40,3 +40,4 @@ jobs:
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/davenport-c6-rank5/sims/SixCofactor152.lean
 
 # The default-branch copy registers this workflow; only ci/agent152 pushes execute it.
+# Quotient signature regression: 152 weighted classes and 1,182 compatible class pairs.
