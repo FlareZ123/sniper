@@ -115,7 +115,32 @@ void require(bool ok,const char* why,int n,int mask,const G* labels=nullptr,int 
     if(labels){cerr<<" labels=";for(int i=0;i<n;i++)cerr<<(*labels)[i]<<",";}
     cerr<<"\n";exit(1);
 }
+// Direct regression: K4,K5,K9 joined by a cross perfect matching.
+// All three degree classes are complete; H is a matching. Exhaust
+// every labeling of G of weight <=5 to independently prove i(G)>=6.
+void degree_counterexample(){
+    constexpr int n=18;vector<unsigned> a(n);
+    auto edge=[&](int i,int j){a[i]|=1u<<j;a[j]|=1u<<i;};
+    for(auto bounds:vector<pair<int,int>>{{0,4},{4,9},{9,18}})
+        for(int i=bounds.first;i<bounds.second;i++)for(int j=i+1;j<bounds.second;j++)edge(i,j);
+    for(int i=0;i<9;i++)edge(i,9+i);
+    for(int i=0;i<n;i++)require(pc(a[i])==(i<4?4:i<9?5:9),"degree regression",n,0);
+    vector<int> f(n);
+    auto valid=[&](){for(int i=0;i<n;i++)if(!f[i]){
+        int s=0;for(unsigned p=a[i];p;p&=p-1)s+=f[bit(p)];
+        if(s<2)return false;
+    }return true;};
+    uint64_t checked=0;
+    function<void(int,int)> go=[&](int i,int left){
+        if(i==n){checked++;require(!valid(),"K4 K5 K9 weight <=5 infeasible",n,0);return;}
+        for(int x=0;x<=2&&x<=left;x++){f[i]=x;go(i+1,left-x);}
+    };
+    go(0,5);fill(f.begin(),f.end(),0);f[0]=f[4]=f[9]=2;
+    require(valid(),"K4 K5 K9 feasible weight 6",n,0);
+    cout<<"PASS true-degree cross-edge equality regression; "<<checked<<" lower-weight labelings; i(G)=6, i(H)=18 (matching)"<<endl;
+}
 int main(int argc,char** argv){
+    degree_counterexample();
     int maxn=argc>1?atoi(argv[1]):6, ordinary7=argc>2?atoi(argv[2]):1;
     if(maxn<1||maxn>6)return 2;
     for(int n=1;n<=maxn+ordinary7;n++){
@@ -160,14 +185,14 @@ int main(int argc,char** argv){
                     require(sum<=n+2*r-3,"weighted Roman improved bound",n,mask,nullptr,r);
             }
             auto check=[&](const G& lab,int k,bool degree){
-                G blocks{},h=g,exc;exc.fill(-1);
+                G blocks{},h=g,typ;typ.fill(-1);
                 for(int i=0;i<n;i++)blocks[lab[i]]|=1<<i;
                 int hm=mask,s1=0;
                 for(int e=0;e<(int)edges.size();e++){
                     auto [i,j]=edges[e];if(lab[i]==lab[j])hm^=1<<e;
                 }
                 for(int i=0;i<n;i++)h[i]^=blocks[lab[i]]^(1<<i);
-                bool local=true,deg_local=true,cross=true,no_cross=true;
+                bool local=true,cross=true,reducible=false,degree_expected=true;
                 for(int i=0;i<k;i++){
                     int b=blocks[i],m=pc(b);
                     s1+=m==1;
@@ -175,33 +200,50 @@ int main(int argc,char** argv){
                     auto [hlo,hhi]=deg_range(h,b);
                     bool sparse=hi<=1||hhi<=1;
                     local&=sparse||p4(g,b);
-                    deg_local&=sparse;
-                    if(m>=3){
-                        for(int side=0;side<2;side++){
-                            const G& f=side?h:g;
-                            if(deg_range(f,b).second>1)continue;
-                            int z=0,v=-1;
-                            for(int p=b;p;p&=p-1)if(!(f[bit(p)]&b)){z++;v=bit(p);}
-                            if(z==1)exc[v]=side;
+                    int side=hi<=1?0:(hhi<=1?1:-1);
+                    if(m>=3&&side>=0){
+                        const G& f=side?h:g;
+                        for(int p=b;p;p&=p-1)if(!(f[bit(p)]&b))typ[bit(p)]=side;
+                        if(deg_range(f,b).second==0){
+                            for(int q=b;q;q&=q-1){
+                                int a=bit(q);bool ok=true;G counts{};
+                                for(int p=b^(1<<a);p;p&=p-1){
+                                    int v=bit(p),outside=g[v]&~b;
+                                    if(pc(outside)!=1){ok=false;break;}
+                                    if(++counts[lab[bit(outside)]]>2){ok=false;break;}
+                                }
+                                reducible|=ok;
+                            }
                         }
+                    }
+                    bool incident=false,allone=true;G cnt{};
+                    for(int p=b;p;p&=p-1){
+                        int v=bit(p),outside=g[v]&~b;
+                        incident|=outside!=0;allone&=pc(outside)==1;
+                        for(int z=outside;z;z&=z-1)cnt[lab[bit(z)]]++;
+                    }
+                    if(!incident)degree_expected&=sparse;
+                    else{
+                        int big=0;bool huge=false;
+                        for(int j=0;j<k;j++){big+=cnt[j]>=3;huge|=cnt[j]>=4;}
+                        degree_expected&=m>=3&&lo==m-1&&allone&&(huge||big>=2);
                     }
                 }
                 for(int i=0;i<n;i++){
                     int b=blocks[lab[i]],p=g[i]&~b;
-                    if(p)no_cross=false;
                     if(pc(p)>1)cross=false;
                     for(;p;p&=p-1){
                         int j=bit(p);
                         if(pc(b)==1&&pc(blocks[lab[j]])==1)continue;
-                        if(exc[i]<0||exc[i]!=exc[j])cross=false;
+                        if(typ[i]<0||typ[i]!=typ[j])cross=false;
                     }
                 }
                 const auto& z=vals[hm];int I=n+2*k-s1;
                 require(x.w[2]+z.w[2]<=I,"Italian partition bound",n,mask,&lab);
-                require((x.w[2]+z.w[2]==I)==(local&&cross),"Italian partition equality iff",n,mask,&lab);
+                require((x.w[2]+z.w[2]==I)==(local&&cross&&!reducible),"Italian partition equality iff",n,mask,&lab);
                 itight+=x.w[2]+z.w[2]==I;
                 if(degree){
-                    require((x.w[2]+z.w[2]==I)==(deg_local&&no_cross),"Italian degree equality iff",n,mask,&lab);
+                    require((x.w[2]+z.w[2]==I)==degree_expected,"Italian degree equality iff",n,mask,&lab);
                     bool se=signed_extreme(g,n);
                     require((x.signed_num+z.signed_num==2*n)==se,"signed degree equality iff",n,mask,&lab);
                     stight+=se;

@@ -1,0 +1,23 @@
+name: Agent 6 transitive blow-up SCC and modular TAR certificates
+on:
+  push:
+    branches:
+      - ci/agent6
+    paths:
+      - 'agents/agent6/research/tournament-reconfiguration/check_blowup_scc.py'
+      - 'agents/agent6/research/tournament-reconfiguration/check_modular_tar.py'
+      - '.github/workflows/agent6-tournament-scc.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            agents/agent6/research/tournament-reconfiguration
+          sparse-checkout-cone-mode: false
+      - run: python agents/agent6/research/tournament-reconfiguration/check_blowup_scc.py
+      - run: python agents/agent6/research/tournament-reconfiguration/check_modular_tar.py
