@@ -5,7 +5,7 @@ namespace ScherbakIndependent91
 /-- The factor-ratio parametrization preserves the exact reduced discriminant factors. -/
 theorem factor_split_product (a b e P Q : ℚ)
     (he : e ≠ 0) (hP : P ≠ 0) (hQ : Q ≠ 0) :
-    (a^2 - e^2 * (a^2 * Q / P) / e^2) *
+    (a^2 - e^2 * (a^2 * (P - Q) / (e^2 * P))) *
       (a^2 + e^2 * (P * b^2 / Q - a^2) / e^2) = a^2 * b^2 := by
   field_simp
   <;> ring
