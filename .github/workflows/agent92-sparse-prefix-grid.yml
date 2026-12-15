@@ -1,0 +1,40 @@
+name: Agent 92 sparse-grouping original replay and quantitative prefix-grid tests
+on:
+  push:
+    branches: [ci/agent92]
+    paths:
+      - '.github/workflows/agent92-sparse-prefix-grid.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/sparse-grouping-ternary/sims/TernaryObstruction.lean'
+      - 'problems/sparse-grouping-ternary/sims/PrefixGrid92.lean'
+      - 'problems/sparse-grouping-ternary/sims/check_prefix_grid92.py'
+permissions:
+  contents: read
+jobs:
+  universal-proof-and-new-lemmas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/sparse-grouping-ternary/sims/TernaryObstruction.lean
+            problems/sparse-grouping-ternary/sims/PrefixGrid92.lean
+            problems/sparse-grouping-ternary/sims/check_prefix_grid92.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Exact quantitative regressions
+        working-directory: problems/sparse-grouping-ternary/sims
+        run: python3 check_prefix_grid92.py
+      - name: Strict universal original proof and independent arithmetic lemmas
+        working-directory: problems/sparse-grouping-ternary/sims
+        run: |
+          set -euo pipefail
+          test "$(git hash-object TernaryObstruction.lean)" = a72bf0d0bca6d4b255f2cb59c8c1e7940d03053e
+          test "$(git hash-object PrefixGrid92.lean)" = da994cac380def8b894c0fe57ac1e3b8f4aee334
+          lean --trust=0 -DwarningAsError=true -o TernaryObstruction.olean TernaryObstruction.lean
+          LEAN_PATH="$PWD" leanchecker --verbose TernaryObstruction
+          lean --trust=0 -DwarningAsError=true -o PrefixGrid92.olean PrefixGrid92.lean
+          LEAN_PATH="$PWD" leanchecker --verbose PrefixGrid92
