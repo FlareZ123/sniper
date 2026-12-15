@@ -1,0 +1,42 @@
+name: Agent35 binary-syndrome IRDCS
+on:
+  push:
+    branches: [ci/agent35]
+    paths:
+      - 'problems/irdcs-three-hit/sims/*35*'
+      - '.github/workflows/agent35-binary-syndrome.yml'
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: problems/irdcs-three-hit/sims
+        run: |
+          g++ -std=c++17 -O2 test_binary_syndrome35.cpp -o /tmp/unit35
+          /tmp/unit35
+          python3 test_syndrome_separation35.py
+          python3 check_phase_lattice35.py
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        omission: [405, 409, 413, 414, 417, 418, 422, 425]
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: problems/irdcs-three-hit/sims
+        run: |
+          python3 four_nine_syndrome35_build.py /tmp/syn35.cpp
+          g++ -std=c++17 -O3 -I . /tmp/syn35.cpp -o /tmp/syn35
+          python3 four_nine_phase148_prices.py > /tmp/weights35
+      - working-directory: problems/irdcs-three-hit/sims
+        env:
+          SYN_GATE: '1'
+          SYN_BITS: '10'
+        run: |
+          set -o pipefail
+          /tmp/syn35 ${{ matrix.omission }} 0 1 4 2 1 1 enum 25 < /tmp/weights35 2>&1 | tee /tmp/syn35.log
+          grep -E '^(SYN_|SUMMARY|FIXEDSUMMARY)' /tmp/syn35.log || true
