@@ -1,0 +1,37 @@
+name: Agent15 mixed residue boundary and orientation bounds
+on:
+  push:
+    branches:
+      - ci/agent15
+    paths:
+      - '.github/workflows/agent15-boundary-divisors.yml'
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/Boundary15.lean'
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/check_boundary_divisors15.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/sophie-taeuber-arp-perfect-partitions/sims/Boundary15.lean
+            problems/sophie-taeuber-arp-perfect-partitions/sims/check_boundary_divisors15.py
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - run: |
+          test "$(git hash-object problems/sophie-taeuber-arp-perfect-partitions/sims/Boundary15.lean)" = df9a006900911197c4c9ca7446910bd4221641d8
+          test "$(git hash-object problems/sophie-taeuber-arp-perfect-partitions/sims/check_boundary_divisors15.py)" = dc722cf7554dec9316145883db4f6184b397d45f
+          lean --version
+          cp problems/sophie-taeuber-arp-perfect-partitions/sims/Boundary15.lean /tmp/Boundary15.lean
+          cd /tmp
+          set -o pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Boundary15.olean Boundary15.lean | tee boundary15.log
+          test "$(grep -c '^.Boundary15\.' boundary15.log)" = 13
+          ! grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' boundary15.log
+          LEAN_PATH="$PWD" leanchecker --verbose Boundary15
+      - run: python3 problems/sophie-taeuber-arp-perfect-partitions/sims/check_boundary_divisors15.py
