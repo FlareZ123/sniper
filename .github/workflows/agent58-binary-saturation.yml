@@ -1,0 +1,50 @@
+name: Agent58 binary-span saturation
+on:
+  push:
+    branches: [ci/agent58]
+    paths:
+      - 'problems/equal-rank-support-partitions/sims/binary_saturation58.py'
+      - 'problems/equal-rank-support-partitions/sims/BinarySaturation58.lean'
+      - '.github/workflows/agent58-binary-saturation.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exact rational binary-span enumeration
+        run: |
+          set -euo pipefail
+          python3 problems/equal-rank-support-partitions/sims/binary_saturation58.py | tee saturation.log
+          grep -Fx 'rank(M)=8' saturation.log
+          grep -Fx 'column span: exactly 23 binary vectors (zero + 22 columns)' saturation.log
+          grep -Fx 'row span: exactly 27 binary vectors (zero + 26 rows)' saturation.log
+          grep -Fx 'PASS: exact 256-pattern enumeration in both orientations' saturation.log
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 4 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/lean"
+          tar --zstd -xf lean.tar.zst -C "$RUNNER_TEMP/lean"
+          echo "$RUNNER_TEMP/lean/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Lean kernel and axiom checks
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true \
+            -o "$RUNNER_TEMP/BinarySaturation58.olean" \
+            problems/equal-rank-support-partitions/sims/BinarySaturation58.lean | tee lean.log
+          test "$(grep -c 'depends on axioms:' lean.log)" -eq 6
+          ! grep -E 'error:|warning:|sorryAx|ofReduceBool|admit' lean.log
+          python3 - <<'PY'
+          import re
+          s=open('lean.log').read()
+          for line in re.findall(r'depends on axioms: \[(.*?)\]', s):
+              assert set(x.strip() for x in line.split(',')) <= {
+                  'propext', 'Quot.sound', 'Classical.choice'
+              }
+          PY
+          LEAN_PATH="$RUNNER_TEMP" leanchecker BinarySaturation58
