@@ -1,0 +1,34 @@
+name: Agent71 guarded clique charge checkpoint
+on:
+  push:
+    branches: [ci/agent71]
+    paths:
+      - '.github/workflows/agent71-publish-clique-charge.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent71'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '93bac4fe79cd72816eee1f61af51ed0c72a728bb'
+          AGENT: 'agent71'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent71-d2-20261215T0323Z-independent-8f72'
+          CLAIMED_AT: '2026-12-15T03:23:37.879Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
