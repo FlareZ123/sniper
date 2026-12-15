@@ -1,0 +1,32 @@
+name: Agent 14 guarded phase-closure checkpoint
+on:
+  push:
+    branches: [ci/agent14]
+    paths: ['.github/workflows/agent14-publish-phase.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '99eebca0596e153d974f05548cbb32691ca0ae2c'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '9c3b9a8983224e322de75f0644cadacf08eaf66d'
+          AGENT: 'agent14'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent14-d9-2026-12-15T01:32:48.495Z-directed-quartz-1ho7ueb2'
+          CLAIMED_AT: '2026-12-15T01:32:48.495Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/q-polynomial-equitable-partitions/im-results/one-z-coatom-tail-agent60.md":"05a130c586f55e3efa654e5b70f1ea990d6a9d4b","problems/q-polynomial-equitable-partitions/im-results/one-z-mask-mergers-agent60.md":"28105ce55d6935cbe81edcc459241e90e2b0146e","problems/q-polynomial-equitable-partitions/im-results/six-private-cover-transport-agent14.md":"0f6b5673918dc568ce0df7678a8b5ae8db4e9afe","problems/q-polynomial-equitable-partitions/im-results/one-z-row-lock-agent14.md":"0c3b23d5ec0e393dd878be5455685c691d9a97b9"}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
