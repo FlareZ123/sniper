@@ -1,0 +1,30 @@
+name: Agent 87 independent rank-seven certificate
+on:
+  push:
+    branches:
+      - ci/agent87
+    paths:
+      - 'problems/equal-rank-support-partitions/sims/rank7_review87.cpp'
+      - 'problems/equal-rank-support-partitions/sims/rank7_witness87.py'
+      - '.github/workflows/agent87-rank7-review.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pinned independent exhaustive finite-field and capacity proof
+        run: |
+          cd problems/equal-rank-support-partitions/sims
+          test "$(git hash-object rank7_review87.cpp)" = a93746e9017f18cd8c40cb307bb01ba851262fc2
+          g++ -O3 -mpopcnt -std=c++17 rank7_review87.cpp -o /tmp/rank7_review87
+          /tmp/rank7_review87
+      - name: Independent exact lower witness
+        run: |
+          cd problems/equal-rank-support-partitions/sims
+          test "$(git hash-object rank7_witness87.py)" = e00954c6ceadc80488ab3f075e517316b9f1631d
+          python3 rank7_witness87.py
