@@ -1,0 +1,21 @@
+name: Agent70 Cayley recurrent bijection
+on:
+  push:
+    branches: [ci/agent70]
+    paths:
+      - 'problems/cayley-recurrent-ballot-bijection/sims/**'
+      - 'problems/cayley-recurrent-ballot-bijection/im-results/**'
+      - '.github/workflows/agent70-cayley-bijection.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/cayley-recurrent-ballot-bijection
+      - name: Replay both bijections through order seven
+        run: python3 problems/cayley-recurrent-ballot-bijection/sims/replay.py --max-n 7
