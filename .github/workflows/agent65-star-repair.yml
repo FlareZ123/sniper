@@ -1,0 +1,21 @@
+name: Agent65 exact star repair checks
+on:
+  push:
+    branches: ['ci/agent65']
+    paths:
+      - 'problems/lillo-rosas-record-invariants/sims/check_star_repair65.py'
+      - '.github/workflows/agent65-star-repair.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/lillo-rosas-record-invariants/sims/check_star_repair65.py
+            problems/lillo-rosas-record-invariants/sims/check_forest_paired_roots65.py
+          sparse-checkout-cone-mode: false
+      - run: python problems/lillo-rosas-record-invariants/sims/check_star_repair65.py
