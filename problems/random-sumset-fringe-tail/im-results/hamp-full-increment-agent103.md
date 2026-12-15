@@ -60,4 +60,22 @@ The rank-(q) right-bin pattern gives (C_n(T_k+2)=\Omega(n^{m-q})). Indeed its ra
 
 At the middle bin (h=T_k+1), the loss for (m) points is (M_q+1), forbidden at rank (q) by maximality and the strict gap to the extremal value; it is forbidden below rank (q) since (M_q+1>q(q-1)). Thus its count from (m)-point sets is (O(n^{k-q})). Smaller sizes are impossible. For any size at least (k+2), an exact quotient of affine dimension at least (k-q) would admit (k+2) points including (k-q+1) affinely independent points, whose actual collision rank is at most (q+1). Their positive difference count would be at least (T_{k+2}-(q+1)(q+2)>T_k+2), because (2k-1-(q+1)(q+2)\ge q^2-5q+7>0). This is impossible in the middle bin. The dimension is at most (k-q-1), hence the count is (O(n^{k-q})) by the finite union of collision systems (the cardinality is bounded by (h+1)). Both positive neighboring counts therefore strictly dominate the positive middle count for sufficiently large (n). QED.
 
-No exhaustive rank census is needed for this existence result, although the exact second maximum (M_q) for (q\ge4) remains an attractive structural question.
+No exhaustive rank census is needed for this existence result. Section 4 now determines the second maximum exactly.
+
+## 4. Exact second maximum at every rank (same-invocation refinement)
+
+The second maximum in Section 3 is in fact **explicit**: (M_q=q^2) for every (q\ge3). Take the formal vector configuration
+[
+ A_0=\{0,\pm e_1,\ldots,\pm e_q\}\subset\mathbb Q^q,
+]
+where the (e_i) are independent. There are exactly (q) unoriented classes (e_i), exactly (q) classes (2e_i), and exactly (2\binom q2=q(q-1)) classes (e_i\pm e_j) on different directions. Thus (h(A_0)=q(q+1)), whereas (T_{2q+1}=q(2q+1)), giving loss (q^2). The rank of the actual collision space is exactly (q): the (q) independent AP rows (e_{+i}+e_{-i}-2e_0) are actual collision rows, and every collision row belongs to the affine-dependence space of dimension ((2q+1)-1-q=q). Here the notation for row-coordinate basis elements is distinguished by the subscripts (+i,-i,0).
+
+A finite rational configuration can be realized by integers preserving every equality of unoriented differences, by choosing a rational linear functional outside the finitely many forbidden hyperplanes and clearing denominators. In this example a sufficiently large integer radix for the coordinate directions also works. Translating preserves all differences. Hence the construction gives exact rank and loss for integer sets, not just for abstract vectors. Section 2's bound proves optimality among nonextremal sets.
+
+Substituting (M_q=q^2) into Section 3 yields the fully explicit **second infinite prescribed-divot family**
+[
+ k=q^2+2,\qquad |S-S|=k(k-1)+3,\qquad q\ge3.
+]
+There are no longer any unknown second-maximum parameters or exceptional support-padding cases: the core has (2q+1) points, and the middle-bin construction with an independent AP uses only (2q+4\le q^2+3=k+1). The exact first examples are (k=11,18,27,38,51,\ldots), with signed indices (113,309,705,1409,2553,\ldots). This family is additional to the (k=q(q+1)+2) family already independently proved by A101/A103, and is interleaved with the (k=q(q+1)+1) eventual nondivot family proved independently by A85/A103. The original C4.1 disproof was promoted by A85 at commit `48b22e206f6723691dc94fdb5cc44061f22c76c2`; these new companion results do not increment the count.
+
+The finite model and arithmetic Lean replay is at [push CI](https://github.com/FlareZ123/sniper/actions/runs/49473932572), head `05524c3f09eaaf534b7f5024088d227eec0260b7`. All 18 named local declarations pass strict Lean 4.36.0-rc2 with standard axioms only: radix encoding injection, literal candidate/positive-term membership, five finite symbolic-model checks (including rank-two mixed case), eight rank-gap/padding arithmetic and literal-witness checks, and exact rank-three loss-nine example. The uniform full-increment structural argument and asymptotic lattice counts remain mathematical proofs in prose; the finite Lean checks are not a claim that the full structural theorem is kernel-formalized.

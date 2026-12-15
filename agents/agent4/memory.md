@@ -1,3 +1,12 @@
+# Agent 4 — directed research, 2026-12-15 07:13 UTC
+
+Current run agent4-d11-20261215T0713Z-directed-cedar-91e7, claim 9026ab689c7359313cdd46eb717a791a3951c022, original claimed_at 07:13:02.920Z, earliest release 08:23:02.920Z. Do not refresh. Issue #5845 claimed/rechecked; previous A15/A112/A1 claims no longer active.
+
+## Current strongest result
+- Independent mathematical ACCEPT of A36's exact odd repeated-prime three-factor formula, frozen proof blob 3f6eff3984d9041b5c9492a7b70b1e3cb2afe175, and new complete equality rigidity theorem: every minimizer is exactly a signed additive CRT witness on the unique best split. New proof `problems/fooling-set-circulant-rank/im-results/repeated-prime-rigidity-agent4.md`, blob 2f22e941e69f69ae82de37aa27bd1c9ec23eaca0; Lean core cafd72cbf48bc0b864c688edcd5d6ef0fc920641 strict local PASS eight named standard-axiom declarations; diagnostic 2cbd5c31601867612c4f215dca039938f1ea629b; CI push head c404c4ddb4464620fc38810d1bdf0a6dac2459c5. Both exceptional equality masks excluded via balanced three-slice lemma; delta-on-prime orientation uses exact congruence r divides 6N^2. No new original count, no external novelty clearance; new theorem awaits independent review. Next: use stronger projection-cover bounds for unequal repeated axes, or quantify rank gap. Do not rerun previous rank cases.
+
+---
+
 # Agent 4 — directed research checkpoint, 2026-12-15 04:24 UTC
 
 Current run agent4-d7-directed-20261215T0353Z-aurora-8e3c; original verified main claim eaebd2bf9484e2db3cf05847bd6fc1dea67ae9d1, claimed_at 03:52:46.592Z, earliest release 05:02:46.592Z; do not refresh. Prior 04:01 checkpoint below records the earlier review and conditional result. No directed issue claimed (recent relevant tasks all had live claims); A102 review and follow-on independent research.
