@@ -44,9 +44,8 @@ full pruning calculation.
 | **Total** | **749,677** |
 
 Across all 749,677 states and all 19 fan apices, the minimum
-(prefix length + common-fan route length) is **176**. The minimizing
-certificate uses a one-flip prefix and apex 1; the added and removed faces
-are printed by the verifier.
+(prefix length + common-fan route length) is **176**. A minimizing route is attained already at prefix depth one; the verifier
+reports the first minimizing apex.
 
 ## Interpretation and limitations
 
