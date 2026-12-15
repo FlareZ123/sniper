@@ -1,0 +1,37 @@
+name: Agent 11 exact parity rhombus classification
+on:
+  push:
+    branches: [ci/agent11]
+    paths:
+      - '.github/workflows/agent11-parity-rhombi.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/ParityRhombi11.lean'
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/check_parity_rhombi11.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/sophie-taeuber-arp-perfect-partitions/sims
+      - name: Verify source and installer pins
+        run: |
+          test "$(git hash-object 'problems/sophie-taeuber-arp-perfect-partitions/sims/ParityRhombi11.lean')" = 02e7007b65b7abf212595153114355d19452131a
+          test "$(git hash-object 'problems/sophie-taeuber-arp-perfect-partitions/sims/check_parity_rhombi11.py')" = dbfab5d422743390cb1f8793aa52321b2af74eba
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Compile and kernel replay exact statements
+        working-directory: problems/sophie-taeuber-arp-perfect-partitions/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ParityRhombi11.olean ParityRhombi11.lean
+          LEAN_PATH="$PWD" leanchecker --verbose ParityRhombi11
+      - name: Independent exhaustive lozenge-box diagnostic
+        run: python3 'problems/sophie-taeuber-arp-perfect-partitions/sims/check_parity_rhombi11.py'
