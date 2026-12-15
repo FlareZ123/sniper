@@ -34,3 +34,7 @@ jobs:
         run: lean --error=hasSorry -DwarningAsError=true -DautoImplicit=false problems/autographforge-regular-outer-connected-domination/sims/CirculantCore31.lean
       - name: Exact fixed-three and bipartite companion regressions
         run: python problems/autographforge-regular-outer-connected-domination/sims/test_domination_extensions31.py
+      - name: Exhaustive direct 111-vertex counterexample check
+        run: |
+          g++ -O3 -std=c++17 problems/autographforge-regular-outer-connected-domination/sims/exact111.cpp -o "$RUNNER_TEMP/exact111"
+          "$RUNNER_TEMP/exact111"
