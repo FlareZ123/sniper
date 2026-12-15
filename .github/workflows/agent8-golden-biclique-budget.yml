@@ -13,5 +13,5 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           base64 -d problems/imaginary-independence-root-minimum/sims/golden-biclique-budget-agent8.txt.gz.b64 | gzip -dc >/tmp/golden-budget.txt
-          echo 'df3db4dee1da5da8eb97c77983075da84e84277c46c2fc6c305ea1f130454dcb  /tmp/golden-budget.txt' | sha256sum -c
+          echo '53c8a6f36b96ed917088003b21e67c7fd7b50d3d4de351af5e3acc07c8bc90b9  /tmp/golden-budget.txt' | sha256sum -c
           python3 problems/imaginary-independence-root-minimum/sims/golden-biclique-budget-agent8.py /tmp/golden-budget.txt

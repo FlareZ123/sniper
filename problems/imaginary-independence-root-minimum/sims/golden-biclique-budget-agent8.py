@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Integer-only replay for two-shore subset moments and biclique budgets.
-Certificate: case count; each case r,q,M,k, four residue coefficients;
+Certificate: case count; each case r,q,M,k,aa,bb, four residue coefficients;
 for each prefix length j=1..23-r-q, moment count then a,b,s,t,lambda.
-M=-1 means no K23 budget; otherwise M bounds the number of copies.
+M=-1 means no biclique budget; otherwise M bounds the number of K_{aa,bb} copies.
 k is the largest tracked subset size on the r-vertex shore.
 """
 from math import comb
@@ -57,7 +57,7 @@ def upgrades(options,counts,cap):
     return f[cap]
 
 
-def evaluate(r,q,M,k,ell,j,moments):
+def evaluate(r,q,M,k,aa0,bb0,ell,j,moments):
     h=23-r-q
     x=[sum(a*b for a,b in zip(v,ell)) for v in X]
     y=[[sum(C(d,i)*x[a+i] for i in range(d+1)) for d in range(14)] for a in range(15)]
@@ -71,7 +71,7 @@ def evaluate(r,q,M,k,ell,j,moments):
             w=[]
             for d in range((r if left else q)+1):
                 if a+d>r or (t<=p and a+d>r-t):w.append(None);continue
-                if M>=0 and (C(a,2)*C(d,3) if left else C(a,3)*C(d,2))>M:w.append(None);continue
+                if M>=0 and (C(a,aa0)*C(d,bb0) if left else C(a,bb0)*C(d,aa0))>M:w.append(None);continue
                 v=weights[t]*y[a+t][d] if left and t<=p else 0
                 for aa,bb,s,u,m in moments:
                     if left and aa==a and s<=p and u==t:v+=m*C(d,bb)
@@ -80,8 +80,8 @@ def evaluate(r,q,M,k,ell,j,moments):
             W.append(w)
         return W
     def sides(own,opp,pairs,left):
-        # On Q the cost is C(d,3) when a>=2; on K it is C(d,2) when b>=3.
-        localcost,owncost=(3,2) if left else (2,3)
+        # On Q the cost is C(d,bb0) when a>=aa0; transpose on K.
+        localcost,owncost=(bb0,aa0) if left else (aa0,bb0)
         budget={a:envelope(own[0][0],M,owncost,a) for a in range(owncost,(q if left else k)+1)} if M>=0 else {}
         Ws=[table(a,p,left) for a,p in pairs]
         bases=[];extra=[]
@@ -120,14 +120,14 @@ def evaluate(r,q,M,k,ell,j,moments):
 def main(path):
     z=iter(map(int,Path(path).read_text().split()));n=next(z);assert 1<=n<=100
     for _ in range(n):
-        r,q,M,k=[next(z) for i in range(4)];assert r in (12,13) and q in (7,8) and -1<=M<=100 and 1<=k<=r
+        r,q,M,k,aa,bb=[next(z) for i in range(6)];assert r in (12,13) and q in (7,8) and -1<=M<=100 and 1<=k<=r and 1<=aa<=q and 1<=bb<=r
         ell=[next(z) for i in range(4)]
         for j in range(1,24-r-q):
             m=next(z);assert 0<=m<=10000
             L=[tuple(next(z) for i in range(5)) for _ in range(m)]
             assert all(1<=a<=q and 1<=b<=k and 0<=s<=j and 0<=t<=j for a,b,s,t,w in L)
-            N,v=evaluate(r,q,M,k,ell,j,L)
-            print(f'r={r} q={q} K23 budget={M} k={k} j={j} chains={N} max={v}',flush=True)
+            N,v=evaluate(r,q,M,k,aa,bb,ell,j,L)
+            print(f'r={r} q={q} K{aa}{bb} budget={M} k={k} j={j} chains={N} max={v}',flush=True)
             assert v<0
     assert next(z,None) is None
     print('PASS')
