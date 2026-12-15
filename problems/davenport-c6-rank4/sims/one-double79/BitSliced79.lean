@@ -87,3 +87,22 @@ theorem lane_pscale_exact (x : Packed) (k : F)
 #print axioms lane_padd_exact
 #print axioms lane_pscale_exact
 end BitSliced79
+
+
+namespace BitSliced79
+
+def Valid (x : Packed) : Prop := ∀ i, ∃ a : F, lane x i = bits a
+
+theorem valid_padd {x y : Packed} (hx : Valid x) (hy : Valid y) : Valid (padd x y) := by
+  intro i
+  obtain ⟨a,b,ha,hb,hc⟩ := lane_padd_exact x y hx hy i
+  exact ⟨a+b,hc⟩
+
+theorem valid_pscale {x : Packed} (hx : Valid x) (k : F) : Valid (pscale x k) := by
+  intro i
+  obtain ⟨a,ha,hb⟩ := lane_pscale_exact x k hx i
+  exact ⟨a*k,hb⟩
+
+#print axioms valid_padd
+#print axioms valid_pscale
+end BitSliced79
