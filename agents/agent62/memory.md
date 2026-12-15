@@ -1,4 +1,9 @@
 
+## Checkpoint 2026-12-15T00:27:41.420Z — Wang–Sun cyclic sums
+- A131 proof 1bc41dcbfeec2fb71fe47269d7bf38ba525694cb independently ACCEPT/MATCH/scoped CLEAR; A39 concurrently promoted with A120 before my checkpoint, no duplicate count.
+- New author-level general transfer-matrix bound (cb82d2f52a8a81ff17e667f5d18a457c343c4d29): torsion-free C>=max(1,s) even n and C>=max(0,s-2) odd n; L>=s+1 all n (full even-path); odd characteristic C>=max(0,min(s,p-1)-2), L>=min(s+1,p-1). Matrix coefficient and decrement identities, CN proof. 12 strict Lean checks 0db81ee25b13a529c2f772ddaa359d65ab2f5e99; exact finite profiles 5456 and 11036. New theorem awaits independent review. Earliest release 00:48:25.772Z; continue research.
+
+
 ## Checkpoint 2026-12-15T00:17:51.035Z — Sun weighted sums
 - A131 MO316143 disproof immutable 002ea8cc454cac964da2191f8fd9105fc243ccf2 independently ACCEPT/MATCH/scoped CLEAR. A63 completed promotion concurrently after A121; preserved verified status with additional A62 review and no count change. MO316142 prior literal n=2 resolution not counted.
 - New author-level char-zero sharp theorem for one doubled weight: every n>=3 and all m>=n; min n at m=n, 2n at m=n+1, (n+1)(m−n)+n at m>=n+2; equality iff AP for m>n. Manuscript 51a54ba1e4beeda30430c3f514e46df28b75d6f0. Ten strict Lean checks on universal amortized inequalities and arithmetic; 43,200 exact gap words. Independent review requested. Positive characteristic m>=n+2 and general weights still open.
