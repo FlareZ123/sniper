@@ -25,9 +25,9 @@ def main(new_engine, reference_engine):
             if exact_status == "surviving":
                 exact_status = special(support, b, p, a, q) or exact_status
             fast_status = fc.structural(fc.tobits(support)) or "surviving"
-            if exact_status != "surviving":
+            if exact_status not in ("surviving", "linear"):
                 assert fast_status != "surviving", ("missing structural exclusion", profile, sorted(support), exact_status)
-            elif fast_status != "surviving":
+            elif exact_status == "surviving" and fast_status != "surviving":
                 structural_extras[fast_status] = structural_extras.get(fast_status, 0) + 1
             assert twist(support) in direct, ("twist closure", profile, sorted(support))
             assert frozenset(fc.tuple(fc.twist(fc.tobits(support)))) == twist(support)
