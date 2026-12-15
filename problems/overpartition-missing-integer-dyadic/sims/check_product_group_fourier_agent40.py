@@ -6,7 +6,7 @@ M=C*R=2^67-1. It tests a primitive order-13385 character in (Z/C)^*
 together with the primitive order-(R-1)/2 component in (Z/R)^*.
 """
 from itertools import product
-from math import isqrt
+from math import gcd, isqrt
 import time
 import check_jump_prime_level_agent40 as base
 
@@ -35,6 +35,8 @@ def main():
     assert C - 1 == 2**3 * 3**3 * 5 * 67 * 2677
     assert R - 1 == 2 * 3**2 * 29 * 67 * 2551 * 8539
     assert Q_C == 13385 and (C - 1) % Q_C == 0
+    assert gcd(Q_C, m) == 1
+    assert all(is_prime(q) for q in (2, 3, 5, 29, 67, 2551, 2677, 8539))
     assert all(pow(GC, (C - 1) // q, C) != 1 for q in (2, 3, 5, 67, 2677))
     assert all(pow(GR, (R - 1) // q, R) != 1 for q in (2, 3, 29, 67, 2551, 8539))
 
