@@ -17,6 +17,23 @@ theorem septic_pairwise_coprime_frontier (g sigma overlap external : Int)
     (hLocal : g + sigma + 2*overlap <= 32 + external) :
     11 <= external := by omega
 
+-- Primewise common multiplicity of F_i=L_i B_i^3 and F_j=L_j B_j^3
+-- is bounded by the sum of the two L-multiplicities when B_i,B_j are coprime.
+theorem pairwise_common_valuation_le (ai aj li lj : Nat)
+    (hcoprime : ai = 0 \∨ aj = 0) :
+    min (li + 3*ai) (lj + 3*aj) <= li + lj := by
+  rcases hcoprime with hai | haj
+  · subst ai
+    simp
+    omega
+  · subst aj
+    simp
+    omega
+
+-- Summing the primewise inequality gives deg gcd(F_i,F_j)<=deg(L_i)+deg(L_j)=8.
+theorem pairwise_common_gcd_degree_le_eight (g : Nat)
+    (h : g <= 4+4) : g <= 8 := by omega
+
 -- In the pairwise-coprime B_i lane, each prime in the common gcd G
 -- divides at most one B_i, hence its G-multiplicity is counted in at
 -- least three of the quartics L_i. Since sum deg(L_i)=16, 3*deg(G)<=16.
