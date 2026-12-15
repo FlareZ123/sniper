@@ -67,8 +67,33 @@ def check_local_identity():
                 assert original % 2 == reduced % 2, (v, a, b, original, reduced)
 
 
+
+def check_shell_windows():
+    for v in range(1, 32):
+        for a in range(1, 48):
+            upper = v * v + 2 * a * v + 2 * a * a
+            if a <= 2 * v:
+                lower = v * v + 2 * a * v
+                assert 5 * upper <= 13 * lower
+            else:
+                lower = v * v + 2 * a * a - 2 * a * v
+                assert 5 * upper <= 13 * lower
+            for M in range(1, 1000):
+                shell = (
+                    v * v + 2 * a * v < M
+                    and v * v + 2 * a * a <= M + 2 * a * v
+                    and M < upper
+                )
+                window = (
+                    lower < M < upper
+                    if a <= 2 * v
+                    else lower <= M < upper
+                )
+                assert shell == window, (v, a, M, shell, window)
+
 def main():
     check_local_identity()
+    check_shell_windows()
     for m in range(3, 23):
         literal = literal_signed_count(m)
         reduced = divisor_strip_count(m)
