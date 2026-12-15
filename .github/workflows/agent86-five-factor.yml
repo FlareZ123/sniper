@@ -1,0 +1,62 @@
+name: Agent86 five-factor residual exclusions
+on:
+  push:
+    branches: [ci/agent86]
+    paths:
+      - '.github/workflows/agent86-five-factor.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/alon-defant-multipartite-irredundance/sims/ResidualSearch86.lean.gz'
+      - 'problems/alon-defant-multipartite-irredundance/sims/five_factor86.py.gz'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/alon-defant-multipartite-irredundance/sims
+      - name: Pin research artifacts and local installer
+        run: |
+          set -euo pipefail
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          cd problems/alon-defant-multipartite-irredundance/sims
+          test "$(git hash-object ResidualSearch86.lean.gz)" = ea744a27b76cbab84fe26143e1c05b40ed3ebeee
+          test "$(git hash-object five_factor86.py.gz)" = 0f2c4be49b4160a6bafea31d01ae8b1ed40adbcc
+          gzip -dc ResidualSearch86.lean.gz > ResidualSearch86.lean
+          gzip -dc five_factor86.py.gz > five_factor86.py
+          test "$(git hash-object ResidualSearch86.lean)" = 04675ce7100e53439fe99b73eb408907c1640e9d
+          test "$(git hash-object five_factor86.py)" = 0e82560813fb929b06f3d298933136cb625a305e
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean compile and kernel replay
+        working-directory: problems/alon-defant-multipartite-irredundance/sims
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$PWD"
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ResidualSearch86.olean ResidualSearch86.lean | tee axioms.txt
+          leanchecker --verbose ResidualSearch86
+          python - <<'PY'
+          import re
+          s=open('axioms.txt').read()
+          expected={'ir_subset','ir_insert','residual_insert','danger_dominated','branch_iff','requirement_subsumption','exclude_split'}
+          actual={}
+          for n,ax in re.findall(r"'ResidualSearch86\.(\w+)' depends on axioms: \[([^\]]*)\]",s):
+              actual[n]={a.strip() for a in ax.split(',') if a.strip()}
+          for n in re.findall(r"'ResidualSearch86\.(\w+)' does not depend on any axioms",s):
+              actual[n]=set()
+          assert set(actual)==expected,actual
+          assert all(a<={'propext','Classical.choice','Quot.sound'} for a in actual.values()),actual
+          print('Seven theorem axiom sets PASS')
+          PY
+      - name: Full exact residual exclusions
+        working-directory: problems/alon-defant-multipartite-irredundance/sims
+        run: |
+          set -euo pipefail
+          for mode in prisms4 prisms-min affine affine-extensions; do
+            python -u five_factor86.py "$mode"
+          done
