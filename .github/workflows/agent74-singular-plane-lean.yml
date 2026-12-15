@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - ci/agent74
+    paths:
+      - '.github/workflows/agent74-singular-plane-lean.yml'
+      - 'problems/awan-sumset-popularity/sims/*74.lean'
 
 permissions:
   contents: read
