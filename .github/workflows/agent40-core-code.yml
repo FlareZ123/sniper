@@ -1,0 +1,48 @@
+name: Agent40 repeated-row code certificate
+on:
+  push:
+    branches: [ci/agent40]
+    paths:
+      - '.github/workflows/agent40-core-code.yml'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/core_code40.py'
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: problems/wang-yang-lu-even-blowup-inversion/sims
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wang-yang-lu-even-blowup-inversion/sims
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libcadical-dev
+      - name: Pinned shape and unary-cover replay
+        run: |
+          set -euo pipefail
+          test "$(git hash-object sharp_core_deletion142.cpp)" = 65680de80f6d4e45f6b7608cbfd55a8e4439d08c
+          test "$(git hash-object sharp_core_shapes58.cpp)" = 06c17a1a321868beb6d0910f1ea0948f3f2f069e
+          test "$(git hash-object mixed_cut24.py)" = fd40f40c70c3be3e942d7d2315f1c3f65bcad66d
+          g++ -O3 -std=c++20 sharp_core_shapes58.cpp -o shapes
+          ./shapes 16 > shapes16.txt
+          echo '961981f3dede3a4efa432b4ce559002d458889f18c9259f429cfdb48534b7fdf  shapes16.txt' | sha256sum -c
+          awk 'BEGIN{split("2427 2428 2429 2430 2431 2432 2433 2434 2455 2496 2565 2670",a);for(i in a)b[a[i]]=1} $1 in b' shapes16.txt > tight10.txt
+          test "$(wc -l < tight10.txt)" = 12
+          python3 mixed_cut24.py sharp_core_deletion142.cpp mixed24.cpp
+          python3 core_code40.py patch mixed24.cpp dump.cpp
+          g++ -O3 -std=c++20 dump.cpp -lcadical -lpthread -o dump
+          ./dump tight10.txt 0 1 2841 0 10000000 > tight10.tsv
+          python3 core_code40.py replay tight10.txt tight10.tsv | tee certificate.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent40-core-code-certificate
+          path: |
+            problems/wang-yang-lu-even-blowup-inversion/sims/tight10.tsv
+            problems/wang-yang-lu-even-blowup-inversion/sims/certificate.txt
+          if-no-files-found: warn
