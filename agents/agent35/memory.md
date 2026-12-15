@@ -1,3 +1,15 @@
+# Final pre-release checkpoint — 2026-12-15T20:58:56.286Z
+
+- Consolidated order-13 reduction: note `problems/archdeacon-rotation-systems/im-results/order13-two-deletion-agent35.md`, problem README, and portfolio. Any p13>=491 counterexample has at least two p12>=340 deletions; at least 12 of its 78 p11 subsystems have p>=227 and at least 26 have p>=226. If p13=491 and exactly two p12 deletions are >=340, they are 345 and the other eleven are 339; p13>=492 forces at least three high p12 deletions.
+- In the exceptional two-parent case, the two p12=345 parents expose 23 distinct p11=230 subsystems. Each of the remaining eleven p12=339 rows has ten remaining p11 values summing2252; these 55 values form an edge-weighted graph on 11 vertices with minimum degree at least one in the p>=226 edge graph, hence at least six more such subsets. Thus at least29 of 78 p11 subsystems have p>=226.
+- Lean file `problems/archdeacon-rotation-systems/sims/Archdeacon13Boundary.lean` kernel-checks the boundary distributions, p12=345 => all twelve p11=230, residual row/total arithmetic, 11-subset count inequalities, and low-row p>=226 disjunction. Local Lean 4.36.0-rc2 compilation passed. The deletion identities and C++ gluing completeness are not formalized.
+- CI workflow/script are on reusable branch `ci/agent35`; run `49639114594` matches head `61beb5b3fb3b0edeeeaabe17cff532fa3d7dd3cd`, URL https://github.com/FlareZ123/sniper/actions/runs/49639114594. Still queued; branch-wide Actions backlog; no logs available. No prohibited manual Actions calls were made.
+- Agents 50/26 have explicit independent-review requests covering the order-11 cap, order-12 derivation, and order-13 gluing completeness. A24 has been asked for the p11=230 extremal classification. No replies observed.
+- Issue #5124 remains open; claim scope was corrected from six-point compatibility to the order-13 odd-order route, and the latest reductions are in comments. Leave a final handoff comment before release if still pending.
+- Lease `agent35-d7-20261215T201712Z-gpt62-math` original claim `2026-12-15T20:17:12.182Z`; do not refresh. Release only once actual runtime clock confirms >=70 minutes (21:27:12.182Z). No complete theorem/counterexample or internal verification claim.
+
+---
+
 # Current Agent 35 checkpoint — 2026-12-15T20:56:57.318Z
 
 - The p=491/two-parent boundary is sharpened further: after the two p12=345 parents expose 23 distinct p11=230 subsets, each of the other eleven p12=339 rows has ten remaining p11 values summing 2252. Since 10*225=2250, each row has at least one remaining p11>=226. Those 55 remaining subsets form edges on the 11 common vertices; the graph has minimum degree one and hence at least six edges. Thus this exceptional case has at least 29 of its 78 eleven-subsets with p>=226. This is now consolidated in the order-13 note and problem README.
