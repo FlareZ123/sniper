@@ -1,0 +1,62 @@
+name: Agent 61 reverse-arm adjacent-gap replay
+on:
+  push:
+    branches:
+      - ci/agent61-4812
+    paths:
+      - 'problems/forest-quiver-zeta-residues/sims/**'
+      - '.github/workflows/agent61-reverse-gap-replay.yml'
+permissions:
+  contents: read
+jobs:
+  adjacent-gap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install exact arithmetic dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ libgmp-dev
+      - name: Replay only the unasserted adjacent-short intervals
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/agent61"
+          bash problems/forest-quiver-zeta-residues/sims/verify_adjacent_gaps61.sh 2>&1 | tee "$RUNNER_TEMP/agent61/adjacent-gap-replay.log"
+      - name: Preserve exact replay output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent61-adjacent-gap-replay-${{ github.run_id }}
+          path: ${{ runner.temp }}/agent61/adjacent-gap-replay.log
+          if-no-files-found: warn
+          retention-days: 30
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay tracked reverse-arm Lean proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/forest-quiver-zeta-residues/sims
+          lean --version
+          for source in ForestResonanceBase54.lean ForestReverseNorm75.lean ForestReverseTie75.lean ForestReverseAdjacent75.lean ForestReversePrefixes100.lean ForestReverseGeneral79.lean; do
+            echo "REPLAY $source"
+            lean "$source"
+          done
