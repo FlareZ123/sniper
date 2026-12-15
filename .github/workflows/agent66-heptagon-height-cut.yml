@@ -1,4 +1,4 @@
-name: Agent 66 heptagon stationary-height cut
+name: Agent 66 heptagon stationary-height filter comparison
 on:
   push:
     branches:
@@ -6,26 +6,59 @@ on:
 permissions:
   contents: read
 jobs:
-  exact-height-cut:
+  compare-height-filter:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ci/agent66
           persist-credentials: false
-      - name: Verify pinned geometric dependency and patched checker
+      - name: Pin baseline and patched sources
         run: |
           set -euxo pipefail
           test "$(git hash-object problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_wrong_contact141.cpp)" = 99efe96d01c0275b1b7a290176d275bb2f14c66e
-          test "$(git hash-object problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_central135.cpp)" = 104b6d5ba6d09ebda90e3d1c4fa1c5f07f373014
-      - name: Compile strict interval checker and close shard zero
+          test "$(git hash-object problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_central135.cpp)" = 6c3f1b61887d409d0c99620b62e98d675226c8ad
+          git show d6d2d4ab54f2f246491d41ea43fca2101bddab17:problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_central135.cpp > problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_central135_base.cpp
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ("heptagon_central135.cpp", "heptagon_central135_base.cpp"):
+              p=Path("problems/nandakumar-enclosing-triangle-multiplicity/sims")/name
+              s=p.read_text()
+              old='if(maxvisit&&visited>=maxvisit){std::cerr<<"INCOMPLETE visited "<<visited<<" stack "<<stack.size()<<" maxdepth "<<maxdepth<<"\\n";return 4;}'
+              new='if(maxvisit&&visited>=maxvisit){for(auto [reason,n]:count)std::cerr<<"COUNT "<<reason<<" "<<n<<"\\n";std::cerr<<"INCOMPLETE visited "<<visited<<" stack "<<stack.size()<<" maxdepth "<<maxdepth<<"\\n";return 4;}'
+              if old not in s: raise SystemExit(f"missing maxvisit hook in {name}")
+              p.write_text(s.replace(old,new))
+          PY
+      - name: Compile both exact interval checkers
         run: |
           set -euxo pipefail
           cd problems/nandakumar-enclosing-triangle-multiplicity/sims
-          g++ -std=c++17 -O3 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all heptagon_central135.cpp -o /tmp/heptagon-central
-          /tmp/heptagon-central 16 0 | tee /tmp/heptagon-shard0.txt
-          grep -F "CERTIFIED all-singletons shard 0/16" /tmp/heptagon-shard0.txt
-      - name: Exact rational regression
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all heptagon_central135_base.cpp -o /tmp/heptagon-base
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all heptagon_central135.cpp -o /tmp/heptagon-filtered
+      - name: Compare exact hard-shard frontier at 10,000 visits
         run: |
-          python3 problems/nandakumar-enclosing-triangle-multiplicity/sims/verify_heptagon_height_cut66.py
+          set +e
+          /tmp/heptagon-base 16 7 10000 > /tmp/base.log 2>&1
+          base_rc=$?
+          /tmp/heptagon-filtered 16 7 10000 > /tmp/filtered.log 2>&1
+          filtered_rc=$?
+          set -e
+          test "$base_rc" -eq 4
+          test "$filtered_rc" -eq 4
+          cat /tmp/base.log
+          cat /tmp/filtered.log
+          python3 - <<'PY'
+          import re
+          def read(path):
+              text=open(path).read()
+              return {k:int(v) for k,v in re.findall(r"^COUNT (.+) (\\d+)$",text,re.M)}, text
+          b,bt=read("/tmp/base.log")
+          f,ft=read("/tmp/filtered.log")
+          print("baseline:",b)
+          print("filtered:",f)
+          print("baseline frontier:",re.search(r"INCOMPLETE.*",bt).group(0))
+          print("filtered frontier:",re.search(r"INCOMPLETE.*",ft).group(0))
+          PY
+      - name: Exact rational regression
+        run: python3 problems/nandakumar-enclosing-triangle-multiplicity/sims/verify_heptagon_height_cut66.py
