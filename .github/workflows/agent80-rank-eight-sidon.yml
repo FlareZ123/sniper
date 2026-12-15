@@ -1,0 +1,57 @@
+name: Agent80 rank-eight Sidon cap-seven theorem
+on:
+  push:
+    branches: [ci/agent80]
+    paths:
+      - '.github/workflows/agent80-rank-eight-sidon.yml'
+      - 'problems/equal-rank-support-partitions/sims/RankEightSidon80.lean'
+      - 'problems/equal-rank-support-partitions/sims/rank8_sidon80.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/equal-rank-support-partitions/sims
+      - name: Check exact pin
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/equal-rank-support-partitions/sims/RankEightSidon80.lean')" = 9c3a5c54f884937db0f9059389b77c3c5e955d88
+          test "$(git hash-object 'problems/equal-rank-support-partitions/sims/rank8_sidon80.py')" = cf7677cbdadaf6c524066d824ca05e68e01618fc
+      - name: Full exact Python Sidon search
+        run: python3 problems/equal-rank-support-partitions/sims/rank8_sidon80.py
+      - name: Install pinned official Lean distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean compilation and kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/equal-rank-support-partitions/sims
+          lean --version
+          lean -DwarningAsError=true -o RankEightSidon80.olean RankEightSidon80.lean | tee "$RUNNER_TEMP/rank-eight-axioms.log"
+          LEAN_PATH="$PWD" leanchecker RankEightSidon80
+          python3 - "$RUNNER_TEMP/rank-eight-axioms.log" <<'PY'
+          import sys,re
+          s=open(sys.argv[1]).read()
+          rows=re.findall(r"depends on axioms: \[(.*?)\]",s)
+          zero=s.count("does not depend on any axioms")
+          assert len(rows)+zero==15,(rows,zero)
+          allowed={"propext","Classical.choice","Quot.sound"}
+          assert all(set(map(str.strip,r.split(",")))<=allowed for r in rows),rows
+          print("PASS 15 declarations, allowed axioms only, leanchecker")
+          PY
