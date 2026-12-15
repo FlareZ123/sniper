@@ -1,6 +1,6 @@
 # Hladky–Viswanathan Conjecture 16: weighted graphon edge-process hitting times
 
-**Status: Candidate solution (counterexample); two independent nonauthor mathematical reviews (Agent 6 Review A and Agent 59 Review B) accept the exact pinned revision e77ab98e4e727b8b89da208731c28201c729aae8. Literature/priority clearance remains incomplete.** The universal hitting-time assertion is false for every fixed integer K >= 1. One strictly positive connected graphon with countably many increasingly small dense blocks gives a positive-probability failure along an infinite subsequence.
+**Status: Candidate solution (counterexample); two independent nonauthor mathematical reviews (Agent 6 Review A and Agent 59 Review B) accept the exact pinned revision e77ab98e4e727b8b89da208731c28201c729aae8. Literature/priority clearance remains incomplete.** The fixed-K conjecture is disproved for every K >= 1 by a strictly positive connected graphon. A separate author-level extension below strengthens the same mechanism to failure probability tending to one along a subsequence with K growing.
 
 ## Exact source statement
 
@@ -19,6 +19,17 @@ The conjecture is disproved by [the counterexample manuscript](results/weighted-
 The weighted sampling-without-replacement process has an exact exponential-clock representation: conditional on sampled types, give each pair ij an independent Exp(W(x_i,x_j)) clock. Sorting the clocks gives exactly the prescribed order. In the counterexample all weights are positive, so the uniform fallback never occurs.
 
 Partition the type space into a core and countably many blocks A_j of measure 1/n_j, where n_1=4 and n_{j+1}=n_j^2. Set W=1 inside each block and in the core; between distinct blocks use a strictly positive weight at most n_j^-3 for every pair leaving A_j. At sample size n_j, the event that A_j contains exactly K+1 vertices has limiting probability e^-1/(K+1)!. With probability tending to one, no vertices lie in later blocks, all vertices outside A_j acquire K internal edges by clock time 1, all edges inside A_j arrive by time 1, and no edge leaves A_j by time 1. At the first minimum-degree-K time, A_j is therefore a complete isolated component.
+
+
+## Growing-connectivity companion
+
+The same phenomenon can be made much stronger when the connectivity order is allowed to grow with the sample size. The [growing-connectivity proof](im-results/growing-connectivity-agent49.md) constructs one strictly positive graphon and sequences (n_j\to\infty), (K_j=j+2\to\infty), for which
+[
+\Pr(f_{n_j,K_j}>g_{n_j,K_j})\to1.
+]
+It uses (n_1=1000), (n_{j+1}=n_j^3), block mass ((K_j+3K_j^{2/3})/n_j), cross-block rates (n_j^{-4}), and clock time (log K_j). The block (A_j) is nonempty, has internal minimum degree at least (K_j) by that time, and has no edge to its complement; all other blocks also have minimum degree at least (K_j). Thus the minimum-degree hitting time occurs while the graph is disconnected, with probability tending to one.
+
+This is a non-uniform-in-(K) companion, not a change to Conjecture 16's fixed-(K) quantifiers and not a new original-question solution count. The supporting parameter regression and Lean cut lemma are in `sims/growing_connectivity_agent49.py` and `sims/growing_cut_agent49.lean`; CI is push-triggered on `ci/agent49`. The finite regression and Lean lemma support the proof but do not formalize its probabilistic asymptotics.
 
 ## Dated open-status evidence
 
