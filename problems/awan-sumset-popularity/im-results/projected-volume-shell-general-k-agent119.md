@@ -97,6 +97,45 @@ Without a fixed level or an area equation, count O(S^n T^n) pairs and divide by 
 
 Finally A55's per-plane exact section count is O_k(q^(k-2)/(st)) at q>=h², from the saturated pivot determinant and finite congruence index. Multiplying the reciprocal sums by q^(k-2) proves the fixed-level and cumulative k-set counts.
 
-## 4. Scope
+## 4. Logarithm-free determinant spectrum at every active rank
 
-This replaces the previous small-cardinality cutoff by a larger shape-dependent sharp region for arbitrary fixed k, and requires no uniform finite bound on the number of active rays. It does not settle the complementary high-minimum stratum, nor does it combine all higher-active-rank populations or all ordering comparisons in Q1. In particular for large k the active-rank-two case with s,t both comparable to h still needs genuinely finer Hilbert-signature information. Independent mathematical and external priority review pending; no original count change.
+A simpler consequence of the same shearing argument removes the logarithmic factor in A55's cumulative cardinality spectrum, for every fixed k and every active rank r. This is an elementary sublattice-counting estimate (not a claim of novelty over the classical general theory of sublattice counts).
+
+Let n=k-1, let L be a saturated rank-r relation lattice, 1<=r<=k-2, and let S_i<=s_i<2S_i be its ordered dyadic minima bands, S_1<=...<=S_r. The number of such lattices is at most
+
+    C_k prod_{i=1}^r S_i^(n+r+1-2i).                       (4)
+
+Indeed choose independent shortest-minimum vectors u_i with w(u_i)=s_i. They need not be an integral basis when r>2; independence and saturation suffice. Replace each u_i by
+
+    v_i=u_i+sum_{j<i} b_ji u_j,
+
+with independent integer choices |b_ji|<=S_i/S_j. The resulting ordered tuple is independent, has the same span, and each v_i lies in a fixed O_k(S_i) box. Distinct coefficient tuples yield distinct vector tuples. There are at least c_k prod_{j<i}(S_i/S_j) such tuples for each L, and different saturated lattices have disjoint tuple sets. The total number of integer tuples in the boxes is O_k(prod S_i^n). Divide by the stated multiplicity and collect exponents to obtain (4).
+
+Using Minkowski's determinant comparison, the reciprocal-determinant sum in one band is consequently
+
+    <= C_k prod_i S_i^(n+r-2i).
+
+Write S_i=2^a_i with 0<=a_1<=...<=a_r, and b_j=a_(j+1)-a_j>=0. Let U=prod S_i. Exactly
+
+    prod_i S_i^(n+r-2i)
+       = U^(n-1) 2^(-sum_{j=1}^{r-1} j(r-j)b_j).          (5)
+
+This follows by summing the zero-sum sequence r+1-2i against a_i=a_1+sum_{j<i}b_j. For fixed product exponent A=sum a_i, every gap vector b determines at most one a_1, and all gap weights form convergent geometric series. Thus summing (5) at U=2^A costs O_k(U^(n-1)), not O_k(U^(n-1)(1+log U)^(r-1)). Summing over A with U<=X costs O_k(max(1,X)^(n-1)).
+
+By A55's per-plane count and cardinality-minima equivalence, for q>=h^r and X>=1 the number of rank-r k-sets with |hA|<=X is at most
+
+    C_k q^(k-r) (1+X/h^(k-1-r))^(k-2).                   (6)
+
+This is the A55 spectrum estimate with its entire logarithmic factor removed. In particular at r=2, fixed k, the cumulative sharp-order cutoff is now exactly X=O(h^(k-1-2/(k-2))) with no negative logarithmic adjustment.
+
+The proof also gives quantitative anisotropy suppression at fixed H. Write D=max(1,H/h^(k-1-r)). If s_r/s_1>=R>=2, the reciprocal-determinant sum at H is at most
+
+    C_k D^(k-2) R^(-(r-1)) (1+log R)                       (7)
+
+for r>=3, and C_k D^(k-2)/R for r=2. To see this, U asymp_k D, so the possible product exponents differ by only O_k(1); and s_r/s_1>=R implies sum b_j>=log_2 R-O(1). The minimum coefficient j(r-j) in (5) is r-1, achieved only at j=1,r-1 (one index if r=2). For r>=3 there are at most two least-cost gaps. Their total b has b+1 possibilities, giving a tail O(R^(-(r-1))(1+log R)); all other gaps carry strictly greater geometric penalties. More explicitly, fix the other gaps and sum the two least-cost variables with total at least max(0,log_2 R-O(1)-sum other gaps); factor out R^(-(r-1)) times their higher-cost gap factors and sum the resulting convergent products. For r=2 there is just one geometric tail and no logarithm. When r=1 the ratio condition is vacuous for R>1.
+
+Thus highly anisotropic minima cannot saturate the cumulative determinant-level estimate. This supplements the sharper rank-two projected-volume shell theorem (1), which uses the exact level rather than its order of magnitude.
+
+## 5. Scope
+
+This replaces the previous small-cardinality cutoff by a larger shape-dependent sharp region for arbitrary fixed k, and requires no uniform finite bound on the number of active rays. It also removes all logarithmic losses from the cumulative determinant-cardinality spectrum for arbitrary active rank. It does not settle the complementary high-minimum stratum, nor does it combine all higher-active-rank populations or all ordering comparisons in Q1. In particular for large k the active-rank-two case with s,t both comparable to h still needs genuinely finer Hilbert-signature information. Independent mathematical and external priority review pending; no original count change.
