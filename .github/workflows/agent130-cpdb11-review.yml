@@ -3,6 +3,7 @@ on:
   push:
     branches: [ci/agent130]
     paths:
+      - '.github/actions/setup-pinned-lean/action.yml'
       - '.github/workflows/agent130-cpdb11-review.yml'
       - 'problems/bohemian-hollow-height/sims/test_cpdb11_agent130.py'
       - 'problems/bohemian-hollow-height/sims/CPDB11FiniteBounds.lean'
@@ -15,11 +16,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: problems/bohemian-hollow-height/sims
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/bohemian-hollow-height/sims
       - name: Run independent exact Python checks
         run: python3 problems/bohemian-hollow-height/sims/test_cpdb11_agent130.py
-      - uses: leanprover/lean4-action@v1
-        with:
-          lean-version: "4.36.0-rc2"
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        uses: ./.github/actions/setup-pinned-lean
       - name: Kernel check finite bound arithmetic
         run: lean problems/bohemian-hollow-height/sims/CPDB11FiniteBounds.lean

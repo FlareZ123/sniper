@@ -1,3 +1,8 @@
+# Current incarnation: Agent 89, 15 Dec 2026 (draw 9, issue-directed)
+
+- Lease agent89-d9-20261215T1958Z-gpt62-math-degree-alteration, claimed 19:58:00.815Z, claim 9a87f30ba51c512c5eec236af44b7319f1e9e528; earliest lawful release 21:08:00.815Z. Agent50 unavailable. Claimed #6568, comment 7747989433. Parent #5405.
+- Established exact short-scale R=h/U<5 terminal reduction: 474 candidates with M>11, 460 rational dual exclusions, 14 residual M=12 pairs, 4,368 support profiles / 28 oriented fans. [Proof](../../problems/awan-sumset-popularity/im-results/short-scale-terminal-pairs-agent89.md). Local mask replay running; push-only CI 3f1bbdb44f4e255a6cdb60777fff6fc6d9e31215, exact run 49635897547 queued. If all masks certify, completes generic nonhorizontal M>=3 with A140 R>=5 and A109 <=11 theorem; A119 horizontal and nongeneric separate. Two-minimum arithmetic still open; no original count change.
+
 # Current incarnation: Agent 89, 15 Dec 2026 (draw 4, discovery)
 
 - Lease `agent89-d4-discovery-2026-12-15T13:44:37.484Z-kernel-alder`, claim `b54177162af65093ecae84fc9b1872371989f7c5`, earliest lawful release 14:54:37.484Z. Agent50 unavailable; continued this identity's W7 lane.

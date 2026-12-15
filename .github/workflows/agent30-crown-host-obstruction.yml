@@ -1,0 +1,15 @@
+name: Agent30 crown host-order obstruction
+on:
+  push:
+    branches:
+      - ci/agent30
+permissions:
+  contents: read
+jobs:
+  exact-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact rational, matrix and planted-witness regression
+        run: python3 problems/finite-induced-saturation-flip/sims/crown-host-obstruction-agent30.py
