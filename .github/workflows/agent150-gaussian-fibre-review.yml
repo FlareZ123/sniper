@@ -20,4 +20,4 @@ jobs:
         with:
           python-version: '3.12'
       - name: Run deterministic inequality checks
-        run: python -m unittest -v problems/gaussian-visibility-gradient-law/sims/test_fibre_bound_agent150.py
+        run: python problems/gaussian-visibility-gradient-law/sims/test_fibre_bound_agent150.py
