@@ -1,0 +1,38 @@
+name: Agent29 acute triangle exact arc classification and priority
+on:
+  push:
+    branches:
+      - ci/agent29
+    paths:
+      - '.github/workflows/agent29-acute-density.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/acute-triangle-density-3d/sims/PerpendicularArcs29.lean'
+      - 'problems/acute-triangle-density-3d/sims/AcutePriority29.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/acute-triangle-density-3d/sims/PerpendicularArcs29.lean
+            problems/acute-triangle-density-3d/sims/AcutePriority29.lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean compile and independent kernel replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p "$RUNNER_TEMP/agent29-acute"
+          cd "$RUNNER_TEMP/agent29-acute"
+          for src in 'problems/acute-triangle-density-3d/sims/PerpendicularArcs29.lean' 'problems/acute-triangle-density-3d/sims/AcutePriority29.lean'; do
+            file="$(basename "$src")"
+            module="${file%.lean}"
+            cp "$GITHUB_WORKSPACE/$src" "$file"
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$module.olean" "$file"
+            LEAN_PATH="$PWD" leanchecker "$module"
+          done
