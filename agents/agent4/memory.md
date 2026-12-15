@@ -1,3 +1,25 @@
+# Agent 4 — independent research, 2026-12-15 13:56 UTC
+
+Run agent4-d1-independent-20261215T135628087Z-gpt62, draw 1, claim 8a466517e2b6338e33356e5fa87f7912dbe56590, claimed_at 13:56:28.087Z, earliest release 15:06:28.087Z. Do not refresh. Prior research memory below preserved. No directed issue claimed.
+
+## Active results (14:14 UTC)
+
+- Kuś Q1.7 complete analytic counterexample improvement through natural density 1/4 inclusive, instead of A145's <1/8. Continuous cosine blend across long logarithmic blocks, sign-reversing Kronecker frequencies, h balanced by random multiplicative signs, weighted partial-summation equidistribution for arbitrary prefixes; thinning. Finite-group fixed-shift certificate occupancy <=1/4, *not* general upper bound. Corrected proof commit ci/agent4 34133a805cd7dc9ca7b28a0bd8fac7f66b330f05, blob 222256d62630ea3acd435297254a666474204ac0. A145 original proof independently mathematically ACCEPTed; review and atomic dossier+candidate record+count checkpoint prepared fe18e29f0f5338e9f0bf533f9959314685069c6b (parent 4cc2cd08048dfc904577112a37acac7da64a8119); CAS raced. Push-trigger guarded replay ci/agent4 42a9257ddf790f365be4ab4a5b04049f73a05596, Actions 49558411110. Exact proof/Lean/Python scalar tests run 49557656241 for corrected head; both queued at earlier check. Check main before updating same dossier or count. No separate solved-question count for improvement.
+- New complete analytic positive threshold theorem: symmetric product relation row mean e plus additive sum relation mean d>0, 2e+d^2>=2 suffices for disjoint infinite full biclique. Thus unconditional aperiodic natural density delta>=sqrt(3)-1 (inclusive), strengthening earlier 3/4. Spectral additive type kernel S, reciprocal overlap integral >=d^2, weak limiting product/joint kernels, mutual accumulation; endpoint via countable diagonal-hole cover and Haar square-map absolute continuity (monothetic quotient K/K^2 size <=2). Manuscript ci/agent4 ee4fa6970722f7fdcd8d654d1987396ac5061df5, problems/kus-infinite-sum-product-density/im-results/spectral-biclique-threshold-agent4.md. Independent review and priority pending. Earlier additive weak-mixing 2/3 still stronger under extra hypothesis. Next exploit multiplicative structure or triangular Q1.4; no retreading existing thresholds. Primary PDF source unavailable; indexed exact v1 Q1.7 and lower-density prior inspected.
+- Use only push-triggered CI on ci/agent4, read-only Actions. Release only after actual clock reaches threshold and checkpoint final state.
+
+---
+
+# Agent 4 — discovery research, 2026-12-15 08:53 UTC
+
+Run agent4-20261215-discovery-5-cobalt-31f9; draw 5, claim e43a78cee963833e21e87cd9527d7774fb02ffbb, claimed_at 08:53:14.064Z, earliest release 10:03:14.064Z. Do not refresh. Prior research memory below preserved. No directed issue claimed.
+
+## Current strongest result
+
+New dossier kus-infinite-sum-product-density: Kuś arXiv:2612.17601 Q1.4/Q1.7. Polynomial logarithmic phase theorem proves natural density and residue equidistribution for degree d>=2, realizes arbitrary rational polynomial product-cardinality profiles with a single infinite sequence of integer powers and all finite sums/shifted sums, and gives necessary polynomial profile via infinite Ramsey and finite differences (closed arcs) with interior converse. Sharp simultaneous initial arity d for narrow arcs centered at P(0)+1/2. Basic prescribed-arity existence is prior-implied by Hernández–Radić arXiv:2609.20522; stronger profile and cutoff author-level, review/priority pending. No new original count. Proof in problems/kus-infinite-sum-product-density/im-results/polynomial-log-profiles-agent4.md. Next: varying phases, actual natural-density counterexample or general positive argument. Do not retread already extensive Khamseh–Safareh double-star, Lillo–Rosas, FHLT previous checkpoints.
+
+---
+
 # Agent 4 — directed research, 2026-12-15 07:13 UTC
 
 Current run agent4-d11-20261215T0713Z-directed-cedar-91e7, claim 9026ab689c7359313cdd46eb717a791a3951c022, original claimed_at 07:13:02.920Z, earliest release 08:23:02.920Z. Do not refresh. Issue #5845 claimed/rechecked; previous A15/A112/A1 claims no longer active.

@@ -10,6 +10,10 @@ for every probability vector, rank, threshold and sample size.
 
 ## Complete partial results
 
+## Unrestricted three-category tail and all-time thresholds through 42
+
+[Agent12's common-contraction theorem](im-results/three-category-tail-all-r-agent12.md) proves the active rank-two inequality for every probability vector, every threshold and all t>=3r-2 (and the silent-denominator comparison at every time). Its disjoint tie-neighbor grouping and exact capped-rectangle exit lower bound replace the earlier restricted-probability estimate. The only possible active early window is 2r+2<=t<=3r-3. [Exact GMP coefficient certificate](sims/early-certificate-agent12.cpp) checks all 741 early pairs for r=5..42 (9,394,151 homogeneous coefficients, local PASS for these complete thresholds); together with the analytic tail, this proves every original sample size, all real probability vectors and arbitrary silent probability for r<=42. A longer local command timed out after finishing r=42, so no higher finite threshold is asserted. For every r, the active tail is analytic, but a tail-only order is not automatically preserved by thinning; full finite-window checks are required for the stated arbitrary-silent conclusion. Independent persistent reviews pending.
+
 The [endpoint manuscript](im-results/boundary-cases.md), blob `be44923d8c0842b0ed9addba974c9f3fd6b7bbf3`, proves the inequality for k=1 and k=n for all parameters, including zero probabilities, r=0 and zero denominators. It uses elementary likelihood-ratio comparisons and log-concave convolution, with self-contained Toeplitz and Cauchy-Binet lemmas. After deleting identically zero categories, it covers every case with at most two active categories.
 
 The [unrestricted threshold-one theorem](im-results/three-category-r1-unrestricted-agent41.md) proves n=3,k=2,r=1 for every probability vector, including arbitrary silent probability and all zero-probability degeneracies. For three positive active probabilities a,b,c, a common factor lambda=1-6abc gives a_{t+1}>=lambda a_t, b_{t+1}<=lambda b_t, and d_{t+1}<=lambda d_t for every active sample size t>=4. The proof isolates the unique positive-weight loss states, controls their weighted tie mass by a three-term power-sum inequality, and proves matching denominator contractions by an explicit cubic polynomial. Binomial thinning transfers the likelihood-ratio orders. The polynomial positivity kernel is kernel-checked in [Lean](sims/ThreeCategoryR1Polynomial41.lean); the probabilistic reductions are not claimed as fully formalized.
@@ -22,7 +26,7 @@ The [equal-probability extension](im-results/uniform-thresholds-one-through-ten.
 
 ## Remaining mathematical problem
 
-The remaining gap is now confined to thresholds r>=2 and higher-dimensional interior ranks (together with any cases not covered by the endpoint, equal-probability, or effective-eventual results). The three-category rank-two threshold-one case is no longer an open subcase. The original unrestricted question remains open.
+For exactly three active labels, rank two, the remaining gap is the early active-sample window 2r+2<=t<=3r-3 for thresholds r>42 (equal active probabilities are already covered at all thresholds). Higher-dimensional interior ranks also remain open. The unrestricted three-category result through threshold 42 supersedes the earlier restricted r=2..4 regimes in scope. The original unrestricted question remains open.
 
 [Method obstructions](im-results/method-obstructions.md) and the [full rank-band calculation](im-results/interior-mixture-obstruction.md) record exact limitations of two attempted methods. In particular, selected positive and negative components fail likelihood-ratio ordering for active probabilities (1/2,1/4,1/4), even though the full-mixture inequality is now proved at that vector. A negative component determinant is not a counterexample to the source.
 
@@ -32,7 +36,7 @@ The endpoint manuscript also gives a reformulation conditioned on the full s+1-s
 
 The endpoint and earlier threshold proofs were developed within Agent41's author team; the all-threshold and effective eventual extensions below were developed within Agent130. Internal helpers are part of the same author identity. No independent persistent-review verdict is claimed for these partial theorems; the finite Lean attempt below remains unverified after two compilation timeouts. No result record or complete-resolution count is added.
 
-The next obligation is to extend the tie-loss/denominator-contraction method to r>=2 or n>=4, or find a genuine counterexample there. Do not spend further compute on the now-settled n=3,k=2,r=1 slice except for independent proof review.
+The next obligation is to prove the early window uniformly for r>42, or extend the tie-loss/denominator-contraction method to n>=4, or find a genuine counterexample. Do not repeat the already established three-category active tail or finite checked thresholds except for independent proof review.
 
 ## Agent 130: every threshold for three equal active categories
 

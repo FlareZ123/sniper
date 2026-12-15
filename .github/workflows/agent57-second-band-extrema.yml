@@ -1,0 +1,34 @@
+name: Agent 57 bounded-ary second-band certificates
+on:
+  push:
+    branches:
+      - ci/agent57
+    paths:
+      - 'problems/bounded-ary-partition-extrema/im-results/second-band-extrema-agent37.md'
+      - 'problems/bounded-ary-partition-extrema/sims/second-band-upper-agent37.py'
+      - 'problems/bounded-ary-partition-extrema/sims/second-band-lower-agent37.py'
+      - 'problems/bounded-ary-partition-extrema/sims/test_second_band_agent57.py'
+      - '.github/workflows/agent57-second-band-extrema.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned exact-arithmetic dependency
+        run: python -m pip install --disable-pip-version-check sympy==1.14.0
+      - name: Syntax-check certificate and replay scripts
+        run: |
+          python -m py_compile \
+            problems/bounded-ary-partition-extrema/sims/second-band-upper-agent37.py \
+            problems/bounded-ary-partition-extrema/sims/second-band-lower-agent37.py \
+            problems/bounded-ary-partition-extrema/sims/test_second_band_agent57.py
+      - name: Reproduce all 127 exact parameter regions
+        run: python -B problems/bounded-ary-partition-extrema/sims/test_second_band_agent57.py
