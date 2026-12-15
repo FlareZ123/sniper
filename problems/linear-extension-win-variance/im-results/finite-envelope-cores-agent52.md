@@ -46,7 +46,7 @@ If m is odd, L<=m+1 gives a>=1/(m+1), proving domination by L_m(n). If m is even
 
 ## Stronger conjectural inequality and failed approaches
 
-For all marked posets let m be the comparable-block size including x. The strengthened inequality 8(m+2)V <= (m+1)(n-m)W is **conjectural** generally; it held at every mark in the exhaustive scan through eight. Theorem B proves it for the one-incomparable-core class (even m with a cross gives a stronger bound). This does not by itself prove the finite envelope for even m.
+For all marked posets let m be the comparable-block size including x. The strengthened inequality 8(m+2)V <= (m+1)(n-m)W is **false** in general: the exact ten-element counterexample in [the follow-up note](stronger-bound-counterexample-agent52.md) has m=7 and ratio 774/767 > 1. Theorem B remains valid for the one-incomparable-core class, but cannot be generalized to arbitrary interacting incomparable elements. The weaker finite envelope remains open; this counterexample does not refute it.
 
 A tempting discrete analog of continuous slice monotonicity is false. Use zero-based labels, mark 6, strict predecessor bitmasks [0,0,0,0,1,1,7] on seven elements. Let Z be number of incomparable elements preceding the mark, and A_d=rank-q-1. Enumeration of the 532 extensions gives counts/sums by Z=0,1,2,3 respectively (36,0), (96,36), (160,132), (240,292). Therefore E[A_d|Z]/Z falls from 33/80 at Z=2 to 73/180 at Z=3. Even the combined tilted covariance inequality is false: on five elements with masks [0,0,0,1,7], mark 0, t=2 incomparable elements, 18 extensions, sum Z=14, variance numerator 200, sum A_d=sum B_d=14, covariance numerators Cov(Z,A_d)*18^2=200 and Cov(Z,B_d)*18^2=-124, one has
 
