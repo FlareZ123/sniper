@@ -1,0 +1,23 @@
+name: Agent 55 triangular determinant exclusions
+on:
+  push:
+    branches:
+      - ci/agent55
+    paths:
+      - '.github/workflows/agent55-surplus-two-triangular.yml'
+      - 'problems/khamseh-safareh-double-star-ramsey/sims/surplus_two_triangular55.cpp'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/khamseh-safareh-double-star-ramsey/sims
+      - name: Compile and replay exact determinant certificate
+        run: |
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/khamseh-safareh-double-star-ramsey/sims/surplus_two_triangular55.cpp -o /tmp/triangular55
+          /tmp/triangular55
