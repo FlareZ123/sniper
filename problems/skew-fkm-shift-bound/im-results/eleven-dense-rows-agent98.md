@@ -37,7 +37,7 @@ For q>=100, each of 64/q^2, 16/q^2 and 8064/(5q^4) is at most q/(q+2)^2 (the cor
 For the first edge, e_1<=100/289 and E_1<=10/23, so e_1E_1<=1000/6647. For i>=2,
 e_i<=q/(q+0.7)^2<=10000/1014049.
 The larger block width is at least qp_i and p_i>=100, giving
-E_i<=x_i/(qp_i-x_i-1)<=3/997<1/90.
+E_i<=x_i/(qp_i-x_i-1)<=1/300<1/90.
 Every partition load is consequently bounded by the sum of singleton edges, and
 rho<=100/289+9(10000/1014049)<7/16,
 tau<=1000/6647+9(10000/1014049)/90<1/6.
