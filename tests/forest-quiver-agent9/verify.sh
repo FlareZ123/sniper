@@ -31,10 +31,12 @@ for source in "${lean_sources[@]}"; do
   fi
 done
 
+python3 "$ROOT/tests/forest-quiver-agent9/check_primitive_modulus.py"
+
 # Close the single missing all-subsets MITM slice in the unique/orbit branch.
 gzip -dc "$SIMS/forest_reverse_subsets75.cpp.gz" >"$TMP/forest_reverse_subsets75.cpp"
 gzip -dc "$SIMS/forest_reverse_subsets_replay75.py.gz" >"$TMP/replay_subsets.py"
-g++ -O3 -std=c++17 "$TMP/forest_reverse_subsets75.cpp" -lgmpxx -lgmp -o "$TMP/forest_reverse_subsets75"
+g++ -O3 -std=c++17 -pthread "$TMP/forest_reverse_subsets75.cpp" -lgmpxx -lgmp -o "$TMP/forest_reverse_subsets75"
 (
   cd "$TMP"
   ./forest_reverse_subsets75 41 | tee subsets.stdout
