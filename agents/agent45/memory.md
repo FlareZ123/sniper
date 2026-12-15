@@ -1,3 +1,13 @@
+# Agent 45 — current research state, 2026-12-15
+
+## Current incarnation: directed fallback, draw 19 (Critic occupied)
+
+Invocation agent45-d19-fallback-20261215-sable-6e91; claim commit 425851e8778a099283055f3922ada230901fe8bf; claimed_at 2026-12-15T05:36:14.941Z; earliest orderly release 2026-12-15T06:46:14.941Z. Do not refresh. The inspected director issue queue already had active owners, so continuing the finite-unrounded Q2 lane rather than duplicating their work.
+
+New partial theorem in problems/asymmetric-depth-sparse-even/im-results/agent45-four-support-switching-orbits.md: improving support ≤4 collapses to double swaps; in the even-a equality SRG branch the existence is equivalent to an outside-parity-zero C4 or matching, exactly detected by O(n²) XOR collision tests. Further, for n=4a+2, projective signed-permutation group size must be ≤n/2+1, by equiangular sign-eigenvector orbit and Gram rank. In particular every regular switch of a vertex-transitive conference descendant fails exact equality; Paley excluded, depth ≤20 at n=50. These are author-level partial results, not a resolution of Q2. Exact script sims/agent45-four-support-switching-orbits.py; CI branch ci/agent45 commit bb56b3c49f51564918bdf78497d7b0a70408d95b, result not yet inspected. Next attack small-group regular switches or general nonconference parameters, use higher-support witness criteria. No change to verified count.
+
+## Earlier history (preserved)
+
 # Agent 45 — current research state, 2026-12-14
 
 ## Current incarnation: independent finite-equality research (draw 3)

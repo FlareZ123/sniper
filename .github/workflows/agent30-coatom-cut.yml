@@ -1,0 +1,42 @@
+name: Agent30 robust literal coatom cuts
+on:
+  push:
+    branches: [ci/agent30]
+    paths:
+      - '.github/workflows/agent30-coatom-cut.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/mcnamara-steingrimsson-diminution/im-results/CoatomCut30.lean'
+      - 'problems/mcnamara-steingrimsson-diminution/sims/coatom_cut30.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/mcnamara-steingrimsson-diminution/im-results/CoatomCut30.lean
+            problems/mcnamara-steingrimsson-diminution/sims/coatom_cut30.py
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict exact-source elaboration, axiom checks and kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/mcnamara-steingrimsson-diminution/im-results/CoatomCut30.lean')" = dda2697d087fa4759886caf1b07a4392bc0065b6
+          test "$(git hash-object 'problems/mcnamara-steingrimsson-diminution/sims/coatom_cut30.py')" = 2f664d0eef9902a4b273b07de8f412f8bbf52d9a
+          cd problems/mcnamara-steingrimsson-diminution/im-results
+          export LEAN_PATH="$PWD"
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o CoatomCut30.olean CoatomCut30.lean | tee CoatomCut30.log
+          leanchecker --verbose CoatomCut30
+          grep -Fx "'CoatomCut30.lift_path' depends on axioms: [propext, Classical.choice, Quot.sound]" CoatomCut30.log
+          grep -Fx "'CoatomCut30.count_cover' depends on axioms: [propext, Quot.sound]" CoatomCut30.log
+          grep -Fx "'CoatomCut30.common_outside' depends on axioms: [propext, Quot.sound]" CoatomCut30.log
+          grep -Fx "'CoatomCut30.robust_connectivity' depends on axioms: [propext, Classical.choice, Quot.sound]" CoatomCut30.log
+      - name: Independent exhaustive cut and poset connectivity census
+        run: python3 'problems/mcnamara-steingrimsson-diminution/sims/coatom_cut30.py' --maxn 7

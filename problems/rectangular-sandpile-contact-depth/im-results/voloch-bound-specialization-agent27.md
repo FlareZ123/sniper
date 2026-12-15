@@ -21,7 +21,7 @@ e0)), hence the discriminant is not a square in (mathbb F_p(w)). The polynomial 
 
 ## Sharper application after the isogeny
 
-The exact factorization in `isogeny-line-reduction-agent27.md` maps the contact curve through the degree-two torus isogeny
+The exact factorization in `isogeny-line-reduction-agent27.md` maps the contact curve through the translated degree-two torus isogeny
 [
 (z,w)=(S/T,-TS)
 ]

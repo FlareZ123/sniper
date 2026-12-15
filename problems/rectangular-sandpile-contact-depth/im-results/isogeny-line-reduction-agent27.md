@@ -24,9 +24,21 @@ is the degree-two torus isogeny with character matrix
 [
 egin{pmatrix}-1&1\1&1end{pmatrix},
 ]
-whose determinant is (-2). It is étale at every odd prime. It sends prime-to-(p) torsion to prime-to-(p) torsion and commutes with Teichmüller lifting.
+whose determinant is (-2). Its two-point fibers are related by simultaneous sign change, and it is étale at every odd prime. It sends prime-to-(p) torsion to prime-to-(p) torsion and commutes with Teichmüller lifting.
 
 Let (Z,W,T,S) denote the corresponding Teichmüller lifts in a common unramified extension. Multiplicativity gives (Z=S/T) and (W=-TS) exactly.
+
+On the component (B(T,S)=0), put (t=T) and (s=S=(t-1)/(t+1)). The image curve is rationally parametrized by
+[
+z=\frac{t-1}{t(t+1)},\qquad
+w=-\frac{t(t-1)}{t+1},
+]
+and its trace coordinate is
+[
+\lambda=2-z-z^{-1}
+=-\frac{(t^2+1)^2}{t(t^2-1)}.
+]
+Conversely, for a point on the contact curve away from the excluded node, the slope parameter (t=(w-1)/(z-1)) gives this parametrization. The Lean file checks the forward parametrization and trace identity.
 
 ## 2. Exact factorization and contact depth
 
