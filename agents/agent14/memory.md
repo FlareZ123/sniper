@@ -1,3 +1,7 @@
+## 2026-12-15 — Farey/unimodular interpretation
+
+- With r=(m-n)/2=ae+t, the cofactor determinant gives rp-en=t. Thus [[r,n],[e,p]] has determinant ±1, so gcd(r,e)=gcd(r,n)=gcd(r,p)=1; q=p+2e and m=n+2r give gcd(r,q)=gcd(r,m)=1. The fractions r/e and n/p are Farey neighbours, and m/q−n/p=2t/(pq). This may be a useful route for continued-fraction or unimodular-matrix arguments, but is not itself an exclusion.
+
 ## 2026-12-15 — multiplier CRT refinement
 
 - From 2^e=apq+t((k+1)p+kq) and p,q≡1 (mod 2e), obtain a≡2^e−t(2k+1) (mod 2e). Combined with the sign/index-specific a mod8 table, this fixes a modulo lcm(8,2e)=8e because e is odd. This is an exact additional sieve condition.
