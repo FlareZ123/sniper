@@ -2,6 +2,8 @@
 
 Author-level exact companion theorem, independent review pending. This uses the inherited thirteen-line reduction, the [no-five-high-match theorem](five-time-modular-gram-agent10.md), and the [mixed five-time coupling method](sixteen-high-mixed-coupling-agent10.md).
 
+**Current frontier:** [six-time and repeat-direction theorem](six-time-no-six-high-agent10.md) closes both remaining H15 profiles analytically, leaving five triples. The seven-triple result below records the earlier checkpoint, not a current unresolved H15 obligation.
+
 ## 1. Weighted row Gram and the five-match obstruction
 
 For actual slices indexed by t, put q_t=4 at a high slice and q_t=4+d_t at a low slice of deficit d_t. Every transverse position lies in at most q_t parallel rows at t. Embed each row label as a one-hot vector of dimension q_t (pad unused labels), subtract its coordinatewise mean 1/q_t, and concatenate all 17 centered vectors. The resulting real Gram matrix has rank at most sum_t(q_t-1), and off-diagonal entries

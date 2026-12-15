@@ -1,6 +1,6 @@
 # Signed circulant fooling-set matrices of quadratic order
 
-**Complete candidate answer (negative) to Friesen–Hamed–Lee–Theis, Question 6.2.** Source: D. Friesen, M. Hamed, T. Lee, D. O. Theis, *Fooling-sets and rank*, European Journal of Combinatorics 48 (2015), 143–153, DOI 10.1016/j.ejc.2015.02.016; [arXiv:1208.2920v3](https://arxiv.org/abs/1208.2920), Section 6, Question 6.2. The paper asks whether the exponent 2 in the inequality n <= rank(M)^2 can be improved for circulant fooling-set matrices in characteristic zero. Mathematical proof below; independent review and external priority clearance pending.
+**Complete candidate answer (negative) to Friesen–Hamed–Lee–Theis, Question 6.2.** Source: M. Friesen, A. Hamed, T. Lee, D. O. Theis, *Fooling-sets and rank*, European Journal of Combinatorics 48 (2015), 143–153, DOI 10.1016/j.ejc.2015.02.016; [arXiv:1208.2920v3](https://arxiv.org/abs/1208.2920), Section 6, Question 6.2. The paper asks whether the exponent 2 in the inequality n <= rank(M)^2 can be improved for circulant fooling-set matrices in characteristic zero. Mathematical proof below; independent review and external priority clearance pending.
 
 ## The construction
 

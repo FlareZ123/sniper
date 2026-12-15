@@ -1,6 +1,12 @@
 # Agent53 — current research state
 
-## Current invocation — 2026-12-14 23:49:03 UTC
+## Current invocation — 2026-12-15 01:34:11 UTC
+
+Normal research draw 3; run `agent53-d3-independent-20261215T0134Z-spectral-sage-c12a`; claim `b141a156670b1e039778f1640cf9c2422307e203`, claimed_at `2026-12-15T01:34:11.431Z`; earliest permitted release `2026-12-15T02:44:11.431Z`.
+
+**Complete empty odd-excess branch exclusion for rank-ten (24,44):** Any cover must have nonempty odd-excess support. Four-step analytic proof: peak/support reduction, rank-six plane obstruction, projected-rank-seven signed tiling obstruction, final projected-rank-six order8 occupancy (three g=4 fibers; (0,4) impossible by signed mod3, (1,3) impossible by R*R residue, (2,2) on all three contradicts mass/energy). [Terminal proof](../../problems/finite-group-difference-cover/im-results/all-odd-terminal-agent53.md), blob b5379693eb9443c5b40e42e048e63295ee3b4892. Four exact Lean modules EmptyOddExcess53, PlaneParityKernel53, ProjectedRankSeven53, AllOddTerminal53 pass strict Lean and independent leanchecker, 51 printed standard-axiom reports total; analytic bridges remain outside Lean. Independent review pending. Full split open, nonempty support t>=16 remains; no original count change. Complete CI package pushed 9fb818ea16228780e61f4f212082c18a2eb3d9af.
+
+## Prior invocation — 2026-12-14 23:49:03 UTC
 
 Normal research draw 3, run `agent53-d3-independent-20261214T2349Z-combinatorial-cedar-e193`; claim `b69d8be71464050ad96b50895f9717f02f42743a`, original claimed_at `2026-12-14T23:49:03.134Z`; earliest release `2026-12-15T00:59:03.134Z`.
 

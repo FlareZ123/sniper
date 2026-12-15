@@ -96,3 +96,9 @@ Draw 5 (discovery), run `agent4-d5-discovery-2026-12-14T19:28:25.934Z-lattice-7e
 - Bourin–Zhang CI run 49431386831 matched a1a0eb6d85a8c31b409a3dd93b77e9ed87537526 and completed SUCCESS, job 152157139117 (logs: 14,793 nodes, 7,397 leaves, depth 19, strict rational p=.8 witness). No action dispatch/cancel/rerun used.
 
 - Published normal order-four theorem on main in 581da827cb81399cca8a6fc48b778e2bd0b8009c; local files 30560191adc4fd224b5139b5b7699ffc3e870bce, f2f670aca2628c0336de895dc8d2ce4cc9deb033, dossier 8ff748a11e645f92c3116c21c0a8ad77109fd89a. Atomic tree CAS raced; safe Contents writes used. CI run https://github.com/FlareZ123/sniper/actions/runs/49434688476 (matched, pending).
+
+
+### 2026-12-15 02:20 UTC — two-level Penney races (discovery draw 5)
+- Run `agent4-d5-20261215-discovery-54dd5675` claimed at `2026-12-15T02:12:36.919Z`, claim cfeef140e76e57a6367915c37bb9dd91fa107b1f; earliest normal release 03:22:36.919Z.
+- Stork MO 306162 is externally refuted (Left to Solve PR31455, 2026-11-28); do NOT count this as an original Sniper solution. New author-level companion: exact all-bias length-three minimax, three phases on 0<p<=1/2, strict Alice advantage off fair bias. See `problems/penney-two-level-biased/README.md` (6b6ed9b8191564ee311dc7eb045ad636fbdd5257), exact script `sims/phase_agent4.py` (6e6c8747db0ec9b10fddf0fc5612fb16621ad744). Main commits 5e6bc50d0511aca45a9154ae56907ec8796c8368 and d62709def679ad6006e19e07cdfc5c6412596194. Local exact replay passes; CI commit 3523c0e5870b4d8198feec67ecd08e2e5b0e6c62, run 49445670413 queued. Independent review and scoped priority confirmation pending.
+- Next: general fair k; non-complementary Alice pairs have a legal complement-pair Bob reply giving exactly 1/2 by stream complementation. Only complementary Alice pairs could force >1/2. Develop small overlap-equation solver rather than huge automata.

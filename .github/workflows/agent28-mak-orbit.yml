@@ -1,0 +1,90 @@
+name: Agent28 exact MAK q360 orbit cover
+on:
+  push:
+    branches: ['ci/agent28']
+    paths:
+      - '.github/workflows/agent28-mak-orbit.yml'
+      - 'problems/mahonian-positive-representations/sims/mak_shell_orbit_agent28.py'
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: problems/mahonian-positive-representations/sims
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/mahonian-positive-representations/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy sympy
+      - run: python -u mak_shell_orbit_agent28.py check
+      - run: |
+          set -euo pipefail
+          for q in 0 24 48; do
+            d="$RUNNER_TEMP/regression-$q"
+            mkdir -p "$d"
+            python -u mak_shell_orbit_agent28.py run "$q" 1 0 "$d/shard-0.txt"
+            python -u mak_shell_orbit_agent28.py aggregate "$q" 1 "$d" | tee "$d/summary.txt"
+            case "$q" in
+              0) expected='{0: 1}' ;;
+              24) expected='{}' ;;
+              48) expected='{48: 10}' ;;
+            esac
+            grep -Fx "CANDIDATE COUNTS $expected" "$d/summary.txt"
+            grep -Fx 'ALL CANDIDATES IDENTIFIED WITH PROVED ALL-ORDER LAWS' "$d/summary.txt"
+          done
+  shell:
+    needs: regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/mahonian-positive-representations/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy sympy
+      - run: |
+          set -euo pipefail
+          python -u mak_shell_orbit_agent28.py run 360 8 ${{ matrix.shard }} "$RUNNER_TEMP/shard-${{ matrix.shard }}.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q360-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/shard-${{ matrix.shard }}.txt
+          if-no-files-found: error
+  aggregate:
+    needs: shell
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/mahonian-positive-representations/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy sympy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: q360-shard-*
+          path: ${{ runner.temp }}/q360
+          merge-multiple: true
+      - run: |
+          set -euo pipefail
+          python -u mak_shell_orbit_agent28.py aggregate 360 8 "$RUNNER_TEMP/q360" | tee "$RUNNER_TEMP/q360/summary.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q360-complete-packet
+          path: ${{ runner.temp }}/q360/
+          if-no-files-found: error
