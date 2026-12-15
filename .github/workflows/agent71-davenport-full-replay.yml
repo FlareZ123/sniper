@@ -13,7 +13,7 @@ env:
   SOURCE_REVISION: 07eaea87b75391ff2e2364a2cd676a671c8ea539
 jobs:
   replay:
-    name: \${{ matrix.lane }} rows \${{ matrix.start }}-\${{ matrix.end }}
+    name: ${{ matrix.lane }} rows ${{ matrix.start }}-${{ matrix.end }}
     runs-on: ubuntu-latest
     timeout-minutes: 55
     strategy:
@@ -44,7 +44,7 @@ jobs:
       - name: Checkout frozen source revision under test
         uses: actions/checkout@v4
         with:
-          ref: \${{ env.SOURCE_REVISION }}
+          ref: ${{ env.SOURCE_REVISION }}
           path: source
           persist-credentials: false
           sparse-checkout: |
@@ -53,11 +53,11 @@ jobs:
       - uses: ./.github/actions/setup-pinned-lean
       - name: Download and verify immutable source artifact
         env:
-          GH_TOKEN: \${{ github.token }}
-          ARTIFACT: \${{ matrix.artifact }}
-          ZIP_SHA: \${{ matrix.zip }}
-          PAIR_SHA: \${{ matrix.pairs }}
-          DIRECT_SHA: \${{ matrix.direct }}
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ matrix.artifact }}
+          ZIP_SHA: ${{ matrix.zip }}
+          PAIR_SHA: ${{ matrix.pairs }}
+          DIRECT_SHA: ${{ matrix.direct }}
         shell: bash
         run: |
           set -euo pipefail
@@ -70,27 +70,22 @@ jobs:
           printf '%s  %s\n' "$DIRECT_SHA" "$RUNNER_TEMP/inputs/direct-domains.out" | sha256sum -c
       - name: Run strict kernel replay for every row in shard
         env:
-          START: \${{ matrix.start }}
-          END: \${{ matrix.end }}
-          COUNT: \${{ matrix.count }}
+          START: ${{ matrix.start }}
+          END: ${{ matrix.end }}
+          COUNT: ${{ matrix.count }}
         shell: bash
         run: |
           set -euo pipefail
           cp agents/agent71/research/run_full_replay71.py source/problems/davenport-c6-rank4/sims/
           cd source/problems/davenport-c6-rank4/sims
           python3 -m pip install --disable-pip-version-check numpy
-          python3 run_full_replay71.py \
-            --direct "$RUNNER_TEMP/inputs/direct-domains.out" \
-            --pairs "$RUNNER_TEMP/inputs/pair-domains.txt" \
-            --start "$START" --end "$END" --expected-count "$COUNT" \
-            --source-revision "$SOURCE_REVISION" \
-            --output "$RUNNER_TEMP/results"
+          python3 run_full_replay71.py --direct "$RUNNER_TEMP/inputs/direct-domains.out" --pairs "$RUNNER_TEMP/inputs/pair-domains.txt" --start "$START" --end "$END" --expected-count "$COUNT" --source-revision "$SOURCE_REVISION" --output "$RUNNER_TEMP/results"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: davenport-c10-full-replay-\${{ matrix.lane }}-\${{ matrix.start }}
+          name: davenport-c10-full-replay-${{ matrix.lane }}-${{ matrix.start }}
           path: |
-            \${{ runner.temp }}/results
+            ${{ runner.temp }}/results
             source/problems/davenport-c6-rank4/sims/join2-generated
           if-no-files-found: warn
           retention-days: 30
