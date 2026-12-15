@@ -1,0 +1,32 @@
+name: Agent 114 guarded checkpoint publication
+on:
+  push:
+    branches: ['ci/agent114']
+    paths: ['.github/workflows/agent114-publish-20261215.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent114'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '5f2860e6d736586fb8f3238b9216a5aa0bcedff3'
+          AGENT: 'agent114'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent114-d19-fallback-2026-12-15T20:03:27.973Z-gpt62-math'
+          CLAIMED_AT: '2026-12-15T20:03:27.973Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{}'
+        run: python3 scripts/publish_research_checkpoint.py
