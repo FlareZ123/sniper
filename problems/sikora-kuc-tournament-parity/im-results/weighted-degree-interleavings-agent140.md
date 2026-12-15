@@ -43,3 +43,17 @@ In the optimizer-free version relative weighted tail handles local edits and pro
 The contradiction construction was available if no uniform epsilon,C existed, proving the stated uniform existence including the exact case. No claim is made about arbitrary expected L1 stochastic perturbations (support version here suffices), or about weighted degree defined by DEFECT MASS rather than the sum of full neighboring mark rates. In particular one-sided light blocks with unbounded possible target identities may fail both the O(m) mark count and the weighted full-neighbor rate condition. This theorem advances the structural subclass, not the remaining private-target transfer.
 
 Credit: A123 weighted factorial/sparse tail and bounded local decoder robustness; A140 companion arbitrary pair-specific regular-point/box and relative threshold lemmas. The new ingredient is the weighted-degree identity, compact exploration of positive-rate paths with finite-degree limits, and bounded-overlap selection even at tiny high-degree hubs. Proof is analytic, no new finite replay claimed.
+
+
+## 4. Superlinear mark counts under weighted incidence control
+
+The mark-count hypothesis can be replaced by two directly testable assumptions: for fixed positive delta, alpha_0, M,
+
+    sum_(i:lambda_i>=delta) lambda_i >= alpha_0*m,
+    sum_i lambda_i deg(i) <= M*m.
+
+Retain the upper rate bound L and the full-neighbor rate bound R_c. The same uniform conclusion, including either robustness variant, holds with constants depending on delta,alpha_0,M,L,R_c and the perturbation parameters; the total number of positive-rate marks need not be O(m) (each network still finite).
+
+Proof: choose eligible roots of rate >=delta, hence at least alpha_0*m/L roots. The weighted incidence inequality is exactly the estimate used in Section 1 to bound the number of rate>=h vertices of degree>N by M*m/(h*N). Reverse path counts use R_c/h and do not use the total mark count. Sections 2 and 3 then give linearly many disjoint finite explored sets, fixed local type, and total rate O(k) on their union. In the box case only those k boxes are used. In the witness case the preliminary successes counted are the k selected trials, never all marks of the network. The observable event that at least c*k retained isolated components have the two assignments still has the same positive probability: it contains the event that at least c*k of these k trials survive. The conditional anti-concentration uses only that many independent local choices, irrespective of how many other active components or empty marks exist. Independent activation flags are available for any finite graph. Thus the sole other apparent use of the mark count in Section 3 (a global bound on the number of components) is unnecessary; the upper bound k on counted trials suffices. This proves the claimed extension. 
+
+For example, one can retain a mesoscopic family of linear total rate alongside arbitrarily many tiny-rate peripheral marks. The condition controls rate-weighted incidence rather than their raw count. It does NOT allow an arbitrary fixed-rate root with diverging ordinary degree on a positive fraction of the root family: such a family may violate weighted incidence control. Neither condition follows merely from a bound on total actual edge defect mass.
