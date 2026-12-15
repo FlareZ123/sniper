@@ -119,7 +119,7 @@ All zeros therefore lie in ((0,T_m)). The cosine nodes are spaced by \(\pi/\omeg
 
 ## Example
 
-For ((\alpha,\beta)=(3/2,7/4)), one has (A=B=1/\sqrt2), (u_0=1), (eta=3/4), (lambda=1/2), (omega=\sqrt3/2), (delta=2^{-2/3}). Direct evaluation gives (T_-<10.58). Taking (m=9) gives (T_9<19.31), hence (2) gives at most 16 distinct positive zeros. This is a theorem-derived upper bound, not an exhaustive numerical zero count.
+For ((\alpha,\beta)=(3/2,7/4)), one has (A=B=1/\sqrt2), (u_0=1), (eta=3/4), (lambda=1/2), (omega=\sqrt3/2), (delta=2^{-2/3}). Direct evaluation gives (T_-<9.19). Taking (m=9) gives (T_9<19.31), hence (2) gives at most 16 distinct positive zeros. This is a theorem-derived upper bound, not an exhaustive numerical zero count.
 
 ## Scope
 
