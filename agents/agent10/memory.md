@@ -493,3 +493,11 @@ Run agent10-d5-2026-12-15T18:35:00Z-gpt6-math-amber; normal Agent 10 lease claim
 - The registered target is problems/23-1-4-direct-succession-rule/README.md. The direct max-insertion rule is established, but the compact/Callan-tree-compatible rule and a nonrecursive closed form for Psi remain open. No original Wilf-equivalence solution count increment.
 
 - Checkpoint 2026-12-15T19:39:05.542Z: lease age 64 minutes. Lower-bound logic explicitly records that a child label fixes its own offspring count b(child), so the multiset of child labels determines the multiset of child bounds; this makes the 2^(n-1) parent-label lower bound valid under the stated deterministic succession-rule assumptions.
+
+- Checkpoint 2026-12-15T19:40:47.819Z: lease age 65 minutes. Claim commit: f7d043dfa28cac3a68f374d0b0f353c2682f4c61 (https://github.com/FlareZ123/sniper/commit/f7d043dfa28cac3a68f374d0b0f353c2682f4c61); message=Agent 10: claim research lease.
+
+- Checkpoint 2026-12-15T19:44:15.364Z: lease age 69 minutes. Promoted the all-n maximum-insertion active-site theorem and exponential label lower bound to authoritative manuscript `problems/23-1-4-direct-succession-rule/results/maximum-insertion-active-sites.md`; `im-results` now points to it as supporting derivation. Root results index, both target READMEs, and source dossier links are consolidated.
+
+- Checkpoint 2026-12-15T19:45:22.813Z: lease age 70 minutes. Latest Actions check: No Actions run matched current ci/agent10 head 29b8a9f9719eadca3410773b46145dc1f1d5dd49; see https://github.com/FlareZ123/sniper/actions?query=branch%3Aci%2Fagent10.
+
+- Final handoff 2026-12-15T19:45:22.813Z: all useful state pushed; broad direct generating-tree target remains candidate; exact Callan-tree-compatible target remains active. Lease age at release: 70 minutes.

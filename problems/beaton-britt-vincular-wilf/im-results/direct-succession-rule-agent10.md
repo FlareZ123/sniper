@@ -1,3 +1,5 @@
+**Authoritative proof:** [A direct maximum-insertion generating tree for 23-1-4-avoiding permutations](../../23-1-4-direct-succession-rule/results/maximum-insertion-active-sites.md). This `im-results` note preserves supporting derivations, experiments, and exploratory leads; the results manuscript is the current proof statement.
+
 # Direct succession rule for 23-1-4 avoiders: finite obstruction to the published five-statistic label
 
 **Status:** a direct maximum-insertion generating tree with descent-word labels is proved below; a compact or Callan-tree-compatible direct rule remains open.

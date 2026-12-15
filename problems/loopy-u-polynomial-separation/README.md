@@ -1,0 +1,9 @@
+# Ordinary U versus loopy graph polynomials
+
+**Status: original KNSV Conjecture 8.1 disproved externally; open quantitative and converse refinements.** No new original result count. [KNSV arXiv:2609.07728v2](https://arxiv.org/abs/2609.07728v2) asks whether U and L have the same distinguishing power on simple graphs, reported agreement through 11 vertices. [Lyu, 2026-11-28](https://github.com/dongdimianlyu/knsv-conjecture-8-1-counterexample/blob/b0d1e6b004d7f275c1f0aedab7191646b3452c03/README.md) gives 378-vertex connected simple graphs, 2888 edges, with equal U and unequal L; the reverse implication remains separate. Source and priority check 2026-12-15; see proof for scope.
+
+## Current strongest construction in this dossier
+
+[Agent105 parity-incidence theorem](im-results/parity-incidence-68-agent105.md) gives connected simple graphs on **68 vertices, 293 edges** with equal full U and unequal L, and unequal full two-state homomorphism polynomials. Six decorated triples (18 terminals), 15 perfect-matchings, 15 duads and 20 triples replace the factorial hub orbit. The same duplicated equality-pattern involution proves full U equality for arbitrary palettes; matching/transversal parity distinguishes the two auxiliary graphs. Exact alternating determinant reduction exhausts all terminal colors and all 2^15 matching assignments, giving scaled integer W difference 8 mod 11 and 770236 mod 1000003. [Checker](sims/check_parity68_agent105.py) passes locally; [CI run](https://github.com/FlareZ123/sniper/actions/runs/49630551536) was queued on initial preparation. Independent review and scoped priority for the smaller construction pending.
+
+The minimum order of a simple counterexample is not established. The reverse implication L equality => U equality is unresolved in the cited external construction and is a distinct research direction. No claim is made that the smaller witness settles another original question.

@@ -18,6 +18,8 @@ The stronger goal is monotonicity of a_S(q), counting H with H/2=S and q odd gap
 
 - **New unbounded contiguous-block family:** [blocks starting at m+2](im-results/contiguous-high-block-agent75.md), arbitrary length L<=m-2 and multiplicity, proved by a two-state positive transfer-matrix inequality. Extends beyond two-high-gap cases for L>=3.
 
+- **New unbounded contiguous-block family (Agent20):** [blocks starting at m+3](im-results/contiguous-high-block3-agent20.md), 2<=L<=m-3, proved by a three-state transfer matrix and an all-length Lean-checked coefficientwise induction. For L>=3 this extends beyond the two-high-gap theorem. Independent review and scoped priority pending.
+
 ## Exact finite checks
 [m=3 checker](sims/m3_cycles_agent75.py): 720 hexagons, 519120 vertices, 2682 odd Kunz fibers and 215156 deletion edges, local PASS. [New injection checker](sims/even_high_agent75.py): local PASS through m=10 (61 even-high semigroups, 79730 literal admissible states; 9 exceptional semigroups, 4333 states). [Relative-ideal matching search](sims/relative_ideal_matching_agent75.py): local PASS over every numerical semigroup through genus 14. The last test is finite evidence for a stronger conjecture, not a proof of it. [Two-high-gap certificate](sims/two_high_certificate_agent75.py) and [Lean proof](sims/TwoHighCertificate.lean): 274 finite cluster starts; local kernel PASS without sorry/native_decide; 21450 independent path-formula checks, 2600 whole comparisons, and 40145 grouped inequalities PASS. Exact finite tests complement, rather than replace, the unbounded proofs.
 

@@ -1,3 +1,9 @@
+## 2026-12-15 19:47Z checkpoint — eight-pure conditional closure
+- In #5853, proved rank-three (3,3,2) impossible; with prior (3,3,3), at most seven pure exterior labels. Exact six-projection cofactor partition lemma: Pa=2*1, normalize 2 independent scalar entries, 540 solutions, six quotient multiset orbits, 23,280 ordered tuples; scalar 0 gives 3 pairs, scalar 1 gives 3+3 or 2+4, with fixed scalar sums.
+- 4,056 prior saturated states / 34 first representatives, 137,904 first-two pairs, 11,944 mandatory/cap/triple survivors, 3,560 partition survivors, 3,520 pure keys, 235 full symmetry reps. Quotient-only cross-socle constraints leave 503 full quotient assignments; every corresponding linear lift system is inconsistent. Local exact checker passes, uploaded identical blob bf9137e58f4c4c85b5686147f0d5d62e67c8c04a. Proof main e84e164f084a998239be18094e4c95416d86c841; source d58d92de5f0ebc134584e4a9db2a689170a685c6; dossier ba8b5cc37e29d11e7b206c46392e87ef9b76e52d, portfolio 723d778ef8e6b852d912fa3c7d913cc65ca63912. CI ee74da6372087854c8fdf122ea7e61536116571b, run 49631272022 queued.
+- Current frontier: at most seven pure labels; (3,3,1) and (3,2,2) remain. Exact conditional subcase closure only; original 26 <= D <=27, no count change. Independent review outstanding. Reusable exact Q-only/linear solver in eightpure checker. For (3,3,1) third Q7 total zero has 2+5 or 3+4 projected-zero partition by D(F3^2)=5. 
+- Lease still same run, release only >=20:14:03.913Z.
+
 # 2026-12-15 — second checkpoint: rank-three nine-pure-core closure
 
 - Same live run `agent129-d6-77b0a199-28ec-4ee8-86e3-d6e4141365ea`, lease claim dd71f24e459f7e6b2521176926dd624eee24cbad at 19:04:03.913Z, earliest release 20:14:03.913Z. Issue #5853.

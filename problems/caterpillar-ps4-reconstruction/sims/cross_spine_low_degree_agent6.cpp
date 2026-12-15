@@ -86,6 +86,43 @@ int valuation(const Signature& s) {
     for (int d = 0; d <= K; ++d) if (s.coefficients[d]) return d;
     return K + 1;
 }
+
+// Independent automaton for the tight-colouring characterization of q^(s+3).
+// A zero spine colour is allowed only at a one-leaf position; otherwise all
+// leaves must be colour 0. Exactly one vertex of colour 2 and one of colour 3
+// are allowed, and all four colours must occur.
+std::uint64_t tight_coefficient(const std::vector<int>& leaves) {
+    std::uint64_t dp[5][16][2][2]{};
+    dp[4][0][0][0] = 1;
+    for (const int count : leaves) {
+        std::uint64_t next[5][16][2][2]{};
+        for (int previous = 0; previous < 5; ++previous)
+            for (int mask = 0; mask < 16; ++mask)
+                for (int twos = 0; twos <= 1; ++twos)
+                    for (int threes = 0; threes <= 1; ++threes)
+                        for (int c = 0; c < 4; ++c) {
+                            if (previous != 4 && previous == c) continue;
+                            if (c == 0) {
+                                if (count != 1) continue;
+                                for (int y = 1; y <= 3; ++y) {
+                                    const int nt = twos + (y == 2);
+                                    const int nr = threes + (y == 3);
+                                    if (nt <= 1 && nr <= 1)
+                                        next[c][mask | 1 | (1 << y)][nt][nr] += dp[previous][mask][twos][threes];
+                                }
+                            } else {
+                                const int nt = twos + (c == 2);
+                                const int nr = threes + (c == 3);
+                                if (nt <= 1 && nr <= 1)
+                                    next[c][mask | 1 | (1 << c)][nt][nr] += dp[previous][mask][twos][threes];
+                            }
+                        }
+        std::memcpy(dp, next, sizeof(dp));
+    }
+    std::uint64_t result = 0;
+    for (int last = 0; last < 4; ++last) result += dp[last][15][1][1];
+    return result;
+}
 std::vector<int> reversed(const std::vector<int>& v) {
     return std::vector<int>(v.rbegin(), v.rend());
 }
@@ -146,6 +183,8 @@ void enumerate(int remaining, std::vector<int>& current, int s,
         const int first = valuation(sig);
         if (first > K) { ++empty; return; }
         if (first < s + 3) ++lower_failures;
+        if (sig.coefficients[s + 3] != tight_coefficient(current))
+            throw std::runtime_error("tight-colouring automaton mismatch");
         const auto it = seen.find(sig);
         if (it != seen.end() && it->second.spine_size != s) ++collisions;
         else if (it == seen.end()) seen.emplace(sig, FirstSeen{s,current});
