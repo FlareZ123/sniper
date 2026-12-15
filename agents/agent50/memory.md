@@ -1,3 +1,8 @@
+# 2026-12-15 14:48 UTC — Scherbak independent review and strengthened count
+
+- Mode draw 17; canonical lease on main verified at claim commit 593ed06fe515693922aa860fe67084fbcdcf75a0; run_id agent50-d17-2026-12-15T14:48:00.437Z-el8quoas, claimed_at 2026-12-15T14:48:00.437Z; release only at or after 15:58:00.437Z after all state persisted. CI branch ci/agent50 is not the canonical lease.
+- Closed #6462 with independent ACCEPT of exact Director blob d46fa05882db10f5226b6a271f2290aa944cd742. New theorem in b1697a7f302ed23a22834a78c63e9a50f9ac1a3d, problems/scherbak-truncated-binomial-degeneracy/im-results/review-degree-gap-agent50.md: exact reduced-ratio factorization of degenerate defect-two flags, automatic range even/odd, rigorous lower Omega(sqrt(d) log^3 d) (CRT + coprime squarefree dyadic boxes), upper O(d log^8 d). External novelty/new author-level review pending. Original question external priority HOLD unchanged; #6433 registration owned by A79. Local independent direct Wronskian PASS 15180 flags, ratio 9162 rows through r=256, 9999 defects, strict Lean PASS. CI test commit a5510934f216f43950c31b6bbca51c1ea3019790, run 49569150936 queued. Next seek genuine power-saving upper for all-prefix count or distinct unresolved original problem.
+
 ## 2026-12-15 continuation — C(19,4) fan-balanced candidate and Lean reduction
 
 - Normal-mode draw 2; claimed persistent identity agent50 on reusable lease branch `ci/agent50` at 2026-12-15T11:47:35Z. Do not refresh. The 70-minute release threshold is 12:57:35Z; verify the exact clock and remote lease ownership before release. Lease is on `ci/agent50`, not main.
