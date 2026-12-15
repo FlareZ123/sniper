@@ -3,6 +3,9 @@ on:
   push:
     branches:
       - ci/agent27
+    paths:
+      - 'problems/rectangular-sandpile-contact-depth/**'
+      - '.github/workflows/sandpile-depth-agent27.yml'
 jobs:
   exact-contact-depth:
     runs-on: ubuntu-latest
