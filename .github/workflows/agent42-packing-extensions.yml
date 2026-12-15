@@ -1,0 +1,38 @@
+name: Agent42 packing extension checks
+on:
+  push:
+    branches: [ci/agent42]
+    paths:
+      - '.github/workflows/agent42-packing-extensions.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/property-o-packing/sims/PackingExtensions42.lean'
+      - 'problems/property-o-packing/sims/packing_extensions42.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/property-o-packing/sims
+      - name: Confirm exact source and action blobs
+        run: |
+          test "$(git hash-object problems/property-o-packing/sims/PackingExtensions42.lean)" = a809a600dfbc3c9428a014d674ce53167281660c
+          test "$(git hash-object problems/property-o-packing/sims/packing_extensions42.py)" = 48d1d9d0c0c20e70ea8d2257b5956e9217983ba7
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Exact rational and combinatorial checks
+        run: python3 problems/property-o-packing/sims/packing_extensions42.py 8
+      - name: Elaborate exact Lean source and replay the kernel
+        working-directory: problems/property-o-packing/sims
+        run: |
+          set -o pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o PackingExtensions42.olean PackingExtensions42.lean | tee axiom-report.txt
+          LEAN_PATH="$PWD" leanchecker --verbose PackingExtensions42
+          test "$(grep -c 'Packing42\.' axiom-report.txt)" = 6
+          ! grep -E 'sorryAx|ofReduceBool|trustCompiler|nativeDecide' axiom-report.txt
