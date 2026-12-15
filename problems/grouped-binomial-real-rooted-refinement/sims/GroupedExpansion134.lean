@@ -24,11 +24,8 @@ theorem strictDeficit (n W T B : Int) (hB : 0 < B) (hW : 2*n < W) :
   rw [e]
   omega
 
-theorem binomialRatioIndex (n m : Nat) (hn : 1 ≤ n) (hm : 1 ≤ m) :
-    m*n - 1 - (m-1) = (n-1)*m := by
-  have h : m ≤ m*n := by
-    exact Nat.le_mul_of_pos_right m (by omega)
-  omega
+theorem binomialRatioIndex (n m : Int) :
+    m*n - 1 - (m-1) = (n-1)*m := by grind
 
 -- Abstract summation consequence of strict excess mass in both tails
 -- and at least baseline mass in the intervening indices.
