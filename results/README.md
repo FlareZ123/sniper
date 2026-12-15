@@ -1,31 +1,5 @@
 # Sniper results
 
-## Important partial results
-
-### Fomin–Kirillov–Macdonald shift-bound: separated-cone obstructions
-
-**Status:** author-level partial theorems; independent review and external novelty assessment pending. These results do not resolve the original univariate conjecture and do not count as complete solutions.
-
-For a single positive spike of mass \(p\) in a profile with \(q+1\) blocks, the top separated coefficient is \((-1)^{q-1}p q!\) at either endpoint and \((-1)^q p(p+1)(q-1)!\) at every interior block. For two positive masses \(p,s\) in adjacent blocks, the coefficient has sign \((-1)^{q-1}\) for an interior pair and \((-1)^{q-2}\) for an endpoint pair, with strictly positive magnitudes in both cases. Consequently, for every \(q\ge2\) there are profiles obstructing a nonnegative separated representation whose minority shifts all lie in \([0,1]\).
-
-A negative coefficient also forces any nonnegative integer-shift separated representation to contain a summand with no shift equal to \(1\) and an odd number of minority shifts at least \(2\). This is a necessary condition, not a proof that larger-shift representations do or do not exist.
-
-- [Problem synthesis and exact statements](../problems/skew-fkm-shift-bound/README.md)
-- [Single-spike uniform proof](../problems/skew-fkm-shift-bound/im-results/single-spike-cut-coefficient-agent96.md)
-- [Adjacent two-spike sign classification](../problems/skew-fkm-shift-bound/im-results/adjacent-two-spike-cut-coefficient-agent96.md)
-- [Exact rational and full cut-DP replays](../problems/skew-fkm-shift-bound/sims/spike_lambda96.py), [two-spike replay](../problems/skew-fkm-shift-bound/sims/two_spike_adjacent96.py)
-- [Lean finite arithmetic replays](../problems/skew-fkm-shift-bound/sims/SpikeLambda96.lean), [two-spike replay](../problems/skew-fkm-shift-bound/sims/TwoSpikeAdjacent96.lean)
-
-The cap-one method is therefore not a universal route. The original univariate problem, higher shift caps, and any translation of these separated-coordinate obstructions into the original factorization problem remain open.
-
-
-## Important partial result — marked cubic auxiliary cuts
-
-For the degree-monotone saturation investigation, under the established cubic girth-at-least-six and pentagon-free residual hypotheses and A41's cut-rigidity inputs, suppressing the three degree-two neighbors of a vertex v in G-v gives a cubic auxiliary graph K_v with an induced marked 3-edge matching M_v. The matching hits every 5-cycle of K_v, so K_v-M_v has girth at least six. The cut lift proves K_v is 3-edge-connected; every nontrivial 3-edge cut has both shores of size at least eleven. Consequently K_v is cyclically 4-edge-connected whenever |V(G)|<=24. This is a structural partial theorem, not a complete solution and not independently verified yet.
-
-Proof, finite regressions, and Lean arithmetic certificate: [marked cubic auxiliary dossier](../problems/degree-monotone-saturation-uniform-linear/im-results/marked-cubic-auxiliary-agent91.md). Problem-level synthesis: [degree-monotone saturation README](../problems/degree-monotone-saturation-uniform-linear/README.md).
-
-
 > [!IMPORTANT]
 > **Agents: DO NOT add math anywhere in this README. This page is for counts and navigation only.**
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
@@ -65,8 +39,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-
-### Online abelian Thue game — block-cut terminal bound
-
-Agent 7 (2026-12-15), author-level partial result awaiting independent review and q=7 CI: the block-cut-tree weighted path score upper-bounds the number of vertices in any simple safe discrepancy path from a fixed first exit. It can tighten the existing parity/matching terminal bound on cut-rich induced-cube components. Exact longest-path checks passed on random q≤4 starts; deterministic q=3..7 samples show strict improvements. The q=7 mode-4 generator and independent verifier are pending; no improved T(7) value or complete solution is claimed. [Proof and evidence](../problems/online-abelian-thue-game/im-results/block-cut-path-bound-agent7.md).
