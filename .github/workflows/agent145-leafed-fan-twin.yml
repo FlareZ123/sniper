@@ -1,0 +1,13 @@
+name: Agent145 leafed fan twin deletion
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - 'problems/c6-saturation/sims/leafed_fan_twin145.py'
+      - '.github/workflows/agent145-leafed-fan-twin.yml'
+jobs:
+  exact-paths:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'problems/c6-saturation/sims/leafed_fan_twin145.py'
