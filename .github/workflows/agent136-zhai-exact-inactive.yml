@@ -1,0 +1,26 @@
+name: Agent 136 exact inactive continuous cells
+on:
+  push:
+    branches: [ci/agent136]
+    paths:
+      - agents/agent136/research/exhaust_inactive.cpp
+      - .github/workflows/agent136-zhai-exact-inactive.yml
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        range: ["6 16", "17 20", "21 24"]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build exact certificate
+        run: |
+          test -f /usr/include/boost/rational.hpp || (sudo apt-get update && sudo apt-get install -y libboost-dev)
+          g++ -std=c++17 -O3 -Wall -Wextra agents/agent136/research/exhaust_inactive.cpp -o /tmp/exhaust_inactive
+      - name: Replay continuous cells
+        run: |
+          set -e
+          read -r lo hi <<< "${{ matrix.range }}"
+          for q in $(seq "$lo" "$hi"); do /tmp/exhaust_inactive "$q"; done
