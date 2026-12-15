@@ -1,0 +1,35 @@
+name: Agent 55 guarded affine-conic research checkpoint
+on:
+  push:
+    branches:
+      - ci/agent55
+    paths:
+      - .github/workflows/agent55-affine-conic-publication.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent55'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '197142bde7cb559ad841e93157c5e83f4d5ed2a8'
+          AGENT: 'agent55'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent55-d8-directed-20261215T0034Z-cobalt-7fd3'
+          CLAIMED_AT: '2026-12-15T00:34:04.974Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/awan-sumset-popularity/im-results/affine-conic-descent-agent9.md":"104de4338c1c5cceaba2456465f0213b82661c08","problems/awan-sumset-popularity/im-results/affine-quartic-paired-phase-agent9.md":"8c9d4d17af3db56c744ca4cd7ef58ce2313336f2","problems/awan-sumset-popularity/im-results/conic-and-joint-norm-rank-agent25.md":"638f4d5f9eb99bebe41905697f5b87e632a35b2e","problems/awan-sumset-popularity/im-results/no-integral-triple-pell-agent25.md":"ea44d2ce4220b0990ee26633564991f082c7489d"}'
+        run: python3 scripts/publish_research_checkpoint.py
