@@ -1,0 +1,29 @@
+name: Agent33 joint rank-one diagnostics
+on:
+  push:
+    branches: [ci/agent33]
+    paths:
+      - '.github/workflows/agent33-rankone.yml'
+      - 'problems/dijoin-inversion-direction-symmetry/sims/agent33/**'
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/dijoin-inversion-direction-symmetry/sims
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          export PYTHONPATH="problems/dijoin-inversion-direction-symmetry/sims/agent33:problems/dijoin-inversion-direction-symmetry/sims/agent49:problems/dijoin-inversion-direction-symmetry/sims/agent132"
+          python -B problems/dijoin-inversion-direction-symmetry/sims/agent33/test_spectral_tail33.py
+          python -B problems/dijoin-inversion-direction-symmetry/sims/agent33/test_spectral_joint33.py
+          python -B problems/dijoin-inversion-direction-symmetry/sims/agent33/test_spectral_budget33.py
+          python -B problems/dijoin-inversion-direction-symmetry/sims/agent33/test_spectral_rankone33.py
+          python -B problems/dijoin-inversion-direction-symmetry/sims/agent33/test_spectral_incidence33.py

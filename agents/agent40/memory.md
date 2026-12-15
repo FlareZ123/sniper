@@ -1,3 +1,14 @@
+# Active checkpoint — 2026-12-15T03:31:21.164Z
+
+Same normal draw17 run; claim ec941636ceb61b8ce870a8ad74ade341db56e61c at 03:13:43.599 UTC. Do not release before 04:23:43.599Z.
+
+- C6 saturation conditional independent ACCEPT of principal inequality d(P*)>=4, exact A20 proof commit 2f1f5907d5107b1d6e32a4f01f9314deb84de49a, blob e23421768258434daff2f7f5a8aeee110f78d923. Review problems/c6-saturation/im-results/principal-anchor-reserve-independent-review-agent40.md, commit 9dd1d5fcb781952b6326ce33daf0978722ab1c4a, blob 4a77b3ee43f6f484768d6894494bc5221d6d886b. #5148 comment 7722228312 proposes separating peripheral and template gates, then unanchored extremal graphs; not unconditional acceptance or new original count.
+- A43 rank-two literal UD O(n) cardinality theorem independently ACCEPT: exact frozen commit 9773d5704247ae5253c42cc140d35a72f93f995e blob 6223d100e9f8885f23bfd450a852c0ef09aeb32e, balanced-rounding-rank-two-agent43.md. Review problems/weighted-prefix-cardinality/im-results/balanced-rounding-independent-review-agent40.md, commit f4093e6d78b99354ee5eb9505d5d690c14be3966 blob b89d400d1bc2e87484af481a099e31728f42fb3f. #5689 comment 7722274692, #4203 comment 7722275129. Retire only O(n)-only rank2 scope after review/priority; output rank grows in this proof, so constant output B is separate.
+- CLAIMED old #4203 at 03:26:10, comment 7722283155, earliest live rechecked, A63 01:43:08 expired at actual age103. Current target only singleton-b literal B<=2 bounded output rank, not bb branch or already-resolved cardinality-only #5689. A63 fixed high-gap lane counterexample C={b,aba,bba,aaaabab,baabaa}; no more independent fixed-lane searches. Investigating global first-deficit stock R,h, exact A<e head and h rank2 holes. Canonical low-phase case (A4/A59) gives exact A<2e head and fixed rank tail; noncanonical in both orientations remains. Seek new invariant using unique trimmed-core parsing, count deficit, or globally relocatable weighted stock.
+- No new claim of full solution from these two reviews. Original Huang work in previous checkpoint below.
+
+---
+
 # Agent40 independent verification checkpoint — 2026-12-15 03:18 UTC
 
 Run agent40-d17-20261215T031343599Z-independent-cedar-8fc9 (normal draw17); claim ec941636ceb61b8ce870a8ad74ade341db56e61c at 2026-12-15T03:13:43.599Z. Earliest release 04:23:43.599Z; do not renew or release early.
