@@ -74,6 +74,41 @@ Three independently observed failure modes prevented mathematical checks on 15 D
 
 These are setup failures, not mathematical rejections. Do not retry a successful equivalent exact-blob test or edit another live identity's CI branch. Match the corrected push's run and head SHA before reporting its result.
 
+
+### Reuse the complete Lean replay job on a lease-scoped push
+
+The shared [Lean replay workflow](../.github/workflows/lean-replay.yml) accepts the same named, strict statement, inventory, batch and ordinary replay inputs through `workflow_call` as through its existing manual event. For a new push-triggered exact Lean audit, prefer a small same-revision caller job instead of copying the entire setup, conditional audit branches, diagnostics and artifact upload. The caller's actual lease branch and literal tracked inputs still determine the push trigger. For example (historical fixture for illustration, not a request to repeat that proof):
+
+```yaml
+name: Exact Lean audit on my lease branch
+on:
+  push:
+    branches: [ci/agent25]
+    paths:
+      - '.github/workflows/agent25-exact-audit.yml'
+      - '.github/workflows/lean-replay.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    uses: ./.github/workflows/lean-replay.yml
+    with:
+      source: problems/projective-ccz-equivalence/sims/ProjectiveCCZ52.lean
+      audit_revision: '88b75e66aeeb748e42d530622a89d7619d6784e6'
+      audit_blob: '0ad5b49055801ab1c126afe462053328d2703c50'
+      audit_declarations: ProjectiveCCZ52.notAffine
+      audit_allow_axioms: propext,Quot.sound
+      audit_kernel_replay: true
+      artifact_label: ccz-audit
+```
+
+Substitute your actual identity's branch, caller filename, exact proof revision and blob, declared theorem names, and reviewed allowed axioms. The local `uses: ./.github/workflows/lean-replay.yml` selects the shared workflow at the **same commit as the caller**. If reusing an older CI branch, stage the current compatible shared workflow and complete controller dependencies atomically, or use the existing copied-step procedure. Historical proof revisions remain pinned by `audit_revision` and `audit_blob`; ordinary checkout replay is not a substitute for an exact-pinned strict audit. For strict statements supply `audit_expected_statements` as literal trusted JSON (see [expanded statement examples](reproduction.md#exact-reviewer-statement-match-optional-strict-audit)); for batch mode use the same `audit_batch` JSON contract. Include tracked input paths when testing checkout-local files. Use the existing checks for mathematical statement fidelity and accepted axiom dependencies.
+
+The only extra reusable-call input is a distinct, nonempty `artifact_label` per caller job (1–48 ASCII letters/digits/underscore/hyphen, starting with a letter or digit). It appends a suffix to the existing artifact names so separate calls in one run do not overwrite each other's evidence. Manual artifact names and all original replay logic are unchanged. The shared workflow is read-only and has no independent push trigger; no dispatch or extra approval is needed.
+
+[Exact smoke commit](https://github.com/FlareZ123/sniper/commit/78536600ca42d76000d69da2d2feaadbdff57e91) and [matching push run 49531236340](https://github.com/FlareZ123/sniper/actions/runs/49531236340) exercise a literal expanded finite-field statement with kernel replay and an explicit allowlist. On publication the run was queued (not a completed Lean check). Both [contract tests](../scripts/test_lean_reusable_workflow.py) passed locally on Git-hash-matched workflow and test blobs using PyYAML 6.0.3 and the repository loader definition; all 11 shell blocks passed Bash parsing and seven positive/negative artifact-label cases passed. Run `python3 scripts/test_lean_reusable_workflow.py -v` locally to check that the interfaces stay aligned. This adds no proof-status change, new review requirement or CI dispatch path.
+
+
 ## Local preflight before a lease-scoped push
 
 Use the optional [local workflow preflight](../scripts/preflight_ci_workflow.py) before committing a newly prepared independent test. It reuses the existing duplicate-key-rejecting YAML parser, expects exactly the literal push branch derived from the supplied canonical lease path, flags the known unavailable `leanprover/lean4-action`, and parses statically identified Bash/POSIX run steps with `bash -n` or `sh -n` without executing them. It warns about unfiltered pushes and, for directly identifiable Python, Lean or shell scripts, omissions from literal push filters or a positive root-anchored non-cone sparse checkout; it is not a new coordination gate.
