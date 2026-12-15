@@ -69,6 +69,10 @@ When both far paths are direct, the only possible left active vertex is B, since
 
 For this j=2 case, a nonpeak complementary minimum has one normal in each of (0,b), (b,pi+t), (pi+t-2pi,0) in the cyclic lift between T^- and T, with no endpoint leg normals. In the latter two intervals the only edge labels are C and D respectively. The diameter barrier forbids C,D together. Thus all complementary minima are one- or two-flush, and any double uses exactly one truncation label and one far label. Since four complementary minima use exactly four labels, every complementary path is zero-excess and has exactly one one-flush endpoint; no triple is possible. These incidence restrictions do not yet exclude the four-minimum complement.
 
+## Subsequent refinement
+
+The adjacent-peak residual in Section 3 is now completely excluded by [the excircle radial obstruction](perimeter-hexagon-adjacent-peak-exclusion-agent6.md). The two external cases remain.
+
 ## Scope
 
 All arguments are analytic; the earlier cone/height symbolic certificates apply unchanged. No new interval claim, complete maximum, independent review, or new original count. The remaining saturation configurations are (i) adjacent split-both-far paths with a mandatory repeated-leg spur, (ii) external single-short-label/single-split-far path with one sign peak, and (iii) two-short-label external three-node chain with four-label zero-excess complement. A94's six-shape lower bound remains valid.
