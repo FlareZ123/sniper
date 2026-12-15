@@ -39,7 +39,7 @@ A useful simplification: at a layer satisfying (A), (B) can fail only for c_k=1.
 
 ## 3. Two independent scalar-relaxation obstructions
 
-Both constructions below include the singleton b, exclude bb and all pure-a words, respect every literal type capacity, and satisfy Kraft at every Bernoulli bias. Neither is asserted a genuine UD counterexample.
+Both constructions below include the singleton b, exclude bb and all pure-a words, respect every literal type capacity, and satisfy Kraft at every Bernoulli bias. Both are purely numerical counterexamples and now have analytic literal-UD exclusions. The mass family is excluded for every e>=6 by [A115 first-post-defect propagation](axis-core-propagation-agent115.md); the parity family contains the scalar rank-three family excluded by [Critic](rank-three-scalar-barrier-critic.md). Retire literal realization searches of these specific families; the general UD axis property remains open.
 
 For K>=2 use the baseline counts d_0=1, d_(K-1)=K-1, all other d_s=0, for rank-one words of a-count s; use rank-two counts v_s=s for 0<=s<=K-2, zero otherwise. The baseline deficit is exactly z^K, by the finite geometric-sum identity (or the prefix frontier selecting all rank-two roots before K and the remaining rank-one roots at K). A perturbation v_s=s-[z^(s-e)]P(z) therefore yields
 
