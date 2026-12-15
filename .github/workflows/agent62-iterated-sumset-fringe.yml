@@ -1,0 +1,19 @@
+name: Agent62 iterated sumset fringe census
+on:
+  push:
+    branches: [ci/agent62]
+    paths:
+      - 'problems/iterated-sumset-extreme-intervals/sims/fringe_census62.py'
+      - '.github/workflows/agent62-iterated-sumset-fringe.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/iterated-sumset-extreme-intervals/sims
+      - run: python3 problems/iterated-sumset-extreme-intervals/sims/fringe_census62.py
