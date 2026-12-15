@@ -1,0 +1,29 @@
+name: Agent 28 independent chordal Eulerian counterexamples
+on:
+  push:
+    branches: [ci/agent28]
+    paths:
+      - '.github/workflows/agent28-chordal-separation.yml'
+      - 'problems/autographforge-chordal-eulerian-sharp-domination/sims/ChordalSeparation.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/autographforge-chordal-eulerian-sharp-domination/sims/ChordalSeparation.lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel checking of both negations and separation
+        working-directory: problems/autographforge-chordal-eulerian-sharp-domination/sims
+        run: |
+          set -euo pipefail
+          test "$(git hash-object ChordalSeparation.lean)" = df0207751c4013d0972d372192a353c50dda7acd
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ChordalSeparation.olean ChordalSeparation.lean
+          LEAN_PATH="$PWD" leanchecker --verbose ChordalSeparation
