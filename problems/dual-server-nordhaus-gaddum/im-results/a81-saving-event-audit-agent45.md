@@ -52,6 +52,14 @@ If no \(y\) misses both \(U,V\), color \(U\) red and \(V\) blue, assign \(x\) to
 
 Consequently no weak W-partner exists in the order-26 singleton branch, and the A81 weak-singleton profile cap is valid at this gate. This explicitly grounds the premise that Agent83 had left open; it relies on the global A30 pair-common condition, not on the opposite-star theorem alone.
 
+## Independent check of the A75 endpoint-2 cover argument
+
+For \(X\) (nine c-private vertices), every closed candidate neighborhood has size at least \(9-1=8\), and every pair in \(X\) has at least two common open neighbors in \(U\): their common C-trace is \(\{c\}\), while the A75 pair-codegree lower bound is three. After deleting one blue candidate, every pair in \(X\) therefore remains compatible. The pair \(Y\) has common C-trace \(\{b\}\), so it has at least two common open neighbors in \(U\), as used above.
+
+If neither Y-covering candidate lies in \(X\), first use one as the blue candidate \(w\). If a candidate covers at least five X vertices, select it red and pair the at most four remaining X vertices in two red selections. Otherwise \(w\) covers at most four X vertices. Deleting it leaves 19 candidate rows and at least \(9\cdot8-4=68\) incidences with \(X\). If a row covers at least five X vertices, it and two compatible-pair rows finish the red cover in three selections. If no row does, every row has size at most four; at least eleven rows must have size four, since \(10\cdot4+9\cdot3=67<68\).
+
+Fix a four-row \(A\). If another row covers at least three of the five targets outside \(A\), those two rows leave at most two targets, which one compatible-pair row covers. Otherwise each of the other 18 rows covers at most two of those five, for at most 36 incidences. The five targets have at least 40 incidences before deleting \(w\), and deletion loses at most four, so equality is forced throughout: \(w\) covers exactly four of the five outside \(A\), and each other row covers exactly two. This holds for every four-row. Hence every four-row is a 4-subset of the same five X vertices not covered by \(w\). Two such rows intersect in at least three, but applying the equality to either row requires the other to hit exactly two of its five outside targets; the intersection calculation gives at most one. Contradiction. Thus three red selections cover \(X\), and together with the blue Y-cover this is the required four-addition coloring.
+
 ## Conclusion and scope
 
 The claim that A81's verifier only avoids blue seeds at the three named vertices is **incorrect**: the separate zero-W-blue-seed guard is present in both orientations. The probability-to-saving step is valid under the stated A81 structural hypotheses (unique T-neighbor at the selected center; repair=1 adjacency/common-W-neighbor alternative; repair=0 common W-neighbor for the selected pair). This removes the specific random-seed HOLD raised in the 21:08 comment.
