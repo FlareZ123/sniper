@@ -171,39 +171,38 @@ def check_bundle_lemma():
     return checked
 
 def check_bipartite_kernel_sigma_one():
-    # K2 is connected, regular, and bipartite. For odd cycle lengths, enumerate
-    # all matchings with bipartition-preserving monodromy (an even number of
-    # swaps), construct the one-seam side selection, and verify sigma=1.
-    H=[{1},{0}]
-    autos=automorphisms(H)
-    swap=(1,0)
+    # Check K2 and C4 fibers. Enumerate every automorphism matching tuple
+    # whose total monodromy preserves the fiber bipartition.
+    cases=[([{1},{0}],{0},(3,5)),
+           ([{1,3},{0,2},{1,3},{0,2}],{0,2},(3,))]
     checked=0
-    for m in (3,5):
-        for theta in product(autos,repeat=m):
-            parity=sum(1 for p in theta if tuple(p)==swap)%2
-            if parity: continue
-            side={0}
-            sides=[side]
-            for i in range(m-1):
-                image={theta[i][v] for v in sides[-1]}
-                sides.append(set(range(2))-image)
-            seam={theta[m-1][v] for v in sides[-1]}
-            if seam!=sides[0]:
-                raise AssertionError((m,theta,sides,"monodromy seam mismatch"))
-            adj=bundle_adj(H,theta); N=len(adj)
-            B=sum(1<<(i*2+v) for i in range(m) for v in sides[i])
-            if B.bit_count()!=N//2 or any(
-                sum(1 for w in adj[v] if B>>w&1)>1
-                for v in range(N) if B>>v&1):
-                raise AssertionError((m,theta,"bad one-seam induced matching"))
-            if bipartite(adj):
-                raise AssertionError((m,theta,"preserving monodromy should be nonbipartite"))
-            alpha=0
-            for A in range(1<<N):
-                if A.bit_count()>alpha and independent(A,adj): alpha=A.bit_count()
-            if alpha>=N//2:
-                raise AssertionError((m,theta,alpha,"nonbipartite regular graph must have alpha<n/2"))
-            checked+=1
+    for H,left,cycle_lengths in cases:
+        n=len(H); right=set(range(n))-left; autos=automorphisms(H)
+        for m in cycle_lengths:
+            for theta in product(autos,repeat=m):
+                swaps=sum(1 for p in theta if {p[v] for v in left}==right)%2
+                if swaps: continue
+                sides=[set(left)]
+                for i in range(m-1):
+                    image={theta[i][v] for v in sides[-1]}
+                    sides.append(set(range(n))-image)
+                seam={theta[m-1][v] for v in sides[-1]}
+                if seam!=sides[0]:
+                    raise AssertionError((m,theta,sides,"monodromy seam mismatch"))
+                adj=bundle_adj(H,theta); N=len(adj)
+                B=sum(1<<(i*n+v) for i in range(m) for v in sides[i])
+                if B.bit_count()!=N//2 or any(
+                    sum(1 for w in adj[v] if B>>w&1)>1
+                    for v in range(N) if B>>v&1):
+                    raise AssertionError((m,theta,"bad one-seam induced matching"))
+                if bipartite(adj):
+                    raise AssertionError((m,theta,"preserving monodromy should be nonbipartite"))
+                alpha=0
+                for A in range(1<<N):
+                    if A.bit_count()>alpha and independent(A,adj): alpha=A.bit_count()
+                if alpha>=N//2:
+                    raise AssertionError((m,theta,alpha,"nonbipartite regular graph must have alpha<n/2"))
+                checked+=1
     return checked
 
 if __name__=="__main__":
