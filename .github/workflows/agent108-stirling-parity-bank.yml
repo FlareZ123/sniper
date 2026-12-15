@@ -1,0 +1,18 @@
+name: Agent108 parity-sensitive Stirling chain bank
+on:
+  push:
+    branches:
+      - ci/agent108
+    paths:
+      - 'problems/stirling-lucky-polynomials/sims/*108*'
+      - '.github/workflows/agent108-stirling-parity-bank.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libgmp-dev libboost-dev
+      - run: bash problems/stirling-lucky-polynomials/sims/verify_parity_bank108.sh
