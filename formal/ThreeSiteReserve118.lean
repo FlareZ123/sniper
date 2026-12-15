@@ -28,3 +28,13 @@ theorem reserve_q8_b1 : 7 + 3 < 8 + 4 - 1 := by decide
     row memberships force distinct tags. -/
 theorem one_path_three_exposures : ∀ u r : Nat,
     u = 2 → 3 ≤ r → r ≤ u → False := by omega
+
+/-- Hall and the support-cardinality requirement cannot both hold in the
+    B=0, n=8, s=3 maximal q8 case. -/
+theorem q8_b0_hall_reserve (z : Nat)
+    (hh : 14*z ≤ 4) (hc : 11 ≥ 12-z) : False := by omega
+
+/-- Hall and the support-cardinality requirement cannot both hold in the
+    B=1, n=7, s=3 maximal q8 case. -/
+theorem q8_b1_hall_reserve (z : Nat)
+    (hh : 14*z ≤ 16) (hc : 10 ≥ 12-z) : False := by omega
