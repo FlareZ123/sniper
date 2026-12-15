@@ -45,3 +45,20 @@ Consequently, for every \(h>0\),
 Choose any fixed \(t>1\), then choose \(Q\) so large that \(A_Q(t)<h\log t/2\). Equation (5) is \(O(e^{-ck})\). In particular, both the number of overfull private regions and the **total number of private residual constraints** discarded by truncating at \(Q\) have exponentially small weighted tails.
 
 The argument is uniform in the core activation pattern and uses only \(L,D,S\). The crucial inputs are disjointness of the private regions after two-star deletion and the pooled factorial-witness estimate; no invalid conditioning of the weighted factor \(V\) on the core pool is used.
+
+
+## 2. Candidate-pool occupancy tail
+
+The same argument controls the total number of candidate labels in overfull active cores. For \(N_i\) pooled candidates in core \(i\), the \(n\)-label witness factor is at most \((SL)^n/n!\). For fixed \(t>1\), put
+\[
+A_Q^{\rm core}(t)=\sum_{n\ge Q}\frac{(tSL)^n}{n!}\longrightarrow0.
+\]
+Expanding \(t^{\sum_iN_i\mathbf1_{\{N_i\ge Q\}}}\) over activated cores and applying the pooled factorial-witness estimate gives
+\[
+\mathbb E\!\left[Vt^{\sum_iN_i\mathbf1_{\{N_i\ge Q\}}}\right]
+\le\sqrt2(1+\theta A_Q^{\rm core}(t))^K
+\le\sqrt2e^{kA_Q^{\rm core}(t)}.
+\]
+Thus, for any \(h>0\), choosing \(Q\) with \(A_Q^{\rm core}(t)<h\log(t)/2\) gives an exponential weighted tail for the **total number** of candidate labels in cores with \(N_i\ge Q\).
+
+Combining this with (5), one may restrict the local marked analysis to cores with both \(N_i<Q\) and \(q_i<Q\), at the cost of at most \(hk\) omitted candidate/private constraints outside an exponentially small weighted event. On each retained core the private-region intensity is bounded by \(DQ\), so the remaining local constants depend only on \(L,\delta,DQ\). The outstanding parameter comparison is whether those local atom constants deteriorate slowly enough in \(Q\) for the factorial tails above to dominate them.
