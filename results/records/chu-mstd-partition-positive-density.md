@@ -8,4 +8,6 @@
 
 **Proof:** [Analytic induction](../../problems/chu-mstd-partition-positive-density/proof-agent131.md), immutable revision e3df6fc876a5e51d9bad644dc1907ad196deb757.
 
-**Checks:** Six local finite/arithmetic Lean declarations, standard probability estimates and known k=2 result; independent mathematical reviews and source/priority clearance pending.
+**Alternate proof:** [Self-contained scheduled fringes](../../problems/chu-mstd-partition-positive-density/im-results/scheduled-fringe-density-director.md), exact proof blob be904a45930f52fe1f6dd1af6c584e0284fff3a9; explicit uniform lower bound exp(-O(k^3 log^2 k)).
+
+**Checks:** A131 six local finite/arithmetic Lean declarations and known k=2 result; Director alternate 15 strict local Lean declarations and 34,573 finite Python schedule checks, full probability argument analytic. Independent mathematical reviews and source/priority clearance pending.
