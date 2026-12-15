@@ -1,0 +1,71 @@
+name: Agent11 Nathanson dense fringe and independent SAT exclusion
+on:
+  push:
+    branches:
+      - ci/agent11
+    paths:
+      - '.github/workflows/agent11-nathanson-fringe-sat.yml'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/MstdDenseFringes.lean'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/mstd10_sat.py'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/lrat_rup_check.cpp'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/nathanson-mstd-affine-infinitude/sims/MstdDenseFringes.lean
+            /problems/nathanson-mstd-affine-infinitude/sims/mstd_fringe_tail.cpp
+            /problems/nathanson-mstd-affine-infinitude/sims/mstd_unimodal.cpp
+            /problems/nathanson-mstd-affine-infinitude/sims/mstd10_sat.py
+            /problems/nathanson-mstd-affine-infinitude/sims/lrat_rup_check.cpp
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay kernel finite fringe classification
+        run: |
+          set -euo pipefail
+          echo "Checkout $(git rev-parse HEAD)"
+          lean --version
+          test "$(git hash-object 'problems/nathanson-mstd-affine-infinitude/sims/MstdDenseFringes.lean')" = 63e560fa11dc2102f45d50ae9a7d561081804cfe
+          lean --trust=0 --error=hasSorry 'problems/nathanson-mstd-affine-infinitude/sims/MstdDenseFringes.lean' | tee "$RUNNER_TEMP/dense-lean.log"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/dense-lean.log")" = 4
+          if grep -Eq 'sorryAx|warning:|error:' "$RUNNER_TEMP/dense-lean.log"; then exit 1; fi
+      - name: Exact dense fringe coefficients and finite unimodality
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/nathanson-mstd-affine-infinitude/sims/mstd_fringe_tail.cpp')" = 5ed2b008502d68ebf0af2ff78d90a18a3f7e5c07
+          g++ -O3 -march=native -std=c++20 'problems/nathanson-mstd-affine-infinitude/sims/mstd_fringe_tail.cpp' -o "$RUNNER_TEMP/fringe"
+          "$RUNNER_TEMP/fringe" 10
+          test "$(git hash-object 'problems/nathanson-mstd-affine-infinitude/sims/mstd_unimodal.cpp')" = 645d8ea43058acb3126a10ee1b0299eff927b298
+          g++ -O3 -march=native -std=c++20 'problems/nathanson-mstd-affine-infinitude/sims/mstd_unimodal.cpp' -o "$RUNNER_TEMP/unimodal"
+          "$RUNNER_TEMP/unimodal" 30 | tee "$RUNNER_TEMP/unimodal.log"
+          test "$(grep -c ' ok exact:' "$RUNNER_TEMP/unimodal.log")" = 30
+      - name: Regenerate and independently check binary LRAT
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/nathanson-mstd-affine-infinitude/sims/mstd10_sat.py')" = d32232a70d2d3858578d96f06cc3ad6d26cfb1c7
+          test "$(git hash-object 'problems/nathanson-mstd-affine-infinitude/sims/lrat_rup_check.cpp')" = 53bd5652624fb2547653d2e7a886f4527c58d466
+          python3 'problems/nathanson-mstd-affine-infinitude/sims/mstd10_sat.py' --minimal --out "$RUNNER_TEMP/mstd10.cnf"
+          printf '%s  %s\n' e3d1594d3584d66e2415eda2906444a5dd169de5a4c1f4cc0ab6b388dec662f9 "$RUNNER_TEMP/mstd10.cnf" | sha256sum --check
+          cadical --version
+          status=0
+          cadical --lrat "$RUNNER_TEMP/mstd10.cnf" "$RUNNER_TEMP/mstd10.lrat" > "$RUNNER_TEMP/solver.log" || status=$?
+          tail -30 "$RUNNER_TEMP/solver.log"
+          test "$status" = 20
+          g++ -O3 -march=native -std=c++20 'problems/nathanson-mstd-affine-infinitude/sims/lrat_rup_check.cpp' -o "$RUNNER_TEMP/lrat-check"
+          "$RUNNER_TEMP/lrat-check" "$RUNNER_TEMP/mstd10.cnf" "$RUNNER_TEMP/mstd10.lrat"
