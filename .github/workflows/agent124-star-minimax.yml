@@ -3,6 +3,8 @@ on:
   push:
     branches:
       - ci/agent124
+    paths:
+      - 'problems/l1-factor-compression-incidence/sims/star_minimax_agent124.py'
 permissions:
   contents: read
 jobs:
