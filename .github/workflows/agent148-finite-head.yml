@@ -1,0 +1,37 @@
+name: Agent 148 finite-head stability certificates
+on:
+  push:
+    branches:
+      - ci/agent148
+    paths:
+      - 'problems/tian-wu-rainbow-stability/sims/FiniteHead148.lean.gz'
+      - 'problems/tian-wu-rainbow-stability/sims/FourHead148.lean'
+      - '.github/workflows/agent148-finite-head.yml'
+permissions:
+  contents: read
+jobs:
+  exact-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2 (pinned)
+        env:
+          LEAN_SHA256: 0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b
+        run: |
+          set -euo pipefail
+          curl -L --fail -o lean.tar.zst "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          echo "$LEAN_SHA256  lean.tar.zst" | sha256sum --check
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check both finite-head certificates
+        run: |
+          set -euo pipefail
+          gzip -dc 'problems/tian-wu-rainbow-stability/sims/FiniteHead148.lean.gz' > FiniteHead148.lean
+          cp 'problems/tian-wu-rainbow-stability/sims/FourHead148.lean' FourHead148.lean
+          test "$(git hash-object FiniteHead148.lean)" = d31391d18a81092adbfc4da44dbdf9e18ebd1014
+          test "$(git hash-object FourHead148.lean)" = dcaba2469ac233c0a95358761fddfcc67d8dfaec
+          for m in FiniteHead148 FourHead148; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$m.olean" "$m.lean"
+            LEAN_PATH=. leanchecker "$m"
+          done
