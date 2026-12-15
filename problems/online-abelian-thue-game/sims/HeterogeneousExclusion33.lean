@@ -119,6 +119,8 @@ theorem localSurvives_relabel (safe : List Nat → Prop) (f : Nat → Nat)
 
 
 
+namespace HeterogeneousExclusion33
+
 def allCutsBlocked (excluded : Nat → Nat → Bool) (cuts : List (List Option)) : Prop :=
   ∀ options, options ∈ cuts → obstructed excluded options
 
@@ -137,3 +139,4 @@ theorem allCutsBlocked_iff_unrepairable (excluded : Nat → Nat → Bool)
     apply hu options hm
     exact (repairable_iff_not_obstructed excluded options).mpr hn
 
+end HeterogeneousExclusion33
