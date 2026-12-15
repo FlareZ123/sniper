@@ -1,0 +1,17 @@
+name: Agent90 peak-sensitive energy
+on:
+  push:
+    branches: [ci/agent90]
+    paths:
+      - '.github/workflows/agent90-peak-energy.yml'
+      - 'problems/finite-group-difference-cover/sims/peak_energy_agent90.py'
+permissions:
+  contents: read
+jobs:
+  integer-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay integer arithmetic certificate
+        run: python3 problems/finite-group-difference-cover/sims/peak_energy_agent90.py
