@@ -1,0 +1,46 @@
+name: Agent58 prime-37 rank threshold verification
+on:
+  push:
+    branches: [ci/agent58]
+    paths:
+      - 'problems/equal-rank-support-partitions/sims/verify_prime37_58.py'
+      - 'problems/equal-rank-support-partitions/sims/RankSevenPrime37.lean'
+      - 'problems/equal-rank-support-partitions/sims/verify_three_pattern_cover_58.py'
+      - '.github/workflows/agent58-rank7-prime37.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exact rational versus F37 rank regression
+        run: |
+          set -euo pipefail
+          python3 problems/equal-rank-support-partitions/sims/verify_prime37_58.py | tee prime37.log
+          grep -Fx 'HADAMARD MARGINS: p=7 through k=5; p=17 through k=6; p=37 through k=7, PASS' prime37.log
+          grep -Fx 'EXHAUSTIVE: 37458 binary matrices, exact truncated rank agreement for all three primes, PASS' prime37.log
+          grep -Fx 'SAMPLED: 10 binary matrices with exhaustive or 5,000 sampled submatrices each, exact truncated rank agreement for all three primes, PASS' prime37.log
+          grep -Fx 'WITNESS: known rank-seven 14-by-14 matrix and cap-six row split preserved over p=7,17,37, PASS' prime37.log
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 4 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/lean"
+          tar --zstd -xf lean.tar.zst -C "$RUNNER_TEMP/lean"
+          echo "$RUNNER_TEMP/lean/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Lean kernel and axiom checks
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/equal-rank-support-partitions/sims/RankSevenPrime37.lean | tee lean.log
+          test "$(grep -c 'depends on axioms:' lean.log)" -eq 9
+          ! grep -E 'error:|warning:|sorryAx|ofReduceBool|admit' lean.log
+          python3 - <<'PY'
+          import re
+          s=open('lean.log').read()
+          for line in re.findall(r'depends on axioms: \[(.*?)\]',s):
+              assert set(x.strip() for x in line.split(',')) <= {'propext','Quot.sound','Classical.choice'}
+          PY

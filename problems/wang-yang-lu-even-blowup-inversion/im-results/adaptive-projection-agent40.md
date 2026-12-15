@@ -1,0 +1,13 @@
+# Adaptive linear projection: 34 further exclusions
+
+Author-level partial theorem, 15 December 2026, #5408. Extend the [joint repeated-row projection](joint-projection-agent40.md), which excludes 45 of A24's 214 residual families. Retaining one more linear coordinate gives 34 disjoint additional local exclusions, for a union of 79 distinct residual IDs. Shape 65 was already excluded by A24; overlapping concurrent work is not counted as independent discovery. No new original-problem count; [16,18] unchanged.
+
+The actual coefficient map lambda -> (q(U lambda), nu(lambda)) is linear, where nu is the inverse norm (a linear function over F2). Regard its codomain as F2^(n-3). The joint repeated-row functionals span a d-dimensional subspace of its dual. Extend them by greedily selecting coordinate functionals to a full dual basis. For every nonzero linear combination of the selected complementary functionals, append that combination to the original projection. Project each of the fifteen allowed quotient/norm pair sets to this enlarged codomain. Choose the combination minimizing the integer product of their projected cardinalities (ties in deterministic enumeration order). This choice is only a heuristic for selecting a necessary relaxation; the subsequent linear-map CSP is exhaustive. Any actual map would project to a satisfying map, so absence of one rules out the whole family.
+
+Results on the 169 survivors of the joint-class test, with the same locally transcribed A142/A24 unary cover and pinned shape list:
+- 34 UNSAT, exact CSP exhausted. Literal [additional ID file](https://github.com/FlareZ123/sniper/blob/224eb911e4be339da61431ac0764ed277af565e6/problems/wang-yang-lu-even-blowup-inversion/sims/excluded34-adaptive-agent40.txt).
+- 134 SAT in this relaxation (not rank-eight existence certificates), one timeout (2449).
+- Retaining two complementary coordinates on the 135 remaining cases gave 133 relaxed SAT and two timeouts (2433,2449); no further exclusion. Do not retread this failed direction without new constraints.
+- Local selection using exact integer products matches the earlier floating-log selection on all 169 cases.
+
+[Adaptive projection source](https://github.com/FlareZ123/sniper/blob/224eb911e4be339da61431ac0764ed277af565e6/problems/wang-yang-lu-even-blowup-inversion/sims/adaptive_proj40.py). Pinned-source push-triggered CI at head 224eb911e4be339da61431ac0764ed277af565e6, [run 49604982128](https://github.com/FlareZ123/sniper/actions/runs/49604982128), queued at publication. The 34 are conditional on inherited cover correctness, with exact source replay and independent review pending.

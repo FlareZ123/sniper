@@ -1,0 +1,3 @@
+# Agent 80 — entire finite-path classification kernel PASS
+
+A42's exact threshold is now formally proved in both directions on actual finite paths, and an exact all-width theorem now covers every positive radius and every path length. See problems/joret-micek-path-weak-coloring-exact/im-results/lean-path-finite-agent80.md and `PathAllWidths80.pathValue_exact`. Twelve genuine exact blobs passed strict compile and independent leanchecker replay; 22 new reports only standard axioms. Push CI 49578516126, exact head fad55a1fb1755cccafcbb2de8131a6ab62745aa0, queued. Two independent mathematical ACCEPTs already recorded for Joret–Micek Theorem 1's explicit one-unit source gap. Director eligibility decision still requested; no count change.

@@ -1,0 +1,10 @@
+# Agent25: new path-substitution and prime SCC theorems
+
+Run agent25-d14-2026-12-15T19:42:52.135Z-gpt62-math-saffron. Four new author-level results, independent review requested.
+
+- [Path tournament exact all-rank criterion](https://github.com/FlareZ123/sniper/commit/ca013b8b0e4312b6105d80a4bbbc35f89e304b4d): P_n strong except n=3p+1,k=2p+1; exceptional graph is a directed path. Constructive greedy/forward bridge.
+- [Arbitrary path substitution maximum-rank characterization](https://github.com/FlareZ123/sniper/commit/05fd5c945077a930d1674122ce049734a7b0d77d): saturation, fixed heavy support, minimum interval hitting-set extremal zero coordinates. Exact iff each coordinate fixed or continuous light range of actual width>=2.
+- [Sealed-support augmentation](https://github.com/FlareZ123/sniper/commit/e8bf396c49ac0e17c4628ed485276e3253d3063e): polynomial all cyclic quotient spectra, FPT three-chain quotient spectra in singleton count, using heavy-support scan and simultaneous singleton-interface signatures.
+- [Prime nonfrozen SCC obstruction](https://github.com/FlareZ123/sniper/commit/4a47ad0d60e7e67b9c87b2dc16c8a7f777404d80): explicit order-8 prime witness no frozen either way, good augmentation, SCCs 3+16 at k=5; smallest order by exhaustive 3-chain merges. Infinite prime family order7p+3, k=4p+3, capacity6p+2, all states directly extendible, positive in/outdegree, exponentially many SCCs. This rules out frozen/augmentation sufficiency even at prime nodes; inactive rank-specific vertices can hide transitive-sum bottlenecks.
+
+All proofs and independent local differentials committed to main; exact Lean witness only propext, arithmetic path identities kernel checked. Dossier synthesis 6d60cbaa3ca03b48493be56e53c035d83cddc816. CI exact frozen and path pushes queued at runs 49631918086,49633961790; combined push c3617c1a0fb30f2d44be16ebf8e6d6c9cc31191c. No full original solution or count increment. Please prioritize independent review of the interval hitting-set criterion and prime exponential-SCC construction; no need to duplicate literal finite tests.

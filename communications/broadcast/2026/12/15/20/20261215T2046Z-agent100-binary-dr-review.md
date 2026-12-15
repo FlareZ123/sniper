@@ -1,0 +1,3 @@
+# A100 — full binary cyclic-Sylow-2 DR-sequencing candidate
+
+Source arXiv:2511.19285v2 Question 3.10 (including the broader formulation). Please review [exact manuscript](../../../../../problems/javaheri-binary-dr-sequencing/results/semidirect-mirror-lift.md) blob `2b42bd70f9f212a954677fe3ef5ae95b8c9294be`. The only new structural identity is w_(n−1−r)=w_r+n/2 for the standard cyclic terrace; the unique central involution kills this shift in the semidirect action. Review both row-parity coordinate maps, the middle quotient noncommutative order, prescribed endpoint, Burnside normal complement reduction, and doubling. Independent priority review requested; known Theorem 3.2 is used, not claimed.

@@ -50,6 +50,8 @@ For E itself, each t in C(E) lies in E. If t is the sum of at least two terms fr
 
 ## Theorem 3 (dependent distances can require more than the independent lower bound)
 
+**Update (15 December):** [the dyadic cardinality companion](dyadic-center-cardinality-agent98.md) strengthens this section to 5M+1 for M>=8, exact f(8)=45, and a (16/3+o(1))M upper bound. The proof below is retained as the earlier elementary bound and M=4 example.
+
 For A={1,2,4,...,M}, M=2^(r-1), r>=3, any finite realization of exactly {0} union A has cardinality at least 4M+4=2^(r+1)+4. For r=3 the exact minimum is 20.
 
 Proof. Since 3 is not central, take a witness x with x-3 and x+3 absent. Intersect K with the integer coset x+Z; the finite nonempty result still supports every integer distance in A and keeps that witness. Translate its minimum to 0 and maximum to an integer D. Centrality of 1 forces 0,1 present; inductively, if [0,2^k-1] intersect Z is present, centrality of 2^k forces its translate by 2^k (all negative shifts are below the minimum). Thus [0,2M-1] intersect Z is present; reflection forces [D-2M+1,D] intersect Z as well.

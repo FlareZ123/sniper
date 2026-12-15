@@ -1,0 +1,15 @@
+name: Agent 90 balanced additive compound exact checks
+on:
+  push:
+    branches: ['ci/agent90']
+    paths:
+      - '.github/workflows/agent90-balanced-necklace.yml'
+      - 'problems/ehrenborg-balanced-necklace-algebra/sims/normal_necklace_agent90.py'
+      - 'problems/ehrenborg-balanced-necklace-algebra/proof.md'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/ehrenborg-balanced-necklace-algebra/sims/normal_necklace_agent90.py

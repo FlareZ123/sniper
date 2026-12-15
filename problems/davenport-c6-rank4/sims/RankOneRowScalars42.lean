@@ -56,4 +56,34 @@ theorem noG1fails : witnessT 0 1 2 = 0 := by decide
 #print axioms noG1G3
 #print axioms noG1fails
 
+/-- Sharpness even with three checked triples in the A row. For F5,
+A_x=[2,-1,1/2,1/2] on character signs +,+,-,-, and
+A_y=eps*(1-A_x). Use B=(1,eps), C=(1/2,eps/3), T=diag(2,3).
+Here the character is + on indices 0,1 and - on 2,3. -/
+def sign2 (i : Fin 4) : Fin 5 := if i.val < 2 then 1 else 4
+
+def ax (i : Fin 4) : Fin 5 := if i.val = 0 then 2 else if i.val = 1 then 4 else 3
+
+def ay (i : Fin 4) : Fin 5 := sign2 i * (1-ax i)
+
+def tABC (i j k : Fin 4) : Fin 5 :=
+  2 * ax i * 1 * 3 + 3 * ay i * sign2 j * (2 * sign2 k)
+
+def tAAA (i j k : Fin 4) : Fin 5 :=
+  2 * ax i * ax j * ax k + 3 * ay i * ay j * ay k
+
+theorem threeG1G2 : ∀ i j : Fin 4, tABC i j (xor4 i j) = 1 := by decide
+
+theorem threeG1G3 : ∀ i j k : Fin 4,
+  tABC i j k + tABC (xor4 i 1) (xor4 j 1) (xor4 k 1) +
+  tABC (xor4 i 2) (xor4 j 2) (xor4 k 2) +
+  tABC (xor4 i 3) (xor4 j 3) (xor4 k 3) = 2 := by decide
+
+theorem threeG1exact :
+  tAAA 0 1 2 = 1 ∧ tAAA 0 1 3 = 1 ∧ tAAA 1 2 3 = 1 ∧ tAAA 0 2 3 = 4 := by decide
+
+#print axioms threeG1G2
+#print axioms threeG1G3
+#print axioms threeG1exact
+
 end DavenportOneRow42

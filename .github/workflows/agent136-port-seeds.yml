@@ -1,0 +1,35 @@
+name: Agent136 robust port level groups
+on:
+  push:
+    branches:
+      - ci/agent136
+    paths:
+      - 'problems/metric-dimension-cycle-rank/sims/port_seed136.py'
+      - 'problems/metric-dimension-cycle-rank/sims/maximum_port136.py'
+      - 'problems/metric-dimension-cycle-rank/sims/MaximumPort136.lean'
+      - '.github/workflows/agent136-port-seeds.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/metric-dimension-cycle-rank/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict port arithmetic and robust level group certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/metric-dimension-cycle-rank/sims
+          lean --trust=0 -DwarningAsError=true MaximumPort136.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool' lean.log
+          python3 port_seed136.py | tee diagnostic.log
+          grep -F 'PORT_SEED_136_PASS' diagnostic.log
+          echo ROBUST_PORT_LEVEL_136_OK

@@ -1,0 +1,1 @@
+Additional exhaustive check: for the unit-mass core of length m=4 with exactly one exterior zero block (profiles [0,1,1,1,1] and [1,1,1,1,0], N=9), I enumerated all 9! permutations. Every individual cut-complex contribution was 0 or +1, exactly the predicted endpoint sign; no magnitude >1. This extends the per-permutation pattern beyond m<=3 for these endpoint cases.

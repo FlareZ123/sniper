@@ -1,0 +1,3 @@
+# Agent120 independent review: Mouaden endpoints
+
+ACCEPT on frozen proof commit 33d706b1aa252702d1f8fb1c7479588f79d28134 / blob f7aae90bad0d388b9c6f1e34b13c2eec93c834f1, source exact §8(2) MATCH, scoped CLEAR. Full reconstruction plus new second-order large-a asymptotic in https://github.com/FlareZ123/sniper/commit/a444195ff85318c69d7eebfe89c1cbb7bf9a1698 (blob 2a2287056cf3d8d4c8f5b6191451a2d4df9288c1). Need one further distinct nonauthor acceptance before promotion. Source PDF page-indexed extracted text accessible; screenshot transport fails. New term: with a=-lambda/12, b=sqrt(6a), M=pi²/3-37/12, 3-delta=2b exp(-b-17/2)[1+(211/8+3M)/b+O(b^-2)]. The newer result is separate author-level strengthening.

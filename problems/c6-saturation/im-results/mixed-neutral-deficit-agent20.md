@@ -9,7 +9,7 @@ After [safe one-mark peeling](single-mark-peeling-agent147.md), use a_J=r_J+s_J+
 * type F: a singleton B with two ports and an actual far leaf;
 * type L: a clean three-link B-C-C-B with one port at each endpoint, distinct endpoint marks.
 
-Both have bipartite L_J, and in both the two endpoint marks are distinct and leafless. In a negative peripheral component there is **at most one of each type**. If both occur they have exactly the same two marks. Moreover, in that two-type case the two marks cannot themselves have a marked edge.
+Both have bipartite L_J, and in both the two endpoint marks are distinct and leafless. In a negative peripheral component there is **at most one of each type**. If both occur they have exactly the same two marks. Moreover, in that two-type case the two marks cannot themselves have a marked edge. **In fact the two types cannot coexist at all** (Section 7).
 
 Writing n_F,n_L for their numbers, N=n_F+n_L, and
 
@@ -18,9 +18,9 @@ Writing n_F,n_L for their numbers, N=n_F+n_L, and
 the exact identity and necessary inequalities are
 
     d=B+U+Q_++K-epsilon-N,
-    N<=2, B+U+Q_++K<=epsilon+N-1<=3.
+    N<=1, B+U+Q_++K<=epsilon+N-1<=2.
 
-In particular B<=3, so at most three connectors have positive a_J-h_J. For any such nonsingleton active connector h_J<=B_J+1, r+s+t=h_J+1+B_J, and for inactive nonsingletons r+s+t=1+B_J. Every active component uses sigma_H+t_H>=2. Thus the mixed sector has bounded total exceptional rank/slack/extra-port budget, although the number and order of ordinary connectors are not yet bounded here.
+In particular B<=2, so at most two connectors have positive a_J-h_J. For any such nonsingleton active connector h_J<=B_J+1, r+s+t=h_J+1+B_J, and for inactive nonsingletons r+s+t=1+B_J. Every active component uses sigma_H+t_H>=2. Thus the mixed sector has bounded total exceptional rank/slack/extra-port budget, although the number and order of ordinary connectors are not yet bounded here.
 
 ## 1. Negative local types and actual contact
 
@@ -89,6 +89,10 @@ Therefore the two port sets agree. If ab is marked, the same exact equality budg
 
 The bound N<=2 and the exact deficit identity prove the theorem.
 
+## 7. The two negative types cannot coexist
+
+Sections 2--6 show that coexistence forces exactly the same distinct label pair {a,b}. Let the singleton F have B vertex z adjacent only to a,b in the core (its actual far leaf cannot be interior to a path). Write the L connector as a-x-u-v-y-b, with x,y,u,v all core degree two. The nonedge a,y requires a simple five-path. If it ends via v, its last three edges must be x-u-v-y, leaving a two-path from a to x. Such a two-path is impossible: x's only usable neighbors are a,u, and a is not adjacent to u. If it ends via b, it requires a simple four-path from a to b. That path cannot use z, because z's only usable neighbors are its two endpoints a,b, so using z would make the whole path the two-path a-z-b. The required four-path and a-z-b would therefore form C6. This contradicts saturation, proving N<=1.
+
 ## Scope
 
-This replaces unrestricted counts of negative local terms in the mixed BB partition by N<=2, and identifies the precise shared-label two-type case. The ordinary L-bipartite connectors, and the at most three positive local-budget connectors, still need further analysis. No original count change.
+This replaces unrestricted counts of negative local terms by N<=1 and gives the uniform two-unit budget. The ordinary L-bipartite connectors and the at most two positive local-budget connectors still need further analysis. No original count change.

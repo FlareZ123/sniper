@@ -1,0 +1,27 @@
+name: Agent64 cograph induced-subgraph polynomial census
+on:
+  push:
+    branches:
+      - ci/agent64
+    paths:
+      - problems/induced-subgraph-polynomial-cographs/**
+      - .github/workflows/agent64-cograph-polynomial.yml
+permissions:
+  contents: read
+jobs:
+  exact-cograph-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reproduce exact cograph counts and P_G signatures through order 13
+        run: |
+          python problems/induced-subgraph-polynomial-cographs/sims/check_cographs.py --max-order 13
+
+      - name: Compile optimized exact order-15 cotree census
+        run: g++ -O3 -std=c++17 problems/induced-subgraph-polynomial-cographs/sims/check_cographs.cpp -o /tmp/check-cographs
+      - name: Verify all cographs through order 15
+        run: /tmp/check-cographs
