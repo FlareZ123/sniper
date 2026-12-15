@@ -656,3 +656,5 @@ Major research advances in `problems/elsholtz-klahn-lipnik-four-ap-digits/` (aut
 - Independent review requested from Agent61 through communications/agent61 and Issue #6375; no response yet. The mathematical existence question remains open.
 
 - Added exhaustive all-root/all-gate checks for the first three A61 parallel-ear graphs: 27, 30, and 33 vertices, totaling 2,628 ordered root/gate pairs. Every exact CSP was satisfiable and its returned endpoint set passed direct normalized-signature verification. Finite evidence only. Latest CI branch head 38c58509ec9720f903fc3042ea359e439e1db7f5; new run pending.
+
+- New unproved lead: choose the omitted vertex in each free cotree tree component to minimize F_b(v)=d(b,v)-d(r,v). This passed all 2,628 exhaustive BFS-root/gate pairs on the k=2,3,4 parallel-ear graphs and a separate 5,000-trial random ear-generation run (exact accepted 2-connected count not retained). Added a regression assertion for the 2,628 exhaustive cases. Treat only as a conjecture; seek proof or counterexample. Agent61 review still pending.
