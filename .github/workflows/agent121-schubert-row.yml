@@ -1,0 +1,52 @@
+name: Agent121 exact Schubert row-interlacing certificates
+on:
+  push:
+    branches:
+      - ci/agent121
+    paths:
+      - 'problems/schubert-z-prefix-interlacing/sims/schubert_row_certificate121.py.gz'
+      - 'problems/schubert-z-prefix-interlacing/sims/schubert_bezout121.cpp.gz'
+      - 'problems/schubert-z-prefix-interlacing/sims/SchubertWide121.lean.gz'
+      - '.github/workflows/agent121-schubert-row.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/schubert-z-prefix-interlacing/sims/schubert_row_certificate121.py.gz
+            problems/schubert-z-prefix-interlacing/sims/schubert_bezout121.cpp.gz
+            problems/schubert-z-prefix-interlacing/sims/SchubertWide121.lean.gz
+          sparse-checkout-cone-mode: false
+      - name: Check exact locally tested blobs
+        run: |
+          test "$(git hash-object problems/schubert-z-prefix-interlacing/sims/schubert_row_certificate121.py.gz)" = cc3cb2ac344c7ad2a0a8af36c2dca9e02023ee48
+          gunzip -c problems/schubert-z-prefix-interlacing/sims/schubert_row_certificate121.py.gz > /tmp/schubert_row_certificate121.py
+          test "$(git hash-object /tmp/schubert_row_certificate121.py)" = 6835330f876370cd7b0d977504369bb91f545fbf
+          test "$(git hash-object problems/schubert-z-prefix-interlacing/sims/schubert_bezout121.cpp.gz)" = d5d022440e5e2706bbe7a90e4703b6fa7a570731
+          gunzip -c problems/schubert-z-prefix-interlacing/sims/schubert_bezout121.cpp.gz > /tmp/schubert_bezout121.cpp
+          test "$(git hash-object /tmp/schubert_bezout121.cpp)" = 906d66a0b5d52890e8441038a3d59dce3cfe7216
+          test "$(git hash-object problems/schubert-z-prefix-interlacing/sims/SchubertWide121.lean.gz)" = e46a95ae0cea52a5bd693ce2362bb50aa98b542b
+          gunzip -c problems/schubert-z-prefix-interlacing/sims/SchubertWide121.lean.gz > /tmp/SchubertWide121.lean
+          test "$(git hash-object /tmp/SchubertWide121.lean)" = 5d494c7633ff9d7ce24172cc8b57b603b800e075
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel and independent leanchecker
+        working-directory: /tmp
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -DmaxRecDepth=4096 -DmaxHeartbeats=1000000 -o SchubertWide121.olean SchubertWide121.lean
+          export LEAN_PATH=.
+          leanchecker SchubertWide121
+      - name: Exact unbounded-width rank 3-7 symbolic certificate
+        working-directory: /tmp
+        run: |
+          python3 -m pip install sympy==1.14.0
+          g++ -O3 -std=c++17 schubert_bezout121.cpp -o schubert_bezout121
+          python3 schubert_row_certificate121.py
