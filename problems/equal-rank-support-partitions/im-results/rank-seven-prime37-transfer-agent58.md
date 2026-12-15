@@ -59,7 +59,7 @@ This is stronger for the upper-bound search than the existing \(\mathbb F_3\) ob
 
 ## Reproducible checks and limitations
 
-- `sims/verify_prime37_58.py` uses exact rational and modular Gaussian elimination. It checks the seven squared Hadamard margins, exhausts 37,458 binary matrices through size 3-by-5, checks every nonempty submatrix of eight smaller deterministic matrices, and checks 5,000 deterministic submatrices each of one 8-by-8 and one 9-by-9 matrix. These are regression checks, not the universal proof.
+- `sims/verify_prime37_58.py` uses exact rational and modular Gaussian elimination. It checks all squared Hadamard margins for primes 7, 17, and 37, exhausts 37,458 binary matrices through size 3-by-5, checks every nonempty submatrix of eight smaller deterministic matrices, and checks 5,000 deterministic submatrices each of one 8-by-8 and one 9-by-9 matrix. Every sampled/exhaustive rank comparison is made for all three prime thresholds. These are regression checks, not the universal proof.
 - `sims/RankSevenPrime37.lean` kernel-checks the seven integer margins and the implication from the squared determinant bound to nonvanishing modulo 37. It has no `sorry`; the reported dependencies are only `propext` and `Quot.sound`. The analytic Hadamard inequality and matrix-rank correspondence are proved above, not claimed as end-to-end Lean formalization.
 - Local strict Lean command: `lean --trust=0 --error=hasSorry -DwarningAsError=true RankSevenPrime37.lean`.
 
@@ -76,4 +76,4 @@ The same argument gives smaller exact fields for the lower thresholds already pr
 | rank at most 5 | 6 | 17 | at most 14 |
 | rank at most 6 | 7 | 37 | at most 32 |
 
-Thus cap-four partitions can be checked exactly over \\(\\mathbb F_7\\), cap-five partitions over \\(\\mathbb F_{17}\\), and cap-six partitions over \\(\\mathbb F_{37}\\). In particular, the existing rank-six/cap-four obstruction can be upgraded from a merely necessary F3 test to an exact F7 rank-threshold test. The Lean file now checks all three families of squared integer margins; it still does not formalize Hadamard's inequality itself.
+Thus cap-four partitions can be checked exactly over \\(\\mathbb F_7\\), cap-five partitions over \\(\\mathbb F_{17}\\), and cap-six partitions over \\(\\mathbb F_{37}\\). In particular, the existing rank-six/cap-four obstruction can be upgraded from a merely necessary F3 test to an exact F7 rank-threshold test. The Lean file now checks all three families of squared integer margins and the generic determinant-bound implication; it still does not formalize Hadamard's inequality itself.
