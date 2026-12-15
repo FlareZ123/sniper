@@ -143,3 +143,80 @@ if __name__ == "__main__":
         total += count
         print(f"L={L:2d} N={N:2d} eligible_orbits={count:4d} exact_recurrence=PASS")
     print(f"PASS: {total} eligible Fourier orbits checked across L=2..24")
+
+
+# Independent direct determinant check over Q(omega), for small L.
+from fractions import Fraction
+
+@dataclass(frozen=True)
+class QE:
+    a: Fraction = Fraction(0)
+    b: Fraction = Fraction(0)
+
+    def __add__(x, y):
+        return QE(x.a+y.a, x.b+y.b)
+
+    def __neg__(x):
+        return QE(-x.a, -x.b)
+
+    def __sub__(x, y):
+        return x + (-y)
+
+    def __mul__(x, y):
+        return QE(x.a*y.a-x.b*y.b,
+                  x.a*y.b+x.b*y.a-x.b*y.b)
+
+    def inv(x):
+        norm = x.a*x.a-x.a*x.b+x.b*x.b
+        if norm == 0:
+            raise ZeroDivisionError
+        return QE((x.a-x.b)/norm, -x.b/norm)
+
+
+def direct_det(L, N, lam, mu, thirds=False):
+    zero = QE()
+    one = QE(Fraction(1))
+    w = QE(Fraction(lam.a), Fraction(lam.b))
+    v = QE(Fraction(mu.a), Fraction(mu.b))
+    matrix = [[zero for _ in range(L)] for _ in range(L)]
+    scale = 3 if thirds else 1
+    for i in range(L):
+        matrix[i][i] = QE(-w.a, -w.b)
+        if i >= 1:
+            matrix[i-1][i] = QE(-i*v.a, -i*v.b)
+        if i+1 < L:
+            matrix[i+1][i] = QE(Fraction(scale))
+        if i >= 2:
+            c = 3*i*(i-1)*(N-i+2) if thirds else i*(i-1)*(N-i+2)
+            matrix[i-2][i] = QE(Fraction(c))
+    determinant = one
+    for col in range(L):
+        pivot = next((r for r in range(col, L) if matrix[r][col] != zero), None)
+        if pivot is None:
+            return zero
+        if pivot != col:
+            matrix[pivot], matrix[col] = matrix[col], matrix[pivot]
+            determinant = -determinant
+        p = matrix[col][col]
+        determinant = determinant*p
+        inverse = p.inv()
+        for row in range(col+1, L):
+            if matrix[row][col] == zero:
+                continue
+            factor = matrix[row][col]*inverse
+            for j in range(col+1, L):
+                matrix[row][j] = matrix[row][j]-factor*matrix[col][j]
+            matrix[row][col] = zero
+    return determinant
+
+
+for L in range(2, 13):
+    N, thirds, modes = eligible_modes(L)
+    for a, b, c, A, B, C in modes:
+        lam = E(a, 0) + b*OMEGA + c*OMEGA2
+        mu = E(a, 0) + b*OMEGA2 + c*OMEGA
+        recurrence_value = determinant_recurrence(N, lam, mu, L, thirds)[L]
+        matrix_value = direct_det(L, N, lam, mu, thirds)
+        assert matrix_value == QE(Fraction(recurrence_value.a),
+                                  Fraction(recurrence_value.b)), (L, (a,b,c))
+print("PASS: direct exact determinant agrees for every eligible mode L=2..12")
