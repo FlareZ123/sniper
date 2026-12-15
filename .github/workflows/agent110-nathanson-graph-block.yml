@@ -1,0 +1,35 @@
+name: Agent110 graph-incidence MSTD attachment
+on:
+  push:
+    branches:
+      - ci/agent110
+    paths:
+      - 'problems/nathanson-mstd-affine-infinitude/sims/GraphBlock110.lean'
+      - '.github/workflows/agent110-nathanson-graph-block.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/nathanson-mstd-affine-infinitude/
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Verify literal graph and residue certificates
+        run: |
+          set -eu
+          lean --version
+          test "$(git hash-object problems/nathanson-mstd-affine-infinitude/sims/GraphBlock110.lean)" = 1344c24cead5c06232ead99403a0cbf88745cfe4
+          lean --trust=0 --error=hasSorry problems/nathanson-mstd-affine-infinitude/sims/GraphBlock110.lean
