@@ -1,0 +1,53 @@
+name: Agent23 direct XOR deficit and extremal arithmetic
+on:
+  push:
+    branches: [ci/agent23]
+    paths:
+      - 'problems/rfz-xor-interval-count/sims/XorCount.lean'
+      - 'problems/rfz-xor-interval-count/sims/XorDeficit23.lean'
+      - 'problems/rfz-xor-interval-count/sims/XorDirect23.lean'
+      - '.github/workflows/agent23-xor-deficit.yml'
+permissions:
+  contents: read
+jobs:
+  xor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/rfz-xor-interval-count/sims
+          sparse-checkout-cone-mode: false
+      - name: Check exact proof objects
+        run: |
+          test "$(git hash-object 'problems/rfz-xor-interval-count/sims/XorCount.lean')" = 748d9715edab2500e64c242e04f01ad6e22896cf
+          test "$(git hash-object 'problems/rfz-xor-interval-count/sims/XorDeficit23.lean')" = 89ebc059d16772e7d6295cfcf5b0251647e135d7
+          test "$(git hash-object 'problems/rfz-xor-interval-count/sims/XorDirect23.lean')" = 28e4380aaa422e171d700c56ccdb0a3a32f8a4c1
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel and axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          cd 'problems/rfz-xor-interval-count/sims'
+          export LEAN_PATH="$PWD"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o XorCount.olean XorCount.lean | tee /tmp/xor-audit.log
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o XorDeficit23.olean XorDeficit23.lean | tee -a /tmp/xor-audit.log
+          lean --trust=0 --error=hasSorry -DwarningAsError=true XorDirect23.lean | tee -a /tmp/xor-audit.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path('/tmp/xor-audit.log').read_text().splitlines()
+          reports = [line for line in lines if "depends on axioms:" in line or "does not depend on any axioms" in line]
+          assert len(reports) == 22, reports
+          for line in reports:
+              if "depends on axioms:" in line:
+                  axioms = set(re.search(r"\[(.*)\]", line).group(1).split(", "))
+                  assert axioms <= {"propext", "Classical.choice", "Quot.sound"}, line
+          print("PASS: 22 reports; standard axioms only")
+          PY
