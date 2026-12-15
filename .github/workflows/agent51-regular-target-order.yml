@@ -9,6 +9,7 @@ on:
       - 'problems/finite-induced-saturation-flip/sims/check_regular_saturation51.py'
       - 'problems/finite-induced-saturation-flip/sims/c5_order8_exact_agent51.cpp'
       - 'problems/finite-induced-saturation-flip/sims/count_degree34_order8_agent51.cpp'
+      - 'problems/finite-induced-saturation-flip/sims/c5_rook_order9_agent51.cpp'
       - '.github/workflows/agent51-regular-target-order.yml'
 
 jobs:
@@ -45,3 +46,9 @@ jobs:
 
       - name: Verify the exact search-space count independently
         run: /tmp/count_degree34
+
+      - name: Compile the explicit 9-vertex C5 host verifier
+        run: g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/finite-induced-saturation-flip/sims/c5_rook_order9_agent51.cpp -o /tmp/c5_rook_order9
+
+      - name: Verify the rook-graph C5-saturation construction
+        run: /tmp/c5_rook_order9
