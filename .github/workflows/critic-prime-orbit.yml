@@ -1,0 +1,49 @@
+name: Critic prime-order circulant field rank
+on:
+  push:
+    branches: [ci/critic]
+    paths:
+      - 'problems/fooling-set-circulant-rank/sims/PrimeOrbitCritic.lean'
+      - 'problems/fooling-set-circulant-rank/sims/prime_orbit_critic.py'
+      - '.github/workflows/critic-prime-orbit.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/fooling-set-circulant-rank/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate exact inputs
+        run: |
+          test "$(git hash-object problems/fooling-set-circulant-rank/sims/PrimeOrbitCritic.lean)" = a69b6a07ef4e8ef62f90437b55c22ae6dba0b007
+          test "$(git hash-object problems/fooling-set-circulant-rank/sims/prime_orbit_critic.py)" = 445a83c1829da4b15c3bb983ebb7d8244dd35e94
+      - name: Exact cyclotomic-field witnesses
+        run: |
+          python -m pip install sympy==1.14.0
+          python problems/fooling-set-circulant-rank/sims/prime_orbit_critic.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and axiom check
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 problems/fooling-set-circulant-rank/sims/PrimeOrbitCritic.lean 2>&1 | tee "$RUNNER_TEMP/prime-orbit-axioms.txt"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/prime-orbit-axioms.txt")" -eq 9
+          ! grep -Eq 'sorryAx|warning:|error:' "$RUNNER_TEMP/prime-orbit-axioms.txt"
+          python3 -c 'import re,sys; allowed={"propext","Classical.choice","Quot.sound"}; rows=re.findall(r"depends on axioms: \[(.*?)\]",open(sys.argv[1]).read()); assert len(rows)==9 and all(set(x.split(", "))<=allowed for x in rows)' "$RUNNER_TEMP/prime-orbit-axioms.txt"
