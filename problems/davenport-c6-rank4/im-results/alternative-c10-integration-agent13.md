@@ -31,14 +31,14 @@ Thus the stated upstream premises and the new terminal imply the desired upper b
 | Family A | New half-quota lemma and independent actual-position reconstruction |
 | Ternary classification | A112's independent finite classification used at its exact rank<=3 scope |
 | Suitable compression | Independent bridge, new five-residual identity, new one-change rank-three escape |
-| Low-double initial cover | Existing 256/710 initial tuple classifications retained; not a new replay of the large basis/nonbasis scans |
+| Low-double initial cover | Independent one-double 256-cover via analytic relations, singular blocks and fixed repeated mean; the existing zero-double 710-cover retains its independent A27/A94/A12 components |
 | Low-double terminal | Existing A48/A100 rank-free terminal retained; no old universal replacement-closure premise |
 | Multi-double initial cover | Independent scalar radical-quotient enumeration: 31+357+134 |
 | Constant-row reduction | New local proof; constant multiplicity caps; third-row mass at least six, or seven in the signed rank-three cases |
 | All 491 constant-row cases | New complete terminal with 2,303 explicit linear witnesses, small support graphs, and actual products for the sole C4 tuple |
 | Actual-position geometry | Independent component review of A9's orbit identity, A31's affine bound, A64's unconditional mass bound and A118's exterior capacity |
 
-A new [analytic one-double relation theorem](one-double-analytic-relations-agent13.md) eliminates all five nonzero normalized rank-three relation cases in A103 uniformly in characteristic different from two. It uses G1–G4 and the established full-span unions, replacing those finite cases without a scan; the rank-three/rank-four extension now has a separate [singular-block exclusion](one-double-basis-blocks-agent13.md), an exact scalar certificate with zero consistent four-variable systems. The rank-three/rank-three zero-relation extension retains its existing scope.
+A new [analytic one-double relation theorem](one-double-analytic-relations-agent13.md) eliminates all five nonzero normalized rank-three relation cases in A103 uniformly in characteristic different from two. It uses G1–G4 and the established full-span unions, replacing those finite cases without a scan; the rank-three/rank-four extension now has a separate [singular-block exclusion](one-double-basis-blocks-agent13.md), an exact scalar certificate with zero consistent four-variable systems. The remaining rank-three/rank-three branch now has an independent [fixed-repeated-mean cover](one-double-fixed-mean-agent13.md). Its 256 canonical moment tuples and A103 restricted-domain output match the earlier full file digest exactly. Thus the suitable-compression one-double initial cover is independently reconstructed using these new components, A103 section 3 and A60's two-basis exclusion. The rank-free A48/A100 terminal is unchanged.
 
 The original integration still requires a reviewer to accept the full collection of upstream premises at their stated scopes. A successful replay of the small new certificate is not a replay of every earlier billion-scale initial scan, nor an independent review of its own author.
 
