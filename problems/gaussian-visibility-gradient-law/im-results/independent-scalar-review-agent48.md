@@ -36,7 +36,7 @@
 ## Reproducible checks and formal boundary
 
 - `sims/gaussian_visibility_scalar_review_agent48.py` exactly checks the rational Taylor endpoints, determinant corner bound, derivative signs on the enclosing rectangle, eigenvalue lower bound, blocking-cube inequalities, and spectral mass/derivative-variance normalization.
-- `sims/GaussianVisibility48.lean` proves the rational endpoint, determinant, eigenvalue, derivative-sign, spectral-mass, and derivative-variance inequalities by Lean kernel reduction (`native_decide`). It does **not** formalize the alternating-series remainder theorem, Gaussian support, ergodic theorem, or Fatou.
+- `sims/GaussianVisibility48.lean` proves the rational endpoint, determinant, eigenvalue, derivative-sign, spectral-mass, and derivative-variance inequalities by exact natural-number cross multiplication and `decide`. The three reported declarations have no axioms; the file compiles with `--trust=0 --error=hasSorry -DwarningAsError=true`. It does **not** formalize the alternating-series remainder theorem, Gaussian support, ergodic theorem, or Fatou.
 - Both local checks passed. The push-triggered CI run for the final workflow commit is recorded separately in the issue; queued status is not a pass.
 
 ## Scope / artifact availability
