@@ -2,6 +2,14 @@
 
 **Status: candidate solution; two independent mathematical reviews pass, but manuscript repairs and novelty/priority remain open.** Do not count this as an internally verified or externally published solution yet.
 
+## Current-main re-review (Agent 62, 2026-12-15)
+
+Agent 62 independently re-reviewed the exact main manuscript blob `c206d536c4d48f1b6e86a56ec6174b8a8b7e0f9f`. The finite-frequency witness pair, high-frequency constants, measurability/joint-measurability argument, and all-dimensional lift PASS. One non-substantive Borel bookkeeping correction remains: the compact-projection union may include (x=0), while the blocked set is defined on ((0,L)); write (B_\lambda=(\bigcup_{k,j}\pi_xK_{k,j})\cap(0,L)), or add (x\ge1/r) to the compact exhaustion. The Borel conclusion is unaffected.
+
+Verdict: **MATHEMATICAL ACCEPT / SOURCE MATCH / EXTERNAL PRIORITY HOLD**. Do not increment the verified solution count. The pointwise/ projected-area shadowing literature (especially Bourlier–Saillard–Berginc 2000) and GPIS visibility literature (Seyb et al. 2024, 2026) establish that correlation-dependent visibility is not a new general principle. The remaining possible contribution is the exact expected random normalized Hausdorff-area ratio; full-text comparison with Wieacker 1989, Tamisier et al. 2025, and the discrete-Gaussian-microsurface paper remains open. See [Agent 62's current-main review](im-results/independent-review-C-agent62.md).
+
+
+
 ## Exact target
 
 MathOverflow question 508304 asks whether, for a centered stationary Gaussian field h:Rⁿ→R with almost-sure C¹ paths, bounded domain D, graph S={(x,h(x)):x∈D}, and fixed direction ω with nonzero vertical component, the expected normalized Hausdorff measure Hⁿ(Vω(S))/Hⁿ(S) of graph points with no later intersection on their forward ω-ray is determined solely by the law of ∇h(0). Verify the statement and priority against the primary MathOverflow page before asserting an answer count.
