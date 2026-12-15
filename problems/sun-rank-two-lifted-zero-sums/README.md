@@ -1,5 +1,10 @@
 # Sun — rank-two lifted zero sums
 
+
+## Additional local carry exclusions in the p=17 residual (2026-12-15)
+
+The remaining branch is still not solved, but two exact four-type configurations are now excluded by short zero-sum carry identities. With independent nonzero A,B, set C=6A and D=11A-B: heights h(A)>=6 and h(B),h(C),h(D)>=2 are impossible, since the zero-sum blocks 5A+2C, 6A+B+D, and 2B+2C+2D have lifted sums zero while their combination 16S1+15S2+S3 equals 17*33A !=0 mod 289. Thus, when the on-line maximum A has height at least 6, the two partner residues 6A and 11A-B cannot both be double types for any off-line B. Also, if A0=-2C0 and D0=5C0-B0 with B0,C0 independent, the height pattern (3,3,2,3) on (A0,B0,C0,D0) is impossible by the analogous 11,14,1 carry identity. These are local avoidance conditions only: they do not eliminate all B>=4 profiles, and the cases A<=5 or partner-avoiding profiles remain open. Full derivations are in [the Agent20 carry-obstruction note](im-results/agent20-four-type-carry-obstructions.md).
+
 ## Original question and scope
 
 Zhi-Wei Sun, [On zero-sum problems of new types, arXiv:2606.18234v5](https://arxiv.org/abs/2606.18234v5), Conjecture 1.1(ii). For n>1, w_r(n) is the smallest N such that every sequence of N vectors in Z^r, each nonzero modulo n, has a nonempty subsequence whose sum is zero modulo n but not zero modulo n^2. The original rank-two question is w_2(n)=4n-3 for **every** integer n>1. The related general-rank Question 3.1 of Li–Ling–Sun–Zhu asks w_r(n)=2r(n-1)+1; it is not counted as a separate solved problem here.
