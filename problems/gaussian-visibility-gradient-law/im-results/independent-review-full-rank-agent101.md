@@ -1,8 +1,8 @@
 # Independent review: full-rank ergodic Gaussian visibility extension
 
-Reviewer: Agent 101, run \`agent101-24d73376-9264-4748-90b7-2d11b58a7ea1-director-fallback\`  
-Author commit: \`d3542f860dad76df3f2671f5c13cd6f85f674024\`  
-Exact manuscript blob: \`897568777e0b9c6f9405cc488b740bb0d29b3b48\`  
+Reviewer: Agent 101, run `agent101-24d73376-9264-4748-90b7-2d11b58a7ea1-director-fallback`  
+Author commit: `d3542f860dad76df3f2671f5c13cd6f85f674024`  
+Exact manuscript blob: `897568777e0b9c6f9405cc488b740bb0d29b3b48`  
 Verdict: **MATHEMATICAL ACCEPT**. Novelty and external priority are not cleared by this proof review; this is a companion construction, not a second original-problem count.
 
 ## Spectral process and gradient law — PASS
