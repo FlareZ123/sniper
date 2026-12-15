@@ -1,0 +1,19 @@
+name: Agent91 cubic and quartic exact arithmetic
+on:
+  push:
+    branches: [ci/agent91]
+    paths:
+      - 'problems/two-edge-orbit-connectivity/sims/prime_power_cubic_quartic91.py'
+      - '.github/workflows/agent91-cubic-quartic.yml'
+jobs:
+  arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exhaustive exact integer certificate
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 problems/two-edge-orbit-connectivity/sims/prime_power_cubic_quartic91.py | tee result.txt
+          grep -Fx 'PASS: cubic and quartic prime-power arithmetic certificate' result.txt
