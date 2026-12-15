@@ -5,7 +5,7 @@ from pathlib import Path
 import tarfile
 import tempfile
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "sims" / "Six27A4.tar.gz"
 with tempfile.TemporaryDirectory() as td:
     with tarfile.open(ARCHIVE, "r:gz") as tf:
