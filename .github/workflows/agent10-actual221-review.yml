@@ -1,0 +1,37 @@
+name: Agent10 independent actual221 rank-four review
+on:
+  push:
+    branches:
+      - ci/agent10
+    paths:
+      - 'problems/affine-partition-singletons/sims/actual221-review-agent10/**'
+      - '.github/workflows/agent10-actual221-review.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/affine-partition-singletons/sims/actual221-review-agent10/
+          sparse-checkout-cone-mode: false
+      - name: Independent catalogue and exact-cover matcher
+        run: |
+          set -euxo pipefail
+          cd problems/affine-partition-singletons/sims/actual221-review-agent10/
+          sha256sum -c <<'EOF'
+          b1d13bc0de64673cf699f752ad6a4716038de5f4c0ec27011b4c734a422aea08  catalog.cpp
+          9727e51615fc6f588eb2a3fd9c0aba79fabfae4329bafe23f1a60fdf0dce1be2  matcher.cpp
+          e2d7f9eb74e4518e54c6f4c7aebf6296e0418b8903e77c518fc05ae5875e8b85  review.py
+          EOF
+          g++ -O3 -std=c++17 catalog.cpp -o /tmp/catalog10
+          g++ -O3 -std=c++17 matcher.cpp -o /tmp/matcher10
+          mkdir -p /tmp/a10actual221
+          for e in 4 5 8 10; do
+            /tmp/catalog10 "$e" > /tmp/a10actual221/cat"$e".txt 2> /tmp/a10actual221/cat"$e".log
+            tail -n 1 /tmp/a10actual221/cat"$e".log
+          done
+          python3 review.py /tmp/a10actual221 /tmp/matcher10
