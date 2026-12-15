@@ -146,6 +146,7 @@ def run(max_degree):
     assert max_degree >= 9
     checked = 0
     bockstein_degrees = []
+    witnesses = []
     for m in range(9, max_degree + 1, 4):
         a = positive_block(m)
         nullity, beta_rank = bockstein_rank(a, 5)
@@ -154,6 +155,7 @@ def run(max_degree):
         p = next_prime(m)
         det = determinant_mod(a, p)
         assert det != 0, (m, p, det)
+        witnesses.append((m, p, det))
         if m % 20 == 9:
             assert beta_rank == nullity, (m, beta_rank, nullity)
             bockstein_degrees.append(m)
@@ -163,10 +165,13 @@ def run(max_degree):
     print("mod-5 nullities: all match the six-generator graded-module formula")
     print("injective mod-25 Bockstein degrees:", ", ".join(map(str, bockstein_degrees)))
     print("Bockstein injectivity excludes rational kernel in each listed degree.")
+    print("Prime-above-degree witnesses (m, p, determinant mod p):")
+    for row in witnesses:
+        print(*row)
     print("Finite certificates only; no all-degree claim.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--max-degree", type=int, default=297)
+    parser.add_argument("--max-degree", type=int, default=509)
     run(parser.parse_args().max_degree)
