@@ -43,6 +43,22 @@ If \(t_0\ne0\), choose \(k\in\{1,\ldots,p-1\}\) representing \(t/t_0\) in \(\mat
 
 **Finite-R reduction obtained.** Within the finite-R branch of the Theorem 7.1 proof, it is enough to find a nonzero homogeneous Gram distance \(c-d\) among the disjoint-support certificates. The block argument handles every target from that one subsequence. It does not resolve the isotropic case \(c=d\). The source's separate infinite-R branch, where \(R\) itself gives an unrestricted infinite sumset, is not covered by this certificate argument: one must still determine whether \(R\) contains the required equilateral sets or whether a quotient/coset construction can supply them.
 
+## Infinite-R branch: a quadratic-rank dichotomy
+
+In the source's other case, \(R\) is infinite and already satisfies \(R\subseteq\mathcal P(A)\) and \(\mathcal P(A)+R=\mathcal P(A)\). The unrestricted sumset condition is automatic for any \(B\subseteq R\), because \(R\) is a subgroup. Let \(\beta_R(x,y)=\langle x,y\rangle\) be the polar form restricted to \(R\).
+
+If \(\beta_R\) has infinite rank, the prescribed-distance conclusion follows. Recursively choose \(u_n\in R\) pairwise orthogonal with \(Q(u_n)\ne0\): after finitely many choices, the orthogonal complement in \(R\) has finite codimension, so the restricted form still has infinite rank; in odd characteristic a nonzero symmetric form has some vector of nonzero quadratic norm. Since the field is finite, pass to an infinite subsequence with \(Q(u_n)=c\ne0\). Group this sequence into pairs. Cauchy–Davenport gives \(\alpha,\gamma\in\mathbb F_p\) with
+\[
+\alpha^2+\gamma^2=\frac{t}{2c}.
+\]
+For each pair define \(v_n=\alpha u_{2n}+\gamma u_{2n+1}\). The \(v_n\) are pairwise orthogonal, all have norm \(t/2\), and hence \(Q(v_n-v_m)=t\) for \(n\ne m\). They lie in \(R\), so \(B=\{v_n\}\) has \(B+B\subseteq R\subseteq\mathcal P(A)\).
+
+If \(\beta_R\) has finite rank, its radical
+\[
+R_0=\{r\in R:\langle r,R\rangle=0\}
+\]
+has finite codimension in the infinite-dimensional vector space \(R\), and is therefore infinite-dimensional. Moreover \(Q(r)=\langle r,r\rangle=0\) for every \(r\in R_0\): it is an infinite-dimensional totally singular subspace. This is the remaining infinite-R obstruction. The rank dichotomy does not assume that \(R\) is nondegenerate.
+
 ## Ambient geometry is not the obstruction
 
 For every odd prime \(p\), the set of squares has size \((p+1)/2\); Cauchy–Davenport implies its sum with itself is all of \(\mathbb F_p\). Thus every \(t/2\) is \(a^2+b^2\). The vectors \(v_n=ae_{2n-1}+be_{2n}\) have disjoint supports and \(Q(v_n-v_m)=t\) for \(n\ne m\). Hence \(G\) itself contains an infinite equilateral set at every nonzero distance. This does not ensure its pair sums lie in the particular \(\mathcal P(A)\).
@@ -54,7 +70,7 @@ For every odd prime \(p\), the set of squares has size \((p+1)/2\); Cauchy–Dav
 
 ## Next decisive obligation
 
-Two distinct branches remain. First, in the infinite-R case of Theorem 7.1, determine whether the repeatable-representation subgroup \(R\) necessarily contains an infinite equilateral set at every nonzero distance, or whether the R-saturated subset-sum set permits a quotient/coset construction. Second, in the finite-R case, prove or refute that positive upper density forces a nonzero homogeneous Gram distance among the disjoint-support certificates. The isotropic alternative \(Q(b_i-b_j)=0\) makes all pairwise differences totally singular, but is not yet known here to contradict positive density or certificate maximality. Do not count the ambient construction or either conditional reduction as a solution.
+Two residual cases remain. In the infinite-R branch, the infinite-rank restriction of the polar form is now handled; the finite-rank case leaves an infinite-dimensional totally singular radical (R_0). In the finite-R branch, prove or refute that positive upper density forces a nonzero homogeneous Gram distance among the disjoint-support certificates. The isotropic alternative \(Q(b_i-b_j)=0\) makes all pairwise differences totally singular, but is not yet known here to contradict positive density or certificate maximality. Do not count the ambient construction or either conditional reduction as a solution.
 
 ## Source
 
