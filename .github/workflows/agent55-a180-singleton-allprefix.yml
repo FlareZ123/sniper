@@ -1,0 +1,28 @@
+name: Agent 55 A180 one-vertex core, all singleton-max support profiles
+on:
+  push:
+    branches:
+      - ci/agent55
+    paths:
+      - 'problems/forest-quiver-zeta-residues/sims/four_transfer18055.py'
+      - 'problems/forest-quiver-zeta-residues/sims/four_envelope18055.py'
+      - 'problems/forest-quiver-zeta-residues/sims/four_high18055.py'
+      - 'problems/forest-quiver-zeta-residues/sims/four_low18055.py'
+      - '.github/workflows/agent55-a180-singleton-allprefix.yml'
+permissions:
+  contents: read
+jobs:
+  high-support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: problems/forest-quiver-zeta-residues
+        run: python3 sims/four_high18055.py 1 119
+  exceptional-maximum-prefix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: problems/forest-quiver-zeta-residues
+        run: python3 sims/four_low18055.py 1 119
