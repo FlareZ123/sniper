@@ -7,6 +7,7 @@ on:
       - '.github/actions/setup-pinned-lean/action.yml'
       - 'problems/awan-sumset-popularity/sims/NormTorus27.lean'
       - 'problems/awan-sumset-popularity/sims/norm_torus27.py'
+      - 'problems/awan-sumset-popularity/sims/norm_torus5_27.py'
 permissions:
   contents: read
 jobs:
@@ -21,11 +22,14 @@ jobs:
             .github/actions/setup-pinned-lean
             problems/awan-sumset-popularity/sims/NormTorus27.lean
             problems/awan-sumset-popularity/sims/norm_torus27.py
+            problems/awan-sumset-popularity/sims/norm_torus5_27.py
           sparse-checkout-cone-mode: false
       - name: Exact arithmetic and finite field regressions
         run: |
           test "$(git hash-object problems/awan-sumset-popularity/sims/norm_torus27.py)" = 38c31cdf1d5dcd872fa163bed1d170c781e10ecb
           python3 problems/awan-sumset-popularity/sims/norm_torus27.py
+          test "$(git hash-object problems/awan-sumset-popularity/sims/norm_torus5_27.py)" = c97a13d8650dc5ff19902c19d3bc875fe25bf4a3
+          python3 problems/awan-sumset-popularity/sims/norm_torus5_27.py
       - uses: ./.github/actions/setup-pinned-lean
       - name: Strict Lean and independent kernel replay
         working-directory: problems/awan-sumset-popularity/sims
