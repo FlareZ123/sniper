@@ -1,0 +1,49 @@
+name: Agent 20 rank-nine candidate exhaustive test
+on:
+  push:
+    branches:
+      - ci/agent20
+    paths:
+      - 'problems/equal-rank-support-partitions/sims/rank9_complete20.cpp'
+      - 'problems/equal-rank-support-partitions/sims/rank9_pivot20.cpp'
+      - 'problems/equal-rank-support-partitions/sims/rank9_fiber8373.txt'
+      - '.github/workflows/agent20-rank9-test.yml'
+permissions:
+  contents: read
+jobs:
+  projected-column:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/equal-rank-support-partitions/sims/rank9_complete20.cpp
+            problems/equal-rank-support-partitions/sims/rank9_fiber8373.txt
+          sparse-checkout-cone-mode: false
+      - run: |
+          cd 'problems/equal-rank-support-partitions/sims'
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror rank9_complete20.cpp -o rank9
+          ./rank9 column ${{ matrix.shard }} 16 rank9_fiber8373.txt 0 1 3 5 10 11 12 15 17 18 19 20 26 27 28 29 30
+  canonical-row:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/equal-rank-support-partitions/sims/rank9_pivot20.cpp
+            problems/equal-rank-support-partitions/sims/rank9_fiber8373.txt
+          sparse-checkout-cone-mode: false
+      - run: |
+          cd 'problems/equal-rank-support-partitions/sims'
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror rank9_pivot20.cpp -o rank9
+          ./rank9 row ${{ matrix.shard }} 16 rank9_fiber8373.txt
