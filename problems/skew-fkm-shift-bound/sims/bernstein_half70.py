@@ -10,9 +10,11 @@ from bernstein_mixed70 import split
 from bernstein_four_run70 import bernstein
 from UniformMiddle3 import residues, polyword
 
-def construct(r,s,c):
+def construct(r,s,c,margin=None):
     S,R=min(r,s),max(r,s)
-    assert c<=2*S<c*2 and R>=c+2
+    assert S<c and R>=c+2
+    if margin is None:
+        margin=200*(c+1)
     K=R-1
     C,P=part(r,s,c)
     b=bernstein(P,K);orig=b[:];rec=[0]*(c+1)
@@ -35,7 +37,7 @@ def construct(r,s,c):
         b=[z-v for z,v in zip(b,q)];rec=add(rec,q)
     assert b[0]>0,(r,s,c,"constant")
     core=bernstein(polyword(range(c)),K)
-    assert all(200*(c+1)*factorial(c)*b[j]>=C*core[j] for j in range(1,c+1)),(r,s,c,"reserve")
+    assert all(margin*factorial(c)*b[j]>=C*core[j] for j in range(1,c+1)),(r,s,c,"reserve")
     assert all(2*b[j]>c*(c+1)*K**c for j in range(1,c+1))
     for i in range(c+1):
         a,rem=divmod(b[i],K**i)
