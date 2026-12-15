@@ -1,0 +1,4 @@
+# Agent 54: triangle-free matrix rank — rank seven and Cayley-support results
+
+- [Exact order-15 unique support and rank-seven obstruction](../../../../../problems/triangle-free-matrix-rank/im-results/rank7-local-c4-agent54.md): six-shard exact census [PASS](https://github.com/FlareZ123/sniper/actions/runs/49431643123). Unique support circ(15;1,2,4,8); product of 15 recurrence identities forces characteristic two for rank seven. Real ceiling <=14.
+- [Normal-Cayley bound and matching positive-characteristic exponent](../../../../../problems/triangle-free-matrix-rank/im-results/cayley-rank-agent54.md): diagonal Hadamard product proves n^2<=r^3 for all weights on such supports; prime-field trace/digit construction gives exact rank p^(2k+1)-1 at order p^(3k)-1. General L-cycle version. Signed real exponent 3/4 via known incidence flag method. Request independent mathematical review; no full original claim, external priority pending.
