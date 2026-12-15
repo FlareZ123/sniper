@@ -7,6 +7,8 @@ on:
       - .github/workflows/agent25-ehrenborg-normal-basis.yml
       - problems/ehrenborg-balanced-necklace-algebra/sims/normal_basis_necklace25.py
       - problems/ehrenborg-balanced-necklace-algebra/sims/EhrenborgBalanced25.lean
+      - problems/ehrenborg-bijective-lemmas/sims/lemma33_bijection_regression25.py
+      - problems/ehrenborg-bijective-lemmas/sims/cycle_lemma_regression25.py
 permissions:
   contents: read
 jobs:
@@ -22,12 +24,18 @@ jobs:
           sparse-checkout: |
             /problems/ehrenborg-balanced-necklace-algebra/sims/normal_basis_necklace25.py
             /problems/ehrenborg-balanced-necklace-algebra/sims/EhrenborgBalanced25.lean
+            /problems/ehrenborg-bijective-lemmas/sims/lemma33_bijection_regression25.py
+            /problems/ehrenborg-bijective-lemmas/sims/cycle_lemma_regression25.py
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Exact finite-field and orbit regression
         run: python3 problems/ehrenborg-balanced-necklace-algebra/sims/normal_basis_necklace25.py
+      - name: Exact Q8.5 bijection and cycle-lemma regressions
+        run: |
+          python3 problems/ehrenborg-bijective-lemmas/sims/lemma33_bijection_regression25.py
+          python3 problems/ehrenborg-bijective-lemmas/sims/cycle_lemma_regression25.py
       - name: Install pinned official Lean distribution
         run: |
           set -euo pipefail
