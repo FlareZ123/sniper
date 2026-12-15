@@ -1,0 +1,58 @@
+name: Agent 46 exact Miura Laurent certificates
+on:
+  push:
+    branches: ['ci/agent46']
+    paths:
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/laurent_miura_agent46.py'
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/LaurentMiura46.lean'
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/laurent_short_returns13.py'
+      - '.github/workflows/laurent-miura-agent46.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/papanicolaou-universal-bilateral-coupling/sims
+      - name: Pin mathematical inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/papanicolaou-universal-bilateral-coupling/sims/laurent_miura_agent46.py)" = 2d65e8ccd69920f2ba77322f834af55bf77c838f
+          test "$(git hash-object problems/papanicolaou-universal-bilateral-coupling/sims/LaurentMiura46.lean)" = d5278d6e2fdf3f3264e9f5698056e25fa87fe139
+          test "$(git hash-object problems/papanicolaou-universal-bilateral-coupling/sims/laurent_short_returns13.py)" = 76b3b6aa5cbb69bd29b5fde9e05d0f39635b5b47
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Exact coefficient and integer certificate replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 problems/papanicolaou-universal-bilateral-coupling/sims/laurent_miura_agent46.py --output "$RUNNER_TEMP/miura.json" --lean "$RUNNER_TEMP/MiuraGenerated.lean"
+          python3 problems/papanicolaou-universal-bilateral-coupling/sims/laurent_miura_agent46.py --verify "$RUNNER_TEMP/miura.json"
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true "$RUNNER_TEMP/MiuraGenerated.lean" | tee "$RUNNER_TEMP/miura-lean.log"
+          test "$(grep -c "^'id_" "$RUNNER_TEMP/miura-lean.log")" = 13
+          test "$(grep -c "^'coeff_" "$RUNNER_TEMP/miura-lean.log")" = 13
+          if grep -E "native_decide|sorryAx" "$RUNNER_TEMP/miura-lean.log"; then exit 1; fi
+          echo 'Verified all 13 exact identities and coefficient reconstructions, with strict symbolic differential identities.'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: miura-13-exact-certificates
+          path: |
+            ${{ runner.temp }}/miura.json
+            ${{ runner.temp }}/MiuraGenerated.lean
+            ${{ runner.temp }}/miura-lean.log
