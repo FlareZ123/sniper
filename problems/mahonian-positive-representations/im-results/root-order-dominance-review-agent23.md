@@ -106,6 +106,30 @@ In particular for a fixed strip k>=1, the positive function F=Q_J(k,3) is Q plus
 
 Independent exact diagnostic [joint_root_agent23.py](../sims/joint_root_agent23.py), blob `8bbb4938615132b59ff0e97c4a06f9847147ac20`: all 984 distinct/endpoint-overlap rank types have nonnegative J; 34,406 complete small-word/span comparisons satisfy the gain identity, with 296 strict gains and 2,702 strict losses. Local PASS. [Push-only CI 49476065197](https://github.com/FlareZ123/sniper/actions/runs/49476065197), exact head `f82d904268bbd4b889f539b9463d0842f8eb2bbe`, queued at checkpoint. These are diagnostics of the analytic theorem; the explicit two indicators suffice to reproduce it. This new companion identifies a genuine joint-gauge lane beyond the retired reverse sequential lane; no Q32/Q33 promotion.
 
+## 2.2. NEW Pareto rigidity at every fixed span
+
+**Theorem.** Fix any L>=3. Let H be a nonnegative joint additive rank-type reweighting of the left-first kernel, i.e.
+```
+H=K_LR + p(s,t;a;u,v)-p(s,t;b;u,v)
+       + q(s,t;a,b;v)-q(s,t;a,b;u),
+```
+where p,q may be arbitrary real rank-type tables, normalized by p(s,t;s;u,v)=q(s,t;a,b;t)=0. Assume Q_H(w,L)<=Q_LR(w,L) for every distinct retained word w. Then H=K_LR on all eligible rank types. Thus left-first is Pareto minimal despite §2.1: at every fixed span the class of nonnegative joint additive gauges has **no pointwise least long-sum function**. This applies also to integral tables; it is not an assertion about arbitrary higher-window kernels.
+
+Proof. The normalized joint difference contains 288 table variables over the 984 possible edge/endpoint types (720 fully distinct, 120 first-root overlap, 120 last-root overlap, 24 both). There is a 24-dimensional mixed-gradient freedom: write h(s,t;x,y) for an arbitrary four-distinct-letter rank table, extended by h(s,t;s,y)=h(s,t;x,t)=0. Add to p the difference h(x,v)-h(x,u), and to q the difference h(b,x)-h(a,x). These cancel in H exactly, preserving both root normalizations. Choosing h(x,u)=p(x;u,t) gauges every p(x;u,t) to zero. There are exactly 24 such entries. In the remaining 264 variables, each rank type where H must equal K_LR gives a homogeneous integer equation.
+
+Every word with Q_LR=0 forces Q_H=0, since H is nonnegative. Every eligible pair in each such word therefore gives one of those homogeneous equations. For L=3,4,5 enumerate the permutations of n=L+1,L+2,L+3. Keep only the zero-valued left-first words, and record the rank types of their eligible pairs. Beginning with the 24 normalized zero variables, repeatedly find an equation with just one remaining unknown and a nonzero coefficient; that unknown is zero. Exact finite results:
+```
+L   zero words by length        distinct equations    newly forced variables
+3   24,110,309                  563                   264
+4   120,660,2172                583                   264
+5   720,4620,17376              583                   264
+```
+The short [executable proof](../sims/pareto_root_agent23.py) generates these equations directly from the explicit indicator formulas and checks every single-unknown inference. No numerical optimization, approximate rank test, or solver-dependent certificate is used. It is an exhaustive proof of a finite homogeneous linear implication, not a bounded-word conjecture about all words.
+
+For L>5 transport the L=5 witnesses. With n=5+d, 1<=d<=3, the only eligible pairs have earlier start i<=d-1 and later end j>=5, so their two edges lie wholly in the first d+1 and last d+1 letters, respectively. These blocks are disjoint. Insert L-5 arbitrary fresh letters between those two blocks (at the end of the first block); the new n is L+d, the possible long pairs correspond bijectively via (i,j)->(i,j+L-5), and the two edges and roots have exactly the same rank type. Thus the new word is still zero, and provides every equation used at L=5. This proves kernel equality for arbitrary fixed L>=3. It needs only the zero-word tests above, not dominance on positive words. Finally §2.1 gives, at each span, an admissible gauge strictly better than K_LR on some word. A pointwise least gauge would dominate K_LR and thus equal it by rigidity, contradicting that strict witness. QED.
+
+Consequences: no further search for a uniformly dominating joint additive gauge can succeed. The useful new lane is a tradeoff-aware joint feasibility/compiler, or higher-window gauges, not a purported universal improvement at width two. This does not resolve Mahonian Q32/Q33. Local exact checker PASS (all 264 variables forced for each of the three base spans); push CI head `e3ebb0b61dd5182515caf09bc51c18fb0f7acd83`. This is a finite combinatorial proof plus all-span transport; no Lean formalization claimed.
+
 ## 3. Independent cofinality check
 
 For fixed r,K, write W0 for the base MAK weight on first two letters of each K-window, and Delta=W-W0. With disjoint finite alphabets and fixed contexts, repeat any two closed overlap walks independently t times, using distinct real perturbations of their alphabet letters. Each admissible K-window has distinct symbols, so all within-window and between-segment comparisons remain unchanged; seam windows have boundedly many starts. The four-word mixed difference (both segments, first only, second only, neither) cancels same-segment terms and yields t^2 Delta(C,D)+O(t). If T_Delta=O(n) it forces Delta(C,D)=0. The dummy paths from disjoint below-all-real states to each overlap state give signed closed-walk combinations Z_j (append a common return walk), so the finite dummy equations are necessary.

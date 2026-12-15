@@ -13,6 +13,7 @@ ROW=re.compile(r'h (\d+) div (\d+) min (-?\d+) max (-?\d+) empty (-?\d+) rate (\
 FULL=re.compile(r'# full-only h=(\d+) div=(\d+) minabs=(\d+) maxabs=(\d+) rate=(\d+)/(\d+) approx=.*')
 RECIP=re.compile(r'# reciprocal h=(\d+) div=(\d+) minabs=(\d+) maxabs=(\d+) rate=(\d+)/(\d+) approx=.*')
 PREFIX=re.compile(r'# reciprocal anchor k=(\d+) D0=(\d+) norm=(\d+) empty=(-?\d+) divs=([\d,]+)')
+MOMENT=re.compile(r'# moment anchor k=(\d+) scale=(\d+) numerator=(\d+)')
 TAIL=re.compile(r'# tail improvement iter=(\d+) rate=(\d+)/(\d+) min=(\d+) max=(\d+) approx=.*')
 OUTER=re.compile(r'# PRODUCT_OUTER seed=(\d+) rate=(\d+)/(\d+) approx=.*')
 TAILSIZE=re.compile(r'# ordered-tail states (\d+) hull vertices (\d+) scale (\d+) seed (\d+)')
@@ -53,6 +54,13 @@ def read(path):
             else:
                 m0=k+t;prefix[k]=E
             finite[m0]=E
+        elif m:=MOMENT.fullmatch(line):
+            k,scale,num=map(int,m.groups())
+            assert fullmode and not gridstage and k==len(ordinary)-1
+            assert scale==65536 and 0<num<=scale*cap*(n+n-L)**t*(65537**t)//(65536**t)
+            E=F(num*ordinary[k][4],cap*scale)
+            prefix[k]=E
+            finite[k+t]=E
         elif m:=TAILSIZE.fullmatch(line):
             count,vertices,D,seed=map(int,m.groups());G=n-L
             assert D==16384 and vertices>0 and count==sum(comb(t,h)*perm(G,h) for h in range(max(0,t-L),min(t,G)+1))

@@ -1,4 +1,4 @@
-name: Agent141 five-cut port classification
+name: Agent141 marked four-five-cut port classification
 on:
   push:
     branches:
@@ -25,4 +25,5 @@ jobs:
         run: |
           lean --version
           cadical --version
-          python3 problems/degree-monotone-saturation-uniform-linear/sims/replay_cut141.py 5
+          python3 problems/degree-monotone-saturation-uniform-linear/sims/replay_marked141.py 4
+          python3 problems/degree-monotone-saturation-uniform-linear/sims/replay_marked141.py 5

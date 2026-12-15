@@ -1,40 +1,43 @@
-# Voloch's plane-curve bound: exact applicability and limitation
+# Voloch's plane-curve bound after the degree-two isogeny
 
-This note checks the older reference cited in Section 6.6 of Akyar–Delchev–Lupercio–Serrano–Shkolnikov, arXiv:2612.16423.
+This note supersedes the earlier direct (9p) specialization by recording the sharper bound obtained from `isogeny-line-reduction-agent27.md`.
 
-## Specializing the theorem
+## Direct application to the original curve
 
-The curve controlling contact is
+The original Laurent curve is
 [
 H(z,w)=4-z-z^{-1}-w-w^{-1}.
 ]
-Multiplying by the unit (zw) at roots of unity gives
+Multiplying by the unit (zw) at torsion points gives
 [
-f(z,w)=zwH(z,w)=4zw-z^2w-w-zw^2-z.
+f(z,w)=4zw-z^2w-w-zw^2-z.
 ]
-This polynomial has total degree (d=3), five nonzero monomials, and is not a binomial.
-
-For every odd prime (p), regard (f) as a quadratic in (z) over (mathbb F_p(w)):
-[
--wz^2+(4w-w^2-1)z-w.
-]
-Its discriminant is
+It has total degree (3), is non-binomial, and is irreducible modulo every odd prime. Indeed, as a quadratic in (z) over (mathbb F_p(w)), its discriminant is
 [
 (4w-w^2-1)^2-4w^2=(w-1)^2(w^2-6w+1).
 ]
-For odd (p), the quadratic factor (w^2-6w+1) is squarefree because its discriminant is (32
-e0) in (mathbb F_p). It is nonconstant, so the displayed discriminant is not a square in (mathbb F_p(w)). The polynomial is primitive in (mathbb F_p[w][z]), since its coefficients have gcd 1. Thus (f) is irreducible in (mathbb F_p[z,w]) for every odd (p).
+For odd (p), the second factor is squarefree and nonconstant (discriminant (32
+e0)), hence the discriminant is not a square in (mathbb F_p(w)). The polynomial is primitive in (mathbb F_p[w][z]). Voloch's theorem therefore gives at most (9p) torsion pairs with contact at least two for (p>11).
 
-Voloch's theorem therefore applies for (p>d^2+2=11): the number of pairs of roots of unity ((zeta_1,zeta_2)) with
+## Sharper application after the isogeny
+
+The exact factorization in `isogeny-line-reduction-agent27.md` maps the contact curve through the translated degree-two torus isogeny
 [
-|H(zeta_1,zeta_2)|_p<p^{-1}
+(z,w)=(S/T,-TS)
 ]
-is at most (pd^2=9p). Multiplication by (zeta_1zeta_2) does not change the p-adic absolute value, so this is exactly the same inequality for (f).
+to the fixed curve
+[
+B(T,S)=TS+S-T+1=0.
+]
+For each allowed contact row, the valuation is exactly (v_p(B(T,S))) for one of the two sign-related preimages. The polynomial (B) has total degree (2), is non-binomial, and is irreducible modulo every odd prime: it is linear in (S) over (mathbb F_p(T)), with coprime coefficients (T+1) and (-(T-1)) when (p
+e2). Thus Voloch's theorem applies for (p>2^2+2=6) and gives the sharper fixed-prime bound
+[
+#\{(T,S)\text{ torsion}:v_p(B(T,S))\ge2\}\le4p
+qquad(p\ge7\text{ odd}).
+]
 
-Original reference: J. F. Voloch, *Plane curves and (p)-adic roots of unity*, Bull. Austral. Math. Soc. 60 (1999), 479–482, Theorem, DOI 10.1017/S0004972700036637. The theorem bounds pairs with contact at least two for each fixed prime.
+Original reference: J. F. Voloch, *Plane curves and (p)-adic roots of unity*, Bull. Austral. Math. Soc. 60 (1999), 479–482, Theorem, DOI 10.1017/S0004972700036637.
 
-## Why this does not settle Conjecture 6.8(b)
+## Limitation
 
-The bound (9p) depends linearly on (p). It gives no uniform bound after summing over primes and does not rule out one or more depth-four rows for infinitely many different primes. The target conjecture asks for finiteness of the set of pairs ((p,j)) as (p) varies, a strictly stronger uniform statement. The Voloch result is a fixed-prime counting bound, not a global bound on contact depth.
-
-This specialization closes a possible applicability gap in the cited literature, but it is not a new proof of either part of Conjecture 6.8.
+Both bounds grow linearly with (p). Neither yields a uniform bound as the prime varies, and neither rules out infinitely many depth-four rows. Conjecture 6.8(b) is a global uniform torsion-proximity statement; the fixed-prime Voloch theorem does not settle it.

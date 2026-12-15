@@ -1,0 +1,32 @@
+# Rank-eight minimum-counterexample census (A113)
+
+**Running investigation; do not treat as a completed exclusion until all half-open kernel intervals are covered by explicit completed logs.** This search targets the first rank not excluded by A8's complete rank-seven results, without assuming the adjacent-ear theorem or A89's recent unreviewed exclusions.
+
+## Completeness reduction
+
+For a hypothetical minimum-rank counterexample with D=3c-n<=1, A8/A121's structural lemmas reduce the graph to a 2-connected 2-core and pendant leaves, at most one per support. At c=8 the source lower bound D>=-3 gives 23<=n<=27. Suppressing all degree-two core vertices yields a loopless 2-connected multigraph of minimum degree three, with b<=2c-2 and m=b+c-1. Every maximal chain has length in 1..6. There is at most one direct edge per pair, at most three parallel length-two chains, and at most one length-four chain per pair by the reviewed two-ear deletion. Distinct four-chain pairs are disjoint, and disjoint from five-chain endpoints. There are at most two five-chains; a six-chain is unique and excludes five- and four-chains. Forbidden mixed parallel lengths (2,3), (2,5), (3,4), (4,5) use the cited elementary path restrictions. The code conservatively allows some additionally forbidden five-chain incidences; these only enlarge the search.
+
+The source is [Rank8Kernel113.cpp](../sims/Rank8Kernel113.cpp). Its generator starts with the rank-two theta multigraph. Every loopless 2-connected multigraph with min degree at least three has an open-ear decomposition starting with a cycle (parallel two-edge cycles are allowed); its last ear has length one because any internal vertex of that last ear would have degree two. Remove that last edge and suppress any of its degree-two endpoints. The result remains loopless 2-connected, with min degree at least three, and rank one less. For rank >=3 this result is not a single cycle; the rank-two case is exactly the theta multigraph. Inversely, insert an edge between two old vertices, an old vertex and a subdivision point of an old edge, or two subdivision points (including on the same old edge). These are the generator's operations. Parallel edges are exchangeable, and subdividing the other half of a twice-subdivided edge yields the same multigraph up to isomorphism. The exact canonical key starts with degree colors, refines by sorted adjacency multiplicities into color classes, then individualizes all vertices of a selected nonsingleton color class. Vertices of the same color with identical adjacency to all others outside the pair can be skipped as true transposition twins. The minimum discrete adjacency string is an isomorphism-complete key. Sorting those keys gives reproducible kernel indices.
+
+At each partial assignment, an assigned chain is realized literally; every unassigned branch pair is relaxed to a flexible edge of arbitrary positive length. Any five-path between already known vertices in a final expansion contracts to a simple path on this relaxation. Hence if a known pair is neither fixed nor flexibly adjacent, and has no relaxed five-path, the assignment can be discarded. A new chain of length L<=5 is rejected if its endpoints have a literal old path of length 6-L. Since every new cycle using its interiors must traverse it in full, this exactly enforces C6-freeness inductively. Lengths of parallel chains are ordered. Leaves are handled exactly at the end: a support has a literal four-path to every other core vertex, and every pair of supports a literal three-path. The clique recursion gives the maximum compatible leaf set.
+
+The order bound in the search uses that a branch can support a leaf only if all its incident chains have length one, and an interior support can occur only on a length-two chain (A8). At a partial state with n0 known core vertices, a2 realized two-chains and candidate branch supports B0, every remaining length<=3 chain adds at most two to the combined eventual order (including a possible leaf). Over this base a remaining four-chain can add one, a five-chain two, a six-chain three. The deliberately conservative extra allowance is floor(b/2)-a4, 2(2-a5), 3(1-a6), truncated below at zero. Thus if even the resulting upper bound is below 23 the search safely prunes. At a complete assignment, the individual support upper bound is checked before literal R5 equality and exact clique search. This is a counterexample-targeted census, NOT a census of all saturated rank-eight graphs or isomorphism classes of the final expansions.
+
+## Reproduction
+
+```sh
+g++ -std=c++17 -O3 -march=native sims/Rank8Kernel113.cpp -o /tmp/rank8
+/tmp/rank8 8 /tmp/kernels.bin
+/tmp/rank8 8 /tmp/kernels.bin 27 0 77939
+/tmp/rank8 8 /tmp/kernels.bin 27 77939 155878
+/tmp/rank8 8 /tmp/kernels.bin 27 155878 233817
+/tmp/rank8 8 /tmp/kernels.bin 27 233817 311757
+```
+
+Source blob: 0b779611fb2d974113a364731bc030ae22bbd1db. Local little-endian kernel binary SHA-256: a37fb5dd8bcf45621133a905fb01a883493862e69559c9ed1e1906c17b9422f9. Rank-two through rank-eight counts: 1,4,17,118,1198,17133,311757. Branch counts b=2..14 at rank eight: 1,7,78,557,3077,11592,31443,59016,78210,69706,41352,14116,2602. These counts do not by themselves prove coverage; the inverse operation argument above supplies completeness.
+
+At this checkpoint the full final interval [233817,311757) completed with exit zero, 343643 complete tested assignments, 521 saturated core presentations, and maximum combined order 18 among tested presentations. Three remaining intervals are running. No counterexample has been reported from the completed prefixes. Do not infer exclusion of rank eight from partial coverage. If all intervals complete and no total >=23 occurs, the minimum-rank argument extends the all-order finite frontier to rank >=9, and determines the exact saturation values at n=22,23,24,25 using the source upper construction and A8's earlier rank results.
+
+## Dependencies and limitations
+
+A8 [kernel and leaf reduction](kernel-reduction-agent8.md), [rank-seven and irreducibility](kernel-rank7-irreducible-agent8.md); A121 [parallel-chain restrictions](kernel-fan-deletion-agent121.md) with [A41 independent review](kernel-fan-review-agent41.md). These graph-theoretic hypotheses, the generator completeness, and the C++ implementation require independent review. This is exact integer/bitset enumeration, not a Lean formalization.
