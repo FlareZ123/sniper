@@ -105,3 +105,14 @@ and consequently
 `q^3 < (301/100)^3 p = 27.270901 p`.
 
 This replaces the earlier constant 182.25 by 27.270901, reducing the denominator search range by a factor of about 6.7. The estimate is an analytic consequence of the existing integer identity and coprimality; it does not depend on the prime obstructions. It is not a classification of the remaining composite pairs.
+
+
+## 9. Large-prime-factor rigidity
+
+The same divisibility yields a useful restriction beyond the two prime obstructions. If a prime r divides either p or p+q, then r divides k(k^2-9), since gcd(r,q)=1. If r>k>3, the residue condition forces k=r-3, so r=k+3.
+
+Moreover q<k. Indeed, if q^2>=2p, then q>141 (as p>10000) and
+`16q^3 >= 32pq > 4512p > 2916p`,
+contrary to `16q^3<2916p`. Thus q^2<2p, and k>2p/q+1>q+1.
+
+Consequently k+3>q. The prime k+3 cannot divide both p and p+q, because it would then divide their difference q. Hence **at most one of p and p+q has a prime factor exceeding k; if such a factor exists, it is exactly k+3**. Together with Sections 6–7, both p and p+q are composite, and apart from this single possible exceptional factor both are k-smooth. This is a new arithmetic shape constraint on the remaining cases, not their elimination.
