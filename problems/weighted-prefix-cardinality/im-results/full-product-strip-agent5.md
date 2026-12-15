@@ -16,7 +16,7 @@ where n_s counts points (i,j) with i+j=s. This extends the known strip of min(2d
 
 For the [Agent 121 critical rank-four profiles](rank-four-critical-suffix-agent121.md) with singleton b, h the first hole of the rank-one subcode, and N=K-3 the top exponent, this excludes **every complete-product low head with N<2h**: the rank-one subcode has N+4 words through N, of which h have sum <h, leaving (N-h)+4 instead of at most (N-h)+1.
 
-The theorem assumes a complete product, not merely that the low sums are saturated. If A+B has additional sums >=h (e.g. some partial radix blocks), those cases are not included. No bound on absolute h or on the remaining word lengths is needed.
+The first proof assumes a complete product. The stronger theorem below also covers contiguous larger sumsets, including partially filled rectangular heads. No bound on absolute h or on the remaining word lengths is needed.
 
 ## Proof
 
@@ -67,3 +67,34 @@ These are corollaries conditional on the cited reservoir/freezing theorems, not 
 ## Reproduction
 
 The companion [Python replay](../sims/full_product_strip5.py) exhausts all ordered complete interval factorizations for h=2,...,7, all compatible finite difference cuts and every maximal tail clique, at every cutoff h<=V<2h, and checks the actual charge construction and separation. Local PASS: 3,120 cuts, 326,200 maximal cliques, 203,764 mixed and 101,882 backward cases. Also 2,000 deterministic larger mixed-radix random tilings with 6,853 accepted tail words (333 mixed, 170 backward). These are corroborative checks, not premises of the analytic theorem.
+
+## Stronger theorem: contiguous (possibly larger) axis sumsets
+
+The same entire strip bound holds if the actual axes have a contiguous sumset
+
+    A+B=[0,M-1], with unique representations, M>=h,
+
+even when M>h, i.e. some represented product cells at sums >=h are missing. In particular **every rectangular-prefix head**, with arbitrary partial final column, narrow first width, or more alternating factors and contiguous actual axis sumset, satisfies the entire h-level strip. The hypothesis refers to the actual low axes, not a completion by adding unobserved axis points. More generally it suffices that, within [h,V], a shift of an unrepresented coordinate by an element of A or B remains unrepresented.
+
+Fix V=h+L<2h and write T=A+B for the actual sumset, which always contains [0,h-1]. Use the same cut (1), actual mandatory products at sums <h, and unique representations. Partition the tail into three classes:
+
+* R: both coordinates represented by T. Write p=(a+u,v+b) with a,v in A, u,b in B. Its crossed charge c=a+b is at least h: otherwise comparison to mandatory (a,b) contradicts (1). Distinct R points cannot have the same charge since uniqueness fixes a,b, giving left difference in B-B and right difference in A-A. These charges lie in T intersect [h,V].
+* X: p=(H,t), H not in T. Then H>=h and t<h. Decompose the slack V-H-t=a_1+b_1, and give charge c=H+b_1.
+* Y: p=(t,K), K not in T. Then K>=h and t<h. Decompose the slack V-t-K=a_2+b_2, and give charge c=K+a_2.
+
+Both coordinates cannot be unrepresented, since V<2h. Every charge lies in [h,V]. Within X or Y the padded-diagonal charge is injective by the disjoint translation argument above. Crucially, **no X charge can equal a Y charge for ANY actual low tiling**, even if T is noncontiguous. Indeed suppose H+b_1=K+a_2=c. Decompose the small coordinates t_X=x+y, t_Y=x'+y' with x,x' in A and y,y' in B. The two products (a_2,y) and (x',b_1) are mandatory:
+
+    a_2+y <= (c-K)+(V-c) = V-K < h,
+    x'+b_1 <= (V-c)+(c-H) = V-H < h.
+
+Here V-c=t_X+a_1=t_Y+b_2. Compare X to (a_2,y). Its right difference x is outside the cut, so H-a_2 is outside. Compare Y to (x',b_1). Its left difference y' is in the cut or zero, so K-b_1 is inside. But H-a_2=K-b_1 by the supposed charge equality, contradiction.
+
+If T is an interval, the X and Y charges remain unrepresented because they are nonnegative shifts of unrepresented coordinates >=h. Thus they also avoid all R charges. All three classes inject jointly into [h,V], proving the stronger theorem.
+
+For an arbitrary noncontiguous T, define J_V as the set of represented c in [h,V] for which c=H+d, H>=h unrepresented and d in A union B. Only these slots can receive both an R charge and an exterior charge. Each slot receives at most one R and one exterior charge. Consequently the same argument gives the unconditional quantitative bound
+
+    sum_{s=h}^{V} n_s <= V-h+1 + |J_V|.
+
+This excludes all critical singleton-b rank-four profiles with V=N<2h and |J_N|<=2. It also shows precisely why the interval proof does not automatically settle every partial product: an unrepresented high coordinate may shift into a represented slot. For example take h=9, A={0,1,4,5}, B={0,2,8}, the mandatory low products and the two additional points (1,11),(4,8). The difference graph has no return to zero. At V=13, Y=(1,11) has slack 1 and charge 12, coinciding with the R charge of (4,8). This is a genuine obstruction to the simple joint injection, not a counterexample to the cumulative bound.
+
+[Contiguous partial-head replay](../sims/contiguous_strip5.py) exhausts all ordered low tilings whose sumsets are contiguous and strictly larger than [0,h-1], h=3,...,7, all compatible finite cuts, and every maximal tail clique. Local PASS: 10,352 cuts, 356,526 maximal cliques, 286,698 mixed-class and 321,792 represented-class cases. Thus the original complete-product theorem is subsumed by this stronger charge theorem, without the global separation lemma. The rank-four and rank-two corollaries extend to all contiguous-product heads verbatim. Noncontiguous sumsets with |J_N|>=3 and N>=2h remain unresolved.
