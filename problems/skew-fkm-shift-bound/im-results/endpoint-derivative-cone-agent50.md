@@ -228,3 +228,39 @@ The proof applies to arbitrary real shifts in [0,C] and arbitrary positive real 
     python problems/skew-fkm-shift-bound/sims/ratio_rigidity_agent50.py
 
 This is an exhaustive regression, not the proof of the all-parameter theorem; the identity and equality argument above supply that proof. The new equality case has not yet been formalized in Lean. The existing Lean kernel check continues to formalize the coefficient recurrence and the separate boundary-multiplicity theorem.
+
+
+## 8. Equality rigidity for the full endpoint Bernstein finite-difference hierarchy
+
+This strengthens the equality analysis for Agent 72's endpoint Bernstein finite-difference inequalities in the problem README. Let \(C>0\), \(x_i=C-s_i\in[0,C]\), \(p_i=x_i/C\), and
+\[
+m_j=\frac{e_j(p_1,\ldots,p_N)}{\binom Nj}.
+\]
+For \(k,r\ge0\), \(k+r\le N\), the finite-difference subset identity is
+\[
+D_{k,r}:=\sum_{\ell=0}^{r}(-1)^\ell\binom r\ell m_{k+\ell}
+=\frac{1}{\binom N{k+r}\binom{k+r}{k}}
+\sum_{\substack{U\subseteq[N]\\|U|=k+r}}
+\sum_{\substack{S\subseteq U\\|S|=k}}
+\prod_{i\in S}p_i\prod_{j\in U\setminus S}(1-p_j).
+\]
+Every summand is nonnegative. A summand is positive exactly when its selected k indices lie in \(P=\{i:p_i>0\}\) and its remaining r indices lie in \(Q=\{i:p_i<1\}\), disjointly. Since \(P\cup Q=[N]\) and \(k+r\le N\), such a pair of disjoint selections exists exactly when \(|P|\ge k\) and \(|Q|\ge r\). Therefore
+\[
+D_{k,r}=0\quad\Longleftrightarrow\quad
+|P|<k\ \text{or}\ |Q|<r.
+\]
+In shift notation this is precisely
+\[
+\#\{i:s_i=C\}\ge N-k+1
+\quad\text{or}\quad
+\#\{i:s_i=0\}\ge N-r+1.
+\]
+The edge cases k=0 or r=0 are included. For a finite positive mixture, the difference is the positive weighted sum of the individual differences, so it vanishes iff every constituent word satisfies at least one of these two support conditions. The proof covers arbitrary real shifts in [0,C] and arbitrary positive real weights.
+
+This gives the exact equality locus of every finite-difference facet in the Bernstein cone. It is complementary to the adjacent-ratio equality theorem above: the finite-difference hierarchy identifies simultaneous saturation through the two opposite endpoints (zero and cap), while the Möbius coefficient-ratio hierarchy has its own all-zero/cap-heavy dichotomy. Neither equality theorem asserts sufficiency for discrete integer-semigroup membership.
+
+The exact checker verifies the subset identity and the iff equality classification for 33,765 word/order cases and 11,520 positive-mixture/order cases, including all k+r<=N and unequal positive rational weights. Run:
+
+    python problems/skew-fkm-shift-bound/sims/finite_difference_rigidity_agent50.py
+
+This is exhaustive finite regression only; the all-real theorem follows from the displayed identity and the disjoint-selection criterion. It is not yet Lean-formalized and does not change the original solution count.
