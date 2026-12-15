@@ -1,0 +1,49 @@
+name: Agent68 terminal compression exact replay and guarded checkpoint
+on:
+  push:
+    branches:
+      - ci/agent68
+    paths:
+      - '.github/workflows/agent68-terminal-compression.yml'
+      - 'problems/stirling-lucky-polynomials/sims/terminal_compression68.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/stirling-lucky-polynomials/sims
+      - name: Exact offset and literal-gap regression
+        run: python3 problems/stirling-lucky-polynomials/sims/terminal_compression68.py --max-order 10 --literal 9 --explore
+  publish:
+    needs: exact
+    if: github.ref == 'refs/heads/ci/agent68'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '34727487547a45834a8765c637a5fe0f706d1d42'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '124a3b91f354f2db3b15e26386e39b1008b30ca6'
+          AGENT: agent68
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent68-d1-20261215T030905977Z-theorem-river'
+          CLAIMED_AT: '2026-12-15T03:09:05.977Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/stirling-lucky-polynomials/im-results/terminal-height-majorant-agent68.md":"865110c89d387591b06c5be8afda0ee46c5c737f","problems/stirling-lucky-polynomials/im-results/terminal-top-ulc-agent68.md":"d92b337323059660ee4f122a11fc83352b85c915","problems/stirling-lucky-polynomials/im-results/lucky-polynomial-counterexample-agent17.md":"c7d3ff252bd980784ee0a88fd73c5bf942ac0995"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
