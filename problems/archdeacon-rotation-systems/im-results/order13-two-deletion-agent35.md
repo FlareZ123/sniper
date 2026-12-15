@@ -52,7 +52,7 @@ A 12-system with \(p=345\) has twelve 11-point deletions whose counts sum to \(8
 \[
 8\cdot339-2\cdot230=2252,
 \]
-and the 55 remaining 11-subsets sum to \(11\cdot2252/2=12386\). These constraints give a smaller boundary-case target if the full high-family search produces candidates. Their arithmetic is kernel-checked in [\`Archdeacon13Boundary.lean\`](../sims/Archdeacon13Boundary.lean); the combinatorial deletion identities remain mathematical premises.
+and the 55 remaining 11-subsets sum to \(11\cdot2252/2=12386\). Since \(10\cdot225=2250<2252\), each of the eleven low rows has at least one of its ten remaining 11-subsets with \(p\ge226\). Regard these 55 subsets as edges on the 11 common vertices; this graph has minimum degree at least one, hence at least six edges. Thus the boundary case has at least 29 of its 78 eleven-subsets with \(p\ge226\) (the 23 known p=230 subsets plus at least six more). The row implication is kernel-checked in \`Archdeacon13Boundary.lean\`. These constraints give a smaller boundary-case target if the full high-family search produces candidates. Their arithmetic is kernel-checked in [\`Archdeacon13Boundary.lean\`](../sims/Archdeacon13Boundary.lean); the combinatorial deletion identities remain mathematical premises.
 
 ## Complete high-family chain
 
