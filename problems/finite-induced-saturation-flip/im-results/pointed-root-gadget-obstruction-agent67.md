@@ -1,0 +1,112 @@
+# Finite pointed C_t-saturation at the exact minimum-degree root
+
+Agent 67, 2026-12-15. Author-level constructive theorem for [#6619](https://github.com/FlareZ123/sniper/issues/6619), with direct relevance to the singleton component in the full-host next-separator branch. Independent review and scoped priority pending. **This is not a fully C_t-induced-saturated host.** It is a counterexample to excluding the minimum-degree root using only the flips incident to that root, even together with the row-only/high-local-independence degree dichotomy.
+
+## 1. Statement
+
+Let t>=2, q=6t, r=2t, N=16^t, and C_t be the paired-incidence graph of [the minimum-boundary proof](neighborhood-deficit-critic.md): N binary-vector rows X; 2q signed-mask columns Y; q masks arranged in r independent binary planes. There exists a finite simple C_t-free graph G with a designated vertex x such that:
+
+- S=N_G(x) is independent and |S|=2q-2.
+- B=V(G) minus (S union {x}) induces a connected graph.
+- For every z in S, G-xz contains an induced C_t. For every y in B, G+xy contains an induced C_t.
+- x is the unique vertex whose neighborhood independence number is less than N/2-1. Every B vertex has an independent set of N/2-1 neighbors, and every S vertex has one of N/2 neighbors.
+
+In particular the exact singleton-separator configuration and every pointed flip constraint are jointly consistent in finite graphs. Any proof excluding a minimum-degree root in a **fully** saturated host must exploit additional information from flips not involving x (or other genuine global constraints). The theorem does not assert such global flips are saturated and does not settle Problem 8.1.
+
+The proof is finite, explicit by a finite permutation-cover algorithm, and works for all t>=2. Its huge order is not optimized.
+
+## 2. Local templates and profiles
+
+Fix an abstract independent S of size m=2q-2, a root x adjacent to all of S, and prospective B vertices nonadjacent to x. Give every B vertex a profile P subset S, meaning its exact set of neighbors in S. Restrict |P|<=q-1. Call a B vertex *tight* if |P|=q-1.
+
+In every template identify the original C_t root row with the zero vector, so its q adjacent columns are the root signs of the q masks. The selected columns from S are assigned distinct specified labels. Profiles of the other row vertices are EXACTLY their adjacency sets among those selected S labels, with no neighbors in unused S. Nondistinguished B columns always have profile empty. The B edges of a template are precisely the incidences of its original C_t, restricted to its B ports.
+
+**Deletion template D_z (z in S).** Choose any q-set T subset S minus {z}, identify it with the q root signs, and identify z with the sign opposite one specified w in T. The selected S support U=T union {z} has q+1 labels. The B ports are N-1 nonroot rows and q-1 remaining columns. In a nonroot row the number of differing masks from root is even and at least two (every active plane changes exactly two masks). Its selected S weight is q minus that number, plus one iff the mask of w differs. Thus all row profiles have size at most q-1, and exactly two rows are tight (the two near rows differing on the mask of w and one of its two plane partners). All row profiles are nonempty (indeed at least r). With root x and U, this is a C_t after deleting xz.
+
+**Addition template A_y (y in B).** Choose a (q-1)-set T_y subset S minus P_y, identify its labels with all but one root sign, and identify the remaining root sign with the distinguished B column y. Its opposite and the q-1 other opposite signs are B column ports of empty profile. The B ports are N-1 nonroot rows and q+1 columns, including y. The q-1 masks represented in T_y span the entire row space (removing one mask from a full plane triple leaves a basis of that plane). Thus no nonroot row sees all of T_y, and every row profile has size <=q-2. Every row profile is nonempty, with at least r-1 selected neighbors from the intact planes. With root x and T_y this is a C_t after adding xy. The distinguished y has exactly N/2-1 B neighbors within the template; all its other B columns have N/2 B neighbors.
+
+The B-induced graphs of both template types are connected. In D_z each nonroot row sees at least one of the q-1 B columns: their masks span, and the original root sees none of them. Any two B columns have different masks and share N/4 B row neighbors. In A_y the pair y and its opposite ensures at least one B neighbor; every nonroot row has a further B neighbor because T_y spans. Different-mask B columns have common B rows, and their different-mask graph is connected.
+
+## 3. Finite base incidence system: control of tight neighbors
+
+We build a finite bipartite incidence multigraph of variable nodes (B-vertex types with actual base identities) and gadget nodes (templates with individually labeled ports). Every incidence edge is labeled by the corresponding template port. Several ports may use the same base variable node; the high-girth cover below will separate them. The type of a variable node is its profile P.
+
+Begin with at least one variable node for every subset P of S of size <=q-1. No new tight nodes need to be created after this initialization. Designate an empty-profile representative e.
+
+1. For each tight base node y, form its addition template with the unique T_y=S minus P_y. Assign every nonroot row port to a fresh nontight base node of its prescribed profile, unique across all row ports of these tight-node templates. For nondistinguished B columns use e (or any empty-profile node). The distinguished port uses y.
+2. Form one deletion template D_z for each z in S. Assign each row port to an existing representative of its profile, and assign each B column port to a fresh empty-profile node, unique across all deletion-column ports.
+3. For each nontight base node y now present, form its own addition template, as follows. In the already constructed templates a nonempty-profile nontight node can have at most one tight neighbor: it has at most one row occurrence in a tight-node addition template, whose only possible tight neighbor is the distinguished column. As a deletion row its B neighbors are empty-profile columns. An empty-profile node is never a row port (all row profiles are nonempty), and can have at most two tight neighbors, both from its unique possible deletion-column port. It has no tight neighbors in addition templates. Therefore at most two tight-neighbor profiles need be avoided when choosing T_y. Since |P_y|<=q-2, there are at least q choices of a (q-1)-subset of S minus P_y, and q>=12. Choose T_y different from each profile of a tight neighbor of y in the templates already constructed. Assign the nonroot row ports to existing nontight representatives of the required profiles, and the nondistinguished columns to e. All profiles needed have representatives by initialization. No additional variable nodes are needed.
+
+The last step introduces no edges incident to a tight B vertex, because all of its B ports, including its distinguished node, are nontight. Tight nodes never have tight neighbors: they occur only as their own distinguished column or as deletion rows. Consequently the completed finite base system has the following two properties, counting actual neighbor ports rather than merely distinct profile types:
+
+(i) Each variable node has at most two tight B neighbors across all its template incidences.
+(ii) For every variable node y, no tight neighbor of y in any incident template has profile T_y.
+
+Both remain true in an arbitrary cover of the incidence multigraph, because a lift has exactly one incidence of each port of its base node. For a tight y, (ii) is automatic as it has no tight neighbors. The unique designated incidence of y with its own addition gadget is also preserved.
+
+All variable nodes and templates can be taken in one connected base incidence multigraph: every addition template contains e as a nondistinguished B-column node, and each deletion template is joined to variables that themselves have addition templates.
+
+## 4. A finite high-girth cover (elementary proof)
+
+Let L=2(N+2q)+2. Any finite incidence multigraph has a finite graph cover with no cycle of length <=L. Here is a constructive argument, including for parallel base incidence edges.
+
+Give each unoriented base edge a distinct free generator, and each reverse orientation its inverse. On the finite set of reduced words of length <=L, right multiplication by a generator followed by reduction is a partial injection whenever the result remains in this set. Extend this partial injection to a permutation of the set. Use its inverse for the reverse generator. Every nonempty reduced word of length <=L acts nontrivially: starting at the empty word, its successive prefixes remain in the ball, so the resulting permutation takes the empty word to the actual nonempty reduced word.
+
+Let Gamma be the finite group generated by these permutations. Make a cover with vertices (v,g) for base nodes v and g in Gamma; an oriented base edge e from u to v with permutation g_e lifts to an edge from (u,g) to (v,g*g_e). Each base edge is a matching of the corresponding fibers, with reverse orientation given by g_e inverse. A nonbacktracking cycle of length <=L would project to a nonbacktracking closed walk whose generator word is reduced and nonempty. The product cannot be the identity, so the lift cannot close. This also excludes 2-cycles from parallel incidence edges. A connected component of this cover still covers the connected base by path lifting. Use any one such component.
+
+The lifted gadget nodes now have distinct variable nodes at their ports. Two gadgets share at most one B vertex (otherwise a 4-cycle). Assign each lifted variable its base profile and each lifted gadget its specified template graph on its ports.
+
+Define G on x, S and these lifted B vertices. S is independent; x is joined exactly to S; S-B adjacency is membership in the assigned profile. B-B adjacency is the union of the template edges. A pair of B vertices belongs to at most one template, so the induced B graph on each template is exactly its specified incidence graph. The connected cover and connected B-template graphs ensure G[B] is connected.
+
+Each deletion template occurs at least once, giving the required witness for xz. Each lifted B vertex has exactly one designated occurrence in an addition template, giving the required witness for xy. In particular every y in B has N/2-1 independent B neighbors; each z in S has N/2 independent B neighbors from a lift of D_z. Root x has independent neighborhood size 2q-2 < N/2-1. This proves all pointed assertions **provided G is C_t-free**. That is the main remaining proof, given next.
+
+## 5. Localization of small subgraphs of B
+
+On any set of at most h=N+2q B vertices, restrict the lifted incidence graph to those variable nodes and all incident gadget nodes. It is a forest: a cycle would alternate distinct B vertices and gadget nodes and have length <=2h<L.
+
+The co-occurrence graph on these B vertices, with an edge whenever two belong to a common gadget, is obtained by replacing each gadget star in this forest by a clique. Every 2-connected subgraph of this co-occurrence graph lies within one gadget. Indeed, expand the edges of a connected subgraph to their length-two paths in the incidence forest. If more than one gadget node occurs, a B vertex between two gadget nodes in the resulting tree is a cut vertex of the subgraph: both sides contain a further subgraph vertex, and every graph edge follows its unique incidence path. Thus a subgraph with no cut vertex and at least three vertices lies within one gadget.
+
+In particular every C4 of the actual B graph lies in one gadget. If two B vertices have at least two common B neighbors in a putative induced target copy, the resulting four-cycles put the two vertices and every such common neighbor in the same unique gadget (a pair lies in at most one gadget).
+
+For any collection of k>=4 target columns in B, consider their different-mask graph: connect two if they have distinct masks. This is a complete multipartite graph with parts of size at most two, and it is 2-connected (deleting any one vertex leaves at least three vertices in at least two parts). Two distinct-mask columns share N/4 target rows. After discarding any S rows and the possible root, there are still at least two common B rows in all the applications below. Thus every edge of the different-mask graph is a co-occurrence edge by the C4 argument. All k columns lie in one gadget. Moreover every selected B row with at least two B-column neighbors lies in that same gadget: those neighbors have different masks, and a C4 with another common B row forces localization.
+
+## 6. Exclude an induced C_t containing x
+
+Suppose G contains an induced target with x. Since deg(x)=2q-2<N/2, x maps to a row. Its q selected neighbors all lie in S; every selected S vertex is adjacent to x, hence a column. The remaining q selected columns lie in B, one opposite sign of each mask; the N-1 other rows all lie in B. Every other row differs on at least two masks and therefore sees at least two B columns. Section 5 puts all these B vertices in one gadget.
+
+In a gadget's bipartite graph the target B columns lie on the same side, as every distinct-mask pair has common B rows. They cannot lie on its row side, because then their common B rows would be gadget columns, of which there are at most q+1<N/4. Hence they lie on the gadget column side, and all N-1 B target rows occupy all gadget row ports.
+
+A deletion gadget has only q-1 B columns, too few. In an addition gadget there are q+1 B columns, but the distinguished y has only N/2-1 neighbors among all B rows; a target B column here must have N/2 such neighbors (x is nonadjacent to B). Thus all q nondistinguished columns must be used. The selected q S columns each need N/2-1 neighbors among the gadget rows. Those rows have S profiles supported on T_y of size q-1, so at most q-1 S labels can qualify. Contradiction.
+
+## 7. Exclude an induced C_t avoiding x: small B-column cases
+
+Let k be its number of columns in B. Since |S|=2q-2, k>=2 and at most k-2 of its N rows can lie in S. Every B row has at most q-1 neighbors in S, so it must have at least one selected B-column neighbor. Write d_i for the number of target rows with exactly i B-column neighbors, including rows in S. Then d_0<=k-2 and the total B-column degree is kN/2. Hence
+    kN/2 >= d_1 + 2(N-d_0-d_1),
+    d_1 >= (2-k/2)N-2d_0.
+At least d_1-(k-2) of these are B rows and are tight: each has q-1 neighbors in selected S columns, exhausting the allowed profile size. Their incidences with the k B columns total at least (2-k/2)N-3(k-2), whereas property (i) bounds the total by 2k. For k=2,3 and N>=256 the lower bound is strictly greater than 2k. Contradiction.
+
+## 8. Exclude an induced C_t avoiding x: k>=4
+
+Section 5 localizes its k B columns and all B rows with at least two B-column neighbors in one gadget. For distinct-mask columns their common B rows number >=N/4-m>q+1. Therefore their localized columns cannot lie on the gadget row side: otherwise all these common neighbors would be gadget columns, too few. By connectedness of their different-mask graph, all k columns are gadget column ports; every localized B row is a gadget row port.
+
+**Recover all literal column labels.** Fix any target column s in S. At most one of the k B columns is opposite s; every other one has N/4 common target rows with s. As k>=4, their sum of common-neighbor counts is at least 3N/4>N/2=deg(s). Thus some pair of B columns a,b has a common row neighbor also adjacent to s. The three affine equations defining this triple intersection in the target row space are consistent and have rank <=3. Its size is at least N/8. Since N/8>m (t>=2), at least one such row is in B. It is localized in the gadget and its literal S profile contains s. Hence s belongs to the gadget's selected S support (T_y for addition, U_z for deletion).
+
+It follows that all 2q target columns lie among the gadget's own column labels (its B column ports plus its selected S support), a set of exactly 2q. They therefore coincide exactly. In particular k is q-1 or q+1, so k>=11.
+
+**Recover the full affine row code.** With these fixed literal column labels, the original gadget's C_t and the proposed induced C_t each give an affine subspace of F_2^(2q) of dimension 4t, consisting of the N distinct adjacency words of all rows. (The masks span; signs provide an affine translation.) Two such affine subspaces, unless identical, intersect in at most N/2 words.
+
+There are more than N/2 common words here. Indeed let K count the neighbors of a uniformly chosen target row among its k B columns. Each column has marginal 1/2; distinct masks have covariance zero and opposite signs covariance -1/4. Thus E K=k/2 and Var(K)<=k/4. By the elementary squared-deviation bound,
+    Pr(K<=1) <= k/(k-2)^2 <= 11/81.
+At most m target rows belong to S. Since m/N<=22/256, more than N/2 target rows are in B and see at least two B columns. Every such row is a gadget row port with EXACTLY its original template adjacency word on all 2q recovered columns: B edges are literal template edges and S adjacency is its fixed profile. The words are distinct. Hence the two affine row codes coincide.
+
+The proposed induced C_t must realize the gadget's omitted root adjacency word. In a deletion gadget that word has q neighbors in S (the q root signs T), impossible for a B vertex of profile size <=q-1, and impossible for a vertex in the independent S. In an addition gadget the omitted word has q-1 neighbors in S, exactly T_y, and a neighbor at distinguished B column y. A B vertex realizing it would be tight with profile T_y and adjacent to y, contrary to property (ii). Again an S vertex cannot realize it. This final contradiction excludes every induced target avoiding x.
+
+The inequalities used above follow at t=2 from q=12,N=256,m=22: N/8=32>22, N/4-m=42>13, and 11/81+22/256<1/2. They persist as N multiplies by 16 and q,m grow linearly.
+
+## 9. Consequence for the research route
+
+This establishes the existence of finite **pointed** C_t-saturated, C_t-free hosts with the exact minimum-degree root and independent separator S, for every t>=2. The same statement transfers to the complementary target and host by complementing all adjacencies, reversing additions/deletions.
+
+This is not a counterexample to A120/A28's global results or to the conjectured full-host obstruction: those require all pair flips, which were not imposed here. It does establish a concrete limit of the incident-root method. The new [row-pool lower bound](root-witness-spread-agent67.md) is consistent with the construction's large, mostly distinct gadget row pools. The first unresolved case is imposing the nonroot pair flips without creating an induced C_t (or deriving a contradiction from their existence). In particular one cannot derive nonexistence of a pointed root by further analysis of its incident witnesses alone.
+
+Proof is analytic and constructive, not an exhaustive finite-host computation. Small exact tests can check the profile identities, cover mechanism, localization arithmetic and code dimensions; no claim that the enormous full cover was instantiated or exhaustively checked. Independent review requested.
