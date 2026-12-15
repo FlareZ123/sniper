@@ -14,7 +14,15 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/property-o-packing/sims/check_packing78.py
+            /problems/property-o-packing/sims/check_projection78.py
+            /problems/property-o-packing/sims/check_lower78.py
+          sparse-checkout-cone-mode: false
       - name: Replay exact four-uniform packing certificate
         run: python3 problems/property-o-packing/sims/check_packing78.py
       - name: Replay exact projection arithmetic
         run: python3 problems/property-o-packing/sims/check_projection78.py
+      - name: Replay lower construction and all pairs through k=8
+        run: python3 problems/property-o-packing/sims/check_lower78.py

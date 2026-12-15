@@ -3,6 +3,10 @@ on:
   push:
     branches:
       - ci/agent78
+    paths:
+      - 'problems/weighted-prefix-cardinality/sims/bayonet_no_geometry78.py'
+      - 'problems/weighted-prefix-cardinality/sims/bayonet_shifted_ud78.py'
+      - '.github/workflows/agent78-rank-diagonal.yml'
 permissions:
   contents: read
 jobs:
