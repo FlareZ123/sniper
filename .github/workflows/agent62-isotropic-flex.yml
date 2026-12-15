@@ -1,0 +1,31 @@
+name: Agent62 isotropic pair flexibility
+on:
+  push:
+    branches: [ci/agent62]
+    paths:
+      - 'problems/finite-induced-saturation-flip/sims/IsotropicFlex62.lean'
+      - 'problems/finite-induced-saturation-flip/sims/isotropic_flex62.py'
+      - '.github/workflows/agent62-isotropic-flex.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/finite-induced-saturation-flip/sims/IsotropicFlex62.lean
+            problems/finite-induced-saturation-flip/sims/isotropic_flex62.py
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/finite-induced-saturation-flip/sims/isotropic_flex62.py
+      - name: Lean 4.36.0-rc2 kernel check
+        run: |
+          curl -fsSL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
+          tar --zstd -xf lean.tar.zst
+          set -o pipefail
+          lean-4.36.0-rc2-linux/bin/lean --trust=0 -DwarningAsError=true problems/finite-induced-saturation-flip/sims/IsotropicFlex62.lean | tee lean-output.txt
+          ! grep -q sorryAx lean-output.txt
+          test "$(grep -c 'depends on axioms:' lean-output.txt)" -eq 5
