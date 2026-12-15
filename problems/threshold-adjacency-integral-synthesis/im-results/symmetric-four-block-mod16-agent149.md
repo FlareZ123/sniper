@@ -1,119 +1,110 @@
-# A mod-16 obstruction for symmetric four-block ordinary-distance integrality
+# A 2-adic obstruction for odd four-block ordinary-distance integrality
 
-**Status:** rigorous companion theorem; not a solution of Manna–Mandal–Tura Open Problem 15.9 and not an additional original-problem count.
+**Status:** rigorous partial theorem for the ordinary-distance matrix in the four-block case of Manna–Mandal–Tura Open Problem 15.9. It is not a complete four-block classification and does not add a complete original-problem solution count.
 
-Consider the genuine four-block threshold graph with creation word
-`0^a 1^b 0^a 1^b`, where \(a\ge2\) and \(b\ge1\). Its block-constant quotient for \(D+I\), in the natural order of the four twin classes, is
+Consider the positive four-block threshold creation word 0^a1^b0^c1^d, with a,b,c,d≥1. In the natural order of the four twin classes, the block-constant quotient of D+I is
 \[
-M_{a,b}=\begin{pmatrix}
-2a-1&b&2a&b\\
-a&b&2a&b\\
-2a&2b&2a-1&b\\
-a&b&a&b
+M=\begin{pmatrix}
+2a-1&b&2c&d\\
+a&b&2c&d\\
+2a&2b&2c-1&d\\
+a&b&c&d
 \end{pmatrix}.
 \]
-Exact expansion gives
+Its characteristic polynomial, by exact determinant expansion, is
 \[
 \begin{aligned}
-P_{a,b}(x)=\det(xI-M_{a,b})
-={}&x^4-(4a+2b-2)x^3\\
-&+(ab-4a-4b+1)x^2\\
-&+(2a^2b+ab^2+ab-2b)x-a(a-1)b^2.
+P(x)={}&x^4-(2a+b+2c+d-2)x^3\\
+&+(ab+ad+cd-2a-2bc-2b-2c-2d+1)x^2\\
+&+(2abc+ab+ad+bcd-2bc-b+cd-d)x\\
+&-bcd(a-1).
 \end{aligned}
 \]
-If the ordinary distance spectrum of the graph is integral, then all four roots of \(P_{a,b}\) are integers: the quotient eigenvalues are eigenvalues of \(D+I\), hence are integral as well.
+If the ordinary distance spectrum is integral, then the four roots of P are integers because they are eigenvalues of the equitable quotient of D+I.
 
-## Theorem
+## Theorem (all four block sizes odd)
 
-If \(P_{a,b}\) splits completely over \(\mathbb Z\) and \(b\) is odd, then
+Suppose a,b,c,d are all odd and P splits completely over Z. Then
 \[
-\boxed{\quad 8\mid a\quad\text{or}\quad
-a\equiv1\pmod{16}\ \text{and}\ b\equiv15\pmod{16}.\quad}
+\boxed{
+(a,b,c,d)\pmod{(32,16,8,4)}
+\in\left\{
+\begin{array}{l}
+(1,15,1,3),\ (1,15,1,1),\\
+(1,15,5,3),\ (1,7,5,1),\\
+(17,15,1,3)
+\end{array}
+\right\}.}
 \]
-Consequently, for every \(a\ge2\) not divisible by eight, every symmetric four-block graph with integral ordinary-distance spectrum has even \(b\), except possibly the single residue class \(a\equiv1,b\equiv15\pmod{16}\).
+In particular, an odd-block integral four-block graph must have a≡1 (mod 16), b≡7 (mod 8), and c≡1 (mod 4); the second rescaling further couples the four residue classes as displayed.
 
-## Proof
+### Proof
 
-Write the four integer roots as \(r_1,r_2,r_3,r_4\), and let \(E_j\) be their \(j\)-th elementary symmetric function. Comparing coefficients gives
+Let E_j denote the j-th elementary symmetric function of the four integer roots. Coefficient comparison gives
 \[
-E_1=4a+2b-2,\quad E_2=ab-4a-4b+1,\quad
--E_3=2a^2b+ab^2+ab-2b,\quad E_4=-a(a-1)b^2.
+\begin{aligned}
+E_1&=2a+b+2c+d-2,\\
+E_2&=ab+ad+cd-2a-2bc-2b-2c-2d+1,\\
+-E_3&=2abc+ab+ad+bcd-2bc-b+cd-d,\\
+E_4&=-bcd(a-1).
+\end{aligned}
 \]
-We split according to the parity of \(a\), always assuming \(b\) odd.
+Because all four block sizes are odd, reduction of P modulo two is x^4. Thus every integer root is even; write the roots as 2u_1,...,2u_4.
 
-**Case 1: \(a\) even.** Modulo two,
+The product identity says
 \[
-P_{a,b}(x)\equiv x^4+x^2=x^2(x+1)^2.
+16u_1u_2u_3u_4=-bcd(a-1).
 \]
-Since \(P_{a,b}=\prod_i(x-r_i)\), exactly two roots are even and two are odd. After relabeling write them \(2u,2v,s,t\), with \(s,t\) odd. The product identity gives
+Since bcd is odd, a≡1 (mod 16). Since 4 divides E_2, substituting a≡1 (mod 4) in the formula for E_2, and splitting on d≡1,3 (mod 4), gives b+c≡0 (mod 4). Also 8 divides E_3. Using a≡1 (mod 8) in the formula for -E_3 gives
 \[
-4uvst=-a(a-1)b^2.
+-E_3\equiv cd(b+1)\pmod8.
 \]
-As \(s,t,a-1,b\) are odd, this implies \(4\mid a\); put \(a=4k\). Dividing the product identity by four and reducing modulo two gives \(uv\equiv k\pmod2\).
+As c,d are odd, b≡7 (mod 8), hence c≡1 (mod 4).
 
-The triple-sum identity is
+Write
 \[
-E_3=2(u+v)st+4uv(s+t).
+a=1+16k,\quad b=7+8\ell,\quad c=1+4m,\quad d=1+2q
 \]
-On the other hand, using \(a=4k\),
+for integers k,ell,m,q. The rescaled polynomial
 \[
--E_3=ab(2a+b+1)-2b
-=4kb(8k+b+1)-2b,
+Q(x)=P(2x)/16=\prod_{i=1}^4(x-u_i)
 \]
-so \((-E_3)/2\equiv1\pmod2\). Hence \(u+v\equiv1\pmod2\). If \(k\) were odd, \(uv\equiv1\pmod2\) would force both \(u,v\) odd, contradicting their odd sum. Thus \(k\) is even and \(8\mid a\).
-
-**Case 2: \(a\) odd.** Modulo two,
+is monic, integral, and split over Z. Its elementary symmetric coefficients are E_1/2,E_2/4,E_3/8,E_4/16. Direct substitution and reduction modulo two give
 \[
-P_{a,b}(x)\equiv x^4,
+(E_1/2,E_2/4,E_3/8,E_4/16)
+\equiv(q+1,m,\ell+1,k)\pmod2.
 \]
-so all four roots are even; write \(r_i=2u_i\). From \(E_4=16u_1u_2u_3u_4=-a(a-1)b^2\) and oddness of \(a,b\), we get \(16\mid(a-1)\), i.e. \(a=1+16k\). Also \(4\mid E_2\), so
+A monic quartic split over F_2 has a multiset of four roots with exactly t ones for some t in {0,1,2,3,4}. Its elementary symmetric coefficient vector is therefore one of
 \[
-ab-4a-4b+1\equiv ab+1\equiv b+1\equiv0\pmod4,
+(0,0,0,0),\ (1,0,0,0),\ (0,1,0,0),\
+(1,1,1,0),\ (0,0,0,1),
 \]
-and therefore \(b\equiv3\pmod4\). Since \(8\mid E_3\), the displayed formula for \(-E_3\), together with \(a\equiv1\pmod8\), yields
+respectively. Equating this list with (q+1,m,ell+1,k) gives exactly five possibilities:
 \[
-b(b+1)\equiv0\pmod8.
+(q,m,\ell,k)\equiv
+(1,0,1,0),\ (0,0,1,0),\ (1,1,1,0),\
+(0,1,0,0),\ (1,0,1,1)\pmod2.
 \]
-For odd \(b\), this forces \(b\equiv7\pmod8\). Write \(b=7+8\ell\).
+Translating back to (a,b,c,d) gives the five residue classes in the theorem. \(\square\)
 
-The rescaled roots \(u_i\) are integers, so
+## Symmetric-subfamily corollary and exact mod-16 replay
+
+If a=c and b=d, only the first and fifth of the five all-odd residue patterns can occur. Thus, in the symmetric word 0^a1^b0^a1^b, integer splitting with odd b forces a≡1 (mod 16) and b≡15 (mod 16). The even-a case has the separate parity proof: P mod 2 is x^2(x+1)^2, the roots are 2u,2v,s,t with s,t odd, and product plus triple-sum parity forces 8 divides a. Hence the symmetric theorem is: if b is odd, then 8 divides a, or (a,b)≡(1,15) (mod 16).
+
+The exact symmetric mod-16 replay in sims/symmetric_four_block_mod16_agent149.py enumerates all 16^4 root tuples modulo 16. It finds 700 distinct split coefficient tuples and exactly 113 of the 256 parameter residue pairs that pass the necessary split test. The complete 16-row bitmask table (bit b set iff the quotient splits modulo 16) is:
 \[
-Q(x)=\prod_{i=1}^4(x-u_i)=P_{a,b}(2x)/16
+\begin{array}{c|rrrrrrrrrrrrrrrr}
+a&0&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\
+\hline
+\text{mask}&\texttt{ffff}&\texttt{c545}&\texttt{1111}&\texttt{4545}&\texttt{5555}&\texttt{4545}&\texttt{1111}&\texttt{4545}&\texttt{ffff}&\texttt{4545}&\texttt{1111}&\texttt{4545}&\texttt{5555}&\texttt{4545}&\texttt{1111}&\texttt{4545}
+\end{array}
 \]
-is again a monic integer polynomial split over the integers. Its elementary symmetric coefficients are \(E_1/2,E_2/4,E_3/8,E_4/16\). Substituting \(a=1+16k\), \(b=7+8\ell\) gives
-\[
-E_1/2\equiv0,\qquad E_2/4\equiv0,\qquad
-E_3/8\equiv\ell+1\pmod2.
-\]
-(The last congruence follows by expanding \(-E_3=ab(2a+b+1)-2b\); its quotient by eight is congruent to \(\ell+1\) modulo two.) Since \(Q\) splits over \(\mathbb Z\), its reduction modulo two splits into four linear factors. The first two congruences say that the number \(t\) of odd \(u_i\) is even and \(\binom{t}{2}\) is even. For \(t\in\{0,2,4\}\), this excludes \(t=2\), so \(t=0\) or \(4\). In either case \(\binom{t}{3}\equiv0\pmod2\), which is precisely \(E_3/8\equiv0\pmod2\). Thus \(\ell+1\equiv0\pmod2\), and \(b=7+8\ell\equiv15\pmod{16}\). This proves the theorem.
+Thus 143 of 256 residue pairs are excluded before any integer lifting is attempted. This is a finite modular classification, not an unbounded classification of integral spectra.
 
-## Full finite mod-16 necessary filter
+## Formal and computational evidence
 
-The exact residue replay also gives a sharper finite necessary condition than the odd-\(b\) corollary. For each fixed \(a\pmod{16}\), the following hexadecimal mask has bit \(b\) set exactly when \(P_{a,b}\) splits into four linear factors modulo 16. Bits are numbered from zero.
+sims/FourBlockOdd2adicAgent149.lean formalizes the finite F_2 coefficient-pattern step and proves the five allowed (k,ell,m,q)-parity patterns by kernel-checked decide; its axiom report is empty. The analytic coefficient reductions above connect the general integer-rooted quartic to that finite lemma. The Python replay independently checks the general quotient determinant formula on 132 small parameter quadruples and the complete symmetric mod-16 root enumeration.
 
-| \(a\pmod{16}\) | Allowed-\(b\) mask |
-|---:|---:|
-| 0 | \(\texttt{ffff}\) |
-| 1 | \(\texttt{c545}\) |
-| 2 | \(\texttt{1111}\) |
-| 3 | \(\texttt{4545}\) |
-| 4 | \(\texttt{5555}\) |
-| 5 | \(\texttt{4545}\) |
-| 6 | \(\texttt{1111}\) |
-| 7 | \(\texttt{4545}\) |
-| 8 | \(\texttt{ffff}\) |
-| 9 | \(\texttt{4545}\) |
-| 10 | \(\texttt{1111}\) |
-| 11 | \(\texttt{4545}\) |
-| 12 | \(\texttt{5555}\) |
-| 13 | \(\texttt{4545}\) |
-| 14 | \(\texttt{1111}\) |
-| 15 | \(\texttt{4545}\) |
+## Scope and next obligations
 
-Thus only 113 of the 256 parameter residue pairs even pass the necessary split test; 143 are excluded before any integer lifting is considered. This table is a finite modular classification certified by exhaustive enumeration of all root quadruples in \((\mathbb Z/16\mathbb Z)^4\). It is not being promoted to an unbounded classification of integral spectra.
-
-## Exact finite residue replay and scope
-
-`sims/symmetric_four_block_mod16_agent149.py` enumerates all \(16^4\) root tuples modulo 16, deduplicates their four elementary-symmetric coefficients (700 possible coefficient tuples), and checks all 256 parameter residue pairs. Exactly 113 pairs permit a split; among the 128 pairs with odd \(b\), 111 are excluded, and every surviving odd-\(b\) pair satisfies the theorem. This is a finite arithmetic replay of the residue implication, not a proof of the unbounded theorem; the argument above supplies that proof.
-
-This result isolates a parity obstruction in the symmetric four-block subfamily \(a=c,b=d\). It does not classify the even-\(b\) branch, settle the exceptional odd-\(b\) branch, or apply to general four-block words with \(a\ne c\) or \(b\ne d\). The general four-block inverse and the known asymmetric Pell family remain in the main dossier; no claim is made that this obstruction explains or subsumes them.
+This is a necessary 2-adic restriction for the all-odd part of the four-block ordinary-distance problem, plus a sharper symmetric-subfamily residue filter. It does not classify the even-block cases, prove sufficiency of any of the five residue patterns, handle the other four matrices in Open Problem 15.9, or solve the full four-block problem. Independent mathematical review and further Diophantine analysis are pending.
