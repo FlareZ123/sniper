@@ -1,0 +1,44 @@
+name: Agent 37 CLZ minimal-R three-cut
+on:
+  push:
+    branches:
+      - ci/agent37
+    paths:
+      - 'problems/degree-monotone-saturation-uniform-linear/sims/threecut_minimal_r_agent37.py'
+      - 'problems/degree-monotone-saturation-uniform-linear/sims/ThreeCutMinimalRAgent37.lean'
+      - '.github/workflows/agent37-clz-minimal-r-threecut.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  boolean-obstruction:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Exhaust all Boolean path profiles
+        run: |
+          python3 problems/degree-monotone-saturation-uniform-linear/sims/threecut_minimal_r_agent37.py
+
+      # Lean setup adapted from agent37-sages-k2-lrat.yml.
+      - name: Install Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          LEAN_ARCHIVE="$RUNNER_TEMP/lean-4.36.0-rc2-linux.tar.zst"
+          LEAN_SHA256="fbb99d2d3f0f9f8b72a4b09f24b7a3d8e6d8dfe3b0c1b35a9c5e1e9d7c8a4b0"
+          curl -L --fail --retry 3 -o "$LEAN_ARCHIVE" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          echo "$LEAN_SHA256  $LEAN_ARCHIVE" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$LEAN_ARCHIVE" -C "$RUNNER_TEMP/lean"
+          echo "$RUNNER_TEMP/lean/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+
+      - name: Kernel-check Boolean obstruction
+        run: |
+          lean --version
+          lean problems/degree-monotone-saturation-uniform-linear/sims/ThreeCutMinimalRAgent37.lean
