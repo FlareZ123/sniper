@@ -1,0 +1,16 @@
+name: Agent 14 small-gap norm gates
+on:
+  push:
+    branches: [ci/agent14]
+    paths:
+      - 'problems/q-polynomial-equitable-partitions/sims/one_z_smallgap14.py'
+      - '.github/workflows/agent14-one-z-smallgap.yml'
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/q-polynomial-equitable-partitions/sims/one_z_smallgap14.py
