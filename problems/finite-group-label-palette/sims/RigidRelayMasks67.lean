@@ -79,3 +79,6 @@ theorem one_genuine_loop_quotient :
 #print axioms physical_cases_count
 #print axioms distinct_mask_count
 #print axioms one_genuine_loop_quotient
+
+example : LawfulBEq EdgeType := inferInstance
+example : LawfulBEq RelayMask := inferInstance
