@@ -8,6 +8,7 @@ on:
       - 'problems/homomorphism-p-rank-divisibility/**'
       - 'scripts/agent42_ribbon_review.py'
       - 'scripts/agent42_square_five_review.py'
+      - 'lean-toolchain'
       - '.github/workflows/agent42-ribbon-review.yml'
 permissions:
   contents: read
@@ -25,7 +26,10 @@ jobs:
         run: python3 scripts/agent42_square_five_review.py
       - uses: leanprover/lean-action@v1
         with:
-          lean-version: leanprover/lean4:v4.36.0-rc2
+          auto-config: false
+          build: false
+          test: false
+          lint: false
           use-mathlib-cache: false
       - name: Kernel-check strict Lean scalar statements
         run: |
