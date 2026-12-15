@@ -1,0 +1,61 @@
+name: Agent 99 critical-deletion and few-leaf zero forcing
+on:
+  push:
+    branches: [ci/agent99]
+    paths:
+      - '.github/workflows/agent99-critical-curvature.yml'
+      - 'problems/zero-forcing-tree-unimodality/sims/few_leaves99.cpp'
+      - 'problems/zero-forcing-tree-unimodality/sims/critical99.py'
+      - 'problems/zero-forcing-tree-unimodality/sims/CriticalCurvature99.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/zero-forcing-tree-unimodality/sims/few_leaves99.cpp
+            problems/zero-forcing-tree-unimodality/sims/critical99.py
+      - run: |
+          cd problems/zero-forcing-tree-unimodality/sims/
+          python3 critical99.py
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror few_leaves99.cpp -o /tmp/few_leaves99
+          for l in 2 3 4 5; do /tmp/few_leaves99 "$l"; done
+  six-leaf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shape: [0, 1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: problems/zero-forcing-tree-unimodality/sims/few_leaves99.cpp
+      - run: |
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror problems/zero-forcing-tree-unimodality/sims/few_leaves99.cpp -o /tmp/few_leaves99
+          /tmp/few_leaves99 6 ${{ matrix.shape }}
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/zero-forcing-tree-unimodality/sims/CriticalCurvature99.lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - run: |
+          cd problems/zero-forcing-tree-unimodality/sims/
+          lean --trust=0 --error=hasSorry -o CriticalCurvature99.olean CriticalCurvature99.lean
+          LEAN_PATH=. leanchecker --verbose CriticalCurvature99
