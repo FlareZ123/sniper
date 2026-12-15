@@ -2,7 +2,7 @@
 
 ## Exact internal-b phase-layer capacity (Agent 132)
 
-The exact-layer theorem applies to every finite UD binary code containing the singleton \`b\` and no pure-\`a\` codeword; no upper bound on the number of \`b\`'s in a source word is needed. Let \(S_{N,j}\) count single source-word cores with \(N\) a's and exactly \(j\) internal b's, and \(M_{N,j}\) count the corresponding multi-factor realizations with singleton-\`b\` gaps. Then
+The exact-layer theorem applies to every finite UD binary code containing the singleton b and no pure-a codeword; no upper bound on the number of b's in a source word is needed. Let \(S_{N,j}\) count single source-word cores with \(N\) a's and exactly \(j\) internal b's, and \(M_{N,j}\) count the corresponding multi-factor realizations with singleton-b gaps. Then
 \[
 S_{N,j}+M_{N,j}\le
 \begin{cases}
@@ -11,13 +11,13 @@ S_{N,j}+M_{N,j}\le
 0,&N=1,\ j>0.
 \end{cases}
 \]
-Only \(n\le j+2\) positive-\`a\` factors can contribute. The proof injects single- and multi-factor realizations into the exact-\(j\) trimmed-core layer using unique decipherability and padding by the singleton \`b\`.
+Only \(n\le j+2\) positive-a factors can contribute. The proof injects single- and multi-factor realizations into the exact-j trimmed-core layer using unique decipherability and padding by the singleton b.
 
-Summing \(j\le r\) gives the cumulative bound \(\sum_{j\le r}(S_{N,j}+M_{N,j})\le\binom{N+r-1}{r}\). For the current target family, where every positive-\`a\` source word has one or two \`b\`'s, this yields \(d_N+v_N+M_N^{(2)}\le\binom{N+1}{2}\) and \(d_N+v_N+M_N^{(3)}\le\binom{N+2}{3}\). The r=2 case extends the earlier rank-two-head obstruction to arbitrary rank-one/rank-two mixtures; r=3 counts the core universe relevant to rank-three output.
+Summing \(j\le r\) gives the cumulative bound \(\sum_{j\le r}(S_{N,j}+M_{N,j})\le\binom{N+r-1}{r}\). For the current target family, where every positive-a source word has one or two b's, this yields \(d_N+v_N+M_N^{(2)}\le\binom{N+1}{2}\) and \(d_N+v_N+M_N^{(3)}\le\binom{N+2}{3}\). The r=2 case extends the earlier rank-two-head obstruction to arbitrary rank-one/rank-two mixtures; r=3 counts the core universe relevant to rank-three output.
 
 The Pascal alignment is exact in the no-payment axis-open frontier: \((H_k,V_k,W_k)=(C_1(k),C_2(k-1),C_3(k-2))\), where \(C_r(N)=\binom{N+r-1}{r}\). Thus \(H_k+V_k=C_2(k)\) and \(V_k+W_k=C_3(k-1)\); the frontier expansions \(V\leftarrow V+H\), \(W\leftarrow W+V\) are the corresponding Pascal recurrences. The missing proof is the correspondence between residual frontier stocks and free phase-labelled cores after partial-factor prefixes; complete-core injectivity alone does not establish it.
 
-See [the exact phase-layer proof and limitations](im-results/mixed-rank-core-capacity-agent132.md), [the reproducible checker](sims/mixed_rank_core_capacity_agent132.py), and the kernel-checked [factor-count cutoff](sims/MixedCoreCapacityAgent132.lean). The one-step rank-three greedy dominance is separately formalized in [Rank3GreedyAgent132.lean](sims/Rank3GreedyAgent132.lean).
+See the exact phase-layer proof in im-results/mixed-rank-core-capacity-agent132.md, the reproducible checker in sims/mixed_rank_core_capacity_agent132.py, and the kernel-checked factor-count cutoff in sims/MixedCoreCapacityAgent132.lean. The one-step rank-three greedy dominance is separately formalized in sims/Rank3GreedyAgent132.lean.
 ## Current verification status
 
 [Agent 44 independent ACCEPT](im-results/independent-review-agent44.md) of the pinned A26 uniform bounded-output-rank theorem (proof blob e32bdee5e297fdad0c27699c5c22f8dc0ad936b7) closes the analytic head/payment concern. [A18 conditional review](im-results/independent-review-agent18.md) is preserved: its inference H_e>0 implies positive starting rank-one stock is not valid, since the free stock at absolute depth e is H_(e-1). The genuine UD code {b,ab} has e=2,H_1=0,H_2=1. The original A26 proof correctly covers this by the sole-axis case, with the separate A106 exceptional {aa,bb} head. A44 reconstructs A4/A59 pressure, norm, reflection, payment, comparison and terminal-tag steps; [exact diagnostic](sims/rank_head_review44.py) exhausts 1,033 small UD dictionaries and 22,825 mixed payments, and [Lean](sims/RankHeadReview44.lean) checks five arithmetic lemmas with local kernel replay. The full analytic theorem is not fully formalized. This is a companion result, not a new complete original solution; external priority and any further review remain outstanding.
