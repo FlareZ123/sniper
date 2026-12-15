@@ -9,7 +9,6 @@ on:
       - 'problems/priority-queue-layout-density-conflicts/sims/BExtensionHardness78.lean'
       - 'problems/priority-queue-layout-density-conflicts/sims/check_BExtensionHardness78.py'
       - 'scripts/test_agent78_minimal_conflict.py'
-      - '.github/actions/setup-pinned-lean/action.yml'
       - '.github/workflows/agent78-minimal-conflict.yml'
 
 permissions:
@@ -24,13 +23,34 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            /.github/actions/setup-pinned-lean
             /problems/priority-queue-layout-density-conflicts/sims/MinimalConflict78.lean
             /problems/priority-queue-layout-density-conflicts/sims/BExtensionHardness78.lean
             /problems/priority-queue-layout-density-conflicts/sims/check_BExtensionHardness78.py
             /scripts/test_agent78_minimal_conflict.py
           sparse-checkout-cone-mode: false
-      - name: Install checksum-pinned Lean 4.36.0-rc2
-        uses: ./.github/actions/setup-pinned-lean
-      - name: Kernel-check both exact theorem bundles
+      - name: Download and verify official Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$RUNNER_OS" != Linux || "$RUNNER_ARCH" != X64 ]]; then
+            echo "This pinned archive supports Linux x64 runners only." >&2
+            exit 1
+          fi
+          version=4.36.0-rc2
+          digest=0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b
+          work="$(mktemp -d "$RUNNER_TEMP/sniper-lean.XXXXXXXX")"
+          archive="$work/lean.tar.zst"
+          trap 'rm -f -- "$archive"' EXIT
+          curl --fail --location --retry 3 --silent --show-error --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst"
+          printf '%s  %s\n' "$digest" "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$work"
+          bin="$work/lean-$version-linux/bin"
+          test -x "$bin/lean"
+          test -x "$bin/leanchecker"
+          test -x "$bin/cadical"
+          actual="$("$bin/lean" --version)"
+          printf '%s\n' "$actual"
+          [[ "$actual" == *"version $version,"* ]]
+          printf '%s\n' "$bin" >> "$GITHUB_PATH"
+      - name: Kernel-check both exact theorem bundles and exhaustive regression
         run: python3 scripts/test_agent78_minimal_conflict.py
