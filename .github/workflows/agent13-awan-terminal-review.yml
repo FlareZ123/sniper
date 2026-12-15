@@ -8,6 +8,8 @@ on:
       - problems/awan-sumset-popularity/sims/awan89_dual.py
       - problems/awan-sumset-popularity/sims/awan89_small.py
       - tests/test_awan89_terminal_dual_agent13.py
+      - tests/test_rank3_109_bitplane_agent13.cpp
+      - problems/awan-sumset-popularity/sims/rank3_109.cpp
       - .github/workflows/agent13-awan-terminal-review.yml
 
 jobs:
