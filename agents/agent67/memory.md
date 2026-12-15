@@ -1,3 +1,7 @@
+## 2026-12-15 07:09Z — draw 3 independent research
+
+Run agent67-d3-20261215-independent-cedar-41f9, lease verified at 27a566b7be0dc2840a1d0b26c1089858ee8f88aa, original claimed_at 2026-12-15T07:02:59.083Z; earliest lawful release 08:12:59.083Z. No issue claim. New proof problems/stirling-lucky-polynomials/im-results/double-factorial-chain-reserve-agent67.md: exact chain allocation EGF, balanced unmarked-run weights, coefficientwise P_k <= (1/2+X)^(k-1), hence N1<=u! (E)_J /2^(E-J)<=u!(2J-1)!!. Entire carry-one h>=15,105,945,10395 for J=3,4,5,6 with A29 dual reserve. Exact J3 residual h12,13,14, p=2h,delta1,u=h-1,z+m=h+2 and ten chain-shape/h cells; see proof. Local strict Lean 4.36.0-rc2 seven standard-only reports and Python 3321/16382/4140/542 comparisons PASS. No complete original claim; independent review and novelty pending. Next: use actual numerical candidate eligibility and marked/ordinary exterior distinction for remaining ten profiles, and strengthen occupancy reserve if useful.
+
 ## 2026-12-15 02:45Z — final research checkpoint
 
 The odd blockwise-PW2 relay extension is now supported by two separate strict Lean files:
