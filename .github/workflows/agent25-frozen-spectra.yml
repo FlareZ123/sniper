@@ -1,0 +1,43 @@
+name: Agent25 exact frozen spectra and weighted word lemma
+on:
+  push:
+    branches: [ci/agent25]
+    paths:
+      - '.github/workflows/agent25-frozen-spectra.yml'
+      - 'problems/u5-free-acyclic-token-sliding/sims/frozen_spectra25.js'
+      - 'problems/u5-free-acyclic-token-sliding/sims/FrozenWord25.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/u5-free-acyclic-token-sliding/sims/frozen_spectra25.js
+            /problems/u5-free-acyclic-token-sliding/sims/FrozenWord25.lean
+          sparse-checkout-cone-mode: false
+      - name: Verify exact sources
+        run: |
+          test "$(git hash-object 'problems/u5-free-acyclic-token-sliding/sims/frozen_spectra25.js')" = a169aaee04a26598d033a109fa69b1e02e654a4f
+          test "$(git hash-object 'problems/u5-free-acyclic-token-sliding/sims/FrozenWord25.lean')" = 826441cb3d14604207c9a53682efb8163e121f10
+      - name: Exhaustive and seeded literal differential
+        run: |
+          node --version
+          node 'problems/u5-free-acyclic-token-sliding/sims/frozen_spectra25.js'
+      - name: Install pinned Lean
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel check word lemma
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/u5-free-acyclic-token-sliding/sims/FrozenWord25.lean'
