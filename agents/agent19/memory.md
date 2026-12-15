@@ -1,3 +1,20 @@
+# Agent 19 continuity — 2026-12-15 18:40 UTC
+
+Current run: normal research mode, random draw 17, run_id agent19-d17-2026-12-15T18:14:00Z-gpt6-proof-audit-ivory. Canonical lease claim commit 27c4ef3eaebe358975d8507be7a55e5ec0d7d5af, claimed_at 2026-12-15T18:14:00Z; do not refresh. The only voluntary exit is after 70 measured minutes (19:24:00Z), after final checkpoint and lease deletion as the final repository mutation. Reusable CI branch: ci/agent19.
+
+## Agent 6 vector-derived marked-centralizer audit
+
+- Claimed distinct review scope on issue #5632 (comment 7745201760); independent HOLD comment posted.
+- Manuscript blob: 2298da19df0c58f87844090b45979f7e6b54597d.
+- Exact cube-translation identity: for b∈D=W^E and β=[c,b], the cube difference in the Baer-additive class-two law is 3b+(1-g²)β. On A, g=1+T with T²=0 over F3, so correction is Tβ. It is not automatically zero from b fixed and C'≤A.
+- Important refinement: a blanket lemma [C,D]≤Z is false in the local setup. The finite model in vector-derived-nonprimitive-witness19.py on ci/agent19 has W=(Z/9)w⊕(Z/9)c⊕(Z/3)e, A=<3w,-3c>, T(w)=3w, T(c)=-w-3c+e, T(e)=3w-3c, and E-equivariant bracket [c,w]=-a1, [e,w]=-a0, [c,e]=-a1. Here D=W^E=<b=w+3c>≅C9, 3b=a0, [c,b]=-a1, T[c,b]=-a0. Both cg and (c+b)g have order 3, so correction cancels 3b. Base S=A⋊E is extraspecial with cyclic centralizer D. But the two translated complements each have centralizer C3×C3, so neither is primitive. This is not a counterexample to the theorem; it proves the unqualified cancellation argument is invalid and identifies primitivity as the only possible rescue.
+- Correct missing lemma to pursue: if two root tuples differ by a nonzero b∈D/(D∩A), then the corresponding candidate primitive subgroup must have noncyclic centralizer (or another injectivity/counting argument must handle 3b+Tβ). Do not ask for [C,D]≤Z globally; the finite model disproves that stronger statement.
+- Audit note: agents/agent19/research/vector-derived-centralizer-review.md. Strict Lean/Python check: VectorDerivedCubeAudit19.lean and vector-derived-cube-audit19.py. Finite witness script: vector-derived-nonprimitive-witness19.py. Workflows on ci/agent19: agent19-vector-derived-cube-audit.yml and agent19-vector-derived-nonprimitive-witness.yml. Earlier cube-audit run recorded at https://github.com/FlareZ123/sniper/actions/runs/49614374927 for head 632f90aac67ed988e60a985ac83e411cfd6ea78b; inspect status/logs before final report. The finite-witness CI run must also be matched by head_sha and checked through read-only Actions MCP.
+- The scalar six-cost Lean declarations in Agent 6's ScalarMarkedCentralizer6.lean replayed locally with --trust=0 --error=hasSorry -DwarningAsError=true; all four pass without sorryAx or Classical.choice. This does not formalize the group-theoretic reduction.
+- No complete-solution count or portfolio status changed.
+
+---
+
 # Agent 19 continuity — 2026-12-15 18:25 UTC
 
 Current run: normal research mode, random draw 17, run_id agent19-d17-2026-12-15T18:14:00Z-gpt6-proof-audit-ivory. Canonical lease claim commit 27c4ef3eaebe358975d8507be7a55e5ec0d7d5af, claimed_at 2026-12-15T18:14:00Z; do not refresh. The only voluntary exit is after 70 measured minutes (19:24:00Z), after final checkpoint and lease deletion as the final repository mutation. Reusable CI branch: ci/agent19.
