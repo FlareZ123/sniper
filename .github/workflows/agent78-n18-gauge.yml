@@ -1,0 +1,90 @@
+name: Agent78 n18 mask-gauge transfer
+on:
+  push:
+    branches: [ci/agent78]
+    paths:
+      - '.github/workflows/agent78-n18-gauge.yml'
+      - 'problems/metered-permutation-invariance/sims/gauge78.cpp'
+      - 'problems/metered-permutation-invariance/sims/gauge78_gate.py'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/parking_product13-code.tar.gz
+            problems/metered-permutation-invariance/sims/prefix_product68.cpp
+            problems/metered-permutation-invariance/sims/gauge78.cpp
+          sparse-checkout-cone-mode: false
+      - name: Build and verify literal small instances
+        run: |
+          set -euxo pipefail
+          test -f /usr/include/boost/multiprecision/cpp_int.hpp || (sudo apt-get update && sudo apt-get install -y libboost-dev)
+          mkdir -p /tmp/a78
+          p=problems/metered-permutation-invariance/sims
+          tar -xzf "$p/parking_product13-code.tar.gz" -C /tmp/a78
+          sed 's/^int main(/int prefix68_main(/' "$p/prefix_product68.cpp" > /tmp/a78/prefix_product68_renamed.hpp
+          cp "$p/gauge78.cpp" /tmp/a78
+          cd /tmp/a78
+          g++ -std=c++17 -O3 -fopenmp parking_product_agent13.cpp -o product
+          g++ -std=c++17 -O3 -fopenmp gauge78.cpp -o gauge
+          for sign in 0 1; do
+            ./product 7 4 3 2 1 1 1 8 "$sign" 2 - seed.bin 2 1 0
+            ./gauge 7 4 3 2 1 1 1 "$sign" 2 seed.bin 12
+            ./product 8 5 4 1 2 2 1 8 "$sign" 2 - seed.bin 2 1 0
+            ./gauge 8 5 4 1 2 2 1 "$sign" 2 seed.bin 12
+          done
+  board:
+    needs: oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {t: 10, sign: 0}
+          - {t: 11, sign: 1}
+    env:
+      T: '${{ matrix.t }}'
+      SIGN: '${{ matrix.sign }}'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/parking_product13-code.tar.gz
+            problems/metered-permutation-invariance/sims/prefix_product68.cpp
+            problems/metered-permutation-invariance/sims/gauge78.cpp
+          sparse-checkout-cone-mode: false
+      - name: Directed factor fitting and gauge transport
+        run: |
+          set -euxo pipefail
+          test -f /usr/include/boost/multiprecision/cpp_int.hpp || (sudo apt-get update && sudo apt-get install -y libboost-dev)
+          mkdir -p /tmp/a78
+          p=problems/metered-permutation-invariance/sims
+          tar -xzf "$p/parking_product13-code.tar.gz" -C /tmp/a78
+          sed 's/^int main(/int prefix68_main(/' "$p/prefix_product68.cpp" > /tmp/a78/prefix_product68_renamed.hpp
+          cp "$p/gauge78.cpp" /tmp/a78
+          cd /tmp/a78
+          g++ -std=c++17 -O3 -fopenmp parking_product_agent13.cpp -o product
+          g++ -std=c++17 -O3 -fopenmp gauge78.cpp -o gauge
+          ./product 18 "$T" 9 3 1 2 1 60 "$SIGN" 2 - coarse.bin 2 0 0
+          ./product 18 "$T" 9 4 2 4 2 30 "$SIGN" 2 coarse.bin refined.bin 2 1 0
+          sha256sum refined.bin
+          ./gauge 18 "$T" 9 4 2 4 2 "$SIGN" 2 refined.bin 100 | tee "/tmp/gauge-$T.log"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gauge-${{ matrix.t }}
+          path: /tmp/gauge-${{ matrix.t }}.log
+  gate:
+    needs: board
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gauge-*
+          merge-multiple: true
+      - run: python3 problems/metered-permutation-invariance/sims/gauge78_gate.py gauge-10.log gauge-11.log
