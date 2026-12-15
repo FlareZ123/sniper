@@ -45,7 +45,7 @@ vector<Eight> switching_hulls(const Board&A,const Board&B){
  size_t vertices=0;for(auto&hs:H)for(auto&h:hs)vertices+=h.a.size();
  cout<<"switch_vertices="<<vertices<<"\n"<<flush;return H;
 }
-PairGauge advance(const vector<Eight>&H,const PairGauge&u){
+PairGauge switch_advance(const vector<Eight>&H,const PairGauge&u){
  PairGauge v={vector<Big>(NS),vector<Big>(NS)};
  for(int s=0;s<NS;s++)if(feasible(s)){
   int j=s>>1,l=j|(1<<(T-1));
@@ -150,12 +150,13 @@ int main(int argc,char**argv){
  PairGauge u={vector<Big>(NS),vector<Big>(NS)};
  vector<Big>baseline(NS);
  for(int s=0;s<NS;s++)if(feasible(s)){
-  u[0][s]=scale/C0;u[1][s]=upper?(scale+C.mn[s]-1)/C.mn[s]:scale/C.mx[s];
+  u[0][s]=scale/C0;
+  if(upper)u[1][s]=(scale+C.mn[s]-1)/C.mn[s];else u[1][s]=scale/C.mx[s];
   assert(u[1][s]>0);baseline[s]=u[1][s];
  }
  int switch_gain=0,term_gain=0;
  for(int h=0;h<=horizon;h++){
-  auto next=advance(H,u);auto counts=C.count(u);
+  auto next=switch_advance(H,u);auto counts=C.count(u);
   BigRate family,r0,r1;Big oldcount=0;
   vector<Big>nextbase(NS);
   for(int s=0;s<NS;s++)if(feasible(s)){
