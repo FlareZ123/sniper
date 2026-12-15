@@ -1,0 +1,31 @@
+name: Agent45 rank-four Seidel excess
+on:
+  push:
+    branches: [ci/agent45]
+    paths:
+      - 'problems/asymmetric-depth-sparse-even/sims/rank4_excess_agent45.py'
+      - 'problems/asymmetric-depth-sparse-even/sims/rank4_search_agent45.cpp'
+      - '.github/workflows/agent45-rank4-excess.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact quotient census and graph exclusion
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd problems/asymmetric-depth-sparse-even/sims/
+          test "$(git hash-object rank4_excess_agent45.py)" = 3733750156875946ae9adff579812fa429ff8c08
+          test "$(git hash-object rank4_search_agent45.cpp)" = 37852cb749996674e5e831e3b6ac043580a0e3d9
+          python3 rank4_excess_agent45.py 18 22 --emit > /tmp/profiles
+          test "$(wc -l </tmp/profiles)" = 36
+          test "$(git hash-object /tmp/profiles)" = 3824425eee77359d00cad1a8f423fa8da6378ad1
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror rank4_search_agent45.cpp -o /tmp/rank4
+          /tmp/rank4 </tmp/profiles | tee /tmp/rank4.log
+          test "$(grep -c '^PASS profile=' /tmp/rank4.log)" = 36
+          test "$(git hash-object /tmp/rank4.log)" = e180bf6210a3ecaa278139151747f1fecf5ae667
+          echo "PASS: all rank-four excess profiles at 18 and 22"
