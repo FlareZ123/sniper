@@ -1,0 +1,50 @@
+name: Agent65 equal-diameter parallel slab proof checks
+on:
+  push:
+    branches: ['ci/agent65']
+    paths:
+      - '.github/workflows/agent65-equal-diameter.yml'
+      - 'problems/convex-polygon-equal-diameter-algorithm/im-results/parallel-slab-minimax-agent65.md'
+      - 'problems/convex-polygon-equal-diameter-algorithm/sims/EqualDiameter65.lean'
+      - 'problems/convex-polygon-equal-diameter-algorithm/sims/equal_diameter_strips65.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/convex-polygon-equal-diameter-algorithm
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact rational output regression
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          git hash-object problems/convex-polygon-equal-diameter-algorithm/im-results/parallel-slab-minimax-agent65.md problems/convex-polygon-equal-diameter-algorithm/sims/EqualDiameter65.lean problems/convex-polygon-equal-diameter-algorithm/sims/equal_diameter_strips65.py
+          python3 problems/convex-polygon-equal-diameter-algorithm/sims/equal_diameter_strips65.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and separate leanchecker
+        run: |
+          set -euo pipefail
+          cd problems/convex-polygon-equal-diameter-algorithm/sims
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o EqualDiameter65.olean EqualDiameter65.lean
+          LEAN_PATH=. leanchecker --verbose EqualDiameter65
+          test "$(grep -c '^#print axioms ' EqualDiameter65.lean)" = 11
