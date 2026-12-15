@@ -1,4 +1,5 @@
 name: Agent23 Gaussian ball-tail independent audit
+# Registered on main; this push replays the pinned checker.
 on:
   push:
     branches:
