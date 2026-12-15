@@ -1,0 +1,34 @@
+name: Agent140 strict quadrilateral perimeter core
+on:
+  push:
+    branches: [ci/agent140]
+    paths:
+      - '.github/workflows/agent140-quadrilateral-perimeter.yml'
+      - 'problems/equal-area-scissors-congruence/formal/QuadrilateralPerimeter140.lean'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/equal-area-scissors-congruence/formal/QuadrilateralPerimeter140.lean
+            .github/actions/setup-pinned-lean/action.yml
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel and axiom checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/equal-area-scissors-congruence/formal/QuadrilateralPerimeter140.lean')" = '0231628f113eeaabef804f7411426831fbdd52cd'
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = '00d56d8f0696f3fb01a812ed1cece456f77626a2'
+          cp 'problems/equal-area-scissors-congruence/formal/QuadrilateralPerimeter140.lean' /tmp/QuadrilateralPerimeter140.lean
+          cd /tmp
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o QuadrilateralPerimeter140.olean QuadrilateralPerimeter140.lean | tee axioms.txt
+          test "$(grep -c 'depends on axioms:' axioms.txt)" = 19
+          ! grep 'depends on axioms:' axioms.txt | grep -Ev '\[(propext, )?(Classical.choice, )?Quot.sound\]$'
+          LEAN_PATH=/tmp leanchecker --verbose QuadrilateralPerimeter140
