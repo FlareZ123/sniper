@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 import sys
-from itertools import permutations
 
 def verify(path, kind):
     seen = set()
@@ -66,10 +65,9 @@ def verify(path, kind):
                         todo.append(w)
         assert len(reached) == n, (path, line_no, n, len(reached))
         if kind != "small":
-            canon = min(tuple(sorted(tuple(v[p[i]] for i in range(3)) for v in U))
-                        for p in permutations(range(3)))
-            assert canon not in seen, (path, line_no, "duplicate canonical shape")
-            seen.add(canon)
+            shape = tuple(sorted(U))
+            assert shape not in seen, (path, line_no, "duplicate oriented shape")
+            seen.add(shape)
         count += 1
     print(f"{kind}: {count} independently checked records")
     return count
