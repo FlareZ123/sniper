@@ -58,8 +58,10 @@ def check(q,m,p,a,phi,shift=0,grid=True):
     phiL=int(phi*L)
     hL=q*aL
     ds=[prefix_distances(m,p,n) for n in range(q)]
+    # Independently solve the unit-circle cycle metric, including arbitrary repeats.
     f=shortest(1,L,[(0,1,1),(0,phiL,hL)])
     b=[hL+f[(s-phiL)%L] for s in range(L)]
+    # Exact continuous mean/sup from grid values: each cell has slope one.
     Mf=F(sum(f),L*L)+F(1,2*L)
     Hf=F(max(f)+1,L)
     assert 2*Hf-Mf>0 and (F(2)-Mf/Hf)**2>=2
@@ -139,6 +141,8 @@ def check(q,m,p,a,phi,shift=0,grid=True):
 
 
 def scalar_checks(rng,trials=100000):
+    # Test the two complementary scalar implications with the WORST admissible
+    # exceptional contribution, no rotation data or sampled gap size required.
     c1=c2=0
     for _ in range(trials):
         q=rng.randrange(3,1200)
@@ -155,7 +159,7 @@ def scalar_checks(rng,trials=100000):
         M0=F(1,2)+F(q-1,2)*a+F(K*(m-1)*(m+4),6*q*m)
         X=(q-m)*(2*m-q-6)-3
         e=eps*(2-eps)/4
-        err=F(3,2)*e*q*m
+        err=F(3,2)*e*q*m # q^2 times worst normalized exceptional error
         if c>=R:
             assert h*X+err<q*q-1,("slope",q,m,t,phi)
             c1+=1
@@ -168,9 +172,11 @@ def scalar_checks(rng,trials=100000):
 def main():
     rng=Random(181215)
     cases=vertices=0
+    # Deliberately include q=1,2, m=1, m=q+1, boundary caps and primitive
+    # nonconsecutive phase differences. Independent Dijkstra on all these.
     for q in range(1,8):
         for m in range(1,q+2):
-            ps=[p for p in range(m) if gcd(m,p)==1]
+            ps=[p for p in range(m) if gcd(p,m)==1]
             if m==1: ps=[0]
             for p in ps:
                 for a in [F(1,3*q),F(1,2*q),F(1,q),F(max(1,m-1),2*q),F(max(1,m-1),q),F(m,q),F(m+1,q)]:
@@ -180,7 +186,7 @@ def main():
     for _ in range(350):
         q=rng.randrange(2,31)
         m=rng.randrange(1,q+2)
-        p=rng.choice([p for p in range(m) if gcd(m,p)==1])
+        p=rng.choice([p for p in range(m) if gcd(p,m)==1])
         den=rng.randrange(2,17)
         a=F(rng.randrange(1,(m+1)*den+1),den*q)
         phi=F(rng.randrange(den),den)
