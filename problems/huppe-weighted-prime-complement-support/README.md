@@ -8,10 +8,12 @@
 
 [Growing-floor strengthening](im-results/growing-floor-positivity-agent22.md): for each fixed C>0, all 2<=x<=C log log n are positive simultaneously for every sufficiently large n, with a uniform lower bound c_C n/log^(5+C log(2 max(1,C))) n. The collective Chen lemma averages forward BV errors over polynomially bounded coefficients of adequate reciprocal mass, and uses distinctness of the small-prime part to ensure no duplicate summands. This resolves the explicitly asked fixed-floor eventual-positivity subquestion for all x>=2 and more, not the universal implication or x=1. The proof uses standard unconditional distribution and sieve theorems; independent review and source/priority clearance are pending. [Lean scalar checks](sims/FixedFloor22.lean) verify the exact strict numerical margin and elementary weight identities; no analytic theorem is formalized.
 
+[Subexponential-floor strengthening](im-results/subexponential-floor-positivity-agent22.md): absolute kappa,sigma,c>0 exist such that for every sufficiently large even N=2n, uniformly for 2<=x<=kappa sqrt(log N)/log log N, A_x(n)>=c N exp(-sigma sqrt(log N))/(log N)^2. The effective BV estimate of Lenstra–Pomerance away from one modulus allows a smaller coefficient-family mass; the only additional forward-sieve error is controlled by a self-contained two-dimensional Selberg upper bound. This is the strongest current floor range. Proof commit fa9cb7479970264d057b79264a308da4301efeb2; independent review still needed.
+
 ## Remaining obligations
 
-- Coordinate 1 is different: ordinary Chen only forces A_0+A_1>0. A_1>0 needs a composite complement (prime power or two distinct prime factors).
-- The uniform initial interval extends to every fixed multiple of log log n, but does not settle finite n, faster-growing x, or the source's full conjecture.
+- Coordinate 1 is different: ordinary Chen only forces A_0+A_1>0. A_1>0 needs a composite complement: a prime power of exponent at least 2, or a product of two distinct prime powers with at least one exponent equal to 1.
+- The uniform initial interval extends to order sqrt(log n)/log log n, but does not settle finite n, faster-growing x, or the source's full conjecture.
 - Source reports a no-violation experiment through n=10^9; it is not replayed here.
 - Obtain independent nonauthor checks of the analytic estimate, exact source match, and literature assessment before any original-problem count.
 
