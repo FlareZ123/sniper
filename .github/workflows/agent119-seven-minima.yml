@@ -1,0 +1,20 @@
+name: Agent119 seven-minimum geometric quartics
+on:
+  push:
+    branches: ['ci/agent119']
+    paths:
+      - 'problems/awan-sumset-popularity/sims/seven_minima119.py'
+      - '.github/workflows/agent119-seven-minima.yml'
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        fan: [1,3,4,8,9,12,14,15,17,19,21]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/awan-sumset-popularity/sims
+      - run: python3 -u problems/awan-sumset-popularity/sims/seven_minima119.py ${{ matrix.fan }}
