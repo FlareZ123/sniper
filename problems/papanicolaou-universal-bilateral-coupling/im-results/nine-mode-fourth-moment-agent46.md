@@ -40,14 +40,19 @@ At length five, \(r=1\) and the four positive entries must sum to \(259c+4t\). S
 \[
 A=(52,54,71,82),\qquad B=(55,58,60,86).
 \]
-The finite enumeration is checked in the Python verifier and independently by the Lean theorem \`exact_four_positive_representations\`. Thus the only shortest returns are
+The finite enumeration is checked in the Python verifier and independently by the Lean theorem \`exact_four_positive_representations\`. Thus the only shortest-return multisets are
 \[
-m_A(c,t)=(52c+t,54c+t,71c+t,82c+t,-259c-4t),
+A_{c,t}=(52c+t,54c+t,71c+t,82c+t,-259c-4t),
 \]
 \[
-m_B(c,t)=(55c+t,58c+t,60c+t,86c+t,-259c-4t),
+B_{c,t}=(55c+t,58c+t,60c+t,86c+t,-259c-4t).
 \]
-interpreted as multiplicity vectors in the displayed support order. In particular
+Their multiplicity vectors in the displayed support order are
+\[
+m_A=(1,1,0,0,0,1,1,0,1),\qquad
+m_B=(0,0,1,1,1,0,0,1,1).
+\]
+In particular
 \[
 R_1=R_2=R_3=R_4=R_6=R_7=\varnothing,\qquad |R_5|=2.
 \]
@@ -65,14 +70,14 @@ For the unscaled positive quadruples,
 \]
 The affine transformation \(a\mapsto ca+t\) preserves equality of the first and second power sums. Including the shared negative frequency, both shortest returns therefore have the same second moment
 \[
-Q_2(m_A(c,t))=Q_2(m_B(c,t))
+Q_2(m_A)=Q_2(m_B)
 =84466c^2+2590ct+20t^2.
 \]
 The fourth-moment difference is
 \[
 \begin{aligned}
 \Delta Q_4(c,t)
-&=Q_4(m_A(c,t))-Q_4(m_B(c,t))\\
+&=Q_4(m_A)-Q_4(m_B)\\
 &=-1,689,408c^4+4c^3t(-6192)\\
 &=-1,689,408c^4-24,768c^3t<0.
 \end{aligned}
@@ -81,8 +86,8 @@ The common negative frequency cancels from the difference. Lean checks the base 
 
 Put
 \[
-X=\prod_s v_s^{(m_A(c,t))_s},\qquad
-Y=\prod_s v_s^{(m_B(c,t))_s}.
+X=\prod_s v_s^{(m_A)_s},\qquad
+Y=\prod_s v_s^{(m_B)_s}.
 \]
 Both are nonzero. Each return has multinomial coefficient \(5!=120\).
 
@@ -93,7 +98,7 @@ The shortest-return formula gives
 H_9=-\operatorname{Cat}_4\,120(X+Y)=-1680(X+Y).
 \]
 The second-derivative correction \(H_{11}\) is proportional to
-\(Q_2(m_A(c,t))X+Q_2(m_B(c,t))Y\), so it also vanishes whenever \(X+Y=0\).
+\(Q_2(m_A)X+Q_2(m_B)Y\), so it also vanishes whenever \(X+Y=0\).
 
 The fourth-derivative identity gives, for a shortest return of length \(L\), the degree-\(L\) coefficient in \(H_{2L+3}\):
 \[
