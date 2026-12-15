@@ -1,0 +1,42 @@
+name: Agent149 Mahler leading coefficients and roots
+on:
+  push:
+    branches: [ci/agent149]
+    paths:
+      - 'problems/alternating-factorial-mahler-roots/sims/Mahler149.lean'
+      - 'problems/alternating-factorial-mahler-roots/sims/Mahler149Three.lean'
+      - 'problems/alternating-factorial-mahler-roots/sims/verify_leading_agent149.py'
+      - '.github/workflows/mahler-leading-agent149.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          curl --fail --location --retry 3 'https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst' -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Exact source and strict independent kernel checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '58dfeb1f86adf94dbb870efbbac948af19d7dbdf483ac6c004520d4d7d6e3c2e  problems/alternating-factorial-mahler-roots/sims/Mahler149.lean' | sha256sum -c -
+          echo 'dcaa341a3b08289094b2e3e2133308d82866381fd42238583cb1ee28deef3b00  problems/alternating-factorial-mahler-roots/sims/Mahler149Three.lean' | sha256sum -c -
+          echo '0e70463ae65471d764b6a88bd20d481031c7d407f4cb0fc0ba6241bd8f7c9b11  problems/alternating-factorial-mahler-roots/sims/verify_leading_agent149.py' | sha256sum -c -
+          cp problems/alternating-factorial-mahler-roots/sims/Mahler149*.lean "$RUNNER_TEMP/"
+          cd "$RUNNER_TEMP"
+          lean --version
+          for m in Mahler149 Mahler149Three; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$m.olean" "$m.lean" | tee "$m.axioms.txt"
+            if grep -E 'sorryAx|ofReduceBool|trustCompiler' "$m.axioms.txt"; then exit 1; fi
+            LEAN_PATH="$PWD" leanchecker "$m"
+          done
+          test "$(grep -c 'axioms' Mahler149.axioms.txt)" -eq 10
+          test "$(grep -c 'axioms' Mahler149Three.axioms.txt)" -eq 4
+      - name: Exact integer coefficient regression
+        run: python3 problems/alternating-factorial-mahler-roots/sims/verify_leading_agent149.py
