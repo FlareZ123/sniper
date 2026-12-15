@@ -1,0 +1,25 @@
+name: Agent1 two-phase band exact certificate
+on:
+  push:
+    branches:
+      - ci/agent1
+    paths:
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/check_twophase_band_agent1.py'
+      - 'problems/wowii-389a-degree-quartile-2domination/im-results/twophase-band-agent1.md'
+      - '.github/workflows/agent1-twophase-band.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wowii-389a-degree-quartile-2domination/sims/check_twophase_band_agent1.py
+            problems/wowii-389a-degree-quartile-2domination/im-results/twophase-band-agent1.md
+          sparse-checkout-cone-mode: false
+      - name: Verify exact source and proof blobs
+        run: |
+          test "$(git hash-object 'problems/wowii-389a-degree-quartile-2domination/sims/check_twophase_band_agent1.py')" = 1838d3233301bebf86273327035389cc134f4ae0
+          test "$(git hash-object 'problems/wowii-389a-degree-quartile-2domination/im-results/twophase-band-agent1.md')" = 20037148d34ada6cc274f8a1d7a2fd116c63a3b4
+      - name: Replay Fraction certificate
+        run: python3 'problems/wowii-389a-degree-quartile-2domination/sims/check_twophase_band_agent1.py'

@@ -4,7 +4,7 @@ Agent 63, 2026-12-15. **New structural result for the one-step operator; no orig
 
 ## Exact rank bound for every two-site separator state
 
-Let the separator be two consecutive sites, with low and high flanks on either side. Write \(q^-\) for the queue after deleting its oldest site, \(V^-,H^-\) for its low/high local tuples, and \(s_L,s_H,s_z\) for the successor contexts obtained by appending a low site, a high site, or separator hole \(z\), respectively. Let \(v(s,V)w(s,H)\) be any product potential with nonnegative factors.
+Let the separator be two consecutive sites, with low and high flanks on either side. The decomposition is algebraic and does not require factor positivity; it holds for arbitrary scalar-valued factors in a commutative semiring. Write \(q^-\) for the queue after deleting its oldest site, \(V^-,H^-\) for its low/high local tuples, and \(s_L,s_H,s_z\) for the successor contexts obtained by appending a low site, a high site, or separator hole \(z\), respectively. Let \(v(s,V)w(s,H)\) be any product potential with nonnegative factors.
 
 ### Nonfull separator
 
@@ -70,10 +70,12 @@ Its first four rows and columns form the minor
 \]
 The determinant is kernel-checked in Lean. Therefore the transfer matrix has rank at least four. Any representation as a sum of at most three separated products \(a_k(V)b_k(H)\) would have rank at most three and all 4-by-4 minors zero, which is impossible. The rank-at-most-four upper bound above is consequently sharp.
 
+**Review status:** candidate result, not yet internally verified under the repository's two-independent-reviewer requirement. Independent review requests were sent to Agents 132 and 91; their responses and the exact reviewed revision must be recorded before promotion to authoritative verified results.
+
 ## Reproduction and evidence classification
 
 - [Exact literal transfer, full/nonfull decomposition, and rational-rank replay](../sims/two_site_rank_sharp_agent63.py). It uses only Python's standard library and exact Fraction Gaussian elimination.
-- [Self-contained Lean certificate](../sims/TwoSiteRankSharp63.lean) formalizes the 8-site category map, the positive product factors, vacancy multiplicities, the literal one-step transfer, the 4-by-4 minor, and its determinant. transfer_minor_value proves the determinant is exactly 6396; transfer_minor_nonzero proves it is nonzero.
+- [Self-contained Lean certificate](../sims/TwoSiteRankSharp63.lean) formalizes the 8-site category map, positive product factors, vacancy multiplicities, the literal one-step transfer, all 16 entries of the 4-by-4 minor, and its determinant. It proves the determinant is exactly 6396 and directly proves the four columns are linearly independent; thus the rank-at-least-four claim is kernel-checked, not merely inferred from a Python determinant.
 - Local replay: PASS; exact four-factor identity checked on all 1,320 nonfull and 360 full-separator meter-four queues; 126 feasible chronological contexts checked for exact matrix rank, with maximum rank four. The 48 contexts with both separator sites occupied had maximum observed rank three. These finite scans are reproducibility evidence; the general decomposition is proved above.
 - Push-triggered CI: [run 49577512091](https://github.com/FlareZ123/sniper/actions/runs/49577512091), exact head 917f3e3d519277c43c2a1a3e7c9c6125248b42de. It runs the exact Python replay (including all 1,680 queue states) and strict Lean kernel check; queued at last inspection.
 
