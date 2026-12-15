@@ -124,7 +124,7 @@ theorem safePrefix_to_fullGood (pref : List CRTVec) (a : CRTVec)
       exact hnot (Or.inl hz)
     · intro hb
       exact hnot (Or.inr (Or.inr hb))
-  · obtain ⟨w, hw, hlen, hSumPref, _⟩ := oddSum_complement hu
+  · obtain ⟨w, hw, hlen, hSumPref⟩ := oddSum_complement hu
     have hSumFull :
         oddSum (pref ++ [a]) = add5 (oddSum s) (oddSum w) := by
       rw [heq]
