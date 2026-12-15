@@ -9,8 +9,12 @@
 #include <map>
 using namespace std;
 using H=uint64_t;
-const int Q=5,N=243;
-int p[Q]={1,3,9,27,81},add[N][N],neg[N],can[N],dot[N][N];
+#ifndef QVAL
+#define QVAL 5
+#endif
+constexpr int pow3(int q){return q==0?1:3*pow3(q-1);}
+const int Q=QVAL,N=pow3(Q);
+int p[Q],add[N][N],neg[N],can[N],dot[N][N];
 vector<int> dirs;
 H mix(H a,H b){a^=b+0x9e3779b97f4a7c15ULL+(a<<6)+(a>>2);return a;}
 H hashcount(const array<int,14>&v){H h=1;for(int a:v)h=mix(h,a);return h;}
@@ -30,7 +34,7 @@ bool equivalent(const Obj&a,const Obj&b){int n=a.a.size();if(n!=(int)b.a.size())
   }
  }}return false;};
  auto rec=[&](auto&&self,int k)->bool{if(k==Q)return check();int i=order[k];for(int j=0;j<n;j++)if(!used[j]&&a.c[i]==b.c[j]){bool ok=true;for(int l=0;l<k;l++)if(a.e[i][order[l]]!=b.e[j][im[order[l]]])ok=false;if(ok){im[i]=j;used[j]=true;if(self(self,k+1))return true;used[j]=false;}}return false;};return rec(rec,0);}
-int main(int argc,char**argv){for(int i=0;i<N;i++){for(int j=0;j<N;j++){int s=0,t=0;for(int k=0;k<Q;k++){int a=i/p[k]%3,b=j/p[k]%3;s+=(a+b)%3*p[k];t+=a*b;}add[i][j]=s;dot[i][j]=t%3;}neg[i]=add[i][i];if(i){for(int k=0;k<Q;k++)if(i/p[k]%3){can[i]=i/p[k]%3==1?i:neg[i];break;}if(can[i]==i)dirs.push_back(i);}}
+int main(int argc,char**argv){p[0]=1;for(int i=1;i<Q;i++)p[i]=3*p[i-1];for(int i=0;i<N;i++){for(int j=0;j<N;j++){int s=0,t=0;for(int k=0;k<Q;k++){int a=i/p[k]%3,b=j/p[k]%3;s+=(a+b)%3*p[k];t+=a*b;}add[i][j]=s;dot[i][j]=t%3;}neg[i]=add[i][i];if(i){for(int k=0;k<Q;k++)if(i/p[k]%3){can[i]=i/p[k]%3==1?i:neg[i];break;}if(can[i]==i)dirs.push_back(i);}}
  ifstream f(argc>1?argv[1]:"cover5survive.out");ofstream out(argc>2?argv[2]:"cover5classes.out");string line;unordered_map<H,vector<Obj>> buckets;map<int,int>nc,tot;int nread=0;
  while(getline(f,line)){if(line.rfind("solution rank ",0)!=0)continue;int d=stoi(line.substr(14));if(d<6||d>8)return 1;int pos=line.find(':')+2;vector<int>a(p,p+Q);for(int i=0;i<d;i++){int end=line.find(',',pos);if(end<0)return 1;a.push_back(stoi(line.substr(pos,end-pos)));pos=end+1;}for(int x:a)if(x<=0||x>=N||can[x]!=x)return 2;auto b=a;sort(b.begin(),b.end());if(unique(b.begin(),b.end())!=b.end()){cerr<<"repeated parity column\n";return 3;}
  Obj o=build(a);bool found=false;auto&bucket=buckets[o.key];for(auto &u:bucket)if(equivalent(u,o)){found=true;break;}if(!found){nc[d]++;bucket.push_back(move(o));out<<line<<"\n";}tot[d]++;nread++;}

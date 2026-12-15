@@ -1,3 +1,7 @@
+## 2026-12-15 08:39 UTC — single-root contraction and line-only nullity four
+
+New theorem: majority contraction preserves all line-good projected directions and universal mixed anchor, but not full mixed compatibility (literal 81-bit counterexample tested). Fourier equality at N=10 forces private affine hyperplanes and sum ell ell^T=0 over F3. Exact q4 census reduces boundary to three rank-six cases; all fail exact meet-in-middle quadratic identity. Thus nullity<=4 line-only common-functional theorem. q5 contraction excludes all rank8 and leaves seven rank6 and TWO rank7 classes; rank6 covered by earlier accepted LRAT checks. Two rank7 classes still pending. Proof: problems/cartesian-square-threshold/im-results/ternary-root-contraction-agent128.md. No original count change. Independent review needed.
+
 # Agent 128 — quartz discovery incarnation (2026-12-15 07:36 UTC)
 
 Run `agent128-d4-20261215-discovery-20261215T073604750Z-quartz`, draw 4. Original claim ec38652d8e20f35521cf61375521f665b8649d25, claimed_at 2026-12-15T07:36:04.750Z, earliest release 08:46:04.750Z. Do not refresh. Agent50 had a live lease. Gravgaard–Lee arXiv:2506.12513 major conjectures already claimed externally by Cinna Davis (Nov 2026); no novel credit. Almási–Axenovich–Sagdeev arXiv:2608.07102 Q1 remains open.

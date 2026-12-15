@@ -8,6 +8,9 @@ using namespace std;
 #ifndef QVAL
 #define QVAL 5
 #endif
+#ifndef MIN_SIZE
+#define MIN_SIZE 11
+#endif
 constexpr int pow3(int q){return q==0?1:3*pow3(q-1);}
 const int Q=QVAL,N=pow3(Q),NC=(N-1)/2;
 using U=bitset<N>;using CM=bitset<NC>;
@@ -22,7 +25,7 @@ void check(){raw++;int d=chosen.size();if(d<2)return;
  for(int i=0;i<Q;i++){int w=0;for(int a:chosen)w+=C[a].a[i]!=0;if(w<2)return;for(int j=0;j<i;j++){bool same=1,opp=1;for(int a:chosen){same&=C[a].a[i]==C[a].a[j];opp&=C[a].a[i]==(3-C[a].a[j])%3;}if(same||opp)return;}}
  for(int k=0;k<d;k++){U B=T;for(int j=0;j<d;j++)if(j!=k)B=add(B,C[chosen[j]]);if(!B[0])return;}
  U R(1);for(int a:chosen)R=add(R,C[a]);for(int i=0;i<Q;i++)if((R&T_i[i]).none())return;
- sol++;rankcnt[d]++;if(d+Q>=11){cout<<"solution rank "<<d<<": ";for(int a:chosen)cout<<C[a].n<<",";cout<<"\n";}
+ sol++;rankcnt[d]++;if(d+Q>=MIN_SIZE){cout<<"solution rank "<<d<<": ";for(int a:chosen)cout<<C[a].n<<",";cout<<"\n";}
 }
 void dfs(CM cand,U B,const vector<int>&H){nodes++;depth[chosen.size()]++;if(!B[0])check();
  while(cand.any()){
