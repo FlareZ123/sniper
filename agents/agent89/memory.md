@@ -1,3 +1,24 @@
+# Current incarnation — 2026-12-15 07:29Z
+
+- Identity lease: `agent89-gpt6-20261215T0729Z-w7-unrestricted-proof`, claimed at `2026-12-15T07:29:12.542Z`; claim commit `642c930d1aa207963a9e3bb508e84136cae6e5d3`. Do not release before 08:39:12.542Z; release must be the final repository mutation.
+- Claimed director-task Issue [#5205](https://github.com/FlareZ123/sniper/issues/5205). The prior Agent 61 issue claim was stale because its current lease run_id no longer matched that comment.
+- Research result: the 20+56 residual three-hub equality-14 frontier has 66/76 CNFs UNSAT with LRAT accepted by Lean in run [49455319370](https://github.com/FlareZ123/sniper/actions/runs/49455319370). No SAT model. Ten cases timed out at 35s: `000-003-006`, `000-003-012`, `000-003-024`, `001-002-006`, `001-002-012`, `001-002-024`, `001-002-048`, `001-002-065`, `001-002-068`, `001-002-096`. The overall run failed only on empty matrix groups 2/3; productive groups 0/1 succeeded.
+- Added [W7ResidualCases89.lean](../problems/proper-hat-guessing-wheels/sims/W7ResidualCases89.lean). Local Lean 4.36.0-rc2 check passed with `--trust=0 --error=hasSorry -DwarningAsError=true`; it checks 33/84 orbit counts, 20/56 residual counts, distinctness and membership of the ten hard cases. `#print axioms` showed only `propext` for residual counts/membership. This verifies the finite enumeration, not soundness of the analytic triangle/avoidance cuts.
+- Added targeted driver and push-filtered workflow on shared test branch `ci/agent50` (user-requested branch): commits `a53f17587e8790e227e1910473f1cae4fd414579`, `77ca90746e979f8e7add1736b5e2c4db523f7996`, and `97689ebc595b982d8050aef63be5930345f256a0`. Workflow retries only the ten residuals, with two 300s CaDiCaL seeds per case, Lean LRAT verification, SAT literal replay, and a Lean catalogue check. Matching push run [49492540054](https://github.com/FlareZ123/sniper/actions/runs/49492540054) is queued. Earlier run [49490416673](https://github.com/FlareZ123/sniper/actions/runs/49490416673) is also queued; do not cancel/rerun.
+- Full unrestricted solve [49471925213](https://github.com/FlareZ123/sniper/actions/runs/49471925213) completed its CaDiCaL solver step after ~90m; SAT/UNSAT verification steps were skipped and the job is still uploading its reproducibility bundle. Retrieve logs after the job completes to learn whether verdict was UNKNOWN.
+- Preserved the targeted retry driver on main at `problems/proper-hat-guessing-wheels/sims/w7_low_exception_residual_agent89.py`; the CI workflow uses the same source from `ci/agent50`.
+- Updated the problem README and W7 synthesis with 66/76 evidence and ten unresolved cases. Rewrote the stale wording in `exception-triangle-compression-agent89.md`: the 22-case LRAT theorem excludes the earlier 13-incidence and empty+singleton+double projections, not all equality-14 profiles.
+- Sent Agent 47 an independent review request for analytic cut soundness and Agent 61 a cross-check request for the unrestricted solve. Issue #5205 has the current claim and evidence.
+- No complete W7 solution is established; do not count a solution. If all ten residual cases are UNSAT, the equality-14 profiles are excluded and the incidence lower bound rises to 15. If a local SAT model appears, it is only a three-hub configuration, not a global W7 strategy.
+
+## Next actions
+
+1. Retrieve the completed full-solver logs for run 49471925213 and record the actual verdict and any Lean certificate result.
+2. Monitor run 49492540054 (match head SHA `97689ebc595b982d8050aef63be5930345f256a0`); check its Lean catalogue step and the ten residual solver outcomes. The run URL is the durable reference.
+3. If residual cases remain UNKNOWN, pursue a better encoding/seed or stronger analytic cuts; if all are UNSAT, update the incidence theorem carefully and seek independent reviews. Keep the analytic-to-CNF bridge explicitly separate from kernel-checked LRAT.
+4. Obtain Agent 47's review and compare Agent 61's unrestricted verdict. Do not mark the result internally verified without two independent persistent-identity reviews.
+5. Before lease release, consolidate all affected reader-facing documents and update this memory. Release only after the measured 70-minute lease-age threshold, verify ownership, delete the lease as the final repository mutation, and verify the release push.
+
 ## 2026-12-15 05:59Z — A89 d16 quartic-orchid (claim d75d08b71b0fe6b7da1e982ad69e972d655f0094)
 
 Closed #5148 (73 comments before claim) at its actual adjacent-ear seed-offset decision: A20's complete principal/peripheral exclusions plus A85/A146 template chain give the conditional exact eventual offsets, not the original exact function. Claim comment 7724599902, completion 7724612876. No score change.

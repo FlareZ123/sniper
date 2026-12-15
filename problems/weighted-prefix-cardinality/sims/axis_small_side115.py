@@ -182,5 +182,26 @@ def run():
     print('first-defect pressure fixtures',represented,'represented',unrepresented,'unrepresented')
     print('PASS: charge and pure splits, exact Parikh prefix outputs')
 
+    # Arbitrary-rank near-window theorem, distinct from rank-two pressure.
+    rng2=random.Random(1155);count2=high=0
+    for e in range(3,13):
+        for L in range(1,min(4,e-1)+1):
+            ts=[(X,Y) for X,Y in tilings(e) if all(x==0 or x>L for x in X)]
+            for _ in range(8):
+                X,Y=rng2.choice(ts); C=head(X,Y,e)
+                for _ in range(40):
+                    A=rng2.randint(e,e+L);r=rng2.randint(1,5)
+                    cuts=sorted(rng2.randrange(A+1) for _ in range(r))
+                    I=[0]+cuts+[A];w='b'.join('a'*(j-i) for i,j in zip(I,I[1:]))
+                    if w not in C and sp(C+[w]): C.append(w)
+                P,rows=pack(C,e,L);count2+=1
+                high+=sum(w.count('b')>2 for w in C)
+                D=[w for w in C if w.count('a')!=e]
+                d=max(w.count('b') for w in D);j=int(e in decmap(X,Y))
+                delta=1-sum(p**w.count('a')*q**w.count('b') for w in D)
+                assert delta>=p**e*q**(2*d+2+j)
+    assert count2==296 and high==268
+    print('arbitrary high rank fixtures',count2,'words with B>2',high)
+
 
 if __name__=='__main__': run()

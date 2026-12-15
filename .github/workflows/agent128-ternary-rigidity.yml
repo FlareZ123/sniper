@@ -1,0 +1,97 @@
+name: Agent128 ternary winding and nullity-five certificates
+on:
+  push:
+    branches:
+      - ci/agent128
+    paths:
+      - .github/workflows/agent128-ternary-rigidity.yml
+      - problems/cartesian-square-threshold/sims/TernaryWinding128.lean
+      - problems/cartesian-square-threshold/sims/TernaryCNF128.lean
+      - problems/cartesian-square-threshold/sims/ternary_cover_orbit.cpp
+      - problems/cartesian-square-threshold/sims/ternary_cover_filter.cpp
+      - problems/cartesian-square-threshold/sims/ternary_cover_classes.cpp
+      - problems/cartesian-square-threshold/sims/ternary_cover_lrat.py
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {rank: 6, shard: 0, shards: 1, limit: 90}
+          - {rank: 7, shard: 0, shards: 4, limit: 300}
+          - {rank: 7, shard: 1, shards: 4, limit: 300}
+          - {rank: 7, shard: 2, shards: 4, limit: 300}
+          - {rank: 7, shard: 3, shards: 4, limit: 300}
+          - {rank: 8, shard: 0, shards: 2, limit: 600}
+          - {rank: 8, shard: 1, shards: 2, limit: 600}
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+      RANK: ${{ matrix.rank }}
+      SHARD: ${{ matrix.shard }}
+      SHARDS: ${{ matrix.shards }}
+      LIMIT: ${{ matrix.limit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/cartesian-square-threshold/sims
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Compile strict Lean proofs and LRAT checker
+        run: |
+          set -euo pipefail
+          cd problems/cartesian-square-threshold/sims
+          lean --version
+          test "$(cadical --version)" = 2.1.2
+          lean --trust=0 --error=hasSorry -DwarningAsError=true TernaryWinding128.lean | tee winding-axioms.txt
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -c TernaryCNF128.c TernaryCNF128.lean | tee cnf-axioms.txt
+          python3 -c 'import re; t=open("winding-axioms.txt").read()+open("cnf-axioms.txt").read(); a=re.findall(r"depends on axioms: \[(.*?)\]",t); assert len(a)==10 and all(set(x.split(", "))<=set(["propext","Classical.choice","Quot.sound"]) for x in a),a; print("ten strict standard-axiom reports PASS")'
+          leanc -O3 -o ternary-cnf TernaryCNF128.c
+      - name: Reproduce exact projective cover census
+        run: |
+          set -euo pipefail
+          cd problems/cartesian-square-threshold/sims
+          g++ -std=c++17 -O3 ternary_cover_orbit.cpp -o cover-orbit
+          g++ -std=c++17 -O3 ternary_cover_filter.cpp -o cover-filter
+          g++ -std=c++17 -O3 ternary_cover_classes.cpp -o cover-classes
+          ./cover-orbit > cover5orbit.out
+          grep -Fx 'nodes 193346 raw 78234 minimal 27193' cover5orbit.out
+          ./cover-filter cover5orbit.out cover5survive.out | tee filter.txt
+          ./cover-classes cover5survive.out cover5classes.out | tee classes.txt
+          grep -Fx 'rank 6 classes 73 / 13576' classes.txt
+          grep -Fx 'rank 7 classes 56 / 9140' classes.txt
+          grep -Fx 'rank 8 classes 14 / 1543' classes.txt
+          test "$(wc -l < cover5classes.out)" = 143
+      - name: Solve and independently replay LRAT certificates
+        run: |
+          set -euo pipefail
+          cd problems/cartesian-square-threshold/sims
+          indices="$(awk -v r="$RANK" -v s="$SHARD" -v n="$SHARDS" '$3==r {if (k++%n==s) printf "%s%d", sep, NR-1; sep=","}' cover5classes.out)"
+          # Construct a list without a leading separator even on nonzero shards.
+          indices="${indices#,}"
+          test -n "$indices"
+          python3 ternary_cover_lrat.py --ranks "$RANK" --indices "$indices" --jobs 2 --limit "$LIMIT" | tee lrat-${RANK}-${SHARD}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ternary-rank-${{ matrix.rank }}-shard-${{ matrix.shard }}
+          path: |
+            problems/cartesian-square-threshold/sims/*-axioms.txt
+            problems/cartesian-square-threshold/sims/filter.txt
+            problems/cartesian-square-threshold/sims/classes.txt
+            problems/cartesian-square-threshold/sims/cover5classes.out
+            problems/cartesian-square-threshold/sims/lrat-*.txt
+          if-no-files-found: warn
