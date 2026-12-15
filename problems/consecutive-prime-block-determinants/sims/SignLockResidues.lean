@@ -55,3 +55,13 @@ def allPowerChecks : Bool :=
 
 theorem power_map_divisibility_checks : allPowerChecks = true := by
   decide
+
+theorem affine_determinant (e k p q m n a t : Int)
+    (hp : p = 1 + 2 * e * k)
+    (hq : q = p + 2 * e)
+    (hm : m = a * q + 2 * t * (k + 1))
+    (hn : n = a * p + 2 * t * k) :
+    m * p - n * q = 2 * t := by
+  calc
+    m * p - n * q = (a * q + 2 * t * (k + 1)) * p - (a * p + 2 * t * k) * q := by rw [hm, hn]
+    _ = 2 * t := by rw [hq, hp]; ring
