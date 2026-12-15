@@ -1,0 +1,23 @@
+name: Agent73 homogeneous cumulant cone
+on:
+  push:
+    branches:
+      - ci/agent73
+    paths:
+      - .github/workflows/agent73-homogeneous-cumulants.yml
+      - problems/skew-fkm-shift-bound/sims/HomogeneousCumulants73.py
+      - problems/skew-fkm-shift-bound/im-results/homogeneous-cumulant-cone-agent73.md
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/skew-fkm-shift-bound/sims/HomogeneousCumulants73.py
+      - name: Signed cumulants, Kruskal groups, reciprocal and independent cut recurrence
+        run: python3 problems/skew-fkm-shift-bound/sims/HomogeneousCumulants73.py
