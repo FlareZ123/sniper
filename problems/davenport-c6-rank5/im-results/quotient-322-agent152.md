@@ -58,6 +58,16 @@ Thus the quotient-only constraints retain 50,932,800 of the 541,958,400 raw orde
 
 The scalar-conservation identity in the Agent103 dossier is proved under a rank-two core hypothesis. The present six-projection `(3,2,2)` branch is part of the rank-three-core investigation, so that identity cannot be imported here. No restriction to scalar totals `(1,1)` and no 35,159,616-pair count is justified for this branch. The valid quotient-only count remains 50,932,800 of 541,958,400. The separate Lean arithmetic lemma that was briefly added for the proposed implication has been withdrawn; it did not establish the missing rank-three premise.
 
+## Exact signature compression of the quotient-only pair stage
+
+The 23,280 ordered six-tuples can be grouped by the signature `(s,c,{z0,z1}, multiset{z2,z3,z4,z5})`, where `s` is the invariant scalar total and `c=Phi4(z2,z3,z4,z5)`. This is sufficient for all twelve quotient-only equations: the eight `(3,4)` identities use only `c`, and the four `(3,3)` identities use only the distinguished pair through `Phi4(z0,z1,z'0,z'1)`, together with `c`. The four remaining projections enter only through their symmetric multiset in `c`. Permuting them does not change this stage.
+
+An exact replay compresses the 23,280 ordered tuples to **940 signatures**, with maximum multiplicity 48. Enumerating unordered pairs of signatures and restoring their multiplicity/orientation weights gives **37,104 compatible unordered signature pairs**, representing exactly **50,932,800 ordered tuple pairs**. The full eight-entry `(c,s,s')` table agrees with the independent pair census in `quotient_322152.py` exactly.
+
+This is a lossless compression for the twelve quotient-only equations, not for the remaining lift equations: the other cross-socle identities distinguish the positions of the four remaining projections. Therefore each surviving signature pair must be expanded to its ordered representatives before the 216-by-51 lift system is tested. The result gives a compact, auditable front end for that next computation; it does not reduce the mathematical candidate count or exclude the `(3,2,2)` branch.
+
+Reproduction: run `python sims/quotient_322_signature152.py` from the problem directory after `six_cofactor152.py` is available. The script asserts the signature count, multiplicities, compatible signature-pair count, and exact weighted pair table.
+
 ## Reproduction
 
 `../sims/quotient_322152.py` reconstructs the 192 seven-set pairs, verifies the `(3,4)/(3,3)` incidence pattern and the four mixed triples, enumerates all 720 five-atoms and all 23,280 locally admissible six-tuples, and reproduces the pair-count table. It uses exact arithmetic over `F_3` and the cofactor implementation in `six_cofactor152.py`.
