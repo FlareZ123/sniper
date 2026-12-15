@@ -70,6 +70,8 @@ Together with the one-sided value 1, this makes any universal g impossible.
 - This does not settle a linear comparison for directed strong coloring numbers alone, nor the proposed strong factor-two inequality.
 - The max-over-orientations convention is essential; do not replace the graph parameter by a single selected orientation.
 
+For context, this path/forest family does not give an unbounded strong-coloring gap. Every nontrivial forest has ordinary strong k-coloring number 2 for k≥1: root each component and order parents before children, so only a vertex's parent can be strongly reachable, while every edge forces a value at least 2. Every forest orientation is acyclic, so the one-sided directed strong parameter is 1; the two-sided parameter is 2. Thus the path construction isolates the weak half of Problem 3.5 rather than resolving the strong half.
+
 ## Formal and computational support
 
 - sims/PathWeakBound.lean kernel-checks the numerical binary-split lemma |T|≤2^{height(T)}−1. The path-order-to-split-tree correspondence and weak-reachability ancestor argument are proved above; the Lean file formalizes the numerical lemma, not the entire graph-theoretic correspondence.
