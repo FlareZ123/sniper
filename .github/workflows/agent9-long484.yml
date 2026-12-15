@@ -1,0 +1,23 @@
+name: Agent 9 exact long-prefix A484
+on:
+  push:
+    branches: [ci/agent9]
+    paths:
+      - 'problems/forest-quiver-zeta-residues/sims/long484_agent9.cpp.gz'
+      - '.github/workflows/agent9-long484.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gzip -dc problems/forest-quiver-zeta-residues/sims/long484_agent9.cpp.gz > /tmp/long484.cpp
+          echo 'e2b1d18cf78f1cdc06dcde81bb773fe13245c4dac55db4f402098cb5aa63bacc  /tmp/long484.cpp' | sha256sum -c
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror /tmp/long484.cpp -o /tmp/long484
+          /tmp/long484 7 > /tmp/seven.log
+          /tmp/long484 8 > /tmp/eight.log
+          tail -1 /tmp/seven.log
+          tail -1 /tmp/eight.log
+          grep -Fx 'TOTAL 119 25005400691544 2166095001 0 0' /tmp/seven.log
+          grep -Fx 'TOTAL 119 1983761788195824 2152528644 0 0' /tmp/eight.log
