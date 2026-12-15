@@ -1,0 +1,59 @@
+name: Organizer exact Apéry-chain kernel and statement audit
+on:
+  push:
+    branches:
+      - ci/organizer
+    paths:
+      - '.github/workflows/organizer-ordinarization-apery-audit.yml'
+      - 'problems/bras-amoros-ordinarization-monotonicity/sims/OrdinarizationAperySeven138.lean'
+      - 'problems/bras-amoros-ordinarization-monotonicity/sims/OrganizerAperyAudit.lean'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'scripts/check_lean_text_axioms.py'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /.github/workflows/organizer-ordinarization-apery-audit.yml
+            /problems/bras-amoros-ordinarization-monotonicity/sims/OrdinarizationAperySeven138.lean
+            /problems/bras-amoros-ordinarization-monotonicity/sims/OrganizerAperyAudit.lean
+            /.github/actions/setup-pinned-lean/action.yml
+            /scripts/check_lean_text_axioms.py
+          sparse-checkout-cone-mode: false
+      - name: Verify exact tracked input blobs
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/bras-amoros-ordinarization-monotonicity/sims/OrdinarizationAperySeven138.lean')" = 0378bbb1caff2b4e49e08933e3cb3b0ffdf4222c
+          test "$(git hash-object 'problems/bras-amoros-ordinarization-monotonicity/sims/OrganizerAperyAudit.lean')" = 6fe8cc4e9a81fa65c4350e4f8c5cfd464ca8cbb0
+          test "$(git hash-object '.github/actions/setup-pinned-lean/action.yml')" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          test "$(git hash-object 'scripts/check_lean_text_axioms.py')" = 036a1eb32a94cc240bec2a9091308a1ef396fa40
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Replay repaired theorem module and all nine expanded propositions
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d "$RUNNER_TEMP/apery-audit.XXXXXXXX")"
+          cp 'problems/bras-amoros-ordinarization-monotonicity/sims/OrdinarizationAperySeven138.lean' "$work/"
+          cp 'problems/bras-amoros-ordinarization-monotonicity/sims/OrganizerAperyAudit.lean' "$work/"
+          cd "$work"
+          export LEAN_PATH="$work"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o OrdinarizationAperySeven138.olean OrdinarizationAperySeven138.lean
+          leanchecker --verbose OrdinarizationAperySeven138
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o OrganizerAperyAudit.olean OrganizerAperyAudit.lean | tee axioms.txt
+          leanchecker --verbose OrganizerAperyAudit
+          python3 "$GITHUB_WORKSPACE/scripts/check_lean_text_axioms.py" axioms.txt \
+            --declaration OrdinarizationAperySeven138.chain_mem \
+            --declaration OrdinarizationAperySeven138.terminal_endpoint_lower_bound \
+            --declaration OrdinarizationAperySeven138.final_interval_is_terminal \
+            --declaration OrdinarizationAperySeven138.endpoint_chain_reconstruction \
+            --declaration OrdinarizationAperySeven138.exists_minimal_offset \
+            --declaration OrdinarizationAperySeven138.same_residue_decomposition \
+            --declaration OrdinarizationAperySeven138.residue_class_is_chain \
+            --declaration OrdinarizationAperySeven138.maximal_chain_endpoint \
+            --declaration OrdinarizationAperySeven138.residue_class_iff_chain \
+            --allow-axiom propext --allow-axiom Classical.choice --allow-axiom Quot.sound
