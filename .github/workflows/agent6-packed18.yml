@@ -1,0 +1,57 @@
+name: Agent 6 packed hierarchical count transfer and n17 certificate
+on:
+  push:
+    branches: [ci/agent6]
+    paths:
+      - '.github/workflows/agent6-packed18.yml'
+      - 'problems/metered-permutation-invariance/sims/a6-pool/hier18.cpp'
+      - 'problems/metered-permutation-invariance/sims/check17_agent6.py'
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/a6-pool
+            problems/metered-permutation-invariance/sims/check17_agent6.py
+            problems/metered-permutation-invariance/im-results/count17-agent6
+          sparse-checkout-cone-mode: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libboost-dev
+          cd problems/metered-permutation-invariance/sims/a6-pool
+          g++ -O3 -march=native -std=c++17 -fopenmp hier18.cpp -o /tmp/hier18
+          OMP_NUM_THREADS=4 /tmp/hier18 8 2 2 1 1 0 0 1 3 2 1
+          OMP_NUM_THREADS=4 /tmp/hier18 8 1 3 2 1 0 0 1 2 3 2
+          OMP_NUM_THREADS=4 /tmp/hier18 9 2 2 1 1 0 0 1 3 2 2
+          cd ../..
+          python3 sims/check17_agent6.py im-results/count17-agent6/lower-pool60.log im-results/count17-agent6/upper-pool55.log
+  rates:
+    needs: oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: lower
+            args: "18 3 1 1 1 60 0 0 4 3 3"
+          - tag: upper
+            args: "18 2 1 1 -1 66 0 0 4 4 3"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims/a6-pool
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libboost-dev
+          cd problems/metered-permutation-invariance/sims/a6-pool
+          g++ -O3 -march=native -std=c++17 -fopenmp hier18.cpp -o /tmp/hier18
+          set -o pipefail
+          OMP_NUM_THREADS=4 DOT_START=24 /tmp/hier18 ${{ matrix.args }} | tee /tmp/${{ matrix.tag }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.tag }}
+          path: /tmp/${{ matrix.tag }}.log
