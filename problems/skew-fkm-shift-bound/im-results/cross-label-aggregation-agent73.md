@@ -90,6 +90,46 @@ Every coefficient is strictly positive. The same six aggregates have strictly po
 
 This is the key substantive advance: the known negative local cluster is repaired by summing the complete family of labels at each fixed degree. It provides a concrete alternative to strengthening the local gate.
 
+## Quadratic recurrence and exact boundary cases
+
+Write the interval factor in the compact form
+\[
+\Phi_{k,s,B}(z,x)=
+\frac{(x+1)^{\overline{s}}}{(s+k)!}
+\prod_{p=1}^{k-1}\left(p-z-\frac{pz}{B}\right).
+\]
+The partition sum in (1) has a renewal recurrence. If \(P_j(z,x)\) denotes the aggregate for the first \(j\) rows, then
+\[
+P_0=1,\qquad
+P_j=\sum_{i=1}^{j}z^{[i>1]}P_{i-1}
+\Phi_{j-i+1,\,\sum_{t=i}^{j}a_t,\,B}(z,x).
+\tag{3}
+\]
+This replaces enumeration of all \(2^{m-1}\) cut sets by \(O(m^2)\) interval transitions. The exact checker compares this recurrence against direct interval enumeration on every exhaustive small profile.
+
+Two useful boundary identities follow immediately:
+\[
+A_{0,B}(x)=\frac{(m-1)!\,(x+1)^{\overline{A}}}{(A+m)!},
+\qquad A=\sum_i a_i,
+\]
+and, in the limiting case \(B=\infty\), the factor at \(z=1\) kills every interval of length at least two, giving
+\[
+\sum_{r=0}^{m-1}A_{r,\infty}(x)
+=\prod_{i=1}^{m}\frac{(x+1)^{\overline{a_i}}}{(a_i+1)!}.
+\tag{4}
+\]
+
+There is also a complete zero-step slice. If every \(a_i=0\), then \(x\) disappears and
+\[
+A_{\infty}(z,0)=\frac{(z+1)^{\overline{m-1}}}{m!}.
+\tag{5}
+\]
+Indeed, the one-interval weight is \(h_k(z)=(1-z)^{\overline{k-1}}/k!\), whose ordinary generating function is
+\[
+H(t)=\sum_{k\ge1}h_k(z)t^k=\frac{1-(1-t)^z}{z}.
+\]
+A row composition is a sequence of such intervals with a factor \(z\) between intervals, so its generating function is \(H(t)/(1-zH(t))=((1-t)^{-z}-1)/z\). Its coefficient of \(t^m\) is (5), whose coefficients are the unsigned Stirling numbers of the first kind divided by \(m!\). This proves positivity for the entire all-zero profile family, not just for the tested finite cases.
+
 ## Reproducibility and formal evidence
 
 - [Exact standard-library checker](../sims/LabelAggregation73.py) reconstructs the local-label sum and the interval transform independently using rational arithmetic. It checks the negative local example, the six exact aggregate values, finite-\(B\) positivity, 6,012 exhaustive profile/degree cases for \(2\le m\le6\) and \(a_i\in\{0,1,2\}\), plus 430 seeded profile/degree cases with \(8\le m\le12\), steps 0–4 and several finite-\(B\) regimes. A quadratic-in-\(m\) renewal recurrence is checked against direct interval enumeration on the exhaustive corpus; four additional finite-\(B\) cases replay the original label sum directly with steps up to 8.
