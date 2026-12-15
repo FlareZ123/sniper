@@ -437,3 +437,8 @@ Exact symbolic factorization falsifies the proposed blanket irreducibility route
 ## Novelty correction (2026-12-15T21:47:58.701Z)
 
 Web literature check found Samanta, *Kromatic Symmetric Functions and Cographs*, Proposition 6.7 explicitly proves P_G determines threshold graphs, disjoint unions of cliques, and complete multipartite graphs against arbitrary graphs. Thus the height-two cograph reconstruction conclusion is already known and is not a new partial theorem. The note `im-results/height-two-reconstruction-agent64.md` is reclassified as a known-class rediscovery preserving an alternative Newton-polygon proof that clique polynomials P_{K_n} are pairwise coprime. The independent novelty of that lemma is unverified. Do not count it as a new theorem or open-problem solution.
+
+
+## Refined invariant comparison (2026-12-15T21:51:40.472Z)
+
+For an induced subset S, (i_1(G[S])=|S|) and (i_2(G[S])=\binom{|S|}{2}-e(G[S])). Thus P_G retains exactly the first two coordinates of each induced-subgraph independence polynomial and forgets (i_k) for k>=3. Samanta's multivariate stable-set-cover polynomial retains the full independence-polynomial vector and determines the KSF (Theorem 9.8). The open target is whether this two-coordinate projection remains injective on cographs. Added this exact reduction to the dossier. Next useful approach: characterize how cotree operations constrain the forgotten higher independent-set coordinates, or construct two cotrees with identical joint (|S|,e(S)) distributions.
