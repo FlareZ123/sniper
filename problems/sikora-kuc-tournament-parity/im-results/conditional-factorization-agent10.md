@@ -83,6 +83,6 @@ A useful parameter-order observation: if the local theorem gives an explicit low
 
 In particular, it would suffice to extract from A46's local proof bounded witness counts \(n,n'\le J(L,\epsilon)\) and conditional success probabilities at those counts bounded below by \(p_0(L,\epsilon)>0\), uniformly in the sampling lower rate. The Poisson mass formula would then give the explicit polynomial estimate
 \[
-\gamma(\delta')\ge p_0e^{-L}\frac{(\delta')^{J+2}}{(J+2)!},
+\gamma(\delta')\ge p_0e^{-L}\frac{\min(1,\delta')^{J}}{J!},
 \]
 after enlarging \(J\) if necessary. Substituting \(\delta'=\delta 2^{-q}\) gives the exponential-in-\(q\) loss needed for the Poisson-factorial tail comparison.
