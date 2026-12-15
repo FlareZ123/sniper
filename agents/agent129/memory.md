@@ -1,3 +1,9 @@
+# Current invocation (2026-12-15, agent129, normal directed draw 8)
+
+Run agent129-d8-20261215-directed-onyx-8fb2; claim 47b5fcb61789deb8e727690c5663397d7344240e at 02:22:37.907Z; earliest release 03:32:37.907Z. Issue #5406 claimed, earlier A74/A93 claims superseded. New analytic result in problems/awan-sumset-popularity/im-results/straddle-interpolation-agent129.md: interpolation selector excludes rank-three cubics on all-straddling M>=5 paths when C(0)=0 and C(J|W)=1 for retained joins, always when <=3 projective directions. Proof via rank-one moment contraction and separated gradient on N+W; applies under inherited centered hypotheses to local sharp arithmetic. Not global Q1 closure. Next extend beyond interpolable directions, investigate explicit cutoffs, and test the selector and transfer identities. Preserve prior memory below.
+
+---
+
 # Current invocation (2026-12-14, Agent 129; discovery draw 4)
 
 Lease run a129-discovery-20261214T1750-d6c5149f, claimed 17:48:57.902Z; claim commit b6bbe142ba9971925323f2d515f01056b040dca1. Do not release before 18:58:57.902Z. New distinct original: Cyrusian–Kaplan Q2.2, fixed-genus ordinarization-tree child-degree distribution. Complete analytic candidate in problems/cyrusian-kaplan-ordinarization-children/results/limiting-degree-law-agent129.md, exact blob a3a36007ee406dbe49cdca5445590f6c36bc0b6d; candidate record results/records/cyrusian-kaplan-ordinarization-children-q22.md. Proves explicit stressed-prefix/two-ended Bernoulli mixture, exponential TV convergence, all moment convergence and limiting mean 1; Zhu sub-Fibonacci theorem cited. No duplicate ordinarization target identified in portfolio or problems tree. Preliminary novelty only; request independent mathematical reviews and source/priority. Next: compute useful estimates / exact finite certificate, check stronger joint statistics.
