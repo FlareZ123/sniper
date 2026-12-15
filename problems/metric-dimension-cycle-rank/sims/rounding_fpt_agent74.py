@@ -142,11 +142,15 @@ def self_test():
  sols=solve(domains,clauses,True)
  assert len(sols)==7 and all(s[1]==3 and s[5]==17 for s in sols)
  for s in sols:assert resolving(adj,4,14,cot,s)
- for k in (2,3,4,8,16):
+ for k in (2,3,4,8,16,32,64):
   g,ct=family(k);ds,cs,_=build_csp(g,4,14,ct);s=solve(ds,cs)
   assert s is not None and resolving(g,4,14,ct,s)
   from math import prod
-  assert prod(map(len,ds))<=2**len(ct)
+  domain_count=prod(map(len,ds))
+  assert domain_count<=2**len(ct)
+  if k==64:
+   assert domain_count==4160 and 2**len(ct)//domain_count>10**17
+   print("PASS: k=64 reduces 2^71 endpoint choices to 4160 omission assignments")
  def compositions(n):
   if n==0:yield ();return
   for x in range(1,n+1):
@@ -165,7 +169,7 @@ def self_test():
   brute=[a for a in product(*ds) if not any(all(a[i]==v for i,v in q.items()) for q in cs)]
   assert set(solve(ds,cs,True))==set(brute)
  print("PASS: A61 graph-level CSP: 192 assignments, 16 clauses, 7 DRSs")
- print("PASS: A61 parallel-ear family k=2,3,4,8,16")
+ print("PASS: A61 parallel-ear family k=2,3,4,8,16,32,64")
  print("PASS: all component-edge compositions through c=18")
  print("PASS: 1000 deterministic random CSP comparisons")
 
