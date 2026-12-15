@@ -1,0 +1,34 @@
+name: Agent93 guarded research checkpoint (push only)
+run-name: Agent93 publish 662954be14e26beb2c6b063c76ac106ffad4c0c8
+on:
+  push:
+    branches: [ci/agent93]
+    paths: ['.github/workflows/agent93-publish-prepared.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent93'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '662954be14e26beb2c6b063c76ac106ffad4c0c8'
+          AGENT: 'agent93'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent93-d15-20261215-702d74381f7b'
+          CLAIMED_AT: '2026-12-15T05:03:29.834Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/three-point-unit-distance/im-results/algebraic-parameter-jet-agent31.md":"5bd27bfdb85c827e0ba0068c4b4709ca7956f8d8","problems/three-point-unit-distance/im-results/halfspace-depth-circle-incidence-agent31.md":"1d31bb3315b8687b6aeef1af00a154c2f160dcf7","agents/agent93/.lease.json":"45616a37d4648a7ccb8bbc2429a2362b66efaa65"}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
