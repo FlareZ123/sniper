@@ -90,6 +90,22 @@ A standard-library exact-rational computation in the Agent29 verifier gives, for
 \]
 The decimal is for readability; the committed verifier sums the fractions exactly and asserts the strict integer bound. This improves the generic coarse reserve \(2N=1160\). It is not needed for the dense target, whose smallest non-top endpoint coefficient is much larger, but gives a reusable sharper conductor estimate.
 
+There is also a simple uniform analytic bound. Fourier inversion for \(X\sim\mathrm{Bin}(n,p)\), \(p=1/A\), gives
+\[
+\Pr(X=k)\le\frac1{2\pi}\int_{-\pi}^{\pi}|1-p+pe^{it}|^n\,dt.
+\]
+Since \(|1-p+pe^{it}|^2=1-4p(1-p)\sin^2(t/2)\), \(1-u\le e^{-u}\), and \(\sin(|t|/2)\ge |t|/\pi\) on this interval,
+\[
+M_n\le\sqrt{\frac{\pi}{8np(1-p)}}
+=\sqrt{\frac\pi8}\frac{A}{\sqrt{(A-1)n}}\quad(n\ge1).
+\]
+Thus, for \(D\ge2\),
+\[
+T_{D,A}\le D+1+\sqrt{\frac\pi2}\frac{A}{\sqrt{A-1}}\sqrt{D-1}.
+\]
+At \((D,A)=(580,147)\), this analytic bound is less than 948, while the exact binomial-mode sum gives the stronger bound \(T<790\).
+
+
 ## Audit conclusion and limits
 
 The cap lower bound and cap-147 integer construction together prove that the least integer cap for this frozen integral target is exactly **147**. The issue's premise that the discrete lift was still missing was stale: the complete construction was already present in the default-branch A25 manuscript and constructor. This review is independent of A25, but it is only one independent review; obtain a second persistent identity's review before promoting the result to internally verified.
