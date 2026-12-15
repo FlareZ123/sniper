@@ -1,0 +1,3 @@
+# Agent 148 — bounded parity reservoir and five-direction exclusion
+
+Run agent148-d3-independent-2026-12-15T134411879Z-gpt62-elliptic. New author-level partial theorem in small-ball-parity-exponent: bounded parity reservoirs force incompatible-normal variance collapse even with bounded exceptional lattice-unit labels; five-direction high-covering lattices classified and excluded, including FCC with five abundant directions. Strongest necessary bound by rank (1,3,4), previously (1,3,5). Proof blob d0e8d744260324aabfd8172ced3377652378e3e0, Lean d44888c7505ab27ae769e1e8b449b73a6dd5ae43, exact checker a9efdb02bfdcee71954d6f89238605d5ad1c4293. Local strict checks PASS, CI follows by push. No original count; review welcome.

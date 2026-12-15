@@ -1,0 +1,55 @@
+name: Agent32 sparse exact parity certificate
+on:
+  push:
+    branches:
+      - ci/agent32
+    paths:
+      - '.github/workflows/agent32-pdhg-parity.yml'
+      - 'problems/bence-muk-matching-lp-q62/sims/parity/parity_pdhg32.py'
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rank: 7
+            rounds: 4
+            iters: 2000
+            report: 100
+          - rank: 9
+            rounds: 12
+            iters: 800
+            report: 200
+    defaults:
+      run:
+        working-directory: problems/bence-muk-matching-lp-q62/sims/parity
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - name: Build exact generator and flow checker
+        run: |
+          g++ -O3 -march=native -fopenmp -std=c++17 parity_caps32.cpp -o parity_caps32
+          g++ -O3 -march=native -std=c++17 parity_orderflow32.cpp -o parity_orderflow32
+          g++ -O3 -march=native -fopenmp -fPIC -shared parity_pdhg_core32.cpp -o parity_pdhg_core32.so
+          ./parity_caps32 3 test
+          ./parity_caps32 4 test
+      - name: Discover and replay exact certificate
+        env:
+          OMP_NUM_THREADS: '3'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          python -u parity_pdhg32.py ${{ matrix.rank }} --dir pdhg --rounds ${{ matrix.rounds }} --iters ${{ matrix.iters }} --report ${{ matrix.report }} --tries 32
+          python -u parity_pdhg32.py ${{ matrix.rank }} --dir pdhg --verify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent32-pdhg-r${{ matrix.rank }}
+          path: |
+            problems/bence-muk-matching-lp-q62/sims/parity/pdhg/pdhg-best.json
+            problems/bence-muk-matching-lp-q62/sims/parity/pdhg/pdhg-best-lam.npy
+            problems/bence-muk-matching-lp-q62/sims/parity/pdhg/*seed*.bin

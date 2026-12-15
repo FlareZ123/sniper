@@ -18,6 +18,15 @@ def bfs(adj,s):
    if w not in d:d[w],p[w]=d[v]+1,v;q.append(w)
  return d,p
 
+def connected_without(adj,removed):
+ start=1 if removed==0 else 0
+ seen,queue={start},deque([start])
+ while queue:
+  v=queue.popleft()
+  for w in adj[v]:
+   if w!=removed and w not in seen:seen.add(w);queue.append(w)
+ return len(seen)==len(adj)-1
+
 def family(k):
  assert k>=2
  edges,cot=set(BASE),set(BASE_COTREE)
@@ -25,6 +34,7 @@ def family(k):
   edges.update({(3,t),(t,t+1),(t+1,t+2),(17,t+2)});cot.add((17,t+2))
  n=27+3*(k-2);adj=[set() for _ in range(n)]
  for u,v in edges:adj[u].add(v);adj[v].add(u)
+ assert all(connected_without(adj,v) for v in range(n))
  return adj,cot
 
 def build_csp(adj,root,gate,cotree):
@@ -59,20 +69,62 @@ def build_csp(adj,root,gate,cotree):
   clauses.add(tuple(sorted((owner[v],v) for v in D)))
  return free,tuple(sorted(clauses)),(h,dist,sorted(cotree))
 
-def solve(domains,clauses,all_solutions=False):
- domains=tuple(tuple(d) for d in domains)
- clauses=tuple(tuple(sorted(c.items() if isinstance(c,dict) else c)) for c in clauses)
- k=len(domains);degree=[sum(any(i==j for j,_ in c) for c in clauses) for i in range(k)]
- order=sorted(range(k),key=lambda i:(-degree[i],len(domains[i]),i));a=[None]*k;solutions=[]
- def visit(depth):
-  if any(all(a[i]==v for i,v in c) for c in clauses):return
-  if depth==k:solutions.append(tuple(a));return
-  i=order[depth]
-  for v in domains[i]:
-   a[i]=v;visit(depth+1);a[i]=None
-   if solutions and not all_solutions:return
- visit(0)
- return solutions if all_solutions else (solutions[0] if solutions else None)
+def solve(domains, clauses, all_solutions=False):
+    domains = tuple(tuple(d) for d in domains)
+    clauses = tuple(tuple(sorted(c.items() if isinstance(c, dict) else c)) for c in clauses)
+    k = len(domains)
+    assert all(len({i for i, _ in c}) == len(c) and
+               all(0 <= i < k and v in domains[i] for i, v in c) for c in clauses)
+    degree = [sum(any(i == j for j, _ in c) for c in clauses) for i in range(k)]
+    solutions = []
+
+    def propagate(seed):
+        assignment = dict(seed)
+        while True:
+            forbidden = [set() for _ in range(k)]
+            for clause in clauses:
+                pending, mismatch = [], False
+                for i, value in clause:
+                    if i in assignment:
+                        if assignment[i] != value:
+                            mismatch = True
+                            break
+                    else:
+                        pending.append((i, value))
+                if mismatch:
+                    continue
+                if not pending:
+                    return None
+                if len(pending) == 1:
+                    forbidden[pending[0][0]].add(pending[0][1])
+            allowed = {i: [v for v in domains[i] if v not in forbidden[i]]
+                       for i in range(k) if i not in assignment}
+            if any(not values for values in allowed.values()):
+                return None
+            forced = [(i, values[0]) for i, values in allowed.items() if len(values) == 1]
+            if not forced:
+                return assignment, allowed
+            for i, value in forced:
+                assignment[i] = value
+
+    def visit(seed):
+        state = propagate(seed)
+        if state is None:
+            return
+        assignment, allowed = state
+        if len(assignment) == k:
+            solutions.append(tuple(assignment[i] for i in range(k)))
+            return
+        i = min(allowed, key=lambda j: (len(allowed[j]), -degree[j], j))
+        for value in allowed[i]:
+            child = dict(assignment)
+            child[i] = value
+            visit(child)
+            if solutions and not all_solutions:
+                return
+
+    visit({})
+    return solutions if all_solutions else (solutions[0] if solutions else None)
 
 def resolving(adj,root,gate,cotree,holes):
  h=bfs(adj,root)[0];marks=({root,gate}|{v for e in cotree for v in e})-set(holes)
@@ -83,18 +135,55 @@ def resolving(adj,root,gate,cotree,holes):
 def self_test():
  adj,cot=family(2);domains,clauses,_=build_csp(adj,4,14,cot)
  assert domains==((1,2,7,9),(3,6),(8,26),(11,13),(15,16),(17,20,21))
- assert len(clauses)==16
+ expected={
+  ((0,2),(1,3),(2,8),(3,11),(4,15),(5,17)),
+  ((0,2),(1,3),(2,8),(3,11),(4,15),(5,20)),
+  ((0,2),(1,3),(2,8),(3,11),(4,15),(5,21)),
+  ((1,3),(5,20)),((1,3),(5,21)),((1,6),(5,17)),
+  ((1,6),(5,20)),((1,6),(5,21)),
+  ((0,2),(1,3),(2,8),(3,13),(5,17)),
+  ((0,2),(1,3),(2,26),(3,11),(4,15),(5,17)),
+  ((2,26),),((3,13),),
+  ((0,2),(1,3),(2,8),(3,13),(5,20)),
+  ((0,2),(1,3),(2,26),(3,11),(4,15),(5,20)),
+  ((0,2),(1,3),(2,8),(3,13),(5,21)),
+  ((0,2),(1,3),(2,26),(3,11),(4,15),(5,21)),
+ }
+ assert set(clauses)==expected
  count=1
  for d in domains:count*=len(d)
  c=sum(len(d)-1 for d in domains);assert (count,c)==(192,9) and count<=2**c
  sols=solve(domains,clauses,True)
  assert len(sols)==7 and all(s[1]==3 and s[5]==17 for s in sols)
  for s in sols:assert resolving(adj,4,14,cot,s)
- for k in (2,3,4,8,16):
+ # Exhaust every ordered BFS-root/gate pair on the first three family members.
+ checked_pairs=0
+ for k0 in (2,3,4):
+  graph,_=family(k0);n0=len(graph)
+  edge_set={(u,v) for u in range(n0) for v in graph[u] if u<v}
+  for root in range(n0):
+   h0,parent0=bfs(graph,root)
+   tree0={tuple(sorted((v,p))) for v,p in parent0.items() if p is not None}
+   cot0=edge_set-tree0
+   for gate in range(n0):
+    if gate==root:continue
+    ds0,cs0,(hh0,dist0,_)=build_csp(graph,root,gate,cot0);sol0=solve(ds0,cs0)
+    assert sol0 is not None and resolving(graph,root,gate,cot0,sol0)
+    min_fb_holes=[min(comp,key=lambda v:dist0[gate][v]-hh0[v]) for comp in ds0]
+    assert resolving(graph,root,gate,cot0,min_fb_holes)
+    checked_pairs+=1
+ assert checked_pairs==2628
+ for k in (2,3,4,8,16,32,64):
   g,ct=family(k);ds,cs,_=build_csp(g,4,14,ct);s=solve(ds,cs)
   assert s is not None and resolving(g,4,14,ct,s)
   from math import prod
-  assert prod(map(len,ds))<=2**len(ct)
+  domain_count=prod(map(len,ds))
+  assert list(map(len,ds))==[4,2,2,2,2,k+1]
+  assert len(ct)==k+7 and domain_count==64*(k+1)
+  assert domain_count<=2**len(ct)
+  if k==64:
+   assert 2**len(ct)//domain_count>10**17
+   print("PASS: k=64 reduces 2^71 endpoint choices to 4160 omission assignments")
  def compositions(n):
   if n==0:yield ();return
   for x in range(1,n+1):
@@ -113,7 +202,8 @@ def self_test():
   brute=[a for a in product(*ds) if not any(all(a[i]==v for i,v in q.items()) for q in cs)]
   assert set(solve(ds,cs,True))==set(brute)
  print("PASS: A61 graph-level CSP: 192 assignments, 16 clauses, 7 DRSs")
- print("PASS: A61 parallel-ear family k=2,3,4,8,16")
+ print("PASS: all 2628 BFS-root/gate pairs; min-F_b omission rule also resolves all")
+ print("PASS: A61 parallel-ear family k=2,3,4,8,16,32,64")
  print("PASS: all component-edge compositions through c=18")
  print("PASS: 1000 deterministic random CSP comparisons")
 
