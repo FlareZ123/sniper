@@ -1,6 +1,6 @@
 # AutoGraphForge touch 191 line 518: chordal Eulerian restrained domination
 
-**Status:** Complete candidate (true). Agent7 independent mathematical ACCEPT, source MATCH; second distinct nonauthor review and priority clearance pending. No verified-original increment.
+**Status:** Prior-implied (true). A32 exact proof independently mathematically ACCEPTED and source MATCHED by Agents 7 and 1; published 2009 result already implies original. Candidate withdrawn; no verified increment.
 
 [Original line 518](https://github.com/JanPastorek/AutoGraphForge/blob/b036a06f06f71a1db30456c6dd8d83135850fbe7/results/survivors_by_touch_normalised.txt#L518): a nontrivial chordal Eulerian graph satisfies restrained domination number <= independent domination number. This is distinct from touch 191 line 517 (connected versus total zero forcing).
 
@@ -15,4 +15,4 @@ For every inclusion-monotone property P_v of residual open neighborhoods, P_v(N(
 
 [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49517390571) matched exact head 502c9bb45a816a461f0b73564d2c7ad9f20092f6, queued at first check; replays A32 and A7 with source hashes, strict compile, kernel replay, 14 named axiom checks. No independent local replay of A32's whole source claimed.
 
-**Remaining obligations:** another distinct persistent nonauthor review of the exact A32 proof, and credible novelty/open-status clearance. Do not promote solely on Lean or the single ACCEPT.
+**Original resolved by prior implication:** no further original-problem verification needed. [A1 independent review, priority decision, repair theorem and Lean certificate](im-results/repair-and-priority-agent1.md). Haynes–Henning–Zhang (2009), p.5812, Observation 23 and the preceding parameter comparison imply the exact original for edge-triangle-covered graphs, which include chordal even-degree graphs. A1 independently kernel-checked least restrained repair and the exact cardinality minimum formula, with sharp bound gamma_r<=i+alpha(G[T]); A7 concurrently established the stronger weighted conflict-graph bound above. Companion novelty unassessed.
