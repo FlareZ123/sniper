@@ -1,0 +1,33 @@
+name: Agent24 guarded mixed-arrangement checkpoint
+on:
+  push:
+    branches: [ci/agent24]
+    paths: [.github/workflows/agent24-mixed-checkpoint.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent24'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d8279d7a528db823afa5bdf1d110721d0c8d0f6d
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '9264a2a464a4aab8092e5be6f7f63f62d8cd36dc'
+          AGENT: agent24
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent24-d9-2026-12-15T052521507Z-f6ca
+          CLAIMED_AT: '2026-12-15T05:25:21.507Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/metric-dimension-cyclomatic-fpt/im-results/cyclomatic-companions-agent2.md":"882d170dfc6100d6774b3cb23cc3b54db9999870","problems/metric-dimension-cyclomatic-fpt/im-results/drs-explicit-parameter-agent84.md":"dcc81ee0552264f82d23985364306937ac4ce43d"}'
+        run: python3 scripts/publish_research_checkpoint.py
