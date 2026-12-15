@@ -64,6 +64,10 @@ def physicalCases : List RelayMask :=
 def oneGenuinePairs : List (EdgeType × EdgeType) :=
   edgePairs.filter fun p => p.1.genuine != p.2.genuine
 
+theorem ordered_edge_pair_count : edgePairs.length = 9 := by decide
+
+theorem one_genuine_pair_count : oneGenuinePairs.length = 8 := by decide
+
 theorem physical_cases_count : physicalCases.length = 18 := by decide
 
 /-- Exact finite certificate: the 18 physical cases have precisely 10
@@ -76,6 +80,8 @@ theorem one_genuine_loop_quotient :
     oneGenuinePairs.all
       (fun p => responseMask p.1 p.2 0 == responseMask p.1 p.2 1) = true := by decide
 
+#print axioms ordered_edge_pair_count
+#print axioms one_genuine_pair_count
 #print axioms physical_cases_count
 #print axioms distinct_mask_count
 #print axioms one_genuine_loop_quotient
