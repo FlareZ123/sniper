@@ -1,19 +1,17 @@
-name: Agent 52 compact literal bayonet exclusions
+name: Agent 52 bayonet exact cluster pressure
 on:
   push:
     branches: [ci/agent52]
 permissions:
   contents: read
 jobs:
-  exclude:
+  exact:
     strategy:
       fail-fast: false
       matrix:
-        profile: ["0,2,1,1,1,1,3,3", "0,2,1,1,0,5", "0,1,3,1,1,0,3,2"]
+        m: [0, 1, 2, 3, 4, 5, 6, 7]
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y libz3-4
-      - name: Exact fixed and unbounded-m cases
-        run: python3 problems/weighted-prefix-cardinality/sims/bayonet_compact52.py "${{ matrix.profile }}" 60000
+      - run: python3 problems/weighted-prefix-cardinality/sims/bayonet_cluster52.py 3 ${{ matrix.m }}
