@@ -18,7 +18,7 @@ def power(v,base,m):
   p[k]=s.expand(sum(((v+1)*j-k)*base[j]*p[k-j] for j in range(1,k+1) if j<len(base))/k)
  return tuple(p)
 
-def cases():
+def cases(sparse=True):
  ret={}
  for k in (2,3,4):
   for palette in combinations(range(4),k):
@@ -28,7 +28,7 @@ def cases():
     Z=tuple(i for i in range(5) if c[i]==0)
     sp=sum(c);mins=[min(x for x in palette if x!=c[i]) for i in Z]
     for vs in product(*(range(2,(M-sp)//m+1) for m in mins)):
-     if vs.count(2)>1:continue
+     if sparse and vs.count(2)>1:continue
      d=sp+sum(m*v for m,v in zip(mins,vs))
      if d>M:continue
      z=dict(zip(Z,vs));p=[s.Integer(1)]+[s.Integer(0)]*(M-d)

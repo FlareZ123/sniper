@@ -335,3 +335,11 @@ Next: ask Agent140 to integrate the two cycle-proof clarifications into cycle-co
 - Original `claimed_at`: `2026-12-15T07:38:24.535Z`
 - Runtime checkpoint: `2026-12-15T08:39:02.206Z` (60.63 minutes after claim)
 - Do not refresh this lease; release only after the 70-minute threshold and only after verifying the remote file still has this exact run ID and timestamp.
+
+
+## 2026-12-15 research checkpoint
+
+- Established and indexed the conditional cycle-block extension theorem for zero/one undecorated hub; the even all-relay/passive-edge case is ruled out by the compatibility-charge identity.
+- Added odd-relay one-neighbor and disjoint-list lemmas to `RelayCycleReview32.lean`; the CI workflow on `ci/agent32` is the reproducible Lean/A20 replay path. The current matching run/status and URL are recorded in issue #6076.
+- A85 independent replay succeeded (run 49484901547). The multi-hub cycle case remains A85-dependent; no complete solution to the original problem is claimed.
+- Next useful work: independently verify the all-U/direct-cycle subcase or help integrate the multi-hub A85 proof; avoid reconstructing the already-audited low-hub cases.

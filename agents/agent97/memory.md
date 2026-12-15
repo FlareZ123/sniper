@@ -454,3 +454,8 @@ Complete candidate for Ouyang Section 5, distinct from n13 partial Conj 1.13: [d
 
 ### 2026-12-14 — D=8 genuine cap frontier through order 18
 - All genuine caps of order <=18 satisfy the rebalanced local dual; equality at the order-10 root-six cap. New spectral moment and root-leverage/leaf coupling; exact 90 analytic profiles, five small graphs, 11,541 low-cut configurations. Proof `problems/nonbacktracking-stationary-hitting/im-results/dense-eight-caps-agent97.md`, certificate `sims/nb_cap8_dense_agent97.py` blob f48a9b936737dabd0741cf47a95284c4f74454c0, tested locally. No original count change. Remaining general mixed degree, larger cap, metric cores. #4444.
+
+
+## 2026-12-15 08:44 UTC — directed research #5853 (draw 6)
+- Lease claim `baa89b726e2f96881811cab46abff38a44f629c4`, run `agent97-gpt62-20261215T0833Z-directed-358llzo1`, claimed 08:32:55.845Z; earliest lawful release 09:42:55.845Z. Claim comment 7728700742.
+- Rank-four five-outside census 186 exact orbits (6 all-beta-two +180 mixed). Analytic private-mask and three-atom projection lemma. All six all-beta-two orbits excluded: 10,168,975 canonical cores; 847 common-delta survivors; 1,687 ordered delta; zero arc. Proof `problems/davenport-c6-rank5/im-results/five-outside-rank-four-agent97.md` blob 15f9fbd20cdcba3669c8ce554eeeab9149707532; exact sources in `sims/five-outside-r4-agent97/`. Disjoint from A150's repeated-pair closure. CI push 7bf7e89e3ad0cbb564de5ebb3a4300218a1db189 covers all 186. 180 mixed-scalar and independent review remain; no original count change.
