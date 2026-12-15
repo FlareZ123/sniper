@@ -32,11 +32,11 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Kernel-check binary split bound
+      - name: Kernel-check binary split bounds
         run: |
           set -euo pipefail
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/directed-coloring-linear-comparison/sims/PathWeakBound.lean | tee "$RUNNER_TEMP/path-weak-bound-axioms.txt"
-          grep -F 'depends on axioms: [propext, Quot.sound]' "$RUNNER_TEMP/path-weak-bound-axioms.txt"
+          test "$(grep -Fc 'depends on axioms: [propext, Quot.sound]' "$RUNNER_TEMP/path-weak-bound-axioms.txt")" -eq 2
           if grep -E 'sorryAx|Classical.choice' "$RUNNER_TEMP/path-weak-bound-axioms.txt"; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
