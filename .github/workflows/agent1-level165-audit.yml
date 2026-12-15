@@ -1,0 +1,26 @@
+name: Agent1 independent level-165 parity audit
+on:
+  push:
+    branches:
+      - ci/agent1
+    paths:
+      - problems/overpartition-missing-integer-dyadic/sims/independent_level165_agent1.py
+      - .github/workflows/agent1-level165-audit.yml
+permissions:
+  contents: read
+jobs:
+  independent-exact-count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/overpartition-missing-integer-dyadic/sims/independent_level165_agent1.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Independently enumerate norm rows and exact-order parities
+        run: python3 problems/overpartition-missing-integer-dyadic/sims/independent_level165_agent1.py
