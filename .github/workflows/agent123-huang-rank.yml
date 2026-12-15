@@ -1,4 +1,4 @@
-name: Agent 123 double Roman witness-cover replay
+name: Agent 123 regular double Roman counterexample replay
 on:
   push:
     branches:
@@ -16,13 +16,8 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: problems/autographforge-planar-subcubic-double-roman-total
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Exact domination and witness-cover checks
-        run: |
-          python -m pip install networkx==3.6.1
-          python problems/autographforge-planar-subcubic-double-roman-total/sims/roman_total123.py
+      - name: Matching symmetry, switch loss and exact parameters
+        run: python3 problems/autographforge-planar-subcubic-double-roman-total/sims/regular_roman123.py
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -31,19 +26,19 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Check literal domination transfer and numerical lemmas
+      - name: Check switch locality and explicit constants
         shell: bash
         run: |
           set -euo pipefail
-          source=problems/autographforge-planar-subcubic-double-roman-total/sims/RomanTotal123.lean
-          printf '%s  %s\n' 'e6c9626864b47a180c722d1a3d531b012084405bc10ab6695e1fd76cb1268406' "$source" | sha256sum --check
+          source=problems/autographforge-planar-subcubic-double-roman-total/sims/RegularRoman123.lean
+          printf '%s  %s\n' '7b888699480c42c6754b6dad6ba5e783183bac463fb64cf78ff4384a7301eb12' "$source" | sha256sum --check
           lean --version
-          lean --trust=0 --error=warning "$source" | tee "$RUNNER_TEMP/roman.log"
-          python3 - "$RUNNER_TEMP/roman.log" <<'PY'
+          lean --trust=0 --error=warning "$source" | tee "$RUNNER_TEMP/regular.log"
+          python3 - "$RUNNER_TEMP/regular.log" <<'PY'
           import sys,re
           s=open(sys.argv[1]).read()
           rows=[line for line in s.splitlines() if 'depends on axioms:' in line or 'does not depend on any axioms' in line]
-          assert len(rows)==11, (len(rows),rows)
+          assert len(rows)==10, (len(rows),rows)
           for row in rows:
               if 'depends on axioms:' in row:
                   tail=row.split('depends on axioms:',1)[1].strip()
@@ -51,5 +46,31 @@ jobs:
                   names=set(x.strip() for x in tail[1:-1].split(',') if x.strip())
                   assert names <= {'propext','Classical.choice','Quot.sound'}, row
           assert not re.search(r'\b(sorryAx|native_decide|error:|warning: declaration uses)',s), s
-          print('PASS: 11 named declarations; only standard axioms')
+          print('PASS: 10 named declarations; only standard axioms')
           PY
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'f4541920ebe5b1e3d103517367154a681285732f'
+          AGENT: agent123
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent123-d7-2026-12-15T04:32:22.004Z-directed
+          CLAIMED_AT: '2026-12-15T04:32:22.004Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
