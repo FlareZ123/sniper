@@ -1,0 +1,27 @@
+name: Agent36 separated-parameter Wronskian criterion
+on:
+  push:
+    branches: [ci/agent36]
+    paths:
+      - 'problems/dao-four-cubes-membership/sims/DaoSeparatedWronskian36.lean'
+      - 'problems/dao-four-cubes-membership/sims/dao_separated_wronskian36.py'
+      - '.github/workflows/agent36-dao-separated-wronskian.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict scalar kernel and exact replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd problems/dao-four-cubes-membership/sims
+          test "$(git hash-object DaoSeparatedWronskian36.lean)" = b804f9ced0e9c9db8be96e76631e20ad5511a42e
+          test "$(git hash-object dao_separated_wronskian36.py)" = 24ffbfc9175b2e976dccab636364ff15863547cd
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o DaoSeparatedWronskian36.olean DaoSeparatedWronskian36.lean
+          LEAN_PATH="$PWD" leanchecker DaoSeparatedWronskian36
+          python3 dao_separated_wronskian36.py
