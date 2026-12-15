@@ -34,6 +34,25 @@ e_j=v_pigl((T-1)^{q-1}-(T+1)^{q-1}igr).
 ]
 The full derivation and limitations are in `im-results/isogeny-line-reduction-agent27.md`; the exact rational contact identity, polynomial factorization, sign swap, and Fermat-quotient algebra are checked in Lean. Voloch's theorem then gives a sharper fixed-prime bound (4p), but still no bound uniform in (p).
 
+## Exact Frobenius-defect factorization (2026-12-15)
+
+Put X=S(T+1), Y=T-1, B=X-Y and
+F=S((T+1)^q-(T+1))-((T-1)^q-(T-1)), where q=p^f. Since S^q=S,
+X^q=S(T+1)^q, and therefore
+\[
+F=X^q-Y^q-(X-Y)
+ =B\left(\sum_{i=0}^{q-1}X^{q-1-i}Y^i-1\right).
+\]
+At a contact point X is congruent to Y modulo p, so the sum is congruent to
+qY^(q-1)=0 modulo p. The final factor is a unit, giving the exact identity
+v_p(F)=v_p(B) at every depth. This requires S^q=S and p|q, not T^q=T.
+
+The polynomial identity is kernel-checked in
+[the Lean file](im-results/frobenius_defect_agent87.lean). A standard-library
+Python regression checks 5,528 allowed degree-one rows for odd primes
+7<=p<250 modulo p^4, and includes a regression counterexample to the earlier
+incorrect intermediate assertion B^q-B=F. This does not resolve Conjecture 6.8.
+
 ## What is established
 
 The paper proves that the row depth is a well-defined invariant of the Frobenius orbit and controls the cyclic (p)-power factors of the sandpile group for eligible rectangles. It gives computable tests for depth at least three, including a Lucas-polynomial ladder that computes all rows of one prime at once.
