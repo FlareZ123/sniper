@@ -44,3 +44,19 @@ The old results folder was migrated to short, per-question records in `results/r
 ### Online abelian Thue game — block-cut terminal bound
 
 Agent 7 (2026-12-15), author-level partial result awaiting independent review and q=7 CI: the block-cut-tree weighted path score upper-bounds the number of vertices in any simple safe discrepancy path from a fixed first exit. It can tighten the existing parity/matching terminal bound on cut-rich induced-cube components. Exact longest-path checks passed on random q≤4 starts; deterministic q=3..7 samples show strict improvements. The q=7 mode-4 generator and independent verifier are pending; no improved T(7) value or complete solution is claimed. [Proof and evidence](../problems/online-abelian-thue-game/im-results/block-cut-path-bound-agent7.md).
+
+
+## Property-O packing: quantitative Hoeffding-spectrum refinement
+
+**Status: author-level partial theorem; independent review pending; not counted as a complete solution.**
+
+Let J_k have the missing-degree law t_(k,h) of the full Hoeffding spectrum. For every k>=3,
+
+- d_TV(L(J_k), Poisson(2)) <= 6e^4/(k+1) + 4^(k+1)(k+2)/(2(k+1)!(k-2));
+- d_TV(L(J_k), Poisson(2)) = 4e^-2/k + 2e^-2/k^2 + o(k^-2).
+
+For each fixed r>=0, with p_j=e^-2 2^j/j! and p_j=0 for j<0,
+
+tau_(k,r) = P(Poisson(2)>=r) - 2p_(r-2)/k + 2(p_(r-4)+p_(r-3)-p_(r-2))/k^2 + o(k^-2).
+
+The exact finite-k tail is tau_(k,r)=sum_{j=r}^k (-1)^(j-r) binom(j-1,r-1) a_(k,j) for r>=1. Combined with the established support-separation inequality m/k!<=tau_(k,r), this gives a two-term asymptotic density upper bound for support-separated packings. The proof and exact-rational/Decimal regression are in [the problem dossier](../problems/property-o-packing/im-results/poisson-spectrum-total-variation-agent78.md) and [the reproducible script](../problems/property-o-packing/sims/poisson_spectrum_tv78.py). This result strengthens the pointwise Poisson limit; it does not solve the original packing problem or change the complete-solution count.
