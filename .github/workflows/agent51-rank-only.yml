@@ -1,0 +1,36 @@
+name: Agent 51 rank-only MAK exact certificate
+on:
+  push:
+    branches:
+      - ci/agent51
+    paths:
+      - 'problems/mahonian-positive-representations/im-results/fixed-boundary-rank-only-mak-agent51.md'
+      - 'problems/mahonian-positive-representations/sims/rank_only_mak51.py'
+      - 'problems/mahonian-positive-representations/sims/RankOnlyMAK51.lean'
+      - '.github/workflows/agent51-rank-only.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/mahonian-positive-representations/sims/rank_only_mak51.py
+            problems/mahonian-positive-representations/sims/RankOnlyMAK51.lean
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Exact diagnostic
+        working-directory: problems/mahonian-positive-representations/sims
+        run: |
+          test "$(git hash-object rank_only_mak51.py)" = a16695a553f3e2f4cd2310f911352f51276af427
+          python3 -u rank_only_mak51.py --maxn 7 --max-markers 5
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel check of the rank identities and threshold potential
+        working-directory: problems/mahonian-positive-representations/sims
+        run: |
+          test "$(git hash-object RankOnlyMAK51.lean)" = 83f7e54e6b97d8ff42eac120beaed0fc48398ee6
+          lean --error=warning -o RankOnlyMAK51.olean RankOnlyMAK51.lean
+          LEAN_PATH=. leanchecker --verbose RankOnlyMAK51
