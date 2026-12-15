@@ -1,0 +1,28 @@
+name: Agent 100 unit-anchored mixed transport
+on:
+  push:
+    branches: [ci/agent100]
+    paths:
+      - '.github/workflows/agent100-unit-anchored-mixed.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/q-polynomial-equitable-partitions/sims/UnitAnchoredMixedTransport100.lean'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/q-polynomial-equitable-partitions/sims/UnitAnchoredMixedTransport100.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check exact proof input and Lean kernel
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/q-polynomial-equitable-partitions/sims/UnitAnchoredMixedTransport100.lean)" = 40fa31c67bb3335e40cccfd94949241aa54d746a
+          lean --trust=0 -DwarningAsError=true --error=hasSorry problems/q-polynomial-equitable-partitions/sims/UnitAnchoredMixedTransport100.lean
