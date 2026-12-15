@@ -36,8 +36,7 @@ def gen(E,R=5):
     else:
      cases=[(cap,True)]
      for h in range(4):
-      if h!=g and ds[h][2]<0:continue
-      if h!=g:
+      if h!=g and ds[h][2]<0:
        cc=list(cap);cc[h]=1;cases.append((tuple(cc),False))
     for cap,sole in cases:
      key=(ds,g if sole else -1,cap,sole)
