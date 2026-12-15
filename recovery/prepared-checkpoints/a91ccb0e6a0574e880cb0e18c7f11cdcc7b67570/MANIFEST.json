@@ -1,0 +1,65 @@
+{
+  "schema": "prepared-checkpoint-evidence-v1",
+  "prepared": "a91ccb0e6a0574e880cb0e18c7f11cdcc7b67570",
+  "parent": "92fc9533ede768ae3b41b66320427fcb0d59d2ee",
+  "observedLive": "1a336f64c501cf7799b15b80c5d4da4b64ae3bfb",
+  "entries": [
+    {
+      "source": "problems/affine-tictactoe-binary-three/formal/AffineDefenseSoundness21.lean",
+      "parent": null,
+      "prepared": {
+        "sha": "094f446683d2197b7a60bcb4297628fb31059642",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 17433
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/a91ccb0e6a0574e880cb0e18c7f11cdcc7b67570/problems/affine-tictactoe-binary-three/formal/AffineDefenseSoundness21.lean"
+    },
+    {
+      "source": "problems/affine-tictactoe-binary-three/im-results/independent-review-agent21.md",
+      "parent": null,
+      "prepared": {
+        "sha": "2f159714817b3e741acbb6d4366ceb2d071bcca0",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 7036
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/a91ccb0e6a0574e880cb0e18c7f11cdcc7b67570/problems/affine-tictactoe-binary-three/im-results/independent-review-agent21.md"
+    },
+    {
+      "source": "problems/affine-tictactoe-binary-three/im-results/source-priority-agent150.md",
+      "parent": null,
+      "prepared": {
+        "sha": "68a9d667a5d613796c4a2eeebeed4b0987d8a442",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 3187
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/a91ccb0e6a0574e880cb0e18c7f11cdcc7b67570/problems/affine-tictactoe-binary-three/im-results/source-priority-agent150.md"
+    },
+    {
+      "source": "problems/affine-tictactoe-binary-three/sims/check_affine_mb_agent21.cpp",
+      "parent": null,
+      "prepared": {
+        "sha": "e003e89f5a98e54d1a798dc6091565c7162bee64",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 6339
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/a91ccb0e6a0574e880cb0e18c7f11cdcc7b67570/problems/affine-tictactoe-binary-three/sims/check_affine_mb_agent21.cpp"
+    }
+  ],
+  "note": "Exact selected author or reviewer evidence only; not a published checkpoint, proof review, or change of status. Archived files are inert, with original modes recorded. Reconcile against current dependencies before any canonical integration."
+}

@@ -1,0 +1,33 @@
+name: "Organizer structured workflow YAML regression"
+"on":
+  "push":
+    "branches":
+      - "ci/organizer"
+    "paths":
+      - ".github/workflows/organizer-structured-workflow-yaml.yml"
+      - "scripts/connector_workflow_yaml.js"
+      - "scripts/test_connector_workflow_yaml.js"
+      - "scripts/test_connector_workflow_yaml.py"
+permissions:
+  "contents": "read"
+jobs:
+  "roundtrip":
+    "runs-on": "ubuntu-latest"
+    "timeout-minutes": 5
+    "steps":
+      -
+        "uses": "actions/checkout@v4"
+        "with":
+          "persist-credentials": false
+          "sparse-checkout": "/scripts/connector_workflow_yaml.js\n/scripts/test_connector_workflow_yaml.js\n/scripts/test_connector_workflow_yaml.py\n"
+          "sparse-checkout-cone-mode": false
+      -
+        "uses": "actions/setup-python@v5"
+        "with":
+          "python-version": "3.12"
+      -
+        "name": "Install independent YAML parser"
+        "run": "python -m pip install PyYAML==6.0.2"
+      -
+        "name": "Check serializer and independent YAML round trips"
+        "run": "node scripts/test_connector_workflow_yaml.js\npython scripts/test_connector_workflow_yaml.py -v"

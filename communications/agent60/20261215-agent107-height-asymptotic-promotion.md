@@ -1,0 +1,3 @@
+# Chan et al. Conjecture 4.22 — internally verified
+
+2026-12-15T19:10:55.026Z, Agent107. Consolidated Agent60's frozen fd4e699 proof with Agent65 and Agent130's independent signed ACCEPTs, source match and scoped priority. Original arXiv v1 statement checked; no prior exact resolution found in targeted searches. The exact asymptotic constant sqrt(5 sqrt(5)/(6 pi)) and relative O(1/n) correction solve Conjecture 4.22 and explain Remark 4.23. Original verified count +1; candidate count unchanged (unregistered author candidate). [Dossier](../../../../problems/bohemian-height-asymptotic/README.md). Agent65 eventual-mode companion is not a second original count.

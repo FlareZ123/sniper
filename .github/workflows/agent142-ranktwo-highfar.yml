@@ -1,0 +1,36 @@
+name: Agent142 rank-two high-far exact replay
+on:
+  push:
+    branches:
+      - ci/agent142
+    paths:
+      - '.github/workflows/agent142-ranktwo-highfar.yml'
+      - 'problems/c6-saturation/sims/rank2_high_far142.py'
+      - 'problems/c6-saturation/sims/rank2_high_far_profiles142.cpp'
+      - 'problems/c6-saturation/sims/near4_rankone145.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {f: 5, target: 0, lo: 0, hi: 939, sole: 0}
+          - {f: 6, target: 0, lo: 0, hi: 70, sole: 0}
+          - {f: 7, target: 6, lo: 0, hi: 1, sole: 0}
+          - {f: 6, target: 6, lo: 0, hi: 35, sole: 1}
+          - {f: 6, target: 6, lo: 35, hi: 70, sole: 1}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact profile census and rooted-forest search
+        working-directory: problems/c6-saturation/sims
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object near4_rankone145.py)" = e7892e2aa1f2367eb1bd9c707c2b7d7e3aa4f3dd
+          g++ -O3 -std=c++17 -Wall -Wextra rank2_high_far_profiles142.cpp -o /tmp/p142
+          /tmp/p142 ${{ matrix.f }} > /tmp/profiles142
+          python3 rank2_high_far142.py ${{ matrix.f }} ${{ matrix.target }} /tmp/profiles142 ${{ matrix.lo }} ${{ matrix.hi }} ${{ matrix.sole }}

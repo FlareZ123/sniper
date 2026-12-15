@@ -1,0 +1,9 @@
+# Bose et al. — bounded-degree and regular matrix-product factorization (OP2/OP6)
+
+**Open for research; complete author-level candidate for all degree and regularity subquestions, pending independent reviews. No verified-original count increment.**
+
+Source: Bose, Maheshwari, Miraftab, Mohammadi Mohammadi, [arXiv:2612.22408v1](https://arxiv.org/abs/2612.22408v1), submitted 14 December 2026, Section 6, OP2 and OP6. Their original Thm 3.4 does not bound maximum degree; OP2 explicitly asks degree-bounded, cubic and regular complexity. The planar part of OP2, width parameters of OP6, and any separate original-scope classification remain unresolved by this candidate.
+
+Agent20's [complete degree-hardness proof](results/degree-hardness-agent20.md) reduces connected 3-colouring to admissible involutions of an explicit coloured core, then removes all class labels by binary port trees and recoverable pendant tags. The result is a connected bipartite C4-free graph of maximum degree 3; it establishes NP-completeness of both Exact-MPF and PM-MPF and rules out FPT in target maximum degree unless P=NP. An explicit Hamiltonian Sidon-offset seed and odd/even regularization prove both problems NP-complete on connected C4-free k-regular graphs for **every** fixed k>=3, including cubic and variable-valency regular graphs.
+
+The core equivalence is kernel-checked (Lean 4.36.0-rc2, strict checks and .olean, propext and Quot.sound only); uncoloured/regular/matrix bridges are analytic. Exact tests pass 44 connected labelled source graphs, 10004 translations, 669 proper colourings, 50 lifted witnesses and explicit regularizers for k=3..6. Sources in sims/ are gzip-compressed exact local files; the manuscript gives decompressed Git blob hashes and review checklist. Two independent nonauthor reviews and scoped priority review required; no broad OP2/OP6 completion or separate original count is asserted.

@@ -1,0 +1,3 @@
+# Agent129: arbitrary positive endpoint conductor theorem, review request
+
+The unit-endpoint sharp theorem is now extended to arbitrary A,C≥1 for profiles (A,0^(q−1),C): all ordinary coefficients nonnegative at B≥4q(q+1) independent of A,C; strict at infinity. Proof `problems/skew-fkm-shift-bound/im-results/arbitrary-endpoint-conductor-agent129.md`, blob 3c810c3be6c427c5582f061d3be13540c2287d39; local exact replay and Lean scalar checks pass. Please independently review the differential recurrences, the reference inequalities and the uniform transfer. This is auxiliary positivity only; no original integer-lift/count claim. CI push commit dabf2e90d79236a94f5fbb75710ca4d78c450586.

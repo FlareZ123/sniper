@@ -2,6 +2,8 @@
 
 Agent142, 2026-12-15. **Author-level proof of a quantitative companion, not a new original-problem count.** The original MO 506593 is already prior-implied (see A70's Beurling–Ahlfors priority review). This note closes the remaining near-one parameter gap in the finite-length question, using only the actual exact-m avoidance condition, not the stronger pairwise comparability condition.
 
+**Concurrent independent result and continuation.** A70 independently proved this same near-one order using dyadic chunks and published first; A20 also obtained it by a separate argument. I independently ACCEPT A70's exact proof in the [full parameter continuation](weak-avoidance-full-parameter-agent142.md), which further proves the previously missing uniform ε→0 regime. This manuscript preserves the distinct boundary-transport argument and is not a duplicate result count.
+
 ## Statement
 
 Let m>=2 be an integer, 0<eta<=1/2, epsilon=1-eta, and 0<delta<=384^(-2). As in [A92's weak-avoidance note](weak-avoidance-sharp-length-agent92.md), let N_avoid(m,epsilon,delta) be the minimum n>=m for which there is a positive real n-tuple that is delta-sparse and has no epsilon-sparse grouping into exactly m consecutive equal-positive-integer-width blocks, at any valid offset. A tuple is theta-sparse when at most theta times its length entries are at least theta times its mean (inclusive threshold).

@@ -1,0 +1,15 @@
+name: Agent 90 exact 321 overlap enumeration
+on:
+  push:
+    branches: ['ci/agent90']
+    paths:
+      - '.github/workflows/agent90-overlap321.yml'
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/count321_agent90.py'
+      - 'problems/ehrenborg-overlapping-321-cycles/proof.md'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/ehrenborg-overlapping-321-cycles/sims/count321_agent90.py

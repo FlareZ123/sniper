@@ -1,5 +1,0 @@
-# Shen: ordered-edge fragmentation (MO 488756)
-
-Original hereditary conjecture is externally resolved under natural consistent tie interpretations; source deterministic tie-breaking remains unspecified. See [source](https://mathoverflow.net/questions/488756/conjecture-on-the-preservation-of-unfragmented-sets-under-element-addition), [prior Lean proof](https://lefttosolve.com/p/mo-488756), [prior written proof](https://isitsolved.com/journal/2612.00948/unfragmented-sets-stay-unfragmented-when-an-element-is-added). No new solved-original count.
-
-New author-level companion: [four-vertex recognition theorem](im-results/four-local-agent142.md). Every weak, fixed-order, or robust fragmentation failure has a four-vertex obstruction. The weak theorem includes arbitrary tied weights. Strict total orders that fragment are counted by ∏_{k=3}^n k!, and robust K4 cutoff criterion is explicit. [Python finite diagnostic](sims/check_four_local142.py) and [Lean local comparisons](sims/FourLocal142.lean), CI pending. Independent review and scoped priority of this stronger theorem pending.
