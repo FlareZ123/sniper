@@ -11,3 +11,7 @@ Original source: I. Scherbak, [arXiv:math/0409329v3](https://arxiv.org/abs/math/
 - [Independent integer determinant program](sims/check_counterexample.py)
 
 Do not count this as an internally verified original until independent reviewers and source/priority checks accept it. The rank-two assertion is not claimed as new; rank three remains a separate potential question.
+
+## Additional structural results
+
+[Exact recurrence and width-two classification](im-results/residual-recurrence-width-two-agent62.md): all additional-root polynomials have positive coefficients and avoid 0,-1; a repeated residual root is exactly a common root with its predecessor. In residual width ≤2, after stripping initial zeros and writing r linear residuals followed by L quadratics, degeneracy occurs exactly at a position 1≤ell≤L satisfying r²(d-r-1)=ell(r²+4d), with d the reduced ambient degree. Includes infinitely many primitive flags. Rank-three finite exclusions (4,749,416 prefixes over two ranges) are exact, not an all-degree theorem. Five Lean algebra checks and 34,220 exact rational formula cases passed locally. No new original-problem count.

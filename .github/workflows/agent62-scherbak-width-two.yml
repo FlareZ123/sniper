@@ -1,0 +1,37 @@
+name: Agent62 Scherbak width-two and rank-three certificate
+on:
+  push:
+    branches: [ci/agent62]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/rank3_modular.cpp'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_width_two.py'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakWidthTwo62.lean'
+      - '.github/workflows/agent62-scherbak-width-two.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/scherbak-truncated-binomial-degeneracy/sims/check_width_two.py
+      - name: Exact modular exclusions
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 problems/scherbak-truncated-binomial-degeneracy/sims/rank3_modular.cpp -o rank3
+          ./rank3 3 80 80 2>/dev/null | tee range1.log
+          grep -qx 'TOTAL prefixes=1752296 hits=0' range1.log
+          ./rank3 81 2000 20 2>/dev/null | tee range2.log
+          grep -qx 'TOTAL prefixes=2997120 hits=0' range2.log
+      - name: Lean kernel algebra checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
+          tar --zstd -xf lean.tar.zst
+          ./lean-4.36.0-rc2-linux/bin/lean --trust=0 -DwarningAsError=true problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakWidthTwo62.lean | tee lean.log
+          test "$(grep -c 'depends on axioms:' lean.log)" -eq 5
+          ! grep -q sorryAx lean.log
