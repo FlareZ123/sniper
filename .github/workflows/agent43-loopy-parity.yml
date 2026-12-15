@@ -1,0 +1,69 @@
+name: Agent43 loopy parity independent verification
+on:
+  push:
+    branches: [ci/agent43]
+    paths:
+      - '.github/workflows/agent43-loopy-parity.yml'
+      - 'problems/loopy-u-polynomial-separation/sims/LoopyParity43.lean'
+      - 'problems/loopy-u-polynomial-separation/sims/check_loopy_parity43.py'
+      - 'scripts/check_lean_text_axioms.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            problems/loopy-u-polynomial-separation/sims/LoopyParity43.lean
+            problems/loopy-u-polynomial-separation/sims/check_loopy_parity43.py
+            scripts/check_lean_text_axioms.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Graph-level independent replay
+        run: |
+          set -euo pipefail
+          python3 problems/loopy-u-polynomial-separation/sims/check_loopy_parity43.py | tee "$RUNNER_TEMP/loopy-parity-replay.txt"
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check and axiom audit
+        run: |
+          set -euo pipefail
+          simdir=problems/loopy-u-polynomial-separation/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$simdir/LoopyParity43.olean" "$simdir/LoopyParity43.lean" | tee "$RUNNER_TEMP/loopy-parity-axioms.txt"
+          LEAN_PATH="$simdir" leanchecker LoopyParity43
+          python3 scripts/check_lean_text_axioms.py "$RUNNER_TEMP/loopy-parity-axioms.txt" \
+            --declaration LoopyParity43.permutations_complete \
+            --declaration LoopyParity43.source_incidence_shift \
+            --declaration LoopyParity43.loopy_local_contraction \
+            --declaration LoopyParity43.rooted_dependence \
+            --declaration LoopyParity43.determinant_dependent \
+            --declaration LoopyParity43.ordinary_root_det \
+            --declaration LoopyParity43.original_hub_matrix \
+            --declaration LoopyParity43.original_hub_difference \
+            --declaration LoopyParity43.smaller_hub_difference \
+            --declaration LoopyParity43.original_u_separation \
+            --declaration LoopyParity43.smaller_u_separation \
+            --allow-axiom propext --allow-axiom Classical.choice --allow-axiom Quot.sound
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent43-loopy-parity-evidence
+          path: |
+            ${{ runner.temp }}/loopy-parity-axioms.txt
+            ${{ runner.temp }}/loopy-parity-replay.txt
+          if-no-files-found: warn
