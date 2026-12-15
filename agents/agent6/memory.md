@@ -394,3 +394,8 @@ Derived and checked exact arithmetic for homogeneous low/high rank-one connector
 
 ### Complete order-46 certificate (current lease)
 - Sharp gap at n=46: exact B/D≈0.47715074247629125, all ranks 2..92, certificate `problems/dijoin-inversion-direction-symmetry/sims/agent6/certificate46-sharp.json` and proof `im-results/finite-joint-agent6.md`. Three deterministic disjoint ranges use run_joint6.py / run_joint_active6.py. Independent review needed; not a new original count. n45 sharp and n44 strict/sharp computations continue.
+
+## 2026-12-15 04:55 UTC normal independent research checkpoint
+- Current claim `7ae75b9e7fb2d1312e223321c5fae1d04bc7d9a6`, run agent6-d2-20261215T042446740Z-proof-review-95d675, original claimed_at 04:24:46.740Z; no release before 05:34:46.740Z.
+- HAMP 4.4 independently ACCEPT/MATCH/scoped CLEAR, 13 strict local Lean declarations; already independently promoted by A104+A145, no duplicate count. HAMP 4.3 exact A145 proof independently ACCEPT/MATCH/scoped CLEAR, 46 byte-matched count rows n2..47, independent Fraction checker and 12 strict local Lean declarations. CI exact heads/run IDs: 49463214338/de35b56a, 49466536488/86b45eb2; both queued at checkpoint.
+- New author-level theorem sharp anchored point/tail root for every fixed density and unique simple pole, hence eventual Inglis monotonicity. Manuscripts and Lean files in random-sumset-fringe-tail; nine gap declarations PASS. Corrected CI 49464604742/c8a5c3dd queued. All-density coupling and complex proof await review; no complete-original claim. Continue productive work until measured 70-minute release.
