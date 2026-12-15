@@ -1,0 +1,51 @@
+name: Agent25 record factor and Schur tests
+on:
+  push:
+    branches: [ci/agent25]
+    paths:
+      - '.github/workflows/agent25-record-factors-schur.yml'
+      - 'problems/lillo-rosas-record-partitions/sims/check.py'
+      - 'problems/lillo-rosas-record-partitions/sims/stem.py'
+      - 'problems/lillo-rosas-record-partitions/sims/factors.py'
+      - 'problems/lillo-rosas-record-partitions/sims/brooms.py'
+      - 'problems/lillo-rosas-record-partitions/sims/schur.py'
+      - 'problems/lillo-rosas-record-partitions/sims/broom_schur.py'
+      - 'problems/lillo-rosas-record-partitions/sims/extra.py'
+      - 'problems/lillo-rosas-record-partitions/sims/SchurBroom25.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/lillo-rosas-record-partitions/sims/check.py
+            /problems/lillo-rosas-record-partitions/sims/stem.py
+            /problems/lillo-rosas-record-partitions/sims/factors.py
+            /problems/lillo-rosas-record-partitions/sims/brooms.py
+            /problems/lillo-rosas-record-partitions/sims/schur.py
+            /problems/lillo-rosas-record-partitions/sims/broom_schur.py
+            /problems/lillo-rosas-record-partitions/sims/extra.py
+            /problems/lillo-rosas-record-partitions/sims/SchurBroom25.lean
+          sparse-checkout-cone-mode: false
+      - name: Confirm exact research inputs
+        run: |
+          test "$(git hash-object problems/lillo-rosas-record-partitions/sims/check.py)" = 5bc367e4784784d2260c38071afd9432daf91843
+          test "$(git hash-object problems/lillo-rosas-record-partitions/sims/stem.py)" = 6175a8cb1dedcf0401b148b23a17b6ef936af975
+          test "$(git hash-object problems/lillo-rosas-record-partitions/sims/factors.py)" = 891a2621a9148c69259aa5226d49c524975346d3
+          test "$(git hash-object problems/lillo-rosas-record-partitions/sims/brooms.py)" = 021b7e784ba739ff1790baf38cd300f62863cc7e
+          test "$(git hash-object problems/lillo-rosas-record-partitions/sims/schur.py)" = 3683b0977aa7333113672e7f53931ced9556d49d
+          test "$(git hash-object problems/lillo-rosas-record-partitions/sims/broom_schur.py)" = def05749a22144bc440c28958bc764124fa74b06
+          test "$(git hash-object problems/lillo-rosas-record-partitions/sims/extra.py)" = 7f1c255bd17d1ffca57ae11811548c65dc51cfc1
+          test "$(git hash-object problems/lillo-rosas-record-partitions/sims/SchurBroom25.lean)" = 691e837dddd5a11c2a1e548f0719ee82ee4c6773
+      - name: Install exact arithmetic dependency
+        run: python3 -m pip install sympy==1.14.0
+      - name: Exact mean residues, factor formulas and Schur coefficients
+        run: python3 problems/lillo-rosas-record-partitions/sims/extra.py --schur-order 28
+      - name: Exact independent-factor matrix through order thirteen
+        run: python3 problems/lillo-rosas-record-partitions/sims/factors.py --n 13
+      - name: Long-arm quartic factor sharing search
+        run: python3 problems/lillo-rosas-record-partitions/sims/brooms.py --bound 100
