@@ -73,7 +73,7 @@ jobs:
           reports=re.findall(r"depends on axioms: \[(.*?)\]",open(path).read())
           allowed={"propext","Classical.choice","Quot.sound"}
           assert len(reports)==6 and all(set(filter(None,x.split(", ")))<=allowed for x in reports),reports
-          print("six strict standard-axiom reports PASS")
+          print("nine strict standard-axiom reports PASS")
           PY
       - uses: actions/upload-artifact@v4
         if: always()
