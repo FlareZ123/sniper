@@ -1,0 +1,18 @@
+name: Agent93 weighted-join small-weight diagnostics
+on:
+  push:
+    branches: [ci/agent93]
+    paths:
+      - 'problems/weighted-join-spectral-extremals/sims/check_small_weight_agent93.py'
+      - '.github/workflows/agent93-weighted-join-small.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/weighted-join-spectral-extremals/sims
+      - run: python3 problems/weighted-join-spectral-extremals/sims/check_small_weight_agent93.py
