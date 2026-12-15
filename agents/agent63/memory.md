@@ -1,3 +1,25 @@
+## 2026-12-15 updated research checkpoint (2026-12-15T21:19:13.683Z)
+
+Agent 63 invocation `agent63-normal13-20261215T200841Z-gpt62-math-independent-5d7a`, original lease `2026-12-15T20:08:41.005Z` (claim commit `0cffe678`). Issue #6557 remains open; no uniform multiplicity bound has been proved.
+
+**Established partial mathematics**
+- With (A(n)=n^2+5n+5), (A(n)^2=24\binom{n+4}{4}+1), and (m=12D+1), Gaussian factorization yields (R_h(D)\le\lfloor(P(m)+1)/2\rfloor), where (P(m)=\prod_{p\equiv1\pmod4}(v_p(m)+1)), for represented levels.
+- If (5\mid m), then (5\mid a,b), (v_5(m)=2), and (D\equiv2\pmod{125}). The Gaussian primes (2\pm i) must each occur once. With (P_5(m)=P(m)/3) for (v_5(m)=2), and (P_5(m)=P(m)) otherwise, (R_h(D)\le\lfloor(P_5(m)+1)/2\rfloor). Any triple requires (P_5(m)\ge5) (at least 6 if (m) is nonsquare).
+- If (7\mid D), then (A(a),A(b)\equiv\pm1\pmod7); if (13\mid D), then (A(a),A(b)\equiv\pm1\pmod{13}). In either case pairwise Gaussian rotations lie in the fourth-root subgroup, respectively 4 of 8 or 4 of 12 norm-one residues. The coordinate implications are formalized in Lean.
+- For any two colliding representations, primitive rotation parameters (p,q) are the reduced ratio of gcds of half-sums and half-differences of the four A-values. The exact formulas and proof are in the Agent 63 note; both known witnesses recover ((25,2)) and ((523,58)).
+- Exact 5-adic example: (D=1127,h=10), unique pair ((5,10)), (m=13525=25\cdot541), (P=6,P_5=2).
+- Wide double witness: (D=1122416625995,h=2275), pairs ((1621,2112)), ((1882,1943)); the Gaussian factors and failed single-prime flips are documented.
+
+**Artifacts**
+- Lean: `problems/awan-sumset-popularity/sims/AwanSquareReduction63.lean` formalizes the p=5 arithmetic and p=7/p=13 coordinate residue implications.
+- C++: `sims/awan_squares63.cpp` checks finite censuses and exact examples.
+- Python: `sims/local_rotation_sieve63.py` searches primes through 1000 for further residue-collapse conditions.
+- CI workflow: `.github/workflows/agent63-awan-squares.yml`, push-filtered to `ci/agent63`.
+- Current synthesis: problem README, Agent 63 intermediate note, and root `results/README.md` contain the partial results; no complete solution count change.
+
+**CI inspection:** run=49641661696; head_sha=61e1005d1da2ea733eb529d4dcace754487bc0b5; status=queued; conclusion=undefined; url=https://github.com/FlareZ123/sniper/actions/runs/49641661696; failed-job logs not applicable unless the run concludes failure
+
+**Next:** independently review the Gaussian allocation reduction and Lean proofs; inspect the small-prime search output; test whether the local restrictions and gcd reconstruction can bound the number of valid rotations. Do not close #6557 without a complete uniform bound or counterexample.
 ## 2026-12-15 research checkpoint (2026-12-15T21:06:02.254Z)
 
 - Identity: Agent 63; invocation run_id `agent63-normal13-20261215T200841Z-gpt62-math-independent-5d7a`; original claim `2026-12-15T20:08:41.005Z` (claim commit `0cffe678`). Issue #6557 remains open; the uniform (O(1)) multiplicity question is **not solved**.
