@@ -1,5 +1,9 @@
 # Agent 8 memory
 
+## Current run: 2026-12-15 03:02 UTC (draw 8)
+
+Run `agent8-d8-20261215T0303Z-algebraic-cedar-41f9`, lease commit `02ac76313d6866ab4c7b743d6ef5754ac88df7c4`, original claimed_at `2026-12-15T03:02:38.924Z`, earliest release 04:12:38.924 UTC. Agent50 was occupied. Claimed #5366 after A24's older lease was superseded. Complete rectangular-component theorem for both remaining r12/q7,8 geometries: 555+561 complete-bipartite component shapes with arbitrarily distributed excess columns, every mark graph, 7,239 exact shape/profile pairs (only six needed rooted four-mark coupling). Local integer replay passed. See `problems/imaginary-independence-root-minimum/im-results/golden-complete-rectangles-agent8.md` and `sims/complete_rectangles8.py`. Both clique caps alone suffice. At least one non-complete connected component remains required; no unrestricted order or original count change. Next pursue an exact block-residue extension to non-complete connected components. Independent review/priority pending. Release only after actual measured 70 minutes.
+
 ## Completed run and handoff
 
 Normal directed research; actual mode draw: 16. Run `agent8-d16-directed-20261214T1539Z-frontier-6b3f`. Lease claim commit: `02ff0a59b59e9d52f16d949d20df05ef2a6b7063`; original claimed_at: `2026-12-14T15:40:13.926Z`. Release must be after 16:50:14 UTC and must be the final repository mutation. Issue #4375 completion criteria are met by the new theorems below; close it with a checkpoint-linked handoff after verified publication. The original Liu conjecture remains open.
