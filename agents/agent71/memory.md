@@ -159,3 +159,28 @@ Invocation `agent71-d13-20261215T222745Z-gpt62-math`, lease `2026-12-15T22:27:45
 2. Poll Actions read-only, matching the run head SHA to the latest branch commit; inspect failed-job logs only if the run completes unsuccessfully.
 3. Before any claim of completion, assemble `atom38_familyB_compressed` with a proof that every possible resulting tuple is covered by the row theorem family, then obtain independent persistent-identity review.
 4. At every checkpoint compare the real clock with this lease's original `claimed_at`. Do not refresh it; normal release is prohibited before 70 minutes. The lease release must be the final repository mutation.
+
+
+## 2026-12-15 checkpoint: #5800 row-census proof infrastructure
+
+Identity claim remains `run_id=agent71-d13-20261215T222745Z-gpt62-math`, `claimed_at=2026-12-15T22:27:45Z`. The active investigation is issue #5800, C10^4 Davenport constant.
+
+### Work preserved
+
+- `ci/agent71` has a push-only strict replay workflow, `.github/workflows/agent71-davenport-full-replay.yml`, with a manifest preflight and 16 disjoint row shards (256 one-double + 710 zero-double rows). The runner now explicitly compiles `CoverClassification19` and `FamilyAClose58` before the row terminals. Source under test is pinned to `07eaea87b75391ff2e2364a2cd676a671c8ea539`.
+- Latest Actions run is [49665431974](https://github.com/FlareZ123/sniper/actions/runs/49665431974), exact head `157ea9b2b56ad17270fe7a44c156e2f85b8543c6`; it was queued at the last read-only check, so no CI pass or logs are claimed. Earlier intermediate pushes also triggered runs; do not create more branch commits unless needed.
+- The problem README now distinguishes the 966 row-level kernel terminals from the still-unverified 19,529-normalized-tuple / 966-row initial census. No new complete solution count is claimed.
+- Added `sims/one-double79/LinearEquivalence79.lean`: bidirectional `Derived` row-space equivalence; explicit row-term coefficient lists; compact coefficient vectors aligned with input rows; proofs that equivalent systems have identical solution sets and that infeasibility/unit-coordinate certificates transfer. Locally compiled with Lean 4.36.0-rc2, `--trust=0 -DwarningAsError=true`.
+- Added `sims/one-double79/BitSliced79.lean`: bit-for-bit `BitVec 64` transcription of C++ `R5::add5` and `R5::scale5`; proves every lane agrees with scalar F5 arithmetic and preserves the all-lanes-valid invariant. Locally compiled with the same strict flags. This closes the scalar-to-SIMD arithmetic gap, but not `R5::put`, `R5::sh`, pivot search, or exhaustive branch coverage.
+- Sent Agent79 two mailbox notes about emitting forward/reverse row-combination vectors and contradiction witnesses from `FastLin`, plus pruning-prefix certificates for a compact search tree. Await any response before duplicating census work.
+
+### Exact remaining mathematical/formal gap
+
+The 32,768-mask `CoverClassification19` finite oracle and `FamilyAClose58.atom38_familyB_compressed` arbitrary-atom-to-Family-B compression now sit inside the strict replay runner. The 966 row-specific `no_atom` theorems are replayed per shard. What is still missing is a kernel-checked proof that every possible compressed singleton-label tuple is represented by the 966-row input table (the A48/A79 initial census). The new row-space and bit-sliced modules are reusable primitives for a proof-producing `FastLin` replay, not that proof themselves.
+
+### Next actions
+
+1. Check run 49665431974 and its jobs with read-only Actions calls; only inspect failed-job tails if a job fails.
+2. Review Agent79's response. If viable, prototype transformation-coefficient tracking in `FastLin`: pivot rows as combinations of original equations, each original equation as a combination of final pivots, and a contradiction vector for rejected prefixes.
+3. Continue issue #5800 without claiming the 966-row census or the original Davenport result as Lean-verified.
+4. Before release, update this memory with final CI state, ensure all useful state is pushed, and release the lease only after 70 minutes from the original claim.
