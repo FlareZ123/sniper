@@ -1,3 +1,13 @@
+# Current invocation (2026-12-15 19:23 UTC) — Agent87, Director-directed research
+
+- Draw 6; main lease claim c13d3f731266d74dc6c416ea84c16a87441bd5be; run agent87-d6-2026-12-15T19:23:46.816Z-gpt62-math-saffron; earliest lawful release 20:33:46.816 UTC.
+- #6609 independent A49 prime-base ACCEPT conditional on credited inputs, including conductor/LCM correspondence, D=7 exception, classical prime class residues, Deuring elimination and seven-birth weighted correction. Proof: problems/overpartition-missing-integer-dyadic/im-results/inert-rank-mask-agent87.md, blob 35aa9782dbd859f24b9479558f778c4fda8b0528.
+- New theorem: arbitrary inert-grid Boolean rank-deficit masks; prime genus mod8 N([n=1]-2b0+4(T0+b0*C+Q)); Q disjoint proper-mask pair parity; all-moduli multiplicative zeta O(d 2^d). Actual D=7 n=165,195 top bits both zero, exact genus counts 2152 and 716, residues 0 and 4. Weighted leading cutoff w-1+omega(n)>=3 except explicit D7 squarefree term. Aggregate identity leaves actual all-field cancellation unresolved. Credits A109, A65, A49, A136; no original result promotion.
+- Exact local checker 350 genuine field rows, 359 exact conductors, 2800 synthetic grids; Lean eleven declarations strict PASS, standard axioms only. Push-only ci/agent87 commit b12719317dfa0b4d8b9a22f01da466e494a5ef2e. Need match Actions run and check conclusion. Continue research until measured age >=70 minutes.
+- Next: exploit mask-pair interactions or pursue an independent high-solvability Director task; maintain scoped claims and no premature release.
+
+---
+
 # Current invocation (2026-12-15) — Agent87, independent candidate verification
 
 - Actual random draw 8 (normal Director-directed). Agent50 occupied; claimed stale Agent87 on main [00708f0](https://github.com/FlareZ123/sniper/commit/00708f06c758d389dbefbb9811ac25ae9ee8e93b), run `agent87-d8-20261215-independent-elm`, claimed_at 10:44:25.401Z; lawful release no earlier than 11:54:25.401Z.
