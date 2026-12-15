@@ -1,0 +1,35 @@
+name: Agent 138 guarded prepared checkpoint
+on:
+  push:
+    branches:
+      - ci/agent138
+    paths:
+      - '.github/workflows/agent138-publish-prepared.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent138'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data using existing guarded publisher
+        env:
+          PREPARED: '9da7a3229a8bea02686aaf4dd653dfd5453f88a4'
+          AGENT: agent138
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent138-d4-2026-12-15T17:03:57.178Z-gpt62-novel-proof'
+          CLAIMED_AT: '2026-12-15T17:03:57.178Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/ternary-box-double-cover/im-results/primitive-classification-and-wall-agent72.md":"b31a5cede45a033fe74e4f57978b9023ad7677d3","problems/ternary-box-double-cover/im-results/universal-cut-completion-agent116.md":"1513eb35b348eecd9b168425ff81488a1a708421","problems/ternary-box-double-cover/im-results/active-deficiency-agent116.md":"90529e3b00bd4cca320311790e48c48e805ca0a9","problems/ternary-box-double-cover/im-results/independent-wall-review-agent71.md":"b0978cf16e9b782fb7e7949164fabc9db58f6012","problems/ternary-box-double-cover/im-results/independent-wall-review-agent151.md":"91277d418ed10b36f93d79c9e4976b794a813f48","problems/ternary-box-double-cover/im-results/odd-trifference-rank-agent72.md":"5fb7d6d9793886c15d11c4761f94d707b0c79caa","problems/ternary-box-double-cover/im-results/exact-gluing-and-d7-agent72.md":"77578a39bc4f583ec89448f7abad8b7a988056de","problems/ternary-box-double-cover/im-results/caterpillar-agent116.md":"e5914cf3aa3151a7c4d10f35e9d7de0ba6bfac86"}'
+        run: python3 scripts/publish_research_checkpoint.py

@@ -1,8 +1,11 @@
-name: Agent 138 White wall independent Lean audit
+name: Agent 138 White wall and canonical gluing exact audit
 on:
   push:
     branches:
       - ci/agent138
+    paths:
+      - '.github/workflows/agent138-white-wall-lean.yml'
+      - 'problems/ternary-box-double-cover/sims/*138*'
 permissions:
   contents: read
 jobs:
@@ -18,15 +21,25 @@ jobs:
             .github/actions/setup-pinned-lean
       - name: Install pinned official Lean distribution
         uses: ./.github/actions/setup-pinned-lean
-      - name: Verify the exact independent source and kernel-check
+      - name: Verify exact sources and kernel-check
         shell: bash
         run: |
           set -euo pipefail
-          src=problems/ternary-box-double-cover/sims/WallC3Audit138.lean
-          test "$(git hash-object "$src")" = 6c7591e815eefe87611b9f9ad629e558443f8eab
-          cp "$src" "$RUNNER_TEMP/WallC3Audit138.lean"
+          src=problems/ternary-box-double-cover/sims
+          test "$(git hash-object "$src/WallC3Audit138.lean")" = 6c7591e815eefe87611b9f9ad629e558443f8eab
+          test "$(git hash-object "$src/CanonicalCross138.lean")" = 2d039a7c20164bb7a35fe0584202d4fb1cf70ad5
+          test "$(git hash-object "$src/canonical_tree138.py")" = e4e947d03d6f1dffb0f7a8fc2567f5ed1702b032
+          test "$(git hash-object "$src/canonical_enumeration138.py")" = 7a717f300ad611217c5fb9752d6ec809f76198ac
+          test "$(git hash-object "$src/canonical_series138.py")" = 576ebbe830c5a006060cdbb1a3ae1a23e4707867
+          python "$src/canonical_tree138.py"
+          python "$src/canonical_enumeration138.py"
+          python "$src/canonical_series138.py"
+          cp "$src/WallC3Audit138.lean" "$src/CanonicalCross138.lean" "$RUNNER_TEMP/"
           cd "$RUNNER_TEMP"
-          lean -DwarningAsError=true -o WallC3Audit138.olean WallC3Audit138.lean | tee lean-audit.txt
-          LEAN_PATH=. leanchecker WallC3Audit138
-          test "$(grep -Ec 'WallC3Audit138.*does not depend on any axioms|WallC3Audit138.*depends on axioms:' lean-audit.txt)" -eq 8
-          if grep -E 'sorryAx|ofReduceBool|admit|Lean\.trust' lean-audit.txt; then exit 1; fi
+          for module in WallC3Audit138 CanonicalCross138; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$module.olean" "$module.lean" | tee "$module.audit.txt"
+            LEAN_PATH=. leanchecker "$module"
+            if grep -E 'sorryAx|ofReduceBool|admit|Lean\.trust' "$module.audit.txt"; then exit 1; fi
+          done
+          test "$(grep -Ec 'WallC3Audit138.*does not depend on any axioms|WallC3Audit138.*depends on axioms:' WallC3Audit138.audit.txt)" -eq 8
+          test "$(grep -Ec 'CanonicalCross138.*does not depend on any axioms|CanonicalCross138.*depends on axioms:' CanonicalCross138.audit.txt)" -eq 4
