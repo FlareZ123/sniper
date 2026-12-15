@@ -6,6 +6,7 @@ on:
       - ci/agent48
     paths:
       - problems/gaussian-visibility-gradient-law/sims/gaussian_visibility_scalar_review_agent48.py
+      - problems/gaussian-visibility-gradient-law/sims/GaussianVisibility48.lean
       - .github/workflows/agent48-gaussian-visibility-review.yml
 
 permissions:
@@ -21,5 +22,13 @@ jobs:
           python-version: "3.13"
       - name: Replay exact Gaussian covariance and event-margin inequalities
         run: python problems/gaussian-visibility-gradient-law/sims/gaussian_visibility_scalar_review_agent48.py
+      - name: Install pinned Lean with elan
+        shell: bash
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - name: Kernel-check exact covariance and spectral scalar inequalities
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/gaussian-visibility-gradient-law/sims/GaussianVisibility48.lean
 
-# Isolated push validation: only ci/agent48 triggers this review workflow.
+# Isolated push validation: only ci/agent48 triggers this workflow.
