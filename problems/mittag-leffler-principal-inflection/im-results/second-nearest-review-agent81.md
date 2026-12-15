@@ -59,3 +59,13 @@ Proof: at alpha=2, F(w)=sqrt(w)sinh(sqrt(w)) by the entire power series, with si
 w_k(2-\epsilon)=-\pi^2 k^2+2(-1)^k\epsilon\left[1-\sum_{n\ge1}\frac{(n+1)(H_{2n-1}-\gamma)(-\pi^2 k^2)^n}{(2n-1)!}\right]+O_k(\epsilon^2).
 ]
 Here H_j are harmonic numbers and gamma is Euler's constant. This is implicit differentiation, using derivative 1 of 1/Gamma at zero for the n=0 term and digamma(2n)=H_{2n-1}-gamma for n>=1. The absolutely convergent sum is the exact coefficient, not a numerical estimate. The k=0 branch is epsilon+O(epsilon^2). Together with the preceding logarithmic escape theorem, this describes opposite endpoint behavior of all fixed finite ranks beyond the first two. No separate original count; independent review pending.
+
+### Closed-form endpoint slopes
+
+The series coefficient just displayed simplifies to
+[
+D_k=2(-1)^k+3x\operatorname{Si}(x)+x^2[\log x-\operatorname{Ci}(x)],\qquad x=k\pi,
+]
+so w_k(2-epsilon)=-x^2+D_k epsilon+O_k(epsilon^2), and D_k>0 for every k>=1.
+
+For the simplification put Phi(x)=(x/2 d/dx+1)(-x sin x)=-(3/2)x sin x-(1/2)x^2 cos x. By H_m=int_0^1 (1-t^m)/(1-t) dt, the series with harmonic factors equals int_0^1 [Phi(x)-Phi(tx)/t]/(1-t) dt. This is justified by factorial absolute convergence including the harmonic factors. At x=k pi use u=1-t, sin(tx)=-(-1)^k sin(xu), cos(tx)=(-1)^k cos(xu). The integral becomes (-1)^k[-3x Si(x)/2+x^2(Ci(x)-gamma-log x)/2], using int_0^1 cos(xu)du=0. Subtract gamma Phi(x) to obtain the H_{2n-1}-gamma series. Substitution gives D_k above. Si(x)=int_0^x sin(t)/t dt>0 at all positive multiples of pi (alternating half-period integrals strictly decrease in magnitude); |Ci(x)|<=2/x by integrating the cosine tail by parts. Since x>=pi, log x>1 and x^2(1-2/x)>2 (already at pi), we obtain D_k>0. Thus every fixed negative zero initially moves strictly toward the origin as alpha decreases from 2. Uncounted endpoint corollary.
