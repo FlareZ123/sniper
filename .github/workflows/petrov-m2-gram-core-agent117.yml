@@ -1,0 +1,97 @@
+name: Petrov m=2 Gram core Lean check
+
+on:
+  push:
+    branches:
+      - ci/agent50
+
+permissions:
+  contents: read
+
+jobs:
+  formalize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MATHLIB_REVISION: c44e0c8ee63ca166450922a373c7409c5d26b00b
+      SOURCE_PATH: problems/petrov-integer-sos-multiplier/sims/mathlib117/PetrovM2GramCore117.lean
+    steps:
+      - name: Checkout exact pushed research revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: source-repo
+          persist-credentials: false
+
+      - name: Checkout pinned Mathlib
+        uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: c44e0c8ee63ca166450922a373c7409c5d26b00b
+          path: mathlib
+          persist-credentials: false
+
+      - name: Restore Lean and Mathlib cache
+        id: formal-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ runner.temp }}/lean-4.19.0-linux
+            mathlib/.lake
+          key: petrov-m2-gram-lean419-mathlib-c44e0c8ee63ca166450922a373c7409c5d26b00b-v1
+
+      - name: Install pinned Lean distribution
+        shell: bash
+        run: |
+          if [[ ! -x "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" ]]; then
+            curl --fail --location --retry 3 --output "$RUNNER_TEMP/lean419.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst
+            tar --zstd -xf "$RUNNER_TEMP/lean419.tar.zst" -C "$RUNNER_TEMP"
+            rm "$RUNNER_TEMP/lean419.tar.zst"
+          fi
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch exact Mathlib dependency cache
+        id: cache-deps
+        working-directory: mathlib
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$MATHLIB_REVISION"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.19.0
+          lean --version
+          lake exe cache get Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean Mathlib/Data/ZMod/Basic.lean Mathlib/Tactic.lean
+
+      - name: Compile the pinned Gram/SOS algebra
+        shell: bash
+        run: |
+          test "$(git -C source-repo rev-parse HEAD)" = "$GITHUB_SHA"
+          test -f "source-repo/$SOURCE_PATH"
+          mkdir -p formal-output
+          source_blob="$(git -C source-repo rev-parse "HEAD:$SOURCE_PATH")"
+          cp "source-repo/$SOURCE_PATH" "mathlib/PetrovM2GramCore117.lean"
+          printf 'source_revision=%s\nsource_blob=%s\nmathlib_revision=%s\n' "$GITHUB_SHA" "$source_blob" "$MATHLIB_REVISION" > formal-output/pins.txt
+          sha256sum "mathlib/PetrovM2GramCore117.lean" >> formal-output/pins.txt
+          lean --version >> formal-output/pins.txt
+          cd mathlib
+          set -o pipefail
+          timeout 300 lake env lean -DautoImplicit=false PetrovM2GramCore117.lean 2>&1 | tee ../formal-output/lean.log
+          if grep -Eq 'sorryAx|declaration uses .sorry.' ../formal-output/lean.log; then
+            exit 1
+          fi
+
+      - name: Preserve exact diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: petrov-m2-gram-${{ github.run_id }}-${{ github.run_attempt }}
+          path: formal-output
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Preserve installed environment after a proof failure
+        if: always() && steps.formal-cache.outputs.cache-hit != 'true' && steps.cache-deps.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ${{ runner.temp }}/lean-4.19.0-linux
+            mathlib/.lake
+          key: petrov-m2-gram-lean419-mathlib-c44e0c8ee63ca166450922a373c7409c5d26b00b-v1
