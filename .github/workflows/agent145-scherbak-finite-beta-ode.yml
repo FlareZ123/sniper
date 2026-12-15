@@ -1,0 +1,76 @@
+name: Agent145 finite-beta ODE gap certificates
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/fixedgaps_ode_agent145.py'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/FiniteBetaODE145.lean'
+      - '.github/workflows/agent145-scherbak-finite-beta-ode.yml'
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {l: 1, m: 8, sha: '60bc2880f1ec8ecc86cff7f656af148fb76904eb98443b72e966a362ee314e07'}
+          - {l: 2, m: 7, sha: '76678bbec6bf5eb392fe7db57f677a45b5e0713fa7e96682696f63c63eb47318'}
+          - {l: 3, m: 7, sha: 'cf7e51fc97833b4cb3c6de6b85f943eee4b6f3985e5f204911b05f82131344fc'}
+          - {l: 1, m: 9, sha: '6e1e5358d214b6dd6219b6b254056dbb260b12d6bc7aae1acca69f7f1a01bc42'}
+          - {l: 3, m: 8, sha: '896fdb0f597dbabb009e95b23ea4b0513f11969991f770051c19602bc3947973'}
+          - {l: 2, m: 9, sha: '5f723fcc912f0b86a8e57f6ef728fe7a9e874be36470126ca2dbad31ba23bc98'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/scherbak-truncated-binomial-degeneracy/sims/fixedgaps_ode_agent145.py
+            problems/scherbak-truncated-binomial-degeneracy/sims/fixedgaps_correlated_agent145.py
+            problems/scherbak-truncated-binomial-degeneracy/sims/fixedgaps_sieve_agent145.cpp
+            problems/scherbak-truncated-binomial-degeneracy/sims/fixedgaps_verify_agent145.cpp
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy
+      - name: Exact rational interval coverage and independent arithmetic verifier
+        working-directory: problems/scherbak-truncated-binomial-degeneracy/sims/
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object fixedgaps_ode_agent145.py)" = deb85140b47ea4e99bfe910a5f8427c3f58f1618
+          test "$(git hash-object fixedgaps_correlated_agent145.py)" = c0324149e57cc8b2909e6a962f3e0a1ad29f3f20
+          test "$(git hash-object fixedgaps_sieve_agent145.cpp)" = e8ea37f0422c47a82cb1e76d5ea0450cfce1c661
+          test "$(git hash-object fixedgaps_verify_agent145.cpp)" = ea0eb9bef1a11ed3841e976890c6871dbebb934b
+          python fixedgaps_ode_agent145.py ${{ matrix.l }} ${{ matrix.m }} 1000 250
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror fixedgaps_sieve_agent145.cpp -o /tmp/sieve
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror fixedgaps_verify_agent145.cpp -o /tmp/verify
+          /tmp/sieve ${{ matrix.l }} ${{ matrix.m }} 1 999 10000 > /tmp/witness.csv
+          echo '${{ matrix.sha }}  /tmp/witness.csv' | sha256sum -c
+          /tmp/verify ${{ matrix.l }} ${{ matrix.m }} 1 999 < /tmp/witness.csv
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/scherbak-truncated-binomial-degeneracy/sims/FiniteBetaODE145.lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean and separate kernel replay
+        working-directory: problems/scherbak-truncated-binomial-degeneracy/sims/
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object FiniteBetaODE145.lean)" = 56a979980332d5634bc99d5cb4b994e020bbd194
+          export LEAN_PATH="$PWD"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o FiniteBetaODE145.olean FiniteBetaODE145.lean | tee lean-ode.log
+          leanchecker --verbose FiniteBetaODE145
+          test "$(grep -c '^.FiniteBetaODE145\.' lean-ode.log)" = 8
+          ! grep -E 'sorryAx|ofReduceBool|admit' lean-ode.log
