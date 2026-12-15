@@ -2,6 +2,7 @@ name: Agent 6 exterior-context independent replay
 on:
   push:
     branches:
+      - ci/agent6
       - ci/agent6-exterior
     paths:
       - '.github/workflows/agent6-exterior-context-replay.yml'
