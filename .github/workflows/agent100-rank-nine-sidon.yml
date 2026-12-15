@@ -1,0 +1,56 @@
+name: Agent100 rank-nine Sidon and Krawtchouk proof
+on:
+  push:
+    branches: [ci/agent100]
+    paths:
+      - '.github/workflows/agent100-rank-nine-sidon.yml'
+      - 'problems/equal-rank-support-partitions/sims/RankNineSidon100.lean'
+      - 'problems/equal-rank-support-partitions/sims/check_rank9_sidon100.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/equal-rank-support-partitions
+      - name: Check exact pin
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/equal-rank-support-partitions/sims/RankNineSidon100.lean')" = d30ec60c40266b2b1d8d47a186f3343eced34148
+      - name: Independent integer certificate replay
+        run: python3 problems/equal-rank-support-partitions/sims/check_rank9_sidon100.py
+      - name: Install pinned official Lean distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean compilation and kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/equal-rank-support-partitions/sims
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o RankNineSidon100.olean RankNineSidon100.lean | tee "$RUNNER_TEMP/rank-nine-axioms.log"
+          LEAN_PATH="$PWD" leanchecker RankNineSidon100
+          python3 - "$RUNNER_TEMP/rank-nine-axioms.log" <<'PY'
+          import sys,re
+          s=open(sys.argv[1]).read()
+          rows=re.findall(r"depends on axioms: \[(.*?)\]",s)
+          zero=s.count("does not depend on any axioms")
+          assert len(rows)+zero==15,(rows,zero)
+          allowed={"propext","Classical.choice","Quot.sound"}
+          assert all(set(map(str.strip,r.split(",")))<=allowed for r in rows),rows
+          print("PASS 15 declarations, allowed axioms only, leanchecker")
+          PY
