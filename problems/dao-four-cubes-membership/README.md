@@ -47,3 +47,11 @@ holds. Perfect monomial pairing then gives \((\prod_i x_i^{a_i})^{r-1}D^{r-1}\in
 ## Arbitrary overlapping monomials (A82)
 
 [New extension](im-results/overlapping-monomials-agent82.md), exact blob `030fcb8e3ef2897e04654e8ceec3eceda18c4f7a`: the same product containment holds for **any \(n\) monomials \(A_i\) in \(n\) variables**, \(n\ge3,r\ge n\), and every \(D\). No disjoint-support, coordinate-power, or parameter-sequence condition. If no \(A_i^r\) divides \((\prod A_i)^{r-1}\), strict coordinate witnesses force a dominant diagonal exponent matrix. In a sufficiently large truncated monomial ring, a hypothetical dual annihilator reduces, by deleting terms in a slightly smaller coordinate-power ideal and factoring the forced diagonal monomial, to the pure-coordinate colon theorem above. This contradicts the required nonzero socle coefficient. Krull intersection gives local membership; at a point with any unit coordinate the strict-witness pigeonhole already suffices. Thus Dao's \(n=r=3\) case holds for arbitrary three monomials and an unrestricted fourth polynomial, including unit multiples of such monomials in common regular local coordinates. Arbitrary singular interactions among the first three factors cannot be covered universally, and the proof does not descend automatically from a log resolution. Independent review and priority pending; no original count.
+
+## Exact reduction for the degree-seven regular-triple subcase
+
+For any regular triple (A_1,A_2,A_3in S_7), set (R=S/(A_1^3,A_2^3,A_3^3)). This is an Artinian Gorenstein complete intersection of socle degree (60). The target product (P=A_1^2A_2^2A_3^2A_4^2) belongs to the four-cube ideal exactly when every quartic (E) satisfying (EA_4^3in(A_1^3,A_2^3,A_3^3)) has
+[
+operatorname{Res}_{(A_1,A_2,A_3)}(EA_4^2)=0.
+]
+This follows by pairing (R_{56}) with (R_4) and applying the Grothendieck-residue transformation law for ((A_i)mapsto(A_i^3)). The obstruction is therefore a (15)-dimensional quartic kernel plus one top-degree residue functional; a nonzero kernel alone does not disprove membership. The full exact reduction and its assumptions are in [the Agent 82 research note](workplace/q7-regular-triple-residue-reduction-agent82.md). This does **not** resolve arbitrary regular triples, nor the no-regular-triple or single-reduced-basepoint cases; the q=7 frontier remains open.
