@@ -1,10 +1,12 @@
-name: Agent23 long-cycle descent exact scan
+name: Agent23 complete long-cycle classification
 on:
   push:
     branches: [ci/agent23]
     paths:
       - 'problems/long-cycle-descent-interlacing/sims/scan_agent23.py'
+      - 'problems/long-cycle-descent-interlacing/sims/full_cert23.py'
       - 'problems/long-cycle-descent-interlacing/sims/LongCycleReview23.lean'
+      - 'problems/long-cycle-descent-interlacing/sims/LongCycleComplete23.lean'
       - '.github/workflows/agent23-long-cycle-review.yml'
 permissions:
   contents: read
@@ -14,7 +16,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: python3 problems/long-cycle-descent-interlacing/sims/scan_agent23.py --N 50
+      - run: python3 problems/long-cycle-descent-interlacing/sims/full_cert23.py
   lean:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -28,3 +30,4 @@ jobs:
         run: |
           lean --version
           lean --trust=0 -DwarningAsError=true problems/long-cycle-descent-interlacing/sims/LongCycleReview23.lean
+          lean --trust=0 -DwarningAsError=true problems/long-cycle-descent-interlacing/sims/LongCycleComplete23.lean
