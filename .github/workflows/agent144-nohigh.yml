@@ -1,0 +1,52 @@
+name: Agent144 no-high diameter-two decomposition
+on:
+  push:
+    branches:
+      - ci/agent144
+    paths:
+      - 'problems/khamseh-safareh-double-star-ramsey/sims/nohigh144.py'
+      - 'problems/khamseh-safareh-double-star-ramsey/sims/diameter2filter144.cpp'
+      - '.github/workflows/agent144-nohigh.yml'
+permissions:
+  contents: read
+jobs:
+  nohigh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/khamseh-safareh-double-star-ramsey/sims
+            problems/weighted-prefix-cardinality/sims/agent26_h4/rup.cpp
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact enumeration and SAT dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y nauty
+          python -m pip install python-sat==1.9.dev27
+          command -v nauty-geng || command -v geng
+      - name: Compile exact graph6 filter and RUP checker
+        run: |
+          g++ -std=c++17 -O3 -Wall -Wextra problems/khamseh-safareh-double-star-ramsey/sims/diameter2filter144.cpp -o diameter2filter
+          g++ -std=c++17 -O3 -Wall -Wextra problems/weighted-prefix-cardinality/sims/agent26_h4/rup.cpp -o rup
+          printf 'p cnf 2 4\n1 2 0\n1 -2 0\n-1 2 0\n-1 -2 0\n' > toy.cnf
+          printf '1 0\n0\n' > toy.drup
+          ./rup toy.cnf toy.drup
+      - name: Enumerate diameter-two color graphs and certify every complement
+        run: |
+          GENG=$(command -v nauty-geng || command -v geng)
+          python -u problems/khamseh-safareh-double-star-ramsey/sims/nohigh144.py --geng "$GENG" --filter "$PWD/diameter2filter" --rup "$PWD/rup" --out certificates --shard ${{ matrix.shard }} --shards 16
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nohigh-shard-${{ matrix.shard }}
+          path: certificates/
+          retention-days: 30
