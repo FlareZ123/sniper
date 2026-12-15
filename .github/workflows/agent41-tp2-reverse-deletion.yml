@@ -1,0 +1,43 @@
+name: Agent41 exact reverse-deletion TP2 replay
+on:
+  push:
+    branches: [ci/agent41]
+    paths:
+      - '.github/workflows/agent41-tp2-reverse-deletion.yml'
+      - 'problems/multinomial-top-k-increment-monotonicity/sims/ReverseDeletion41.lean'
+      - 'problems/multinomial-top-k-increment-monotonicity/sims/reverse_deletion41.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/multinomial-top-k-increment-monotonicity/sims/ReverseDeletion41.lean
+            problems/multinomial-top-k-increment-monotonicity/sims/reverse_deletion41.py
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay literal source norms and exact scalar tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/multinomial-top-k-increment-monotonicity/sims
+          test "$(git hash-object reverse_deletion41.py)" = 1ef47fe5681903f1f1b32c5262e8c7054ccb56ea
+          python reverse_deletion41.py
+      - name: Strict Lean compilation and separate kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/multinomial-top-k-increment-monotonicity/sims
+          test "$(git hash-object ReverseDeletion41.lean)" = 6bafac84a70d416f8f269972be6f43cf439c84da
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ReverseDeletion41.olean ReverseDeletion41.lean | tee lean.log
+          test "$(grep -c 'does not depend on any axioms' lean.log)" -eq 3
+          ! grep -Eq 'sorryAx|ofReduceBool|depends on axioms:' lean.log
+          LEAN_PATH="$PWD" leanchecker ReverseDeletion41
