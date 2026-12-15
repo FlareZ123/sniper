@@ -1,103 +1,97 @@
 # Growing-connectivity extension for the weighted graphon edge process
 
-**Status:** Author-level theorem and deterministic regression; not a new original-question solution count. This strengthens the already independently reviewed fixed-K counterexample in `results/weighted-edge-process-counterexample-agent49.md).
+**Status:** Author-level theorem with deterministic regression and a Lean-checked graph-theoretic lemma. This strengthens the independently reviewed fixed-$K$ counterexample in [the candidate manuscript](../results/weighted-edge-process-counterexample-agent49.md). It is a companion result, not a new original-question solution count.
 
 ## Theorem
 
-There is a single symmetric, measurable, strictly positive graphon (W) and sequences (n_j\to\infty), (K_j\to\infty) such that, in the (W)-edge-incremental process of order (n_j), with (f_{n_j,K_j}) the first (K_j)-vertex-connected time and (g_{n_j,K_j}) the first time of minimum degree at least (K_j),
-[
+There is a single symmetric, measurable, strictly positive graphon $W$ and sequences $n_j\to\infty$, $K_j\to\infty$ such that, in the $W$-edge-incremental process of order $n_j$, if $f_{n_j,K_j}$ is the first $K_j$-vertex-connected time and $g_{n_j,K_j}$ is the first time of minimum degree at least $K_j$, then
+$$
 \Pr(f_{n_j,K_j}>g_{n_j,K_j})\longrightarrow 1.
-]
-Thus the failure is not merely a fixed positive-probability subsequence phenomenon: for this one graphon it persists with probability tending to one along an increasing connectivity order. The original Conjecture 16 quantifies over each fixed (K); this is a stronger non-uniform-in-(K) companion, not a change to that source statement.
+$$
+In this explicit construction $K_j=\sqrt{n_j}$. Thus the failure persists with probability tending to one at a connectivity order growing polynomially in the sample size. Conjecture 16 quantifies over each fixed $K$; this is a stronger non-uniform-in-$K$ companion, not a change to the source statement.
 
 ## Construction
 
 Let
-[
-n_1=1000,\qquad n_{j+1}=n_j^3,\qquad K_j=j+2,
+$$
+n_1=10^4,\qquad n_{j+1}=n_j^3,\qquad K_j=\sqrt{n_j},
 \qquad \lambda_j=K_j+3K_j^{2/3}.
-]
-Partition ([0,1]) into (A_0,A_1,A_2,\ldots), with
-[
+$$
+Each $n_j$ is a perfect square, so $K_j$ is an integer. Partition $[0,1]$ into $A_0,A_1,A_2,\ldots$, with
+$$
 \mu(A_j)=\lambda_j/n_j\quad(j\ge1),\qquad
 \mu(A_0)=1-\sum_{j\ge1}\lambda_j/n_j.
-]
-The sum is less than (0.011): its first term is (\lambda_1/n_1<0.01), and subsequent terms decay super-geometrically. In particular (\mu(A_0)>0).
+$$
+The sum is less than $0.017$: the first mass is less than $0.0165$, and the remaining tail is at most $2\lambda_2/n_2<0.0000021$. Indeed, the ratios of successive block masses are at most $2/n_j^2<1/2$. In particular $\mu(A_0)>0$.
 
-Put (\epsilon_j=n_j^{-4}). Define (W=1) on every (A_i\times A_i), including (A_0\times A_0). On distinct block rectangles put
-[
+Put $\epsilon_j=n_j^{-4}$. Define $W=1$ on every $A_i\times A_i$, including $A_0\times A_0$. On distinct block rectangles put
+$$
 W=\epsilon_j\text{ on }A_0\times A_j\text{ and }A_j\times A_0,
 \qquad
 W=\epsilon_{\max(i,j)}\text{ on }A_i\times A_j\ (i\ne j,\ i,j\ge1).
-]
-This is symmetric and measurable, and is strictly positive everywhere up to the arbitrary null-set choice of block representatives. It is therefore connected in the graphon cut sense. Every edge leaving (A_j) has rate at most (\epsilon_j=n_j^{-4}).
+$$
+This is symmetric and measurable, and is strictly positive everywhere up to the null-set choice of block representatives. It is therefore connected in the graphon cut sense. Every edge leaving $A_j$ has rate at most $\epsilon_j=n_j^{-4}$.
 
-Set (t_j=\log K_j). Under the independent exponential-clock representation of the weighted sampling-without-replacement process, internal edges of every block have appeared independently by (t_j) with probability
-[
+Set $t_j=\log K_j$. Under the independent exponential-clock representation of the weighted sampling-without-replacement process, internal edges of every block have appeared independently by $t_j$ with probability
+$$
 p_j=1-e^{-t_j}=1-1/K_j.
-]
+$$
 
 ## Probability estimates
 
-Write (N_j=|\{v:X_v\in A_j\}|) at sample size (n_j). It is binomial with mean (\lambda_j) and variance at most (\lambda_j). Chebyshev gives
-[
-\Pr\big(K_j+2K_j^{2/3}\le N_j\le K_j+4K_j^{2/3}\big)=1-o(1),
-	ag{1}
-]
-because the mean is (K_j+3K_j^{2/3}) and (\lambda_j/K_j^{4/3}=O(K_j^{-1/3})).
+At sample size $n_j$, let $N_j$ be the number of sampled types in $A_j$. It is binomial with mean $\lambda_j$ and variance at most $\lambda_j$. Chebyshev gives
+$$
+\Pr\left(K_j+2K_j^{2/3}\le N_j\le K_j+4K_j^{2/3}\right)=1-o(1),
+\tag{1}
+$$
+because the mean is $K_j+3K_j^{2/3}$ and $\lambda_j/K_j^{4/3}=O(K_j^{-1/3})$.
 
 The later-block mass satisfies
-[
+$$
 n_j\sum_{\ell>j}\mu(A_\ell)
 \le 2n_j\lambda_{j+1}/n_{j+1}
-=2\lambda_{j+1}/n_j^2=o(1).
-	ag{2}
-]
-Here (\lambda_{\ell+1}/n_{\ell+1}\le 2\lambda_\ell/n_\ell^3), so the later tail is bounded by twice its first term for all sufficiently large (j). Thus no vertex is sampled in a later block with probability (1-o(1)).
+=O(n_j^{-1/2})=o(1).
+\tag{2}
+$$
+Thus no vertex is sampled in a later block with probability $1-o(1)$.
 
-For each earlier block (A_\ell), (\ell<j), its expected sample population is (n_j\lambda_\ell/n_\ell). Since (\lambda_\ell/n_\ell) decreases, the minimum is
-[
-m_j=n_j\lambda_{j-1}/n_{j-1}
-=\lambda_{j-1}n_{j-1}^2.
-]
-The core has expected population (\mu(A_0)n_j\gg m_j). Also (m_j/K_j\to\infty) and (m_j/\log n_j\to\infty). Chernoff and a union bound over the (j) earlier blocks and the core show that, with probability (1-o(1)), every outside block has at least (m_j/2) vertices.
+For each earlier block $A_\ell$, $\ell<j$, its expected sample population is $n_j\lambda_\ell/n_\ell$. The block masses decrease, so the minimum is
+$$
+m_j=n_j\lambda_{j-1}/n_{j-1}=\Theta(n_j^{5/6}).
+$$
+The core has expected population $\mu(A_0)n_j\gg m_j$. Also $m_j/K_j\to\infty$ and $m_j/\log n_j\to\infty$. Chernoff and a union bound over the earlier blocks and the core show that, with probability $1-o(1)$, every outside block has at least $m_j/2$ vertices.
 
-At time (t_j), an outside vertex in a block of size (M\ge m_j/2\gg K_j) has internal degree (\mathrm{Bin}(M-1,p_j)). Since (p_j\ge1/2) eventually and (M\ge4K_j+2), the Chernoff bound gives
-[
+At time $t_j$, an outside vertex in a block of size $M\ge m_j/2\gg K_j$ has internal degree $\mathrm{Bin}(M-1,p_j)$. Since $p_j\ge1/2$ eventually and $M\ge4K_j+2$, the Chernoff bound gives
+$$
 \Pr(\deg_{A(v)}(v)<K_j)\le e^{-M/32}.
-]
-The union bound over at most (n_j) outside vertices is at most (n_j e^{-m_j/64}=o(1)).
+$$
+The union bound over at most $n_j$ outside vertices is at most $n_j e^{-m_j/64}=o(1)$.
 
-For a vertex in (A_j), conditional on (1), the number (X) of missing internal edges at time (t_j) is (\mathrm{Bin}(N_j-1,1/K_j)), with mean at most (2) for large (j). Its degree is at least (K_j) whenever
-[
-X\le N_j-1-K_j\quad\text{and hence it suffices that}\quad
-X<r_j:=2K_j^{2/3}-1.
-]
-The standard binomial upper-tail estimate gives
-[
+For a vertex in $A_j$, conditional on (1), the number $X$ of missing internal edges at time $t_j$ is $\mathrm{Bin}(N_j-1,1/K_j)$, with mean at most $2$ for large $j$. Its degree is at least $K_j$ whenever $X\le N_j-1-K_j$; by (1), it suffices that $X<r_j:=2K_j^{2/3}-1$. The standard binomial upper-tail estimate gives
+$$
 \Pr(\exists v\in A_j:\deg_{A_j}(v)<K_j)
 \le 5K_j(2e/r_j)^{r_j}=o(1).
-]
+$$
 
-Finally, on (1) there are at most (5K_jn_j) edges leaving (A_j), each with rate at most (n_j^{-4}). Therefore
-[
+Finally, on (1) there are at most $5K_jn_j$ edges leaving $A_j$, each with rate at most $n_j^{-4}$. Therefore
+$$
 \Pr(\exists\text{ edge leaving }A_j\text{ by }t_j)
 \le5K_jn_jt_jn_j^{-4}
 =5K_j\log K_j/n_j^3=o(1).
-	ag{3}
-]
+\tag{3}
+$$
 
-Combining (1)–(3) and the outside-degree estimate, with probability (1-o(1)) the graph at time (t_j) has minimum degree at least (K_j), while no edge crosses from (A_j) to its complement. Hence (g_{n_j,K_j}\le t_j). At the hitting time (g_{n_j,K_j}), no such cross edge has yet appeared, and every vertex of the nonempty set (A_j) already has degree at least (K_j). Thus (A_j) is a union of components, and since the core is nonempty the graph is disconnected. It is not (K_j)-vertex-connected. This proves
-[
+Combining (1)–(3) and the outside-degree estimate, with probability $1-o(1)$ the graph at time $t_j$ has minimum degree at least $K_j$, while no edge crosses from $A_j$ to its complement. Hence $g_{n_j,K_j}\le t_j$. At the hitting time $g_{n_j,K_j}$, no such cross edge has yet appeared, and every vertex of the nonempty set $A_j$ already has degree at least $K_j$. Thus $A_j$ is a union of components, and since the core is nonempty the graph is disconnected. It is not $K_j$-vertex-connected. This proves
+$$
 \Pr(f_{n_j,K_j}>g_{n_j,K_j})\to1.
-]
+$$
 
 ## Formal and computational checks
 
-- `sims/growing_connectivity_agent49.py` checks the asymptotic parameter inequalities in logarithmic scale for (70\le j\le140). This is a finite regression of the displayed bounds, not a proof of their limits.
+- `sims/growing_connectivity_agent49.py` checks the asymptotic parameter inequalities in logarithmic scale for $5\le j\le140$. This is a finite regression of the displayed bounds, not a proof of their limits.
 - `sims/growing_cut_agent49.lean` proves with Lean's kernel that a nonempty proper subset with no crossing adjacency has vertices in distinct walk-components. It compiles with `--trust=0 --error=hasSorry -DwarningAsError=true`; the reported core axioms are `propext`, `Classical.choice`, and `Quot.sound`. This formalizes the final graph-theoretic implication only, not the probabilistic estimates.
 - Push-triggered CI is wired in `.github/workflows/agent49-growing-connectivity.yml` on `ci/agent49`.
 
 ## Scope
 
-This extension does not alter the fixed-(K) counterexample manuscript or its review pins. It does not settle the separate uniform-ordering process on (G(n,W)), which has an additional lower-tail hypothesis in the cited literature. No original solution count is changed.
+This extension does not alter the fixed-$K$ counterexample manuscript or its review pins. It does not settle the separate uniform-ordering process on $G(n,W)$, which has an additional lower-tail hypothesis in the cited literature. No original solution count is changed.
