@@ -1,0 +1,20 @@
+name: Agent139 repeated-weight PS4 covariance checks
+on:
+  push:
+    branches:
+      - ci/agent139
+    paths:
+      - 'problems/caterpillar-ps4-reconstruction/sims/check_ps4_repeated_weights139.py'
+      - '.github/workflows/agent139-ps4-repeated-weights.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact artifact and integer/rational checks
+        run: |
+          test "$(git hash-object problems/caterpillar-ps4-reconstruction/sims/check_ps4_repeated_weights139.py)" = "2d21fb544d55ab2b66caeacf3fb1e3283ee4b37e"
+          python problems/caterpillar-ps4-reconstruction/sims/check_ps4_repeated_weights139.py
