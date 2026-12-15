@@ -13,6 +13,7 @@ MILP solver's optimality claim still needs an independent analytic or Lean
 proof before the candidate can be promoted to an established theorem.
 """
 from itertools import combinations
+import math
 
 import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
