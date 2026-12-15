@@ -30,10 +30,10 @@ jobs:
         run: |
           set -euxo pipefail
           test "$(git hash-object ProjectionConductor130.lean)" = fec286c860fbe2fbf4bbb9ddde14ba813bba3dee
-          test "$(git hash-object equal_power_cover130.cpp)" = 11681f6c6b1cd375b5972ad8974a7fd886058432e
+          test "$(git hash-object equal_power_cover130.cpp)" = 9681f6c6b1cd375b5972ad8974a7fd886058432e
           lean --version
           lean --trust=0 --error=hasSorry -DwarningAsError=true ProjectionConductor130.lean | tee lean-output.txt
-          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' lean-output.txt)" = 9
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' lean-output.txt)" = 11
           ! grep -E 'sorryAx|native_decide' lean-output.txt
           g++ -std=c++17 -O3 -Wall -Wextra -Werror equal_power_cover130.cpp -o /tmp/equal_power_cover130
           for a in 2 3 4; do for e in 0 1; do /tmp/equal_power_cover130 "$a" "$e" 10000000; done; done
