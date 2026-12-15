@@ -22,7 +22,9 @@ jobs:
         with:
           lean-version: "4.36.0-rc2"
       - name: Strict kernel-check and independent replay
+        shell: bash
         run: |
+          set -euo pipefail
           lean --trust=0 --error=hasSorry -DwarningAsError=true -o PrismFive130.olean PrismFive130.lean 2>&1 | tee lean-prism-five.log
           if grep -E 'sorryAx|_native|native_decide' lean-prism-five.log; then exit 1; fi
           LEAN_PATH=. leanchecker PrismFive130
