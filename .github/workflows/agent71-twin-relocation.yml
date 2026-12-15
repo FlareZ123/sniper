@@ -1,0 +1,29 @@
+name: Agent71 twin-pair exposure relocation
+on:
+  push:
+    branches: [ci/agent71]
+    paths:
+      - 'problems/wowii-389a-degree-quartile-2domination/formal/TwinPairRelocation71.lean'
+      - '.github/workflows/agent71-twin-relocation.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean replay and independent checker
+        run: |
+          set -euo pipefail
+          cd problems/wowii-389a-degree-quartile-2domination/formal
+          echo 'bb46b156bea8a6eafed5cfa989898c3df0163c28e41c998f16b5fe10833bc09e  TwinPairCapture71.lean' | sha256sum -c
+          echo '8871e64df93e938f82a53585be516c9ca8dbb2cf231fcf7a285fece79308c0e3  TwinPairRelocation71.lean' | sha256sum -c
+          export LEAN_PATH=.
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o TwinPairCapture71.olean TwinPairCapture71.lean | tee axioms.txt
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o TwinPairRelocation71.olean TwinPairRelocation71.lean | tee -a axioms.txt
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' axioms.txt)" = 12
+          ! grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' axioms.txt
+          leanchecker --verbose TwinPairCapture71
+          leanchecker --verbose TwinPairRelocation71
