@@ -61,7 +61,7 @@ struct Basis{
       else{
         if(r==7)return false;
         for(int j=i-1;j>=0;j--)if(x>>j&1)x^=b[j];
-        for(int j=i+1;j<10;j++)if(b[j]>>i&1)b[j]^=x;
+        for(int j=i+1;j<12;j++)if(b[j]>>i&1)b[j]^=x;
         b[i]=x;r++;return true;
       }
     }
