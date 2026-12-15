@@ -54,13 +54,7 @@ This supplies a candidate replacement for the first arrangement-cell/area paragr
 
 ## 5. Formalization and finite regression
 
-The companion source sims/InradiusEuler137.lean proves the exact arithmetic implication
-\[
-F+P+2=2r,\qquad F\le CWP
-\quad\Longrightarrow\quad
-2r\le(CW+1)P+2.
-\]
-It compiles locally with Lean 4.36.0-rc2 under --trust=0; the reported axioms are only [propext, Quot.sound]. It formalizes the Euler/algebra step only, not the boundary-net geometry, reciprocal graph topology, lattice-square containment, or A18 input.
+The companion source sims/InradiusEuler137.lean formalizes the planar arithmetic from the two combinatorial premises: Euler's relation \(V+F=E+1\) for bounded faces, and the face-side incidence identity \(3F+P=2E\), where the outer walk counts bridges twice. It derives \(F+P+2=2V\), then combines \(F\le CWP\) to obtain \(2V\le(CW+1)P+2\). It compiles locally with Lean 4.36.0-rc2 under --trust=0; the reported axioms are only [propext, Quot.sound]. It does not formalize the planar embedding, the topology of the face union, the boundary-net geometry, lattice-square containment, or the A18 input.
 
 The regression script scripts/test_inradius_boundary_cover_agent137.py exhausts all 1,818 free square-cell polyominoes through nine cells. For each it computes the largest contained axis-parallel square and checks the conservative discrete analogue \(A\le2(s+1)P\). The maximum observed ratio is \(1/4\). This is regression evidence only; the continuous proof above is independent of the finite census.
 
