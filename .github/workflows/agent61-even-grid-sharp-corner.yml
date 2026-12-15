@@ -1,0 +1,22 @@
+name: Agent61 exact sharp corner algebra
+on:
+  push:
+    branches: [ci/agent61]
+    paths:
+      - '.github/workflows/agent61-even-grid-sharp-corner.yml'
+      - 'problems/divisor-cross-energy-coefficients/sims/even_grid_sharp_corner61.py'
+      - 'problems/divisor-cross-energy-coefficients/sims/heterogeneous_corners61.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/divisor-cross-energy-coefficients/sims/even_grid_sharp_corner61.py
+            problems/divisor-cross-energy-coefficients/sims/heterogeneous_corners61.py
+          sparse-checkout-cone-mode: false
+      - run: python problems/divisor-cross-energy-coefficients/sims/even_grid_sharp_corner61.py
