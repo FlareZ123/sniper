@@ -77,13 +77,13 @@ If \(1001\mid D\), the local rigidity theorem forces \(B(a),B(b)\) to be divisib
 
 ## Higher prime powers add no further local rigidity
 
-For each \(p\in\{5,7,11,13\}\), the map
+For each \(p\in\{3,5,7,11,13\}\), the map
 \[
 f(n)=A(n)^2
 \]
 is locally surjective onto the full residue class \(1\pmod p\): for every \(k\ge1\) and every \(u\pmod{p^k}\) with \(u\equiv1\pmod p\), there exists \(n\pmod{p^k}\) such that \(f(n)\equiv u\pmod{p^k}\).
 
-Indeed, \(f(n)=1\pmod p\) has the four roots
+For \(p\in\{5,7,11,13\}\), \(f(n)=1\pmod p\) has the four roots
 \[
 n\equiv-1,-4,-2,-3\pmod p,
 \]
@@ -91,7 +91,7 @@ coming from \(A(n)-1=(n+1)(n+4)\) and \(A(n)+1=(n+2)(n+3)\). At these roots
 \[
 f'(n)=2A(n)(2n+5)\equiv 6,-6,-2,2\pmod p,
 \]
-all nonzero for the four stated primes. Starting from any one root, the usual one-step Hensel correction
+all nonzero. For \(p=3\), the root \(n=0\) is simple instead: \(f(0)=25\equiv1\pmod3\) and \(f'(0)=50\not\equiv0\pmod3\). Starting from the indicated simple root, the usual one-step Hensel correction
 \[
 f(n+t p^k)\equiv f(n)+t p^k f'(n)\pmod{p^{k+1}}
 \]
