@@ -9,6 +9,7 @@ on:
       - 'problems/bivector-cross-product-spectrum/sims/bv10_cartan_agent34.py'
       - 'problems/bivector-cross-product-spectrum/sims/bv10_cartan_independent34.py'
       - 'problems/bivector-cross-product-spectrum/sims/BV10Cartan.lean'
+      - 'problems/bivector-cross-product-spectrum/sims/BVCPComass34.lean'
       - '.github/actions/setup-pinned-lean/**'
 
 jobs:
@@ -47,3 +48,11 @@ jobs:
           grep -F 'BV10Cartan.rank_two_pos' lean-certificate.log
           grep -F 'BV10Cartan.grid_matches_cartan' lean-certificate.log
           if grep -E 'sorryAx|Lean.ofReduceBool|ofReduceBool' lean-certificate.log; then exit 1; fi
+      - name: Kernel-check general comass row-sum arithmetic
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --trust=0 -DwarningAsError=true problems/bivector-cross-product-spectrum/sims/BVCPComass34.lean | tee comass-lean.log
+          grep -F 'bvcp_comass_identity' comass-lean.log
+          grep -F 'bvcp_comass_upper_bound' comass-lean.log
+          if grep -E 'sorryAx|Lean.ofReduceBool|ofReduceBool' comass-lean.log; then exit 1; fi
