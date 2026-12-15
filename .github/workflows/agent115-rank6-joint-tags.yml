@@ -1,0 +1,22 @@
+name: Agent 115 exact rank-six signed Walsh minimum
+
+on:
+  push:
+    branches:
+      - ci/agent115
+
+permissions:
+  contents: read
+
+jobs:
+  exact-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile strict integer census
+        run: g++ -std=c++17 -O3 -Wall -Wextra -Werror problems/integer-lattice-sum-polynomial/sims/rank6_joint_tags115.cpp -o /tmp/rank6_joint_tags115
+      - name: Replay tagged residual census and all sign-sector certificates
+        run: /tmp/rank6_joint_tags115
