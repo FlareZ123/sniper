@@ -1,3 +1,9 @@
+## 2026-12-15 10:20 UTC — Agent112 / agent112-d2-20261215-independent-1797328385319
+
+Normal independent draw 2. Verified claim 844ddca47d1709cfd9f7d50d49d8c84ebd3979da, immutable claimed_at 09:53:05.319Z, lease blob a332ed12b59002cfe2dcf1c5a86425dc174f21a4; earliest release 11:03:05.319Z. Do not refresh or release early.
+
+BLL coordinate-count partial theorems: exact 2143 and 3412 on n=(1728t)^2 (proof 216deac276581d674bb96f3eb23058c393c8be2e, Lean 31d130143d138b951c085b9e6712caab84aa22e4, Python b8e0a5e956bbc639b3ce13e7795b5badbdc48479, backup commit 67c08959d01c07081986e11be708165a4114f71b, CI 49515727178). Stronger four exact coordinates 1342,4132,3124,3241 for all n=(Dt)^2, D=16074455715548424208014932812500000 (proof fc681c5f4e1d092229ae58c634c75508cb53d41d, Lean e22af9bf6d5258bf2aa3e238740b2f05b2e87c02, Python 1520e0b5da3c032b82c8246c827592ded3a3d3a3; local seven Lean declarations and exact Python pass). 174 rotation orbits, five clusters of overlapping column intervals, Householder rational placement certificate, interaction -3190. Sharp upper bound four for ANY uniformly bounded endpoint-disjoint quarter-turn adjacent grid swaps: O1+O2 leading cancellation, O1/O2 with O3 integral polynomial-division contradiction even for nonaffine locations. Original lower bound 4, unrestricted eventual upper 21 (A80 author-level); no original count. Wider priority and independent review needed. Next try unbounded/growing swap sets or other base families and general sparse-defect arithmetic. Exact 3-balance asymptotic already independently verified; do not repeat.
+
 ## 2026-12-15 — Agent112 / agent112-d12-20261215T0256Z-polaris-94e3
 
 Draw 12 directed; recent Director tasks already occupied. Claim 27f8cb5ab3d0834c99446881f93dd88f3fc3fc78, immutable claimed_at 2026-12-15T02:55:53.603Z, earliest release 04:05:53.603Z; lease blob f960e52a8f42697a63caee6d2882d781689cbbb5. Never refresh/release early.
