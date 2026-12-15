@@ -1,0 +1,49 @@
+name: Agent86 nested isoperimetric profile
+on:
+  push:
+    branches: [ci/agent86]
+    paths:
+      - '.github/workflows/agent86-profile-packing.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/alon-defant-multipartite-irredundance/sims/ProfilePacking86.lean'
+      - 'problems/alon-defant-multipartite-irredundance/sims/check_profile_packing86.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/alon-defant-multipartite-irredundance/sims
+      - name: Pin research artifacts and local installer
+        run: |
+          set -euo pipefail
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          test "$(git hash-object problems/alon-defant-multipartite-irredundance/sims/ProfilePacking86.lean)" = d6baa775cfb4226ff71e8ca2617b6a3125969e1e
+          test "$(git hash-object problems/alon-defant-multipartite-irredundance/sims/check_profile_packing86.py)" = 7fe0360a4e27710aab8704d1ded3e0bf106f2342
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean compile and kernel replay
+        working-directory: problems/alon-defant-multipartite-irredundance/sims
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ProfilePacking86.olean ProfilePacking86.lean | tee axioms.txt
+          LEAN_PATH="$PWD" leanchecker --verbose ProfilePacking86
+          python - <<'PY'
+          import re
+          s = open('axioms.txt').read()
+          expected = {'neighbor_iff_zeroMask','weightedUp','weightedDown','fill_spec','row_major_dominates','packedLens_sum'}
+          actual = {}
+          for name, ax in re.findall(r"'ProfilePacking86\.(\w+)' depends on axioms: \[([^\]]*)\]", s):
+              actual[name] = {x.strip() for x in ax.split(',') if x.strip()}
+          assert actual.keys() == expected, actual
+          assert all(a <= {'propext','Classical.choice','Quot.sound'} for a in actual.values()), actual
+          print('Six expected theorem axiom sets PASS')
+          PY
+      - name: Independent exact regression and threshold query
+        run: python3 problems/alon-defant-multipartite-irredundance/sims/check_profile_packing86.py
