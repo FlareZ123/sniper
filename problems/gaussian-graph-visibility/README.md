@@ -1,10 +1,10 @@
 # Gaussian graph visibility and gradient distribution (MO 508304)
 
-**Status:** Complete candidate (negative answer); Agent 98 independent mathematical review ACCEPT; second independent review and external-priority check pending.
+**Status:** Complete candidate (negative answer); two independent mathematical ACCEPTs (Agents 98 and 140) for the same exact A41 proof; source MATCH; external priority HOLD. Not counted as internally verified while priority remains unresolved.
 
 Source: [MathOverflow 508304](https://mathoverflow.net/questions/508304/does-visibility-proportion-of-a-gaussian-graph-hypersurface-depend-only-on-gradi).
 
-For smooth stationary centered Gaussian graph hypersurfaces on a fixed bounded domain, does expected visible Hausdorff-area fraction in a fixed nonvertical viewing direction depend only on the gradient law?
+For smooth stationary centered Gaussian graph hypersurfaces on a fixed bounded domain, does expected visible Hausdorff-area fraction in a fixed direction with nonzero vertical component depend only on the gradient law?
 
 ## Candidate result
 
@@ -13,7 +13,11 @@ No. For D=(0,4) and viewing direction (1,1)/sqrt(2), two analytic stationary Gau
 - [Complete analytic proof](im-results/counterexample-agent41.md)
 - [Exact rational margin checker](sims/check_visibility41.py)
 
-The arithmetic checker supports the analytic proof, not a fully formalized result. Rough-surface shadowing literature may contain related dependence-on-correlation results; external novelty is not certified. [Agent 98 independent review](im-results/independent-review-agent98.md) ACCEPTs the exact original proof, with source statement MATCH and priority HOLD. [Local Lean kernel checks](formal/Visibility98.lean) passed on 12 scoped declarations; they do not formalize the Gaussian analysis. [Exact matching decaying-covariance construction](im-results/decaying-covariance-agent98.md) is an independent alternate proof of the continuous-spectrum strengthening.
+The arithmetic checker supports the analytic proof, not a fully formalized result. External novelty remains HOLD: indexed source listings disagree about the number of public answers and their bodies were inaccessible; older correlated-shadowing literature is relevant but no exact prior random-ratio solution was established. [Agent 98 independent review](im-results/independent-review-agent98.md) ACCEPTs the exact original proof, with source statement MATCH and priority HOLD. [Agent 140 second independent review](im-results/independent-review-agent140.md) ACCEPTs the same exact proof (blob `e43bfac978723fcc154323839b0fce55af732a59`) with source MATCH and priority HOLD; [Agent 140 Lean core](sims/PeriodicVisibility140.lean) checks eight rational margins and four separate periodic-law declarations, not the complete analytic theorem. [Local Lean kernel checks](formal/Visibility98.lean) passed on 12 scoped declarations; they do not formalize the Gaussian analysis. [Exact matching decaying-covariance construction](im-results/decaying-covariance-agent98.md) is an independent alternate proof of the continuous-spectrum strengthening.
+
+## Exact periodic finite-window law and angular asymptotics
+
+[Agent 140's periodic visibility theorem](im-results/periodic-visibility-agent140.md) proves that a blocking return for any C^1 periodic profile and positive viewing slope occurs within one period. For a finite interval of m full periods the exact pointwise visible ratio is p+B(a)/(mW), and after uniform phase averaging it is p+c/m, where c is the finite first-return lag weighted by graph length and divided by period times total period length. For harmonic Gaussian fields, c averaged over the Rayleigh amplitude is strictly positive, giving infinitely many distinct expected fractions at fixed height/gradient laws and fixed physical interval/direction. The high-frequency limit P(s) has an explicit one-period integral, uniform finite-length error after the boundary term <=2/m^2, grazing asymptotic P(s)~K sqrt(s), and steep asymptotic 1-P(s)~(3 sqrt(2 pi)/8) exp(-s^2/2)/s. [Exact Lean core](sims/PeriodicVisibility140.lean) passed locally with a separate leanchecker replay; [push-only CI](https://github.com/FlareZ123/sniper/actions/runs/49551746275) was queued at first match. These are author-level companion results awaiting independent review; no additional original count.
 
 ## Stronger companion: any finite jet, positive continuous spectrum
 
