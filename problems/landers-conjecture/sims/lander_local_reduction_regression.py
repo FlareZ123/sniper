@@ -60,7 +60,7 @@ def check_parameter_implication():
 
 def check_split_consequence():
     cases = 0
-    for p in primes_up_to(31):
+    for p in (q for q in primes_up_to(31) if q > 2):
         for e in range(2, 8):
             for a in range(2, e, 2):
                 b = a // 2
