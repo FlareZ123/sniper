@@ -1,0 +1,42 @@
+name: Agent32 private-target minority budget
+on:
+  push:
+    branches:
+      - ci/agent32
+    paths:
+      - '.github/workflows/agent32-private-target.yml'
+      - 'problems/sikora-kuc-tournament-parity/im-results/LightPrivateTargets32.lean'
+      - 'problems/sikora-kuc-tournament-parity/im-results/check_light_private_targets32.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/sikora-kuc-tournament-parity/im-results
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Exact finite diagnostics and Lean kernel check
+        run: |
+          set -euo pipefail
+          cd problems/sikora-kuc-tournament-parity/im-results
+          python3 check_light_private_targets32.py
+          lean --trust=0 --error=hasSorry -DwarningAsError=true LightPrivateTargets32.lean | tee /tmp/private-target-axioms.txt
+          python3 -c 'import re; t=open("/tmp/private-target-axioms.txt").read(); a=re.findall(r"depends on axioms: \[(.*?)\]",t); assert len(a)==4 and all(set(x.split(", "))<=set(["propext","Quot.sound"]) for x in a),a; print("four strict standard-axiom reports PASS")'
