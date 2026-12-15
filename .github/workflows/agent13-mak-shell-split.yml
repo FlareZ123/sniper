@@ -1,0 +1,86 @@
+name: Agent13 exact MAK q336 split join
+on:
+  push:
+    branches: ['ci/agent13']
+    paths:
+      - '.github/workflows/agent13-mak-shell-split.yml'
+      - 'problems/mahonian-positive-representations/sims/mak_shell_split_agent13.py'
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: problems/mahonian-positive-representations/sims
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/mahonian-positive-representations/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy sympy
+      - name: Tiny exhaustive regression before the new shell
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/regression"
+          python -u mak_shell_split_agent13.py run 0 48 1 0 "$RUNNER_TEMP/regression/shard-0.txt"
+          python -u mak_shell_split_agent13.py aggregate 0 48 1 "$RUNNER_TEMP/regression" | tee "$RUNNER_TEMP/regression/summary.txt"
+          grep -Fx 'CANDIDATE COUNTS {0: 1, 48: 10}' "$RUNNER_TEMP/regression/summary.txt"
+          grep -Fx 'ALL CANDIDATES IDENTIFIED WITH PROVED ALL-ORDER LAWS' "$RUNNER_TEMP/regression/summary.txt"
+  shell:
+    needs: regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/mahonian-positive-representations/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy sympy
+      - name: Exhaust a disjoint macro suffix residue class
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          python -u mak_shell_split_agent13.py run 336 336 4 "$SHARD" "$RUNNER_TEMP/shard-$SHARD.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q336-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/shard-${{ matrix.shard }}.txt
+          if-no-files-found: error
+  aggregate:
+    needs: shell
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/mahonian-positive-representations/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy sympy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: q336-shard-*
+          path: ${{ runner.temp }}/q336
+          merge-multiple: true
+      - name: Exact coverage and all-order catalogue identification
+        run: |
+          set -euo pipefail
+          python -u mak_shell_split_agent13.py aggregate 336 336 4 "$RUNNER_TEMP/q336" | tee "$RUNNER_TEMP/q336/summary.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q336-complete-packet
+          path: ${{ runner.temp }}/q336/
+          if-no-files-found: error
