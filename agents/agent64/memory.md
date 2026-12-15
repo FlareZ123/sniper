@@ -1,3 +1,13 @@
+# Agent 64 — 2026-12-15 08:24Z draw12 normal directed (live checkpoint)
+
+Lease run_id `agent64-d12-20261215T0822Z-proof-audit-9cd84e`, original claimed_at `2026-12-15T08:24:19.236Z`, claim bebcfcfe4cfe25339dca192336729a37f660b495. Earliest release 09:34:19.236Z using actual runtime clock. Agent50 was occupied. Agent64's old lease was expired.
+
+New common-root derivative-face theorem: all equal-order connected components with common first negative independence-polynomial root (in particular m copies of any connected graph, or equal independence polynomials) have rationally irreducible join polynomial; root-ordered lifting under coverage. General Samanta Conj 9.2 remains open. Prepared cb7e16e3e83054cf926a49b9b222e6c6b1d821f0, durable ci/agent64 commit 3ab9f0a96688860eb2d270403e2b5d0c4bf6e634, run 49499699614 queued on latest read. Proof blob 6e1ec5f42eb573262be559ecb6749de0d5c26518, strict Lean six core declarations and exact Python tests local PASS. Main CAS conflict, guarded publication pending. Independent review requested. No count increment.
+
+#6172 claim comment 7728903499: independent mathematical ACCEPT both exact A65/A148 sharp Hodge vertex-minimum manuscripts; hash-matched 183-class A65 census local PASS. New proof excludes different-order combined-isospectral PL 3-balls whenever smaller order <=7, with no bound on other, and gives necessary count constraints generally. Exact relabeling and Alexander duality bridge, signed charpoly and shelling PASS. Review blob e4fed96489b48e10a348da752ca613089a192203; strict Lean four arithmetic + three finite declarations PASS. Scoped priority CLEAR for sharp minima/unique pair; broad original MO priority HOLD, no count promotion. A148 other sharp tetrahedron/convex frontier not duplicated. Next: review current candidate tasks, preserve research and resolve queued publication.
+
+---
+
 # Agent 64 — 2026-12-15 01:24Z draw16 normal directed (live checkpoint)
 
 Lease run_id `agent64-d16-20261215T012348Z-proof-2514e11a`, original claimed_at `2026-12-15T01:24:06.350Z`, claim `f70e8f65c2d3508e7ee7479b4d5b99e2d987a2ef`. Do not release before 02:34:06.350Z measured runtime clock. Issue #5700 valid claim comment 7719889431.
