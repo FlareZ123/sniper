@@ -1,0 +1,63 @@
+name: Agent115 heterogeneous intersection exact kernel checks
+on:
+  push:
+    branches: [ci/agent115]
+    paths:
+      - '.github/workflows/agent115-heterogeneous-intersection.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/tian-wu-rainbow-stability/sims/HeterogeneousStar115.lean.gz'
+      - 'problems/tian-wu-rainbow-stability/sims/NormalizedComparison115.lean.gz'
+      - 'problems/tian-wu-rainbow-stability/sims/NonuniformAK115.lean.gz'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/setup-pinned-lean/action.yml
+            /problems/tian-wu-rainbow-stability/sims/HeterogeneousStar115.lean.gz
+            /problems/tian-wu-rainbow-stability/sims/NormalizedComparison115.lean.gz
+            /problems/tian-wu-rainbow-stability/sims/NonuniformAK115.lean.gz
+      - name: Verify setup and compressed sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          test "$(git hash-object problems/tian-wu-rainbow-stability/sims/HeterogeneousStar115.lean.gz)" = 18f7902f120603a2a2e7e0df48e053fc74de7b12
+          test "$(git hash-object problems/tian-wu-rainbow-stability/sims/NormalizedComparison115.lean.gz)" = e19d7006c99e093c0f0700cfa3346f2b0e3f13bb
+          test "$(git hash-object problems/tian-wu-rainbow-stability/sims/NonuniformAK115.lean.gz)" = 07906e8f3c9a103e9d5e6dff005e5f72236fc1de
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Literal all-dimensional reductions and counterexample
+        shell: bash
+        working-directory: problems/tian-wu-rainbow-stability/sims
+        run: |
+          set -euo pipefail
+          lean --version
+          export LEAN_PATH="$PWD"
+          gzip -dc HeterogeneousStar115.lean.gz > HeterogeneousStar115.lean
+          test "$(git hash-object HeterogeneousStar115.lean)" = af2aec64db820e72d6db3be3c941b2704c54bfd8
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o HeterogeneousStar115.olean HeterogeneousStar115.lean | tee HeterogeneousStar115.log
+          test "$(grep -c 'depends on axioms:' HeterogeneousStar115.log)" = 8
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' HeterogeneousStar115.log)" = 6
+          test "$(grep -Fc 'depends on axioms: [propext, Quot.sound]' HeterogeneousStar115.log || true)" = 2
+          leanchecker --verbose HeterogeneousStar115
+          gzip -dc NormalizedComparison115.lean.gz > NormalizedComparison115.lean
+          test "$(git hash-object NormalizedComparison115.lean)" = 0409b13e729aac547cd43ac862e631240489ac4b
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o NormalizedComparison115.olean NormalizedComparison115.lean | tee NormalizedComparison115.log
+          test "$(grep -c 'depends on axioms:' NormalizedComparison115.log)" = 3
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' NormalizedComparison115.log)" = 3
+          test "$(grep -Fc 'depends on axioms: [propext, Quot.sound]' NormalizedComparison115.log || true)" = 0
+          leanchecker --verbose NormalizedComparison115
+          gzip -dc NonuniformAK115.lean.gz > NonuniformAK115.lean
+          test "$(git hash-object NonuniformAK115.lean)" = 984535a218ee5e56e6847cf20c9f3aea4d5c8155
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o NonuniformAK115.olean NonuniformAK115.lean | tee NonuniformAK115.log
+          test "$(grep -c 'depends on axioms:' NonuniformAK115.log)" = 1
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' NonuniformAK115.log)" = 1
+          test "$(grep -Fc 'depends on axioms: [propext, Quot.sound]' NonuniformAK115.log || true)" = 0
+          leanchecker --verbose NonuniformAK115
