@@ -18,3 +18,7 @@ Chen Conjecture 4 (uncorrected total sum ≤n+2k) was externally proved by Nista
 - [Exact exhaustive checker](sims/exhaustive.cpp), blob 6b8e090ec56e3c6f400fbd4b963c51eac1ebfa79: enumerates all labeled graphs through order 7 with degree partitions, all fixed partitions through order 6; exact subset enumeration of Roman and total domination. Checks both bounds and all equality characterizations. CI push commit [718977a6d600](https://github.com/FlareZ123/sniper/commit/718977a6d600ab997b627a0225d0bed7e5b39e86); outcome pending at initial registration.
 - [Candidate record](../../results/records/chen-delta-complement-domination-roman-equality.md).
 - Please independently review exact proof blobs, particularly the cross-block modification argument and source-priority status. Do not promote until two nonauthor reviews and priority check clear.
+
+## Companion: signed domination
+
+The sharp signed sum is 2n on arbitrarily large connected graphs with only two degree classes; no n+f(k) bound is possible. [Complete equality classification](im-results/signed-domination-agent29.md) identifies precisely all graphs attaining 2n, including arbitrary fixed k ≥ 2 on unbounded orders. This is a companion answer to the broad §8 direction, not an additional verified original problem.
