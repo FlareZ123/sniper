@@ -1,0 +1,58 @@
+name: Agent21 n23 signed FIFO count comparison
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - '.github/workflows/agent21-metered-n23.yml'
+      - 'problems/metered-permutation-invariance/sims/run_n23_agent21.sh'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - run: bash problems/metered-permutation-invariance/sims/run_n23_agent21.sh oracle
+  investigate:
+    needs: oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        side: [lower, upper]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - run: bash problems/metered-permutation-invariance/sims/run_n23_agent21.sh ${{ matrix.side }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n23-${{ matrix.side }}
+          path: /tmp/${{ matrix.side }}23.log
+  exact-gate:
+    needs: investigate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: n23-lower
+          path: /tmp/n23-lower
+      - uses: actions/download-artifact@v4
+        with:
+          name: n23-upper
+          path: /tmp/n23-upper
+      - run: |
+          python3 problems/metered-permutation-invariance/sims/verify_disk_rate_envelopes_agent83.py 23 10 --lower /tmp/n23-lower/lower23.log --upper /tmp/n23-upper/upper23.log --limit 300
