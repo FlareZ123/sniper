@@ -4,7 +4,7 @@
 
 ## Statement
 
-Let a caterpillar have spine path \(P_s\), where \(s\geq4\), and let \(L_i\geq1\) be the number of leaves attached to spine vertex (i). Define
+Let a caterpillar have spine path \(P_s\), where \(s\geq3\), and let \(L_i\geq1\) be the number of leaves attached to spine vertex (i). Define
 \\[
 B=\{i:L_i\geq2\},
 \\]
@@ -26,7 +26,7 @@ the exact valuation is
 Thus the first nonzero degree depends on the leaf-count vector only through the positions carrying at least two leaves, and through the minimum vertex-cover number of their induced path subgraph.
 
 **Corollaries.**
-- If every \(L_i\geq2\), then \(B=[s]\), (\tau(B)=\lfloor s/2\rfloor\), and the formula gives \(s+\lfloor s/2\rfloor+1\), sharpening the previous dense-class statement to all \(s\geq4\).
+- If every \(L_i\geq2\), then \(B=[s]\), (\tau(B)=\lfloor s/2\rfloor\), and the formula gives \(s+\lfloor s/2\rfloor+1\), for \(s\geq4\), recovering the dense-class formula.
 - If every \(L_i=1\), then \(B=\varnothing\), so the valuation is (s+3).
 - More generally, each maximal run of positions with at least two leaves contributes \(\lfloor |R|/2\rfloor\) to the statistic. Isolated such positions do not increase the valuation beyond the universal (s+3) floor.
 
@@ -55,7 +55,9 @@ s+\max\{3,k+1\}.
 \\]
 Since \(S\cap B\) is a vertex cover of \(P_s[B]\), (k\geq\tau(B)). This proves the claimed lower bound.
 
-For equality, choose a minimum vertex cover C of P_s[B]. If B is nonempty, set S=\([s] \\ B\) union C; this covers every edge meeting a singleton position and every edge with both endpoints in B. Also S intersect B=C, so k=|C|=tau(B). Its complement is B\\C, which is nonempty because a minimum vertex cover of a nonempty disjoint union of paths never contains every vertex. If B is empty, choose an ordinary minimum vertex cover of P_s, which has size floor(s/2) and nonempty complement. In either case S is a vertex cover of P_s; since s>=4, it has at least two vertices and its complement is nonempty.
+For equality when \(s=3\), choose any two spine positions as \(S\), which is a vertex cover of \(P_3\). Then \(k=|S\cap B|\) is 0, 1, or 2. If \(k=2\), colour the two selected spine vertices 2 and 3. If \(k=1\), colour the selected \(B\)-vertex 2 and the selected singleton-leaf vertex 3. If \(k=0\), colour the two selected vertices 2 and 3. Colour the remaining spine vertex 1 and every leaf 0. This is proper and surjective and has weight 6, which is \(s+\max\{3,\tau(B)+1\}\) because \(\tau(B)\leq1\) on \(P_3\).
+
+For equality when \(s\geq4\), choose a minimum vertex cover \(C\) of \(P_s[B]\). If \(B\) is nonempty, set \(S=([s]\setminus B)\cup C\); this covers every edge meeting a singleton position and every edge with both endpoints in \(B\). Also \(S\cap B=C\), so \(k=|C|=\tau(B)\). Its complement is \(B\setminus C\), which is nonempty because a minimum vertex cover of a nonempty disjoint union of paths never contains every vertex. If \(B\) is empty, choose an ordinary minimum vertex cover of \(P_s\), which has size \(\lfloor s/2\rfloor\) and nonempty complement. In either case \(S\) is a vertex cover of \(P_s\); since \(s\geq4\), it has at least two vertices and its complement is nonempty.
 
 Now colour every spine vertex outside (S) by 1. If \(k\geq2\), choose two distinct vertices of (C), colour one 3 and one 2, and colour every other vertex of (C) by 2; colour the singleton positions in \(S\setminus B\) by 0. If \(k=1\), colour the unique vertex of (C) by 2, choose a distinct singleton position in \(S\setminus B\) and colour it 3, and colour the remaining singleton positions by 0. If \(k=0\), choose two distinct vertices of (S), colour them 2 and 3, and colour the remaining vertices of (S) by 0.
 
