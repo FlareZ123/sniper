@@ -67,7 +67,7 @@ int main(int argc,char**argv){int maxn=argc>1?atoi(argv[1]):9;bool printWitness=
  for(int n=2;n<=maxn;++n){auto start=chrono::steady_clock::now();unordered_set<U> uniq;uniq.reserve(known[n]);for(U code:prev){auto g=decode(code,n-1);g.push_back(0);for(unsigned s=1;s<(1u<<(n-1));++s){g[n-1]=s;for(int i=0;i<n-1;++i)g[i]=(g[i]&~(1u<<(n-1)))|((s>>i&1)<<(n-1));uniq.insert(Canon(g).run());}}
   assert(uniq.size()==known[n]);prev.assign(uniq.begin(),uniq.end());sort(prev.begin(),prev.end());Counts c;for(U code:prev){auto g=decode(code,n);Test(g,c,printWitness).run();}
   cout<<"k="<<n<<" graphs="<<c.graphs<<" eligible="<<c.eligible<<" positive="<<c.positive<<" bad="<<c.bad<<" badBoundary="<<c.badBoundary<<" seconds="<<chrono::duration<double>(chrono::steady_clock::now()-start).count()<<endl;
-  const U pos[]={0,0,0,7,0,106,9,4387,612,452513};
-  if(n<=9){assert(c.positive==pos[n]);assert(c.bad==(n==7?1:n==9?2:0));assert(c.badBoundary==(n==9?2:0));}
+  const U pos[]={0,0,0,7,0,106,9,4387,612,452513,93048};
+  if(n<=10){assert(c.positive==pos[n]);assert(c.bad==(n==7?1:n==9?2:0));assert(c.badBoundary==(n==9?2:0));}
  }
 }
