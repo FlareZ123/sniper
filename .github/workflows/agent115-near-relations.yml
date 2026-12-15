@@ -1,0 +1,30 @@
+name: Agent115 weighted near-relation code algebra
+on:
+  push:
+    branches: [ci/agent115]
+    paths:
+      - 'problems/sikora-kuc-tournament-parity/im-results/near-relation-code-agent115.md'
+      - 'problems/sikora-kuc-tournament-parity/im-results/NearRelation115.lean'
+      - 'problems/sikora-kuc-tournament-parity/im-results/check_near_relation115.py'
+      - '.github/workflows/agent115-near-relations.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact rational overlap diagnostics
+        run: python3 problems/sikora-kuc-tournament-parity/im-results/check_near_relation115.py
+      - name: Fetch pinned Lean and check defect identity
+        shell: bash
+        run: |
+          set -euxo pipefail
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          LEAN="$PWD/lean-4.36.0-rc2-linux/bin/lean"
+          cd problems/sikora-kuc-tournament-parity/im-results
+          "$LEAN" --error=hasSorry -DwarningAsError=true -o ExactRelations115.olean ExactRelations115.lean
+          LEAN_PATH="$PWD" "$LEAN" --error=hasSorry -DwarningAsError=true NearRelation115.lean
