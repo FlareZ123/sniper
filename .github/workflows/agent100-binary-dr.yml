@@ -1,0 +1,22 @@
+name: Agent 100 binary DR sequencing
+on:
+  push:
+    branches:
+      - ci/agent100
+    paths:
+      - 'problems/javaheri-binary-dr-sequencing/sims/binary_dr.py'
+      - '.github/workflows/agent100-binary-dr.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/javaheri-binary-dr-sequencing/sims/binary_dr.py
+          sparse-checkout-cone-mode: false
+      - name: Check semidirect vertex, quotient, endpoint and DR permutations
+        run: python3 problems/javaheri-binary-dr-sequencing/sims/binary_dr.py
