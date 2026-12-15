@@ -28,6 +28,16 @@ More generally, for any element of order \(d\) in a cyclic group of order \(n\),
 \]
 Indeed, writing the element as \(g^a\), one has \(n/d=\gcd(n,a)\), and the element is a \(2^r\)-th power exactly when \(2^r\mid\gcd(n,a)\). The endpoint formula above is the specialization \(n/d=2K\) or \(K\).
 
+For the four opposite-sign mod-8 sign-lock survivors, let \(U_0=(p+q)/2=1+e(2k+1)\) and \(s=v_2(K)\). The residue \(U_0\pmod4\) records which order branch occurs:
+| \(t\) | \(e\pmod4\) | \(k\pmod4\) | \(U_0\pmod4\) | \(\operatorname{ord}(2)\) | exact depth |
+|---:|---:|---:|---:|---:|---:|
+| \(+1\) | 3 | 0 | 0 | \(2e\) | \(s\) |
+| \(+1\) | 3 | 3 | 2 | \(e\) | \(s+1\) |
+| \(-1\) | 1 | 0 | 2 | \(e\) | \(s+1\) |
+| \(-1\) | 1 | 3 | 0 | \(2e\) | \(s\) |
+
+Consequently, for every \(s=v_2(K)\), not just \(s=4\), the endpoint is a \(2^{s+1}\)-th power exactly when \(U_0\equiv2\pmod4\); it has exact depth \(s\) when \(4\mid U_0\). The Hudson–Williams 32nd-power criterion is the \(s=4\) representation-theoretic realization of this midpoint test.
+
 ## Application to the sign-locked pair
 
 In the opposite-sign residual, write
