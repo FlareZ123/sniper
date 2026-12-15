@@ -1,0 +1,38 @@
+name: Agent109 p12 support-four exact replay
+on:
+  push:
+    branches: [ci/agent109]
+    paths:
+      - '.github/workflows/agent109-support4-p12.yml'
+      - 'problems/unique-two-letter-subsequence-cover/sims/support4_p12_replay109.py'
+      - 'problems/unique-two-letter-subsequence-cover/sims/SupportP12109.lean'
+      - 'problems/unique-two-letter-subsequence-cover/im-results/support4-p12-agent109.md'
+      - 'problems/unique-two-letter-subsequence-cover/sims/support4_five_boundary109.py'
+      - 'problems/unique-two-letter-subsequence-cover/sims/support4_four_boundary109.cpp'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/unique-two-letter-subsequence-cover/sims/support4_p12_replay109.py
+            problems/unique-two-letter-subsequence-cover/sims/SupportP12109.lean
+            problems/unique-two-letter-subsequence-cover/sims/support4_five_boundary109.py
+            problems/unique-two-letter-subsequence-cover/sims/support4_four_boundary109.cpp
+          sparse-checkout-cone-mode: false
+      - run: python3 -u problems/unique-two-letter-subsequence-cover/sims/support4_p12_replay109.py
+      - name: Install pinned Lean
+        run: |
+          set -o pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict scalar kernel replay
+        run: |
+          set -o pipefail
+          lean --version
+          lean problems/unique-two-letter-subsequence-cover/sims/SupportP12109.lean | tee lean-output.txt
+          if grep -E 'sorryAx|warning:|error:' lean-output.txt; then exit 1; fi
