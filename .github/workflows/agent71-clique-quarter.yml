@@ -1,0 +1,40 @@
+name: Agent71 clique quarter scalar kernel certificate
+on:
+  push:
+    branches: [ci/agent71]
+    paths:
+      - '.github/workflows/agent71-clique-quarter.yml'
+      - 'problems/maghsoudi-miraftab-suda-approx-mpf/sims/CliqueQuarter71.tar.gz.b64'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/maghsoudi-miraftab-suda-approx-mpf/sims/CliqueQuarter71.tar.gz.b64
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Rebuild bounded certificate subtrees and final contradiction
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          base64 -d problems/maghsoudi-miraftab-suda-approx-mpf/sims/CliqueQuarter71.tar.gz.b64 > "$work/CliqueQuarter71.tar.gz"
+          cd "$work"
+          echo '93035510d215676acb0534cb22c14816f32cacdbbfcabc8001934edb124cb785  CliqueQuarter71.tar.gz' | sha256sum -c
+          tar xzf CliqueQuarter71.tar.gz
+          python3 clique_quarter_chunks_agent71.py
+          export LEAN_PATH="$PWD"
+          lean --trust=0 -o CliqueQuarterCore71.olean CliqueQuarterCore71.lean
+          for k in $(seq 1 8); do
+            lean --trust=0 -o "QuarterCert$k.olean" "QuarterCert$k.lean" | tee -a cases.txt
+          done
+          lean --trust=0 -o CliqueQuarterFinal71.olean CliqueQuarterFinal71.lean | tee final.txt
+          python3 -c 'import re; t=open("cases.txt").read()+open("final.txt").read(); a=re.findall(r"depends on axioms: \[([^\]]*)\]",t); assert len(a)==20; assert all(set(s.split(", ")) <= {"propext","Classical.choice","Quot.sound"} for s in a); print("AXIOM AUDIT PASS")'
