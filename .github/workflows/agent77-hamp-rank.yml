@@ -1,0 +1,49 @@
+name: Agent 77 sharp collision rank universal Lean theorem
+on:
+  push:
+    branches: ['ci/agent77']
+    paths:
+      - '.github/workflows/agent77-hamp-rank.yml'
+      - 'problems/random-sumset-fringe-tail/sims/HampRank77.lean.gz.b64'
+permissions:
+  contents: read
+jobs:
+  strict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/random-sumset-fringe-tail/sims/HampRank77.lean.gz.b64
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and separate leanchecker
+        run: |
+          test "$(git hash-object 'problems/random-sumset-fringe-tail/sims/HampRank77.lean.gz.b64')" = 99ce868a67451de1d1cb7cc3b4869cb6e20a7ca4
+          base64 -d 'problems/random-sumset-fringe-tail/sims/HampRank77.lean.gz.b64' | gzip -dc > "$RUNNER_TEMP/HampRank77.lean"
+          cd "$RUNNER_TEMP"
+          printf '%s  %s\n' 'ba50f268c74efec03aeaacc9e260af54a6963b81aa3d231f20f16b0085186cce' HampRank77.lean | sha256sum --check
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o HampRank77.olean HampRank77.lean | tee axioms77.log
+          LEAN_PATH="$RUNNER_TEMP" leanchecker HampRank77
+          python3 - <<'PY'
+          import re
+          lines = [s for s in open("axioms77.log") if "depends on axioms:" in s]
+          assert len(lines) == 11, lines
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for line in lines:
+              match = re.search(r"depends on axioms: \[(.*)\]", line)
+              assert match and set(map(str.strip, match[1].split(","))) <= allowed, line
+          print("PASS: universal literal collision rank bound; 11 strict declarations; separate leanchecker PASS")
+          PY
