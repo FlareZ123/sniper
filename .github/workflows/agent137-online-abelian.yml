@@ -1,0 +1,45 @@
+name: Agent137 online abelian Thue replay and cap regression
+on:
+  push:
+    branches: [ci/agent137]
+    paths:
+      - '.github/workflows/agent137-online-abelian.yml'
+      - 'problems/online-abelian-thue-game/sims/OnlineAbelian99.lean'
+      - 'problems/online-abelian-thue-game/sims/OnlineAbelian145.lean'
+      - 'problems/online-abelian-thue-game/sims/general-bounded-cap-agent137.py'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/online-abelian-thue-game/sims
+          sparse-checkout-cone-mode: false
+      - name: Explicit extremal constructions and near-balanced lemma regression
+        run: python3 problems/online-abelian-thue-game/sims/general-bounded-cap-agent137.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel compilation and replay of both independent proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          cd problems/online-abelian-thue-game/sims
+          for name in OnlineAbelian99 OnlineAbelian145; do
+            lean --trust=0 --error=hasSorry -o "$name.olean" "$name.lean" | tee "$RUNNER_TEMP/$name-kernel.txt"
+            LEAN_PATH=. leanchecker --verbose "$name"
+            ! grep -Eq 'sorryAx|declaration uses .sorry.' "$RUNNER_TEMP/$name-kernel.txt"
+          done
