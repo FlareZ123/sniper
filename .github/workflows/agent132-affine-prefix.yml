@@ -1,0 +1,33 @@
+name: Agent132 affine greedy prefix certificate
+on:
+  push:
+    branches:
+      - ci/agent132
+    paths:
+      - 'problems/affine-tictactoe-binary-three/sims/affine_prefix_agent132.cpp'
+      - 'problems/affine-tictactoe-binary-three/sims/check_affine_prefix_agent132.py'
+      - '.github/workflows/agent132-affine-prefix.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate and independently verify the depth-two certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/affine-tictactoe-binary-three/sims
+          g++ -std=c++17 -O3 -Wall -Wextra affine_prefix_agent132.cpp -o /tmp/affine132
+          /tmp/affine132 2 /tmp/affine132-depth2.dag | tee /tmp/affine132-generation.txt
+          echo 'b4803bd473e13298abc5279dee6052510e17eb882f62b616ae8720fda31f3f78  /tmp/affine132-depth2.dag' | sha256sum --check
+          python3 check_affine_prefix_agent132.py /tmp/affine132-depth2.dag | tee /tmp/affine132-check.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: affine-prefix-agent132
+          path: |
+            /tmp/affine132-depth2.dag
+            /tmp/affine132-generation.txt
+            /tmp/affine132-check.txt
