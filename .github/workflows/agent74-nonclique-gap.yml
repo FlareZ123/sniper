@@ -1,0 +1,38 @@
+name: Agent74 nonclique connected-set gap
+on:
+  push:
+    branches:
+      - ci/agent74
+    paths:
+      - .github/workflows/agent74-nonclique-gap.yml
+      - problems/apollonian-connected-sets-minimum/sims/NoncliqueGap74.lean
+      - problems/apollonian-connected-sets-minimum/sims/nonclique_gap74.py
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm exact tested revision and source blobs
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git hash-object problems/apollonian-connected-sets-minimum/sims/NoncliqueGap74.lean)" = "9078cdd4f620932808262d2b88be57a093121d01"
+          test "$(git hash-object problems/apollonian-connected-sets-minimum/sims/nonclique_gap74.py)" = "93fdb0354abb850e08b725c7ff10cf2214c26691"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact graph-injection checks
+        run: python problems/apollonian-connected-sets-minimum/sims/nonclique_gap74.py
+      - name: Install pinned Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check graph reachability and arithmetic lemmas
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/apollonian-connected-sets-minimum/sims/NoncliqueGap74.lean
