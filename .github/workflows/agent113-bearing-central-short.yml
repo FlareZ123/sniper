@@ -1,0 +1,21 @@
+name: Agent 113 central-shorter rank-two regression
+on:
+  push:
+    branches:
+      - ci/agent113
+    paths:
+      - 'problems/geodetic-bearing-tree-isomorphism/sims/central_short_cycle113.py'
+      - '.github/workflows/agent113-bearing-central-short.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact length-order and farthest-card decoder
+        run: |
+          git rev-parse HEAD
+          git hash-object problems/geodetic-bearing-tree-isomorphism/sims/central_short_cycle113.py
+          python3 problems/geodetic-bearing-tree-isomorphism/sims/central_short_cycle113.py
