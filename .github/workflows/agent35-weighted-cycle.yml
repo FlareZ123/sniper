@@ -1,0 +1,24 @@
+name: Agent35 weighted and repeated cycle exact certificates
+on:
+  push:
+    branches:
+      - ci/agent35
+    paths:
+      - 'problems/long-cycle-eulerian-interlacing/sims/check_weighted_interlacing35.py'
+      - 'problems/long-cycle-eulerian-interlacing/sims/check_repeated_cycles35.py'
+      - '.github/workflows/agent35-weighted-cycle.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/long-cycle-eulerian-interlacing/sims
+      - name: Exact rational universal margins
+        run: python3 problems/long-cycle-eulerian-interlacing/sims/check_weighted_interlacing35.py
+      - name: Exact Sturm and Newton certificates
+        run: python3 problems/long-cycle-eulerian-interlacing/sims/check_repeated_cycles35.py
