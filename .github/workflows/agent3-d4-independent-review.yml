@@ -51,3 +51,4 @@ jobs:
           set -euxo pipefail
           lean --trust=0 -DwarningAsError=true -o ArithmeticSchatten3.olean ArithmeticSchatten3.lean
           lean --trust=0 -DwarningAsError=true -o ArithmeticGauge49.olean ArithmeticGauge49.lean
+          lean --trust=0 -DwarningAsError=true -o PowerProfileAlgebra3.olean PowerProfileAlgebra3.lean
