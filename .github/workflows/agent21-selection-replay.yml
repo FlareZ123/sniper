@@ -1,0 +1,13 @@
+name: Agent21 exact selection-aware replay
+on:
+  push:
+    branches: [ci/agent21]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay selection-aware Laurent and Bezout certificates
+        run: python3 problems/davenport-c6-rank4/sims/skew_three_values_selection_agent21.py
