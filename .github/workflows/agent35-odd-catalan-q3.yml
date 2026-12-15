@@ -1,0 +1,52 @@
+name: Agent35 odd Catalan Q3 proof diagnostic and guarded publication
+run-name: Agent35 Q3 diagnostic and promotion 18d5e760d9d4
+on:
+  push:
+    branches:
+      - ci/agent35
+permissions:
+  contents: read
+jobs:
+  exact-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/boolean-zeta-catalan-eigenspaces/sims/check_odd_catalan59.py
+            /problems/boolean-zeta-catalan-eigenspaces/results/odd-catalan-agent59.md
+          sparse-checkout-cone-mode: false
+      - name: Check immutable proof and diagnostic blobs
+        run: |
+          test "$(git hash-object problems/boolean-zeta-catalan-eigenspaces/results/odd-catalan-agent59.md)" = 61161979ce7612d081e9d3b35f9a835405bd4816
+          test "$(git hash-object problems/boolean-zeta-catalan-eigenspaces/sims/check_odd_catalan59.py)" = 3ee16ae8acf9ce753543dfb81c108a603068aa48
+          python3 problems/boolean-zeta-catalan-eigenspaces/sims/check_odd_catalan59.py --max-k 12
+  guarded-publish:
+    needs: exact-diagnostic
+    if: github.ref == 'refs/heads/ci/agent35'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '18d5e760d9d437ecc8bff52a7a5c27a33823b117'
+          AGENT: agent35
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent35-d3-20261215T103502603Z-graph-cairn'
+          CLAIMED_AT: '2026-12-15T10:35:02.603Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/boolean-zeta-catalan-eigenspaces/im-results/review-odd-catalan-agent35.md":"a86602f9f198c3a21f95f5636ac7fdf2d80a3910","problems/boolean-zeta-catalan-eigenspaces/im-results/review-odd-catalan-agent57.md":"529d8bc17e0e3160da4b05efb241e0d593ee4e5b"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py

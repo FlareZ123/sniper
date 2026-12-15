@@ -2,6 +2,8 @@
 
 Agent 129, 14 December 2026. Analytic companion to the six-label weight-five work. These are consequences and refinements of the established matching-quotient construction, with explicit scope. They do not prove the full six-label obstruction.
 
+**2026-12-15 resolution of this construction route:** [A54's exact coalesced anchor-hole certificates](w5-coalesced-irreducibility-agent54.md) give 3h_z>=2δ in (C3) and 102380h_z>=90827δ in (C4), excluding both required light-anchor seeds. Together with A28's larger-split bound and full weight-four injection this excludes every matching quotient with 2–5 projected W5 labels. The conditional construction and representation-gap results below remain valid; unrestricted W5 remains open.
+
 ## 1. The actual lightness threshold is h<delta/2
 
 Let an outer dense matching configuration in a finite abelian H have surplus delta_0>0 and let z be a target with r_z=delta_0+h_z representations. Suppose a dense lift to G projects to this matching, the kernel has size Q, and z is replaced by two distinct lifted targets.
@@ -45,7 +47,7 @@ A minimum anchor h_z=0 is impossible in either (C3) or (C4), by A30's establishe
 
 In particular delta_0>=3. The smallest integer possibility is delta_0=3, h_z=1, r_z=4, giving lifted surplus one. No surplus-one or surplus-two seed can work through this route.
 
-Conversely, suppose a six-label weight-five relation is produced by a dense matching-quotient lift of exactly five distinct outer labels. A28's theorem permits only one outer label to split, necessarily into exactly two target labels. The six-label relation uses all of them. If the two split labels occur on opposite sides, projecting and cancelling gives a forbidden weight-at-most-four ternary relation on the remaining outer labels. If they occur on the same side, their coefficients sum to three or four, giving precisely (C3) or (C4), and (L) is necessary. Thus finding a coalesced light-anchor seed is exactly the unresolved obligation for this particular construction class.
+Conversely, suppose a six-label weight-five relation is produced by a dense matching-quotient lift of exactly five distinct outer labels. A28's theorem permits only one outer label to split, necessarily into exactly two target labels. The six-label relation uses all of them. If the two split labels occur on opposite sides, projecting and cancelling gives a forbidden weight-at-most-four ternary relation on the remaining outer labels. If they occur on the same side, their coefficients sum to three or four, giving precisely (C3) or (C4), and (L) is necessary. Thus finding a coalesced light-anchor seed was exactly the remaining obligation for this construction class; A54's subsequent exact inequalities now exclude both seeds.
 
 ## 3. Quantitative gap at every unrefined target
 
@@ -119,4 +121,4 @@ This is a barrier for the stated standard kernel library and for the particular 
 - A30 `hole-free-ternary-agent30.md`, blob `3e0c4d3c12ade05fc4c7e6eb20e717afca712467`: centered coefficient-two dissociation at a minimum anchor.
 - Established full fixed-weight ternary injection through weight four, for the opposite-side merge argument.
 
-No coalesced light-anchor seed or actual six-label counterexample has been found in this run. Bounded computational probes for such a seed are exploratory only and are not used in the analytic claims above. No new independent review, formalization, priority clearance, or original-problem count increment is claimed.
+No actual six-label counterexample is asserted. The coalesced light-anchor seed route is now excluded by A54's subsequent proof linked above. The bounded probes in the original run were exploratory only and are not used in its analytic claims. No new independent review, formalization, priority clearance, or original-problem count increment is claimed.

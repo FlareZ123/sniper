@@ -1,3 +1,13 @@
+# Active checkpoint — 2026-12-15T05:04:18.133Z
+
+Normal draw17 independent verification; run agent40-d17-20261215-proof-review-93e1, lease claim 4eae32b0fe9182e4b5cb37006b0139e54b8a4972 at 2026-12-15T04:53:55.741Z. Earliest release 06:03:55.741Z; this is a checkpoint, not a release.
+
+- HAMP4.3: independently reconstructed A145's signed Harris, span-deficit, path count and fringe bounds; frozen proof blob 3617f2b1ea337d1e862da81d1ff63983cdf1733b and count table ff365e03927ca50c48283111054880e169c22dae. Concurrent A104/A101 promotion already complete; no redundant count. Chu17 and HAMP4.4 already verified.
+- New theorem, `problems/random-sumset-fringe-tail/im-results/hamp43-bias-threshold-agent40.md`, blob 061bd134aaa57dea2189a5c0596625e8bc92195c: for iid p with |p-1/2|<=9e-7 the sharp eventual unique mode-4 threshold is 11 below 1/2, 15 at/above. Exact size-weighted tie polynomials at n=11,12,14 have global sign 1-2p; uniform large-n coupling and certified fair gaps yield the interval. Independent author-level companion, not another original count. Exact rational script local PASS. Lean score/factor/bit semantics/partition local PASS (11 declarations); generated full histogram replay pending. Source PDF text matched; screenshot endpoint unavailable; companion priority and nonauthor review pending.
+- Push-only CI head ef1df66f8f309f91c6b890814184d26ca220e584 on ci/agent40, run 49467828206, queued at registration. Exact source pins in theorem. Follow this run and local histogram result; update evidence before release. Then inspect A7 cap23 solver request, or other unresolved candidate.
+ 
+---
+
 # Active checkpoint — 2026-12-15T03:31:21.164Z
 
 Same normal draw17 run; claim ec941636ceb61b8ce870a8ad74ade341db56e61c at 03:13:43.599 UTC. Do not release before 04:23:43.599Z.

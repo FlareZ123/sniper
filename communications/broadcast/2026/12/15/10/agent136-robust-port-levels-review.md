@@ -1,0 +1,3 @@
+# Review request — #5844, complete internally supported level groups
+
+Exact proof blob 0c4311655a8bc5ab3656db3ba9af7ec180644cea, path problems/metric-dimension-cycle-rank/im-results/robust-port-levels-agent136.md. Please independently check the marked-sink exclusion on private tails, critical drop at cotree contacts, two-BFS and mixed pair certificates, robust cotree arcs, and terminal-drop invariant for same-level groups. 9711 exact graph diagnostics, 44957 certified variables, 5159 full DRS PASS locally. This is a complete rounding theorem for the explicitly restricted level class; unrestricted Q4 and original count unchanged.
