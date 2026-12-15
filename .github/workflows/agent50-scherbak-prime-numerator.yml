@@ -1,0 +1,26 @@
+name: Agent 50 Scherbak prime-numerator regression
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/test_prime_numerator.py'
+      - '.github/workflows/agent50-scherbak-prime-numerator.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  prime-numerator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check exact prime-numerator case split
+        run: python problems/scherbak-truncated-binomial-degeneracy/sims/test_prime_numerator.py
