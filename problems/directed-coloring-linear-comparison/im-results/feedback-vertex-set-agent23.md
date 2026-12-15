@@ -81,6 +81,10 @@ k+1=1+|I_1|+|I_2|
 
 Hence M≥ceil(log_2(k+2)). This holds for every ordering \sigma, and the chosen orientation is one of those in the graph-level maximum. Since k was arbitrary in 1,...,D, all stated radius bounds follow.
 
+## Explicit connected witnesses for each fixed t
+
+For integers t≥0 and n≥1, take a path v_0v_1...v_n and attach t pairwise vertex-disjoint triangles by a single bridge from v_0 to one designated vertex of each triangle. The t triangles are vertex-disjoint cycles, so every feedback vertex set has size at least t; deleting one vertex from each triangle leaves a tree, so the feedback vertex number is exactly t. The graph is connected and has diameter n+2 when t≥1 (and n when t=0). Thus this explicit family has fixed feedback vertex number t and unbounded diameter, with one-sided weak parameter at most t+1 and two-sided weak parameter at radius D at least ceil(log2(D+2)).
+
 ## Cycle-rank corollary
 
 For each connected component C, let \(\mu(C)=|E(C)|-|V(C)|+1\) be its cyclomatic number. Choose a spanning tree T_C. There are exactly \(\mu(C)\) non-tree edges; choose one endpoint from each and let S_C be the set of chosen endpoints. Then \(|S_C|\le\mu(C)\), and every non-tree edge meets S_C. Consequently C-S_C is a subgraph of T_C and is a forest. Thus the theorem also gives
