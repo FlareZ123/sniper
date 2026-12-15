@@ -1,0 +1,58 @@
+name: Agent10 cyclotomic closure and primitive coefficients
+on:
+  push:
+    branches: ['ci/agent10']
+    paths:
+      - 'problems/homomorphism-p-rank-divisibility/sims/CyclotomicClosure81_10.lean'
+      - '.github/workflows/agent10-cyclotomic-closure81.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/homomorphism-p-rank-divisibility/sims/CyclotomicClosure81_10.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay strict Lean certificate and audit axioms
+        run: |
+          set -euxo pipefail
+          mkdir -p result
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/homomorphism-p-rank-divisibility/sims/CyclotomicClosure81_10.lean' | tee result/kernel.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          expected={'high_character_exponent','normal_remainder_exponent','high_sum_fraction','plane_exponent','plane_sum_fraction','core_linear_relevant','core_quadratic','window','primitive_exponent'}
+          observed=set()
+          for line in Path('result/kernel.log').read_text().splitlines():
+              m=re.fullmatch(r"'CyclotomicClosure81_10\.(\w+)' (?:depends on axioms: \[(.*)\]|does not depend on any axioms)",line)
+              assert m,line
+              name,axioms=m.groups()
+              assert name not in observed
+              assert set(filter(None,(axioms or '').split(', '))) <= {'propext','Classical.choice','Quot.sound'},line
+              observed.add(name)
+          assert observed==expected,(observed,expected)
+          print('PASS: all nine declarations, standard axioms only')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cyclotomic-closure81-kernel
+          path: result/
+          retention-days: 30
