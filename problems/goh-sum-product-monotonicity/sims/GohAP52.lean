@@ -53,3 +53,8 @@ theorem goh_five_aggregate (P C : Int)
 
 #print axioms goh_five_consecutive
 #print axioms goh_five_aggregate
+
+theorem goh_six_near_cardinal : cardinal52 32 65 6 144324867649 = 4285885890268 := by decide
+theorem goh_six_near_next : cardinal52 32 65 6 144324867650 = 4285885890270 := by decide
+#print axioms goh_six_near_cardinal
+#print axioms goh_six_near_next
