@@ -1,4 +1,4 @@
-name: Agent 78 lower caps with four certified literal exclusions
+name: Agent 78 search for genuine rank-two obstructions
 on:
   push:
     branches:
@@ -6,17 +6,27 @@ on:
 permissions:
   contents: read
 jobs:
-  explore:
+  ud:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     strategy:
       fail-fast: false
       matrix:
-        rank: [2, 3, 4, 5]
+        length: [7, 8, 9, 10, 11, 12, 14, 16]
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            /problems/weighted-prefix-cardinality/sims/bayonet_bounded_rank78.py
+            /problems/weighted-prefix-cardinality/sims/bayonet_shifted_ud78.py
           sparse-checkout-cone-mode: false
-      - run: python3 problems/weighted-prefix-cardinality/sims/bayonet_bounded_rank78.py ${{ matrix.rank }} 30 0,2,1,1,2 0,2,1,1,1,2 0,2,1,0,3
+      - run: |
+          python3 -c "import ctypes; ctypes.CDLL('libz3.so.4')" || (sudo apt-get update && sudo apt-get install -y libz3-4)
+          python3 - <<'PY'
+          import sys
+          sys.path.insert(0,"problems/weighted-prefix-cardinality/sims")
+          from bayonet_shifted_ud78 import fixed
+          p=[0,2]+[1]*(${{ matrix.length }}-3)+[2]
+          for m in range(0,5):
+              out=fixed(m,p,30000)
+              if out=="sat":break
+          PY
