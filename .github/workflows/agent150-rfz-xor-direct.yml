@@ -1,4 +1,4 @@
-name: Agent150 RFZ literal XOR count
+name: Agent150 RFZ fixed-operation literal XOR count
 on:
   push:
     branches: [ci/agent150]
@@ -6,6 +6,8 @@ on:
       - 'problems/rfz-xor-interval-count/sims/XorCount.lean'
       - 'problems/rfz-xor-interval-count/sims/XorDirect150.lean'
       - 'problems/rfz-xor-interval-count/sims/check_upper_agent150.py'
+      - 'problems/rfz-xor-interval-count/sims/XorClosed150.lean'
+      - 'problems/rfz-xor-interval-count/sims/check_closed_agent150.py'
       - '.github/workflows/agent150-rfz-xor-direct.yml'
 permissions:
   contents: read
@@ -34,8 +36,11 @@ jobs:
           test "$(git hash-object XorCount.lean)" = 748d9715edab2500e64c242e04f01ad6e22896cf
           test "$(git hash-object XorDirect150.lean)" = 7654fb6553a64498473ef93181a4b6e93a4513b7
           test "$(git hash-object check_upper_agent150.py)" = 356fdbf3b98b051a6c85fcfd2be14d5d51e077a2
-          for m in XorCount XorDirect150; do
+          test "$(git hash-object XorClosed150.lean)" = 2267862688cf0ad5942d3a894aea46e78f35bf69
+          test "$(git hash-object check_closed_agent150.py)" = 1ec36d4a805ce9e6df0eead64d41ac948a833b12
+          export LEAN_PATH="$PWD"
+          for m in XorCount XorDirect150 XorClosed150; do
             lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$m.olean" "$m.lean"
             LEAN_PATH="$PWD" leanchecker "$m"
           done
-          python3 check_upper_agent150.py
+          python3 check_closed_agent150.py
