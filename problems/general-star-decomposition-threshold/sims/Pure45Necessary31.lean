@@ -4,7 +4,7 @@ import Std
 If each right vertex keeps exactly two of its five incidences, then the omitted
 incidences have right degree three and left degree in {0,1,4}.  The number of
 left vertices omitted four times is consequently at least 7/12 of the right
-side size when 4|L|=5|R|.
+side size when |L|=5|R|/4.
 -/
 namespace Pure45Necessary31
 
@@ -54,7 +54,45 @@ theorem four_omission_vertices_lower_bound
   have hcount := count_one_four_le_length xs
   omega
 
-/-- If 4|L|=5|R|, at least 7|R|/12 left vertices are omitted four times. -/
+/-- With the biregular identity 4|L|=5|R|, the inactive-left lower bound. -/
+theorem sum_le_two_length_add_count_three (xs : List Nat)
+    (hvals : ∀ x, x ∈ xs → x ≤ 3) :
+    sumNat xs ≤ 2 * xs.length + countVal 3 xs := by
+  induction xs with
+  | nil => simp [sumNat, countVal]
+  | cons x xs ih =>
+      have hx := hvals x (by simp)
+      have htail : ∀ y, y ∈ xs → y ≤ 3 := by
+        intro y hy
+        exact hvals y (by simp [hy])
+      have hi := ih htail
+      simp only [sumNat, countVal, List.length_cons]
+      by_cases h3 : x = 3
+      · simp [h3]
+        omega
+      · simp [h3]
+        omega
+
+/-- If the mean A-incidence is at least 7/3, at least one third of
+right neighborhoods contain exactly three vertices of A. -/
+theorem saturated_right_vertices_density
+    (xs : List Nat)
+    (hvals : ∀ x, x ∈ xs → x ≤ 3)
+    (hdensity : 3 * sumNat xs ≥ 7 * xs.length) :
+    3 * countVal 3 xs ≥ xs.length := by
+  have hbound := sum_le_two_length_add_count_three xs hvals
+  omega
+
+theorem factor_saturated_right_count
+    (xs : List Nat) (a : Nat)
+    (hvals : ∀ x, x ∈ xs → x ≤ 3)
+    (hsum : sumNat xs = 4 * a)
+    (hdensity : 12 * a ≥ 7 * xs.length) :
+    3 * countVal 3 xs ≥ xs.length := by
+  apply saturated_right_vertices_density xs hvals
+  rw [hsum]
+  omega
+
 theorem four_omission_vertices_density
     (xs : List Nat) (r : Nat)
     (hvals : ∀ x, x ∈ xs → x = 0 ∨ x = 1 ∨ x = 4)
