@@ -1,0 +1,32 @@
+name: Agent129 pair-free joint support
+on:
+  push:
+    branches:
+      - ci/agent129
+    paths:
+      - 'problems/davenport-c6-rank5/sims/pairfree_joint129.cpp'
+      - '.github/workflows/agent129-pairfree-joint.yml'
+permissions:
+  contents: read
+jobs:
+  exact-enumeration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build exact checker
+        run: g++ -O3 -std=c++17 problems/davenport-c6-rank5/sims/pairfree_joint129.cpp -o /tmp/pairfree-joint129
+      - name: Replay all signatures and joint exclusions
+        shell: bash
+        run: |
+          set -euo pipefail
+          /tmp/pairfree-joint129 100000 2>&1 | tee pairfree-joint129.log
+          grep -Fx 'SUMMARY local 34746750 28195002 cases 0 3588 64702 global 0 67 5887 pairs 2838381' pairfree-joint129.log
+          test "$(grep -c '^EXCLUDED ' pairfree-joint129.log)" -eq 67
+      - name: Preserve exact transcript
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent129-pairfree-joint-result
+          path: pairfree-joint129.log
+          if-no-files-found: warn
