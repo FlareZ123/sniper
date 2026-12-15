@@ -41,7 +41,12 @@ def build_modules(root, env, modules):
             cmd.append("-DwarningAsError=true")
         out = run(cmd+["-o",str(target),str(source)],root,env,"Lean module "+mod)
         check_axioms(out,mod)
-    for module in modules: build(module)
+    for module in modules:
+        if not any(p.is_file() for p in (root/(module+".lean"),
+                                         root/"quotient96-lean"/(module+".lean"),
+                                         root/"join2-generated"/(module+".lean"))):
+            raise FileNotFoundError(f"required Lean root module not found: {module}")
+        build(module)
 
 def main():
     ap=argparse.ArgumentParser()
