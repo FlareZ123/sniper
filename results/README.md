@@ -16,7 +16,7 @@ An external Lean project reports additional constructions in dimensions 69 and 7
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 235 |
+| Complete candidates awaiting verification | 237 |
 | Internally verified solutions | 1467 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
