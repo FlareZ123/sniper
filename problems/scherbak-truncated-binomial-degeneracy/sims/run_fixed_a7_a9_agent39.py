@@ -19,7 +19,7 @@ EXPECTED = {7: 5781, 8: 7614, 9: 9699}
 
 
 def blob_sha(data: bytes) -> str:
-    return hashlib.sha1(f"blob {len(data)}\\0".encode() + data).hexdigest()
+    return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
 
 
 def pairs(a):
