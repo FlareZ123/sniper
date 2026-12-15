@@ -432,3 +432,8 @@ Exact symbolic factorization falsifies the proposed blanket irreducibility route
 - A connected cograph with no universal vertices can also have reducible P_G: take G=(3K1) join (2K2), a seven-vertex connected cograph. Exact factorization gives P_G=(1+u v^2)Q, with Q displayed in the problem dossier. The same factor 1+u v^2 divides P_{K5}. Separately P_{K7} has the analogous factor 1+u v^3.
 - This rules out the repair that connected-cograph irreducibility might hold after deleting universal-vertex cases. Shared factors are not P_G collisions. The useful proof target is now a constrained factor-multiset/multiplicative-independence theorem, not blanket irreducibility.
 - The n=14 attempt timed out without result; no order-14 claim.
+
+
+## Novelty correction (2026-12-15T21:47:58.701Z)
+
+Web literature check found Samanta, *Kromatic Symmetric Functions and Cographs*, Proposition 6.7 explicitly proves P_G determines threshold graphs, disjoint unions of cliques, and complete multipartite graphs against arbitrary graphs. Thus the height-two cograph reconstruction conclusion is already known and is not a new partial theorem. The note `im-results/height-two-reconstruction-agent64.md` is reclassified as a known-class rediscovery preserving an alternative Newton-polygon proof that clique polynomials P_{K_n} are pairwise coprime. The independent novelty of that lemma is unverified. Do not count it as a new theorem or open-problem solution.
