@@ -1,0 +1,54 @@
+name: Organizer packing four exact replay
+on:
+  push:
+    branches: [ci/organizer]
+    paths:
+      - '.github/workflows/organizer-packing-four.yml'
+      - 'problems/property-o-packing/sims/organizer/PackingDegree.lean'
+      - 'problems/property-o-packing/sims/organizer/check_packing.cpp'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/property-o-packing/sims/organizer/PackingDegree.lean
+            /problems/property-o-packing/sims/organizer/check_packing.cpp
+          sparse-checkout-cone-mode: false
+      - name: Verify the exact replay inputs
+        run: |
+          test "$(git hash-object problems/property-o-packing/sims/organizer/PackingDegree.lean)" = b0c67d19c22a5d76eafd95581859cc9fa57c3140
+          test "$(git hash-object problems/property-o-packing/sims/organizer/check_packing.cpp)" = 9750804b13b43bac0efea3ce77f02be8d8bef733
+      - name: Independent exhaustive clique computation
+        run: |
+          g++ -std=c++20 -O3 -Wall -Wextra -Werror problems/property-o-packing/sims/organizer/check_packing.cpp -o "$RUNNER_TEMP/packing"
+          "$RUNNER_TEMP/packing" | tee "$RUNNER_TEMP/packing.log"
+          grep -Fx 'ordered_edges=1680 vertices=752 adjacency_edges=124716 target=12 exists=0 nodes=998313' "$RUNNER_TEMP/packing.log"
+          grep -Fx 'target=11 exists=1 nodes=32' "$RUNNER_TEMP/packing.log"
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check arithmetic, witness and clique pruning
+        run: |
+          lean --version
+          cp problems/property-o-packing/sims/organizer/PackingDegree.lean "$RUNNER_TEMP/PackingDegree.lean"
+          cd "$RUNNER_TEMP"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o PackingDegree.olean PackingDegree.lean | tee packing-lean.log
+          LEAN_PATH="$PWD" leanchecker PackingDegree
+          grep -Fx "'PackingDegree.atMostEight' depends on axioms: [propext, Quot.sound]" packing-lean.log
+          grep -Fx "'PackingWitness.witness_size' does not depend on any axioms" packing-lean.log
+          grep -Fx "'PackingWitness.witness_valid' does not depend on any axioms" packing-lean.log
+          grep -Fx "'PackingWitness.witness_pairwise' does not depend on any axioms" packing-lean.log
+          grep -Fx "'PackingWitness.witness_distinct_supports' depends on axioms: [propext, Classical.choice, Quot.sound]" packing-lean.log
+          grep -Fx "'PackingWitness.witness_no_common_order' depends on axioms: [propext, Classical.choice, Quot.sound]" packing-lean.log
+          grep -Fx "'CliquePrune.clique_le_colors' depends on axioms: [propext, Classical.choice, Quot.sound]" packing-lean.log
