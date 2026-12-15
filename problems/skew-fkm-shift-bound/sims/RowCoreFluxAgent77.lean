@@ -195,4 +195,83 @@ theorem exceptional_s_eq_c_right_patch_budget (K : Nat) (hK : 32 <= K) :
       _ = Du*Mv := by rw [hsplit]; grind
   simpa [Du,Mv,un,vn,Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm] using hfinal
 
+
+/-- Cleared-denominator middle cancellation at the left s=c patch edge. -/
+theorem left_patch_middle_numerator (c : Nat) (hc : 3 <= c) :
+    (c*(c-1)-2) + (c*(c-1)+2) = 2*c*(c-1) := by omega
+
+/-- Cleared-denominator middle cancellation at the right s=c patch edge. -/
+theorem right_patch_middle_numerator (K : Nat) (hK : 2 <= K) :
+    K*K+(K-2)+(K*K-K+2) = 2*K*K := by omega
+
+/-- Scalar inequality used after the singleton mass-ratio estimate. -/
+theorem singleton_ratio_scalar_bound (K : Nat) (hK : 32 <= K) :
+    2*(K+1)*(K+1) <= 3*K*(K-1) := by
+  have hK7 : 1 <= K-7 := by omega
+  have hmul : K <= K*(K-7) := by
+    calc
+      K = K*1 := by omega
+      _ <= K*(K-7) := Nat.mul_le_mul_left K hK7
+  have hprod : 2 <= K*(K-7) := by omega
+  have hiden : 2*(K+1)*(K+1)+K*(K-7) = 3*K*(K-1)+2 := by grind
+  omega
+
+/-- Scalar inequality used after the adjacent-pair constant-coefficient estimate. -/
+theorem pair_ratio_scalar_bound (K : Nat) (hK : 32 <= K) :
+    4*(K+1)*(K+1) <= 3*(2*K+1)*(K-1) := by
+  have hK6 : 1 <= K-6 := by omega
+  have h2K : 1 <= 2*K+1 := by omega
+  have hprod : 1 <= (K-6)*(2*K+1) := by
+    have h := Nat.mul_le_mul hK6 h2K
+    simpa using h
+  have hiden : 4*(K+1)*(K+1)+(K-6)*(2*K+1)
+      = 3*(2*K+1)*(K-1)+1 := by grind
+  omega
+
+/-- Scalar inequality used for the adjacent-pair quadratic coefficient. -/
+theorem pair_quadratic_scalar_bound (K : Nat) (hK : 32 <= K) :
+    4*(K+1) <= 3*(2*K+1) := by omega
+
+/-- The mass-ratio denominator dominates the factor needed for the singleton comparison. -/
+theorem singleton_mass_ratio_denominator_bound (K x k m : Nat)
+    (hK : 32 <= K) (hkx : k+x=K) (hk : 1 <= k) (hm : m <= x) :
+    2*K*K*(K-1) <= (x+1)*(K*K-K+2*x+2)*(2*K-x-m) := by
+  have hKsub : K*(K-1)=K*K-K := by
+    rw [Nat.mul_sub_left_distrib]
+    simp
+  have hM : K*(K-1) <= K*K-K+2*x+2 := by
+    rw [← hKsub]
+    omega
+  have hA : 2*k <= 2*K-x-m := by
+    rw [← hkx]
+    omega
+  have hxle : x <= x*k := by
+    calc
+      x = x*1 := by omega
+      _ <= x*k := Nat.mul_le_mul_left x hk
+  have hprod : K <= k*(x+1) := by
+    rw [← hkx, Nat.mul_add]
+    have hxle' : x <= k*x := by simpa [Nat.mul_comm] using hxle
+    omega
+  have hbig := Nat.mul_le_mul_left (2*K*(K-1)) hprod
+  have hbig' : 2*K*K*(K-1) <= (x+1)*(K*(K-1))*(2*k) := by
+    simpa [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm] using hbig
+  have hprod2 := Nat.mul_le_mul hM hA
+  have hprod3 := Nat.mul_le_mul_left (x+1) hprod2
+  have hprod4 : (x+1)*(K*(K-1))*(2*k)
+      <= (x+1)*(K*K-K+2*x+2)*(2*K-x-m) := by
+    simpa [Nat.mul_assoc] using hprod3
+  exact Nat.le_trans hbig' hprod4
+
+/-- Lower bound on the pair-edge denominator in the common-support regime. -/
+theorem pair_weight_denominator_bound (K k s : Nat)
+    (hk : k+2 <= K) (hs : k+2 <= s) :
+    2*K+1 <= (K+s+1)*(K-k) := by
+  have hden : K+k+2 <= K+s+1 := by omega
+  have hmul := Nat.mul_le_mul_right (K-k) hden
+  have hfactor : (K+k+2)*(K-k)
+      = 2*K+1+(K-k-1)*(K+k+1) := by grind
+  have hbase : 2*K+1 <= (K+k+2)*(K-k) := by omega
+  exact Nat.le_trans hbase (by simpa using hmul)
+
 end RowCoreFluxAgent77
