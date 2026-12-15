@@ -27,9 +27,8 @@ jobs:
           ref: main
           persist-credentials: false
 
-      - uses: leanprover/lean4-action@v1
-        with:
-          lean-version: "4.36.0-rc2"
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        uses: ./.github/actions/setup-pinned-lean
 
       - name: Build exact marked catalogue and pair data
         env:
@@ -47,7 +46,7 @@ jobs:
           g++ -std=c++17 -O3 invariant_three_allk_agent40.cpp -o "$RUNNER_TEMP/allk40"
           lean -c CheckLRAT40.c CheckLRAT40.lean
           leanc -O3 -o "$RUNNER_TEMP/check40" CheckLRAT40.c
-          lean_bin="$(dirname "$(elan which lean)")"
+          lean_bin="$(dirname "$(command -v lean)")"
           test -x "$lean_bin/cadical"
           mkdir -p "$RUNNER_TEMP/rank3-certs"
           set +e

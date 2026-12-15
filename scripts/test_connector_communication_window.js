@@ -50,6 +50,9 @@ async function runTests(broadcastPath, communicationWindow, mailboxPath) {
   eq(r.rows.map(x=>x.path.split("/").pop()),["a-review.md","b-review.md"]);
   eq(r.page.nextOffset,2); eq(r.skippedCount,2); eq(r.obsoleteRoots,["broadcast","broadcasts"]);
   eq(r.dayLayout.map(g=>[g.path,g.exists,g.markdownCount,g.examples.map(e=>e.blob)]),[["communications/broadcast/2026/12/01",true,2,[h(134),h(133)]],["communications/broadcast/2026/11/30",true,1,[h(132)]]]);
+  eq(r.legacyFlatLayout,{path:"communications/broadcast",directEntries:3,markdownCount:1,
+    contentsLimit:1000,remainingBeforeLimit:997,filenameWindowCount:0,sameBlobInBucketCount:0,
+    occupiedBasenameCount:0,notFoundInBucketCount:0,examples:[]});
   eq(r.rootLayout.unexpectedCount,3); eq(r.rootLayout.examples.map(e=>e.path),["communications/stray-c5-review.md","communications/not-message.txt","communications/unexpected"]);
   eq(calls.filter(u=>u.endsWith("/git/trees/"+h(4))).length,1);
   eq(calls.some(u=>u.includes("recursive")),false);
@@ -137,6 +140,33 @@ async function runTests(broadcastPath, communicationWindow, mailboxPath) {
   entries[h(1)] = [dir("communications",2),msg("broadcast",119)];
   await rejects(()=>communicationWindow({scope:"misrouted-flat"},client,()=>now),"Expected directory at broadcast");
   entries[h(1)] = [dir("communications",2),dir("broadcasts",99),dir("broadcast",30)];
+  // Legacy flat-growth diagnostics detect recent routing clues across UTC
+  // midnight without changing selected rows, terms or request count.
+  const savedFlat = entries[h(3)], savedCurrent = entries[h(10)];
+  const currentName = "2026-12-01T000200Z_current-review.md";
+  const previousName = "20261130T235959123Z_previous-review.md";
+  const duplicateName = "20261201T0000Z_duplicate-review.md";
+  const occupiedName = "20261201T0001Z_occupied-review.md";
+  entries[h(3)] = [...savedFlat,msg(currentName,201),msg(previousName,202),msg(duplicateName,203),msg(occupiedName,204),
+    msg("20261201T0005_no-Z.md",205),msg("20261201_date-only.md",206),msg("2026-1201T0000Z_mixed-date.md",207),
+    msg("2026-12-01T0002Z_symlink.md",208,"120000"),msg("20261201T2400Z_bad-clock.md",209),
+    msg("20261129T2300Z_old.md",210)];
+  entries[h(10)] = [...savedCurrent,msg("different-basename.md",203),msg(occupiedName,211)];
+  const routing = await communicationWindow({terms:["never-match"]},client,()=>now);
+  eq(routing.rows,[]);
+  eq(routing.legacyFlatLayout,{path:"communications/broadcast",directEntries:13,markdownCount:10,
+    contentsLimit:1000,remainingBeforeLimit:987,filenameWindowCount:4,sameBlobInBucketCount:1,
+    occupiedBasenameCount:1,notFoundInBucketCount:2,
+    examples:[{path:"communications/broadcast/"+currentName,blob:h(201),suggestedBucket:"communications/broadcast/2026/12/01/00",state:"not-found-in-bucket"},
+    {path:"communications/broadcast/"+previousName,blob:h(202),suggestedBucket:"communications/broadcast/2026/11/30/23",state:"not-found-in-bucket"},
+    {path:"communications/broadcast/"+occupiedName,blob:h(204),suggestedBucket:"communications/broadcast/2026/12/01/00",state:"basename-occupied",occupiedBlob:h(211)}]});
+  entries[h(10)] = savedCurrent;
+  entries[h(3)] = [...savedFlat,...Array.from({length:1100},(_,i)=>msg("historic"+i+".md",3000+i))];
+  const overLimit = await communicationWindow({},client,()=>now);
+  eq(overLimit.legacyFlatLayout.directEntries,1103);
+  eq(overLimit.legacyFlatLayout.remainingBeforeLimit,0);
+  eq(overLimit.rows.map(e=>e.blob),[h(104),h(103),h(102)]);
+  entries[h(3)] = savedFlat; entries[h(10)] = savedCurrent;
   const later = await communicationWindow({},client,()=>now+3600000);
   eq(later.groups.map(g=>g.exists),[false,true]);
   await rejects(()=>communicationWindow({scope:"mailbox",identity:"../bad"},client,()=>now),"exact mailbox");
@@ -209,3 +239,4 @@ async function runTests(broadcastPath, communicationWindow, mailboxPath) {
   return assertions;
 }
 runTests(broadcastPath, communicationWindow, mailboxPath).then(n => console.log(n + ' assertions passed')).catch(e => { console.error(e); process.exitCode = 1; });
+

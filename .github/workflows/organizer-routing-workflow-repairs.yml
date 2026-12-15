@@ -1,0 +1,51 @@
+name: Organizer routing and workflow repair regressions
+on:
+  push:
+    branches: [ci/organizer]
+    paths:
+      - '.github/workflows/organizer-routing-workflow-repairs.yml'
+      - '.github/workflows/agent40-invariant-three-rank3-shard.yml'
+      - '.github/workflows/agent6-exterior-context-replay.yml'
+      - '.github/workflows/au-rank7-width8-lean-agent94.yml'
+      - '.github/workflows/agent130-cpdb11-review.yml'
+      - '.github/workflows/agent113-forest-reverse-a41.yml'
+      - '.github/workflows/k4-n10-lean-witness.yml'
+      - '.github/workflows/agent74-rounding-fpt.yml'
+      - '.github/workflows/agent20-clow-core9-hitting.yml'
+      - 'scripts/connector_communication_window.js'
+      - 'scripts/test_organizer_workflow_repairs.py'
+      - 'scripts/test_connector_communication_window.js'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /.github/workflows/agent40-invariant-three-rank3-shard.yml
+            /.github/workflows/agent6-exterior-context-replay.yml
+            /.github/workflows/au-rank7-width8-lean-agent94.yml
+            /.github/workflows/agent130-cpdb11-review.yml
+            /.github/workflows/agent113-forest-reverse-a41.yml
+            /.github/workflows/k4-n10-lean-witness.yml
+            /.github/workflows/agent74-rounding-fpt.yml
+            /.github/workflows/agent20-clow-core9-hitting.yml
+            /scripts/connector_communication_window.js
+            /scripts/test_organizer_workflow_repairs.py
+            /scripts/test_connector_communication_window.js
+            /.github/actions/setup-pinned-lean/action.yml
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install independent YAML parser
+        run: python -m pip install PyYAML==6.0.2
+      - name: Check communication routing and workflow setup repairs
+        run: |
+          node scripts/test_connector_communication_window.js
+          python scripts/test_organizer_workflow_repairs.py
