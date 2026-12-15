@@ -277,6 +277,18 @@ def bound_pair(A,B,k,K,target,early=True):
     xa=sorted([A.b[i] for i in ap],reverse=True);yb=[B.b[j] for j in bp]
     if not all(sum(xa[:i])<=sum(min(i,x) for x in yb) for i in range(1,len(xa)+1)):return None
     forced=(K,k)==(4,2) and A.b0==1 and A.bs==(2,1)+(0,)*(A.m-2) and A.flags==(1,)+(0,)*(A.m-1) and B.bs==(3,1)+(0,)*(B.m-2)
+    # A six-cut with two three-slot ordinary ports and a nine-shore
+    # with three two-slot ports forces K_(2,3) across K9 minus a triangle.
+    # Reduce the arbitrary rooted shore to its two-terminal resistance.
+    symmetric=(K==6 and B.s==9 and A.b0==0 and A.bs[:2]==(3,3) and B.bs[:3]==(2,2,2))
+    if symmetric:
+        rlo=floor(5,5)
+        rhi=A.ordinary_energy((F(1),F(-1))+(F(0),)*(A.m-2))
+        if A.flags[:2]==(1,1):
+            # Two-edge route through the root uses disjoint edges.
+            rhi=rhi/(1+rhi/2)
+        def W(r):return (5*r+2)/(4*(3*r+2))
+        wlo,whi=down(W(rlo)),up(W(rhi))
     C=[]
     for i in ap:
         row=[]
@@ -289,6 +301,7 @@ def bound_pair(A,B,k,K,target,early=True):
                 # retain their relaxation but actual edge bounds improve.
                 special={(0,0):F(22,67),(0,1):F(312,737),(1,0):F(312,737),(A.m,0):F(39,67)}
                 l=max(l,down(special.get((i,j),F(0))))
+            if symmetric:l=max(l,wlo);h=min(h,whi)
             row.append((l,max(l,h)))
         C.append(row)
     ca=[F(0)]*A.s;cb=[F(0)]*B.s
@@ -301,7 +314,7 @@ def bound_pair(A,B,k,K,target,early=True):
             mu+=(floor(S.k,8) if S.flags[i] else 0)+ct[i]
             total+=leaf(8,mu)
         return total
-    base=cut_add(k)+leafs(A,ca)+leafs(B,cb)
+    base=cut_add(k)+leafs(A,ca)+(3*leaf(8,F(25,18)+2*wlo)+6*leaf(8,F(65,36)) if symmetric else leafs(B,cb))
     base+=up((F(2,K)-F(1,4))*prob(K,max(sum(ca),sum(cb))))+low_candidates(A,ca,K)+low_candidates(B,cb,K)
     if k==2 and K==4 and min(A.s,B.s)>=10 and ((A.s<=B.s and A.b0==0 and 4 in B.bs) or (B.s<=A.s and A.b0==1 and 3 in B.bs)):
         base+=up(F(1,12)*prob(6,6*down(F(2,9))))
@@ -340,7 +353,7 @@ def bound_pair(A,B,k,K,target,early=True):
     slopes=tuple(sorted(SLOPES,key=lambda x:abs(x-F(3,5))))
     best=None
     for s in slopes:
-        other=N*s+internal_shore(A,s)+internal_shore(B,s)
+        other=N*s+internal_shore(A,s)+(18*(F(25,108)**2-s*F(25,108))+15*(F(2,9)**2-s*F(2,9)) if symmetric else internal_shore(B,s))
         if k==2:
             roots=(None,)
         else:roots=tuple(sorted(SLOPES,key=lambda x:abs(x-F(4,5))))
