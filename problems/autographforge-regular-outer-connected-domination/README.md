@@ -19,3 +19,7 @@ One conservative candidate record covers line 713; the companion line 927 is als
 - [Strict Lean scalar and literal domination-witness checks](sims/SymplecticCores31.lean): all ten theorems passed locally with Lean 4.36.0-rc2, no sorry, autoImplicit=false, warnings-as-errors. This formalizes scalar bounds and finite domination witnesses, not the general linear algebra proof or complement connectivity.
 - [Exact Python tests](sims/test_symplectic_cores31.py): four graphs (64, 256, 1024, 2048 vertices), exact degree, symmetry, TD and OCD witnesses, complement connectivity; exhaustive rejection of 105 and 595665 smaller binary label sets for m=4,6.
 - Push CI [49520278342](https://github.com/FlareZ123/sniper/actions/runs/49520278342), head ef99fedfa919e2cddbc205c2aa93af37e17d2e93 matched; queued at first check.
+
+## Bipartite Eulerian companion
+
+[Complete companion proof](im-results/bipartite-eulerian-cores-agent31.md), commit `2fc22273179c1364d60f7e316275a62c275b7d41`: for q a power of 2 and even m>=8, a bipartite regular Eulerian graph K(q,m) has vertex connectivity 2q, order 4q^(m+1), degree q^m+2, gamma=gamma_t=4q and gamma_dR=12q. Outer-connected domination has leading coefficient 2(q-1)m with logarithmic error, and for q=2 the exact value is 2m+4. Thus both original inequalities fail even in the bipartite Eulerian regular class; the fixed-parameter unboundedness persists at arbitrary prescribed fixed connectivity. Companion review pending, no additional count.
