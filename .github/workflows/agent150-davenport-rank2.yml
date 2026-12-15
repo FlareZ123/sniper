@@ -1,0 +1,22 @@
+name: Agent150 Davenport rank-two kernel exclusion
+on:
+  push:
+    branches:
+      - ci/agent150
+    paths:
+      - 'problems/davenport-c6-rank5/sims/rank2-agent150/**'
+      - 'problems/davenport-c6-rank5/sims/threeout143.cpp'
+      - '.github/workflows/agent150-davenport-rank2.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash problems/davenport-c6-rank5/sims/rank2-agent150/replay.sh
+      - name: Lean kernel lemmas
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.19.0
+          "$HOME/.elan/bin/lean" problems/davenport-c6-rank5/sims/rank2-agent150/RankTwo150.lean
