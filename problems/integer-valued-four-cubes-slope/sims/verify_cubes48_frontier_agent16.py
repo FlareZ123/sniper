@@ -143,7 +143,7 @@ for A, M in A_candidates:
 
 print("A-configurations:", len(A_candidates))
 for j, ((A, M), Bs) in enumerate(zip(A_candidates, all_survivors), 1):
-    print(f"A{j}: Markov defect coefficient [w]^5]={M[5]}, B-residue lifts={len(Bs)}")
+    print(f"A{j}: Markov defect coefficient [w^5]={M[5]}, B-residue lifts={len(Bs)}")
 print("total surviving (A,B) residues after both first-order equations:",
       sum(map(len, all_survivors)))
 print("PASS: exact degree-48 leading-residue frontier; no exclusion claimed")
