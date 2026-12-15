@@ -1,0 +1,48 @@
+name: Agent 44 residual transfer and actual neutral descent
+on:
+  push:
+    branches:
+      - ci/agent44
+    paths:
+      - 'problems/davenport-c6-rank4/sims/neutral_defect_transfer_agent44.py'
+      - 'problems/davenport-c6-rank4/sims/ActualNeutralDescent44.lean'
+      - '.github/workflows/neutral-transfer-agent44.yml'
+permissions:
+  contents: read
+jobs:
+  affine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shape: [0,1,2,3]
+        shard: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/davenport-c6-rank4/sims/neutral_defect_agent44.py
+            problems/davenport-c6-rank4/sims/neutral_defect_transfer_agent44.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          test "$(git hash-object problems/davenport-c6-rank4/sims/neutral_defect_agent44.py)" = 2f12927e0b102d3cd692d73292c9ea834034a78b
+          test "$(git hash-object problems/davenport-c6-rank4/sims/neutral_defect_transfer_agent44.py)" = 19a3027e51feb02078f3c72f6e6766dd29ae5bc4
+          python3 -u problems/davenport-c6-rank4/sims/neutral_defect_transfer_agent44.py --shape ${{ matrix.shape }} --shards 4 --shard ${{ matrix.shard }}
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/davenport-c6-rank4/sims/ActualNeutralDescent44.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - run: |
+          test "$(git hash-object problems/davenport-c6-rank4/sims/ActualNeutralDescent44.lean)" = 7e297119dbca9924544d33c9076edc51957c1560
+          lean --version
+          lean -DwarningAsError=true problems/davenport-c6-rank4/sims/ActualNeutralDescent44.lean
