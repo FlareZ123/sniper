@@ -1,0 +1,41 @@
+name: W7 game-to-cut Lean bridge (Agent82)
+
+on:
+  push:
+    branches:
+      - ci/agent82-w7
+    paths:
+      - ".github/workflows/w7-cut-game-bridge-agent82.yml"
+      - "problems/proper-hat-guessing-wheels/sims/W7CutGame82.lean"
+      - "problems/proper-hat-guessing-wheels/sims/W7Cut105.lean"
+      - "problems/proper-hat-guessing-wheels/sims/W7RepairAgent110.lean"
+
+permissions:
+  contents: read
+
+jobs:
+  formal-bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/proper-hat-guessing-wheels/sims
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          lean --version
+      - name: Compile the source game and abstract cut modules
+        run: |
+          set -euxo pipefail
+          cd problems/proper-hat-guessing-wheels/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o W7RepairAgent110.olean W7RepairAgent110.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o W7Cut105.olean W7Cut105.lean
+          LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}" lean --trust=0 --error=hasSorry -DwarningAsError=true W7CutGame82.lean
