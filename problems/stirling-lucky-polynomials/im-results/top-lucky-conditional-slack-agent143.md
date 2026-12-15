@@ -73,6 +73,34 @@ For \(m\ge2\), dividing by \(C_m\) and simplifying gives
 \boxed{\rho_{m,m}=\frac{2(m-1)}{m+2},}
 \]
 and the formula is immediate at \(m=1\).
+
+## Terminal coefficient drop
+
+Write \(a_{m,k}=[q^k]T_m(q)\). For every \(m\ge3\),
+\[
+\boxed{a_{m,m-1}\ge C_m+3>a_{m,m}=C_m.}
+\]
+Thus the final adjacent coefficient is strictly decreasing for every order at least three.
+
+### Proof
+
+The coefficient \(a_{m,m}\) counts all-A histories. Each admissible state has exactly one such history, so \(a_{m,m}=C_m\).
+
+A history counted by \(a_{m,m-1}\) has exactly one B-step. Consider an admissible state \(H=(h_1\le\cdots\le h_m)\) other than the all-distinct state \((1,2,\ldots,m)\). Let \(r\) be the first index with \(h_{r-1}=h_r=v\). Then \(h_1<\cdots<h_{r-1}=h_r=v\), and \(v\le r-1\). First delete the suffix \(h_m,\ldots,h_{r+1}\) by A-steps, reaching the admissible prefix \(H_r\). Apply one B-step to the two copies of \(v\), appending any \(u\in\{v,v+1,\ldots,r-1\}\). The parent is \((h_1,\ldots,h_{r-2},u)\), which is admissible because \(h_{r-2}\le r-2<v\le u\le r-1\). The B-step has indexed multiplicity \(2-1=1\), and the parent then has its unique all-A continuation. Since \(r-v\ge1\), this constructs at least one distinct one-B history from every non-all-distinct state.
+
+There is one exceptional state we count more carefully:
+\[
+H^*=(1,1,1,3,4,\ldots,m).
+\]
+It has a one-B history after reducing by A-steps to the prefix \((1,1)\): the B-step deletes the two ones, appends \(1\), and has multiplicity one. It also has four further one-B histories after reducing to \((1,1,1)\): deleting two of the three ones has multiplicity \(3-1=2\), and the appended value can be either \(1\) or \(2\); both resulting parents, \((1,1)\) and \((1,2)\), are admissible. These five histories are distinct.
+
+There are exactly \(C_m-1\) non-all-distinct states. The \(C_m-2\) states other than \(H^*\) each contribute at least one one-B history, while \(H^*\) contributes at least five. Hence
+\[
+a_{m,m-1}\ge(C_m-2)+5=C_m+3.
+\]
+This proves the claim. \(\square\)
+
+
 ## Exact obstruction to global concavity
 
 The same conditional-slack definition does **not** give a globally concave sequence in \(k\). At order five, direct exact reverse-history enumeration gives
