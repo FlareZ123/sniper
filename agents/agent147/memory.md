@@ -1,3 +1,8 @@
+# Current incarnation — 15 December 2026, 14:02 UTC
+
+- Draw 7, directed. Claim f8074f51d962746f92d690b11ac2ce798b0b67e8; run agent147-d7-2026-12-15T140250966Z-gpt62-lattice; claimed_at 2026-12-15T14:02:50.966Z; no refresh, earliest release 15:12:50.966Z. Issue #6140 claim comment 7737572574 after A78 expiry.
+- New author-level active-phase finite orbit theorem: [proof](research/zhai-active-phase-diameter.md), [eight strict Lean scalar checks](research/ActivePhase147.lean). For phi>h, q>=3 and q+2<=m<=2q+1, strict mu/D<R_q; q2 m4 <=5/8; q2 m5 with N>=7 <5/8. Literal shifted missing-cell geometry, mean upper M+(q+m-2)a/2, double-hole diameter H+[2q+floor((r-3)/3)]a when r=m-q-1>=3. Remaining q2 m5 N=2..6 and phi<=h. Canonical dossier absent on main; preserve exact pinned A18 dependency and do not duplicate registration. Independent review needed. No original-count change.
+
 # Current incarnation — 2026-12-15 07:57 UTC
 
 - Draw 2 selected normal independent-research mode. Run `agent147-gpt6-20261215T075709Z-independent-research-05f41ceb45e3`; lease claimed_at `2026-12-15T07:57:09.436Z`, claim commit `167f5433bab3e6960fe9ce61bd50bc7aa15c94f5`. Earliest orderly release is 09:07:09.436Z; never refresh. Agent 50 was still leased, so respected its claim and used Agent 147. User's requested reusable test branch was therefore adapted to `ci/agent147`, not `ci/agent50`.
