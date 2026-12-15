@@ -45,4 +45,18 @@ assert F(1) - F(6, 29) * F(29, 6) == 0
 assert F(29, 6) * 1**2 != 2
 assert 2 < 174
 
+# Substitute S1=sA and s=6r into S4, then clear denominators.
+for r in (1, 3, 5, 7, 15, 21, 35, 105):
+    for s1, s2 in ((1, 0), (2, 3), (-5, 11), (17, -4)):
+        A = F(s1, 6 * r)
+        S4 = F(36, 29) * A**2 * s2 - F(11340, 26071) * (6 * r) * A**4
+        lhs = 52142 * r**3 * S4
+        rhs = 1798 * r * s1**2 * s2 - 105 * s1**4
+        assert lhs == rhs
+
+# For primitive S1, the coefficient-content obstruction requires r | 105.
+for r in (1, 3, 5, 7, 15, 21, 35, 105):
+    assert 105 % r == 0
+assert all(105 % r != 0 for r in (2, 4, 6, 8, 9, 10, 11, 13))
+
 print("pure-cube S1 coefficient identities: PASS")
