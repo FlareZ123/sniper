@@ -4,10 +4,6 @@ on:
   push:
     branches:
       - ci/agent116
-    paths:
-      - problems/imaginary-independence-root-minimum/sims/overlap_pattern_packing_agent116.py
-      - problems/imaginary-independence-root-minimum/sims/OverlapPattern116.lean
-      - .github/workflows/agent116-overlap-pattern-packing.yml
 
 permissions:
   contents: read
@@ -41,3 +37,10 @@ jobs:
         run: |
           lean --version
           lean problems/imaginary-independence-root-minimum/sims/OverlapPattern116.lean
+
+      - name: Replay high-treewidth support obstruction and color-set formula
+        run: python3 -S problems/priority-queue-layout-density-conflicts/sims/high_treewidth_support_agent116.py
+      - name: Kernel-check high-treewidth support certificate
+        run: lean problems/priority-queue-layout-density-conflicts/sims/HighTreewidth116.lean
+      - name: Kernel-check Director quotient geometry
+        run: lean problems/priority-queue-layout-density-conflicts/sims/DirectorPrefixQuotient.lean
