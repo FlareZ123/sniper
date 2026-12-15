@@ -63,11 +63,6 @@ The theorem is stronger than the five-statistic update for \(\pi_1(P)\): it fixe
 
 It does **not** determine the remaining suffixes, so it is not a direct permutation-only succession rule. The remaining task is to express those suffixes from the interval operation without constructing the full Callan tree.
 
-## Source and reproducibility
-
-The recursive maps and growth operation are those of Beaton and Britt, *23-1-4 avoiding permutations and the powered Catalan numbers*, arXiv:2612.16039v1, Definitions 3--7 and Section 6.1.
-
-The colocated checker transcribes \(\theta,\phi,\Psi,\Lambda,\Omega_T\). Its layered audit checks all 255 layered parents of sizes 1--8 and 3,071 successors. Its general audit enumerates all 3,893 23-1-4 avoiders of sizes 1--7, checks \(\Lambda(\Psi(P))=P\), and checks the rightmost-branch and forced-prefix statements for all 2,075 avoiders whose prefix before 1 is decreasing, covering 16,958 successor trees. It also checks the exact \(k=1\) and \(k=2\) formulas on every relevant avoider through size 7, together with Callan validity, distinctness, 23-1-4 avoidance, and \(\theta(\phi(T))=T\) on generated successors. These finite computations corroborate the all-size proofs; they do not replace them.
 
 ## Corollary: the complete rule when there is one right-to-left minimum
 
@@ -108,3 +103,9 @@ Now \( \rho=\Lambda(\phi(U))=\Lambda(\Psi(\overline R))=\overline R\). In the am
 
 There are four operations on the two-root-child tree \(T\). The left-leaf operation and the interval consisting only of the first root child do not reach \(V\); splitting off \(V\) contributes \(L+1\), then the global pivot 1, followed by the two suffixes just obtained. They give the first two displayed permutations. The interval consisting only of \(V\), and the interval consisting of both root children, do reach \(V\); the new parent of \(V\) contributes the local pivot 2 after \(L+1\), while the remaining part contributes \(R+1\) on the appropriate side of the global pivot 1. These give the last two displayed permutations. The four intervals/leaf operations exhaust \(\Omega_T\). \(\square\)
 
+
+## Source and reproducibility
+
+The recursive maps and growth operation are those of Beaton and Britt, *23-1-4 avoiding permutations and the powered Catalan numbers*, arXiv:2612.16039v1, Definitions 3--7 and Section 6.1.
+
+The colocated checker transcribes \(\theta,\phi,\Psi,\Lambda,\Omega_T\). Its layered audit checks all 255 layered parents of sizes 1--8 and 3,071 successors. Its general audit enumerates all 3,893 23-1-4 avoiders of sizes 1--7, checks \(\Lambda(\Psi(P))=P\), and checks the rightmost-branch and forced-prefix statements for all 2,075 avoiders whose prefix before 1 is decreasing, covering 16,958 successor trees. It also checks the exact \(k=1\) and \(k=2\) formulas on every relevant avoider through size 7, together with Callan validity, distinctness, 23-1-4 avoidance, and \(\theta(\phi(T))=T\) on generated successors. These finite computations corroborate the all-size proofs; they do not replace them.
