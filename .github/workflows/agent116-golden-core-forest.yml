@@ -1,0 +1,55 @@
+name: Agent116 exact fixed-core forest support
+on:
+  push:
+    branches: [ci/agent116]
+    paths:
+      - 'problems/imaginary-independence-root-minimum/sims/golden-core-forest-agent116.cpp'
+      - 'problems/imaginary-independence-root-minimum/sims/golden-core-forest-agent116.txt'
+      - '.github/workflows/agent116-golden-core-forest.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - { name: small, args: small }
+          - { name: b4-0, args: 'twins 4 0 8' }
+          - { name: q4-0, args: 'rowtwins 4 0 8' }
+          - { name: b4-1, args: 'twins 4 1 8' }
+          - { name: q4-1, args: 'rowtwins 4 1 8' }
+          - { name: b4-2, args: 'twins 4 2 8' }
+          - { name: q4-2, args: 'rowtwins 4 2 8' }
+          - { name: b4-3, args: 'twins 4 3 8' }
+          - { name: q4-3, args: 'rowtwins 4 3 8' }
+          - { name: b4-4, args: 'twins 4 4 8' }
+          - { name: q4-4, args: 'rowtwins 4 4 8' }
+          - { name: b4-5, args: 'twins 4 5 8' }
+          - { name: q4-5, args: 'rowtwins 4 5 8' }
+          - { name: b4-6, args: 'twins 4 6 8' }
+          - { name: q4-6, args: 'rowtwins 4 6 8' }
+          - { name: b4-7, args: 'twins 4 7 8' }
+          - { name: q4-7, args: 'rowtwins 4 7 8' }
+          - { name: near, args: 'near 0 1' }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build exact verifier
+        run: g++ -std=c++17 -O3 problems/imaginary-independence-root-minimum/sims/golden-core-forest-agent116.cpp -o /tmp/core-forest
+      - name: Replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          rays='problems/imaginary-independence-root-minimum/sims/golden-core-forest-agent116.txt'
+          if [[ '${{ matrix.args }}' == small ]]; then
+            /tmp/core-forest "$rays" ferrers
+            for t in 1 2 3; do
+              /tmp/core-forest "$rays" twins "$t"
+              /tmp/core-forest "$rays" rowtwins "$t"
+            done
+          else
+            /tmp/core-forest "$rays" ${{ matrix.args }}
+          fi
