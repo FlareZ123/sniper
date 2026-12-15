@@ -10,6 +10,20 @@ A tournament T is regular of order n=2m+1 if every vertex has outdegree m (and h
 
 For a transitive triple S there is a unique ordering a,b,c with a->b, b->c, and a->c. Thus a is its source and c its sink.
 
+## General degree-sum obstruction
+
+The counting argument gives a useful statement for arbitrary tournaments, not just regular ones. Let S={a,b,c} be transitive in the order a->b->c with a->c.
+
+**Lemma.** If neither the source a nor the sink c has a legal outgoing slide, then
+```
+d+(a) + d+(c) <= n-1,
+```
+and equality forces `d+(b) >= d+(c)+1`.
+
+Indeed, with X=V\\S, A={x in X:c->x->b}, and C={x in X:b->x->a}, the no-slide assumptions give N+(a) intersect X subset A and N+(c) intersect X subset C. The sets A,C are disjoint, while |A|>=d+(a)-2 and |C|>=d+(c). Since |X|=n-3, the degree-sum inequality follows. In the equality case all bounds are tight, C=N+(c) intersect X, and every x in C is also an out-neighbor of b; adding c gives d+(b)>=d+(c)+1.
+
+Applying the lemma to the reversed tournament gives the incoming analogue: if neither extreme has a legal incoming slide, then d+(a)+d+(c)>=n-1, and equality forces d+(a)>=d+(b)+1. Thus a transitive triple with no incoming or outgoing moves from either extreme would have d+(a)>d+(b)>d+(c) and d+(a)+d+(c)=n-1. In a regular tournament this is impossible, recovering positive in- and out-degree at every state.
+
 ## Theorem (extreme-token escape)
 
 Let T be a regular tournament of order 2m+1>=5, and let S={a,b,c} be transitive in the order a->b->c with a->c. Then at least one of the following exists:
