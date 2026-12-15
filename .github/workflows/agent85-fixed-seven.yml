@@ -1,0 +1,29 @@
+name: Agent85 fixed-seven exact Newton certificate
+on:
+  push:
+    branches:
+      - ci/agent85
+    paths:
+      - '.github/workflows/agent85-fixed-seven.yml'
+      - 'problems/bras-amoros-ordinarization-monotonicity/im-results/fixed-seven-overlap-bound-agent85.md'
+      - 'problems/bras-amoros-ordinarization-monotonicity/sims/ordinarization-seven-overlap-bound85.py'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify pinned Git blobs and exact integer certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/bras-amoros-ordinarization-monotonicity/im-results/fixed-seven-overlap-bound-agent85.md')" = 6045d52dc99d896d3b755011c72331226b3518f0
+          test "$(git hash-object 'problems/bras-amoros-ordinarization-monotonicity/sims/ordinarization-seven-overlap-bound85.py')" = dfdb1cc9cc7478e2dd950e35212d8f43f7192f22
+          python3 'problems/bras-amoros-ordinarization-monotonicity/sims/ordinarization-seven-overlap-bound85.py'
