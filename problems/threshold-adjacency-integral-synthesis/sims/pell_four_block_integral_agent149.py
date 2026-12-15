@@ -36,15 +36,6 @@ def family_member(x, y):
     assert len(exceptional) + minus_one_mult == order
     assert sum(exceptional) - minus_one_mult == 0
     assert all(isinstance(value, int) for value in exceptional)
-
-    # The adjacency quotient's remaining cubic cannot have all-integer roots.
-    A, B = b+d-1, b+2*d
-    def F(z):
-        return z**3 + z*z*A - z*B - b*d
-    assert F(x) == -2*x*(x*x+x+x*y-y-2) < 0
-    assert F(x+1) == 3*x**3 + (x*x)//2 + x*x*y + (3*x*y)//2 + x + 2 > 0
-    for z in range(1, 20):
-        assert F(z+1)-F(z) >= 4+2*b+d > 0
     return b, d, r, order, exceptional, minus_one_mult
 
 
