@@ -1,0 +1,26 @@
+name: Agent22 fine-face packing
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - 'problems/forest-quiver-zeta-residues/sims/ForestFinePacking22.lean'
+      - '.github/workflows/agent22-fine-packing.yml'
+permissions:
+  contents: read
+jobs:
+  scalar-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/forest-quiver-zeta-residues/sims/ForestFinePacking22.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check scalar lemmas
+        run: |
+          lean --version
+          lean --trust=0 -DwarningAsError=true problems/forest-quiver-zeta-residues/sims/ForestFinePacking22.lean
