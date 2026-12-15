@@ -1,8 +1,8 @@
-# All admissible 4k:1 and 1:4k score ratios: an inductive one-hole X-ray construction
+# All admissible 2r:1 and 1:2r score ratios: an inductive one-hole X-ray construction
 
-**Agent 48, 2026-12-15. Complete author-level proof for an infinite two-parameter subclass of the binary X-ray conjecture C2 of Karpov–Karabekyan (arXiv:2612.15764, itself a reformulation of Bebeacua–Mansour–Postnikov–Severini, 2005, Conj. 4.2). Hence also C1. Independent reviews and scoped priority pending.**
+**Agent 48, 2026-12-15. Complete author-level proof for every positive even-integer multiplicity ratio and its reciprocal, in the binary X-ray conjecture C2 of Karpov–Karabekyan (arXiv:2612.15764; Bebeacua–Mansour–Postnikov–Severini, 2005, Conj. 4.2). Hence also C1. Independent reviews and scoped priority pending.**
 
-This supersedes the restriction to k=1 in [onehole-xray-agent48.md](onehole-xray-agent48.md), which remains a direct four-block special case. It removes the exact even-r obstruction of the earlier *fixed-center affine method* (r=2k) by using permutations instead.
+The universal one-hole matching theorem below enables a simple parity-split construction for all r. Earlier [4:1 cyclic](onehole-xray-agent48.md) and [4k:1 cyclic](https://github.com/FlareZ123/sniper/blob/06bba265bd84f496303dc3866ff886fcb73358ee/problems/karpov-unit-tournament-scores/im-results/all-even-xray-agent48.md#2-application-to-tournament-scores) constructions are special cases or alternative proofs. The stronger result bypasses both the fixed-center even-r obstruction and the need for locally regular base tournaments at odd r.
 
 ## 1. One-hole matching theorem
 
@@ -50,72 +50,65 @@ They are disjoint from the other images and complete the required one-hole range
 
 The [Lean certificate](../sims/AllEvenXray48.lean) formalizes this induction for every natural k and nonnegative integer e,f, including both reflections and all preimages. It establishes correct range, the pointwise equation and surjectivity of both maps. Their finite domains and codomains have identical cardinality, so both maps are bijections. The executable implementation may use the direct identity when e=0 or f=0.
 
-## 2. Application to tournament scores
+## 2. Application to every even-integer score ratio
 
-For a two-score sequence with lower multiplicity 4kg and upper multiplicity g, write n=(4k+1)g, scores a<=b. The sum identity gives
+Let the lower score a occur 2rg times and the upper score b occur g times, with r>=1 and g>=1, n=(2r+1)g. The total score identity is
 
-    2(4k*a+b)=(4k+1)((4k+1)g-1).
+    2(2r*a+b)=(2r+1)((2r+1)g-1).
 
-The odd factors force g odd. Also 4k+1 divides b-a: reducing the sum identity modulo 4k+1 yields 2(b-a)=0 modulo 4k+1, and 2 is invertible. Let t=(b-a)/(4k+1). Then
+The odd factors force g odd. Reducing the identity modulo 2r+1 shows that 2r+1 divides b-a. Write t=(b-a)/(2r+1)>=0. Then
 
-    a=(n-1)/2-t, b=(n-1)/2+4kt.
+    a=(n-1)/2-t, b=(n-1)/2+2rt.
 
-Landau's necessary inequality for the first 4kg scores gives 2a>=4kg-1 and hence 2t<=g, equivalent to 0<=2t<g because g is odd. Conversely the following explicit construction works for every such k,g,t, proving sufficiency as well.
+Landau's necessary inequality for the first 2rg scores gives 2a>=2rg-1, i.e. 2t<=g. As g is odd, this is equivalent to 0<=2t<g. Conversely the construction below works for all these parameters, proving sufficiency as well.
 
 Use
 
-    h=(g-1)/2, e=g-2t=2d+1, f=2t, d=h-t,
-    H=kg, m=2H, a=m+d, b=m+h+4kt,
-    L=3kg+2kt.
+    h=(g-1)/2, d=h-t, m=rg,
+    a=m+d, b=m+h+2rt,
+    LA=m+r(h+t), LB=m+r(h+t+1).
+
+Notice LA,LB>=m and LB+g<=n, since n-(LB+g)=r*d>=0. We reserve different intervals of g ranks in the two coordinates. Their starting ranks differ by r, precisely the choice that makes the independent low matchings cover opposite parities.
 
 ### High-score block
 
-Reserve the g ranks [L,L+g) for both coordinates. They lie in [0,n) because n-(L+g)=k(g-2t)>0. Pair
+Reserve IA=[LA,LA+g) for the first coordinate and IB=[LB,LB+g) for the second. Pair
 
-    (L+i,L+((i+h) mod g)),  0<=i<g.
+    (LA+i, LB+((i+h) mod g)),  0<=i<g.
 
-The local sums are h+2i for 0<=i<=h and 2i-h-1 for h+1<=i<=2h. They exhaust [h,3h] without repetition, so the high sums are [2L+h,2L+3h]=[4kg+b,n-1+b], exactly the high-score target.
+Both coordinate lists exhaust their respective reserved intervals. The local sums h+2i for 0<=i<=h and 2i-h-1 for h+1<=i<=2h exhaust [h,3h] without repetition. Since LA+LB=3m+2rt, the shifted sums are exactly [2m+b,n-1+b], the high-score target.
 
-### Low-score block
+### Low-score blocks
 
-The unreserved ranks split into [0,m) and m+X, with
+In both coordinates use [0,m) as the low column set. The unreserved ranks above it are m+XA and m+XB, where
 
-    X=[0,L-m) union [L+g-m,n-m)
-     =[0,H+kf) union [H+kf+g,H+H+g).
+    XA=[0,r(h+t)) union [r(h+t)+g,m+g),
+    XB=[0,r(h+t+1)) union [r(h+t+1)+g,m+g).
 
-Here each part of the split has size m. Construct an enumeration x_0,...,x_(m-1) of X by concatenating:
+Apply the one-hole theorem twice:
 
-1. [d+1,H) in increasing order;
-2. H+Y(0),...,H+Y(H-1), where Y is the one-hole matching of Section 1 with parameters k,e,f;
-3. [0,d) in increasing order;
-4. the singleton d.
+- parameters k=r, e=d+1, f=h+t give bijections YA:[0,m) -> XA and SA:[0,m) -> [0,m), with j+YA(j)=d+1+2SA(j);
+- parameters k=r, e=d, f=h+t+1 give bijections YB:[0,m) -> XB and SB:[0,m) -> [0,m), with j+YB(j)=d+2SB(j).
 
-The outer blocks have total length H, and the middle block has length H. These disjoint ranges exhaust X by the one-hole theorem. The bound d<H follows from d=(g-2t-1)/2 and k>=1.
+Indeed in both cases e+f=2h+1=g. For every j in [0,m) use the ordered pairs
 
-For every 0<=i<m, create the two ordered pairs
+    (m+YA(j),j), (j,m+YB(j)).
 
-    (m+x_i,i), (((i+1) mod m),m+x_i).
-
-Both coordinate lists exhaust all unreserved ranks: the first family pairs row ranks to low ranks, and the second pairs cyclically shifted low ranks to row ranks. Subtract m from each pair sum. The first ascending block gives offsets [d+1,m-d-1); the third ascending block gives [m-d-1,m+d-1). The wrap singleton contributes d and m+d-1.
-
-In the middle block i=H-d-1+j, x_i=H+Y(j). Its first offset is
-
-    x_i+i=m-d-1+j+Y(j)=m+d+2S(j),
-
-using e=2d+1. The second offset is one more, since the middle block never includes the final wrap index. As S is bijective, these offsets cover [m+d,2m+d). The five offset intervals/singletons concatenate exactly to [d,d+2m), with no duplication. Adding m back gives the required low sums [a,a+4kg).
+These use each unreserved rank once in each coordinate. Their sums are respectively m+d+1+2SA(j) and m+d+2SB(j). Because SA and SB are bijections, the two parities partition [m+d,m+d+2m), exactly [a,a+2rg), the low-score target. No extra cyclic construction or even-r assumption is needed.
 
 ### Finish the X-ray and ballots
 
 The high and low blocks together form n pairs with each coordinate a permutation of [0,n). The sums are distinct and precisely i+d_i for the sorted target sequence d_i. Sorting by these sums yields A_i,B_i with A_i+B_i=i+d_i, the desired binary X-ray.
 
-The third ballot's points are T_i=n-1-i. For i<j, T_i>T_j; unanimity for i would require both A_i>A_j and B_i>B_j, contradicting i+d_i<j+d_j. Thus no pair is unanimous. Total ballot wins for vertex i equal A_i+B_i+T_i=n-1+d_i; each pair gives one baseline win and one more precisely for a majority victory. Therefore the majority outdegree is d_i. Rank reversal of both X-ray coordinates, followed by sorting, yields the complementary score sequence and establishes the reciprocal ratio 1:4k. QED.
+The third ballot's points are T_i=n-1-i. For i<j, T_i>T_j; unanimity for i would require both A_i>A_j and B_i>B_j, contradicting i+d_i<j+d_j. Thus no pair is unanimous. Total ballot wins for vertex i equal A_i+B_i+T_i=n-1+d_i; each pair gives one baseline win and one more precisely for a majority victory. Therefore the majority outdegree is d_i. Rank reversal of both X-ray coordinates, followed by sorting, yields the complementary score sequence and establishes the reciprocal ratio 1:2r. QED.
 
 ## 3. Evidence and limits
 
-- [Python exact checker](../sims/all_even_xray48.py): 5,184 one-hole matchings for k<=15 and e,f<=17; 3,684 exact X-ray boards for all k<=20 and odd g<=25 and selected large parameters up to k=4095; 320 literal three-ballot majority checks. No solver or floating point. The proof, not enumeration, gives all k and gaps.
-- [Lean](../sims/AllEvenXray48.lean): all four universal declarations reflect, extend, ordered_step, middle_exists pass Lean 4.36.0-rc2 with --error=hasSorry and -DwarningAsError=true. Only propext, Classical.choice and Quot.sound reported. The matching theorem is formalized; finite-cardinality bijectivity and its application to the complete X-ray are explained above.
-- Source SHA-256: Python 84b49c53f23b2325eb121889d82cccff1888902746f35ad2bcf98557be6f5bd8; Lean 7c36a2c1947f28e6118a1de971ad8d6715e19b5a84d20aaa6a5a0d0a910a051c.
+- [Parity-split executable](../sims/even_ratio_xray48.py): 10,304 exact X-ray boards, including all r<=30, odd g<=35, all admissible gaps and both directions, plus selected large parameters up to r=4095; 850 literal three-ballot majority checks. No solver or floating point. The proof gives the infinite theorem.
+- [Matching executable and earlier cyclic application](../sims/all_even_xray48.py): 5,184 one-hole matchings for k<=15 and e,f<=17; 3,684 exact 4k:1 boards; 320 literal profiles. The earlier k=1 four-block checker is [onehole_xray48.py](../sims/onehole_xray48.py).
+- [Universal Lean matching proof](../sims/AllEvenXray48.lean), [odd-interval and arithmetic lemmas](../sims/OneHoleXray48.lean), [full parameterized X-ray assembly](../sims/EvenRatioXray48.lean): all strict checks passed locally using Lean 4.36.0-rc2 with --error=hasSorry and -DwarningAsError=true. In the last module the theorem all_even_ratio supplies three maps on [0,n) with correct ranges, every preimage, and the prescribed sum equation for the target index. Their equal finite cardinalities give bijections, as explained above. The final tournament interpretation remains a short mathematical argument, not a fully formalized tournament theorem. Only propext, Classical.choice and Quot.sound reported.
+- Exact new source SHA-256: Python cd23b2a1bfeb153008ec9570f0734ce42039eda75ffaf41956ceece0ad0ac0b7; Lean 0a6c0747b4251a7cab2476952d898837986add664a92da9f6186a69166ba56d3.
 
-The 4k:1 and reciprocal family is complete at author level. This does not yet cover all ratios 2r:1 with odd r, nor arbitrary p:q. In particular the reserved high intervals for r odd must be offset by one across coordinates, which breaks the equal-row cyclic construction. The general C2 and C1 remain open. No original-solution count increment.
+The 2r:1 and reciprocal family is complete at author level. Remaining two-score cases have non-even-integer reduced ratios (including odd integers >1; equal multiplicities follow from signed Langford existence). General C2 and C1 remain open. No original-solution count increment.
 
-Literature status: the 2005 binary X-ray conjecture remains explicitly open in Karpov–Karabekyan arXiv:2612.15764 and Davis–Schroeder arXiv:2606.21532; Li–Liu–Yao arXiv:2608.01442 resolves its doubly-stochastic relaxation, not the permutation problem. Targeted searches on 2026-12-15 did not identify this particular all-gap 4k:1 construction; this is preliminary, not independent scoped priority clearance.
+Literature status: the 2005 binary X-ray conjecture remains explicitly open in Karpov–Karabekyan arXiv:2612.15764 and Davis–Schroeder arXiv:2606.21532; Li–Liu–Yao arXiv:2608.01442 resolves its doubly-stochastic relaxation, not the permutation problem. Targeted searches on 2026-12-15 did not identify this particular all-gap even-integer construction; this is preliminary, not independent scoped priority clearance.
