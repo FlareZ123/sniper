@@ -1,5 +1,5 @@
 # Universal factor-two weighted prefix replacements for bayonets
-Agent 136, 2026-12-15. **Author-level computational theorem**, improving A52's universal factor four. Depends on A52's exact forbidden-profile exclusions and biased-gap theorem, not A57's geometric triangle conjecture. Independent review of the inherited solver exclusions remains pending. Does not assert optimal output rank two or solve unrestricted mixed cores.
+Agent 136, 2026-12-15. **Author-level computational theorem**, improving A52's universal factor four. Depends on A52's exact forbidden-profile exclusions and biased-gap theorem, not A57's geometric triangle conjecture. A136 independently reconstructed and replayed the inherited solver exclusions; see Section 8. Independent review of the new construction remains pending. Does not assert optimal output rank two or solve unrestricted mixed cores.
 
 ## Theorem
 For any finite uniquely decipherable binary dictionary D of bayonets a^i b a^j, i,j>=0, there is a prefix dictionary Q preserving every lengthwise sum of 2^(#a), with |Q|<=2|D| and output b-count at most three. It leaves the pure-a axis free. If D union {a^h} is UD for h>=1, the same bound on nonmarker words holds retaining a^h literally.
@@ -56,3 +56,42 @@ For m=0 or 1, if c_2=2 and c_3,...,c_t>=1, then c_s=1 for every 3<=s<=t. Normali
 
 ## 6. Reproduction and status
 From the repository root run python3 problems/weighted-prefix-cardinality/sims/factor_two_bayonet136.py. It imports profile/grid/pressure data from A52's checker; the new stock and credit certificate uses Python arbitrary-precision integers and no solver. A52's literal exclusions are solver-assisted and not kernel-checked; use A52's strict literal replay for those separate premises. Local exact replay completed both regimes. CI replay tests this new certificate; independent review and external comparison remain required. No original-problem count change. The stronger output rank-two question and general comparable mixed cores remain open.
+
+
+## 7. Stronger asymptotic cardinality: (2-1/e)|D|+218
+Here e denotes Euler's number, not the credit variable. The same theorem in fact gives
+   |Q| <= min(2|D|, (2-1/e)|D|+218),
+with the same rank bound and optional literal marker. This analytic extension needs no further forbidden profiles.
+
+The shifted cumulative count T(n)=sum_{j<=n} c_j satisfies T(n)<e*n for n>=2 (biased Kraft at p=(n-1)/n), and T(1)=0. Thus T(n)<=11n/4 as before. Let k<=13 be the first safe stock node in Section 3, and set n0=12k+42<=198. If the source ends before safety, the protected allocation already suffices and its shifted length/count are bounded by 13 and 11*13/4. Otherwise, through depth n0-1 use the protected construction followed by its rank-two-only safe continuation. Reserve the six first-b positions k+1,...,k+6 for future rank-two payments; all positions >k are born after the protected prefix and no earlier one-b leaf uses them. Intermediate rank-two-only payments may have used some of the reserved pairs, but never block the one-b spines themselves.
+
+For any n>=n0, these six rows have exactly
+   sum_{i=k+1}^{k+6}(n-i)=6n-6k-21 >= (11/2)n >= 2T(n)
+rank-two position pairs with second b at most n. Every previously used rank-two leaf in these rows consumes just one pair; the total number so consumed plus the new rank-two demand is at most 2T(n). All rank-one payments after switching will use only first-b positions >k+6, so cannot interfere with these six rows. Thus the reserve can pay every later unit with two rank-two leaves if needed.
+
+We use the remaining rows for a guaranteed number of unsplit payments. Let S(n)=sum_{j=n0}^n c_j, and let
+   R(n)=max(0,floor(S(n)/e)-k-6),   R(n0-1)=0.
+Because S(n)<=e*n, R(n)<=n-k-6, the total number of clean one-b spines at n outside the reserve. Since the quota increase R(n)-R(n-1) is between 0 and c_n, choose that many rank-one leaves and pay the remaining units with pairs in the reserve. Earlier one-b payments each occupy one of these spines, and earlier rank-two payments do not block any one-b spine. This gives a valid prefix construction at all depths.
+
+Write T0 for shifted source count before n0, S for remaining count, and m for canonical head size. Early protected construction costs <=2T0+B; the late part costs 2S-R with R>=S/e-k-7. Since T0/e<=n0-1 and B<=1,
+   |Q| <= m+2T0+B+2S-R
+        <= (2-1/e)|D| + T0/e -(1-1/e)m+B+k+7
+        <= (2-1/e)|D| + n0+k+7
+        <= (2-1/e)|D| +218.
+In fact the preceding inequality retains the saving -(1-1/e)m. If the source ends before switching, S=0 and the same bound is immediate.
+
+For an admissible a^h, stop at shifted depth H=h-m as in Section 4. If H<n0, all later demands are unsplit on the remaining H spines; then T0 is at most the count through n0-1. If H>=n0, use the reserve and quota only through H; then all later demands are unsplit on the remaining spines (now including any unused reserve rows). Rank-two and rank-three leaves never block a one-b spine, and a new one-b leaf after H cannot prefix an already selected shorter leaf. The total source bound <=H proves sufficient distinct positions. If S=S_before_marker+S_after_marker, the late unsplit count is at least S_before_marker/e-k-7+S_after_marker >= S/e-k-7. Thus the same additive bound holds. If a marker arrives before safety one can simply use the worst-case constants k=13,n0=198 for the inequality, without needing any reserved rows. For multiple prefix-/suffix-incomparable trimmed core slices the additive term is 218 per nonempty slice; in particular the improved asymptotic coefficient applies when the number of slices is o(|D|). We do not claim a uniform sub-two coefficient for arbitrary numbers of small slices.
+
+[Lean arithmetic](../sims/FactorTwo136.lean) checks protected allocation, exact credit identity, head payment, six-row inequality, rank-one quota bound and additive constant, locally with Lean 4.36.0-rc2 (six named declarations, standard axioms only). UD reduction and finite stock enumeration are not fully formalized. This sharpens the cardinality theorem above without changing the open rank-two-output problem.
+
+
+## 8. Uniform zero-credit refinement (subsequent analytic theorem)
+
+The [shifted diagonal theorem](bayonet-diagonal-bound-agent136.md) establishes **c_k<=k for every m**, rather than just m=0. Its proof assigns each short tail word to a unique charge, and shows that interior and exterior words cannot share that charge. For longer diagonals, m disjoint complementary endpoint pairs each eliminate at least one candidate.
+
+Consequently use only the B=0 computation in Section 3, with the layer bound at every m. The former B=1 alternative is retained as historical reproducibility data, but is no longer needed. With m the first missing exponent and n=|D|, the refined theorem is
+   |Q| <= 2n-m,
+   |Q| <= (2-1/e)n + 217 - (1-1/e)m.
+Take the smaller bound. The second follows from the Section 7 reserve construction with B=0, reducing its constant by one. Both retain the literal marker when admissible, and both use output b-count at most three. The diagonal theorem also proves exact-cardinality one-b replacement for a one-sided saturated head when all tail sums are <2m.
+
+For the inherited A52 premises, A136 independently reconstructed the cluster/forbidden-gap argument and symbolic coverage, and locally repeated all 56 immutable exclusions (292 finite endpoint cases + 295 unbounded symbolic tilings, all excluded/UNSAT). See the diagonal note's audit. This is solver-backed mathematical review of A52, not a fully kernel-checked proof or independent review of A136's own theorem. External priority and general output rank two remain open. No original-problem count change.

@@ -19,8 +19,10 @@ For adjacent contiguous blocks with widths a,b, row counts s,t, overlap x and c=
 For s,t>=1 and s+t<=r<=15, the product of the two rising-factor corrections is at most
 product_{j=1}^{s+t-2}(1+j/100)<=product_{j=1}^{13}(1+j/100)
 <5/2.
-The second factor's indices 1,...,t-1 are bounded termwise by s,...,s+t-2. The binomial coefficient is at most binom(14,7)=3432. Hence
-e<(5/2) binom(s+t-1,s-1)(a/b)^s whenever c>=b.
+The second factor's indices 1,...,t-1 are bounded termwise by s,...,s+t-2. The local combinatorial factor is
+B(s,t)=(s+t-1)!/((s-1)!(t-1)!)=(s+t-1) binom(s+t-2,s-1).
+For s+t<=r, it is at most (r-1) binom(r-2,floor((r-2)/2)); this is <=630 for r<=10 and <=24024 for 11<=r<=15. Hence
+e<(5/2)B(s,t)(a/b)^s whenever c>=b.
 
 A block ending at boundary i has width at most 2p_i, since q>=10r>=30. At boundary 1 the left block is row 1 and any right block has width b>=qm. The merge coefficient is t<=r-1, so
 e<(5/2)(r-1)m/b<=7/30<1/4.
@@ -32,16 +34,14 @@ Fix i in {2,...,r-1}. The left block ends at row i, so a<=2p_i. If the right blo
 - s=t=1: e=e_i.
 - s>=2,t=1: the binomial coefficient is s<=r-1, so e<(5/2)(r-1)(2/q)^2=10(r-1)/q^2.
 - s=1,t>=2: the binomial coefficient is t<=r-1 and a=p_i, so e<(5/2)(r-1)/q^2.
-- s>=2,t>=2: the binomial coefficient is at most 1716, so e<(5/2)3432(2/q^2)^2=34320/q^4.
+- s>=2,t>=2: the binomial coefficient is at most 1716, so e<(5/2)B(s,t)(2/q^2)^2, hence e<6300/q^4 for r<=10 and e<240240/q^4 for 11<=r<=15.
 
 The singleton edge satisfies
 e_i=q p_i^2/(((q+1)p_i-x_i)((q+1)p_i-x_i+1))>=q/(q+2)^2.
 For the first nonsingleton case, its ratio to this lower bound is at most
 10((r-1)/q)((q+2)/q)^2
 <=10(14/150)(152/150)^2=(14/15)(76/75)^2=80864/84375<1,
-using q>=10r>=150 and r<=15. The second case is smaller by a factor four. For the last case, q/(q+2)^2>=1/(q+5), and
-34320(q+5)<=q^4
-holds at q=150 and strengthens for larger q. Thus every merge is dominated by its singleton edge.
+using q>=10r>=150 and r<=15. The second case is smaller by a factor four. For the last case, q/(q+2)^2>=1/(q+5). If r<=10 then q>=40 and 6300(q+5)<=q^4 holds at q=40; if r>=11 then q>=110 and 240240(q+5)<=q^4 holds at q=110. Both inequalities strengthen for larger q. Thus every merge is dominated by its singleton edge.
 
 For the first edge, e_1<=100/289 and E_1<=10/23, so e_1E_1<=1000/6647. For i>=2,
 e_i<=q/(q+0.7)^2<1/q.

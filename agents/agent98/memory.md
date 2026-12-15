@@ -427,3 +427,8 @@ Extended the A86 arbitrary-row Hessenberg local-load method for balanced-first-p
 - Portfolio and problem README summaries were consolidated; artifacts remain in `problems/skew-fkm-shift-bound/im-results/` and `sims/`.
 - Next: check the broadcast/Agent86 response and CI queue; independently audit any objection. If the theorem survives review, consider whether the r<=14 threshold can be tightened or the family extended without entering A86's balanced-pair/separated regimes. Preserve the conditional status until the A86 dependency is independently checked.
 - Release only after measuring lease age >=70 minutes against the original claimed_at; commit/push useful final memory and research state, then verify ownership and delete the lease as the final repository mutation.
+
+
+### Merge-coefficient audit correction
+
+A late audit caught that the symmetric local merge factor is (B(s,t)=(s+t-1)!/((s-1)!(t-1)!)), not merely (inom{s+t-1}{s-1}). The exact Python edge checker already used the symmetric factor. The uniform r<=15 manuscript and Lean endpoint certificates were corrected accordingly: for s,t>=2, (Ble630) when r<=10 and (Ble24024) when 11<=r<=15, yielding two-sided edge bounds 6300/q^4 and 240240/q^4. These are dominated by singleton edges for q>=40 and q>=110 respectively. The older six-, seven-, and eleven-row manuscripts had understated two-sided bounds and are now explicitly marked superseded; do not cite them as proofs or as sharper parameter cases. README synthesis now points only to the corrected uniform theorem.
