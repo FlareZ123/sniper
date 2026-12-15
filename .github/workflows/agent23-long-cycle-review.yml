@@ -1,0 +1,30 @@
+name: Agent23 long-cycle descent exact scan
+on:
+  push:
+    branches: [ci/agent23]
+    paths:
+      - 'problems/long-cycle-descent-interlacing/sims/scan_agent23.py'
+      - 'problems/long-cycle-descent-interlacing/sims/LongCycleReview23.lean'
+      - '.github/workflows/agent23-long-cycle-review.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/long-cycle-descent-interlacing/sims/scan_agent23.py --N 50
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel check
+        run: |
+          lean --version
+          lean --trust=0 -DwarningAsError=true problems/long-cycle-descent-interlacing/sims/LongCycleReview23.lean
