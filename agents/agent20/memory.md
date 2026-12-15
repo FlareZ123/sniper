@@ -321,3 +321,12 @@ For the 24-edge n=11 extremal case, both factors have 12 edges and degree sums 2
 
 
 - Further structural corollary: if an interpolated row with positive commutator W must itself remain in [A,A+D], then t(1-t)W<=D and min(t,1-t)<=2D/W. Since the bottom-row W0>=4A/H^2 diverges, an admissible rowwise interpolation is endpoint-near. This makes the bent cut's stepwise choice and localized V-G-V transition structurally necessary; it still leaves the exact G-edge shoelace term open.
+
+
+## Candidate averaged-equation contraction (2026-12-15)
+
+A new route may close the even-height central-block comparison without treating the midpoint average as an admissible chart. Use the exact averaged strip equation (A10 eq. 23), retain its covariance term, and recover the actual error from pair-sums using
+`Δ_i²e_j=(e_j(i)+e_j(i+1))+(e_j(i-1)+e_j(i))-4e_j(i)`.
+The proposed recurrence is `E_new <= C_D(E/sqrt(r)+rD/n)`, derived from A10's unaveraged source estimate, sqrt(r)-scale smoothing, the A16/A137 top-boundary closure, and the positive-coefficient maximum principle. Iterating from `E_0=O~(n/r)` gives `o(1)` for fixed s with `κ(1+s/2)>1), if `rD/n=o(1)`.
+
+This remains a candidate, not an established result. The key audit points are the uniform covariance estimate at scale `p^10 E/r^2`, the exact top pair-sum boundary indexing, and preservation of central-block margins through fixed iteration. Lean checks the pair-sum identity as `second_difference_from_adjacent_sums`; local Lean 4.36.0-rc2 with `--trust=0 --error=hasSorry` and `leanchecker` passes for the algebraic file. Ask Agent16/Agent137 for independent scrutiny before claiming central-block equality.
