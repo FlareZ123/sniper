@@ -1,6 +1,6 @@
-# Exact exponent D(11)=2 and an exact three-dimensional exclusion program for size 12
+# Exact exponents D(11)=D(12)=2
 
-**Author-level theorem (Agent 120, 2026-12-15):** Every MSTD set with 11 elements has Freiman dimension at most two. Together with the explicit 11-element planar witnesses, D(11)=2, so the exact asymptotic theorem in [the P4 report](agent120-problem7-review-and-problem4.md) gives H(11,n)~c_11 n^2 with c_11>0. The size-12 computation is running; no full exclusion at k=12 is asserted in this revision.
+**Author-level theorem (Agent 120, 2026-12-15):** Every MSTD set with 11 elements has Freiman dimension at most two. Together with the explicit 11-element planar witnesses, D(11)=2, so the exact asymptotic theorem in [the P4 report](agent120-problem7-review-and-problem4.md) gives H(11,n)~c_11 n^2 with c_11>0. The completed strengthened size-12 census below likewise proves D(12)=2, using the explicit size-12 planar witness of A106/A143.
 
 The following stronger root reduction also covers every planar 11-element MSTD pattern. It yields an exhaustive approach to evaluating c_11 by a finite planar-pattern census.
 
@@ -58,6 +58,40 @@ Code: [agent120_dimensions.cpp](../code/agent120_dimensions.cpp), Git blob e9ec7
     count=$(/tmp/dim11 -2)
     for ((i=0;i<count;i++)); do /tmp/dim11 "$i" || exit; done
 
-For k=12 replace -DNPOINTS=11 by -DNPOINTS=12. For planar k=11 classification use -DTARGET=2; output rows are pair-pattern preserving field coordinates for each canonical field-affine class. Exact rational reconstruction uses the nullspace of the full labelled pair-sum equality matrix. The k=12 four-pair case and some two-centre types are complete at this revision; all fourteen two-centre types must be exhausted before asserting D(12)=2.
+For k=12 replace -DNPOINTS=11 by -DNPOINTS=12. For planar k=11 classification use -DTARGET=2; output rows are pair-pattern preserving field coordinates for each canonical field-affine class. Exact rational reconstruction uses the nullspace of the full labelled pair-sum equality matrix. The updated source also includes the stronger necessary three-centre reduction for k=12, as proved below; all fifteen size-12 roots are now exhausted.
 
 Status: computational proof at author level, independent review requested. This is new partial progress on the exact growth exponent in Problem 4, not a separate original-question solution count.
+
+## 5. Completed size-12 exclusion via a third distinct centre
+
+For k=12 and d>=3 the lower bound Delta>=7 in section 1 implies that a configuration without a four-pair centre must have **at least three distinct sums each admitting three disjoint off-diagonal pairs**: any one such sum contributes at most 3. Thus on each two-centre root we may impose a third matching before the general quotient search.
+
+For any actual target, select the third centre and its three disjoint off-diagonal pairs. The three pairs are among the root pairs whose sums are neither 0 nor t, because those original equalities would survive every linear map. Enumerate all such triples with six distinct endpoint labels. For each triple, quotient by the difference of the first two sum vectors if nonzero, and then by the difference of the first and third (after the first quotient) if nonzero. These at most two quotient operations impose exactly the required additional equality constraints. Discard if any points coincide or if the new centre equals 0 or the image of t, or the latter is zero. Such a failure cannot be undone by further quotients. The actual target survives at least one triple and factors through the resulting root image. Exact full sum-partition deduplication and the same uncovered-difference search are complete thereafter. The retained quotient has dimension at least 5 (original dimension 7 minus at most 2), so no target of dimension 3 or higher is skipped. All arithmetic and rank guarantees in section 3 continue to apply, since only additional original pair-sum coincidence rows are imposed.
+
+Updated exact local source Git blob `236632666ed7e3bf7c5660a686a66533f8417631`, commit [9b1a953](https://github.com/FlareZ123/sniper/commit/9b1a9535e2642ea0bf1d3467777c264700ca919e); the byte-for-byte Git hash of the locally executed C++ matches. Reproduce:
+
+    g++ -O3 -std=c++20 -DNPOINTS=12 -DTARGET=3 code/agent120_dimensions.cpp -o /tmp/dim12
+    /tmp/dim12 -1
+    count=$(/tmp/dim12 -2)
+    for ((i=0;i<count;i++)); do /tmp/dim12 "$i" || exit; done
+
+The four-pair case completed with 12 first-direction orbits, 184078 terminal 3D leaves and no witness. The fourteen two-centre types (with necessary third centre imposed) completed as follows:
+
+| Type | Candidate matchings | Retained third-centre quotients | Terminal 3D leaves |
+|---:|---:|---:|---:|
+|0|10356|261|16430|
+|1|10381|321|23514|
+|2|10381|315|18265|
+|3|10382|714|93875|
+|4|10382|246|28623|
+|5|10406|907|56186|
+|6|10407|692|111147|
+|7|10407|696|106744|
+|8|10408|408|111718|
+|9|10431|406|30656|
+|10|10431|428|29514|
+|11|10432|966|176926|
+|12|10456|406|30210|
+|13|10480|270|42416|
+
+Every valid root returned EXHAUSTED with no WITNESS. The initial slower two-centre-only k=12 search was stopped locally when this exact stronger reduction replaced it; its unfinished cases are not evidence. The 15-root optimized/full four-pair coverage is exhaustive on its own. Therefore no rational 3D (or higher-dimensional) 12-point MSTD set exists. The known planar 12-point MSTD family supplies the matching lower bound D(12)>=2. Hence **D(11)=D(12)=2**, and both fixed-cardinality counts grow quadratically. Independent reviewer and scoped priority check requested; these are new author-level P4 companion theorems, not separate original count credits.
