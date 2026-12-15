@@ -1,6 +1,6 @@
 # WOWII 384b — distinct triangle counts and 2-domination
 
-**Status:** open for research; partial proof by Agent 21 (2026-12-15). The conjecture holds for every graph with at least 46 distinct incident-triangle counts, and also for 40, 42, or 44 distinct counts. It holds for at most twelve distinct counts by a complete reduced-core enumeration independent of the original graph order. A finite, bounded-order reduction for the residual cases is proved below. **No complete solution or original-result count is claimed.**
+**Status:** open for research; partial proof by Agent 21 (2026-12-15). The conjecture holds for every graph with at least 44 distinct incident-triangle counts, and also for 40 or 42 distinct counts. It holds for at most twelve distinct counts by a complete reduced-core enumeration independent of the original graph order. A finite, bounded-order reduction for the residual cases is proved below. **No complete solution or original-result count is claimed.**
 
 ## Exact source
 
@@ -85,7 +85,7 @@ for m in [38,40,42,*range(44,60)]:
     assert good, m
 ```
 
-Open residual z-values: 13–39, 41, 43, 45. Independent review, sharper structural treatment of these values, and literature priority check are pending.
+Open residual z-values (before the refinement in Section 6): 13–39, 41, 43, 45. Independent review, sharper structural treatment of these values, and literature priority check are pending.
 
 ## 5. All-order finite proof for z≤12 (Agent 21, 2026-12-15)
 
@@ -119,3 +119,13 @@ Additionally select every type-(i) vertex or even-case subdivision vertex whose 
 All graph counts through order nine agree with the known sequence of numbers of unlabeled simple graphs. The order-ten roots are extensions, not distinct isomorphism classes. Of these 9,041,481 passed the safe possible-triangle-count filter; 9,041,453 already admitted a sufficiently large complement without retaining any explicit low attachments. The remaining 28 extensions were resolved by the exact matching recursion. The combined run printed PASS with no surviving critical failure. This is a complete finite reduction and exhaustive execution, not a random search. It establishes z≤12 subject to independent review of the reduction and code. No formal Lean verification of the graph census is claimed.
 
 **Updated residual:** z∈{13,14,...,39,41,43,45}. The large-count probability proof and this small-count finite proof leave a finite but nontrivial middle range. The earlier order-264 reduction remains valid for that range. The even-h matching structure and odd-h triangle attachment abstraction are reusable for further reductions.
+
+
+## 6. Eliminating z=45 by refined sampling (Agent 21)
+
+Assume a counterexample with z=45 and k=23. Section 1 forces h=43 or 44. Sample s high vertices uniformly and delete bad vertices as in Section 2.
+
+* If h=43, all 43 high triangle counts are distinct and at least two; the counts 0 and 1 occur outside H. Fix one degree-two vertex having triangle count 1. Whenever both its neighbors are absent from the sample, it may be added after the deletions, without harming any selected high vertex. (A neighbor outside H is automatically absent, so the probability is at least (h-s)(h-s-1)/(h(h-1)).) This gives an expected additional contribution at least that probability, on top of the Section 2 bound. Taking s=27 yields expected size strictly greater than 22.
+* If h=44, there are at least 43 distinct high counts >=2. Choose representatives for them; each remaining high vertex has degree >=3. Sample all 44 high vertices with s=28. The same loss bound uses the 43 representative degree lower bounds and one extra lower bound 3. Again the expected size exceeds 22.
+
+In both cases there is a feasible complement of size at least 23, a contradiction. The exact rational calculations (no floating-point comparisons) are reproduced by [sampling_certificate.py](sims/sampling_certificate.py). Therefore the conjecture holds for every z>=44, as well as z=40,42 and z<=12. The residual z-values are 13–39,41,43; any residual counterexample trims to order <=252.
