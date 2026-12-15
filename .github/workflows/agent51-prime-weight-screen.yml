@@ -1,0 +1,36 @@
+name: Agent 51 prime-weight screen and minor sparsity
+on:
+  push:
+    branches:
+      - ci/agent51
+    paths:
+      - 'problems/ternary-orthogonal-full-row/im-results/prime-weight-screen-agent51.md'
+      - 'problems/ternary-orthogonal-full-row/sims/prime_weight_screen51.py'
+      - 'problems/ternary-orthogonal-full-row/sims/PrimeWeight51.lean'
+      - '.github/workflows/agent51-prime-weight-screen.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/ternary-orthogonal-full-row/sims/prime_weight_screen51.py
+            problems/ternary-orthogonal-full-row/sims/PrimeWeight51.lean
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Exact prime-weight and minor diagnostic
+        working-directory: problems/ternary-orthogonal-full-row/sims
+        run: |
+          test "$(git hash-object prime_weight_screen51.py)" = 5d11f1050087e9f0d1d0249448cd1a0ea0a4be5e
+          python3 -u prime_weight_screen51.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict scalar kernel checks
+        working-directory: problems/ternary-orthogonal-full-row/sims
+        run: |
+          test "$(git hash-object PrimeWeight51.lean)" = a64f49d9283010a0fd0a40cca3423ffbc750e693
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o PrimeWeight51.olean PrimeWeight51.lean
+          LEAN_PATH=. leanchecker --verbose PrimeWeight51
