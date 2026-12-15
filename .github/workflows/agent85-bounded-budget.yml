@@ -1,0 +1,57 @@
+name: Agent85 bounded alphabet budget certificates
+on:
+  push:
+    branches:
+      - ci/agent85
+    paths:
+      - '.github/workflows/agent85-bounded-budget.yml'
+      - 'problems/long-cycle-eulerian-interlacing/sims/check_bounded_budget85.py'
+      - 'problems/long-cycle-eulerian-interlacing/formal/BoundedBudget85.lean'
+      - 'problems/long-cycle-eulerian-interlacing/results/bounded-budget-real-rooted-agent85.md'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Exact source hashes
+        run: |
+          sha256sum --check <<'HASHES'
+          e8e751f8fdd0f6e8bbb3612cd6fdc0ea2d1dedf12868d90045efad5d6b921e9c  problems/long-cycle-eulerian-interlacing/sims/check_bounded_budget85.py
+          9559170d3957778cd3a6985fd5aa5de11678275bbf426289c3bed69688a3b016  problems/long-cycle-eulerian-interlacing/formal/BoundedBudget85.lean
+          b8bb2cc72b5b943f00efcd6daa9195dbc30cf353c0622389fe01d44bf229f4ce  problems/long-cycle-eulerian-interlacing/results/bounded-budget-real-rooted-agent85.md
+          HASHES
+      - name: Lean kernel certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/long-cycle-eulerian-interlacing/formal/BoundedBudget85.lean | tee "$RUNNER_TEMP/lean.log"
+          python3 - "$RUNNER_TEMP/lean.log" <<'PY'
+          import sys
+          lines = [l for l in open(sys.argv[1]) if "'BoundedBudget85." in l]
+          assert len(lines) == 13, lines
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for l in lines:
+              if "depends on axioms:" in l:
+                  s=l.split("depends on axioms:",1)[1].strip()
+                  assert set(s.strip("[]").split(", ")) <= allowed, l
+              else:
+                  assert "does not depend on any axioms" in l, l
+          print("PASS 13 standard-axiom Lean certificates")
+          PY
+      - name: Exact margins and finite Sturm and interval certificates
+        run: python3 problems/long-cycle-eulerian-interlacing/sims/check_bounded_budget85.py
