@@ -23,3 +23,7 @@ The [complete polynomial companion](coefficientwise.md) proves that the path cub
 ## Author scalar Lean kernel replay
 
 [Complete scalar expression-level Lean verification](formal-verification.md): all 50 source modules passed locally, including all 392 finite scalar cases, all-order tensor extension, transfer, rooted minimum and equality, insertion-trace minimum and attainment, and the published recurrence. Final 12 named declarations use only standard axioms. The graph-semantic correspondence and isomorphism equality conclusion remain mathematical; polynomial strengthening has separate exact certificates.
+
+## Additional all-order scalar companion
+
+[4-tree minimum and uniqueness](FourTree135.md): every 4-tree minimizes its connected-set count uniquely at the fourth power of a path. Exact 625 parallel and 390,625 simplex oriented configurations checked using root symmetries, four-term difference recurrence and a length-1 versus length-at-least-2 split. Author-level proof, independent review and priority pending; no additional original count.
