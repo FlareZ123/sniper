@@ -243,6 +243,17 @@ theorem zero_cost_four_cycles_independent
     simp [fourCycle]
   · exact four_cycle_has_private_marked_edge a b u v hpair
 
+/-- Euler-rank cancellation: the augmented-graph cycle-rank payment
+    Q + z <= rho, combined with the exact quotient and peripheral rank
+    formulas, forces G + z + N <= R + b. -/
+theorem global_component_zero_group_budget
+    (R b N G z k mu m Q rho : Nat)
+    (hQ : Q + b + m = k + mu + G)
+    (hR : rho + N + m = R + k + mu)
+    (hcycles : Q + z ≤ rho) :
+    G + z + N ≤ R + b := by
+  omega
+
 #print axioms countP_unique_of_nodup
 #print axioms private_edge_cycles_independent
 #print axioms private_new_edge_cycles_independent_mod_old
@@ -252,6 +263,7 @@ theorem zero_cost_four_cycles_independent
 #print axioms zero_cost_four_cycles_independent
 #print axioms zero_cost_four_cycles_independent_mod_old
 #print axioms zero_cost_four_cycles_independent_mod_old_of_c6free
+#print axioms global_component_zero_group_budget
 #print axioms shared_bb_edge_counterexample_old_cycle
 #print axioms shared_bb_edge_counterexample_is_old
 
