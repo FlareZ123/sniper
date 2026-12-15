@@ -24,9 +24,9 @@ theorem target_denominator_exact :
 theorem strict_score_margin : combinedNum * targetDen < targetNum * combinedDen := by decide
 
 theorem margin_numerator_exact :
-    224 * marginNum = targetNum * combinedDen - combinedNum * targetDen := by decide
+    225 * marginNum = targetNum * combinedDen - combinedNum * targetDen := by decide
 
 theorem margin_denominator_exact :
-    224 * marginDen = targetDen * combinedDen := by decide
+    225 * marginDen = targetDen * combinedDen := by decide
 
 theorem margin_positive : 0 < marginNum := by decide
