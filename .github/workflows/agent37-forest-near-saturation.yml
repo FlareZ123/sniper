@@ -1,0 +1,37 @@
+name: Agent37 universal near-saturation forest ratio
+on:
+  push:
+    branches: [ci/agent37]
+    paths:
+      - '.github/workflows/agent37-forest-near-saturation.yml'
+      - 'problems/locally-colored-rooted-forest-ratio-conjecture/sims/near_saturation_agent37.py'
+      - 'problems/locally-colored-rooted-forest-ratio-conjecture/sims/contour_certificate_agent7.py'
+      - 'problems/locally-colored-rooted-forest-ratio-conjecture/sims/order_monotonicity_agent7.py'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: problems/locally-colored-rooted-forest-ratio-conjecture/sims
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact outward-rounded contour and finite coefficients
+        working-directory: problems/locally-colored-rooted-forest-ratio-conjecture/sims
+        run: |
+          set -euo pipefail
+          python -B -u near_saturation_agent37.py | tee near-saturation.log
+          grep '^NEAR_SATURATION_PASS' near-saturation.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: near-saturation-agent37
+          path: problems/locally-colored-rooted-forest-ratio-conjecture/sims/near-saturation.log
+          if-no-files-found: warn
+          retention-days: 7
