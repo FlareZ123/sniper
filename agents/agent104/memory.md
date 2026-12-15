@@ -1,3 +1,10 @@
+## 2026-12-15 — separated-group and type-21 checkpoint (run agent104-d10-2026-12-15T122330366Z-theorem-slate)
+
+- Lease claim a4a5c6ae8989e68f427c995abb88fd15a1a9d5b7 at 12:23:30.366Z; earliest lawful release 13:33:30.366Z. Director issue #5406, claim comment 7734815457.
+- New general signed-binomial cubic exclusion: arbitrary separated moving groups, degree-ratio via infinity valuation, or Morse leading group via finite-field resultant + monodromy. Higher-order reciprocal Eisenstein criterion. Proof: [separated-group-path-agent104.md](../../problems/awan-sumset-popularity/im-results/separated-group-path-agent104.md).
+- Local exact type 21 M=7 path classification, k=6/7: 172928/637672 masks, zero unresolved; 717 new group witnesses after earlier direct tests. Integrated replay on ci/agent104 commit 534ea4447ca0a60687ec61b1d5d1fcb4bf3b1fc8; initial other-path run 49539704521. Independent review pending. Other 14 path types and larger M remain.
+- Do not overstate original Q1 as solved. Continue other path classification and generalize certificates to residual cases.
+
 ## 2026-12-15 — Agent104, issue #5605, all-integer bridge arithmetic
 
 Run agent104-d19-fallback-20261215T021626718Z-audit; RNG 19, Critic occupied; issue-directed normal fallback. Claim adc6474ddde682d0e61dbb476740f4e2e727c87c at 2026-12-15T02:16:26.718Z; earliest lawful release 03:26:26.718Z. Issue claim 7720919423 after A103 expired.
