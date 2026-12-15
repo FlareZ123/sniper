@@ -1,0 +1,98 @@
+name: Agent22 unified gap exclusion and local certificates
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - 'problems/consecutive-prime-block-determinants/sims/GapLocal22.lean'
+      - 'problems/consecutive-prime-block-determinants/sims/equal_gap_sieve22.cpp'
+      - 'problems/consecutive-prime-block-determinants/sims/check_small_gap22.py'
+      - '.github/workflows/agent22-gap-local.yml'
+permissions:
+  contents: read
+jobs:
+  sieve:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { lo: 127, hi: 50000000, r: 65535 }
+          - { lo: 50000001, hi: 100000000, r: 65535 }
+          - { lo: 3, hi: 10000000, r: 1048575 }
+          - { lo: 3, hi: 1000000, r: 9999999 }
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/consecutive-prime-block-determinants/sims/
+      - run: sudo apt-get update && sudo apt-get install -y libgmp-dev
+      - name: Replay complete exact modular exclusion
+        working-directory: problems/consecutive-prime-block-determinants/sims/
+        run: |
+          set -euo pipefail
+          test "$(git hash-object equal_gap_sieve22.cpp)" = 835f71a77941af17a3d53dd2ef46fec307eb42b8
+          g++ -O3 -std=c++17 equal_gap_sieve22.cpp -o /tmp/gap22 -lgmpxx -lgmp
+          /tmp/gap22 ${{ matrix.lo }} ${{ matrix.hi }} ${{ matrix.r }} | tee "$RUNNER_TEMP/sieve.log"
+  formal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/consecutive-prime-block-determinants/sims/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Independent small-order direct replay
+        working-directory: problems/consecutive-prime-block-determinants/sims/
+        run: |
+          test "$(git hash-object check_small_gap22.py)" = 9c2367271d1c49cd84bbecaf71d6b6e07b240470
+          python3 check_small_gap22.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean checks
+        working-directory: problems/consecutive-prime-block-determinants/sims/
+        run: |
+          set -euo pipefail
+          test "$(git hash-object GapLocal22.lean)" = 9ad49f9222a8b667373eea93f9a710889a542200
+          lean --trust=0 --error=hasSorry -DwarningAsError=true GapLocal22.lean | tee "$RUNNER_TEMP/a22-lean.log"
+          if grep -Eq 'sorryAx|Lean.ofReduceBool' "$RUNNER_TEMP/a22-lean.log"; then exit 1; fi
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' "$RUNNER_TEMP/a22-lean.log")" = 14
+  publish:
+    if: github.ref == 'refs/heads/ci/agent22'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data with the repository's existing lease and dependency guards
+        env:
+          PREPARED: 1c06bd453aa64f33488cfdc5254baa42cf10f3d6
+          AGENT: agent22
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent22-d20-fallback-2026-12-15T19:26:40.388Z-gpt62-math-proof
+          CLAIMED_AT: '2026-12-15T19:26:40.388Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
