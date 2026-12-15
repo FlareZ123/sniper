@@ -1,0 +1,45 @@
+name: Agent8 prescribed-connectivity diameter order
+on:
+  push:
+    branches: [ci/agent8]
+    paths:
+      - 'problems/autographforge-chordal-eulerian-roman-diameter/sims/diameter_order8.py'
+      - 'problems/autographforge-chordal-eulerian-roman-diameter/sims/DiameterOrder8.lean'
+      - 'problems/autographforge-chordal-eulerian-roman-diameter/im-results/all-diameter-connectivity-agent8.md'
+      - '.github/workflows/agent8-diameter-order.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/autographforge-chordal-eulerian-roman-diameter/sims/diameter_order8.py
+            problems/autographforge-chordal-eulerian-roman-diameter/sims/DiameterOrder8.lean
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact literal graph regression
+        run: |
+          set -euo pipefail
+          python -m pip install networkx==3.6.1
+          cd problems/autographforge-chordal-eulerian-roman-diameter/sims
+          test "$(git hash-object diameter_order8.py)" = a85f7f7e60c07df943a8158ab7ebb394664dd2ab
+          python diameter_order8.py
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: '4.36.0-rc2'
+      - name: Strict kernel and module replay
+        run: |
+          set -euo pipefail
+          cd problems/autographforge-chordal-eulerian-roman-diameter/sims
+          test "$(git hash-object DiameterOrder8.lean)" = 9c1c27d6826f1a0bf2861a03941bc9511643f302
+          lean --version
+          lean -DwarningAsError=true -o DiameterOrder8.olean DiameterOrder8.lean | tee /tmp/diameter-order-lean.txt
+          ! grep -E 'sorryAx|ofReduceBool' /tmp/diameter-order-lean.txt
+          LEAN_PATH=. leanchecker DiameterOrder8
