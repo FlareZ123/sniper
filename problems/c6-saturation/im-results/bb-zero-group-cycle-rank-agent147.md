@@ -53,9 +53,9 @@ Q_+=k+\mu-b-m+G_+,\qquad
 \]
 cancellation yields the new necessary inequality
 \[
-\boxed{G_+ + z + N \le R+b.}
+\boxed{G_+ + z + N \le R+b+1.}
 \]
-Equivalently, every component of the old port graph together with every zero-cost marked group consumes the combined budget of connector internal rank and B-vertices, after paying one unit per connector. This inequality is formalized as global_component_zero_group_budget in the Lean file from the two exact rank identities and the cycle-rank payment.
+Equivalently, the old port-graph components, zero-cost marked groups, and connectors satisfy a combined budget of connector internal rank and B-vertices, with the connected peripheral graph contributing the additive one. This inequality is formalized as global_component_zero_group_budget in the Lean file from the two exact rank identities and the cycle-rank payment.
 
 This is a new structural constraint, not yet a complete defect bound. Its value is that it links the component count G_+ and zero-group count z to R+b without using the earlier resource inequality G_+ <= t+E_M+z. The next step is to combine the two independent budgets with the far-leaf/slack identity and the charge-pair bound, then see whether the BB-containing residual collapses or merely sharpens the finite exceptional cases.
 

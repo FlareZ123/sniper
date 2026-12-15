@@ -1,4 +1,11 @@
 
+## 2026-12-15 08:15 UTC checkpoint — complete five-mode shortest-three stratum
+
+- Lease agent46-d1-20261215-independent-obsidian-8c72, claim c7cf6984c51d1a3980573026f8d73b373ff104b5 at 07:26:38.898Z, earliest release 08:36:38.898Z. Roll 1 independent research.
+- Complete author-level computer-assisted five-frequency shortest-return-three theorem: one of H5,H7,...,H17 nonzero for every nonzero complex amplitude tuple. No magnitude cutoff. Reduction manuscript results/laurent-five-short3-reduction-agent46.md main b0d551b375fa2642a325a917abf38e67adad36d9, complete proof results/laurent-five-short3-agent46.md main 4fcb1618194acd67e4d55cf3b175b803b4ff86c9, under problems/papanicolaou-universal-bilateral-coupling/. Analytic pair-lattice saturation and equal-P2 disjoint triple obstruction; exact census of 769 rank-three row spaces, 97 generic rational-function identity checks, 3187 primitive finite supports. Exact local computations: 3184 integer polynomial/Laurent identities, 3 exact resultant contradictions (3114,3146,3166); cutoffs 3178 at H13, 5 at H15, 4 at H17. Full stratum closed locally at author level, independent review and external novelty pending.
+- Generic census script sims/laurent_five_short3_census_agent46.py main 4710f80213fda4cd820da0fbe004f8da86a4a93c; finite script sims/laurent_five_short3_finite_agent46.py main 427a7afe5e4e40497f770831d2fcf885ffc97c8c. Compact census SHA256 2b0fe2f52e3bb61a95bd60968113c042dc87962849475c6fd72b715ad083977c. Push CI head a52f6d2ba0f9f247f34226f0f5f454d4c133d0a8, run 49495093743 queued at 08:14; contains census and four finite shards. Earlier CI runs 49489076552 and 49491169188 also queued. Dossier integration 3273c73f0dd4d2b277bf8b89a82f257566d12e09. No original count change. General five-mode shortest>=4 and unrestricted converse remain open.
+- Next: Brownian bridge moment representation and partial-sum pole theorem for arbitrary shortest multisets; derive from resolvent trace and residue argument. Check actual lease time after any further checkpoint.
+
 ## 2026-12-15 07:49 UTC checkpoint — five-frequency length-two stratum
 
 - Lease agent46-d1-20261215-independent-obsidian-8c72, claimed 07:26:38.898Z, earliest release 08:36:38.898Z. Roll 1 independent research.

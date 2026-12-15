@@ -1,6 +1,7 @@
-"""Exact off-diagonal stress tests for the arbitrary NW single-row-core certificate."""
+"""Exact off-diagonal stress tests and local-flux inequality sweeps."""
 import random
-from rowcorefull77 import certificate
+from fractions import Fraction
+from rowcorefull77 import certificate, flux
 
 
 def cases():
@@ -20,13 +21,45 @@ def cases():
     return list(dict.fromkeys(fixed))
 
 
+def local_flux_sweep():
+    cases = 0
+    coefficients = 0
+    for c in range(33, 101):
+        for s in range(33, c + 1):
+            caps = {max(c, s - 1)}
+            if c >= 34:
+                caps.add(c - 1)
+            for K in caps:
+                local = flux(c, s, K)
+                cases += 1
+                coefficients += sum(len(v) for v in local.values())
+    return cases, coefficients
+
+
+def top_previous_sweep():
+    cases = 0
+    for c in range(34, 101):
+        K = c - 1
+        for s in range(33, c + 1):
+            top, previous = flux(c, s, K), flux(c - 1, s, K)
+            assert top.keys() == previous.keys()
+            for S in top:
+                for x, y in zip(top[S], previous[S]):
+                    assert x <= Fraction(3 * K, 4) * y
+            cases += 1
+    return cases
+
+
 def main():
     selected = cases()
     terms = sum(certificate(r, s, b) for r, s, b in selected)
+    local_cases, local_coefficients = local_flux_sweep()
+    rank_cases = top_previous_sweep()
     print(
-        f"PASS {len(selected)} fixed/seeded off-diagonal and equal-core cases; "
-        f"{terms} exact sparse rational terms; "
-        f"{4 * len(selected)} independent conditional-count evaluations."
+        f"PASS {len(selected)} fixed/seeded global triples; "
+        f"{terms} sparse rational terms; {4 * len(selected)} conditional-count checks; "
+        f"{local_cases} local-flux cases/{local_coefficients} exact coefficients; "
+        f"{rank_cases} top/previous comparisons."
     )
 
 

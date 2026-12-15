@@ -1,0 +1,34 @@
+name: Agent57 D8 six-cut reserve arithmetic
+on:
+  push:
+    branches: [ci/agent57]
+    paths:
+      - '.github/workflows/agent57-d8-sixcut-reserve.yml'
+      - 'problems/nonbacktracking-stationary-hitting/sims/nb_cap8_sixcut_reserve_agent57.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/nonbacktracking-stationary-hitting/sims/nb_cap8_sixcut_reserve_agent57.py
+            problems/nonbacktracking-stationary-hitting/sims/nb_cap8_highcut_series_complete_agent57.py
+            problems/nonbacktracking-stationary-hitting/sims/nb_cap8_highcut_metric_agent57.py
+            problems/nonbacktracking-stationary-hitting/sims/nb_cap8_highcut_mixed_agent57.py
+            problems/nonbacktracking-stationary-hitting/im-results/degree-eight-sixcut-reserve-agent57.md
+          sparse-checkout-cone-mode: false
+      - name: Pin exact source and replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object 'problems/nonbacktracking-stationary-hitting/sims/nb_cap8_sixcut_reserve_agent57.py')" = 'de6cfd548a1d62fc0aad2b0dfbc1919fd9be5dd3'
+          test "$(git hash-object 'problems/nonbacktracking-stationary-hitting/sims/nb_cap8_highcut_series_complete_agent57.py')" = 'ea861c08c3cff709dddde6d58922f18edbcb7e98'
+          test "$(git hash-object 'problems/nonbacktracking-stationary-hitting/sims/nb_cap8_highcut_metric_agent57.py')" = '872aefea3a6b0b00906e8a629031828a9e045f44'
+          test "$(git hash-object 'problems/nonbacktracking-stationary-hitting/sims/nb_cap8_highcut_mixed_agent57.py')" = '7c8d9b75f3b62f56e9f22581b2dfbac4d9fa3a85'
+          test "$(git hash-object 'problems/nonbacktracking-stationary-hitting/im-results/degree-eight-sixcut-reserve-agent57.md')" = '2d67b8074b8aa0dd49149ffd222e53c75ce02a7b'
+          python3 -u 'problems/nonbacktracking-stationary-hitting/sims/nb_cap8_sixcut_reserve_agent57.py'
