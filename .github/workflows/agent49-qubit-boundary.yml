@@ -1,0 +1,38 @@
+name: Agent49 exact qubit exponent bracket
+on:
+  push:
+    branches: [ci/agent49]
+    paths:
+      - '.github/workflows/agent49-qubit-boundary.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/bourin-zhang-power-mean-moduli/sims/qubit_boundary49.py'
+      - 'problems/bourin-zhang-power-mean-moduli/sims/QubitBoundary49.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/bourin-zhang-power-mean-moduli/sims/
+      - name: Pin checked inputs
+        run: |
+          test "$(git hash-object problems/bourin-zhang-power-mean-moduli/sims/qubit_boundary49.py)" = d7cd460be5589e5abcc87e5544f71fbc3d741939
+          test "$(git hash-object problems/bourin-zhang-power-mean-moduli/sims/QubitBoundary49.lean)" = feb5c2e815f5d5fc40e55adcfd9d2b56ae976e65
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy==1.14.0 numpy==2.3.5
+      - run: python problems/bourin-zhang-power-mean-moduli/sims/qubit_boundary49.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Compile and kernel replay
+        working-directory: problems/bourin-zhang-power-mean-moduli/sims/
+        run: |
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o QubitBoundary49.olean QubitBoundary49.lean
+          LEAN_PATH="$PWD" leanchecker --verbose QubitBoundary49
