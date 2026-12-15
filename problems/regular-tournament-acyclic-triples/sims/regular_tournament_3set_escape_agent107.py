@@ -180,7 +180,7 @@ def main():
             triples += check_regular(out)
         print(f"PASS seeded regular samples n={n}: {samples} tournaments, "
               f"{triples} transitive triples")
-    print("PASS all finite structural regressions")
+    print("PASS all finite structural regressions; atomic workflow/input revision")
 
 
 if __name__ == "__main__":

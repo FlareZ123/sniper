@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/agent107-regular-tournament-3set.yml'
       - 'problems/regular-tournament-acyclic-triples/sims/regular_tournament_3set_escape_agent107.py'
+run-name: Agent 107 regular tournament TS regression
 permissions:
   contents: read
 jobs:
@@ -13,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - name: Exhaustive and seeded regular-tournament checks
         run: python3 problems/regular-tournament-acyclic-triples/sims/regular_tournament_3set_escape_agent107.py
