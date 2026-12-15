@@ -17,7 +17,7 @@ from rup import CNF
 
 def thin(C, lemmas):
     z = Z3()
-    raw = "\\n".join(
+    raw = "\n".join(
         ["(set-option :produce-unsat-cores true)", "(set-option :timeout 60000)"]
         + [f"(declare-const u{i} Bool)" for i in range(len(C.atoms))]
         + [f"(declare-const {name} Bool)" for name in C.props]
@@ -32,7 +32,7 @@ def thin(C, lemmas):
     if status != "unsat":
         raise RuntimeError("Boolean core " + status)
     core = sorted(
-        set(map(int, re.findall(r"\\bthm_(\\d+)\\b", z.eval("(get-unsat-core)"))))
+        set(map(int, re.findall(r"\bthm_(\d+)\b", z.eval("(get-unsat-core)"))))
     )
     z.close()
     answer = [lemmas[i] for i in core]
@@ -61,7 +61,7 @@ def check_arithmetic(lean_file, lean, expected):
         raise RuntimeError("Generated Lean file lacks arithmetic proof block")
     body = source[start:end]
     declarations = re.findall(
-        r"^theorem arith\\d+ .*?(?=^theorem arith\\d+ |\\Z)",
+        r"^theorem arith\d+ .*?(?=^theorem arith\d+ |\Z)",
         body,
         flags=re.M | re.S,
     )
@@ -69,10 +69,13 @@ def check_arithmetic(lean_file, lean, expected):
         raise RuntimeError(
             f"Arithmetic declaration parse mismatch: {len(declarations)} != {expected}"
         )
-    names = [re.match(r"theorem (arith\\d+) ", declaration)[1] for declaration in declarations]
+    names = [
+        re.match(r"theorem (arith\d+) ", declaration)[1]
+        for declaration in declarations
+    ]
     if names != [f"arith{i}" for i in range(expected)]:
         raise RuntimeError("Arithmetic theorem names are not consecutive")
-    namespace_match = re.search(r"^namespace (\\w+)\\s*$", header, re.M)
+    namespace_match = re.search(r"^namespace (\w+)\s*$", header, re.M)
     if not namespace_match:
         raise RuntimeError("Could not identify generated Lean namespace")
     namespace = namespace_match.group(1)
@@ -85,10 +88,10 @@ def check_arithmetic(lean_file, lean, expected):
         part.write_text(
             header
             + "".join(selected)
-            + "".join(f"#print axioms {name}\\n" for name in names[i : i + 24])
+            + "".join(f"#print axioms {name}\n" for name in names[i : i + 24])
             + "end "
             + namespace
-            + "\\n"
+            + "\n"
         )
         jobs.append((part, len(selected)))
 
@@ -99,7 +102,7 @@ def check_arithmetic(lean_file, lean, expected):
         )
         log = result.stdout + result.stderr
         part.with_suffix(".log").write_text(log)
-        axioms = re.findall(r"depends on axioms: \\[(.*?)\\]", log, re.S)
+        axioms = re.findall(r"depends on axioms: \[(.*?)\]", log, re.S)
         no_axioms = log.count("does not depend on any axioms")
         allowed = {"propext", "Classical.choice", "Quot.sound"}
         good = all(set(x.strip() for x in item.split(",")) <= allowed for item in axioms)
