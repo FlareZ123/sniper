@@ -2,10 +2,7 @@
 
 **Status:** Author-level complete finite cases; independent mathematical review and source/novelty comparison are pending. These are exact instances of the general prime-degree problem, not a solution of that general problem and not an additional original-problem count.
 
-**Statement.** Let \(f(p)\) be the minimum vertex-connectivity among finite connected simple graphs of valency \(p\) with at most two edge orbits under the full automorphism group. Then:
-\[
-\text{see the complete parameter table below}
-\]
+**Statement.** Let \(f(p)\) be the minimum vertex-connectivity among finite connected simple graphs of valency \(p\) with at most two edge orbits under the full automorphism group. Then (f(p)=K) for each row in the complete parameter table below.
 Each upper bound is attained by a lexicographic blow-up \(C_4[D]\), with \(D=K_u\times K_v\) the categorical product, using the parameter pairs below.
 
 ## 1. The common lower-bound reduction
@@ -20,7 +17,7 @@ p+1=ma+r+1\le(m+1)a\le\frac43ma<\frac43K\le p+1,
 \]
 a contradiction. Hence \(m=2\). Handshaking gives even \(a\), and
 \[
-r=p-2a,\qquad s=a-1-r=3a-p-1>0,\qquad \gcd(a,r)=1.
+r=p-2a,\qquad s=a-1-r=3a-p-1,\qquad \gcd(a,r)=\gcd(a,p)=1.
 \]
 
 The paired-orbital lemma in the cited theorem applies to \(F=\overline D\): its hypotheses (connected complement and absence of true twins) follow there from the displayed coprimality. For every \(F\)-neighborhood orbit of size \(b\), it gives the necessary divisibility/capacity condition
@@ -81,7 +78,7 @@ The identities \(3p-2=(3u-1)(3v-1)\) and the displayed degree equations are exac
 ## 3. Reproducibility and formal scope
 
 - [Lean development](../sims/PrimeOrbitCutsAgent43.lean) checks all sixteen candidate intervals, all 321 finite orbit-size exclusions, the generic interval-to-orbit argument, primality trial-division certificates, and witness arithmetic. It compiles with --trust=0 --error=hasSorry; only the standard propext, Classical.choice, and Quot.sound dependencies occur in the linear-arithmetic interval lemmas. The finite divisibility, primality, and witness statements have no additional axioms.
-- [Integer-only replay](../sims/check_prime_orbit_cuts_agent43.py) independently recomputes all 117 candidate rows using only Python's standard library. It has no graph-catalogue, numerical-spectrum, or external-package dependency.
+- [Integer-only replay](../sims/check_prime_orbit_cuts_agent43.py) independently recomputes all 321 candidate rows using only Python's standard library. It has no graph-catalogue, numerical-spectrum, or external-package dependency.
 - [Push-triggered CI](https://github.com/FlareZ123/sniper/actions/workflows/agent43-orbit3049.yml) is restricted to the reusable ci/agent43 branch. The workflow's matching run and logs are the authoritative remote replay evidence.
 
 The Lean file formalizes the finite arithmetic and its generic divisibility bridge; it does not formalize the graph-theoretic product reduction or the paired-orbital lemma. Those remain the analytic dependencies cited in Section 1. The sixteen exact cases are complete author-level mathematical arguments with reproducible finite certificates, pending independent reviews and an external novelty check. The general prime-degree minimum problem remains open.
