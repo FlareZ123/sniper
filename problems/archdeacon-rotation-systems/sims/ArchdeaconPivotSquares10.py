@@ -1,4 +1,4 @@
-"""Exact finite certificate for the pivot-layer bound J <= NM/4 <= 3B/4.
+"""Exact finite certificate for the pivot-layer bound J <= (N-2)M/4 <= 3(N-2)B/(4N).
 All identities use ordered samples with replacement, and integer arithmetic.
 """
 from itertools import combinations, permutations
@@ -51,8 +51,8 @@ def profile(a, check_cut_minimal=True):
     # 4m-16j=S, multiply by N^4; j=(J2+Jrep)/(2N^4).
     assert 4*M*n*n-8*(J2+Jrep)==sq,(n,M,J2,Jrep,sq)
     assert sum(q(s) for s in ns)==3*B-n*M
-    assert 2*J2<=M*n*n
-    if check_cut_minimal: assert M*n<=3*B and 2*J2<=3*B*n
+    assert 2*J2<=M*n*(n-2)
+    if check_cut_minimal: assert M*n<=3*B and 2*J2<=3*B*(n-2)
     return B,J2
 
 

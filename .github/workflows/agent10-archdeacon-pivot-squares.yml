@@ -38,7 +38,7 @@ jobs:
           python3 - <<'PY'
           import re
           rows=re.findall(r"'ArchdeaconPivotSquares10\.(\w+)' (?:depends on axioms: \[(.*?)\]|does not depend on any axioms)",open("cert.log").read())
-          expected=set("motifIdentity starCoefficient lightWeight sparseThreshold improvedWeight".split())
+          expected=set("motifIdentity starCoefficient lightWeight sparseThreshold improvedWeight finiteEdgeSquare".split())
           assert len(rows)==len(expected) and {n for n,_ in rows}==expected, rows
           for n,a in rows:
               assert set(x.strip() for x in a.split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"}, (n,a)

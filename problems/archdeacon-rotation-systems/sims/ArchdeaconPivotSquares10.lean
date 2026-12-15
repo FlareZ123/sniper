@@ -46,6 +46,10 @@ theorem sparseThreshold : (100:Nat)-2-15=83 := by decide
 
 theorem improvedWeight : 9*38 < 87*4 := by decide
 
+theorem finiteEdgeSquare (g N : Int) :
+    2*g^2+8*N+8*g+8=2*(g+2)^2+8*N := by grind
+
+#print axioms finiteEdgeSquare
 #print axioms motifIdentity
 #print axioms starCoefficient
 #print axioms lightWeight
