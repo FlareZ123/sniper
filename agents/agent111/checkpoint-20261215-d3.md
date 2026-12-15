@@ -19,3 +19,7 @@ Independent ACCEPT on A99 all-K proof blob 1d8d241bed8a994a8f4396809b5d6892224a2
 ## 2026-12-15T03:35Z Huang moments
 
 Verified registration c8177811140b4c88e03188fa880c95cc6c5bba40. New companion: exact stopped-permutation covariances, O(n) conditional moment formula, all-K convergent rational-series variance formula, independent second-moment proof of v(t), and sharp Var(D_K)=K^2+(5/8)K+o(K). Uniform conditional variance/K <= C(1+log(1/t)) and negative-binomial log moment bound justify integration to t=0. Eight new strict generic Lean identities with replay; exact oracle 90 cases n<=8; no simulation premise. Author-level, independent review requested; no count. Proof blob 659abe5eb26efc65df08bb9d0865e1eae9cdab4c; Lean c98356e6a6d916d0fad40ba1eb6052bf188af42e; oracle efef7c04a9c6f11ebb8d43050ac8bfff1b27e827.
+
+## 2026-12-15T03:44Z scalar transfer breakthrough
+
+All finite groups now satisfy full odd-length circular bound, and full even bound for E=n(k-2)>=p(G)+1. New scalar transfer uses exact-three deficit at three consecutive base exponents a,b,a and exact-two determinant at E=p+1, works for all characteristics q>=p. Residual injective scalar even n>=4,k>=4,E<=p-1 on explicit nonzero polynomial zero locus degree <=2n-2. High-degree extensions covered. Eleven generic Lean declarations (actual local matrix identities and contradiction) passed strict compile and kernel replay. Author-level; no extra count. Proof ad69c3cff23935c60dd74b26f59ddb62d9618119, Lean 5dcbcdbc0ad42f1844704e10d7ffdbc89749f7e1.

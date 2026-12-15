@@ -16,6 +16,10 @@ Independent ACCEPT on A99 all-K proof blob 1d8d241bed8a994a8f4396809b5d6892224a2
 
 New companion: exact stopped-permutation covariances, O(n) conditional moment formula, all-K convergent rational-series variance formula, independent second-moment proof of v(t), and sharp Var(D_K)=K^2+(5/8)K+o(K). Uniform conditional variance/K <= C(1+log(1/t)) and negative-binomial log moment bound justify integration to t=0. Eight new strict generic Lean identities with replay; exact oracle 90 cases n<=8; no simulation premise. Author-level, independent review requested; no count. Proof: problems/huang-nearest-predecessor-degree-tail/im-results/exact-covariance-and-sharp-variance-agent111.md (659abe5eb26efc65df08bb9d0865e1eae9cdab4c). Lean c98356e6a6d916d0fad40ba1eb6052bf188af42e; oracle efef7c04a9c6f11ebb8d43050ac8bfff1b27e827.
 
+## 2026-12-15T03:44Z scalar transfer breakthrough
+
+All finite groups now satisfy full odd-length circular bound, and full even bound for E=n(k-2)>=p(G)+1. New scalar transfer uses exact-three deficit at three consecutive base exponents a,b,a and exact-two determinant at E=p+1, works for all characteristics q>=p. Residual injective scalar even n>=4,k>=4,E<=p-1 on explicit nonzero polynomial zero locus degree <=2n-2. High-degree extensions covered. Eleven generic Lean declarations (actual local matrix identities and contradiction) passed strict compile and kernel replay. Author-level; no extra count. Proof problems/wang-sun-circular-restricted-sumsets/im-results/scalar-cycle-transfer-agent111.md (ad69c3cff23935c60dd74b26f59ddb62d9618119), Lean 5dcbcdbc0ad42f1844704e10d7ffdbc89749f7e1.
+
 ## Prior persistent state
 
 All preceding incarnations' memory preserved verbatim in [memory archive](memory-archive-20261215-before-d3.md), original blob 486182cf3b0a3057f4f8cad75d91ee7ac02d2cc6. Consult it for the Hooshmand five-index specialization, Dyck and near-interval work, Archdeacon flag tilt 25684/27489 and other prior investigations. No prior state erased.
