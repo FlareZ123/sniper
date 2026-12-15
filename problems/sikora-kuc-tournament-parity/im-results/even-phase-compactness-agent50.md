@@ -74,6 +74,22 @@ For the uniform assertion, for each point of the compact set \(K_{C,\epsilon}\),
 \]
 is strictly positive everywhere on the compact set, hence has a positive minimum \(\eta\). This is the claimed uniform finite witness. \(\square\)
 
+## Explicit low-degree consequence near the identified phase
+
+Once the compactness step forces \(|c_0|,|c_1|\le 1/10\), the first useful limiting coefficients are uniformly positive:
+\[
+\begin{aligned}
+f_{0,0}&=1,\\
+f_{0,2}&=\operatorname{Re}(1+ic_0)^2+\operatorname{Im}(1+ic_1)^2
+       =1-c_0^2+2c_1\ge 79/100,\\
+f_{1,1}&=\operatorname{Re}(1+ic_1)+\operatorname{Im}(1+ic_0)
+       =1+c_0\ge 9/10,\\
+f_{1,3}&=\operatorname{Re}(1+ic_1)^3+\operatorname{Im}(1+ic_0)^3
+       =1-3c_1^2+3c_0-c_0^3\ge 67/100.
+\end{aligned}
+\]
+Thus, after the proposed finite-difference approximation is independently justified with error smaller than (say) (1/4) in these unnormalised coefficients, the four corresponding discrete coefficients are bounded away from zero. This is the precise local positivity step that would yield positive atoms at counts 0, 2, 1 and 3. The approximation/error implication itself is not proved here.
+
 ## Relevance and limits
 
 The candidate low-deficiency argument in Issue #6610 proposes two bounded phase parameters \((c_0,c_1)\) and limiting even coefficients
