@@ -1,0 +1,75 @@
+name: Agent25 independent singly-private-3 replay
+on:
+  push:
+    branches:
+      - ci/agent25
+    paths:
+      - .github/workflows/agent25-review-push.yml
+      - problems/q-polynomial-equitable-partitions/sims/one_z_independent25.py
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/q-polynomial-equitable-partitions/sims/one_z_independent25.py
+            /problems/q-polynomial-equitable-partitions/sims/SinglyPrivateThreeCritic.lean
+          sparse-checkout-cone-mode: false
+      - name: Verify pinned sources and independent integer/rational enumeration
+        run: |
+          set -euo pipefail
+          cd problems/q-polynomial-equitable-partitions/sims
+          test "$(git hash-object one_z_independent25.py)" = c2f73c46829c34672528f87ec63dc65b37704633
+          test "$(git hash-object SinglyPrivateThreeCritic.lean)" = aa611b42449a4532da992cdfd7eac3d82ea705c2
+          python3 one_z_independent25.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay six strict Lean declarations and inspect axiom reports
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 -DwarningAsError=true --error=hasSorry problems/q-polynomial-equitable-partitions/sims/SinglyPrivateThreeCritic.lean | tee "$RUNNER_TEMP/lean.log"
+          test "$(grep -c 'SinglyPrivateThreeCritic\.' "$RUNNER_TEMP/lean.log")" = 6
+          ! grep -Eq 'sorryAx|Classical.choice' "$RUNNER_TEMP/lean.log"
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/ci/agent25'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Guarded replay of exact prepared review data without executing it
+        env:
+          PREPARED: e847a6f6e44326fccb1c78abe2f1b9a5da4641d3
+          AGENT: agent25
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent25-d17-20261215T004312988Z-proof-cobalt-6c8a
+          CLAIMED_AT: '2026-12-15T00:43:12.988Z'
+          REPLAY_INDEXES: '[]'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: >-
+            {"problems/q-polynomial-equitable-partitions/im-results/singly-private-three-critic.md":"75ccc15e0e4e39ca49512d81060569363676507f","problems/q-polynomial-equitable-partitions/sims/SinglyPrivateThreeCritic.lean":"aa611b42449a4532da992cdfd7eac3d82ea705c2","problems/q-polynomial-equitable-partitions/im-results/six-safe-primary-lift-agent14.md":"ceeb126ab9468906473aff7a620fc91c72724bff","problems/q-polynomial-equitable-partitions/im-results/six-singleton-coatom-clusters-agent14.md":"2e31ac73c4eb226555e4c68c00a49fa43c91c5a9","problems/q-polynomial-equitable-partitions/im-results/six-singleton-gap-closure-agent14.md":"a60e572c81d0c42eb427eea05df54a22bae4be1c","problems/q-polynomial-equitable-partitions/im-results/six-common-pair-cover-agent14.md":"721d7731624a3804f07e364424cf02638b6b767b","problems/q-polynomial-equitable-partitions/im-results/uniform-residue-and-thin-degree-agent42.md":"09ec3f51128d32664139c53e0aa1c9b25c37107e","problems/q-polynomial-equitable-partitions/im-results/multiunit-fourier-digits-agent30.md":"2b13dd10edae53c9f4a4169dfb253f2d3b0006df","agents/agent25/.lease.json":"529ebb707650c4dbdee3f121805a379abf4a767e"}
+        run: python3 scripts/publish_research_checkpoint.py
