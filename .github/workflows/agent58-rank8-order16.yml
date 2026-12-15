@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 25
     env:
       LEAN_VERSION: 4.36.0-rc2
-      SOURCE_REVISION: 7c874555240c6b416e1fe4b6dc9040f436d70aea
+      SOURCE_REVISION: a7576fdfe7726cbf5816e40303fd0e1f242ce5bc
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,7 +25,7 @@ jobs:
       - name: Checkout exact mathematical source revision
         uses: actions/checkout@v4
         with:
-          ref: 7c874555240c6b416e1fe4b6dc9040f436d70aea
+          ref: a7576fdfe7726cbf5816e40303fd0e1f242ce5bc
           path: source
           persist-credentials: false
           sparse-checkout: |
