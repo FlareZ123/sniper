@@ -1,0 +1,67 @@
+name: Agent46 n19 packed-prefix wide two-arrival
+on:
+  push:
+    branches: [ci/agent46]
+    paths:
+      - '.github/workflows/agent46-metered-packed-prefix.yml'
+      - 'problems/metered-permutation-invariance/sims/parking_two_step_saturated_agent46.cpp'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - run: |
+          cd problems/metered-permutation-invariance/sims/
+          g++ -O3 -march=native -fopenmp -std=c++17 -DORACLE parking_two_step_saturated_agent46.cpp -o /tmp/oracle
+          export OMP_NUM_THREADS=2
+          for s in 1 -1; do
+            for cfg in '9 4 4 1 2 4 1' '9 4 5 2 2 5 2' '9 5 6 2 1 5 1' '8 4 7 1 2 4 1' '8 3 6 2 0 4 2' '9 2 8 0 2 4 1'; do
+              read -r n t l k o b q <<< "$cfg"
+              /tmp/oracle "$n" "$t" "$l" "$k" "$o" "$s" 0 "$b" "$q"
+            done
+          done
+  bounds:
+    needs: oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {side: lower, t: 10, L: 12, sign: 1}
+          - {side: upper, t: 11, L: 11, sign: -1}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          cd problems/metered-permutation-invariance/sims/
+          g++ -O3 -march=native -fopenmp -std=c++17 parking_literal_lift_agent46.cpp -o /tmp/lift
+          OMP_NUM_THREADS=4 /tmp/lift 19 ${{ matrix.t }} ${{ matrix.L }} 4 2 ${{ matrix.sign }} 36 8 2 | tee /tmp/${{ matrix.side }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.side }}-packed
+          path: /tmp/${{ matrix.side }}.log
+  gate:
+    if: always() && needs.oracle.result == 'success'
+    needs: [oracle, bounds]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*-packed'
+          merge-multiple: true
+          path: /tmp/logs
+      - run: python 'problems/metered-permutation-invariance/sims/verify_adaptive_stop_agent46.py' --lower /tmp/logs/lower.log --upper /tmp/logs/upper.log --through 300

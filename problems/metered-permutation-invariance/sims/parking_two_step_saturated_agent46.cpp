@@ -194,7 +194,7 @@ template<class T,class R=W>Layers<R> partial(const Layers<T>&next,int p){auto ou
  for(int S=0;S<(1<<p);S++){int b=pc(S);if(!feasible(p,S))continue;int h=p-b;
   for(const Row&r:rows[b]){int k=r.vac.size()-1;const T*vh=h<G?next[S].data()+r.off:nullptr;R*dst=out[S].data()+r.off;const T*in[J];int gaps[J];
    for(int j=0;j<k;j++){int y=r.vac[j];in[j]=next[S|(1<<p)].data()+r.next[y]->off;gaps[j]=r.vac[j+1]-y;}
-   for(int a=0;a<r.P;a++){W f=vh?wide(vh[a]):0,Z=G*f,last=0;for(int j=0;j<k;j++){int y=r.vac[j];last=wide(in[j][r.mp[y][a].newest]);Z+=gaps[j]*last;}W raw=Z+(h==G?G*(last-f):h*min(W(0),last-f));if constexpr(is_same<R,W>::value)dst[a]=raw;else {assert(-W(n)*CAP<=raw&&raw<=W(n)*CAP);dst[a]=R(floorDiv(I(raw),n));}}
+   for(int a=0;a<r.P;a++){W f=vh?wide(vh[a]):0,Z=G*f,last=0;for(int j=0;j<k;j++){int y=r.vac[j];last=wide(in[j][r.mp[y][a].newest]);Z+=gaps[j]*last;}W raw=Z+(h==G?G*(last-f):h*min(W(0),last-f));if constexpr(is_same<R,W>::value)dst[a]=raw;else {assert(-W(n)*CAP<=raw&&raw<=W(n)*CAP);if constexpr(is_same<R,V>::value)dst[a]=encode(int(floorDiv(I(raw),n)));else dst[a]=R(floorDiv(I(raw),n));}}
   }
  }return out;}
 // Exact two-arrival partial transfer: p<=t-2, no departure before either parking.
@@ -206,7 +206,7 @@ template<class T,class R=int32_t>Layers<R> partial2(const Layers<T>&next,int p){
  for(int S=0;S<(1<<p);S++){int b=pc(S);if(!feasible(p,S))continue;int h=p-b;
   for(const Row&r:rows[b]){size_t q=r.pairs.size();const T*vin[MAXP];I F[J][J],raw[1];R*dst=out[S].data()+r.off;
    for(size_t j=0;j<q;j++){const auto&e=r.pairs[j];unsigned U=S|(e.newBits<<p);vin[j]=feasible(p+2,U)?next[U].data()+e.target->off:nullptr;}
-   for(int a=0;a<r.P;a++){for(size_t j=0;j<q;j++){const auto&e=r.pairs[j];F[e.i][e.j]=vin[j]?I(wide(vin[j][e.newest(a)])):0;}fast_rows<2>(r,F,h,raw);if constexpr(is_same<R,I>::value)dst[a]=raw[0];else dst[a]=R(floorDiv(raw[0],n*n));}
+   for(int a=0;a<r.P;a++){for(size_t j=0;j<q;j++){const auto&e=r.pairs[j];F[e.i][e.j]=vin[j]?I(wide(vin[j][e.newest(a)])):0;}fast_rows<2>(r,F,h,raw);if constexpr(is_same<R,I>::value)dst[a]=raw[0];else if constexpr(is_same<R,V>::value)dst[a]=encode(int(floorDiv(raw[0],n*n)));else dst[a]=R(floorDiv(raw[0],n*n));}
   }
  }return out;}
 template<class R=int32_t>Layers<R> odd_partial(const Layers<V>&v){int p=t-2;auto out=alloc<R>(p+1,numeric_limits<R>::max());
@@ -216,11 +216,13 @@ template<class R=int32_t>Layers<R> odd_partial(const Layers<V>&v){int p=t-2;auto
    for(size_t j=0;j<q;j++){const auto&e=r.pairs[j];unsigned U=S|(e.newBits<<p);vin[j]=feasible(t,U)?v[U].data()+e.target->off:nullptr;}
    for(size_t j=0;j<r.vac.size();j++){int w=r.vac[j];dst[j]=(w<L||h<G)?out[(S<<1)|(w<L)].data()+(w<L?r.next[w]->off:r.off):nullptr;}
    for(int a=0;a<r.P;a++){for(size_t j=0;j<q;j++){const auto&e=r.pairs[j];F[e.i][e.j]=vin[j]?decode(vin[j][e.newest(a)]):0;}fast_rows<1>(r,F,h,raw);
-    for(size_t j=0;j<r.vac.size();j++){int w=r.vac[j];if(!dst[j])continue;uint32_t k=w<L?r.mp[w][a].oldest:a;R z;if constexpr(is_same<R,I>::value)z=raw[j];else z=R(floorDiv(raw[j],n*n));dst[j][k]=min(dst[j][k],z);}
+    for(size_t j=0;j<r.vac.size();j++){int w=r.vac[j];if(!dst[j])continue;uint32_t k=w<L?r.mp[w][a].oldest:a;R z;if constexpr(is_same<R,I>::value)z=raw[j];else if constexpr(is_same<R,V>::value)z=encode(int(floorDiv(raw[j],n*n)));else z=R(floorDiv(raw[j],n*n));dst[j][k]=min(dst[j][k],z);}
    }
   }
  }for(const auto&a:out)assert(find(a.begin(),a.end(),numeric_limits<R>::max())==a.end());return out;}
-W pair_prefix(const Layers<V>&v,bool odd){int p;Layers<int32_t> cur;if(odd){cur=odd_partial(v);p=t-1;}else{cur=partial2(v,t-2);p=t-2;}while(p>=2){cur=partial2(cur,p-2);p-=2;}if(p==1)cur=partial<int32_t,int32_t>(cur,0);W z=cur[0][0];for(int i=0;i<t+int(odd);i++)z*=n;return z;}
+W pair_prefix32(const Layers<V>&v,bool odd){int p;Layers<int32_t> cur;if(odd){cur=odd_partial(v);p=t-1;}else{cur=partial2(v,t-2);p=t-2;}while(p>=2){cur=partial2(cur,p-2);p-=2;}if(p==1)cur=partial<int32_t,int32_t>(cur,0);W z=cur[0][0];for(int i=0;i<t+int(odd);i++)z*=n;return z;}
+// Packed signed prefix layers: the same row minimum, floor division, then directed grid rounding.
+W pair_prefix(const Layers<V>&v,bool odd){int p;Layers<V> cur;if(odd){cur=odd_partial<V>(v);p=t-1;}else{cur=partial2<V,V>(v,t-2);p=t-2;}while(p>=2){cur=partial2<V,V>(cur,p-2);p-=2;}if(p==1)cur=partial<V,V>(cur,0);W z=decode(cur[0][0]);for(int i=0;i<t+int(odd);i++)z*=n;return z;}
 template<class T>W prefix(const Layers<T>&v){auto cur=partial(v,t-1);for(int p=t-2;p>=0;p--)cur=partial(cur,p);return cur[0][0];}
 template<class T>W prefix_scaled(const Layers<T>&v){auto cur=partial<T,int32_t>(v,t-1);for(int p=t-2;p>=0;p--)cur=partial<int32_t,int32_t>(cur,p);W z=cur[0][0];for(int p=0;p<t;p++)z*=n;return z;}
 string dec(W x){if(x==0)return "0";bool neg=x<0;if(neg)x=-x;string s;while(x){s.push_back('0'+int(x%10));x/=10;}if(neg)s.push_back('-');reverse(s.begin(),s.end());return s;}
@@ -235,7 +237,7 @@ void oracle(){assert(n<=9&&t<=5);mt19937 rng(210512);auto v=alloc<V>(t,0);for(au
   }else{partialq++;if(P.p==t-1||P.p==t-2){I pair=0;for(int a=0;a<n;a++){int y=park(occ,a);if(y<0)continue;unsigned occ1=occ|(1u<<y);for(int b=0;b<n;b++){int z=park(occ1,b);if(z<0)continue;vector<int>qq(q.begin()+(P.p==t-1),q.end());qq.push_back(y);qq.push_back(z);auto R=project(qq);pair+=decode(v[R.S][R.idx]);}}auto&dest=P.p==t-1?wantOdd[P.S][P.idx]:wantP2[P.S][P.idx];dest=min(dest,pair);}W r=0;for(int a=0;a<n;a++){int y=park(occ,a);if(y<0)continue;q.push_back(y);auto R=project(q);r+=R.p==t?W(decode(v[R.S][R.idx])):pp[R.p][R.S][R.idx];q.pop_back();}bp[P.p][P.S][P.idx]=min(bp[P.p][P.S][P.idx],r);
    for(int y=0;y<n;y++)if(!(occ>>y&1)){q.push_back(y);walk(occ|(1u<<y));q.pop_back();}}
  };walk(0);assert(want1==got1&&want2==got2&&pp==bp&&gotOdd==wantOdd&&gotP2==wantP2);Rate want;for(unsigned S=0;S<(1u<<t);S++)for(size_t a=0;a<v[S].size();a++)want.add(want2[S][a],decode(v[S][a]));assert(rate.have&&want.have&&W(rate.a)*want.b==W(want.a)*rate.b);
- assert(prefix_scaled(v)<=prefix(v));auto scaled1=step1<int32_t>(v);for(unsigned S=0;S<(1u<<t);S++)for(size_t a=0;a<scaled1[S].size();a++)assert(scaled1[S][a]==floorDiv(got1[S][a],n));assert(n*prefix_scaled(scaled1)<=prefix(got1));setdiv(n*n);auto [rounded,r0]=step2<V>(v);auto stream=v;auto r1=stream_step<true>(stream);stream_step<false>(stream);assert(stream==rounded&&W(r0.a)*r1.b==W(r1.a)*r0.b);assert(sgn*pair_prefix(v,false)>0&&sgn*pair_prefix(v,true)>0);
+ assert(prefix_scaled(v)<=prefix(v));auto scaled1=step1<int32_t>(v);for(unsigned S=0;S<(1u<<t);S++)for(size_t a=0;a<scaled1[S].size();a++)assert(scaled1[S][a]==floorDiv(got1[S][a],n));assert(n*prefix_scaled(scaled1)<=prefix(got1));setdiv(n*n);auto [rounded,r0]=step2<V>(v);auto stream=v;auto r1=stream_step<true>(stream);stream_step<false>(stream);assert(stream==rounded&&W(r0.a)*r1.b==W(r1.a)*r0.b);assert(sgn*pair_prefix(v,false)>0&&sgn*pair_prefix(v,true)>0);assert(pair_prefix(v,false)<=pair_prefix32(v,false)&&pair_prefix(v,true)<=pair_prefix32(v,true));
  printf("LITERAL TWO-STEP/PREFIX PASS full=%zu partial=%zu rate=%lld/%lld\n",full,partialq,(long long)rate.a,(long long)rate.b);
 }
 int main(int argc,char**argv){assert(argc==8||argc==10);n=atoi(argv[1]);t=atoi(argv[2]);L=atoi(argv[3]);K=atoi(argv[4]);O=atoi(argv[5]);sgn=atoi(argv[6]);H=atoi(argv[7]);B=argc==10?atoi(argv[8]):0;QLOW=argc==10?atoi(argv[9]):0;G=n-L;assert(t>=2&&t<=12&&n<=30&&L>=1&&L<=18&&G>=1&&n>t&&0<=K&&K<=t&&0<=O&&O<=t&&0<=QLOW&&QLOW<=min(B,K+1)&&B<=L&&abs(sgn)==1&&H>=0);prepare();printf("n=%d t=%d L=%d K=%d old=%d B=%d QLOW=%d sign=%d cap=%d full=%zu frozen=%zu count=2\n",n,t,L,K,O,B,QLOW,sgn,CAP,size_of(t),size_of(t-2));fflush(stdout);
