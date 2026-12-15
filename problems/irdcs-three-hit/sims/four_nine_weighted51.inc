@@ -7,6 +7,7 @@ static long long budget(){const char* q=std::getenv("ASSIGN51_CALLS");return q?s
 bool pass(const Case& z,State& s,vector<I>& c,array<I,D>& omit,I& R,bool reverse){
     if(calls>=budget())return true;
     ++calls;
+    if(!units(z,s))return false;
     array<int,D> base{},lo{},hi{};lo.fill(10);base.fill(-1);
     for(int i:s.ids)if(s.live[i]){const auto&r=rows[i];lo[r.d]=min(lo[r.d],r.k);hi[r.d]=max(hi[r.d],r.k);}
     int n=0,hmax=0,msum=0;
