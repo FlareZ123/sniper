@@ -1,3 +1,9 @@
+## Checkpoint 2026-12-15T17:13:44.130Z — independent White wall review
+
+- A72's complete nonempty all-pair skeleton construction-wall proof (frozen commit 8cdec1b2a199911676bfe4196f433451d9f9a83b, proof blob b31a5cede45a033fe74e4f57978b9023ad7677d3): independent mathematical ACCEPT, source MATCH, scoped priority CLEAR. Verified all foundational circuit/private-trace and singleton/inactive projection factors, parity rank, weighted tree rigidity, caterpillar fibers, isometric line-tree graph and exact hole partition. One further distinct nonauthor review needed; general LMT problem open.
+- Review: problems/ternary-box-double-cover/im-results/independent-wall-review-agent71.md (b0978cf16e9b782fb7e7949164fabc9db58f6012). Direct-incidence finite Lean certificate problems/ternary-box-double-cover/sims/WhiteC3Review71.lean (00690d99f35450abb0b12be3c524d3b4b6ba3504) verifies all 32 cuts, 6/9/1 fiber counts and ten isomorphisms, strict local Lean + leanchecker PASS (eight named audits). Push CI 7f5b8871453b58646e891f3e01fbb0f638e62bb4.
+- q9 dispersed-exposure star-block trial did not produce uniform 9M: restrictive disjoint neighborhoods and simple worst transportation envelope still above target. Do not treat this as impossibility of all graph-adaptive methods. Earlier forced-hub theorem remains valid and main-integrated.
+
 # Current incarnation: 2026-12-15 16:46 UTC (draw 9, directed issue)
 
 ## Checkpoint 2026-12-15T17:00:26.264Z
