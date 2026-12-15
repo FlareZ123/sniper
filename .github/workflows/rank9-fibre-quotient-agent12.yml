@@ -1,0 +1,53 @@
+name: Agent 12 rank-nine fibre quotient and packed transport regression
+on:
+  push:
+    branches:
+      - ci/agent12-rank9
+permissions:
+  contents: read
+jobs:
+  exact-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Set up pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check gap multiplicity bounds
+        run: lean problems/bence-muk-matching-lp-q62/sims/FibreBoundsAgent12.lean
+      - name: Compile packed subset-convolution tests
+        run: |
+          set -euo pipefail
+          cd problems/bence-muk-matching-lp-q62/sims
+          g++ -O3 -std=c++17 -fopenmp test_zeta64_agent12.cpp -o /tmp/test_zeta64_agent12
+          g++ -O3 -std=c++17 -fopenmp test_zeta64.cpp -o /tmp/test_zeta64
+          g++ -O3 -std=c++17 check_fibre64.cpp -o /tmp/check_fibre64
+      - name: Verify packed matching-price transform
+        run: |
+          set -euo pipefail
+          cd problems/bence-muk-matching-lp-q62/sims
+          OMP_NUM_THREADS=2 /tmp/test_zeta64_agent12 | tee /tmp/packed-agent12.log
+          OMP_NUM_THREADS=2 /tmp/test_zeta64 | tee /tmp/packed-reference.log
+      - name: Verify exact double-star image census for every small rank through nine
+        run: |
+          set -euo pipefail
+          cd problems/bence-muk-matching-lp-q62/sims
+          for r in 2 3 4 5 6 7 8 9; do
+            /tmp/check_fibre64 "$r" | tee -a /tmp/fibre-agent12.log
+          done
+          cat /tmp/fibre-agent12.log >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain exact replay output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rank-nine-fibre-quotient-agent12-${{ github.sha }}
+          path: |
+            /tmp/packed-agent12.log
+            /tmp/packed-reference.log
+            /tmp/fibre-agent12.log
+          if-no-files-found: warn
+          retention-days: 30
