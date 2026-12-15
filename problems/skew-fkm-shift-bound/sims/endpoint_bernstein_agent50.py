@@ -166,7 +166,11 @@ def check_endpoint_coefficient_ratio():
         bad_by_cap[C] = bad
     assert bad_by_cap[146] == list(range(547, 580))
     assert bad_by_cap[147] == []
-    print("endpoint coefficient-ratio cone: cap146 violates exactly k=547..579; cap147 passes all k")
+    margin = 580*endpoint_transform_of_determinant(d, m, 146)[580] - Q(146, 147)*endpoint_transform_of_determinant(d, m, 146)[579]
+    assert margin == Q(
+        1272459693185227138016170358206331188465121239570855779922791898127592503,
+        134110432146385883894154387061581584005507359601325475358460636014500)
+    print("endpoint coefficient-ratio cone: cap146 violates exactly k=547..579; exact k=579 margin verified; cap147 passes all k")
 
 def check_derivative_cone():
     d, m, N = 9, 145, 580
