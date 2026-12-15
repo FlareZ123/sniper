@@ -1,0 +1,74 @@
+// Fixed-alphabet prefix certificates with first-exit components of the
+// discrepancy cube. Adaptation of Agent80 seed_generic80.cpp.
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <unordered_map>
+#include <unordered_set>
+#include <vector>
+using U=uint64_t;using W=__uint128_t;
+constexpr int N=20;
+int digit(W w,int i){return (w>>(3*i))&7;}
+W lowmask(int n){return (W(1)<<(3*n))-1;}
+W ins(W w,int g,int x){W m=lowmask(g);return (w&m)|(W(x)<<(3*g))|((w&~m)<<3);}
+W canon(W w,int n){int a[8]={},b[8]={},ka=0,kb=0;W f=0,r=0;for(int i=0;i<n;++i){int x=digit(w,i),y=digit(w,n-1-i);if(!a[x])a[x]=++ka;if(!b[y])b[y]=++kb;f|=W(a[x])<<(3*i);r|=W(b[y])<<(3*i);}return std::min(f,r);}
+int used(W w,int n){int k=0;for(int i=0;i<n;++i)k=std::max(k,digit(w,i));return k;}
+struct Mask {unsigned c[8]={};};
+Mask blocked(W w,int n,int q){U P[N+1]={};for(int i=0;i<n;++i)P[i+1]=P[i]+(U(1)<<(6*(digit(w,i)-1)));Mask b;
+ auto add=[&](U x,int a,int e){if(!x||(x&(x-1)))return;int bit=__builtin_ctzll(x);if(bit%6||bit/6>=q)return;b.c[bit/6+1]|=((1u<<(e-a+1))-1)<<a;};
+ for(int k=1;2*k-1<=n;++k)for(int s=0;s+2*k-1<=n;++s){int e=s+2*k-1;add(P[e]+P[s]-2*P[s+k-1],s,s+k-1);add(2*P[s+k]-P[e]-P[s],s+k,e);}
+ return b;}
+// Graph vertices are 0..2^q-1. For a terminal fixed seed gap and cube
+// orientation, delete all virtual predecessors INCLUDING vertex 0.
+// A safe first move enters some legal neighbor u; every later safe
+// discrepancy remains in its component. Maximum matching supplies a
+// second bound. The path starts odd, and never returns to 0.
+int match_bound(W allowed,int q,int skip=-1){
+ if(skip>=0)allowed&=~(W(1)<<skip);
+ int mt[128];std::fill(mt,mt+128,-1);int cnt=0;
+ auto dfs=[&](auto&&self,int u,W&seen)->bool{for(int j=0;j<q;++j){int v=u^(1<<j);W b=W(1)<<v;if(!(allowed&b)||(seen&b))continue;seen|=b;if(mt[v]<0||self(self,mt[v],seen)){mt[v]=u;return true;}}return false;};
+ for(int u=0;u<(1<<q);++u)if((allowed&(W(1)<<u))&&!__builtin_parity(unsigned(u))){W seen=0;if(dfs(dfs,u,seen))++cnt;}
+ return cnt;
+}
+const std::array<W,7> lower=[](){std::array<W,7> a{};for(int j=0;j<7;++j)for(int v=0;v<128;++v)if(!(v&(1<<j)))a[j]|=W(1)<<v;return a;}();
+const W oddmask=[](){W a=0;for(int v=0;v<128;++v)if(__builtin_parity(unsigned(v)))a|=W(1)<<v;return a;}();
+int pop(W x){return __builtin_popcountll(U(x))+__builtin_popcountll(U(x>>64));}
+W neighbors(W x,int q){W z=0;for(int j=0;j<q;++j)z|=((x&lower[j])<<(1<<j))|((x&~lower[j])>>(1<<j));return z;}
+int graph_bound(W forbid,int legal,int q,int cap,bool matching){
+ W allowed=~forbid;if(q<7)allowed&=(W(1)<<(1<<q))-1;
+ int best=0;
+ while(legal){int j=__builtin_ctz(unsigned(legal));int u=1<<j;legal&=legal-1;if(!(allowed&(W(1)<<u)))continue;
+  W comp=W(1)<<u,old=0;while(comp!=old){old=comp;comp|=neighbors(comp,q)&allowed;}
+  int even=pop(comp&~oddmask),odd=pop(comp&oddmask);
+  int B=std::min(2*even+2,2*odd+1);
+  if(B>cap&&matching){int M=match_bound(comp,q);B=std::min(B,2*M+2);if(B>cap){int worst=2*match_bound(comp,q,u)+3;for(int c=0;c<q;++c)if((legal&(1<<c))&&(comp&(W(1)<<(1<<c))))worst=std::max(worst,2*match_bound(comp,q,1<<c)+3);B=std::min(B,worst);}}
+  best=std::max(best,B);if(best>cap)return best;
+  for(int c=0;c<q;++c)if(comp&(W(1)<<(1<<c)))legal&=~(1<<c);
+ }
+ return std::max(1,best);
+}
+struct Score {int g=-1,o=0;};
+// Compute every orientation's forbidden bitset by submask enumeration of
+// its virtual predecessor compatibility constraints. Unused dimensions
+// are symmetric: orient all unused colors negative.
+Score score(W w,int n,int q,int target,const Mask& b,int graph_mode){
+ int k=used(w,n),Q=1<<k;
+ for(int g=0;g<=n;++g){int legal=(1<<q)-1;for(int c=1;c<=q;++c)if(b.c[c]&(1u<<g))legal&=~(1<<(c-1));if(!legal)return {g,0};
+  std::array<W,128> F{};int lc[8]={};
+  for(int l=0;l<=g;++l){if(l)++lc[digit(w,g-l)];int d[8]={};for(int c=1;c<=k;++c)d[c]=-lc[c];for(int r=0;r<=n-g;++r){if(r)++d[digit(w,g+r-1)];int p=0,m=0;bool ok=true;for(int c=1;c<=k;++c){if(d[c]==1)p|=1<<(c-1);else if(d[c]==-1)m|=1<<(c-1);else if(d[c]){ok=false;break;}}if(!ok)continue;int free=(Q-1)^(p|m);W bit=W(1)<<(p|m);for(int x=free;;x=(x-1)&free){F[p|x]|=bit;if(!x)break;}}}
+  for(int o=0;o<Q;++o){W z=F[o];assert(z&1);int v0=pop(z&~oddmask),v1=pop(z&oddmask);
+   int B=std::min((1<<q)-2*v0+2,(1<<q)-2*v1+1);if(n+B<=target)return {g,o};
+   if(graph_mode&&v0+v1>=q&&n+graph_bound(F[o],legal,q,target-n,graph_mode==2)<=target)return {g,o};
+  }
+ }
+ return {};
+}
+struct Game {int q,H,target,graph_mode;U calls=0,hits=0;std::unordered_map<U,int> memo;Game(int q_,int H_,int t_,int m_):q(q_),H(H_),target(t_),graph_mode(m_){}
+ // -1 losing for Bob; 0..N chosen gap; >=65536 terminal gap/orientation.
+ bool win(W w,int n){++calls;w=canon(w,n);U k=U(w);auto it=memo.find(k);if(it!=memo.end()){++hits;return it->second>=0;}int ku=used(w,n);auto b=blocked(w,n,q);auto a=score(w,n,q,target,b,graph_mode);if(a.g>=0){memo[k]=65536+(a.g<<7)+a.o;return true;}if(n==H){memo[k]=-1;return false;}auto masks=b;int ord[N+1],sc[N+1];unsigned z[N+1];for(int g=0;g<=n;++g){ord[g]=g;unsigned m=(1u<<std::min(q,ku+1))-1;for(int x=1;x<=q;++x)if(masks.c[x]&(1u<<g))m&=~(1u<<(x-1));z[g]=m;sc[g]=__builtin_popcount(m);}std::sort(ord,ord+n+1,[&](int a,int b){if(sc[a]!=sc[b])return sc[a]<sc[b];return abs(2*a-n)<abs(2*b-n);});for(int i=0;i<=n;++i){int g=ord[i];bool ok=true;for(unsigned x=z[g];x&&ok;x&=x-1)ok=win(ins(w,g,__builtin_ctz(x)+1),n+1);if(ok){memo[k]=g;return true;}}memo[k]=-1;return false;}
+ void emit(W w,int n,std::unordered_set<U>& seen){w=canon(w,n);U k=U(w);if(!seen.insert(k).second)return;int a=memo.at(k);assert(a>=0);std::cout<<(n?"":"-");for(int i=0;i<n;++i)std::cout<<char('0'+digit(w,i));if(a>=65536){std::cout<<" seed "<<(a-65536)/128<<" "<<(a-65536)%128<<"\n";return;}std::cout<<" move "<<a<<"\n";auto b=blocked(w,n,q);for(int x=1;x<=std::min(q,used(w,n)+1);++x)if(!(b.c[x]&(1u<<a)))emit(ins(w,a,x),n+1,seen);}
+};
+int main(int argc,char**argv){if(argc<4)return 2;int q=atoi(argv[1]),H=atoi(argv[2]),target=atoi(argv[3]),mode=argc>=5?atoi(argv[4]):0;if(q<1||q>7||H<0||H>N||H>=target||mode<0||mode>2)return 2;Game G(q,H,target,mode);bool b=G.win(0,0);std::cerr<<"q="<<q<<" prefix="<<H<<" target="<<target<<" graph="<<mode<<" forced="<<b<<" states="<<G.memo.size()<<" calls="<<G.calls<<" hits="<<G.hits<<std::endl;if(b){std::unordered_set<U> seen;G.emit(0,0,seen);std::cerr<<"certificate nodes="<<seen.size()<<std::endl;}return b?0:1;}
