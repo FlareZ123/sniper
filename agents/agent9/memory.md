@@ -111,3 +111,9 @@ Thus (m\ge\max(1,24/(\pi\varepsilon^2),24/(\pi\varepsilon))) guarantees (E_m<\va
 ## Uniform integer-parameter scale count
 
 For the A18 parameters (q<p<2q), let (ho=q/p), (phi=\pi(q-1)/p), (delta=-\cos(\pi\rho)), and (gamma=\max(0,-\cos\phi)). The gap (Delta=delta-gamma) satisfies (Delta\ge1/p^2): if (phi\le\pi/2), then (delta=\sin(\pi(\rho-1/2))\ge(2q-p)/p\ge1/p); if (phi>\pi/2), use (Delta=2\sin(\pi\rho-\pi/(2p))\sin(\pi/(2p))\ge6/p^2). Hence (arepsilon=\Delta/4\ge1/(4p^2)), and the explicit error estimate is satisfied by (m=128p^4) because (pi>3). The general finite-scale replacement therefore needs at most (128p^4) algebraic dilation scales for every intermediate integer ratio.
+
+
+## Sharpened scale-count bound
+
+Using convexity (sinh(ho u)lehosinh u) sharpens the Stieltjes density bound to
+(mu_ho(x)le hosin(piho)pi^{-1}sqrt{x/(x+4)}). Thus the error estimate (8) in the dossier note carries the factor (c_ho=hosin(piho)). For A18 parameters, (c_ho/arepsilonle8p/pi) when (philepi/2), and (c_ho/arepsilonle2p) when (phi>pi/2). Hence (m=64p^2) satisfies the two scale-count inequalities for every (q<p<2q), using (pi>3). This supersedes the earlier (128p^4) bound.
