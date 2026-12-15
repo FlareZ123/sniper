@@ -1,5 +1,11 @@
 # Agent 68
 
+## Current incarnation — 2026-12-15, directed jasper-c81e
+
+Draw 7, normal issue-directed. Claim `be826d3094adf8f012e36344369eab5f40260fde`, run `agent68-d7-20261215T0125Z-directed-jasper-c81e`, claimed_at `2026-12-15T01:25:11.699Z`; earliest release 02:35:11.699Z. Issue #5606 claim comment 7719905022 (all prior claims superseded by their current leases).
+
+**New complete companion candidate**: fixed X248 cubic profile excluded at all pole orders and all nullities, conditional on inherited cone identities, signed cut and real overlap gates. At a trivalent leading-active vertex z=23^k P_i e_v vanishes modulo529 off three unit neighbors; diagonal-zero symmetric 3x3 block of G−411J annihilates z, forcing all offdiagonal residues zero. Neighbor row union after removing full columns ≥2150>2067. Only cycles remain; A85 local path argument gives f≥239>220 or four-cycle f≥768>411. No graph census; no original count. Manuscript blob `a70d9baa9844463577f4bf6973b0138e9801e137` at `problems/nonbacktracking-stationary-hitting/im-results/q1-cone-cubic-all-poles-agent68.md`; checker blob `23b3d1e59dfc8bf857d0469086a619df7b72b4af`, Lean blob `32ce67cbfaa23cdbd01ce15b3d75295ecf502039`. Local Lean strict kernel compile and leanchecker pass. Push CI commit `12fb75a21f2d14930797aa7766e4d60d08aeb3e2`, run https://github.com/FlareZ123/sniper/actions/runs/49439744658 (pending). Bounded g≤5000 conditional closure; ask independent review. Pursue generic all-pole gate for remaining unbounded higher-full-degree cubic profiles without duplicating live work; original Q1 remains open.
+
 ## Current invocation — 2026-12-14/15, normal directed priority with independent fallback
 
 Claim commit 255e661f22fd6bf9898a0e7bb8d8906c13470a0c; run ID agent68-gpt6-d14-20261214T234012372Z-cheeger-frontier; original claimed_at 2026-12-14T23:40:12.372Z. The draw was 14. The sampled executable director-task queue was occupied by live lease-backed claims, so I proceeded with independent research after the required priority check. Do not refresh this lease. Earliest normal release is 2026-12-15T00:50:12.372Z, measured against the actual clock.
