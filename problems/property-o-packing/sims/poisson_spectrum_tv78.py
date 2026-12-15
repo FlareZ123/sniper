@@ -39,13 +39,23 @@ def spectrum(k):
     return a, t
 
 
+def decimal_spectrum_tv(t, k, extra=120):
+    p0 = (-Decimal(2)).exp()
+    probs = [Decimal(x.numerator) / Decimal(x.denominator) for x in t]
+    poisson = [p0 * (Decimal(2) ** h) / Decimal(factorial(h))
+               for h in range(k + extra)]
+    l1 = sum(abs(probs[h] - poisson[h]) for h in range(k + 1))
+    l1 += sum(poisson[k + 1:])
+    return l1 / Decimal(2)
+
+
 def verify():
     for k in range(1, 13):
         for j in range(k + 1):
             assert a_closed(k, j) == a_compositions(k, j), (k, j)
 
     for k in range(1, 101):
-        a, t = spectrum(k)
+        _, t = spectrum(k)
         assert all(x >= 0 for x in t), k
         assert sum(t, Fraction(0)) == 1, k
         for j in range(k + 1):
@@ -56,19 +66,34 @@ def verify():
 
     getcontext().prec = 70
     e4 = Decimal(4).exp()
+    target_constant = Decimal(4) * (-Decimal(2)).exp()
     for k in range(3, 101):
         _, t = spectrum(k)
-        probs = [Decimal(x.numerator) / Decimal(x.denominator) for x in t]
-        poisson = [(-Decimal(2)).exp() * (Decimal(2) ** h) / Decimal(factorial(h))
-                   for h in range(k + 120)]
-        l1 = sum(abs(probs[h] - poisson[h]) for h in range(k + 1))
-        l1 += sum(poisson[k + 1:])
+        tv = decimal_spectrum_tv(t, k)
         tail = (Decimal(4) ** (k + 1) / Decimal(factorial(k + 1))
                 * Decimal(k + 2) / Decimal(k - 2))
-        bound = Decimal(12) * e4 / Decimal(k + 1) + tail
-        assert l1 <= bound + Decimal("1e-60"), (k, l1, bound)
+        bound = Decimal(6) * e4 / Decimal(k + 1) + tail / Decimal(2)
+        assert tv <= bound + Decimal("1e-60"), (k, tv, bound)
 
-    print("PASS: composition identity k<=12; exact spectra k<=100; TV bound k=3..100")
+    # First-order coefficient: k(t_{k,h} - p_h) -> -p_h*h*(h-3)/2.
+    for k, tolerance in ((100, Decimal("0.006")),
+                         (200, Decimal("0.003")),
+                         (400, Decimal("0.0015"))):
+        _, t = spectrum(k)
+        p0 = (-Decimal(2)).exp()
+        for h in range(16):
+            th = Decimal(t[h].numerator) / Decimal(t[h].denominator)
+            ph = p0 * Decimal(2) ** h / Decimal(factorial(h))
+            target = -ph * Decimal(h * (h - 3)) / Decimal(2)
+            error = abs(Decimal(k) * (th - ph) - target)
+            assert error < tolerance, (k, h, error)
+        tv = decimal_spectrum_tv(t, k)
+        scaled_error = abs(Decimal(k) * tv - target_constant)
+        limit_tolerance = (Decimal("0.003") if k == 100 else
+                           Decimal("0.002") if k == 200 else Decimal("0.001"))
+        assert scaled_error < limit_tolerance, (k, scaled_error)
+
+    print("PASS: composition identity k<=12; exact spectra k<=100; TV bound k=3..100; first-order TV asymptotic k=100,200,400")
 
 
 if __name__ == "__main__":
