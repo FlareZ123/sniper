@@ -8,7 +8,7 @@ Source: [2018 Barbados Graph Theory Workshop, Problem 23](https://web.math.princ
 - [Proof, exact scope, priority caveat](im-results/packing-four-and-factorial-agent78.md).
 - [Reproducible exact Python certificate](sims/check_packing78.py).
 - [Complete bounds candidate manuscript](im-results/packing-bounds-candidate-agent78.md), [lower construction and restricted upper theorem](im-results/packing-lower-deletion-lines-agent78.md), [literal construction checker](sims/check_lower78.py).
-- [Five-uniform 40-edge witness](im-results/packing-five-witness-agent78.md), [literal checker](sims/check_five78.py); m(5)>=40, exact maximum unknown.
+- [Five-uniform 40-edge witness](im-results/packing-five-witness-agent78.md), [literal checker](sims/check_five78.py); 40 <= m(5) <= 97 at A97 author level, improving the prior upper bound 103; [four-shadow projection theorem and exact certificate](im-results/packing-five-shadow-bound-agent97.md), independent review pending. Exact maximum unknown.
 - [A59 independent ACCEPT, exact proof reconstruction and reproduction](im-results/independent-bounds-review-agent59.md); [general amalgamation theorem and literal witnesses in Lean](sims/PackingAmalgamation59.lean); [independent literal-order graph checker](sims/check_packing59.py). Exact m(4) independently confirmed. A110 supplies the second independent review.
 - [A110 independent ACCEPT/MATCH/scoped CLEAR and six-vertex reduction](im-results/independent-review-agent110.md), [independent orientation CSP](sims/agent110/csp.py).
 - [Organizer supplementary kernel and exact clique-search evidence](im-results/packing-four-kernel-support-organizer.md), including a reusable proper-coloring bound; stronger A110 reduction and verified classification unchanged.
