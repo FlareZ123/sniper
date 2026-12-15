@@ -116,17 +116,15 @@ The example (C=\{b,ab,aab\}\) shows why the sum over (e\) is needed: the same tr
 
 ### Closed form when J<=3 and r<=2
 
-Write (m=N+t) and (\\Theta_{J,r}(m)=\\sum_{e=0}^{J}\\Psi_{J-e+r}(m)). For (J\\le3) and (r\\le2), the preceding hockey-stick identities give
+Write (m=N+t) and (\\Theta_{J,r}(m)=\\sum_{e=0}^{J}\\Psi_{J-e+r}(m)). For (J\\le3) and (r\\le2), the hockey-stick identities give the compact cases
 [
-\\Theta_{J,r}(m)
-=
-\\binom{m+J+r}{J+r}
--
-\\mathbf 1_{r\\ge1}\\binom{m+r-1}{r-1}
--
-\\mathbf 1_{(J,r)=(3,2)}.
+\\begin{aligned}
+\\Theta_{J,0}(m)&=\\binom{m+J}{J},\\\\
+\\Theta_{J,1}(m)&=\\binom{m+J+1}{J+1}-1,\\\\
+\\Theta_{J,2}(m)&=\\binom{m+J+2}{J+2}-(m+1)-\\mathbf 1_{J=3}.
+\\end{aligned}
 ]
-In particular, (\\Theta_{J,0}(m)=\\binom{m+J}{J}) has degree at most three. For positive (r), the formula makes the degree-four/five contribution explicit rather than hiding it in a sum over exterior phases.
+Thus the no-remaining-b shell (r=0) is degree at most three. Positive-(r) shells expose the degree-four/five contribution explicitly.
 
 ## Why this is useful, and what it does not prove
 
