@@ -99,9 +99,9 @@ theorem no_spanning_star (a : Nat) (ha : 6 ≤ a) :
     exact hne1 (Fin.ext h)
   have hh := hleaves i (by omega)
   by_cases hl : i.val < a+2
-  · simp only [if_pos hl, hi] at hh
+  · simp only [ite_eq_left hl, hi] at hh
     exact hh hc0
-  · simp only [if_neg hl, hi] at hh
+  · simp only [ite_eq_right hl, hi] at hh
     exact hh hc1
 
 theorem spanning_counterexample (a : Nat) (ha : 6 ≤ a) :
