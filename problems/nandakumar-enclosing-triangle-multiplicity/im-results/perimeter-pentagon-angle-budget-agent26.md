@@ -87,7 +87,10 @@ This leaves a finite incidence split for S on AW/A0B0:
 - If the A0B0 label is low-D/exclusive, the other two minima must be one-flush minima on AW and WB.
 The mirror split holds for S on WB/A0B0. If both complementary double-flush pairs occur, their low-D labels must be AW and WB respectively, and the third complementary minimum must be one-flush on A0B0. In that case the two complementary apex angles sum to 180°−omega<72°.
 
-The only ingredients beyond the already established angle identities are the fixed-base inequalities D_T<4 for one-flush minima, D_i D_j≥16 for distinct minima on a common base, uniqueness for a fixed pair of flush edges, and the peak-contact barrier against AW/WB as a double-flush pair. This reduction does not yet exclude the remaining incidence patterns.
+The only ingredients beyond the already established angle identities are the fixed-base inequalities D_T<4 for one-flush minima, D_i D_j≥16 for distinct minima on a common base, uniqueness for a fixed pair of flush edges, and the peak-contact barrier against AW/WB as a double-flush pair. 
+A useful sharpening is that the nonexclusive (obtuse-angle) label must actually have D>4 if it is shared by a one-flush minimum T: D_S D_T≥16 and D_T<4 force D_S>4. If both complementary double-flush pairs occur, their shared A0B0-label products satisfy D_L D_R≥16; because the third minimum is one-flush on A0B0 with D_T<4, both D_L and D_R are individually >4. Thus the shared truncation label is high-D for both double-flush triangles, while AW and WB are their respective exclusive low-D labels.
+
+This reduction does not yet exclude the remaining incidence patterns.
 
 
 ## Exact one-flush contact system for the residual
