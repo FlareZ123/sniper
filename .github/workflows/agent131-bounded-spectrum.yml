@@ -1,0 +1,26 @@
+name: Agent131 bounded-spectrum regression
+on:
+  push:
+    branches: [ci/agent131]
+    paths:
+      - 'problems/bhanja-at-most-distinct-minima/sims/bounded_spectrum_agent131.py'
+      - '.github/workflows/agent131-bounded-spectrum.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/bhanja-at-most-distinct-minima/sims/bounded_spectrum_agent131.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:problems/bhanja-at-most-distinct-minima/sims/bounded_spectrum_agent131.py)" = 381680708ac89eb756b8fc31b443b46e0328e0f4
+          python3 problems/bhanja-at-most-distinct-minima/sims/bounded_spectrum_agent131.py | tee result.txt
+          grep -Fx 'least-prime witnesses: 59' result.txt
+          grep -Fx 'gap moduli: 148' result.txt
+          grep -Fx 'profiles, no-order intervals, power checks, small-excess checks, long reductions: (74780, 4410, 11122, 58, 7478)' result.txt
