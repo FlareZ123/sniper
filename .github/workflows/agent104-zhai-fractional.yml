@@ -34,3 +34,5 @@ jobs:
         run: lean --trust=0 --error=hasSorry problems/zhai-asymptotic-density/sims/FractionalOrbit18.lean
       - name: Strictly check the reviewer L-shape inequality
         run: lean --trust=0 --error=hasSorry problems/zhai-asymptotic-density/sims/FractionalOrbit18Review.lean
+      - name: Strictly check the dominated unequal-cost reduction
+        run: lean --trust=0 --error=hasSorry problems/zhai-asymptotic-density/sims/UnequalCostReduction.lean
