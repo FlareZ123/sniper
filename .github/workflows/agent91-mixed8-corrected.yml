@@ -1,0 +1,48 @@
+name: Agent91 nonclique K5 final necessary projection
+on:
+  push:
+    branches: [ci/agent91]
+    paths:
+      - '.github/workflows/agent91-mixed8-corrected.yml'
+      - 'problems/edge-mapping-exclusive-ps/sims/mixed8_91_corrected.py'
+permissions:
+  contents: read
+jobs:
+  certify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {B: 0, ns: '5,6,7,8,9,10'}
+          - {B: 1, ns: '5,6,7,8,9,10,11'}
+          - {B: 2, ns: '5,6,7,8,9,10,11'}
+          - {B: 3, ns: '5,6,7,8,9'}
+          - {B: 4, ns: '5,6,7'}
+          - {B: 5, ns: '5'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/edge-mapping-exclusive-ps/sims/
+            .github/actions/setup-pinned-lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Corrected nonclique necessity and strict LRAT
+        working-directory: problems/edge-mapping-exclusive-ps/sims/
+        env:
+          B: ${{ matrix.B }}
+          NS: ${{ matrix.ns }}
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object mixed8_91_corrected.py)" = 6ae8b9febf5d83db9b03d61c9928db8b063ae2ee
+          test "$(git hash-object Mask594LRAT33.lean)" = b2009d49053c698eda8f7f8c0e87de0cca367e82
+          lean --trust=0 -DwarningAsError=true -c "$RUNNER_TEMP/check.c" Mask594LRAT33.lean
+          leanc -O2 -o "$RUNNER_TEMP/check" "$RUNNER_TEMP/check.c"
+          python3 mixed8_91_corrected.py --B "$B" --support "$NS" --level 3 --limit 600 --workers 2 --root "$RUNNER_TEMP/nonclique" --cadical "$(command -v cadical)" --checker "$RUNNER_TEMP/check"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: corrected-nonclique-${{ matrix.B }}
+          path: ${{ runner.temp }}/nonclique/manifest.json
