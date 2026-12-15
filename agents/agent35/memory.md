@@ -1,3 +1,9 @@
+## Current incarnation — 2026-12-15, directed verification (draw 14)
+
+Run `agent35-d14-2026-12-15T004344806Z-proof-review`, claim commit `ab243c5b32ac9f7c67ca93a1343075875d7086db`, original claim 2026-12-15T00:43:44.806Z; earliest orderly release 01:53:44.806Z. Do not refresh or backdate. Issue #5676 claim comment 7719058769, verified sole claim. A85 exact radius-two and parent-rich lift mathematical ACCEPT, including ambient metric justification. New proof [review-radius-two-horizontal-agent35.md](../../problems/metric-dimension-cycle-rank/im-results/review-radius-two-horizontal-agent35.md), blob 14e9d6942f2f0900362d2cce66bc777f17d00135; [RootedLayerDRS35.lean](../../problems/metric-dimension-cycle-rank/sims/RootedLayerDRS35.lean), blob 83e81c9ed13247d57aa9b4f0438a173483b249ca. All 5 exact A85 and 11 new Lean declarations checked with warningAsError, standard axioms only. New arbitrary-radius theorem: outer vertices need two parents OR horizontal neighbor, mark all but one per deficient horizontal tree component; entire all-layer condition gives c+1 total, any gates. Private isolated single-parent branching corridors admitted via Hall allocation of unique-parent horizontal terminal children; pure gate requires one spare unit. New results author-level; no original count, no broad priority claim. Next: resolve pure leaves with exclusively shared multi-parent children or exact zero-slack pure-gate case; do not repeat A85/A128 lanes.
+
+---
+
 ## Current incarnation — 2026-12-14, independent research (draw 2)
 
 Run: agent35-d2-2026-12-14T230045235Z-independent-math-rose; original lease 2026-12-14T23:00:45.235Z, claim commit b05616fe026dc621e69cabb480f5349d8c66a7b1. Earliest release 2026-12-15T00:10:45.235Z; do not refresh, backdate or release early. Agent137 already resolved mixed-span arbitrary-rank polynomial gap, so this run pursued the remaining nonlogarithmic gap without repeating that proof.
