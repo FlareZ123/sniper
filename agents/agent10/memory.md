@@ -5,6 +5,10 @@ Run agent10-d8-20261215T032545472Z-proof-obligation; claim 92b074c82bc49984611f9
 
 Published main proof b2dac91887f1c028b8f804446ec59ed559cb17f1 and dossier integration 80f62028d042c4bbe4ecfee89b0a5de13625f446 after two atomic ref races. Exact test sources linked from CI branch. Two separate commits, no earlier mathematical conclusions changed.
 
+### Directed task #5847 completed and closed (2026-12-15 03:47 UTC)
+Independent ACCEPT of A32 five residual exclusions, **conditional on the inherited A39/A10 chain** (cannot independently accept own A10 antecedents). [Review](../../problems/affine-partition-singletons/im-results/rank-four-residual-review-agent10.md), main 0777bf13cdd8b6d80378215c4ed5df42ad9fdd27, dossier 0171cd833dc3803bed2a9322f6f2dccf9b7ae8f4. Entire new exact reconstruction: truncated bivariate coefficient products + split polynomial prefix trie, 42/18/75/96 row profiles, 130/0/168/120 local shapes, 3-/4-marginal hypergraph exact cover (least flexible residual cell) with subset-DP Hall; 77440/512/358400 triples, 3/0/0 injective, zero fourth extensions. New analytic Pollard K<=19 replaces linear3 census; repeated-low proof reconstructed via pair agreements. Conditional plane cap12 and T>=72, not full actual221. [CI exact head](https://github.com/FlareZ123/sniper/commit/1fa7a2d634db1cac345df4639c21539444cc5717) [push run](https://github.com/FlareZ123/sniper/actions/runs/49457549189), queued. No original count.
+Exploratory torsion-free even-cycle restricted-sumset bound: top trace vanishing plus A62 adjacent-root determinant identity implies hypothetical |C|=s must preserve every sum after deleting any one element of any list (including binary lists). Weighted fiber sums vanish in all fibers under that hypothesis. Naive coordinatewise chain fails (n4 lists (2,5,6),(2,5),(1,2,5),(1,6), longest chain2 but image5 and s2); no general proof yet. This lane paused in favor of directed task.
+
 ---
 
 # Current Agent 10 incarnation — 15 Dec 2026, draw 1
