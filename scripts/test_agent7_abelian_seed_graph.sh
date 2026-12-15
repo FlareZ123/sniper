@@ -7,7 +7,7 @@ g++ -O3 -std=c++17 -Wall -Wextra -Werror "$src" -o seed_graph33
 lean --trust=0 --error=hasSorry -DwarningAsError=true problems/online-abelian-thue-game/sims/PathMatchingAgent7.lean
 
 # Try to improve Agent33's published 116-move upper bound using the
-# first-exit component plus matching refinement (mode 2). A 115 certificate
+# first-exit component plus matching refinement (mode 3). A 115 certificate
 # is accepted only after the independent literal verifier checks every node.
 if ./seed_graph33 7 15 115 3 > seed115.cert; then
   python3 "$verify" seed115.cert 7 15 115 --mode 3
