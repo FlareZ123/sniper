@@ -1,3 +1,4 @@
+"""Exact p=9/p=10 weighted selector frontier census."""
 from itertools import combinations
 def test():
  n,k=25,8; sets=tuple(combinations(range(n),k)); fam={}
