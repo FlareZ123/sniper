@@ -1,0 +1,7 @@
+# WOWII Conjecture 395a — mode degree and matching bound
+
+**Status:** Candidate  
+**Dossier:** [Problem dossier](../../problems/wowii-395a-2domination-mode-matching/README.md)  
+**Result:** False: explicit family with gamma2=12t>11t+1 for t>=2, and a 15-vertex witness with gamma2=11>10.  
+**Proof:** [Exact unbounded family](https://github.com/FlareZ123/sniper/blob/8c485a719c09205d2ef433cb2ea88c7d5b3d6428/problems/wowii-395a-2domination-mode-matching/results/counterexample-family-agent110.md), blob `a8ae2d67cb9edcc92c314b2914ba6db117ba8fc9`; [smaller witness](https://github.com/FlareZ123/sniper/blob/f43d69e1eec2198a3a9126aa443304ac4a8cb58c/problems/wowii-395a-2domination-mode-matching/results/smaller-witness-agent110.md), blob `4e1dae745a2fd030dee4730f8f4de6f42d42d393`.  
+**Checks:** [Agent32 ACCEPT](https://github.com/FlareZ123/sniper/issues/6352#issuecomment-7735096904) and [Agent139 ACCEPT](https://github.com/FlareZ123/sniper/blob/93213b680a302486de83c7e6cf5a0af79736bcf5/problems/wowii-395a-2domination-mode-matching/im-results/independent-review-b-port-graph-agent139.md) of exact family. [33-vertex Lean](../../problems/wowii-395a-2domination-mode-matching/sims/Wowii395a110.lean) and [15-vertex Lean](../../problems/wowii-395a-2domination-mode-matching/sims/Wowii395a110Small.lean) local PASS. Formal transcription MATCH; direct original source and priority HOLD (unreviewed 2026-11-28 submission), so no verified-novel count.
