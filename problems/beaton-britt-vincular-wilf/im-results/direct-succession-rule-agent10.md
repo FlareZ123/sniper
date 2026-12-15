@@ -1,6 +1,6 @@
 # Direct succession rule for 23-1-4 avoiders: finite obstruction to the published five-statistic label
 
-**Status:** open research direction; the result below is a finite obstruction to one natural label, not a solution or a nonexistence theorem for all succession rules.
+**Status:** a direct maximum-insertion generating tree with descent-word labels is proved below; a compact or Callan-tree-compatible direct rule remains open.
 
 ## Source question and exact setup
 
@@ -18,6 +18,33 @@ G(T)=(\deg(T),f(T),\operatorname{par}(T),\ell(T),\operatorname{dep}(T)).
 Here \(u(\pi)\) is one less than the smallest ascent top, or \(n\) when there is no ascent. The authors explicitly state that they do not have a succession rule for \(\mathcal P_n\), and that Theorem 1.5 is proved by a bijection rather than by a succession rule (Section 1.1, pp. 2–3; the tree rule \(\Omega_T\) is in Section 2).
 
 Primary source: https://arxiv.org/abs/2612.16039 and https://arxiv.org/pdf/2612.16039 .
+
+## Direct maximum-insertion generating tree (proved)
+
+For an avoider \(\pi\in\mathcal P_n\), define
+\[
+b(\pi)=\min\bigl(\{j\in[n]:\exists i,\ i+1<j,\ 
+       \pi_j<\pi_i<\pi_{i+1}\}\cup\{n+1\}\bigr),
+\]
+and let \(D(\pi)=\{d\in[n-1]:\pi_d>\pi_{d+1}\}\) be its 1-based descent set. Thus \(b\) is the first position ending a 23-1 prepattern, or \(n+1\) if there is none.
+
+**Proposition.** The legal slots for inserting the new maximum \(n+1\) are exactly \(s=0,1,\ldots,b(\pi)-1\), where \(s\) is the number of old entries placed to its left. For each legal slot \(s\), the child \(\pi^{(s)}\) has label
+\[
+\begin{aligned}
+b(\pi^{(s)})&=\min\bigl(b(\pi)+1,\ 
+   \begin{cases}s+2,&s\in D(\pi),\\n+2,&s\notin D(\pi),\end{cases}\bigr),\\
+D(\pi^{(s)})&=\{d\in D(\pi):d<s\}
+ \cup\{d+1:d\in D(\pi),d>s\}
+ \cup\bigl(\{s+1\}\text{ if }s<n\bigr).
+\end{aligned}
+\]
+Consequently \((b(\pi),D(\pi))\), an integer together with a finite descent word, is a closed direct succession label for the ordinary maximum-insertion generating tree of \(\mathcal P_n\). The root (empty permutation) has label \((1,\varnothing)\), and every child has the unique parent obtained by deleting its maximum.
+
+**Proof.** Since \(\pi\) avoids 23-1-4, any occurrence created after inserting \(n+1\) must use \(n+1\) as its final, largest entry. Its preceding three entries must therefore be a 23-1 prepattern \(\pi_i,\pi_{i+1},\pi_j\) with \(i+1<j\) and \(\pi_j<\pi_i<\pi_{i+1}\). The inserted maximum creates such an occurrence exactly when it is placed after at least one such ending position \(j\). Hence the active slots are precisely \(s<b(\pi)\).
+
+For a legal slot \(s<b(\pi)\), every old prepattern ending at or after \(b(\pi)\) shifts one position right, so the first old ending position becomes \(b(\pi)+1\). The only possible new prepattern uses the new maximum as the upper member of the adjacent ascent \((\pi_s,n+1)\), followed by \(\pi_{s+1}\). This occurs exactly when \(s\in D(\pi)\), and then ends at \(s+2\). Taking the minimum gives the formula for \(b\). The descent-set formula follows by deleting the old adjacency at \(s\), shifting later descents, and adding the new descent from \(n+1\) to \(\pi_{s+1}\) when \(s<n\). These formulas determine every child label from \((b,D)\) and the chosen slot. Deleting the maximum is the unique inverse parent operation. \(\square\)
+
+This gives a direct, complete generating tree for the permutation class, with an unbounded descent-word label. It does **not** reproduce the Callan-tree rule \(\Omega_T\): for \(\pi=123\), ordinary maximum insertion has four children, whereas the tree-transport rule in the paper has seven. Thus the compact/Callan-tree-compatible direct rule remains open. The C++ audit checks the active-slot and child-label formulas exhaustively for every avoider through \(n=8\); the proof above is the all-\(n\) argument.
 
 ## A precise obstruction to using F alone
 
