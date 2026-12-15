@@ -175,6 +175,11 @@ Let \(V_N\) be the \((N+1)\times(N+1)\) matrix with rows \(k=1,\ldots,N+1\), col
 \[
 C_N=\max_{0\le n\le N}\sum_{k=1}^{N+1}|(V_N^{-1})_{n,k}|.
 \]
+Lagrange interpolation also gives the explicit estimate
+\[
+C_N\le 2^N\frac{(N+1)^N}{N!}.
+\]
+Indeed, the \(k\)-th Lagrange basis polynomial has denominator of magnitude \((k-1)!(N+1-k)!\), while the absolute value of its \(x^n\) numerator coefficient is at most \(\binom Nn(N+1)^{N-n}\). Summing over \(k\) uses \(\sum_{k=1}^{N+1}((k-1)!(N+1-k)!)^{-1}=2^N/N!\).
 If \(0<\lambda\le[B(N+1)]^{-1}\) and
 \[
 \max_{1\le k\le N+1}|G_e(k\lambda)-F_e(k\lambda)|\le\varepsilon,
