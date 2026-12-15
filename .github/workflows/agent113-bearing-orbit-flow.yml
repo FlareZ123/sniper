@@ -1,0 +1,47 @@
+name: Agent 113 unrestricted odd-unicyclic inverse
+on:
+  push:
+    branches: [ci/agent113]
+    paths:
+      - '.github/workflows/agent113-bearing-orbit-flow.yml'
+      - 'problems/geodetic-bearing-tree-isomorphism/sims/bearing_orbit_flow113.py'
+      - 'problems/geodetic-bearing-tree-isomorphism/sims/bounded_height_bearing113.py'
+      - 'problems/geodetic-bearing-tree-isomorphism/sims/BearingOrbitFlow113.lean'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/geodetic-bearing-tree-isomorphism/sims/bearing_orbit_flow113.py
+            /problems/geodetic-bearing-tree-isomorphism/sims/bounded_height_bearing113.py
+            /problems/geodetic-bearing-tree-isomorphism/sims/BearingOrbitFlow113.lean
+            /.github/actions/setup-pinned-lean/action.yml
+          sparse-checkout-cone-mode: false
+      - name: Exact orbit-flow decoder and all-height regression
+        run: |
+          git rev-parse HEAD
+          git hash-object problems/geodetic-bearing-tree-isomorphism/sims/bearing_orbit_flow113.py
+          git hash-object problems/geodetic-bearing-tree-isomorphism/sims/bounded_height_bearing113.py
+          python3 problems/geodetic-bearing-tree-isomorphism/sims/bearing_orbit_flow113.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean signed-boundary interface
+        working-directory: problems/geodetic-bearing-tree-isomorphism/sims
+        shell: bash
+        run: |
+          git hash-object BearingOrbitFlow113.lean
+          lean -DwarningAsError=true -o BearingOrbitFlow113.olean BearingOrbitFlow113.lean | tee "$RUNNER_TEMP/axioms113-flow.txt"
+          LEAN_PATH="$PWD" leanchecker --verbose BearingOrbitFlow113
+          python3 - "$RUNNER_TEMP/axioms113-flow.txt" <<'PY'
+          import sys
+          a=open(sys.argv[1]).read()
+          assert "sorryAx" not in a and "native_decide" not in a, a
+          for n in ("adjacent_boundary","sum_differences","centroid_root_count","off_cycle_overcount","recover_centroid_distance","strict_descendant"):
+              assert ("'"+n+"'") in a, a
+          PY
