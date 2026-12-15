@@ -43,11 +43,11 @@ More generally, if the determinant loss improved to \(A s^{-\alpha}\) and the ph
 
 ## Global-exponent caveat
 
-The condition \(\alpha\ge\beta\) only says when the **high-tier cutoff envelope itself** can have radius power at least \(r^{-1}\). It is not sufficient for a global \(I_{R,c}\ll nR^{-1}\) theorem. In A25's current decomposition, the low-mass component has leading cost
+The condition \(\alpha\ge\beta\) only says when the **high-tier cutoff envelope itself** can have radius power at least \(r^{-1}\). It is not sufficient for a global \(I_{R,c}\ll nR^{-1}\) theorem. In A25/A96's current decomposition, the low-mass component has bound
 \[
-M^{1/2}r^{-2}\Lambda_0
+M^{1/2}r^{-2}\Lambda_0+r^{-2/3}\Lambda_1+r^{-1}\Lambda_2
 \]
-(up to its logarithmic factor). At the crossover \(M\asymp r^{8/3}\), this is already \(r^{-2/3}\Lambda_0\). Even replacing the high-tier quadratic cap by a linear one gives a local high-tier balance of order \(M^{-1/4}\) (up to logs), which also equals \(r^{-2/3}\) at \(M=r^{8/3}\). Thus a global \(r^{-1}\) result requires a simultaneous improvement or a different decomposition of the low-mass regime; changing only the high-tier cap/determinant pair cannot suffice. The dense-footprint threshold must be rebalanced as well.
+(up to the stated logarithmic factors and exponential error). At the crossover \(M\asymp r^{8/3}\), the first term is already \(r^{-2/3}\Lambda_0\), and the independent \(r^{-2/3}\Lambda_1\) floor remains even for smaller \(M\). Even replacing the high-tier quadratic cap by a linear one gives a local high-tier balance of order \(M^{-1/4}\) (up to logs), which also equals \(r^{-2/3}\) at \(M=r^{8/3}\). Thus a global \(r^{-1}\) result requires removing the low-mass \(r^{-2/3}\) floor as well as improving/rebalancing the high-tier mechanism; changing only the high-tier cap/determinant pair cannot suffice. The dense-footprint threshold must be rebalanced as well.
 
 ## Consequence for the research program
 
