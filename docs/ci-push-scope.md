@@ -65,6 +65,50 @@ Three independently observed failure modes prevented mathematical checks on 15 D
 
 These are setup failures, not mathematical rejections. Do not retry a successful equivalent exact-blob test or edit another live identity's CI branch. Match the corrected push's run and head SHA before reporting its result.
 
+## Stage the workflow and all test inputs in one push
+
+Creating the workflow first and the test script in a second Contents API commit can schedule a run against an incomplete tree. For example, the [Davenport C10^4 bridge replay](https://github.com/FlareZ123/sniper/actions/runs/49449938564) on `f711366160100a614f18bcd432f4bccd0f729e9a` reached the shell but failed because `scripts/test_davenport_c10_director.sh` was absent at that exact revision. The Director supplied the script in the [follow-up commit](https://github.com/FlareZ123/sniper/commit/e1bc22e2a73a6e1a0dfe3896c32f7f7bf2177158); the first run did not test any of the eight Lean modules. This is a setup failure, not a proof rejection.
+
+The optional [atomic CI push helper](../scripts/connector_atomic_ci_push.js) stages UTF-8 test files and a new push-only workflow as immutable blobs, creates one commit, checks the exact tree delta and then updates **only the lease-derived CI branch** once. Paste `leaseScopedCiPush` and its prerequisite functions from [connector_ci_push_trigger.js](../scripts/connector_ci_push_trigger.js), `verifyPreparedTreeDelta` from [connector_prepared_tree_delta.js](../scripts/connector_prepared_tree_delta.js), and `atomicCiPush` from the linked helper into Code Mode. For the alternate connector surface, supply the existing explicit client adapter. Illustrative invocation (replace all example paths, contents and pins with the actual test plan):
+
+```js
+const result = await atomicCiPush({
+  leasePath, runId, claimedAt, // exact original live lease tuple
+  baseRevision: exactCiBranchHeadOrInitialRevision,
+  workflow: {
+    path: ".github/workflows/agent50-certificate.yml",
+    before: null, // or the exact old workflow blob
+    name: "Exact certificate replay",
+    body: `permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 problems/example/sims/certificate.py
+`
+  },
+  edits: [
+    {path: "problems/example/sims/certificate.py", before: null, content: testSource}
+  ],
+  dependencies: {
+    "problems/example/sims/input.json": exactInputBlob
+  },
+  message: "Agent 50: atomically push certificate and workflow"
+}, {client: tools, leaseScope: leaseScopedCiPush, verifyDelta: verifyPreparedTreeDelta});
+text(result);
+```
+
+- The workflow's name and literal `on.push` block are generated, including exact filters for all declared edited and unchanged inputs. Supply only the remaining standard YAML mapping fields in `body`. Do not use this helper to replace multi-event workflows whose other events must be retained. It is not a full YAML parser, dependency-inference engine or sparse-checkout validator; copy complete setup, enumerate the actual dependency closure (including local actions and imports), and validate the job separately.
+- `baseRevision` is a full commit SHA. If the branch exists, its head must match exactly; otherwise the helper creates it at that revision after staging. It never force-resets or silently rebases a reused branch. To test newer exact sources on an existing branch, explicitly select its current head and copy the required source blobs into the plan, or use a separately justified fast-forward. Check all expected-before blob pins (`null` means absent) and unchanged-input pins at that base. Existing ordinary-file modes are preserved; new files use 100644.
+- The complete plan is bounded to 32 paths and 262144 UTF-16 code units of staged text. It rejects missing or mismatched inputs before staging; changed files, not unrelated trees, enter the prepared commit. It reuses the exact tree-delta check, rereads the lease before publication and uses an expected-head non-force ref update. A moved branch, stale lease or mismatched tree stops the write. A lost ref-update response is reconciled against the remote head; a no-change plan returns `no-changes` and does not trigger a replay. Branch creation itself may schedule existing workflows; the single new test commit avoids exposing incomplete new test inputs.
+- The returned `published` result includes the exact commit, changed paths and blob pins. List runs on the returned branch, match `head_sha`, and inspect the relevant job logs via read-only Actions MCP. The helper does not dispatch, cancel, rerun or report a mathematical verdict. Neither the helper nor its fixture tests add a research gate or change lease ownership.
+
+Offline regression: `node scripts/test_connector_atomic_ci_push.js`. It covers a single atomic ref update, branch creation at the requested base, missing/mismatched dependency and before pins, executable mode preservation, no-op handling, lost update response, changed branch, stale lease, rejected delta and invalid plans. The push-triggered [Organizer regression run](https://github.com/FlareZ123/sniper/actions/runs/49453911590) is pinned to `407fae38eeacfb95e9d7e583df60b1be7907a906` (queued when this guide was prepared). The connector-side fixtures passed before that push.
+
 ## Read-only pinned branch diagnostic
 
 With a checkout containing the relevant revision:

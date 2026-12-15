@@ -219,3 +219,32 @@ The first summand is increasing. The second increases up to r=16/23 and decrease
 All three checks are integer cross-multiplications. The endpoint constant bounds and all 31 interval rows are kernel-checked by [GaussianN9Agent37.lean](../sims/GaussianN9Agent37.lean); [the Python regression](../sims/test_two_stage_gaussian37.py) independently checks the exact rational inequalities and verifies the maximum certified interval bound is below 0.985. The calculus/weighted-AM-GM reduction is proved here; the Lean file checks its finite arithmetic certificate, not the analytic lemmas.
 
 Therefore the N=9 instance of (11) is proved, with certified upper bound R_9<0.985. Together with Section 7, **two of the nine sufficient inequalities are discharged**. The remaining cases are N=10,...,16. This remains a sufficient no-go route for the unmarked witness only; it is not a counterexample or a complete result for genuine late recognition.
+
+## 9. Exact discharges of the N=10 and N=12 polynomials
+
+For N in {10,12}, put k=N-8, alpha=(N-1)/N, beta=(N-2)/N, X=x+u, Y=y+v=1-X, and r=y/Y (the Y=0 boundary is immediate). Expand the N-th polynomial as in (11). For e=0 and i+j=k, retain the term with exponents
+
+    a=(5-i)alpha, c=i beta, b=(3-j)alpha, d=j beta.
+
+For e=1 and i+j=k-1, use (u+v)^alpha<=u^alpha+v^alpha and split into two terms: add alpha to c, or add alpha to d. Thus every summand has the form
+
+    49 binom(5,i) binom(3,j) x^a u^c y^b v^d / X.
+
+Write A=a+c and B=b+d. Weighted AM-GM gives
+
+    x^a u^c <= X^A (a/A)^a (c/A)^c.
+
+Since y=Yr and v=Y(1-r), maximizing X^(A-1)(1-X)^B over X in [0,1] gives the explicit one-variable upper bound
+
+    F_N(r) = sum_s C_s r^(b_s)(1-r)^(d_s),
+
+where each C_s is the corresponding exact weighted-AM-GM constant times
+    ((A-1)/(A+B-1))^(A-1) (B/(A+B-1))^B.
+
+The [GaussianN1012Agent37.lean](../sims/GaussianN1012Agent37.lean) certificate stores the integer exponents N*a,N*c,N*b,N*d and checks each rational upper bound on every interval. It checks the weighted-AM-GM constants by exact integer powers, then checks the interval maxima and the sum of all term bounds with `decide`:
+- N=10: 7 terms over 20 intervals of width 1/20; maximum certified sum is 0.984018599.
+- N=12: 12 terms over 40 intervals of width 1/40; maximum certified sum is 0.982391018.
+
+The Python regression independently recomputes each term's exact N-th power, chooses its interval maximum at the clamped critical point r=b/(b+d), and checks every cross-multiplication. Hence F_10(r)<1 and F_12(r)<1 on the full unit interval, proving the N=10 and N=12 instances of (11). As in Sections 7–8, Lean checks the finite rational certificate; the analytic concavity, weighted-AM-GM, and one-variable maximization reductions are established in the text.
+
+**Updated frontier:** four of the nine sufficient inequalities are proved (N=8,9,10,12). The remaining five are N=11,13,14,15,16. This still does not resolve the marker rows or genuine late recognition itself.

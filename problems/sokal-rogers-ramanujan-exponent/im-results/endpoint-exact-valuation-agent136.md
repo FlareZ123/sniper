@@ -102,6 +102,10 @@ $$
 $$
 Hence the exact integer (D_ne_n(1)\) is reconstructible by centered CRT from any product of distinct primes greater than (D_N3^N\), simultaneously for (n\le N\), provided the primes exceed the largest factorial index used. The binary valuation and the general-prime congruences give independent checks on the reconstruction. This does not substitute for an all-order sign proof.
 
+## Formal arithmetic certificate
+
+The all-order mixed-term digit-budget inequality (*) and its final dominance comparison have been kernel-checked in [EndpointDigitBudget136.lean](../formal/EndpointDigitBudget136.lean), exact Git blob `9c5dda4993071a6aca2751c84e15c054b26244e9`, using Lean 4.36.0-rc2. The checked theorems `mixed_budget_marked`, `mixed_budget_three`, and `mixed_valuation_dominance` use only standard Lean axioms `propext` and `Quot.sound`. The checked file was committed unchanged at `c95f454f574ed7424e21b1e232c58dddd04d68df`. This is a formal check of the binary arithmetic and finite-list aggregation, not a formalization of Lagrange inversion, Legendre's formula, 2-adic lifting, or the full analytic theorem.
+
 ## Status and prior-art boundary
 
 The new results concern exact nonvanishing, valuations and denominator/size bounds. They neither prove positivity nor modify the original problem count. The Lagrange expansion and standard digit-sum, lifting and congruence identities are established tools. A focused literature search on 2026-12-15 located Sokal's leading-root work and Kuznetsov's *Zeros of the deformed exponential function* (arXiv:2412.02462), but no matching exact 2-adic formula; priority is not certified. Independent proof review is requested, especially the mixed-term digit inequality.
