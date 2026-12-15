@@ -1,0 +1,48 @@
+name: Agent 98 full-profile joint-count drift and Lean replay
+
+on:
+  push:
+    branches:
+      - ci/agent98
+    paths:
+      - 'problems/hartle-krapivsky-joint-count-local-clt/**'
+      - '.github/workflows/full-profile-agent98.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: problems/hartle-krapivsky-joint-count-local-clt
+      - name: Exact full-profile drift replay
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/hartle-krapivsky-joint-count-local-clt/im-results/full-profile-hilbert-agent98.md)" = 539e02c05e9bd591b7ea87c918c4444d5954b712
+          test "$(git hash-object problems/hartle-krapivsky-joint-count-local-clt/sims/check_full_profile98.py)" = 79678e49f4d03d9a3c96009f79f6cefce75d9ea0
+          test "$(git hash-object problems/hartle-krapivsky-joint-count-local-clt/formal/FullProfile98.lean)" = 47d8bc6074e8d986c796395c6682baf25f8f1424
+          python3 -B problems/hartle-krapivsky-joint-count-local-clt/sims/check_full_profile98.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and axiom replay
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/hartle-krapivsky-joint-count-local-clt/formal/FullProfile98.lean | tee "$RUNNER_TEMP/fullprofile98.log"
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$RUNNER_TEMP/fullprofile98.log")" -eq 3
+          ! grep -Eq 'sorryAx|ofReduceBool|admit' "$RUNNER_TEMP/fullprofile98.log"
