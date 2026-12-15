@@ -79,3 +79,55 @@ example : fanDiameterBound 13 2 36 = 55 := by decide
 /-- C(19,4) remains at 176 under fan averaging alone; this does not
 resolve the documented 175--176 global diameter gap. -/
 example : fanDiameterBound 19 2 105 = 176 := by decide
+
+/-- Count vertices whose combined incidence is exactly 34. -/
+def countAt34 : List Nat → Nat
+  | [] => 0
+  | x :: xs => (if x == 34 then 1 else 0) + countAt34 xs
+
+theorem sum_le_34_mul_length (xs : List Nat)
+    (hupper : ∀ x ∈ xs, x ≤ 34) : xs.sum ≤ 34 * xs.length := by
+  induction xs with
+  | nil => simp
+  | cons a xs ih =>
+    have ha : a ≤ 34 := hupper a (by simp)
+    have ht : ∀ x ∈ xs, x ≤ 34 := by
+      intro x hx
+      exact hupper x (by simp [hx])
+    simp only [List.sum_cons, List.length_cons]
+    have h := ih ht
+    omega
+
+theorem sum_le_33_mul_length_add_countAt34 (xs : List Nat)
+    (hupper : ∀ x ∈ xs, x ≤ 34) :
+    xs.sum ≤ 33 * xs.length + countAt34 xs := by
+  induction xs with
+  | nil => simp [countAt34]
+  | cons a xs ih =>
+    have ha : a ≤ 34 := hupper a (by simp)
+    have ht : ∀ x ∈ xs, x ≤ 34 := by
+      intro x hx
+      exact hupper x (by simp [hx])
+    by_cases heq : a = 34
+    · subst a
+      simp only [List.sum_cons, List.length_cons, countAt34, beq_self_eq_true, ite_true]
+      have h := ih ht
+      omega
+    · have ha' : a ≤ 33 := by omega
+      simp only [List.sum_cons, List.length_cons, countAt34]
+      have h := ih ht
+      have hb : (a == 34) = false := by simp [heq]
+      simp only [hb]
+      omega
+
+/-- A hypothetical diameter-176 pair in C(19,4) must have at least
+three vertices with combined fan incidence exactly 34. -/
+theorem c19_extremal_incidence_constraints (xs : List Nat)
+    (hlen : xs.length = 19) (hsum : xs.sum = 630)
+    (hupper : ∀ x ∈ xs, x ≤ 34) : countAt34 xs ≥ 3 := by
+  have h := sum_le_33_mul_length_add_countAt34 xs hupper
+  omega
+
+example :
+    countAt34 [34, 34, 34, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33] = 3 := by
+  decide
