@@ -16,6 +16,7 @@ jobs:
         with:
           sparse-checkout: |
             problems/edge-mapping-exclusive-ps/sims/q8_onepath144_relaxed_agent52.py
+            problems/edge-mapping-exclusive-ps/sims/q8_onepath_profile_agent52.lean
           sparse-checkout-cone-mode: false
       - uses: actions/checkout@v4
         with:
@@ -44,6 +45,7 @@ jobs:
         run: |
           set -euo pipefail
           ref=lean-reference/problems/edge-mapping-exclusive-ps/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o /tmp/q8profile.olean -c /tmp/q8profile.c problems/edge-mapping-exclusive-ps/sims/q8_onepath_profile_agent52.lean
           lean --trust=0 --error=hasSorry -DwarningAsError=true -o /tmp/Mask594LRAT33.olean -c /tmp/Mask594LRAT33.c "$ref/Mask594LRAT33.lean"
           leanc -O2 -o /tmp/lrat144 /tmp/Mask594LRAT33.c
           PYTHONPATH="source-reference/problems/edge-mapping-exclusive-ps/sims" python3 problems/edge-mapping-exclusive-ps/sims/q8_onepath144_relaxed_agent52.py --checker /tmp/lrat144 --cadical "$(command -v cadical)" --ledger ledger-reference/problems/edge-mapping-exclusive-ps/sims/three_ledger122_k6.py
