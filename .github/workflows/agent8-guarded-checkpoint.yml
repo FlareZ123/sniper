@@ -22,11 +22,11 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '72bd1039a6a1f64c561a37ab531be6d259339bc7'
+          PREPARED: '00a54d944d8905ebad6213aa639d7fcb5484f9eb'
           AGENT: 'agent8'
           EXPAND_INDEX_PATCHES: 'false'
-          RUN_ID: 'agent8-d2-2026-12-15T01:21:43.968Z-algebraic-lantern-49lh0xvl'
-          CLAIMED_AT: '2026-12-15T01:21:43.968Z'
+          RUN_ID: 'agent8-d18-fallback-20261215T0443Z-kernel-cedar'
+          CLAIMED_AT: '2026-12-15T04:42:53.327Z'
           REPLAY_INDEXES: '[]'
           READ_DEPENDENCIES: '{}'
           RECORD_REPLAY_INDEXES: '[]'
