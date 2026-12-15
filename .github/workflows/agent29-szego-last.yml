@@ -1,0 +1,20 @@
+name: Agent29 uniform Szego last-index exact constants
+on:
+  push:
+    branches:
+      - ci/agent29
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/im-results/rank-three-szego-last-agent29.md'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_szego_last_agent29.py'
+      - '.github/workflows/agent29-szego-last.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/scherbak-truncated-binomial-degeneracy/sims/check_szego_last_agent29.py
+          sparse-checkout-cone-mode: false
+      - run: python problems/scherbak-truncated-binomial-degeneracy/sims/check_szego_last_agent29.py
