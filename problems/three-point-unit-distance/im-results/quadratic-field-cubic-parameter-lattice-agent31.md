@@ -170,3 +170,96 @@ The actual integer circle parameter chart is essential. The result is not a boun
 The remaining original task is to remove dense lattice and section-support hypotheses, or find an admissible super-4/3 construction. A further local arithmetic question is whether the logarithm in the nonrational-only one-field upper is necessary, and whether a matching field-diversity transition holds for growing F.
 
 Regression: [quadratic_field_parameter_lattice31.py](../sims/quadratic_field_parameter_lattice31.py). Exact finite tests of the congruence count, separation inequality, square-class line uniqueness, and aggregate identities support the proof, not a substitute for its independent review.
+
+
+## 7. Stronger asymmetric-modulus capacity (subsequent refinement)
+
+The preceding proof has a substantial improvement: retain the congruence modulo g A_0, rather than only A_0, and use asymmetric spacings in the thin strip. For every epsilon>0, uniformly over squarefree D>1 and 1<=M<=Q,
+
+    sum_{v primitive, 0<||v||_infty<=M} J_D(v)
+       = O_epsilon((Q M^(4+epsilon)+Q^2 M^(2+epsilon)) log(2Q)).   (14)
+
+This is useful for M near or larger than sqrt(Q), and can be combined with (4) by taking the better estimate. It sharpens the nonrational part of (1). In particular for m=O(Q^3) nonrational points in any one quadratic field,
+
+    I=O_epsilon(Q^(17/5+epsilon))
+     = O_epsilon(N^(17/15+epsilon))                     (15)
+
+in balanced notation (renaming epsilon). This is an upper bound only, not a sharpness claim for the nonrational-only subclass.
+
+For any P with F fields among its repeated nonrational incidences, the sharper contribution of those nonrational points, plus at most m single-incidence points, is
+
+    I_nonrat <= O_epsilon(m+mQ/M
+                 +F (Q M^(4+epsilon)+Q^2 M^(2+epsilon)) log(2Q)),
+         1<=M<=Q.                                       (16)
+
+The rational contribution can be bounded independently by the previous sharp rational theorem. Optimizing (16), for m=O(Q^3), yields for every epsilon>0
+
+    I_nonrat = O_epsilon(Q^(17/5+epsilon) max(1,F)^(1/5))
+                      when F<=sqrt(Q),
+    I_nonrat = O_epsilon(Q^(10/3+epsilon) F^(1/3))
+                      when sqrt(Q)<=F<=Q^2.              (17)
+
+As always take the minimum with the unrestricted-real bound O(Q^(15/4)). Thus the sharp rational order remains valid for P with at most O(Q^(1/2-delta)) fields, for each fixed delta>0 (choose epsilon small enough). Moreover attaining Omega(Q^(15/4)) in the unrestricted cubic box requires at least Q^(5/4-o(1)) distinct quadratic fields: for each delta>0, if F<=Q^(5/4-delta), (17) with epsilon<delta/3 and the rational theorem give o(Q^(15/4)). This improves the weaker field-diversity threshold from (3).
+
+### 7.1. Asymmetric strip count without a lower bound on K
+
+Use residues k=k_0 mod A_0 and s=s_0 mod g A_0. Write
+
+    k=k_0+A_0 l, s=s_0+g A_0 j.
+
+In a range |k|<=C K, the number of possible l is L_0=O(1+K/A_0), even for K<A_0. Dividing |sqrt(D)s-2gk|<=B by g sqrt(D) A_0 gives a strip
+
+    |j-(2/sqrt(D)) l+beta|<= B/(g sqrt(D) A_0).
+
+Here the irrational slope no longer contains g. By (5) with g=1, the L_0 fractional parts have pairwise circular separation at least 1/(6 sqrt(D) L_0). The same small-arc/large-width split as Lemma B gives for each residue pair
+
+    O(1+L_0 B/(g A_0))
+      = O(1+B/(g A_0)+K B/(g A_0^2)).                   (18)
+
+For L_0=0 or 1 use direct counting. All constants are uniform in D. Notice that (18) remains valid even when K is shorter than A_0.
+
+### 7.2. The larger modulus and its local solution count
+
+With the notation of Section 3, (6) and J_0=r k mod A_0 imply the stronger congruence
+
+    D s^2 = 4g^2 k^2 + 4c g r k - c^2 mod g A_0.        (19)
+
+The right side depends only on k mod A_0, since both k-dependent coefficients have factor g. For A_0=1 take r=0, as before. We claim that for fixed c with gcd(c,g)=1, the number of allowed residue pairs (k mod A_0, s mod g A_0) is at most
+
+    2 A_0 tau(A_0)^3 tau(g)^2.                           (20)
+
+To prove this, use Chinese remaindering with p^f exactly dividing A_0 and p^e exactly dividing g, where either exponent can be zero. For p|g, the right side of (19) is congruent to -c^2 mod p and is a unit. If p|D there are no solutions. Otherwise for any of the p^f choices of k, the s residues solve a unit square-root congruence modulo p^(e+f) with at most two solutions for odd p and at most four for p=2, regardless of the right side. Thus the local count is <=4 p^f.
+
+For p not dividing g, necessarily f>0, and modulo p^f the right side of (19) is (2g k+r c)^2 because r^2=-1 mod A_0. The map k -> 2g k+r c has fibers of size one for odd p and at most two for p=2. Lemma A therefore gives at most p^f (f+1)^3 choices, with a possible factor two for p=2. Multiply all the bounds; 4^omega(g)<=tau(g)^2, and the extra factor two occurs at most once. This proves (20), including primes simultaneously dividing g and A_0. The primitive direction condition gcd(c,g)=1 is essential for the unit argument.
+
+### 7.3. Summing the improved count
+
+Work in dyadic direction classes T/2<||v||_infty<=T with T<=2M<=2Q. The discriminant error |D s^2-4g^2 k^2|<=C QTL remains valid because c^2<=T^2<=2QTL (L>=1). Use the same central k range K_* and outer shells as in Section 3; no lower bound K_*>A_0 is needed now. For each shell g K B<=C QTL and B<=C sqrt(QTL). Applying (18) to the residue pairs counted by (20) gives per shell and fixed a,b,c the bound
+
+    O(tau(A_0)^3 tau(g)^2
+                  (A_0+B/g+K B/(g A_0)))
+     = O(tau(A_0)^3 tau(g)^2
+                  (A_0+sqrt(QTL)/g+QTL/(g^2 A_0))).      (21)
+
+As proved in Section 3, each tuple c,k,s determines at most one integer parameter line, and each line contains O(1+Q/T)=O(Q/T) grid parameters for T<=2Q. Summing over O(T) possible c and O(log(2Q)) shells, multiplying by O(Q/T) and then summing over a,b gives
+
+    O(Q log(2Q) sum_{0<L<=T} tau(A_0)^3 tau(g)^2
+                   (A_0+sqrt(QTL)/g+QTL/(g^2 A_0))).      (22)
+
+The elementary divisor estimate shows tau(A_0)^3 tau(g)^2=O_epsilon(T^epsilon) for arbitrary epsilon>0 (A_0<=2T^2 and g<=T, choose the prime-power exponents sufficiently small). The unweighted sums are simple:
+
+- sum A_0 <= C T^4, since A_0<=2T^2 and there are O(T^2) pairs.
+- sum sqrt(QTL)/g <= C sqrt(Q) T^3, since g>=1, L<=T.
+- L/(g^2 A_0)<=1/L, since A_0>=ell^2=(L/g)^2. There are O(L) integer pairs of each exact horizontal height L, so sum L/(g^2 A_0)<=C T.
+
+Thus (22) is at most
+
+    O_epsilon(T^epsilon log(2Q)
+                       (Q T^4+Q^(3/2) T^3+Q^2 T^2))
+     = O_epsilon(T^epsilon log(2Q)(Q T^4+Q^2 T^2)),
+
+because the middle term is the geometric mean of the other two. Summing dyadically proves (14). All arithmetic estimates are uniform in D.
+
+Finally for each nonrational p of incidence degree at least two, its unique primitive pencil direction is either short (charge (14) to its field) or long (O(1+Q/M) incident circles). This proves (16). For F=1, M=Q^(3/5) balances Q M^4 with Q^4/M and dominates Q^2 M^2, yielding (15) after absorbing the log and arbitrary small divisor loss. More generally if F<=sqrt(Q), use M=(Q^3/max(1,F))^(1/5), for which M>=sqrt(Q) and the first capacity term dominates the second. If sqrt(Q)<=F<=Q^2 use M=(Q^2/F)^(1/3)<=sqrt(Q), for which the second term dominates. Round to integer, absorb logs and small divisor loss in Q^epsilon, and get (17). The field-diversity and rational-dominance consequences follow as stated.
+
+The improvement does not assert a matching lower for nonrational-only points or for the F-dependent transition. It does strengthen the original same-field obstruction in the actual lattice parameter chart, while leaving arbitrary point-circle incidences and global spatial U/A unresolved.
