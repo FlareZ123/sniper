@@ -1,0 +1,22 @@
+name: Agent 65 exact double-star eventual Schur checks
+on:
+  push:
+    branches:
+      - ci/agent65
+    paths:
+      - .github/workflows/agent65-double-star-eventual-schur.yml
+      - problems/lillo-rosas-record-invariants/sims/check_double_star_eventual_schur65.py
+permissions:
+  contents: read
+jobs:
+  exact-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/lillo-rosas-record-invariants/sims/check_double_star_eventual_schur65.py
+      - name: Exact characters, scalar inequalities, kernels and exceptional pair
+        run: python3 problems/lillo-rosas-record-invariants/sims/check_double_star_eventual_schur65.py
