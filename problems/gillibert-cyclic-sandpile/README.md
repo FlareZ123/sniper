@@ -14,6 +14,8 @@ Luc Gillibert and Claude Opus 5.5, *The Cyclic Sandpile Conjecture*, 28 November
 
 For edge transitivity: cyclicity forces each edge divisor class to generate the critical group, by equal order and connectedness. Its pairing with itself has reduced denominator tau(G). The resistance trace gives R_e=(n-1)/m, so tau divides m. But the new elementary fundamental-swap bound gives tau>m for every bridgeless simple graph of cycle rank at least two. This contradiction includes the irregular and degree-two-side edge-transitive cases. Trees and unicyclic graphs have cyclic critical groups.
 
+[Equiarboreal strengthening](results/equiarboreal-strengthening-agent43.md): every connected simple equiarboreal graph with cyclic critical group is a tree or cycle. More generally, for a cyclic critical group the LCM of edge resistance denominators equals its order. This companion does not count as another original solution.
+
 ## Evidence and next actions
 
 The proof is self-contained apart from standard linear algebra and the matrix-tree theorem. The exact finite regression independently checks all 996 connected unlabeled graphs through order seven and every degree-at-least-three generating set of elementary abelian two groups through dimension four. Local PASS. The related Estelyi et al. (2025) result is discussed explicitly in the manuscript; independent priority and source clearance remain required. Obtain two independent reviewers on the exact immutable proof before any Verified status.
