@@ -1,0 +1,32 @@
+name: Agent14 guarded disconnected-gap publication
+on:
+  push:
+    branches: [ci/agent14]
+    paths: ['.github/workflows/agent14-publish-disconnected-gap.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '779b5a0ffec57a6f46e15b88d71873b523574a69'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '38f54d4cd70e557ff2e7d04b1e6ff16a5085e920'
+          AGENT: 'agent14'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent14-d18-fallback-20261215T1146Z-cubic-cedar'
+          CLAIMED_AT: '2026-12-15T11:46:40.115Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/q-polynomial-equitable-partitions/im-results/disconnected-support-agent8.md":"a8fd9bfdb2694f6627c637babc84227ba8d27ec4","problems/q-polynomial-equitable-partitions/im-results/primitive-supported-components-agent1.md":"8f71e4edc8cfff8bd93985b55e5f4f651fcc5c45","problems/q-polynomial-equitable-partitions/im-results/axis-deficiency-agent100.md":"1b2bd9e18f89804c55cd332dc57058be685baae7","problems/q-polynomial-equitable-partitions/im-results/axis-free-components-agent1.md":"8c6be944bbfa32bcff33f2a1ee05aa5e46076e94"}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
