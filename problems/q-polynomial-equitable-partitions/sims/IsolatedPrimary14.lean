@@ -84,9 +84,44 @@ theorem diagonalDigitZero (p : Nat) (d : Int) (_hp : 1 ≤ p)
     simp at hle
     omega
 
+-- A pure/scalar sheet minimum D+1 gives the alternative adjacent bridge.
+theorem bridgeCollapseAlternative (f : Nat → Int) (D M L : Nat)
+    (hD : 1 ≤ D) (hDM : D ≤ M) (hML : M ≤ L)
+    (delay : ∀ i, 1 ≤ i → i ≤ D → f i = f (i+1))
+    (bridge : f D = f (D+2) ∨ f (D+1) = f (D+2))
+    (immediate : ∀ i, D < i → i ≤ M → f i = f (i+2))
+    (tail : ∀ i, M < i → i ≤ L → f i = f (i+1)) :
+    ∀ k, 1 ≤ k → k ≤ max (M+2) (L+1) → f k = f 1 := by
+  apply bridgeCollapse f D M L hD hDM hML delay ?_ immediate tail
+  rcases bridge with h | h
+  · exact h
+  · exact (delay D hD (by omega)).trans h
+
+-- The endpoint is reached by D+1 factors. At a D+1 endpoint,
+-- deletion of its final delayed factor forces both prefix minima to D.
+theorem shiftedPrefixMinima (D m0 m1 t0 t1 : Nat)
+    (endpoint0 : m0 = D+1) (endpoint1 : m1 = D+1)
+    (prefix0 : t0 ≤ D) (prefix1 : t1 ≤ D)
+    (extend0 : m0 ≤ t0+1) (extend1 : m1 ≤ t1+1) :
+    t0 = D ∧ t1 = D := by omega
+
+-- Abstract top-delay case split. The geometric premises are supplied by
+-- the word product argument, not assumed as a formal graph model.
+theorem unitShiftBridge (D m : Nat) (Immediate Scalar : Nat → Prop)
+    (lower : D ≤ m) (upper : m ≤ D+1)
+    (atD : m = D → Immediate D)
+    (atNext : m = D+1 → Immediate D ∨ Scalar (D+1)) :
+    Immediate D ∨ Scalar (D+1) := by
+  by_cases hm : m = D
+  · exact Or.inl (atD hm)
+  · exact atNext (by omega)
+
 #print axioms adjacentPrefix
 #print axioms alternatingTrace
 #print axioms bridgeCollapse
 #print axioms digitZero
 #print axioms diagonalDigitZero
+#print axioms bridgeCollapseAlternative
+#print axioms shiftedPrefixMinima
+#print axioms unitShiftBridge
 end IsolatedPrimary14
