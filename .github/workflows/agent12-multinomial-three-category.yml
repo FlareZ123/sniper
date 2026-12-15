@@ -1,0 +1,31 @@
+name: Agent12 three-category multinomial exact early coefficients
+on:
+  push:
+    branches:
+      - ci/agent12
+    paths:
+      - 'problems/multinomial-top-k-increment-monotonicity/sims/early-certificate-agent12.cpp'
+      - '.github/workflows/agent12-multinomial-three-category.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lo: 5
+            hi: 30
+          - lo: 31
+            hi: 40
+          - lo: 41
+            hi: 45
+          - lo: 46
+            hi: 50
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libgmp-dev
+      - run: g++ -O3 -std=c++17 problems/multinomial-top-k-increment-monotonicity/sims/early-certificate-agent12.cpp -lgmpxx -lgmp -o /tmp/early
+      - run: /tmp/early ${{ matrix.lo }} ${{ matrix.hi }}
