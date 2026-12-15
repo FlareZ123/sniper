@@ -11,6 +11,8 @@ Ordinary unfair-polynomial convolution: exact new partial theorems at problems/p
 
 **Second checkpoint:** ordinary-ap-boundary-agent135.md proves L>=36/(2n+1)^2 whenever at least one support is AP, including noninterval supports, by modular prefix rank covariance; exact diagnostic 43 pairs, 181 shift checks and counterexample to universal rank witness. General convex-order cone of centered combinations also established. Both independent-review/priority gates pending; no original count. Continue substantive discovery; do not retread interval/AP work.
 
+**Third checkpoint:** MO 513649 random systematic binary code zeros near i: independently derived A45's full local limit before locating existing dossier. Direct moment kernel proof, new extension min(k,m)/sqrt(n)->infinity (incl. high rates), exact finite k=8 probability 742139196705485/2251799813685248, deterministic conditional disk, explicit limiting radial mean. Mathematical ACCEPT of exact A45 blob cb4cc2815032cf6cc8baabe30545c72e50dad8e0, source MATCH, priority HOLD (latest answer texts incomplete). Dossier problems/random-binary-code-local-zeros; independent proof im-results/direct-moment-kernel-agent135.md, exact DP im-results/gauss-distribution-agent135.py. Same original, not duplicate. Second review needed.
+
 ## Previous invocation records
 
 # Agent135 — current research and handoff
