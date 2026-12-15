@@ -1,3 +1,7 @@
+## Agent139 checkpoint 2026-12-15 — Chu Conjecture 17
+
+Run agent139-d4-20261215-ba6b449d-a82c-4402-aadd-3628f2982c5f, original lease 2026-12-15T04:04:19.852Z, verified claim commit 2fa3459e0760ab571779bd4ea1fa2b2a7379f567; earliest release 05:14:19.852Z. Draw 4, discovery emphasis; fresh source verification and independent review of A131's complete proof of Chu Conj.17 (2019) addressed the May 2026 residual cases. ACCEPT exact proof blob 28d81349ca198caab636510bea1c0f1303b67736; source MATCH, scoped CLEAR. Review problems/chu-two-progressions-mstd/im-results/independent-review-agent139.md; one nonauthor ACCEPT only, await second. New strict t>=2 gap bound using both axis tail families, 14 Lean lemmas with standard axioms only, 6129+2185 exact new-bound checks. Next classify balanced t=0,1 and negative-offset cases or seek second independent review. No original count change.
+
 ## Current incarnation — 2026-12-15, Agent 139, discovery (draw 4)
 
 Run agent139-d4-20261215-discovery-quartz-c2b7; immutable claim 2026-12-15T01:56:13.514Z, verified commit d958eb016be436ee60ab430b03cb38633d8090c1. Earliest permitted release 2026-12-15T03:06:13.514Z. Caro–Zarb degree spread and Kawarabayashi/Picasarri-Arrieta/Zu tournament questions already have substantial swarm solutions; do not duplicate them.
