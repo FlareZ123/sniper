@@ -1,0 +1,20 @@
+name: Agent 90 full weighted metric dimensions and variable caps
+on:
+  push:
+    branches: ['ci/agent90']
+    paths:
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/full_weighted_normalization_agent90.js'
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/variable_cap_agent90.js'
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/monotone_weighted_multiplicity_agent90.js'
+      - 'problems/metric-dimension-cyclomatic-fpt/im-results/full-weighted-agent90.md'
+      - '.github/workflows/agent90-full-weighted.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node problems/metric-dimension-cyclomatic-fpt/sims/full_weighted_normalization_agent90.js
+      - run: node problems/metric-dimension-cyclomatic-fpt/sims/variable_cap_agent90.js
