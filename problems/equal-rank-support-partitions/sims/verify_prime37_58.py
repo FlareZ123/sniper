@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""Exact regression for rank preservation of binary matrices modulo 37.
+"""Exact regression for binary rank thresholds modulo 7, 17, and 37.
 Uses only the Python standard library. The universal proof is Hadamard's
-inequality in the accompanying manuscript; this checks its integer bound and
-compares exact rational and modular ranks on exhaustive/sampled submatrices.
+inequality in the accompanying manuscript; this checks its integer margins
+and compares exact rational and modular ranks on exhaustive/sampled matrices.
 """
 from fractions import Fraction
 from itertools import product
 from random import Random
-
-P = 37
 
 def rank_q(A):
     a = [[Fraction(x) for x in row] for row in A]
@@ -31,7 +29,7 @@ def rank_q(A):
             break
     return r
 
-def rank_mod(A, p=P):
+def rank_mod(A, p):
     a = [[x % p for x in row] for row in A]
     m = len(a)
     n = len(a[0]) if m else 0
@@ -67,8 +65,10 @@ def check_exhaustive_small():
     for m,n in ((1,1),(2,2),(2,3),(3,3),(3,4),(3,5)):
         for bits in product((0,1), repeat=m*n):
             A = [bits[i*n:(i+1)*n] for i in range(m)]
-            rq, rp = rank_q(A), rank_mod(A)
-            assert min(rq,7) == min(rp,7), (A,rq,rp)
+            rq = rank_q(A)
+            for p, cap in ((7,4),(17,5),(37,6)):
+                rp = rank_mod(A,p)
+                assert min(rq,cap+1) == min(rp,cap+1), (A,p,rq,rp)
             count += 1
     return count
 
@@ -81,8 +81,10 @@ def check_all_submatrices(A):
             if not rows or not cols:
                 continue
             B=[[A[i][j] for j in cols] for i in rows]
-            rq,rp=rank_q(B),rank_mod(B)
-            assert min(rq,7)==min(rp,7),(B,rq,rp)
+            rq=rank_q(B)
+            for p,cap in ((7,4),(17,5),(37,6)):
+                rp=rank_mod(B,p)
+                assert min(rq,cap+1)==min(rp,cap+1),(B,p,rq,rp)
 
 def check_random_submatrices(A, rng, count=5000):
     m,n=len(A),len(A[0])
@@ -91,8 +93,10 @@ def check_random_submatrices(A, rng, count=5000):
         rows=[i for i in range(m) if rm>>i&1]
         cols=[j for j in range(n) if cm>>j&1]
         B=[[A[i][j] for j in cols] for i in rows]
-        rq,rp=rank_q(B),rank_mod(B)
-        assert min(rq,7)==min(rp,7),(B,rq,rp)
+        rq=rank_q(B)
+        for p,cap in ((7,4),(17,5),(37,6)):
+            rp=rank_mod(B,p)
+            assert min(rq,cap+1)==min(rp,cap+1),(B,p,rq,rp)
 
 def check_sampled():
     rng=Random(0x37A58)
@@ -113,5 +117,5 @@ if __name__ == '__main__':
     e=check_exhaustive_small()
     s=check_sampled()
     print('HADAMARD MARGINS: p=7 through k=5; p=17 through k=6; p=37 through k=7, PASS')
-    print(f'EXHAUSTIVE: {e} binary matrices, exact truncated rank agreement, PASS')
-    print(f'SAMPLED: {s} binary matrices with exhaustive or 5,000 sampled submatrices each, exact truncated rank agreement, PASS')
+    print(f'EXHAUSTIVE: {e} binary matrices, exact truncated rank agreement for all three primes, PASS')
+    print(f'SAMPLED: {s} binary matrices with exhaustive or 5,000 sampled submatrices each, exact truncated rank agreement for all three primes, PASS')
