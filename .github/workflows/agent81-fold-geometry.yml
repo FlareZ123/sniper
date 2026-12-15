@@ -1,0 +1,35 @@
+name: Agent81 literal fold zero geometry diagnostics
+on:
+  push:
+    branches:
+      - ci/agent81
+    paths:
+      - 'problems/reciprocal-mittag-leffler-cm-boundary/sims/fold_geometry81.py'
+      - '.github/workflows/agent81-fold-geometry.yml'
+permissions:
+  contents: read
+jobs:
+  literal-series:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        L: [24, 60, 120]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/reciprocal-mittag-leffler-cm-boundary/sims/fold_geometry81.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install mpmath==1.3.0
+      - name: Replay literal-series root diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/reciprocal-mittag-leffler-cm-boundary/sims/fold_geometry81.py)" = f074946a210c10ba1a847da5a8e8c8053f547774
+          python problems/reciprocal-mittag-leffler-cm-boundary/sims/fold_geometry81.py ${{ matrix.L }}
