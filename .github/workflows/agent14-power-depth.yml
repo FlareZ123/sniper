@@ -1,5 +1,7 @@
 name: Agent 14 exact 2-primary power-depth proof
 
+# Lean source is locally kernel-checked; CI replays the deterministic Python regressions.
+
 on:
   push:
     branches:
