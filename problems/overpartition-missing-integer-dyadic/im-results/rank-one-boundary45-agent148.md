@@ -36,18 +36,18 @@ in the case ((p/q)=-1). Every row has (K_D\equiv1\pmod4).
 
 | (p) | (q) | (U) | (D=pq) | (J_D(1)) | (\lambda_p) | (z) |
 |---:|---:|---:|---:|:---:|:---:|:---:|
-| 300463 | 9408137 | 1491453 | 2826797067431 | +1 | -1 | +1 |
-| 301183 | 280561 | 11687471 | 84500203663 | +1 | +1 | -1 |
-| 301487 | 6859249 | 6277479 | 2067974403263 | -1 | -1 | +1 |
-| 303119 | 9364177 | 1285671 | 2838459968063 | -1 | -1 | +1 |
-| 306991 | 8696521 | 3149533 | 2669753678311 | -1 | +1 | -1 |
-| 307639 | 118673 | 11787645 | 36508443047 | -1 | +1 | -1 |
-| 309031 | 46441 | 11833607 | 14351708671 | -1 | +1 | -1 |
-| 309367 | 7425841 | 5307475 | 2297310152647 | -1 | -1 | +1 |
-| 315247 | 8390729 | 3335421 | 2645152145063 | +1 | -1 | +1 |
-| 317087 | 8629433 | 2580643 | 2736281021671 | +1 | -1 | +1 |
-| 317279 | 792769 | 11331927 | 251528955551 | -1 | -1 | +1 |
-| 319279 | 8560793 | 2608965 | 2733281428247 | -1 | -1 | +1 |
+| 300463 | 9408137 | 1491453 | 89 | 2826797067431 | 1 | +1 | -1 | +1 |
+| 301183 | 280561 | 11687471 | 89 | 84500203663 | 1 | +1 | +1 | -1 |
+| 301487 | 6859249 | 6277479 | 236 | 2067974403263 | 6 | -1 | -1 | +1 |
+| 303119 | 9364177 | 1285671 | 107 | 2838459968063 | 6 | -1 | -1 | +1 |
+| 306991 | 8696521 | 3149533 | 107 | 2669753678311 | 6 | -1 | +1 | -1 |
+| 307639 | 118673 | 11787645 | 107 | 36508443047 | 6 | -1 | +1 | -1 |
+| 309031 | 46441 | 11833607 | 107 | 14351708671 | 6 | -1 | +1 | -1 |
+| 309367 | 7425841 | 5307475 | 236 | 2297310152647 | 6 | -1 | -1 | +1 |
+| 315247 | 8390729 | 3335421 | 89 | 2645152145063 | 1 | +1 | -1 | +1 |
+| 317087 | 8629433 | 2580643 | 254 | 2736281021671 | 1 | +1 | -1 | +1 |
+| 317279 | 792769 | 11331927 | 236 | 251528955551 | 6 | -1 | -1 | +1 |
+| 319279 | 8560793 | 2608965 | 107 | 2733281428247 | 6 | -1 | -1 | +1 |
 
 The complete exact factorial residues, modular powers, and norm checks are reproduced by [rank_one_boundary45_agent148.py](../sims/rank_one_boundary45_agent148.py).
 
@@ -66,6 +66,28 @@ For each row, exact enumeration of all positive odd (V\le\lfloor\sqrt{(2^{47}-1)
 (P_D(1)=V_D(45)=7) and (\Omega(P_D(1))=1).
 
 The half-factorial computations give the displayed signs (\lambda_p,z), and therefore (K_D\equiv45(-\lambda_p+1-z)\equiv1\pmod4) in every case. Finally, (D\equiv1\pmod7) in four rows and (D\equiv-1\pmod7) in eight rows, proving the asserted split in (J_D(1)).
+
+## A norm-coordinate selector for the Jacobi boundary
+
+There is a useful exact refinement when the rank-one primitive factor is a prime. Suppose (P_D(1)=\ell) is prime, (a_p=a_q=0), and the primitive norm equation is
+\[
+U^2+D\ell^2=2^{h_D+2}.
+\]
+Then
+\[
+J_D(1)=\left(\frac D\ell\right),\qquad
+D\equiv\frac{2^{h_D+2}-U^2}{\ell^2}\pmod\ell.
+\]
+Because the quotient is integral, its residue modulo \(\ell\) is determined by (U\bmod\ell^3): replacing (U) by (U+k\ell^3) changes the numerator by a multiple of \(\ell^3\). Thus the rank-one Jacobi bit can be read from a local norm-root residue, without factoring (D).
+
+For \(\ell=7,h_D=45\), the twelve examples above have
+\[
+U\bmod343\in\{89,254\}\Longrightarrow D\equiv1\pmod7,\ J_D(1)=+1,
+\]
+\[
+U\bmod343\in\{107,236\}\Longrightarrow D\equiv6\pmod7,\ J_D(1)=-1.
+\]
+The regression checks these quotient residues for every row, and the Lean module kernel-checks all twelve \(U\bmod343\) and \(D\bmod7\) identities. This gives a concrete local sieve for future exact-order counts. It is not yet an aggregate parity theorem: counting norm roots in these classes while enforcing semiprimality and exact order remains the next obstacle.
 
 ## Consequence for the unresolved two-bit input
 

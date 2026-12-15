@@ -82,7 +82,10 @@ def certificate(row):
     P = 7
     omega_P = 1
     J = legendre(D, P)
-    assert J == jacobi_sign
+    u_mod_343 = U % 343
+    d_mod_7 = ((NORM - U * U) // 49) % 7
+    assert d_mod_7 == D % 7
+    assert legendre(d_mod_7, 7) == J == jacobi_sign
 
     Fp = half_factorial(p)
     Fq = half_factorial(q)
@@ -116,6 +119,8 @@ def main():
         print(f"D={D} J={J:+d} B={B} Z={Z} Fp={Fp} Fq={Fq} p^-s={p_inv_s} z={z}")
     assert len(seen) == 12
     assert signs == {+1: 4, -1: 8}
+    assert {row[2] % 343 for row in ROWS if row[3] == +1} == {89, 254}
+    assert {row[2] % 343 for row in ROWS if row[3] == -1} == {107, 236}
     print("RANK_ONE_BOUNDARY45_PASS", len(seen), signs)
 
 
