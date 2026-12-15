@@ -1,0 +1,35 @@
+name: Agent128 guarded pair-sink checkpoint publication
+on:
+  push:
+    branches:
+      - ci/agent128
+    paths:
+      - .github/workflows/agent128-publish-checkpoint.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent128'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1c00456673e8728c113c5310f0ce26bb76c43925
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '8475f8ee1029e1a3922be67c90a30117edad9a9d'
+          AGENT: 'agent128'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent128-d10-2026-12-15T01:34:39.434Z-finite-proof-review'
+          CLAIMED_AT: '2026-12-15T01:34:39.434Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
