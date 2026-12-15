@@ -188,4 +188,14 @@ theorem alternating_second_difference (x : Int) :
   simp [secondDifference]
   omega
 
+
+theorem averaged_row_equation_identity
+    (l0 l1 a0 a1 v0 v1 f0 f1 g0 g1 : Int)
+    (h0 : l0 + a0 * v0 = f0 - g0)
+    (h1 : l1 + a1 * v1 = f1 - g1) :
+    2 * (l0 + l1) + (a0 + a1) * (v0 + v1) +
+      (a1 - a0) * (v1 - v0) = 2 * (f0 + f1 - g0 - g1) := by
+  have hc := adjacent_product_covariance a0 a1 v0 v1
+  omega
+
 end EvenHeightBentSeam10
