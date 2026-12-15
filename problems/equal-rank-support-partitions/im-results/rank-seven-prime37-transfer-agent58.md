@@ -64,3 +64,16 @@ This is stronger for the upper-bound search than the existing \(\mathbb F_3\) ob
 - Local strict Lean command: `lean --trust=0 --error=hasSorry -DwarningAsError=true RankSevenPrime37.lean`.
 
 **Remaining obligation:** prove that every admissible rank-seven \(\mathbb F_{37}\) bilinear type system has a cap-six support two-colouring, or exhibit one that does not. No value (F(7)=6), no new original-problem solution, and no increase to the verified-solution count is claimed.
+
+
+## Prime ladder for lower rank thresholds
+
+The same argument gives smaller exact fields for the lower thresholds already present in this dossier. For a cap (t), it suffices that every ((t+1)\times(t+1)) binary determinant have absolute value below the chosen prime. The squared Hadamard margins are:
+
+| Exact threshold | Largest minor order needed | Safe prime | Integer determinant bound |
+|---|---:|---:|---:|
+| rank at most 4 | 5 | 7 | at most 6 |
+| rank at most 5 | 6 | 17 | at most 14 |
+| rank at most 6 | 7 | 37 | at most 32 |
+
+Thus cap-four partitions can be checked exactly over \\(\\mathbb F_7\\), cap-five partitions over \\(\\mathbb F_{17}\\), and cap-six partitions over \\(\\mathbb F_{37}\\). In particular, the existing rank-six/cap-four obstruction can be upgraded from a merely necessary F3 test to an exact F7 rank-threshold test. The Lean file now checks all three families of squared integer margins; it still does not formalize Hadamard's inequality itself.
