@@ -120,6 +120,20 @@ If this discrepancy bound holds, Ehrhart/Pick theory gives \(H=h^2\Phi(p)+O_k(h^
 This is only a research heuristic. The critical unproved points are: (i) a uniform semigroup-hole estimate of order \(h\sqrt{\det L}\); (ii) exact identification and positivity of the projected-area function on the Plücker cone; and (iii) the arithmetic unit-shell count for primitive decomposable Plücker points. Do not use this route as an established lemma until all three are resolved.
 
 
+## Auxiliary fiber geometry for a fixed rank-two lattice
+
+Fix one saturated rank-two active lattice \(L\subset M_5\), with successive minima \(s\leq t\leq h\), and let \(T_h=\{x\in\mathbb Z_{\geq0}^5:\sum_i x_i=h\}\), \(N=|T_h|=\binom{h+4}{4}\). The quotient map \(\pi:M_5\to M_5/L\) partitions \(T_h\) into \(H(L)\) fibers \(F_y\), of sizes \(n_y\), with \(\sum_y n_y=N\).
+
+Each fiber is exactly the set of lattice points in the intersection of the 4-simplex with an affine translate of \(L_\mathbb R\), hence a lattice polygon \(P_y\) (possibly degenerate) with at most five edges. The orthogonal projection of the 4-simplex onto \(L_\mathbb R^\perp\) has area \(\asymp h^2\), uniformly in \(L\), while the simplex volume is \(\asymp h^4\). By Brunn--Minkowski, the square root of the fiber-area function is concave; the midpoint argument therefore gives \(\max_y\operatorname{area}(P_y)\ll h^2\). Every edge has \(w\)-length at most \(h\), so its lattice boundary length is at most \(h/s+1\), and the five-edge bound gives \(B(P_y)\ll h/s+1\). Pick's theorem and \(\det L\asymp st\), together with \(t\leq h\), yield
+\[
+\max_y n_y\ll \frac{h^2}{st},\qquad
+\sum_y n_y^2\leq (\max_y n_y)N\ll \frac{h^6}{st}.
+\]
+
+There is also a useful difference-set estimate. For a nondegenerate fiber polygon \(P_y\), \(F_y-F_y\subset(P_y-P_y)\cap L\). Rogers--Shephard gives \(\operatorname{area}(P_y-P_y)\leq6\operatorname{area}(P_y)\), and the lattice boundary length of \(P_y-P_y\) is at most twice that of \(P_y\). Pick's theorem then gives \(|F_y-F_y|\leq6n_y\); the degenerate cases satisfy the same bound directly. Thus a fixed fiber has only \(O(n_y^2)\) pairs of primitive difference classes.
+
+**Scope warning:** these are per-lattice estimates. Summing \(\sum_y n_y^2\ll h^6/(st)\) over all lattices with a fixed Hilbert value does not give a global \(P_H\) bound; the number of such lattices is the very counting problem still open. In particular, the parallelogram/fiber observation alone does not prove \(P_H\ll h^6\). The fixed-H pair-count reduction above remains conditional on a separate global estimate.
+
 ## Verification boundary and next step
 
 The Lean file kernel-checks the coefficient-rectangle weight inequality. The Python regression exhaustively checks the coprime-rectangle density bound for all \(2\leq B\leq A\leq512\) and tests the weight inequality on deterministic zero-sum vector samples. The infinite coprime count and fundamental-cell upper bound are proved above, not inferred from finite tests.
