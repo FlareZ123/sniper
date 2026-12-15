@@ -1,0 +1,20 @@
+name: Agent84 geodetic core and monitor regressions
+on:
+  push:
+    branches: [ci/agent84]
+    paths:
+      - '.github/workflows/agent84-geodetic-core.yml'
+      - 'problems/geodetic-cyclomatic-fpt/sims/geodetic_core84.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/geodetic-cyclomatic-fpt/sims/geodetic_core84.py
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/geodetic-cyclomatic-fpt/sims/geodetic_core84.py
