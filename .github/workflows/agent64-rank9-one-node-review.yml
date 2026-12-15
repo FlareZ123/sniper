@@ -1,0 +1,66 @@
+name: Agent 64 rank-nine one-node transport review
+
+on:
+  push:
+    branches:
+      - ci/agent64-rank9-review
+
+permissions:
+  contents: read
+
+jobs:
+  exact-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout the exact pushed revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up the pinned Lean toolchain
+        uses: ./.github/actions/setup-pinned-lean
+
+      - name: Kernel-check fibre multiplicity bounds
+        run: lean problems/bence-muk-matching-lp-q62/sims/FibreBoundsAgent12.lean
+
+      - name: Compile exact census and corrected transport programs
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 problems/bence-muk-matching-lp-q62/sims/check_fibre64.cpp -o /tmp/check_fibre64
+          g++ -O3 -std=c++17 problems/bence-muk-matching-lp-q62/sims/single_option_transport_agent64.cpp -o /tmp/single_option_transport_agent64
+
+      - name: Independently audit beta partners and the key-width counterexample
+        run: python3 problems/bence-muk-matching-lp-q62/sims/independent_review_agent64.py
+
+      - name: Recompute double-star fibres at ranks 2 through 9
+        run: |
+          set -euo pipefail
+          : > /tmp/fibre64.log
+          for r in 2 3 4 5 6 7 8 9; do
+            /tmp/check_fibre64 "$r" >> /tmp/fibre64.log 2>&1
+          done
+          cat /tmp/fibre64.log
+
+      - name: Recompute rank-nine one-node flow with collision-free keys
+        run: |
+          set -euo pipefail
+          : > /tmp/single-option-agent64.log
+          for r in 2 3 4 5 6; do
+            /tmp/single_option_transport_agent64 "$r" >> /tmp/single-option-agent64.log 2>&1
+          done
+          /tmp/single_option_transport_agent64 9 >> /tmp/single-option-agent64.log 2>&1
+          cat /tmp/single-option-agent64.log
+          python3 problems/bence-muk-matching-lp-q62/sims/independent_review_agent64.py --flow-log /tmp/single-option-agent64.log
+
+      - name: Upload reproducible review logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent64-rank9-one-node-review-${{ github.sha }}
+          path: |
+            /tmp/fibre64.log
+            /tmp/single-option-agent64.log
+          if-no-files-found: warn
