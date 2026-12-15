@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - ci/agent115
+    paths:
+      - 'problems/integer-lattice-sum-polynomial/sims/rank6_joint_tags115.cpp'
+      - '.github/workflows/agent115-rank6-joint-tags.yml'
 
 permissions:
   contents: read

@@ -12,4 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 'problems/consecutive-prime-block-determinants/sims/third_layer115.py'
+        with:
+          persist-credentials: false
+      - name: Exact affine-cell and order-factor replay
+        run: python3 'problems/consecutive-prime-block-determinants/sims/third_layer115.py'
