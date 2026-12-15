@@ -126,6 +126,33 @@ There is an analogous prime-free block in the low positive-anchor equation of se
 
 In particular, for a<c<1 the low positive orientation is reduced to the two disjoint branches above, together with the strengthened logarithmic necessary conditions of section 3; this is not a full exclusion of the two branches.
 
+## 5. Fixed anchor excess, unbounded displacement
+
+Fix a positive integer t. Along any unbounded positive non-neighbor sequence with h tending to infinity and this fixed t, the high-reflected classification reduces to h=m<j=M. Then
+\[
+ \frac{l}{k}\log\frac{l}{k}\sim\frac ht,\qquad
+ g\sim\frac{kh}{t\log h},\qquad
+ \frac bh\sim\frac{\log(M/h)}{\log h},\qquad
+ k\sim M,\qquad h^2=O_t(M\log h).
+\tag{8}
+\]
+Thus fixed anchor excess imposes the stronger uniform square-root (up to logarithm) displacement bound, even without fixing the degree gap or a polynomial growth exponent.
+
+Indeed the exact anchor (l+1)_{h+t}=(k+1)_t(l+k+t+1)_h, after taking logarithms and canceling, gives
+\[
+ \sum_{i=1}^t\log\frac{l+i}{k+i}
+ =\sum_{i=1}^h\log\left(1+\frac{k}{l+t+i}\right).
+\]
+Since h<k, bounded l/k along a subsequence would bound the left side while forcing the right side to infinity. Hence l/k tends to infinity, and all the h right summands are uniformly asymptotic to k/l. The left side is asymptotic to t log(l/k), proving the first relation and then g~kh/(t log h). In particular g/h tends to infinity, since k/h tends to infinity by weighted separation.
+
+The magnitude crossing bound for g>h gives b<4M, hence k=Theta(M). By the preceding g estimate, log(g/M)~log h. The equality log U=log V has log U=O(h log M). For V, use log(1+b/(b+h+M+i))>=b/(2b+h+M+i), sum over i=0,...,g-1, and bound the harmonic sum below by its integral. This yields log V>= (1+o(1))b log(g/M), so b=O(h log M/log h). Since the full-gap separation gives h<M^0.7 eventually, b=o(M) and k~M. The same integral estimates (upper bound log(1+z)<=z and lower bound just used) now give log V~b log h. Meanwhile
+\[
+ \log U=h\log M-\log(b)_h+o(h).
+\]
+The lower bound (b)_h>=h! and upper bound (b)_h<=(b+h)^h, with b+h=O(h log M), give log(b)_h=h log h+O(h log log M). Because log(M/h)>=0.3 log M, this proves log U~h log(M/h), and hence the asserted b/h asymptotic.
+
+Finally, when h<=sqrt(k), the last bound in (8) holds directly. On the remaining subsequence h>sqrt(k), apply the weighted block transfer lemma to A=(l+1)_{h+t}, B=(l+k+t+1)_h, C=(k+1)_t. Here n=N=h+t, D=2h+t-1, P=k+h+t-1=O(k); the two blocks are disjoint since k>h. Also l<k(h+1)=O(k^2) and log N>= (1/2)log k. Thus the valuation overhead is O(n), log C/n=o(1), and the ratio D/n=2+O_t(1/h) contributes only O(1) to the divided logarithmic estimate. The transfer gives log l<=2 log k-log h+O_t(1), or l=O_t(k^2/h). Combine with l~kh/(t log h) and k~M to obtain h^2=O_t(M log h). This completes the fixed-t restrictions. The two effective exclusions for h=1,t=1 or 2 are separate manuscripts and do not follow from these unbounded-displacement asymptotics.
+
 ## Status
 
 The results narrow the variable-gap parameter space and extend fixed-gap finiteness to growing multipliers. They use classical Ljunggren/Schmidt theorems only through the fixed-gap note, and the same BHP and weighted valuation lemma as the earlier work. They do not prove that the remaining low-reflected region has no non-neighbor coincidence. No new original problem count.
