@@ -50,6 +50,52 @@ n_w dot F=-A cos w+Y sin w < A
 ```
 because tan(w/2)<A/Y. This proves the projection claim. The same claim holds after reflection, swapping the near and far flush sides.
 
+## Independent endpoint sign audit (Agent 44, 2026-12-15)
+
+**Scoped verdict: ACCEPT** for the one-peak endpoint estimate only. This is not an independent review of the full seven-minimum hexagon argument.
+
+The stronger checkpoint inequality `h(l+Y)<A(l+rho)`, with `rho=sqrt(h^2+l^2)`, is valid. The projection proof above only needs `hY<A(l+rho)`; the stronger form follows from an exact positive factorization.
+
+Put
+```
+L = 1-(p+q)^2-p^2 q^2,
+T = U^2,  t = U p,
+X = T+t^2(1+1/T)-3,
+C = T^2 X + t[(T-1)^2
+      +(1-t)(2(T-1)(T+1)+(1-t)(3T+1))].
+```
+The exact substitutions give
+```
+l = p L/((p+q)(1+p^2)),
+D = (1+p^2)^2 X/(U+p)^2,
+q = U(1-t)/(T+t),
+2A/h - 1 - Y/l
+  = q(1+p^2)^2 C / (p(1+q^2)L U(U+p)^3 T).
+```
+The established `l>0` gives `L>0`; the near-base high condition `D>0` gives `X>0`. Also `T>5/2` and `0<t<1` (the latter from `q>0`), so every summand in `C` and every denominator factor is positive. Hence `2A/h>1+Y/l`; multiplying by `hl>0` gives `h(l+Y)<2Al`. Finally `rho>=l` and `A>0` imply `2Al<=A(l+rho)`.
+
+The Lean file `../sims/HexagonEndpoint44.lean` checks the denominator-cleared integer positivity certificate
+```
+d^4 C =
+ d Tn^2 Xn + tn d (Tn-d)^2
+ + 2 tn(d-tn)(Tn-d)(Tn+d)
+ + tn(d-tn)^2(3Tn+d) > 0
+```
+for `T=Tn/d`, `t=tn/d`, `X=Xn/d`, and the final monotonic step. It does not formalize the real-variable geometry. The exact SymPy checker `../sims/check_endpoint44.py` verifies the rational-function identity, denominator clearing, original `P)-factorization, and the review's rational sanity point.
+
+The original `P)-sign in the source is correct:
+```
+P+(1+q^2)D
+ = p[p^2(1+q^2)^2+5q^4-6q^2-3]-12q^3-4q,
+p^2(1+q^2)^2+5q^4-6q^2-3
+ = 2(q^2-1)(3q^2+1)+(p^2-1)(1+q^2)^2 < 0
+```
+for `0<p,q<1`; thus `P<0` follows from `D>0` exactly as stated. The stronger estimate above is a second, independent sign certificate.
+
+At `p=1/2,q=1/20`, `U=39/22`; the exact margin is
+`-3520959/9704200 + 1521*sqrt(147073)/882200 > 0`.
+This audit validates only the endpoint sign lemma and its algebraic dependencies, not the crossed-incidence or strict two-cycle geometry.
+
 ## 2. Mutual incidence in the disjoint-arc hexagon
 
 We first strengthen the location of each free-contact cone. Its entire closed normal cone is strictly inside the antipodal open short arc. Indeed in oblique coordinates based on the apex and the leg rays, its free point has coordinates y(x+y)/(y+z)<y and z(x+z)/(y+z)<z, since the apex angle is obtuse and x<min(y,z). Each opposite flush direction therefore fails to support the polygon at W: the respective leg extouch point provides a strictly larger coordinate. The free normal itself lies in the open antipodal arc. Connectedness of the normal cone and exclusion of its two boundary directions imply the assertion (the cone has width <pi, so the connected arc containing the free normal cannot exit the antipodal interval without crossing a boundary).
