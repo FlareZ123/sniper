@@ -63,3 +63,14 @@ Mathematical argument: accept, conditional only on stating/proving r>=3 (the sho
 - Bonamy, Groenland, Johnston, Morrison, and Scott, *Infinite induced-saturated graphs*, Canadian Journal of Mathematics (2026), [DOI](https://doi.org/10.4153/S0008414X26102132). The paper's central result is countable induced-saturated constructions for nontrivial H; its finite-order discussion does not state the displayed regular-host inequality.
 
 The novelty conclusion remains provisional: these checks make the result look like a new elementary host-order lemma, but they do not constitute an exhaustive search of all saturation literature.
+
+## Concrete regular-family corollary
+
+For an odd cycle (H=C_{2s+1}) (s>=2), h=2s+1 and d=min(2,h-3)=2. The bound becomes
+[
+r(r+1)\ge 2s+4,qquad
+r\ge\left\lceil\frac{-1+\sqrt{8s+17}}2\right\rceil.
+]
+Thus the minimum excess grows as Θ(\sqrt{s}), not merely the universal constant 3. Behrens et al. (2016), Proposition 6.2 / Construction 6.1, give induced-saturated hosts for odd cycles at sufficiently large orders, with their general threshold quadratic in s; the new bound is a lower bound for *all* hosts and does not approach that construction upper bound. For C5, the theorem gives r>=3, while the separate exact order-eight obstruction gives n>=9; the known C5 construction at n=9 makes that special case tight.
+
+This cycle consequence is a clearer application than C_t: C_t is nonregular and the nonregular inequality is vacuous there.
