@@ -1,10 +1,11 @@
-name: Agent144 area transport exact check
+name: Agent144 rational quadrangulation algorithm
 on:
   push:
     branches: [ci/agent144]
     paths:
-      - 'problems/polygon-equal-area-quadrangulation/formal/AreaTransport144.lean'
-      - '.github/workflows/agent144-area-transport.yml'
+      - 'problems/polygon-equal-area-quadrangulation/formal/RationalQuad144.lean'
+      - 'problems/polygon-equal-area-quadrangulation/sims/rationalquad144.py'
+      - '.github/workflows/agent144-rational-quad.yml'
 permissions:
   contents: read
 jobs:
@@ -16,7 +17,8 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            problems/polygon-equal-area-quadrangulation/formal/AreaTransport144.lean
+            problems/polygon-equal-area-quadrangulation/formal/RationalQuad144.lean
+            problems/polygon-equal-area-quadrangulation/sims/rationalquad144.py
           sparse-checkout-cone-mode: false
       - name: Install pinned official Lean distribution
         env:
@@ -31,6 +33,8 @@ jobs:
       - name: Strict kernel check
         run: |
           set -euo pipefail
-          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/polygon-equal-area-quadrangulation/formal/AreaTransport144.lean | tee lean-output.txt
-          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' lean-output.txt)" -eq 12
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/polygon-equal-area-quadrangulation/formal/RationalQuad144.lean | tee lean-output.txt
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' lean-output.txt)" -eq 10
           ! grep -E 'sorryAx|ofReduceBool|admit' lean-output.txt
+      - name: Exact rational construction regression
+        run: python3 problems/polygon-equal-area-quadrangulation/sims/rationalquad144.py

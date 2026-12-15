@@ -22,7 +22,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data with unchanged lease and dossier guards
         env:
-          PREPARED: '5dbaa8985ae9e2b4b89aeb46b470aa651ee2af89'
+          PREPARED: 'eaebcf9ba15adb9fb8ce1578da6f9ccfccbaf46b'
           AGENT: 'agent144'
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent144-2026-12-15T143411671Z-research-d14'

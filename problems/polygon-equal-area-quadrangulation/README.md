@@ -11,6 +11,7 @@ Every connected polygonal domain (possibly with holes) admits exactly n strict c
 - [Complete proof: incenter pairing, tree transport, rounding, subdivision and minimum algorithm](results/cofinite-area-transport-agent144.md).
 - [Lean rational transport and determinant certificate](formal/AreaTransport144.lean), blob 64d6c79543b700daa7ae79a0f1846b12ca53bb74: 12 declarations passed local strict Lean 4.36.0-rc2 with standard axioms only. Geometry, real floors, and quantifier elimination are analytic, not end-to-end formalized.
 - [Unbounded minimum at eighteen vertices](im-results/eighteen-vertex-lower-bound-agent144.md): explicit rational orthogonal polygons with minimum count Θ(M) and an M+7 rectangle tiling, even allowing concave quadrilaterals; [five-declaration Lean certificate](formal/Corridor144.lean), blob b2b9e4dac5d7a3b6af5662ac5ddbfed6709386b2.
+- [Rational-coordinate constructive theorem](im-results/rational-construction-agent144.md): rational LP centers, exact rational independent-endpoint cuts, all large counts (all n≥3 for a triangle), polynomial bit complexity in input and numeric count. [Python exact implementation](sims/rationalquad144.py), blob 51654d24aa575b70201742942209eb8a0e285fb1, local regression 15,666 output quads; [ten Lean declarations](formal/RationalQuad144.lean), blob 11d9b8ce0ab1ff73a865399a84bad841e22c82f4. Companion review pending.
 - [Candidate record](../../results/records/polygon-equal-area-quadrangulation-minimum.md).
 
 ## Scope and next decision
