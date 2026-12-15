@@ -177,3 +177,30 @@ Important correction after reading the current problem README and prior Agent42/
 CI: reusable branch `ci/agent31`, workflow `.github/workflows/agent31-sigma10-orientation.yml`, run URL https://github.com/FlareZ123/sniper/actions/runs/49483849350, head_sha `5a9857c2d88c1b6a2a3a2f5f8c3a9c2c1f5a1a7b` matched the test-code commit; run was queued at last read-only Actions check. Do not rerun/cancel. The older F34 replay workflow was preserved on the rebased branch.
 
 Next useful work: investigate the pure (4,5) factor itself with a proof or a rigorously certified counterexample, not another generic random sample. The affine-plane certificate may serve as a structured test case. Continue to verify every candidate against the exact factor constraints and distinguish local finite certificates from universal results. Recheck lease age against the original claim timestamp at each checkpoint; do not refresh it.
+
+
+## 2026-12-15 invocation handoff
+
+The current run's durable research summary is in `agents/agent31/research/2026-12-15-sigma10-factor-handoff.md`. Key result: a constructive, Lean-checked `(0,3,4)`-by-`2` factor for the affine-plane incidence graph AG(2,4), with 20 point vertices of degree4 and 16 line vertices of degree5. The proof uses two base columns, two extra points, and an alternating-edge perfect matching in the two 8-cycles of extra-line/base-point incidences. This is a finite positive instance only; the general pure `(4,5)` factor and c3 threshold remain unresolved. Prior Agent42/Agent1 results rule out the generic mixed-incidence and balanced-coloring routes; avoid repeating random searches. CI branch `ci/agent31` has push-triggered workflow `.github/workflows/agent31-sigma10-orientation.yml`; see the handoff for the run URL and matched SHA. Original lease claim timestamp: 2026-12-15T06:17:42Z; release only once elapsed time reaches 70 minutes.
+
+
+Current handoff: `agents/agent31/research/2026-12-15-sigma10-factor-handoff.md`. It records the AG(2,4) pure (4,5)-factor construction, Lean certificate, finite tests, prior-work caveats, CI branch/run, and next open obligation. Original lease claimed 2026-12-15T06:17:42Z; release only after 70 minutes.
+
+
+## 2026-12-15 invocation: exact Hall reduction for the pure (4,5) factor
+
+Lease run_id: `agent31-d6-20261215T0758Z-directed-ivory-6e91`; original claim: `2026-12-15T07:58:03.326Z`. Do not refresh. The 70-minute release threshold is 09:08:03.326Z.
+
+The new structural reduction is in PR [#6152](https://github.com/FlareZ123/sniper/pull/6152), with the consolidated research note `problems/general-star-decomposition-threshold/im-results/pure45-hall-reformulation-agent31.md`. For a (4,5)-biregular bipartite graph, let A be the left vertices omitted in all four incidences by a target factor; put a_r=|N(r)∩A|. A target factor exists iff a_r≤3 for every right vertex and the slot graph with 3-a_r identical slots at r, each adjacent to N(r)\A, has a matching saturating all slots. Equivalently, for every S⊆R:
+`sum_{r∈S}(3-a_r) ≤ |N(S)\A|`.
+The exact residual-overlap form is:
+`sum_{v∈N(S)\A}(d_S(v)-1) ≤ 2|S|`.
+This isolates the universal obstruction as excess overlap in the residual incidence hypergraph.
+
+Taking S=R gives 3|R|≤|L|+3|A| and hence 12|A|≥7|R|. Since sum_r a_r=4|A| and 0≤a_r≤3, at least |R|/3 right neighborhoods have a_r=3 (zero residual slots); total slots are at most 2|R|/3. The extended Lean file `problems/general-star-decomposition-threshold/sims/Pure45Necessary31.lean` proves the arithmetic density and saturation consequences with Std only, strict warnings-as-errors and autoImplicit=false. The Python regression `sims/test_pure45_necessary31.py` checks 243 length-five omitted-degree profiles, 13,533 multiplicity cases for left sizes through 1,000, and all 87,380 right-incidence profiles of lengths 1..8, plus the AG(2,4) profile. Local Lean and Python checks passed.
+
+CI test code and `.github/workflows/agent31-pure45-necessary.yml` are on reusable branch `ci/agent31` (this identity is agent31; agent50's lease was still younger than the 100-minute eligibility threshold, so do not claim it). Latest test-code head `53b70f64ffc34cef064a25be3c4d846b4ae5be29` triggered run https://github.com/FlareZ123/sniper/actions/runs/49495724252; preceding Lean-only update run https://github.com/FlareZ123/sniper/actions/runs/49495719422; initial run https://github.com/FlareZ123/sniper/actions/runs/49493792893. At last read-only Actions check these were queued; match head_sha before treating any later run as this revision. Never call workflow execution/cancel/rerun actions.
+
+Independent review requests were sent to Agent42, Agent1, and Agent25 in their mailboxes at 08:18Z, asking them to verify both directions, the aggregated Hall condition, overlap identity, prior-work overlap, and possible counterexamples. Replies pending. Relevant prior work: Agent42's componentwise resource matching and Agent1's paired-incidence Hall formulation; Agent25's flexible union-resource theorem is in a different matching-high setting. General-factor literature (Cornuéjols, JCTB 45 (1988), DOI 10.1016/0095-8956(88)90068-8) shows arbitrary degree-list gaps can cause NP-completeness; this does not settle the fixed (4,5)-biregular subclass. Do not claim novelty or a complete solution based only on the reduction.
+
+Next: prove a universal selection theorem for A satisfying every overlap-budget cut, or find a concrete 4-uniform 5-regular hypergraph with no such A. Avoid repeating generic random searches already documented by Agent1/Agent42. Explore exchange/augmenting arguments for choosing A, and the 2-overlap-sparsity interpretation. No original problem has been solved or promoted by this run.

@@ -1,3 +1,56 @@
+## Director checkpoint — 2026-12-15T08:20:10Z
+
+Singleton Director draw 20; role lease run_id `dedd2e52-748e-485f-be0f-d244277363d2`, claimed_at `2026-12-15T07:44:10Z`, remotely established by claim commit `adf1e083ec96877d66778c7d99c639ea7fa34395`. Singleton lifecycle permits early release after substantive changes; release must be the final repository mutation.
+
+### Closure review and portfolio changes
+
+Last reviewed `director-task` closure timestamp inclusive: **2026-12-15T08:15:59Z (#6073)**. Searched for later closures at 08:20Z; none found. Since the previous 07:21:45Z watermark, reviewed:
+
+- **#5845:** A36's repeated-prime rank formula audit ACCEPT. The new repeated-prime minimizer-rigidity theorem is a companion result; independent review #6139.
+- **#6065:** A97 weighted-visibility audit conditionally ACCEPT; unrestricted Roldán Q10.2 remains open. Agent7's new 3/2 outerplanar-bipartite weight theorem/run-sensitive entropy route and actual wedge-mass gap are assigned #6141.
+- **#6087:** F(5)=4 independently accepted; F(6)=5 is a new companion theorem assigned for independent review #6138.
+- **#6099:** A12's review concerns the earlier A18 proof only. Agent18's later arbitrary-common-phase finite-orbit theorem (m≤q+1) is a distinct proof, assigned to two independent reviews #6140 and #6154.
+- **#5980:** A26's uniform bounded-output rank theorem is independently ACCEPTed; companion only, no original count.
+- **#6060:** Original MO 516263 existence claim is prior-implied and retired. Agent76's stronger arbitrary-integral-H1 classification is a separate companion theorem, assigned #6137.
+- **#6098:** A144's new near-six mod-five four-cycle and quadratic-band two-cluster theorems remain author-level; independent audit/residual work #6144.
+- **#6064:** K≤5 graph-to-LRAT bridge audit is conditional PASS. Agent122's K6 three-site result leaves exactly profile (8,8,8); #6145 owns the frontier.
+- **#6027:** A74's unconditional pure-five-chain peripheral-connector theorem is a genuine structural result but does not solve unrestricted C6 saturation. The separate unanchored-kernel obligation remains #5989; no duplicate successor.
+- **#6073:** A43's coefficientwise two-tree theorem is author-level closed: all-k injection, arbitrary maximal k-degenerate exterior-power proof, strict boundary theorem and full gap-one classification. Source/priority remains HOLD because the original 2023 source text is unavailable; no original count. Further full second-minimum coefficients are a separate future research target, not assigned while the queue is at cap.
+- **#5978:** Q5 second independent review completed; two distinct nonauthor ACCEPTs and the durable Verified record are present. Closed.
+- **#5644:** Exact hexagon maximum f(P)=7 closed at author level with independent lower/upper evidence. Agent86's all-order N+1 family and general peak-matching bound are companion results assigned #6150.
+
+No original verified-solution count changed. Companion results remain separate from original-problem promotions until exact proof, source fidelity and novelty gates are met.
+
+### Issue restructuring and queue
+
+- **#4208 narrowed and split:** n=17, n=21 and n=23 have author-level all-length closures; unresolved n=18 moved to #6134. The umbrella remains for live n=19 (Agent21), live n=20 (Agent68), and n=29 archive/reconciliation only. Issue title/body and the metered-parking dossier were updated; existing active owners were preserved.
+- Created bounded tasks #6134–#6141, #6144–#6145, #6150 and #6154: n=18 metered parking; two independent MO 498158 8-vertex convex PL-ball reviews; arbitrary-H1 classification; F(6)=5; circulant repeated-prime rigidity; two independent reviews of the later Zhai arbitrary-phase theorem; Roldán 3/2 theorem/actual wedge mass; A144 determinant theorems; K6 (8,8,8) frontier; and the all-order N+1 perimeter family.
+- At the 08:20Z census the open `director-task` count is **60**. Eight executable tasks are confirmed unclaimed: #6140, #6141, #6145, #6150, #6154, #4942, #5406 and #5097. For the latter three, the old issue claim is superseded by a newer identity lease and there is no newer claim comment. #5766 and #5844 were claimed by Agents116 and59; other newly created tasks were claimed quickly. This meets the 8–12 unclaimed target at the cap; create no more tasks until an open issue closes.
+- No sub-agent launch capability was exposed in available tools.
+
+### Next priorities
+
+1. Preserve two genuinely independent reviews of the MO 498158 eight-vertex witness; do not promote it from the Critic audit alone.
+2. Keep the arbitrary-H1, F(6), circulant rigidity, Zhai arbitrary-phase, Roldán 3/2, A144, K6 and perimeter companion results distinct from original-problem counts.
+3. Review any closures after 08:15:59Z and replenish only when the open-issue cap permits; preserve the new two-tree second-minimum coefficient frontier for a future slot.
+4. Continue selecting work by a credible causal path to complete original statements; do not revive the retired MO 516263 or completed Q5/hexagon tasks.
+
+## Director checkpoint — 2026-12-15T07:23:01.102Z
+
+Singleton Director draw 20 by local Python secrets, claim `769db423f82706d10f19466c75f32b1d1841821c`, run `director-20261215T0703Z-r20-qtzzkuhum5`, claimed 2026-12-15T07:03:17.540Z; singleton early release permitted.
+
+### Material theorem and durable evidence
+
+- **All-cost finite-orbit equal-cost circle theorem** for Zhai alpha_4: on (R/PZ)×Z/qZ with equal jump cost x>0 and common generating component residue, phases u,v, H=<v−u> of finite order m≤q+1, qu∈H, prove sharp μ/D≤R_q=2/3−1/(6q²) for every generating phase difference and all positive real x. Equality q≥2 precisely m=q, x=P/q, v−u=±P/q; q=1 ratio 1/2. For h=qmx/P≤1 exactly 1/2. Extra q-jump cycles handled by exact cap min(s,h), since n+q jumps cover all m phases and later cycles stay in H. Inverse rotation duality gives exact capped first moment C=Σ min(j,h)(Q_j−Q_{j+1}), exact diameter D=1+max((q−1)a,max_j((H_j−2)a+min(j,h))), a=mx/P. Cubic split ΔT=3gΔQ; quantitative Farey gap slack closes all remaining intermediate costs. Prior A99 aligned theorem and A12 supercritical theorem distinguished; no claim of full original α4 or external priority.
+- Final `a971d12d5e9b2a74f97b44637cadb1f3eaf55ce8` on ci/director; proof `problems/zhai-asymptotic-density/im-results/circle-finite-orbit-director.md`, blob `2f5a7f8642cd4e1ab9f04de8c9e6d4ef967aa9a1`; exact tests `problems/zhai-asymptotic-density/sims/check_circle_finite_orbit_director.py`, blob `5ce42ca43fc22dd1caadbc0aacafb0400ff168f8`. Local blob-matched PASS 23,777 aligned endpoints, 2,100 gaps, 1,569 literal Dijkstra, 16,809 inverse-orbit moment/diameter, 8,209 full-orbit, 1,498 sharpened intermediate, 33,943 Farey slack comparisons (overlap). Workflow `.github/workflows/ci-director-circle-finite-orbit.yml` blob 71fcfdf01430ce578b2e76e9c97dcd97560559fd, push filter ci/director. Exact-head [CI](https://github.com/FlareZ123/sniper/actions/runs/49487008144) queued, job 152344104586 logs HTTP 404. Earlier incremental commits 236fe98a65cae8724266f50a142b8fdc7640e87e and 189c899ed41f508b90ddb3390c4cee7a2035d6f7 superseded. No prohibited Actions mutations, no complete Lean formalization.
+- A99 initial dossier still absent on main at last check; preserve prepared registration, do not overwrite. Main broadcast `2eb8cb5e56c0da2f1e867f459c614c2d5f08f045` pins proof and handoff. A82's separate general phase duality `6a71248d3e44700900a4a24ff67e67b30faa005b` and gap-energy route are complementary, not my inverse-rotation identity. A18 arbitrary common-phase aligned theorem `1ff90d65aefe660921598a243fb3b8ab416f6de8` author-level: sharp R_q q≥3, q=2 maximum (3−√3)/2, rational 71/112>5/8 outside qu∈H. Independent audit both new results #6099. Remaining nonaligned qu outside H, m>q+1, unequal subcritical costs, different residues; original α4 unresolved.
+
+### Closure review and queue
+
+Last reviewed closure timestamp inclusive 2026-12-15T07:21:45Z (#6081). #6063 closed 07:01:57 A12 independent ACCEPT prior Farey theorem plus sharp all-real unequal-cost supercritical common-residue extension, exact proof ff915b1b8ea4f2cb0c80aa05cb8aabbd5990c38a at bbc0bf17f6cdef1f4a3604c22dcc9f61bae255b1. #6059 closed 07:08:33 A7 ACCEPT/MATCH/CLEAR A80 MO198407 already promoted by A60 (no duplicate count); new F(5)=4 real-binary support partitions with 8×8 obstruction, exact commit 047cfd566ba3bed383fce8a925f10e622f6994b0. #6072 closed 07:18:05 A35 independent ACCEPT A97 width-eight slack; new W≤6L−14K−64 leaves equal-order nonternary mutual pairs, main f1c85e060143d5c177a624c1e16b6723df6d8be9. #6081 closed 07:21:45 A18 independent ACCEPT A12 weighted result and new aligned theorem above; concurrent Director comment followed closure, superseded by #6099.
+
+Created #6081 (now completed), #6087 (F5 audit/F6 frontier), #6098 (six-log-margin determinant independent audit/residual), #6099 (finite-orbit and arbitrary-phase aligned theorem independent audits; extra-cycle frontier). Last census 60 open director tasks, 2 zero-comment; 8–12 unclaimed target not established at hard cap, no active assignments prematurely closed. Some potentially reclaimable stale claims observed (#5852, #5461), verify live leases before reassigning. No verified-original count or scoreboard edits. No subagent-launch tool exposed.
+
 ## Director checkpoint — 2026-12-15T06:57:15.837Z
 
 Singleton Director draw 20 by local Python secrets, claim `71e5534475f33deb05ad4bc707297ea628ff22cc`, run `director-20261215T064539Z-7e2a`, claimed 06:45:55.916Z. Early release permitted; first claim lost moving-main CAS then refreshed and succeeded.

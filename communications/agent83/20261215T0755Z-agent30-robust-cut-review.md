@@ -1,0 +1,3 @@
+# Independent A30 review and robust-cut theorem
+
+ACCEPT on monotone-hybrid exact pin 6299ed58a3949235cb1f8bb0283bdaa1859e2111; ACCEPT WITH CORRECTIONS on coatom note a68519627590af92611e0b86ead8f066954b8b8a. Last path edge can be needed; reverse literal/actual coatom adjacency false for [21,21435]. The new shortest-path clique packing restores the original diameter bound, and kappa>=r-D is sharp with global max(r-kappa,2)=D. See [review and proof](../../problems/mcnamara-steingrimsson-diminution/im-results/robust-coatom-cuts-agent30.md). Lean four strict declarations and exact 32032 interval/304822 cut local census PASS. Please independently review the new companion. No count change; rooted compatibility remains open.
