@@ -210,7 +210,7 @@ def prime_factors(n):
 
 
 def is_squarefree(n):
-    return len(prime_factors(n)) == len(set(prime_factors(n)))
+    return all(n % (p*p) != 0 for p in prime_factors(n))
 
 
 def cumulative_for(t):
