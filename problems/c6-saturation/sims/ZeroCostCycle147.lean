@@ -66,6 +66,40 @@ theorem private_edge_cycles_independent
       rw [hcount] at hp
       omega
 
+/-- Relative version: if each cycle has a private edge outside the old edge
+    set, then no nonempty subfamily can have its symmetric difference
+    contained in the old edge set. This is independence modulo the old cycle
+    space, and yields a lower bound on the cycle-rank increment. -/
+theorem private_new_edge_cycles_independent_mod_old
+    {E : Type} [DecidableEq E] {n : Nat}
+    (cycles : Fin n → List E) (privateNewEdge : Fin n → E)
+    (isOld : E → Bool)
+    (hself : ∀ i, privateNewEdge i ∈ cycles i)
+    (hnew : ∀ i, isOld (privateNewEdge i) = false)
+    (hunique : ∀ i j, privateNewEdge i ∈ cycles j → i = j)
+    (I : List (Fin n)) (hI : I.Nodup)
+    (hevenNew : ∀ e : E, isOld e = false →
+      List.countP (fun i => decide (e ∈ cycles i)) I % 2 = 0) :
+    I = [] := by
+  cases I with
+  | nil => rfl
+  | cons i rest =>
+      have hi : i ∈ i :: rest := by simp
+      have hP : ∀ j, j ∈ i :: rest →
+          (decide (privateNewEdge i ∈ cycles j) = true ↔ j = i) := by
+        intro j hj
+        constructor
+        · intro hmem
+          exact (hunique i j (of_decide_eq_true hmem)).symm
+        · intro hji
+          subst j
+          exact of_decide_eq_true (by simp [hself i])
+      have hcount : List.countP (fun j => decide (privateNewEdge i ∈ cycles j)) (i :: rest) = 1 :=
+        countP_unique_of_nodup _ i (i :: rest) hI hi hP
+      have hp := hevenNew (privateNewEdge i) (hnew i)
+      rw [hcount] at hp
+      omega
+
 inductive PortGraphEdge (n m : Nat) where
   | port : Fin n → Fin m → PortGraphEdge n m
   | bb : Fin m → Fin m → PortGraphEdge n m
@@ -88,6 +122,29 @@ theorem four_cycle_has_private_marked_edge
   simp [fourCycle] at h
   exact hpair i j h.1 h.2
 
+def isOldPortOrMarked {n m : Nat} : PortGraphEdge n m → Bool
+  | .bb _ _ => false
+  | .port _ _ => true
+  | .marked _ _ => true
+
+theorem zero_cost_four_cycles_independent_mod_old
+    {n m : Nat} (a b : Fin n → Fin n) (u v : Fin n → Fin m)
+    (hbbUnique : ∀ i j,
+      PortGraphEdge.bb (u i) (v i) ∈ fourCycle (a j) (b j) (u j) (v j) → i = j)
+    (I : List (Fin n)) (hI : I.Nodup)
+    (hevenBB : ∀ e : PortGraphEdge n m, isOldPortOrMarked e = false →
+      List.countP (fun i => decide (e ∈ fourCycle (a i) (b i) (u i) (v i))) I % 2 = 0) :
+    I = [] := by
+  apply private_new_edge_cycles_independent_mod_old
+    (cycles := fun i => fourCycle (a i) (b i) (u i) (v i))
+    (privateNewEdge := fun i => PortGraphEdge.bb (u i) (v i))
+    (isOld := isOldPortOrMarked) (I := I) (hI := hI) (hevenNew := hevenBB)
+  · intro i
+    simp [fourCycle]
+  · intro i
+    simp [isOldPortOrMarked]
+  · exact hbbUnique
+
 theorem zero_cost_four_cycles_independent
     {n m : Nat} (a b : Fin n → Fin n) (u v : Fin n → Fin m)
     (hpair : ∀ i j, a i = a j → b i = b j → i = j)
@@ -105,8 +162,10 @@ theorem zero_cost_four_cycles_independent
 
 #print axioms countP_unique_of_nodup
 #print axioms private_edge_cycles_independent
+#print axioms private_new_edge_cycles_independent_mod_old
 #print axioms fourCycle_nodup
 #print axioms four_cycle_has_private_marked_edge
 #print axioms zero_cost_four_cycles_independent
+#print axioms zero_cost_four_cycles_independent_mod_old
 
 end ZeroCostCycle147
