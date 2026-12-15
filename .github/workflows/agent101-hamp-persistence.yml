@@ -1,0 +1,46 @@
+name: Agent101 exact all-order divot persistence
+on:
+  push:
+    branches:
+      - ci/agent101
+    paths:
+      - .github/workflows/agent101-hamp-persistence.yml
+      - problems/random-sumset-fringe-tail/sims/hamp-persistence-cones101.tar.gz.b64
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /.github/actions/setup-pinned-lean
+            /problems/random-sumset-fringe-tail/sims/hamp-persistence-cones101.tar.gz.b64
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Replay disjoint exact cones, rational counts, and polynomial tails
+        shell: bash
+        env:
+          OMP_NUM_THREADS: '4'
+        run: |
+          set -euo pipefail
+          archive="$GITHUB_WORKSPACE/problems/random-sumset-fringe-tail/sims/hamp-persistence-cones101.tar.gz.b64"
+          test "$(git hash-object "$archive")" = 8128df87e5df882b18e0288d8a1faa5f311aaacf
+          mkdir -p "$RUNNER_TEMP/persist101"
+          cd "$RUNNER_TEMP/persist101"
+          base64 -d "$archive" > replay.tar.gz
+          echo 'a42ff319dc8105ff892ba5dc3a590013ecf6cb169cd653fce03f66e8bb747bc9  replay.tar.gz' | sha256sum -c -
+          tar xzf replay.tar.gz
+          python3 replay101.py --maxh 16 --reference 9 --backend row --lean-output Generated.lean
+          cmp Generated.lean HampPersistenceTails101.lean
+          lean --trust=0 --error=hasSorry -o Generated.olean Generated.lean | tee axioms.txt
+          LEAN_PATH="$PWD" leanchecker --verbose Generated
+          python3 - <<'PY'
+          import re
+          s=open("axioms.txt").read()
+          rows=re.findall(r"depends on axioms: \[(.*?)\]",s)
+          assert len(rows)==21,len(rows)
+          assert all(set(x.split(", "))<= {"propext","Classical.choice","Quot.sound"} for x in rows),rows
+          PY

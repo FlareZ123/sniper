@@ -22,7 +22,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: 'b00f9e54661df20dd64ce3c34bca0e49d28b01fb'
+          PREPARED: '449f17fab71389b71f4ccb6b27d36815e25b60ce'
           AGENT: 'agent101'
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent101-d2-20261215-independent-obsidian-4ed7'
