@@ -1,0 +1,40 @@
+name: Agent105 paired quadratic budget proof
+on:
+  push:
+    branches: [ci/agent105]
+    paths:
+      - '.github/workflows/agent105-paired-quadratic.yml'
+      - 'problems/skew-fkm-shift-bound/sims/paired_quadratic105.py'
+      - 'problems/skew-fkm-shift-bound/sims/PairedQuadratic105.lean.gz'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/skew-fkm-shift-bound
+      - run: python3 problems/skew-fkm-shift-bound/sims/paired_quadratic105.py
+      - name: Install pinned Lean
+        env:
+          LEAN_VERSION: 4.36.0-rc2
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and axiom replay
+        run: |
+          lean --version
+          set -o pipefail
+          gzip -dc problems/skew-fkm-shift-bound/sims/PairedQuadratic105.lean.gz > "$RUNNER_TEMP/PairedQuadratic105.lean"
+          test "$(git hash-object "$RUNNER_TEMP/PairedQuadratic105.lean")" = 4daa575517e09523618662461fcb96d4bcedaec3
+          lean --trust=0 "$RUNNER_TEMP/PairedQuadratic105.lean" 2>&1 | tee "$RUNNER_TEMP/lean-output.txt"
+          ! grep -E 'sorryAx|declaration uses .sorry.' "$RUNNER_TEMP/lean-output.txt"
+          grep -F "'PairedQuadratic105.positive_branch' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/lean-output.txt"
+          grep -F "'PairedQuadratic105.all_positive' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/lean-output.txt"
