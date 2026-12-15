@@ -61,7 +61,25 @@ This is stronger than coefficientwise nonnegativity and is an exact finite-dimen
 
 For the frozen \(d=9,m=145,N=580\) polynomial, direct exact expansion of the transformed 4-by-4 determinant gives violations at cap \(C=146\) for precisely \(k=547,\ldots,579\); at cap \(C=147\), all 580 inequalities pass. This is a new, independent endpoint-coefficient certificate for the known cap lower bound \(C\ge147\), not a stronger lower bound. It complements the derivative obstruction and exposes a structured high-degree failure band. At the last coefficient, the exact positive margin is \(580B_{580}-(146/147)B_{579}=1272459693185227138016170358206331188465121239570855779922791898127592503/134110432146385883894154387061581584005507359601325475358460636014500\). The checker asserts this rational exactly.
 
-## 4. Exact finite check and honest limitation
+## 4. Boundary derivative hierarchy at t=-C
+
+There is a second, direct form of the endpoint cone. For a word, put \(A_i=C-s_i\in[0,C]\). Since N is even,
+\[
+W(-C-v)=\prod_{i=1}^N(A_i+v).
+\]
+Writing \(a_r=[v^r]\Omega(-C-v)\), each word satisfies
+\[
+r!\,[v^r]W(-C-v)=r!e_{N-r}(A_1,\ldots,A_N)
+\ge \frac{(N)_r}{C^r}\prod_i A_i
+=\frac{(N)_r}{C^r}W(-C).
+\]
+Indeed, each product over an \((N-r)\)-subset is at least \(C^{-r}\prod_iA_i\), because the omitted r factors are at most C; there are \(\binom Nr\) such subsets. This remains valid when one or more \(A_i=0\), with no division by zero. Nonnegative sums preserve the inequality:
+\[
+r!a_r\ge\frac{(N)_r}{C^r}a_0,\qquad 1\le r\le N.
+\]
+This is the full endpoint derivative hierarchy \((-1)^r\Omega^{(r)}(-C)\ge (N)_r C^{-r}\Omega(-C)\). Its r=1 case is the endpoint logarithmic-derivative gate; r=2 gives an independent second-order endpoint check. For d=9,m=145,C=146, both r=1 and r=2 fail exactly; at C=147 both pass. The checker records exact rational margins for each failed order.
+
+## 5. Exact finite check and honest limitation
 
 The standard-library-style recurrence in EndpointBernstein50.lean formalizes the wordwise coefficient update: adjoining a factor (a+bz) updates coefficient k to a*c_k+b*c_(k-1), with a=C+1-s>=1 and b=C-s>=0. Its strict Lean 4.36.0-rc2 check passes with --trust=0, --error=hasSorry and warnings-as-errors. The Python checker performs exact rational arithmetic and compares the endpoint transform with the product evaluation on 21,546 words (all shifts for C=1,...,4 and even N=2,4,6).
 
