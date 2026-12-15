@@ -1,0 +1,43 @@
+name: Agent37 centered corank-five exact residual census
+on:
+  push:
+    branches: [ci/agent37]
+    paths:
+      - .github/workflows/agent37-central-residual.yml
+      - .github/actions/setup-pinned-lean/action.yml
+      - problems/random-sumset-fringe-tail/sims/CentralPeel37.lean
+      - problems/random-sumset-fringe-tail/sims/central_residual37.cpp
+permissions:
+  contents: read
+jobs:
+  exact-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/random-sumset-fringe-tail/sims
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: true
+      - name: Compile strict and generate all rank-four prefixes
+        run: |
+          set -euxo pipefail
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror problems/random-sumset-fringe-tail/sims/central_residual37.cpp -o /tmp/central_residual
+          /tmp/central_residual prepare /tmp/central_prefix.txt
+          echo '362628033b5788bacc974851d5ea6f82e42f59aef86b09413a3587fde8cb5c85  /tmp/central_prefix.txt' | sha256sum -c
+      - name: Exact rank-five residual census
+        run: |
+          set -euxo pipefail
+          mkdir /tmp/central-shards
+          for i in $(seq 0 15); do
+            /tmp/central_residual check /tmp/central_prefix.txt "$i" 16 | tee "/tmp/central-shards/$i.txt"
+            grep -Fx RESIDUAL_PASS "/tmp/central-shards/$i.txt"
+          done
+          test "$(grep -hxc RESIDUAL_PASS /tmp/central-shards/*.txt | awk '{s+=$1} END{print s}')" = 16
+          grep -h '^SUPPORT' /tmp/central-shards/*.txt | awk '{n[$2]+=$3; if ($4>m[$2])m[$2]=$4} END {for(i=6;i<=12;i++)print i,n[i],m[i]}'
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Compile exact witnesses in Lean
+        run: |
+          set -euxo pipefail
+          lean -DwarningAsError=true --error=hasSorry -o /tmp/CentralPeel37.olean problems/random-sumset-fringe-tail/sims/CentralPeel37.lean
