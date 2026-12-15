@@ -35,7 +35,7 @@ def census(maxn=8):
                     continue
                 intervals += 1
                 for x in ds:
-                    if x not in downset(s) or desc(x) != desc(s):
+                    if s not in downset(x) or desc(x) != desc(s):
                         continue
                     if n - len(x) < 3:
                         continue
