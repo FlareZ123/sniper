@@ -15,3 +15,10 @@ jobs:
           python3 sims/HighGram10.py
           g++ -std=c++17 -O3 -march=native -fopenmp sims/FiveValueGram10.cpp -o /tmp/fivegram10
           OMP_NUM_THREADS=2 /tmp/fivegram10
+      - name: Mixed five-time and low-slice coupling
+        shell: bash
+        run: |
+          cd problems/affine-partition-singletons
+          g++ -std=c++17 -O3 -march=native -fopenmp sims/MixedFiveGram10.cpp -o /tmp/mixedfive10
+          OMP_NUM_THREADS=2 /tmp/mixedfive10
+          python3 sims/MixedFiveGram10.py
