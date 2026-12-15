@@ -27,7 +27,7 @@ There is an independent direct extension criterion, useful to count these boards
     max(0,t-b-G,|U|) <= v <= min(t-p,L-b,L-1-z-(b-K-1)).
 The rightmost bound counts the unoccupied sites above z. Every integer in this interval is realizable by choosing |U| mandatory sites and any needed additional sites above z, and placing the remaining t-p-v new occupants in available hidden positions.
 
-The existing p chronological slots must appear as a prefix of the full mask (all appends), or at positions1..p (a final prepend-oldest). For p=t only the former is possible. For either offset a=0 or a=1, put F=((1<<p)-1)<<a, W=S<<a, R=(1<<C)-1. If R intersects F minus W, that offset is impossible because a demanded visible slot is fixed hidden. Otherwise impose v>=popcount(R minus F). This is sufficient: choose these free demanded visible slots and any other v-pending free slots. Thus the extra age is required exactly when at least one permissible offset admits v in the interval with this additional lower bound. This characterization follows from the reachable-demand theorem; all spatial and hidden insertions are feasible in any of the chosen orders because occupancy grows monotonically to a feasible full mask. The direct census in [chronocensus124.py](../sims/chronocensus124.py) groups S by b and the minimal additional visible-slot requirement, then sums the exact age-pattern count
+The existing p chronological slots must appear as a prefix of the full mask (all appends), or at positions1..p (a final prepend-oldest). For p=t only the former is possible. For either offset a=0 or a=1, put F=((1<<p)-1)<<a, W=S<<a, R=(1<<C)-1. If R intersects F minus W, that offset is impossible because a demanded visible slot is fixed hidden. Otherwise impose v>=popcount(R minus F). This is sufficient: choose these free demanded visible slots and any other v-popcount(R minus F) free slots. Thus the extra age is required exactly when at least one permissible offset admits v in the interval with this additional lower bound. This characterization follows from the reachable-demand theorem; all spatial and hidden insertions are feasible in any of the chosen orders because occupancy grows monotonically to a feasible full mask. The direct census in [chronocensus124.py](../sims/chronocensus124.py) groups S by b and the minimal additional visible-slot requirement, then sums the exact age-pattern count
     P(b,k,o)=sum_j binom(k,j) (o)_j (b-o)_(k-j) (b-k)_(o-j), o=min(b,O).
 No backward recurrence is used by this direct count. It matched explicit backward closure at every fiber and the exact census on 100 randomized feasible small boards.
 
@@ -45,7 +45,7 @@ Selected exact logical score cell counts (O=2,K=4,B=8,QLOW=2; C is chronology de
 |21,11,12|0|2725515780|3771455590|
 |21,11,12|5|2141688300|3068358670|
 
-For n25,t11,L11, C=3 saves 207298080 all-layer cells (414596160 score bytes) versus C=0, without changing demanded full fibers. These are logical score counts, not RSS; plan tables and scratch also occupy memory. No comparison of these boards' certified rate strengths is asserted.
+For n25,t11,L11, C=3 saves 207298080 all-layer cells (414596160 score bytes) versus C=0, while preserving the extra detail on the selected C=3 demanded full fibers. These are logical score counts, not RSS; plan tables and scratch also occupy memory. No comparison of these boards' certified rate strengths is asserted.
 
 ## 3. Exact whole-row transfer and streamed unequal layouts
 
