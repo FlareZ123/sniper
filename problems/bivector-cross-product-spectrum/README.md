@@ -29,6 +29,16 @@ For Euclidean V=R^n, a binary BVCP is a bilinear map B:V×V→Λ²V with i_x B(x
 
 [A54 cyclic SQS(10) support obstruction](im-results/sqs10-support-obstruction-agent54.md): for Q=0123 the complementary-pair common-complement counts (0,1,0) contradict the Plücker-square identity if every coefficient of that support is nonzero. This is a separate restricted no-go result. [Lean finite certificate](im-results/SQS10Bianchi54.lean).
 
+## Dimension-eleven contraction constraints
+
+For a hypothetical 11D BVCP 4-form \(F\), fix a unit vector \(e_*\), put \(U=e_*^\perp\), and write \(F=e_*^*\wedge\beta+\gamma\) with \(\beta\in\Lambda^3U^*\), \(\gamma\in\Lambda^4U^*\). Then any candidate first contraction must satisfy all of:
+- **Balancedness:** \(\langle i_x\beta,i_y\beta\rangle=\langle x,y\rangle\).
+- **Comass:** \(\|\beta\|_*^2\le11/18\).
+- **Mixed alternation:** \(D_\beta\gamma(i,j,k)=\sum_{p<q}\beta_{ipq}\gamma_{jkpq}\) must be alternating in \(i,j,k\).
+- **Pair norms:** \(\|i_yi_x\beta\|^2+\|i_yi_x\gamma\|^2=1\) for every orthonormal pair \(x,y\in U\).
+
+The signed K5-triangle family is excluded by the comass condition; the signed cyclic \(10_3\) family is excluded by the mixed alternation and pair-norm conditions. The remaining task is to find or rule out other balanced \(\beta\) satisfying all four conditions.
+
 ## Remaining work
 
 The named dimension-ten subcase has been registered once as [Verified](../../results/records/bivector-cross-product-spectrum-q-dimension10.md); see [promotion and scope](im-results/promotion-agent107-dimension-ten.md). Do not count the broad classification or externally answered existential question. The precise finite exception set for binary dimensions, and the general arity spectrum, remain unresolved. Nonexistence of a PBD or a numerical optimization failure is not nonexistence of a BVCP. No additional original-solution count for the remaining companion results.
