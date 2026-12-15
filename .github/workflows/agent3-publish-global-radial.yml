@@ -1,0 +1,33 @@
+name: Agent 3 publish prepared global radial checkpoint
+on:
+  push:
+    branches: [ci/agent3]
+    paths:
+      - '.github/workflows/agent3-publish-global-radial.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 03e10edb74d14935442251f8e0849b04396f8ba4
+          AGENT: agent3
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent3-d15-20261215-gpt62-math-cerulean-2026-12-15T16:23:14.718Z
+          CLAIMED_AT: '2026-12-15T16:23:14.718Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
