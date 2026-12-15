@@ -367,7 +367,7 @@ are bounded at the absorbable scale \(C_Dp^{10}E/r^2\). More explicitly, the bou
 S\le C_D\left(\frac{pD}{n}+\frac{pM_1}{r}+\frac{p^{10}E}{r^2}\right). \tag{29}
 \]
 
-Since \(\bar\alpha_j\ge c_Dh^2/r\), the discrete maximum-principle barrier used in A104, with zero bottom data, top data \(E_h\), and longitudinal endpoint decay on scale \(\sqrt r\), gives
+For completeness, put \(a_0=c_Dh^2/r\), \(v_j=j(h-j)/2\), and \(w_j=1+j(h-j)/h^2\). Then \(\Delta_j^2v=-1\), \(\Delta_j^2w=-2/h^2\), and \(1\le w_j\le5/4\). For \(\lambda=c'_D/\sqrt r\) sufficiently small, \(g_i=e^{-\lambda(i-L)}\) satisfies \((\Delta_i^2+\bar\alpha_j\Delta_j^2)(g_iw_j)\le0\), since \(2(\cosh\lambda-1)w_j\le2a_0/h^2\). The vertical barrier \((S/a_0)v_j\) has operator value at most \(-S\). Adding the top constant \(E_h\) and the two lateral barriers \(E e^{-\lambda(i-L)}w_j\), \(E e^{-\lambda(R-i)}w_j\) gives the maximum-principle estimate. In particular, at distance \(L_0\) from the lateral boundaries, the exponential contribution is \(O(Ee^{-c_D L_0/\sqrt r})\). Thus
 \[
 \bar E\le E_h+C_DrS+E n^{-N}
 \le C_D\left(\frac E{\sqrt r}+\frac{rD}{n}\right). \tag{30}
