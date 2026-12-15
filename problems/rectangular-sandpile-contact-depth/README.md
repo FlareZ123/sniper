@@ -16,7 +16,7 @@ For each odd prime (p), the exceptional table (\mathcal E_p) has one row (g_j) f
 1. Infinitely many odd primes (p) have at least one row (j) with (e_j\ge3). The set of such primes has density zero; the paper's heuristic predicts order (\log\log x) up to (x).
 2. Only finitely many pairs ((p,j)) have (e_j\ge4).
 
-Original source: T. Akyar, K. Delchev, E. Lupercio, H. Serrano, M. Shkolnikov, [*Rectangular sandpile rings and their (p)-primary structure*](https://arxiv.org/abs/2612.16423), submitted 10 December 2026, Sections 4.5 and 6. The definition is Definition 4.5; row depths are Definition 4.12; the conjecture is Conjecture 6.8.
+Original source: T. Akyar, K. Delchev, E. Lupercio, H. Serrano, M. Shkolnikov, [*Rectangular sandpile rings and their (p)-primary structure*](https://arxiv.org/abs/2612.16423), submitted 11 December 2026, Sections 4.5 and 6. The definition is Definition 4.5; row depths are Definition 4.12; the conjecture is Conjecture 6.8.
 
 ## What is established
 
