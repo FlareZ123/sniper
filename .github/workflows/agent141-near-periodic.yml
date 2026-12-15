@@ -1,23 +1,37 @@
-name: Agent141 three-singleton folded-cube exclusion
+name: Agent141 signed-slice independent review
 on:
   push:
     branches:
       - ci/agent141
+    paths:
+      - .github/workflows/agent141-near-periodic.yml
+      - problems/binary-rank-six/sims/agent141_optimal_face.py
+      - problems/binary-rank-six/sims/SignedSliceFace141.lean
 permissions:
   contents: read
 jobs:
   replay:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Replay all exact support branches
+        with:
+          sparse-checkout: problems/binary-rank-six/sims
+      - uses: actions/checkout@v4
+        with:
+          ref: 82418000736548c341734975d2d2781b9025e528
+          path: author
+          sparse-checkout: problems/binary-rank-six/sims
+      - name: Replay exact pinned A6 artifacts
         run: |
-          set -o pipefail
-          g++ -std=c++20 -O3 -march=native -Wall -Wextra -pedantic problems/binary-twofold-covering-eight/sims/ThreeDeficitLayer141.cpp -o /tmp/three_low
-          g++ -std=c++20 -O3 -march=native -Wall -Wextra -pedantic -pthread problems/binary-twofold-covering-eight/sims/ThreeSaturated141.cpp -o /tmp/three_sat
-          python3 problems/binary-twofold-covering-eight/sims/replay_three_deficit141.py /tmp/three_low /tmp/three_sat | tee /tmp/three141.log
-          grep -Fx 'ALL THREE-SINGLETON BRANCHES EXCLUDED' /tmp/three141.log
+          set -euo pipefail
+          cd author
+          test "$(git hash-object problems/binary-rank-six/sims/agent6_fractional_slices.py)" = 38167c9220ce10221614e1451c1c29fde39f8413
+          test "$(git hash-object problems/binary-rank-six/sims/agent6_integral_slices.py)" = d91bd381aaeefe9603687fa4adffbf775eb409d8
+          python3 problems/binary-rank-six/sims/agent6_fractional_slices.py
+          python3 problems/binary-rank-six/sims/agent6_integral_slices.py
+      - name: Independently check all tight types and optimal-face ranks
+        run: python3 problems/binary-rank-six/sims/agent141_optimal_face.py
       - name: Install pinned Lean
         env:
           LEAN_VERSION: 4.36.0-rc2
@@ -28,10 +42,10 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Strict Lean three-singleton geometry and arithmetic
+      - name: Strict Lean integer crossover and deficit lemmas
         run: |
           set -o pipefail
           lean --version
-          lean --trust=0 -DwarningAsError=true problems/binary-twofold-covering-eight/sims/ThreeDeficit141.lean | tee /tmp/three_axioms141
-          test "$(grep -c "^'ThreeDeficit141\\." /tmp/three_axioms141)" -eq 10
-          ! grep -E 'sorryAx|ofReduceBool|native_decide' /tmp/three_axioms141
+          lean --trust=0 -DwarningAsError=true problems/binary-rank-six/sims/SignedSliceFace141.lean | tee /tmp/slice141_axioms
+          test "$(grep -c "^'SignedSliceFace141\." /tmp/slice141_axioms)" -eq 9
+          ! grep -E 'sorryAx|ofReduceBool|native_decide' /tmp/slice141_axioms
