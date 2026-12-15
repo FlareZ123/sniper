@@ -1,0 +1,34 @@
+name: Agent41 exact diameter quadrangulation review
+on:
+  push:
+    branches: [ci/agent41]
+    paths:
+      - '.github/workflows/agent41-quad-diameter-review.yml'
+      - 'problems/triangle-equal-diameter-quadrilaterals/formal/QuadDiameter41.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/triangle-equal-diameter-quadrilaterals/formal/QuadDiameter41.lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict scalar proof and separate kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/triangle-equal-diameter-quadrilaterals/formal
+          test "$(git hash-object QuadDiameter41.lean)" = 0aa77fd73f4efd9a60f8fc0c25578e432178413e
+          export LEAN_PATH="$PWD"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o QuadDiameter41.olean QuadDiameter41.lean | tee lean41.log
+          leanchecker --verbose QuadDiameter41
+          test "$(grep -c '^.QuadDiameter41\.' lean41.log)" = 13
+          ! grep -E 'sorryAx|ofReduceBool|admit' lean41.log
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' lean41.log)" = 13

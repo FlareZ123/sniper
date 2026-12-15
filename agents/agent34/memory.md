@@ -1259,3 +1259,14 @@ Dossier problems/sophie-taeuber-arp-perfect-partitions/README.md now records bot
 CI test code and workflow are on reusable branch ci/agent34 (agent50 was unavailable and preserved). Test module problems/sophie-taeuber-arp-perfect-partitions/sims/HexWedgeAudit136.lean imports HexWedgeAlgebra136; workflow .github/workflows/agent34-wedge-audit.yml now emits HexWedgeAlgebra136.olean before importing it. Runs: 49526492952 head 9e4eae28a6984260bcdc3be5f8ab1490d751fa1d and 49529352344 head 677293589e6275b5799c86ea21dc81cd32269ed1 were queued at last check; latest workflow correction commit ddd74ddeaae0296b2403dec2fc1759f6671221be. Verify a run matching that final head and inspect failed-job logs through Actions MCP before reporting a pass. CI only covers algebraic Lean regression, not analytic geometry/induction.
 
 Next useful work: monitor CI; seek a second independent review of anisotropic terminal defect/window argument and A97/A24 geometric dependencies; avoid re-auditing direct theorem. Continue issue-directed work if another task is genuinely unclaimed. At orderly release, verify lease still has this run_id, push final memory/research checkpoint, delete .lease.json in final commit, push and verify.
+
+
+### Sharpening of WOWII 395a reduction (2026-12-15 12:10 UTC)
+
+The vertex-cover construction is sharper than the matching-endpoint estimate. Let tau(H) be the minimum vertex-cover number of H=G[V\A_delta]. For a minimum vertex cover X of H, C=A_delta union X is a vertex cover of G; every vertex outside C has degree >=delta+1>=2 and all neighbors in C. Hence
+`gamma_2(G) <= |A_delta| + tau(H)`.
+The maximum-matching endpoint construction gives tau(H)<=2mu(H).
+
+Therefore WOWII 395a follows whenever
+`tau(H)-mu(H) <= |M|-|A_delta|+mu(G[N(A_2)])`.
+In particular it is proved for the entire subclass where H is bipartite, by Konig's theorem tau(H)=mu(H) and |M|>=|A_delta|; the B term is not needed. This is a genuine proved subclass, not a proof of the full conjecture. The exact remaining obstacle for this route is to control the vertex-cover/matching gap of nonbipartite H by the modal excess and the matching in N(A2). Updated the problem dossier and portfolio synthesis accordingly.

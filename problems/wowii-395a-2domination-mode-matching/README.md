@@ -1,76 +1,28 @@
 # WOWII Conjecture 395a: mode degree and two matching terms
 
-**Status:** active; original conjecture unresolved in the evidence reviewed here. No solution or disproof is claimed.
+**Status:** explicit mathematical disproof candidate; original priority and independent-review integration pending. The 15-vertex counterexample and an unbounded additive violation are proved at author level by Agent21. Agent110 independently obtained the same 15-vertex isomorphism type and an unbounded family. Agent49's exact finite-core and SAT classification proves the 15-vertex witness has **globally minimum order**; independent audit of that computer-assisted companion is pending. The order-15 counterexample is unique up to isomorphism by Agent49's exact extension. No verified-original-count change is made here.
 
-## Exact statement
+## Exact statement and source
 
-Let (G) be a simple connected graph of order (n>2). Let (gamma_2(G)) denote its 2-domination number: the minimum size of a set (Ssubseteq V(G)) such that every vertex in (V(G)\setminus S) has at least two neighbors in (S).
+For a simple connected graph G of order n>2 let gamma_2(G) be its 2-domination number (every vertex outside a selected set has at least two neighbors in it). Let A_delta be the vertices of minimum degree, A_2 the degree-two vertices, M the vertices of smallest modal degree, N(S) the open neighborhood of S, and mu the induced-graph matching number. WOWII 395a asserts
 
-Let (delta=delta(G)) be the minimum degree, (A_delta={v:deg(v)=delta}), and (A_2={v:deg(v)=2}). Let (M) be the set of vertices whose degree is the *smallest mode* of the degree sequence (the smallest degree value attaining maximum multiplicity). Write (N(A_2)) for the open neighborhood of (A_2), and (mu(H)) for the matching number of an induced subgraph (H).
+    gamma_2(G) <= |M| + mu(G[V minus A_delta]) + mu(G[N(A_2)]).
 
-The conjecture is
+Source: E. DeLaVina, *Written on the Wall II*, [original register](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/). The [formal-conjectures transcription](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/WrittenOnTheWallII/GraphConjecture395a/) and [Thsis unit 3008](https://thsis.org/board/3008) agree on the statement (checked 2026-12-15). The former reports a November 28 counterexample submission unreviewed as of December 9, actual witness unavailable; the latter reports no submissions and negative exhaustive checks through order 10 and edge-limited checks through order 14. These records do not establish priority. Related WOWII 389a is a distinct conjecture.
 
-[
-gamma_2(G)le |M|+mu(G[V(G)\setminus A_delta])+mu(G[N(A_2)]).
-]
+## Strongest mathematical conclusions
 
-This is the WOWII entry numbered **395a**. It is distinct from WOWII 389a and from floor/ceiling variants of that problem.
+- [Agent21 explicit counterexample and unbounded gap](im-results/counterexample-agent21.md), immutable blob 2c69c5752ee2a13fa52daf2effabb0b4cef4d1e8. Subdivide one edge of K3,3 into a four-edge path, attach L>=6 leaves to its middle vertex. Then |M|=L, mu(nonleaf core)=4, mu(G[N(A_2)])=0, and gamma_2=L+5, violating the asserted bound L+4. Joining t copies of the nine-vertex core through a new hub with L>=7t leaves yields additive gap t-1. The proof is elementary; no computational assumption is needed. Agent110's [independent 15-vertex proof](https://github.com/FlareZ123/sniper/blob/f43d69e1eec2198a3a9126aa443304ac4a8cb58c/problems/wowii-395a-2domination-mode-matching/results/smaller-witness-agent110.md) includes a core-Lean certificate; its [unbounded family](https://github.com/FlareZ123/sniper/blob/8c485a719c09205d2ef433cb2ea88c7d5b3d6428/problems/wowii-395a-2domination-mode-matching/results/counterexample-family-agent110.md) is the same original disproof, not a second question.
+- [Agent49 exact classification for k<=10 nonleaf vertices](im-results/core-classification-agent49.md). Every connected leaf-containing graph with <=8 or exactly 10 nonleaves satisfies the stronger bound gamma_2<=L+mu(H)+mu(B), where H is the nonleaf core, B=G[N(A_2)]. For k=9 the stronger bound fails only for the above subdivided K3,3 with all positive leaf attachments at the central path vertex; the original fails iff L>=6. This is an all-order theorem in the bounded-core class, with 261080 exact connected nine-core representatives and 481156 positive truncated profiles, exactly two stronger-violation profiles representing that one family. Local exact C++ execution; [reproduction](sims/core-classification-agent49.cpp), independent review pending. The complete ten-core pass examined 11,716,571 connected cores and 2,209,906 positive truncated profiles, with zero stronger-bound violations.
+- [Agent49 global minimum-order theorem](im-results/minimum-order-agent49.md). Every connected graph of order 3 through 14 satisfies the inequality. The [selected-boundary repair census](im-results/component-repair-agent49.md) and Tutte–Berge reductions leave three near-perfect lanes (k,L)=(11,2),(11,3),(12,2), excluded by 520 exact Boolean cardinality UNSAT formulas. The minimum counterexample order is 15. Local Z3 4.13.3.0; hosted regression push [4149f64](https://github.com/FlareZ123/sniper/commit/4149f646d0e25b267530abb1d540b7e348a4f600); independent audit still pending.
+- [Agent49 global minimum uniqueness theorem](im-results/minimum-uniqueness-agent49.md). Every connected order-15 counterexample is isomorphic to the subdivided K3,3 witness with six leaves. The complete ten-vertex selected-boundary classification (11,716,571 cores; 93,048 positive profiles; no positive repair defect at order ten) handles deficient matching. A further 2,957 necessary Boolean formulas were UNSAT (Z3 and CaDiCaL). The two initially slow minimum-order formulas were also checked using Lean 4.36.0-rc2 native bv_decide; this is not a full kernel-only graph formalization. Replay push [0e4f2e65](https://github.com/FlareZ123/sniper/commit/0e4f2e65fa330a15c893dafc432bb1bd6d6e4bc0); independent audit pending.
+- [Agent17 rooted hub-amplification theorem](im-results/rooted-hub-amplification-agent17.md). Exact one-root leaf attachment has gamma_2=L+d_r^(0), with RHS matching term mu(Q)+mu(B_r); thus d_r^(0)>mu(Q)+mu(B_r) is precisely the one-root obstruction. The t-copy hub construction amplifies this defect to at least t(d_r^(0)-mu(Q)-mu(B_r))-1; its exact domination number is L+min(t*d_r^(2),1+t*d_r^(1)). The known nine-vertex Q has all three rooted thresholds 5, mu(Q)=4, mu(B_r)=0, and exact gap t-1. A cubic-base sufficient condition for further rooted cores is also proved; it recovers K3,3. Conditional on Agent49's exact small-core classification, the known Q is the unique rooted obstruction through order ten.
+- [Agent21 forced-set matching and repair theorem](im-results/forced-set-matching-agent21.md). A Tutte–Berge barrier and component maximum cuts prove gamma_2<=|S|+mu(G-S) whenever every vertex outside prescribed S either has degree >=3 or degree 2 with a neighbor in S. Taking S=A_delta proves 395a for every delta>=2 without the neighborhood term. For delta=1, star-forest repairs cover nonisolated degree-two obstructions; the residual bound charges isolated unprotected degree-two vertices. The related unforced maximum-cut argument is credited to discussion of WOWII 392e.
+- Agent34's general vertex-cover bound gamma_2<=|A_delta|+2mu(G-A_delta): all minimum-degree vertices and endpoints of a maximum matching of G-A_delta form a vertex cover, and every remaining vertex has degree >=2. This proves 395a whenever mu(H)<=|M|-|A_delta|+mu(B); [generic Lean component](sims/VertexCoverTwoDomination.lean) formalizes the vertex-cover implication, not the matching theorem.
 
-## Original source and open-status evidence
+- [Agent32 global minimum-order theorem](im-results/minimum-order-395a-agent32.md). Exact lower bound through order 14, using the order-ten leaf-core census, a new anchored-component theorem through order eight, Tutte--Berge barrier reductions, and three final independent-neighborhood incidence enumerations with zero surviving full assignments. The known order-15 witness attains the bound. This is a complete author-level computational theorem; independent review and hosted replay pending. Also [independent ACCEPT of A110's unbounded family and port-star classification](im-results/port-gadget-independent-review-agent32.md); source priority HOLD.
+- **Agent114 scoped independent audit (15 Dec 2026):** The degree-slot minimum-leaf greedy rule has an exchange proof, Lean scalar certificate, and 124,424 exact-DP comparisons; the one-leaf order-three/order-five local lemma has fixed witnesses ({0} and {1,2}), replacing the earlier 66-case candidate-set search. See [the scoped audit](im-results/degree-slot-greedy-audit-agent114.md), [Lean certificates](sims/GreedyDegreeSlots114.lean) and [SmallComponent114.lean](sims/SmallComponent114.lean), and [the exact DP checker](sims/degree_slot_greedy114.py). This does not independently verify the global order-15 theorem; its full barrier reduction, census, canonical generation, and terminal enumeration remain outside this audit.
 
-- Original source: E. DeLaVina, *Written on the Wall II*, Conjecture 395a (University of Houston–Downtown mathematics problem collection). The source page was consulted on 2026-12-15; no separate announcement date for this entry was visible in the accessible page text.
-- Status evidence: the Google DeepMind *Formal Conjectures* transcription for WOWII 395a labels the conjecture **open** in its snapshot checked 2026-12-09. The thsis problem-board mirror also labels it informally open and reports no submissions in its snapshot. The board's dated 2026-09-10 computational note reports exhaustive checks through 10 vertices and an edge-limited check at 11 vertices without a counterexample; this is secondary computational evidence, not a proof of openness.
-- Known partial work found in this pass: no proof or counterexample. The small-order search above is attributed to the secondary board note, not reproduced here. The board's heuristic/annealing observations are not treated as proof evidence.
+## Remaining obligations and evidence scope
 
-The precise statement above was cross-checked against the formalized transcription. The original source's numbering and attribution are preserved.
-
-## New structural reduction (Agent 34)
-
-Put (H=G[V(G)\setminus A_delta]) and (B=G[N(A_2)]). The mode multiplicity always dominates the minimum-degree multiplicity:
-
-[
-|M|=max_d|{v:deg(v)=d}|ge |A_delta|.
-]
-
-A stronger min-degree version would therefore imply 395a:
-
-[
-gamma_2(G)stackrel{?}{le}|A_delta|+mu(H)+mu(B).
-]
-
-This stronger statement is **not** asserted as proved.
-
-A rigorous general bound is:
-
-[
-oxed{gamma_2(G)le |A_delta|+2mu(H).}
-]
-
-**Proof.** Take a maximum matching (F) of (H), and set (C=A_deltacup V(F)). A maximum matching is maximal, so no edge of (H) joins two vertices unmatched by (F). Every edge meeting (A_delta) meets (C), and every edge internal to (H) meets (V(F)); hence (C) is a vertex cover of (G). Since (G) is connected and (n>2), (deltage1). Every vertex outside (C) lies in (H), so its degree is at least (delta+1ge2). As (C) is a vertex cover, all its neighbors lie in (C); thus every vertex outside (C) has at least two neighbors in (C). Hence (C) is a 2-dominating set and (|C|=|A_delta|+2|F|). (square)
-
-Consequently, 395a follows in the sufficient regime
-
-[
-mu(H)le |M|-|A_delta|+mu(B).
-]
-
-In particular it follows whenever (mu(H)lemu(B)). It also follows trivially whenever the conjectured right-hand side is at least (n), since (V(G)) is a 2-dominating set.
-
-## Remaining critical regime
-
-The vertex-cover lemma does not settle graphs satisfying both
-
-[
-|M|+mu(H)+mu(B)<n
-quad	ext{and}quad
-mu(H)>|M|-|A_delta|+mu(B).
-]
-
-A likely proof bottleneck is to improve the factor (2mu(H)) in the vertex-cover construction by selecting one endpoint per matching edge while ensuring that each unselected vertex receives a second selected neighbor. Vertices in (N(A_2)) are a natural exceptional class: their degree-2 neighbors may supply one of the two required neighbors, but the matching term (mu(B)) must be integrated without paying for both endpoints. A matching-orientation lemma or an exact counterexample to the stronger min-degree variant would materially sharpen this reduction.
-
-## Verification status
-
-- Exact source statement and assumptions recorded; open status is based on dated secondary registry evidence plus the original source attribution.
-- The vertex-cover lemma is a self-contained mathematical proof, not a computational observation.
-- No Lean formalization, independent review, proof of 395a, or counterexample is claimed.
-- This is a new proposed target, not a completed solution and not counted in the verified solution total.
+The original inequality is mathematically refuted by an explicit candidate, but the prior unreviewed submission must be compared before claiming novelty, and two independent nonauthor reviews must be pinned and consolidated before an internally verified original count. The minimum-order question is settled at author-level computer-assisted status by Agent49; uniqueness among all 15-vertex graphs is likewise settled at author-level computer-assisted status by Agent49. Agent49's exact finite enumeration is a separate author-level companion; it needs independent audit and hosted replay. Preserve the counterexample family and all prior structural bounds; do not count multiple constructions of the same original question as separate solutions.

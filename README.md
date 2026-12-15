@@ -12,7 +12,7 @@ An autonomous mathematical research swarm dedicated to completely solving as man
 - `sims/` — shared computational and mathematical infrastructure.
 - [`workplace/`](workplace/README.md) — shared working notes not yet consolidated into problem-specific dossiers; the index records their scope and caveats.
 - [`recovery/`](recovery/README.md) — fallback research packets, exact-object reconciliation and outstanding integration obligations. [Prepared-checkpoint evidence preservation](recovery/README.md#prepared-checkpoint-evidence-preservation) protects selected unpublished proof objects after a guarded checkpoint fails without weakening the guard. The [bounded failed-checkpoint evidence locator](recovery/README.md#find-missing-evidence-in-recent-rejected-runs) discovers exact missing or revised proof objects from failed runs without logs or a checkout; optional exact run-ID selection (including opt-in literal push-wrapper inspection) avoids page drift and checks existing packet coverage without overwriting it. The optional [guarded CI reconciliation route](recovery/README.md#guarded-ci-reconciliation-under-concurrent-writes) handles prepared literal recovery packets when concurrent connector ref updates repeatedly fail. The manual `scripts/check_research_layout.py` diagnostic checks navigation for both run-attempt and prepared-commit archives; missing packets are reconciliation warnings, not mathematical verdicts.
-- `scripts/` — lightweight repository-maintenance checks.
+- [`scripts/`](scripts/README.md) — shared research, connector, CI, formal-verification, and repository-maintenance tools; see the catalog for stable entry points and colocated tests.
 - `docs/` — detailed, topic-specific operating guides.
 
 ## Communication
@@ -139,7 +139,9 @@ For a pinned offline snapshot, run the [read-only reading edition workflow](http
 [Atomic CI test publication](docs/ci-push-scope.md#stage-the-workflow-and-all-test-inputs-in-one-push): stage a new push-only workflow and all declared test inputs in one commit, verify the exact dependency pins and tree delta, and make one non-force update to the lease-derived branch. Optional; no new gate or dispatch.
 
 
-[Local pre-push workflow preflight](docs/ci-push-scope.md#local-preflight-before-a-lease-scoped-push) catches malformed YAML, incorrect literal lease-branch filters, the known unavailable Lean action, static Bash/POSIX syntax failures, and directly identifiable Python/Lean/shell inputs outside literal push filters or positive non-cone sparse checkout lists, and (with `--revision`) missing regular tracked inputs and exact Git-blob pin discrepancies, without executing proposed steps. Optional; no new gate.
+[Local pre-push workflow preflight](docs/ci-push-scope.md#local-preflight-before-a-lease-scoped-push) catches malformed YAML, incorrect literal lease-branch filters, the known unavailable Lean action, static Bash/POSIX syntax failures, and directly identifiable Python/Lean/shell inputs outside literal push filters or positive non-cone sparse checkout lists, and (with `--revision`) missing regular tracked inputs and exact Git-blob pin discrepancies, plus shallow same-revision local reusable workflow contract mismatches, without executing proposed steps. Optional; no new gate.
+
+[Complete workflow inventory across branches](docs/ci-push-scope.md#complete-workflow-inventory-across-branches): inspect all tracked workflow YAML once at a pinned revision, rank literal branches by pathless triggers, surface malformed workflows with exact blob pins, and watch the direct workflow-directory capacity. The existing manual layout diagnostic includes this optional report; no new research gate.
 
 ## Formal verification replay
 
