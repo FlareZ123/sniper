@@ -10,6 +10,7 @@ on:
       - 'problems/boolean-zeta-catalan-eigenspaces/sims/check_boolean_three142.py'
       - 'problems/boolean-zeta-catalan-eigenspaces/sims/check_boolean_multprime181_agent27.py'
       - 'problems/boolean-zeta-catalan-eigenspaces/formal/OddCayley27.lean'
+      - 'problems/boolean-zeta-catalan-eigenspaces/formal/ReciprocalPrime181Agent27.lean'
 permissions:
   contents: read
 jobs:
@@ -27,6 +28,7 @@ jobs:
             problems/boolean-zeta-catalan-eigenspaces/sims/check_boolean_three142.py
             problems/boolean-zeta-catalan-eigenspaces/sims/check_boolean_multprime181_agent27.py
             problems/boolean-zeta-catalan-eigenspaces/formal/OddCayley27.lean
+            problems/boolean-zeta-catalan-eigenspaces/formal/ReciprocalPrime181Agent27.lean
           sparse-checkout-cone-mode: false
       - name: Exact rational Cayley, shifted Pade and Schur regressions
         run: |
@@ -41,3 +43,5 @@ jobs:
           test "$(git hash-object OddCayley27.lean)" = 6b2bca57f024f24f08ade4b6f3b570775ab95f10
           lean --trust=0 --error=hasSorry -DwarningAsError=true -o OddCayley27.olean OddCayley27.lean
           LEAN_PATH="$PWD" leanchecker --verbose OddCayley27
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ReciprocalPrime181Agent27.olean ReciprocalPrime181Agent27.lean
+          LEAN_PATH="$PWD" leanchecker --verbose ReciprocalPrime181Agent27
