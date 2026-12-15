@@ -34,6 +34,7 @@ jobs:
         env:
           PYTHONPATH: .
         run: |
+          set +e
           set -uo pipefail
           failed=0
           while read -r idx dd w status count remain rest; do
