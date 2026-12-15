@@ -89,6 +89,8 @@ def main():
     binomials = [comb(N, j) for j in range(N + 1)]
     multiplicities = [sorted(row.values()) for row in c]
     assert [sum(row) for row in multiplicities] == binomials
+    assert sum(len(row) for row in c) == 93
+    assert max(max(row.values()) for row in c) == 8
 
     certificates = []
     for j in range(N - 1):
