@@ -5,6 +5,9 @@ on:
       - ci/agent87
     paths:
       - problems/boolean-zeta-catalan-eigenspaces/formal/OddCatalan87.lean
+      - problems/boolean-zeta-catalan-eigenspaces/formal/PolyDescent87.lean
+      - problems/boolean-zeta-catalan-eigenspaces/formal/Transfer87.lean
+      - problems/boolean-zeta-catalan-eigenspaces/formal/Pascal87.lean
       - problems/boolean-zeta-catalan-eigenspaces/sims/check_odd_catalan59.py
       - .github/workflows/agent87-odd-catalan.yml
 permissions:
@@ -34,10 +37,18 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Kernel check of all-degree projective evaluations
+      - name: Kernel check of all-degree rational matrix exclusion
         run: |
           set -euo pipefail
           lean --version
           test "$(git hash-object problems/boolean-zeta-catalan-eigenspaces/formal/OddCatalan87.lean)" = b780156954b9cad0861404e26d727c5457728ebb
-          lean --trust=0 -DwarningAsError=true problems/boolean-zeta-catalan-eigenspaces/formal/OddCatalan87.lean | tee "$RUNNER_TEMP/axioms.txt"
+          cd problems/boolean-zeta-catalan-eigenspaces/formal
+          export LEAN_PATH="$PWD"
+          test "$(git hash-object PolyDescent87.lean)" = 2326329fab3cfc50d9eb96c3382fd2b3aca1cc5a
+          test "$(git hash-object Transfer87.lean)" = 2874fcde70b53d66e6516b8e3b3576caeb31bba0
+          test "$(git hash-object Pascal87.lean)" = abef81227e04f8cc07214cb6f4d68e30ff4b0202
+          : > "$RUNNER_TEMP/axioms.txt"
+          for module in OddCatalan87 PolyDescent87 Transfer87 Pascal87; do
+            lean --trust=0 -DwarningAsError=true -o "$module.olean" "$module.lean" | tee -a "$RUNNER_TEMP/axioms.txt"
+          done
           if grep -Eq 'sorryAx|native_decide|ofReduceBool' "$RUNNER_TEMP/axioms.txt"; then exit 1; fi
