@@ -1,0 +1,46 @@
+name: Agent133 exact four character parity
+on:
+  push:
+    branches: [ci/agent133]
+    paths:
+      - '.github/workflows/agent133-four-character.yml'
+      - 'problems/overpartition-missing-integer-dyadic/sims/hecke_four_character133.py'
+      - 'problems/overpartition-missing-integer-dyadic/sims/FourCharacter133.lean'
+permissions:
+  contents: read
+jobs:
+  exact-census-and-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/overpartition-missing-integer-dyadic/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact modular-symbol trace certificate
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          set -euxo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          python problems/overpartition-missing-integer-dyadic/sims/hecke_four_character133.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean kernel check and axiom audit
+        run: |
+          set -euxo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/overpartition-missing-integer-dyadic/sims/FourCharacter133.lean | tee "$RUNNER_TEMP/lean.log"
+          python3 -c 'import re,sys; s=open(sys.argv[1]).read(); rows=re.findall(r"depends on axioms: \[(.*?)\]",s); assert len(rows)==5,rows; allowed={"propext","Quot.sound"}; assert all(set(map(str.strip,r.split(","))) <= allowed for r in rows),rows; assert "sorryAx" not in s' "$RUNNER_TEMP/lean.log"
