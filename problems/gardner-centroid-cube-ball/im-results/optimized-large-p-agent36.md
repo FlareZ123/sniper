@@ -14,7 +14,7 @@ Put kappa_n=V(B^n) and L_n=kappa_n sqrt(n!)/2^n. The conditioning and cap argume
        [(1-delta/2)(1-epsilon)]^(-n)
        delta^(-n^2/p) (2/epsilon)^(n(n+1)/(2p)).       (1)
 
-Briefly: Gamma_p(C) is contained in C (volume <=2^n), and D_p(B)<=1 by Hadamard. Condition all n^2 cube-entry magnitudes to [1-delta], an event of probability delta^(n^2). Given the sign matrix S, multilinearity gives E(det X|S)=(1-delta/2)^n det S. Jensen and Lp monotonicity yield E|det S|^p >= (E det(S)^2)^(p/2)=(n!)^(p/2), using the signed-permutation expansion. For the ball, the opposite slabs 1-epsilon<=|X_1|<=1-epsilon/2 have combined normalized volume at least (epsilon/2)^((n+1)/2); its centroid-body radius is therefore at least (1-epsilon)(epsilon/2)^((n+1)/(2p)). Substitution gives (1).
+Briefly: Gamma_p(C) is contained in C (volume <=2^n), and D_p(B)<=1 by Hadamard. Condition all n^2 cube-entry magnitudes to [1-delta,1], an event of probability delta^(n^2). Given the sign matrix S, multilinearity gives E(det X|S)=(1-delta/2)^n det S. Jensen and Lp monotonicity yield E|det S|^p >= (E det(S)^2)^(p/2)=(n!)^(p/2), using the signed-permutation expansion. For the ball, the opposite slabs 1-epsilon<=|X_1|<=1-epsilon/2 have combined normalized volume at least (epsilon/2)^((n+1)/2); its centroid-body radius is therefore at least (1-epsilon)(epsilon/2)^((n+1)/(2p)). Substitution gives (1).
 
 ## 2. Improved radial factor
 
