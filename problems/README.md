@@ -433,7 +433,7 @@ Insert new rows directly after the last table row, with no intervening blank lin
 | [Torus queen independence numbers](torus-queen-independence/README.md) | Open for research | full-size criterion external; Q_3(5)=7 and Q_3(7)=19 independently reproduced |
 | [Traceability-code leading coefficients (Chen, §4)](traceability-leading-coefficients/README.md) | Open for research | Author-level rigorous partial resolution; independent mathematical review and scoped priority pending. No new distinct original-problem count. Explicit… |
 | [Transitive TF realization](transitive-tf-realization/README.md) | Open for research | general question open |
-| [Tree zero-forcing polynomial unimodality](zero-forcing-tree-unimodality/README.md) | Open for research | A99 general critical-deletion curvature theorem: all n≥L(L+1)−4 and all trees with ≤5 leaves; six-leaf CI pending. Radius-two/well-forced ULC (A29), length-three spider ULC (A17). Independent review and scoped priority pending. |
+| [Tree zero-forcing polynomial unimodality](zero-forcing-tree-unimodality/README.md) | Open for research | A99 general critical-deletion curvature theorem: all n≥L(L+1)−4 and all trees with ≤6 leaves; six-leaf local PASS, CI pending. Radius-two/well-forced ULC (A29), length-three spider ULC (A17). Independent review and scoped priority pending. |
 | [Triangle-free cubic (1,2)-domination](triangle-free-cubic-one-two-domination/README.md) | Open for research | square-factor and high-girth partial bounds |
 | [Triangular local locating-domination](triangular-local-locating-domination/README.md) | Open for research | Partial: improved density lower bound |
 | [Two-prime-qudit maximal magic](two-prime-qudit-magic/README.md) | Open for research | Open global inequality |
