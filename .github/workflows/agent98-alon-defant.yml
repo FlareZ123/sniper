@@ -1,0 +1,48 @@
+name: Agent 98 independent Alon-Defant Lean replay
+
+on:
+  push:
+    branches:
+      - ci/agent98
+    paths:
+      - 'problems/alon-defant-multipartite-irredundance/sims/RankSupport98.lean'
+      - '.github/workflows/agent98-alon-defant.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: problems/alon-defant-multipartite-irredundance
+      - name: Confirm exact pinned proof source
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/alon-defant-multipartite-irredundance/sims/RankSupport98.lean)" = 4eda80ea53857124bc8ec53c45cedac00eafcc59
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and independent checker
+        run: |
+          set -euo pipefail
+          lean --version
+          cp "problems/alon-defant-multipartite-irredundance/sims/RankSupport98.lean" "$RUNNER_TEMP/RankSupport98.lean"
+          cd "$RUNNER_TEMP"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o RankSupport98.olean RankSupport98.lean | tee ranksupport98.log
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' ranksupport98.log)" -eq 3
+          ! grep -Eq 'sorryAx|ofReduceBool|admit' ranksupport98.log
+          LEAN_PATH="$RUNNER_TEMP" leanchecker RankSupport98
