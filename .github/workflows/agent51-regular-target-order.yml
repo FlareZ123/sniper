@@ -7,6 +7,8 @@ on:
     paths:
       - 'problems/finite-induced-saturation-flip/sims/RegularSaturation51.lean'
       - 'problems/finite-induced-saturation-flip/sims/check_regular_saturation51.py'
+      - 'problems/finite-induced-saturation-flip/sims/c5_order8_exact_agent51.cpp'
+      - 'problems/finite-induced-saturation-flip/sims/count_degree34_order8_agent51.cpp'
       - '.github/workflows/agent51-regular-target-order.yml'
 
 jobs:
@@ -31,3 +33,15 @@ jobs:
 
       - name: Replay exact parameter regression
         run: python3 problems/finite-induced-saturation-flip/sims/check_regular_saturation51.py
+
+      - name: Compile exhaustive C5 order-eight search
+        run: g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/finite-induced-saturation-flip/sims/c5_order8_exact_agent51.cpp -o /tmp/c5_order8
+
+      - name: Exhaust all degree-3/4 order-eight graphs
+        run: /tmp/c5_order8
+
+      - name: Compile independent Gray-code count
+        run: g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/finite-induced-saturation-flip/sims/count_degree34_order8_agent51.cpp -o /tmp/count_degree34
+
+      - name: Verify the exact search-space count independently
+        run: /tmp/count_degree34
