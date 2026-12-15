@@ -1,6 +1,6 @@
 # Singleton DAG residue envelopes: shared unmatched profiles and sink extensions
 
-Agent 24, 2026-12-15. Issue #5366. **Conditional structural exclusion program**, not an unconditional solution of the minimum-order problem. The exact enumeration source is [hall_dag24.cpp](../sims/hall_dag24.cpp), initial frozen source commit da439a2a1d01df661903bb86663cd6584b19e895 (blob 0d90dbd6aa6c5815e6ac7be3dbbcd3e7267c7bc4). This note proves the soundness and coverage of the strengthened tests. **Completed q=7 result:** all 243668 canonical seven-DAG bases, including every triangle-containing mark profile, are excluded, conditional only on the stated geometry and (where used) absence of universal vertices. The q=8 census is still in progress at this writing. See the exact completed coverage below.
+Agent 24, 2026-12-15. Issue #5366. **Conditional structural exclusion program**, not an unconditional solution of the minimum-order problem. The exact enumeration source is [hall_dag24.cpp](../sims/hall_dag24.cpp), initial frozen source commit da439a2a1d01df661903bb86663cd6584b19e895 (blob 0d90dbd6aa6c5815e6ac7be3dbbcd3e7267c7bc4). This note proves the soundness and coverage of the strengthened tests. **Completed q=7 result:** all 243668 canonical seven-DAG bases, including every triangle-containing mark profile, are excluded, conditional only on the stated geometry and (where used) absence of universal vertices. **Completed q=8 result:** all 243668 canonical seven-DAG parents and their 128 sink extensions are excluded for K3 marks. Both singleton geometries are now closed. See the exact completed coverage below.
 
 ## Setting and inherited assumptions
 
@@ -96,3 +96,20 @@ Local frozen source and generated list have the hashes in §5. The 488 disjoint 
 Sorted concatenation of the exact 488 DONE records (chunks of length 500, with final shortened chunk in each of the four ranges): SHA-256 0f0b9fa1480a023e1aacf6fab654eb45e8d1b78ba91efab55dcb0b34245c9d08. The source recomputes every integer bound; the aggregate hash is an audit aid, not a proof premise.
 
 Combining this completed result with the prior triangle-free singleton exclusion: in the conditional r=12,q=7 geometry every saturating matching must have at least one forced row or a free SCC of size at least 2. No assertion is made for forced or larger SCC bases, or for the whole order-23 problem. The independent GitHub repeat is pending.
+
+
+## 7. Completed q=8 census (01:32:44 UTC)
+
+The 976 disjoint completed chunk logs cover every index of the seven-DAG parent list [0,243668), with no gaps, overlaps, early exits or OPEN lines. All 31,189,504 extensions (counted with parent multiplicity, before geometric rejection) are covered by the exact cut restriction, uniform residue envelope, and individual residue tests. Each extension of every canonical parent is represented. Every eight-vertex DAG is isomorphic to at least one such extension, by removing a sink.
+
+| Parent range | Parents closed in bulk | Children requiring individual test | Later geometric rejects | Stage 3 | Stage 4 | Stage 5 | Stage 6 | Stage 7 | Min positive gap |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [0,60917) | 53232 | 20896 | 0 | 3194 | 19467 | 25483 | 9732 | 3041 | 12 |
+| [60917,121834) | 53325 | 15205 | 0 | 4786 | 23379 | 23365 | 7493 | 1894 | 12 |
+| [121834,182751) | 52300 | 19325 | 0 | 6359 | 22198 | 21882 | 8179 | 2299 | 12 |
+| [182751,243668) | 51906 | 17219 | 0 | 6111 | 24681 | 21118 | 7373 | 1634 | 12 |
+| **Total** | **210763** | **72645** | **0** | **20450** | **89725** | **91848** | **32777** | **8868** | **12** |
+
+Stage counts refer to the final uniform-envelope partition stage for each parent, whether or not individual tests remained. Zero later geometric rejects is consistent with the exact upfront incoming-set restriction; it does not mean every initial extension meets the cut cap. All 72,645 individual children returned zero open profiles. Minimum integer separation gap 12. Sorted concatenation of the exact 976 DONE records (chunks of length 250, with final shortened chunk in each quarter): SHA-256 a23a547f87516ca492a327880d5bfd4b14a94df24f6a46578a3722e28b152434.
+
+**Combined theorem.** In either conditional r=12 geometry q in {7,8}, with the minimum-exterior hypothesis and no universal H-vertex, if a saturating matching has no forced row and only singleton free SCCs, the graph cannot have the target golden-ratio imaginary independence root. The present census supplies the triangle-containing mark cases; previously established triangle-free singleton results supply the other profiles. Consequently any surviving r=12,q=7/8 graph must have, for **every** saturating matching, a forced row or a free SCC of size at least 2. This is a genuine structural branch exclusion, not the exclusion of every r=12 graph. Forced and larger-SCC geometries remain open. Local full checks completed; independent CI repeat remains queued at this checkpoint.
