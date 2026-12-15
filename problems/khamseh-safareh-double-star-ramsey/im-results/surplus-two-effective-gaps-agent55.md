@@ -172,6 +172,65 @@ The [exact independent-size checker](../sims/surplus_two_isolates55.py) implemen
 
 Apply the lemma to alpha=y/s (permuting coordinates if necessary). Every tight projected positive row has the structural pair-sum condition and p.alpha=T/s>T, hence beta covers it. The caps 0<=beta_i<=1 hold since its total is <1. Because the projected constraint list is finite, a sufficiently short positive segment from y toward beta preserves all formerly slack constraints and all tight rows, while strictly decreasing cost: 149/150 < 1-16/2501 <= s. Lifting by the projection gives an active cover of lower cost, contrary to optimality. This excludes the entire Q=15 all-isolate case, independent of how many balanced or odd components occur. It is not a full Q=15 exclusion: repeated vertices on unbalanced larger sides allow pure homogeneous forms and destroy the pair-sum premise. The proof and exact certificate await independent mathematical review.
 
+
+## 7. Triangular active-row determinant certificate
+
+**Theorem 4.** Write O for the total number of vertices in nonbipartite tight-pair components, B for the sum of smaller-side sizes of bipartite components, p for the number of effective variables, b for the number of balanced bipartite components, and n=p+b. In every surviving 18-class minimum-support strict template:
+
+- Q=13 or 14 implies n>=5.
+- Q=15 implies n>=6 (thus b>=3), and O is either 3 or 5. There is at least one unbalanced bipartite component by section 6.
+
+These conclusions use full-support optimal extremality and the narrow cost window; no assumption on graph coloring beyond the covering reduction is added.
+
+### 7.1. Ordered row boxes and determinant denominator
+
+Choose a full-support extreme optimum of the original covering LP. All its coordinates are strictly between 0 and 1 (no singleton row; positivity and optimality suffice). Preserve all tight-pair equations; odd components are fixed at 1/2, each bipartite component has one free parameter, and each isolate has one. In every component orient the smaller **weight** as the parameter, and for a large isolate use its virtual complement. Normalize by two, giving variables y_i in (0,1], with complementary vertex weights 2-y_i on the normalized scale. Order the n variables by nondecreasing value, breaking ties arbitrarily. Define capacity c_i as the larger **cardinality** of the two sides, or 1 for an isolate. Balanced components have capacity their side size. These overbound every actual small-side multiplicity, even if a large isolate has no small-side vertex. Thus
+
+    sum c_i = B+E,  Q=2B+O,  E=18-Q.
+
+The affine pair-equation solution space has exactly n free coordinates. Extremality implies n independent remaining tight rows after substitution (otherwise a nonzero direction preserving every active row and the pair equations permits a small segment in both directions). Every nonpair tight row has at least three original vertices. It is either:
+- a positive row with coefficients in [0,c_i], RHS 2, using >=3 small vertices; or RHS 1, using >=2 small vertices and one odd-component vertex;
+- a comparison with coefficient -1 in some column j and RHS 0. The other coefficients are nonnegative, bounded by capacities, and zero after j; their sum is >=2. This is because a row containing the complementary weight 2-y_j must have all other positive vertex weights summing exactly to y_j, so each is strictly smaller than y_j. There cannot be two complementary large weights, nor both one such weight and an odd vertex, in a tight row of size >=3.
+
+Ties at normalized weight 1 cause no difficulty; a chosen large-side vertex of that weight is treated as a complement, and a chosen small-side vertex as a positive summand. Nonpair rows cannot include two such vertices plus another positive vertex. The normalized objective is an integer affine function of y: 2rho=Q+2 sum of large-oriented effective multiplicities + signed integral sum of d_i y_i. Cramer's rule for an independent square basis with determinant D therefore implies |D|>=157, since a positive deficit 2(8-rho)<=16/2501 must be an integral multiple of 1/|D|. If O=0, all right-hand sides are even, Q is even, and the same deficit is an even integral multiple of 1/|D|, hence |D|>=313.
+
+### 7.2. Exact finite determinant bounds
+
+For fixed ordered capacities, the determinant maximum over the union of the positive box and the triangular comparison boxes is attained at extreme rows: use separate affine linearity in each row, and maximize either sign. Extreme positive rows have entries 0 or c_i. Extreme comparison rows have -1 at the target, entries 0 or c_i before it, and zero afterwards. We may include comparison rows with fewer than two summands in this upper bound. Distinct nonzero rows suffice for nonsingular matrices. Enumerate all (n-1)-subsets of these extreme rows, compute the last-row cofactor vector a, and maximize the absolute dot product over the last row box by the formula
+
+    max over signs eps=+1,-1 of
+       max( sum_i max(0,eps*a_i*c_i),
+            max_j [sum_{i<j} max(0,eps*a_i*c_i) - eps*a_j] ).
+
+For each unordered positive capacity partition, enumerate every distinct order. Increasing capacities can only enlarge the row boxes, so bounds at total C also cover smaller totals. The [exact C++17 checker](../sims/surplus_two_triangular55.cpp) produces these maxima:
+
+| Total capacity C | n=3 | n=4 | n=5 |
+|---:|---:|---:|---:|
+| 9 | 63 | 102 | 168 |
+| 10 | 84 | 153 | not needed |
+| 11 | 112 | 216 | not needed |
+
+For n=5,C=9, the five partitions (1,1,1,1,5), (1,1,1,2,4), (1,1,1,3,3), (1,1,2,2,3), (1,2,2,2,2) give maxima 80,120,135,156,168, respectively.
+
+At Q=13, O is odd and >=3, so B<=5 and C<=10; n<=4 is impossible. At Q=14, if O=0 then C<=11 and the even-RHS determinant threshold 313 excludes n<=4. Otherwise O is even and >=4 (nonbipartite components have >=3 vertices), giving C<=9, also excluded.
+
+At Q=15, section 1 gives p=3 and d_i=1, with all effective weights <1/2. Since O>=3 odd, B<=6 and C<=9. For n<=5 only the exceptional capacity multiset (1,2,2,2,2) can have a large enough determinant. If C<9, padding a largest capacity to total 9 gives a nonexceptional partition, so this multiset can be taken exactly. The checker enumerates all actual integral rows of the two types with at least two summands. To reduce the search without losing any high-determinant matrix, fix one actual row of such a matrix and maximize the other n-1 rows over their boxes; by multilinearity some choice of extreme rows has determinant of absolute value >=157 with that fixed row. Therefore every actual row of any high-determinant basis belongs to the filtered set found from the cofactor enumeration. Enumerate all n-subsets of the filtered rows and retain |D|>=157. For every retained basis enumerate RHS=0 for comparisons, RHS=1 for positive rows of size >=2, and additionally RHS=2 for size >=3. Solve exactly by Cramer's rule and keep only positive, nondecreasing coordinates <=1. Test all three-element subsets for effective variables (an overapproximation of the valid role assignments). None has total s in [1-16/2501,1).
+
+The five orders of (1,2,2,2,2) yield respectively 0,0,6,13,130 high-determinant bases, and 0,0,24,52,504 RHS choices. All 149 bases and 580 choices pass the exclusion. The checker uses only bounded integer arithmetic, with matrix entries <=9, dimension <=5, and explicit cofactor formulas; even the crude permutation bound 5! 9^5 is safely within int64. Locally it compiles with -O3 -std=c++17 -Wall -Wextra -Werror and passes in under five seconds.
+
+### 7.3. Exclude O>=7 at Q=15
+
+If O>=7, then B<=4, C<=7. At least one unbalanced component is necessary by section 6, so there are at most three balanced components, i.e. n<=6. It remains n=6 and C<=7. Then the product of capacities is at most 2. Let k be the number of comparison rows in an independent active basis. We have k<=5, since a nonsingular homogeneous system alone cannot have a positive solution. Scale the columns by 1/c_i and expand each comparison row into its nonnegative part and its negative unit-vector term with coefficient -1/c_i. Each term choosing s unit vectors vanishes when their target columns repeat. Otherwise its absolute determinant is bounded by the maximum binary determinant D_(6-s), using the extremal-box argument on the remaining nonnegative matrix. The same checker independently verifies D_0,...,D_6=1,1,1,2,3,5,9 (binary exterior-product enumeration for sizes 2..6). For k<=4 the resulting bound is
+
+    |D| <= 2*(9+4*5+6*3+4*2+1)=112.
+
+For k=5 with a repeated target, the number of nonvanishing choices of each size is at most the coefficients of (1+2x)(1+x)^3, namely 1,5,9,7,2. Indeed the generating polynomial is the product over target columns of (1+m_j x), and splitting multiplicities increases its coefficients; the maximal repeated case has multiplicities 2,1,1,1. Thus |D|<=2*(9+5*5+9*3+7*2+2)=154. Finally if the five targets are distinct, they must be exactly columns 2..6 (the first cannot have earlier positive summands). Each variable is an integral nonnegative combination of earlier ones, hence a multiple of y_1. Successively eliminating the five unit target pivots leaves a one-variable coefficient in the last positive row bounded by
+
+    c_1 product_{j=2}^6 (1+c_j) <= 64.
+
+All three bounds are below 157, contradiction. This proves Theorem 4. No full Q15 or 18-class exclusion is yet claimed.
+
+
 ## Remaining work
 
-All remaining surplus-two cases have at least three effective variables. At Q=13 they must have a tight all-effective triple; at Q=14 a tight effective triple with repeated larger-side vertices is necessary; at Q=15 exactly three multiplicity-one effective variables remain, at least one from an unbalanced component, and section 5 forces a short row. The three-variable projected system cannot be bounded merely by copying the two-variable interval argument: for unrestricted nonnegative integral rows, e.g. (0,1,11),(1,4,0),(4,0,1) with RHS 1, the positive covering optimum has sum 88/177, within the required window for sigma*=1/2. Additional structural restrictions from actual comparison trees and repeated vertices are essential. Neither this note nor the preceding Q=12 exclusion resolves the full 18-class or unrestricted density problem. Independent review of the analytic proofs and exact arithmetic remains pending.
+All remaining surplus-two cases have at least three effective variables and satisfy Theorem 4's free-dimension and odd-component restrictions. At Q=13 they must have a tight all-effective triple; at Q=14 a tight effective triple with repeated larger-side vertices is necessary; at Q=15 exactly three multiplicity-one effective variables remain, at least one from an unbalanced component, at least three balanced components, and total odd-component size 3 or 5; section 5 forces a short row. The three-variable projected system cannot be bounded merely by copying the two-variable interval argument: for unrestricted nonnegative integral rows, e.g. (0,1,11),(1,4,0),(4,0,1) with RHS 1, the positive covering optimum has sum 88/177, within the required window for sigma*=1/2. Additional structural restrictions from actual comparison trees and repeated vertices are essential. Neither this note nor the preceding Q=12 exclusion resolves the full 18-class or unrestricted density problem. Independent review of the analytic proofs and exact arithmetic remains pending.
