@@ -1,0 +1,17 @@
+name: Agent96 analytic linear orbit window diagnostics
+on:
+  push:
+    branches:
+      - ci/agent96
+    paths:
+      - 'agents/agent96/research/zhai-next-orbit/check_linear_window96.py'
+      - '.github/workflows/agent96-zhai-linear-window.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 agents/agent96/research/zhai-next-orbit/check_linear_window96.py
