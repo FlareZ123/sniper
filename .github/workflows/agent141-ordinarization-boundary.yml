@@ -1,0 +1,55 @@
+name: Agent141 ordinarization point and boundary review
+on:
+  push:
+    branches:
+      - ci/agent141
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/cyrusian-kaplan-ordinarization-children
+      - name: Verify frozen review targets and exact new transfer arithmetic
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=problems/cyrusian-kaplan-ordinarization-children
+          test "$(git hash-object "$root/im-results/local-mass-gaussian-boundary-agent105.md")" = e776ec04fc0dd34be3ff83be79e439353d6e74ef
+          test "$(git hash-object "$root/im-results/prefactor-shooting-agent108.md")" = bece3e510eeb6f3a697d8cd8a214272428ccb05d
+          python3 "$root/sims/boundary_transfer_agent141.py"
+          python3 "$root/sims/prefactor_shooting_agent108.py"
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay 35 exact-pinned deterministic supporting declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          src=problems/cyrusian-kaplan-ordinarization-children/sims/OrdinarizationTail105.lean.gz
+          test "$(git hash-object "$src")" = a3dec3dfc6f979bdafbf076eeaa8d1d88cf90197
+          gzip -dc "$src" > "$RUNNER_TEMP/OrdinarizationTail105.lean"
+          test "$(git hash-object "$RUNNER_TEMP/OrdinarizationTail105.lean")" = 606ad339d8e108028e5b7c6bb9a31f21663f1aff
+          lean --trust=0 "$RUNNER_TEMP/OrdinarizationTail105.lean" | tee "$RUNNER_TEMP/lean.log"
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' "$RUNNER_TEMP/lean.log")" -eq 35
+          ! grep -E 'sorryAx|declaration uses .sorry.' "$RUNNER_TEMP/lean.log"
+          python3 - "$RUNNER_TEMP/lean.log" <<'PY'
+          import re,sys
+          s=open(sys.argv[1]).read()
+          for group in re.findall(r'depends on axioms: \[([^\]]*)\]',s):
+              assert set(x.strip() for x in group.split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'},group
+          print("35 AXIOM REPORTS PASS")
+          PY
