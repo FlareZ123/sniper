@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Independent finite regressions for the rank-two ordered-bundle/payment lemmas.
-
-This is deliberately separate from switch_rank26.py: it constructs literal
-coin bundles by an independent carry implementation and exhausts small
-inventories satisfying the proof's axis-survivor invariant.
-"""
+"""Independent finite regressions for rank-switch bundle/payment lemmas."""
 from fractions import Fraction
 from itertools import product
 
@@ -37,7 +32,6 @@ def pay(stock, units, threshold=6):
             for rank in bundle:
                 selected[rank] += 1
         return selected, True
-
     remaining = units
     if stock[0] and remaining >= 4:
         selected[0] = 1
@@ -88,12 +82,9 @@ def test_payment_and_axis_invariant():
         for tail in product(range(3), repeat=max_parent_rank - 1):
             for axis in (0, 1):
                 parent = (axis,) + tail
-                # A sole axis is the exact-Parikh exceptional case.
-                if axis and not any(tail):
+                if axis and not any(tail):  # sole-axis exact-Parikh case
                     continue
-                # If the axis remains with other roots, the induction
-                # invariant requires at least one rank-one parent.
-                if axis and tail[0] == 0:
+                if axis and tail[0] == 0:  # no rank-one survivor
                     continue
                 stock = expand(list(parent))
                 for units in range(int(mass_units(stock)) + 1):
@@ -107,6 +98,21 @@ def test_payment_and_axis_invariant():
                     if stock[0] and units < 4:
                         assert stock[1] - selected[1] >= 1
                     cases += 1
+    return cases
+
+
+def test_sole_axis_next_level():
+    # At bias t=1/4, relative to the sole a^k cylinder, B=0,1,2,3
+    # next-level words have weights 1,3,9,27 in quarter units.
+    cases = 0
+    for n0, n1, n2, n3 in product(range(2), range(5), range(2), range(2)):
+        if n0 + 3*n1 + 9*n2 + 27*n3 <= 4:
+            assert n2 == 0 and n3 == 0 and n1 <= 1
+            # At depth k+1, the sole axis expands to one rank-0
+            # coin (4 units) and one rank-1 coin (2 units).
+            assert 4*n0 + 2*n1 <= 6
+            cases += 1
+    assert cases == 3  # (no demand), (one rank-one), (pure-a + rank-one)
     return cases
 
 
@@ -125,6 +131,7 @@ def test_reflected_deletion():
 if __name__ == "__main__":
     a = test_ordered_bundle_prefixes()
     b = test_payment_and_axis_invariant()
-    c = test_reflected_deletion()
+    c = test_sole_axis_next_level()
+    d = test_reflected_deletion()
     print(f"PASS: {a} ordered-bundle profiles; {b} exact-payment cases; "
-          f"{c} reflected-deletion cases")
+          f"{c} sole-axis cases; {d} reflected-deletion cases")
