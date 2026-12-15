@@ -6,6 +6,8 @@ on:
     paths:
       - 'problems/imaginary-independence-root-minimum/sims/golden-shared-core-agent116.py'
       - 'problems/imaginary-independence-root-minimum/sims/golden-shared-core-agent116.b64'
+      - 'problems/imaginary-independence-root-minimum/sims/golden-shared-eight-agent116.py'
+      - 'problems/imaginary-independence-root-minimum/sims/golden-shared-eight-agent116.b64'
       - '.github/workflows/agent116-golden-shared-core.yml'
 permissions:
   contents: read
@@ -17,4 +19,6 @@ jobs:
       - uses: actions/checkout@v4
       - name: Replay frozen integer certificates
         working-directory: problems/imaginary-independence-root-minimum
-        run: python3 sims/golden-shared-core-agent116.py sims/golden-shared-core-agent116.b64
+        run: |
+          python3 sims/golden-shared-core-agent116.py sims/golden-shared-core-agent116.b64
+          python3 sims/golden-shared-eight-agent116.py sims/golden-shared-eight-agent116.b64
