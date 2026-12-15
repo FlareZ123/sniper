@@ -1,0 +1,28 @@
+name: Agent35 WOWII 395a independent finite graph certificate
+run-name: Agent35 WOWII 395a graph certificate ${{ github.sha }}
+on:
+  push:
+    branches: [ci/agent35]
+    paths:
+      - 'problems/wowii-395a-2domination-mode-matching/formal/WOWII395aReview35.lean'
+      - '.github/workflows/agent35-wowii395a-review.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel check arbitrary vertex selections and matching bounds
+        working-directory: problems/wowii-395a-2domination-mode-matching/formal
+        run: |
+          set -euo pipefail
+          lean --version
+          test "$(git hash-object WOWII395aReview35.lean)" = 4e932c0dbc79eb521eab22f4ecd83f1b6c2f8778
+          lean --trust=0 -DwarningAsError=true -o WOWII395aReview35.olean WOWII395aReview35.lean | tee axioms.txt
+          test "$(grep -c 'depends on axioms:' axioms.txt)" = 17
+          grep -Fx "'WOWII395aReview35.arbitrary_selection_disproof' depends on axioms: [propext, Classical.choice, Quot.sound]" axioms.txt
+          if grep -E 'sorryAx|ofReduceBool|Lean.trustCompiler' axioms.txt; then exit 1; fi
+          LEAN_PATH="$PWD" leanchecker --verbose WOWII395aReview35
