@@ -68,6 +68,57 @@ theorem colorPath_good (bads : List Color) (s t : Color) :
           · exact (choose2_avoids b s).2
           · exact ih (choose2 b s)
 
-end RelayPathColoring35
+/-- A proper path coloring from the greedy construction has one color per vertex. -/
+theorem colorPath_length (bads : List Color) (s t : Color) :
+    (colorPath bads s t).length = bads.length := by
+  induction bads generalizing s with
+  | nil => rfl
+  | cons b rest ih =>
+      cases rest with
+      | nil => rfl
+      | cons c bs => simp [colorPath, ih]
+
+/-- In a constant two-color list, every proper path coloring is forced to alternate. -/
+def Alternating : List Bool → Prop
+  | [] => True
+  | [_] => True
+  | x :: y :: xs => x != y ∧ Alternating (y :: xs)
+
+def alt : Nat → Bool → List Bool
+  | 0, _ => []
+  | n + 1, b => b :: alt n (!b)
+
+theorem alt_add_two (n : Nat) (b : Bool) :
+    alt (n + 2) b = b :: ((!b) :: alt n b) := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [alt]
+
+theorem alternating_eq_alt (xs : List Bool) (h : Alternating xs) :
+    ∃ b : Bool, xs = alt xs.length b := by
+  induction xs with
+  | nil => exact ⟨false, rfl⟩
+  | cons x xs ih =>
+      cases xs with
+      | nil => exact ⟨x, rfl⟩
+      | cons y ys =>
+          simp [Alternating] at h
+          rcases h with ⟨hxy, htail⟩
+          have hy : y = !x := by cases x <;> cases y <;> simp_all
+          obtain ⟨b, hb⟩ := ih htail
+          have hb0 : y = b := by
+            have hh := congrArg List.head? hb
+            simpa [alt] using hh
+          subst b
+          have htail' : ys = alt ys.length x := by
+            have hh := congrArg List.tail hb
+            simpa [alt, hy] using hh
+          refine ⟨x, ?_⟩
+          have hlen : (x :: y :: ys).length = ys.length + 2 := by simp
+          rw [hlen, alt_add_two, hy]
+          exact congrArg (fun z : List Bool => x :: ((!x) :: z)) htail'
 
 #print axioms RelayPathColoring35.colorPath_good
+#print axioms RelayPathColoring35.alternating_eq_alt
+
+end RelayPathColoring35
