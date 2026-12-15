@@ -33,6 +33,7 @@ The following committed scripts do not call the author's checker:
 - `sims/independent_level165_boundaries_agent1.py`: recurrence, sector projection, pair and triple grids.
 - `sims/independent_manin165_agent1.py`: independent exact Manin-symbol calculation using SymPy rational `DomainMatrix` RREF.
 - `sims/independent_level165_completion_agent1.py`: 127 parity checks, inherited level-33 boundaries, prime witnesses, and the odd signed window.
+- `sims/independent_norm_t17_agent1.py`: a separate direct norm-row enumeration at (t=17), cross-checked against the recurrence.
 
 Results:
 
