@@ -1,0 +1,43 @@
+name: Agent32 Dao multiple-point exact audit
+on:
+  push:
+    branches:
+      - ci/agent32
+    paths:
+      - '.github/workflows/agent32-dao-multiple-bmy.yml'
+      - 'problems/dao-four-cubes-membership/im-results/multiple-weighted-contact-agent16.md'
+      - 'problems/dao-four-cubes-membership/im-results/tangency-compensation-agent16.md'
+      - 'problems/dao-four-cubes-membership/im-results/quartic-arbitrary-contact-agent50.md'
+      - 'problems/dao-four-cubes-membership/sims/DaoMultipleBmy16.lean'
+      - 'problems/dao-four-cubes-membership/sims/check_multiple_bmy16.py'
+      - 'problems/dao-four-cubes-membership/sims/audit_multiple_bmy_agent32.py'
+      - 'problems/dao-four-cubes-membership/sims/dao_arbitrary_contact50.py'
+      - 'agents/agent32/.lease.json'
+permissions:
+  contents: read
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay original exact contact engine
+        run: |
+          python problems/dao-four-cubes-membership/sims/check_multiple_bmy16.py
+      - name: Independently rederive scalar inequalities
+        run: |
+          python problems/dao-four-cubes-membership/sims/audit_multiple_bmy_agent32.py
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check strict scalar Lean declarations
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/dao-four-cubes-membership/sims/DaoMultipleBmy16.lean
