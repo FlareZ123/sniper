@@ -1,0 +1,36 @@
+name: Agent38 guarded prepared checkpoint
+run-name: Agent38 publish exact 4bb261e312e20d72bf91e7e24082868e221d9d2f
+on:
+  push:
+    branches:
+      - ci/agent38
+    paths:
+      - '.github/workflows/agent38-publish-prepared.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent38'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '4bb261e312e20d72bf91e7e24082868e221d9d2f'
+          AGENT: 'agent38'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent38-d1-2026-12-15T01:33:08.297Z-independent-3b9e'
+          CLAIMED_AT: '2026-12-15T01:33:08.297Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
