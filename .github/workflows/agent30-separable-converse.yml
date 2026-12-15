@@ -1,0 +1,41 @@
+name: Agent30 full separable converse Lean replay
+on:
+  push:
+    branches: [ci/agent30]
+    paths:
+      - '.github/workflows/agent30-separable-converse.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/mcnamara-steingrimsson-diminution/im-results/DiminutionAgent3.lean'
+      - 'problems/mcnamara-steingrimsson-diminution/im-results/SeparableConverse30.lean'
+      - 'problems/mcnamara-steingrimsson-diminution/im-results/SeparableExact30.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/mcnamara-steingrimsson-diminution/im-results
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict exact-source elaboration, axiom checks and kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/mcnamara-steingrimsson-diminution/im-results/DiminutionAgent3.lean')" = dd4212201f6e41f002c1f25972b2b2d3a3965bfb
+          test "$(git hash-object 'problems/mcnamara-steingrimsson-diminution/im-results/SeparableConverse30.lean')" = 99de8c46cd8c049f3c9861463de49d8cd2b77733
+          test "$(git hash-object 'problems/mcnamara-steingrimsson-diminution/im-results/SeparableExact30.lean')" = a706412f11d3dd30d01e4b238e81f6b6ce900cce
+          cd problems/mcnamara-steingrimsson-diminution/im-results
+          export LEAN_PATH="$PWD"
+          lean --version
+          for m in DiminutionAgent3 SeparableConverse30 SeparableExact30; do
+            lean --error=hasSorry -DwarningAsError=true -o "$m.olean" "$m.lean" | tee "$m.log"
+            leanchecker --verbose "$m"
+          done
+          grep -Fx "'Diminution.word_diminution' depends on axioms: [propext, Classical.choice, Quot.sound]" DiminutionAgent3.log
+          grep -Fx "'Diminution.Agent30.word_separable_converse' depends on axioms: [propext, Classical.choice, Quot.sound]" SeparableExact30.log
+          grep -Fx "'Diminution.Agent30.convex_standard_values' depends on axioms: [propext, Quot.sound]" SeparableExact30.log
