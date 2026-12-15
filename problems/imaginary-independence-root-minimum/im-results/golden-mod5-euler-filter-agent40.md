@@ -59,23 +59,25 @@ The \(d2^{d-1}\) term is interpreted as zero at \(d=0\). Terms with \(d\ge2\) va
 
 For the two remaining geometries \((|K|,|Q|,|Z|)=(12,7,4)\) and \((12,8,3)\), this requires at most \(2^8\cdot2^4=4096\) pairs \((A,T)\). It is therefore a cheap exact prefilter for candidate generation and an independent cross-check of coefficient engines.
 
-## Explicit targets in the independent-mark subcase
+## Explicit targets after removing the two shore simplices
 
-When \(Z\) is independent, write \(h=|Z|\) and let \(m(A,B)\) be the number of marks adjacent to every vertex of a nonempty cross-shore biclique \(A\times B\subseteq E\). The mixed contribution is
+Define the entire non-shore contribution by
 \[
-M(x)=\sum_{A,B\ne\varnothing,\ A\times B\subseteq E}
-x^{|A|+|B|}(1+m(A,B)x).
+M(x)=P_H(x)-\big((1+x)^{12}+(1+x)^q-1\big).
 \]
-The pure contribution is \((1+x)^{12}+(1+x)^q+h x\). Hence the four mod-5 conditions force the following exact mixed-signature targets:
+Thus \(M\) includes every clique not wholly contained in \(K\) or wholly contained in \(Q\): mixed \(K\)-\(Q\) cliques, mark-only cliques, and all cliques involving marks. This definition does not assume that \(Z\) is independent.
+
+If \(f\mid P_H\), the four congruences above force
 \[
 (M(1),M(-1),M'(1),M'(-1))\equiv
 \begin{cases}
-(2,4,2,1) & (q,h)=(7,4),\\
-(0,3,2,2) & (q,h)=(8,3),
+(2,1,1,0) & q=7,\\
+(4,1,0,0) & q=8,
 \end{cases}\pmod5.
 \]
-These are useful compact constraints for the paired-mark model: each biclique contributes only through its size and its common-mark count. They are still necessary congruences, not a branch exclusion.
-\n## Formal and executable artifacts
+These targets follow by evaluating the removed shore polynomial. They are necessary integer congruences, not an exclusion of either branch. In the independent-mark subcase, \(M\) can additionally be decomposed into the base cross-biclique contribution and the individual mark-link polynomials \(xP_{H[N(z)]}(x)\); this keeps the mark-only and one-shore cliques that a biclique-only sum would miss.
+
+## Formal and executable artifacts
 
 - `sims/GoldenMod5FilterAgent40.lean` proves the mod-5 implication from zero residue in \(\mathbb Z[x]/(f)\), using the explicit multiplication-by-\(x\) recurrence. It also checks the quartic action relation and reports the theorem's axiom dependencies.
 - `sims/golden_mod5_filter_agent40.py` implements both the full two-shore clique-polynomial census and the four direct evaluations. Its self-test compares the shore decomposition against an independent exhaustive vertex-subset oracle on small graphs, tests random multiples of \(f\), and checks that the direct four-signature computation agrees with coefficient evaluation.
