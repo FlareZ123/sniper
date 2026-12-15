@@ -26,6 +26,10 @@ For every n≥2, let P_n be the n-vertex path and put k=n−1. Then
 \]
 Thus no function g:ℕ→ℕ, even an arbitrary finite-valued function, can bound the two-sided directed weak parameter in terms of the one-sided graph parameter for all G,k. This disproves the joint assertion of Problem 3.5 and its weak factor-two inequality (already on P_4).
 
+## Bounded-feedback-vertex-set strengthening
+
+Agent 23's [companion theorem](im-results/feedback-vertex-set-agent23.md) shows that if G has a feedback vertex set of size t, then its one-sided directed weak parameter is at most t+1 for every radius, for every orientation. At the same time, a diametral path forces the two-sided parameter at radius diam(G) to be at least ceil(log2(diam(G)+2)). Thus the obstruction persists on every fixed-feedback-vertex-number graph class with unbounded diameter, not only on forests or paths. This is a companion result, not a second original-problem count; independent reconstruction and source-definition review remain pending.
+
 ## Proof
 
 For an ordering σ, let W^k_σ(y) be the ordinary undirected weakly k-reachable set: x belongs iff dist(x,y)≤k and x is the σ-least vertex on the unique x–y path. Set
