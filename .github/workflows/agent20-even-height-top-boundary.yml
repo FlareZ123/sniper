@@ -1,0 +1,26 @@
+name: Agent20 even-height top-boundary Lean check
+on:
+  push:
+    branches: [ci/agent20]
+    paths:
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/EvenHeightTopBoundary20.lean'
+      - '.github/workflows/agent20-even-height-top-boundary.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/sophie-taeuber-arp-perfect-partitions/sims/EvenHeightTopBoundary20.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check exact identities and integer closure
+        working-directory: problems/sophie-taeuber-arp-perfect-partitions/sims
+        run: |
+          lean --trust=0 --error=hasSorry -o EvenHeightTopBoundary20.olean EvenHeightTopBoundary20.lean
+          LEAN_PATH="$PWD" leanchecker --verbose EvenHeightTopBoundary20
