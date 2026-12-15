@@ -1,0 +1,15 @@
+name: Agent17 exact quartet moment replay
+on:
+  push:
+    branches:
+      - ci/agent17
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay literal parity systems and moment identities
+        run: python3 problems/sikora-kuc-tournament-parity/sims/check_quartet_moment17.py
