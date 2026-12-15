@@ -1,0 +1,32 @@
+name: Agent116 J20 high-excess exact screen
+on:
+  push:
+    branches:
+      - ci/agent116
+    paths:
+      - '.github/workflows/agent116-j20-high.yml'
+      - 'problems/affine-partition-singletons/sims/verify_j20_high_agent116.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy
+      - name: Replay exact integer screens
+        working-directory: problems/affine-partition-singletons/sims/
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object verify_j20_high_agent116.py)" = 38280166ff863035c80c5b2908a6efc60d8e413a
+          test "$(git hash-object verify_j18_high_agent142.py)" = ec36da9c76578de6e93c6b615e03e812ca4a2545
+          test "$(git hash-object Dual204Excess57.py)" = 0728ab12ca9e75c7f5e48c5a479b49c885ed212b
+          test "$(git hash-object dual204_global10_cert57.json)" = be7c3ef176199ac2e590fa2d2e6a306c34acba24
+          test "$(git hash-object dual204_j14_cuts104.json.gz.b64)" = 7097c2412629412368bec2cf4a67d22d250926e4
+          test "$(git hash-object dual204_j16_cuts104.json.gz.b64)" = 785aae5359c186e406789001a03ed4a6a53c3ade
+          test "$(git hash-object dual204_j18_cuts142.json.gz.b64)" = 7440b62bb70ddea975f6911e21cee4370479b587
+          python -u verify_j20_high_agent116.py
