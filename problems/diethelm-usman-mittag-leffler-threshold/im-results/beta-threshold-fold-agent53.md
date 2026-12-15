@@ -204,3 +204,30 @@ The second bracket is nonnegative for t≥1: with z=-log w≥0, the log of the r
 since a<2. The possibly negative first term is uniformly bounded in absolute value after integration by O(e^(-t/2)). Indeed |A-C|≤π(a-1), both powers of w are uniformly bounded on [1/2,1], and w^(1/a)≥1/2. With δ=a-1, D(w)≥(1-w)^2+2δ², using 1+cos(πa)=2 sin²(πδ/2)≥2δ² and 2w≥1. The integral of δ/((1-w)^2+2δ²) over [1/2,1] is bounded by the fixed integral over the positive half-line after scaling. This controls the cancellation near the degenerating denominator rather than bounding the two divergent unsigned pieces separately.
 
 The whole cut is therefore ≥c t^(b-(1+δ0)-1)-C' e^(-t/2), uniformly, and the pole is uniformly O(e^(-t/2)). Polynomial dominance yields strict positivity for all sufficiently large t, with a threshold independent of a near 1. Compact-interval and small-t continuity complete global positivity. Thus b_*(a)<b eventually for each b∈(1,3/2). Since b_*(a)>a>1, letting b decrease to 1 proves lim_(a↓1)b_*(a)=1. Together with §5 and strict comparison, this establishes the complete monotone continuous endpoint-to-endpoint boundary.
+
+
+## 8. Quantitative endpoint slope bounds
+
+The monotonic quotient and endpoint limit immediately imply b_*(a)<3a/2 for all a<2. A complementary explicit bound follows from the first undamped double root:
+\[
+ \frac32\le\liminf_{a\uparrow2}\frac{3-b_*(a)}{2-a}
+ \le\limsup_{a\uparrow2}\frac{3-b_*(a)}{2-a}
+ \le 1+\frac{\pi\,\mathrm{Si}(2\pi)}{\mathrm{Cin}(2\pi)},
+\]
+where Si(T)=∫_0^T sin(u)/u du and Cin(T)=∫_0^T(1-cos(u))/u du. No assertion that this upper bound is sharp is made.
+
+For clarity let f(a,b,t)=t^(b-1)E_(a,b)(-t^a), T=2π. At (a,b)=(2,3) one has f=1-cos(t). By the fractional integral derivative identity at its zero T,
+\[
+ f_b(2,3,T)=\int_0^T(1-\cos u)/u\,du=\mathrm{Cin}(T)>0 .
+\]
+The a derivative is the negative order derivative of the fractional integral of h(t)=1-cos(t)-(t/2)sin(t). Indeed the Laplace transform of h is 1/[s(1+s²)^2], equivalently h has the absolutely convergent series Σ_(j≥0)(-1)^j(j+1)t^(2j+4)/Γ(2j+5). Differentiating I^η h at η=0 termwise and comparing the a derivative of the defining f series at (2,3) yields the stated minus sign (set k=j+1 in the f series). Both differentiated series converge locally uniformly for positive t and small parameter neighborhoods. Since h(T)=0, h is smooth and h(T-u)=O(u), the same integral derivative identity gives
+\[
+ f_a(2,3,T)=-\int_0^T h(T-u)/u\,du
+ =-\mathrm{Cin}(T)-(T/2)\mathrm{Si}(T)
+\]
+using sin(T-u)=-sin u and ∫_0^T sin u du=0. Let ε=2-a, δ=3-b_*(a); both tend to zero. Nonnegativity of the threshold function at T and its ordinary first-order parameter expansion give
+\[
+ 0\le \epsilon[\mathrm{Cin}(T)+(T/2)\mathrm{Si}(T)]
+ -\delta\,\mathrm{Cin}(T)+o(\epsilon+\delta).
+\]
+Since Cin(T)>0, this implies the claimed limsup bound without assuming δ=O(ε) beforehand. The lower bound δ>3ε/2 is the strict global quotient comparison. The same calculation gives a family of upper bounds with T=2πk for each fixed positive integer k. Determining the exact limiting slope would additionally require uniform control of all tangencies as a→2; that is left open.
