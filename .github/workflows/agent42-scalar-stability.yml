@@ -1,0 +1,44 @@
+name: Agent42 scalar-product dimension six frontier
+on:
+  push:
+    branches: [ci/agent42]
+    paths:
+      - '.github/workflows/agent42-scalar-stability.yml'
+      - 'problems/binary-scalar-products-stability/sims/scalar_frontier42.cpp'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/binary-scalar-products-stability/sims/
+      - name: Exhaustive cardinality frontier and exact witnesses
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object problems/binary-scalar-products-stability/sims/scalar_frontier42.cpp)" = 17f49f89abec582dabf1bf1b94137dc506aee6ca
+          g++ -O3 -march=native -std=c++20 problems/binary-scalar-products-stability/sims/scalar_frontier42.cpp -o /tmp/frontier
+          /tmp/frontier > /tmp/frontier.txt 2> /tmp/frontier.log
+          tail -10 /tmp/frontier.log
+          cat /tmp/frontier.txt
+          echo '912e59679708a82d0cb2f09f3d2025151cb96b3dcd2aac224263360731971882  /tmp/frontier.txt' | sha256sum -c
+          python3 - <<'PY'
+          expected=[(12,25),(13,24),(14,21),(15,20),(16,19),(17,19)]
+          observed=[]
+          for line in open('/tmp/frontier.txt'):
+              tag,n,m,x,y,*basis=line.split()
+              n,m=int(n),int(m)
+              assert tag=='FRONTIER' and list(map(int,basis))==[1,2,4,8,16,32]
+              X=[i for i in range(64) if int(x,16)>>i&1]
+              Y=[i for i in range(64) if int(y,16)>>i&1]
+              assert len(X)==n and len(Y)==m
+              assert all(1<<j in X and 1<<j in Y for j in range(6))
+              assert all((u&v).bit_count()<=1 for u in X for v in Y)
+              observed.append((n,m))
+          assert observed==expected
+          assert max((n+1)*(m+1) for n,m in observed)==360
+          print("PASS exact dimension-six frontier, sharp product 360, basic square order 17")
+          PY
