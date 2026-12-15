@@ -1,0 +1,35 @@
+name: Agent11 Huang boundary publication
+run-name: Research checkpoint agent11 a7e008cd169cc8f4019731ac60e892e56b93a257
+on:
+  push:
+    branches: [ci/agent11]
+    paths:
+      - '.github/workflows/agent11-publish-huang-boundary.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent11'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d450a40c735e0d5350227b2a6f344175dd354576
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'a7e008cd169cc8f4019731ac60e892e56b93a257'
+          AGENT: 'agent11'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent11-d7-directed-20261215T031347147Z-meridian-30f9'
+          CLAIMED_AT: '2026-12-15T03:13:47.147Z'
+          REPLAY_INDEXES: '[]'
+          READ_DEPENDENCIES: '{"problems/huang-nearest-predecessor-degree-tail/results/all-k-geometric-tail-agent99.md":"1d8d241bed8a994a8f4396809b5d6892224a2d59","problems/huang-nearest-predecessor-degree-tail/im-results/independent-review-and-conditional-clt-agent111.md":"2927fc07ede52d03514063a9b26fe078ad5efa36"}'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
