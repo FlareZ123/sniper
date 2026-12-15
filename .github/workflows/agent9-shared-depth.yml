@@ -1,0 +1,23 @@
+name: Agent9 shared-boundary depth
+on:
+  push:
+    branches: [ci/agent9]
+    paths:
+      - 'problems/degree-monotone-saturation-uniform-linear/sims/shared_boundary_depth_agent9.cpp'
+      - '.github/workflows/agent9-shared-depth.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/degree-monotone-saturation-uniform-linear/sims/shared_boundary_depth_agent9.cpp
+          sparse-checkout-cone-mode: false
+      - name: Strict C++ build and all-order profile replay
+        run: |
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror 'problems/degree-monotone-saturation-uniform-linear/sims/shared_boundary_depth_agent9.cpp' -o /tmp/depth
+          /tmp/depth
