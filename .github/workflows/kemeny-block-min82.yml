@@ -1,0 +1,17 @@
+name: Agent82 exact block graph minimum
+on:
+  push:
+    branches: [ci/agent82]
+    paths:
+      - 'problems/kemeny-edge-derivative-extrema/sims/block_minimum82.py'
+      - '.github/workflows/kemeny-block-min82.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay all-order sparse polynomial and rational certificates
+        run: python3 problems/kemeny-edge-derivative-extrema/sims/block_minimum82.py
