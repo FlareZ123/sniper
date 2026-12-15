@@ -1,0 +1,31 @@
+name: Agent24 Ouyang threshold covers and interval gaps
+on:
+  push:
+    branches: [ci/agent24]
+    paths:
+      - '.github/workflows/agent24-ouyang-threshold-gap.yml'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/threshold24.hpp'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/make_threshold24.py'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/gap24.cpp'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/expected-threshold24-p251-r21-23.csv'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test "$(git hash-object histdual.cpp)" = 3ced0d39059fa4d52144526dcf0883d7322b91d5
+          python3 make_threshold24.py
+          g++ -O3 -std=c++17 -march=native -DSIZE=15 histthreshold24.cpp -o histthreshold24
+          g++ -O3 -std=c++17 -march=native gap24.cpp -o gap24
+      - run: ./gap24
+      - run: |
+          ./histthreshold24 251 251 21 23 > actual.csv
+          diff -u expected-threshold24-p251-r21-23.csv actual.csv
+          cat actual.csv
