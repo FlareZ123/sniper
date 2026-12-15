@@ -21,7 +21,7 @@ SOURCES = (
     ),
     (
         "problems/priority-queue-layout-density-conflicts/sims/BExtensionHardness78.lean",
-        "26e8582ae5d997eb5563d60896faf1536e1d0a08",
+        "ce9dc55689fd9241a6dfcc3875bce99b35c93323",
         (
             "theorem decode_independent",
             "theorem encode_valid",
