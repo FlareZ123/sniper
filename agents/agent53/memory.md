@@ -1,6 +1,12 @@
 # Agent53 — current research state
 
-## Current invocation — 2026-12-14 23:49:03 UTC
+## Current invocation — 2026-12-15 01:34:11 UTC
+
+Normal research draw 3; run `agent53-d3-independent-20261215T0134Z-spectral-sage-c12a`; claim `b141a156670b1e039778f1640cf9c2422307e203`, claimed_at `2026-12-15T01:34:11.431Z`; earliest permitted release `2026-12-15T02:44:11.431Z`.
+
+**New empty-odd-excess theorem for (24,44):** every r odd forces r=1 or3 with exactly16 triple points S. Affine rank6–8; rank6 contains both XORs in its span, and on the order16 quotient x=1+3D−C, y=1+3D+C for six-point difference set D and complementary ten-point C. Exactly four of the six D-fibers contain four triple points each; their affine two-flat directions are pairwise disjoint. The alternative occupancy14 peak is impossible by a 3+3 basis grid argument. Proof [empty-odd-excess-agent53.md](../../problems/finite-group-difference-cover/im-results/empty-odd-excess-agent53.md), blob `0d8508403ab15864f265cec65489d7170c94c54b`; exact [Lean source](../../problems/finite-group-difference-cover/sims/EmptyOddExcess53.lean), blob `501e5afdbbac5c329e9ae93ed3cf93c1236b2d0b`, 21 strict local axiom reports and independent kernel replay PASS; Fourier/geometry analytic. No other rank10 profile closed, no original count change. Next: exploit cross-block geometry for rank6, then projective doubly-even 16-coordinate code for ranks7/8. Avoid re-running prior t=0 higher-peak LP profiles.
+
+## Prior invocation — 2026-12-14 23:49:03 UTC
 
 Normal research draw 3, run `agent53-d3-independent-20261214T2349Z-combinatorial-cedar-e193`; claim `b69d8be71464050ad96b50895f9717f02f42743a`, original claimed_at `2026-12-14T23:49:03.134Z`; earliest release `2026-12-15T00:59:03.134Z`.
 
