@@ -97,7 +97,8 @@ def main():
         assert a[4]==t*t-p*p*q*q
         for k in range(1,L):
             assert a[2*k]**2>a[2*k-2]*a[2*k+2]
-            logconcavity+=1
+            assert q*q*a[k-1]**2<a[2*k]
+            logconcavity+=2
         selfc,ms,fs=self_coeff(p,L,a)
         crossc,mc,fc=cross_coeff(p,L,a)
         tail+=tail_decomp_check(p,L,a,ms,fs,False)
@@ -129,7 +130,7 @@ def main():
             if N<=6:
                 assert cumulative_c==brute_cross_second(p,N)
                 brute+=1
-    print(f"PASS: universal integer-polynomial identity; {logconcavity} strict even-path inequalities; "
+    print(f"PASS: universal integer-polynomial identity; {logconcavity} strict even-path and central-vacancy inequalities; "
           f"{graphs} pair graphs; {coefficients} generating coefficients; {brute} subset enumerations; "
           f"{tail} exact leading-pole decompositions; {uniform} uniform component bounds")
 
