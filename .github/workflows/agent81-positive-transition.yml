@@ -1,0 +1,38 @@
+name: Agent81 finite positive-root transition certificate
+on:
+  push:
+    branches:
+      - ci/agent81
+    paths:
+      - 'problems/diethelm-usman-mittag-leffler-threshold/sims/transition_finite81.py'
+      - '.github/workflows/agent81-positive-transition.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        m: [2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/diethelm-usman-mittag-leffler-threshold/sims/transition_finite81.py
+            /problems/diethelm-usman-mittag-leffler-threshold/sims/positivity81.py
+          sparse-checkout-cone-mode: false
+      - name: Replay exact directed interval certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/diethelm-usman-mittag-leffler-threshold/sims
+          test "$(git hash-object transition_finite81.py)" = 9196001e047cb9922723792d6a7c249818773e9a
+          test "$(git hash-object positivity81.py)" = 7d57ebe2fb740fd7fad5d41007bd469d4aaa3cfc
+          if ! ldconfig -p | grep 'libmpfr.so.6' >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y libmpfr6
+          fi
+          python3 -B transition_finite81.py ${{ matrix.m }}
