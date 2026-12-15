@@ -1,0 +1,40 @@
+name: Agent102 HAMP h16 all-order persistence
+on:
+  push:
+    branches: [ci/agent102]
+    paths:
+      - 'problems/random-sumset-fringe-tail/sims/hamp_patterns_agent102.cpp'
+      - 'problems/random-sumset-fringe-tail/sims/hamp_gf_agent102.py'
+      - 'problems/random-sumset-fringe-tail/sims/hamp_persistence16_verify_agent102.py'
+      - '.github/workflows/agent102-hamp-persistence16.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/random-sumset-fringe-tail/sims/hamp_patterns_agent102.cpp
+            problems/random-sumset-fringe-tail/sims/hamp_gf_agent102.py
+            problems/random-sumset-fringe-tail/sims/hamp_persistence16_verify_agent102.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Exact cone census and GF certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          S="$GITHUB_WORKSPACE/problems/random-sumset-fringe-tail/sims"
+          test "$(git hash-object "$S/hamp_patterns_agent102.cpp")" = 69b0acdaf51b8d2c205dda97c47d2ff33b5240b9
+          test "$(git hash-object "$S/hamp_gf_agent102.py")" = 4c0b502d509eee2c52f97098a61da16b12244a39
+          test "$(git hash-object "$S/hamp_persistence16_verify_agent102.py")" = 24c83f5ee817a6deb681668ffdd6fc05a2820157
+          mkdir -p "$RUNNER_TEMP/hamp102"
+          cd "$RUNNER_TEMP/hamp102"
+          g++ -std=c++20 -O3 -fopenmp "$S/hamp_patterns_agent102.cpp" -o patterns
+          for h in 15 16 17; do
+            OMP_NUM_THREADS=4 ./patterns "$h" "h$h.cones"
+            python3 "$S/hamp_gf_agent102.py" "$h" "h$h.cones"
+          done
+          python3 "$S/hamp_persistence16_verify_agent102.py"
