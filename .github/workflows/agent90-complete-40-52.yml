@@ -1,0 +1,23 @@
+name: Agent90 complete rank11 40-52 certificates
+on:
+  push:
+    branches: [ci/agent90]
+    paths:
+      - '.github/workflows/agent90-complete-40-52.yml'
+      - 'problems/finite-group-difference-cover/sims/peak_energy_agent90.py'
+      - 'problems/finite-group-difference-cover/sims/weighted16_min2_agent90.py'
+      - 'problems/finite-group-difference-cover/sims/twenty_point_agent90.py'
+permissions:
+  contents: read
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay all new rank11 arithmetic certificates
+        run: |
+          cd problems/finite-group-difference-cover/sims
+          python3 peak_energy_agent90.py
+          python3 weighted16_min2_agent90.py
+          python3 twenty_point_agent90.py
