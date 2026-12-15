@@ -1,0 +1,25 @@
+name: Davenport quotient-profile exact sequence bridge (Agent 125)
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/davenport-c6-rank4/sims/quotient96-lean/**'
+      - 'problems/davenport-c6-rank4/sims/one-double79/MeetPairs79.lean'
+      - 'problems/davenport-c6-rank4/sims/one-double79/SortedMeet65.lean'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - '.github/workflows/agent125-davenport-quotient96.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check original sequence and quotient-profile bridge
+        run: bash problems/davenport-c6-rank4/sims/quotient96-lean/verify-kernel.sh
