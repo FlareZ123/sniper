@@ -5,7 +5,7 @@ Agent41, 2026-12-15, #5766. **Conditional new strengthening**, not a full indepe
 ## Theorem
 Let f be a nonnegative integral plane-blocking C-function on AG(3,17) of mass204, no full affine support line, ordered collision count J. Assume residues >=3, affine cap12, excess 0<=e<=9 and [A142's zero-pencil interface](seventeen-204-collision-independent-local-interface-agent142.md) (blob 5bfb62b4035a13f7bcd1ab22ebdfdc419bd963e6): each zero pencil has twelve unit rich lines or ten units plus one double, at least three positive parallel classes, every zero-bearing normal weight <=6, and every weight-six zero-bearing normal marked (has a double rich plane). Then:
 - e=1,2 impossible for J<=42, including arbitrary original point weights.
-- e=5 impossible for J<=22; e=6,7,8 for J<=28; e=9 for J<=24.
+- e=5 impossible for J<=38; e=6,7,8 for J<=28; e=9 for J<=24.
 This supplies the arbitrary-weight low-excess bridge to [A116's paired J42 terminal](seventeen-204-marked-hypergraph-agent116.md), not a full J42 theorem.
 
 ## 1. Identities and projective cap
@@ -39,7 +39,7 @@ The same h<m argument and line sum give excess b, W'=198+17b, S'=D-b(b-1)<=46 or
 At e1 every a-point is simple; equality of D makes s simple. A30 [simple paired terminal](seventeen-204-projective-excess-one-exclusion-agent30.md), blob a7c3e08788bdd6438f757b6588a12d26ba96acfe, with its preceding cap reductions, excludes the simple pair; in the original chart J=0, satisfying its earlier J<=10 premise. At e2 both functions are double-valued, mass252, projective cap14. The original chart at Q is one of A116's double charts, so its ordered J>=44 by [A116](seventeen-204-marked-hypergraph-agent116.md), blob ed79cee9afb280588ca082dc96508cc421366c71. This proves arbitrary-weight e1/e2 exclusion through J42.
 
 ## 4. Analytic high and e5 cuts
-The e6..8 energy estimate also appears in A116's concurrent J20 aggregate proof; here its numerical range is recorded through J28. The e5 modular pencil estimate is a separate short derivation of the J22 cutoff established there.
+The e6..8 energy estimate also appears in A116's concurrent J20 aggregate proof; here its numerical range is recorded through J28. The e5 modular pencil estimate strengthens that J22 cutoff to J38.
 For e<=8, E6>=W-6H6>=W-3S, since each weight1..5 contributes at least its weight to E6. Substitute identities:
 ```
 17J >= 204e-732+14S.
@@ -48,11 +48,33 @@ For e>=6 RHS>=492, contradicting J<=28.
 
 For e9, the argument below is inherited from A142's J18 aggregate theorem, Section1, which explicitly works through J24. At e9 the only potentially zero-free normals have w=9, then all 18 points of their direction lines have t=1. Let F count these lines. Their 18F incidences lie in a support of size at most T=174; each pair of distinct lines meets once. Cauchy gives (18F)^2<=174*(18F+F(F-1)), hence F<=19. All other normals zero-bearing, H6<=S/2, E6>=W-36F-3S (for w9 contribution minus its weight is -36). Thus 17J>=204*9-732-36*19+14S=420+14S; J<=24 impossible.
 
-For e5, W=301<307, choose zero normal z. Its 18 lines partition nonzero normals and their direction weights t sum to5. Put G=sum_{i=1..4} i(5-i)H_i, so E6-W=G-6H6. A line with no weight6 has normal mass 12+17t, residue 2+2t mod5. Minimum G-contribution from weights1..4 of this residue is >=6-2t for t=0..5: at t=0 cost<6 allows at most one weight1 or4, neither residue2; t=1 nonzero residue4 needs cost>=4; t=2 nonzero residue1 needs cost>=4; t>=3 bound nonpositive. On a line containing a weight6 the loss relative to this lower bound is at most6. At most H6 lines of the pencil contain a weight6. Therefore G>=18*6-2*5-6H6=98-6H6, and E6-W>=98-12H6>=98-6S. But E6-W=17(J-S)-288, so
+For e5, W=301<307. Let h=H6, N=sum H_i, and put G=sum_{i=1..4} i(5-i)H_i. Then E6-W=G-6h, and V=S+20-J gives
 ```
-17J>=386+11S.
+G=52-17V+6h.
 ```
-This excludes J<=22, including new J20/J22 cases.
+Every weight6 normal is marked. A zero direction contains at most one mark. At a unit direction, at most three marks meet: in the projective pair with m=17 the opposite plane has mass34, is an ordinary weighted blocker, and contains Q of weight5 and a distinct double point for each marked normal through the direction. The line cap17 follows by the same no-full-primal-line argument as Section1 (infinity line mass<=11). Hence this plane's support is nontrivial, of size>=27 by Blokhuis; the surplus4 at Q plus one per marked normal leaves room for at most three marks. No assumption of the e<=4 Frobenius pencil classification is made.
+
+Choose any zero normal z. Its 18 incident direction lines partition the nonzero normals and their direction weights t sum to5. For such a line let n be its number of weight6 normals and g its contribution to G. Its low-weight mass (weights1..4) is congruent to 12+17t-6n modulo5. A nonzero residue costs at least4 in g, residues2 or3 cost at least6. Thus
+```
+g >= 6-2t-2n + 2n*[t=1].
+```
+For t=0, n<=1 and residues2,1 cost at least6,4; for t=1, n<=3 and residue4-n is nonzero, costing at least4. At t=2,n=0 residue1 costs at least4; for t=2,n>=1 or t>=3 the RHS is nonpositive. Write C(z) for the number of mark joins from z whose direction has t=1, counting marks separately at concurrent joins. Summing gives
+```
+G >= 98-2h+2C(z).
+```
+In particular G-6h=17(J-S)-288 >=98-8h>=98-4S, so
+```
+17J >=386+13S,     13V <=4J-126.
+```
+The latter inequality uses S=J-20+V. Consequently for J<=38 only V=0 or2 is possible; V=2 requires J>=38 (even J), hence J=38.
+
+**V=0.** The function t is simple. Since G=52+6h and h<=S/2=(J-20)/2<=9, the set B of low normal points (weights1..4) has size L<=G/4<=26. Every direction meets B: t=0 with no low normal would require n=2 mod5 (but n<=1); t=1 would require n=4 mod5 (but n<=3). Thus B is an ordinary blocking set in the normal plane. Blokhuis's prime-field bound forces it to contain a full projective line K of 18 low normals. Its direction weight cannot be zero, since K weighs >=18>12; it is therefore 1 and K weighs29. Put r=L-18<=8. For any u on K of weight i=3 or4, at least 17-r>=9 of the other directions through u meet B only at u. They cannot have t=0 (a sole low weight must be 1 or2 at t=0), so they all have t=1. Including K this gives t-mass through u >=10, contrary to e+i<=9. Thus K has only weights1,2. Since it weighs29, eleven points have weight2 and seven weight1; its contribution to G is 11*6+7*4=94. Consequently r<=(106-94)/4=3. Choose a weight1 point on K. At least 17-r>=14 other directions through it have no other low point. For t=0 they need one weight6 normal (residue1); for t=1 they need three (residue3). In either case each uses a distinct weight6 normal, since the directions meet only at u. This requires h>=14, contradicting h<=9. This argument uses only the ordinary blocking lower bound, not a classification of size27 blockers.
+
+**V=2.** At J=38, S=20 and h<=10. Here G=18+6h, so G>=98-2h forces h=10 and equality; every zero normal has C(z)=0. The number of positive normals satisfies
+```
+5N=W+sum_{i=1..4}(5-i)H_i-h <=301+G-h=369,
+```
+hence N<=73. Each mark has total direction mass e+6=11; V=2 allows at most one double direction and no higher weights, so it has at least9 unit directions. Those nine lines through the mark have 9*17 distinct other normal points. At most N-1<=72 are positive. Thus at least81 zero normals join that mark via unit directions, contradicting C(z)=0. This excludes e5 through J38.
 
 ## 5. Remaining obligations
-At J20/J22, conditional on residue>=3, e<=9, cap12 and local interface, e>=5 excluded analytically, e1/e2 by Sections1-3. e0 uses earlier zero-excess obstruction; e3/e4 retain own aggregate certificates. At higher J the high-excess and line-cap hypotheses must still be established; no full J42 theorem follows. Lower-mass geometry and paired terminal remain inherited conditional dependencies, not independently re-proven here. [Exact scalar replay](../sims/verify_j42_low_excess_agent41.py) checks numerical implications and modular bound, not inherited geometry. Full independent J14 dependency review remains pending.
+At J22, conditional on residue>=3, e<=9, cap12 and local interface, e>=5 excluded analytically, e1/e2 by Sections1-3. The e5 argument additionally works through J38, even though high excess and line cap still need separate transfer. e0 uses earlier zero-excess obstruction; e3/e4 retain own aggregate certificates. At higher J the high-excess and line-cap hypotheses must still be established; no full J42 theorem follows. Lower-mass geometry and paired terminal remain inherited conditional dependencies, not independently re-proven here. [Exact scalar replay](../sims/verify_j42_low_excess_agent41.py) checks numerical implications and modular bound, not inherited geometry. Full independent J14 dependency review remains pending.
