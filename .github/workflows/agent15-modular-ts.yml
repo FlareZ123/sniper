@@ -1,0 +1,47 @@
+name: Agent15 modular TS reachability
+on:
+  push:
+    branches:
+      - ci/agent15
+    paths:
+      - '.github/workflows/agent15-modular-ts.yml'
+      - 'agents/agent15/research/tournament-reconfiguration/check_modular_reach.py'
+      - 'agents/agent15/research/tournament-reconfiguration/ArrivalQuota15.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            agents/agent15/research/tournament-reconfiguration/
+          sparse-checkout-cone-mode: false
+      - run: |
+          test "$(git hash-object agents/agent15/research/tournament-reconfiguration/check_modular_reach.py)" = 85614b883846462a5d3e27cd4de2cd0b9c9afc51
+          set -o pipefail
+          python3 agents/agent15/research/tournament-reconfiguration/check_modular_reach.py | tee /tmp/modular-ts15.log
+          grep -Fx 'arrival-quota PASS 374 instances 753185 ordered endpoint pairs 1298169 augmented states' /tmp/modular-ts15.log
+          grep -Fx 'weak-extension PASS 41 instances 303435 same-count-SCC ordered pairs 881 regions' /tmp/modular-ts15.log
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            agents/agent15/research/tournament-reconfiguration/ArrivalQuota15.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - run: |
+          test "$(git hash-object agents/agent15/research/tournament-reconfiguration/ArrivalQuota15.lean)" = 98e6b96d182ec7c0b5ff2890193e50b6950fec67
+          lean --version
+          cp agents/agent15/research/tournament-reconfiguration/ArrivalQuota15.lean /tmp/ArrivalQuota15.lean
+          cd /tmp
+          lean --trust=0 -DwarningAsError=true -o ArrivalQuota15.olean ArrivalQuota15.lean
+          LEAN_PATH="$PWD" leanchecker --verbose ArrivalQuota15
