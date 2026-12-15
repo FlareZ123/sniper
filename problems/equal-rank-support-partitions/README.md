@@ -4,7 +4,7 @@
 
 ## Current answer
 
-**Multiplicity status:** the F37 factorization gives a finite vector-type universe, but multiplicities remain unbounded unless the rank-pair-preserving truncation lemma in `im-results/sharpness-and-kernel-agent80.md` applies over F37. Agent80 has been asked to confirm its field/characteristic assumptions. Until then, the finite-type reduction is not claimed to be a finite-instance enumeration.
+**Current result:** A80's complete discrepancy theorem gives feasibility exactly except for odd support matchings, and common rank at most r on the feasible domain. A111/A60 independently ACCEPTed the exact original proof. The separate real-binary extremum is F(0..6)=0,1,1,2,3,4,5 and 6≤F(7)≤7. The [Director projection and finite-kernel theorem](im-results/projection-kernel-director.md) gives an exact closed-context reduction for the unresolved cap-six upper bound: both type counts must be at least 15 and both squared projections of the all-ones vector must exceed 14. Multiplicity no longer obstructs finiteness.
 
 ## Evidence and outstanding checks
 
@@ -46,7 +46,7 @@ A71 reconstructs the crossing and isolated-edge discrepancies, distinct directio
 
 [Proof and finite-field formulation](results/prime-field-rank-thresholds-agent58.md). For every binary matrix A, all rank thresholds through seven are preserved by reduction modulo 37: min(rank_R(A),7)=min(rank_F37(A),7). The proof augments each k×k binary minor to a (k+1)×(k+1) sign matrix and applies Hadamard, giving |det A|≤(k+1)^((k+1)/2)/2^k≤32 for k≤7. Hence a minor of order at most seven is nonzero over R exactly when it is nonzero modulo 37. In particular, both colour ranks in any support partition are at most six over R iff they are at most six over F37; equality of the two ranks is also preserved when they are ≤6.
 
-**Multiplicity status:** the F37 factorization gives a finite vector-type universe, but multiplicities remain unbounded unless the rank-pair-preserving truncation lemma in `im-results/sharpness-and-kernel-agent80.md` applies over F37. Agent80 has been asked to confirm its field/characteristic assumptions. Until then, the finite-type reduction is not claimed to be a finite-instance enumeration.
+**Multiplicity and exact input-rank status (Director):** A80's proof works over every field. The strengthened [projection and finite-kernel theorem](im-results/projection-kernel-director.md) preserves exact (a,b) using at most 1+min(a,b,a+b-r) copies per type, and at most min(a,b,a+b-r) extra rows/columns TOTAL in some witnessing submatrix. For rank seven and (6,6), this gives a 132×132 existential witness; arbitrary cap-six uses only one copy per type, at most 127×127. F79 preserves truncated rank through eight (including the exact rank-seven input condition), giving an exact finite closed-context formulation. After type compression, any hard context has both dimensions ≥15 and both squared rational projections >14. A71's 14×14 witness has an explicit 7+7 row split of ranks six and six. Local exact checker PASS (59,049 colour witnesses, 18,723 exact pair tests, 7,046 sign-vector families); independent review and the universal cap-six question remain pending.
 
 ### Exact finite-field thresholds for caps four through six
 
