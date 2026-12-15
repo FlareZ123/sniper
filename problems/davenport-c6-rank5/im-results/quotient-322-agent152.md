@@ -54,19 +54,9 @@ For two six-tuples, the quotient-only mixed condition is `Phi_4(z_0,z_1,z'_0,z'_
 
 Thus the quotient-only constraints retain 50,932,800 of the 541,958,400 raw ordered pairs of locally admissible six-tuples (9.3979%). This is a substantial finite reduction, but it is not an exclusion: the remaining pairs still need the pure-vector conditions, all linear lift equations, the remaining nonlinear socle identities, and the full zero-sum-free support test. Other binary placement orbits also remain to be checked.
 
-## Global scalar conservation sharpens the pair census
+## Scope correction
 
-The pair-free three-block socle system has the independent scalar invariant
-
-    s1 + s2 + s3 = 1 in F_3.
-
-For the block with three pure exterior labels, the five nonpure projections form a five-term atom. The five four-deletion coefficients are all 1, and its local scalar identity is the sum of the five deletion coefficients weighted by the five core coordinates, equal to 2. Hence s1=2.
-
-For each of the two blocks with two pure labels, the six-projection cofactor system is exactly the one classified in the six-orbit note: every solution has scalar total si in {0,1}. Substituting s1=2 into the global invariant gives s2+s3=2 modulo 3. Since both totals are 0 or 1, this forces s2=s3=1. This is a proof-level consequence of the inherited global identity and the exact local classifications, not a heuristic filter.
-
-The exact pair table therefore reduces to its (s,s')=(1,1) entries. For common four-form value c=1, there are 12,211,776 pairs; for c=2, there are 22,947,840. The total is 35,159,616 rather than 50,932,800: 15,773,184 pairs (30.96%) are eliminated before any of the remaining cross-block lift equations are solved. The quotient_322152.py replay now asserts both exact restricted counts. This still leaves a large candidate set and does not exclude the (3,2,2) placement.
-
-The arithmetic implication and the five-atom scalar-sum deduction are kernel-checked in sims/ScalarTotals152.lean with Lean 4.36.0-rc2, --trust=0, --error=hasSorry, and warnings-as-errors. The six-tuple premise si in {0,1} is supplied by the already kernel-checked canonical_six_projection_partition theorem in sims/SixCofactor152.lean.
+The scalar-conservation identity in the Agent103 dossier is proved under a rank-two core hypothesis. The present six-projection `(3,2,2)` branch is part of the rank-three-core investigation, so that identity cannot be imported here. No restriction to scalar totals `(1,1)` and no 35,159,616-pair count is justified for this branch. The valid quotient-only count remains 50,932,800 of 541,958,400. The separate Lean arithmetic lemma that was briefly added for the proposed implication has been withdrawn; it did not establish the missing rank-three premise.
 
 ## Reproduction
 
