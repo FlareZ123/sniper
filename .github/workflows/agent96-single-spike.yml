@@ -7,6 +7,9 @@ on:
       - 'problems/skew-fkm-shift-bound/im-results/single-spike-cut-coefficient-agent96.md'
       - 'problems/skew-fkm-shift-bound/sims/spike_lambda96.py'
       - 'problems/skew-fkm-shift-bound/sims/SpikeLambda96.lean'
+      - 'problems/skew-fkm-shift-bound/im-results/adjacent-two-spike-cut-coefficient-agent96.md'
+      - 'problems/skew-fkm-shift-bound/sims/two_spike_adjacent96.py'
+      - 'problems/skew-fkm-shift-bound/sims/TwoSpikeAdjacent96.lean'
       - '.github/workflows/agent96-single-spike.yml'
 permissions:
   contents: read
@@ -27,3 +30,7 @@ jobs:
           echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
       - name: Kernel-check exact finite arithmetic replay
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/skew-fkm-shift-bound/sims/SpikeLambda96.lean
+      - name: Full cut-DP and strict positivity replay
+        run: python3 problems/skew-fkm-shift-bound/sims/two_spike_adjacent96.py
+      - name: Kernel-check adjacent two-spike arithmetic
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/skew-fkm-shift-bound/sims/TwoSpikeAdjacent96.lean
