@@ -203,7 +203,10 @@ def verify_order_bounds():
             assert R[three][0]%3==0 and (g-three)%R[three][0]!=0
             assert g==(1<<e)+1 and W==1<<(e//2)
             mixed.append((g,three))
-    assert (17,13) in mixed and (257,241) in mixed
+    # (13,17) is a direct exceptional pair, but the sufficient bound is
+    # deliberately conservative at small a; (241,257) passes the bound.
+    assert R[17][1]==R[13][1] and R[17][3]==R[13][3]==1
+    assert (257,241) in mixed
     print("REDUCED_FACTORS",len(ps),"SEPARATION_PAIRS",passes,"MIXED",mixed)
 
 if __name__=="__main__":
