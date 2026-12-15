@@ -1,0 +1,29 @@
+name: Agent9 shared-port boundary compression
+on:
+  push:
+    branches:
+      - ci/agent9
+    paths:
+      - 'problems/degree-monotone-saturation-uniform-linear/sims/shared_boundary_agent9.cpp'
+      - '.github/workflows/agent9-shared-boundary.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/degree-monotone-saturation-uniform-linear/sims/shared_boundary_agent9.cpp
+          sparse-checkout-cone-mode: false
+      - name: Exact compressed path census
+        run: |
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror 'problems/degree-monotone-saturation-uniform-linear/sims/shared_boundary_agent9.cpp' -o /tmp/shared_boundary_agent9
+          /tmp/shared_boundary_agent9 > /tmp/shared_boundary_agent9.out
+          grep -E '^SUMMARY|^PASS' /tmp/shared_boundary_agent9.out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shared-boundary-exclusions
+          path: /tmp/shared_boundary_agent9.out
