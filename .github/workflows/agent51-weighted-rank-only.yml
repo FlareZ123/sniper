@@ -1,0 +1,36 @@
+name: Agent 51 weighted two-sided rank-only exact certificate
+on:
+  push:
+    branches:
+      - ci/agent51
+    paths:
+      - 'problems/mahonian-positive-representations/im-results/weighted-two-sided-rank-only-agent51.md'
+      - 'problems/mahonian-positive-representations/sims/weighted_rank_only51.py'
+      - 'problems/mahonian-positive-representations/sims/WeightedRankOnly51.lean'
+      - '.github/workflows/agent51-weighted-rank-only.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/mahonian-positive-representations/sims/weighted_rank_only51.py
+            problems/mahonian-positive-representations/sims/WeightedRankOnly51.lean
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Exact weighted kernel diagnostic
+        working-directory: problems/mahonian-positive-representations/sims
+        run: |
+          test "$(git hash-object weighted_rank_only51.py)" = 8d3829b6fad5f4f71a6622bb564da32311e13c89
+          python3 -u weighted_rank_only51.py --maxn 6 --trials 1200
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel check of the weighted root and interval merge
+        working-directory: problems/mahonian-positive-representations/sims
+        run: |
+          test "$(git hash-object WeightedRankOnly51.lean)" = 0c409a878bd8266bbf3de5091dd11d2351a9064f
+          lean --error=warning -o WeightedRankOnly51.olean WeightedRankOnly51.lean
+          LEAN_PATH=. leanchecker --verbose WeightedRankOnly51
