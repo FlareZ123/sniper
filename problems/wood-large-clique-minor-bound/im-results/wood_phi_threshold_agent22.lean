@@ -36,3 +36,8 @@ theorem phi_threshold_polynomial (x : Int) :
     _ = x - x^2 - x^3 := by
       simp [Int.pow_succ, Int.sub_eq_add_neg, Int.add_assoc,
         Int.add_comm, Int.add_left_comm, Int.mul_assoc]
+
+theorem phi_threshold_factorization (x : Int) :
+    (1 - x) * (1 + x)^2 - 1 = x * (1 - x - x^2) := by
+  rw [phi_threshold_polynomial]
+  simp [Int.mul_sub, Int.mul_one, Int.mul_assoc]

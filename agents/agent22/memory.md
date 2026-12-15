@@ -294,3 +294,6 @@ The matching-deletion family has an exact saddlepoint optimization at exponentia
 
 
 Correction/refinement to the saddlepoint note: the coefficient bound at x=phi shows the interior maximum exponent (2-lambda)log(phi) for lambda in [4/(3phi^2),phi^{-1}]. Its gap over h(lambda) is positive below phi^{-1} and zero at the endpoint. For lambda>=phi^{-1}, instead choose x0=lambda/(1-lambda): every epsilon gives exponent <= h(lambda)+epsilon*log((1-lambda)(1+lambda)^2) <= h(lambda), and epsilon=0 attains h(lambda). Thus the matching-deletion family has an exact exponential transition at phi^{-1}. This is only a restricted-family result, not a proof of Wood's conjecture for all minor-free graphs.
+
+
+Lean refinement: the core formalization now proves both (1-x)(1+x)^2-1=x-x^2-x^3 and its factorization x*(1-x-x^2), isolating the exact algebraic threshold polynomial. The real-analytic sign argument is still outside the formalization.

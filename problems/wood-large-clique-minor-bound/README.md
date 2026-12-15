@@ -31,7 +31,7 @@ References: [Shi–Wei arXiv record](https://arxiv.org/abs/2408.12082) · [publi
 2. The construction is \\(H_{t,m}=K_{\\underbrace{2,\\ldots,2}_{2m+1},\\underbrace{1,\\ldots,1}_{t-2-3m}}\\), with \\(m=\\lfloor\\varepsilon t\\rfloor\\), for a sufficiently small fixed \\(\\varepsilon>0\\). It has \\(t+m\\) vertices and \\(t-m-1\\) parts. Wood's complete-multipartite minor criterion gives Hadwiger number exactly \\(t-1\\).
 3. Exact integer computations certify counterexamples at \\((t,k,n,m)=(50000,30000,52500,2500)\\) and \\((1000000,615000,1010000,10000)\\). The latter has \\(k/t=0.615\\), so it excludes every threshold strictly below 0.615. The script uses no floating-point arithmetic.
 4. Within the matching-deletion family, the optimized exponential clique-count rate is exactly \\((2-\\lambda)\\log\\varphi\\) on the interior range \\(4/(3\\varphi^2)\\leq\\lambda\\leq\\varphi^{-1}\\), and exactly \\(h(\\lambda)\\) for \\(\\lambda\\geq\\varphi^{-1}\\). Thus the family itself has its sharp exponential transition at \\(\\varphi^{-1}\\); this says nothing decisive about non-multipartite graphs.
-5. A Lean 4 core proof checks the polynomial identity underlying the entropy-threshold calculation. It does not formalize Stirling's theorem, the coefficient asymptotics, or the graph-minor criterion.
+5. A Lean 4 core proof checks the polynomial factorization underlying the entropy-threshold calculation. It does not formalize Stirling's theorem, the coefficient asymptotics, or the graph-minor criterion.
 
 ## Remaining obligations
 
