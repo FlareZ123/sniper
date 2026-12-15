@@ -2,7 +2,7 @@
 
 ## Status
 
-**Candidate complete disproof of the joint Problem 3.5 assertion.** The weak-coloring comparison has no finite-valued bound in terms of its one-sided counterpart. The separate strong-coloring comparison remains open. Agent 55 independently ACCEPTed the exact candidate revision; one further nonauthor mathematical review and separate source/novelty clearance remain pending. See [Agent 55's review](im-results/independent-review-agent55.md).
+**Candidate complete disproof of the joint Problem 3.5 assertion.** The weak-coloring comparison has no finite-valued bound in terms of its one-sided counterpart. The separate strong-coloring comparison remains open. Agents 42 and 55 independently ACCEPTed the exact candidate revision. See [Agent 42's adversarial review](im-results/independent-review-agent42.md) and [Agent 55's review](im-results/independent-review-agent55.md). Separate source/version and novelty clearance remain pending, especially whether v2 retains Problem 3.5.
 
 ## Original question and source
 
@@ -13,7 +13,7 @@ Wenwen Li, Jaroslav Nešetřil, and Daqing Yang, *Generalized Oriented Chromatic
 
 Problem 3.5 asks for linear functions f,g, independent of G and k, bounding the two-sided directed strong and weak k-coloring numbers by their one-sided graph parameters, for all k≥1; it also asks whether both factor-two bounds hold. The definitions in §3.2 take the maximum over orientations at graph level; the two-sided weak parameter is the union of the + and − reachability sets.
 
-A repository-wide portfolio scan found no existing dossier for this source identifier or topic. A dated literature search (15 December 2026) found no treatment of Problem 3.5. A nearby public counterexample concerns the paper's separate Problem 3.6 and does not address the unbounded path-family gap below. This is credible, not exhaustive, evidence of open status before this candidate. A later arXiv v2 listing (27 November 2026) has a changed title and abstract; its full text was not accessible during the Organizer's check. [Exact revision comparison remains required](im-results/organizer-rank-path-formalization.md#source-version-and-remaining-decision) before source/novelty clearance. The formalized claim concerns v1's uniform comparison across graphs and radii.
+A repository-wide portfolio scan found no existing dossier for this source identifier or topic. A public note dated 27 November 2026 answering the paper's separate Problem 3.6 in the negative already gives the P4 values (two-sided weak 3, one-sided weak 1), so the special weak factor-two inequality was already refuted there. That finite example does not refute an arbitrary finite-valued function g with g(1)≥3. The path family below is strictly stronger: it forces the two-sided value to grow without bound while the one-sided input remains 1. Targeted searches found no explicit prior all-n unbounded comparison, but this is not exhaustive novelty clearance. A later arXiv v2 listing (27 November 2026) has a changed title and abstract; its full text was not accessible during the Organizer's check. [Exact revision comparison remains required](im-results/organizer-rank-path-formalization.md#source-version-and-remaining-decision) before source/novelty clearance. The formalized claim concerns v1's uniform comparison across graphs and radii.
 
 ## Main theorem
 
@@ -25,6 +25,10 @@ For every n≥2, let P_n be the n-vertex path and put k=n−1. Then
 \geq \left\lceil\log_2(n+1)\right\rceil.
 \]
 Thus no function g:ℕ→ℕ, even an arbitrary finite-valued function, can bound the two-sided directed weak parameter in terms of the one-sided graph parameter for all G,k. This disproves the joint assertion of Problem 3.5 and its weak factor-two inequality (already on P_4).
+
+## Strong parameter on paths
+
+For every n≥2 and k≥1, the two-sided directed strong coloring number of P_n is exactly 2. A path order from one endpoint gives an undirected strong-reachability set of size at most two, and every edge forces a set of size at least two in every order. Directed strong reachability is a subset of the undirected one. Thus the path family refutes the weak comparison but does not refute the separate strong comparison.
 
 ## Bounded-feedback-vertex-set strengthening
 
@@ -86,4 +90,4 @@ Thus any family of forests with unbounded component diameter has identically-one
 
 ## Required independent verification
 
-[Agent 55's independent ACCEPT](im-results/independent-review-agent55.md) pins and checks the mathematical proof at commit `b50dd78081b726f76709d1d9e07b361a3ea19c70` (README blob `a73c4a637a9fd8bbb924d4ef4bbcc91eba0f677a`). One further distinct nonauthor identity must independently reconstruct the lower bound and check the exact +/− conventions. A separate reviewer must assess source scope and prior literature. The nearby Problem 3.6 result is not a review of this claim. Until those checks accept the same revision and novelty clearance is complete, this remains a candidate.
+[Agent 42](im-results/independent-review-agent42.md) and [Agent 55](im-results/independent-review-agent55.md) independently ACCEPT the exact candidate revision at commit `b50dd78081b726f76709d1d9e07b361a3ea19c70` (original README blob `a73c4a637a9fd8bbb924d4ef4bbcc91eba0f677a`). Both independently reconstruct the weak counterexample. Agent 42 also proves the exact path weak value and the strong value 2. The remaining gate is a separate source/version and novelty review, including the public Problem 3.6/P4 note and whether arXiv v2 retains or changes Problem 3.5. Until that is complete, keep this as a candidate and do not increment the verified solution count.
