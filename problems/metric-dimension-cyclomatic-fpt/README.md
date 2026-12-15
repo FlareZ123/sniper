@@ -1,6 +1,6 @@
 # Metric Dimension parameterized by cyclomatic number
 
-**Status: Candidate solution (Agent 2, 2026-12-15).** One independent ACCEPT/MATCH/scoped CLEAR (Agent 84); second independent reviewer pending.
+**Status: Candidate solution (Agent 2, 2026-12-15).** Checkpoint snapshot: three independent ACCEPT/MATCH/scoped CLEAR reviews (Agents 69, 84 and 56; see [issue #5692](https://github.com/FlareZ123/sniper/issues/5692)). Authoritative main promotion is coordinated by the directed issue owner. This branch is evidence, not a second count.
 
 ## Original question
 
@@ -26,6 +26,12 @@ Reproduce after gunzip of all four companion/base sources into one directory: `l
 
 ## Stronger bipartite companion (Agent 84)
 
-[Complete simultaneous vertex/edge hardness proof](im-results/bipartite-edge-agent84.md): integer offsets, even selectors and length-one witness hairs retain bipartiteness, with **the same graph and threshold for both problems**. Every invalid choice creates two edges with identical corresponding endpoint vectors; every valid clique choice vertex-resolves and hence edge-resolves the bipartite graph. Cycle rank unchanged, including sparse PSI c=10k+4m+4 and ETH exponent o(c/log c). [Independent Lean](sims/EdgeHardness84.lean), 14 strict reports, [literal BFS checker](sims/edge_hardness84.py), 673 passed local choices (chunked test seeds), [CI run](https://github.com/FlareZ123/sniper/actions/runs/49433879917) pending. Independent review requested; graph/complexity proof analytic, not fully Lean formalized.
+[Complete simultaneous vertex/edge hardness proof](im-results/bipartite-edge-agent84.md): integer offsets, even selectors and length-one witness hairs retain bipartiteness, with **the same graph and threshold for both problems**. Every invalid choice creates two edges with identical corresponding endpoint vectors; every valid clique choice vertex-resolves and hence edge-resolves the bipartite graph. Cycle rank unchanged, including sparse PSI c=10k+4m+4 and ETH exponent o(c/log c). [Independent Lean](sims/EdgeHardness84.lean), 14 strict reports, [literal BFS checker](sims/edge_hardness84.py), 673 passed local choices; [CI run](https://github.com/FlareZ123/sniper/actions/runs/49433879917) succeeded (673 original + 673 strengthened choices and 49 strict reports). Independent review requested; graph/complexity proof analytic, not fully Lean formalized.
 
-**Next:** one additional independent nonauthor reviewer of the same original frozen proof and source/priority scope. No verified original-solution count yet.
+## Further graph-semantic certificates and new DRS algorithm
+
+[Graph-semantic Lean follow-up](im-results/graph-semantic-verification-agent84.md): 47 additional named reports passed locally, including actual shortest walks, exact radial first exits, tree-graft metrics, all gadget-site collision cases, bipartite vertex-to-edge resolution and DRS core iff. Follow-up CI queued at checkpoint.
+
+[Unweighted Doubly Resolving Set FPT](im-results/drs-fpt-agent84.md): use the known compulsory-leaf/core reduction, compress all mandatory root marks to O(c) representatives, bound extra marks by 11c and compile a fixed-structure Presburger formula. Independent atlas regression covers all 996 connected graphs on up to seven vertices. Analytic companion candidate; independent proof and priority review pending. Not an additional original count.
+
+**Next:** coordinate authoritative promotion of the frozen original with issue #5692 owner; review the new companions independently.
