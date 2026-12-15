@@ -58,6 +58,67 @@ v^2=(2^e+z)^2-xy=z^2+1+z,2^{e+1}.
 
 Thus the residual square equation together with its source congruence is equivalent to finding a divisor pair of 2^{2e}-1 with the specified sum. The two factors 2^e-1 and 2^e+1 give the degenerate z=0 pair; the research lane has z>0 and therefore concerns nontrivial divisor pairs.
 
+## Crossed factorization and small unimodular gaps
+
+There is a second reduction hidden in the divisor pair. Put c=v-z. Since v^2-z^2=1+2az>0, c>0, and x=a-c. The sum identity gives y=a+c+2z. Substituting these into xy=a^2-1 yields
+
+[
+c^2-1=2z(a-c)=2zx.
+]
+
+Thus x divides (c-1)(c+1). The two factors have gcd 2, while x is odd, so every odd prime-power factor of x lies wholly in exactly one of c-1 and c+1. Split x=XY with X dividing c-1, Y dividing c+1, and gcd(X,Y)=1. Since x=a-c, this also gives X dividing a-1 and Y dividing a+1. Define the positive complementary quotients
+
+[
+A=(a-1)/X,qquad B=(a+1)/Y.
+]
+
+Then x=XY and y=AB. Expanding the sum and using x+y=2(a+z) gives the exact identities
+
+[
+(B-X)(A-Y)=2z,qquad Y(B-X)-X(A-Y)=2.
+]
+
+Because x<y and z>0, the two differences have positive product and cannot both be negative; hence B-X and A-Y are positive. All of X,Y,A,B are odd, so these differences are even. Put
+
+[
+g_-=(B-X)/2,qquad g_+=(A-Y)/2.
+]
+
+The identities become
+
+[
+oxed{Yg_- - Xg_+=1},qquad
+oxed{g_-g_+=z/2=2es},qquad
+gcd(g_-,g_+)=1.
+]
+
+In particular,
+
+[
+2^e-1=X(Y+2g_+),qquad
+2^e+1=Y(X+2g_-),
+]
+
+with coprime X,Y dividing the respective cyclotomic halves and with the complementary quotients differing from the opposite divisor by only 2g_+ and 2g_-. The small gaps have product 2es.
+
+The determinant-one relation also bounds the divisor ratio. From Yg_-=Xg_++1,
+
+[
+rac YX=rac{g_+}{g_-}+rac1{Xg_-}le 2es+1,
+qquad
+rac XY=rac{g_-}{g_+}-rac1{Yg_+}<2es.
+]
+
+Therefore min(X,Y) is at least sqrt(x/(2es+1)). In the original width regime z is polynomial in e, hence z=o(2^e). For all sufficiently large e, z<=a/8. Since v^2=z^2+1+2az, this implies v<3a/4 and x=a+z-v>a/4. Consequently
+
+[
+min(X,Y)>sqrt{rac{2^e}{4(2es+1)}}.
+]
+
+When s is polynomially bounded in e, both X and Y are exponentially large up to a polynomial factor, despite the gaps g_-,g_+ having polynomial product. This is a substantially sharper structural target for multiplicative-order and primitive-divisor arguments. It is not itself a contradiction: the existence of such crossed factorizations still has to be ruled out or classified.
+
+The Lean module formalizes the crossed-factor identities conditional on the divisor split; the split existence is proved here by the coprime odd-prime-power allocation argument. The finite regression independently checks the split and determinant identities for every tested factor pair.
+
 ## Why this is useful
 
 The previous regulator and square-sieve approaches studied the equation as a square value in a varying quadratic field. The new form moves the arithmetic to divisors of the explicit integer

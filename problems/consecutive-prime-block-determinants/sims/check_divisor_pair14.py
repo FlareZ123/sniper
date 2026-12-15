@@ -4,7 +4,7 @@
 This is a finite arithmetic check only; it makes no claim about prime-pair
 existence or an unbounded exclusion.
 """
-from math import isqrt
+from math import gcd, isqrt
 
 
 def divisors_up_to_sqrt(n: int):
@@ -14,6 +14,7 @@ def divisors_up_to_sqrt(n: int):
 
 
 checked_pairs = 0
+crossed_pairs = 0
 admissible = []
 for e in range(1, 21):
     a = 1 << e
@@ -32,6 +33,29 @@ for e in range(1, 21):
         assert x == a + z - v and y == a + z + v
         assert v * v == z * z + 1 + z * (1 << (e + 1))
 
+        if z > 0:
+            c = v - z
+            assert c > 0 and x == a - c
+            assert (c * c - 1) % x == 0
+            X = gcd(x, c - 1)
+            Y, rem = divmod(x, X)
+            assert rem == 0 and gcd(X, Y) == 1
+            assert (c - 1) % X == 0 and (c + 1) % Y == 0
+            A, remA = divmod(a - 1, X)
+            B, remB = divmod(a + 1, Y)
+            assert remA == remB == 0
+            d_minus, d_plus = B - X, A - Y
+            assert d_minus > 0 and d_plus > 0
+            assert x == X * Y and y == A * B
+            assert d_minus * d_plus == 2 * z
+            assert Y * d_minus - X * d_plus == 2
+            assert d_minus % 2 == d_plus % 2 == 0
+            g_minus, g_plus = d_minus // 2, d_plus // 2
+            assert Y * g_minus - X * g_plus == 1
+            assert g_minus * g_plus == z // 2
+            assert gcd(g_minus, g_plus) == 1
+            crossed_pairs += 1
+
         if z == 0:
             assert (x, y) == (a - 1, a + 1)
             continue
@@ -46,6 +70,7 @@ for e in range(1, 21):
         admissible.append((e, x, y, z, v, s, t, r))
 
 print(f"factor pairs checked: {checked_pairs}")
+print(f"nontrivial crossed factorizations checked: {crossed_pairs}")
 print(f"pairs satisfying the source congruence: {len(admissible)}")
 for row in admissible:
     print("e,x,y,z,v,s,t,r =", row)
