@@ -1,0 +1,24 @@
+name: Agent134 metered cohort bridge
+on:
+  push:
+    branches: [ci/agent134]
+    paths:
+      - 'problems/metered-permutation-invariance/sims/metered_cohort_*134.*'
+      - '.github/workflows/agent134-metered-cohort.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: |
+          cd problems/metered-permutation-invariance/sims
+          g++ -O3 -march=native -fopenmp -std=c++17 metered_cohort_bridge134.cpp -o /tmp/cohort-upper134
+          g++ -O3 -march=native -fopenmp -std=c++17 metered_cohort_forward134.cpp -o /tmp/cohort-forward134
+      - name: Independent literal oracle and exact n18 gate
+        run: python problems/metered-permutation-invariance/sims/metered_cohort_oracle134.py
