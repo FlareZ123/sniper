@@ -1,0 +1,15 @@
+name: Agent8 branched hypercomb sector diagnostics
+on:
+  push:
+    branches: [ci/agent8]
+    paths:
+      - 'problems/galvin-sharpe-hypercomb/sims/check_sector_agent8.py'
+      - 'problems/galvin-sharpe-hypercomb/sims/BranchedSector8.lean'
+      - 'problems/galvin-sharpe-hypercomb/im-results/branched-sector-agent8.md'
+      - '.github/workflows/agent8-hypercomb-sector.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/galvin-sharpe-hypercomb/sims/check_sector_agent8.py
