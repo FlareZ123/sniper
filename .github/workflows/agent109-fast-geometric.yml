@@ -1,0 +1,38 @@
+name: Agent109 bit-packed geometric census
+on:
+  push:
+    branches: [ci/agent109]
+    paths:
+      - 'problems/awan-sumset-popularity/sims/fast109.py'
+      - 'problems/awan-sumset-popularity/sims/rank3_109.cpp'
+      - '.github/workflows/agent109-fast-geometric.yml'
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact rank engine
+        working-directory: problems/awan-sumset-popularity/sims
+        run: g++ -O3 -std=c++17 rank3_109.cpp -o rank3_109
+      - name: Complete ten-minimum nonstar path shard
+        working-directory: problems/awan-sumset-popularity/sims
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          python -u - <<'PY'
+          import fast109 as f
+          import os,json
+          from collections import Counter
+          s=int(os.environ['SHARD'])
+          ids=f.w.indices(10)
+          assert len(ids)==155
+          totals=Counter()
+          for i in ids[s::8]: totals.update(f.census(10,i))
+          print('SHARD',s,json.dumps(totals,sort_keys=True))
+          PY
