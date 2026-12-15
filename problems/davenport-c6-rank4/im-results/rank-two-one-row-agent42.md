@@ -10,7 +10,7 @@ Let K be any field of characteristic different from 2 and 3, V finite dimensiona
 - G2: T(A_i,B_j,C_(i+j))=1 for all i,j.
 - G3: sum_(h in H) T(A_(i+h),B_(j+h),C_(k+h))=2 for all i,j,k.
 
-Then dim(V/Rad(T))>=3. The number of rows carrying G1 is sharp. No G4 or centered linear term is used.
+Then dim(V/Rad(T))>=3. The number of rows carrying G1 is sharp, and even all four triple equations in that row are necessary. No G4 or centered linear term is used.
 
 ## Shared reductions
 
@@ -91,6 +91,17 @@ This proves the theorem over every stated field.
 
 In K^2 let T(x,y,z)=(x_0 y_0 z_0+x_1 y_1 z_1)/2, of contraction rank two, and use all three physical rows (1,eps_i) for any nontrivial binary character eps. Then G2 is (1+1)/2=1 and the translated sum in G3 is 4/2 plus a multiple of sum eps_h=0, hence 2. A triple with character product -1 has value 0. Thus no G1 is true on all triples of a row. At least one checked row really is necessary.
 
+### Stronger sharpness: all four triples of the checked row are necessary
+
+Over every field of characteristic different from 2 and 3, let the pure coefficients of T be 2,3. Write eps=(1,1,-1,-1) and choose
+
+    A=((2,-1),(-1,2),(1/2,-1/2),(1/2,-1/2)),
+    B_i=(1,eps_i),  C_i=(1/2,eps_i/3).
+
+If X_i is the first coordinate of A_i, its second coordinate is eps_i*(1-X_i); both positive and negative character classes have X sum 1. Therefore G2 follows from X_i+eps_i*A_y(i)=1 and G3 from sum X_i=2 and sum A_y(i)=0, as in the two-mode reduction. Direct evaluation gives T(A_0,A_1,A_2)=T(A_0,A_1,A_3)=T(A_1,A_2,A_3)=1, but T(A_0,A_2,A_3)=1/4 != 1 in the allowed characteristic. The tensor has rank two because both 2 and 3 are nonzero. Any chosen omitted triple is equivalent by an affine permutation of the four indices of A, with compensating common linear action and translations of B,C. Thus all four within-row equations are necessary for the uniform theorem under exactly G2,G3; even three specified triples in one row do not force rank three.
+
+The final F5 Lean source also kernel-checks this witness's complete G2 and G3 equations and all four actual G1 triple values (1,1,1,4).
+
 ## Independent exact F5 census and scalar kernel checks
 
 [rank_two_one_row42.cpp](../sims/rank_two_one_row42.cpp) independently enumerates the complete necessary relaxation. Use the same GL(2,5) orbit basis coverage, constant/triple-repeat exclusion and affine index symmetries as in the two-row paper; the triple-repeat exclusion needs G2/G3 only, even in an unchecked row. For each of the four rank-two tensor representatives 25,130,255,276, keep the same sorted G1A rows (43,50,51,42 respectively) but enumerate **all** 88,872 normalized nonzero B rows with no multiplicity >=3, with no B triple equation, no distinctness and no proportionality restriction. Each C_k runs over every element of the intersection of its four exact G2 covector equations. Enumerate their Cartesian product and check every G3 orbit, with no C triple equation.
@@ -103,4 +114,4 @@ In K^2 let T(x,y,z)=(x_0 y_0 z_0+x_1 y_1 z_1)/2, of contraction rank two, and us
 
 Local C++ replay completed with exact arithmetic, g++ -O3 -std=c++17 -Wall -Wextra -Werror, wall time about 0.06s. The analytic rank-zero/one and no-triple-repeat bridges apply exactly as before. No cutoff or heuristic pruning.
 
-[RankOneRowScalars42.lean](../sims/RankOneRowScalars42.lean) checks the literal four-equation scalar obstruction (1), the all-axis and mixed-axis ratio deductions (2)-(3), and three statements for the sharpness witness, with Lean 4.36.0-rc2 --trust=0 --error=hasSorry -DwarningAsError=true. All six named reports passed with only propext and Quot.sound; no sorryAx. The field-uniform arguments above are analytic, not claimed end-to-end Lean. The new one-row census is exact compiled evidence; the older two-row Lean proof remains a separate stronger computational coverage certificate for its own enumeration. The original C10 review is independent of this author-level strengthening and no original count changes.
+[RankOneRowScalars42.lean](../sims/RankOneRowScalars42.lean) checks the literal four-equation scalar obstruction (1), the all-axis and mixed-axis ratio deductions (2)-(3), and six statements for the two sharpness witnesses, with Lean 4.36.0-rc2 --trust=0 --error=hasSorry -DwarningAsError=true. All nine named reports passed with only propext and Quot.sound; no sorryAx. The field-uniform arguments above are analytic, not claimed end-to-end Lean. The new one-row census is exact compiled evidence; the older two-row Lean proof remains a separate stronger computational coverage certificate for its own enumeration. The original C10 review is independent of this author-level strengthening and no original count changes.
