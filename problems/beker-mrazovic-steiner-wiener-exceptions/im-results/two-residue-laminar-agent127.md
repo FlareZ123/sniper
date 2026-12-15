@@ -80,8 +80,37 @@ Since n_*/k is bounded below by a constant multiple of p/m, this yields
 \]
 In particular, for a>=3 choose m=3 to obtain k=3p^(a-1)-1 and a lower bound k log p-O(k); for a=2 choose the least odd m>=ceil(log_2 p), obtaining k(log p-log log p-O(1)). This gives additional superexponential subsequences not covered by the special case k=p^a-1. The accompanying exact regression checks 833,334 parameter cases; it is finite numerical evidence, not a proof of the analytic inequalities.
 
+## A wider digit-block family of even k
+
+The same argument extends beyond k=p^a-1. Let p be an odd prime, a>=2, Q=p^(a-1), t=floor(p/50)-1, H=floor(Q/2), and
+\[
+k=mQ-1,\qquad n_*=tQ+H,\qquad b=\lfloor Q/10\rfloor.
+\]
+Assume m is odd and 3<=m<=t. In addition, when a=2 assume m>=L=ceil(log_2 p). For sufficiently large p (p>=1000 suffices), k is even and n_*>=k.
+
+For every n in [n_*-b+1,n_*], write n mod p^a=tQ+h_0, where H-b+1<=h_0<=H. The lowest a-1 base-p digits of k are all p-1, while h_0<Q-1, so Lucas gives binom(n,k)=0 mod p. If either cut side contributes to the Steiner–Wiener index modulo p, its low a-1 digits must all be p-1. Thus the rooted descendant size is congruent modulo Q to Q-1 (if that side contributes) or h_0+1 (if its complement contributes). Since 2Q/5<=h_0<=Q/2, the two-residue laminar bound gives at most 5n/Q such vertices. But
+\[
+c\le 5n_*/Q=5(t+H/Q)\le p/10.
+\]
+The top term vanishes, and every such index is -c mod p, avoiding residues 1,...,floor(p/2).
+
+All possible tree orders for I=[G_{n_*},G_{n_*+1}-1] lie in the same window. Indeed,
+\[
+\frac{n_*}{k}\le\frac{p}{50(m-1)},\qquad
+\frac{kb}{n_*}\ge\frac{4(m-1)Q}{p},
+\]
+using Q>=p and b>=Q/12 for large p. If a=2, Q=p and m>=L, so the exponential factor is at most 16p^(-4), dominating the prefactor. If a>=3, Q>=p^2 and m>=3, so the exponential factor is at most p^(-8), again dominating the prefactor. Hence
+\[
+e(k)\ge\frac14\binom{n_*-1}{k-1},\qquad N_0(k)\ge G_{n_*}.
+\]
+Since n_*/k>=p/(100m) for p>=1000, this yields
+\[
+\log e(k),\log N_0(k)\ge (k-1)\log\!\left(\frac{p}{100m}\right)-O(1).
+\]
+In particular, for a>=3 choose m=3 to obtain k=3p^(a-1)-1 and a lower bound k log p-O(k); for a=2 choose the least odd m>=ceil(log_2 p), obtaining k(log p-log log p-O(k)/k). This gives additional superexponential subsequences not covered by the special case k=p^a-1. The accompanying exact regression checks 833,334 parameter cases; it is finite numerical evidence, not proof of the analytic inequalities.
+
 ## Evidence and scope
 
 The exact parameter regression is `sims/check_laminar_refinement127.py`: five large odd prime-branch inputs with L>=50 and 10,470 prime-power cases for 1000<=p<=20000, 2<=a<=6 (10,475 cases total). The large odd inputs test inequalities only; primality is not asserted or needed for those parameter checks. This is finite regression, not proof of the unbounded parameter inequalities.
 
-The proof is not yet Lean-formalized. The regression checks numerical parameter choices, not the laminar forest argument or Lucas's theorem. Independent review and external-priority gates remain open; no complete-original count change is claimed.
+The final arithmetic implication from the residual-size and branching counts is kernel-checked in `sims/LaminarForest127.lean` with Lean 4.36.0-rc2 under `--trust=0 --error=hasSorry`; `#print axioms` reports `propext` and `Quot.sound`. This formalizes only the counting endpoint, not the construction of the laminar forest or Lucas's theorem. The Python regressions check numerical parameter choices, not the analytic proof. Independent review and external-priority gates remain open; no complete-original count change is claimed.
