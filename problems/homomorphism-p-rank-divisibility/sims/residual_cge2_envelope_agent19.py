@@ -65,6 +65,8 @@ EXPECTED_G = {6: 8, 8: 13, 10: 20, 12: 23,
 
 def verify(k):
     target = 3 ** (k * k + 9)
+
+    # q>=1, c>=2: sum all possible low-rank contributions exactly.
     for s in range(1, k + 2):
         budget = 2 * (k - s) + 6
         for q in range(1, budget - 1):
@@ -76,10 +78,13 @@ def verify(k):
                     cost_h = c + 2 * (s - h)
                     subtotal += 3 ** (h * h + M3(q) + M2(cost_h))
                 assert subtotal < target, (k, s, q, c)
+
+    # q=0: central-derived one-rank envelope.
     for s in range(1, k + 1):
         budget = 2 * (k - s) + 6
         for c in range(2, budget + 1):
             assert s * s + G(c) <= k * k + 8, (k, s, c, G(c))
+
     return {"k": k, "q_positive": "low-rank sum < 3^(k^2+9)",
             "q_zero": "central envelope <= 3^(k^2+8)"}
 
@@ -87,5 +92,18 @@ def verify(k):
 if __name__ == "__main__":
     assert {t: H(t) for t in EXPECTED_H} == EXPECTED_H
     assert {t: G(t) for t in EXPECTED_G} == EXPECTED_G
+    for n in range(501):
+        assert M3(n) <= M2(n), ("M3<=M2", n)
+    for a in range(201):
+        for b in range(201):
+            assert M2(a) + M2(b) <= M2(a + b), ("M2 superadditivity", a, b)
+    for u in range(8, 201):
+        n = 2 * u + 6
+        m = 0
+        while (m + 1) * (m + 2) // 2 <= n:
+            m += 1
+        assert m <= u - 2
+        assert 2 * M2(n) <= n * (m + 1)
+        assert M2(n) <= (u + 3) * (u - 1)
     for k in range(5, 101):
         print(verify(k))
