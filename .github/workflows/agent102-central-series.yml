@@ -1,0 +1,16 @@
+name: Agent102 central series-pair exact diagnostic
+on:
+  push:
+    branches: [ci/agent102]
+    paths:
+      - 'problems/random-sumset-fringe-tail/sims/central_series_pair_agent102.py'
+      - '.github/workflows/agent102-central-series.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/random-sumset-fringe-tail/sims/central_series_pair_agent102.py
