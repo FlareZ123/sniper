@@ -25,7 +25,7 @@ theorem lower_window_implies_a47_plain (n k : Nat)
 
 theorem a148_shifted_index_lower (n k : Nat)
     (h : 16384 * k > 8191 * n) :
-    8192 * (2 * (k + 1)) >= 8191 * n := by
+    8192 * (k + 1) >= 4095 * n := by
   omega
 
 theorem a148_shifted_index_upper (n k : Nat)
