@@ -1,6 +1,6 @@
 # Cross-label aggregation for short ribbon clusters
 
-**Status:** Exact algebraic reduction; the proposed universal finite-B threshold B≥m−1 is **false** by the [A138 counterexample](cross-label-threshold-counterexample-agent138.md). The B=∞ coefficient-positivity question remains open. The all-zero and one-positive slices are proved. The earlier finite-pass reports at B=m−1,m are contradicted by the explicit four-row profile below. This does not resolve the general repaired skew shift bound and does not change the original-problem count.
+**Status:** Exact algebraic reduction; the proposed universal finite-B threshold B≥m−1 is **false** by the [A138 counterexample](cross-label-threshold-counterexample-agent138.md). The B=∞ coefficient-positivity question remains open for arbitrary profiles. The all-zero and one-positive slices are proved; the sparse two-endpoint family now has a proved sharp all-coordinate conductor, see below. The earlier finite-pass reports at B=m−1,m are contradicted by the explicit four-row profile below. This does not resolve the general repaired skew shift bound and does not change the original-problem count.
 
 ## Why this route is new
 
@@ -166,4 +166,4 @@ and the constant x coefficient at B=4 is -5/2304. See [A138's full proof and ind
 
 The [one-positive-block theorem](one-positive-block-agent138.md) proves the entire one-positive-step slice at B>=m-1, with an unscaled separated integer certificate at cap pair (A,m-1), and stronger positivity in the binom(A,s) basis. The all-zero slice above is likewise proved. These results remain valid.
 
-The algebraic aggregation identity remains exact. The remaining questions are positivity at B=infinity for arbitrary profiles and whether a uniform superlinear or profile-dependent conductor can suffice. The original skew shift problem remains open. Independent review of the new A138 proof and counterexample is pending.
+The [sparse endpoint conductor theorem (A73, preserved by A129)](sparse-endpoint-conductor-agent73.md) now proves strict ordinary coefficient positivity at B=infinity for every profile (1,0^(q-1),1), a uniform sufficient finite bound B>=2q(q+1), and the sharp all-coordinate threshold b_q~q^2/(2 log q) through both parities. The even-q lower obstruction is the x-constant z^(q-1) coefficient; the upper bound covers all degrees, not only the top. Exact Python and Lean scalar checks pass locally; independent review pending. The remaining questions are positivity for arbitrary profiles, conductors beyond this family and actual unscaled integer lifting. The original skew shift problem remains open.
