@@ -3,6 +3,9 @@ on:
   push:
     branches:
       - ci/agent50
+    paths:
+      - .github/workflows/agent106-k5-window.yml
+      - problems/overpartition-missing-integer-dyadic/sims/AlternatingWindow16.lean
 permissions:
   contents: read
 jobs:
