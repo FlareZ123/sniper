@@ -4,7 +4,7 @@
 
 **Dossier:** [Directed coloring-number comparison](../../problems/directed-coloring-linear-comparison/README.md)
 
-**Result:** No finite-valued function g can bound the two-sided directed weak k-coloring number by the one-sided graph parameter for all graphs and radii: on P_n at k=n−1, the one-sided value is 1 while the two-sided value is at least ⌈log₂(n+1)⌉. This disproves the joint assertion of Problem 3.5.
+**Result:** No finite-valued function g can bound the two-sided directed weak k-coloring number by the one-sided graph parameter for all graphs and radii: on P_n at k=n−1, the one-sided value is 1 while the two-sided value is exactly ⌈log₂(n+1)⌉. This disproves the joint assertion of Problem 3.5.
 
 **Proof:** [Complete path-family argument and supporting Lean/Python artifacts](../../problems/directed-coloring-linear-comparison/README.md) (same commit as this record).
 
