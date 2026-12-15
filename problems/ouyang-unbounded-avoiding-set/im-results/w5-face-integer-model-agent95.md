@@ -24,7 +24,7 @@ For a face (F), let (x(F)) and (y(F)) be the sums of the corresponding support e
 
 A28's degree-six counting inequality is
 [
-e_6\\ge203+(n-p)+3E_2+2E_3+E_4.
+e_6\ge203+(n-p)+3E_2+2E_3+E_4.
 ]
 Write (X_s) for the total pair excess on the six same-side pairs, (X_m) for the total excess on the nine mixed pairs, (Y=\sum_T y_T), and (Z=\sum_D z_D). The target is to prove
 [
