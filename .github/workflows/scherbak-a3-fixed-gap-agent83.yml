@@ -1,0 +1,65 @@
+name: Scherbak rank-three a=3 fixed-gap resultants (Agent 83)
+
+on:
+  push:
+    branches:
+      - ci/agent83
+    paths:
+      - ".github/workflows/scherbak-a3-fixed-gap-agent83.yml"
+      - "problems/scherbak-truncated-binomial-degeneracy/im-results/rank-three-a3-fixed-gap-resultants-agent83.md"
+      - "problems/scherbak-truncated-binomial-degeneracy/sims/scherbak_a3_fixed_gap_resultants_agent83.py"
+      - "problems/scherbak-truncated-binomial-degeneracy/sims/verify_scherbak_a3_fixed_gap_agent83.py"
+      - "problems/scherbak-truncated-binomial-degeneracy/sims/scherbak_a3_fixed_gap_summary_agent83.json"
+      - "problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakA3PositiveEvalAgent83.lean"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scherbak-a3-fixed-gap-agent83
+  cancel-in-progress: false
+
+jobs:
+  exact-resultants-and-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/scherbak-truncated-binomial-degeneracy/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact symbolic algebra dependency
+        run: python -m pip install sympy==1.14.0
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          lean --version
+      - name: Regenerate and hash-check all exact resultants; emit Lean coefficient proof
+        run: |
+          set -euxo pipefail
+          python problems/scherbak-truncated-binomial-degeneracy/sims/verify_scherbak_a3_fixed_gap_agent83.py \
+            --bundle-dir "$RUNNER_TEMP/scherbak-a3" \
+            --lean-output "$RUNNER_TEMP/ScherbakA3PositiveEvalAgent83.generated.lean"
+      - name: Kernel-check every positive coefficient vector
+        run: |
+          set -euxo pipefail
+          lean "$RUNNER_TEMP/ScherbakA3PositiveEvalAgent83.generated.lean"
+      - name: Upload exact resultant and Lean certificate bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scherbak-a3-fixed-gap-agent83-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/scherbak-a3/
+            ${{ runner.temp }}/ScherbakA3PositiveEvalAgent83.generated.lean
+          if-no-files-found: warn
+          retention-days: 30
