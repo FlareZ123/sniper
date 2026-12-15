@@ -1,0 +1,22 @@
+name: Critic Agent22 exact AP19 replay
+on:
+  push:
+    branches: [ci/critic]
+    paths:
+      - '.github/workflows/ci-critic-agent22-ap19.yml'
+      - 'problems/weighted-bernoulli-entropy/sims/APAllRatios22.cpp'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact GMP checker
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgmp-dev
+          g++ -O3 -std=c++17 problems/weighted-bernoulli-entropy/sims/APAllRatios22.cpp -lgmpxx -lgmp -o /tmp/apgmp
+      - name: Replay all-ratio certificate through length 19
+        run: /tmp/apgmp 8 19
