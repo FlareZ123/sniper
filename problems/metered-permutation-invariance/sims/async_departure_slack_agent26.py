@@ -105,6 +105,31 @@ def fifo_success(preferences, n, meter):
     return True
 
 
+def check_parametric_counterexamples():
+    checked = 0
+    for meter in range(1, 13):
+        streets = {meter + 2}
+        if meter + 2 <= 18:
+            streets.add(18)
+        for n in streets:
+            offset = n - meter - 2
+            preferences = [offset] * (2 * meter + 2) + [offset + 1, offset + 2]
+            small = fifo_trace(preferences, n, meter)
+            large = fifo_trace(preferences, n, meter + 1)
+            assert small[-1]["failed"] is True, (n, meter, preferences)
+            assert large[-1]["parked"] == n - 1, (n, meter, preferences)
+            assert small[2 * meter + 1]["occupied"] == set(range(offset + 1, offset + meter + 1))
+            assert large[2 * meter + 1]["occupied"] == (
+                set(range(offset, offset + meter)) | {offset + meter + 1}
+            )
+            assert small[2 * meter + 2]["parked"] == offset + meter + 1
+            assert large[2 * meter + 2]["parked"] == offset + meter
+            assert small[2 * meter + 2]["departed"][1] == offset + 1
+            assert large[2 * meter + 2]["departed"][1] == offset + meter + 1
+            checked += 1
+    return checked
+
+
 def check_small_aggregate_balance():
     rows = []
     first_bad = None
@@ -152,7 +177,9 @@ if __name__ == "__main__":
     nd = check_deletions()
     witness = check_fifo_counterexample()
     rows = check_small_aggregate_balance()
+    family = check_parametric_counterexamples()
     print(f"INSERTION PASS: {ni} exact dominated-set/preference cases, n<=8")
     print(f"DELETION PASS: {nd} exact dominated-set/departure-pair cases, n<=7")
     print(f"FIFO COUNTEREXAMPLE PASS: n=4, meters 2/3, preferences={witness}; larger succeeds, smaller fails")
     print(f"AGGREGATE PASS: first pointwise counterexample at m={rows[-1][0]}, A2={rows[-1][1]}, A3={rows[-1][2]}, both={rows[-1][3]}, large-only={rows[-1][4]}")
+    print(f"PARAMETRIC PASS: {family} shifted 2t+4 counterexamples, including n=18,t=10")
