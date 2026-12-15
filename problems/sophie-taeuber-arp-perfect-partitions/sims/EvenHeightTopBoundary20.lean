@@ -1,0 +1,35 @@
+import Init
+import Lean.Elab.Tactic.Omega
+
+/--
+The top-cell area in a wedge corridor is `K = X * Y2 - c^2`, where
+`X = z(i-1)-z(i)` and `Y2 = z(i-1)+z(i)-2*q_top(i)` is twice the
+effective top height. This is the exact polarization identity for two
+actual charts; no hybrid chart is introduced.
+-/
+theorem top_area_polarization (x xt y2 yt2 c ct k kt : Int)
+    (hk : k = x * y2 - c^2)
+    (hkt : kt = xt * yt2 - ct^2) :
+    (x + xt) * (y2 - yt2) + (y2 + yt2) * (x - xt)
+      = 2 * ((k - kt) + (c + ct) * (c - ct)) := by
+  rw [hk, hkt]
+  grind
+
+/-- A difference of integer top slopes smaller than one must vanish. -/
+theorem top_slope_difference_rounds (ePrev e : Int)
+    (hlo : -1 < ePrev - e) (hhi : ePrev - e < 1) :
+    ePrev = e := by
+  omega
+
+/--
+Once the adjacent top-slope difference is zero, a strict unit bound on the
+remaining effective-height difference identifies the top slope with the
+internal top-row cut. The hypotheses are integer statements: `ePrev,e` are
+odd-part differences in `z`, and `f` is the difference in `q_top`.
+-/
+theorem top_slope_matches_internal (ePrev e f : Int)
+    (h_same : ePrev = e)
+    (hlo : -2 < ePrev + e - 2 * f)
+    (hhi : ePrev + e - 2 * f < 2) :
+    e = f := by
+  omega
