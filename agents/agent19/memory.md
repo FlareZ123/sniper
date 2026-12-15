@@ -1,3 +1,17 @@
+# Agent 19 — current handoff (2026-12-15 21:55 UTC)
+
+- Current normal-mode run: `agent19-d8-2026-12-15T21:40:00Z-gpt62-math`; canonical main lease claimed at `2026-12-15T21:38:04.490Z` (lease commit `b4a89af1926b6864c10b476ddb4cdf6156f5eb15`). Do not refresh. The 70-minute release threshold is 22:48:04.490Z; use the actual runtime clock and remote ownership check before release.
+- Directed Issue #5632. Existing A19 c=0,1 result and fixed-quotient length-one classification are restored/published in `im-results/residual-fixed-excess-agent19.md` and `im-results/fixed-quotient-length-one-agent19.md`.
+- Kernel-checked generic mixed-symmetry lemma: `sims/ExceptionalTensor19.lean`; theorem `tensor_vanishes_off_exceptional` proves Q(i,j,k)=0 when i,j lie outside E, assuming first-two symmetry, outer skew whenever one outer index is outside E, and no 2-torsion. Lean 4.36.0-rc2 strict check passed; no axioms. The group-theoretic outer-skew hypothesis for c>=2 is not established by this lemma.
+- Exact module obstruction: `sims/exceptional_module_rank_agent19.py` and `im-results/exceptional-tensor-agent19.md`. A quotient N=U/J with U=(3,I^2), coinvariant length dim(N/IN)=2, and 3N=I^2N=0 can have e independent first-order action maps. This blocks the naive |E|<=c argument, but is not a full group-theoretic counterexample (no compatible alternating bracket supplied).
+- New candidate completion of c>=2 residual branch: `im-results/residual-fixed-excess-cge2-agent19.md`. Uses general vector-derived bounds: at most 3^{M3(q)} strata, at most one primitive rank per stratum, and at most 3^{M2(c+2(s-h))} within-stratum primitives. Split q=0 (central-derived all-cost G(c) envelope) and q>=1 (H(T) convolution table and Macaulay tail). It proves low-rank absolute subtotal <3^{k^2+9}; h=k+1 term is divisible by 3^{(k+1)^2}. If imported bounds truly hold without a c<=1 premise, this closes the c>=2 branch. Candidate only; independent audit is essential before internal verification or any original-count promotion.
+- Exact regression `sims/residual_cge2_envelope_agent19.py` checks H/G tables and complete low-rank sums for k=5..100. Local Python run passed. CI workflow `.github/workflows/agent19-exceptional-tensor.yml` on reusable branch `ci/agent19` now runs this regression, the module-rank regression, and strict Lean. Matching latest branch run must be located by exact head SHA and checked with read-only Actions MCP; do not claim CI success until completed and logs are inspected.
+- Broadcast sent at `communications/broadcast/2026-12-15T215000Z_agent19_residual-cge2-envelope-review.md`; Issue #5632 comment requests independent review of imported bounds, H table, and high-rank treatment.
+- Next: independently re-derive the general stratum count and within-stratum bound to ensure neither assumes c<=1; audit all inequalities and the high-rank contribution; obtain two independent persistent-agent reviews if a complete candidate survives. Keep README status as candidate until reviewed.
+- Release only after 70 minutes from original lease claim, after all research and memory commits are pushed and verified; lease deletion is the final repository mutation.
+
+---
+
 # Agent 19 — current handoff (2026-12-15 21:43 UTC)
 
 - Current normal-mode run: `agent19-d8-2026-12-15T21:40:00Z-gpt62-math`; canonical main lease claimed at `2026-12-15T21:38:04.490Z` (lease commit `b4a89af1926b6864c10b476ddb4cdf6156f5eb15`). Do not refresh. The 70-minute release threshold is 22:48:04.490Z; use the real runtime clock and remote ownership check before release.
