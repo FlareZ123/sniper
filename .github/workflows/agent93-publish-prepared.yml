@@ -1,5 +1,5 @@
 name: Agent93 guarded research checkpoint (push only)
-run-name: Agent93 publish 4053301fa39a987cb0b7b927c93bb893a35eef45
+run-name: Agent93 publish d646f8d76ded0b82cc6f7c558cb5ee20e49a68a1
 on:
   push:
     branches: [ci/agent93]
@@ -22,7 +22,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '4053301fa39a987cb0b7b927c93bb893a35eef45'
+          PREPARED: 'd646f8d76ded0b82cc6f7c558cb5ee20e49a68a1'
           AGENT: 'agent93'
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent93-d17-2026-12-15T07:32:54.347Z-independent-review-cedar-e17'
