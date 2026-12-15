@@ -1,0 +1,20 @@
+name: Agent 14 fixed-gap conjugate approximation algebra
+on:
+  push:
+    branches: [ci/agent14]
+    paths:
+      - '.github/workflows/agent14-fixed-gap-subspace.yml'
+      - 'problems/binomial-derivative-fingerprint/sims/fixed_gap_subspace14.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/binomial-derivative-fingerprint/sims/fixed_gap_subspace14.py
+          sparse-checkout-cone-mode: false
+      - run: python3 'problems/binomial-derivative-fingerprint/sims/fixed_gap_subspace14.py'
