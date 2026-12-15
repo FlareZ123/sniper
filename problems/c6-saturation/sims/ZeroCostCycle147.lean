@@ -38,8 +38,7 @@ theorem countP_unique_of_nodup
         simp [hzero, ih hxs ha' hP']
 
 /-- Cycles with private edges are linearly independent over F_2:
-no nonempty subfamily has every edge occurring an even number of times.
-The List records a finite subfamily without relying on Mathlib. -/
+no nonempty subfamily has every edge occurring an even number of times. -/
 theorem private_edge_cycles_independent
     {E : Type} [DecidableEq E] {n : Nat}
     (cycles : Fin n → List E) (privateEdge : Fin n → E)
@@ -67,7 +66,47 @@ theorem private_edge_cycles_independent
       rw [hcount] at hp
       omega
 
+inductive PortGraphEdge (n m : Nat) where
+  | port : Fin n → Fin m → PortGraphEdge n m
+  | bb : Fin m → Fin m → PortGraphEdge n m
+  | marked : Fin n → Fin n → PortGraphEdge n m
+  deriving DecidableEq
+
+def fourCycle {n m : Nat} (a b : Fin n) (u v : Fin m) : List (PortGraphEdge n m) :=
+  [.port a u, .bb u v, .port b v, .marked a b]
+
+theorem fourCycle_nodup {n m : Nat} {a b : Fin n} {u v : Fin m}
+    (hab : a ≠ b) (huv : u ≠ v) :
+    (fourCycle a b u v).Nodup := by
+  simp [fourCycle, hab, huv]
+
+theorem four_cycle_has_private_marked_edge
+    {n m : Nat} (a b : Fin n → Fin n) (u v : Fin n → Fin m)
+    (hpair : ∀ i j, a i = a j → b i = b j → i = j) :
+    ∀ i j, PortGraphEdge.marked (a i) (b i) ∈ fourCycle (a j) (b j) (u j) (v j) → i = j := by
+  intro i j h
+  simp [fourCycle] at h
+  exact hpair i j h.1 h.2
+
+theorem zero_cost_four_cycles_independent
+    {n m : Nat} (a b : Fin n → Fin n) (u v : Fin n → Fin m)
+    (hpair : ∀ i j, a i = a j → b i = b j → i = j)
+    (I : List (Fin n)) (hI : I.Nodup)
+    (heven : ∀ e : PortGraphEdge n m,
+      List.countP (fun i => decide (e ∈ fourCycle (a i) (b i) (u i) (v i))) I % 2 = 0) :
+    I = [] := by
+  apply private_edge_cycles_independent
+    (cycles := fun i => fourCycle (a i) (b i) (u i) (v i))
+    (privateEdge := fun i => PortGraphEdge.marked (a i) (b i))
+    (I := I) hI heven
+  · intro i
+    simp [fourCycle]
+  · exact four_cycle_has_private_marked_edge a b u v hpair
+
 #print axioms countP_unique_of_nodup
 #print axioms private_edge_cycles_independent
+#print axioms fourCycle_nodup
+#print axioms four_cycle_has_private_marked_edge
+#print axioms zero_cost_four_cycles_independent
 
 end ZeroCostCycle147
