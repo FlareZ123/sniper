@@ -32,3 +32,31 @@ theorem top_cube_coefficient_cancels
   rfl
 
 end Degree48
+
+
+namespace Degree48
+
+/-- A nonzero element of F_3 has square one. -/
+theorem square_eq_one_of_ne_zero (r : F3) (h : r ≠ 0) : r ^ 2 = 1 := by
+  cases r using Fin.cases with
+  | zero => contradiction
+  | succ r =>
+    cases r using Fin.cases with
+    | zero => rfl
+    | succ r =>
+      cases r using Fin.cases with
+      | zero => rfl
+      | succ r => exact Fin.elim0 r
+
+/-- The row relation has no solution when its leading coefficient vanishes. -/
+theorem row_relation_impossible_at_zero (x y : F3) :
+    (0 : F3) ^ 2 * (x + y) ≠ 1 := by
+  simp
+
+/-- The same row relation is solvable for every nonzero leading coefficient. -/
+theorem row_relation_solvable_when_nonzero (r : F3) (h : r ≠ 0) :
+    ∃ x y : F3, r ^ 2 * (x + y) = 1 := by
+  refine ⟨1, 0, ?_⟩
+  simp [square_eq_one_of_ne_zero r h]
+
+end Degree48
