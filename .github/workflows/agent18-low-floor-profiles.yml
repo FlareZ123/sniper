@@ -1,0 +1,13 @@
+name: Agent18 low-floor profile criterion
+on:
+  push:
+    branches: [ci/agent18]
+    paths:
+      - 'problems/u5-free-acyclic-token-sliding/sims/low-floor-profiles-agent18.js'
+      - '.github/workflows/agent18-low-floor-profiles.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node problems/u5-free-acyclic-token-sliding/sims/low-floor-profiles-agent18.js
