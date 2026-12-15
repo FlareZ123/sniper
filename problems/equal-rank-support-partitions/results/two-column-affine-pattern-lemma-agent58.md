@@ -31,3 +31,13 @@ For the binary (s=2) corollary, if two nonzero binary columns were scalar multip
 This gives a (2^s)-way row partition for (s) independent binary columns, with each class of rank at most (r-s+1), and a dual column partition. It does **not** by itself give a two-way support partition: merging pattern classes can raise their combined row span. In particular, the four classes for (s=2) need not be mergeable into two rank-((r-1)) classes.
 
 A useful next question is whether the actual support pattern inside these affine fibers permits a two-colouring whose two colour matrices both have rank at most (r-1). Any strengthening must explicitly handle the merging obstruction.
+
+## Pattern-union refinement
+
+More generally, for any subset (Psubseteq K^s), let (W_P) be the span of all rows whose selected-column pattern lies in (P). Then
+[
+dim W_Ple r-s+dimoperatorname{span}_K(P).
+]
+Indeed, (L(W_P)subseteqoperatorname{span}(P)), while the kernel of (L|_{W_P}) is contained in (ker L), which has dimension (r-s); rank-nullity gives the bound.
+
+Consequently, if the actual pattern set (P) of (s) independent columns can be partitioned as (P=P_1sqcup P_2) with (dimoperatorname{span}(P_i)le s-1) for each (i), then the corresponding two row groups each have rank at most (r-1). This is a sufficient condition for a two-hyperplane row cover. It reduces that particular route to a finite pattern-set problem in (K^s), but does not assert that every pattern set admits such a partition.
