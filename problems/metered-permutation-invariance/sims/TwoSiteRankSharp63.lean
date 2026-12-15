@@ -100,6 +100,35 @@ def m33 : Int := transfer (lowTuple 3 ++ highTuple 3)
 def witnessMinor : Int :=
   det4 m00 m01 m02 m03 m10 m11 m12 m13 m20 m21 m22 m23 m30 m31 m32 m33
 
+theorem m00_value : m00 = 572 := by decide
+theorem m01_value : m01 = 308 := by decide
+theorem m02_value : m02 = 510 := by decide
+theorem m03_value : m03 = 314 := by decide
+theorem m10_value : m10 = 291 := by decide
+theorem m11_value : m11 = 457 := by decide
+theorem m12_value : m12 = 243 := by decide
+theorem m13_value : m13 = 434 := by decide
+theorem m20_value : m20 = 413 := by decide
+theorem m21_value : m21 = 203 := by decide
+theorem m22_value : m22 = 369 := by decide
+theorem m23_value : m23 = 221 := by decide
+theorem m30_value : m30 = 287 := by decide
+theorem m31_value : m31 = 447 := by decide
+theorem m32_value : m32 = 240 := by decide
+theorem m33_value : m33 = 419 := by decide
+
+theorem witness_columns_independent (x0 x1 x2 x3 : Int)
+    (h0 : m00*x0 + m01*x1 + m02*x2 + m03*x3 = 0)
+    (h1 : m10*x0 + m11*x1 + m12*x2 + m13*x3 = 0)
+    (h2 : m20*x0 + m21*x1 + m22*x2 + m23*x3 = 0)
+    (h3 : m30*x0 + m31*x1 + m32*x2 + m33*x3 = 0) :
+    x0 = 0 ∧ x1 = 0 ∧ x2 = 0 ∧ x3 = 0 := by
+  rw [m00_value, m01_value, m02_value, m03_value,
+      m10_value, m11_value, m12_value, m13_value,
+      m20_value, m21_value, m22_value, m23_value,
+      m30_value, m31_value, m32_value, m33_value] at h0 h1 h2 h3
+  omega
+
 theorem transfer_minor_value : witnessMinor = 6396 := by decide
 
 theorem transfer_minor_nonzero : witnessMinor ≠ 0 := by
