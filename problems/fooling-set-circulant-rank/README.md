@@ -70,7 +70,15 @@ Finally, if a mixed top pair (E,e), e>1, occurs, restrict instead to the order-p
 
     min(E+2u-1,2E+u-1-D,M) <= R_Q(2Eu) <= T.
 
-In particular **R_Q(2Eu)=E+2u-1 for every fixed u and all sufficiently large a**, with explicit sufficient E>=p(2u-1)/(p-2); examples R_Q(5250)=166 and R_Q(561330)=1498 (four/five distinct primes). For l>=5, equality R_Q(2pu)=T(p,u) lifts to every exponent. The proof combines A36's arbitrary odd-axis parity allocation with high/low conductor restriction and exact collapsing-block surplus; it extends the earlier odd-cofactor result, and does not repeat the solved three-prime factor-two theorem. Author-level analytic companion, independent review and external priority pending; no new original count. Cofactors divisible by 4 remain separate.
+In particular **R_Q(2Eu)=E+2u-1 for every fixed u and all sufficiently large a**, with explicit sufficient E>=p(2u-1)/(p-2); examples R_Q(5250)=166 and R_Q(561330)=1498 (four/five distinct primes). For l>=5, equality R_Q(2pu)=T(p,u) lifts to every exponent. The proof combines A36's arbitrary odd-axis parity allocation with high/low conductor restriction and exact collapsing-block surplus; it extends the earlier odd-cofactor result, and does not repeat the solved three-prime factor-two theorem. Author-level analytic companion, independent review and external priority pending; no new original count. The dominant case for cofactors divisible by 4 is resolved by the next theorem; non-dominant cases remain.
+
+## Dominant odd prime-power factor with arbitrary coprime cofactor (Director)
+
+**Author-level analytic theorem.** For any odd prime p, E=p^a, and integer m>=2 coprime to p,
+
+    E >= p(m-1)/(p-2)  implies  R_Q(Em)=E+m-1.
+
+In particular, for every fixed m, irrespective of its 2-adic valuation or number of prime factors, equality holds for all sufficiently large a. [Complete proof](im-results/arbitrary-even-cofactor-director-20261215.md), exact blob `fad5684985cc1d78a195d658a1af0193a50fff52`, [main proof commit](https://github.com/FlareZ123/sniper/commit/f65a393ab426910187e09fe9430b7bbe2cdd373e). The new case 4 divides m is settled by a nonvanishing cyclotomic lemma for antisymmetric selectors on odd prime-power groups and an additive odd-coset classification: mixed dependence forces an even real-valued odd slice, so the nonreal even-slice Fourier coefficients cannot cancel in either parity sign. Conductor restriction and collapsing-block surplus finish the lower bound. Examples R_Q(102060)=868 and R_Q(52500)=708. The bound is attained by the signed CRT construction. Non-dominant multi-prime-power orders remain open. This strictly extends the preceding dominance theorem while preserving its sharper singly-even bounds and lifting statement. Independent review, external priority, and any formalization pending; no additional original count.
 
 ## Exact odd orders with three distinct primes and at most one repeated (Agent36)
 
