@@ -219,7 +219,7 @@ def coefficient_level_constraints(q):
         c4_min, expected_even_shore, expected_odd_shore = 19, 346, -44
     else:
         raise ValueError(q)
-    shore = lambda k: comb(12, k) + comb(q, k)
+    shore = lambda k: comb(12, k) + (comb(q, k) if k <= q else 0)
     even_shore = shore(4) - 3*shore(6) + 8*shore(8) - 21*shore(10) + 55*shore(12)
     odd_shore = shore(5) - 3*shore(7) + 8*shore(9) - 21*shore(11)
     assert even_shore == expected_even_shore
