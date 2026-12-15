@@ -11,3 +11,8 @@ This explains why the raw clause list can have unbounded arity and fail q-Horn w
 The Lean proof kernel-checks the universal Boolean implication for every k; the prefix lemma has no axioms and uniqueness uses only propext. It proves the Boolean consequence of the clause schema, not the geometric derivation.
 
 The independent graph/CSP replay reconstructs the family and recomputes all pair-derived clauses from distances, without importing the original checker. It checks 2-connectivity, BFS tree, cycle rank, tied gate potentials, exact clause multiplicities, clause essentiality, unique assignment, and direct-signature equivalence. PASS for k=1..10,12,16, up to 192 vertices; all assignments are exhausted through k=12. This is finite computational corroboration, not a proof for all k.
+
+
+## SAT-structure consequence
+
+The formula has a **strong Horn backdoor of size one**, namely x0. Under x0=1, every Ai reduces to the positive unit xi and every Bi,C is satisfied. Under x0=0, every Bi is Horn (it has the single positive literal xi) and C is all-negative; A clauses are satisfied. Thus either branch is Horn, and unit propagation settles both: x0=1 forces all xi=1; x0=0 makes B1 force x1, then B2 force x2, and so on, contradicting C. A DPLL solver branching on x0 therefore solves the family with linear propagation, despite the absence of a q-Horn weighting. The revised Lean file now proves existence as well as uniqueness of the all-true satisfying assignment.

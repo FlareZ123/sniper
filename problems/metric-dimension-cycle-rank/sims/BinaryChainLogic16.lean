@@ -52,3 +52,33 @@ theorem unique_solution (k : Nat) (x : Nat -> Bool)
 end BinaryChainLogic16
 #print axioms BinaryChainLogic16.prefix_true_of_zero_false
 #print axioms BinaryChainLogic16.unique_solution
+
+
+def allTrue : Nat -> Bool := fun _ => true
+
+theorem all_true_satisfies (k : Nat) :
+    (forall i, 1 <= i -> i <= k -> AClause allTrue i) /\\
+    (forall i, 1 <= i -> i <= k -> BClause allTrue i) /\\
+    CClause allTrue k := by
+  constructor
+  · intro i hi1 hik hx
+    rfl
+  constructor
+  · intro i hi1 hik
+    exact Or.inl rfl
+  · exact Or.inl rfl
+
+theorem exists_unique_solution (k : Nat) :
+    Exists fun x =>
+      (forall i, 1 <= i -> i <= k -> AClause x i) /\\
+      (forall i, 1 <= i -> i <= k -> BClause x i) /\\
+      CClause x k /\\
+      (forall i, i <= k -> x i = true) := by
+  refine ⟨allTrue, ?_⟩
+  rcases all_true_satisfies k with ⟨hA, hB, hC⟩
+  refine ⟨hA, hB, hC, ?_⟩
+  intro i hik
+  rfl
+
+#print axioms BinaryChainLogic16.all_true_satisfies
+#print axioms BinaryChainLogic16.exists_unique_solution
