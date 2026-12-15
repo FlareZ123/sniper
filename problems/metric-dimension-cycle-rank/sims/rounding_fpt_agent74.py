@@ -147,9 +147,11 @@ def self_test():
   assert s is not None and resolving(g,4,14,ct,s)
   from math import prod
   domain_count=prod(map(len,ds))
+  assert list(map(len,ds))==[4,2,2,2,2,k+1]
+  assert len(ct)==k+7 and domain_count==64*(k+1)
   assert domain_count<=2**len(ct)
   if k==64:
-   assert domain_count==4160 and 2**len(ct)//domain_count>10**17
+   assert 2**len(ct)//domain_count>10**17
    print("PASS: k=64 reduces 2^71 endpoint choices to 4160 omission assignments")
  def compositions(n):
   if n==0:yield ();return
