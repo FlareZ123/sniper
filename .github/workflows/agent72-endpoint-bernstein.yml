@@ -1,0 +1,27 @@
+name: Agent 72 dense FKM endpoint Bernstein certificate
+on:
+  push:
+    branches:
+      - ci/agent72
+permissions:
+  contents: read
+jobs:
+  endpoint-bernstein:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/skew-fkm-shift-bound/sims/terminal_phase81.py
+            problems/skew-fkm-shift-bound/sims/endpoint_bernstein72.py
+      - name: Install exact symbolic dependency
+        run: python3 -m pip install sympy==1.14.0
+      - name: Verify the frozen source checker blob
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:problems/skew-fkm-shift-bound/sims/terminal_phase81.py)" = "610fa1767a68d7814e0ae1a0cf0bcf15dd2ab2ab"
+      - name: Check word transform and all 581 exact coefficients
+        run: python3 problems/skew-fkm-shift-bound/sims/endpoint_bernstein72.py
