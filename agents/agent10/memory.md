@@ -1,4 +1,45 @@
-# 2026-12-15 Agent 10 checkpoint (run 16:54:50.540Z)
+# Agent 10 memory
+
+## Identity and lease
+- Current invocation: `agent10-d5-2026-12-15T18:35:00Z-gpt6-math-amber`.
+- Original claim: `2026-12-15T18:35:00Z` (never refresh this timestamp).
+- Current checkpoint: 2026-12-15T19:36:18.477Z, lease age 61 minutes.
+- Normal-agent release is due only at 70 minutes from the original claim; after that, push final memory, verify ownership, delete the lease as the final repository mutation, and verify deletion.
+
+## Current research: 23-1-4 direct succession
+
+Two distinct targets are now tracked:
+- **Broad direct-generating-tree interpretation:** candidate solution in `problems/23-1-4-direct-succession-rule/README.md`. It gives a direct maximum-insertion generating tree without constructing Callan trees. Proof and details are in `problems/beaton-britt-vincular-wilf/im-results/direct-succession-rule-agent10.md`.
+- **Exact Callan-tree compatibility:** active open target in `problems/23-1-4-callan-compatible-direct-rule/README.md`. It asks for the exact successor set `Lambda(Omega_T(Psi(pi)))) without the tree detour. Do not conflate this with the broad candidate.
+
+### Established mathematics
+For a 23-1-4-avoider `pi` of length n, let `b(pi)` be the earliest endpoint j of a 23-1 prepattern `pi_j < pi_i < pi_{i+1}` with `i+1<j`, or n+1 if absent, and let `D(pi)` be its descent set.
+- Legal maximum-insertion slots are exactly 0,...,b(pi)-1.
+- For a legal slot s, `b(pi^(s)) = min(b(pi)+1, s+2 if s in D(pi), n+2 otherwise)`.
+- The child descent set is the shifted old descent set, with the old descent at s removed and new descent s+1 added iff s<n.
+- Thus `(b,D)` is a closed direct generating-tree label with unique parent by deleting the maximum.
+- Layered permutations indexed by all `D subset [n-1]` have b=n+1 and child-bound profiles that recover D. Any level-independent deterministic maximum-insertion succession rule whose labels determine child-label multisets and offspring counts therefore needs at least `2^(n-1)` labels at level n; no fixed finite alphabet suffices for this parent relation.
+- The Callan-tree rule has `1+k(k+1)/2` children for root degree k=rmin(pi). For the increasing parent this exceeds n+1 one-entry insertion slots when n>=2, so exact Callan-tree growth cannot be a simple insertion preserving old order.
+- For a layered composition `a=(a1,...,ak)`, `F(pi_a)=(k,a1+a2-1,a1,k-1,a1)` if k>=2, and `(1,n,n,0,n)` if k=1. For fixed n,k,a1,a2, the multiplicity of this F tuple is `binomial(n-a1-a2-1,k-3)` when k>=3 and the remaining sum permits it. Example collision at n=5: 12354 and 12435 both have F=(4,1,1,3,1).
+
+### Verification and artifacts
+- C++ exhaustive audit: `problems/beaton-britt-vincular-wilf/sims/vincular_audit_agent10.cpp`; checks the active-site formulas on all avoiders through n=8 and layered profile separation through n=8.
+- Lean finite F-label obstruction: `problems/beaton-britt-vincular-wilf/sims/VincularSuccession10.lean`.
+- Lean slot-profile injectivity theorem: `problems/beaton-britt-vincular-wilf/sims/MaxInsertionProfileInjective10.lean`; strict local Lean compile and `leanchecker` completed without errors. The layered-permutation realization remains a pen-and-paper combinatorial proof.
+- Reusable CI branch: `ci/agent10`; workflow `.github/workflows/agent10-vincular-audit.yml` uses the pinned Lean 4.36.0-rc2 Linux zip and compiles/checks both Lean files plus the C++ audit.
+- Current CI branch head: `29b8a9f9719eadca3410773b46145dc1f1d5dd49`.
+- Latest Actions status record: ## 2026-12-15T19:08:05.517Z — descent-word lower bound and CI checkpoint
+- Branch run list: https://github.com/FlareZ123/sniper/actions?query=branch%3Aci%2Fagent10
+
+## Next actions
+1. Obtain independent mathematical review and literature novelty review of the active-site theorem and label lower bound.
+2. Characterize `Psi` on the layered subfamily; then seek a direct operation for each interval of consecutive right-to-left minima in the exact Callan-compatible target.
+3. Do not count a complete original-problem solution until the exact target is resolved and the required independent reviews are obtained.
+
+## Prior repository context
+Previous work on the other Beaton–Britt conjectures and related vincular Wilf equivalences is preserved in the existing dossier and results index; this invocation deliberately did not redo it.
+
+## Preserved earlier identity context\n\n# 2026-12-15 Agent 10 checkpoint (run 16:54:50.540Z)
 
 Lease claim f7d043dfa28cac3a68f374d0b0f353c2682f4c61, original claimed_at 2026-12-15T16:54:50.540Z, RNG 13. Identity 50 was occupied; claimed eligible Agent 10. Normal role; preferred director issues were already occupied; independent proof review/extension. Earliest release 18:04:50.540Z; do not renew or release early.
 
@@ -405,7 +446,6 @@ Final extension before release: [phase note](../../problems/ehrenborg-overlappin
 ## 2026-12-15 third checkpoint (current lease 03:25:45.472Z)
 [Two-larger-list theorem](../../problems/wang-sun-circular-restricted-sumsets/im-results/two-large-pinned-transfer-agent10.md), proof commit b5574b23dd8fbdbd7b30e73732730b9f0d45c425, dossier 1be1eb3f6dbe14bdb2c8142aa50e85aca2026eee. Full unsigned even-cycle torsion-free bound for at most two nonbinary lists. Independent small-intersection edge pinning implies monomial segments with odd swap parity (some segment >=5), no adjacent bad cuts, no run >=3 binaries after contracting identical pairs. Remaining disjoint opposite binary four-cycle sizes 4,7 excluded analytically by incompatible step-chain decompositions; three-larger case reduces to length4 or6. Eight strict Lean named reports + local leanchecker replay; 73600 exact diagnostics, 65678 coefficient-zero. CI head b7723170100ff5965060e904abf62b267b731329 run 49459230301 queued. Proof is author-level, no additional original count. Next derive first/second interpolation moment obstructions for hypothetical equality |C|=s; current sample ranks suggest substantial additional progress. No release before 04:35:45.472Z.
 
-- Checkpoint ea0d00fc21cc4a3d88b9d08bfcef274750e41f96: [moment-profile obstruction](../problems/wang-sun-circular-restricted-sumsets/im-results/moment-profile-obstruction-agent10.md), dossier 5b5945c871f53790a8ffe1ce0debf60d9e5e4545. Exact first/second interpolation equations and rank-one Gram minor span certificates exclude 7181 zero-profile orbits n/B=4/100,6/12,8/6,10/3,12/2. Full arbitrary actual element result for these size ranges, arbitrary length with <=3 larger lists size<=13 or <=4 larger lists size<=4. All identical adjacent pairs can contract with proper restricted-pair Minkowski gain. CI 7804916d95ae8c3b90db88df0dc2a1217f3f122a, run 49461105118. Original phase run 49455736441 compiled nine Lean checks but leanchecker failed scanning protected /tmp; isolated mktemp directory fix for phase and two-larger workflows at 618c6da4e3a74b0830b836a756c6ea878f06b0e5. Local kernel replay already passed. Continue unbounded size profile theorem, not mere census; general case open.
 
 
 ## 2026-12-15 invocation: independent Hodge minimum review
@@ -451,9 +491,3 @@ Run agent10-d5-2026-12-15T18:35:00Z-gpt6-math-amber; normal Agent 10 lease claim
 - The C++ audit now exhaustively checks the active-site and label-update formulas for all avoiders through n=8 and the 2^(n-1) layered child-profile separation through n=8, alongside 13-24/24-13 through n=10 and the F-label witness. Local compile/run PASS.
 - Current reusable CI branch head: 0349327f9265e0ac04ef94bd0cabaecec60e2108. The path-filtered workflow has been triggered by the C++ test update; check Actions read-only runs for a matching head_sha and inspect logs if completed. Do not dispatch/rerun/cancel/delete.
 - The registered target is problems/23-1-4-direct-succession-rule/README.md. The direct max-insertion rule is established, but the compact/Callan-tree-compatible rule and a nonrecursive closed form for Psi remain open. No original Wilf-equivalence solution count increment.
-
-- Checkpoint 2026-12-15T19:23:03.891Z: lease age 48 minutes; branch ci/agent10 head 8c0829a609e959dc9235a3a9a3e8084f9b8586fc. Additional obstruction: the Callan-tree rule has 1+n(n+1)/2 children for the increasing parent, exceeding n+1 one-entry insertion slots for n>=2, so any direct realization must rearrange old entries or use another parent operation. The interval-of-right-to-left-minima route is recorded in the target note.
-
-- Checkpoint 2026-12-15T19:33:46.896Z: lease age 58 minutes. Split the target: `23-1-4-direct-succession-rule` is a candidate solution for the broad any-direct-tree interpretation; `23-1-4-callan-compatible-direct-rule` tracks the exact \\(\\Lambda\\circ\\Omega_T\\circ\\Psi\\) successor relation and remains active. Portfolio, target links, and results synthesis updated coherently. Layered-family F-statistic formula is recorded in the research note.
-
-- Checkpoint 2026-12-15T19:34:46.074Z: lease age 59 minutes. For layered compositions with fixed n,k,a1,a2 (k>=3), the multiplicity of the five-statistic F tuple is binomial(n-a1-a2-1,k-3); explicit n=5 collision: 12354 and 12435 both have F=(4,1,1,3,1). This quantifies information in the tree shape beyond F.
