@@ -1,0 +1,63 @@
+name: Agent62 online abelian strict replay and divisible half-length
+on:
+  push:
+    branches: [ci/agent62]
+    paths:
+      - '.github/workflows/agent62-online-abelian-divisible.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/online-abelian-thue-game/sims/OnlineAbelian99.lean'
+      - 'problems/online-abelian-thue-game/sims/OnlineAbelian62.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/online-abelian-thue-game/sims
+      - name: Verify immutable source and installer pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          test "$(git hash-object problems/online-abelian-thue-game/sims/OnlineAbelian99.lean)" = 8dac0547fe62355c8d9aa7e36a135a6c56bd5b10
+          test "$(git hash-object problems/online-abelian-thue-game/sims/OnlineAbelian62.lean)" = 0b163be08d349116aefc2126d6bafd2553de100b
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel compilation and independent replay
+        shell: bash
+        working-directory: problems/online-abelian-thue-game/sims
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$PWD"
+          lean --version
+          for mod in OnlineAbelian99 OnlineAbelian62; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$mod.olean" "$mod.lean" | tee "$mod.log"
+            leanchecker --verbose "$mod"
+          done
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          required = {
+              "OnlineAbelian99": {"OnlineAbelian99.step_is_insertion", "OnlineAbelian99.finite_alphabet_loses", "OnlineAbelian99.square_in_context", "OnlineAbelian99.arbitrary_start_loses"},
+              "OnlineAbelian62": {"OnlineAbelian62.exact_statement", "OnlineAbelian62.signature_flip", "OnlineAbelian62.divisible_half_length", "OnlineAbelian62.contextual_step", "OnlineAbelian62.divisible_arbitrary_start"},
+          }
+          for module, names in required.items():
+              records = {}
+              for line in Path(module + ".log").read_text().splitlines():
+                  match = re.fullmatch(r"'([^']+)' depends on axioms: \[(.*)\]", line)
+                  if match:
+                      name, deps = match.groups()
+                      assert name not in records, name
+                      records[name] = {x.strip() for x in deps.split(",") if x.strip()}
+                  else:
+                      raise AssertionError(line)
+              assert set(records) == names, (module, records)
+              assert all(deps <= allowed for deps in records.values()), records
+          print("PASS: nine exact declaration axiom reports, standard axioms only")
+          PY
