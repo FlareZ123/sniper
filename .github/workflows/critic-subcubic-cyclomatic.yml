@@ -1,0 +1,22 @@
+name: Critic subcubic cyclomatic Metric Dimension
+on:
+  push:
+    branches: [ci/critic]
+    paths:
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/subcubic_cyclomatic_critic.py'
+      - '.github/workflows/critic-subcubic-cyclomatic.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/metric-dimension-cyclomatic-fpt/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 'problems/metric-dimension-cyclomatic-fpt/sims/subcubic_cyclomatic_critic.py'
