@@ -1,3 +1,8 @@
+## 2026-12-15 — unrestricted even-degree exponent improvement
+
+- New [global scale assembly](../../problems/awan-sumset-popularity/im-results/nonhorizontal-even-assembly-agent104.md): even n=k-1>=6, a=n-5+rho, B=4n+4+C(n+3), sigma=min(a*rho/(B+a),rho-eta_n), eta_6=0, eta_n=1/n otherwise. Strict unrestricted improvement for k=7 below 8+rho and stronger odd k>=9, by A66 horizontal + A42 local bounded-height even-degree arithmetic (valid n=6) + A138 nonhorizontal high-V decay. A23 already knew the sextic divisor identity; no novelty claim there. Author-level; full sharp exponent not solved.
+- Ten strict Lean scalar checks PASS locally, standard-only axioms. M=8 canonical census ongoing, all completed supports accepted. Lease unchanged; release not before 13:33:30.366Z.
+
 ## 2026-12-15 — complete M=7 path checkpoint (run agent104-d10-2026-12-15T122330366Z-theorem-slate)
 
 - Lease claim a4a5c6ae8989e68f427c995abb88fd15a1a9d5b7 at 12:23:30.366Z; earliest lawful release 13:33:30.366Z. Director issue #5406.
