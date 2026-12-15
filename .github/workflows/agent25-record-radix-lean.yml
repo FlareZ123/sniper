@@ -1,0 +1,41 @@
+name: Agent25 record radix Lean and decoder replay
+on:
+  push:
+    branches: [ci/agent25]
+    paths:
+      - '.github/workflows/agent25-record-radix-lean.yml'
+      - 'problems/lillo-rosas-record-partitions/sims/RecordRadix25.lean'
+      - 'problems/lillo-rosas-record-partitions/sims/shallow_record.py'
+      - 'problems/lillo-rosas-record-partitions/sims/check.py'
+      - 'problems/lillo-rosas-record-partitions/sims/factors.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/lillo-rosas-record-partitions/sims/RecordRadix25.lean
+            /problems/lillo-rosas-record-partitions/sims/shallow_record.py
+            /problems/lillo-rosas-record-partitions/sims/check.py
+            /problems/lillo-rosas-record-partitions/sims/factors.py
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel check of signed radix decoder
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/lillo-rosas-record-partitions/sims/RecordRadix25.lean
+      - name: Exact independent height-two PGF decoder
+        run: |
+          python3 -m pip install sympy
+          python3 problems/lillo-rosas-record-partitions/sims/shallow_record.py --n 23
