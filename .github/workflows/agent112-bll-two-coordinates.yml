@@ -1,0 +1,37 @@
+name: Agent112 BLL two-coordinate exact replay
+on:
+  push:
+    branches: [ci/agent112]
+    paths:
+      - '.github/workflows/agent112-bll-two-coordinates.yml'
+      - 'problems/beniamini-lavee-linial-balanced-permutations/sims/test_two_coordinates112.py'
+      - 'problems/beniamini-lavee-linial-balanced-permutations/sims/BalanceTwoCoordinates112.lean'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/beniamini-lavee-linial-balanced-permutations/sims/test_two_coordinates112.py
+            /problems/beniamini-lavee-linial-balanced-permutations/sims/BalanceTwoCoordinates112.lean
+            /.github/actions/setup-pinned-lean/action.yml
+      - name: Verify exact sources
+        run: |
+          test "$(git hash-object problems/beniamini-lavee-linial-balanced-permutations/sims/test_two_coordinates112.py)" = b8e0a5e956bbc639b3ce13e7795b5badbdc48479
+          test "$(git hash-object problems/beniamini-lavee-linial-balanced-permutations/sims/BalanceTwoCoordinates112.lean)" = 31d130143d138b951c085b9e6712caab84aa22e4
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - name: Replay literal pattern and arithmetic checks
+        run: python3 problems/beniamini-lavee-linial-balanced-permutations/sims/test_two_coordinates112.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check Lean scalar proof and kernel replay
+        run: |
+          cd problems/beniamini-lavee-linial-balanced-permutations/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o BalanceTwoCoordinates112.olean BalanceTwoCoordinates112.lean
+          LEAN_PATH="$PWD" leanchecker --verbose BalanceTwoCoordinates112
