@@ -1,0 +1,43 @@
+name: Agent 45 complete bipartite rank-six excess exclusion
+on:
+  push:
+    branches: [ci/agent45]
+    paths:
+      - 'problems/asymmetric-depth-sparse-even/sims/rank_six_profiles_agent45.py'
+      - 'problems/asymmetric-depth-sparse-even/sims/rank_six_profile_search_agent45.cpp'
+      - 'problems/asymmetric-depth-sparse-even/sims/twograph_rank_six_agent45.cpp'
+      - '.github/workflows/agent45-rank-six-complete-bipartite.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install numpy==2.3.5 sympy==1.14.0
+      - name: Exact switching classes, projectors, cross columns and realizations
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/asymmetric-depth-sparse-even
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror sims/twograph_rank_six_agent45.cpp -o /tmp/tg
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror sims/rank_six_profile_search_agent45.cpp -o /tmp/search
+          for n in 18 22; do
+            for a in 5 7; do
+              python3 sims/rank_six_profiles_agent45.py "$n" "$a" --out /tmp/profiles
+              if [ "$a" = 5 ]; then test ! -s /tmp/profiles
+              else
+                if [ "$n" = 18 ]; then test "$(wc -l </tmp/profiles)" = 120
+                else test "$(wc -l </tmp/profiles)" = 480; fi
+                /tmp/search </tmp/profiles
+              fi
+            done
+          done
+          for case in '18 9 4' '22 9 14' '22 11 7'; do
+            read -r n a expected <<< "$case"
+            /tmp/tg "$a" "$((n-1))" >/tmp/classes
+            test "$(wc -l </tmp/classes)" = "$expected"
+            python3 sims/rank_six_profiles_agent45.py "$n" "$a" --input /tmp/classes --out /tmp/profiles
+            test ! -s /tmp/profiles
+          done
