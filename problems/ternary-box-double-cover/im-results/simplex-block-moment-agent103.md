@@ -74,7 +74,7 @@ where (F(z,u)=u^2-A(z,1)u-B(z)). Since F decreases with z and increases with u o
 [
 0.002611554273775116<mu<0.002611554273829129.
 ]
-All sign and bound checks use Python Fraction arithmetic; no floating-point comparison is used for this enclosure.
+All sign and bound checks use Python Fraction arithmetic; no floating-point comparison is used for this enclosure. The seven resulting integer inequalities are also kernel-checked without axioms in [SimplexMoment103.lean](../sims/SimplexMoment103.lean); this formalizes the arithmetic enclosure, not the analytic singularity argument.
 
 ## Exact finite checks
 
