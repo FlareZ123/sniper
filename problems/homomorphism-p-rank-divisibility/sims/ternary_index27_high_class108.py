@@ -77,3 +77,27 @@ for N in range(1,151):
                 assert 117*(9*h+m)+39*l<=113*N
                 cases+=1
 print("PASS",cases,"integer incidence extremal checks and Macaulay margins")
+
+# Exceptional class-seven kernel: quotient by the constant line in each block.
+def lift(a):
+    return tuple(x for j in range(3) for x in (a[2*j],a[2*j+1],0))
+def reduce(v):
+    return tuple((v[3*j+i]-v[3*j+2])%3 for j in range(3) for i in range(2))
+def diff(a,u):
+    v=lift(a); w=perm(v,u)
+    return reduce(tuple((x-y)%3 for x,y in zip(w,v)))
+W=list(product(range(3),repeat=6))
+U=list(product(range(3),repeat=3))
+checks=0
+for j in range(3):
+    for value in (1,2):
+        b=tuple(value if i==j else 0 for i in range(3))
+        R={diff(a,b) for a in W}
+        assert len(R)==3
+        acceptable=[a for a in W if all(diff(a,u) in R for u in U)]
+        assert len(acceptable)==len(W)//9
+        # The normalization functional is the sum of the original coordinates.
+        for residue in range(3):
+            assert sum(sum(a)%3==residue for a in acceptable)==27
+        checks+=len(W)
+print("PASS",checks,"exceptional degree-nine fiber vector cases; 81 acceptable, 27 per normalization")

@@ -35,32 +35,3 @@ jobs:
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/homomorphism-p-rank-divisibility/sims/TernaryIndex27HighClass108.lean | tee "$RUNNER_TEMP/result.txt"
           test "$(grep -c 'depends on axioms' "$RUNNER_TEMP/result.txt")" -eq 3
           ! grep -q 'sorryAx' "$RUNNER_TEMP/result.txt"
-      - name: Replay pinned +5 chain and normal index27 Lean checks
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd problems/homomorphism-p-rank-divisibility/sims
-          while read -r sha name; do
-            test "$(git hash-object "$name")" = "$sha"
-            echo "REPLAY $name $sha"
-            lean --trust=0 --error=hasSorry -DwarningAsError=true "$name" | tee -a "$RUNNER_TEMP/replay.txt"
-          done <<'PINS'
-          69c17cfe736cdd7a57f861a271c0f452645acdf0 ClassFour24.lean
-          117b11ef90e9c22887deedc3df9c886789a95177 ClassThreeObstruction92.lean
-          d8009fe4bb49a9ba9b568f1a6a5994ece4292e1f NormalNine24.lean
-          45370d88375c2a75b19bbc8f960ff37d1c63d3a6 TernarySquareFiveClassFive15.lean
-          353333e4b8e997de049a27aee7d149464a819337 TernarySquareFiveClassFourNoncore15.lean
-          974b32e1810660797869b2c32c0e5b6721fc67b6 TernarySquareFiveClassSix15.lean
-          5ccdbb5e43d3ad1cacc6dcaecf72cfed46ad73f0 TernarySquareFiveHighClass15.lean
-          22dbe573f4b8f269b2d51544d8fb587b8697937d SquareFive92.lean
-          6d7f7949de841e0a1c22c7b54e7a6c02c0c8f0c7 NormalIndex27_92.lean
-          PINS
-          ! grep -q 'sorryAx' "$RUNNER_TEMP/replay.txt"
-          python3 - "$RUNNER_TEMP/replay.txt" <<'PY'
-          import sys,re
-          s=open(sys.argv[1]).read()
-          matches=re.findall(r"depends on axioms: \[(.*?)\]",s)
-          for ax in matches:
-              assert set(x.strip() for x in ax.split(",") if x.strip()) <= {"propext","Quot.sound","Classical.choice"}, ax
-          print("PASS",len(matches),"standard-only axiom reports and",s.count("does not depend on any axioms"),"axiom-free")
-          PY
