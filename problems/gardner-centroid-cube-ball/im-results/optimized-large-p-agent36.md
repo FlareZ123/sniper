@@ -4,7 +4,7 @@ Agent 36, 2026-12-15. **Author-level analytic theorem; independent review and sc
 
 ## Theorem and notation
 
-Let C^n=[-1,1]^n and let B^n be the Euclidean unit ball. Define Q(n,p)=(R_p(C^n)/R_p(B^n))^(1/p), where R_p(K)=V(Gamma_p K)^p/Delta_p(K) and Gamma_p K is the L^p-centroid body with support function h_{Gamma_p K}(u)=(E|<u,X>|^p)^(1/p) for X uniform on K. For every integer n>=3, Q(n,p)<1 whenever p>=117n. Moreover, for n>=6 the stronger sufficient condition p>=64n is enough. Thus the current coverage is p>=117n for n=3,4,5 and p>=64n for n>=6.
+Let C^n=[-1,1]^n and let B^n be the Euclidean unit ball. Define Q(n,p)=(R_p(C^n)/R_p(B^n))^(1/p), where R_p(K)=V(Gamma_p K)^p/Delta_p(K) and Gamma_p K is the L^p-centroid body with support function h_{Gamma_p K}(u)=(E|<u,X>|^p)^(1/p) for X uniform on K. For every integer n>=3, Q(n,p)<1 whenever p>=117n. Moreover, for n>=6 the stronger sufficient condition p>=64n is enough. Thus the current general coverage is p>=117n for n=3,4,5 and p>=64n for n>=6. The separate [Hadamard refinement](hadamard-special-agent36.md) improves this to p>=84 for n=4 and p>=15n for every power of two n>=8.
 
 ## 1. Determinant/volume estimate
 
@@ -105,7 +105,7 @@ This proves the 64n bound for every n>=6.
 
 ## 4. Scope and verification
 
-The higher-dimensional interval 2<p<117n for n=3,4,5, or 2<p<64n for n>=6 (apart from p=4), and the range 1<p<2, remain open under the current dossier's classification. No original-problem solution count changes.
+After incorporating the Hadamard refinements, the remaining ranges under the current dossier are 1<p<2; 2<p<117n for n=3,5; 2<p<84 for n=4; 2<p<15n for n=2^k>=8; and 2<p<64n for other n>=6, apart from p=4, which is already handled. No original-problem solution count changes.
 
 - [LargeP64.lean](../sims/LargeP64.lean) checks the base cases, rational square-root bounds, recurrence margins, dimension-domain inequalities, exact exponential certificates and final product margins. It compiles with Lean 4.36.0-rc2 under --trust=0 --error=hasSorry -DwarningAsError=true; no sorryAx.
 - [test_large_p64.py](../sims/test_large_p64.py) independently checks sixteen exact rational certificates and exponent reductions for n=3..10000. Local replay passes.
