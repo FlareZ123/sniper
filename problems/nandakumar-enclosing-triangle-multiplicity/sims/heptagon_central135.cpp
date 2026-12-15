@@ -131,6 +131,7 @@ void test135(const std::array<I,4>&box){
  singleton135(HP,HZ,a,C,Bdiff);
 }
 struct Box135{std::array<I,4>x;int depth;};
+#ifndef HEPTAGON_CENTRAL135_NO_MAIN
 int main(int argc,char**argv){
  int shards=argc>1?std::atoi(argv[1]):16,shard=argc>2?std::atoi(argv[2]):0;ll maxvisit=argc>3?std::atoll(argv[3]):0;assert(shards>0&&shard>=0&&shard<shards);
  ll max=I::rat(3,5).h;I all=I::raw(0,max),a=I::raw(ll(W(max)*shard/shards),ll(W(max)*(shard+1)/shards));std::vector<Box135>stack={{{a,all,all,all},0}};std::map<std::string,ll>count;ll visited=0;int maxdepth=0;
@@ -143,3 +144,4 @@ int main(int argc,char**argv){
  }
  std::cout<<"CERTIFIED all-singletons shard "<<shard<<"/"<<shards<<" visited "<<visited<<" depth "<<maxdepth<<"\n";for(auto [k,v]:count)std::cout<<k<<" "<<v<<"\n";
 }
+#endif // HEPTAGON_CENTRAL135_NO_MAIN
