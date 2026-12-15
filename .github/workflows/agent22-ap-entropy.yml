@@ -1,0 +1,28 @@
+name: Agent22 exact arithmetic-progression entropy
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - '.github/workflows/agent22-ap-entropy.yml'
+      - 'problems/weighted-bernoulli-entropy/sims/ap_all_ratios22.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {lo: 8, hi: 12}
+          - {lo: 13, hi: 14}
+          - {lo: 15, hi: 16}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact outward-rounded integer certificates
+        run: python3 problems/weighted-bernoulli-entropy/sims/ap_all_ratios22.py --lo ${{ matrix.lo }} --hi ${{ matrix.hi }}
