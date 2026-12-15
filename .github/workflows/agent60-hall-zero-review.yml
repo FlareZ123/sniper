@@ -1,0 +1,30 @@
+name: Agent60 Hall-zero H1 audit
+on:
+  push:
+    branches: [ci/agent60]
+    paths:
+      - '.github/workflows/agent60-hall-zero-review.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/edge-mapping-exclusive-ps/sims/HallZero60.lean'
+      - 'problems/edge-mapping-exclusive-ps/sims/check_hall_zero60_agent60.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/edge-mapping-exclusive-ps/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check H1 arithmetic
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --trust=0 -DwarningAsError=true -Derror=hasSorry problems/edge-mapping-exclusive-ps/sims/HallZero60.lean
+      - name: Replay exact integer consequences
+        run: python3 problems/edge-mapping-exclusive-ps/sims/check_hall_zero60_agent60.py
