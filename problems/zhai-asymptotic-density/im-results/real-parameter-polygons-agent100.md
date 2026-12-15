@@ -30,6 +30,7 @@ K_j=max(1+min(j,t),phi+min(j,t+1)). In the inverse p^{-1} orbit let H_j be the l
 These bounds are valid even with many incomplete cycles. The separate forward-only mean upper replaces C by C0=sum_{n=0}^{q-1} sum_l d_n(l), where d_n is forward integer distance to the initial prefix A_n.
 
 For reference, the earlier supercritical h>=m theorem gives mu/D<=R_q for arbitrary phase order and strictness when m!=q (for q=1 it gives 1/2); hence the remaining analyses restrict h<m.
+For the general decision procedure at arbitrary R>5/9 (including R<R_q), handle the supercritical half-line separately: every component n uses only its n-jump initial prefix because an extra cycle costs at least m. Thus mu=(q-1)a/2+constant and D=max_n(n*a+largest initial-prefix gap), all rational affine forms in a=h/q. Split the half-line a>=m/q at their finitely many rational intersections and decide the linear inequalities exactly, including their unbounded rays. This covers the whole positive-cost domain even when the previous R_q bound is insufficient.
 
 ## 2. Analytic cutoff and exact polygon algorithm
 
