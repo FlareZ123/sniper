@@ -1,0 +1,22 @@
+name: Agent8 bounded cross-cycle exact theorem
+on:
+  push:
+    branches: [ci/agent8]
+    paths:
+      - '.github/workflows/agent8-golden-cycle-trajectory.yml'
+      - 'problems/imaginary-independence-root-minimum/sims/golden-cycle-trajectory-agent8.cpp.gz'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and replay exact integer certificate
+        working-directory: problems/imaginary-independence-root-minimum
+        run: |
+          gzip -dc sims/golden-cycle-trajectory-agent8.cpp.gz > /tmp/cycle.cpp
+          echo '0b61e28e25de1833d03d936c689e1c74bdc05a85d615540ab3e8d5e1a62ea76f  /tmp/cycle.cpp' | sha256sum -c
+          g++ -std=c++17 -O3 /tmp/cycle.cpp -o /tmp/cycle
+          /tmp/cycle
