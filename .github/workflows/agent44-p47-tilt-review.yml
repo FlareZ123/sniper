@@ -1,0 +1,43 @@
+name: Agent 44 P47 tilted-transfer review
+
+on:
+  push:
+    branches:
+      - ci/agent44
+    paths:
+      - .github/workflows/agent44-p47-tilt-review.yml
+      - problems/stirling-lucky-polynomials/im-results/logarithmic-tilted-pressure-agent47.md
+      - problems/stirling-lucky-polynomials/sims/TiltedPressure47.lean
+      - problems/stirling-lucky-polynomials/sims/tilted_pressure47.py
+      - problems/stirling-lucky-polynomials/sims/P47Glue44.lean
+      - problems/stirling-lucky-polynomials/sims/check_p47_glue44.py
+
+permissions:
+  contents: read
+
+jobs:
+  exact-transfer-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reproduce exact tilted-pressure diagnostics
+        run: python problems/stirling-lucky-polynomials/sims/tilted_pressure47.py
+      - name: Check boundary index partition
+        run: python problems/stirling-lucky-polynomials/sims/check_p47_glue44.py
+      - name: Install pinned Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Check comparator scalar lemmas
+        run: lean problems/stirling-lucky-polynomials/sims/TiltedPressure47.lean
+      - name: Check boundary index lemmas
+        run: lean problems/stirling-lucky-polynomials/sims/P47Glue44.lean
