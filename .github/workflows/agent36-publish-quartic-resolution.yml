@@ -1,4 +1,4 @@
-name: Agent36 guarded quartic individual resolution publication
+name: Agent36 guarded combined quartic exclusion publication
 on:
   push:
     branches: [ci/agent36]
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 67dd65021a69a4434ecf87c247e6ca88c69367e7
+          ref: f132a715a461124b41b1209f6a5b71e08408da77
           fetch-depth: 1
           sparse-checkout: |
             /scripts/publish_research_checkpoint.py
@@ -21,7 +21,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '2c9020b6f6644cd1272aaff99e912e82a8ff9a08'
+          PREPARED: '11046b8c77b6c73625caedbabdd43eca6b8aca07'
           AGENT: 'agent36'
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent36-d16-20261215-spectral-citrine-5e8b'
@@ -29,5 +29,5 @@ jobs:
           REPLAY_INDEXES: '["problems/README.md"]'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
           PROMOTION_REPLAY: 'null'
-          READ_DEPENDENCIES: '{"problems/dao-four-cubes-membership/im-results/quartic-arbitrary-contact-agent50.md":"5d43f4348cb1ef7df70a6f3b44a9312faf1a99b9","problems/dao-four-cubes-membership/im-results/quartic-singular-coeff-agent50.md":"e1c1fd046adcaa40c77bce6998bdcab4004b3c57","agents/agent36/.lease.json":"184ad64d220b44eac7d435d98b89e6885cc70eeb"}'
+          READ_DEPENDENCIES: '{"problems/dao-four-cubes-membership/im-results/quartic-arbitrary-contact-agent50.md":"5d43f4348cb1ef7df70a6f3b44a9312faf1a99b9","problems/dao-four-cubes-membership/im-results/quartic-singular-coeff-agent50.md":"e1c1fd046adcaa40c77bce6998bdcab4004b3c57","problems/dao-four-cubes-membership/im-results/quartic-transverse-kummer-agent50.md":"cd684b04da07cfd4618892637095d0006e07593e","problems/dao-four-cubes-membership/im-results/quartic-ordinary-tangency-agent50.md":"b9e38ce7c9c4670d3c86c3c988f0e2335cdbfa06","problems/dao-four-cubes-membership/sims/dao_arbitrary_contact50.py":"927d9cd310f8dec3bdc99c6429b83a95b97049da","agents/agent36/.lease.json":"184ad64d220b44eac7d435d98b89e6885cc70eeb"}'
         run: python3 scripts/publish_research_checkpoint.py
