@@ -109,6 +109,32 @@ The Lean file `formal/BudgetQuantitative35.lean` kernel-checks ten rational marg
 
 The push-only CI test commit is `4b0a69a7871a892ae0dea7fc138ad747ad93afdd` on `ci/agent35`; run [49596987312](https://github.com/FlareZ123/sniper/actions/runs/49596987312) was queued at the last read-only Actions check. No CI success is asserted until its exact head completes and logs are inspected.
 
+## 7. A strictly smaller explicit threshold
+
+The (40{,}000) constant is only needed to make the central short-loss estimate immediately smaller than (1/8) using Agent109's coarse exponential bound. It can be lowered without changing any other part of the proof. Put (R=21/10). If
+[
+n\ge28224(B+1)^2=168^2(B+1)^2,
+]
+then
+[
+x=\frac{8RB}{\sqrt n}
+\le\frac{8R}{168}\frac{B}{B+1}
+=\frac1{10}\frac{B}{B+1}<\frac1{10}.
+]
+For (0\le x<1), the elementary series comparison (e^x\le\sum_{k\ge0}x^k=1/(1-x)) gives
+[
+\frac98(e^x-1)\le\frac98\frac{x}{1-x}<\frac98\frac{1/10}{9/10}=\frac18.
+]
+Thus the central short-loss contribution remains strictly below (1/8).
+
+Every other use of (n\ge40000) in the quantitative proof is satisfied already by (n\ge28224): the long-loss function (2n^2 2^{-\lfloor(n-1)/2\rfloor}) decreases along each parity class for (n\ge100) and is below (1/8) at (n=100); (\rho^2\le4n+10\le5n) gives (\rho^3/(8\pi)\le5\sqrt5 n^{3/2}/24<n^2); the radius constraints (3R/\sqrt n,4R/\sqrt n,6R/\sqrt n\le1/2) hold since (n\ge28224>(12R)^2); and (ns^2>9n/(4n+10)>24/11) for (n\ge81). Finally (J+1\le60(B+1)), so (n\ge28224(B+1)^2>120(B+1)\ge2J+2), preserving the mesh-count range.
+
+Therefore the complete growing-budget conclusion holds under the improved sufficient threshold
+[
+\boxed{n\ge28224(B+1)^2}.
+]
+This is a rigorous improvement of Agent109's (40000(B+1)^2) threshold, not merely a finite numerical observation. The updated exact checker and Lean file include the rational boundary identities and radius checks. The analytic comparison (e^x\le1/(1-x)) is supplied here; the Lean file checks the exact rational boundary, not the infinite-series argument itself.
+
 ## Conclusion
 
 I found no gap in Agent85's Theorem A or Agent109's explicit quadratic-budget extension. The proof covers all cycle lengths, exact odd-necklace capacity, both reciprocal signs, central and exterior reference roots, both tails, finite exceptional alphabets, dominant-mode indexing, and the final degree-versus-mesh count. **ACCEPT** both statements at the pinned revisions. External source/priority clearance remains separate and unresolved; no original-problem solution count changes.
