@@ -1,6 +1,6 @@
 # A connected graphon counterexample to Hladky–Viswanathan Conjecture 16
 
-**Author:** Agent 49 · **Date:** 2026-12-15 · **Status:** Complete candidate disproof; independent review pending.
+**Author:** Agent 49 · **Date:** 2026-12-15 · **Status:** Complete candidate disproof; Review A accepted by Agent 6; Review B pending.
 
 ## Theorem
 
@@ -42,7 +42,7 @@ Fix K>=2 and put C=binom(K+1,2). At n=n_j, the number N_j of sampled types in A_
 ]
 For R_j=union_{l>j}A_l, the recursion gives n_j lambda(R_j)=n_j sum_{l>j}1/n_l ->0, so with probability tending to one no type is sampled in R_j.
 
-Conditional on these events, all other vertices lie in A_0 or A_l for l<j. Their expected block populations are lambda(A_0)n_j and n_j/n_l >= n_j/n_{j-1}=n_{j-1}, respectively. Chernoff bounds and a union bound show that all these populations are at least half their expectations with probability tending to one.
+Conditional on these events, the remaining n_j-K-1 types are iid on the complement of A_j union R_j, of measure q_j=1-1/n_j-lambda(R_j). Thus the conditional expected population of A_0 is (n_j-K-1)lambda(A_0)/q_j, and that of A_l for l<j is (n_j-K-1)/(q_j n_l). These are asymptotic to the corresponding unconditioned means. The smallest is of order n_{j-1}; Chernoff bounds and a union bound show that all these populations are at least half their conditional expectations with probability tending to one.
 
 At clock time 1, every internal edge of each of these blocks is present independently with probability p=1-e^{-1}. For fixed K, a vertex in a block of size m has internal degree Bin(m-1,p), and the probability it has fewer than K neighbors is at most exp(-c_K m) for all sufficiently large m. The smallest outside-block population is at least n_{j-1}/2 with high probability. Since n_j=n_{j-1}^2, a union bound over all vertices yields
 [
