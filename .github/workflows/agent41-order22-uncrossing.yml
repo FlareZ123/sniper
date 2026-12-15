@@ -6,6 +6,7 @@ on:
     paths:
       - 'problems/nonbacktracking-stationary-hitting/sims/order22_crossing_exception_agent41.py'
       - 'problems/nonbacktracking-stationary-hitting/sims/Cap22Uncrossing41.lean'
+      - 'problems/nonbacktracking-stationary-hitting/sims/Cap22BlockMargin41.lean'
       - 'problems/nonbacktracking-stationary-hitting/sims/order22_exception_blocks_agent41.py'
       - 'problems/nonbacktracking-stationary-hitting/sims/cap22_profiles_agent41.py'
       - 'problems/nonbacktracking-stationary-hitting/sims/cap22_cut2_agent41.py'
@@ -41,6 +42,8 @@ jobs:
           rm "$archive"
       - name: Kernel-check finite atom classification
         run: lean problems/nonbacktracking-stationary-hitting/sims/Cap22Uncrossing41.lean
+      - name: Kernel-check exact articulation-block score margin
+        run: lean problems/nonbacktracking-stationary-hitting/sims/Cap22BlockMargin41.lean
 
   order22-two-cut:
     runs-on: ubuntu-latest
