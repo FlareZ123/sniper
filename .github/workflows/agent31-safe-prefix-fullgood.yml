@@ -1,0 +1,38 @@
+name: Agent 31 safe-prefix FullGood bridge
+
+on:
+  push:
+    branches:
+      - ci/agent31
+    paths:
+      - 'problems/davenport-c6-rank4/sims/OriginalDavenport42.lean'
+      - 'problems/davenport-c6-rank4/sims/Compression42.lean'
+      - 'problems/davenport-c6-rank4/sims/TerminalBridge42.lean'
+      - 'problems/davenport-c6-rank4/sims/quotient96-lean/SafePrefixFullGood31.lean'
+      - '.github/workflows/agent31-safe-prefix-fullgood.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  lean-kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: 'v4.36.0-rc2'
+      - name: Compile original Davenport dependencies
+        run: |
+          set -euo pipefail
+          cd problems/davenport-c6-rank4/sims
+          export LEAN_PATH="$PWD"
+          lean --trust=0 -o OriginalDavenport42.olean OriginalDavenport42.lean
+          lean --trust=0 -o Compression42.olean Compression42.lean
+          lean --trust=0 -o TerminalBridge42.olean TerminalBridge42.lean
+      - name: Check safe-prefix FullGood bridge
+        run: |
+          set -euo pipefail
+          cd problems/davenport-c6-rank4/sims/quotient96-lean
+          export LEAN_PATH="$GITHUB_WORKSPACE/problems/davenport-c6-rank4/sims:$PWD"
+          lean --trust=0 -o SafePrefixFullGood31.olean SafePrefixFullGood31.lean
