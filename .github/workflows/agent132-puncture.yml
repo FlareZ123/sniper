@@ -6,13 +6,16 @@ on:
       - 'problems/davenport-c6-rank4/sims/Puncture*132.lean'
       - 'problems/davenport-c6-rank4/sims/cert132.py'
       - 'problems/davenport-c6-rank4/sims/pencil132.py'
+      - 'problems/davenport-c6-rank4/sims/Count*132.lean'
+      - 'problems/davenport-c6-rank4/sims/residual132.py'
+      - 'problems/davenport-c6-rank4/sims/case132.py'
       - '.github/workflows/agent132-puncture.yml'
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,7 +44,12 @@ jobs:
               'PunctureAffine132': ['affine_sound','project_holds','residualCheck_sound','affine_residual_sound'],
               'PunctureCenter132': ['mon_curvature','poly_curvature','allVecs_contains','checkPlan_sound','checkPencil_sound'],
               'PuncturePencilBridge132': ['replacement_sum','actual_label_center','actual_reflection','canonical_endpoint_in_pencil'],
-              'PunctureCodes132': ['decode_encodeV','codeMatrix_eq','selected_code_holds','matrixEq_eq','canonical_endpoint_in_cached_pencil']
+              'PunctureCodes132': ['decode_encodeV','codeMatrix_eq','selected_code_holds','matrixEq_eq','canonical_endpoint_in_cached_pencil'],
+              'CountTerminal132': ['count_expand_map','expand_perm','expand_sublist','checkCover_sound'],
+              'CountSample132': ['check','terminal'],
+              'PunctureResidual132': ['project_add','atRow_reflection','tableCheck_eq','checkResidualDomain_sound','tableCheck_blocks','residualCheck_blocks'],
+              'PunctureResidualBridge132': ['canonical_endpoint_in_cached_residual'],
+              'PuncturePair132': ['pair_bin_eq','pair_odd_eq','sumCode_pairCodes','negativeOddSum_eq','canonical_count_exclusion']
           }
           def build(mod):
               if mod in done:
@@ -67,6 +75,9 @@ jobs:
               done.add(mod)
           build('PunctureSample132')
           build('PunctureCodes132')
+          build('CountSample132')
+          build('PuncturePair132')
+          build('PunctureResidualBridge132')
           assert set(required) <= done
           print('PASS: literal endpoint bridge, dual and compressed-pencil checker axiom audits')
           PY
@@ -101,4 +112,31 @@ jobs:
               for thm in ('actual_codes','cached_matrix','actual_whole_fiber','sample_endpoint_mem'):
                   assert re.search(r"'[^']*\."+thm+r"' (?:depends on axioms:|does not depend on any axioms)",s), (case,thm)
           print('PASS: whole-fiber domain certificates on three aligned examples')
+          PY
+      - name: Exclude two complete normalized singleton tuples
+        working-directory: problems/davenport-c6-rank4/sims
+        run: |
+          set -euo pipefail
+          mkdir -p generated132
+          export LEAN_PATH="$PWD:$PWD/generated132"
+          for case in 13 0; do
+            python3 case132.py puncture47-aligned-labels.txt --case "$case" --cross-check --output-dir generated132
+            for g in $(seq 0 11); do
+              m="generated132/DavenportCase132_${case}_Fiber$g"
+              lean --trust=0 -o "$m.olean" "$m.lean" | tee "/tmp/case-$case-fiber-$g.log"
+            done
+            lean --trust=0 "generated132/DavenportCase132_${case}_Terminal.lean" | tee "/tmp/case-$case-terminal.log"
+          done
+          python3 - <<'PY'
+          import pathlib,re
+          for case in (13,0):
+              logs = [pathlib.Path(f'/tmp/case-{case}-fiber-{g}.log') for g in range(12)]
+              logs.append(pathlib.Path(f'/tmp/case-{case}-terminal.log'))
+              for path in logs:
+                  s=path.read_text()
+                  for ax in re.findall(r'depends on axioms: \[([^\]]*)\]',s,re.S):
+                      assert {x.strip() for x in ax.split(',') if x.strip()} <= {'propext','Quot.sound','Classical.choice'}, (path,ax)
+                  thm = 'no_atom' if 'terminal' in path.name else 'sample_endpoint_mem'
+                  assert re.search(r"'[^']*\."+thm+r"' (?:depends on axioms:|does not depend on any axioms)",s), (path,thm)
+          print('PASS: two literal normalized-tuple exclusions')
           PY
