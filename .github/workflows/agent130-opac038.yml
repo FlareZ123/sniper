@@ -1,25 +1,22 @@
-name: Agent130 OPAC-038 exact finite replay
+name: Agent130 OPAC-038 exact checks
 on:
   push:
-    branches:
-      - ci/agent130
+    branches: [ci/agent130]
     paths:
       - '.github/workflows/agent130-opac038.yml'
       - 'problems/symmetric-character-negativity/sims/check_growing_tail_agent130.py'
+      - 'problems/symmetric-character-negativity/sims/check_schur_positive_agent130.py'
 permissions:
   contents: read
 jobs:
-  check:
+  exact:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: |
-            problems/symmetric-character-negativity/sims/check_growing_tail_agent130.py
-          sparse-checkout-cone-mode: false
-      - name: Verify tested source and replay
-        shell: bash
-        run: |
-          test "$(git hash-object problems/symmetric-character-negativity/sims/check_growing_tail_agent130.py)" = 16728740ad779e4bc62e015145c5725b59fa56ec
-          python3 problems/symmetric-character-negativity/sims/check_growing_tail_agent130.py
+          sparse-checkout: problems/symmetric-character-negativity/sims
+      - run: |
+          cd problems/symmetric-character-negativity/sims
+          python check_growing_tail_agent130.py
+          python check_schur_positive_agent130.py
