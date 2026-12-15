@@ -1,0 +1,20 @@
+name: Agent127 near-prime density regression
+on:
+  push:
+    branches:
+      - ci/agent127
+    paths:
+      - 'problems/beker-mrazovic-steiner-wiener-exceptions/sims/check_near_prime_density127.py'
+      - '.github/workflows/agent127-near-prime-density.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/beker-mrazovic-steiner-wiener-exceptions/sims/check_near_prime_density127.py
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/beker-mrazovic-steiner-wiener-exceptions/sims/check_near_prime_density127.py
