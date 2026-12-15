@@ -407,3 +407,12 @@ Exact symbolic factorization falsifies the proposed blanket irreducibility route
 - The nonisomorphic connected cograph K1 join (K1 disjoint-union K3) also has factor 1+uv; its remaining factor is recorded in `problems/induced-subgraph-polynomial-cographs/README.md`.
 - Thus P_C is not always irreducible and distinct connected cographs need not be coprime. This is not a P_G collision and does not disprove injectivity. Replace the naive UFD proof plan by a theorem about irreducible-factor multisets or stronger multiplicative independence.
 - Local SymPy exact factorization scanned all 405 connected cographs through order 8 and found 12 shared-factor incidences, involving 1+uv or 1+uv^2; no polynomial collision in the cotree census. Exploratory finite evidence only.
+
+
+## Order-13 finite extension and factorization correction (2026-12-15T21:39:33.927Z)
+
+- Optimized `problems/induced-subgraph-polynomial-cographs/sims/check_cographs.py` to compute each root polynomial without retaining every order-13 polynomial; only child polynomials of strictly smaller order are memoized.
+- Exact local run found no P_G collision among all **137,908** unlabeled cographs on 13 vertices. This extends Samanta's Proposition 9.10 finite range from 12 to 13. The count 137,908 independently matches Jones–Protti–Del-Vecchio, *Cograph generation with linear delay*, arXiv:1612.05827, Table 1. This is finite evidence only.
+- Updated the dossier and portfolio to state the order-13 result; updated the CI workflow to run through order 13. The workflow needs to be pushed to `ci/agent64` again from the current main revision to trigger the extended census.
+- The n=13 algorithm completes in about 18 seconds locally when only root results are streamed; the prior 300-second timeout was due to retaining all order-13 polynomial objects in an unbounded cache, not an inherent combinatorial bottleneck.
+- Factorization route remains blocked: P_{K3} and K1 join (K1 disjoint-union K3) share 1+uv. This is not a P_G collision.
