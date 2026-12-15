@@ -60,8 +60,8 @@ def main():
 
     # Poisson event probability and all high-probability error terms.
     for k in (1, 2, 3, 5, 8, 10):
-        n = sizes(4)
-        n_prev = sizes(3)
+        n = sizes(5)
+        n_prev = sizes(4)
         q = tail_mass_upper(n)
         b = 1.0 - 1.0 / n - q
         log_p_event = log_event_probability_lower(n, k)
@@ -72,7 +72,7 @@ def main():
         mu_min = (n - k - 1) / (n_prev * b)
         lambda0_lower = 1.0 - 0.25 - (1.0 / 16.0) / (1.0 - 1.0 / 16.0)
         mu_core_lower = (n - k - 1) * lambda0_lower / b
-        count_failure = (j_count_bound(4) * exp(-mu_min / 8.0)
+        count_failure = (j_count_bound(5) * exp(-mu_min / 8.0)
                          + exp(-mu_core_lower / 8.0))
         assert count_failure < 1e-20, (k, count_failure)
 
