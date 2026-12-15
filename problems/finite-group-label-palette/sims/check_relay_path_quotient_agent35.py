@@ -50,7 +50,7 @@ def cases(max_ell, pi):
 
 
 def main():
-    max_ell = 10
+    max_ell = 12
     for pi in (0, 1):
         representatives = set()
         keyed = {}
