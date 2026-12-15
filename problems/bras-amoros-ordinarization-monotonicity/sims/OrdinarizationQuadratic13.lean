@@ -124,6 +124,21 @@ theorem newton_parameter_bound (r a : Nat) (ha : 13*r^2 <= a) :
   change 144 * (13*u+t) * u <= 144 * (13*u+t) * u + 168*u*t + 13*t^2
   simp [Nat.add_assoc]
 
+theorem forbidden_pair_budget_bound (r : Nat) (hr : 4 <= r) :
+    r*(r+1)+2*r-2 <= 2*r^2 := by
+  let s := r-4
+  have hs : r = s+4 := by omega
+  rw [hs]
+  simp [Nat.pow_succ, Nat.add_mul, Nat.mul_add]
+  omega
+
+theorem exponential_arguments_below_three :
+    16 < 3*205 /\ 6053648 < 3*25172975 /\ 8018368 < 3*25172975 := by decide
+
+theorem exceptional_ratio_below_one : 424 < 591 := by decide
+
+theorem generic_tail_argument_bound : 64 < 193 := by decide
+
 -- Axiom audit: the rational decision theorem is closed by computation; the
 -- general parameter inequalities use only Lean's standard propext/Quot.sound.
 #print axioms total_charge_strictly_below_one
@@ -132,3 +147,7 @@ theorem newton_parameter_bound (r a : Nat) (ha : 13*r^2 <= a) :
 #print axioms xprime_parameter_bound
 #print axioms exceptional_parameter_bound
 #print axioms newton_parameter_bound
+#print axioms forbidden_pair_budget_bound
+#print axioms exponential_arguments_below_three
+#print axioms exceptional_ratio_below_one
+#print axioms generic_tail_argument_bound

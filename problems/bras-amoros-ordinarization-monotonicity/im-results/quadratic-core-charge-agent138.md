@@ -91,7 +91,7 @@ Their exact sum is
         /9009002593702828263519614238777157298466374712000000
       < 1.
 
-The exact rational simplifications and final strict inequality are checked in Lean 4.36.0-rc2 in [OrdinarizationQuadratic13.lean](../sims/OrdinarizationQuadratic13.lean). The Lean file also proves the five finite-r polynomial bounds used for rho, beta, x', the exceptional ratio, and the Newton-loss parameter. It does not formalize the semigroup encodings, reconstruction multiplicities, or the exponential-series argument.
+The exact rational simplifications and final strict inequality are checked in Lean 4.36.0-rc2 in [OrdinarizationQuadratic13.lean](../sims/OrdinarizationQuadratic13.lean). The Lean file also proves six finite-r polynomial bounds covering rho, beta, x', the exceptional ratio, the Newton-loss parameter, and the forbidden-pair budget, and checks that all exponential arguments lie below 3. The final rational comparison is axiom-free; general parameter inequalities use only Lean's standard propext and Quot.sound. It does not formalize the semigroup encodings, reconstruction multiplicities, or the exponential-series argument.
 
 Thus the total charge assigned to every generic G is strictly smaller than its generic shift gain. Summing over generic G leaves a positive net surplus; the good nongeneric injections are disjoint from generic shifted images, and all uncharged genus-(g+1) semigroups only add to the count. The remainder of A85's injection and charging proof is unchanged, so n(g+1,r)>n(g,r).
 
