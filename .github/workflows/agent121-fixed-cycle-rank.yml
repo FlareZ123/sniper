@@ -1,0 +1,41 @@
+name: Agent121 exact fixed-cycle-rank BDF spectrum
+on:
+  push:
+    branches:
+      - ci/agent121
+    paths:
+      - 'problems/balanced-domination-complexity/sims/fixed_cycle_rank121.py.gz'
+      - 'problems/balanced-domination-complexity/sims/FixedCycleRank121.lean.gz'
+      - '.github/workflows/agent121-fixed-cycle-rank.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/balanced-domination-complexity/sims/fixed_cycle_rank121.py.gz
+            problems/balanced-domination-complexity/sims/FixedCycleRank121.lean.gz
+          sparse-checkout-cone-mode: false
+      - name: Check exact locally tested blobs
+        run: |
+          test "$(git hash-object problems/balanced-domination-complexity/sims/fixed_cycle_rank121.py.gz)" = 71311c2bb0110e410db3d4257b4b37052e4b6d00
+          test "$(git hash-object problems/balanced-domination-complexity/sims/FixedCycleRank121.lean.gz)" = 6e0167737c5e82cd900b9648c711da7b2c8f1dd3
+          gunzip -c problems/balanced-domination-complexity/sims/fixed_cycle_rank121.py.gz > /tmp/fixed_cycle_rank121.py
+          gunzip -c problems/balanced-domination-complexity/sims/FixedCycleRank121.lean.gz > /tmp/FixedCycleRank121.lean
+          test "$(git hash-object /tmp/fixed_cycle_rank121.py)" = 90f69b354002d03c40abe2c4dabf62d2bdbc0270
+          test "$(git hash-object /tmp/FixedCycleRank121.lean)" = cd86d357ed5a7e675e5c4fd597e99bb8b3955c05
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel checks
+        working-directory: /tmp
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o FixedCycleRank121.olean FixedCycleRank121.lean
+      - name: Independent constructive diagnostic
+        run: python3 /tmp/fixed_cycle_rank121.py
