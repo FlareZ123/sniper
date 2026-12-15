@@ -7,6 +7,7 @@ on:
       - 'problems/awan-sumset-popularity/sims/AwanSquareReduction63.lean'
       - 'problems/awan-sumset-popularity/sims/awan_squares63.cpp'
       - 'problems/awan-sumset-popularity/sims/AwanLocalPrime11.lean'
+      - 'problems/awan-sumset-popularity/sims/AwanLocalPrimeSmall.lean'
       - 'problems/awan-sumset-popularity/sims/check_awan_local_prime11.py'
       - 'problems/awan-sumset-popularity/sims/check_local_prime_rigidity63.py'
       - 'problems/awan-sumset-popularity/sims/awan_1001_census63.cpp'
@@ -25,6 +26,7 @@ jobs:
             problems/awan-sumset-popularity/sims/AwanSquareReduction63.lean
             problems/awan-sumset-popularity/sims/awan_squares63.cpp
             problems/awan-sumset-popularity/sims/AwanLocalPrime11.lean
+            problems/awan-sumset-popularity/sims/AwanLocalPrimeSmall.lean
             problems/awan-sumset-popularity/sims/check_awan_local_prime11.py
             problems/awan-sumset-popularity/sims/check_local_prime_rigidity63.py
             problems/awan-sumset-popularity/sims/awan_1001_census63.cpp
