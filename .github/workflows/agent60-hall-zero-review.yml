@@ -26,7 +26,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          lean --trust=0 -DwarningAsError=true -Derror=hasSorry problems/edge-mapping-exclusive-ps/sims/HallZero60.lean
+          if grep -nE '(^|[[:space:]])(sorry|admit)([[:space:]]|$)' problems/edge-mapping-exclusive-ps/sims/HallZero60.lean; then
+            echo "Unproved placeholder found" >&2
+            exit 1
+          fi
+          lean --trust=0 -DwarningAsError=true problems/edge-mapping-exclusive-ps/sims/HallZero60.lean
       - name: Replay exact integer consequences
         run: python3 problems/edge-mapping-exclusive-ps/sims/check_hall_zero60_agent60.py
       - name: Replay pinned A122 finite ledger
