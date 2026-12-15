@@ -75,11 +75,35 @@ Consequently, for every cover with \(m<p\) and maximum support \(D\ge4\),
 \boxed{p\le1+D\left(2(D^2-3D+3)+\binom D2-1\right).} \tag{3}
 \]
 
+## Additional D=4 incidence refinement
+
+The bound above can be sharpened further when \(D=4\). Fix \(w\), put \(k=|H_w|\), \(t=|T_w|\le7\), and let \(q=p-|S_w|\) be the number of letters missing from \(w\). The missing-letter estimate gives \(k\le t_{h_j}+\binom{|A_j|}{2}\le13\) for every missing letter \(j\).
+
+If \(k\le10\), then \(|S_w|=t+k\le17\), and pair coverage gives
+\[
+p-1\le4(17-1)=64,
+\]
+so \(p\le65\).
+
+Suppose \(11\le k\le13\). For every missing \(j\), at most seven home letters in \(H_w\) can meet \(j\) in just one word (they belong to \(T_{h_j}\)); hence at least \(k-7\) home letters meet \(j\) in exactly two words. Such an incidence \((i,j)\) determines a pair \(P=A_i\cap A_j\subseteq A_i\setminus\{w\}\). Each home letter \(i\) supplies at most \(\binom32=3\) such pairs. A fixed pair of words \(P\) can be contained in at most six missing-letter supports: seven letters containing both words would form a common core of size at least seven, and the large-shared-pair lemma (with outside support at most four) would force \(m\ge p\). Therefore the total number of incidences is at most \(18k\), while it is at least \(q(k-7)\):
+\[
+q(k-7)\le18k.
+\]
+For \(k=11,12,13\), respectively, this gives \(q\le49,43,39\), and therefore
+\[
+p=t+k+q\le67,62,59.
+\]
+Combining both cases, every cover with \(m<p\) and maximum support exactly four has
+\[
+\boxed{p\le67.}
+\]
+Thus a cover with \(m<p\) on at least 68 letters must have some letter appearing in at least five words. This improves the \(D=4\) specialization of (3) from 77 to 67.
+
 ## Concrete consequences
 
 | Maximum support \(D\) | New bound on \(p\) | Previous Agent 109 bound |
 |---:|---:|---:|
-| 4 | 77 | 149 |
+| 4 | 67 | 149 |
 | 5 | 176 | 336 |
 | 6 | 337 | 637 |
 | 7 | 575 | 1079 |

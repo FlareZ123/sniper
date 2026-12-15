@@ -96,3 +96,23 @@ end UniqueTwoLetterSupport
 #print axioms UniqueTwoLetterSupport.two_pair_slack
 #print axioms UniqueTwoLetterSupport.two_pair_excess
 #print axioms UniqueTwoLetterSupport.support_four_threshold
+
+namespace UniqueTwoLetterSupport
+
+/-- Numerical D=4 consequence of the global pair-incidence refinement.
+    The hypotheses encode the combinatorial incidence count q*(k-7) ≤ 18*k. -/
+theorem support_four_refined_bound (k t q p : Nat)
+    (ht : t ≤ 7) (hk : k ≤ 13)
+    (hpair : p - 1 ≤ 4*(t+k-1))
+    (hinc : q*(k-7) ≤ 18*k)
+    (hp : p = t+k+q) :
+    p ≤ 67 := by
+  by_cases hk10 : k ≤ 10
+  · have hs : t+k ≤ 17 := by omega
+    omega
+  · have hkcases : k = 11 ∨ k = 12 ∨ k = 13 := by omega
+    rcases hkcases with h11 | h12 | h13 <;> subst k <;> omega
+
+#print axioms UniqueTwoLetterSupport.support_four_refined_bound
+
+end UniqueTwoLetterSupport
