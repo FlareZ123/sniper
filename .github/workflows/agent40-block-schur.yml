@@ -1,0 +1,57 @@
+name: Agent40 block-order Schur cuts
+on:
+  push:
+    branches: [ci/agent40]
+    paths:
+      - '.github/workflows/agent40-block-schur.yml'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/block_patch40.py'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/verify_block40.py'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/BlockSchur40.lean'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: problems/wang-yang-lu-even-blowup-inversion/sims
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wang-yang-lu-even-blowup-inversion/sims
+      - name: Install solver
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libcadical-dev
+      - name: Verify literal witness and build frozen solver
+        run: |
+          set -euo pipefail
+          test "$(git hash-object sharp_core_deletion142.cpp)" = 65680de80f6d4e45f6b7608cbfd55a8e4439d08c
+          test "$(git hash-object sharp_core_shapes58.cpp)" = 06c17a1a321868beb6d0910f1ea0948f3f2f069e
+          test "$(git hash-object mixed_cut24.py)" = fd40f40c70c3be3e942d7d2315f1c3f65bcad66d
+          python3 verify_block40.py
+          g++ -O3 -std=c++20 sharp_core_shapes58.cpp -o shapes
+          ./shapes 16 > shapes16.txt
+          echo '961981f3dede3a4efa432b4ce559002d458889f18c9259f429cfdb48534b7fdf  shapes16.txt' | sha256sum -c
+          python3 mixed_cut24.py sharp_core_deletion142.cpp mixed_cover24.cpp
+          python3 block_patch40.py mixed_cover24.cpp block_cover40.cpp
+          g++ -O3 -std=c++20 block_cover40.cpp -lcadical -lpthread -o cover
+      - name: Matched-cap residual diagnostic
+        run: |
+          set -euo pipefail
+          awk 'BEGIN{split("425 546 712 814 862 874 897 903 905 907 908 955 966",a);for(i in a)b[a[i]]=1} $1 in b' shapes16.txt > subset.txt
+          test "$(wc -l < subset.txt)" = 13
+          BLOCK40_STRIDE=0 ./cover subset.txt 0 1 2841 8 100000 | tee baseline.tsv
+          BLOCK40_STRIDE=97 ./cover subset.txt 0 1 2841 8 100000 | tee block.tsv
+          test "$(wc -l < baseline.tsv)" = 13
+          test "$(wc -l < block.tsv)" = 13
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent40-block-schur-comparison
+          path: |
+            problems/wang-yang-lu-even-blowup-inversion/sims/baseline.tsv
+            problems/wang-yang-lu-even-blowup-inversion/sims/block.tsv
+          if-no-files-found: warn
