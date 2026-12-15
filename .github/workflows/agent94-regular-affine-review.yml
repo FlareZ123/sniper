@@ -1,0 +1,28 @@
+name: Agent 94 independent review of regular affine saturation
+on:
+  push:
+    branches: [ci/agent94]
+    paths:
+      - 'problems/finite-induced-saturation-flip/im-results/regular-affine-conference-agent99.md'
+      - 'problems/finite-induced-saturation-flip/sims/RegularAffine99.lean'
+      - 'problems/finite-induced-saturation-flip/sims/regular_affine99.py'
+      - 'problems/finite-induced-saturation-flip/sims/independent_regular_affine_review94.py'
+      - '.github/workflows/agent94-regular-affine-review.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean supplement
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --trust=0 -DwarningAsError=true problems/finite-induced-saturation-flip/sims/RegularAffine99.lean
+      - name: Author exact diagnostics
+        run: python3 problems/finite-induced-saturation-flip/sims/regular_affine99.py
+      - name: Independent exhaustive review
+        run: python3 problems/finite-induced-saturation-flip/sims/independent_regular_affine_review94.py
