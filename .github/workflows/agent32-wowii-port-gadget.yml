@@ -1,0 +1,28 @@
+name: Agent32 WOWII port-gadget exact counterexamples
+on:
+  push:
+    branches: [ci/agent32]
+    paths:
+      - '.github/workflows/agent32-wowii-port-gadget.yml'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/PortGadget32.lean'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/verify_port_gadget_agent32.py'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wowii-395a-2domination-mode-matching/sims
+          sparse-checkout-cone-mode: false
+      - name: Install exact Lean toolchain
+        uses: leanprover/lean4-action@v1
+        with:
+          lean_version: leanprover/lean4:v4.36.0-rc2
+      - name: Independent exhaustive graph invariants
+        run: python3 problems/wowii-395a-2domination-mode-matching/sims/verify_port_gadget_agent32.py
+      - name: Strict kernel checking
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/wowii-395a-2domination-mode-matching/sims/PortGadget32.lean
