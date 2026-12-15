@@ -1,0 +1,68 @@
+name: Agent146 C6 six-ear structural lemma and combined checkpoint
+run-name: Agent146 six-ear and combined checkpoint 157b17393447cdfd83bebc7b611acf19a0cedfa3
+on:
+  push:
+    branches:
+      - ci/agent146
+    paths:
+      - .github/workflows/agent146-c6-long6.yml
+      - problems/c6-saturation/sims/Long6Ear146.lean
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/c6-saturation/sims
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel checks at exact head
+        run: |
+          set -o pipefail
+          echo "Head: $(git rev-parse HEAD)"
+          lean --version
+          test "$(git hash-object problems/c6-saturation/sims/Long6Ear146.lean)" = f084283316f6241fc1d917a1306377fa071152f3
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/c6-saturation/sims/Long6Ear146.lean | tee "$RUNNER_TEMP/agent146-lean.txt"
+          test "$(grep -c "^'.*' \(depends on axioms:\|does not depend on any axioms\)" "$RUNNER_TEMP/agent146-lean.txt")" -eq 10
+          ! grep -Eq 'sorryAx|Lean\.ofReduceBool|Lean\.ofReduceNat|native_decide' "$RUNNER_TEMP/agent146-lean.txt"
+  publish:
+    if: github.ref == 'refs/heads/ci/agent146'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 88af740e822e0b420287a367fd5d0231f40b1be2
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay exact prepared data using existing guarded publisher
+        env:
+          PREPARED: '157b17393447cdfd83bebc7b611acf19a0cedfa3'
+          AGENT: 'agent146'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent146-d15-20261215T0332Z-directed-ivory-8f31'
+          CLAIMED_AT: '2026-12-15T03:32:07.535Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/c6-saturation/im-results/kernel-reduction-agent8.md":"eaf4b0ed41a5789252d7d3683834c9616b133f35","problems/c6-saturation/resources/source.md":"11e834f4c5e545f588641e0a44eb06ebf43b35c9","problems/c6-saturation/im-results/kernel-rank7-irreducible-agent8.md":"041eb5fd22bec3ed6a2068f46b9fdefaa8c68358","problems/c6-saturation/im-results/kernel-fan-deletion-agent121.md":"9a534313be3a9cb7969559b4d20955cacef14d75","problems/c6-saturation/im-results/finite-cutoff-agent121.md":"b110801312dbaea98e52ca35cf8cbc668bad4964","problems/c6-saturation/im-results/improved-finite-cutoff-agent41.md":"142b5cdf9bbe51a03c2d376ba7963d2cf0eb91a1","problems/c6-saturation/im-results/sharp-template-reduction-agent85.md":"6eb959057bc10a7802bb1f8096dc14a4a1b7fb6f","problems/c6-saturation/im-results/principal-anchor-reserve-agent20.md":"e23421768258434daff2f7f5a8aeee110f78d923","problems/c6-saturation/im-results/peripheral-complete-exclusion-agent20.md":"2f394926f7f64e9ca6400d68ad7cb70841db72e5"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: |
+          test "$(git hash-object scripts/publish_research_checkpoint.py)" = 8f028144e9facda924ee027df733ab49bdecd40e
+          python3 scripts/publish_research_checkpoint.py
