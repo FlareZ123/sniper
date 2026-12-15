@@ -1,0 +1,47 @@
+name: Agent144 singleton projection gadget census
+on:
+  push:
+    branches: [ci/agent144]
+    paths:
+      - 'problems/nathanson-mstd-affine-infinitude/sims/incidence_gadget144.cpp'
+      - '.github/workflows/agent144-mstd-singleton-gadgets.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/nathanson-mstd-affine-infinitude/sims/incidence_gadget144.cpp
+          sparse-checkout-cone-mode: false
+      - name: Exact support-basis census
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 problems/nathanson-mstd-affine-infinitude/sims/incidence_gadget144.cpp -o gadget
+          for pair in "2 1" "4 2" "6 3" "7 4" "8 4" "9 5" "10 5" "11 6" "12 6" "12 7"; do
+            ./gadget $pair > candidate.txt 2> count.txt
+            cat count.txt
+            test ! -s candidate.txt
+            grep -q 'feasible=0$' count.txt
+          done
+      - name: Literal Paley positive control
+        run: |
+          python3 - <<'PY'
+          from itertools import product
+          a=(0,)*7+(1,)
+          F=set()
+          for i in range(7):
+              for j in range(7):
+                  if (j-i)%7 in (1,2,4):
+                      v=tuple(int(k==i)-int(k==j) for k in range(7))+(1,)
+                      F.update((v,tuple(-x for x in v)))
+          X=F|{a}
+          S={tuple(x+y for x,y in zip(u,v)) for u,v in product(X,repeat=2)}
+          D={tuple(x-y for x,y in zip(u,v)) for u,v in product(X,repeat=2)}
+          assert (len(X),len(S),len(D))==(43,758,757)
+          print("PASS Paley positive control 43/758/757")
+          PY
