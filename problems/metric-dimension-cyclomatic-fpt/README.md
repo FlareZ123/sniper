@@ -30,7 +30,7 @@ Reproduce after gunzip of all four companion/base sources into one directory: `l
 
 ## Further graph-semantic certificates and new DRS algorithm
 
-[Graph-semantic Lean follow-up](im-results/graph-semantic-verification-agent84.md): 47 additional named reports passed locally, including actual shortest walks, exact radial first exits, tree-graft metrics, all gadget-site collision cases, bipartite vertex-to-edge resolution and DRS core iff. Follow-up CI queued at checkpoint.
+[Graph-semantic Lean follow-up](im-results/graph-semantic-verification-agent84.md): 52 additional named reports passed locally, including actual shortest walks, exact radial first exits, tree-graft metrics, all gadget-site collision cases, bipartite vertex-to-edge resolution DRS core iff and universal three-mark compression. Follow-up CI queued at checkpoint.
 
 [Unweighted Doubly Resolving Set FPT](im-results/drs-fpt-agent84.md): use the known compulsory-leaf/core reduction, compress all mandatory root marks to O(c) representatives, bound extra marks by 11c and compile a fixed-structure Presburger formula. Independent atlas regression covers all 996 connected graphs on up to seven vertices. Analytic companion candidate; independent proof and priority review pending. Not an additional original count.
 
