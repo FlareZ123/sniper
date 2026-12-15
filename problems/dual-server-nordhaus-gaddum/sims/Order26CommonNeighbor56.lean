@@ -8,7 +8,10 @@ namespace Order26CommonNeighbor56
 
 variable {V : Type}
 
-/-- A common open neighbour of the pair (p,q) dominates every vertex
+def ComplementAdjacent (Adj : V → V → Prop) (x y : V) : Prop :=
+  x ≠ y ∧ ¬ Adj x y
+
+/-- A common open-neighbour set of a pair (p,q) dominates every vertex
     when every triple has a common open neighbour. -/
 theorem common_neighborhood_dominates
     (Adj : V → V → Prop) [DecidableRel Adj] [DecidableEq V] (p q : V)
@@ -30,29 +33,44 @@ theorem common_neighborhood_dominates
         ⟨w, hp, hq, hz⟩
       exact ⟨w, hp, hq, hz⟩
 
-/-- If a pair has no common G-neighbour and a triple has no common
-    G-neighbour, every vertex outside the five seeds sees each opposite
-    colour in the complement. This is the logical core of the order-26
-    zero-common-pair reduction. -/
+/-- A zero-common pair and a triple without a common neighbour provide
+    opposite-colour neighbours in the complement for every white vertex.
+    This is the logical core of the order-26 zero-common-pair reduction. -/
 theorem zero_pair_zero_triple_give_complement_services
     (Adj : V → V → Prop) [DecidableRel Adj] (p q a b c w : V)
+    (symm : ∀ x y, Adj x y → Adj y x)
+    (hw : w ≠ p ∧ w ≠ q ∧ w ≠ a ∧ w ≠ b ∧ w ≠ c)
     (noPairCommon : ¬ (Adj p w ∧ Adj q w))
     (noTripleCommon : ¬ (Adj a w ∧ Adj b w ∧ Adj c w)) :
-    (¬ Adj p w ∨ ¬ Adj q w) ∧
-    (¬ Adj a w ∨ ¬ Adj b w ∨ ¬ Adj c w) := by
+    (ComplementAdjacent Adj w p ∨ ComplementAdjacent Adj w q) ∧
+    (ComplementAdjacent Adj w a ∨ ComplementAdjacent Adj w b ∨
+      ComplementAdjacent Adj w c) := by
   constructor
   · by_cases hp : Adj p w
     · right
+      refine ⟨hw.2.1, ?_⟩
       intro hq
-      exact noPairCommon ⟨hp, hq⟩
-    · exact Or.inl hp
+      exact noPairCommon ⟨hp, symm w q hq⟩
+    · left
+      exact ⟨hw.1, by
+        intro h
+        exact hp (symm w p h)⟩
   · by_cases ha : Adj a w
     · by_cases hb : Adj b w
-      · by_cases hc : Adj c w
-        · exact False.elim (noTripleCommon ⟨ha, hb, hc⟩)
-        · exact Or.inr (Or.inr hc)
-      · exact Or.inr (Or.inl hb)
-    · exact Or.inl ha
+      · right
+        right
+        refine ⟨hw.2.2.2.2, ?_⟩
+        intro hc
+        exact noTripleCommon ⟨ha, hb, symm w c hc⟩
+      · right
+        left
+        exact ⟨hw.2.2.2.1, by
+          intro h
+          exact hb (symm w b h)⟩
+    · left
+      exact ⟨hw.2.2.1, by
+        intro h
+        exact ha (symm w a h)⟩
 
 /-- Triple-common positivity moves a witness outside an anchor set
     whose three traces have empty intersection. -/
