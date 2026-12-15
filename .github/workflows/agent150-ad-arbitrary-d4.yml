@@ -1,0 +1,44 @@
+name: Agent150 dimension-four positive arbitrary-weight certificate
+on:
+  push:
+    branches: [ci/agent150]
+    paths:
+      - 'problems/alon-defant-multipartite-irredundance/sims/SupportCompletion150.lean'
+      - 'problems/alon-defant-multipartite-irredundance/sims/RankTwo150.lean'
+      - 'problems/alon-defant-multipartite-irredundance/sims/Partition4_150.lean'
+      - 'problems/alon-defant-multipartite-irredundance/sims/verify_d4_150.py'
+      - '.github/workflows/agent150-ad-arbitrary-d4.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/alon-defant-multipartite-irredundance/sims
+      - name: Install pinned Lean
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Exact finite enumeration and Lean kernel replay
+        run: |
+          set -euo pipefail
+          cd problems/alon-defant-multipartite-irredundance/sims
+          lean --version
+          test "$(git hash-object SupportCompletion150.lean)" = 082610bea2d38ae834c374665f0c5526c6c3329c
+          test "$(git hash-object RankTwo150.lean)" = 1813ce1d0144113110f98312c28047063e7d77d8
+          test "$(git hash-object Partition4_150.lean)" = 8057e311130a4e3c4000aa548dd0062b5bf13118
+          test "$(git hash-object verify_d4_150.py)" = f2b8d8d431d00103e59282b78a15bf47aa791f60
+          python3 verify_d4_150.py
+          export LEAN_PATH="$PWD"
+          for m in SupportCompletion150 RankTwo150 Partition4_150; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$m.olean" "$m.lean"
+            LEAN_PATH="$PWD" leanchecker "$m"
+          done
