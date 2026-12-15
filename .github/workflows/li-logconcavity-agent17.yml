@@ -17,6 +17,8 @@ jobs:
       - run: python3 problems/li-fixed-length-composition-mode/sims/check_cap_transfer17.py
       - run: python3 problems/li-fixed-length-composition-mode/sims/check_bounded_orderstats17.py
       - run: python3 problems/li-fixed-length-composition-mode/sims/check_weighted_orderstats17.py
+      - run: python3 problems/li-fixed-length-composition-mode/sims/check_total_tp217.py
+      - run: python3 problems/li-fixed-length-composition-mode/sims/check_general_transfer17.py
       - name: Install pinned Lean
         run: |
           curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
@@ -51,7 +53,7 @@ jobs:
           python3 - <<'PY'
           import re
           s = open('/tmp/li-signed.log').read()
-          expected = {'signed_cap_transfer','clip_slide','lower_slide','upper_slide'}
+          expected = {'signed_cap_transfer','clip_slide','lower_slide','upper_slide','lower_slide_general','upper_slide_general'}
           seen = set()
           for theorem, axioms in re.findall(r"'LiSignedTransfer17\.([A-Za-z_]+)' depends on axioms: \[([^\]]*)\]", s):
               assert set(axioms.split(', ')) <= {'propext','Classical.choice','Quot.sound'}, (theorem, axioms)

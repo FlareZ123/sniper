@@ -213,6 +213,28 @@ theorem upper_slide (p q e U : Int) (h : p+1<=q) :
   dsimp
   omega
 
+-- A slide by an arbitrary integer d, provided the old thresholds are
+-- separated by at least d. This handles both threshold averaging and TP2.
+theorem lower_slide_general (p q e d : Int) (hd : 0<=d) (h : p+d<=q) :
+    let l := max 0 (e-q)
+    let u := min e p
+    let lp := max 0 (e-q+d)
+    let up := min e (p+d)
+    l<=lp ∧ u<=up ∧ lp-l<=up-u ∧ lp+u<=e := by
+  dsimp
+  omega
+
+theorem upper_slide_general (p q e U d : Int) (hd : 0<=d) (h : p+d<=q) :
+    let l := max p (e-U)
+    let u := min U (e-q)
+    let lp := max (p+d) (e-U)
+    let up := min U (e-q+d)
+    l<=lp ∧ u<=up ∧ lp-l<=up-u ∧ lp+u<=e := by
+  dsimp
+  omega
+
+#print axioms lower_slide_general
+#print axioms upper_slide_general
 #print axioms clip_slide
 #print axioms lower_slide
 #print axioms upper_slide
