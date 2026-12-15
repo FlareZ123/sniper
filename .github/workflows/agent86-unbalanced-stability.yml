@@ -1,0 +1,61 @@
+name: Agent86 unbalanced stability and critical rounding
+on:
+  push:
+    branches: [ci/agent86]
+    paths:
+      - '.github/workflows/agent86-unbalanced-stability.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/alon-defant-multipartite-irredundance/sims/UnbalancedStability86.lean.gz'
+      - 'problems/alon-defant-multipartite-irredundance/sims/CriticalStability86.lean.gz'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/alon-defant-multipartite-irredundance/sims
+      - name: Pin research artifacts and local installer
+        run: |
+          set -euo pipefail
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          cd problems/alon-defant-multipartite-irredundance/sims
+          test "$(git hash-object UnbalancedStability86.lean.gz)" = 3dd307169396ba784791b2de7017283f6ba885df
+          test "$(git hash-object CriticalStability86.lean.gz)" = e69fa370f24607e0a19ebcd4db86e0d00d1692af
+          gzip -dc UnbalancedStability86.lean.gz > UnbalancedStability86.lean
+          gzip -dc CriticalStability86.lean.gz > CriticalStability86.lean
+          test "$(git hash-object UnbalancedStability86.lean)" = fc783e9e28090d8743cf3eb2494631303064f922
+          test "$(git hash-object CriticalStability86.lean)" = 49cee7dbe9962bc05d2a444d616f064c3494fd5f
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean compile and kernel replay
+        working-directory: problems/alon-defant-multipartite-irredundance/sims
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$PWD"
+          lean --version
+          for m in UnbalancedStability86 CriticalStability86; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$m.olean" "$m.lean" | tee "$m.axioms.txt"
+            leanchecker --verbose "$m"
+          done
+          python - <<'PY'
+          import re
+          expected = {
+              'UnbalancedStability86': {'component_star','zero_sets_intersect','compress_independent','balanced_prefix','giant_component','deficit_bootstrap'},
+              'CriticalStability86': {'normalize_independent','singleton_cost','telescope','opposite_neighbors','pair_addable','complete_transversal','heavy_repair','tie_repair'}
+          }
+          for m,names in expected.items():
+              s = open(m+'.axioms.txt').read()
+              actual = {}
+              for n,ax in re.findall(r"'"+m+r"\.(\w+)' depends on axioms: \[([^\]]*)\]",s):
+                  actual[n] = {a.strip() for a in ax.split(',') if a.strip()}
+              for n in re.findall(r"'"+m+r"\.(\w+)' does not depend on any axioms",s):
+                  actual[n] = set()
+              assert set(actual) == names, (m, actual)
+              assert all(a <= {'propext','Classical.choice','Quot.sound'} for a in actual.values()), actual
+          print('Fourteen expected theorem axiom sets PASS')
+          PY
