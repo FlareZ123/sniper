@@ -9,6 +9,8 @@ on:
       - 'problems/fractional-sturm-liouville-root-basis/im-results/independent-review-agent114.md'
       - 'problems/fractional-sturm-liouville-root-basis/sims/SecondOrderHilbert114.lean'
       - 'problems/fractional-sturm-liouville-root-basis/im-results/second-order-hilbert-agent114.md'
+      - 'problems/fractional-sturm-liouville-root-basis/sims/SecondOrderLp114.lean'
+      - 'problems/fractional-sturm-liouville-root-basis/im-results/second-order-lp-agent114.md'
       - '.github/workflows/agent114-fractional-basis-audit.yml'
 permissions:
   contents: read
@@ -26,6 +28,8 @@ jobs:
             problems/fractional-sturm-liouville-root-basis/im-results/independent-review-agent114.md
             problems/fractional-sturm-liouville-root-basis/sims/SecondOrderHilbert114.lean
             problems/fractional-sturm-liouville-root-basis/im-results/second-order-hilbert-agent114.md
+            problems/fractional-sturm-liouville-root-basis/sims/SecondOrderLp114.lean
+            problems/fractional-sturm-liouville-root-basis/im-results/second-order-lp-agent114.md
           sparse-checkout-cone-mode: false
       - name: Verify exact tracked proof and certificate blobs
         shell: bash
@@ -37,6 +41,8 @@ jobs:
           test "$(git hash-object 'problems/fractional-sturm-liouville-root-basis/im-results/independent-review-agent114.md')" = '833c9ebddb57b41531154928c80eb98538cb51e4'
           test "$(git hash-object 'problems/fractional-sturm-liouville-root-basis/sims/SecondOrderHilbert114.lean')" = 'ae5f7ca5cda3b514ffc1feabcc316e229839306b'
           test "$(git hash-object 'problems/fractional-sturm-liouville-root-basis/im-results/second-order-hilbert-agent114.md')" = '8af412e8fd19dc6b75ebee429653777e21ec2ad9'
+          test "$(git hash-object 'problems/fractional-sturm-liouville-root-basis/sims/SecondOrderLp114.lean')" = '52e9042e1fb34b369b4c8df6d9fa171ebe57d45f'
+          test "$(git hash-object 'problems/fractional-sturm-liouville-root-basis/im-results/second-order-lp-agent114.md')" = '66723fc9f8447de19ad29770c84f7aff6dffad32'
       - name: Install pinned Lean
         env:
           LEAN_VERSION: 4.36.0-rc2
@@ -57,6 +63,7 @@ jobs:
           lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/fractional-sturm-liouville-root-basis/sims/FractionalBasis24.lean' | tee "$RUNNER_TEMP/basis24.log"
           lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/fractional-sturm-liouville-root-basis/sims/FractionalBasis114.lean' | tee "$RUNNER_TEMP/basis114.log"
           lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/fractional-sturm-liouville-root-basis/sims/SecondOrderHilbert114.lean' | tee "$RUNNER_TEMP/secondorder114.log"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/fractional-sturm-liouville-root-basis/sims/SecondOrderLp114.lean' | tee "$RUNNER_TEMP/secondorderlp114.log"
           python3 - <<'PY'
           import os, pathlib, re
           root = pathlib.Path(os.environ["RUNNER_TEMP"])
@@ -64,6 +71,7 @@ jobs:
               "basis24.log": ("FractionalBasis24", {"crossings","normObstruction","eventualZero","weakLimitObstruction"}),
               "basis114.log": ("FractionalBasis114", {"intervalConstant","crossingBefore","lateCrossing","scaleBound","unboundedProjection","zeroFreePreimage","secondOrderExponent","secondOrderBoundary"}),
               "secondorder114.log": ("SecondOrderHilbert114", {"filterPartitionLength","bandPartition","selectedFull","finiteBound","powDominates","finiteSelectionEventuallyEmpty","denseCrossing","finiteCoverage","arbitraryLateDenseBands","schurExponents","tailThreshold","zeroRootThreshold","quantitativeSeparation"}),
+              "secondorderlp114.log": ("SecondOrderLp114", {"sumAdd","sumSub","sumScale","sumNonneg","sumPositive","weightedPartition","meanCancel","centeredMask","twoBandTail","extremeTransition","extremeTail","mellinThresholds","criticalExponents","interpolationContradiction"}),
           }
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           for name, (namespace, decls) in expected.items():
