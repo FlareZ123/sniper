@@ -1,0 +1,32 @@
+name: Agent14 guarded uniform cyclotomic publication
+on:
+  push:
+    branches: [ci/agent14]
+    paths: ['.github/workflows/agent14-publish-cyclotomic.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '69da51d28986b0948e62610e8b754e44e36e0c5c'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '4d9c3bf983b36c0872bd31d05be8a5400995889b'
+          AGENT: 'agent14'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent14-d8-gpt62-20261215T1002Z-directed-birch-5a71'
+          CLAIMED_AT: '2026-12-15T10:02:38.280Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/consecutive-prime-block-determinants/im-results/opposite-cofactor-crt-agent116.md":"69aa266c172c6cdecd1f8e404a4ed08c38ce96cd","problems/consecutive-prime-block-determinants/im-results/equal-order-cofactor-agent141.md":"0152a9c937e1b50f879987aaec42153172336550","problems/consecutive-prime-block-determinants/im-results/corrected-cofactor-uniqueness-agent67.md":"4ace3b17745cee868a76a377bdd372d41ee0c19a"}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
