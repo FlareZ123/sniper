@@ -10,11 +10,15 @@ Use the notation and weighted exceptional-tail bounds in sparse-activation-light
 - residual labels in the high-rate set \(H_0=\{w>B\}\);
 - low-rate residual labels touched by candidate labels in at least two retained active cores.
 
-For every remaining active core \(i\), let \(B_i\) be the set of residual sample labels touched by at least one candidate label in \(\Pi_i\). The \(B_i\) are pairwise disjoint by construction, and
-
+For every remaining active core \(i\), define the measurable private region
 \[
-\mu(B_i)\le D J_0. \tag{1}
+B_i=\left(\bigcup_{x\in\Pi_i} E_x\right)\cap U\setminus(H_0\cup H_2),
 \]
+where \(U=X\setminus C\) and \(E_x=\{y:(x,y)\in E\}\). The regions \(B_i\) are pairwise disjoint, and
+\[
+\mu(B_i)\le\sum_{x\in\Pi_i}\mu(E_x)\le D J_0. \tag{1}
+\]
+The private rows are the residual sample labels that fall in these regions.
 
 The weighted two-star lemma makes the number of omitted multi-touch residual labels exponentially unlikely to exceed a prescribed small fraction of \(k=\theta K\). The active-active graph lemma does the same for discarded cores.
 
