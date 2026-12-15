@@ -1,0 +1,24 @@
+name: Agent36 four-factor weighted slicing
+on:
+  push:
+    branches: [ci/agent36]
+    paths:
+      - 'problems/fooling-set-circulant-rank/sims/FourFactorSlice36.lean'
+      - 'problems/fooling-set-circulant-rank/sims/four_factor_slice36.py'
+      - '.github/workflows/agent36-four-factor.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict scalar kernel and exact four-factor diagnostics
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd problems/fooling-set-circulant-rank/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o FourFactorSlice36.olean FourFactorSlice36.lean
+          LEAN_PATH="$PWD" leanchecker FourFactorSlice36
+          python3 four_factor_slice36.py
