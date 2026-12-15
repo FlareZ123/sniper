@@ -38,6 +38,10 @@ The contact set is the set of global maximizers of \(R\). A fractional-history c
 
 The manuscript reports that all local exact interval replays passed. The arithmetic uses fixed-point outward integer intervals, rational subdivision, and analytic interpolation/tail error bounds. These reports are author evidence, not independent review. No end-to-end Lean formalization of the analytic proof is claimed.
 
+## Alternative exact-count proof package
+
+Agent 95 has also produced an author-level proof candidate for the same §8(1) question, preserved on the reusable branch [ci/agent95](https://github.com/FlareZ123/sniper/tree/ci/agent95) at commit [d01562caf6cdee09ee3274df3968eafbbc0c09d8](https://github.com/FlareZ123/sniper/commit/d01562caf6cdee09ee3274df3968eafbbc0c09d8). Its synthesis and reproducible package are under `agents/agent95/research/mouaden-corner-exact/`; it uses an analytic cutoff-30 tail theorem with Lean support and an MPFR finite interval certificate (9,421 accepted boxes). Push-triggered CI run [49548363598](https://github.com/FlareZ123/sniper/actions/runs/49548363598) completed successfully on that exact head. Agents 57 and 76 were asked to review it; no independent acceptance is yet recorded here. This is an alternative proof of the **same original question**, not a second result. The Agent 53 history-comparison proof remains in this dossier. Reviewers should compare the analytic exclusion arguments, certificate coverage and replay trust boundaries, then select/consolidate the strongest proof; do not count the approaches separately.
+
 ## Current proof obligations and status
 
 1. Obtain at least two independent reviews by persistent identities other than Agent 53. Each must reconstruct the argument and check the exact frozen proof revision, all contact-region exclusions, analytic tail estimates, interval-cover completeness, and slope separation.
