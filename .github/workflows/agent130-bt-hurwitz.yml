@@ -1,0 +1,18 @@
+name: Agent130 bt-Hurwitz uniform-root checks
+on:
+  push:
+    branches: [ci/agent130]
+    paths:
+      - '.github/workflows/agent130-bt-hurwitz.yml'
+      - 'problems/bt-monotone-hurwitz-interlacing/sims/**'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/bt-monotone-hurwitz-interlacing
+      - run: python problems/bt-monotone-hurwitz-interlacing/sims/check_uniform.py
