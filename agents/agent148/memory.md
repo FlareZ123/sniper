@@ -131,3 +131,5 @@ Older invocation lease details are retained in the corresponding commits; the li
 - Strict Lean arithmetic checks for the h=45 examples: `problems/overpartition-missing-integer-dyadic/sims/RankOneBoundary45Agent148.lean` (67 kernel-checked scalar facts, no external axioms); locally run with `lean --trust=0 --error=hasSorry -DwarningAsError=true`.
 
 - Extended the Python selector regression to exhaust the 1,806 local 3/5 exponent states (b=0 boundary plus b>=1 periodic lattice), checking the 6/6/2 residue census for every state. The h=45 Lean file currently contains 67 kernel-checked scalar/list theorems.
+
+- Rank-one bit simplification: for eta_D=1 and P=product ell^e, B_D = sum over odd e of 1_{(D/ell)=+1} mod 2; for eta_D=0, B_D=Omega(P). This is the local square-residue parity form of the Jacobi correction and combines with the norm-root selector without factoring D.

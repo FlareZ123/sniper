@@ -88,6 +88,21 @@ J_D(1)=\left(\frac D P\right)
 \]
 the entire rank-one Jacobi bit is determined by these local norm-root residues once \(P\) is factored. Even \(e\) factors contribute trivially. This replaces a symbol involving the unknown semiprime factorization of \(D\) by explicit congruence data on the primitive norm root \(U\); it still requires the exact norm coefficient and its factorization.
 
+### The rank-one B bit as local square-residue parity
+
+The semiprime correction already has the form
+\[
+B_D\equiv\Omega(P)+\eta_D\mathbf1_{J_D(1)=-1}\pmod2,
+\qquad J_D(1)=\prod_{\ell^e\parallel P}\left(\frac D\ell\right)^e.
+\]
+If \(\eta_D=1\), then
+\[
+B_D\equiv\sum_{\substack{\ell^e\parallel P\\e\text{ odd}}}
+\mathbf1_{(D/\ell)=+1}\pmod2.
+\]
+Indeed, \(\Omega(P)\) counts the odd-exponent factors, while
+\(\mathbf1_{J_D(1)=-1}\) counts modulo two those odd-exponent factors with negative Legendre sign. If \(\eta_D=0\), simply \(B_D\equiv\Omega(P)\). Thus, in the \(\eta_D=1\) case, the B bit is exactly a parity of local square-residue tests at the odd-exponent prime factors of \(P\). The norm-root formula above computes each test without factoring \(D\). On the unrestricted product of local root classes this bit is balanced whenever \(P\) is nonsquare; any global imbalance must again come from selecting semiprime fields of the prescribed exact order.
+
 ### Local equidistribution of the Jacobi sign
 
 There is also a general obstruction to obtaining a bias from these congruences alone. Let \(\ell\) be an odd prime with \((N/\ell)=+1\), and let \(e\ge1\). The congruence \(u^2\equiv N\pmod{\ell^{2e}}\) has exactly two roots modulo \(\ell^{2e}\), by Hensel lifting from its two nonzero roots modulo \(\ell\). Each root has \(\ell\) lifts modulo \(\ell^{2e+1}\). For a lift \(u=r+k\ell^{2e}\),
