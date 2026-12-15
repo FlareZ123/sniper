@@ -1,0 +1,40 @@
+name: Agent 2 independent loopy Outlook certificates
+on:
+  push:
+    branches:
+      - ci/agent2
+    paths:
+      - 'problems/loopy-u-polynomial-separation/sims/LoopyKernel2.lean'
+      - 'problems/loopy-u-polynomial-separation/sims/LoopyAlgebraReview2.lean'
+      - 'problems/loopy-u-polynomial-separation/sims/loopy_review2.py'
+      - '.github/workflows/agent2-loopy-outlook.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/loopy-u-polynomial-separation/sims
+            .github/workflows/agent2-loopy-outlook.yml
+      - name: Pinned Lean
+        run: |
+          set -euxo pipefail
+          curl -L --retry 4 -o /tmp/lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst
+          echo "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst" | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Independent literal graph replay
+        working-directory: problems/loopy-u-polynomial-separation/sims
+        run: python3 loopy_review2.py
+      - name: Strict kernel and named axiom audit
+        working-directory: problems/loopy-u-polynomial-separation/sims
+        run: |
+          set -euxo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true LoopyAlgebraReview2.lean | tee /tmp/loopy2-algebra.txt
+          lean --trust=0 --error=hasSorry -DwarningAsError=true LoopyKernel2.lean | tee /tmp/loopy2-kernel.txt
+          python3 -c "import re; s=open('/tmp/loopy2-algebra.txt').read()+open('/tmp/loopy2-kernel.txt').read(); a=re.findall(r'depends on axioms: \[([^\]]*)\]',s); assert len(a)==2 and all(set(x.strip() for x in z.split(',') if x.strip())<={'propext','Quot.sound','Classical.choice'} for z in a),s; assert 'complement_mod7' in s,s"
