@@ -335,6 +335,62 @@ The integer-scaled form is kernel-checked by rowwise_parameter_near_endpoint in 
 
 For the bottom row, A137's W_0>=4A/H^2 and A/H^2->infinity imply that every admissible rowwise interpolant must choose one endpoint up to o(1); it cannot use a near-midpoint parameter. This gives a structural reason the bent cut is a rowwise step with a localized V-G-V transition, rather than a globally interpolated chart. It does not identify the G-edge's Euclidean area; that remains the local geometric proof obligation.
 
+
+## Agent20 candidate: recover the actual difference from the exact averaged strip equation
+
+The near-midpoint obstruction above does not invalidate the averaged equation (23): the average is used only as an algebraic unknown, not as an admissible partition chart, and its covariance term is retained. This distinction offers a way to remove the alternating mode.
+
+Write \(e_j(i)=q_j(i)-\widetilde q_j(i)\), \(m_j(i)=e_j(i)+e_j(i+1)=2\bar e_j(i)\), \(E=\max|e_j(i)|\), and \(M=\max|\Delta_i e_j(i)|\). The exact unaveraged difference equation (14) gives, using \(M\le2E\) and the cap bound,
+\[
+|\Delta_i^2 e_j|\le C_D\left(\frac Dn+\frac Er\right). \tag{26}
+\]
+The top-boundary closure from A16/A137 and the cap estimate (15) give
+\[
+E_h\le C_D\left(\frac{Dh^2}{n}+\frac{p^3E}{r}+\frac{p^7E}{r^2}\right). \tag{27}
+\]
+Here \(E_h\) is the top pair-sum error, and \(p=n^{o(1)}\).
+
+Discrete smoothing of (26), over \(k=\lfloor\sqrt r\rfloor\) columns, yields on a shrunken central block
+\[
+M_1\le \frac{2E}{k}+kC_D\left(\frac Dn+\frac Er\right)
+\le C_D\left(\frac E{\sqrt r}+\frac{\sqrt rD}{n}\right). \tag{28}
+\]
+In the exact averaged equation (23), the flux difference is therefore bounded by \(C_D(D/n+M_1/r+(E+E_h)/r^2)\). The coefficient mismatch and, crucially, the retained covariance
+\[
+\frac14\bigl(\delta\alpha_j\,\delta\kappa_j-
+\delta\widetilde\alpha_j\,\delta\widetilde\kappa_j\bigr)
+=\frac14\bigl((\delta\alpha_j-\delta\widetilde\alpha_j)\delta\kappa_j+
+\delta\widetilde\alpha_j\,\delta(\kappa_j-\widetilde\kappa_j)\bigr)
+\]
+are bounded at the absorbable scale \(C_Dp^{10}E/r^2\) using the coefficient and mixed-difference bounds recorded above. Thus the averaged source obeys
+\[
+S\le C_D\left(\frac Dn+\frac{M_1}{r}+\frac{p^{10}E}{r^2}\right). \tag{29}
+\]
+
+Since \(\bar\alpha_j\ge c_Dh^2/r\), the discrete maximum-principle barrier used in A104, with zero bottom data, top data \(E_h\), and longitudinal endpoint decay on scale \(\sqrt r\), gives
+\[
+\bar E\le E_h+C_DrS+E n^{-N}
+\le C_D\left(\frac E{\sqrt r}+\frac{rD}{n}\right). \tag{30}
+\]
+The exact integer identity
+\[
+\Delta_i^2e_j(i)=m_j(i)+m_j(i-1)-4e_j(i) \tag{31}
+\]
+then recovers the actual error from the pair-sum error. Substituting (14) into (31), and using \(\alpha'_j=O(h^2/r)\), yields
+\[
+E_{\rm new}\le \bar E+C_D\left(\frac{h^2E}{r}+\frac Dn+\frac{M_1}{r}+\frac E{r^2}\right)
+\le C_D\left(\frac E{\sqrt r}+\frac{rD}{n}\right). \tag{32}
+\]
+The terms \(p^{10}E/r\) and \(h^2E/r\) are absorbed into \(E/\sqrt r\) because \(p=n^{o(1)}\), \(h=n^{o(1)}\), and \(r\ge n^\kappa\); \(Dh^2/n\) and \(\sqrt rD/n\) are absorbed into \(rD/n\).
+
+Starting from \(E_0=O(\widetilde{n/r})\), iteration on nested central blocks gives
+\[
+E_s\le C_D^s\left(\frac{n}{r^{1+s/2}}+\frac{rD}{n}\right)=o(1)
+\]
+for a fixed \(s\) with \(\kappa(1+s/2)>1\), provided \(rD/n=o(1)\). Since the cut differences are integers, this would force equality on the final central block; A16's top-boundary estimate then identifies the top slopes as well.
+
+**Audit status:** this is a candidate contraction, not yet promoted to an established result. The algebraic pair-sum identity (31) is kernel-checked as \`second_difference_from_adjacent_sums\`. An independent audit is still needed for the uniform covariance bound in (29), the precise top-boundary indexing in (27), and preservation of the central-block margins through the fixed iteration. No original-problem solution count change is claimed until those points are checked.
+
 ## Formal and computational evidence
 
 - The Lean file EvenHeightBentSeam10.lean contains 19 strict kernel-checked declarations for the hybrid height/drop identities, the single seam flux-numerator formula, longitudinal/transverse seam identities, the two linear residual decompositions, and the exact adjacent-column product/square covariance identities, and the homogeneous D=0 residual values 0, +5/3, and -5/3. It compiles with Lean 4.36.0-rc2, --trust=0, warnings-as-errors, and no sorry.
