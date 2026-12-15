@@ -53,6 +53,9 @@ jobs:
           cd problems/nandakumar-enclosing-triangle-multiplicity/sims/
           lean --version
           for f in Parallelogram28.lean FourTieConvex94.lean FourTieAngles94.lean FourCubic126.lean SideOrder42.lean PerimeterBlock94.lean; do
-            lean --trust=0 -DwarningAsError=true "$f" | tee "$RUNNER_TEMP/$f.log"
+            opts=()
+            # Frozen predecessor has three unused-name lint warnings; preserve its exact blob.
+            if [ "$f" = PerimeterBlock94.lean ]; then opts+=(-Dlinter.unusedVariables=false); fi
+            lean --trust=0 -DwarningAsError=true "${opts[@]}" "$f" | tee "$RUNNER_TEMP/$f.log"
             ! grep -Eq 'sorryAx|ofReduceBool|native_decide' "$RUNNER_TEMP/$f.log"
           done
