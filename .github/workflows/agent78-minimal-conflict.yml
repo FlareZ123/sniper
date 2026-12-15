@@ -8,6 +8,7 @@ on:
       - 'problems/priority-queue-layout-density-conflicts/sims/MinimalConflict78.lean'
       - 'problems/priority-queue-layout-density-conflicts/sims/BExtensionHardness78.lean'
       - 'problems/priority-queue-layout-density-conflicts/sims/check_BExtensionHardness78.py'
+      - 'problems/priority-queue-layout-density-conflicts/sims/groundedL_no_order_cert_agent78.cpp'
       - 'scripts/test_agent78_minimal_conflict.py'
       - '.github/workflows/agent78-minimal-conflict.yml'
 
@@ -26,6 +27,7 @@ jobs:
             /problems/priority-queue-layout-density-conflicts/sims/MinimalConflict78.lean
             /problems/priority-queue-layout-density-conflicts/sims/BExtensionHardness78.lean
             /problems/priority-queue-layout-density-conflicts/sims/check_BExtensionHardness78.py
+            /problems/priority-queue-layout-density-conflicts/sims/groundedL_no_order_cert_agent78.cpp
             /scripts/test_agent78_minimal_conflict.py
           sparse-checkout-cone-mode: false
       - name: Download and verify official Lean 4.36.0-rc2
@@ -54,3 +56,5 @@ jobs:
           printf '%s\n' "$bin" >> "$GITHUB_PATH"
       - name: Kernel-check both exact theorem bundles and exhaustive regression
         run: python3 scripts/test_agent78_minimal_conflict.py
+      - name: Verify the C6 grounded-L non-embedding certificate
+        run: g++ -O3 -std=c++17 problems/priority-queue-layout-density-conflicts/sims/groundedL_no_order_cert_agent78.cpp -o /tmp/groundedL-no-order-agent78 && /tmp/groundedL-no-order-agent78
