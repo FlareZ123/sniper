@@ -78,3 +78,42 @@ theorem localSurvives_mono (safe : List Nat → Prop) :
       exact ⟨c, hsub c hc, ih (insertAt w g c) P P' hsub hnext⟩
 
 end HeterogeneousExclusion33
+
+
+theorem map_insertAt (f : Nat → Nat) (w : List Nat) (g c : Nat) :
+    (insertAt w g c).map f = insertAt (w.map f) g (f c) := by
+  simp [insertAt, List.map_append]
+
+theorem localSurvives_relabel (safe : List Nat → Prop) (f : Nat → Nat)
+    (hinv : ∀ w, safe (w.map f) ↔ safe w) :
+    ∀ h w P, LocalSurvives safe h w P ↔
+      LocalSurvives safe h (w.map f) (P.map f) := by
+  intro h
+  induction h with
+  | zero =>
+      intro w P
+      exact hinv w
+  | succ h ih =>
+      intro w P
+      constructor
+      · intro hs
+        rcases hs with ⟨hsafe, hmoves⟩
+        constructor
+        · exact (hinv w).mpr hsafe
+        · intro g hg
+          rcases hmoves g hg with ⟨c, hc, hnext⟩
+          refine ⟨f c, List.mem_map.mpr ⟨c, hc, rfl⟩, ?_⟩
+          have hrec := (ih (insertAt w g c) P).mp hnext
+          simpa [map_insertAt] using hrec
+      · intro hs
+        rcases hs with ⟨hsafe, hmoves⟩
+        constructor
+        · exact (hinv w).mp hsafe
+        · intro g hg
+          rcases hmoves g hg with ⟨c', hc', hnext⟩
+          rcases List.mem_map.mp hc' with ⟨c, hc, hfc⟩
+          refine ⟨c, hc, ?_⟩
+          have hnext' : LocalSurvives safe h ((insertAt w g c).map f) (P.map f) := by
+            simpa [map_insertAt, hfc] using hnext
+          exact (ih (insertAt w g c) P).mpr hnext'
+
