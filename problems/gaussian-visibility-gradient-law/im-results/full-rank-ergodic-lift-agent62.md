@@ -138,3 +138,12 @@ This construction is not mixing as an \(\mathbb R^n\)-field (the covariance need
 ## Status and independent-review obligations
 
 This is a self-contained proof candidate, not an internally verified solution. An independent reviewer should check: (i) the atomless-spectral-measure ergodicity criterion for the \(\mathbb R^n\) action; (ii) the fibrewise visibility equivalence; (iii) the use of \(F_K\) and Birkhoff to bound the random normalized Hausdorff area; and (iv) the finite-frequency conclusion from the low/high limits. The construction proves full-rank gradient covariance and all-dimensional validity under the source hypotheses, without asserting novelty for the broad principle that correlation affects visibility.
+
+
+## Other oblique slopes
+
+The displayed theorem fixes slope \(m=1\) only to simplify notation. For any \(m>0\), replace the block profile by a continuous \(\varphi_m\) equal to \(-3m\) on \([0,1/2]\), with \(\varphi_m(2)=3m\) and \(\varphi_m(4)=-6m\), and use the support event
+\[
+E_k^{(m)}=\left\{\sup_{0\le s\le5}|g_0(5k+s)-\varphi_m(s)|<m/10\right\}.
+\]
+For \(F_m(t)=g_0(t)-mt\), this gives \(F_m(5k+2)>F_m(t)>F_m(5k+4)\) throughout the first half-unit block. The same proof applies with \(p_m=\mathbb P(E_0^{(m)})>0\), and direction \((e_1,m)/\sqrt{1+m^2}\). Negative \(m\) is reduced to positive \(m\) by replacing \(g_0\) with \(-g_0\). Thus every nonvertical oblique direction is covered; the exactly vertical direction is trivially fully visible for a graph.
