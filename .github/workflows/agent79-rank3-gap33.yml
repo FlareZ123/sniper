@@ -1,0 +1,21 @@
+name: Agent79 Scherbak gap33 exact certificates
+on:
+  push:
+    branches:
+      - ci/agent79
+    paths:
+      - '.github/workflows/agent79-rank3-gap33.yml'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_rank3_gap33_agent79.py'
+permissions:
+  contents: read
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install sympy==1.14.0
+      - run: python problems/scherbak-truncated-binomial-degeneracy/sims/check_rank3_gap33_agent79.py
