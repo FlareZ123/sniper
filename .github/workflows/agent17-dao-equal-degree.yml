@@ -1,0 +1,15 @@
+name: Agent17 Dao equal-degree invariant search
+on:
+  push:
+    branches:
+      - ci/agent17
+    paths:
+      - 'problems/dao-four-cubes-membership/sims/agent17_equal_degree_invariant_search.py'
+      - '.github/workflows/agent17-dao-equal-degree.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/dao-four-cubes-membership/sims/agent17_equal_degree_invariant_search.py

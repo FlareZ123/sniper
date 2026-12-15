@@ -3,6 +3,9 @@ on:
   push:
     branches:
       - ci/agent17
+    paths:
+      - 'problems/sikora-kuc-tournament-parity/sims/check_quartet_moment17.py'
+      - '.github/workflows/agent17-quartet-moments.yml'
 permissions:
   contents: read
 jobs:
