@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/agent55-affine-conic-closure.yml'
       - 'problems/awan-sumset-popularity/sims/AffineConicClosure55.lean'
+      - 'problems/awan-sumset-popularity/sims/AffinePlaneConvex55.lean'
 permissions:
   contents: read
 jobs:
@@ -33,3 +34,6 @@ jobs:
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/awan-sumset-popularity/sims/AffineConicClosure55.lean | tee /tmp/affine-conic-55.txt
           test "$(grep -c '^.AffineConicClosure55\.' /tmp/affine-conic-55.txt)" -eq 19
           ! grep -q 'sorryAx' /tmp/affine-conic-55.txt
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/awan-sumset-popularity/sims/AffinePlaneConvex55.lean | tee /tmp/affine-plane-55.txt
+          test "$(grep -c '^.AffinePlaneConvex55\.' /tmp/affine-plane-55.txt)" -eq 7
+          ! grep -q 'sorryAx' /tmp/affine-plane-55.txt
