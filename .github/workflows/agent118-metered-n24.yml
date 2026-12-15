@@ -1,0 +1,50 @@
+name: Agent 118 — n24 metered 10-to-11 signed frontier
+on:
+  push:
+    branches:
+      - ci/agent118
+    paths:
+      - '.github/workflows/agent118-metered-n24.yml'
+      - 'problems/metered-permutation-invariance/sims/verify_n24_agent118.py'
+permissions:
+  contents: read
+jobs:
+  signed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { meter: 10, sign: 1, L: 12, K: 5, board: 2, tag: lower-a }
+          - { meter: 10, sign: 1, L: 13, K: 4, board: 2, tag: lower-b }
+          - { meter: 11, sign: -1, L: 11, K: 5, board: 2, tag: upper-a }
+          - { meter: 11, sign: -1, L: 12, K: 4, board: 1, tag: upper-b }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/streamed_ferrers43.cpp
+            problems/metered-permutation-invariance/sims/verify_n24_agent118.py
+          sparse-checkout-cone-mode: false
+      - name: Verify and compile exact streamed Ferrers source
+        run: |
+          test "$(git hash-object problems/metered-permutation-invariance/sims/streamed_ferrers43.cpp)" = "6d4256b4ff409c6576fc86796d8ab76a8a77b1af"
+          g++ -O3 -march=native -std=c++17 -fopenmp problems/metered-permutation-invariance/sims/streamed_ferrers43.cpp -o /tmp/ferrers118
+      - name: Exact signed n24 transfer, separator 151/200
+        env:
+          T: ${{ matrix.meter }}
+          S: ${{ matrix.sign }}
+          L: ${{ matrix.L }}
+          K: ${{ matrix.K }}
+          B: ${{ matrix.board }}
+        run: |
+          set -o pipefail
+          mkdir -p artifacts
+          OMP_NUM_THREADS=4 /tmp/ferrers118 24 "$T" "$L" "$K" 0 0 "$B" "$S" 151 200 100 | tee artifacts/transfer.log
+          python3 problems/metered-permutation-invariance/sims/verify_n24_agent118.py artifacts/transfer.log "$T" "$S" 151 200 | tee artifacts/summary.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent118-n24-${{ matrix.tag }}
+          path: artifacts/
