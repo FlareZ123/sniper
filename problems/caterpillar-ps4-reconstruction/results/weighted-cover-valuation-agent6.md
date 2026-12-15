@@ -1,6 +1,6 @@
 # Exact PS4 valuation from a weighted spine vertex cover
 
-**Status: established partial theorem; exact transfer-DP regression agrees in 1,260 cases, with leading coefficients checked in 628 cases.** This determines the first nonzero degree for every positive-leaf caterpillar with at least three non-leaf spine vertices. It does not by itself reconstruct the leaf vector, and it does not solve the full fourth-principal-specialization conjecture.
+**Status: established partial theorem; exact transfer-DP regression agrees in 1,269 cases, with leading coefficients checked in 628 cases.** This determines the first nonzero degree for every positive-leaf caterpillar with at least three non-leaf spine vertices. It does not by itself reconstruct the leaf vector, and it does not solve the full fourth-principal-specialization conjecture.
 
 ## Statement
 
@@ -24,6 +24,8 @@ the exact valuation is
 \boxed{\operatorname{val}(F_4)=s+\max\{3,\tau(B)+1\}.}
 \]
 Thus the first nonzero degree depends on the leaf-count vector only through the positions carrying at least two leaves, and through the minimum vertex-cover number of their induced path subgraph.
+
+**Two-spine boundary case.** If \(s=2\), then \(\operatorname{val}(F_4)=6\) for every \(L_1,L_2\geq1\). Surjectivity forces at least one vertex of each colour \(0,1,2,3\), giving weight at least 6. Equality is attained by colouring the two adjacent spine vertices 1 and 2, one leaf 3, and every other leaf 0.
 
 **Corollaries.**
 - If every \(L_i\geq2\), then \(B=[s]\), \(\tau(B)=\lfloor s/2\rfloor\), and for \(s\geq4\) the formula gives \(s+\lfloor s/2\rfloor+1\), recovering the dense-class formula.
@@ -67,7 +69,7 @@ Finally, minimizing \(k=|S\cap B|\) over vertex covers \(S\\) of \(P_s\) gives e
 
 ## Reproducibility and scope
 
-The exact transfer-DP regression is `sims/agent50/weighted_cover_valuation.py`. It enumerates proper four-colourings through a spine-state dynamic program and compares the first surjective degree with the weighted-cover formula in 1,260 cases: all leaf vectors in `\\{1,2,3\\}^s` for `3<=s<=6`, plus 60 deterministic nonuniform vectors at each `7<=s<=9`. For the 628 tested cases with `tau(B)>=2`, it also compares the first coefficient with the equality-case bijection above. The experiment is corroboration; both formulas are proved analytically.
+The exact transfer-DP regression is `sims/agent50/weighted_cover_valuation.py`. It enumerates proper four-colourings through a spine-state dynamic program and compares the first surjective degree with the weighted-cover formula in 1,269 cases: all leaf vectors in `\\{1,2,3\\}^2` for `s=2`, together with all leaf vectors in `\\{1,2,3\\}^s` for `3<=s<=6`, plus 60 deterministic nonuniform vectors at each `7<=s<=9`. For the 628 tested cases with `tau(B)>=2`, it also compares the first coefficient with the equality-case bijection above. The experiment is corroboration; both formulas are proved analytically.
 
 This result supplies a new cross-spine and mixed-leaf lower-degree invariant. It is not a reconstruction theorem: distinct leaf vectors can have the same \(B\\), and the full coefficient data beyond the valuation remain necessary.
 
