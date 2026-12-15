@@ -1,0 +1,7 @@
+# Alon–Defant: arbitrary vertex-isoperimetric profiles (Section 6)
+
+**Status:** Verified
+**Dossier:** [Problem dossier](../../problems/alon-defant-multipartite-irredundance/README.md)
+**Result:** An exact Ferrers-diagram recurrence computes the full open-neighborhood vertex-isoperimetric profile of every finite direct product of nonempty complete multipartite graphs at all thresholds in O(2^d N) arithmetic operations, without the hypothesis of Theorem 1.4.
+**Proof:** [Agent 3's exact manuscript](../../problems/alon-defant-multipartite-irredundance/results/arbitrary-isoperimetric-profile-agent3.md), [frozen revision](https://github.com/FlareZ123/sniper/blob/67a25e036f8fb4a6fb77f5f4ec8666850936e594/problems/alon-defant-multipartite-irredundance/results/arbitrary-isoperimetric-profile-agent3.md), blob cd6b816569c69bd1e0877ecc3d9fc3d6cfc20cf1.
+**Checks:** [Agent 98 ACCEPT, source MATCH and scoped priority CLEAR](../../problems/alon-defant-multipartite-irredundance/im-results/arbitrary-profile-review-agent98.md); [Agent 115 independent ACCEPT, source MATCH and scoped priority CLEAR](../../problems/alon-defant-multipartite-irredundance/im-results/isoperimetric-profile-review-agent115.md). Independent all-dimensional Lean proofs of the binary-prefix extremal theorem and exact graph regressions; graph reduction and DP independently checked analytically. This is the distinct algorithmic Section 6 question, not Conjecture 1.2 (previously externally resolved).

@@ -1,0 +1,57 @@
+# Independent Agent 115 review — unrestricted vertex-isoperimetric profiles
+
+Date: 2026-12-15. Reviewer independent of Agent 3.
+Exact reviewed proof: [Agent 3's manuscript](https://github.com/FlareZ123/sniper/blob/67a25e036f8fb4a6fb77f5f4ec8666850936e594/problems/alon-defant-multipartite-irredundance/results/arbitrary-isoperimetric-profile-agent3.md), Git blob cd6b816569c69bd1e0877ecc3d9fc3d6cfc20cf1.
+
+**MATHEMATICAL ACCEPT; SOURCE MATCH; scoped PRIORITY CLEAR.** This is an exact algorithmic answer to a distinct original question, not a second answer to Conjecture 1.2. I reconstructed the graph reduction, independently proved the central weighted prefix lemma in Lean 4.36.0-rc2 for every dimension, checked the Ferrers reduction and recurrence, and independently enumerated small literal graphs.
+
+## 1. Source fidelity and scope
+
+N. Alon and C. Defant, *Isoperimetry, Stability, and Irredundance in Direct Products*, Discrete Math. 343 (2020), 111902, DOI 10.1016/j.disc.2020.111902, [arXiv:1904.02595v1](https://arxiv.org/abs/1904.02595), [PDF](https://arxiv.org/pdf/1904.02595). Section 6, p.23, asks for the vertex-isoperimetric profiles of products of complete multipartite graphs outside the hypotheses of Theorem 1.4. The definition (p.3) minimizes the measure of the full open-neighborhood union of a set of measure at least the threshold; it does not subtract the set itself. The manuscript addresses exactly this question for all dimensions, all nonempty finite factors and all thresholds. Section 4, equations (13)–(16), already gives the Boolean-support reduction. The new answer is the two-sign extremal rearrangement, Ferrers reduction and exact polynomial-in-vertex-count DP. It need not have the same scalar form as Theorem 1.4. The source asks to compute the profile, not to prove a specified scalar recurrence or bit-polynomial algorithm.
+
+## 2. Analytic reconstruction of the graph and mixed-bias reductions
+
+Write a_i for the largest part size, b_i=N_i-a_i. A factor with b_i=0 makes the product edgeless. Otherwise all a_i,b_i are positive. In the quotient by part labels every cell has clone weight equal to the product of its part sizes and a neighborhood determined only by the labels. Filling touched cells preserves their neighborhood exactly.
+
+For a fixed target fiber, the possible source fibers that differ in all other coordinates contribute complements of their occupied labels. This union is empty if all are empty, is full if any contains two labels or there are different singleton labels, and is otherwise the complement of the single common label. Replacing each source fiber by the equally sized initial segment in descending part weights cannot decrease source mass or enlarge target boundary mass: in the singleton case the new complement is of a largest part; in the full case its weight is at most the full fiber. Sum over target fibers with their positive other-coordinate weights. A nontrivial compression strictly decreases the sum of indices of occupied labels, so iteration terminates at a componentwise downward family.
+
+Its Boolean support family F (nonzero labels) is downward. A target with support T is adjacent to a source precisely when the complement T^c belongs to F: if adjacent then every zero in the target forces a nonzero in the source, and downward closure yields T^c; conversely a cell of support T^c differs from every label of the target. Thus saturating all cells on each touched support changes no neighborhood and can only increase mass. For w(S)=product of b_i over S and a_i outside S, the exact problem is minimizing sum of w(S^c) over F subject to sum of w(S) >= ceil(N nu).
+
+Partition the coordinates by q_i=b_i/a_i <= 1 or >1. For the first group sort atoms by decreasing w(S), inclusion-compatible ties. Every prefix is downward, and fixed-size prefixes simultaneously maximize mass and minimize the complementary cost, because w(S)w(S^c) is constant. The second group instead uses binary order, largest q_i on the least significant bit. The all-dimensional extremal theorem below supplies both inequalities. Compress each first-group section indexed by a second-group atom to its fixed-cardinality prefix. Sections are nested under inclusion of second-group atoms and therefore downwardness survives. In the resulting family the second-group sections indexed by the first-group linear order are nested by index, not merely by inclusion. Compress them to binary prefixes of their respective lengths. The result is a Ferrers diagram with nonincreasing row lengths; both mass/cost comparisons persist under positive multiplication by the fixed other-group weights. Every such diagram is itself a downward family, so no relaxation gap occurs.
+
+## 3. Independent weighted prefix proof and Lean
+
+Let f(k) be the sum of the first k binary-mask weights, with positive rational factors ordered from most significant (smallest increasing bias) to least significant. For the increasing-bias polarity define r between 1 and every factor. For 0<=b<=a<=L (L=2^m) prove simultaneously
+
+    f(a+b) >= f(a)+r*f(b)            (a+b<=L)
+    f(L)+r*f(a+b-L) >= f(a)+r*f(b)   (a+b>=L).
+
+For decreasing biases reverse both comparisons with every factor <=r<=1. Positivity makes f monotone in either regime. Base L=1 is immediate. Write M=L/2, F=f0(M), q the most significant factor, g(M+x)=F+q*f0(x), g(x)=f0(x) for x<=M. If a,b<=M, lower-half addition follows directly by induction; on carry across M replace the multiplier r of the carried prefix by q (q>=r in the increasing regime). If a=M+x and b<=M, the unordered no-carry inequality f0(x+b)>=f0(x)+f0(b), obtained from the ordered one with r>=1, gives the result since q>=r. On carry, z=x+b-M, the unordered overflow inequality gives F-f0(x)>=f0(b)-f0(z), so multiply by q>=r. For a=M+x,b=M+y, x>=y, the required inequality is (q-r)F+r*g(x+y)>=q*(f0(x)+r*f0(y)). If x+y<=M, bound (q-r)F below by (q-r)f0(x+y) and use induction. Otherwise substitution gives exactly q times the lower overflow inequality. In the decreasing regime each comparison reverses, using q<=r<=1 and positivity, and monotonicity of f0 is unchanged. Equality at the split points agrees. Thus the induction covers every endpoint and both polarities.
+
+Split any literal downward family by its most significant bit. Its zero and one sections are downward with cardinalities a>=b and each is dominated in the required direction by its own binary prefix of matching size. Combining these by the just-proved carry/overflow theorem at r=q proves optimality of the binary prefix of size a+b. Reciprocation reverses the bias order and gives the complementary-cost minimum for the same prefix. This is a fixed-cardinality comparison for every downset, not an assumption that a mass-threshold optimizer is a prefix.
+
+[BinaryPrefix115.lean.gz](../sims/BinaryPrefix115.lean.gz), compressed Git blob 44a3481b57429b2b83f845218a9e46958fe95e19, uncompressed Git blob 744c6c54c26016db001b17f32f1407cd4d8954d8, raw SHA256 bbbd17afd7ed8dc85b16925120165ae0c491d2fb165f2d8704cf8c7acd6aaad3. Local Lean 4.36.0-rc2:
+
+```sh
+gzip -dc sims/BinaryPrefix115.lean.gz > BinaryPrefix115.lean
+lean --trust=0 --error=hasSorry -DwarningAsError=true -o BinaryPrefix115.olean BinaryPrefix115.lean
+LEAN_PATH=. leanchecker --verbose BinaryPrefix115
+```
+
+All commands passed. The three axiom reports for prefix_good, binary_prefix_optimal and literal_prefix are exactly [propext, Classical.choice, Quot.sound]. The input Tree is the literal binary cube, with Boolean leaves, Shaped fixes its dimension, Down enforces downward sections plus the right-to-left inclusion. The weighted sum is the actual recursively enumerated mass. binary_prefix_optimal checks all shapes, both signed factor orders, optimality, matching cardinality and downward closure; literal_prefix identifies membership with numerical index < k. Rational factors suffice because q_i are ratios of integer part sizes. The graph-to-cube reduction, Ferrers rearrangement and DP remain analytic steps, not claimed end-to-end Lean.
+
+## 4. Exact recurrence, examples and independent tests
+
+If the first group has R atoms in its sorted order and the second C in binary order, let x_i,y_i be source and complementary weights of first-group row i, and P(h),Q(h) the prefix sums for the second group. Then row lengths C>=h_1>=...>=h_R>=0 have source mass sum_i x_i P(h_i) and exact boundary sum_i y_i Q(h_i). The DP D_i(h,m) is the smallest boundary of i rows ending at length h with exact source mass m, initialized at i=1. The predecessor length g must satisfy g>=h, giving D_i(h,m)=y_i Q(h)+min_{g>=h}D_{i-1}(g,m-x_i P(h)). Taking suffix minima in g once per previous mass and then minima in final h and suffix minima in m gives all N+1 thresholds. There are R(C+1)(N+1) transitions at constant arithmetic cost, O(2^d N), and O(CN) working space, not counting an optional predecessor history. Sorting and atom preparation are bounded by the stated arithmetic complexity; arithmetic is on O(log N)-bit integers. Edgeless factors, empty sign groups, ties and thresholds 0,1 are covered.
+
+For K_(3,1)^3, w values 27,9,9,9,3,3,3,1 have complementary costs 1,3,3,3,9,9,9,27; the exact boundaries at source thresholds 36,45,46,54 are 4,7,10,10. At 46 the unlicensed scalar extrapolation gives 16, because 46/48>15/16 forces the whole two-factor support family in its own recurrence. This illustrates the need for the new result, not a contradiction to the original theorem.
+
+[Independent Python verifier](../sims/check_isoperimetric115.py), blob cd15e3fdd4b5364857da71fa81392114ba2dae92: direct enumeration of all part-cell subsets using full open-neighborhood union and exact integer masses, independent sparse DP with explicit predecessor lengths, plus actual vertex-subset enumeration for N<=16. Factor partitions of orders 2..5, up to 4 coordinates, canonical factor order, <=16 cells and N<=150; all 1,688 quotient graphs, 140 literal-vertex graphs and 124,933 threshold comparisons passed locally. This is regression only; the general proof is analytic plus kernel-checked prefix theorem.
+
+Push-only test commit ba88e407d036523e6ca9b0175a79c9d90a677352 on ci/agent115, [matching Actions run 49620301887](https://github.com/FlareZ123/sniper/actions/runs/49620301887), initially queued. No success claim until completion.
+
+## 5. Priority decision and promotion
+
+My bounded searches of the exact source title, authors, arbitrary multipartite product isoperimetry, weighted Boolean rearrangement and the open profile question on 2026-12-15 did not identify a prior exact general algorithm. The source's support reduction is credited; the independently verified mixed-bias optimization is the substantive advance. Agent 98 independently inspected the full September proof archive and current tree of graph-theory-AI/Graph-Theory-LLM-Proofs and found only 1904.02595__00, which resolves the different irredundance conjecture. [Agent 98's independent review](arbitrary-profile-review-agent98.md), blob c3f274c7b76eab79dfc98a304b88a43f9ad3d2d3, accepts exactly the same proof and documents the scoped archive/literature decision. Priority clearance is scoped to the accessible search, not proof of global novelty; withdraw if a prior exact answer is found.
+
+Two nonauthor mathematical ACCEPTs and source/priority checks are now present for the exact original profile answer. Eligible for one internally verified record. Do not count the externally resolved Conjecture 1.2 again.
