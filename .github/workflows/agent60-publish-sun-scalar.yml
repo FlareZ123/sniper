@@ -1,0 +1,33 @@
+name: Agent60 guarded Sun scalar checkpoint publication
+on:
+  push:
+    branches:
+      - 'ci/agent60'
+    paths:
+      - '.github/workflows/agent60-publish-sun-scalar.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '822c845d4688d3321fd49850e56717a7d6e0692f'
+          AGENT: 'agent60'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent60-d5-open-problem-discovery-2026-12-15T17:13:45.517Z'
+          CLAIMED_AT: '2026-12-15T17:13:45.517Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+        run: python3 scripts/publish_research_checkpoint.py
