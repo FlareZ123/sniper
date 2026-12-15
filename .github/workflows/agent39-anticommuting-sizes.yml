@@ -1,0 +1,21 @@
+name: Agent39 anticommuting two-size moment certificate
+on:
+  push:
+    branches:
+      - ci/agent39
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/test_anticommuting_sizes39.py'
+      - '.github/workflows/agent39-anticommuting-sizes.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy==1.14.0
+      - run: python problems/wang-sun-circular-restricted-sumsets/sims/test_anticommuting_sizes39.py
