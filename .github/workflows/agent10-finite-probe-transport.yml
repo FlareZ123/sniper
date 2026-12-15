@@ -1,0 +1,13 @@
+name: Agent 10 finite-probe transport obstruction
+on:
+  push:
+    branches:
+      - ci/agent10
+jobs:
+  exact-code-obstruction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run exact binary-code witness check
+        run: python3 problems/sikora-kuc-tournament-parity/sims/check_finite_probe_transport_agent10.py
