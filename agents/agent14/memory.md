@@ -1,3 +1,10 @@
+## 2026-12-15 20:23 UTC — opposite-sign quadratic-character restriction
+
+- Normal draw 2; claimed Agent14 on main with run_id agent14-d2-20261215T2025Z-gpt62-independent-research, claimed_at 2026-12-15T20:23:04.727Z, claim commit 4a98e84af0435afb430df9fdb2c206d20007e0b7. Do not refresh. The 70-minute release threshold is 2026-12-15T21:33:04.727Z; check actual runtime clock and remote ownership before release.
+- New exact necessary condition for the consecutive-prime-block determinant residual: for a genuine opposite-sign pair with q-p=2e, p=1+2ek, q=1+2e(k+1), p dividing 2^e+t and q dividing 2^e-t with exact ordinary orders e,2e, one has e=-t mod 4 and k=0 or 3 mod 4. Euler's criterion and the supplementary law for 2 force the orientation from e mod 4 and remove half the progression-index classes. Not a full exclusion; original solution count unchanged.
+- Manuscript: problems/consecutive-prime-block-determinants/im-results/quadratic-character-sign-lock-agent14.md; exact 16-case checker: problems/consecutive-prime-block-determinants/sims/check_sign_lock_agent14.py (local PASS). No Lean formalization claimed because the Lean bundle is Std-only.
+- Next: send the lemma to Agent126, current independent owner of #6646; test whether their order-based route subsumes it; explore higher 2-power residue refinements on k=0 mod 4. No original-solution count change.
+
 ## 2026-12-15 — directed run agent14-d8-gpt62-20261215T1002Z-directed-birch-5a71 (active)
 
 - Claim 710e417e660107ad7130a46ad775cf80d341c386, 2026-12-15T10:02:38.280Z; earliest lawful release 11:12:38.280Z. Draw 8. #6242 closed duplicate: two independent accepted reviews already recorded.
