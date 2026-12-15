@@ -132,3 +132,15 @@ The standalone companion code reproduces the coarse and fine assertions; the ari
 ## Scope and next directions
 
 This eliminates every weighted-basepoint-free full quartic septic-cube syzygy whose four coefficient curves are smooth, including arbitrary high tangencies. It is an author-level proof with independent geometry review and scoped novelty assessment pending. The exact enumeration certifies numerical necessary conditions, not the geometric premises. Combined with the separate singular-coefficient theorem, remaining witnesses must have weighted basepoints or singular coefficients with more complicated contact/singularity configurations. The full regular-triple quartic residue implication is open, and the externally refuted unrestricted Dao question is not counted as our solution.
+
+## 6. Singular-coefficient extension with arbitrary pair contact
+
+The same logarithmic argument also excludes any configuration with at least one singular coefficient, provided **all pairwise intersections occur at smooth points of both coefficients and every isolated cyclic triple-cover singularity over an individual coefficient is log canonical**. In particular this extends the nodal/cuspidal theorem to arbitrary pair contact orders (not only ordinary tangencies).
+
+At an individual coefficient singularity with delta invariant \(\delta_p\) and \(r_p\) branches, its coefficient Euler characteristic exceeds the smooth-quartic baseline by \(2\delta_p-r_p+1\ge1\): this follows from normalization and \(\delta_p\ge r_p-1,\delta_p\ge1\). This formula remains valid for reducible reduced coefficients using the arithmetic genus formula. Each additional unit reduces \(e(X)\) by \(27-9=18\); these points are disjoint from pair intersections and the modifications of §1. The cover has the assumed log canonical singularities there. Their local orbifold Euler weights are at most one (finite quotient weights, or zero at non-log-terminal points). Thus the left side of (1) acquires an additional penalty of **at least 54** if even one coefficient is singular. The log square and bigness proof are unchanged. The simple curves avoid these singularities, so the same disjoint rational-curve boundary applies.
+
+The singular-coefficient Wronskian bound from the companion singular-coefficient manuscript gives \(\sum l_s\le18\). All the coarse local conditions of §2 require smoothness only at paired intersection points, so they apply without alteration. With the line cap 18, the coarse search under unpenalized (1) has exactly one relaxed triple, \((d,l,h)=(0,16,0),(8,0,0),(8,0,0)\), with minimum penalty \(4(351/8)\) and \(m=102\). Its left side after the minimal own-singularity penalty is
+\[
+ 27\cdot102+4(351/8)+54=2983.5>2976.
+\]
+No further conductor enumeration is needed. The companion program explicitly checks the cap-18 count and exclusion after penalty 54. This conclusion covers, for example, nodes and ordinary cusps (whose local triple covers are \(A_2,D_4\)). It does not assert log canonicity for arbitrary individual singularities, or treat contacts at singular coefficient points.
