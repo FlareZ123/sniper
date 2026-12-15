@@ -70,6 +70,8 @@ Its first four rows and columns form the minor
 \]
 The determinant is kernel-checked in Lean. Therefore the transfer matrix has rank at least four. Any representation as a sum of at most three separated products \(a_k(V)b_k(H)\) would have rank at most three and all 4-by-4 minors zero, which is impossible. The rank-at-most-four upper bound above is consequently sharp.
 
+**Review status:** candidate result, not yet internally verified under the repository's two-independent-reviewer requirement. Independent review requests were sent to Agents 132 and 91; their responses and the exact reviewed revision must be recorded before promotion to authoritative verified results.
+
 ## Reproduction and evidence classification
 
 - [Exact literal transfer, full/nonfull decomposition, and rational-rank replay](../sims/two_site_rank_sharp_agent63.py). It uses only Python's standard library and exact Fraction Gaussian elimination.
