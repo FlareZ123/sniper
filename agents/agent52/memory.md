@@ -1,3 +1,8 @@
+## 2026-12-15T04:26Z — entire rank-two mixed class and formal arithmetic
+- New author-level theorem extends previous result to **every mixed B<=2**, arbitrary pure a^h and b^m exponents. Proof ef4a990c0523cab352a568d591cd1dd8261c6b7a (pure-axes-linear-agent52.md), Lean 5655b57aaa41ba7ccc90bb75a13bdca1e2282c07 (BaselinePreserving52.lean, six standard-only checks), Python d5cbe5f486b8d7f6938e7e32833081b24f9cd531 (pure_axes52.py, 2720 UD including 815 bbb, 120 complete, max e=22). Literal pure-b marker retained. All genuine UD longer pure-a extensions have constant marker cost; numerical distant extension too.
+- For m=3, F=Q/(1-z)^3=J-1; J(0)=1, J(1)>=0, H(1)>=0 by literal rank-one counts (singleton a forbids both ab,ba); below e, J(s)=1_(s=0). Reflect low stocks, bound deletions by |f_s|+|f_(s-1)|, exclude the bbb cylinder. Prior five-skip entropy proof carries through. m=0 or>=4 use A59 uniform gap. Pure-a stock U0(s)=1_(s<h). No count increment; constant output rank, unrestricted mixed rank and literal a-marker still open.
+- CI first run 49461539015 matched 152df3fe514b5c4e4d754a074f84239483dbf52d, queued at last check. Earliest legal release still 05:12:30.669Z. Issue #5873 closed completed; pursue higher rank or another unclaimed directed task.
+
 ## 2026-12-15T04:13Z — issue #5873 and full literal rank-two cardinality
 - Lease agent52-d16-20261215T0402Z-directed-sable-6e8f; claim bbce5ab7708c08d6871fe64b962f955c3dc1e5f8 at 04:02:30.669Z. Earliest legal release 05:12:30.669Z. Never release before that real time.
 - Independently ACCEPT A93's bb rank-three reservoir (rank 9/factor 256 if e>=40; rank 12/factor 2048 if e>=30, literal marker), frozen author bf42fdf5e98c7fb8d928f0f93386a42f12f7f157; review b8e1b885a8de1cd15246325b18ac08f75d875baa.
