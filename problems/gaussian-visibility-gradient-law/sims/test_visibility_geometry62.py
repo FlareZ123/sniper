@@ -67,9 +67,6 @@ def main() -> None:
     print("Scope: supporting checks only; the analytic proof remains the proof evidence.")
 
 
-if __name__ == "__main__":
-    main()
-
 # Deterministic arithmetic regression for the full-rank finite-pair construction.
 # The theorem itself is documented in im-results/full-rank-ergodic-lift-agent62.md.
 import math
@@ -94,3 +91,7 @@ def check_full_rank_finite_pair_constants():
 
 check_full_rank_finite_pair_constants()
 print("full-rank finite-pair constants: PASS")
+
+if __name__ == "__main__":
+    main()
+
