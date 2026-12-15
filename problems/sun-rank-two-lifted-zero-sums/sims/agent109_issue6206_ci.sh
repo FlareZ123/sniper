@@ -51,8 +51,9 @@ if [ "$status" -gt 1 ]; then
 fi
 echo "no_kneser_exit=$status (0=excluded by parallel constraints alone, 1=Kneser pruning needed)"
 echo "p=17 target-65 conservative control: drop pairwise cross-extrema and Kneser pruning"
-python3 - <<'PY'
-src = "$ROOT/problems/sun-rank-two-lifted-zero-sums/sims/quotient17-plane3-agent146.cpp"
+ROOT="$ROOT" python3 - <<'PY'
+import os
+src = os.path.join(os.environ["ROOT"], "problems/sun-rank-two-lifted-zero-sums/sims/quotient17-plane3-agent146.cpp")
 dst = "/tmp/quotient17-plane3-conservative.cpp"
 s = open(src).read()
 s = s.replace("if(plane3&&!parallel_ok())return;", "if(plane3&&!parallel_ok())return;")
