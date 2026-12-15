@@ -52,7 +52,7 @@ def project(B,S,q):
     assert {proj[A[Z][neg[x]]] for x in range(81) if proj[x] in D}==set(D)
     return d,proj,Z,D,W
 I=(2,3,5)
-seen=set(); counts={}; kernels={}; groups={}
+seen=set(); counts={}; kernels={}; groups={}; rank3={}
 for x,y in it.combinations_with_replacement(range(1,81),2):
     if (x,y) in seen:continue
     B=P+(x,y)
@@ -68,7 +68,14 @@ for x,y in it.combinations_with_replacement(range(1,81),2):
     negproj={p[t]:p[neg[t]] for t in range(81)}
     singles=[full(B,{j},p,d) for j in I]
     doubles=[sum(1<<negproj[j] for j in range(3**d) if full(B,{a,b},p,d)>>j&1) for a,b in it.combinations(I,2)]
-    signature=(d,p[Z],tuple(D),tuple(W),tuple(p[B[j]] for j in I),tuple(singles),tuple(doubles))
+    triple=sum(1<<negproj[j] for j in range(3**d) if full(B,set(I),p,d)>>j&1)
+    if d==3:
+        radical=next(x for x in range(1,81) if p[x]==0)
+        j=next(j for j in range(4) if F[radical][j])
+        rad=[x[j] for x in F]
+        assert len(set(zip(p,rad)))==81
+        rank3[kid]=(p[Z],rad[Z],[(p[B[i]],rad[B[i]]) for i in (2,3,5,0,1,4)])
+    signature=(d,p[Z],tuple(D),tuple(W),tuple(p[B[j]] for j in I),tuple(singles),tuple(doubles),triple)
     owner=next((k for k,s in kernels.items() if s==signature),kid)
     kernels[kid]=signature
     groups.setdefault(owner,[]).append((kid,x,y))
@@ -79,7 +86,33 @@ assert groups[20]==[(20,4,73)],groups
 assert sorted(k for k in groups if kernels[k][0]==4)==[21,22,23,24,25,26]
 with open(sys.argv[1],"w") as out:
     for k in sorted(groups):
-        d,z,D,W,B,S,T=kernels[k]
-        print(k,d,z,len(D),*D,len(W),*W,*B,*S,*T,file=out)
+        d,z,D,W,B,S,T,U=kernels[k]
+        print(k,d,z,len(D),*D,len(W),*W,*B,*S,*T,U,file=out)
         print("class",k,"covers",groups[k],"rank",d,"literal projected holes",len(D),"shift sphere",len(W))
 print("normalized",len(seen),"rank distribution",counts)
+
+# Reconstruct all radical cases from the exact canonical simultaneous split output.
+if len(sys.argv)>2:
+    labels={}
+    for path in sys.argv[2:]:
+        for line in open(path):
+            if line.startswith("JOINT "):
+                w=line.split(); k=int(w[1]); pi=int(w[2])
+                assert k in (6,20) and pi==20
+                C=tuple(map(int,w[3:18])); O=tuple(map(int,w[18:27]))
+                labels.setdefault(k,set()).add((C,O))
+    assert {k:len(v) for k,v in labels.items()}=={6:6,20:6},labels
+    def add3(x,y):return A[x][y]
+    typ=[3,5,7,8,10,12,14,16,17,16,16,19,19,3,3]
+    beta=[1]*7+[2,2]+[2,2,2,2,1,1]
+    with open("radcases.txt","w") as out:
+        for k in (6,7,8,15,19,20):
+            z,rz,B=rank3[k]
+            for j,(C,O) in enumerate(sorted(labels[20 if k==20 else 6])):
+                row=[k,j,rz]
+                for p,rad in B:row += [p,rad]
+                for g,b,p in zip(typ,beta,C):row += [g,b,p]
+                for t in range(3):
+                    g,b,x=O[3*t:3*t+3]
+                    row += [g,b,x,g,(-b)%3,add3(B[t][0],neg[x])]
+                print(*row,file=out)
