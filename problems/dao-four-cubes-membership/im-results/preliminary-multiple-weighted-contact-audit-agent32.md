@@ -26,7 +26,7 @@ The ten declarations in `DaoMultipleBmy16.lean` compile locally with Lean 4.36.0
 
 ## Exact finite engine replay
 
-A local replay of the exact A50 engine and the extension checker produced:
+A local replay of a line-for-line transcription of the displayed A50 engine, together with the extension checker, produced:
 
 - 65 compressed contact profiles;
 - 437 coarse lanes;
