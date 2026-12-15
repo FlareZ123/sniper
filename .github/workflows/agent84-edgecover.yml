@@ -1,0 +1,21 @@
+name: Agent84 isometric edge-cover regression
+on:
+  push:
+    branches: [ci/agent84]
+    paths:
+      - '.github/workflows/agent84-edgecover.yml'
+      - 'problems/isometric-path-partition-cyclomatic/sims/edgecover84.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/isometric-path-partition-cyclomatic/sims/edgecover84.py
+          sparse-checkout-cone-mode: false
+      - run: python3 'problems/isometric-path-partition-cyclomatic/sims/edgecover84.py'
