@@ -121,27 +121,187 @@ def is_callan(t):
     labels = [x.label for x in walk(t)]
     return visit(t) and leaves == sorted(leaves) and sorted(labels) == list(range(max(labels) + 1))
 
+
+def phi(tree):
+    """Definition 4: inverse of theta."""
+    t = clone(tree)
+    n = max(x.label for x in walk(t))
+    if n == 0:
+        return t
+    one, parent = find(t, 1)
+    leaves = []
+    def collect_leaves(x):
+        if not x.children:
+            leaves.append(x.label)
+        for c in x.children:
+            collect_leaves(c)
+    collect_leaves(t)
+    f = min(leaves)
+    if f == 1:
+        assert parent is t and not one.children
+        t.children.remove(one)
+        for x in walk(t):
+            if x is not t:
+                x.label -= 1
+        t.children.append(Tree(n, []))
+        return t
+    if f == 2 and t.children.index(one) != len(t.children) - 1:
+        assert parent is t and one.children
+        i = t.children.index(one)
+        c1 = one.children.pop(0)
+        t.children.insert(i, c1)
+        y = t.children.pop(i + 2)
+        one.children.append(y)
+        two, p2 = find(t, 2)
+        assert p2 is t and not two.children
+        t.children.remove(two)
+        for x in walk(t):
+            if x is not t and x.label != 1:
+                x.label -= 1
+        s = phi(t)
+        for x in walk(s):
+            if x is not s:
+                x.label += 1
+        s.children.insert(0, Tree(1, []))
+        return s
+    assert parent is t and one.children
+    i = t.children.index(one)
+    b = len(one.children)
+    t.children[i:i + 1] = one.children[:]
+    for x in walk(t):
+        if x is not t:
+            x.label -= 1
+    s = phi(t)
+    for x in walk(s):
+        if x is not s:
+            x.label += 1
+    s.children[i:i + b] = [Tree(1, s.children[i:i + b])]
+    return s
+
+
+def standardize_subtree(t):
+    u = clone(t)
+    labels = sorted(x.label for x in walk(u))
+    mapping = {value: i for i, value in enumerate(labels)}
+    for x in walk(u):
+        x.label = mapping[x.label]
+    return u
+
+
+def standardize_u(t):
+    u = clone(t)
+    labels = sorted(x.label for x in walk(u) if x is not u)
+    mapping = {value: i + 1 for i, value in enumerate(labels)}
+    u.label = 0
+    for x in walk(u):
+        if x is not u:
+            x.label = mapping[x.label]
+    return u
+
+
+def inverse_psi(t):
+    """Definition 7: recover the permutation from a Callan tree."""
+    n = max(x.label for x in walk(t))
+    if n <= 1:
+        return list(range(1, n + 1))
+    u = clone(t)
+    v = u.children.pop()  # V is the rightmost root-child subtree.
+    left_values = sorted(x.label + 1 for x in walk(v) if x.label != n)
+    right_values = sorted(x.label + 1 for x in walk(u) if x is not u)
+    left_standard = inverse_psi(standardize_subtree(v))
+    right_standard = inverse_psi(phi(standardize_u(u)))
+    assert len(left_standard) == len(left_values)
+    assert len(right_standard) == len(right_values)
+    left = [left_values[i - 1] for i in left_standard]
+    right = [right_values[i - 1] for i in right_standard]
+    return left + [1] + right
+
+
+def grow_callan(t):
+    """Omega_T: add a left leaf or parent any nonempty root-child interval."""
+    k = len(t.children)
+    leaf = clone(t)
+    for x in walk(leaf):
+        if x is not leaf:
+            x.label += 1
+    leaf.children.insert(0, Tree(1, []))
+    yield leaf
+    for i in range(k):
+        for j in range(i + 1, k + 1):
+            child = clone(t)
+            for x in walk(child):
+                if x is not child:
+                    x.label += 1
+            children = child.children[i:j]
+            child.children[i:j] = [Tree(1, children)]
+            yield child
+
+
+def layered_permutation(a):
+    values = []
+    offset = 0
+    for part in a:
+        values.extend(range(offset + part, offset, -1))
+        offset += part
+    return values
+
+
+def avoids_2314(p):
+    n = len(p)
+    for i in range(n - 3):
+        for j in range(i + 2, n - 1):
+            for k in range(j + 1, n):
+                if p[j] < p[i] < p[i + 1] < p[k]:
+                    return False
+    return True
+
+
+def same_tree(a, b):
+    return (
+        a.label == b.label
+        and len(a.children) == len(b.children)
+        and all(same_tree(x, y) for x, y in zip(a.children, b.children))
+    )
+
 def check(max_n):
-    total = 0
+    total_parents = 0
+    total_successors = 0
     for n in range(1, max_n + 1):
         count = 0
-        for a in compositions(n):
-            t = psi_layered(a)
-            assert is_callan(t), (a, "not Callan")
+        for composition in compositions(n):
+            t = psi_layered(composition)
+            assert is_callan(t), (composition, "not a Callan tree")
+            # The rightmost root child is the path 1,2,...,a1-1,n.
             branch, labels = t.children[-1], []
             while True:
                 labels.append(branch.label)
                 if not branch.children:
                     break
-                assert len(branch.children) == 1, a
+                assert len(branch.children) == 1, composition
                 branch = branch.children[0]
-            expected = list(range(1, a[0])) + [n]
-            assert labels == expected, (a, labels, expected)
+            expected = list(range(1, composition[0])) + [n]
+            assert labels == expected, (composition, labels, expected)
+
+            parent = layered_permutation(composition)
+            assert inverse_psi(t) == parent, (composition, inverse_psi(t), parent)
+            children = list(grow_callan(t))
+            expected_count = 1 + len(composition) * (len(composition) + 1) // 2
+            assert len(children) == expected_count
+            child_permutations = [inverse_psi(child) for child in children]
+            assert len({tuple(p) for p in child_permutations}) == expected_count
+            for child, permutation in zip(children, child_permutations):
+                assert is_callan(child), (composition, "invalid successor tree")
+                assert sorted(permutation) == list(range(1, n + 2))
+                assert avoids_2314(permutation), (composition, permutation)
+                assert same_tree(theta(phi(child)), child), (composition, "theta/phi inverse")
             count += 1
+            total_successors += expected_count
         assert count == 2 ** (n - 1)
-        total += count
-        print(f"n={n}: {count} compositions checked")
-    print(f"PASS: {total} layered permutations through n={max_n}")
+        total_parents += count
+        print(f"n={n}: {count} layered parents checked")
+    print(f"PASS: {total_parents} parents, {total_successors} exact Callan successors through n={max_n}")
+
+
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
