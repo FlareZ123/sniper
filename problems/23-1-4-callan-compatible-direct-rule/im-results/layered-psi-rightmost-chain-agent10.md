@@ -80,3 +80,16 @@ If \(P=L1\) (equivalently, \(\operatorname{rmin}(P)=1\)), no monotonicity assump
 Indeed, \(\Psi(P)\) has just one root child, namely \(V=\Psi(\overline L)\). There are exactly two Callan growth operations. Adding a new left leaf leaves \(V\) as the rightmost root-child subtree; its inverse image is \(L+1\), followed by the global pivot 1 and the new right suffix entry 2. Inserting a new node over the sole root child makes that node the rightmost root child; the inverse split inside it gives \(L+1\) followed by its local pivot 2, and the global pivot 1 follows. This proves both permutations and exhausts the two operations.
 
 This solves the exact succession rule on the entire one-right-to-left-minimum subfamily, including cases where \(L\) is not decreasing. The finite audit checks this formula for every such avoider through size 7.
+
+## Conjecture: an exact rule with two right-to-left minima
+
+For a 23-1-4 avoider \(P=L1R\) with \(\operatorname{rmin}(P)=2\), the four exact successors appear to be
+\[
+\begin{aligned}
+ &(L+1)\,1\,2\,(R+1),\\
+ &(L+1)\,1\,(R+1)\,2,\\
+ &(L+1)\,2\,(R+1)\,1,\\
+ &(L+1)\,2\,1\,(R+1).
+\end{aligned}
+\]
+Unlike the decreasing-prefix theorem, this conjecture places no monotonicity condition on \(L\). The checker verifies the formula for every 23-1-4 avoider with two right-to-left minima through size 7. A proof should exploit the fact that \(\Psi(\overline R)\), and hence \(\theta(\Psi(\overline R))\), has exactly one root child; the four root-child interval operations may then admit a direct inverse analysis. This is not yet a theorem and is not included in the proved result count.
