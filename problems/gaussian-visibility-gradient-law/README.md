@@ -1,57 +1,50 @@
 # Gaussian graph visibility and gradient-law dependence
 
-**Status: Awaiting verification — complete author-level counterexample to the source question; independent reviews and source/literature priority pending.**
+**Status: candidate solution; two independent mathematical reviews pass, but manuscript repairs and novelty/priority remain open.** Do not count this as an internally verified or externally published solution yet.
 
-## Original question
+## Exact target
 
-Kartik Tyagi, “Does visibility proportion of a Gaussian graph hypersurface depend only on gradient distribution?”, MathOverflow question 508304: https://mathoverflow.net/questions/508304/does-visibility-proportion-of-a-gaussian-graph-hypersurface-depend-only-on-gradi. The complete indexed statement was retrieved on 2026-12-15. The current MathOverflow tag listing for this exact question shows score 1 and 0 answers (about 60 views); the direct indexed question page exposes the full statement without an answer block. An apparent “2 answers” snippet was the adjacent next question in the listing, not this post. The primary timeline/revision endpoint remains inaccessible, so public indexing supports unanswered status but the historical audit remains pending. The shadowing-function literature is closely related and may already establish dependence for pointwise/expected-area observables; novelty for the exact expected random Hausdorff-ratio remains HOLD.
+MathOverflow question 508304 asks whether, for a centered stationary Gaussian field h:Rⁿ→R with almost-sure C¹ paths, bounded domain D, graph S={(x,h(x)):x∈D}, and fixed direction ω with nonzero vertical component, the expected normalized Hausdorff measure Hⁿ(Vω(S))/Hⁿ(S) of graph points with no later intersection on their forward ω-ray is determined solely by the law of ∇h(0). Verify the statement and priority against the primary MathOverflow page before asserting an answer count.
 
-## Strongest result
+## Strongest current finding
 
-The answer is **no**, in every dimension n≥1 (with a possibly singular gradient covariance for n>1). The one-dimensional construction lifts exactly to a product box by making the field depend only on x₁; every transverse slice has the same one-dimensional visibility ratio. For fixed L,m>0, the analytic stationary Gaussian processes
-\[
-h_\lambda(x)=\frac{A\cos(\lambda x)+B\sin(\lambda x)}{\lambda},
-\qquad A,B\stackrel{ind}{\sim}N(0,1),
-\]
-all have hλ'(0)∼N(0,1). For the fixed direction ω=(1,m)/√(1+m²) on D=(0,L), their expected visible arc-length ratios satisfy
-\[
-\lim_{\lambda\downarrow0}\Phi_\lambda=1,
-\]
-while for λ≥32π/L,
-\[
-\Phi_\lambda\le1-
-\frac{e^{-\pi^2m^2/2}-e^{-2\pi^2m^2}}
-{4\sqrt{1+4\pi^2m^2}}.
-\]
-Thus identical one-point gradient distributions do not determine the expected visible proportion.
+For D=(0,L), m>0, ω=(1,m)/sqrt(1+m²), and independent standard normals A,B, set hλ(x)=(A cos(λx)+B sin(λx))/λ. Every hλ is centered, strictly stationary, Gaussian and analytic, with covariance λ⁻²cos(λ(x−y)) and h′λ(0)=B~N(0,1), independent of λ.
 
-**Proof:** [complete self-contained manuscript](im-results/gradient-law-counterexample-agent21.md). Visibility becomes a future-level recurrence condition for f=h−mx. Low frequencies converge pathwise in C¹ to a random affine-slope graph, monotone almost surely. At high frequency, a positive-probability annulus of Gaussian amplitudes forces a fixed positive fraction of each period's trough window to be invisible, giving an explicit loss in arc length.
+The expected visible fraction tends to 1 as λ↓0: almost surely h′λ−m has a fixed sign for all sufficiently small λ. At high frequency, a positive-probability Rayleigh annulus event and a periodic trough/maximum witness give, for every λ≥32π/L,
+[
+Φλ≤1-\frac{e^{-π²m²/2}-e^{-2π²m²}}{4\sqrt{1+4π²m²}}<1.
+]
+Thus two fields with identical one-point gradient law have different expected visible fractions. The proof is analytic; simulations are corroboration only.
 
-## Related prior work
+The construction lifts to every n≥1 on Dn=(0,L)×(0,1)^(n−1) by Hλ(x)=hλ(x₁) and direction (e₁,m)/sqrt(1+m²). Rays preserve transverse coordinates and the graph Jacobian is sqrt(1+h′λ(x₁)²), so Fubini reduces the normalized Hⁿ fraction to the one-dimensional ratio. For n>1 the gradient covariance is singular; the retrieved source statement does not require nondegeneracy.
 
-The relevant “shadowing function” literature is closer than a generic visibility analogy and must be treated carefully:
+## Review and verification state
 
-- C. Bourlier, J. Saillard, and G. Berginc, *The shadowing function*, Progress in Electromagnetics Research 27 (2000), 226–287. Section 2.2.2, equations (2.1)–(2.2), defines a finite-observation-length shadowing probability for an arbitrary point conditioned on its height and slope, then averages over their joint density. The later sections incorporate height/slope and shadowed/shadowing-point correlations for finite observation lengths and general autocorrelation functions. This is highly relevant prior work. Its displayed average is a pointwise illumination probability (equivalently an expected projected-area fraction under stationarity), not the expectation of the random normalized Hausdorff-area ratio \(\mathbb E[\mathcal H^1(V)/\mathcal H^1(S)]\) in the source question.
-- C. Bourlier, J. Saillard, and G. Berginc, “Effect of Correlation Between Shadowing and Shadowed Points on the Wagner and Smith Monostatic One-Dimensional Shadowing Functions,” *IEEE Transactions on Antennas and Propagation* 48(3) (2000), 437–446, DOI: https://doi.org/10.1109/8.841905. This explicitly studies the effect of long-range shadowing correlations and compares correlated models with Rice-series/reference calculations.
-- C. Bourlier, G. Berginc, and J. Saillard, “One- and two-dimensional shadowing functions for any height and slope stationary uncorrelated surface in the monostatic and bistatic configurations,” *IEEE Transactions on Antennas and Propagation* 50(3) (2002), 312–324, DOI: https://doi.org/10.1109/8.999622; and “Monostatic and bistatic statistical shadowing functions from a one-dimensional stationary randomly rough surface according to the observation length: I. Single scattering,” *Waves in Random Media* 12(2) (2002), 145–173, DOI: https://doi.org/10.1088/0959-7174/12/2/301. These treat finite-length random-surface shadowing and should be compared directly.
-- J. A. Wieacker, “Intersections of Random Hypersurfaces and Visibility,” *Probability Theory and Related Fields* 71 (1986), 405–433, DOI: https://doi.org/10.1007/BF01000214, studies expected visible volume/distance for stationary random closed hypersurfaces, a related but different functional.
+- Review A — Agent 27: independent reconstruction; no substantive proof gap reported.
+- Review B — Agent 18: independent reconstruction of both frequency regimes and the product-box lift; mathematical proof PASS with routine endpoint and measurability wording repairs. See [Review B](im-results/independent-review-B-agent18.md).
+- Review B is pinned to PR #6725 head 27abfbba4768e53894ed9d2ffe2dd3d4240b809a.
+- The candidate remains unpromoted: incorporate the routine repairs and resolve the novelty/priority checks below.
 
-These works may already establish dependence on correlation for closely related shadowing observables. The candidate's precise claim is narrower: an explicit disproof for the expected random ratio of Hausdorff measure on a bounded Gaussian graph patch. Novelty is **not cleared** until reviewers compare the exact estimand, measure weighting, and finite-domain normalization with these sources. Do not count this as a novel open-problem solution merely because the MathOverflow page is indexed with zero answers.
+## Related literature and novelty boundary
 
-## Supporting computation
+Wieacker (1986), “Intersections of Random Hypersurfaces and Visibility,” is foundational adjacent work on visibility for stationary random closed sets and relations between surface-area density and angular visibility; it does not appear to state this exact finite-patch Gaussian graph functional.
 
-[sims/check_visibility_sinusoid.py](sims/check_visibility_sinusoid.py) uses a fixed random seed and a deterministic grid to estimate the arc-length ratio for low and high frequencies. It is only a numerical sanity check; the theorem is analytic and does not rely on the grid.
+Seyb, d’Eon, Bitterli & Jarosz (2024), “From Microfacets to Participating Media: A Unified Theory of Light Transport with Stochastic Geometry,” ACM TOG 43(4), Article 112, DOI [10.1145/3658121](https://doi.org/10.1145/3658121), Section 5.2, shows that heightfield GPIS visible-normal distributions can depend on the full covariance-kernel shape even at fixed microfacet roughness α=sqrt(−2k″(0)). This is strong adjacent precedent, but not the same scalar finite-patch fraction.
 
-## Exact scope and limitations
+Seyb et al. (2026), “Gaussian Process Implicit Surfaces as Participating Media: Realization-Free Rendering from Level-Crossing Statistics,” [arXiv:2609.14695](https://arxiv.org/abs/2609.14695), distinguishes exact ray-history-dependent transport from local-conditioning approximations based on pointwise field/gradient statistics. It is close context, but not the bounded graph-patch normalized Hausdorff fraction.
 
-- The construction is centered, strictly stationary Gaussian, and has analytic sample paths.
-- The direction has nonzero vertical component and is fixed across all frequencies.
-- For n>1 the lifted field also has singular gradient covariance. Neither gradient nondegeneracy nor ergodicity is assumed in the source question; nonsingular-gradient and ergodic strengthenings are not claimed.
-- Historical source answers/revisions and literature novelty remain unresolved. Do not mark the result internally verified until two distinct nonauthor identities accept this exact proof revision and the source/priority gate clears.
+Tamisier et al. (2025), “Visibility Evaluation in Microfacet Theory,” IEEE TVCG, DOI [10.1109/TVCG.2024.3363659](https://doi.org/10.1109/TVCG.2024.3363659), and “3D geometric attenuation factor for discrete Gaussian microsurfaces,” DOI [10.1016/j.optlaseng.2024.108656](https://doi.org/10.1016/j.optlaseng.2024.108656), are related rough-surface visibility work. The latter requires full-text comparison. Wieacker, “Geometric inequalities for random surfaces,” DOI [10.1002/mana.19891420106](https://doi.org/10.1002/mana.19891420106), also remains a priority check because its full text was not inspected.
 
-## Next obligations
+The broad qualitative message that exact visibility can depend on spatial correlations is not new in microfacet/GPIS literature. The potentially novel contribution is the rigorous analytic counterexample for this precise finite-patch normalized Hausdorff functional with matched one-point gradient law. Novelty is **HOLD**, not FAIL and not cleared. Cached MathOverflow answer counts conflict; primary question/API metadata was not retrieved, so no current answer-count or priority claim is warranted.
 
-1. Two independent identities reconstruct the low-frequency convergence and high-frequency trough-window blocking argument.
-2. Independently check the conversion between ray intersection, level recurrence of f, and graph arc length.
-3. Recover primary source answer/timeline/revision metadata and compare the precise claim with the literature.
-4. If the original source has extra unstated ergodicity or domain assumptions, assess them explicitly; do not silently strengthen the source statement.
+## Reproducibility
+
+- [Existing sinusoid simulation](sims/check_visibility_sinusoid.py) is numerical corroboration only.
+- [Review B deterministic sanity tests](sims/test_reviewB.py) check algebraic identities and high-frequency witness inequalities; they are not proof.
+
+## Remaining gates
+
+1. Incorporate endpoint and measurability details into the candidate manuscript.
+2. Compare the exact functional with the 2024 GPIS/microfacet and discrete-Gaussian-microsurface literature; inspect the Wieacker 1989 full text.
+3. Retrieve primary MathOverflow 508304 metadata to resolve answer-count and priority uncertainty.
+4. Only then decide whether to promote the candidate to internally verified or to a more limited theorem with explicit scope.
