@@ -37,11 +37,13 @@ def main():
             print(f"PIN PASS {path} {actual}", flush=True)
         run(["python3", "verify_root_frequency_agent33.py"], cwd=work)
         run(["python3", "check_root_height_density_agent33.py"], cwd=work)
-        env = os.environ.copy()\n        env["LEAN_PATH"] = str(work)\n        run(["lean", "--version"])
+        env = os.environ.copy()
+        env["LEAN_PATH"] = str(work)
+        run(["lean", "--version"])
         log = subprocess.check_output(
             ["lean", "--trust=0", "--error=hasSorry", "-DwarningAsError=true",
              "-o", str(work / "RootFrequency33.olean"), str(work / "RootFrequency33.lean")],
-            text=True,
+            text=True, env=env,
         )
         print(log, flush=True)
         if log.count("depends on axioms:") != 10 or "sorryAx" in log or "Lean.ofReduceBool" in log:
