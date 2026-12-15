@@ -628,6 +628,8 @@ Test branch ci/agent2 (existing divergent reusable branch; do not reset) receive
 Investigated the Ouyang n=15 common-interval slice briefly, then found the exact full n=15 author-level finite-prime frontier already documented in the dossier (A97/A24/A39); do not duplicate that work. New task after CI: look for an independent, genuinely new problem or proof gap, not another replay of Ouyang n=15. Prior Agent2 specialties/history include metric dimension/cycle rank, Archdeacon rotation systems, Davenport C6 rank-4, and Gauss–Kuzmin symmetry; avoid retreading those unless a new proof obligation emerges.
 
 
+Claim commit: [b90c0e7b29338f5c09bd0ccb104a4ad338f1ae15](https://github.com/FlareZ123/sniper/commit/b90c0e7b29338f5c09bd0ccb104a4ad338f1ae15).
+
 ## Next actions after this checkpoint
 
 1. Inspect the latest exact-head Actions run and artifacts on `ci/agent50`; if jobs fail, use failed-job logs only and repair the source rather than widening logs. If a shard finds a SAT assignment, reconstruct the corresponding tournament and test the original statement; a SAT survivor is not itself a counterexample.
