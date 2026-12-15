@@ -6,13 +6,17 @@ on:
     paths:
       - 'problems/subset-sum-higher-design-strength/sims/NearResonance17.lean'
       - 'problems/subset-sum-higher-design-strength/sims/NearResonanceReduction17.lean'
+      - 'problems/subset-sum-higher-design-strength/sims/DistanceReduction17.lean'
+      - 'problems/subset-sum-higher-design-strength/sims/UnboundedQuotient17.lean'
+      - 'problems/subset-sum-higher-design-strength/sims/resonance_distance17.cpp'
+      - 'problems/subset-sum-higher-design-strength/sims/resonance_unbounded17.py'
       - '.github/workflows/agent17-near-resonance.yml'
 permissions:
   contents: read
 jobs:
   lean:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     env:
       LEAN_VERSION: 4.36.0-rc2
     steps:
@@ -35,4 +39,17 @@ jobs:
           test "$(git hash-object problems/subset-sum-higher-design-strength/sims/NearResonanceReduction17.lean)" = 0b42d42ff4e21deab87724c05cf30b09dac4a821
           cd problems/subset-sum-higher-design-strength/sims
           lean --trust=0 -DwarningAsError=true -o "$RUNNER_TEMP/NearResonance17.olean" NearResonance17.lean
-          LEAN_PATH="$RUNNER_TEMP" lean --trust=0 -DwarningAsError=true NearResonanceReduction17.lean
+          LEAN_PATH="$RUNNER_TEMP" lean --trust=0 -DwarningAsError=true -o "$RUNNER_TEMP/NearResonanceReduction17.olean" NearResonanceReduction17.lean
+          test "$(git hash-object DistanceReduction17.lean)" = a975091600b05c1b4cd0264a8da95adfeda8a31d
+          test "$(git hash-object UnboundedQuotient17.lean)" = 67d082592c2a03e86272f947b46369f12770b4c3
+          test "$(git hash-object resonance_distance17.cpp)" = b317e67e32fc8db36856b59193bf2571f82bfa49
+          test "$(git hash-object resonance_unbounded17.py)" = b193ceba71ab81f54cb2029ef4539d459d9b4e84
+          LEAN_PATH="$RUNNER_TEMP" lean --trust=0 -DwarningAsError=true -o "$RUNNER_TEMP/DistanceReduction17.olean" DistanceReduction17.lean
+          LEAN_PATH="$RUNNER_TEMP" lean --trust=0 -DwarningAsError=true UnboundedQuotient17.lean
+      - name: Exact signed-distance and unbounded sign replays
+        run: |
+          cd problems/subset-sum-higher-design-strength/sims
+          g++ -O3 -std=c++17 -Wall -Wextra resonance_distance17.cpp -o "$RUNNER_TEMP/distance17"
+          "$RUNNER_TEMP/distance17" 32 > "$RUNNER_TEMP/profiles"
+          test ! -s "$RUNNER_TEMP/profiles"
+          python3 resonance_unbounded17.py
