@@ -58,6 +58,14 @@ def check() -> None:
         # Outside degree union bound n_j exp(-m_j/64) -> 0.
         assert ln_m - math.log(64.0) > math.log(2.0 * ln_n)
 
+        # Missing core edges yield c*n_j^(3/2) steps; c>0.983^2/32.
+        assert math.log(0.983 ** 2 / 32.0) > -4.0
+
+        # First cross-edge time exceeds n_j^2 with probability 1-o(1),
+        # and all within-block clocks are <=3 log n_j with probability 1-o(1).
+        assert math.log(5.0) + lk - ln_n < -100.0
+        assert -ln_n < -100.0
+
         # For r=2K^(2/3)-1, log r is effectively log 2 + 2/3 log K.
         # Show r*(log r-log(2e)) > log(5K)+10 without exponentiating r.
         lr = math.log(2.0) + (2.0 / 3.0) * lk + math.log1p(-0.5 * math.exp(-(2.0 / 3.0) * lk))
@@ -66,7 +74,7 @@ def check() -> None:
         assert log_magnitude > math.log(math.log(5.0) + lk + 10.0)
 
     print("PASS: sqrt(n) connectivity sequence, block-count, tail, outside-degree, "
-          "inside-degree, and cross-edge asymptotic bounds (j=5..140)")
+          "inside-degree, cross-edge, and discrete-gap bounds (j=5..140)")
 
 if __name__ == "__main__":
     check()
