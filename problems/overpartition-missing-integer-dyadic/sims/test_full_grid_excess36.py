@@ -76,16 +76,27 @@ def check_adjacent_recurrence():
             cases += 1
     return cases
 
+
+def check_adjacent_four_residues() -> int:
+    cases = 0
+    for f, g in product(range(0, 64, 4), repeat=2):
+        if (f + g) % 8 == 0:
+            assert f % 8 == g % 8
+            cases += 1
+    return cases
+
 def main():
     deuring_cases, max_v2 = check_deuring_grid()
     layer_cases, layer_space = check_excess_layers()
     grid_cases, max_lower = check_grid_cells()
     adjacent_cases = check_adjacent_recurrence()
+    four_cases = check_adjacent_four_residues()
     print("FULL_GRID_EXCESS_36_PASS "
           f"deuring={deuring_cases} max_v2={max_v2} "
           f"excess_layers={layer_cases}/{layer_space} "
           f"grid_cells={grid_cases} max_lower={max_lower} "
-          f"adjacent_even_pairs={adjacent_cases}")
+          f"adjacent_even_pairs={adjacent_cases} "
+        f"adjacent_four_pairs={four_cases}")
 
 if __name__ == "__main__":
     main()
