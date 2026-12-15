@@ -1,0 +1,39 @@
+name: Agent89 isolated exception diagnostics
+on:
+  push:
+    branches:
+      - ci/agent89
+    paths:
+      - 'problems/proper-hat-guessing-wheels/sims/isolated_exception_agent89.py'
+      - 'problems/proper-hat-guessing-wheels/sims/IsolatedException89.lean'
+      - '.github/workflows/agent89-isolated-exceptions.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/proper-hat-guessing-wheels/sims
+      - name: Exact finite relation diagnostics
+        run: |
+          set -euxo pipefail
+          git rev-parse HEAD
+          python3 -B problems/proper-hat-guessing-wheels/sims/isolated_exception_agent89.py
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel check arithmetic declarations
+        run: |
+          set -euxo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/proper-hat-guessing-wheels/sims/IsolatedException89.lean
