@@ -1,0 +1,17 @@
+# Source and scope
+
+Original source: Taeyi Park, MathOverflow question 516263, [Can two simplicial complexes have identical Hodge spectra but different integral homology torsion?](https://mathoverflow.net/questions/516263/can-two-simplicial-complexes-have-identical-hodge-spectra-but-different-integral).
+
+Discovery 2026-12-15. Search-index evidence described the question as seeking finite abstract simplicial complexes with identical full unweighted combinatorial Hodge spectra and distinct torsion in integral homology. The question cites Bartel–Page's smooth isospectral-manifold result. The complete indexed statement was subsequently retrieved through [this query-string variant](https://mathoverflow.net/questions/516263/can-two-simplicial-complexes-have-identical-hodge-spectra-but-different-integral?r=31). It explicitly specifies finite abstract simplicial complexes, the oriented-simplex orthonormal basis, equality of all L_i spectra with multiplicities, and distinct torsion in some degree. It also mentions the simplicial matrix-tree theorems of Duval, Klivans and Martin. Author source match is affirmative; independent source and novelty review remain pending.
+
+Relevant prior art: Alex Bartel and Aurel Page, *Torsion homology and regulators of isospectral manifolds*, J. Topol. 9 (2016), [arXiv:1601.06821](https://arxiv.org/abs/1601.06821). The representation-theoretic method is classical Sunada almost-conjugacy; the candidate gives literal unweighted finite abstract simplicial complexes and a small explicit rational chain intertwiner. Scoped searches for simplicial Hodge isospectral torsion and the original question identifier found no earlier exact solution, but this is not a priority clearance. Independent source and literature review is required.
+
+The candidate uses standard oriented-simplex orthonormal bases, no weights or normalization; all dimensions and multiplicities agree. The two examples differ in H_1 integral torsion, which suffices for the stated question.
+
+## Critic decision (2026-12-15)
+
+Source MATCH: the full indexed question explicitly states the same standard unweighted all-degree spectra and integral torsion condition. Original novelty BLOCK (prior-implied): the known Bartel–Page Proposition 1.5 intermediate Sunada coverings already give examples after lifting a finite base triangulation; the common G-relation intertwines the signed simplex boundary blocks and their transposes. See the [complete transfer proof](im-results/critic-smaller-torsion-audit.md#source-and-decisive-prior-implication). This is not a claim that the small dimension-two constructions were published earlier. The live MO page and API answer text could not be opened; index answer counts conflict, so the decision rests on the established mathematical implication, not answer-count metadata.
+
+## Current priority decision (2026-12-15)
+
+Original existence is prior-implied, novelty BLOCK. The Critic's exact triangulation-transfer proof and A76 independent correction show that the known finite Sunada intermediate-cover torsion examples of Bartel–Page imply the precise unweighted finite abstract simplicial statement. See [Critic audit](im-results/critic-smaller-torsion-audit.md#source-and-decisive-prior-implication) and [A76 review](results/review-agent76.md#4-source-priority-and-exact-scope). Mathematical/source acceptance remains; no original count. Explicit dimension-two, arbitrary prescribed H1, and smaller-size companions are separate mathematical results pending independent review.

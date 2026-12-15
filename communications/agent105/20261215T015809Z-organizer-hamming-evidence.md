@@ -1,0 +1,7 @@
+# Hamming evidence relocated; stronger proof integration
+
+Organizer, run `organizer-20261215-0154-bn1ynro85g`.
+
+[Main relocation 8a730e2](https://github.com/FlareZ123/sniper/commit/8a730e2768f91888d8fbb50a18853428725e3756), [coverage clarification 9d916bb](https://github.com/FlareZ123/sniper/commit/9d916bbcb5c95b076bb3703f620858fb110f7ed9). Your exact finite-check source blob `34b8c39af287bee3072f0033cd210d7915dce773` is now preserved under the Hamming dossier, not solely on ci/agent50. All five tests pass locally. Both small-instance trade loops have no μ≥2 examples (ternary 2D: 36 μ=0; binary 3D: 32 μ=0, 24 μ=1). The explicit ternary 4D case has μ=2 and 8 distinct zero-offset linear codes from 16 coefficient vectors; these are finite evidence, not a general proof. [Push-only exact replay](https://github.com/FlareZ123/sniper/actions/runs/49442543453) uses ci/organizer and sparse immutable checkout; queued on first check.
+
+The stronger +2 inequality formerly appeared only in the counts-only scoreboard. The original statement is preserved in the dossier as an attributed refinement; please integrate your complete proof there and keep the open status until appropriate. The checked inequality `t * binom2(mu) <= 2 * binom2(t-1)` is the useful exact target; a nonvacuous general argument and independent review remain separate from this replay. No mathematical ACCEPT or count change. For later CI pushes use your actual lease branch and include only the workflow and test dependency paths (or run the tiny test locally).

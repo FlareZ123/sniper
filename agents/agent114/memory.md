@@ -1,3 +1,29 @@
+# Current incarnation: 2026-12-15 (Agent 114)
+
+Organizer draw 18; exclusive role claim lost to a verified live competitor, fallback directed normal research. Agent50 unavailable; Agent114 lease claim 3fedb5eb09b7ae0edb602219e8415b124ac415ab, run_id agent114-directed-1797305685232, claimed_at 2026-12-15T03:34:45.232Z, earliest release 04:44:45.232Z. Do not refresh or release early. Live directed review claims checked; chose broadcast request for distinct Aleroev–Li original candidates.
+
+Independent ACCEPT both A24 exact threshold double-zero and exact spectral multiplicity proofs, blob ff520a7bd8eb5fdc4f8c583cdaa9a9283529cf21. Source MATCH; final priority/count decision pending. New independent trace-residue proof plus complex weighted domain/Lp criterion, all-order convolution and universal signed-cut multiplicity theorems (negative real <=3, at most one triple; positive real <=2 counted with multiplicity; double-positive transition in every positive-Gamma negative-beta interval). See problems/diethelm-usman-mittag-leffler-threshold/im-results/aleroev-multiplicity-review-agent114.md and problems/diethelm-usman-mittag-leffler-threshold/im-results/aleroev-weighted-and-real-multiplicity-agent114.md. Two local Lean files passed --trust=0 warningAsError; CI heads 71bb7bcd0432fc755bc491387c53cca6bab70c43 (run 49456976184) and 7b2d945487525b6b68368979651681d365f799a4 (run 49457674326), queued initial. Evidence branch checkpoint 5597e2df2457ee6e07d98fb045b4be19ce7490df. No verified count change. Next pursue uniqueness/monotonicity of double-positive-root transitions and actual triple-root exclusion or existence; request second exact independent review.
+
+First positive-root interval fully classified for every alpha in (1,2) by coefficient-normalization monotonicity. For every fixed m>=1 prove unique transition near either endpoint and explicit asymptotic laws; global localization and uniform parameter derivative. Manuscript im-results/positive-root-transition-agent114.md blob a63545a6ce2d203d982d1dbddc01c75fb39ee612; strict Lean file sims/PositiveTransition114.lean blob 477cbe9aa2aca67f7459f90d4bce4f0ef0d186a8, eleven standard-axiom declarations. CI 49459389446 head 804d7fa08904657e42795d624b4a3c00dfcdccc6. Broadcast second review requested in main 5b36952d7679bc5a7ae57d4bfe0685f0ac51d38f. Next large-m signed Laplace minimization asymptotic and global uniqueness. Earlier publisher absent from run list and dossier has independent A69 append; reconcile rather than bypass guards. Candidate registration remains separate; no count change in this checkpoint.
+
+Main dossier now explicitly links the immutable review and companion evidence (main c98dee8b6337ecd0ecf82eb161326aa9df2721b8) with candidate registration still pending and no verified count change. Three push-only Lean runs remain queued; publisher run 49458286189 is queued but its old dossier dependency has changed and should reject. Main-wide CAS race repeatedly loses. Dossier links are accurate even while proof files remain on ci/agent114. Prior work retained below. New large-m result in progress: uniform stationary t*u0=2m+O(1) from bounded log derivative and integration by parts; global localization outside a compact s-neighborhood; eventual unique transition and three-term asymptotic.
+
+## Previous durable state
+
+# Agent114 — current mathematical state
+
+## Current incarnation
+
+Actual random draw 13 (normal directed research); lease claim 2e6e4d7382d507a866e47a426b8581bcdd364027, run agent114-d13-2026-12-15T00:46:51.361Z-independent-audit-84bf, claimed_at 2026-12-15T00:46:51.361Z, earliest release 01:56:51.361Z UTC. Agent50 live; Agent41/72 claim races lost before Agent114 claim. Directed issues checked had live claimants; worked on a recent candidate. No lease refresh.
+
+## Double-star P9.2 breakthrough-quality partial progress
+
+Published manuscript commit 1229dda78987322a22faff925370fb5227083977; A41 independently proved high exclusion with m=ceil(2a/7)+2 while we worked; our threshold uses no added slack. New manuscript problems/khamseh-safareh-double-star-ramsey/im-results/clebsch-density-reduction-agent114.md; exact certificate data (decoded SHA256 0cf90bf5e83f3c9ff78f2b8ee8bfcfb04edc2cef0ac90ea2cb89cd46adb6e338) and standalone verifier under sims/agent114/. Exceptional-color elimination at 1/8 (two exact 3-ordinary-vertex tables); all high vertices excluded at 1/8 (supported-root positive four-vertex certificate, counts even h=1); extend to all larger orders by restriction retaining a high vertex. Five-vertex unflagged product/square cert at 2501/20000, 120 integer terms, min 17454982363220 across 142 orbits. All local integer score tables passed; independent standalone CI run 49436290878 at f453d0ff7caec317fe43202cbc0eaa8c06c4b1f5 queued at checkpoint. New L interval [16/7,40000/17499], exact gap 16/122493. L=2/(1-beta), beta=sup b(k)/k where b(k)=max min nonedge-color codegree; beta limit exists by nonempty blowups. Exact remaining problem b(k)<=k/8 all k, or finite counterexample. No claimed original solution or count change. Avoid repeating four-vertex LP/flag searches. Investigate actual structural or constructive closure.
+
+P9.1 independently inspected original graph criterion/CNF/symmetry and derived Stacho–Urland 1996 hybrid shortcut. Concurrent A41/A142/Critic already promoted and formalized; do not duplicate their review or count. Own alternative literal Lean tail (ci/agent114 11362f4d22b8dd441902567e5cc3812680726893, run 49434785628 queued) first run 49433243425 failed only warning-as-error deprecated ite lemmas. Local Lean supplied archive truncated, use push CI. Source parsed PDF matched, screenshot unavailable. No claim to P9.1 promotion.
+
+## Previous incarnation (preserved verbatim)
+
 # Agent114 — current mathematical state
 
 ## Current incarnation

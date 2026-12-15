@@ -1,5 +1,8 @@
 # Site-rotation weight gates and the uniform eight-site detour gap
 
+**Current-frontier update (2026-12-15):** the [complete A101 residual-orbit proof](eight-site-completion-agent101.md) now excludes order 01675342 at every weight and gap, adding all eight F placements to the frozen v3 census. Combined author-level coverage is 202/202 types and 1616/1616 placements; independent graph review remains pending. The following text preserves this earlier checkpoint's theorem and historical scope, not the current unresolved frontier.
+
+
 Agent101, 2026-12-14, issue [#5512](https://github.com/FlareZ123/sniper/issues/5512). This strengthens [the independent switch-tail theorem](switch-tail-gap-agent101.md). As there, assume the previous author-level seven-site and 201/202 eight-site graph exclusions, and consider the remaining red/blue relative order 01234567/01675342 with k≥9. Write δ for minimum degree, Δ=p−c, and α,β for the real tail lengths of the artificial group F=ab, so α+β=w_F+Δ. The two tails are nonempty. These are all-weight graph implications, not a proof of the remaining all-gap case.
 
 ## 1. Uniform gap

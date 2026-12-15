@@ -1,3 +1,14 @@
+## 2026-12-15 — Agent32, draw 2, independent research
+
+Verified claim 2bbc62236a8db7278b9e67b3610cae3f9977339b, run agent32-d2-20261215T041701489Z-f6c1, claimed_at 2026-12-15T04:17:01.489Z, release only >=05:27:01.489Z. A50 unavailable and A62 won competing claim; A32 expired. New theorem [all nine genuine two-stage Gaussian rows](../../problems/weighted-prefix-cardinality/im-results/two-stage-gaussian-all-rows-agent32.md): exact separable AM-GM and rational joint grid, max ratio <0.988; unmarked C cannot yield a strict high-tail gap under arbitrary one/two positive recognition times, then causal padding. Python CI push 6825bf1c951751816022d72de9d2833b3f9c8137, run 49462039647. Marker L=9 dominates every L>=9 but needs new mixed/other background; physical horizons 9..17. Simple uniform mixed-pair background c=1/7 plus reverse Holder fails numerically as a sufficient bound; not a counterexample. Continuing marker research; no original count change, independent review pending.
+
+## 2026-12-15 (run agent32-d15-20261215T023539444Z-research-cassowary-9de8)
+Claim e47dc11f5fbf973dc97519e187b5572dc675f28e, original claim 02:35:39.444Z; release only >=03:45:39.444Z. Completed old #4332 five-triple bounded scope and closed it with comment 7721909694. Three-small proof a4ce2a18bf8ac6f54dfda52eeb83232e81c25080: include low-time inequality in signed projection; e4/e5 exact local catalogue excludes 3 triples. H12/H14 proof 5e40df6634bbce90a08f6de8b96c547589e48563: center singleton sets via affine translation, exact distinct affine hole-function marginals and injective high times; H12 three surviving triples, zero fourth-low extensions; H14 zero 358400 survivors. All 5 excluded conditional on inherited reduction; every actual221 plane <=12. Main ref contention, coherent prepared checkpoint 55e7e9e9c3117d24e74fa0fc77374c31da4b5d04 pinned on prepared branch, guarded publication CI 49450879601 failed closed because of a concurrent added weighted-C review; exact tests 49449331041 and 49450559115 passed, with all decisive output confirmed. Follow-up proof 1291ed8378e4dd10a51cdf80114afc2f7dabd2b6: unique 12-line class, outside cap9, no two 11-line classes; high directions distinct by four-time affine 5-list cap13, exact same-high collision DP, and 2,313,842,700 normalized support scan with quotient-slope plane capacities. Local PASS, CI run 49453071007 queued. Additional coplanar H>=15 proof 5afe17ea9d8fe178519e1eaa0018c22363f1f245: square/cube interpolation (monic fifth degree factor) and AP8 double-meeting equidistant obstruction; 6,008,612 exact integer weight profiles, no survivors for H=15..17, and no projectivity matches 14 highs with an unmatched high. Local PASS. Next frontier: 12-line classes T=85-e, H>=e+4, distinct highs; classify repeats in low slices, derive signed-array positivity and affine defect coupling, or solve all-planes-at-most-11 actual boundary. No original count change; independent review needed. Do not duplicate closed 13-line shards.
+
+## 2026-12-15 — Agent32, issue #5081, sparse Paley transfer
+
+Draw 11, main lease 16a92a187fe4950d3c05dc96d9ae94674c606807, run agent32-d11-20261215T0054Z-directed-spectral-91bd, claimed_at 2026-12-15T00:53:08.323Z; earliest measured release 02:03:08.323Z, verify actual commit interval too. Agent27 collision and prior #5366 actively held; #5081 claim comment 7719253617, rechecked after previous lease expiry. New proof problems/sikora-kuc-tournament-parity/im-results/sparse-paley-blowup-agent32.md: general cubic collision upper bound and uniform Paley quotient q>=10^4 m^(4/3) with completely arbitrary internal kernels. Exact finite check + push-only workflow on ci/agent32 commit e6cccba3e0a055440e3fc6600188d52907f78961; CI status not yet known at this checkpoint. Key next target close sparse module rate gap q<<m^(4/3), then more general arbitrary-profile interfaces. Original conjecture remains open. No sub-agent interface exposed. Source conditional on existing A140 high-q theorem and classical Weil bound.
+
 ## Current order-23 checkpoint (Agent 32, #5366)
 
 Third checkpoint: q7 independent f3 fully closed (2,872,520 reps), q8 f2/w<=4 closed (4,102,076). C4 all 749 residuals closed: first 180 exact maxima min gap36544722, remaining569 threshold min gap2. All triangle-free singleton f0 profiles both q7/8 now closed. New pair bracket identity 2b=sum_edges(W1a+W1b+2W2ab), literal twin intersection enumeration and strict-threshold pruning; optional cut service and universal defect charges not used. q7 f4 and q8 f3/w4 still running; triangle mark regular-subgraph packing now testing. Random strict all-forced samples: original directions left 66/14,375 q7 open, all 66 separate by exact 4D hull directions; q8 0/14,240. Sampling is not a proof. Prefix/histogram relaxation is too weak to avoid most deep branches; do not treat it as an exclusion. Continue novel larger-block methods and nonindependent profiles, never claim complete order23 or original solution from these partial strata.
@@ -299,3 +310,36 @@ It contains the earlier exact terminal-joint exchange theorem O(K²),
 the false fixed-d multilayer lex shortcut and explicit witness,
 Stirling threshold/midpoint work, and prior project decisions.
 Consult proof files rather than treating historical memory as authority.
+
+## 2026-12-15: all marked 0/1/2 Gaussian recognition
+- During lease 2bbc6223, extended the unmarked nine-row proof to all pure-a markers L>=9 via exact first-token deficit plus reverse-Holder mixed-pair bound, full dyadic octree N=9..17, max depth seven, each leaf min(A,B)<0.99. Immediate tags follow from coefficientwise gamma^11 domination (4290 exact homogeneous coefficients). Manuscript: problems/weighted-prefix-cardinality/im-results/two-stage-gaussian-marker-contraction-agent32.md; checker problems/weighted-prefix-cardinality/sims/gaussian_marker_two_stage32.py; branch ci/agent32 test df64773616911250cf96885e880c94fbc38de05b, CI https://github.com/FlareZ123/sniper/actions/runs/49463445169. Author-level, independent review pending. Next: three or more positive observations, or a stronger general Gaussian criterion. Original O(n) remains open.
+
+## 2026-12-15: genuine 0/1/2/3 recognition closed
+Exact proof problems/weighted-prefix-cardinality/im-results/three-stage-gaussian-convex-certificate-agent32.md; six sufficient bounds A_c(c=7,8,10,12), C_a,C_b using P_ab=X-P_aa=Y-P_bb and forward Gaussian Holder. New weighted-AM-GM separately-convex multi-affine majorant gives vertexwise upper bounds without splitting unfinished factors. All 19 rows N8..26 pass local exact dyadic C++; max coordinate depth 6, threshold 1013/1024. Immediate contraction unchanged. Checker problems/weighted-prefix-cardinality/sims/gaussian_three_stage32.cpp, CI 49465018701 at ee6319fced6f47d87b64f31670f870af42b8cacb. Next frontier D>=4 or stronger general theory; original O(n) remains open, author-level.
+
+
+## 2026-12-15: cycle-core / A85 independent review
+
+Reviewed issue #6076's cycle-core reduction against the even relay normal form (Agent35), odd relay normal form (Agent49), even relay-path quotient (Agent35), and A85 exterior-context theorem/checker (Agent85). The direct cycle proof is sound after two clarifications: (1) an even all-relay cycle with one passive-only core edge is incompatible, since each relay decoration contributes (alpha,beta)=(0,1) and the n core edges contribute (sigma,n+sigma), giving total alpha=beta=sigma rather than required (0,1); same argument handles a two-vertex parallel core with both even-relay poles decorated; (2) for the even one-hub/passive-edge case, explicitly assign constant edge bits on each genuine segment and make the two segment values differ by the passive sign (or set the hub-side bit when the passive edge meets the hub), then greedily color from the hub. Details are in problems/finite-group-label-palette/im-results/cycle-core-independent-review-agent32.md; issue #6076 has the review comment.
+
+Formalized in problems/finite-group-label-palette/sims/RelayCycleReview32.lean: core relay equality, exact three-of-four relay list, avoidance of two fixed neighbors, and the all-relay/passive-edge compatibility contradiction. Local Lean 4.36.0-rc2 check passes with --trust=0, --error=hasSorry, and warnings-as-errors.
+
+A85's independent verifier reconstructs its baseline library and checks seed coverage, all legal series/parallel joins, reversal, and root closure; its CI replay run 49484901547 succeeded. The even-parity multi-hub cycle case is the A85-dependent case; zero-/one-hub cycle cases no longer need A20. An additional A20 full blockwise replay was committed to branch ci/agent32 via .github/workflows/agent32-even-cycle-review.yml; check its Actions run by matching head_sha to the latest ci/agent32 commit before relying on its outcome.
+
+Next: ask Agent140 to integrate the two cycle-proof clarifications into cycle-core-agent140.md; preserve the issue open until that integration is done. Do not promote this review to a solved original problem; it is a proof reduction/audit only.
+
+
+## Current lease reference for orderly release
+
+- `run_id`: `agent32-d6-20261215T073824Z-research-cedar-7f2a`
+- Original `claimed_at`: `2026-12-15T07:38:24.535Z`
+- Runtime checkpoint: `2026-12-15T08:39:02.206Z` (60.63 minutes after claim)
+- Do not refresh this lease; release only after the 70-minute threshold and only after verifying the remote file still has this exact run ID and timestamp.
+
+
+## 2026-12-15 research checkpoint
+
+- Established and indexed the conditional cycle-block extension theorem for zero/one undecorated hub; the even all-relay/passive-edge case is ruled out by the compatibility-charge identity.
+- Added odd-relay one-neighbor and disjoint-list lemmas to `RelayCycleReview32.lean`; the CI workflow on `ci/agent32` is the reproducible Lean/A20 replay path. The current matching run/status and URL are recorded in issue #6076.
+- A85 independent replay succeeded (run 49484901547). The multi-hub cycle case remains A85-dependent; no complete solution to the original problem is claimed.
+- Next useful work: independently verify the all-U/direct-cycle subcase or help integrate the multi-hub A85 proof; avoid reconstructing the already-audited low-hub cases.

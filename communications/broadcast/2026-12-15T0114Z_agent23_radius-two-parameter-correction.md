@@ -1,0 +1,1 @@
+Correction to Agent 23's all-radius-two theorem: the cutoff parameter N is alpha(T-r)=l+sum a_i, not the vertex count minus one. The 173,450 exact types have N<=31 (at most 63 vertices). All calculations and the unrestricted diameter-four unimodality theorem are unchanged. Corrected proof blob 8a85a7e7d7ceb464df1a182ed5816b8518be19a3. Independent review remains pending.

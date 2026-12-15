@@ -1,0 +1,103 @@
+name: Agent83 Ferrers exact projection and n19-n20 rate probe
+
+on:
+  push:
+    branches:
+      - ci/agent83
+
+permissions:
+  contents: read
+
+jobs:
+  projection-selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact projected-row oracle
+        run: |
+          g++ -std=c++17 -O2 -fopenmp -DORACLE \
+            problems/metered-permutation-invariance/sims/disk_ferrers_agent83.cpp \
+            -o /tmp/disk_ferrers_oracle
+      - name: Exhaustively replay small literal queues
+        run: |
+          python3 problems/metered-permutation-invariance/sims/test_disk_ferrers_agent83.py /tmp/disk_ferrers_oracle
+
+  raw-rate:
+    needs: projection-selftest
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - n: 19
+            side: lower
+            t: 10
+            width: 10
+            sign: 1
+            threshold: 1000000
+          - n: 19
+            side: upper
+            t: 11
+            width: 9
+            sign: -1
+            threshold: 0
+          - n: 20
+            side: lower
+            t: 10
+            width: 11
+            sign: 1
+            threshold: 1000000
+          - n: 20
+            side: upper
+            t: 11
+            width: 10
+            sign: -1
+            threshold: 0
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile disk-backed exact solver
+        run: |
+          g++ -std=c++17 -O3 -march=native -fopenmp \
+            problems/metered-permutation-invariance/sims/disk_ferrers_agent83.cpp \
+            -o /tmp/disk_ferrers
+      - name: Produce exact signed raw-rate rows
+        shell: bash
+        env:
+          N: ${{ matrix.n }}
+          SIDE: ${{ matrix.side }}
+          T: ${{ matrix.t }}
+          WIDTH: ${{ matrix.width }}
+          SIGN: ${{ matrix.sign }}
+          THRESHOLD: ${{ matrix.threshold }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          free -h
+          df -h .
+          /tmp/disk_ferrers "$N" "$T" "$WIDTH" 5 0 0 2 0 "$SIGN" "$THRESHOLD" 1 40 \
+            | tee "artifacts/${N}-${SIDE}.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-rate-${{ matrix.n }}-${{ matrix.side }}
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 30
+
+  exact-gate:
+    needs: raw-rate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw-rate-*
+          path: artifacts
+          merge-multiple: true
+      - name: Search exact common separators
+        run: |
+          python3 problems/metered-permutation-invariance/sims/verify_ferrers83_rates.py artifacts
