@@ -1,0 +1,36 @@
+name: Agent107 modular directed reachability factorization
+on:
+  push:
+    branches:
+      - ci/agent107
+    paths:
+      - '.github/workflows/agent107-modular-lift.yml'
+      - 'problems/regular-tournament-acyclic-triples/sims/ModularLift107.lean'
+      - 'problems/regular-tournament-acyclic-triples/sims/modular_lift_test.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: |
+            problems/regular-tournament-acyclic-triples/sims
+            problems/d4-free-acyclic-token-sliding/sims
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: true
+      - name: Literal tournament SCC and directed reachability differential
+        working-directory: problems/regular-tournament-acyclic-triples/sims
+        run: |
+          set -euxo pipefail
+          PYTHONPATH="$GITHUB_WORKSPACE/problems/d4-free-acyclic-token-sliding/sims" python3 modular_lift_test.py --exhaustive
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-checked abstract modular reachability equivalence
+        working-directory: problems/regular-tournament-acyclic-triples/sims
+        run: |
+          set -euxo pipefail
+          lean --version
+          lean --trust=0 -DwarningAsError=true -o ModularLift107.olean ModularLift107.lean
+          LEAN_PATH="$PWD" leanchecker --verbose ModularLift107
