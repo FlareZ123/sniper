@@ -30,31 +30,73 @@ For (m\ge2), this counts the words with (m) copies of (a), exactly (j) internal 
 
 ## Theorem (partial-prefix completion-shell inequality)
 
-For any selected family (\mathcal P_{N,J,t,r}) of distinct normalized partial realizations with the same ((N,J)), and with the chosen completion suffix having exactly ((t,r)), one has
+For any selected family (\\mathcal P_{N,J,t,r}) of distinct normalized partial realizations with the same ((N,J)), and with the chosen completion suffix having exactly ((t,r)), one has
 [
-|\mathcal P_{N,J,t,r}|
-\le
-\sum_{p=0}^{2}\sum_{q=0}^{2}
-\Gamma(N+t,J+r-p-q).
-\tag{1}
+|\\mathcal P_{N,J,t,r}|\\le\\sum_{j=\\max(0,J+r-4)}^{J+r}\\Gamma(N+t,j).
+\\tag{1}
 ]
-In particular, summing over (0\le t\le K) and (0\le r\le2) gives a finite bound for all selected partial realizations with fixed ((N,J)).
 
 ## Proof
 
 Complete each (x) by its chosen suffix to obtain
 [
-y=w_1b^{g_1}w_2\cdots w_sb^{g_s}w_{s+1}.
+y=w_1b^{g_1}w_2\\cdots w_sb^{g_s}w_{s+1}.
 ]
-This is a full concatenation of codewords: each internal (b^{g_i}) is the concatenation of (g_i) copies of the codeword (b). Its counts are (A(y)=N+t) and (B(y)=J+r). Since the first and last positive-(a) factors each contain at most two (b)'s and there are no exterior standalone gaps, the leading and trailing (b)-run lengths (p,q) of (y) each lie in ({0,1,2}). Removing those runs gives a core with (N+t) copies of (a) and (J+r-p-q) internal (b)'s.
+This is a full concatenation of codewords: each internal (b^{g_i}) is the concatenation of (g_i) copies of the codeword (b). Its counts are (A(y)=N+t) and (B(y)=J+r). Since the first and last positive-a factors each contain at most two b's and there are no exterior singleton-b factors, the leading and trailing b-run lengths (p,q) of (y) each lie in ({0,1,2}). Removing those runs gives a core with (N+t) a's and (j=J+r-p-q) internal b's. Thus (\\max(0,J+r-4)\\le j\\le J+r).
 
-The completion map (x\mapsto y) is injective within a fixed ((N,J,t,r)) shell. Indeed, if two selected prefixes complete to the same (y), both are prefixes of (y) at the unique position where the cumulative counts are exactly ((N,J)). The pair of cumulative counts increases by one in exactly one coordinate at each letter, so this position is unique; hence the prefixes coincide.
+The completion map (x\\mapsto y) is injective within a fixed shell. If two selected prefixes complete to the same (y), both are prefixes of (y) at the unique position where the cumulative counts are exactly ((N,J)). The pair of cumulative counts increases by one in exactly one coordinate at each letter, so this position is unique and the prefixes coincide.
 
-For fixed (m=N+t) and internal count (j=J+r-p-q), distinct completed realizations cannot have the same trimmed core. If they did, padding their leading and trailing (b)-runs to the same lengths would make the full words equal. Both paddings are concatenations of codewords because (b\in C); distinct realizations would therefore give two factorizations of the same word, contradicting unique decipherability. Thus the number of possible cores in that ((m,j)) layer is at most (\Gamma(m,j)). Summing over the at most nine boundary pairs ((p,q)) proves (1).
+The map from completed realizations (y) to trimmed cores is also injective within this normalized class, across all boundary lengths and internal-b layers. If two distinct completed realizations had the same core, pad their leading and trailing b-runs to common lengths using singleton-(b) codewords. The resulting full words are equal and both are concatenations of codewords. Their factorizations must differ, since the original completed realizations differ; this contradicts unique decipherability. Hence the number of possible cores in each exact internal-b layer (j) is at most (\\Gamma(N+t,j)). Summing over the possible layers proves (1).
 
 ## Why the shell must retain total b-count
 
 The internal-b count alone does not identify a partial prefix. For example, in the valid UD code (C=\{b,abba\}\), the three proper prefixes (a,ab,abb) of the source word (abba) all have one (a) and the same trimmed core (a), but their total (b)-counts are (0,1,2), respectively. Thus a partial-prefix map that records only the trimmed internal core is not injective even in the smallest nontrivial setting. The shell parameter (J=B(x)), together with the completion suffix count (r) and the boundary lengths (p,q), retains exactly the information discarded by that naive map. This example is also a warning that the complete-core injection cannot simply be applied to an unfinished factor without phase data.
+
+## Why exterior leading b-padding is excluded
+
+The normalization is substantive. In the valid prefix code (C=\\{b,ab,aab\\}), the source word (ab) and the exterior-padded realization (b\\cdot ab=bab) have the same trimmed core (a). Padding the shorter word produces the same factorization, not a UD contradiction. Thus the core-to-realization injection above cannot be applied to arbitrary leading b-only factors. Any use of (1) for the rank-three frontier must justify removing or quotienting exterior singleton-b padding while preserving the relevant phase.
+
+## Phase-resolved corollary
+
+If the selected family is further restricted so that the completed word has fixed leading and trailing b-run lengths (p,q\in\{0,1,2\}), then the core has the single exact internal-b count (j=J+r-p-q). The same two injections give the sharper phase-resolved bound
+[
+|\mathcal P_{N,J,t,r,p,q}|\le\Gamma(N+t,J+r-p-q).
+]
+The summed bound (1) is obtained by taking the union over the possible boundary phases; because the core map is injective across phases as well, it is enough to sum over the at most five possible values of (p+q), not nine ordered pairs. This is the most direct interface with any frontier accounting that already records its boundary phase.
+
+## Explicit cumulative shell form
+
+For (m\\ge1), set
+[
+\\Psi_k(m)=\\sum_{j=\\max(0,k-4)}^k\\Gamma(m,j).
+]
+The hockey-stick identity yields
+[
+\\Psi_k(m)=
+\\begin{cases}
+\\binom{m+k-1}{k},&0\\le k\\le4,\\\\
+\\binom{m+k-1}{k}-\\binom{m+k-6}{k-5},&k\\ge5.
+\\end{cases}
+]
+Thus (1) is (|\\mathcal P_{N,J,t,r}|\\le\\Psi_{J+r}(N+t)). In particular, if (J+r\\le4), the bound is exactly the cumulative internal-b core capacity. The (r=0) shells with (J\\le3) have degree at most three; positive-(r) shells can introduce the degree-four/five terms that still need to be controlled against the rank-three frontier.
+
+## Lean-checked prefix sublemma
+
+The file [PartialPrefixCountsAgent68.lean](../sims/PartialPrefixCountsAgent68.lean) uses only Lean's standard library and kernel-checks the prefix-uniqueness step: if two prefixes of the same binary word have equal a-count and equal b-count, then the prefixes are equal. This formalizes the cumulative-count argument used in the completion-map injection. It does **not** formalize the UD padding/core injection or the full completion-shell theorem. Checked locally with Lean 4.36.0-rc2.
+
+## Extension: retain the exterior leading-b phase
+
+The normalized theorem can be applied without discarding leading singleton-b factors. For a selected partial-prefix family, choose a completed factorization and let (e\) be the number of initial singleton-b codewords before the first positive-a codeword. Unique decipherability makes this (e\) well-defined for the chosen completion, and (0\le e\le J\). Partition the family into fixed-(e\) shells. Removing those (e\) initial factors leaves a normalized partial realization with counts ((N,J-e)\), and the same unfinished suffix counts ((t,r)\). Therefore
+[
+|\mathcal P_{N,J,t,r,e}|\le\Psi_{J-e+r}(N+t).
+]
+Summing the disjoint (e\)-shells gives the all-prefix bound
+[
+|\mathcal P_{N,J,t,r}|\le\sum_{e=0}^{J}\Psi_{J-e+r}(N+t)
+=\sum_{k=r}^{J+r}\Psi_k(N+t).
+\tag{2}
+]
+The example (C=\{b,ab,aab\}\) shows why the sum over (e\) is needed: the same trimmed core can occur in different exterior-padding phases, but the core injection is valid within each fixed-(e\) shell. When (r=0\) and (J\le3\), (2) simplifies to (\binom{N+t+J}{J}\), still cubic or lower. Positive-(r\) shells retain the higher-degree terms identified above.
 
 ## Why this is useful, and what it does not prove
 
