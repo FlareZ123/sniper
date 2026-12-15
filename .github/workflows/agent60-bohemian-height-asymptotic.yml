@@ -1,0 +1,16 @@
+name: Agent60 Bohemian height asymptotic
+on:
+  push:
+    branches:
+      - ci/agent60
+    paths:
+      - 'problems/bohemian-height-asymptotic/sims/check_asymptotic.py'
+      - '.github/workflows/agent60-bohemian-height-asymptotic.yml'
+permissions:
+  contents: read
+jobs:
+  coefficient-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/bohemian-height-asymptotic/sims/check_asymptotic.py
