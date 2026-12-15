@@ -18,9 +18,12 @@ theorem rank_two_s1 (u : Nat) (hu : u % 2 = 1) :
   omega
 
 /-- Rank two, cyclic 2-part of order at least eight: its excess is 6 mod 8. -/
-theorem rank_two_sge2 (v u : Nat) (hv : 1 <= v) (hu : u % 2 = 1) :
+theorem rank_two_sge2 (v u : Nat) (hv : 1 <= v) (hu : 1 <= u) :
     (2 * (4 * v * u - 1)) % 8 = 6 := by
-  omega
+  let x := v * u
+  have hx : 1 <= x := by dsimp [x]; exact Nat.mul_pos hv hu
+  have h : (2 * (4 * x - 1)) % 8 = 6 := by omega
+  simpa [x, Nat.mul_assoc] using h
 
 /-- Rank three with elementary 2-Sylow: the weighted excess vanishes mod 8. -/
 theorem rank_three_s0 (u : Nat) (hu : u % 2 = 1) :
@@ -30,7 +33,10 @@ theorem rank_three_s0 (u : Nat) (hu : u % 2 = 1) :
 /-- Rank three with non-elementary 2-Sylow: the weighted excess is 4 mod 8. -/
 theorem rank_three_spos (v u : Nat) (hv : 1 <= v) (hu : 1 <= u) :
     (4 * (2 * v * u - 1)) % 8 = 4 := by
-  omega
+  let x := v * u
+  have hx : 1 <= x := by dsimp [x]; exact Nat.mul_pos hv hu
+  have h : (4 * (2 * x - 1)) % 8 = 4 := by omega
+  simpa [x, Nat.mul_assoc] using h
 
 /-- Genus rank at least four contributes zero to the mod-eight excess. -/
 theorem higher_genus_rank_vanishes (omega k : Nat) (homega : 4 <= omega) :
@@ -39,7 +45,6 @@ theorem higher_genus_rank_vanishes (omega k : Nat) (homega : 4 <= omega) :
   obtain ⟨j, hj⟩ := Nat.exists_eq_add_of_le hexp
   refine ⟨2 ^ j * (k - 1), ?_⟩
   rw [hj, Nat.pow_add]
-  norm_num
-  ring
+  simp [Nat.mul_assoc]
 
 end TwoPrimaryExcess133

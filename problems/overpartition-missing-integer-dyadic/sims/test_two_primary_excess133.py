@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Exhaustive residue checks for the low 2-primary layers of E(t) mod 8.
-
-The mathematical classification is in two-primary-excess-agent133.md.
-This checks the scalar residue table for all odd quotient residues and a
-bounded exhaustive set of 2-primary exponents; it is not a class-group census.
-"""
+"""Exhaustive residue checks for the low 2-primary layers of E(t) mod 8."""
 
 def excess(omega: int, s: int, odd_quotient: int) -> int:
     assert omega >= 1 and s >= 0 and odd_quotient >= 1
@@ -39,6 +34,7 @@ def main() -> None:
                 cases += 1
     assert cases == 8192
     print(f"TWO_PRIMARY_EXCESS_133_PASS cases={cases} odd_quotients=128")
+
 
 if __name__ == "__main__":
     main()
