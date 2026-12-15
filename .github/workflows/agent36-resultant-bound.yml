@@ -1,0 +1,24 @@
+name: Agent36 factorwise resultant and multiplicity
+on:
+  push:
+    branches: [ci/agent36]
+    paths:
+      - 'problems/finite-polynomial-divisibility-criterion/sims/ResultantBound36.lean'
+      - 'problems/finite-polynomial-divisibility-criterion/im-results/factorwise-resultant-agent36.md'
+      - '.github/workflows/agent36-resultant-bound.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel replay of valuation, Pascal and envelope obligations
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd problems/finite-polynomial-divisibility-criterion/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ResultantBound36.olean ResultantBound36.lean
+          LEAN_PATH="$PWD" leanchecker ResultantBound36
