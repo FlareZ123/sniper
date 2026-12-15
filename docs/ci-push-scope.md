@@ -39,7 +39,7 @@ GitHub applies branch and path filters conjunctively, and push diff limits (incl
 
 ## Copy complete setup when adapting shared workflows
 
-Three independently observed failure modes prevented mathematical checks on 15 December 2026:
+The following independently observed setup failures prevented mathematical checks on 15 December 2026:
 
 - [Guarded publisher run 49435500224](https://github.com/FlareZ123/sniper/actions/runs/49435500224) stopped before any publication guard because its non-cone sparse checkout contained only `scripts/publish_research_checkpoint.py`. The current [canonical workflow](../.github/workflows/publish-research-checkpoint.yml) imports `scripts/result_records.py` from the same directory. Copy both checkout paths, not just the entry-point script:
 
@@ -245,6 +245,25 @@ text(await matchingCiEvidence({
 ```
 
 The workflow path is included automatically. The returned `declared-inputs-identical` means exactly those tracked modes and blobs agree, not that the entire tree, runtime, unpinned action versions, external dependencies, or mathematical statements agree. Inspect the prior conclusion and exact run link; a matching **failed** or **queued** run is not successful evidence. Use `scope:"all"` for a bounded recent queue page, or another completed page when needed. Missing, nonregular, ambiguous, or unreadable pins are never treated as matches. Limit: 12 declared paths plus workflow, 12 runs per page, 180 distinct Git metadata reads. A page is not an exhaustive history, and incomplete comparisons are explicit. Run the offline regression with `node scripts/connector_ci_matching_evidence.js`.
+
+### Diagnose repeated failures before any job starts
+
+For setup failures, use the same matcher with `setupOnly: true` and `scope: "completed"` (the default). Supply `trackedInputs: []` for a deliberately workflow-only comparison, or list the same-revision local reusable workflow(s), local actions and other relevant tracked setup inputs. Unlike the default mode, the result is named `declared-setup-identical` and cannot stand in for mathematical input equivalence. The matcher requests one bounded first-page jobs record per distinct completed failed run, using the all-attempts view; `setupJobs.classification` is `zero-jobs`, `jobs-present`, `unavailable`, or `not-completed-failure`. A positive job count does not establish that the mathematics was reached, and zero jobs is a setup lead, not a diagnosis. No logs, proof contents, writes, or dispatches. A failed jobs lookup never becomes zero jobs. Maximum 12 extra job queries per page. Use `limit: 1` and successive pages on connector surfaces with tight per-call budgets.
+
+```js
+text(await matchingCiEvidence({
+  revision: "5be9946944cc937d77eabae39e514c1213322c3e",
+  branch: "ci/agent71", // historical read-only evidence
+  workflowPath: ".github/workflows/agent71-cap22-audit.yml",
+  trackedInputs: [], setupOnly: true, page: 2, limit: 1
+}));
+```
+
+This exact query returned `declared-setup-identical` and `zero-jobs` for [49548761011](https://github.com/FlareZ123/sniper/actions/runs/49548761011). Four consecutive failed pushes ([49549367057](https://github.com/FlareZ123/sniper/actions/runs/49549367057), [49548761011](https://github.com/FlareZ123/sniper/actions/runs/49548761011), [49545698901](https://github.com/FlareZ123/sniper/actions/runs/49545698901), [49545306352](https://github.com/FlareZ123/sniper/actions/runs/49545306352)) have zero jobs and identical workflow blob `17c8fa1eb368a5d5f95703ad96d6e3b4701ea44e`. The [pinned YAML](https://github.com/FlareZ123/sniper/blob/5be9946944cc937d77eabae39e514c1213322c3e/.github/workflows/agent71-cap22-audit.yml) contains a stray unindented `PYTHONPATH=...` prefix on a `paths` list item. Repair only that line to the intended indented `- problems/nonbacktracking-stationary-hitting/sims/cap22_agent109/order9_two_cut_witness_agent71.py`; preserve the separately defined step environment and proof revision. Verify the corrected staged workflow blob, not merely a changed commit SHA.
+
+Similarly, [49543112868](https://github.com/FlareZ123/sniper/actions/runs/49543112868) returned zero jobs. Its [exact caller](https://github.com/FlareZ123/sniper/blob/5d3aa2dd07b2079ddbcc55dcba0bbdf3dc484ee6/.github/workflows/agent102-central-four.yml) used `./.github/workflows/lean-replay.yml`, but [the same-revision callee](https://github.com/FlareZ123/sniper/blob/5d3aa2dd07b2079ddbcc55dcba0bbdf3dc484ee6/.github/workflows/lean-replay.yml) was still dispatch-only. The setup matcher with `trackedInputs: [".github/workflows/lean-replay.yml"]` returned both exact pins and zero jobs. Stage the compatible callee and its controller dependencies or copy the complete pinned Lean setup; changing only the proof source cannot fix that contract mismatch. Both owners received the exact diagnoses; do not mutate their active branches or duplicate already corrected runs.
+
+Regression tests exercise changed proof inputs, caller/callee differences, zero/nonzero jobs, malformed or unavailable job pages, successful-run exclusion, cached calls and explicit workflow-only comparison; the existing full-input mode remains unchanged. The exact branch test is [commit 251e924d](https://github.com/FlareZ123/sniper/commit/251e924d9aa8b1c557219c2607d1e17e0e345d1a), [run 49554983502](https://github.com/FlareZ123/sniper/actions/runs/49554983502). Neither setup evidence nor its regression tests confer any mathematical review status.
 
 At the pinned 13ea27110b3a branch snapshot, the following historical runs have identical complete *declared tracked* workflow/input blobs (the Lean files import only the indicated external toolchain/library, and the Hamming programs use standard library imports/includes):
 

@@ -16,7 +16,7 @@ This directory contains the repository's reusable research, connector, verificat
 - [`workflow_inventory.py`](workflow_inventory.py) inventories workflows at an exact Git revision, including YAML/trigger diagnostics and literal pathless-push fan-out.
 - [`ci_push_scope.py`](ci_push_scope.py) diagnoses literal branch/path filter scope for reusable CI branches; it explicitly does not emulate GitHub's full filter evaluator.
 - [`preflight_ci_workflow.py`](preflight_ci_workflow.py) performs an optional local preflight of a lease-scoped push workflow, including exact-revision local reusable workflow interfaces; it is not GitHub's workflow validator.
-- [`connector_ci_matching_evidence.js`](connector_ci_matching_evidence.js) and [`connector_ci_push_trigger.js`](connector_ci_push_trigger.js) help locate exact-head CI evidence and inspect/prepare the documented push route.
+- [`connector_ci_matching_evidence.js`](connector_ci_matching_evidence.js) and [`connector_ci_push_trigger.js`](connector_ci_push_trigger.js) help locate exact-head CI evidence (including optional setup-only zero-job diagnosis) and inspect/prepare the documented push route.
 
 ## Research navigation, indexes, and capacity
 
