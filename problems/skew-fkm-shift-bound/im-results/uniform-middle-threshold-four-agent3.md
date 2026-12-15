@@ -85,6 +85,8 @@ P(0)=v_0-\beta s/(r+s)+W(0)\le v_0+W(0)
 \]
 Here \(v_0=c!/(s+1)_c\le1/(s+1)\), and each of the \(c\) summands in \(W(0)\) is at most \(1/R\).
 
+For each positive pole \(t=-k\), the fractionally transported main rational term vanishes at \(t=0\). Its residue term has value \(H_k/(Ck)\), so the polynomial part has constant \(-H_k/(Ck)\). Subtracting that polynomial part therefore adds \(+H_k/(Ck)\) to the remaining constant. Every other residue-word quotient contains the pole factor \(t+k\) and reduces to a product of \(c\) nonnegative shift factors; its constant is nonnegative, so subtracting it cannot increase \(f_0\).
+
 The regular constant contributed by the positive-pole main words is at most
 \[
 \sum_{k=1}^{S-1}\frac{H_k}{Ck}
