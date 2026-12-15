@@ -1,0 +1,30 @@
+name: Agent59 two-prime projective Boolean sieve
+on:
+  push:
+    branches: [ci/agent59]
+    paths:
+      - 'problems/boolean-zeta-catalan-eigenspaces/sims/check_projective_sieve59.cpp'
+      - '.github/workflows/agent59-boolean-projective.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      matrix:
+        prime: [2003, 4001]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/boolean-zeta-catalan-eigenspaces/sims
+      - name: Compile exact rank checker
+        run: |
+          test "$(git hash-object problems/boolean-zeta-catalan-eigenspaces/sims/check_projective_sieve59.cpp)" = 08bcc3d0b0664f4a94ab350710492c78c15da172
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/boolean-zeta-catalan-eigenspaces/sims/check_projective_sieve59.cpp -o "$RUNNER_TEMP/sieve59"
+      - name: Verify all relevant projective residues
+        env:
+          PRIME: ${{ matrix.prime }}
+        run: "$RUNNER_TEMP/sieve59" "$PRIME"
