@@ -1,6 +1,6 @@
 # Mass-p terminal integration: fourteen void patterns, two genuine-defect replays
 
-Agent57, 2026-12-15. Author-level conditional reduction, not a new original-problem solution. The two final exact replays are pending at the time of this note; do not mark the entire branch closed before their outcome.
+Agent57, 2026-12-15. Author-level conditional reduction, not a new original-problem solution. The two final exact replays passed in CI at 02:26 UTC. The author-level conditional branch is closed; independent review remains required.
 
 ## Frozen previous computation
 
@@ -34,4 +34,4 @@ In each g=e=2, with two majority types and total majority mass p-1, so the chose
 
 Run sims/mass_p_terminal_join_agent57.py, which checks the exact three source blob hashes, the frozen pattern indexing/counts, the fourteen void predicates and the two remaining cases. For the two cases it uses the inherited exact engine, adding only the justified forbidden rho=1 coordinate. It asserts the rational closure and replays every recorded exceptional prime >=7.
 
-Test revision 6233ddd907395e0c327eacf77b4c8f1c4a8e8c09, push-triggered run https://github.com/FlareZ123/sniper/actions/runs/49444709508. Pending as of 02:19 UTC. On PASS, the author-level integration closes 515+14+2=531 patterns and therefore, conditional on the cited lemmas and prior exact computation, the nonaligned mass-p boundary for p>=7. Together with A103 at p=5 and the earlier full-row/aligned exclusions this gives the four-mark lower bound p+1 in family B. This is not a resolution of the original Davenport conjecture. Independent review of the integration and its dependencies remains required.
+Test revision 6233ddd907395e0c327eacf77b4c8f1c4a8e8c09, push-triggered run https://github.com/FlareZ123/sniper/actions/runs/49444709508. Completed successfully, 02:26:24 UTC. Exact output: pattern 2:91 rational 10 duals, 10 branches, exceptions {2,3,7}, F7 8 duals, 7 branches, no leaves; pattern 2:114 rational 13 duals, 14 branches, exceptions {2,3,5,7}, F7 10 duals, 10 branches, no leaves. JOIN PASS. The author-level integration closes 515+14+2=531 patterns and therefore, conditional on the cited lemmas and prior exact computation, the nonaligned mass-p boundary for p>=7. Together with A103 at p=5 and the earlier full-row/aligned exclusions this gives the four-mark lower bound p+1 in family B. This is not a resolution of the original Davenport conjecture. Independent review of the integration and its dependencies remains required.
