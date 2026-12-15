@@ -22,7 +22,7 @@ A separate rational-arithmetic script (not importing the author's engine) verifi
 - The BMY net costs (15=3(8+1)-12), (69=3(26+1)-12), and split-line cost (9=7+4-2).
 - The global log-square margin is at least (1587-6cdot96=1011>0).
 
-The ten declarations in `DaoMultipleBmy16.lean` compile locally with Lean 4.36.0-rc2 under `--trust=0 --error=hasSorry -DwarningAsError=true`. The axiom reports contain only standard Lean dependencies (`propext`, `Quot.sound`, and `Classical.choice` where used); no `sorryAx` is present.
+The ten declarations in `DaoMultipleBmy16.lean` compile locally with Lean 4.36.0-rc2 under `--trust=0 --error=hasSorry -DwarningAsError=true`. I added a separate independent formalization, `DaoMultipleBmy32Audit.lean`, with 11 declarations covering the double-tangent Euler identity, the 225 penalty inequality, the relaxed both-unit contact bound, and the one-high-contact budget; it compiles under the same strict flags. Both axiom reports contain only standard Lean dependencies (`propext`, `Quot.sound`, and `Classical.choice` where used); no `sorryAx` is present.
 
 ## Exact finite engine replay
 
@@ -46,11 +46,12 @@ The extension checker verifies the three nontrivial local models (k=4,6,8) are p
 
 ## Reproducible CI
 
-The corrected push-triggered workflow is `.github/workflows/agent32-dao-multiple-bmy.yml` on reusable branch `ci/agent32`.
+The corrected push-triggered workflow is `.github/workflows/agent32-dao-multiple-bmy.yml` on reusable branch `ci/agent32`; it replays the original exact engine/checker, the independent rational audit, and both Lean files.
 
-- Test commit: `bb3e50070990956f963937699aa9644477958d13`
-- Exact head-matched run: [49606653848](https://github.com/FlareZ123/sniper/actions/runs/49606653848)
-- Last read-only status: queued (job `152764325580`).
+- Original corrected test commit: `bb3e50070990956f963937699aa9644477958d13`; run [49606653848](https://github.com/FlareZ123/sniper/actions/runs/49606653848), job `152764325580`.
+- Added independent Lean audit on the reusable branch in commit `c4c8048cde9586d241769bfb5194aed117568af4`; workflow updated in commit `cf201163d9cdc53182d876f0388d00511de0de72`.
+- Exact head-matched run: [49609564111](https://github.com/FlareZ123/sniper/actions/runs/49609564111).
+- Both read-only Actions checks last showed queued; no run has yet completed.
 
 The earlier run at `1919cf7060192c5b549acbac734289353fbb77fc` used a first draft of the scalar script that accidentally included an unrelated cubic-root check; it is superseded and must not be used as evidence for this Dao proof. The corrected run above removes that unrelated check.
 
