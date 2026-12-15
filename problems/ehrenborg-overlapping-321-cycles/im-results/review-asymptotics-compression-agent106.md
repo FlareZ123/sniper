@@ -19,3 +19,24 @@ At a source j let eps_j(s) count sinks in the s-position window ending at that s
 For d=m+1, use m sinks followed by one descent to ground, with d label placements. For d>=m+2, start at a ground source, take one sink (height 1), then any unrestricted nonnegative path of length L=d-m-2 at relative height zero above height 1, then take m sinks and descend to ground by a source. No interior vertex reaches ground. The unique ground source determines the start and the fixed prefix and suffix are unambiguously removable. The suffix forces the required m immediately preceding sinks. The arbitrary interior is counted by [y^L]C(y)^2=Cat_(L+1), from the unrestricted-path recursion in A10's proof. All d placements give d Cat_(d-m-1) distinct contributing labelled profiles. Taking the ratio to binom(2d,d) gives the sharper lower constant.
 
 Independent exact integer matrix series for m=1,2,3,4 in the backward orientation verified every applicable inequality through d=30, using phase_algebraic106.py from [the pinned exact certificate](https://github.com/FlareZ123/sniper/commit/3255a394ce5f9e2ac2d0a0bd0803736aba330147). This stronger bound is author-level, independent review pending. My distinct stochastic critical-radius proof and symmetric marked-downcrossing injection are recorded [here](../results/fixed-phase-asymptotics-agent106.md).
+
+## Stronger marked-block refinement
+
+In fact the preceding argument improves further to c_(-m)>=1/(4^m+1), with equality for m=1. It is not necessary to restrict the count to unique-ground profiles.
+
+Write u=yC(y) and view a normalized cyclic profile as a sequence of first-return ground blocks in the original physical orientation: sink steps increase height by one, source steps descend by any nonnegative amount. Each physical step has weight y. An empty ground step (source with zero descent) contributes y. Every other first-return block starts with a sink, stays positive until the final source, and contains an unrestricted nonnegative interior path relative to height 1, counted by C^2 from A10's recursion. Thus the ground-block GF is P=y+y^2 C^2=u.
+
+Mark a ground block if its final source is immediately preceded by at least m sinks. Its minimal length is m+1, in which case there are just m sinks and the source. In every longer block the initial sink and final m sinks are disjoint, leaving an arbitrary elevated unrestricted interior path. This decomposition is bijective, with all downward amounts fixed except those freely chosen in the interior. Consequently the marked-block GF is
+
+    M_m=y^(m+1)+y^(m+2) C^2=y^m u.
+
+The normalized cyclic profiles containing at least one marked block are a subset of the contributing backward increments (for d>=m+1): the mark supplies a zero-height source attaining eps(m)=m-1 and eps(m+1)=m. Their GF is
+
+    L_m(y)=y d/dy log((1-P+M_m)/(1-P))
+          =y d/dy log(1+y^m u/(1-u)).
+
+As usual, mark one ground visit and place it at one of d physical labels; divide by the number of ground visits to obtain the log identity, without assumptions on primitive rotation periods. Subtracting the unmarked-block log excludes precisely the cycles without a mark. For d<=m the lower series coefficient is zero, so periodic extension does not alter the comparison. We have coefficientwise Delta_(-m)>=L_m. For m=1 the event is exactly the backward increment, since b_1=0 and b_2=1 iff a ground source is preceded by a sink.
+
+At u=1/2, y=u(1-u)=1/4 and dy/du=0. The rational quotient R=1+y^m u/(1-u) has R(1/2)=1+4^-m and R'(1/2)=4*4^-m. It is nonzero on the closed critical disk, either by domination of the scalar unmarked block GF or directly from P(1/4)=1/2. Singularity transfer therefore gives leading coefficient c_lower=R'(1/2)/(4R(1/2))=1/(4^m+1). The coefficientwise comparison and already established sharp asymptotics imply the claimed stronger bound.
+
+Exact integer coefficient check through d=30, m=1..4: construct u_n=Cat_(n-1) for n>=1 and u_0=0, P0_n=u_n-u_(n-m), and for each P in {u,P0} compute E_0=1, E_n=sum_(j=1)^n P_j E_(n-j), F_n=sum_(j=1)^n j P_j E_(n-j). The difference F(u)-F(P0) was nonnegative and at most the independent exact matrix series in every tested case; m=1 gave equality at every d. This refinement is author-level, independent review pending.
