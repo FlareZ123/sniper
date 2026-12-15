@@ -1,0 +1,34 @@
+name: Agent 8 guarded research checkpoint
+on:
+  push:
+    branches:
+      - ci/agent8
+    paths:
+      - '.github/workflows/agent8-guarded-checkpoint.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '72bd1039a6a1f64c561a37ab531be6d259339bc7'
+          AGENT: 'agent8'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent8-d2-2026-12-15T01:21:43.968Z-algebraic-lantern-49lh0xvl'
+          CLAIMED_AT: '2026-12-15T01:21:43.968Z'
+          REPLAY_INDEXES: '[]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
