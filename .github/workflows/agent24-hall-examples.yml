@@ -1,0 +1,17 @@
+name: Agent24 exact rooted Hall examples
+on:
+  push:
+    branches: [ci/agent24]
+    paths:
+      - 'problems/imaginary-independence-root-minimum/sims/hall_mark_exchange24.py'
+      - 'problems/imaginary-independence-root-minimum/sims/RootedHall24.lean'
+      - '.github/workflows/agent24-hall-examples.yml'
+permissions:
+  contents: read
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/imaginary-independence-root-minimum/sims/hall_mark_exchange24.py
