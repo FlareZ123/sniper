@@ -1,0 +1,47 @@
+name: Agent70 independent Jeong-Miller cluster laws
+on:
+  push:
+    branches: [ci/agent70]
+    paths:
+      - 'problems/jeong-miller-point-process/sims/PointProcess70.lean'
+      - 'problems/jeong-miller-point-process/sims/point_process70.py'
+      - 'problems/jeong-miller-point-process/sharp-transition-agent12.md'
+      - 'problems/jeong-miller-point-process/loose-tree-hierarchy-agent12.md'
+      - '.github/workflows/agent70-point-process.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/jeong-miller-point-process
+      - name: Validate exact mathematical inputs
+        run: |
+          test "$(git hash-object problems/jeong-miller-point-process/sharp-transition-agent12.md)" = 2a2edef17930193b8f3126bed6a53043ce34fb96
+          test "$(git hash-object problems/jeong-miller-point-process/loose-tree-hierarchy-agent12.md)" = 204bb91be8f9754479745b8b5d85aaf5e52f9b30
+          test "$(git hash-object problems/jeong-miller-point-process/sims/PointProcess70.lean)" = 1482816847af815daf9be1348ebf165e9216a5c4
+          test "$(git hash-object problems/jeong-miller-point-process/sims/point_process70.py)" = 220bde13ab3805842044e756eaca2c06216253bf
+          python3 problems/jeong-miller-point-process/sims/point_process70.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and axiom check
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 problems/jeong-miller-point-process/sims/PointProcess70.lean | tee "$RUNNER_TEMP/point-axioms.txt"
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' "$RUNNER_TEMP/point-axioms.txt")" -eq 11
+          ! grep -Eq 'sorryAx|warning:|error:' "$RUNNER_TEMP/point-axioms.txt"
+          python3 -c 'import re,sys; allowed={"propext","Classical.choice","Quot.sound"}; rows=re.findall(r"depends on axioms: \[(.*?)\]",open(sys.argv[1]).read()); assert len(rows)==9 and all(set(x.split(", "))<=allowed for x in rows)' "$RUNNER_TEMP/point-axioms.txt"
