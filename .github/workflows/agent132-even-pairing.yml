@@ -5,6 +5,7 @@ on:
       - ci/agent132
     paths:
       - 'problems/affine-tictactoe-binary-three/formal/AffineEven132.lean'
+      - 'problems/affine-tictactoe-binary-three/formal/AffinePexider132.lean'
       - 'problems/affine-tictactoe-binary-three/sims/check_even_matching_agent132.py'
       - '.github/workflows/agent132-even-pairing.yml'
 permissions:
@@ -31,4 +32,7 @@ jobs:
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
       - name: Kernel check majority-cycle obstruction and finite construction
-        run: lean --trust=0 problems/affine-tictactoe-binary-three/formal/AffineEven132.lean
+        run: |
+          cd problems/affine-tictactoe-binary-three/formal
+          lean --trust=0 -o AffineEven132.olean AffineEven132.lean
+          LEAN_PATH="$PWD" lean --trust=0 AffinePexider132.lean
