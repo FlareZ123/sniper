@@ -103,6 +103,27 @@ def main():
                 assert htrans_second(q, a, a - 1, i) == trans_second(q, a - 1, i + 1) + qdrop(q, a, i)
                 assert htrans_second(q, a, a, i) == trans_second(q, a, i) - qdrop(q, a - 1, i)
 
+                # Exact two-column product/square covariance identities.
+                qtilde = [dict(row) for row in q]
+                for jj in range(2 * a + 1):
+                    for kk in range(-3, 2 * a + 5):
+                        qtilde[jj][kk] += rng.randrange(-3, 4)
+                c0, c1 = qdrop(q, a - 1, i), qdrop(q, a - 1, i + 1)
+                x0, x1 = q[a - 1][i], q[a - 1][i + 1]
+                dc, dx = c1 - c0, x1 - x0
+                assert Q(c0*x0 + c1*x1, 2) == Q(c0+c1, 2) * Q(x0+x1, 2) + Q(dc*dx, 4)
+                ct0, ct1 = qdrop(qtilde, a - 1, i), qdrop(qtilde, a - 1, i + 1)
+                xt0, xt1 = qtilde[a - 1][i], qtilde[a - 1][i + 1]
+                dct, dxt = ct1 - ct0, xt1 - xt0
+                cov = Q(dc*dx - dct*dxt, 4)
+                cov_bound = Q(abs(dc-dct)*abs(dx) + abs(dct)*abs(dx-dxt), 4)
+                assert abs(cov) <= cov_bound
+                sq_cov = Q(dc*dc - dct*dct, 4)
+                sq_bound = Q((abs(dc)+abs(dct))*abs(dc-dct), 4)
+                assert abs(sq_cov) <= sq_bound
+                assert Q(c0*c0+c1*c1, 2) == Q(c0+c1, 2)**2 + Q(dc*dc, 4)
+
+
                 assert hflux(q, d, a, a - 2, i) == flux(q, d, a - 2, i + 1)
                 assert hflux(q, d, a, a, i) == flux(q, d, a, i)
                 assert hflux(q, d, a, a - 1, i) == Q(
@@ -168,6 +189,7 @@ def main():
     print(f"PASS: {cases} exact rational seam instances across a=2..12")
     print("PASS: only row a-1 has a modified flux; rows a-2 and a are exact shifts")
     print("PASS: both seam residuals equal the explicit coefficient/clip/flux corrections")
+    print("PASS: adjacent-column product/square covariances have exact formulas and error bounds")
     print("PASS: homogeneous D=0 strip gives exact hybrid residuals +5/3 and -5/3")
     print("SCOPE: exact algebraic seam identities and a local obstruction to naive hybridization; no Q10.2 disproof")
 
