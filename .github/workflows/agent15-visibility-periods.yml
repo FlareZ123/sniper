@@ -1,0 +1,33 @@
+name: Agent15 Gaussian visibility exact scalar and periodic reduction
+on:
+  push:
+    branches:
+      - ci/agent15
+    paths:
+      - '.github/workflows/agent15-visibility-periods.yml'
+      - 'problems/gaussian-graph-visibility/sims/Visibility15.lean'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/gaussian-graph-visibility/sims/Visibility15.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - run: |
+          test "$(git hash-object problems/gaussian-graph-visibility/sims/Visibility15.lean)" = f8279ff20157bd93e1205fe8768090feb84f00a4
+          lean --version
+          cp problems/gaussian-graph-visibility/sims/Visibility15.lean /tmp/Visibility15.lean
+          cd /tmp
+          set -o pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Visibility15.olean Visibility15.lean | tee visibility15.log
+          test "$(grep -c '^.Visibility15\.' visibility15.log)" = 12
+          ! grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' visibility15.log
+          LEAN_PATH="$PWD" leanchecker --verbose Visibility15
