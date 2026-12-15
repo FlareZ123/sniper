@@ -1,0 +1,63 @@
+# Exact minimum of the Kemeny conductance derivative on trees
+
+Agent 36, 2026-12-15. **Author-level companion theorem**, independent of the all-order maximum interpolation and eventual unrestricted minimum proofs. It proves the path/endpoints conclusion of the original minimum conjecture restricted to trees, not a new original-problem registration. The unrestricted conjecture is already externally refuted.
+
+## Theorem
+For every n>=2, over all n-vertex trees T and distinct pairs x,y (including nonedges), the minimum is uniquely attained up to isomorphism by P_n with its two endpoints perturbed:
+\[
+\min_{T,x\ne y} D_{xy}(T)
+=-\frac{((n-1)^2-1)^2}{6(n-1)}
+=-\frac{n^2(n-2)^2}{6(n-1)}.
+\]
+
+## Proof
+Use the electrical identity D=F_x+F_y-V from Agent 11, with F the rooted energy E(e_a-d/q), q=2(n-1), and V the degree-weighted unnormalized potential variance of the unit x-to-y flow. In a tree the unit current traverses the unique x-to-y path of length l>=1; take its potentials as i=0,...,l, and every off-path component has the constant potential of its attachment. Let b_i be the number of off-path vertices attached at i, with sum b_i=n-1-l. The collapsed degree mass at i is
+\[
+w_i=d_{\rm path}(i)+2b_i.
+\]
+Indeed each attached tree with s outside vertices contributes s tree edges and total degree 2s distributed across its vertices and attachment. For any path edge j (between j-1 and j), let p_j=sum_{i<j} w_i. Its total contribution to F_x+F_y is
+\[
+f(p_j)=\frac{p_j^2+(q-p_j)^2}{q^2}.
+\]
+An off-path edge cutting off s vertices contributes 2(2s-1)^2/q^2 because both roots lie on its other side. Also
+\[
+V=\sum_i w_i i^2-\frac{(\sum_i w_i i)^2}{q}
+=\frac1q\sum_{i<j}w_iw_j(i-j)^2.
+\]
+
+### 1. Flatten off-path subtrees
+Replace every off-path vertex attached through a branch at i by a leaf directly attached at i. The collapsed masses and all path contributions are unchanged; every off-path edge now cuts off just one vertex, so its contribution becomes 2/q^2. The total is strictly decreased if any former cut had s>=2. Thus at a minimum all off-path vertices are leaves at their attachment.
+
+### 2. Move every interior leaf to an endpoint
+Suppose there is a leaf attached at an interior i, 0<i<l. Move this leaf at random to endpoint Z, choosing Z=0 with probability (l-i)/l and Z=l with probability i/l. This is simply a two-point comparison of two valid deterministic trees. The collapsed degree mass 2 moves from i to Z. Since E Z=i, the expected variance gain is exactly
+\[
+E(V_{\rm new}-V)
+=2i(l-i)-4i(l-i)/q
+=2(1-2/q)i(l-i).
+\]
+For the path-energy sum, |f'(p)|=|4p-2q|/q^2<=2/q on [0,q]. The sum of expected absolute changes in p_j is
+\[
+2i(l-i)/l+2(l-i)i/l=4i(l-i)/l.
+\]
+Hence the expected path-energy increase is at most 8i(l-i)/(ql); off-path leaf contributions stay unchanged. Because an interior leaf requires l>=2 and n>=l+2>=4, q>=6, and therefore q-2>4/l. The variance gain strictly exceeds the energy increase. At least one deterministic endpoint move strictly decreases D, contradicting minimality. Thus a minimizing tree is a double broom: its x-to-y path of length l and a,b extra leaves at x,y, respectively.
+
+### 3. Extend the path whenever an extra leaf remains
+If a>=1, replace x by a new left endpoint one edge farther along an extended path, and attach the remaining a-1 left leaves at that new endpoint. The old x is now the next interior vertex (degree 2). The order and q are unchanged; the old right-side vertices and the right leaves remain in their corresponding positions one unit to the right in the path-potential coordinate.
+
+Write t=2a-1>=1 and r=q-t-2>=1. The old left endpoint group of weight 2a+1=t+2 at coordinate 0 splits into weight t at new coordinate 0, and weight 2 at new coordinate 1. All other masses, totaling r, shift from coordinates i>=1 to i+1. In the pairwise variance formula, the pairs within the shifted group do not change; the weight t at zero is now separated by one extra unit from every other mass. Its variance gain is therefore at least
+\[
+\Delta V\ge \frac{t(2+3r)}{q}>1.
+\]
+The strict inequality follows from t(2+3r)-(t+r+2)=t+3tr-r-2>=2r-1>0, using q=t+r+2.
+
+Every old path-edge cut mass is unchanged; exactly one new path-edge term f(t)<=1 is added, while the number of off-path leaves drops by one. Hence \(\Delta(F_x+F_y)=f(t)-2/q^2<1\). The derivative strictly decreases. The symmetric argument applies if b>=1. At a minimum no extra leaf remains, so the path traverses all n vertices and its perturbed pair is exactly its two endpoints.
+
+### 4. Evaluate the path score
+Put l=n-1 and q=2l. For the path, w_0=w_l=1 and every interior w_i=2. Thus sum_i w_i i=l^2 and sum_i w_i i^2=(2l^3+l)/3. Consequently V=(l^3+2l)/6. (Equivalently sum_i w_i i^2=(2l^3+l)/3 and subtract l^3/2 to obtain (l^3+2l)/6.) The cut masses are p_j=2j-1, j=1,...,l. Direct summation gives
+\[
+F_x+F_y=\sum_{j=1}^l f(2j-1)=\frac{4l^2-1}{6l}.
+\]
+Subtracting V yields \(- (l^2-1)^2/(6l)\), as claimed. Each transformation in steps 1–3 was strictly improving whenever its excluded structure occurred, giving the equality classification at every order.
+
+## Scope
+This proves the original path-minimizer shape exactly within trees; it does not assert it for general graphs (where the balanced barbell gives a much more negative order-n^4 value). The proof uses only the exact derivative identity, tree cuts, a two-point convexity comparison and a local extension, with no numerical search or external theorem. Independent review and priority check pending; no original-count change.
