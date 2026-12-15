@@ -5,8 +5,8 @@ For two distinct modulus groups G,H, subsets S subset G and T subset H form
 a conflict biclique when every pair (r,s) in S x T has pair_mask(r,s)==3.
 Then no literal cover can select a row from both S and T, so
 sum_{r in S union T} z_r <= 1 is valid. The search enumerates every maximal
-T for every nonempty S on the smaller side; positivity of the exact LP
-coordinates makes maximal T at least as strong as any sub-biclique.
+T for every nonempty S on the smaller side. Since every exact LP coordinate
+is strictly positive, maximal T is at least as strong as any sub-biclique.
 """
 import ast
 import json
@@ -23,7 +23,7 @@ def subset_sums(indices, x0):
         sums[mask]=sums[mask^bit]+int(x0[indices[j]])
     return sums
 
-def fixture_keys(rows, lookup, x0, K, L, e, err, folds):
+def fixture_data(rows, lookup, x0, K, L, e, err, folds):
     source=Path(__file__).with_name("m405_fractional51.py").read_text()
     tree=ast.parse(source)
     fixtures=None
@@ -53,6 +53,18 @@ def fixture_keys(rows, lookup, x0, K, L, e, err, folds):
         assert gap>0
         known.add(frozenset(union))
         summaries.append({"name":name,"groups":[len(g) for g in ids],"gap_numerator":str(gap)})
+    # Preserve the four published fixtures even if their source assignment is
+    # later refactored away from an AST-literal list.
+    fallback=[
+        [(252,237,7),(315,111,6),(378,111,5)],
+        [(205,156,9),(257,202,7),(247,50,8),(274,87,7)],
+        [(252,237,7),(252,238,7),(315,110,6),(315,111,6),
+         (378,110,5),(378,111,5),(378,112,5)],
+        [(201,193,9),(201,194,9),(201,195,9),(201,196,9),(202,192,9)],
+    ]
+    for fixture in fallback:
+        if all(tuple(row) in lookup for row in fixture):
+            known.add(frozenset(lookup[tuple(row)] for row in fixture))
     return known,summaries
 
 def main():
@@ -60,7 +72,7 @@ def main():
     rows,x0,K,L,e,err=load_certificate()
     folds=[folded(row) for row in rows]
     lookup={row:i for i,row in enumerate(rows)}
-    known,known_summaries=fixture_keys(rows,lookup,x0,K,L,e,err,folds)
+    known,known_summaries=fixture_data(rows,lookup,x0,K,L,e,err,folds)
     groups={}
     for i,(d,_,_) in enumerate(rows):
         groups.setdefault(d,[]).append(i)
@@ -73,32 +85,36 @@ def main():
     pair_count=0
     conflict_pair_count=0
     new_count=0
+    seen=set()
     top=[]
     limit_hit=False
 
     for gi,g in enumerate(group_ids):
         for h in group_ids[gi+1:]:
-            left0,right0=groups[g],groups[h]
-            nl,nr=len(left0),len(right0)
-            conflict_lr=[0]*nl
-            conflict_rl=[0]*nr
+            g_rows,h_rows=groups[g],groups[h]
+            ng,nh=len(g_rows),len(h_rows)
+            conflict_gh=[0]*ng
+            conflict_hg=[0]*nh
             any_conflict=False
-            for i,ri in enumerate(left0):
-                for j,rj in enumerate(right0):
+            for i,ri in enumerate(g_rows):
+                for j,rj in enumerate(h_rows):
                     if pair_mask(folds[ri],folds[rj])==3:
-                        conflict_lr[i] |= 1<<j
-                        conflict_rl[j] |= 1<<i
+                        conflict_gh[i] |= 1<<j
+                        conflict_hg[j] |= 1<<i
                         any_conflict=True
                         conflict_pair_count+=1
             if not any_conflict:
                 continue
             pair_count+=1
-            if nl<=nr:
-                left,right,neigh=left0,right0,conflict_lr
+            if ng<=nh:
+                left,right,neigh=g_rows,h_rows,conflict_gh
+                left_group,right_group=g,h
+                right_sums=group_sums[h]
             else:
-                left,right,neigh=right0,left0,conflict_rl
+                left,right,neigh=h_rows,g_rows,conflict_hg
+                left_group,right_group=h,g
+                right_sums=group_sums[g]
             full=(1<<len(right))-1
-            right_sums=group_sums[h] if nl<=nr else group_sums[g]
 
             def visit(start,common,chosen,sum_left):
                 nonlocal nodes,new_count,limit_hit,top
@@ -125,14 +141,14 @@ def main():
                             mask ^= bit
                         union=new_chosen+right_rows
                         key=frozenset(union)
-                        if key not in known:
-                            # Recheck the defining complete conflict biclique.
+                        if key not in known and key not in seen:
                             assert all(pair_mask(folds[a],folds[b])==3 for a in new_chosen for b in right_rows)
                             assert len({rows[i][0] for i in new_chosen})==1
                             assert len({rows[i][0] for i in right_rows})==1
+                            seen.add(key)
                             new_count+=1
                             candidate={
-                                "groups":[g,h],
+                                "groups":[left_group,right_group],
                                 "left_rows":[list(rows[i]) for i in new_chosen],
                                 "right_rows":[list(rows[i]) for i in right_rows],
                                 "rhs":1,
@@ -151,10 +167,10 @@ def main():
         if limit_hit:
             break
 
-    if limit_hit:
-        status="bounded-search-incomplete"
-    elif new_count:
+    if new_count:
         status="new-two-group-conflict-biclique"
+    elif limit_hit:
+        status="bounded-search-incomplete"
     else:
         status="no-new-two-group-conflict-biclique"
 
@@ -162,6 +178,7 @@ def main():
         "status":status,
         "support_rows":len(rows),
         "groups":len(group_ids),
+        "max_group_size":max(map(len,groups.values())),
         "group_pairs_with_conflicts":pair_count,
         "individual_conflict_pairs":conflict_pair_count,
         "subset_nodes":nodes,
