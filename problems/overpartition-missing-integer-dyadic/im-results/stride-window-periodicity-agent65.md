@@ -28,6 +28,16 @@ is exactly the stride-two window
 C(a)=D_{a+1}+D_{a+3}+D_{a+5}+D_{a+7}.
 ]
 
+A second overlap identity is even sharper:
+[
+C(a)+C(a+1)=D_{a+1}+cdots+D_{a+8}=F_{a+8}-F_a.
+]
+Thus eventual C(a)=0 forces **F_b itself to be eventually 8-periodic modulo 4**, not merely its first difference. This gives a simpler sufficient obstruction: prove that
+[
+F_b=H(3^b)+H(5cdot3^b)
+]
+is not eventually 8-periodic modulo 4. Conversely, if F is eventually 8-periodic, then D is eventually 8-periodic and C is eventually 2-periodic; eventual C=0 is then equivalent to the two parity-class window values being zero.
+
 ## Rank-lattice meaning of the 2/1 coefficients
 
 The same 2/1 combination has a useful interpretation directly in A27's rank formula. Regard each admissible pair (D,J) as a configuration with exact order L=h_D·lcm(r_ell:ell∈J) and its A27 weight. Restrict to configurations whose L has no prime factors outside {3,5}. Let W_b^(c) be the cumulative weight of configurations with v_3(L)≤b and v_5(L)≤c, and let R_(b,c) be the exact layer with v_3(L)=b and v_5(L)=c. Then, as an integer identity of finite weighted sums,
@@ -62,6 +72,6 @@ is not eventually 8-periodic. A proof of this nonperiodicity would disprove even
 
 ## Formal verification and status
 
-`sims/StrideWindow65.lean` formalizes the first-difference identity, the stride-window representation, and the implication from eventual C=0 to eventual period 8 of D. It is generic in H and does not assume any unproved number-theoretic property. The file formalizes both directions of the reduction (eventual zero forces eventual period 8 of D; eventual period 8 of D forces eventual 2-periodicity of C) and was compiled locally with Lean 4.36.0-rc2 and `--trust=0 -DwarningAsError=true`.
+`sims/StrideWindow65.lean` formalizes the first-difference identity, the stride-window representation, and the implication from eventual C=0 to eventual period 8 of D. It is generic in H and does not assume any unproved number-theoretic property. The file formalizes the first-difference identity, the stride-window representation, eventual zero forcing eventual period 8 of D and F, and period 8 of D forcing eventual 2-periodicity of C and was compiled locally with Lean 4.36.0-rc2 and `--trust=0 -DwarningAsError=true`.
 
 No claim is made here that D is nonperiodic or periodic. The next mathematical obligation is to connect D_b to an exact rank/CM subsector whose 3-adic order variation can be shown not to settle into period 8, or else derive a closed recurrence forcing period 8. The A60 dyadic inert-trace theorem alone does not settle this odd-order sequence; its parameter varies differently.
