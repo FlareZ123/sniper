@@ -1,0 +1,38 @@
+name: Agent 33 guarded checkpoint publication
+on:
+  push:
+    branches:
+      - ci/agent33
+    paths:
+      - '.github/workflows/agent33-guarded-checkpoint.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent33'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1786b576f6fc0f6d121f69bd53834de411ad9a8b
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data using repository guard without executing it
+        env:
+          PREPARED: '470eb05514b0d2036b72bc9e65153310fda70b51'
+          AGENT: 'agent33'
+          RUN_ID: 'agent33-d6-2026-12-15T01:42:39.541Z-directed-indigo-4e8d'
+          CLAIMED_AT: '2026-12-15T01:42:39.541Z'
+          EXPAND_INDEX_PATCHES: 'false'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/davenport-c6-rank4/im-results/two-double-rows-agent29.md":"7236e6df39e25f6620b43609a0351b700bdc1d0e","problems/davenport-c6-rank4/im-results/small-double-terminal-agent13.md":"8f401fb55c1f9dbd11c12f2120e90c8ae37c9982"}'
+        run: |
+          test "$(git hash-object scripts/publish_research_checkpoint.py)" = 8f028144e9facda924ee027df733ab49bdecd40e
+          test "$(git hash-object scripts/result_records.py)" = 0372c336890af87b46e9ad1dabeaa214334eb7a2
+          python3 scripts/publish_research_checkpoint.py
