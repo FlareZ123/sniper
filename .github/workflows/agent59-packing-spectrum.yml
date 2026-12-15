@@ -1,0 +1,38 @@
+name: Agent59 packing private-face spectrum
+on:
+  push:
+    branches: [ci/agent59]
+    paths:
+      - 'problems/property-o-packing/sims/PackingSpectrum59.lean'
+      - 'problems/property-o-packing/sims/check_packing_spectrum59.py'
+      - '.github/workflows/agent59-packing-spectrum.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/property-o-packing/sims
+            .github/workflows
+      - name: Pin exact checker sources
+        run: |
+          test "$(git hash-object problems/property-o-packing/sims/PackingSpectrum59.lean)" = 13cdab704ed6bf7d2c52f1b797ada25b5ebaa835
+          test "$(git hash-object problems/property-o-packing/sims/check_packing_spectrum59.py)" = 14164ec7d8b9caacef5e0aef53b6fb97a3fa92c4
+      - name: Exact spectral and expansion checks
+        run: python3 problems/property-o-packing/sims/check_packing_spectrum59.py
+      - name: Install pinned Lean
+        run: |
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+      - name: Kernel check weighted private-face bound
+        run: |
+          set -o pipefail
+          /tmp/lean-4.36.0-rc2-linux/bin/lean --trust=0 --error=hasSorry -DwarningAsError=true problems/property-o-packing/sims/PackingSpectrum59.lean | tee /tmp/axioms.txt
+          test "$(grep -c "^'PackingSpectrum59\." /tmp/axioms.txt)" = 7
+          ! grep -E 'sorryAx|ofReduceBool|trustCompiler' /tmp/axioms.txt
