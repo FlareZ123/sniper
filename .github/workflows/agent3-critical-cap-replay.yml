@@ -1,0 +1,30 @@
+name: Agent 3 critical cap identities and exact determinants
+on:
+  push:
+    branches: [ci/agent3]
+    paths:
+      - 'problems/skew-fkm-shift-bound/sims/CriticalCaps3.lean'
+      - 'problems/skew-fkm-shift-bound/sims/critical_caps3.py'
+      - '.github/workflows/agent3-critical-cap-replay.yml'
+permissions:
+  contents: read
+jobs:
+  scalar-replay:
+    uses: ./.github/workflows/lean-replay.yml
+    with:
+      source: problems/skew-fkm-shift-bound/sims/CriticalCaps3.lean
+      artifact_label: agent3-critical
+      audit_declarations: criticalSparseDet,criticalDNum,criticalQNum,criticalLNum,criticalDMonotonicNum,criticalDangerPrefactor,criticalPair
+      audit_blob: accf8a5d217c43608e1370719d8abb3ef6b08176
+      audit_allow_axioms: propext,Classical.choice,Quot.sound
+      audit_kernel_replay: true
+  exact-determinants:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/skew-fkm-shift-bound/sims/critical_caps3.py
+          sparse-checkout-cone-mode: false
+      - run: python3 -u problems/skew-fkm-shift-bound/sims/critical_caps3.py
