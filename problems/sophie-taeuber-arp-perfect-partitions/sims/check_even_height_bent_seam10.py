@@ -103,7 +103,6 @@ def main():
                 assert htrans_second(q, a, a - 1, i) == trans_second(q, a - 1, i + 1) + qdrop(q, a, i)
                 assert htrans_second(q, a, a, i) == trans_second(q, a, i) - qdrop(q, a - 1, i)
 
-                # Flux is unchanged except at the single seam row.
                 assert hflux(q, d, a, a - 2, i) == flux(q, d, a - 2, i + 1)
                 assert hflux(q, d, a, a, i) == flux(q, d, a, i)
                 assert hflux(q, d, a, a - 1, i) == Q(
@@ -111,7 +110,6 @@ def main():
                     + qdrop(q, a - 1, i) ** 2,
                     2 * (height(q, a - 1, i + 1) + qdrop(q, a, i)))
 
-                # Closed rational formulas for both comparisons of the seam flux.
                 y = height(q, a - 1, i + 1)
                 c, cp = qdrop(q, a, i), qdrop(q, a, i + 1)
                 p, dm = qdrop(q, a - 1, i), d[a - 1][i + 1]
@@ -128,7 +126,6 @@ def main():
                                - p * (d0 + c*c + pp*pp), 2 * y * (y + p))
                 assert delta_plus == exact_plus
 
-                # Exact seam residual decompositions; A is the base tile area.
                 A = rng.randrange(1, 50)
                 yl = hheight(q, a, a - 1, i)
                 ylm = hheight(q, a, a - 2, i)
@@ -158,10 +155,21 @@ def main():
                               * (height(q, a - 1, i) + cu))
                 assert au - a0u == exact_au
                 cases += 1
+
+    a, lo, hi, A = 3, -3, 10, 192
+    q = [{i: 10 * j - 2 * i for i in range(lo, hi + 1)}
+         for j in range(2 * a + 1)]
+    d = [{i: 0 for i in range(lo, hi + 1)} for _ in range(2 * a + 1)]
+    for j in range(1, 2 * a):
+        assert residual(q, d, j, 0, A) == 0
+    assert hresidual(q, d, a, a - 1, 0, A) == Q(5, 3)
+    assert hresidual(q, d, a, a, 0, A) == -Q(5, 3)
+
     print(f"PASS: {cases} exact rational seam instances across a=2..12")
     print("PASS: only row a-1 has a modified flux; rows a-2 and a are exact shifts")
     print("PASS: both seam residuals equal the explicit coefficient/clip/flux corrections")
-    print("SCOPE: exact algebraic seam identities only; no contraction or Q10.2 closure")
+    print("PASS: homogeneous D=0 strip gives exact hybrid residuals +5/3 and -5/3")
+    print("SCOPE: exact algebraic seam identities and a local obstruction to naive hybridization; no Q10.2 disproof")
 
 
 if __name__ == "__main__":
