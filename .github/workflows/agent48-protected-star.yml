@@ -1,0 +1,17 @@
+name: Agent48 protected-star exact certificate
+on:
+  push:
+    branches:
+      - ci/agent48
+    paths:
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/protected_star48.py'
+      - 'problems/wowii-389a-degree-quartile-2domination/im-results/protected-star-q4-agent48.md'
+      - '.github/workflows/agent48-protected-star.yml'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/wowii-389a-degree-quartile-2domination/sims/protected_star48.py
