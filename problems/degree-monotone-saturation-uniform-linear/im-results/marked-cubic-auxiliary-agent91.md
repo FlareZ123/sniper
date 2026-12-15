@@ -28,6 +28,18 @@ For cycles in K_v, subdividing the marked edges on a cycle C gives a cycle in G 
 
 The current A41/A100 cubic residual has no cycles of lengths three through five, so every K_v is a cubic girth-at-least-five graph carrying an induced matching of size three. This is stronger than merely requiring that any 4-cycle alternate marked and unmarked edges.
 
+## Theorem 3 — inherited edge connectivity and the only possible nontrivial 3-cut
+
+Assume G also has the A41 properties: no bridge or 2-edge cut, and every 3-edge cut has a singleton or triangle side. Since the residual is triangle-free, every 3-edge cut of G has a singleton side. Then K_v is 3-edge-connected. Moreover, every nontrivial 3-edge cut of K_v has exactly one marked edge wholly inside each shore and exactly one marked edge crossing the cut.
+
+Proof. For a shore A of a cut in K_v, let q_A be the number of marked edges wholly inside A; define q_B similarly and let r be the number of marked edges crossing. Then q_A+q_B+r=3. Lift the cut to G by placing v and the three vertices of D on the B side, placing each subdivision vertex d on the A side exactly when its marked edge lies wholly in A, and otherwise placing d on B. The resulting boundary has size |delta_K(A)|+q_A: an ordinary crossing edge contributes one, a crossing marked edge contributes one of its two subdivision edges, a marked edge internal to A contributes the edge v-d, and a marked edge internal to B contributes none.
+
+For a cut of K_v of size one or two, choose A or B with q_A<=1; such a side exists since q_A+q_B<=3. If |delta_K(A)|=1, the lifted cut has size at most two, contradicting the absence of bridges and 2-edge cuts in G. If |delta_K(A)|=2 and q_A=0, it is a 2-edge cut in G. If |delta_K(A)|=2 and q_A=1, it is a 3-edge cut in G. A side of a 2-edge cut in a simple cubic graph has even size and cannot have size two, so |A|>=4; the lifted A side has at least five vertices, while the other side contains v and all three vertices of D. This 3-edge cut has neither a singleton nor a triangle side, contradicting A41. Thus K_v has no cut of size at most two.
+
+Now let delta_K(A) have size three with both shores nontrivial. If q_A=0, its lift is a 3-edge cut of G with A as one side. Cubic degree counting makes |A| odd; since |A|>1 and K_v has no triangle, |A|>=5. The other lifted side contains v and D, so neither side is a singleton or triangle, again contradicting A41. Hence q_A>=1, and symmetrically q_B>=1. Since q_A+q_B+r=3, necessarily q_A=q_B=r=1. QED.
+
+Thus a nontrivial 3-edge cut of K_v, if present, is not arbitrary: one marked edge lies wholly on each side and the third marked edge crosses. Its lift is a 4-edge cut of G. This identifies the precise four-cut configuration that remains after the inherited 3-cut rigidity; it does not exclude that configuration.
+
 ## Exact translation of endpoint saturation
 
 For a cubic endpoint-saturated graph G, the definition is disjunctive: for every nonedge {u,v}, at least one of the following holds:
