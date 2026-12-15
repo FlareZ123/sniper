@@ -1,0 +1,51 @@
+name: Agent139 exact Schur positivity and guarded checkpoint
+run-name: Agent139 unary-star classification
+on:
+  push:
+    branches:
+      - ci/agent139
+    paths:
+      - .github/workflows/agent139-research.yml
+      - problems/lillo-rosas-record-invariants/sims/check_unary_star_schur139.py
+      - agents/agent139/ci_unary_star.py
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/lillo-rosas-record-invariants/sims/check_unary_star_schur139.py
+            /agents/agent139/ci_unary_star.py
+          sparse-checkout-cone-mode: false
+      - name: Check exact character and Pieri calculations
+        run: python3 agents/agent139/ci_unary_star.py
+  publish:
+    needs: exact
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data with existing lease and dependency guards
+        env:
+          PREPARED: '86a90cac25147ab371c57cf77fca143581100b01'
+          AGENT: agent139
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent139-d4-20261215-discovery-quartz-c2b7
+          CLAIMED_AT: '2026-12-15T01:56:13.514Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
