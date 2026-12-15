@@ -61,3 +61,17 @@ These checks validate selected consequences of Propositions 6.1, 6.3, and 6.7. T
 ## 4. Lean replay
 
 The standalone Lean file `lucas_integer_trace_certificates_agent27.lean` defines the binary Lucas pair evaluator and checks the same three depth-two congruences with `native_decide`. It was compiled locally with Lean 4.36.0-rc2. These theorems are exact finite computations; they do not prove the evaluator's recurrence identities for all indices or the p-adic contact-depth theorem.
+
+## 5. Independent all-row replay through (p\le457)
+
+The new standard-library script `sims/replay_corollary_6_6.py` independently reconstructs the small-prime Corollary 6.6 test. It obtains (E_p) from the explicit (N_p) formula, forms the monic quotient ring ((\mathbb Z/p^3\mathbb Z)[X]/(E_p)), evaluates (F_p^{\circ2}(X)+F_p^{\circ2}(-X)) using the binary Lucas ladder, divides the resulting coefficients by (p^2), and computes the gcd with (E_p) over \(\mathbb F_p\).
+
+For all 85 odd primes (7\le p\le457), the only nontrivial gcds are:
+
+| (p) | (deg E_p) | low-to-high coefficients of the monic gcd |
+|---:|---:|---|
+| 41 | 18 | `[10, 0, 1]` |
+| 61 | 26 | `[26, 0, 1]` |
+| 101 | 46 | `[49, 0, 1]` |
+
+These factor as the source rows (X+20,X+21); (X^2+26); and (X+31,X+70), respectively. This is an independent replay of the all-rows test for the stated finite range. It does not reach (p=39103), does not independently compute the canonical-lift depths modulo (p^6), and does not establish either infinitude or finiteness in Conjecture 6.8.
