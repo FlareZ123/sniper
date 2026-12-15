@@ -65,6 +65,27 @@ def rank(a):
     return r
 
 
+
+def determinant(a):
+    a = [[Fraction(x) for x in row] for row in a]
+    n = len(a)
+    det = Fraction(1)
+    for c in range(n):
+        p = next((i for i in range(c, n) if a[i][c]), None)
+        if p is None:
+            return Fraction(0)
+        if p != c:
+            a[c], a[p] = a[p], a[c]
+            det = -det
+        pivot = a[c][c]
+        det *= pivot
+        for i in range(c + 1, n):
+            q = a[i][c] / pivot
+            for j in range(c + 1, n):
+                a[i][j] -= q * a[c][j]
+            a[i][c] = 0
+    return det
+
 def inverse(a):
     n = len(a)
     x = [[Fraction(v) for v in row] +
@@ -92,6 +113,7 @@ def binary_saturation(a, basis_indices, pivot_indices, expected):
     basis = [[a[i][j] for j in basis_indices] for i in range(len(a))]
     pivot = [basis[i] for i in pivot_indices]
     assert len(pivot) == 8 and all(len(row) == 8 for row in pivot)
+    assert determinant(pivot) == 1
     inv = inverse(pivot)
     # Both pivot minors are unimodular, so their inverses are integral.
     assert all(x.denominator == 1 for row in inv for x in row)
