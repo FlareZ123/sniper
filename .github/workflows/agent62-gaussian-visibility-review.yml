@@ -3,9 +3,7 @@ on:
   push:
     branches: [ci/agent62-gaussian-review]
     paths:
-      - 'problems/gaussian-visibility-gradient-law/im-results/independent-review-agent62.md'
       - 'problems/gaussian-visibility-gradient-law/sims/test_visibility_geometry62.py'
-      - '.github/workflows/agent62-gaussian-visibility-review.yml'
 permissions:
   contents: read
 jobs:
