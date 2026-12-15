@@ -24,7 +24,7 @@ P=(5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97)
 def checks():
     cover=alt=complete=0
     for p in P:
-        h0=(3*p-3+6)//7
+        h0=(p+2)//3
         assert 3*h0>=p
         # Covering radius and capacity checked on all residues at the minimum height.
         for x,y in product(range(p),repeat=2):

@@ -25,10 +25,10 @@ theorem under_wrap (p h D T m A B : Int) (hp : p>=5) (hh : 3*h>=p)
     (B>h → p-T+B<=2*h ∧ m+p-T+B+(B-h)<=p) := by omega
 
 theorem over_wrap (p h T m A B : Int) (hp : p>=5) (hh : 3*h>=p)
-    (h7 : 7*h>=3*p-3) (ht : p<T) (hT : T<=2*(p-h)-2)
+    (ht : p<T) (hT : T<=2*(p-h)-2)
     (hm : 2*m<=p-h+1) (hab : A>=B) (hb : B>=0) (hs : A+B=T) :
     T-p<=h ∧ B<=2*h ∧
-    (B<=h → m+h<=p) ∧ (B>h → m+2*B-h<=p) := by omega
+    (B<=h → m+h<=p) ∧ (B>h → m+B<=p ∧ m+2*B-(T-p)-h<=p) := by omega
 
 #print axioms first_cover
 #print axioms second_cover
