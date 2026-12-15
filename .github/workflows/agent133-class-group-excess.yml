@@ -1,0 +1,38 @@
+name: Agent133 class-group excess reduction
+on:
+  push:
+    branches:
+      - ci/agent133
+    paths:
+      - 'problems/overpartition-missing-integer-dyadic/sims/ClassGroupExcess133.lean'
+      - 'problems/overpartition-missing-integer-dyadic/sims/verify_class_group_excess133.py'
+      - '.github/workflows/agent133-class-group-excess.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/overpartition-missing-integer-dyadic/sims
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean kernel and exact Deuring-ray arithmetic
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/overpartition-missing-integer-dyadic/sims
+          echo "5899160a7c6f92252c431ddef32115093a63bd5760b8735bc931c4987358953f  ClassGroupExcess133.lean" | sha256sum -c
+          echo "59aa92fbcc88692334de240790eb8857bb213325b6c16d32d44b90149de6457a  verify_class_group_excess133.py" | sha256sum -c
+          lean --trust=0 -DwarningAsError=true ClassGroupExcess133.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool' lean.log
+          python3 verify_class_group_excess133.py | tee diagnostic.log
+          grep -F 'CLASS_GROUP_EXCESS_133_PASS rays=14 max_b=8' diagnostic.log
+          echo CLASS_GROUP_EXCESS_133_OK
