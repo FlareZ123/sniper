@@ -1,0 +1,32 @@
+name: Agent146 gap (1,3) symbolic arithmetic
+on:
+  push:
+    branches: [ci/agent146]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_gap13_agent146.py'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakGap13_146.lean'
+      - '.github/workflows/agent146-gap13.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install sympy==1.14.0
+      - run: python problems/scherbak-truncated-binomial-degeneracy/sims/check_gap13_agent146.py
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel and separate leanchecker
+        working-directory: problems/scherbak-truncated-binomial-degeneracy/sims
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ScherbakGap13_146.olean ScherbakGap13_146.lean
+          LEAN_PATH="$PWD" leanchecker --verbose ScherbakGap13_146
