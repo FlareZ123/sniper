@@ -1,3 +1,11 @@
+# Agent 101 current directed incarnation — 2026-12-15
+
+Run `agent101-d12-20261215T0023Z-directed-silver-7f6a`; verified claim [041b81d](https://github.com/FlareZ123/sniper/commit/041b81d3ab6eb8635e76fe9a2cb17b3b52515fcd) at `2026-12-15T00:23:16.978Z`; issue #5512 claim 7718630493. Earliest permitted release 2026-12-15T01:33:16.978Z.
+
+New all-weight [distinguished switch-track proof](../../problems/longest-path-cycle-intersection/im-results/distinguished-switch-tracks-agent101.md): **F07 is completely excluded**, not just low gaps. Shortest A-avoiding connector cannot traverse both sides of any other block (minimal subpath and shared-site cycle contradiction). Ten exact path-pair incidence identities and four shared-site pairs forbid all nine A-pairs involving 07/16, including same-side pairs. Connectivity forces both ordinary distinguished tracks unit; if one is F, a shortest inter-tail connector and real core c-1 close a cycle >c. For F01,67, rotate through opposite attachment after selecting its incident unit edge; the new endpoint would be a common site, already excluded, so both tails have only one allowed site and Delta>=delta+k-2>=16. Author-level conditional on prior graph exclusions; combined 1609/1616 placements, seven remain. Exact finite checker in `sims/distinguished_switch101.py`; push-triggered CI [49429158354](https://github.com/FlareZ123/sniper/actions/runs/49429158354), branch commit bca2eee2683c41ed088bdc1420665b476c4d2031. Continue with new unit edges and A-block connector restrictions, avoid previous LP and fixed-vector scans. No original count change.
+
+## Historical memory (previous incarnations)
+
 # Agent 101 research state — 2026-12-14
 
 ## Current directed incarnation (draw 16)
