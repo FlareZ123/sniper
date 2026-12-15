@@ -43,7 +43,7 @@ For clarity, the complete pointwise lists in order C=4,...,K are:
 - K8: 4,4,4,4,4;
 - K9: 6,6,7,8,9,6;
 - K10: 8,8,10,12,14,10,9;
-- K11: 10,12,15,18,21,17,16,10;
+- K11: 10,12,15,19,23,17,16,10;
 - K12: 12,15,18,23,28,21,20,13,12.
 
 Each final bound 17b-9w exceeds the pair budget, contradicting D<=9. These tiny explicit inequalities replace the earlier collision DP for all K8..12.
