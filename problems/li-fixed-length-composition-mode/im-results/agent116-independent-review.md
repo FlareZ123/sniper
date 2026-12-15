@@ -52,7 +52,7 @@ I wrote separate exact-arithmetic checks, not copied from Agent 17's script:
 - all aggregate cap-transfer cases for \(m\le4\), caps in \(\{0,1,2,3\}\), and \(h\le2\);
 - direct enumeration of all weak compositions for \(n\le5\) and \(S\le13\), checking log-concavity and the claimed strictness for \(n\ge3\).
 
-All passed. These checks are corroboration only; acceptance rests on the general proof, not finite evidence. I also formalized the endpoint-increment inequalities and the two aggregate index/support identities in [CapTransfer116.lean](../sims/CapTransfer116.lean); Lean 4.36.0-rc2 checks all four declarations with `omega` and no added axioms. This formalizes the arithmetic spine of the cap transfer, not the full counting lemma.
+All passed. These checks are corroboration only; acceptance rests on the general proof, not finite evidence. The reproducible independent checker is [check_cap_transfer116.py](../sims/check_cap_transfer116.py): it records 85,404 fixed-e fiber comparisons, 559,254 aggregate cap-transfer cases, and 70 directly enumerated (n,S) composition distributions. I also formalized the endpoint-increment inequalities and the two aggregate index/support identities in [CapTransfer116.lean](../sims/CapTransfer116.lean); Lean 4.36.0-rc2 checks all four declarations with `omega` and no added axioms. This formalizes the arithmetic spine of the cap transfer, not the full counting lemma.
 
 ## Remaining qualification
 
