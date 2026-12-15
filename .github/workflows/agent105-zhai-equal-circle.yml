@@ -1,0 +1,38 @@
+name: Agent105 sharp nonwrapping circle
+on:
+  push:
+    branches: [ci/agent105]
+    paths:
+      - '.github/workflows/agent105-zhai-equal-circle.yml'
+      - 'problems/zhai-asymptotic-density/sims/equal_circle105.py'
+      - 'problems/zhai-asymptotic-density/sims/EqualCircle105.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/zhai-asymptotic-density
+      - run: python3 problems/zhai-asymptotic-density/sims/equal_circle105.py
+      - name: Install pinned Lean
+        env:
+          LEAN_VERSION: 4.36.0-rc2
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and axiom replay
+        run: |
+          lean --version
+          set -o pipefail
+          lean --trust=0 problems/zhai-asymptotic-density/sims/EqualCircle105.lean 2>&1 | tee "$RUNNER_TEMP/lean-output.txt"
+          ! grep -E 'sorryAx|declaration uses .sorry.' "$RUNNER_TEMP/lean-output.txt"
+          grep -F "'EqualCircle105.sharp_poly' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/lean-output.txt"
+          grep -F "'EqualCircle105.cube_error' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/lean-output.txt"
