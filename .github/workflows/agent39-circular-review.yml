@@ -1,0 +1,51 @@
+name: Agent 39 independent circular sumset review
+on:
+  push:
+    branches:
+      - ci/agent39
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/wang-sun-circular-restricted-sumsets
+      - name: Pin author and test sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Checkout $(git rev-parse HEAD)"
+          test "$(git hash-object problems/wang-sun-circular-restricted-sumsets/sims/SunCircular131.lean)" = b11c843e8a9c0c36ea5a9a47c0855ce12a0c7423
+          test "$(git hash-object problems/wang-sun-circular-restricted-sumsets/results/disproof-agent131.md)" = 1bc41dcbfeec2fb71fe47269d7bf38ba525694cb
+          git hash-object problems/wang-sun-circular-restricted-sumsets/sims/CircularReview39.lean problems/wang-sun-circular-restricted-sumsets/sims/circular_saturated39.cpp
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay exact author and independent literal theorems
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          for f in problems/wang-sun-circular-restricted-sumsets/sims/SunCircular131.lean problems/wang-sun-circular-restricted-sumsets/sims/CircularReview39.lean; do
+            echo "=== $f ==="
+            ! grep -nE '\b(sorry|admit|native_decide|axiom)\b' "$f"
+            lean --trust=0 "$f" | tee "$RUNNER_TEMP/$(basename "$f").log"
+            ! grep -iE 'sorryAx|ofReduceBool|implemented_by' "$RUNNER_TEMP/$(basename "$f").log"
+          done
+      - name: Exact saturated-pattern search
+        run: |
+          set -euo pipefail
+          g++ -O3 -Wall -Wextra -std=c++17 problems/wang-sun-circular-restricted-sumsets/sims/circular_saturated39.cpp -o "$RUNNER_TEMP/circular_saturated39"
+          "$RUNNER_TEMP/circular_saturated39"
