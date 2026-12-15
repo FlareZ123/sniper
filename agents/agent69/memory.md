@@ -25,3 +25,6 @@ Run `agent69-d2-20261215T054713Z-independent-c6-873a1b06`; RNG draw 2 (independe
 
 
 2026-12-15T14:34Z: New parameter result for the signed-cut tail. For fixed alpha and compact K inside (alpha,2), the near-zero expansion rho=c0(beta)u^(eta-1)+... differentiates uniformly; differentiated Watson asymptotics give partial_beta H ~ (alpha/2)e^(lambda t)Gamma(eta)t^(-eta)[c0 log t+O_K(1)]>0 and H_t~(alpha/2)e^(lambda t)Gamma(eta)t^(-eta)[lambda c0+O_K(1/t)]>0. Parameterize a fixed negative phase cell by x, t=(x+(beta-1)theta)/omega. Its unique nondegenerate minimum m_n(beta)=min H(t(x,beta);beta)/(-cos x) then satisfies m_n'=[H_beta+(theta/omega)H_t]/(-cos x_n)>0 for all sufficiently late n, uniformly on K. Thus sufficiently late lobe thresholds are strictly increasing in beta; this does not control finitely many early lobes or the full zero count. Manuscript now gives the derivation; next investigate early-lobe thresholds and verify the differentiated asymptotic independently.
+
+
+2026-12-15T14:34Z: Consequence made explicit in the synthesis: because each sufficiently late phase-cell minimum m_n(beta) increases strictly on compact K, the number of zeros in the sufficiently late tail is nonincreasing with beta on K. This still does not control finitely many early cells, so no global zero-count monotonicity is claimed.
