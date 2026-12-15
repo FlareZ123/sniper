@@ -7,6 +7,8 @@ on:
       - '.github/actions/setup-pinned-lean/action.yml'
       - 'problems/wang-sun-circular-restricted-sumsets/sims/SunFiber111.lean'
       - 'problems/wang-sun-circular-restricted-sumsets/sims/SunFiberThree111.lean'
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/SunTwist111.lean'
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/sun_twist_search_agent111.py'
 permissions:
   contents: read
 jobs:
@@ -67,3 +69,28 @@ jobs:
                   assert set(filter(None, (a.strip() for a in axioms.group(1).split(",")))) <= {"propext", "Classical.choice", "Quot.sound"}, line
           print("PASS: 4 named length-three declarations, standard axioms only; kernel replay passed")
           PY
+      - name: Verify scalar twist field identities and saturation cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC=problems/wang-sun-circular-restricted-sumsets/sims/SunTwist111.lean
+          test "$(git hash-object "$SRC")" = 2bbf0e9cb941c30187006fb0b131ee48d61b1d3a
+          cp "$SRC" "$RUNNER_TEMP/SunTwist111.lean"
+          cd "$RUNNER_TEMP"
+          lean -DwarningAsError=true -o SunTwist111.olean SunTwist111.lean | tee SunTwist111.log
+          LEAN_PATH="$PWD" leanchecker --verbose SunTwist111
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("SunTwist111.log").read_text().splitlines()
+          reports = [line for line in lines if "depends on axioms:" in line or "does not depend on any axioms" in line]
+          assert len(reports) == 15, reports
+          for line in reports:
+              if "depends on axioms:" in line:
+                  axioms = re.search(r"\[(.*?)\]", line)
+                  assert axioms is not None, line
+                  assert set(filter(None, (a.strip() for a in axioms.group(1).split(",")))) <= {"propext", "Classical.choice", "Quot.sound"}, line
+          print("PASS: 15 named scalar twist declarations, standard axioms only; kernel replay passed")
+          PY
+      - name: Exact normalized scalar search
+        run: python3 problems/wang-sun-circular-restricted-sumsets/sims/sun_twist_search_agent111.py
