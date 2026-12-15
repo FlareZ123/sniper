@@ -1,0 +1,63 @@
+name: Agent40 joint repeated-row projection certificate
+on:
+  push:
+    branches: [ci/agent40]
+    paths:
+      - '.github/workflows/agent40-joint-projection.yml'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/group_proj40.py'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/linear_csp40.cpp'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/verify_csp40.py'
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: problems/wang-yang-lu-even-blowup-inversion/sims
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wang-yang-lu-even-blowup-inversion/sims
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libcadical-dev
+      - name: Pinned shape and unary-cover replay
+        run: |
+          set -euo pipefail
+          test "$(git hash-object sharp_core_deletion142.cpp)" = 65680de80f6d4e45f6b7608cbfd55a8e4439d08c
+          test "$(git hash-object sharp_core_shapes58.cpp)" = 06c17a1a321868beb6d0910f1ea0948f3f2f069e
+          test "$(git hash-object mixed_cut24.py)" = fd40f40c70c3be3e942d7d2315f1c3f65bcad66d
+          test "$(git hash-object mixed_targets24.txt)" = 8955863982daa54fc54f85728ac1b7f066e4c700
+          g++ -O3 -std=c++20 sharp_core_shapes58.cpp -o shapes
+          ./shapes 16 > shapes16.txt
+          echo '961981f3dede3a4efa432b4ce559002d458889f18c9259f429cfdb48534b7fdf  shapes16.txt' | sha256sum -c
+          awk 'NR==FNR{b[$1]=1;next} $1 in b' mixed_targets24.txt shapes16.txt > residual214.txt
+          test "$(wc -l < residual214.txt)" = 214
+          python3 mixed_cut24.py sharp_core_deletion142.cpp mixed24.cpp
+          python3 core_code40.py patch mixed24.cpp dump.cpp
+          g++ -O3 -std=c++20 dump.cpp -lcadical -lpthread -o dump
+          g++ -O3 -std=c++20 linear_csp40.cpp -o csp
+          python3 verify_csp40.py ./csp
+          ./dump residual214.txt 0 1 2841 0 1000000 > residual214.tsv
+          python3 group_proj40.py residual214.txt residual214.tsv > projected214.tsv
+          ./csp 120 < projected214.tsv | tee projection-results.tsv
+          python3 - <<'PY'
+          expected=set(map(int,open('excluded45-agent40.txt').read().split()))
+          r={int(s.split()[0]):int(s.split()[1]) for s in open('projection-results.tsv')}
+          targets=set(map(int,open('mixed_targets24.txt').read().split()))
+          assert len(expected)==45 and len(r)==214 and set(r)==targets
+          assert all(r[i]==20 for i in expected),{i:r[i] for i in expected if r[i]!=20}
+          assert all(v in (10,20) for v in r.values())
+          print('Pinned-source full exclusions:',sorted(i for i,v in r.items() if v==20))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent40-joint-projection-certificate
+          path: |
+            problems/wang-yang-lu-even-blowup-inversion/sims/residual214.tsv
+            problems/wang-yang-lu-even-blowup-inversion/sims/projection-results.tsv
+          if-no-files-found: warn
