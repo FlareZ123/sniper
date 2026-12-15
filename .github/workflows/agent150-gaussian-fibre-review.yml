@@ -7,6 +7,7 @@ on:
     paths:
       - 'problems/gaussian-visibility-gradient-law/sims/test_fibre_bound_agent150.py'
       - 'problems/gaussian-visibility-gradient-law/sims/check_full_rank_covariance_agent150.py'
+      - 'problems/awan-sumset-popularity/sims/check_awan_curvature_agent150.py'
       - '.github/workflows/agent150-gaussian-fibre-review.yml'
 
 permissions:
@@ -24,3 +25,5 @@ jobs:
         run: python problems/gaussian-visibility-gradient-law/sims/test_fibre_bound_agent150.py
       - name: Check Gaussian covariance with rational intervals
         run: python problems/gaussian-visibility-gradient-law/sims/check_full_rank_covariance_agent150.py
+      - name: Check quartic curvature constants with rational arithmetic
+        run: python problems/awan-sumset-popularity/sims/check_awan_curvature_agent150.py
