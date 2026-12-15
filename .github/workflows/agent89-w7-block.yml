@@ -1,0 +1,129 @@
+name: Agent89 W7 rectangle and multiworld block certificates
+on:
+  push:
+    branches: [ci/agent89]
+    paths:
+      - '.github/workflows/agent89-w7-block.yml'
+      - 'problems/proper-hat-guessing-wheels/sims/w7_block_cnf_agent89.py'
+      - 'problems/proper-hat-guessing-wheels/sims/adjacent_rectangle_agent89.cpp'
+permissions:
+  contents: read
+concurrency:
+  group: w7-block-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  rectangle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay local exhaustive obstruction
+        run: |
+          set -euxo pipefail
+          g++ -O3 -std=c++20 problems/proper-hat-guessing-wheels/sims/adjacent_rectangle_agent89.cpp -o /tmp/rectangle
+          /tmp/rectangle
+      - name: Install checksum-pinned Lean and CaDiCaL
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          git clone --depth 1 --branch rel-2.1.2 https://github.com/arminbiere/cadical.git "$RUNNER_TEMP/cadical"
+          test "$(git -C "$RUNNER_TEMP/cadical" rev-parse --short HEAD)" = "3ff42f0"
+          cd "$RUNNER_TEMP/cadical"
+          ./configure
+          make -j2
+          echo "$PWD/build" >> "$GITHUB_PATH"
+      - name: Independently refute three rectangle relaxations
+        run: |
+          set -euxo pipefail
+          SRC="$GITHUB_WORKSPACE/problems/proper-hat-guessing-wheels/sims"
+          mkdir -p "$RUNNER_TEMP/rectangles"
+          cd "$RUNNER_TEMP/rectangles"
+          for case in rectangle-2 rectangle-3 rectangle-4; do
+            python "$SRC/w7_block_cnf_agent89.py" "$case" "$case.cnf"
+            rc=0
+            timeout 300 cadical --lrat --no-binary --seed=8901 "$case.cnf" "$case.lrat" > "$case.log" 2>&1 || rc=$?
+            test "$rc" = 20
+            lean --trust=0 --error=hasSorry -DwarningAsError=true --run "$SRC/CheckLRAT54.lean" "$case.cnf" "$case.lrat" | tee "$case.lean.log"
+            grep -q 'LRAT ACCEPT' "$case.lean.log"
+            sha256sum "$case.cnf" "$case.lrat"
+            gzip "$case.lrat"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rectangle-certificates
+          path: ${{ runner.temp }}/rectangles/
+  quadruples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        group: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install checksum-pinned Lean and CaDiCaL
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          git clone --depth 1 --branch rel-2.1.2 https://github.com/arminbiere/cadical.git "$RUNNER_TEMP/cadical"
+          test "$(git -C "$RUNNER_TEMP/cadical" rev-parse --short HEAD)" = "3ff42f0"
+          cd "$RUNNER_TEMP/cadical"
+          ./configure
+          make -j2
+          echo "$PWD/build" >> "$GITHUB_PATH"
+      - name: Decide four-world projections of the equality profiles
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euxo pipefail
+          SRC="$GITHUB_WORKSPACE/problems/proper-hat-guessing-wheels/sims"
+          mkdir -p "$RUNNER_TEMP/quadruples"
+          cd "$RUNNER_TEMP/quadruples"
+          python - <<'PY' > cases.txt
+          from itertools import combinations_with_replacement
+          first=[(0,3,6,12),(0,3,6,24),(0,3,6,48),(0,3,6,96),(0,3,12,48)]
+          second=[(1,2,a,b) for a,b in combinations_with_replacement((6,12,24,48,65,68,96),2) if (a,b)!=(65,65)]
+          for t in first+second: print('-'.join(f'{x:03d}' for x in t))
+          PY
+          mapfile -t all < cases.txt
+          for ((i=GROUP;i<${#all[@]};i+=8)); do
+            case="${all[i]}"
+            python "$SRC/w7_block_cnf_agent89.py" "$case" "$case.cnf"
+            rc=0
+            timeout 240 cadical --lrat --no-binary --seed=8901 "$case.cnf" "$case.lrat" > "$case.log" 2>&1 || rc=$?
+            if [[ "$rc" == 20 ]]; then
+              lean --trust=0 --error=hasSorry -DwarningAsError=true --run "$SRC/CheckLRAT54.lean" "$case.cnf" "$case.lrat" | tee "$case.lean.log"
+              grep -q 'LRAT ACCEPT' "$case.lean.log"
+              echo "$case UNSAT LRAT_ACCEPT" | tee -a summary.txt
+              sha256sum "$case.cnf" "$case.lrat" >> hashes.txt
+              gzip "$case.lrat"
+            elif [[ "$rc" == 10 ]]; then
+              python "$SRC/w7_block_cnf_agent89.py" "$case" "$case.cnf" --verify "$case.log" "$case.model.json"
+              echo "$case SAT LITERAL_VERIFIED" | tee -a summary.txt
+              rm -f "$case.lrat"
+            elif [[ "$rc" == 124 ]]; then
+              echo "$case UNKNOWN TIMEOUT" | tee -a summary.txt
+              rm -f "$case.lrat"
+            else
+              echo "$case ERROR $rc" | tee -a summary.txt
+              exit "$rc"
+            fi
+          done
+          cat summary.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quadruple-certificates-${{ matrix.group }}
+          path: ${{ runner.temp }}/quadruples/
