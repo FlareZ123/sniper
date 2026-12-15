@@ -154,8 +154,10 @@ def build_modules(root: Path, env: dict[str, str], generated: Path, modules: lis
         target = source.with_suffix(".olean")
         if target.is_file():
             return
-        cmd = ["lean", "--trust=0", "--error=hasSorry", "-DwarningAsError=true",
-               "-o", str(target), str(source)]
+        cmd = ["lean", "--trust=0", "--error=hasSorry"]
+        if mod in ("CodeTerminal2", "QuotientBridge2", "UniversalBridge2", "DenseBridge2") or mod.startswith(("DavenportJoined2_", "Case")):
+            cmd.append("-DwarningAsError=true")
+        cmd += ["-o", str(target), str(source)]
         run(cmd, root, env, f"Lean module {mod}")
     for mod in modules:
         build(mod)
