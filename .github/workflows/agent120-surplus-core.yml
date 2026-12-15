@@ -1,0 +1,42 @@
+name: Agent120 surplus-sensitive core
+on:
+  push:
+    branches: [ci/agent120]
+    paths:
+      - 'problems/finite-induced-saturation-flip/sims/SurplusCore120.lean'
+      - 'problems/finite-induced-saturation-flip/sims/p3_surplus_core120.py'
+      - '.github/workflows/agent120-surplus-core.yml'
+      - '.github/actions/setup-pinned-lean/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/finite-induced-saturation-flip/sims/SurplusCore120.lean
+            problems/finite-induced-saturation-flip/sims/p3_surplus_core120.py
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Confirm exact sources
+        shell: bash
+        run: |
+          test "$(git hash-object 'problems/finite-induced-saturation-flip/sims/SurplusCore120.lean')" = a9d1b2ab3edb81cca5379bdd642e2b2272445c29
+          test "$(git hash-object 'problems/finite-induced-saturation-flip/sims/p3_surplus_core120.py')" = 2e033083ea34e58eaee87828218cb4dbf71de361
+      - name: Exact finite diagnostics
+        run: python3 'problems/finite-induced-saturation-flip/sims/p3_surplus_core120.py'
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Elaborate and independently replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean --version
+          cp 'problems/finite-induced-saturation-flip/sims/SurplusCore120.lean' /tmp/SurplusCore120.lean
+          cd /tmp
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o SurplusCore120.olean SurplusCore120.lean | tee axioms.txt
+          test "$(grep -c 'depends on axioms:' axioms.txt)" = 5
+          if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' axioms.txt; then exit 1; fi
+          LEAN_PATH=/tmp leanchecker --verbose SurplusCore120
