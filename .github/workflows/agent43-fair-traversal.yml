@@ -56,6 +56,9 @@ jobs:
               "A4FairTraversal43.edge_list_exact",
               "A4FairTraversal43.all_36_paths_hamiltonian",
               "A4FairTraversal43.every_edge_occurs_22_times",
+              "A4FairTraversal43.edge_list2_exact",
+              "A4FairTraversal43.all_24_paths2_hamiltonian",
+              "A4FairTraversal43.every_edge2_occurs_11_times",
           ]
           for name in expected:
               line = next((x for x in text.splitlines() if name in x), None)
