@@ -9,6 +9,7 @@ on:
       - 'problems/bivector-cross-product-spectrum/sims/bv10_cartan_agent34.py'
       - 'problems/bivector-cross-product-spectrum/sims/bv10_cartan_independent34.py'
       - 'problems/bivector-cross-product-spectrum/sims/bvcp11_cyclic_extension_agent34.py'
+      - 'problems/bivector-cross-product-spectrum/sims/so5_cartan_comass_agent34.py'
       - 'problems/bivector-cross-product-spectrum/sims/BV10Cartan.lean'
       - 'problems/bivector-cross-product-spectrum/sims/BVCPComass34.lean'
       - '.github/actions/setup-pinned-lean/**'
@@ -45,6 +46,13 @@ jobs:
           grep -F 'PASS: cyclic 10_3 beta is balanced' cyclic-11.log
           grep -F 'ranks modulo 1009, 65521, 1000003 are all 209' cyclic-11.log
           grep -F 'CONCLUSION: this balanced trivector has no BVCP 4-form extension to R^11' cyclic-11.log
+      - name: Check so(5) Cartan contraction comass obstruction
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 problems/bivector-cross-product-spectrum/sims/so5_cartan_comass_agent34.py | tee so5-cartan.log
+          grep -F 'PASS: so(5) Cartan 3-form has contraction Gram 3I' so5-cartan.log
+          grep -F 'CONCLUSION: the so(5) Cartan contraction cannot extend to an 11D BVCP' so5-cartan.log
       - uses: ./.github/actions/setup-pinned-lean
       - name: Kernel-check exact finite rank and identity certificates
         shell: bash
