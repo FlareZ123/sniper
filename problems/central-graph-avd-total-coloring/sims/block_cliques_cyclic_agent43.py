@@ -3,6 +3,7 @@
 For odd q, color K_q by c(i,j)=i+j (mod q). Row i omits 2i.
 Deleting vertex 0 and using vertex 1 as the anchor leaves an even-clique
 attachment whose row u (2 <= u < q) omits exactly u and 2u.
+The doubling map is injective exactly for odd q; for even q, 0 and q/2 collide.
 """
 
 def check_odd_order(q):
