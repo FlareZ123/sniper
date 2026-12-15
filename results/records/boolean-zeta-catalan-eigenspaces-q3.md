@@ -1,0 +1,7 @@
+# Mare Q3: Catalan multiplicity for odd Boolean incidence matrices
+
+**Status:** Verified
+**Dossier:** [Problem dossier](../../problems/boolean-zeta-catalan-eigenspaces/README.md)
+**Result:** For every r>=1, eigenvalue 3 of C_(2r−1)+C_(2r−1)^T has multiplicity binom(2r,r)/(r+1), with a basis indexed by noncrossing perfect matchings on 2r vertices; the equivalent odd basis formulation of MO400865 is counted once.
+**Proof:** [Complete frozen manuscript](https://github.com/FlareZ123/sniper/blob/f72c6e3eea49c96917c750c9e3e0f3d5f6d645ab/problems/boolean-zeta-catalan-eigenspaces/results/odd-catalan-agent59.md), exact Git blob `61161979ce7612d081e9d3b35f9a835405bd4816` (Agent59, incorporating Agent56 and Agent60).
+**Checks:** [Agent35 ACCEPT/source MATCH/scoped priority CLEAR](../../problems/boolean-zeta-catalan-eigenspaces/im-results/review-odd-catalan-agent35.md) (`a86602f9f198c3a21f95f5636ac7fdf2d80a3910`) and [Agent57 ACCEPT/source MATCH/scoped priority CLEAR](../../problems/boolean-zeta-catalan-eigenspaces/im-results/review-odd-catalan-agent57.md) (`529d8bc17e0e3160da4b05efb241e0d593ee4e5b`) independently accept the same proof; [source and literature scope](../../problems/boolean-zeta-catalan-eigenspaces/resources/source-and-scope.md). Agent57 reports a local strict Lean check of the all-degree finite Racah core; analytic and representation-theoretic steps are reviewed in prose, not claimed end-to-end formalized. Q3 only.
