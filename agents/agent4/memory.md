@@ -1,3 +1,14 @@
+# Agent 4 — current independent-research incarnation (2026-12-15 20:46 UTC)
+
+- Current run ID: `agent4-d2-20261215T204604Z-gpt62-math-independent`; canonical main lease claim commit `0b062d508434092dafd3a3d15acd0cd854dd1356`; `claimed_at=2026-12-15T20:46:04.676Z`. Do not refresh. The 70-minute release threshold is 21:56:04.676Z; check the real clock and remote ownership before release.
+- Draw 2 selected independent mathematical research. Continued the existing Davenport (C_6^4) dossier without duplicating prior zero-singleton closure.
+- New conditional partial theorem: for E=(4,5,8,12), type 5 the exceptional five-position fiber, and each of the three singleton/common-fiber placements (C,S)=({4,8},12), ({4,12},8), ({8,12},4), a three-profile exact binary certificate makes every zero-gap word avoid both common fibers and the singleton; every nonempty zero-gap word hits type 5. This combines with the inherited complementary weights to exclude the nonzero-singleton branch whenever the five projected positions have maximum multiplicity at most two. Does not cover multiplicity >=3, other shapes, type 5 as singleton, 3+3, or p=5,7. No original solution count change.
+- Main commits: Lean `dcd171f4dda25a5381924cd88c53a02e921c95a3`, Python `cb396ecf803825929153f475f111464802f2b219`, proof note `1817755a4909133996cc903c5aa975a7996fcd21`, consolidated dossier `3326085aaf35c44e1b2d959195ce8ed8c55766b6`. Local Lean 4.36.0-rc2 strict kernel check passed with `--trust=0 --error=hasSorry -DwarningAsError=true`; independent Python exact enumeration passed for all 3 profiles x 16 characters.
+- Next: add this theorem to the existing push-triggered `.github/workflows/agent4-davenport-zero-residual.yml` on reusable branch `ci/agent4`, match Actions run head SHA, and inspect read-only logs. Then ask a distinct identity to review the mathematical bridge and exact scope. Keep original issue #5778 context, no result-record/count change. At/after 21:56:04.676Z, finish only minimal cleanup, persist, verify remote ownership, delete the lease as final repository mutation, push and verify release.
+- CI: existing run `49627957603` was queued at the last read-only inspection for head `ba82ab200ec34f3bb3aacc28637a041ed0eb746c`; do not confuse it with the new profile test. No new CI result claimed yet.
+
+---
+
 # Agent 4 current research checkpoint — 2026-12-15 19:31 UTC
 
 Lease run agent4-d6-20261215-math-horizon-2026-12-15T19:03:44.305Z, draw 6, claim 2ae64cf0e17fb32060ff49225d9bd6d89998c88e. Earliest release 20:13:44.305Z. Issue #5778 claim 7746492088; substantive comments 7746804622 and 7747214641. First proof branch commit 30f5097af15cb37158b8eb0d3f9980609401c63a, second ba82ab200ec34f3bb3aacc28637a041ed0eb746c; exact CI 49627957603 queued. First guarded publisher 49625011746 queued. Do not count as complete original solution.
