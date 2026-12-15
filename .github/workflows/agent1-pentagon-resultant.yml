@@ -1,0 +1,111 @@
+name: Agent 1 pentagon resultant and composed residual proof
+on:
+  push:
+    branches: [ci/agent1]
+    paths:
+      - '.github/workflows/agent1-pentagon-resultant.yml'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/PentResultant1.lean'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_resultant1.inc'
+permissions:
+  contents: read
+jobs:
+  scalar-and-double:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: control
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/nandakumar-enclosing-triangle-multiplicity/sims/PentResultant1.lean
+      - uses: actions/checkout@v4
+        with:
+          ref: f947ac188327f17feb401d4dd8d5bd17abf0519a
+          path: frozen
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/setup-pinned-lean/action.yml
+            /problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_complement_agent30.py
+            /problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_far_cert_agent26.py
+            /problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_pentagon7.py
+      - uses: ./frozen/.github/actions/setup-pinned-lean
+      - name: Pinned inputs and strict Lean algebra
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C frozen rev-parse HEAD)" = "f947ac188327f17feb401d4dd8d5bd17abf0519a"
+          test "$(git hash-object control/problems/nandakumar-enclosing-triangle-multiplicity/sims/PentResultant1.lean)" = c27d542f7dcb7813fd94ad34dbd291ccf39df514
+          test "$(git hash-object frozen/problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_complement_agent30.py)" = aafafe9b4b7305dff7c2e8cc862afa4c743351f7
+          test "$(git hash-object frozen/problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_far_cert_agent26.py)" = 51dc765cad7e79e8c2d8dbb03c44942e32a15128
+          test "$(git hash-object frozen/problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_pentagon7.py)" = abef79913bef84a1987263c3624dd15791a63160
+          cd control/problems/nandakumar-enclosing-triangle-multiplicity/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o PentResultant1.olean PentResultant1.lean | tee /tmp/lean-resultant.log
+          test "$(grep -c 'depends on axioms:' /tmp/lean-resultant.log)" = 11
+          ! grep -q sorryAx /tmp/lean-resultant.log
+          LEAN_PATH="$PWD" leanchecker --verbose PentResultant1
+      - name: Exact attainment, shared-far and double residual
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd frozen/problems/nandakumar-enclosing-triangle-multiplicity/sims
+          python -u perimeter_pentagon7.py
+          python -u pentagon_far_cert_agent26.py | tee /tmp/far.log
+          grep -q CERTIFIED /tmp/far.log
+          python -u pentagon_complement_agent30.py --mode double | tee /tmp/double.log
+          grep -q CERTIFIED /tmp/double.log
+  singleton:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: control
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_resultant1.inc
+      - uses: actions/checkout@v4
+        with:
+          ref: f947ac188327f17feb401d4dd8d5bd17abf0519a
+          path: frozen
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_cover30.cpp
+      - name: Build exact independent additional rejection predicates
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C frozen rev-parse HEAD)" = "f947ac188327f17feb401d4dd8d5bd17abf0519a"
+          test "$(git hash-object frozen/problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_cover30.cpp)" = 00d70344a2b25d1d40ea8be6ecc7ee87afdf0d3d
+          test "$(git hash-object control/problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_resultant1.inc)" = c9e93768c77faa10c88c1a33ddca2692ef26567d
+          python - <<'PY'
+          from pathlib import Path
+          s=Path("frozen/problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_cover30.cpp").read_text()
+          inc=Path("control/problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_resultant1.inc").read_text()
+          key="bool trunc_excluded(Trunc g){"
+          assert s.count(key)==1
+          s=s.replace(key,inc+key+"\n try {if(trunc_resultant(g))return true;}catch(Split const&){}")
+          Path("/tmp/cover1.cpp").write_text(s)
+          PY
+          test "$(git hash-object /tmp/cover1.cpp)" = e5e5c64e35fb47a95fed1f7827c472ebcb0f4458
+          if ! test -f /usr/include/boost/multiprecision/cpp_int.hpp; then
+            sudo apt-get update
+            sudo apt-get install -y libboost-dev
+          fi
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all /tmp/cover1.cpp -o /tmp/cover1
+      - name: Complete every assigned strip
+        shell: bash
+        run: |
+          set -euo pipefail
+          for shard in $(seq ${{ matrix.group }} 4 63); do
+            /tmp/cover1 64 "$shard" | tee "/tmp/strip-$shard.log"
+            grep -q "^CERTIFIED shard=$shard/64 single " "/tmp/strip-$shard.log"
+          done
