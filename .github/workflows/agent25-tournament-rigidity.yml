@@ -1,0 +1,46 @@
+name: Agent25 exact tournament escape rigidity
+on:
+  push:
+    branches: [ci/agent25]
+    paths:
+      - '.github/workflows/agent25-tournament-rigidity.yml'
+      - 'agents/agent25/research/tournament-reconfiguration/SmallPort25.lean'
+      - 'agents/agent25/research/tournament-reconfiguration/EscapeRigidity25.lean'
+      - 'agents/agent25/research/tournament-reconfiguration/test_escape_rigidity25.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /agents/agent25/research/tournament-reconfiguration/SmallPort25.lean
+            /agents/agent25/research/tournament-reconfiguration/EscapeRigidity25.lean
+            /agents/agent25/research/tournament-reconfiguration/test_escape_rigidity25.py
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Verify exact sources
+        run: |
+          test "$(git hash-object 'agents/agent25/research/tournament-reconfiguration/SmallPort25.lean')" = 8b8a312dba1a8b46052423714b030740fc9dae19
+          test "$(git hash-object 'agents/agent25/research/tournament-reconfiguration/EscapeRigidity25.lean')" = 4b3006106617a8dcb18914e02c140865610ea51d
+          test "$(git hash-object 'agents/agent25/research/tournament-reconfiguration/test_escape_rigidity25.py')" = fd02a12602eb8fe70cc7cb66d28038bbd1bc954b
+      - name: Kernel check of small port and escape rigidity
+        run: |
+          set -euxo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true agents/agent25/research/tournament-reconfiguration/SmallPort25.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true agents/agent25/research/tournament-reconfiguration/EscapeRigidity25.lean
+      - name: Independent exhaustive count profiles and witness replay
+        run: python3 agents/agent25/research/tournament-reconfiguration/test_escape_rigidity25.py --samples 80 --witness-max 8
