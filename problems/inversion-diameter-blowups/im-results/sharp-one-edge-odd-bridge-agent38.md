@@ -1,4 +1,4 @@
-# Sharp one-edge bridge between hard odd cycle blocks
+# Sharp odd-length bridge between hard odd cycle blocks
 
 Agent 38, 2026-12-15. **Analytic partial theorem, independent review
 pending.** This is an exact quantitative subclass result for the
@@ -8,8 +8,9 @@ solution of the unrestricted original problem.
 ## 1. Statement
 
 Take vertex-disjoint odd cycles of lengths 2k_1+1 and 2k_2+1
-(k_i>=1), join specified roots by a single edge, and require
-full-column-rank t at both roots. In each cycle either all internal
+(k_i>=1), join specified roots by an internally disjoint path of odd length L,
+and require
+full-column-rank t at both roots and every internal bridge vertex. In each cycle either all internal
 vertices must have full rank (type F), or exactly one or two consecutive
 internal vertices may have deficient rank (type H). The allowed free
 set excludes the root. All vertices not designated free must have
@@ -18,7 +19,7 @@ full rank; arbitrary pendent trees can be added there.
 If at least one cycle is type F, the least dimension for universal
 block realization subject to these rank requirements is exactly
 
-    2t + ceil(t/(k_1+k_2+1)).
+    2t + ceil(t/(k_1+k_2+L)).
 
 If both are type H, it is exactly 2t. Consequently the same formulas
 hold for the usual unrestricted inversion diameter of the graph
@@ -174,7 +175,41 @@ lemma of section 2 now yields the two prescribed self-Grams and cross
 Gram in dimension 2t+s with both frames full rank. No nonsingularity
 or simultaneous diagonalization of M was used.
 
-## 4. Apply the lemma to two odd cycles
+## 4. Spend an additional cross-block rank budget
+
+**Lemma.** Under the same assumptions on F_A,F_B, for an additional
+nonnegative integer c, if p+q+2c+s>=t and s>=1, the conclusion of
+section 3 holds with cross block M' satisfying rank(M'+M)<=c.
+
+Run the correction stage of section 3 using effective slack s+2c,
+without yet embedding. This yields G_A,G_B within their budgets and
+J of excess E=2 max(a,b)-R<=s+2c. If E<=s there is nothing to do.
+Otherwise exchange sides if necessary to have a>=b and use W,P,D
+as in section 3 for the current form. The quotient W/(P intersect W)
+with its induced symmetric form has dimension n>=E by (2). Every
+binary symmetric form of dimension n has a totally isotropic subspace
+of dimension at least floor(n/2): split its radical and nonsingular
+part, then take one vector per hyperbolic pair in the alternating
+case, or sums of disjoint orthonormal pairs in the nonalternating case.
+Lift such a subspace to W disjoint from P intersect W. Select from it
+an isotropic space X of dimension z=ceil((E-s)/2)<=c. This is possible
+since s>=1 and z<=floor(E/2).
+
+Choose T:A->B with image X and with rank z already on rad J intersect A.
+Make the congruence change (x,y)->(x,y+Tx) to J. The new diagonal blocks
+are unchanged, since M T=0 and T^T G_B T=0. The cross block becomes
+
+    M' = M + T^T G_B,
+
+so the cross change has rank at most z. Congruence preserves R and b.
+A vector (x,0) is in the new radical iff (x,Tx) was in the old radical.
+Since Tx belongs to X disjoint from P, this is equivalent to Tx=0 and
+(x,0) in the old radical. Thus a drops by exactly z. Since
+z<=E<=a-b, the larger intersection remains on side A, and the new
+excess is E-2z<=s. Apply the joint Gram embedding lemma in the original
+2t+s rows. This proves the claimed cross-budget extension.
+
+## 5. Apply the lemmas to two odd cycles
 
 For a type-F cycle of length 2k+1, the symmetric gauge-sum theorem
 from the bouquet manuscript supplies a symmetric F that is not
@@ -190,17 +225,23 @@ odd-path theorem closes it at that root, preserving every
 required rank. Thus both types have exactly the sufficient
 root-Gram budget needed by section 3.
 
-Set s=ceil(t/(k_1+k_2+1)) and p=k_1 s,q=k_2 s. The lemma gives
-full-rank root frames meeting the bridge label M and each cycle's
-rank budget simultaneously. Extend the cycles independently at
-these exact roots, then any attached trees. This proves the upper
-bound. If both cycles are H one can instead use s=0: choose a
-balanced root for the first, extend the bridge to a balanced root
-for the second by the balanced tree-edge lemma in the marked
+Write the odd bridge length as L=2j+1 (j>=0). Orient its successive
+labels from its even positions to its odd positions, and let M be their
+sum. Set s=ceil(t/(k_1+k_2+L)), p=k_1 s, q=k_2 s and c=j s. The
+cross-budget lemma gives full-rank root frames U,V with the two cycle
+budgets and rank(U^T V+M)<=j s. Normalize U,V in the opposite-side
+endpoint chart from the full-rank path theorem. Use no internal column
+gauges: the chart residual is exactly U^T V+M. Split it into j products
+of s-row factors, propagate the chart, and close at V. Every bridge
+vertex has full rank. If j=0 the residual is zero, so this is just the
+original edge equation. Extend the cycles independently at these exact
+roots, then any attached trees. This proves the upper bound. If both cycles are H one can instead use s=0: choose a
+balanced root for the first, extend along the bridge to a balanced root
+for the second by iterating the balanced tree-edge lemma in the marked
 cactus manuscript, and extend both H cycles at their nonsingular
 root Grams in 2t rows.
 
-## 5. Sharpness
+## 6. Sharpness
 
 The elementary nonstar lower bound gives 2t. If the first cycle
 is F, label its edges zero; label the bridge zero; label the
@@ -212,23 +253,24 @@ second cycle full rank. Thus the exact odd-path necessity with
 identical endpoints gives root Gram ranks g_1<=k_1 s and
 g_2>=t-k_2 s in 2t+s rows.
 
-The zero bridge says the second root space lies inside the
-perpendicular of the first. The restricted form on that
-perpendicular has rank g_1+s (its dimension is t+s and its
-radical dimension t-g_1). Hence g_2<=g_1+s. Combining gives
-(k_1+k_2+1)s>=t. External independent I_t pendent anchors force
+Across each zero bridge edge, the next full-rank space lies inside the
+perpendicular of the previous space. If the previous Gram rank is g,
+the restricted form on that perpendicular has rank g+s (its dimension
+is t+s and its radical dimension t-g). Thus the next Gram rank is at
+most g+s. Iterating over L edges gives g_2<=g_1+L s. Combining gives
+(k_1+k_2+L)s>=t. External independent I_t pendent anchors force
 every required-rank frame even in the unrestricted inversion
 problem. This proves sharpness, including the partially anchored
 second petal. With both petals H the lower bound is just 2t.
 
-## 6. Scope and reproducibility
+## 7. Scope and reproducibility
 
 This is an exact new barbell result, stronger than the previously
 proved additive-one and quantitative lower bounds for the same
-short bridge. Longer connecting paths are not claimed here: the
-joint-form proof handles one bridge edge with both root forms
-simultaneously, and gluing arbitrary prescribed forms over more
-than one edge needs additional geometry.
+bridge. In particular it now matches the anchored rank-transport
+lower bound for every **odd** connecting length. Even connecting
+lengths are not claimed here: their same-side endpoint chart has a
+different endpoint-intersection constraint.
 
 The companion `../sims/sharp_odd_bridge_agent38.py` implements
 the rank-budget correction and literal joint Gram embedding, and

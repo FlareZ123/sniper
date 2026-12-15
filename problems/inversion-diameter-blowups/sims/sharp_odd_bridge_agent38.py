@@ -4,7 +4,7 @@ from fixed_endpoint_paths_agent38 import (
     add,mv,mul,tr,dot,diag,rank,kernel,extend,basis,inv,from_basis,
     split,chart,verify,mats,randmat,rng,rndgl)
 from bouquet_symmetrization_agent38 import (
-    symmetric,form_diag,form_basis,symmetrize,ambient_chart)
+    symmetric,form_diag,form_basis,symmetrize,ambient_chart,common_complement)
 from rank_free_paths_agent38 import free_B,verify as verify_free
 from itertools import product
 
@@ -75,6 +75,58 @@ def perturb(A,M,B,p,q,s):
     a,b,R=stats(joint(A,M,B))
     assert 2*max(a,b)-R<=s,(t,p,q,s,a,b,R)
     return A,B
+
+def cross_budget(A,M,B,p,q,c,s):
+    t=len(A);origM=M
+    A,B=perturb(A,M,B,p,q,s+2*c)
+    J=joint(A,M,B);a,b,R=stats(J)
+    if a<b:
+        # Apply the shear to the other side, then transpose back.
+        B,Mt,A=shear(B,tr(M,t),A,c,s)
+        M=tr(Mt,t)
+    else:A,M,B=shear(A,M,B,c,s)
+    assert rank(add(M,origM))<=c
+    return A,M,B
+
+def shear(A,M,B,c,s):
+    t=len(A);J=joint(A,M,B);a,b,R=stats(J);E=2*a-R
+    assert a>=b and E<=s+2*c
+    if E<=s:return A,M,B
+    z=(E-s+1)//2
+    W=kernel(M);P=basis(tuple(x>>t for x in kernel(J)))
+    Pw=inter(P,W);W0=extend(Pw,W)
+    Q,_,h,nonalt=form_basis(dot(W0,mul(B,W0)))
+    H=mul(W0,Q[:h]);D=mul(W0,Q[h:])
+    if nonalt:X0=tuple(H[i]^H[i+1] for i in range(0,h-1,2))+D
+    else:X0=H[::2]+D
+    X=X0[:z];assert len(X)==z and not any(dot(X,mul(B,X)))
+    KA=kernel(J[:t]);dom=KA+extend(KA,diag(t,t))
+    T=from_basis(dom,X+(0,)*(t-z))
+    assert not any(mul(M,T)) and not any(dot(T,mul(B,T)))
+    M1=add(M,dot(T,B))
+    a1,b1,R1=stats(joint(A,M1,B))
+    assert (a1,b1,R1)==(a-z,b,R)
+    assert 2*max(a1,b1)-R1<=s
+    return A,M1,B
+
+def ambient_between(U,V,s):
+    t=len(U);d=2*t+s
+    K=kernel(dot(V,diag(d,d)))
+    L=U+extend(U,diag(d,d))[:s]
+    W=common_complement(L,K,d);W=mul(W,inv(dot(V,W)))
+    T=U+W+extend(U+W,K)
+    assert rank(T)==d
+    return T
+
+def bridge_path(C,D,U,V,s):
+    t=len(U);j=len(D);G=dot(U,V)
+    if not j:
+        assert C==[G];return
+    H=add(G,*(C+D))
+    AA,BB=chart(C,D,split(H,j,s),t,True,G,(0,)*t)
+    T=ambient_between(U,V,s)
+    AA=[mul(T,x) for x in AA];BB=[mul(tr(inv(T),2*t+s),x) for x in BB]
+    verify(AA,BB,C,D,t);assert AA[0]==U and BB[-1]==V
 
 def embed_pair(A,M,B,s):
     t=len(A);J=joint(A,M,B);a,b,R=stats(J)
@@ -152,18 +204,33 @@ def seeded():
         GA,GB=perturb(A,M,B,p,q,s);embed_pair(GA,M,GB,s);count+=1
     return count
 
+def seeded_cross():
+    count=0
+    for i in range(1400):
+        t=rng.randrange(1,23);s=rng.randrange(1,t+1)
+        p,q=rng.randrange(t+1),rng.randrange(t+1);c=max(0,(t-p-q-s+1)//2)
+        A,B=sym_rand(t),sym_rand(t);M=randmat(t)
+        if i%3==0:M=(0,)*t
+        if i%7==0:A=(0,)*t;B=pull(diag(t,t),rndgl(t));p=q=0;c=(t-s+1)//2
+        GA,M1,GB=cross_budget(A,M,B,p,q,c,s)
+        assert rank(add(A,GA))<=p and rank(add(B,GB))<=q
+        embed_pair(GA,M1,GB,s);count+=1
+    return count
+
 def barbells():
     count=0
     for i in range(480):
         t=rng.randrange(2,18);k1,k2=rng.randrange(1,8),rng.randrange(1,8)
-        s=(t+k1+k2)//(k1+k2+1)
+        j=rng.randrange(5);L=2*j+1;s=(t+k1+k2+L-1)//(k1+k2+L)
         C1=[randmat(t) for _ in range(k1+1)];D1=[randmat(t) for _ in range(k1)]
         C2=[randmat(t) for _ in range(k2+1)];D2=[randmat(t) for _ in range(k2)]
         R1=symmetrize(C1[0],add(*(C1[1:-1]+D1)),C1[-1])
         R2=symmetrize(C2[0],add(*(C2[1:-1]+D2)),C2[-1])
-        partial=i%2==0;M=randmat(t)
-        A,B=perturb(R1[2],M,diag(t,t) if partial else R2[2],k1*s,k2*s,s)
-        U,V=embed_pair(A,M,B,s)
+        partial=i%2==0;C3=[randmat(t) for _ in range(j+1)];D3=[randmat(t) for _ in range(j)]
+        M=add(*(C3+D3))
+        A,M1,B=cross_budget(R1[2],M,diag(t,t) if partial else R2[2],k1*s,k2*s,j*s,s)
+        U,V=embed_pair(A,M1,B,s)
+        bridge_path(C3,D3,U,V,s)
         full_pet(C1,D1,R1,U,s)
         if partial:partial_pet(C2,D2,V,s)
         else:full_pet(C2,D2,R2,V,s)
@@ -173,5 +240,6 @@ def barbells():
 if __name__=="__main__":
     print("exhaustive joint forms and budgets",exhaustive(),flush=True)
     print("seeded joint forms and budgets",seeded(),flush=True)
-    print("literal anchored full/partial odd barbells",barbells(),flush=True)
+    print("seeded cross-budget forms",seeded_cross(),flush=True)
+    print("literal anchored full/partial odd-length barbells",barbells(),flush=True)
     print("SHARP ODD BRIDGE CERTIFICATES PASS",flush=True)
