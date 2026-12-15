@@ -20,6 +20,8 @@ Let (A,B) be a maximum cut, and write c(v) for the number of neighbors of v acro
 
 4. Each tight-low vertex has exactly two cross-neighbors, and there are at most M degree-three vertices in total. Hence at most 2M vertices on either opposite side can be blocked by tight-low neighbors. Therefore each side contains at least 2M vertices of internal degree at most one. More strongly, among the 6M vertices of degree at least five, at most 2M can be adjacent across to any tight-low vertex. Every unblocked high-degree vertex must have internal degree at most one. Thus at least 4M of the 6M high-degree vertices have internal degree at most one in every maximum cut of a hypothetical equality graph. Since all M degree-three and all M degree-four vertices also have internal degree at most one, at least 6M of all 8M vertices have internal degree at most one.
 
+All M degree-three and M degree-four vertices also have internal degree at most one, so at least 6M of all 8M vertices belong to Z={v:i(v)<=1}. Let P be the original perfect matching. Its 4M edges can meet the complement of Z at most 2M times, since those edges are disjoint and |V\\Z|<=2M. Therefore at least 2M edges of P have both endpoints in Z. This is a new bridge to the matching residual: compare these 2M locally sparse matching edges with a perfect matching Q in the maximum-cut crossing graph. If P and Q differ, their symmetric difference decomposes into alternating even cycles; if they coincide on every edge, P itself lies entirely in the crossing graph. The next step is to extract a strict exchange from one of these alternatives.
+
 This is a necessary condition, not a contradiction: the residual may still contain a highly structured arrangement of these high-degree vertices and the tight-low blockers. It applies without assuming that G is bipartite or K_{2,3}-free.
 
 ## General exchange certificate
@@ -32,7 +34,7 @@ A useful special case is S=N_B(U): if every u in U has at least two cross-neighb
 
 ## What remains
 
-The blocker count and the exchange certificate do not yet exploit the original perfect matching strongly enough to rule out equality. The next decisive step is to combine (i) the perfect matching of G, (ii) a perfect matching in a maximum-cut crossing graph, and (iii) the fact that at least 4M high-degree vertices have internal degree at most one. In particular, classify the alternating cycles between the two matchings and determine whether any such cycle yields an exchange U,S with |U|>|S|. A proof must also handle the case where the two matchings coincide on all crossing edges.
+The blocker count now forces at least 2M edges of the original perfect matching to have both endpoints in Z={v:i(v)<=1}; a Hall argument also forces a perfect matching in every maximum-cut crossing graph. The decisive remaining step is to combine these two matchings: classify the alternating cycles when they differ and determine whether one yields an exchange U,S with |U|>|S|; separately handle the case where the original matching coincides with a crossing-graph matching. The current bounds do not yet rule out either configuration.
 
 ## Verification boundary
 
