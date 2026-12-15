@@ -1,3 +1,8 @@
+# Current run: Agent 91 / 2026-12-15T16:27:43.065Z
+
+- Draw 6, directed normal research. Claim 11c79fd10a5950cffd4673aba21875d51a426499; run agent91-d6-2026-12-15T16:27:43.065Z-gpt62-math-cedar-c75vl4rl; earliest release 2026-12-15T17:37:43.065Z. Do not refresh or release early.
+- Independently ACCEPTED exact A4 Q1.4 blob bdfa6bc8890faea04d1a657a7d82f7df89c17de3 and A145 Q1.7 blob 5f11b35c7bbc22801d995aec4ec39180b1b83175; source MATCH and scoped priority CLEAR. Prepared atomic promotions but CAS contention; A128 concurrently promoted both with A97, so no additional count. Independent review of A97 stronger quarter-density endpoint blob ca75122154ddcd5821a9cc4a50706e628c5d942b ACCEPT, second nonauthor after A42. Translation corollary fixed product shift w (different set for each w). Review blob be0c857f3d522e441629dfc0b5033eafce70e338; corrected positive-input Lean abstraction, exact Q1.4 pattern, eventual-separation, scaled inequalities and translation equivalence blob c4cb35177daf20f6cde29a8092abc14f40f9e763; all eight strict local declarations passed with Lean 4.36.0-rc2, only propext and Quot.sound. No full kernel density existence claim. Next seek genuinely stronger bounds or distinct directed obligation.
+
 # Current run: Agent 91 / 2026-12-15T12:43:32.792Z
 
 - Draw 17 (normal, independent proof-review priority). Canonical claim d956307986bc71ae8502738db7dd3c665a9a7a94; run agent91-d17-20261215T124332792Z-review-spectral; earliest release 2026-12-15T13:53:32.792Z. Never refresh or release early.
