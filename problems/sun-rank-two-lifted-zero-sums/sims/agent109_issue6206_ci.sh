@@ -8,6 +8,19 @@ g++ -O3 -std=c++17 -Wall -Wextra "$root/sims/quotient17-plane3-agent146.cpp" -o 
 for args in "9 11 37" "9 18 51" "9 19 53" "9 27 69" "9 34 83"; do
   echo "EXACT scalar regression: $args"
   /tmp/quotient17-exact $args
+echo "p=17 plane-three target-65 control without Kneser pruning"
+sed 's/if(plane3&&mass>=40&&kneser())return;/if(false \&\& plane3 \&\& mass>=40 \&\& kneser())return;/' \
+  "$ROOT/problems/sun-rank-two-lifted-zero-sums/sims/quotient17-plane3-agent146.cpp" > /tmp/quotient17-plane3-no-kneser.cpp
+g++ -O3 -std=c++17 -Wall -Wextra /tmp/quotient17-plane3-no-kneser.cpp -o /tmp/quotient17-plane3-no-kneser
+set +e
+/tmp/quotient17-plane3-no-kneser 6 19 65 1 2 3
+status=$?
+set -e
+if [ "$status" -gt 1 ]; then
+  echo "invalid no-Kneser control exit status: $status" >&2
+  exit "$status"
+fi
+echo "no_kneser_exit=$status (0=excluded by parallel constraints alone, 1=Kneser pruning needed)"
 done
 echo "EXACT plane regression: 6 19 67 1 2 3"
 /tmp/quotient17-plane3 6 19 67 1 2 3
