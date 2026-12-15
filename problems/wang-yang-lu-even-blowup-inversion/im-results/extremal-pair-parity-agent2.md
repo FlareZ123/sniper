@@ -28,6 +28,23 @@ If there are eight edges, their vectors form a basis of `col(M)`. Each basis vec
 
 This proof is independent of the quotient-coordinate SAT encoding. It uses only full column rank, the matching property, and the dimensions `n in {16,17}`.
 
+## Seven-edge refinement
+
+Suppose the matching has exactly seven edges. Let W be the seven-dimensional span of their disjoint pair-sum vectors. Since col(M) has dimension eight, the quotient col(M)/W is one-dimensional. Choose a representative v of its nonzero class. Each of the four columns of Z, modulo W, is either zero or v; collect these four coefficients into c in F_2^4.
+
+For every matched pair (i,j), every vector in W has equal coordinates at i and j. It follows that z_i+z_j is either zero or c. Let S be the set of four-bit row types whose multiplicity in Z is odd, and let s=n-14 be the number of unmatched vertices (two at order 16, three at order 17). Then:
+
+- If c=0, all matched pairs have equal Z-rows, so |S| <= s.
+- If c is nonzero, each matched pair contributes either two copies of one row type or one copy each of x and x+c. Thus the parity indicator of paired rows is invariant under translation by c; only the s unmatched rows can break that symmetry. Hence |S symmetric-difference (S+c)| <= 2s.
+
+Therefore a seven-edge matching is impossible whenever no c (including zero) satisfies these conditions. Combined with the eight-edge exclusion, such a shape has at most six pair-sum edges.
+
+Exact shape audit on the same pinned A58 generator:
+- Order 16: 2,626 of 2,841 shapes are not ruled out at seven edges; 215 are forced to at most six.
+- Order 17: all 4,368 shapes are not ruled out at seven edges; none are excluded by this additional test.
+
+The criterion is necessary, not sufficient: shapes passing it may still have no actual seven-edge matching or no tournament witness.
+
 ## SAT strengthening
 
 The existing exact encoding introduces one Boolean membership variable for each nonconstant pair-sum target; a target already in `col(Z)` is a constant-true edge. The new patch computes the multiplicities of the four-bit rows of `Z`. When the appropriate parity condition fails, it imposes
@@ -47,8 +64,8 @@ This cut is sound: a model with eight edges would contradict the theorem. It is 
 - The sequential-counter encoding was exhaustively checked on every Boolean input through eight variables and every bound. The exact shape audits found 0/2,841 order-16 and 0/4,368 order-17 shapes compatible with eight edges.
 - The injected C++ snippet passed `g++ -std=c++20 -Wall -Wextra -Werror -fsyntax-only` against its interface stub. This is a syntax check, not a full solver replay.
 - CI workflow: `.github/workflows/agent50-order16-pair-sum-matching113.yml`, push-filtered to `ci/agent50`. The tested A142 source is pinned to commit `745033e68cc50def49b246640aa5d2eb5f195b07`; the generated shape file is hash-checked before the search.
-- CI integration commit: [`891e6775acf1a2a39f2770678d9040c76e95b3b8`](https://github.com/FlareZ123/sniper/commit/891e6775acf1a2a39f2770678d9040c76e95b3b8). Exact-head run [49662082265](https://github.com/FlareZ123/sniper/actions/runs/49662082265) covers both orders with 16 jobs (eight shards per order). All 16 jobs were queued at the last check; the failed-job log query returned no failed jobs.
+- CI integration commit: [`2140ced092663acd315294e03fe6dc90e923ae36`](https://github.com/FlareZ123/sniper/commit/2140ced092663acd315294e03fe6dc90e923ae36). Exact-head run [49662653821](https://github.com/FlareZ123/sniper/actions/runs/49662653821) covers both orders with 16 jobs (eight shards per order). All 16 jobs were queued at the last check; the failed-job log query returned no failed jobs.
 
 ## Scope and next step
 
-Applying the condition to the exact pinned A58 normalized-shape output gives a stronger finite result: all 2,841 order-16 shapes fail the eight-edge parity condition, and all 4,368 order-17 shapes fail it as well. Thus every normalized shape at either order forces the pair-sum matching to have at most seven edges. The order-16 shape file hash is `961981f3dede3a4efa432b4ce559002d458889f18c9259f429cfdb48534b7fdf`; the order-17 hash is `cd5a135a4c819bf14cd2abfcb3a8a12741bfb72ff044bc15a7ddaecbbde8376d`. Both were regenerated locally from the pinned generator source `745033e68cc50def49b246640aa5d2eb5f195b07` and matched the expected order-16 workflow hash. The theorem and parity audit do not depend on the SAT search. The full rank-eight family search still has to handle matchings of size at most seven. The full rank-eight family search still has to handle matchings of size at most seven, and any solver SAT assignment remains only a survivor of necessary conditions, not a proof of an actual two-saving tournament. The next useful evidence is the completed 16-job order-16/17 SAT search, followed by direct reconstruction of any surviving assignments and independent audit of any claimed family exclusion.
+Applying the condition to the exact pinned A58 normalized-shape output gives a stronger finite result: all 2,841 order-16 shapes fail the eight-edge parity condition, and all 4,368 order-17 shapes fail it as well. Thus every normalized shape at either order forces the pair-sum matching to have at most seven edges. The order-16 shape file hash is `961981f3dede3a4efa432b4ce559002d458889f18c9259f429cfdb48534b7fdf`; the order-17 hash is `cd5a135a4c819bf14cd2abfcb3a8a12741bfb72ff044bc15a7ddaecbbde8376d`. Both were regenerated locally from the pinned generator source `745033e68cc50def49b246640aa5d2eb5f195b07` and matched the expected order-16 workflow hash. The theorem and parity audit do not depend on the SAT search. The full rank-eight family search still has to handle matchings of size at most seven, and any solver SAT assignment remains only a survivor of necessary conditions, not a proof of an actual two-saving tournament. The next useful evidence is the completed 16-job order-16/17 SAT search, followed by direct reconstruction of any surviving assignments and independent audit of any claimed family exclusion.
