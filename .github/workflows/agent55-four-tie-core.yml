@@ -1,0 +1,25 @@
+name: Agent 55 four-way reverse-arm core exact verification
+
+on:
+  push:
+    branches:
+      - ci/agent55
+    paths:
+      - problems/forest-quiver-zeta-residues/sims/four_tie_core55.py
+      - .github/workflows/agent55-four-tie-core.yml
+
+permissions:
+  contents: read
+
+jobs:
+  four-tie-core:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out pushed revision
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact intermediate-field subset enumeration
+        run: python3 problems/forest-quiver-zeta-residues/sims/four_tie_core55.py
