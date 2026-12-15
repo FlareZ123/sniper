@@ -119,7 +119,7 @@ For this parameter pair, the constants in the explicit signed-cut cutoff theorem
 \[
 u_0=1,\quad \delta=2^{-2/3},\quad \eta=3/4,\quad
 K=\frac{2}{9\sqrt2\pi e},\quad q=5/4,\quad
-C=\frac{3\,2^{1/4}\Gamma(9/4)}{2\sqrt2\pi}
+C=\frac{3\,2^{-1/4}\Gamma(9/4)}{\pi}
 \]
 (the displayed \(C\) is the exact constant in the negative-tail estimate). Log-convexity gives \(\Gamma(9/4)\le2^{1/4}\), whence \(2C/K\le27e\sqrt2<e^5\) and \(T_-<10\). For \(m=9\),
 \[
