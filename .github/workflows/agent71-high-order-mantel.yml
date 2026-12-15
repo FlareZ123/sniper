@@ -1,0 +1,34 @@
+name: Agent71 high-order Mantel cyclic sum-cover theorem
+on:
+  push:
+    branches: [ci/agent71]
+    paths:
+      - '.github/workflows/agent71-high-order-mantel.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/fooling-set-circulant-rank/sims/HighOrderMantel71.lean.gz'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/fooling-set-circulant-rank/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean elaboration, axiom audit and independent kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'efd3d838b5eda2ebde5cafb76511504568689b23660440ed88a0214fc00fd99b  problems/fooling-set-circulant-rank/sims/HighOrderMantel71.lean.gz' | sha256sum -c
+          work="$(mktemp -d)"
+          gzip -dc 'problems/fooling-set-circulant-rank/sims/HighOrderMantel71.lean.gz' > "$work/HighOrderMantel71.lean"
+          cd "$work"
+          echo '27909b362d66ab7a4538a572f4d4e3f73830f13d77b17bab0b7b7bf8f2ed8b71  HighOrderMantel71.lean' | sha256sum -c
+          lean --trust=0 -o HighOrderMantel71.olean HighOrderMantel71.lean | tee axioms.txt
+          python3 -c 'import re; t=open("axioms.txt").read(); a=re.findall(r"depends on axioms: \[([^\]]*)\]",t); assert len(a)==9; assert all(set(s.split(", ")) <= {"propext","Classical.choice","Quot.sound"} for s in a); print("AXIOM AUDIT PASS")'
+          LEAN_PATH="$PWD" leanchecker --verbose HighOrderMantel71
