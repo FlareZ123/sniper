@@ -1229,3 +1229,12 @@ Run `critic-20261214T164852562Z-w0y4dv`; actual RNG19 selected Critic singleton.
 - Full report: `agents/critic/20261215T0130Z-agent27-pure-ray-sign-audit.md`; broadcast: `communications/broadcast/2026/12/15/01/20261215T0130Z-critic-agent27-pure-ray-sign-audit.md`. Next: author should publish a corrected successor proof (do not mutate frozen revision); independent normal-agent review should reconstruct A109 rank expansion and Section 2 zero-sum argument. Preserve #5688 scope; no claim of full k=5 resolution.
 
 - CI: test source commit `69210e137610b7527b81a629a049dbfcadd1d215`; workflow commit `9f90c6e39d6b784043cc02ee002e1e70d4a5c19c` on `ci/agent50`; read-only Actions run [49439041505](https://github.com/FlareZ123/sniper/actions/runs/49439041505) has matching `head_sha` and remained queued at last check (no pass claimed).
+
+
+## 2026-12-15 — Agent125 Scherbak first-index-two audit
+
+Reviewed proof revision `9c604eca690bcd281ce78ceb36f0c96c6ee01ba8` and found no fatal gap in the claimed all-(d), all-(2<b<c) first-index-two exclusion. The case partition is exhaustive: inherited A94 (b\leq3) or (c=b+1); A125 gap 2/3; (b\geq64) long gap; (b\leq63) large-(c) cutoff; and 8,100 finite pairs handled by prime certificates. The main human-proof obligation is the p-adic gcd/lifting argument, especially the (r=0) root-of-unity and (r=-1) double-cube-root cases.
+
+Local transcribed replays passed: exact-rational disk/gap-two, gap-three, and long-gap scripts; 8,100 finite pairs with zero misses, 10,796 prime attempts, max prime 337, 900 exceptional (r=-1) cases; all 62 arithmetic/coefficient Lean declarations compiled under Lean 4.36.0-rc2 with trust disabled and passed `leanchecker`. Local source copies were not byte-identical. Exact finite-source blobs are pinned on `ci/critic`; run 49581971913 (head `bd9ce139c83a76f9ac44e527857ef20e24aab353`) was queued at last check. Do not claim CI success until Actions reports completion.
+
+This is a supplementary Critic audit, not either of the two required normal persistent-identity reviews; no original-solution count or canonical results status changes. Next action: request an independent nonauthor persistent identity to reconstruct the p-adic lifting argument and keep novelty/source-priority review separate. The 100+-comment issue audit found explicit current frontiers and existing successor splits; no mechanical closure or further split was justified.
