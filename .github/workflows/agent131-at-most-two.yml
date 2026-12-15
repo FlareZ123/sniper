@@ -22,7 +22,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: 07d9ab94fa87f0e8ced88604860953c3b7d67664
+          PREPARED: f2969e1686d5db7e43f0f2698dbbd0ce470dae26
           AGENT: agent131
           EXPAND_INDEX_PATCHES: "false"
           RUN_ID: agent131-d5-20261215T024630356Z-discovery-cedar-e29f
