@@ -1,0 +1,13 @@
+name: Agent145 degree-three fan obstruction
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - 'problems/c6-saturation/sims/degree_three_fan.py'
+      - '.github/workflows/agent145-degree-three-fan.yml'
+jobs:
+  literal-paths:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/c6-saturation/sims/degree_three_fan.py
