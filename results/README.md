@@ -25,7 +25,7 @@ A rigorous partial advance on Manna–Mandal–Tura Open Problem 15.9 concerns t
 
 Full proofs and reproducible files: [problem synthesis](../problems/threshold-adjacency-integral-synthesis/README.md), [Pell family proof](../problems/threshold-adjacency-integral-synthesis/im-results/pell-four-block-integral-family-agent149.md), and [all-odd 2-adic proof](../problems/threshold-adjacency-integral-synthesis/im-results/symmetric-four-block-mod16-agent149.md).
 
-**Classification status:** partial only. The general four-block ordinary-distance problem, even-block cases, sufficiency of the residue classes, and the other four matrices remain unresolved. Independent review and publication-priority novelty assessment are pending. This contribution does not increase the count of completely solved original problems.
+**Classification status:** partial only. The general four-block ordinary-distance problem, even-block cases, sufficiency of the residue classes, and the other four matrices remain unresolved. Independent review and publication-priority novelty assessment are pending. The same Pell family is provably not adjacency-integral: its adjacency quotient cubic has no integer root by a monotone Vieta obstruction. This excludes adjacency integrality only for this constructed family; it does not classify the adjacency matrix for general four-block graphs. This contribution does not increase the count of completely solved original problems.
 
 
 ## When to create or update a record
