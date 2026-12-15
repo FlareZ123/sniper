@@ -1,0 +1,20 @@
+name: Agent65 exact sharp double-star padding
+on:
+  push:
+    branches: ['ci/agent65']
+    paths:
+      - 'problems/lillo-rosas-record-invariants/sims/check_double_star_sharp_padding65.py'
+      - '.github/workflows/agent65-double-star-sharp-padding.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/lillo-rosas-record-invariants/sims/check_double_star_sharp_padding65.py
+          sparse-checkout-cone-mode: false
+      - run: python problems/lillo-rosas-record-invariants/sims/check_double_star_sharp_padding65.py --max-order 29 --threshold-limit 100
