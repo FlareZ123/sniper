@@ -144,4 +144,16 @@ theorem upper_seam_residual_decomposition (long trans clipCoeff baseCoeff
   simp only [Int.mul_sub]
   omega
 
+
+theorem adjacent_product_covariance (x x1 y y1 : Int) :
+    2 * (x * y + x1 * y1) =
+      (x + x1) * (y + y1) + (x1 - x) * (y1 - y) := by
+  simp only [Int.mul_add, Int.add_mul, Int.sub_mul, Int.mul_sub]
+  omega
+
+theorem adjacent_square_covariance (x x1 : Int) :
+    2 * (x*x + x1*x1) = (x + x1)*(x + x1) + (x1 - x)*(x1 - x) := by
+  simp only [Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub]
+  omega
+
 end EvenHeightBentSeam10
