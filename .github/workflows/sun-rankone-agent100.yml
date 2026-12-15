@@ -1,0 +1,48 @@
+name: Sun cyclic carry census and rich-line stability (Agent 100)
+on:
+  push:
+    branches:
+      - ci/agent100
+    paths:
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/rankone-affine-dp100.cpp'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/rankone-affine-check100.py'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/RichLine100.lean'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/rich-line-signed-profiles100.py'
+      - '.github/workflows/sun-rankone-agent100.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exact cyclic carry census, p13 and p17
+        shell: bash
+        run: |
+          set -euxo pipefail
+          for p in 13 17; do
+            g++ -std=c++17 -O3 -Wall -Wextra -DPRIME=$p problems/sun-rank-two-lifted-zero-sums/sims/rankone-affine-dp100.cpp -o "$RUNNER_TEMP/rankone$p"
+            "$RUNNER_TEMP/rankone$p" > "$RUNNER_TEMP/rankone$p.txt"
+            python3 problems/sun-rank-two-lifted-zero-sums/sims/rankone-affine-check100.py "$p" "$RUNNER_TEMP/rankone$p.txt"
+          done
+      - name: Signed-profile necessary envelopes
+        run: python3 problems/sun-rank-two-lifted-zero-sums/sims/rich-line-signed-profiles100.py
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Lean rich-line arithmetic and axiom checks
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry problems/sun-rank-two-lifted-zero-sums/sims/RichLine100.lean | tee "$RUNNER_TEMP/rich-line.log"
+          ! grep -E 'sorryAx|ofReduceBool|native_decide' "$RUNNER_TEMP/rich-line.log"
+          test "$(grep -c 'depends on axioms' "$RUNNER_TEMP/rich-line.log")" -eq 6
