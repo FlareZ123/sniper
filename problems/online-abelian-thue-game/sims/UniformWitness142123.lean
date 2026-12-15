@@ -82,6 +82,6 @@ def uniformObstruction (F : Nat) : Bool :=
 def allUniformObstructed : Bool :=
   (List.range 31).all uniformObstruction
 
-theorem no_uniform_frozen_certificate : allUniformObstructed = true := by decide
+theorem no_uniform_frozen_certificate : allUniformObstructed = true := by rfl
 
 end UniformWitness142123
