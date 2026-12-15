@@ -20,6 +20,8 @@ def main():
         assert c >= 4 and A > 0 and B > 0
         assert B - A == M
         assert A*B == 1 + M*x
+        assert x == r + (2*k+1)*(r*h+t) + k*(k+1)*h*c
+        assert x >= 2*h*(h-2)
         assert gcd(A, B) == 1
         assert gcd(A, M) == 1
         assert gcd(B, M) == 1
