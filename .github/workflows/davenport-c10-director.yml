@@ -1,0 +1,26 @@
+name: Davenport C10^4 independent Lean bridge replay
+on:
+  push:
+    branches:
+      - ci/director-c10
+    paths:
+      - 'problems/davenport-c6-rank4/sims/*.lean'
+      - 'scripts/test_davenport_c10_director.sh'
+      - '.github/workflows/davenport-c10-director.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check original statement and independent bridge files
+        run: bash scripts/test_davenport_c10_director.sh
