@@ -32,5 +32,10 @@ def main():
     print(f"opposite-sign coprime factor cases: {checked}")
 
 
+    for h in (6, 10, 14, 18):
+        assert (1 << (h//2)) < 2*h*(h-2)
+    print("small-gap exclusions: 6, 10, 14, 18")
+
+
 if __name__ == "__main__":
     main()
