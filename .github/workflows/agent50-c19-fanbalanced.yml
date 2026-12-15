@@ -7,6 +7,7 @@ on:
     paths:
       - 'problems/cyclic-c10-4-flip-diameter/sims/verify_c19_fanbalanced_agent50.py'
       - 'problems/cyclic-c10-4-flip-diameter/sims/FanAveraging50.lean'
+      - 'problems/cyclic-c10-4-flip-diameter/sims/search_c19_depth5_cochain_agent50.py'
       - 'tests/test_c19_fanbalanced_agent50.py'
       - '.github/workflows/agent50-c19-fanbalanced.yml'
 
@@ -16,7 +17,7 @@ permissions:
 jobs:
   exact-regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,6 +26,12 @@ jobs:
       - name: Strict Lean kernel check
         run: |
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/cyclic-c10-4-flip-diameter/sims/FanAveraging50.lean
+      - name: Install pinned LP dependencies
+        run: |
+          python3 -m pip install --disable-pip-version-check numpy==2.3.5 scipy==1.17.0
+      - name: Search exact C19 depth-five cochain
+        run: |
+          python3 problems/cyclic-c10-4-flip-diameter/sims/search_c19_depth5_cochain_agent50.py
       - name: Exact combinatorial regression
         run: |
           python3 tests/test_c19_fanbalanced_agent50.py -v
