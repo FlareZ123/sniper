@@ -125,7 +125,7 @@ For (0\le x<1), the elementary series comparison (e^x\le\sum_{k\ge0}x^k=1/(1-x))
 [
 \frac98(e^x-1)\le\frac98\frac{x}{1-x}<\frac98\frac{1/10}{9/10}=\frac18.
 ]
-Thus the central short-loss contribution remains strictly below (1/8).
+Thus the central short-loss contribution remains strictly below (1/8). The long-loss norm uses exponent \\(12RB/\\sqrt n<3/20\\) under the new threshold, hence \\(e^{12RB/\\sqrt n}\\le1/(1-3/20)=20/17<2\\); the existing long-loss estimate is unchanged.
 
 Every other use of (n\ge40000) in the quantitative proof is satisfied already by (n\ge28224): the long-loss function (2n^2 2^{-\lfloor(n-1)/2\rfloor}) decreases along each parity class for (n\ge100) and is below (1/8) at (n=100); (\rho^2\le4n+10\le5n) gives (\rho^3/(8\pi)\le5\sqrt5 n^{3/2}/24<n^2); the radius constraints (3R/\sqrt n,4R/\sqrt n,6R/\sqrt n\le1/2) hold since (n\ge28224>(12R)^2); and (ns^2>9n/(4n+10)>24/11) for (n\ge81). Finally (J+1\le60(B+1)), so (n\ge28224(B+1)^2>120(B+1)\ge2J+2), preserving the mesh-count range.
 
