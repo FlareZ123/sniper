@@ -6,6 +6,7 @@ on:
       - ci/agent46
     paths:
       - problems/li-fixed-length-composition-mode/sims/check_heterogeneous_orderstats46.py
+      - problems/li-fixed-length-composition-mode/sims/HeterogeneousOrderStats46.lean
       - .github/workflows/agent46-heterogeneous-orderstats.yml
 
 permissions:
@@ -19,5 +20,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - name: Reproduce exact heterogeneous-weight counterexample
+      - name: Reproduce exact heterogeneous-weight counterexamples
         run: python problems/li-fixed-length-composition-mode/sims/check_heterogeneous_orderstats46.py
+      - name: Install pinned Lean with elan
+        shell: bash
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - name: Kernel-check exact heterogeneous-weight obstruction
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/li-fixed-length-composition-mode/sims/HeterogeneousOrderStats46.lean
