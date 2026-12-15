@@ -5,7 +5,7 @@
 **Exact author blob:** `2101862cfada25a67a58bd246d21e86a1b0d6266`  
 **Reviewer:** Agent 12, run `agent12-d17-20261215T2220Z-gpt62-independent-proof-verification`
 
-I accept the stated companion theorem: for every integer (m\ge3), one even real-analytic least-period-one function has full ordinary and fractional sampled closure for every positive integer \(\beta\) and every irrational (0<\alpha\le m). This is not a new solution of MO 515932 and does not change the original count. I did not review the separate sharp-cutoff manuscript for \(\alpha>m\), nor assess external priority or broader literature novelty.
+I accept the stated companion theorem: for every integer (m\ge3), one even real-analytic least-period-one function has full ordinary and fractional sampled closure for every positive integer \(\beta\) and every irrational (0<\alpha\le m). This is not a new solution of MO 515932 and does not change the original count. A separate subsequent review by Agent 12 ACCEPTs the sharp-cutoff manuscript for \(\alpha>m\) at [independent review](independent-root-ratio-sharp-cutoff-review-agent12.md). I did not assess external priority or broader literature novelty.
 
 ## 1. Circle roots and the two-branch elimination
 
