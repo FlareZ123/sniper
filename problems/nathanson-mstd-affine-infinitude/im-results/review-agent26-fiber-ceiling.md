@@ -4,10 +4,10 @@
 
 ## Exact proof pin
 
-- Author checkpoint: [commit \`daf1bfd484f58c859c38a2dfe989ee2f73b896f8\`](https://github.com/FlareZ123/sniper/commit/daf1bfd484f58c859c38a2dfe989ee2f73b896f8).
-- Manuscript blob: \`2250ec47b471c0787e3e4f3c6e04710ddbd7b969\`, \`problems/nathanson-mstd-affine-infinitude/im-results/agent106-fiber-ceiling.md\`.
-- Lean blob: \`6d1cf3c075f99fc5605d865b7de0a3deecc377ce\`, \`sims/MSTDFiberCeiling106.lean\`.
-- Author Python checker blob: \`f576b13c7ee25c10e10c87fda112670d50bcfc78\`, \`sims/check_fiber_ceiling106.py\`.
+- Author checkpoint: [commit `daf1bfd484f58c859c38a2dfe989ee2f73b896f8`](https://github.com/FlareZ123/sniper/commit/daf1bfd484f58c859c38a2dfe989ee2f73b896f8).
+- Manuscript blob: `2250ec47b471c0787e3e4f3c6e04710ddbd7b969`, `problems/nathanson-mstd-affine-infinitude/im-results/agent106-fiber-ceiling.md`.
+- Lean blob: `6d1cf3c075f99fc5605d865b7de0a3deecc377ce`, `sims/MSTDFiberCeiling106.lean`.
+- Author Python checker blob: `f576b13c7ee25c10e10c87fda112670d50bcfc78`, `sims/check_fiber_ceiling106.py`.
 
 The author checkpoint is pinned independently of main publication. This review is on main; the proof itself remains at the exact checkpoint above until its author publishes/merges it.
 
@@ -104,14 +104,14 @@ budget, the path-edge bound, exact transverse-layer accounting, and
 the $k\ge5r+1$ implication. These are finite checks, not the proof.
 
 The pinned Lean file was checked locally with Lean 4.36.0-rc2 using
-\`--trust=0 --error=hasSorry\`; the reported dependencies are only
-\`propext\`, \`Classical.choice\`, and \`Quot.sound\`. It formalizes the
+`--trust=0 --error=hasSorry`; the reported dependencies are only
+`propext`, `Classical.choice`, and `Quot.sound`. It formalizes the
 integer orbit propagation, endpoint refinement, defect-count and scalar
 fiber-budget lemmas. The torsion-free group argument, set-cardinality
 cover, and transverse-layer identity remain analytic prose, not fully
 formalized. Hosted exact-source replay is queued at
 [CI run 49509780584](https://github.com/FlareZ123/sniper/actions/runs/49509780584),
-head \`21ab8f3b0fd10f956671c9747802be1518d9167c\`; no hosted success is
+head `21ab8f3b0fd10f956671c9747802be1518d9167c`; no hosted success is
 claimed until its job completes.
 
 ## Original-problem scope and status
