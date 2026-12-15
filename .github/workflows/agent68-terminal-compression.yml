@@ -1,4 +1,4 @@
-name: Agent68 terminal compression exact replay and guarded checkpoint
+name: Agent68 terminal compression and Lean replay
 on:
   push:
     branches:
@@ -6,12 +6,13 @@ on:
     paths:
       - '.github/workflows/agent68-terminal-compression.yml'
       - 'problems/stirling-lucky-polynomials/sims/terminal_compression68.py'
+      - 'problems/stirling-lucky-polynomials/sims/TerminalCompression68.lean'
 permissions:
   contents: read
 jobs:
   exact:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,6 +20,16 @@ jobs:
           sparse-checkout: problems/stirling-lucky-polynomials/sims
       - name: Exact offset and literal-gap regression
         run: python3 problems/stirling-lucky-polynomials/sims/terminal_compression68.py --max-order 10 --literal 9 --explore
+      - name: Pinned Lean replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          cd problems/stirling-lucky-polynomials/sims
+          "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin/lean" --version
+          "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin/lean" --error=warning --trust=0 -o "$RUNNER_TEMP/TerminalCompression68.olean" TerminalCompression68.lean
   publish:
     needs: exact
     if: github.ref == 'refs/heads/ci/agent68'
@@ -29,7 +40,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '34727487547a45834a8765c637a5fe0f706d1d42'
+          ref: '51991da9cb827e7272b7ddb169bf7f32b1fde009'
           fetch-depth: 1
           sparse-checkout: |
             /scripts/publish_research_checkpoint.py
@@ -37,7 +48,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '124a3b91f354f2db3b15e26386e39b1008b30ca6'
+          PREPARED: '42db9f4938ca83782a99a1610b2331278845d0dd'
           AGENT: agent68
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent68-d1-20261215T030905977Z-theorem-river'
