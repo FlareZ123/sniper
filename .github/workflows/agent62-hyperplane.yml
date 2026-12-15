@@ -1,0 +1,35 @@
+name: Agent 62 hyperplane scalar proof replay
+on:
+  push:
+    branches: [ci/agent62]
+    paths:
+      - problems/hyperplane-rejection-ball/sims/Hyperplane62.lean
+      - .github/workflows/agent62-hyperplane.yml
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Verify pinned standalone scalar proof
+        run: |
+          set -euo pipefail
+          lean --version
+          test "$(git hash-object problems/hyperplane-rejection-ball/sims/Hyperplane62.lean)" = 89fd1b7b350a4238cebe200964a08bd9b9710de5
+          lean --trust=0 -DwarningAsError=true problems/hyperplane-rejection-ball/sims/Hyperplane62.lean | tee "$RUNNER_TEMP/hyperplane-lean.log"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/hyperplane-lean.log")" = 5
+          ! grep -E 'sorryAx|admit|declaration uses' "$RUNNER_TEMP/hyperplane-lean.log"
