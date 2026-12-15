@@ -1,0 +1,31 @@
+name: Agent7 rank-six binary rectangle rank exhaustive checker
+on:
+  push:
+    branches: [ci/agent7]
+    paths:
+      - 'problems/binary-rank-six/sims/topdown_agent7.cpp'
+      - 'problems/binary-rank-six/sims/check_topdown_agent7.py'
+      - 'problems/binary-rank-six/sims/witnesses.txt'
+      - '.github/workflows/agent7-rank-six-rectangle.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/binary-rank-six/sims/topdown_agent7.cpp
+            problems/binary-rank-six/sims/check_topdown_agent7.py
+            problems/binary-rank-six/sims/witnesses.txt
+          sparse-checkout-cone-mode: false
+      - run: |
+          set -euo pipefail
+          cd 'problems/binary-rank-six/sims'
+          test "$(git hash-object witnesses.txt)" = 92f6013cd8b2b825a7003923e02548f6cf1ae446
+          g++ -O3 -march=native -std=c++17 topdown_agent7.cpp -o /tmp/topdown
+          /tmp/topdown 13 >/tmp/exceptions.txt 2> >(tee /tmp/enumeration.log >&2)
+          grep '^DONE nodes=' /tmp/enumeration.log
+          python3 check_topdown_agent7.py witnesses.txt </tmp/exceptions.txt
