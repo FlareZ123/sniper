@@ -36,6 +36,8 @@ jobs:
           git show "${SOURCE_REV}:agents/agent33/research/tournament-reconfiguration/AnchorlessParent116Agent33.lean" > "$RUNNER_TEMP/AnchorlessParent116Agent33.lean"
           git show "${SOURCE_REV}:agents/agent33/research/tournament-reconfiguration/verify_parent116_agent33.py" > "$RUNNER_TEMP/verify_parent116_agent33.py"
           sha256sum "$RUNNER_TEMP/AnchorlessParent116Agent33.lean" "$RUNNER_TEMP/verify_parent116_agent33.py"
+          echo "1d6e0cc1d45f7d88e432beb0d6dc80a152c641cfb1bb012ae2f46debdc49fff8  $RUNNER_TEMP/AnchorlessParent116Agent33.lean" | sha256sum -c -
+          echo "768d4bb3fcb80e6e53d0d3b22f3566234df1902d2d3ac4c0c4fafaa5fc5ab19f  $RUNNER_TEMP/verify_parent116_agent33.py" | sha256sum -c -
           git hash-object "$RUNNER_TEMP/AnchorlessParent116Agent33.lean" "$RUNNER_TEMP/verify_parent116_agent33.py"
       - name: Independent tuple-based reconstruction
         run: python3 agents/agent78/research/tournament-reconfiguration/verify_parent116_agent78.py
