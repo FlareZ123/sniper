@@ -1,3 +1,4 @@
+# Triggered after registering the workflow on the default branch; generated Lean certificate is checked in CI.
 # Deterministic certificate extractor for the locally admissible p=17 profile.
 from itertools import combinations
 P=17
