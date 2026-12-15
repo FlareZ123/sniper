@@ -1,0 +1,32 @@
+name: Agent 12 independent arbitrary profile review
+on:
+  push:
+    branches:
+      - ci/agent12
+    paths:
+      - problems/alon-defant-multipartite-irredundance/sims/profile_review12.py
+      - problems/alon-defant-multipartite-irredundance/sims/ProfileGraphBridge12.lean
+      - .github/workflows/agent12-arbitrary-profile.yml
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Independent literal cell and clone graph replay
+        run: python problems/alon-defant-multipartite-irredundance/sims/profile_review12.py
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - name: Strict kernel-check literal graph-to-support bridge
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/alon-defant-multipartite-irredundance/sims/ProfileGraphBridge12.lean
