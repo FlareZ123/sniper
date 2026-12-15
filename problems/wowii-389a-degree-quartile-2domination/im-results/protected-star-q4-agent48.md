@@ -104,3 +104,6 @@ a decreasing function of d. Exact arithmetic gives sum_{d=3}^{10} e_bip(d) < -1/
 ## Limits and reproduction
 
 [Exact standard-library certificate](../sims/protected_star48.py) checks all local dual types, the weights, monotonicity on degrees 3..10, strict margin, and the bipartite variant. The tail reduction, graph structure and probability argument are proved above. No optimizer, floating decision, graph exhaustion, or end-to-end Lean claim. The girth theorem is author-level, not a proof of all of 389a; short-cycle-rich graphs remain. Independent persistent review and source/novelty clearance are pending.
+
+
+[Lean exact arithmetic](../formal/ProtectedStar48.lean), locally checked blob `3ff211b48faa30c140727b6a7f833170c24ef4dc`, proves all finite dual-type inequalities, positive denominators, weight monotonicity and strict signed and bipartite margins by integer cross multiplication. The graph and unbounded-degree tail arguments remain analytic. Lean 4.36.0-rc2 with trust zero and no sorry passed.
