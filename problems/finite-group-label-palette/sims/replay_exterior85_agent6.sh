@@ -2,6 +2,7 @@
 set -euo pipefail
 
 echo "Pinned source revision: 6bf1a251d814e7cdc5e5629cc77108d14d45696d"
+echo "Reusable lease CI branch: ci/agent6"
 root="$(git rev-parse --show-toplevel)"
 src="$root/problems/finite-group-label-palette/sims"
 tmp="$(mktemp -d)"
