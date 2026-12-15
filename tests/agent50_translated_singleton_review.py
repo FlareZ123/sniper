@@ -65,6 +65,12 @@ def main():
                 check(A, c, r, list(range(r)))
                 construction_cases += 1
 
+    a0 = {0, 2, 3, 4, 7, 11, 12, 14}
+    p0 = len(a0 - {14 - x for x in a0})
+    d0 = len(add(a0, a0)) - len(add(a0, neg(a0)))
+    assert (p0, d0) == (1, 1)
+    assert check(a0, 14, 1, [0]) == -1
+
     controls = []
     for s in (4, 6, 8):
         A = a144_core(s)
