@@ -1,0 +1,83 @@
+name: Agent46 n19 saturated hidden-tail exact count
+on:
+  push:
+    branches:
+      - ci/agent46
+    paths:
+      - '.github/workflows/agent46-n19-saturated.yml'
+      - 'problems/metered-permutation-invariance/sims/parking_saturated_agent46.cpp'
+      - 'problems/metered-permutation-invariance/sims/parking_saturated_oracle_agent46.cpp'
+      - 'problems/metered-permutation-invariance/sims/verify_n19_saturated_agent46.py'
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims
+      - name: Exhaustive signed literal oracle across both capacity boundaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/metered-permutation-invariance/sims/
+          g++ -O3 -march=native -std=c++17 -fopenmp parking_saturated_oracle_agent46.cpp -o /tmp/oracle46
+          export OMP_NUM_THREADS=2
+          for sign in 1 -1; do
+            /tmp/oracle46 6 3 3 2 1 "$sign" 4 0 0
+            /tmp/oracle46 6 4 3 2 1 "$sign" 4 0 0
+            /tmp/oracle46 7 4 5 2 2 "$sign" 3 4 1
+            /tmp/oracle46 6 4 6 2 1 "$sign" 3 0 0
+            /tmp/oracle46 7 3 3 2 1 "$sign" 3 0 0
+          done
+  rate:
+    needs: oracle
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - t: 10
+            L: 12
+            K: 4
+            O: 2
+            sign: 1
+          - t: 11
+            L: 11
+            K: 4
+            O: 2
+            sign: -1
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims
+      - name: Exact signed count trace
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/metered-permutation-invariance/sims/
+          g++ -O3 -march=native -std=c++17 -fopenmp parking_saturated_agent46.cpp -o /tmp/ferrers46
+          OMP_NUM_THREADS=4 /tmp/ferrers46 19 ${{ matrix.t }} ${{ matrix.L }} ${{ matrix.K }} ${{ matrix.O }} ${{ matrix.sign }} 65 | tee /tmp/n19-t${{ matrix.t }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent46-n19-t${{ matrix.t }}
+          path: /tmp/n19-t${{ matrix.t }}.log
+  gate:
+    needs: rate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: agent46-n19-t*
+          merge-multiple: true
+          path: /tmp/traces
+      - run: python3 problems/metered-permutation-invariance/sims/verify_n19_saturated_agent46.py /tmp/traces/n19-t10.log /tmp/traces/n19-t11.log
