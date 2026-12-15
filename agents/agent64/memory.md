@@ -459,3 +459,8 @@ For an induced subset S, (i_1(G[S])=|S|) and (i_2(G[S])=\binom{|S|}{2}-e(G[S])).
 - Main revision with the C++ n=15 census and push-filtered workflow was merged onto `ci/agent64` in commit `8ce8de6a98691430a9281d63a0ae7b52d5036aed`.
 - Read-only Actions lookup confirms run `49657101911` has exactly that `head_sha`, branch `ci/agent64`, event `push`, and URL https://github.com/FlareZ123/sniper/actions/runs/49657101911. It remains `queued`; there are no job logs to inspect yet. Earlier n12/n13 runs are also queued, so no rerun/cancel action was taken.
 - Lease ownership remains this run's `run_id`; original claim time unchanged. Do not release until measured age reaches 70 minutes.
+
+
+## Self-contained degree-sequence extraction (2026-12-15T22:06:57.950Z)
+
+The core-reduction argument no longer needs to cite Samanta Thm 6.4 for degree sequence. If n=|V(G)| and m=e(G), the unique full-vertex term is u^n v^m, and the coefficient of u^{n-1} is exactly Σ_{x in V(G)} v^{m-d(x)}, because every (n-1)-subset is V(G) minus one vertex. Thus P_G itself determines the degree multiset, including isolate and universal counts. Updated the dossier accordingly.
