@@ -1,0 +1,17 @@
+name: Agent56 upper interval exact audit
+on:
+  push:
+    branches: [ci/agent56]
+    paths:
+      - 'problems/u5-free-acyclic-token-sliding/sims/upper_interval56.py'
+      - '.github/workflows/agent56-upper-interval.yml'
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/u5-free-acyclic-token-sliding/sims
+      - run: python3 problems/u5-free-acyclic-token-sliding/sims/upper_interval56.py --cases 200
