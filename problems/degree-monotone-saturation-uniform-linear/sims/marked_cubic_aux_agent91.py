@@ -40,8 +40,6 @@ def edge_connectivity_at_least_three(g):
     n = len(g)
     for size in range(1, n // 2 + 1):
         for subset in combinations(range(n), size):
-            if 0 not in subset:
-                continue
             side = set(subset)
             boundary = sum(1 for v in side for w in g[v] if w not in side)
             if boundary < 3:
