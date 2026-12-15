@@ -86,6 +86,20 @@ P_{R_1}+P_{R_2}+P_{R_3}=C+S_R,
 \]
 The singleton is a member because its deficit ka-R≥δ. Thus every ordinary factorization can be shortened by replacing any three P-atoms with C and a singleton; in particular a normal form needs at most two P-atoms.
 
+## A small-deficit boundary residue
+
+For a=1, the initial residue-zero rounding remainder is
+\[
+r_T=(-\delta T)\bmod k=g(3T\bmod p).
+\]
+Its threshold against the one-step deficit is characterized exactly:
+\[
+r_T\ge\delta=(p-3)g
+\quad\Longleftrightarrow\quad
+T\bmod p\in\{h-1,\,2h-1,\,p-1\}.
+\]
+Indeed, multiplication by 3 is invertible modulo p=3h−1, and these three residues map respectively to p−2, p−1, and p−3, the only residues at least p−3. This pins down the exceptional residue classes that a future a=1 first-wrap/ray proof must handle; it does not by itself establish ray atomicity or any invariant correction.
+
 ## What remains open
 
 This establishes the residue spectrum, the complete ordinary tall-atom alphabet for T≥p, and a length-decreasing normalization move. It does **not** yet classify nonordinary finite atoms, prove the required global shortening/catenary bounds, construct all maximal-gap witnesses, or determine (Δ,μ,c) for this denominator class. Those are the next proof obligations. The small-deficit ray argument from the existing minus-three analysis appears adaptable because k-δ=3g, but the global invariant formulas and boundary corrections must be derived rather than inferred from the p≡1 (mod 3) case.
