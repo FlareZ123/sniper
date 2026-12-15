@@ -75,6 +75,27 @@ def trial(rng,K,k):
         H=F(1,K-1)+F(K*K,(K-1)**2)*(EA+EB)
         upper=H/(1+H)
         if actual>upper:return ("upper",K,k,(u,v),actual,upper)
+    # A134 exclusive-neighbor lower envelope for every internal ordinary edge.
+    for u,v in ea:
+        bu,bv=ba[u],ba[v];au,av=flags[u],flags[v]
+        du,dv=8-bu-au,8-bv-av
+        z=(abs(bu-bv)+abs(au-av)+abs(du-dv))//2
+        lower=F(8+z,4*(9+z))
+        actual=G[u][u]+G[v][v]-2*G[u][v]
+        if actual<lower:return ("INTERNAL_A",K,k,(u,v),z,actual,lower)
+    for u0,v0 in eb:
+        u,v=ma+1+u0,ma+1+v0
+        bu,bv=bb[u0],bb[v0];du,dv=8-bu,8-bv
+        z=(abs(bu-bv)+abs(du-dv))//2
+        lower=F(8+z,4*(9+z))
+        actual=G[u][u]+G[v][v]-2*G[u][v]
+        if actual<lower:return ("INTERNAL_B",K,k,(u,v),z,actual,lower)
+    root_edges=[(u,v) for u,v in A if u==root or v==root]
+    root_res=[G[u][u]+G[v][v]-2*G[u][v] for u,v in root_edges]
+    if any(x<F(k+6,8*k-1) for x in root_res):
+        return ("ROOT_EDGE",K,k,root_res,F(k+6,8*k-1))
+    if k==2 and len(root_res)==2 and root_res[0]!=root_res[1]:
+        return ("ROOT_EQUALITY",root_res)
     return True
 
 def main():
