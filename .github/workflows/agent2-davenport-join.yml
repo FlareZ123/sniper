@@ -7,6 +7,9 @@ on:
       - 'problems/davenport-c6-rank4/sims/CodeTerminal2.lean'
       - 'problems/davenport-c6-rank4/sims/QuotientBridge2.lean'
       - 'problems/davenport-c6-rank4/sims/case_join2.py'
+      - 'problems/davenport-c6-rank4/sims/Universal*2.lean'
+      - 'problems/davenport-c6-rank4/sims/universal2.py'
+      - 'problems/davenport-c6-rank4/sims/census_universal2.py'
       - '.github/workflows/agent2-davenport-join.yml'
 permissions:
   contents: read
@@ -67,7 +70,7 @@ jobs:
               if p.with_suffix('.olean').is_file(): return
               print('BUILD',mod,flush=True)
               cmd=['lean','--trust=0','--error=hasSorry']
-              if mod in ('CodeTerminal2','QuotientBridge2') or mod.startswith(('DavenportJoined2_','Case')):
+              if mod in ('CodeTerminal2','QuotientBridge2','UniversalCenter2','UniversalBridge2') or mod.startswith(('DavenportJoined2_','Case')):
                   cmd+=['-DwarningAsError=true']
               out=subprocess.run(cmd+['-o',str(p.with_suffix('.olean')),str(p)],stderr=subprocess.STDOUT,stdout=subprocess.PIPE,text=True)
               print(out.stdout,flush=True)
@@ -76,7 +79,7 @@ jobs:
                   assert set(x.strip() for x in ax.split(','))<= {'propext','Quot.sound','Classical.choice'},(mod,ax)
           for mod in sys.argv[1:]:build(mod)
           PY
-          python /tmp/build_join2.py CodeTerminal2 QuotientBridge2
+          python /tmp/build_join2.py CodeTerminal2 QuotientBridge2 UniversalBridge2
       - name: Recover immutable source data
         if: matrix.lane != 'core'
         env:
@@ -101,6 +104,12 @@ jobs:
           python case_join2.py /tmp/direct-domains.out /tmp/pair-domains.txt /tmp/cert.txt --row "$row" --output-dir join2-generated --cross-check
           export LEAN_PATH="$PWD:$PWD/quotient96-lean:$PWD/join2-generated"
           python /tmp/build_join2.py "DavenportJoined2_${row}_Terminal"
+          if [ "${{ matrix.lane }}" = zero ]; then
+            for spec in 381:1 674:10 674:11; do
+              python universal2.py /tmp/direct-domains.out --case "${spec%:*}" --g "${spec#*:}" --output join2-generated/Exceptional.lean
+              lean --trust=0 --error=hasSorry -DwarningAsError=true join2-generated/Exceptional.lean
+            done
+          fi
       - name: Audit clean conclusion
         if: matrix.lane != 'core'
         working-directory: problems/davenport-c6-rank4/sims
