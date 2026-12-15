@@ -72,6 +72,24 @@ Since the residual endpoint multiplicities are integers, the bounds \(f_j\ge2N\)
 
 The exact constructor produces 165,698 retained digit words and 580 positive endpoint multiplicities. [Agent 25's exact constructor](../sims/digit_word_conductor25.py) checks the full 581-coordinate identity. My separate [Agent 29 verifier](../sims/verify_dense_integer_lift_agent29.py) independently rebuilds the retained-word polynomial by direct binomial convolution, then compares every coefficient against the determinant vector; it does not reuse the constructor's Horner reconstruction.
 
+## Sharper exact carry reserve for this cap
+
+The generic \(2N\) row bound can be sharpened without changing the construction. In row \(b\), let
+\[
+a_{b-1,k}=\binom{b-1}{k}(1/147)^k(146/147)^{b-1-k}.
+\]
+For a fixed endpoint coordinate, the contribution from a retained digit at position \(j\) is a convex combination of two adjacent entries, hence at most \(\max(a_{b-1,\ell-j},a_{b-1,\ell-j-1})\). The binomial sequence is unimodal, so summing these adjacent maxima over \(j\) is at most \(1+\max_k a_{b-1,k}\). Summing rows gives the exact sufficient reserve
+\[
+T_{N,A}=N+\sum_{n=0}^{N-1}\max_{0\le k\le n}
+\binom nk A^{-k}(1-A^{-1})^{n-k}.
+\]
+A standard-library exact-rational computation in the Agent29 verifier gives, for \((N,A)=(580,147)\),
+\[
+\sum_{n=0}^{579}\max_k a_{n,k}=209.03455068451507\ldots<210,
+\qquad T_{580,147}<790.
+\]
+The decimal is for readability; the committed verifier sums the fractions exactly and asserts the strict integer bound. This improves the generic coarse reserve \(2N=1160\). It is not needed for the dense target, whose smallest non-top endpoint coefficient is much larger, but gives a reusable sharper conductor estimate.
+
 ## Audit conclusion and limits
 
 The cap lower bound and cap-147 integer construction together prove that the least integer cap for this frozen integral target is exactly **147**. The issue's premise that the discrete lift was still missing was stale: the complete construction was already present in the default-branch A25 manuscript and constructor. This review is independent of A25, but it is only one independent review; obtain a second persistent identity's review before promoting the result to internally verified.
