@@ -77,6 +77,44 @@ theorem choose_avoids_two_optional_holes (a b : Option Color) :
 /-- Any two nonfull constant-two-list path factors have a full series
     composition: each factor forbids at most one middle residue, so two
     optional holes cannot exhaust four residues. -/
+
+/-- The two complementary residue pairs available to constant odd-path lists. -/
+def bundleHole (odd has01 has11 : Bool) (s : Color) : Option Color :=
+  if s == c1 || s == c2 then
+    if has01 then pathForbidden odd c1 c2 s else none
+  else
+    if has11 then pathForbidden odd c3 c0 s else none
+
+def bundleRelation (odd has01 has11 : Bool) (s t : Color) : Prop :=
+  (if has01 then pathRelation odd c1 c2 s t else True) ∧
+  (if has11 then pathRelation odd c3 c0 s t else True)
+
+theorem bundleRelation_iff (odd has01 has11 : Bool) (s t : Color) :
+    bundleRelation odd has01 has11 s t ↔ avoidsOption (bundleHole odd has01 has11 s) t := by
+  cases odd <;> cases has01 <;> cases has11 <;> cases s <;> cases t <;>
+    simp [bundleRelation, bundleHole, pathRelation, pathForbidden, avoidsOption]
+
+theorem bundleRelation_symm (odd has01 has11 : Bool) (s t : Color) :
+    bundleRelation odd has01 has11 s t ↔ bundleRelation odd has01 has11 t s := by
+  cases has01 <;> cases has11 <;>
+    simp [bundleRelation, pathRelation_symm]
+
+/-- Parallel bundles of constant-pattern paths with one common parity key
+    retain at most one forbidden middle color per fixed endpoint. Two such
+    bundles therefore compose in series to a full relation. -/
+theorem two_parallel_bundles_series_full
+    (odd₁ odd₂ has01 has11 has02 has12 : Bool) (s t : Color) :
+    ∃ middle : Color,
+      bundleRelation odd₁ has01 has11 s middle ∧
+      bundleRelation odd₂ has02 has12 middle t := by
+  obtain ⟨middle, hleft, hright⟩ :=
+    choose_avoids_two_optional_holes
+      (bundleHole odd₁ has01 has11 s) (bundleHole odd₂ has02 has12 t)
+  refine ⟨middle, ?_, ?_⟩
+  · exact (bundleRelation_iff odd₁ has01 has11 s middle).2 hleft
+  · rw [bundleRelation_symm odd₂ has02 has12 middle t]
+    exact (bundleRelation_iff odd₂ has02 has12 t middle).2 hright
+
 theorem two_nonfull_paths_series_full
     (odd₁ odd₂ : Bool) (a b c d s t : Color) :
     ∃ middle : Color,
@@ -192,5 +230,6 @@ theorem two_nonfull_path_relations_series_full
 #print axioms RelayPathColoring35.alternating_eq_alt
 #print axioms RelayPathColoring35.two_nonfull_paths_series_full
 #print axioms RelayPathColoring35.two_nonfull_path_relations_series_full
+#print axioms RelayPathColoring35.two_parallel_bundles_series_full
 
 end RelayPathColoring35
