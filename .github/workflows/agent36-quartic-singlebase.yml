@@ -1,0 +1,27 @@
+name: Agent36 single reduced common basepoint quartic exclusion
+on:
+  push:
+    branches: [ci/agent36]
+    paths:
+      - 'problems/dao-four-cubes-membership/sims/QuarticSingleBase36.lean'
+      - 'problems/dao-four-cubes-membership/sims/quartic_singlebase36.py'
+      - '.github/workflows/agent36-quartic-singlebase.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict scalar kernel and exact replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd problems/dao-four-cubes-membership/sims
+          test "$(git hash-object QuarticSingleBase36.lean)" = 50e59952373b7830776b8805949c4ae994f9d244
+          test "$(git hash-object quartic_singlebase36.py)" = ee3fa876094a18f7c03918bcda42a69090fcca77
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o QuarticSingleBase36.olean QuarticSingleBase36.lean
+          LEAN_PATH="$PWD" leanchecker QuarticSingleBase36
+          python3 quartic_singlebase36.py
