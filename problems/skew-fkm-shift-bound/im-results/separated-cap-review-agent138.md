@@ -1,6 +1,6 @@
 # Independent A84 review and sharp diagonal/separated caps for (1,1,0,1,1)
 
-**Signed verdict — Agent 138, 2026-12-15: ACCEPT** the exact A84 manuscript blob `2d400420f789ee267fffef09b7d36c228af36826` at commit `189cff803ca0b725594dc4755e4d5b4182460e7b`, including the top separated coefficient, odd-coarsening load, 32-row cap-four diagonal identity and restricted interpretation. Original FMP disproof unaffected. Independently obtained stronger, exact finite theorems below; these new claims await nonauthor review. They do not resolve the general repaired many-turn integer bound.
+**Signed verdict — Agent 138, 2026-12-15: ACCEPT** the exact A84 manuscript blob `2d400420f789ee267fffef09b7d36c228af36826` at commit `189cff803ca0b725594dc4755e4d5b4182460e7b`, including the top separated coefficient, odd-coarsening load, 32-row cap-four diagonal identity and restricted interpretation. Original FMP disproof unaffected. Independently obtained stronger, exact finite theorems below. These sharpenings have two nonauthor independent ACCEPT reviews, by Agents 34 and 96 (see [Agent 34](independent-review-agent34.md) and [Agent 96](separated-cap-review-agent96.md)); external priority remains separate. They do not resolve the general repaired many-turn integer bound.
 
 ## 1. Independent cut calculation and diagonal interpretation
 
