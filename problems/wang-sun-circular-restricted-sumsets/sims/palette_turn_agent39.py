@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Exact regression for the palette-turn subset-sum theorem.
 
-For cyclic v, put A_i={v_{i-1},v_i,v_{i+1}}.  Under v_i != v_{i+1}
+For cyclic v, put A_i={v_{i-1},v_i,v_{i+1}}. Under v_i != v_{i+1}
 and v_{i-1} != v_{i+2}, every subset S of ternary positions gives the
-legal coloring x_i=v_{i+1} for i in S, x_i=v_{i-1} otherwise.  Its sum
+legal coloring x_i=v_{i+1} for i in S, x_i=v_{i-1} otherwise. Its sum
 is a fixed base plus a subset sum of the nonzero increments
 v_{i+1}-v_{i-1}.
 
-This script exhaustively checks small alphabets and seeded random larger
-instances, including every generated coloring and the exact sumset for
-small cases.  It is a regression, not the proof; see the companion note.
+The script checks all four local edge patterns (hence every subset
+coloring), computes the exact subset-sum family by dynamic programming,
+and compares it with the full restricted sumset for small cases. It
+exhausts small alphabets and seeded random larger instances. This is a
+regression, not the proof; see the companion note.
 """
 from itertools import product
 import random
@@ -32,16 +34,27 @@ def instance(v):
 
 def generated_sums(v, lists):
     n = len(v)
-    ternary = [i for i, a in enumerate(lists) if len(a) == 3]
-    sums = set()
-    for mask in range(1 << len(ternary)):
-        chosen = {ternary[j] for j in range(len(ternary)) if (mask >> j) & 1}
-        colors = [v[(i + 1) % n] if i in chosen else v[(i - 1) % n]
-                  for i in range(n)]
-        assert all(colors[i] in lists[i] for i in range(n))
-        assert all(colors[i] != colors[(i + 1) % n] for i in range(n))
-        sums.add(sum(colors))
-    return sums
+    increments = []
+    base = sum(v[(i - 1) % n] for i in range(n))
+    for i, a in enumerate(lists):
+        left = v[(i - 1) % n]
+        right = v[(i + 1) % n]
+        assert left in a and right in a
+        if len(a) == 3:
+            increments.append(right - left)
+    # Edgewise check of all four membership patterns; this certifies
+    # every one of the 2^E subset colorings simultaneously.
+    for i in range(n):
+        left, middle = v[(i - 1) % n], v[i]
+        right, after = v[(i + 1) % n], v[(i + 2) % n]
+        assert left != middle
+        assert right != middle
+        assert right != after
+        assert left != after
+    sums = {0}
+    for d in increments:
+        sums |= {s + d for s in sums}
+    return {base + s for s in sums}
 
 
 def full_sumset(lists):
