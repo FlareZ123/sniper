@@ -1,0 +1,18 @@
+name: Agent 14 weighted valuation transfer
+on:
+  push:
+    branches: [ci/agent14]
+    paths:
+      - '.github/workflows/agent14-weighted-transfer.yml'
+      - 'problems/binomial-derivative-fingerprint/sims/weighted_blocks14.py'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/binomial-derivative-fingerprint/sims/weighted_blocks14.py
+          sparse-checkout-cone-mode: false
+      - run: python3 -B problems/binomial-derivative-fingerprint/sims/weighted_blocks14.py
