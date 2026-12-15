@@ -1,0 +1,56 @@
+name: Agent58 lower-frontier interval certificates
+on:
+  push:
+    branches: [ci/agent58]
+    paths:
+      - '.github/workflows/agent58-lower-frontier.yml'
+      - 'problems/additive-permutation-generation/sims/lower_frontier58/**'
+      - 'problems/additive-permutation-generation/sims/one_core58/model.py'
+      - 'problems/additive-permutation-generation/sims/three_gap58/theory.py'
+      - 'problems/additive-permutation-generation/sims/three_gap58/rup.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shape: ['1111000', '1112001', '1221000x00']
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/additive-permutation-generation/sims/lower_frontier58
+            problems/additive-permutation-generation/sims/one_core58
+            problems/additive-permutation-generation/sims/three_gap58
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Install Z3 shared library
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y libz3-4
+      - name: Exact unbounded integer certificate
+        run: |
+          echo "revision $(git rev-parse HEAD)"
+          lean --version
+          cadical --version
+          python3 problems/additive-permutation-generation/sims/lower_frontier58/replay.py --shape ${{ matrix.shape }} --out "$RUNNER_TEMP/lower-frontier"
+      - name: Preserve complete certificate and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lower-frontier-${{ matrix.shape }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/lower-frontier/
+          if-no-files-found: ignore
+          retention-days: 30
