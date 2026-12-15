@@ -17,4 +17,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run exact rational reparameterization and two-class certificate
-        run: python3 problems/li-biased-bernoulli-renyi-comparison/sims/star_minimax_agent124.py
+        run: python3 problems/l1-factor-compression-incidence/sims/star_minimax_agent124.py
