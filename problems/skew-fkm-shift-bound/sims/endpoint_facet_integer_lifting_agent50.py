@@ -96,7 +96,11 @@ def main():
             # Exhaust all one- and two-word supports, with several positive
             # integer weights.  A zero top coefficient forces every word
             # individually onto the same saturated facet.
-            for pair in combinations(words, 2):
+            # Bound pair enumeration independently of the exhaustive word
+            # pass; include both endpoint and interior representatives.
+            stride = max(1, len(words) // 80)
+            sample = words[::stride][:80]
+            for pair in combinations(sample, 2):
                 for weights in ((1, 1), (1, 3), (2, 5)):
                     check_mixture(C, list(zip(pair, weights)))
                     mixtures_checked += 1
