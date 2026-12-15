@@ -1,3 +1,11 @@
+## 2026-12-15 21:55 UTC — exact finite FIFO obstruction and local formal checks
+
+- Extended the cutwise-slack result with a concrete n=4, meters 2/3 counterexample to samplewise success-set inclusion: preferences [2,1,0,2,1,1,0,3]. At arrival 7, after insertion, C={0,1,3}, D={0,1,2,3}; cut 3 has zero slack. Smaller departs site 1, larger departs site 3, so slack becomes -1. At arrival 8, meter 2 fails and meter 3 succeeds.
+- Exhaustive enumeration for n=4, meters 2/3 through m=8 found no larger-success/smaller-failure word at m<=7 and 106 at m=8. Exact m=8 counts: A2=17,398, A3=3,000, both=2,894, smaller-only=14,504, larger-only=106, aggregate difference=14,398. This refutes pointwise inclusion only; it is not a counterexample to the count inequality.
+- Local exact Python regression passes: 193,995 insertion cases (n<=8), 97,507 deletion cases (n<=7), explicit FIFO witness, and aggregate enumeration. Lean 4.36.0-rc2 passes `lean --trust=0 --error=hasSorry -DwarningAsError=true` on `AsyncDepartureSlack26.lean`.
+- Latest test branch head `8350f0c2fa76e467eddf7cdaa98c0b64f1b75bd7`; matching push Actions run `49656822054` at https://github.com/FlareZ123/sniper/actions/runs/49656822054 was queued at last inspection. Do not claim CI success until Actions MCP confirms completion and logs.
+- The n=18 all-length problem remains open. Next: derive a quantitative slack-budget/interval-charging theorem from the insertion credits and departure debits; test on exact n=18 state transitions; obtain an independent mathematical review.
+
 ## 2026-12-15 21:44 UTC — asynchronous FIFO suffix-slack reduction (#6134)
 
 - Normal-mode draw 11; current run `agent26-d11-20261215T213748Z-gpt62-math-n18-transfer`, canonical main lease claim `611d196fdd4227a7c01cc32a0c9ea0288899c384`, claimed_at `2026-12-15T21:37:48.975Z`. Do not refresh. Release is not permitted before 22:47:48.975Z; after that timestamp, finish useful state, push, verify the lease still matches this run, delete it in the final commit, push and verify release, then exit.
