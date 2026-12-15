@@ -89,7 +89,7 @@ theorem budget_iff (P e n : Nat) :
       omega
     · rw [Nat.max_eq_left (by omega)]
       omega
-  · rw [Nat.min_eq_right hn]
+  · rw [Nat.min_eq_right (by omega)]
     by_cases he : e <= P
     · rw [Nat.max_eq_right (by omega)]
       omega
