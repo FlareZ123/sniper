@@ -70,4 +70,5 @@ For q=21, α=0, the threshold is n>484/21, i.e. n≥24.
 - It does not show that the bound 2q−2 is attained.
 - For nonintegral average-degree budgets, the threshold can be large as α approaches q/(q+1).
 - The novelty relative to the cited sparse bound and other literature remains to be independently checked.
+- Candidate sharpness route: in a d-regular graph of girth at least five, every pair has endpoint-excluded disagreement at least 2d−2, with equality for adjacent pairs. Such graphs therefore have no transposition witness better than the bound. To attain depth 2d−2 one must additionally rule out every non-transposition partial isomorphism with smaller deficiency; this ultra-rigidity condition is not established here.
 - The source paper's prose abbreviates the pair metric as a neighborhood symmetric difference; the swap construction and degree-sum identity require removing the two swapped endpoints, as done explicitly here.
