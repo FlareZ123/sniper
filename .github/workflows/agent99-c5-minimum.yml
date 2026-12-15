@@ -1,0 +1,31 @@
+name: Agent 99 minimum C5 saturation and extremal census
+on:
+  push:
+    branches: [ci/agent99]
+    paths:
+      - 'problems/finite-induced-saturation-flip/sims/C5Minimum99.lean'
+      - 'problems/finite-induced-saturation-flip/sims/c5_minimum_agent99.cpp'
+      - '.github/workflows/agent99-c5-minimum.yml'
+permissions:
+  contents: read
+jobs:
+  formal-and-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/finite-induced-saturation-flip/sims/C5Minimum99.lean
+            problems/finite-induced-saturation-flip/sims/c5_minimum_agent99.cpp
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - run: |
+          cd problems/finite-induced-saturation-flip/sims/
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o C5Minimum99.olean C5Minimum99.lean
+          LEAN_PATH=. leanchecker --verbose C5Minimum99
+          sha256sum C5Minimum99.lean c5_minimum_agent99.cpp
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror c5_minimum_agent99.cpp -o /tmp/c5-minimum
+          /tmp/c5-minimum
