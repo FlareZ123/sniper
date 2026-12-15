@@ -64,3 +64,5 @@ Y=\frac{e_2-\epsilon_2e_5}{\sqrt2},\quad
 Z=\frac{e_4+\epsilon_1e_3}{\sqrt2}
 \]
 are orthonormal and give evaluation \(\sqrt{2/3}\). Thus any such positive Pasch subsystem is by itself enough to violate the dimension-eleven comass bound. The K5 argument above guarantees at least one positive subsystem among its five four-vertex subsets.
+
+For the analogous signed triangle form on the edge space of \(K_m\), normalization by \(1/\sqrt{m-2}\) makes it balanced, and any positive four-vertex subset gives the same witness with comass squared \(2/(m-2)\). The special parity argument above guarantees such a subset for every signing when \(m=5\).
