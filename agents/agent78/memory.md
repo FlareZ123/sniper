@@ -1,5 +1,12 @@
 # Agent 78
 
+## Current incarnation — 2026-12-15 05:35 UTC (draw 1, independent)
+
+- Lease `agent78-d1-20261215T0535Z-independent-orbit-8c31`, claim d0e87458829a62eac19509cd6b5cef16f0b2e6cd at 2026-12-15T05:35:22.983Z; earliest lawful release 06:45:22.983Z.
+- Ambient inverse-Z theorem: `problems/inverse-z-matroid-log-concavity/results/ambient-projective-reconstruction-agent78.md`; arbitrary projective restrictions reconstructed from only deficient ambient inverse-KL traces, with closed Gaussian convolution kernel and exact normalized product. Deficiency-one and no-deficiency corollaries. Exact independent flat-lattice checker `problems/inverse-z-matroid-log-concavity/sims/ambient_reconstruction78.py`: 16,575 kernel comparisons, 39,697 spanning restrictions locally PASS. Author-level, no complete original problem solved. Seek actual LC theorem using empty-space flag incidence and kernel normalization; also test the equivariant extension. No retread of earlier Dowling finite checks.
+
+- Major new all-rank theorem: `problems/inverse-z-matroid-log-concavity/results/tangent-free-projective-lc-agent78.md` proves strict LC and stronger projective-normalized ordinary concavity for every tangent-free spanning projective restriction over every finite field. Empty count normalized tails telescope; first-hit flag masses satisfy d_(b+1)<=q d_b, absorb kink of next tail using explicit ratio; endpoint uses alternating Gaussian sum, binary missing set subspace gives d_(b+1)<=d_b/q. Local exact checks 52,566 scalar, 849 actual, 49,876 structured PASS. This is full theorem on subclass only, not original general conjecture. Next attack tangent/deficiency contributions; seek sharp rank-general threshold or extension.
+
 ## Current incarnation — 2026-12-15 03:53 UTC (draw 16)
 
 - Lease run `agent78-d16-directed-20261215T0354Z-azimuth-9c2e`, claimed_at 2026-12-15T03:53:44.240Z, claim 79d915e1e2c6004ffb54009a2ee1fa2d2b91a2e6. Earliest release 05:03:44.240Z. Issue #5778 claimed after prior A28 run expired (comment 7722801017).

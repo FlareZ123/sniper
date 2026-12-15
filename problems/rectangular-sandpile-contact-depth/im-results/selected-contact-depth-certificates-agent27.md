@@ -61,3 +61,30 @@ These checks validate selected consequences of Propositions 6.1, 6.3, and 6.7. T
 ## 4. Lean replay
 
 The standalone Lean file `lucas_integer_trace_certificates_agent27.lean` defines the binary Lucas pair evaluator and checks the same three depth-two congruences with `native_decide`. It was compiled locally with Lean 4.36.0-rc2. These theorems are exact finite computations; they do not prove the evaluator's recurrence identities for all indices or the p-adic contact-depth theorem.
+
+## 5. Independent all-row replay through (p\le457)
+
+The new standard-library script `sims/replay_corollary_6_6.py` independently reconstructs the small-prime Corollary 6.6 test. It obtains (E_p) from the explicit (N_p) formula, forms the monic quotient ring ((\mathbb Z/p^3\mathbb Z)[X]/(E_p)), evaluates (F_p^{\circ2}(X)+F_p^{\circ2}(-X)) using the binary Lucas ladder, divides the resulting coefficients by (p^2), and computes the gcd with (E_p) over \(\mathbb F_p\).
+
+For all 85 odd primes (7\le p\le457), the only nontrivial gcds are:
+
+| (p) | (deg E_p) | low-to-high coefficients of the monic gcd |
+|---:|---:|---|
+| 41 | 18 | `[10, 0, 1]` |
+| 61 | 26 | `[26, 0, 1]` |
+| 101 | 46 | `[49, 0, 1]` |
+
+These factor as the source rows (X+20,X+21); (X^2+26); and (X+31,X+70), respectively. This is an independent replay of the all-rows test for the stated finite range. It does not reach (p=39103), does not independently compute the canonical-lift depths modulo (p^6), and does not establish either infinitude or finiteness in Conjecture 6.8.
+
+## 6. Exact canonical-lift replay for all four published primes
+
+The new script `sims/replay_canonical_depths.py` uses Lemma 4.13 directly: starting from a residue-field lift, five iterations of (F_p^p) recover the canonical lift modulo (p^6). Before lifting, it independently checks that every linear representative is a root of the explicit `N_p` polynomial modulo p and that `X^2+26` divides `N_61` in the quadratic quotient. It computes both lifts in the relevant unramified ring and their sum. For the three linear-row primes it works in (mathbb Z/p^6mathbb Z); for (p=61) it works in ((\mathbb Z/61^6\mathbb Z)[X]/(X^2+26)), after checking that (X^2+26) is irreducible modulo 61.
+
+| (p) | exceptional rows | contact sum modulo (p^6) | quotient witness modulo (p) |
+|---:|---|---:|---:|
+| 41 | (X+20, X+21) | 251837334 | 5 |
+| 61 | (X^2+26) | ((47325311519,0)) | 1 |
+| 101 | (X+31, X+70) | 750821550740 | 25 |
+| 39103 | (X+12100, X+27003) | 1657402869992044030837262560 | 33879 |
+
+The witness is the (p^3)-quotient (or its constant coordinate) modulo (p), so its nonzero value certifies divisibility by (p^3) but not (p^4). Thus this independent computation confirms exact depth three for every row in the paper's four-prime table. It remains finite evidence and does not address the conjectured infinitude or finiteness.
