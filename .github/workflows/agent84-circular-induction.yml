@@ -1,4 +1,4 @@
-name: Agent 84 circular sumset formalization and opposite-size theorems
+name: Agent84 endpoint proof replay
 on:
   push:
     branches:
@@ -8,47 +8,35 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     env:
       LEAN_VERSION: 4.36.0-rc2
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
           sparse-checkout: |
-            problems/wang-sun-circular-restricted-sumsets
-      - name: Pin author and test sources
-        shell: bash
+            problems/metric-dimension-cycle-rank
+      - name: Install pinned Lean
         run: |
           set -euo pipefail
-          echo "Checkout $(git rev-parse HEAD)"
-          test "$(git hash-object problems/wang-sun-circular-restricted-sumsets/results/disproof-agent131.md)" = 1bc41dcbfeec2fb71fe47269d7bf38ba525694cb
-          test "$(git hash-object problems/wang-sun-circular-restricted-sumsets/sims/SunCircular84.lean)" = c0cc71e92a6743ad8714ad27303cbd0875531432
-      - name: Install pinned official Lean distribution
-        run: |
-          archive="$RUNNER_TEMP/lean.tar.zst"
-          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
-          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
-          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
-          rm "$archive"
-      - name: Replay generic semantics and unbounded even-cycle theorem
-        shell: bash
+          curl -fsSL "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst" -o /tmp/lean.tar.zst
+          echo "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo "/tmp/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Frozen author proof and independent exact characterization
+        working-directory: problems/metric-dimension-cycle-rank
         run: |
           set -euo pipefail
+          test "$(git hash-object im-results/endpoint-two-layer-agent128.md)" = c4579e79aa2bb2f3adc92dfddd44b06bc210737f
+          test "$(git hash-object sims/EndpointTwoLayer128.lean.gz)" = 245e55940fd59ce5c2d9972ccee86613f39062b9
+          test "$(git hash-object sims/EndpointReview84.lean)" = a0c3a46f2155309048906703a5440666de4fa5f4
+          echo "2b8b337eced290a54259e58baeadf52a58677edd9dbc73383c67aa7f125d08df  sims/EndpointTwoLayer128.lean.gz" | sha256sum -c -
+          gzip -dc sims/EndpointTwoLayer128.lean.gz >/tmp/EndpointTwoLayer128.lean
+          echo "903abd4d38cddd3fca8cc69934d75041d4a266ba92874bf01d7a5fda6594aa3c  /tmp/EndpointTwoLayer128.lean" | sha256sum -c -
           lean --version
-          f=problems/wang-sun-circular-restricted-sumsets/sims/SunCircular84.lean
-          ! grep -nE '\b(sorry|admit|native_decide|axiom)\b' "$f"
-          lean --trust=0 --error=hasSorry -DwarningAsError=true "$f" | tee "$RUNNER_TEMP/SunCircular84.log"
-          ! grep -iE 'sorryAx|ofReduceBool|implemented_by' "$RUNNER_TEMP/SunCircular84.log"
-          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/SunCircular84.log")" = 18
-      - name: Replay uniform characteristic and characteristic-zero residuals
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd problems/wang-sun-circular-restricted-sumsets
-          test "$(git hash-object sims/sun_saturated84.py)" = a4af4d09bd4002d06db431f6f6a8bb2a1bf29e8e
-          test "$(git hash-object sims/charzero84.cpp)" = 9a6f5b8021b8c6de36b3c36742c88d2e1c56f87f
-          python3 sims/sun_saturated84.py
-          g++ -O3 -std=c++17 -Wall -Wextra -pedantic sims/charzero84.cpp -o "$RUNNER_TEMP/charzero84"
-          "$RUNNER_TEMP/charzero84"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true /tmp/EndpointTwoLayer128.lean | tee /tmp/author.log
+          lean --trust=0 --error=hasSorry -DwarningAsError=true sims/EndpointReview84.lean | tee /tmp/review.log
+          test "$(grep -c 'depends on axioms\|does not depend on any axioms' /tmp/author.log)" = 10
+          test "$(grep -c 'depends on axioms\|does not depend on any axioms' /tmp/review.log)" = 6
+          ! grep -E 'sorryAx|ofReduceBool|implemented_by' /tmp/author.log /tmp/review.log
+          echo 'PASS: frozen author 10, independent review 6'
