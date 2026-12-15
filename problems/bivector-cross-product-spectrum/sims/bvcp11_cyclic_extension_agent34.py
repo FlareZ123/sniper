@@ -127,6 +127,12 @@ def main():
     sigma03 = pair_norm_sigma_squared(sigma, 0, 3)
     assert (beta04, sigma04) == (Fraction(0), 4)
     assert (beta03, sigma03) == (Fraction(1, 3), 3)
+    support04 = [(pq, sigma_value(sigma, (0, 4, *pq))) for pq in PAIRS
+                 if sigma_value(sigma, (0, 4, *pq))]
+    support03 = [(pq, sigma_value(sigma, (0, 3, *pq))) for pq in PAIRS
+                 if sigma_value(sigma, (0, 3, *pq))]
+    assert support04 == [((1, 6), -1), ((1, 9), -1), ((2, 3), 1), ((5, 8), -1)]
+    assert support03 == [((2, 4), -1), ((5, 9), -1), ((8, 9), -1)]
     t2_04 = Fraction(1, sigma04)
     t2_03 = (Fraction(1) - beta03) / sigma03
     assert t2_04 == Fraction(1, 4) and t2_03 == Fraction(2, 9)
