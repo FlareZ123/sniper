@@ -1,0 +1,46 @@
+name: Agent 96 regular-target and odd-cycle checks
+
+on:
+  push:
+    branches:
+      - ci/agent96
+    paths:
+      - 'problems/finite-induced-saturation-flip/sims/agent96-review/**'
+      - '.github/workflows/agent96-regular-target-review.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-cpp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact C++ regressions
+        run: |
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/finite-induced-saturation-flip/sims/agent96-review/count_degree34_order8_agent51.cpp -o /tmp/count_degree34
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/finite-induced-saturation-flip/sims/agent96-review/c5_order8_exact_agent51.cpp -o /tmp/c5_order8
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/finite-induced-saturation-flip/sims/agent96-review/c5_rook_order9_agent51.cpp -o /tmp/c5_rook
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/finite-induced-saturation-flip/sims/agent96-review/rook_odd_cycle_check_agent96.cpp -o /tmp/rook_odd_cycle
+      - name: Independent Gray-code degree-sequence count
+        run: /tmp/count_degree34
+      - name: Exhaustive order-eight C5 exclusion
+        run: /tmp/c5_order8
+      - name: 3x3 rook-graph C5 saturation witness
+        run: /tmp/c5_rook
+      - name: Rook-graph odd-cycle generalization, m=3 and m=4
+        run: |
+          /tmp/rook_odd_cycle 3
+          /tmp/rook_odd_cycle 4
+  lean-kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lean_version: 4.36.0-rc2
+      - name: Kernel-check arithmetic lemmas with no sorry
+        run: |
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/finite-induced-saturation-flip/sims/agent96-review/RegularSaturation51.lean
