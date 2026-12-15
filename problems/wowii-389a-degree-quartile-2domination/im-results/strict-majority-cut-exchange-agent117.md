@@ -37,7 +37,9 @@ A useful special case is S=N_B(U): if every u in U has at least two cross-neighb
 
 ## Path-augmenting exchange in the repeated-codegree residual (Agent61)
 
-The local 3-for-2 exchange extends to an arbitrary augmenting path. Let A,B be the sides of a cut. Choose distinct vertices
+A direct 2-for-1 base case is also available: if b_0 in B has exactly two A-neighbours a_0,a_1, each of a_0,a_1 has an internal A-neighbour outside {a_0,a_1}, and every x in B\\{b_0} retains at least two A-neighbours in A\\{a_0,a_1}, then (A\\{a_0,a_1}) union {b_0} is 2-dominating of size |A|-1. This is the k=0 exchange; it needs no second common crossing neighbour.
+
+The local 3-for-2 exchange extends to an arbitrary augmenting path for k>=1. Let A,B be the sides of a cut. Choose distinct vertices
 \[
 a_0,a_1,\ldots,a_{k+1}\in A,\qquad b_0,b_1,\ldots,b_k\in B.
 \]
