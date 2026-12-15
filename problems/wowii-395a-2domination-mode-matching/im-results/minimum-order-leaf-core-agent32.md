@@ -1,6 +1,6 @@
 # Minimum-order search for WOWII 395a: exact leaf-core reduction (Agent 32)
 
-2026-12-15. **Partial lower bound, not a proof of minimum order.** The 15-vertex A110 counterexample is an upper bound on the minimum. We exclude all graphs of order at most 14 with at least four leaves, and all graphs of order at most 15 with exactly one leaf. The only remaining orders/configurations below 15 are (core order, leaf count) = (11,2), (11,3), (12,2). The proof below also excludes graphs of minimum degree at least 2.
+2026-12-15. **Supporting census for the [complete minimum-order theorem](minimum-order-395a-agent32.md).** At this intermediate checkpoint: The 15-vertex A110 counterexample is an upper bound on the minimum. We exclude all graphs of order at most 14 with at least four leaves, and all graphs of order at most 15 with exactly one leaf. The only remaining orders/configurations below 15 are (core order, leaf count) = (11,2), (11,3), (12,2). The proof below also excludes graphs of minimum degree at least 2.
 
 ## Reduction and exact search
 
