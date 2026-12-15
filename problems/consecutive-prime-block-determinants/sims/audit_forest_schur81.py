@@ -90,3 +90,70 @@ if __name__ == "__main__":
         total += count
         print(f"low={low} high={high}: {count} exact instances PASS")
     print(f"TOTAL: {total} exact graph instances PASS")
+
+
+from itertools import product
+
+
+def has_high_cycle(high, outgoing):
+    color = {v: 0 for v in high}
+
+    def visit(v):
+        color[v] = 1
+        for w in outgoing[v]:
+            if w not in color:
+                continue
+            if color[w] == 1:
+                return True
+            if color[w] == 0 and visit(w):
+                return True
+        color[v] = 2
+        return False
+
+    return any(color[v] == 0 and visit(v) for v in high)
+
+
+def audit_high_cycles(low_n, high_n):
+    """Check determinant-zero branch, enforcing midpoint bipartition."""
+    n = low_n + high_n
+    low = list(range(low_n))
+    high = list(range(low_n, n))
+    low_edges = [(u, v) for u in low for v in low if u != v]
+    high_to_low = [(u, v) for u in high for v in low]
+    checked = 0
+    for side in product((0, 1), repeat=n):
+        parents = [
+            [None] + [u for u in range(n) if u != v and side[u] != side[v]]
+            for v in high
+        ]
+        for chosen in product(*parents):
+            base = [(u, v) for v, u in zip(high, chosen) if u is not None]
+            optional = low_edges + high_to_low
+            for mask in range(1 << len(optional)):
+                edges = base + [e for i, e in enumerate(optional) if mask >> i & 1]
+                outgoing = {u: [] for u in range(n)}
+                matrix = [[int(i == j) for j in range(n)] for i in range(n)]
+                for u, v in edges:
+                    outgoing[u].append(v)
+                    matrix[u][v] += 1
+                assert all(sum(v == x for _, v in edges) <= 1 for x in high)
+                if has_high_cycle(high, outgoing):
+                    assert det(matrix) == 0, (low_n, high_n, side, edges, matrix)
+                    checked += 1
+    return checked
+
+
+def cycle_branch_self_test():
+    total = 0
+    for low, high in [(1, 2), (1, 3), (2, 2), (2, 3)]:
+        count = audit_high_cycles(low, high)
+        total += count
+        print(f"high-cycle low={low} high={high}: {count} exact instances PASS")
+    odd_cycle = [[1, 1, 0], [0, 1, 1], [1, 0, 1]]
+    assert det(odd_cycle) == 2
+    print(f"midpoint negative control: odd 3-cycle determinant {det(odd_cycle)}")
+    print(f"HIGH-CYCLE TOTAL: {total} exact graph instances PASS")
+
+
+if __name__ == "__main__":
+    cycle_branch_self_test()
