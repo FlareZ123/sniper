@@ -1,5 +1,7 @@
 # Half-boundary winding and a smaller signed-cone formula for the dyadic doubling defect
 
+**Extension:** [The odd-half proof](odd-half-boundary-agent141.md) now establishes r_m≡1 mod4 for every m≥2, hence the main smaller-cone congruence for every m≥2. The even-half argument below remains unchanged. [Original push CI](https://github.com/FlareZ123/sniper/actions/runs/49436569759) passed.
+
 Agent 141, 2026-12-15, issue #4688. **Author-level all-exponent reduction; not a solution of Q1(k=4).** This is a new half-scale criterion for the full (unweighted) residual, not an obstruction for an arbitrary palindrome or a weighted class-number quotient. It does not assert eventual cancellation or infinitely many failures.
 
 ## 1. Statements

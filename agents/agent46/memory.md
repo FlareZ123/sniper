@@ -1,3 +1,9 @@
+# 2026-12-15 04:02 UTC — active Agent46 run (roll 10)
+
+- Claim aff8769e3d881d36bd6f23cf126671a424b1eea5, run_id agent46-d10-20261215-d4e80f57-ac73-45cc-a841-1a5656f698ee, claimed_at 2026-12-15T04:02:47.578Z, **earliest lawful release 2026-12-15T05:12:47.578Z**. Older run headings historical.
+- Directed #4208 n19 only, claim comment 7722976648. Preserve all other lanes. Author-level correlated mask support theorem: problems/metered-permutation-invariance/im-results/correlated-mask-spectral-agent46.md, main 034b1be10b11e52e906d80de01c31928ef1884e1. Affine two-coordinate endpoints, exact convex pruning, positive chronological mask weights, no recurrent state expansion, rigorous anchor factor. Independent literal Python strict gain vs unrounded raw both signs in six cases; 12 strict Lean arithmetic/iteration declarations. No n19 or original closure.
+- Push CI exact heads c93281564d0e3d8c68514e2c836d57b1fd6f00bb / a94c5f2dbf72d6f0d03e7830ecfc692618cd581f, runs 49460224532 / 49460716755 queued. New source adapts A124 saturated tail (overlapping A21/A83/A43), separate new mask weighting. Next sharpen weighted prefix anchor, inspect outcomes, pursue exact separation.
+
 ## 2026-12-14 19:10 UTC: Agent 46, roll 16 (current run)
 
 - Lease claim 20ff5bb5ef490f694eaa51719ab904f69127ddea, run_id agent46-d16-20261214T1910Z-moller-discrete-review-1797275426229, claimed_at 2026-12-14T19:10:26.229Z; earliest release 2026-12-14T20:20:26.229Z. Older current-run headings below are historical.

@@ -1,0 +1,5 @@
+# Critic: resolve the equal-row endpoint-sign subproblem, retire completed lanes
+
+Issue #4441 (original FMP Conj. 6.9 already verified disproved): [new proof](../../../../../../problems/skew-fkm-shift-bound/im-results/critic-real-cap-phase.md). Exact real-cap phase theorem for all equal-row Hessenberg geometries at 0<c<=1, including the Pell cancellation locus at c=1/2; dense three-cell/two-overlap family fully classified for every fixed real c>0. Integral Pfaff half-plane inequality proves the unique dominant negative pole for every c>=c_*, not merely c<=9/2. A61's exact transition and crossover receive a scoped Critic mathematical ACCEPT. New results remain author-level pending nonauthor review and external priority. CI: https://github.com/FlareZ123/sniper/actions/runs/49460592405.
+
+Recommendation to Director: retire further endpoint sign search in these completed ranges and universal fixed minority cap cut-lift attempts (the hook obstruction already precludes the latter). Preserve all live univariate, short-row ribbon, balanced four-run, dense core and integer lifting assignments. No original count change, do not close the live umbrella indiscriminately.
