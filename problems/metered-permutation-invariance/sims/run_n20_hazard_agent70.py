@@ -2,6 +2,7 @@
 """Run exact n=20, meter 10/11 spatial-age hazard tests and validate their logs."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -12,6 +13,12 @@ from pathlib import Path
 if len(sys.argv) != 2:
     raise SystemExit("usage: run_n20_hazard_agent70.py /path/to/meter_pair_spatial43")
 binary = str(Path(sys.argv[1]).resolve())
+source_path = Path(__file__).with_name("meter_pair_spatial43.cpp")
+source_bytes = source_path.read_bytes()
+source_blob_sha = hashlib.sha1(b"blob " + str(len(source_bytes)).encode() + b"\\0" + source_bytes).hexdigest()
+expected_source_blob_sha = "a74bd02976819dbb6dfdde506bc12ff1696d92cc"
+if source_blob_sha != expected_source_blob_sha:
+    raise SystemExit(f"unexpected transfer source blob: {source_blob_sha}")
 outdir = Path("artifacts")
 outdir.mkdir(parents=True, exist_ok=True)
 horizon = int(os.environ.get("HORIZON", "120"))
@@ -88,6 +95,7 @@ for a, d in thresholds:
     }
 result = {
     "problem": "metered parking n=20 adjacent meter 10->11",
+    "source_blob_sha": source_blob_sha,
     "finite_prefix_source": "A34 short-word containment, m<=23",
     "lower_visible_singletons": lower_l,
     "upper_visible_singletons": upper_l,
