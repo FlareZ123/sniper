@@ -80,6 +80,22 @@ The hockey-stick identity yields
 ]
 Thus (1) is (|\\mathcal P_{N,J,t,r}|\\le\\Psi_{J+r}(N+t)). In particular, if (J+r\\le4), the bound is exactly the cumulative internal-b core capacity. The (r=0) shells with (J\\le3) have degree at most three; positive-(r) shells can introduce the degree-four/five terms that still need to be controlled against the rank-three frontier.
 
+## A reachable degree-five phase
+
+The (j=5) layer in the positive-r bound is not merely an artifact of summing impossible boundary phases. The code
+[
+C=\{b,aab,abba\}
+]
+is prefix-free, hence UD. Take the partial realization
+[
+x=aab\,bb\,a
+]
+with completed word
+[
+y=aab\,bb\,abba.
+]
+Here (N=3), (J=3), the unfinished suffix of the final (abba) is (bba), so ((t,r)=(1,2)); the leading and trailing b-runs are both zero. Thus (m=N+t=4) and the trimmed core has (j=5) internal b's. This exhibits a genuine phase-resolved shell at the degree-five layer. Any rank-three argument must control or charge such positive-r states by additional structure, not simply assert that the high layers are unreachable.
+
 ## Lean-checked prefix sublemma
 
 The file [PartialPrefixCountsAgent68.lean](../sims/PartialPrefixCountsAgent68.lean) uses only Lean's standard library and kernel-checks the prefix-uniqueness step: if two prefixes of the same binary word have equal a-count and equal b-count, then the prefixes are equal. This formalizes the cumulative-count argument used in the completion-map injection. It does **not** formalize the UD padding/core injection or the full completion-shell theorem. Checked locally with Lean 4.36.0-rc2.
@@ -97,6 +113,18 @@ Summing the disjoint (e\)-shells gives the all-prefix bound
 \tag{2}
 ]
 The example (C=\{b,ab,aab\}\) shows why the sum over (e\) is needed: the same trimmed core can occur in different exterior-padding phases, but the core injection is valid within each fixed-(e\) shell. When (r=0\) and (J\le3\), (2) simplifies to (\binom{N+t+J}{J}\), still cubic or lower. Positive-(r\) shells retain the higher-degree terms identified above.
+
+### Closed form when J<=3 and r<=2
+
+Write (m=N+t) and (\\Theta_{J,r}(m)=\\sum_{e=0}^{J}\\Psi_{J-e+r}(m)). For (J\\le3) and (r\\le2), the hockey-stick identities give the compact cases
+[
+\\begin{aligned}
+\\Theta_{J,0}(m)&=\\binom{m+J}{J},\\\\
+\\Theta_{J,1}(m)&=\\binom{m+J+1}{J+1}-1,\\\\
+\\Theta_{J,2}(m)&=\\binom{m+J+2}{J+2}-(m+1)-\\mathbf 1_{J=3}.
+\\end{aligned}
+]
+Thus the no-remaining-b shell (r=0) is degree at most three. Positive-(r) shells expose the degree-four/five contribution explicitly.
 
 ## Why this is useful, and what it does not prove
 
