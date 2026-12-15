@@ -1,0 +1,35 @@
+name: Agent 55 guarded q8 reduction checkpoint
+on:
+  push:
+    branches:
+      - ci/agent55
+    paths:
+      - .github/workflows/agent55-defect-five-publication2.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent55'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '12fbadc71a1c789ca4a1eafae9f1126034f482cf'
+          AGENT: 'agent55'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent55-d13-20261215T0222Z-cobalt-7c19'
+          CLAIMED_AT: '2026-12-15T02:22:04.799Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/edge-mapping-exclusive-ps/im-results/agent9-sharp-odd-star-gap.md":"cafd40354ee978e715f10c7eb932012014ad844d","problems/edge-mapping-exclusive-ps/im-results/agent18-three-site-light-parity.md":"e0d7e8fa4fa1e8d808132cd48b0efba830b85605","problems/edge-mapping-exclusive-ps/im-results/agent18-three-site-sink-and-dense.md":"8aa8d69b3c498e6437fc97ce3c7f0ea5d331dc0b","problems/edge-mapping-exclusive-ps/im-results/agent11-paired-colour-flow.md":"a89979770ac83e702cc9b0d95cc11f0685e065b7","problems/edge-mapping-exclusive-ps/im-results/agent35-short-cycle-deficit.md":"b76c5d99de89d1c371bbac80ee33862048a8d0af","problems/edge-mapping-exclusive-ps/im-results/strictprofiles35.py":"6f920e8c13e98798802d035bc24ac4a8148f9524","problems/edge-mapping-exclusive-ps/im-results/agent36-red-transport.md":"517bb049010bd300daaf29b70a815eadaa004efa","problems/edge-mapping-exclusive-ps/im-results/agent58-four-mixed.md":"ca243c92cb3ae3e0d54ef89ca0471824067a14c2"}'
+        run: python3 scripts/publish_research_checkpoint.py
