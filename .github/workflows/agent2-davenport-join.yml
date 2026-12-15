@@ -1,0 +1,113 @@
+name: Agent 2 joined Davenport endpoint and terminal proofs
+on:
+  push:
+    branches:
+      - ci/agent2
+    paths:
+      - 'problems/davenport-c6-rank4/sims/CodeTerminal2.lean'
+      - 'problems/davenport-c6-rank4/sims/QuotientBridge2.lean'
+      - 'problems/davenport-c6-rank4/sims/case_join2.py'
+      - '.github/workflows/agent2-davenport-join.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: core
+            row: 0
+            artifact: 0
+            zip: none
+            pairs: none
+            direct: none
+          - lane: zero
+            row: 13
+            artifact: 16393792973
+            zip: 6b51494fff6e9967742a07f33e523d36acb87e2a85d607a207f9ced8d0695a79
+            pairs: e4315953ed3b47fb2ba368b6a3453070999b0be20f071ce5e9368823974afbee
+            direct: 4d13f33acec1f05b1dcb5cf27dd2a7d8f5fe1da9a74213f63c78bd414459c376
+          - lane: one
+            row: 172
+            artifact: 16392962836
+            zip: 1281beef55d535e02f0ef0ec7bb031ef0b7c8a8962513fb7abc429c11acd85e0
+            pairs: 2379c5d3994cd1c7b38814592bbcfb60f643d3f691be8a319c8e9af6a9292c11
+            direct: 4db7383d4cb20555e451cd28fc0d2f02f0f72915c8d9052eaad9503178865f82
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pinned Lean
+        run: |
+          set -euxo pipefail
+          curl -L --retry 4 -o /tmp/lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst
+          echo "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst" | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Build exact source imports
+        working-directory: problems/davenport-c6-rank4/sims
+        run: |
+          set -euxo pipefail
+          export LEAN_PATH="$PWD:$PWD/quotient96-lean"
+          cat >/tmp/build_join2.py <<'PY'
+          import pathlib,re,subprocess,sys
+          seen=set()
+          def build(mod):
+              if mod in seen: return
+              seen.add(mod)
+              candidates=[pathlib.Path(mod+'.lean'),pathlib.Path('quotient96-lean')/(mod+'.lean'),pathlib.Path('join2-generated')/(mod+'.lean')]
+              p=next((x for x in candidates if x.is_file()),None)
+              if p is None: return
+              for line in p.read_text().splitlines():
+                  m=re.match(r'^import (.+)$',line)
+                  if m:
+                      for imp in m.group(1).split(): build(imp)
+              if p.with_suffix('.olean').is_file(): return
+              print('BUILD',mod,flush=True)
+              cmd=['lean','--trust=0','--error=hasSorry']
+              if mod in ('CodeTerminal2','QuotientBridge2') or mod.startswith(('DavenportJoined2_','Case')):
+                  cmd+=['-DwarningAsError=true']
+              out=subprocess.run(cmd+['-o',str(p.with_suffix('.olean')),str(p)],stderr=subprocess.STDOUT,stdout=subprocess.PIPE,text=True)
+              print(out.stdout,flush=True)
+              out.check_returncode()
+              for ax in re.findall(r'depends on axioms: \[([^\]]*)\]',out.stdout):
+                  assert set(x.strip() for x in ax.split(','))<= {'propext','Quot.sound','Classical.choice'},(mod,ax)
+          for mod in sys.argv[1:]:build(mod)
+          PY
+          python /tmp/build_join2.py CodeTerminal2 QuotientBridge2
+      - name: Recover immutable source data
+        if: matrix.lane != 'core'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/${{ matrix.artifact }}/zip" > /tmp/inputs.zip
+          echo "${{ matrix.zip }}  /tmp/inputs.zip" | sha256sum -c
+          unzip -p /tmp/inputs.zip case-01/pair-domains.txt > /tmp/pair-domains.txt
+          unzip -p /tmp/inputs.zip case-01/direct-domains.out > /tmp/direct-domains.out
+          echo "${{ matrix.pairs }}  /tmp/pair-domains.txt" | sha256sum -c
+          echo "${{ matrix.direct }}  /tmp/direct-domains.out" | sha256sum -c
+      - name: Generate and check full normalized tuple
+        if: matrix.lane != 'core'
+        working-directory: problems/davenport-c6-rank4/sims
+        run: |
+          set -euxo pipefail
+          python -m pip install numpy
+          g++ -O3 -std=c++17 quotient96/gen.cpp -o /tmp/gen96
+          row=${{ matrix.row }}
+          /tmp/gen96 /tmp/pair-domains.txt "$row" "$((row+1))" /tmp/cert.txt
+          python case_join2.py /tmp/direct-domains.out /tmp/pair-domains.txt /tmp/cert.txt --row "$row" --output-dir join2-generated --cross-check
+          export LEAN_PATH="$PWD:$PWD/quotient96-lean:$PWD/join2-generated"
+          python /tmp/build_join2.py "DavenportJoined2_${row}_Terminal"
+      - name: Audit clean conclusion
+        if: matrix.lane != 'core'
+        working-directory: problems/davenport-c6-rank4/sims
+        run: |
+          set -euxo pipefail
+          row=${{ matrix.row }}
+          export LEAN_PATH="$PWD:$PWD/quotient96-lean:$PWD/join2-generated"
+          printf 'import DavenportJoined2_%s_Terminal\n#print axioms DavenportJoined2_%s_Terminal.no_atom\n' "$row" "$row" > join2-generated/FinalAudit.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true join2-generated/FinalAudit.lean | tee /tmp/axioms.txt
+          python -c "import re; s=open('/tmp/axioms.txt').read(); a=re.search(r'depends on axioms: \[([^\]]*)\]',s); assert a and set(x.strip() for x in a[1].split(','))<={'propext','Quot.sound','Classical.choice'},s"
