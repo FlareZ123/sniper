@@ -1,0 +1,56 @@
+name: Agent24 order23 triangle-mark Hall support
+on:
+  push:
+    branches: [ci/agent24]
+    paths:
+      - 'problems/imaginary-independence-root-minimum/sims/hall_triangle24.cpp'
+      - '.github/workflows/agent24-hall-triangle.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {q: 7, start: 0, end: 255}
+          - {q: 7, start: 255, end: 511}
+          - {q: 7, start: 511, end: 766}
+          - {q: 7, start: 766, end: 1022}
+          - {q: 7, start: 1022, end: 1278}
+          - {q: 7, start: 1278, end: 1533}
+          - {q: 7, start: 1533, end: 1789}
+          - {q: 7, start: 1789, end: 2045}
+          - {q: 8, start: 0, end: 2124}
+          - {q: 8, start: 2124, end: 4249}
+          - {q: 8, start: 4249, end: 6374}
+          - {q: 8, start: 6374, end: 8499}
+          - {q: 8, start: 8499, end: 10624}
+          - {q: 8, start: 10624, end: 12749}
+          - {q: 8, start: 12749, end: 14874}
+          - {q: 8, start: 14874, end: 16999}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build exact checker from frozen A32 sources
+        working-directory: problems/imaginary-independence-root-minimum/sims
+        run: |
+          set -euxo pipefail
+          sed 's/assert(a<=4);int full/assert(a<=5);int full/' forced_hall32.cpp > forced_hall32_base5.hpp
+          sed '/^int main(/,$d' forced_hall32_extended.cpp > forced_hall32_bounds.hpp
+          sed '/^int main(/,$d' hall_poset32.cpp > hall_poset32_core.hpp
+          g++ -O3 -std=c++17 hall_triangle24.cpp -o hall_triangle24
+      - name: Exact support census
+        working-directory: problems/imaginary-independence-root-minimum/sims
+        run: |
+          set -euo pipefail
+          ./hall_triangle24 ${{ matrix.q }} ${{ matrix.start }} ${{ matrix.end }} 1 | tee triangle24-log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: triangle24-q${{ matrix.q }}-${{ matrix.start }}-${{ matrix.end }}
+          path: |
+            problems/imaginary-independence-root-minimum/sims/triangle24-open.txt
+            problems/imaginary-independence-root-minimum/sims/triangle24-log.txt
+          if-no-files-found: warn
