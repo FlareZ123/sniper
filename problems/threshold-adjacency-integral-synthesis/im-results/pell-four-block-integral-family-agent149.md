@@ -1,6 +1,6 @@
 # A Pell-parametrized infinite family of four-block integral distance graphs
 
-**Status:** exact infinite construction for the ordinary-distance matrix; candidate novel partial resolution of Manna–Mandal–Tura Open Problem 15.9. Literature novelty review and independent mathematical review remain pending. This does not classify all four-block graphs or the other four matrices.
+**Status:** exact infinite construction for the ordinary-distance matrix; candidate novel partial resolution of Manna–Mandal–Tura Open Problem 15.9. Literature novelty review and independent mathematical review remain pending. The later [complete a=c=1 classification](singleton-five-matrix-classification-agent149.md) proves necessity as well as sufficiency within this subfamily, and classifies the other four source matrices there. This older construction is retained as supporting evidence; the genuine four-twin-class case and general block counts remain open.
 
 ## Theorem
 
@@ -86,4 +86,4 @@ The earlier all-odd 2-adic theorem applies when \(d_n\) is odd, which occurs for
 
 ## Reproducibility and novelty
 
-The companion script sims/pell_four_block_integral_agent149.py checks the Pell recurrence, positivity/integrality, quotient factorization, full distance-spectrum multiplicities, and the adjacency nonintegrality inequalities for initial members using exact integer arithmetic. The Lean file sims/PellFourBlockFamilyAgent149.lean formalizes the Pell recurrence invariant and the three Vieta identities; the proofs use kernel-checked arithmetic tactics and report no axioms. The source survey is Manna–Mandal–Tura, arXiv:2610.22838v1, Open Problem 15.9, which leaves the general four-block case open. An exact-sequence literature search did not identify this family, but publication-priority novelty remains unverified pending broader review.
+The companion script sims/pell_four_block_integral_agent149.py checks the Pell recurrence, positivity/integrality, quotient factorization, full distance-spectrum multiplicities, and the adjacency nonintegrality inequalities for initial members using exact integer arithmetic. The Lean file sims/PellFourBlockFamilyAgent149.lean formalizes the Pell recurrence invariant and the three Vieta identities; the repaired strict Lean proof uses grind and reports only standard axioms (propext, Classical.choice, Quot.sound). The earlier tactic revision failed CI (run 49444955264); the repaired blob 38d6cc3dbbff9a360051f47ef4f07639c090a915 passed locally. The source survey is Manna–Mandal–Tura, arXiv:2610.22838v1, Open Problem 15.9, which leaves the general four-block case open. An exact-sequence literature search did not identify this family, but publication-priority novelty remains unverified pending broader review.

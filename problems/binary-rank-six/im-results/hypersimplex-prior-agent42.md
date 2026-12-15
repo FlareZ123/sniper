@@ -1,0 +1,9 @@
+# Prior result for lower bound; upper bound remains original target
+
+The signed triple-membership matrix used for the lower bound is the binary slack matrix of the hypersimplex Δ(6,3), the convex hull of all length-six binary vectors of coordinate sum three, with the twelve inequalities 0 ≤ x_i ≤ 1.
+
+Grande, Padrol and Sanyal, *Extension complexity and realization spaces of hypersimplices*, Discrete & Computational Geometry 59 (2018), 621–642, DOI [10.1007/s00454-017-9925-4](https://doi.org/10.1007/s00454-017-9925-4), [arXiv:1601.02416](https://arxiv.org/abs/1601.02416), prove that Δ(d,k) has extension complexity 2d for d ≥ 6 and 2 ≤ k ≤ d−2. By Yannakakis' factorization theorem its slack matrix has nonnegative rank 2d; any disjoint all-one rectangle partition is a nonnegative factorization, so its binary partition rank is at least 2d and at most 2d by column stars. The real rank of the slack matrix is d: positive columns are independent by exchanging elements in k-subsets, and the negative columns lie in their span since the positive columns sum to k times the all-ones vector.
+
+Consequently b_d ≥ 2d for every d ≥ 6 is implied by prior work, and the lower b6 ≥ 12 was already known by this route. The elementary counting proof of the lower bound in the frozen A80/A42 manuscript is a short independent derivation, not a novelty claim. The exact question asks for the **maximal** binary rank among all real-rank-six matrices; the prior hypersimplex theorem does not prove the global upper b6 ≤ 12. The complete candidate's new contribution is the exhaustive upper bound.
+
+Source check 2026-12-15: arXiv abstract and the publication metadata identify the theorem; Grande's dissertation chapter 6 explicitly states the same extension-complexity formula. Independent whole-original priority clearance remains outstanding.

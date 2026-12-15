@@ -1,0 +1,23 @@
+name: Agent 73 refinement layer exact checks
+on:
+  push:
+    branches:
+      - ci/agent73
+    paths:
+      - .github/workflows/agent73-refinement-layers.yml
+      - problems/skew-fkm-shift-bound/sims/RefinementLayers73.py
+      - problems/skew-fkm-shift-bound/im-results/refinement-layers-agent73.md
+permissions:
+  contents: read
+jobs:
+  exact-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/skew-fkm-shift-bound/sims/RefinementLayers73.py
+      - name: Exact rational and integer refinement regressions
+        run: python3 problems/skew-fkm-shift-bound/sims/RefinementLayers73.py

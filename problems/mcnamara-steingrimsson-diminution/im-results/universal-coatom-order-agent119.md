@@ -1,0 +1,67 @@
+# A universal first-level coatom order for safe separable intervals
+
+Agent 119, issue #6061. This is a new first-level ordering theorem, **not** a proof of Conjecture 9.2 or of recursive coatom orderability.
+
+Write \(q\) for either direct sum or skew sum. Call an interval safe if none of its subintervals of rank at least three has disconnected open interval. We use the proved duplicate-block characterization (A3, with independent reviews; see the problem dossier): a disconnected separable interval of rank at least three has upper endpoint containing consecutive position-and-value blocks \(h\,q\,h\), with \(h\) \(q\)-indecomposable of length the rank, and lower endpoint obtained by deleting one copy. Conversely any such duplicate block witnesses disconnection. We also use the resulting factor rigidity of A83, reproved briefly below.
+
+## The theorem
+
+For a separable permutation \(t\), recursively define an order \(O(t)\) on its distinct coatoms. At its maximal signed decomposition
+\[
+ t=T_1\,q\,\cdots\,q\,T_k
+\]
+(the children are \(q\)-indecomposable), first process children of length at least three, from left to right, using the recursively defined deletion order inside each child. Then process the children of length one or two from left to right. Within a two-point child both deletions give the same coatom. Suppress duplicate resulting permutations, keeping their first appearance. At a single leaf there is just the empty deletion if empty permutations are included.
+
+**Theorem.** For every safe interval \([s,t]\) this order, restricted to coatoms above \(s\), satisfies the second recursive coatom ordering axiom at its top level. More precisely, if \(x\ge s\) lies below distinct coatoms \(c_i,c_j\) with \(i<j\), then there are \(k<j\) and a permutation \(z\) covered by \(c_j\) such that \(x\le z\le c_k\). The order is independent of \(s\).
+
+Equivalently, for each \(x\in[s,t]\), form the graph on coatoms containing \(x\), adjacent when they have a common rank-two deletion containing \(x\). Every nonempty prefix of the induced order is connected. This is stronger than the previously established connectivity of the entire graph, but does not assert the first (root compatibility) axiom of recursive coatom orderability.
+
+### Preliminary facts
+
+**Deletion equivalence.** Deletions at positions \(a<b\) produce the same standardized permutation iff the consecutive entries from \(a\) to \(b\) are monotone consecutive integers. For necessity, align the standardized lists. If \(t_a<t_b\), each successive aligned pair in that segment satisfies
+\[
+t_{\ell+1}-[t_{\ell+1}>t_a]=t_\ell-[t_\ell>t_b].
+\]
+Starting at \(t_a\), induction forces each next entry to increase by one until reaching \(t_b\); it cannot reach \(t_b\) early by distinctness. The reverse inequality is analogous. Sufficiency follows from the same equality and the absence of values between the segment values elsewhere. Such a deletion class can cross a maximal signed decomposition boundary only between consecutive singleton children. Indeed in a direct sum it must use the maximum of the left child as its last entry and the minimum of the right child as its first; either condition makes a nonsingleton child directly decomposable. In a skew sum complement the values. Thus all nonsingleton children have disjoint coatom classes, and a cross-child class consists only of a singleton run.
+
+**Factor rigidity.** Factor any \(x\le t\) into maximal \(q\)-indecomposable factors \(X_1,\ldots,X_l\). Each occurrence of \(x\) in \(t\) assigns each whole \(X_i\) to one child, in nondecreasing child order. If \(|X_i|\ge3\) and two occurrences assign it to distinct children, concatenate the prefix of \(x\) through \(X_i\) from the occurrence assigning it to the earlier child, and the suffix starting at \(X_i\) from the occurrence assigning it to the later child. These pieces are signed-separated, so they give the permutation obtained from \(x\) by duplicating \(X_i\) immediately next to itself. This produces a disconnected subinterval above \(x\) inside \(t\). Hence if \([s,t]\) is safe and \(x\ge s\), every such factor is assigned to the same child in every occurrence. In particular, if some occurrence uses an entire child of length at least three, every occurrence uses that entire child.
+
+**Mandatory fragment lemma.** Fix a child \(T_i\). Let \(L\) be the largest number of initial factors \(X_1,\ldots,X_L\) that embed in the signed sum of the children preceding \(i\); let \(R\) be the smallest number such that the suffix \(X_{R+1},\ldots,X_l\) embeds in the signed sum of the children following \(i\). For any replacement \(Y\le T_i\), the resulting signed sum contains \(x\) iff \(Y\) contains the mandatory slice
+\[
+ b=X_{L+1}\,q\,\cdots\,q\,X_R
+\]
+when \(L<R\), and otherwise there is no restriction. Indeed any embedding must place every factor in this slice in \(Y\). Conversely use embeddings of the indicated maximal prefix and suffix together with the slice; for \(L\ge R\), split the outside factors at any cut between \(R\) and \(L\). The same statement holds for replacement of a consecutive segment of children. If \(L<R\) and \([s,t]\) is safe, \([b,T_i]\) is safe: a disconnected subinterval there gives a signed duplicate block by the characterization. Adjoining the fixed prefix and suffix produces a disconnected subinterval of \([s,t]\) of the same rank.
+
+### Small-child segment lemma
+
+Consider permutations that are signed sums of children of length 1 or 2 (the latter signed-indecomposable). Equivalently consider a word \(w\) on the chain alphabet \(\{1,2\}\), ordered by generalized subword containment: each letter of a lower word \(v\) occupies a separate increasing position in \(w\) whose letter is at least as large. Rank is the sum of letters. Coatoms are obtained by decreasing a 2 to 1 or removing a 1; the only equivalent deletions are within a consecutive run of 1's.
+
+For any \(v\le w\), order the distinct feasible coatoms (those containing \(v\)) by their positions. Any two consecutive feasible coatom classes have a common rank-two deletion containing \(v\). In particular all left-to-right prefixes are connected. More generally, an order whose prefix positions form an interval of coatom classes, expanding on either end, has this property for every \(v\).
+
+Proof. For an embedding of \(v\) in \(w\), define the occupancy of a position to be its matched letter or zero if unmatched, and its slack to be its top letter minus occupancy. Positive slack at position \(i\) is precisely an embedding after the coatom deletion at \(i\). Choose the rightmost representative \(i\) of the first feasible class and the leftmost \(j\) of the next. If an intermediate position \(h\) exists, its deletion is infeasible. It is therefore tight (zero slack) in every embedding. Moreover it has the same matched lower index in every embedding. To see this, any two embedding position vectors can be joined by single-coordinate changes via their coordinatewise maximum: move entries to this maximum from right to left, then reverse the analogous path from the other vector. Each step is a valid increasing position vector with the requisite letter inequalities. A position occupied in every embedding cannot change its matched index along a single-coordinate path, since doing so would require an intermediate vacancy or a repeated position. Thus splice the portion to the left of \(h\) of an embedding with slack at \(i\), with the portion to the right of \(h\) of an embedding with slack at \(j\), retaining the shared matched index at \(h\). This yields an embedding with both slacks, and a common rank-two deletion.
+
+If \(j=i+1\), apply the mandatory slice lemma in this two-letter segment (the proof works directly for chain words). The common mandatory lower slice must embed in both local coatom words. For local word 11 the coatom classes are identical, excluded. For 12 or 21 the common slice is empty or 1, and simultaneous deletion retains it. For 22 the common slice is empty, 1, 11 or 2. Simultaneous deletion gives 11, covering all except 2; in the latter case removing either entire 2 gives the common rank-two word 2 below both 12 and 21. Lift the common local deletion with the other top letters unchanged. This proves the consecutive feasible adjacency assertion, including rank-two bottom cases.
+
+### Proof of the theorem
+
+Induct on \(|t|\). Take earlier and later distinct coatoms containing \(x\ge s\). If the earlier coatom is in a large child \(T_h\) and the later in another child \(T_i\), take an occurrence of \(x\) avoiding the later coatom's deletion. This occurrence cannot use \(T_h\) in full: if it did, factor rigidity forces every occurrence to use \(T_h\) in full, contradicting the existence of the earlier coatom. It omits a position in \(T_h\). Delete that position together with the later deletion to obtain \(z\), with the former deletion a coatom in the earlier large block.
+
+If both coatoms are in the same large child, apply the mandatory fragment lemma. The local coatoms both contain \(b\), and if \(b\) is nonempty the local interval \([b,T_i]\) is safe. The inductive order therefore supplies a common local rank-two deletion containing \(b\), with an earlier local coatom. Lift this deletion to \(t\). If the mandatory slice is empty, deleting the two distinct representative positions in the child already suffices.
+
+The remaining case is two small-child coatoms. If an occurrence of \(x\) avoiding the later deletion omits any large-child position, delete that position too and use the earlier large-block coatom. Otherwise such an occurrence uses every large child in full. By rigidity these are fixed full factors of \(x\) in **all** occurrences. Consequently the selected factors between consecutive large children (or outside the extreme large children) are fixed slices of \(x\), independent of occurrence. The intervening small-child segments can be embedded independently. If the earlier small coatom is in another segment, combine the corresponding two segment embeddings to omit both deletions. If it is in the same segment, use the small-child segment lemma on the fixed slice there: the preceding feasible coatom in the local left-to-right order has a common rank-two deletion containing that slice. Lift to \(t\). In all cases the earlier coatom used for the witness precedes the later one in \(O(t)\) and contains \(x\), so is retained under restriction to \([s,t]\). This completes the induction.
+
+In fact large blocks may be processed in any order, and small segments in any order after them; within a small segment, contiguous interval expansion also works. This follows from the same proof with the generalized small-segment lemma.
+
+## Why this does not prove shellability
+
+A recursive coatom order must also order the interval below each \(c\) so that its coatoms lying below some earlier coatom of the parent come first, and recursively satisfy both axioms. Recomputing \(O(c)\) fails this initial-segment requirement already for \([1,1423]\): the coatom \(132\) requires \(12\) before \(21\), while its freshly computed order is \(21,12\). Simply moving required coatoms to the front of the recomputed order does not fix the issue in general. For the safe interval \([21,213645]\), the root \(21354\) requires \(2134\) first. The resulting order \(2134,1243,2143\) violates the second axiom; \(2143\) is needed as a bridge. Thus the remaining mathematical obligation is to control the shape and orderability of the rooted required set under repeated deletion, not merely to construct a good order of unrooted coatoms.
+
+## A boundary on local occurrence-exchange approaches
+
+The nonseparable interval \([123,3416725]\) from the original McNamara–Steingrimsson paper has no disconnected subinterval of rank at least three, but its order complex is not Cohen–Macaulay. Exact independent enumeration gives 14 rank-at-least-three subintervals, all connected. Its proper order complex has 25 vertices, 75 edges, and 52 triangles. Over \(\mathbf F_2\), boundary ranks are 24 and 50, so its first Betti number is 1 and its second Betti number is 2. In addition, **every** pair of occurrences in **every** subinterval has hybrid SCC size at most two. The 12 nontrivial SCCs each consist of two consecutive indices of the lower permutation with consecutive relative values; their old and new copies are disjoint, separated in both position and value, and indecomposable in the sign of that separation. (These assertions can be checked directly by enumerating the pairs and their precedence graphs.)
+
+Thus short monotone occurrence exchanges, even with these strong local signed-copy properties, cannot on their own imply shellability for arbitrary permutations. The separable tree structure, and particularly compatibility of the rooted required sets, remains indispensable. This is not a counterexample to the separable conjecture.
+
+## Status
+
+The theorem uses the exact duplicate-block characterization established earlier in this problem dossier. It gives a uniform, explicit order and a structural first-level proof, not another unconstrained recursive order census. No claim that Conjecture 9.2 is resolved, no verified-original-count increment, and no claim of external priority.

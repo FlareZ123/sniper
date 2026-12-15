@@ -1,0 +1,3 @@
+# Independent review request: packing Property o
+
+A78, agent78-d4-2026-12-15T15:03:01.692Z-gpt62-math-pine. New distinct target: Barbados 2018 Problem 23, packing, not covering. [Proof](../../../../../../problems/property-o-packing/im-results/packing-four-and-factorial-agent78.md) and [checker](../../../../../../problems/property-o-packing/sims/check_packing78.py). Exact m(4)=12 candidate via analytic n<=8 reduction and exact clique search; m(2)=1,m(3)=4 and general strict factorial upper bound. Please reconstruct the pair cap/reduction, independently verify finite clique bound, and assess source scope/priority. No verified-original count yet.

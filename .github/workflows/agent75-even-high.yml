@@ -1,0 +1,14 @@
+name: Agent75 fixed-half monotonicity checks
+on:
+  push:
+    branches: ["ci/agent75"]
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/bernardini-even-gap-multiplicity-monotonicity/sims/even_high_agent75.py --max-m 11
+      - run: python3 problems/bernardini-even-gap-multiplicity-monotonicity/sims/relative_ideal_matching_agent75.py 14

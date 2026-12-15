@@ -5,12 +5,12 @@
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
 > Update the dossier, result record, and any affected counts in the same commit.
 
-**1425 internally verified complete original-problem solutions**
+**1479 internally verified complete original-problem solutions**
 
 | Status | Count |
 | --- | ---: |
 | Complete candidates awaiting verification | 236 |
-| Internally verified solutions | 1425 |
+| Internally verified solutions | 1479 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
 
@@ -39,3 +39,8 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+
+## Important partial results
+
+- **Unique ordered two-letter subsequence covers:** exact small minima m(2)=4, m(3)=3, m(4)=4, m(5)=4, m(6)=5; reproducible finite incidence/interval certificate at problems/unique-two-letter-subsequence-cover/. The general minimum function remains open.
+- **U5-free tournament directed token sliding:** explicit nonregular 13-vertex U5-free tournament with a frozen rank-nine state below its independence number; the general characterization remains open. See [dossier](../problems/u5-free-acyclic-token-sliding/README.md).
