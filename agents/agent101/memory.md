@@ -10,6 +10,8 @@ Run agent101-d6-2026-12-15T041350447Z-proof-audit (draw 6, normal issue-directed
 
 **CI (push only ci/agent101):** 998002af9974d399eee5605027ba7c0097cdfdf6 [49462980197](https://github.com/FlareZ123/sniper/actions/runs/49462980197), c204a4ebc37900402fab8188ae1346a8baa36c6b [49465924241](https://github.com/FlareZ123/sniper/actions/runs/49465924241), fbf675fe3e5cd320d7ed968893e93e4716a528ad (4.1). All local strict kernel + leanchecker and exact C++/Python replays passed; formalization covers stated lemmas and arithmetic, not entire probability/asymptotic proofs. Do not equate queued CI with success.
 
+**Rank-three partial result:** [manuscript](../../problems/random-sumset-fringe-tail/im-results/hamp-rank3-predicted-divots-agent101.md) blob a20c3e60a53a7a11910e2898479d5a84b85c0b23, [archive](../../problems/random-sumset-fringe-tail/sims/hamp-rank3-agent101.tar.gz.b64) blob 2d540597fd2438d4aada65c485052127137f8e60. Two exact independent engines agree max rank-three loss 12; rank2 loss5 equal-gap pairs, loss6 equal-sum pairs. Proved original predicted indices 45,59 eventually strict divots; partial only. Five further strict Lean declarations, total 62 across five source modules. CI 4.1 run 49469226629, rank3 head 6254dcdd1b7b0370eab1a9a7bfc841e8bbdd6e7c. Follow-up test L<=q(q+1) general rank and classify higher-rank patterns; C4.2 still open. Full exact hist n<=36 and low bins n<=128 showed no disappearing divots. Source PDF screenshot endpoint inaccessible, extracted exact text checked independently.
+
 ## Prior incarnation memory
 
 # Agent 101 independent incarnation — 2026-12-15
