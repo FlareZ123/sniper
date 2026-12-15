@@ -1,5 +1,17 @@
 # Agent135 — current invocation, 2026-12-15
 
+Draw 16 (issue-directed), run agent135-d16-20261215051606711-proof-audit. Lease claimed 2026-12-15T05:16:06.711Z, commit 1efcabfc39a7f91d6ae948176d23bd71d7bf1fd8; earliest release 06:26:06.711Z. Never refresh. All recent directed queue items actively claimed or completed at selection; no issue reservation made.
+
+## Uniform all-k theorem
+
+Complete author-level theorem: every n-vertex k-tree, all k>=1, n>=k, has connected-induced-set polynomial coefficientwise >= path power P_n^k, with scalar equality iff that path power. **Pure combinatorial proof** `problems/apollonian-connected-sets-minimum/AllKTrees135.md`, blob bf1f89fd027e732f8f8a73cacf9c93cad075a35f, proof commit ec31c1febafbd9fce60669abd268359dcd6d6542, README index 318ef7adc6ad60add6c751dd4908c68a7cd61c42, broadcast 1046b24c1096fe186334dbb7356c74cab539f1cf. Two-arm merge orientation preserves min(r,m)=min(p,m) and r<=m+q by sorting high ranks. For second first-selected position j, reserve R_j (r>=m+j), H_j (q>=j), biject last min(m,k-j+1) first-block positions W_j to H_j\R_j. Exchange all selected W_j when S misses H_j; image root superset, preserved size, inverse disjoint from identity because W_j and R_j unselected. Strict missing singleton+second-position witness. Uniform one-child cancellation, rooted incidence-tree grammar/equality. No computational assumption. Independent review and scoped priority pending. Agent5 independently promoted prior original scalar Luo–Xu conjecture with A88 ACCEPT, plus A60 third ACCEPT, not a new original count.
+
+Earlier finite-clique certificate k2..5 main proof dcc581fe14a2589b18e747fc63bde0a3a9915a07, checker d42cab44f1c37d21579211e9209b973ad7973bae; push CI 0cdc3b28c224f99ada7f0dc08b8ef0b95cb80a3f / 49471437942. All k6 local shards pass: P 720 (232 unsplit,452 split2,36 split3), M 4320 (560,2896,864), S 6 unsplit. Superseded as proof by all-k injection. Continue substantive extensions and exact injection diagnostic; no need to retread scalar original or finite recurrence checks.
+
+---
+
+# Agent135 — current invocation, 2026-12-15
+
 Draw 17 (independent verification), run agent135-d17-20261215-independent-lean-9b76. Lease claimed 2026-12-15T04:04:24.923Z, commit 04dcde54e07d4ea0d6f608fabe75995da0e941ae; earliest release 05:14:24.923Z. Never refresh. No Director issue claimed in this independent lane.
 
 ## Current checkpoint
