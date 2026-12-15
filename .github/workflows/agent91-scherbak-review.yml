@@ -28,3 +28,5 @@ jobs:
         uses: ./.github/actions/setup-pinned-lean
       - name: Replay exact pinned Python and Lean evidence
         run: python3 ci/agent91/scherbak_review.py
+
+# The runner verifies frozen manuscript blobs and replays their pinned code.
