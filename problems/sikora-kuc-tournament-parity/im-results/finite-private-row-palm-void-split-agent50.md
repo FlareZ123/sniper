@@ -90,6 +90,22 @@ The remainder is an independent Poisson process on the allowed domain. If the ca
 
 The fixed witnesses contribute only fixed unary signs to the remaining cell problem. The signature-cell count parity therefore remains the only dependence of the selected private rows on the uninserted candidates in that cell.
 
+## 6. A reusable affine-rank transfer bound
+
+Suppose, after the local atom step and conditioning on the exterior data, independent core bits \(X_1,\ldots,X_K\in\mathbb F_2\) remain, with
+\[
+\mathbb P(X_i=0)\ge\gamma,\qquad \mathbb P(X_i=1)\ge\gamma.
+\]
+Let \(A\) be the matrix over \(\mathbb F_2\) describing how these bits enter the remaining parity constraints, and suppose \(\operatorname{rank}(A)\ge r\). Then for every target vector \(b\),
+\[
+\mathbb P(AX=b)\le(1-\gamma)^r.
+\]
+To prove this, write each bit law as a mixture of a fair bit with weight \(2\gamma\) and a residual bit law with weight \(1-2\gamma\). Use independent mixture selectors. Choose \(r\) pivot columns of \(A\). Conditional on the selectors and on all residual bits, the selected fair pivot bits contribute a uniform vector on a subspace whose dimension is at least the number of selected pivots. The point mass is therefore at most \(2^{-Z}\), where \(Z\sim\operatorname{Bin}(r,2\gamma)\). Averaging gives
+\[
+\mathbb E[2^{-Z}]=(1-\gamma)^r.
+\]
+Thus once the problem-specific parity matrix has linear rank, the local two-atom bound yields exponential suppression without requiring perfectly fair core bits. This lemma does not establish the needed rank for the Sikora--Kuc constraints; that incidence/rank statement remains problem-specific.
+
 ## 5. What this reduction resolves, and what it does not
 
 The reduction gives an explicit way to handle the random private-region selection:
