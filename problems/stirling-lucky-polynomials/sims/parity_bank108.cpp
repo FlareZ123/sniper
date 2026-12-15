@@ -33,16 +33,17 @@ struct Router{
  Router(int h_,int b_,A& v):h(h_),b(b_),cap(v),support(v){}
  void tryt(u64 mask,int md){if(!left)return;tries++;u64 j=rankmask(mask);assert(j<cap.size());if(!cap[j])return;u128 num=1,den=1;int D=0;bool overflow=false;for(int i=0;i<b;i++){if(i<h)D=max(D,T[i]-S[i]);int B0=max(M+i,2*M+1-T[min(i,h-1)]);if(num>~u128(0)/(B0+D)||den>~u128(0)/B0){overflow=true;break;}num*=B0+D;den*=B0;}
   u64 cq;if(!overflow&&num<=(~u128(0)-(den-1))/PREC){u128 cost=(num*PREC+den-1)/den;if(cost>numeric_limits<u64>::max())return;cq=u64(cost);}else{boost::multiprecision::cpp_int n=1,d=1;D=0;for(int i=0;i<b;i++){if(i<h)D=max(D,T[i]-S[i]);int B0=max(M+i,2*M+1-T[min(i,h-1)]);n*=B0+D;d*=B0;}boost::multiprecision::cpp_int cost=(n*PREC+d-1)/d;if(cost>numeric_limits<u64>::max())return;cq=static_cast<u64>(cost);}assert(cq>=PREC);
-  u128 a=min(left,muldiv(cap[j],PREC,cq));if(!a)return;u128 z=muldiv(a,cq,PREC,true);assert(z<=cap[j]);cap[j]-=z;if(!cap[j])support.erase(j);left-=a;edges++;worst=max(worst,md);
+  u128 a=min(left,muldiv(cap[j],PREC,cq));if(!a)return;u128 z=muldiv(a,cq,PREC,true);assert(z<=cap[j]);cap[j]-=z;if(cap[j]<100){cap[j]=0;support.erase(j);}left-=a;edges++;worst=max(worst,md);
  }
- void rec(int i,int next,int d,int remain,bool got,u64 mask,u64 off){
+ // Search a box of coordinate displacements <=d exactly once.
+ void box(int i,int next,int d,bool got,u64 mask,u64 off){
   if(!left)return;
-  if(i<0){if(remain==0&&got)tryt(mask,d);return;}
-  if(remain<0||remain>(i+1)*d)return;
-  int lo=max(S[i],2*(i+1)),hi=min({M+i+1,S[i]+d,next-1,S[i]+remain});
-  for(int x=lo;x<=hi&&left;x++){int delta=x-S[i],r=remain-delta;if(r>i*d)continue;u64 base=off+ball[x-1][i+1],cnt=ball[x-1][i];if(!support.any(base,base+cnt))continue;T[i]=x;rec(i-1,x,d,r,got||delta==d,mask|(u64(1)<<(x-1)),base);}
+  if(i<0){if(got)tryt(mask,d);return;}
+  int lo=max(S[i],2*(i+1)),hi=min({M+i+1,next-1,S[i]+d});
+  for(int x=lo;x<=hi&&left;x++){u64 base=off+ball[x-1][i+1],cnt=ball[x-1][i];if(!support.any(base,base+cnt))continue;T[i]=x;box(i-1,x,d,got||x-S[i]==d,mask|(u64(1)<<(x-1)),base);}
  }
- bool route(u64 mask,u128 a){left=a;u64 x=mask;for(int i=0;i<h;i++){S[i]=T[i]=__builtin_ctzll(x)+1;x&=x-1;}tryt(mask,0);for(int d=1;d<=M&&left;d++)for(int ds=d;ds<=h*d&&left;ds++)rec(h-1,M+h+1,d,ds,false,0,0);return !left;}
+ bool route(u64 mask,u128 a){left=a;u64 x=mask;for(int i=0;i<h;i++){S[i]=T[i]=__builtin_ctzll(x)+1;x&=x-1;}tryt(mask,0);for(int d=1;d<=M&&left;d++)box(h-1,M+h+1,d,false,0,0);return !left;}
+
 };
 
 u128 satadd(u128 a,u128 b){return b>~u128(0)-a?~u128(0):a+b;}
@@ -55,13 +56,27 @@ pair<u64,u64> gain(int m,int d){
  if(d%2==0)return {GN*u64(5*m*m+9*m+2),GD*u64((m+1)*(m+4))};
  return {GD*u64(2*m*(m+1)),GN*u64(5*m*m+9*m+2)};
 }
+// Finite minimum of the phase-specific state-sensitive kernel bound.
+pair<u64,u64> stategain(int b,int d,u64 mask){
+ auto best=pair<u64,u64>{numeric_limits<u64>::max(),1};
+ for(int t=b;;t+=2){
+  int m=M+t,idx=min(t,b+1)+1,H=m+1;bool global=idx>M;
+  if(!global){u64 v=prefix(mask,idx);assert(__builtin_popcountll(v)==idx);int x=64-__builtin_clzll(v);H=min(H,x+2*t);global=(H==m+1 && t>=b+1);}
+  u64 q=2*m+1,h=H,yn=h*(2*q-h+1),zn=2*(q-h)*(h+1);
+  pair<u64,u64> g=d%2==0?make_pair(GN*(yn+zn),GD*h*(h+3)):make_pair(GD*2*(q-h)*(m+1),GN*(yn+2*(q-h)*(m+2)));
+  if(u128(g.first)*best.second<u128(best.first)*g.second)best=g;
+  if(global)break;
+  assert(t<=M+2);
+ }
+ return best;
+}
 bool run(int s,bool sumorder){
  int ehi=R+s,elo=max(1,R-s);if(ehi>M)return true;A bank;int oldh=0;auto start=chrono::steady_clock::now();
  for(int e=ehi;e>=elo;e--){int h=hval(s,e);A cap=e==1?A(sz(h)):project(e-1,h);
   if(!bank.empty()){
    auto [gn,gd]=gain(M+bnd(s,e),s+e-R);assert(gn>=gd);
    if(h!=oldh){A lower(sz(h));auto ms=masks(oldh);assert(ms.size()==bank.size());for(u64 i=0;i<ms.size();i++){auto j=rankmask(prefix(ms[i],h));lower[j]=satadd(lower[j],bank[i]);}bank.swap(lower);}
-   assert(bank.size()==cap.size());for(u64 i=0;i<cap.size();i++)cap[i]=satadd(cap[i],bankscale(bank[i],gn,gd));A().swap(bank);
+   assert(bank.size()==cap.size());auto gms=masks(h);for(u64 i=0;i<cap.size();i++)if(bank[i]){auto [xn,xd]=stategain(bnd(s,e),s+e-R,gms[i]);assert(u128(xn)*gd>=u128(gn)*xd);cap[i]=satadd(cap[i],bankscale(bank[i],xn,xd));}A().swap(bank);
   }
   A rem=project(e,h);u128 initial=capsum(cap),rsum=sumv(rem);if(initial<rsum){cerr<<"FAIL s "<<s<<" e "<<e<<" scalar bank\n";return false;}
   auto ms=masks(h);Router router(h,bnd(s,e),cap);bool ok=true;u64 failed=0;auto act=[&](u64 i){if(rem[i]&&!router.route(ms[i],rem[i])){ok=false;failed=i;}};
@@ -71,4 +86,4 @@ bool run(int s,bool sumorder){
  }
  cerr<<"PASS s "<<s<<"\n";return true;
 }
-int main(int argc,char**argv){assert(argc>=8);M=atoi(argv[1]);R=atoi(argv[2]);GN=stoull(argv[3]);GD=stoull(argv[4]);int s0=atoi(argv[5]),s1=atoi(argv[6]);work=argv[7];bool sumorder=argc<=8||atoi(argv[8]);assert(M>=1&&M<=MAX&&R>=1&&R<=M&&GN>0&&GN<GD&&GD<=1000000);auto ge=gain(M,0),go=gain(M,1);assert(ge.first>=ge.second&&go.first>=go.second);init_binom();init_rank();Projector p(M);P=&p;Q=M>=28?100:1000;assert(p.T(M,M)>0);for(int e=1;e<=M;e++)assert(to128(p.extract(p.T(M,M),e))<=~u128(0)/Q);bool ok=true;for(int s=s1;s>=s0;s--){if(!run(s,sumorder)){ok=false;break;}}for(const auto& [key,path]:cache)remove(path.c_str());return !ok;}
+int main(int argc,char**argv){assert(argc>=8);M=atoi(argv[1]);R=atoi(argv[2]);GN=stoull(argv[3]);GD=stoull(argv[4]);int s0=atoi(argv[5]),s1=atoi(argv[6]);work=argv[7];bool sumorder=argc<=8||atoi(argv[8]);assert(M>=1&&M<=MAX&&R>=1&&R<=M&&GN>0&&GN<GD&&GD<=1000000);auto ge=gain(M,0),go=gain(M,1);assert(ge.first>=ge.second&&go.first>=go.second);init_binom();init_rank();Projector p(M);P=&p;Q=M>=28?100:1000;assert(p.T(M,M)>0);Z rowsum=0,df=1;for(int e=1;e<=M;e++){Z v=p.extract(p.T(M,M),e);rowsum+=v;df*=2*e-1;assert(to128(v)<=~u128(0)/Q);}assert(rowsum==df);if(M==26&&R==11){assert(p.extract(p.T(M,M),10)==Z("651402320899970885770256542868857"));assert(p.extract(p.T(M,M),11)==Z("672963331727011265370036326603665"));}if(M==28&&R==12){assert(p.extract(p.T(M,M),11)==Z("1936494807549479234262428072933857518"));assert(p.extract(p.T(M,M),12)==Z("1793563115168068155034744081238530602"));}bool ok=true;for(int s=s1;s>=s0;s--){if(!run(s,sumorder)){ok=false;break;}}for(const auto& [key,path]:cache)remove(path.c_str());return !ok;}
