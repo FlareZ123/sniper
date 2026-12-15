@@ -41,6 +41,13 @@ theorem critical_ratio_cross (n t1 t2 : Rat) (hn : 1 < n)
       (t2*t2-t1*t1)*(1-1/(n*n)) := by grind
   grind
 
+-- The two boundary-slice inequalities average to the four-corner cap.
+theorem four_corner_cap (alpha beta gamma : Rat)
+    (h1 : gamma <= 3*(1+alpha)-beta)
+    (h2 : gamma <= beta+3*(1-alpha)) : gamma <= 3 := by
+  grind
+
+#print axioms four_corner_cap
 #print axioms critical_ratio_gt_one
 #print axioms critical_ratio_cross
 end TwoTermEven87
