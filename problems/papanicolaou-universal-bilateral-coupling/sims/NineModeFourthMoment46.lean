@@ -1,7 +1,6 @@
 import Lean
 
-/-! Exact arithmetic for the nine-frequency family
-    {52*c+t,54*c+t,55*c+t,58*c+t,60*c+t,71*c+t,82*c+t,86*c+t,-259*c-4*t}. -/
+/-! Exact arithmetic for the arbitrary-cardinality family. -/
 
 theorem support_A_sum : 52 + 54 + 71 + 82 = 259 := by decide
 theorem support_B_sum : 55 + 58 + 60 + 86 = 259 := by decide
@@ -33,12 +32,6 @@ theorem two_term_no_common_zero_int (x y : Int) (hx : x ≠ 0)
     -40768937912 * x + -40765559096 * y ≠ 0 := by
   omega
 
-theorem shifted_fourth_moment_gap_negative (t : Int) (ht : 0 <= t) :
-    -1689408 + 4 * t * (-6192) < 0 := by omega
-
-theorem shifted_h13_gap_negative (t : Int) (ht : 0 <= t) :
-    924 * (-1689408 + 4 * t * (-6192)) < 0 := by omega
-
 theorem affine_scale_fourth_gap_negative (c t : Int) (hc : 0 < c) (ht : 0 <= t) :
     -1689408 * c^4 - 24768 * c^3 * t < 0 := by
   have hc3 : 0 < c^3 := Int.pow_pos hc
@@ -53,6 +46,28 @@ theorem affine_scale_fourth_gap_negative (c t : Int) (hc : 0 < c) (ht : 0 <= t) 
 theorem affine_scale_h13_gap_negative (c t : Int) (hc : 0 < c) (ht : 0 <= t) :
     924 * (-1689408 * c^4 - 24768 * c^3 * t) < 0 :=
   Int.mul_neg_of_pos_of_neg (by decide) (affine_scale_fourth_gap_negative c t hc ht)
+
+theorem one_negative_short_bound (c t : Int) (hc : 0 < c) (ht : 0 <= t) :
+    3 * (86*c + t) < 259*c + 4*t := by omega
+
+theorem one_negative_long_bound (c t : Int) (hc : 0 < c) (ht : 0 <= t) :
+    259*c + 4*t < 5 * (52*c + t) := by omega
+
+theorem multiple_negative_bound (c t : Int) (hc : 0 < c) (ht : 0 <= t) :
+    5 * (86*c + t) < 2 * (259*c + 4*t) := by omega
+
+theorem one_negative_short_bound_with_spectators (q c t : Int)
+    (hq : 0 <= q) (hc : 4*q < c) (ht : 0 <= t) :
+    3 * (86*c + t + q) < 259*c + 4*t := by omega
+
+theorem multiple_negative_bound_with_spectators (q c t : Int)
+    (hq : 0 <= q) (hc : 4*q < c) (ht : 0 <= t) :
+    5 * (86*c + t + q) < 2 * (259*c + 4*t) := by omega
+
+theorem extra_offset_sum_not_multiple (q c j : Nat)
+    (hc : 4*q < c) (hj : 0 < j) (hjmax : j <= 4*q) :
+    ¬ c ∣ j := by
+  exact Nat.not_dvd_of_pos_of_lt hj (by omega)
 
 def positiveOffsets : List Nat := [0,2,3,6,8,19,30,34]
 
@@ -69,13 +84,3 @@ def fourSum51 : List (Nat × Nat × Nat × Nat) :=
 
 theorem exact_four_positive_representations :
     fourSum51 = [(0,2,19,30),(3,6,8,34)] := by decide
-
-
-theorem one_negative_short_bound (c t : Int) (hc : 0 < c) (ht : 0 <= t) :
-    3 * (86*c + t) < 259*c + 4*t := by omega
-
-theorem one_negative_long_bound (c t : Int) (hc : 0 < c) (ht : 0 <= t) :
-    259*c + 4*t < 5 * (52*c + t) := by omega
-
-theorem multiple_negative_bound (c t : Int) (hc : 0 < c) (ht : 0 <= t) :
-    5 * (86*c + t) < 2 * (259*c + 4*t) := by omega
