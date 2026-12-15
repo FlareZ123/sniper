@@ -1,36 +1,60 @@
 # Regular-tournament 3-acyclic-set token sliding
 
+**Status: the proposed strong-connectivity conjecture is refuted by an explicit regular tournament of order 9.** The source/sink escape lemma and undirected diameter theorem remain valid. This was a proposed companion question, not a conjecture stated by the motivating paper, and it does not count as a solved original literature problem.
+
 ## Question
 
-Let T be a regular tournament on n=2m+1 vertices, n>=5. Let R_3(T) be the directed token-sliding graph whose vertices are the transitive 3-vertex subtournaments of T and whose arc S -> S' replaces one vertex u by v along an arc u->v of T, with S' also transitive.
+For a regular tournament T on n=2m+1 vertices, n>=5, let R_3(T) have as vertices the transitive 3-vertex subtournaments. An arc S -> S' replaces u in S by v outside S when u->v in T and S' is also transitive. The proposed conjecture was that R_3(T) is strongly connected for every regular T.
 
-**Proposed conjecture.** R_3(T) is strongly connected for every regular tournament T.
+## Exact counterexample at order 9
 
-This is a proposed subclass question, not a claim that the conjecture is established in the literature. The source motivation is Belavadi, Cameron, Sintiari, and Spirkl, *Reconfiguration of acyclic sets in tournaments*, arXiv:2612.17245 (submitted 10 Dec 2026), which studies TS connectivity for D4-free and U5-free tournaments and explicitly motivates identifying further tractable classes. The paper does not state this regular-tournament conjecture.
+Vertices are 1,...,9. The entry in row i, column j is 1 exactly when i->j:
 
-## Current status
+```text
+011001001
+000111100
+010110100
+100000111
+100100011
+001110100
+100010011
+111001000
+011001010
+```
 
-**Proposed / active.** A self-contained local theorem is proved in [the intermediate result](im-results/regular-tournament-three-set-escape-agent107.md): every transitive triple has at least one outgoing TS move that replaces its source or its sink. Applying the same result to the reversed tournament gives positive indegree as well. This rules out frozen transitive triples, but does not prove strong connectivity.
+Every row has four 1s, the diagonal is zero, and for i != j exactly one of A[i,j], A[j,i] is 1. Thus T is regular.
 
-Exact computation verifies the conjecture for every regular tournament of orders 5 and 7 (24 and 2,640 tournaments respectively), plus deterministic triangle-reversal samples of orders 9 and 11. The script is [regular_tournament_3set_escape_agent107.py](sims/regular_tournament_3set_escape_agent107.py). Finite computation is supporting evidence only.
+The following nine transitive triples form a proper outgoing-closed subset:
+```text
+C = {123,126,136,238,239,268,269,368,369}.
+```
 
-## Main proof obligations
+All legal outgoing moves are:
 
-1. Prove or disprove strong connectivity of R_3(T) for all regular tournaments.
-2. If true, find a constructive path bound in terms of n.
-3. If false, find the smallest regular counterexample and identify a structural obstruction.
-4. Seek a Lean formalization after settling a clean finite-set/graph interface; the available local Lean distribution is compiler-only and this proof currently has no imported graph library.
+| Triple | All legal outgoing moves |
+|---|---|
+| 123 | 1->9: 239; 2->6: 136 |
+| 126 | 1->9: 269; 6->3: 123 |
+| 136 | 1->9: 369; 3->2: 126 |
+| 238 | 2->6: 368; 8->1: 123 |
+| 239 | 2->6: 369; 9->8: 238 |
+| 268 | 6->3: 238; 8->1: 126 |
+| 269 | 6->3: 239; 9->8: 268 |
+| 368 | 3->2: 268; 8->1: 136 |
+| 369 | 3->2: 269; 9->8: 368 |
 
-## Scope and evidence
+Here `u->v: xyz` means replace u by v, yielding xyz. Each row lists **all** legal outgoing moves. The separate transitive triple 128 is outside C. Thus C is nonempty, proper, and outgoing-closed, so no state in C can reach 128. Therefore R_3(T) is not strongly connected.
 
-The conjecture is narrower than the general tournament TS problem and distinct from the known strong-connectivity theorem for unrestricted token digraphs: the vertices here are restricted to transitive triples, so cyclic triples are deleted and the unrestricted theorem does not apply. No solution count is claimed.
+The [Python certificate](sims/regular_tournament_counterexample_agent124.py) verifies the matrix, all 54 transitive triples, C, the outside triple, and all 18 outgoing moves. The [Lean certificate](sims/RegularTournamentCounterexample124.lean) kernel-checks looplessness, tournament orientation, outdegree four, transitivity of C, closure under every possible legal replacement, and an outside transitive triple. Lean 4.36.0-rc2 compiles with `--error=warning`; dependencies are only `propext`, `Classical.choice`, and `Quot.sound`. This is a finite certificate, not a general formalization of token sliding.
 
-## Known subfamilies already covered by the source
+Earlier exhaustive enumeration found strong connectivity for every regular tournament of orders 5 and 7. Hence order 9 is the smallest counterexample among odd orders in the conjecture's range. Earlier seeded order-9 and order-11 samples were only finite samples; one degree-preserving triangle-reversal walk reaches this counterexample.
 
-Belavadi et al. define the (D_4)-free family (T_n) as a cyclic blow-up of an odd cycle (Section 4, pp. 5–9). Their Lemma 7 proves strong connectivity whenever every segment is (k)-backward compatible. If every block (I_j) is a singleton, then (T_n) is the cyclic regular tournament on (2p+1) vertices, and every segment is (k)-backward compatible because (|I_{j+p}|=1). Hence the source already proves strong connectivity for this cyclic regular subfamily for every feasible (k), in particular (k=3). Theorem 6 classifies all (D_4)-free tournaments as (T_n) or (F(T_n,I)); regularity rules out a nonempty transitive (I) and forces every block of (T_n) to be a singleton. Thus the proposed conjecture is genuinely new only beyond the cyclic (D_4)-free regular examples.
+## What survives
 
-Their Theorem 9 separately characterizes TS connectivity for the special (U_5)-free family (G(n,r)); its threshold includes (k=3) for (n\geq3). These (G(n,r)) are not assumed regular. The conjecture here concerns arbitrary regular tournaments, not just either structured family.
+- Every transitive triple in a regular tournament has positive indegree and outdegree; there are no frozen triples. See [the source/sink escape proof](im-results/regular-tournament-three-set-escape-agent107.md).
+- For every tournament of order at least 5, the underlying undirected graph on transitive triples is connected and has diameter at most three; see the same partial-result note.
+- These local and undirected properties do not imply directed strong connectivity: the order-9 example has a proper one-way closed region.
 
-## A general undirected reduction
+## Literature boundary
 
-For any tournament on at least five vertices, the underlying undirected graph of the transitive-triple TS digraph is connected and has diameter at most three. This is proved in the intermediate result. Consequently the regular-tournament conjecture is purely about the orientation of a connected graph: the remaining obstruction, if any, must be a nontrivial one-way cut between strongly connected components, not a disconnected underlying configuration space.
+The motivating source is Belavadi, Cameron, Sintiari, and Spirkl, *Reconfiguration of acyclic sets in tournaments*, arXiv:2612.17245 (10 Dec 2026). It studies TS connectivity for specific tournament classes. Its Lemma 7 covers the cyclic regular D4-free subfamily; its Theorem 9 covers a special U5-free family. The arbitrary-regular-tournament statement above was a proposed companion question, not a claim made by that paper. This counterexample does not settle the source's other tournament-reconfiguration questions.
