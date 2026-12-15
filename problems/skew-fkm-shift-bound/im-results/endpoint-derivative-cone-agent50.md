@@ -37,7 +37,31 @@ is a weighted average, over r-subsets, of the sum of the N-r omitted y_i, one ob
  <= (N-r)/(u+m-C), for 0<=r<N.
 All denominators and weights are strictly positive on u>C-m. This hierarchy includes the usual logarithmic-derivative obstruction at r=0, but also constrains every higher derivative and every consecutive derivative ratio. It is necessary, not sufficient, for shift-word membership.
 
-## 3. Exact finite check and honest limitation
+## 3. A coefficient-ratio hierarchy for the transformed cone
+
+Write each transformed word as
+\[
+Q(z)=A\prod_{i=1}^N(1+r_i z),\qquad
+A=\prod_i(C+1-s_i),\quad
+r_i=\frac{C-s_i}{C+1-s_i}\in[0,\rho],\quad \rho=\frac{C}{C+1}.
+\]
+If \(q_k=Ae_k(r_1,\ldots,r_N)\), then
+\[
+(k+1)e_{k+1}
+=\sum_{|S|=k}\Bigl(\prod_{i\in S}r_i\Bigr)
+  \Bigl(\sum_{j\notin S}r_j\Bigr)
+\le (N-k)\rho e_k.
+\]
+Thus every word obeys \((k+1)q_{k+1}\le(N-k)\rho q_k\). Summing with nonnegative word weights preserves this linear inequality. Therefore the endpoint-transform coefficients \(B_k\) of any cap-C representation must satisfy the full coefficient-ratio hierarchy
+\[
+(k+1)B_{k+1}\le(N-k)\frac{C}{C+1}B_k,
+\qquad 0\le k<N.
+\]
+This is stronger than coefficientwise nonnegativity and is an exact finite-dimensional cone separator whenever one inequality fails.
+
+For the frozen \(d=9,m=145,N=580\) polynomial, direct exact expansion of the transformed 4-by-4 determinant gives violations at cap \(C=146\) for precisely \(k=547,\ldots,579\); at cap \(C=147\), all 580 inequalities pass. This is a new, independent endpoint-coefficient certificate for the known cap lower bound \(C\ge147\), not a stronger lower bound. It complements the derivative obstruction and exposes a structured high-degree failure band.
+
+## 4. Exact finite check and honest limitation
 
 The standard-library-style recurrence in EndpointBernstein50.lean formalizes the wordwise coefficient update: adjoining a factor (a+bz) updates coefficient k to a*c_k+b*c_(k-1), with a=C+1-s>=1 and b=C-s>=0. Its strict Lean 4.36.0-rc2 check passes with --trust=0, --error=hasSorry and warnings-as-errors. The Python checker performs exact rational arithmetic and compares the endpoint transform with the product evaluation on 21,546 words (all shifts for C=1,...,4 and even N=2,4,6).
 
