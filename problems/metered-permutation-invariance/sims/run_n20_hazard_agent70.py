@@ -25,7 +25,7 @@ def parse_rows(path: Path):
     for line in path.read_text(encoding="utf-8").splitlines():
         if not line.startswith("h="):
             continue
-        row = {k: int(v) for k, v in re.findall(r"([A-Za-z_]+)=(-?\\d+)", line)}
+        row = {k: int(v) for k, v in re.findall(r"([A-Za-z_]+)=(-?\d+)", line)}
         if "h" not in row or "min" not in row or "empty" not in row or "one" not in row:
             raise RuntimeError(f"incomplete exact transfer row in {path}: {line}")
         rows.append(row)
