@@ -1,7 +1,7 @@
 import Lean
 
 /-! Exact arithmetic for the nine-frequency family
-    {52+t,54+t,55+t,58+t,60+t,71+t,82+t,86+t,-259-4t}. -/
+    {52*c+t,54*c+t,55*c+t,58*c+t,60*c+t,71*c+t,82*c+t,86*c+t,-259*c-4*t}. -/
 
 theorem support_A_sum : 52 + 54 + 71 + 82 = 259 := by decide
 theorem support_B_sum : 55 + 58 + 60 + 86 = 259 := by decide
@@ -38,6 +38,21 @@ theorem shifted_fourth_moment_gap_negative (t : Int) (ht : 0 <= t) :
 
 theorem shifted_h13_gap_negative (t : Int) (ht : 0 <= t) :
     924 * (-1689408 + 4 * t * (-6192)) < 0 := by omega
+
+theorem affine_scale_fourth_gap_negative (c t : Int) (hc : 0 < c) (ht : 0 <= t) :
+    -1689408 * c^4 - 24768 * c^3 * t < 0 := by
+  have hc3 : 0 < c^3 := Int.pow_pos hc
+  have hc4 : 0 < c^4 := Int.pow_pos hc
+  have hfirst : 0 < 1689408 * c^4 := Int.mul_pos (by decide) hc4
+  have hsecond : 0 <= 24768 * c^3 * t :=
+    Int.mul_nonneg (Int.mul_nonneg (by decide) (Int.le_of_lt hc3)) ht
+  have hsum : 0 < 1689408 * c^4 + 24768 * c^3 * t :=
+    Int.add_pos_of_pos_of_nonneg hfirst hsecond
+  omega
+
+theorem affine_scale_h13_gap_negative (c t : Int) (hc : 0 < c) (ht : 0 <= t) :
+    924 * (-1689408 * c^4 - 24768 * c^3 * t) < 0 :=
+  Int.mul_neg_of_pos_of_neg (by decide) (affine_scale_fourth_gap_negative c t hc ht)
 
 def positiveOffsets : List Nat := [0,2,3,6,8,19,30,34]
 
