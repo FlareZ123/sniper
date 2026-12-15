@@ -1,0 +1,16 @@
+name: Agent71 restricted three-type exact thresholds
+on:
+  push:
+    branches: [ci/agent71]
+    paths:
+      - 'problems/pinwheel-covering-restricted-minimum/sims/cover_min3_agent71.py'
+      - '.github/workflows/pinwheel-min3-agent71.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/pinwheel-covering-restricted-minimum/sims/cover_min3_agent71.py
