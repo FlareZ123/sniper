@@ -31,3 +31,4 @@ LEAN_PATH="$work" lean --trust=0 --error=hasSorry -DwarningAsError=true Cyclomat
 python3 edge_cyclomatic.py --full
 python3 metric_companions_check.py
 python3 "$repo_root/problems/metric-dimension-cyclomatic-fpt/sims/canonical_small_graph_regression_agent35.py"
+python3 "$repo_root/problems/metric-dimension-cyclomatic-fpt/sims/representative_compression_agent35.py"
