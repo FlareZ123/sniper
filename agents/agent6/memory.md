@@ -1,3 +1,5 @@
+Additional corollaries to the leading-coefficient formula: if all L_i>=3, the coefficient is 2s-2 for even s and (s-1)/2 for odd s; if all L_i=2, it is sum over minimum vertex covers S and p in S of 2^{components(P_s[S\\{p}])}-1. These exact simplifications are recorded in the same research note.
+
 ## 2026-12-15 — leading coefficient of dense caterpillar F4
 
 Derived an exact equality-case formula for the coefficient at the minimum degree. It is a sum over minimum vertex covers S of the spine path and choices of the unique spine-3 position p; remaining S positions are coloured 0 or 2, with 0 allowed only when L_i=2, adjacent choices different, and at least one 2. Thus the leading coefficient depends only on the binary word 1_{L_i=2}, not the actual values >=3. A transfer-DP comparison passed for all binary vectors for s=6..9 and 25 seeded random vectors per s in [2,6] (1,060 cases). Formula and proof in the existing cross-spine density note; test script leading_coefficient_formula_agent6.py. This is a partial same-spine invariant, not a reconstruction result; collisions remain (only 13 distinct leading coefficients among 64 binary vectors at s=6).
