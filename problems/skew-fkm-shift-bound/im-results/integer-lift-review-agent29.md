@@ -105,6 +105,18 @@ T_{D,A}\le D+1+\sqrt{\frac\pi2}\frac{A}{\sqrt{A-1}}\sqrt{D-1}.
 \]
 At \((D,A)=(580,147)\), use \(\pi<22/7\), \(\sqrt{11/7}<1.25357\), and \(\sqrt{579/146}<1.99142\) to get \(T<581+147(1.25357)(1.99142)<948\). The exact binomial-mode sum gives the stronger bound \(T<790\).
 
+For fixed \(A\), the exact row envelope also has the asymptotic
+\[
+T_{D,A}
+=D+A\sqrt{\frac{2}{\pi(A-1)}}\sqrt D+o_A(\sqrt D).
+\]
+Indeed, a mode is \(k_n=\lfloor(n+1)/A\rfloor=np+O(1)\), and Stirling's formula gives
+\[
+M_n\sim\frac{1}{\sqrt{2\pi n p(1-p)}}
+=\frac{A}{\sqrt{2\pi(A-1)n}}.
+\]
+Summing and using \(\sum_{n<D}n^{-1/2}\sim2\sqrt D\) yields the claim. Thus, for each fixed cap, the generic sufficient reserve is asymptotically linear in degree with a square-root correction, rather than the coarse \(2D\) bound.
+
 
 ## Audit conclusion and limits
 
