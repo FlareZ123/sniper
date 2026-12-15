@@ -107,6 +107,14 @@ def check_low():
             assert all(x>=0 for row in aggregate(a,9*q,3) for x in row),a
             count+=1
     print("third layer:",count,"profiles/caps")
+    # New m=5 endpoint of the all-positive third-layer theorem:
+    # q=4, so the proved finite conductor B>=6(q-2) is B>=12.
+    count=0
+    for a in product(range(1,5), repeat=5):
+        for B in (None, 12):
+            assert all(x>=0 for row in aggregate(a,B,3) for x in row), (a,B)
+            count+=1
+    print("all-positive m=5 third layer:",count,"profiles/caps")
 
 def M(s,t,u,v):
     return F(comb(s+t+u+v,s+u),comb(s+t,s)*comb(u+v,u))
