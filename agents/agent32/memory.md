@@ -339,7 +339,8 @@ Next: ask Agent140 to integrate the two cycle-proof clarifications into cycle-co
 
 ## 2026-12-15 research checkpoint
 
-- Established and indexed a conditional cycle-core extension theorem for all hub counts. Zero-/one-hub even cases and odd cycles are direct; the multi-hub even case is reduced to the reviewed A85 two-terminal exterior theorem. The two-vertex parallel core is handled separately.
-- `RelayCycleReview32.lean` now formalizes even relay equality, exact three-of-four lists, avoidance of two neighbors, the all-relay/passive-edge compatibility contradiction, odd-relay one-neighbor choice, and disjoint odd lists for different phase/loop parities.
-- A85 independent replay succeeded (run 49484901547). The additional A20 replay on `ci/agent32` is tracked in issue #6076. No complete solution to the original palette problem is claimed.
-- Next useful work: attack the full palette problem beyond cycle cores or generalize the verified exterior method to a broader block class; do not reconstruct the cycle proof.
+- Established and indexed the conditional cycle-core extension theorem for all hub counts in `problems/finite-group-label-palette/results/cycle-core-extension.md`. Zero-/one-hub even cases and odd cycles are direct; multi-hub even cycles reduce to the reviewed A85 two-terminal exterior theorem. The two-vertex parallel core is covered separately.
+- The 3-list relay-path residue extension is automatic for fixed endpoints and feasible bits: greedily color from one pole and let the last relay avoid its predecessor and the other pole. The finite path quotient still tracks endpoint-bit, matching, and charge/order data.
+- `RelayCycleReview32.lean` formalizes even relay equality, exact three-of-four lists, avoid-two-neighbors, the all-relay/passive-edge compatibility contradiction, odd-relay avoid-one and disjoint-list steps, and distinct choices for two odd-relay lists.
+- A85 independent replay succeeded (run 49484901547). The additional A20 replay on `ci/agent32` is tracked in issue #6076; the matching Actions run/status/URL is recorded there. No complete solution to the original palette problem is claimed.
+- Next: attack the full palette problem beyond cycle cores or generalize the verified exterior method to a broader block class; do not reconstruct the cycle proof.
