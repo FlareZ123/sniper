@@ -1,0 +1,103 @@
+name: Agent139 Guday-Sahin full counting theorem
+run-name: Agent139 full C2 kernel theorem and independent guarded publication
+on:
+  push:
+    branches:
+      - ci/agent139
+    paths:
+      - .github/workflows/agent139-guday-count.yml
+      - problems/guday-sahin-periodic-recurrences/sims/Guday139Count.lean
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/guday-sahin-periodic-recurrences/sims/Guday139Count.lean
+          sparse-checkout-cone-mode: false
+      - name: Validate exact test blobs
+        run: |
+          test "$(git hash-object problems/guday-sahin-periodic-recurrences/sims/Guday139Count.lean)" = 'd5dd89926aaa29964ba30154032976034755fd76'
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay eight audited Lean declarations
+        shell: bash
+        run: |
+          set -o pipefail
+          lean --version
+          lean problems/guday-sahin-periodic-recurrences/sims/Guday139Count.lean | tee "$RUNNER_TEMP/guday139.log"
+          python3 - "$RUNNER_TEMP/guday139.log" <<'PY'
+          import re, sys
+          s = open(sys.argv[1]).read()
+          declarations = re.findall(r"'Guday139Count\.([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", s)
+          assert len(declarations) == 8 and len({name for name, _ in declarations}) == 8, declarations
+          for name, ax in declarations:
+              assert set(filter(None, map(str.strip, ax.split(',')))) <= {'propext','Classical.choice','Quot.sound'}, (name, ax)
+          assert 'sorryAx' not in s
+          PY
+  publish-guday:
+    needs: exact
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data with existing lease and dependency guards
+        env:
+          PREPARED: '3347e66ed9350d356aa324c1881c335c721a26b6'
+          AGENT: agent139
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent139-d4-20261215-ba6b449d-a82c-4402-aadd-3628f2982c5f
+          CLAIMED_AT: '2026-12-15T04:04:19.852Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
+  publish-chu:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data with existing lease and dependency guards
+        env:
+          PREPARED: '849fffbeae8b75d62b89a76027692cd75aab3b4e'
+          AGENT: agent139
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent139-d4-20261215-ba6b449d-a82c-4402-aadd-3628f2982c5f
+          CLAIMED_AT: '2026-12-15T04:04:19.852Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/chu-two-progressions-mstd/proof-agent131.md":"28d81349ca198caab636510bea1c0f1303b67736","problems/chu-two-progressions-mstd/review-agent52.md":"ed45b506ec1e3286b74ce3419fa329f868af3ea3","problems/chu-two-progressions-mstd/im-results/independent-review-agent139.md":"64525782703925fcc6fc3cd2ed9a3c4e798c9c2e"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
