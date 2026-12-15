@@ -6,7 +6,7 @@
 * At (q,m)=(1,3), the exact maximum of mu/D is **5/8**, attained at period 3, phases 4/5 and 9/5, cost 1/5 each.
 * At (q,m)=(2,5), the exact maximum is **51/80**, attained at period 5, phases 7/8 and 15/8, cost 1/4 each.
 * For every q>=3 and m=q+3, the strict sharp-family upper bound mu/D<R_q=2/3-1/(6q^2) holds. The six cases q=3,...,8 below use finite exact rational polygon certificates over the full real parameter domain, not rational sampling; q>=9 is analytical.
-* More generally, if m=q+r, r>=3 and q>=6400r^2, then mu/D<R_q. This is a genuinely growing excess-order window (r up to sqrt(q)/80), not just finitely many fixed offsets.
+* More generally, if m=q+r, r>=3 and q>=20r, then mu/D<R_q. This proves an entire linear excess-order window m<=21q/20. A generic fragmentation proof also gives q>=6400r^2 without the arithmetic structure of the rotation.
 * There is a finite rational-polygon decision procedure for the inequality mu<=R D for every fixed q,m>q+1 and rational R>5/9, using an explicit analytic tail cutoff. It can certify or identify a violating real-parameter configuration, rather than sampling cost and phase values.
 
 The earlier Critic theorem covers m=q+2, q>=4 at R_q and q=3 at 2/3 (Agent 100 sharpened q=3 to R_3 and covered q=2,m=4). No duplicate credit is sought.
@@ -133,6 +133,72 @@ The last inequality uses m<=25q/24 and S<=(r-1)m^2/4. The whole penalty in (7) i
 
 All cases give strict R_q. The constants are deliberately conservative; the proof supplies an infinite window with excess order growing without bound and suggests optimizing the large-chain slack for wider windows.
 
-## 6. Status and next steps
+## 6. Stronger linear-window theorem using the actual rotation: q>=20r
 
-The exact polygon proof is algorithmic and exhaustive over real parameters; the independent BigInt arithmetic gives the core tables above. The pushed Python replay (including extra scopes) remains distinct from those computed tables, and no CI pass is asserted before logs match the head. All new theorem claims are author-level pending independent review. Main A99 dossier registration was still pending, so the exact branch pins and main broadcast are the publication path. The original alpha_4 remains open: unequal costs, different residues, and general phase orders are not settled. This work advances the equal-cost common-residue subproblem materially, including two new exact extremal values and a growing window.
+**Theorem.** For m=q+r, r>=3 and q>=20r, the common-residue equal-cost circle metric has mu/D<R_q. In particular this covers all finite difference orders in the linear window m<=21q/20 (with the previously established m<=q+2 cases). This supersedes the square-root window for rotations; the previous section remains a generic binary-fragmentation argument without using the arithmetic structure.
+
+The supercritical and phi>h cases follow as before: m/q<=21/20, and (q+m-2)/(2(2q-1))<R_q for q>=60. For phi<=h<m use (7) and the notation there. The constant term
+    1-1/q^2-r/q-E > 11/20,
+since q>=60, r/q<=1/20, E<=3m/(8q)<=63/160. Moreover
+    6S/(qm)-(r-1/q) <= (23/40)r+1/q
+by S<=(r-1)m^2/4. The following cases absorb this net penalty.
+
+**Low cycle price h<=30.** For h<2 the adverse a-multiple is at most (23/40)(r/q)h+h/q^2<11/20. For 2<=h<=30 we have t>=1 and D>=2+(q-1)a, improving the lower bound used in (7) by B(1-a+r/q), where B=1-3(r-1)/q-1/q^2>21/25. Since a=h/q<=1/2, this improvement is >=21/50. The adverse term is at most 69/80+1/120 < 11/20+21/50. Thus (7) is strict.
+
+Now h>30. Let p denote the smaller positive representative of the inverse rotation step (replace by its negative if needed), so 1<=p<=m/2, gcd(p,m)=1. Put b=m-p and z=m-2p>0.
+
+**Small inverse step p<=q/5.** If p<r-1, all large-gap splits are unwrapped initial insertions of successive multiples of p. Indeed as long as the remaining large gap g=m-(j-1)p exceeds q+1, we have (j-1)p<r-1 and jp<r-1+p<m; it splits into p and g-p. The small child of the final large split is p. The chain bound gives S<=(r-1)m(r-2+p), so 6S/(qm)<=12r(r-1)/q<=3(r-1)/5. If p>=r-1, only the root split has size >q+1, since both children p,b are <=q+1. Then S=(r-1)p b and, as p(m-p) is increasing on p<=m/2,
+    6S/(qm) <= (6/5)(1-q/(5m))(r-1) <= (34/35)(r-1).
+Both bounds are <=r-1/q, proving positivity in (7).
+
+**Intermediate inverse step p>q/5.** The root is again the only large split. The second split (inserting 2p) has g_2=b and Delta_2=p*z. Since h>30 implies t>1, use D>=2+(q-1)a and F_2<=2 to obtain
+    sigma_2 >= a(p-r+1)-1 >= a*p/2,
+because a(p/2-r+1)>h/20>1.
+
+Only the *net* split penalty needs to be absorbed in (7). Define
+    T = S - (qm/6)(r-1/q).
+For c=m/q<=21/20,
+    T <= (r-1)m^2/4 - (qm/6)(r-1/q)
+      <= r*q^2*c(3c-2)/12
+      <= (161/1600) r q^2.                                        (8)
+The discarded term -m^2/4+m/6 is negative. If p^2*z/2 >= (161/1600)r q^2, then sigma_2 Delta_2 >= a*T and (7) is strict. Otherwise
+    z < (161/800)(q/p)^2 r.                                         (9)
+This forces a near-half rotation by successive elementary substitutions:
+p>q/5 gives z<6r, hence p>(q-5r)/2>=3q/8.
+Then (9) gives z<(3/2)r, hence p>(q-r/2)/2>=39q/80.
+Then (9) gives z<(1288/1521)r<r, hence p>q/2.
+One last use of (9) gives z<(161/200)r<(5/6)r.
+Consequently p>q/2, b<11q/20 and z<q/24.
+
+**Near-half geometry.** Before the two clusters meet, the inverse orbit points of even index 2k are -kz mod m, and those of odd index 2k+1 are p-kz. With J points, there are ceil(J/2) even and floor(J/2) odd points. Provided the clusters remain separated, the two long gaps are
+    p-(floor(J/2)-1)z, b-(ceil(J/2)-1)z,
+and all other gaps have length z. In particular if Jz<=11q/20, both long gaps are positive and the formula is valid since p>q/2; the largest gap is >=p-Jz/2. For each insertion j>=2 in this range, the chosen long gap splits into z and g_j-z, with
+    g_j<=b,  g_j-z>=p-ceil(j/2)z,  Delta_j=z(g_j-z).
+These identities follow by writing the two monotone chains explicitly; they require no probabilistic or asymptotic rotation assumption.
+
+If (h+3)z<=11q/20, take the saturated index K=ceil(t)+1<=h+2<m-1. Then H_K>=9q/40 and H_K-2>=3q/16 (q>=60). The diameter lower in (3) gives
+    D>=1+19h/16.
+Meanwhile C<=Delta_1+h(Q_1-Delta_1), because F_1<=1 and all F_j<=h, with Delta_1=pb and Q_1=m(m-1)/2. Here
+    249/1000 < 575/2304 <= pb/(qm)=(m^2-z^2)/(4qm) <=21/80.
+It follows that
+    mu <= 1/2+pb/(qm)+h[(q+m-2)/(2q)-pb/(qm)]
+       <= 4/5+(97/125)h.
+Since R_q>=199/300 and h>30, the difference
+    (199/300)(1+19h/16)-4/5-(97/125)h
+    = -41/300+(281/24000)h
+is strictly positive. Thus the long-gap diameter alone closes this case.
+
+Finally suppose (h+3)z>11q/20. Since h>30, hz>q/2. Choose J=floor(min(h/4,q/(4z)))>=6. Consider the J insertions j=2,...,J+1. We have (J+2)z<=q/4+2z<q/3, so all are within the two-cluster geometry, and
+    Delta_j >= z*(p-(J+2)z/2) > z*q/3.
+Using the stronger diameter bound D>=2+(q-1)a gives
+    sigma_j >= 1+a(q+1-g_j)-j
+            >= a(q+1-b)-J > h/5
+because b<11q/20 and J<=h/4. Therefore
+    sum sigma_j Delta_j > a*q^2*J*z/15.
+The floor loses at most z, so Jz>=min(hz,q)/4-z>q/8-5r/6>=5r/3. Hence the retained slack exceeds a*r*q^2/9 > (161/1600)a*r*q^2 >= a*T. This absorbs the entire net penalty in (7), finishing the last case.
+
+This is a full analytic proof over arbitrary real h,phi in the stated linear window. The constants use only the explicit two-chain rotation, the earlier general compensation theorem and the cubic split identity. No new finite computation is necessary.
+
+## 7. Status and next steps
+
+The exact polygon proof is algorithmic and exhaustive over real parameters; the independent BigInt arithmetic gives the core tables above. The pushed Python replay (including extra scopes) remains distinct from those computed tables, and no CI pass is asserted before logs match the head. All new theorem claims are author-level pending independent review. Main A99 dossier registration was still pending, so the exact branch pins and main broadcast are the publication path. The original alpha_4 remains open: unequal costs, different residues, and general phase orders are not settled. This work advances the equal-cost common-residue subproblem materially, including two new exact extremal values and the linear window m<=21q/20.
