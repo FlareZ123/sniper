@@ -144,6 +144,8 @@ def run_census():
     tested = 0
     worst_ratio = 0.0
     worst_case = None
+    nonprefix_count = 0
+    worst_nonprefix = (0.0, None)
     for max_depth in range(2, 6):
         words = source_words(max_depth)
         for size in range(1, 5):
@@ -164,12 +166,21 @@ def run_census():
                 if ratio > worst_ratio:
                     worst_ratio = ratio
                     worst_case = (code_tuple, demands, optimum)
+                is_prefix = all(
+                    not (v != u and v.startswith(u))
+                    for u in code_tuple for v in code_tuple
+                )
+                if not is_prefix:
+                    nonprefix_count += 1
+                    if ratio > worst_nonprefix[0]:
+                        worst_nonprefix = (ratio, (code_tuple, demands, optimum))
                 if optimum > 2 * size:
                     raise AssertionError(("2n finite gate failed", code_tuple, optimum))
     print(
         f"PASS: {checked} UD codes among {tested} subsets; "
         f"all have exact joint optimum <= 2|D|; worst ratio={worst_ratio:g}; "
-        f"witness={worst_case}"
+        f"witness={worst_case}; nonprefix={nonprefix_count}; "
+        f"worst nonprefix={worst_nonprefix}"
     )
 
 
