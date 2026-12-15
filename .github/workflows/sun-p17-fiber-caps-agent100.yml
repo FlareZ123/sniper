@@ -1,0 +1,94 @@
+name: Sun p17 support and cap-two certificates (Agent 100)
+on:
+  push:
+    branches:
+      - ci/agent100
+    paths:
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/fiber17-caps100.cpp'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/fiber17-labeled100.cpp'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/rankone-affine-dp100.cpp'
+      - '.github/workflows/sun-p17-fiber-caps-agent100.yml'
+permissions:
+  contents: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile exact rank-one and fiber allocation certificates
+        run: |
+          set -euxo pipefail
+          g++ -std=c++17 -O3 -DPRIME=17 problems/sun-rank-two-lifted-zero-sums/sims/rankone-affine-dp100.cpp -o rankone
+          ./rankone > rankone.txt
+          python3 problems/sun-rank-two-lifted-zero-sums/sims/rankone-affine-check100.py 17 rankone.txt
+          g++ -std=c++17 -O3 problems/sun-rank-two-lifted-zero-sums/sims/fiber17-caps100.cpp -o prefilter
+          g++ -std=c++17 -O3 problems/sun-rank-two-lifted-zero-sums/sims/fiber17-labeled100.cpp -o labeled
+      - name: Exclude support 51
+        run: |
+          set -euxo pipefail
+          ./prefilter 51 1 67 0 10 > hist.csv 2>pre.log
+          cat pre.log
+          grep -Fx 'FINAL N 51 M 1 E 71 hist 352559 energy 235119 greedy 513 exact 121 maxE 79' pre.log
+          test "$(wc -l < hist.csv)" -eq 121
+          ./labeled 1 < hist.csv > survivors.csv 2>label.log
+          tail -10 label.log
+          grep -Fx 'FINAL 76244676 / 0 slow 0' label.log
+          test ! -s survivors.csv
+  cap-two:
+    needs: support
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lo: 0
+            hi: 4
+            hist: 11475615
+            energy: 11342282
+            greedy: 176
+            exact: 2
+            maxe: 208
+          - lo: 5
+            hi: 9
+            hist: 7483852
+            energy: 7350205
+            greedy: 163
+            exact: 4
+            maxe: 208
+          - lo: 10
+            hi: 14
+            hist: 4691677
+            energy: 4672879
+            greedy: 3
+            exact: 0
+            maxe: 0
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile
+        run: |
+          g++ -std=c++17 -O3 problems/sun-rank-two-lifted-zero-sums/sims/fiber17-caps100.cpp -o prefilter
+          g++ -std=c++17 -O3 problems/sun-rank-two-lifted-zero-sums/sims/fiber17-labeled100.cpp -o labeled
+      - name: Exclude truncated mass 80
+        env:
+          LO: ${{ matrix.lo }}
+          HI: ${{ matrix.hi }}
+          HIST: ${{ matrix.hist }}
+          ENERGY: ${{ matrix.energy }}
+          GREEDY: ${{ matrix.greedy }}
+          EXACT: ${{ matrix.exact }}
+          MAXE: ${{ matrix.maxe }}
+        run: |
+          set -euxo pipefail
+          ./prefilter 80 2 50 "$LO" "$HI" > hist.csv 2>pre.log
+          cat pre.log
+          grep -Fx "FINAL N 80 M 2 E 204 hist $HIST energy $ENERGY greedy $GREEDY exact $EXACT maxE $MAXE" pre.log
+          test "$(wc -l < hist.csv)" -eq "$EXACT"
+          ./labeled 2 < hist.csv > survivors.csv 2>label.log
+          cat label.log
+          test ! -s survivors.csv
