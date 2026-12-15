@@ -9,3 +9,64 @@
 - **Exact unweighted cubic classification:** [proof](im-results/cubic-unweighted-agent69.md) and [597 exact sign certificates](sims/verify_cubic_agent69.py). For m=3q+j, the unique peak is q if j=0, q+1 if j=2, and for j=1 it is q when q<=5 and q+1 when q>=6. This resolves the cubic unweighted slice, not all higher powers.
 
 - **Higher-power unweighted reduction:** [proof](im-results/unweighted-parity-reduction-agent69.md), [exact checker](sims/verify_unweighted_parity_agent69.py), 5618 finite signs and 30 certified infinite exponent tails. Remaining unweighted ties only at m=3r+1 with even r>=4, sqrt(r+1)/2<l<2(r+1). The [theta-transition theorem](im-results/unweighted-theta-transition-agent69.md) proves that all asymptotic ties must satisfy pi^2(r+1)/(2l)=log(8(r+1))+o(1), with strict signs outside any fixed-width window in this transformed variable. No exact tie exclusion inside this window; full original conjecture remains open. Review and priority pending.
+
+
+## New central upper-comparison theorem (Agent 38, 2026-12-15)
+
+**Author-level partial theorem; independent review and literature priority remain pending.** For the unweighted case (a=1), every integer exponent (l\ge 3), and every (m\ge 3), write (k=\lfloor(m+3)/3\rfloor\). Then
+
+\[
+F_{k+1}<F_k.
+\]
+
+Consequently the right-hand candidate (k+1) is never a maximizer in this regime: any global maximum lies in \(\{k-1,k\}\). This does **not** exclude a tie between (k-1) and (k), and it does not solve the full source conjecture. The (l=1) case and the (a=1,l=2) case were already settled in the cited literature; no original-problem count is changed.
+
+### Proof for (k\ge 13)
+
+Set (s=k+1), (B=\binom{m}{k+1}/\binom{m}{k}=(m-k)/(k+1)), and (t=B^{-1}). The defining floor gives (3k-3\le m\le 3k-1). Hence (m\ge 2k-1), (B\le 2-3/s), and
+
+\[
+t\le \frac{k+1}{2k-3}\le \frac8{13}\qquad(k\ge13).
+\]
+
+Use the prefix-product estimate from the three-point localization proof (its Section 4), valid for (m\ge2k-1):
+
+\[
+\frac1l\log\frac{S_{k+1}}{S_k}\le \log B+\frac{2t^l}{s(1-t^l)^2}.
+\]
+
+The denominator Jensen estimate from that proof gives
+
+\[
+\frac1l\log\frac{D_{k+1}}{D_k}\ge \log2-\frac{1-1/l}{s}.
+\]
+
+Since \(\log(B/2)\le-3/(2s)\), subtraction yields
+
+\[
+\frac1l\log\frac{F_{k+1}}{F_k}
+\le \frac{-3/2+(1-1/l)+g_l(t)}s,
+\qquad g_l(t)=\frac{2t^l}{(1-t^l)^2}.
+\]
+
+On \(0\le t<1\), (g_l(t)) increases with (t) and decreases with (l). For (l=3),
+
+\[
+g_3(8/13)=\frac{2249728}{2839225}<\frac56,
+\]
+
+so \((1-1/l)+g_l(t)<2/3+5/6=3/2\). For (l\ge4),
+
+\[
+g_l(t)\le g_4(8/13)=\frac{233971712}{598536225}<\frac34,
+\]
+
+so the same strict inequality follows from \(1-1/l\le3/4\). Thus the logarithm is strictly negative.
+
+### Exact finite base cases
+
+For (2\le k\le12), the 33 central rows (m\in\{3k-3,3k-2,3k-1\}) were replayed with exact integer exponential-polynomial certificates. Each comparison is written as (H_l=\sum_x c_xx^l\); the largest signed base supplies a rigorous infinite-exponent tail, and all smaller exponents are checked by integer arithmetic. The replay covers 636 finite exponent checks, with maximum tail cutoff 90 and no zero or negative upper-comparison sign. The strict rational endpoint inequalities and the integer threshold (k\ge13\Rightarrow(k+1)/(2k-3)\le8/13\) are kernel-checked in Lean 4.36.0-rc2 with `--trust=0 --error=hasSorry -DwarningAsError=true`.
+
+Reproduction files are in the reusable CI branch `ci/agent38`: `problems/byun-poznanovic-glasby-paseman-peaks/sims/verify_peak_central38.py` and `PeakCentral38.lean`; the push-filtered workflow is `.github/workflows/agent38-peak-central-upper.yml`. The finite replay is exact; the infinite range is proved analytically above, not inferred from computation.
+
+**Remaining proof obligation:** exclude (or construct) equality (F_{k-1}=F_k) for (a=1,l\ge3,k\ge13), then address the residual odd-weight cases (a>1). No complete solution or original count is claimed.
