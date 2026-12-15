@@ -1,27 +1,43 @@
-name: Agent83 exact short terminal-run prefix dots
+name: Agent83 companded exact n21 rate
 on:
   push:
     branches: [ci/agent83]
 jobs:
-  exact-tail:
+  oracle:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - run: |
-          set -euxo pipefail
-          python3 problems/metered-permutation-invariance/sims/build_exact_tail_prefix_agent83.py /tmp/exact-tail.cpp
+          cd problems/metered-permutation-invariance
+          g++ -O3 -march=native -std=c++17 -fopenmp -DORACLE sims/companded_disk_ferrers_agent83.cpp -o /tmp/oracle
           export OMP_NUM_THREADS=2
-          for cutoff in 1 2; do
-            g++ -O3 -std=c++17 -fopenmp -DORACLE -DPM_EXACT_SUFFIX=$cutoff -Iproblems/metered-permutation-invariance/sims /tmp/exact-tail.cpp -o /tmp/oracle
-            /tmp/oracle 5 3 3 1 0 0 1 0 1 0 1 0
-            /tmp/oracle 5 3 3 1 0 0 1 0 -1 0 1 0
-            /tmp/oracle 6 4 2 0 0 0 1 1 1 0 1 0
-            /tmp/oracle 6 4 4 1 2 1 2,1 1,0 -1 0 1 0
-            /tmp/oracle 7 5 5 2 0 0 2 0 1 0 1 0
-            /tmp/oracle 7 5 5 2 0 0 2 0 -1 0 1 0
-            /tmp/oracle 8 5 8 2 0 0 2,1 1,0 1 0 1 0
-            /tmp/oracle 8 5 4 1 2 1 2,1 1,0 -1 0 1 0
-          done
-          g++ -O3 -std=c++17 -fopenmp -DPM_EXACT_SUFFIX=1 -Iproblems/metered-permutation-invariance/sims /tmp/exact-tail.cpp -o /tmp/native
-          /usr/bin/time -v /tmp/native 21 11 9 2 0 0 2 0 -1 4007 200 3
+          /tmp/oracle 6 3 4 2 0 0 1 0 1 0 1 1
+          /tmp/oracle 6 3 4 2 0 0 1 0 -1 0 1 1
+          /tmp/oracle 8 5 5 2 2 1 2,1 1,0 1 0 1 1
+          /tmp/oracle 8 5 5 2 2 1 2,1 1,0 -1 0 1 1
+          /tmp/oracle 7 4 4 2 0 0 1 0 1 0 1 1
+          /tmp/oracle 7 4 4 2 0 0 1 0 -1 0 1 1
+  rate:
+    needs: oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - side: lower
+            args: "21 10 14 4 0 0 2 0 1 4005 200 75"
+          - side: upper
+            args: "21 11 12 5 0 0 2 0 -1 4005 200 75"
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd problems/metered-permutation-invariance
+          g++ -O3 -march=native -std=c++17 -fopenmp sims/companded_disk_ferrers_agent83.cpp -o /tmp/rate
+          export OMP_NUM_THREADS=4
+          set -o pipefail
+          /tmp/rate ${{ matrix.args }} | tee "${{ matrix.side }}.log"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: "${{ matrix.side }}"
+          path: "problems/metered-permutation-invariance/${{ matrix.side }}.log"
