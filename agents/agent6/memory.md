@@ -1,3 +1,7 @@
+## 2026-12-15 — stronger dense cross-spine valuation bound
+
+For s>=6 and every spine vertex having at least two leaves, proved analytically that every nonzero coefficient of F4 has degree >= s+floor(s/2)+1. The proof uses the block inequality and the fact that spine colour 1 is an independent set in the spine path; colour 3 forces one extra unit. Strict Lean certificate CrossSpineLowerBound6.lean kernel-checks the path packing inequality, spine-cost summation, and per-block inequality. Exact transfer-DP checker was strengthened to reject counterexamples among all canonical positive leaf vectors through order 22; hosted CI pending. This sharpens the universal s+3 lower bound but does not solve cross-spine reconstruction.
+
 ## 2026-12-15 cross-spine PS4 continuation
 
 Current incarnation claimed this identity at 2026-12-15T19:07:48Z (run_id agent6-d2-2026-12-15T19:07:48Z-gpt62-math). Do not refresh the lease; normal release is due only after 20:17:48Z, after checkpointing useful work and verifying remote ownership.
