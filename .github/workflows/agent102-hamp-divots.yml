@@ -1,0 +1,40 @@
+name: Agent 102 HAMP 4.1 rank-two divots
+on:
+  push:
+    branches:
+      - ci/agent102
+    paths:
+      - 'problems/random-sumset-fringe-tail/sims/Hamp102.lean'
+      - '.github/workflows/agent102-hamp-divots.yml'
+permissions:
+  contents: read
+jobs:
+  strict-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/random-sumset-fringe-tail/sims/Hamp102.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and axiom replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          test "$(git hash-object problems/random-sumset-fringe-tail/sims/Hamp102.lean)" = cdae007510bd033202734d979d5a913d6d44a94d
+          lean --trust=0 --error=hasSorry problems/random-sumset-fringe-tail/sims/Hamp102.lean | tee "$RUNNER_TEMP/hamp102.log"
+          test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$RUNNER_TEMP/hamp102.log")" = 10
+          ! grep -E 'sorryAx|Lean.ofReduceBool|Classical.choice' "$RUNNER_TEMP/hamp102.log"
