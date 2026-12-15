@@ -1,0 +1,67 @@
+name: Agent91 C2 inactive-star three-default closure
+on:
+  push:
+    branches: [ci/agent91]
+    paths:
+      - '.github/workflows/agent91-c2-inactive-d3.yml'
+      - 'problems/wiesner-medial-magma-matching/sims/rankdefault91.cpp'
+permissions:
+  contents: read
+jobs:
+  projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: [1388,1409,1411,1425,1427,1428,1460,1465,1466,1476,1477,1478]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wiesner-medial-magma-matching/sims
+            problems/wiesner-medial-magma-matching/im-results
+      - name: Pinned complete projection
+        working-directory: problems/wiesner-medial-magma-matching/sims
+        run: |
+          test "$(git hash-object rankdefault91.cpp)" = 026baa9ad9d3b9f06ea93f8440842546604db492
+          python3 census309_agent9.py > /tmp/census.txt
+          echo "96a6eb1a617f9fc6eeadb39b31044347dc1e577acfedf81348f693d9448a3c81  /tmp/census.txt" | sha256sum -c
+          g++ -std=c++17 -O3 rankdefault91.cpp -o /tmp/rankdefault91
+          idx=${{ matrix.idx }}
+          /tmp/rankdefault91 /tmp/census.txt "$idx" "$((idx+1))" 2 > /tmp/out.txt 2> /tmp/res.txt
+          grep "^$idx " ../im-results/c2-inactive-d3-agent91.ledger > /tmp/expected.txt
+          diff -u /tmp/expected.txt /tmp/out.txt
+          cat /tmp/out.txt /tmp/res.txt
+          if [ "$idx" = 1477 ]; then
+            sed 's/^1477 /SURVIVOR /' ../im-results/c2-inactive-d3-residual-agent91.txt > /tmp/res-expected.txt
+            diff -u /tmp/res-expected.txt /tmp/res.txt
+          else
+            test ! -s /tmp/res.txt
+          fi
+  residual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/wiesner-medial-magma-matching/sims
+            problems/wiesner-medial-magma-matching/im-results
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check last D3 literal proof
+        working-directory: problems/wiesner-medial-magma-matching/sims
+        run: |
+          test "$(git hash-object fixed_u_sat_d3_agent3.py)" = bfb5d18729eadd40af1d048d97e0f0816c5d9444
+          test "$(git hash-object rank_sat19.py)" = ffd12e3bc4f2fe6f1f0cc637d06df17f6bd4f85d
+          test "$(git hash-object CheckRankLRAT9.lean)" = 5b35df20fdfb5d457e88c86771504c9face7e35b
+          python3 fixed_u_sat_d3_agent3.py ../im-results/c2-inactive-d3-residual-agent91.txt 0 /tmp/res.cnf rank
+          echo "f0d711e85bc648295b23f0bf8382fc50cd7064d938ebfa07eff5c3a13135b9ff  /tmp/res.cnf" | sha256sum -c
+          set +e
+          cadical -q --lrat --no-binary --checkproof=2 -t 75 /tmp/res.cnf /tmp/res.lrat
+          rc=$?
+          set -e
+          test "$rc" = 20
+          lean --run CheckRankLRAT9.lean /tmp/res.cnf /tmp/res.lrat | tee /tmp/check.txt
+          grep 'LRAT check PASS: 272207 clauses, ' /tmp/check.txt
