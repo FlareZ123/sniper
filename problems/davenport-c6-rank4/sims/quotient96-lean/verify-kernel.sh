@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-PROBLEM="$(cd "$HERE/.." && pwd)"
+PROBLEM="$(cd "$HERE/../.." && pwd)"
 ONE="$PROBLEM/sims/one-double79"
 export LEAN_PATH="$HERE:$ONE${LEAN_PATH:+:$LEAN_PATH}"
 compile() {

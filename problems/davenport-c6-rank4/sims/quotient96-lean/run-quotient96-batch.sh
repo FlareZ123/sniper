@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-REPO_ROOT="$(cd "$ROOT/../../../../.." && pwd)"
+REPO_ROOT="$(cd "$ROOT/../../../../" && pwd)"
 TMP="${RUNNER_TEMP:-/tmp}/davenport-quotient96"
 mkdir -p "$TMP/one" "$TMP/zero" "$TMP/data"
 gh run download 48523531168 --repo FlareZ123/sniper --name pinned-python-48523531168-1 --dir "$TMP/one"

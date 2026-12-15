@@ -69,7 +69,7 @@ def gen(case,cert):
  s+='theorem cover_ok : pivotCheck (q S) gs Fs Bs=true := by decide\n'
  s+='theorem no_survivor (l : List V) (hl : l.length=13) (hmem : ∀ x ∈ l, x ∈ D) (ht : total l=S) (hg : FullGood (fun x => x ∈ Fbad) l) : False := by\n'
  s+='  refine exclude D (fun x => x ∈ Fbad) S gs q (project_zero h _ _) (project_add h _ _) hD hp Bs ?_ (pivot_sound (q S) gs Fs Bs cover_ok) l hl hmem ht hg\n  intro b hb\n  obtain ⟨w,hw⟩ := Split96.zip_mem_left blocks_lengths hb\n  refine split_sound (B:=B) (bad:=ProperBad (fun x => x ∈ Fbad) S) ?_ (validTables_sound table_ok) (List.all_eq_true.mp blocks_ok (b,w) hw)\n  intro v hv\n  rw [B_eq] at hv\n  simpa [ProperBad] using (bit_code (zero::S::Fbad) v).mp hv\n'
-  s+='def F : V → Bool := fun x => decide (x ∈ Fbad)\n'
+ s+='def F : V → Bool := fun x => decide (x ∈ Fbad)\n'
  s+='theorem F_zero : F zero = false := by decide\n'
  s+='theorem no_survivor_original (l : List V) (hl : l.length=13) (hmem : ∀ x ∈ l, x ∈ D) (ht : total l=S) (hg : MeetPairs79.Good l (fun x => x ∈ Fbad)) : False := by\n'
  s+='  exact no_survivor l hl hmem ht (Adapter96.good_to_fullGood hg)\n'
