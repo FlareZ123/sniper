@@ -1,0 +1,45 @@
+name: Agent15 odd shifted-root multiplicity
+on:
+  push:
+    branches:
+      - ci/agent15
+    paths:
+      - '.github/workflows/agent15-odd-hankel.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/odd_hankel15.py'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/OddHankel15.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/nested-binomial-hypergraph-log-concavity/sims/odd_hankel15.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          test "$(git hash-object problems/nested-binomial-hypergraph-log-concavity/sims/odd_hankel15.py)" = bb9a0a6c28ce5dda003e8efec23ccf42b55e32d6
+          python3 problems/nested-binomial-hypergraph-log-concavity/sims/odd_hankel15.py
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/nested-binomial-hypergraph-log-concavity/sims/OddHankel15.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - run: |
+          test "$(git hash-object problems/nested-binomial-hypergraph-log-concavity/sims/OddHankel15.lean)" = 00dcda74d3a9697b4c10ea28c72a69a2a0bc2c70
+          lean --version
+          cp problems/nested-binomial-hypergraph-log-concavity/sims/OddHankel15.lean /tmp/OddHankel15.lean
+          cd /tmp
+          lean --trust=0 -DwarningAsError=true -o OddHankel15.olean OddHankel15.lean
+          LEAN_PATH="$PWD" leanchecker --verbose OddHankel15
