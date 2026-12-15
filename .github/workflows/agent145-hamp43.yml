@@ -3,6 +3,8 @@ on:
   push:
     branches:
       - ci/agent145
+    paths:
+      - 'problems/random-sumset-fringe-tail/sims/**'
 jobs:
   exact:
     runs-on: ubuntu-latest
