@@ -93,3 +93,16 @@ For a 23-1-4 avoider \(P=L1R\) with \(\operatorname{rmin}(P)=2\), the four exact
 \end{aligned}
 \]
 Unlike the decreasing-prefix theorem, this conjecture places no monotonicity condition on \(L\). The checker verifies the formula for every 23-1-4 avoider with two right-to-left minima through size 7. A proof should exploit the fact that \(\Psi(\overline R)\), and hence \(\theta(\Psi(\overline R))\), has exactly one root child; the four root-child interval operations may then admit a direct inverse analysis. This is not yet a theorem and is not included in the proved result count.
+
+## Conjecture: an exact rule with two right-to-left minima
+
+For a 23-1-4 avoider \(P=L1R\) with \(\operatorname{rmin}(P)=2\), the four exact successors appear to be
+\[
+\begin{aligned}
+ &(L+1)\,1\,2\,(R+1),\\
+ &(L+1)\,1\,(R+1)\,2,\\
+ &(L+1)\,2\,(R+1)\,1,\\
+ &(L+1)\,2\,1\,(R+1).
+\end{aligned}
+\]
+No monotonicity condition is imposed on \(L\) or \(R\). The checker verifies this formula for every such avoider through size 7. A proof should exploit the fact that \(\Psi(\overline R)\), and hence \(\theta(\Psi(\overline R))\), has exactly one root child; the four root-child interval operations may then admit a direct inverse analysis. This remains a conjecture and is not included in the proved results.
