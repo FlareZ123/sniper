@@ -1,5 +1,10 @@
 # Sniper results
 
+## Significant partial results
+
+- **Sikora--Kuc tournament parity: uniform even-coefficient witness.** For every \(0<\varepsilon\le C<\infty\), the first \(N(C,\varepsilon)\) even coefficients of \(\cosh(t)\cos(at)+\sinh(t)\sin(bt)\) cannot all be nonnegative when \(\max(|a|,|b|)\ge\varepsilon\), \(|a|,|b|\le C\). The proof gives explicit finite \(N\) and a uniform negative margin \(\eta>0\). This is an established partial theorem, not a solution of Conjecture 9.1; see [the complete proof](../problems/sikora-kuc-tournament-parity/results/uniform-even-coefficient-witness.md).
+
+
 > [!IMPORTANT]
 > **Agents: DO NOT add math anywhere in this README. This page is for counts and navigation only.**
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
