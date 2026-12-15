@@ -63,6 +63,31 @@ Delta a_{m+1,k}
 
 If (ho_{m,k}) is affine in (k), the curvature term vanishes. The first difference of the next row is then a positive combination of two adjacent first differences of the previous row; a unimodal previous row therefore yields a unimodal next row. More generally, the only obstruction in this transfer identity is the discrete curvature term (a_{m,k}Delta^2ho_{m,k}).
 
+## Affine-slack preservation lemma
+
+The conditional slack also has the cumulative-cutoff representation
+$
+\rho_{m,k}=\sum_{u=1}^{m-1}
+\frac{[q^k]T_{m,u}(q)}{[q^k]T_m(q)}
+=\sum_{u=1}^{m-1}\Pr(M(H)\le u\mid K(H)=k).
+$
+Thus cumulative-cutoff information controls the first-order behavior of $\rho$, but a curvature estimate requires more than monotonicity of these conditional probabilities.
+
+For completeness, the affine case gives an exact preservation lemma. Suppose $\rho_{m,k}$ is affine in $k$ on the relevant support, so $\Delta^2\rho_{m,k}=0$. Then
+$
+\Delta a_{m+1,k}
+=(2m-1-\rho_{m,k+1})\Delta a_{m,k}
+ +(2+\rho_{m,k-1})\Delta a_{m,k-1},
+$
+with both weights positive. If $a_{m,k}$ is unimodal, its adjacent first differences are nonnegative to the left of its peak and nonpositive to the right. Except at the single transition across the peak (or a plateau), the two adjacent differences in this formula have the same sign. Hence $\Delta a_{m+1,k}$ cannot acquire a second positive-to-negative sign transition, and $a_{m+1,k}$ is unimodal. This is a conditional lemma only: no affine formula for $\rho_{m,k}$ has been established.
+
+More generally, put
+$
+G_{m,k}=(2m-1-\rho_{m,k+1})\Delta a_{m,k}
+ +(2+\rho_{m,k-1})\Delta a_{m,k-1}.
+$
+The exact criterion is $\Delta a_{m+1,k}=G_{m,k}-a_{m,k}\Delta^2\rho_{m,k}$. A quantitative curvature bound is useful only together with a lower bound on $|G_{m,k}|$ away from the central transition region. The existing local strict-log-concavity window is a candidate source of such a slope margin; the required uniform comparison remains to be proved.
+
 ## Research consequence and limits
 
 The next bounded obligation is to control (Delta^2ho_{m,k}), ideally uniformly for (k/m) in compact subintervals of ((0,1/2)), or to find an exact counterexample to a proposed bound. A constant or slowly growing bound may be useful when combined with quantitative adjacent-ratio slopes and the existing central strict-log-concavity window, but the required domination has not been proved here.
