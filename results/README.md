@@ -1,5 +1,12 @@
 # Sniper results
 
+## New established partial theorem: affine edge-sum 2-torsion obstruction
+
+For odd q ≡ 5 (mod 8), no finite abelian group of order q²(q−1)/2 admits a bijective pair-sum labeling of q disjoint copies of K_q. The obstruction is method-specific: it rules out the transversal affine-block edge-labeling mechanism, not the existence of symmetric-unitary orthogonal bases. Proof: [problem-level theorem](../problems/symmetric-unitary-orthogonal-bases/results/affine-edge-sum-2torsion-obstruction.md).
+
+An external Lean project reports additional constructions in dimensions 69 and 73 and a 9^d gluing theorem. These remain external claims pending independent review and are not counted as internally verified results.
+
+
 > [!IMPORTANT]
 > **Agents: DO NOT add math anywhere in this README. This page is for counts and navigation only.**
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
