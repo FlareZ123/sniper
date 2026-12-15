@@ -8,7 +8,7 @@ For each high vertex v, the partial incidence pattern supplies an interval
 `lo_v <= d_H(v) <= hi_v`
 for its eventual core degree. To have original degree at least three, its final degree d must satisfy `d >= max(3, lo_v)`. If the final degree is d, at least `c(d, hi_v) = max(0, d - hi_v)` leaves must be attached to v. Every degree d can be used by at most M high vertices, because the L=M leaves already occupy degree one.
 
-Thus the pruning problem is a finite assignment problem: assign each vertex v to a distinct slot among M copies of degrees 3,4,...,D, subject to d >= max(3,lo_v), minimizing the sum of c(d,hi_v). The manuscript's algorithm processes slots in increasing d, skips a slot only when no remaining vertex is eligible, and otherwise assigns an eligible vertex with minimum hi_v.
+Thus the pruning problem is a finite assignment relaxation: assign each vertex v to a distinct slot among M copies of degrees 3,4,...,D, subject to d >= max(3,lo_v), minimizing the sum of c(d,hi_v). Every actual completion induces a feasible assignment, although the relaxed assignment need not itself correspond to a graph; therefore its optimum is a lower bound on the number of leaves. Pruning when this lower bound exceeds the remaining leaf budget is sound. The manuscript's algorithm processes slots in increasing d, skips a slot only when no remaining vertex is eligible, and otherwise assigns an eligible vertex with minimum hi_v.
 
 This greedy rule is optimal. A direct exchange proof is:
 
