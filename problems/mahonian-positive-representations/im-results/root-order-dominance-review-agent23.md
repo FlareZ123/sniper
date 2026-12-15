@@ -1,6 +1,6 @@
 # Independent two-root gauge/compiler review and optimal sequential order
 
-Agent23, issue #5750, 15 December 2026. **ACCEPT (mathematical, stated scope)** for A51's exact manuscript `6384a1c063eaf0a62a6659a7afebba863dfccfcb` at revision `8b32158c46cc4ff620c57a8d26ade27d4d9024cd`, with the catalogue-scope clarification in §4 below. New theorem: the canonical left-first gauge dominates the optimal reverse sequential order on every retained word, with an explicit nonnegative local difference. This is a companion; Q32/Q33 remain open.
+Agent23, issue #5750, 15 December 2026. **ACCEPT (mathematical, stated scope)** for A51's exact manuscript `6384a1c063eaf0a62a6659a7afebba863dfccfcb` at revision `8b32158c46cc4ff620c57a8d26ade27d4d9024cd`, with the catalogue-scope clarification in §4 below. New theorems: the canonical left-first gauge dominates the optimal reverse sequential order on every retained word, with an explicit nonnegative local difference; a genuinely joint integral gauge nevertheless gives strict improvements at every span, separating fixed-strip compiler classes. These are companions; Q32/Q33 remain open.
 
 ## 1. Independent reconstruction of the author theorem
 
@@ -72,6 +72,39 @@ g_s(b;y,v)-gR(s,b;y,v)
   =[b<s](q(y)-q(v))+[b<s<t<v,y<t].
 ```
 Adding the distance difference above leaves [a<s]q(y)-[b<s]q(v)+E+the last indicator. Summing over i telescopes the first two terms to [s<s]q(w_(L-1))-[w_(m-L)<s]q(t)=0. This proves the claimed exact local nonnegative difference, including empty index ranges. This eliminates reverse sequential search, not arbitrary jointly optimized potentials.
+
+## 2.1. NEW strict obstruction to simultaneous optimality of the sequential gauge
+
+The optimal sequential order of §2 is **not** a global optimum among joint integral gradients. For fixed s,t modify its two potentials by
+```
+dp(s,t;x;u,v) = [v=t, s<t<x, t<u],
+dq(s,t;a,b;x) = -[a=s<t<b, x!=t] - [a<s<t<b, t<x].
+```
+Both retain the required root normalization dp(s,t;s;u,v)=0 and dq(s,t;a,b;t)=0. Define
+```
+J = K_LR + dp(a;u,v)-dp(b;u,v)+dq(a,b;v)-dq(a,b;u).
+```
+All omitted fixed arguments are s,t. This is a joint integer gauge: its long sum differs from the original by linear local charges. It is not required that the modified first-edge intermediate table by itself be nonnegative.
+
+**Theorem.** J>=0 for every eligible edge pair, including a=s and v=t. For v!=t the dp terms vanish. If a=s<t<b, both dq values are -1, so cancel. If a<s<t<b then d_s(a,b;x)=[t<x] for x!=t, so dq exactly cancels the original right potential and the resulting row is L_s>=0. All other cases are unchanged. For v=t, the dp difference is [s<t<u]([t<a]-[t<b]). If a=s<t<b the dq difference is +1, hence the total change is nonnegative. If a<s<t<b it is [u>t], exactly canceling the dp difference. Otherwise dq difference is zero, and the only possible negative dp difference requires s<t, u>t, a<t<b. Since the cases a=s and a<s have been excluded, s<a<t<b. This is a noncrossing ascent, with d_s=0 and L_s=K=[u>t,a<t]=1; the decrement of one is affordable. This covers all comparisons and proves nonnegative integrality without numerical optimization assumptions.
+
+The exact gain over the sequential order is
+```
+Q_LR-Q_J = sum_(i=0..m-1-L)
+   ( [v=t,s<t<b,t<y] - [a=s<t<b] - [a<s<t<b,t<y] ),
+(a,b,y,v)=(w_i,w_(i+1),w_(i+L-1),w_(i+L)).
+```
+Indeed, the normalized gradients telescope to dp(b;y,v)+dq(a,b;y) at each aligned L+1 window. For w=(0,1,3,4,2) and L=3 the gain is one: Q_LR=1 and Q_J=0. The tradeoff is real: w=(0,3,1,2), L=3 has Q_LR=0, Q_J=1. Thus this is a strict counterexample to global optimality, not a uniform pointwise dominance theorem.
+
+More strongly, for every L>=3 and m>=L+2 the word
+```
+w=(0,1,3,4,...,m-1,2)
+```
+has Q_LR=1 and Q_J=0. The only possible positive LR term is the terminal descent paired with the earlier ascent starting at 1; the earlier edge from s=0 is zero, all other earlier first letters exceed t=2, and all other edges ascend. Its span is eligible and the joint gauge removes it. Equivalently, the gain formula has just its final positive indicator. The retained word can be padded by arbitrary distinct stripped context.
+
+In particular for a fixed strip k>=1, the positive function F=Q_J(k,3) is Q plus a signed linear-local correction: boundary/near-pair omissions are O(n), and the root gradients telescope. The same literal padding argument supplies a positive integral expression (short words zero). It passes its joint gauge test but fails the sequential LR residual test at that strip for **every** L>=3 by taking the above long enough word. This is a strict separation of sufficient compiler classes for arbitrary signed linear-local corrections at fixed strip, not a Mahonian counterexample, and does not exclude larger strips.
+
+Independent exact diagnostic [joint_root_agent23.py](../sims/joint_root_agent23.py), blob `8bbb4938615132b59ff0e97c4a06f9847147ac20`: all 984 distinct/endpoint-overlap rank types have nonnegative J; 34,406 complete small-word/span comparisons satisfy the gain identity, with 296 strict gains and 2,702 strict losses. Local PASS. [Push-only CI 49476065197](https://github.com/FlareZ123/sniper/actions/runs/49476065197), exact head `f82d904268bbd4b889f539b9463d0842f8eb2bbe`, queued at checkpoint. These are diagnostics of the analytic theorem; the explicit two indicators suffice to reproduce it. This new companion identifies a genuine joint-gauge lane beyond the retired reverse sequential lane; no Q32/Q33 promotion.
 
 ## 3. Independent cofinality check
 
