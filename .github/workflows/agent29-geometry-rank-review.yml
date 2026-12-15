@@ -1,0 +1,65 @@
+name: Agent29 rank and norm quadrangulation review
+on:
+  push:
+    branches:
+      - ci/agent29
+    paths:
+      - '.github/workflows/agent29-geometry-rank-review.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/equal-rank-support-partitions/sims/RankEightAsymmetric29.lean'
+      - 'problems/triangle-equal-diameter-quadrilaterals/formal/NormQuad29.lean'
+      - 'problems/equal-rank-support-partitions/sims/RankNineSidon100.lean'
+      - 'problems/equal-rank-support-partitions/sims/rank8_obstruction29.cpp'
+      - 'problems/equal-rank-support-partitions/sims/rank9_review29.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/equal-rank-support-partitions/sims/RankEightAsymmetric29.lean
+            problems/triangle-equal-diameter-quadrilaterals/formal/NormQuad29.lean
+            problems/equal-rank-support-partitions/sims/RankNineSidon100.lean
+            problems/equal-rank-support-partitions/sims/rank8_obstruction29.cpp
+            problems/equal-rank-support-partitions/sims/rank9_review29.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Exact source pins and witness identity
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object '.github/actions/setup-pinned-lean/action.yml')" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          test "$(git hash-object 'problems/equal-rank-support-partitions/sims/RankEightAsymmetric29.lean')" = b83905eb5dd0309f4441ee2813094806c2a6024b
+          test "$(git hash-object 'problems/triangle-equal-diameter-quadrilaterals/formal/NormQuad29.lean')" = 8476ea32431791d2fc35d226e46e50a9afb3ec06
+          test "$(git hash-object 'problems/equal-rank-support-partitions/sims/RankNineSidon100.lean')" = d30ec60c40266b2b1d8d47a186f3343eced34148
+          test "$(git hash-object 'problems/equal-rank-support-partitions/sims/rank8_obstruction29.cpp')" = 6b45237a4d58bd6d34ddc6ae0098fe757c3c20c1
+          python - <<'PY'
+          import pathlib,re
+          cpp=pathlib.Path('problems/equal-rank-support-partitions/sims/rank8_obstruction29.cpp').read_text()
+          lean=pathlib.Path('problems/equal-rank-support-partitions/sims/RankEightAsymmetric29.lean').read_text()
+          rows=re.findall(r'"([01]{22})"',cpp)
+          masks=[int(x) for x in re.search(r'def rowMasks : Array Nat := #\[([^\]]+)\]',lean)[1].split(',')]
+          assert len(rows)==len(masks)==26
+          assert masks==[sum(int(bit)<<j for j,bit in enumerate(row)) for row in rows]
+          print("PASS exact witness identity")
+          PY
+      - name: Independent arithmetic check
+        run: python 'problems/equal-rank-support-partitions/sims/rank9_review29.py'
+      - name: Strict Lean compile and independent kernel replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p "$RUNNER_TEMP/agent29"
+          cd "$RUNNER_TEMP/agent29"
+          for src in 'problems/equal-rank-support-partitions/sims/RankEightAsymmetric29.lean' 'problems/triangle-equal-diameter-quadrilaterals/formal/NormQuad29.lean' 'problems/equal-rank-support-partitions/sims/RankNineSidon100.lean'; do
+            file="$(basename "$src")"
+            module="${file%.lean}"
+            cp "$GITHUB_WORKSPACE/$src" "$file"
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$module.olean" "$file"
+            LEAN_PATH="$PWD" leanchecker "$module"
+          done
