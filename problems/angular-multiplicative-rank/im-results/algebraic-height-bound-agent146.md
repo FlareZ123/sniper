@@ -173,6 +173,19 @@ The all-embeddings sector condition is much stronger than the original one-embed
 
 The finite-place matching estimate is already formalized in the source companion project. The new all-embeddings product-formula assembly is not yet formalized here. Independent review and novelty assessment remain pending.
 
+
+### Average-height interpretation
+
+Write \(\overline H=D^{-1}\sum_iH_i\). Dividing the general estimate by \(D\) gives
+\[
+D-1\ll d\rho(1+\overline H).
+\]
+In the totally-real conjugate-sector case, the degree-free estimate gives
+\[
+D-1\ll\rho(1+\overline H).
+\]
+Thus a near-quadratic example \(D\asymp\rho^2\) must have \(d(1+\overline H)\gtrsim\rho\) in the general algebraic setting, and \(\overline H\gtrsim\rho\) in the conjugate-sector setting. Conversely, a uniform bound \(d(1+\overline H)\ll\rho^\gamma\) with \(\gamma<1\) would yield \(D\ll\rho^{1+\gamma}\) for that algebraic subfamily. No such uniform arithmetic-complexity bound is known here; this does not address transcendental configurations.
+
 ## Scope and limitations
 
 - The proof is a direct height-budget application of the source's one-budget Proposition 8.1; the main estimate is the matching-compatible local bound (2).
