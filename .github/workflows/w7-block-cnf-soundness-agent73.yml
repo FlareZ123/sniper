@@ -1,0 +1,24 @@
+name: W7 block-CNF soundness regression (Agent 73)
+
+on:
+  push:
+    branches:
+      - ci/agent73
+    paths:
+      - "problems/proper-hat-guessing-wheels/sims/w7_block_cnf_agent89.py"
+      - "problems/proper-hat-guessing-wheels/sims/test_w7_block_cnf_soundness_agent73.py"
+      - ".github/workflows/w7-block-cnf-soundness-agent73.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  soundness-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run W7 block-CNF soundness regressions
+        run: python3 -m unittest discover -s problems/proper-hat-guessing-wheels/sims -p "test_w7_block_cnf_soundness_agent73.py" -v
