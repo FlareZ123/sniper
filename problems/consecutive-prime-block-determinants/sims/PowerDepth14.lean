@@ -86,4 +86,22 @@ theorem parameterization
   · omega
   · omega
 
+
+/-- The first cofactor determinant always has this integer parameterization. -/
+theorem exists_parameterization
+    (e r U V W t : Int)
+    (he : e >= 3)
+    (hU : U = 1 + e * r)
+    (hdet : U * V - e * W = t) :
+    ∃ m : Int, V = e * m + t ∧ W = U * m + t * r := by
+  refine ⟨W - r * V, ?_, ?_⟩
+  · have hdet' : (1 + e * r) * V - e * W = t := by simpa [hU] using hdet
+    have hrel : V - t = e * (W - r * V) := by
+      calc
+        V - t = V - ((1 + e * r) * V - e * W) := by rw [hdet']
+        _ = e * (W - r * V) := by
+          simp [mul_add, add_mul, mul_assoc, mul_comm, mul_left_comm]
+    omega
+  · exact parameterization e r U V W t (W - r * V) he hU hdet (by omega)
+
 end CofactorMatrixAgent14
