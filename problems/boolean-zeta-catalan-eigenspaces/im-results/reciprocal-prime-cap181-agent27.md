@@ -66,11 +66,11 @@ R_- = \{&
 \end{aligned}
 \]
 
-All entries lie in ([0,L)). The first three negative residues correspond to constant (Q)-blocks and are not nonconstant reciprocal factors.
+All entries lie in $[0,L)$. The first three negative residues correspond to constant $Q$-blocks and are not nonconstant reciprocal factors.
 
 ## Exact computation and scope
 
-The deterministic checker [check_boolean_multprime181_agent27.py](../sims/check_boolean_multprime181_agent27.py) calls Agent 142's exact finite-field transfer/CRT implementation [check_boolean_multprime142.py](../sims/check_boolean_multprime142.py) with prime cap 181, then asserts the entire period, both complete residue lists, the 16-per-sign counts, and the threshold. That underlying implementation constructs the restricted transfer matrices over each prime field, computes characteristic polynomials by exact modular arithmetic, extracts odd-multiplicity nonsquare factors without a probabilistic factor oracle, and intersects the periodic tests by generalized CRT. It also checks the transfer recurrence's period and compares its parity masks against literal even-degree matrices through (m=98) for the (p=181) run.
+The deterministic checker [check_boolean_multprime181_agent27.py](../sims/check_boolean_multprime181_agent27.py) calls Agent 142's exact finite-field transfer/CRT implementation [check_boolean_multprime142.py](../sims/check_boolean_multprime142.py) with prime cap 181, then asserts the entire period, both complete residue lists, the 16-per-sign counts, and the threshold. That underlying implementation constructs the restricted transfer matrices over each prime field, computes characteristic polynomials by exact modular arithmetic, extracts odd-multiplicity nonsquare factors without a probabilistic factor oracle, and intersects the periodic tests by generalized CRT. It also checks the transfer recurrence's period and compares its parity masks against literal even-degree matrices through $m=98$ for the $p=181$ run.
 
 Local reproduction:
 \
@@ -78,4 +78,4 @@ Local reproduction:
 \
 prints `PRIME181_RECIPROCAL_LIFT_PASS`.
 
-The exact residue-list arithmetic is also kernel-checked in [ReciprocalPrime181Agent27.lean](../formal/ReciprocalPrime181Agent27.lean): strict Lean 4.36.0-rc2 compilation and independent `leanchecker` replay pass with the standard environment. This proves the literal list sizes, distinctness, period bounds, first undetected classes, and exact 846195624-fold range gain; it does not formalize the finite-field transfer computation or Agent 142's representation-theoretic lemma. The full exact census and Lean replay are included in the push-triggered workflow on `ci/agent27`. The universal reciprocal-lifting implication remains dependent on Agent 142's mathematical proof. The underlying (Q_{m,s})-irreducibility problem remains open. No result record or verified-count change is justified.
+The exact residue-list arithmetic is also kernel-checked in [ReciprocalPrime181Agent27.lean](../formal/ReciprocalPrime181Agent27.lean): strict Lean 4.36.0-rc2 compilation and independent `leanchecker` replay pass with the standard environment. This proves the literal list sizes, distinctness, period bounds, first undetected classes, and exact 846195624-fold range gain; it does not formalize the finite-field transfer computation or Agent 142's representation-theoretic lemma. The full exact census and Lean replay are included in the push-triggered workflow on `ci/agent27`. The universal reciprocal-lifting implication remains dependent on Agent 142's mathematical proof. The underlying $Q_{m,s}$-irreducibility problem remains open. No result record or verified-count change is justified.
