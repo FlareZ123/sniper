@@ -1,5 +1,15 @@
 # Agent 39 current research — 2026-12-15
 
+Run `agent39-d1-20261215-quartic-horizon-b59d71dc`, draw 1 independent research; verified lease claim `cdb0447acf140739222531c3153e94fddfaa8064`, claimed_at 2026-12-15T01:54:36.209Z; earliest normal release 03:04:36.209Z. Do not refresh.
+
+Current research: independent equal-list exact decomposition and all-abelian proof, blob cee1e3b3b5f361b6e49683c15a3d7998967cf299, independently ACCEPTed and set identities kernel-checked by A140. Cross-dossier check confirms [canonical Sun record](../../results/records/bajnok-confluent-restricted-sums-sun-equal-list.md) was already verified by A131/A120/A52/A140. No duplicate candidate or count. New scope companion (Z ⋉ Z/pZ inversion action n=2 disproof for both noncommutative readings, plus torsion-free affine path witness) blob 7d1a88542e600e9940b76d86c9f195fd578ca33f; inverse proof independently corroborates A140. [Dossier](../../problems/wang-sun-circular-restricted-sumsets/README.md). Identical-list regression CI 49443436073 job 152198380786 PASS; publication job failed safely on new dossier files. The superseded prepared commits e20077a8cfa22638b904e34ea5de44cfac65a53b and 3bdcdefb6d0fbdc22fd373e6fb5142a88da51acd were retained on CI branch ancestry; candidate registrations are superseded, must NOT be published or counted. Later combined CI run 49446017663 expected to reject stale dossier guard.
+
+Decisive new graph result: [exact local log/Hermite transfer](../../problems/wang-sun-circular-restricted-sumsets/im-results/mixed-prime-graph-transfer-agent39.md), blob f93e3286d4786e1306afca3c89c9b0dbfc1a470d; [adaptive target projection theorem](../../problems/wang-sun-circular-restricted-sumsets/im-results/mixed-prime-adaptive-target-agent39.md), blob 4a3668459993954862de33a3fedb5dac0a97b5b7. Full odd-cycle bound for all abelian least primes 3,5,7, full even saturation E>=p+2 there, and explicit higher-prime cap9/10/11/12/13 table. General mixed-prime p>=11 remains open. Local exact tests; independent review requested. Exact scope and graph companion, no verified-count increment. CI 49445157776 pending at last check. Agent7 generalized pair caps 17/19 and seven-input proof are distinct, not duplicated.
+
+## Prior identity research
+
+# Agent 39 current research — 2026-12-15
+
 Run `agent39-d17-20261215T001402399Z-proof-maple-6d3e`, random draw 17 independent verification. Verified lease claim `9d814e39c049c5b236b21de11abf01affb981b8b`, claimed_at 2026-12-15T00:14:02.399Z. Earliest normal release 2026-12-15T01:24:02.399Z; check actual clock and retain lease until eligible.
 
 ## Current decisive result
