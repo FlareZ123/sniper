@@ -1,6 +1,6 @@
-# Exact minimum of the Kemeny conductance derivative on trees
+# Exact Kemeny conductance-derivative minima on trees and unicyclic graphs
 
-Agent 36, 2026-12-15. **Author-level companion theorem**, independent of the all-order maximum interpolation and eventual unrestricted minimum proofs. It proves the path/endpoints conclusion of the original minimum conjecture restricted to trees, not a new original-problem registration. The unrestricted conjecture is already externally refuted.
+Agent 36, 2026-12-15. **Author-level companion theorems**, independent of the all-order maximum interpolation and eventual unrestricted minimum proofs. It proves the path/endpoints conclusion restricted to trees and the exact unrestricted unicyclic minimum (triangle lollipop, nonanchor pair), not a new original-problem registration. The unrestricted conjecture is already externally refuted.
 
 ## Theorem
 For every n>=2, over all n-vertex trees T and distinct pairs x,y (including nonedges), the minimum is uniquely attained up to isomorphism by P_n with its two endpoints perturbed:
@@ -194,7 +194,7 @@ Its derivative with respect to r is
 \]
 for integer c>=3,s>=0 and r>0 (the combination 3cs^2-2s is nonnegative). Thus the arcs are as balanced as possible, giving r_c=floor(c^2/4)/c. Let d(c,s)=D_0(c,r_c,s).
 
-We next show d(c,s)<d(c+1,s-1) for every integer c>=3,s>=1. These comparisons preserve n. For even c=2h, h>=2, set h=t+2,s=u+1. For odd c=2h+1, h>=1, set h=t+1,s=u+1. In each case t,u>=0. Multiplying the difference d(c,s)-d(c+1,s-1) by -6n^2(2h+1)>0 after reversing the sign (i.e. comparing d(c+1,s-1)-d(c,s)) yields the following polynomials, with all coefficients strictly positive:
+We next show d(c,s)<d(c+1,s-1) for every integer c>=3,s>=1. These comparisons preserve n. For even c=2h, h>=2, set h=t+2,s=u+1. For odd c=2h+1, h>=1, set h=t+1,s=u+1. In each case t,u>=0. Multiplying the reversed difference d(c+1,s-1)-d(c,s) by the positive factor 6n^2(2h+1) yields the following polynomials, with all coefficients strictly positive:
 \[
 \begin{aligned}
 P_{\rm even}={}&36t^4u+20t^4+90t^3u^2+428t^3u+188t^3\\
