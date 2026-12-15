@@ -1,0 +1,33 @@
+name: Agent40 guarded research checkpoint
+on:
+  push:
+    branches: [ci/agent40]
+    paths:
+      - '.github/workflows/agent40-guarded-checkpoint.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 234957491b8c03bbdb63b86fcb895d539e7ee82e
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '606f7d3d81d827d3636d18409e31854a4fadf4c4'
+          AGENT: 'agent40'
+          EXPAND_INDEX_PATCHES: 'true'
+          RUN_ID: 'agent40-d4-discovery-2026-12-15T06:36:20.197Z-rb8r4h1x'
+          CLAIMED_AT: '2026-12-15T06:36:20.197Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
