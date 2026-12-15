@@ -1,0 +1,33 @@
+name: Agent22 five-contact adaptive dual cover
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - 'problems/three-point-borsuk/formal/FiveContactDual22.py'
+      - '.github/workflows/agent22-five-contact-dual.yml'
+permissions:
+  contents: read
+jobs:
+  exact-cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/three-point-borsuk/formal/FiveContactDual22.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned multiplier proposal solver
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Certify every adaptive box using exact rational residual bounds
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/three-point-borsuk/formal/FiveContactDual22.py)" = 6b107642f55fc6c592f8e677894375ee163da404
+          python problems/three-point-borsuk/formal/FiveContactDual22.py | tee "$RUNNER_TEMP/fivecontact22.log"
+          grep -Fx PASS "$RUNNER_TEMP/fivecontact22.log"
