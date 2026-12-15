@@ -71,7 +71,7 @@ The leading ratio exceeds 9/4; the sums of normalized offsets differ by -1, the 
 
 ## 3. Uniform control of all Schur terms except z q0^2 L
 
-This is the new part. Retain the finite factors rather than using their fixed-d limits. Put
+This is an independent reconstruction of the unbounded-tail mechanism, also obtained in A28's parallel [first-order root-phase proof](dense-coupled-root-phase-agent28.md), blob 9f009120902085c202fc8031d8c37b690eeee3e2. The new refinement here is the exact prefactor, logarithmic shift and discrete terminal phase in sections 4–5. Retain the finite factors rather than using their fixed-d limits. Put
 
     A=p q0, B=z v, J=z q0^2, E=p^2 v,
     T=1-2DA+(D^2-UL)A^2-B+LJ+UE.
@@ -150,8 +150,32 @@ is strictly decreasing throughout [a0*d,d/2] for sufficiently large d, since f_d
 
 Choose the largest half-integer of form 2j+3/2 not exceeding H-eps. It lies strictly above H-eps-2 and eventually in [a0*d,d/2]. At that point sin(pi*u)=-1 and the envelope is >=1+c eps, using the same Taylor expansion for s in [-2-eps,-eps]. Hence T<0 there. By continuity (the determinant is a polynomial and the normalization is positive), a real zero occurs between this point and H+eps, and there are no zeros further right. This proves the largest-positive-zero bounds, uniform in k. In the nonnegative shift-word cone any cap strictly less than m+xi makes every degree-4m word strictly positive at t=-m-xi. A nonzero nonnegative sum cannot equal the zero there. Therefore C>=m+ceil(xi), which establishes the logarithmically strengthened lower bound.
 
-## 5. Evidence and limits
+## 5. Terminal odd-interval phase and the exact integer root obstruction off resonance
+
+The O(1) uncertainty can be resolved away from the narrow resonant lattice windows. For beta>0 define
+
+    r_beta = arctan(pi/beta)/pi in (0,1/2),
+    M_beta = sin(pi*r_beta)*exp(-beta*r_beta),
+    A_beta = -log(M_beta)/beta
+           = r_beta + log(1/sin(pi*r_beta))/beta.
+
+Indeed f_beta(r)=sin(pi*r) exp(-beta*r), 0<=r<=1, is strictly increasing up to r_beta and strictly decreasing thereafter, since its derivative has the sign of pi*cos(pi*r)-beta*sin(pi*r). Its unique maximum is M_beta.
+
+Fix a positive margin eta (less than 1). Suppose that H-A_beta stays at distance at least eta from the odd-integer lattice, with beta=beta_k. Let J be the largest odd integer below H-A_beta. Then for all sufficiently large d in the compact k range satisfying this margin,
+
+    ceil(xi(d,m)) = J+1,
+    xi(d,m) = J+r_+(beta,H-J)+o(1),
+
+where r_+(beta,a) is the larger of the two solutions in (0,1) of
+
+    sin(pi*r) exp(-beta*r)=exp(-beta*a).
+
+In particular the **exact integer obstruction supplied by the largest real zero** is m+J+1, an even extra shift cap. This is a refinement of the logarithmic lower bound, not a proof of monoid membership at that integer.
+
+Proof: on the odd interval [J,J+1], set u=J+r and a=H-J. The phase formula is uniformly T=1-exp(beta*a) f_beta(r)+o(1) because sin(pi*(J+r))=-sin(pi*r). The distance assumption implies A_beta+eta<=a<=A_beta+2-eta. At r_beta the limit expression is bounded above by 1-exp(beta*eta)<0; at the endpoints it is 1. Thus there are actual roots in this interval. In the next and each later odd interval whose start is below H+1, a is replaced by a-2q with q>=1, at most A_beta-eta. The maximum negative contribution is at most exp(-beta*eta)<1. These intervals are within a fixed bounded distance of H (beta and A_beta lie in compact positive intervals), so the uniform phase formula implies positivity on them. All intervening even intervals with u/d in the reflection range have sin(pi*u)>=0 and hence T>=1-O(d^2 rho^d)>0. Above H+d^(-1/4) positivity already follows from section 4. Therefore no root lies beyond J+1. The larger limiting solution lies strictly between r_beta and 1 and stays separated from both endpoints, uniformly on the compact set of beta,a with the stated margin. Uniform convergence and the sign changes at either side of that simple root show that the largest actual root in [J,J+1] differs from it by o(1). This proves the formula. When the phase approaches the odd lattice the two roots can coalesce; the theorem deliberately leaves such resonant windows to a finer expansion.
+
+## 6. Evidence and limits
 
 The [independent exact checker](../sims/dense_coupled_phase_agent52.py) uses standard-library integer and Fraction arithmetic for 84 original determinant comparisons, 426 factor-bound/Schur expansion checks, all exact recurrence constants and a direct n=64 negative evaluation. It also checks exact rational signs at sampled half-integers on both sides of the predicted phase (where positive) and at u=10^8; floating point in that diagnostic is used solely to select points, never to assert signs. The theorem is analytical and not inferred from these samples. Local run PASS. No complete Lean formalization is claimed.
 
-The A28 recurrence and A126 Schur determinant are credited as prior repository results. The uniform exponential suppression of the other Schur terms (including the unbounded-u tail), exact Stirling prefactor, logarithmically shifted oscillatory phase and largest-zero asymptotic are the new contributions. They give a sharp negative-axis sign obstruction in the genuinely coupled regime. The matching monoid membership upper bound, all-shift coefficient positivity, and arbitrary overlap patterns remain open. No original-question count changes.
+The A28 recurrence and A126 Schur determinant are credited as prior repository results. The uniform exponential suppression of the other Schur terms (including the unbounded-u tail) independently reconstructs A28's parallel first-order phase analysis. The exact Stirling prefactor, logarithmically shifted oscillatory phase, largest-zero asymptotic to bounded error, and terminal odd-interval integer obstruction off resonance are the distinct new contributions. They give a sharp negative-axis sign obstruction in the genuinely coupled regime. The matching monoid membership upper bound, all-shift coefficient positivity, and arbitrary overlap patterns remain open. No original-question count changes.
