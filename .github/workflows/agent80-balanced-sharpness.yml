@@ -1,0 +1,24 @@
+name: Agent80 rank cap sharpness and multiplicity kernel
+on:
+  push:
+    branches: [ci/agent80]
+    paths:
+      - '.github/workflows/agent80-balanced-sharpness.yml'
+      - '.github/ci/agent80/sharpness_check.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/ci/agent80
+      - name: Replay exact finite diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object '.github/ci/agent80/sharpness_check.py')" = 36998668023c7bcba34b397df2abfa7f30d1b970
+          python3 .github/ci/agent80/sharpness_check.py
