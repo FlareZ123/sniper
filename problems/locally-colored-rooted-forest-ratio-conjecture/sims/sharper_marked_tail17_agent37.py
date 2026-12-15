@@ -11,8 +11,8 @@ def explower(x,N=24):
     for k in range(1,N+1):z*=x/k;ss+=z
     return ss
 
-def main():
-    S=17; r=F('.241'); R=F('.264'); rho0=F('.23868');rho1=F('.23869')
+def main(S=17):
+    r=F('.241'); R=F('.264'); rho0=F('.23868');rho1=F('.23869')
     tlo=F('.55418');thi=F('.55421'); h=F('.3'); u0=F('.48')
     Ylo=F('1.67');Yhi=F('1.83')
     # Saturated real cut trap inherited: .48<u<=tau<.56, 0<v<.3,
@@ -173,4 +173,6 @@ def main():
     assert F('1.08')**400/F(150000)>2**22
     print("SHARPER_MARKED_TAIL_SCALARS_PASS S=17 cutoff=400")
 
-if __name__=="__main__":main()
+if __name__=="__main__":
+    import sys
+    main(int(sys.argv[1]) if len(sys.argv)>1 else 17)
