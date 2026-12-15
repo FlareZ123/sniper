@@ -6,6 +6,7 @@ on:
       - 'problems/dau-skachek-chee-near-extreme-digraph-minrank/README.md'
       - 'problems/dau-skachek-chee-near-extreme-digraph-minrank/im-results/fixed-nullity-algorithm-agent54.md'
       - 'problems/dau-skachek-chee-near-extreme-digraph-minrank/sims/fixed-nullity54.js'
+      - 'problems/dau-skachek-chee-near-extreme-digraph-minrank/sims/FixedNullityF2.lean'
       - '.github/workflows/agent54-fixed-nullity.yml'
 permissions:
   contents: read
@@ -25,3 +26,8 @@ jobs:
           node-version: 22
       - name: Run finite-field transfer regression
         run: node 'problems/dau-skachek-chee-near-extreme-digraph-minrank/sims/fixed-nullity54.js'
+      - uses: leanprover/lean-action@v1
+        with:
+          lean-version: leanprover/lean4:v4.30.0
+      - name: Check the F2 indicator lemma
+        run: lean 'problems/dau-skachek-chee-near-extreme-digraph-minrank/sims/FixedNullityF2.lean'
