@@ -8,6 +8,10 @@ Zuwen Luo and Kexiang Xu, [The number of connected sets in Apollonian networks](
 
 The [complete proof](proof.md) establishes the stronger theorem for every 3-tree: the cube of the n-vertex path is the unique minimizer. It explicitly identifies T_n with the path cube, proves the recurrence and uniqueness, and reduces all branch orders to finite integer comparisons through a three-term difference recurrence. [Exact Python checker](sims/Apollonian135.py) locally passed all 343 tetrahedral and 49 parallel oriented branch cases, checking 292,500 selected-witness mixed differences; strict total base gap at least 1 for every genuine branch split. This is a finite arithmetic certificate of an unbounded theorem, not bounded graph enumeration.
 
+## Stronger coefficientwise theorem
+
+The [complete polynomial companion](coefficientwise.md) proves that the path cube minimizes **every cardinality coefficient** of the connected-set generating polynomial among all 3-trees. Its new weighted upper-set order uses the root-size powers X^|s|; transfer follows from monotone polynomial weights. A mixed difference/affine-residual basis extends the [exact polynomial certificate](sims/Apollonian135Weighted.py) to all lengths. Local replay passed all 392 orientation cases, 292,500 mixed polynomials and 2,466,937 stored coefficients. Specialization at X=1 gives unique equality from the scalar proof. This strengthens the original candidate, not an additional original count.
+
 ## Evidence and remaining gates
 
 - Original construction and conjecture are accessible in the [authors' full preprint](https://www.researchgate.net/publication/381160571_The_number_of_connected_sets_in_Apollonian_networks), section 3, pp. 12–13. Preliminary searches on 2026-12-15 found no external resolution. Independent source and priority review still required.
