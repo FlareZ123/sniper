@@ -1,0 +1,27 @@
+name: Agent 121 projected lucky marginals
+on:
+  push:
+    branches:
+      - ci/agent121
+    paths:
+      - 'problems/stirling-lucky-polynomials/sims/projected_lucky121.py'
+      - 'problems/stirling-lucky-polynomials/sims/chain121.py'
+      - '.github/workflows/agent121-projected-lucky.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent literal marginal and complete projection checks
+        run: |
+          python3 problems/stirling-lucky-polynomials/sims/projected_lucky121.py --test 8 --n 20 --h 4
+          python3 problems/stirling-lucky-polynomials/sims/projected_lucky121.py --test 8 --n 24 --h 2
+      - name: Narrow inward chain capacities
+        run: |
+          set -o pipefail
+          python3 problems/stirling-lucky-polynomials/sims/chain121.py 24 11 --projected --lo 0 --hi 1 --verbose | tee /tmp/chain121.log
+          grep -q '^width 0 PASS' /tmp/chain121.log
+          grep -q '^width 1 PASS' /tmp/chain121.log
