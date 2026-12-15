@@ -102,3 +102,27 @@ The same factor 1+uv^2 divides P_{K_5}; separately, P_{K_7} has the analogous fa
 
 
 The C++ census is in `sims/check_cographs.cpp`; the Python implementation remains an independent, more transparent baseline through order 13. The push-filtered CI workflow compiles the C++ program and runs the order-15 census.
+
+
+## Reduction to cographs with no isolated or universal vertices
+
+This is a useful structural reduction for future proof attempts. The source's Theorem 6.4 gives that P_G determines the degree sequence, so the number of isolated vertices and the number of universal vertices are both known from P_G.
+
+If G has s isolated vertices, then
+\[
+P_G(u,v)=(1+u)^sP_{G-I}(u,v),
+\]
+so P_{G-I} is recovered by exact division. If G has t universal vertices and H is obtained by deleting all of them, then
+\[
+P_G(u,v)=\sum_{j=0}^t\binom tj u^jv^{\binom j2}P_H(uv^j,v).
+\]
+Indeed, choose j of the t universal vertices and a subset S of H; the new induced edges are j|S|+binom(j,2).
+
+The universal-vertex transform is injective. Writing Q=P_H=\sum_{k\geq0}q_k(v)u^k and R=P_G=\sum_{k\geq0}r_k(v)u^k, its coefficients satisfy
+\[
+r_k(v)=q_k(v)+\sum_{j=1}^{\min(t,k)}
+\binom tj v^{\binom j2+j(k-j)}q_{k-j}(v).
+\]
+The coefficient q_k appears with coefficient 1 and all other terms involve lower q-indices, so q_0,q_1,... are recovered recursively. Thus P_G determines P_H after deleting all universal vertices.
+
+Alternating "delete all isolates" (divide by (1+u)^s) and "delete all universal vertices" (invert the triangular transform), always in that order, terminates at a canonical induced subgraph with neither isolated nor universal vertices. Every step is determined by P_G and its degree sequence. Consequently, injectivity of P_G on cographs with no isolated or universal vertices would imply injectivity on all cographs. The remaining core is still a cograph. This reduction does not by itself solve the core case.
