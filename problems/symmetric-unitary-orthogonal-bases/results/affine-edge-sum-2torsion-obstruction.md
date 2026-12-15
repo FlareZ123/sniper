@@ -33,6 +33,10 @@ This excludes the abelian pair-sum labeling mechanism, not the existence of symm
 
 The first prime-field cases excluded by this method are q=5,13,29,37,53,61,… A construction for these dimensions must avoid the requirement that all within-block edge labels form a bijection onto an abelian group of this order.
 
+## Formalization and reproducibility
+
+A finite q=5 parity calculation is recorded in [`tests/AffineEdgeSumQ5.lean`](https://github.com/FlareZ123/sniper/blob/ci/agent16/tests/AffineEdgeSumQ5.lean). It formalizes the concrete parity identity, not the full finite-abelian-group decomposition argument. The Python sanity checks and their push-triggered workflow live on branch `ci/agent16`.
+
 ## Research consequence
 
 For extensions of the affine construction, inspect the 2-primary structure of the label group before attempting a finite search. In the excluded congruence class, no search over vertex labels can succeed, regardless of the choice of abelian group or local symmetric-unitary block.
