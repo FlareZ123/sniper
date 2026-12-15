@@ -1,0 +1,21 @@
+name: Agent9 mixed three-cut global signature compatibility
+on:
+  push:
+    branches: [ci/agent9]
+    paths:
+      - 'problems/degree-monotone-saturation-uniform-linear/sims/mixed_threecut_compat_agent9.py'
+      - '.github/workflows/agent9-threecut-compat.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/degree-monotone-saturation-uniform-linear/sims/mixed_threecut_compat_agent9.py
+          sparse-checkout-cone-mode: false
+      - name: Exact profile and signature search
+        run: python3 'problems/degree-monotone-saturation-uniform-linear/sims/mixed_threecut_compat_agent9.py'
