@@ -90,6 +90,17 @@ theorem tail_contraction : q*(3/2) ≈q 93/170 ∧ q*(3/2) < 1 := by decide
 theorem tail_base_ratios :
     A0 10 ≈q 614934437994961/64916860376953125 ∧ A0 10 < 1 ∧
     A1 9 ≈q 307508487918647/9617312648437500 ∧ A1 9 < 1 := by decide
+
+/- The exact recurrence ratios are bounded by (3/2)q. After clearing
+   positive rational denominators, the nontrivial middle factors reduce to
+   these linear integer inequalities for every c in the analytic tail. -/
+theorem A0_middle_factor (c : Nat) (hc : 10 ≤ c) :
+    2 * (31 + 69 * (c + 1)) ≤ 3 * (31 + 69 * c) := by omega
+theorem A1_middle_factor (c : Nat) (hc : 9 ≤ c) :
+    2 * (17 * (31 + 69 * (c + 1)) + 93) ≤
+      3 * (17 * (31 + 69 * c) + 93) := by omega
+theorem A0_last_factor (c : Nat) (hc : 10 ≤ c) : c - 1 ≤ c := by omega
+
 theorem tail_protected_slack :
     lam-(u-v) ≈q 1/50 ∧
     s*B 6 0 u ≈q 43315905463/4000000000000 ∧
@@ -114,6 +125,9 @@ theorem charge_dominates_other_case : 2*v > 3*u/2 := by decide
 #print axioms tail_gain_constants
 #print axioms tail_contraction
 #print axioms tail_base_ratios
+#print axioms A0_middle_factor
+#print axioms A1_middle_factor
+#print axioms A0_last_factor
 #print axioms tail_protected_slack
 #print axioms exact_sum
 #print axioms strict_65_per_1000_margin
