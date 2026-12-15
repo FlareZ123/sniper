@@ -33,7 +33,21 @@ def test_heterogeneous_log_concave_counterexample():
     assert masses[3] * masses[5] == 180
     assert masses[4] ** 2 < masses[3] * masses[5]
 
+    g1 = [1, 2, 4, 4, 2, 1]
+    g2 = [1, 2, 4, 4, 4, 4]
+    ratio = [a / b for a, b in zip(g1, g2)]
+    assert is_log_concave(g1)
+    assert is_log_concave(g2)
+    # The ratio is (1, 1, 1, 1, 1/2, 1/4), also log-concave and nonincreasing.
+    assert is_log_concave(ratio)
+    assert all(ratio[i] >= ratio[i + 1] for i in range(len(ratio) - 1))
+    second = weighted_maximum_distribution([g1, g2], 5)
+    assert second == {3: 32, 4: 12, 5: 5}, second
+    assert second[4] ** 2 == 144
+    assert second[3] * second[5] == 160
+    assert second[4] ** 2 < second[3] * second[5]
+
 
 if __name__ == "__main__":
     test_heterogeneous_log_concave_counterexample()
-    print("PASS: exact heterogeneous-weight counterexample; masses = {3: 18, 4: 13, 5: 10}")
+    print("PASS: exact heterogeneous-weight counterexamples; first = {3: 18, 4: 13, 5: 10}; ratio-aligned = {3: 32, 4: 12, 5: 5}")
