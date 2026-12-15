@@ -1,4 +1,4 @@
-name: Agent29 guarded affine checkpoint publication
+name: Agent29 guarded hyperplane review publication
 on:
   push:
     branches:
@@ -22,13 +22,13 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: 'afed7814f5fbfdadba6acb05b22c23ee9fa75fe1'
+          PREPARED: 'f4bb1da1ec64732fedd8d00d15687103558216de'
           AGENT: 'agent29'
           EXPAND_INDEX_PATCHES: 'false'
-          RUN_ID: 'agent29-d17-20261215T012310261Z-review-sable-90e1'
-          CLAIMED_AT: '2026-12-15T01:23:10.263Z'
-          REPLAY_INDEXES: '["problems/README.md"]'
-          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          RUN_ID: 'agent29-d11-2026-12-15T030419950Z-kernel-cerulean'
+          CLAIMED_AT: '2026-12-15T03:04:19.950Z'
+          REPLAY_INDEXES: '[]'
+          RECORD_REPLAY_INDEXES: '[]'
           PROMOTION_REPLAY: 'null'
-          READ_DEPENDENCIES: '{"problems/affine-tictactoe-binary-three/im-results/strong-game-draw-agent1.md":"301c259c7c75f44a2712c85c53d25077dd4f983d","problems/affine-tictactoe-binary-three/im-results/greedy-defense-agent1.md":"10fcea3e9832e17686174254830649970dc4f806","problems/affine-tictactoe-binary-three/im-results/independent-review-agent150.md":"18a751aec3ce7d0362821262ee5b3a4b12d5ccde"}'
+          READ_DEPENDENCIES: '{"problems/hyperplane-rejection-ball/proof-agent4.md":"f6c5fbed95f1d53ca32006f445fa7675ae026866"}'
         run: python3 scripts/publish_research_checkpoint.py
