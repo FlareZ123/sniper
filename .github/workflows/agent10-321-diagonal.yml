@@ -1,0 +1,69 @@
+name: Agent10 exact 321 diagonal formula and structural Lean replay
+on:
+  push:
+    branches: ['ci/agent10']
+    paths:
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/Walk321Rigidity10.lean.gz'
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/diag321_agent10.py'
+      - '.github/workflows/agent10-321-diagonal.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/ehrenborg-overlapping-321-cycles/sims/Walk321Rigidity10.lean.gz
+            problems/ehrenborg-overlapping-321-cycles/sims/diag321_agent10.py
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay literal periodic inversion systems
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object 'problems/ehrenborg-overlapping-321-cycles/sims/Walk321Rigidity10.lean.gz')" = 7b5bdffe7d77f2cbc150032cfa293895767f8ae3
+          mkdir -p result
+          gzip -dc 'problems/ehrenborg-overlapping-321-cycles/sims/Walk321Rigidity10.lean.gz' > "$RUNNER_TEMP/Walk321Rigidity10.lean"
+          printf '%s  %s\n' '845b305ff8f351eaeae7408f4b2013a3a9594de210fab7e32186b2d892b13bd4' "$RUNNER_TEMP/Walk321Rigidity10.lean" | sha256sum --check
+          lean --version
+          (cd "$RUNNER_TEMP"; lean -DwarningAsError=true -o Walk321Rigidity10.olean Walk321Rigidity10.lean; LEAN_PATH=. leanchecker Walk321Rigidity10) | tee result/kernel.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path('result/kernel.log').read_text().splitlines()
+          names = {'triangle_patterns','fallingStep','System.noPeriodInversion','System.shortOutgoing','System.shortIncoming','System.noSourceSink','sourceSinkDisjoint','System.uniqueDescentFromChain','System.hasDescent','System.increasingCutIff','System.uniqueIncreasingCut','boardSourceIff','boardSinkIff','boardMixedIff','canonMonotone','canonLe','canonVisibleRow','canonPreservesBoard','canonIsCanonical','canonicalBoardUnique','valueIrreflexive','valueTrichotomy','valueAsymmetric','valueTransitiveWindow','valueAvoids321','divPeriod','quotSpan','residueOrder','cutInvNoChain','cutInvSplit','cutSystem'}
+          observed = set()
+          for line in lines:
+              match = re.fullmatch(r"'Walk321Rigidity10\.([\w.]+)' (?:depends on axioms: \[(.*)\]|does not depend on any axioms)", line)
+              assert match, line
+              name, axioms = match.groups()
+              assert name not in observed, name
+              assert not axioms or set(axioms.split(', ')) <= {'propext','Classical.choice','Quot.sound'}, line
+              observed.add(name)
+          assert observed == names, (observed, names)
+          print('PASS: all 31 declarations, standard axioms only')
+          PY
+      - name: Independent exact counting regressions
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object 'problems/ehrenborg-overlapping-321-cycles/sims/diag321_agent10.py')" = a7e9f1142cf966db1fe528235fc9b57a24b32685
+          python3 'problems/ehrenborg-overlapping-321-cycles/sims/diag321_agent10.py' --layers 10 --graph 6 --transfer 18 | tee result/counts.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent10-321-diagonal-kernel-and-counts
+          path: result/
+          retention-days: 30
