@@ -1,0 +1,21 @@
+name: Agent 113 rank-two core inverse
+on:
+  push:
+    branches:
+      - ci/agent113
+    paths:
+      - 'problems/geodetic-bearing-tree-isomorphism/sims/rank_two_core113.py'
+      - '.github/workflows/agent113-bearing-rank-two-core.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact core, orbit and additive-library diagnostics
+        run: |
+          git rev-parse HEAD
+          git hash-object problems/geodetic-bearing-tree-isomorphism/sims/rank_two_core113.py
+          python3 problems/geodetic-bearing-tree-isomorphism/sims/rank_two_core113.py --all-n 10 --subcubic-n 15
