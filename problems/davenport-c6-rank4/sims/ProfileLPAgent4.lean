@@ -138,6 +138,13 @@ def affineMarginal (a : AffineCombo) (g : Nat) : Int :=
 def affineZeroCoefficient (a : AffineCombo) (w : Nat) : Int :=
   (a.terms.filter (fun t => profileGap a.common t.1 w == 0)).foldl (fun acc t => acc + t.2) 0
 
+def affineGapSum (a : AffineCombo) (w : Nat) : Int :=
+  a.terms.foldl (fun acc t => acc + t.2 * profileGap a.common t.1 w) 0
+
+def fractionalGap2 (a : AffineCombo) (w : Nat) : Int :=
+  (2 * hitCount w + 4 * commonHitCount w a.common : Nat) -
+    2 * (types.filter (hit w)).foldl (fun acc g => acc + a.d2.getD (g - 4) 0) 0
+
 def affineValid (a : AffineCombo) : Bool :=
   a.shape.length == 4 && a.common.length == 2 && a.terms.length > 0 &&
   a.common.all (fun g => a.shape.contains g) &&
@@ -149,7 +156,8 @@ def affineValid (a : AffineCombo) : Bool :=
   (types.filter (fun g => !(a.common.contains g))).all
     (fun g => affineMarginal a g == Int.ofNat (a.d2.getD (g - 4) 0)) &&
   (List.range 16).all (fun w =>
-    if forbidden w a.common a.singleton a.five then affineZeroCoefficient a w == 0 else true)
+    affineGapSum a w == fractionalGap2 a w &&
+      (if forbidden w a.common a.singleton a.five then affineZeroCoefficient a w == 0 else true))
 
 def affineCombos : List AffineCombo := [
   ⟨[4,5,8,12],[5,8],4,12,[0,0,1,1,0,0,1,1,1,3,1,1],[
