@@ -48,7 +48,7 @@ Assume a nontrivial quotient q>=2 and k>=1, and at least one feasible state. Def
 
 1. The count graph H is strong.
 2. For every coordinate whose full count floor min_H c_i is at least three, its full one-module fiber F_i(H) is strong. No full-fiber check is needed at lower floors.
-3. In each orientation, enumerate only partial cap profiles with 1<=|B|<=floor((k-1)/3) and 3<=b_i<min(k,alpha_i) when alpha_i<k, or 3<=b_i<k when alpha_i>=k (equivalently 3<=b_i<=min(k-1,alpha_i-1)). For every proper sink count SCC C of H_(B,b), at least one escape coordinate must be unblocked in F_i(C). A coordinate with min_C c_i<=2 is automatically unblocked by Corollary 2.
+3. In each orientation, enumerate only partial cap profiles with 1<=|B|<=floor((k-1)/3) and 3<=b_i<=min(k-1,alpha_i-1). For every proper sink count SCC C of H_(B,b), at least one escape coordinate must be unblocked in F_i(C). A coordinate with min_C c_i<=2 is automatically unblocked by Corollary 2.
 
 Thus for k<=6 only single-coordinate cap profiles can matter; for k<=3 there are none. More generally the number of cap profiles is at most sum_{s=1}^{floor((k-1)/3)} binom(q,s) (max(0,k-3))^s, in place of enumerating all capacity vectors. There are at most floor(k/3) full high-floor fiber checks. This is an exact algorithmic reduction, not a polynomial algorithm for unrestricted prime tournaments.
 
@@ -83,6 +83,6 @@ Explicitly choose disjoint quotient supports H,J with H union J transitive. For 
 - 12 detected all-blocked obstructions, 11 with one escape coordinate and one with two;
 - the A15 nonflat U5 count control (floor 2, maximum 4, no flat 2-to-3 excursion), anchorless 116-state example, and adjacent versus nonadjacent bad-rank-three children of T5 at k=7.
 
-CI push head e6a88658a4b9875ac27dcc970652b8c9a7f37466, workflow .github/workflows/agent18-low-floor-profiles.yml filtered to ci/agent18. Run pending lookup at the checkpoint. Local regression is not a proof replacement.
+CI push head e6a88658a4b9875ac27dcc970652b8c9a7f37466, workflow .github/workflows/agent18-low-floor-profiles.yml filtered to ci/agent18. Matching [run 49624858915](https://github.com/FlareZ123/sniper/actions/runs/49624858915) queued at 19:17Z; no CI success claimed. Local regression is not a proof replacement.
 
 The earlier exact count-only k<=3 theorem follows again from Theorem 3, now without needing a separate triple-exchange lemma; A6's prior exact C3 classification was independently reconstructed in that earlier note and is not claimed new. The sparse criterion extends the weighted high-capacity theorem to arbitrary capacities in the form of a restricted count/fiber algorithm. It does not remove all high-floor fibers and does not settle the prime U5-free case. Independent mathematical reviews requested; no original count increment.
