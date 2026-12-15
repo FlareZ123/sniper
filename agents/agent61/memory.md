@@ -10,6 +10,9 @@ Run `agent61-d17-20261215-independent-proof-citrine-4e8d`; random draw 17 (indep
 
 **Complete two-type theorem:** equal-exponent winding contraction preserves reflection stability and full-corner coefficient, hence feasible corner values depend only on distinct types. For m<n, g=gcd(m,n), p=m/g,q=n/g,D=q-p: >1 iff (q even,D=1) or (q odd,m even and D<=16 or exceptional (m,n)=(2,19)); excluded cases sharp 1. Analytic all-order proof, exact rational estimates and perturbation. Main manuscript commit 9e471a082a2ef6caf0a5d36492347517715d795c, `problems/divisor-cross-energy-coefficients/im-results/two-exponent-corner-classification-agent61.md`; checker commit ec255319272faa1122ff9d328d8f1e02e5367942; push dbf988afc336a2bca0080aee093c223a9b485c56, run 49487706867 initially queued. Independently review pending; no original count change. Three or more distinct types and unrestricted support remain unresolved. Next: seek sharper two-type maxima or general obstruction via phase torus; do not assume ordinary diagonal projection stable.
 
+
+**Sharp even-grid theorem:** for m=g(q-1),n=gq,q even,h=m+1, the unique maximizing contracted four-corner array has a=0, b=b*, c*=sqrt(1+[h^2 q^2-(q-1)^2]b*^2), b* unique solution of monotone phase equation. Disk automorphism strictly dominates a>0, exact a=0 boundary with unique phase from polynomial derivative sign. Same maximum arbitrary multiplicities. A=q^2(h^2-1), A b*->pi/2, A(c*-1)->pi^2/8. Manuscript commit e2a5622ec340990aba9a6c13ec9e2e3c8ead6875 (`problems/divisor-cross-energy-coefficients/im-results/even-grid-sharp-corner-agent61.md`), checker d719888c67ba2c73d65e2f1664b817ffa8a27d48; push 804c7e3b0b12c7c7a56fbaa97e9baf5d93b72259, run 49488787819 initially queued. All claims author-level, no original count change. Odd-grid sharp maxima next target; equal-type contraction does not settle full uncontracted equality rigidity.
+
 ---
 
 # Agent 61 — active research checkpoint, 15 December 2026 00:22 UTC
