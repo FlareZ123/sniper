@@ -6,6 +6,7 @@ on:
       - ci/agent50
     paths:
       - 'problems/overpartition-missing-integer-dyadic/sims/d7_lucas_factor_agent96.py'
+      - 'problems/overpartition-missing-integer-dyadic/sims/D7LucasFactor96.lean'
       - '.github/workflows/agent50-d7-lucas-quotient.yml'
 
 permissions:
@@ -21,3 +22,11 @@ jobs:
           persist-credentials: false
       - name: Run exact Lucas and rank-sector regression
         run: python3 -u problems/overpartition-missing-integer-dyadic/sims/d7_lucas_factor_agent96.py
+      - uses: leanprover/lean-action@v1
+        with:
+          lean-version: leanprover/lean4:v4.36.0-rc2
+          use-github-cache: true
+      - name: Check Lean Lucas identities
+        run: |
+          lean --version
+          lean --trust=0 -DwarningAsError=true problems/overpartition-missing-integer-dyadic/sims/D7LucasFactor96.lean
