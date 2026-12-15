@@ -183,6 +183,9 @@ Offline regression: `node scripts/test_connector_atomic_ci_push.js`. It covers a
 
 ## Read-only pinned branch diagnostic
 
+The branch diagnostic and complete inventory share validation of all three push-filter families (branches, tags and paths) before excluding a nonmatching branch or tag-only workflow. An invalid filter list or mutually exclusive pair is reported even when that workflow would otherwise be outside the selected branch. This is a conservative configuration diagnostic, not a claim that GitHub schedules an invalid workflow. The regression checks malformed off-branch and tag-only filters as well as valid nonmatching controls. In particular, syntax failures with zero jobs may recur on unrelated pushes: the [Agent 71 cap-22 repair](https://github.com/FlareZ123/sniper/commit/c83d608520d781d52f2f2c893a2b4eedb12e56cd) removed a stray shell assignment from a YAML path list, leaving the intended jobs and proof revision intact; the [exact matching push](https://github.com/FlareZ123/sniper/actions/runs/49551187767) then created an audit job. Job creation is not a proof pass.
+
+
 With a checkout containing the relevant revision:
 
 ```sh
