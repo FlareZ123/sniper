@@ -1,0 +1,34 @@
+name: Agent71 guarded exact next-width checkpoint
+on:
+  push:
+    branches:
+      - ci/agent71
+    paths:
+      - .github/workflows/agent71-publish-next-width.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data with unchanged repository guards
+        env:
+          PREPARED: '92a522644969eeb47de61d1216d69415f919da85'
+          AGENT: 'agent71'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent71-d1-independent-2026-12-15T12:52:55.598Z-quartz'
+          CLAIMED_AT: '2026-12-15T12:52:55.598Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
