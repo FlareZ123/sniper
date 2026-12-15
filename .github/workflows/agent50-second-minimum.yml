@@ -1,0 +1,20 @@
+name: Agent 50 second-minimum independent verification
+on:
+  push:
+    branches:
+      - ci/agent50
+permissions:
+  contents: read
+jobs:
+  second-minimum:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check the three-arm combinatorial core
+        run: lean --trust=0 problems/apollonian-connected-sets-minimum/sims/SecondMinimumCore43.lean
+      - name: Independently enumerate the lifetime obstruction and merge preservation
+        run: python3 sims/verify_second_minimum_agent50.py
