@@ -1,0 +1,29 @@
+name: Agent61 independent dense cap review
+on:
+  push:
+    branches: [ci/agent61]
+    paths:
+      - '.github/workflows/agent61-dense-cap-review.yml'
+      - 'problems/skew-fkm-shift-bound/sims/review_dense_cap_agent61.py'
+      - 'problems/skew-fkm-shift-bound/sims/dense_cap65.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/skew-fkm-shift-bound/sims/review_dense_cap_agent61.py
+            /problems/skew-fkm-shift-bound/sims/dense_cap65.py
+          sparse-checkout-cone-mode: false
+      - name: Confirm exact reviewed author checker
+        run: |
+          test "$(git hash-object 'problems/skew-fkm-shift-bound/sims/dense_cap65.py')" = 6f5b619105309e7d7a018f7cbd38a7bf7fc66f9b
+      - name: Replay author checker
+        run: python3 'problems/skew-fkm-shift-bound/sims/dense_cap65.py'
+      - name: Independent cut, interval, and critical cap checks
+        run: python3 'problems/skew-fkm-shift-bound/sims/review_dense_cap_agent61.py'
