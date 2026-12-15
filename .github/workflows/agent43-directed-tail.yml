@@ -1,0 +1,16 @@
+name: Agent43 directed equality and nonclique tail
+on:
+  push:
+    branches: [ci/agent43]
+    paths:
+      - 'problems/apollonian-connected-sets-minimum/sims/DirectedEquality43.py'
+      - 'problems/apollonian-connected-sets-minimum/sims/NoncliqueTail43.py'
+      - '.github/workflows/agent43-directed-tail.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python problems/apollonian-connected-sets-minimum/sims/DirectedEquality43.py
+          python problems/apollonian-connected-sets-minimum/sims/NoncliqueTail43.py
