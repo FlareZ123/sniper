@@ -4,6 +4,13 @@ on:
   push:
     branches:
       - ci/agent3
+    paths:
+      - .github/workflows/uniform-middle-agent3.yml
+      - problems/skew-fkm-shift-bound/sims/FourOffset3.py
+      - problems/skew-fkm-shift-bound/sims/UniformMiddle3.py
+      - problems/skew-fkm-shift-bound/sims/UniformMiddle3.lean
+      - problems/skew-fkm-shift-bound/sims/UniformMiddleThreshold4.lean
+      - problems/skew-fkm-shift-bound/sims/test_uniform_middle_agent3.py
 
 permissions:
   contents: read
