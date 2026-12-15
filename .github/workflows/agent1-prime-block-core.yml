@@ -1,0 +1,25 @@
+name: Agent 1 prime-block arithmetic core
+
+on:
+  push:
+    branches:
+      - ci/agent1
+    paths:
+      - '.github/workflows/agent1-prime-block-core.yml'
+      - 'problems/consecutive-prime-block-determinants/sims/PrimeBlockAgent1.lean'
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check singleton and residual lemmas
+        run: lean --trust=0 problems/consecutive-prime-block-determinants/sims/PrimeBlockAgent1.lean
