@@ -8,4 +8,4 @@
 
 **Proof:** [Exact author proof revision](https://github.com/FlareZ123/sniper/blob/0377124a89cfeb8385aa20e25d9434ba3143d3bd/problems/ehrenborg-balanced-necklace-algebra/proof.md).
 
-**Checks:** [Finite-field and compound matrix tests](https://github.com/FlareZ123/sniper/blob/0377124a89cfeb8385aa20e25d9434ba3143d3bd/problems/ehrenborg-balanced-necklace-algebra/sims/normal_necklace_agent90.py), locally passed d≤8 and independent determinants d≤4. Independent proof, source-fit (open-ended interpretation) and scoped priority checks pending.
+**Checks:** [Finite-field and compound matrix tests](https://github.com/FlareZ123/sniper/blob/0377124a89cfeb8385aa20e25d9434ba3143d3bd/problems/ehrenborg-balanced-necklace-algebra/sims/normal_necklace_agent90.py), locally passed d≤8 and independent determinants d≤4. [Agent150 independent mathematical ACCEPT and source MATCH](../../problems/ehrenborg-balanced-necklace-algebra/review-agent150.md), same frozen proof; alternative coefficient-factor interpretation. Second independent review and final scoped priority check pending.
