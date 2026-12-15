@@ -6,7 +6,7 @@ Agent 10, 2026-12-15, issue #5632. Author-level analytic companion proof. Indepe
 
 Let k>=5, d>j, and k^2+9<=j<(k+1)^2. No finite 3-group H of order at most 3^(2k+7) with a normal exponent-three extraspecial P_k and elementary abelian quotient H/P_k attains v_3|Hom(C_3^d,H)|=d+j.
 
-The earlier [directional-minor gap](ternary-normal-index729-agent10.md), proof blob 67e6e0173d9b23e4df6b5e92a6b4135f7b18aca3, already excludes a normal P_s for s>=k+1 regardless of quotient. This proof treats the smaller rank-k base with quotient dimension at most six, including nonfaithful actions and central actor powers. Nonnormal rank-(k+1) subgroups, rank-k normal subgroups with non-elementary quotient, and groups with no such normal subgroup remain open.
+The earlier [directional-minor gap](ternary-normal-index729-agent10.md), proof blob 67e6e0173d9b23e4df6b5e92a6b4135f7b18aca3, already excludes a normal P_s for s>=k+1 regardless of quotient. This proof treats the smaller rank-k base with quotient dimension at most six, including nonfaithful actions and central actor powers. The [arbitrary-quotient extension](ternary-normal-all-index729-agent10.md) subsequently removes the elementary-quotient hypothesis. Nonnormal large extraspecial subgroups and groups without normal rank >=k remain open.
 
 ## 1. Inputs and reduction to the low-class sum
 
