@@ -1,0 +1,32 @@
+name: Agent 143 loopy converse Lean review
+on:
+  push:
+    branches:
+      - ci/agent143
+    paths:
+      - problems/loopy-u-polynomial-separation/sims/LoopyConverse143.lean.gz
+      - .github/workflows/agent143-loopy-converse.yml
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean with elan
+        shell: bash
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - name: Kernel-check exact review
+        shell: bash
+        run: |
+          set -euo pipefail
+          gzip -dc problems/loopy-u-polynomial-separation/sims/LoopyConverse143.lean.gz > /tmp/LoopyConverse143.lean
+          echo 'a6a4f8e4180892de884a26c6e20d571c82facbc6f62842d962a3bb625c109f30  /tmp/LoopyConverse143.lean' | sha256sum -c
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o /tmp/LoopyConverse143.olean /tmp/LoopyConverse143.lean | tee /tmp/axioms.txt
+          test "$(grep -c 'depends on axioms' /tmp/axioms.txt)" -eq 28
+          ! grep -E 'sorryAx|native_decide|Lean.ofReduceBool|ofReduceNat' /tmp/axioms.txt
