@@ -67,4 +67,34 @@ theorem indicator_eq_one_iff [LawfulBEq α] (x a : α) : indicator x a = 1 ↔ x
 theorem indicator_eq_zero_of_ne [LawfulBEq α] (x a : α) (h : x ≠ a) : indicator x a = 0 := by
   simp [indicator, h]
 
+theorem count_le_length (w : List α) (a : α) : w.count a ≤ w.length := by
+  induction w with
+  | nil => simp
+  | cons x xs ih =>
+      simp only [List.count_cons, List.length_cons]
+      split <;> omega
+
+theorem first_half_coeff_bounded (w : List α) (s m e : Nat) (a : α)
+    (hsm : s ≤ m) (hme : m ≤ e) (hwe : e ≤ w.length) (hmax : w.length ≤ 21) :
+    -21 ≤ prefixCount w e a + prefixCount w s a - 2 * prefixCount w m a ∧
+    prefixCount w e a + prefixCount w s a - 2 * prefixCount w m a ≤ 21 := by
+  have hseg1 := count_segment_eq w s m a hsm (Nat.le_trans hsm hwe)
+  have hseg2 := count_segment_eq w m e a hme hwe
+  have h1 : prefixCount w m a = prefixCount w s a + Int.ofNat ((segment w s m).count a) := by
+    unfold prefixCount
+    have hc := congrArg Int.ofNat hseg1
+    simpa [Int.ofNat_add] using hc
+  have h2 : prefixCount w e a = prefixCount w m a + Int.ofNat ((segment w m e).count a) := by
+    unfold prefixCount
+    have hc := congrArg Int.ofNat hseg2
+    simpa [Int.ofNat_add] using hc
+  have hlen1 : (segment w s m).length ≤ w.length := by simp [segment]
+  have hlen2 : (segment w m e).length ≤ w.length := by simp [segment]
+  have hc1 : (segment w s m).count a ≤ 21 := by
+    exact Nat.le_trans (Nat.le_trans (count_le_length _ _) hlen1) hmax
+  have hc2 : (segment w m e).count a ≤ 21 := by
+    exact Nat.le_trans (Nat.le_trans (count_le_length _ _) hlen2) hmax
+  rw [h2, h1]
+  omega
+
 end AbelianBlocked8
