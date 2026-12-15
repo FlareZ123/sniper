@@ -1,0 +1,22 @@
+name: Agent 78 ambient inverse-Z reconstruction
+on:
+  push:
+    branches:
+      - ci/agent78
+    paths:
+      - 'problems/inverse-z-matroid-log-concavity/sims/ambient_reconstruction78.py'
+      - '.github/workflows/agent78-ambient-reconstruction.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/inverse-z-matroid-log-concavity/sims/ambient_reconstruction78.py
+          sparse-checkout-cone-mode: false
+      - name: Exact arithmetic and independent flat-lattice checks
+        run: python3 -u problems/inverse-z-matroid-log-concavity/sims/ambient_reconstruction78.py
