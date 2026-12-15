@@ -85,3 +85,38 @@ for b in range(2,12):
             assert t*L0-U0==t**M-R[M]
             tail_rows+=1
 print(f"PASS: {rows} exact coefficient-ratio identities, 10000 scalar index certificates, {tail_rows} exact final-block identities")
+
+
+# Sharpened constants and coefficient-norm estimates for the ambient bound.
+from fractions import Fraction
+from math import isqrt, factorial
+for a in range(1,10001):
+    m=isqrt(4*a+1)
+    if m*m<4*a+1: m+=1
+    K=2*m+1
+    H=4*K*K
+    b=256*a*a
+    assert (m-1)**2<=4*a and m*m>4*a
+    assert K*K<=49*a and H<=196*a
+    assert b>max(H,K+1,a*(H+2)) and b>=128*a
+    assert Fraction(1,256)+Fraction(9,16)<Fraction(191,256)
+    assert Fraction(73,256)<Fraction(191,256)
+    assert Fraction(a-1,b)<=Fraction(1,256)
+assert Fraction(11,4)**2<8
+for a in range(1,40):
+    for b in range(a+1,60):
+        R=Fraction(5*b*b,4*(b-a))
+        assert R>=5*a
+        assert Fraction(9*(b-a),10*b*b)>1/R
+        if b<256*a*a:
+            assert Fraction(10*b*b,b-a)<5120*a*a
+# Construct prod_{k=1}^j(d-k) exactly, and check its l1 norm.
+p=[1]
+for j in range(1,41):
+    q=[0]*(len(p)+1)
+    for k,v in enumerate(p):
+        q[k]-=j*v
+        q[k+1]+=v
+    p=q
+    assert sum(map(abs,p))==factorial(j+1)
+print("Sharpened index constants and polynomial norm checks passed.")
