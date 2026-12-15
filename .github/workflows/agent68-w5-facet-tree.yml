@@ -1,0 +1,24 @@
+name: Agent 68 - W5 facet tree arithmetic
+
+on:
+  push:
+    branches:
+      - ci/agent68
+    paths:
+      - .github/workflows/agent68-w5-facet-tree.yml
+      - problems/ouyang-unbounded-avoiding-set/sims/W5FacetTree68.lean
+
+permissions:
+  contents: read
+
+jobs:
+  facet-tree:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lean-version: '4.36.0-rc2'
+      - name: Kernel-check arithmetic consequences
+        run: lean problems/ouyang-unbounded-avoiding-set/sims/W5FacetTree68.lean
