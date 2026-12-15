@@ -5,6 +5,9 @@ on:
       - ci/agent38
     paths:
       - 'problems/triangle-equal-width-quadrilaterals/sims/QuadReview38.lean.gz.b64'
+      - 'problems/triangle-equal-width-quadrilaterals/sims/NormBalance38.lean.gz.b64'
+      - 'problems/triangle-equal-perimeter-quadrilaterals/sims/PerimeterFan38.lean.gz.b64'
+      - 'problems/triangle-equal-perimeter-quadrilaterals/sims/CofiniteNorm38.lean.gz.b64'
       - '.github/workflows/agent38-quad-norm-review.yml'
 permissions:
   contents: read
@@ -27,15 +30,23 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Decode and verify the exact reviewed source
+      - name: Decode and verify all exact reviewed sources
         run: |
           set -euo pipefail
           base64 -d 'problems/triangle-equal-width-quadrilaterals/sims/QuadReview38.lean.gz.b64' | gzip -dc > "$RUNNER_TEMP/QuadReview38.lean"
           printf '%s  %s\n' 'f7174e7dde57bbec0b84e97bc00a81ca58fe99c8c9a1a423663dedbbd7ebdb68' "$RUNNER_TEMP/QuadReview38.lean" | sha256sum --check
+          base64 -d 'problems/triangle-equal-width-quadrilaterals/sims/NormBalance38.lean.gz.b64' | gzip -dc > "$RUNNER_TEMP/NormBalance38.lean"
+          printf '%s  %s\n' 'b64382e378944c9b37e6e03b677d07f753c394ebed0108763691cc729b98a554' "$RUNNER_TEMP/NormBalance38.lean" | sha256sum --check
+          base64 -d 'problems/triangle-equal-perimeter-quadrilaterals/sims/PerimeterFan38.lean.gz.b64' | gzip -dc > "$RUNNER_TEMP/PerimeterFan38.lean"
+          printf '%s  %s\n' 'a2e2733e9db2022acb4786eea699bb6f863c6443a4a8df08dfb1edcc53daec25' "$RUNNER_TEMP/PerimeterFan38.lean" | sha256sum --check
+          base64 -d 'problems/triangle-equal-perimeter-quadrilaterals/sims/CofiniteNorm38.lean.gz.b64' | gzip -dc > "$RUNNER_TEMP/CofiniteNorm38.lean"
+          printf '%s  %s\n' '6992b1c7b1188758bb0d8000ddfa018af3658f071444a964458544dec76ec81f' "$RUNNER_TEMP/CofiniteNorm38.lean" | sha256sum --check
       - name: Kernel check and independent leanchecker replay
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
           lean --version
-          lean --trust=0 --error=hasSorry -DwarningAsError=true -o QuadReview38.olean QuadReview38.lean
-          LEAN_PATH="$RUNNER_TEMP" leanchecker QuadReview38
+          for m in QuadReview38 NormBalance38 PerimeterFan38 CofiniteNorm38; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$m.olean" "$m.lean"
+            LEAN_PATH="$RUNNER_TEMP" leanchecker "$m"
+          done
