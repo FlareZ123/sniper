@@ -1,0 +1,51 @@
+name: Agent84 exact circulant rank counterexample
+on:
+  push:
+    branches: [ci/agent84]
+    paths:
+      - '.github/workflows/agent84-crt-counterexample.yml'
+      - 'problems/fooling-set-circulant-rank/sims/CRT84.tar.gz.b64'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/fooling-set-circulant-rank
+      - name: Pinned Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          v=4.36.0-rc2
+          curl -fsSL "https://github.com/leanprover/lean4/releases/download/v$v/lean-$v-linux.tar.zst" -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo "/tmp/lean-$v-linux/bin" >> "$GITHUB_PATH"
+      - name: Exact factorization and independent finite-field lower bound
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir /tmp/crt84
+          base64 -d 'problems/fooling-set-circulant-rank/sims/CRT84.tar.gz.b64' > /tmp/crt84/CRT84.tar.gz
+          cd /tmp/crt84
+          echo '637c15987650720c74bad7850038bdb4486bf3f96a58cde9ca07d8bc974a1c13  CRT84.tar.gz' | sha256sum -c
+          tar -xzf CRT84.tar.gz
+          sha256sum -c <<'HASHES'
+          1c195591275cf69e40a4e1738849a81360a06fb9f3b9dde075b5af9502aaaa9c  CRT26784.lean
+          7769456971e0cdb89f63b9e3a795dc129bf94b29598391e73d6b51e05b2171a1  CyclicShift84.lean
+          a6c71c9d8f930cc805ad57801ae7b76ebbf9c55fea51a3143af92411bac16bfe  IntegerRank84.lean
+          fd56b6fe9e2a2bb8a0f3b850eb56da03bacdc300bae41eadf91cd5b26c0eda26  MatrixCRT84.lean
+          62a8964762b4253255b378d540ec26239b2d67eb3ecf7a0e021f33549cf6934c  crt_rank_lower84.py
+          HASHES
+          export LEAN_PATH="$PWD"
+          for f in IntegerRank84 CyclicShift84 CRT26784 MatrixCRT84; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$f.olean" "$f.lean" | tee -a /tmp/crt84.log
+          done
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' /tmp/crt84.log)" -eq 8
+          if grep 'depends on axioms:' /tmp/crt84.log | grep -Ev 'depends on axioms: \[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]$'; then exit 1; fi
+          leanchecker MatrixCRT84
+          python3 crt_rank_lower84.py
