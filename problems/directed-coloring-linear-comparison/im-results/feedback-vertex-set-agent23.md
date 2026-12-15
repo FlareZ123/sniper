@@ -65,6 +65,10 @@ k+1=1+|I_1|+|I_2|
 
 Hence M≥ceil(log_2(k+2)). This holds for every ordering \sigma, and the chosen orientation is one of those in the graph-level maximum. Since k was arbitrary in 1,...,D, all stated radius bounds follow.
 
+## Formalization boundary
+
+The numerical binary-split inequality used in the lower bound is kernel-checked in [PathWeakBound.lean](../sims/PathWeakBound.lean). That Lean file formalizes the abstract split-tree size/height bound, not the graph-to-path decomposition or the feedback-vertex-set topological-order argument. The new graph-class theorem above is currently a paper proof; no end-to-end graph formalization is claimed.
+
 ## Scope and relation to Problem 3.5
 
 - The path-family counterexample in the main dossier is the t=0 special case.
