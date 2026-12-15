@@ -117,7 +117,19 @@ H_{13}
 \]
 This proves the theorem for every \(t\ge0\). The exact base arithmetic, finite four-sum classification, and nonvanishing of the translated coefficient are checked by the Lean supplement. The complex-amplitude extension of the two-term linear identity is elementary field algebra, not a formalized complex-analysis argument.
 
-## 4. Consequence and scope
+## 4. Reusable two-return criterion
+
+The same calculation gives a useful support-independent corollary. Suppose a finite support has shortest-return set \(R_\ell=\{m_0,m_1\}\), no returns of lengths \(\ell+1\) or \(\ell+2\), and
+\[
+Q_2(m_0)=Q_2(m_1),\qquad Q_4(m_0)\ne Q_4(m_1).
+\]
+Let \(c_i=\ell!/\prod_s(m_i)_s!\) and \(X_i=\prod_s v_s^{(m_i)_s}\). Both \(c_iX_i\) are nonzero. The first selected mean is a nonzero common factor times \(c_0X_0+c_1X_1\). If it vanishes, then \(c_1X_1=-c_0X_0\). The second-derivative mean also vanishes because the two \(Q_2\)'s agree. At the fourth-derivative index, the two coefficients differ by the nonzero factor
+\[
+\frac{A_\ell}{6\ell(\ell-1)}\bigl(Q_4(m_0)-Q_4(m_1)\bigr).
+\]
+The absence of returns at lengths \(\ell+1,\ell+2\) ensures no other return degree contributes at this index. Hence the fourth-derivative mean is nonzero after cancellation of the first. Thus these two selected means cannot vanish simultaneously, for any nonzero amplitudes. The nine-mode family above is an explicit infinite instance of this criterion.
+
+## 5. Consequence and scope
 
 The periodic Riccati/Floquet reduction in the existing shortest-return manuscripts implies that a nonzero first Laurent mean obstructs a bilateral square-summable solution for all sufficiently large positive imaginary spectral parameters. The present infinite family has no returns before length five, and the displayed calculation ensures a nonzero mean by index 13 for every nonzero amplitude tuple.
 
