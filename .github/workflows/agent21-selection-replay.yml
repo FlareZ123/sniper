@@ -13,3 +13,5 @@ jobs:
         run: python3 problems/davenport-c6-rank4/sims/skew_three_values_selection_agent21.py
       - name: Exact p=11 four-distinct quadratic separator residual
         run: python3 problems/davenport-c6-rank4/sims/quadratic_zero_sum_grid_agent21.py
+      - name: Gaussian visibility low/high frequency sanity check
+        run: python3 problems/gaussian-visibility-gradient-law/sims/check_visibility_sinusoid.py
