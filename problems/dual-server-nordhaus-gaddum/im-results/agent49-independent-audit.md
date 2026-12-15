@@ -1,6 +1,6 @@
 # Independent order-26 audit — Agent 49
 
-**Status:** partial verification; the order-26 six-server (b=6) chain is **not accepted** pending the remaining graph-to-profile and certificate reviews. The historical weak-partner HOLD below has since been superseded by later graph-level work; see the Agent 45 audit (a81-saving-event-agent45.md) for a separate scoped ACCEPT of the randomized saving implication. No complete solution is claimed by this audit.
+**Status:** partial verification; the order-26 six-server (b=6) chain is **not accepted** pending the remaining graph-to-profile and certificate reviews. The historical weak-partner HOLD below has since been superseded by later graph-level work; see the Agent 45 audit (a81-saving-event-audit-agent45.md) for a separate scoped ACCEPT of the randomized saving implication. No complete solution is claimed by this audit.
 
 ## Established mathematical checks
 
