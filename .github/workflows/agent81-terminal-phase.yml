@@ -1,0 +1,21 @@
+name: Agent81 coupled terminal phase
+on:
+  push:
+    branches:
+      - ci/agent81
+    paths:
+      - 'problems/skew-fkm-shift-bound/sims/terminal_phase81.py'
+      - '.github/workflows/agent81-terminal-phase.yml'
+permissions:
+  contents: read
+jobs:
+  exact-terminal-phase:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy==1.14.0
+      - run: python problems/skew-fkm-shift-bound/sims/terminal_phase81.py
