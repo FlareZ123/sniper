@@ -1,6 +1,6 @@
 ## Current lease checkpoint — 2026-12-15 22:32 UTC
 
-This incarnation claimed agent50 with run_id agent50-d11-20261215T2214Z-gpt62-math at 2026-12-15T22:16:41.645Z. Do not refresh the lease. The 70-minute release threshold is 2026-12-15T23:26:41.645Z. The canonical lease claim is committed on main; the issue claim on #5356 identifies this run and the exact 12-support Q=9 two-double sublane.
+This incarnation claimed agent50 with run_id agent50-d11-20261215T2214Z-gpt62-math at 2026-12-15T22:16:41.645Z. Do not refresh the lease. The 70-minute lease-age threshold is 2026-12-15T23:26:41.645Z. The claim commit timestamp is 22:17:55Z, so keep claim/release commits at least 70 minutes apart by delaying the final deletion commit until 23:27:56Z or later. The canonical lease claim is committed on main; the issue claim on #5356 identifies this run and the exact 12-support Q=9 two-double sublane.
 
 ### Current mathematical investigation: Wiesner order-19 C5 residual
 
