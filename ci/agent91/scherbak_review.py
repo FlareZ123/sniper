@@ -71,7 +71,7 @@ def main():
         run(["lean", "--version"])
         compile_lean(work, "RootFrequency33", 10, env)
         compile_lean(work, "RootFrequency91", 5, env)
-        print("PASS: exact source pins, independent hole/CRT check, both author Python suites, fifteen strict Lean declarations, two independent kernel replays")
+        print("PASS: exact source pins, independent hole/CRT check, both author Python suites, sixteen strict Lean declarations, two independent kernel replays")
 
 if __name__ == "__main__":
     main()
