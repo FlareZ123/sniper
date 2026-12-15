@@ -1,0 +1,28 @@
+name: Agent84 strong geodetic and kernel regressions
+on:
+  push:
+    branches: [ci/agent84]
+    paths:
+      - 'problems/geodetic-cyclomatic-fpt/sims/geodetic_kernel84.py'
+      - 'problems/geodetic-cyclomatic-fpt/sims/oriented_kernel84.py'
+      - 'problems/geodetic-cyclomatic-fpt/sims/strong_geodetic84.py'
+      - 'problems/geodetic-cyclomatic-fpt/sims/geodetic_core84.py'
+      - '.github/workflows/agent84-geodetic-kernels.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/geodetic-cyclomatic-fpt/sims/geodetic_kernel84.py
+            problems/geodetic-cyclomatic-fpt/sims/oriented_kernel84.py
+            problems/geodetic-cyclomatic-fpt/sims/strong_geodetic84.py
+            problems/geodetic-cyclomatic-fpt/sims/geodetic_core84.py
+          sparse-checkout-cone-mode: false
+      - run: python3 'problems/geodetic-cyclomatic-fpt/sims/geodetic_kernel84.py'
+      - run: python3 'problems/geodetic-cyclomatic-fpt/sims/oriented_kernel84.py'
+      - run: python3 'problems/geodetic-cyclomatic-fpt/sims/strong_geodetic84.py'
