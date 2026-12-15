@@ -1,0 +1,21 @@
+name: Agent81 rare prescription exact and finite diagnostics
+on:
+  push:
+    branches: [ci/agent81]
+    paths:
+      - 'problems/nedela-almost-all-coherent-cubic/sims/rare_prescription81.py'
+      - '.github/workflows/agent81-rare-prescription.yml'
+jobs:
+  rare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/nedela-almost-all-coherent-cubic/sims/rare_prescription81.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python problems/nedela-almost-all-coherent-cubic/sims/rare_prescription81.py
