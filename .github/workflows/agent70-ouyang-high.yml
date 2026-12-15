@@ -1,0 +1,58 @@
+name: Agent70 independent Ouyang n15 high-prime replay
+on:
+  push:
+    branches: [ci/agent70]
+    paths:
+      - '.github/workflows/agent70-ouyang-high.yml'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-high-agent70/**'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [scalar-low7, scalar20-low8, scalar21, scalar22, scalar23-25, runs103-151, runs157-197, runs199-251]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-high-agent70/
+      - name: Replay exact scalar or modular census
+        shell: bash
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          set -euo pipefail
+          cd 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-high-agent70/'
+          test "$(git hash-object scalarhigh.cpp)" = 'cf264dc502d067796c23330f5db3c6d4921d47ce'
+          test "$(git hash-object runs70.cpp)" = 'f7d8977392c66ea7aedeed84dca65886d0d94b6d'
+          test "$(git hash-object replay70.py)" = '20b9f0ddcfdf91a94004d46d0fbeec3613326b5b'
+          python3 replay70.py --part "$PART"
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-high-agent70/
+      - name: Check pinned action and exact Lean source
+        run: |
+          set -euo pipefail
+          test "$(git hash-object '.github/actions/setup-pinned-lean/action.yml')" = '00d56d8f0696f3fb01a812ed1cece456f77626a2'
+          test "$(git hash-object 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-high-agent70/OuyangHigh70.lean')" = '4748d9cc45f12b7edc1458e2e8e1ac2a20f53e4b'
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean elaboration and separate kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-high-agent70/'
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o OuyangHigh70.olean OuyangHigh70.lean
+          LEAN_PATH="$PWD" leanchecker --verbose OuyangHigh70
