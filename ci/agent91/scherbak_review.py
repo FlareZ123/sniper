@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import os
+import re
 
 REV = "845b1fdbe22055f09ac93347a130fd3400e13699"
 SOURCES = {
@@ -33,8 +34,11 @@ def compile_lean(work, name, expected_axioms, env):
         text=True, env=env,
     )
     print(log, flush=True)
-    if log.count("depends on axioms:") != expected_axioms or "sorryAx" in log or "Lean.ofReduceBool" in log:
-        raise SystemExit(f"strict Lean declaration/axiom audit failed for {name}")
+    declarations = re.findall(r"depends on axioms: \\[(.*?)\\]", log)
+    allowed = {"propext", "Classical.choice", "Quot.sound"}
+    used = {axiom.strip() for declaration in declarations for axiom in declaration.split(",")}
+    if len(declarations) != expected_axioms or not used <= allowed or "sorryAx" in log or "Lean.ofReduceBool" in log:
+        raise SystemExit(f"strict Lean declaration/axiom audit failed for {name}: {used}")
     run(["leanchecker", name], cwd=work, env=env)
 
 def main():
