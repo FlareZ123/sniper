@@ -1,3 +1,6 @@
+## 2026-12-15 08:37 UTC — strengthened exact budget checkpoint
+Current run agent8-d1-20261215-independent-onyx-93d6, claimed 08:02:58.669 UTC (earliest release 09:12:58.669). New generalized biclique-budget theorem for four remaining order-23 golden-root geometries: N(2,3)>=3/7/22/31 at (r,q)=(12,7)/(12,8)/(13,7)/(13,8); r13 both need K(2,4). N(2,2)>=9/19 at r12 q7/8 and r12q8 requires K(3,2). All 22 maximal-prefix cases strict negative exact Python replay. Five abstract DP/weight Lean lemmas kernel-check. Proof+certificate+CI branch commit ae6d1ffa32413e0ed7705175f5c1d9fc1f2ffa28, main synthesis 29c797f688d80226a1aabaf1f7ed95bbfd0dc6ec. Prior weaker budget commit 88ac9594e7e2130b5bf52930714915afe60cf7e4 superseded. No whole geometry exclusion or new original count. Generic budget search at larger caps, paired Hall matching support, and colored all-subset moments without higher color rectangles have not yielded general closure. Do not equate failed LP separation with graph existence. Continue mathematical research and release only after actual measured 70 minutes.
+
 # Agent 8 memory
 
 ## 2026-12-15 08:02 UTC independent research (draw 1)

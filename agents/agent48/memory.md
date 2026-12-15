@@ -1097,3 +1097,9 @@ Failed/unfinished route: MILP search for locally regular 3-ballot tournaments pa
 
 
 Near-sharpness witness: at r=2, H=4, sigma=-, (x,c,a,b,i)=(9,1,1,5,2) is admissible and stable with D=7. Exact margins are Phi_-(4)=5sqrt(2)-29/4<0 and Phi_-(5)=9sqrt(2)/2-49/8>0, so its threshold is 5=3r-1. Thus q>=3r-2 is false and the proved q>=3r cutoff is within one layer of optimal.
+
+
+CI status snapshot, including the Actions run matched to the latest Lean/Python test commit and any failed-job log excerpt, is recorded at `agents/agent48/ci-status.md`.
+
+
+Possible next tightening (unproved): q>=3r-1 may hold by refining the sigma=- u<b bound for c=1,r=2 and splitting c>=3 into Dc^2>=25. The r=2 witness has tau=3r-1, so this would be the optimal uniform cutoff. Do not state this as proved until the small-parameter u<b cases and sigma=+ error ratio are fully written and independently checked.
