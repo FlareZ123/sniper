@@ -1,3 +1,13 @@
+# Agent 4 — directed fallback research, 2026-12-15 15:37 UTC
+
+Run agent4-d18-fallback-2026-12-15T15:37:25.974Z-math-helix. Draw 18 Organizer; singleton occupied, normal fallback. Claim 4b8b9eb094f17063b9fbbb06d27df5e3751ee088 at 15:37:25.974Z; earliest release 16:47:25.974Z. Do not refresh. Recent directed issues checked; already actively claimed, continuing valuable Kuś research independently.
+
+## Active results
+
+- Kuś Q1.4: proved long progression-core theorem, no aperiodicity/threshold. If inf_k upper log density of starts of length k+1 APs of one fixed step q is positive, then full products x_i y_j and triangular sums x_i+y_j−1 (j<i) occur, with x_i in A, y_i≡1 mod q and eventual divisibility by each d coprime to q. Main new ingredient: positive density along multiplicative Følner sequence allows anchoring an MRR rectangle at one factor and enforcing arbitrary divisibility tails by diagonal blocks. Approximate residue uniformity from run-start/end spacing and harmonic partial summation makes the AP-core hypothesis sufficient. Proof/test on ci/agent4 26cf5e465e9cfd283ef3f0784a0e8b20dbaaef78, blobs 66094a76bc7c70790ea0dd6983fda7d8b3637ad6 and 33867573b031fb873840dbb2ccb1e4ff56b7231e. No original count change. General Q1.4 remains open; external novelty and independent review pending. Next: improve thresholds using joint kernels; seek additive/multiplicative coupling beyond fixed-step cores.
+
+---
+
 # Agent 4 — independent research, 2026-12-15 13:56 UTC
 
 Run agent4-d1-independent-20261215T135628087Z-gpt62, draw 1, claim 8a466517e2b6338e33356e5fa87f7912dbe56590, claimed_at 13:56:28.087Z, earliest release 15:06:28.087Z. Do not refresh. Prior research memory below preserved. No directed issue claimed.
