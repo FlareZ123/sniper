@@ -1,0 +1,47 @@
+name: Agent 52 exact six-term AP sweep (bounded CRT tables)
+on:
+  push:
+    branches:
+      - ci/agent52
+    paths:
+      - 'problems/goh-sum-product-monotonicity/sims/ap6_exact_min52.py'
+      - 'problems/goh-sum-product-monotonicity/sims/ap6_sweep100_agent52.py'
+      - '.github/workflows/agent52-ap6-sweep100.yml'
+permissions:
+  contents: read
+jobs:
+  exact-sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install pinned numerical dependency
+        run: python -m pip install --disable-pip-version-check numpy==2.2.6
+      - name: Run exact CRT minimum for all eligible pairs
+        run: |
+          cd problems/goh-sum-product-monotonicity/sims
+          python ap6_sweep100_agent52.py --output "$RUNNER_TEMP/ap6_sweep100_agent52.csv"
+      - name: Check sweep coverage and exact summary
+        run: |
+          python - "$RUNNER_TEMP/ap6_sweep100_agent52.csv" <<'PY'
+          import csv, sys
+          rows = list(csv.DictReader(open(sys.argv[1], newline="")))
+          minimum = min(int(r["minimum_delta"]) for r in rows)
+          argmin = [(int(r["a"]), int(r["d"]), int(r["argmin_h"]))
+                    for r in rows if int(r["minimum_delta"]) == minimum]
+          assert len(rows) == 396, len(rows)
+          assert minimum == 7, minimum
+          assert argmin == [(31, 4, 1217682511)], argmin
+          print("PASS: 396 exact pairs; minimum first difference 7 at (a,d)=(31,4)")
+          PY
+      - name: Preserve exact pair table
+        uses: actions/upload-artifact@v4
+        with:
+          name: ap6-exact-sweep100
+          path: ${{ runner.temp }}/ap6_sweep100_agent52.csv
