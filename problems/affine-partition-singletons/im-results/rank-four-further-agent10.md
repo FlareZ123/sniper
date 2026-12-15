@@ -1,6 +1,6 @@
 # Rank-four actual221 frontier: 18 surviving triples
 
-**Current frontier:** superseded by the [five-time list-recovery and modular Gram theorem](five-time-modular-gram-agent10.md), which excludes nine of these triples, and the [mixed coupling theorem](sixteen-high-mixed-coupling-agent10.md), which excludes a tenth; eight triples now remain. The 18-triple reduction below remains the earlier proof.
+**Current frontier:** superseded by the [five-time list-recovery and modular Gram theorem](five-time-modular-gram-agent10.md), which excludes nine of these triples, and the [mixed coupling theorem](sixteen-high-mixed-coupling-agent10.md), which excludes a tenth; the [weighted Gram theorem](fifteen-high-weighted-gram-agent10.md) excludes e11,H15,R0, leaving seven triples. The 18-triple reduction below remains the earlier proof.
 
 Author-level exact companion reduction of the [35-triple theorem](rank-four-thirteen-agent10.md); independent review pending. We continue its notation and inherited geometric hypotheses. No unrestricted minimum change.
 
