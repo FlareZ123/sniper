@@ -1,0 +1,65 @@
+name: Agent136 independent rectangle review and exact aspect enclosure
+on:
+  push:
+    branches:
+      - ci/agent136
+    paths:
+      - 'problems/normal-perfect-rectangle-tiling/formal/NormalRectangle110.lean'
+      - 'problems/normal-perfect-rectangle-tiling/formal/RectangleBound136.lean'
+      - 'problems/normal-perfect-rectangle-tiling/reviews/RectangleComparison37.lean'
+      - 'problems/normal-perfect-rectangle-tiling/sims/strip_interval_agent136.py'
+      - '.github/workflows/agent136-rectangle-verification.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/normal-perfect-rectangle-tiling/formal/NormalRectangle110.lean
+            /problems/normal-perfect-rectangle-tiling/formal/RectangleBound136.lean
+            /problems/normal-perfect-rectangle-tiling/reviews/RectangleComparison37.lean
+            /problems/normal-perfect-rectangle-tiling/sims/strip_interval_agent136.py
+          sparse-checkout-cone-mode: false
+      - name: Verify the two independently reviewed existing sources
+        run: |
+          test "$(git hash-object problems/normal-perfect-rectangle-tiling/formal/NormalRectangle110.lean)" = 57c0df1764f0c286ce99998310edc35335f55a5d
+          test "$(git hash-object problems/normal-perfect-rectangle-tiling/reviews/RectangleComparison37.lean)" = d1239a7758406cacfcc2fdf9ef87222acd0a72be
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and separate checker
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean --version
+          mkdir -p "$RUNNER_TEMP/rectangle-audit"
+          for src in problems/normal-perfect-rectangle-tiling/formal/NormalRectangle110.lean problems/normal-perfect-rectangle-tiling/formal/RectangleBound136.lean problems/normal-perfect-rectangle-tiling/reviews/RectangleComparison37.lean; do
+            module="$(basename "$src" .lean)"
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$RUNNER_TEMP/rectangle-audit/$module.olean" "$src" | tee "$RUNNER_TEMP/rectangle-audit/$module.txt"
+            (cd "$RUNNER_TEMP/rectangle-audit"; LEAN_PATH=. leanchecker --verbose "$module")
+          done
+          python3 - "$RUNNER_TEMP/rectangle-audit" <<'PY'
+          import pathlib,re,sys
+          p=pathlib.Path(sys.argv[1])
+          for m,expected in [('NormalRectangle110',15),('RectangleBound136',11),('RectangleComparison37',4)]:
+              rows=re.findall(r"'"+m+r"\.([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",(p/(m+'.txt')).read_text())
+              assert len(rows)==expected,(m,rows)
+              for name,axioms in rows:
+                  assert set(axioms.replace(' ','').split(',')) <= {'propext','Classical.choice','Quot.sound',''},(name,axioms)
+              print(f"PASS: {m}: {expected} audited declarations; standard axioms only")
+          PY
+      - name: Exact rational enclosure of optimal strip aspect
+        run: python3 problems/normal-perfect-rectangle-tiling/sims/strip_interval_agent136.py
