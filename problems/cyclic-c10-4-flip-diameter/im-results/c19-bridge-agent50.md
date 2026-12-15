@@ -153,3 +153,29 @@ mechanism; any claimed lower bound is checked exactly by multiplying the
 rounded integer cochain against every six-circuit row. Until that experiment
 returns and the exact bound is inspected, S is only a promising candidate,
 not a 176-distance witness.
+
+
+## Depth-five candidate experiments
+
+The five-flip path above has been reproduced by
+`sims/search_c19_depth5_cochain_agent50.py`. Solving the circuit-cochain LP
+and rounding to an integer cochain gives potential difference 170,999,487
+with maximum absolute gain 999,999 over all 27,132 six-circuit rows. This
+exactly certifies only a lower bound of 171 for the pair (T,S); it does not
+approach the required 176 and is not evidence that S is a diameter witness.
+The LP objective before rounding was approximately 171.
+
+A separate exhaustive bitset search,
+`sims/c19_depth5_fan_basin_agent50.py`, enumerates every state in the
+radius-five graph ball around S. The exact shell sizes are
+40, 786, 10,163, 97,656, and 746,262. For each state X at depth d, it uses
+[
+210-t_v(T)-t_v(X)-2|(T\cap X)\setminus F_v|
+]
+as a lower bound on the length of a route that continues from X through fan
+F_v; this is valid because the common-fan interval R*_v is a subset of that
+common-face set. The minimum of d plus this fan-route lower bound is 176 in
+every shell, and no radius-five state admits a fan-mediated route of length
+at most 175. This is a statement only about routes that continue through a
+fan after at most five initial flips. It does not rule out a shorter path
+that never uses such a fan route.
