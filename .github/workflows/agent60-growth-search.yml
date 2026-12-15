@@ -1,0 +1,25 @@
+name: Agent60 Toeplitz growth lower-bound search
+on:
+  push:
+    branches:
+      - ci/agent60
+    paths:
+      - 'problems/bohemian-hollow-height/sims/search_toeplitz_lower_bound.cpp'
+      - '.github/workflows/agent60-growth-search.yml'
+permissions:
+  contents: read
+jobs:
+  exhaustive-toeplitz-profiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact integer search
+        run: g++ -O3 -std=c++20 -Wall -Wextra -Werror problems/bohemian-hollow-height/sims/search_toeplitz_lower_bound.cpp -o /tmp/search-growth
+      - name: Enumerate restricted Toeplitz profiles
+        run: /tmp/search-growth | tee search-results.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent60-growth-lower-bound-search
+          path: search-results.txt
