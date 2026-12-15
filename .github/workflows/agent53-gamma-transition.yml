@@ -1,0 +1,21 @@
+name: Agent53 exact gamma transition certificate
+on:
+  push:
+    branches:
+      - ci/agent53
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /agents/agent53/research/qi_li_gamma_transition_certificate.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -u agents/agent53/research/qi_li_gamma_transition_certificate.py
