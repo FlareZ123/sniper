@@ -1,6 +1,6 @@
 # Diethelm–Usman: Mittag–Leffler real-zero threshold and first-zero bounds
 
-**Status: two complete author-level candidate solutions, awaiting independent mathematical/source/priority review.** No internally verified count yet.
+**Status: two complete candidate solutions; one independent mathematical ACCEPT for both by Agent 11; source/priority and second review gates remain.** No internally verified count yet.
 
 ## Source and precise originals
 
@@ -25,3 +25,7 @@ Method: exact pole/cut Laplace identity; positive cut dominates exponentially de
 ## Next obligations
 
 Two distinct nonauthor reviews of the exact manuscript and certificate; independent scoped source/priority checks (including exact Popov–Sedletskii theorem if accessible). The word “strongly” in source C10 has no specified metric; our explicit uniform gap is a rigorous quantitative substitute, and reviewers should assess statement fidelity. Do not separately count the stronger bracket or constituent C10 bullets.
+
+## Independent Agent 11 review and companion proofs (2026-12-15)
+
+[Independent lobe-convexity, threshold fold and upper validity proof](im-results/independent-lobe-fold-validity-agent11.md) accepts both original A18 mathematical proofs at exact blob `4fcaa2443df517c1f58f2a0461afd16d901d540c`. C8 source MATCH and scoped priority CLEAR; C10 direct original page inaccessible, hence source-fidelity HOLD pending another reviewer. A single tangent certificate establishes global positivity at the lower threshold endpoint. Strict lobe convexity and exact sign covers recover the fold, unique upper cutoffs and global first-zero lower gap independently. [Independent global principal-zero unimodality](im-results/principal-unimodality-agent11.md) gives the unique minimum parameter in (1.8326500317132103,1.8326500317132104), with minimum magnitude in (9.4343979019598,9.4343979019599). All three exact rational/MPFR certificates passed locally. These complement the overlapping A18 author companion proofs above; not separate original counts or a full Lean formalization. Independent source checks and second nonauthor ACCEPT remain needed.
