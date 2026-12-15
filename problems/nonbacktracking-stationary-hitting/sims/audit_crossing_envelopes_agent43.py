@@ -90,7 +90,7 @@ def trial(rng,K,k):
         lower=F(8+z,4*(9+z))
         actual=G[u][u]+G[v][v]-2*G[u][v]
         if actual<lower:return ("INTERNAL_B",K,k,(u,v),z,actual,lower)
-    root_edges=[(u,v) for u,v in A if u==root or v==root]
+    root_edges=[(u,v) for u,v in edges if u==root or v==root]
     root_res=[G[u][u]+G[v][v]-2*G[u][v] for u,v in root_edges]
     if any(x<F(k+6,8*k-1) for x in root_res):
         return ("ROOT_EDGE",K,k,root_res,F(k+6,8*k-1))
