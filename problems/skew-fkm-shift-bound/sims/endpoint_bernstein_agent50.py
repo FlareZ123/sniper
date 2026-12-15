@@ -237,7 +237,9 @@ def check_trace_finite_bridges():
                    19874444385326726156487580234931714983117456550010000),
     }
     for (d, m), target in expected.items():
-        margin = endpoint_trace_formula(d, m) + Q(4*m, m+1)
+        trace = endpoint_trace_formula(d, m)
+        assert sp.Rational(trace.numerator, trace.denominator) == direct_endpoint_trace(d, m), (d, m)
+        margin = trace + Q(4*m, m+1)
         assert margin == target, (d, m, margin, target)
         assert margin > 0, (d, m, margin)
     print("Exact finite endpoint bridges: PASS (16 cases for d=18,19,20)")
