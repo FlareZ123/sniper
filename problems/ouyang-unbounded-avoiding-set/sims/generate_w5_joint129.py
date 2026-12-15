@@ -129,5 +129,5 @@ if __name__=='__main__':
     raw=json.dumps(cert,separators=(',',':')).encode();encoded=base64.b64encode(gzip.compress(raw,mtime=0))+b'\n'
     with open(out,'wb') as f:f.write(encoded)
     bound=verify(json.loads(gzip.decompress(base64.b64decode(encoded))))
-    assert bound>=119 if k==3 else bound>=87
+    assert bound>217 if k==8 else bound>=119 if k==3 else bound>=87
     print('CERTIFICATE PASS',out,'bytes',len(encoded),'bound',bound,flush=True)
