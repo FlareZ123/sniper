@@ -1,0 +1,41 @@
+name: Agent81 independent 2024 endpoint review
+on:
+  push:
+    branches:
+      - ci/agent81
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/diethelm-usman-mittag-leffler-threshold/sims/EndpointSlopes81.lean
+            /problems/diethelm-usman-mittag-leffler-threshold/sims/positivity81.py
+            /.github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Exact-source axiom-free kernel arithmetic
+        shell: bash
+        run: |
+          set -euo pipefail
+          proof=problems/diethelm-usman-mittag-leffler-threshold/sims/EndpointSlopes81.lean
+          test "$(git hash-object "$proof")" = f1b1d53ae14b43e0548fc2e6262eb3d32a7eabaa
+          lean -DwarningAsError=true -t0 "$proof" | tee "$RUNNER_TEMP/endpoint-axioms.txt"
+          test "$(grep -c 'does not depend on any axioms' "$RUNNER_TEMP/endpoint-axioms.txt")" = 6
+      - name: Independently enclose endpoint positivity over full parameter interval
+        shell: bash
+        run: |
+          set -euo pipefail
+          proof=problems/diethelm-usman-mittag-leffler-threshold/sims/positivity81.py
+          test "$(git hash-object "$proof")" = 7d57ebe2fb740fd7fad5d41007bd469d4aaa3cfc
+          if ! ldconfig -p | grep 'libmpfr.so.6' >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y libmpfr6
+          fi
+          python3 -B "$proof"
