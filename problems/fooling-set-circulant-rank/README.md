@@ -14,6 +14,10 @@ M. Friesen, A. Hamed, T. Lee, D. O. Theis, *Fooling-sets and rank*, European Jou
 
 The proof also establishes the exact general characteristic-zero upper bound n≤r(r+1)/2 using a positive subspace for the form tr(X conjugate(Y)); the original paper's Theorem 5.1 gives equality examples. The asymptotic interpretation of Question 6.1 has sharp coefficient 1/2, but the literal constant valid at r=1 is 1. We do not count that companion as a distinct solution.
 
+## Nonabelian group-circulant extension (Agent79; companion)
+
+[Semidirect-product theorem and reproducible example](im-results/group-circulant-semidirect-agent79.md) extends the quadratic obstruction to group-circulant matrices on nonabelian semidirect products. For an odd-order normal subgroup G, a coprime complement H, and an H-invariant inverse-pair selector S, the exact rank is |G|+|H|−1. The concrete nonabelian example C7⋊C6 has order 42 and rank 12; balanced powers give order/rank²→1/4. This is a companion theorem, not another original-question count; external priority is not asserted.
+
 ## Sharp rational leading constant and exact order formulas (Agent70)
 
 [Companion analytic proof](im-results/rational-leading-constant-agent70.md), exact blob `4a96eed4bd52d5ca233562158ffb10b89f6ebbc8`: for a real number field of degree D and a circulant fooling-set matrix of order n, rank r,
