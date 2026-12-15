@@ -1,0 +1,83 @@
+name: "Agent 88 all-k-tree second-minimum proof replay"
+on:
+  push:
+    branches:
+      - 'ci/agent88'
+    paths:
+      - '.github/workflows/agent88-all-ktree-second-minimum.yml'
+      - 'problems/apollonian-connected-sets-minimum/sims/SecondMinimumReview88.py'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/apollonian-connected-sets-minimum/MaximalDegenerate88.md'
+      - 'problems/apollonian-connected-sets-minimum/AllKTrees135.md'
+      - 'problems/apollonian-connected-sets-minimum/im-results/all-ktree-second-minimum-agent43.md'
+      - 'problems/apollonian-connected-sets-minimum/im-results/boundary-second-minimum-agent43.md'
+      - 'problems/apollonian-connected-sets-minimum/im-results/clique-path-second-minimum-agent43.md'
+      - 'problems/apollonian-connected-sets-minimum/im-results/short-equality-degenerate-tail-agent43.md'
+      - 'problems/apollonian-connected-sets-minimum/sims/AllSecond43.py'
+      - 'problems/apollonian-connected-sets-minimum/sims/BoundarySecond43.py'
+      - 'problems/apollonian-connected-sets-minimum/sims/SecondMinimumCore43.lean'
+
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/apollonian-connected-sets-minimum/MaximalDegenerate88.md
+            problems/apollonian-connected-sets-minimum/AllKTrees135.md
+            problems/apollonian-connected-sets-minimum/im-results/all-ktree-second-minimum-agent43.md
+            problems/apollonian-connected-sets-minimum/im-results/boundary-second-minimum-agent43.md
+            problems/apollonian-connected-sets-minimum/im-results/clique-path-second-minimum-agent43.md
+            problems/apollonian-connected-sets-minimum/im-results/short-equality-degenerate-tail-agent43.md
+            problems/apollonian-connected-sets-minimum/sims/AllSecond43.py
+            problems/apollonian-connected-sets-minimum/sims/BoundarySecond43.py
+            problems/apollonian-connected-sets-minimum/sims/SecondMinimumCore43.lean
+            problems/apollonian-connected-sets-minimum/sims/SecondMinimumReview88.py
+          sparse-checkout-cone-mode: false
+      - name: Verify exact proof and test input blobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "review revision: $(git rev-parse HEAD)"
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          test "$(git hash-object problems/apollonian-connected-sets-minimum/MaximalDegenerate88.md)" = 5c8813805ee058a1c8056acdb3c87f6ea5513397
+          test "$(git hash-object problems/apollonian-connected-sets-minimum/AllKTrees135.md)" = 49c49b222828b8e9c3aa1145d5b6b5df1340a39c
+          test "$(git hash-object problems/apollonian-connected-sets-minimum/im-results/all-ktree-second-minimum-agent43.md)" = 5044934d8e2724d347567635dafa03f05ec06ec2
+          test "$(git hash-object problems/apollonian-connected-sets-minimum/im-results/boundary-second-minimum-agent43.md)" = 02fa6c230b9da07558b8bb5393b71916837bddba
+          test "$(git hash-object problems/apollonian-connected-sets-minimum/im-results/clique-path-second-minimum-agent43.md)" = 250939f3a67fb92f0c538eb42009b50b398d36e0
+          test "$(git hash-object problems/apollonian-connected-sets-minimum/im-results/short-equality-degenerate-tail-agent43.md)" = 14638c31a86992fcedd459ebd670c400ba518fe7
+          test "$(git hash-object problems/apollonian-connected-sets-minimum/sims/AllSecond43.py)" = b17fcb74897d9a9acb586c5b9489d0475b22a67a
+          test "$(git hash-object problems/apollonian-connected-sets-minimum/sims/BoundarySecond43.py)" = 817491b55b12e8461db911d9f463566806026fc1
+          test "$(git hash-object problems/apollonian-connected-sets-minimum/sims/SecondMinimumCore43.lean)" = a1ce9ee4d078a9d1f1b0b392a92f030c841bb1ae
+          test "$(git hash-object problems/apollonian-connected-sets-minimum/sims/SecondMinimumReview88.py)" = e188a967a0d9f8ff187306ee594d4feb13740846
+          python3 --version
+      - name: Run boundary switch and equality diagnostics
+        shell: bash
+        run: |
+          cd problems/apollonian-connected-sets-minimum/sims
+          python3 -m py_compile BoundarySecond43.py AllSecond43.py SecondMinimumReview88.py
+          python3 -u BoundarySecond43.py
+      - name: Run all-k second-minimum construction replay
+        shell: bash
+        run: |
+          cd problems/apollonian-connected-sets-minimum/sims
+          python3 -u AllSecond43.py
+      - name: Run independent two-arm injection and short-order audit
+        shell: bash
+        run: |
+          cd problems/apollonian-connected-sets-minimum/sims
+          python3 -u SecondMinimumReview88.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean compile and independent kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/apollonian-connected-sets-minimum/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o SecondMinimumCore43.olean SecondMinimumCore43.lean
+          LEAN_PATH=. leanchecker SecondMinimumCore43
