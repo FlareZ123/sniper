@@ -225,9 +225,11 @@ def check_nested_nonbipartite_example():
         triple=(3,4,5) if i<3 else (0,1,2)
         if v[triple[0]]^v[triple[1]]^v[triple[2]]!=0:
             raise AssertionError((i,"missing odd relation in kernel"))
-    if any(all(((mask & x).bit_count()%2)==1 for x in v) for mask in range(16)):
-        raise AssertionError("unexpected bipartition character")
-    return 2**4*3**6, 2*len(v), 3
+    q_min=min(sum(1 for x in v if (mask & x).bit_count()%2==0)
+              for mask in range(1,16))
+    if q_min!=2:
+        raise AssertionError((q_min,"unexpected minimum character defect"))
+    return 2**4*3**6, 2*len(v), 3, q_min
 
 if __name__=="__main__":
     g,t,nb,ae=check_odd_quotient_lemma()
@@ -238,5 +240,5 @@ if __name__=="__main__":
           f"all-even-bipartite={ae}; converse-counterexample=verified")
     print(f"twisted-cycle bundle: independent-set instances={b}")
     print(f"bipartite-kernel one-seam witnesses: instances={c}")
-    print(f"nested nonbipartite-kernel example: order={residual[0]} degree={residual[1]} deletion_quotient=C{residual[2]}; verified")
+    print(f"nested nonbipartite-kernel example: order={residual[0]} degree={residual[1]} deletion_quotient=C{residual[2]} q_min={residual[3]} sigma_bound<={2*residual[3]}; verified")
     print("PASS")
