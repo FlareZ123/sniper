@@ -1,0 +1,29 @@
+name: Agent75 order26 exterior coverage
+on:
+  push:
+    branches:
+      - 'ci/agent75'
+    paths:
+      - '.github/workflows/agent75-order26-coverage.yml'
+      - 'problems/dual-server-nordhaus-gaddum/sims/verify26_coverage_agent75.py'
+      - 'problems/dual-server-nordhaus-gaddum/sims/order27_high_agent30.py'
+      - 'problems/dual-server-nordhaus-gaddum/im-results/order26-coverage-agent75.md'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            problems/dual-server-nordhaus-gaddum/sims/order27_high_agent30.py
+            problems/dual-server-nordhaus-gaddum/sims/verify26_coverage_agent75.py
+          sparse-checkout-cone-mode: false
+      - name: Check frozen recurrence and exact finite inputs
+        run: |
+          cd problems/dual-server-nordhaus-gaddum/sims
+          test "$(git hash-object order27_high_agent30.py)" = fb6578c28b8f86cb2631be0b644037772f8e8b60
+          python3 verify26_coverage_agent75.py
