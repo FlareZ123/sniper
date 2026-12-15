@@ -17,11 +17,11 @@ Consequently the graph-level maximum-over-orientations parameter satisfies
 \qquad\text{for every }k.
 \]
 
-If G has a connected component of diameter D, then
+If G has a connected component of diameter D, then for every radius 1≤k≤D,
 
 \[
-\overrightarrow{\mathrm{wcol}}_D(G)
-\ge \left\lceil\log_2(D+2)\right\rceil.
+\overrightarrow{\mathrm{wcol}}_k(G)
+\ge \left\lceil\log_2(k+2)\right\rceil.
 \]
 
 Here the two-sided parameter is the union of the + and - directed weak-reachability sets, with the same max-over-orientations convention as the source problem. In the source's exact convention, x is weakly (k,+)-reachable from y when x≤σy and there is a directed path y→x of length at most k on which x is the σ-minimum; the minus version reverses the path direction, and the two-sided set is their union.
@@ -42,13 +42,13 @@ W^{+,k}_{\vec G,\sigma}(v)\subseteq S_C\cup\{v\},
 
 where C is the component containing v. Hence its cardinality is at most t+1. The orientation was arbitrary, and the ordering may be chosen separately for each orientation, exactly as required by the max-over-orientations/min-over-orderings definition. This proves the claimed graph-level bound.
 
-## Proof of the two-sided diameter lower bound
+## Proof of the two-sided radius lower bound
 
-Let C be a connected component with diameter D and let v_0,v_1,\ldots,v_D be a diametral path in C. Choose an orientation of G in which its path edges are all directed consistently from v_0 toward v_D; orient all other edges arbitrarily. No induced-path assumption is needed.
+Fix 1≤k≤D and choose k+1 consecutive vertices v_0,v_1,\ldots,v_k on a diametral path in a component of diameter D. Orient these k path edges consistently from v_0 toward v_k; orient all other edges arbitrarily. No induced-path assumption is needed.
 
-Fix any linear ordering \sigma of V(G), and let M be the maximum size of a two-sided directed weak-reachability set at radius D. Restrict \sigma to the D+1 vertices of the chosen path. For any path interval I, let r be its \sigma-least vertex. Deleting r leaves at most two path intervals I_1,I_2.
+Fix any linear ordering \sigma of V(G), and let M be the maximum size of a two-sided directed weak-reachability set at radius k. Restrict \sigma to the k+1 chosen path vertices. For any path interval I, let r be its \sigma-least vertex. Deleting r leaves at most two path intervals I_1,I_2.
 
-For every y in either nonempty I_i, the path segment from r to y is directed in one of the two directions and has length at most D. Since r is least on that segment, r belongs to the two-sided weak-reachability set of y. Further, every vertex weakly reachable from y using the subinterval I_i remains weakly reachable in G: the same directed path segment is still present, and its vertices are still ordered as before. Thus the global maximum M is at least one plus the corresponding maximum for either subinterval.
+For every y in either nonempty I_i, the path segment from r to y is directed in one of the two directions and has length at most k. Since r is least on that segment, r belongs to the two-sided weak-reachability set of y. Further, every vertex weakly reachable from y using the subinterval I_i remains weakly reachable in G: the same directed path segment is still present, and its vertices are still ordered as before. Thus the global maximum M is at least one plus the corresponding maximum for either subinterval.
 
 Inductively, any interval I of this path has
 
@@ -63,7 +63,7 @@ k+1=1+|I_1|+|I_2|
 \le 1+2(2^{M-1}-1)=2^M-1.
 \]
 
-Hence M≥ceil(log_2(D+2)). This holds for every ordering \sigma, and the chosen orientation is one of those in the graph-level maximum. The diameter lower bound follows.
+Hence M≥ceil(log_2(k+2)). This holds for every ordering \sigma, and the chosen orientation is one of those in the graph-level maximum. Since k was arbitrary in 1,...,D, all stated radius bounds follow.
 
 ## Scope and relation to Problem 3.5
 
