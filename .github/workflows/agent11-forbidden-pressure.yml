@@ -1,0 +1,49 @@
+name: Agent 11 forbidden-pattern pressure
+on:
+  push:
+    branches:
+      - 'ci/agent11'
+    paths:
+      - 'problems/weighted-prefix-cardinality/sims/forbidden_pressure11.py'
+      - 'problems/weighted-prefix-cardinality/sims/ForbiddenPressure11.lean'
+      - '.github/workflows/agent11-forbidden-pressure.yml'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/weighted-prefix-cardinality/sims/forbidden_pressure11.py
+            /problems/weighted-prefix-cardinality/sims/ForbiddenPressure11.lean
+      - name: Replay rational waiting automata and literal UD defects
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Checkout $(git rev-parse HEAD)"
+          test "$(git hash-object problems/weighted-prefix-cardinality/sims/forbidden_pressure11.py)" = 2a0c9749932c14ff3e3576d10f00031d20636f8d
+          python3 -u problems/weighted-prefix-cardinality/sims/forbidden_pressure11.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check six axiom-free arithmetic declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          test "$(git hash-object problems/weighted-prefix-cardinality/sims/ForbiddenPressure11.lean)" = a2d1451811d5c56fb9b61be95858021d059838dc
+          lean problems/weighted-prefix-cardinality/sims/ForbiddenPressure11.lean | tee "$RUNNER_TEMP/forbidden-pressure-lean.log"
+          test "$(grep -c 'does not depend on any axioms' "$RUNNER_TEMP/forbidden-pressure-lean.log")" = 6
+          if grep -Eq 'sorryAx|warning:|error:|depends on axioms:' "$RUNNER_TEMP/forbidden-pressure-lean.log"; then exit 1; fi
