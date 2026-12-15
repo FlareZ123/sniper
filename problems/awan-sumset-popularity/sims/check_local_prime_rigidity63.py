@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exact small-prime classification for A(n)^2+A(m)^2 == 2 (mod p)."""
 from itertools import product
+from math import comb, gcd
 
 RIGID = (3, 5, 7, 11, 13)
 WITNESSES = {
@@ -34,6 +35,25 @@ for p, (a, b) in WITNESSES.items():
     assert (sx + sy) % p == 2, (p, a, b, x, y, sx, sy)
     assert (sx, sy) != (1, 1), (p, a, b, sx, sy)
 
+
+# Exact double representation satisfying the p=7,11,13 restrictions together.
+h = 50_000
+pairs = ((15_649, 47_968), (30_754, 45_954))
+B = lambda n: comb(n + 4, 4)
+Aint = lambda n: n * n + 5 * n + 5
+D = B(pairs[0][0]) + B(pairs[0][1])
+assert D == 223_141_174_815_749_190
+assert B(pairs[1][0]) + B(pairs[1][1]) == D
+assert all(h // 100 <= a <= b <= h and a + b > h for a, b in pairs)
+assert D % 1001 == 0
+assert all(B(n) % 1001 == 0 for pair in pairs for n in pair)
+(a, b), (c, d) = pairs
+g_plus = gcd((Aint(a) + Aint(c)) // 2, (Aint(b) + Aint(d)) // 2)
+g_minus = gcd(abs(Aint(c) - Aint(a)) // 2, abs(Aint(b) - Aint(d)) // 2)
+g = gcd(g_plus, g_minus)
+assert (g_plus // g, g_minus // g) == (1001, 159)
+assert (1001 * 159 * (1001 - 159) * (1001 + 159)) % 5005 == 0
+
 small_odd_primes = [p for p in primes_through(67) if p != 2]
 assert set(small_odd_primes) == set(RIGID) | set(WITNESSES)
 print({
@@ -47,5 +67,5 @@ print({
         }
         for p in WITNESSES
     },
-    "finite_prime_cases_checked": len(small_odd_primes),
+    "finite_prime_cases_checked": len(small_odd_primes),\n    "triple_local_restriction_double_witness": {\n        "height": h, "D": D, "pairs": [list(pairs[0]), list(pairs[1])],\n        "primitive_rotation": [1001, 159],\n    },
 })
