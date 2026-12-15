@@ -1,0 +1,41 @@
+name: Agent145 polynomial growing-gap scalar proof
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_polynomial_gap_cutoff_agent145.py'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/PolynomialGapCutoff145.lean'
+      - '.github/workflows/agent145-scherbak-polynomial-growing-gaps.yml'
+permissions:
+  contents: read
+jobs:
+  scalar-and-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/scherbak-truncated-binomial-degeneracy/sims/check_polynomial_gap_cutoff_agent145.py
+            problems/scherbak-truncated-binomial-degeneracy/sims/PolynomialGapCutoff145.lean
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Uniform exact scalar inequalities and strict Lean kernel replay
+        working-directory: problems/scherbak-truncated-binomial-degeneracy/sims/
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object check_polynomial_gap_cutoff_agent145.py)" = ed7db01e714659cd6fc2aaab791176a13a129ec1
+          test "$(git hash-object PolynomialGapCutoff145.lean)" = e95703908ca1970a6542ebf21b4ab95dd1678e93
+          python check_polynomial_gap_cutoff_agent145.py | tee scalar.log
+          grep -Fx 'PASS total scalar checks 35' scalar.log
+          export LEAN_PATH="$PWD"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o PolynomialGapCutoff145.olean PolynomialGapCutoff145.lean | tee lean-polynomial.log
+          leanchecker --verbose PolynomialGapCutoff145
+          test "$(grep -c '^.PolynomialGapCutoff145\.' lean-polynomial.log)" = 8
+          ! grep -E 'sorryAx|ofReduceBool|admit' lean-polynomial.log
