@@ -1,6 +1,6 @@
 # Exact PS4 valuation from a weighted spine vertex cover
 
-**Status: established partial theorem; exact transfer-DP regression agrees in 1,269 cases, with leading coefficients checked in 628 cases.** This determines the first nonzero degree for every positive-leaf caterpillar with at least two spine vertices, together with the one-spine star boundary. It does not by itself reconstruct the leaf vector, and it does not solve the full fourth-principal-specialization conjecture.
+**Status: established partial theorem; exact transfer-DP regression agrees in 1,269 cases, with leading coefficients checked in 1,100 cases.** This determines the first nonzero degree for every positive-leaf caterpillar with at least two spine vertices, together with the one-spine star boundary. It does not by itself reconstruct the leaf vector, and it does not solve the full fourth-principal-specialization conjecture.
 
 ## Statement
 
@@ -71,7 +71,7 @@ Finally, minimizing \(k=|S\cap B|\) over vertex covers \(S\\) of \(P_s\) gives e
 
 ## Reproducibility and scope
 
-The exact transfer-DP regression is `sims/agent50/weighted_cover_valuation.py`. It enumerates proper four-colourings through a spine-state dynamic program and compares the first surjective degree with the weighted-cover formula in 1,273 cases: one-spine stars with 1 to 4 leaves, all leaf vectors in `{1,2,3}^2` for `s=2`, together with all leaf vectors in `\\{1,2,3\\}^s` for `3<=s<=6`, plus 60 deterministic nonuniform vectors at each `7<=s<=9`. For the 628 tested cases with `tau(B)>=2`, it also compares the first coefficient with the equality-case bijection above. The experiment is corroboration; both formulas are proved analytically.
+The exact transfer-DP regression is `sims/agent50/weighted_cover_valuation.py`. It enumerates proper four-colourings through a spine-state dynamic program and compares the first surjective degree with the weighted-cover formula in 1,273 cases: one-spine stars with 1 to 4 leaves, all leaf vectors in `{1,2,3}^2` for `s=2`, together with all leaf vectors in `\\{1,2,3\\}^s` for `3<=s<=6`, plus 60 deterministic nonuniform vectors at each `7<=s<=9`. For the 1,100 tested cases with `tau(B)>=1` and `s>=3`, it also compares the first coefficient with the equality-case bijection above. The experiment is corroboration; both formulas are proved analytically.
 
 This result supplies a new cross-spine and mixed-leaf lower-degree invariant. It is not a reconstruction theorem: distinct leaf vectors can have the same \(B\\), and the full coefficient data beyond the valuation remain necessary.
 
@@ -105,7 +105,7 @@ For \\(B=[s]\\), this specializes to the dense minimum-vertex-cover formula: zer
 
 ## Leading coefficient when the weighted-cover number is one
 
-Assume \(\tau(B)=1\). Let
+Assume \(s\geq3\) and \(\tau(B)=1\). Let
 \[
 \mathcal S_k(B)=\{S\subseteq[s]:S\text{ is a vertex cover of }P_s,\ |S\cap B|=k\}.
 \]
