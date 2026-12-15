@@ -43,3 +43,12 @@ The low-core matrix (K) is not known to be triangular, nonnegative, or diagonall
 ## Additional Lean strengthening
 
 Added [ForestPathUniqueness81.lean](../sims/ForestPathUniqueness81.lean), which imports the pinned Agent109 formalization and strengthens unique path length to a unique endpoint-walk witness: two directed walks with the same endpoints must have equal lengths and are heterogeneous-equal. The new declaration compiles with Lean 4.36.0-rc2 and reports only `propext` and `Quot.sound`. Reproduce by compiling `HighOrder109.lean` to an `.olean` in the same directory, then compiling the extension with that directory on `LEAN_PATH`.
+
+
+## A sharper explicit two-edge consequence
+
+The common-divisor estimate can be stated directly as a lower bound on the same-half prime gap. If \(u,v\) are the two consecutive high effective orders, \(n=p_x-1\) is their common multiple, \(w=W\), and \(g=\gcd(u,v)\) divides the endpoint gap \(\Delta=|p_z-p_y|>0\), then \(g\le\Delta\). Combining this with the already kernel-checked \(W^2<4gn\) yields
+\[
+|p_z-p_y|>\frac{W^2}{4(p_x-1)}.
+\]
+The extension theorem \`high_two_edge_endpoint_gap_bound\` in [ForestPathUniqueness81.lean](../sims/ForestPathUniqueness81.lean) checks the denominator-free integer inequality \(W^2<4\Delta(p_x-1)\) with only \`propext\` and \`Quot.sound\`. This is a necessary local obstruction for every high-high two-edge segment; it does not yet rule out all such segments or bound the low-core signed exit sums.
