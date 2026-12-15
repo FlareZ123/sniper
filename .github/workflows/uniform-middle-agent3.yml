@@ -1,0 +1,31 @@
+name: Uniform-middle skew FKM exact regressions
+
+on:
+  push:
+    branches:
+      - ci/agent3
+
+permissions:
+  contents: read
+
+jobs:
+  exact-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run exact rational and integer-certificate regressions
+        run: python3 problems/skew-fkm-shift-bound/sims/test_uniform_middle_agent3.py
+      - name: Install pinned Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Check Lean recurrence and budget lemmas
+        run: lean problems/skew-fkm-shift-bound/sims/UniformMiddle3.lean
