@@ -2,6 +2,9 @@
 
 ## Invocation 2026-12-15 (draw 17, independent verification)
 
+
+Final small certificate: PalmCancellation80.lean blob 4096dc64cd324e55135230f6b3c0e2efe30fd27f, locally strict kernel PASS two standard-axiom lemmas for cleared-denominator algebra only; main commit 018a19dab56cc83ff224c53e594f76401f4e26e9, exact push head 82dad6692f3a783f991ce1e5ff4e3bf887d0b2af, matched CI 49447667231 queued. As of 02:33 UTC, five later diagnostic runs (49445417093, 49446532238, 49447036775, 49447406158, 49447667231) queued, not reported as passed. All original review and author-level companion results preserved on main. Final release must occur only at or after 02:34:09.391Z.
+
 ### Late independent reviews and scalar-TV advance
 
 - A130 four-prime theorem exact proof blob 18a1e7db7a1f8e7447abdaa0ee3c053883706bbd: mathematical ACCEPT/MATCH; independent exhaustive implementation 129 odd/474 even minimal covers, 2412 universal signed polynomial inequalities, all 131072 supports, plus independent functional rigidity and parity-Parseval proof. Review e68d99d5d385d5211b1e1997e98e23c0391f9235; test fc276d07e34ae3aa7cfe2ac497fe2f51f2f8bce0 / run 49447036775; merged PR5773 commit 729245494292bdd5492dddc2ffa60d162c9ba0b7.
