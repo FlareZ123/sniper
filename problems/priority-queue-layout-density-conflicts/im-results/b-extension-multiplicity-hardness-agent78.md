@@ -21,7 +21,11 @@ This respects the lists. Every edge crosses L,R. Its endpoint colours are distin
 
 These maps are inverse. Hence the number of proper list-colourings is exactly the number of independent sets of H, with no multiplicative factor or interpolation. Provan and Ball proved that counting independent sets in bipartite graphs is #P-complete: J. S. Provan and M. O. Ball, “The Complexity of Counting Cuts and of Computing the Probability that a Graph is Connected,” *SIAM Journal on Computing* 12(4) (1983), 777–788, DOI [10.1137/0212053](https://doi.org/10.1137/0212053). Membership in #P is immediate by guessing and checking a colouring, so the list-colouring count is #P-complete.
 
-For a nonempty P side, add one isolated vertex p with full list {0,1,2}. For each prescribed colour of p, the B-extension count remains #IS(H); if all P colours are summed, the total is 3·#IS(H). With only one P vertex, the dossier's weak internal barrier condition has no triple of P anchors and is therefore vacuous. Thus the hardness is not caused by P-P edges, high P treewidth, or a complicated barrier failure.
+For a nonempty P side, add one isolated vertex p with full list {0,1,2}. For each prescribed colour of p, the B-extension count remains #IS(H); if all P colours are summed, the total is 3·#IS(H). With only one P vertex, the dossier's weak internal barrier condition has no triple of P anchors and is therefore vacuous.
+
+A stronger connected-instance variant holds under polynomial-time Turing reductions. Given arbitrary H=(L,R,E), form a connected bipartite graph H' with sides L∪{x} and R∪{y}, adding xy, every edge xv for v∈R, and every edge uy for u∈L. Then
+#IS(H') = #IS(H) + 2^|L| + 2^|R|,
+by partitioning independent sets according to whether x or y is selected. Hence one #IS(H') count recovers #IS(H) after subtracting the known offset. Apply the same two-list construction to H'. Add exactly two full-list P vertices p_L<p_R, join p_L to every left-side B vertex and p_R to every right-side B vertex, and fix the P word to (2,1). These edges impose no new restriction because 2∉{0,1} and 1∉{0,2}. The full graph is connected, every B vertex has a P neighbour, and the weak internal barrier is vacuous because there is no third P anchor k. Thus B-extension counting remains #P-hard even on connected instances with exactly two P sites and every B vertex adjacent to P. This strengthened claim is Turing-hardness; the empty-P reduction above remains parsimonious.
 
 ## Formal verification
 
