@@ -47,3 +47,17 @@ theorem even_order_next_depth_not_divides (e m s : Nat)
   have htwo : 2 * n = m :=
     Nat.mul_left_cancel (Nat.pow_pos (by decide : 0 < (2 : Nat))) hpow
   omega
+
+-- The two Hudson-Williams Case (iv) branches reduce the 32nd-power
+-- coefficient C = b/4 + d - 2(u+w) to a single parity bit.
+
+theorem hudson_williams_caseA_coeff (B D U W : Int) :
+    (32 * B) / 4 + 8 * D - 2 * (4 * U + 4 * W) =
+      8 * (B + D - U - W) := by
+  omega
+
+theorem hudson_williams_caseB_coeff (Y Z U W : Int)
+    (hY : Y % 2 = 1) (hZ : Z % 2 = 1) :
+    (16 * Y) / 4 + 4 * Z - 2 * ((4 * U + 2) + (4 * W + 2)) =
+      8 * ((Y + Z) / 2 - U - W - 1) := by
+  omega
