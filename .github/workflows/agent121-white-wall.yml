@@ -1,0 +1,39 @@
+name: Agent121 White wall foundational tensor and weighted proof
+on:
+  push:
+    branches:
+      - ci/agent121
+    paths:
+      - 'problems/ternary-box-double-cover/sims/WhiteTensor121.lean'
+      - 'problems/ternary-box-double-cover/sims/WhiteWeights121.lean'
+      - '.github/workflows/agent121-white-wall.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/ternary-box-double-cover/sims/WhiteTensor121.lean
+            problems/ternary-box-double-cover/sims/WhiteWeights121.lean
+          sparse-checkout-cone-mode: false
+      - name: Check exact locally tested blobs
+        run: |
+          test "$(git hash-object problems/ternary-box-double-cover/sims/WhiteTensor121.lean)" = 3f49bf879ba1c72576dcf06ac0999d6b4c5581ae
+          test "$(git hash-object problems/ternary-box-double-cover/sims/WhiteWeights121.lean)" = e9c3b9b4eafd778a5170eebdbc5e623c73f97074
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel and independent checker
+        working-directory: problems/ternary-box-double-cover/sims
+        run: |
+          lean --version
+          export LEAN_PATH=.
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o WhiteTensor121.olean WhiteTensor121.lean
+          leanchecker WhiteTensor121
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o WhiteWeights121.olean WhiteWeights121.lean
+          leanchecker WhiteWeights121
