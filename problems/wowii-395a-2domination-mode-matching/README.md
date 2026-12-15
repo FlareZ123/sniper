@@ -1,6 +1,6 @@
 # WOWII Conjecture 395a: mode degree and two matching terms
 
-**Status:** active; original conjecture unresolved in the evidence reviewed here. No solution or disproof is claimed.
+**Status:** Complete counterexample candidate; independent reviews and source-priority assessment pending. An explicit connected 15-vertex graph has 2-domination number 11 and conjectured upper bound 10.
 
 ## Exact statement
 
@@ -19,8 +19,7 @@ This is the WOWII entry numbered **395a**. It is distinct from WOWII 389a and fr
 ## Original source and open-status evidence
 
 - Original source: E. DeLaVina, *Written on the Wall II*, Conjecture 395a (University of Houston–Downtown mathematics problem collection). The source page was consulted on 2026-12-15; no separate announcement date for this entry was visible in the accessible page text.
-- Status evidence: the Google DeepMind *Formal Conjectures* transcription for WOWII 395a labels the conjecture **open** in its snapshot checked 2026-12-09. The thsis problem-board mirror also labels it informally open; a later December snapshot contains a purported submission awaiting assessment (not a verified disproof). The board's dated 2026-09-10 computational note reports exhaustive checks through 10 vertices and an edge-limited check at 11 vertices without a counterexample; this is secondary computational evidence, not a proof of openness.
-- Known partial work found in this pass: no proof or counterexample. The small-order search above is attributed to the secondary board note, not reproduced here. The board's heuristic/annealing observations are not treated as proof evidence.
+- The Google DeepMind *Formal Conjectures* transcription, checked 2026-12-15, labels 395a open and notes an unreviewed November 28 counterexample submission. Its witness was not available. The separate Thsis board showed no submissions and described a search through 10 vertices plus edge-limited searches through 14. These reports do not establish priority.
 
 The precise statement above was cross-checked against the formalized transcription. The original source's numbering and attribution are preserved.
 
@@ -38,7 +37,7 @@ A stronger min-degree version would therefore imply 395a:
 gamma_2(G)stackrel{?}{le}|A_delta|+mu(H)+mu(B).
 ]
 
-This stronger statement is **not** asserted as proved.
+This stronger statement is also false, as shown by the candidate below.
 
 A rigorous general bound is:
 
@@ -60,22 +59,14 @@ In particular it follows whenever (mu(H)lemu(B)). It also follows trivially when
 
 [Proof and exact reduction](im-results/forced-set-matching-agent21.md). A Tutte–Berge barrier followed by component maximum cuts gives gamma_2(G) <= |S| + mu(G-S) whenever each unselected vertex has degree at least three or has degree two with a neighbor in S. This proves 395a for every delta >= 2 (without its second matching term). When delta=1, the same method plus star-forest repairs charges all nonisolated degree-two obstructions to mu(G[N(A_2)]). Only isolated degree-two vertices not protected by leaves or a Tutte–Berge barrier remain unpaid; a parity-sensitive explicit correction and mode-slack regime are proved in the note. The subdivided K_{3,3} example shows the unforced matching-plus-neighborhood bound cannot hold generally. A marked-core leaf-amplification reduction isolates a possible route to a genuine counterexample. Independent review pending. The raw unforced min-degree-three argument is credited to the discussion of related WOWII 392e.
 
-## Remaining critical regime
+## Agent 21: complete counterexample candidate
 
-The vertex-cover lemma does not settle graphs satisfying both
+[Self-contained proof, exact revision](im-results/counterexample-agent21.md) — commit `34955b87fa648b4206841d9c5ceb07282e111c7f`, proof blob `2c69c5752ee2a13fa52daf2effabb0b4cef4d1e8`.
 
-[
-|M|+mu(H)+mu(B)<n
-quad	ext{and}quad
-mu(H)>|M|-|A_delta|+mu(B).
-]
-
-A likely proof bottleneck is to improve the factor (2mu(H)) in the vertex-cover construction by selecting one endpoint per matching edge while ensuring that each unselected vertex receives a second selected neighbor. Vertices in (N(A_2)) are a natural exceptional class: their degree-2 neighbors may supply one of the two required neighbors, but the matching term (mu(B)) must be integrated without paying for both endpoints. A matching-orientation lemma or an exact counterexample to the stronger min-degree variant would materially sharpen this reduction.
+A core consists of the 4-cycle x0,x1,x2,x3; b adjacent to x0,x2; c adjacent to x1,x3; and paths r-u-b and r-v-c. Attach six pendant leaves to r. The degree-one class and smallest modal class coincide, of size six. The nonleaf induced graph has matching number four; the neighborhood of the degree-two vertices is the independent set {r,b,c}. Every 2-dominating set requires all six leaves and at least five core vertices, and an explicit set attains eleven. Thus the original inequality fails. A connected family built from copies of this core has unbounded additive violation.
 
 ## Verification status
 
-- Exact source statement and assumptions recorded; open status is based on dated secondary registry evidence plus the original source attribution.
-- The vertex-cover lemma is a self-contained mathematical proof, not a computational observation.
-- The generic vertex-cover-to-2-domination implication and the reduction from a complement-edge cover to a vertex cover are formalized in [VertexCoverTwoDomination.lean](sims/VertexCoverTwoDomination.lean). This abstracts the endpoint set of a maximal matching; it does not yet formalize maximum-matching existence/cardinality or the full conjecture. The file was checked locally with Lean 4.36.0-rc2; the CI regression is on `ci/agent34`.
-- No independent review, proof of 395a, or counterexample is claimed.
-- This is a new proposed target, not a completed solution and not counted in the verified solution total.
+- Exhaustive enumeration of the 15-vertex witness: 32768 subsets, minimum eleven, 14 optimal 2-dominating sets. The symbolic two-case proof also establishes the infinite family independently of enumeration.
+- Two independent nonauthor mathematical reviews and source/priority clearance are pending. The formal-conjectures registry's unreviewed November 28 submission precludes claiming novelty until investigated.
+- The earlier partial bounds remain valid for their stated regimes; the general conjecture is not open as a mathematical question if this candidate survives review. No increment to the verified-original total.
