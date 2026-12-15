@@ -55,7 +55,7 @@ def verify():
             assert a_closed(k, j) == a_compositions(k, j), (k, j)
 
     for k in range(1, 101):
-        _, t = spectrum(k)
+        a, t = spectrum(k)
         assert all(x >= 0 for x in t), k
         assert sum(t, Fraction(0)) == 1, k
         for j in range(k + 1):
@@ -63,6 +63,11 @@ def verify():
             for i in range(j):
                 product_value *= Fraction(k - j + 1 + 2 * i, k + 1 + i)
             assert 1 - product_value <= Fraction(j * (j + 1), 2 * (k + 1))
+        for r in range(1, k + 1):
+            tail_from_spectrum = sum(t[r:], Fraction(0))
+            tail_from_inversion = sum(((-1) ** (j - r) * comb(j - 1, r - 1) * a[j]
+                                       for j in range(r, k + 1)), Fraction(0))
+            assert tail_from_spectrum == tail_from_inversion, (k, r)
 
     getcontext().prec = 70
     e4 = Decimal(4).exp()
@@ -114,7 +119,7 @@ def verify():
                               Decimal("0.008") if k == 200 else Decimal("0.004"))
             assert tail_error < tail_tolerance, (k, r, tail_error)
 
-    print("PASS: composition identity k<=12; exact spectra k<=100; TV bound k=3..100; two-term coefficient, TV, and separated-tail asymptotics k=100,200,400")
+    print("PASS: composition identity k<=12; exact spectra and tail inversion k<=100; TV bound k=3..100; two-term coefficient, TV, and separated-tail asymptotics k=100,200,400")
 
 
 if __name__ == "__main__":
