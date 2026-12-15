@@ -1,15 +1,19 @@
-name: Agent126 all-order pair-deletion skeleton repair
+name: Agent126 quartic triangle all-order skeleton test
 on:
   push:
     branches: [ci/agent126]
 jobs:
-  endpoint-repair:
+  quartic-triangle:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3]
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
             problems/degree-monotone-saturation-uniform-linear/sims
-      - run: g++ -O3 -std=c++17 "problems/degree-monotone-saturation-uniform-linear/sims/endpoint_repair126.cpp" -o /tmp/endpoint_repair126
-      - run: /tmp/endpoint_repair126 12 12 1 0 1 6 1 1 1 1 1
+      - run: g++ -O3 -std=c++17 "problems/degree-monotone-saturation-uniform-linear/sims/quartic_triangle126.cpp" -o /tmp/quartic_triangle126
+      - run: /tmp/quartic_triangle126 ${{ matrix.shard }} 4
