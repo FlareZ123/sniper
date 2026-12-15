@@ -1,0 +1,13 @@
+name: Huang rank colour exact finite diagnostic (Agent 11)
+on:
+  push:
+    branches: [ci/agent11]
+    paths:
+      - 'problems/huang-nearest-predecessor-degree-tail/sims/rank_colour_agent11.py'
+      - '.github/workflows/huang-colour-agent11.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/huang-nearest-predecessor-degree-tail/sims/rank_colour_agent11.py
