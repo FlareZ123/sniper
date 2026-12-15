@@ -1,11 +1,13 @@
-name: Agent 46 q4 joint matching certificate
+name: Agent 46 q4 exact joint matching and read-two certificates
 on:
   push:
     branches: ['ci/agent46']
     paths:
       - '.github/workflows/agent46-q4-joint-matching.yml'
       - 'problems/wowii-389a-degree-quartile-2domination/sims/check_joint_matching_q4_agent46.py'
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/check_read2_q4_agent46.py'
       - 'problems/wowii-389a-degree-quartile-2domination/im-results/joint-matching-q4-agent46.md'
+      - 'problems/wowii-389a-degree-quartile-2domination/im-results/read2-q4-agent46.md'
 permissions:
   contents: read
 jobs:
@@ -18,37 +20,12 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             /problems/wowii-389a-degree-quartile-2domination/sims/check_joint_matching_q4_agent46.py
+            /problems/wowii-389a-degree-quartile-2domination/sims/check_read2_q4_agent46.py
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Exact rational local-pattern and degree-dual check
+      - name: Exact rational local-pattern and degree-deficit check
         run: python3 problems/wowii-389a-degree-quartile-2domination/sims/check_joint_matching_q4_agent46.py
-  publish:
-    needs: exact-certificate
-    if: github.ref == 'refs/heads/ci/agent46'
-    permissions:
-      contents: write
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: '3c5c086a2126785f32977921de21fac502fb52c9'
-          fetch-depth: 1
-          sparse-checkout: |
-            /scripts/publish_research_checkpoint.py
-            /scripts/result_records.py
-          sparse-checkout-cone-mode: false
-      - name: Replay exact guarded checkpoint after certificate check
-        env:
-          PREPARED: '219415850f6e8efe69d7edcff9db7eabaa3b76a0'
-          AGENT: agent46
-          EXPAND_INDEX_PATCHES: 'false'
-          RUN_ID: agent46-d8-20261215T142157747Z-gpt62-math
-          CLAIMED_AT: '2026-12-15T14:21:57.747Z'
-          REPLAY_INDEXES: '[]'
-          READ_DEPENDENCIES: '{"problems/wowii-389a-degree-quartile-2domination/im-results/critic-fixed-matching-q4-audit.md":"cd36faa7e0b1928d19ffacf478fcf418f2f54b42","problems/wowii-389a-degree-quartile-2domination/im-results/protected-star-q4-agent48.md":"386f8325d402d6b202d37cc46839ecb647be24cf"}'
-          RECORD_REPLAY_INDEXES: '[]'
-          PROMOTION_REPLAY: 'null'
-        run: python3 scripts/publish_research_checkpoint.py
+      - name: Exact read-two degree-stub and tail inequalities
+        run: python3 problems/wowii-389a-degree-quartile-2domination/sims/check_read2_q4_agent46.py
