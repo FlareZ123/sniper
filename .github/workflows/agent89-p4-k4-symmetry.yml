@@ -35,13 +35,46 @@ jobs:
       - name: Generate and decide exact restricted instances
         shell: bash
         run: |
-          set -uo pipefail
+          set -euo pipefail
           ROOT=problems/proper-hat-guessing-wheels/sims
           SCRIPT="$ROOT/p4_k4_symmetry_agent89.py"
           mkdir -p out
-          # Put the three full-action cases first. All remaining cases allow
-          # unrestricted interiors; only endpoint guesses obey the action.
-          python "$SCRIPT" list | sort -k2,2r -k1,1 > out/cases
+          # Full-action families already excluded by A31; do not repeat.
+          python "$SCRIPT" list | grep ' endpoint
+          i=0
+          while read -r template mode; do
+            j=$i
+            i=$((i+1))
+            test $((j%2)) -eq ${{ matrix.group }} || continue
+            stem="out/$template-$mode"
+            python "$SCRIPT" generate --template "$template" --mode "$mode" --out "$stem.cnf" || exit 1
+            set +e
+            timeout -k 5 45 cadical --lrat --no-binary "$stem.cnf" "$stem.lrat" > "$stem.solver" 2>&1
+            status=$?
+            set -e
+            if test "$status" -eq 10; then
+              python "$SCRIPT" verify --template "$template" --mode "$mode" --model "$stem.solver" --out "$stem.json" || exit 1
+              printf '%s %s SAT_LITERAL_VERIFIED\n' "$template" "$mode" | tee -a out/summary
+              rm -f "$stem.lrat"
+            elif test "$status" -eq 20; then
+              lean --trust=0 --error=hasSorry -DwarningAsError=true --run "$ROOT/CheckLRAT54.lean" "$stem.cnf" "$stem.lrat" | tee "$stem.check"
+              test "${PIPESTATUS[0]}" -eq 0 || exit 1
+              grep -q 'LRAT ACCEPT' "$stem.check" || exit 1
+              printf '%s %s UNSAT_LRAT_ACCEPTED\n' "$template" "$mode" | tee -a out/summary
+              gzip -f "$stem.lrat"
+            else
+              printf '%s %s UNKNOWN exit=%s\n' "$template" "$mode" "$status" | tee -a out/summary
+              rm -f "$stem.lrat"
+            fi
+            sha256sum "$stem.cnf" >> out/cnf.sha256
+          done < out/cases
+          cat out/summary
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p4-k4-symmetry-${{ matrix.group }}
+          path: out
+ | sort > out/cases
           i=0
           while read -r template mode; do
             j=$i
