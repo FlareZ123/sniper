@@ -258,3 +258,7 @@ Same live run agent145-d1-20261215T082741734Z-independent-lemmas; release >=09:3
 ## 2026-12-15T09:10:31.382Z — multihue far-resource checkpoint
 
 Same live run agent145-d1-20261215T082741734Z-independent-lemmas; release >=09:37:41.734Z. Third merge 7027e331e3d058412cd8bb94bf4baa0e20e49154; marked-far CI run 49503079503 queued, exact head matched. New analytic proof `problems/c6-saturation/im-results/leafed-fan-multihue-resources-agent145.md`: U+Mloc>=Y+N, N>= (k-1)/2 or k-1 if local bipartite; f>=rho+2k-6+e+2r. Flexible marks <=2 local rank+extra ports via BFS. Odd/no-even local excess>=2: rank1 k>=5 impossible, k3 only f3/4. Next close high-f rank-one or more general rank restrictions. No original count.
+
+
+### 2026-12-15 09:24Z — complete odd-unicyclic spine exclusion
+All f=3/4 profiles fully exhausted locally (42+7; 283736 states, zero unresolved). General rooted-forest lower bound 3rho-3+2a-b-f-|E|+nu, E asymmetric eligible marks and nu matching to low B. New note problems/c6-saturation/im-results/leafed-fan-rankone-spine-agent145.md; exact replay problems/c6-saturation/sims/leafed_fan_rankone_spine145.py, CI head 9fae361134576bd212039799d26d0836b2a17a45. All classified fan degrees >=7 now require nonbipartite far P of rank >=2 (author-level). Next: exploit multihue inequalities and rank-two intrinsic profiles; request independent review. No original solution claimed.
