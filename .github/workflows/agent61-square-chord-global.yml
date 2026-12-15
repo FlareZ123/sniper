@@ -1,0 +1,20 @@
+name: Agent61 unrestricted square-chord global certificate
+on:
+  push:
+    branches:
+      - ci/agent61
+    paths:
+      - 'problems/square-chord-half-area-avoidance/sims/unrestricted_optimizer_agent61.cpp'
+      - '.github/workflows/agent61-square-chord-global.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile checked integer interval certificate
+        run: g++ -std=c++17 -O3 -Wall -Wextra problems/square-chord-half-area-avoidance/sims/unrestricted_optimizer_agent61.cpp -o /tmp/unrestricted61
+      - name: Exhaustively certify global tangent-intercept domain
+        run: /tmp/unrestricted61
