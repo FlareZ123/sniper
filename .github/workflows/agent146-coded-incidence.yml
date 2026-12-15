@@ -1,0 +1,43 @@
+name: Agent146 coded incidence selector
+on:
+  push:
+    branches:
+      - ci/agent146
+    paths:
+      - 'problems/simplicial-hodge-torsion/sims/CodedSelector146.lean'
+      - 'problems/simplicial-hodge-torsion/sims/check_coded_selector146.py'
+      - '.github/workflows/agent146-coded-incidence.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/simplicial-hodge-torsion/sims
+      - name: Exact Python code and orbit tests
+        run: |
+          echo "Head: $(git rev-parse HEAD)"
+          test "$(git hash-object problems/simplicial-hodge-torsion/sims/check_coded_selector146.py)" = 1efe2d3e560198a4c80556699b1478ab35f93b0e
+          python3 problems/simplicial-hodge-torsion/sims/check_coded_selector146.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel checks
+        run: |
+          set -o pipefail
+          lean --version
+          test "$(git hash-object problems/simplicial-hodge-torsion/sims/CodedSelector146.lean)" = 853cf797c0b2af376cc5023c7539e42aa5485bed
+          lean --trust=0 -DwarningAsError=true problems/simplicial-hodge-torsion/sims/CodedSelector146.lean | tee "$RUNNER_TEMP/axioms.txt"
+          test "$(grep -c "^'CodedSelector146\." "$RUNNER_TEMP/axioms.txt")" -eq 7
+          ! grep -Eq 'sorryAx|Lean\.ofReduceBool|Lean\.ofReduceNat|native_decide' "$RUNNER_TEMP/axioms.txt"
