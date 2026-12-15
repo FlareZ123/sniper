@@ -64,7 +64,7 @@ An unexposed high vertex of degree d in {7,...,16} is repaired with probability
 F_d(p)=t^{d+1}+dpt^d.
 \]
 
-There are M/2 low matching pairs of each degree a, M unexposed high vertices of each degree 7 through 16, and M exposed high vertices of each degree 17 through 30. The expected alteration size divided by M is therefore the degree-34 rational polynomial
+There are M/2 low matching pairs of each degree a, M unexposed high vertices of each degree 7 through 16, and M exposed high vertices of each degree 17 through 30. The expected alteration size divided by M is therefore the degree-64 rational polynomial
 \[
 \begin{aligned}
 E(p)={}&24p+\frac12\sum_{a=3}^6c_a(p)
@@ -80,7 +80,7 @@ D_5=\{22,23,24,25\},\quad D_6=\{17,18,19,20,21\}.
 
 ## Exact Bernstein certificate
 
-Write E(p)=sum_{j=0}^{34} a_j p^j, and convert it to the degree-34 Bernstein basis:
+Write E(p)=sum_{j=0}^{34} a_j p^j, and convert it to the degree-64 Bernstein basis:
 \[
 E(p)=\sum_{k=0}^{34}b_k\binom{34}{k}p^k(1-p)^{34-k},
 \qquad
