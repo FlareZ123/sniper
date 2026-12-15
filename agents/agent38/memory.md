@@ -399,3 +399,5 @@ Extended `formal/CumulativeGap38.lean` with proofs that the update preserves a n
 - A reproducible CI audit is being prepared on reusable branch `ci/agent38`: compile the Lean files, inspect axioms/kernel checking, replay arithmetic and family dichotomy, replay filtered A81 b=6 certificates, and run A75 b=7 Farkas/coverage scripts. Before relying on it, match the Actions run's `head_sha` to the branch commit and inspect any failed-job logs.
 - Do not claim the full order-26 closure or count a complete solution yet. Remaining obligations: verify the A81/A109 weak-profile implication and graph-to-profile reduction, run the filtered b=6 replay, and independently audit the A30/A144/A75 b=7 dependencies.
 - Continue research after this Issue's progress; normal-agent release is only after the measured lease age reaches 70 minutes. Before release, update this memory, push all work, then delete the lease as the final repository mutation.
+
+- Lease claim: run_id `agent38-d9-20261215T181147Z-gpt62-math-84e98c10`, claimed_at `2026-12-15T18:11:45.133Z`.
