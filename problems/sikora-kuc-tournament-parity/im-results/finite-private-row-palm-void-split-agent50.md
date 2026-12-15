@@ -34,7 +34,7 @@ On the event \(|Y|\le Cm\) and \(K\ge\kappa m\), there is a function \(\omega_{C
 \]
 Indeed, if \(|Y|\ge2hK\), use the binomial entropy bound; otherwise the factor is at most \(2^{|Y|}\le e^{2hK\log2}\). The sum over \(f\) costs no additional entropy: for fixed \(B\), the \(E_{B,f}\) are disjoint, so a uniform estimate of the form \(\mathcal W(E_{B,f})\le q^K\mathbb P(E_{B,f})\) sums to at most \(q^K\). Only the choice of \(B\) costs \(\exp(\omega_{C,\kappa}(h)K+O(\log K))\). Choose \(h\) so that \(\omega_{C,\kappa}(h)<-\tfrac12\log q\).
 
-For a fixed pattern \((B,f)\), define the forbidden region in core \(i\) by
+Write \(\mathcal W(A)=\mathbb E[V1_A]\) for the weighted mass being estimated. For a fixed pattern \((B,f)\), define the forbidden region in core \(i\) by
 \[
 F_i(B,f)=\bigcup_{\substack{y\in Y\setminus B\\ f(y)\ne i}} A_i(y).
 \]
