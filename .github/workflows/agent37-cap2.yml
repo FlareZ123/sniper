@@ -1,0 +1,23 @@
+name: Agent37 exact two-cut transport
+on:
+  push:
+    branches: [ci/agent37]
+    paths:
+      - 'problems/nonbacktracking-stationary-hitting/sims/cap22_agent109/cap2_agent37.py'
+      - '.github/workflows/agent37-cap2.yml'
+jobs:
+  degree-profiles:
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [21, 23, 24, 25, 26]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact rational degree-profile certificate
+        working-directory: problems/nonbacktracking-stationary-hitting/sims/cap22_agent109
+        env:
+          N: ${{ matrix.n }}
+        run: |
+          python -u cap2_agent37.py --n "$N" --require
