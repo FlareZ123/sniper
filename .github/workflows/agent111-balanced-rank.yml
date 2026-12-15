@@ -1,0 +1,26 @@
+name: Agent111 independent balanced-rank review
+on:
+  push:
+    branches: [ci/agent111]
+    paths:
+      - 'problems/equal-rank-support-partitions/sims/BalancedRank111.lean'
+      - '.github/workflows/agent111-balanced-rank.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/equal-rank-support-partitions/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean compilation and kernel replay
+        working-directory: problems/equal-rank-support-partitions/sims/
+        run: |
+          set -euo pipefail
+          lean -DwarningAsError=true -o BalancedRank111.olean BalancedRank111.lean | tee lean-report.txt
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' lean-report.txt)" -eq 10
+          ! grep -E 'sorryAx|native_decide|unsafe' lean-report.txt
+          LEAN_PATH=. leanchecker --verbose BalancedRank111
