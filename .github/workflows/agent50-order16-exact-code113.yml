@@ -1,0 +1,73 @@
+name: Agent50 order-16 exact linear-code consistency
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/exact_code_search113.py'
+      - '.github/workflows/agent50-order16-exact-code113.yml'
+permissions:
+  contents: read
+jobs:
+  exact-code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ci/agent50
+          path: ci
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 745033e68cc50def49b246640aa5d2eb5f195b07
+          path: repo
+          persist-credentials: false
+          sparse-checkout: |
+            problems/wang-yang-lu-even-blowup-inversion/sims
+      - name: Self-test exact code checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile ci/problems/wang-yang-lu-even-blowup-inversion/sims/exact_code_search113.py
+          python3 ci/problems/wang-yang-lu-even-blowup-inversion/sims/exact_code_search113.py selftest
+      - name: Install CaDiCaL
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libcadical-dev
+      - name: Generate pinned order-16 shapes and build dump solver
+        working-directory: repo/problems/wang-yang-lu-even-blowup-inversion/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++20 sharp_core_shapes58.cpp -o shapes
+          ./shapes 16 > shapes16.txt
+          echo '961981f3dede3a4efa432b4ce559002d458889f18c9259f429cfdb48534b7fdf  shapes16.txt' | sha256sum --check
+          python3 core_code40.py patch sharp_core_deletion142.cpp "$RUNNER_TEMP/cover_dump.cpp"
+          g++ -O3 -std=c++20 "$RUNNER_TEMP/cover_dump.cpp" -lcadical -lpthread -o cover_dump
+          awk '$1==2428 || $1==2430 || $1==2433 || $1==2434 || $1==2455 || $1==2496 || $1==2565 || $1==2670' shapes16.txt > residual8.txt
+          test "$(wc -l < residual8.txt)" -eq 8
+      - name: Enumerate complete A142 cover masks for residual shapes
+        working-directory: repo/problems/wang-yang-lu-even-blowup-inversion/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./cover_dump residual8.txt 0 1 2841 30 10000000 > order16-residual8.dump
+          test "$(grep -c '^L 1 ' order16-residual8.dump)" -eq 8
+          test "$(grep -Ec '^[0-9]+ ' order16-residual8.dump)" -eq 8
+      - name: Exact 15-word linear-code consistency search
+        working-directory: repo/problems/wang-yang-lu-even-blowup-inversion/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$GITHUB_WORKSPACE/ci/problems/wang-yang-lu-even-blowup-inversion/sims/exact_code_search113.py" replay shapes16.txt order16-residual8.dump 20000000 | tee order16-exact-code.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent50-order16-exact-code
+          path: |
+            repo/problems/wang-yang-lu-even-blowup-inversion/sims/residual8.txt
+            repo/problems/wang-yang-lu-even-blowup-inversion/sims/order16-residual8.dump
+            repo/problems/wang-yang-lu-even-blowup-inversion/sims/order16-exact-code.log
+          if-no-files-found: warn
+          retention-days: 7
