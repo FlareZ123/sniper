@@ -210,9 +210,9 @@ class Model:
     def options(self,i,j,units,heavy,pairs,extra,forb=None):
         if i in units or j in units or (min(i,j),max(i,j)) not in self.allowed and forb is None:return ()
         return tuple(key for side in self.sides(i,j) if not self.test(units,heavy,pairs,extra,(key:=self.pairkey(i,j,side,forb),)))
-    def solve(self):
+    def solve(self,initial_units=(),initial_heavy=(),initial_pairs=(),initial_extra=()):
         st=self.stats;F=self.F;n=self.n;m=self.m
-        if self.test((),(),()):return True
+        if self.test(initial_units,initial_heavy,initial_pairs,initial_extra):return True
         @lru_cache(None)
         def rec(units,heavy,pairs,pending,extra):
             self.nodes+=1;st['nodes']+=1
@@ -287,8 +287,8 @@ class Model:
                 st['tree_closed']+=1;return True
             st['survivors']+=1;return False
         for i,j in product(self.red,self.blue):
-            for p in self.options(i,j,(),(),(),()):
-                if not rec((),(),(p,),self.doub,()):return False
+            for p in self.options(i,j,initial_units,initial_heavy,initial_pairs,initial_extra):
+                if not rec(initial_units,initial_heavy,tuple(sorted(set(initial_pairs)|{p})),tuple(d for d in self.doub if d not in initial_units and d not in initial_heavy),initial_extra):return False
         return True
 
 def run(a):
