@@ -1,0 +1,65 @@
+name: Agent 146 angular multiplicative-rank exponent
+on:
+  push:
+    branches: [ci/agent146]
+    paths:
+      - 'problems/angular-multiplicative-rank/sims/ExponentMap146.lean'
+      - 'problems/angular-multiplicative-rank/sims/check_exponent_map.py'
+      - 'problems/angular-multiplicative-rank/sims/AlgebraicHeightBound146.lean'
+      - '.github/workflows/agent146-angular-rank.yml'
+permissions:
+  contents: read
+jobs:
+  verify-exponent-map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/angular-multiplicative-rank/sims/ExponentMap146.lean
+            problems/angular-multiplicative-rank/sims/check_exponent_map.py
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Exact rational exponent map
+        run: python3 problems/angular-multiplicative-rank/sims/check_exponent_map.py
+      - name: Strict Lean kernel check
+        run: |
+          set -euo pipefail
+          cd problems/angular-multiplicative-rank/sims/
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ExponentMap146.olean ExponentMap146.lean | tee lean-audit.txt
+          LEAN_PATH=. leanchecker ExponentMap146
+          ! grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' lean-audit.txt
+
+  verify-archimedean-height-budget:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout this research revision
+        uses: actions/checkout@v4
+        with:
+          path: sniper
+          persist-credentials: false
+      - name: Checkout source Lean formalization
+        uses: actions/checkout@v4
+        with:
+          repository: Lzp88/dot-product-three-quarters
+          path: source
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Get mathlib cache
+        working-directory: source/lean
+        run: lake exe cache get
+      - name: Build source formalization
+        working-directory: source/lean
+        run: lake build
+      - name: Compile Agent 146 archimedean height lemma
+        working-directory: source/lean
+        run: |
+          cp ../../sniper/problems/angular-multiplicative-rank/sims/AlgebraicHeightBound146.lean AngularRank/
+          lake env lean AngularRank/AlgebraicHeightBound146.lean
