@@ -73,7 +73,7 @@ Minkowski's second theorem gives \(\det L\asymp_k st\) for the successive minima
 
 This gives a precise dichotomy for rank-two active lattices:
 
-- If \(t>h/4\), the problem lies in the high-\(V\) region where Agent 119's fixed-deficit scale lock and restricted-ear-pencil estimates are the relevant tools.
+- If \(t>h/2\), the problem lies in the high-\(V\) region where Agent 119's fixed-deficit scale lock and restricted-ear-pencil estimates are the relevant tools.
 - If \(t\leq h/2\), the active primitive fan is not a bounded exceptional list: its size is forced to be of order \(h^2/(st)\), and its product with the sumset cardinality is of order \(h^4\).
 
 The primitive-fan estimate is uniform over all rank-two subspaces of \(M_k\), with constants depending only on \(k\). The coprime-rectangle argument itself works for any rank-two lattice norm with a successive-minimum basis. The cardinality product (3) uses Agent 55's rank-two quotient/fiber theorem.
