@@ -1,0 +1,43 @@
+name: Agent20 Roman two-color star correction
+on:
+  push:
+    branches:
+      - ci/agent20
+    paths:
+      - '.github/workflows/agent20-roman-star-correction.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/chen-delta-complement-domination/sims/RomanDiscount20.lean'
+      - 'problems/chen-delta-complement-domination/sims/roman_stars20.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/chen-delta-complement-domination/sims/
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Confirm exact source and exhaustive graph-partition test
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/chen-delta-complement-domination/sims/
+          test "$(git hash-object RomanDiscount20.lean)" = 5b1c6bae5587c74c7731d444897d2534e903a1d3
+          test "$(git hash-object roman_stars20.py)" = b2f6362744d35466d53dad045f066f1aa5dcc488
+          python3 roman_stars20.py
+      - name: Strict Lean proof check
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/chen-delta-complement-domination/sims/
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o RomanDiscount20.olean RomanDiscount20.lean
+      - name: Separate kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/chen-delta-complement-domination/sims/
+          LEAN_PATH="$PWD" leanchecker --verbose RomanDiscount20
