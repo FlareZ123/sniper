@@ -44,7 +44,7 @@ Hex masks, bit g denotes type g. The eight nontrivial rows (all other rows empty
 |017f7f3c|1|
 |035ffff8|1|
 
-The scanner prints the complete masks. Second CI push source 3b9e1e7a04cce9da614e20af6fb276fa99832b81, remote run receipt pending at checkpoint. First census passed [run 49450929385](https://github.com/FlareZ123/sniper/actions/runs/49450929385), head 79d0e1d20b12bd21841080b1729d5c7c63db2c1b, job 152223905768. Logs confirm total 67108864 labelled supports and residual orbit counts.
+The scanner prints the complete masks. Second CI push source 3b9e1e7a04cce9da614e20af6fb276fa99832b81, [run 49452905981](https://github.com/FlareZ123/sniper/actions/runs/49452905981) PASS, exact totals confirmed in job 152230544020. First census passed [run 49450929385](https://github.com/FlareZ123/sniper/actions/runs/49450929385), head 79d0e1d20b12bd21841080b1729d5c7c63db2c1b, job 152223905768. Logs confirm total 67108864 labelled supports and residual orbit counts.
 
 ## 3. Exact compressed atom parametrization for k=9
 
