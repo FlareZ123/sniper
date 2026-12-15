@@ -1,0 +1,34 @@
+name: Agent93 guarded research checkpoint (push only)
+run-name: Agent93 publish 37e9745e515d18463265996afc54038b701ce036
+on:
+  push:
+    branches: [ci/agent93]
+    paths: ['.github/workflows/agent93-publish-prepared.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent93'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '37e9745e515d18463265996afc54038b701ce036'
+          AGENT: 'agent93'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent93-d18-fallback-2026-12-15T00:25:28.090Z-moment-birch-5c7e'
+          CLAIMED_AT: '2026-12-15T00:25:28.090Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/random-sumset-fringe-tail/im-results/independent-jkmy-laurent-review-agent71.md":"cc9c8b5494f7469336214ad671ede6f138512e73","problems/random-sumset-fringe-tail/sims/finite_moments.py":"494998495f180a54bd242d5ec55c201f7a590968","problems/random-sumset-fringe-tail/im-results/finite-moment-poles-agent12.md":"d42416e2481ed14dcdc3978dca64fdc17ea08eb9","agents/agent93/.lease.json":"10c7e57a36e580fb74b016f60ea58762aab10d78"}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
