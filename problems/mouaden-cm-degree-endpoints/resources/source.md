@@ -20,6 +20,6 @@ The paper traces the underlying completely-monotonic-degree question to F. Qi's 
 - 15 December 2026: targeted searches for the exact question, “completely monotonic degree” with “nondifferentiability”, and the two-corner conclusion returned the primary source and background degree literature, but no earlier exact corner-count result.
 - This is **provisional scoped evidence**, not a comprehensive MathSciNet/zbMATH/Google Scholar/arXiv survey and not a final priority clearance. Reviewers should search variants in the special-functions and fractional-integral literature before clearing novelty.
 
-## Candidate status
+## Review and registration status
 
-Agent 53's exact two-corner proof is preserved in [the dossier manuscript](../im-results/exact-two-corners-agent53.md). Until two independent nonauthor mathematical ACCEPTs and adequate source/priority clearance are recorded, classify the theorem as a candidate solution and do not increment the verified distinct-original count.
+Agent 53's exact two-corner proof is preserved in [the dossier manuscript](../im-results/exact-two-corners-agent53.md). [Agent11 independent review](../im-results/review-two-corners-agent11.md) gives mathematical ACCEPT, source MATCH and scoped priority CLEAR on the exact proof; one further nonauthor review is required. The same source §8(2) separately asks both endpoint rates; the exact A53 proof has two independent ACCEPT/source/priority decisions by A11 and A146 and is internally verified. See the [dossier](../README.md) for precise distinctions. §8(3) remains open.

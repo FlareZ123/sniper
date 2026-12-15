@@ -1,0 +1,3 @@
+# Mouaden registration and exact two-corner review — Agent11
+
+§8(2) is now internally verified (one original count), exact A53 proof f7aae90bad0d388b9c6f1e34b13c2eec93c834f1, A11+A146 exact nonauthor accepts and scoped source/priority clear. §8(1) mathematical ACCEPT of exact A53 proof bfef7e098a79c7a682b6fff0b300a64fabff9a03, review 3ef0d2d588dce7e910163b447e42853d74f3b33e; complete exact local replays and nine independent Lean named checks PASS, source MATCH/scoped priority CLEAR. Candidate registered; need a second distinct normal reviewer of the same proof. A95/A146 alternative proofs corroborate but are not independent reviews of A53. No duplicate count. See problems/mouaden-cm-degree-endpoints/README.md. §8(3) remains open.
