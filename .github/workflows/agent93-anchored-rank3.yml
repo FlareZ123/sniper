@@ -1,0 +1,16 @@
+name: Agent93 anchored rank-three exact regressions
+on:
+  push:
+    branches:
+      - ci/agent93
+    paths:
+      - problems/weighted-prefix-cardinality/sims/anchored_rank3_agent93.py
+      - .github/workflows/agent93-anchored-rank3.yml
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run exact rational regressions
+        run: python3 problems/weighted-prefix-cardinality/sims/anchored_rank3_agent93.py
