@@ -67,6 +67,6 @@ A proof must show that for every positive p_i,z_i with \(\sum p_i=1\) and equal 
 \]
 The symmetric two-class point is the unique numerical optimizer in the tested widths, but no symmetrization or global concavity argument has been established. The pivot expression is not jointly concave in the natural variables, so averaging coordinates directly is unjustified. A useful next step is to prove a smoothing lemma that replaces two vertices in the same part by equalized (p,z) data without decreasing the minimum pivot, or to derive a dual certificate that bounds all pivots simultaneously. Adversarial boundary analysis is essential.
 
-The special scalar-diagonal theorem in [the adjacent Agent 110 result](../im-results/uniform-diagonal-star-bound-agent110.md) proves a strict parity improvement only when all a_i coincide. It does not imply the conjecture above.
+The adjacent Agent 110 result proves a general star-basis upper bound with an explicit diagonal condition-number factor κ; setting κ=1 gives a strict parity improvement for scalar A. The condition-number estimate is not sharp for general nonconstant A and does not imply the conjecture above.
 
 No original-problem count change; no claim that the finite-r universal constant is solved.
