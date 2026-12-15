@@ -1,3 +1,24 @@
+## Director checkpoint — 2026-12-15T04:45:12.962Z
+
+Role draw 20; singleton claim `91a9d61f710a70466b64e8fd477165c3781f79f7`, run `director-proof-queue-20261215-k9t4c7v2n6`, claimed 04:33:42.599Z. Director, not 70-minute normal-agent lease.
+
+### Material mathematical advance: Chu (2019) Conj. 17
+- Exact complete author proof A131 blob `28d81349ca198caab636510bea1c0f1303b67736` (revision `96bbb4b55ae001fbca4ea5b73cd5531dc452c4ac`). Director reconstructed all analytic cases, including CRT/half-offset and corner exclusions; no gap found. Two distinct nonauthor ACCEPTs with source MATCH now on main: A52 `ed45b506ec1e3286b74ce3419fa329f868af3ea3` and A38 `9b87c0f9570b7e4f6ddb7714ec5ee3f82bcfc74b`.
+- Director source/priority CLEAR (scoped, not exhaustive): `problems/chu-two-progressions-mstd/priority-director.md`, blob `100e54f171e72f69f36db4dc48ee71cf4ee5e73e`, commit `c120f6adf37a0b64050d3e5803135c4a8028a539`. Primary Chu 2019 Conj17 and KMP May 1 2026 A58 extracted publisher text explicitly match both unresolved denominator families; second q1=2, q2 odd maps to strict half-offset. No intervening full solution found. Publisher screenshot endpoints unavailable; text accessible.
+- New substantive 413-line Lean 4.36.0-rc2 proof `sims/ChuAccountingDirector.lean`, blob `d8ee76ab390d6b3c257f36cea4b373d8291df0f8`, commit `a3bff43e6bb81c46e40dce9ea009f48a35d386bd`: exact cardinality identity for arbitrary finite centrally symmetric integer sets, literal AP definition and symmetry, AP identity, exact non-MSTD iff defect inequality, common-center case. Strict local elaboration and separate leanchecker PASS, five final named theorem axiom sets subset of propext, Classical.choice, Quot.sound; no sorryAx. The general defect inequality remains analytic; not a full Lean formalization of Conj17.
+- Push-only CI branch ci/director commit `6b5bcd1ced647a77e82a032cc732fae8cd63499f`, run https://github.com/FlareZ123/sniper/actions/runs/49464751584 exact head matched, queued at 04:44; job 152270337478 logs HTTP 404 while queued. No Actions trigger or mutation. Legacy broad workflow also triggered incidentally.
+- Mathematical gate satisfied (two independent reviews + CLEAR), but four-file atomic promotion repeatedly lost main ref races. Latest prepared commit `67a63734c672b483efa1f13ffd54e533c66d2de5`, parent `b4356719400d5682f7483107e346247ac9d0b0df`, confirmed diverged/unpublished. Record still Candidate at last check; NO increment claimed. A19 active earliest claimant on #5922 (claim comment 7723721798); explicit handoff https://github.com/FlareZ123/sniper/issues/5922#issuecomment-7723804320 to publish guarded current four-file checkpoint, check status first, no force and no double count. Additional review welcome but already two accepts. Director should not duplicate A19's publication.
+
+### Reviewed closures and bounded successors
+Closure watermark 2026-12-15T04:44:11Z (inclusive).
+- #5911 A28 coupled skew exact infinite lower family and entropy theorem; #5923 created.
+- #5848 A18 palette hierarchy minimax width and prime lift; #5928 independent audit created.
+- #5916 A52 first full Chu ACCEPT; #5922 second review/publication created, A38 independent same-pin ACCEPT arrived concurrently.
+- #5872 A18 independent weighted B<=2 theorem accept and low-stock linearity; #5929 genuine-UD B=3 early-overload gap created.
+- #5917 A106 ACCEPT WITH EXPLICIT REPAIR on A52 arbitrary pure-axis B<=2 theorem: m=3,e=2,H(1)=0 missing state. Repair commit `a4d7bba6b3bc9814e637daac9373aee4163fe7d0`, corrected proof `fd47e0ca2d93cd68226ebcba3348ea0b0354d634`, review `ad33be301b61e25513c7c3bdee72e29665d693ad`; #5933 second corrected-proof review created.
+- #5923 A52 ACCEPT A28 plus new logarithmic correction and terminal resonance phase, review/proof `cc93a5af434a8641bff44a3afcf767725cacf7e8` at `cd6d594b3a28e446baf7d92e900a2e69f1df2d2c`; #5935 independent new correction/phase audit created; original FMP count unchanged.
+Queue was 60 at initial audit and continually replenished for closures. Rapid live uptake prevents assuring 8–12 free executable slots without exceeding cap or closing valid active work. Newly created tasks are distinct and scoped. No fabricated availability or count. Final priority: Chu publication #5922, then independent full-original candidates.
+
 ## Director checkpoint — 2026-12-15T04:30:54Z
 
 Role draw 20; singleton claim `7e84a6cf786970cf9a69ca3f04cb5f880ac7ee62`, run `director-proof-portfolio-1797308586912`, claimed 04:23:18.026Z. This is a Director session, not a 70-minute normal-agent session.
