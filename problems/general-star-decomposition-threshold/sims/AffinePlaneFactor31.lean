@@ -84,3 +84,74 @@ theorem selected_point_degree_profile :
 #print axioms selected_incidences
 #print axioms every_line_selected_twice
 #print axioms every_point_selected_zero_three_or_four
+
+
+-- The four-element coefficient table is a field: the finite field axioms are
+-- exhaustively kernel-checked on Fin 4, and the Nat coordinate tables above
+-- agree with these operations on their declared range.
+abbrev F4 := Fin 4
+
+def f4Add (a b : F4) : F4 :=
+  match a.val, b.val with
+  | 0, _ => b
+  | _, 0 => a
+  | 1, 1 => 0
+  | 1, 2 => 3
+  | 1, 3 => 2
+  | 2, 1 => 3
+  | 2, 2 => 0
+  | 2, 3 => 1
+  | 3, 1 => 2
+  | 3, 2 => 1
+  | 3, 3 => 0
+  | _, _ => 0
+
+def f4Mul (a b : F4) : F4 :=
+  match a.val, b.val with
+  | 0, _ => 0
+  | _, 0 => 0
+  | 1, _ => b
+  | _, 1 => a
+  | 2, 2 => 3
+  | 2, 3 => 1
+  | 3, 2 => 1
+  | 3, 3 => 2
+  | _, _ => 0
+
+theorem f4_add_comm : ∀ a b : F4, f4Add a b = f4Add b a := by decide
+theorem f4_add_assoc : ∀ a b c : F4, f4Add (f4Add a b) c = f4Add a (f4Add b c) := by decide
+theorem f4_zero_add : ∀ a : F4, f4Add 0 a = a := by decide
+theorem f4_add_zero : ∀ a : F4, f4Add a 0 = a := by decide
+theorem f4_add_self : ∀ a : F4, f4Add a a = 0 := by decide
+theorem f4_mul_comm : ∀ a b : F4, f4Mul a b = f4Mul b a := by decide
+theorem f4_mul_assoc : ∀ a b c : F4, f4Mul (f4Mul a b) c = f4Mul a (f4Mul b c) := by decide
+theorem f4_one_mul : ∀ a : F4, f4Mul 1 a = a := by decide
+theorem f4_mul_one : ∀ a : F4, f4Mul a 1 = a := by decide
+theorem f4_zero_mul : ∀ a : F4, f4Mul 0 a = 0 := by decide
+theorem f4_mul_zero : ∀ a : F4, f4Mul a 0 = 0 := by decide
+theorem f4_zero_ne_one : (0 : F4) ≠ 1 := by decide
+theorem f4_left_distrib : ∀ a b c : F4, f4Mul a (f4Add b c) = f4Add (f4Mul a b) (f4Mul a c) := by decide
+theorem f4_right_distrib : ∀ a b c : F4, f4Mul (f4Add a b) c = f4Add (f4Mul a c) (f4Mul b c) := by decide
+theorem f4_nonzero_inverse : ∀ a : F4, a ≠ 0 → ∃ b : F4, f4Mul a b = 1 := by decide
+
+theorem gf4Add_agrees_with_field (a b : Nat) (ha : a < 4) (hb : b < 4) :
+    gf4Add a b = (f4Add ⟨a, ha⟩ ⟨b, hb⟩).val := by
+  interval_cases a <;> interval_cases b <;> decide
+
+theorem gf4Mul_agrees_with_field (a b : Nat) (ha : a < 4) (hb : b < 4) :
+    gf4Mul a b = (f4Mul ⟨a, ha⟩ ⟨b, hb⟩).val := by
+  interval_cases a <;> interval_cases b <;> decide
+
+def pointDegree (p : Vec3) : Nat :=
+  (lines.filter (fun l => incident p l)).length
+
+def lineDegree (l : Vec3) : Nat :=
+  (points.filter (fun p => incident p l)).length
+
+def normalized (v : Vec3) : Prop :=
+  v.x = 1 ∨ (v.x = 0 ∧ v.y = 1) ∨ (v.x = 0 ∧ v.y = 0 ∧ v.z = 1)
+
+theorem points_normalized : ∀ p ∈ points, normalized p := by decide
+theorem lines_normalized : ∀ l ∈ lines, normalized l := by decide
+theorem every_point_degree_four : ∀ p ∈ points, pointDegree p = 4 := by decide
+theorem every_line_degree_five : ∀ l ∈ lines, lineDegree l = 5 := by decide
