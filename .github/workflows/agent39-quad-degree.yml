@@ -1,0 +1,35 @@
+name: Agent39 independent quadrangulation degree Lean check
+
+on:
+  push:
+    branches:
+      - ci/agent39
+    paths:
+      - 'problems/triangle-equal-perimeter-quadrilaterals/formal/QuadDegree39.lean'
+      - '.github/workflows/agent39-quad-degree.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and independent replay
+        run: |
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$RUNNER_TEMP/QuadDegree39.olean" "problems/triangle-equal-perimeter-quadrilaterals/formal/QuadDegree39.lean"
+          LEAN_PATH="$RUNNER_TEMP" leanchecker --verbose QuadDegree39
