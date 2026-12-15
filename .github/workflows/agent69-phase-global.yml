@@ -1,0 +1,66 @@
+name: Agent 69 complete upper-region phase diagram
+on:
+  push:
+    branches: [ci/agent69]
+    paths:
+      - '.github/workflows/agent69-phase-global.yml'
+      - 'problems/chaudhary-diethelm-hashemishahraki-first-zeros/formal/PhaseGlobal69.lean'
+      - 'problems/chaudhary-diethelm-hashemishahraki-first-zeros/formal/PhaseAlpha69.lean'
+      - 'problems/chaudhary-diethelm-hashemishahraki-first-zeros/sims/phase_alpha69.py'
+      - 'problems/chaudhary-diethelm-hashemishahraki-first-zeros/im-results/phase-global-beta-agent69.md'
+      - 'problems/chaudhary-diethelm-hashemishahraki-first-zeros/im-results/phase-global-alpha-agent69.md'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/chaudhary-diethelm-hashemishahraki-first-zeros
+      - name: Pinned diagnostics
+        shell: bash
+        run: |
+          set -euxo pipefail
+          p=problems/chaudhary-diethelm-hashemishahraki-first-zeros
+          test "$(git rev-parse HEAD:$p/im-results/phase-global-beta-agent69.md)" = 85c019681bb99b1c23d87cf150bdfa8480abd385
+          test "$(git rev-parse HEAD:$p/im-results/phase-global-alpha-agent69.md)" = 2fe73ced13107a05324460e6fa92c9a14af615da
+          test "$(git rev-parse HEAD:$p/formal/PhaseGlobal69.lean)" = 3d406daa7a59d3ef2bad3c077ef04cb295277ef4
+          test "$(git rev-parse HEAD:$p/formal/PhaseAlpha69.lean)" = 93d28312f73c48f776239996d894e85e3d359b20
+          test "$(git rev-parse HEAD:$p/sims/phase_alpha69.py)" = 84457e99711b9bf2b3013fe051cdf0d431e6001d
+          python -m pip install scipy==1.17.0
+          OPENBLAS_NUM_THREADS=1 python -u "$p/sims/phase_alpha69.py"
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel-check thirteen rational statements
+        shell: bash
+        run: |
+          set -euxo pipefail
+          p=problems/chaudhary-diethelm-hashemishahraki-first-zeros/formal
+          lean --trust=0 --error=hasSorry -DwarningAsError=true "$p/PhaseGlobal69.lean" | tee global.log
+          lean --trust=0 --error=hasSorry -DwarningAsError=true "$p/PhaseAlpha69.lean" | tee alpha.log
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          allowed={"propext","Classical.choice","Quot.sound"}
+          for path,count in [("global.log",8),("alpha.log",5)]:
+              reports=[line for line in Path(path).read_text().splitlines() if "depends on axioms:" in line or "does not depend on any axioms" in line]
+              assert len(reports)==count,reports
+              for line in reports:
+                  m=re.search(r"depends on axioms: \[(.*?)\]",line)
+                  if m: assert set(x.strip() for x in m[1].split(",") if x.strip())<=allowed,line
+          print("Thirteen kernel-checked scalar inequalities; standard axioms only")
+          PY
