@@ -12,7 +12,7 @@ Both associated undirected Cayley graphs admit a finite multiset of Hamilton pat
 
 ## Why these are the two minimal types
 
-A4 has three involutions, forming its normal Klein four subgroup, and four inverse pairs of 3-cycles. A set of involutions alone cannot generate A4. Any involution together with any 3-cycle generates A4: a subgroup containing elements of orders two and three cannot be one of the proper subgroups of A4. If a generating inverse-closed set contains only 3-cycles, it must contain two distinct inverse pairs; any two distinct 3-cycle subgroups generate A4. Conjugation by A4 is transitive on the three involutions, on the four 3-cycle subgroups, and on unordered pairs of distinct 3-cycle subgroups. Hence the two displayed forms represent all inclusion-minimal inverse-closed generating sets.
+A4 has three involutions, forming its normal Klein four subgroup, and four inverse pairs of 3-cycles. A set of involutions alone cannot generate A4. Any involution together with any 3-cycle generates A4: a subgroup containing elements of orders two and three cannot be one of the proper subgroups of A4. If a generating inverse-closed set contains only 3-cycles, it must contain two distinct inverse pairs; any two distinct 3-cycle subgroups generate A4. Conjugation by A4 is transitive on the three involutions, on the four 3-cycle subgroups, and on unordered pairs of distinct 3-cycle subgroups. Hence the two displayed forms represent all inclusion-minimal inverse-closed generating sets. The replay enumerates all 127 nonempty inverse-closed subsets, identifies exactly 18 inclusion-minimal generating sets, and checks that conjugation partitions them into the two orbits of sizes 12 and 6.
 
 ## Type I: one involution and one 3-cycle pair
 
@@ -41,7 +41,7 @@ Both edge orbits have size 12 and trivial stabilizer. The base paths contribute 
 ## Verification
 
 - Lean kernel certificate: ../sims/A4FairTraversal43.lean. It checks the A4 multiplication table and its permutation-composition interpretation, the group laws, that the 12 indexed permutations are distinct and even, both exact graph edge lists, all 36 Type-I and all 24 Type-II translated Hamilton paths, and exact edge multiplicities 22 and 11.
-- Independent Python replay: ../sims/a4_fair_traversal_agent43.py. It reconstructs A4 directly as even permutations and checks both constructions using exact integer arithmetic.
+- Independent Python replay: ../sims/a4_fair_traversal_agent43.py. It reconstructs A4 directly as even permutations, checks both constructions using exact integer arithmetic, and exhaustively classifies all 127 nonempty inverse-closed generating subsets.
 
 The local Lean 4.36.0-rc2 check passes with --trust=0 --error=hasSorry -DwarningAsError=true. The reported dependencies are standard Lean axioms (propext, Classical.choice, Quot.sound); the edge multiplicity theorems report only propext. The Python replay passes.
 
