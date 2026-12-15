@@ -229,10 +229,9 @@ def literal_rows(n, den, wv, fv, budget, nine_min, lower9,
 
 
 def signed_price_cuts(rows):
-    """Apply Agent51's exact MIN/MAX signed-price capacities row by row."""
+    """Apply Agent51's localized and MIN/MAX signed-price capacities."""
     import four_nine_two_counts51 as cert
     forced_band = set(cert.forced)
-    low_cap = cert.low
     price_indices = ((2, -1), (3, 1))
     tariffs = {}
     base_caps = {}
@@ -241,13 +240,13 @@ def signed_price_cuts(rows):
                 max(0, cert.best[j][d] + sign * cert.S * (d >= 501))
                 for d in range(223, 630))
         tariffs[j] = t
-        base_caps[j] = low_cap[j] + t
+        base_caps[j] = cert.low[j] + t
 
     def low_top(j, d, count):
         return sum(sorted((cert.best[j][e] for e in range(201, 223) if e != d),
                           reverse=True)[:count])
 
-    def row_passes(row):
+    def row_passes_signed(row):
         a, d, k, points, slack = row
         for H in (93, 94):
             good = True
@@ -268,7 +267,7 @@ def signed_price_cuts(rows):
                 return True
         return False
 
-    price_forced = []
+    signed_forced = []
     for d in range(201, 630):
         if d in forced_band:
             continue
@@ -289,19 +288,62 @@ def signed_price_cuts(rows):
                 can_omit = True
                 break
         if not can_omit:
-            price_forced.append(d)
+            signed_forced.append(d)
 
-    filtered = [row for row in rows if row_passes(row)]
+    # A third, H-independent certificate uses Agent51's localized W1 maxima.
+    # Low-band row contributions are shifted by exactly DEN per 9-hit row.
+    loc = cert.localized
+    loc_low = sum(sorted((loc[d] for d in range(201, 223)), reverse=True)[:4])
+    loc_t = sum(loc[d] if d in forced_band else max(0, loc[d])
+                for d in range(223, 630))
+    loc_base = loc_low + loc_t
+    loc_lhs = cert.P[1] - 4 * cert.DEN
+
+    def loc_top(d, count):
+        return sum(sorted((loc[e] for e in range(201, 223) if e != d),
+                          reverse=True)[:count])
+
+    def row_passes_localized(row):
+        a, d, k, points, slack = row
+        actual = sum(cert.W[1][x - 1] for x in points)
+        if d <= 222:
+            actual -= cert.DEN
+            cap = loc_t + actual + loc_top(d, 3 if k == 9 else 4)
+        elif d in forced_band:
+            cap = loc_base - loc[d] + actual
+        else:
+            cap = loc_base - max(0, loc[d]) + actual
+        return loc_lhs <= cap
+
+    localized_forced = []
+    for d in range(201, 630):
+        if d in forced_band:
+            continue
+        if d <= 222:
+            cap = loc_t + loc_top(d, 4)
+        else:
+            cap = loc_base - max(0, loc[d])
+        if loc_lhs > cap:
+            localized_forced.append(d)
+
+    localized_rows = [row for row in rows if row_passes_localized(row)]
+    filtered = [row for row in localized_rows if row_passes_signed(row)]
+    price_forced = sorted(set(signed_forced) | set(localized_forced))
     receipt = {
         "input_rows": len(rows),
-        "price_surviving_rows": len(filtered),
-        "price_pruned_rows": len(rows) - len(filtered),
+        "localized_surviving_rows": len(localized_rows),
+        "localized_pruned_rows": len(rows) - len(localized_rows),
+        "signed_price_surviving_rows": len(filtered),
+        "signed_price_pruned_rows": len(localized_rows) - len(filtered),
+        "localized_forced_moduli": localized_forced,
+        "signed_forced_moduli": signed_forced,
         "price_forced_moduli": price_forced,
         "price_capacity": {
             "P_min": cert.P[2], "P_max": cert.P[3],
-            "low_min": low_cap[2], "low_max": low_cap[3],
+            "low_min": cert.low[2], "low_max": cert.low[3],
             "T_min": tariffs[2], "T_max": tariffs[3],
-            "H_range": [93, 94],
+            "localized_lhs": loc_lhs, "localized_low": loc_low,
+            "localized_T": loc_t, "H_range": [93, 94],
         },
     }
     return filtered, price_forced, receipt
