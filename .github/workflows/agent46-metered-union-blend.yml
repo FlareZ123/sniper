@@ -1,0 +1,58 @@
+name: Agent46 additive union projection certificates
+on:
+  push:
+    branches: [ci/agent46]
+    paths:
+      - '.github/workflows/agent46-metered-union-blend.yml'
+      - 'problems/metered-permutation-invariance/sims/parking_union_blend_agent46.cpp'
+      - 'problems/metered-permutation-invariance/sims/verify_union_blend_agent46.py'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          cd problems/metered-permutation-invariance/sims/
+          g++ -O3 -march=native -fopenmp -std=c++17 -DORACLE parking_union_blend_agent46.cpp -o /tmp/oracle
+          export OMP_NUM_THREADS=2
+          for s in 1 -1; do
+            /tmp/oracle 7 5 5 1 0 0 1 "$s" 30 0 1000 | tee /tmp/oracle-$s.log
+            python verify_union_blend_agent46.py /tmp/oracle-$s.log
+            grep -q 'feasible 1' /tmp/oracle-$s.log
+            for cfg in '9 4 5 2 0 0 2' '8 4 7 1 2 2 1' '9 5 6 2 1 1 2'; do
+              /tmp/oracle $cfg "$s" 8 0 1000 | tee /tmp/check-$s.log
+              python verify_union_blend_agent46.py /tmp/check-$s.log
+            done
+          done
+  bounds:
+    needs: oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {side: lower, t: 10, L: 12, sign: 1}
+          - {side: upper, t: 11, L: 11, sign: -1}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          cd problems/metered-permutation-invariance/sims/
+          g++ -O3 -march=native -fopenmp -std=c++17 parking_union_blend_agent46.cpp -o /tmp/blend
+          OMP_NUM_THREADS=4 /tmp/blend 19 ${{ matrix.t }} ${{ matrix.L }} 4 2 2 4 ${{ matrix.sign }} 30 316 1 | tee /tmp/${{ matrix.side }}.log
+          python verify_union_blend_agent46.py /tmp/${{ matrix.side }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.side }}-union
+          path: /tmp/${{ matrix.side }}.log
