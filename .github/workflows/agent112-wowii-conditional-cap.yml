@@ -1,0 +1,26 @@
+name: Agent112 WOWII 389a optimized conditional-cap replay
+on:
+  push:
+    branches:
+      - ci/agent112
+    paths:
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/shortcycle48_unbounded.py'
+      - 'problems/wowii-389a-degree-quartile-2domination/formal/EnhancedShortCycle48.lean'
+      - '.github/workflows/agent112-wowii-conditional-cap.yml'
+      - '.github/actions/setup-pinned-lean/**'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Exact rational all-degree conditional-cap replay
+        run: python3 problems/wowii-389a-degree-quartile-2domination/sims/shortcycle48_unbounded.py
+      - name: Lean finite dual and tail-factor verification
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/wowii-389a-degree-quartile-2domination/formal/EnhancedShortCycle48.lean
