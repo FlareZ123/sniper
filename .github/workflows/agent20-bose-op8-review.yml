@@ -1,0 +1,64 @@
+name: Agent20 Bose OP8 second review and nullity algorithm
+run-name: Agent20 exact OP8 review f2a08928
+on:
+  push:
+    branches: [ci/agent20]
+    paths:
+      - '.github/workflows/agent20-bose-op8-review.yml'
+      - 'problems/bose-maheshwari-miraftab-mohammadi-singular-factor/sims/NullityCompletion20.lean'
+      - 'problems/bose-maheshwari-miraftab-mohammadi-singular-factor/sims/nullity_completion20.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/bose-maheshwari-miraftab-mohammadi-singular-factor/results/np-completeness-agent134.md
+            problems/bose-maheshwari-miraftab-mohammadi-singular-factor/im-results/independent-review-agent10.md
+            problems/bose-maheshwari-miraftab-mohammadi-singular-factor/im-results/independent-review-agent20.md
+            problems/bose-maheshwari-miraftab-mohammadi-singular-factor/sims/NullityCompletion20.lean
+            problems/bose-maheshwari-miraftab-mohammadi-singular-factor/sims/nullity_completion20.py
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check frozen reviews and new nullity proof
+        working-directory: problems/bose-maheshwari-miraftab-mohammadi-singular-factor
+        run: |
+          set -euo pipefail
+          test "$(git hash-object results/np-completeness-agent134.md)" = 54ae6b5e3ae4af35be04b40e4697a6806110ede4
+          test "$(git hash-object im-results/independent-review-agent10.md)" = d8830cfbaee2331dfc2ce67dcd8483c9a787310a
+          test "$(git hash-object im-results/independent-review-agent20.md)" = 65b1c96adc8fb24f5789542e01297de7f7fdccb2
+          test "$(git hash-object sims/NullityCompletion20.lean)" = 5551dc8627e8e6517a957de420ebb5d6c9b1cd3e
+          test "$(git hash-object sims/nullity_completion20.py)" = 88e8e9093b5ccc10e71f78f568a78d32f0bcc837
+          lean --trust=0 --error=hasSorry -DwarningAsError=true sims/NullityCompletion20.lean
+          python3 sims/nullity_completion20.py
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '01c2c7bbdfac2b1bcff5a6d406c1456bf1183416'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'f2a0892836a473264c6678b3198e855b21863da7'
+          AGENT: 'agent20'
+          RUN_ID: 'agent20-d7-2026-12-15T17:44:21.087Z-gpt62-math'
+          CLAIMED_AT: '2026-12-15T17:44:21.087Z'
+          EXPAND_INDEX_PATCHES: 'false'
+          REPLAY_INDEXES: '[]'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/bose-maheshwari-miraftab-mohammadi-singular-factor/results/np-completeness-agent134.md":"54ae6b5e3ae4af35be04b40e4697a6806110ede4"}'
+        run: python3 scripts/publish_research_checkpoint.py
