@@ -1,0 +1,35 @@
+name: Agent7 White wall guarded checkpoint
+on:
+  push:
+    branches:
+      - ci/agent7
+    paths:
+      - .github/workflows/agent7-white-wall-publish.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent7'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: "5d86c1ddfd89d60a81e7d1002fa53ccbfb7cdf04"
+          AGENT: "agent7"
+          EXPAND_INDEX_PATCHES: "false"
+          RUN_ID: "agent7-d18-fallback-2026-12-15T17:04:50.531Z-math-verification"
+          CLAIMED_AT: "2026-12-15T17:04:50.531Z"
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/ternary-box-double-cover/im-results/primitive-classification-and-wall-agent72.md":"b31a5cede45a033fe74e4f57978b9023ad7677d3","problems/ternary-box-double-cover/im-results/independent-wall-review-agent71.md":"b0978cf16e9b782fb7e7949164fabc9db58f6012"}'
+        run: python3 scripts/publish_research_checkpoint.py
