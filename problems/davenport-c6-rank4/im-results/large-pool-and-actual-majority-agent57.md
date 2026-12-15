@@ -128,4 +128,24 @@ When p>=3k+6, the multiset matching formula therefore gives at least p-k-2 ident
 
 **Extra capacity reduction in a same-row or good cross-row triple (and the full row).** For same-row E=(4,5,6), choose all four extras (8,9,10,11), shift any positive marked mass by -1, and all other marked shifts 0. For a good cross-row triple E=(4,8,12), the four extras for the deficit at 4,8,12 are respectively (5,9,10,11), (5,6,7,9), (5,6,7,13). All full gaps are nonnegative and all equality flips avoid E (finite check below). The same whole-row profile applies to E=(4,5,6,7). If a_g>0 in any of these shapes, choosing g for the deficit gives p-1<=sum a_i-1, by the virtual-slot proof with one fewer slot; such g exists since sum a_i>=p-1. Thus **sum d_i<=k**. At k=1, all common-dominated types together have at most one noncommon actual position; every active type except possibly one is projection-pure. At most one active fiber has d_i=1, which either has m_i=1 and arbitrary three projections, or has m_i>=2 and all but one projection equal and nonzero. This is a substantial restriction even where a complete mass-(p+1) exclusion is not yet available.
 
-These are uniform analytic reductions and do not claim a new original problem solution. The full row at larger mass still lacks the same sharp pair-concentration input; its improved capacity and individual mass cap do apply.
+These are uniform analytic reductions and do not claim a new original problem solution. The full row at larger mass has the slightly weaker concentration of Part 5, as well as improved capacity and individual mass cap.
+
+## 5. Whole-row concentration with one extra minority allowance
+
+For a full row E=(4,5,6,7), there is also a uniform, slightly weaker concentration: if p>=3k+8, any pairing has at least p-k-3 equal nonzero pair projections, and the same dominant value is independent of the pairing. Thus sum min(m_i,r_i)<=2k+3. The cap sum d_i<=k from Part 4 remains available.
+
+Suppose g=2k+4 disjoint groups of two unequal pair-block projections exist. Use the same weighted omissions as A21. With a two-extra profile Q, the pair-factor order for degree k+2 is at least p+k+g-3(k+2)=p-2. Every term with a singleton variable or positive gap already has order >=p+1, so only pure pair monomials at tied words require order two from singleton weights.
+
+Choose Q=(8,12+i), i=0,1,2,3. Their tied restriction masks on E, in the displayed order of coordinates, are respectively
+
+    {0,6,10,12}, {0,5,9,12}, {0,3,9,10}, {0,3,5,6}.
+
+In particular each annihilates both the full singleton mask and the ith unit singleton mask. All gaps are nonnegative (literal sixteen-word check). Let b_i be singleton projections and T=sum b_i. The full endpoint sign in the omission sum is (-1)^(k+p+k+g)=-1, so choose complement-odd singleton weights with c_empty=1 and c_full=-1. For the chosen profile put additional weights lambda,-lambda on singleton selections e_i and complement e_i, and zero elsewhere. At every tied word the singleton weighted generating function is
+
+    (1-X^T) + lambda*(X^b_i-X^(T-b_i)).
+
+It has constant coefficient zero and linear coefficient -T+lambda*(2b_i-T). If T=0 use lambda=0; otherwise some i satisfies 2b_i!=T (all four equalities would give T=2T), and take lambda=T/(2b_i-T). Thus its order is at least two. The entire group-algebra sum vanishes, but its X^0 coefficient is twice the nonzero product of omission-weight sums. Contradiction.
+
+The matching formula now gives largest multiplicity >=p-k-3, and this value is nonzero by the degree-(k+2) pair-only delta obstruction. For transpositions within a fiber, the old surviving plus new dominant multiplicities are >=2p-2k-8; if p>3k+8 this exceeds p+k. At equality p=3k+8, a switch of the singleton slot changes at most one pair and is also impossible. A switch of two pair slots would have to change two old dominant sums t into two new dominant sums t' (the counting inequality is then tight). Their total is preserved by the switch, giving 2t=2t', impossible. Hence a fixed actual majority exists also at equality. Apply the same actual-position matching argument of Part 2.
+
+There are now at most 2k+3 minority pairs in any pairing. The common-pair pool construction with q=sum floor(r_i/2)<=2k+3, splitting when q<=k, leaves N=p-C common pairs with C<=k+3, and at most 4k+10 actual residual bits. For k=1 this is 14 bits, and the stronger sum d_i<=1 gives at most five noncommon scalar parameters. The independent [row purity and scalar-moment theorem](row-mass-p1-purity-and-moment-agent57.md) at k=1 is substantially stronger: all active types are pure and the weighted scalar sum and the singleton scalar sum both vanish; in the all-active full row the mass p+1 is excluded outright. Thus the remaining whole-row inactive terminal only needs pure small-mass types and at most one free scalar parameter after the two moment equations.
