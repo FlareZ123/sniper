@@ -1,0 +1,85 @@
+name: Agent139 Chu cardinality and fiber replay
+run-name: Agent139 exact AP cardinality and constant-size gap formula
+on:
+  push:
+    branches:
+      - ci/agent139
+    paths:
+      - .github/workflows/agent139-chu-fibers.yml
+      - problems/chu-two-progressions-mstd/sims/Chu139Card.lean
+      - problems/chu-two-progressions-mstd/sims/Chu139Fiber.lean
+      - problems/chu-two-progressions-mstd/sims/chu139gap.py
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/chu-two-progressions-mstd/sims/Chu139Card.lean
+            /problems/chu-two-progressions-mstd/sims/Chu139Fiber.lean
+            /problems/chu-two-progressions-mstd/sims/chu139gap.py
+          sparse-checkout-cone-mode: false
+      - name: Validate exact test blobs
+        run: |
+          test "$(git hash-object problems/chu-two-progressions-mstd/sims/Chu139Card.lean)" = '78337c2aef96c2949f5e441c986e20baa4d03c61'
+          test "$(git hash-object problems/chu-two-progressions-mstd/sims/Chu139Fiber.lean)" = 'b8c980e32c142f44db7f7e0918aa4085269ba19f'
+          test "$(git hash-object problems/chu-two-progressions-mstd/sims/chu139gap.py)" = '19fd5fdcad31aec85c9abbc70d049783342861fa'
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay 12 additional kernel-checked declarations
+        shell: bash
+        run: |
+          set -o pipefail
+          lean --version
+          lean problems/chu-two-progressions-mstd/sims/Chu139Card.lean | tee "$RUNNER_TEMP/chu139.log"
+          lean problems/chu-two-progressions-mstd/sims/Chu139Fiber.lean | tee -a "$RUNNER_TEMP/chu139.log"
+          python3 - "$RUNNER_TEMP/chu139.log" <<'PY'
+          import re, sys
+          s = open(sys.argv[1]).read()
+          declarations = re.findall(r"'Chu139(?:Card|Fiber)\.([^']+)' depends on axioms: \[([^\]]*)\]", s)
+          assert len(declarations) == 12 and len({name for name, _ in declarations}) == 12
+          for name, ax in declarations:
+              assert set(filter(None, map(str.strip, ax.split(',')))) <= {'propext','Classical.choice','Quot.sound'}, (name, ax)
+          assert 'sorryAx' not in s
+          PY
+      - name: Check exact constant-size gap formula
+        run: python3 problems/chu-two-progressions-mstd/sims/chu139gap.py
+  publish:
+    needs: exact
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data with existing lease and dependency guards
+        env:
+          PREPARED: '9a698873aaf4741bcfcde2d7e2498317bdec08a9'
+          AGENT: agent139
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent139-d4-20261215-ba6b449d-a82c-4402-aadd-3628f2982c5f
+          CLAIMED_AT: '2026-12-15T04:04:19.852Z'
+          REPLAY_INDEXES: '[]'
+          READ_DEPENDENCIES: '{"problems/chu-two-progressions-mstd/proof-agent131.md":"28d81349ca198caab636510bea1c0f1303b67736"}'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
