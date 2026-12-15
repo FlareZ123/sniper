@@ -78,6 +78,18 @@ def reach(G, starts):
     return seen
 
 
+def witness_path(G, start, target):
+    parent={start:None}; q=[start]
+    for x in q:
+        if x==target: break
+        for y in G[x]:
+            if y not in parent: parent[y]=x; q.append(y)
+    if target not in parent: return None
+    path=[]; x=target
+    while x is not None: path.append(x); x=parent[x]
+    return path[::-1]
+
+
 def strong(G):
     if not G: return False
     x=next(iter(G))
@@ -219,7 +231,13 @@ def main():
     parent=substitute(Q,children)
     assert len(literal_graph(parent,3))==116 and strong(literal_graph(parent,3))
     assert criterion(Q,children,3)
-    print('anchorless-child strong parent PASS',flush=True)
+    H=count_graph(Q,[alpha(T) for T in children],3)
+    F=fiber_graph(set(H),H,anchorless,2)
+    assert len(H)==9 and len(F)==40 and strong(F)
+    start=((1,2,0),0); target=((0,0,3),7)
+    assert witness_path(F,start,target)==[start,((0,3,0),0),((0,2,1),1),((0,1,2),3),target]
+    assert witness_path(F,target,start)==[target,((1,0,2),6),((2,0,1),4),((3,0,0),0),((2,1,0),0),start]
+    print('anchorless-child strong parent PASS; 9 count nodes; 40-state strong fiber; explicit paths to/from local anchorless state',flush=True)
     rng=Random(1516078)
     rich=catalog(1)+catalog(2)+catalog(3)+[nonpure,anchorless]
     for _ in range(120):
