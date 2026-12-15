@@ -1,0 +1,33 @@
+name: Agent80 frozen palette exact horizon
+on:
+  push:
+    branches: [ci/agent80]
+    paths:
+      - 'problems/online-abelian-thue-game/sims/abelian_frozen80.cpp'
+      - '.github/workflows/agent80-abelian-frozen-search.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/online-abelian-thue-game/sims/abelian_frozen80.cpp
+          sparse-checkout-cone-mode: false
+      - name: Build exact solver and test against literal oracle
+        run: |
+          test "$(git hash-object 'problems/online-abelian-thue-game/sims/abelian_frozen80.cpp')" = 4846f2a699d8e38d5a669b3df6cac284dc07f464
+          g++ -O3 -march=native -std=c++17 -Wall -Wextra -Werror 'problems/online-abelian-thue-game/sims/abelian_frozen80.cpp' -o frozen80
+          ./frozen80 test
+          horizons=(0 2 3 5 7 11 15)
+          for q in 1 2 3 4 5 6; do
+            h=${horizons[$q]}
+            ./frozen80 "$q" "$((h-1))" 0 23 22 --no-known | grep 'survives=1'
+            ./frozen80 "$q" "$h" 0 23 22 --no-known | grep 'survives=0'
+          done
+      - name: Seven-letter frontier, total horizon 20 from exact three-color seed
+        run: |
+          timeout 40m ./frozen80 7 20 3 28 26 --quotient
