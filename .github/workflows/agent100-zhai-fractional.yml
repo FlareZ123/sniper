@@ -1,0 +1,61 @@
+name: Agent 100 Zhai fractional finite orbit independent review
+on:
+  push:
+    branches:
+      - ci/agent100
+    paths:
+      - '.github/workflows/agent100-zhai-fractional.yml'
+      - 'problems/zhai-asymptotic-density/sims/check_next_orbit100.py'
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/zhai-asymptotic-density/sims/check_next_orbit100.py
+          sparse-checkout-cone-mode: false
+      - name: Independent q+2 event envelope checks
+        run: python3 problems/zhai-asymptotic-density/sims/check_next_orbit100.py
+      - uses: actions/checkout@v4
+        with:
+          ref: 94b5d6c8764d0ff30adc1e7464f0cafcb82067be
+          path: pinned
+          persist-credentials: false
+          sparse-checkout: problems/zhai-asymptotic-density/sims
+      - name: Verify pinned checker and replay
+        working-directory: pinned
+        run: |
+          file=problems/zhai-asymptotic-density/sims/check_finite_orbit_fractional18.py
+          test "$(git hash-object "$file")" = 9478c629739985179f68c34e048d44be645b11ce
+          python3 "$file"
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 94b5d6c8764d0ff30adc1e7464f0cafcb82067be
+          persist-credentials: false
+          sparse-checkout: problems/zhai-asymptotic-density/sims
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict pinned Lean replay and axiom scope
+        run: |
+          file=problems/zhai-asymptotic-density/sims/FractionalOrbit18.lean
+          test "$(git hash-object "$file")" = 006c21565fb4e220b14762d876078f26916c9858
+          lean --version
+          lean --trust=0 --error=hasSorry "$file" | tee "$RUNNER_TEMP/lean.log"
+          test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$RUNNER_TEMP/lean.log")" = 17
+          ! grep -E 'sorryAx|unsafe' "$RUNNER_TEMP/lean.log"
