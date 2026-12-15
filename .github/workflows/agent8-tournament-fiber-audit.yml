@@ -1,0 +1,29 @@
+name: Agent8 tournament fiber criterion audit
+on:
+  push:
+    branches:
+      - ci/agent8
+    paths:
+      - 'agents/agent8/research/tournament-reconfiguration/verify_fiber_independent.py'
+      - 'agents/agent8/research/tournament-reconfiguration/FiberAudit8.lean'
+      - '.github/workflows/agent8-tournament-fiber-audit.yml'
+permissions:
+  contents: read
+jobs:
+  exact-fiber-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exhaustive and seeded literal-vs-fiber comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B agents/agent8/research/tournament-reconfiguration/verify_fiber_independent.py | tee "$RUNNER_TEMP/fiber-audit.txt"
+          grep -Eq '^PASS [0-9]+ fixed-size levels;' "$RUNNER_TEMP/fiber-audit.txt"
+          cat "$RUNNER_TEMP/fiber-audit.txt" >> "$GITHUB_STEP_SUMMARY"
