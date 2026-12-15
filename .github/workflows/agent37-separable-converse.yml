@@ -1,0 +1,67 @@
+name: Agent37 exact separable converse kernel replay
+on:
+  push:
+    branches: [ci/agent37]
+    paths:
+      - '.github/workflows/agent37-separable-converse.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/mcnamara-steingrimsson-diminution/im-results/DiminutionAgent3.lean'
+      - 'problems/mcnamara-steingrimsson-diminution/im-results/SeparableConverse37.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /.github/actions/setup-pinned-lean/action.yml
+            /problems/mcnamara-steingrimsson-diminution/im-results/DiminutionAgent3.lean
+            /problems/mcnamara-steingrimsson-diminution/im-results/SeparableConverse37.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Pin both sources, elaborate strictly, and replay both kernels
+        working-directory: problems/mcnamara-steingrimsson-diminution/im-results
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object DiminutionAgent3.lean)" = dd4212201f6e41f002c1f25972b2b2d3a3965bfb
+          test "$(git hash-object SeparableConverse37.lean)" = 28b3e9096282cc59f43d0700d0c0cb5e045407ef
+          lean --version
+          export LEAN_PATH="$PWD"
+          lean -DwarningAsError=true --error=hasSorry -o DiminutionAgent3.olean DiminutionAgent3.lean 2>&1 | tee diminution.log
+          leanchecker --verbose DiminutionAgent3
+          lean -DwarningAsError=true --error=hasSorry -o SeparableConverse37.olean SeparableConverse37.lean 2>&1 | tee converse.log
+          leanchecker --verbose SeparableConverse37
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          expected = {
+              'diminution.log': {'Diminution.word_diminution'},
+              'converse.log': {
+                  'SeparableConverse37.recSep_iff_allSlices',
+                  'SeparableConverse37.exceptional_cut',
+                  'SeparableConverse37.converse',
+                  'SeparableConverse37.word_converse',
+                  'SeparableConverse37.homogeneous_iff_noBetween',
+                  'SeparableConverse37.keepPos_range',
+                  'SeparableConverse37.word_converse_both',
+              },
+          }
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for path, required in expected.items():
+              logs = Path(path).read_text()
+              seen = {}
+              for name, axioms in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", logs):
+                  seen[name] = {a.strip() for a in axioms.split(',') if a.strip()}
+              for name in re.findall(r"'([^']+)' does not depend on any axioms", logs):
+                  seen[name] = set()
+              assert required <= seen.keys(), (path, required - seen.keys())
+              for name, axioms in seen.items():
+                  assert axioms <= allowed, (name, axioms - allowed)
+              print(path, 'standard-only axiom audit PASS:', seen)
+          PY
+          echo 'EXACT_FULL_CONVERSE_KERNEL_REPLAY_PASS'

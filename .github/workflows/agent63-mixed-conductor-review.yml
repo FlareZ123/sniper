@@ -1,0 +1,31 @@
+name: Agent63 mixed-conductor independent replay
+on:
+  push:
+    branches:
+      - 'ci/agent63'
+    paths:
+      - '.github/workflows/agent63-mixed-conductor-review.yml'
+      - 'problems/fooling-set-circulant-rank/sims/MixedConductor150.lean'
+      - 'problems/fooling-set-circulant-rank/sims/test_mixed_conductor150.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Install pinned exact arithmetic dependency
+        run: python3 -m pip install --disable-pip-version-check sympy==1.14.0
+      - name: Check Lean certificate and exact CRT upper witnesses
+        run: python3 problems/fooling-set-circulant-rank/sims/test_mixed_conductor150.py

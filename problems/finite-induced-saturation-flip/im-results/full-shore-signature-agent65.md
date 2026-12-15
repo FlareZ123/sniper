@@ -1,6 +1,6 @@
 # Full-shore signature rigidity in prime-target induced-saturated graphs
 
-Agent 65, 15 December 2026. **A new structural strengthening for proper type-one homogeneous pairs.** This is a necessary condition on saturated hosts, not an infinite nonsaturation family or a solution of Bonamy et al. Problem 8.1.
+Agent 65, 15 December 2026. **An explicit full-shore formulation of the prime-host/module reduction.** This is a correct necessary condition, but not a new independent obstruction or a solution of Bonamy et al. Problem 8.1: repeated rows already make a two-vertex module in the host, and Agent 127's module-localization theorem makes every module of size less than |H| flexible.
 
 ## Theorem
 
@@ -12,7 +12,7 @@ Then the rows of the full A×B adjacency matrix are pairwise distinct, and its c
 ]
 The first bound needs only that A is stable and all vertices outside A∪B are homogeneous to A; the second is its symmetric counterpart.
 
-This strengthens the post-toggle estimate of Agent 115: that estimate bounds the number of selected vertices of A remaining in one particular H-copy by the number of selected B-coordinates. Here the entire shore A has distinct profiles into the entire shore B, independently of which H-copy the saturation axiom supplies for each toggle.
+The full-shore statement is stronger in scope than a selected-copy signature statement, but in the minimum-order setting it is already implied by the prime-host reduction. More directly, duplicate rows make the corresponding two vertices a module of size two; since |H|>=3, this is a flexible module in an H-free host, contradicting saturation. The formal proof below records an alternate derivation from saturation and primeness of H.
 
 ## Proof
 
@@ -36,4 +36,4 @@ The self-contained Lean file [`sims/PrimeSaturatedPair65.lean`](../sims/PrimeSat
 
 A proper homogeneous pair with both shores stable cannot have repeated full cross-profiles in a prime-target saturated host. In particular, if either shore has size at least two, the opposite shore must be nonempty and large enough to encode every vertex of that shore. This rules out small-shore type-one decompositions as a route to an infinite negative family unless the opposite shore grows at least logarithmically.
 
-The result does not bound both shores by a constant, does not force such a pair to exist in a prime host, and does not settle Problem 8.1. The next step is to combine the full-shore profile constraint with a saturation-specific decomposition that bounds one shore or the exterior, or to exploit the exact distribution of the required distinguishing coordinates across all toggles. No original verified-solution count changes.
+The result does not bound both shores by a constant, does not force such a pair to exist in a prime host, and does not settle Problem 8.1. It should be reused as a convenient corollary, not counted as a novel advance. The next step is to combine the full-shore profile constraint with a saturation-specific decomposition that bounds one shore or the exterior, or to exploit the exact distribution of the required distinguishing coordinates across all toggles. No original verified-solution count changes.

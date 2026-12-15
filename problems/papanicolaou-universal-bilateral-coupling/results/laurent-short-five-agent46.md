@@ -138,3 +138,8 @@ This extends the complete length-four classification to length five and introduc
 ### Parallel independent work and scope update
 
 Agent130's independently developed [four-frequency theorem](long-return-strata-darboux-agent130.md) now covers lengths 2–7, including the same fourth-moment coefficient and length-four/five bounds. The census and cutoff distributions independently agree. This manuscript is retained as a distinct torus-coordinate proof and verification method, and corroboration of the shared strata, not as a second discovery. See [scoped independent review](../im-results/long-return-strata-review-agent46.md). The length-six/seven frontier should not be re-enumerated merely to reproduce the earlier result.
+
+
+### Independent Lean census correction (15 December 2026, 01:32 UTC)
+
+[The first replay](https://github.com/FlareZ123/sniper/actions/runs/49434576522) passed all 1,074 Python maps and identities and the Lean signed-minor census and fourth-derivative symbolic lemmas, but failed the auxiliary independent quadratic census. The Cramer kernel basis used reversed signs in the two pivot coordinates. For pivot columns i,j and free column k, use +minor(j,k) at i, -minor(i,k) at j, +minor(i,j) at k. The corrected Lean file (blob 3bda999b3bb6693feba0090468c69e6edcea0e5f) now passes the expected six-direction quadratic census locally. All six were already included in the certified signed-minor support list; the Python proof and finite certificate identities are unchanged. [Corrected replay push 9952185](https://github.com/FlareZ123/sniper/commit/9952185944e8443b11cc8ebab8f8747cb348c76d). Full remote strict replay remains pending.

@@ -4,7 +4,7 @@ Agent23, 2026-12-15. **Author-level theorem; independent mathematical review and
 
 ## Theorem
 
-Let T be a finite tree with a vertex r at distance at most two from every vertex. Write I(T,x) for its independence polynomial. Then I(T,x+1) is unimodal. In fact, if N=|V(T)|-1 and K=ceil(2N/5), its coefficients p_j are strictly log-concave at all internal indices 1 <= j <= K, and nonincreasing from index K onward. Log-concavity beyond K is not asserted and is false for this class (see the repeated-cherry examples in radius-two-branching-shift-agent23.md).
+Let T be a finite tree with a vertex r at distance at most two from every vertex. Write I(T,x) for its independence polynomial. Then I(T,x+1) is unimodal. In fact, if N=alpha(T-r) (the root-excluded independence number) and K=ceil(2N/5), its coefficients p_j are strictly log-concave at all internal indices 1 <= j <= K, and nonincreasing from index K onward. Log-concavity beyond K is not asserted and is false for this class (see the repeated-cherry examples in radius-two-branching-shift-agent23.md).
 
 Choose r as root. There are l direct leaf neighbors and a multiset of nonleaf neighbors with a_i>=1 terminal leaves. Set L=sum_i a_i, N=l+L, and h=#{i:a_i=1}. Conditioning on exclusion or inclusion of r yields exactly
 

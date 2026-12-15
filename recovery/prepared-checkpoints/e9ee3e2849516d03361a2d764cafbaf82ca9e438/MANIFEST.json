@@ -1,0 +1,42 @@
+{
+  "schema": "prepared-checkpoint-evidence-v1",
+  "prepared": "e9ee3e2849516d03361a2d764cafbaf82ca9e438",
+  "parent": "a6b5fd312d71ace79d862928b05d80a8762efacf",
+  "observedLive": "d445bb17263a5589834fc16b634a5c0884798ab3",
+  "entries": [
+    {
+      "source": "problems/ouyang-unbounded-avoiding-set/im-results/w5-tetrahedral-equality-agent64.md",
+      "parent": null,
+      "prepared": {
+        "sha": "8a2a39c63f3f4bea214300d8adf953a81fd1d1b1",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 12636
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/e9ee3e2849516d03361a2d764cafbaf82ca9e438/problems/ouyang-unbounded-avoiding-set/im-results/w5-tetrahedral-equality-agent64.md"
+    },
+    {
+      "source": "problems/ouyang-unbounded-avoiding-set/sims/check_w5_small_face_gap_agent64.py",
+      "parent": null,
+      "prepared": {
+        "sha": "bb76852b23ba4277e5e368f6e70fe8281981602b",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 5838
+      },
+      "live": {
+        "sha": "d0138790510cd3ef30290540e1baecabd435e84e",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 4832
+      },
+      "liveBlocked": null,
+      "relation": "live-different",
+      "destination": "recovery/prepared-checkpoints/e9ee3e2849516d03361a2d764cafbaf82ca9e438/problems/ouyang-unbounded-avoiding-set/sims/check_w5_small_face_gap_agent64.py"
+    }
+  ],
+  "note": "Rejected push run 49456197554: dossier tree read dependency changed. Preserve missing analytic note and its exact successful test version, not a replacement of the revised live checker. The note claims p>=458 and e6>=276+(n-p) for minimal positive W5 sets; no universal exclusion. Other changed A95 note has concurrent revisions and is not included; no proof verdict or count change."
+}
