@@ -16,6 +16,8 @@ jobs:
         run: python problems/rectangular-sandpile-contact-depth/sims/check_selected_depths.py
       - name: Independently replay the all-row depth-three test
         run: python problems/rectangular-sandpile-contact-depth/sims/replay_corollary_6_6.py --max-prime 457
+      - name: Independently verify canonical lifts modulo p^6
+        run: python problems/rectangular-sandpile-contact-depth/sims/replay_canonical_depths.py
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
