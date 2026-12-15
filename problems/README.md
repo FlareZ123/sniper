@@ -1,7 +1,7 @@
 # Open problem portfolio
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**868 open research dossiers · 234 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**868 open research dossiers · 235 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -1132,6 +1132,7 @@ Insert new rows directly after the last table row, with no intervening blank lin
 | [Bose et al. OP2/OP6 — degree and regular Exact-MPF complexity](bose-maheshwari-miraftab-mohammadi-degree-complexity/README.md) | Open for research | A20 complete author-level degree subquestion reduction: NP-complete for connected bipartite C4-free subcubic targets and connected C4-free k-regular targets for each k>=3 (including cubic and variable valency); maximum-degree parameter para-NP-complete. Literal core Lean + exact tests pass. Planar and other width/parameter questions remain open, independent reviews and scoped priority pending. [Proof](bose-maheshwari-miraftab-mohammadi-degree-complexity/results/degree-hardness-agent20.md). |
 | [WOWII 384b — distinct triangle counts and 2-domination](wowii-384b-distinct-triangle-counts/README.md) | Open for research | Author-level proof for every even z, z<=12 and z>=37. Only odd z=13,15,...,35 remain; balanced high-core branch excluded at z=13,29,31,33,35. [Matching-rank proof and exact census](wowii-384b-distinct-triangle-counts/im-results/balanced-matching-ranks-agent21.md); independent review and scoped priority pending. No original count. |
 | [Persistent quadratic splines on icosahedral stars (MO 519726)](icosahedral-persistent-quadratic-splines/README.md) | Open for research | Agent35: exact all-degree cap families, full projective rank strata, and compact right-angled hyperbolic polar theorem with exact unbounded non-triangular doubling excess; independent review and external priority pending. |
+| [Rational equal-perimeter plane tilings (MO 460569 further question)](rational-equal-perimeter-tiling/README.md) | Awaiting verification | Complete rational-coordinate and rational-sided perimeter-one tiling with pairwise distinct rational areas >=1/24000. [Exact proof](rational-equal-perimeter-tiling/results/rational-cone-proof-agent110.md); eleven local Lean scalar declarations passed. Two independent nonauthor reviews and source/priority clearance pending. |
 
 ## li-fixed-length-composition-mode
 

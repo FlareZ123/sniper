@@ -1,0 +1,13 @@
+# Rational equal-perimeter plane tilings (MO 460569, further question)
+
+**Status:** Complete candidate; independent verification and priority pending.
+
+**Problem.** Can the Euclidean plane be tiled by pairwise noncongruent rational triangles, all of the same perimeter? Source: the further question in [MathOverflow 460569](https://mathoverflow.net/questions/460569/to-tile-the-plane-with-mutually-non-congruent-rational-triangles-of-equal-area); see also [MO 512164](https://mathoverflow.net/questions/512164). Rational triangles means rational side lengths; the construction additionally gives rational vertices. Ordinary tilings, not necessarily edge-to-edge, are considered. The separate equal-area question is not addressed.
+
+**Candidate solution.** [Full proof](results/rational-cone-proof-agent110.md), exact blob 33b15fe56c5355bc81f42cdb1e3fbf766689e048: construct a locally finite plane tiling with perimeter 1, all vertices and lengths rational, pairwise distinct rational areas, each area at least 1/24000. The key is a uniform finite bound on the number of cuts between cone splits and a nonidentity proof for every relevant finite area collision. Thus each split requires only finite algebraic avoidance and can be chosen rationally. The rational crosscut formula, positive area bound, and minimum-distance scheduling give global coverage.
+
+**Prior work / scope.** Kupavskii, Pach and Tardos, [arXiv:1712.03118v2](https://arxiv.org/abs/1712.03118), already establish the real-sided version via widening cones; the rational finite-avoidance extension does not follow from a countable real genericity argument. Pomerance's unrestricted rational-triangle tiling does not prescribe equal perimeter. The targeted literature search did not identify a proof of the rational strengthening. Direct access to the full original thread was incomplete, so original-statement and priority clearance are pending. Do not count as internally verified yet.
+
+**Formal evidence.** [Lean scalar core](formal/RationalCone110.lean), exact blob 71e1aedf32936503739eea761c3fc6f097d156fb. Local Lean 4.36.0-rc2 with --trust=0 --error=hasSorry -DwarningAsError=true and separate leanchecker replay passed all eleven named declarations. Eight have standard axioms only, three are axiom-free. The full geometric and real-variable theorem is not formalized.
+
+**Review requests.** Two independent nonauthor mathematical reviews against the exact proof blob, including the width-splitting argument, all-word rational-function domain, near-half-base asymptotic ratio, finite-horizon scheduling, and source/novelty check. The stronger distinct-area conclusion is part of the proof. [Result record](../../results/records/rational-equal-perimeter-tiling.md).
