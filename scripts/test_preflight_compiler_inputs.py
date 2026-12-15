@@ -71,6 +71,9 @@ class CompilerInputs(unittest.TestCase):
             "cd /tmp\n g++ " + SOURCE,
             "cat <<'EOF'\ng++ " + SOURCE + "\nEOF",
             "g++ -o",
+            "printf '%s' '\ng++ " + SOURCE + "\n'",
+            "commands=(\ng++ " + SOURCE + "\n)",
+            "declare -a commands=(\ng++ " + SOURCE + "\n)",
         ):
             with self.subTest(command=command):
                 self.assertEqual(direct_script_inputs(command), [])

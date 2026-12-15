@@ -84,15 +84,18 @@ def direct_compiler_inputs(script):
         return []
     found = set()
     for line in logical:
-        # Even a quoted command substitution can have side effects or produce
-        # options. Do not infer sources from such an invocation.
-        if chr(96) in line or "$(" in line:
-            continue
+        # Do not mistake lines inside multiline quoted data or shell arrays
+        # for independent commands. Fail closed on an unbalanced fragment.
         try:
             lexer = shlex.shlex(line, posix=True, punctuation_chars=";&|()<>")
             lexer.whitespace_split = True
             words = list(lexer)
         except ValueError:
+            return []
+        if re.search(r"^\s*(?:local\s+|declare\s+-a\s+)?[A-Za-z_][A-Za-z0-9_]*\+?=\s*\(", line):
+            return []
+        # A command substitution can produce options; do not infer sources.
+        if chr(96) in line or "$(" in line:
             continue
         if not words or words[0] not in COMPILERS or any(
                 re.fullmatch(r"[;&|()<>]+", word) for word in words):
