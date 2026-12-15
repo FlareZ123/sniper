@@ -1,0 +1,5 @@
+import ProfileCapacity98Refined
+
+#print axioms ProfileCapacity98Refined.triangle_free_excludes_common_neighbor
+#print axioms ProfileCapacity98Refined.plus_layer_one_capacity
+#print axioms ProfileCapacity98Refined.profile_count_from_three_occurrences

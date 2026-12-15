@@ -1,0 +1,84 @@
+name: Agent 42 triangle-free profile audit
+
+on:
+  push:
+    branches:
+      - ci/agent42
+    paths:
+      - .github/workflows/agent42-triangle-free-profile-audit.yml
+      - problems/finite-induced-saturation-flip/README.md
+      - problems/finite-induced-saturation-flip/im-results/incidence-separator-agent120.md
+      - problems/finite-induced-saturation-flip/im-results/separator-transfer-agent28.md
+      - problems/finite-induced-saturation-flip/im-results/separator-profile-count-agent98.md
+      - problems/finite-induced-saturation-flip/im-results/triangle-free-plus-rows-agent37.md
+      - problems/finite-induced-saturation-flip/sims/check_separator_profiles98.py
+      - problems/finite-induced-saturation-flip/sims/check_plus_profile_refinement37.py
+      - problems/finite-induced-saturation-flip/sims/check_triangle_free_plus_rows_agent42.py
+      - problems/finite-induced-saturation-flip/sims/ProfileCapacity98Refined.lean
+      - problems/finite-induced-saturation-flip/sims/ProfileAxioms42.lean
+      - problems/finite-induced-saturation-flip/sims/profile-refinement-source-pins-agent42.txt
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify exact reviewed source blobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:problems/finite-induced-saturation-flip/README.md)" = "57543456bcd4d1f40d87c934442f49a6a98de9a8"
+          test "$(git rev-parse HEAD:problems/finite-induced-saturation-flip/im-results/incidence-separator-agent120.md)" = "baa8a1c91688b44ae24590b3f7f8d427ec5a78db"
+          test "$(git rev-parse HEAD:problems/finite-induced-saturation-flip/im-results/separator-transfer-agent28.md)" = "9ce0ef8fb07d698e4a2f49446386828d95b7cdaf"
+          test "$(git rev-parse HEAD:problems/finite-induced-saturation-flip/im-results/separator-profile-count-agent98.md)" = "4e19be24689a3f47a8ee68fe62fd92c5ff46a48e"
+          test "$(git rev-parse HEAD:problems/finite-induced-saturation-flip/im-results/triangle-free-plus-rows-agent37.md)" = "73e77ebf5ff6cd0f36e62a2fe1259115e89e7a73"
+          test "$(git rev-parse HEAD:problems/finite-induced-saturation-flip/sims/check_separator_profiles98.py)" = "cc363c5628d42ac5f583a628d03125f6280a44cb"
+          test "$(git rev-parse HEAD:problems/finite-induced-saturation-flip/sims/check_plus_profile_refinement37.py)" = "55ba4047c50e026c5b32b0bd1cc20dce645d2c0a"
+          test "$(git rev-parse HEAD:problems/finite-induced-saturation-flip/sims/ProfileCapacity98Refined.lean)" = "bd08ba1e28ad3a92f881c129b8b6592a4ba16a72"
+          test -f problems/finite-induced-saturation-flip/sims/check_triangle_free_plus_rows_agent42.py
+          test -f problems/finite-induced-saturation-flip/sims/ProfileAxioms42.lean
+      - name: Run exact and independent finite checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile problems/finite-induced-saturation-flip/sims/check_separator_profiles98.py
+          python3 -m py_compile problems/finite-induced-saturation-flip/sims/check_plus_profile_refinement37.py
+          python3 -m py_compile problems/finite-induced-saturation-flip/sims/check_triangle_free_plus_rows_agent42.py
+          python3 problems/finite-induced-saturation-flip/sims/check_separator_profiles98.py
+          python3 problems/finite-induced-saturation-flip/sims/check_plus_profile_refinement37.py
+          python3 problems/finite-induced-saturation-flip/sims/check_triangle_free_plus_rows_agent42.py
+      - name: Install checksum-pinned Lean
+        env:
+          LEAN_VERSION: 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          echo "LEAN_HOME=$RUNNER_TEMP/lean-$LEAN_VERSION-linux" >> "$GITHUB_ENV"
+          rm "$archive"
+      - name: Strict Lean elaboration, axiom audit and kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$RUNNER_TEMP:$LEAN_HOME/lib/lean"
+          lean --version
+          lean --trust=0 -DwarningAsError=true -o "$RUNNER_TEMP/ProfileCapacity98Refined.olean" problems/finite-induced-saturation-flip/sims/ProfileCapacity98Refined.lean
+          lean --trust=0 -DwarningAsError=true -o "$RUNNER_TEMP/ProfileAxioms42.olean" problems/finite-induced-saturation-flip/sims/ProfileAxioms42.lean 2>&1 | tee "$RUNNER_TEMP/profile-axioms.txt"
+          grep -Fq "does not depend on any axioms" "$RUNNER_TEMP/profile-axioms.txt"
+          grep -Fq "depends on axioms: [propext, Quot.sound]" "$RUNNER_TEMP/profile-axioms.txt"
+          if grep -Fq "sorryAx" "$RUNNER_TEMP/profile-axioms.txt"; then exit 1; fi
+          leanchecker ProfileCapacity98Refined
+          leanchecker ProfileAxioms42
