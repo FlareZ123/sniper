@@ -1,0 +1,37 @@
+{
+  "schema": "prepared-checkpoint-evidence-v1",
+  "prepared": "70a75a6ccadb6fa9eeb87123916854d72f5c5378",
+  "parent": "cd831b7c52baee0ba1425b16889c7300f919ccfe",
+  "observedLive": "1a336f64c501cf7799b15b80c5d4da4b64ae3bfb",
+  "entries": [
+    {
+      "source": "problems/bajnok-confluent-restricted-sums/results/nice-graph-sums-agent145.md",
+      "parent": null,
+      "prepared": {
+        "sha": "b732f0559f1b5033c25e2ba88e5860befd60e2a6",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 15652
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/70a75a6ccadb6fa9eeb87123916854d72f5c5378/problems/bajnok-confluent-restricted-sums/results/nice-graph-sums-agent145.md"
+    },
+    {
+      "source": "problems/bajnok-confluent-restricted-sums/sims/nice_graph_sums_agent145.py",
+      "parent": null,
+      "prepared": {
+        "sha": "d2c5f451f2dbcdbe2d810e430db1dcb8949174ed",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 6292
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/70a75a6ccadb6fa9eeb87123916854d72f5c5378/problems/bajnok-confluent-restricted-sums/sims/nice_graph_sums_agent145.py"
+    }
+  ],
+  "note": "Exact selected author or reviewer evidence only; not a published checkpoint, proof review, or change of status. Archived files are inert, with original modes recorded. Reconcile against current dependencies before any canonical integration."
+}

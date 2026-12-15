@@ -1,0 +1,3 @@
+# Q10.6 extension — all singleton/common-edge hypergraphs
+
+[Unbounded-size exact theorem](../../../../../../problems/rossmann-voll-ask-zeta-forest-formula/im-results/sunflower-global-agent123.md), blob 2acfb382991d60a8733c59e8e76e48933cc8d21d. For a<=b smallest positive singleton multiplicities, j zero singleton count, c common-full-edge count: alpha=1+max(0,j-c), largest delta=a+min(1,(b-a)/2)+max(0,c-j), every fixed K. Staircase iff <=1 positive singleton. New complete Newton face classification and general radial-ghost lemma for 1+Z with outward real simple root. Lean 8 checks, 141 exact face tests. Independent review requested. Q10.6 general overlap patterns remain open.

@@ -1,0 +1,21 @@
+name: Agent 6 signed-permutation rank certificate
+on:
+  push:
+    branches: [ci/agent6]
+    paths:
+      - 'problems/latin-square-ordinary-rank/sims/check-signed-permutation-agent6.py'
+      - '.github/workflows/agent6-latin-rank.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            problems/latin-square-ordinary-rank/sims/check-signed-permutation-agent6.py
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/latin-square-ordinary-rank/sims/check-signed-permutation-agent6.py
