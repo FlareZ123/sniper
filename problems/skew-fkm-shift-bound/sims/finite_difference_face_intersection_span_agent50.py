@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exact endpoint-basis support of intersections of saturated Bernstein faces."""
-from itertools import product, combinations
+from itertools import product, combinations, combinations_with_replacement
 import random
 
 
@@ -73,6 +73,13 @@ def main():
         for fs in combinations(face_types, m):
             check(7, fs)
             exhaustive += 1
+    # Include zero thresholds, trivial clauses, duplicate faces and all small sums.
+    general_types = [(a, b) for a in range(6) for b in range(6)]
+    general_exhaustive = 0
+    for m in range(4):
+        for fs in combinations_with_replacement(general_types, m):
+            check(4, fs)
+            general_exhaustive += 1
     rng = random.Random(5015948)
     sampled = 0
     for n in range(1, 16):
