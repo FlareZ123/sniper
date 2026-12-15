@@ -5,7 +5,7 @@ import argparse, os, re, subprocess, sys
 from pathlib import Path
 
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-COMMON = ("CodeTerminal2", "QuotientBridge2", "UniversalBridge2", "DenseBridge2")
+COMMON = ("CoverClassification19", "FamilyAClose58", "CodeTerminal2", "QuotientBridge2", "UniversalBridge2", "DenseBridge2")
 
 def run(cmd, cwd, env, label):
     print("+", " ".join(map(str, cmd)), flush=True)
