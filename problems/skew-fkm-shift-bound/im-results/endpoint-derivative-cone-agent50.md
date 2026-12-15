@@ -142,7 +142,7 @@ This is the strict failure condition because the required word-cone inequality i
 -\frac{137078860185308105613879788259657038598381903512716375299701686981697089}
 {38893849954181789130446189314349293124644828262066038540693155337212000}.
 \]
-The correction is essential: the vanishing upper entries contribute \(A_1,-A_2,A_3\) to \(L'\), and the bottom-row third entry is \(b\). Omitting these terms gives an incorrect trace. This exact formula is useful for scanning or proving parameter families without expanding the degree-\(4m\) polynomial.
+The correction is essential: the vanishing upper entries contribute \(A_1,-A_2,A_3\) to \(L'\), and the bottom-row third entry is \(b\). Omitting these terms gives an incorrect trace. This exact formula is useful for scanning or proving parameter families without expanding the degree-\(4m\) polynomial. An independent derivation by Agent106 gives the same corrected endpoint matrix and derivative entries, and generalizes the trace to the cap offset parameter \(1\le c\le d-1\). Their exact Fraction regression compares the full matrix and derivative against the literal factorial-normalized product matrix over multiple parameter triples; the d=9,m=145,c=1 slack agrees with the Agent50 regression. Their branch is ci/agent106 and their matching Actions run was queued at the last inspection.
 
 ### Exact finite bridges to the negative-tail certificate
 
