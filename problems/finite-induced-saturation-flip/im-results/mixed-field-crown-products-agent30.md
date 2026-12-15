@@ -57,4 +57,36 @@ For example, the first row yields N=101*151=15251 and m=9761, with N^2=232593001
 
 The local arithmetic checker does not require full graph enumeration. It only needs slopes in the inverse image of the first good subgroup test, of size h_i. Any other slope is already covered by that pair. For additional implementation validation it checks every pair of local direction representatives (including zero components) for the mixed product F101 x F151, using determinant-based coordinates and exact common-power membership in the global cycles. This is an exhaustive orbit check for that product's pair types, not a brute-force scan of its 232 million host vertices.
 
-The product closure and the necessity of factorwise coverage are the new mathematical results. The 18 field choices are explicit certificates (including previous positive seeds and relabelings); the large new primes and arbitrary mixed products are not inferred from previous pure prime-power results. No unrestricted negative-family theorem or original-problem count change. Further research could use the exact heterogeneous-order cycle sum, where a support S has period lcm of the local orders, but the uniform-order hypothesis is essential to the proof given here.
+The product closure and the necessity of factorwise coverage are the new mathematical results. The 18 field choices are explicit certificates (including previous positive seeds and relabelings); the large new primes and arbitrary mixed products are not inferred from previous pure prime-power results. No unrestricted negative-family theorem or original-problem count change. The following supportwise strengthening removes the uniform-order hypothesis for a large explicit class.
+
+## Heterogeneous-profile strengthening: five profiles can be freely mixed
+
+The common-order assumption above can be replaced by a supportwise comparison when each local profile has the form (b_j,h_j,h_j). Suppose, for every nonempty support S of field factors, that
+
+    H(S)=lcm(h_j:j in S) = 1 mod 3,
+    floor(2B(S)/3)/B(S) <= floor(2H(S)/3)/H(S),
+    B(S)=lcm(b_j:j in S).
+
+Require factorwise coverage using only the two indices 1 and 2, and set
+
+    K=sum_(nonempty S) [prod_(j in S)(|F_j|-1)] floor(2H(S)/3)/H(S).
+
+If K>=10 and 5K>3N, the same four-coordinate graph is D_(K+1)-saturated.
+
+**Proof.** On each fixed support S the multiplier period is exactly the lcm of its local periods: a power fixes a vector iff it fixes every nonzero coordinate. Thus for indices 1 and 2 the cross cycles have length 2H(S) and the displayed total capacity K. The number of elements of support S is prod(|F_j|-1), so the formula is integral by partition into multiplicative orbits. Index 0 has supportwise periods B(S) and no larger capacity by hypothesis. All cycles in the two winning indices have length 2 mod 3, even though their lengths differ. Parallel lines are excluded by strict dominance. The preceding deletion proof works on the cycle of the actual edge; the addition proof works on the two actual distinct cycles, each of which has the needed singleton slack. All other cycles contribute their own maximum matching. Projection of a common global power still gives a local common power, and support inequality still forbids one global orbit. The local coverage argument is therefore unchanged. This establishes the sufficiency theorem without imposing a common order or common cycle length. No general necessity assertion is made for this strengthened regime.
+
+Apply this to the following five types (b,h):
+
+    (10,25), (14,49), (7,28), (13,52), (32,64).
+
+Use all the prime-field factors in the previous table with these profiles (the one-good-index (17,17,34) row is not included), plus (197,178) with profile (7,28,28). All local coverage tests use indices 1,2. Repeating any factor any number of times is allowed, and now the profiles themselves may be freely mixed.
+
+For all 31 nonempty subsets of the five types, H=1 mod 3 and H>=2B, with neither lcm divisible by 3. This follows directly by taking prime-power maxima in the five integers; the accompanying exact checker checks the 31 cases. It implies the supportwise comparison: floor(2H/3)/H=2/3-2/(3H), while floor(2B/3)/B is at most 2/3-1/(3B). All H>=25, so K>=16(N-1)/25>3N/5 for N>=101, as required.
+
+In particular the first, second, fourth and fifth types alone allow **sixteen distinct prime bases** with independently variable multiplicities. The added (7,28) type permits a further independent choice of profile for the prime 197. If N_t denotes the product of cardinalities of all factors of type t (N_t=1 for an empty type), let H_T be the lcm of the h-values for a nonempty subset T of the five types. A compact exact formula, avoiding exponential enumeration of individual repeated factors, is
+
+    K=(2/3) sum_(nonempty T) [prod_(t in T)(N_t-1)] (1-1/H_T).
+
+Indeed a nonzero vector in an entire type has that type's uniform period, so only its nonzero type support matters. Every summand is an even integer by orbit counting. The resulting m=K+1 is odd. This is a more flexible family than the five separate common-order product formulas; we do not assert injectivity of m across different type multiplicities or a new density exponent.
+
+As a literal different-profile example take F101 with lambda=14 and F197 with lambda=161. Then N=19897, H=25*49=1225 on the two-factor support, and K=100*(16/25)+196*(32/49)+100*196*(816/1225)=13248, so m=13249 and host order N^2=395890609. The compact test independently checks every pair-direction type in this product using exact common-exponent congruences modulo the gcd of the two periods. The previously checked same-profile example remains valid. The general theorem is analytic, not inferred from these finite replays.
