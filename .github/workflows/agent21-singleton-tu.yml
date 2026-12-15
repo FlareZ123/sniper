@@ -1,0 +1,43 @@
+name: Agent21 mixed singleton TU sharp endpoint
+
+on:
+  push:
+    branches:
+      - ci/agent21
+    paths:
+      - 'problems/li-biased-bernoulli-renyi-comparison/sims/SingletonTUAgent21.lean'
+      - 'problems/li-biased-bernoulli-renyi-comparison/sims/singleton_tu_agent21.py'
+      - 'problems/li-biased-bernoulli-renyi-comparison/im-results/singleton-class-many-triples-agent21.md'
+      - '.github/workflows/agent21-singleton-tu.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check strict 1728-box TU block certificate
+        run: |
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/li-biased-bernoulli-renyi-comparison/sims/SingletonTUAgent21.lean
+      - name: Reproduce exact rational boxes and mixed-class product
+        run: |
+          python -m py_compile problems/li-biased-bernoulli-renyi-comparison/sims/singleton_tu_agent21.py
+          python problems/li-biased-bernoulli-renyi-comparison/sims/singleton_tu_agent21.py
