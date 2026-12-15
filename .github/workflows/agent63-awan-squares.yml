@@ -60,6 +60,9 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
+      - name: Kernel-check all five finite local-prime rigidity cases
+        run: |
+          lean problems/awan-sumset-popularity/sims/AwanLocalPrimeSmall.lean
       - name: Kernel-check the exact square-sum reduction
         run: |
           lean --version
