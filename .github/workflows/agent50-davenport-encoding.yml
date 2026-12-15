@@ -14,17 +14,17 @@ jobs:
     timeout-minutes: 45
     env:
       LEAN_VERSION: 4.36.0-rc2
-      SOURCE_REVISION: 6d0725bc92b42465e60f41f69275623ef6835ccf
     steps:
       - uses: actions/checkout@v4
         with:
           ref: 6d0725bc92b42465e60f41f69275623ef6835ccf
           persist-credentials: false
-      - name: Fetch the exact bridge source from the triggering branch commit
+      - name: Fetch exact bridge sources from the triggering branch
         run: |
           set -euo pipefail
           git fetch --no-tags origin refs/heads/ci/agent50
           git show FETCH_HEAD:problems/davenport-c6-rank4/sims/MeetPairsCode31.lean > problems/davenport-c6-rank4/sims/MeetPairsCode31.lean
+          git show FETCH_HEAD:problems/davenport-c6-rank4/sims/MeetPairsBitset31.lean > problems/davenport-c6-rank4/sims/MeetPairsBitset31.lean
       - name: Install pinned official Lean distribution
         run: |
           set -euo pipefail
@@ -46,6 +46,7 @@ jobs:
           lean --trust=0 -o TerminalBridge42.olean TerminalBridge42.lean
           lean --trust=0 -o one-double79/MeetPairs79.olean one-double79/MeetPairs79.lean
           lean --trust=0 -o MeetPairsCode31.olean MeetPairsCode31.lean
+          lean --trust=0 -o MeetPairsBitset31.olean MeetPairsBitset31.lean
           lean --trust=0 -o RankTwo42.olean RankTwo42.lean
           lean --trust=0 -o Rank3FullSpan42.olean Rank3FullSpan42.lean
           lean --trust=0 -o BinaryCoverKernel48.olean BinaryCoverKernel48.lean
