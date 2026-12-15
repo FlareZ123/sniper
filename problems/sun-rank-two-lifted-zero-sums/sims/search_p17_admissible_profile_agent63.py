@@ -102,6 +102,59 @@ S5=restricted(5);S6=restricted(6)
 assert (0,0) not in S5
 assert (0,0) in S6
 
+from pathlib import Path
+def _lean_list(xs):
+    return "[" + ", ".join(str(x) for x in xs) + "]"
+lean_rows = ",\n".join(
+    "  ⟨" + _lean_list(list(r[3])) + f", {w}, {r[1]}, {r[4]}, {r[5]}" + "⟩"
+    for w,r in zip(witness_weights,selected)
+)
+lean_rigidity = ",\n".join("  " + _lean_list(list(I)) for I in rigidity)
+lean_X = ", ".join("(" + str(x) + "," + str(y) + ")" for x,y in X)
+lean_source = f"""import Std
+namespace P17AdmissibleProfile63Generated
+def p : Nat := 17
+def X : Array (Nat × Nat) := #[{lean_X}]
+structure Row where
+  indices : List Nat
+  weight : Nat
+  rhsX : Nat
+  baseX : Nat
+  baseY : Nat
+  deriving Repr
+def rows : List Row := [
+{lean_rows}
+]
+def rigidityWitnesses : List (List Nat) := [
+{lean_rigidity}
+]
+def sumX (ids : List Nat) : Nat := ids.foldl (fun s i => s + (X[i]!).1) 0
+def sumY (ids : List Nat) : Nat := ids.foldl (fun s i => s + (X[i]!).2) 0
+def witnessValid (ids : List Nat) : Bool :=
+  ids.length == 6 && decide ids.Nodup && sumX ids % p == 0 && sumY ids % p == 0
+def rigidityValid : Bool :=
+  rigidityWitnesses.length == 21 &&
+  rigidityWitnesses.all witnessValid &&
+  (List.range 21).all (fun i => rigidityWitnesses.any (fun w => w.contains i))
+def rowValid (r : Row) : Bool :=
+  r.indices.length == 6 && decide r.indices.Nodup &&
+  sumX r.indices == r.baseX && sumY r.indices == r.baseY &&
+  sumX r.indices % p == 0 && sumY r.indices % p == 0 &&
+  r.rhsX == (p - ((r.baseX / p) % p)) % p
+def coeffSum (t : Nat) : Nat :=
+  rows.foldl (fun s r => s + r.weight * r.indices.count t) 0 % p
+def rhsSum : Nat := rows.foldl (fun s r => s + r.weight * r.rhsX) 0 % p
+def certValid : Bool :=
+  rows.length > 0 && rows.all rowValid &&
+  (List.range 21).all (fun t => coeffSum t == 0) && rhsSum != 0
+example : rigidityValid = true := by native_decide
+example : certValid = true := by native_decide
+#print axioms rigidityValid
+#print axioms certValid
+end P17AdmissibleProfile63Generated
+"""
+Path(__file__).with_name("P17AdmissibleProfile63Generated.lean").write_text(lean_source)
+
 print("profile_stats",maxima)
 print("restricted_sumsets",len(S5),len(S6),"zero5_absent",True,"zero6_present",True)
 print("six_zero_patterns",len(patterns),"per_type_rigidity_min",min(witness_count))

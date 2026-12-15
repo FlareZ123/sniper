@@ -38,4 +38,5 @@ jobs:
           lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$sims/ShortBadLiftModel.olean" "$sims/ShortBadLiftModel.lean"
           lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$sims/P17LiftCertificate72.olean" "$sims/P17LiftCertificate72.lean" | tee "$RUNNER_TEMP/p17-lean.log"
           lean --trust=0 --error=hasSorry -DwarningAsError=true "$sims/P17SupportAudit63.lean" | tee -a "$RUNNER_TEMP/p17-lean.log"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$sims/P17AdmissibleProfile63Generated.olean" "$sims/P17AdmissibleProfile63Generated.lean" | tee -a "$RUNNER_TEMP/p17-lean.log"
           ! grep -E 'sorryAx|unsafe' "$RUNNER_TEMP/p17-lean.log"
