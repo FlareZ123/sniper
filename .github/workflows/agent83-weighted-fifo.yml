@@ -1,34 +1,11 @@
-name: Agent83 n25 signed count growth
+name: Agent83 unmarked near-twin trade graph diagnostics
 on:
   push:
     branches: [ci/agent83]
 jobs:
-  investigate:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {t: 10, sign: 1, L: 12, K: 5, old: 2, side: lower}
-          - {t: 11, sign: -1, L: 11, K: 5, old: 2, side: upper}
+  trade-diagnostic:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          set -euxo pipefail
-          g++ -O3 -std=c++17 -fopenmp problems/metered-permutation-invariance/sims/disk_ferrers_agent83.cpp -o /tmp/disk
-          export OMP_NUM_THREADS=4
-          /tmp/disk 25 ${{ matrix.t }} ${{ matrix.L }} ${{ matrix.K }} 0 0 ${{ matrix.old }} 0 ${{ matrix.sign }} 607 25 75 | tee /tmp/${{ matrix.side }}.log
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.side }}
-          path: /tmp/${{ matrix.side }}.log
-  exact-gate:
-    needs: investigate
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          path: /tmp/pair
-      - run: python3 problems/metered-permutation-invariance/sims/verify_disk_rate_envelopes_agent83.py 25 10 --lower /tmp/pair/lower/lower.log --upper /tmp/pair/upper/upper.log
+      - run: python3 problems/sikora-kuc-tournament-parity/sims/check_near_twin_trade83.py
