@@ -1,0 +1,40 @@
+name: Agent 9 grouped-binomial finite-product decay
+
+on:
+  push:
+    branches:
+      - ci/agent9
+    paths:
+      - agents/agent9/ci/grouped-binomial-decay/**
+      - .github/workflows/agent9-grouped-binomial-decay.yml
+
+permissions:
+  contents: read
+
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Recompute exact rational certificate
+        run: python3 agents/agent9/ci/grouped-binomial-decay/check_decay53.py
+
+      - name: Install pinned official Lean distribution
+        shell: bash
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+
+      - name: Check Lean certificate without trusted extensions
+        run: |
+          lean --version
+          lean --trust=0 -DwarningAsError=true agents/agent9/ci/grouped-binomial-decay/FiniteProductDecay53.lean
