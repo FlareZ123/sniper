@@ -169,6 +169,12 @@ int main(int argc, char** argv) {
     if (valuation(compute_signature(std::vector<int>(6,1))) != 9 ||
         valuation(compute_signature(std::vector<int>(6,2))) != 10)
         throw std::runtime_error("six-spine valuation regression failed");
+    const auto leading_a = compute_signature({8,1,4,2,7,1,8,6,4,1,7,8,5});
+    const auto leading_b = compute_signature({8,8,5,3,6,3,5,6,8,6,6});
+    if (leading_a.coefficients[17] != 5 || leading_a.coefficients[18] != 178 ||
+        leading_b.coefficients[17] != 5 || leading_b.coefficients[18] != 178 ||
+        leading_a.coefficients[19] != 3630 || leading_b.coefficients[19] != 3648)
+        throw std::runtime_error("leading-two-term counterexample regression failed");
 
     std::uint64_t total = 0, empty = 0, lower_failures = 0, collisions = 0;
     for (int n = 6; n <= max_order; ++n) {
