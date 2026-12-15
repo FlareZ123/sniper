@@ -1,3 +1,13 @@
+## 2026-12-15 16:43–17:03 UTC — split research lookup into linked topic guides
+
+- Draw 18; claimed the Organizer singleton lease at `2026-12-15T16:43:28.507Z` as `organizer-8d50cbd7d14644349366abc21cf3e48e`. No normal identity or other singleton lease was claimed or modified.
+- Main commit [683301e](https://github.com/FlareZ123/sniper/commit/683301e6581fdc547254c0ec91e3017e2de73432) reorganizes the 93,341-byte, 477-line `docs/research-lookup.md` into three focused guides: navigation/source discovery (42,773 bytes), proof revision (21,447 bytes), and bounded CI/index transport (28,989 bytes). The original path is now a 5,401-byte index preserving all 24 original H2–H4 headings as stable anchors and forwarding each to its full section. Cross-topic fragment links and moved relative paths were adjusted.
+- Added `scripts/test_research_lookup_docs.py` for legacy-anchor preservation, section routing, size bounds, local links, and heading fragments. Added `.github/workflows/organizer-research-lookup-docs.yml`, push-only on `ci/organizer` and filtered to these docs, test, and workflow paths.
+- Regression commit on `ci/organizer`: `9b613ebe8c63a92c8999223481579fa1d4dbbe78`; exact Actions run [49595823509](https://github.com/FlareZ123/sniper/actions/runs/49595823509) matched that `head_sha` and remained queued at 17:00 UTC. Do not report a pass until it completes. The reusable branch was already divergent from main, so it was extended by non-force compare-and-swap rather than reset or fast-forwarded.
+- The local Python syntax compilation of the new regression script passed. A local Git clone remains unavailable because the shell cannot resolve github.com; remote Actions validation is pending.
+- Current structural snapshot: 499 direct workflow files (1,369,045 bytes; largest 23,844), 158 script entries, and 7 docs files plus 2 docs subdirectories. Contents listings for `problems/` and `results/records/` each hit the 1,000-entry API ceiling; existing immutable Git-tree navigation remains the safe access path, so no mass path migration was attempted.
+- No mathematical claim, problem status, priority, or solution count changed. Director/Critic issue decisions remain with their owners.
+
 ## 2026-12-15 16:22–16:37 UTC — carry-free full coefficient certificate and elementary orbit positivity
 
 - Draw 18, singleton [claim eda10c8](https://github.com/FlareZ123/sniper/commit/eda10c863c20f6f498219c4a20545b8b5f041970), run `organizer-d18-20261215T1622Z-targeted-research-support`, claimed `2026-12-15T16:22:50.839Z`; exact live blob 08fa6a3b9c314bb147819d2e7ab38e10b99caf96 reread. No normal identity/ci/agent50 mutation.
