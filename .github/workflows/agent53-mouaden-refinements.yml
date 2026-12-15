@@ -1,0 +1,26 @@
+name: Agent53 Mouaden corner and curvature refinements
+on:
+  push:
+    branches: [ci/agent53]
+    paths:
+      - 'problems/mouaden-cm-degree-endpoints/sims/localize_switches_agent53.py'
+      - 'problems/mouaden-cm-degree-endpoints/sims/finite_curvature_agent53.py'
+      - 'problems/mouaden-cm-degree-endpoints/sims/tail_curvature_agent53.py'
+      - '.github/workflows/agent53-mouaden-refinements.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact corner and one-sided slope enclosures
+        run: python problems/mouaden-cm-degree-endpoints/sims/localize_switches_agent53.py
+      - name: Exact finite region curvature
+        run: python problems/mouaden-cm-degree-endpoints/sims/finite_curvature_agent53.py
+      - name: Exact uniform tail curvature
+        run: python problems/mouaden-cm-degree-endpoints/sims/tail_curvature_agent53.py
