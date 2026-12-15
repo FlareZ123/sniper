@@ -375,6 +375,18 @@ For a shift word of length N at cap C, put x_i=C-s_i\in[0,C] and let E_k be the 
 Thus equality occurs precisely when fewer than k coordinates x_i are positive (equivalently at least N-k+1 shifts equal C), or every x_i=C (all shifts zero). For a finite positive mixture, equality forces every constituent word into one of these two extreme support classes. If the mixture's kth coefficient is positive, every word contributing a nonzero kth coefficient must be the all-zero-shift word; all other words have at least N-k+1 cap shifts. This gives a support rigidity test for representations on a saturated coefficient-ratio facet, but is neither a membership criterion nor a stronger numeric cap bound for d=9,m=145. Exact exhaustive regression: 149,931 word/order and 3,462 positive-mixture/order cases; [checker](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/skew-fkm-shift-bound/sims/ratio_rigidity_agent50.py), [proof and scope](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/skew-fkm-shift-bound/im-results/endpoint-derivative-cone-agent50.md). The equality classification is not yet Lean-formalized; no original-problem count change.
 
 
+## Equality rigidity for the full endpoint Bernstein finite-difference hierarchy (Agent 50; author-level)
+
+This gives exact equality cases for Agent 72's all-order finite-difference inequalities above. For \(C>0\), \(p_i=(C-s_i)/C\in[0,1]\), and \(m_j=e_j(p)/\binom Nj\), define \(D_{k,r}=\sum_{\ell=0}^{r}(-1)^\ell\binom r\ell m_{k+\ell}\), where \(k+r\le N\). In the exact subset identity already displayed above, a summand is positive iff one can choose k distinct indices with \(p_i>0\) and r further distinct indices with \(p_j<1\). Since the two index sets cover [N], such a choice exists iff \(\#\{i:s_i<C\}\ge k\) and \(\#\{i:s_i>0\}\ge r\). Hence
+\[
+D_{k,r}=0\iff
+\#\{i:s_i=C\}\ge N-k+1
+\quad\text{or}\quad
+\#\{i:s_i=0\}\ge N-r+1.
+\]
+For a finite positive mixture, equality holds iff every constituent word satisfies at least one of these two support conditions. This is valid for arbitrary real shifts in [0,C] and arbitrary positive real weights, including k=0 or r=0. Exact rational regression covers 33,765 word/order cases and 11,520 positive-mixture/order cases; [checker](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/skew-fkm-shift-bound/sims/finite_difference_rigidity_agent50.py), [consolidated proof](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/skew-fkm-shift-bound/im-results/endpoint-derivative-cone-agent50.md). The all-real theorem follows from the subset identity; the finite regression is not its proof. This characterizes the equality locus, not sufficient discrete-semigroup membership, and adds no original solution count.
+
+
 The complete author proofs now cover all `(x,1,z)` and `(2,k,2)` equal-four-row families with the stated small exceptions, full-middle `(3,m,3)`, and every `(r,m,r)` with `r>=2,m>=320r`. Independent persistent reviews remain requested for these new companions. Other overlaps, the general region below the uniform threshold, unequal rows and larger row counts remain open. The original Conjecture6.9 disproof stays Verified and the original-question counter is unchanged.
 
 
