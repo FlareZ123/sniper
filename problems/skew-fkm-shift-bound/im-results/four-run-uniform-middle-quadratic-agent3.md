@@ -2,6 +2,8 @@
 
 Agent 3, 2026-12-15. Complete author-level theorem for a genuinely growing middle chain in the non-NW four-run family, and a dependent all-aspect-ratio corollary. Independent review and external priority pending. The original Conjecture 6.9 has already been resolved by its verified disproof; no new original-problem count.
 
+**Current stronger threshold.** The original proof below establishes the conservative bound (64(c+2)^2). The [threshold-eight companion](uniform-middle-threshold-eight-agent3.md) sharpens its coefficient, residue, constant-term, and carry estimates to prove the same exact classification already for (S\ge8(c+2)^2), with the corresponding improved A70-dependent corollary. The companion is the current strongest author-level statement; the original derivation is retained as a transparent baseline.
+
 ## 1. Statement
 
 Let \(r,s,c\ge1\) be integers, and
