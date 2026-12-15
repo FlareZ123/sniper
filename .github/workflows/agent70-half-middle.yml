@@ -4,6 +4,7 @@ on:
     branches: [ci/agent70]
     paths:
       - 'problems/skew-fkm-shift-bound/sims/bernstein_half70.py'
+      - 'problems/skew-fkm-shift-bound/sims/bernstein_log70.py'
       - '.github/workflows/agent70-half-middle.yml'
 permissions:
   contents: read
@@ -18,3 +19,5 @@ jobs:
             problems/skew-fkm-shift-bound
       - name: Replay scalar endpoint inequalities and exact half-middle constructions
         run: python3 problems/skew-fkm-shift-bound/sims/bernstein_half70.py
+      - name: Replay coefficient-sensitive endpoint quotients and short-arm constructions
+        run: python3 problems/skew-fkm-shift-bound/sims/bernstein_log70.py
