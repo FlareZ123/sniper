@@ -1,0 +1,67 @@
+name: Agent21 n23 streamed two-arrival parity witness
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - '.github/workflows/agent21-metered-two-step-stream.yml'
+      - 'problems/metered-permutation-invariance/sims/parking_two_step_stream_agent21.cpp'
+      - 'problems/metered-permutation-invariance/sims/verify_two_step_stream_agent21.py'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - run: |
+          cd problems/metered-permutation-invariance/sims/
+          g++ -O2 -std=c++17 -fopenmp -DORACLE parking_two_step_stream_agent21.cpp -o /tmp/oracle
+          export OMP_NUM_THREADS=2
+          for s in 1 -1; do
+            /tmp/oracle 9 4 4 1 2 "$s" 0 4 1
+            /tmp/oracle 8 3 4 2 0 "$s" 0 4 2
+            /tmp/oracle 9 2 6 0 2 "$s" 0 4 1
+            /tmp/oracle 9 4 3 1 2 "$s" 0 3 1
+          done
+  bounds:
+    needs: oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {side: lower, t: 10, L: 12, sign: 1}
+          - {side: upper, t: 11, L: 11, sign: -1}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - run: |
+          cd problems/metered-permutation-invariance/sims/
+          g++ -O3 -march=native -std=c++17 -fopenmp parking_two_step_stream_agent21.cpp -o /tmp/parking
+          OMP_NUM_THREADS=4 /tmp/parking 23 ${{ matrix.t }} ${{ matrix.L }} 4 2 ${{ matrix.sign }} 36 8 2 | tee /tmp/${{ matrix.side }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.side }}-trace
+          path: /tmp/${{ matrix.side }}.log
+  certificate:
+    needs: bounds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*-trace'
+          merge-multiple: true
+          path: /tmp/traces
+      - run: python3 problems/metered-permutation-invariance/sims/verify_two_step_stream_agent21.py /tmp/traces/lower.log /tmp/traces/upper.log --through 300
