@@ -113,7 +113,7 @@ Evaluating these rational expressions over the exact rational enclosures for z_*
 [
 0.0025814<\sigma^2<0.0025816.
 ]
-The interval computation is implemented using Python Fraction arithmetic in the reproduction script; every operation is an exact rational interval operation. This proves positive variance, so the quasi-powers central limit conclusion applies. The analytic transfer is the same uniform simple-square-root perturbation used for the mean.
+The interval computation is implemented using Python Fraction arithmetic in [white_simplex_variance103.py](../sims/white_simplex_variance103.py); every operation is an exact rational interval operation. The marked first-moment recurrence and exact mean enclosure are in [white_simplex_moment103.py](../sims/white_simplex_moment103.py). This proves positive variance, so the quasi-powers central limit conclusion applies. The analytic transfer is the same uniform simple-square-root perturbation used for the mean.
 
 ## Exact finite checks
 
