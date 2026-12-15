@@ -1,37 +1,46 @@
-name: Agent25 n18 exact saturated shifted-grid comparison
+name: Agent25 n18 wide exact shifted grid
 on:
   push:
     branches: [ci/agent25]
     paths:
       - '.github/workflows/agent25-n18-shifted.yml'
-      - 'problems/metered-permutation-invariance/sims/parking_saturated_agent124.cpp'
-      - 'problems/metered-permutation-invariance/sims/verify_shifted_adjacent_agent124.py'
+      - 'problems/metered-permutation-invariance/sims/parking_wide_agent25.cpp'
+      - 'problems/metered-permutation-invariance/sims/verify_wide_adjacent_agent25.py'
 jobs:
-  exact:
+  signed:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: lower, t: 10, L: 12, K: 4, sign: 1}
+          - {name: upper, t: 11, L: 11, K: 4, sign: -1}
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            problems/metered-permutation-invariance/sims/parking_saturated_agent124.cpp
-            problems/metered-permutation-invariance/sims/verify_shifted_adjacent_agent124.py
+            problems/metered-permutation-invariance/sims/parking_wide_agent25.cpp
+            problems/metered-permutation-invariance/sims/verify_wide_adjacent_agent25.py
           sparse-checkout-cone-mode: false
-      - name: Compile signed saturated engine
-        run: |
-          set -euo pipefail
-          g++ -O3 -march=native -std=c++17 -fopenmp problems/metered-permutation-invariance/sims/parking_saturated_agent124.cpp -o /tmp/parking25
-      - name: Compute exact lower and upper traces
-        env:
-          OMP_NUM_THREADS: '4'
-        run: |
-          set -euo pipefail
-          /tmp/parking25 18 10 12 4 2 1 61 | tee /tmp/n18-lower.log
-          /tmp/parking25 18 11 11 4 2 -1 61 | tee /tmp/n18-upper.log
-      - name: Exact rational gate
-        run: python3 problems/metered-permutation-invariance/sims/verify_shifted_adjacent_agent124.py /tmp/n18-lower.log /tmp/n18-upper.log
+      - run: g++ -O3 -march=native -std=c++17 -fopenmp 'problems/metered-permutation-invariance/sims/parking_wide_agent25.cpp' -o /tmp/parking
+      - run: |
+          set -o pipefail
+          OMP_NUM_THREADS=4 /tmp/parking ${{ matrix.t }} ${{ matrix.L }} ${{ matrix.K }} 2 ${{ matrix.sign }} 81 | tee ${{ matrix.name }}.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: n18-exact-shifted-traces
-          path: /tmp/n18-*.log
+          name: ${{ matrix.name }}
+          path: ${{ matrix.name }}.log
+  gate:
+    needs: signed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: 'problems/metered-permutation-invariance/sims/verify_wide_adjacent_agent25.py'
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - run: python 'problems/metered-permutation-invariance/sims/verify_wide_adjacent_agent25.py' lower.log upper.log
