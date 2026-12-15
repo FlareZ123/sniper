@@ -39,11 +39,11 @@ def matching_number(vertices, edges):
     return rec(vertices)
 
 
-def minimum_selected(root_requirement):
-    """None exempts the root; 1 requires one root neighbor; 2 selects root."""
+def minimum_selected(root_requirement, root_must_be_selected=False):
+    """None exempts root; 1/2 impose a root threshold; optional root selection."""
     best = N + 1
     for mask in range(1 << N):
-        if root_requirement == 2 and not (mask & (1 << ROOT)):
+        if root_must_be_selected and not (mask & (1 << ROOT)):
             continue
         size = mask.bit_count()
         if size >= best:
@@ -67,32 +67,28 @@ def minimum_selected(root_requirement):
 def main():
     degrees = [len(ADJ[v]) for v in range(N)]
     assert min(degrees) == 2 and degrees[ROOT] == 2
-
-    # The hub raises the root's degree to three, so only u,v remain in A_2.
     a2_without_root = {v for v, d in enumerate(degrees) if d == 2 and v != ROOT}
     assert a2_without_root == {3, 4}
     neighborhood = set().union(*(ADJ[v] for v in a2_without_root)) - a2_without_root
     b_edges = {(u, v) for u, v in EDGES if u in neighborhood and v in neighborhood}
     assert neighborhood == {0, 1, 2}
     assert not b_edges
-
     assert matching_number(range(N), EDGES) == 4
     assert matching_number(set(range(N)) - {ROOT}, EDGES) == 4
 
     d_root_exempt = minimum_selected(None)
     d_root_one = minimum_selected(1)
-    d_root_selected = minimum_selected(2)
-    assert (d_root_exempt, d_root_one, d_root_selected) == (5, 5, 5)
+    d_root_two = minimum_selected(2)
+    d_root_selected = minimum_selected(None, root_must_be_selected=True)
+    assert (d_root_exempt, d_root_one, d_root_two, d_root_selected) == (5, 5, 5, 5)
 
-    # The hub matching uses one hub-root edge and a four-edge matching in
-    # each core; no matching can use more than one hub edge.
     for t in range(2, 9):
         leaves = 9 * t + 2
         gamma = leaves + t * d_root_exempt
         matching = 4 * t + 1
         neighborhood_matching = 0
         rhs = leaves + matching + neighborhood_matching
-        assert leaves > 9 * t + 1  # leaves are the unique modal degree class
+        assert leaves > 9 * t + 1
         assert gamma - rhs == t - 1
         print(f"t={t} L={leaves} gamma2={gamma} RHS={rhs} gap={gamma-rhs}")
 
