@@ -190,18 +190,16 @@ def main():
 
 
 def non_upper_even_witness():
-    # Two once-subdivided K4 blocks joined by a bridge between subdivision
-    # vertices. Each block has beta 3; the bridge keeps their odd cotree
-    # components separate in every spanning tree.
+    # A once-subdivided K4 (beta 3) and a triangle (beta 1), joined by a
+    # bridge between their degree-two terminals. The graph has beta 4.
     block = [(0, 4), (4, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
-    graph = block + [(u + 5, v + 5) for u, v in block] + [(4, 9)]
-    assert len(graph) - 10 + 1 == 6
-    assert connected(graph, 10)
-    assert not upper_embeddable(graph, 10)
-    assert ample(graph, 10)
-    assert criterion(graph, 10)
-    print("PASS: even-beta non-upper-embeddable witness has a removable cubic edge")
-
+    graph = block + [(5, 6), (6, 7), (7, 5), (4, 5)]
+    assert len(graph) - 8 + 1 == 4
+    assert connected(graph, 8)
+    assert not upper_embeddable(graph, 8)
+    assert ample(graph, 8)
+    assert criterion(graph, 8)
+    print("PASS: beta-4 non-upper-embeddable 8-vertex witness has a removable cubic edge")
 
 if __name__ == "__main__":
     main()
