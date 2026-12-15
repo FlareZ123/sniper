@@ -1,0 +1,25 @@
+name: Agent 127 combined-residue laminar refinement
+
+on:
+  push:
+    branches:
+      - ci/agent127
+    paths:
+      - problems/beker-mrazovic-steiner-wiener-exceptions/sims/check_laminar_refinement127.py
+      - problems/beker-mrazovic-steiner-wiener-exceptions/sims/check_lucas_laminar127.py
+      - .github/workflows/agent127-laminar-refinement.yml
+
+permissions:
+  contents: read
+
+jobs:
+  exact-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check combined two-residue laminar parameter bounds
+        run: python3 problems/beker-mrazovic-steiner-wiener-exceptions/sims/check_laminar_refinement127.py
+      - name: Replay original Lucas and laminar finite regression
+        run: python3 problems/beker-mrazovic-steiner-wiener-exceptions/sims/check_lucas_laminar127.py
