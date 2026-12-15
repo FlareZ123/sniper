@@ -7,6 +7,7 @@ on:
       - 'problems/mcnamara-steingrimsson-diminution/sims/separable_rao_greedy83.py'
       - 'problems/mcnamara-steingrimsson-diminution/sims/separable_rao83.py'
       - 'problems/mcnamara-steingrimsson-diminution/sims/separable_interval_obstructions83.py'
+      - 'problems/mcnamara-steingrimsson-diminution/im-results/CoatomConnectivity83.lean'
       - '.github/workflows/agent83-rao-greedy.yml'
 permissions:
   contents: read
@@ -22,3 +23,16 @@ jobs:
           set -euo pipefail
           python3 --version
           python3 separable_rao_greedy83.py --maxn 8 --order both
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          tar --use-compress-program=unzstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Strict kernel checking
+        working-directory: problems/mcnamara-steingrimsson-diminution/im-results
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --error=hasSorry -DwarningAsError=true -o CoatomConnectivity83.olean CoatomConnectivity83.lean
+          LEAN_PATH="$PWD" leanchecker --verbose CoatomConnectivity83
