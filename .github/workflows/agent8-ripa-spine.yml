@@ -1,0 +1,20 @@
+name: Agent8 exact seven-row spine replay
+on:
+  push:
+    branches: [ci/agent8]
+    paths:
+      - 'problems/ripa-cubic-covering-trail/sims/spine7general.py'
+      - 'problems/ripa-cubic-covering-trail/sims/spine7tail.cpp'
+      - '.github/workflows/agent8-ripa-spine.yml'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd problems/ripa-cubic-covering-trail/sims
+          python3 spine7general.py
+          g++ -O3 -std=c++17 spine7tail.cpp -o /tmp/spine7tail
+          /tmp/spine7tail 4 0 0
+          /tmp/spine7tail 4 0 1
