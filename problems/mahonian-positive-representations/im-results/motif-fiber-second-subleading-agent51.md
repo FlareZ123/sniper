@@ -24,7 +24,15 @@ all vanish, then
 
     C_(k,s) <= A_(k,s).                                      (1)
 
-Here I_k(n)=[q^k](1-q)^(-n) product_(j=1)^k(1-q^j) is the Mahonian score-k fibre polynomial, and B_(L,r)(n)=binom(n-6-L-r,r) is the disjoint family polynomial. For s=0 the hypothesis is empty and (1) is the leading-degree bound. At each subsequent tier, (1) applies only after every higher coefficient has saturated; a positive slack at a higher degree absorbs any lower-degree coefficient.
+Here I_k(n)=[q^k](1-q)^(-n) product_(j=1)^k(1-q^j) is the Mahonian score-k fibre polynomial, and B_(L,r)(n)=binom(n-6-L-r,r) is the disjoint family polynomial. For s=0 the hypothesis is empty and (1) is the leading-degree bound.
+
+Rearranging (1) isolates the current-tier count. Under the same higher-coefficient saturation hypothesis,
+
+    #F_s <= floor( (k-s)! A_(k,s)
+          - sum_(t=0)^(s-1) (-1)^(s-t) (k-s)!/(k-t)!
+              * sum_(alpha in F_t) e_(s-t)(m_alpha,...,m_alpha+k-t-1) ).   (1a)
+
+Thus each saturated tier gives an explicit upper bound on the total number of specifications at the next motif count, regardless of their low lengths. In the singleton-only filter, if the gap after subtracting the singleton families at tier s is Delta_s>0, at most floor((k-s)! Delta_s) additional non-singleton families can occur at that tier. A positive gap stops deeper asymptotic coefficient comparisons, but it does not erase this current-tier count bound. At each subsequent tier, (1) applies only after every higher coefficient has saturated; a positive slack at a higher degree absorbs any lower-degree coefficient.
 
 ## Explicit first and second subleading tiers
 
