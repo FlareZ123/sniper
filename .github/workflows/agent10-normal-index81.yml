@@ -6,6 +6,7 @@ on:
       - 'problems/homomorphism-p-rank-divisibility/sims/NormalIndex81_10.lean'
       - 'problems/homomorphism-p-rank-divisibility/sims/NormalElementary729_10.lean'
       - 'problems/homomorphism-p-rank-divisibility/sims/NormalAll729_10.lean'
+      - 'problems/homomorphism-p-rank-divisibility/sims/NormalRebase6561_10.lean'
       - 'problems/homomorphism-p-rank-divisibility/sims/normal_elementary_polar10.py'
       - '.github/workflows/agent10-normal-index81.yml'
 permissions:
@@ -24,6 +25,7 @@ jobs:
             problems/homomorphism-p-rank-divisibility/sims/NormalIndex81_10.lean
             problems/homomorphism-p-rank-divisibility/sims/NormalElementary729_10.lean
             problems/homomorphism-p-rank-divisibility/sims/NormalAll729_10.lean
+            problems/homomorphism-p-rank-divisibility/sims/NormalRebase6561_10.lean
             problems/homomorphism-p-rank-divisibility/sims/normal_elementary_polar10.py
           sparse-checkout-cone-mode: false
       - name: Install pinned official Lean distribution
@@ -42,9 +44,10 @@ jobs:
           test "$(git hash-object 'problems/homomorphism-p-rank-divisibility/sims/NormalElementary729_10.lean')" = d12490d28a09f43495a7d96994ffc9c9ff720a32
           test "$(git hash-object 'problems/homomorphism-p-rank-divisibility/sims/normal_elementary_polar10.py')" = f2038fcb8afbc4026822d8486311f19ced3fc41c
           test "$(git hash-object 'problems/homomorphism-p-rank-divisibility/sims/NormalAll729_10.lean')" = 6f6f4673d2ca02e60cfda4a07099eba0ff580760
+          test "$(git hash-object 'problems/homomorphism-p-rank-divisibility/sims/NormalRebase6561_10.lean')" = e7a2166c5a41aa9881b5d86fb0c5ba3d83c61751
           mkdir -p result
           lean --version
-          for name in NormalIndex81_10 NormalElementary729_10 NormalAll729_10; do
+          for name in NormalIndex81_10 NormalElementary729_10 NormalAll729_10 NormalRebase6561_10; do
             lean --trust=0 --error=hasSorry -DwarningAsError=true "problems/homomorphism-p-rank-divisibility/sims/$name.lean" | tee "result/$name.log"
           done
           python3 - <<'PY'
@@ -54,6 +57,7 @@ jobs:
             'NormalIndex81_10': {'leading_patterns6','five_ones','lift_saving_five','lift_saving_six','all_ones_five','all_ones_six','below_square_five','below_square_six','gaussian_bounds','five_absorbs','six_absorbs','sum_three','sum_four','leading_patterns','lift_saving_three','lift_saving_four','three_absorbed','gap_expansion','below_offset','below_square','hyperplane_count','absorbed_sum'},
             'NormalAll729_10': {'alternating_counts','constrained_table','ordinary_table','constrained_induction','ordinary_induction','all_constrained','all_ordinary','cyclic_norm','norm_unit','square_window'},
             'NormalElementary729_10': {'constrained_table','ordinary_table','constrained_induction','ordinary_induction','bound_high_constrained','bound_ordinary','gaussian_cancel','gaussian_zero','polar_counts'},
+            'NormalRebase6561_10': {'polar_constrained','polar_ordinary','arbitrary_constrained','arbitrary_ordinary','constant_bound','linear_half','gaussian_bounds','high_absorb_at_eight','e8','square_rebase','degree_two_square','window_threshold','remainder_fraction'},
           }
           for module, names in expected.items():
               observed = set()
@@ -65,7 +69,7 @@ jobs:
                   assert set(filter(None, (axioms or '').split(', '))) <= {'propext','Classical.choice','Quot.sound'}, line
                   observed.add(name)
               assert observed == names, (observed, names)
-          print('PASS: all 41 declarations, standard axioms only')
+          print('PASS: all 54 declarations, standard axioms only')
           PY
       - name: Independently enumerate finite polar covers
         run: |
