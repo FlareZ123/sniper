@@ -34,7 +34,7 @@ def main():
     assert set(range(223, 375)).issubset(ds)
     assert len(high4) in (93, 94)
     assert not any(630 <= d <= 666 for d in ds)
-    assert min(ds) <= 219 and 593 <= max(ds) <= 629
+    assert 201 <= min(ds) <= 219 and 593 <= max(ds) <= 629
     assert 211 * max(ds) >= 555 * min(ds)
     hist = {k: lengths.count(k) for k in range(4, 10) if k in lengths}
     assert hist.get(9, 0) == 4
