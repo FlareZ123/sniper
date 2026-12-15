@@ -78,9 +78,10 @@ Two extreme binary patterns simplify further.
 (s-1)/2,&s\text{ odd}.
 \end{cases}
 \]
-- If every \(L_i=2\), then every 0/2 assignment is allowed. The induced graph \(P_s[S\setminus\{p\}]\) is a disjoint union of paths, with say \(c(S,p)\) nonempty components. It has \(2^{c(S,p)}\) proper 2-colourings; excluding the all-zero assignment to ensure colour 2 occurs gives
+- If every \(L_i=2\), then every 0/2 assignment is allowed. The induced graph \(H=P_s[S\setminus\{p\}]\) is a disjoint union of paths, with say \(c(S,p)\) nonempty components. It has \(2^{c(S,p)}\) proper 2-colourings. If \(H\) has an edge, every proper 2-colouring already uses both 0 and 2; if \(H\) is edgeless, the all-zero assignment must be excluded. Thus
 \[
-[q^d]F_4(q)=\sum_{S\in\mathcal V_s}\sum_{p\in S}\bigl(2^{c(S,p)}-1\bigr).
+[q^d]F_4(q)=\sum_{S\in\mathcal V_s}\sum_{p\in S}
+\left(2^{c(S,p)}-\mathbf 1_{\{H\text{ is edgeless}\}}\right).
 \]
 The transfer-DP values for \(s=6,7,8,9\) are respectively \(34,9,122,28\) when all \(L_i=2\), and \(10,3,14,4\) when all \(L_i\ge3\).
 
