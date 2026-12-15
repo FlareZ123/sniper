@@ -1,0 +1,21 @@
+name: Agent 78 neutral-block descent certificate
+on:
+  push:
+    branches: [ci/agent78]
+    paths:
+      - '.github/workflows/agent78-neutral-block-descent.yml'
+      - 'problems/davenport-c6-rank4/sims/neutral_block_descent_agent78.py'
+jobs:
+  unit-duals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/davenport-c6-rank4/sims/neutral_block_descent_agent78.py
+          sparse-checkout-cone-mode: false
+      - name: Check pinned source and exact integer certificates
+        run: |
+          test "$(git hash-object problems/davenport-c6-rank4/sims/neutral_block_descent_agent78.py)" = 4e69c506e917712d77e7adda1dcccf82f2d1220d
+          python3 problems/davenport-c6-rank4/sims/neutral_block_descent_agent78.py
