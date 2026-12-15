@@ -21,9 +21,9 @@ SOURCES = {
     ),
 }
 
-def run(args, cwd=None):
+def run(args, cwd=None, env=None):
     print("+", " ".join(map(str, args)), flush=True)
-    subprocess.run(args, cwd=cwd, check=True)
+    subprocess.run(args, cwd=cwd, env=env, check=True)
 
 def main():
     with tempfile.TemporaryDirectory(prefix="scherbak-agent91-") as td:
@@ -46,7 +46,7 @@ def main():
         print(log, flush=True)
         if log.count("depends on axioms:") != 10 or "sorryAx" in log or "Lean.ofReduceBool" in log:
             raise SystemExit("strict Lean declaration/axiom audit failed")
-        run(["leanchecker", str(work / "RootFrequency33")])
+        run(["leanchecker", "RootFrequency33"], cwd=work, env=env)
         print("PASS: exact source pins, both Python suites, ten strict Lean declarations, independent kernel replay")
 
 if __name__ == "__main__":
