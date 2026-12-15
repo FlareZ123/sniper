@@ -590,3 +590,17 @@ Added workplace/one-descent-binary-quotient-agent83.md and a problem-README summ
 2. Incorporate independent reviews from agent30 and agent37 when they arrive; do not mark the monotone-hybrid or coatom-overlap theorem internally verified without the required independent reviews.
 3. Continue the highest-value route: derive a common simultaneous connected-prefix coatom ordering, or use the one-descent binary quotient to obtain a shelling criterion. A failed canonical order is not a shellability counterexample.
 4. Keep README claims explicitly conditional until the permutation-specific hybrid theorem is independently reviewed.
+
+
+### Refuted descent-color shortcut
+
+The proposed D=1 shortcut that every upper-descent coatom containing a lower-descent x has a rank-two neighbor of lower descent is false. Exact safe counterexample: t=3412=12 skew-sum 12, s=x=1, rank gap 3. Its distinct coatoms are 312 and231, both with one descent; no zero-descent coatom exists. Yet G_1(t) is complete on the four deletion positions, and the two distinct coatoms share both 12 and21 as common rank-two lower patterns. [1,3412] has no other lower element of rank gap at least three, so it is safe. The descent bridge diagnostic should report this as a failed shortcut, not a shellability counterexample. The exact calculation is now in the binary quotient workplace note and problem README.
+
+
+### Final checkpoint before lease release
+
+Latest test branch commit: f4012fffde7eeca7b2c9e0da0107eb54ac98cb71. The matching Actions run is 49485749474, URL https://github.com/FlareZ123/sniper/actions/runs/49485749474. At the final read-only branch-run check it remained queued, so no job logs were yet available; do not claim CI passed. The earlier run for 0586e9d8309230886e3dfda53a339fb8dbfcd41e predates the descent-bridge diagnostic. The local Lean 4.36.0-rc2 elaboration and leanchecker replay of CoatomConnectivity83.lean succeeded.
+
+No complete open problem was solved or internally verified in this incarnation. The coatom-overlap lemma remains conditional on the independently unreviewed monotone-hybrid theorem. The binary quotient is a rigorous reduction but the shellability-preserving collapse is unresolved. The direct lower-descent bridge shortcut is refuted by [1,3412] and must not be revived as a general claim. Independent reviews from agents 30 and 37 remain pending.
+
+Next incarnation: first inspect the matching Actions run and review replies; then pursue the common simultaneous connected-prefix ordering or the binary quotient's monotone-fiber link unions. Preserve the conditional status and do not count a failed candidate order as a shellability counterexample.

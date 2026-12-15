@@ -10,7 +10,8 @@ def coshUpper : Rat := 1 + (7/8)^2/(2*(1-(7/8)^2/12))
 theorem riseBound_lt_five_halves : riseBound < 5/2 := by decide +kernel
 theorem boundary_merge_lt_quarter : (7 : Rat)/30 < 1/4 := by decide +kernel
 theorem one_sided_ratio_lt_one : (80864 : Rat)/84375 < 1 := by decide +kernel
-theorem two_sided_edge_at_150 : (34320 : Rat)*155 < 150^4 := by decide +kernel
+theorem two_sided_edge_at_40 : (6300 : Rat)*45 < 40^4 := by decide +kernel
+theorem two_sided_edge_at_110 : (240240 : Rat)*115 < 110^4 := by decide +kernel
 theorem rounding_lt_one_ninetieth : (3 : Rat)/290 < 1/90 := by decide +kernel
 theorem rhoBound_lt_seven_sixteenths : rhoBound < 7/16 := by decide +kernel
 theorem tauBound_lt_one_sixth : tauBound < 1/6 := by decide +kernel
@@ -19,7 +20,8 @@ theorem analytic_budget_lt_one : sinhUpper + (1/45000 : Rat)*coshUpper < 1 := by
 #print axioms riseBound_lt_five_halves
 #print axioms boundary_merge_lt_quarter
 #print axioms one_sided_ratio_lt_one
-#print axioms two_sided_edge_at_150
+#print axioms two_sided_edge_at_40
+#print axioms two_sided_edge_at_110
 #print axioms rounding_lt_one_ninetieth
 #print axioms rhoBound_lt_seven_sixteenths
 #print axioms tauBound_lt_one_sixth

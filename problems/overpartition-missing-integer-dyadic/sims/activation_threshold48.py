@@ -78,8 +78,17 @@ def window_weight(Q, threshold):
         return Q + 8 - threshold
     return 0
 
+def window_odd_offset(Q, threshold):
+    return int(threshold in (Q + 1, Q + 3, Q + 5, Q + 7))
+
+def truncated_weight(L, threshold):
+    return max(0, L - threshold + 1)
+
+def truncated_parity(L, threshold):
+    return int(threshold <= L and (threshold - L) % 2 == 0)
+
 def run(max_r=8):
-    tuples_seen = allocations_seen = activations = windows = 0
+    tuples_seen = allocations_seen = activations = windows = truncated_windows = 0
     for r in range(1, max_r + 1):
         qmax = 3 * r + 7
         for sigma in (1, -1):
@@ -105,14 +114,24 @@ def run(max_r=8):
                 direct = sum(layer(r, Q + j, sigma) for j in range(8))
                 transformed = sum(window_weight(Q, d) for d in all_activations)
                 assert direct == transformed, (r, sigma, Q, direct, transformed)
+                odd_offsets = sum(window_odd_offset(Q, d) for d in all_activations)
+                assert direct % 2 == odd_offsets % 2, (r, sigma, Q, direct, odd_offsets)
                 windows += 1
+            for L in range(qmax + 1):
+                direct = sum(layer(r, q, sigma) for q in range(1, L + 1))
+                transformed = sum(truncated_weight(L, d) for d in all_activations)
+                assert direct == transformed, (r, sigma, L, direct, transformed)
+                parity_count = sum(truncated_parity(L, d) for d in all_activations)
+                assert direct % 2 == parity_count % 2, (r, sigma, L, direct, parity_count)
+                truncated_windows += 1
             vals = [layer(r, q, sigma) for q in range(1, qmax + 1)]
             assert vals == sorted(vals), (r, sigma, vals)
             assert vals[-1] == len(all_activations)
     print(f"PASS: r<= {max_r}; {tuples_seen} signed factor tuples; "
           f"{allocations_seen} allocations; {activations} finite activation "
           f"thresholds; {windows} exact eight-window transformations; "
-          "monotonicity and stabilization checks all pass")
+          f"{truncated_windows} truncated-window transformations; "
+          "odd-offset parity checks all pass")
 
 if __name__ == "__main__":
     run()

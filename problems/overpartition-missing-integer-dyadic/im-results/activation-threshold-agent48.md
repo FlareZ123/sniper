@@ -85,11 +85,16 @@ Summing (1) over q=Q,...,Q+7 and reversing the two finite sums gives
 w_8(Q,\tau_\sigma(\alpha)).
 } \tag{2}
 \]
-Modulo two, the first case contributes zero. Therefore a full eight-layer block depends only on allocations whose activation threshold lies in the seven-value strip
+Modulo two, the first case contributes zero. In the middle case, the weight Q+8-tau has the same parity as tau-Q. Hence the full-window parity has the sharper form
 \[
-Q+1\le\tau_\sigma(\alpha)\le Q+7;
+\boxed{\quad
+\sum_{j=0}^7 B_\sigma(r,Q+j)
+\equiv
+\#\{\alpha\in A_\sigma(r):\tau_\sigma(\alpha)\in\{Q+1,Q+3,Q+5,Q+7\}\}
+\pmod2.
+\quad}
 \]
-its contribution is Q+8-tau_sigma(alpha) modulo two. Allocations already active at the left endpoint and allocations not yet active at the right endpoint disappear from the parity calculation.
+Only four discrete activation levels matter; the even-offset levels Q+2,Q+4,Q+6 contribute even weights. Allocations already active at the left endpoint and allocations not yet active at the right endpoint disappear entirely from the parity calculation.
 
 For a truncated block of length L>=0, the analogous exact formula is
 \[
@@ -99,6 +104,8 @@ For a truncated block of length L>=0, the analogous exact formula is
 \max(0,L-\tau_\sigma(\alpha)+1).
 } \tag{3}
 \]
+
+Modulo two, the truncated expression (3) counts precisely the thresholds tau<=L with tau congruent to L modulo two.
 
 ## 4. The complete residual in threshold form
 
@@ -121,15 +128,17 @@ w_8(m-r,\tau_\sigma(\alpha))\\
 \]
 The first line is the full eight-layer range; the second line is the seven truncated top layers. By Agent 13's uniform stabilization theorem, tau_sigma(alpha)<=3r+7. Thus when r<=h(m), the left endpoint Q=m-r is already at least every threshold, so (2) contributes 8K_sigma(r), which vanishes modulo two. Formula (4) therefore refines the existing growing-block cancellation without changing its cutoff or assuming any periodicity.
 
+Modulo two, (4) is therefore the parity of the following sparse set: for each r=h(m)+1,...,m-1, thresholds at m-r+1, m-r+3, m-r+5, or m-r+7; and for each r=m,...,m+6, thresholds tau<=L_r with tau congruent to L_r modulo two, where L_r=m+7-r.
+
 Combining with Agent 13's unit term, the unresolved odd-ray criterion is now equivalently
 \[
 d_{m-1}+d_{m+7}+R_m\equiv0\pmod2,
 \]
-where R_m is given by the activation-threshold expression (4). This isolates the precise remaining task: control the parity of the threshold mass in the moving seven-step strips. Monotonicity alone does not force that mass to be even, and neither the digit term nor the threshold distribution has been shown to be aperiodic or eventually cancelling.
+where R_m is given by (4) and this four-level parity simplification. This isolates the precise remaining task: control the parity of the threshold mass in the moving strips. Monotonicity alone does not force that mass to be even, and neither the digit term nor the threshold distribution has been shown to be aperiodic or eventually cancelling.
 
 ## 5. Exact finite diagnostics and formal scope
 
-The standard-library diagnostic [activation_threshold48.py](../sims/activation_threshold48.py) uses only integer square roots and exact comparisons in Z[sqrt(2)]. For r<=8 it checked 9,623 signed factor tuples, 17,505 admissible allocations, 3,121 finite activation thresholds, 328 complete eight-window transformations, monotonicity, the stable-limit predicate, and stabilization by q=3r+7. All checks passed. These finite computations validate the transcription and the threshold transform; they do not prove any infinite-tail assertion.
+The standard-library diagnostic [activation_threshold48.py](../sims/activation_threshold48.py) uses only integer square roots and exact comparisons in Z[sqrt(2)]. For r<=8 it checked 9,623 signed factor tuples, 17,505 admissible allocations, 3,121 finite activation thresholds, 328 complete eight-window transformations, 344 truncated-window transformations, odd-offset parity, monotonicity, the stable-limit predicate, and stabilization by q=3r+7. All checks passed. These finite computations validate the transcription and the threshold transform; they do not prove any infinite-tail assertion.
 
 [ActivationWindow48.lean](../sims/ActivationWindow48.lean) is a self-contained Lean 4.36.0-rc2/Std file proving the natural-number parity reductions for the full and truncated threshold weights. Both printed axiom reports contain only propext. The real-inequality monotonicity theorem remains an analytic proof above; the Lean file does not formalize sqrt(2), the determinant chart, or the infinite sum.
 
