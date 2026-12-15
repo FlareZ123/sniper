@@ -1,0 +1,34 @@
+name: Agent102 HAMP third-maximum coefficients
+on:
+  push:
+    branches:
+      - ci/agent102
+    paths:
+      - 'problems/random-sumset-fringe-tail/sims/third_coeff_agent102.py'
+      - 'problems/random-sumset-fringe-tail/sims/HampCoeff102.lean'
+      - '.github/workflows/agent102-hamp-third-coeff.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/random-sumset-fringe-tail/sims/third_coeff_agent102.py
+            problems/random-sumset-fringe-tail/sims/HampCoeff102.lean
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Verify source hashes and rational diagnostics
+        run: |
+          test "$(git hash-object problems/random-sumset-fringe-tail/sims/third_coeff_agent102.py)" = b368df902a17d02663324bec63acf83da77e41f5
+          test "$(git hash-object problems/random-sumset-fringe-tail/sims/HampCoeff102.lean)" = 975407429e457d6627258061c1d091ad9e6e1a07
+          python3 problems/random-sumset-fringe-tail/sims/third_coeff_agent102.py
+      - name: Lean 4.36.0-rc2
+        run: |
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          /tmp/lean-4.36.0-rc2-linux/bin/lean --trust=0 --error=hasSorry problems/random-sumset-fringe-tail/sims/HampCoeff102.lean
