@@ -1,0 +1,42 @@
+name: Agent133 fixed-field incidence and tensor selector
+on:
+  push:
+    branches: [ci/agent133]
+    paths:
+      - '.github/workflows/agent133-hodge-incidence.yml'
+      - 'problems/simplicial-hodge-torsion/sims/incidence_selector_agent133.py'
+      - 'problems/simplicial-hodge-torsion/sims/TensorSelector133.lean'
+      - 'problems/simplicial-hodge-torsion/sims/IncidenceOrbit133.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/simplicial-hodge-torsion
+      - name: Literal incidence, Gram, orbit and modular tensor checks
+        run: |
+          python3 problems/simplicial-hodge-torsion/sims/check_primitive_agent76.py
+          python3 problems/simplicial-hodge-torsion/sims/incidence_selector_agent133.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean checks and accepted axiom audit
+        run: |
+          set -euxo pipefail
+          lean --version
+          for f in Transvection76 TensorSelector133 IncidenceOrbit133; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true "problems/simplicial-hodge-torsion/sims/$f.lean" | tee -a "$RUNNER_TEMP/lean.log"
+          done
+          python3 -c 'import re,sys; s=open(sys.argv[1]).read(); rows=re.findall(r"depends on axioms: \[(.*?)\]",s); assert len(rows)==16,rows; assert all(set(map(str.strip,r.split(","))) <= {"propext","Classical.choice","Quot.sound"} for r in rows),rows; assert s.count("does not depend on any axioms")==1' "$RUNNER_TEMP/lean.log"
