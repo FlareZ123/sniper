@@ -1,0 +1,27 @@
+name: Agent36 quartic resolution scalar replay
+on:
+  push:
+    branches: [ci/agent36]
+    paths:
+      - 'problems/dao-four-cubes-membership/sims/QuarticResolution36.lean'
+      - 'problems/dao-four-cubes-membership/sims/quartic_resolution36.py'
+      - '.github/workflows/agent36-quartic-resolution.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict scalar kernel and exact cap-18 checks
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd problems/dao-four-cubes-membership/sims
+          test "$(git hash-object QuarticResolution36.lean)" = e6260d067ae0a045a833e7d7656abdd91738e390
+          test "$(git hash-object quartic_resolution36.py)" = ffe073d73add6ffcd16faa5c1480addc733bd4fd
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o QuarticResolution36.olean QuarticResolution36.lean
+          LEAN_PATH="$PWD" leanchecker QuarticResolution36
+          python3 quartic_resolution36.py
