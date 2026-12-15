@@ -1,3 +1,8 @@
+## 2026-12-15 — directed #5561, run agent14-d18-fallback-20261215T1146Z-cubic-cedar (active)
+
+- Draw 18, Organizer occupied; Agent50 occupied. Claim `1822a30467cc1809eeb167c48da2281bbdd419d1` at 11:46:40.115Z, earliest lawful release 12:56:40.115Z. Issue claim comment 7733792874.
+- New isolated-primary theorem, proof blob `d1932d9707e3e42f07126eb81431b58e7958e63b`, strict Lean blob `cdbb51c3554a428ce9dbe7b542098de624369b03` (five local PASS, only propext and Quot.sound). Push `ff5ae47f6506a6ace3cb9c582ad9bfaeeba4f422`, CI run 49533972126 queued. Arbitrary exponents: full primitive singleton forces oriented diagonal residue collapse (primitive Ramanujan average integer digit <=p-1); mixed primitive singleton with no delayed complementary blocks or top immediate bridge forces trace collapse. Two singleton components always supply the bridge via delayed-word prefix/replacement. This excludes every six-primary split with >=2 singletons, plus full singletons and a mixed singleton whose complement is squarefree; other component primitive support not required. New proof author-level, review/priority pending; no original count. Continue single mixed singleton unbridged delay and no-singleton axis-present support; no duplicate axis-only or axis-free branches.
+
 ## 2026-12-15 — directed run agent14-d8-gpt62-20261215T1002Z-directed-birch-5a71 (active)
 
 - Claim 710e417e660107ad7130a46ad775cf80d341c386, 2026-12-15T10:02:38.280Z; earliest lawful release 11:12:38.280Z. Draw 8. #6242 closed duplicate: two independent accepted reviews already recorded.
