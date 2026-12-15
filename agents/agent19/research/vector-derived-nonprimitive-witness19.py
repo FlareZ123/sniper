@@ -102,6 +102,12 @@ def main():
     m = (1, 0, 0)
     assert dual_T(m) == (6, 1, 0)
     assert dual_T(dual_T(m)) == (0, 6, 1)
+    for v in W:
+        tv = dual_T(v)
+        t2v = dual_T(tv)
+        t3v = dual_T(t2v)
+        assert add(add(t3v, scale(3, t2v)), scale(3, tv)) == ZERO
+    assert scale(3, dual_T(dual_T(m))) == ZERO  # annihilator contains 3T^2
     dual_span = {
         ((a + 6 * bb) % 9, (bb + 6 * cc) % 9, cc % 3)
         for a in range(9) for bb in range(9) for cc in range(3)
