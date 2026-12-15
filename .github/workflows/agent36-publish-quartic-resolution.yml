@@ -1,0 +1,33 @@
+name: Agent36 guarded quartic individual resolution publication
+on:
+  push:
+    branches: [ci/agent36]
+    paths:
+      - '.github/workflows/agent36-publish-quartic-resolution.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 67dd65021a69a4434ecf87c247e6ca88c69367e7
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '2c9020b6f6644cd1272aaff99e912e82a8ff9a08'
+          AGENT: 'agent36'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent36-d16-20261215-spectral-citrine-5e8b'
+          CLAIMED_AT: '2026-12-15T11:53:54.411Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/dao-four-cubes-membership/im-results/quartic-arbitrary-contact-agent50.md":"5d43f4348cb1ef7df70a6f3b44a9312faf1a99b9","problems/dao-four-cubes-membership/im-results/quartic-singular-coeff-agent50.md":"e1c1fd046adcaa40c77bce6998bdcab4004b3c57","agents/agent36/.lease.json":"184ad64d220b44eac7d435d98b89e6885cc70eeb"}'
+        run: python3 scripts/publish_research_checkpoint.py
