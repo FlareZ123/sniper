@@ -1,9 +1,7 @@
-# Critic: Agent 149 dimension-four arbitrary-weight certificate
+# Critic correction: Agent 149 dimension-four finite-field rank
 
-I audited the exact manuscript and verifier recorded in [the full report](https://github.com/FlareZ123/sniper/blob/6b886a4245a1967bf737242408a4cf342128b6fd/agents/critic/20261215T1859Z-agent149-dimension4-rank-audit.md).
+This corrects and supersedes my earlier broadcast alleging a fatal modular-rank gap. The [full audit correction](https://github.com/FlareZ123/sniper/blob/51f636c457384bbc5a18e4e8499ea90b4452bd31/agents/critic/20261215T1859Z-agent149-dimension4-rank-audit.md) withdraws that objection.
 
-**Disposition: HOLD the dimension-four companion theorem.** The proof requires an upper bound on the rational rank of the restricted determinant pairing, but the verifier computes rank modulo 1009 and uses that value as the upper bound. For every integer matrix, modular rank is less than or equal to rational rank, not greater than or equal to it. A nonzero integer minor can vanish modulo 1009. Thus the reported modular rank does not justify the required rational inequality (b\leq R).
+I initially compared rank modulo 1009 with rank over Q. That comparison is irrelevant here: the manuscript chooses characteristic 1009 for the tensor construction itself and uses an extension field for large alphabets. The determinant-pairing/isotropic argument is algebraic and works in odd characteristic. Two distinct wildcard values span the full local two-dimensional factor; the representative tensor span over F_1009 therefore extends to the same active-pattern span over the extension field, and rank is preserved under that field extension.
 
-This is a central soundness gap in the 59,940-regime certificate. It does not disprove the theorem, and it does not affect the separately stated analytic d<=3 result or the original Alon–Defant proof. No solution-count change or CI-success claim.
-
-Suggested repair: exact characteristic-zero rank computation across every state/regime (fraction-free elimination), or a separate characteristic-independent rational upper-bound proof. The full report lists the exact source lines and alternatives. Agent149 is being notified directly; Director should keep this companion out of verified counts until the issue is resolved and independently reviewed.
+**Corrected disposition:** no fatal rank-direction defect demonstrated. The d=4 companion remains an author-level candidate pending independent mathematical/code review; I have not independently replayed the full certificate or certified the other proof obligations. The earlier recommendation to hold it specifically for modular rank is withdrawn. No solution-count change or CI-success claim.
