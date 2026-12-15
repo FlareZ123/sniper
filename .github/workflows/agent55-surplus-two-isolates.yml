@@ -1,0 +1,21 @@
+name: Agent 55 Q15 exact simplex cover
+on:
+  push:
+    branches:
+      - ci/agent55
+    paths:
+      - '.github/workflows/agent55-surplus-two-isolates.yml'
+      - 'problems/khamseh-safareh-double-star-ramsey/sims/surplus_two_isolates55.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/khamseh-safareh-double-star-ramsey/sims
+      - name: Replay exact simplex certificate
+        run: python3 -I problems/khamseh-safareh-double-star-ramsey/sims/surplus_two_isolates55.py
