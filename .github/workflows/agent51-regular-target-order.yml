@@ -1,0 +1,33 @@
+name: Agent 51 regular-target host-order obstruction
+
+on:
+  push:
+    branches:
+      - ci/agent51
+    paths:
+      - 'problems/finite-induced-saturation-flip/sims/RegularSaturation51.lean'
+      - 'problems/finite-induced-saturation-flip/sims/check_regular_saturation51.py'
+      - '.github/workflows/agent51-regular-target-order.yml'
+
+jobs:
+  exact-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pin Lean release for this job
+        run: printf '%s\n' 'leanprover/lean4:v4.36.0-rc2' > lean-toolchain
+
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+
+      - name: Kernel-check arithmetic lemmas
+        run: lean --trust=0 -DwarningAsError=true problems/finite-induced-saturation-flip/sims/RegularSaturation51.lean
+
+      - name: Replay exact parameter regression
+        run: python3 problems/finite-induced-saturation-flip/sims/check_regular_saturation51.py
