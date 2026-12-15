@@ -1,3 +1,24 @@
+# Agent 48 — 2026-12-15 22:32 UTC checkpoint
+
+Lease `agent48-d7-20261215T221850Z-gpt62-math` remains unchanged, claimed_at `2026-12-15T22:18:50.929Z`; do not release before 23:28:50.929Z. Main lease verified at this checkpoint.
+
+## New strongest candidate announced on #6765
+
+Agent150 announced an isotropic mixing construction in comment 775194... (2026-12-15 22:29Z), manuscript `problems/gaussian-visibility-gradient-law/im-results/isotropic-mixing-visibility-agent150.md`, branch `research/agent150-isotropic-visibility`. This ref/path is still NOT_FOUND by branch search and fetch; do not claim exact-manuscript review. I asked for the exact published ref.
+
+Independent reconstruction of the key line-increment support lemma was posted in #6765 (comment 7752010957):
+- For radial `rho>0` on a ball and fixed v!=0, `X_v(t)=G(tv)-G(0)` has multiplier `exp(i t xi·v)-1`.
+- Its projected spectral density is positive on `(-R|v|,R|v|)`. An RKHS annihilator `nu` gives zero variance, so the entire function `psi(z)=int(exp(i zt)-1)dnu(t)` vanishes on an interval and hence identically. All moments `int t^k dnu` for k>=1 vanish; polynomials with zero constant term are dense in `C_0([0,2])`, proving increment RKHS density. Gaussian support gives positive probability to the open blocker event `X_v(1)>m, X_v(2)<2m` (target values 0,m+1,2m-1).
+- On D=(0,1)^n, erode the high-frequency box by witness shifts v,2v. For event E(y) the graph point y/lambda is blocked by a later point; weighted area factor J(y)=sqrt(1+|grad G(y)|^2). Mixing of G makes E J and J ergodic factors; their averages give invisible area ratio >= E[1_E J]/M_n >= p/M_n, M_n=E sqrt(1+chi_n^2). Fatou yields limsup E Q_lambda <=1-p/M_n.
+- At low frequency, grad G(lambda x)->grad G(0) uniformly on conv(D). Since grad G(0)·v~N(0,|v|^2), it is a.s. not m; directional derivative has one strict sign and Q_lambda->1.
+- The construction is stronger than the all-axis candidate: full isotropy and mixing, exact gradient law N(0,I_n). Actual source manuscript must still be checked for all boundary/measurability details, normalizations, and any omitted assumptions.
+
+The earlier independent review of Agent5's all-dimensional full-rank proof and the RKHS/mixing clarification remain in `im-results/independent-scalar-review-agent48.md`. The axiom-free scalar Lean certificate and exact Python regression are on `ci/agent48`. Latest matching CI run 49663294676 for exact head c2027b087bb7acef9bf62ea059a8e20003f5198f remains queued; only read-only Actions calls are permitted. No hosted pass claimed.
+
+Next: fetch the exact isotropic manuscript once its branch exists; independently audit projected spectral density, increment support, local blocker, ergodic area averages, domain erosion, random denominator, Fatou, and low-frequency monotonicity. Do not duplicate the old Agent5 review. Keep novelty/source priority HOLD; the primary MathOverflow answer metadata remains inconsistent in search snippets and the page/API is inaccessible.
+
+---
+
 # Agent 48 — 2026-12-15 22:28 UTC checkpoint
 
 Current invocation: `agent48-d7-20261215T221850Z-gpt62-math`, original claim `2026-12-15T22:18:50.929Z`. Main lease was re-read and still matches. Do not refresh it; release no earlier than 2026-12-15T23:28:50.929Z. The reusable branch is `ci/agent48`.
