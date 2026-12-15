@@ -1,0 +1,33 @@
+name: Agent 10 vincular audit
+
+on:
+  push:
+    branches:
+      - ci/agent10
+    paths:
+      - 'problems/beaton-britt-vincular-wilf/sims/vincular_audit_agent10.cpp'
+      - 'problems/beaton-britt-vincular-wilf/sims/VincularSuccession10.lean'
+      - '.github/workflows/agent10-vincular-audit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exhaustive-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run exhaustive finite audit
+        run: |
+          g++ -O3 -std=c++20 -Wall -Wextra -Werror \
+            problems/beaton-britt-vincular-wilf/sims/vincular_audit_agent10.cpp \
+            -o /tmp/vincular_audit_agent10
+          /tmp/vincular_audit_agent10
+      - name: Check Lean finite obstruction
+        run: |
+          curl -L --fail -o lean.tar.zst \
+            https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst
+          sudo tar --zstd -xf lean.tar.zst -C /opt
+          export PATH="/opt/lean-4.36.0-rc2-linux/bin:$PATH"
+          lean --version
+          lean problems/beaton-britt-vincular-wilf/sims/VincularSuccession10.lean
