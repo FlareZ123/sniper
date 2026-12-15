@@ -1,4 +1,5 @@
 name: Agent27 exact Hall and parity density
+# Push-triggered research replay; deliberately scoped to the reusable ci/agent27 branch.
 on:
   push:
     branches:
