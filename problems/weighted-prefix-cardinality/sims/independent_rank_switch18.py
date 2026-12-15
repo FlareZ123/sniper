@@ -116,6 +116,34 @@ def test_sole_axis_next_level():
     return cases
 
 
+
+def test_first_defect_axis_payment():
+    # J_{e-1}=0 and J_e=H_e-v_e=h>0 imply H_e>=1.
+    for h in range(1,8):
+        for v in range(8):
+            H = h + v
+            assert H >= 1
+    # Axis + one pre-existing rank-one root expands to n1>=2 and U>=1.
+    # Every demand w<4 is payable with at most one rank-one coin,
+    # leaving a rank-one survivor.
+    cases = 0
+    for n1 in range(2,8):
+        for U in range(1,8):
+            for w in range(4):
+                if w == 0:
+                    z, t = 0, 0
+                elif w == 1:
+                    z, t = 1, 0
+                elif w == 2:
+                    z, t = 0, 1
+                else:
+                    z, t = 1, 1
+                assert z <= U and t <= n1
+                assert z + 2*t == w
+                assert n1 - t >= 1
+                cases += 1
+    return cases
+
 def test_reflected_deletion():
     cases = 0
     for H, v, previous, rank_two in product(
@@ -132,6 +160,7 @@ if __name__ == "__main__":
     a = test_ordered_bundle_prefixes()
     b = test_payment_and_axis_invariant()
     c = test_sole_axis_next_level()
-    d = test_reflected_deletion()
+    d = test_first_defect_axis_payment()
+    e = test_reflected_deletion()
     print(f"PASS: {a} ordered-bundle profiles; {b} exact-payment cases; "
-          f"{c} sole-axis cases; {d} reflected-deletion cases")
+          f"{c} sole-axis cases; {d} first-defect payment cases; {e} reflected-deletion cases")
