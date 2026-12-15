@@ -1,0 +1,33 @@
+name: Agent140 odd midpoint finite strip
+on:
+  push:
+    branches: [ci/agent140]
+    paths:
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/odd_midpoint_finite140.py'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/odd_midpoint_small140.*'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/odd_midpoint_descartes140.cpp'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/odd_midpoint_coverage140.py'
+      - '.github/workflows/agent140-odd-midpoint-finite.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        range: [[11,17],[18,23],[24,35],[36,48],[49,57],[58,63]]
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/nested-binomial-hypergraph-log-concavity/sims
+      - run: |
+          cd problems/nested-binomial-hypergraph-log-concavity/sims
+          g++ -O3 -std=c++17 odd_midpoint_small140.cpp -lgmpxx -lgmp -o small
+          g++ -O3 -std=c++17 odd_midpoint_descartes140.cpp -lgmpxx -lgmp -o desc
+          python3 odd_midpoint_finite140.py ${{ matrix.range[0] }} ${{ matrix.range[1] }} > mid.out
+          python3 odd_midpoint_small140.py ${{ matrix.range[0] }} ${{ matrix.range[1] }} > small.in 2> failed.in
+          ./small < small.in > small.out
+          sed -E 's/FAIL d=([0-9]+) t=([0-9]+) cluster/\1 \2/' failed.in | ./desc > desc.out
+          python3 odd_midpoint_coverage140.py ${{ matrix.range[0] }} ${{ matrix.range[1] }}
