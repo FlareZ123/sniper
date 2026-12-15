@@ -1,0 +1,40 @@
+name: Agent83 weighted FIFO exact quotient
+on:
+  push:
+    branches:
+      - ci/agent83
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd problems/metered-permutation-invariance
+          g++ -O3 -march=native -std=c++20 -fopenmp sims/weighted_fifo_agent83.cpp -o /tmp/wfifo
+          OMP_NUM_THREADS=2 /tmp/wfifo selftest
+  investigate:
+    needs: oracle
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {t: 10, sign: 1, amp: 12, pair: 0}
+          - {t: 11, sign: -1, amp: 12, pair: 0}
+          - {t: 10, sign: 1, amp: 24, pair: 6}
+          - {t: 11, sign: -1, amp: 24, pair: 6}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact signed growth search
+        run: |
+          cd problems/metered-permutation-invariance
+          g++ -O3 -march=native -std=c++20 -fopenmp sims/weighted_fifo_agent83.cpp -o /tmp/wfifo
+          OMP_NUM_THREADS=4 /tmp/wfifo 22 ${{ matrix.t }} 2 45 ${{ matrix.sign }} 1 0 ${{ matrix.amp }} ${{ matrix.pair }} 1 | tee /tmp/wfifo.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weighted-fifo-${{ matrix.t }}-${{ matrix.amp }}
+          path: /tmp/wfifo.log
