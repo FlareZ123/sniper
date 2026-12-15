@@ -48,13 +48,15 @@ For a class of size at least three, use the three-coordinate Gaussian envelope (
 \[
  A(b_1,b_2,b_3)=\frac{1-\prod_i(1-b_i)}{b_1+b_2+b_3},
 \]
-with limiting value 1 when all \(b_i=0\), and let \(T(B)\) be the exact rational Gaussian-theta upper envelope defined in [BlockGaussian50.lean](../sims/BlockGaussian50.lean). The block factor is bounded by
+with limiting value 1 when all \(b_i=0\), and let \(T(B)\) be the exact rational Gaussian-theta upper envelope defined in [BlockGaussian50.lean](../sims/BlockGaussian50.lean). For a block with exactly three coordinates, the block factor is bounded by
 
 \[
 F=\prod_i c_{\epsilon_i}(b_i)
  +\left(\prod_i d_{\epsilon_i}(b_i)\right)
  A(b_1,b_2,b_3)T(b_1+b_2+b_3).
 \]
+
+For a block with more than three coordinates, order the coordinates by decreasing b. The extension lemma in Section 4 of the threefold theorem shows that adding each later coordinate (whose b is no larger than the preceding ones) makes both gamma and eta nonincreasing. Thus the full block factor is bounded by the three-coordinate factor for its three largest b values. It suffices to certify the displayed F for exactly three coordinates.
 
 The original continuous box proof gave \(F\le1\). We sharpen it using the fact that the \(b_i\) are reciprocal integers of fixed parity. For even \(n_i\), the exact values through 10 are \(1/3,1/5,1/7,1/9,1/11\), and the remaining tail is contained in \([0,1/13]\). For odd \(n_i\), the exact values through 9 are \(1/2,1/4,1/6,1/8,1/10\), and the remaining tail is contained in \([0,1/12]\).
 
