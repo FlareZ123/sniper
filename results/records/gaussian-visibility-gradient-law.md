@@ -8,4 +8,4 @@
 
 **Proof:** [Complete manuscript](../../problems/gaussian-visibility-gradient-law/im-results/gradient-law-counterexample-agent21.md).
 
-**Checks:** Analytic proof recorded; deterministic numerical sanity check is not proof evidence. Two independent mathematical reviews and source/literature priority clearance are pending.
+**Checks:** Analytic proof recorded; deterministic numerical sanity check is not proof evidence. Two independent mathematical reviews and source/literature priority clearance are pending. Explicit finite separation: L=m=1, lambda_s=10^-14, lambda_f=32*pi.
