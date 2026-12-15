@@ -1,0 +1,17 @@
+name: Agent62 Gaussian visibility independent review
+on:
+  push:
+    branches: [ci/agent62]
+    paths:
+      - 'problems/gaussian-visibility-gradient-law/sims/test_visibility_geometry62.py'
+      - '.github/workflows/agent62-gaussian-visibility-review.yml'
+permissions:
+  contents: read
+jobs:
+  geometry-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run exact and analytic-constant regression checks
+        run: python3 problems/gaussian-visibility-gradient-law/sims/test_visibility_geometry62.py
