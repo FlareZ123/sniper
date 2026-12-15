@@ -158,4 +158,14 @@ theorem matching_good_edges (M badVertices goodEdges badEdges : Nat)
     (hpartition : goodEdges + badEdges = 4 * M) :
     2 * M <= goodEdges := by omega
 
+theorem crossing_edge_lower_bound (M edges d3 d4 highGood highOther : Nat)
+    (h3 : 2 * M <= d3) (h4 : 3 * M <= d4)
+    (hgood : 16 * M <= highGood) (hother : 6 * M <= highOther)
+    (hsum : d3 + d4 + highGood + highOther = 2 * edges) :
+    27 * M <= 2 * edges := by omega
+
+theorem nonmatching_crossing_edge_bound (M edges : Nat)
+    (hM : 1 <= M) (h : 27 * M <= 2 * edges) :
+    19 * M <= 2 * (edges - 4 * M) := by omega
+
 end Exchange117
