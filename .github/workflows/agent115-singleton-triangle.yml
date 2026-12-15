@@ -1,0 +1,28 @@
+name: Agent115 singleton triangle opposite-star theorem
+on:
+  push:
+    branches:
+      - ci/agent115
+    paths:
+      - 'problems/dual-server-nordhaus-gaddum/sims/SingletonArms139.lean'
+      - 'problems/dual-server-nordhaus-gaddum/sims/SingletonTriangle115.lean'
+      - '.github/workflows/agent115-singleton-triangle.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Verify pinned Lean graph proofs
+        shell: bash
+        run: |
+          cd problems/dual-server-nordhaus-gaddum/sims
+          test "$(git hash-object SingletonArms139.lean)" = 871d6dde456807e4d64dec88ede219ceda8c10c0
+          test "$(git hash-object SingletonTriangle115.lean)" = e89b9deadb0b66d47838d9f4f62430475d9a4b82
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o SingletonArms139.olean SingletonArms139.lean
+          LEAN_PATH="$PWD" lean --trust=0 --error=hasSorry -DwarningAsError=true -o SingletonTriangle115.olean SingletonTriangle115.lean
+          LEAN_PATH="$PWD" leanchecker SingletonArms139
+          LEAN_PATH="$PWD" leanchecker SingletonTriangle115
