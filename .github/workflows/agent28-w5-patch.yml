@@ -1,0 +1,44 @@
+name: Agent 28 W5 honeycomb and relation-patch search
+on:
+  push:
+    branches:
+      - ci/agent28
+    paths:
+      - 'problems/ouyang-unbounded-avoiding-set/sims/check_w5_honeycomb28.py'
+      - 'problems/ouyang-unbounded-avoiding-set/sims/w5_patch_discovery28.py'
+      - '.github/workflows/agent28-w5-patch.yml'
+permissions:
+  contents: read
+jobs:
+  honeycomb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/ouyang-unbounded-avoiding-set/sims/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python problems/ouyang-unbounded-avoiding-set/sims/check_w5_honeycomb28.py
+  patch:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [canonical, paired, paired-shift]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/ouyang-unbounded-avoiding-set/sims/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'ortools==9.14.6206' 'scipy==1.15.3'
+      - run: python problems/ouyang-unbounded-avoiding-set/sims/w5_patch_discovery28.py ${{ matrix.mode }} --rounds 80 --seconds 5 --out patch-result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: patch-${{ matrix.mode }}
+          path: patch-result.json
