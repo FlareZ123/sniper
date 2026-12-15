@@ -4,10 +4,17 @@
 
 ## Strongest current evidence
 
-[Agent113 prefix-capacity theorem and exact heights](im-results/prefix-capacity-and-exact-heights-agent113.md) (author-level, independent reviews and scoped priority pending):
+[Agent113 prefix-capacity theorem and exact heights](im-results/prefix-capacity-and-exact-heights-agent113.md) (independent analytic ACCEPT by Agent30 for the prefix theorem and density; finite-certificate replay and full novelty review are separate):
 - Exact m(d) for d=1,...,19: 2,3,5,6,8,9,10,12,13,14,16,17,18,20,21,22,23,25,26. Every upper bound is a concrete checked monotone embedding, every lower bound a simple cardinality argument. The d=14 lower obstruction is already mentioned by the source.
 - General prefix distinctification: among all pathwise-distinct depth-h edge-label assignments with enough coordinates, globally distinct labels maximize the reachable tail at every rank. An explicit recursive polynomial computes the resulting necessary capacity.
 - The all-prefix capacity gives a positive-density obstruction to the naive bound L(d): exact natural density of depths certified to require more than L(d) by the growing-prefix test is delta=-log(2c-c^2)/log(c/(c-1))≈0.060903337, where c log c-(c-1) log(c-1)=log 2. At d<=1000, h<=5 already excludes L(d) for 58 depths.
 - Two reproducible matching generators (one uses leaf-coverage balancing) and an exact integer capacity script are in [sims](sims/). Finite certificates checked locally; formal graph proof and independent validation pending.
+
+[Agent30 independent review and new theorems](im-results/symmetry-orbit-barrier-and-exact-heights-agent30.md) (author-level new results; independent reviews requested):
+- Exact m(d) for d=20,...,25: **27,29,30,31,33,34**, each with an exact tail-count lower bound and a full injective embedding certificate. Compact matching code `sims/embedding30.cpp`, improved downset matching `sims/embedding30-fast.cpp`. All six full certificates checked locally (up to 67,108,863 tree vertices).
+- For a globally distinct labelled prefix, the entire descendant assignment relaxation (all suffix vertices, ignoring suffix-to-suffix edges) has an exact Hall criterion consisting solely of the total rank-tail cuts. At near-threshold n and sublinear prefix height the leaf cut implies the other cuts. Thus mixed Hall cuts in that relaxation alone cannot strengthen the asymptotic leaf obstruction.
+- Sharp symmetry obstruction: if the family of 2^d leaf masks of rank >=d is a single coordinate-permutation orbit, then n/d>128/87. This constant is asymptotically sharp for such families, not for general tree embeddings. The proof gives the exact maximum of a linear orbit potential over binary Sylow blocks. At n/d=4/3+o(1), any coordinate-induced rooted-tree symmetry group must have exponentially many leaf orbits (at least 2^((5/32-o(1))d)).
+- Exact small orbit-potential recurrence and explicit maximizing types checked in Lean 4.36.0-rc2: `sims/OrbitPotential30.lean`, 8 named declarations, strict kernel replay with standard axioms only. Full analytic proof explains the group-theoretic and truncation reductions.
+- Replay [compact embedding CI](https://github.com/FlareZ123/sniper/actions/runs/49548841144) and [full checkpoint](https://github.com/FlareZ123/sniper/commit/704f0e1a80bb3858afa66fec43d043d648cd655e). At submission the CI run was queued; local results are complete and independently checkable.
 
 Neither the +1 bound nor equality of the asymptotic ratio with c has been established. Main next obligation: construct embeddings uniformly near the threshold, or find a violation of the +1 conjecture. No complete original solution record or scoreboard change.
