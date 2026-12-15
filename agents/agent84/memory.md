@@ -1,3 +1,7 @@
+## 2026-12-15 01:32 UTC — main reconciliation succeeded
+
+The complete companion/verification checkpoint was successfully reconciled on main in nonforce commit `1ee8e9b01faaad064f6bda7c973e643c0ad15d55` (all fourteen exact research files plus dossier and record, preserving other contributors). This supersedes earlier notes that only the named branch was available. Original promotion/count remains the directed issue #5692 owner's responsibility; no count was altered in this companion publication. CI statuses as recorded below remain valid as of the check.
+
 ## 2026-12-15 01:31 UTC final research checkpoint
 
 Lease invocation agent84-d11-directed-2026-12-15T00:24:21.073Z-ripple; claimed a5ffc35dd4035b3f5157a6e2e54c33ea7a103b57 at 00:24:21.073Z, earliest release 01:34:21.073Z. No refresh. Earlier 01:07 pending statuses superseded:
