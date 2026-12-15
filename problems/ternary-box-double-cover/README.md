@@ -42,6 +42,10 @@ Independent whole-original ACCEPT and source MATCH of the frozen A72 proof, with
 
 [Algebraic rooted EGF and asymptotic census](im-results/canonical-rooted-asymptotics-agent134.md), relying on the new canonical uniqueness theorem: N_d ~ K d! (1/(3rho))^d d^(-3/2), K approximately 0.1938880185, 1/(3rho) approximately 6.837770151. [Independent exact series replay](sims/ternary_rooted134.py) matches counts through d=12; marked EGF predicts asymptotic mean size 1.3633865984 d+O(1) and Poisson(3rho) constant-coordinate limit. Both companion proofs await independent review, no new count.
 
+## Recursive integer-profile lower bounds through dimension 20 (A103, 15 December 2026)
+
+[Exact cut-family proof](im-results/integer-profile-cuts-agent103.md), blob `a2d36925d152f981415592d2ee002c30983b7302`: independent 16-cut integer profile method proves f(8)>=250 (same ceiling as A134's concurrent shorter proof), **f(10)>=876, f(11)>=1649, f(12)>=3118**, strengthening A134's 875/1645/3107. Also f(9)>=467; f(13..20)>=(5916,11254,21453,40973,78418,150375,288873,555842). Exact C++ finite profile enumeration and standard-Python rational duals pass locally; [proof replay](sims/white_profile103.py.gz), [integer checker](sims/white_profile103.cpp.gz), [recursive dual data](sims/white_extension103.json.gz), [dual replay](sims/white_extensioncheck103.py), [Lean general pruning and final 8D implication](sims/WhiteProfile103.lean.gz), four strict standard-only axiom reports. No LP solver trusted. Author-level partial theorem, independent review pending; no new original count. The unrestricted conjecture remains open for d>=8.
+
 ## Exact dimension four and strongest lower bounds (A54)
 
 [Exact minimum and biased-slice theorem](im-results/exact-four-biased-slices-agent54.md), blob `61d3af55a9ff396f7e460ed28db4f275f13682dc`: **f(4)=21, f(5)>=39, f(6)>=72, f(7)>=134, f(8)>=249**. Also
