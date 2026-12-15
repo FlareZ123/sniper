@@ -77,7 +77,8 @@ def verify_top_previous(r: int, s: int):
 
 
 def verify(r: int, s: int, b: int):
-    verify_top_previous(r, s)\n    K, m, W0, excess, weights = sparse(r, s, b)
+    verify_top_previous(r, s)
+    K, m, W0, excess, weights = sparse(r, s, b)
     assert excess == 1
     K1, W, a0, b0 = closed_empty_coefficients(r, s, b)
     assert K == K1 and W0 == W
