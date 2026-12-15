@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - ci/agent149
+    paths:
+      - '.github/workflows/symmetric-four-block-mod16-agent149.yml'
+      - 'problems/threshold-adjacency-integral-synthesis/sims/**'
 
 jobs:
   exact-replay:
@@ -33,3 +36,7 @@ jobs:
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/threshold-adjacency-integral-synthesis/sims/SingletonClassification149.lean
       - name: Replay exact singleton five-matrix classification
         run: python3 problems/threshold-adjacency-integral-synthesis/sims/singleton_classification_agent149.py
+      - name: Check merged-run gap equations and Pell seed identities
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/threshold-adjacency-integral-synthesis/sims/MergedRunClassification149.lean
+      - name: Replay merged-run classification and unbounded Pell constructions
+        run: python3 problems/threshold-adjacency-integral-synthesis/sims/merged_run_classification_agent149.py
