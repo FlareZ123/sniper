@@ -35,4 +35,37 @@ theorem small_cut_lifts_to_at_most_three
   simp [liftedCutSize]
   omega
 
+
+/-- In a simple cubic graph, a shore of a 2-edge cut has even size
+    and cannot have size two, hence has at least four vertices. -/
+theorem two_cut_shore_size
+    (n e : Nat)
+    (h : 3 * n = 2 * e + 2)
+    (hsimple : 2 * e ≤ n * (n - 1)) :
+    4 ≤ n := by
+  omega
+
+theorem two_cut_shore_even
+    (n e : Nat)
+    (h : 3 * n = 2 * e + 2) :
+    n % 2 = 0 := by
+  omega
+
+/-- A nontrivial shore of a 3-edge cut in a triangle-free simple cubic
+    graph has odd size; if it is not a triangle, it has at least five
+    vertices. -/
+theorem nontrivial_trianglefree_three_cut_shore_size
+    (n e : Nat)
+    (h : 3 * n = 2 * e + 3)
+    (hn : 1 < n)
+    (hnot3 : n ≠ 3) :
+    5 ≤ n := by
+  omega
+
+theorem three_cut_shore_odd
+    (n e : Nat)
+    (h : 3 * n = 2 * e + 3) :
+    n % 2 = 1 := by
+  omega
+
 end MarkedCubicCutCounts
