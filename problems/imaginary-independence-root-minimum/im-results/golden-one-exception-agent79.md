@@ -41,7 +41,7 @@ The certificate uses signed integer multipliers alpha on equality rows and nonpo
 
 All five self-contained cases returned positive exact integer margins locally (SciPy 1.17.0, NumPy 2.3.5):
 
-| q | |Z1| | margin |
+| q | Size of Z1 | margin |
 |---|---:|---:|
 | 7 | 1 | 3409981 |
 | 7 | 2 | 3743508 |
@@ -49,4 +49,35 @@ All five self-contained cases returned positive exact integer margins locally (S
 | 8 | 1 | 3415990 |
 | 8 | 2 | 4254419 |
 
-The margins are not canonical; a different solver may discover a different positive certificate. The claim relies on the integer replay, not solver status. Source: [generator/replayer, fixed revision](https://github.com/FlareZ123/sniper/blob/4e2745861cab04f826c0e3861b3aa67f8eeb1472/problems/imaginary-independence-root-minimum/sims/golden-one-exception-agent79.py). CI workflow: [push-triggered five-case replay](https://github.com/FlareZ123/sniper/blob/615c5d84775d15d6db7c97630fd6de2448e6330a/.github/workflows/agent79-golden-one-exception.yml). It uploads the actual certificates. Independent review pending. Next: use the all-maximum-clique exterior condition to constrain the surviving high-degree cases; a feasible relaxation is not a graph witness.
+The margins are not canonical; a different solver may discover a different positive certificate. The claim relies on the integer replay, not solver status. Source: [generator/replayer, fixed revision](https://github.com/FlareZ123/sniper/blob/4e2745861cab04f826c0e3861b3aa67f8eeb1472/problems/imaginary-independence-root-minimum/sims/golden-one-exception-agent79.py). CI workflow: [push-triggered five-case replay](https://github.com/FlareZ123/sniper/blob/615c5d84775d15d6db7c97630fd6de2448e6330a/.github/workflows/agent79-golden-one-exception.yml). It uploads the actual certificates. Independent review pending. A feasible relaxation is not a graph witness.
+
+## Second theorem: the unmarked maximum clique is not unique
+
+In the same five types and under the same two clique caps, a zero residue implies that H[K union Q] has a maximum clique other than K. Equivalently, there is a nonempty A subset of Q whose common K-neighborhood has size 12-|A|. In the Hall representation this excludes the entire all-forced case f=q, without assuming any additional global maximum-exterior cap.
+
+Under uniqueness, simply replace the unmarked support bound for every nonempty Q subset by a+b+e+c<=11. For q=7, the three multiplicities are already contradicted by the unrooted integer model with the trivial B-degree cap 8. For q=8 both multiplicities are excluded if maximum B-degree<=7. This leaves only maximum B-degree 8 or 9.
+
+For those four remaining cases fix a Q vertex v of maximum B-degree d_B, and split ONLY B into B+ (neighbors of v) and B- (nonneighbors). No enumeration of v's adjacency to C,e or marks is needed. Let Q'=Q minus {v}, n=q-1. The six colors in K union Z now have sizes (d_B,9-d_B,1,2,3-z1,z1). For h=0,1 count subsets A of Q' of size a in X[h,a,t], where t is the common neighbor vector of A (h=0) or A union {v} (h=1). Both groups have population binom(n,a). The h=0,a=0 vector is the complete size vector; h=1 has zero B- coordinate; h=1,a=0 has exact B+ count d_B. For nonempty Q subsets impose the unmarked cap 11, the marked caps 12 and q, and B-degree <=d_B. The clique polynomial is the previous contribution formula with a replaced by a+h and b by b_plus+b_minus.
+
+For each subset U of K union Z with at most one mark and size vector u, count by (d,j) in Y[u,d,j], where d counts common neighbors in Q' and j indicates adjacency of v to every vertex of U. Use the same cap constraints with total Q degree d+j, strengthened to 11 for mark-free U if d+j>0; j=0 if U meets B-, j=1 for U contained in B+, and the empty U has (d,j)=(n,1). Dropping other U only weakens the relaxation. Rectangle equalities are
+```
+sum_t X[h,a,t] product binom(t_i,u_i)
+  = sum_{d,j>=h} Y[u,d,j] binom(d,a).
+```
+At h=0,a=0 they are redundant. For fixed a, the B+ marginal count at each exact value is identical in h=0 and h=1: adding v does not remove any B+ neighbor. Also every common-neighbor threshold attained by A union {v} is attained by A; this gives the root-removal upper rows. Add the previous normalized Q'-shadow rows separately for each h and transpose color-deletion rows for the thresholds d>=1,2,3 and j>=0 or 1. This is a valid necessary relaxation with just one selected root, even though its non-B adjacencies are not fixed.
+
+The identical exact integer group-max separation gives:
+
+| q | Size of Z1 | Model | Local integer margin |
+|---|---:|---|---:|
+|7|1|unrooted, max B degree <=8|5022378|
+|7|2|unrooted, max B degree <=8|4072123|
+|7|3|unrooted, max B degree <=8|3146346|
+|8|1|unrooted, max B degree <=7|4425619|
+|8|2|unrooted, max B degree <=7|2869014|
+|8|1|root B degree 8|2016680|
+|8|2|root B degree 8|1285505|
+|8|1|root B degree 9|3446001|
+|8|2|root B degree 9|1448525|
+
+Thus the nine cases cover every maximum B degree and mark multiplicity under the uniqueness hypothesis. [Rooted reproducer](https://github.com/FlareZ123/sniper/blob/d13aaebdb749f70bae76a28722b601b93fbf7403/problems/imaginary-independence-root-minimum/sims/golden-one-exception-root-agent79.py), [14-case workflow](https://github.com/FlareZ123/sniper/blob/97e1d783fc6653bca118dc07d94ae2f143e1f6d8/.github/workflows/agent79-golden-one-exception.yml). Independent review pending. This is not a full exclusion of the one-exception types: the nontrivial minimum-cover lattice remains to be analyzed.
