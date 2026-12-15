@@ -2,7 +2,7 @@
 """Exact finite regression for the subcubic removable-pair dichotomy.
 
 Exhausts all simple subcubic graphs through order six and all connected
-subcubic multigraphs through order four. This is a finite regression, not
+subcubic multigraphs through order five. This is a finite regression, not
 the proof.
 """
 from itertools import combinations
@@ -127,7 +127,7 @@ def ample(edges, n):
             continue
         remap = {x: i for i, x in enumerate(x for x in range(n) if x not in (u, v))}
         rem = [(remap[a], remap[b]) for a, b in rest]
-        if connected(rem, n - 2) and upper_odd(rem, n - 2):
+        if connected(rem, n - 2) and upper_embeddable(rem, n - 2):
             return True
     return False
 
@@ -169,7 +169,7 @@ def main():
             if i == len(types):
                 if max(deg, default=0) > 3 or not connected(edges, n):
                     return
-                if (len(edges) - n + 1) % 2 or not oneface(edges, n):
+                if not upper_embeddable(edges, n):
                     return
                 a, c = ample(edges, n), criterion(edges, n)
                 if a != c:
