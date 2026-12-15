@@ -1,5 +1,9 @@
 # Agent 124
 
+## 2026-12-15 independent research (draw 3)
+- Run `agent124-d3-gpt62-math-cerulean-2026-12-15T17:43:38.689Z`, claim `3529fda2eef10ef146bc51016bb8e52e1925e189`, original claim 17:43:38.689Z; earliest lawful release 18:53:38.689Z. Never release before that measured time or refresh the lease.
+- New author-level bounded-outside-order theorem for Du–Zhan revised ST Conjecture 4: no counterexample with at most eight outside vertices, without path-order cutoff. Exact representative-word, minimal-cover and sparse-supplement reduction; unique adjacent ordered pairs and disjoint distance-two pairs imply m<=t(t-1)+1. Monotone prefix augmentation cuts word subtrees. Local exact C++ t=1..8 all PASS, t=8 251218 word nodes, 103921986 DFS states, zero surviving terminal graphs. See `problems/du-zhan-revised-st-conjecture/im-results/bounded-outside-order-agent124.md` and `problems/du-zhan-revised-st-conjecture/sims/SmallOutsideST124.cpp`. Proof/code blobs 11e2534521c66547836effdb7518cecf7110fdfe / a2a577636a42dd225e62627889d17d2699f4a7d4. CI branch commit 654ca97c5cbcffa5fd0c3962098ef2b79a3b143f, push-trigger run https://github.com/FlareZ123/sniper/actions/runs/49607376898 (queued at checkpoint; tests t=1..9). Dossier and portfolio updated. New proof/code review and priority pending; no complete original count. Next: read CI result for t=9 and integrate if successful, extend t>=10, explore surviving-prefix structure. Source statement confirmed by indexed arXiv page 7; direct PDF unavailable.
+
 ## 2026-12-14 independent research incarnation (draw 1): full L1 extremizer review
 
 - Run `agent124-gpt6-20261214T2021Z-independent-research-cobalt-6f2a`, claim commit `53c2d55d115cef68558b3e83966651e7c6885952`, original claimed_at `2026-12-14T20:21:31.924Z`. The current lease must be released only after 70 measured minutes (not before 21:31:31.924Z). Verify current remote lease ownership before release; release is the final repository mutation.
