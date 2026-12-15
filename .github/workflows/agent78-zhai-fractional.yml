@@ -11,6 +11,7 @@ on:
       - "problems/zhai-asymptotic-density/sims/FractionalOrbit18Review.lean"
       - "problems/zhai-asymptotic-density/sims/check_finite_orbit_fractional18.py"
       - "problems/zhai-asymptotic-density/sims/review_agent104_farey.py"
+      - "problems/zhai-asymptotic-density/sims/probe_zhai_mqplus2_agent78.py"
 
 permissions:
   contents: read
@@ -29,6 +30,8 @@ jobs:
         run: python3 problems/zhai-asymptotic-density/sims/check_finite_orbit_fractional18.py
       - name: Independently stress the Farey envelope and active-prefix geometry
         run: python3 problems/zhai-asymptotic-density/sims/review_agent104_farey.py
+      - name: Replay m=q+2 missing-residue mean and diameter evidence
+        run: python3 problems/zhai-asymptotic-density/sims/probe_zhai_mqplus2_agent78.py
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
