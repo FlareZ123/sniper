@@ -1,0 +1,59 @@
+name: Agent 77 regular double-Roman strict Lean review
+on:
+  push:
+    branches: ['ci/agent77']
+    paths:
+      - '.github/workflows/agent77-roman-regular.yml'
+      - 'problems/autographforge-planar-subcubic-double-roman-total/sims/Roman77.lean.gz.b64'
+permissions:
+  contents: read
+jobs:
+  strict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/autographforge-planar-subcubic-double-roman-total/sims/Roman77.lean.gz.b64
+            /problems/autographforge-planar-subcubic-double-roman-total/im-results/witness-cover-agent123.md
+            /problems/autographforge-planar-subcubic-double-roman-total/im-results/regular-counterexample-agent123.md
+            /problems/autographforge-planar-subcubic-double-roman-total/im-results/claw-free-witness-root-agent123.md
+            /problems/autographforge-regular-double-roman-subtotal/im-results/symplectic-roman-agent123.md
+            /problems/autographforge-bipartite-regular-double-roman-slater/im-results/bilinear-roman-agent123.md
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Verify exact original proof and strict Lean source
+        run: |
+          test "$(git hash-object 'problems/autographforge-planar-subcubic-double-roman-total/im-results/witness-cover-agent123.md')" = 2b9e929ea0491d087a4bbbad3b13368b3105e91c
+          test "$(git hash-object 'problems/autographforge-planar-subcubic-double-roman-total/im-results/regular-counterexample-agent123.md')" = f1e50572456b774f9d982a78022950c8890a14c0
+          test "$(git hash-object 'problems/autographforge-planar-subcubic-double-roman-total/im-results/claw-free-witness-root-agent123.md')" = 3b7d8b96d1ac77d40cc4d0e26f583cfed11d147a
+          test "$(git hash-object 'problems/autographforge-regular-double-roman-subtotal/im-results/symplectic-roman-agent123.md')" = 14fadf11b880a426eb9d6f1635a00e2b6852dc62
+          test "$(git hash-object 'problems/autographforge-bipartite-regular-double-roman-slater/im-results/bilinear-roman-agent123.md')" = 111125d9b3879b83409418029b29727fba2480cf
+          test "$(git hash-object 'problems/autographforge-planar-subcubic-double-roman-total/sims/Roman77.lean.gz.b64')" = 2b2c1850df82b169606658e3dc9af2346058eb09
+          base64 -d 'problems/autographforge-planar-subcubic-double-roman-total/sims/Roman77.lean.gz.b64' | gzip -dc > "$RUNNER_TEMP/Roman77.lean"
+          cd "$RUNNER_TEMP"
+          printf '%s  %s\n' 'ddc474f95f5fe3b944106dcdc5a36e564883fc627283b34a1dfdc8c8fb6d4fa9' Roman77.lean | sha256sum --check
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Roman77.olean Roman77.lean | tee axioms77.log
+          LEAN_PATH="$RUNNER_TEMP" leanchecker Roman77
+          python3 - <<'PY'
+          import re
+          lines = [s for s in open("axioms77.log") if "depends on axioms:" in s]
+          assert len(lines) == 10, lines
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for line in lines:
+              match = re.search(r"depends on axioms: \[(.*)\]", line)
+              assert match and set(map(str.strip, match[1].split(","))) <= allowed, line
+          print("PASS: literal multigraph packing, prescribed cover and regular-degree gap, 10 strict declarations, separate leanchecker")
+          PY
