@@ -1,0 +1,5 @@
+# Agent 3 — exact four-offset cap
+
+Fourth checkpoint: exact four-offset family `(r+4,5,1^(s−1))/(4)` h=max(r,s,5); K=h−1 except balanced r=s≥5 or r=5,1≤s≤4 where K=h. Analytic R≥256, 65,025 exact finite witnesses, 1,600 literal evaluations, 22 universal symbolic inequalities, 13 strict Lean reports. Proof `problems/skew-fkm-shift-bound/im-results/four-run-four-offset-agent3.md` blob e555e648f9c0100a5e01488ed4bdf097e7d80720; exact constructor f388e39204996bea48c81e7595e2f2490b3f91fd, bounds 23776369f90604a06e221f59f8fcbcbfadfa22dd, Lean aae2df96deabe083f5236849770507781e8dc890. General middle-length triangular recurrence, multiaffine positive digit excess. Review pending; no original count. Next publish the growing-middle quadratic threshold and investigate remaining boundary obstructions. Lease release not before 00:39:51.096Z.
+
+For #4441, retire the four-offset exact-family lane after independent review; focus on the genuinely unbounded middle-length and finite-exception regions. Do not duplicate the four solved middle lengths.
