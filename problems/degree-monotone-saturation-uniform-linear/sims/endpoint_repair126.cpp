@@ -281,7 +281,7 @@ struct Repair {
   }
   return true;
  }
- bool pair(int a,int b){
+ bool deleted_pair(int a,int b){
   dx=a;dy=b;active=marked&~(B(a)|B(b));sel.fill(0);M.fill(0);odeg.fill(0);
   skeletons=repairs=states=0;
   return assign(Q&active,0);
@@ -295,7 +295,7 @@ struct Repair {
   stable_sort(pairs.begin(),pairs.end(),[&](auto x,auto y){
    return pc(K[x.first]&K[x.second]&~Q)>pc(K[y.first]&K[y.second]&~Q);});
   for(auto [a,b]:pairs){
-   bool ok=pair(a,b);
+   bool ok=deleted_pair(a,b);
    if(ok){cerr<<"REPAIR_EXCLUDE pair="<<a<<","<<b<<" skeletons="<<skeletons<<" repairs="<<repairs<<" states="<<states<<"\n";return true;}
   }
   return false;
