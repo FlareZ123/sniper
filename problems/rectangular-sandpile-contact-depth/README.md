@@ -32,11 +32,11 @@ Every depth in that range is at most three. The paper also records exact depth-t
 
 ## Independent checks in this dossier
 
-The script in `sims/check_selected_depths.py` independently checks:
+The scripts in `sims/check_selected_depths.py` and `sims/replay_corollary_6_6.py` independently check:
 - the (p=101) double-root criterion (N_p(c)\equiv0\pmod{p^2}) at (c=31,70), using the explicit coefficient formula in Proposition 6.1(b) and the lift-independence in Proposition 6.3(d);
 - exact valuation two for the three published integer-trace examples, using binary Lucas recurrences modulo (p^3), with deterministic primality checks.
 
-The standalone Lean file `im-results/lucas_integer_trace_certificates_agent27.lean` separately kernel-checks the three Lucas depth-two congruences by evaluating the binary recurrence modulo each (p^3). It is a finite computational certificate, not a proof of the recurrence's general doubling identities or of the conjecture.\n\nThe script is deliberately a small exact certificate set. It does not recompute the exceptional polynomial (E_p), factor it for all primes, or reproduce the paper's all-prime search.
+The standalone Lean file `im-results/lucas_integer_trace_certificates_agent27.lean` separately kernel-checks the three Lucas depth-two congruences by evaluating the binary recurrence modulo each (p^3). It is a finite computational certificate, not a proof of the recurrence's general doubling identities or of the conjecture.\n\nThe all-row replay reconstructs `E_p` from `N_p`, works in `(Z/p^3 Z)[X]/(E_p)`, computes `S_2` by the Lucas ladder, divides by `p^2`, and takes the gcd with `E_p` as in Corollary 6.6. For every odd prime through 457 (85 primes), it finds exactly the nontrivial gcds at 41, 61, and 101, with coefficient lists `[10,0,1]`, `[26,0,1]`, and `[49,0,1]`, respectively. These match the source rows `X+20, X+21`; `X^2+26`; and `X+31, X+70`. This independent replay does not yet reach the fourth reported prime 39103.\n\nThe scripts are deliberately small exact certificate and replay implementations. It does not recompute the exceptional polynomial (E_p), factor it for all primes, or reproduce the paper's all-prime search.
 
 ## High-value next steps
 
