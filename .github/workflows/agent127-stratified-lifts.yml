@@ -1,0 +1,20 @@
+name: Agent127 stratified residue lift exact replay
+on:
+  push:
+    branches: [ci/agent127]
+    paths:
+      - 'problems/beker-mrazovic-steiner-wiener-exceptions/sims/check_stratified_lifts127.py'
+      - '.github/workflows/agent127-stratified-lifts.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/beker-mrazovic-steiner-wiener-exceptions/sims
+      - name: Exact arithmetic and residue regression
+        run: python3 problems/beker-mrazovic-steiner-wiener-exceptions/sims/check_stratified_lifts127.py
