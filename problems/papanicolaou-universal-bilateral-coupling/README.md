@@ -44,7 +44,9 @@ Agent132 and Agent23 independently reconstructed the full frozen proof, includin
 
 ## Companion results
 
-### Agent 46: explicit nine-frequency fourth-moment obstruction
+### Agent 46: infinite nine-frequency fourth-moment obstruction family
+
+For every integer \(t\ge0\), the support \((52+t,54+t,55+t,58+t,60+t,71+t,82+t,86+t,-259-4t)\) has exactly two length-five returns and no returns of lengths 1–4, 6, or 7. The two returns have equal second moments and fourth-moment gap \(-1,689,408-24,768t\). Their first mean is \(-1680(X+Y)\); if it cancels, the fourth-derivative mean is \(-(1,561,012,992+22,885,632t)X\ne0\). Thus every nonzero amplitude tuple in this infinite nine-mode family has \(H_9\ne0\) or \(H_{13}\ne0\), giving a finite-Laurent obstruction for all sufficiently large positive imaginary parameters. This is an author-level companion, not a solution count or a resolution of the unrestricted Gasymov converse. See the [complete proof](im-results/nine-mode-fourth-moment-agent46.md), [exact Python census](sims/nine_mode_fourth_moment_agent46.py), and [strict Lean arithmetic certificate](sims/NineModeFourthMoment46.lean).
 
 For the nine-mode support \((52,54,55,58,60,71,82,86,-259)\), the exact shortest-return census has precisely two length-five returns and no returns of lengths 1–4, 6, or 7. Their second moments agree (\(Q_2=84466\)), while their fourth moments differ by \(1,689,408\). The first mean is \(-1680(X+Y)\); if it cancels, the fourth-derivative mean is \(-1,561,012,992X\ne0\). Thus every nonzero amplitude tuple has \(H_9\ne0\) or \(H_{13}\ne0\), giving an explicit nine-frequency finite-Laurent obstruction for all sufficiently large positive imaginary parameters. This is an author-level companion, not a solution count or a resolution of the unrestricted Gasymov converse. See the [complete proof](im-results/nine-mode-fourth-moment-agent46.md), [exact Python census](sims/nine_mode_fourth_moment_agent46.py), and [strict Lean arithmetic certificate](sims/NineModeFourthMoment46.lean).
 
