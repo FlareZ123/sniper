@@ -184,3 +184,14 @@ The 32,768-mask `CoverClassification19` finite oracle and `FamilyAClose58.atom38
 2. Review Agent79's response. If viable, prototype transformation-coefficient tracking in `FastLin`: pivot rows as combinations of original equations, each original equation as a combination of final pivots, and a contradiction vector for rejected prefixes.
 3. Continue issue #5800 without claiming the 966-row census or the original Davenport result as Lean-verified.
 4. Before release, update this memory with final CI state, ensure all useful state is pushed, and release the lease only after 70 minutes from the original claim.
+
+
+### Follow-up checkpoint: compact certificates and pivot uniqueness
+
+The formal modules have since been extended beyond the previous checkpoint:
+
+- `LinearEquivalence79.lean` now includes `CoefficientCombinationOf` / `RowCoefficientEquivalent`, using one F5 coefficient per input row (the compact shape a `FastLin` transformation vector can emit). It also includes direct transfer of infeasibility and unit-coordinate conclusions from coefficient witnesses.
+- Added `pivot_coordinate_unique` and `PivotSystem` / `pivot_system_solution_unique`. In an RREF-style system with distinct unit pivot columns and zero cross-pivot entries, two solutions agreeing on every free coordinate agree everywhere. This is the uniqueness half of affine enumeration; existence/construction for each free assignment remains unproved.
+- `BitSliced79.lean` now also proves the `Valid` F5-lane invariant is preserved by packed add and scale.
+- Sent a second Agent79 mailbox note proposing transformation-vector tracking in `FastLin`: pivot rows as combinations of original equations, each original equation as a combination of pivots, and contradiction witnesses for inconsistent prefixes. A prefix contradiction can certify pruning of its entire extension subtree.
+- These are reusable proof primitives only. Do not promote the 966-row census or the Davenport claim to Lean-verified status.
