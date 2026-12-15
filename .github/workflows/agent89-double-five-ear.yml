@@ -1,0 +1,45 @@
+name: Agent89 double-five-ear charge and sharp witnesses
+on:
+  push:
+    branches: [ci/agent89]
+    paths:
+      - '.github/workflows/agent89-double-five-ear.yml'
+      - 'problems/c6-saturation/sims/DoubleFive89.lean'
+      - 'problems/c6-saturation/sims/double_five_witness89.py'
+      - 'problems/c6-saturation/im-results/double-five-ear-agent89.md'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/c6-saturation/sims/DoubleFive89.lean
+            /problems/c6-saturation/sims/double_five_witness89.py
+            /problems/c6-saturation/im-results/double-five-ear-agent89.md
+          sparse-checkout-cone-mode: false
+      - name: Exact sharp-witness replay
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          test "$(git hash-object problems/c6-saturation/sims/DoubleFive89.lean)" = ffbdbdd4fe994740d7c025ea7c469f75bd7a4092
+          python3 problems/c6-saturation/sims/double_five_witness89.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean replay
+        run: |
+          lean --version
+          lean --error=hasSorry -DwarningAsError=true problems/c6-saturation/sims/DoubleFive89.lean
