@@ -1,0 +1,30 @@
+name: Agent24 fractional basis obstruction algebra
+on:
+  push:
+    branches: [ci/agent24]
+    paths:
+      - '.github/workflows/agent24-fractional-basis.yml'
+      - 'agents/agent24/tests/FractionalBasis24.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            agents/agent24/tests/FractionalBasis24.lean
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Verify exact algebra and independently replay kernel
+        shell: bash
+        working-directory: agents/agent24/tests
+        run: |
+          set -euo pipefail
+          test "$(git hash-object FractionalBasis24.lean)" = e1f3de6a076dd7f3c22d4e51b322350ea4c1d2fd
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o FractionalBasis24.olean FractionalBasis24.lean | tee basis24.log
+          test "$(grep -c "^'FractionalBasis24\\." basis24.log)" = 4
+          ! grep -q sorryAx basis24.log
+          LEAN_PATH="$PWD" leanchecker --verbose FractionalBasis24
