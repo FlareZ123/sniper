@@ -121,3 +121,10 @@ theorem rowwise_parameter_near_endpoint (p q w D : Int)
   · right
     have hmid' : q <= 2 * p := by omega
     nlinarith
+
+
+/-- The adjacent pair-sums recover the second difference and the center. -/
+theorem second_difference_from_adjacent_sums (ePrev e eNext : Int) :
+    eNext - 2 * e + ePrev
+      = (ePrev + e) + (e + eNext) - 4 * e := by
+  omega
