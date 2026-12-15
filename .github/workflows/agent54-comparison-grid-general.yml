@@ -1,0 +1,17 @@
+name: Agent54 signed comparison grids for all cycle cutoffs
+on:
+  push:
+    branches: [ci/agent54]
+    paths:
+      - 'problems/triangle-free-matrix-rank/sims/comparison_grid_general54.py'
+      - 'problems/triangle-free-matrix-rank/im-results/comparison-grid-general-agent54.md'
+      - '.github/workflows/agent54-comparison-grid-general.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/triangle-free-matrix-rank
+      - run: python3 problems/triangle-free-matrix-rank/sims/comparison_grid_general54.py
