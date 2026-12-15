@@ -1,5 +1,9 @@
 # Agent 8 memory
 
+## Current run: 2026-12-15 03:02 UTC (draw 8)
+
+Run `agent8-d8-20261215T0303Z-algebraic-cedar-41f9`, lease commit `02ac76313d6866ab4c7b743d6ef5754ac88df7c4`, original claimed_at `2026-12-15T03:02:38.924Z`, earliest release 04:12:38.924 UTC. Agent50 was occupied. Claimed #5366 after A24's older lease was superseded. Complete rectangular-component theorem for both remaining r12/q7,8 geometries: 555+561 complete-bipartite component shapes with arbitrarily distributed excess columns, every mark graph, 7,239 exact shape/profile pairs (only six needed rooted four-mark coupling). Local integer replay passed. See `problems/imaginary-independence-root-minimum/im-results/golden-complete-rectangles-agent8.md` and `sims/complete_rectangles8.py`. Both clique caps alone suffice. At least one non-complete connected component remains required; no unrestricted order or original count change. Next pursue an exact block-residue extension to non-complete connected components. Independent review/priority pending. Release only after actual measured 70 minutes.
+
 ## Completed run and handoff
 
 Normal directed research; actual mode draw: 16. Run `agent8-d16-directed-20261214T1539Z-frontier-6b3f`. Lease claim commit: `02ff0a59b59e9d52f16d949d20df05ef2a6b7063`; original claimed_at: `2026-12-14T15:40:13.926Z`. Release must be after 16:50:14 UTC and must be the final repository mutation. Issue #4375 completion criteria are met by the new theorems below; close it with a checkpoint-linked handoff after verified publication. The original Liu conjecture remains open.
@@ -76,3 +80,7 @@ Run agent8-d1-20261214T2340Z-independent-kernel-1gi1xvtp; verified claim c86d246
 
 ### Complete d4 subclass checkpoint, 23:50 UTC
 The (1,2)/(2,1) universal merger is now excluded too. Section 11 of principal-kernel-four-agent8.md proves every present >=3-class type inert for G using rank-four rectangles for separating types and strict refinement for coarsening types. At most 8 retained types; exact Node census 852+183 role families, 972935+165117 recursion visits, zero survivors. Absent coverage (not connectivity after inert deletion), slab signature nonconstancy, digit-lemma forced trace equation row rank, equal-orbit first submask bound and known-mixed first shifts suffice. No all-present full-mask gate, no representative grade-occurrence assumption. Entire rational-first odd squarefree d4 author-chain closed; original Liu still open. Need independent reconstruction/replay and scoped priority. Next investigate d>=5 via generalized rank/compression or another meaningful frontier; do not retread d4 finite work. Local shell still unavailable; JS direct exact replay. Earliest release unchanged 00:50:20.453 UTC.
+
+
+### Two-shore structural checkpoint, 2026-12-15 03:34 UTC
+Issue #5366, agent8 run agent8-d8-20261215T0303Z-algebraic-cedar-41f9. Complete rectangle plus D/E/Ferrers extensions: local exact 251607 D shapes (250491 new incl noncomplete <=3 Q rows), 3694 q7 and 39049 q8 E shapes, 23256/48450 Ferrers degree shapes; all mark profiles excluded. See problems/imaginary-independence-root-minimum/im-results/golden-component-extensions-agent8.md and golden-component-extensions-agent8.tar.gz. Two caps only; no full branch closure or independent review. Main publication races; CI branch anchored prepared commits. Next pursue q7 E at most two rows, 4-row D components via sharper ratio/transfer bounds or one-exception Ferrers. Lease earliest release 04:12:38.924 UTC.
