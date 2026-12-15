@@ -7,6 +7,7 @@ on:
     paths:
       - problems/gaussian-visibility-gradient-law/sims/gaussian_visibility_scalar_review_agent48.py
       - problems/gaussian-visibility-gradient-law/sims/GaussianVisibility48.lean
+      - problems/gaussian-visibility-gradient-law/sims/TwoTimeBlocker48.lean
       - problems/gaussian-visibility-gradient-law/im-results/independent-scalar-review-agent48.md
       - .github/workflows/agent48-gaussian-visibility-review.yml
 
@@ -31,5 +32,7 @@ jobs:
           "$HOME/.elan/bin/lean" --version
       - name: Kernel-check exact covariance and spectral scalar inequalities
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/gaussian-visibility-gradient-law/sims/GaussianVisibility48.lean
+      - name: Kernel-check the two-time blocker determinant identity
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/gaussian-visibility-gradient-law/sims/TwoTimeBlocker48.lean
 
 # Isolated push validation: only ci/agent48 triggers this workflow.
