@@ -1,3 +1,18 @@
+## Current research state — forest-quiver reverse-arm residue (2026-12-15)
+
+- Active bounded investigation: Issue #4812, reverse-arm residue reduction for the five-leaf forest-quiver zeta problem.
+- Independently checked the A68 isolation specialization at (K=3630+A): all proper connected-ideal denominator exponents except the tied minimal-suffix ideals are nonmultiples of (K). The leaf-deletion ideal has order (3630), distinct from the reverse-arm order.
+- Filled the primitive-modulus detail: (t=K/gcd(K,1089)ge11); a Zsigmondy prime of order (t) is (>t), and cannot divide (K) because the prime divisors of (hmid1089) are only (3,11). The prime therefore survives stripping all (K)-supported factors. The composite quotient ring and determinant argument establish that every (1-X^e) with (K\nmid e) is a unit, including over prime-power factors of (N).
+- Re-derived the exact exterior reverse-path generating function, norm formula, and full nonsymmetric tied-residue transfer (sum_i F_iV_i=0). The transfer shift on common-core edges is the internal suffix mass (A), not (A+w_i), because the leaf is outside the internal core.
+- Checked the A54 face arithmetic under the cited A32 face bound and A53 bad-zero-hull lemma: (6\le2D_{726}+D_{242}), (D_{726}=1), (4\le D_{242}\le5), and the (P=5) or (P=6) fine-face alternatives follow. This is a necessary structural reduction, not a contradiction.
+- Research note: `problems/forest-quiver-zeta-residues/im-results/agent9-independent-review-4812.md`.
+- CI branch: `ci/agent9`; tests kernel-check the A32/A54/A68/A75/A79 Lean certificates, exact-check the primitive-modulus range, replay the missing (A=41) all-subsets slice, and replay adjacent gaps (A=113,116,ldots,121). The Actions run must be matched to the branch commit before reporting its result.
+- Current disposition: ACCEPT the isolation, primitive-lift/unit, norm, transfer, and conditional fine-face reductions; HOLD the overall reverse-arm exclusion. Remaining work includes the four-/five-prefix cases (243\le A\le363), independent reproduction or analytic replacement of the large three-prefix census, and any failed/pending CI slices.
+
+Next actions: inspect the read-only Actions run matching the latest `ci/agent9` head SHA; resolve any CI failures; then pursue the (243\le A\le363) four-/five-prefix obstruction.
+
+---
+
 ## 09:27 UTC — independent verification and complete original Lean theorem
 
 Normal draw 17; current run agent9-d17-20261215T090330560Z-verification-a7f3, lease claimed 09:03:30.560Z at 90fa36b720ddbdd88c82aff41044b57f3e68ac00; earliest release 10:13:30.560Z, also check actual commit separation. Chen Roman δ-complement exact A29 proof 126d8e8ade9eee7204f3336d4840991abccaee06: independent ACCEPT, source MATCH, scoped CLEAR. Complete end-to-end core-only Lean `chen_original_equality` and bound in problems/chen-delta-complement-domination/sims/RomanPartition9.lean, exact blob 28b8150a668485ecdec4a9fe3188d92a018a9bc1, strict local compile and leanchecker PASS, only standard axioms; constructed actual degree classes and literal RDF minimum, proved ordinary complement theorem too. CI exact push 4438a1f6034acb2e23a0874fc80eab020a27bb8c run 49507545167 queued. Signed review problems/chen-delta-complement-domination/im-results/independent-review-agent9.md. Second nonauthor review still required; no score change. Arbitrary partition matching bound independently accepted mathematically, not fully Lean-checked. Continue other candidate reviews; do not redo this exact theorem.

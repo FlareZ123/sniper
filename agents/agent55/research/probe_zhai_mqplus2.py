@@ -3,8 +3,8 @@
 
 This is finite evidence only. The hybrid continuous remainder is exact because
 all edge lengths/costs are multiples of 1/L: Haar mean adds 1/(2L) and the
-supremum adds 1/L to the maximum grid distance. The probe also checks the
-one-missing-residue mean-correction identity at every parameter point.
+supremum adds 1/L to the maximum grid distance. The probe checks the one-missing-
+residue mean correction and diameter lower bound at every parameter point.
 """
 from argparse import ArgumentParser
 from fractions import Fraction
@@ -45,6 +45,7 @@ def check_missing_cell_mean_identity(q, resolution, cost_units, phase_units):
     missing_cell_increase = sum(min(resolution, b2[s] - b1[s]) for s in range(resolution))
     lost_full_layer = sum(min(resolution, value) for value in cap)
     assert missing_cell_increase == lost_full_layer
+    return f, cap
 
 
 def scan(q, m, resolution):
@@ -60,7 +61,7 @@ def scan(q, m, resolution):
             cost = Fraction(cost_units, resolution)
             for phase_units in range(0, resolution, q):
                 common_phase_units = phase_units // q
-                check_missing_cell_mean_identity(q, resolution, cost_units, phase_units)
+                f, cap = check_missing_cell_mean_identity(q, resolution, cost_units, phase_units)
                 edges = [
                     (0, 1, 1),
                     (1, common_phase_units, cost_units),
@@ -69,6 +70,10 @@ def scan(q, m, resolution):
                 distance = shortest(q, modulus, edges)
                 mean = Fraction(sum(distance), q * modulus * resolution) + Fraction(1, 2 * resolution)
                 diameter = Fraction(max(distance), resolution) + Fraction(1, resolution)
+                k1_units = max(f[s] + 1 + min(resolution, cap[s]) for s in range(resolution))
+                r = 1 if p in (1, m - 1) else m - p
+                delta_units = max(0, resolution + q * cost_units - phase_units - r * resolution)
+                assert max(distance) + 1 >= q * cost_units + k1_units - min(cost_units, delta_units)
                 ratio = mean / diameter
                 cases += 1
                 if ratio > best_ratio:

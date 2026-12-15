@@ -20,11 +20,10 @@ and let \(u_m\) be the odd part of \(|C_m|\), divided by \(t\). This is an odd p
 \[
 s_m=\sum_{i=1}^{r}(e_i-1)=v_2(|C_m|)-r.
 \]
-The doubling map on each cyclic factor has image of order \(2^{e_i-1}\), while its image on the odd part is the whole odd part. Therefore the exact formula is
+The doubling map on each cyclic factor has image of order \(2^{e_i-1}\), while its image on the odd part is the whole odd part. Therefore
 \[
 \boxed{K_m=2^{s_m}u_m.}
 \]
-In particular, \(s_m=0\) exactly when the 2-Sylow subgroup is elementary abelian. For \(\omega=2\), the 2-Sylow subgroup is cyclic and \(s_m=e_1-1\). For \(\omega=3\), it has rank two and \(s_m=0\) exactly when it is \(C_2\times C_2\).
 
 ## Exact contribution table modulo eight
 
@@ -40,9 +39,7 @@ The summand of \(E(t)\) from \(m\) is \(2^{\omega(m)-1}(K_m-1)\). Substituting \
 | 3 | \(s_m\ge1\) (non-elementary) | \(4\) |
 | \(\ge4\) | arbitrary | \(0\) |
 
-The \(\omega=2\) rows follow because \(2^{s_m}u_m\) is respectively odd, twice an odd number, or divisible by four. For \(\omega=3\), multiplying \(K_m-1\) by four detects only the parity of \(K_m\), hence only whether \(s_m=0\). For \(\omega\ge4\), the genus weight is already divisible by eight.
-
-Thus the exact all-field excess is reduced to
+Thus
 \[
 \begin{aligned}
 E(t)\equiv{}&
@@ -54,22 +51,72 @@ E(t)\equiv{}&
 \pmod8.
 \end{aligned}
 \]
-No \(\omega\ge4\) discriminant needs to be enumerated. The only odd class-number quotients required are for one-prime fields and the \(\omega=2,s=0\) layer.
+All \(\omega\ge4\) orders vanish. The only odd class-number quotients required are for one-prime fields and the \(\omega=2,s=0\) layer.
 
-## Connection with Rédei and higher 2-ranks
+## Transfer through nonmaximal conductors
 
-For a **fundamental** discriminant \(-D\) with \(\omega(D)\) prime factors, the classical Rédei matrix gives
+The preceding table applies to every order, but its parameters can be made more explicit. Write
 \[
-r_4(C_D)=\omega(D)-1-\operatorname{rank}_{\mathbb F_2}R_D,
+-m=-Df^2
 \]
-where \(r_4\) is the 4-rank. Consequently, among maximal orders:
+with \(-D\) the fundamental discriminant and \(f\) odd. Since \(D\ge7\), both the maximal and nonmaximal orders have unit group \(\{\pm1\}\). The ring-class-number formula is therefore
+\[
+H_m=H_D f\prod_{q\mid f}\left(1-\frac{\chi_D(q)}q\right)
+=H_D\prod_{q^e\parallel f}q^{e-1}(q-\chi_D(q)),
+\]
+where \(\chi_D(q)=\left(\frac{-D}{q}\right)\), including \(\chi_D(q)=0\) when \(q\mid D\).
 
-- At \(\omega(D)=2\), \(s_D=0\) iff \(r_4=0\), equivalently the \(1\times1\) Rédei matrix has full rank. If its entry is zero, \(s_D\ge1\); distinguishing \(s=1\) from \(s\ge2\) is an 8-rank question.
-- At \(\omega(D)=3\), \(s_D\ge1\) iff \(r_4>0\), equivalently the \(2\times2\) Rédei matrix is singular. Therefore the maximal-order \(\omega=3\) contribution to \(E(t)\pmod8\) is four times the number of singular-Rédei rank-three discriminants of exact order \(t\), modulo eight.
+Set
+\[
+s_D=v_2(H_D)-(\omega(D)-1).
+\]
+Because \(\omega(m)=\omega(D)+\#\{q\mid f:q\nmid D\}\), taking 2-adic valuations in the ring-class formula gives the exact transfer law
+\[
+\boxed{s_m=s_D+
+\sum_{\substack{q\mid f\\q\nmid D}}
+\bigl(v_2(q-\chi_D(q))-1\bigr).}
+\tag{6}
+\]
+A conductor prime \(q\mid D\) contributes the odd factor \(q^e\) and does not change the genus rank. A conductor prime \(q\nmid D\) adds one to \(\omega\), and its class-number factor adds \(v_2(q-\chi_D(q))\) to \(v_2(H)\), explaining the subtraction of one in (6).
 
-This Rédei criterion does **not** by itself classify nonmaximal order discriminants \(-m=-Df^2\). The invariant-factor table above applies to those orders unchanged, but their 2-primary class-group structure also depends on the odd conductor \(f\); it must be handled through the ring-class exact sequence rather than by applying the maximal-order Rédei matrix to \(\omega(m)\). In particular, the full all-order \(\omega=3\) term is four times the count of non-elementary 2-Sylow groups, not merely the singular-Rédei count of fundamental fields.
+Every prime divisor of an eligible order discriminant \(m\) is \(1\) or \(7\pmod8\), by the primitive norm equation and \((2/p)=1\). Hence for every \(q\mid f\), \(q\nmid D\), the local increment in (6) is never one:
+\[
+v_2(q-\chi_D(q))-1=
+\begin{cases}
+0,&q\equiv1\pmod8,\ \chi_D(q)=-1,\\
+0,&q\equiv7\pmod8,\ \chi_D(q)=+1,\\
+\ge2,&q\equiv1\pmod8,\ \chi_D(q)=+1,\\
+\ge2,&q\equiv7\pmod8,\ \chi_D(q)=-1.
+\end{cases}
+\tag{7}
+\]
+The four cases are exactly the residues of \(q-\chi_D(q)\) modulo eight. Thus conductor primes either leave \(s\) unchanged or raise it by at least two; they can never create a new \(s=1\) layer from \(s_D=0\).
 
-This separates the genuinely higher class-number information from the part already encoded by quadratic residue symbols. The next proof obligation is to evaluate the one-prime odd quotients modulo eight, the two-prime odd quotients in the full-rank Rédei layer modulo four, the two-prime 8-rank split, and the non-elementary 2-primary layers for nonmaximal orders. The three-prime maximal-order singular-Rédei contribution is an explicit Legendre-symbol census.
+The odd quotient also transfers explicitly. If \(\operatorname{odd}(n)=n/2^{v_2(n)}\), then
+\[
+\boxed{
+u_m=\frac{\operatorname{odd}(H_D)
+\prod_{q^e\parallel f}q^{e-1}\operatorname{odd}(q-\chi_D(q))}
+{t}.}
+\tag{8}
+\]
+The quotient is integral because \(t=h_m\) divides \(H_m\) and is odd. Equations (6) and (8) show that the nonmaximal-order contribution is not an independent unknown class-group invariant: it is determined by the fundamental class number and explicit local conductor factors.
+
+In particular, for the \(\omega(m)\le3\) layers that can affect \(E(t)\pmod8\), the fundamental discriminant \(D\) has at most three prime factors and there are at most two conductor primes outside \(D\). The maximal-order 2-primary data and at most two explicit local terms control every nonmaximal conductor layer.
+
+## Rédei data for the fundamental part
+
+For a fundamental discriminant \(-D\) with \(\omega(D)\) prime factors, the classical Rédei matrix gives
+\[
+r_4(C_D)=\omega(D)-1-\operatorname{rank}_{\mathbb F_2}R_D.
+\]
+Consequently:
+
+- At \(\omega(D)=2\), \(s_D=0\) iff the \(1\times1\) Rédei matrix has full rank. If its entry is zero, \(s_D\ge1\); distinguishing \(s_D=1\) from \(s_D\ge2\) is an 8-rank question.
+- At \(\omega(D)=3\), \(s_D\ge1\) iff the \(2\times2\) Rédei matrix is singular.
+- At \(\omega(D)=1\), \(s_D=0\), and the class number is odd.
+
+Combining this with (6) means the complete low-layer classification for nonmaximal orders can be organized using: the fundamental 4-/8-rank data, at most two conductor primes with the local signs in (7), and the odd factors in (8). No assertion that the maximal-order Rédei matrix alone determines a nonmaximal order is being made.
 
 ## Relation to the four-term question
 
@@ -77,12 +124,12 @@ The previous exact identity
 \[
 2T_b\equiv-2E(3^b)-E(5\cdot3^b)\pmod8
 \]
-still governs the target window. The present theorem does not evaluate these four-term sums and is not a disproof or proof of eventual cancellation. It is an exact reduction of every contributing summand to low 2-primary invariants and odd class-number residues, preserving all nonfundamental order discriminants.
+still governs the target window. The present theorem does not evaluate these four-term sums and is not a disproof or proof of eventual cancellation. It is an exact reduction of every contributing summand to fundamental class-number data and explicit conductor factors, preserving all nonfundamental order discriminants.
 
 ## Formal and computational checks
 
-- The Lean module TwoPrimaryExcess133.lean proves the scalar residue table and the vanishing of every genus-rank-\(\ge4\) contribution by kernel-checked natural-number arithmetic.
-- The Python regression test_two_primary_excess133.py exhaustively checks 8,192 odd-quotient/layer combinations. This is a residue-table regression, not a census of quadratic orders or a proof of the class-group classification.
-- These checks do not formalize Rédei's theorem or the class-group structure theorem; those are explicitly invoked mathematical inputs.
+- TwoPrimaryExcess133.lean has eleven named theorems, all passing strict Lean 4.36.0-rc2 with --trust=0 and warningAsError; their reported axioms are limited to propext and Quot.sound. It proves the scalar residue table, the four local residue cases in (7), and the vanishing of every genus-rank-\(\ge4\) contribution.
+- test_two_primary_excess133.py exhaustively checks 8,192 odd-quotient/layer combinations and 1,206 prime/local-sign cases; its 40 conductor-transfer cases include both zero and positive increments. These are arithmetic regressions, not a census of quadratic orders or a proof of the ring-class formula.
+- The class-group structure, Rédei theorem, and ring-class-number formula are mathematical inputs, not formalized by these scalar Lean declarations.
 
 No complete-solution count changes. Independent mathematical review and the original source/priority gate remain open.
