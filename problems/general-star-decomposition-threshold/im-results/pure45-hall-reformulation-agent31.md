@@ -59,11 +59,15 @@ So at least $7|R|/12$ left vertices must be completely omitted from the target f
 
 The arithmetic consequence is kernel-checked in \`sims/Pure45Necessary31.lean\`; the strict local command is \`lean -DwarningAsError=true -DautoImplicit=false\`. The companion exact regression \`sims/test_pure45_necessary31.py\` checks all 243 length-five degree profiles, 13,533 multiplicity cases through 1,000 left vertices, and the AG(2,4) profile. These are checks of the finite arithmetic implication, not graph-existence evidence.
 
-## AG(2,4) consistency check
+## AG(2,4) zero-slot witness
 
-The existing affine-plane construction has $|L|=20$, $|R|=16$, with $|A|=10$, $|B|=8$, and $|C|=2$. Eight right neighborhoods have $a_r=2$ and one slot each; the other eight have $a_r=3$ and no slots. The eight distinct $B$-vertices match the eight slots. Hence the criterion recovers the explicit factor and gives $12|A|=120\geq112=7|R|$.
+A simpler factor exists in the same 20-point/16-line incidence graph. Let $C$ consist of the four affine points with coordinate $y=3$ together with the four retained points at infinity:
+$$
+C=\{(1,3,z):z\in\mathrm{GF}(4)\}\cup\{(0,1,z):z\in\mathrm{GF}(4)\}.
+$$
+Every one of the 16 lines meets $C$ in exactly two points. Selecting all 32 incidences between $C$ and the lines therefore gives a factor: every right vertex has degree two, the eight points of $C$ have degree four, and the other twelve points have degree zero. In the Hall formulation, $A=L\setminus C$ has size 12 and $a_r=3$ for every right vertex, so there are no residual slots at all. The self-contained kernel-checked certificate is `sims/Pure45AG2Simpler31.lean`; it also verifies the original (4,5) degrees and all selected degree conditions.
 
-
+The earlier 10/8/2 factor remains a second valid witness. Its eight one-slot lines are matched bijectively to eight degree-three points; `sims/test_pure45_ag_hall31.py` checks all 65,535 nonempty Hall cuts for that witness, with minimum slack two. The same test independently checks the zero-slot eight-point set above. These are finite AG(2,4) certificates only, not evidence for the universal case.
 
 ## Forced saturation on the right
 
