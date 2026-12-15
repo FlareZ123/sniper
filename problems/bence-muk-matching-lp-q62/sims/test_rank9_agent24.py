@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Exact regression suite for the rank-nine Hall/residual research primitives."""
+"""Exact regression suite for the rank-nine Hall/residual research primitives.
+Pinned to the triggering ci/agent24 tree; all arithmetic checks are exact.
+"""
 import hall_density_agent27
 import parametric_residual27
 import sparse_hall_agent27
