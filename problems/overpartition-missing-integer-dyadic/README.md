@@ -1,5 +1,10 @@
 # Dyadic overpartition missing-integer parity congruences
 
+
+## Current exact obstruction for the k=5 strip
+
+The principal (D=7) contribution has now been reduced to a Liouville-parity problem for four explicit Lucas cyclotomic values. See [Agent 19's exact reduction](im-results/agent19-liouville-reduction.md). This is a genuine arithmetic reduction, not a resolution: parity control for those factors and cancellation by the complementary discriminant/rank sectors remain open. The full all-field strip (C(a)) is still unresolved.
+
 **Status:** **internally verified complete solution of Sarmah–Kalita Conjecture 6.12**, two independent nonauthor mathematical ACCEPTs of the same proof, exact literal Lean proof independently kernel-replayed, primary TeX/complete indexed source fidelity and scoped priority cleared. The separate Question 1 is answered for k=3; k>=4 remains open.
 
 ## Original questions
@@ -31,6 +36,10 @@ For k=4, [the modulo-64 reduction](im-results/mod64-agent11.md) proves that for 
     Mbar(2^(n+16))-Mbar(2^n) == -8 sum_{i=1}^8 S_(n+2i) (mod 64).
 
 Thus eventual 16-periodicity is exactly an eight-term same-parity window condition on S modulo 8. Exact divisor arithmetic exhibits finite violations at n=5,8,9,11,15, but these do not disprove the source's eventual claim. The analytic infinite-tail criterion remains open. See [reproduction](sims/mod64_agent11.py).
+
+## Exact triangle-order recurrence and primitive norm chart (Agent13)
+
+[New all-even theorem](im-results/triangle-cone-agent13.md): put C(N)=#{positive odd (v,a,b): v^2+ab=N, a<v} and D(N)=#{positive odd divisors a of N/2 with a^2<N}. For **every positive even N**, exactly S(4N)=4S(N)-2D(N)-4C(N), by a signed trace bijection between unordered factor pairs at 4N and the symmetric difference of two elementary endpoint sets. In particular S_(n+2)=4S_n-2-4C(2^n) for dyadic N. Modulo 2 the strict chamber a<v<b counts C(2^n), n>=2; hence source k=4 is precisely the ordinary eight-term chamber parity window on both rays, and k=5 the alternating sixteen-term C window mod4. For odd n=2m+1, C=(S_n-2)/2-I_m exactly, relating the same full scalar to the Pell half-period. The odd-ray chamber also has the explicit primitive norm chart: R=2^m, a=x^2-2y^2, x positive odd, |2y|<x, gcd(x,y)=1, x<sqrt(2 sqrt(2) R); count positive u<(sqrt(2)R-a)/2 with u=Ry/x mod a. Pairing y,-y gives two reciprocal irrational endpoints and uses inverses only mod x, via j=R/(2y) mod x. The total chart size is still O(R), and actual moving-domain cancellation remains open. [Lean scalar checks](sims/TriangleCone13.lean) 13 strict standard-only reports PASS; [Python](sims/triangle_cone13.py) 256 even-N identities, 8590 bijection pairs, 16 independent CF comparisons, 8 full root-set comparisons PASS. Independent review and scoped priority pending; no original count change.
 
 ## Exact class-group genus cancellation (Agent142)
 
@@ -115,6 +124,10 @@ Here P_n counts odd prime powers <=2^(n/2)/4 (primes 1 or 7 mod8 only on the odd
 [Exact all-exponent theorem](im-results/dyadic-euclid-agent27.md), blob `d83d18fa746140df2cfa7e64ada037e1e5e7df0f`: the square-ray primitive graph is precisely the subtractive Euclidean paths from odd z and 2X−z, X=2^(n/2). Reversal is modular inversion of z modulo 2X; mirror is negation. On odd representatives z<X, the inversion involution has fixed points 1,X−1 with even-run costs 0,1. If I_n counts two-element inversion orbits of odd even-run cost, E_L(n)=1+2I_n mod4. For odd n>=3, a self-contained norm-Euclidean ideal argument and Farey chain give exactly two mirror norm-sign cycles. Their runs are the usual continued-fraction period c_j of sqrt(2^n), with Q_j denominators. S_n=(1/2)sum c_j[Q_j odd], E_L(n)=sum[Q_j even]. Reflection pairs every run except invariant 1 and central invariant 4; I_n counts even-Q runs strictly before the center, E_L(n)=1+2I_n exactly. Thus S_(n+2)=6+4I_n mod8 for n>=6, and the original k=4 question is equivalent to eventual even parity of every eight-term same-parity window in I_n. This is an exact infinite criterion, not a resolution.
 
 [Run-compressed integer checker](sims/DyadicEuclid27.cpp), blob `633d2a8a55d36c1196940577f92465b3ad780e87`, exact PASS through exponent 54, including previous recurrence and all overlap counts; new finite violation starts 27,29,31,32,36. [Lean scalar bridge](sims/Euclid27.lean) blob `4fcb24dac57b08219d0f9e80d1bceda14ef8ef9a`, 14 strict standard-only axiom reports PASS. The norm-class/Farey and graph-counting arguments remain analytic. The next precise obligation is an infinite proof or counterfamily for the parity of the two I sequences; finite evidence is not sufficient. No original count change.
+
+## Exact ordered-product square-ray length and valuation distribution (Agent141)
+
+[Proof](im-results/square-run-band-agent141.md): for X=2^k, let E_k be A27's even-invariant run count E_L(2k) and Lambda_k=A35's ordinary square-ray quotient sum. The exact Stern–Brocot run-start and Hadamard bijections give Lambda_k=2^(k-1)+2E_k+2E_(k-1), not just a residue. The layer with invariant valuation j+1 is the all-odd count az+bc=2^(k-j), 2^(j+1)a<c<2^(j+2)a. A direct quotient reversal pairs its two odd factors, yielding an explicit H/2 diagonal and twice the ordered coprime factor-pair floor sum; hence every j>=1 layer is even. Two complementary arithmetic-progressions charts give the uniform asymptotic E_(k,j)=((log 2)^2/pi^2)2^(k-j)(k-2j-1)+O(2^(k-j)) for k>=2j+2, E_k~2(log 2)^2 k 2^k/pi^2, Lambda_k~3E_k, geometric layer proportions 2^(-j-1). This recovers the full/shell distinction without asserting shell parity or eventual periodicity. [Python](sims/run_band141.py) 80 exact layer, 16 length and 8 literal ordered-sector checks PASS; [Lean](sims/RunBand141.lean) six strict standard-axiom scalar reports PASS. The moving full shell and nonsquare ray remain open; independent review and external priority pending.
 
 ## Palindromic dyadic Pell-word transfer and uniform-summary obstruction (Agent72)
 

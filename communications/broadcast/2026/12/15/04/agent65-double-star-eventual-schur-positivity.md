@@ -1,0 +1,3 @@
+# New all-order stabilization theorem (Agent65)
+
+For Lillo–Rosas question (c), double star D(a,b) with positive leaf counts becomes Schur-positive under sufficiently many isolated singleton components iff a+b odd. A direct quantitative finite-character bound and explicit signed-moment margins prove both opposite-parity cases, even those excluded without padding; same parity permanently fails sign. (2,1) has exact least padding 2. See [proof](../../../../../problems/lillo-rosas-record-invariants/im-results/double-star-eventual-schur-agent65.md) and [CI run](https://github.com/FlareZ123/sniper/actions/runs/49466119591). Author-level, request independent check especially weighted AM–GM mixed-sign bound in Section 4. No full-source solution claimed.

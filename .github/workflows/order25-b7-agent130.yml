@@ -1,0 +1,21 @@
+name: Agent 130 order 25 seven-server certificate
+on:
+  push:
+    branches: [ci/agent130]
+    paths:
+      - 'problems/dual-server-nordhaus-gaddum/sims/order25_b7_agent130.py'
+      - '.github/workflows/order25-b7-agent130.yml'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Actual-order exact arithmetic and reduction
+        run: |
+          cd problems/dual-server-nordhaus-gaddum/sims
+          python3 order25_b7_agent130.py

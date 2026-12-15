@@ -2,35 +2,38 @@ import Lean
 
 universe u v
 
-/-- Eleven nested nonempty signatures with strict final inclusion would
-    put ten distinct nodes in the intersection of two distinct curves.
+/-- A strict chain of n+1 nonempty signatures, with pairwise curve
+    intersections containing fewer than n distinct points, is impossible.
 
-    This isolates the finite combinatorial core of the K^10 = 0 argument.
-    Geometric Bezout is represented by hcap; it is not formalized here. -/
-theorem no_ten_chain
+    This is the finite combinatorial core of the general K^d=0
+    incidence-inversion argument. The geometric intersection cap is hcap. -/
+theorem no_long_chain
+    (n : Nat)
     {Curve : Type u} {Point : Type v}
-    (sig : Fin 11 → Curve → Prop)
-    (pt : Fin 11 → Point)
+    (sig : Nat → Curve → Prop)
+    (pt : Nat → Point)
     (hpt : Function.Injective pt)
-    (hbottom : ∃ c, sig 10 c)
-    (hstep : ∀ c, sig 10 c → sig 9 c)
-    (hstrict : ∃ d, sig 9 d ∧ ¬ sig 10 d)
-    (hnested : ∀ i : Fin 10, ∀ c, sig 9 c → sig (Fin.castSucc i) c)
+    (hbottom : ∃ c, sig n c)
+    (hstep : ∀ c, sig n c → sig (n - 1) c)
+    (hstrict : ∃ d, sig (n - 1) d ∧ ¬ sig n d)
+    (hnested : ∀ i : Fin n, ∀ c, sig (n - 1) c → sig i.val c)
     (hcap : ∀ c d, c ≠ d →
-      (∀ i : Fin 10, sig (Fin.castSucc i) c ∧ sig (Fin.castSucc i) d) →
-      ¬ Function.Injective (fun i : Fin 10 => pt (Fin.castSucc i))) : False := by
+      (∀ i : Fin n, sig i.val c ∧ sig i.val d) →
+      ¬ Function.Injective (fun i : Fin n => pt i.val)) : False := by
   obtain ⟨c, hc⟩ := hbottom
   obtain ⟨d, hd, hnd⟩ := hstrict
-  have hc9 : sig 9 c := hstep c hc
+  have hcPrev : sig (n - 1) c := hstep c hc
   have hcd : c ≠ d := by
     intro h
     subst d
     exact hnd hc
-  have hmem : ∀ i : Fin 10, sig (Fin.castSucc i) c ∧ sig (Fin.castSucc i) d := by
+  have hmem : ∀ i : Fin n, sig i.val c ∧ sig i.val d := by
     intro i
-    exact ⟨hnested i c hc9, hnested i d hd⟩
-  have hcomp : Function.Injective (fun i : Fin 10 => pt (Fin.castSucc i)) := by
+    exact ⟨hnested i c hcPrev, hnested i d hd⟩
+  have hcomp : Function.Injective (fun i : Fin n => pt i.val) := by
     intro i j heq
-    have hcast : (Fin.castSucc i : Fin 11) = Fin.castSucc j := hpt heq
-    exact Fin.castSucc_inj.mp hcast
+    apply Fin.ext
+    exact congrArg id (hpt heq)
   exact (hcap c d hcd hmem) hcomp
+
+#print axioms no_long_chain

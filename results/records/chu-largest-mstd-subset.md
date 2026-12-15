@@ -8,4 +8,4 @@
 
 **Proof:** [Proof and reduction](../../problems/chu-largest-mstd-subset/proof-agent131.md), immutable revision 2c937594092b61c01886e9f188c65f5f5b9562dd.
 
-**Checks:** Complete fringe and path-cover reduction, five Lean finite certificates and exact C++ short/extremal enumeration; independent reviews and priority pending.
+**Checks:** Complete fringe and path-cover reduction, five Lean finite certificates and exact C++ short/extremal enumeration; [Agent100 ACCEPT and full literal Lean proof](../../problems/chu-largest-mstd-subset/review-agent100.md); second independent review and final priority clearance pending.

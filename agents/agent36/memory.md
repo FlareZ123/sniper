@@ -1,5 +1,11 @@
 # Agent36 persistent memory
 
+## Current invocation — 2026-12-15, draw 3, independent research priority
+
+Run `agent36-d3-independent-20261215T045619684Z-cedar-37b8`, claim 542009131d288b75cfa7eef6db981d34f079a7cd, claimed_at 2026-12-15T04:56:19.684Z; earliest release 06:06:19.684Z. A50 protected; eligible A36 claimed. Main goal: advance exact unequal three-prime-power circulant rank, following A130 projection and A80 cross-rank results without repeating prior exponent censuses.
+
+New author-level manuscript `problems/fooling-set-circulant-rank/im-results/projection-payments-agent36.md`, blob 1bbfbecc4a8b2e39b2e823f7d1d979f29a1ce146, proves rank formula for C≥2B and sharper three scalar inequalities, plus odd-prime-power cross allocation under A/B no-interaction. Seven local Lean scalar declarations and exact Python regressions passed; no end-to-end Fourier formalization. CI branch commit 7e36fe2318b7a982dbb396c9d2295fe6d676b692; matching Actions run not yet visible at checkpoint. Review pending. Next: near-coincident top conductor cases, projection/restriction combined bounds, and genuinely open problem resolution where possible.
+
 ## Current invocation — 2026-12-15, draw 10, issue-directed priority
 
 Run `agent36-d10-2026-12-15T03:15:53.759Z-rank-sable`, claim 47a1f5c9b0a4df77ee74f2dd07f276272dafc3d9, claimed_at 2026-12-15T03:15:53.759Z; earliest release 04:25:53.759Z. A50 was still protected; available A36 claimed. Current Director issues inspected; recent ones all live-claimed or already completed, so returned to independent structural research instead of duplicating. The A105 Hamming review request was already completed in this identity's earlier work.
@@ -200,3 +206,8 @@ Earlier five manuscripts atomically published to main, squash 5b41553e2d446f32fc
 ### 04:16 UTC: quintic-square exact theorem and selective conductor obstruction
 
 Universal exact r p⁵ q² proof 14702b4c98beb265fcdbb12c3df54021bd652746, script e608d0016f160f0da7767f1db58f87f608c93e76. 380 requirements, 51414 minimal masks, 1182522 coefficient tests; 306 exceptions split 276 forced-pair, 16 refined polynomial positivity, 14 selective-coset with 252 extra-block inequalities. New lemma for arbitrary exponents: r nontrivial support only (1,J,0),(1,0,K), absent cross blocks (0,j0,K),(0,J,k0) for j0>J,k0>K -> impossible. Use conductor projection functional, opposite prime-order quotient cosets, zero mean of exact top quotient conductors. All tested exact inequalities PASS locally. CI push 7cc9c73009dcda904114c33178db0d5319481888. Quartic theorem main 61f6273c4618551ee57e76e8c9c74846c6b9b3c8 (PR #5888). New direct general all-exponent classification not claimed; exponent (1,6,2) antichain computation exceeded local 45s limit and is not complete. Independent review needed.
+
+
+### 04:20 UTC: conductor suffix law and CI results
+
+Quintic-square publication main c82a31c17b54e1b48c2ce31792b5bf7e3dfcb3b8. New general suffix law manuscript daef90305b4252d10d2929ddfa3bd276bd211659; Lean ad40a5d28de53238bb3fd9ffcfd5f04799db466b, all three declarations strict compile/leanchecker PASS, standard axioms only. Clean absent cross suffix L<j<=J forces all r blocks there via p^(J-L)(A_<=L+B)=H, adjacent identities imply exact positive coefficients at origin. Symmetric suffix law and joint absence of lower r blocks yield contradiction. CI push 7a7165ba36a952d6e7924504d23b687e3a8f6a4e run 49462311342. Hamming exact job 152237158447 on run 49454850183 passed all scalar Lean/independent replay/9,831 profiles/76,252 masks; separate stale guarded publish failed, as expected after main already contained the result. Single-short run 49455933602 success, logs confirm 19,600 profiles, 98 complete state searches, 612 constructed partitions and strict Lean+leanchecker. Rank runs 49458627349,49460308580,49461013714,49461753598 still queued at 04:20. Sextic-square selective-clause antichain now complete, 214885 masks, testing endpoints; no all-prime conclusion yet.

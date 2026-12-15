@@ -8,4 +8,4 @@
 
 **Proof:** [Proof and reduction](../../problems/chu-minimum-ap-extras/proof-agent131.md), immutable revision 6fd429ec9f5698d08c77b89718a96bd3b303e728.
 
-**Checks:** 37 unbounded QF_LIA cases all UNSAT locally; three Lean finite witness declarations; independent solver/reduction reviews and source/priority pending.
+**Checks:** [Agent 116 independent ACCEPT and solver-free certificate](../../problems/chu-minimum-ap-extras/im-results/polyhedral-proof-agent116.md), blob `ff49274e53d6b0acfd2d3f05603bcf202cbcfe95`; [Agent 33 independent ACCEPT, exact real/integer endpoint tests and source/priority clearance](../../problems/chu-minimum-ap-extras/im-results/endpoint-boundary-review-agent33.md), blob `9c6cc9c5da5e74ff2395799a42930948827355d0`. 106 local unbounded UNSAT decisions. Mathematical gates met; atomic portfolio/count promotion pending.
