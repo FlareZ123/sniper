@@ -77,10 +77,10 @@ T add3(T a,T b){
 }
 T neg(T a){return {a.two,a.one};}
 struct Tri{
-  array<T,18>b{};int r=0;
+  array<T,20>b{};int r=0;
   bool add(U x){
     T v{x,0};
-    for(int i=17;i>=0;i--){
+    for(int i=19;i>=0;i--){
       U k=1u<<i;if(!((v.one|v.two)&k))continue;
       if(b[i].one)v=add3(v,v.one&k?neg(b[i]):b[i]);
       else{
@@ -91,7 +91,7 @@ struct Tri{
           if(v.one&q)v=add3(v,neg(b[j]));
           else if(v.two&q)v=add3(v,b[j]);
         }
-        for(int j=i+1;j<18;j++){
+        for(int j=i+1;j<20;j++){
           if(b[j].one&k)b[j]=add3(b[j],neg(v));
           else if(b[j].two&k)b[j]=add3(b[j],v);
         }
@@ -102,7 +102,7 @@ struct Tri{
   }
 };
 struct Key{
-  array<V,24>x;array<U,72>y;
+  array<V,24>x;array<U,80>y;
   bool operator==(const Key&o)const{return x==o.x&&y==o.y;}
 };
 struct Hash{
@@ -130,7 +130,7 @@ bool dfs(int i,Basis a,Basis b,Tri c,Tri d){
   const auto&A=(sw?b.b:a.b),&B=(sw?a.b:b.b);
   copy(A.begin(),A.end(),k.x.begin());copy(B.begin(),B.end(),k.x.begin()+12);
   const auto&C=(sw?d.b:c.b),&D=(sw?c.b:d.b);
-  for(int j=0;j<18;j++){
+  for(int j=0;j<20;j++){
     k.y[2*j]=C[j].one;k.y[2*j+1]=C[j].two;
     k.y[36+2*j]=D[j].one;k.y[37+2*j]=D[j].two;
   }
@@ -192,11 +192,11 @@ int main(int argc,char**argv){
   // C>=12: R<=11; restrict to 17 columns (rank 9), quotient dimension 8.
   vector<string>a;
   if(orientation=="columns"){
-    for(int i:{1,2,3,4,5,6,7,9,11,12,14,15,16,17,18,19,20})a.push_back(M[i]);
+    for(int i:{0,1,2,3,4,5,6,7,9,11,12,14,15,16,17,18,19,20})a.push_back(M[i]);
     a.push_back(M[26]);
   }else{
     auto t=transpose(M);
-    for(int j:{0,3,4,5,6,7,8,9,10,11,12,13,14,16,17,18,22})a.push_back(t[j]);
+    for(int j:{0,3,4,5,6,7,8,9,10,11,12,13,14,16,17,18,19,22})a.push_back(t[j]);
   }
   int n=a.size(),m=a[0].size();
   vector<U>cs;
@@ -214,33 +214,13 @@ int main(int argc,char**argv){
     while(true){
       auto[u,v]=W.project(x);assert(W.lift(u,v)==x);
       all[j][v].push_back(u);
-      if(x==0)break;x=(x-1)&c;
+      if(x==0)break;
+      x=(x-1)&c;
     }
   }
   vector<array<int,3>> extensions;
-  if(orientation=="columns"){
-    for(int p=1;p<Q;p++)for(int q=p+1;q<Q;q++)if(q<(p^q))extensions.push_back({p,q,0});
-    assert(extensions.size()==uint64_t(Q-1)*(Q-2)/6 && extensions.size()==43435);
-  }else{
-    struct Hash256 {
-      size_t operator()(const array<uint64_t,4>&a)const {
-        uint64_t h=0x9e3779b97f4a7c15ull;
-        for(auto x:a)h=(h^(x+0x9e3779b9))*0xbf58476d1ce4e5b9ull;
-        return h^(h>>31);
-      }
-    };
-    unordered_set<array<uint64_t,4>,Hash256> seen;
-    for(int p=1;p<Q;p++)for(int q=p+1;q<Q;q++)for(int r=q+1;r<Q;r++){
-      if(r==(p^q))continue;
-      array<uint64_t,4> mask{};
-      for(int t=0;t<8;t++){
-        int h=(t&1?p:0)^(t&2?q:0)^(t&4?r:0);
-        mask[h/64]|=1ull<<(h%64);
-      }
-      if(seen.insert(mask).second)extensions.push_back({p,q,r});
-    }
-    assert(extensions.size()==97155);
-  }
+  for(int p=1;p<Q;p++)for(int q=p+1;q<Q;q++)if(q<(p^q))extensions.push_back({p,q,0});
+  assert(extensions.size()==uint64_t(Q-1)*(Q-2)/6);
   uint64_t total=extensions.size(),ordinal=0,done=0;
   for(auto ext:extensions){
     int p=ext[0],q=ext[1],r=ext[2];
@@ -249,7 +229,7 @@ int main(int argc,char**argv){
     opts.clear();
     for(int j=0;j<m;j++){
       Col c{cv[j],{},j,cs[j]};
-      for(int t=0;t<(orientation=="columns"?4:8);t++){
+      for(int t=0;t<4;t++){
         int h=(t&1?p:0)^(t&2?q:0)^(t&4?r:0);
         for(V z:all[j][h])c.opts.push_back({V(z|(t<<9)),W.lift(z,h)});
       }
