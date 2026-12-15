@@ -1,0 +1,19 @@
+name: Agent 90 sparse exceptions and weighted monotone CSP
+on:
+  push:
+    branches: ['ci/agent90']
+    paths:
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/monotone_weighted_agent90.js'
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/sparse_weighted_depth_agent90.js'
+      - 'problems/metric-dimension-cyclomatic-fpt/im-results/sparse-weighted-depth-agent90.md'
+      - '.github/workflows/agent90-sparse-weighted.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node problems/metric-dimension-cyclomatic-fpt/sims/monotone_weighted_agent90.js
+      - run: node problems/metric-dimension-cyclomatic-fpt/sims/sparse_weighted_depth_agent90.js
