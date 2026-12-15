@@ -42,6 +42,26 @@ def support(r, counts, terms):
     return best
 
 
+def support_dp(r, counts, terms):
+    """Exact support by category DP with capped threshold states."""
+    demands = tuple(term[2] for term in terms)
+    weights = tuple(term[3] for term in terms)
+    states = {(0,) * len(terms)}
+    for j, total in enumerate(counts):
+        next_states = set()
+        for alloc in weak_compositions(total, r):
+            contribution = tuple(
+                sum(alloc[p] for p in range(r) if (pm >> p) & 1)
+                if (cm >> j) & 1 else 0
+                for pm, cm, _, _ in terms)
+            for state in states:
+                next_states.add(tuple(min(demands[i], state[i] + contribution[i])
+                                      for i in range(len(terms))))
+        states = next_states
+    return max(sum(weights[i] for i, value in enumerate(state)
+                   if value >= demands[i]) for state in states)
+
+
 def hall_support(counts, blocks):
     """Exact maximum reward for pairwise-disjoint position blocks, via Hall.
     block = (category_mask, shifted_demand, integer_weight).
@@ -69,7 +89,7 @@ def hall_support(counts, blocks):
 
 def literal_check(r, neighborhoods, terms, empty_counts=None):
     """Check every permutation of a parent against the exact envelope.
-    neighborhoods[j] lists the nonempty neighborhood masks in category j;
+    neighborhoods[j] lists nonempty neighborhood tuples in category j;
     empty_counts[j] is k_j. Term demands are already shifted by k_J.
     """
     empty_counts = tuple(empty_counts or (0,) * len(neighborhoods))
@@ -100,6 +120,7 @@ def main():
     joint = support(3, (2, 2), mixed)
     singles = sum(support(3, (2, 2), (term,)) for term in mixed)
     assert joint == 2 and singles == 3
+    assert support_dp(3, (2, 2), mixed) == joint
     print("PASS mixed overlapping-pattern separation: joint=2, separate=3")
 
     # For disjoint blocks, the general support is exactly the Hall oracle.
@@ -141,6 +162,18 @@ def main():
                   ((0b011, 0b01, 1, 1), (0b110, 0b11, 2, 2)),
                   empty_counts=(1, 0))
     print("PASS nonzero-terminal shift")
+
+    # The capped DP agrees with direct allocation enumeration on a grid of
+    # small multitype instances and mixed overlapping patterns.
+    checked = 0
+    for counts in product(range(4), repeat=2):
+        for terms in (mixed,
+                      ((0b011, 0b01, 1, 2), (0b110, 0b10, 2, 1)),
+                      ((0b011, 0b11, 3, 1), (0b110, 0b01, 2, 3),
+                       (0b101, 0b10, 1, 2))):
+            assert support_dp(3, counts, terms) == support(3, counts, terms)
+            checked += 1
+    print("PASS capped-DP/direct-enumeration agreement:", checked)
 
 
 if __name__ == "__main__":
