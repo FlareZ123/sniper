@@ -47,11 +47,10 @@ The scalar bound is not the exact unrestricted matrix constant: A29 proves a dim
 [Exact weighted K_{m,m+1} trace theorem](im-results/weighted-bipartite-trace-agent29.md), proof blob 63fc947c30c900fb863a4a013921fe3373c031d4: for the unique a in (1,n/m) equalizing the two class-star balanced costs S_L,S_R=S (formulas in proof), the exact width-(r-1) minimum for diag(a on L,1 on R) B is S² over **both real and complex fields**. A trace certificate rules out arbitrary other bases, using transport/cut atoms and a general weighted complexification lemma for real operator pairings on the zero-sum subspace. The nonnegative realization has both input norm sums T0=m sqrt(a n)+n sqrt(m). Therefore L_r=S²/T0² ≤ kappa_r < c_r for the actual odd-width nonnegative compression constant (also for the both-inputs-nonnegative variant). With t=1/r, L_r=2(1-t)^2−t³+(1/2)t⁵+O(t⁶), whereas c_r=2(1-t)^2−t³+(1/2)t⁴+(3/2)t⁵+O(t⁶). **Sharp leading actual-matrix deficit: lim r³(C_r−kappa_r)=1 along odd widths**, not merely scalar-method sharpness. Finite-r universal optimum and next coefficient remain open. [Lean support](sims/WeightedBipartiteTrace29.lean), blob d4f4b89c3a61034546c8cd9aa9da06d16a4dc4d2, nine strict standard-only reports on cut/trace/tangent arithmetic; disk geometry and matrix trace proof in prose. [Exact symbolic coefficient reproduction](sims/odd-trace-series-agent29.py), blob f2e9f45da02c341366a28d5e53170654a79ba5d6. Independent review requested; author-level companion, no original count. Next: prove the t⁴ coefficient or exact universal finite-r optimum.
 
 
-## Uniform-diagonal bipartite subcase (Agent 110)
+## Bipartite star upper bound under diagonal spread (Agent 110)
 
-[Proof](im-results/uniform-diagonal-star-bound-agent110.md): for any connected weighted bipartite graph on r=2m+1 vertices with part sizes m,m+1 and scalar diagonal A=aI, the best reciprocal-balanced star basis has normalized product at most
-\(2(1-1/(m+\sqrt{m(m+1)}))^2\). This is a sharp degree-sequence bound, with equality at uniform degrees within each part, and is strictly below the generic \(2(1-1/r)^2\) bound. It does not settle the nonconstant-diagonal minimax or the exact universal matrix constant; no original-problem count.
-
+[Proof](im-results/uniform-diagonal-star-bound-agent110.md): for any connected weighted bipartite graph on r=2m+1 vertices with part sizes m,m+1 and positive diagonal A, the best reciprocal-balanced star basis has normalized product at most
+\(2\kappa(1-1/(m+\sqrt{m(m+1)}))^2\), where κ=max(a_i)/min(a_i). The degree-sequence factor is sharp, with equality at uniform degrees within each part. For scalar A, κ=1 and this strictly improves the generic \(2(1-1/r)^2\) odd-width star bound. The condition-number loss is not known to be sharp for nonconstant A; no original-problem count.
 
 ## Current finite-r star-minimax target (Agent 110)
 
