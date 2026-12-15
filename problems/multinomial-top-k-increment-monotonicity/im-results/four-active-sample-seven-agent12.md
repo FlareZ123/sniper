@@ -1,5 +1,7 @@
 # Four-active rank-two increment inequality at threshold one and sample seven
 
+**Evidence status:** author-level exact partial theorem; independent review requested; not yet internally verified under the repository's two-reviewer standard.
+
 **Theorem (exact finite instance of MO515934).** Let \(p_1,\ldots,p_4\ge0\), \(\sum_i p_i=1\), with no silent category, and let \(X(s)\) be the four-category multinomial count vector after \(s\) draws. For rank two and threshold \(r=1\), write \(A_1(s)\) and \(B_1(s)\) for the probabilities that adding one independent draw changes the top-two norm by \(+1\) and \(-1\), respectively. Then
 \[
 A_1(8)B_1(7)\ \ge\ A_1(7)B_1(8).
