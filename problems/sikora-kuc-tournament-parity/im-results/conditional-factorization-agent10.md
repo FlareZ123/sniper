@@ -18,10 +18,12 @@ For every remaining active core \(i\), let \(B_i\) be the set of residual sample
 
 The weighted two-star lemma makes the number of omitted multi-touch residual labels exponentially unlikely to exceed a prescribed small fraction of \(k=\theta K\). The active-active graph lemma does the same for discarded cores.
 
+Before the reveal, also discard any core whose private residual occupancy (|B_i|) exceeds a fixed (J_1). The weighted factorial-witness estimate, using (mu(B_i)le DJ_0), makes the number of such cores and the total number of their private residual labels exponentially unlikely to exceed a prescribed small fraction of (k). Likewise, the total number of candidate labels in high-occupancy cores is controlled by the Poisson factorial tail, not merely by the number of such cores. Thus the total number of omitted constraints (high-rate residual labels, multi-touch residual labels, private labels of discarded cores, and labels in discarded cores) can be made at most (h k), outside an exponentially small weighted event.
+
 Now reveal:
 1. every residual sample label and every arc between residual labels;
-2. all candidate-pool locations in discarded cores, with their membership bits fixed;
-3. the membership bits of every non-retained core candidate;
+2. all candidate-pool locations and membership bits in discarded cores;
+3. the membership bits of every other non-retained core candidate;
 4. the parity of the retained candidate count in each good core.
 
 Only the membership bits in the retained good core pools remain hidden.
