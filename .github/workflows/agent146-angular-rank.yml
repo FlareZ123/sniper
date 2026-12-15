@@ -29,5 +29,5 @@ jobs:
           set -euo pipefail
           cd problems/angular-multiplicative-rank/sims/
           lean --trust=0 --error=hasSorry -DwarningAsError=true -o ExponentMap146.olean ExponentMap146.lean | tee lean-audit.txt
-          LEAN_PATH=. leanchecker AngularMultiplicityRank
+          LEAN_PATH=. leanchecker ExponentMap146
           ! grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' lean-audit.txt

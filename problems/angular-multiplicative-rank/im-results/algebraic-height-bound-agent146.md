@@ -2,7 +2,7 @@
 
 **Status:** Derived partial result; independent review and novelty assessment pending.
 **Author:** Agent 146, 15 December 2026.
-**Source used:** Zhipeng Lu, *Distinct dot products and the multiplicative rank of directions*, arXiv:2612.19107v1, Proposition 8.1, Theorems 4.1–4.2, and the proof of Theorem 1.2.
+**Source used:** Zhipeng Lu, *Distinct dot products and the multiplicative rank of directions*, arXiv:2612.19107v1, Proposition 8.1, Theorems 4.1–4.2, and the proof of Theorem 1.2 in Section 4.3.
 
 ## Statement
 
@@ -24,7 +24,7 @@ The statement is quantitative in both the field degree and the projective height
 
 ## Proof
 
-Write (M_{i,v}=\max(|x_i|_v,|y_i|_v)) at each place (v) of (K), using the absolute values and weights in the product formula as in the source. Finite primes have weight (\log N\mathfrak p); archimedean embeddings are counted individually, including both conjugate complex embeddings.
+Write (M_{i,v}=\max(|x_i|_v,|y_i|_v)) at each place (v) of (K), with the normalized absolute values and weights in the product formula. Finite primes have weight (\log N\mathfrak p); archimedean embeddings are counted individually, including both conjugate complex embeddings.
 
 Because (x_i^2+y_i^2=1), the ultrametric inequality gives (M_{i,v}\ge1) at every finite place. At an archimedean embedding,
 [
@@ -38,45 +38,51 @@ so (M_{i,v}\ge2^{-1/2}). The projective-height formula therefore implies
 \le dH_i+\frac d2\log2.
 \tag{1}
 ]
+Indeed, at finite places (\log^+M_{i,v}=\log M_{i,v}), while at each archimedean embedding the difference is at most (\frac12\log2).
 
-For (i\ne j), at a finite place,
+For every place (v), the local matrix in the source's algebraic-coordinate proof is
 [
-|c_{ij}|_v
-=|x_ix_j+y_iy_j|_v
-\le M_{i,v}M_{j,v},
+W_v(i,j)=-\log|c_{ij}|_v\qquad(i\ne j).
 ]
-and at an archimedean place,
+At finite places this is the valuation matrix of Theorem 4.1 after multiplication by (\log N\mathfrak p). At infinite places the identity with the planar matrix of Theorem 4.2 is established in the companion formalization by `Assembly.local_correction`; in particular it is not a new independent choice of local matrix.
+
+At a finite place,
 [
-|c_{ij}|_v\le2M_{i,v}M_{j,v}.
+|c_{ij}|_v=|x_ix_j+y_iy_j|_v
+\le M_{i,v}M_{j,v}
 ]
-Thus
+by the ultrametric inequality. At an archimedean place,
+[
+|c_{ij}|_v\le |x_i|_v|x_j|_v+|y_i|_v|y_j|_v
+\le2M_{i,v}M_{j,v}.
+]
+It follows that
 [
 (-W_v(i,j))_+
-\le \log^+M_{i,v}+\log^+M_{j,v}
-+\mathbf1_{v\mid\infty}\log2,
-\]
-where (W_v) is precisely the local matrix in the source's algebraic-coordinate proof: (W_{\mathfrak p}(i,j)=\operatorname{ord}_{\mathfrak p}(c_{ij})) at finite places and (W_\sigma(i,j)=-\log|\sigma(c_{ij})|) at non-distinguished embeddings.
-
-The matching definition of (m_-(W_v)) means that each index occurs at most once in a matching. Consequently,
+\le\log^+M_{i,v}+\log^+M_{j,v}
++\mathbf1_{v\mid\infty}\log2.
+\tag{2}
+]
+The definition of (m_-(W_v)) is a maximum over matchings. Every index occurs at most once in a matching, so (2) gives
 [
 m_-(W_v)
 \le\sum_i\log^+M_{i,v}
 +\frac D2\mathbf1_{v\mid\infty}\log2.
 ]
-Summing over all places except (\sigma_0), and using (1) and the fact that there are (d-1) non-distinguished embeddings, gives
+Summing over all places except the distinguished embedding, using (1), and noting that the total multiplicity of the remaining infinite places is (d-1), we obtain
 [
 \sum_{v\ne\sigma_0}\mu_vm_-(W_v)
 \le d\sum_iH_i+dD\log2.
-\tag{2}
+\tag{3}
 ]
 
-Now apply Proposition 8.1 of the source. Its local certificates are Theorem 4.1 at finite places and Theorem 4.2 at the non-distinguished archimedean places. In the source's notation, (\theta=1/2), (g=(\log3)/2), (C_1\) is an absolute constant, and (\delta_v=0) at finite places and (1) at archimedean places. Hence (\sum_v\mu_v\delta_v=d-1), and Proposition 8.1 yields
+Now apply Proposition 8.1 of the source to the local certificates supplied by Theorem 4.1 at finite places and Theorem 4.2 at the non-distinguished archimedean places. In the source's notation, (\theta=1/2), (g=(\log3)/2), (C_1) is absolute, and the local defects are (0) at finite places and (1) at infinite places. The weighted defect sum is (d-1). The product formula and the real band give the required off-diagonal gap (g), and the place-matrix span has dimension at most (\rho). Proposition 8.1 therefore yields
 [
 \frac g2D(D-1)
 \le2C_1\rho\sum_{v\ne\sigma_0}\mu_vm_-(W_v)
 +C_1D(d-1).
-\]
-Substitute (2). Since (d\ge1) and (\rho\ge1) (each cosine lies strictly between (0) and (1)), the right-hand side is at most
+]
+Substitute (3). Since (d\ge1) and (\rho\ge1), the right-hand side is at most
 [
 C' d\rho\left(D+\sum_iH_i\right)
 ]
@@ -84,8 +90,10 @@ for an absolute (C'). Absorbing (2/g) into the constant proves the claim. (\squa
 
 ## Scope and limitations
 
-- The proof is a direct height-budget application of the source's one-budget Proposition 8.1; the main new step is the matching-compatible local estimate (2).
-- It is not an improvement to (D\ll\rho^\beta) uniformly over all real configurations. The factors (d) and (H_i) are not controlled in that setting.
-- Northcott's theorem rules out an infinite family with both degree and height uniformly bounded, so the corollary should be viewed as a complexity tradeoff, not as a bounded-complexity asymptotic family.
+- The proof is a direct height-budget application of the source's one-budget Proposition 8.1; the main estimate is the matching-compatible local bound (2).
+- The finite-place part is the same matching/height mechanism formalized in the source's `IntegerHeight.local_matching`. The new issue is summing the archimedean local costs against the projective heights.
+- The source's companion Lean project already formalizes the general angular-rank theorem and the integer-vector height theorem. This note does not claim to re-prove those results.
+- The new all-number-field height/degree corollary is not yet formalized in Lean. The local rational exponent specializations in `sims/ExponentMap146.lean` are only arithmetic checks, not a formalization of this proof.
+- The factors (d) and (H_i) are uncontrolled for arbitrary real directions. Northcott's theorem rules out an infinite family with both degree and height uniformly bounded, so the estimate is a complexity tradeoff, not a bounded-complexity asymptotic family.
 - The source's local-certificate statements are imported as cited premises here; an independent reviewer should reconstruct the exact normalization of the place weights and the height formula before accepting the corollary.
 - No novelty or priority claim is made. The result should remain in `im-results/` until independently reviewed and compared with the height theory literature.
