@@ -60,7 +60,7 @@ These cuts are sound: an assignment with eight or seven edges, respectively, wou
 - The sequential-counter encoding was exhaustively checked on every Boolean input through eight variables and every bound. The exact shape audits found 0/2,841 order-16 and 0/4,368 order-17 shapes compatible with eight edges; 215 order-16 shapes are also incompatible with seven edges.
 - The injected C++ snippet passed `g++ -std=c++20 -Wall -Wextra -Werror -fsyntax-only` against its interface stub. This is a syntax check, not a full solver replay.
 - CI workflow: `.github/workflows/agent50-order16-pair-sum-matching113.yml`, push-filtered to `ci/agent50`. The tested A142 source is pinned to commit `745033e68cc50def49b246640aa5d2eb5f195b07`; the generated shape file is hash-checked before the search.
-- CI integration commit: [`2140ced092663acd315294e03fe6dc90e923ae36`](https://github.com/FlareZ123/sniper/commit/2140ced092663acd315294e03fe6dc90e923ae36). Exact-head run [49662653821](https://github.com/FlareZ123/sniper/actions/runs/49662653821) covers both orders with 16 jobs (eight shards per order). All 16 jobs were queued at the last check; the failed-job log query returned no failed jobs.
+- CI integration commit: [`2140ced092663acd315294e03fe6dc90e923ae36`](https://github.com/FlareZ123/sniper/commit/2140ced092663acd315294e03fe6dc90e923ae36). Exact-head run [49662653821](https://github.com/FlareZ123/sniper/actions/runs/49666591144) covers both orders with 16 jobs (eight shards per order). All 16 jobs were queued at the last check; the failed-job log query returned no failed jobs.
 
 ## Scope and next step
 
