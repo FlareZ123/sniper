@@ -67,6 +67,19 @@ theorem z_values : zResidue 31 5521 = 5520 ∧ zResidue 1511 113 = 1 := by decid
 
 theorem half_factorial_symbols : halfFactorialNegative 31 = false ∧ halfFactorialNegative 1511 = true := by decide
 
+def legendreSign (a p : Nat) : Int :=
+  if powMod a ((p - 1) / 2) p == p - 1 then -1 else 1
+
+def reciprocityJacobi (p q P : Nat) : Int :=
+  (if P % 4 == 3 then (-1 : Int) else 1) * legendreSign P p * legendreSign P q
+
+theorem reciprocity_symbols :
+    legendreSign 7 31 = 1 ∧ legendreSign 7 5521 = -1 ∧
+    legendreSign 7 1511 = 1 ∧ legendreSign 7 113 = 1 := by decide
+
+theorem reciprocity_jacobi_values :
+    reciprocityJacobi 31 5521 7 = 1 ∧ reciprocityJacobi 1511 113 7 = -1 := by decide
+
 def jacobiNegative7 (D : Nat) : Bool := powMod D 3 7 == 6
 
 def rankOneBBit (D p q h : Nat) : Nat :=
@@ -98,6 +111,7 @@ theorem no_lower_norm (D U V h : Nat) (hD : 512 < D) (hV : 0 < V)
 #print axioms primes
 #print axioms norm_171151
 #print axioms same_K_residue
+#print axioms reciprocity_jacobi_values
 #print axioms opposite_rank_one_B_bits
 #print axioms no_lower_norm
 
