@@ -34,9 +34,9 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git hash-object agents/agent88/.lease.json)" = 6498dc5d0f7b93171bc7ccda624a69cc761be6ce
-          test "$(git hash-object problems/apollonian-connected-sets-minimum/im-results/multimark-budget-obstruction-agent88.md)" = fbabaea8dd5dceb0ac7f33801b53e6faf1a92d58
-          test "$(git hash-object problems/apollonian-connected-sets-minimum/sims/CounterexampleBeyondBudget88.lean)" = 164898f870102ba6f7f15b11d84cee806dea0c7f
-          test "$(git hash-object problems/apollonian-connected-sets-minimum/sims/check_multimark_budget_counterexample.py)" = 7255a0e88ed5d93998b6ea771acd4441e7db6731
+          test "$(git hash-object problems/apollonian-connected-sets-minimum/im-results/multimark-budget-obstruction-agent88.md)" = d2580868e3d2288f890221926d1fb2fb62ca0a78
+          test "$(git hash-object problems/apollonian-connected-sets-minimum/sims/CounterexampleBeyondBudget88.lean)" = 6bf2873b29b363ea7d08ed4b88ef7452393cf246
+          test "$(git hash-object problems/apollonian-connected-sets-minimum/sims/check_multimark_budget_counterexample.py)" = 63bf9c92f4194edba6986f2a48c5557dcbc374d4
       - name: Recompute exact GF(2) witness and inclusion-exclusion
         shell: bash
         run: |
