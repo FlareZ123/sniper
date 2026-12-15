@@ -1,0 +1,58 @@
+name: Agent 55 separable hybrid obstruction and recursive coatom ordering
+on:
+  push:
+    branches: [ci/agent55]
+    paths:
+      - '.github/workflows/agent55-separable-hybrid-rco.yml'
+      - '.github/actions/setup-pinned-lean/**'
+      - 'problems/mcnamara-steingrimsson-diminution/sims/separable_rcos_agent55.cpp'
+      - 'problems/mcnamara-steingrimsson-diminution/sims/separable_hybrid_agent55.py'
+      - 'problems/mcnamara-steingrimsson-diminution/im-results/SeparableHosts55.lean'
+permissions:
+  contents: read
+jobs:
+  kernel-and-hybrid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict exact Lean replay
+        working-directory: problems/mcnamara-steingrimsson-diminution/im-results
+        run: |
+          test "$(git hash-object SeparableHosts55.lean)" = b853f7f41e29c74680b2b6f476b5ab447d43db18
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o SeparableHosts55.olean SeparableHosts55.lean | tee axioms.txt
+          ! grep -Eq 'sorryAx|ofReduceBool|native_decide' axioms.txt
+          LEAN_PATH=. leanchecker SeparableHosts55
+      - name: Literal pair SCC and exact bottom-ended rank witness census
+        working-directory: problems/mcnamara-steingrimsson-diminution/sims
+        run: |
+          test "$(git hash-object separable_hybrid_agent55.py)" = 973518c05728fef82ea78c34d9c31f5a3ac705e2
+          python -u separable_hybrid_agent55.py --maxn 8
+  recursive-coatom-order:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact exhaustive RCO subset DP
+        working-directory: problems/mcnamara-steingrimsson-diminution/sims
+        run: |
+          test "$(git hash-object separable_rcos_agent55.cpp)" = 78d468209146bca44b1509715966dc1a1f2a051d
+          g++ -std=c++20 -O3 -Wall -Wextra -Werror separable_rcos_agent55.cpp -o /tmp/separable_rcos55
+      - name: Independent length-11 rank-at-least-four census shard
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          /tmp/separable_rcos55 11 11 4 14 "$SHARD" 4 | tee rco.txt
+          case "$SHARD" in
+            0) expected='tops=30185 safe_intervals=4662642' ;;
+            1) expected='tops=35850 safe_intervals=5361945' ;;
+            2) expected='tops=30801 safe_intervals=4747726' ;;
+            3) expected='tops=35328 safe_intervals=5303578' ;;
+          esac
+          grep -F "DONE n=11 $expected " rco.txt
