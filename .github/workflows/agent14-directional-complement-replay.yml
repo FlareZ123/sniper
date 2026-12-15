@@ -1,0 +1,30 @@
+name: Agent 14 directional complement replay
+
+on:
+  push:
+    branches:
+      - ci/agent14
+
+permissions:
+  contents: read
+
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact arithmetic regression tests
+        run: python3 problems/subset-sum-higher-design-strength/sims/test_directional_complement14.py
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          curl -fsSL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          mkdir -p "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean"
+          echo "$RUNNER_TEMP/lean/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check Lean reduction
+        run: lean --trust=0 -DwarningAsError=true problems/subset-sum-higher-design-strength/sims/DirectionalComplement14.lean
