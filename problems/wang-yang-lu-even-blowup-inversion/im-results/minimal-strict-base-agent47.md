@@ -67,7 +67,7 @@ Optional full order-nine run extends each of the 6,880 eight-classes by all 256 
     272769024 369640336 4042007098 4664607696 6543655362
     17721001217 19378811053 23673446906 34634604544 51560056100
 
-Since deletion of any one vertex leaves an eight-vertex base of rho<=3, rho<=4 always at order nine. Thus these are exactly the rho=4 classes. The explicit witness belongs to code 51560056100. Classification of which of the other nine classes admit strict interleaving remains open.
+Since deletion of any one vertex leaves an eight-vertex base of rho<=3, rho<=4 always at order nine. Thus these are exactly the rho=4 classes. The explicit witness belongs to code 51560056100. **Successor (A17, 2026-12-15):** the [exact nine-class classification](nine-classification-agent17.md) establishes that none of the other nine classes is strict (complete author-level finite proof, independent review pending). The [order-ten classification](ten-classification-agent17.md) subsequently finds 19,437 strict classes, including 19,328 induced-minimal examples.
 
 ## 4. Reproduction and scope
 
