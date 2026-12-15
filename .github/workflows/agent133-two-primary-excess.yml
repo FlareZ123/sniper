@@ -30,6 +30,8 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
+      - name: Verify ring-class formula and 2-primary transfer against reduced forms
+        run: python3 problems/overpartition-missing-integer-dyadic/sims/verify_ring_class_transfer133.py
       - name: Strict Lean kernel check and axiom audit
         run: |
           set -euxo pipefail
