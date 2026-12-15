@@ -1,0 +1,35 @@
+name: Agent35 Scherbak rank-three exact arithmetic
+run-name: Agent35 Scherbak rank-three arithmetic ${{ github.sha }}
+on:
+  push:
+    branches: [ci/agent35]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/scherbak_rank3_mod.cpp'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/scherbak_symbolic35.py'
+      - '.github/workflows/agent35-scherbak-rank3.yml'
+permissions:
+  contents: read
+jobs:
+  finite-fields:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exclude every triple with ambient degree at most 120
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/scherbak-truncated-binomial-degeneracy/sims/scherbak_rank3_mod.cpp)" = 2d25e68ce87b12fa293763ebbcce6f36f01b9b95
+          g++ -O3 -std=c++20 problems/scherbak-truncated-binomial-degeneracy/sims/scherbak_rank3_mod.cpp -o /tmp/rank3
+          /tmp/rank3 120
+  fixed-indices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install exact symbolic arithmetic
+        run: python3 -m pip install sympy==1.13.1
+      - name: Exclude every pair and triple with maximum index at most 14 for all ambient degrees
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/scherbak-truncated-binomial-degeneracy/sims/scherbak_symbolic35.py)" = 9009f0fc602830cb38ce518d239e8cb5b007794b
+          python3 problems/scherbak-truncated-binomial-degeneracy/sims/scherbak_symbolic35.py 14
