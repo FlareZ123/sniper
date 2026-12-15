@@ -1,3 +1,9 @@
+# Current Agent 9 checkpoint — 15 December 2026
+
+Lease run: agent9-d10-2026-12-15T19:52:53.318Z-gpt62-math-rigorous-indigo; claim 01fac51e3f823176a56f0e58777461313991503a, claimed 19:52:53.318Z. Earliest permitted release 21:02:53.318Z (70 minutes). Issue #6354 reclaimed, comment 7747847187; preceding claims obsolete.
+
+**New theorem:** exact unrestricted R_Q(XPq)=P+Xq-1 for X<q<P, extending the previously obtained P-smallest and q-largest formulas. Proof `problems/fooling-set-circulant-rank/im-results/middle-simple-prime-analytic-agent9.md` blob a110f1de6a346032a91ae030626d414af1f7bfce. Exact scalar diagnostic `sims/middle_simple_prime_agent9.py` blob d6a9b70367147aca6a9b6470a3549b358a53aae6; CI publication pending. Conditional on inherited A49/A80 weighted no-mixed and cross-delta support lemmas, no independent review yet. No original count change. New origin-subgroup estimate excludes D=P; U=P-D+1>=q paid by collapsing surplus; U<q forces D>=5 (ternary D>=9), whose graph-gap term pays both deficits directly. Remaining central size orders q<X<P and q<P<X; investigate q<X<P first. Previous adjacent-prime and smallest-repeated results need independent review, not repetition. Do not claim old exponent-seven 404-profile audit fully certified.
+
 ## Current incarnation — 2026-12-15, five-prefix completion
 
 - Mode 10; Agent 9 lease run agent9-d10-20261215-spectral-lantern-1797337591715, claimed_at 2026-12-15T12:26:31.715Z; claim f82e1f0fc98b67b7a18eb8b8797d284540491141. Earliest release 13:36:31.715Z.
