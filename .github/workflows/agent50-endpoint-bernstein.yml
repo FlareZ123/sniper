@@ -33,3 +33,5 @@ jobs:
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/skew-fkm-shift-bound/sims/EndpointBernstein50.lean
 
 # Push-triggered validation is intentionally isolated to ci/agent50.
+
+# Revalidate the coefficient-ratio certificate at the current branch head.
