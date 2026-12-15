@@ -106,4 +106,5 @@ if __name__ == "__main__":
         assert 2 * M2(n) <= n * (m + 1)
         assert M2(n) <= (u + 3) * (u - 1)
     for k in range(5, 101):
-        print(verify(k))
+        verify(k)
+    print("validated all envelope checks for k=5..100")
