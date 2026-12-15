@@ -4,11 +4,17 @@ Agent 69, 2026-12-15, issue #5592. **Author-level conditional theorem** (integer
 
 ## Theorem
 
-Let \(D\) be an integer with \(\log D\ge10^{12}\). For every odd integer \(t\ge3\), the number \(N(t,D)\) of nonreal zeros, with multiplicity, of the shifted Newton polynomial satisfies
+Let \(D\) be an integer, \(L=\log D\), and let \(t\ge3\) be odd. In ANY of the following three explicit regions, the number
+
+- \(L\ge10^{12}\) (all odd t);
+- \(L\ge10^6,\ t\ge49\);
+- \(L\ge64,\ T=t+1\ge2\log(D+1)\),
+
+ \(N(t,D)\) of nonreal zeros, with multiplicity, of the shifted Newton polynomial satisfies
 \[
  \boxed{N(t,D+1)\ge N(t,D).} \tag{1}
 \]
-Together with [effective all-odd monotonicity in t](odd-effective-tangent-agent69.md) and its [small-t companion](odd-small-t-effective-bulk-agent69.md), this gives opposite coordinate monotonicities for all odd \(t\ge3\) and all \(d\ge\lceil e^{10^{12}}\rceil\): nonincreasing with t and nondecreasing with d. For \(t\le3\log D\), the least maximizing coefficient-tangent index is also nondecreasing along \(D\le d\le D+1\).
+Together with [effective all-odd monotonicity in t](odd-effective-tangent-agent69.md) and its [small-t companion](odd-small-t-effective-bulk-agent69.md), this gives opposite coordinate monotonicities for all odd \(t\ge3\) and all \(d\ge\lceil e^{10^{12}}\rceil\): nonincreasing with t and nondecreasing with d. For \(L\ge10^6,\ t\le3\log D\), the least maximizing coefficient-tangent index is also nondecreasing along \(D\le d\le D+1\).
 
 We interpolate the rising series, not the polynomial degree. The key new estimate is an exact harmonic-sum response, applicable without an upper bound on t. At an odd critical equality the critical magnitude strictly DECREASES in real d, giving the opposite direction from the earlier real-t theorem. The threshold is intentionally conservative and enormous; the finite range below it is not asserted.
 
@@ -43,7 +49,7 @@ The following algebraic identity is exact, with \(F_j=j(\ell_{j+1}-\ell_j)-\ell_
  jx\left(v_{j+1}-\frac{j+1}{j}v_j\right)
  =F_j+g_j^*-j(g_{j+1}^*-g_j^*). \tag{3}
 \]
-Thus whenever \(B_j\ge(6/5)tx\) and \(F_j\ge-2L\), \(L=\log D,\ D\le x\le D+1,\ L\ge10^{12}\), the right side exceeds \(x/10\). Indeed \(\log(1+x)<2L\) and \(4L<x/40\). This gives
+Thus whenever \(B_j\ge(6/5)tx\) and \(F_j\ge-2L\), \(L=\log D,\ D\le x\le D+1,\ L\ge64\), the right side exceeds \(x/10\). Indeed \(\log(1+x)<2L\) and \(4L<x/40\). This gives
 \[
  v_{j+1}-(j+1)v_j/j>1/(10j). \tag{4}
 \]
@@ -84,11 +90,11 @@ This is a uniform fractional-edge perturbation, even for arbitrarily large t. Al
 
 ## 3. Small and moderate t: stable tangent charts
 
-First let \(3\le t\le3L\). The [effective tangent theorem](odd-effective-tangent-agent69.md), Sections 1–2, at integer D provides \(U=\lceil D^{2/5}\rceil\), cutoffs \(m_0,m_1\) with \(m_1\ge m_0+2\), \(B_{m_0}\ge5tD/4\), \(F_k(D)>D/100\) for \(m_0\le k<m_1\), \(F_U(D)\le D[t-\log(B_U/D)]<-D\), integer tail curvature \(\kappa_k(D)>Dg_k/10\) for \(k\ge m_0\), and the prefix gap
+First let \(L\ge10^6,\ 3\le t\le3L\). The [effective tangent theorem](odd-effective-tangent-agent69.md), Sections 1–2, at integer D provides \(U=\lceil D^{2/5}\rceil\), cutoffs \(m_0,m_1\) with \(m_1\ge m_0+2\), \(B_{m_0}\ge5tD/4\), \(F_k(D)>D/100\) for \(m_0\le k<m_1\), \(F_U(D)\le D[t-\log(B_U/D)]<-D\), integer tail curvature \(\kappa_k(D)>Dg_k/10\) for \(k\ge m_0\), and the prefix gap
 \[
  \lambda(D)-\ell_k(D)/k>G:=D/(10^7 L U)\quad (1\le k<m_0),
 \]
-where \(\lambda=\max_{k\ge1}\ell_k/k\), \(\lambda(D)>G\). The stronger bound \(F_U<-D\) follows directly from \(\log(B_U/D)>(.39-1/3)\lfloor t\rfloor L\) in that proof and \(L\ge10^{12}\). In this range \(D>80t\); (6) implies real tail curvature \(>Dg_k/20\) for \(k\ge m_0\). For \(m_0\le k\le U+2\) it exceeds \((3/80)D^{1/5}>100L\).
+where \(\lambda=\max_{k\ge1}\ell_k/k\), \(\lambda(D)>G\). The stronger bound \(F_U<-D\) follows directly from \(\log(B_U/D)>(.39-1/3)\lfloor t\rfloor L\) in that proof and \(L\ge10^6\). In this range \(D>80t\); (6) implies real tail curvature \(>Dg_k/20\) for \(k\ge m_0\). For \(m_0\le k\le U+2\) it exceeds \((3/80)D^{1/5}>100L\).
 
 The response bound \(0\le v_k\le\log B_k\le k\log T<kL\) preserves the prefix gap, with loss at most L: \(\lambda(x)\ge\lambda(D)\) and \(\ell_k(x)/k\le\ell_k(D)/k+L\). At slopes \(|a-\lambda(x)|\le10L\),
 \[
@@ -104,7 +110,7 @@ At a tangent maximizer tie \(F_j=0\), (4) makes the derivative of \(\ell_{j+1}/(
 
 ## 4. Arbitrarily large t: stable adaptive circles
 
-It suffices for the complementary case to take \(t>3L\), so \(T\ge2\log(D+1)\) as well. Use [log-linear theorem](odd-loglinear-agent69.md), Sections 1–4, at integer D with \(h_0=\lceil L\rceil,\ m=\lceil3L/2\rceil\), the chosen b and h from that proof, \(h_0\le h<m\). For each band the bound \(B_{b-1}/T>1000D\) holds here. To verify it, evaluate the factorial estimate (5) there at the lower endpoint \(T=2L,3L,4L\) of its respective band: \(B_b/T>D e^{.11L}\), and at that endpoint \(B_b/B_{b-1}=(T+b-1)/b<12\) since \(b=\lfloor fL\rfloor,\ f\ge2/5\). For \(b-1\ge2\), \(B_{b-1}/T\) increases in T by its product formula. Thus the bound holds throughout each band. At integer D, the exact factor identity gives \(\kappa_k(D)>.99 Dg_k\) for \(k\ge b\). In (6) the loss is at most \(.004g_k\), and so \(\kappa_k(x)>.98Dg_k\) there. In particular for \(h\le k\le m+1\), \(\kappa_k(x)>D/(4L)>100L\). All active indices j satisfy \(B_j>1000TD\ge(6/5)tx\).
+Assume only \(L\ge64,\ T\ge2\log(D+1)\). This includes the complementary \(t>3L\) range. Use [log-linear theorem](odd-loglinear-agent69.md), Sections 1–4, at integer D with \(h_0=\lceil L\rceil,\ m=\lceil3L/2\rceil\), the chosen b and h from that proof, \(h_0\le h<m\). For each band the weaker bound \(B_{b-1}/T>80D\) suffices here. To verify it, evaluate the factorial estimate (5) there at the lower endpoint \(T=2L,3L,4L\) of its respective band: \(B_b/T>D e^{.11L}\), and at that endpoint \(B_b/B_{b-1}=(T+b-1)/b<12\) since \(b=\lfloor fL\rfloor,\ f\ge2/5\). For \(b-1\ge2\), \(B_{b-1}/T\) increases in T by its product formula. Since \(e^{.11L}>1000\) for \(L\ge64\), the bound holds throughout each band. At integer D, the exact factor identity gives \(\kappa_k(D)>.99 Dg_k\) for \(k\ge b\). In (6) the loss is less than \(.05g_k\), and so \(\kappa_k(x)>.98Dg_k\) there. In particular for \(h\le k\le m+1\), \(\kappa_k(x)>D/(4L)>100L\). All active indices j satisfy \(B_j>1000TD\ge(6/5)tx\).
 
 For controlling the moving circles, set \(\widehat\ell_k(x)=\ell_k(x)-xk\log T\). By (5), for \(0\le k\le m+2\le2L\), its variation along \([D,D+1]\) has absolute value at most \(2L+\log k!<4L^2\). Define the unscaled actual midpoint radius
 \(\sigma_j(x)=\sqrt{p_{j-1}(x)/p_{j+1}(x)}\), with scaled radius \(\widehat\sigma_j=T^x\sigma_j\). Its scaled logarithm varies by at most \(4L^2\); a log central amplitude \(\ell_j+j\log\sigma_j=\widehat\ell_j+j\log\widehat\sigma_j\) varies by at most \(12L^3\). Relative prefix log amplitudes on the h-circle vary by at most \(20L^3\) (bound each coefficient shift by \(4L^2\) and the difference in indices by \(2L\)). At D the log-linear theorem gives
@@ -150,9 +156,9 @@ There is no claim of this derivative sign away from a crossing. For odd j, \(V=1
 
 ## 6. Integer endpoint matching and scope
 
-For \(t\le3L\), the effective tangent theorem, including its small-odd bulk companion, identifies the integer endpoint chart counts with the full polynomial counts at both D and D+1. Our fixed-L chart and the theorem's chart with \(L'=\log(D+1)\) give the same count there: same least maximizing index, the same near-breakpoint label if both near (the gap \(>100L\) excludes a second), and concentric disks with total counts differing by at most one if one is generic and one near. The extra zero must be real by conjugation. Thus the counts agree also at cutoff/chart boundaries.
+For \(t\le3L\), when \(L\ge10^6,t\ge49\) or \(L\ge10^{12}\), the effective tangent theorem, including its small-odd bulk companion where needed, identifies the integer endpoint chart counts with the full polynomial counts at both D and D+1. Our fixed-L chart and the theorem's chart with \(L'=\log(D+1)\) give the same count there: same least maximizing index, the same near-breakpoint label if both near (the gap \(>100L\) excludes a second), and concentric disks with total counts differing by at most one if one is generic and one near. The extra zero must be real by conjugation. Thus the counts agree also at cutoff/chart boundaries.
 
-For \(t>3L\), log-linear classification at each endpoint identifies the full count with the midpoint outer disk. At D the outer index is m. At D+1 the theorem's outer index is \(m'=\lceil(3/2)\log(D+1)\rceil\in\{m,m+1\}\). The actual midpoint radii are nested by tail concavity, and the disks have m and m' zeros respectively; any extra single zero is real. Hence our interpolated outer disk count equals the endpoint polynomial count at both ends. This proves (1), including arbitrarily large odd t. For all d above the threshold, successive adjacent integer inequalities give the global nondecreasing edge-count order.
+For \(L\ge64,T\ge2\log(D+1)\), log-linear classification at each endpoint identifies the full count with the midpoint outer disk. At D the outer index is m. At D+1 the theorem's outer index is \(m'=\lceil(3/2)\log(D+1)\rceil\in\{m,m+1\}\). The actual midpoint radii are nested by tail concavity, and the disks have m and m' zeros respectively; any extra single zero is real. Hence our interpolated outer disk count equals the endpoint polynomial count at both ends. This proves (1), including arbitrarily large odd t. Successive adjacent integer inequalities give the global nondecreasing edge-count order wherever the respective region remains valid. The log-linear band needs only L>=64: all margins in Sections 1, 4 and 5 hold there directly, using j<=m<=1.5L+1, D>=e^64, and monotonicity of e^L/L^3. This strengthens the cutoff independently of the huge small-t bulk threshold.
 
 ## Reproduction and limits
 

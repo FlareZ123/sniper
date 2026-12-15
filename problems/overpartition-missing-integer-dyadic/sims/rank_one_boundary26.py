@@ -96,6 +96,8 @@ def certificate(D: int, p: int, q: int, U: int) -> dict:
     assert P == 7
     omega = 1  # Omega(7) = 1.
     J = legendre(D, P)
+    J_by_reciprocity = (-1 if P % 4 == 3 else 1) * legendre(P, p) * legendre(P, q)
+    assert J == J_by_reciprocity
     H = reduced_form_class_number(D)
     assert H == 210
     K_from_forms = (H // (h * 2)) % 4
@@ -113,7 +115,7 @@ def certificate(D: int, p: int, q: int, U: int) -> dict:
         "class_number": H, "K_from_reduced_forms": K_from_forms,
         "norm": U * U + D * V * V, "chi": chi,
         "a_p": a_p, "a_q": a_q, "P": P, "Omega_P_mod2": omega,
-        "J": J, "K_mod4": k, "eta": eta,
+        "J": J, "J_by_reciprocity": J_by_reciprocity, "K_mod4": k, "eta": eta,
         "Z_mod2": Z_bit, "B_mod2": B_bit,
         "Z_plus_B_mod2": (Z_bit + B_bit) % 2,
         "residue_data": residue_data,
@@ -139,7 +141,7 @@ def main() -> None:
             f"(p/q)={x['chi']}; K mod 4={x['K_mod4']}; "
             f"U={x['U']}, V={x['V']}; P={x['P']}; "
             f"Omega(P) mod 2={x['Omega_P_mod2']}; "
-            f"J=(D/P)={x['J']}; B mod 2={x['B_mod2']}"
+            f"J=(D/P)={x['J']} (reciprocity={x['J_by_reciprocity']}); B mod 2={x['B_mod2']}"
         )
         print("  factorial/residue certificate:", x["residue_data"])
     print("SAME_COARSE_DATA_OPPOSITE_J_AND_B_PASS")
