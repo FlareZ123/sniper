@@ -151,3 +151,10 @@ Together with the low-frequency limit, this proves finite-frequency separation.
 This is an ergodic, analytic stationary Gaussian construction, not the nonergodic single-harmonic process. It removes the only structural caveat in the latter. The proof uses standard Gaussian-process facts (compact-spectrum analytic modification, Gaussian support equals RKHS closure, and covariance decay implies mixing); the explicit RKHS-density argument above verifies the needed full-support hypothesis rather than assuming it.
 
 The result still needs a second persistent identity to independently check the Gaussian support and ergodicity steps, the rescaled visibility equivalence, and the Birkhoff-to-arc-length bound. It also needs a separate literature-priority audit against the finite-length correlated shadowing literature. Do not count it as a verified solution until those reviews are complete.
+
+
+## References for standard Gaussian-process facts
+
+- A. W. van der Vaart and J. H. van Zanten, “Reproducing kernel Hilbert spaces of Gaussian priors,” *IMS Collections* 3 (2008), 200–222, DOI [10.1214/074921708000000156](https://doi.org/10.1214/074921708000000156): support of a centered Gaussian measure on a separable Banach space is the closure of its RKHS.
+- The Fomin–Grenander–Maruyama criteria for stationary Gaussian processes: ergodicity iff the spectral measure has no atoms; mixing iff the covariance tends to zero. A concise statement appears in the stationary Gaussian-process lecture notes [here](https://math.iisc.ac.in/~manju/GP20/GP20.pdf).
+
