@@ -17,13 +17,12 @@ P_4(p)={}&-2p^{28}-30p^{27}-187p^{26}-528p^{25}-202p^{24}
 +1397p^4+718p^3+167p^2+20p+1.
 \end{aligned}
 \]
-A rational isolating interval is
+The exact rational crossing bracket is
 \[
-\frac{3514164728071700000000000000}{7720770645530624520600034089}
-<p_4<
-\frac{878541182017950000000000000}{1930192661382648700973648881},
+\frac{35141647280717}{10^{14}}<\beta_4<
+\frac{35141647280718}{10^{14}},
 \]
-approximately \(0.455157249115536<p_4<0.455157249115551\).
+obtained by interval evaluation of (A-B); since (p(\beta)) is strictly increasing, it isolates (p_4\) as well. Numerically (p_4\approx0.45515724911554).
 
 ## Elimination
 
