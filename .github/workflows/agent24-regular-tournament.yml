@@ -1,0 +1,37 @@
+name: Agent24 exact regular-tournament classification certificates
+on:
+  push:
+    branches:
+      - ci/agent24
+    paths:
+      - '.github/workflows/agent24-regular-tournament.yml'
+      - 'problems/regular-tournament-acyclic-triples/sims/classification_certificate24.py'
+      - 'problems/regular-tournament-acyclic-triples/sims/RegularTournament24.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/regular-tournament-acyclic-triples/sims/classification_certificate24.py
+            /problems/regular-tournament-acyclic-triples/sims/RegularTournament24.lean
+            /.github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Exact local paths and exceptional SCCs
+        run: |
+          set -euo pipefail
+          cd problems/regular-tournament-acyclic-triples/sims
+          test "$(git hash-object classification_certificate24.py)" = 847d0459fae8bcec5f3902346d51acbead0dfb8a
+          test "$(git hash-object RegularTournament24.lean)" = 624722de6733be8bcf341f79e49257013d5744c5
+          python3 -B classification_certificate24.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel check local paths and degree/cut arithmetic
+        working-directory: problems/regular-tournament-acyclic-triples/sims
+        run: |
+          set -euo pipefail
+          lean --trust=0 RegularTournament24.lean | tee lean-regular24.log
+          if grep -q 'sorryAx' lean-regular24.log; then exit 1; fi
