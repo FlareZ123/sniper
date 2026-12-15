@@ -28,7 +28,7 @@ For a non-generic A with multiplicity a0<=g/2, all multiples a0,2a0,...,floor(g/
 
 For every closed A and every g<=20, the program independently enumerates all seven-subsets B of [1,g-1] and tests literal numerical-semigroup closure on the complete gap mask in [1,2g-1]. This direct count agrees with the principal-set count for each individual A, not merely after summing over A.
 
-The census pins every n(g,7) value and the number of closed low sets A through g=60, and asserts all 59 monotonicity comparisons. The companion [Lean file](../sims/OrdinarizationAperySeven138.lean) kernel-checks the reusable Apéry-chain closure lemma, endpoint reconstruction, and the terminal-endpoint interval bound. It formalizes the chain structure used to enumerate non-generic low sets; it does not formalize the full census or its analytic extrapolation. The reproducible implementation is [ordinarization-seven-census-agent138.cpp](../sims/ordinarization-seven-census-agent138.cpp). Run:
+The census pins every n(g,7) value and the number of closed low sets A through g=60, and asserts all 59 monotonicity comparisons. The companion [Lean file](../sims/OrdinarizationAperySeven138.lean) kernel-checks the reusable Apéry-chain closure lemma, endpoint reconstruction, the terminal-endpoint interval bound, and descent of every nonempty upper-gap set to a minimal offset. It formalizes the chain structure and the at-least-one-minimal-offset fact used to cap nonminimal offsets at six; it does not formalize the full census or its analytic extrapolation. The reproducible implementation is [ordinarization-seven-census-agent138.cpp](../sims/ordinarization-seven-census-agent138.cpp). Run:
 
 ```sh
 g++ -O3 -march=native -std=c++17 -Wall -Wextra -Werror \
