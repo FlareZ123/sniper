@@ -1,0 +1,39 @@
+name: Agent29 weighted Roman cycle-power obstruction
+on:
+  push:
+    branches: [ci/agent29]
+    paths:
+      - 'problems/chen-delta-complement-domination/sims/weighted-cycle-agent29.py'
+      - 'problems/chen-delta-complement-domination/sims/WeightedCycle29.lean'
+      - '.github/workflows/agent29-weighted-cycle.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/chen-delta-complement-domination/sims
+      - name: Exact rational and exhaustive labeling replay
+        run: python3 problems/chen-delta-complement-domination/sims/weighted-cycle-agent29.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict scalar kernel checks
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 problems/chen-delta-complement-domination/sims/WeightedCycle29.lean | tee "$RUNNER_TEMP/axioms.txt"
+          test "$(grep -c '^.WeightedCycle\.' "$RUNNER_TEMP/axioms.txt")" -eq 3
+          if grep 'depends on axioms:' "$RUNNER_TEMP/axioms.txt" | grep -vF '[propext]'; then exit 1; fi
+          ! grep -E 'sorryAx|Lean.ofReduceBool|implementedBy' "$RUNNER_TEMP/axioms.txt"
