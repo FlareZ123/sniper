@@ -17,6 +17,10 @@ jobs:
           sparse-checkout: problems/zhai-asymptotic-density/sims
       - name: Exact independent Apery arrays, membership and minimality
         run: python3 problems/zhai-asymptotic-density/sims/verify_inflation_agent99.py
+      - name: Exact rational cyclic metric optimizer
+        run: python3 problems/zhai-asymptotic-density/sims/cyclic_metric.py --test
+      - name: Exact hybrid lattice metric and cyclic approximation
+        run: python3 problems/zhai-asymptotic-density/sims/hybrid_metric.py
   publish:
     needs: check
     if: github.ref == 'refs/heads/ci/agent99'
@@ -27,7 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 0bfe2f336a5593bcd4bca763ed33d65c997c8069
+          ref: b6f7344feeda8fc47d103113419c6e023a39671e
           fetch-depth: 1
           sparse-checkout: |
             /scripts/publish_research_checkpoint.py
@@ -35,7 +39,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay immutable prepared registration with existing lease and dependency guards
         env:
-          PREPARED: '0bfe2f336a5593bcd4bca763ed33d65c997c8069'
+          PREPARED: 'b6f7344feeda8fc47d103113419c6e023a39671e'
           AGENT: 'agent99'
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent99-d5-2026-12-15T05:22:45.335Z-discovery-5e7d'
