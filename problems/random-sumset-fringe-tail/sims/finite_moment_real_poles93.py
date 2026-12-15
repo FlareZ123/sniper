@@ -66,6 +66,35 @@ def root_bracket(k,bits=30):
 
 def density(s): return s/(1-s+s*s)
 
+def diophantine_checks():
+    from math import gcd
+    count=0
+    for a in range(1,11):
+        for c in range(1,11):
+            if gcd(a,c)!=1: continue
+            U=[1,c+2*a]
+            for j in range(2,26):
+                U.append((c+2*a)*U[-1]-a*a*U[-2])
+            Z=[1,a+c]
+            for j in range(2,51):
+                Z.append(c*Z[-1]+a*c*Z[-2])
+            for m in range(1,13):
+                k=2*m
+                assert Z[2*k]==c**k*U[k]
+                assert U[k]**2-U[k-1]*U[k+1]==a**(2*k)
+                assert U[m]*U[k]-U[m-1]*U[k+1]==a**(2*m)*U[m]
+                assert U[m-1]*U[k]-U[m]*U[k-1]==-a**(2*m)*U[m-1]
+                for W in range(1,8):
+                    w=F(W*W,c)
+                    lhs=(c*W**(k-1)*(Z[k]*Z[2*k]-Z[k-2]*Z[2*k+2])
+                         +c*W**(k+1)*(Z[k-2]*Z[2*k]-Z[k]*Z[2*k-2])
+                         +Z[2*k]**2-Z[2*k-2]*Z[2*k+2])
+                    rhs=c**(2*k)*a**k*(a**k+W*w**(m-1)*(U[m]-w*U[m-1]))
+                    assert lhs==rhs
+                    count+=1
+                assert gcd(Z[2*k],a)==1
+    print(f"PASS: {count} exact cleared Diophantine residual identities")
+
 def main():
     checks=0
     for k in range(2,25):
@@ -92,3 +121,4 @@ def main():
     print(f"PASS: {checks} exact direct real-pole signs; {len(levels)} separated rational root brackets; 7 scalar-bound certificates")
 if __name__=="__main__":
     main()
+    diophantine_checks()

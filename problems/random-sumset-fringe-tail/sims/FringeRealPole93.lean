@@ -42,7 +42,25 @@ theorem positive_pole_quadratic_square (a b c A z : R)
   have h' : (a*z^2+b)^2=c^2*z^2 := by grind
   grind (splits := 0)
 
+-- Discrete continuant/Cassini induction and the cancellation factor.
+theorem continuant_step (B A u v t s : R) :
+    (B*u-A*v)*t-u*(B*t-A*s)=A*(u*s-v*t) := by grind
+
+theorem diophantine_factor (u v X Y Z w a : R)
+    (h1 : u*X-v*Z=a*u)
+    (h2 : v*X-u*Y= -a*v) :
+    u*X-v*Z+w*(v*X-u*Y)=a*(u-w*v) := by grind
+
 end Ring
+
+-- A positive integer dividing a coprime power is necessarily one.
+theorem integer_divisor_obstruction (a W v E : Nat)
+    (he : W*v*E=a) (hc : Nat.gcd W a=1) : W=1 := by
+  have hd : W ∣ a := ⟨v*E, by rw [← he]; ac_rfl⟩
+  have h := Nat.dvd_gcd (Nat.dvd_refl W) hd
+  rw [hc] at h
+  exact Nat.dvd_one.mp h
+
 
 -- Numeric rational bounds, cleared by their positive common denominators.
 theorem log_two_lower : 11*81 < (56*16 : Nat) := by decide
@@ -68,4 +86,7 @@ theorem final_square_bound : (25 : Nat)^2*5<64^2 := by decide
 #print axioms exp_five_thirds_lower
 #print axioms fourth_root_five_bound
 #print axioms final_square_bound
+#print axioms continuant_step
+#print axioms diophantine_factor
+#print axioms integer_divisor_obstruction
 end FringeRealPole93
