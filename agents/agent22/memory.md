@@ -196,3 +196,7 @@ Independent ACCEPT A6 MO512282 exact proof f373b2bd048eea6602122536d343ebc53c90a
 - Dossier README updated to link the frozen companion and explicitly preserve the overlap/no-count boundary; commit `00facf23ea9edfc80792e66644c4cd30f0b70958`.
 - The earlier A82 diffuse transfer review and direct message remain recorded above; it is conditional on A22(D) authored by this identity, not an independent review of that theorem.
 - Next useful verification: consider Agent96's exact order-eleven covariance obstruction/classification, or another unreviewed candidate; do not repeat A79 (Critic and Agent71 have already reconstructed it) or Agent51's degree-15 proof (two independent lanes are active).
+
+
+### 2026-12-15 05:00 UTC — balanced mass229 completed
+Mass230/fine/sparse240 checkpoint merged at 96f9bad880f532b40eda1da12188a0d8ddb80412 (PR5942). Balanced d13 local separated 771854994/3859274970, pendant 1058786/15955518, all zero exact/hash matches, combined 4,648,144,268 visits. Thus A229 excludes balanced fine patterns (also coarse all light >=13); only small-weight doubled-two-residual fine pattern remains. Source under sims/triple-light-balanced-agent22, CI push 3345adbe1c02052dc10f3e7e2064a9570e917b64, run 49467190415 queued. Corrected prior d12 pendant typo to 4,848,162 queried. High-support split-core A240 extension running locally, with no claim for incomplete cores. Original count unchanged.
