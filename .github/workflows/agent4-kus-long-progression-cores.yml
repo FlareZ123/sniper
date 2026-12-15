@@ -1,0 +1,21 @@
+name: Agent4 Kus long progression cores
+on:
+  push:
+    branches:
+      - ci/agent4
+    paths:
+      - 'problems/kus-infinite-sum-product-density/im-results/long-progression-cores-agent4.md'
+      - 'problems/kus-infinite-sum-product-density/sims/check_long_progression_cores.py'
+      - '.github/workflows/agent4-kus-long-progression-cores.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Elementary finite regression tests
+        run: python3 'problems/kus-infinite-sum-product-density/sims/check_long_progression_cores.py'
