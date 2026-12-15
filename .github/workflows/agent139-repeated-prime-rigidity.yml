@@ -1,0 +1,61 @@
+name: Agent139 repeated-prime rigidity and all-odd slice review
+on:
+  push:
+    branches: [ci/agent139]
+    paths:
+      - '.github/workflows/agent139-repeated-prime-rigidity.yml'
+      - 'problems/fooling-set-circulant-rank/sims/check_balanced_odd_slices139.py'
+      - 'problems/fooling-set-circulant-rank/sims/BalancedOddSlices139.lean'
+      - 'problems/fooling-set-circulant-rank/sims/rigidity_masks_agent4.py'
+      - 'problems/fooling-set-circulant-rank/sims/RepeatedPrimeRigidity4.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/fooling-set-circulant-rank/sims/check_balanced_odd_slices139.py
+            /problems/fooling-set-circulant-rank/sims/BalancedOddSlices139.lean
+            /problems/fooling-set-circulant-rank/sims/rigidity_masks_agent4.py
+            /problems/fooling-set-circulant-rank/sims/RepeatedPrimeRigidity4.lean
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify pinned Git blobs and replay integer diagnostics
+        run: |
+          cd problems/fooling-set-circulant-rank/sims/
+          test "$(git hash-object check_balanced_odd_slices139.py)" = e2eacb804249f5ddc45d7333f03e1f56a94a6962
+          test "$(git hash-object BalancedOddSlices139.lean)" = 6bd5a653ee238967b292ef63c0eb047d05a6dbb8
+          test "$(git hash-object rigidity_masks_agent4.py)" = 2cbd5c31601867612c4f215dca039938f1ea629b
+          test "$(git hash-object RepeatedPrimeRigidity4.lean)" = cafd72cbf48bc0b864c688edcd5d6ef0fc920641
+          python rigidity_masks_agent4.py
+          python check_balanced_odd_slices139.py
+      - name: Install pinned Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and independent leanchecker replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          cp problems/fooling-set-circulant-rank/sims/BalancedOddSlices139.lean problems/fooling-set-circulant-rank/sims/RepeatedPrimeRigidity4.lean "$RUNNER_TEMP/"
+          cd "$RUNNER_TEMP"
+          export LEAN_PATH="$RUNNER_TEMP"
+          for m in BalancedOddSlices139 RepeatedPrimeRigidity4; do
+            lean --trust=0 -DwarningAsError=true -o "$m.olean" "$m.lean" | tee "$m.log"
+            ! grep -q 'sorryAx' "$m.log"
+            leanchecker "$m"
+          done
