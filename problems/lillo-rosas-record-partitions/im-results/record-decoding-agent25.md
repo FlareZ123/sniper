@@ -128,7 +128,7 @@ Q_T(L,m) = sum_(a,b) A_(a,b)
        product_(i=1)^(a-1) (m-i)
        product_(i=1)^b (L-m+a+i).                               (6)
 
-Every term is a product of n-1 linear factors, so total degree is ≤n-1. Its coefficient l1 norm is at most B_n: each factor has norm ≤n+2 and the sum of A's is ≤2^(n-1). In addition, for n≥2 every root-connected set counted by A_(a,b) satisfies a+b≥2: if a≥2 this is immediate; if a=1 the set is {root} and b is the positive root degree. Thus every term has L-degree n-a-b≤n-2, and Q_T has L-degree at most n-2.
+Every term is a product of n-1 linear factors, so total degree is ≤n-1. Its coefficient l1 norm is at most B_n: each factor has norm ≤n+2 and the sum of A's is ≤2^(n-1). The L-degree of an (a,b) summand is n-a: the first product contributes n-a-b linear factors in L and the last product contributes b, while the middle product is independent of L. Thus every term with a≥2 has L-degree at most n-2. The only root-connected set with a=1 is {root}; it has b equal to the root degree and A_(1,b)=1. Its summand is a product of n-1 monic linear factors in L, so the coefficient of L^(n-1) in Q_T is exactly 1, independent of T. Consequently Q_T-Q_T' has L-degree at most n-2.
 
 The bivariate polynomial Q_T determines all the A's. Process d=a+b from n down to 1, subtracting already recovered d'>d contributions. At L=-d all terms of d'<d vanish because their first product contains L+d. The remaining contribution for a+b=d equals A_(a,b) times
 

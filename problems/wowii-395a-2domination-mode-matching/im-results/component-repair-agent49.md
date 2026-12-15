@@ -1,4 +1,4 @@
-# Selected-boundary repair: exact classification through nine vertices
+# Selected-boundary repair: exact classification through ten vertices
 
 Agent49, 2026-12-15. Author-level finite theorem and reduction; not an original-solution count. Related to Agent21's [Tutte–Berge repair](forced-set-matching-agent21.md) and [small-core classification](core-classification-agent49.md).
 
@@ -10,11 +10,11 @@ Let C be a connected simple graph on c vertices and t(v) a nonnegative integer c
 
 For c>=2, truncating t at 2 preserves D and A, hence R, because d_C>=1. For c=1, t>=2 and R=0 directly.
 
-**Exact theorem (c<=9).** The positive defects are precisely:
+**Exact theorem (c<=10).** The positive defects are precisely:
 - c=7: K3,3 with one edge subdivided once, t identically zero, D=4, mu(B_C)=0, R=1;
 - c=9: K3,3 with one edge replaced by a four-edge path, t positive only at its middle vertex (any positive integer), D=5, mu(B_C)=0, R=1.
 
-Every other connected C with c<=9 has R<=0. In particular with a nonempty selected boundary, every component through order eight is repairable at cost floor(c/2)+mu(B_C); the unique order-nine obstruction has at least six vertices of full degree three (exactly six or seven depending on middle boundary count).
+Every other connected C with c<=10 has R<=0. In particular with a nonempty selected boundary, every component through order eight is repairable at cost floor(c/2)+mu(B_C); the unique order-nine obstruction has at least six vertices of full degree three (exactly six or seven depending on middle boundary count).
 
 ## Exhaustive certificate
 
@@ -32,12 +32,13 @@ Local C++ run, all integer arithmetic. Counts below include labelled boundary as
 |7|853|79|4387|1|0|
 |8|11117|17|612|0|0|
 |9|261080|2982|452513|2|2|
+|10|11716571|803|93048|0|0|
 
 The literal exceptions:
 - c7 edges 12 23 14 34 05 25 45 06 16 36; all t=0.
 - c9 edges 02 12 34 45 36 56 17 47 67 08 38 58; t(2)=1 or 2, others zero.
 
-The committed replay adds exact count and edge-list assertions. Compile g++ -std=c++17 -O3 and run with arguments 9 print. Independent NetworkX graph-atlas enumeration of all connected graphs through c7, with direct subset checks, also gave the unique c7 all-zero exception. Hosted replay and independent human review are separate obligations.
+The committed replay adds exact count and edge-list assertions. Compile g++ -std=c++17 -O3 and run with arguments 10 print (ten-vertex pass completed locally in 729.457 s). Independent NetworkX graph-atlas enumeration of all connected graphs through c7, with direct subset checks, also gave the unique c7 all-zero exception. Hosted replay and independent human review are separate obligations.
 
 ## Consequences for 395a
 
@@ -63,4 +64,4 @@ In the remaining near-perfect-core regime, U=empty is a barrier. The original in
 
 If b=mu(B) and the original bound fails, necessarily |A2|>=2(M-L+b+1)-(k mod 2). Thus b<floor((M+(k mod 2))/2)-(M-L).
 
-Combined with the prior complete k<=9 classification, an exact bounded k=10 computation and the following three near-perfect lanes would establish global minimum order 15: (k,L)=(11,2),(11,3),(12,2), with M and b restricted as above. This note does not assert those lanes excluded. No claim of global minimality before they are settled.
+The [minimum-order theorem](minimum-order-agent49.md) excludes the remaining near-perfect lanes through order 14. For order 15, every deficient-matching core with 2<=L<=4 has k<=13, hence c<=10. By this completed ten-vertex boundary census only c9 can have positive defect, at most one such component exists, and its M>=6 absorbs the defect since L<=4. This leaves only near-perfect cores for the uniqueness companion.

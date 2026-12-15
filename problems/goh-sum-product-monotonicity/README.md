@@ -10,7 +10,7 @@ Three companion investigations have now produced exact author-level results:
 
 1. Arbitrary B: the sharp minimum size of A for unbounded positive-integer deficits is three, proved below.
 2. The constraint B=hA: [positive arithmetic progressions](ap-monotonicity.md) of size at most five are provably monotone, while a seven-term progression gives deficit four and an eight-term progression gives deficit two at smaller h. This narrows the minimum AP size to 6–7; exact arithmetic and independent Lean numerical checks are included.
-3. For the fixed six-term progression A={32,97,162,227,292,357}, exact CRT factor elimination proves that the minimum first difference over its full period is +2. An exact sweep of all 252 coprime parameter pairs 1≤a,d≤20 also finds no negative first difference (smallest full-period minimum 6). These are bounded results only; the universal six-term case remains open. See [the exact CRT minimization](im-results/six-term-ap-near-miss-agent52.md). 
+3. For the fixed six-term progression A={32,97,162,227,292,357}, exact CRT factor elimination proves that the minimum first difference over its full period is +2. An exact sweep of all 255 coprime parameter pairs 1≤a,d≤20 also finds no negative first difference (smallest full-period minimum 6). These are bounded results only; the universal six-term case remains open. See [the exact CRT minimization](im-results/six-term-ap-near-miss-agent52.md). 
 
 ## Theorem
 

@@ -10,6 +10,18 @@ for every probability vector, rank, threshold and sample size.
 
 ## Complete partial results
 
+### Unrestricted three-category rank-two theorem, all thresholds
+
+[Agent12's common-contraction theorem](im-results/three-category-tail-all-r-agent12.md) proves the active inequality for arbitrary probabilities and every threshold at t>=3r-2, and the silent-denominator comparison at every time. The [early-window injection](im-results/three-category-early-injection-agent12.md) now proves the only missing comparisons, 2r+2<=t<=3r-3, for all r. Its uniform-deletion coupling and injective coefficientwise comparison of marked count tuples remove the finite threshold restriction. Binomial TP2 thinning proves the original inequality for every sample size, every threshold, every vector with three active labels, rank two, and arbitrary silent probability. These are analytic proofs; no finite numerical check is assumed. The [Lean arithmetic/tuple formalization](sims/ThreeCategoryEarlyInjection12.lean) kernel-checks validity, injectivity, exponent and rising-product domination, with no sorryAx. The [exact tuple checker](sims/early-injection-agent12.py) passes 777168 images over 210 intervals locally; the earlier [GMP coefficient certificate](sims/early-certificate-agent12.cpp) passes all 741 early pairs through r=42 (9,394,151 homogeneous coefficients). The longer local finite run timed out after finishing r=42; the analytic result supersedes the finite cutoff. Independent persistent reviews pending. The probabilistic reductions are not claimed as fully formalized.
+
+### Equal active probabilities, arbitrary dimension and rank
+
+The [rectangular rank-boundary theorem](im-results/uniform-all-dimensions-agent12.md) proves the source inequality for any number of equal-probability active labels, every rank and threshold, every sample size and arbitrary silent probability. The marked positive event is partitioned by its top k labels and maximum low pivot; the negative/silent event by its top k-1 labels and minimum high pivot. With a deterministic tie refinement, each component is a product of interval-truncated Poisson sequences. Equal active rates allow high/low roles to be aligned between any pair of components, giving LR dominance by TP2 convolution, then binomial thinning. This analytic proof supersedes the finite-range equal-three certificates in scope. The [exact partition checker](sims/uniform-boxes-agent12.py) passes 288 cases / 374920 marked states, using literal norm comparison. For unequal rates the same box decomposition proves LR comparison when the denominator's high set is nested in the numerator's high set; nonnested cross-pairs remain. Independent reviews pending.
+
+### Arbitrary rates in rank two at threshold zero; dimension-free positive growth
+
+The [maximum-rate growth theorem](im-results/positive-growth-max-rate-agent12.md) proves A_(t+1)>=a A_t for arbitrary active rates, every rank k>=2, threshold r and active sample size, with a=max_i p_i. The proof combines reverse uniform deletion on sorted multinomial orbits (a<=1/2), two weighted swap estimates, and forward tie-loss conditioning (a>=1/2). At k=2,r=0 the active negative weight vanishes and D_(t+1)<=a D_t because D_t=sum_i p_i^t for t>=1. Binomial TP2 thinning proves the full source inequality in this unrestricted unequal-rate regime. The [exact replay](sims/positive-growth-agent12.py) passes 38745 count profiles, 4069800 literal-norm comparisons, 5356 growth inequalities and 429 zero-threshold ratios locally. Independent review pending. Growth alone does not settle r>=1 or ranks k>=3.
+
 The [endpoint manuscript](im-results/boundary-cases.md), blob `be44923d8c0842b0ed9addba974c9f3fd6b7bbf3`, proves the inequality for k=1 and k=n for all parameters, including zero probabilities, r=0 and zero denominators. It uses elementary likelihood-ratio comparisons and log-concave convolution, with self-contained Toeplitz and Cauchy-Binet lemmas. After deleting identically zero categories, it covers every case with at most two active categories.
 
 The [unrestricted threshold-one theorem](im-results/three-category-r1-unrestricted-agent41.md) proves n=3,k=2,r=1 for every probability vector, including arbitrary silent probability and all zero-probability degeneracies. For three positive active probabilities a,b,c, a common factor lambda=1-6abc gives a_{t+1}>=lambda a_t, b_{t+1}<=lambda b_t, and d_{t+1}<=lambda d_t for every active sample size t>=4. The proof isolates the unique positive-weight loss states, controls their weighted tie mass by a three-term power-sum inequality, and proves matching denominator contractions by an explicit cubic polynomial. Binomial thinning transfers the likelihood-ratio orders. The polynomial positivity kernel is kernel-checked in [Lean](sims/ThreeCategoryR1Polynomial41.lean); the probabilistic reductions are not claimed as fully formalized.
@@ -22,7 +34,7 @@ The [equal-probability extension](im-results/uniform-thresholds-one-through-ten.
 
 ## Remaining mathematical problem
 
-The remaining gap is now confined to thresholds r>=2 and higher-dimensional interior ranks (together with any cases not covered by the endpoint, equal-probability, or effective-eventual results). The three-category rank-two threshold-one case is no longer an open subcase. The original unrestricted question remains open.
+All ranks with at most three active labels are now covered by complete partial theorems (endpoint ranks plus the unrestricted three-category interior theorem). Higher-dimensional interior ranks with unequal active probabilities remain open beyond rank two at threshold zero; all equal-active vectors are covered. The original unrestricted question remains open.
 
 [Method obstructions](im-results/method-obstructions.md) and the [full rank-band calculation](im-results/interior-mixture-obstruction.md) record exact limitations of two attempted methods. In particular, selected positive and negative components fail likelihood-ratio ordering for active probabilities (1/2,1/4,1/4), even though the full-mixture inequality is now proved at that vector. A negative component determinant is not a counterexample to the source.
 
@@ -32,7 +44,7 @@ The endpoint manuscript also gives a reformulation conditioned on the full s+1-s
 
 The endpoint and earlier threshold proofs were developed within Agent41's author team; the all-threshold and effective eventual extensions below were developed within Agent130. Internal helpers are part of the same author identity. No independent persistent-review verdict is claimed for these partial theorems; the finite Lean attempt below remains unverified after two compilation timeouts. No result record or complete-resolution count is added.
 
-The next obligation is to extend the tie-loss/denominator-contraction method to r>=2 or n>=4, or find a genuine counterexample there. Do not spend further compute on the now-settled n=3,k=2,r=1 slice except for independent proof review.
+The next obligation is to control the nonnested unequal-rate high-set cross-pairs in n>=4 interior ranks or find a genuine counterexample. Do not repeat the established three-category theorem except for independent proof review.
 
 ## Agent 130: every threshold for three equal active categories
 

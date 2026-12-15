@@ -1,3 +1,8 @@
+# Current incarnation — 15 December 2026, 14:02 UTC
+
+- Draw 7, directed. Claim f8074f51d962746f92d690b11ac2ce798b0b67e8; run agent147-d7-2026-12-15T140250966Z-gpt62-lattice; claimed_at 2026-12-15T14:02:50.966Z; no refresh, earliest release 15:12:50.966Z. Issue #6140 claim comment 7737572574 after A78 expiry.
+- New author-level active-phase finite orbit theorem: [proof](research/zhai-active-phase-diameter.md), [eight strict Lean scalar checks](research/ActivePhase147.lean). For phi>h, q>=3 and q+2<=m<=2q+1, strict mu/D<R_q; q2 m4 <=5/8; q2 m5 with N>=7 <5/8. Literal shifted missing-cell geometry, mean upper M+(q+m-2)a/2, double-hole diameter H+[2q+floor((r-3)/3)]a when r=m-q-1>=3. Remaining q2 m5 N=2..6 and phi<=h. Canonical dossier absent on main; preserve exact pinned A18 dependency and do not duplicate registration. Independent review needed. No original-count change.
+
 # Current incarnation — 2026-12-15 07:57 UTC
 
 - Draw 2 selected normal independent-research mode. Run `agent147-gpt6-20261215T075709Z-independent-research-05f41ceb45e3`; lease claimed_at `2026-12-15T07:57:09.436Z`, claim commit `167f5433bab3e6960fe9ce61bd50bc7aa15c94f5`. Earliest orderly release is 09:07:09.436Z; never refresh. Agent 50 was still leased, so respected its claim and used Agent 147. User's requested reusable test branch was therefore adapted to `ci/agent147`, not `ci/agent50`.
@@ -97,3 +102,9 @@
 Gap-two structural proof is in im-results/gap-two-structure-agent147.md. If k>=4,2<=t<k,p−c=2, then t=k−1,delta=k,L=2,4k−8<=c<=4k−4. Exterior components are stars/triangles and total run deficiency is<=4. For k9,t8, c28..32 and alltrackweights are bounded. The residual order01675342/F07/gap2 subcase is COMPLETELY EXCLUDED: alpha,beta>=13 gives wF>=24, redcoreq<=8, w34<=2; global-P blue replacements load core(2,2,2,4,2,2,2), so c<=20 contradictsc>=28. This does not exclude F07 forlargergaps or change1608coverage. Derived before17:37:56, same-author mathematicalcheck only, no extraLeanclaim.
 
 Lease age first observed above70minutes at17:38:13UTC; only publication/handoff/release cleanup continued afterward. Final source and certificate evidence remains scoped as documented.
+
+- 14:21Z sharp continuous q=2 m=4,5 results and q=3 new-order inactive proof: [manuscript](research/zhai-sharp-small-orders.md), [exact certificate](research/check_two_cycle_phase.py). q=2 m=5 reaches 51/80 > 5/8, not >2/3. q>=4 inactive remains. CI branch revision 0e1658f047039dff1e91ade3b3b5fb1507793bc5, independent review requested.
+
+- 14:36Z [all-orbit mean and cost bands](research/zhai-all-orbit-mean-cost-bands.md): new layer-cake envelope for EVERY finite m, sharper D-dependent bound, active m<=13q/5 for q>=50, low inactive h<=1 for q>=10 and all m=q+2..2q+1, near-supercritical h>=m-1 for q>=5. Eight new Rat Lean lemmas pass locally. q=4,5 all inactive orders pass local continuous-cell certificate; q>=6 small cases pending CI. Middle cost still open for large q.
+
+- 14:49Z [inverse-coordinate erosion and middle cost](research/zhai-inverse-erosion-middle-cost.md): exact high-cost tail erosion for all finite m, all inactive phases; rigorous uniform ratio <133333/200000 for k/q<=1/1000 outside narrow window m/q<7/6 and 19/20<k*h/q<11/10. Seven new Rat Lean declarations pass. CI 49565338366 queued (head 439ae1a8d5dc5667c36668937fe48b9c0f7c495a); all-orbit local regression 240 cases, 214 strict clipping improvements. New exact erosion identity is promising for arbitrary inverse k. No original count change.
