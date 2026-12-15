@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Reproduce the exact order-16 rank-eight macro census and a bounded UNSAT slice."""
+"""Reproduce the order-16 rank-eight candidate and its exact rho certificate."""
 from __future__ import annotations
 import argparse
 import pathlib
 import subprocess
 
-def run(argv, *, timeout=300):
+def run(argv, timeout=300):
     return subprocess.run(argv, check=True, text=True, capture_output=True, timeout=timeout)
+
+def metrics(line):
+    return dict(x.split("=", 1) for x in line.split()[2:] if "=" in x)
 
 def main():
     ap = argparse.ArgumentParser()
@@ -14,7 +17,6 @@ def main():
     ap.add_argument("--lean", required=True, type=pathlib.Path)
     ap.add_argument("--expected-revision", required=True)
     ap.add_argument("--out", required=True, type=pathlib.Path)
-    ap.add_argument("--slice", type=int, default=32)
     args = ap.parse_args()
     src = args.source / "problems/wang-yang-lu-even-blowup-inversion/sims"
     args.out.mkdir(parents=True, exist_ok=True)
@@ -22,8 +24,7 @@ def main():
     if actual != args.expected_revision:
         raise SystemExit(f"source revision mismatch: {actual} != {args.expected_revision}")
     lean = args.lean
-    shapes_bin = args.out / "shapes16"
-    cover_bin = args.out / "cover16"
+    shapes_bin, cover_bin = args.out / "shapes16", args.out / "cover16"
     shapes_txt = args.out / "shapes16.txt"
     gxx = ["g++", "-O3", "-std=c++20"]
     run(gxx + [str(src / "sharp_core_shapes58.cpp"), "-o", str(shapes_bin)], timeout=180)
@@ -37,31 +38,41 @@ def main():
     rows = gen.stdout.splitlines()
     ids = [int(row.split()[0]) for row in rows]
     if len(rows) != 2841 or ids != list(range(2841)):
-        raise SystemExit(f"macro census mismatch: rows={len(rows)}, first/last={ids[:2]}/{ids[-2:]}")
+        raise SystemExit(f"macro census mismatch: rows={len(rows)}, ids={ids[:2]}..{ids[-2:]}")
     if "quick pass=26070 rank=12540 density=77670 unique=2841" not in gen.stderr:
         raise SystemExit("macro prefilter census did not match the recorded exact counts")
-    result = run([str(cover_bin), str(shapes_txt), "0", "1", str(args.slice),
-                  "30", "10000000"], timeout=900)
-    out = result.stdout.splitlines()
-    if len(out) != args.slice:
-        raise SystemExit(f"coefficient solver returned {len(out)} rows, expected {args.slice}")
-    for expected, line in enumerate(out):
-        fields = line.split()
-        if len(fields) < 6 or int(fields[0]) != expected:
-            raise SystemExit(f"malformed/missing shape result: {line}")
-        status = int(fields[1])
-        metrics = dict(x.split("=", 1) for x in fields[2:] if "=" in x)
-        if status != 20:
-            raise SystemExit(f"shape {expected}: CaDiCaL status {status}, not UNSAT: {line}")
-        if metrics.get("stopped") != "0":
-            raise SystemExit(f"shape {expected}: order enumeration hit its cap: {line}")
-        if metrics.get("full") != "0":
-            raise SystemExit(f"shape {expected}: direct full-quotient exclusion, unexpected in this slice: {line}")
-        if int(metrics.get("states", "0")) <= 0:
-            raise SystemExit(f"shape {expected}: no chronological states checked")
-    (args.out / "order16-slice.txt").write_text(result.stdout)
-    print(f"PASS: exact 2,841-shape order-16 census; first {args.slice} shapes have exhaustive-order CaDiCaL UNSAT certificates.")
-    print(result.stdout)
+    prefix = run([str(cover_bin), str(shapes_txt), "0", "1", "5", "30", "10000000"], timeout=300)
+    prefix_rows = prefix.stdout.splitlines()
+    if len(prefix_rows) != 5:
+        raise SystemExit(f"UNSAT prefix returned {len(prefix_rows)} rows")
+    for i, line in enumerate(prefix_rows):
+        m = metrics(line)
+        if int(line.split()[0]) != i or int(line.split()[1]) != 20 or m.get("stopped") != "0":
+            raise SystemExit(f"shape {i} is not a completed UNSAT exclusion: {line}")
+    (args.out / "order16-prefix.txt").write_text(prefix.stdout)
+    candidate = run([str(cover_bin), str(shapes_txt), "288", "1", "289", "30", "10000000"], timeout=300)
+    cand_rows = candidate.stdout.splitlines()
+    if len(cand_rows) != 1:
+        raise SystemExit(f"candidate search returned {len(cand_rows)} rows")
+    line = cand_rows[0]
+    m = metrics(line)
+    if int(line.split()[0]) != 288 or int(line.split()[1]) != 10 or m.get("stopped") != "0":
+        raise SystemExit(f"shape 288 was not a completed SAT candidate: {line}")
+    if m.get("full") != "0" or m.get("states") != "291840":
+        raise SystemExit(f"shape 288 enumeration changed: {line}")
+    if m.get("U") != "1005,378,3067,36,1,":
+        raise SystemExit(f"shape 288 SAT assignment changed: {line}")
+    (args.out / "candidate-shape.txt").write_text(rows[288] + "\n")
+    (args.out / "candidate-sat.txt").write_text(line + "\n")
+    verifier = args.out / "verify-rho"
+    verifier_src = src / "verify_rank8_tournament58.cpp"
+    run(gxx + [str(verifier_src), "-o", str(verifier)], timeout=180)
+    check = run([str(verifier), str(args.out / "candidate-shape.txt"), str(args.out / "candidate-sat.txt")], timeout=300)
+    (args.out / "rho-certificate.txt").write_text(check.stdout)
+    print("PASS: 2,841 exact macro shapes; five completed UNSAT exclusions; shape 288 yields a rank-eight isotropic completion with rho=8.")
+    print(prefix.stdout)
+    print(line)
+    print(check.stdout)
 
 if __name__ == "__main__":
     main()

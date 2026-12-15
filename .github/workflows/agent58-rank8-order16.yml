@@ -7,6 +7,7 @@ on:
       - 'ci/agent58/verify_order16.py'
       - 'problems/wang-yang-lu-even-blowup-inversion/sims/sharp_core_shapes58.cpp'
       - 'problems/wang-yang-lu-even-blowup-inversion/sims/sharp_core_cover58.cpp'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/verify_rank8_tournament58.cpp'
 permissions:
   contents: read
 jobs:
@@ -15,7 +16,7 @@ jobs:
     timeout-minutes: 25
     env:
       LEAN_VERSION: 4.36.0-rc2
-      SOURCE_REVISION: a6054dfa89ee4b284b7ed73a7b11a4b7928ac5b0
+      SOURCE_REVISION: 7c874555240c6b416e1fe4b6dc9040f436d70aea
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,12 +25,13 @@ jobs:
       - name: Checkout exact mathematical source revision
         uses: actions/checkout@v4
         with:
-          ref: a6054dfa89ee4b284b7ed73a7b11a4b7928ac5b0
+          ref: 7c874555240c6b416e1fe4b6dc9040f436d70aea
           path: source
           persist-credentials: false
           sparse-checkout: |
             problems/wang-yang-lu-even-blowup-inversion/sims/sharp_core_shapes58.cpp
             problems/wang-yang-lu-even-blowup-inversion/sims/sharp_core_cover58.cpp
+            problems/wang-yang-lu-even-blowup-inversion/sims/verify_rank8_tournament58.cpp
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -38,12 +40,12 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "LEAN_HOME=$RUNNER_TEMP/lean-$LEAN_VERSION-linux" >> "$GITHUB_ENV"
           rm "$archive"
-      - name: Verify macro census and first 32 exact coefficient exclusions
+      - name: Verify macro census, candidate, and exhaustive rho certificate
         run: |
           echo "workflow head $(git rev-parse HEAD)"
           echo "source head $(git -C source rev-parse HEAD)"
           python3 ci/agent58/verify_order16.py --source source --lean "$LEAN_HOME" --expected-revision "$SOURCE_REVISION" --out "$RUNNER_TEMP/order16"
-      - name: Preserve exact census and solver output
+      - name: Preserve exact census and certificate output
         if: always()
         uses: actions/upload-artifact@v4
         with:
