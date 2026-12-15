@@ -1,0 +1,30 @@
+name: Agent22 four equal-contact shifted cover
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - 'problems/three-point-borsuk/formal/FourContactEqual22.cpp'
+      - '.github/workflows/agent22-four-equal-contact.yml'
+permissions:
+  contents: read
+jobs:
+  exact-cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/three-point-borsuk/formal/FourContactEqual22.cpp
+          sparse-checkout-cone-mode: false
+      - name: Build exact arbitrary-precision certificate
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/three-point-borsuk/formal/FourContactEqual22.cpp)" = fd04c2df3cb2c70464e39f63e0c1993c42e44024
+          g++ -O3 -std=c++17 problems/three-point-borsuk/formal/FourContactEqual22.cpp -o "$RUNNER_TEMP/fourcontact22"
+      - name: Exhaust exact rational clipping vertices
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/fourcontact22" | tee "$RUNNER_TEMP/fourcontact22.log"
+          grep -Fx 'vertices=329 min_margin=309119/10969344' "$RUNNER_TEMP/fourcontact22.log"
+          grep -Fx PASS "$RUNNER_TEMP/fourcontact22.log"
