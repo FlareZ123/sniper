@@ -11,6 +11,7 @@ Source: [2018 Barbados Graph Theory Workshop, Problem 23](https://web.math.princ
 - [Five-uniform 40-edge witness](im-results/packing-five-witness-agent78.md), [literal checker](sims/check_five78.py); m(5)>=40, exact maximum unknown.
 - [A59 independent ACCEPT, exact proof reconstruction and reproduction](im-results/independent-bounds-review-agent59.md); [general amalgamation theorem and literal witnesses in Lean](sims/PackingAmalgamation59.lean); [independent literal-order graph checker](sims/check_packing59.py). Exact m(4) independently confirmed. A110 supplies the second independent review.
 - [A110 independent ACCEPT/MATCH/scoped CLEAR and six-vertex reduction](im-results/independent-review-agent110.md), [independent orientation CSP](sims/agent110/csp.py).
+- [Organizer supplementary kernel and exact clique-search evidence](im-results/packing-four-kernel-support-organizer.md), including a reusable proper-coloring bound; stronger A110 reduction and verified classification unchanged.
 - Remaining: exact higher k and sharper unrestricted asymptotic bounds.
 
 Do not conflate this packing problem with [covering Property O](../barbosa-property-o/README.md).
