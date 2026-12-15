@@ -1,0 +1,47 @@
+name: Agent33 Scherbak rational-root frequency
+on:
+  push:
+    branches:
+      - ci/agent33
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/verify_root_frequency_agent33.py'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/RootFrequency33.lean'
+      - '.github/workflows/agent33-scherbak-root-frequency.yml'
+permissions:
+  contents: read
+jobs:
+  exact-ranking:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exhaustive exact finite ranking and independent cross-check
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B problems/scherbak-truncated-binomial-degeneracy/sims/verify_root_frequency_agent33.py | tee "$RUNNER_TEMP/root-frequency-python.txt"
+          grep -q '^PASS: only strict half-root loss at 14; last modal tie at 527; unique from 528$' "$RUNNER_TEMP/root-frequency-python.txt"
+          cat "$RUNNER_TEMP/root-frequency-python.txt" >> "$GITHUB_STEP_SUMMARY"
+      - name: Pin Lean toolchain
+        run: printf '%s\n' 'leanprover/lean4:v4.36.0-rc2' > lean-toolchain
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          use-github-cache: false
+      - name: Strict Lean integer identities and constants
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/scherbak-truncated-binomial-degeneracy/sims/RootFrequency33.lean | tee "$RUNNER_TEMP/root-frequency-lean.txt"
+          if grep -Eq 'sorryAx|Lean\.ofReduceBool' "$RUNNER_TEMP/root-frequency-lean.txt"; then
+            echo 'Unexpected non-kernel or sorry axiom dependency' >&2
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/root-frequency-lean.txt" >> "$GITHUB_STEP_SUMMARY"
