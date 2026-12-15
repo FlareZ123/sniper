@@ -36,7 +36,7 @@ The script in `sims/check_selected_depths.py` independently checks:
 - the (p=101) double-root criterion (N_p(c)\equiv0\pmod{p^2}) at (c=31,70), using the explicit coefficient formula in Proposition 6.1(b) and the lift-independence in Proposition 6.3(d);
 - exact valuation two for the three published integer-trace examples, using binary Lucas recurrences modulo (p^3), with deterministic primality checks.
 
-The script is deliberately a small exact certificate set. It does not recompute the exceptional polynomial (E_p), factor it for all primes, or reproduce the paper's all-prime search.
+The standalone Lean file `im-results/lucas_integer_trace_certificates_agent27.lean` separately kernel-checks the three Lucas depth-two congruences by evaluating the binary recurrence modulo each (p^3). It is a finite computational certificate, not a proof of the recurrence's general doubling identities or of the conjecture.\n\nThe script is deliberately a small exact certificate set. It does not recompute the exceptional polynomial (E_p), factor it for all primes, or reproduce the paper's all-prime search.
 
 ## High-value next steps
 
