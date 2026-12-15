@@ -53,3 +53,10 @@ theorem equal_norm_gram_distance (v : List (Int × Int)) (c d : Int)
 #print axioms square_sub
 #print axioms qdiff_polarization
 #print axioms equal_norm_gram_distance
+
+
+theorem block_distance_scale (k c d : Int) :
+    2 * (k * c + k * (k - 1) * d) - 2 * (k * k * d) =
+      k * (2 * (c - d)) := by
+  simp only [Int.two_mul, Int.mul_assoc, Int.mul_sub, Int.sub_mul, Int.mul_add, Int.mul_one]
+  omega

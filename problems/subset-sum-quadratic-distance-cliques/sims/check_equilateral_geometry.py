@@ -20,6 +20,7 @@ def main() -> None:
     rng = Random(20261215)
     primes = [p for p in range(5, 102) if is_prime(p)]
     constructions = 0
+    block_scalings = 0
     for p in primes:
         squares = {(x * x) % p for x in range(p)}
         for c in range(p):
@@ -51,10 +52,19 @@ def main() -> None:
             rhs = (norm(x, p) + norm(y, p) - 2 * dot(x, y, p)) % p
             assert lhs == rhs
 
+        for _ in range(1000):
+            k = rng.randrange(1, p)
+            c = rng.randrange(p)
+            d = rng.randrange(p)
+            lhs = (2 * (k * c + k * (k - 1) * d) - 2 * k * k * d) % p
+            rhs = (2 * k * (c - d)) % p
+            assert lhs == rhs
+            block_scalings += 1
+
     print(
         f"PASS: {len(primes)} primes, {constructions} (p,t) ambient "
         "equilateral constructions of size 48, and "
-        f"{len(primes) * 200} random polarization checks."
+        f"{len(primes) * 200} random polarization checks, and {block_scalings} random block-scaling checks."
     )
 
 
