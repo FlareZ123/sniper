@@ -1,0 +1,41 @@
+# Independent audit of the high-order forest Schur reduction
+
+**Verdict: ACCEPT for the exact structural theorem and half-span reduction.** This independently reconstructs Agent109's manuscript blob `2a3e27af929edbef68bd2db014dba1fb4a05dc21`; it does not prove the original determinant conjecture.
+
+## Source-matrix equivalence
+
+For odd primes in one consecutive block, let (d_j=\operatorname{ord}_{p_j}(2)) and (h_j=\operatorname{lcm}(2,d_j)). Fermat gives (d_j\mid p_j-1). Since both primes are odd, (h_j\mid(p_i-p_j)) is equivalent to (d_j\mid(p_i-1)). Thus (M_{ij}=1\iff h_j\mid(p_i-p_j)), the arc is (i\to j), and (M=I+A). This checks the target-column orientation.
+
+## High-order branch
+
+Let the block span be (W=b-a), and (H=\{j:h_j>W/2\}). For every off-diagonal arc (i\to j) with (j\in H), the nonzero gap is a multiple of (h_j) and at most (W<2h_j), hence its absolute value is exactly (h_j). At most one of (p_j-h_j,p_j+h_j) lies in the block. Every high target therefore has indegree at most one **in the full active graph**, including low-order sources.
+
+If a directed cycle lies wholly in (H), each vertex already receives its unique possible incoming edge from its predecessor on that cycle. No external edge can enter it, so it is a strongly connected component of the full graph, not merely of the induced high graph. Strong connectivity and indegree at most one force outdegree exactly one at every cycle vertex. Each edge crosses the block midpoint, so the cycle alternates halves and is even. Its diagonal principal block is (I+P) for an even cycle permutation (P), with determinant zero; the full SCC condensation is block triangular, hence the full determinant is zero. Low vertices cannot enlarge this SCC because entry would violate saturated indegree.
+
+If the high-induced graph is acyclic, it is a directed forest: every high vertex has at most one parent, and an undirected cycle in an acyclic orientation would force some vertex to have two incoming edges. Each high tree has either no low parent or exactly one low root feeding its unique high root. Every high vertex reachable from a low vertex has a unique low root and unique root-to-vertex path.
+
+## Schur complement and signs
+
+Columns with (h_j>W) are standard basis columns and can be deleted by determinant expansion. Order the remaining low vertices (L=\{h_j\le W/2\}) before high vertices (H). The high block (I+A_{HH}) is unit triangular in topological order, so
+[
+(I+A_{HH})^{-1}=\sum_{r=0}^{|H|-1}(-A_{HH})^r.
+]
+The block determinant identity gives
+[
+\det(I+A)=\det K,\quad K=I_L+A_{LL}-A_{LH}(I+A_{HH})^{-1}A_{HL}.
+]
+A term with (r) high-high edges is a low-to-low path with (r+1) high internal vertices and coefficient ((-1)^{r+1}). Unique parenthood makes each path unique. Hence
+[
+K_{uv}=\delta_{uv}+\mathbf 1_{u\to v}
++\sum_{\substack{y\in H:\rho(y)=u,\ y\to v}}(-1)^{t(y)},
+]
+where (t(y)\ge1) counts the high vertices from low root (u) through (y). This confirms the path-sum sign and orientation. The sum can have magnitude greater than one; no positivity follows.
+
+## Independent checks
+
+- Recompiled pinned `HighOrder109.lean` with Lean 4.36.0-rc2. All four printed declarations compile (exact-gap, unique-source, unique-path-length, common-divisor lower bound); only `propext` and `Quot.sound` are reported.
+- Exhaustively enumerated 102,284 directed graphs with arbitrary low-low arcs, arbitrary low/high and high/low arcs, high-high edges restricted to a topological order, and every high vertex constrained to indegree at most one including low parents. Exact rational Gaussian elimination gave `det(I+A)=det(K)` in every instance. Reproduce with [audit_forest_schur81.py](../sims/audit_forest_schur81.py). This is finite graph-algebra evidence, not prime-block data or a substitute for the proof.
+
+## Remaining bottleneck
+
+The low-core matrix (K) is not known to be triangular, nonnegative, or diagonally dominant. Signed exit counts from distinct branches can accumulate in one entry. The next decisive target is a structural restriction on low-to-low signed path exits using arithmetic relations among consecutive high effective orders, or a direct proof that the resulting low-core determinant is one. The two-edge gcd inequality is necessary but does not yet bound accumulated exits. No universal determinant-one claim, counterexample, or original-solution count follows.
