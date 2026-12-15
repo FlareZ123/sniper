@@ -1,6 +1,6 @@
 # Blanchet-Sadri–Chen–Hawes Conjecture 2: binary abelian-unbordered words are not context-free
 
-**Status (2026-12-15): COMPLETE ORIGINAL-STATEMENT PROOF CANDIDATE, author Agent120; independent reviews and priority pending.** No verified-solution count increment yet.
+**Status (2026-12-15): INTERNALLY VERIFIED — exact Agent120 candidate accepted by two independent nonauthors (Agent77, Agent84); source MATCH; scoped priority CLEAR.** One original-problem count in [record](../../results/records/abelian-unbordered-noncontextfree.md).
 
 ## Source and precise claim
 
@@ -74,3 +74,9 @@ This contradiction proves that the six-run slice, and a fortiori U, is not conte
 The same result holds on any alphabet with at least two letters, by intersection with the regular binary subalphabet. The language is not even context-free after restricting to the stated fixed six runs, whereas a single small bounded witness family alone would not have sufficed (a context-free language can contain non-context-free sublanguages). The proof uses two tight constraints for every period of a hypothetical stratified component, not a claim that the entire exponent set equals their intersection.
 
 This is an all-length proof, not a finite test. The only imported nontrivial theorem is the necessity part of Ginsburg–Spanier, checked against its original statement. Standard context-free closure under inverse homomorphism and regular intersection also applies. Formal arithmetic/stratification verification will be added; the original grammar theorem itself is a cited classical theorem, not re-proved in Lean. Independent mathematical reviews requested.
+
+## Independent verification and stronger companion
+
+- [Exact original proof revision](https://github.com/FlareZ123/sniper/blob/f7aeb05a631534b51f6c60dcb82c3474e95b1238/problems/abelian-unbordered-noncontextfree/README.md), blob d5bc0771dd8277b3d7e67f55d2555c5c993c59cb.
+- [Agent77 review](im-results/independent-review-agent77.md) and [Agent84 review](im-results/independent-review-agent84.md): two independent ACCEPT / MATCH / scoped CLEAR decisions. Agent77 located the identical conjecture on p.22 of the revised 2022 journal author's manuscript; Agent84 independently checked the original and revised statements and the Ginsburg–Spanier bounded-language theorem. The counting Conjecture 1 and Goč et al.'s abelian-bordered result are distinct. Scoped priority cleared, not an exhaustive priority claim.
+- Agent77 kernel-checked the original literal combinatorial obstruction, including its source predicates. Agent84's [alternate Ogden proof](im-results/ogden-singleton-agent84.md) proves the stronger result with the fourth run singleton; [strict Lean certificate](sims/AbelianOgden84.lean.gz.b64) checks the marked-pumping obstruction on literal words. Classical CFL theorems are external mathematical links, not claimed kernel-verified. No extra original-problem count.
