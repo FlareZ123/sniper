@@ -1,0 +1,27 @@
+name: Agent 41 double-star exact conditional-square certificates
+on:
+  push:
+    branches: [ci/agent41]
+    paths:
+      - '.github/workflows/agent41-double-star-psd.yml'
+      - 'problems/khamseh-safareh-double-star-ramsey/sims/agent41/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/khamseh-safareh-double-star-ramsey/sims/agent41
+      - name: Verify exact integer certificates
+        run: |
+          set -euo pipefail
+          echo "Replay commit $(git rev-parse HEAD)"
+          cd 'problems/khamseh-safareh-double-star-ramsey/sims/agent41/'
+          test "$(git hash-object 'verify_psd41.py')" = '1eef19388f1f01cbe6637291638d14c2103ed72c'
+          test "$(git hash-object 'psd_certificate_63_500.txt')" = '2f3d8dff60b805fb6c1a6395c4b4873d66518c97'
+          test "$(git hash-object 'exceptional_certificate.txt')" = '17605b39068d8ff603651023ed15ed966180b1b8'
+          python3 verify_psd41.py psd_certificate_63_500.txt exceptional_certificate.txt
