@@ -1,0 +1,45 @@
+name: Agent137 Nathanson fixed-cardinality MSTD kernel audit
+
+on:
+  push:
+    branches:
+      - ci/agent137
+    paths:
+      - '.github/workflows/agent137-nathanson-mstd.yml'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/Nathanson137.lean'
+      - 'problems/nathanson-mstd-affine-infinitude/im-results/independent-review-agent137.md'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/nathanson-mstd-affine-infinitude/sims/Nathanson137.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check exact source and end-to-end kernel proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          printf '%s  %s\n' 'f9bc12ef86a104a0da815319382b5f25bf907a43426921394598fcb9e3d7f94b' 'problems/nathanson-mstd-affine-infinitude/sims/Nathanson137.lean' | sha256sum --check
+          lean --trust=0 problems/nathanson-mstd-affine-infinitude/sims/Nathanson137.lean | tee "$RUNNER_TEMP/a137-nathanson-kernel.txt"
+          ! grep -Eq 'sorryAx|declaration uses .sorry.|Lean.ofReduceBool' "$RUNNER_TEMP/a137-nathanson-kernel.txt"
+          test "$(grep -c "^'Nathanson137\." "$RUNNER_TEMP/a137-nathanson-kernel.txt")" -eq 10
+          grep -F "'Nathanson137.nathanson_problem7' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/a137-nathanson-kernel.txt"
