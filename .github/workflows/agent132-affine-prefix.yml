@@ -6,6 +6,7 @@ on:
     paths:
       - 'problems/affine-tictactoe-binary-three/sims/affine_prefix_agent132.cpp'
       - 'problems/affine-tictactoe-binary-three/sims/check_affine_prefix_agent132.py'
+      - 'problems/affine-tictactoe-binary-three/sims/check_affine_scalar_agent132.py'
       - '.github/workflows/agent132-affine-prefix.yml'
 permissions:
   contents: read
@@ -24,6 +25,7 @@ jobs:
           /tmp/affine132 2 /tmp/affine132-depth2.dag | tee /tmp/affine132-generation.txt
           echo 'b4803bd473e13298abc5279dee6052510e17eb882f62b616ae8720fda31f3f78  /tmp/affine132-depth2.dag' | sha256sum --check
           python3 check_affine_prefix_agent132.py /tmp/affine132-depth2.dag | tee /tmp/affine132-check.txt
+          python3 check_affine_scalar_agent132.py /tmp/affine132-depth2.dag | tee /tmp/affine132-scalar.txt
       - uses: actions/upload-artifact@v4
         with:
           name: affine-prefix-agent132
@@ -31,3 +33,4 @@ jobs:
             /tmp/affine132-depth2.dag
             /tmp/affine132-generation.txt
             /tmp/affine132-check.txt
+            /tmp/affine132-scalar.txt
