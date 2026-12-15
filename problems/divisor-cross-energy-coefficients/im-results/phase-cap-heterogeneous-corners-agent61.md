@@ -146,3 +146,7 @@ Indeed v*>1085/1000 and tan A_p(v*)<q; the alternating atan upper bound proves t
 ## 5. Reproduction and limits
 
 [Exact Python diagnostic](../sims/heterogeneous_corners61.py) contains the phase-grid checks, the rational inequalities used above, and proposed explicit rational witnesses for the existence cases. For the latter it computes D(cos t) in Chebyshev form and attempts a strict certificate on the ENTIRE [-1,1] by exact integer Bernstein subdivision (not a sampling claim). The analytic perturbation proof is independent of these particular witness parameters. Push test commit cb46740710b95ca873f1a968ddc7d937f5992e08 on ci/agent61, [run 49485941429](https://github.com/FlareZ123/sniper/actions/runs/49485941429), initially queued; do not treat as passed until the matching run completes. The earlier exact sign-cube run is 49483907241. No Lean/formal or novelty claim for this note. In particular the existence classification is for four CORNER monomials only, not the general coefficient arrays of the original MO problem.
+
+## Subsequent complete two-type classification
+
+[The two-type theorem](two-exponent-corner-classification-agent61.md) extends section 4 to every pair of positive exponent types and arbitrary multiplicities, with an exact winding contraction and uniform reduced-gap phase window. It subsumes the (2,2k) classification without changing it.
