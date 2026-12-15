@@ -53,11 +53,21 @@ edges, so it is a spanning tree. At least one endpoint of each deleted cycle edg
 \]
 where \(c_2(G)=\min_M c(G-M)\), with the minimum over perfect matchings.
 
-Consequently, for the order range in which the target is at least two, the stronger 2-factor statement
-\[
-c_2(G)\le \left\lceil n/16+1/2\right\rceil
-\]
-would imply Problem 5.1. This is a sufficient criterion, not an equivalence established here. It makes the matching-selection objective more concrete: seek a perfect matching whose complementary 2-factor has very few cycles. The finite \(K_6\)-minus-matching example above is consistent with this: a poor fixed matching can have a poor paired-tree optimum, so the matching must be optimized.
+For the repository's 1-removable-matching formulation, one more elementary step makes the implication exact. The complement of a cubic spanning tree (T) has (n/2+1) edges and maximum degree two; exactly (ell(T)) vertices have degree two in this complement. Delete at most one incident edge per such vertex. The remaining edges form a matching (M'), with
+[
+|M'|\ge n/2+1-\ell(T).
+]
+Since (T\subseteq G-M'), this matching is 1-removable. Combining with the construction above gives
+[
+|M'|\ge n/2+1-c(F).
+]
+Thus the sufficient 2-factor criterion for the repository's target is
+[
+c_2(G)\le \left\lfloor (n+23)/16\right\rfloor
+\quad\Longrightarrow\quad
+|M'|\ge \left\lfloor (7n+8)/16\right\rfloor.
+]
+The integer identity is kernel-checked by matching_leaf_rounding in paired_matching51.lean. This is a sufficient criterion, not an equivalence established here. It makes the matching-selection objective concrete: seek a perfect matching whose complementary 2-factor has very few cycles. The finite (K_6)-minus-matching example above is consistent with this: a poor fixed matching can have a poor paired-tree optimum, so the matching must be optimized.
 
 ## A path-cover strengthening that fails
 
