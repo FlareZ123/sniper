@@ -25,3 +25,13 @@ jobs:
           /tmp/fourout 4 > /tmp/four4.txt
           /tmp/fourout 1 > /tmp/four1.txt
           python3 fourrepack.py /tmp/four4.txt /tmp/four1.txt
+          python3 fourproject.py /tmp/pairorbits.txt
+          g++ -O3 -std=c++17 fourmono.cpp -o /tmp/fourmono
+          /tmp/fourmono /tmp/four4.txt > /tmp/mono4.txt
+          /tmp/fourmono /tmp/four1.txt > /tmp/mono1.txt
+          awk '/^profile / {n++;l+=$6;s+=$8;p+=$10;a+=$12;j+=$14} END {print n,l,s,p,a,j;exit(n!=1056||l!=6||s!=0||p!=0||a!=0||j!=0)}' /tmp/mono4.txt
+          awk '/^profile / {n++;l+=$6;s+=$8;p+=$10;a+=$12;j+=$14} END {print n,l,s,p,a,j;exit(n!=3978||l!=289||s!=8||p!=8||a!=0||j!=0)}' /tmp/mono1.txt
+          grep '^PAIR ' /tmp/mono1.txt > /tmp/fourpairs.txt
+          python3 fourlift.py /tmp/pairorbits.txt /tmp/four1.txt /tmp/fourpairs.txt > /tmp/fourliftcases.txt
+          g++ -O3 -std=c++17 fourfinish.cpp -o /tmp/fourfinish
+          /tmp/fourfinish /tmp/fourliftcases.txt
