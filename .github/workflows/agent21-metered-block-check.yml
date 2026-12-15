@@ -1,0 +1,59 @@
+name: Agent21 signed block certificate and exact replay
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - '.github/workflows/agent21-metered-block-check.yml'
+      - 'problems/metered-permutation-invariance/sims/TwoArrivalCertificate21.lean'
+      - 'problems/metered-permutation-invariance/sims/parking_two_step_fused_agent21.cpp'
+      - 'problems/metered-permutation-invariance/sims/verify_mixed_blocks_agent21.py'
+      - 'problems/metered-permutation-invariance/im-results/n23-block-agent21/*.log'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance
+          persist-credentials: false
+      - name: Pinned scalar trace and mixed parity gate
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/metered-permutation-invariance/im-results/n23-block-agent21/lower-L11-H32.log)" = 96ee36f71d8cac9b9346148cf64611ca236e1ff7
+          test "$(git hash-object problems/metered-permutation-invariance/im-results/n23-block-agent21/upper-L10-H32.log)" = 6f2454df3a6dbe65aba219e94a275f3206f11c37
+          python3 problems/metered-permutation-invariance/sims/verify_mixed_blocks_agent21.py --selftest --two-lower problems/metered-permutation-invariance/im-results/n23-block-agent21/lower-L11-H32.log --two-upper problems/metered-permutation-invariance/im-results/n23-block-agent21/upper-L10-H32.log --expect-prefix 31
+      - name: Literal FIFO and snapshot equivalence
+        run: |
+          set -euo pipefail
+          g++ -O2 -std=c++17 -fopenmp -DORACLE problems/metered-permutation-invariance/sims/parking_two_step_fused_agent21.cpp -o /tmp/block-oracle
+          export OMP_NUM_THREADS=2
+          for s in 1 -1; do
+            /tmp/block-oracle 9 4 4 1 2 "$s" 0 4 1 3
+            /tmp/block-oracle 8 3 4 1 0 "$s" 0 4 1 4
+            /tmp/block-oracle 9 2 6 0 2 "$s" 0 4 1 3
+          done
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check abstract signed certificate and integer geometry
+        run: |
+          set -euo pipefail
+          lean --version
+          test "$(git hash-object problems/metered-permutation-invariance/sims/TwoArrivalCertificate21.lean)" = 2357f61b8335e5a75ef61a191aad6b4b518a7436
+          lean problems/metered-permutation-invariance/sims/TwoArrivalCertificate21.lean | tee /tmp/axioms.log
+          test "$(grep -c 'depends on axioms:' /tmp/axioms.log)" = 18
+          ! grep -E 'sorryAx|\bsorry\b' /tmp/axioms.log
