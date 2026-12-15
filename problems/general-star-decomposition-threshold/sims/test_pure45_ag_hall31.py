@@ -61,6 +61,13 @@ def main():
     a_count = {l: sum(incident(p, l) for p in inactive) for l in lines}
     slots = {l: 3 - a_count[l] for l in lines}
     assert len(inactive) == 10
+    # A simpler zero-slot factor: the last eight listed points (the affine
+    # row y=3 plus the four points at infinity) meet every line twice.
+    simple_active = set(points[12:])
+    simple_A = set(points[:12])
+    assert len(simple_active) == 8 and len(simple_A) == 12
+    assert all(sum(incident(p, l) for p in simple_A) == 3 for l in lines)
+    assert all(sum(incident(p, l) for p in simple_active) == 2 for l in lines)
     assert sorted(a_count.values()) == [2] * 8 + [3] * 8
     assert sorted(slots.values()) == [0] * 8 + [1] * 8
     assert all(len(residual[l]) == 5 - a_count[l] for l in lines)
