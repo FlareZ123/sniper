@@ -1,0 +1,57 @@
+name: Agent4 Davenport zero-singleton residual and even complement replay
+on:
+  push:
+    branches:
+      - ci/agent4
+    paths:
+      - 'problems/davenport-c6-rank4/im-results/zero-singleton-residual-agent4.md'
+      - 'problems/davenport-c6-rank4/im-results/even-complement-agent4.md'
+      - 'problems/davenport-c6-rank4/sims/agent4_zero_residual.py'
+      - 'problems/davenport-c6-rank4/sims/EvenComplement4.lean'
+      - '.github/workflows/agent4-davenport-zero-residual.yml'
+permissions:
+  contents: read
+jobs:
+  affine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shape: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy
+      - name: Exact rational and exceptional-field closure
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+        run: python 'problems/davenport-c6-rank4/sims/agent4_zero_residual.py' --shape ${{ matrix.shape }} --cmax 2 --require-closed
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          mkdir -p /tmp/lean4
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp/lean4
+          echo /tmp/lean4/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Check both finite binary certificates
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 'problems/davenport-c6-rank4/sims/ZeroSingleton4.lean' | tee /tmp/zero-lean.log
+          lean --trust=0 'problems/davenport-c6-rank4/sims/EvenComplement4.lean' | tee /tmp/even-lean.log
+          grep -F "'ZeroSingleton4.coverage' does not depend on any axioms" /tmp/zero-lean.log
+          grep -F "'ZeroSingleton4.all_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/zero-lean.log
+          grep -F "'EvenComplement4.one_zero_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/even-lean.log
+          grep -F "'EvenComplement4.both_zero_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/even-lean.log
