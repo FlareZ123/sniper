@@ -1,0 +1,28 @@
+name: Agent40 Ouyang gap and A39 scalar review
+on:
+  push:
+    branches: [ci/agent40]
+    paths:
+      - '.github/workflows/agent40-ouyang-gap-review.yml'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/gap-minima-agent40.py'
+permissions:
+  contents: read
+jobs:
+  gap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/ouyang-one-sided-restricted-sumsets/sims/gap-minima-agent40.py
+  scalar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 535607a732575f1e3421b4422792d3b3a613072d
+      - run: |
+          cd problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-agent39
+          g++ -O3 -std=c++17 fifteen39.cpp -o fifteen39
+          ./fifteen39 18 21 > actual.csv
+          diff -u expected.csv actual.csv
