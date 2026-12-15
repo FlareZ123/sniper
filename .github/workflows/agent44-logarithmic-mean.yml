@@ -1,0 +1,28 @@
+name: Agent 44 genuine logarithmic mean
+on:
+  push:
+    branches:
+      - ci/agent44
+    paths:
+      - '.github/workflows/agent44-logarithmic-mean.yml'
+      - 'problems/stirling-lucky-polynomials/sims/check_logarithmic_mean44.py'
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pin tested revision and source blobs
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git hash-object 'problems/stirling-lucky-polynomials/sims/check_logarithmic_mean44.py')" = "737ca9c2717276a6533e4d825ce068b2fb8ba9dd"
+          test "$(git hash-object 'problems/stirling-lucky-polynomials/im-results/logarithmic-mean-agent44.md')" = "1e20de41fe02f9bcd44483aa8abdaed4c34a5e23"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact reflected paths, drift identities and mean sums
+        run: python 'problems/stirling-lucky-polynomials/sims/check_logarithmic_mean44.py'
