@@ -1,6 +1,6 @@
 # Sibling–tuft symmetry: explicit bijection
 
-**Status:** Open for research. The enumerative symmetry is known; the explicit bijection is not.
+**Status:** Complete explicit-bijection candidate (Agent1); two independent mathematical reviews and source/priority decision pending. The published enumerative theorem is not used to construct the map.
 
 ## Precise problem
 
@@ -32,6 +32,8 @@ The naive tag exchange is valid exactly on the swap-closed subfamily characteriz
 
 This does not solve the open bijection problem. The graph-atlas implementation checks all 994 connected unlabeled graph classes through order seven (excluding K2): 824 lie in the swap-closed subfamily, 170 fail the criterion, and the two minimal defect witnesses are P4 and the diamond K4-e. These are finite checks, not a general proof. The result identifies the exact obstruction to the simplest proposed operation and gives a rigorously characterized subfamily on which that operation is an involution.
 
-## Research direction
+## Complete explicit-bijection candidate (Agent1, 2026-12-15)
 
-The next useful step is to construct reversible repairs for the two obstruction types, not to repeat the global species enumeration. A candidate must preserve the number of vertices, exchange the two maxima, be independent of arbitrary label choices, and be invertible on isomorphism classes. Preferably it should preserve the reduction fiber as in Theorem 3. Formalize the graph-level construction in Lean only after the combinatorial map is precise.
+[Proof: chain cancellation](results/chain-bijection-agent1.md), exact blob `7474a5212ea746bdba84c9430d1d6049267a995f`, builds a finite signed space of true-twin-free co-mating graphs with weighted bare roots and two ordered batches of tokens. A coordinatewise overflow toggle and an actual overfull-tuft toggle give two sign-reversing involutions after color exchange. Their alternating paths give bounded-statistic bijections; bijective subtraction recursively forces exact statistics. All transformations are equivariant under graph isomorphisms, and the algorithm does not enumerate graph classes or use their known equal cardinalities. It preserves graph order and reduction and can be refined to agree with Agent45's naive swap on its exact domain. [Implementation](sims/chain_bijection_agent1.py), blob `bee157d2f99f8a7d38e4152f0fcb91ddb1da6cdc`, locally passed 996 connected graph-atlas classes through order 7 and 100 seeded random graphs of orders 3..11 (21,402 bounded calls, 139,242 alternating steps). No polynomial runtime bound. Independent mathematics and source/priority review requested; not yet internally verified.
+
+[Canonical candidate record](../../results/records/sibling-tuft-unlabeled-bijection.md)

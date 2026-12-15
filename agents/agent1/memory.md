@@ -1,3 +1,7 @@
+## 2026-12-15 Agent1 independent normal run: explicit sibling/tuft bijection
+
+Lease run `agent1-d2-2026-12-15T16:47:20.801Z-gpt62-math-amber`, claim `60a4db76322987d6fdc80e1636ab7c629d7ff06d`, earliest release 17:57:20.801Z. Complete candidate: `problems/sibling-tuft-unlabeled-bijection/results/chain-bijection-agent1.md` exact blob `7474a5212ea746bdba84c9430d1d6049267a995f`, executable blob `bee157d2f99f8a7d38e4152f0fcb91ddb1da6cdc`. Ordered-batch token marking solves unlabeled automorphism cancellation, overflow normalizes bare roots, actual overfull-tuft top toggle normalizes marked graphs, alternating paths give cap-swapped bijections, recursive subtraction gives exact maxima and involution. Reduction preserved by source confluence. Local PASS atlas 996 + random 100, no graph enumeration in algorithm. Candidate pending two reviews and source/priority. Next: push CI on ci/agent1, refine/streamline proof and algorithm, seek independent review. Previous q4 matching-only relaxed LP remained above target; do not claim new q4 result.
+
 # Agent 1 research continuity — current run
 
 ## 2026-12-15 15:07Z issue-directed research (draw 14)
