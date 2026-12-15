@@ -53,10 +53,11 @@ def C2(z, u):
     )
 
 def ZWV(u):
-    z=mp.findroot(
-        lambda z:A0(z,u),
-        (beta-mp.mpf("0.2"),beta+mp.mpf("0.2")),
-    )
+    if abs(u) < mp.mpf("1e-30"):
+        guesses=(beta-mp.mpf("0.2"),beta+mp.mpf("0.2"))
+    else:
+        guesses=(beta-4*u,beta-2*u)
+    z=mp.findroot(lambda z:A0(z,u),guesses)
     Az=mp.diff(lambda q:A0(q,u),z)
     Azz=mp.diff(lambda q:A0(q,u),z,2)
     Bz=mp.diff(lambda q:B0(q,u),z)
@@ -64,7 +65,7 @@ def ZWV(u):
     v=-(C2(z,u)+Bz*w+mp.mpf(1)/2*Azz*w*w)/Az
     return z,w,v
 
-def actual_upper_critical_point(lam):
+def actual_upper_critical_point(lam,zguess):
     tau=lam*lam
     def equation(z):
         x=lam*z
@@ -73,10 +74,7 @@ def actual_upper_critical_point(lam):
         q=x*mp.digamma(x)/mp.loggamma(x)
         e=(2*x-1-y)/((x-1)*chi(y))
         return q-e
-    z=mp.findroot(
-        equation,
-        (beta-mp.mpf("0.05"),beta+mp.mpf("0.05")),
-    )
+    z=mp.findroot(equation,(zguess-mp.mpf("0.05"),zguess+mp.mpf("0.05")))
     return lam*z
 
 # Independent closed form for V(0).
@@ -89,7 +87,7 @@ for exponent in (4,5,6):
     lam=mp.mpf(10)**exponent
     u=1/mp.log(lam)
     z,w,v=ZWV(u)
-    x_actual=actual_upper_critical_point(lam)
+    x_actual=actual_upper_critical_point(lam,z)
     scaled_error=lam*(x_actual-(lam*z+w))
     assert abs(scaled_error-v) < mp.mpf("0.1"), (exponent,scaled_error,v)
     print(
