@@ -6,6 +6,7 @@ on:
     paths:
       - problems/overpartition-missing-integer-dyadic/sims/independent_level165_agent1.py
       - problems/overpartition-missing-integer-dyadic/sims/independent_level165_boundaries_agent1.py
+      - problems/overpartition-missing-integer-dyadic/sims/independent_manin165_agent1.py
       - .github/workflows/agent1-level165-audit.yml
 permissions:
   contents: read
@@ -20,11 +21,16 @@ jobs:
           sparse-checkout: |
             problems/overpartition-missing-integer-dyadic/sims/independent_level165_agent1.py
             problems/overpartition-missing-integer-dyadic/sims/independent_level165_boundaries_agent1.py
+            problems/overpartition-missing-integer-dyadic/sims/independent_manin165_agent1.py
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install exact rational linear algebra dependency
+        run: python -m pip install sympy==1.14.0
       - name: Independently enumerate norm rows and exact-order parities
         run: python3 problems/overpartition-missing-integer-dyadic/sims/independent_level165_agent1.py
       - name: Independently replay level-165 Hecke recurrences and boundary tables
         run: python3 problems/overpartition-missing-integer-dyadic/sims/independent_level165_boundaries_agent1.py
+      - name: Independently reconstruct the level-165 Manin-symbol Hecke matrix
+        run: python3 problems/overpartition-missing-integer-dyadic/sims/independent_manin165_agent1.py
