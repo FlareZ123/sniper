@@ -1,0 +1,79 @@
+name: Agent96 kernel terminal certificates
+on:
+  push:
+    branches:
+      - ci/agent96
+    paths:
+      - 'problems/davenport-c6-rank4/sims/quotient96-lean/**'
+      - '.github/workflows/agent96-quotient-lean.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: one
+            artifact: 16392962836
+            zipsha: 1281beef55d535e02f0ef0ec7bb031ef0b7c8a8962513fb7abc429c11acd85e0
+            datasha: 2379c5d3994cd1c7b38814592bbcfb60f643d3f691be8a319c8e9af6a9292c11
+            n: 256
+            row: 172
+          - mode: zero
+            artifact: 16393792973
+            zipsha: 6b51494fff6e9967742a07f33e523d36acb87e2a85d607a207f9ced8d0695a79
+            datasha: e4315953ed3b47fb2ba368b6a3453070999b0be20f071ce5e9368823974afbee
+            n: 710
+            row: 13
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/davenport-c6-rank4/sims/quotient96
+            problems/davenport-c6-rank4/sims/quotient96-lean
+          sparse-checkout-cone-mode: false
+      - name: Recover pinned terminal input
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ matrix.artifact }}
+          ZIP_SHA: ${{ matrix.zipsha }}
+          DATA_SHA: ${{ matrix.datasha }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/q96
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT/zip" > /tmp/q96/source.zip
+          echo "$ZIP_SHA  /tmp/q96/source.zip" | sha256sum -c
+          unzip -p /tmp/q96/source.zip case-01/pair-domains.txt > /tmp/q96/domains.txt
+          echo "$DATA_SHA  /tmp/q96/domains.txt" | sha256sum -c
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prove actual terminal row
+        env:
+          COUNT: ${{ matrix.n }}
+          ROW: ${{ matrix.row }}
+        run: |
+          set -euo pipefail
+          cd problems/davenport-c6-rank4/sims
+          g++ -O3 -std=c++17 quotient96/gen.cpp -o /tmp/q96/gen
+          /tmp/q96/gen /tmp/q96/domains.txt 0 "$COUNT" /tmp/q96/cert.txt > /tmp/q96/generator.log
+          cd quotient96-lean
+          lean --version
+          export LEAN_PATH="$PWD"
+          for m in Quotient96 Mask96 Checker96 Cover96 Linear96; do
+            lean --trust=0 -o "$m.olean" "$m.lean" | tee "/tmp/q96/$m.log"
+          done
+          python3 genlean.py /tmp/q96/domains.txt /tmp/q96/cert.txt "$ROW" > /tmp/q96/Actual.lean
+          lean --trust=0 /tmp/q96/Actual.lean | tee /tmp/q96/Actual.log
+          grep -F 'no_survivor' /tmp/q96/Actual.log
+          if grep -F 'sorryAx' /tmp/q96/*.log; then exit 1; fi
+          rm /tmp/q96/source.zip /tmp/q96/gen
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent96-kernel-${{ matrix.mode }}
+          path: /tmp/q96/
