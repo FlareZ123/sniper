@@ -1,0 +1,17 @@
+name: agent105 loopy Outlook exact witnesses
+on:
+  push:
+    branches: [ci/agent105]
+    paths:
+      - 'problems/loopy-u-polynomial-separation/sims/check_loopy_outlook_agent105.py'
+      - 'problems/loopy-u-polynomial-separation/sims/check_loopy_companions_agent105.py'
+      - '.github/workflows/agent105-loopy-outlook.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'problems/loopy-u-polynomial-separation/sims/check_loopy_outlook_agent105.py'
