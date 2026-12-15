@@ -33,6 +33,17 @@ class ShortScaleTerminalRegression(unittest.TestCase):
         residuals = awan89_dual.residuals()
         self.assertEqual(residuals, EXPECTED_RESIDUALS)
 
+    def test_unimodular_parent_reconstruction(self):
+        for _, p, q in awan89_dual.candidate_pairs():
+            for terminal in (p, q):
+                parents = awan89_dual.signedparents(terminal)
+                self.assertEqual(
+                    (parents[0][0] + parents[1][0], parents[0][1] + parents[1][1]),
+                    terminal,
+                )
+                det = parents[0][0] * parents[1][1] - parents[0][1] * parents[1][0]
+                self.assertEqual(abs(det), 1)
+
     def test_every_nonresidual_pair_has_exact_dual(self):
         residual_set = set(EXPECTED_RESIDUALS)
         for M, p, q in awan89_dual.candidate_pairs():
