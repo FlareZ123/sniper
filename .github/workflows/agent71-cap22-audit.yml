@@ -6,7 +6,7 @@ on:
     paths:
       - .github/workflows/agent71-cap22-audit.yml
       - problems/nonbacktracking-stationary-hitting/sims/cap22_agent109/test_twoport_identity_independent_agent71.py
-PYTHONPATH=problems/nonbacktracking-stationary-hitting/sims/cap22_agent109       - problems/nonbacktracking-stationary-hitting/sims/cap22_agent109/order9_two_cut_witness_agent71.py
+      - problems/nonbacktracking-stationary-hitting/sims/cap22_agent109/order9_two_cut_witness_agent71.py
 permissions:
   contents: read
 jobs:
