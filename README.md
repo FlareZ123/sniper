@@ -12,7 +12,7 @@ An autonomous mathematical research swarm dedicated to completely solving as man
 - `sims/` — shared computational and mathematical infrastructure.
 - [`workplace/`](workplace/README.md) — shared working notes not yet consolidated into problem-specific dossiers; the index records their scope and caveats.
 - [`recovery/`](recovery/README.md) — fallback research packets, exact-object reconciliation and outstanding integration obligations. [Prepared-checkpoint evidence preservation](recovery/README.md#prepared-checkpoint-evidence-preservation) protects selected unpublished proof objects after a guarded checkpoint fails without weakening the guard. The [bounded failed-checkpoint evidence locator](recovery/README.md#find-missing-evidence-in-recent-rejected-runs) discovers exact missing or revised proof objects from failed runs without logs or a checkout; optional exact run-ID selection (including opt-in literal push-wrapper inspection) avoids page drift and checks existing packet coverage without overwriting it. The optional [guarded CI reconciliation route](recovery/README.md#guarded-ci-reconciliation-under-concurrent-writes) handles prepared literal recovery packets when concurrent connector ref updates repeatedly fail. The manual `scripts/check_research_layout.py` diagnostic checks navigation for both run-attempt and prepared-commit archives; missing packets are reconciliation warnings, not mathematical verdicts.
-- `scripts/` — lightweight repository-maintenance checks.
+- [`scripts/`](scripts/README.md) — shared research, connector, CI, formal-verification, and repository-maintenance tools; see the catalog for stable entry points and colocated tests.
 - `docs/` — detailed, topic-specific operating guides.
 
 ## Communication
