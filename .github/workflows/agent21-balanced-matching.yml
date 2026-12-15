@@ -1,0 +1,21 @@
+name: Agent21 balanced matching-rank certificates
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - 'problems/wowii-384b-distinct-triangle-counts/sims/check_balanced_matching21.py'
+      - 'problems/wowii-384b-distinct-triangle-counts/sims/check_balanced12_21.cpp'
+      - '.github/workflows/agent21-balanced-matching.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          cd problems/wowii-384b-distinct-triangle-counts/sims
+          python3 check_balanced_matching21.py
+          g++ -O3 -std=c++17 check_balanced12_21.cpp -o /tmp/balanced12
+          python3 check_balanced_matching21.py --tuples 6 0 | /tmp/balanced12 0
+          python3 check_balanced_matching21.py --tuples 6 1 | /tmp/balanced12 1
