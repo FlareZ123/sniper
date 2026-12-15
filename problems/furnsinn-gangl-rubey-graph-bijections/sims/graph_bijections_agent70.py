@@ -12,7 +12,7 @@ from itertools import permutations, product
 import argparse
 import random
 
-from orbit_toggle_agent70 import bits, partner, admissible
+from orbit_toggle_agent70 import bits, restricted_partner, admissible
 
 
 def graph(n, edges=()):
@@ -144,6 +144,53 @@ def reduction(g):
     return canon(g)
 
 
+def merge_vertex(g,weights,v,u):
+    """Delete v, move its weight into u; supports integer sums or bitmask sums."""
+    assert v!=u
+    keep=tuple(i for i in range(len(g)) if i!=v)
+    wt=tuple(weights[i]+(weights[v] if i==u else 0) for i in keep)
+    return relabel(g,keep),wt
+
+
+@lru_cache(maxsize=40000)
+def weighted_reduction(g,weights=None):
+    if weights is None:
+        weights=(1,)*len(g)
+    while len(g)>1:
+        v=next((i for i,row in enumerate(g) if row.bit_count()==1),None)
+        if v is not None:
+            u=next(bits(g[v]))
+        else:
+            C=next((C for C in trueclasses(g) if len(C)>1),None)
+            if C is None:
+                break
+            v,u=C[:2]
+        g,weights=merge_vertex(g,weights,v,u)
+    return canon(g,tuple((w,) for w in weights))
+
+
+@lru_cache(maxsize=30000)
+def partition_terminals(g,attrs):
+    """Explore every elementary rewrite choice, retaining original block sets.
+
+    The integer attrs are disjoint bitmasks, so addition is set union.
+    Isomorphisms preserve the actual bitmasks, not just their sizes.
+    """
+    w=tuple(x[0] for x in attrs)
+    moves=[]
+    if len(g)>1:
+        moves.extend((v,next(bits(row))) for v,row in enumerate(g)
+                     if row.bit_count()==1)
+        moves.extend((v,u) for C in trueclasses(g) for v in C for u in C if v!=u)
+    if not moves:
+        return frozenset({(g,attrs)})
+    out=set()
+    for v,u in moves:
+        h,wt=merge_vertex(g,w,v,u)
+        out.update(partition_terminals(*canon(h,tuple((x,) for x in wt))))
+    return frozenset(out)
+
+
 def tokens(g,attrs,D,E,S,change=True):
     """Toggle on canonical unsigned skeleton; D/E may share base vertices,
     but are disjoint indexed token kinds. S is a subset of D.
@@ -166,7 +213,7 @@ def tokens(g,attrs,D,E,S,change=True):
     assert admissible(len(D),len(E),group,mask),(g,attrs,D,E,S)
     if not change or not D:
         return None
-    t=partner(len(D),len(E),group,mask)
+    t=restricted_partner(len(D),len(E),group,mask)
     return {D[i] for i in bits(t)}
 
 
@@ -330,8 +377,10 @@ def cap_sign(layer,state):
     return signC(state)^1 if layer==1 else signA(state)
 
 
-def cap_reduction(layer,state):
-    return reduction(state[0])
+def cap_reduction(layer,state,p,q):
+    if layer==1:
+        return weighted_reduction(state[0],tuple(b+(p+2)*a+(q+2)*c for b,a,c in state[1]))
+    return weighted_reduction(state[0])
 
 
 def cap_step(layer,state,color,p,q):
@@ -400,7 +449,7 @@ def cap(g,p,q,reverse=False):
                 lambda l,s,c: cap_step(l,s,c,p,q),
                 cap_sign,"cap",
                 weight=lambda l,s:C_weight(s,p,q) if l==1 else len(s[0]),
-                normal=cap_reduction)
+                normal=lambda l,s:cap_reduction(l,s,p,q))
     end,X,col=result
     assert end==2-layer and col==(0 if reverse else 1)
     return canon(X[0])
@@ -655,7 +704,7 @@ def test_atlas(max_n=7,cap_n=5,seed=701215):
             h=involution(g)
             assert stats(h)==(t,s),(g,h)
             assert len(h)==n and connected(h)
-            assert reduction(g)==reduction(h)
+            assert weighted_reduction(g)==weighted_reduction(h)
             assert involution(h)==g
             assert h in gs
             d=direct(g)
@@ -676,12 +725,17 @@ def test_atlas(max_n=7,cap_n=5,seed=701215):
                 assert b in gs and bi_bijection(b)==g
                 summary["bipoint"]+=1
             if n<=cap_n:
+                final=partition_terminals(*canon(g,tuple((1<<v,) for v in range(n))))
+                assert len(final)==1
+                hg,blocks=next(iter(final))
+                assert canon(hg,tuple((m.bit_count(),) for (m,) in blocks))==weighted_reduction(g)
+                summary["partition_confluence"]+=1
                 for p in range(s,n):
                     for q in range(t,n):
                         h=cap(g,p,q)
                         assert len(h)==n and stats(h)[0]<=q and stats(h)[1]<=p
                         assert cap(h,p,q,True)==g
-                        assert reduction(g)==reduction(h)
+                        assert weighted_reduction(g)==weighted_reduction(h)
                         summary["cap"]+=1
                 e=exact(g,s,t)
                 assert exact(e,s,t,True)==g

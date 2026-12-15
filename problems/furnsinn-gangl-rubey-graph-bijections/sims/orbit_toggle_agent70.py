@@ -123,6 +123,48 @@ def partner(d, e, group, mask):
     return dict(matching(d, e, group))[rep]
 
 
+def optional_orbits(d, group):
+    remaining=set(range(d))
+    out=[]
+    while remaining:
+        i=min(remaining)
+        O=tuple(sorted({p[i] for p in group}))
+        assert set(O)<=remaining
+        remaining.difference_update(O)
+        out.append(O)
+    return tuple(sorted(out,key=lambda O:(len(O),O)))
+
+
+@lru_cache(maxsize=40000)
+def restricted_partner(d,e,group,mask):
+    """Match only inside the smallest optional-token H-orbit."""
+    assert d>0
+    mask=orbit_rep(group,mask)
+    assert admissible(d,e,group,mask)
+    O=optional_orbits(d,group)[0]
+    omask=sum(1<<i for i in O)
+    outside=mask & ~omask
+    U=orbit_rep(group,outside)
+    transport=next(p for p in group if image(p,outside)==U)
+    V=image(transport,mask) & omask
+    forced=tuple(bits(U))+tuple(range(d,d+e))
+    idx={v:i for i,v in enumerate(O+forced)}
+    K=tuple(sorted({tuple(idx[p[v]] for v in O+forced)
+                    for p in group if image(p,U)==U}))
+    vm=sum(1<<idx[v] for v in bits(V))
+    if len(O)==1:
+        # The distinguished token is fixed by K, so admissibility of the
+        # two opposite states is identical; toggling reverses their signs.
+        tm=vm^1
+    else:
+        tm=partner(len(O),len(forced),K,vm)
+    T=U | sum(1<<O[i] for i in bits(tm))
+    result=orbit_rep(group,T)
+    assert admissible(d,e,group,result)
+    assert orbit_rep(group,result&~omask)==U
+    return result
+
+
 def test_clifford_identity(d, e):
     """Check individual signed subset-basis actions over exact integers."""
     def action(s):
@@ -164,6 +206,8 @@ def self_test(exhaustive_n=4, samples=250, max_tokens=8, seed=701215):
     pairs = 0
     clifford_states = 0
     twist_examples = 0
+    restricted_pairs = 0
+    singleton_orbit_systems = 0
     for n in range(1, max_tokens+1):
         for d in range(1,n+1):
             e = n-d
@@ -188,7 +232,13 @@ def self_test(exhaustive_n=4, samples=250, max_tokens=8, seed=701215):
                 result = dict(matching(d,e,h))
                 systems += 1
                 pairs += len(result)//2
+                O=optional_orbits(d,h)[0]
+                singleton_orbit_systems += len(O)==1
                 for m in result:
+                    t=restricted_partner(d,e,h,m)
+                    assert restricted_partner(d,e,h,t)==m
+                    assert t in {orbit_rep(h,m^(1<<i)) for i in O}
+                    restricted_pairs+=1
                     neg = m | (((1<<e)-1)<<d)
                     for p in h:
                         if image(p,m)==m and parity_on(p,m) and not parity_on(p,neg):
@@ -197,7 +247,9 @@ def self_test(exhaustive_n=4, samples=250, max_tokens=8, seed=701215):
     assert twist_examples > 0
     print("orbit systems", systems, "matched pairs", pairs,
           "Clifford basis states", clifford_states,
-          "coupled-parity examples", twist_examples, "PASS")
+          "coupled-parity examples", twist_examples,
+          "restricted pairs", restricted_pairs//2,
+          "singleton-orbit systems", singleton_orbit_systems, "PASS")
 
 
 if __name__ == "__main__":

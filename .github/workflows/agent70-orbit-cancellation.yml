@@ -35,3 +35,33 @@ jobs:
       - run: python3 -m pip install networkx==3.5
       - name: Exhaustive connected graph atlas map and inverse checks
         run: python3 problems/furnsinn-gangl-rubey-graph-bijections/sims/graph_bijections_agent70.py --max-n 7 --cap-n 5
+  lean-core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/furnsinn-gangl-rubey-graph-bijections/sims/
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Verify all-order core lemmas and axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          for f in problems/furnsinn-gangl-rubey-graph-bijections/sims/{Clifford,Rewrite,Paths}.lean; do
+            lean --trust=0 "$f"
+          done | tee "$RUNNER_TEMP/axioms.txt"
+          ! grep -Eq 'sorryAx|warning:|error:' "$RUNNER_TEMP/axioms.txt"
+          python3 -c 'import re,sys; allowed={"propext","Classical.choice","Quot.sound"}; rows=re.findall(r"depends on axioms: \[(.*?)\]",open(sys.argv[1]).read()); assert len(rows)==11 and all(set(x.split(", "))<=allowed for x in rows)' "$RUNNER_TEMP/axioms.txt"
