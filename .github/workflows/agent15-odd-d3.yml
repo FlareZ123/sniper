@@ -1,0 +1,52 @@
+name: Agent15 complete odd d3 classification
+on:
+  push:
+    branches:
+      - ci/agent15
+    paths:
+      - '.github/workflows/agent15-odd-d3.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/odd_d3_edge15.py'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/odd_d3_sturm15.cpp'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/OddD3Newton15.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/nested-binomial-hypergraph-log-concavity/sims/odd_d3_edge15.py
+            problems/nested-binomial-hypergraph-log-concavity/sims/odd_d3_sturm15.cpp
+          sparse-checkout-cone-mode: false
+      - run: |
+          test "$(git hash-object problems/nested-binomial-hypergraph-log-concavity/sims/odd_d3_edge15.py)" = d26c49bcd21c6cd46583f627dea41463d715352c
+          test "$(git hash-object problems/nested-binomial-hypergraph-log-concavity/sims/odd_d3_sturm15.cpp)" = f05c87ce8b599876d8aa461ad8a90bccc4ed5d96
+          python3 problems/nested-binomial-hypergraph-log-concavity/sims/odd_d3_edge15.py
+          sudo apt-get update -qq
+          sudo apt-get install -y libgmp-dev
+          g++ -std=c++17 -O3 problems/nested-binomial-hypergraph-log-concavity/sims/odd_d3_sturm15.cpp -lgmpxx -lgmp -o /tmp/odd_d3
+          /tmp/odd_d3
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/nested-binomial-hypergraph-log-concavity/sims/OddD3Newton15.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - run: |
+          test "$(git hash-object problems/nested-binomial-hypergraph-log-concavity/sims/OddD3Newton15.lean)" = c0625071d9cc3b442b8ca832311c5370edf491de
+          lean --version
+          cp problems/nested-binomial-hypergraph-log-concavity/sims/OddD3Newton15.lean /tmp/OddD3Newton15.lean
+          cd /tmp
+          lean --trust=0 -DwarningAsError=true -o OddD3Newton15.olean OddD3Newton15.lean
+          LEAN_PATH="$PWD" leanchecker --verbose OddD3Newton15
