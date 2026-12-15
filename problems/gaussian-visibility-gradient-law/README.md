@@ -4,11 +4,11 @@
 
 ## Original question
 
-Kartik Tyagi, “Does visibility proportion of a Gaussian graph hypersurface depend only on gradient distribution?”, MathOverflow question 508304: https://mathoverflow.net/questions/508304/does-visibility-proportion-of-a-gaussian-graph-hypersurface-depend-only-on-gradi. The complete indexed statement was retrieved on 2026-12-15. Search indexes disagree about historical answer counts; no primary answer/revision metadata is currently available, so novelty/priority remains HOLD.
+Kartik Tyagi, “Does visibility proportion of a Gaussian graph hypersurface depend only on gradient distribution?”, MathOverflow question 508304: https://mathoverflow.net/questions/508304/does-visibility-proportion-of-a-gaussian-graph-hypersurface-depend-only-on-gradi. The complete indexed statement was retrieved on 2026-12-15. The current MathOverflow tag listing for this exact question shows score 1 and 0 answers (about 60 views); the direct indexed question page exposes the full statement without an answer block. An apparent “2 answers” snippet was the adjacent next question in the listing, not this post. The primary timeline/revision endpoint remains inaccessible, so the public unanswered status is supported by current indexing but the historical audit remains pending; novelty/priority remains HOLD.
 
 ## Strongest result
 
-The answer is **no**, already for a one-dimensional domain. For fixed L,m>0, the analytic stationary Gaussian processes
+The answer is **no**, in every dimension n≥1 (with a possibly singular gradient covariance for n>1). The one-dimensional construction lifts exactly to a product box by making the field depend only on x₁; every transverse slice has the same one-dimensional visibility ratio. For fixed L,m>0, the analytic stationary Gaussian processes
 \[
 h_\lambda(x)=\frac{A\cos(\lambda x)+B\sin(\lambda x)}{\lambda},
 \qquad A,B\stackrel{ind}{\sim}N(0,1),
@@ -39,7 +39,7 @@ A directly relevant predecessor is J. A. Wieacker, “Intersections of Random Hy
 
 - The construction is centered, strictly stationary Gaussian, and has analytic sample paths.
 - The direction has nonzero vertical component and is fixed across all frequencies.
-- The example is nonergodic with a single-frequency spectral measure. Ergodicity is not an assumption in the source question; an ergodic strengthening is not claimed.
+- For n>1 the lifted field also has singular gradient covariance. Neither gradient nondegeneracy nor ergodicity is assumed in the source question; nonsingular-gradient and ergodic strengthenings are not claimed.
 - Historical source answers/revisions and literature novelty remain unresolved. Do not mark the result internally verified until two distinct nonauthor identities accept this exact proof revision and the source/priority gate clears.
 
 ## Next obligations
