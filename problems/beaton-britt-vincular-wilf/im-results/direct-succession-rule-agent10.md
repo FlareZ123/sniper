@@ -64,7 +64,7 @@ n+2,&s\notin D.
 \]
 The multiset of child bounds therefore recovers \(D\) exactly. Consequently, in any deterministic generating tree based on maximum insertion whose parent label determines its multiset of child labels (and whose child label determines its own offspring count), the \(2^{n-1}\) layered parents \(\pi_D\) must all have distinct labels: otherwise they would have the same child-label multiset and hence the same multiset of child bounds, forcing their descent sets to agree. **No fixed finite label alphabet can describe this maximum-insertion generating tree.** The state \((b,D)\) is an explicit unbounded-word rule; exponential label growth is unavoidable for this parent relation.
 
-The C++ audit constructs every \(\pi_D\) through \(n=8\) and checks that all \(2^{n-1}\) child-bound profiles are distinct, in addition to checking the all-\(n\) formulas on every avoider through \(n=8\). This computational check corroborates, but does not replace, the proof above.
+The C++ audit constructs every \(\pi_D\) through \(n=8\) and checks that all \(2^{n-1}\) child-bound profiles are distinct, in addition to checking the all-\(n\) formulas on every avoider through \(n=8\). The Lean file `MaxInsertionProfileInjective10.lean` kernel-checks the abstract injectivity of the child-bound profile map; the layered-permutation realization is proved here. These checks corroborate, but do not replace, the all-\(n\) combinatorial proof above.
 
 ## A precise obstruction to using F alone
 
