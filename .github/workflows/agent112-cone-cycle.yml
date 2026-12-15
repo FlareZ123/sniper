@@ -1,0 +1,46 @@
+name: Agent112 X248 finite-column terminal proof
+on:
+  push:
+    branches: ['ci/agent112']
+    paths:
+      - '.github/workflows/agent112-cone-cycle.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/nonbacktracking-stationary-hitting/sims/ConeCycle112.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /.github/actions/setup-pinned-lean/action.yml
+            /problems/nonbacktracking-stationary-hitting/sims/ConeCycle112.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Exact Lean source, kernel replay and axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/nonbacktracking-stationary-hitting/sims/ConeCycle112.lean')" = 81128f2b2eec78e382cd9a54a31da06f56e9709b
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          cd problems/nonbacktracking-stationary-hitting/sims
+          lean --trust=0 -DwarningAsError=true -o ConeCycle112.olean ConeCycle112.lean | tee axioms112.log
+          LEAN_PATH="$PWD" leanchecker --verbose ConeCycle112
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("axioms112.log").read_text().splitlines()
+          names = set()
+          for line in lines:
+              match = re.fullmatch(r"'ConeCycle112\.(\w+)' (does not depend on any axioms|depends on axioms: \[(.*)\])", line)
+              assert match, line
+              names.add(match.group(1))
+              assert set((match.group(3) or "").split(", ")) - {""} <= {"propext", "Classical.choice", "Quot.sound"}, line
+          expected = set("singleton4 singleton6 bonferroni4 bonferroni6 count_triangle diagonal_contrast common_neighbor additive_rectangle four_union same_nonedge same_edge trivalent_terminal four_window chordless_window four_cycle same_residual cross_residual six_window abstract_six_gap chord_window_multiplicity".split())
+          assert names == expected and len(lines) == len(expected), (names, expected)
+          print("PASS: 20 exact named declarations, strict kernel replay, standard axioms only")
+          PY
