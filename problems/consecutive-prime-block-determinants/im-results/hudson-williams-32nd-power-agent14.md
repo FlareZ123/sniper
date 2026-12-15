@@ -49,26 +49,23 @@ Combining this with the exact order-depth lemma gives the new endpoint congruenc
 
 This is a coefficient-level discriminator for the two order orientations. It is not an exclusion of either orientation.
 
-There is a useful exact identification with Whiteman's 16th-power alternatives. The first Whiteman pair \(P=A^2+1024B^2=C^2+128D^2\) is precisely the Hudson–Williams Case (iv) branch \(b\equiv0\pmod{32},d\equiv0\pmod8\), after writing \(b=32B,d=8D\). The second pair \(P=A^2+256B^2=C^2+32D^2\) is precisely the branch \(b\equiv16\pmod{32},d\equiv4\pmod8\), after writing \(b=16+32B,d=4+8D\). Thus the 16th-power criterion selects the two branches, while Hudson–Williams supplies one additional parity bit within the selected branch.
-
-The paper's Case (iv) makes the coefficient test a parity check in two subcases. If
+There is an exact identification with Whiteman's two 16th-power alternatives. In the first branch,
 \[
- b\equiv0\pmod{32},\quad d\equiv0\pmod8,\quad u,w\equiv0\pmod4,
+ P=A^2+1024B^2=C^2+128D^2,
 \]
-then
+we have \(b=32B,d=8D\), and Hudson–Williams gives
 \[
- \frac C8\equiv \frac b{32}+\frac d8-\frac{u+w}{4}\pmod2,
+ 2\text{ is a 32nd power}\iff B+D-(u+w)/4\equiv0\pmod2.
 \]
-so the 32nd-power case is exactly when the three displayed quotient parities sum to an even number. If
+In the second branch,
 \[
- b\equiv16\pmod{32},\quad d\equiv4\pmod8,\quad u,w\equiv2\pmod4,
+ P=A^2+256Y^2=C^2+32Z^2,
 \]
-then
+we have \(b=16Y,d=4Z\) with \(Y,Z\) odd, and
 \[
- \frac C8\equiv1+\frac{b-16}{32}+\frac{d-4}{8}-\frac{u+w}{4}\pmod2,
+ 2\text{ is a 32nd power}\iff (Y+Z)/2-(u+w)/4\equiv0\pmod2.
 \]
-so the 32nd-power case is exactly when the three quotient parities sum to an odd number. These are just the two cases (3.46)–(3.49) of Hudson–Williams, rewritten from \(C\bmod16\).
-
+The divisibility conditions in these two branches imply \(4\mid u+w\), so the displayed quotients are integers. Thus Whiteman's criterion selects the two branches, while Hudson–Williams supplies one additional parity bit within the selected branch.
 ## Reproducible endpoint examples
 
 The following are endpoint-only examples: each prime has the required order and 2-adic index, but its neighboring integer at distance \(2e\) is composite. They are **not** source-compatible prime pairs.
