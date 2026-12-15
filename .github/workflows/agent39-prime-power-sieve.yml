@@ -1,0 +1,26 @@
+name: Agent39 prime-block power sieve exact regression
+on:
+  push:
+    branches:
+      - ci/agent39
+    paths:
+      - 'problems/consecutive-prime-block-determinants/sims/test_power_sieve39.py'
+      - '.github/workflows/agent39-prime-power-sieve.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/consecutive-prime-block-determinants
+      - name: Replay exact character and CRT identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Checkout $(git rev-parse HEAD)"
+          python3 problems/consecutive-prime-block-determinants/sims/test_power_sieve39.py
