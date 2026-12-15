@@ -60,7 +60,7 @@ Since p does not divide q, primality implies
 `2p/q+1 < k < 3p/q+3/2` and k>3. The four denominator cases now collapse:
 
 - **q>=4.** We have k<p because `3p/q+3/2 <= 3p/4+3/2 < p` for p>18. Thus k=p-3. But then `p-3 < 3p/4+3/2` forces p<18, contradiction.
-- **q=3.** The interval is `2p/3+1 < k < p+3/2`; the only residue possibility is k=p. Substitution in the identity gives H=1, contrary to H>=3.
+- **q=3.** The interval is `2p/3+1 < k < p+3/2`; the residue possibilities are k=p-3 and k=p. For k=p, substitution gives H=1. For k=p-3 it gives `H=(p-3)(p-6)/((p+3)(p-12))=1+54/((p+3)(p-12))`, strictly between 1 and 2 for p>18. Neither is an integer H>=3.
 - **q=2.** Since p is odd, the interval and residue condition force k=p+3. Then `H=2(p+3)(p+6)/(27(p+2))`. If H were integral, p+2 would divide `2(p+3)(p+6)`, hence would divide 8 after reduction modulo p+2. This contradicts p>18.
 - **q=1.** The interval leaves exactly k=2p+3, 3p-3, or 3p. Their respective H values are
   `4(2p+3)(p+3)/(27(p+1))`,
