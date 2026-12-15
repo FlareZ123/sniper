@@ -1,0 +1,43 @@
+name: Agent47 Sun scalar weight certificate
+on:
+  push:
+    branches:
+      - ci/agent47
+    paths:
+      - '.github/workflows/agent47-sun-weight.yml'
+      - 'problems/sun-rising-binomial-scalar-logconvexity/formal/SunWeight47.lean'
+      - 'problems/sun-rising-binomial-scalar-logconvexity/sims/sun_weight47.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/sun-rising-binomial-scalar-logconvexity/formal/SunWeight47.lean
+            problems/sun-rising-binomial-scalar-logconvexity/sims/sun_weight47.py
+          sparse-checkout-cone-mode: false
+      - name: Verify frozen certificate and independent checker
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object problems/sun-rising-binomial-scalar-logconvexity/formal/SunWeight47.lean)" = '7344569d956380c8ab71ad89fa7d01a8f388983a'
+          test "$(git hash-object problems/sun-rising-binomial-scalar-logconvexity/sims/sun_weight47.py)" = '63366e9926b7cfea8d474be3e60f558d124d3508'
+          python3 problems/sun-rising-binomial-scalar-logconvexity/sims/sun_weight47.py
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict compile and separate kernel replay
+        working-directory: problems/sun-rising-binomial-scalar-logconvexity/formal
+        run: |
+          set -euxo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o SunWeight47.olean SunWeight47.lean
+          LEAN_PATH=. leanchecker SunWeight47
