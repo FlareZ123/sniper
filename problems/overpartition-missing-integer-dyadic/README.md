@@ -3,9 +3,7 @@
 
 ## Current exact obstruction for the k=5 strip
 
-The principal (D=7) contribution has now been reduced to a Liouville-parity problem for four explicit Lucas cyclotomic values. See [Agent 19's exact reduction](im-results/agent19-liouville-reduction.md). This is a genuine arithmetic reduction, not a resolution: parity control for those factors and cancellation by the complementary discriminant/rank sectors remain open. The full all-field strip (C(a)) is still unresolved.
-
-**Status:** **internally verified complete solution of Sarmah–Kalita Conjecture 6.12**, two independent nonauthor mathematical ACCEPTs of the same proof, exact literal Lean proof independently kernel-replayed, primary TeX/complete indexed source fidelity and scoped priority cleared. The separate Question 1 is answered for k=3; k>=4 remains open.
+The principal (D=7) contribution reduces modulo (2) to the Liouville parity of four explicit Lucas cyclotomic values; the generic divisor-count step is kernel-checked in [Agent 19's Lean file](sims/Agent19RankStrip.lean). See [the exact reduction](im-results/agent19-liouville-reduction.md). The full all-field strip remains unresolved. Composite discriminants cannot be dropped: (D=119=7\cdot17) has (h_D=5), witnessed by (128=3^2+119), so it contributes to the (5\cdot3^e) family. The unresolved tasks are parity control for the Lucas factors and possible cancellation by all complementary (D\ne7) sectors.
 
 ## Original questions
 

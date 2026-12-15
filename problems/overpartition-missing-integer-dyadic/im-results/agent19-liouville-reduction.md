@@ -62,6 +62,21 @@ multiplicities survive. Hence
 Equivalently, the parity is the product of the four corresponding Liouville
 values.
 
+## Composite discriminants remain in the odd-order sum
+
+The oddness of (h_D) does not imply that (D) is prime: (h_D) is the
+order of the ideal class above (2), not the full class number. For an
+explicit contributing example, (D=119=7\cdot17) is squarefree and
+(D\equiv7\pmod8), and
+[
+2^{5+2}=128=3^2+119\cdot1^2.
+]
+Thus (h_{119}\mid5). The only proper positive divisor of (5) is (1),
+but (2^3=8=U^2+119V^2) is impossible for (V\ge1); hence
+(h_{119}=5) exactly. This composite discriminant is therefore present in
+the (5\cdot3^e) rank family for every (e\ge0). Any all-field proof must
+retain composite (D); genus theory alone does not remove them.
+
 ## What this does and does not settle
 
 This converts the principal-(D=7) obstruction into the parity of the total
