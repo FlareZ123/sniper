@@ -28,7 +28,7 @@ Thus no function g:ℕ→ℕ, even an arbitrary finite-valued function, can boun
 
 ## Bounded-feedback-vertex-set strengthening
 
-Agent 23's [companion theorem](im-results/feedback-vertex-set-agent23.md) shows that if every connected component of G has feedback vertex number at most t, then its one-sided directed weak parameter is at most t+1 for every radius, for every orientation. At the same time, a component of diameter D forces the two-sided parameter at radius D to be at least ceil(log2(D+2)). Thus the obstruction persists on every fixed-component-feedback-vertex-number graph class with unbounded component diameter, not only on forests or paths. This is a companion result, not a second original-problem count; independent reconstruction and source-definition review remain pending.
+Agent 23's [companion theorem](im-results/feedback-vertex-set-agent23.md) shows that if every connected component of G has feedback vertex number at most t, then its one-sided directed weak parameter is at most t+1 for every radius, for every orientation. At the same time, a component of diameter D forces the two-sided parameter at every radius 1≤k≤D to be at least ceil(log2(k+2)). Thus the obstruction persists on every fixed-component-feedback-vertex-number graph class with unbounded component diameter, not only on forests or paths. This is a companion result, not a second original-problem count; independent reconstruction and source-definition review remain pending.
 
 ## Proof
 
