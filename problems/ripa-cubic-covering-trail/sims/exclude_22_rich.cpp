@@ -74,7 +74,7 @@ bool canonical(int e){
  }}while(next_permutation(s.begin(),s.end()));
  return true;
 }
-U cov[23],crossed[23][23],runMask[23],componentUnion[23];int delta[23],trace[23],lowCount[23],highRuns[23],runLength[23],closedRunDeficit[23],closedOverlap[23],lastHigh[23];
+U cov[23],crossed[23][23],runMask[23],componentUnion[23];int delta[23],trace[23],lowCount[23],highRuns[23],runLength[23],closedRunDeficit[23],closedOverlap[23],lastHigh[23],lastSize[23];
 long long nodes=0,depth[23]={},reachprune=0;
 vector<int> seen,queuev,distv;int stamp=0;chrono::steady_clock::time_point t0;
 bool reach(int k,int e){
@@ -116,21 +116,27 @@ bool dfs(int k,int e){
   U m=es[j].mask,u=cov[k]|m;int d=pc(u)-3*(k+1);
   if(d < -3 || d > 1)continue;
   bool ok=true;
-  for(int c=0;c<=k;c++)if(pc(u&~cov[c])>3*(k+1-c)+1){ok=false;break;}
-  if(!ok)continue;
   for(int c=1;c<=k;c++){
    crossed[k+1][c]=crossed[k][c]|(m&cov[c]);
    if(pc(crossed[k+1][c])>delta[c]+3){ok=false;break;}
+  }
+  if(!ok)continue;
+  // Exact union of links c+1,...,k+1 is the new coverage outside C_c
+  // together with points of C_c hit by that subchain.
+  for(int c=0;c<=k;c++){
+   U block=(u&~cov[c])|(c==0?U(0):crossed[k+1][c]);
+   if(pc(block)>3*(k+1-c)+1){ok=false;break;}
   }
   if(!ok)continue;
   crossed[k+1][k+1]=0;cov[k+1]=u;delta[k+1]=d;trace[k+1]=j;
   // Exact three-unit deficit accounting: separator defect + high-run
   // capacity defects + component overlap equals 3 for a full covering.
   lowCount[k+1]=lowCount[k];highRuns[k+1]=highRuns[k];
-  runLength[k+1]=runLength[k];runMask[k+1]=runMask[k];
+  runLength[k+1]=runLength[k];runMask[k+1]=runMask[k];lastSize[k+1]=lastSize[k];
   componentUnion[k+1]=componentUnion[k];closedRunDeficit[k+1]=closedRunDeficit[k];
   closedOverlap[k+1]=closedOverlap[k];lastHigh[k+1]=lastHigh[k];
   if(pc(m)>=3){
+   lastSize[k+1]=pc(m);
    if(lastHigh[k]){runLength[k+1]++;runMask[k+1]|=m;}
    else{highRuns[k+1]++;runLength[k+1]=1;runMask[k+1]=m;lastHigh[k+1]=1;}
   }else{
@@ -139,14 +145,14 @@ bool dfs(int k,int e){
     closedOverlap[k+1]+=pc(runMask[k]&componentUnion[k]);
     componentUnion[k+1]|=runMask[k];
    }
-   runLength[k+1]=0;runMask[k+1]=0;lastHigh[k+1]=0;lowCount[k+1]++;
+   runLength[k+1]=0;runMask[k+1]=0;lastHigh[k+1]=0;lastSize[k+1]=2;lowCount[k+1]++;
    closedOverlap[k+1]+=pc(m&componentUnion[k+1]);
    componentUnion[k+1]|=m;
   }
   int rem=22-(k+1),sep=lowCount[k+1]+1-highRuns[k+1];
   int sepMin=max(0,sep-(lastHigh[k+1]?0:1));
   int runDef=lastHigh[k+1]?3*runLength[k+1]+1-pc(runMask[k+1]):0;
-  int runDefMin=max(0,runDef-rem);
+  int runDefMin=max(0,runDef-(lastHigh[k+1]&&lastSize[k+1]==3?1:0));
   int overlapMin=closedOverlap[k+1]+(lastHigh[k+1]?pc(runMask[k+1]&componentUnion[k+1]):0);
   if(sepMin+closedRunDeficit[k+1]+runDefMin+overlapMin>3)continue;
   if(dfs(k+1,j))return true;
@@ -157,7 +163,7 @@ int main(){
  build();validate_near_witness();seen.resize(es.size());t0=chrono::steady_clock::now();int count=0;
  for(int e=0;e<(int)es.size();e++)if(pc(es[e].mask)>=2&&canonical(e)){
   long long n=nodes;cov[1]=es[e].mask;delta[1]=pc(cov[1])-3;
-  trace[1]=e;crossed[1][1]=0;lowCount[1]=pc(cov[1])==2;highRuns[1]=pc(cov[1])>=3;runLength[1]=pc(cov[1])>=3?1:0;runMask[1]=pc(cov[1])>=3?cov[1]:0;lastHigh[1]=pc(cov[1])>=3;componentUnion[1]=pc(cov[1])==2?cov[1]:0;
+  trace[1]=e;crossed[1][1]=0;lastSize[1]=pc(cov[1]);lowCount[1]=pc(cov[1])==2;highRuns[1]=pc(cov[1])>=3;runLength[1]=pc(cov[1])>=3?1:0;runMask[1]=pc(cov[1])>=3?cov[1]:0;lastHigh[1]=pc(cov[1])>=3;componentUnion[1]=pc(cov[1])==2?cov[1]:0;
   if(dfs(1,e)){
    cerr<<"SAT: 22-link covering with all links grid-rich\n";
    for(int i=1;i<=22;i++)cout<<es[trace[i]].p<<" "<<es[trace[i]].q<<"\n";
