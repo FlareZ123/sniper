@@ -1,0 +1,40 @@
+name: Agent120 incidence separator checks
+on:
+  push:
+    branches: [ci/agent120]
+    paths:
+      - '.github/workflows/agent120-incidence-separator.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/finite-induced-saturation-flip/sims/separator120.py'
+      - 'problems/finite-induced-saturation-flip/sims/Separator120.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/finite-induced-saturation-flip/sims/
+      - name: Check exact source pins
+        shell: bash
+        run: |
+          test "$(git hash-object 'problems/finite-induced-saturation-flip/sims/separator120.py')" = c0a1c48e14cd457ae64ef9974fcec9ee42873173
+          test "$(git hash-object 'problems/finite-induced-saturation-flip/sims/Separator120.lean')" = dc005eae2f04e16e3d684f708a91a856b2433605
+          test "$(git hash-object '.github/actions/setup-pinned-lean/action.yml')" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - name: Exact incidence and separator arithmetic
+        run: python3 'problems/finite-induced-saturation-flip/sims/separator120.py'
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean elaboration and kernel replay
+        working-directory: problems/finite-induced-saturation-flip/sims/
+        shell: bash
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Separator120.olean Separator120.lean | tee lean-report.txt
+          test "$(grep -c 'Separator120\.' lean-report.txt)" = 11
+          if grep -E 'sorryAx|native_decide|ofReduceBool|trustCompiler' lean-report.txt; then exit 1; fi
+          LEAN_PATH="$PWD" leanchecker --verbose Separator120
