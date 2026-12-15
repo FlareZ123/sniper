@@ -59,9 +59,24 @@ template<class F> I monotone135(I y,F fun){
  for(int i=0;i<16;i++){ll m=l+(h-l)/2;if(fun(I::pt(m)).h<y.l)l=m;else h=m;}ll low=l;l=0;h=S;
  for(int i=0;i<16;i++){ll m=l+(h-l)/2;if(fun(I::pt(m)).l>y.h)h=m;else l=m;}return I::raw(low,h);
 }
+// Sharp smaller-height envelope, attained at symmetric pair or D=4 limit.
+// Both endpoint maps are increasing in a, so only the upper endpoint is used.
+void minheight135(I H,I J,I a){
+ if(a.h>=S||a.h<=0)return;
+ I aa=I::pt(a.h),hh=I::pt(std::min(H.l,J.l));if(hh.l<=0)return;
+ I ms=2*aa/(3-aa+rt(sq(3-aa)-4*aa));
+ I sym2=4*cube(ms)/sq(1+ms);
+ if(a.h<=I::rat(47,128).l){if(sq(hh).l>sym2.h)throw Reject{"sharp min-height"};return;}
+ I mb=monotone135(aa,[](I m){return (3*m-cube(m))/2;});
+ if(mb.h>=S)return;
+ I m=I::pt(mb.h),x=2*sq(m)/(3-sq(m)+rt((1-sq(m))*(9-sq(m))));
+ I bnd2=4*sq(m)*x/sq(1+x);
+ if(sq(hh).l>std::max(sym2.h,bnd2.h))throw Reject{"sharp min-height"};
+}
 void singleton135(I H,I J,I a,I C,I B){
  H=pos(H);J=pos(J);a=pos(clip(a,I::raw(0,S)));I P=pos(H*J);
  needpos(1-P);needpos(1-C);needpos(1-a);
+ minheight135(H,J,a);
  // Sharp stable product cap: (2a+P)^3>27P.
  if((cube(2*a+P)-27*P).h<=0)throw Reject{"sharp product"};
  // Chord cap: P^(1/3)+C^(1/3)<1, where C=|Z-P|^2.
