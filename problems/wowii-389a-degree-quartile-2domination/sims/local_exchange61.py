@@ -14,12 +14,13 @@ def verify_two_domination(adj: Graph, chosen: set[int]) -> bool:
 def find_path_exchange(adj: Graph, side_a: set[int], side_b: set[int], max_depth: int = 8):
     """Find U subset A and S subset B with |U|=|S|+1 and D=(A-U) union S 2-dominating.
 
-    The searched augmenting path starts with b0 having exactly two A-neighbours
-    a0,a1. A second selected B-vertex b1 meets both and a2. Each later selected
-    B-vertex meets the current A-endpoint and one fresh A-vertex. The final
-    A-endpoint has an internal A-neighbour outside U. All unselected B-vertices
-    must retain two A-neighbours outside U. The path is a sufficient certificate,
-    not a complete search for arbitrary exchanges.
+    The search first tests a direct 2-for-1 exchange: b0 has exactly two
+    A-neighbours a0,a1, and both have internal A-neighbours outside U. It then
+    tests augmenting paths: a second selected B-vertex b1 meets both and a2;
+    each later selected B-vertex meets the current A-endpoint and one fresh
+    A-vertex. The final A-endpoint has an internal A-neighbour outside U.
+    All unselected B-vertices must retain two A-neighbours outside U. These
+    are sufficient certificates, not a complete search for arbitrary exchanges.
     """
     if side_a & side_b or set(adj) != side_a | side_b:
         raise ValueError("A and B must be a disjoint partition of the graph")
@@ -29,18 +30,18 @@ def find_path_exchange(adj: Graph, side_a: set[int], side_b: set[int], max_depth
     cross = {b: adj[b] & side_a for b in side_b}
 
     def finish(U: tuple[int, ...], S: tuple[int, ...], endpoint: int):
-        internal = (adj[endpoint] & side_a) - set(U)
-        if not internal:
-            return None
         if any(len(cross[x] - set(U)) < 2 for x in side_b - set(S)):
             return None
         D = (side_a - set(U)) | set(S)
         if len(D) != len(side_a) - 1 or not verify_two_domination(adj, D):
-            raise AssertionError("path certificate failed full domination replay")
+            return None
+        witnesses = {u: tuple(sorted(adj[u] & D))[:2] for u in U}
+        if any(len(witnesses[u]) != 2 for u in U):
+            raise AssertionError("missing two-neighbour witness")
         return {
             "removed": U,
             "added": S,
-            "internal_witness": min(internal),
+            "domination_witnesses": witnesses,
             "dominating_set": tuple(sorted(D)),
         }
 
@@ -64,6 +65,9 @@ def find_path_exchange(adj: Graph, side_a: set[int], side_b: set[int], max_depth
         if len(cross[b0]) != 2:
             continue
         a0, a1 = sorted(cross[b0])
+        direct = finish((a0, a1), (b0,), a1)
+        if direct is not None:
+            return direct
         for b1 in sorted(side_b - {b0}):
             if not {a0, a1} <= cross[b1]:
                 continue
@@ -77,6 +81,14 @@ def find_path_exchange(adj: Graph, side_a: set[int], side_b: set[int], max_depth
 def add_edge(adj: dict[int, set[int]], u: int, v: int) -> None:
     adj[u].add(v)
     adj[v].add(u)
+
+
+def fixture_direct():
+    adj = {v: set() for v in range(7)}
+    for u, v in [(4, 0), (4, 1), (0, 2), (1, 3),
+                 (5, 2), (5, 3), (6, 2), (6, 3)]:
+        add_edge(adj, u, v)
+    return adj, set(range(4)), set(range(4, 7))
 
 
 def fixture_one_step():
@@ -98,6 +110,7 @@ def fixture_two_step():
 
 def main():
     for fixture, expected_removed, expected_added in [
+        (fixture_direct, (0, 1), (4,)),
         (fixture_one_step, (0, 1, 2), (6, 7)),
         (fixture_two_step, (0, 1, 2, 3), (8, 9, 10)),
     ]:
@@ -109,12 +122,13 @@ def main():
         assert len(cert["dominating_set"]) == len(A) - 1
         assert verify_two_domination(adj, set(cert["dominating_set"]))
 
-    adj, A, B = fixture_one_step()
+    adj, A, B = fixture_direct()
     no_internal = {v: set(ns) for v, ns in adj.items()}
-    no_internal[2].remove(3)
-    no_internal[3].remove(2)
+    no_internal[0].remove(2)
+    no_internal[2].remove(0)
     assert find_path_exchange(no_internal, A, B) is None
 
+    adj, A, B = fixture_one_step()
     deficient = {v: set(ns) for v, ns in adj.items()}
     deficient[8].remove(4)
     deficient[4].remove(8)
