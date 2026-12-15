@@ -33,6 +33,14 @@ The script at sims/terminal_ulc_component_scan_agent68.py enumerates every admis
 
 The scan includes reducible and irreducible states. For an irreducible state c(H)=1, so the tested normalization is exactly its natural residual degree n-1. Reducible states are tested at their full residual degree n-c(H). This is an exact finite computation, not an all-order proof. The reverse recurrence and its graph-to-parking interpretation are inherited from the Agent 17 bridge; this script does not independently re-prove that bridge.
 
+## Parent-mixture diagnostic
+
+For an irreducible H, write A=H without its final maximum and define the weighted parent mixture C_H=(B_H-B_A)/z. A second exact scan checks that C_H itself is ULC at degree n-2 for every irreducible H through order 13: 2,789,008 adjacent inequalities, zero failures. This is a useful inductive subproblem because B_H=A+zC_H, and both A and C_H then have the degree expected by the one-step recurrence.
+
+A tempting stronger compatibility shortcut is false. The coefficient ratio c_j/a_j (where a_j=[z^j]B_A and c_j=[z^j]C_H) need not be nonincreasing. Already at n=8, H=(1,1,1,2,2,4,4,4) gives
+A=(1,36,156,212,77,6), C_H=(20,355,1002,885,274,24);
+the last ratio rises from 274/77 to 24/6. Thus a proof cannot rely on global monotonicity of C_H/A. The exact diagnostic is included in the scan script.
+
 ## Sharp observed irreducible margin
 
 Among tested triples with b_(d-1)b_d b_(d+1)>0, the minimum integer ULC slack among irreducible states is:
