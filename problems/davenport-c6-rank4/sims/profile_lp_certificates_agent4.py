@@ -135,6 +135,11 @@ def verify_affine_combo(item):
         if g not in C:
             assert sum(c for P, c in terms if g in P) == d2.get(g, 0), (C, g)
     for w in range(16):
+        H = [g for g in range(4, 16) if hit(w, g)]
+        affine_gap2 = sum(c * profile_gap(C, P, w) for P, c in terms)
+        fractional_gap2 = (2 * len(H) + 4 * sum(hit(w, g) for g in C)
+                           - 2 * sum(d2.get(g, 0) for g in H if g not in C))
+        assert affine_gap2 == fractional_gap2, (C, w, affine_gap2, fractional_gap2)
         bad = any(hit(w, g) for g in C) or (hit(w, singleton) and hit(w, five))
         if bad:
             assert sum(c for P, c in terms if profile_gap(C, P, w) == 0) == 0, (C, w)
