@@ -5,16 +5,34 @@ on:
       - ci/agent17
     paths:
       - problems/wowii-395a-2domination-mode-matching/sims/hub_amplification_agent17.py
+      - problems/wowii-395a-2domination-mode-matching/sims/HubAmplification17.lean
       - .github/workflows/agent17-wowii395a-hub-amplification.yml
 permissions:
   contents: read
 jobs:
   exact-rooted-core:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-      - name: Verify rooted core and amplified family
-        run: python problems/wowii-395a-2domination-mode-matching/sims/hub_amplification_agent17.py
+          persist-credentials: false
+          sparse-checkout: problems/wowii-395a-2domination-mode-matching/sims/
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Verify pinned Lean source and exact finite certificates
+        run: |
+          lean --version
+          cd problems/wowii-395a-2domination-mode-matching/sims/
+          test "$(sha256sum HubAmplification17.lean | cut -d ' ' -f 1)" = 331f772e47d4aa1617ea259234ef0439b0bb265f35c29854e289f067ad3834fd
+          lean --trust=0 -DwarningAsError=true HubAmplification17.lean
+      - name: Run exact rooted-core and hub-family regression
+        run: python3 problems/wowii-395a-2domination-mode-matching/sims/hub_amplification_agent17.py
