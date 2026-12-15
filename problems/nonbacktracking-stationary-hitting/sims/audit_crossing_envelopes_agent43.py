@@ -1,0 +1,94 @@
+"""Exact finite checks of the A87 crossing-edge resistance envelopes."""
+from fractions import Fraction as F
+import random
+from audit_two_port_transport_agent43 import inverse, grounded_laplacian, lap_inv, connected
+
+def hh_graph(degrees,rng):
+    n=len(degrees);rem=list(degrees);edges=[]
+    while True:
+        live=[i for i,x in enumerate(rem) if x>0]
+        if not live:return edges
+        v=max(live,key=lambda i:(rem[i],rng.random()));q=rem[v];rem[v]=0
+        choices=sorted((i for i in range(n) if i!=v and rem[i]>0),
+                       key=lambda i:(-rem[i],rng.random()))
+        if q>len(choices):return None
+        for u in choices[:q]:
+            rem[u]-=1
+            if rem[u]<0:return None
+            edges.append(tuple(sorted((u,v))))
+
+def bipartite(dl,dr,rng):
+    if sum(dl)!=sum(dr):return None
+    if not all(sum(sorted(dl,reverse=True)[:k])<=sum(min(k,x) for x in dr)
+               for k in range(1,len(dl)+1)):return None
+    rem=list(dr);out=[]
+    for u in sorted(range(len(dl)),key=lambda i:(-dl[i],rng.random())):
+        choices=sorted(range(len(dr)),key=lambda j:(-rem[j],rng.random()))
+        if dl[u]>sum(x>0 for x in rem):return None
+        for j in [j for j in choices if rem[j]>0][:dl[u]]:
+            rem[j]-=1;out.append((u,j))
+    return out if not any(rem) else None
+
+def composition(total,n,rng):
+    a=[0]*n
+    for _ in range(total):a[rng.randrange(n)]+=1
+    return a
+
+def trial(rng,K,k):
+    ma,mb=9,11;b0=rng.randrange(min(k-1,K)+1);t=k-b0
+    ba=composition(K-b0,ma,rng);bb=composition(K,mb,rng)
+    flags=[0]*ma
+    for i in rng.sample(range(ma),t):flags[i]=1
+    da=[8-ba[i]-flags[i] for i in range(ma)];db=[8-x for x in bb]
+    if min(da+db)<0:return None
+    ea=hh_graph(da,rng);eb=hh_graph(db,rng)
+    if ea is None or eb is None or not connected(ma,ea) or not connected(mb,eb):return None
+    cross=bipartite([b0]+ba,bb,rng)
+    if cross is None:return None
+    A=ea+[(i,ma) for i,f in enumerate(flags) if f]
+    B=[(ma+1+u,ma+1+v) for u,v in eb]
+    X=[(ma if u==ma else u,ma+1+v) for u,v in cross]
+    edges=A+B+X;n=ma+1+mb;root=ma
+    if not connected(n,edges):return None
+    deg=[0]*n
+    for u,v in edges:deg[u]+=1;deg[v]+=1
+    if deg[root]!=k or any(deg[i]!=8 for i in range(n) if i!=root):return None
+    L,vs,ix=grounded_laplacian(n,edges,root);G0=inverse(L)
+    G=[[F(0)]*n for _ in range(n)]
+    for u in vs:
+        for v in vs:G[u][v]=G0[ix[u]][ix[v]]
+    GA=lap_inv(ma+1,A,root);GB=lap_inv(mb,B,0)
+    bA=ba+[b0]
+    def local_energy(G,b,port):
+        xi=[F(i==port)-F(x,K) for i,x in enumerate(b)]
+        return sum((xi[i]*G[i][j]*xi[j] for i in range(len(b))
+                    for j in range(len(b))),F(0))
+    for u,v in X:
+        bu=b0 if u==root else ba[u];du=k if u==root else 8
+        bv=bb[v-(ma+1)]
+        eloA=(1-F(bu,K))**2/(F(du)+bu-F(2*bu*bu,K))
+        eloB=(1-F(bv,K))**2/(F(8)+bv-F(2*bv*bv,K))
+        lower=F(1,K)+eloA+eloB
+        actual=G[u][u]+G[v][v]-2*G[u][v]
+        if actual<lower:return ("lower",K,k,(u,v),actual,lower)
+        EA=local_energy(GA,bA,u);EB=local_energy(GB,bb,v-(ma+1))
+        H=F(1,K-1)+F(K*K,(K-1)**2)*(EA+EB)
+        upper=H/(1+H)
+        if actual>upper:return ("upper",K,k,(u,v),actual,upper)
+    return True
+
+def main():
+    rng=random.Random(434343);counts={};repeated=0
+    for K in (4,6):
+      for k in (2,4,6):
+        valid=attempts=0
+        while valid<50 and attempts<20000:
+            attempts+=1;r=trial(rng,K,k)
+            if r is None:continue
+            if r is not True:raise AssertionError(r)
+            valid+=1
+        assert valid==50,(K,k,valid,attempts)
+        counts[(K,k)]=valid
+    print("CROSSING_ENVELOPES",counts,"exact full-graph checks PASS",flush=True)
+
+if __name__=="__main__":main()

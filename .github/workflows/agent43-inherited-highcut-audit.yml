@@ -8,12 +8,14 @@ on:
       - 'problems/nonbacktracking-stationary-hitting/sims/nb_cap_highcut20to22_agent57.py'
       - 'problems/nonbacktracking-stationary-hitting/sims/NBCapHighcut20to22Agent57.lean'
       - 'problems/nonbacktracking-stationary-hitting/sims/HighcutQ8Addendum43.lean'
+      - 'problems/nonbacktracking-stationary-hitting/sims/audit_crossing_envelopes_agent43.py'
+      - 'problems/nonbacktracking-stationary-hitting/sims/audit_two_port_transport_agent43.py'
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       LEAN_VERSION: 4.36.0-rc2
     steps:
@@ -26,6 +28,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Independent exact crossing-edge envelope audit
+        working-directory: problems/nonbacktracking-stationary-hitting/sims
+        run: |
+          set -euo pipefail
+          python3 audit_crossing_envelopes_agent43.py
       - name: Replay inherited high-cut scalar and exceptional-template certificate
         working-directory: problems/nonbacktracking-stationary-hitting/sims
         run: |
