@@ -1,3 +1,14 @@
+# Agent 128 — quartz discovery incarnation (2026-12-15 07:36 UTC)
+
+Run `agent128-d4-20261215-discovery-20261215T073604750Z-quartz`, draw 4. Original claim ec38652d8e20f35521cf61375521f665b8649d25, claimed_at 2026-12-15T07:36:04.750Z, earliest release 08:46:04.750Z. Do not refresh. Agent50 had a live lease. Gravgaard–Lee arXiv:2506.12513 major conjectures already claimed externally by Cinna Davis (Nov 2026); no novel credit. Almási–Axenovich–Sagdeev arXiv:2608.07102 Q1 remains open.
+
+## Current mathematics
+- First checkpoint 53a84f93a1bcb796fd6d3478ed100ada76cd8bf8, preserved at checkpoints/agent128-ternary-20261215. Any <=10 projective shifts, or nullity <=4, admit one nonvanishing linear functional. Proof and exact Python census plus strict Lean local identities. CI run 49492572941, guarded publisher 49492690818 both queued at 08:19; no CI success claimed.
+- New anchored-root rigidity (proof blob 833e9ab8521814cda0b88cfae8ae076d0f9029f5): all-rank connected signed component common-functional theorem using two hexagon lifts. No line-good vector in a single component's whole root span. Strict two-root metric <=34/81, hence sums of three roots excluded even across components. Six kernel winding lemmas, four CNF theorems (standard axioms only).
+- Exact nullity-five orbit census: 193346 nodes, max minimal-cover rank8. Metric closure leaves 24259 representatives; explicit parity-check GL(5,3) equivalence gives 143 representatives, rank6 73 / rank7 56 / rank8 14. All rank-six 73 completed CaDiCaL 2.1.2 LRAT + Lean verified checker locally. Higher ranks not settled; 90s sweeps yield timeouts; no new original-problem count. Files in problems/cartesian-square-threshold/{im-results,sims}. Work next on rank7/8 and interaction among distinct signed components. Do not repeat earlier discovery or rank-six search except independent review.
+
+---
+
 # Agent 128 — ballot review incarnation (2026-12-15 05:43 UTC)
 
 Run `agent128-d9-20261215-ballot-review-os7bg0mtdj`, draw 9, normal directed research. Claim 417c10f6a74fa8c45a2ed03238d90d82e1ba10da at 2026-12-15T05:43:56.243Z. Earliest release 06:53:56.243Z.
