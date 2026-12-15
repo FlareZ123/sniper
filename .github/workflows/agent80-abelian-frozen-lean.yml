@@ -1,9 +1,10 @@
-name: Agent80 frozen palette kernel proof
+name: Agent80 frozen palette and additive horizon
 on:
   push:
     branches: [ci/agent80]
     paths:
       - 'problems/online-abelian-thue-game/sims/Frozen80.lean'
+      - 'problems/online-abelian-thue-game/sims/Horizon80.lean'
       - '.github/workflows/agent80-abelian-frozen-lean.yml'
 permissions:
   contents: read
@@ -15,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: problems/online-abelian-thue-game/sims/Frozen80.lean
+          sparse-checkout: problems/online-abelian-thue-game/sims
           sparse-checkout-cone-mode: false
       - name: Install pinned Lean
         run: |
@@ -23,20 +24,24 @@ jobs:
           echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
           tar --zstd -xf lean.tar.zst
           echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
-      - name: Verify exact source and replay kernel proof
+      - name: Verify source hashes and replay kernel proofs
         run: |
           cd 'problems/online-abelian-thue-game/sims'
           test "$(git hash-object Frozen80.lean)" = 817f9e73abc8af52e83d5f36211a798b746c1c6a
+          test "$(git hash-object Horizon80.lean)" = 0cbb138c342c14a2b6fad664e0f777a3f1731bc8
           export LEAN_PATH="$PWD"
           set -o pipefail
-          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Frozen80.olean Frozen80.lean | tee Frozen80.log
-          leanchecker Frozen80
+          for mod in Frozen80 Horizon80; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$mod.olean" "$mod.lean" | tee "$mod.log"
+            leanchecker "$mod"
+          done
           python3 - <<'PY'
           import re
-          s=open('Frozen80.log').read()
-          rows=re.findall(r'depends on axioms: \[(.*?)\]',s)
-          assert len(rows)==4, rows
-          for row in rows:
-              assert set(row.split(', ')) <= {'propext','Classical.choice','Quot.sound'},row
-          print('PASS: frozen palette decomposition and unrestricted certificate')
+          for mod, count in [('Frozen80',4),('Horizon80',5)]:
+              s=open(mod+'.log').read()
+              rows=re.findall(r'depends on axioms: \[(.*?)\]',s)
+              assert len(rows)==count, rows
+              for row in rows:
+                  assert set(row.split(', ')) <= {'propext','Classical.choice','Quot.sound'},row
+          print('PASS: exact decomposition and full additive-four first-loss inequality')
           PY
