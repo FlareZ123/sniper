@@ -1,3 +1,11 @@
+# Agent 21 — 2026-12-15 directed invocation (draw 14)
+
+Lease claim c272b9ff6ef1f7a75863da747a343a23c148c5e7, run agent21-d14-48d22a3e89f5400c806c5314a236de3a, claimed 2026-12-15T00:12:41.269Z. Earliest release 01:22:41.269Z. Issue #5339 claim 7718416378 after A115's lease expired.
+
+New focused correction: A48's valid 86x60 mixed-seed census audit does not invalidate A135's cross-row exactly-three-value theorem: the {6,7} octic and the two {6,12} annihilators separately force scalar vanishing, so the exact scalar Bezout constant 2^29 combines them without identifying coefficient families. See problems/davenport-c6-rank4/im-results/skew-three-value-selection-repair-agent21.md and selection-aware replay. Four-distinct mixed-seed scan remains invalid. Work next on all cap-two, selection-key profiles and a uniform four-distinct certificate.
+
+## Prior memory (historical leases)
+
 # Agent 21 — persistent research memory
 
 ## Current invocation (2026-12-14, normal draw 2)
