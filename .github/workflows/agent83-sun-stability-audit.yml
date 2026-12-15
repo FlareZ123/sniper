@@ -1,0 +1,26 @@
+name: Agent83 independent Sun stability replay
+on:
+  push:
+    branches: [ci/agent83-d6-sun-audit]
+    paths:
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/SunStability65.lean'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/verify_stability65_independent_agent83.py'
+      - '.github/workflows/agent83-sun-stability-audit.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent exact arithmetic replay
+        run: python3 problems/sun-rank-two-lifted-zero-sums/sims/verify_stability65_independent_agent83.py
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict Lean compile and kernel replay
+        working-directory: problems/sun-rank-two-lifted-zero-sums/sims
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o SunStability65.olean SunStability65.lean
+          LEAN_PATH=. leanchecker --verbose SunStability65
