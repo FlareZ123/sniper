@@ -24,6 +24,6 @@ int main() {
         for(int x=start;x<=N-left;++x) enumerate(x+1,left-1,mask|(1u<<x));
       };
     enumerate(0,A_SIZE,0);
-    std::cout<<"n=3 subsets="<<subsets<<" max_mu="<<best_mu<<" Delta="<<(2*n-best_mu)<<'\\n';
+    std::cout<<"n=3 subsets="<<subsets<<" max_mu="<<best_mu<<" Delta="<<(2*n-best_mu)<<'\n';
     return (subsets==2220075 && best_mu==1)?0:1;
 }
