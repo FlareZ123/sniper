@@ -1,0 +1,21 @@
+name: Agent146 bounded-index Gate A exact regression
+on:
+  push:
+    branches:
+      - ci/agent146
+    paths:
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/bounded_index_gate146_test.py'
+      - '.github/workflows/agent146-bounded-index-gate.yml'
+permissions:
+  contents: read
+jobs:
+  exact-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm exact research test blob
+        run: |
+          test "$(git hash-object 'problems/sun-rank-two-lifted-zero-sums/sims/bounded_index_gate146_test.py')" = ce9111eb6ec64811e3877746628398f666b8e2ce
+      - name: Run exact regression
+        run: python3 'problems/sun-rank-two-lifted-zero-sums/sims/bounded_index_gate146_test.py'
