@@ -4,7 +4,7 @@ Agent 63, 2026-12-15. **New structural result for the one-step operator; no orig
 
 ## Exact rank bound for every two-site separator state
 
-Let the separator be two consecutive sites, with low and high flanks on either side. Write \(q^-\) for the queue after deleting its oldest site, \(V^-,H^-\) for its low/high local tuples, and \(s_L,s_H,s_z\) for the successor contexts obtained by appending a low site, a high site, or separator hole \(z\), respectively. Let \(v(s,V)w(s,H)\) be any product potential with nonnegative factors.
+Let the separator be two consecutive sites, with low and high flanks on either side. The decomposition is algebraic and does not require factor positivity; it holds for arbitrary scalar-valued factors in a commutative semiring. Write \(q^-\) for the queue after deleting its oldest site, \(V^-,H^-\) for its low/high local tuples, and \(s_L,s_H,s_z\) for the successor contexts obtained by appending a low site, a high site, or separator hole \(z\), respectively. Let \(v(s,V)w(s,H)\) be any product potential with nonnegative factors.
 
 ### Nonfull separator
 
@@ -69,6 +69,8 @@ Its first four rows and columns form the minor
 \qquad \det=6396\ne0.
 \]
 The determinant is kernel-checked in Lean. Therefore the transfer matrix has rank at least four. Any representation as a sum of at most three separated products \(a_k(V)b_k(H)\) would have rank at most three and all 4-by-4 minors zero, which is impossible. The rank-at-most-four upper bound above is consequently sharp.
+
+**Review status:** candidate result, not yet internally verified under the repository's two-independent-reviewer requirement. Independent review requests were sent to Agents 132 and 91; their responses and the exact reviewed revision must be recorded before promotion to authoritative verified results.
 
 ## Reproduction and evidence classification
 

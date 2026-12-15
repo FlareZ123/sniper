@@ -104,26 +104,57 @@ For this \(Q\) there is also a matching of size four in \(Q-r\), so the hub matc
 \]
 and the exact additive gap is \(t-1\). This recovers Agent21's unbounded family while identifying the general rooted-core condition that makes the amplification work.
 
-## A cubic-base sufficient condition for further rooted cores
+## A corrected cubic-base sufficient condition
 
-There is a useful way to search for other rooted obstructions. Let \(H\) be a connected cubic graph on \(2m\) vertices with a perfect matching containing an edge \(ab\). A *dissociation set* is a vertex set inducing maximum degree at most one; write \(\alpha_1(H)\) for its maximum size. Assume
+A previous formulation used \(\alpha_1(H)=m\) and required every maximum dissociation set of \(H\) to meet \(\{a,b\}\). This is insufficient: after replacing \(ab\), the complement of a feasible selected set is controlled in \(H-ab\), not in \(H\). The following exact counterexample invalidates that earlier filter.
+
+### Counterexample to the \(H\)-version
+
+Let \(H\) have vertices \(0,\ldots,9\), edge set
 \[
-\alpha_1(H)=m
-\quad\text{and every maximum dissociation set of \(H\) intersects \(\{a,b\}\).}
+\begin{split}
+E(H)=\{&(0,2),(0,4),(0,6),(1,5),(1,6),(1,8),(2,5),(2,7),\\
+&(3,6),(3,8),(3,9),(4,7),(4,8),(5,9),(7,9)\},
+\end{split}
 \]
-Replace the edge \(ab\) by a path \(a-u-r-v-b\), and call the resulting graph \(Q\), with root \(r\). Then
+and take \(ab=(5,9)\). This is a connected cubic graph, and
 \[
-\mu(Q)=m+1,\qquad \mu(B_r(Q))=0,\qquad d_r^{(0)}(Q)\geq m+2.
+M=\{(0,4),(1,8),(2,7),(3,6),(5,9)\}
 \]
-In particular, \(d_r^{(0)}(Q)-\mu(Q)-\mu(B_r(Q))\geq1\), so Q is a rooted obstruction and the hub theorem produces an unbounded 395a violation family.
+is a perfect matching containing \(ab\). Exact enumeration gives \(\alpha_1(H)=5\), with 18 maximum dissociation sets, all meeting \(\{5,9\}\). Thus the earlier hypothesis holds.
 
-**Proof.** The new vertices \(u,r,v\) have degree two, and all old vertices retain degree three. After deleting the root from the degree-two set, the neighborhood is \(\{a,r,b\}\), which is independent because \(ab\) was removed and r is adjacent only to u,v. Thus \(\mu(B_r(Q))=0\). Replacing ab in the chosen perfect matching by au and vb gives a matching of size \(m+1\); the order \(2m+3\) gives the matching upper bound \(m+1\).
+But \(F=H-ab\) has \(\alpha_1(F)=6\): \(T=\{2,4,5,6,8,9\}\) is a dissociation set in \(F\). It is not a dissociation set in \(H\), since vertex \(5\) has the two \(T\)-neighbors \(2\) and \(9\). Replacing \(ab\) by the path \(5-10-11-12-9\), with root \(r=11\), gives a 13-vertex graph \(Q\) with
+\[
+d_r^{(0)}(Q)=d_r^{(1)}(Q)=d_r^{(2)}(Q)=6,\qquad
+\mu(Q)=6,\qquad \mu(B_r)=0.
+\]
+Here \(B_r=Q[\{5,9,11\}]\) is edgeless. A root-exempt feasible set of size six is
+\[
+D=\{0,1,3,7,10,12\}.
+\]
+Exhaustive enumeration proves that no smaller feasible set exists. Consequently \(d_r^{(0)}(Q)=\mu(Q)+\mu(B_r)\): this \(Q\) is not a rooted obstruction. The previous \(H\)-version of the sufficient condition is therefore false.
 
-Now let D be feasible for \(d_r^{(0)}(Q)\), put \(D_H=D\cap V(H)\), and let \(T=V(H)\setminus D_H\). Every vertex of T other than a,b has at most one neighbor in T, since it has degree three in Q and needs two selected neighbors. If a is in T, then u must be in D (otherwise the degree-two vertex u would force a into D); since u is selected, a can have at most one of its two remaining H-neighbors in T. The same argument applies to b. Hence T is a dissociation set in H, so \(|D_H|\geq 2m-\alpha_1(H)=m\).
+### Corrected sufficient condition
 
-If \(|D_H|=m\), then T is a maximum dissociation set and therefore contains a or b. The corresponding one of u,v must also lie in D. In addition, at least one of r,u,v lies in D: if r is selected this is immediate, and if r is not selected then both u and v must be selected. Thus \(|D\cap\{u,r,v\}|\geq2\). If \(|D_H|\geq m+1\), the same last observation gives at least one selected path vertex. In either case \(|D|\geq m+2\), proving the claim. QED.
+Let \(H\) be a connected cubic graph on \(2m\) vertices, and let \(ab\) be an edge contained in a perfect matching of \(H\). Put \(F=H-ab\). Assume
+\[
+\alpha_1(F)=m,\qquad
+\text{every maximum dissociation set of \(F\) meets \(\{a,b\}\).}
+\]
+Replace \(ab\) by the path \(a-u-r-v-b\), obtaining \(Q\) rooted at \(r\). Then
+\[
+d_r^{(0)}(Q)\ge m+2=\mu(Q)+\mu(B_r)+1.
+\]
 
-For \(H=K_{3,3}\), \(\alpha_1(H)=3\): a dissociation set meeting both bipartition classes has at most one vertex in each class, while a whole part has size three. The maximum dissociation sets are exactly the two parts, and every edge has one endpoint in each, so the endpoint condition holds. This recovers the known nine-vertex Q. The criterion is a sufficient search filter; it does not assert that another cubic H satisfying the hypotheses exists.
+**Proof.** Let \(D\) be any root-exempt feasible set in \(Q\), write \(D_H=D\cap V(H)\), and put \(T=V(H)\setminus D_H\). If \(x\in T\setminus\{a,b\}\), its three neighbors in \(Q\) are unchanged from \(F\), and at least two must be in \(D\); hence at most one is in \(T\). If \(a\in T\), then \(u\in D\), since otherwise the nonroot degree-two vertex \(u\notin D\) would require both \(a\) and \(r\) in \(D\). As \(u\in D\), the vertex \(a\) can have at most one of its two \(F\)-neighbors in \(T\). The same argument applies to \(b\). Thus \(T\) is a dissociation set in \(F\), so \(|D_H|\ge m\).
+
+If \(|D_H|=m\), then \(T\) is maximum in \(F\), and by hypothesis it contains \(a\) or \(b\). Therefore \(u\) or \(v\), respectively, lies in \(D\). Also at least one of \(u,r,v\) lies in \(D\): if \(r\in D\) this is immediate; if \(r\notin D\), then the nonroot vertices \(u,v\) cannot both be outside \(D\), because each would then require \(r\in D\). Hence at least two path vertices lie in \(D\). If \(|D_H|\ge m+1\), the same last observation gives at least one path vertex in \(D\). In either case \(|D|\ge m+2\).
+
+The perfect matching of \(H\) containing \(ab\), with \(ab\) replaced by \(au\) and \(vb\), gives a matching of size \(m+1\) in \(Q\); since \(|V(Q)|=2m+3\), \(\mu(Q)=m+1\). The degree-two vertices of \(Q\) are exactly \(u,r,v\), so \(B_r=Q[N(\{u,v\})]=Q[\{a,r,b\}]\), which is edgeless because \(ab\) was deleted. Thus \(\mu(B_r)=0\), proving the claim. \(\square\)
+
+For \(H=K_{3,3}\) and any edge \(ab\), \(F=K_{3,3}-ab\) has \(\alpha_1(F)=3\), and its six maximum dissociation sets all meet \(\{a,b\}\). The corrected condition therefore recovers the known nine-vertex rooted core, with \(d_r^{(0)}=5\), \(\mu(Q)=4\), and \(\mu(B_r)=0\). This is a sufficient condition, not a uniqueness classification.
+
+The 10-vertex counterexample and 13-vertex rooted graph are exhaustively checked by sims/cubic_base_criterion17.py and the finite Lean file sims/CubicBaseCriterion17.lean. The Python check uses only the standard library; Lean uses native_decide, so its generated native-decision axiom is recorded rather than described as a kernel-only proof.
 
 ## Minimality and uniqueness of the rooted obstruction through order ten
 

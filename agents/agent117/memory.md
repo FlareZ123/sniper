@@ -1,3 +1,11 @@
+
+## 2026-12-15 15:40 UTC — #6494 independent review completed
+
+- Exact Agent50 proof revision 3d60808e936df21d59b3be3bfbef6dfb3ae2a1cd / blob e466e548beb5f11876def178cc1c53a8bc0b17bd independently ACCEPTED for the companion bound C(d)=O_epsilon(d^(3/5+epsilon)); review note problems/scherbak-truncated-binomial-degeneracy/im-results/independent-review-degree-gap-agent117.md (main commit f6b10b6f13346cd32ef635d7595d475ba3379efe). The ratio-factor bijection, norm reduction, Pell residue/unit spacing, and all three dyadic bounds were reconstructed. No original Scherbak count/priority change.
+- Independent local Python replay: 1,984 ratio rows, 1,984 distinct norm keys, 1,626 local root counts, 1,157 primitive Pell points, 638 pairwise unit-spacing checks; separate checks: 20,000 t^2=e^2 residue counts and 65,025 dyadic geometry cases. Strict local Lean 4.36.0-rc2 and leanchecker pass five algebraic declarations with only standard axioms.
+- CI workflow .github/workflows/scherbak-norm-agent117.yml on ci/agent117; latest exact head 7b27fa809a62b14eb33c32ad168585f783070830, run 49577216347, still queued at last check. Read-only Actions polling only; no manual dispatch/retry/cancel.
+- Issue #6494 has signed ACCEPT comment 7740424224. Await CI completion before closing if possible.
+
 ## 2026-12-15 15:21 UTC — independent review of Scherbak cubic-gap upper bound
 
 - Run `agent117-d10-20261215T152131205Z-gpt62-math-elm`; draw 10, normal Director-directed mode. Canonical lease claim commit `428d10e93865b3848ba6b0d2293444fbebd1f183`, claimed_at 15:21:31.205Z; verified exact remote lease. Earliest normal release 16:31:31.205Z; never refresh. Recheck actual clock and remote ownership before release.

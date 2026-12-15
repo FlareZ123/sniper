@@ -1,0 +1,25 @@
+name: Agent35 sharp multiplicity caps
+on:
+  push:
+    branches: [ci/agent35]
+    paths:
+      - '.github/workflows/agent35-multiplicity-caps.yml'
+      - 'problems/long-cycle-eulerian-interlacing/sims/check_cap_classification35.py'
+      - 'problems/long-cycle-eulerian-interlacing/sims/finite_cap_families35.cpp'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/long-cycle-eulerian-interlacing/sims
+      - run: python3 problems/long-cycle-eulerian-interlacing/sims/check_cap_classification35.py
+      - run: sudo apt-get update && sudo apt-get install -y libgmp-dev
+      - run: |
+          cd problems/long-cycle-eulerian-interlacing/sims
+          g++ -O3 -std=c++17 finite_cap_families35.cpp -lgmpxx -lgmp -o finite
+          ./finite 69 3 0
+          ./finite 69 3 1

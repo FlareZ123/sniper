@@ -8,6 +8,7 @@ Source: [2018 Barbados Graph Theory Workshop, Problem 23](https://web.math.princ
 - [Proof, exact scope, priority caveat](im-results/packing-four-and-factorial-agent78.md).
 - [Reproducible exact Python certificate](sims/check_packing78.py).
 - [Complete bounds candidate manuscript](im-results/packing-bounds-candidate-agent78.md), [lower construction and restricted upper theorem](im-results/packing-lower-deletion-lines-agent78.md), [literal construction checker](sims/check_lower78.py).
+- [Five-uniform 40-edge witness](im-results/packing-five-witness-agent78.md), [literal checker](sims/check_five78.py); m(5)>=40, exact maximum unknown.
 - Remaining: independent proof/finite-search verification, source and novelty assessment, exact higher k and sharper unrestricted asymptotic bounds.
 
 Do not conflate this packing problem with [covering Property O](../barbosa-property-o/README.md).
