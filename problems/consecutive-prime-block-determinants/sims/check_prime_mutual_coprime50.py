@@ -36,6 +36,11 @@ def main():
         assert (1 << (h//2)) < 2*h*h-h-2
     print("small-gap exclusions: 6, 10, 14, 18")
 
+    # At h=22, k=1 makes q=45 composite and k=2 makes p=45 composite.
+    # Thus k>=3, and the same lower bound exceeds 2^(22/2)=2048.
+    assert (1 + 3*(22-2))*(1 + 4*22) - 1 > (1 << 11)
+    print("prime-gap exclusion: h=22")
+
 
 if __name__ == "__main__":
     main()
