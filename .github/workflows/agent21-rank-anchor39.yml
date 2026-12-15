@@ -1,0 +1,18 @@
+name: Agent21 WOWII 384b rank-anchor z39 exact certificate
+on:
+  push:
+    branches:
+      - ci/agent21
+    paths:
+      - 'problems/wowii-384b-distinct-triangle-counts/sims/check_rank_anchor39.py'
+      - '.github/workflows/agent21-rank-anchor39.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact rational verification
+        run: python3 problems/wowii-384b-distinct-triangle-counts/sims/check_rank_anchor39.py
