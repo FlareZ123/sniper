@@ -39,3 +39,5 @@ jobs:
         run: python -B problems/xie-feng-xu-cotree-cube-unimodality/sims/subdivided_star_shift_verify23.py
       - name: Kernel-check shifted subdivided-star arithmetic core
         run: lean --trust=0 -DwarningAsError=true problems/xie-feng-xu-cotree-cube-unimodality/sims/SubdividedStar23.lean
+      - name: Replay prime H-free family module and forest bounds
+        run: python -B scripts/test_prime_host_boundary_agent115.py
