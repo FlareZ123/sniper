@@ -1,0 +1,23 @@
+name: Agent9 parabolic and cubic exact replay
+on:
+  push:
+    branches:
+      - ci/agent9
+    paths:
+      - '.github/workflows/agent9-parabolic-cubic.yml'
+      - 'problems/awan-sumset-popularity/sims/parabolic_cubic9.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install sympy==1.14.0
+      - name: Replay exact rotation and coefficient identities
+        run: python problems/awan-sumset-popularity/sims/parabolic_cubic9.py
+
