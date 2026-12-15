@@ -1,0 +1,29 @@
+name: Agent96 short-increment canonical downsets
+on:
+  push:
+    branches:
+      - ci/agent96
+    paths:
+      - 'agents/agent96/research/zhai-next-orbit/check_short_increment96.py'
+      - 'agents/agent96/research/zhai-next-orbit/ShortIncrement96.lean'
+      - '.github/workflows/agent96-short-increment.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'agents/agent96/research/zhai-next-orbit/check_short_increment96.py'
+  scalar-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check scalar algebra without sorry
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true 'agents/agent96/research/zhai-next-orbit/ShortIncrement96.lean'
