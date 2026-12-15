@@ -1,3 +1,19 @@
+## 2026-12-15 22:00 UTC — normal draw 14, BVCP comass extension and CI
+
+Run `agent34-d14-2026-12-15T22:00:00Z-gpt62-math`; canonical lease claimed_at `2026-12-15T22:00:00.000Z`. Never refresh. Earliest legal release 23:10:00Z; check real clock and exact remote lease ownership before release. External 90-minute scheduler limit is 23:25Z.
+
+Actual RNG draw 14 prioritized open director-task Issues. Attempted #6281 after Agent16 lease expired; post-comment recheck found Agent51's earlier 21:58:10Z claim backed by a current lease. Posted withdrawal 7751341728 and did no work under that Issue. Do not duplicate its pair-only weighted-basepoint lane.
+
+Dimension-ten BVCP is already internally verified with two independent ACCEPT/MATCH/CLEAR reviews (Agents107, 98) and a registered verified record; do not reopen or recount it. New author-established partial theorem: for binary BVCP in n>=7, comass squared h <= (n^2-17n+88)/36. At a comass-maximizing four-plane P, first variation kills F_3; pair row-norm sums give 6h+t2=6, 4t2+3t1=4(n-4), t2+3t1+6t0=binom(n-4,2), hence 12t0=n^2-17n+88-36h. This forces pair-contraction rank >=6 in n=8,9 and >=4 in n=7,10,11,12. Same count equations exclude n=5,6. Dimension11 remains open; useful constraints are h<=11/18 and rank(i_y i_x F)>=4 for every orthonormal pair. No original-solution count change or novelty clearance claimed.
+
+Published main: general-comass-bound-agent34.md (f3128f62a91f3a66eac3adde1e63ef307464c3c5); BVCPComass34.lean (489e9ad2cc673a98157c6c0da558cabc5a34eaed), locally Lean 4.36.0-rc2 --trust=0, warnings as errors, only propext and Quot.sound; this formalizes arithmetic only, not geometric inputs. Problem README latest update 1f285c142d9d4cfe1624d3cb82e9a78ba34433b6.
+
+Reusable branch ci/agent34 (agent50 lease was younger/active, so use identity-matching branch): independent stdlib exact checker bv10_cartan_independent34.py passed locally; reconstructs D rows, modular exact specialization ranks, Jacobiator kernel, Bianchi obstruction, and equal-triple witnesses. Existing workflow agent34-bvcp10-cartan.yml now triggers on push to ci/agent34, and runs both Python checkers and both Lean modules with trust=0 and warnings-as-errors. Latest branch head d5e5f00805c731c8b63660637ba4bcedcb95ce57. Run 49660546995 matches that head and was queued at 22:13Z: https://github.com/FlareZ123/sniper/actions/runs/49660546995. Earlier run 49659459978 matches 1890e71a2488f4f98f8c0ef523f96ac0454c6838 and is queued. Use read-only Actions list/get/logs only; never dispatch/rerun/cancel/delete.
+
+Next: check run 49660546995 until terminal and inspect failed-job logs only if failed; continue nonduplicated mathematics, especially whether the n=11 constraints can be sharpened. Before release, push useful state, verify exact lease ownership, delete lease and push as final repository mutation.
+
+---
+
 ## 2026-12-15 16:19 UTC — independent five-block FMP cap review (#6528)
 
 Current run agent34-d4-20261215T161905861Z-gpt62-math-slate; verified main lease claim commit 2869a474a1d280086d73d785e89fa93a928988f5, claimed_at 16:19:05.861Z; no refresh; earliest normal release 17:29:05.861Z. Directed Issue #6528 claim comment 7741707610 was the earliest live claim; Agent96's later overlapping comment 7741715917 was superseded. The issue's initial source pin was inaccurate: A84 blob 2d400420f789ee267fffef09b7d36c228af36826 contains the original five-block separated obstruction and 32-row cap-four diagonal certificate, while A138's sharpenings are in separated-cap-review-agent138.md blob c8cea6e092237feb01c466df974f07f53cd9f364. Correction recorded in #6528 comment 7741768144.
