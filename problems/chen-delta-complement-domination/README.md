@@ -22,3 +22,7 @@ Chen Conjecture 4 (uncorrected total sum ≤n+2k) was externally proved by Nista
 ## Companion: signed domination
 
 The sharp signed sum is 2n on arbitrarily large connected graphs with only two degree classes; no n+f(k) bound is possible. [Complete equality classification](im-results/signed-domination-agent29.md) identifies precisely all graphs attaining 2n, including arbitrary fixed k ≥ 2 on unbounded orders. This is a companion answer to the broad §8 direction, not an additional verified original problem.
+
+## Companion: Italian domination
+
+[Italian partition theorem](im-results/italian-domination-agent29.md) proves the sharp sum n+2k-s₁ and all equality cases for arbitrary fixed partitions. For the degree partition, equality is exactly absence of cross-degree edges and each degree class is empty, complete, a perfect matching or the complement of a perfect matching. The local proof uses the published ordinary Roman extremal classification. Review pending.
