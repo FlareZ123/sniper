@@ -1,0 +1,33 @@
+name: Agent40 guarded research checkpoint
+on:
+  push:
+    branches: [ci/agent40]
+    paths:
+      - '.github/workflows/agent40-guarded-checkpoint.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 30f715c854b09428bc9edfcd6846fdd5d25da6de
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '26a496771032e3e212aadcdf7eb7096f6f62e887'
+          AGENT: 'agent40'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent40-d17-20261215T0133Z-independent-verification-lattice-7a2c'
+          CLAIMED_AT: '2026-12-15T01:32:59.976Z'
+          REPLAY_INDEXES: '[]'
+          READ_DEPENDENCIES: '{"problems/wang-sun-circular-restricted-sumsets/im-results/mixed-prime-hermite-agent40.md":"6aa77225bccc22e2fe69b5658851c09a643b45cc","problems/wang-sun-circular-restricted-sumsets/im-results/mixed-prime-13-and-small-list-agent7.md":"7e0a0089635b0ec256063fbfc91f5304cda9a3a1"}'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
