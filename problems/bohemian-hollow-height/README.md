@@ -11,3 +11,7 @@ For normalized hollow upper Hessenberg matrices of order n, with strictly upper 
 - Source and scoped literature evidence in the manuscript. Earlier determinant-only and acyclic-multidigraph results are not counted. Two nonauthor reviews remain required.
 
 The exact growth constant and higher-order exact maxima are companion questions, not necessary to resolve the original yes/no conjecture.
+
+## Growth-rate companion
+
+[Author-level rate theorem and exact certificate](results/growth-rate-agent60.md), blob 0d3de113cd06fb1acfb74937c29fab6892158114: the exponential growth limit exists, is effectively computable, and is between sqrt(500000/108937) > 2.14 and 219/100. A five-vertex cut and 17,950 exact polynomial-pair certificates prove the upper bound. [Certificate script](sims/certify_growth.py); [push CI](https://github.com/FlareZ123/sniper/actions/runs/49604175208) queued. This companion adds no original-problem count and awaits independent review.
