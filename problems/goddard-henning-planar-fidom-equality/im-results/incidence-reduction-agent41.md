@@ -94,3 +94,19 @@ For the explicit uniform choice put ε=4^(−d)/8 and p=1/2−ε. Then p≥1/4, 
 For d=1, set p_*=(5−sqrt(17))/2, the positive solution of p=1−p−p(1−p)/2 in (0,1/2). By rational approximation and continuity of the bound, FIDOM≥1/p_*=(5+sqrt(17))/4. No irrational probabilities need be realized: for every rational approximation there is a finite rational multiset, and the defining supremum is at least their limiting ratio. This is purely analytic, with exact finite independence and coverage, not a numerically inferred inequality.
 
 Consequently, within the matching-pair class, any sequence of graphs without nested pairs whose FIDOM tends to 2 must have unbounded minimum witness-pair complexity: for every fixed d eventually at least one left vertex lacks a witness using at most d other pairs. The complement-neighborhood family above indeed has d=m−1. This is a partial structural gap theorem and does not settle planar instances with unbounded witnesses.
+
+## Sharp order-dependent gap for all pair-covered left sides
+
+The gap-collapse construction is actually extremal for a broad class, not merely a limiting example.
+
+**Theorem.** Let G=(X,Y;E) be finite simple bipartite, with n=|X|≥3, every right neighborhood of size at least two, and represented pairs covering X. Suppose there is no represented pair {x,u} with N(u)⊆N(x) or N(x)⊆N(u). Then
+
+    FIDOM(G) ≥ (2n−3)/(n−2) = 2+1/(n−2).
+
+In particular, for even n≥4 this is sharp, attained by the preceding matching-pair plus complements graph with m=n/2. Neither planarity, matching support, nor containment of a represented pair in every right neighborhood is needed for the lower bound.
+
+Proof. For every x∈X the omitted left set U=X minus {x} is a union of represented neighborhoods. Indeed, take u≠x. If some represented pair containing u avoids x, that pair covers u within U. Otherwise pair coverage forces {u,x} to be represented, and absence of a nested pair guarantees N(u) is not contained in N(x). A right neighbor of u not adjacent to x then covers u within U. This applies to every u, proving the assertion. Consequently each singleton chosen left set {x}, together with all right vertices whose neighborhoods avoid x, is an IDS. Also the entire left side is an IDS since right neighborhoods are nonempty.
+
+Take n−3 copies of the entire-left IDS and one copy of each of the n singleton-left IDSs. The multiset has length 2n−3. Each left vertex occurs n−2 times, and a right vertex with neighborhood of size k≥2 occurs exactly n−k≤n−2 times (and never in the entire-left set). This is an explicit feasible packing of capacity n−2 and proves the bound. For n=2, pair coverage and right degrees at least two force all right neighborhoods equal to X, so nested obstruction necessarily occurs. The even-order sharpness follows from the arbitrary-multiset upper certificate of the preceding exact family.
+
+This gives a direct constructive replacement for a duality-only strictness proof in the pair-covered case, and an exact best possible universal gap at every even left order. A sharper planar order-dependent or uniform bound remains open. This last result is analytic; the multiset counts and IDS extension follow immediately from the literal incidence semantics in IncidenceReduction41.lean, but no new formal theorem is claimed here.
