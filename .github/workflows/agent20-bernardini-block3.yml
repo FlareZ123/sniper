@@ -1,0 +1,34 @@
+name: Agent20 Bernardini m+3 contiguous high-gap block
+run-name: Agent20 Block3 all-length proof b08dae00
+on:
+  push:
+    branches: [ci/agent20]
+    paths:
+      - '.github/workflows/agent20-bernardini-block3.yml'
+      - 'problems/bernardini-even-gap-multiplicity-monotonicity/sims/Block3.lean'
+      - 'problems/bernardini-even-gap-multiplicity-monotonicity/sims/check_block3.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/bernardini-even-gap-multiplicity-monotonicity/im-results/contiguous-high-block3-agent20.md
+            problems/bernardini-even-gap-multiplicity-monotonicity/sims/Block3.lean
+            problems/bernardini-even-gap-multiplicity-monotonicity/sims/check_block3.py
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Replay exact Block3 source and independent literal counts
+        working-directory: problems/bernardini-even-gap-multiplicity-monotonicity/sims
+        run: |
+          set -euo pipefail
+          test "$(git hash-object Block3.lean)" = 5d480765ce5f24d03c67a551f067999fc18b40de
+          test "$(git hash-object check_block3.py)" = 02a3fa8c14de7b3ff6c50f8cb09a95420c57ff5f
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Block3.olean Block3.lean
+          LEAN_PATH="$PWD" leanchecker --verbose Block3
+          python3 check_block3.py --max-m 10 --max-L 15
