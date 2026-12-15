@@ -17,6 +17,14 @@ theorem septic_pairwise_coprime_frontier (g sigma overlap external : Int)
     (hLocal : g + sigma + 2*overlap <= 32 + external) :
     11 <= external := by omega
 
+-- If 3A_i+M_i=3A_j+M_j on a degree-c curve, with deg(A_i)=deg(A_j)=7c
+-- and deg(M_i)=deg(M_j)=4c, the positive part of A_i-A_j has degree
+-- at most 4c/3. Hence the common-zero divisor has degree at least 17c/3.
+theorem common_zero_degree_lower (c common excess : Nat)
+    (hdecomp : common + excess = 7*c)
+    (hexcess : 3*excess <= 4*c) :
+    17*c <= 3*common := by omega
+
 -- At a point of the normalization of an external component, basepoint
 -- freeness of four B_i implies at least one of their vanishing orders is 0.
 -- The six pairwise minima are then bounded by the sum of all four orders.
