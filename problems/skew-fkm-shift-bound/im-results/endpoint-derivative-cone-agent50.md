@@ -59,7 +59,7 @@ Thus every word obeys \((k+1)q_{k+1}\le(N-k)\rho q_k\). Summing with nonnegative
 \]
 This is stronger than coefficientwise nonnegativity and is an exact finite-dimensional cone separator whenever one inequality fails.
 
-For the frozen \(d=9,m=145,N=580\) polynomial, direct exact expansion of the transformed 4-by-4 determinant gives violations at cap \(C=146\) for precisely \(k=547,\ldots,579\); at cap \(C=147\), all 580 inequalities pass. This is a new, independent endpoint-coefficient certificate for the known cap lower bound \(C\ge147\), not a stronger lower bound. It complements the derivative obstruction and exposes a structured high-degree failure band.
+For the frozen \(d=9,m=145,N=580\) polynomial, direct exact expansion of the transformed 4-by-4 determinant gives violations at cap \(C=146\) for precisely \(k=547,\ldots,579\); at cap \(C=147\), all 580 inequalities pass. This is a new, independent endpoint-coefficient certificate for the known cap lower bound \(C\ge147\), not a stronger lower bound. It complements the derivative obstruction and exposes a structured high-degree failure band. At the last coefficient, the exact positive margin is \(580B_{580}-(146/147)B_{579}=1272459693185227138016170358206331188465121239570855779922791898127592503/134110432146385883894154387061581584005507359601325475358460636014500\). The checker asserts this rational exactly.
 
 ## 4. Exact finite check and honest limitation
 
