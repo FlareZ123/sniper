@@ -23,42 +23,46 @@ d_r(Q)=d_r^+(Q)=d.
 ## Theorem (hub amplification)
 
 Suppose
-\[
-d_r(Q)=d_r^+(Q)=d\geq \mu(Q)+\mu(B_r(Q))+1.
-\]
+\\[
+d_r(Q)\\geq \\mu(Q)+\\mu(B_r(Q))+1.
+\\]
 For integers t>=2 and L>t|V(Q)|+1, form G_{t,L} from t disjoint copies Q_1,...,Q_t of Q by adding a new hub h, joining h to each copy root r_i, and attaching L pendant leaves to h. Then
-\[
-\gamma_2(G_{t,L})=L+td,
-\qquad |M(G_{t,L})|=L,
-\]
+\\[
+\\gamma_2(G_{t,L})\\geq L+t d_r(Q),
+\\qquad |M(G_{t,L})|=L,
+\\]
 and
-\[
-\mu(G_{t,L}-A_\delta)\leq t\mu(Q)+1,
-\qquad
-\mu(G_{t,L}[N(A_2(G_{t,L}))])=t\mu(B_r(Q)).
-\]
+\\[
+\\mu(G_{t,L}-A_\\delta)\\leq t\\mu(Q)+1,
+\\qquad
+\\mu(G_{t,L}[N(A_2(G_{t,L}))])=t\\mu(B_r(Q)).
+\\]
 Consequently the excess over the WOWII 395a right-hand side is at least
-\[
-\gamma_2(G_{t,L})-
-\bigl(|M|+\mu(G-A_\delta)+\mu(G[N(A_2)])\bigr)
-\geq t\bigl(d-\mu(Q)-\mu(B_r(Q))\bigr)-1
-\geq t-1.
-\]
-Thus any rooted core satisfying the one-copy defect condition yields an unbounded additive violation, not merely a single counterexample.
+\\[
+\\gamma_2(G_{t,L})-
+\\bigl(|M|+\\mu(G-A_\\delta)+\\mu(G[N(A_2)])\\bigr)
+\\geq t\\bigl(d_r(Q)-\\mu(Q)-\\mu(B_r(Q))\\bigr)-1
+\\geq t-1.
+\\]
+Thus any rooted core satisfying the one-copy defect condition yields an unbounded additive violation, not merely a single counterexample. No upper-bound hypothesis on the root is needed for this disproof criterion.
+
+If, in addition, d_r^+(Q)=d_r(Q), then the domination lower bound is exact:
+\\[
+\\gamma_2(G_{t,L})=L+t d_r(Q).
+\\]
+Indeed, use a minimum root-selected set in each copy, together with all leaves; the hub is dominated by its leaves.
 
 ### Proof
 
 All L pendant leaves are forced into every 2-dominating set. Since Q has minimum degree at least two, the only degree-one vertices of G_{t,L} are these leaves. Every other degree class has multiplicity at most t|V(Q)|+1, so L>t|V(Q)|+1 makes the leaves the unique modal class and A_delta is exactly the leaf set.
 
-For the lower bound on gamma_2, restrict any global 2-dominating set to Q_i. Every vertex of Q_i other than r_i has no neighbor outside Q_i, so the restriction satisfies the defining condition for d_{r_i}(Q_i). It therefore contains at least d vertices in each copy. This argument is valid whether or not h is selected and whether or not r_i is selected. Hence gamma_2(G)>=L+td.
-
-For the upper bound, take a size-d set realizing d_r^+(Q) in each copy, together with all L leaves. Each root is selected; every other unselected core vertex has two selected neighbors within its own copy. If h is unselected, its L leaves already give it at least two selected neighbors. This is a 2-dominating set of size L+td, proving equality.
+For the lower bound on gamma_2, restrict any global 2-dominating set to Q_i. Every vertex of Q_i other than r_i has no neighbor outside Q_i, so the restriction satisfies the defining condition for d_{r_i}(Q_i). It therefore contains at least d_r(Q) vertices in each copy. This argument is valid whether or not h is selected and whether or not r_i is selected. Hence gamma_2(G)>=L+t d_r(Q).
 
 After deleting A_delta, the graph consists of the t copies of Q and the hub, with h incident only to the roots. A matching uses at most one hub edge, so its size is at most t mu(Q)+1.
 
-The root degree increases by one, from at least two to at least three. Every other vertex keeps its degree. Thus A_2(G) is exactly the disjoint union of the copies of A_2(Q)\{r}. No degree-two vertex is adjacent to h, because h is adjacent only to roots and roots are not degree two in G. Therefore h is absent from N_G(A_2(G)); the neighborhood-induced graph is the disjoint union of t copies of B_r(Q), proving the matching identity.
+The root degree increases by one, from at least two to at least three. Every other vertex keeps its degree. Thus A_2(G) is exactly the disjoint union of the copies of A_2(Q)\\{r}. No degree-two vertex is adjacent to h, because h is adjacent only to roots and roots are not degree two in G. Therefore h is absent from N_G(A_2(G)); the neighborhood-induced graph is the disjoint union of t copies of B_r(Q), proving the matching identity.
 
-Combining these identities and inequalities gives the claimed excess. QED.
+Combining these identities and inequalities gives the claimed excess. If d_r^+=d_r, the minimum root-selected sets give the matching upper bound L+t d_r(Q). QED.
 
 ## Exact rooted core from the 395a disproof
 
@@ -80,9 +84,9 @@ and the exact additive gap is t-1. This recovers Agent21's unbounded family whil
 
 ## Minimality of the nine-vertex rooted core
 
-The rooted criterion also has a useful converse consequence from the existing exact small-core classification. Suppose a connected minimum-degree-two rooted core Q with |Q|<=8 satisfied d_r(Q)=d_r^+(Q)>mu(Q)+mu(B_r(Q)). Attach L>|Q|+1 leaves directly to r (the one-copy version, without a hub). The leaves are forced and are the unique mode; the root's degree rises above two, so the nonleaf core remains Q and the degree-two neighborhood graph is exactly B_r(Q). The root-exempt lower bound and root-selected upper bound give gamma_2-L=d_r(Q), contradicting Agent49's exact theorem that every connected leaf-containing graph with at most eight nonleaf vertices satisfies gamma_2<=L+mu(Q)+mu(B). Thus no such rooted core has order at most eight.
+The rooted criterion also has a useful converse consequence from the existing exact small-core classification. Suppose a connected minimum-degree-two rooted core Q with |Q|<=8 satisfied d_r(Q)>mu(Q)+mu(B_r(Q)). Attach L>|Q|+1 leaves directly to r (the one-copy version, without a hub). The leaves are forced and are the unique mode; the root's degree rises above two, so the nonleaf core remains Q and the degree-two neighborhood graph is exactly B_r(Q). The root-exempt lower bound gives gamma_2-L>=d_r(Q), contradicting Agent49's exact theorem that every connected leaf-containing graph with at most eight nonleaf vertices satisfies gamma_2<=L+mu(Q)+mu(B). Thus no such rooted core has order at most eight.
 
-The nine-vertex Q above attains the criterion with defect one. Moreover, Agent49's exact order-nine classification says that the only core/attachment profile violating the stronger bound is this Q with all leaves at the specified root. Therefore, conditional on that computer-assisted classification, the minimum order of a rooted core satisfying the amplification criterion is exactly nine, and the minimum rooted core is unique up to isomorphism. This is a deduction from the cited finite classification, not an independent replay of its generator or certificates.
+The nine-vertex Q above attains the criterion with defect one (and in this particular case d_r^+=d_r, so equality for gamma_2 is exact). Moreover, Agent49's exact order-nine classification says that the only core/attachment profile violating the stronger bound is this Q with all leaves at the specified root. Therefore, conditional on that computer-assisted classification, the minimum order of a rooted core satisfying the amplification criterion is exactly nine, and the minimum rooted core is unique up to isomorphism. This is a deduction from the cited finite classification, not an independent replay of its generator or certificates.
 
 ## Evidence classification and limitations
 
