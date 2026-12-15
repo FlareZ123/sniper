@@ -5,6 +5,8 @@ on:
       - ci/agent116
     paths:
       - problems/higher-lie-hook-unimodality/sims/hook-cert-agent116.py
+      - problems/higher-lie-hook-unimodality/sims/logconcave-transfer-agent116.py
+      - problems/higher-lie-hook-unimodality/sims/LogConcaveTransfer.lean
       - .github/workflows/agent116-hook-certificate.yml
 permissions:
   contents: read
@@ -21,3 +23,7 @@ jobs:
           set -euo pipefail
           test "$(git hash-object 'problems/higher-lie-hook-unimodality/sims/hook-cert-agent116.py')" = ab95e3bc56a94d0be9bf1969bda858dce1c23caa
           python3 'problems/higher-lie-hook-unimodality/sims/hook-cert-agent116.py'
+      - name: Exhaustively test log-concave super-symmetric transfers
+        run: |
+          set -euo pipefail
+          python3 'problems/higher-lie-hook-unimodality/sims/logconcave-transfer-agent116.py'
