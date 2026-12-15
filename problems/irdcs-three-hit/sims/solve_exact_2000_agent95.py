@@ -1,0 +1,338 @@
+#!/usr/bin/env python3
+"""Constrained exact-cover SAT model for the n=2000, exactly-four-nine-hit case.
+
+The model uses literal full rows only.  It incorporates the frozen dual-budget
+row cuts, the 132 forced moduli, the four nine-hit rows in [201,222], the
+minimum/maximum modulus ratio, and the >=50 high-modulus four-hit rows.
+A SAT assignment is accepted only after literal integer verification.
+UNSAT without an independently checked proof is reported as unverified.
+"""
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import time
+from pathlib import Path
+
+
+def interp_num(values, j0, a, q):
+    j, r = divmod(a, q)
+    z = j - j0
+    assert 0 <= z < len(values) and (r == 0 or z + 1 < len(values))
+    return (q - r) * values[z] + (r * values[z + 1] if r else 0)
+
+
+class CNF:
+    def __init__(self, body_path):
+        self.body_path = Path(body_path)
+        self.file = self.body_path.open("w")
+        self.variables = 0
+        self.clauses = 0
+
+    def new_var(self):
+        self.variables += 1
+        return self.variables
+
+    def add(self, *lits):
+        if not lits:
+            raise ValueError("unexpected empty clause")
+        self.file.write(" ".join(map(str, lits)) + " 0\n")
+        self.clauses += 1
+
+    def amo(self, xs):
+        """Sinz sequential at-most-one, O(len(xs))."""
+        if len(xs) < 2:
+            return
+        s = [self.new_var() for _ in range(len(xs) - 1)]
+        self.add(-xs[0], s[0])
+        for i in range(1, len(xs) - 1):
+            self.add(-xs[i], s[i])
+            self.add(-s[i - 1], s[i])
+            self.add(-xs[i], -s[i - 1])
+        self.add(-xs[-1], -s[-1])
+
+    def threshold(self, xs, k):
+        """Exact unary threshold states: result[j] iff sum(xs) >= j.
+
+        Each state is Tseitin-equivalent to a OR (x AND b), so the returned
+        threshold bits can be used as proof-quality CNF constraints.
+        """
+        prev = [True] + [False] * k
+        for x in xs:
+            cur = [True] + [False] * k
+            for j in range(1, k + 1):
+                a, b = prev[j], prev[j - 1]
+                if a is True:
+                    z = True
+                elif a is False and b is True:
+                    z = x
+                elif a is False and b is False:
+                    z = False
+                elif b is False:
+                    z = a
+                elif b is True:
+                    z = self.new_var()
+                    self.add(-a, z)
+                    self.add(-x, z)
+                    self.add(-z, a, x)
+                else:
+                    z = self.new_var()
+                    self.add(-a, z)
+                    self.add(-x, -b, z)
+                    self.add(-z, a, x)
+                    self.add(-z, a, b)
+                cur[j] = z
+            prev = cur
+        return prev
+
+    def require(self, state, value):
+        if isinstance(state, bool):
+            if state != value:
+                self.add(1, -1)
+        else:
+            self.add(state if value else -state)
+
+    def close(self):
+        self.file.close()
+
+
+def load_dual(path, n):
+    data = json.loads(Path(path).read_text())
+    N, scale = data["N"], data["scale"]
+    assert N == 1440 and scale == 1_000_000
+    w = data["W"] + data["W"][-2::-1]
+    fp = data["F"]
+    A = fp[: N // 9 - N // 10 + 1]
+    B = fp[len(A):]
+    den = 2 * n * scale
+    wv = [interp_num(w, 0, N * (2 * x - 1), 2 * n) for x in range(1, n + 1)]
+    fv = {}
+    for d in range(1, n + 1):
+        if 10 * d <= n or 3 * d >= n:
+            fv[d] = 0
+        elif 9 * d <= n:
+            fv[d] = 2 * interp_num(A, N // 10, N * d, n)
+        else:
+            fv[d] = 2 * interp_num(B, N // 9, N * d, n)
+    budget = 4 * den - sum(wv) + sum(fv.values())
+    forced = [d for d, v in fv.items() if v > budget]
+    return den, wv, fv, budget, forced
+
+
+def literal_rows(n, den, wv, fv, budget):
+    rows = []
+    for d in range(n // 10 + 1, (n - 1) // 3 + 1):
+        for a in range(1, d + 1):
+            k = 1 + (n - a) // d
+            if not 4 <= k <= 9:
+                continue
+            if k == 9 and not 201 <= d <= 222:
+                continue
+            points = tuple(range(a, n + 1, d))
+            assert len(points) == k
+            slack = (den if k == 9 else 0) + fv[d] - sum(wv[x - 1] for x in points)
+            if slack <= budget:
+                rows.append((a, d, k, points, slack))
+    return rows
+
+
+def encode(n, rows, forced, cnf_path):
+    body = Path(str(cnf_path) + ".body")
+    cnf = CNF(body)
+    point_rows = [[] for _ in range(n + 1)]
+    mod_rows = {}
+    nine_rows = []
+    high_four_by_mod = {}
+    for rid, (a, d, k, points, slack) in enumerate(rows, 1):
+        mod_rows.setdefault(d, []).append(rid)
+        if k == 9:
+            nine_rows.append(rid)
+        if d > 500 and k == 4:
+            high_four_by_mod.setdefault(d, []).append(rid)
+        for x in points:
+            point_rows[x].append(rid)
+
+    # Every point is covered exactly once; every modulus is used at most once.
+    for x in range(1, n + 1):
+        xs = point_rows[x]
+        if not xs:
+            raise ValueError(f"point {x} has no candidate row")
+        cnf.add(*xs)
+        cnf.amo(xs)
+    for d, xs in mod_rows.items():
+        cnf.amo(xs)
+
+    # Exact dual cuts force all 132 moduli 223..354 to be used.
+    expected_forced = list(range(223, 355))
+    if forced != expected_forced:
+        raise ValueError(f"unexpected forced-modulus set: {forced[:10]} ... {forced[-10:]}")
+    use_mod = {}
+    for d, xs in mod_rows.items():
+        u = cnf.new_var()
+        use_mod[d] = u
+        for x in xs:
+            cnf.add(-x, u)
+        cnf.add(-u, *xs)
+    for d in forced:
+        if d not in use_mod:
+            raise ValueError(f"forced modulus {d} has no candidate")
+        cnf.add(use_mod[d])
+
+    # The four 9-hit rows all lie in the exact boundary band [201,222].
+    count9 = cnf.threshold(nine_rows, 5)
+    cnf.require(count9[4], True)
+    cnf.require(count9[5], False)
+
+    # Necessary extreme-modulus conditions, including the exact ratio.
+    low = [use_mod[d] for d in range(201, 220) if d in use_mod]
+    high = [use_mod[d] for d in range(550, 667) if d in use_mod]
+    cnf.add(*low)
+    cnf.add(*high)
+    compatible_pairs = []
+    for dl in range(201, 220):
+        if dl not in use_mod:
+            continue
+        for dh in range(550, 667):
+            if dh in use_mod and 211 * dh >= 555 * dl:
+                y = cnf.new_var()
+                cnf.add(-y, use_mod[dl])
+                cnf.add(-y, use_mod[dh])
+                cnf.add(-use_mod[dl], -use_mod[dh], y)
+                compatible_pairs.append(y)
+    cnf.add(*compatible_pairs)
+
+    # At least 50 selected four-hit rows have modulus >500.  One Boolean per
+    # modulus suffices because the modulus AMO is already enforced.
+    high_four = []
+    for d in range(501, 667):
+        xs = high_four_by_mod.get(d, [])
+        if not xs:
+            continue
+        u = cnf.new_var()
+        for x in xs:
+            cnf.add(-x, u)
+        cnf.add(-u, *xs)
+        high_four.append(u)
+    if len(high_four) < 50:
+        raise ValueError(f"only {len(high_four)} high four-hit modulus flags")
+    count_h = cnf.threshold(high_four, 50)
+    cnf.require(count_h[50], True)
+
+    cnf.close()
+    with body.open() as src, Path(cnf_path).open("w") as dst:
+        dst.write(f"p cnf {cnf.variables} {cnf.clauses}\n")
+        shutil.copyfileobj(src, dst)
+    body.unlink()
+    return {
+        "variables": cnf.variables,
+        "clauses": cnf.clauses,
+        "candidate_rows": len(rows),
+        "point_clause_rows": sum(map(len, point_rows[1:])),
+        "nine_hit_candidates": len(nine_rows),
+        "forced_moduli": [forced[0], forced[-1], len(forced)],
+        "high_four_moduli": len(high_four),
+        "compatible_extreme_modulus_pairs": len(compatible_pairs),
+    }
+
+
+def verify(n, rows, pairs, forced):
+    if len({d for a, d in pairs}) != len(pairs):
+        raise AssertionError("repeated modulus")
+    cover = [0] * (n + 1)
+    histogram = {}
+    for a, d in pairs:
+        assert d > 1 and 1 <= a <= d
+        xs = list(range(a, n + 1, d))
+        k = len(xs)
+        assert 4 <= k <= 9
+        histogram[k] = histogram.get(k, 0) + 1
+        for x in xs:
+            cover[x] += 1
+    bad = [x for x in range(1, n + 1) if cover[x] != 1]
+    assert not bad, f"exact-cover failure at points {bad[:20]}"
+    ds = [d for a, d in pairs]
+    nine = [d for a, d in pairs if len(range(a, n + 1, d)) == 9]
+    high4 = [d for a, d in pairs if d > 500 and len(range(a, n + 1, d)) == 4]
+    assert len(nine) == 4 and all(201 <= d <= 222 for d in nine)
+    assert set(forced).issubset(ds)
+    assert len(high4) >= 50
+    assert min(ds) <= 219 and max(ds) >= 550 and max(ds) <= 666
+    assert 211 * max(ds) >= 555 * min(ds)
+    assert sum(histogram.values()) * 4 <= 2000
+    return {"hit_histogram": histogram, "nine_hit_moduli": sorted(nine),
+            "high_four_count": len(high4), "min_modulus": min(ds),
+            "max_modulus": max(ds), "modulus_ratio": f"{max(ds)}/{min(ds)}"}
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--dual", default="problems/irdcs-three-hit/sims/direct_nine_dual144082.json")
+    p.add_argument("--out", default="/tmp/irdcs2000-agent95")
+    p.add_argument("--seconds", type=int, default=900)
+    p.add_argument("--seed", type=int, default=95)
+    args = p.parse_args()
+    assert 1 <= args.seconds <= 900
+    n = 2000
+    cadical = shutil.which("cadical")
+    if not cadical:
+        prefix = subprocess.run(["lean", "--print-prefix"], capture_output=True, text=True, check=True).stdout.strip()
+        candidate = Path(prefix) / "bin" / "cadical"
+        if candidate.exists():
+            cadical = str(candidate)
+    if not cadical:
+        raise RuntimeError("CaDiCaL not found; install the pinned Lean toolchain")
+    den, wv, fv, budget, forced = load_dual(args.dual, n)
+    if forced != list(range(223, 355)):
+        raise ValueError(f"dual forced set changed: {forced}")
+    rows = literal_rows(n, den, wv, fv, budget)
+    if not rows:
+        raise ValueError("dual cuts removed every candidate")
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    cnf_path = Path(str(out) + ".cnf")
+    sol_path = Path(str(out) + ".sol")
+    report_path = Path(str(out) + ".json")
+    model = encode(n, rows, forced, cnf_path)
+    started = time.monotonic()
+    command = [cadical, "--sat", f"--seed={args.seed}", "-q", "-t", str(args.seconds),
+               "-w", str(sol_path), str(cnf_path)]
+    try:
+        proc = subprocess.run(command, capture_output=True, text=True, timeout=args.seconds + 30)
+        exitcode = proc.returncode
+        stdout, stderr = proc.stdout, proc.stderr
+    except subprocess.TimeoutExpired as exc:
+        exitcode, stdout, stderr = 124, str(exc.stdout or ""), str(exc.stderr or "")
+    solution = sol_path.read_text() if sol_path.exists() else ""
+    status = "unresolved"
+    extra = {}
+    if "s SATISFIABLE" in solution:
+        selected = {int(v) for line in solution.splitlines() if line.startswith("v ")
+                    for v in line.split()[1:] if int(v) > 0}
+        pairs = [(a, d) for rid, (a, d, k, points, slack) in enumerate(rows, 1) if rid in selected]
+        extra = verify(n, rows, pairs, forced)
+        extra["pairs"] = sorted([list(x) for x in pairs], key=lambda z: (z[1], z[0]))
+        status = "literal-witness-verified"
+    elif "s UNSATISFIABLE" in solution:
+        status = "solver-unsat-unverified"
+    report = {
+        "n": n, "min_hits": 4, "max_hits": 9, "exact_nine_hit_rows": 4,
+        "dual_budget": budget, "dual_denominator": den, "model": model,
+        "solver": subprocess.run([cadical, "--version"], capture_output=True, text=True).stdout.strip(),
+        "seed": args.seed, "seconds_limit": args.seconds,
+        "elapsed_seconds": time.monotonic() - started, "exitcode": exitcode,
+        "status": status, **extra,
+    }
+    report_path.write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps({k: v for k, v in report.items() if k != "pairs"}, sort_keys=True), flush=True)
+    if status == "literal-witness-verified":
+        print(f"VERIFIED_WITNESS={report_path}", flush=True)
+    elif status == "solver-unsat-unverified":
+        print("UNSAT IS NOT A MATHEMATICAL CERTIFICATE; retain status as unresolved.", flush=True)
+    else:
+        print("No checked witness; search remains unresolved.", flush=True)
+
+
+if __name__ == "__main__":
+    main()
