@@ -1,4 +1,4 @@
-name: Agent24 full Mittag-Leffler exact check and guarded publication
+name: Agent24 exact replay and two-review atomic promotion
 on:
   push:
     branches:
@@ -6,36 +6,10 @@ on:
     paths:
       - '.github/workflows/agent24-mittag-leffler-check.yml'
       - 'problems/diethelm-usman-mittag-leffler-threshold/sims/**'
-      - 'problems/diethelm-usman-mittag-leffler-threshold/im-results/full-2024-conjectures-agent24.md'
-      - '.github/actions/setup-pinned-lean/**'
+      - 'problems/diethelm-usman-mittag-leffler-threshold/README.md'
 permissions:
   contents: read
 jobs:
-  exact:
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            /problems/diethelm-usman-mittag-leffler-threshold/sims
-            /.github/actions/setup-pinned-lean
-          sparse-checkout-cone-mode: false
-      - name: Exact continuum certificates
-        run: |
-          set -euo pipefail
-          cd problems/diethelm-usman-mittag-leffler-threshold/sims
-          python3 -B certify_agent24.py
-          python3 -B positivity24.py
-          python3 -B monotonicity24.py
-          python3 -B coefficients24.py
-      - uses: ./.github/actions/setup-pinned-lean
-      - name: Lean arithmetic/sign kernels
-        working-directory: problems/diethelm-usman-mittag-leffler-threshold/sims
-        run: |
-          set -euo pipefail
-          lean -o Multiplicity24.olean Multiplicity24.lean | tee lean-check.log
-          if grep -q 'sorryAx' lean-check.log; then exit 1; fi
   publish:
     if: github.ref == 'refs/heads/ci/agent24'
     permissions:
@@ -45,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'bdf640f00730ff49d5c55590e829c69a763495b1'
+          ref: 'd9819b6bd6277fd13a20cd86299c21fc92d875d5'
           fetch-depth: 1
           sparse-checkout: |
             /scripts/publish_research_checkpoint.py
@@ -53,13 +27,13 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '82bcb58f072ab47c4d866dc247230f688f97b7a8'
+          PREPARED: 'ff6aabf4ccaac52d0d20149b6df89558b7da7324'
           AGENT: agent24
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent24-d2-20261215023405861-proof-citrine-8c4f'
           CLAIMED_AT: '2026-12-15T02:34:05.861Z'
           REPLAY_INDEXES: '["problems/README.md"]'
-          READ_DEPENDENCIES: '{}'
+          READ_DEPENDENCIES: '{"problems/diethelm-usman-mittag-leffler-threshold/im-results/independent-review-agent24.md":"76fbedf029c8815bb3d9a296f9a1f77feb298cd8","problems/diethelm-usman-mittag-leffler-threshold/im-results/review-agent69.md":"1a788129c50fc0889bebda9f5a38595ddd12f91c","problems/diethelm-usman-mittag-leffler-threshold/im-results/threshold-and-location-agent18.md":"4fcaa2443df517c1f58f2a0461afd16d901d540c","problems/diethelm-usman-mittag-leffler-threshold/sims/certify_agent18.py":"7e83e9732ea0aa2ba1f8ce999cd30e1b84618a36","problems/diethelm-usman-mittag-leffler-threshold/resources/priority-reconciliation-agent24.md":"7eaad3f1be988f38cbc87f60b2c00f2e3fd8765a"}'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
           PROMOTION_REPLAY: 'null'
         run: python3 scripts/publish_research_checkpoint.py

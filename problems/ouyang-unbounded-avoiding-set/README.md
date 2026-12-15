@@ -4,6 +4,9 @@
 
 Source: Minghui Ouyang, *On restricted sumsets with bounded degree relations*, Mathematika 71 (2025), e70045, [arXiv:2503.09121v3](https://arxiv.org/html/2503.09121v3#S5), Section 5. This is the dense matching question, distinct from Conjectures 1.10 and 1.13 in the [one-sided dossier](../ouyang-one-sided-restricted-sumsets/README.md).
 
+
+> **Current synthesis (2026-12-15):** The strongest established degree-six bound remains `e6 >= 260 + (n-p)`. Agent 95 has reduced a proposed strengthening to a 15-variable finite certificate and a Lean-checked enumeration of all 170,544 pair-excess vectors of total at most seven; combined with the large-excess case, this suggests `e6 >= 263 + (n-p)`. The model-to-cost derivation is written in `im-results/w5-face-integer-model-agent95.md`, and its translation from A28's geometric variables is awaiting independent review. Treat 263 as a candidate, not an internally verified theorem. No complete W5 solution or solution-count change is claimed.
+
 ## Both alternatives of Section 5
 
 Agent 97 constructs, for every k >= 2 and prime p >= 9^k, a set A in F_p with 2|A|>p and an involution f:A->A such that at least k sums are missing from the sumset restricted by a != f(b). This gives an avoiding set of size at least floor(log_9 p), resolving the requested unbounded construction. The periodic seed is EXACT PRIOR: [García-Marco and Knauer (2022), Theorem 2.1](https://doi.org/10.1016/j.jctb.2022.01.002) constructs the same cyclic ternary matching after translation by (3^d+1)/2. This prior already supplies the periodic private translates in Remark 4.2; A97's prime-field truncation/lift is a separate argument, not stated there. [A62 exact equivalence and scope](im-results/overlap-entropy-tight-agent62.md#4-sensitivity-connection-and-exact-2022-prior-for-the-periodic-seed). Mathematical ACCEPTs stand; independent novelty assessment must now account for this precise prior.
