@@ -59,7 +59,11 @@ The shift by 5 is ergodic, so Birkhoff gives \(N^{-1}\sum_{k<N}\mathbf1_{E_k}\to
 \[
 F(5k+2)>F(t)>F(5k+4).
 \]
-The intermediate value theorem supplies a later \(s\in(5k+2,5k+4)\) with \(F(s)=F(t)\). Consequently the invisible rescaled parameter set \(B_T\subset[0,T]\) satisfies
+The intermediate value theorem supplies a later \(s\in(5k+2,5k+4)\) with \(F(s)=F(t)\). For a finite rescaled patch length \(T\), define the terminal-safe blocked set by
+\[
+B_T=\bigcup_{\substack{k\ge0:\ 5k+4\le T,\ E_k}}[5k,5k+1/2].
+\]
+Every point of this set has its witness inside \([0,T]\). Omitting the at-most-one terminal incomplete block changes the ergodic count by only \(O(1)\). Consequently the invisible rescaled parameter set \(B_T\subset[0,T]\) satisfies
 \[
 \liminf_{T\to\infty}\frac{\operatorname{Leb}(B_T)}{T}\ge\frac p{10}
 \quad\text{almost surely}.
@@ -92,10 +96,9 @@ almost surely. Since \(g_0'(0)\sim N(0,1)\), almost surely \(g_0'(0)\ne1\). For 
 
 ## High-frequency loss with full-rank transverse gradients
 
-Let
+For \(n=1\), set \(F_K=\Omega\) and \(q_K=1\). For \(n\ge2\), let
 \[
-F_K=\left\{\max_{1\le j\le n-1}\sup_{x_j\in[0,1]}
-|g_j'(x_j)|\le K\right\}.
+F_K=\left\{\max_{1\le j\le n-1}\sup_{x_j\in[0,1]}|g_j'(x_j)|\le K\right\}.
 \]
 Because the transverse processes have continuous paths on a compact interval, the suprema are finite almost surely. Choose \(K<\infty\) large enough that \(q_K=\mathbb P(F_K)>0\). The event \(F_K\) is independent of \(g_0\).
 
