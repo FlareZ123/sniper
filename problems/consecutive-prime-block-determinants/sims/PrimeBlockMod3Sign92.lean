@@ -106,5 +106,41 @@ theorem even_length_of_closed_flip_path (b : Bool) (n : Nat)
   · have ho : n % 2 = 1 := by omega
     simp [ho] at hclosed
 
+theorem signed_path_target_exact (b c same : Bool) (n : Nat)
+    (hexit : primeColorAfter b n = (if same then c else !c)) :
+    rowSign b * pathSign n * rowSign c = (if same then 1 else -1) := by
+  have h := row_sign_alternation b n
+  rw [hexit] at h
+  rw [← h]
+  cases same <;> cases c <;> simp [rowSign]
+
+def signedExitPathSum : List (Nat × Bool) → Int
+  | [] => 0
+  | (n, _) :: terms => pathSign n + signedExitPathSum terms
+
+def exitClassSum : List (Nat × Bool) → Int
+  | [] => 0
+  | (_, same) :: terms => (if same then 1 else -1) + exitClassSum terms
+
+theorem signed_exit_path_sum_exact (b c : Bool) (terms : List (Nat × Bool))
+    (hexit : ∀ t ∈ terms, primeColorAfter b t.1 = (if t.2 then c else !c)) :
+    rowSign b * signedExitPathSum terms * rowSign c = exitClassSum terms := by
+  induction terms with
+  | nil => simp [signedExitPathSum, exitClassSum]
+  | cons t terms ih =>
+      obtain ⟨n, same⟩ := t
+      have hn := signed_path_target_exact b c same n (hexit (n, same) (by simp))
+      have htail : ∀ t ∈ terms, primeColorAfter b t.1 = (if t.2 then c else !c) := by
+        intro q hq
+        exact hexit q (by simp [hq])
+      have ht := ih htail
+      simp only [signedExitPathSum, exitClassSum]
+      calc
+        rowSign b * (pathSign n + signedExitPathSum terms) * rowSign c
+            = rowSign b * pathSign n * rowSign c + rowSign b * signedExitPathSum terms * rowSign c := by
+                  rw [Int.mul_add, Int.add_mul]
+        _ = (if same then 1 else -1) + exitClassSum terms := by rw [hn, ht]
+
 #print axioms contracted_D_column_exact
+#print axioms signed_exit_path_sum_exact
 #print axioms even_length_of_closed_flip_path
