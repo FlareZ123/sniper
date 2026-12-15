@@ -76,7 +76,8 @@ class TestBV10CartanCertificate(unittest.TestCase):
         CERT["branch_two"]()
 
     def test_displayed_equal_triple_witnesses(self):
-        self.assertEqual(CLASSES, CERT["CLASSES"])
+        script_classes = tuple(tuple(tuple(line) for line in group) for group in CERT["CLASSES"])
+        self.assertEqual(CLASSES, script_classes)
         for coefficient_signs, vector_signs, expected in WITNESSES:
             with self.subTest(coefficient_signs=coefficient_signs):
                 self.assertEqual(
