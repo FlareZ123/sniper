@@ -1,0 +1,32 @@
+name: Agent86 guarded Gaussian Q2-only original promotion
+on:
+  push:
+    branches: [ci/agent86]
+    paths: ['.github/workflows/agent86-gaussian-q2-promotion.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e7bfecce9b97211b7ea92e24c56155576827e644
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'e7bfecce9b97211b7ea92e24c56155576827e644'
+          AGENT: 'agent86'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent86-d14-20261215T0305Z-proof-frontier-9c73'
+          CLAIMED_AT: '2026-12-15T03:05:13.893Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/gaussian-polygon-new-edges/proof-agent4.md":"cbe5635e4ea889604822dfb2e14ae8eab62103b6","problems/gaussian-polygon-new-edges/im-results/independent-review-uniform-four-agent123.md":"a6d93e6a87048c3d4b4be0f6ee8222b1f02bf19c","problems/gaussian-polygon-new-edges/im-results/independent-review-agent86.md":"f2d6592751e7e7c984017425e1046326589153ad","problems/gaussian-polygon-new-edges/im-results/gaussian-frame-bound-agent137.md":"534b8ddc08de786fb079f39318765b97025d6d78"}'
+        run: python3 scripts/publish_research_checkpoint.py
