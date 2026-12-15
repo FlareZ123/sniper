@@ -1,4 +1,4 @@
-""""Exact endpoint certificate for r=b, 1<=s<=b (no float or solver)."""
+"""Exact endpoint certificate for r=b, 1<=s<=b (no float or solver)."""
 from fractions import Fraction as Q
 from math import comb, factorial
 
