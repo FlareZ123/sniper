@@ -255,3 +255,7 @@ Current reusable CI branch head is 645dcf1a53855db0a540955c9eaf1d23de339c3a. Lat
 The conditional corridor paragraph now explicitly accounts for A104's additional O(q) endpoint cuts: the longest exterior run has m0 >> r/(qW), and after cutting at all O(q) run endpoints one subinterval has m >> r/(q^2 W)=r n^{-o(1)}. If the bridge-vs-filled-slice construction yields a complete corridor with mh=O(r), its height is h<<q^2W=n^{o(1)}. This matches A104's wedge-corridor scales without claiming the endpoint/cap proof independently.
 
 Current CI workflow has a stricter exact axiom whitelist. Run 49467524166 is the known matched queued run for prior head 5f2f1e0ed4d35e9cbde59552184b06bd24327733; latest workflow-only push triggered a newer queued run. Keep matching head_sha to branch head and report the latest matching URL when available. No failed-job logs can be retrieved while all jobs are queued.
+
+## 2026-12-15 05:09Z — latest CI match
+
+Latest ci/agent137 branch head: 645dcf1a53855db0a540955c9eaf1d23de339c3a. Actions MCP branch-run listing matched run 49468187046 (queued), https://github.com/FlareZ123/sniper/actions/runs/49468187046 to this exact head_sha. All previously listed runs remain queued; no logs available until a job starts. The local strict Lean axiom whitelist and Python regression both pass.
