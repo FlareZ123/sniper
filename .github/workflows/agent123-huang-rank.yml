@@ -20,6 +20,8 @@ jobs:
         run: |
           g++ -O3 -std=c++17 problems/autographforge-bipartite-regular-double-roman-slater/sims/bilinear_roman123.cpp -o "$RUNNER_TEMP/bilinear"
           "$RUNNER_TEMP/bilinear"
+          g++ -O3 -std=c++17 problems/autographforge-bipartite-regular-double-roman-slater/sims/roman_bilinear123.cpp -o "$RUNNER_TEMP/roman-bilinear"
+          "$RUNNER_TEMP/roman-bilinear"
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"

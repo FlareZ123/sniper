@@ -12,3 +12,6 @@
 - [Lean 4.36.0-rc2 supporting arithmetic](sims/BilinearRoman123.lean), 13 declarations, local PASS, standard axioms only. Linear algebra and the graph theorem are analytical.
 - Preliminary searches 15 Dec 2026 did not locate the exact formula or application. Classical incidence graphs, Slater degree-sum definition, and existing domination gaps mean independent source/priority adjudication remains essential. Two nonauthor mathematical ACCEPTs and priority review pending.
 - [Candidate record](../../results/records/autographforge-bipartite-regular-double-roman-slater.md). Related [symplectic result](../autographforge-regular-double-roman-subtotal/README.md).
+
+## Companion exact ordinary Roman formula
+[Proof](im-results/roman-bilinear-agent123.md) and [exhaustive C++17 check](sims/roman_bilinear123.cpp): Roman domination is 2 at d=1, 4 and 7 for binary d=2,3, 4d-6 for binary d>=4, and 4d-4 for q>=3,d>=2. The support-span lower bound includes the exact excess codimension penalty; the coordinate construction attains the minimum. The order62 binary graph has ordinary Roman domination 14, with 69,529,992 supports visited locally. Companion, no count change.

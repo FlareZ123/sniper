@@ -78,6 +78,31 @@ This gives a precise dichotomy for rank-two active lattices:
 
 The primitive-fan estimate is uniform over all rank-two subspaces of \(M_k\), with constants depending only on \(k\). The coprime-rectangle argument itself works for any rank-two lattice norm with a successive-minimum basis. The cardinality product (3) uses Agent 55's rank-two quotient/fiber theorem.
 
+## Double-counting reduction to a fixed-H pair problem
+
+For fixed \(H\), let \(P_H(h)\) count unordered pairs of distinct primitive active classes \(\{u,-u\},\{v,-v\}\), with \(w(u),w(v)\leq h\), whose saturated rational span has degree-\(h\) Hilbert function \(H\). Because \(L\) is saturated, each such pair determines its rank-two lattice \(L\) uniquely; conversely a lattice with \(m_h(L)\) active primitive classes contributes exactly \(\binom{m_h(L)}2\) pairs.
+
+For \(t\leq h/2\), (1) gives
+\[
+\binom{m_h(L)}2\geq c\frac{h^4}{s^2t^2}.
+\]
+Since \(st\leq h^2/4\), this implies
+\[
+\sum_{L:H(L)=H}\frac1{st}
+\leq C h^2\sum_{L:H(L)=H}\frac1{s^2t^2}
+\leq C\frac{P_H(h)}{h^2}.
+\]
+The A55 fiber estimate contributes at most \(Cq^3/(st)\) sets \(A\) for each \(L\). Consequently
+\[
+F_H^{(r=2,\,t\leq h/2)}(q)
+\leq Cq^3\frac{P_H(h)}{h^2}.
+\]
+Thus the single sufficient arithmetic target
+\[
+\boxed{P_H(h)\ll_\varepsilon h^{6+\varepsilon}}
+\]
+would imply the desired \(O_\varepsilon(q^3h^{4+\varepsilon})\) frequency bound for the entire rank-two \(t\leq h/2\) population. This is now a sharply stated next problem: count pairs of primitive degree-\(h\) relations by the Hilbert function of their saturated span. The present theorem supplies the multiplicity needed for this double count, but does not prove the pair bound.
+
 ## Verification boundary and next step
 
 The Lean file kernel-checks the coefficient-rectangle weight inequality. The Python regression exhaustively checks the coprime-rectangle density bound for all \(2\leq B\leq A\leq512\) and tests the weight inequality on deterministic zero-sum vector samples. The infinite coprime count and fundamental-cell upper bound are proved above, not inferred from finite tests.

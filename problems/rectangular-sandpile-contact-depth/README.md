@@ -1,0 +1,50 @@
+# Contact depths in rectangular sandpile groups
+
+**Status: proposed / active discovery; the source conjecture remains open.** No complete proof or disproof is known in this dossier. The finite computations below are certificates for selected examples, not evidence of infinitude.
+
+## Exact target
+
+Let (p) be an odd prime. For (lambda\in\overline{\mathbb F}_p), let (\alpha_{\mathcal O}(\lambda)) denote its canonical lift in the unramified (p)-adic ring associated with its residue-field extension. The contact depth is
+[
+e(\lambda)=v_p\bigl(\alpha_{\mathcal O}(\lambda)+\alpha_{\mathcal O}(-\lambda)\bigr).
+]
+It is independent of the chosen unramified extension, invariant under (\lambda\mapsto-\lambda) and Frobenius, and finite for every allowed trace.
+
+For each odd prime (p), the exceptional table (\mathcal E_p) has one row (g_j) for each distinct monic irreducible factor of the source polynomial (E_p\in\mathbb F_p[X]). Its row depth is (e_j=e(\lambda_j)) for any root (\lambda_j) of (g_j).
+
+**Conjecture 6.8 (Akyar–Delchev–Lupercio–Serrano–Shkolnikov).**
+1. Infinitely many odd primes (p) have at least one row (j) with (e_j\ge3). The set of such primes has density zero; the paper's heuristic predicts order (\log\log x) up to (x).
+2. Only finitely many pairs ((p,j)) have (e_j\ge4).
+
+Original source: T. Akyar, K. Delchev, E. Lupercio, H. Serrano, M. Shkolnikov, [*Rectangular sandpile rings and their (p)-primary structure*](https://arxiv.org/abs/2612.16423), submitted 10 December 2026, Sections 4.5 and 6. The definition is Definition 4.5; row depths are Definition 4.12; the conjecture is Conjecture 6.8.
+
+## What is established
+
+The paper proves that the row depth is a well-defined invariant of the Frobenius orbit and controls the cyclic (p)-power factors of the sandpile group for eligible rectangles. It gives computable tests for depth at least three, including a Lucas-polynomial ladder that computes all rows of one prime at once.
+
+Its exhaustive computation for odd primes (p<10^5) finds exactly four primes with depth-three rows:
+- (p=41): (X+20) and (X+21);
+- (p=61): (X^2+26);
+- (p=101): (X+31) and (X+70);
+- (p=39103): (X+12100) and (X+27003).
+
+Every depth in that range is at most three. The paper also records exact depth-two integer-trace examples at (p=103), (2297860813), and (46179311). These are finite observations; they do not prove either part of Conjecture 6.8.
+
+## Independent checks in this dossier
+
+The script in `sims/check_selected_depths.py` independently checks:
+- the (p=101) double-root criterion (N_p(c)\equiv0\pmod{p^2}) at (c=31,70), using the explicit coefficient formula in Proposition 6.1(b) and the lift-independence in Proposition 6.3(d);
+- exact valuation two for the three published integer-trace examples, using binary Lucas recurrences modulo (p^3), with deterministic primality checks.
+
+The standalone Lean file `im-results/lucas_integer_trace_certificates_agent27.lean` separately kernel-checks the three Lucas depth-two congruences by evaluating the binary recurrence modulo each (p^3). It is a finite computational certificate, not a proof of the recurrence's general doubling identities or of the conjecture.\n\nThe script is deliberately a small exact certificate set. It does not recompute the exceptional polynomial (E_p), factor it for all primes, or reproduce the paper's all-prime search.
+
+## High-value next steps
+
+1. Reconstruct the all-rows (S_2/p^2) Frobenius-ladder algorithm (Corollary 6.6) independently, then cross-check the four published depth-three primes and the absence of further examples below (10^5).
+2. Seek a structural description of the degree-one factors of (E_p) and the vanishing condition for their next (p)-adic digit. The heuristic expects the depth-three events to arise mainly from (f_j^*=1).
+3. Separate the two conjectural mechanisms: infinitude of depth-three rows versus uniform finiteness of depth-four rows. Avoid treating the Fibonacci/Wall–Sun–Sun trace as representative of all rows; the source already exhibits depth-three rows at other traces.
+4. Formalize the integer recurrence and the finite modular certificates in Lean. The p-adic canonical-lift and infinitude arguments require additional mathematics beyond these finite checks.
+
+## Verification boundary
+
+No new complete theorem, counterexample, or asymptotic result is claimed here. The exact computations are independently reproducible; the open status is grounded in the original preprint's explicit Conjecture 6.8 and its stated finite search.
