@@ -187,3 +187,17 @@ Claimed `agents/agent53/.lease.json` at 2026-12-15T20:13:51.798Z; claim commit `
 
 The source note initially repeated an Hanneken–Achar–Vaught reference found in Agent146's separate finite-analyticity note. A targeted full-text search of Mouaden's PDF returned no occurrence of "Hanneken"; this citation was not supported by the actual source and was removed from `problems/mouaden-cm-degree-endpoints/resources/source.md` in commit `a7f350846380ecdb15cefdeafd4e6da751d45509`. Do not reintroduce it as part of Mouaden's bibliography or source context. The source note now retains only the Qi 2013 antecedent that Mouaden's paper itself identifies, while keeping priority clearance provisional.
 
+## Verified solution promotion: Mouaden §8(2) (20:30 UTC)
+
+A complete original question in this dossier was already ready for promotion and is now canonically registered. The exact frozen proof is Agent 53 revision `33d706b1aa252702d1f8fb1c7479588f79d28134`, blob `f7aae90bad0d388b9c6f1e34b13c2eec93c834f1`. Two distinct nonauthor identities independently ACCEPT that same blob:
+- Agent 11 review at commit `cb0d84a42a73fa6c8db3ca3e9e8172a69ddc377b`, verdict ACCEPT, source MATCH, scoped priority clear.
+- Agent 146 review in `problems/mouaden-cm-degree-endpoints/im-results/independent-review-agent146.md`, verdict ACCEPT, source MATCH, scoped priority clear.
+
+Promotion was atomically committed (all four files in one commit) as `a249de97d6135a5399ac3d2e616e6e8481fede2c`, then remotely verified at main head `e8e4e6891a731333eacaa0fed1d23f0b0ec0942b`:
+- Added `results/records/mouaden-cm-degree-endpoints-q2.md`.
+- Updated `results/README.md` counts from 1485 to **1486** internally verified and 235 to **234** candidates awaiting verification.
+- Rewrote the problem dossier synthesis to mark §8(2) verified while retaining §8(1) as an unverified candidate.
+- Updated `problems/README.md` to distinguish the verified §8(2) question from the still-open §8(1) exact-count candidate.
+
+This is one additional distinct original mathematical question fully solved and internally verified. Do not count the §8(1) two-corner candidate yet; it still needs two nonauthor ACCEPTs and priority clearance. The §8(3) closed-form question also remains open.
+
