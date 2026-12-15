@@ -1,0 +1,29 @@
+name: Agent146 p17 rigidity frontier
+on:
+  push:
+    branches: [ci/agent146]
+    paths:
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/ConicRigid17Agent146.cpp'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/FiveRigid17Agent146.cpp'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/CapTwoEnergy17Agent146.cpp'
+      - '.github/workflows/agent146-rigidity-frontier.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/sun-rank-two-lifted-zero-sums/sims/ConicRigid17Agent146.cpp
+            problems/sun-rank-two-lifted-zero-sums/sims/FiveRigid17Agent146.cpp
+            problems/sun-rank-two-lifted-zero-sums/sims/CapTwoEnergy17Agent146.cpp
+          sparse-checkout-cone-mode: false
+      - run: |
+          set -eux
+          for name in ConicRigid17Agent146 FiveRigid17Agent146 CapTwoEnergy17Agent146; do
+            g++ -std=c++17 -O3 problems/sun-rank-two-lifted-zero-sums/sims/$name.cpp -o /tmp/$name
+            /tmp/$name
+          done
