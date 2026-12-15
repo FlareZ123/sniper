@@ -28,7 +28,7 @@ The two factors are coprime. Indeed, if an integer d divides both A and B, then 
 [
 gcd(A,B)=1,qquad gcd(A,M)=gcd(B,M)=1.
 ]
-The latter two statements follow directly from the boxed identity and the definitions: A and B are both congruent to -t modulo M, and t is a unit modulo M. Thus the large integer 1+chx has a distinguished factor pair at distance exactly ch, and the factors are coprime and both avoid every prime dividing ch.
+The latter two statements follow directly from the boxed identity and the definitions: A and B are both congruent to c-t modulo M. Moreover gcd(c-t,c)=gcd(t,c)=1 and gcd(c-t,h)=gcd(t,h)=1, since c=rh+2t, h is even and t=+/-1. Hence gcd(c-t,ch)=1, so both factors avoid every prime dividing ch. Thus the large integer 1+chx has a distinguished factor pair at distance exactly ch, and the factors are coprime and both avoid every prime dividing ch.
 
 This is stronger and more directly usable than the Pell-square display: it converts the unresolved opposite-sign case into a constrained coprime factor allocation for 1+ch*2^(h/2), with both factors fixed modulo ch and with the specific prime-linear forms cp-t and cq-t. It may support a prime-support or smooth-factor argument, but no such exclusion is claimed here.
 
