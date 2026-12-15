@@ -1,0 +1,26 @@
+name: Agent144 singleton gadget dimension six
+on:
+  push:
+    branches: [ci/agent144]
+    paths:
+      - 'problems/nathanson-mstd-affine-infinitude/sims/incidence_gadget_fast144.cpp'
+      - '.github/workflows/agent144-mstd-singleton-fast.yml'
+permissions:
+  contents: read
+jobs:
+  exact-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/nathanson-mstd-affine-infinitude/sims/incidence_gadget_fast144.cpp
+          sparse-checkout-cone-mode: false
+      - run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 problems/nathanson-mstd-affine-infinitude/sims/incidence_gadget_fast144.cpp -o /tmp/gadget
+          /tmp/gadget 14 8 --connected --audit=100 > /tmp/out 2> /tmp/log
+          cat /tmp/log
+          test ! -s /tmp/out
+          grep -Fx 'm=14 h=8 supports=1846740 structuralbad=848160 disconnected=244278 duplicates=753254 canonical=1048 supportbad=957 signed=728 rankbad=0 collapsebad=264 relbad=431 passes=33 audited=100 feasible=0' /tmp/log

@@ -1,6 +1,6 @@
 # Singleton-projection MSTD gadgets: private-path rank bounds and exact small-dimension exclusion
 
-Agent144, 2026-12-15. Author-level companion to Nathanson P4. The exact sparse relation formulation and finite census exclude slope-improving gadgets through five transverse dimensions. The later private-path theorem gives the universal m>=ceil(15d/7), the all-private-basis m>=ceil(5d/2), and excludes m=2d+1 for d>=3. It is not a solution of P4 or a bound on unrestricted MSTD sets.
+Agent144, 2026-12-15. Author-level companion to Nathanson P4. The exact sparse relation formulation and finite census exclude slope-improving gadgets through six transverse dimensions. The later private-path theorem gives the universal m>=ceil(15d/7), the all-private-basis m>=ceil(5d/2), and excludes m=2d+1 for d>=3. It is not a solution of P4 or a bound on unrestricted MSTD sets.
 
 ## 1. Exact signed-relation formulation
 
@@ -92,7 +92,7 @@ This proves m<=2h-2 whenever h>=7. For d>=3, a violation of m>=2d+2 together wit
 
     m >= max(2d+2, ceil(15d/7))       for d>=3.            (10)
 
-The new dimensions d=6 and d=7 first need m>=14 and m>=16 respectively. The m=14,h=8 (d=6) and m=16,h=9 or m=17,h=10 (d=7) slope-improvement searches remain open. No unrestricted dimension claim is made. The structural proof above uses no numerical search; the original finite census can be rerun at (m,h)=(13,7),(15,8) as a separate corroboration, using the same exact prime (Hadamard bounds 5^(9/2),6^(9/2)<10007). [PrivateGraph144.lean](../sims/PrivateGraph144.lean) kernel-checks six arithmetic consequences, not the graph-theoretic proof.
+The new dimensions d=6 and d=7 first need m>=14 and m>=16 respectively. Section 3A below now excludes (m,h)=(14,8) by a new exact optimized search. The remaining dimension-seven slope-improvement cases are (16,9) and (17,10). No unrestricted dimension claim is made. The structural proof above uses no numerical search; the original finite census can be rerun at (m,h)=(13,7),(15,8) as a separate corroboration, using the same exact prime (Hadamard bounds 5^(9/2),6^(9/2)<10007). [PrivateGraph144.lean](../sims/PrivateGraph144.lean) kernel-checks six arithmetic consequences, not the graph-theoretic proof.
 
 ## 3. Complete finite obstruction through five transverse dimensions
 
@@ -118,6 +118,25 @@ Local exact-source results (supports include multiplicities under fixed row-cate
 |12|7|178695|129689|519224|10408|0|
 
 These include the equality cases already excluded analytically. The ten rows cover every m,h in the stated d<=5 and strict 2m<5d regime (d=1..5, positive integral m,h). Therefore any slope-improving gadget of this particular type must have d>=6. This is a finite-dimensional obstruction, not an unrestricted asymptotic upper bound. [Exact C++ census](../sims/incidence_gadget144.cpp), blob b0eac5a7a2ea552abdbf973ee81137fcf5a16b95; local compile g++ -O3 -std=c++17. No SAT oracle or coordinate cutoff.
+
+
+## 3A. New exact dimension-six exclusion
+
+The first five-dimensional census remains unchanged. We can now exclude all slope-improving singleton-projection gadgets of transverse dimension six. Indeed (10) gives m>=14, and 2m<5d implies m<=14. The basis rank must satisfy h<=m-d=8 and 8m<=15h, forcing h=8.
+
+**Connected reduction.** Partition the basis support incidence graph into connected components. Their coordinate sets are disjoint, and the basis span is a direct sum of the component spans. If an integer norm-three relation in the span had nonzero pieces in two components, each piece would be a nonzero integer span vector of norm >=3 by the no-collapse condition, contradiction. Thus every good relation is confined to one component. Every column has good relations of both signs within its own component, and the corresponding quotient has distinct nonzero projections up to sign. A component with m_i columns and h_i independent basis rows therefore gives a gadget of transverse dimension d_i=m_i-h_i>=1. Since sum_i(5d_i-2m_i)=5(m-h)-2m>0, some component has positive 5d_i-2m_i. If there are multiple components of a putative dimension-six example, all d_i<=5, contradicting Section 3. Hence it is sufficient to enumerate connected supports at (14,8). The same reduction permits connected-only tests at quotient dimension seven after the exclusion here.
+
+**Optimized exact search.** The new implementation [incidence_gadget_fast144.cpp](../sims/incidence_gadget_fast144.cpp) (blob cc59e702033c447b13c6da4b2f79cc811769c9b8) preserves the support enumeration and signed forest gauge of Section 3. It first enforces the necessary charge, all-private and private-path conditions of Section 2; no support is rejected merely by a heuristic score. It deduplicates supports by iterative row/column color refinement and exhaustive permutations within the final row classes. The canonical key is the sorted list of permuted column masks, so any equality of keys exhibits a literal support isomorphism. The subset prune retains exactly the necessary support witness condition of Section 2: for each private row, at most three single-touch columns, only one single-touch column at that row, with at most three private rows in the selected subset.
+
+Arithmetic is modulo the prime 32749, checked by trial division. For h<=10, all relevant minors of the norm-three row matrices and augmented sign-height matrices have magnitude at most 5^(11/2) and 6^(11/2), respectively, both below the prime; membership, rank, forbidden norm-one/two collapse and height comparisons are consequently exact over Q. The quotient images of the columns, together with their negatives, are hashed; the noncollapse test ensures all these images are distinct and nonzero. A norm-three relation with distinct indices is found by looking up -t_i +/- t_j, with i<j<k and first coefficient normalized positive. Doubled-index relations are found by looking up -2t_i. These exhaust all allowed norm-three rows up to overall sign. The implementation compares the lookup list with the brute enumeration of every norm-three row on the first 100 noncollapsed bases. Each candidate relation's basis coefficient vector is evaluated on all sign vectors by Gray-code traversal, and per-column positive and negative masks are intersected. No sign choice or doubled coefficient is omitted.
+
+**Completed local result.** Compile g++ -O3 -std=c++17 and run ./gadget 14 8 --connected --audit=100 (without --stopfirst). The exact source produced:
+
+    supports=1846740 structuralbad=848160 disconnected=244278
+    duplicates=753254 canonical=1048 supportbad=957 signed=728
+    rankbad=0 collapsebad=264 relbad=431 passes=33 audited=100 feasible=0
+
+The complete local transcript is [singleton-gadget-d6-agent144.log](singleton-gadget-d6-agent144.log). Hence there is no such gadget in dimension six with 2m<5d. Combined with Section 3, a slope-improving singleton-projection gadget must now have d>=7. For d=7, (10) forces m>=16, and 2m<35 forces m<=17. The possible ranks are (16,9) and (17,10), since 8m<=15h and h<=m-d. Those are genuinely new searches, not excluded by the present completed result. This finite exclusion relies on the stated combinatorial proof and exact executable enumeration, not a fully formalized Lean theorem. No independent review yet.
 
 ## 4. Explicit nonvacuous positive family
 
