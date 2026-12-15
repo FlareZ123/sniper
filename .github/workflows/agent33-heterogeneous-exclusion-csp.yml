@@ -5,6 +5,7 @@ on:
     paths:
       - 'problems/online-abelian-thue-game/sims/heterogeneous_exclusion_csp33.py'
       - 'problems/online-abelian-thue-game/sims/HeterogeneousExclusion33.lean'
+      - 'problems/online-abelian-thue-game/sims/UniformWitness142123.lean'
       - '.github/workflows/agent33-heterogeneous-exclusion-csp.yml'
 permissions:
   contents: read
@@ -19,6 +20,7 @@ jobs:
           sparse-checkout: |
             problems/online-abelian-thue-game/sims/heterogeneous_exclusion_csp33.py
             problems/online-abelian-thue-game/sims/HeterogeneousExclusion33.lean
+            problems/online-abelian-thue-game/sims/UniformWitness142123.lean
           sparse-checkout-cone-mode: false
       - name: Exhaustive exact CSP versus palette enumeration
         run: python3 -u problems/online-abelian-thue-game/sims/heterogeneous_exclusion_csp33.py
@@ -32,3 +34,4 @@ jobs:
         run: |
           cd problems/online-abelian-thue-game/sims
           lean --trust=0 --error=hasSorry -DwarningAsError=true HeterogeneousExclusion33.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true UniformWitness142123.lean
