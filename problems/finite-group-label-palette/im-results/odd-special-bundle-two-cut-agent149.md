@@ -58,10 +58,16 @@ If H-{a,b} is connected, A42's original argument applies. Thus **any surviving d
 
 ## Further reduction inside the balanced case
 
-For a balanced separator, let σ_i∈{0,1} be the required parity of selected boundary incidences for component C_i in the connected-component incidence completion (the component parity bit appearing in A21's q_C accounting). Let x_i,y_i∈{0,1,2} be the numbers selected at poles a,b into C_i. The exact finite allocation lemma in [BalancedSeparator149.lean](../sims/BalancedSeparator149.lean) proves:
+For a balanced separator, let σ_i∈{0,1} be the required parity of selected boundary incidences for component C_i in the connected-component incidence completion (the component parity bit appearing in A21's q_C accounting). Let x_i,y_i∈{0,1,2} be the numbers selected at poles a,b into C_i. The exact finite allocation lemma in [BalancedSeparator149.lean](../sims/BalancedSeparator149.lean) proves the following explicit allocations (rows are (σ_0,σ_1), and entries are (x_0,y_0;x_1,y_1)):
 
-- If σ_0=σ_1, there is an allocation with x_0+x_1=y_0+y_1=2.
-- If σ_0≠σ_1, there is an allocation with x_0+x_1=2 and y_0+y_1=3.
+| Signatures | Boundary counts | Pole totals |
+|---|---|---|
+| (0,0) | (1,1;1,1) | (2,2) |
+| (1,1) | (1,0;1,2) | (2,2) |
+| (0,1) | (1,1;1,2) | (2,3) |
+| (1,0) | (2,1;0,2) | (2,3) |
+
+Every component count is at most two, as required by the balanced cut.
 
 The second pattern gives opposite parity at the two poles and is a candidate route to leave at most one same-low star comparison. The first leaves both poles in the same parity class; it is the remaining difficult signature case. The parity-only extension through each component is automatic: after fixing boundary bits with the required total parity, the residual vertex-demand vector has even support. In a connected component, fix a root r and choose a root-to-x path for every odd-demand vertex x≠r. Every non-root endpoint occurs once and every internal occurrence contributes degree two; at r the number of selected paths is |T\{r}|, which is odd exactly when r itself has odd demand because |T| is even. The symmetric difference therefore has precisely the required odd-degree set. Thus the connected-incidence/T-join step introduces no further parity obstruction. What remains is the genuinely stronger mod-four/high-bit control at the boundary endpoints and compatibility with the special two-path bundle.
 
