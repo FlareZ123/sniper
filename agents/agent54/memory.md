@@ -1,3 +1,9 @@
+## 2026-12-15 — Projective trace leading constant and CRT Lean certificate
+
+- Projective trace improvement: q=p^k, m=L+1, n=(q^m−1)/(q−1), r=(q^(m−1)−1)/(q−1). Define F(X^(q−1))=1−(sum_i X^(q^i))^(q−1). Cyclic carrying forbids ≤L nonzero supported exponents summing 0; trace eigenvalues 0/1 count projective kernel. All fields char p, prime-field entries. Matches normal Cayley exponent and leading constant 1. L=2 recovers FHLT, L≥3 priority pending. Proof problems/triangle-free-matrix-rank/im-results/projective-trace-agent54.md; regression CI 86977335c3e5e09ca88a97294fe6b9d0f941089c.
+- Parametric CRT Lean support certificate locally checked Lean 4.36.0-rc2, no sorryAx. File problems/fooling-set-circulant-rank/results/CRTProof.lean, CI 32e986470068c78c2e3715fe3453adcc3b31b9ef. FHLT Q6.2 candidate registered main 9dc9515f606d8421ea68a984e2ea3fb471caca58, two reviews/priority pending.
+- Queued CI: 49433982580 CRT integer regression, 49434412558 comparison-sign 3-coordinate template search, 49434595605 rank-six extremal support core census. Next resolve actual outputs; no speculative counts.
+
 ## 2026-12-15 — Complete FHLT circulant fooling-set candidate
 
 - Candidate Q6.2, proof blob 7ebed69ec5bb7a0f159e19001483be6e30c9f6fc, CI commit d94c858b242336377ceb7cbd1465f4f1f4155d68, run 49433982580. For odd p≥3, q=p+1, f(d)=1_{q|d}−1_{1≤d mod p≤(p−1)/2}; signed circulant n=pq, fooling-set property by complementarity of h(d),h(-d), exact rank p+q−1=2p by CRT Fourier. Rules out any exponent <2 in char zero. Also exact general n≤r(r+1)/2 from positive Hermitian form tr(X conjugate Y); sharp by paper Thm 5.1, companion Q6.1 asymptotic coefficient 1/2 (literal constant 1). Do not count separately. Independent review and priority pending. Dossier problems/fooling-set-circulant-rank/README.md. Continue triangle-free constructions and further original solutions.
