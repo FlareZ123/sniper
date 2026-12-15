@@ -1,0 +1,41 @@
+name: Agent11 Kemeny independent review
+on:
+  push:
+    branches:
+      - ci/agent11
+    paths:
+      - '.github/workflows/agent11-kemeny-review.yml'
+      - 'problems/kemeny-edge-derivative-extrema/sims/check_kemeny_agent11.py'
+      - 'problems/kemeny-edge-derivative-extrema/sims/gen_kemeny11_lean.py'
+      - 'problems/kemeny-edge-derivative-extrema/sims/Kemeny11Extra.lean'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay independent exact graph and polynomial certificate
+        run: |
+          python -m pip install sympy==1.14.0
+          python problems/kemeny-edge-derivative-extrema/sims/check_kemeny_agent11.py
+      - name: Pinned Lean strict margins and core-selection algebra
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --retry 3 -fL -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
+          tar --zstd -xf lean.tar.zst
+          export PATH="$PWD/lean-4.36.0-rc2-linux/bin:$PATH"
+          python problems/kemeny-edge-derivative-extrema/sims/gen_kemeny11_lean.py
+          echo '9f80e92deca40cb548fe1295e4b93349b126bc639a04df2e32d100f1ba7f5210  Kemeny11.lean' | sha256sum -c
+          lean --error=hasSorry -o Kemeny11.olean Kemeny11.lean | tee lean-base.txt
+          { echo 'import Kemeny11'; cat problems/kemeny-edge-derivative-extrema/sims/Kemeny11Extra.lean; } > Extra.lean
+          LEAN_PATH="$PWD" lean --error=hasSorry Extra.lean | tee lean-extra.txt
+          test "$(cat lean-base.txt lean-extra.txt | grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]')" -eq 10
