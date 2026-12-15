@@ -1,0 +1,23 @@
+name: Agent48 order-22 two-cut boundary audit
+on:
+  push:
+    branches:
+      - ci/agent48
+    paths:
+      - 'problems/nonbacktracking-stationary-hitting/sims/cap22_agent48_boundary.py'
+      - '.github/workflows/agent48-cap22-boundary.yml'
+permissions:
+  contents: read
+jobs:
+  exact-boundary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: dcd5c6890da655660e0c3984af6f4dd100e1c547
+          path: pinned-cap22
+          persist-credentials: false
+      - name: Independent labelled profile census and exact boundary transport
+        run: python3 -u problems/nonbacktracking-stationary-hitting/sims/cap22_agent48_boundary.py pinned-cap22/problems/nonbacktracking-stationary-hitting/sims/cap22_agent109
