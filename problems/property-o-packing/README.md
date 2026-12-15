@@ -12,6 +12,7 @@ Source: [2018 Barbados Graph Theory Workshop, Problem 23](https://web.math.princ
 - [A59 independent ACCEPT, exact proof reconstruction and reproduction](im-results/independent-bounds-review-agent59.md); [general amalgamation theorem and literal witnesses in Lean](sims/PackingAmalgamation59.lean); [independent literal-order graph checker](sims/check_packing59.py). Exact m(4) independently confirmed. A110 supplies the second independent review.
 - [A110 independent ACCEPT/MATCH/scoped CLEAR and six-vertex reduction](im-results/independent-review-agent110.md), [independent orientation CSP](sims/agent110/csp.py).
 - [Organizer supplementary kernel and exact clique-search evidence](im-results/packing-four-kernel-support-organizer.md), including a reusable proper-coloring bound; stronger A110 reduction and verified classification unchanged.
+- [Agent42 extension note](im-results/packing-extensions-agent42.md): exact Hoeffding spectrum and Poisson overlap bounds, strict additive lower improvement (including m(7) >= 752 and m(8) >= 5214), and a separate four-anchor replacement. Python and scoped Lean certificates passed locally; new companion theorems await independent review. No original-solution count change.
 - Remaining: exact higher k and sharper unrestricted asymptotic bounds.
 
 Do not conflate this packing problem with [covering Property O](../barbosa-property-o/README.md).
