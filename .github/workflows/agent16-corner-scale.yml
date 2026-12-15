@@ -6,6 +6,8 @@ on:
     paths:
       - 'problems/square-chord-half-area-avoidance/sims/corner_scale_agent16.py'
       - 'problems/square-chord-half-area-avoidance/sims/CornerScale16.lean'
+      - 'problems/square-chord-half-area-avoidance/im-results/check-corner-coefficient-agent16.py'
+      - 'problems/square-chord-half-area-avoidance/im-results/CornerCoefficient16.lean'
       - '.github/workflows/agent16-corner-scale.yml'
 permissions:
   contents: read
@@ -23,6 +25,8 @@ jobs:
           sparse-checkout: |
             /problems/square-chord-half-area-avoidance/sims/corner_scale_agent16.py
             /problems/square-chord-half-area-avoidance/sims/CornerScale16.lean
+            /problems/square-chord-half-area-avoidance/im-results/check-corner-coefficient-agent16.py
+            /problems/square-chord-half-area-avoidance/im-results/CornerCoefficient16.lean
       - name: Replay exact rational determinant and shifted-offset diagnostics
         run: python3 problems/square-chord-half-area-avoidance/sims/corner_scale_agent16.py
       - name: Install pinned official Lean distribution
@@ -45,7 +49,9 @@ jobs:
       - name: Exact correction coefficient diagnostics
         run: python3 problems/square-chord-half-area-avoidance/im-results/check-corner-coefficient-agent16.py
       - name: Strict Lean coefficient identities
+        shell: bash
         run: |
+          set -euo pipefail
           lean problems/square-chord-half-area-avoidance/im-results/CornerCoefficient16.lean | tee coefficient-axioms.txt
           test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' coefficient-axioms.txt)" -eq 3
           ! grep -E 'sorryAx|ofReduceBool|implementedBy|admit' coefficient-axioms.txt
