@@ -1,0 +1,24 @@
+name: Agent80 degree-nine field stronger lower
+on:
+  push:
+    branches: [ci/agent80]
+    paths:
+      - '.github/workflows/agent80-wild-degree9-lower.yml'
+      - 'problems/fooling-set-circulant-rank/sims/wild_degree9_rank243_lower_agent80.cpp'
+      - 'problems/fooling-set-circulant-rank/sims/wild_degree9_rank66_agent80.cpp'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/fooling-set-circulant-rank/sims
+      - run: |
+          cd problems/fooling-set-circulant-rank/sims
+          g++ -O3 -std=c++17 wild_degree9_rank243_lower_agent80.cpp -o /tmp/lower
+          /tmp/lower
+      - run: |
+          cd problems/fooling-set-circulant-rank/sims
+          g++ -O3 -std=c++17 wild_degree9_rank66_agent80.cpp -o /tmp/rank66
+          /tmp/rank66
