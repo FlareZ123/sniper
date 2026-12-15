@@ -49,7 +49,7 @@ jobs:
                   assert a and set(a.group(1).split(', ')) <= {'propext','Classical.choice','Quot.sound'}, line
           PY
   publish:
-    if: startsWith(github.event.head_commit.message, 'Agent 59: roots three-prime checkpoint')
+    if: "startsWith(github.event.head_commit.message, 'Agent 59: roots three-prime checkpoint')"
     permissions:
       contents: write
     runs-on: ubuntu-latest
