@@ -1,0 +1,28 @@
+name: Agent 86 exact seven-class seed and excircle-fan box
+on:
+  push:
+    branches:
+      - ci/agent86
+    paths:
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_hexagon_seven_agent148.py'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_excircle_fan_agent86.py'
+      - '.github/workflows/agent86-excircle-fan.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_hexagon_seven_agent148.py
+            problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_excircle_fan_agent86.py
+          sparse-checkout-cone-mode: false
+      - name: Replay exact seed and all new rational inequalities
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_hexagon_seven_agent148.py)" = b71e96c8ef5edbb0731b14918648e7095cef3b44
+          test "$(git rev-parse HEAD:problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_excircle_fan_agent86.py)" = 95db2176c43078c6056f2660d714fc24b4e24c44
+          python3 problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_excircle_fan_agent86.py
