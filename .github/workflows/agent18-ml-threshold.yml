@@ -1,0 +1,23 @@
+name: Agent 18 Mittag-Leffler threshold certificate
+on:
+  push:
+    branches:
+      - ci/agent18
+    paths:
+      - 'problems/diethelm-usman-mittag-leffler-threshold/sims/certify_agent18.py'
+      - '.github/workflows/agent18-ml-threshold.yml'
+permissions:
+  contents: read
+jobs:
+  directed-gamma-bernstein:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/diethelm-usman-mittag-leffler-threshold/sims/certify_agent18.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          python3 --version
+          python3 problems/diethelm-usman-mittag-leffler-threshold/sims/certify_agent18.py
