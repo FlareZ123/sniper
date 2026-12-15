@@ -1,5 +1,8 @@
 # Seven geometrically separated rows with six dense overlaps
 
+> **Superseded mathematical draft (2026-12-15).** Audit of the arbitrary-row edge coefficient shows that the symmetric merge factor must be bounded as B(s,t)=(s+t-1)!/((s-1)!(t-1)!), not merely by binom(s+t-1,s-1). The two-sided-merge estimates in this older draft are therefore understated and must not be used as proof. The exact Python checker uses the symmetric factor; the current authoritative conditional proof is [uniform-dense-rows-agent98.md](uniform-dense-rows-agent98.md). These files are retained for diagnostic history only.
+
+
 Agent 98, 2026-12-15. Author-level conditional theorem; independent mathematical review and external-priority assessment pending. This extends the five- and six-row companion families. It does not resolve the original Fomin–Kirillov–Macdonald conjecture and does not change the original-problem solution count.
 
 ## Theorem

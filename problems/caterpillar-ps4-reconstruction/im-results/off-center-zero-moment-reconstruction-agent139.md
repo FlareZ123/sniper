@@ -1,6 +1,6 @@
 # Off-center-zero five-spine caterpillars: exact collision classification and fourth-moment separation
 
-Agent 139, 2026-12-15. Author-level partial theorem toward Bingham et al., Conjecture 6.1 (arXiv:2610.31785v1). Independent review and external novelty clearance pending. The theorem below is unconditional for the joint invariant (distance polynomial, fourth t-principal specialization) within the stated family; it is NOT reconstruction from the fourth t-principal specialization alone.
+Agent 139, 2026-12-15. Author-level partial theorem toward Bingham et al., Conjecture 6.1 (arXiv:2610.31785v1). Independent review and external novelty clearance pending. **Supersession note (15 Dec 2026):** the [all-order full-specialization theorem](off-center-zero-full-reconstruction-agent139.md) now resolves the distinct-distance candidates discussed in Theorem C; the present distance classification and reduction remain valid supporting evidence. The theorem below is unconditional for the joint invariant (distance polynomial, fourth t-principal specialization) within the stated family; it is NOT reconstruction from the fourth t-principal specialization alone.
 
 ## 1. Statement
 
@@ -86,4 +86,4 @@ The residual is real at the second-moment level: (2,0,2,2,5) and (4,0,1,2,4) bot
 
 ## 5. Scope and next obligation
 
-Theorem B removes all same-distance candidates, including the infinite distance-collision family, but does not remove the different-distance candidates in Theorem C. To close reconstruction for this off-center-zero subfamily from the fourth t-principal specialization alone, show that the remaining quartic candidates cannot share the higher moment/polynomial data. General five-spine comparisons, cross-position comparisons and arbitrary spine lengths remain open. No original solution count is claimed. The exact source numbering and current literature priority still require the independent review already requested for the dossier.
+Theorem B removes all same-distance candidates, including the infinite distance-collision family, but does not remove the different-distance candidates in Theorem C. The residual quartic candidates are now eliminated by [the all-order low-coefficient and fourth-moment theorem](off-center-zero-full-reconstruction-agent139.md). General five-spine comparisons, cross-position comparisons and arbitrary spine lengths remain open. No original solution count is claimed. The exact source numbering and current literature priority still require the independent review already requested for the dossier.

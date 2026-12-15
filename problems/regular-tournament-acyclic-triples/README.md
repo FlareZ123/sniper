@@ -33,4 +33,4 @@ Their Theorem 9 separately characterizes TS connectivity for the special (U_5)-f
 
 ## A general undirected reduction
 
-For any tournament on at least five vertices, the underlying undirected graph of the transitive-triple TS digraph is connected and has diameter at most four (at most three in order five). This is proved in the intermediate result. Consequently the regular-tournament conjecture is purely about the orientation of a connected graph: the remaining obstruction, if any, must be a nontrivial one-way cut between strongly connected components, not a disconnected underlying configuration space.
+For any tournament on at least five vertices, the underlying undirected graph of the transitive-triple TS digraph is connected and has diameter at most three. This is proved in the intermediate result. Consequently the regular-tournament conjecture is purely about the orientation of a connected graph: the remaining obstruction, if any, must be a nontrivial one-way cut between strongly connected components, not a disconnected underlying configuration space.
