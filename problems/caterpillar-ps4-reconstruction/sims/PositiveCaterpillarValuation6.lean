@@ -118,3 +118,54 @@ theorem positive_caterpillar_weight_lower_bound (bs : List (List Nat))
   have e := excess_sum_ge_three bs.flatten h2 h3
   omega
 #print axioms positive_caterpillar_weight_lower_bound
+
+
+theorem zero_block_tight_iff (ys : List Nat)
+    (hneigh : ∀ y ∈ ys, y ≠ 0) :
+    ys.sum = 1 + (ys.map excess).sum ↔ ys.length = 1 := by
+  have hpos : ∀ y ∈ ys, 0 < y := by
+    intro y hy
+    have := hneigh y hy
+    omega
+  have hsum := positive_sum_eq ys hpos
+  omega
+
+theorem excess_sum_eq_iff_zero (ys : List Nat) :
+    (ys.map excess).sum = ys.sum ↔ ∀ y ∈ ys, y = 0 := by
+  induction ys with
+  | nil => simp
+  | cons a as ih =>
+    simp only [List.map_cons, List.sum_cons, List.mem_cons]
+    constructor
+    · intro h
+      have ha_le := excess_le a
+      have ht_le := excess_sum_le as
+      have ha_eq : excess a = a := by omega
+      have ht_eq : (as.map excess).sum = as.sum := by omega
+      have ha_zero : a = 0 := by
+        unfold excess at ha_eq
+        split at ha_eq <;> omega
+      have htail := (ih.mp ht_eq)
+      intro y hy
+      rcases hy with rfl | hy
+      · exact ha_zero
+      · exact htail y hy
+    · intro h
+      have ha_zero : a = 0 := h a (by simp)
+      have htail : ∀ y ∈ as, y = 0 := by
+        intro y hy
+        exact h y (by simp [hy])
+      have htail_eq := ih.mpr htail
+      subst a
+      simp [excess, htail_eq]
+
+theorem positive_block_tight_iff (x : Nat) (ys : List Nat) (hx : 0 < x) :
+    x + ys.sum = 1 + excess x + (ys.map excess).sum ↔ ∀ y ∈ ys, y = 0 := by
+  rw [one_add_excess_eq x hx]
+  constructor
+  · intro h
+    have hsum : ys.sum = (ys.map excess).sum := Nat.add_left_cancel h
+    exact (excess_sum_eq_iff_zero ys).mp hsum.symm
+  · intro h
+    have hsum := (excess_sum_eq_iff_zero ys).mpr h
+    omega
