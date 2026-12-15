@@ -140,7 +140,23 @@ Equations (8) and (9) give
 K_m(\rho)<-\delta+2\varepsilon
 =-\frac{\delta+\gamma}{2}<-\gamma.
 ]
-Combining this with (4) and (L(x)=x^\rho+O(\log x)) yields a negative-axis decay rate strictly greater than the margin required by the A18 Laplace-rotation argument. Thus the finite-scale construction replaces the non-effective canonical-product normal-family input for **every** fixed intermediate ratio (q<p<2q). The scale count is explicit and (O((\delta-\gamma)^{-2})); it grows polynomially, rather than exponentially, as the critical boundary is approached.
+Combining this with (4) and (L(x)=x^\rho+O(\log x)) yields a negative-axis decay rate strictly greater than the margin required by the A18 Laplace-rotation argument. Thus the finite-scale construction replaces the non-effective canonical-product normal-family input for **every** fixed intermediate ratio (q<p<2q). The scale count is explicit and (O((\delta-\gamma)^{-2})\).
+
+For the A18 integer parameters this count admits a uniform polynomial bound. If \(\phi\le\pi/2\), then \(\gamma=0\) and
+\[
+\delta=\sin(\pi(\rho-1/2))\ge 2\rho-1=(2q-p)/p\ge1/p.
+\]
+If \(\phi>\pi/2\), then
+\[
+\delta-\gamma
+=2\sin(\pi\rho-\pi/(2p))\sin(\pi/(2p)).
+\]
+Since \(q\le p-1\), the first sine is at least \(\sin(3\pi/(2p))\ge3/p\), while the second is at least \(1/p\). Thus in either case \(\delta-\gamma\ge1/p^2\), so \(\varepsilon\ge1/(4p^2)\). Because \(\pi>3\), the single choice
+\[
+\boxed{m=128p^4}
+\]
+satisfies both scale-count conditions above for every \(q<p<2q\). Therefore the normal-family decay input can be replaced using at most \(128p^4\) finite algebraic dilation scales, uniformly over all intermediate integer ratios.
+
 
 ## 4. Small exact rational certificate
 
