@@ -21,7 +21,8 @@ def main():
     if len(sys.argv) != 2:
         raise SystemExit("usage: analyze_seed_motif_budget51.py seed67.txt")
     labels = []
-    saturated = []
+    budgets = []
+    full = []
     failures = []
     for line in open(sys.argv[1], encoding="utf-8"):
         if not line.strip():
@@ -37,13 +38,20 @@ def main():
             gate = lexicographic_singleton_gate(rows, k)
             if gate["status"] == "violation":
                 failures.append((label, "lexicographic", k, gate["order"], str(gate["gap"])))
-            elif gate["saturated"]:
-                saturated.append((label, k, len(gate["saturated"]), gate["status"]))
+            elif gate["status"] == "slack":
+                budgets.append((label, k, gate["order"], gate["counts"][gate["order"]],
+                                gate["additional_family_budget"], gate["total_family_bound"],
+                                len(gate["saturated"])))
+            elif gate["status"] == "saturated":
+                full.append((label, k, gate["tier_bounds"]))
         labels.append(label)
     print("Reconstructed narrow laws:", len(labels))
-    print("Laws with at least one saturated lower coefficient tier:", len(saturated))
-    for row in saturated:
-        print("SAT", *row)
+    print("First-slack tier count budgets:", len(budgets))
+    for row in budgets[:100]:
+        print("BUDGET", *row)
+    print("Fully saturated score fibres:", len(full))
+    for row in full:
+        print("FULL", *row)
     print("Necessary-gate violations:", len(failures))
     for row in failures[:30]:
         print("FAIL", *row)

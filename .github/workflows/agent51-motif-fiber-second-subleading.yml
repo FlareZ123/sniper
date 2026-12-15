@@ -22,5 +22,5 @@ jobs:
         run: python3 problems/mahonian-positive-representations/sims/verify_motif_second_subleading51.py
       - name: Reconstruct the 186-law narrow packet
         run: node problems/mahonian-positive-representations/sims/conditional_twin_seeds67.js > /tmp/seed67.txt
-      - name: Apply first and second subleading gates to the packet
+      - name: Apply all-order singleton coefficient budgets to the packet
         run: python3 problems/mahonian-positive-representations/sims/analyze_seed_motif_budget51.py /tmp/seed67.txt

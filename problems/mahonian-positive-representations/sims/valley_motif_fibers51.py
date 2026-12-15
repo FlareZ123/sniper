@@ -189,13 +189,14 @@ def elementary_symmetric(values,degree):
 
 
 def lexicographic_singleton_gate(rows,k):
-    """All-order coefficient gate, using singleton families at every motif count."""
+    """All-order singleton gate plus the exact family-count budget at first slack."""
     counts=[weight_counts(rows,k-t)[k] for t in range(k+1)]
     if counts[0]>1:
-        return {"status":"violation","order":0,"gap":Fraction(1-counts[0],factorial(k)),"saturated":[],"counts":counts}
+        return {"status":"violation","order":0,"gap":Fraction(1-counts[0],factorial(k)),"saturated":[],"counts":counts,"tier_bounds":[]}
     if counts[0]==0:
-        return {"status":"inactive","order":0,"gap":None,"saturated":[],"counts":counts}
+        return {"status":"inactive","order":0,"gap":None,"saturated":[],"counts":counts,"tier_bounds":[]}
     p=euler_coefficients(k);saturated=[]
+    tier_bounds=[{"tier":0,"singleton_count":counts[0],"additional_budget":0,"total_bound":1}]
     for s in range(1,k+1):
         rhs=Fraction(0);lhs=Fraction(0)
         for t in range(s+1):
@@ -205,12 +206,16 @@ def lexicographic_singleton_gate(rows,k):
             lhs+=Fraction(counts[t]*(-1)**(s-t)*elementary_symmetric(range(m,m+r),s-t),factorial(r))
         gap=rhs-lhs
         if gap<0:
-            return {"status":"violation","order":s,"gap":gap,"saturated":saturated,"counts":counts}
+            return {"status":"violation","order":s,"gap":gap,"saturated":saturated,"counts":counts,"tier_bounds":tier_bounds}
+        r=k-s
+        extra=(gap.numerator*factorial(r))//gap.denominator
+        bound={"tier":s,"singleton_count":counts[s],"additional_budget":extra,"total_bound":counts[s]+extra}
+        tier_bounds.append(bound)
         if gap==0:
             saturated.append(s)
         else:
-            return {"status":"slack","order":s,"gap":gap,"saturated":saturated,"counts":counts}
-    return {"status":"saturated","order":k,"gap":Fraction(0),"saturated":saturated,"counts":counts}
+            return {"status":"slack","order":s,"gap":gap,"additional_family_budget":extra,"total_family_bound":counts[s]+extra,"saturated":saturated,"counts":counts,"tier_bounds":tier_bounds}
+    return {"status":"saturated","order":k,"gap":Fraction(0),"saturated":saturated,"counts":counts,"tier_bounds":tier_bounds}
 
 
 def lexicographic_singleton_violations(rows,tight,kmax):
