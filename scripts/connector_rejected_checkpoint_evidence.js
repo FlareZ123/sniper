@@ -1,7 +1,7 @@
 // Read-only bounded discovery of recoverable evidence after rejected checkpoints.
 // Paste the first function into Code Mode. Use preparedRecoveryPlan separately
 // for selected exact pins. Offline: node scripts/connector_rejected_checkpoint_evidence.js.
-async function discoverRejectedCheckpointEvidence({revision=null,limit=3,page=1,maxCalls=18,maxPins=12,runIds=null,inspectPackets=false,includePrefixMismatch=false}={},client=tools){
+async function discoverRejectedCheckpointEvidence({revision=null,limit=3,page=1,maxCalls=18,maxPins=12,runIds=null,inspectPackets=false,includePrefixMismatch=false,includePushWrappers=false}={},client=tools){
   const repository="FlareZ123/sniper", api="https://api.github.com/repos/"+repository;
   const sha=x=>typeof x==="string"&&/^[0-9a-f]{40}$/.test(x);
   const integer=(x,a,b)=>Number.isSafeInteger(x)&&x>=a&&x<=b;
@@ -10,9 +10,9 @@ async function discoverRejectedCheckpointEvidence({revision=null,limit=3,page=1,
   if(runIds!==null&&(!Array.isArray(runIds)||runIds.length<1||runIds.length>8||
       runIds.some(id=>!integer(id,1,Number.MAX_SAFE_INTEGER))||new Set(runIds).size!==runIds.length))
     throw Error("runIds must contain 1..8 distinct exact positive workflow run IDs");
-  if(typeof inspectPackets!=="boolean"||typeof includePrefixMismatch!=="boolean"||
-      includePrefixMismatch&&runIds===null||runIds!==null&&page!==1)
-    throw Error("Use boolean inspection options; prefix-mismatch inspection requires exact runIds; page applies only to listing");
+  if(typeof inspectPackets!=="boolean"||typeof includePrefixMismatch!=="boolean"||typeof includePushWrappers!=="boolean"||
+      (includePrefixMismatch||includePushWrappers)&&runIds===null||runIds!==null&&page!==1)
+    throw Error("Use boolean inspection options; prefix-mismatch or push-wrapper inspection requires exact runIds; page applies only to listing");
   let calls=0;
   async function counted(f){
     if(calls>=maxCalls)throw Error("API call budget exhausted; no complete report for this run");
@@ -57,6 +57,49 @@ async function discoverRejectedCheckpointEvidence({revision=null,limit=3,page=1,
     if(!Array.isArray(data.workflow_runs)||data.workflow_runs.length>limit)throw Error("Unexpected bounded workflow-run page");
     selection=data.workflow_runs;
   }else selection=runIds.map(requestedId=>({requestedId}));
+  // Deliberately recognize a small literal YAML subset, not arbitrary YAML.
+  // Never run or evaluate workflow content; fail closed on ambiguous shapes.
+  function literalPushPublisher(source, branch){
+    if(typeof source!=="string"||source.length>65536||source.includes("\t")||source.includes("\0"))
+      throw Error("Unsupported push wrapper size or characters");
+    const lines=source.replace(/\r\n/g,"\n").split("\n");
+    const hits=lines.map((line,i)=>line.includes("scripts/publish_research_checkpoint.py")&&
+      !/^\s*#/.test(line)&&!/^ +\/scripts\/publish_research_checkpoint\.py\s*$/.test(line)?i:-1).filter(i=>i>=0);
+    if(!hits.length)return null;
+    if(hits.length!==1||!/^ {8}run: python3 scripts\/publish_research_checkpoint\.py *$/.test(lines[hits[0]]))
+      throw Error("Unsupported or multiple publisher command occurrences");
+    let i=hits[0]-1;
+    const values=new Map();
+    for(;i>=0;i--){
+      if(lines[i]==="        env:")break;
+      const m=/^ {10}([A-Z][A-Z0-9_]*): (.+)$/.exec(lines[i]);
+      if(!m||values.has(m[1]))throw Error("Unsupported or duplicate publisher step env entry");
+      values.set(m[1],m[2].trimEnd());
+    }
+    if(i<1||!/^ {6}- name: [^|>{}\[\]&*!#][^\r\n]*$/.test(lines[i-1]))
+      throw Error("No unambiguous literal publisher step");
+    const prior=(from,indent)=>{
+      for(let j=from;j>=0;j--){
+        if(!lines[j].trim()||/^\s*#/.test(lines[j]))continue;
+        if(lines[j].length-lines[j].trimStart().length<=indent)return j;
+      }
+      return -1;
+    };
+    const steps=prior(i-2,4),job=prior(steps-1,2),jobs=prior(job-1,0);
+    if(steps<0||lines[steps]!=="    steps:"||job<0||!/^ {2}[A-Za-z0-9_-]+:$/.test(lines[job])||
+        jobs<0||lines[jobs]!=="jobs:")
+      throw Error("Publisher step is not in an unambiguous jobs/steps sequence");
+    const literal=(key,pattern)=>{
+      const value=values.get(key);
+      if(typeof value!=="string")throw Error("Missing literal "+key);
+      const unquoted=value.startsWith("'")&&value.endsWith("'")||value.startsWith('"')&&value.endsWith('"')?value.slice(1,-1):value;
+      if(!pattern.test(unquoted))throw Error("Nonliteral or invalid "+key);
+      return unquoted;
+    };
+    const agent=literal("AGENT",/^agent[1-9][0-9]*$/), prepared=literal("PREPARED",/^[0-9a-f]{40}$/);
+    if(branch!=="ci/"+agent)throw Error("Publisher AGENT does not match run branch");
+    return {agent,prepared};
+  }
   let liveProblems=null;
   const seen=new Set(), reports=[];
   for(const item of selection){
@@ -72,15 +115,28 @@ async function discoverRejectedCheckpointEvidence({revision=null,limit=3,page=1,
       }
     }
     const info={runId:run.id,createdAt:run.created_at};
-    if(run.path!==".github/workflows/publish-research-checkpoint.yml"){
-      reports.push({...info,status:"other-workflow"});continue;
-    }
-    const title=run.display_title??run.name;
-    const match=typeof title==="string"&&/^Research checkpoint (agent[1-9][0-9]*) ([0-9a-f]{40})$/.exec(title);
-    if(!match||!integer(run.id,1,Number.MAX_SAFE_INTEGER)||run.event!=="workflow_dispatch"||run.conclusion!=="failure"){
-      reports.push({...info,status:"unrecognized-run-metadata"});continue;
-    }
-    const [,agent,prepared]=match;
+    let agent,prepared;
+    if(run.path===".github/workflows/publish-research-checkpoint.yml"){
+      const title=run.display_title??run.name;
+      const match=typeof title==="string"&&/^Research checkpoint (agent[1-9][0-9]*) ([0-9a-f]{40})$/.exec(title);
+      if(!match||!integer(run.id,1,Number.MAX_SAFE_INTEGER)||run.event!=="workflow_dispatch"||run.conclusion!=="failure"){
+        reports.push({...info,status:"unrecognized-run-metadata"});continue;
+      }
+      [,agent,prepared]=match;
+    }else if(includePushWrappers&&run.event==="push"&&run.conclusion==="failure"&&
+      integer(run.id,1,Number.MAX_SAFE_INTEGER)&&sha(run.head_sha)&&
+      typeof run.path==="string"&&/^\.github\/workflows\/[A-Za-z0-9_.-]+\.ya?ml$/.test(run.path)&&
+      typeof run.head_branch==="string"&&/^ci\/agent[1-9][0-9]*$/.test(run.head_branch)){
+      try{
+        const wf=await counted(async()=> (await client.mcp__GitHub__fetch_file({
+          repository_full_name:repository,path:run.path,ref:run.head_sha})).result);
+        if(!wf||!sha(wf.sha)||wf.encoding!=="utf-8"||wf.git_lfs_pointer)throw Error("Incomplete pinned workflow file");
+        const parsed=literalPushPublisher(wf.content,run.head_branch);
+        if(!parsed){reports.push({...info,status:"other-workflow"});continue;}
+        ({agent,prepared}=parsed);
+        Object.assign(info,{source:"literal-push-wrapper",workflowHead:run.head_sha,workflowPath:run.path,workflowBlob:wf.sha});
+      }catch(error){reports.push({...info,status:"incomplete",error:String(error)});if(calls>=maxCalls)break;continue;}
+    }else{reports.push({...info,status:"other-workflow"});continue;}
     Object.assign(info,{agent,prepared});
     if(seen.has(prepared)){reports.push({...info,status:"duplicate-prepared-in-page"});continue;}
     seen.add(prepared);
@@ -97,7 +153,7 @@ async function discoverRejectedCheckpointEvidence({revision=null,limit=3,page=1,
       const prefixMatches=pc.message.startsWith("Agent "+n+": "); // Same literal prefix as the guarded publisher.
       if(!prefixMatches&&!includePrefixMismatch)throw Error("Unrecognized prepared title prefix; exact runIds with includePrefixMismatch:true permits evidence inspection only");
       info.titlePrefixMatches=prefixMatches;
-      if(!prefixMatches)info.identityWarning="Run title and prepared commit prefix disagree; exact object leads only, no agent attribution or automatic planner arguments.";
+      if(!prefixMatches)info.identityWarning="Run metadata and prepared commit prefix disagree; exact object leads only, no agent attribution or automatic planner arguments.";
       const parent=pc.parents[0].sha, d=await compare(parent,prepared);
       if(d.status!=="ahead"||d.ahead_by!==1||d.behind_by!==0||d.too_large||
         !Array.isArray(d.files)||d.files.length>=300||new Set(d.files.map(x=>x.filename)).size!==d.files.length)
@@ -151,7 +207,7 @@ async function discoverRejectedCheckpointEvidence({revision=null,limit=3,page=1,
     if(calls>=maxCalls)break;
   }
   return {repository,revision:live,...(runIds===null?{selection:"failure-page",page,runLimit:limit}:{selection:"exact-run-ids",requestedRunIds:runIds}),listedRuns:selection.length,reportedRuns:reports.length,
-    calls,maxCalls,reports,note:"Bounded read-only failure metadata and exact prepared/live tree comparison. Run listing can change between pages; exact runIds avoid page drift. Not a complete loss census or a proof verdict. Existing packets may be partial; inspectPackets checks exact eligible objects, not manifest validity. Live-different may be a newer revision. Only selected ordinary problem-local proof/workplace/sim/formal files are eligible; no statuses, dossier README, agent state, resources or messages. Inspect candidates; pass nonempty exact pins to preparedRecoveryPlan against a fresh revision only for a new packet. Do not overwrite an existing packet or infer author identity from a mismatched prefix."};
+    calls,maxCalls,reports,note:"Bounded read-only failure metadata and exact prepared/live tree comparison. Run listing can change between pages; exact runIds avoid page drift. Optional exact push-wrapper inspection recognizes only literal publisher steps at the run head SHA. Not a complete loss census or a proof verdict. Existing packets may be partial; inspectPackets checks exact eligible objects, not manifest validity. Live-different may be a newer revision. Only selected ordinary problem-local proof/workplace/sim/formal files are eligible; no statuses, dossier README, agent state, resources or messages. Inspect candidates; pass nonempty exact pins to preparedRecoveryPlan against a fresh revision only for a new packet. Do not overwrite an existing packet or infer author identity from a mismatched prefix."};
 }
 
 async function testRejectedCheckpointEvidence(){
@@ -273,7 +329,45 @@ async function testRejectedCheckpointEvidence(){
   req(formalPacket.reports[0].packetCoverage.coveredByExactInertPacketWhenNotLive===3&&
       formalPacket.reports[0].candidateCount===1&&formalPacket.reports[0].candidates[0].blob===id(107),
       "exact compressed formal archive coverage; executable copy not inert");
-  return "PASS: exact pins, identical/moved files, archive/duplicate, other workflow, cap, budget, truncated/oversized metadata, absent dossier, invalid title; exact run IDs, missing runs, partial/complete inert packet coverage, truncation, explicit title-mismatch inspection, invalid selections, and compressed formal certificate coverage";
+  // Exact push wrapper regressions. Use the actual A11/A64 wrapper shape,
+  // not a guessed run title or branch tip. Unsupported dynamic/duplicate
+  // metadata remains incomplete and never returns planner arguments.
+  archives.tree.pop();
+  runs=[{id:20,created_at:"2026-12-15T03:39:05Z",event:"push",conclusion:"failure",
+    path:".github/workflows/agent8-check.yml",head_branch:"ci/agent8",head_sha:id(40),display_title:"not a dispatch title"}];
+  let workflow="name: Agent8 push\non:\n  push:\n    branches: [ci/agent8]\njobs:\n  publish:\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          sparse-checkout: |\n            /scripts/publish_research_checkpoint.py\n            /scripts/result_records.py\n      - name: Replay prepared data without executing it\n        env:\n          PREPARED: '"+p+"'\n          AGENT: agent8\n          REPLAY_INDEXES: '[]'\n        run: python3 scripts/publish_research_checkpoint.py\n";
+  let workflowReads=0;
+  client.mcp__GitHub__fetch_file=async({repository_full_name,path,ref})=>{
+    req(repository_full_name==="FlareZ123/sniper"&&path===runs[0].path&&ref===id(40),"exact workflow run head pin");
+    workflowReads++;return {result:{sha:id(41),encoding:"utf-8",content:workflow}};
+  };
+  const skippedPush=await discoverRejectedCheckpointEvidence({runIds:[20]},client);
+  req(skippedPush.reports[0].status==="other-workflow"&&workflowReads===0,"push inspection opt-in");
+  const push=await discoverRejectedCheckpointEvidence({runIds:[20],includePushWrappers:true},client);
+  req(push.reports[0].status==="checked"&&push.reports[0].source==="literal-push-wrapper"&&
+    push.reports[0].workflowHead===id(40)&&push.reports[0].workflowBlob===id(41)&&
+    push.reports[0].prepared===p&&push.reports[0].candidateCount===4,"literal wrapper and exact candidates");
+  const literal=workflow;
+  for(const bad of [
+    literal.replace("PREPARED: '"+p+"'","PREPARED: "+String.fromCharCode(36)+"{{ inputs.prepared }}"),
+    literal.replace("AGENT: agent8","AGENT: agent9"),
+    literal.replace("    steps:","    steps: |"),
+    literal.replace("AGENT: agent8","AGENT: agent8\n          AGENT: agent8"),
+    literal+"\n        run: python3 scripts/publish_research_checkpoint.py\n",
+    literal.replace("run: python3 scripts/publish_research_checkpoint.py","run: |\n          python3 scripts/publish_research_checkpoint.py")
+  ]){
+    workflow=bad;
+    const invalid=await discoverRejectedCheckpointEvidence({runIds:[20],includePushWrappers:true},client);
+    req(invalid.reports[0].status==="incomplete"&&!invalid.reports[0].suggestedPlannerArgs,"ambiguous or dynamic wrapper fails closed");
+  }
+  workflow=literal;
+  routes.get("/git/commits/"+p).message="Wrong author title: proof";
+  const badPushPrefix=await discoverRejectedCheckpointEvidence({runIds:[20],includePushWrappers:true,includePrefixMismatch:true},client);
+  req(badPushPrefix.reports[0].status==="checked"&&!badPushPrefix.reports[0].titlePrefixMatches&&
+    !badPushPrefix.reports[0].suggestedPlannerArgs,"push prefix mismatch evidence only");
+  let broadRefused=false;try{await discoverRejectedCheckpointEvidence({includePushWrappers:true},client)}catch(e){broadRefused=true}
+  req(broadRefused,"push wrapper inspection requires exact IDs");
+  return "PASS: exact pins, identical/moved files, archive/duplicate, other workflow, cap, budget, truncated/oversized metadata, absent dossier, invalid title; exact run IDs, missing runs, partial/complete inert packet coverage, truncation, explicit title-mismatch inspection, invalid selections, compressed formal certificate coverage, and literal pinned push wrappers with ambiguous/dynamic fail-closed cases";
 }
 if(typeof module!=="undefined"&&module.exports){
   module.exports={discoverRejectedCheckpointEvidence};

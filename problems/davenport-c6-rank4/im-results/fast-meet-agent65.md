@@ -1,0 +1,15 @@
+# Agent 65: exact accelerated kernel checker for the 13-pair terminal
+
+**Status:** formal search correctness, not a fully kernel-certified census. This extends [sorted coverage](sorted-meet-formalization-agent65.md) without a new assumption on the actual sequence. For arbitrary indexed D, S, f with f(0)=false, `BucketMeet65.fastSurvivor_iff` equates the optimized Boolean to existence of a 13-term good list with total S. The no-survivor corollary has no extra axioms.
+
+## Algorithms and proof
+- `FastMask65.lean`: injective radix-five encoding V→Nat, exact bitset membership and disjointness. For digit stride 5^j, translation by t splits digits into low/nonwrapping and high/wrapping parts, shifts them by t·5^j and (5−t)·5^j, and unions. Four such rotations give the exact translate of any subset-sum set, including all out-of-range bit indices. Forty literal masks are checked by ordinary kernel reduction.
+- `FastMeet65.lean`: each prefix keeps subset sums A, −A and f−A. On adding a, A→A∪(A+a), −A→(−A)∪(−A−a), f−A→(f−A)∪(f−A−a). This avoids a per-leaf 625-by-|F| reconstruction. Cross validity is two mask intersections, with exactly the zero bit removed for the empty/empty exception. The proved state correspondence preserves the sorted enumeration and join.
+- `BucketMeet65.lean`: exact 625 total-indexed buckets, verified membership, and equality of bucket search to the original nested list search. This only inspects compatible total buckets.
+- `Smoke65.lean`: ordinary `by decide` closes three test instances, including a positive witness with repeated indices, an impossible rank-three domain, and exclusion by a cross-forbidden sum.
+
+## Reproduction
+Use Lean 4.36.0-rc2, from `sims/one-double79`: `export LEAN_PATH="$PWD"`; compile MeetPairs79, SortedMeet65, FastMask65, FastMeet65 and BucketMeet65 in that order using `lean --trust=0 -o NAME.olean NAME.lean`; run `lean --trust=0 Smoke65.lean`. Local success; 7+11+5 displayed new axiom reports contain only propext and Quot.sound. Smoke kernel checking took about 9 seconds locally (peak ~1.9GB); a direct real-case test is more expensive, so this is not a claim of scalable kernel certification yet. A push-triggered CI test uses exact blobs, commit [a9299b4](https://github.com/FlareZ123/sniper/commit/a9299b48b094cfd6d1765b2ee32973a48510c6d8).
+
+## Real input recovery
+Rebuilt the exact A79 one-double input from the frozen source files and all nine specified contraction ranges (five nonzero relations and four zero relation ranges). The 4,000 normalized tuples, 18,880 top, 15,040 centered totals reproduce the review. The domain output SHA-256 `2d371d65b1da11ceeeaa6ec61fb9dc12d63a2c7ea12a6e0527aaa1a08375dd55` and pair-domain output `ecef432617f6ca21a509b39de1130374ae024d5b903d4f48a9065913b838d712` match A79. The latter contains all 256 one-double cases, 5232 allowed pair entries (100 domains of size 18, 156 size 22). Thus no artifact or census provenance assumption is necessary beyond the frozen executable generation. Remaining work: proof-producing certificate for these concrete instances, plus the 710 zero-double cases and upstream classification links.

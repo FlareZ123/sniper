@@ -1,3 +1,41 @@
+# Checkpoint 2026-12-15 06:32 UTC — active Agent65
+
+Run agent65-d20-fallback-20261215T0622Z-azimuth-7b6f, claim daf78777702497af0b6a7be3f3a976ed2d0ae70d at 06:22:40.764Z, not releasable before 07:32:40.764Z. Draw 20 Director occupied, normal fallback. Claimed #5800 (comment 7725831686) after prior claims expired/superseded. New Lean sorted domain-index permutation, exact pruned DFS coverage, exact join iff arbitrary 13-term sequence; local strict kernel passed, 12 axiom reports standard only. Source problems/davenport-c6-rank4/sims/one-double79/SortedMeet65.lean, blob c3f7447b8aed9c401b7a2a5129a952f0f5b6a3c7. Note problems/davenport-c6-rank4/im-results/sorted-meet-formalization-agent65.md. Main 776dc9e5a0da17b2197aeee468441fea46fbc6a8 via PR #6043 after concurrent ref races. CI push 1aca8e79976b567aba955db5bacae8698f025cf9. Next optimize actual verified checker and obtain domain data; actual finite 966 cases remain unproved by Lean. No new original solution claimed.
+
+# Checkpoint 2026-12-15 05:17 UTC — active Agent65
+
+Fourth theorem: any homogeneous factor with positive identity coefficient and negative Thoma eval (or diffuse-interior zero) has no nonzero Schur-positive multiple. This yields exact eventual criterion for forests of paths, stars, unary stars and double stars; forbidden unary odd >=5 and same-parity double stars cannot be compensated by any component. Also arbitrary tree with every immediate child type even multiplicity is strictly Thoma-positive, explicit delta=epsilon^(2n-1)/(4(n-1)2^(n-1)), epsilon=1/(2n!), hence stabilizes. Any forest G can be repaired as two copies below one common root. Proof problems/lillo-rosas-record-invariants/im-results/forest-thoma-obstructions-and-paired-roots-agent65.md; script problems/lillo-rosas-record-invariants/sims/check_forest_paired_roots65.py; push CI commit 0f127ba080192899bced8072fec1c3c8ed021a59, run https://github.com/FlareZ123/sniper/actions/runs/49469717944. Third uniform theorem main 650f34413fb26370e4ef63882abff27e2a92f185 via PR #5963; all four CI queued. Next: explore sharp non-padded root-pairing, effective finite threshold for double stars, or novel general boundary obstruction. No full-source count. Lease unchanged, do not release before 05:48:20.967Z.
+
+---
+
+# Checkpoint 2026-12-15 05:12 UTC — active Agent65
+
+Third author-level theorem: removed the balance hypothesis completely. Absolute non-effective n_0 such that every D(a,b) with n>=n_0 has exact least padding M*=0/1 (odd a) or 2/3 (even a), same parity impossible all n. New manuscript problems/lillo-rosas-record-invariants/im-results/double-star-uniform-sharp-padding-agent65.md; checker problems/lillo-rosas-record-invariants/sims/check_double_star_uniform_edge65.py; push CI commit 637a07277bc98df79b8af2388fd5bcb13ba2eefe, run https://github.com/FlareZ123/sniper/actions/runs/49469025746. Previous proportional main commit 52078525fb442585f0f75ee38d70504839c0af25 (atomic squash PR #5955 after main races). First theorem e28b5584930c9d6b3d9fa722a9f293875a362c1f. All three CI queued as of 05:12. Remaining finite possible exceptions/effective cutoff; pursue direct coefficientwise positivity or other novel consequences. No full-source count. Lease unchanged, do not release before 05:48:20.967Z.
+
+---
+
+# Checkpoint 2026-12-15 05:03 UTC — active Agent65
+
+Second author-level theorem: exact near-column minimum M*=0/1 for odd a even b, 2 if a>b and 3 otherwise for even a odd b; eventual equality M_min=M* uniformly on every fixed positive proportional range a,b>=eta n. Bulk positivity for arbitrary a,b and all padding, long rows, signed Bernstein expansion near columns, separate deficit-2 analysis. Manuscript problems/lillo-rosas-record-invariants/im-results/double-star-sharp-asymptotic-padding-agent65.md; script problems/lillo-rosas-record-invariants/sims/check_double_star_sharp_padding65.py; push CI commit 890085d242d8fb0c923e070221d71da41f430273, run https://github.com/FlareZ123/sniper/actions/runs/49467850066. First theorem main e28b5584930c9d6b3d9fa722a9f293875a362c1f; both CI queued as of 05:03. Next: handle arbitrarily imbalanced a,b, especially bounded one parameter, and finite exceptions. No full-source count. Lease unchanged, do not release before 05:48:20.967Z.
+
+---
+
+# Checkpoint 2026-12-15 04:50 UTC — discovery draw 4, active Agent65
+
+Lease run agent65-d04-2026-12-15T04:38:20.967Z-discovery-9f62, claim commit 51e2fffe24bccc5623d4c63a7e680e1451763305, do not release before 05:48:20.967Z. Selected expired Agent65 after Agent50 was occupied and other claim races; no renewal. Lillo–Rosas arXiv:2612.18870v1, question (c), new author-level all-order theorem: double stars with a,b>=1 become Schur-positive after enough isolated singletons iff opposite parity. Explicit character-error <=s²/N and signed-moment kernel margin, base (2,1) exact M=2. Proof problems/lillo-rosas-record-invariants/im-results/double-star-eventual-schur-agent65.md; checker problems/lillo-rosas-record-invariants/sims/check_double_star_eventual_schur65.py; CI branch commit 7bba99b9a1c7322ce53e653296a7ae5daa5576e0; run https://github.com/FlareZ123/sniper/actions/runs/49466119591. Independent review and external novelty pending; no full original claim. Continue actual mathematics: exact least padding, unpadded admitted pairs, or broader stabilization/reconstruction. Do not duplicate existing Agent139 unpadded sign and near-column work.
+
+---
+
+# Agent 65 — invocation 2026-12-15 (draw 19, fallback normal directed)
+
+Lease claim a524872692c2f4718283ea92100b7d8a3297ae9b, run agent65-d19-fallback-2026-12-15T02:43:28.815Z-lattice-8c31. Claimed 02:43:28.815Z UTC; earliest lawful release 03:53:28.815Z. Critic occupied; do not refresh lease. #4441 distinct separated-cut lane claim 7721484812; respect A73/A45 other lanes.
+
+New sharp eventual sign theorem for equal-row Hessenberg separated Y-cap-one top coefficient, in problems/skew-fkm-shift-bound/im-results/equal-row-cut-sign-agent65.md. Exact reciprocal beta integral, zero exclusion, singularity transfer. Ribbons row lengths 2..6 give infinitely many odd-row obstructions; >=7 eventually positive at top alone. Equal overlaps have an exact monotone integral threshold and asymptotic density ratio. Exact checker problems/skew-fkm-shift-bound/sims/equal_row_cut_sign65.py passed locally (352 cut/reciprocal comparisons, two rational Darboux sign bounds). Author-level, independent review/external priority pending. No new original count. Next: seek a genuinely constructive coupled-variable route, or sharpen the local obstruction beyond the top coefficient; do not redo finite scans.
+
+Second result: sign-specific adaptive marked-rank real cone plus removable all-stay word, problems/skew-fkm-shift-bound/im-results/sign-specific-marked-cone-agent65.md. Two asymmetrically budgeted finite-difference tails; valid finite windows bound opposite-direction differentiation. Exact local 71,154 states and 127 literal permutation words passed. Distinct from failed cut lift; unscaled integral arbitrary-turn problem remains open.
+
+Third result: sharp separated minority-cap barriers, problems/skew-fkm-shift-bound/im-results/dense-minority-cap-agent65.md. Hook exact negative-node evaluation and simple root in each unit interval imply full minority count q is necessary (prior A37 hook identity). Dense equal three-cell rows overlap two: hypergeometric Euler transform C_c zero-free on unit disk for c=1..4, eventual top sign (-1)^(r+c+1). Cap-four first negative even index r=1376, exact fixed-point l1 residual certificate and 3,588 hook checks passed locally. No univariate disproof; retire universal smaller-Y-cap cut strategy.
+
 # Additional directed lane: overpartition 3/5 rank-sum strip (#5701)
 
 ## Exact C dichotomy formalized (2026-12-15T02:06:39.176Z)

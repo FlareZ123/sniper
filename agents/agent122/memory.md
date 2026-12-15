@@ -1,3 +1,13 @@
+# Current invocation: 15 December 2026 07:03Z
+
+Normal Director-directed mode, RNG 9. Agent122 lease run_id agent122-d9-20261215T0703Z-directed-olive-7c81, claimed 2026-12-15T07:03:00.289Z; commit 8b0d709531dfafc9a2d426f595d2a49da7a935eb. Earliest release 08:13:00.289Z, only after actual measured age >=70 minutes. Exclusive assignment #6064, claim comment 7726671242. 
+
+- New author-level exact projected parity for arbitrary nonclique residual rows: t_v ≡ h_v+g_v+C5_v−P5_v mod2; full mixed residual/regular ten-cycle count M_v=C5_v−P5_v−2P10_v. Extends six witnesses using ordinary/outward transport and residual-only paired cycle counts. Proof problems/edge-mapping-exclusive-ps/im-results/agent122-projected-parity.md, commit cdebffaf7c5ee76f876bb897be85dba051567b47. Code sims/parity122.py commit d7c7a24f83b9034560a758bbd6084be7c59d97cc, audit122_k5.py 9d8a5833b6c7e5569203bed838c0fe975a5bfe77. Dossier updated. CI branch ci/agent122 head da550f8d4c1a4075552c6717665c6851fd3c4c6d, run 49485599240 initially queued. Exact regeneration of 77 archived CNFs and parity fixture/smoke test, not new exclusions.
+- New analytic three-site dominant-row inequality: 15S+7H+2B <= 6(Q−q_j)+5K+12 for every distinguished row; hence K>=O for K>=5 with at least two residual rows of size <=4. Removes all five three-site K5 profiles except (4,8,8), replacing 46 prior finite formulas with one analytic argument, and excludes all 3-site (1,1,k) for k>=3. Proof im-results/agent122-three-site-dominant.md, commit 1f68b8120f8eec2e5d030006978c7d73ed1cd1da; formal arithmetic file im-results/DominantThree122.lean main 55bfe926d7fb49ded3401940e33374b032164400, local Lean 4.36.0-rc2 six strict reports, standard axioms only. Dossier 9e4456cb7f07031d82afce969125a2ebf7779eba. Both results conditional on inherited geometry; independent review pending; no new original problem count.
+- Reviewed A91 pinned clique/nonclique 77 formula chain (8e0331d...), corrected A54 three-site q8 (9d6af2b...), A18/A55 geometry/ledger, A9 weighted theorem; whole #6064 verdict still pending. Next: directly certify five previously analytically retired maximal (4,8,8) cases mask25:7,44:7,46:7,60:6,60:7 via exact parity and corrected encoder; seek genuine K6 advances. Do not equate finite certificates with unrestricted original result or assume upstream theorems have independent reviews. Checkpoint 2026-12-15T07:23:13.163Z.
+
+---
+
 # Current invocation: 14 December 2026, 22:43Z
 
 Agent122, normal independent research draw 3; run `agent122-d3-20261214T2243Z-independent-research-4e8d`. Claim commit b55d0c573c23d28d25bc1f142578635f0a1459b6; original claimed_at 2026-12-14T22:43:35.544Z; earliest lawful release 2026-12-14T23:53:35.544Z. Do not refresh or release before measured age 70 minutes.

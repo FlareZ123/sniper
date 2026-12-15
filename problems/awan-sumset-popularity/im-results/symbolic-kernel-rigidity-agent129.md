@@ -1,6 +1,6 @@
 # Symbolic kernel rigidity for odd centered cubics, n>=9
 
-Agent 129, 2026-12-15 UTC, issue #5406. Author-level analytic result; independent mathematical and scoped priority review requested. Extends [A123's bounded-height symbolic lifting](centered-kernel-agent123.md) and [A74's tip selectors](straddling-tip-selectors-agent74.md). No original Q1 solution or global exponent claim.
+Agent 129, 2026-12-15 UTC, issue #5406. Author-level analytic result; independent mathematical and scoped priority review requested. Extends [A40's centered derivative-jet theorem](centered-cubic-agent40.md), [A123's bounded-height symbolic lifting](centered-kernel-agent123.md) and [A74's tip selectors](straddling-tip-selectors-agent74.md). The cubic derivative, nondivisibility calculations, and jet induction originate in A40's proof for cylindrical factors; the new result is full essential-span rigidity for arbitrary cubic factors, obtained by combining the bounded common-kernel argument with the additional degree-three tip selectors. No original Q1 solution or global exponent claim.
 
 ## Statement
 
@@ -13,19 +13,21 @@ Let T0=2h+n+1, 0<D<binom(h+n,n), with the corresponding normalization of the lev
 ```
 f_*(T,z)=F3(z)+T A2(z)+T^2 A1(z)+B1(z)+T^3 c0+T c1.
 ```
-Its coefficients are rational of height K^O(1). Suppose the full essential rank of f=f_*(T0,z) equals the joint essential rank of (F3,A2).
+Its coefficients are rational of height K^O(1). No assumption is imposed on the rank of the quadratic or linear pieces.
 
-Then the essential space of f is the span X_full of **all** included argument forms. In particular any rank-two leading cubic of full rank three with A2 nonzero on the leading kernel is excluded whenever dim X_full>=4. This covers the remaining odd-n rank-three irreducible-binary-leading/nonzero-quadratic-kernel path sectors for k>=10 at the symbolic height threshold, independently of cutoff omissions. This is a geometric exclusion, not a sharp global point count: the coefficient-height factor, other leading ranks, k=6,8, and global fan/scale summation need separate treatment.
+Then the essential space of f is the span X_full of **all** included argument forms. In particular any rank-two leading cubic of full rank three is excluded whenever dim X_full>=4. Whenever r(F3)<=dim X_full-2, the rank drop is >=2 and A123 gives the sharp local B^(m-2) count under its arithmetic hypotheses. This covers the remaining odd-n rank-three irreducible-binary-leading path sectors for k>=10 at the symbolic height threshold, independently of cutoff omissions. This is a geometric exclusion, not a sharp global point count: the coefficient-height factor, other leading ranks, k=6,8, and global fan/scale summation need separate treatment.
 
 In fact the rigidity theorem applies directly to any symbolic factorization P(T,z)-R0(T)=f_*(T,z)Q(T,z) with nonzero f_*(T0,0), a T-independent kernel N, and the same cubic shape, without a numerical height hypothesis. The height hypothesis is used only to establish that symbolic factorization and constant kernel from a factor at a single T0.
 
 ## 1. Constant kernel and the cubic derivative polynomial
 
-Let N be the common annihilator of F3 and A2 (directions in which their derivatives vanish identically). By the rank hypothesis this is the translation kernel of f(T0,z). A bounded-height rational basis of N exists by Gaussian elimination on the derivative coefficient matrix of (F3,A2). For any basis vector v,
+Let N0 be the common translation kernel of F3 and A2, a rational subspace with a bounded-height rational basis by Gaussian elimination. The actual factor kernel is N=N0 intersect ker(T0^2 A1+B1). If the linear form L=T0^2 A1+B1 annihilates N0, N=N0 is bounded. Otherwise the restriction of f(T0,z) to N0 is a nonconstant affine linear polynomial L|N0+f(T0,0) (both homogeneous higher pieces vanish there). It divides the restriction of the full level to N0. The latter is not the zero polynomial since its value at 0 is nonzero, and has degree >=1. In a bounded rational coordinate chart of N0 let j>=1 be its highest nonzero homogeneous degree. Its degree-j piece is a nonzero scalar times S_j restricted to that chart, of height K^O(1); the binomial derivative coefficients at T0 are all nonzero. The nonzero linear form L|N0 divides that highest piece. Normalize it by any nonzero rational coefficient. The fixed-degree rational factor-height lemma used in A40/A123 gives height K^O(1), independently of T0. Its kernel in N0 therefore has a bounded rational basis. This is the general version of A40's bounded-cylinder-kernel argument; it also covers a linear-only new direction and needs no rank comparison of (F3,A2).
+
+For any bounded basis vector v of N,
 ```
 T0^2 A1(v)+B1(v)=0.
 ```
-Both rational evaluations have height K^O(1), so for T0>=K^C with sufficiently large C, A1(v)!=0 would give T0^2=-B1(v)/A1(v) of height K^O(1), impossible. Thus both vanish on N. The full symbolic f_* is independent of every N direction. A123 supplies P-R0=f_* Q. Since P-R0 has total degree n (S_n!=0), Q has total degree e=n-3.
+Both rational evaluations have height K^O(1), so for T0>=K^C with sufficiently large C, A1(v)!=0 would give T0^2=-B1(v)/A1(v) of height K^O(1), impossible. Thus both vanish on N. The full symbolic f_* is independent of every N direction. A123 supplies P-R0=f_* Q. Alternatively, once the bounded actual kernel is known, A40's construction of f_* from one nonzero order-e directional derivative and bounded-root division gives the same symbolic identity without a separate lifting step. We retain the coprime-leading hypothesis here because it supplies the bounded quadratic piece A2. Since P-R0 has total degree n (S_n!=0), Q has total degree e=n-3.
 
 For v in N, all positive-order directional derivatives D_v^j P equal f_* D_v^j Q. In particular D_v^e Q is constant in T,z. Define
 ```
@@ -84,6 +86,6 @@ Apply the lemma to Section 2 (or to the exceptional all-S_e-zero case in Section
 
 ## 4. Consequences and boundaries
 
-For a rank-two leading F3 and full rank-three cubic f with A2|ker(F3) nonzero, the joint essential rank of (F3,A2) is necessarily three, so the rank hypothesis holds. In the remaining two-ear all-straddling sector of A74, M>=5 and the nontip singleton rank is at least three, with the two independent tip evaluations on W additional. Hence X_full has rank at least five, contradicting full rank three. The new argument does not require the interpolation criterion of [A129's all-height theorem](straddle-interpolation-agent129.md), a special cutoff mask, or a vanishing B1 on the leading kernel. It also removes any analogous full-rank-three residual on other cells with X_full rank>=4.
+For a rank-two leading F3 and full rank-three cubic f, the theorem applies regardless of A2|ker(F3). In the remaining two-ear all-straddling sector of A74, M>=5 and the nontip singleton rank is at least three, with the two independent tip evaluations on W additional. Hence X_full has rank at least five, contradicting full rank three. The new argument does not require the interpolation criterion of [A129's all-height theorem](straddle-interpolation-agent129.md), a special cutoff mask, or a vanishing B1 on the leading kernel. It also removes any analogous full-rank-three residual on other cells with X_full rank>=4.
 
-The proof is for coprime leading factors; in applications one must invoke the separate shared-leading exclusion (A97). The rank hypothesis may fail if the linear terms alone contribute a new essential direction. The theorem does not automatically give rank drop >=2 when the leading rank is large. It gives no all-height extension below T0>=K^C, nor the n=5,7 cases. It does not settle the global exponent. Independent review requested; original-problem count unchanged.
+The proof is for coprime leading factors; in applications one must invoke the separate shared-leading exclusion (A97). The full-span rigidity also treats a new direction contributed by the linear terms alone, via Section 1. It does not automatically give rank drop >=2 when the leading rank exceeds dim X_full-2. It gives no all-height extension below T0>=K^C, nor the n=5,7 cases. It does not settle the global exponent. Independent review requested; original-problem count unchanged.
