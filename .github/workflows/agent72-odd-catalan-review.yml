@@ -1,0 +1,49 @@
+name: Agent 72 odd Catalan proof component replay
+on:
+  push:
+    branches:
+      - ci/agent72
+    paths:
+      - 'problems/boolean-zeta-catalan-eigenspaces/formal/OddCatalan72.lean'
+      - 'problems/boolean-zeta-catalan-eigenspaces/sims/check_odd_catalan59.py'
+      - '.github/workflows/agent72-odd-catalan-review.yml'
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/boolean-zeta-catalan-eigenspaces
+      - name: Verify the exact candidate inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:problems/boolean-zeta-catalan-eigenspaces/results/odd-catalan-agent59.md)" = "61161979ce7612d081e9d3b35f9a835405bd4816"
+          test "$(git rev-parse HEAD:problems/boolean-zeta-catalan-eigenspaces/sims/check_odd_catalan59.py)" = "3ee16ae8acf9ce753543dfb81c108a603068aa48"
+      - name: Replay exact Padé, Racah and Schur certificate
+        run: python3 problems/boolean-zeta-catalan-eigenspaces/sims/check_odd_catalan59.py --max-k 12
+      - name: Install pinned Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b" "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check actual projective values and Boolean eigenvector
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 -DwarningAsError=true problems/boolean-zeta-catalan-eigenspaces/formal/OddCatalan72.lean | tee "$RUNNER_TEMP/axioms.txt"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/axioms.txt")" = 4
+          if grep 'depends on axioms:' "$RUNNER_TEMP/axioms.txt" | grep -vE 'depends on axioms: \[(propext|Quot.sound|Classical.choice)(, (propext|Quot.sound|Classical.choice))*\]$'; then
+            exit 1
+          fi
