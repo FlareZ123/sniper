@@ -219,7 +219,9 @@ def main():
     path = sys.argv[1] if len(sys.argv) > 1 else "smith-certificate.json"
     raw = open(path, "rb").read()
     cert = json.loads(raw)
-    print("certificate sha256", hashlib.sha256(raw).hexdigest(), flush=True)
+    digest = hashlib.sha256(raw).hexdigest()
+    print("certificate sha256", digest, flush=True)
+    assert digest == "08a7b0dcf0f10ad6a065abeabf8be996676aa435207876ae45a955ab8080ce18", "unexpected certificate revision"
     types = all_types()
     assert len(types) == 1376 and set(types) == set(cert)
     totals = [0, 0, 0, 0]
