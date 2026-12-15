@@ -1,0 +1,53 @@
+name: Agent 63 off-diagonal common-word reserve
+
+on:
+  push:
+    branches:
+      - ci/agent63
+    paths:
+      - ".github/workflows/agent63-rowcore-common-reserve.yml"
+      - "lean-toolchain"
+      - "problems/skew-fkm-shift-bound/sims/RowCoreCommonReserve63.lean"
+      - "problems/skew-fkm-shift-bound/sims/rowcorefull77.py"
+      - "problems/skew-fkm-shift-bound/sims/rowcore_common_reserve63.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent63-rowcore-common-reserve-\${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  exact-reserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the tested branch revision
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile exact regression
+        run: |
+          python -m py_compile problems/skew-fkm-shift-bound/sims/rowcorefull77.py
+          python -m py_compile problems/skew-fkm-shift-bound/sims/rowcore_common_reserve63.py
+
+      - name: Verify exact sparse empty-pole formulas and common-word reserve
+        working-directory: problems/skew-fkm-shift-bound/sims
+        run: python rowcore_common_reserve63.py
+
+      - name: Install pinned Lean toolchain
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+
+      - name: Kernel-check reserve arithmetic
+        run: lean --trust=0 -DwarningAsError=true problems/skew-fkm-shift-bound/sims/RowCoreCommonReserve63.lean
