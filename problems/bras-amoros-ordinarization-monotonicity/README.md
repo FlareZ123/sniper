@@ -1,12 +1,12 @@
 # Bras-Amorós ordinarization monotonicity
 
-**Status:** original all-parameter conjecture open for research; new complete fixed-r=4, r=5 and r=6 proofs and uniform subcubic (A138) and quadratic (A85) large-genus theorems (author level; independent replay and novelty review pending). No original-result count increment.
+**Status:** original all-parameter conjecture open for research; new complete fixed-r=4, r=5 and r=6 proofs and a uniform quadratic large-genus theorem (A85 framework, A138 sharpening) (author level; independent replay and novelty review pending). No original-result count increment.
 
 ## Exact question and source
 
 For genus g and ordinarization number r, let n(g,r) count numerical semigroups of genus g with exactly r positive elements at most g. The conjecture is n(g,r) <= n(g+1,r) for all g,r. See M. Bras-Amorós, *The ordinarization transform of a numerical semigroup and semigroups with a large number of intervals*, J. Pure Appl. Algebra 216 (2012), 2507–2518, [DOI](https://doi.org/10.1016/j.jpaa.2012.03.011), Conjecture 7; and Cyrusian–Kaplan, [arXiv:2506.10222v2](https://arxiv.org/abs/2506.10222), Proposition 1.4 and Conjecture 1.5, [journal DOI](https://doi.org/10.1080/00927872.2026.2615092). This is separate from the verified child-law Q2.2 dossier.
 
-Known: r=0,1,2; eventual fixed-r monotonicity follows from positive-leading-coefficient quasipolynomial enumerations, e.g. [external proof](https://itsdavis.com/solved-conjectures/results/cyrusian-kaplan-ordinarization/proof/). A Nov. 27 2026 abstract by Scott Schubr [claims r=3 all-genus and a general large-genus bound](https://research.luminaryoddities.org/all-research?edition=1&paper=monotonicity-numerical-semigroup-counts-small-growing-ordinarization-depth); full text not retrieved. Do not claim r=3 novelty. Literature checks did not locate an explicit all-genus r=4 result, but priority is not cleared.
+Known: r=0,1,2; eventual fixed-r monotonicity follows from positive-leading-coefficient quasipolynomial enumerations, e.g. [external proof](https://itsdavis.com/solved-conjectures/results/cyrusian-kaplan-ordinarization/proof/). A Nov. 27 2026 abstract by Scott Schubr claims r=3 all-genus and a uniform g>=1000(r+1)^3 regime for all positive depths; full text not retrieved. The present author-level g>=26r^2 bound for r>=4 is a stronger sufficient range in r, but this does not establish priority or independently verify the proof. Do not claim r=3 novelty. Literature checks did not locate an explicit all-genus r=4 result, but priority is not cleared.
 
 ## New proofs
 

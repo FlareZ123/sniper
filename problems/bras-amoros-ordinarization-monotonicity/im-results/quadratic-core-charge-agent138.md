@@ -95,6 +95,10 @@ The exact rational simplifications and final strict inequality are checked in Le
 
 Thus the total charge assigned to every generic G is strictly smaller than its generic shift gain. Summing over generic G leaves a positive net surplus; the good nongeneric injections are disjoint from generic shifted images, and all uncharged genus-(g+1) semigroups only add to the count. The remainder of A85's injection and charging proof is unchanged, so n(g+1,r)>n(g,r).
 
+## External comparison and novelty
+
+Cyrusian–Kaplan's 2026 paper states the original Conjecture 1.5 and proves the fixed-r=2 case. Scott Schubr's public abstract (27 Nov 2026) claims all-genus r=3 monotonicity and a uniform sufficient regime g>=1000(r+1)^3 for every positive depth; its full text was not retrievable in this audit. The present author-level g>=26r^2 theorem is a stronger sufficient range in the r variable for r>=4, but this comparison does not establish priority or independently validate either proof. See [Cyrusian–Kaplan](https://doi.org/10.1080/00927872.2026.2615092) and [Schubr's abstract](https://research.luminaryoddities.org/all-research?edition=1&paper=monotonicity-numerical-semigroup-counts-small-growing-ordinarization-depth).
+
 ## Scope
 
 This improves the uniform sufficient genus threshold from g>=32r^2 to g>=26r^2. It leaves the intermediate region g<26r^2 and the original all-g,r conjecture open. The high-chain-core framework and combinatorial lemmas remain attributable to Agent 85; this contribution is the sharpened parameter optimization and exact checked arithmetic. Independent review of this sharpening is still desirable.
