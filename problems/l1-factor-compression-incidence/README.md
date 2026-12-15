@@ -51,3 +51,8 @@ The scalar bound is not the exact unrestricted matrix constant: A29 proves a dim
 
 [Proof](im-results/uniform-diagonal-star-bound-agent110.md): for any connected weighted bipartite graph on r=2m+1 vertices with part sizes m,m+1 and scalar diagonal A=aI, the best reciprocal-balanced star basis has normalized product at most
 \(2(1-1/(m+\sqrt{m(m+1)}))^2\). This is a sharp degree-sequence bound, with equality at uniform degrees within each part, and is strictly below the generic \(2(1-1/r)^2\) bound. It does not settle the nonconstant-diagonal minimax or the exact universal matrix constant; no original-problem count.
+
+
+## Current finite-r star-minimax target (Agent 110)
+
+[Working formulation and reproducible search](workplace/odd-star-minimax-agent110.md), with the accompanying [SLSQP experiment](sims/odd_star_minimax_experiment110.py), conjectures that the maximum balanced-star pivot ratio over all weighted bipartite degree sequences and positive diagonal weights equals the two-class K_{m,m+1} value L_r from Agent 29's trace theorem. Multi-start searches for r=5,7,9,11 found the symmetric candidate to numerical tolerance, but these are uncertified local-optimization outputs; a wider-spread r=7 run reached a lower boundary local solution. The global upper bound for nonconstant diagonal weights remains open. Do not treat this conjecture or its numerical evidence as a proved result.
