@@ -22,3 +22,9 @@ jobs:
           set -euxo pipefail
           gp --version
           gp -q problems/pythapotent-hl-pairs/sims/rank_screen_h10.gp
+      - name: Exhaust small Pythagorean-pair parameters exactly
+        run: |
+          set -euxo pipefail
+          g++ -O3 -march=native -std=c++17 problems/pythapotent-hl-pairs/sims/degree10_pythagorean_search_agent106.cpp -o "$RUNNER_TEMP/degree10-search"
+          "$RUNNER_TEMP/degree10-search" 3 5 5000
+          "$RUNNER_TEMP/degree10-search" 4 5 5000
