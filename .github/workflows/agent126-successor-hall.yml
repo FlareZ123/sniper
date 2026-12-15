@@ -1,20 +1,21 @@
-name: Agent126 endpoint perfect-matching census
+name: Agent126 endpoint matching-size census
 on:
   push:
-    branches:
-      - ci/agent126
-permissions:
-  contents: read
+    branches: [ci/agent126]
 jobs:
-  endpoint-pm:
+  endpoint-matching:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        m: [10, 11, 12]
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
-          sparse-checkout: problems/degree-monotone-saturation-uniform-linear/sims
+          sparse-checkout: |
+            problems/degree-monotone-saturation-uniform-linear/sims
       - name: Compile exact compressed rotation enumeration
-        run: g++ -O3 -std=c++17 -Wall -Wextra problems/degree-monotone-saturation-uniform-linear/sims/endpoint_pm126.cpp -o /tmp/endpoint_pm126
-      - name: Exhaust all m=10 triangle-free reachable endpoint sets
-        run: /tmp/endpoint_pm126 10 10 1 0 0
+        run: g++ -O3 -std=c++17 "problems/degree-monotone-saturation-uniform-linear/sims/endpoint_matching126.cpp" -o /tmp/endpoint_match126
+      - name: Exhaust positive-gap closures with enough matching edges for six fibers
+        run: /tmp/endpoint_match126 ${{ matrix.m }} ${{ matrix.m }} 1 0 1 6 1
