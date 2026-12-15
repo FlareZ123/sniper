@@ -87,3 +87,21 @@ Put r=p+q. Since gcd(r,q)=1, the exact identity in Section 6 gives r | k(k^2-9),
   and 1. Integrality in the first two cases forces p|10 and p|20, respectively; the last violates H>=3.
 
 Thus every remaining noncentral cubic triple-root solution has both p and p+q composite. Since the earlier exact sieve establishes p>10000, the prime-sum theorem applies throughout the unresolved range. This is a structural reduction only: composite p and composite p+q have not been excluded.
+
+
+## 8. A sharper denominator bound from coprime divisibility
+
+The earlier valuation estimate `q^3<729p/4` can be improved substantially. The exact identity gives both
+`p | k(k^2-9)` and `p+q | k(k^2-9)`. Since gcd(p,p+q)=1, their product divides:
+`p(p+q) | k(k^2-9)`.
+In particular p^2<k^3. We already know p>10000 and `q^3<729p/4`. These imply q/p<1/80: otherwise q^3>=p^3/512, which exceeds 729p/4 because p^2>93312. Therefore
+`k < 3p/q+3/2 < (483/160)(p/q)`.
+Combining with p^2<k^3 yields
+`q^3 < (483/160)^3 p < 28p`.
+
+Feed this improved estimate back once. Since q^3<28p and p>10000, q/p<1/150 (the contrary would give q^3>=p^3/337500>28p). Hence
+`k < (3+1/100)(p/q) = (301/100)(p/q)`,
+and consequently
+`q^3 < (301/100)^3 p = 27.270901 p`.
+
+This replaces the earlier constant 182.25 by 27.270901, reducing the denominator search range by a factor of about 6.7. The estimate is an analytic consequence of the existing integer identity and coprimality; it does not depend on the prime obstructions. It is not a classification of the remaining composite pairs.
