@@ -8,6 +8,7 @@ on:
       - 'problems/wang-sun-circular-restricted-sumsets/sims/SunFiber111.lean'
       - 'problems/wang-sun-circular-restricted-sumsets/sims/SunFiberThree111.lean'
       - 'problems/wang-sun-circular-restricted-sumsets/sims/SunTwist111.lean'
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/SunTwistTransfer111.lean'
       - 'problems/wang-sun-circular-restricted-sumsets/sims/sun_twist_search_agent111.py'
 permissions:
   contents: read
@@ -94,3 +95,15 @@ jobs:
           PY
       - name: Exact normalized scalar search
         run: python3 problems/wang-sun-circular-restricted-sumsets/sims/sun_twist_search_agent111.py
+      - name: Exact two/three deficit transfer matrix proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC=problems/wang-sun-circular-restricted-sumsets/sims/SunTwistTransfer111.lean
+          test "$(git hash-object "$SRC")" = 5dcbcdbc0ad42f1844704e10d7ffdbc89749f7e1
+          cp "$SRC" "$RUNNER_TEMP/SunTwistTransfer111.lean"
+          cd "$RUNNER_TEMP"
+          lean -DwarningAsError=true -o SunTwistTransfer111.olean SunTwistTransfer111.lean | tee transfer-report.txt
+          test "$(grep -c 'depends on axioms:' transfer-report.txt)" -eq 11
+          ! grep -E 'sorryAx|native_decide|unsafe' transfer-report.txt
+          LEAN_PATH="$PWD" leanchecker --verbose SunTwistTransfer111
