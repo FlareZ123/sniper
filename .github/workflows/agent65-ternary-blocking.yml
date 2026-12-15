@@ -1,0 +1,33 @@
+name: Agent65 ternary blocker SAT
+on:
+  push:
+    branches: [ci/agent65]
+    paths:
+      - '.github/workflows/agent65-ternary-blocking.yml'
+      - 'problems/cartesian-square-threshold/sims/ternary_blocking_agent65.py'
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        rank: [4, 5, 6]
+        plane: [0, 1]
+        model: [line, mixed]
+        exclude:
+          - rank: 6
+            model: mixed
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'python-sat==1.8.dev24'
+      - name: Solve and independently check any witness
+        run: |
+          args=""
+          if [ "${{ matrix.model }}" = mixed ]; then args="--mixed"; fi
+          python problems/cartesian-square-threshold/sims/ternary_blocking_agent65.py --rank ${{ matrix.rank }} --plane ${{ matrix.plane }} --budget 1500000 $args
