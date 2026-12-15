@@ -203,11 +203,11 @@ def check_lucas_15_identity(p, q, U, V, h):
         u_n, v_n = values[n]
         assert u_n * u_n + D * v_n * v_n == 1 << (h * n + 2)
         assert math.gcd(u_n, v_n) == 1
-        assert valuation(v_n, p) == a_p
-        assert valuation(v_n, q) == a_q
-        primitive[n] = v_n // A
-    W3, W5, W15 = values[3][1] // V, values[5][1] // V, values[15][1] // V
-    assert values[3][1] % V == values[5][1] % V == values[15][1] % V == 0
+        assert valuation(abs(v_n), p) == a_p
+        assert valuation(abs(v_n), q) == a_q
+        primitive[n] = abs(v_n) // A
+    W3, W5, W15 = abs(values[3][1]) // V, abs(values[5][1]) // V, abs(values[15][1]) // V
+    assert abs(values[3][1]) % V == abs(values[5][1]) % V == abs(values[15][1]) % V == 0
     assert W15 % (W3 * W5) == 0
     Phi15 = W15 // (W3 * W5)
     square_factor = (V // A) ** 2 * W3 * W5
