@@ -12,7 +12,7 @@ Write U for the undecorated core vertices. The reduction gives:
 - odd ambient parity: every core vertex is an odd relay center, with a two-element residue list `A_1(x,nu)={1+2x+2nu,2+2x+2nu} mod 4`;
 - even ambient parity: every relay center has a three-element residue list (the complement of one residue in Z/4), while an undecorated vertex has a nonempty residue set from its loop type (a singleton for 0 or 2, and a two-set for {1,3}).
 
-All lists are evaluated after the incident core-edge bits have been fixed. A genuine core edge requires different endpoint residues; a passive-only core edge imposes only its signed bit relation.
+All lists are evaluated after the incident core-edge bits have been fixed. A genuine core edge requires different endpoint residues; a passive-only core edge imposes only its signed bit relation. The chosen edge bits must satisfy the single incidence-parity condition: around a closed cycle, the xor of the relay-center phases is 0 with no passive edge and is the passive sign sigma with one passive-only edge. These phases can be realized by choosing edge bits successively; the structural charges a,b,c,k are fixed by the graph and are not changed by this choice.
 
 ## Core-edge structure
 
