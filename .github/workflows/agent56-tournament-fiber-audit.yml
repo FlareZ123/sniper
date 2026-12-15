@@ -18,3 +18,4 @@ jobs:
           sparse-checkout: agents/agent56/research/tournament-reconfiguration/
       - run: node agents/agent56/research/tournament-reconfiguration/fiber_audit56.js
       - run: node agents/agent56/research/tournament-reconfiguration/high_capacity56.js
+      - run: node agents/agent56/research/tournament-reconfiguration/floor_two_seven56.js
