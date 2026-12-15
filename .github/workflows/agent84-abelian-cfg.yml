@@ -1,0 +1,52 @@
+name: Agent84 full finite CFG non-context-freeness theorem
+on:
+  push:
+    branches: [ci/agent84]
+    paths:
+      - '.github/workflows/agent84-abelian-cfg.yml'
+      - 'problems/abelian-unbordered-noncontextfree/sims/CFG84.tar.gz.b64'
+      - 'problems/abelian-unbordered-noncontextfree/sims/AbelianOgden84.lean.gz.b64'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/abelian-unbordered-noncontextfree
+      - name: Pinned Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          v=4.36.0-rc2
+          curl -fsSL "https://github.com/leanprover/lean4/releases/download/v$v/lean-$v-linux.tar.zst" -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo "/tmp/lean-$v-linux/bin" >> "$GITHUB_PATH"
+      - name: Decode exact pinned sources and check complete original theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir /tmp/cfg84
+          base64 -d 'problems/abelian-unbordered-noncontextfree/sims/AbelianOgden84.lean.gz.b64' | gzip -dc > /tmp/cfg84/AbelianOgden84.lean
+          base64 -d 'problems/abelian-unbordered-noncontextfree/sims/CFG84.tar.gz.b64' > /tmp/cfg84/CFG84.tar.gz
+          cd /tmp/cfg84
+          echo '1178acfedfec47dc2e08243c938d7385259ac15dd508bc8962abcfb71e9f57ae  CFG84.tar.gz' | sha256sum -c
+          tar -xzf CFG84.tar.gz
+          sha256sum -c <<'HASHES'
+          b47b0fcad5a2466683dda16c31b9c4c8d1da897b7e7c8ad6bb9c427cb37286ca  AbelianOgden84.lean
+          86590229b232f8192c24119397fd9c4aed75cfcdc7c642769eb863c9c8602898  FiniteGrammar84.lean
+          25244c61a1515e9fe45c81f8bf1d7565e0d8c27f9a40f44385582c9dd8dc60d1  GrammarProduct84.lean
+          5a96ba186b1c6a61ca804e27001919c37c28d55ee723dbf96912b692f8ca9627  GeneralCFG84.lean
+          HASHES
+          export LEAN_PATH="$PWD"
+          lean --version
+          for f in AbelianOgden84 FiniteGrammar84 GrammarProduct84 GeneralCFG84; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$f.olean" "$f.lean" | tee -a /tmp/cfg84.log
+          done
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' /tmp/cfg84.log)" -eq 25
+          if grep 'depends on axioms:' /tmp/cfg84.log | grep -Ev 'depends on axioms: \[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]$'; then exit 1; fi
+          leanchecker GeneralCFG84
