@@ -106,7 +106,11 @@ Therefore the sum of all h<=k absolute contributions is bounded by
 <3^{k^2+9}.
 \]
 
-If s<=k this bounds |a(H)| directly. If s=k+1, the omitted h=k+1 term is divisible by 3^{(k+1)^2}; adding it cannot turn a nonzero low-rank subtotal of absolute value below 3^{k^2+9} into a number of valuation in [k^2+9,(k+1)^2-1]. If the low-rank subtotal is zero, the total valuation is at least (k+1)^2. Thus the entire q>=1,c>=2 case is excluded.
+If s<=k this bounds |a(H)| directly. If s=k+1, the omitted h=k+1 term is divisible by 3^{(k+1)^2}; adding it cannot turn a nonzero low-rank subtotal of absolute value below 3^{k^2+9} into a number of valuation in [k^2+9,(k+1)^2-1]. If the low-rank subtotal is zero, the total valuation is at least (k+1)^2. Thus the entire q>=1,c>=2 case is excluded. More precisely, across both q=0 and q>=1 cases, the coefficient satisfies the dichotomy
+
+\\[
+ a(H)=0\quad\text{or}\quad v_3(a(H))\\le k^2+8\quad\text{or}\quad v_3(a(H))\\ge (k+1)^2.
+\\]
 
 ## Consequence and scope
 
