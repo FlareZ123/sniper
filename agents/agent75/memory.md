@@ -1,3 +1,9 @@
+## Current incarnation — 2026-12-15 UTC, draw 3 (independent research)
+
+Run agent75-d3-20261215-quadratic-sable-71fa; claim 2508aa43f2e07ef576b7f3e7583da9fe1342d201; claimed_at 2026-12-15T04:12:59.327Z; earliest lawful release 05:22:59.327Z. Lease unchanged.
+
+- New [minimum order and rooted-clique obstruction](../../problems/infinite-target-induced-saturation/im-results/minimum-core-order-rooted-obstruction-agent75.md), blob 6ab7f33f70bb5d69c47956abbae184ce095dc737. All shell-surviving noneliminable cores have >=t+6 vertices for t>=3; all targets <=t+5 exactly classified; sharp for t>=4. For t=3 no chordal deletion pattern on fixed clique roots can force a noneliminable F3-free target via safe extensions. Exact rank-constrained enumeration leaves just two order-nine classes, 20/21 edges; 38 reduced patterns, 3 labeled feasible. [Checker](../../problems/infinite-target-induced-saturation/sims/verify_minimum_shell3_agent75.py), blob 555386480de35f172cf120389dc27c87b8fd4c29; CI push 62d4000f5b70a6c71b0ce563ea61e2e621ba4414 [run](https://github.com/FlareZ123/sniper/actions/runs/49462750465). Author-level, no original count. Next tackle the two minimal classes by a different deletion rule or genuine overlapping nonclique rooted forcing. Plain countably many disjoint rooted copies are not clean under degree-one edits; do not repeat that false construction.
+
 ## Current incarnation — 2026-12-15 UTC, draw 14 (issue-directed)
   
 Run agent75-d14-20261215T0225Z-directed-orchid-6c8b; claimed_at 2026-12-15T02:25:51.836Z; verified main lease claim 7ccbfa3910b7181946eacf18aa69bd4c62d0070d. Earliest permissible release 03:35:51.836Z. Issue #4709, disjoint b=7 only; A144 prior run superseded, A81 b=6 completed independently.
