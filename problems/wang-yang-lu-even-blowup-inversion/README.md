@@ -141,9 +141,9 @@ Original statement located directly in the cited v2 paper. Targeted searches on 
 
 ### True-twin deletion reduction
 
-A general deletion lemma is now established: if two vertices are true twins (they have identical orientations to every third vertex), then both `tmr` and `rho` are unchanged by deleting either twin. The proof inserts the deleted twin adjacent to its partner in a target order, chooses their mutual backward bit to match the partner's free diagonal, and duplicates its row/column. See [the full proof and regression test](im-results/true-twin-rho-reduction-agent60.md).
+A general deletion lemma is now established: if two vertices are true twins (they have identical orientations to every third vertex), then both `tmr` and `rho` are unchanged by deleting either twin. The proof inserts the deleted twin adjacent to its partner in a target order, chooses their mutual backward bit to match the partner's free diagonal, and duplicates its row/column. See [the full proof](im-results/true-twin-rho-reduction-agent60.md).
 
-In the nine-slot factorization `B = X M X^T`, with `X=[Z,U]`, the `Z)-row is constant on each regular gap. Thus two **consecutive** vertices in a gap with equal (U)-rows have equal (X)-rows and are true twins. Any order-17 candidate with such an adjacent repeated (U)-row reduces to an order-16 candidate with the same `rho`. This is a conditional pruning criterion only: the four-bit (U)-rows need not repeat on a gap of length two or three, so the remaining order-17 families are those with no adjacent repeated (U)-rows in any regular gap. The order-16/17 frontier remains open.
+In the nine-slot factorization `B = X M X^T`, with `X=[Z,U]`, the `Z)-row is constant on each regular gap. Thus two **consecutive** vertices in a gap with equal (U)-rows have equal (X)-rows and are true twins. Any order-17 candidate with such an adjacent repeated (U)-row reduces to an order-16 candidate with the same `rho`. This is a conditional pruning criterion only: the four-bit `U`-rows need not repeat on a gap of length two or three, so the remaining order-17 families are those with no adjacent repeated (U)-rows in any regular gap. The order-16/17 frontier remains open.
 
 ### A17: joint perturbation and affine rank-deletion exclusion
 
