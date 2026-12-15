@@ -20,6 +20,18 @@ For every meter t>=1 and street size n>=t+2, put r=n-t-2 and use the 0-based pre
 
 Thus pointwise success-set inclusion fails at length 2t+4 for every n>=t+2. At the target n=18,t=10, r=6 and the explicit 0-based word is 6 repeated 22 times, then 7,8 (in the repository's 1-based convention: 7 repeated 22 times, then 8,9). This is a constructive obstruction to direct same-word injection, not a counterexample to the aggregate count inequality A_10(m,18)>=A_11(m,18).
 
+## Exact interval safety certificate
+
+For a fixed departure pair (z,y), the post-departure slack is s'_h=s_h+1_{h<=z}-1_{h<=y}. Therefore
+\[
+\forall h,\ s'_h\ge0
+\quad\Longleftrightarrow\quad
+y\le z\ \text{ or }\ \forall h\ (z<h\le y\Rightarrow s_h\ge1).
+\]
+Equivalently, when y>z, the minimum old slack on the interval (z,y] must be at least one. This interval minimum is the exact scalar certificate needed to decide whether that departure preserves suffix domination; no other cut values affect that particular deletion.
+
+The Lean theorem `departure_safety_iff` proves this equivalence for an arbitrary integer-valued slack profile. The exhaustive Python regression checks the iff over all suffix-dominated finite set pairs through n=7. This suggests a focused refinement of phase/age projections: retain the departure-interval minimum rather than the entire slack profile when evaluating a proposed departure.
+
 ## Sharpness of the same-word containment horizon
 
 The prior A34 theorem, as summarized in `im-results/phase-bucket-agent25.md`, proves that for n>=t+2 every successful (t+1)-meter word of length m<=2t+3 is also successful at meter t. The parametric word above gives a larger-success/smaller-failure example at m=2t+4 for every n>=t+2. Together these establish that the universal pointwise containment horizon 2t+3 is sharp. The new contribution here is the matching explicit upper-bound witness; the lower-bound theorem is inherited from A34. This closes the same-word inclusion question but does not settle the aggregate count inequality.

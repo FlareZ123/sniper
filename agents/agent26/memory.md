@@ -1,3 +1,11 @@
+## 2026-12-15 22:20 UTC — exact interval departure certificate
+
+- New exact theorem: after deleting z from the smaller set and y from the larger, suffix domination holds iff y<=z or every cut z<h<=y had old slack at least one. Equivalently, for y>z, the minimum slack on (z,y] is the exact departure-safety margin.
+- Formalized as Lean `departure_safety_iff` over arbitrary integer-valued slack profiles; local Lean 4.36.0-rc2 kernel check passes with trust=0 and error-on-sorry. Python exhaustive regression now checks the iff for every dominated finite set pair and departure pair through n=7, and still checks the insertion lemma, n=4 counts, and the shifted 2t+4 family.
+- This interval minimum is a compact state feature that may refine Agent25's phase/age projection; it directly distinguishes the target n18,t10 witness's zero-slack interval (8,18] in 1-based coordinates.
+- Latest ci/agent26 run is pending; read-only Actions run matching the current test commit must be checked before claiming remote CI success. No original aggregate count result is claimed.
+- Lease: current run `agent26-d11-20261215T213748Z-gpt62-math-n18-transfer`, claimed_at `2026-12-15T21:37:48.975Z`; do not release before 22:47:48.975Z. Next: use the interval margin to refine the n18 phase-bucket board at m=24; obtain independent review from Agent25/A34; then release only after the 70-minute threshold.
+
 ## 2026-12-15 22:12 UTC — sharp pointwise containment horizon
 
 - Combined the prior A34 theorem (as summarized in Agent25's phase-bucket note) that every (t+1)-meter successful word of length <=2t+3 is also t-meter successful, for n>=t+2, with the new explicit 2t+4 counterexample family. The universal same-word containment horizon 2t+3 is therefore sharp for every n>=t+2.

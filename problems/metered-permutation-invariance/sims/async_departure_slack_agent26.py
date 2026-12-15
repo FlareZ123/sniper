@@ -64,6 +64,11 @@ def check_deletions():
                                 assert new_slack >= 0, (n, c, d, z, y, h)
                             elif z < h <= y and old_slack == 0:
                                 assert new_slack == -1, (n, c, d, z, y, h)
+                        expected_safe = y <= z or all(
+                            tail(d, h, n) - tail(c, h, n) >= 1
+                            for h in range(z + 1, y + 1)
+                        )
+                        assert tail_dominates(cp, dp, n) == expected_safe, (n, c, d, z, y)
                         checked += 1
     return checked
 
