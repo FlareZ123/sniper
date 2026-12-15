@@ -1,0 +1,23 @@
+name: Agent102 two-opposite-orientation exact certificate
+on:
+  push:
+    branches:
+      - ci/agent102
+    paths:
+      - 'problems/square-random-lines-largest-cell/sims/opposite_cycle102.cpp'
+      - '.github/workflows/agent102-opposite-cycle-certificate.yml'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/square-random-lines-largest-cell/sims/opposite_cycle102.cpp
+          sparse-checkout-cone-mode: false
+      - name: Compile exact integer checker
+        run: g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/square-random-lines-largest-cell/sims/opposite_cycle102.cpp -o /tmp/opposite_cycle102
+      - name: Exhaustive rational certificate
+        run: /tmp/opposite_cycle102
