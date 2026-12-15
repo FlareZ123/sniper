@@ -113,10 +113,8 @@ def cycvec(s):
 unit = vector(Counter(["34"]))
 delta = sub(vector(Counter(["24"])),vector(Counter(["23"])))
 C = vector(Counter(R))
-for s,sign in (("01243576",-1),("0123576",1)):
-    pass
 # The actual two cycles: 0-1-6-7-5-3-2-0 and 0-1-6-7-5-4-2-0.
-assert sub(C,cycvec("0167532")) == add(add(unit,delta),Aeq)
+assert sub(C,cycvec("0167532")) == add(add(add(unit,delta),Aeq),Beq)
 assert sub(C,cycvec("0167542")) == add(add(unit,mul(-1,delta)),Aeq)
 
 print("PASS: 10 central pairs, 29 other forbidden pairs, 2 cycle identities.")
