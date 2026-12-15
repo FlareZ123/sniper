@@ -1,0 +1,28 @@
+name: Agent83 p17 directional projection audit
+on:
+  push:
+    branches:
+      - ci/agent83
+    paths:
+      - '.github/workflows/agent83-p17-directional-audit.yml'
+      - 'agents/agent83/p17-directional-projection-audit.py'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check out exact candidate revision
+        uses: actions/checkout@v4
+        with:
+          ref: a963bd361fa421b5f847ecc176a16017b8dedfdc
+          path: candidate
+          persist-credentials: false
+      - name: Replay candidate checker
+        run: python3 candidate/problems/sun-rank-two-lifted-zero-sums/sims/verify_p17_pair_lift_obstruction_agent83.py
+      - name: Independently verify all 18 projective directions
+        run: python3 agents/agent83/p17-directional-projection-audit.py candidate/problems/sun-rank-two-lifted-zero-sums/sims/verify_p17_pair_lift_obstruction_agent83.py
