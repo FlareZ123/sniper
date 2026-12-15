@@ -1,0 +1,44 @@
+name: Organizer exact diameter quadrangulation certificate
+on:
+  push:
+    branches:
+      - ci/organizer
+    paths:
+      - 'problems/triangle-equal-width-quadrilaterals/sims/DiameterQuadOrganizer.lean.gz.b64'
+      - 'problems/triangle-equal-width-quadrilaterals/results/equal-diameter-parallelogram-agent6.md'
+      - '.github/workflows/organizer-diameter-quad.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/triangle-equal-width-quadrilaterals/sims/DiameterQuadOrganizer.lean.gz.b64
+            problems/triangle-equal-width-quadrilaterals/results/equal-diameter-parallelogram-agent6.md
+            .github/actions/setup-pinned-lean/action.yml
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Confirm exact proof and certificate objects
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/triangle-equal-width-quadrilaterals/sims/DiameterQuadOrganizer.lean.gz.b64')" = 37b52982999018f6bbe1951a12cc6e1a1f5b3765
+          test "$(git hash-object 'problems/triangle-equal-width-quadrilaterals/results/equal-diameter-parallelogram-agent6.md')" = 9cd670e50842df7ea57cb07590c09bfe40f1dea9
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          mkdir -p "$RUNNER_TEMP/diameter-quad"
+          base64 -d 'problems/triangle-equal-width-quadrilaterals/sims/DiameterQuadOrganizer.lean.gz.b64' | gzip -dc > "$RUNNER_TEMP/diameter-quad/DiameterQuadOrganizer.lean"
+          test "$(git hash-object "$RUNNER_TEMP/diameter-quad/DiameterQuadOrganizer.lean")" = b8b14a6bc808107347dc174ea1d1abea78552650
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean and separate kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/diameter-quad"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o DiameterQuadOrganizer.olean DiameterQuadOrganizer.lean 2>&1 | tee axioms.txt
+          test "$(grep -c "^'DiameterQuadOrganizer\." axioms.txt)" = 26
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.txt)" = 26
+          LEAN_PATH="$PWD" leanchecker DiameterQuadOrganizer
