@@ -1,0 +1,43 @@
+name: Agent83 quantitative exchange and compression kernel
+on:
+  push:
+    branches: [ci/agent83]
+    paths:
+      - '.github/workflows/agent83-exchange-compression.yml'
+      - 'problems/mcnamara-steingrimsson-diminution/sims/separable_exchange_rank83.py'
+      - 'problems/mcnamara-steingrimsson-diminution/im-results/SeparableCompression83.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/mcnamara-steingrimsson-diminution/sims/separable_interval_obstructions83.py
+            /problems/mcnamara-steingrimsson-diminution/sims/separable_exchange_rank83.py
+            /problems/mcnamara-steingrimsson-diminution/im-results/SeparableCompression83.lean
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 4bc881c419ace0881f21f697666d376bb6a108b9
+          path: lean-setup
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - uses: ./lean-setup/.github/actions/setup-pinned-lean
+      - name: Strict compression lemma kernel replay
+        shell: bash
+        run: |
+          cd problems/mcnamara-steingrimsson-diminution/im-results
+          test "$(git hash-object SeparableCompression83.lean)" = cbedaaed95642c6a62d873b4aba84b33a27ad94b
+          lean --error=hasSorry -DwarningAsError=true -o SeparableCompression83.olean SeparableCompression83.lean
+          LEAN_PATH="$PWD" leanchecker --verbose SeparableCompression83
+      - name: Exact exchange census and marked DP
+        run: |
+          test "$(git hash-object problems/mcnamara-steingrimsson-diminution/sims/separable_exchange_rank83.py)" = f6cc2e590e547f8471f43066dd8f0a39fa4d2c6f
+          python3 problems/mcnamara-steingrimsson-diminution/sims/separable_exchange_rank83.py --maxn 8 --dpn 8 --exactn 8
