@@ -18,6 +18,22 @@ For each odd prime (p), the exceptional table (\mathcal E_p) has one row (g_j) f
 
 Original source: T. Akyar, K. Delchev, E. Lupercio, H. Serrano, M. Shkolnikov, [*Rectangular sandpile rings and their (p)-primary structure*](https://arxiv.org/abs/2612.16423), submitted 11 December 2026, Sections 4.5 and 6. The definition is Definition 4.5; row depths are Definition 4.12; the conjecture is Conjecture 6.8.
 
+## New structural reduction
+
+The contact curve admits a degree-two torus isogeny ((z,w)=(S/T,-TS)) under which
+[
+TS,H(z,w)=(TS-S+T+1)(TS+S-T+1).
+]
+For every allowed row, exactly one factor is divisible by (p); simultaneous vanishing would force the excluded point (z=w=1). After a simultaneous sign choice, the contact depth is exactly
+[
+e_j=v_p(TS+S-T+1).
+]
+Thus the problem reduces to p-adic proximity of prime-to-(p) torsion points to one fixed non-binomial degree-two curve. If (q=p^f) contains the residues (t,s), this is equivalently the generalized Fermat-quotient condition
+[
+e_j=v_pigl((T-1)^{q-1}-(T+1)^{q-1}igr).
+]
+The full derivation and limitations are in `im-results/isogeny-line-reduction-agent27.md`; the polynomial factorization is checked in Lean. Voloch's theorem then gives a sharper fixed-prime bound (4p), but still no bound uniform in (p).
+
 ## What is established
 
 The paper proves that the row depth is a well-defined invariant of the Frobenius orbit and controls the cyclic (p)-power factors of the sandpile group for eligible rectangles. It gives computable tests for depth at least three, including a Lucas-polynomial ladder that computes all rows of one prime at once.
