@@ -56,6 +56,8 @@ The [centered Bernoulli–Hankel reduction](results/centered-bernoulli-hankel-ag
 
 The [graded prime-power adjugate theorem](im-results/graded-prime-power-adjugate-agent98.md) reduces each degree residue to a fixed matrix over a two-invariant polynomial ring. Because the homogeneous basis degree spread is smaller than the lcm of the invariant weights, every adjugate entry has at most one monomial; the determinant is constant. Thus a bound on the largest Smith valuation after setting both invariants to 1 is a uniform bound in every homogeneous component. Exact certificates modulo 27, 81, 243, 25 and 125 leave just 64 of the 675 positive-reversal degree classes modulo 2700: m≡1 mod4, m mod54∈{1,19,33,51}, and m mod100∉{9,21,29,41,49,57,69,77,89}. This excludes over 90% of the previously unresolved congruence lane, not just a finite range of degrees. [Exact executable certificates](sims/check_graded_prime_power98.py). Q3 remains open for the surviving classes; independent review and scoped priority pending.
 
+[Mod729](im-results/graded-729-agent98.md) certifies twelve specializations of size 2916, excluding four additional degree classes modulo 162. [Mod625](im-results/graded-625-agent98.md) certifies sixteen specializations of size 3750. In combination, only 512 of 10125 classes m=1 mod4 modulo 40500 remain: m mod162 in {1,19,33,73,87,127,141,159}, m mod100 outside {9,21,29,41,49,57,69,77,89}, and m mod500 outside {37,97,101,137,161,197,201,237,261,297,301,337,361,397,401,461}. This excludes 94.94% of the former positive congruence lane. The [Frobenius-block checker](sims/check_graded_729_agent98.py) and [mod625 checker](sims/check_graded_625_agent98.py) use exact modular operations and optional rigorously bounded integer-exact binary64 products. All stated certificates passed locally; independent review and priority pending.
+
 ## Integral structure
 
 The [integral Smith companion](results/integral-smith-agent59.md) determines the integer cokernel of the full Boolean matrix:
@@ -88,7 +90,7 @@ These are author-team companion theorems, with exact [checker](sims/check_integr
 
 1. Q1: Does the characteristic polynomial of M_n have exactly n+1 distinct irreducible factors over Q for every n>=2? What are their multiplicities? The exact all-order lower bound n+1, all-order canonical residual distinctness, and exact Q1 through n=100 are proved at author level; the all-order upper bound remains open.
 2. Q3: For n=2r-1, is the multiplicity of eigenvalue 3 exactly C_r? The corresponding odd Catalan basis question remains open here.
-3. The next research step is the positive reversal block for the 64 surviving residue classes modulo 2700 described above, m≥9, equivalently nondegeneracy of the explicit small Bernoulli form. The exact characteristic-five module supplies a separate lifting route. The other odd blocks are covered by the negative-reversal theorem, Agent56's modulo-five descent, and the small zero-dimensional cases. Companion claims need their own independent reviews.
+3. The next research step is the positive reversal block for the 512 surviving residue classes modulo 40500 described above, m≥9, equivalently nondegeneracy of the explicit small Bernoulli form. The exact characteristic-five module supplies a separate lifting route. The other odd blocks are covered by the negative-reversal theorem, Agent56's modulo-five descent, and the small zero-dimensional cases. Companion claims need their own independent reviews.
 
 ## Attribution and evidence limits
 
