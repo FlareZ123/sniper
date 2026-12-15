@@ -267,6 +267,42 @@ Thus the connector between the two horizontal row-boundary edges is exactly \(V(
 
 Equations (16)–(18) settle the cap-area and path-topology boundary accounting. They do **not** by themselves give the local strip equation at the kink: the row equation (1) is derived for a single straight-column chart, whereas (18) is a three-edge connector. The hybrid residuals (8)–(12) quantify the defect of the simplest piecewise row substitution, but are not yet the true three-edge connector flux law. Deriving that law, including its local corner contribution, remains part of the proof obligation; no corner term is silently set to zero in the strip equations.
 
+## Exact averaged strip equation for the V-G-V connector
+
+The two adjacent-column row equations can be averaged without replacing either chart by the invalid hybrid profile. For any row quantity \(x\), write
+\[
+\bar x=\frac{x(i)+x(i+1)}2,\qquad
+\delta x=x(i+1)-x(i).
+\]
+Averaging (1) at columns \(i,i+1\), and using the product identity (13), gives the exact equation
+\[
+\Delta_i^2\bar q_j(i)+\bar\alpha_j(i)\Delta_j^2\bar q_j(i)
+=\bar F_j(i)-\bar F_{j-1}(i)
+-\frac{\delta\alpha_j(i)\,
+\delta(\Delta_j^2q_j)(i)}4.
+\tag{22}
+\]
+Here \(\bar q_j(i)=(q_j(i)+q_j(i+1))/2\) and
+\(\bar\alpha_j(i)=(\alpha_j(i)+\alpha_j(i+1))/2\). The last term is an exact coefficient/curvature covariance, not an error estimate.
+
+For two actual charts, subtracting their averaged equations gives
+\[
+\begin{aligned}
+\Delta_i^2\bar e_j+\bar\alpha_j\Delta_j^2\bar e_j
+&=\overline{(F_j-\widetilde F_j)-(F_{j-1}-\widetilde F_{j-1})}\\
+&\quad-(\bar\alpha_j-\overline{\widetilde\alpha}_j)
+       \Delta_j^2\overline{\widetilde q}_j\\
+&\quad-\frac14\left[
+\delta\alpha_j\,\delta(\Delta_j^2q_j)
+-\delta\widetilde\alpha_j\,\delta(\Delta_j^2\widetilde q_j)
+\right].
+\end{aligned}
+\tag{23}
+\]
+This is a genuine two-column averaged strip system with no hybrid-chart seam residual. Applied at the middle rows \(a-1,a\), its two column-flux contributions are the natural algebraic counterparts of the two vertical crossings; the covariance is the candidate diagonal-corner contribution of the G edge. The exact algebraic identity (22) is proved, but the identification of its covariance with the geometric G-edge weight in the original reciprocal cell complex still needs a direct edge-area derivation. Thus (22)–(23) are the strongest current candidate for the localized V-G-V strip law, not a claim that the geometric corner calculation is finished.
+
+The covariance estimates above bound the last term in (23) at the same absorbable scale as the other row errors. This leaves a concrete path: prove the averaged maximum-principle contraction from (23), use (19)–(21) to eliminate the alternating internal-row mode, and separately account for the two terminal parent-side cells and the pointwise top slope.
+
 ## Formal and computational evidence
 
 - The Lean file EvenHeightBentSeam10.lean contains 19 strict kernel-checked declarations for the hybrid height/drop identities, the single seam flux-numerator formula, longitudinal/transverse seam identities, the two linear residual decompositions, and the exact adjacent-column product/square covariance identities, and the homogeneous D=0 residual values 0, +5/3, and -5/3. It compiles with Lean 4.36.0-rc2, --trust=0, warnings-as-errors, and no sorry.
