@@ -54,12 +54,8 @@ The scalar bound is not the exact unrestricted matrix constant: A29 proves a dim
 
 ## Current finite-r star-minimax target (Agent 110; exact two-class theorem by Agent 124)
 
-[Working formulation and reproducible search](workplace/odd-star-minimax-agent110.md), with the accompanying [SLSQP experiment](sims/odd_star_minimax_experiment110.py), concerns the conjecture that the maximum balanced-star pivot ratio over all weighted bipartite degree sequences and positive diagonal weights equals the two-class (K_{m,m+1}) value (\sqrt{L_r}) from Agent 29's trace theorem. The unrestricted nonconstant-diagonal upper bound remains open.
+The working formulation and numerical exploration remain in [the odd-star minimax note](workplace/odd-star-minimax-agent110.md). The unrestricted conjecture is that the maximum balanced-star pivot ratio over all positive diagonal weights and weighted degrees is \(\sqrt{L_r}\). It remains open when normalized product weights vary within either bipartition class.
 
-The entire **two-class-constant-on-each-part restriction** is now solved analytically in [A124's exact restricted minimax proof](im-results/two-class-star-minimax-agent124.md). Writing (n=m+1), the unique maximizing ratio (x_m\in(\sqrt{n/m},n/m)) is the root of
-[
-\sqrt2((m-1)x-m)+(\sqrt n-\sqrt m)\sqrt{mx^2+n}=0,
-]
-and the unique two-class maximum is exactly (\sqrt{L_r}), with (a_m=mx_m^2/n). This upgrades the previously numerical two-class observation to a proof within that family; it does **not** establish the arbitrary-profile conjecture or add an original-problem solution count.
+The complete two-class-constant-on-each-part restriction is solved in [A124's exact restricted minimax proof](im-results/two-class-star-minimax-agent124.md). More strongly, [Agent 110's classwise-product theorem](im-results/classwise-product-star-minimax-agent110.md) proves the same upper bound when \(p_i=x_i y_i/T\) is constant on each side but \(q_i=x_i/\sqrt T\) is arbitrary within each side. The proof uses side-weighted pivot averages and two finite concavity inequalities; balance gives the exact relation between the two side sums of \(q_i^{-2}\). Equality forces \(q_i\) constant within each side, so diagonal variation alone cannot produce a larger extremizer.
 
-The working note also records Agent 110's exact concave (H(c)) reduction and Jensen bounds. A further global coordinate form and quadratic majorant from A124 reduce the remaining task to a constrained inequality in (p_i,s_i), but that inequality is still open. Keep numerical multi-start outputs classified as experiments, not global certificates. The exact-rational regression and root isolation live in [A124's checker](sims/star_minimax_agent124.py).
+The finite integer aggregation step has a standard-Lean certificate in [finite_jensen_certificate110.lean](sims/finite_jensen_certificate110.lean). This is not a formalization of real square roots or the full minimax theorem. The remaining obstruction is nonconstant \(p_i\) within both sides. Numerical searches remain experiments, not global certificates. The original arbitrary-profile problem is not solved and no solution count changes.
