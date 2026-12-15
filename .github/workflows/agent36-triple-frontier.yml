@@ -1,0 +1,24 @@
+name: Agent36 simultaneous triple frontier
+on:
+  push:
+    branches: [ci/agent36]
+    paths:
+      - 'problems/fooling-set-circulant-rank/sims/TripleFrontier36.lean'
+      - 'problems/fooling-set-circulant-rank/sims/triple_frontier36.py'
+      - '.github/workflows/agent36-triple-frontier.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict scalar kernel and exact triple frontier
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd problems/fooling-set-circulant-rank/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o TripleFrontier36.olean TripleFrontier36.lean
+          LEAN_PATH="$PWD" leanchecker TripleFrontier36
+          python3 triple_frontier36.py
