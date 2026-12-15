@@ -44,6 +44,82 @@ def exceptional_beta(k: int, precision: int = 90) -> D:
         return +beta
 
 
+def prime_divisors(n: int):
+    out = []
+    d = 2
+    while d * d <= n:
+        if n % d == 0:
+            out.append(d)
+            while n % d == 0:
+                n //= d
+        d += 1
+    if n > 1:
+        out.append(n)
+    return out
+
+
+def lucas(A: int, B: int, n: int) -> int:
+    """U_0=0, U_1=1, U_(j+2)=(B+2A)U_(j+1)-A^2 U_j."""
+    P = B + 2 * A
+    u0, u1 = 0, 1
+    for _ in range(n):
+        u0, u1 = u1, P * u1 - A * A * u0
+    return u0
+
+
+def path_scaled(A: int, B: int, n: int) -> int:
+    """V_0=1, V_1=A+B, V_j=B V_(j-1)+AB V_(j-2)."""
+    if n == 0:
+        return 1
+    v0, v1 = 1, A + B
+    for _ in range(2, n + 1):
+        v0, v1 = v1, B * v1 + A * B * v0
+    return v1
+
+
+def check_lucas_prime_support():
+    """Finite exact checks of the prime-support lemma's arithmetic identities."""
+    cases = 0
+    for A in range(1, 13):
+        for B in range(1, 13):
+            import math
+            if math.gcd(A, B) != 1:
+                continue
+            primes_B = prime_divisors(B)
+            for n in range(5, 42, 2):
+                U_n = lucas(A, B, n)
+                divisors = [d for d in range(1, n + 1) if n % d == 0]
+                for d in divisors:
+                    assert U_n % lucas(A, B, d) == 0
+                large_prime = next((r for r in prime_divisors(n) if r >= 5), None)
+                if large_prime is not None:
+                    r = large_prime
+                    U_r = lucas(A, B, r)
+                    assert U_n % U_r == 0
+                    assert U_r > r * A ** (r - 1)
+                    if r in primes_B:
+                        assert U_r % r == 0 and U_r % (r * r) != 0
+                    for ell in primes_B:
+                        if ell != r:
+                            assert U_r % ell != 0
+                else:
+                    assert n >= 9 and n % 9 == 0
+                    U3, U9 = lucas(A, B, 3), lucas(A, B, 9)
+                    assert U9 % U3 == 0
+                    W = U9 // U3
+                    assert W > 3 * A ** 6
+                    for ell in primes_B:
+                        if ell != 3:
+                            assert W % ell != 0
+                    if 3 in primes_B:
+                        assert W % 3 == 0 and W % 9 != 0
+                cases += 1
+
+            for k in range(4, 22, 2):
+                assert path_scaled(A, B, 2 * k) == B ** k * lucas(A, B, k + 1)
+    return cases
+
+
 def main():
     with localcontext() as ctx:
         ctx.prec = 90
@@ -78,11 +154,14 @@ def main():
             relative = abs(D(4) * kd * kd * q / (L * L) - D(1))
             assert relative < D(2) * t / kd, (k, relative)
 
+        lucas_cases = check_lucas_prime_support()
+
         print(
             "PASS: strict exceptional-density ordering at "
             f"{len(roots)} levels; {next_level_checks} next-level ratio checks; "
             f"refined asymptotic at {len(asymptotic_levels)} scales; "
-            f"max scaled remainder {max_scaled_error}"
+            f"max scaled remainder {max_scaled_error}; "
+            f"Lucas/path prime-support checks {lucas_cases}"
         )
 
 
