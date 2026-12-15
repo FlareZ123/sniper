@@ -1,0 +1,30 @@
+name: Agent19 Kuś independent obstruction check
+on:
+  push:
+    branches:
+      - ci/agent19
+    paths:
+      - 'problems/kus-infinite-sum-product-density/sims/KusIndependent19.lean'
+      - '.github/workflows/agent19-kus-independent.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/kus-infinite-sum-product-density/sims
+            .github/actions/setup-pinned-lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel checking and axiom report
+        working-directory: problems/kus-infinite-sum-product-density/sims
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o KusIndependent19.olean KusIndependent19.lean | tee /tmp/kus-axioms.txt
+          LEAN_PATH="$PWD" leanchecker KusIndependent19
+          test "$(grep -c 'depends on axioms:' /tmp/kus-axioms.txt)" -eq 5
+          ! grep -E 'sorryAx|Classical.choice' /tmp/kus-axioms.txt
