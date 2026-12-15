@@ -125,7 +125,7 @@ D_i=\sum_{v\in M_i}d^+(v)\pmod2.
 \]
 The event \(E\) fixes every \(D_i\) to the sum of its prescribed vertex parities. Changing the total candidate count in core \(i\) from \(n\) to \(n+2\) adds \(2n+1\) internal edges, an odd number. The identical outside orientations make the two new vertices contribute either zero or two outgoing edges to each outside vertex, so all external contributions to \(D_i\) are even. For another core \(M_j\), each of its vertices gains either zero or two outgoing edges to the two new vertices, so \(D_j\) is unchanged. Thus the core two-atom bits act on \((D_1,\ldots,D_K)\) by the identity matrix, giving rank \(K\).
 
-This is conditional on (E) fixing every vertex's outdegree parity and homogeneity of the selected cell against every outside vertex, not merely the other cores. Homogeneous inter-core orientations alone do not control exceptional residual rows; if those rows can distinguish the two new vertices, this rank argument does not apply. Confirm these premises against the original problem statement and the selected signature partition before using this as the problem-specific rank proof.
+This is conditional on \(E\) fixing every vertex's outdegree parity and homogeneity of the selected cell against every outside vertex, not merely the other cores. Homogeneous inter-core orientations alone do not control exceptional residual rows; if those rows can distinguish the two new vertices, this rank argument does not apply. Confirm these premises against the original problem statement and the selected signature partition before using this as the problem-specific rank proof.
 
 
 
