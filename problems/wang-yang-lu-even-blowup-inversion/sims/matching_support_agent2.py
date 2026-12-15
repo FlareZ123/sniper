@@ -67,15 +67,15 @@ ROW_PARITY_CUT = r"""
        if (seq[i-1][bound]) s.clause({-edge_vars[i], -seq[i-1][bound]});
    }
  }
- // In a seven-edge matching, W=span(pair-sums) has codimension one in
- // col([Z,U]). Therefore all paired Z-row differences lie in {0,c} for
- // one common c. Distinct nonzero differences cannot both be selected.
- if (edge_bound >= 7) {
-   int m7 = s.var();
-   int need = 7 - constant_edges;
+ // With m matching edges, col([Z,U])/W has dimension 8-m.
+ // Hence the span of selected Z-row differences has dimension at most 8-m.
+ // The threshold flags below activate rank-at-most-3/2/1 cuts for m>=5/6/7.
+ auto atLeast = [&](int target) {
+   int flag = s.var();
+   int need = target - constant_edges;
    int count = (int)edge_vars.size();
-   if (need <= 0) s.clause({m7});
-   else if (need > count) s.clause({-m7});
+   if (need <= 0) s.clause({flag});
+   else if (need > count) s.clause({-flag});
    else {
      vector<vector<int>> seq(count, vector<int>(need+1, 0));
      for (int i=0; i<count; ++i) {
@@ -91,19 +91,42 @@ ROW_PARITY_CUT = r"""
          }
        }
      }
-     s.clause({-seq[count-1][need], m7});
+     s.clause({-seq[count-1][need], flag});
    }
-   for (int a=0; a<(int)pair_edges.size(); ++a)
-     for (int b=a+1; b<(int)pair_edges.size(); ++b) {
-       const auto &x = pair_edges[a], &y = pair_edges[b];
-       if (x.difference && y.difference && x.difference != y.difference) {
-         vector<int> cl{-m7};
-         if (x.var != -1) cl.push_back(-x.var);
-         if (y.var != -1) cl.push_back(-y.var);
-         s.clause(cl);
-       }
-     }
+   return flag;
+ };
+ int at_least_5 = atLeast(5);
+ int at_least_6 = atLeast(6);
+ int at_least_7 = atLeast(7);
+ int has_difference[16] = {};
+ for (int d=1; d<16; ++d) has_difference[d] = s.var();
+ for (const auto &edge : pair_edges) if (edge.difference) {
+   if (edge.var == -1) s.clause({has_difference[edge.difference]});
+   else s.clause({-edge.var, has_difference[edge.difference]});
  }
+ auto rank4_small = [](vector<int> values) {
+   int pivot[4] = {}, r = 0;
+   for (int x : values) {
+     for (int bit=3; bit>=0; --bit) if ((x>>bit)&1) {
+       if (pivot[bit]) x ^= pivot[bit];
+       else { pivot[bit] = x; ++r; break; }
+     }
+   }
+   return r;
+ };
+ // m>=7: selected nonzero differences span dimension at most one.
+ for (int a=1; a<16; ++a) for (int b=a+1; b<16; ++b)
+   s.clause({-at_least_7, -has_difference[a], -has_difference[b]});
+ // m>=6: no three selected difference types may be independent.
+ for (int a=1; a<16; ++a) for (int b=a+1; b<16; ++b) for (int d=b+1; d<16; ++d)
+   if (rank4_small({a,b,d}) == 3)
+     s.clause({-at_least_6, -has_difference[a], -has_difference[b], -has_difference[d]});
+ // m>=5: no four selected difference types may be independent.
+ for (int a=1; a<16; ++a) for (int b=a+1; b<16; ++b) for (int d=b+1; d<16; ++d)
+   for (int e=d+1; e<16; ++e)
+     if (rank4_small({a,b,d,e}) == 4)
+       s.clause({-at_least_5, -has_difference[a], -has_difference[b], -has_difference[d], -has_difference[e]});
+
 """
 
 
