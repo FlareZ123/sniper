@@ -161,3 +161,21 @@ Then
 where \(j\) in the middle sum is the unique element of \(S\cap B\).
 
 **Proof.** The \(k=2\) and \(k=1\) equality cases are exactly the first two families from the \(\tau=1\) proof. When \(k=0\), every selected spine vertex has exactly one leaf and every block has baseline 1. To attain total weight \(s+3\), colour 2 must contribute exactly one unit of excess and colour 3 exactly two. They must occur at distinct selected singleton blocks \(p,q\). Each may be placed either on its spine vertex or on its unique leaf, giving the four choices \((\epsilon_2,\epsilon_3)\). Every other selected spine vertex has colour 0 and its leaf colour 1. Properness is equivalent to the set \(Z\) of spine positions still coloured 0 being independent. Conversely every such choice gives a proper colouring of weight \(s+3\). If \(S\ne[s]\), the spine complement supplies colours 1 and 0. If \(S=[s]\), the condition that \(Z\) is independent forces at least one of the two special colours onto the spine (otherwise \(Z=[s]\) is not independent); since \(s\geq3\), \(Z\) is then nonempty. The spine-coloured special vertex has leaves 0, and a vertex in \(Z\) has its leaf 1. Thus the colouring is surjective in this case too. Values \(k\geq3\) cannot contribute because colour 3 forces positive excess above the baseline \(s+k\). This proves the formula.
+
+
+## Leading coefficients for one- and two-spine boundaries
+
+For a one-spine star with \(L\geq3\) leaves,
+\[
+[q^6]F_4(q)=3L(L-1)+6\mathbf 1_{\{L=3\}}.
+\]
+Indeed, if the centre is 1, 2, or 3, choose distinct leaves for the other two nonzero colours and colour all remaining leaves 0, giving \(3L(L-1)\) colourings. If \(L=3\), the additional six colourings have centre 0 and leaves 1, 2, and 3. No other colouring can have weight 6. For \(L<3\), \(F_4=0\).
+
+For a two-spine caterpillar with positive leaf counts \(a,b\),
+\[
+[q^6]F_4(q)=6(a+b)+6\left(
+\mathbf 1_{\{a=1\}}b+\mathbf 1_{\{a=2\}}
++\mathbf 1_{\{b=1\}}a+\mathbf 1_{\{b=2\}}
+\right).
+\]
+At weight 6, surjectivity forces exactly one occurrence of each of colours 1, 2, and 3, with every other vertex coloured 0. If both spine vertices are nonzero, they are an ordered pair of distinct colours from \(\{1,2,3\}\), and one leaf carries the remaining colour, giving \(6(a+b)\). If one spine vertex is 0 and the other is \(c\in\{1,2,3\}\), the zero-spine vertex can have one leaf (the other missing colour must be on the opposite side) or two leaves (the two missing colours occupy both leaves); these contribute the four indicator terms. More than two leaves at a zero-spine vertex would force additional positive weight. This exhausts the equality cases.
