@@ -1,0 +1,24 @@
+name: Agent75 order26 final three-anchor certificate
+on:
+  push:
+    branches:
+      - ci/agent75
+    paths:
+      - '.github/workflows/agent75-order26-final.yml'
+      - 'problems/dual-server-nordhaus-gaddum/sims/verify26_final_agent75.py'
+      - 'problems/dual-server-nordhaus-gaddum/sims/order26_final_farkas_agent75.b64'
+      - 'problems/dual-server-nordhaus-gaddum/im-results/order26-final-three-anchor-agent75.md'
+      - 'problems/dual-server-nordhaus-gaddum/sims/order27_high_agent30.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay exact order26 final certificate
+        working-directory: problems/dual-server-nordhaus-gaddum/sims
+        run: |
+          test "$(git hash-object order27_high_agent30.py)" = fb6578c28b8f86cb2631be0b644037772f8e8b60
+          python3 verify26_final_agent75.py
