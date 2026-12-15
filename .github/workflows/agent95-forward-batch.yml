@@ -1,0 +1,48 @@
+name: Agent95 transposed selective batch
+on:
+  push:
+    branches: [ci/agent95]
+    paths:
+      - 'problems/metered-permutation-invariance/sims/forward_batch_agent95.py'
+      - '.github/workflows/agent95-forward-batch.yml'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/forward_batch_agent95.py
+            problems/metered-permutation-invariance/im-results/selective-batch-agent15.tar.gz
+          sparse-checkout-cone-mode: false
+      - run: sudo apt-get update && sudo apt-get install -y libboost-dev
+      - run: python3 problems/metered-permutation-invariance/sims/forward_batch_agent95.py oracle --scratch /tmp/a95forward
+  exact:
+    needs: oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [lower, upper, lower-small]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/forward_batch_agent95.py
+            problems/metered-permutation-invariance/im-results/selective-batch-agent15.tar.gz
+          sparse-checkout-cone-mode: false
+      - run: sudo apt-get update && sudo apt-get install -y libboost-dev
+      - name: Native exact forward bound
+        shell: bash
+        run: |
+          set -o pipefail
+          OMP_NUM_THREADS=4 python3 problems/metered-permutation-invariance/sims/forward_batch_agent95.py ${{ matrix.side }} --scratch /tmp/a95forward | tee /tmp/a95forward.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forward-${{ matrix.side }}
+          path: /tmp/a95forward.log
