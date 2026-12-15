@@ -1,0 +1,20 @@
+name: Agent53 Lean exact rational support
+on:
+  push:
+    branches:
+      - ci/agent53
+permissions:
+  contents: read
+jobs:
+  lean-rational-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          use-mathlib-cache: false
+      - run: lean agents/agent53/research/qi_li_gamma_transition_rational_checks.lean
