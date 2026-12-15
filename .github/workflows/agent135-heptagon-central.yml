@@ -1,0 +1,40 @@
+name: Agent135 central heptagon exact cover
+on:
+  push:
+    branches:
+      - ci/agent135
+    paths:
+      - '.github/workflows/agent135-heptagon-central.yml'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_central135.cpp'
+permissions:
+  contents: read
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_wrong_contact141.cpp
+            problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_central135.cpp
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Pin dependency and compile strict exact checker
+        run: |
+          set -euo pipefail
+          cd problems/nandakumar-enclosing-triangle-multiplicity/sims
+          test "$(git hash-object heptagon_wrong_contact141.cpp)" = 99efe96d01c0275b1b7a290176d275bb2f14c66e
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all heptagon_central135.cpp -o "$RUNNER_TEMP/check135"
+      - name: Cover four adjacent closed shards
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          for i in $(seq $((GROUP * 4)) $((GROUP * 4 + 3))); do
+            "$RUNNER_TEMP/check135" 16 "$i"
+          done
