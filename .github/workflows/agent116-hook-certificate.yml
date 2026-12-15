@@ -1,0 +1,23 @@
+name: Agent 116 exact higher-Lie hook certificates
+on:
+  push:
+    branches:
+      - ci/agent116
+    paths:
+      - problems/higher-lie-hook-unimodality/sims/hook-cert-agent116.py
+      - .github/workflows/agent116-hook-certificate.yml
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay exact single-cycle and unbounded rectangular certificates
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/higher-lie-hook-unimodality/sims/hook-cert-agent116.py')" = ab95e3bc56a94d0be9bf1969bda858dce1c23caa
+          python3 'problems/higher-lie-hook-unimodality/sims/hook-cert-agent116.py'
