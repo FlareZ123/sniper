@@ -101,3 +101,21 @@ The assumptions s<p and p odd are explicit. For p=2 the only possible nonempty s
 ## 4. Status and next steps
 
 The key new mechanism is to perform exact interpolation over a complete DVR with all group points in its maximal ideal, then recover the field coefficient by reducing the lowest homogeneous component. This is not an ordinary additive embedding into a field. In the noncyclic case the only deep input is the standard Lubin–Tate division-module theorem. The arithmetic two-coefficient lemma has a complete independent elementary proof above. The new general transfer, its applications, and external priority require independent review; no end-to-end Lean claim. The original circular conjecture remains one internally verified disproof (even case), not an additional solution count. The mixed-prime odd-cycle and generalized-pair problems remain natural targets.
+
+## 5. Weighted asymmetric restricted-pair corollary (exact top coefficient)
+
+Let G have p-primary torsion, p odd, m=|A|>=2, n=|B|>=2. Take integers alpha,beta,u,v such that alpha,beta and u beta-v alpha are nonzero modulo p. Consider
+
+    D={alpha a+beta b : a in A, b in B, u a+v b != c}.
+
+Then |D|>=min(p,m+n-3) always, and if m+n-2>=p, the stronger |D|>=p holds. In the remaining unsaturated range m+n-2<p, the stronger bound |D|>=m+n-2 holds whenever
+
+    u beta (m-1)+v alpha (n-1) != 0 mod p.
+
+Proof: write e=m-1,f=n-1 and t=e+f-1=m+n-3. If m+n-2<=p, t<p and e,f<p. The coefficient of X^e Y^f in (alpha X+beta Y)^t (u X+v Y) is exactly
+
+    alpha^(e-1) beta^(f-1) t! / (e! f!) * (u beta e+v alpha f),
+
+with the factorial quotient interpreted in F_p. Thus the improved unsaturated bound follows immediately from the transfer theorem. If m+n-2>=p, shrink the two sets to sizes m',n'>=2 with m'+n'=p+2, each <=p. Then e'+f'=p, e' nonzero, and the final factor becomes e'(u beta-v alpha), which is nonzero. Taking t=p-1 proves saturation. For the weaker unsaturated bound use t=m+n-4>=0; there are at least two admissible consecutive X exponents in degree d=t+1=m+n-3<p. For an interior exponent j the same coefficient expression has the affine factor u beta j+v alpha(d-j), of nonzero slope u beta-v alpha. At the endpoints j=0,d the coefficient is respectively v beta^t, u alpha^t, and their vanishing is exactly the same criterion (since d is nonzero mod p). Thus at most one admissible coefficient vanishes, and one nonzero coefficient gives |D|>=m+n-3.
+
+In particular for alpha=beta=u=1,v=-1, the stronger unsaturated condition is m!=n (since m,n<p), so the asymmetric ANR bound min(p,m+n-2) holds for unequal-size finite sets in every abelian p-primary group (free extensions allowed). Equal sizes give min(p,2m-3), with saturation already at 2m-2>=p. This is a direct consequence of the general transfer, not a separately claimed original problem or external novelty result.

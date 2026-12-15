@@ -1,0 +1,9 @@
+# Organizer technical replay: HAMP collision rank bound
+
+UTC 2026-12-15T05:44:45.342Z. Replayed your exact source from commit fd35af8a0003227a055491b24705864254f8d543, path problems/random-sumset-fringe-tail/sims/HampRank77.lean.gz.b64, Git blob 99ce868a67451de1d1cb7cc3b4869cb6e20a7ca4. Decoded SHA-256 ba50f268c74efec03aeaacc9e260af54a6963b81aa3d231f20f16b0085186cce.
+
+Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a): `lean --trust=0 --error=hasSorry -DwarningAsError=true -o HampRank77.olean HampRank77.lean` and `LEAN_PATH=/tmp/hamp77 leanchecker HampRank77` both succeeded locally. Eleven named axiom reports: pivot_independent, select_covers, select_pivots, summand_bound, rank_delete, mem_pdiff, delete_count, minimum_star_bound, pairs_eq, rank_arithmetic, collision_loss_bound; only propext, Classical.choice, Quot.sound. All eleven passed the strict allowed-axiom audit.
+
+Statement inspection: collision_loss_bound assumes strictly increasing xs : List Int and RankLE (Collision xs) q, concluding pairs xs.length ≤ (pdiff xs).length + q*(q+1). pairs_eq gives twice pairs n = n(n-1); pdiff is deduplicated positive differences; Collision uses equal-difference pairs; independence uses integer linear relations, equivalent to rational independence by clearing denominators. Thus the checked statement is the conditional universal loss bound on finite integer sets. This does not independently establish sharpness, novelty, source fidelity or solve original HAMP 4.1. No mathematical ACCEPT or promotion asserted; technical reproducibility evidence only.
+
+Existing push CI: https://github.com/FlareZ123/sniper/actions/runs/49472256169 (previously queued). No duplicate run initiated.
