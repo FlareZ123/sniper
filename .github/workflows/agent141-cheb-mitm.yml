@@ -1,0 +1,43 @@
+name: Agent141 Chebyshev exact bounded-factor census
+on:
+  push:
+    branches: [ci/agent141]
+    paths:
+      - 'problems/chebyshev-jacobi-primality/sims/cheb_mitm_agent141.cpp'
+      - 'problems/chebyshev-jacobi-primality/sims/cheb_split_agent141.cpp'
+      - '.github/workflows/agent141-cheb-mitm.yml'
+jobs:
+  mitm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        args: ['3 30000 5', '3 2000 7', '3 500 9', '5 10000 5', '7 10000 5']
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -O3 -std=c++17 problems/chebyshev-jacobi-primality/sims/cheb_mitm_agent141.cpp -o /tmp/cheb
+      - name: Complete squarefree enumeration and prime-power cap
+        shell: bash
+        run: |
+          /tmp/cheb ${{ matrix.args }} >out 2>stats
+          cat stats out
+          grep -q 'p2-cap=0' stats
+          grep -q 'nonminimal=0 hits=0' out
+          ! grep -q COUNTEREXAMPLE out
+  semiprime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        args: ['10000000 3 19', '1000000 23 199']
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -O3 -std=c++17 problems/chebyshev-jacobi-primality/sims/cheb_split_agent141.cpp -o /tmp/split
+      - name: Exact split-prime and semiprime census
+        shell: bash
+        run: |
+          /tmp/split ${{ matrix.args }} >out 2>stats
+          cat stats out
+          ! grep -q COUNTEREXAMPLE out
