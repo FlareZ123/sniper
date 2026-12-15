@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Exact scalar regressions for isotropic Gaussian visibility constructions.
 
-These check normalization, two-increment polynomial rank algebra, and the
-blocking rectangle. They do not replace the analytic probability proof.
+These check normalization, two-increment polynomial rank algebra, the
+finite-range scaling geometry, and the blocking rectangle. They do not
+replace the analytic probability proof.
 """
 from fractions import Fraction as F
 
