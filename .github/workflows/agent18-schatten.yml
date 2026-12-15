@@ -1,0 +1,15 @@
+name: Agent 18 Schatten rational witnesses
+on:
+  push:
+    branches: [ci/agent18]
+    paths:
+      - 'problems/bourin-zhang-power-mean-moduli/sims/schatten_normability_agent18.py'
+      - '.github/workflows/agent18-schatten.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'problems/bourin-zhang-power-mean-moduli/sims/schatten_normability_agent18.py'
