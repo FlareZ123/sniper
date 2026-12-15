@@ -1,0 +1,60 @@
+name: Organizer CPDB 11 cofactor kernel replay
+on:
+  push:
+    branches: [ci/organizer]
+    paths:
+      - '.github/workflows/organizer-cpdb11-cofactor.yml'
+      - 'problems/bohemian-hollow-height/sims/CPDB11Cofactor.lean'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/bohemian-hollow-height/sims/CPDB11Cofactor.lean
+            /.github/actions/setup-pinned-lean/
+          sparse-checkout-cone-mode: false
+      - name: Verify exact inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/bohemian-hollow-height/sims/CPDB11Cofactor.lean')" = 4c8f2a8a21342a70222293d27876ebd73813bb82
+          test "$(git hash-object '.github/actions/setup-pinned-lean/action.yml')" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean compilation, separate kernel replay and axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d "$RUNNER_TEMP/cpdb11-cofactor.XXXXXXXX")"
+          cp 'problems/bohemian-hollow-height/sims/CPDB11Cofactor.lean' "$work/CPDB11Cofactor.lean"
+          cd "$work"
+          lean --version
+          sha256sum CPDB11Cofactor.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o CPDB11Cofactor.olean CPDB11Cofactor.lean | tee proof.txt
+          export LEAN_PATH=.
+          leanchecker CPDB11Cofactor
+          names='witness_admissible witness_linear_coeff witness_full_polynomial finite_counterexample witness_height order_eight_bound_false'
+          {
+            echo 'import CPDB11Cofactor'
+            for name in $names; do
+              printf '#print axioms CPDB11Cofactor.%s\n' "$name"
+            done
+          } > Audit.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true Audit.lean | tee axioms.txt
+          cat > expected.txt <<'EOF'
+          'CPDB11Cofactor.witness_admissible' does not depend on any axioms
+          'CPDB11Cofactor.witness_linear_coeff' does not depend on any axioms
+          'CPDB11Cofactor.witness_full_polynomial' does not depend on any axioms
+          'CPDB11Cofactor.finite_counterexample' does not depend on any axioms
+          'CPDB11Cofactor.witness_height' depends on axioms: [Quot.sound]
+          'CPDB11Cofactor.order_eight_bound_false' depends on axioms: [propext, Quot.sound]
+          EOF
+          diff -u expected.txt axioms.txt
+          grep -Fx '[-8, -100, -56, 80, 60, -12, -14, 0, 1]' proof.txt
+          echo 'PASS: six named theorems, all nine coefficients, exact height 100, bound 96 disproved'
