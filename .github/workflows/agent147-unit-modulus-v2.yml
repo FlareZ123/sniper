@@ -1,0 +1,30 @@
+name: Agent147 unit-modulus positive-depth exact checks
+on:
+  push:
+    branches:
+      - ci/agent147-unit-modulus-v2
+    paths:
+      - problems/overpartition-missing-integer-dyadic/sims/UnitModulus147.lean
+      - problems/overpartition-missing-integer-dyadic/sims/unit_modulus_agent147.py
+      - .github/workflows/agent147-unit-modulus-v2.yml
+permissions:
+  contents: read
+jobs:
+  exact-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run exact integer regression
+        run: python3 problems/overpartition-missing-integer-dyadic/sims/unit_modulus_agent147.py
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict Lean kernel check
+        run: lean --trust=0 -DwarningAsError=true problems/overpartition-missing-integer-dyadic/sims/UnitModulus147.lean
