@@ -1,0 +1,87 @@
+name: Agent89 W7 seed mandatory DAG disruption certificates
+on:
+  push:
+    branches: [ci/agent89]
+    paths:
+      - '.github/workflows/agent89-w7-dag-disruption.yml'
+      - 'problems/proper-hat-guessing-wheels/sims/w7_dag_repair_agent89.cpp'
+      - 'problems/proper-hat-guessing-wheels/sims/w7_dag_cases_agent89.py'
+      - 'problems/proper-hat-guessing-wheels/sims/W7DAGPairOrbits89.lean'
+permissions:
+  contents: read
+concurrency:
+  group: w7-dag-disruption-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install checksum-pinned Lean and CaDiCaL
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          git clone --depth 1 --branch rel-2.1.2 https://github.com/arminbiere/cadical.git "$RUNNER_TEMP/cadical"
+          test "$(git -C "$RUNNER_TEMP/cadical" rev-parse --short HEAD)" = "3ff42f0"
+          cd "$RUNNER_TEMP/cadical"
+          ./configure
+          make -j2
+          echo "$PWD/build" >> "$GITHUB_PATH"
+      - name: Kernel check the exact orbit catalogue
+        if: matrix.group == 0
+        run: |
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/proper-hat-guessing-wheels/sims/W7DAGPairOrbits89.lean
+      - name: Replay 48 projected pair-disruption exclusions
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euxo pipefail
+          SRC="$GITHUB_WORKSPACE/problems/proper-hat-guessing-wheels/sims"
+          mkdir -p "$RUNNER_TEMP/dag"
+          cd "$RUNNER_TEMP/dag"
+          g++ -std=c++20 -O3 -Wall -Wextra "$SRC/w7_dag_repair_agent89.cpp" -o dagrepair
+          python "$SRC/w7_dag_cases_agent89.py" --list 2 > cases.txt
+          mapfile -t all < cases.txt
+          test "${#all[@]}" = 48
+          failures=0
+          for ((i=GROUP;i<48;i+=4)); do
+            read -r skip exact <<< "${all[i]}"
+            case="mask-$skip-exact-$exact"
+            ./dagrepair "$case" 4 89 "$skip" "$exact"
+            rc=0
+            timeout 150 cadical --lrat --no-binary --seed=8901 "$case.cnf" "$case.lrat" > "$case.log" 2>&1 || rc=$?
+            if [[ "$rc" == 20 ]]; then
+              lean --trust=0 --error=hasSorry -DwarningAsError=true --run "$SRC/CheckLRAT54.lean" "$case.cnf" "$case.lrat" | tee "$case.lean.log"
+              grep -q 'LRAT ACCEPT' "$case.lean.log"
+              echo "$case UNSAT LRAT_ACCEPT" | tee -a summary.txt
+              sha256sum "$case.cnf" "$case.lrat" >> hashes.txt
+              gzip "$case.lrat"
+            elif [[ "$rc" == 10 ]]; then
+              python "$SRC/w7_dag_cases_agent89.py" --verify "$case" "$case.log"
+              echo "$case SAT RELAXATION" | tee -a summary.txt
+              rm -f "$case.lrat"
+              failures=1
+            else
+              echo "$case UNKNOWN_OR_ERROR $rc" | tee -a summary.txt
+              rm -f "$case.lrat"
+              failures=1
+            fi
+          done
+          cat summary.txt
+          exit "$failures"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dag-disruption-certificates-${{ matrix.group }}
+          path: ${{ runner.temp }}/dag/
