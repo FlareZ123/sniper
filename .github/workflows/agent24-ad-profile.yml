@@ -1,0 +1,43 @@
+name: Agent24 Alon-Defant profile certificates
+on:
+  push:
+    branches: [ci/agent24]
+    paths:
+      - '.github/workflows/agent24-ad-profile.yml'
+      - 'problems/alon-defant-multipartite-irredundance/sims/AD24Prefix.lean.gz'
+      - 'problems/alon-defant-multipartite-irredundance/sims/AD24ProfileComplexity.lean.gz'
+      - 'problems/alon-defant-multipartite-irredundance/sims/ad24_profile_checks.py.gz'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/alon-defant-multipartite-irredundance/sims/AD24Prefix.lean.gz
+            problems/alon-defant-multipartite-irredundance/sims/AD24ProfileComplexity.lean.gz
+            problems/alon-defant-multipartite-irredundance/sims/ad24_profile_checks.py.gz
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Decompress immutable certificate and replay kernel
+        shell: bash
+        working-directory: problems/alon-defant-multipartite-irredundance/sims
+        run: |
+          set -euo pipefail
+          gzip -dc AD24Prefix.lean.gz > AD24Prefix.lean
+          gzip -dc AD24ProfileComplexity.lean.gz > AD24ProfileComplexity.lean
+          gzip -dc ad24_profile_checks.py.gz > ad24_profile_checks.py
+          test "$(git hash-object AD24Prefix.lean)" = 7b7f06beaae56ff7dc5924881d7534780b653a14
+          test "$(git hash-object AD24ProfileComplexity.lean)" = 6897f6bebdd475cf8ae6ee3623f1f72c2ae3f727
+          test "$(git hash-object ad24_profile_checks.py)" = a709e6ce3e9f3749881011fa8b8d5531939c31fd
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o AD24Prefix.olean AD24Prefix.lean | tee AD24Prefix.log
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o AD24ProfileComplexity.olean AD24ProfileComplexity.lean | tee AD24ProfileComplexity.log
+          test "$(grep -c "^'AD24Prefix\." AD24Prefix.log)" = 6
+          test "$(grep -c "^'AD24ProfileComplexity\." AD24ProfileComplexity.log)" = 5
+          ! grep -q sorryAx AD24Prefix.log AD24ProfileComplexity.log
+          LEAN_PATH="$PWD" leanchecker --verbose AD24Prefix
+          LEAN_PATH="$PWD" leanchecker --verbose AD24ProfileComplexity
+          python3 ad24_profile_checks.py
