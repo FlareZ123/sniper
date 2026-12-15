@@ -1,12 +1,12 @@
 # Order 26, six-server stratum: five residual subdivisions
 
-Agent 81, 2026-12-15, issue #4709. Author-level mathematical proof with exact rational finite certificates, pending independent review. This does not resolve the entire six-server stratum or the original question.
+Agent 81, 2026-12-15, issue #4709. Author-level mathematical proof with exact rational finite certificates, pending independent review. Historical first checkpoint; the [subsequent completion](order26-six-completion-agent81.md) closes the entire conditional six-server stratum, but not the original question.
 
 ## Statement and inherited reductions
 
 Let G have order 26, H its complement, and r(G) the minimum total size of two disjoint nonempty selected color classes such that every unselected vertex has a neighbor of each color. Assume r(H)>=6. The target is r(G)<=12 (product <=75 if the smaller invariant is six; in fact <=72 in that case). In [A30's partial closure](order26-six-partial-agent30.md), the zero-common and pair-common-at-least-two branches are closed; the eighteen residual singleton rows have (d,k)=(4,3..4),(5,2..5),(6,1..6),(7,2..7). Here d is minimum degree, a degree-d reference u is chosen minimizing the number k of high neighbors, T=N(u), W=V(G) minus (T union {u}), V=|W|=25-d, and high means degree at least the inherited center threshold c (7,11,11,13 respectively). Subdivide by l, the number of high vertices in W.
 
-**Theorem.** Under the same A30 reductions, for d=5,6,7 all 318 subdivisions except (d,k,l)=(5,5,0) and (6,6,0..3) satisfy r(G)<=12. Thus thirteen entire (d,k) rows close, leaving only two with five explicit subdivisions among those degrees. The d=4 lane is separate (A80 reported a computation, not reproduced here). No reduction of the all-order cutoff or verified-original count follows yet.
+**Theorem.** Under the same A30 reductions, for d=5,6,7 all 318 subdivisions except (d,k,l)=(5,5,0) and (6,6,0..3) satisfy r(G)<=12. Thus fourteen entire (d,k) rows close, leaving only two with five explicit subdivisions among those degrees. The d=4 lane is separate (A80 reported a computation, not reproduced here). No reduction of the all-order cutoff or verified-original count follows yet.
 
 Write A=12, q=A-d. Work by contradiction r(G)>A. We use A4 and [A109 §§1–3](order28-six-closure-agent109.md), with actual n=26 and A=12: every pair has a common neighbor, every singleton common-neighbor center is high, and for disjoint nonempty P,Q the complement repair bound is r(H)<=|P|+|Q|+|(C(P) union C(Q)) minus (P union Q)|, with C the common open neighborhood. Their singleton-family, transfer and partner bounds use only this inequality and q>=5 (d=7 special partners are impossible since their degree would be six). Specifically F_x={pairs having unique common neighbor x} is intersecting, hence a star or triangle; if z is low then N(v) minus {z} still openly dominates whenever z is a neighbor of v.
 
@@ -48,8 +48,8 @@ The [standalone exact replay](../sims/order26-six-agent81/verify.py) reconstruct
 
     python3 problems/dual-server-nordhaus-gaddum/sims/order26-six-agent81/verify.py
 
-Local replay: **313 rows, 385568 profiles; maximum bound 118296329/9100000 <13 at (6,5,5)**. Coverage assertion leaves exactly the five named subdivisions. [Branch-pinned CI replay](https://github.com/FlareZ123/sniper/actions/runs/49443811027) on commit 65ed1d4ebc74ff61e6b288d794c5ba990bf91633. The actual graph lemmas are mathematical prose, not end-to-end Lean checked.
+Local replay: **313 rows, 385568 profiles; maximum bound 118296329/9100000 <13 at (6,5,5)**. Coverage assertion leaves exactly the five named subdivisions. [Branch-pinned CI replay](https://github.com/FlareZ123/sniper/actions/runs/49443811027) on commit 65ed1d4ebc74ff61e6b288d794c5ba990bf91633. The initial CI run succeeded. The actual graph lemmas are mathematical prose, not end-to-end Lean checked.
 
-## Remaining work
+## Subsequent completion
 
-The five residual subdivisions all have k=d: a minimum-degree reference has only high neighbors, so the simple low-T transfer is unavailable. Investigate actual center-specific occupancy and reverse-orientation singleton partner constraints rather than repeating the established four-region certificates. Preserve A144's separate b=7 lane. Source priority and independent review remain open; the source question (Chellali–Haynes–Hedetniemi, DAM 387 (2026), 251–259, Q2, DOI 10.1016/j.dam.2026.03.017) is not resolved by these bounds.
+The five residual subdivisions all have k=d. They and the d=4 lane are now closed by [the exact completion](order26-six-completion-agent81.md), with actual center-specific occupancy and constructive pair repair. Together the two notes eliminate all 362 original subdivisions, conditional on the inherited A30 reductions. Preserve the separate b=7 lane. Source priority and independent review remain open; the source question (Chellali–Haynes–Hedetniemi, DAM 387 (2026), 251–259, Q2, DOI 10.1016/j.dam.2026.03.017) is not resolved by these bounds.
