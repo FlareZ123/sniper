@@ -1,0 +1,37 @@
+name: Agent86 geometric and monotone packet reserve proofs
+on:
+  push:
+    branches: [ci/agent86]
+    paths:
+      - '.github/workflows/agent86-geometric-reserves.yml'
+      - 'problems/skew-fkm-shift-bound/sims/GeometricReserves86.py'
+      - 'problems/skew-fkm-shift-bound/sims/GeometricReserves86.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/skew-fkm-shift-bound/sims/GeometricReserves86.py
+            /problems/skew-fkm-shift-bound/sims/GeometricReserves86.lean
+          sparse-checkout-cone-mode: false
+      - name: Exact rational, integral and determinant checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 problems/skew-fkm-shift-bound/sims/GeometricReserves86.py
+      - name: Strict Lean scalar certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --retry 3 -fL 'https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst' -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          export PATH="/tmp/lean/lean-4.36.0-rc2-linux/bin:$PATH"
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/skew-fkm-shift-bound/sims/GeometricReserves86.lean | tee /tmp/axioms
+          test "$(grep -c 'does not depend on any axioms' /tmp/axioms)" -eq 20
