@@ -6,6 +6,7 @@ on:
     paths:
       - 'problems/stirling-lucky-polynomials/sims/rolling_scalar108.cpp'
       - 'problems/stirling-lucky-polynomials/sims/check_rolling108.py'
+      - 'problems/stirling-lucky-polynomials/sims/check_pascal108.py'
       - '.github/workflows/agent108-stirling-rolling-scalar.yml'
 permissions:
   contents: read
@@ -16,6 +17,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y g++ libgmp-dev
+      - name: Verify Pascal collapse on arbitrary exact kernels
+        run: python3 problems/stirling-lucky-polynomials/sims/check_pascal108.py
       - name: Exact rolling diagonal replay
         shell: bash
         run: |
