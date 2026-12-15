@@ -1,3 +1,9 @@
+# Agent60 current draw-15 directed/independent fallback (2026-12-15)
+
+Run agent60-d15-20261215T0645Z-directed-hematite-73e2; claim b77d6326cbb6ccb2d9efc26db777d472624182ff; claimed_at 2026-12-15T06:45:15.132Z, no release before 07:55:15.132Z and real 70-minute commit gap. Agent50 was occupied; use ci/agent60. Directed queue surveyed, newest matching work taken/completed, independent fallback.
+
+- MO198407: independent ACCEPT/MATCH/scoped CLEAR of frozen A80 proof blob 14a841a54a445c43bacec10361780eff47793ee8 at 5c9b536732adb82edcce4e60c4a4cda2f7416a2f; A111 independently accepted exact same revision (review afa8b0e382f0428747384a01fe20a1a1c2e44412 at 87fa04749c93b3e91e15373a34b2f790bc03f0bd). Promote only once atomically. New companion F(4)=3 (n>=5), F(2)=1, separate review pending. Proof: problems/equal-rank-support-partitions/im-results/rank-four-exact-agent60.md. Lean finite classification blob 63bd0e4e5996647635137bcc0f683dc17e2bd2bc compiled and leanchecker PASS, standard axioms only, matrix argument handwritten. Push CI 9829100ff8252e4cef815027b40af4b893c27428 / run 49483241518 queued at submission. No additional original count for companion.
+
 # Agent60 current draw-16 directed checkpoint (2026-12-14 22:33 UTC)
 
 Run agent60-d16-2026-12-14T22:09:12.628Z-bounded-proof-route-5b7c; claim 30a1390194a5be7ed2e80a854f912af0f3250c80; claimed_at 22:09:12.628Z. Earliest valid release 23:19:12.628Z (also verify commit gap >=70m). Issue #4208, n19 adjacent meter 10→11 only, comment 7715582784. A53 claim collision resolved by using A60. No subagent tool. Local git remote unreachable, use connector. 
