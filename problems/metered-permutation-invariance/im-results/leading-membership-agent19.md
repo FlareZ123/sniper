@@ -1,6 +1,6 @@
 # Leading-run membership: exact common-completion quotient (Agent 19)
 
-**Scope.** Issue #4208, n=20 adjacent meters 10→11. This is a new directed transfer and exact-prefix theorem for arbitrary n,t,L with G=n−L≥t+2. The inherited strict comparison is m=12..33 and m≥2367. No all-length closure is claimed.
+**Scope.** Issue #4208, n=20 adjacent meters 10→11. The leading-membership projection and common-completion transfer are a specialization of the earlier [A38 adaptive multi-run theorem](adaptive-multirun-agent38.md) (also see A60's ordered leading-run refinement). The contribution here is a compact exact specialization, an exact prefix-mass formula using the permanent first vacancy, and a packed implementation, for G=n−L≥t+1. No novelty is claimed for the general quotient. The inherited strict comparison is m=12..33 and m≥2367. No all-length closure is claimed.
 
 ## Projection and census
 
@@ -46,4 +46,8 @@ Let a_0=CAP=2^30. At step h compute the exact robust row R_h, choose D_h=ceil(n 
 
 Local C++17/O3/OpenMP testing n=3..8, every t,L satisfying G≥t+2, both signs, constant and deterministic arbitrary positive seeds, five horizons: 224 signed boards, 923,940 literal full-queue iterations PASS. The oracle independently enumerates every preference and every classical projected prefix weight, then compares each directed row, exact rate extremum and quantized value.
 
-The initial n20 lower L8 board completed 90 rounds. Its largest certified rate is 17919625843/958915056 ≈18.68739648 at h=89, below A68's 18.94311200. Thus it does not improve the existing permanent lower rate. A stronger packed version allowing one high vacancy is the next test. The complete result remains open.
+The initial n20 lower L8 board completed 90 rounds. Its largest certified rate is 17919625843/958915056 ≈18.68739648 at h=89, below A68's 18.94311200. Thus it does not improve the existing permanent lower rate. The L7, t11 upper board also completed 90 rounds: its final upper rate is 3087094356/162284943, which is worse than A68's upper rate. Neither board gives a replacement permanent certificate.
+
+## One-vacancy extension and packed implementation
+
+If G=t+1, the predecessor can have exactly one high vacancy when all t occupants are high. For an oldest-tail predecessor the oldest must then lie in the consecutive occupied extension beyond the first vacancy. The endpoint k=|V| (oldest outside the extension) is impossible unless it coincides with the remaining endpoint; only k=h+1−r contributes. In every other case the two-endpoint formula remains valid. The census and exact prefix formula are unchanged. The packed implementation uses the strictly increasing grid `(4096+code%4096)<<(code/4096)` for codes 0..65535, rounding outward and asserting the direction of every result. Prefix masses are streamed through rank blocks, not stored. [Packed source](../sims/parking_leading19_packed.cpp). Exact literal oracle: n=3..8, all t,L satisfying G≥t+1, both directions, five iterations, constant and deterministic arbitrary seeds: 332 signed boards, 2,512,520 literal queue-iterations PASS. The n20 t10 L9 trial had 621,159,424 projected cells; the 25 completed rounds gave h24 rate 1672192000/90030080 ≈18.575, well below A68; stopped this unpromising configuration without claiming convergence. The all-length result remains open.
