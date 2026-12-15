@@ -1,0 +1,34 @@
+name: Agent 31 Ouyang n15 receipt audit
+on:
+  push:
+    branches: [ci/agent31]
+    paths:
+      - '.github/workflows/agent31-ouyang-n15-audit.yml'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/audit_n15_dense_agent31.py'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: FlareZ123/sniper
+          ref: 37202872407059e29cdfc0e77c66c19756744802
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: FlareZ123/sniper
+          ref: 4c345929925cd3e95ae265dc01e98a52b52c5063
+          path: receipt
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild pinned finite search and verify receipts
+        run: python3 problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/audit_n15_dense_agent31.py source receipt
