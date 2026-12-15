@@ -1,17 +1,22 @@
-name: Organizer exact forest-quiver audit replay
+name: Organizer corrected forest-quiver audit replay
 on:
   push:
     branches:
       - ci/organizer
     paths:
       - '.github/workflows/organizer-forest-quiver-pinned-replay.yml'
-      - 'tests/organizer/forest-quiver-pinned-replay.sh'
+      - 'problems/forest-quiver-zeta-residues/sims/organizer_agent9_audit_replay.sh'
+      - 'problems/forest-quiver-zeta-residues/sims/ForestAgent9PrimitivePrimeStdOrganizer.lean'
 permissions:
   contents: read
 jobs:
   exact-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [lean, subsets, adjacent]
     env:
       LEAN_VERSION: 4.36.0-rc2
     steps:
@@ -21,19 +26,50 @@ jobs:
           path: control
           persist-credentials: false
           sparse-checkout: |
-            /tests/organizer/forest-quiver-pinned-replay.sh
+            /problems/forest-quiver-zeta-residues/sims/organizer_agent9_audit_replay.sh
+            /problems/forest-quiver-zeta-residues/sims/ForestAgent9PrimitivePrimeStdOrganizer.lean
           sparse-checkout-cone-mode: false
-      - name: Checkout exact Agent 9 audit revision
+      - name: Checkout exact Agent 9 audit inputs
         uses: actions/checkout@v4
         with:
           repository: FlareZ123/sniper
           ref: '72c54777c2b85cf3e12cd65a6cd94a2cbcaa1393'
           path: research
           persist-credentials: false
+          sparse-checkout: |
+            /problems/forest-quiver-zeta-residues/sims/ForestResonanceBase54.lean
+            /problems/forest-quiver-zeta-residues/sims/ForestLeafIsolation68.lean
+            /problems/forest-quiver-zeta-residues/sims/ForestExteriorGap68.lean
+            /problems/forest-quiver-zeta-residues/sims/ForestReverseNorm75.lean
+            /problems/forest-quiver-zeta-residues/sims/ForestReverseTie75.lean
+            /problems/forest-quiver-zeta-residues/sims/ForestReverseAdjacent75.lean
+            /problems/forest-quiver-zeta-residues/sims/ForestAgent9FiveSibling.lean
+            /problems/forest-quiver-zeta-residues/sims/ForestAgent9PrimitivePrime.lean
+            /problems/forest-quiver-zeta-residues/sims/forest_reverse_triples75.cpp.gz
+            /problems/forest-quiver-zeta-residues/sims/forest_reverse_norm75.py.gz
+            /problems/forest-quiver-zeta-residues/sims/forest_reverse_subsets75.cpp.gz
+            /problems/forest-quiver-zeta-residues/sims/forest_reverse_subsets_replay75.py.gz
+            /problems/forest-quiver-zeta-residues/sims/forest_adjacent_short_lookup75.cpp.gz
+            /problems/forest-quiver-zeta-residues/sims/forest_adjacent_sparse_replay75.py.gz
+            /tests/forest-quiver-agent9/verify.sh
+            /tests/forest-quiver-agent9/check_primitive_modulus.py
+          sparse-checkout-cone-mode: false
+      - name: Checkout only the two missing pinned dependencies
+        uses: actions/checkout@v4
+        with:
+          repository: FlareZ123/sniper
+          ref: '24005d01e4d07e628a7f81184e73e21d508a207c'
+          path: supplement
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/forest-quiver-zeta-residues/sims/ForestReverseGeneral79.lean
+            /problems/forest-quiver-zeta-residues/sims/verify_adjacent_gaps79.sh
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install pinned official Lean distribution
+        if: matrix.lane == 'lean'
         shell: bash
         run: |
           set -euo pipefail
@@ -44,9 +80,20 @@ jobs:
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
       - name: Install native build dependencies
+        if: matrix.lane != 'lean'
         run: |
           sudo apt-get update
           sudo apt-get install -y g++ libgmp-dev libboost-dev
-      - name: Replay exact pinned audit suite
+      - name: Replay the independent exact lane
         shell: bash
-        run: bash control/tests/organizer/forest-quiver-pinned-replay.sh "$GITHUB_WORKSPACE/research"
+        env:
+          LANE: ${{ matrix.lane }}
+        run: bash control/problems/forest-quiver-zeta-residues/sims/organizer_agent9_audit_replay.sh "$LANE" research supplement evidence
+      - name: Preserve complete lane evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: forest-quiver-${{ matrix.lane }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 30
