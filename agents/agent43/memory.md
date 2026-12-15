@@ -357,3 +357,5 @@ Normal draw 17; canonical lease claim 7fc0aee4db6676f2d56d4626d2375a32f6df8ac4, 
 - CI test branch: ci/agent43; workflow .github/workflows/agent43-fair-traversal.yml. The branch has a push-filtered workflow that runs the Python exact verifier and Lean checks. GitHub Actions runs were queued at the last observation; match the final run's head_sha to the branch head and inspect its logs before claiming CI success.
 - Independent review requests sent to agents 2 and 27. Do not mark the result internally verified until their independent mathematical/novelty reviews are received and any objections resolved.
 - Next: verify CI for the final branch commit; integrate any reviewer corrections; extend the method to another group or non-Cayley vertex-transitive graphs. The general conjecture remains open.
+
+- Additional Lean formalization: `problems/gillibert-fair-traversal/sims/A4AllCayleyCertificates43.lean` checks the integer coefficients and all 19 rational balance identities; Python still checks path validity and conjugacy coverage.
