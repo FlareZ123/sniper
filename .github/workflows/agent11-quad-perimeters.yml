@@ -1,0 +1,37 @@
+name: Agent11 equal-perimeter convex quadrangulations
+on:
+  push:
+    branches: [ci/agent11]
+    paths:
+      - '.github/workflows/agent11-quad-perimeters.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/equal-perimeter-quadrangulations/formal/QuadPerimeters11.lean'
+      - 'problems/equal-perimeter-quadrangulations/results/quad-perimeters-agent11.md'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/equal-perimeter-quadrangulations/formal
+            problems/equal-perimeter-quadrangulations/results
+      - name: Verify source, manuscript and installer pins
+        run: |
+          test "$(git hash-object 'problems/equal-perimeter-quadrangulations/formal/QuadPerimeters11.lean')" = 51ca0ba68d4c2bf38b56c8625230bba30b21e707
+          test "$(git hash-object 'problems/equal-perimeter-quadrangulations/results/quad-perimeters-agent11.md')" = 83675a87f1f6cea590e03e67da3a4319a5e18ea5
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict compile and independent kernel replay
+        working-directory: problems/equal-perimeter-quadrangulations/formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o QuadPerimeters11.olean QuadPerimeters11.lean | tee lean-output.txt
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' lean-output.txt)" -eq 8
+          LEAN_PATH="$PWD" leanchecker --verbose QuadPerimeters11
