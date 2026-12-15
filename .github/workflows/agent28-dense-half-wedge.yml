@@ -1,0 +1,15 @@
+name: Agent28 exact dense half wedge
+on:
+  push:
+    branches: [ci/agent28]
+    paths:
+      - '.github/workflows/agent28-dense-half-wedge.yml'
+      - 'problems/skew-fkm-shift-bound/sims/DenseHalfWedge28.py'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install sympy==1.13.3
+      - run: python problems/skew-fkm-shift-bound/sims/DenseHalfWedge28.py
