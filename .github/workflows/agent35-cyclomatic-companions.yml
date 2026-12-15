@@ -13,9 +13,6 @@ on:
       - .github/workflows/agent35-cyclomatic-companions.yml
 permissions:
   contents: read
-concurrency:
-  group: agent35-cyclomatic-companions
-  cancel-in-progress: false
 jobs:
   verify:
     runs-on: ubuntu-latest
