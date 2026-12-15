@@ -92,6 +92,6 @@ In the dense four-row scaling `D=4d+6`, `A=m+O(1)`, and `m/d -> kappa>2`, one ha
 
 ## Exact validation and scope
 
-`sims/digit_reserve64.py` checks the binomial mode formula, the two unimodal max/min sum identities, and the sharp per-row bound with exact rational arithmetic for 1,600 pairs `2<=A<=17`, `0<=n<100`, including every allowed nonzero digit. This validates the finite identities, not the asymptotic limit. The asymptotic follows from the stated total-variation and Riemann-sum argument.
+`sims/digit_reserve64.py` checks the binomial mode formula, the two unimodal max/min sum identities, and the sharp per-row bound with exact rational arithmetic for 1,600 pairs `2<=A<=17`, `0<=n<100`, including every allowed nonzero digit. `sims/DigitReserve64.lean` kernel-checks the pointwise max/min mixture inequality and both algebraic difference identities. These checks validate the finite identities, not the asymptotic limit. The asymptotic follows from the stated total-variation and Riemann-sum argument.
 
 This sharper reserve can reduce sufficient interior thresholds in future dense families. It does not remove Agent 25's separate boundary-pair membership gate, and it does not improve the already enormous `d=9,m=145,C=147` endpoint reserve. It is a general conductor refinement, not a new original FMP solution.
