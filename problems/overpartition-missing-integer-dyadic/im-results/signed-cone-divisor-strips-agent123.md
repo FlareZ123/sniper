@@ -1,6 +1,6 @@
-# Signed-cone parity as two unordered divisor strips
+# Signed-cone parity as a single-divisor quadratic shell
 
-**Status:** exact reduction; not a solution of Overpartition Q1 and not an infinite-tail cancellation theorem.
+**Status:** exact reduction with Lean-checked local identities; not a solution of Overpartition Q1 and not an infinite-tail cancellation theorem.
 
 ## Statement
 
@@ -9,50 +9,70 @@ For an even positive integer (M), let
 B^*(M)=\#\{(v,a,b)\in\mathbb Z\times\mathbb Z_{>0}^2:
 v,a,b\text{ odd},\ v^2+ab=M,\ 0<2v+a<2b\}.
 ]
-Thus (B_m=B^*(2^m)) in the square-ray notation of the half-boundary theorem.
+Thus (B_m=B^*(2^m)) in the square-ray notation.
 
-Fix a positive odd (v) with (N=M-v^2>0). Since (M) is even, (N) is odd, so every positive factor of (N) is odd. For each strict unordered factor pair (a<b), (ab=N), define
+For positive odd (v) with (v^2<M), put (N=M-v^2). For each positive divisor (a\mid N), define two indicators
 [
 \begin{aligned}
-I_1(v;a,b)&=[a\le 2v\ \land\ 2v+a<2b],\\
-I_2(v;a,b)&=[2v<b\ \land\ 2a\le b+2v\ \land\ b<2a+2v].
+S_1(M;v,a)
+&=[a\le 2v\ \land\ 2M>2v^2+2av+a^2],\\
+S_2(M;v,a)
+&=[v^2+2av<M\ \land\ v^2+2a^2\le M+2av\
+&\hspace{35mm}\land\ M<v^2+2a^2+2av].
 \end{aligned}
 ]
-Then the exact parity identity is
+Then
 [
 \boxed{
 B^*(M)\equiv
 \sum_{\substack{v>0\text{ odd}\\v^2<M}}
-\sum_{\substack{ab=M-v^2\\0<a<b}}
-\bigl(I_1(v;a,b)+I_2(v;a,b)\bigr)
-\pmod 2.}
-\]
-The inner sum ranges over one representative (a<b) from each unordered positive factor pair. The two strips are counted modulo two; they may overlap.
+\sum_{a\mid M-v^2}
+\bigl(S_1(M;v,a)+S_2(M;v,a)\bigr)
+\pmod2.}
+]
+The inner sum is over **all** positive divisors, not merely divisors below the square root. Either shell condition forces (a^2<M-v^2), so only the strict smaller factor of each pair can contribute.
+
+Equivalently, the divisor condition is (v^2\equiv M\pmod a). The formula therefore expresses the full signed-cone parity as a sum of quadratic-residue roots in two explicit moving windows.
 
 ## Proof
 
-Pair the signed values (v) and (-v), and pair the ordered factor orientations ((a,b)) and ((b,a)). For (a\le b), the four original indicators are
+Fix (v>0) and a factor pair (ab=M-v^2) with (a<b). Pair the signed traces (v,-v) and the orientations ((a,b),(b,a)). The four original indicators reduce modulo two to
 [
-[2v+a<2b],\quad
-[2v<a\ \land\ a<2b+2v],\quad
-[2v+b<2a],\quad
-[2v<b\ \land\ b<2a+2v].
+\begin{aligned}
+I_1&=[a\le2v\ \land\ 2v+a<2b],\\
+I_2&=[2v<b\ \land\ 2a\le b+2v\ \land\ b<2a+2v].
+\end{aligned}
 ]
-The second condition in the first orientation simplifies to (2v<a), since (a\le b<2b+2v). If (2v<a), then (2v+a<2b) as well, so these first two indicators cancel modulo two unless (a\le2v). Their parity is therefore (I_1).
+For the first orientation, the negative-trace upper inequality is automatic because (a\le b<2b+2v); if (2v<a), the positive- and negative-trace indicators are both true and cancel. For the reversed orientation, (2v+b<2a) implies both inequalities in the negative-trace indicator, so those two indicators cancel; the remaining condition is exactly (I_2). The diagonal (a=b) contributes either zero or two signed triples and hence vanishes modulo two.
 
-For the reversed orientation, (2v+b<2a) implies both (2v<b) and (b<2a+2v). Thus the third and fourth indicators cancel whenever the third is true. When it is false, its negation is (2a\le b+2v), leaving exactly (I_2).
+Now use (M=v^2+ab). Multiplying the inequalities by (a>0) gives
+[
+I_1\iff a\le2v\ \land\ 2M>2v^2+2av+a^2,
+]
+and
+[
+I_2\iff
+v^2+2av<M,\quad
+v^2+2a^2\le M+2av,\quad
+M<v^2+2a^2+2av.
+]
+These are precisely (S_1,S_2).
 
-If (a=b), the two signed indicators are both equivalent to (2v<a), so the diagonal contributes zero modulo two. Summing the strict unordered pairs and then all positive odd (v) proves the formula.
+It remains to justify summing over all divisors (a\mid N), rather than separately imposing (a<b=N/a). If (S_1) holds, then (a\le2v) gives (a^2\le2av), while (S_1) and (M=v^2+ab) give (2ab>2av+a^2\ge2a^2); hence (a<b). If (S_2) holds, its first two inequalities give (2av<ab) and (2a^2\le ab+2av). Adding yields (2a^2<2ab), again (a<b). Thus each contributing divisor is automatically the unique smaller factor. This proves the single-divisor formula.
+
+For (S_2), the lower bound is piecewise redundant:
+- if (a\le2v), (v^2+2av<M) implies (v^2+2a^2\le M+2av), so (S_2\iff v^2+2av<M<v^2+2a^2+2av);
+- if (a>2v), (v^2+2a^2\le M+2av) implies (v^2+2av<M), so (S_2\iff v^2+2a^2\le M+2av) and (M<v^2+2a^2+2av).
 
 ## Formal and computational checks
 
-- [`ParityCone123.lean`](../sims/ParityCone123.lean) kernel-checks the two orientation reductions, their combined unordered-pair parity identity, and diagonal cancellation. Strict local command:
+- [`ParityCone123.lean`](../sims/ParityCone123.lean) kernel-checks both orientation reductions, diagonal cancellation, both factor-free shell equivalences, the fact that either shell forces the strict smaller factor, and the unordered-pair shell parity identity. Strict local command:
   `lean --trust=0 -DwarningAsError=true ParityCone123.lean`.
-- [`test_signed_cone_strips123.py`](../sims/test_signed_cone_strips123.py) compares the original signed ordered-factor count with the two-strip count. It exhaustively checks local inequalities for (1\le v<20), (1\le a<48), (a\le b<64), and checks (B_m\bmod2) for (3\le m\le18). These are regression checks, not a proof of any infinite-tail statement.
-- The CI workflow is branch-scoped to `ci/agent123`; its run must be matched to the exact pushed head before treating it as completed evidence.
+- [`test_signed_cone_strips123.py`](../sims/test_signed_cone_strips123.py) compares the original signed ordered-factor count, the two-strip count, and the single-divisor shell count. It checks (3\le m\le22), and exhaustively checks local inequalities for (1\le v<20), (1\le a<48), (a\le b<64). These are regression checks, not a proof of an infinite-tail statement.
+- The CI workflow is branch-scoped to `ci/agent123`; a run counts as completed evidence only after its `head_sha` matches the final test commit.
 
 ## What this changes, and what it does not
 
-This is a divisor-pair compression of the already established literal signed-cone count. It replaces four signed/oriented tests per unordered pair by two explicit strips, with the diagonal removed identically. It is complementary to the existing all-integer cone generating series in [`ConeParity123.lean`](../sims/ConeParity123.lean): it does not replace that bijection or A141's quarter-cone chart.
+The key improvement over the original signed-cone enumeration is that the complementary factor (b) disappears: one now sums over divisors (a\mid M-v^2) and tests explicit quadratic windows in (M,v,a). The shell conditions themselves force (a) to be the smaller factor, so no square-root cutoff or orientation bookkeeping remains in the formula. This is complementary to the existing all-integer cone generating series in [`ConeParity123.lean`](../sims/ConeParity123.lean) and A141's quarter-cone chart.
 
-The unresolved task is still to understand the parity of the sum of these two strips as (M=2^m\to\infty), especially the full eight-consecutive-(B_m) window. No eventual periodicity, nonperiodicity, infinite violation, or cancellation is established here.
+The unresolved task is still to understand the parity of this divisor-root sum as (M=2^m\to\infty), especially the full eight-consecutive-(B_m) window. No eventual periodicity, nonperiodicity, infinite violation, or cancellation is established here.
