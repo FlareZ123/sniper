@@ -2,9 +2,9 @@
 """Replay Agent49's exact finite SAT exclusion for the order-14 lower bound.
 
 This invokes the committed incidence generators and checks every reported
-formula count and solver result. A timeout or unknown result is a failure.
+formula count and every solver result. A timeout or unknown result is a failure.
 """
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from time import monotonic
 import z3
 from independent_sat49 import incidence, leaf_assign, problem as independent_problem
@@ -28,7 +28,7 @@ def solve_one(item):
     solver.add(text)
     status, detail = solver.check()
     del solver
-    return index, status, detail
+    return index, status, detail if status != "unsat" else ""
 
 def check_independent(row):
     k, L, M, a, expected = row
@@ -66,7 +66,7 @@ def run_batch(label, texts):
     started = monotonic()
     jobs = [(i + 1, text) for i, text in enumerate(texts)]
     counts = {"unsat": 0, "sat": 0, "unknown": 0}
-    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+    with ProcessPoolExecutor(max_workers=WORKERS) as pool:
         futures = [pool.submit(solve_one, job) for job in jobs]
         for future in as_completed(futures):
             i, status, detail = future.result()
