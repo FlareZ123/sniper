@@ -83,7 +83,7 @@ Hence M≥ceil(log_2(k+2)). This holds for every ordering \sigma, and the chosen
 
 ## Explicit connected witnesses for each fixed t
 
-For integers t≥0 and n≥1, take a path v_0v_1...v_n and attach t pairwise vertex-disjoint triangles by a single bridge from v_0 to one designated vertex of each triangle. The t triangles are vertex-disjoint cycles, so every feedback vertex set has size at least t; deleting one vertex from each triangle leaves a tree, so the feedback vertex number is exactly t. The graph is connected and has diameter n+2 when t≥1 (and n when t=0). Thus this explicit family has fixed feedback vertex number t and unbounded diameter, with one-sided weak parameter at most t+1 and two-sided weak parameter at radius D at least ceil(log2(D+2)).
+For integers t≥0 and n≥2, take a path v_0v_1...v_n and attach t pairwise vertex-disjoint triangles by a single bridge from v_0 to one designated vertex of each triangle. The t triangles are vertex-disjoint cycles, so every feedback vertex set has size at least t; deleting one vertex from each triangle leaves a tree, so the feedback vertex number is exactly t. The graph is connected and has diameter n+2 when t≥1 (and n when t=0). Thus this explicit family has fixed feedback vertex number t and unbounded diameter, with one-sided weak parameter at most t+1 and two-sided weak parameter at radius D at least ceil(log2(D+2)).
 
 ## Cycle-rank corollary
 
