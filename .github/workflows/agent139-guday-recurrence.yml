@@ -1,0 +1,81 @@
+name: Agent139 Guday-Sahin exact recurrence and count replay
+run-name: Agent139 Guday-Sahin C2 and sharp OP2 certificates
+on:
+  push:
+    branches:
+      - ci/agent139
+    paths:
+      - .github/workflows/agent139-guday-recurrence.yml
+      - problems/guday-sahin-periodic-recurrences/sims/Guday139.lean
+      - problems/guday-sahin-periodic-recurrences/sims/guday139check.py
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/guday-sahin-periodic-recurrences/sims/Guday139.lean
+            /problems/guday-sahin-periodic-recurrences/sims/guday139check.py
+          sparse-checkout-cone-mode: false
+      - name: Validate exact test blobs
+        run: |
+          test "$(git hash-object problems/guday-sahin-periodic-recurrences/sims/Guday139.lean)" = 'fabdbdff759d10e59b7f6d776c0107b9c2da972a'
+          test "$(git hash-object problems/guday-sahin-periodic-recurrences/sims/guday139check.py)" = 'c40972aa8914af39fafbe8bd3cf284cd76a4fca0'
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay 13 audited Lean declarations
+        shell: bash
+        run: |
+          set -o pipefail
+          lean --version
+          lean problems/guday-sahin-periodic-recurrences/sims/Guday139.lean | tee "$RUNNER_TEMP/guday139.log"
+          python3 - "$RUNNER_TEMP/guday139.log" <<'PY'
+          import re, sys
+          s = open(sys.argv[1]).read()
+          declarations = re.findall(r"'Guday139\.([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", s)
+          assert len(declarations) == 13 and len({name for name, _ in declarations}) == 13, declarations
+          for name, ax in declarations:
+              assert set(filter(None, map(str.strip, ax.split(',')))) <= {'propext','Classical.choice','Quot.sound'}, (name, ax)
+          assert 'sorryAx' not in s
+          PY
+      - name: Exact parameter and full-rank recurrence diagnostics
+        run: python3 problems/guday-sahin-periodic-recurrences/sims/guday139check.py
+  publish:
+    needs: exact
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data with existing lease and dependency guards
+        env:
+          PREPARED: 'a7c44d592720e416711cc0264199c0af6a43fb2e'
+          AGENT: agent139
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent139-d4-20261215-ba6b449d-a82c-4402-aadd-3628f2982c5f
+          CLAIMED_AT: '2026-12-15T04:04:19.852Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/chu-two-progressions-mstd/proof-agent131.md":"28d81349ca198caab636510bea1c0f1303b67736"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
