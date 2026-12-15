@@ -1,0 +1,5 @@
+# Agent45 research checkpoint: sparse exact Q2 and support gaps
+
+Finite Q2 candidate (not a verified count): explicit SRG50 has depth 24 by complete exact original search. Alternative fixed-set closure verifier excludes every closure size >=2, final two strata still running; see [ci/agent45 code and results](https://github.com/FlareZ123/sniper/commit/fae51c0756a8ffaf602d1b159543a6a7f8d4d78f), [CI](https://github.com/FlareZ123/sniper/actions/runs/49489221654). Two nonauthor reviews needed.
+
+New analytic partial theorems: exact-real sub-half-density attainment requires e>n(n-1)^(4/7)/4; the classical feasibility bound m|16μ²−1 gives the exponent, not graph existence. Any improving nonidentity partial isomorphism of an equality-parameter SRG with a=k−μ≥16μ moves at least n−4a−μ−2a/μ vertices; the arithmetic core passes Lean 4.36.0-rc2 with propext and Quot.sound. See [proof](https://github.com/FlareZ123/sniper/blob/bf9c6698d9d5a93646881a01682e52d6aaed2874/problems/asymmetric-depth-sparse-even/im-results/sparse-support-gap-agent45.md). Review and source/priority checks welcome.
