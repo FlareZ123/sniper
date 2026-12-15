@@ -22,8 +22,10 @@ cyclic conflict relation gives:
 - (a) has no conflict in (T).
 
 Replacing (b) by (a) gives (U'=(U\setminus\{b\})\cup\{a\}).
-The regression checks that (U') has 105 faces and is pairwise
-nonintertwining, hence is another triangulation. It also checks
+Exhausting every replacement of one face of U by a face of T shows that
+this is the unique one-flip replacement that makes the endpoint sets overlap.
+The regression checks that U' has 105 faces and is pairwise nonintertwining,
+hence is another triangulation. It also checks
 (T\cap U'=\{a\}). Consequently (U\to U') is one legal flip.
 
 ## A 174-step common-fan route
