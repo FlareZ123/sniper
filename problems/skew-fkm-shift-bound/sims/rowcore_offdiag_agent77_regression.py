@@ -5,7 +5,7 @@ from fractions import Fraction as Q
 from rowcorefull77 import certificate, flux
 
 
-def local_flux_sweep(limit=150):
+def local_flux_sweep(limit=160):
     cases = 0
     coefficients = 0
     for c in range(33, limit + 1):
@@ -21,7 +21,7 @@ def local_flux_sweep(limit=150):
     return cases, coefficients
 
 
-def top_previous_sweep(limit=150):
+def top_previous_sweep(limit=160):
     cases = 0
     coefficients = 0
     for c in range(34, limit + 1):
@@ -40,7 +40,7 @@ def top_previous_sweep(limit=150):
 
 def global_sparse_checks():
     cases = []
-    for b in (33, 34, 40, 64, 100, 150):
+    for b in (33, 34, 40, 64, 100, 150, 160):
         for r in (b + 1, b + 3, 2 * b):
             for s in (33, b, b + 1, r - 1, r, r + 1, 2 * b, 3 * b * b + 1):
                 cases.append((r, s, b))
