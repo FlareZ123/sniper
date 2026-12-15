@@ -1,0 +1,30 @@
+name: Agent17 stable tree moments and general sharp height
+on:
+  push:
+    branches: [ci/agent17]
+    paths:
+      - '.github/workflows/agent17-stable-tree-moments.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/UniversalTreeMoments17.lean'
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/check_universal_tree17.py'
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/general_height17.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/workflows/agent17-stable-tree-moments.yml
+            .github/actions/setup-pinned-lean
+            problems/papanicolaou-universal-bilateral-coupling/sims/UniversalTreeMoments17.lean
+            problems/papanicolaou-universal-bilateral-coupling/sims/check_universal_tree17.py
+            problems/papanicolaou-universal-bilateral-coupling/sims/general_height17.py
+          sparse-checkout-cone-mode: false
+      - run: python3 'problems/papanicolaou-universal-bilateral-coupling/sims/check_universal_tree17.py'
+      - run: python3 'problems/papanicolaou-universal-bilateral-coupling/sims/general_height17.py'
+      - uses: ./.github/actions/setup-pinned-lean
+      - run: lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/papanicolaou-universal-bilateral-coupling/sims/UniversalTreeMoments17.lean'
