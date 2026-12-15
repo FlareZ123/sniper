@@ -208,8 +208,20 @@ def main():
                 a=strong(literal_graph(T,k)); b=criterion(Q,children,k)
                 assert a==b,("nonpure",Q,children,k,a,b)
                 checked+=1; yes+=a; no+=not a
+    # Anchorless child: alpha=4, but the acyclic 3-set 0b00111 is a
+    # singleton SCC of its fixed-size graph and is contained in no 4-set.
+    anchorless=(24,1,3,6,14)
+    maxima=[x for x in all_acyclic(anchorless) if x.bit_count()==4]
+    assert maxima==[30] and acyclic(anchorless,7) and not any((7 & m)==7 for m in maxima)
+    assert {7} in sccs(literal_graph(anchorless,3))
+    Q=(2,4,1)
+    children=[(6,4,0),(6,4,0),anchorless]
+    parent=substitute(Q,children)
+    assert len(literal_graph(parent,3))==116 and strong(literal_graph(parent,3))
+    assert criterion(Q,children,3)
+    print('anchorless-child strong parent PASS',flush=True)
     rng=Random(1516078)
-    rich=catalog(1)+catalog(2)+catalog(3)+[nonpure]
+    rich=catalog(1)+catalog(2)+catalog(3)+[nonpure,anchorless]
     for _ in range(120):
         q=rng.choice((2,3,4,5)); Q=tournament(q,rng.randrange(1<<(q*(q-1)//2)))
         children=[rng.choice(rich) for _j in range(q)]
