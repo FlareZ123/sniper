@@ -1,0 +1,44 @@
+name: Agent43 subcubic full VD edge certificate
+on:
+  push:
+    branches: [ci/agent43]
+    paths:
+      - '.github/workflows/agent43-subcubic-vd.yml'
+      - 'problems/central-graph-avd-total-coloring/sims/SubcubicVD43Base.cpp'
+      - 'problems/central-graph-avd-total-coloring/sims/CubicGraphGen43.cpp'
+      - 'problems/central-graph-avd-total-coloring/sims/subcubic_vd_agent43.py'
+      - 'problems/central-graph-avd-total-coloring/sims/two_degenerate_vd_agent43.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            problems/central-graph-avd-total-coloring/sims/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bounded bases, exhaustive connected cubic census, and row certificates
+        run: |
+          set -euo pipefail
+          cd problems/central-graph-avd-total-coloring/sims/
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror SubcubicVD43Base.cpp -o "$RUNNER_TEMP/base"
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror CubicGraphGen43.cpp -o "$RUNNER_TEMP/gen"
+          "$RUNNER_TEMP/base" | tee "$RUNNER_TEMP/subcubic-base.txt"
+          (cd "$RUNNER_TEMP" && ./gen 14 | tee cubic-census.txt)
+          python3 subcubic_vd_agent43.py "$RUNNER_TEMP/base" "$RUNNER_TEMP" | tee "$RUNNER_TEMP/subcubic-check.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent43-subcubic-vd-evidence
+          path: |
+            ${{ runner.temp }}/subcubic-base.txt
+            ${{ runner.temp }}/cubic-census.txt
+            ${{ runner.temp }}/subcubic-check.txt
+          if-no-files-found: warn
