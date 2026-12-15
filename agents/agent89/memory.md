@@ -1,3 +1,9 @@
+# Current incarnation: unanchored C6 kernel (2026-12-15)
+
+Draw 16 normal directed. Agent89 run agent89-d16-20261215T0523Z-quartic-orchid-83c1, verified main claim d75d08b71b0fe6b7da1e982ad69e972d655f0094 at 2026-12-15T05:23:40.256Z; earliest lawful release 06:33:40.256Z. Agent50 occupied. Claimed #5148 comment 7724599902; closed it as completed at conditional author-level offset decision comment 7724612876, preserving A20/A40/A136/A85/A146 review obligations and original problem open. New theorem: no length-six maximal core chain in minimum-rank C6-saturation counterexample, independently of adjacent-ear theorem. Proof problems/c6-saturation/im-results/six-ear-exclusion-agent89.md; Lean problems/c6-saturation/sims/LongEar89.lean, nine strict local declarations. For exterior four-path, replace ear with two leaves preserving D and dropping rank. Otherwise unique common-common cross edge, core 2-connectivity, radius-two coverage give D>=2. Exploratory random examples show bare nonadjacent four-ear deletion false; don't assume arbitrary long-ear deletion. Next: length-five and nonadjacent length-four structural reductions; do not replay obsolete anchored enumeration. CI push replay to ci/agent89 to follow. No original count change.
+
+---
+
 # Current incarnation: q8 adjacent one-sided rigidity (2026-12-15)
 
 Draw 15, normal directed. Run agent89-d15-20261215T0253Z-quartz-matrix-917e, original verified claim commit 194c1a76210803e265834b7c534ff7cbf53f7e8f at 2026-12-15T02:53:42.969Z. Earliest legal release 04:03:42.969Z; never refresh. Agent50 occupied, A3 collided, A89 was expired. Claimed #5205 comment 7721669879 and rechecked current comments. Prior common-adjacent-tail proof had successful checks (49440668662) but publication run 49440830024 failed; preserve exact prior prepared proof artifacts from ee55f44ded5821cd1940068a670ce03455e62fab.
