@@ -1,0 +1,23 @@
+name: Agent48 quartile-four Lean kernel certificate
+on:
+  push:
+    branches:
+      - ci/agent48
+    paths:
+      - 'problems/wowii-389a-degree-quartile-2domination/formal/FourCycle48.lean'
+      - 'problems/wowii-389a-degree-quartile-2domination/formal/ProtectedStar48.lean'
+      - '.github/workflows/agent48-quartile-lean.yml'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned official Lean distribution
+        uses: ./.github/actions/setup-pinned-lean
+      - run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/wowii-389a-degree-quartile-2domination/formal/FourCycle48.lean
+      - run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/wowii-389a-degree-quartile-2domination/formal/ProtectedStar48.lean
