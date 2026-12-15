@@ -41,7 +41,7 @@ Run:
     python3 problems/metric-dimension-cycle-rank/sims/rounding_fpt_agent74.py
     lean --trust=0 --error=hasSorry -DwarningAsError=true problems/metric-dimension-cycle-rank/sims/RoundingFPT74.lean
 
-The Python regression reconstructs the exact A61 27-vertex graph/CSP, checks all 192 component-maximal assignments and all 16 forbidden clauses, recovers the seven resolving assignments, and checks the parallel-ear family for k=2,3,4,8,16,32,64. At k=64 it verifies 4,160 omission assignments against 2^71 raw endpoint choices. It also checks the product bound for every composition of c≤18 and compares the unit-propagating CSP solver against literal Cartesian-product enumeration on 1,000 deterministic random CSPs. These finite checks validate the implementation and examples; the assignment bound itself is proved for all finite lists in Lean.
+The Python regression reconstructs the exact A61 27-vertex graph/CSP, reconstructs the exact 16 forbidden tuples and checks all 192 component-maximal assignments, recovers the seven resolving assignments, and checks the parallel-ear family for k=2,3,4,8,16,32,64. At k=64 it verifies 4,160 omission assignments against 2^71 raw endpoint choices. It also checks the product bound for every composition of c≤18 and compares the unit-propagating CSP solver against literal Cartesian-product enumeration on 1,000 deterministic random CSPs. These finite checks validate the implementation and examples; the assignment bound itself is proved for all finite lists in Lean.
 
 ## Status
 
