@@ -24,7 +24,7 @@ If G has a connected component of diameter D, then
 \ge \left\lceil\log_2(D+2)\right\rceil.
 \]
 
-Here the two-sided parameter is the union of the + and - directed weak-reachability sets, with the same max-over-orientations convention as the source problem.
+Here the two-sided parameter is the union of the + and - directed weak-reachability sets, with the same max-over-orientations convention as the source problem. In the source's exact convention, x is weakly (k,+)-reachable from y when x≤σy and there is a directed path y→x of length at most k on which x is the σ-minimum; the minus version reverses the path direction, and the two-sided set is their union.
 
 Thus, for every fixed t, the two-sided weak parameter is unbounded on graph classes with component feedback vertex number at most t and unbounded component diameter, even though the one-sided parameter is uniformly at most t+1. In particular no finite-valued comparison function of the one-sided weak parameter can bound the two-sided weak parameter on any such class.
 
