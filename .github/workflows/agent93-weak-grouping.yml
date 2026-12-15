@@ -1,0 +1,20 @@
+name: Agent93 weak grouping avoidance regression
+on:
+  push:
+    branches: ['ci/agent93']
+    paths:
+      - 'problems/sparse-grouping-ternary/sims/check_weak_avoidance_agent93.py'
+      - '.github/workflows/agent93-weak-grouping.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/sparse-grouping-ternary/sims/check_weak_avoidance_agent93.py
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/sparse-grouping-ternary/sims/check_weak_avoidance_agent93.py
