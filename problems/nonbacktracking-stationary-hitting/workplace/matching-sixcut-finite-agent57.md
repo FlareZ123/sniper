@@ -31,3 +31,14 @@ A local exploratory scalar sequence, starting with the weaker matching affine ta
 (1,0,z,1), z=26,37.
 ```
 The latest weighted centroid and cut-flow refinements did not close the remaining unit profiles. The list is a **candidate diagnostic frontier from local transcribed primitives, not an exhaustive pinned certificate**, and no graph counterexample has been found. Do not assume it exhausts all finite cases without a fresh exact checker. One promising next step is conditioning on the specific small six-cut shore and its port-adjacency types, rather than only its degree histogram; another is a stronger cut-aware upper leverage via disjoint transport between cut ports. Avoid retreading the complete high-cut series lane. Concentrated/nonunit six-cuts and four-cuts remain separate.
+
+## Exact extension of the port floor to real metric edges
+
+The all-unit bound above admits a direct interpolation. Let r_u,r_v be total conductance from the tested endpoints to their respective other five cut ports. Since each unit pair is simple, and every nonunit length is >=2, r_u+r_v<=R_s=min(14,10+s/2). The bound 14 follows from the endpoint degrees. Use symmetric potentials x,1-x and y,1-y as above. Summed energy is at most
+    1+R_s*(1-x)^2+(14-R_s)*(1-y)^2+(70-R_s)*(x-y)^2+5*(2*x-1)^2
+provided y>=x and y<=1: its derivative in the combined conductance r_u+r_v is 2(y-x)(1-y)>=0. Choose
+    x=(R_s^2+20R_s-1820)/(R_s^2+40R_s-2660),
+    y=(R_s^2+30R_s-1960)/(R_s^2+40R_s-2660).
+For 10<=R_s<=14 these satisfy 0<=x<=y<=1 (direct rational inequalities). Substitution into the energy gives the new metric-valid floor
+    w >= (R_s^2+40R_s-2660)/(2*(3R_s^2+20R_s-3780)).
+This equals 27/82 at s=0, 1217/3702 at s=1, and 17/52 at s>=8; all intermediate values are strictly above 17/52. This repairs the conductance issue for the finite one-nonunit profiles without assuming unit simplicity of the entire metric graph. It remains an additional analytic bound, not a closure of the finite bridge.
