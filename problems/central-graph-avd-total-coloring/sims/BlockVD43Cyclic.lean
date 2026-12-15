@@ -147,6 +147,26 @@ theorem anchor_row_cover {q c : Nat} (hq3 : 3 ≤ q)
     exact hc2 heq.symm
   exact ⟨v, by omega, hvlt, hval⟩
 
+theorem local_row_unique {q u c : Nat} (huq : u < q)
+    (hc : c < q) (hcu : c ≠ u) (hc2 : c ≠ (2 * u) % q) :
+    ∃ v, (0 < v ∧ v < q ∧ v ≠ u ∧ (u + v) % q = c) ∧
+      ∀ w, (0 < w ∧ w < q ∧ w ≠ u ∧ (u + w) % q = c) → w = v := by
+  obtain ⟨v, hv0, hvq, hvu, hvc⟩ := local_row_cover huq hc hcu hc2
+  refine ⟨v, ⟨hv0, hvq, hvu, hvc⟩, ?_⟩
+  have hq : 0 < q := by omega
+  intro w hw
+  exact (add_mod_injective_right hq hvq hw.2.1 (hvc.trans hw.2.2.2.symm)).symm
+
+theorem anchor_row_unique {q c : Nat} (hq3 : 3 ≤ q)
+    (hc : c < q) (hc1 : c ≠ 1) (hc2 : c ≠ 2) :
+    ∃ v, (2 ≤ v ∧ v < q ∧ (1 + v) % q = c) ∧
+      ∀ w, (2 ≤ w ∧ w < q ∧ (1 + w) % q = c) → w = v := by
+  obtain ⟨v, hv2, hvq, hvc⟩ := anchor_row_cover hq3 hc hc1 hc2
+  refine ⟨v, ⟨hv2, hvq, hvc⟩, ?_⟩
+  have hq : 0 < q := by omega
+  intro w hw
+  exact (add_mod_injective_right hq hvq hw.2.1 (hvc.trans hw.2.2.symm)).symm
+
 theorem double_mod_not_injective_of_even {q : Nat}
     (hq0 : q % 2 = 0) (hq2 : 2 ≤ q) :
     ∃ i j, i < q ∧ j < q ∧ i ≠ j ∧ (2 * i) % q = (2 * j) % q := by
@@ -195,6 +215,8 @@ end BlockVD43Cyclic
 #print axioms BlockVD43Cyclic.cyclic_add_inverse
 #print axioms BlockVD43Cyclic.local_row_cover
 #print axioms BlockVD43Cyclic.anchor_row_cover
+#print axioms BlockVD43Cyclic.local_row_unique
+#print axioms BlockVD43Cyclic.anchor_row_unique
 #print axioms BlockVD43Cyclic.add_mod_injective_right
 #print axioms BlockVD43Cyclic.double_mod_injective
 #print axioms BlockVD43Cyclic.cyclic_row_injective
