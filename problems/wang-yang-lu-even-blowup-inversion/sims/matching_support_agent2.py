@@ -67,6 +67,30 @@ def allows_maximum(row_types: list[int], n: int) -> bool:
     return True
 
 
+
+def sequential_counter_accepts(bits: list[int], bound: int) -> bool:
+    """Check the exact one-way sequential-counter clauses used in the C++ patch."""
+    n = len(bits)
+    if bound < 0:
+        return False
+    if bound == 0:
+        return not any(bits)
+    if bound >= n:
+        return True
+    seq = [[False] * (bound + 1) for _ in range(n)]
+    for i in range(n - 1):
+        for j in range(1, min(bound, i + 1) + 1):
+            if j == 1:
+                seq[i][j] = bool(bits[i]) or (i > 0 and seq[i - 1][1])
+            else:
+                seq[i][j] = ((i > 0 and seq[i - 1][j]) or
+                             (bool(bits[i]) and i > 0 and seq[i - 1][j - 1]))
+    for i in range(1, n):
+        if seq[i - 1][bound] and bits[i]:
+            return False
+    return True
+
+
 def selftest() -> None:
     base.selftest()
     assert "int bound = 7 - constant_edges;" in ROW_PARITY_CUT
@@ -75,7 +99,12 @@ def selftest() -> None:
     assert not allows_maximum([0]*7+[1]*3+[2]*2+[3]*2+[4]*2, 16)
     assert allows_maximum([0]*9+[1]*2+[2]*2+[3]*2+[4]*2, 17)
     assert not allows_maximum([0]*8+[1]*3+[2]*2+[3]*2+[4]*2, 17)
-    print("ROW-PARITY SELFTEST PASS: extremal multiplicity conditions for n=16,17")
+    for n in range(1, 9):
+        for bound in range(n + 1):
+            for mask in range(1 << n):
+                bits = [(mask >> i) & 1 for i in range(n)]
+                assert sequential_counter_accepts(bits, bound) == (sum(bits) <= bound), (n, bound, mask)
+    print("ROW-PARITY SELFTEST PASS: n=16,17 multiplicities and exhaustive sequential-counter cases through n=8")
 
 
 def patch(source: Path, output: Path) -> None:
