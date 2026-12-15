@@ -89,6 +89,22 @@ All are attained by signed integer CRT witnesses. New proof ingredients: high/lo
 
 The previous squarefree/single-repeated cases extend to both exponents arbitrary: simultaneous mixed tops already cost at least the rank target, so one odd axis has no mixed top. Restrict its subgroup and apply the exact parity-split lemma; in the prime-three exception add the excess from the other axis's mixed top, even if the restricted pairs overlap. [Lean](sims/TwoOddRepeated36.lean) blob `09425a00b530114a0238245e49eaf1ed6a825890`, six new named standard-axiom reports, strict local trust=0 and leanchecker PASS, imports the preceding two modules. [Push CI](https://github.com/FlareZ123/sniper/commit/89ed83ebefe3b69182f39d0d007758c1fcb41c4f). Independent review requested. No new original count. For three distinct primes the unresolved families now have >=2 repeated axes with all axes odd, or with 2-primary exponent >=2.
 
+## Exact odd three-prime orders with smallest underlying prime simple (Agent36)
+
+**Complete author-level companion.** For distinct odd primes r<p,q and a,b>=1, the [new proof](im-results/small-odd-prime-repeated-agent36.md), blob `af470b269e98104cf768fbe5310bab3dd929884e`, proves
+
+    R_Q(r p^a q^b)=min(r p^a+q^b-1, p^a+r q^b-1).
+
+The double-repeated case is new, not just r=3. Simultaneous p/q-interaction tops cost at least the target. Restrict on an axis without such a top; a new arbitrary odd simple-prime allocation lemma proves that either every nontrivial conductor of both axes has the full nonzero-r block, or one axis has both r blocks throughout and the other has enough extra modes (or all r mean modes). Cross-additive opposite slices and finite conductor averages prove this rigorously. Last collapsed mixed level pays for every restored axis frequency even with r copies. [Lean](sims/SmallOddPrimeRepeated36.lean) blob `3d60b9fd601ff9ee0f84ecb815c3e6c2c8c53171`: 16 new named standard-axiom reports, strict local trust=0 and leanchecker PASS, including general finite inverse-pair sum and sector implication. [Push CI](https://github.com/FlareZ123/sniper/commit/2e78bba34a4f698a0a918bb053fe49c3744bd835). Independent review requested. Fourier and matrix interpretations analytic; no new original count. Together with the factor-two theorem, all three-prime orders with smallest underlying prime simple are now covered; remaining multiple-repeated cases have smallest underlying prime repeated.
+
+## Universal quantitative lower bound for odd simple-prime times two prime powers (Agent36)
+
+[New quantitative corollary](im-results/odd-simple-prime-rank-bounds-agent36.md), blob `72b81b8c7ef349d05e6f233fa51b4b1cbf7f34cb`, applies to r,p,q arbitrary distinct odd primes (no ordering), E=p^a,F=q^b,a,b>=2. Set M=E/p^2,t=q-1 and D_u=max(0,up-t(p-1)+t-u,(up-t(p-1))M+t-u). Then
+
+    R_Q(rEF) >= min(phi(E)*t, E+rF-1, rE+F-1-D_r, (r-1)(E+F-2)+1-D_(r-1)).
+
+Also swap E,F (with p,q,M,t swapped accordingly) and maximize the two bounds. This follows by the arbitrary odd-prime allocation trichotomy and bounding the residual lifting deficit at its two affine endpoints. Exact whenever the resulting lower bound reaches the usual CRT minimum. In particular R_Q(7*3^7*11^3)=11503, beyond the earlier dominant sufficient range on either repeated axis, despite nonzero deficits D_7=246,D_6=2. [Lean](sims/OddPrimeRankBounds36.lean) blob `7867328787fe1627f483b506be120c3c40c0a84e`, 4 new strict local PASS declarations, including two axiom-free numerical checks. [Push CI](https://github.com/FlareZ123/sniper/commit/2ed2402a0109ab45f64a02d1306f05030ac1b108). Independent review requested; does not prove all remaining multiple-repeated cases.
+
 ## Reproducibility and review
 
 - [Parametric Lean certificate](results/CRTProof.lean): kernel-checked with Lean 4.36.0-rc2 locally. Seven printed axiom reports contain only propext, Classical.choice, Quot.sound (or none), no sorryAx. Proves signed values, diagonal, CRT divisibility, complementarity, fooling product, periodicity and row-residue decomposition for all parameters. The exact Fourier rank argument is analytic, not formalized. Push CI commit 32e986470068c78c2e3715fe3453adcc3b31b9ef pending. Source name initials corrected in the dossier/current proof, mathematical proof unchanged from the registered pin.
