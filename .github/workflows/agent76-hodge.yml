@@ -1,0 +1,22 @@
+name: Agent76 independent Hodge and unbounded torsion exponent checks
+on:
+  push:
+    branches: [ci/agent76]
+    paths:
+      - '.github/workflows/agent76-hodge.yml'
+      - 'problems/simplicial-hodge-torsion/sims/check_agent76.py'
+      - 'problems/simplicial-hodge-torsion/sims/check_hodge_torsion.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/simplicial-hodge-torsion/
+      - name: Replay frozen A56 exact checker
+        run: python3 problems/simplicial-hodge-torsion/sims/check_hodge_torsion.py
+      - name: Independent actual simplex reconstruction and finite-field orbit checks
+        run: python3 problems/simplicial-hodge-torsion/sims/check_agent76.py
