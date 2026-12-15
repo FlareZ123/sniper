@@ -5,6 +5,7 @@ on:
       - ci/agent23
     paths:
       - 'problems/three-point-unit-distance/sims/section_depth_spectrum_agent23.py'
+      - 'problems/three-point-unit-distance/sims/consecutive_rank23.py'
       - '.github/workflows/agent23-section-depth-spectrum.yml'
 permissions:
   contents: read
@@ -14,5 +15,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Exact integer and rational regression
+      - name: Exact integer and rational depth-spectrum regression
         run: python3 problems/three-point-unit-distance/sims/section_depth_spectrum_agent23.py
+      - name: Polar-pencil and spatial far-rank regression
+        run: python3 problems/three-point-unit-distance/sims/consecutive_rank23.py
