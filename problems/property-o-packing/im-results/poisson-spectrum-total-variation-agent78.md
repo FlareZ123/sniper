@@ -159,3 +159,74 @@ where X is Poisson(2). Since E[X(X-3)]=0 and the negative contributions occur on
 - Exact standard-library regression: problems/property-o-packing/sims/poisson_spectrum_tv78.py. It independently evaluates the weak-composition interleaving sum and the product formula for k<=12, checks exact nonnegative spectra and total mass for k<=100, verifies the product-defect inequality exactly, and numerically checks the explicit total-variation bound and first-order constant at high Decimal precision.
 - The arguments above are analytic and supply the all-k proofs; finite regression is corroboration, not a substitute.
 - This is a quantitative refinement of the full-spectrum result, not a new packing construction, a sharper bound on m(k), or another original-problem solution. External novelty review and independent persistent-agent review remain pending.
+
+
+## Theorem 3: two-term total-variation asymptotic
+
+The preceding limit admits a second-order refinement:
+
+\[
+\boxed{\displaystyle
+d_{\rm TV}\bigl(\mathcal L(J_k),\operatorname{Poisson}(2)\bigr)
+=\frac{4e^{-2}}{k}+\frac{2e^{-2}}{k^2}+o(k^{-2}).}
+\]
+
+### Proof
+
+For fixed j put A_j=j(j+1)/2. Expanding the factors with x_i=j-i and y_i=i+1 gives
+
+\[
+\prod_{i=0}^{j-1}\left(1-\frac{x_i}{k+y_i}\right)
+=1-\frac{A_j}{k}+\frac{B_j}{k^2}+O_j(k^{-3}),
+\]
+
+where
+
+\[
+B_j=\sum_i x_i y_i+\sum_{i<l}x_i x_l
+=\frac{j(j+1)(j^2+j+2)}8.
+\]
+
+This expansion can be dominated uniformly in j: for j<=k, expand each denominator once with remainder bounded by x_i y_i^2/k^3, bound the pair-product remainder by the corresponding O(j^5/k^3) sum, and apply the third Bonferroni remainder bound e_3(u)<= (sum_i u_i)^3/6 = O(j^6/k^3), where u_i=x_i/(k+y_i). For j>k, a_{k,j}=0 and k^2(1+A_j/k+B_j/k^2) is bounded by a fixed polynomial in j. Thus there is a universal C such that
+
+\[
+k^2\left|a_{k,j}-\bar a_j
+\left(1-\frac{A_j}{k}+\frac{B_j}{k^2}\right)\right|
+\le C\bar a_j(j+1)^6
+\]
+
+for all k,j. After binomial inversion the dominating sequence remains summable, since
+
+\[
+\sum_h\sum_{j\ge h}\binom jh\bar a_j(j+1)^6
+=\sum_j\frac{4^j}{j!}(j+1)^6<\infty.
+\]
+
+Consequently the coefficient expansion is summable in h. The second-order factorial-moment correction has exponential generating function
+
+\[
+\sum_{j\ge0}\bar a_j B_j z^j
+=e^{2z}(2z^4+8z^3+8z^2+2z).
+\]
+
+Substituting z=s-1 into the probability generating function gives the second-order coefficient
+
+\[
+q_h=2(p_{h-4}-2p_{h-2}+p_{h-1}),
+\]
+
+where p_r=0 for r<0. Hence, with r_h=-p_h h(h-3)/2,
+
+\[
+k^2\left(t_{k,h}-p_h-\frac{r_h}{k}\right)\longrightarrow q_h.
+\]
+
+The summable domination above allows the absolute-value expansion to be summed over h. For h=1,2, r_h>0; for h>=4, r_h<0; and r_0=r_3=q_0=q_3=0. Also q_1=2e^{-2}, q_2=0, and sum_h q_h=0. Therefore the coefficient of k^{-2} in total variation is
+
+\[
+\frac12\left(q_1+q_2-\sum_{h\ge4}q_h\right)
+=\frac12\left(2e^{-2}+2e^{-2}\right)
+=2e^{-2}.
+\]
+
+Together with Theorem 2 this proves the expansion. QED.
