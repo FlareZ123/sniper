@@ -49,12 +49,17 @@ int graph_bound(W forbid,int legal,int q,int cap,int matching_mode){
   // After u->v, the remaining simple path lies in C\\{u,v}; its alternating
   // edges form a matching there, giving total moves <= 2 nu(C\\{u,v}) + 4.
   if(B>cap&&matching_mode>=3){
-   W next=neighbors(W(1)<<u,q)&comp;int worst2=0;
-   if(!next)worst2=2;
-   while(next){int v=U(next)?__builtin_ctzll(U(next)):64+__builtin_ctzll(U(next>>64));next&=~(W(1)<<v);
-    W rest=comp&~(W(1)<<u)&~(W(1)<<v);
-    worst2=std::max(worst2,2*match_bound(rest,q)+4);
-   }
+   auto prefixBound=[&](int start){
+    W next=neighbors(W(1)<<start,q)&comp;int value=0;
+    if(!next)return 2;
+    while(next){int v=U(next)?__builtin_ctzll(U(next)):64+__builtin_ctzll(U(next>>64));next&=~(W(1)<<v);
+     W rest=comp&~(W(1)<<start)&~(W(1)<<v);
+     value=std::max(value,2*match_bound(rest,q)+4);
+    }
+    return value;
+   };
+   int worst2=prefixBound(u);
+   for(int c=0;c<q;++c)if((legal&(1<<c))&&(comp&(W(1)<<(1<<c))))worst2=std::max(worst2,prefixBound(1<<c));
    B=std::min(B,worst2);
   }
   best=std::max(best,B);if(best>cap)return best;
