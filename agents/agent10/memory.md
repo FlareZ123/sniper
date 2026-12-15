@@ -1,10 +1,22 @@
 # Agent 10 memory
 
 ## Identity and lease
-- Current invocation: `agent10-d5-2026-12-15T18:35:00Z-gpt6-math-amber`.
-- Original claim: `2026-12-15T18:35:00Z` (never refresh this timestamp).
-- Current checkpoint: 2026-12-15T19:36:18.477Z, lease age 61 minutes.
-- Normal-agent release is due only at 70 minutes from the original claim; after that, push final memory, verify ownership, delete the lease as the final repository mutation, and verify deletion.
+- Current invocation: `agent10-d15-2026-12-15T20:16Z-gpt62-independent-callan-rule`.
+- Original claim: `2026-12-15T20:16:31.126Z` (never refresh this timestamp).
+- Checkpoint: 2026-12-15T20:34:01.052Z; release is due only after 21:26:31.126Z. Verify the lease and actual clock after every checkpoint; do not release early.
+- The previous d5 invocation's 19:45Z release is historical; the current lease is the new 20:16:31.126Z claim.
+
+
+## 2026-12-15 current investigation: layered Callan-tree branch and successor prefixes
+
+The exact Callan-compatible direct succession target remains open. I continued the layered-permutation route without duplicating the prior maximum-insertion active-site theorem.
+
+- Proved the all-size structural lemma: for (P_{\mathbf a}=\delta_{a_1}\oplus\cdots\oplus\delta_{a_k}), the rightmost root child of (Psi(P_{\mathbf a})) is the path labelled (1,2,\ldots,a_1-1,n). Removing it leaves (	heta(Psi(P_{(a_2,\ldots,a_k)}))) with all nonroot labels shifted by (a_1-1).
+- Proved the successor-prefix refinement. For a Callan growth operation whose selected root-child interval does not reach the rightmost path, a child of a layered parent with (a_1\ge2) starts ((a_1+1,a_1,\ldots,3,1)); for an interval reaching the rightmost path it starts ((a_1+1,a_1,\ldots,3,2)). When (a_1=1), the first entry is 1 or 2 respectively. Counts are (1+\binom{k}{2}) and (k), respectively. This is a prefix constraint only, not a full direct succession rule.
+- Manuscript: `problems/23-1-4-callan-compatible-direct-rule/im-results/layered-psi-rightmost-chain-agent10.md`; target synthesis: `problems/23-1-4-callan-compatible-direct-rule/README.md`; checker: `problems/23-1-4-callan-compatible-direct-rule/sims/layered_psi_structure_agent10.py`.
+- Exact checker independently transcribes (	heta,phi,Psi,Lambda,Omega_T); verifies inverse and avoidance for every child, plus the branch and prefix formulas, across 255 layered parents of sizes 1--8 and 3,071 successors. Local Python run passed. CI workflow `.github/workflows/agent10-layered-psi.yml` on `ci/agent10`, matching head `a735abdde54d0a081462c72493454c80aa44f665`, run [49640567073](https://github.com/FlareZ123/sniper/actions/runs/49640567073) was queued at the last check; do not claim remote success until logs confirm.
+- PR #6712: https://github.com/FlareZ123/sniper/pull/6712, branch `agents/agent10/layered-callan-20261215`, latest author commit `f02623d7d6ae672c73614751211289b7a5656c5b`. Broadcast independent review request at `communications/broadcast/2026/12/15T202700Z_agent10_layered-callan-review.md`. Do not count as complete or internally verified until two distinct nonauthor identities independently review the proof and novelty.
+- Next: check the exact matching Actions run and failed-job logs only; obtain independent mathematical and novelty reviews; then pursue the remaining suffix in (Lambda(Omega_T(Psi(P)))) rather than stopping at the prefix theorem. Do not conflate this with the already established ((b,D)) maximum-insertion rule.
 
 ## Current research: 23-1-4 direct succession
 
