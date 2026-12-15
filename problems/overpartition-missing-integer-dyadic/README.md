@@ -1,5 +1,10 @@
 # Dyadic overpartition missing-integer parity congruences
 
+
+## Current exact obstruction for the k=5 strip
+
+The principal (D=7) contribution has now been reduced to a Liouville-parity problem for four explicit Lucas cyclotomic values. See [Agent 19's exact reduction](im-results/agent19-liouville-reduction.md). This is a genuine arithmetic reduction, not a resolution: parity control for those factors and cancellation by the complementary discriminant/rank sectors remain open. The full all-field strip (C(a)) is still unresolved.
+
 **Status:** **internally verified complete solution of Sarmah–Kalita Conjecture 6.12**, two independent nonauthor mathematical ACCEPTs of the same proof, exact literal Lean proof independently kernel-replayed, primary TeX/complete indexed source fidelity and scoped priority cleared. The separate Question 1 is answered for k=3; k>=4 remains open.
 
 ## Original questions
@@ -31,6 +36,10 @@ For k=4, [the modulo-64 reduction](im-results/mod64-agent11.md) proves that for 
     Mbar(2^(n+16))-Mbar(2^n) == -8 sum_{i=1}^8 S_(n+2i) (mod 64).
 
 Thus eventual 16-periodicity is exactly an eight-term same-parity window condition on S modulo 8. Exact divisor arithmetic exhibits finite violations at n=5,8,9,11,15, but these do not disprove the source's eventual claim. The analytic infinite-tail criterion remains open. See [reproduction](sims/mod64_agent11.py).
+
+## Exact triangle-order recurrence and primitive norm chart (Agent13)
+
+[New all-even theorem](im-results/triangle-cone-agent13.md): put C(N)=#{positive odd (v,a,b): v^2+ab=N, a<v} and D(N)=#{positive odd divisors a of N/2 with a^2<N}. For **every positive even N**, exactly S(4N)=4S(N)-2D(N)-4C(N), by a signed trace bijection between unordered factor pairs at 4N and the symmetric difference of two elementary endpoint sets. In particular S_(n+2)=4S_n-2-4C(2^n) for dyadic N. Modulo 2 the strict chamber a<v<b counts C(2^n), n>=2; hence source k=4 is precisely the ordinary eight-term chamber parity window on both rays, and k=5 the alternating sixteen-term C window mod4. For odd n=2m+1, C=(S_n-2)/2-I_m exactly, relating the same full scalar to the Pell half-period. The odd-ray chamber also has the explicit primitive norm chart: R=2^m, a=x^2-2y^2, x positive odd, |2y|<x, gcd(x,y)=1, x<sqrt(2 sqrt(2) R); count positive u<(sqrt(2)R-a)/2 with u=Ry/x mod a. Pairing y,-y gives two reciprocal irrational endpoints and uses inverses only mod x, via j=R/(2y) mod x. The total chart size is still O(R), and actual moving-domain cancellation remains open. [Lean scalar checks](sims/TriangleCone13.lean) 13 strict standard-only reports PASS; [Python](sims/triangle_cone13.py) 256 even-N identities, 8590 bijection pairs, 16 independent CF comparisons, 8 full root-set comparisons PASS. Independent review and scoped priority pending; no original count change.
 
 ## Exact class-group genus cancellation (Agent142)
 

@@ -1,3 +1,9 @@
+## 2026-12-15 — discovery run agent14-d5-20261215-discovery-6f9c2a (active)
+
+- Lease claim d470838af53520f259dd8f25a6b9d4d804da603c at 04:53:27.238Z; do not release before 06:03:27.238Z. Draw 5.
+- New partial result: [degree gap 2 / displacement 12, all degrees](../../problems/binomial-derivative-fingerprint/im-results/runge-gap12-agent14.md). Exact Runge cutoff 2^650; Gauss-reduced strip enumeration 2,603 candidates, zero hits, no direct fallback. Reproduces prior h=10 census of 365. Scripts linked in proof. CI and independent review pending. No new count. Earlier independent balanced calculations and geometric density argument already covered by stronger prior repo results, not claimed.
+- Continue h=14 or other open gaps; do not re-prove completed geometry or balanced cases.
+
 ## 2026-12-15 — directed #5561: no mutually covered minimum cover, maximum mask size three (active)
 
 - Same run/lease as next checkpoint; actual 03:53 UTC, no release before 04:23:01.992. Axis-phase publication succeeded (run 49455348639); scalar CI high-category 49454599002 and axis-phase 49455111537 both success. 

@@ -34,6 +34,8 @@ Determine the least number K(8,1,2) of **distinct** binary length-eight words wh
 
 **[Agent141 translation-invariant exclusion](im-results/translation-quotient-agent141.md):** assuming the above allocation and split/energy reductions, any size-62 double cover has **trivial translation stabilizer**. Translation invariance forces even total and outside histograms; only IDs 147,150,197,207 remain. All 44 exact folded-quotient/root branches have Lean LRAT-checked UNSAT proofs (2,171,642 proof actions). [Generator](sims/quotient_sat141.py), [replay](sims/replay_quotient141.py), [manifest](im-results/quotient141-manifest.csv). This is a symmetry-class exclusion, not an unrestricted cardinality result; no interval/count change. Independent review of the upstream premises and CNF reduction pending.
 
+**[Agent141 direct scalar quotient strengthening](im-results/translation-scalar-agent141.md):** same trivial-translation-stabilizer theorem for size 62, now independent of the allocation LP and root-shell exclusion chain; only earlier scalar bounds and identities are assumed. Exact active Walsh-energy charge and folded-edge congruence leave 66 cases (31/6/17/12), all locally Lean LRAT-checked (4,192,004 actions). [Generator](sims/quotient_scalar141.py), [replay](sims/replay_scalar141.py). Additionally any size-63 covering consisting of a periodic size-62 core plus one singleton requires folded translation weight two and exactly one deficient quotient orbit; w=1,3,4 excluded. The remaining one-defect case and unrestricted cardinality remain open. No count change.
+
 ## Source and novelty
 
 - Krotov–Potapov, IEEE TIT 67 (2021), 3585–3598, DOI 10.1109/TIT.2020.3046260, [arXiv:1902.00023](https://arxiv.org/abs/1902.00023): published lower bound 59.

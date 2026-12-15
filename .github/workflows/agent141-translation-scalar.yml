@@ -1,4 +1,4 @@
-name: Agent141 translation quotient LRAT
+name: Agent141 direct scalar quotient LRAT
 on:
   push:
     branches:
@@ -21,8 +21,8 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Regenerate and independently check all 44 certificates
+      - name: Regenerate and independently check all 66 certificates
         run: |
           lean --version
           cadical --version
-          python3 problems/binary-twofold-covering-eight/sims/replay_quotient141.py --jobs 2
+          python3 problems/binary-twofold-covering-eight/sims/replay_scalar141.py --jobs 2
