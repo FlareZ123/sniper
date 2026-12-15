@@ -25,3 +25,15 @@ for target in 65 66; do
   fi
   echo "probe_exit=$status (0=excluded, 1=necessary scalar witness)"
 done
+for target in 65 66; do
+  echo "NEW p=17 Gate-A(97) plane-3 probe: k=6 U=19 target=$target"
+  set +e
+  /tmp/quotient17-plane3 6 19 "$target" 1 2 3
+  status=$?
+  set -e
+  if [ "$status" -gt 1 ]; then
+    echo "invalid plane-search exit status: $status" >&2
+    exit "$status"
+  fi
+  echo "plane_probe_exit=$status (0=excluded, 1=necessary scalar witness)"
+done
