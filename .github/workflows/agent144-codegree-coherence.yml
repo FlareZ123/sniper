@@ -32,17 +32,26 @@ jobs:
           python-version: '3.12'
       - name: Replay exact matrix and SRG parameter checks
         run: python -I problems/khamseh-safareh-double-star-ramsey/sims/codegree_coherence_agent144.py
-      - uses: leanprover/lean4-action@v1
-        with:
-          lean-version: '4.36.0-rc2'
+      - name: Arbitrary valency rational checker
+        run: python -I problems/khamseh-safareh-double-star-ramsey/sims/regular_codegree_coherence_agent144.py
+      - name: Exact single-SRG polynomial certificate and sparse census
+        run: python -I problems/khamseh-safareh-double-star-ramsey/sims/srg_factor_agent144.py
+      - name: Install pinned official Lean distribution (from lean-replay.yml)
+        env:
+          LEAN_VERSION: 4.36.0-rc2
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
       - name: Strict kernel-check scalar theorems
         run: |
           set -o pipefail
           lean --trust=0 -DwarningAsError=true problems/khamseh-safareh-double-star-ramsey/sims/CodegreeCoherence144.lean | tee lean-output.txt
           test "$(grep -c 'depends on axioms:' lean-output.txt)" -eq 6
           ! grep -E 'sorryAx|ofReduceBool|admit' lean-output.txt
-      - name: Arbitrary valency rational checker
-        run: python -I problems/khamseh-safareh-double-star-ramsey/sims/regular_codegree_coherence_agent144.py
       - name: Arbitrary valency Lean scalar checks
         run: |
           set -o pipefail
@@ -50,5 +59,3 @@ jobs:
           test "$(grep -c 'depends on axioms:' regular-lean-output.txt)" -eq 8
           ! grep -E 'sorryAx|ofReduceBool|admit' regular-lean-output.txt
 
-      - name: Exact single-SRG polynomial certificate and sparse census
-        run: python -I problems/khamseh-safareh-double-star-ramsey/sims/srg_factor_agent144.py
