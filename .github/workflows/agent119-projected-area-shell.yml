@@ -1,0 +1,14 @@
+name: Agent119 projected area shell
+on:
+  push:
+    branches: [ci/agent119]
+    paths:
+      - 'problems/awan-sumset-popularity/sims/projected_area_shell119.py'
+      - 'problems/awan-sumset-popularity/im-results/projected-area-shell-agent119.md'
+      - '.github/workflows/agent119-projected-area-shell.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/awan-sumset-popularity/sims/projected_area_shell119.py
