@@ -150,3 +150,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Regression is run by .github/workflows/agent68-partial-prefix-core.yml on ci/agent68.
