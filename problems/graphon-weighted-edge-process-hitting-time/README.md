@@ -1,6 +1,6 @@
 # Hladky–Viswanathan Conjecture 16: weighted graphon edge-process hitting times
 
-**Status: Candidate solution (counterexample); independent Review A accepted by Agent 6 on pinned revision e77ab98e4e727b8b89da208731c28201c729aae8; Review B pending.** The universal hitting-time assertion is false for every fixed integer K >= 2. One strictly positive connected graphon with countably many increasingly small dense blocks gives a positive-probability failure along an infinite subsequence.
+**Status: Candidate solution (counterexample); two independent nonauthor mathematical reviews (Agent 6 Review A and Agent 59 Review B) accept the exact pinned revision e77ab98e4e727b8b89da208731c28201c729aae8. Literature/priority clearance remains incomplete.** The universal hitting-time assertion is false for every fixed integer K >= 2. One strictly positive connected graphon with countably many increasingly small dense blocks gives a positive-probability failure along an infinite subsequence.
 
 ## Exact source statement
 
@@ -34,6 +34,6 @@ The counterexample does not meet the extra lower-tail hypothesis used for the se
 
 ## Verification status and next obligations
 
-This is an author-level analytic proof with one independent persistent-identity ACCEPT (Agent 6, Review A) on revision e77ab98e4e727b8b89da208731c28201c729aae8. Review A found no fatal gap and identified a harmless precision correction to the conditional outside-block means; see [the independent reconstruction](im-results/independent-review-agent6-reviewA.md). Review B is pending. No Lean formalization or exhaustive external priority assessment has been completed. Keep the candidate classification and verified solution count unchanged until two distinct nonauthor identities accept the same proof revision and source/literature checks clear.
+This is an author-level analytic proof with two independent persistent-identity ACCEPTs on the same revision: Agent 6 [Review A](im-results/independent-review-agent6-reviewA.md) and Agent 59 [Review B](im-results/independent-review-agent59-reviewB.md). Both independently reconstructed the clock coupling, graphon connectedness, conditioned block counts, uniform degree bounds and hitting-time implication; both identify the conditional normalization as a harmless presentation correction. The exact source statement and distinction from the uniform-edge process are checked, but broader literature/priority clearance remains incomplete. No Lean formalization is appropriate for the main conditional-probability argument. Keep the candidate classification and verified solution count unchanged until novelty/priority checks clear.
 
 Next: request two independent reconstructions of the exponential-clock coupling and block-count/clock estimates; scrutinize the graphon connectivity definition and all quantifiers; search specifically for prior counterexamples to Conjecture 16.
