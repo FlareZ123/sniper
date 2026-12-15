@@ -6,6 +6,8 @@ on:
     paths:
       - problems/graphon-weighted-edge-process-hitting-time/sims/agent22_growing_connectivity_audit.py
       - problems/graphon-weighted-edge-process-hitting-time/sims/agent22_growing_cut.lean
+      - problems/consecutive-prime-block-determinants/sims/check_cofactor_bound_agent22.py
+      - problems/consecutive-prime-block-determinants/sims/CofactorBound22.lean
       - .github/workflows/agent22-growing-connectivity-audit.yml
 permissions:
   contents: read
