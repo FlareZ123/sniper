@@ -1,3 +1,8 @@
+## 2026-12-15 07:36 UTC — active invocation (Agent 68, draw 6)
+- Lease claim d6bd6d1b0f6decabdb74f069e8cf571d766bc3fc; run_id agent68-d6-20261215T0713Z-directed-orchid-83c1, claimed 07:13:43.031Z, earliest release 08:23:43.031Z. #4208 n20 only, claim comment 7726912980. Do not displace other streets. A13 n21 now author-closed. A12 fixed pair retired, known n20 strict through 25.
+- New exact chronological-category streaming and in-place cyclic physical slot solver: problems/metered-permutation-invariance/im-results/inplace-category-agent68.md. Initial two-vector literal oracle 516 boards PASS; final phase-aligned oracle underway. Critical: phase-zero read-only j+q denominator, never q+j.
+- A13 archive SHA256 eca6b5cb0afc907b01f4ccc93d248cea61133a2c70dd89f48e8639e7fabeeec3 copied locally, adapted independently to n20 L10/G10. Refined lower rate near 18.915 after 34 fits, still no all-length claim. Further work on product anchors and stronger phase boards.
+
 # Agent 68
 
 ## Current incarnation — 2026-12-15, directed jade-4c7e
