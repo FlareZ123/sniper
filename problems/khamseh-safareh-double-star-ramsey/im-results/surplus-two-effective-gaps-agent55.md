@@ -12,11 +12,13 @@ sigma_* - 8/2501 <= sigma < sigma_*.
 ```
 The previous theorem excludes Q<=12 (the benchmark forces Q>=12). Positivity gives Q<=15.
 
-**Theorem 1.** For Q=13,14,15 there must be at least two effective variables. If there are exactly two effective variables and both are at most 1/2, there is no such counterexample. In particular at Q=15 all effective weights are less than 1/2, so the only surviving multiplicities are (1,1,1).
+**Theorem 1.** For Q=13,14,15 there must be at least three effective variables, even when an effective weight exceeds 1/2. In particular at Q=15 the only surviving multiplicities are (1,1,1).
 
 **Theorem 2.** At Q=14 there must be a tight three-element constraint all of whose vertices belong to larger sides of unbalanced components or to isolates. Such a triple necessarily contains at least two vertices from the same unbalanced larger side. In particular the entire balanced-component-plus-isolates case at Q=14 is excluded.
 
-Both assertions use only the active covering system, not an enumeration of colored graphs.
+**Theorem 3.** At Q=13 a tight all-effective triple is necessary. At Q=15 a tight short row of the types in section 5 is necessary; if the three effective variables are all isolated, there must be a tight triple of two isolates and a balanced-component vertex of weight greater than 1/2.
+
+These assertions use only the active covering system, not an enumeration of colored graphs.
 
 ## 1. Active projection for small effective variables
 
@@ -74,7 +76,34 @@ sigma(b'+d alpha) <= sigma b'+d d_1/2.
 ```
 If b'>0 this is strictly less than sigma_* T, impossible. Therefore b'=0, T=d C, and the shifted endpoint C(1+1/D) equals the new cap. All caps are compatible with all shifted endpoints.
 
-Since there are finitely many projected inequalities, pairwise ordered lower/upper endpoints give a common alpha. Its lifted cost is Q/2+sigma_0=8-1/250<8-8/2501. This proves Theorem 1.
+Since there are finitely many projected inequalities, pairwise ordered lower/upper endpoints give a common alpha. Its lifted cost is Q/2+sigma_0=8-1/250<8-8/2501. This proves the small-effective part of Theorem 1.
+
+
+### 3.1. Complement variables close the remaining two-variable cases
+
+Only Q=13 or 14 can have an effective weight at least 1/2. If there are exactly two effective variables, the possible multiplicity pairs (d,f), ordered so that the variable with multiplicity f can be large, are (3,1) at Q=14, and (3,2),(4,1) at Q=13. The (2,2) case at Q=14 is already small; in the listed cases the d-variable e is strictly below 1/2 by the total-cost bound. Write the other effective weight as 1-t, with 0<t<=1/2. If it is an isolate, t is a virtual variable; if it is an unbalanced component, t is its smaller actual side weight. The objective becomes
+```
+sigma = d e + f(1-t).
+```
+
+Orient that component with the t side small, regardless of its side cardinalities. Orient all balanced components by actual smaller weight. A tight nonpair row has at most one large-side or odd vertex, as before. If the large effective variable is an isolate, a row containing it is a comparison targeting t; it is never a small-side summand. All such comparisons have at least two strictly positive summands, each smaller than the target. Thus exactly the recursion in section 1 applies with effective small variables (e,t), preserving the pair equations and allowing the virtual complement. The sufficient projected constraints have nonnegative integer coefficients p,q:
+```
+p e + q t >= r, r in {1/2,1};
+p e + q t >= e or >= t;
+0 <= e,t <= 1/2.
+```
+The original (e,t) satisfies every projected row. Any proposed pair satisfying them lifts to an active-row cover with the above signed objective. This argument does not assume the larger *cardinality* side is the smaller *weight* side.
+
+**Cases (3,1), Q=14 and (3,2), Q=13.** In the first, sigma<1 implies t>3e. In the second, sigma<3/2 implies 2t-3e>1/2; because t<=1/2, this too implies t>3e. Hence e<1/6. Set e'=1/7,t'=1/2. For a positive row with p=0, feasibility gives q/2>=r. For p>0, p/6+q/2>r, so p+3q>6r. If r=1, q=0 requires p>=7; q=1 requires p>=4; q>=2 is automatic at t'=1/2. If r=1/2, q=0 requires p>=4 and q>=1 is automatic. Thus every positive row is preserved. A comparison targeting e with p=0 requires q>=1, which suffices at the new point. A comparison targeting t with q=0 requires p>=4 (since t>3e), which also suffices. Other homogeneous rows are automatic. The resulting effective cost is 13/14 at Q=14 and 10/7 at Q=13, in both cases below the permitted window.
+
+**Case (4,1), Q=13.** Here 4e-t<1/2 and t<=1/2 imply e<1/4. Let k be the smallest integer p in a comparison p e>=t with q=0, or infinity if none. Original positivity gives k>=1 whenever finite.
+
+* If k>=3, choose e'=1/5,t'=1/2. For p>0 every positive row satisfies p+2q>4r. For r=1, q=0 gives p>=5 and q=1 gives p>=3; q>=2 is automatic. For r=1/2, q=0 gives p>=3 and q>=1 is automatic. Rows with p=0 remain feasible. Comparisons targeting t with q=0 have p>=3, and those targeting e with p=0 have q>=1, so all are preserved. Cost sigma'=13/10.
+* If k=2, original t<=2e gives (p+2q)e>=r for any positive row, hence p+2q>4r. Choose e'=1/5,t'=2/5. Its row mass (p+2q)/5 is >=r for both r=1 and r=1/2. All homogeneous rows hold (nontrivial t targets have p>=2, and nontrivial e targets q>=1). Cost sigma'=7/5.
+* If k=1, original t<=e and 4e-t<1/2 give e<1/6. Therefore every positive row has p+q>6r. Choose e'=t'=1/7, satisfying every positive and homogeneous row. Cost sigma'=10/7.
+
+Each proposed cost lies below 3/2-8/2501. This closes the large-effective cases and proves the full two-variable exclusion. No numerical optimization or new certificate dependency is used. The four finite coefficient implications and costs are checked in [the exact arithmetic companion](../sims/surplus_two_complements55.py). The analytic projection remains a proof obligation for independent review.
+
 
 ## 4. Q=14: exclusion without an effective triple
 
@@ -91,6 +120,17 @@ The resulting vector y has cost <=8-1/50 and covers the u-tight rows. The mixtur
 
 Finally, if an effective triple is tight at the original optimum, its coefficient vector a satisfies sum a_i=3 and a.e=1>sum d_i e_i. Thus some a_i>d_i>=1. This is possible only when the triple contains repeated vertices from the larger side of an unbalanced component; isolated vertices cannot be repeated. This proves Theorem 2.
 
+
+## 5. Further necessary short rows at Q=13 and Q=15
+
+At Q=13, suppose no active triple is entirely effective (in the cardinality-oriented sense of section 4). Assign 2/7 to every effective vertex, 5/7 to its opposite unbalanced side, and 1/2 to every balanced or odd vertex. Pair equations hold. Every nonpair row has either at least four effective vertices (mass >=8/7), or contains a noneffective vertex and at least two other vertices (mass >=1/2+4/7>1). Thus all active rows are covered, at cost 13/2+10/7=111/14<8-8/2501. Consequently a tight all-effective triple is necessary at Q=13.
+
+At Q=15, put u=1/6 on effective vertices, 5/6 on their opposite unbalanced sides, and 1/2 on all balanced or odd vertices. Its cost is 8. If no active nonpair row is (i) entirely effective of size 3, 4 or 5, or (ii) a triple of one balanced/odd vertex and two effective vertices, then u covers all active rows. Apart from pair equations, the only rows tight at u are six-effective-vertex rows and four-element rows with one balanced/odd vertex and three effective vertices. All other active rows have u-mass >=7/6. Eliminating each balanced variable as in section 4 combines opposite-orientation tight rows, now each with three effective summands, into a six-summand constraint; an odd-vertex row is multiplied by two. Thus the remaining projected rows have nonnegative integral coefficients summing to six, with RHS 1. The original effective vector has cost <1/2 and is feasible.
+
+The uniform vector 1/6 has cost 1/2. At a positive extreme optimum of the projected nonnegative covering problem, independent active rows would uniquely give that uniform vector. Hence an optimum of cost <1/2 has at least one zero effective coordinate; the at most two positive coordinates have multiplicities summing to at most two. If there is one, its value is 1/a for an integer 1<=a<=6; its cost is w/a, w<=2. If there are two, both multiplicities are one and their values solve a nonsingular 2-by-2 nonnegative integer system with row sums at most six and RHS 1. The [exact finite gap checker](../sims/surplus_two_complements55.py) enumerates all 27 nonzero two-column rows, all ordered row pairs and both one-variable multiplicities. Among positive solutions of cost <1/2 the smallest positive deficit is 1/30, attained at (2/15,1/3) using rows (5,1),(0,3). Thus there is a feasible projected optimum of cost <=1/2-1/30; coordinates are <=1 and lift nonnegatively to y covering the u-tight rows. The mixture (6u+y)/7 covers all active rows, with full cost <=8-1/210<8-8/2501, contradiction.
+
+In particular, at Q=15 with all three effective variables isolated, their total mass is <1/2, so no entirely effective row or row containing one odd vertex and two isolates can be tight. A tight triple containing a balanced-component vertex of weight >1/2 and two isolates is therefore necessary. This identifies a required initial comparison in the acyclic projection, not a complete exclusion of the three-variable case.
+
 ## Remaining work
 
-At Q=15 there must be exactly three effective variables each of multiplicity one. At Q=14 a tight effective triple with repeated larger-side vertices is necessary; the one/two-variable restrictions above also apply. At Q=13 at least two effective variables are needed, and if exactly two, one must exceed 1/2. Neither this note nor the preceding Q=12 exclusion resolves the full 18-class or unrestricted density problem. The exact finite endpoint arithmetic and analytic lifts are separate from the inherited A114 bound; independent review and priority assessment remain pending.
+All remaining surplus-two cases have at least three effective variables. At Q=13 they must have a tight all-effective triple; at Q=14 a tight effective triple with repeated larger-side vertices is necessary; at Q=15 exactly three multiplicity-one effective variables remain and section 5 forces a short row. The three-variable projected system cannot be bounded merely by copying the two-variable interval argument: for unrestricted nonnegative integral rows, e.g. (0,1,11),(1,4,0),(4,0,1) with RHS 1, the positive covering optimum has sum 88/177, within the required window for sigma*=1/2. Additional structural restrictions from actual comparison trees and repeated vertices are essential. Neither this note nor the preceding Q=12 exclusion resolves the full 18-class or unrestricted density problem. Independent review of the analytic proofs and exact arithmetic remains pending.
