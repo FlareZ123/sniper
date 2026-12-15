@@ -106,6 +106,16 @@ def check_exchange():
     missA = [t for t in all_triangles if t not in set(fsA[2])]
     missB = [t for t in all_triangles if t not in set(fsB[2])]
     assert len(missA)==len(missB)==10
+    # The pair is Alexander dual up to swapping vertices 5 and 6.
+    swap56 = lambda v: 6 if v == 5 else (5 if v == 6 else v)
+    dualA = {tuple(sorted(swap56(v) for v in set(range(7))-set(t))) for t in missA}
+    dualB = {tuple(sorted(swap56(v) for v in set(range(7))-set(t))) for t in missB}
+    assert dualA == set(B) and dualB == set(A)
+    # No absent tetrahedron is a minimal nonface: it contains an absent triangle.
+    for facets, missing in ((set(A),set(missA)),(set(B),set(missB))):
+        for tet in combinations(range(7),4):
+            if tet not in facets:
+                assert any(set(t) <= set(tet) for t in missing)
     mA = [[row[j] for j,t in enumerate(all_triangles) if t in set(missA)]
           for row in d2]
     mB = [[row[j] for j,t in enumerate(all_triangles) if t in set(missB)]
@@ -144,6 +154,13 @@ def main():
         pa = [x+y for x,y in zip(pa,ta)]
         pb = [x+y for x,y in zip(pb,tb)]
     assert charpoly_from_power_sums(pa) == charpoly_from_power_sums(pb)
+    # Duval-Reiner Alexander duality: all non-7 eigenvalues pair across
+    # degrees 1 and 3; the 11 exceptional 7s balance in the direct sum.
+    t1a = powers_trace(lapsA[1],21); t1b = powers_trace(lapsB[1],21)
+    t3a = powers_trace(lapsA[3],21); t3b = powers_trace(lapsB[3],21)
+    for r in range(1,22):
+        assert t1a[r-1] == 11*(7**r) + t3b[r-1]
+        assert t1b[r-1] == 11*(7**r) + t3a[r-1]
     # The dual cube traces differ, so the top-degree spectra really differ.
     assert powers_trace(qA,3)[2] != powers_trace(qB,3)[2]
     print("PASS: shellings, f-vectors, d^2=0, complete-skeleton identity,")
