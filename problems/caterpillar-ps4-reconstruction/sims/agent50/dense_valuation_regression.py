@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact transfer-DP check of the weighted-cover valuation theorem."""
+"""Exact transfer-DP check of weighted-cover valuation and leading coefficient."""
 from collections import defaultdict
 from itertools import product
 
@@ -34,10 +34,12 @@ def transfer(L):
                 for (m, w), n in d.items():
                     nxt_states[(spine, m, w)] += n
         states = nxt_states
-    return min(w for (_, mask, w) in states if mask == 15)
+    terms = [(w, n) for (_, mask, w), n in states.items() if mask == 15]
+    degree = min(w for w, _ in terms)
+    return degree, sum(n for w, n in terms if w == degree)
 
 
-def predicted(L):
+def tau_value(L):
     run = tau = 0
     for leaves in (*L, 1):
         if leaves >= 2:
@@ -45,7 +47,41 @@ def predicted(L):
         else:
             tau += run // 2
             run = 0
-    return len(L) + max(3, tau + 1)
+    return tau
+
+
+def predicted(L):
+    return len(L) + max(3, tau_value(L) + 1)
+
+
+def leading_coefficient(L):
+    s = len(L)
+    B = {i for i, leaves in enumerate(L) if leaves >= 2}
+    tau = tau_value(L)
+    if tau < 2:
+        return None
+    total = 0
+    for bits in product((0, 1), repeat=s):
+        S = {i for i, bit in enumerate(bits) if bit}
+        if any(not (bits[i] or bits[i + 1]) for i in range(s - 1)):
+            continue
+        if len(S & B) != tau:
+            continue
+        for p in S & B:
+            rest = sorted(S - {p})
+            for values in product((0, 2), repeat=len(rest)):
+                assignment = dict(zip(rest, values))
+                if any(assignment[i] == 2 and L[i] == 1 for i in rest):
+                    continue
+                if any(assignment[i] == 0 and L[i] >= 3 for i in rest):
+                    continue
+                if 2 not in values:
+                    continue
+                if any(i + 1 in assignment and assignment[i] == assignment[i + 1]
+                       for i in rest):
+                    continue
+                total += 1
+    return total
 
 
 def cases():
@@ -58,12 +94,17 @@ def cases():
 
 
 def main():
-    count = 0
+    count = leading_count = 0
     for L in cases():
-        actual, expected = transfer(L), predicted(L)
-        assert actual == expected, (L, actual, expected)
+        degree, coefficient = transfer(L)
+        expected = predicted(L)
+        assert degree == expected, (L, degree, expected)
         count += 1
-    print(f"PASS: weighted-cover valuation matched exact transfer DP in {count} cases")
+        if tau_value(L) >= 2:
+            formula = leading_coefficient(L)
+            assert coefficient == formula, (L, degree, coefficient, formula)
+            leading_count += 1
+    print(f"PASS: valuation in {count} cases; leading coefficient in {leading_count} cases")
 
 
 if __name__ == "__main__":
