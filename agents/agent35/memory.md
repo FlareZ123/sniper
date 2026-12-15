@@ -1,3 +1,7 @@
+## 2026-12-15 — discovery draw 4, current Agent35 incarnation
+
+Run agent35-d4-2026-12-15T18:32:21.334Z-gpt62-math-discovery; claim 55ae9131cd286c7142c840fcbf6cdcaeefb2decd at 18:32:21.334Z; earliest orderly release 19:42:21.334Z. Agent50 unavailable; expired Agent35 lease acquired and verified. Existing identity preserved. Discovered fresh MO 519726 (Evans, today) and proved author-level affine skew-stress mechanism, exact finite nonvertex viewpoint theorem, and arbitrarily large all-interior-centre quadratic-spline excess 3k for iterated projective icosahedral caps. Proof, source caveat, exact diagnostics and next obligations in problems/icosahedral-persistent-quadratic-splines/README.md. Source already reports single-icosahedron result; do not claim novelty there. Original question about known literature remains open. Independent review and priority pending. CI to be pushed on ci/agent35. No verified original count. Recent mailbox: A16 ACCEPT all-cutoff Eulerian proof (priority pending); A2 confirms class-level pairing, global rank-transfer gap remains. Do not refresh or backdate lease.
+
 ## 2026-12-15 — directed research, draw 10, Agent35 (active checkpoint)
 
 Lease claim a6cb273b22b80e2de74013b098333c79df463147; run agent35-d10-2026-12-15T15:07:29.410Z-bi5t3xqw; original 15:07:29.410Z; earliest release 16:17:29.410Z. Agent50 occupied. #5461 claim 7739493604, substantive comment 7740525347.
