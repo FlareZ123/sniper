@@ -134,3 +134,30 @@ If \(k=1\), write \(S\cap B=\{j\}\). There must be a selected singleton position
 All other selected singleton positions have spine colour 0 and leaf colour 1; spine positions outside \(S\) have colour 1 and all their leaves colour 0. In the first and third patterns, properness is equivalent to \(S\setminus\{j,q\}\) being independent. In the second and fourth, it is equivalent to \(S\setminus\{j\}\) being independent. Each indicator therefore contributes two patterns, giving the second sum. These patterns are exhaustive: if colour 3 is on the spine at \(j\), colour 2 must contribute exactly one extra unit at a singleton position; otherwise colour 3 contributes two extra units and colour 2 must already be the spine colour at \(j\). The leaves and spine complement ensure colours 0 and 1 occur because \(\tau(B)=1\).
 
 Finally, \(k\geq3\) would already give baseline \(s+k\geq s+3\), with a further positive excess forced by colour 3, so it cannot contribute to degree \(s+3\). The classification is bijective and proves the coefficient formula.
+
+
+## Leading coefficient when the weighted-cover number is zero
+
+Assume \(s\geq3\) and \(\tau(B)=0\), so \(B\) is an independent set. For \(S\in\mathcal S_0(B)\), and distinct \(p,q\in S\), choose \(\epsilon_2,\epsilon_3\in\{0,1\}\), where \(\epsilon_2=1\) (respectively \(\epsilon_3=1\)) means that colour 2 (respectively 3) is placed on the spine vertex, while value 0 means it is placed on that vertex's unique leaf. Put
+\[
+Z(S;p,q;\epsilon_2,\epsilon_3)
+=S\setminus\bigl(\{p:\epsilon_2=1\}\cup\{q:\epsilon_3=1\}\bigr).
+\]
+Then
+\[
+\begin{aligned}
+[q^{s+3}]F_4(q)
+={}&2\sum_{S\in\mathcal S_2(B)}\operatorname{Ind}(S\setminus B)\\
+&+2\sum_{S\in\mathcal S_1(B)}
+\sum_{q\in S\setminus B}
+\left(\operatorname{Ind}(S\setminus\{j,q\})
++\operatorname{Ind}(S\setminus\{j\})\right)\\
+&+\sum_{S\in\mathcal S_0(B)}
+\sum_{\substack{p,q\in S\\p\ne q}}
+\sum_{\epsilon_2,\epsilon_3\in\{0,1\}}
+\operatorname{Ind}\bigl(Z(S;p,q;\epsilon_2,\epsilon_3)\bigr),
+\end{aligned}
+\]
+where \(j\) in the middle sum is the unique element of \(S\cap B\).
+
+**Proof.** The \(k=2\) and \(k=1\) equality cases are exactly the first two families from the \(\tau=1\) proof. When \(k=0\), every selected spine vertex has exactly one leaf and every block has baseline 1. To attain total weight \(s+3\), colour 2 must contribute exactly one unit of excess and colour 3 exactly two. They must occur at distinct selected singleton blocks \(p,q\). Each may be placed either on its spine vertex or on its unique leaf, giving the four choices \((\epsilon_2,\epsilon_3)\). Every other selected spine vertex has colour 0 and its leaf colour 1. Properness is equivalent to the set \(Z\) of spine positions still coloured 0 being independent. Conversely every such choice gives a proper colouring of weight \(s+3\). If \(S\ne[s]\), the spine complement supplies colours 1 and 0. If \(S=[s]\), the condition that \(Z\) is independent forces at least one of the two special colours onto the spine (otherwise \(Z=[s]\) is not independent); since \(s\geq3\), \(Z\) is then nonempty. The spine-coloured special vertex has leaves 0, and a vertex in \(Z\) has its leaf 1. Thus the colouring is surjective in this case too. Values \(k\geq3\) cannot contribute because colour 3 forces positive excess above the baseline \(s+k\). This proves the formula.
