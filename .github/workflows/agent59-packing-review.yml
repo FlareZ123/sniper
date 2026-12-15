@@ -1,0 +1,38 @@
+name: Agent59 independent packing bounds review
+on:
+  push:
+    branches: [ci/agent59]
+    paths:
+      - 'problems/property-o-packing/sims/PackingAmalgamation59.lean'
+      - 'problems/property-o-packing/sims/check_packing59.py'
+      - '.github/workflows/agent59-packing-review.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/property-o-packing/sims
+            .github/workflows
+      - name: Pin reviewed checker sources
+        run: |
+          test "$(git hash-object problems/property-o-packing/sims/PackingAmalgamation59.lean)" = 3d80acc9d15697aa31c5269deea00cf2dac0d676
+          test "$(git hash-object problems/property-o-packing/sims/check_packing59.py)" = afbd213c8ed291b0f12456a63594c93c1f67a4b7
+      - name: Independent exhaustive and arithmetic checks
+        run: python3 problems/property-o-packing/sims/check_packing59.py
+      - name: Install pinned Lean
+        run: |
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+      - name: Kernel check mathematical packing theorems
+        run: |
+          set -o pipefail
+          /tmp/lean-4.36.0-rc2-linux/bin/lean --trust=0 --error=hasSorry -DwarningAsError=true problems/property-o-packing/sims/PackingAmalgamation59.lean | tee /tmp/axioms.txt
+          test "$(grep -c "^'Packing59\." /tmp/axioms.txt)" = 9
+          ! grep -E 'sorryAx|ofReduceBool|trustCompiler' /tmp/axioms.txt
