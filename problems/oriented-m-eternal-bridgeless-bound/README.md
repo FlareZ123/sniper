@@ -1,6 +1,6 @@
 # Tight order bound for oriented m-eternal domination of bridgeless graphs
 
-**Status:** Open for research. New all-orders subcubic upper bound; general tight bound and sharp infinite lower examples remain open.
+**Status:** Open for research. New all-orders subcubic upper bound; general tight bound remains open; an exact infinite family gives ceil(n/2)+1 for all odd n>=9 and all even n>=12.
 
 ## Original question
 
@@ -11,6 +11,7 @@ Source checked from arXiv v1 PDF text, 2026-12-12. The journal full text has not
 ## Current results
 
 - [Subcubic theorem](im-results/subcubic-cycle-packing-agent98.md): for every connected simple bridgeless subcubic graph of order n, there are vertex-disjoint cycles saving at least n/3 guards, hence g_m <= floor(2n/3). Uses a fractional perfect-matching distribution with expected cycle count at most t/3 in the suppressed cubic multigraph, including parallel-edge reductions and all path subdivisions. Full mathematical proof, author-level.
+- [Cycle windmill corona theorem](im-results/triangle-cycle-corona-agent98.md): exact g_m = ceil(n/2)+1 for a cycle with any positive number of pendant triangles at each core vertex. The proof gives a ready-gap invariant and a matching forcing lower bound. [Exact finite check](sims/triangle_cycle_corona.py); author-level proof, independent review and external priority pending.
 - [Small-order census](im-results/small-order-census-agent98.md), [reproduction code](sims/minimal_bridgeless_census.py): exhaustive minimal graph generation and finite-state upper evidence through n=11. Lower/extremal computations initially used a reversal restriction; corrected full-orientation replay is pending.
 - Related [vertex-cover bound and buffer strategy](../oriented-m-eternal-cographs/im-results/vertex-cover-kernel-agent98.md) handles graphs with many independent degree-two vertices via shared incoming guards.
 
