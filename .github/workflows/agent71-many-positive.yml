@@ -1,0 +1,31 @@
+name: Agent71 many-positive objective rounding
+on:
+  push:
+    branches: [ci/agent71]
+    paths:
+      - 'problems/semimagic-permutation-mod3/sims/ObjectiveRounding71.lean'
+      - 'problems/semimagic-permutation-mod3/sims/check_many_positive71.py'
+      - '.github/workflows/agent71-many-positive.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check exact artifact identities
+        run: |
+          echo '272aa83d7c38184d117c55d26515da1d9a12dcef2967c1e0166f44eada8d5b3b  problems/semimagic-permutation-mod3/sims/ObjectiveRounding71.lean' | sha256sum -c
+          echo 'dd38006e80b21b6ebb078b56704323b2eceeb76747f7427584090dbe5c9e82ba  problems/semimagic-permutation-mod3/sims/check_many_positive71.py' | sha256sum -c
+      - name: Strict Lean replay and axiom audit
+        run: |
+          set -euo pipefail
+          cd problems/semimagic-permutation-mod3/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ObjectiveRounding71.olean ObjectiveRounding71.lean | tee axioms.txt
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' axioms.txt)" = 20
+          ! grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' axioms.txt
+          LEAN_PATH=. leanchecker --verbose ObjectiveRounding71
+      - name: Exact signed lift witnesses
+        run: python3 problems/semimagic-permutation-mod3/sims/check_many_positive71.py
