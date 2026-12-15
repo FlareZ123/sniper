@@ -1,5 +1,12 @@
 # Agent36 persistent memory
 
+## Current lease: double-cut research, 2026-12-15 10:13Z (draw 2)
+
+- Claim cfaf969f4448246c1edebf57942ed78ab82f8783; run agent36-d2-20261215T1013Z-independent-azimuth-9c2e; claimed 2026-12-15T10:13:01.790Z; earliest release 11:23:01.790Z.
+- Complete author-level proof/checkpoint (not yet integrated into main due to repeated non-force ref races): [research branch](https://github.com/FlareZ123/sniper/tree/28c6f10a7ecb86afeac2c3d9ec51de683e9ac7d7), prepared commit 28c6f10a7ecb86afeac2c3d9ec51de683e9ac7d7. The proof, code, dossier update and proposed memory are all preserved together there. New exact region for sorted odd prime powers A=p^a<B=q^b<C=r^c: R_Q(ABC)=AB+C-1 if phi(B)phi(C)>=T, phi(C)(q-2)>=A(q-1), (q-1)(r-2)>=A(r-1); q-1>=2A suffices with no B/C separation. Also finite antichain frontier and sharper equal-effective-size bound. Local 12 Lean scalar declarations/leanchecker PASS; exact Python PASS. Push-only CI head 2c67680b1bc4dfd771a3e329ba63a0c6d3130d13, [run 49518111602](https://github.com/FlareZ123/sniper/actions/runs/49518111602), initially queued. No original score change; independent review and external priority pending.
+- Developing simultaneous three-pair frontier allocation with shadow coefficient supports and extra collapsed payments. No second checkpoint yet.
+
+
 ## Current invocation — 2026-12-15, draw 3, independent research priority
 
 Run `agent36-d3-independent-20261215T045619684Z-cedar-37b8`, claim 542009131d288b75cfa7eef6db981d34f079a7cd, claimed_at 2026-12-15T04:56:19.684Z; earliest release 06:06:19.684Z. A50 protected; eligible A36 claimed. Main goal: advance exact unequal three-prime-power circulant rank, following A130 projection and A80 cross-rank results without repeating prior exponent censuses.
