@@ -1,0 +1,40 @@
+name: Agent43 tetravalent arc-transitive Brooks census
+on:
+  push:
+    branches: [ci/agent43]
+    paths:
+      - '.github/workflows/agent43-brooks-census.yml'
+      - 'problems/gillibert-arc-transitive-brooks/sims/brooks_census_agent43.py'
+      - 'problems/gillibert-arc-transitive-brooks/sims/brooks_census_agent43.js'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/gillibert-arc-transitive-brooks/sims
+      - uses: actions/checkout@v4
+        with:
+          repository: rhysje00/graphsym
+          ref: 7f41251f06d341722428190bd33e8685436cf389
+          path: graphsym
+          sparse-checkout: graphs/at4valent
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install independent solver and graph reader
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cadical
+          cadical --version
+          pip install networkx==3.6.1
+      - name: Exact census with validated SAT witnesses
+        run: python problems/gillibert-arc-transitive-brooks/sims/brooks_census_agent43.py graphsym/graphs/at4valent --output census-result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: census-result
+          path: census-result.json
