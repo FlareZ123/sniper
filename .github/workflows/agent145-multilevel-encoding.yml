@@ -1,0 +1,23 @@
+name: Agent 145 multilevel entropy rational checks
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - '.github/workflows/agent145-multilevel-encoding.yml'
+      - 'problems/bienvenu-leonetti-density-sumset-borel/sims/multilevel_encoding145.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/bienvenu-leonetti-density-sumset-borel/sims/multilevel_encoding145.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          test "$(git hash-object 'problems/bienvenu-leonetti-density-sumset-borel/sims/multilevel_encoding145.py')" = f184587334a097f68d693c2556eede0cb51e6386
+          python3 'problems/bienvenu-leonetti-density-sumset-borel/sims/multilevel_encoding145.py'
