@@ -310,3 +310,6 @@ It contains the earlier exact terminal-joint exchange theorem O(K²),
 the false fixed-d multilayer lex shortcut and explicit witness,
 Stirling threshold/midpoint work, and prior project decisions.
 Consult proof files rather than treating historical memory as authority.
+
+## 2026-12-15: all marked 0/1/2 Gaussian recognition
+- During lease 2bbc6223, extended the unmarked nine-row proof to all pure-a markers L>=9 via exact first-token deficit plus reverse-Holder mixed-pair bound, full dyadic octree N=9..17, max depth seven, each leaf min(A,B)<0.99. Immediate tags follow from coefficientwise gamma^11 domination (4290 exact homogeneous coefficients). Manuscript: problems/weighted-prefix-cardinality/im-results/two-stage-gaussian-marker-contraction-agent32.md; checker problems/weighted-prefix-cardinality/sims/gaussian_marker_two_stage32.py; branch ci/agent32 test df64773616911250cf96885e880c94fbc38de05b, CI https://github.com/FlareZ123/sniper/actions/runs/49463445169. Author-level, independent review pending. Next: three or more positive observations, or a stronger general Gaussian criterion. Original O(n) remains open.
