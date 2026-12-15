@@ -1,13 +1,13 @@
-name: Agent 69 odd log-linear root-count certificate
+name: Agent 69 eventual all-odd monotonicity certificate
 on:
   push:
     branches:
       - ci/agent69
     paths:
-      - '.github/workflows/agent69-odd-loglinear.yml'
-      - 'problems/nested-binomial-hypergraph-log-concavity/sims/loglinear69.py'
-      - 'problems/nested-binomial-hypergraph-log-concavity/sims/LogLinear69.lean'
-      - 'problems/nested-binomial-hypergraph-log-concavity/im-results/odd-loglinear-agent69.md'
+      - '.github/workflows/agent69-odd-eventual-monotone.yml'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/eventual_monotone69.py'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/EventualMonotone69.lean'
+      - 'problems/nested-binomial-hypergraph-log-concavity/im-results/odd-eventual-monotone-agent69.md'
 permissions:
   contents: read
 jobs:
@@ -23,10 +23,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - name: Exact rational scalar replay and factor regressions
+      - name: Exact response replay
         run: |
-          python -m py_compile problems/nested-binomial-hypergraph-log-concavity/sims/loglinear69.py
-          python problems/nested-binomial-hypergraph-log-concavity/sims/loglinear69.py
+          python -m py_compile problems/nested-binomial-hypergraph-log-concavity/sims/eventual_monotone69.py
+          python problems/nested-binomial-hypergraph-log-concavity/sims/eventual_monotone69.py
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -35,7 +35,7 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Kernel-check rational scalar obligations
+      - name: Kernel-check scalar margins
         run: |
           lean --version
-          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/nested-binomial-hypergraph-log-concavity/sims/LogLinear69.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/nested-binomial-hypergraph-log-concavity/sims/EventualMonotone69.lean

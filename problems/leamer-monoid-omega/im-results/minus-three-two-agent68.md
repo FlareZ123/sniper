@@ -120,6 +120,44 @@ For a=1, k=pg<2(p−3)g=2δ and W−δ>δT. The first-wrap survival version of t
 \]
 and ordinary sums of height at least T+2+η shorten to two by removing that ray atom and leaving a height-one remainder. The nonordinary-tail shortening also applies: any factorization of length at least three containing a nonordinary tall atom shortens to two.
 
+## Ordinary-factorization normal form and a global μ upper bound
+
+Write an ordinary factorization as c copies of C, b copies of P-atoms, and ℓ ordinary height-one atoms. Three further carry-free replacements control its residual part.
+
+1. **h+1 singletons to P+singleton.** For h+1 ordinary singletons, their total endpoint quotient q satisfies q≥a(h+1), and their total residue B satisfies B≤kq−δ(h+1). Put q_P=ah−1 and q_S=q−ah+1≥a+1. The two capacities satisfy
+   \[
+   g+(kq_S-\delta)=kq-\delta(h+1),
+   \]
+   using δh=k(ah−1)−g. Hence choose R∈[0,g] so that R≤B and B−R≤kq_S−δ. The original element is exactly P_R+S, where S=(q_S,B−R,1) is an ordinary singleton. This shortens h+1 atoms to two; the chosen residues R and B−R sum to the original canonical B<M, so no carry occurs.
+
+2. **Two P-atoms plus h singletons to C+singleton.** Their total height is 3h=p+1 and quotient q≥2(ah−1)+ah=3ah−2. Put q_S=q−D≥a+1. Since kD=δp, the singleton capacity is
+   \[
+   kq_S-\delta=kq-\delta(p+1),
+   \]
+   which covers the total residue B of the ordinary sum. Thus the element is exactly C+S, shortening h+2 atoms to two.
+
+3. **Three P-atoms to C+singleton.** This is the earlier relation 3P_{R_i}=C+S_R with R=R_1+R_2+R_3≤3g.
+
+Apply these reductions until the residual ordinary factorization has one of:
+\[
+(b,\ell)=(0,\ell\le h),\quad
+(1,\ell\le h),\quad
+(2,\ell\le h-1).
+\]
+Consequently its residual height z=bh+ℓ is at most p, and its residual length b+ℓ is at most h+1. If the whole element has height H=cp+z, then for H=rp+t, 0≤t<p, necessarily c=r when t>0, and c∈{r−1,r} when t=0. Every ordinary factorization therefore has a replacement of length at most
+\[
+\left\lfloor\frac Hp\right\rfloor+h+1.
+\]
+A minimum factorization of length at least three cannot contain a nonordinary atom, by the ray shortening above. Also, any height H≥T+2+η has a factorization of length at most two. Therefore the global maximum minimal factorization length obeys the proved upper bound
+\[
+\boxed{\displaystyle
+\mu\le \left\lfloor\frac{T+1+\eta}{p}\right\rfloor+h+1,
+\qquad
+\eta=\mathbf1_{\,a=1,\ T\bmod p\in\{h-1,2h-1,p-1\}}.
+}
+\]
+This is an upper bound, not an exact formula. The finite enumerations are consistent with it; sharpness and the exact boundary values remain open.
+
 ## What remains open
 
 This establishes the residue spectrum, the complete ordinary tall-atom alphabet for T≥p, the triple-P normalization, and ray shortening for long factorizations (with the exact a=1 residue-zero height exception). It does **not** determine the exact (Δ,μ,c) triple, prove the remaining short-height boundary shortenings, or construct all maximal-gap witnesses. Those are the next proof obligations; formulas from the p≡1 (mod 3) family must not be extrapolated without proof.

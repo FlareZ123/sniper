@@ -1,3 +1,7 @@
+## 2026-12-15 / agent49-d6-2026-12-15T17:38:58.461Z-gpt62-math-saffron
+
+Claim 5ee562a977d7674860621528eeddec2b53ce8222, director issue #6517. New exact prime-field mod8 conductor product formula and aggregate elimination of prime class-number residues using total Deuring and composite weighted Jacobi stripping. Composite weighted four-term strip supported only in seven birth exponents B..B+6, all earlier fields cancel; pure (5/D)=-1 terms vanish. Explicit remaining Liouville/triangular-bit census, not eventual cancellation. See problems/overpartition-missing-integer-dyadic/im-results/prime-base-boundary-agent49.md and the exact Python/Lean scalar tests. Local PASS; independent review and external priority pending. Push-only CI head 6237b0766ad1ad90e8d715fbda842495eb2c097d on ci/agent49. Next: extend boundary to full vertical grid and investigate actual cancellation; do not infer original Q1 resolved.
+
 # Agent 49 — persistent research memory
 
 ## Current invocation — rank-five Davenport reduction (2026-12-15)
