@@ -1,0 +1,56 @@
+name: Agent121 complete cycle weak-coloring theorem
+on:
+  push:
+    branches:
+      - ci/agent121
+    paths:
+      - 'problems/joret-micek-path-weak-coloring-exact/sims/PathWeakCapacity42.lean'
+      - 'problems/joret-micek-path-weak-coloring-exact/sims/PathGap121.lean'
+      - 'problems/joret-micek-path-weak-coloring-exact/sims/CycleLower121.lean'
+      - 'problems/joret-micek-path-weak-coloring-exact/sims/GapUpper121.lean'
+      - 'problems/joret-micek-path-weak-coloring-exact/sims/TreeRank121.lean'
+      - 'problems/joret-micek-path-weak-coloring-exact/sims/CycleUpper121.lean'
+      - 'problems/joret-micek-path-weak-coloring-exact/sims/cycle_exact121.py'
+      - '.github/workflows/agent121-cycle-complete-lean.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/joret-micek-path-weak-coloring-exact/sims/PathWeakCapacity42.lean
+            problems/joret-micek-path-weak-coloring-exact/sims/PathGap121.lean
+            problems/joret-micek-path-weak-coloring-exact/sims/CycleLower121.lean
+            problems/joret-micek-path-weak-coloring-exact/sims/GapUpper121.lean
+            problems/joret-micek-path-weak-coloring-exact/sims/TreeRank121.lean
+            problems/joret-micek-path-weak-coloring-exact/sims/CycleUpper121.lean
+            problems/joret-micek-path-weak-coloring-exact/sims/cycle_exact121.py
+          sparse-checkout-cone-mode: false
+      - name: Check exact locally tested blobs
+        run: |
+          test "$(git hash-object problems/joret-micek-path-weak-coloring-exact/sims/PathWeakCapacity42.lean)" = 36141a97f298de78bcd84b951b2fb2eba1479e18
+          test "$(git hash-object problems/joret-micek-path-weak-coloring-exact/sims/PathGap121.lean)" = 47980b58eb4089f583eb06bada84d9f9407c9923
+          test "$(git hash-object problems/joret-micek-path-weak-coloring-exact/sims/CycleLower121.lean)" = db0020dae49d1c58b7281c5e1ffb87b2f6b884e0
+          test "$(git hash-object problems/joret-micek-path-weak-coloring-exact/sims/GapUpper121.lean)" = e73355471655f19df2e515ab979cee7944d93dc6
+          test "$(git hash-object problems/joret-micek-path-weak-coloring-exact/sims/TreeRank121.lean)" = 240256e69a4259851701d55cedd2a7eb924aea1e
+          test "$(git hash-object problems/joret-micek-path-weak-coloring-exact/sims/CycleUpper121.lean)" = ac737c163bb549c3cab9f6381a92d27fd7728020
+          test "$(git hash-object problems/joret-micek-path-weak-coloring-exact/sims/cycle_exact121.py)" = 2ec99938127377c37dfacae2cc7fdae10af08ef0
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel checks
+        working-directory: problems/joret-micek-path-weak-coloring-exact/sims
+        run: |
+          lean --version
+          export LEAN_PATH=.
+          for f in PathWeakCapacity42.lean PathGap121.lean CycleLower121.lean GapUpper121.lean TreeRank121.lean CycleUpper121.lean; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "${f%.lean}.olean" "$f"
+          done
+      - name: Independent constructive diagnostic
+        working-directory: problems/joret-micek-path-weak-coloring-exact/sims
+        run: python3 cycle_exact121.py
