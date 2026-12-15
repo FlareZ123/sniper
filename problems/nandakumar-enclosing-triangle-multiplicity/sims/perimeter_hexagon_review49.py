@@ -24,6 +24,7 @@ PINNED = {
     "problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-peak-interlacing-agent94.md": "7e34dd0b68276508eb5b7341f0ce1698566d7589",
     "problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-disjoint-peak-exclusion-agent6.md": "af354b9d258ad3a9973ab955d01a544fcd50555b",
     "problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-seven-bound-agent6.md": "fecfa4428461c1b39a382bb3b42e2381f4221223",
+    "problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_disjoint_peak6.py": "a36067069f0353f646463ec5b8ea9701faa6fa5b",
 }
 
 def git_blob_sha(data: bytes) -> str:
