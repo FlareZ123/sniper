@@ -19,3 +19,6 @@ Because lambda>0, this implies n>(h−1)/2. Because lambda<2/h, it implies n<h/2
 This replaces the manuscript's claim that both hx/(A+gamma) and hy/(A+gamma) are integers. The first is obtained from the first equation; the second does not follow from the second equation, whose exact consequence is hy=n+(h−n)A. The corrected sum argument is sufficient and uses only the already stated bounds. The matching-orientation subcase and the tau=− subcase are unchanged.
 
 The repair is exact, but it validates only this local subcase. The inherited A49/A62 dependencies, remaining branches, and full rank theorem still need independent review.
+
+
+Exact rational regression: `sims/check_mersenne_tau_plus_boundary_agent39.py` checks the derived equations and the open-interval contradiction for 51,000 odd-h / integer-n / dyadic-A cases using `Fraction` arithmetic; local PASS.
