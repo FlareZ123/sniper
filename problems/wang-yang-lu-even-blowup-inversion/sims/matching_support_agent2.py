@@ -10,9 +10,11 @@ ROW_PARITY_CUT = r"""
  // a basis of col([Z,U]). Hence every [Z,U] column is constant on pairs;
  // at n=17 the singleton coordinate is zero. This forces the Z-row parity.
  int zcount[16] = {};
+ int ztype[17] = {};
  for (int i=0; i<c.n; ++i) {
    int type = 0;
    for (int bit=0; bit<4; ++bit) if ((c.z[bit]>>i)&1) type |= 1<<bit;
+   ztype[i] = type;
    ++zcount[type];
  }
  int odd_mask = 0;
@@ -27,18 +29,20 @@ ROW_PARITY_CUT = r"""
    if (__builtin_popcount((unsigned)(odd_mask^shifted)) <= 2*singleton_count)
      seven_pair_parity = true;
  }
- // If eight edges are impossible, cap at seven. If the one-dimensional
- // quotient argument for seven edges also fails, cap at six.
  int edge_bound = 8;
  if (!max_pair_parity) edge_bound = 7;
  if (!seven_pair_parity) edge_bound = 6;
+ vector<int> edge_vars;
+ int constant_edges = 0;
+ struct PairEdgeInfo { int i, j, var, difference; };
+ vector<PairEdgeInfo> pair_edges;
+ for (int i=0; i<c.n; ++i) for (int j=i+1; j<c.n; ++j) {
+   int v = member[i][j];
+   if (v == -1) ++constant_edges;
+   else edge_vars.push_back(v);
+   pair_edges.push_back({i, j, v, ztype[i]^ztype[j]});
+ }
  if (edge_bound < 8) {
-   vector<int> edge_vars;
-   int constant_edges = 0;
-   for (int i=0; i<c.n; ++i) for (int j=i+1; j<c.n; ++j) {
-     if (member[i][j] == -1) ++constant_edges;
-     else edge_vars.push_back(member[i][j]);
-   }
    int bound = edge_bound - constant_edges;
    if (bound < 0) s.clause({});
    else if (bound == 0) {
@@ -62,6 +66,43 @@ ROW_PARITY_CUT = r"""
      for (int i=1; i<count; ++i)
        if (seq[i-1][bound]) s.clause({-edge_vars[i], -seq[i-1][bound]});
    }
+ }
+ // In a seven-edge matching, W=span(pair-sums) has codimension one in
+ // col([Z,U]). Therefore all paired Z-row differences lie in {0,c} for
+ // one common c. Distinct nonzero differences cannot both be selected.
+ if (edge_bound >= 7) {
+   int m7 = s.var();
+   int need = 7 - constant_edges;
+   int count = (int)edge_vars.size();
+   if (need <= 0) s.clause({m7});
+   else if (need > count) s.clause({-m7});
+   else {
+     vector<vector<int>> seq(count, vector<int>(need+1, 0));
+     for (int i=0; i<count; ++i) {
+       int upto = min(need, i+1);
+       for (int j=1; j<=upto; ++j) {
+         seq[i][j] = s.var();
+         if (j == 1) {
+           s.clause({-edge_vars[i], seq[i][j]});
+           if (i > 0 && seq[i-1][j]) s.clause({-seq[i-1][j], seq[i][j]});
+         } else {
+           if (i > 0 && seq[i-1][j]) s.clause({-seq[i-1][j], seq[i][j]});
+           if (i > 0 && seq[i-1][j-1]) s.clause({-edge_vars[i], -seq[i-1][j-1], seq[i][j]});
+         }
+       }
+     }
+     s.clause({-seq[count-1][need], m7});
+   }
+   for (int a=0; a<(int)pair_edges.size(); ++a)
+     for (int b=a+1; b<(int)pair_edges.size(); ++b) {
+       const auto &x = pair_edges[a], &y = pair_edges[b];
+       if (x.difference && y.difference && x.difference != y.difference) {
+         vector<int> cl{-m7};
+         if (x.var != -1) cl.push_back(-x.var);
+         if (y.var != -1) cl.push_back(-y.var);
+         s.clause(cl);
+       }
+     }
  }
 """
 
