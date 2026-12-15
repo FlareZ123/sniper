@@ -6,6 +6,7 @@ on:
       - ci/agent16
     paths:
       - problems/square-chord-half-area-avoidance/lean/HalfParameter.lean
+      - problems/square-chord-half-area-avoidance/lean/AdjacentInversion.lean
       - .github/workflows/agent16-one-far-lean.yml
 
 jobs:
