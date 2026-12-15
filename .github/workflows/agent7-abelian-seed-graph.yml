@@ -1,0 +1,21 @@
+name: Agent 7 q7 first-exit matching certificate
+on:
+  push:
+    branches:
+      - ci/agent7
+    paths:
+      - '.github/workflows/agent7-abelian-seed-graph.yml'
+      - 'problems/online-abelian-thue-game/sims/seed_graph33.cpp'
+      - 'problems/online-abelian-thue-game/sims/verify_seed_graph33.py'
+      - 'scripts/test_agent7_abelian_seed_graph.sh'
+permissions:
+  contents: read
+jobs:
+  q7-first-exit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out exact tested revision
+        uses: actions/checkout@v4
+      - name: Compile generator and independently verify the best matching-refined certificate
+        run: bash scripts/test_agent7_abelian_seed_graph.sh
