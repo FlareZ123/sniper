@@ -64,7 +64,7 @@ For a finite list (U=(U_1,ldots,U_m)), put (P_1(U)=prod_i(U_i-1)), (P_d(U)=prod_
 Q_C(d;arnothing)=C,qquad
 Q_C(d;U_1::U')=(U_1-1)Q_C(d;U')+(C-1)P_d(U').
 ]
-Lean proves in every commutative ring
+Lean 4.36.0-rc2 proves in every commutative ring
 [
 (Cd-1)P_1(U)-(C-1)P_d(U)=(d-1)Q_C(d;U).
 ]
@@ -73,7 +73,7 @@ No inverse or cancellation of (d-1) is used, so the identity remains valid when 
 Q_C(d;U)=sum_{j=0}^{m}(-1)^j
 left(C+(1-C)sum_{r=0}^{j-1}d^right)e_{m-j}(U)
 ]
-was checked by exact integer arithmetic for (0le mle9), with several signed integer choices of (C,d). This extends the fixed three-, four-, and five-prefix checks to arbitrary finite prefix length. Lean source: `sims/ForestReverseGeneral79.lean`; exact arithmetic harness: `sims/verify_reverse_norm79.py`.
+was checked by exact integer arithmetic for (0le mle9), with several signed integer choices of (C,d). This extends the fixed three-, four-, and five-prefix checks to arbitrary finite prefix length. The theorem's `#print axioms` output is `[propext, Classical.choice, Quot.sound]` (standard Lean foundations); there is no `sorry` or project-specific axiom. Lean source: `sims/ForestReverseGeneral79.lean`; exact arithmetic harness: `sims/verify_reverse_norm79.py`.
 
 ## Remaining obligations and next work
 
