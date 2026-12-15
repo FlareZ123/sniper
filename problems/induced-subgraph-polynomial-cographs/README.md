@@ -11,7 +11,7 @@ where e(G[S]) is the number of edges induced by S. The target is
 P_G=P_H,\quad G,H\text{ cographs}\quad\Longrightarrow\quad G\cong H.
 \]
 
-Soham Samanta explicitly asks this question in *Kromatic Symmetric Functions and Cographs*, §9.5 (September 2026 preprint), and states that it is unknown. The source establishes injectivity through order 12 by exact enumeration. This is stronger than cograph Kromatic-symmetric-function reconstruction: the KSF determines P_G, so P_G-injectivity would imply that conjecture, but a P_G collision need not imply a KSF collision.
+Soham Samanta explicitly asks this question in *Kromatic Symmetric Functions and Cographs*, §9.5 (September 2026 preprint), and states that it is unknown. The source establishes injectivity through order 12 by exact enumeration. This repository independently extends the exact census through order 13. This is stronger than cograph Kromatic-symmetric-function reconstruction: the KSF determines P_G, so P_G-injectivity would imply that conjecture, but a P_G collision need not imply a KSF collision.
 
 ## Source and open-status evidence
 
@@ -56,3 +56,8 @@ The distinct connected cograph G=K_1 join (K_1 disjoint-union K_3) has
 P_G(u,v)=(1+uv)(1+5u+3u^2+2u^2v+u^2v^2-uv+u^3v^2+3u^3v^3+u^4v^6).
 \]
 Thus the same irreducible factor 1+uv occurs in two nonisomorphic connected cographs. This is not a collision P_G=P_H; it falsifies the naive irreducibility/pairwise-coprimality route and motivates studying full irreducible-factor multisets or stronger coefficient fingerprints. The factorizations were checked by exact symbolic expansion.
+
+
+## Order-13 extension (2026-12-15)
+
+The exact recurrence was optimized to avoid caching every order-13 polynomial. It generates 137,908 canonical cotrees, computes each P_G from already-cached lower-order child polynomials, and compares SHA-256 lookup keys with exact coefficient-array equality on every key match. It found no repeated P_G at order 13. The count 137,908 independently matches Jones, Protti, and Del-Vecchio's published unlabeled-cograph enumeration table (arXiv:1612.05827, Table 1). The source problem's finite evidence is therefore extended from 12 to 13 vertices. No inference to arbitrary order is made.
