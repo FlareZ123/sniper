@@ -1,0 +1,17 @@
+name: Agent71 joint near-one exact diagnostics
+on:
+  push:
+    branches: ['ci/agent71']
+    paths:
+      - 'problems/sparse-grouping-ternary/sims/check_joint_near_one71.py'
+      - 'problems/sparse-grouping-ternary/im-results/joint-near-one-transition-agent71.md'
+      - '.github/workflows/agent71-joint-near-one.yml'
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/sparse-grouping-ternary/sims/check_joint_near_one71.py
