@@ -55,6 +55,32 @@ theorem root_matching_charge_witness :
     (beta oddBranch + beta evenBranch) % 2 = 1 := by
   decide
 
+/-- The support is a 4-cycle and a triangle sharing only r=0. -/
+def supportEdges : List (Nat × Nat) :=
+  [(0,1), (1,2), (2,3), (0,3), (0,4), (0,5), (4,5)]
+
+def bags : List (List Nat) := [[0,1,2], [0,2,3], [0,4,5]]
+
+def bagContains (i v : Nat) : Prop := v ∈ (bags.getD i [])
+
+def bagIndices (v : Nat) : List Nat :=
+  (List.range 3).filter (fun i => decide (bagContains i v))
+
+def covered (e : Nat × Nat) : Prop :=
+  ∃ i ∈ List.range 3, e.1 ∈ (bags.getD i []) ∧ e.2 ∈ (bags.getD i [])
+
+def connectedStar (xs : List Nat) : Prop :=
+  ∀ i ∈ xs, ∀ j ∈ xs, i = j ∨ i = 0 ∨ j = 0
+
+theorem support_edges_covered : ∀ e ∈ supportEdges, covered e := by
+  decide
+
+theorem bag_running_intersection : ∀ v < 6, connectedStar (bagIndices v) := by
+  decide
+
+theorem bag_width_two : ∀ i ∈ List.range 3, (bags.getD i []).length ≤ 3 := by
+  decide
+
 theorem root_matching_edges_are_disjoint :
     (0 : Nat) ≠ 4 ∧ 0 ≠ 5 ∧ 3 ≠ 4 ∧ 3 ≠ 5 := by
   decide
