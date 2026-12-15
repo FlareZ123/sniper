@@ -1,0 +1,34 @@
+name: Agent65 CPDB11 literal determinant and pole
+on:
+  push:
+    branches: [ci/agent65]
+    paths:
+      - 'problems/bohemian-hollow-height/sims/CPDB11Agent65.lean'
+      - '.github/workflows/agent65-cpdb11-review.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/bohemian-hollow-height/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Verify exact source and replay the kernel
+        working-directory: problems/bohemian-hollow-height/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object CPDB11Agent65.lean)" = c7386c37cc44c3c34aefe9bd6f7f325e3a8fbe6f
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o CPDB11Agent65.olean CPDB11Agent65.lean | tee axioms.txt
+          for theorem in witness_in_family exact_characteristic original_counterexample Growth.exact_pole_inside_unit_evaluation Growth.pole_rate_strictly_exceeds_2143_1000; do
+            grep -Fx "'CPDB11Agent65.$theorem' does not depend on any axioms" axioms.txt
+          done
+          LEAN_PATH=. leanchecker --verbose CPDB11Agent65
