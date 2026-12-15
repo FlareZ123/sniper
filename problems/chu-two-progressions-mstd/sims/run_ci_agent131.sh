@@ -10,3 +10,4 @@ trap 'rm -f "$binary"' EXIT
 g++ -O3 -std=c++17 "$problem/sims/replay_agent131.cpp" -o "$binary"
 "$binary" 12 18
 lean "$problem/sims/ChuTwoAP131.lean"
+lean "$problem/sims/ChuTwoAPAgent38.lean"
