@@ -37,3 +37,14 @@ print("six-term direct formula checks:", checked)
 print("exhaustive period minimum:", best)
 print("negative exact period witnesses:", counterexamples)
 print("Scope: only gcd(a,d)=1, 1<=a,d<=10, and periods <=100000; not a universal theorem.")
+
+# A near-extremal six-term profile found by CRT coordinate descent; this is
+# an exact evaluation, not a counterexample (the first difference is +2).
+a, d, k, h = 32, 65, 6, 144324867649
+C = ap_terms(a, d, k)
+A = [a + i*d for i in range(k)]
+assert (ap_card(C, h), ap_card(C, h+1)) == (4285885890268, 4285885890270)
+period = lcm(*A)
+assert period == 495795305376
+assert ap_delta(C, h + period) == 2
+print("exact near-extremal six-term profile:", A, h, period, "+2")
