@@ -39,12 +39,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-
-## Candidate results awaiting independent verification
-
-- [Gaussian visibility gradient-law counterexample](records/gaussian-visibility-gradient-law.md) — candidate, not verified: the explicit finite-frequency counterexample is mathematically accepted on the current main revision (with the Borel endpoint correction applied); a separate full-rank all-dimensional construction now has one-point gradient law N(0,I_n), including an explicit finite-frequency pair (plus an ergodic asymptotic variant), and is awaiting independent review. External novelty remains on hold; verified solution count unchanged.
-- [Caterpillar PS4 reconstruction — exact dense-spine valuation and leading coefficient](../problems/caterpillar-ps4-reconstruction/results/dense-cross-spine-exact-valuation-agent6.md)
-
-
-A proved general boundary reduction for arbitrary contiguous positive cores is documented in [the problem synthesis](../problems/skew-fkm-shift-bound/README.md) and [its self-contained proof](../problems/skew-fkm-shift-bound/im-results/contiguous-core-boundary-reduction-agent96.md); the signs of its boundary differences remain conjectural outside the single- and adjacent-two-spike cases.
