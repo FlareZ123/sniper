@@ -1,0 +1,22 @@
+name: Agent106 joint square sieve regression
+on:
+  push:
+    branches: [ci/agent106]
+    paths:
+      - '.github/workflows/agent106-joint-square-sieve.yml'
+      - 'problems/consecutive-prime-block-determinants/sims/test_joint_square_sieve106.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/consecutive-prime-block-determinants/sims/test_joint_square_sieve106.py
+      - name: Exact finite-field identities and trace diagnostics
+        run: python3 'problems/consecutive-prime-block-determinants/sims/test_joint_square_sieve106.py'
