@@ -1,0 +1,29 @@
+name: Agent 72 exact basic rank-five matrix bound
+on:
+  push:
+    branches:
+      - ci/agent72
+    paths:
+      - '.github/workflows/agent72-basic-rank-five.yml'
+      - 'problems/basic-rank-five-square/sims/rank5.cpp'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/basic-rank-five-square/sims/rank5.cpp
+          sparse-checkout-cone-mode: false
+      - name: Check frozen source
+        run: test "$(git rev-parse HEAD:problems/basic-rank-five-square/sims/rank5.cpp)" = "ec67768b51e4649f18f8c8b04c4f43bbc1315dae"
+      - name: Compile and run both exhaustive checks and independent generation
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -std=c++17 -O3 -Wall -Wextra "problems/basic-rank-five-square/sims/rank5.cpp" -o "$RUNNER_TEMP/rank5"
+          "$RUNNER_TEMP/rank5" --audit
