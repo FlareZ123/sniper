@@ -5,7 +5,9 @@ on:
     branches:
       - 'ci/agent3'
     paths:
+      - '.github/actions/setup-pinned-lean/action.yml'
       - '.github/workflows/agent3-thue-mahler-reduction.yml'
+      - 'problems/awan-sumset-popularity/sims/ThueMahlerReduction3.lean'
       - 'problems/awan-sumset-popularity/sims/thue_mahler_reduction_agent3.py'
 
 permissions:
@@ -19,5 +21,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Check divisibility, prime-support and normalization identities
+      - name: Install pinned Lean toolchain
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check divisibility reduction
+        run: lean --error=hasSorry -DwarningAsError=true problems/awan-sumset-popularity/sims/ThueMahlerReduction3.lean
+      - name: Run finite exact arithmetic regressions
         run: python3 problems/awan-sumset-popularity/sims/thue_mahler_reduction_agent3.py
