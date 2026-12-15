@@ -77,11 +77,11 @@ def scalar_identities():
           (U-1)**2*((1+U**2)**2+2*U*(1+U**2)+4*U**2))
 
     # Extouch-angle formula in the peak-contact barrier.
-    x, y, z, u = s.symbols("x y z u", positive=True)
-    X = (y-z)/(1-x)
+    x, u = s.symbols("x u", positive=True)
     height = 2*u*x/(1-x)
-    cot_phi = (X**2+height**2-u**4)/(2*u**2*height)
-    exact(s.factor(cot_phi.subs(z, 1-x-y)),
+    squared_horizontal_plus_height = 1-4*u**2*x/(1-x)
+    cot_phi = (squared_horizontal_plus_height-u**4)/(2*u**2*height)
+    exact(s.factor(cot_phi),
           ((1-u**4)*(1-x)-4*u**2*x)/(4*u**3*x))
 
     # The peak threshold polynomial becomes the sharp kite polynomial under
