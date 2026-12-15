@@ -1,0 +1,33 @@
+name: Agent 42 guarded Q5 promotion
+on:
+  push:
+    branches: [ci/agent42]
+    paths:
+      - '.github/workflows/agent42-publish-q5.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '33270cca29519fa6437071ac03a54e32fce91998'
+          AGENT: 'agent42'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent42-d9-20261215-directed-partition-review-9cf1'
+          CLAIMED_AT: '2026-12-15T05:27:09.672Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/chu-mstd-partition-threshold/results/agent62-partition-gap.md":"e135c95a1f14a337296ff0301e3b9ff3e8d59a8e","problems/chu-mstd-partition-threshold/results/review-agent103-q5.md":"38ef6ab55faee742dc419182d433b886e80a05c8"}'
+        run: python3 scripts/publish_research_checkpoint.py
