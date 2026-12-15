@@ -63,6 +63,27 @@ In H, vertex 5 dominates all others. The other five vertices have scores (1,2,2,
 
 In the transitive sum J->H->H, U5 cannot span blocks because it is strongly connected (cycle 0->2->3->4->1->0). Alpha is 1+5+5=11. The union of the singleton J and the two bad four-sets is a frozen nine-set by the transitive-sum criterion. A distinct nine-set is the union of the transitive five-set in the first H and the bad four-set in the second. Hence the exact witness is correct. Its host is not strong, and the general SCC theorem already explains why TS_9 is not strong; the more specific frozen state is its useful contribution. The new strongly connected family in Section 5 addresses the stronger host condition. No original-solution count increment.
 
-## 7. Evidence and limits
+## 7. Closed threshold for all submaximum ranks and equality classification
+
+For a strong one-apex host, write N=m-2 and u=w_2...w_(m-1). The strong submaximum ranks are exactly 0<=k<=L_*+1 (with k<m). If u is monotone, L_*=N. Otherwise write uniquely
+
+u = 1^a v 0^b,
+
+where a and b are the lengths of its initial ones run and terminal zeros run, and v starts 0 and ends 1. Let c and e be the lengths of the initial zeros run and terminal ones run of v. Write O,Z for its numbers of ones and zeros, and Z_t for the number of zeros strictly after its t-th one (1<=t<=O). Then the exact formula is
+
+d_* = min(O,Z,min_{1<=t<=O}(t+Z_t)),
+L_* = min(a+c, b+e, a+b+d_*).
+
+A single scan calculates every quantity. The remaining maximum rank k=m is handled separately by the theorem in Section 1.
+
+Proof. A prefix of u of length l is monotone precisely when l<=a+c, and a suffix precisely when l<=b+e. Under these restrictions their numbers of ones are r_L=min(l,a), r_R=max(0,l-b). If l<=a+b then r_R<=r_L, and for every r between them the initial a ones and terminal b zeros alone supply a monotone subsequence of length l. If l>a+b, put d=l-a-b. Then r_L=a, r_R=a+d. For r=a+t with 0<=t<=d, a monotone choice is possible iff v contains a monotone subsequence with t ones and d-t zeros. Necessity follows because at most a selected ones can be outside v and at most b selected zeros outside v; delete excess selected ones/zeros inside v. Sufficiency follows by adjoining all initial ones and terminal zeros. Such a subsequence exists for all t=0,...,d iff d<=O,Z and d<=t+Z_t for 1<=t<=O. Indeed the earliest t ones are optimal for leaving zeros after them, and if t>=d the inequality is automatic. This gives exactly the formula. Thus strong submaximum ranks are an initial interval, not merely a collection of individually decidable ranks.
+
+**Exact frozen-state census for a strong one-apex host.** At any 1<=k<=m, the only possible ordinary frozen state is the terminal k-subset of A (otherwise an A-slide forward is possible). It is frozen iff its length-k suffix word has a zero followed by at least two ones, by the local word test (w_m=1 excludes the all-zero case). A frozen state containing z must have every zero of w occupied, since otherwise z can slide into a vacant zero. Because w_1=0, its selected A-vertices then consist exactly of all zeros; no selected one is compatible with a_1. It is therefore a candidate only if the total number of zeros is k-1. If this number is one, slide the occupied a_1 into any one. If it is at least two, a legal move replacing a zero by a one exists exactly when there is a one strictly between the first two zeros: one must remove the first zero, and the new one must precede every remaining zero, while its index must increase. This is equivalent to w_2=1. Hence the z-state is frozen precisely when the total number of zeros is k-1>=2 and w starts 00. This proves there are at most two frozen states in a strong one-apex host, with both enumerated by the test. The analogous indegree-zero census follows by reversing the word and complementing its bits.
+
+**All minimum-order equality cases.** For k>=3, a strongly connected tournament of the minimum order k+2 with a frozen submaximum k-set necessarily has alpha=k+1, hence is a strong one-apex host with m=k+1. Conversely such a host has a frozen k-set iff its middle word u is nonmonotone, equivalently w has subsequence 0011. In fact at this rank l=m-2 and the theorem says TS_k is strong iff u is monotone. When u is nonmonotone, the terminal ordinary k-set has a zero followed by two ones (the second supplied by w_m=1) and is frozen. It is the only ordinary frozen state. The preceding census gives exactly one additional frozen state iff w has exactly two ones and starts 00. This characterizes equality cases without choosing a unique deletion vertex: for any such presentation the property is equivalent to the test. All are U5-free by Section 1.
+
+The closed threshold was cross-checked against the original criterion on every middle binary word of lengths 0..15 and every submaximum rank (65,535 words). This is a finite regression, not the proof.
+
+## 8. Evidence and limits
 
 The independent checker `../sims/near_transitive56.py` enumerates all binary words of lengths 1..9, all feasible ranks, literally enumerates the directed triangles and all legal swaps, and performs forward/reverse reachability. Local execution: PASS, 1,022 words, 9,270 feasible ranks, 462,700 literal states. Initial independent exploratory enumeration also agreed for strong words through m=11. These finite checks supplement the infinite proof, not replace it. The source paper's special G(n,r) criterion and D4-free classes are separate; an external priority review of this subclass theorem is still needed. The unrestricted U5-free characterization remains open, especially the prime kernels with more than one vertex outside every transitive set and their substitution ports.
