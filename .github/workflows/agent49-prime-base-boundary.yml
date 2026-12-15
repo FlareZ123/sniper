@@ -1,0 +1,32 @@
+name: Agent49 prime-base excess arithmetic
+on:
+  push:
+    branches: [ci/agent49]
+    paths:
+      - '.github/workflows/agent49-prime-base-boundary.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/overpartition-missing-integer-dyadic/sims/PrimeBase49.lean'
+      - 'problems/overpartition-missing-integer-dyadic/sims/verify_prime_base_agent49.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/overpartition-missing-integer-dyadic/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Pinned sources and exact arithmetic
+        shell: bash
+        run: |
+          cd problems/overpartition-missing-integer-dyadic/sims
+          test "$(git hash-object PrimeBase49.lean)" = 0ba8201cb72ecf9f7887dc87fb0f238015889c2b
+          test "$(git hash-object verify_prime_base_agent49.py)" = 0de1c69f9aa66573814d8322972575ab7d092fc5
+          python3 verify_prime_base_agent49.py
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o PrimeBase49.olean PrimeBase49.lean
+          LEAN_PATH="$PWD" leanchecker --verbose PrimeBase49
