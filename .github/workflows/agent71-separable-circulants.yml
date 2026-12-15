@@ -1,0 +1,33 @@
+name: Agent71 separable circulant classification
+on:
+  push:
+    branches: [ci/agent71]
+    paths:
+      - '.github/workflows/agent71-separable-circulants.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/fooling-set-circulant-rank/sims/SeparableCirculants71.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/fooling-set-circulant-rank/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean elaboration, axiom audit and independent kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '03573d2ef29510ca2e1c3a4f09c2f8aa0a1ef527d0cb0e5072c34880ef8369bc  problems/fooling-set-circulant-rank/sims/SeparableCirculants71.lean' | sha256sum -c
+          work="$(mktemp -d)"
+          cp 'problems/fooling-set-circulant-rank/sims/SeparableCirculants71.lean' "$work/SeparableCirculants71.lean"
+          cd "$work"
+          lean --trust=0 -o SeparableCirculants71.olean SeparableCirculants71.lean | tee axioms.txt
+          python3 -c 'import re; t=open("axioms.txt").read(); a=re.findall(r"depends on axioms: \[([^\]]*)\]",t); assert len(a)==5; assert all(set(s.split(", ")) <= {"propext","Classical.choice","Quot.sound"} for s in a); print("AXIOM AUDIT PASS")'
+          LEAN_PATH="$PWD" leanchecker --verbose SeparableCirculants71
