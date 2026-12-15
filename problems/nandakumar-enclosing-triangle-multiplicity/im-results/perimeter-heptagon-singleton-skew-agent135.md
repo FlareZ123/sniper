@@ -113,11 +113,21 @@ For 0<a<=47/128 the symmetric endpoint dominates the stability-boundary endpoint
 
     m_s>=a/3=(m/2)(1-m^2/3)>=47m/96.
 
-The monotone symmetric height formula gives
-S(a)^2 >= 4*(47/96)^3*m^3/(9/8)^2 = (103823/279936)m^3.
-At D=4 write x=v_b^2<=m. Then u_b^2=3-m^2-x>=43/16, so x=m^2/u_b^2<=1/43. In particular u_b^2>=3-1/16-1/43>29/10. Hence
-B(a)^2 <=4*m^4/u_b^2 < (40/29)m^4 <= (10/29)m^3.
-The exact rational comparison 103823/279936>10/29 establishes the assertion. This lets the central checker use the explicit radical m_s=2a/[3-a+sqrt((3-a)^2-4a)] directly throughout the small-deficit region, without solving either the skew cubic or the D=4 endpoint equation.
+For the denominator in S(a), the valid uniform upper bound is m_s<3/20: f is strictly increasing and
+f(3/20)=171/460>47/128, with exact difference 171/460-47/128=67/14720. Thus 1+m_s<23/20, and
+
+    S(a)^2 = 4*m_s^3/(1+m_s)^2
+            >= 4*(47*m/96)^3/(23/20)^2
+            = (2595575/7312896)*m^3
+            > (10/29)*m^3.
+
+(The previously displayed 9/8 denominator was too small: at m=1/4 the symmetric root is (337-sqrt(89505))/256>1/8.) At D=4 write x=v_b^2<=m. Then u_b^2=3-m^2-x>=43/16, so x=m^2/u_b^2<=1/43. In particular u_b^2>=3-1/16-1/43>29/10. Hence
+
+    B(a)^2 <=4*m^4/u_b^2 < (40/29)*m^4 <=(10/29)*m^3.
+
+The exact rational comparison
+2595575/7312896-10/29=2142715/212073984>0
+establishes the assertion. This lets the central checker use the explicit radical m_s=2a/[3-a+sqrt((3-a)^2-4a)] directly throughout the small-deficit region, without solving either the skew cubic or the D=4 endpoint equation.
 
 
 ### Revised central checker and replay
