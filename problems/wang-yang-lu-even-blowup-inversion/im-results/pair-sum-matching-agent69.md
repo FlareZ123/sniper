@@ -19,7 +19,7 @@ which span \(\operatorname{Sym}_2(\mathbb F_2)\). Choose diagonal coefficients \
 |\,\{i,j,k\}\setminus E\,|+\operatorname{rank}(B_{R}+\operatorname{diag}(E))
 \le r+3-2\dim W=r-1,
 \]
-contradicting minimum rank. Thus no two weight-two support vectors in \(\operatorname{col}(B)\) can overlap.
+contradicting \(\rho(T)=r\). Thus no two weight-two support vectors in \(\operatorname{col}(B)\) can overlap.
 
 This argument is the general all-order proof; the finite computation and Lean lemma below check its local cancellation algebra, not the full rank theorem.
 
