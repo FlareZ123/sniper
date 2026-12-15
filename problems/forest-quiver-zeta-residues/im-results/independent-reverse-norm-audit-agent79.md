@@ -75,6 +75,18 @@ left(C+(1-C)sum_{r=0}^{j-1}d^right)e_{m-j}(U)
 ]
 was checked by exact integer arithmetic for (0le mle9), with several signed integer choices of (C,d). This extends the fixed three-, four-, and five-prefix checks to arbitrary finite prefix length. The theorem's `#print axioms` output is `[propext, Classical.choice, Quot.sound]` (standard Lean foundations); there is no `sorry` or project-specific axiom. Lean source: `sims/ForestReverseGeneral79.lean`; exact arithmetic harness: `sims/verify_reverse_norm79.py`.
 
+## Fine-face and denominator-isolation applicability
+
+The A75 parameter substitution matches the A54 fine-face hypotheses: (M=1089), (n=2), (L=5), total leaf mass (S=363), two maximum leaves of mass (121), three lighter leaves of total mass (121), and internal mass (726). Under A54's stated rank-one boundary and strip premises, its fine-face classification gives (P=5) or (6) positive internal blocks. In the (P=5) case both maximum leaves are singleton positive blocks and (D_{242}=4); in the (P=6) case all six stripped masses are (121). The A54 face/hull lemmas themselves remain dependencies; this check is of their hypotheses and consequences in the A75 specialization, not a new proof of those lemmas.
+
+The geometric refinement for a maximum leaf of weight (121) uses the *minimality* of the (c(J)=5) complement mass. Since there are five leaves and five complement components, each component contains exactly one leaf. If two components had internal vertices, absorb the internal vertices of one component into (J), leaving its leaf as a singleton; this preserves connectedness and the five-component count while strictly reducing complement mass. Thus a minimal complement has one nontrivial component (P_i) and four singleton leaves. The connected one-leaf component (P_i) is a path: a branch in a finite tree would create another leaf. Since (J) and (P_i) are connected subtrees, they meet along exactly one edge, at the attachment end (v_0). Consequently the source block at the maximum-leaf end cannot extend off the suffix path: its only directions are toward (v_0) and toward its unique maximum leaf. If it does not contain (v_0), it cannot lie on the bad-zero hull. A54's (P=5) face requires all five internal positive blocks on that hull, so the source block must contain (v_0); the two endpoint stripped masses are each at most (121), giving (A\le242). This supplies the missing geometric justification for the A75 maximum-leaf refinement.
+
+The A68 isolation bounds also specialize cleanly. For a proper connected ideal (J), write (E(J)=w(J)+M(1-c(J))). If (c(J)\le4), then (|E(J)|<3M=3267<K). If (c(J)=5) and the complement has mass (W), then (E(J)=-(3M+W)), with (363\le W\le1088). Since
+[
+3630=3M+S<K=3630+A\le4114<4356=4M<2K,
+]
+the only possible nonzero multiple of (K) is (E(J)=-K), exactly when (W=S+A). Thus the K-divisible connected-ideal denominators are precisely the minimal-suffix family; all other proper-ideal denominators are nonmultiples of (K). The remaining unit step is the primitive-lift argument over every prime-power coefficient ring, not the finite-field diagnostics alone.
+
 ## Remaining obligations and next work
 
 1. Reproduce the previously untested adjacent short-arm masses (A=113) and (116le Ale121). The exact lookup and sparse replay are wired into `sims/verify_adjacent_gaps79.sh`; no exclusion is claimed until the matching Actions run completes successfully.
