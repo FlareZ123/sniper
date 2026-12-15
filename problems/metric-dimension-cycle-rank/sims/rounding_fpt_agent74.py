@@ -69,20 +69,62 @@ def build_csp(adj,root,gate,cotree):
   clauses.add(tuple(sorted((owner[v],v) for v in D)))
  return free,tuple(sorted(clauses)),(h,dist,sorted(cotree))
 
-def solve(domains,clauses,all_solutions=False):
- domains=tuple(tuple(d) for d in domains)
- clauses=tuple(tuple(sorted(c.items() if isinstance(c,dict) else c)) for c in clauses)
- k=len(domains);degree=[sum(any(i==j for j,_ in c) for c in clauses) for i in range(k)]
- order=sorted(range(k),key=lambda i:(-degree[i],len(domains[i]),i));a=[None]*k;solutions=[]
- def visit(depth):
-  if any(all(a[i]==v for i,v in c) for c in clauses):return
-  if depth==k:solutions.append(tuple(a));return
-  i=order[depth]
-  for v in domains[i]:
-   a[i]=v;visit(depth+1);a[i]=None
-   if solutions and not all_solutions:return
- visit(0)
- return solutions if all_solutions else (solutions[0] if solutions else None)
+def solve(domains, clauses, all_solutions=False):
+    domains = tuple(tuple(d) for d in domains)
+    clauses = tuple(tuple(sorted(c.items() if isinstance(c, dict) else c)) for c in clauses)
+    k = len(domains)
+    assert all(len({i for i, _ in c}) == len(c) and
+               all(0 <= i < k and v in domains[i] for i, v in c) for c in clauses)
+    degree = [sum(any(i == j for j, _ in c) for c in clauses) for i in range(k)]
+    solutions = []
+
+    def propagate(seed):
+        assignment = dict(seed)
+        while True:
+            forbidden = [set() for _ in range(k)]
+            for clause in clauses:
+                pending, mismatch = [], False
+                for i, value in clause:
+                    if i in assignment:
+                        if assignment[i] != value:
+                            mismatch = True
+                            break
+                    else:
+                        pending.append((i, value))
+                if mismatch:
+                    continue
+                if not pending:
+                    return None
+                if len(pending) == 1:
+                    forbidden[pending[0][0]].add(pending[0][1])
+            allowed = {i: [v for v in domains[i] if v not in forbidden[i]]
+                       for i in range(k) if i not in assignment}
+            if any(not values for values in allowed.values()):
+                return None
+            forced = [(i, values[0]) for i, values in allowed.items() if len(values) == 1]
+            if not forced:
+                return assignment, allowed
+            for i, value in forced:
+                assignment[i] = value
+
+    def visit(seed):
+        state = propagate(seed)
+        if state is None:
+            return
+        assignment, allowed = state
+        if len(assignment) == k:
+            solutions.append(tuple(assignment[i] for i in range(k)))
+            return
+        i = min(allowed, key=lambda j: (len(allowed[j]), -degree[j], j))
+        for value in allowed[i]:
+            child = dict(assignment)
+            child[i] = value
+            visit(child)
+            if solutions and not all_solutions:
+                return
+
+    visit({})
+    return solutions if all_solutions else (solutions[0] if solutions else None)
 
 def resolving(adj,root,gate,cotree,holes):
  h=bfs(adj,root)[0];marks=({root,gate}|{v for e in cotree for v in e})-set(holes)
