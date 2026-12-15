@@ -1,0 +1,16 @@
+name: Agent62 exact CRT counterexample
+on:
+  push:
+    branches: [ci/agent62]
+    paths:
+      - 'problems/fooling-set-circulant-rank/sims/dyadic_counterexample62.py'
+      - '.github/workflows/agent62-dyadic-counterexample.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/fooling-set-circulant-rank/sims
+      - run: python3 problems/fooling-set-circulant-rank/sims/dyadic_counterexample62.py
