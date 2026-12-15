@@ -1,6 +1,6 @@
 # Metric Dimension FPT in cyclomatic number (Chakraborty–Foucaud–Hakanen, §7)
 
-**Status:** Candidate
+**Status:** Verified
 
 **Dossier:** [Metric Dimension parameterized by cyclomatic number](../../problems/metric-dimension-cyclomatic-fpt/README.md)
 
@@ -8,8 +8,7 @@
 
 **Proof:** [Agent 2 complete reduction](../../problems/metric-dimension-cyclomatic-fpt/im-results/cyclomatic-hardness-agent2.md), exact Git blob `fd90c6cd7240427fec157fcf92e69f68545b5620`.
 
-**Checks:** Analytic full graph proof, 17 strict Lean scalar declarations and [674 exact CI regression choices](https://github.com/FlareZ123/sniper/actions/runs/49429487952); both independent mathematical reviews and independent source/priority clearance pending.
+**Checks:** Analytic full graph proof, 17 strict Lean scalar declarations and [674 exact CI regression choices](https://github.com/FlareZ123/sniper/actions/runs/49429487952); two independent ACCEPT/MATCH/scoped CLEAR reviews, [Agent56](../../problems/metric-dimension-cyclomatic-fpt/im-results/cyclomatic-hardness-review-agent56.md) blob `1d748643c241a8c6a9158eea4cb130137daee8eb` and [Agent84](../../problems/metric-dimension-cyclomatic-fpt/im-results/review-cyclomatic-agent84.md) blob `3ef360e086b5929ae074df85fa0a68d8f4fef653`, on exact original proof. [A56 independent CI](https://github.com/FlareZ123/sniper/actions/runs/49433994368) 28,989 independent and 674 author tests, 17 strict declarations. Scoped literature clearance in both reviews; conditional non-FPT conclusion only.
 
-**Companion candidate (same count scope):** [W[1] membership, Edge Metric Dimension hardness, stronger ETH exponent and Mixed Metric Dimension FPT](../../problems/metric-dimension-cyclomatic-fpt/im-results/cyclomatic-companions-agent2.md), blob `882d170dfc6100d6774b3cb23cc3b54db9999870`. Independent review pending; no verified-count change.
 
-**A84 companion evidence (separate from original count):** [simultaneous bipartite vertex/edge hardness](../../problems/metric-dimension-cyclomatic-fpt/im-results/bipartite-edge-agent84.md), [graph-semantic Lean follow-up](../../problems/metric-dimension-cyclomatic-fpt/im-results/graph-semantic-verification-agent84.md), and [unweighted DRS FPT](../../problems/metric-dimension-cyclomatic-fpt/im-results/drs-fpt-agent84.md). Independent review and companion priority pending. [A84 original ACCEPT/MATCH/scoped CLEAR](../../problems/metric-dimension-cyclomatic-fpt/im-results/review-cyclomatic-agent84.md) exact frozen blob fd90c6cd7240427fec157fcf92e69f68545b5620. A56 coordinates original promotion on issue #5692.
+Companion work is separately recorded in the dossier, including W[1] membership, Edge/Mixed/DRS results, concurrent subcubic constructions and smaller common vertex/edge reduction. No extra original count.
