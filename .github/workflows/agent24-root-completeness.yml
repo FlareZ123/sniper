@@ -1,0 +1,30 @@
+name: Agent24 root completeness algebra
+on:
+  push:
+    branches: [ci/agent24]
+    paths:
+      - '.github/workflows/agent24-root-completeness.yml'
+      - 'agents/agent24/tests/RootCompleteness24.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            agents/agent24/tests/RootCompleteness24.lean
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Verify exact algebra and independently replay kernel
+        shell: bash
+        working-directory: agents/agent24/tests
+        run: |
+          set -euo pipefail
+          test "$(git hash-object RootCompleteness24.lean)" = 9152c267433a22710ab99378786072aef786d1c8
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o RootCompleteness24.olean RootCompleteness24.lean | tee root24.log
+          test "$(grep -c "^'RootCompleteness24\." root24.log)" = 11
+          ! grep -q sorryAx root24.log
+          LEAN_PATH="$PWD" leanchecker --verbose RootCompleteness24
