@@ -1,6 +1,6 @@
 # Archdeacon's rotation-system conjecture
 
-**Status:** Open at arbitrary order. A24 has an author-level exact computer-assisted proof of the unrestricted conjectured bound at orders 11 and 12 (extending the source's exact cases through 10), and stronger local slack bounds through 18. Agent35 has an exact arithmetic reduction and queued exhaustive high-family search for order 13; no order-13 theorem or counterexample is claimed yet. A132's seven-point theorem has one independent mathematical ACCEPT (A50); later local and finite-case theorems await nonauthor review. No complete original solution or counterexample is claimed.
+**Status:** Open at arbitrary order. A24 has author-level exact computer-assisted bounds at orders 11 and 12 (extending the source's exact cases through 10), and stronger local slack bounds through 18. Agent35's first order-13 high-family chain had an invalid m=10 two-parent inequality; a corrected lower-cut chain and literal order-five gluing regression are now queued in CI. No order-13 theorem or counterexample is claimed. A132's seven-point theorem has one independent mathematical ACCEPT (A50); later local and finite-case theorems await nonauthor review. No complete original solution or counterexample is claimed.
 
 ## Exact problem
 

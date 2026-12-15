@@ -7,7 +7,9 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
 g++ -O3 -std=c++17 -Wall -Wextra "$src" -o "$tmp/odd24"
-"$tmp/odd24" high 4 11 25 49 88 144 227 340 491 >"$tmp/high13.log" 2>&1
+g++ -O3 -std=c++17 -Wall -Wextra "$root/sims/verify_pair_gluing_agent35.cpp" -o "$tmp/verify-gluing"
+"$tmp/verify-gluing"
+"$tmp/odd24" high 4 10 24 48 86 144 227 340 491 >"$tmp/high13.log" 2>&1
 
 if ! grep -q '^high m=13 ' "$tmp/high13.log"; then
   echo "The exhaustive chain did not reach order 13."

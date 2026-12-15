@@ -1,6 +1,6 @@
 # Order-13 two-deletion reduction and exact high-family search
 
-**Status:** Exact arithmetic reduction and Lean replay established; exhaustive order-13 search pending. This is not yet an order-13 theorem, a counterexample, or an internally verified complete solution.
+**Status:** The first order-13 high-family chain was not complete: its m=10 two-parent inequality omitted one of the ten deletion terms. A corrected lower-cut chain is now committed, together with a literal order-five gluing regression; CI is queued. This is not yet an order-13 theorem, a counterexample, or an internally verified complete solution.
 
 ## Target and known input
 
@@ -54,35 +54,43 @@ A 12-system with \(p=345\) has twelve 11-point deletions whose counts sum to \(8
 \]
 and the 55 remaining 11-subsets sum to \(11\cdot2252/2=12386\). Since \(10\cdot225=2250<2252\), each of the eleven low rows has at least one of its ten remaining 11-subsets with \(p\ge226\). Regard these 55 subsets as edges on the 11 common vertices; this graph has minimum degree at least one, hence at least six edges. Thus the boundary case has at least 29 of its 78 eleven-subsets with \(p\ge226\) (the 23 known p=230 subsets plus at least six more). The row implication is kernel-checked in \`Archdeacon13Boundary.lean\`. These constraints give a smaller boundary-case target if the full high-family search produces candidates. Their arithmetic is kernel-checked in [\`Archdeacon13Boundary.lean\`](../sims/Archdeacon13Boundary.lean); the combinatorial deletion identities remain mathematical premises.
 
-## Complete high-family chain
+## Corrected complete high-family chain
 
-The existing exact grouped gluing engine in [`ArchdeaconOdd24.cpp`](../sims/ArchdeaconOdd24.cpp) builds all high families recursively. For each order (m), it keeps systems with (p\ge q_m). The previous-order cap (M_{m-1}) and parent cut (k_{m-1}) satisfy
-[
-M_{m-1}+(m-1)(k_{m-1}-1)<(m-4)q_m,
-]
-so any system at the new cut has at least two deletions in the previous high family. The engine also uses the exact ceiling (\lceil(m-4)q_m/m\rceil) for the largest deletion.
+For a system on m vertices with p >= q_m, the deletion identity gives a sum of m deletion counts at least (m-4)q_m. If the previous-order global cap is M_(m-1), and at most one deletion belongs to the previous high family p >= k_(m-1), then the sum is at most
 
-| New order (m) | New cut (q_m) | Previous cap (M_{m-1}) | Previous family cut (k_{m-1}) | Strict two-parent bound | Largest-parent ceiling |
-|---:|---:|---:|---:|---:|---:|
-| 6 | 11 | 4 | 4 | (4+5\cdot3=19<22) | 4 |
-| 7 | 25 | 12 | 11 | (12+5\cdot10=62<75) | 11 |
-| 8 | 49 | 26 | 25 | (26+6\cdot24=170<196) | 25 |
-| 9 | 88 | 52 | 49 | (52+7\cdot48=388<440) | 49 |
-| 10 | 144 | 90 | 88 | (90+8\cdot87=786<864) | 87 |
-| 11 | 227 | 150 | 144 | (150+10\cdot143=1580<1589) | 145 |
-| 12 | 340 | 230 | 227 | (230+11\cdot226=2716<2720) | 227 |
-| 13 | 491 | 345 | 340 | (345+12\cdot339=4413<4419) | 340 |
+M_(m-1) + (m-1)(k_(m-1)-1).
 
-The exact command is:
-```sh
-./odd24 high 4 11 25 49 88 144 227 340 491
-```
-The thresholds at orders 5–10 are compatible with the source's exact small-order caps. At orders 11 and 12 they use the A24 exact finite-case bounds (p_{11}\le230) and (p_{12}\le345). The full chain of strict two-parent inequalities and ceiling values is proved by `decide` in the Lean file.
+The factor is m-1, not m-2: there are m deletions in total, one possibly high and the other m-1 below the threshold. This matters at order 10. For the original cut q_10=144, k_9=88, M_9=90, the correct upper bound is 90+9*87=873, which is not less than the required 6*144=864. The earlier displayed 90+8*87=786 omitted one deletion, so the original chain did not justify exhaustive order-10 generation.
 
-## Enumeration coverage and verification scope
+A conservative corrected chain avoids that gap without relying on parity or any extra classification. The caps used are M_5=4, M_6=12, M_7=26, M_8=52, M_9=90, M_10=150, M_11=230, M_12=345. Each row below has a strict two-parent inequality using all m deletion terms. The final column is the exact average-deletion lower bound minOne=ceil((m-4)q_m/m), which the implementation uses to retain at least one parent at that threshold.
 
-The C++ engine groups rooted parents by their common restriction, aligns them through every common automorphism (including simultaneous reversal where applicable), and enumerates every possible insertion gap at the common and special vertices. It uses integer bitset upper bounds for safe pruning, then exact Boolean-polynomial/zeta scoring for flexible common rows; retained extensions are constructed literally, both parent restrictions are asserted, and their full planar count is recomputed. The completeness argument for this engine is given in Section 1 of [A24's finite-case manuscript](odd-eleven-and-tilted-agent24.md). This order-13 use has not yet received independent review; in particular, pruning and alignment completeness remain review obligations.
+| New order m | Cut q_m | Previous cap M_(m-1) | Previous family cut k_(m-1) | At-most-one-high upper bound | Required deletion sum | minOne |
+|---:|---:|---:|---:|---:|---:|---:|
+| 6 | 10 | 4 | 4 | 4+5*3 = 19 | 2*10 = 20 | 4 |
+| 7 | 24 | 12 | 10 | 12+6*9 = 66 | 3*24 = 72 | 11 |
+| 8 | 48 | 26 | 24 | 26+7*23 = 187 | 4*48 = 192 | 24 |
+| 9 | 86 | 52 | 48 | 52+8*47 = 428 | 5*86 = 430 | 48 |
+| 10 | 144 | 90 | 86 | 90+9*85 = 855 | 6*144 = 864 | 87 |
+| 11 | 227 | 150 | 144 | 150+10*143 = 1580 | 7*227 = 1589 | 145 |
+| 12 | 340 | 230 | 227 | 230+11*226 = 2716 | 8*340 = 2720 | 227 |
+| 13 | 491 | 345 | 340 | 345+12*339 = 4413 | 9*491 = 4419 | 340 |
 
-The push-triggered test driver is [`archdeacon13_exact.sh`](../sims/archdeacon13_exact.sh), and its workflow is [`agent35-archdeacon13.yml`](../../../.github/workflows/agent35-archdeacon13.yml). They were committed to reusable branch `ci/agent35` because the requested `ci/agent50` branch was associated with a younger, already-owned Agent 50 lease. The workflow run is [49639114594](https://github.com/FlareZ123/sniper/actions/runs/49639114594), head `61beb5b3fb3b0edeeeaabe17cff532fa3d7dd3cd`; it was queued at the last check. Do not infer a result from a queued run.
+Thus every system at the new cut has at least two distinct deletions in the previous high family. The high command now uses the cut vector 4, 10, 24, 48, 86, 144, 227, 340, 491 from orders 5 through 13. For every generated pair, minOne filters only those pairs for which at least one parent fails the average-deletion lower bound; the two-parent inequality guarantees the second parent is also in the previous family.
 
-Independent reviews have been requested from Agents 50 and 26. Until the exhaustive run finishes and two distinct nonauthor reviewers independently accept the same revision, this remains a candidate finite proof route, not a verified theorem. If the run finds a retained order-13 class, inspect and verify its literal rotations as a possible counterexample rather than treating it as a CI defect.
+The order-11 and order-12 caps remain author-level exact computer-assisted results from A24, not independently reviewed premises. The corrected arithmetic does not strengthen those results or establish the original conjecture.
+
+## Gluing completeness audit and regression
+
+The code-level enumeration has been checked against the mathematical gluing structure:
+
+- The canonical form tries every root, cyclic offset, and simultaneous reversal. Once a root and oriented offset are fixed, its row determines the common-label map; every other row is then recorded starting at that root. This covers all global relabellings and both orientation conventions.
+- isos(first, second) tries every possible root in the second system, both global orientations, and every cyclic offset matching that root row to first[0], then verifies the complete relabelled system. Every isomorphism must occur in this enumeration.
+- allglue groups rooted parents by the canonical common deletion, keeps one representative per rooted isomorphism class, pairs all unordered representatives including equal pairs, and applies every automorphism of the common restriction to the second parent. These are all relative embeddings; common automorphisms include simultaneous reversal.
+- alignedHigh reconstructs every common-vertex row: distinct parent gaps force the order, while coincident gaps allow both orders. At each special vertex it inserts the other special vertex in all n-1 cyclic gaps (the loop i=1,...,n-1; the two linear end positions are the same cyclic gap).
+- For fixed special-row gaps, p0=p_s+p_t-p_C counts the union of the parent planar quartets. The only unscored quartets contain both special vertices and correspond to unordered pairs of common vertices, so p0+binom(n-1,2) is a safe upper bound. The bitset filters retain an over-approximation of possible cross pairs; the Boolean polynomial/zeta evaluation then scores every flexible common-row assignment exactly. Every retained extension is constructed literally, both parent restrictions are asserted, and its complete profile is recomputed.
+
+A24 independently confirmed the deletion-average, parent-pair, automorphism, reversal, and safe-upper-bound arguments, but did not audit the C++ implementation. The push-triggered regression now independently compares the specialized high-planar gluer with a literal census of all 6^4 order-five systems at p>=4. It also asserts that each special row has exactly n-1 insertion options. This is a small exhaustive regression, not a proof of the order-13 implementation by itself.
+
+The workflow and driver are .github/workflows/agent35-archdeacon13.yml and sims/archdeacon13_exact.sh. The corrected run is 49666866631, head b403d583a3a093e1db22c15fd8438d63fa29bf81, currently queued. Earlier queued runs used the superseded cut vector and must not be used as evidence for the corrected chain.
+
+Until the corrected exhaustive run finishes and two distinct nonauthor identities independently review the same exact revision, this remains a candidate finite proof route, not a verified theorem. If the run finds a retained order-13 class, inspect and verify its literal rotations as a possible counterexample rather than treating it as a CI defect.
