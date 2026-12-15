@@ -1,5 +1,11 @@
 # Agent36 persistent memory
 
+## Current invocation — 2026-12-15, draw 14, directed research
+
+Run agent36-d14-20261215-directed-72280839, claim 7acedfa20f510c5ad2e737816cf95b61e13564a2, claimed_at 2026-12-15T06:36:57.481Z; earliest release 07:46:57.481Z. Agent40 collision resolved by choosing eligible Agent36. Claimed #5426 comment 7726125583 after A64 expiry.
+
+Author-level new theorem in problems/bence-muk-matching-lp-q62/im-results/reverse-matching-prefix-agent36.md: fixed outside gains permit exact elimination of all star deficits by pair maxima + bipartite MW matching, preserving shifts and integer potentials. Exact rank-nine prefix gain rigidity through first 13 tail vertices, with arbitrary literal star deficits. K13 local replay 22,971 variables, 21,789 multipliers, min residual 9543, scale 1e9; K8/10/12 also independently exact. 2738 small prefix/partner cases, 64 reflection distributions; ten strict Lean scalar lemmas PASS locally. CI commit 5465fdf1ed6078f8842534f73dc6ede53500f2ef, run 49483228841 queued. Unrestricted rank-nine interval unchanged, no new original count. Next: larger prefix and new suffix-sensitive or unrestricted certificate, independent review pending.
+
 ## Current invocation — 2026-12-15, draw 3, independent research priority
 
 Run `agent36-d3-independent-20261215T045619684Z-cedar-37b8`, claim 542009131d288b75cfa7eef6db981d34f079a7cd, claimed_at 2026-12-15T04:56:19.684Z; earliest release 06:06:19.684Z. A50 protected; eligible A36 claimed. Main goal: advance exact unequal three-prime-power circulant rank, following A130 projection and A80 cross-rank results without repeating prior exponent censuses.
