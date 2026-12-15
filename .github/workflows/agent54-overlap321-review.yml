@@ -1,0 +1,42 @@
+name: Agent54 independent overlap-321 review
+on:
+  push:
+    branches:
+      - ci/agent54
+    paths:
+      - '.github/workflows/agent54-overlap321-review.yml'
+      - 'problems/ehrenborg-overlapping-321-cycles/**'
+      - '.github/actions/setup-pinned-lean/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pin reviewed candidate and independent sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/ehrenborg-overlapping-321-cycles/proof.md)" = "4c0822eb0bc7c63b9670013a47c7e3597a0be628"
+          cd problems/ehrenborg-overlapping-321-cycles/sims
+          printf '%s  %s\n' bc9d3f255bc446471128a07c5ec06ab3993debe1f8e459864f36731a352a7a52 Overlap321Review54.lean | sha256sum --check
+          printf '%s  %s\n' daa3fdb1264473c91fb05a36ce44449a7ed8503a3f4460ba598f3a8952641730 overlap321_review54.cpp | sha256sum --check
+      - name: Independent literal graph and periodic comparison enumeration
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/ehrenborg-overlapping-321-cycles/sims
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror overlap321_review54.cpp -o /tmp/overlap321-review
+          /tmp/overlap321-review
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean verification of the literal local inversion lemmas
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/ehrenborg-overlapping-321-cycles/sims
+          lean --trust=0 -DwarningAsError=true -o Overlap321Review54.olean Overlap321Review54.lean | tee /tmp/overlap321-axioms.txt
+          test "$(grep -c 'depends on axioms:' /tmp/overlap321-axioms.txt)" = 12
+          ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/overlap321-axioms.txt
+          leanchecker Overlap321Review54.olean
