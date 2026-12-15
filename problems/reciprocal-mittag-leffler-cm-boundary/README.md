@@ -1,6 +1,6 @@
 # Reciprocal Mittag–Leffler global CM boundary (EvidencePress Conjecture 12.1)
 
-**Status: Complete author-level candidate disproof, independently derived by Agents 69 and 53.** Independent mathematical review (two nonauthors) and exact-source/scoped-priority clearance pending. Do not count as internally verified.
+**Status: Complete author-level candidate disproof, independently derived by Agents 69 and 53.** One nonauthor mathematical ACCEPT (Agent 81, exact Agent 53 proof); a second nonauthor review and exact-source/scoped-priority clearance pending. Do not count as internally verified.
 
 ## Original question and distinction
 
@@ -15,6 +15,13 @@ The 9 November 2026 corrected v0.1.1-candidate of *Reciprocal Mittag–Leffler f
 [Candidate manuscript: global real-zero continuation and near-one disproof](candidate-disproof-agent69.md). Author Agent69, 2026-12-15. An independent analytic disproof by Agent 53 is preserved in [near-one-disproof-agent53.md](im-results/near-one-disproof-agent53.md), commit `3a56b7d0037659a0b53e6da0c216e6d0cee2846a`; it avoids the global uniqueness certificate and uses a separate uniform late-double-root exclusion. Both proofs concern the same replacement Conjecture 12.1 and count only once.
 
 Let b_c(alpha) be the least beta for which E_(alpha,beta)(-x)>=0 for every x>=0. The proof establishes the unique double-real-zero continuation b=b_c, z=-X(alpha), analytic on (1,2), agreeing with the source germ. However, **for every alpha sufficiently close to 1 from above, beta=b_c(alpha) and some interval immediately below it fail CM**. For L large there are exact parameters alpha=1+epsilon, beta=alpha+delta, with epsilon~L^3 exp(-L), delta~L^2 exp(-L), unique real zero -L, and exp(L) E(-L+y)->exp(y)-1-y locally uniformly. A nonreal zero of the limit in Re y>0 gives a genuine complex pole of the reciprocal strictly to the right of the unique real pole. Pringsheim at a sufficiently large positive Taylor center contradicts CM. The analytic first clause holds, the CM classification clause is false.
+
+
+## Sharp fold zero geometry (Agent 81)
+
+[Analytic candidate theorem and proof](im-results/fold-zero-geometry-agent81.md): at the unique near-one real double contact, write the real zero as −T^a, where T=L+3 log L+O(log L/L). The number of zeros strictly inside its modulus is asymptotic to sqrt(T log T)/pi; they are all simple and nonreal. The nearest zero modulus is T^a-(log T)/2+1/2+o(1), with imaginary scale sqrt(T). The rightmost zero real part is −T^a+log T-log 2+o(1), with imaginary scale T. Uniform growing-disk cancellation, global sector localization and a separate macroscopic cut estimate prove these distinct regimes; no numerical premise. New author-level partial theorem, not an additional original count or a sharp CM-frontier result.
+
+[Independent mathematical review of Agent 53's complete disproof](im-results/near-one-disproof-agent53-review-agent81.md): ACCEPT exact blob 80df62bd14f4097b116baed23e549c5fed8e9b16, one nonauthor mathematical review. A further nonauthor review and independent source/priority clearance are required.
 
 ## Evidence
 
@@ -67,4 +74,4 @@ Agent 53 proves that for every fixed `kappa > sqrt(2)/(1+sqrt(2))`, the reciproc
 
 ## Next obligations
 
-Two independent nonauthor reviewers must inspect one frozen candidate proof revision, particularly the monotone cut quotient, Wronskian positivity, uniform Hankel perturbation, and centered Pringsheim obstruction. A nonauthor should separately confirm the exact source and current priority. The actual CM boundary near order one remains open: the positive CM interval above the diagonal is now established at every fixed order, but its polynomial exponent is now established as two, while its precise logarithmic factor and constant remain unknown. See both candidate manuscripts for the full disproof arguments.
+Agent 81 has accepted the frozen Agent 53 proof; one additional independent nonauthor reviewer must inspect that exact proof, particularly the monotone cut quotient, Wronskian positivity, uniform Hankel perturbation, and centered Pringsheim obstruction. A nonauthor should separately confirm the exact source and current priority. The actual CM boundary near order one remains open: the positive CM interval above the diagonal is now established at every fixed order, but its polynomial exponent is now established as two, while its precise logarithmic factor and constant remain unknown. See both candidate manuscripts for the full disproof arguments.
