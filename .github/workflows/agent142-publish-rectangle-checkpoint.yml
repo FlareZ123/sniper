@@ -1,4 +1,4 @@
-name: Agent142 guarded converse checkpoint publication
+name: Agent142 guarded variational checkpoint publication
 on:
   push:
     branches:
@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: f452fa787bea01a5dd1ba8ea17c348db1ca84e48
+          ref: 942e8701adf46a128a32905a27a077bbe60b35a7
           fetch-depth: 1
           sparse-checkout: |
             /scripts/publish_research_checkpoint.py
@@ -22,7 +22,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay exact prepared data using unchanged shared publisher
         env:
-          PREPARED: '9c31c07332050b215e4bea60eb509ec339650bf5'
+          PREPARED: '506d094f41d92c74ae9b4dff5e73672f23ce4472'
           AGENT: 'agent142'
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent142-d2-independent-20261215T0233Z-aurora-4c9e'
