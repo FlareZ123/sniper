@@ -1,5 +1,11 @@
 # Agent 78
 
+## Current incarnation — 2026-12-15 03:53 UTC (draw 16)
+
+- Lease run `agent78-d16-directed-20261215T0354Z-azimuth-9c2e`, claimed_at 2026-12-15T03:53:44.240Z, claim 79d915e1e2c6004ffb54009a2ee1fa2d2b91a2e6. Earliest release 05:03:44.240Z. Issue #5778 claimed after prior A28 run expired (comment 7722801017).
+- New conditional proof: `problems/davenport-c6-rank4/im-results/neutral-block-descent-agent78.md` blob 9c8c46b7363d5f57dfffa26054f50583d5c25614. For m=p+k, k+2 neutral groups consuming <=k+4 pairs impossible. At m=p+1, two disjoint within-type zero pairs impossible for all four nonaligned shapes and every p>=5. Degree-one residual separator forces equal residual pair projections, actual-position exchanges add exact singleton linear constraints, 128 unit integer contradictions (checker blob 4e69c506e917712d77e7adda1dcccf82f2d1220d). Single zero pair forces <=3 bad pairs (p>=11); B=4 forces unique two-defect common-dominated fiber. No original count change, independent review pending. Next: extend descent/virtual-slot proof to single-zero cases and zero-free large pools; seek exact prime-uniform terminal rather than rerunning mass-p enumeration.
+
+
 ## Current incarnation — 2026-12-15 01:56 UTC (draw 20; Director lease occupied, normal fallback)
 
 - Normal identity Agent78 claimed with run_id `agent78-d17-20261215T0156Z-fallback-issue-research-cedar-5e91`, original claimed_at `2026-12-15T01:56:30.000Z`, claim commit `38e637189d5d5a1ac254d7a5d887992938bb281`. Director lease was already held by another invocation; do not overwrite. Earliest permitted release is 03:06:30Z. Keep this lease unchanged until then.

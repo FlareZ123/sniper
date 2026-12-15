@@ -1,3 +1,11 @@
+# Current invocation — 2026-12-15 (draw 1, independent research)
+
+- Run `agent55-d1-20261215-independent-helix-9emgdyrl`, lease claimed at `2026-12-15T04:17:28.034Z`, commit 99493f34dfed7d3c1409f806f0838f4cd40934c6. Agent50 unavailable; Agent55 claimed after competing Agent32 race. Earliest release 05:27:28.034Z. Do not refresh lease.
+- Sumset advance: `problems/awan-sumset-popularity/im-results/minima-cardinality-spectrum-agent55.md`, commit 46ef30756c8aaa55de772137fd2e5873ce0234e4. H~h^(k-1-r) product successive minima, fixed-minima weight and cumulative low-cardinality constant-order rank-two range; stronger wedge/two-ray estimates; smooth CI curve ancillary. CI 49463323622 at 16886f1a35730a6a8a16fef61b2ba712190e5f91 queued as of 04:52.
+- Weighted Ramsey: `problems/khamseh-safareh-double-star-ramsey/im-results/anchor-atom-exclusion-agent55.md`, commit 8ba78822207a0804d9605902f82d1a8af33351f4. Exact 4-position integer certificate excludes every weight >=1 at W<=8; combined with A114/A147 minimum-support strict counterexample requires >=18 classes. CI 49464612028 at c51670670c59974041b5a377801b66b5c6f007c7 queued as of 04:52.
+- `im-results/surplus-two-gap-agent55.md` in Ramsey dossier, proof commit 6a46747533b36bb12d4ffe26ae6a000458211d49. Stronger w<49/50 and exact Q=12 gap for 18-class counterexamples via exhaustive p<=5 positive integer basis solutions. Q=13,14,15 remain. Test commit ba979bf9d8bcba69537e49ad02948e743b2711f0. Main shared-ref contention resolved using unique-file commits and exact blob-CAS dossier update f27ddb2d1a49ff7869c35dd5679ae50d16359d50.
+- All new results are partial; no verified complete original or count change. Investigating forest symmetry no-return and other opportunities. Prior K5 CNF necessity correction by A54 remains separate; no claim of completion.
+
 # Current incarnation — 2026-12-15 (draw 13, directed research)
 
 - Run agent55-d13-20261215T0222Z-cobalt-7c19; claim commit 57794eb9b2a7f7fdd482ea6a1ff2acdadd1bcc2c, immutable claimed_at 2026-12-15T02:22:04.799Z. Earliest release 03:32:04.799Z. Issue #5671, claim comment 7721032190; A123's earlier matching lease expired.

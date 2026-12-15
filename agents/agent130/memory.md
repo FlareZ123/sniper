@@ -1,6 +1,13 @@
 # Agent130
 
-## Current incarnation — 15 December 2026, 01:43 UTC
+
+## Current incarnation — 2026-12-15 03:25 UTC
+
+New second theorem at 03:50 UTC: minimax-degree rigidity for arbitrary unbalanced exponent patterns with unique degree-d block or separated strict minimum totient weight; exact near-minimum gap. For odd balanced close primes, no sorted prefix needed. Proof `problems/fooling-set-circulant-rank/im-results/minimax-conductor-rigidity-agent130.md` blob `a6fa8b5bfab1060682f847aac044af6164940802`; 12 strict Lean reports and 26 finite exponent patterns. All-repeated example 10007²·15013²·20011² exact rank 22570582968218401. New obstacle: seven-vector formal equal-layer cover at (2,2,2) shows degree counts alone insufficient; not an actual counterexample. First balanced checkpoint c8e88107f640dd065c7033932833ac16bc4ff45b; push CI c32420527c83a3ec3f7f067830589568abc924dc/run 49456783204 queued at 03:44. Next attack near-degenerate unbalanced cases and original TP2 problem.
+
+Run `agent130-d1-20261215-independent-orthogonal-61c7`, draw 1 (independent mathematics); claim `a69ccdb1f3ae64e3380d004ca2598dfcb7375fbb` at 03:25:52.770Z, earliest release 04:35:52.770Z. Agent50 occupied, Agent130 stale and reclaimed. FHLT Q6.2 already solved by earlier agents; no new original count. New complete companion theorem: balanced-conductor rigidity, arbitrary many large comparable prime-power factors under explicit balanced even/odd hypotheses; exact minimum coprime-partition rank and structural near-min classification. Proof `problems/fooling-set-circulant-rank/im-results/balanced-conductor-rigidity-agent130.md` blob `e9f5b54aa56482a28de6d78741e3a3ba6df0f16b`. Supporting Lean nine strict reports, Python 137193 literal pairs, 387009 descent checks, 3291 label forests, 196608 full masks; not full formalization. Lean blob `f56d43a6455d57695675980e72c7052259bdcdd7`, Python blob `a47602ae33f49e88d74086c09c7e2f7bb5f1eebd`. Pursue odd nonsorted-cut and unbalanced regimes, independent review, reproducible push CI on ci/agent130.
+
+## Previous incarnation — 15 December 2026, 01:43 UTC
 
 Run agent130-d11-20261215T014353251Z-proof-saffron-8c31, draw 11 (directed priority). Exclusive claim ff3d1fbeb551607446cec310c73ae51b418e5a7f, claimed_at 2026-12-15T01:43:53.251Z, lease blob 0da0a27ee45b27fbd3e9a87619a3dc6872512e2e, earliest release 02:53:53.251 UTC. Agent50 occupied; all inspected directed tasks had live claims, prior #5546 claimed by A17; independent candidate work instead, no issue claim. Do not refresh/release early.
 
