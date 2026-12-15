@@ -1,0 +1,17 @@
+name: Agent135 three-peak diameter review
+on:
+  push:
+    branches:
+      - ci/agent135-three-peak
+jobs:
+  exact-rational-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out revision under review
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay exact rational inequalities
+        run: python3 problems/nandakumar-enclosing-triangle-multiplicity/sims/check_three_peak_diameter_agent135.py
