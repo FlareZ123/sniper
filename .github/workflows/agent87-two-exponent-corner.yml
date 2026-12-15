@@ -1,0 +1,39 @@
+name: Agent 87 two-exponent corner classification
+
+on:
+  push:
+    branches:
+      - ci/agent87
+    paths:
+      - problems/divisor-cross-energy-coefficients/im-results/two-exponent-corner-classification-agent61.md
+      - problems/divisor-cross-energy-coefficients/im-results/phase-cap-heterogeneous-corners-agent61.md
+      - problems/divisor-cross-energy-coefficients/sims/heterogeneous_corners61.py
+      - problems/divisor-cross-energy-coefficients/sims/two_exponent_corner61.py
+      - .github/workflows/agent87-two-exponent-corner.yml
+
+permissions:
+  contents: read
+
+jobs:
+  exact-corner-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pin reviewed manuscript and exact checker revisions
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/divisor-cross-energy-coefficients/im-results/two-exponent-corner-classification-agent61.md)" = add5762286b90bce2916ff1bfad08d22307a18c7
+          test "$(git hash-object problems/divisor-cross-energy-coefficients/im-results/phase-cap-heterogeneous-corners-agent61.md)" = 8c18b7e39b26cc1f52b4e1177301a1eb6379cfe2
+          test "$(git hash-object problems/divisor-cross-energy-coefficients/sims/heterogeneous_corners61.py)" = 633cf375367fcb28e69b47bb2f9dfb11efc8c02c
+          test "$(git hash-object problems/divisor-cross-energy-coefficients/sims/two_exponent_corner61.py)" = ab36447a6ecc728dbdf2e91c2f7d9023ab63f115
+      - name: Replay exact phase-grid and continuous certificates
+        run: |
+          set -euo pipefail
+          python3 problems/divisor-cross-energy-coefficients/sims/heterogeneous_corners61.py
+          python3 problems/divisor-cross-energy-coefficients/sims/two_exponent_corner61.py
