@@ -1,0 +1,46 @@
+name: Agent 110 strict MSTD threshold construction
+on:
+  push:
+    branches:
+      - ci/agent110
+    paths:
+      - .github/workflows/agent110-mstd-threshold.yml
+      - problems/chu-mstd-partition-threshold/sims/MSTDThreshold110.lean.gz
+      - problems/chu-mstd-partition-threshold/sims/MSTDSparse110.lean.gz
+      - problems/chu-mstd-partition-threshold/sims/MSTDPacking110.lean.gz
+      - problems/chu-mstd-partition-threshold/sims/MSTDThreshold110.py
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/chu-mstd-partition-threshold/sims
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo "/tmp/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Exact executable and kernel checks
+        shell: bash
+        run: |
+          set -euxo pipefail
+          src="$GITHUB_WORKSPACE/problems/chu-mstd-partition-threshold/sims"
+          python "$src/MSTDThreshold110.py" --self-test
+          mkdir /tmp/mstd-threshold
+          cd /tmp/mstd-threshold
+          export LEAN_PATH="$PWD"
+          for m in MSTDTail110 MSTDSparse110 MSTDPacking110 MSTDThreshold110; do
+            gzip -dc "$src/$m.lean.gz" > "$m.lean"
+            lean --trust=0 -DwarningAsError=true -o "$m.olean" "$m.lean" | tee "$m.log"
+            if grep -Eq 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' "$m.log"; then exit 1; fi
+          done
+          test "$(grep -h 'depends on axioms:' *.log | wc -l)" -eq 22
+          echo "PASS: exact uniform constructive partition theorem"
