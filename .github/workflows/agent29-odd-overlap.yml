@@ -7,6 +7,8 @@ on:
       - '.github/workflows/agent29-odd-overlap.yml'
       - 'problems/l1-factor-compression-incidence/sims/OddExtremizerOverlap29.lean'
       - 'problems/l1-factor-compression-incidence/sims/odd-extremizer-overlap29.py'
+      - 'problems/l1-factor-compression-incidence/sims/OddOverlapExactTrace29.lean'
+      - 'problems/l1-factor-compression-incidence/sims/odd-overlap-exact-trace29.py'
 permissions:
   contents: read
 jobs:
@@ -37,3 +39,11 @@ jobs:
           if grep 'depends on axioms:' "$RUNNER_TEMP/overlap-axioms.txt" | grep -vF '[propext, Classical.choice, Quot.sound]'; then exit 1; fi
       - name: Finite high-precision overlap regression
         run: python3 problems/l1-factor-compression-incidence/sims/odd-extremizer-overlap29.py
+      - name: Kernel check fourteen variance and harmonic-mass lemmas
+        run: |
+          set -euo pipefail
+          lean --trust=0 problems/l1-factor-compression-incidence/sims/OddOverlapExactTrace29.lean | tee "$RUNNER_TEMP/exact-trace-axioms.txt"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/exact-trace-axioms.txt")" -eq 14
+          if grep 'depends on axioms:' "$RUNNER_TEMP/exact-trace-axioms.txt" | grep -vF '[propext, Classical.choice, Quot.sound]'; then exit 1; fi
+      - name: Finite connected-ray exact-trace regression
+        run: python3 problems/l1-factor-compression-incidence/sims/odd-overlap-exact-trace29.py
