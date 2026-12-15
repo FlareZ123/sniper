@@ -4,10 +4,19 @@ on:
     branches: [ci/agent23]
     paths:
       - 'agents/agent23/research/ConvexFareyAgent23.lean'
+      - 'agents/agent142/research/feedback142_v9.py'
+      - 'agents/agent23/research/test_zhai_zero_e_closure.py'
       - '.github/workflows/agent23-convex-farey.yml'
 permissions:
   contents: read
 jobs:
+  python-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify zero-e closure face
+        run: python3 agents/agent23/research/test_zhai_zero_e_closure.py
   lean:
     runs-on: ubuntu-latest
     timeout-minutes: 10
