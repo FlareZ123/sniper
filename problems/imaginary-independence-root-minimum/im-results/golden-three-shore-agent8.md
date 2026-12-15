@@ -62,6 +62,8 @@ Its rank is the maximum of a+i+k, b+j+k, a+b+k over terms whose corresponding ro
 
 For any connected 4-by-4 component not covered by the weighted-two family, enumerate the fifteen nonempty masks of columns relative to the four rows, their nonnegative multiplicities summing to four, and retain only connected canonical representatives under the S_4 row action. Reject those with at most two distinct row or column neighborhoods because those are already covered. The same full component lattice, cap, and support proof applies. This gives 130 new component types for each q. Combine with all earlier types, and require at least one newly admitted component. The resulting 172120 and 393055 further bases are excluded in full. Thus a surviving component must have at least four physical vertices per shore, at least five on one shore, and at least three distinct neighborhoods on each shore. This result is independent of the cycle theorem's hypotheses; do not add overlapping counts from that theorem.
 
+The next 4-by-5 increment is also fully closed for q=7 (438541 further bases, 428089 separable-rooted and 10452 exact-rooted; minimum gaps 12 and 36 respectively). The q=7 structural theorem therefore covers noncomplete 4-by-5 or 5-by-4 components as well; its cumulative canonical base count is 1263732. The q=8 4-by-5 increment is not yet complete and is not included in its theorem.
+
 ## Completed local exact censuses
 
 | q | Larger-shore cap L | Previous cap L_old | New canonical bases | Separate-only | Separable rooted | Exact rooted fallback | Nested chain | Survivors |
@@ -81,6 +83,7 @@ For any connected 4-by-4 component not covered by the weighted-two family, enume
 |8|weighted two|physical cap 3|305756|302963|0|2793|0|0|
 |7|physical 4-by-4|weighted two|172120|0|157851|14269|0|0|
 |8|physical 4-by-4|weighted two|393055|377760|0|15295|0|0|
+|7|physical 4-by-5|physical 4-by-4|438541|0|428089|10452|0|0|
 
 All gaps are strictly positive. In particular, q7 cap12 minimum coarse, separate, rooted gaps are 12, 80, 12, and the 43 normalized chain gaps are at least 16. The weighted increments have minimum coarse/rooted 12/36 (q7) and separate/rooted 2/1020 (q8). Combined with earlier cap-two counts 32469/61896, the cumulative canonical families through full physical cap three contain 553288 and 1206677 bases, and after weighted-two extension 653071 and 1512433, and after the physical 4-by-4 extension 825191 and 1905488. The 4-by-4 increments have minimum coarse/rooted 12/24 (q7) and separate/rooted 2/744 (q8). These counts are disjoint by novelty predicate but may overlap other structural theorems.
 

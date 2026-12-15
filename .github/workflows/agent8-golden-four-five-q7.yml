@@ -1,0 +1,34 @@
+name: Agent8 physical 4-by-5 q7 component replay
+on:
+  push:
+    branches: [ci/agent8]
+    paths:
+      - '.github/workflows/agent8-golden-four-five-q7.yml'
+      - 'problems/imaginary-independence-root-minimum/sims/golden-physical-four-agent8.inc'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - q: 7
+            old: 7
+            coarse: --coarse
+            expected: 438541
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate and compile pinned exact source
+        working-directory: problems/imaginary-independence-root-minimum
+        run: |
+          python3 sims/golden-three-shore-agent8.py /tmp/base.cpp --max-large 12 --old-large ${{ matrix.old }} ${{ matrix.coarse }}
+          python3 sims/golden-component-accelerator-agent8.py /tmp/base.cpp /tmp/full.cpp --chain --twins --four 5 --four-old 4
+          g++ -std=c++17 -O3 /tmp/full.cpp -o /tmp/full
+      - name: Exact physical 4-by-5 increment
+        run: |
+          set -o pipefail
+          /tmp/full ${{ matrix.q }} 3 2 | tee /tmp/replay.txt
+          grep -E 'tested=${{ matrix.expected }} pass=${{ matrix.expected }} miss=0 ' /tmp/replay.txt

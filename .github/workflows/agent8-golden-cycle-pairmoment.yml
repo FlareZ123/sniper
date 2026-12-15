@@ -1,0 +1,22 @@
+name: Agent8 exact pair-moment cross-cycle theorem
+on:
+  push:
+    branches: [ci/agent8]
+    paths:
+      - '.github/workflows/agent8-golden-cycle-pairmoment.yml'
+      - 'problems/imaginary-independence-root-minimum/sims/golden-cycle-pairmoment-agent8.cpp.gz'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay exact integer certificate
+        working-directory: problems/imaginary-independence-root-minimum
+        run: |
+          gzip -dc sims/golden-cycle-pairmoment-agent8.cpp.gz > /tmp/pair.cpp
+          echo '94281e060f7dee03384e3c556939d206e41cfef2b5fe51ce4ac6ae808d9873bb  /tmp/pair.cpp' | sha256sum -c
+          g++ -std=c++17 -O3 /tmp/pair.cpp -o /tmp/pair
+          /tmp/pair
