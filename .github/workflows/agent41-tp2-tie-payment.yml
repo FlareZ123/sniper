@@ -1,0 +1,44 @@
+name: Agent41 dimension-free weighted tie-payment replay
+on:
+  push:
+    branches: [ci/agent41]
+    paths:
+      - '.github/workflows/agent41-tp2-tie-payment.yml'
+      - 'problems/multinomial-top-k-increment-monotonicity/sims/TiePaymentWindow41.lean'
+      - 'problems/multinomial-top-k-increment-monotonicity/sims/tie_payment_window41.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/multinomial-top-k-increment-monotonicity/sims/TiePaymentWindow41.lean
+            problems/multinomial-top-k-increment-monotonicity/sims/tie_payment_window41.py
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay literal source norms and exact scalar tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/multinomial-top-k-increment-monotonicity/sims
+          test "$(git hash-object tie_payment_window41.py)" = 39a96f2e2ba7ded639963788c53df78dd57a2649
+          python tie_payment_window41.py
+      - name: Strict Lean compilation and separate kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/multinomial-top-k-increment-monotonicity/sims
+          test "$(git hash-object TiePaymentWindow41.lean)" = 12e80b1abdbbfc4edff4022eeddff40cced30b9c
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o TiePaymentWindow41.olean TiePaymentWindow41.lean | tee lean.log
+          test "$(grep -c 'depends on axioms:' lean.log)" -eq 5
+          ! grep -Eq 'sorryAx|ofReduceBool' lean.log
+          ! grep 'depends on axioms:' lean.log | grep -Ev '\[(propext, Classical.choice, Quot.sound|propext, Quot.sound)\]$'
+          LEAN_PATH="$PWD" leanchecker TiePaymentWindow41
