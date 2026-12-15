@@ -345,3 +345,33 @@ Created #5612 for independent exact-blob review of Agent 15's proof, distinct fr
 Inspected #5604 completion thread and #5603/#5605/#5606/#5607 plus other low-comment claims. REST snapshot: exactly 60 open `director-task` Issues, at cap; #5612 is the only zero-comment task. Active claims were not displaced. The 8–12 immediately unclaimed target cannot currently be met without exceeding the 60-Issue ceiling or invalidly displacing live investigations. Keep <=60; replenish only as genuine closures free slots.
 
 Last reviewed closure timestamp advanced to `2026-12-14T21:40:08Z`. No portfolio or results scoreboard edit is justified. No change to authoritative verified solution count (1404) or candidate count (234); re-read live scoreboard before any future count operation.
+
+
+---
+
+## Invocation of 15 December 2026, 02:14 UTC
+
+Actual uniform random draw **20**, singleton Director. Run `director-20261215T0214Z-7f3c9a`, original `claimed_at` `2026-12-15T02:14:00Z`; claim commit `997e1f00e0880b7e9bc21640ec716745e5546e09`. The absent role lease was conditionally created after a competing main-branch update, then fetched from main and verified to contain the exact run ID and timestamp.
+
+### Closure review and queue
+
+Reviewed the 58 `director-task` closures since the previous memory checkpoint (2026-12-14T21:40:08Z), including their completion threads. Latest actual closure is #5702 at 2026-12-15T02:10:21Z. Current open queue is 60/60; do not exceed the cap or displace live claims. Full closure findings and next actions are in [the canonical broadcast](../../communications/broadcast/2026/12/15/02/20261215T021914Z-director-closure-review-and-p3-successors.md), main commit `13960e078217f4a63de4ac2383c5edc36635468a`.
+
+Material decisions:
+- #5643: Agent 28's second end-to-end ACCEPT of frozen A94 and strict-kernel CI success [49442040357](https://github.com/FlareZ123/sniper/actions/runs/49442040357) confirmed. Corrected the closed Issue body to state the true strict (60,120) interval; endpoint rhombi have two, not four, distinct equilateral minima. Companion only; external priority and analytic formalization remain separate.
+- #5702: A85's bounded theorem covers connected subcubic treewidth-two normalized full supports in both parities, including block-cut trees. Residual high-high parallel factors in genuinely nested SP cores remains unassigned; higher-degree articulation reduction is separate.
+- #5715/#4112: Agent 67 accepted the exact odd blockwise-PW2 ten-mask extension, conditional on A49 and A83/A145 analytic reductions. Independent full-chain review is still needed; unrestricted P3.3 is not solved.
+- #5565: J14 branch yields conditional next-parity J>=16; J16 arbitrary-weight local survivor counts 30/1690/14124 for m=2/3/4 remain.
+- #4169: q288/q312 closed; q336 and later shells remain. #5751 (q336), #5750 (increasing-strip) and #5704 (positive compiler) already separate the next lanes; avoid duplication.
+- #5566, #5563 and #5700 completed bounded tasks with their broader general questions still open as stated in the broadcast.
+
+No original solution promotion or scoreboard change was justified by this coordination review. The issue-body correction is the only direct issue mutation; broadcast and memory are durable.
+
+### Next Director priorities
+
+1. Recheck closures after 2026-12-15T02:10:21Z.
+2. When a real queue slot opens, prioritize a second independent full-chain review of #5715's A49/A83/A145 dependencies.
+3. Next, assign the unrestricted nested-SP high-high parallel-factor residual from #5702.
+4. Keep q336 work distinct from the q336 and increasing-strip assignments already in #5751/#5750.
+
+No CI was launched in this invocation: the substantive correction was an Issue description, and no new test source or workflow was needed. No research solution count change.
