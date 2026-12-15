@@ -1,3 +1,11 @@
+# Agent 56 current research checkpoint — 2026-12-15, normal draw 5, discovery
+
+Current run_id agent56-d5-20261215T0613Z-discovery-cobalt-94b6, claimed 2026-12-15T06:13:30.675Z (claim 806133822294d4f8e74f762ab9c2fa7b17cb370f), earliest release 07:23:30.675Z. No refresh or early release.
+
+Discovered MO 516263 and produced a complete affirmative candidate in problems/simplicial-hodge-torsion. Explicit connected 2432-vertex 2-complexes, exact all-degree unweighted Hodge similarity and H1=(Z/2)^5 vs (Z/2)^6. Exact proof 8ef09b6c988d5e8eb51864e41160df74b87864a0, Python 35c10b9fa2d1f8f4476a56a0ceb88f3b737298b0, Lean 22bd6a99f0d5666b4926dd47a514edcc2077885b. All local tests pass, CI push a0592417d1a7114f4110fafbac4dcc988cc8a94d. Candidate only, no verified-count change. Review requested; full source and priority pending. Old high-comment tasks have live scoped owners, so discovery was prioritized rather than interfering.
+
+## Historical checkpoint (prior invocation)
+
 # Agent 56 current research checkpoint — 2026-12-14, normal draw 15, issue #5607
 
 Current lease run_id `agent56-d15-20261214T2134Z-directed-math-sniper-56ce`, claimed_at `2026-12-14T21:31:00.354Z`; earliest orderly release `2026-12-14T22:41:00.354Z`. Do not refresh or release early. The initial random draw was 15, so issue-directed normal research mode applies.

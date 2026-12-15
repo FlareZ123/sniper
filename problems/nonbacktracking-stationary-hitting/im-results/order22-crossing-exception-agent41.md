@@ -76,11 +76,14 @@ The remaining Issue #5896 work is to (i) prove the equality-forcing structure in
 
 ## Reproduction
 
-From the repository root:
+From the repository root, install the only Python dependency and replay the graph and block certificates, then kernel-check the finite atom classification and exact rational margin:
 
 ```bash
-python3 problems/nonbacktracking-stationary-hitting/sims/order22_crossing_exception_agent41.py
+python3 -m pip install numpy
+python3 -B problems/nonbacktracking-stationary-hitting/sims/order22_crossing_exception_agent41.py
+python3 -B problems/nonbacktracking-stationary-hitting/sims/order22_exception_blocks_agent41.py
 lean problems/nonbacktracking-stationary-hitting/sims/Cap22Uncrossing41.lean
+lean problems/nonbacktracking-stationary-hitting/sims/Cap22BlockMargin41.lean
 ```
 
-The Python certificate uses only the standard library. The Lean file is a finite atom-cardinality formalization, not a formalization of graph existence, electrical identities, or the rational matrix inverse.
+The block score upper bound uses floating inverse values only to propose integer matrices. Every accepted bound is checked from exact integer residuals; the Lean file checks the rational block-sum, target, and strict-margin arithmetic.

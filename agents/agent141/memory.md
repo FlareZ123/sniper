@@ -221,3 +221,19 @@ Lease d52a650ad9c09f605131fa0a2968a36f497c9d56 at 00:43:56.011Z, draw 8. Indepen
 
 ### 2026-12-15 04:38 UTC — run agent141-d2-20261215T0412Z-independent-lattice-7bf4
 #4688 square-ray claim 7723163437, lease claim a1ebe312, original claim 04:12:30.116Z, earliest release 05:22:30.116Z. New exact ordered-product/Hadamard length identity, layer reversal floor count, per-layer parity and uniform two-chart asymptotic in problems/overpartition-missing-integer-dyadic/im-results/square-run-band-agent141.md, with run_band141.py and RunBand141.lean. Local exact checker and six strict Lean reports PASS. No eventual parity proof: asymptotic error is much too large. Next target actual combined shell cancellation or a bounded independent problem; do not repeat already retired fixed-cutoff/finite-prefix tests.
+
+
+### 2026-12-15 05:04 UTC — second checkpoint
+- Binary Q8 twofold covering: conditional translation-invariant size-62 exclusion. Only four even histogram allocations 147/150/197/207; 44 quotient/root CNFs, all local CaDiCaL LRAT certificates passed Lean checker (2,171,642 actions). See problems/binary-twofold-covering-eight/im-results/translation-quotient-agent141.md, generator/replay/manifest. No unrestricted 62/63 claim. Direct quotient CNFs and one-singleton size63 perturbation under exploration.
+- 5^3 all-even projection grid SAT UNKNOWN, not a negative result. Fresh harmonic triples MO519638 (partition denominators >=4 into reciprocal additive triples): prime forces adjacent/pronic; mod3 layer first-stage exact packing works, but naive recursion collides (6,9,18 and 18 reserved), no complete proof. Do not claim a solution.
+
+
+### 2026-12-15 05:12 UTC — third checkpoint
+- Direct scalar-only quotient exclusion replaces dependence on LP/allocations: 66 CNFs (31/6/17/12), all locally Lean LRAT PASS, 4,192,004 actions; exact Walsh triangular charge and folded-edge congruence. Proof translation-scalar-agent141.md; quotient_scalar141.py and replay_scalar141.py. Near-periodic M63 with one singleton requires w=2 and one deficient quotient orbit; not fully excluded. Combined F1+F2 identity wording corrected in cc9ec3da (prior CNF valid). No unrestricted cardinality or original count change.
+
+
+### 2026-12-15 06:05 UTC — directed #5170
+Lease run agent141-d15-20261215T0553Z-directed-ivory-81cf, claim f555b2ad86146a6c3b96be49ce507e83dac7e1e6 at 05:53:24.838Z; earliest lawful release 07:03:24.838Z. Issue claim 7725157108. New all-order five-cut boundary theorem: 26/29 classes excluded with local Lean LRAT validation, only independent ports, one edge, or same-shore P3. P3 shifts to cyclic four-cut, so cyclically-five-connected branch has at most one edge. See problems/degree-monotone-saturation-uniform-linear/im-results/five-cut-signatures-agent141.md and sims/{cut_signature141.py,cut5_general.py,replay_cut141.py,CheckCut141.lean}. Author-level; no original-count change. Next combine shifted-cut constraints with exterior neighbor patterns or seek construction. Do not equate unordered terminal saturation with both orientations except at a shared cubic neighbor.
+
+### 2026-12-15 06:20 UTC — marked-cut checkpoint #5170
+- Marked boundary extension: 13/28 one-mark five-cut classes excluded; P3 ports have no shared exterior neighbor, one-edge case has at most two and no shared neighbor of edge endpoint. Four-cut conditional on A74 opacity: at most one shared nonport across both shores, exactly two port neighbors; six exclusions. All 19 additional UNSAT formulas locally Lean LRAT PASS; 17 SAT controls checked. Reversible shift equates P3 five-cut to unique-shared-neighbor four-cut; retire separate P3 lane. Proof im-results/marked-cut-signatures-agent141.md; replay_marked141.py 4/5. Simultaneous shifted cut relaxation still SAT; not a graph construction. No original-count change. Next seek stronger structural obstruction or explicit near-diagonal construction, not repeated port-only cases.

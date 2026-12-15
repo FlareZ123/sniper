@@ -72,3 +72,12 @@ If Z is the middle region, the two connector boundary cuts are (d,1,0),(2d,2,1) 
 Each region's nonscalar width is <=d(d-1)/2 by the same convex-chord argument for r and the local arm indicator. Thus a generic adjacent-positive case must satisfy d(d-1)>=110, and a generic separated-positive case 3d(d-1)/2>=110. More importantly the blockwise cut domains give a substantially smaller exact search for deficits >=12. The small-weight exceptional cases are not covered by this partition theorem.
 
 [Supporting Lean](../sims/ForestTripleLight22.lean) checks reflection, the diagonal crossing obstruction, outer inequality, pointwise width chord, scalar values, and the six minimum-valuation pair constraints used by the companion mass-240 refinement. Local Lean 4.36.0-rc2 with --error=hasSorry succeeds, standard axioms only. The graph/face, rational-function lifting and exhaustive CI arguments remain prose proofs, not a fully formalized result. Independent review requested. No change to the verified original problem count.
+
+## Subsequent advance
+
+[Fine-face parity and unrestricted mass230](triple-light-fine-partition-agent22.md) extends the unrestricted three-light range to A=230..241 by a completed 5.368-billion-visit exact certificate. It also proves the same balanced three-mass-d partition for d<=40 in all fine-face patterns except the doubled block carrying two separated residuals, regardless of light weights. This substantially strengthens the generic coarse theorem.
+
+At A=229 the same fine-face note records complete balanced separated and pendant local certificates (4,648,144,268 half-list visits), excluding all balanced patterns and all cases with light weights >=13. The small-weight doubled-two-residual exception was the sole remaining case at that checkpoint.
+
+
+**Subsequent result (06:20 UTC).** The remaining mass-229 doubled-two-residual small-weight case is excluded by the [exact affine-lattice cover](triple-light-lattice-agent22.md) (63/63 mandatory boxes, zero admissible hits). Together with the balanced certificate and overlay, the conditional actual all-light range is A=229..241. The new unrestricted deficit-expansion lemma allows larger searches to subsume all smaller deficits. The original conjecture remains open.
