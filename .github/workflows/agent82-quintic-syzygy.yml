@@ -1,0 +1,20 @@
+name: Agent82 quintic syzygy exact replays
+on:
+  push:
+    branches: [ci/agent82]
+    paths:
+      - 'problems/dao-four-cubes-membership/sims/quintic_syzygy_agent82.py'
+      - '.github/workflows/agent82-quintic-syzygy.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy==1.14.0
+      - run: python problems/dao-four-cubes-membership/sims/quintic_syzygy_agent82.py
