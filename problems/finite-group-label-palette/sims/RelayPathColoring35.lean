@@ -232,4 +232,61 @@ theorem two_nonfull_path_relations_series_full
 #print axioms RelayPathColoring35.two_nonfull_path_relations_series_full
 #print axioms RelayPathColoring35.two_parallel_bundles_series_full
 
+
+/-- The path-generated S/P subalgebra has only full relations or one-hole
+    parallel bundles with a common parity key. -/
+inductive PathSPState where
+  | full
+  | bundle (odd has01 has11 : Bool)
+  deriving Repr, DecidableEq
+
+open PathSPState
+
+def stateRelation : PathSPState → Color → Color → Prop
+  | full, _, _ => True
+  | bundle odd has01 has11, s, t => bundleRelation odd has01 has11 s t
+
+def parallelState : PathSPState → PathSPState → Option PathSPState
+  | full, y => some y
+  | x, full => some x
+  | bundle odd h0 h1, bundle odd' k0 k1 =>
+      if odd == odd' then some (bundle odd (h0 || k0) (h1 || k1)) else none
+
+def seriesRelation (x y : PathSPState) (s t : Color) : Prop :=
+  ∃ middle : Color, stateRelation x s middle ∧ stateRelation y middle t
+
+theorem parallelState_correct (x y z : PathSPState) (h : parallelState x y = some z)
+    (s t : Color) :
+    stateRelation z s t ↔ stateRelation x s t ∧ stateRelation y s t := by
+  cases x <;> cases y <;> simp [parallelState] at h <;>
+    subst z <;> simp [stateRelation, bundleRelation, h]
+
+theorem bundle_nonempty (odd has01 has11 : Bool) (s : Color) :
+    ∃ t : Color, bundleRelation odd has01 has11 s t := by
+  obtain ⟨t, h, _⟩ := choose_avoids_two_optional_holes
+    (bundleHole odd has01 has11 s) none
+  exact ⟨t, (bundleRelation_iff odd has01 has11 s t).2 h⟩
+
+/-- Every series composition of two path-generated S/P states is full. -/
+theorem seriesRelation_full (x y : PathSPState) (s t : Color) :
+    seriesRelation x y s t := by
+  cases x with
+  | full =>
+      cases y with
+      | full => exact ⟨c0, trivial, trivial⟩
+      | bundle odd h0 h1 =>
+          obtain ⟨u, hu⟩ := bundle_nonempty odd h0 h1 t
+          exact ⟨u, trivial, (bundleRelation_symm odd h0 h1 u t).2 hu⟩
+  | bundle odd1 h01 h11 =>
+      cases y with
+      | full =>
+          obtain ⟨u, hu⟩ := bundle_nonempty odd1 h01 h11 s
+          exact ⟨u, hu, trivial⟩
+      | bundle odd2 h02 h12 =>
+          obtain ⟨u, hu⟩ := two_parallel_bundles_series_full
+            odd1 odd2 h01 h11 h02 h12 s t
+          exact ⟨u, hu.1, hu.2⟩
+
+#print axioms RelayPathColoring35.seriesRelation_full
+
 end RelayPathColoring35
