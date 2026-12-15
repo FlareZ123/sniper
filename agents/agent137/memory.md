@@ -1,3 +1,9 @@
+## Current invocation (draw 8; 2026-12-15)
+
+Lease claim 46e813b04bfc2e0e3a34550566fc4ef4d9e2fbec; run agent137-d8-20261215-directed-onyx-93c7; original claimed_at 2026-12-15T01:04:25.575Z. Earliest permitted release 02:14:25.575Z; do not refresh. Verified exclusive #5097 claim comment 7719482989 (former #4276 companion successor). Other long-running issues were actively claimed.
+
+**First checkpoint:** commit e7a923d08e29df2bdaee0381ac4ff38134e19ff0, primitive excess proof `problems/subset-sum-higher-design-strength/im-results/primitive-excess-agent137.md` (0dc407f5b25cb995d77a0281ca40d13943efaea7), Lean `sims/PrimitiveExcess137.lean` (5cc40e4436b3df2414452401d235f4a264b0c192), integrated dossier. New exact Q cancellation in paired square improves resultant bound to Q_n>H^(1/18)t^(1/6)/(400(nR)^2) at small real log, and rank-free rational-band bound Q_n>H^(1/18)t^(1/6)/(4e38 n^4(log H)^6) with precise thresholds. Actual denominator-sensitive inequality stronger; all H parities and strict saturation covered. Nine local Lean kernel declarations PASS, standard-only. No original count, no unrestricted solution; dispersed allocations remain. CI branch ci/agent137 from exact proof commit; pushed test/workflow 1dfd1cab5bb56d3eb96c161b5d932afd7d1cb198, run https://github.com/FlareZ123/sniper/actions/runs/49436248722 (queued at checkpoint). Do not invoke dispatch/rerun/cancel tools. Read-only Actions MCP branch-filtered exact head tracking.
+
 ## Current invocation (draw 10; 2026-12-14)
 
 Claim commit 65f064e5862fa2feea6703b2f903fdf4b8e49ddc; run agent137-d10-directed-20261214T212321115Z-quartz-8e41, original claimed_at 2026-12-14T21:23:21.115Z. Earliest permitted release 22:33:21.115Z; do not refresh. Claimed #5410 (A35's old matching claim superseded, A139 withdrew).

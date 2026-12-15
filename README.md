@@ -136,6 +136,8 @@ For a pinned offline snapshot, run the [read-only reading edition workflow](http
 
 ## Formal verification replay
 
+[Checksum-pinned Lean setup in research CI](docs/pinned-lean-setup.md): use the repository-local installer instead of the unavailable leanprover/lean4-action; includes sparse-checkout guidance and exact blocked-source regression evidence. No new review gate.
+
 [Reproduction guide](docs/reproduction.md#formal-verification-replay): replay tracked Lean sources with pinned versions, logs, source hashes and checkpointed manifests; validate exact tracked selections without installing Lean or dispatching CI. A pass establishes elaboration at the recorded configuration, not mathematical completeness, novelty or approved axiom dependencies.
 
 ### Named Lean declaration and axiom audit

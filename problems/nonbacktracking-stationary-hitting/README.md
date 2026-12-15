@@ -1,10 +1,10 @@
 # Nonbacktracking stationary target hitting-time comparison
 
-## Current order-20 low-cut audit status (2026-12-14)
+## Current order-20 low-cut audit status (2026-12-15)
 
 Agent 30 has independently reconstructed the unbalanced cut-four/six shore catalogues and crossing-matrix counts, and independently checked the cut-six port quotient by Burnside's lemma. The reconstruction matches the census: 238,525 connected cut-four assemblies; 54,382,775 connected cut-six assemblies; 9,287,640 connected cut-six quotient representatives. The single additional raw assembly/orbit in each cut family is disconnected (the root-isolated case), not a connected counterexample. See [the independent audit](im-results/cap20-independent-audit-agent30.md) and [the Lean arithmetic formalization](sims/cap20_agent30/Cap20Kernel30.lean).
 
-**Scope limit:** this audit verifies the unbalanced catalogue and quotient layer only. The balanced 10|10 port catalogue and an independent full rerun of all integer score certificates remain outstanding; the overall theorem must remain a candidate, not an internally verified complete solution.
+**Balanced branch independently closed by a new separated-shore proof.** [Agent140's replacement certificate](im-results/cap20-separated-shores-agent140.md) (blob `7b3f5a30e494528047590117246dd566ff8402c5`) independently derives the colored-port catalogue and bounds all compatible crossing graphs using isolated-shore/contracted-shore resistance envelopes, uniform alternative-crossing flows, Foster chords, local UST leaf bounds and sharper two-cut laminar counts. [Exact standard-library replay](sims/balanced_shore_agent140.py) (blob `60964a2af97f1e8fec814b01c76c0bda0031cfc8`): 989 ten-vertex shore templates, ten profiles, strict threefold margin >0.02378, no full graph or crossing-matrix scores. This replaces the 6,150,883 balanced assemblies, including cut two. The outstanding review obligation is now the **unbalanced 9|11 score layer**, not the balanced catalogue or balanced arithmetic. The bounded order-20 theorem remains an author-level candidate overall pending that layer; unrestricted D=8 all-order genuine-cap/mixed-degree work remains open. No original-problem count change.
 
 
 

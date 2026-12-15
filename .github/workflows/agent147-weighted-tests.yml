@@ -1,0 +1,20 @@
+name: Agent147 exact Clebsch and flag-barrier replay
+on:
+  push:
+    branches: [ci/agent147]
+    paths: ['.github/workflows/agent147-weighted-tests.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/khamseh-safareh-double-star-ramsey/sims
+      - run: |
+          cd problems/khamseh-safareh-double-star-ramsey/sims
+          python3 verify_weighted_clebsch_agent147.py
+          python3 flag_barrier_agent147.py
