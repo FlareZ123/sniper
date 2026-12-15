@@ -39,4 +39,34 @@ theorem a7_max_c : maxC 7 = 269 := by decide
 theorem a8_max_c : maxC 8 = 309 := by decide
 theorem a9_max_c : maxC 9 = 349 := by decide
 
+
+/-- Coefficients of the geometric polynomial G_m(z)=1+z+...+z^m. -/
+def geomCoeff (m k : Nat) : Int := if k ≤ m then 1 else 0
+
+/-- Coefficients of its formal derivative G'_m(z). -/
+def geomDerivCoeff (m k : Nat) : Int :=
+  if k < m then (k + 1 : Int) else 0
+
+/-- Coefficientwise form of (1-z)G'_m(z)=G_m(z)-(m+1)z^m.
+    This is the integer-polynomial identity used at the d=-1 root-of-unity
+    specialization; it is checked for every coefficient index. -/
+theorem geom_deriv_coeff_identity (m k : Nat) :
+    geomDerivCoeff m k -
+      (if k = 0 then 0 else geomDerivCoeff m (k - 1)) =
+    geomCoeff m k - (if k = m then (m + 1 : Int) else 0) := by
+  by_cases hk0 : k = 0
+  · subst k
+    simp [geomCoeff, geomDerivCoeff]
+  · by_cases hkm : k = m
+    · subst k
+      simp [geomCoeff, geomDerivCoeff, hk0]
+    · by_cases hkle : k ≤ m
+      · have hklt : k < m := by omega
+        have hprev : k - 1 < m := by omega
+        simp [geomCoeff, geomDerivCoeff, hk0, hkm, hklt, hprev]
+        omega
+      · have hgt : m < k := by omega
+        have hprev : ¬ k - 1 < m := by omega
+        simp [geomCoeff, geomDerivCoeff, hk0, hkm, hgt, hprev]
+
 end ScherbakA7A9Finite39
