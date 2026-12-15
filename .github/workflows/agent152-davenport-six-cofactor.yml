@@ -10,6 +10,7 @@ on:
       - problems/davenport-c6-rank5/sims/SymmetricSquare152.lean
       - problems/davenport-c6-rank5/sims/quotient_322152.py
       - problems/davenport-c6-rank5/sims/quotient_322_signature152.py
+      - problems/davenport-c6-rank5/sims/stabilizer_322.py
       - problems/davenport-c6-rank5/im-results/quotient-322-agent152.md
       - problems/davenport-c6-rank5/im-results/six-projection-cofactor-normal-form-agent152.md
       - .github/workflows/agent152-davenport-six-cofactor.yml
