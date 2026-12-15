@@ -1,0 +1,26 @@
+name: Agent131 Chu two AP replay
+on:
+  push:
+    branches: [ci/agent131]
+    paths:
+      - '.github/workflows/agent131-chu-two-ap.yml'
+      - 'problems/chu-two-progressions-mstd/**'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/chu-two-progressions-mstd
+      - uses: leanprover/lean4-action@v1
+        with:
+          use-mathlib-cache: false
+          lean-version: 4.36.0-rc2
+      - run: |
+          cd problems/chu-two-progressions-mstd
+          lean sims/ChuTwoAP131.lean | tee lean.log
+          g++ -O3 -std=c++17 -Wall -Wextra sims/replay_agent131.cpp -o /tmp/replay
+          /tmp/replay
