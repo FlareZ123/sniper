@@ -59,7 +59,7 @@ Inductively, any interval I of this path has
 where M_I is its maximum two-sided weak-reachability-set size under the restricted order. Applying the previous paragraph to the two intervals after deleting r gives M_{I_i}≤M-1, and therefore
 
 \[
-D+1=1+|I_1|+|I_2|
+k+1=1+|I_1|+|I_2|
 \le 1+2(2^{M-1}-1)=2^M-1.
 \]
 
@@ -69,6 +69,6 @@ Hence M≥ceil(log_2(D+2)). This holds for every ordering \sigma, and the chosen
 
 - The path-family counterexample in the main dossier is the t=0 special case.
 - The upper bound applies to every orientation and every radius; it is not restricted to orientations that are acyclic on all of G. It sharpens componentwise to 1 plus the maximum component feedback vertex number.
-- The lower bound uses only a diametral path and works even when that path has chords.
+- More precisely, every radius k up to the component diameter has the logarithmic lower bound; the proof uses only a length-k subpath and works even when that path has chords.
 - This strengthens the graph-class robustness of the weak-half disproof. It does not settle the separate strong-coloring comparison or either strong factor-two question.
 - No new original-problem count is claimed. The result should be treated as a companion to the existing Problem 3.5 candidate, pending independent reconstruction and source-definition review.
