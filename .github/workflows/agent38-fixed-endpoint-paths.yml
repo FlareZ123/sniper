@@ -1,0 +1,22 @@
+name: Agent38 fixed-endpoint Gram path certificates
+on:
+  push:
+    branches:
+      - ci/agent38
+    paths:
+      - 'problems/inversion-diameter-blowups/sims/fixed_endpoint_paths_agent38.py'
+      - '.github/workflows/agent38-fixed-endpoint-paths.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            problems/inversion-diameter-blowups/sims/fixed_endpoint_paths_agent38.py
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/inversion-diameter-blowups/sims/fixed_endpoint_paths_agent38.py
