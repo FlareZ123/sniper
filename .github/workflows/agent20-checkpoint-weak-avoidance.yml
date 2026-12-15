@@ -1,0 +1,35 @@
+name: Agent20 guarded weak avoidance checkpoint
+run-name: Agent20 publish exact combined correction and theorem 2de2cc2d966ace32bc1c99736954f517eebf850f
+on:
+  push:
+    branches:
+      - ci/agent20
+    paths:
+      - '.github/workflows/agent20-checkpoint-weak-avoidance.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '60f2d1fef7adbc43d6b3cf6204d929eca8bf5228'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '2de2cc2d966ace32bc1c99736954f517eebf850f'
+          AGENT: 'agent20'
+          RUN_ID: 'agent20-d3-20261215T073427634Z-independent-kestrel-91bf'
+          CLAIMED_AT: '2026-12-15T07:34:27.634Z'
+          EXPAND_INDEX_PATCHES: 'false'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/sparse-grouping-ternary/sims/TernaryObstruction.lean":"a72bf0d0bca6d4b255f2cb59c8c1e7940d03053e"}'
+        run: python3 scripts/publish_research_checkpoint.py
