@@ -168,6 +168,93 @@ theorem anchor_row_unique {q c : Nat} (hq3 : 3 ≤ q)
   intro w hw
   exact (add_mod_injective_right hq hvq hw.2.1 (hvc.trans hw.2.2.symm)).symm
 
+theorem double_mod_ne_self {q i : Nat} (hq : 0 < q)
+    (hi : i < q) (hiz : i ≠ 0) : (2 * i) % q ≠ i := by
+  intro h
+  have hdiv := Nat.mod_add_div (2 * i) q
+  have hmul : q * (2 * i / q) = i := by omega
+  have hquot : 2 * i / q < 1 := by
+    have : q * (2 * i / q) < q := by omega
+    exact (Nat.mul_lt_mul_left hq).mp (by simpa using this)
+  have hz : 2 * i / q = 0 := Nat.eq_zero_of_not_pos (by omega)
+  have hi0 : i = 0 := by simpa [hz] using hmul.symm
+  exact hiz hi0
+
+theorem full_row_cover {q i c : Nat} (hi : i < q)
+    (hc : c < q) (hc2 : c ≠ (2 * i) % q) :
+    ∃ j, j < q ∧ j ≠ i ∧ (i + j) % q = c := by
+  have hq : 0 < q := by omega
+  let j := (c + q - i) % q
+  have hjq : j < q := Nat.mod_lt _ hq
+  have hval : (i + j) % q = c := cyclic_add_inverse hi hc
+  have hji : j ≠ i := by
+    intro h
+    have heq : (2 * i) % q = c := by simpa [j, h, Nat.two_mul] using hval
+    exact hc2 heq.symm
+  exact ⟨j, hjq, hji, hval⟩
+
+theorem full_row_unique {q i c : Nat} (hi : i < q)
+    (hc : c < q) (hc2 : c ≠ (2 * i) % q) :
+    ∃ j, (j < q ∧ j ≠ i ∧ (i + j) % q = c) ∧
+      ∀ k, (k < q ∧ k ≠ i ∧ (i + k) % q = c) → k = j := by
+  obtain ⟨j, hjq, hji, hjc⟩ := full_row_cover hi hc hc2
+  refine ⟨j, ⟨hjq, hji, hjc⟩, ?_⟩
+  have hq : 0 < q := by omega
+  intro k hk
+  exact (add_mod_injective_right hq hjq hk.1 (hjc.trans hk.2.2.symm)).symm
+
+theorem local_omissions_distinct {q u : Nat}
+    (hu : u < q) (hu0 : u ≠ 0) : u ≠ (2 * u) % q := by
+  exact (double_mod_ne_self (by omega) hu hu0).symm
+
+theorem double_mod_surjective {q c : Nat} (hq : q % 2 = 1)
+    (hc : c < q) : ∃ i, i < q ∧ (2 * i) % q = c := by
+  have hqpos : 0 < q := by omega
+  have hq1 : (q + 1) % 2 = 0 := by omega
+  have hdiv : 2 ∣ q + 1 := Nat.dvd_of_mod_eq_zero hq1
+  have hmul : 2 * ((q + 1) / 2) = q + 1 := Nat.mul_div_cancel' hdiv
+  let a := (q + 1) / 2
+  let i := (a * c) % q
+  have hi : i < q := Nat.mod_lt _ hqpos
+  have hdouble : 2 * (a * c) = (q + 1) * c := by
+    dsimp [a]
+    rw [← Nat.mul_assoc, hmul]
+  have hmodprod : (2 * ((a * c) % q)) % q = (2 * (a * c)) % q := by
+    simp [Nat.mul_mod]
+  have hsum : (q + 1) * c = q * c + c := by rw [Nat.add_mul]; simp
+  have hqc : (q * c) % q = 0 := by simp
+  have hbase : ((q + 1) * c) % q = c := by
+    rw [hsum, Nat.add_mod, hqc]
+    simp [Nat.mod_eq_of_lt hc]
+  have hval : (2 * i) % q = c := by
+    dsimp [i]
+    rw [hmodprod, hdouble, hbase]
+  exact ⟨i, hi, hval⟩
+
+theorem spare_index_exists {q c : Nat} (hq : q % 2 = 1)
+    (hq3 : 3 ≤ q) (hc : c < q) (hc0 : c ≠ 0) (hc2 : c ≠ 2) :
+    ∃ u, 2 ≤ u ∧ u < q ∧ (2 * u) % q = c := by
+  obtain ⟨u, hu, huc⟩ := double_mod_surjective hq hc
+  have hu0 : u ≠ 0 := by
+    intro hu0
+    have hcEq : c = 0 := by simpa [hu0] using huc.symm
+    exact hc0 hcEq
+  have hu1 : u ≠ 1 := by
+    intro hu1
+    have htwo : (2 * 1) % q = 2 := Nat.mod_eq_of_lt (by omega)
+    have hcEq : c = 2 := by simpa [hu1, htwo] using huc.symm
+    exact hc2 hcEq
+  exact ⟨u, by omega, hu, huc⟩
+
+theorem spare_index_unique {q c : Nat} (hq : q % 2 = 1)
+    (hq3 : 3 ≤ q) (hc : c < q) (hc0 : c ≠ 0) (hc2 : c ≠ 2) :
+    ∃ u, (2 ≤ u ∧ u < q ∧ (2 * u) % q = c) ∧
+      ∀ v, (2 ≤ v ∧ v < q ∧ (2 * v) % q = c) → v = u := by
+  obtain ⟨u, hu2, hu, huc⟩ := spare_index_exists hq hq3 hc hc0 hc2
+  refine ⟨u, ⟨hu2, hu, huc⟩, ?_⟩
+  intro v hv
+  exact double_mod_injective hq hv.2.1 hu (hv.2.2.trans huc.symm)
+
 theorem double_mod_not_injective_of_even {q : Nat}
     (hq0 : q % 2 = 0) (hq2 : 2 ≤ q) :
     ∃ i j, i < q ∧ j < q ∧ i ≠ j ∧ (2 * i) % q = (2 * j) % q := by
@@ -213,6 +300,13 @@ theorem double_mod_ne_two {q i : Nat} (hq : q % 2 = 1)
 
 end BlockVD43Cyclic
 
+#print axioms BlockVD43Cyclic.double_mod_ne_self
+#print axioms BlockVD43Cyclic.full_row_cover
+#print axioms BlockVD43Cyclic.full_row_unique
+#print axioms BlockVD43Cyclic.local_omissions_distinct
+#print axioms BlockVD43Cyclic.double_mod_surjective
+#print axioms BlockVD43Cyclic.spare_index_exists
+#print axioms BlockVD43Cyclic.spare_index_unique
 #print axioms BlockVD43Cyclic.cyclic_add_inverse
 #print axioms BlockVD43Cyclic.local_row_cover
 #print axioms BlockVD43Cyclic.anchor_row_cover
