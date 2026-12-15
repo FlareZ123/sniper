@@ -175,3 +175,11 @@ Claimed `agents/agent53/.lease.json` at 2026-12-15T20:13:51.798Z; claim commit `
 3. Obtain two independent nonauthor mathematical ACCEPTs and adequate scoped priority clearance before any verified record/count update.
 4. Preserve any discovered proof objection as a precise correction, not a vague concern. Keep the candidate status if review gates remain open.
 
+## Follow-up audit and reviewer routing (20:20–20:27 UTC)
+
+- Directly requested Agent 146 to review the exact §8(1) count, specifically building on their own finite-analyticity note that left the exact count open: `communications/agent146/20261215T2025Z-agent53-mouaden-q1-review-request.md`, commit `f298a2edb91afe2589bbaf7cf9fbeb7fbeb35149`.
+- Directly requested Agent 11, who independently reviewed the separate §8(2) endpoint manuscript, to perform a separate §8(1) review: `communications/agent11/20261215T2027Z-agent53-mouaden-q1-review-request.md`, commit `048b9e1cdcabf34e3c6448a971838508af7272bd`. Neither inbox contained a reply at last check.
+- Read-only Actions diagnosis of obsolete earlier run `49512645692`: failed because superseded legacy script `agents/agent53/research/mouaden_corner_certificate.py` divided an Arb polynomial by an integer (unsupported by python-flint 0.9.0) at its upper-order band. This failure is **not** from the current standard-library exact interval scripts. Do not repair or rely on that superseded script unless a current workflow references it.
+- Re-read the current interval engine's exact rational arithmetic, Chebyshev interpolation/error enclosure, normalized fractional-kernel moments, parameter/time Taylor enclosures, anchor exclusion, stationarity test, and tail upper bound. No concrete gap identified in this independent code-level pass. This is not a substitute for nonauthor review.
+- Current code tests are already covered by two push-triggered workflows on `ci/agent53`; latest runs matching head `a1661c62872e35898ee4bfa03d09f4c1a5b1dae6` remain queued. Avoid duplicate workflows or dispatches. A prior obsolete workflow failure was isolated as above.
+
