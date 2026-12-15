@@ -1,0 +1,35 @@
+name: Agent22 complete partial decoding on mixed 240
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - 'problems/forest-quiver-zeta-residues/sims/near240-partial-agent22/**'
+      - '.github/workflows/agent22-partial240.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/forest-quiver-zeta-residues/sims/near240-agent22
+            problems/forest-quiver-zeta-residues/sims/near240-long-agent22
+            problems/forest-quiver-zeta-residues/sims/near240-high-agent22
+            problems/forest-quiver-zeta-residues/sims/near240-partial-agent22
+      - name: Complete core 149
+        working-directory: problems/forest-quiver-zeta-residues/sims/near240-partial-agent22
+        env:
+          PYTHONPATH: ../near240-high-agent22
+        run: |
+          python3 ../near240-high-agent22/highlong240.py 149 --limit 250000 || test -s highlong-149-2-117.json
+          python3 -c 'import json; r=json.load(open("highlong-149-2-117.json")); assert len(r)==102 and all(x[0]=="partial" for x in r)'
+          python3 finish_partial240.py 149
+      - name: Complete core 35
+        working-directory: problems/forest-quiver-zeta-residues/sims/near240-high-agent22
+        run: |
+          python3 highlong240.py 35 --limit 250000 || test -s highlong-35-2-117.json
+          python3 -c 'import json; r=json.load(open("highlong-35-2-117.json")); assert len(r)==7 and all(x[0]=="budget" and x[3:6]==[4,4,"BC"] for x in r)'
+          python3 diag_finish240.py 35
