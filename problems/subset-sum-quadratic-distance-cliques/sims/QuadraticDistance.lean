@@ -60,3 +60,5 @@ theorem block_distance_scale (k c d : Int) :
       k * (2 * (c - d)) := by
   simp only [Int.two_mul, Int.mul_assoc, Int.mul_sub, Int.sub_mul, Int.mul_add, Int.mul_one]
   omega
+
+#print axioms block_distance_scale

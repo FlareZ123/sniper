@@ -65,7 +65,7 @@ For every odd prime \(p\), the set of squares has size \((p+1)/2\); Cauchy–Dav
 
 ## Formal and computational artifacts
 
-- [Lean polarization proof](sims/QuadraticDistance.lean) kernel-checks finite-support polarization over \(\mathbb Z\) the equal-norm/constant-Gram distance formula, and the block-distance scaling identity used by the disjoint-k-block reduction. These polynomial identities descend to \(\mathbb F_p\); certificate extraction and infinite matching are not formalized. Lean 4.36.0-rc2 reports only standard propext and Quot.sound dependencies.
+- [Lean polarization proof](sims/QuadraticDistance.lean) kernel-checks finite-support polarization over \(\mathbb Z\), the equal-norm/constant-Gram distance formula, and the block-distance scaling identity used by the disjoint-k-block reduction. These polynomial identities descend to \(\mathbb F_p\); certificate extraction and infinite matching are not formalized. Lean 4.36.0-rc2 reports only standard propext and Quot.sound dependencies.
 - [Finite geometry regression](sims/check_equilateral_geometry.py) checks every nonzero \(t\) for primes \(5\le p\le101\), using 48 vectors per case, and performs deterministic random polarization checks and checks 24,000 block-distance scaling instances. This is finite evidence, not a proof of Question 9.1.
 
 ## Next decisive obligation
