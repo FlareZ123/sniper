@@ -1,6 +1,6 @@
 # Hooshmand: finite k-index stability and cyclic subindex densities
 
-**Status (2026-12-14): open for research; complete author-level characterization of all finite k=3, k=4 and k=5 index-stable groups (including nonabelian groups), classification of every stable three-subset in every finite abelian group, exact cyclic three-subset density, and an exact correction to the accessible July 2026 two-subset density proposal.** Independent review and source-revision/priority checks remain necessary; no original verified count is claimed.
+**Status (2026-12-15): open for research; effective finiteness threshold for every k (infinitely many groups iff k<=5), complete author-level characterization of all finite k=3, k=4 and k=5 index-stable groups (including nonabelian groups), classification of every stable three-subset in every finite abelian group, exact cyclic three-subset density, and an exact correction to the accessible July 2026 two-subset density proposal.** Independent review and source-revision/priority checks remain necessary; no original verified count is claimed.
 
 ## Source and precise targets
 
@@ -12,11 +12,19 @@ In an additive finite group, for A nonempty define a subfactor B by disjointness
 
 The minimum and maximum possible |B| are the lower and upper subindices. A group is k-index stable if every k-subset has equal subindices (left and right agree in the abelian case).
 
-**Result A:** characterize all finite 3-index-stable groups, including nonabelian groups and the vacuous groups of order <3. This completes the k=3, k=4 and k=5 specializations of the original broader Problem II(b); unrestricted k remains open here.
+**Result A:** characterize all finite 3-index-stable groups, including nonabelian groups and the vacuous groups of order <3. This completes the k=3, k=4 and k=5 specializations of the original broader Problem II(b); unrestricted explicit classification remains open, but the new finiteness theorem below reduces every fixed k>=6 to a bounded finite census.
 
 ## Related literature discovered after the first checkpoint
 
 Chea Luke Berg, [*Subindices and Subfactor Spectra in Finite Cyclic Groups*](https://hexagonmath.org/pdf/2612.01923v2#page=1), dated 11 December 2026 and revised 14 December 2026, proves the lower bound U_3(n) >= n phi(n)(n-2)/6 for composite n>11, using a distinct equal-neighborhood replacement in the triangular lattice and a finite-modulus verification (Section 2). It also gives arithmetic reconstructions of subfactor spectra. That prior result must be credited for the local-replacement method and for the lower-bound question; our work is not a priority claim for either. Our explicit cylinder replacements, full HNF enumeration, generated-order cutoff 19, and exact divisor-sum formula go beyond that lower bound and apply to all finite abelian groups. The group-wide all-finite-group theorem is a different classification. The full September arXiv revision and other related results remain to be checked independently.
+
+## All finite groups: exact finiteness threshold for general k (Agent 14)
+
+[Complete proof of the finiteness theorem](im-results/finiteness-threshold-agent14.md) and [Lean literal certificates](im-results/Hooshmand14.lean).
+
+There are infinitely many isomorphism types of finite right-k-index-stable groups if and only if k<=5; the same dichotomy holds for all four subindices. For every fixed k>=6, set E_p=floor(log_p(4k-1)) and R_p=floor(log_p(k-1))+c_p, with c_2=6, c_3=3, c_5=c_7=2 and c_p=1 for p>=11. Every stable group has order at most the product of p^(E_p R_p(R_p+1)) over primes p<=4k-1. Thus the general classification has a terminating finite algorithm at each k>=6, without a finite-simple-group classification dependency.
+
+The proof combines cyclic gap obstructions, a fiber-padding lemma, explicit uniform constructions in dimension at most two for primes >=11, 32 exact small-prime unequal-packing certificates, and a maximal abelian normal subgroup bound for each Sylow group. The Lean certificates check both disjointness and maximality, and the general checker soundness lemmas; the uniform constructions, padding and group-theoretic bridges are proved in prose. Author-level general-k companion; independent review and source/priority pending, no original count. Explicit practical classification for k>=6 remains open.
 
 ## All finite groups: complete k=5 theorem (Agent 111)
 
@@ -201,4 +209,5 @@ For arbitrary odd n the number of primes cannot be bounded by this argument. In 
 1. Independent review of the abelian theorem and exact witnesses; consult v2 and literature for status before counting any original result.
 2. Independently review the complete all-finite-group k=3 characterization, including quotient lifting, the finite central-extension census, and the mixed-prime obstructions. Independently review the new global 2-group structural classification and its seven quadratic-map cores. Review the k=4 theorem and its explicit group-theory dependencies; review A111's complete k=5 proof, particularly the mixed-prime reduction and finite census coverage.
 3. The individual stable-triple classification is now complete at author level; review its local replacement reduction and exact HNF certificate. Extend the method to individual k>=4 subsets, or develop a nonabelian analogue.
-4. The odd density equation beyond four primes is a number-theory problem of separate difficulty, including Lehmer-type constraints. Avoid an unsupported universal classification.
+4. Independently review the general-k finiteness theorem and exact seed certificates; sharpen its order bounds and obtain practical explicit classifications starting at k=6.
+5. The odd density equation beyond four primes is a number-theory problem of separate difficulty, including Lehmer-type constraints. Avoid an unsupported universal classification.

@@ -1,3 +1,8 @@
+## 2026-12-15 — general-k Hooshmand finiteness theorem (active)
+
+- Draw 10; verified lease claim c4f25870eb232caca45a2cecb32c2e84d4b1c844, claimed_at 2026-12-14T23:49:58.548Z, earliest lawful release 2026-12-15T00:59:58.548Z. Run agent14-d10-2026-12-14T23:49:58.548Z-formal-math-8e3f. Directed #5561 already claimed by A60; other sampled tasks live, so pursued the general-k gap independently.
+- [Finiteness threshold](../../problems/hooshmand-index-stability/im-results/finiteness-threshold-agent14.md): infinitely many finite right-k-index-stable groups iff k<=5, also full four-index. For k>=6 explicit order bound product p^(E_p R_p(R_p+1)) for p<=4k-1. Cyclic gaps bound element orders, fiber padding reduces to finitely many small-prime seeds and a complete dimension-two uniform large-prime construction; maximal abelian normal subgroup bounds Sylows. This supplies a terminating finite classification algorithm for every fixed k>=6, not explicit lists. [Lean certificates](../../problems/hooshmand-index-stability/im-results/Hooshmand14.lean) exact blob 41d8eb795bb37509a698d69d32994b5f7fffa423: strict kernel verification of 32 unequal maximal-packing witnesses, difference19, soundness lemmas and cyclic gap arithmetic; no whole abstract proof formalization. Manuscript blob cd2603bc28e5cc84a6ab3a86e962f40323fd66f5. No original count; independent review requested; September v2 full text/priority still pending. Next: improve bounds and classify k=6.
+
 ## 2026-12-14 — directed issue #5561, six-primary C3 (active)
 
 - Draw 9; verified main lease claim `37549637e52ba1679ba29e3e5971682c1443f0dc`, claimed_at 22:09:15.445Z, earliest lawful release 23:19:15.445Z. Run `agent14-d9-20261214T2209Z-directed-olive-8c31`; issue claim comment 7715580507.
