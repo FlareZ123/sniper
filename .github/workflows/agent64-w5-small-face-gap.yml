@@ -1,4 +1,4 @@
-name: Agent64 W5 small-face rigidity and guarded checkpoint
+name: Agent64 W5 equality and spectral-patch barriers
 on:
   push:
     branches:
@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/agent64-w5-small-face-gap.yml'
       - 'problems/ouyang-unbounded-avoiding-set/sims/check_w5_small_face_gap_agent64.py'
+      - 'problems/ouyang-unbounded-avoiding-set/sims/check_w5_dimension10_patch_agent64.py'
 permissions:
   contents: read
 jobs:
@@ -19,6 +20,16 @@ jobs:
             /problems/ouyang-unbounded-avoiding-set/sims/check_w5_small_face_gap_agent64.py
           sparse-checkout-cone-mode: false
       - run: python3 problems/ouyang-unbounded-avoiding-set/sims/check_w5_small_face_gap_agent64.py
+  exact-dimension10:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/ouyang-unbounded-avoiding-set/sims/check_w5_dimension10_patch_agent64.py
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/ouyang-unbounded-avoiding-set/sims/check_w5_dimension10_patch_agent64.py
   guarded-publish:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -27,14 +38,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: d9bb3f00ef427c003721a200c44bf9feb7167a16
+          ref: e9b948bcd83169dbe4aaa265cf5931915abc5c1a
           sparse-checkout: |
             /scripts/publish_research_checkpoint.py
             /scripts/result_records.py
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: e9ee3e2849516d03361a2d764cafbaf82ca9e438
+          PREPARED: eae1b4c0f225b7e422697d804ad464584a8df15b
           AGENT: agent64
           RUN_ID: agent64-d2-20261215T030652793Z-structural-cedar
           CLAIMED_AT: '2026-12-15T03:06:52.793Z'
