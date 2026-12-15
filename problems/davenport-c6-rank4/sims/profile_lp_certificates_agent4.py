@@ -64,6 +64,29 @@ def verify_dual(item):
     assert Fraction(bad_count * lam, 2) >= 1
     assert lam * rhs - 10 * lam == 0
 
+def compositions(total, parts):
+    """Yield every weak composition of total into parts nonnegative entries."""
+    if parts == 1:
+        yield (total,)
+        return
+    for first in range(total + 1):
+        for rest in compositions(total - first, parts - 1):
+            yield (first,) + rest
+
+def verify_integer_profile(E, C, singleton, five, values, other_types):
+    delta = {g: (-1 if g in C else values[other_types.index(g)])
+             for g in range(4, 16)}
+    assert sum(delta.values()) == 3
+    for w in range(16):
+        H = [g for g in range(4, 16) if hit(w, g)]
+        gap = sum(1 - 2 * delta[g] for g in H)
+        if gap < 0:
+            return False
+        if gap == 0 and (any(hit(w, g) for g in C) or
+                         (hit(w, singleton) and hit(w, five))):
+            return False
+    return True
+
 def main():
     integral = set()
     for E, C, singleton, five, plus in PROFILES:
@@ -79,10 +102,21 @@ def main():
         dual.add(item[:4])
     all_placements = placement_set()
     assert len(all_placements) == 48
+    # Exhaust every nonnegative integer shift vector, not only 0/1 five-subsets.
+    integer_vectors = 0
+    integer_covered = set()
+    for E, C, singleton, five in all_placements:
+        other_types = [g for g in range(4, 16) if g not in C]
+        for values in compositions(5, len(other_types)):
+            if verify_integer_profile(E, C, singleton, five, values, other_types):
+                integer_vectors += 1
+                integer_covered.add((E, C, singleton, five))
+    assert integer_vectors == 42 and integer_covered == integral
     assert len(integral) == 30 and len(fractional) == 4 and len(dual) == 14
     assert not (integral & fractional or integral & dual or fractional & dual)
     assert integral | fractional | dual == all_placements
     print("PASS: 30 integral profiles, 4 half-integral profiles, 14 exact dual obstructions.")
+    print("PASS: 96,096 nonnegative integer compositions give exactly 42 certificates on 30 placements.")
     print("PASS: exhaustive disjoint 30+4+14 partition of all 48 ordered placements.")
 
 if __name__ == "__main__":
