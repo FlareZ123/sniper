@@ -85,3 +85,18 @@ The same certificate applies with \(S,F\) interchanged.
 The signed coefficients reproduce the fractional shift vector, preserve a common right-hand side \(1/2\) if the constituent minimum-orbit identities can be linearly combined, and cancel every forbidden zero-gap incidence coefficient. The exact Python verifier checks the marginal, full-gap, and zero-gap cancellation identities; the Lean file checks the same finite certificates by kernel reduction.
 
 This does **not** yet prove that the actual exterior-algebra products cancel. For a fixed forbidden \(w\), the high-degree term may carry a \(P\)-dependent product of \(H\)-only factors. The remaining mathematical obligation is to show that this factor is common up to a normalizable scalar, or to solve the stronger product-valued cancellation system using the actual-position weights. Until that is established, the certificates are an exact combinatorial route rather than an exclusion of the original Davenport configuration.
+
+## Product-valued normalization criterion
+
+Suppose the unsafe top-degree term for fixed forbidden \(w\) factors as \(\alpha_P E_w\Omega\), where \(\Omega\) spans the relevant top exterior component and \(\alpha_P\ne0\) is the scalar contributed by the \(P\)-dependent \(H\)-only product. A linear combination with coefficients \(a_P\) must satisfy
+\[
+\sum_P a_P=1,\qquad
+\sum_{P:\,\operatorname{gap}_P(w)=0}a_P\alpha_P=0
+\quad\text{for every forbidden }w.
+\]
+Let \(B_{wP}=1_{\operatorname{gap}_P(w)=0}\) and \(d_P=\alpha_Pa_P\). The problem becomes
+\[
+Bd=0,\qquad \sum_P d_P/\alpha_P=1.
+\]
+Such a normalized vector exists exactly when \((1/\alpha_P)_P\) is not in the row space of \(B\). In particular, if two five-subsets \(P,Q\) have identical incidence columns in \(B\) but \(\alpha_P\ne\alpha_Q\), then the row-space obstruction is impossible: every row-space vector has equal \(P,Q\) coordinates, whereas \(1/\alpha_P\ne1/\alpha_Q\). This gives a concrete sufficient condition to test once the top-wedge factorization is established.
+
