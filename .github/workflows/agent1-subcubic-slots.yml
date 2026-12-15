@@ -1,0 +1,56 @@
+name: Agent 1 subcubic full abstract selection replay
+on:
+  push:
+    branches: [ci/agent1]
+    paths:
+      - '.github/workflows/agent1-subcubic-slots.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/autographforge-regular-restrained-total/sims/SubcubicSlots1.lean.gz.b64'
+      - 'problems/autographforge-regular-restrained-total/sims/subcubic_slot_repair_agent1.py.gz.b64'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/autographforge-regular-restrained-total/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Replay complete abstract selection theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/autographforge-regular-restrained-total/sims/SubcubicSlots1.lean.gz.b64')" = 448b13d59b267ff3b648d82ad9908f8aebe51cdb
+          base64 -d 'problems/autographforge-regular-restrained-total/sims/SubcubicSlots1.lean.gz.b64' | gzip -d > "$RUNNER_TEMP/SubcubicSlots1.lean"
+          cd "$RUNNER_TEMP"
+          echo 'dcfb0057beddd8f3d40d874beb76e4baf2d28126210034fe9ebf05dec57d9bab  SubcubicSlots1.lean' | sha256sum -c
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o SubcubicSlots1.olean SubcubicSlots1.lean | tee cubic-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          expected = {'selection','optimal_budget','sat_double_no_double_X','paid_swap'}
+          rows = re.findall(r"'SubcubicSlots1\.([A-Za-z_]+)' depends on axioms: \[([^\]]*)\]", Path('cubic-axioms.txt').read_text())
+          assert len(rows) == len(expected) and {x for x,_ in rows} == expected, rows
+          for name, axioms in rows:
+              assert set(axioms.split(', ')) <= {'propext','Classical.choice','Quot.sound'}, (name, axioms)
+          PY
+          LEAN_PATH="$PWD" leanchecker --verbose SubcubicSlots1
+      - name: Replay deterministic constructive diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/autographforge-regular-restrained-total/sims/subcubic_slot_repair_agent1.py.gz.b64')" = 8dad0e5d0ba00a80911794d15181b9f758c7caba
+          base64 -d 'problems/autographforge-regular-restrained-total/sims/subcubic_slot_repair_agent1.py.gz.b64' | gzip -d > "$RUNNER_TEMP/subcubic_slot_repair_agent1.py"
+          cd "$RUNNER_TEMP"
+          echo '1c5286c0c0b2f58a5f123c0b00a7c270ae88a3952b3aceee9174e2c3faf16e9f  subcubic_slot_repair_agent1.py' | sha256sum -c
+          python3 -m pip install --disable-pip-version-check 'networkx==3.6.1'
+          python3 subcubic_slot_repair_agent1.py | tee subcubic-diagnostics.txt
+          grep -F 'PASS abstract valid instances=3462/5000, max improvement steps=27' subcubic-diagnostics.txt
+          grep -F 'PASS atlas graphs=149, leaf-containing total dominating sets=2404, max steps=3' subcubic-diagnostics.txt
+          grep -F 'PASS random actual graphs=600, max steps=17' subcubic-diagnostics.txt
