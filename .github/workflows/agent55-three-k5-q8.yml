@@ -1,0 +1,64 @@
+name: Agent55 maximal q8 exact-colour frontier
+on:
+  push:
+    branches:
+      - ci/agent55
+    paths:
+      - 'problems/edge-mapping-exclusive-ps/sims/three5_55.py'
+      - 'problems/edge-mapping-exclusive-ps/sims/three_ledger55.py'
+      - '.github/workflows/agent55-three-k5-q8.yml'
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - label: clean-a
+            keys: '5:0:8,5:1:8,5:3:8,5:4:8,5:6:8'
+          - label: clean-b
+            keys: '5:8:8,5:9:8,5:10:8,5:11:8,5:12:8'
+          - label: asym-a
+            keys: '5:14:8,5:20:7,5:20:8,5:24:7,5:24:8'
+          - label: asym-b
+            keys: '5:25:7,5:25:8,5:28:7,5:28:8'
+          - label: mutual
+            keys: '5:44:7,5:46:7,5:60:6,5:60:7'
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/edge-mapping-exclusive-ps/sims
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Exact census and strict Lean LRAT verification
+        run: |
+          set -euxo pipefail
+          cd problems/edge-mapping-exclusive-ps/sims
+          test "$(git hash-object sparse18.py)" = '430a2368534a5d61b0f1cfc6079088fc0a347f08'
+          test "$(git hash-object Mask594LRAT33.lean)" = 'b2009d49053c698eda8f7f8c0e87de0cca367e82'
+          python3 -c 'from three5_55 import allcases; d=allcases((5,)); print("SCALAR CASES",len(d),"LEDGERS",sum(map(len,d.values())),list(d)); assert len(d)==23 and sum(map(len,d.values()))==39'
+          lean --trust=0 -DwarningAsError=true -c "$RUNNER_TEMP/check.c" Mask594LRAT33.lean
+          leanc -O2 -o "$RUNNER_TEMP/check" "$RUNNER_TEMP/check.c"
+          python3 three5_55.py --profiles 5 --keys '${{ matrix.keys }}' --root /tmp/three5-55 --limit 180 --level 8 --cadical "$(command -v cadical)" --checker "$RUNNER_TEMP/check" --workers 2
+      - name: Preserve exact manifest and SAT relaxation models
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: three5-55-${{ matrix.label }}-manifest
+          path: |
+            /tmp/three5-55/manifest.json
+            /tmp/three5-55/*.model.json
