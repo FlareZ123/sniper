@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact low-cut orbit obstruction for nine prime valencies.
+"""Exact low-cut orbit obstruction for sixteen prime valencies.
 Uses only integer arithmetic; no graph catalogue or numerical spectra.
 """
 from math import gcd, isqrt
@@ -14,6 +14,13 @@ CASES = [
     (5209, 3528, 42, 42),
     (6619, 4480, 32, 70),
     (7459, 5040, 42, 60),
+    (14821, 9976, 58, 86),
+    (18097, 12168, 78, 78),
+    (18301, 12312, 54, 114),
+    (19687, 13248, 48, 138),
+    (20029, 13464, 66, 102),
+    (30241, 20296, 86, 118),
+    (41761, 28000, 100, 140),
 ]
 
 def prime_by_trial_division(p):
