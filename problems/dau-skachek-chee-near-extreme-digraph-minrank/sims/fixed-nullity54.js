@@ -118,7 +118,7 @@ function direct(n,E,F){
  }return best;
 }
 function regression(){
- let graphs=0,tests=0,assignments=0,targets=0,witnesses=0,maxBasis=0,maxStates=0;
+ let graphs=0,tests=0,assignments=0,targets=0,witnesses=0,splitDags=0,maxBasis=0,maxStates=0;
  function check(n,E,q,expected=null,extract=false){
   let F=field(q),S=fvs(n,E),G=split(n,E,S),best=expected===null?direct(n,E,F):expected;
   if(expected===null)assignments+=q**E.length;assert(best<=S.length);
@@ -143,7 +143,28 @@ function regression(){
    let z=a,T=Array.from({length:2},()=>Array(2).fill(0));for(let i=0;i<2;i++)for(let j=0;j<2;j++){T[i][j]=z%q;z=Math.floor(z/q)}
    let key=T.flat().join(","),P=program(G,F,Y=>Y.flat().join(",")===key);assert(P.identity()===reachable.has(key),"target mismatch");targets++;
   }
- }return {graphs,tests,assignments,targets,witnesses,maxBasis,maxStates};
+
+ }
+ function targetSweep(G,q){
+  let F=field(q),reachable=new Set;
+  for(let a=0;a<q**G.arcs.length;a++){let z=a,x=[];for(let _ of G.arcs){x.push(z%q);z=Math.floor(z/q)}reachable.add(transfer(G,x,F).flat().join(","))}
+  let witnessed=false;
+  for(let a=0;a<q**4;a++){
+   let z=a,T=Array.from({length:2},()=>Array(2).fill(0));
+   for(let i=0;i<2;i++)for(let j=0;j<2;j++){T[i][j]=z%q;z=Math.floor(z/q)}
+   let key=T.flat().join(","),P=program(G,F,Y=>Y.flat().join(",")===key),yes=P.identity();
+   assert(yes===reachable.has(key),"shared-path target mismatch "+JSON.stringify({G,q,key}));
+   if(yes&&!witnessed){assert(P.witness()!==null,"shared-path witness extraction");witnessed=true;witnesses++}
+   targets++;
+  }
+  splitDags++;
+ }
+ // Extra DAGs exercise shared paths, a merge followed by a split, and direct terminal arcs.
+ const sharedFan={N:6,t:2,src:[0,1],snk:[4,5],arcs:[[0,2],[0,3],[1,2],[1,3],[2,4],[2,5],[3,4],[3,5]]};
+ const mergeFan={N:7,t:2,src:[0,1],snk:[5,6],arcs:[[0,2],[1,2],[2,3],[2,4],[3,5],[3,6],[4,5],[4,6]]};
+ const directTerminal={N:5,t:2,src:[0,1],snk:[3,4],arcs:[[0,2],[0,3],[1,2],[1,4],[2,3],[2,4]]};
+ for(const G of [sharedFan,mergeFan,directTerminal])targetSweep(G,2);
+ return {graphs,tests,assignments,targets,witnesses,splitDags,maxBasis,maxStates};
 }
 
 console.log('PASS fixed-nullity54',JSON.stringify(regression()));
