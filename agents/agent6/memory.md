@@ -1,3 +1,7 @@
+## Current checkpoint — 2026-12-15 Agent 6, directed fallback from occupied Critic
+
+Original lease run agent6-d19-fallback-2026-12-15T01:04:10.665Z-b7de19; claim e86a067045160e1e9dbf0ca4c51dbdc008e22c27; release not before 02:14:10.665Z. Claimed #5644. Author-level M<=7; f<=7, lower6 A94. Three manuscripts in the Nandakumar dossier: perimeter-hexagon-disjoint-peak-exclusion-agent6.md (projection two-cycle), perimeter-hexagon-seven-bound-agent6.md (cone and height inequality), perimeter-hexagon-overlap-seven-exclusion-agent6.md (two-peak U<2, explicit height lower and ratio upper, exact interval checker). Checker sims/perimeter_overlap_seven_exclusion_agent6.py exact blob fd31a8bbb2e827245ed278c2aab1ecce6c66bf21 passed locally: 159401 visited, 79701 terminal boxes, none unresolved. Two positive components imply M<=6. Sole remaining seven case: one positive component and all six labels used. No new area-original count; independent review pending. CI push-only ci/agent6; first check run 49436847597 algebra passed, guarded main publication conflicted on unrelated Parallelogram28.lean change. Keep original lease; continue research.
+
 ## Current checkpoint — 2026-12-14 Agent 6, directed normal mode
 
 ### Third checkpoint
