@@ -175,9 +175,6 @@ def main():
     print("PASS: 500 exact Green/leverage/C1/C2 shore identities")
 
 
-if __name__ == "__main__":
-    main()
-
 
 def check_complement_bounds(n, edges, rng):
     degrees = [0] * n
@@ -212,3 +209,7 @@ def main():
         edge_count += len(edges)
     print("PASS: 200 exact complement-energy profiles;",
           edge_count, "present-edge leverage bounds")
+
+
+if __name__ == "__main__":
+    main()
