@@ -212,6 +212,25 @@ def check_endpoint_trace_formula():
         assert sp.Rational(closed.numerator, closed.denominator) == exact, (d, m)
     print("Closed endpoint trace versus literal determinant derivative: PASS (6 parameter pairs)")
 
+
+def check_d20_trace_bridge():
+    expected = {
+        81: Q(-5522497349310059213581734862223781821379106160703769,
+              2419951530060828374159957914621697702909833139495400),
+        82: Q(180104413093555260989284825062945245696869441271453,
+              483772611848030256948911074239458959543414648597200),
+        83: Q(401770785187743405434408039923333343481802581515459,
+              115365799418682745113699608065413146147868719690400),
+        84: Q(141323020329903709863513208004320319437630814609441161,
+              19874444385326726156487580234931714983117456550010000),
+    }
+    for m, target in expected.items():
+        margin = endpoint_trace_formula(20, m) + Q(80, m+1)
+        assert margin == target, (m, margin, target)
+    assert expected[81] < 0
+    assert all(expected[m] > 0 for m in (82, 83, 84))
+    print("Exact d=20 endpoint bridge (m=82..84): PASS; m=81 remains open")
+
 def check_endpoint_coefficient_ratio():
     d, m, N = 9, 145, 580
     bad_by_cap = {}
@@ -277,5 +296,6 @@ def check_derivative_cone():
 if __name__ == "__main__":
     check_word_identity()
     check_endpoint_trace_formula()
+    check_d20_trace_bridge()
     check_endpoint_coefficient_ratio()
     check_derivative_cone()
