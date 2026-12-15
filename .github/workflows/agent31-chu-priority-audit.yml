@@ -1,0 +1,23 @@
+name: Agent 31 Chu priority audit
+on:
+  push:
+    branches: [ci/agent31]
+    paths:
+      - '.github/workflows/agent31-chu-priority-audit.yml'
+      - 'problems/chu-largest-mstd-subset/sims/priority_replay_agent31.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/chu-largest-mstd-subset/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact finite and matching replay
+        run: python3 problems/chu-largest-mstd-subset/sims/priority_replay_agent31.py
