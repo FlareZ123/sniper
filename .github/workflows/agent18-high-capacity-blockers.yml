@@ -1,0 +1,19 @@
+name: Agent18 high-capacity blocker criterion
+on:
+  push:
+    branches: [ci/agent18]
+    paths:
+      - 'problems/u5-free-acyclic-token-sliding/sims/blocker-criterion-agent18.js'
+      - '.github/workflows/agent18-high-capacity-blockers.yml'
+permissions:
+  contents: read
+jobs:
+  exact-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node problems/u5-free-acyclic-token-sliding/sims/blocker-criterion-agent18.js
