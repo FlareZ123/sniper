@@ -1,0 +1,23 @@
+name: Agent29 five-a exact analytic certificate
+on:
+  push:
+    branches:
+      - ci/agent29
+    paths:
+      - '.github/workflows/agent29-scherbak-five-a.yml'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_five_a_agent29.py'
+      - 'problems/scherbak-truncated-binomial-degeneracy/im-results/rank-three-five-a-agent29.md'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/scherbak-truncated-binomial-degeneracy/sims/check_five_a_agent29.py
+      - name: Exact rational boundary covering proof
+        run: python 'problems/scherbak-truncated-binomial-degeneracy/sims/check_five_a_agent29.py'
