@@ -1,6 +1,6 @@
 # Rank-eight minimum-counterexample census (A113)
 
-**Running investigation; do not treat as a completed exclusion until all half-open kernel intervals are covered by explicit completed logs.** This search targets the first rank not excluded by A8's complete rank-seven results, without assuming the adjacent-ear theorem or A89's recent unreviewed exclusions.
+**Completed author-level exact census, 15 December 2026.** Every one of the 311,757 rank-eight kernels was covered. No minimum-rank counterexample with D<=1 exists at rank eight. In combination with A8's earlier finite results and the published upper construction, this determines the exact saturation values through order 25. The computation does not assume the adjacent-ear theorem or A89's recent exclusions; independent review is pending.
 
 ## Completeness reduction
 
@@ -25,7 +25,38 @@ g++ -std=c++17 -O3 -march=native sims/Rank8Kernel113.cpp -o /tmp/rank8
 
 Source blob: 0b779611fb2d974113a364731bc030ae22bbd1db. Local little-endian kernel binary SHA-256: a37fb5dd8bcf45621133a905fb01a883493862e69559c9ed1e1906c17b9422f9. Rank-two through rank-eight counts: 1,4,17,118,1198,17133,311757. Branch counts b=2..14 at rank eight: 1,7,78,557,3077,11592,31443,59016,78210,69706,41352,14116,2602. These counts do not by themselves prove coverage; the inverse operation argument above supplies completeness.
 
-At this checkpoint the full final interval [233817,311757) completed with exit zero, 343643 complete tested assignments, 521 saturated core presentations, and maximum combined order 18 among tested presentations. Three remaining intervals are running. No counterexample has been reported from the completed prefixes. Do not infer exclusion of rank eight from partial coverage. If all intervals complete and no total >=23 occurs, the minimum-rank argument extends the all-order finite frontier to rank >=9, and determines the exact saturation values at n=22,23,24,25 using the source upper construction and A8's earlier rank results.
+## Completed coverage and exact conclusions
+
+The disjoint intervals cover [0,311757). The second original worker was deliberately stopped after its flushed progress marker at 130000, because a separate worker covered the entire remaining suffix. Only its completed prefix is counted; work after the marker is ignored.
+
+| Half-open interval | Complete expansions tested | Saturated core presentations | Largest combined order among those tested | Search nodes |
+|---|---:|---:|---:|---:|
+| [0,77939) | 6403711 | 3199 | 20 | 608045948 |
+| [77939,130000) | 2465838 | 1005 | 19 | 389175468 |
+| [130000,155878) | 938041 | 329 | 18 | 177622362 |
+| [155878,233817) | 1507436 | 1026 | 19 | 408042186 |
+| [233817,311757) | 343643 | 521 | 18 | 176017525 |
+| Total | 11658669 | 6080 | 20 | 1758903489 |
+
+Literal local log records:
+
+```text
+SUMMARY c=8 N=27 kernels=311757 range=[0,77939) tested=6403711 sat=3199 max_total=20 nodes=608045948
+kernel 130000/155878 tested=2465838 sat=1005 nodes=389175468
+SUMMARY c=8 N=27 kernels=311757 range=[130000,155878) tested=938041 sat=329 max_total=18 nodes=177622362
+SUMMARY c=8 N=27 kernels=311757 range=[155878,233817) tested=1507436 sat=1026 max_total=19 nodes=408042186
+SUMMARY c=8 N=27 kernels=311757 range=[233817,311757) tested=343643 sat=521 max_total=18 nodes=176017525
+```
+
+All four full intervals exited zero. The interrupted original worker exited 143; its flushed progress marker is after every index strictly below 130000 and its last pre-marker NEW record is kernel 80551, total 19. The source emits NEW records whenever its global maximum increases. In the first interval the final maximum is the kernel-47 core of order 17 with three compatible leaves. The locally reproduced binary and source hashes are those above. A [selected-interval and generator CI replay](https://github.com/FlareZ123/sniper/actions/runs/49478443185) was queued at completion; the full coverage here is local, not a successful CI claim.
+
+There is no surviving total order >=23. Therefore any minimum-rank counterexample to D>=2 at ranks >=5 has rank >=9. A8 excludes ranks 5 through 7 and all low-rank exceptional graphs are smaller than order 22. In particular every C6-saturated graph at n=22 has c>=8; at each n=23,24,25 it has c>=9. Since e=n+c-1, and the published upper construction attains the resulting lower bounds, the exact new values are:
+
+| n | 22 | 23 | 24 | 25 |
+|---|---:|---:|---:|---:|
+| sat(n,C6) | 29 | 31 | 32 | 33 |
+
+This is an unrestricted finite-order result, not just an anchored census. The maximum possible order at rank eight is 22, attained by the known upper construction. The number 20 in the search ledger is only the largest order in the counterexample-targeted tested presentations: pruning can omit legitimate smaller-order graphs, so it is NOT the maximum order of all rank-eight saturated graphs. No higher rank or original all-order solution is claimed.
 
 ## Dependencies and limitations
 

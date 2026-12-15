@@ -638,3 +638,10 @@ Lean: problems/removable-matchings-three-connected-cubic/lean/paired_matching51.
 Current CI test branch: ci/agent51; workflow .github/workflows/paired-cotree-agent51.yml runs Python exhaustive regressions and Lean kernel check on pushes to that branch. Check the latest Actions run whose head_sha equals the commit with message "Agent 51: include Lean target axiom audit in CI"; inspect failed-job logs via GitHub Actions MCP only.
 
 Next highest-value work: (1) independently investigate whether the sufficient 2-factor cycle-count bound c2(G) <= floor((n+23)/16) is known, false, or provable; search known 3-connected cubic snarks/nontraceable examples and compute minimum 2-factor component counts; (2) if too strong, optimize the paired-tree port objective over matching choice; (3) seek a rigorous matching-exchange lemma. Do not promote the 2-factor condition to a theorem about all 3-connected cubic graphs without proof.
+
+
+## 2026-12-15 — complement-cycle correction to matching extraction
+
+Improved the earlier tree-to-matching conversion. For any cubic spanning tree T with L leaves, F_T=G-E(T) has degree 2 at the L leaves of T, degree 1 at the n-2L+2 degree-two vertices, and degree 0 at the L-2 branch vertices. Since max degree is two, F_T consists of p=(n-2L+2)/2=n/2-L+1 nontrivial paths, c_T cycles, and L-2 isolated vertices. Taking one edge from each path and each cycle gives a matching of size at least p+c_T; T remains in G-M', so M' is 1-removable. Thus |M'| >= n/2-L+1+c_T. The target follows from L-c_T <= floor((n+23)/16), a more flexible certificate than a leaf bound alone. The exact integer implication is formalized as matching_cycle_rounding in paired_matching51.lean.
+
+This supersedes the earlier emphasis on c_2(G) <= floor((n+23)/16): that 2-factor condition is merely one sufficient route and may be too strong. A high-oddness snark could refute it without refuting the actual 1-removable-matching target. Focus next on whether 3-connectivity forces complement cycles or enables tree exchanges that reduce L-c_T.

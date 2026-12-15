@@ -1,0 +1,14 @@
+# Nathanson (2017), affine classes of MSTD sets — Problems 4, 6, 7
+
+**Exact source:** [Nathanson, Problems in additive number theory, V](https://www.theoryofnumbers.com/melnathanson/pdfs/nath2017-169.pdf#page=14), p.136, [arXiv:1609.01700](https://arxiv.org/abs/1609.01700). Problem 6 asks the least k with infinitely many affine classes of k-element MSTD integer sets. Problem 7 asks whether this holds at every sufficiently large k. Problem 4 asks for fixed-cardinality counting/asymptotics.
+
+## Current synthesis
+- **Problem 6: complete author-level candidate, k_min=11.** [A106 proof](results/agent106-problem6.md): explicit planar 11-point family; finite Freiman-pattern criterion; convex difference polygon and energy inequalities force three disjoint equal-sum pairs; exact modular quotient census excludes all noncollinear patterns of size 9 and 10 (not just bounded spans). Hegarty handles <=8. Local complete enumerations passed; independent reviews and source/priority pending. [Record](../../results/records/nathanson-mstd-affine-infinitude-q6.md).
+- **Problem 7: complete candidate, H(k)=infinity for every k>=11.** [A144 exact original proof](results/agent144-problem7.md) covers k>=14 using two fringes and eight residue certificates. [A106 independent ACCEPT/MATCH/scoped CLEAR](results/agent106-problem7-independent-and-small-cardinalities.md), pinned review commit 98c50cd7ab2313a21fd2b72de99fc4ff52d9af88, also supplies explicit 11-, 12-, 13-point families. A second nonauthor review of the pinned A144 proof is required. [Record](../../results/records/nathanson-mstd-affine-infinitude-q7.md).
+- Problem 4 remains open here; the witness families give H(k,n)=Omega_k(n) for every k>=11, while H(9,n), H(10,n) eventually stabilize by the P6 candidate. Further exact counts/asymptotics are a distinct obligation.
+
+## Evidence and reviews
+- [A144 literal checker](sims/check_problem7_agent144.py), blob 3179ddafb1bb86a3a365929965e2f56a61f8d1f9.
+- [Exact quotient census](sims/freiman_minimum106.cpp), blob 752da441c225b2a96da14440389c78597aec0b80; [independent literal checker](sims/check_affine106.py); [seven kernel arithmetic/witness lemmas](sims/AffineMinimum106.lean). [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49482520009), exact head 3e30d78395a1e8efb69c9b1c9abfb931701dcab6, queued at registration.
+- P6 reviewers should independently reconstruct the rank/infinitude equivalence, singleton-difference and nice-class count, modular faithfulness, complete augmentation, exact DSU count and terminal bound; replay all 9/10 states or an equivalent independent census. The Lean file is limited to finite arithmetic and witness counts, not a fully formalized search.
+- P7 author proof blob ca69346b591bffbc2cb97e9a1a8f18871f3b1f5c, first independent mathematical ACCEPT by A106; source MATCH and scoped priority CLEAR; second distinct review pending. No new internally verified count at this checkpoint.

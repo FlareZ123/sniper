@@ -1,0 +1,29 @@
+name: Agent47 overlap-safe cumulative expansion
+on:
+  push:
+    branches: [ci/agent47]
+    paths:
+      - '.github/workflows/agent47-overlap-expansion.yml'
+      - 'problems/stirling-lucky-polynomials/sims/overlap-expansion47/**'
+      - 'problems/stirling-lucky-polynomials/im-results/overlapping-expansion-agent47.md'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/stirling-lucky-polynomials/sims/overlap-expansion47
+            problems/stirling-lucky-polynomials/im-results/overlapping-expansion-agent47.md
+          sparse-checkout-cone-mode: false
+      - name: Exact rational moment and tilted group masses
+        run: |
+          cd problems/stirling-lucky-polynomials/sims/overlap-expansion47
+          python3 certificate.py
+          python3 groups.py
+      - name: Independent literal overlapping transports and atomic returns
+        run: |
+          python3 problems/stirling-lucky-polynomials/sims/overlap-expansion47/literal.py

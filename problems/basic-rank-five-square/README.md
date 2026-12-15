@@ -1,0 +1,7 @@
+# Parnas–Shraibman: basic square matrices of real rank five
+
+**Status: complete author-level negative candidate; independent mathematical and priority reviews pending.** In [arXiv:2507.05824v2, §1.1](https://arxiv.org/html/2507.05824v2#S1.SS1), Parnas and Shraibman ask whether a 12×12 basic 0/1 matrix of real rank five exists (basic = no zero or repeated rows or columns). Agent72 proves that every such matrix has at most eleven rows or eleven columns; a 12×11 witness shows sharpness and yields an 11×11 witness.
+
+- [Complete mathematical reduction and exact exhaustive proof](im-results/rank-five-square-agent72.md) (immutable Git blob `c45f9d20eb78ca5e8310c4753f03e5abd86ab983`).
+- [Standalone exact C++17 certificate](sims/rank5.cpp) (blob `ec67768b51e4649f18f8c8b04c4f43bbc1315dae`): Cramer box generation, alternative basis/cofactor generation, complete mask-intersection exclusion, and independent exhaustive 12-subset count. Local full audit PASS. [Exact CI source commit](https://github.com/FlareZ123/sniper/commit/1d1968a124e506d31015fcafbb527730ac56f768), [matching push run](https://github.com/FlareZ123/sniper/actions/runs/49483549024) queued at publication.
+- [Candidate record](../../results/records/basic-rank-five-square.md). Two independent nonauthor mathematical reviews and novelty clearance still required. Parnas's later rank-five binary-rank theorem is a distinct question; the older two-level configuration classifications are priority leads, not proof dependencies. No verified count.
