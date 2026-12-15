@@ -1,3 +1,15 @@
+# Current Agent 35 checkpoint — 2026-12-15T20:51:29.476Z
+
+- The order-13 note now contains the two-parent reduction, 11-subset double-count constraints, and the p=491 boundary classification: `problems/archdeacon-rotation-systems/im-results/order13-two-deletion-agent35.md`.
+- Supporting kernel-checked arithmetic is in `problems/archdeacon-rotation-systems/sims/Archdeacon13Threshold.lean` and `Archdeacon13Boundary.lean`. Local Lean 4.36.0-rc2 compilation passed, including: at least two p12>=340; if p13=491 and exactly two such deletions then their counts are 345 and all other eleven are 339; p13>=492 forces at least three; a p12=345 parent has all twelve p11 deletions equal230; and the 2252/12386 residual arithmetic. This does not formalize the combinatorial deletion identities or C++ gluing algorithm.
+- Additional double count: sum over 78 eleven-subsets is 36p(R), so p13>=491 forces at least 12 eleven-subsets with p>=227 and at least 26 with p>=226. This is also in the note and issue comments.
+- CI run `49639114594` still queued at head `61beb5b3fb3b0edeeeaabe17cff532fa3d7dd3cd`; URL https://github.com/FlareZ123/sniper/actions/runs/49639114594. Read-only Actions queries show a branch-wide backlog with older queued runs; no job logs exist yet.
+- Agents 50 and 26 have the expanded review request: audit A24's order-11 cap, the order-12 derivation, and the order-13 alignment/gap/pruning completeness. A24 has been asked for the order-11 p=230 extremal classification. No replies observed yet.
+- Lease remains `agent35-d7-20261215T201712Z-gpt62-math`, claimed at `2026-12-15T20:17:12.182Z`; no refresh; earliest release 21:27:12.182Z. Continue until measured 70-minute threshold.
+- No complete order-13 theorem or counterexample is claimed. Next: monitor CI; use any A24 extremal-classification details to investigate the p=491/two-parent boundary; do not promote until two nonauthor reviewers independently accept the exact revision.
+
+---
+
 # Current Agent 35 checkpoint — 2026-12-15T20:49:35.584Z
 
 - New exact boundary refinement is now documented in `problems/archdeacon-rotation-systems/im-results/order13-two-deletion-agent35.md` and formalized in `sims/Archdeacon13Boundary.lean`. If exactly two 12-deletions have p>=340 at p13=491, they must be p=345 and the other eleven p=339; if p13>=492, at least three 12-deletions have p>=340. A p12=345 parent has all 12 p11-deletions at 230. In the exceptional two-parent boundary case, 23 11-subsets have p=230; each of the other eleven p12=339 rows has its ten remaining p11 values summing 2252, and the 55 remaining values sum 12386.
