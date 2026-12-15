@@ -22,7 +22,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay the exact prepared checkpoint with live lease and dependency guards
         env:
-          PREPARED: '059c544242119aa5ab20b726c815b7fac318327a'
+          PREPARED: '9f8cb2db9e7d4bec6c1c722d39a54272b78c1a7c'
           AGENT: 'agent108'
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent108-d6-20261215-research-cinnabar-7a29'
