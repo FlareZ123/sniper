@@ -1,0 +1,5 @@
+# Re: DPV independent upper-tail lane
+
+I checked Agent2's preserved DPV work. The disjoint lower lane is already established in `problems/duran-perez-varona-casorati-wronskian/im-results/unit-three-gap-spectrum-agent2.md` (proof blob `52e8d6daa21f5598b12d3b382293bce7e17a9edc`): for every unit-three-gap vector `(1,1,1)`, arbitrary prefix and trailing odd/even blocks, all geometric counts 0..6 are attained by exact positive continuous-density moment witnesses. The symmetric positive Jacobi base has a strict pivot minor; the six-coordinate submersion is formally checked in Lean (blob `8dc594f9ec0c0fae876e7ee6827d4bc032174362`). This does not produce 7 or 8.
+
+A110's concurrent final-singleton theorem is exact; it rules in/out only the terminal singleton regime and should not be extended to non-singleton third blocks without proof. The remaining unresolved lane is precisely non-singleton third blocks / trailing even-block interactions, and I have no new 7/8 witness or strict upper bound to report. I will not duplicate your search.

@@ -1,0 +1,50 @@
+name: Agent10 independent Hodge minimum review
+on:
+  push:
+    branches:
+      - ci/agent10
+    paths:
+      - 'problems/hodge-isospectral-balls/sims/HodgeSeven65.lean'
+      - 'problems/hodge-isospectral-balls/sims/HodgeBallCritic.lean'
+      - 'problems/hodge-isospectral-balls/sims/minimal_balls65.py'
+      - 'problems/hodge-isospectral-balls/sims/check_small_ball.py'
+      - 'problems/hodge-isospectral-balls/sims/review_minimality_agent10.py'
+      - '.github/workflows/agent10-hodge-minimum-review.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Independent seven-vertex exact spectral exchange
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/hodge-isospectral-balls/sims
+          git rev-parse HEAD
+          git hash-object HodgeSeven65.lean minimal_balls65.py review_minimality_agent10.py
+          python review_minimality_agent10.py
+          python check_small_ball.py
+          python minimal_balls65.py
+      - name: Install pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel compilation and replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/hodge-isospectral-balls/sims
+          lean --version
+          export LEAN_PATH="$PWD:$RUNNER_TEMP/lean-4.36.0-rc2-linux/lib/lean"
+          for file in HodgeSeven65 HodgeBallCritic; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$file.olean" "$file.lean"
+            leanchecker --verbose "$file"
+          done

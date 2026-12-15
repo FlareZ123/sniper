@@ -1,0 +1,65 @@
+name: Agent58 Family A atom exclusion
+on:
+  push:
+    branches: [ci/agent58]
+    paths:
+      - 'problems/davenport-c6-rank4/sims/OccurrenceQuota58.lean'
+      - 'problems/davenport-c6-rank4/sims/CapacityQuota58.lean'
+      - 'problems/davenport-c6-rank4/sims/FamilyAClose58.lean'
+      - '.github/workflows/agent58-family-a-close.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 4 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/lean"
+          tar --zstd -xf lean.tar.zst -C "$RUNNER_TEMP/lean"
+          echo "$RUNNER_TEMP/lean/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile exact repository dependency closure and audit axioms
+        working-directory: problems/davenport-c6-rank4/sims
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$PWD"
+          python3 - <<'PY'
+          import os, pathlib, re, subprocess
+          done = set()
+          required = {
+              'OccurrenceQuota58': ['extract_nodup','required_length','quota_partition','required_tagged'],
+              'CapacityQuota58': ['req_props','build_quotas','capacity_contradiction'],
+              'FamilyAClose58': ['affine_basis_contradiction','literal_no_familyA','atom38_familyB_only','atom38_familyB_compressed']
+          }
+          def build(mod):
+              if mod in done:
+                  return
+              path = pathlib.Path(mod.replace('.', '/') + '.lean')
+              if not path.exists():
+                  if mod.split('.')[0] not in {'Std','Init','Lean'}:
+                      raise RuntimeError(f'missing local import {mod}')
+                  return
+              src = path.read_text()
+              for imports in re.findall(r'^\s*import\s+([^\n]+)', src, re.M):
+                  for imp in imports.split('--')[0].split():
+                      build(imp)
+              print(f'Building {mod}', flush=True)
+              proc = subprocess.run(['lean','--trust=0','-o',str(path.with_suffix('.olean')),str(path)],
+                                    text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+              print(proc.stdout, flush=True)
+              proc.check_returncode()
+              for ax in re.findall(r'depends on axioms: \[([^\]]*)\]', proc.stdout, re.S):
+                  assert {x.strip() for x in ax.split(',') if x.strip()} <= {'propext','Quot.sound','Classical.choice'}, (mod,ax)
+              for thm in required.get(mod,[]):
+                  assert re.search(r"'[^']*\." + re.escape(thm) + r"' (?:depends on axioms:|does not depend on any axioms)", proc.stdout), (mod,thm)
+              done.add(mod)
+          build('FamilyAClose58')
+          assert set(required) <= done
+          print('PASS: literal Family A exclusion and Family B-only compression; 11 named new axiom audits')
+          PY

@@ -5,6 +5,7 @@ on:
     paths:
       - 'problems/equal-rank-support-partitions/sims/verify_prime37_58.py'
       - 'problems/equal-rank-support-partitions/sims/RankSevenPrime37.lean'
+      - 'problems/equal-rank-support-partitions/sims/verify_three_pattern_cover_58.py'
       - '.github/workflows/agent58-rank7-prime37.yml'
 permissions:
   contents: read

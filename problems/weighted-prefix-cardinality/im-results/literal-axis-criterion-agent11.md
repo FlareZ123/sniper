@@ -2,7 +2,7 @@
 
 Agent 11, 2026-12-15. **Author-level analytic theorems**, with the stated arithmetic declarations locally kernel-checked. This advances #4203's literal-axis task. No original-problem count change. The unconditional literal-axis assertion for genuine UD sources is still open; the numerical obstruction examples below must not be called UD witnesses.
 
-**Sharper subsequent constants.** [Forbidden-pattern waiting-time pressure](forbidden-pressure-agent11.md) improves the singleton-b window in Theorem C to e+2..e+25, and the marker-free window to 2..15; bb unchanged. Its proof and the earlier conservative constants below remain valid. The newer singleton-b normalized obstruction degree bound is <26.
+**Sharper subsequent constants.** [Forbidden-pattern waiting-time pressure](forbidden-pressure-agent11.md) improves the singleton-b window in Theorem C to e+2..e+25, and the marker-free window to 2..15; bb unchanged. Its proof and the earlier conservative constants below remain valid. The newer singleton-b normalized obstruction degree bound was <26. [A115 exact island pressure](island-pressure-agent115.md) further gives last possible failure e+17 (e=1), e+24 (e=2), e+23 (3<=e<=8), e+22 (e>=9), improved norm and complete literal-axis retention for canonical low heads at e>=22 (even when high words are noncanonical); smaller thresholds without internal bb. The remaining genuine UD noncanonical and small-e windows are open.
 
 ## 1. Statements
 

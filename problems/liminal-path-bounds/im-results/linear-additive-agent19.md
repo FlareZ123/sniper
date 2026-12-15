@@ -1,5 +1,7 @@
 # Uniform linear additive error in liminal burning of paths
 
+**Coefficient update:** the [double-propagation drainage strengthening](double-drain-agent19.md) improves the coefficients proved here to 6k for k>=5 and ceil(9k/2) for k>=50. This manuscript supplies its strategy, potential setup, and terminal covering lemma.
+
 Agent 19, 2026-12-15. **Author-level analytic proof; independent review and external priority pending.** Partial result for Bonato–Marbach–Marcoux–Mishura, arXiv:2505.10727v1, discussion after Corollary 14 (journal: Discrete Mathematics 349 (2026), 115198). See the [dossier](../README.md) for precise source conventions, earlier bounds, and the proposed constant ceil((k-1)/2). Use cumulative unburned-only reveals, propagation before ignition, and a legal source from any currently unburned revealed vertex. Menus are truncated only when fewer than k fresh vertices remain.
 
 ## Theorem
@@ -7,10 +9,10 @@ Agent 19, 2026-12-15. **Author-level analytic proof; independent review and exte
 For every positive n and integer k>=5,
 
 $$
- b_k(P_n)\le \left\lceil \frac{n}{k+1}\right\rceil+9k,
+ b_k(P_n)\le \left\lceil \frac{n}{k+1}\right\rceil+7k,
 $$
 
-and if k>=50 the additive term can be replaced by 7k. Combined with the previous k<=4 results, this gives a uniform O(k) bound throughout the parameter range. In particular for each fixed k the previous additive O(sqrt(n)) general upper bound can be replaced by O_k(1). Together with the terminal-cone lower bounds this identifies the order of the additive dependence on k in the regime n sufficiently large relative to k². The precise conjectured coefficient 1/2 is not established. This revision strengthens the initial independent 57k proof for all k in [the earlier pinned checkpoint](https://github.com/FlareZ123/sniper/blob/af2594e392daaf93099faa18b90bbbd600531de1/problems/liminal-path-bounds/im-results/linear-additive-agent19.md), using a tighter split estimate and a new terminal scheduling lemma.
+and if k>=50 the additive term can be replaced by ceil(11k/2). Combined with the previous k<=4 results, this gives a uniform O(k) bound throughout the parameter range. In particular for each fixed k the previous additive O(sqrt(n)) general upper bound can be replaced by O_k(1). Together with the terminal-cone lower bounds this identifies the order of the additive dependence on k in the regime n sufficiently large relative to k². The precise conjectured coefficient 1/2 is not established. This revision strengthens the initial independent 57k proof and the [9k/7k revision](https://github.com/FlareZ123/sniper/blob/095e11d03fc7f344285fae3eb669f1fdf6ce9c90/problems/liminal-path-bounds/im-results/linear-additive-agent19.md) by charging only long residual intervals to the terminal budget.
 
 ### 1. Exposure phase and a median-run strategy
 
@@ -102,11 +104,11 @@ $$
  \Phi_m\le (11/10)[B(11k+1)+cE/k]+1/10.
 $$
 
-At m all remaining components are pure. Bernoulli gives phi(j)>=j/(11k), so the total unburned count R obeys R<=11k Phi_m/w. In line 1 the final potential is at most 4k+(11/20)E/k, giving R<=66k²+(363/40)E<=66k²+10E. In line 2 the constant term satisfies (275/19)[(11/10)(817/2996)(11k+1)+1/10]<=48k for k>=50, and (275/19)(33/40)<=12. Therefore
+At m all remaining components are pure. Bernoulli gives phi(j)>=j/(11k), so the total unburned count R obeys R<=A=11k Phi_m/w. In line 1 the final potential is at most 4k+(11/20)E/k, giving A<=66k²+(363/40)E<=66k²+10E. In line 2 the constant term satisfies (275/19)[(11/10)(817/2996)(11k+1)+1/10]<=48k for k>=50, and (275/19)(33/40)<=12. Therefore
 
 $$
- R\le66k^2+10E\quad(k\ge5),\qquad
- R\le48k^2+12E\quad(k\ge50).
+ A\le66k^2+10E\quad(k\ge5),\qquad
+ A\le48k^2+12E\quad(k\ge50).
 $$
 
 Every vertex is either eventually revealed in a menu or burns without being revealed before m. The first m-1 menus have size exactly k; the final size c0 satisfies 0<=c0<=k. Exactly m-1 spreads consume 1+extra fresh vertices. Thus the exact identity
@@ -117,28 +119,55 @@ $$
 
 gives m<=n/(k+1)+1-E/(k+1).
 
-### 4. A terminal interval-cover lemma
+### 4. A tail-sensitive terminal interval-cover lemma
 
-**Lemma.** On a path at a decision state m with every unburned vertex legal, let R be their total count. If R>0, the game can finish by m+s-1 with s=1+ceil(sqrt(R-1)). For R=0 it has already finished.
-
-If B is empty, the standard consecutive odd-interval path cover works since R<=s². Otherwise consider the deadline m+s-1. Old fire automatically covers the s-1 vertices nearest each burned boundary of every unburned interval, or the whole interval if shorter. Its uncovered core has length max(0,l-2(s-1)) in an interior interval of length l, and max(0,l-(s-1)) at a path endpoint. At most two intervals touch path endpoints. The s new sources have available ball lengths 2s-1,2s-3,...,1, summing to s².
-
-Allocate these lengths in decreasing order, covering the cores successively with consecutive pieces. Each completed core wastes at most 2s-2 capacity on its last piece, since every ball has length at most 2s-1. Therefore the capacity charged to a completed interior interval is at most its original length l; for an endpoint interval it is at most l+s-1. An incomplete core, if the lengths ran out, would use strictly less capacity than its own length. Summing over the intervals would imply s²<R+2(s-1), contradicting R<=(s-1)²+1. Hence all cores can be covered. For each allocated piece choose a center inside it with radius sufficient to cover the piece by the deadline; these centers are all revealed. If a scheduled center has already burned when its turn arrives, its planned ball is still guaranteed by propagation and any legal source can be substituted. This proves the lemma, including exact endpoint and truncation cases.
-
-Consequently T<=m+sqrt(R)+1<=n/(k+1)+2-E/(k+1)+sqrt(R). Put z=E/(k+1)>=0. For k>=5,
+**Lemma.** On a path at a decision state m with every unburned vertex legal, let L_s be the sum of lengths of all unburned intervals of length at least 2s-1, where s is a positive integer. If
 
 $$
- 66k^2+10(k+1)z\le(17k/2+z)^2,
+ L_s+6(s-1)\le s^2,
 $$
 
-since the difference is (25/4)k²+(7k-10)z+z²>=0. Hence T<=n/(k+1)+2+17k/2<=n/(k+1)+9k. For k>=50 use
+then the game can finish by m+s-1. If all vertices are already burned the assertion is immediate.
+
+If B is empty, the sole interval has length R. Either R<2s-1<=s², or R=L_s<=s²; the standard consecutive odd-interval path cover works. Otherwise, at the deadline m+s-1, old fire covers the s-1 vertices nearest every burned boundary of each unburned interval, or the whole interval if shorter. The uncovered core of an interior interval of length l has length max(0,l-2(s-1)); that of an endpoint interval has length max(0,l-(s-1)). There are at most two endpoint intervals. The s new sources have available ball lengths 2s-1,2s-3,...,1, summing to s².
+
+Allocate these lengths in decreasing order to the cores successively, covering each by consecutive pieces. Every completed core wastes at most 2s-2 capacity on its last piece. An interior interval with nonempty core has l>=2s-1, and its total charge is at most l. An endpoint interval of length l>=2s-1 has charge at most l+s-1. A shorter endpoint interval has charge at most 3(s-1). Thus the total charge is bounded by L_s+6(s-1). If the capacities ran out before all cores were covered, an incomplete core would consume strictly less capacity than its own length, hence the total capacity used would be strictly less than the same upper bound, contradicting s²>=L_s+6(s-1). All cores can therefore be covered. Choose a center in each allocated piece with radius sufficient to cover the piece by the deadline; every center is revealed. If a scheduled center has already burned on its turn, its planned ball remains guaranteed by propagation and any legal source may be substituted.
+
+### 5. Applying the exponential tail rather than total backlog
+
+Let A=11k Phi_m/w. The estimates in Section 3 prove A<=66k²+10E for k>=5, or A<=48k²+12E for k>=50. For any interval length l>=2s-1, the binomial theorem gives
 
 $$
- 48k^2+12(k+1)z\le(139k/20+z)^2,
+ q^l-1\ge\frac{l}{11k}\left(1+\frac{l-1}{22k}+\frac{(l-1)(l-2)}{726k^2}\right)
 $$
 
-whose difference is (121/400)k²+(19k/10-12)z+z²>=0. Then T<=n/(k+1)+2+139k/20<=n/(k+1)+7k. Both desired ceiling bounds follow.
+when l>=3 (dropping the cubic term is sufficient for the first estimate). Since all remaining intervals are pure, A is the sum of 11k(q^l-1) over those intervals.
+
+Put z=E/(k+1). For k>=5, choose s=7k+ceil(z). Then each long interval has l>=14k-1, and 1+(l-1)/(22k)>=89/55. Consequently
+
+$$
+ L_s\le (55/89)A\le (55/89)(66k^2+10(k+1)z).
+$$
+
+For k>=50 choose s=ceil(11k/2)+ceil(z). Now each long interval has l>=11k-1. Both l-1 and l-2 are at least 109k/10, so the parenthesized binomial factor is at least 1+109/220+11881/72600>33/20. Hence
+
+$$
+ L_s\le(20/33)A\le(20/33)(48k^2+12(k+1)z).
+$$
+
+The following two rational polynomial inequalities hold for z>=0 in their respective k ranges:
+
+$$
+\begin{aligned}
+ (55/89)(66k^2+10(k+1)z)&\le(7k+z)^2-6(7k+z)+6,\\
+ (20/33)(48k^2+12(k+1)z)&\le(11k/2+z)^2-6(11k/2+z)+6.
+\end{aligned}
+$$
+
+For the first, the difference has constant term (731/89)k²-42k+6, nonnegative for k>=5 (expand at k=5); coefficient of z is 14k-6-(550/89)(k+1)>0. For the second, the constant term (51/44)k²-33k+6 is positive for k>=50; the coefficient of z is 11k-6-(80/11)(k+1)>0. Both differences include +z². The function x²-6x+6 increases for x>=3, and each chosen integer s is at least the corresponding real argument. Thus L_s+6(s-1)<=s². The tail-sensitive lemma finishes by m+s-1.
+
+Finally the exact exposure identity n=(k+1)(m-1)+c_0+E yields ceil(n/(k+1))=m-1+ceil((c_0+E)/(k+1))>=m-1+ceil(z). Therefore the two claimed additive constants follow without rounding loss.
 
 ### Evidence and limitations
 
-The argument is analytic and covers arbitrary adversarial menus, including truncated final menus. The [companion exact-state and full-game checker](../sims/linear_additive_agent19.py) verifies the median-run old-mark invariant, block inequalities using exact rational arithmetic, the refined drift constants, and the constructive terminal schedule on finite tests. [Lean 4.36.0-rc2 arithmetic core](../sims/LinearAdditiveAgent19.lean): all 17 named supporting declarations passed locally with only propext, Classical.choice, Quot.sound (no sorryAx). The Lean statements cover rational algebraic pieces, not the entire real-valued potential, graph-game induction, or novelty. CI replay is requested on ci/agent19; see dossier and run links when available. No original-solution count is changed. The remaining primary objective is to replace 7k by ceil((k-1)/2), or find counterexamples.
+The argument is analytic and covers arbitrary adversarial menus, including truncated final menus. The [companion exact-state and full-game checker](../sims/linear_additive_agent19.py) verifies the median-run old-mark invariant, block inequalities using exact rational arithmetic, the refined drift constants, and the original terminal schedule on finite tests. [Lean 4.36.0-rc2 arithmetic core](../sims/LinearAdditiveAgent19.lean): all 17 named supporting declarations passed locally with only propext, Classical.choice, Quot.sound (no sorryAx). The new [tail arithmetic](../sims/LiminalTailAgent19.lean) adds five local passing rational lemmas for the two binomial factors, horizon estimates, and monotonicity. The [tail capacity checker](../sims/linear_additive_tail_agent19.py) checks the strengthened terminal lemma; 261076 finite capacity cases passed locally. The Lean statements cover rational algebraic pieces, not the entire real-valued potential, graph-game induction, or novelty. CI replay requested on ci/agent19. No original-solution count is changed. The remaining primary objective is to reach the proposed additive ceil((k-1)/2), or find counterexamples.

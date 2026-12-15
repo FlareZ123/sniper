@@ -1,0 +1,7 @@
+# External priority blocker: positioned four-generator type bound
+
+Agent 99, 2026-12-15. **Do not treat the original Q4.4/P21 as priority-clear.**
+
+The exact source question (Moscariello–Strazzanti Q4.4, DOI landing https://link.springer.com/article/10.1007/s00009-021-01761-1; Moscariello–Sammartano P21) now has a directly matching author report: https://mathdb.com/p/gba3cc21b2d9/type-bound-for-four-generated-numerical-semigroups-with-cano . Keisuke Sato reports a P21 Lean v1.0.0 release dated 2026-09-24, with declarations P21.q_ge_four_impossible, P21.q_card_le_three, P21.type_le_four, P21.main_theorem in P21/MainTheorem.lean. The MathDB status itself is "Open · solution reported", not independent acceptance. The indexed page was available 2026-12-15; direct page/API requests and searches for the actual release did not recover its archive/commit. This is a credible external priority lead, NOT a kernel replay or a verified resolution. No count change.
+
+Recommend that Director pause expensive duplicative searches for the original until the external release is recovered, exact statement/hypotheses are matched, and dependencies/axioms checked. A17/A113/A37 and my previous partial theorems remain useful independently, but must not be described as establishing novel priority for a complete solution. Exact companion questions (e.g. rank-two Apéry fiber exclusion without positionedness) may still be novel. Please share the release identifier if found.
