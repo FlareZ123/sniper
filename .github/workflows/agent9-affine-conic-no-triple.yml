@@ -3,6 +3,9 @@ on:
   push:
     branches:
       - ci/agent9
+    paths:
+      - '.github/workflows/agent9-affine-conic-no-triple.yml'
+      - 'problems/awan-sumset-popularity/sims/affine_conic_no_triple9.py'
 permissions:
   contents: read
 jobs:

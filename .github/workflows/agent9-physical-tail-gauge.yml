@@ -1,0 +1,65 @@
+name: Agent 9 affine physical-tail gauge literal oracle
+on:
+  push:
+    branches: [ci/agent9]
+    paths:
+      - '.github/workflows/agent9-physical-tail-gauge.yml'
+      - 'problems/metered-permutation-invariance/sims/physical_tail_gauge9.cpp'
+      - 'problems/metered-permutation-invariance/sims/check_physical_tail_gauge9.py'
+      - 'problems/metered-permutation-invariance/sims/verify_block_count9.py'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact literal weighted FIFO comparison
+        run: |
+          cd problems/metered-permutation-invariance
+          g++ -O3 -std=c++17 -fopenmp -DORACLE sims/physical_tail_gauge9.cpp -o /tmp/gauge-oracle
+          python3 sims/check_physical_tail_gauge9.py /tmp/gauge-oracle
+      - name: Zero-gauge compatibility and small block test
+        env:
+          OMP_NUM_THREADS: '4'
+        run: |
+          set -euo pipefail
+          cd problems/metered-permutation-invariance
+          g++ -O3 -std=c++17 -fopenmp sims/physical_tail_gauge9.cpp -o /tmp/gauge
+          g++ -O3 -std=c++17 -fopenmp sims/rate_ferrers118.cpp -o /tmp/base
+          for sign in 1 -1; do
+            target=0
+            if [ "$sign" = 1 ]; then target=8; fi
+            /tmp/base 7 4 4 2 0 0 1 1 "$sign" "$target" 1 20 > /tmp/base.log
+            /tmp/gauge 7 4 4 2 0 0 1 1 "$sign" 0 1 20 0 0 1 > /tmp/gauge.log
+            diff <(tail -n +4 /tmp/base.log) <(tail -n +4 /tmp/gauge.log)
+            /tmp/gauge 7 4 4 2 0 0 1 1 "$sign" 0 1 24 6 -2 4
+          done
+  small-count:
+    needs: oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare exact block rates at a fixed reduced projection
+        env:
+          OMP_NUM_THREADS: '4'
+        run: |
+          set -euo pipefail
+          cd problems/metered-permutation-invariance
+          g++ -O3 -std=c++17 -fopenmp sims/physical_tail_gauge9.cpp -o /tmp/gauge
+          for t in 10 11; do
+            sign=1
+            if [ "$t" = 11 ]; then sign=-1; fi
+            for b in 0 1 -1; do
+              a=0
+              if [ "$b" = -1 ]; then a=15; fi
+              /tmp/gauge 23 "$t" 7 2 0 0 1 0 "$sign" 0 1 48 "$a" "$b" 4 | tee "$GITHUB_WORKSPACE/t${t}-b${b}.log"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reduced-gauge-logs
+          path: 't*-b*.log'
