@@ -1,0 +1,37 @@
+name: Agent20 exact affine-subfamily certificate tests
+on:
+  push:
+    branches: [ci/agent20]
+    paths:
+      - '.github/workflows/agent20-affine-subfamilies.yml'
+      - 'problems/kothary-fixed-alphabet-unique-sums/sims/AffineCertificates20.lean'
+      - 'problems/kothary-fixed-alphabet-unique-sums/sims/check_affine_subfamilies20.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/kothary-fixed-alphabet-unique-sums/sims/TernaryBound20.lean
+            problems/kothary-fixed-alphabet-unique-sums/sims/check_affine_pairs20.py
+            problems/kothary-fixed-alphabet-unique-sums/sims/AffineCertificates20.lean
+            problems/kothary-fixed-alphabet-unique-sums/sims/check_affine_subfamilies20.py
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel and exact count checks
+        working-directory: problems/kothary-fixed-alphabet-unique-sums/sims
+        run: |
+          set -euo pipefail
+          test "$(git hash-object TernaryBound20.lean)" = 15b2ef2393a526f5be27e2f2e4ab3092375d0a09
+          test "$(git hash-object check_affine_pairs20.py)" = c99e63904ea2c09c9619745ed03ef033f2180ff3
+          test "$(git hash-object AffineCertificates20.lean)" = 731210ecaec787cec88b855da2156be3c62a2d3d
+          test "$(git hash-object check_affine_subfamilies20.py)" = 546a728051bf92f9c99d52698f23f4b3159a5666
+          lean --trust=0 --error=hasSorry -DwarningAsError=true TernaryBound20.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true AffineCertificates20.lean
+          python3 check_affine_pairs20.py
+          python3 check_affine_subfamilies20.py
