@@ -1,0 +1,19 @@
+name: Agent136 endpoint exact CRT
+on:
+  push:
+    branches: ['ci/agent136']
+    paths:
+      - '.github/workflows/agent136-sokal-endpoint-crt.yml'
+      - 'problems/sokal-rogers-ramanujan-exponent/sims/rr_q1_endpoint_crt136.cpp'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 'problems/sokal-rogers-ramanujan-exponent/sims/rr_q1_endpoint_crt136.cpp' -lgmpxx -lgmp -o "$RUNNER_TEMP/rr-crt"
+          "$RUNNER_TEMP/rr-crt" 4096
