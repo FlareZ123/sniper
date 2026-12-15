@@ -91,3 +91,7 @@ The two-parity profiled-resonance theorem is an exact all-probes statement. Its 
 3. prove the alternative signed-interval shortage / phase-contraction branch directly, so that no profile transport is needed.
 
 This obstruction does **not** show that such a hypothesis follows from a divergent optimizer, nor that it fails there. It isolates the missing implication and rules out the shortcut “uniform finite-probe cancellation implies small full-profile transport” without additional structure.
+
+## Exact finite sanity instance
+
+The companion standard-library checker `sims/check_finite_probe_transport_agent10.py` verifies the construction at `n=8`: generators `(113,154,165,173)`, `v=114`, `w=223`, with `d(C^perp)=2`, `d(v,C)=2`, and `d(w,C^perp)=3`. Thus every probe list of length at most one has zero signed moment, while every core/coset profile pair has Hamming distance at least two, hence normalized `L^1` distance at least `1/2`. The checker was run locally and all assertions passed. This finite instance is a reproducibility check; the asymptotic obstruction is supplied by the random-code argument above.
