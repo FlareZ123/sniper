@@ -1,0 +1,33 @@
+name: Agent99 uniform all-m weak-sparsity sharp length Lean replay
+on:
+  push:
+    branches:
+      - ci/agent99
+    paths:
+      - '.github/workflows/agent99-uniform-weak-length.yml'
+      - 'problems/sparse-grouping-ternary/sims/RelativeBMO99.lean'
+      - 'problems/sparse-grouping-ternary/sims/WeakAffinity99.lean'
+      - 'problems/sparse-grouping-ternary/sims/UniformWeak99.lean'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check exact sources and replay all lemmas
+        working-directory: problems/sparse-grouping-ternary/sims/
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object RelativeBMO99.lean)" = 517642d2f52f7c8b7589071545dee75dbca5364c
+          test "$(git hash-object WeakAffinity99.lean)" = 60c5d9e597f46a4baedfbe7b82e9f6669b07941a
+          lean --version
+          lean --trust=0 --error=hasSorry -o RelativeBMO99.olean RelativeBMO99.lean
+          LEAN_PATH=. leanchecker --verbose RelativeBMO99
+          LEAN_PATH=. lean --trust=0 --error=hasSorry -o WeakAffinity99.olean WeakAffinity99.lean
+          LEAN_PATH=. leanchecker --verbose WeakAffinity99
+          test "$(git hash-object UniformWeak99.lean)" = 1a6a8f4e216d820844adff62c43eadc2a5d31249
+          LEAN_PATH=. lean --trust=0 --error=hasSorry -o UniformWeak99.olean UniformWeak99.lean
+          LEAN_PATH=. leanchecker --verbose UniformWeak99
