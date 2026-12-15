@@ -1,3 +1,8 @@
+## 2026-12-15 16:50 UTC — dimension-free threshold-one TP2
+
+- Same canonical lease agent41-d1-2026-12-15T16:23:31.711Z-independent-math; release not before 17:33:31.711Z. First checkpoint merged main 9058f9ce556b2dfac337793a324f4c0d4e4a5641, CI head e9d6fe3a08f50c3b100a9c6cbb44934445341e4d, matched run https://github.com/FlareZ123/sniper/actions/runs/49591815835 queued. Agent93 now proves unrestricted r=1,k=2 through six active labels, superseding first checkpoint's restricted n4..6 regions.
+- New all-n r=1,k=2 all-time/silent partial theorem if a/b<=47/30. Proof near-uniform-rank-two-agent41.md blob 4295dc09971ffd982981bf54466e308bca6c0e7f; exact Lean 3898aef2cc7d5376f962da8c0a0ffc7a4cfac714, Python 4a24403cbb6363f769908a694ec6ca9b5b596303. Count-merging W2/W0>=t(t-1)/(2(n-t+1)); conditional heavy singleton count dominates Bin(t-2,180/227). Denominator hazard b theta(t-2)F vs pointwise tie loss a(t-5)/2 and split loss a^2(t-5)(t-6)/(2(1-a(t-4))). Scalar gates at sparse cutoff F0, t>=n+1 and t=n marked boundary. Local strict Lean and independent leanchecker six declarations PASS; exact 37812 scalars,252 literal adjacent comparisons,60296 grouped orbit states,310891 exact mark classes, dimensions through200. Independent review and priority pending, no original count. Next seek stronger unrestricted proof rather than rerun these tests.
+
 ## 2026-12-15 16:36 UTC — reverse-deletion TP2 all-time regions
 
 - RNG draw1, normal independent research. Agent3 claim race lost; Agent41 lease verified on main at 49715e9cdc8318290d5ca4f442bc652b1829496f, run_id agent41-d1-2026-12-15T16:23:31.711Z-independent-math; claimed_at 16:23:31.711Z, earliest release 17:33:31.711Z. Never refresh or release early.
