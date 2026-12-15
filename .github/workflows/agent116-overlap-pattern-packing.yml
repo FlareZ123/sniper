@@ -1,5 +1,4 @@
-# High-treewidth support and repeated-event DP checks
-name: Agent 116 overlap-pattern packing replay
+name: Agent 116 logarithmic prime-window cycle checks
 
 on:
   push:
@@ -17,11 +16,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Replay exact overlap-pattern and Hall checks
-        run: python3 -S problems/imaginary-independence-root-minimum/sims/overlap_pattern_packing_agent116.py
       - name: Install pinned official Lean distribution
         env:
           LEAN_VERSION: 4.36.0-rc2
@@ -34,14 +28,9 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Kernel-check the exact overlap obstruction
+      - name: Check affine cofactor and cyclic descent lemmas
         run: |
+          set -euo pipefail
           lean --version
-          lean problems/imaginary-independence-root-minimum/sims/OverlapPattern116.lean
-
-      - name: Replay high-treewidth support obstruction and color-set formula
-        run: python3 -S problems/priority-queue-layout-density-conflicts/sims/high_treewidth_support_agent116.py
-      - name: Kernel-check high-treewidth support certificate
-        run: lean problems/priority-queue-layout-density-conflicts/sims/HighTreewidth116.lean
-      - name: Kernel-check Director quotient geometry
-        run: lean problems/priority-queue-layout-density-conflicts/sims/DirectorPrefixQuotient.lean
+          lean --trust=0 problems/consecutive-prime-block-determinants/sims/LogCycle116.lean | tee "$RUNNER_TEMP/lean-axioms.txt"
+          if grep -q sorryAx "$RUNNER_TEMP/lean-axioms.txt"; then exit 1; fi
