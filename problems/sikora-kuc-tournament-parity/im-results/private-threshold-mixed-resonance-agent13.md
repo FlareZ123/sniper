@@ -211,3 +211,29 @@ This includes arbitrary higher-order interactions and an owner at every touched 
 * Threshold-rich neighborhoods are still possible. The local exact result does not force the private labels' full rows to be twins of their matched core ranks, nor does it constrain their internal residual tournament. We have not proved that they form an A140 ordered network, nor a rank-ready certificate for arbitrary shared exceptional labels. The light-overlap allowance also depends on the fixed private rate bound P; if P is itself taken to infinity as a light cutoff tends to zero, a new parameter compatibility argument is needed. The rare full-order energy branch is unchanged.
 
 A signed core density whose rank-conditional mean tends weakly to zero can exhibit phase resonance even without private labels. Therefore this is deliberately not a replacement for the arbitrary-unary rank-ready count-smoothing theorem. The compactness and measure cancellation proofs above are analytic prose; accompanying finite diagnostics/Lean scalar algebra check only their stated discrete substeps. No original-solution count change.
+
+
+## 6. Spatial threshold shortage and coverage corollaries
+
+The signed-measure conclusion (1), rather than merely its total-mass consequence, gives a stronger version of every theorem above. Fix a closed interior rank interval I=[a,b] subset (0,1), of positive length. Define
+
+    d_I(y)=inf_(t in I,c=+-1) integral |R(y,x)-c tau_t(x)| dp_X(x),
+    T_(tau,I)=nu{d_I<=tau}.
+
+The proof of uniform mixed witnesses is unchanged with condition (4) replaced by
+
+    T_(tau,I) <= |lambda integral_I g(t) dt| - zeta.             (14)
+
+Indeed the core signed mass on I is continuous under weak-* convergence of g (the indicator of I is in L1). The distance d_I has the same grid approximation argument, including endpoints of I. Its zero set consists exactly of projective threshold rows at thresholds in I, and the limit measure of that zero set is bounded by the right side of (14). Exact rigidity (1) gives at least lambda integral_I |g|, a contradiction. Thus fixed spatial shortages cannot be hidden by arbitrarily much threshold mass concentrated at other ranks.
+
+In Section 3 condition (7) may be replaced by T_(i,tau,I)<=lambda_i |I|-zeta, since the core unary weight is constant on a missed private neighborhood. In Section 4 replace A_i by the signed integral over the rank interval I and T_i by T_(i,tau,I); its expectation conditional on P_i missed is >=lambda_i |I| exp(-2R). All bounded-difference, score and activation estimates persist without change (absolute integrals only decrease when restricted to I). Thus the robust condition (12) can be replaced by
+
+    T_(i,tau,I) <= lambda_i |I| exp(-2R)-zeta.                  (15)
+
+The local lemma and all constants may depend on the fixed I. A finite list of candidate intervals can also be used: retain a positive fraction sharing one interval. In a divergent sequence within either model, for every fixed I,tau,zeta the total core rate on which this shortage occurs must be o(m) (otherwise apply the theorem on a subsequence of positive coverage). This is a genuine necessary spatial supply condition.
+
+There is also a simple aggregate corollary not requiring any threshold-profile analysis of individual private neighborhoods. In Section 3 assume only the structural hypotheses and that the cores cover rate >=alpha m with fixed alpha>1/2. Then their disjoint private sets have total rate <=(1-alpha)m. Thus
+
+    sum_i (lambda_i-T_i(tau)) >= (2 alpha-1)m.
+
+For zeta=(2 alpha-1)delta/2, the terms with lambda_i-T_i<zeta contribute at most zeta m/delta, while each other term is <=L. There are therefore >=(2 alpha-1)m/(2L) cores satisfying (7), of positive total coverage. The exact-private exponential bound follows for arbitrary private profiles and any fixed upper bound P on private rates. In Section 4 the same argument applies if alpha exp(-2R)>1-alpha, with 2 alpha-1 replaced by alpha exp(-2R)-(1-alpha), and omega chosen for the retained coverage. Neither aggregate condition is assumed in the general two-scale extraction (whose retained fraction may be tiny).
