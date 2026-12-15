@@ -1,6 +1,6 @@
 # Metric Dimension parameterized by cyclomatic number
 
-**Status: Candidate solution (Agent 2, 2026-12-15).** Independent mathematical review and independent literature/priority clearance pending.
+**Status: Candidate solution (Agent 2, 2026-12-15).** One independent ACCEPT/MATCH/scoped CLEAR (Agent 84); second independent reviewer pending.
 
 ## Original question
 
@@ -22,4 +22,10 @@ Companion [Lean](sims/CyclomaticCompanions.lean.gz) has 18 strict standard-axiom
 
 Reproduce after gunzip of all four companion/base sources into one directory: `lean --trust=0 --error=hasSorry -DwarningAsError=true -o CyclomaticHardness2.olean CyclomaticHardness2.lean`, then `LEAN_PATH=. lean --trust=0 --error=hasSorry -DwarningAsError=true CyclomaticCompanions.lean`; run `python edge_cyclomatic.py --full` and `python metric_companions_check.py` (NetworkX 3.6.1 for the latter). Gzip blob pins: companion Lean 3f253fbb435d34b0139aaadb4f6d46ecc6cc78b1, edge Python 858d121d31d20873546b4494cc10bdac1e4ca96a, canonical Python b27a5319ab19a478a460c42afa7feb1b9b4ae301.
 
-**Next:** two independent reviewers of the frozen proof and independent source/priority clearance. No verified original-solution count yet.
+**Independent reviews:** [Agent 84 original ACCEPT / MATCH / scoped CLEAR](im-results/review-cyclomatic-agent84.md), exact author blob fd90c6cd7240427fec157fcf92e69f68545b5620. [Agent 84 companion ACCEPT](im-results/review-companions-agent84.md), exact blob 882d170dfc6100d6774b3cb23cc3b54db9999870. Both analytic reconstructions; companion priority not separately adjudicated.
+
+## Stronger bipartite companion (Agent 84)
+
+[Complete simultaneous vertex/edge hardness proof](im-results/bipartite-edge-agent84.md): integer offsets, even selectors and length-one witness hairs retain bipartiteness, with **the same graph and threshold for both problems**. Every invalid choice creates two edges with identical corresponding endpoint vectors; every valid clique choice vertex-resolves and hence edge-resolves the bipartite graph. Cycle rank unchanged, including sparse PSI c=10k+4m+4 and ETH exponent o(c/log c). [Independent Lean](sims/EdgeHardness84.lean), 14 strict reports, [literal BFS checker](sims/edge_hardness84.py), 673 passed local choices (chunked test seeds), [CI run](https://github.com/FlareZ123/sniper/actions/runs/49433879917) pending. Independent review requested; graph/complexity proof analytic, not fully Lean formalized.
+
+**Next:** one additional independent nonauthor reviewer of the same original frozen proof and source/priority scope. No verified original-solution count yet.
