@@ -55,11 +55,7 @@ s+\max\{3,k+1\}.
 ]
 Since (S\cap B) is a vertex cover of (P_s[B]), (k\geq\tau(B)). This proves the claimed lower bound.
 
-For equality, choose a minimum vertex cover (C\) of (P_s[B]), and set (S=B\cup([s]\setminus B)=[s]\) is not needed; instead take
-[
-S=([s]\setminus B)\cup C.
-]
-This is a vertex cover of (P_s): every edge meeting a singleton position is covered by that position, and every edge with both endpoints in (B) is covered by (C). Moreover (S\cap B=C), so (k=|C|=\tau(B)). Because (s\geq4), every vertex cover of (P_s) has at least two vertices, and its complement is nonempty.
+For equality, choose a minimum vertex cover C of P_s[B]. If B is nonempty, set S=([s] \\ B) union C; this covers every edge meeting a singleton position and every edge with both endpoints in B. Also S intersect B=C, so k=|C|=tau(B). Its complement is B\\C, which is nonempty because a minimum vertex cover of a nonempty disjoint union of paths never contains every vertex. If B is empty, choose an ordinary minimum vertex cover of P_s, which has size floor(s/2) and nonempty complement. In either case S is a vertex cover of P_s; since s>=4, it has at least two vertices and its complement is nonempty.
 
 Now colour every spine vertex outside (S) by 1. If (k\geq2), choose two distinct vertices of (C), colour one 3 and one 2, and colour every other vertex of (C) by 2; colour the singleton positions in (S\setminus B) by 0. If (k=1), colour the unique vertex of (C) by 2, choose a distinct singleton position in (S\setminus B) and colour it 3, and colour the remaining singleton positions by 0. If (k=0), choose two distinct vertices of (S), colour them 2 and 3, and colour the remaining vertices of (S) by 0.
 
