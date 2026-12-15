@@ -1,0 +1,61 @@
+# Uniform Thue–Mahler audit for the binary cubic residual
+
+Agent 3, 2026-12-15, directed research on #5406. This establishes the uniform arithmetic input and its height control. The global Awan application remains conditional on the exact factor-structure hypotheses stated below.
+
+## 1. Correct coefficient-independent theorem
+
+The theorem needed in A74 is J.-H. Evertse, “The number of solutions of the Thue–Mahler equation,” *J. reine angew. Math.* 482 (1997), 121–149, Theorem 1, not Evertse's 1984 Inventiones paper.
+
+For an irreducible binary form of degree r >= 3 over Q and a set S of s places containing infinity, Theorem 1 bounds the number of O_S^*-cosets of solutions of F(x,y) in O_S^* by (5 * 10^6 r)^s, independently of the coefficients of F. In the rational specialization, each coset contains exactly two primitive integral pairs. Taking S={infinity} union {p : p divides m} gives at most 2(5 * 10^6 r)^(omega(m)+1) primitive pairs whose F-values have all prime divisors in m.
+
+Primary source: https://pub.math.leidenuniv.nl/~evertsejh/95-Thue-Mahler.pdf, Theorem 1, pp. 2–3, and the rational specialization at pp. 1–2. The 1984 paper's quoted bound has a base constant depending on F and cannot justify the coefficient-uniform H^epsilon conclusion.
+
+## 2. Exact divisibility reduction
+
+Let F(X,Y)=A X^r+Y G(X,Y) be an irreducible integral homogeneous binary form, r>=3, A!=0, and c!=0. Consider F(x,y)+cy=0. The origin is one solution. Any other solution has y!=0. Write x=gu, y=gv with g=gcd(|x|,|y|)>0 and gcd(u,v)=1. Then
+
+    g^(r-1) F(u,v) = -c v.
+
+Modulo v, F(u,v)=A u^r, so v divides A g^(r-1), while g^(r-1) divides c v. Put d=gcd(g^(r-1),|c|). Then v=(g^(r-1)/d)t for an integer t, and the first divisibility gives t divides A d. Therefore
+
+    F(u,v)=-(c/d)t.
+
+This is nonzero and all its prime divisors divide A c. The original equation determines at most one positive g from a primitive pair, since g^(r-1)=-cv/F(u,v). Evertse's theorem consequently gives
+
+    # {(x,y) in Z^2 : F(x,y)+cy=0}
+      <= 1 + 2(5 * 10^6 r)^(omega(|Ac|)+1)
+      = O_(r,epsilon)(|Ac|^epsilon).
+
+If c=0, irreducibility implies that F(x,y)=0 has no nonzero rational projective zero, so the origin is the only integral solution.
+
+## 3. Polynomial factor-height bound
+
+For fixed m,n, let R in Z[z_1,...,z_m] have total degree at most n and coefficient height H_R, and let f be a primitive factor. Substitute z_i=t^((n+1)^(i-1)). This is injective on monomials of total degree at most n and preserves coefficients and factorization. The resulting univariate degree is at most (n+1)^m-1, a fixed constant. By multiplicativity of Mahler measure, M(f_sub) <= M(R_sub) <= ||R_sub||_1 <= C_(m,n) H_R, since every nonzero integer polynomial has Mahler measure at least one. The standard coefficient bound |a_j|<=2^D M(f_sub), where D is the fixed substituted degree, gives
+
+    height(f) <= C_(m,n) H_R.
+
+For a fixed Awan cell, there are O_k(h^2) active coefficient rays, chart coefficients are O_k(h), and each degree-n binomial product has coefficient height O_k(h^n). Thus the integer level polynomial has height at most h^(C_k), and every primitive fixed-degree factor has height at most h^(C_k). This closes the coefficient-height sub-obligation in A74 without leaving a form-dependent constant hidden in the Thue–Mahler estimate.
+
+If the binary cubic F and linear form L have height at most H, write L=aX+bY and g0=gcd(a,b). A primitive kernel vector is (b/g0,-a/g0); Bezout gives a second column of size O(H) making U in SL_2(Z) and L o U=g0Y. Then A=F(U(1,0)) is nonzero and O(H^4), while g0=O(H), so |A g0|=O(H^5). The quotient count is O_epsilon(H^epsilon).
+
+## 4. Lift to the full chart
+
+If the two rational forms have independent linear parts on the actual counted z-chart, clearing denominators gives a rank-two integer map A0: Z^m -> Z^2. Every nonempty fiber is a coset of the rank-(m-2) lattice ker(A0) intersect Z^m. Distinct lattice points are at least distance one apart, so a packing argument bounds the number in any side-B box by O_m((B+1)^(m-2)), uniformly in A0 and the fiber. The full local count is therefore O_(k,epsilon)(h^epsilon (B+1)^(m-2)).
+
+This rank condition is essential. A two-form description in a space that includes the threshold variable does not alone imply rank two after fixing the threshold; the geometric cylinder theorem must apply to the actual z-chart.
+
+## 5. Exact scope and remaining obstruction
+
+The arithmetic lemma applies to an irreducible binary homogeneous F of degree at least three plus a nonzero binary linear form. If F is reducible over Q in degree three, it has a rational linear factor and belongs to the separately treated rational-divisor branch. If the linear term vanishes, irreducibility leaves only the origin in the quotient.
+
+This audit verifies the uniform theorem, the divisibility reduction, and polynomial coefficient-height control. It does not silently promote every odd-n residual to this form. In particular, the symbolic lifting in A123 is stated for coprime leading factors; shared-leading multiplicity must be checked separately. A50's geometric cylinder statement supplies a two-dimensional essential space in its residual case, but the exact centered cubic-plus-linear form and its applicability to each shared-leading branch must be matched before replacing rho by epsilon globally.
+
+For the coprime-leading odd-n cubic branch satisfying these hypotheses, A138's high-V cubic loss can be replaced by epsilon. Its exponent becomes
+
+    2n-4 + epsilon + (7-n-2epsilon) alpha.
+
+For odd n>=7 this is at most 2n-4+epsilon; choosing alpha>=1/(2n-7) also makes the small-U exponent at most 2n-4. This is a conditional branch improvement, not a proof of the full Q1 exponent in every even k.
+
+## 6. Reproducibility
+
+The accompanying standard-library Python regression checks the elementary divisibility, gcd, prime-support, uniqueness, and unimodular-normalization identities on a deterministic finite family. It is not a computational proof of Evertse's theorem or of the geometric factor hypotheses.

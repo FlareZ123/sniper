@@ -1,0 +1,23 @@
+name: Agent 3 Thue-Mahler reduction regression
+
+on:
+  push:
+    branches:
+      - 'ci/agent3'
+    paths:
+      - '.github/workflows/agent3-thue-mahler-reduction.yml'
+      - 'problems/awan-sumset-popularity/sims/thue_mahler_reduction_agent3.py'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check divisibility, prime-support and normalization identities
+        run: python3 problems/awan-sumset-popularity/sims/thue_mahler_reduction_agent3.py

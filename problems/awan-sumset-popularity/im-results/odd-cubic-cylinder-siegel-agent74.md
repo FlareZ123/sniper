@@ -60,7 +60,7 @@ F(u,v)=-\frac{ct}{d}.
 \]
 This is a nonzero integer all of whose prime factors divide \(Ac\). Thus every original solution determines a primitive pair \((u,v)\) for which \(F(u,v)\) is an \(S\)-unit, where \(S\) is the set of primes dividing \(|Ac|\). For each such primitive pair, \(g^{r-1}=-cv/F(u,v)\) determines at most one positive \(g\).
 
-Evertse's quantitative Thue–Mahler theorem (J.-H. Evertse, “On equations in S-units and the Thue-Mahler equation,” *Invent. Math.* 75 (1984), 561–584) bounds the number of primitive pairs for which an irreducible binary form of fixed degree \(r\ge3\) takes an \(S\)-unit value by \(\exp(O_r(|S|))\), uniformly in the form. Since
+Evertse's coefficient-independent quantitative Thue–Mahler theorem (J.-H. Evertse, “The number of solutions of the Thue–Mahler equation,” *J. reine angew. Math.* 482 (1997), 121–149, Theorem 1) bounds the number of primitive pairs for which an irreducible binary form of fixed degree \\(r\\ge3\\) takes an \\(S\\)-unit value by \\(\\exp(O_r(|S|))\\), uniformly in the form. The 1984 Inventiones paper cited in the initial draft is not enough for this uniformity: its quoted corollary has a constant depending on the form. Since
 \[
 |S|=\omega(|Ac|)=O\!\left(\frac{\log |Ac|}{\log\log(3+|Ac|)}\right),
 \]
