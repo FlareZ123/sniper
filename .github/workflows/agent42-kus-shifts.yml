@@ -1,0 +1,29 @@
+name: Agent42 Kus sharp product shifts Lean certificate
+on:
+  push:
+    branches:
+      - ci/agent42
+    paths:
+      - 'problems/kus-infinite-sum-product-density/sims/KusShift42.lean'
+      - '.github/workflows/agent42-kus-shifts.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/kus-infinite-sum-product-density/sims/KusShift42.lean
+            .github/actions/setup-pinned-lean/action.yml
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Verify source and check guarded progression obstruction
+        working-directory: problems/kus-infinite-sum-product-density/sims
+        run: |
+          set -euo pipefail
+          test "$(git hash-object KusShift42.lean)" = c07db4e0cadc2dd04b419b75600d3f18952334fd
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o KusShift42.olean KusShift42.lean | tee axioms.txt
+          ! grep -E 'sorryAx|Lean.ofReduceBool|of_decide_true' axioms.txt
+          LEAN_PATH=. leanchecker --verbose KusShift42
