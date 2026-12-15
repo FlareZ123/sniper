@@ -35,6 +35,17 @@ The first values are
 ]
 For (e=2), the maximum is therefore (3), attained by (f=1+3(z_1\cdots z_r)^2); the reflected polynomial is ((1+Z^2)^3), (Z=\prod_i z_i).
 
+There is also a sharp asymptotic for the two-term cap:
+[
+n^2(b_h-1)\longrightarrow\frac{\pi^2}{2}
+\qquad (h\to\infty,\ n=2h+1).
+]
+Indeed, write (u_h=\cos^2\theta_h) with (\theta_h\in(\pi/(2n),3\pi/(2n))). The critical equation is (\tan(n\theta_h)=\tan(\theta_h)/n). Its right side tends to zero, while (n\theta_h) stays in ((\pi/2,3\pi/2)); hence (n\theta_h\to\pi). Therefore (n\tan\theta_h\to\pi). With (t_h=\tan\theta_h),
+[
+b_h^2-1=\frac{t_h^2(1-n^{-2})}{1+t_h^2/n^2},
+]
+so (n^2(b_h^2-1)\to\pi^2); since (b_h\to1), the asserted limit follows.
+
 ## Proof
 
 Write (Z=\prod_i z_i). Every (Z\) with (|Z|<1) is attained by points of the open polydisc (take all coordinates to be an (r)-th root of (Z)), so the multivariate zero-free condition is equivalent to the univariate condition for
