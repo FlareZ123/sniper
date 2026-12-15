@@ -4,6 +4,15 @@ on:
   push:
     branches:
       - ci/agent115
+    paths:
+      - '.github/workflows/agent115-path-cut-audit.yml'
+      - 'scripts/test_path_cut_audit_agent115.py'
+      - 'scripts/test_prime_host_boundary_agent115.py'
+      - 'problems/finite-induced-saturation-flip/im-results/path_cut_all_residues_certificate_agent7.json'
+      - 'problems/finite-induced-saturation-flip/sims/PathCutAudit115.lean'
+      - 'problems/finite-induced-saturation-flip/sims/PrimeModule127.lean'
+      - 'problems/xie-feng-xu-cotree-cube-unimodality/sims/subdivided_star_shift_verify23.py'
+      - 'problems/xie-feng-xu-cotree-cube-unimodality/sims/SubdividedStar23.lean'
 
 permissions:
   contents: read
