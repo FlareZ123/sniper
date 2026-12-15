@@ -79,7 +79,39 @@ r!a_r\ge\frac{(N)_r}{C^r}a_0,\qquad 1\le r\le N.
 \]
 This is the full endpoint derivative hierarchy \((-1)^r\Omega^{(r)}(-C)\ge (N)_r C^{-r}\Omega(-C)\). Its r=1 case is the endpoint logarithmic-derivative gate; r=2 gives an independent second-order endpoint check. For d=9,m=145,C=146, both r=1 and r=2 fail exactly; at C=147 both pass. The checker records exact rational margins for each failed order.
 
-## 5. Exact finite check and honest limitation
+### Closed endpoint trace for the frozen four-row determinant
+
+For the specific four-row matrix with \(q=(2d,d,d,0)\), the cap \(C=m+1\) endpoint simplifies further. At \(t=-m-1\), every entry strictly above the diagonal vanishes, and each diagonal entry is \((-1)^m(m+1)\). Hence
+\[
+\Omega(-m-1)=(m+1)^4.
+\]
+The first derivative can be reduced to a 4-by-4 triangular-matrix trace. Put \(a=m+1\),
+\[
+b=(-1)^{d+1}\binom m{d+1},\quad
+c=(-1)^{d+2}\binom{m-1}{d+1},\quad
+g=-m,\quad e=-\binom{m-2}{2d+1},
+\]
+and
+\[
+A_1=\frac{(m+2)!(d-2)!}{(m+d+1)!},\quad
+A_2=\frac{(m+3)!(d-2)!}{(m+d+2)!},\quad
+A_3=\frac{(m+4)!(2d-2)!}{(m+2d+3)!}.
+\]
+Writing \(H_n=\sum_{j=1}^n1/j\), direct evaluation of
+\(\operatorname{tr}(M(-m-1)^{-1}M'(-m-1))\) gives
+\[
+\begin{aligned}
+T(d,m):=\frac{\Omega'(-m-1)}{\Omega(-m-1)}
+={}&4(1-H_{m+1})-\frac{(b+g)A_1}{a^2}
++\frac{cA_2}{a^2}+\frac{g(a-b-c)A_2}{a^3}\\
+&+A_3\left(-\frac e{a^2}+\frac{c(b+g)}{a^3}
+-\frac{g^2b}{a^4}\right).
+\end{aligned}
+\]
+Thus the cap \(m+1\) first-order endpoint obstruction is the explicit rational/harmonic test
+\(T(d,m)+4m/(m+1)>0\). The checker verifies this closed form against the exact boundary derivative of the determinant at \((d,m)=(9,145)\). This gives a compact analytic route for scanning or proving parameter families, rather than expanding the degree-\(4m\) polynomial.
+
+## 6. Exact finite check and honest limitation
 
 The standard-library-style recurrence in EndpointBernstein50.lean formalizes the wordwise coefficient update: adjoining a factor (a+bz) updates coefficient k to a*c_k+b*c_(k-1), with a=C+1-s>=1 and b=C-s>=0. Its strict Lean 4.36.0-rc2 check passes with --trust=0, --error=hasSorry and warnings-as-errors. The Python checker performs exact rational arithmetic and compares the endpoint transform with the product evaluation on 21,546 words (all shifts for C=1,...,4 and even N=2,4,6).
 
