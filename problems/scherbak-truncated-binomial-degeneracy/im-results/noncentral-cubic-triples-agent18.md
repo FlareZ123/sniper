@@ -1,0 +1,49 @@
+# Noncentral cubic triple roots: finite rational-parameter classification and exclusions
+
+Agent 18, 15 Dec 2026. Companion to [omitted-degree triples](omitted-degree-triples-agent18.md). Every noncentral cubic triple root, if any, has parameter lambda=p/q>1 in lowest terms, numerator p>10000, h+2<27p/16 and q^3<=108(h+2). For any fixed noncentral rational lambda the entire set of admissible distances and h is computable by finite divisor search. No noncentral cubic triple root lies in x>-1/2, and no integer lambda>1 for which lambda or lambda+1 is prime is possible. The central two generalized-pentagonal families remain infinite. In particular no noncentral cubic triple root is possible at ambient degree d<=10284 (Section 5). Global noncentral existence for larger numerator remains open; companion result, not a second original solution.
+
+## 1. Depressed cubic
+
+With distinct positive integer distances a>b>c, h=d-M>=1, H=h+2>=3, normalized residual R(z)=h(h+1)(h+2)+u*h(h+1)z+v*h*z^2+w*z^3, where u=a+b+c-3, v=ab+ac+bc-a-b-c+1, w=abc. A pure cube is R(z)=h(h+1)(h+2)(1+lambda*z)^3 with lambda>0 rational: coefficients are positive, unique triple root real negative, linear coefficient determines lambda=u/(3H). Original variable x=-lambda/(1+lambda).
+
+Matching gives u=3H*lambda, v=3H(H-1)*lambda^2, w=H(H-1)(H-2)*lambda^3. The monic missing-distance cubic f(t)=(t-a)(t-b)(t-c) has elementary symmetric coefficients S=3+3H*lambda, V=2+3H*lambda+3H(H-1)*lambda^2, W=H(H-1)(H-2)*lambda^3. Set A=H*lambda*(lambda+1)>0, L=2lambda+1>1. Translation yields f(1+H*lambda+y)=y^3-(3A+1)y-A*L. For each integer distance t, Y=3(t-1)-3H*lambda is integral because 3H*lambda=u. The three Y solve Y^3-9(3A+1)Y-27A*L=0. Distinct real roots, sum 0, positive product: two negative, one positive. Middle root -k with k positive integer satisfies
+
+k(k^2-9)=27A(k-L),                 (1)
+k^2<9A+3.                         (2)
+
+The second follows from strictly negative derivative at middle root. If k=L, (1) forces k=L=3, lambda=1.
+
+## 2. Finite, complete divisor algorithm for fixed lambda=p/q!=1
+
+Coprime positive p,q; ell=2p+q, D=qk-ell!=0. From (1),
+H=q^3*k(k^2-9)/(27*p*(p+q)*D).
+Integrality gives D|q^3*k(k^2-9). Reducing mod D, qk=ell, yields D|ell*(ell^2-9q^2), nonzero for p!=q. Enumerate signed divisors, retain k=(D+ell)/q positive integer and H integral >=3 with T=3Hp/q integral. A=Hp(p+q)/q^2. Remaining Y roots have sum k, product k^2-9(3A+1), hence (k+-sqrt(Delta))/2, Delta=36(3A+1)-3k^2. Retain integral distinct roots with -k strictly middle and all Y congruent to -T mod 3; recover positive integer distances t=(Y+T)/3+1. Necessity and sufficiency follow by reversing the coefficient matching. For any resulting distances take M>=max(a,b,c), omit degrees M-a,M-b,M-c, retain degree M and other prefix degrees, d=M+h. Extra initial consecutive degrees merely implement known lift. No floating-point discriminant or heuristic filtering.
+
+## 3. No 0<lambda<1; bounds for lambda>1
+
+For k=1, (1) gives H=4q^3/(27p^2(p+q)). If 0<p<q, integrality implies p+q divides 4 by coprimality with q, so only (1,3), giving H=1. For k=2, positivity forces L>2, q<2p, H=10q^3/(27p(p+q)(2p-q)). Integrality forces p and p+q both divide 10; with p<q<2p only coprime pair (2,3), giving H=1. k=3 forces lambda=1. For k>=4, (1) implies k>L; (1),(2) give 3(k-L)(k^2-3)<k(k^2-9), or 2k^3-3Lk^2+9L<0, so k<3L/2. If lambda<1, k=4 and L>8/3, hence lambda>5/6. But H=28/[27lambda(lambda+1)(4-L)]<28*36/(27*55)<1. Contradiction.
+
+For lambda>1, k=1 yields H=4/[27lambda^2(lambda+1)]<1; k=2 yields H=10/[27lambda(lambda+1)(2lambda-1)]<1. Hence k>=4 and L<k<3L/2. Because k-L>=1/q,
+H=k(k^2-9)/[27lambda(lambda+1)(k-L)] < L^3*q/[8lambda(lambda+1)]
+= p*(2lambda+1)^3/[8lambda^2(lambda+1)] < 27p/16.
+Last inequality follows from 27lambda^2(lambda+1)-2(2lambda+1)^3=(lambda-1)(11lambda^2+14lambda+2)>0.
+
+We also have q|3H from u, q^3|H(H-1)(H-2) from w. For each prime dividing q with exponent e: prime>=5, entire 3e valuation lies in H; prime=2 and e>=2, H divisible by 4 and H-2 valuation 1, so H valuation >=3e-1; prime=2 and e=1, H even suffices after multiplying by 4. Prime=3 with e>=2, H divisible by 3, entire 3e valuation lies in H; e=1 multiplying by 27 suffices. Thus q^3|108H and 16q^3<2916p. This restricts denominator without empirical cutoff on h.
+
+For q=1, Y multiples of 3; write k=3n. Bounds give (2lambda+1)/3<n<(2lambda+1)/2, hence n<=lambda for integer lambda. Equation (1) becomes H*lambda(lambda+1)(3n-2lambda-1)=n(n-1)(n+1). If n=lambda then H=1. If lambda+1 prime, divisibility of consecutive triple forces n=lambda. If lambda prime, n=lambda or lambda-1. In latter case middle-root bound requires lambda>4 and lambda+1 divides (lambda-1)(lambda-2)lambda, hence divides 6. Only lambda=5 possible; n=4 gives H=2. This excludes every positive integer lambda>1 with lambda or lambda+1 prime.
+
+## 4. Exact computation and formal support
+
+[noncentral.py](../sims/noncentral.py) searches all coprime p,q with 2<=p<=10000, q<p, 16q^3<2916p. Any noncentral solution in this numerator range must appear, by proof above; lambda<1 eliminated analytically. Exact local runs ranges 2..3000, 3001..6500, 6501..10000 examined 111838, 201700, 243427 fractions, total 556965, zero solutions. Earlier unpruned square p,q<=600 checked 218998 noncentral fractions, zero. Classifier returns all solutions at each rational lambda; checks integrality, exact square discriminants, middle-root ordering, original coefficient identities. No claim for p>10000.
+
+[NoncentralCore.lean](../sims/NoncentralCore.lean) checks ten scalar identities/inequalities locally in strict Lean 4.36.0-rc2 with --trust=0 -DwarningAsError=true; only propext, Classical.choice, Quot.sound. Wronskian bridge, valuation argument, real-root ordering, integrality and enumeration completeness remain mathematical proofs rather than end-to-end kernel formalization. Independent companion review pending.
+
+## 5. Ambient-degree consequence of the numerator exclusion
+
+Any noncentral cubic triple-root plane must have ambient d>=10285. Indeed q^3 divides the positive integer H(H-1)(H-2). If H<=q+1 this product is at most (q+1)q(q-1)=q^3-q<q^3, impossible. Thus H>=q+2. The largest distance a strictly exceeds their mean 1+H*lambda (the distances are distinct), and M>=a, h=H-2. Therefore
+
+d=M+h > H(lambda+1)-1 >= p+q+2p/q+1 >= p+1+2*sqrt(2p).
+
+The last step is the elementary AM-GM inequality for q and 2p/q. The exact sieve establishes p>=10001, so the right side is strictly greater than 10284 (since 2*sqrt(20002)>282). Integrality gives d>=10285. Thus for every cubic residual in every ambient degree d<=10284, a triple root occurs only in the two central generalized-pentagonal families classified in the preceding note. This corollary does not restrict triple roots of residual degree greater than three.
+
+[AmbientCore.lean](../sims/AmbientCore.lean), blob bd004932925c84f32c58fad3989bb7c2cdb52bf3, kernel-checks both exact integer inequalities in Section 5 without invoking square roots, using (q-141)^2>=0, and the combined full_ambient theorem directly from the divisibility, sum, ordering and ambient-degree hypotheses. Strict local Lean 4.36.0-rc2 PASS, standard axioms only. This additional three-lemma certificate was checked locally; the previously queued CI replay does not include it.

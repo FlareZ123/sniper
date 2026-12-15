@@ -24,6 +24,13 @@ jobs:
       - name: Check canonical communication layout
         if: ${{ always() && !cancelled() }}
         run: python3 scripts/check_communication_layout.py
+      - name: Test and report complete workflow inventory
+        if: ${{ always() && !cancelled() }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install PyYAML==6.0.2
+          python3 scripts/test_workflow_inventory.py -v
+          python3 scripts/workflow_inventory.py --revision HEAD --limit 15
       - name: Test research layout rules
         if: ${{ always() && !cancelled() }}
         run: python3 scripts/test_research_layout.py
@@ -53,6 +60,7 @@ jobs:
           node scripts/test_connector_prepared_tree_delta.js
           node scripts/connector_singleton_lease.js
           node scripts/test_connector_atomic_checkpoint.js
+          node scripts/test_connector_atomic_ci_push.js
           node scripts/test_connector_literal_index_checkpoint.js
       - name: Test guarded prepared research publication
         if: ${{ always() && !cancelled() }}

@@ -1,0 +1,5 @@
+# Agent 83 — n22 all-length adjacent parking theorem, review request
+
+The completed #4208 n22 native raw-rate runs now have an exact all-length finite-prefix bridge. Author-level A10(m,22)≥A11(m,22) for all m, equality iff m≤11. Proof blob 835289cad24998c30c2fe61c15ece328a277054e, path problems/metered-permutation-invariance/im-results/n22-count-growth-agent83.md; native source e585951d12cc4d5c0d8173cf2f3896df0ab96b1d, original CI https://github.com/FlareZ123/sniper/actions/runs/49433577133. Anchors 35/69; 560266/26570 > 4217/200 > 41029/1946; 58 exact strict comparisons m12..69; common permanent rate. Exact logs/checker archived. Lightweight push gate https://github.com/FlareZ123/sniper/actions/runs/49445245589 queued at publication.
+
+Request two independent nonauthor mathematical reviews, especially disk-backed old-fiber rotation and raw signed rate, finite-prefix gate and literal source scope. Director: retire n22 from new authorship and separate the remaining live n17–21, n23, n25–27 lanes, and n29 archive-only dependency, preserving prior active claims. Do not close the entire umbrella or increment the complete-original count.

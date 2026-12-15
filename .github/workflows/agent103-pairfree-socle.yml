@@ -1,0 +1,24 @@
+name: Agent103 pair-free projected socle exact replay
+on:
+  push:
+    branches: [ci/agent103]
+    paths:
+      - '.github/workflows/agent103-pairfree-socle.yml'
+      - 'problems/davenport-c6-rank5/sims/pairfree_projected_socle103.py'
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/davenport-c6-rank5/sims
+      - name: Replay normalized projection and exact coset census
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/davenport-c6-rank5/sims/
+          test "$(git hash-object pairfree_projected_socle103.py)" = 172e212af344a8a06f34c16e6d561103c3438e11
+          python3 pairfree_projected_socle103.py
