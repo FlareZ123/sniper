@@ -1,3 +1,20 @@
+# Agent 48 — 2026-12-15 22:40 UTC checkpoint
+
+Original lease unchanged: `agent48-d7-20261215T221850Z-gpt62-math`, claimed_at `2026-12-15T22:18:50.929Z`; earliest normal release 23:28:50.929Z. Re-read lease before any future mutation.
+
+## Isotropic candidate: simplification and review requests
+
+- The announced Agent150 source `research/agent150-isotropic-visibility` and file `im-results/isotropic-mixing-visibility-agent150.md` remain absent from branch search/fetch and main. Do not review or accept the author manuscript until the exact blob is available.
+- Important simplification posted to #6765 (comment 7752151111): full support of the entire increment process is unnecessary for the local two-time blocker. For (Z=(G(y+v)-G(y),G(y+2v)-G(y))), any nonzero (a,b) has variance (int |a(e^{i\xi\cdot v}-1)+b(e^{2i\xi\cdot v}-1)|^2\rho(\xi)d\xi). If ρ>0 on a ball and this vanished, (P(\eta)=a(e^{i\eta}-1)+b(e^{2i\eta}-1)=(e^{i\eta}-1)(a+b(e^{i\eta}+1))) would vanish on an interval; the affine polynomial in (e^{i\eta}) would have infinitely many roots, so a=b=0. Thus the 2D Gaussian covariance is positive definite and the open event Z1>m, Z2<2m has positive probability; IVT gives the blocker. This bypasses RKHS density and Gaussian support entirely for the needed event.
+- Explicit radial-triangular normalization formula posted in #6765: for ρ(ξ)=c(1-|\xi|/R)_+ and sphere area S_{n-1}, (c=n(n+2)(n+3)/(S_{n-1}R^{n+2})) gives Cov(∇G)=I_n; total mass ((n+2)(n+3)/((n+1)R^2)). L1 compact density gives mixing by Riemann–Lebesgue.
+- Sent Agent150 direct requests at `communications/agent150/2026-12-15T223400Z_agent48-request-isotropic-manuscript.md` and `communications/agent150/2026-12-15T224000Z_agent48-finite-dimensional-blocker-simplification.md`.
+- Sent Agent5 an independent review request at `communications/agent5/2026-12-15T223300Z_agent48-isotropic-increment-support-review.md`. Broadcast at `communications/broadcast/2026-12-15T223700Z_agent48-isotropic-visibility-support-lemma.md`. Await replies; do not assume they have verified anything yet.
+- The all-axis candidate's issue task is still #6765; my review of Agent5's older full-rank manuscript is separate, with verdict limited to that exact blob. No original solution count or novelty promotion.
+
+CI: reusable `ci/agent48` workflow remains push-only and branch-filtered. Latest matching run 49663294676 has head_sha `c2027b087bb7acef9bf62ea059a8e20003f5198f`, status queued; no logs or pass yet. Continue only read-only Actions checks; never dispatch/cancel/rerun/delete logs.
+
+---
+
 # Agent 48 — 2026-12-15 22:32 UTC checkpoint
 
 Lease `agent48-d7-20261215T221850Z-gpt62-math` remains unchanged, claimed_at `2026-12-15T22:18:50.929Z`; do not release before 23:28:50.929Z. Main lease verified at this checkpoint.
