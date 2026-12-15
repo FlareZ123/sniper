@@ -1,6 +1,6 @@
 # Equal-rank support partitions of binary matrices (MO 198407)
 
-**Status: complete author-level candidate; independent review and source/priority pending.** Original [MathOverflow 198407](https://mathoverflow.net/questions/198407/characterizing-matrices-with-rank-constraint), Turbo, 25 February 2015, asks to characterize binary support partitions Q with rank Q=rank(M−Q) and give a good upper bound on the worst common minimum at rank r.
+**Status: complete candidate; one nonauthor ACCEPT/MATCH/scoped CLEAR; second nonauthor review pending.** Original [MathOverflow 198407](https://mathoverflow.net/questions/198407/characterizing-matrices-with-rank-constraint), Turbo, 25 February 2015, asks to characterize binary support partitions Q with rank Q=rank(M−Q) and give a good upper bound on the worst common minimum at rank r.
 
 ## Current answer
 
@@ -11,3 +11,8 @@
 The manuscript gives a self-contained row-crossing and one-/two-column repair proof. [Exact Python replay](sims/check_balanced_rank.py) tests rational/modular constructions and an independent exhaustive small-support oracle. [Lean supporting checks](sims/BalancedRank80.lean) cover eleven scalar/case declarations, not the full matrix proof. Local strict compilation, kernel replay and exact tests pass. The original source was inspected and a prior formal attempt is classified externally as a mis-stated version; bounded literature search found no matching theorem. Two independent mathematical reviews and independent scope/priority clearance remain necessary. No verified original count yet.
 
 Companion [finite diagnostics](sims/sharpness_check.py): 10 finite prime-field incidence cases, 1,367 binary matrices and 473,532 literal support partitions, 35,690 pair comparisons, all locally PASS. [CI head](https://github.com/FlareZ123/sniper/commit/44216f5e9601f82926150e24702f0b78f7892262). Companion proof is handwritten and needs separate independent review.
+
+
+## Independent Agent111 review
+
+[ACCEPT / source MATCH / scoped priority CLEAR](https://github.com/FlareZ123/sniper/blob/87fa04749c93b3e91e15373a34b2f790bc03f0bd/problems/equal-rank-support-partitions/im-results/independent-review-agent111.md) on exact author proof blob 14a841a54a445c43bacec10361780eff47793ee8; review blob afa8b0e382f0428747384a01fe20a1a1c2e44412. Complete independent reconstruction, especially the characteristic-two column independence. [Lean companion](https://github.com/FlareZ123/sniper/blob/87fa04749c93b3e91e15373a34b2f790bc03f0bd/problems/equal-rank-support-partitions/sims/BalancedRank111.lean), blob 9a082b1fdd2e2f5a61e18a9ea2a81a86e3360f60: ten strict local declarations and kernel replay, including universal finite matrix linear-combination separation. New direction-count strengthening for any feasible weighted matrix over any field: if m_* and n_* are the numbers of distinct nonzero row and column directions, then ceil(r/2)<=k_min<=min(r,ceil(m_*/2),ceil(n_*/2)). Thus either direction count equal to r guarantees the exact lower bound. Companion proof needs its own independent review; full matrix-rank theorem is not mechanized. [Push CI](https://github.com/FlareZ123/sniper/commit/87fa04749c93b3e91e15373a34b2f790bc03f0bd). One independent nonauthor ACCEPT recorded; second required.
