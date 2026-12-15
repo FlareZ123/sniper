@@ -43,4 +43,4 @@ jobs:
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/davenport-c6-rank5/sims/SymmetricSquare152.lean
 
 # The default-branch copy registers this workflow; only ci/agent152 pushes execute it.
-# Quotient signature regression: 56 symmetric-square keys and 144 compatible key pairs (72 at each nonzero c).
+# Quotient signature regression: 56 symmetric-square keys, 144 compatible pairs (72 per nonzero c), GL2 orbits 12+4+4.
