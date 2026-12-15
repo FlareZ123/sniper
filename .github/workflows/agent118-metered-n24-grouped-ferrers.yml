@@ -1,0 +1,61 @@
+name: Agent 118 — multi-capacity grouped Ferrers n24
+on:
+  push:
+    branches:
+      - ci/agent118
+    paths:
+      - '.github/workflows/agent118-metered-n24-grouped-ferrers.yml'
+      - 'problems/metered-permutation-invariance/sims/grouped_ferrers118.cpp'
+      - 'problems/metered-permutation-invariance/sims/check_grouped_ferrers118.py'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/grouped_ferrers118.cpp
+            problems/metered-permutation-invariance/sims/check_grouped_ferrers118.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          g++ -O3 -march=native -std=c++17 -fopenmp -DORACLE problems/metered-permutation-invariance/sims/grouped_ferrers118.cpp -o /tmp/grouped_ferrers118
+          python3 problems/metered-permutation-invariance/sims/check_grouped_ferrers118.py /tmp/grouped_ferrers118
+  signed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { caps: '1,1,1,1,1,1,1,1,1,1,1,2,3', K: 3, B: 5, old: 2, young: 0, tag: lower-group-a }
+          - { caps: '1,1,1,1,1,1,1,1,1,1,1,3,5', K: 4, B: 5, old: 1, young: 0, tag: lower-group-b }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/grouped_ferrers118.cpp
+            problems/metered-permutation-invariance/sims/verify_n24_agent118.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          free -h
+          g++ -O3 -march=native -std=c++17 -fopenmp problems/metered-permutation-invariance/sims/grouped_ferrers118.cpp -o /tmp/grouped_ferrers118
+      - name: Exact signed transfer
+        env:
+          CAPS: ${{ matrix.caps }}
+          B: ${{ matrix.B }}
+          K: ${{ matrix.K }}
+          OLD: ${{ matrix.old }}
+          YOUNG: ${{ matrix.young }}
+        run: |
+          set -o pipefail
+          mkdir -p artifacts
+          OMP_NUM_THREADS=4 /tmp/grouped_ferrers118 24 10 "$K" "$B" 0 "$OLD" "$YOUNG" "$CAPS" 1 151 200 100 | tee artifacts/transfer.log
+          python3 problems/metered-permutation-invariance/sims/verify_n24_agent118.py artifacts/transfer.log 10 1 151 200 | tee artifacts/summary.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent118-n24-${{ matrix.tag }}
+          path: artifacts/
