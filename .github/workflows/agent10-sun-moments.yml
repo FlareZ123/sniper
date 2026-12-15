@@ -1,0 +1,28 @@
+name: Agent10 exact moment-profile exclusions
+on:
+  push:
+    branches: [ci/agent10]
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/sun_moment_criterion10.py'
+      - '.github/workflows/agent10-sun-moments.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wang-sun-circular-restricted-sumsets/sims/sun_moment_criterion10.py
+          sparse-checkout-cone-mode: false
+      - name: Exact rational moment and rank-one certificates
+        run: |
+          set -euxo pipefail
+          echo '650c82e787e6f886c56bbd65d24ac24feb64aca4dbe3c36755dc9afae7db95cf  problems/wang-sun-circular-restricted-sumsets/sims/sun_moment_criterion10.py' | sha256sum -c
+          python3 problems/wang-sun-circular-restricted-sumsets/sims/sun_moment_criterion10.py 4 100
+          python3 problems/wang-sun-circular-restricted-sumsets/sims/sun_moment_criterion10.py 6 12
+          python3 problems/wang-sun-circular-restricted-sumsets/sims/sun_moment_criterion10.py 8 6
+          python3 problems/wang-sun-circular-restricted-sumsets/sims/sun_moment_criterion10.py 10 3
+          python3 problems/wang-sun-circular-restricted-sumsets/sims/sun_moment_criterion10.py 12 2
