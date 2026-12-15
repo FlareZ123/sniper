@@ -34,3 +34,7 @@ theorem no_capelli_fourth_exception (d v : Int) : 2 * d + 4 * v ≠ -1 := by
   omega
 
 end AxisPair64
+
+#print axioms AxisPair64.distinct_powers
+#print axioms AxisPair64.composition_exponent
+#print axioms AxisPair64.no_capelli_fourth_exception
