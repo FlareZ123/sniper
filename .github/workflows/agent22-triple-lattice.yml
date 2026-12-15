@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned exact arithmetic library
@@ -29,9 +29,9 @@ jobs:
           PYTHONPATH=../triple-light-agent22 python3 subfield.py 4499415031 5669871130991
           echo '42e2947732ba5718deb78f8af0df8561d984108ee02a0c834b33c234061f0b35  char-4499415031.txt' | sha256sum -c -
           echo 'b69a463058c0f0190bdc3837394a3839e83e3b63695a9da963d15df5f945554d  char-5669871130991.txt' | sha256sum -c -
-      - name: Exhaust mandatory-boundary mass229 threshold cover
+      - name: Exhaust unrestricted mass228 threshold cover
         working-directory: problems/forest-quiver-zeta-residues/sims/triple-light-lattice-agent22
-        run: python3 run_affine.py 13 5 2 mandatory ${{ matrix.shard }} 3
+        run: python3 run_affine.py 14 5 2 unrestricted ${{ matrix.shard }} 8
   lean:
     runs-on: ubuntu-latest
     timeout-minutes: 10

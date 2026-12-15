@@ -201,6 +201,64 @@ theorem added_orders :
     (41 : Nat)^11 % 5669871130991 ≠ 1 ∧
     (41 : Nat)^2 % 5669871130991 ≠ 1 := by decide
 
+-- Every smaller deficit embeds in a larger one without changing any exponent.
+def expandCut (k : Nat) (a : Cut) : Cut := ⟨a.c+k*a.j, a.j, a.s⟩
+
+theorem expansion_order (k : Nat) (xs : List Cut) (h : ordered xs) :
+    ordered (xs.map (expandCut k)) := by
+  unfold ordered at *
+  apply List.pairwise_map.mpr
+  apply h.imp
+  intro a b hab
+  have hm := Nat.mul_le_mul_left k hab.2
+  simp only [expandCut]
+  omega
+
+theorem expansion_bounds (d k : Nat) (xs : List Cut)
+    (h : bounded (3*d-1) xs) : bounded (3*(d+k)-1) (xs.map (expandCut k)) := by
+  intro a ha
+  rcases List.mem_map.mp ha with ⟨b,hb,rfl⟩
+  have hh := h b hb
+  have hm := Nat.mul_le_mul_left k hh.2.2
+  simp only [expandCut]
+  rw [Nat.mul_comm k 3] at hm
+  omega
+
+def exp (d : Nat) (a : Cut) : Int :=
+  1089 * (if a.s then 0 else 1) + (847+(d : Int))*(a.j : Int) - (a.c : Int)
+
+theorem expansion_exponent (d k : Nat) (a : Cut) :
+    exp (d+k) (expandCut k a) = exp d a := by
+  rcases a with ⟨c,j,s⟩
+  cases s <;> simp [exp, expandCut, Int.add_mul, Int.natCast_add, Int.natCast_mul] <;> omega
+
+theorem expansion_factors {M : Type} (d k : Nat)
+    (f : Bool → Int → M) (xs : List Cut) :
+    ((xs.map (expandCut k)).map (fun a => f a.s (exp (d+k) a))) =
+      (xs.map (fun a => f a.s (exp d a))) := by
+  induction xs with
+  | nil => rfl
+  | cons a xs ih =>
+    simp only [List.map_cons, expansion_exponent, ih]
+    rfl
+
+-- Centering each binary singleton makes its norm contribution constant.
+theorem singleton_center (e x a : Int) (he : e = 1 ∨ e = -1)
+    (hx : x = 0 ∨ x = e) :
+    (2*a*x-a*e)*(2*a*x-a*e) = a*a := by
+  have H : 2*a*x-a*e = a ∨ 2*a*x-a*e = -a := by
+    rcases he with rfl | rfl <;> rcases hx with rfl | rfl <;>
+      simp <;> omega
+  rcases H with h | h
+  · rw [h]
+  · rw [h, Int.neg_mul, Int.mul_neg, Int.neg_neg]
+
+-- A threshold completion reflects using the complement of the reversed thresholds.
+theorem reflected_threshold (N c t : Nat) (hc : c ≤ N) (ht : t ≤ N+1) :
+    bit (N+1-t ≤ N-c) + bit (t ≤ c) = 1 := by
+  simp only [bit]
+  split <;> split <;> omega
+
 end ForestTripleLattice22
 
 #print axioms ForestTripleLattice22.threshold_mem
@@ -218,3 +276,10 @@ end ForestTripleLattice22
 #print axioms ForestTripleLattice22.deletion_order
 #print axioms ForestTripleLattice22.interval_complete
 #print axioms ForestTripleLattice22.added_orders
+
+#print axioms ForestTripleLattice22.expansion_order
+#print axioms ForestTripleLattice22.expansion_bounds
+#print axioms ForestTripleLattice22.expansion_exponent
+#print axioms ForestTripleLattice22.expansion_factors
+#print axioms ForestTripleLattice22.singleton_center
+#print axioms ForestTripleLattice22.reflected_threshold

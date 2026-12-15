@@ -142,6 +142,17 @@ def sphere(b,x0,radius,accept,stop=10000000):
     hit=rec(n-1,Q*radius)
     return hit,nodes,leaves,float(min(D)),float(max(D))
 
+def metric(groups,rad):
+    n=len(groups);S=sum(len(g)==1 for g in groups);D=n-S
+    H=min(D,rad,len({c for g in groups if len(g)==2 for c,j,s,e in g}))
+    options=[(rad,[1]*n,[0]*n,'origin')]
+    for a,b in [(1,1),(1,2),(2,3),(1,3)]:
+        sc=[2*a if len(g)==1 else b for g in groups]
+        shift=[a*g[0][3] if len(g)==1 else 0 for g in groups]
+        options.append((S*a*a+H*b*b,sc,shift,f'center-{a}-{b}'))
+    # Volume proxy only chooses a metric; every candidate metric is rigorous.
+    return min(options,key=lambda o:F(o[0]**n,prod(o[1])**2))
+
 def solve(d,bins,extra=True,certificate=None,mandatory=True,stop=10000000):
     P,neg,logs=load(extra);choices,target,rad=make_case(d,bins,P,neg,logs,mandatory);v=list(choices)
     groups=list(choices.values())
@@ -152,15 +163,29 @@ def solve(d,bins,extra=True,certificate=None,mandatory=True,stop=10000000):
     basis,pivot,inv=kernel(v,P)
     x0=[((target*inv)%P)*x for x in pivot]
     assert sum(x*y for x,y in zip(v,x0))%P==target
+    R,sc,shift,kind=metric(groups,rad)
+    # Scale the integer lattice, and translate the particular point. For a
+    # singleton x in {0,e}, (2*a*x-a*e)^2=a^2. For a paired class
+    # x in {-1,0,1}, (b*x)^2<=b^2. At most H paired classes are selected.
     t=time.monotonic()
-    if certificate and Path(certificate).exists():b=json.loads(Path(certificate).read_text())
+    cert2=certificate+'.'+kind if certificate else None
+    if cert2 and Path(cert2).exists():b=json.loads(Path(cert2).read_text())
     else:
-        b=[[int(x) for x in r] for r in Matrix(basis).lll(delta=QQ(99,100)).tolist()]
-        if certificate:Path(certificate).write_text(json.dumps(b))
-    certify_basis(b,v,P)
+        if certificate and Path(certificate).exists():
+            basis=json.loads(Path(certificate).read_text());certify_basis(basis,v,P)
+        B=[[x*a for x,a in zip(r,sc)] for r in basis]
+        b=[[int(x) for x in r] for r in Matrix(B).lll(delta=QQ(99,100)).tolist()]
+        if cert2:Path(cert2).write_text(json.dumps(b))
+    assert all(x%a==0 for r in b for x,a in zip(r,sc))
+    certify_basis([[x//a for x,a in zip(r,sc)] for r in b],v,P)
+    y0=[x*a-h for x,a,h in zip(x0,sc,shift)]
     elapsed=time.monotonic()-t
-    def accept(x):
-        if any(abs(a)>1 for a in x):return False
+    def decode(y):
+        assert all((x+h)%a==0 for x,h,a in zip(y,shift,sc))
+        return [(x+h)//a for x,h,a in zip(y,shift,sc)]
+    def accept(y):
+        x=decode(y)
+        if any(abs(a)>1 for a in x) or sum(a*a for a in x)>rad:return False
         seq=[(d,1,0)] if mandatory else []
         for a,g in zip(x,groups):
             if a:
@@ -169,9 +194,10 @@ def solve(d,bins,extra=True,certificate=None,mandatory=True,stop=10000000):
                 assert len(cands)==1;seq+=cands
         seq.sort()
         return all(c<C and j<=J for (c,j,s),(C,J,S) in zip(seq,seq[1:]))
-    hit,nodes,leaves,mi,ma=sphere(b,x0,rad,accept,stop)
-    if hit is not None:assert sum(x*y for x,y in zip(v,hit))%P==target
-    return dict(status='excluded' if hit is None else 'relaxation_hit',n=len(v),bits=P.bit_length(),nodes=nodes,leaves=leaves,minGS=mi,maxGS=ma,lll=elapsed,hit=hit)
+    hit,nodes,leaves,mi,ma=sphere(b,y0,R,accept,stop)
+    if hit is not None:
+        hit=decode(hit);assert sum(x*y for x,y in zip(v,hit))%P==target
+    return dict(status='excluded' if hit is None else 'relaxation_hit',n=len(v),bits=P.bit_length(),metric=kind,radius=R,nodes=nodes,leaves=leaves,minGS=mi,maxGS=ma,lll=elapsed,hit=hit)
 
 def intervals(a,b,h):return [(x,min(x+h-1,b)) for x in range(a,b+1,h)]
 def cases(d,h):
