@@ -90,7 +90,11 @@ It follows that
 \sum_D\max(0,7-2x(D)-b_D).
 \tag{*}
 ]
-The right side depends only on the 15 pair-excess variables.
+The right side depends only on the 15 pair-excess variables. Since \(\sum_D b_D=2L_0\) and \(\sum_D x(D)=3X_s+4X_m\), the pair-only expression can also be written
+\[
+63-X_m+\sum_D\max(0,2x(D)+b_D-7).
+\]
+Thus the remaining finite claim is equivalently \(\sum_D(2x(D)+b_D-7)_+\ge X_m-3\) for all 15-vectors of total at most seven.
 
 If (X_s+X_m\ge8), summing (H) over all 18 mixed triangles and using (G) gives
 [

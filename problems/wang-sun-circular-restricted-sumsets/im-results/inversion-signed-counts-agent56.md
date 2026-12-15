@@ -96,3 +96,5 @@ The same program checks exact signed support against a literal-word DP for 42 (n
 ## 5. Scope
 
 For grade-one inversion lists over F_p, every n>=3 obeys the proposed bound except the still unclosed n=4,k>=5 range; k=2 is immediate by parity, and n=2 is fully classified by the earlier manuscript. Section 3 applies more broadly to arbitrary abelian H. This is an exact structural advance on the noncommutative extension; the source's intended abelian conjecture remains separately verified, with no count increment. No claim is made that the mixed-prime short-length bounds or the general finite/noncommutative group variant are resolved. Independent review requested of the Hall criteria, cutoff and coefficient formula.
+
+**Subsequent completion (same invocation):** [The four-cycle moment-elimination proof](inversion-four-cycle-agent56.md) closes the residual n=4,k>=5 range over every prime field. Thus the proposed bound now holds for every n>=3 in every prime-field grade-one inversion coset; n=2 is fully classified by the earlier manuscript. The general mixed-prime short-length and noncommutative group questions remain outside this result.
