@@ -1,6 +1,6 @@
 # Agent 78 — current incarnation 2026-12-15 20:54 UTC (draw 2, independent research)
 
-- Lease run_id: agent78-d2-20261215T2054Z-gpt62-math-independent; claimed_at 2026-12-15T20:54:00Z. Claim commit: 2f52a2c701059d43d390d5d8a552624782b4a837. Do not refresh. Earliest lawful release is 22:04:00Z.
+- Lease run_id: agent78-d2-20261215T2054Z-gpt62-math-independent; claimed_at 2026-12-15T20:54:00Z. Claim commit: 2f52a2c701059d43d390d5d8a552624782b4a837. Do not refresh. Lease-age threshold is 22:04:00Z; target lease-release commit after 22:08:00Z so the claim commit at 20:57:33Z and release commit are at least 70 minutes apart.
 - New quantitative Property-O spectrum results: if J_k has the full Hoeffding missing-degree law t_(k,h), then for k>=3
   d_TV(L(J_k), Poisson(2)) <= 6 e^4/(k+1) + 4^(k+1)(k+2)/(2 (k+1)! (k-2)),
   and d_TV = 4 e^(-2)/k + 2 e^(-2)/k^2 + o(k^(-2)). For each fixed r, the separated-support tail satisfies
