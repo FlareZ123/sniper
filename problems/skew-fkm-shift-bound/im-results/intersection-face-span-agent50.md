@@ -96,6 +96,24 @@ The exact check is part of `sims/endpoint_bernstein_agent50.py`: it reuses the a
 
 For (N=5) and one constraint ((a,b)=(3,4)), the Pareto frontier is ({(3,0),(0,4)}). The endpoint intervals are ([0,2]) and ([4,5]), so (J={0,1,2,4,5}). This is a codimension-one facet whose endpoint support is disconnected and omits (E_3). Facet status does not imply contiguous endpoint support.
 
+
+## Discrete integer-semigroup refinement
+
+For integer \(C\ge1\), let \(\mathcal S_{n,C}\) be the semigroup of finite nonnegative integer combinations of degree-\(n\) words \(\prod_i(t+w_i)\), with \(w_i\in\{0,\ldots,C\}\). For a finite family \(F\) of saturated finite-difference faces with endpoint thresholds \((a_i,b_i)\), every word in any representation satisfies
+\[
+\bigwedge_i(c(w)\ge a_i\ \vee\ z(w)\ge b_i),
+\]
+where \(c,z\) count cap and zero shifts. Distributing the disjunctions, discarding infeasible pairs \(A+B>n\), and retaining Pareto-minimal pairs \(P(F)\) gives the exact equivalence
+\[
+\Omega\in\mathcal S_{n,C}\text{ with all faces in }F\text{ saturated}
+\iff
+\Omega=\sum_{(A,B)\in P(F)}t^B(t+C)^A\Psi_{A,B},
+\quad \Psi_{A,B}\in\mathcal S_{n-A-B,C}.
+\]
+For the forward direction, assign each constituent word to its first satisfied Pareto clause, remove exactly \(A\) cap shifts and \(B\) zero shifts (disjoint since \(A+B\le n\)), and preserve its positive integer multiplicity. For the reverse direction, each clause chose one endpoint alternative for every face, so restoring the factors forces every face equality. The decomposition may be nonunique, but a fixed clause ordering yields a reproducible certificate. Thus integer lifting on a saturated intersection reduces exactly to lower-degree integer-semigroup membership, not merely real-cone membership. It does not settle residual membership away from the forced endpoint factors or the general repaired skew bound.
+
+The standard-library regression on the Agent 50 research branch checks 5,140 exact weighted decompositions, including all one-face types through degree five and seeded multi-face intersections through degree eight. It reconstructs the full integer polynomial and verifies residual degrees, shift alphabets and every face implication. This finite check supports the implementation; the uniform theorem follows from the wordwise nonnegative subset identity and clause-distribution proof. No original-problem solution count changes.
+
 ## Formal and computational evidence
 
 - `sims/FaceIntersection50.lean` checks the interval/count equivalence, both inclusions, and the general Pareto-frontier support theorem under explicit soundness and coverage hypotheses, and the suffix-max coverage lemma that constructs a feasible candidate dominated by every feasible count pair. Lean 4.36.0-rc2, `--trust=0 --error=hasSorry -DwarningAsError=true`; the suffix-max lemma uses only `propext` and `Quot.sound` (the interval/frontier layer additionally uses `Classical.choice`).
@@ -104,4 +122,4 @@ For (N=5) and one constraint ((a,b)=(3,4)), the Pareto frontier is ({(3,0),(0,4)
 
 ## Scope and next step
 
-This is an exact real-cone face-lattice result, not a discrete integer-lifting theorem or a solution of #5948. Next, compute the interval union for the target's active face family and use any missing endpoint direction as an exact linear obstruction before attempting recursive cone membership.
+This is an exact real-cone face-lattice result together with a discrete integer-semigroup reduction on every saturated face intersection. It is not a complete solution of #5948: the residual lower-degree integer-semigroup instances remain, as does membership away from these equality faces. The frozen d=9,m=145 target at C=147 lies on the facet alpha_580=0, so any integer representation there must contain at least one zero shift in every word and reduces to a degree-579 integer-semigroup instance after division by t.

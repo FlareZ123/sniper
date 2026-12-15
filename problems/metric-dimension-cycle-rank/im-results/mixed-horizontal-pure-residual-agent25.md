@@ -42,3 +42,14 @@ These are scalar/structural lemmas, not a formalization of either graph construc
 4. Establish simultaneous pair certificates for two pure variables whose private ports contact the same horizontal core component.
 
 A viable restricted theorem may result if core components satisfy an explicit port-separation or marked-horizontal-contact condition. Until those obligations are proved, this is a research reduction only; it does not change the verified solution count.
+
+
+## New finite observation: safe holes in multi-edge free components
+
+A targeted random experiment now probes the exact A61 obstruction clauses rather than merely replaying the distance/owner theorem. For each nontrivial pair with equal gate-normalized code, let D be the cotree endpoints whose normalized codes distinguish that pair; after excluding pairs already resolved by fixed marks or by two endpoints in one cotree component, the clause says that not all vertices in D may be omitted. A61's three owner families supply a guaranteed owner subset of D.
+
+Across 20,000 seeded random chorded-cycle graphs (orders 5–15, random chords, random root/gate and random BFS-parent choices; seed 25121599), the experiment found 12,154 free tree cotree components. Every component of size at least three had a vertex absent from the union of all D sets and hence also absent from the guaranteed-owner union. The only components whose every vertex appeared in some D set were 30 two-vertex single-edge components. Similarly, only 26 components had every vertex in the guaranteed-owner union, again all size two. Forbidden clauses reached size eight, so a naive pairwise-conflict reduction is not justified; the large-component observation is more promising.
+
+**Conjecture (safe-hole lemma).** For every fixed BFS tree and gate pair, each free tree cotree component with at least two edges contains a vertex that belongs to no distinguishing set D of any nontrivial pair. Choosing it as the component hole removes that component from every exact obstruction clause. If true, the global exact CSP reduces to free single-edge cotree components.
+
+This is only a finite observation, not an established theorem. The reproducible scanner is [`sims/owner_safe_holes25.py`](../sims/owner_safe_holes25.py); it reuses A61's exact checker and owner classification, and fails on a sampled counterexample. The immediate mathematical task is to prove the safe-hole lemma or find the smallest counterexample, then solve the remaining multi-valued clauses on single-edge components. In particular, clauses of size three or more occur in the experiment, so they must not be silently replaced by pairwise conflicts.

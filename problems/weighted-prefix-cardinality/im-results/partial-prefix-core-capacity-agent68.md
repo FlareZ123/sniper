@@ -12,7 +12,7 @@ A *normalized partial realization* is a string
 [
 x=w_1b^{g_1}w_2\cdots w_sb^{g_s}u,
 ]
-where (s\ge0), each (w_i\in C) has positive (a)-count, each (g_i\ge0), and (u) is a proper (possibly empty) prefix of a positive-(a) codeword (w_{s+1}\in C). There are no standalone (b)-gaps before (w_1) or after the final completed factor; all displayed gaps are internal. Count *distinct strings* (x), not their possibly nonunique partial descriptions. Write (N=A(x)\ge1) and (J=B(x)).
+where (s\ge0), each (w_i\in C) has positive (a)-count, each (g_i\ge0), and (u) is a proper (possibly empty) prefix of a positive-(a) codeword (w_{s+1}\in C). There are no exterior standalone (b)-gaps; every displayed gap lies between consecutive positive-(a) factors in the completed word. Count *distinct strings* (x), not their possibly nonunique partial descriptions. Write (N=A(x)\ge1) and (J=B(x)).
 
 For each such (x), choose one witnessing partial description and one completion (w_{s+1}). Let (t) and (r) be the (a)- and (b)-counts, respectively, in the unconsumed suffix (w_{s+1}\setminus u). Then (0\le t\le K) and (0\le r\le2). The choice partitions any selected family of partial strings into shells indexed by ((N,J,t,r)).
 
@@ -51,6 +51,10 @@ This is a full concatenation of codewords: each internal (b^{g_i}) is the concat
 The completion map (x\mapsto y) is injective within a fixed ((N,J,t,r)) shell. Indeed, if two selected prefixes complete to the same (y), both are prefixes of (y) at the unique position where the cumulative counts are exactly ((N,J)). The pair of cumulative counts increases by one in exactly one coordinate at each letter, so this position is unique; hence the prefixes coincide.
 
 For fixed (m=N+t) and internal count (j=J+r-p-q), distinct completed realizations cannot have the same trimmed core. If they did, padding their leading and trailing (b)-runs to the same lengths would make the full words equal. Both paddings are concatenations of codewords because (b\in C); distinct realizations would therefore give two factorizations of the same word, contradicting unique decipherability. Thus the number of possible cores in that ((m,j)) layer is at most (\Gamma(m,j)). Summing over the at most nine boundary pairs ((p,q)) proves (1).
+
+## Why the shell must retain total b-count
+
+The internal-b count alone does not identify a partial prefix. For example, in the valid UD code (C=\{b,abba\}\), the three proper prefixes (a,ab,abb) of the source word (abba) all have one (a) and the same trimmed core (a), but their total (b)-counts are (0,1,2), respectively. Thus a partial-prefix map that records only the trimmed internal core is not injective even in the smallest nontrivial setting. The shell parameter (J=B(x)), together with the completion suffix count (r) and the boundary lengths (p,q), retains exactly the information discarded by that naive map. This example is also a warning that the complete-core injection cannot simply be applied to an unfinished factor without phase data.
 
 ## Why this is useful, and what it does not prove
 

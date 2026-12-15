@@ -18,12 +18,15 @@ Soham Samanta explicitly asks this question in *Kromatic Symmetric Functions and
 - Soham Samanta, *Kromatic Symmetric Functions and Cographs*, September 2026, §§1, 8, 9.5: https://yau-assets.yau-science-awards.org/upload/202611/05/841308dcaf224f23ac04271f77217bb5.pdf
 - Section 1 defines P_G and explains that it is computable from the KSF.
 - Corollary 8.10 proves P_G determines connected claw-free cographs.
+- Proposition 6.7 already proves that P_G determines disjoint unions of cliques and complete multipartite graphs against arbitrary graphs. Thus cotree-height-at-most-two is known, not an open subproblem; see the alternative Newton-polygon clique-factor coprimality note in `im-results/height-two-reconstruction-agent64.md` (novelty not established).
 - Proposition 9.10 reports exact injectivity for all cographs through 12 vertices; §9.5 explicitly leaves the all-order question open.
 - Source text checked 2026-12-15. This is dated evidence from the original preprint, not a claim that no later work exists.
 
 ## Structural identities
 
 Samanta's Theorem 6.4 also records that P_G determines the graph order, edge count, degree sequence, independence polynomial, and the number of cliques and matchings of each size. Thus any hypothetical cograph collision must agree on all of these data, not merely on the ordinary degree/edge counts.
+
+For each induced subset S, let i_k(G[S]) be its number of independent k-sets. Then i_1(G[S])=|S| and i_2(G[S])=binom(|S|,2)-e(G[S]), so P_G is exactly the projection of the stable-set-cover data that retains only i_1 and i_2 and forgets i_k for k>=3. The multivariate polynomial used in Samanta's Theorem 9.8 retains the full independence-polynomial vector; the open question is whether this severe two-coordinate projection remains injective on cographs.
 
 
 \[
@@ -76,3 +79,23 @@ Independent enumeration checks:
 - Total cographs at n=13: 137,908, agreeing with Table 1 of Jones–Protti–Del-Vecchio.
 - Connected cographs at n=13: 68,954, agreeing with OEIS A000669 and the House of Graphs cograph catalogue.
 - The complement bijection gives 68,954 disconnected cographs as well.
+
+
+A second obstruction rules out the tempting repair "prove irreducibility only for connected cographs without universal vertices." Let
+\[
+G=(3K_1)\odot(2K_2),
+\]
+the join of an independent triple and two disjoint edges. This is a connected seven-vertex cograph with no universal vertex, yet exact factorization gives
+\[
+P_G(u,v)=(1+uv^2)Q(u,v),
+\]
+where
+\[
+\begin{aligned}
+Q={}&1+7u-uv^2+7u^2+14u^2v-7u^2v^2+u^2v^4\\
+&+u^3+4u^3v+17u^3v^2-8u^3v^3+7u^3v^4-u^3v^6\\
+&+7u^4v^4+14u^4v^5-7u^4v^6+u^4v^8\\
+&+7u^5v^8-u^5v^{10}+u^6v^{12}.
+\end{aligned}
+\]
+The same factor 1+uv^2 divides P_{K_5}; separately, P_{K_7} has the analogous factor 1+uv^3. This confirms that simple connected-polynomial irreducibility is not a viable route, even after excluding universal vertices. The exact factor-sharing examples are structural obstructions to that proof strategy, not counterexamples to injectivity.

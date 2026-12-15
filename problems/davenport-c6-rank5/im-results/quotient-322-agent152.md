@@ -54,6 +54,10 @@ For two six-tuples, the quotient-only mixed condition is `Phi_4(z_0,z_1,z'_0,z'_
 
 Thus the quotient-only constraints retain 50,932,800 of the 541,958,400 raw ordered pairs of locally admissible six-tuples (9.3979%). This is a substantial finite reduction, but it is not an exclusion: the remaining pairs still need the pure-vector conditions, all linear lift equations, the remaining nonlinear socle identities, and the full zero-sum-free support test. Other binary placement orbits also remain to be checked.
 
+## Scope correction
+
+The scalar-conservation identity in the Agent103 dossier is proved under a rank-two core hypothesis. The present six-projection `(3,2,2)` branch is part of the rank-three-core investigation, so that identity cannot be imported here. No restriction to scalar totals `(1,1)` and no 35,159,616-pair count is justified for this branch. The valid quotient-only count remains 50,932,800 of 541,958,400. The separate Lean arithmetic lemma that was briefly added for the proposed implication has been withdrawn; it did not establish the missing rank-three premise.
+
 ## Reproduction
 
 `../sims/quotient_322152.py` reconstructs the 192 seven-set pairs, verifies the `(3,4)/(3,3)` incidence pattern and the four mixed triples, enumerates all 720 five-atoms and all 23,280 locally admissible six-tuples, and reproduces the pair-count table. It uses exact arithmetic over `F_3` and the cofactor implementation in `six_cofactor152.py`.

@@ -11,7 +11,7 @@ Write
 \]
 This is the endpoint-excluded neighborhood disagreement: the rank loss of the partial map swapping u and v and fixing all other vertices outside their disagreement set.
 
-Let q≥2 be an integer and 0≤α<q/(q+1). If an n-vertex graph G satisfies
+Let q≥2 be an integer and 0≤α<q/(q+1). If a finite simple n-vertex graph G satisfies
 \[
 \frac{2|E(G)|}{n}\le q+\alpha
 \quad\text{and}\quad
@@ -22,7 +22,7 @@ then its asymmetric depth satisfies
 D(G)\le 2q-2.
 \]
 
-In particular, if |E(G)|≤(21/2)n and n≥24, then D(G)≤40. The source sparse bound with c=21/2 tends to 42 as n grows, so this gives a strict asymptotic improvement by two in this integer-average-degree regime. For finite n, combine this with the source bound by taking the stronger of the two.
+In particular, when α=0, the threshold reduces to n≥q+3: if |E(G)|≤qn/2 and n≥q+3, then D(G)≤2q−2. Taking q=21 gives |E(G)|≤(21/2)n and n≥24 ⇒ D(G)≤40. The source sparse bound with c=21/2 tends to 42 as n grows, so this gives a strict asymptotic improvement by two in this integer-average-degree regime. For finite n, combine this with the source bound by taking the stronger of the two.
 
 ## Proof
 
@@ -70,4 +70,5 @@ For q=21, α=0, the threshold is n>484/21, i.e. n≥24.
 - It does not show that the bound 2q−2 is attained.
 - For nonintegral average-degree budgets, the threshold can be large as α approaches q/(q+1).
 - The novelty relative to the cited sparse bound and other literature remains to be independently checked.
+- Candidate sharpness route: in a d-regular graph of girth at least five, every pair has endpoint-excluded disagreement at least 2d−2, with equality for adjacent pairs. Such graphs therefore have no transposition witness better than the bound. To attain depth 2d−2 one must additionally rule out every non-transposition partial isomorphism with smaller deficiency; this ultra-rigidity condition is not established here.
 - The source paper's prose abbreviates the pair metric as a neighborhood symmetric difference; the swap construction and degree-sum identity require removing the two swapped endpoints, as done explicitly here.

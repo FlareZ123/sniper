@@ -1,4 +1,4 @@
-name: Agent 25 mixed cotree residual Lean replay
+name: Agent 25 mixed cotree residual Lean and owner-CSP replay
 on:
   push:
     branches:
@@ -6,13 +6,15 @@ on:
     paths:
       - .github/workflows/agent25-mixed-cotree.yml
       - problems/metric-dimension-cycle-rank/sims/MixedCotree25.lean
+      - problems/metric-dimension-cycle-rank/sims/owner_safe_holes25.py
+      - problems/metric-dimension-cycle-rank/sims/rounding_owners61.py
       - problems/metric-dimension-cycle-rank/im-results/mixed-horizontal-pure-residual-agent25.md
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 18
     env:
       LEAN_VERSION: 4.36.0-rc2
     steps:
@@ -21,6 +23,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             /problems/metric-dimension-cycle-rank/sims/MixedCotree25.lean
+            /problems/metric-dimension-cycle-rank/sims/owner_safe_holes25.py
+            /problems/metric-dimension-cycle-rank/sims/rounding_owners61.py
             /problems/metric-dimension-cycle-rank/im-results/mixed-horizontal-pure-residual-agent25.md
           sparse-checkout-cone-mode: false
       - name: Install pinned official Lean distribution
@@ -37,3 +41,7 @@ jobs:
           set -euo pipefail
           lean --version
           lean --trust=0 -DwarningAsError=true --error=hasSorry problems/metric-dimension-cycle-rank/sims/MixedCotree25.lean
+      - name: Probe safe holes in multi-edge free cotree components
+        run: |
+          set -euo pipefail
+          python3 problems/metric-dimension-cycle-rank/sims/owner_safe_holes25.py --trials 5000 --seed 25121599

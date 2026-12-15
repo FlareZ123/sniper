@@ -62,47 +62,84 @@ U-1=(x+1)(x+4),\qquad U+1=(x+2)(x+3),
 \]
 and the same holds for \(V\). There are at most four points at infinity, since they satisfy \(X^4+Y^4=0\). Thus at most 20 rational points are trivial or at infinity. At \(p=71\), \(p+1-6\sqrt p>20\), and this lower bound increases for all larger p. Therefore every \(p\ge71\) has a nontrivial affine point, so is not locally rigid. This proves the classification. \(\square\)
 
-## Exact collision satisfying all three nontrivial local restrictions
+## Index residues forced on levels divisible by 1001
 
-The simultaneous restrictions at 7, 11, and 13 do **not** eliminate collisions. At height \(h=50{,}000\), the exact level
+For every prime \(p>4\),
 \[
-D=223{,}141{,}174{,}815{,}749{,}190
+B(n)=\binom{n+4}{4}=\frac{(n+1)(n+2)(n+3)(n+4)}{24},
 \]
-has the two admissible representations
+and \(24\) is invertible modulo \(p\). Hence
 \[
-( a,b )=(15{,}649,47{,}968),\qquad
-( c,d )=(30{,}754,45{,}954).
+p\mid B(n)\quad\Longleftrightarrow\quad
+n\equiv-1,-2,-3,-4\pmod p.
 \]
-The four binomial values are respectively
-\[
-\begin{aligned}
-B(15649)&=2{,}500{,}417{,}996{,}801{,}725,\\
-B(47968)&=220{,}640{,}756{,}818{,}947{,}465,\\
-B(30754)&=37{,}285{,}193{,}999{,}748{,}695,\\
-B(45954)&=185{,}855{,}980{,}816{,}000{,}495,
-\end{aligned}
-\]
-and each pair sums exactly to \(D\). All four values are divisible by 1001, as is \(D\). Thus all four Gaussian coordinates are \(\pm1\) modulo each of 7, 11, and 13, exactly as required by the local theorems.
+If \(1001\mid D\), the local rigidity theorem forces \(B(a),B(b)\) to be divisible by each of 7, 11, and 13. Thus every index in every admissible representation lies in one of exactly \(4^3=64\) residue classes modulo 1001, namely the CRT combinations of \(\{-1,-2,-3,-4\}\) at each prime. The C++ finite census exploits this necessary condition directly by filtering \(1001\mid B(n)\).
 
-The exact Gaussian coordinates are
+## Higher prime powers add no further local rigidity
+
+For each \(p\in\{3,5,7,11,13\}\), the map
 \[
-\begin{aligned}
-z_1&=244{,}969{,}451+2{,}301{,}168{,}869i,\\
-z_2&=945{,}962{,}291+2{,}111{,}999{,}891i.
-\end{aligned}
+f(n)=A(n)^2
 \]
-Their primitive rational rotation parameters, recovered by the gcd formulas below, are
+is locally surjective onto the full residue class \(1\pmod p\): for every \(k\ge1\) and every \(u\pmod{p^k}\) with \(u\equiv1\pmod p\), there exists \(n\pmod{p^k}\) such that \(f(n)\equiv u\pmod{p^k}\).
+
+For \(p\in\{5,7,11,13\}\), \(f(n)=1\pmod p\) has the four roots
 \[
-(p,q)=(1001,159),\qquad (p,q,p-q,p+q)=(1001,159,842,1160).
+n\equiv-1,-4,-2,-3\pmod p,
 \]
-Indeed, \(7\cdot11\cdot13=1001\mid p\) and \(5\mid p+q\), so the combined necessary condition \(5005\mid pq(p-q)(p+q)\) is met. More explicitly,
+coming from \(A(n)-1=(n+1)(n+4)\) and \(A(n)+1=(n+2)(n+3)\). At these roots
+\[
+f'(n)=2A(n)(2n+5)\equiv 6,-6,-2,2\pmod p,
+\]
+all nonzero. For \(p=3\), the root \(n=0\) is simple instead: \(f(0)=25\equiv1\pmod3\) and \(f'(0)=50\not\equiv0\pmod3\). Starting from the indicated simple root, the usual one-step Hensel correction
+\[
+f(n+t p^k)\equiv f(n)+t p^k f'(n)\pmod{p^{k+1}}
+\]
+allows the next digit to be chosen arbitrarily to match any prescribed lift of 1. Induction proves the claim.
+
+In particular, for every \(t\pmod{p^{k-1}}\), both residues \(1+pt\) and \(1-pt\) occur as values of \(f\pmod{p^k}\). Reducing any solution modulo p first forces each coordinate to be 1 mod p, so these are in fact **all** the local square-residue pairs:
+\[
+(1+pt,1-pt),\qquad t\pmod{p^{k-1}}.
+\] Thus divisibility of \(D\) by higher powers \(p^k\) does not force the two squares individually to remain 1 modulo \(p^k\). The useful rigidity is exactly the first-level mod-p collapse; scanning higher p-adic exponents for a stronger coordinate restriction is another dead end for these primes.
+
+## Exact collisions satisfying all three nontrivial local restrictions
+
+The simultaneous restrictions at 7, 11, and 13 do **not** eliminate collisions. Three exact double levels divisible by 1001 have been found:
+\[
+\begin{array}{c|r|c|c}
+h&D&(a,b)&(c,d)\\
+\hline
+50{,}000&223{,}141{,}174{,}815{,}749{,}190&(15{,}649,47{,}968)&(30{,}754,45{,}954)\\
+150{,}000&11{,}491{,}171{,}462{,}432{,}636{,}975&(65{,}713,126{,}629)&(92{,}441,119{,}326)\\
+250{,}000&154{,}698{,}782{,}943{,}019{,}725{,}410&(39{,}036,246{,}804)&(168{,}398,232{,}228)
+\end{array}
+\]
+Every displayed pair satisfies \(h/100\le a\le b\le h\) and \(a+b>h\), and the two binomial sums in each row equal the displayed \(D\) exactly. In every case \(1001\mid D\), hence all four \(B(n)\) values are divisible by 1001 and all four Gaussian coordinates are \(\pm1\) modulo each of 7, 11, and 13.
+
+The primitive rational rotation parameters recovered from the gcd formulas are respectively
+\[
+(p,q)=(1001,159),\quad(40593,5668),\quad(276815,64681).
+\]
+The four factors \((p,q,p-q,p+q)\) allocate the required primes in different ways:
+- At \(h=50{,}000\), \(7\cdot11\cdot13\mid p\) and \(5\mid p+q=1160\).
+- At \(h=150{,}000\), \(7\mid p\), \(13\mid q\), and \(5\cdot11\mid p-q=34925\).
+- At \(h=250{,}000\), \(5\cdot7\cdot11\mid p\) and \(13\mid p-q=212134\).
+
+Thus the combined necessary condition \(5005\mid pq(p-q)(p+q)\) is met in three distinct ways. This is an exact counterexample to any proposed argument that the three local rotation restrictions alone rule out double representations. It is not a counterexample to a uniform multiplicity bound; all three levels have multiplicity at least two, as the existing Pell family already shows.
+
+For the first level, the exact Gaussian coordinates are
+\[
+z_1=244{,}969{,}451+2{,}301{,}168{,}869i,\qquad
+z_2=945{,}962{,}291+2{,}111{,}999{,}891i,
+\]
+and
 \[
 z_1=(1001+159i)(594871+2204380i),\quad
 z_2=(1001-159i)(594871+2204380i),
 \]
-with \(\gcd(594871,2204380)=19\). This is an exact counterexample to any proposed argument that the three local rotation restrictions alone rule out a double representation. It is not a counterexample to a uniform multiplicity bound; the level has multiplicity at least two, as the existing Pell family already shows.
+with \(\gcd(594871,2204380)=19\). The exact Python regression checks all three collisions, their height conditions, their divisibility by 1001, and their primitive gcd-recovered rotations.
 
-The exact Python regression now checks both this collision and the finite prime classification.
+A separate exhaustive finite census over the **larger superset** of all \(0\le a\le b\le h\) with \(a+b>h\) and \(1001\mid B(a),B(b)\) checks 2.55m, 10.21m, 22.99m, 40.87m, and 63.87m pairs at heights 50k, 100k, 150k, 200k, and 250k respectively. The repeated-level counts are 1, 0, 1, 0, 1, with maximum multiplicity 2 throughout; there is no triple in this finite superset. The exact reproducible C++ census is `sims/awan_1001_census63.cpp`. This is finite evidence only, not a proof of absence of triple levels.
 
 ## Relevance to the binomial-four pair-sum problem
 
