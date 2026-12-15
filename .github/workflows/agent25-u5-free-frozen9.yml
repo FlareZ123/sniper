@@ -1,0 +1,25 @@
+name: Agent25 U5-free frozen rank-nine witness
+on:
+  push:
+    branches: [ci/agent25]
+    paths:
+      - '.github/workflows/agent25-u5-free-frozen9.yml'
+      - 'problems/u5-free-acyclic-token-sliding/sims/transitive_sum_frozen9_agent25.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/u5-free-acyclic-token-sliding/sims/transitive_sum_frozen9_agent25.py
+          sparse-checkout-cone-mode: false
+      - name: Run exact exhaustive witness verifier
+        run: |
+          set -euxo pipefail
+          python3 --version
+          python3 -m py_compile problems/u5-free-acyclic-token-sliding/sims/transitive_sum_frozen9_agent25.py
+          python3 problems/u5-free-acyclic-token-sliding/sims/transitive_sum_frozen9_agent25.py
