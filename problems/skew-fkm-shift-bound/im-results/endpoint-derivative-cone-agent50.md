@@ -259,7 +259,7 @@ The edge cases k=0 or r=0 are included. For a finite positive mixture, the diffe
 
 This gives the exact equality locus of every finite-difference facet in the Bernstein cone. It is complementary to the adjacent-ratio equality theorem above: the finite-difference hierarchy identifies simultaneous saturation through the two opposite endpoints (zero and cap), while the Möbius coefficient-ratio hierarchy has its own all-zero/cap-heavy dichotomy. Neither equality theorem asserts sufficiency for discrete integer-semigroup membership.
 
-The exact checker verifies the subset identity and the iff equality classification for 33,765 word/order cases and 11,520 positive-mixture/order cases, including all k+r<=N and unequal positive rational weights. Run:
+The exact checker verifies the subset identity and the iff equality classification for 33,765 integer word/order cases, 11,520 integer positive-mixture/order cases, 5,000 additional rational word/order cases, and 5,000 rational positive-mixture/order cases, including all k+r<=N and unequal positive rational weights. Run:
 
     python problems/skew-fkm-shift-bound/sims/finite_difference_rigidity_agent50.py
 
