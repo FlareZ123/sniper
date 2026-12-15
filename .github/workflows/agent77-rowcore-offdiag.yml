@@ -1,0 +1,20 @@
+name: Agent 77 off-diagonal NW row-core exact stress
+on:
+  push:
+    branches: ['ci/agent77']
+    paths:
+      - '.github/workflows/agent77-rowcore-offdiag.yml'
+      - 'problems/skew-fkm-shift-bound/sims/rowcore_offdiag_smoke77.py'
+      - 'problems/skew-fkm-shift-bound/sims/rowcorefull77.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact flux, rational rounding, and conditional counts
+        run: |
+          cd problems/skew-fkm-shift-bound/sims
+          python3 rowcore_offdiag_smoke77.py
