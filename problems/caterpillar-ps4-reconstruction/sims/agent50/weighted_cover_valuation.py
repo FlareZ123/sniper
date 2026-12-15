@@ -64,9 +64,9 @@ def leading_coefficient(L):
     s = len(L)
     B = {i for i, leaves in enumerate(L) if leaves >= 2}
     tau = tau_value(L)
-    if len(L) < 3 or tau == 0:
+    if len(L) < 3:
         return None
-    if tau == 1:
+    if tau <= 1:
         total = 0
         for bits in product((0, 1), repeat=s):
             S = {i for i, bit in enumerate(bits) if bit}
@@ -84,6 +84,18 @@ def leading_coefficient(L):
                         total += 2
                     if independent(S - {j}):
                         total += 2
+            elif k == 0 and tau == 0:
+                for p in S:
+                    for q in S - {p}:
+                        for e2 in (0, 1):
+                            for e3 in (0, 1):
+                                Z = set(S)
+                                if e2:
+                                    Z.remove(p)
+                                if e3:
+                                    Z.remove(q)
+                                if independent(Z):
+                                    total += 1
         return total
     total = 0
     for bits in product((0, 1), repeat=s):
@@ -127,7 +139,7 @@ def main():
         expected = predicted(L)
         assert degree == expected, (L, degree, expected)
         count += 1
-        if len(L) >= 3 and tau_value(L) >= 1:
+        if len(L) >= 3:
             formula = leading_coefficient(L)
             assert coefficient == formula, (L, degree, coefficient, formula)
             leading_count += 1
