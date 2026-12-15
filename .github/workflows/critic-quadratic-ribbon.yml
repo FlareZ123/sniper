@@ -4,6 +4,7 @@ on:
     branches:
       - ci/critic-ribbon
     paths:
+      - 'problems/skew-fkm-shift-bound/im-results/quadratic-ribbon-agent73.md'
       - 'problems/skew-fkm-shift-bound/sims/QuadraticRibbon73.py'
       - 'problems/skew-fkm-shift-bound/sims/UniversalComparableRibbon73.py'
       - 'problems/skew-fkm-shift-bound/sims/QuadraticRibbon73.lean'
@@ -22,6 +23,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
+            problems/skew-fkm-shift-bound/im-results
             problems/skew-fkm-shift-bound/sims
       - uses: actions/setup-python@v5
         with:
