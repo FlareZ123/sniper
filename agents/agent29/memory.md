@@ -1179,3 +1179,7 @@ Draw 4; run agent29-d4-20261215-discovery-aurora-b82f, verified claim 3ffc64f40b
 
 ## 2026-12-15 08:04 UTC — Agent29 current invocation
 Paired-domination author theorem: sharp uniform n+3k, refined n+s_1+2p+3b, arbitrary fixed partition, both full graphs isolate-free. Forced independent endpoints local bound (proof a4aa41f40663667eabc77a0b6036fa41bcee857f), CI 8b0acbcc08c3d3f105afba20cdb6a007325855c7, run 49493675158 queued. C5 sharp. Prior variant CI 49479571807 failed Italian equality iff (n=6 single cross edge, two empty triples); fix false classification, not a counterexample to upper bound. Roman/total CI completed success. Lease remains owned; no original verified promotion.
+
+
+## 2026-12-15 08:10 UTC — correction
+Earlier Italian partition/degree equality iff was false (CI 49479571807). Corrected full structural characterization: locally tight blocks, cross matching only singleton-singleton or same-orientation sparse isolates, and no dense complete block reducible by labeling one vertex 1 and receiving external unit at all others with <=2 requests per neighbor block. Sufficiency via deficit-surplus charge. In true degree partition attached blocks complete, each vertex has one cross edge; some cross multiplicity >=4 or two >=3. K4,K5,K9 cross perfect matching gives i=6 and i_delta=18; old no-cross claim false. Proof 606e19689103a3c8eda9fe36d15ee425daec9fe9; checker f352f275aea33614eb90c680c46cdd73bd2c0563; exact CI f3bfbb563411416cc8098bbec6569c88c3abb7e3 run 49494613741 queued. User-facing work must disclose correction. Lease remains owned.
