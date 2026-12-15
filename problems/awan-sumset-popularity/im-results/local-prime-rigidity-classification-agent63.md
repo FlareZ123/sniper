@@ -150,3 +150,6 @@ A(n)^2=24B(n)+1.
 For a level \(B(a)+B(b)=D\) with \(p\mid D\), one has \(A(a)^2+A(b)^2=2\pmod p\). The theorem shows that the only odd primes that can force both coordinates to be \(\pm1\) by this one-prime residue test are 3, 5, 7, 11, and 13. The p=3 and p=5 restrictions are group-theoretically trivial; p=7,11,13 each force pairwise Gaussian rotations into an order-four subgroup of a larger norm-one group.
 
 This closes the search for additional primes using this *same local criterion*: do not spend further effort scanning larger primes for another single-prime collapse. Any stronger global result must combine the three nontrivial local restrictions with exact Gaussian prime-allocation and source-admissibility constraints, or use a genuinely different idea. No uniform \(O(1)\) multiplicity bound, counterfamily, or original-problem solution is claimed.
+
+
+Finite cases are kernel-checked in `sims/AwanLocalPrimeSmall.lean`.
