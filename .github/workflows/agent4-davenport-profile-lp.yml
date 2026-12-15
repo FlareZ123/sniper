@@ -1,0 +1,38 @@
+name: Agent 4 Davenport exact rational profile LP certificates
+on:
+  push:
+    branches:
+      - ci/agent4
+    paths:
+      - 'problems/davenport-c6-rank4/README.md'
+      - 'problems/davenport-c6-rank4/im-results/nonzero-singleton-profile-agent4.md'
+      - 'problems/davenport-c6-rank4/sims/agent4_nonzero_singleton_profiles.py'
+      - 'problems/davenport-c6-rank4/sims/profile_lp_certificates_agent4.py'
+      - 'problems/davenport-c6-rank4/sims/ProfileLPAgent4.lean'
+      - '.github/workflows/agent4-davenport-profile-lp.yml'
+permissions:
+  contents: read
+jobs:
+  exact-profile-certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          mkdir -p /tmp/lean4
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp/lean4
+          echo /tmp/lean4/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Replay exhaustive integral profile search
+        run: python3 problems/davenport-c6-rank4/sims/agent4_nonzero_singleton_profiles.py
+      - name: Verify exact rational primal and dual certificates
+        run: python3 problems/davenport-c6-rank4/sims/profile_lp_certificates_agent4.py
+      - name: Kernel-check rational certificates
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/davenport-c6-rank4/sims/ProfileLPAgent4.lean
