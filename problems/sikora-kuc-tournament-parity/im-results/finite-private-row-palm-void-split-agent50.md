@@ -28,11 +28,16 @@ For fixed \(B\), the events \(E_{B,f}\) are disjoint as \(f\) varies. Every conf
 \[
 \sum_{j\le hK}\binom{|Y|}{j}.
 \]
-On the event \(|Y|\le Cm\) and \(K\ge\kappa m\), there is a function \(\omega_{C,\kappa}(h)\to0\) as \(h\downarrow0\) such that the logarithm of this factor is at most
+On the event \(|Y|\le Cm\) and \(K\ge\kappa m\), put \(H(x)=-x\log x-(1-x)\log(1-x)\) and, for \(h\kappa/C\le1/2\), define
+\[
+\omega_{C,\kappa}(h)=
+\max\left\{2h\log2,\frac C\kappa H\left(\frac{h\kappa}{C}\right)\right\}.
+\]
+Then \(\omega_{C,\kappa}(h)\to0\) as \(h\downarrow0\), and the logarithm of the exceptional-set count is at most
 \[
 \omega_{C,\kappa}(h)K+O(\log K).
 \]
-Indeed, if \(|Y|\ge2hK\), use the binomial entropy bound; otherwise the factor is at most \(2^{|Y|}\le e^{2hK\log2}\). The sum over \(f\) costs no additional entropy: for fixed \(B\), the \(E_{B,f}\) are disjoint, so a uniform estimate of the form \(\mathcal W(E_{B,f})\le q^K\mathbb P(E_{B,f})\) sums to at most \(q^K\). Only the choice of \(B\) costs \(\exp(\omega_{C,\kappa}(h)K+O(\log K))\). Choose \(h\) so that \(\omega_{C,\kappa}(h)<-\tfrac12\log q\).
+Indeed, if \(|Y|\ge2hK\), the binomial entropy bound gives \(|Y|H(hK/|Y|)\), whose ratio to \(K\) is increasing in \(|Y|/K\le C/\kappa\); otherwise the count is at most \(2^{|Y|}\le e^{2hK\log2}\). The sum over \(f\) costs no additional entropy: for fixed \(B\), the \(E_{B,f}\) are disjoint, so a uniform estimate of the form \(\mathcal W(E_{B,f})\le q^K\mathbb P(E_{B,f})\) sums to at most \(q^K\). Only the choice of \(B\) costs \(\exp(\omega_{C,\kappa}(h)K+O(\log K))\). Choose \(h\) so that \(\omega_{C,\kappa}(h)<-\tfrac12\log q\).
 
 Write \(\mathcal W(A)=\mathbb E[V1_A]\) for the weighted mass being estimated. For a fixed pattern \((B,f)\), define the forbidden region in core \(i\) by
 \[
