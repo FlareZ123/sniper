@@ -66,7 +66,7 @@ I rowbound;
 U tailall;
 struct Point{I a,b;bool operator<(const Point& x)const{return a<x.a||(a==x.a&&b<x.b);}bool operator==(const Point& x)const{return a==x.a&&b==x.b;}};
 struct Gamma{I lo=INT64_MAX,hi=-1;};
-Gamma gamma[25][25];
+Gamma gammaTable[25][25];
 std::vector<Point> hulls[25][25][4];
 int lead(U H){U vac=tailall^H;return vac?ctz(vac):G;}
 int tgap(U holes,int y){U rest=holes&~((1u<<(y+1))-1);return (rest?ctz(rest):G)-y;}
@@ -89,7 +89,7 @@ void buildtail(){
  for(U H=0;H<=tailall;H++){
    int h=pc(H),r=lead(H);minK[h]=std::min(minK[h],tk[H]);globalMin=std::min(globalMin,tk[H]);
    if(h>t)continue;
-   Bounds b=rb(gammanum(H,H),tk[H]);auto &gg=gamma[h][r];gg.lo=std::min(gg.lo,b.lo);gg.hi=std::max(gg.hi,b.hi);
+   Bounds b=rb(gammanum(H,H),tk[H]);auto &gg=gammaTable[h][r];gg.lo=std::min(gg.lo,b.lo);gg.hi=std::max(gg.hi,b.hi);
    rowbound=std::max(rowbound,I(V+r)*SCALE+b.hi);
    if(h)for(U u=H;u;u&=u-1){
      U S=H^(u&-u);Bounds a=rb(tk[S],tk[H]),b=rb(gammanum(H,S),tk[H]);
@@ -102,7 +102,7 @@ void buildtail(){
 }
 I floorfp(Z z){Z a=z>=0?z>>FP:-((-z+SCALE-1)>>FP);assert(a>=INT64_MIN&&a<=INT64_MAX);return I(a);}
 I tadjust(int h,I last,I tv){
- I ans=INT64_MAX;for(int r=0;r<=h;r++){auto b=gamma[h][r];if(b.hi<0)continue;Z z=Z(r)*last+Z(tv)*(tv>=0?b.lo:b.hi);assert(z>=INT64_MIN&&z<=INT64_MAX);ans=std::min(ans,I(z));}assert(ans!=INT64_MAX);return ans;
+ I ans=INT64_MAX;for(int r=0;r<=h;r++){auto b=gammaTable[h][r];if(b.hi<0)continue;Z z=Z(r)*last+Z(tv)*(tv>=0?b.lo:b.hi);assert(z>=INT64_MIN&&z<=INT64_MAX);ans=std::min(ans,I(z));}assert(ans!=INT64_MAX);return ans;
 }
 I told(int h,I s,I last,I tv){
  Z ans=Z(1)<<125;
