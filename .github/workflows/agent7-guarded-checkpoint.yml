@@ -1,0 +1,33 @@
+name: Agent7 guarded research checkpoint
+on:
+  push:
+    branches: [ci/agent7]
+    paths:
+      - '.github/workflows/agent7-guarded-checkpoint.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'f066d4dd6175d2a7cf982661fae64372dec00115'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'dfa7ef82bb6dba0c55f85a4412dfe77b75950083'
+          AGENT: 'agent7'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent7-d13-20261215-directed-alder-72b1'
+          CLAIMED_AT: '2026-12-15T06:53:58.814Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/equal-rank-support-partitions/im-results/support-discrepancy-agent80.md":"14a841a54a445c43bacec10361780eff47793ee8","problems/equal-rank-support-partitions/im-results/rank-four-exact-agent60.md":"27b5511f3173427ef4ee7b0b0dcbe40456aed4ff"}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
