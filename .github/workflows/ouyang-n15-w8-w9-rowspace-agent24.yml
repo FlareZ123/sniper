@@ -1,0 +1,76 @@
+name: Ouyang n15 w8-w9 symbolic row-space extension
+on:
+  push:
+    branches:
+      - ci/agent24
+    paths:
+      - .github/workflows/ouyang-n15-w8-w9-rowspace-agent24.yml
+      - problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/symbol14.cpp
+      - problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/make15high.py
+      - problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/make15low.py
+      - problems/ouyang-one-sided-restricted-sumsets/sims/agent24/summarize_symbol15low.py
+permissions:
+  contents: read
+jobs:
+  partition-matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      tasks: ${{ steps.tasks.outputs.list }}
+    steps:
+      - id: tasks
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          tasks = []
+          for w, count in ((8, 21), (9, 26)):
+              for part in range(1, count + 1):
+                  tasks.append({"w": w, "part": part})
+          print("list=" + json.dumps(tasks))
+          PY
+  rowspace:
+    needs: partition-matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include: ${{ fromJSON(needs.partition-matrix.outputs.tasks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate the k=6 and k=7 exact exterior-coordinate code
+        working-directory: problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen
+        run: python3 make15low.py
+      - name: Compile exact primitive row-space enumerator
+        working-directory: problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen
+        run: g++ -O3 -march=native -std=c++17 symbol15low.cpp -o symbol15low
+      - name: Enumerate this complete run-length partition
+        working-directory: problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen
+        run: ./symbol15low ${{ matrix.w }} ${{ matrix.part }} ${{ matrix.part }} > w${{ matrix.w }}-p${{ matrix.part }}.out 2> w${{ matrix.w }}-p${{ matrix.part }}.err
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rowspace-w${{ matrix.w }}-p${{ matrix.part }}
+          path: |
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/w${{ matrix.w }}-p${{ matrix.part }}.out
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/w${{ matrix.w }}-p${{ matrix.part }}.err
+          retention-days: 14
+  summarize:
+    if: always()
+    needs: rowspace
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rowspace-w*-p*
+          merge-multiple: true
+          path: /tmp/rowspace
+      - uses: actions/checkout@v4
+      - name: Validate partition coverage and summarize unresolved line or plane models
+        run: python3 problems/ouyang-one-sided-restricted-sumsets/sims/agent24/summarize_symbol15low.py /tmp/rowspace | tee /tmp/rowspace-summary.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ouyang-n15-w8-w9-rowspace-summary
+          path: /tmp/rowspace-summary.txt
+          retention-days: 14
