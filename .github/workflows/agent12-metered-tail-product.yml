@@ -1,4 +1,4 @@
-name: Agent12 n20 ordered-tail product spectral witness
+name: Agent12 n20 capacity-stable ordered-tail product witness
 on:
   push:
     branches: [ci/agent12]
@@ -22,6 +22,13 @@ jobs:
               OMP_NUM_THREADS=2 /tmp/oracle12 $cfg $sign 4
             done
           done
+      - name: Exact storage-capacity regression
+        run: |
+          g++ -O3 -march=native -std=c++17 -fopenmp problems/metered-permutation-invariance/sims/parking_chrono_agent124.cpp -o /tmp/base12
+          g++ -O3 -march=native -std=c++17 -fopenmp problems/metered-permutation-invariance/sims/parking_tail_product_agent12.cpp -o /tmp/fixed12
+          OMP_NUM_THREADS=4 /tmp/base12 20 10 10 4 2 1 12 > /tmp/base.log
+          OMP_NUM_THREADS=4 STORAGE_TRACE=1 /tmp/fixed12 20 10 10 4 2 1 12 > /tmp/fixed.log
+          diff /tmp/base.log /tmp/fixed.log
   trace:
     strategy:
       fail-fast: false
@@ -41,6 +48,8 @@ jobs:
           OMP_NUM_THREADS: '4'
           PRODUCT_SEED: '35'
           PRODUCT_ITERS: '80'
+          STORAGE_TRACE: '1'
+          MALLOC_ARENA_MAX: '2'
         run: |
           set -o pipefail
           /tmp/tail12 20 ${{ matrix.t }} 12 ${{ matrix.K }} 2 ${{ matrix.sign }} 46 8 2 3 | tee /tmp/${{ matrix.id }}.log
