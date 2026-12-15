@@ -73,6 +73,10 @@ $
 $
 Thus at least one third of all right neighborhoods must contain exactly three vertices of $A$; those right vertices have no residual matching slots. Also the total number of slots is $\sum_r(3-a_r)=3|R|-4|A|\leq2|R|/3$. Both consequences are kernel-checked in the extended Lean file, and the exact profile regression now exhausts all $4^n$ right-incidence profiles for $1\leq n\leq8$ (87,380 profiles).
 
+
+
+The AG(2,4) witness also passes a complete Hall-cut replay: the eight one-slot lines are matched bijectively to the eight degree-3 base points, and all 65,535 nonempty right-side subsets satisfy (H). The minimum nonempty Hall slack is exactly two (attained by S=R); the independent coordinate-level replay is `sims/test_pure45_ag_hall31.py`. This is a finite certificate for AG(2,4), not evidence for the universal case.
+
 ## Complexity context and scope
 
 The target is a special general-factor instance with allowed degree lists $\{0,3,4\}$ on the left and $\{2\}$ on the right. Cornuéjols proved the unrestricted General Factor problem NP-complete and characterized the polynomially solvable gap-one regime; the left list here has a gap of length two, so that general polynomial theorem does not apply (G. Cornuéjols, *General factors of graphs*, J. Combin. Theory Ser. B 45 (1988), 185–198, [DOI 10.1016/0095-8956(88)90068-8](https://doi.org/10.1016/0095-8956(88)90068-8)). This is only a complexity warning: it neither proves hardness nor supplies a counterexample for the fixed simple (4,5)-biregular subclass. The exact Hall reduction is a specialized structural formulation, not a novelty or complexity classification claim.
