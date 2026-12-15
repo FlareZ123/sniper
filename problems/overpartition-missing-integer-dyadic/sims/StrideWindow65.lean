@@ -94,11 +94,21 @@ theorem eventual_F_period8_forces_C_2periodic (H : Nat → Int) (N : Nat)
   have hD := eventual_F_period8_forces_D_period8 H N hF
   exact period8_makes_window_2periodic H N hD a ha
 
+theorem eventual_F_period8_forces_adjacent_negation (H : Nat → Int) (N : Nat)
+    (hF : ∀ a, N ≤ a → F H (a + 8) = F H a) :
+    ∀ a, N ≤ a → C H (a + 1) = - C H a := by
+  intro a ha
+  have hsum := adjacent_windows_sum H a
+  have h0 := hF a ha
+  rw [h0] at hsum
+  omega
+
 #print axioms StrideWindow65.combined_slice_is_first_difference
 #print axioms StrideWindow65.combined_window_is_stride_sum
 #print axioms StrideWindow65.eventual_zero_forces_period8
 #print axioms StrideWindow65.eventual_zero_forces_F_period8
 #print axioms StrideWindow65.period8_makes_window_2periodic
 #print axioms StrideWindow65.eventual_F_period8_forces_C_2periodic
+#print axioms StrideWindow65.eventual_F_period8_forces_adjacent_negation
 
 end StrideWindow65
