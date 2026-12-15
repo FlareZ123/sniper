@@ -4,6 +4,7 @@ on:
     branches: [ci/agent21]
     paths:
       - 'problems/wowii-384b-distinct-triangle-counts/sims/finite_high_core.cpp'
+      - 'problems/wowii-384b-distinct-triangle-counts/sims/sampling_certificate.py'
       - '.github/workflows/agent21-wowii384b.yml'
 permissions:
   contents: read
@@ -13,5 +14,6 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - run: python3 problems/wowii-384b-distinct-triangle-counts/sims/sampling_certificate.py
       - run: g++ -O3 -std=c++20 problems/wowii-384b-distinct-triangle-counts/sims/finite_high_core.cpp -o /tmp/core384
       - run: /tmp/core384
