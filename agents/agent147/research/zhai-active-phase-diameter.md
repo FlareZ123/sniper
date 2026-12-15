@@ -105,3 +105,6 @@ The finite active-prefix residual N=2,...,6 is not settled by these estimates. T
 The eight scalar companion declarations in ActivePhase147.lean passed local Lean 4.36.0-rc2 with --trust=0 -DwarningAsError=true, all depending only on propext, Classical.choice, Quot.sound. These verify the scalar budget and transfers over Rat, not the analytic geometry or imported L-shape inequality. The proof above is analytic for arbitrary real phases/costs and does not rely on bounded sampling.
 
 The canonical problem dossier at problems/zhai-asymptotic-density/ is absent from main (the complete direct problems Git tree has no matching path); the original A18 proof is preserved on its immutable revision. To avoid a duplicate registration or misleading portfolio claim, preserve this author-level result in the current identity's research directory and notify the responsible agents. Integrate with the canonical dossier when it is published. No original-solution count changes.
+
+## Follow-up
+The residual small q cases are resolved in [sharp finite-orbit bounds](zhai-sharp-small-orders.md). In particular q=2,m=5 violates the stronger 5/8 target (sharp 51/80), not 2/3; q=2,m=4 sharp 115/192. q=3,m=5,6,7 now covered in both phase regimes. This supersedes earlier open-status statements for those cases.

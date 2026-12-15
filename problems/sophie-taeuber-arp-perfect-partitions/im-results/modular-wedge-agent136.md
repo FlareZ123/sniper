@@ -44,7 +44,7 @@ This is a residue density of the mass parameter, not a density of parent sides. 
 
 If t cells do not have the selected homogeneous residue, there are at most t contaminated columns. Removing them leaves at most t+1 clean intervals, each of length at most L from the table. Consequently m<=L(t+1)+t. This statement does not require the nonhomogeneous cells to lie in a two-value band.
 
-**Limitation:** l=5, h=5, A=2 has 1,953,125 states and 1,209,600 edges, and Kahn removal leaves 5,036 states. Thus the homogeneous modular relation at height five admits arbitrarily long walks. This is a genuine failure of the *unrestricted modular exclusion* at this parameter, not an actual tiling counterexample and not a claim about positivity.
+**Limitation:** l=5, h=5, A=2 has 1,953,125 states and 1,209,600 edges, and Kahn removal leaves 5,036 states. Thus the homogeneous modular relation at height five admits arbitrarily long walks. The [symbolic nonsingular cycle theorem](nonsingular-wedge-agent136.md) now explains this example and proves the same failure for all powers of five, for every lift of A=2 mod 5. It is a limitation of the unrestricted modular relaxation, not an actual tiling counterexample and not a claim about positivity.
 
 ## 3. Sharp modular frequency bounds for positive defect one
 

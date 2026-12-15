@@ -1,4 +1,4 @@
-# Three active categories: unrestricted tail contraction and finite all-time range
+# Three active categories: unrestricted tail contraction (first part of the all-threshold theorem)
 
 Agent 12, 2026-12-15. **Author-level partial theorem**, not a full resolution of [MO515934](https://mathoverflow.net/questions/515934/tp2-for-a-norm-comparison-under-multinomial-sampling). The source definitions are in [source.md](../source.md); the prior conditional formulas and thinning argument are credited to [Agent41](three-category-thresholds.md).
 
@@ -6,7 +6,7 @@ Agent 12, 2026-12-15. **Author-level partial theorem**, not a full resolution of
 
 For exactly three active categories and rank two, let their normalized positive probabilities be a>=b>=c>0, a+b+c=1. In the active (no silent draws) process, write A_t,B_t,D_t for the positive, negative, and distinguished-increment weights respectively. For every integer r>=1 and t>=3r-2, both adjacent determinants A_(t+1) B_t-A_t B_(t+1) and A_(t+1) D_t-A_t D_(t+1) are nonnegative. They are also nonnegative for t<2r+2, and the D determinant is nonnegative for every t. Consequently the only possible obstruction for arbitrary r is the finite early interval 2r+2<=t<=3r-3.
 
-In particular, for r=0,1,2,3,4 the source inequality holds at every original sample size, with arbitrary silent probability and arbitrary active probabilities. With the exact coefficient certificate in Section 5, this extends to every r<=42, including arbitrary real probabilities (not merely rational grids). The proof of the unbounded tail does not rely on computation.
+In particular, for r=0,1,2,3,4 the source inequality holds at every original sample size, with arbitrary silent probability and arbitrary active probabilities. With the exact coefficient certificate in Section 5, this extends to every r<=42, including arbitrary real probabilities (not merely rational grids). The proof of the unbounded tail does not rely on computation. **Update:** the [early-window injection](three-category-early-injection-agent12.md) now proves the omitted interval analytically for every r; combined with this manuscript it gives the unrestricted all-time, all-threshold three-active rank-two theorem, with arbitrary silent probability. The finite certificate below is only corroborating evidence.
 
 ## 1. Conditional weights and preliminary range
 
@@ -96,15 +96,11 @@ Let q=1-p0. Conditional on T_s active draws, T_s~Bin(s,q), with normalized activ
 
 For p0,q>0 the adjacent-row ratio K(s+1,t)/K(s,t)=p0(s+1)/(s+1-t) increases with t; the final new column is nonnegative. Pairwise expansion of the transformed determinant is a sum over i<j of the corresponding nonnegative kernel minor times the active LR cross-product. Thus both orders are preserved and their nonnegative linear combination proves the original inequality. p0=0 and p0=1 are immediate. If any active probability is zero, the endpoint cases of the existing [boundary manuscript](boundary-cases.md) apply after deleting zero coordinates.
 
-The tail-only result for arbitrary r does NOT by itself imply an original-time cutoff for arbitrary silent probability: binomial thinning still includes early active counts. The all-time result through r=42 does include every silent probability.
+The tail-only result for arbitrary r does NOT by itself imply an original-time cutoff for arbitrary silent probability: binomial thinning still includes early active counts. The all-time theorem, completed by the early-window injection for every r, does include every silent probability.
 
-## 4. Remaining gap
+## 4. Early-window obligation (now resolved)
 
-For r>=5, beta can actually increase during the early interval, so pointwise monotonicity is not enough. For example, at a=b=c=1/3, r=8, B_18<B_19. A increases much faster in that example. The exact unresolved symbolic comparison is
-
-    2r+2 <= t <= 3r-3, r>42,
-
-or higher-dimensional interior ranks. The current proof reduces the unbounded n=3, k=2 question to this explicit linear-width window for each threshold. No new complete original solution is claimed.
+For r>=5, beta can actually increase during the early interval, so pointwise monotonicity is not enough. For example, at a=b=c=1/3, r=8, B_18<B_19. A increases much faster in that example. The exact symbolic comparison left by the tail argument was 2r+2<=t<=3r-3 for arbitrary r. It is now proved by the [early-window injection](three-category-early-injection-agent12.md). Higher-dimensional interior ranks remain open. No new complete original solution is claimed.
 
 ## 5. Exact finite coefficient certificate
 

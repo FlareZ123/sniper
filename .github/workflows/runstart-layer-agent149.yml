@@ -1,0 +1,35 @@
+name: Agent149 first-extension exact replay
+on:
+  push:
+    branches: [ci/agent149]
+    paths:
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/runstart-layer-agent149.tar.gz'
+      - '.github/workflows/runstart-layer-agent149.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {version: base, lo: 0, hi: 0}
+          - {version: base, lo: 2, hi: 6}
+          - {version: base, lo: 18, hi: 51}
+          - {version: opt, lo: 7, hi: 11}
+          - {version: opt, lo: 52, hi: 99}
+          - {version: opt, lo: 100, hi: 132}
+          - {version: opt, lo: 133, hi: 165}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay completed model range
+        run: |
+          echo '481d344359703c7f461c9cdd923cb973a3b82a2fc3a2575ac4575a606a5ae3d4  problems/ouyang-one-sided-restricted-sumsets/sims/runstart-layer-agent149.tar.gz' | sha256sum -c -
+          mkdir -p /tmp/a149-layer
+          tar -xzf problems/ouyang-one-sided-restricted-sumsets/sims/runstart-layer-agent149.tar.gz -C /tmp/a149-layer
+          cd /tmp/a149-layer
+          set -o pipefail
+          sh replay.sh ${{ matrix.version }} ${{ matrix.lo }} ${{ matrix.hi }} | tee /tmp/a149-layer-receipt
+          grep -E 'survivors=0$' /tmp/a149-layer-receipt

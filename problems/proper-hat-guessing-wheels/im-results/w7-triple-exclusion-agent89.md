@@ -179,9 +179,7 @@ push-filtered workflow is on reusable branch `ci/agent50`
 (commits `a53f17587e8790e227e1910473f1cae4fd414579` and
 `77ca90746e979f8e7add1736b5e2c4db523f7996`); push run
 [49490416673](https://github.com/FlareZ123/sniper/actions/runs/49490416673)
-is queued. Until these ten cases are resolved, the 14-incidence
-equality profiles are **not** excluded and no stronger incidence
-bound is claimed. Even a SAT local three-hub model would not by
+is queued. The subsequent [balanced-tail theorem](balanced-tail-empty-world-agent89.md) excludes the empty-world equality profile and two more no-empty triples by local Lean-accepted LRAT (024 and 048). The five no-empty cases 006, 012, 065, 068, 096 remain open, so the overall 14-incidence equality is **not** excluded. Even a SAT local three-hub model would not by
 itself establish a global W7 winning strategy.
 
 The CNF bridge remains analytic; Lean checks the LRAT certificates,
