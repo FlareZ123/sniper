@@ -114,6 +114,51 @@ The weight is [(a-1)|u+v|+(a+1)(|u|+|v|)]/2. For |u|+|v|=1 it is a; for >=2 it i
 
 But E_P(h)=binom(ha+2,2). At h=2a, H_L(h)=(7/12)a^4+O(a^3), E_P(h)=2a^4+O(a^2), so there are (17/12)a^4+O(a^3) holes. For h>=2a with h/a growing, the error is of order h a^3, showing that the general bound O(h m(s+t)) implicit in (4) has the correct order. Even h=2a already refutes the proposed uniform O(h(s+t)) and O(h^2) discrepancy in the low-V regime t<=h/2. This is realizable by actual five-sets: apply the linear map (x,y)->x+My with M>ha and translate to positive integers. On hP it is injective, so all active short relations are exactly those in L, and the two weight-a basis relations are active.
 
-## 6. Scope and handoff
+## 6. Anisotropic shell refinement: retain both successive minima
 
-The remaining regime t>h^(5/7) needs further information from the exact Hilbert function (beyond area alone), or a stronger count exploiting both minima rather than only the maximal radius. The obstruction in Section 5 rules out replacing the contraction bound by the previously proposed universally small error; it does not refute Q1 or the fixed-level frequency conjecture. The present shell estimate and contraction theorem are new within the cited project comparison; no exhaustive external novelty claim. Exact finite diagnostics accompany the proof, but all asymptotic counting and geometric arguments are analytic; independent review remains required.
+There is a stronger result on the same level family, valid even when t is comparable to h. For q>=h^2, the entire active-rank-two fixed-cardinality stratum with
+
+    s^4 t^3 <= h^5                                               (7)
+
+has frequency O(q^3 h^4), with no logarithmic loss. In particular every lattice with s<=sqrt(h) is covered, as well as the entire t<=h^(5/7) range.
+
+To prove this, fix dyadic bands S<=s<2S, T<=t<2T, with S<=T. The number of saturated lattices in these bands on the exact doubled-area shell m is
+
+    <= C S^4 T^2 sigma_{-1}(m),                                 (8)
+
+and the sigma factor may again be omitted for pentagonal hulls.
+
+Use the same finite list of unimodular coordinate changes and complementary minors as in Section 3. Count oriented bases d,e of the kernel, with d primitive, |d|_infty asymp S, |e|_infty<=C T. For each lattice at least c T/S distinct pairs (d,e+n d), with integers |n|<=c' T/S, lie in the enlarged boxes and have the same wedge. The chosen coordinate change for a hull type is fixed, so these multiplicities also hold after that change. Orient the basis to agree with the area equation. Counting all such integer pairs and dividing by c T/S is therefore an upper bound on the number of lattices. Pairs need not themselves be successive-minimum bases after shear.
+
+The area equation is one of two alternating forms in d,e: up to signed coordinate permutations,
+
+    d_1 e_2 - d_2 e_1 = m,
+    d_1 e_2 - d_2 e_1 + d_3 e_4 - d_4 e_3 = m.
+
+Here we have used the complementary-minor identity; changing from quotient wedge to kernel wedge exchanges the corresponding disjoint coordinate pairs, with signs absorbed in the finite coordinate changes.
+
+For any primitive integral covector c on Z^4 of maximum absolute coordinate R<=C T, the number of e in the box of radius C T with c.e=b is O(T^3/R), uniformly in b. Solve for a maximal coefficient; modulo its absolute value R, the other three coefficients induce a surjective homomorphism Z^3 -> Z/R (primitivity), so exactly R^2 residue triples are admissible per R-cube. Partition the free box into O((T/R+1)^3) cubes; the result follows.
+
+For the nondegenerate alternating form, the covector obtained from primitive d is primitive and has R asymp S. There are O(S^4) choices of d, hence O(S^3 T^3) pairs. Dividing by T/S gives O(S^4 T^2).
+
+For the rank-two alternating form write g=gcd(d_1,d_2)>0; the pair (0,0) cannot occur because m>0. Necessarily g divides m. The primitive covector after division by g has R=max(|d_1|,|d_2|)/g. There are O(R) possible reduced pairs at radius R, where 1<=R<=C S/g, and O(S^2) choices for the other two coordinates of d. The covector count above gives, after summing,
+
+    C S^2 T^3 sum_{g|m, g<=C S} sum_{1<=R<=C S/g} 1
+        <= C S^3 T^3 sigma_{-1}(m).
+
+Dividing by T/S proves (8).
+
+Now at fixed H, set D=2H/h^2. A55's quotient-fiber cardinality comparison applies to all active rank-two lattices, giving st asymp D even for t>h/4. The proof uses two independent short relation vectors and disjoint fundamental cells, and hence requires no contraction hypothesis. Accordingly m asymp D. If t<=h/4, Section 2 gives |m-D|<=C D T/h. If t>h/4, we have T>h/8, so the mere comparison m asymp D gives the same inequality with an enlarged constant. The number of consecutive allowed m values is O(1+D T/h). Averaging the divisor weight as in Section 3 and dividing by st yields, for a single dyadic pair,
+
+    sum 1/(st) <= C S^3 T [log(2+D)+D T/h]
+               <= C [S^2 D log(2+D) + S D^3/h].                (9)
+
+The comparability ST asymp D means for each dyadic S only a bounded number of dyadic T are possible. Both terms in the last expression increase geometrically in S. Consequently the sum over all bands with (7) is bounded by an absolute multiple of the right side for the largest eligible S. Indeed in any nonempty band satisfying (7), S^4 T^3<=h^5, and thus S D^3<=C S^4 T^3<=C h^5. Also S^2 D<=C S^3 T<=C (S^4 T^3)^(4/7)<=C h^(20/7) since S<=T. Thus the first term is O(h^(20/7) log(2h)) and the second O(h^4); geometric summation does not incur an extra log. By the same per-plane A55 bound this proves the fixed-level frequency assertion.
+
+The sheared-basis count also gives a cumulative (no fixed-H assumption) bound: ignoring the area equation, O(S^4 T^4) pairs divided by T/S yields O(S^5 T^3) lattices, and the reciprocal-determinant sum is O(S^4 T^2). Summing dyadically, the whole s<=sqrt(h), t<=h population has reciprocal-determinant sum O(h^4), hence frequency O(q^3 h^4) even cumulatively over H. More generally the fixed-level subfamily with s^2 t<=h^2 is O(q^3 h^4) *per dyadic pair*; the cumulative square-root claim follows directly from the rectangular constraint, not from summing this curved boundary with a potentially unnecessary log. The fixed-level result (7) has no such summation loss.
+
+The unsolved part is therefore the higher-minimum region s^4 t^3>h^5. The proof exploits the actual projected-area form and does not assume a generic fan or independently fixed relation degrees.
+
+## 7. Scope and handoff
+
+The remaining regime needs further information from the exact Hilbert function (beyond area alone). The obstruction in Section 5 rules out replacing the contraction bound by the previously proposed universally small error; it does not refute Q1 or the fixed-level frequency conjecture. The present shell estimates and contraction theorem are new within the cited project comparison; no exhaustive external novelty claim. Exact finite diagnostics accompany the proof, but all asymptotic counting and geometric arguments are analytic; independent review remains required.

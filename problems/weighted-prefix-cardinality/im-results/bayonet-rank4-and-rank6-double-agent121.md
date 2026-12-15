@@ -73,7 +73,7 @@ For arbitrary ranks and lengths, if each Parikh type occurs at most once per dep
 
 The rank-six witness also yields a family with the *only doubled rank* at any desired r>=1, at maximum rank r+5. Prefix every witness word by b^(r-1), and add the prefix spine a, ba, ..., b^(r-2)a (empty when r=1). The spine consumes all prefixes outside the b^(r-1) subtree. At each spine depth the exact target is the available highest coin; descending greedy pays it and retains the sole b-prefix. Every subsequent target and signed residual is the original witness shifted by r-1 in depth and rank. The final Bernoulli deficit is multiplied by q^(r-1), so all-bias Kraft persists, and weighted infeasibility persists by greedy necessity. All positive types except r have cap one; rank r has cap two. Literal distinctness is preserved by prefixing. This is a scalar construction, not a claim that arbitrary UD codes are infeasible.
 
-A further natural open finite-state frontier is whether, for every d, caps one through rank d-5 and caps two on the last five ranks guarantee weighted feasibility. The shifted witnesses show why that boundary, if true, is sharp. The rank-seven case is established below; the subsequent [rank-eight certificate](rank-eight-lastfive-agent121.md) extends the same threshold through d=8, with d>=9 still open.
+The formerly open arbitrary-rank threshold is now proved by the [universal analytic theorem](last-five-universal-agent121.md), with the stronger conclusion that the highest three ranks require no cap at all. The shifted witnesses show sharpness on rank d-5 for d>=6. The rank-seven case and subsequent [rank-eight certificate](rank-eight-lastfive-agent121.md) provide finite corroboration.
 
 ## 4. Sharp last-five multiplicity theorem at rank seven
 
