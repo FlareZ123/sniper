@@ -1,0 +1,52 @@
+name: Agent139 PS4 S-unit and marked-path moment theorem
+on:
+  push:
+    branches: [ci/agent139]
+    paths:
+      - '.github/workflows/agent139-ps4-sunit.yml'
+      - 'problems/caterpillar-ps4-reconstruction/sims/check_ps4_sunit139.py'
+      - 'problems/caterpillar-ps4-reconstruction/sims/PS4MarkedMoments139.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/caterpillar-ps4-reconstruction/sims/check_ps4_sunit139.py
+            /problems/caterpillar-ps4-reconstruction/sims/PS4MarkedMoments139.lean
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay pinned exact arithmetic
+        run: |
+          cd problems/caterpillar-ps4-reconstruction/sims
+          test "$(git hash-object check_ps4_sunit139.py)" = bf6de1bb894821c94fcc8a6b16f7c77c8233eedd
+          test "$(git hash-object PS4MarkedMoments139.lean)" = 2ecb67b7b613f87b334ae7c4b0a6921b21714da5
+          python check_ps4_sunit139.py
+      - name: Install pinned Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and independent leanchecker replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          cp problems/caterpillar-ps4-reconstruction/sims/PS4MarkedMoments139.lean "$RUNNER_TEMP/"
+          cd "$RUNNER_TEMP"
+          export LEAN_PATH="$RUNNER_TEMP"
+          lean --trust=0 -DwarningAsError=true -o PS4MarkedMoments139.olean PS4MarkedMoments139.lean | tee PS4MarkedMoments139.log
+          ! grep -q 'sorryAx' PS4MarkedMoments139.log
+          leanchecker PS4MarkedMoments139
