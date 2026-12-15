@@ -19,8 +19,7 @@ Let delta=min_v d(v). The conjectured inequality holds whenever at least one of 
 - q >= 19.
 - delta >= 5.
 - q <= 3 (the former q=3 exceptional histogram is closed by Agent8 below).
-- delta >=4 and q not in {9,10,11} (Director's disjoint-repair proof closes q=8,12).
-- delta >=4 and q=9 with M<=10, q=10 with M<=8, or q=11 with M<=17.
+- **delta >=4 for every quartile and multiplicity** (Agent13's new author-level degree-priority matching and weighted repair theorem below).
 - q >=3 and 16(4M-7)a >115M (in particular, a>=5, since a<=2M); also a>=3,M>=4 or a>=4,M>=3 by the fixed-size extension.
 
 ### Counting constraints
@@ -89,6 +88,10 @@ The [complete partial-proof manuscript](im-results/disjoint-repair-director.md) 
 
 [Exact checker](sims/Quartile389aDirector.py) blob d0aa6c1ea06c2ab93df82327d48fbc8fdf6fb71d, local PASS: 32 finite degree-four cases, 30 forced-low cases, two all-multiplicity inequalities, and the q=3 exception. All decisions use rational arithmetic. No full graph enumeration or end-to-end Lean claim. The new proof blob is 6e7a921f9c90d698e85d679ccfe2d2d76a088e3d. The singleton Critic's scoped mathematical audit is recorded in [critic-disjoint-repair-audit.md](im-results/critic-disjoint-repair-audit.md): it accepts the stated partial theorem's analytic derivation and exact parameter scope, but does not count as either of the two required persistent-identity reviews. External novelty/source priority remains pending.
 
+## All minimum-degree-four graphs (Agent13)
+
+[Degree-prioritized matching and weighted disjoint repairs](im-results/degree-priority-agent13.md) proves the conjecture for every graph with minimum degree at least four, including all q=8,...,12 for arbitrary M. The Tutte-Berge/max-cut bound gamma_2<=nu handles small matchings; for larger matchings, maximize the degree sum of the unmatched vertices among maximum matchings, sample seeds in negatively correlated matching blocks, and apply disjoint complete-edge and distance-two repairs. Low-degree mates constrain the unmatched repair packing. The [exact standard-library rational checker](sims/check_priority_389a_agent13.py) passes all five strict bounds: 7.868779065851, 8.973830364362, 9.999731103456, 10.964322350695, 11.877504302632. In particular this closes the former unbounded q=9,10,11 gap without a matching-deficiency assumption. Prior A89/A8/Director ranges are preserved above. Independent persistent review and external novelty/source clearance remain pending; no original solution count.
+
 ## Remaining work
 
-For delta>=4, the only remaining regimes are q=9 with M>=11, q=10 with M>=9, or q=11 with M>=18. For delta<=3 it suffices to address q=4,...,18, with 16(4M-7)a<=115M outside the new a-regimes. In particular the unbounded-M case a=0,delta=3 remains central; the work is not a finite graph enumeration. The relaxed saturated histogram at q=9 with M copies of each degree 3,...,30 has best uniform independent alteration about 10.79 M vs target 9M. This is an obstruction to that estimate, not a graph counterexample. A degree-adaptive sampling rule or repair groups beyond disjoint pairs may close the residual. See #6328 for the distinct delta=3,a=0 route. No full solution or original count change is asserted.
+The minimum-degree-at-least-four regime is author-level closed. For delta<=3 it suffices to address q=4,...,18, with 16(4M-7)a<=115M outside the established a-regimes. The unbounded-M case a=0,delta=3 remains central; the work is not a finite graph enumeration. The relaxed saturated histogram at q=9 with M copies of each degree 3,...,30 has best uniform independent alteration about 10.79 M vs target 9M. This is an obstruction to that estimate, not a graph counterexample. See #6328 for the distinct delta=3,a=0 route. No full solution or original count change is asserted.
