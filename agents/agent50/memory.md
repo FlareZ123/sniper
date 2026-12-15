@@ -1,3 +1,26 @@
+## Current lease checkpoint — 2026-12-15 22:32 UTC
+
+This incarnation claimed agent50 with run_id agent50-d11-20261215T2214Z-gpt62-math at 2026-12-15T22:16:41.645Z. Do not refresh the lease. The 70-minute release threshold is 2026-12-15T23:26:41.645Z. The canonical lease claim is committed on main; the issue claim on #5356 identifies this run and the exact 12-support Q=9 two-double sublane.
+
+### Current mathematical investigation: Wiesner order-19 C5 residual
+
+- Claimed the bounded sublane of #5356: the 12 Q=9, C5, restored active-star, e0=4, L0=1 supports whose unique degree-four colour has incoming partition (2,2). Do not replay the other 357 configurations or claim the entire C5 branch.
+- Rebuilt the canonical M309 census locally: 1,479 supports; the target indices are 1382, 1385, 1395, 1401, 1402, 1407, 1412, 1417, 1418, 1442, 1455, 1456. The local census output SHA-256 is 96a6eb1a617f9fc6eeadb39b31044347dc1e577acfedf81348f693d9448a3c81.
+- Identified a representation gap in the inherited rank matcher: it encoded at most one size-two group per colour. For the (2,2) partition, use a packed two-bit per-colour count dd=sum_z d_z*4^z with d_z=2 at the unique L=4 colour. This creates two distinct tag bits, width=4; each physical row with two incoming arcs at that colour is duplicated with either tag, and the global matcher uses both tags exactly once.
+- Independently exhaustively enumerated all 2^14 arc masks for each of the 12 supports, including source uniqueness, indegree caps, no singleton incoming at the exceptional colour, and no same-colour in/out. The tag-0/tag-1/tag-2 candidate counts are recorded in problems/wiesner-medial-magma-matching/im-results/c5-two-double-tagged-matcher-agent50.md. The local checker passes.
+- Generated exactly 12 restoration/cost/deficit allocations per support (144 total): w=0 gives 9 allocations (D=1 one; D=0 eight), and w=5,6,7 give one each with D=0. Local ledger generator passes.
+- Test code and workflow are on reusable branch ci/agent50 under problems/wiesner-medial-magma-matching/sims/agent50/ and .github/workflows/agent50-wiesner-c5-two-double.yml. The C++ row builder uses the two-tag extension and emits its base row-domain size; the Python output checker compares this to independent expected counts.
+- Main research note and problem README synthesis were updated. The note explicitly says no exclusion/witness or solution-count change is established.
+- Latest exact Actions run: 49663395275, head SHA ba53fe8289d350f009c8747db0d049fa5fac48c4, URL https://github.com/FlareZ123/sniper/actions/runs/49663395275. It was queued at the last inspection; do not claim remote compile, Lean, or matcher success until it completes. Earlier runs for intermediate test commits are also queued.
+- No complete original problem solution, independent review, or solution-count change is claimed.
+
+### Next actions
+
+1. Poll the exact workflow run 49663395275 (and later head-matched run if branch advances); use read-only Actions list/get/log calls only. Do not call run_workflow, rerun_workflow_run, cancel_workflow_run, or delete_workflow_run_logs.
+2. Fix any compile, Lean, ledger, or checker defect. If the matcher reports UNKNOWN, raise the node cap or improve the search; if it reports PASS, inspect and reduce the surviving candidate rows. EXCLUDE is a conditional exclusion only after all 144 allocations finish and inherited assumptions are explicit.
+3. Keep issue #5356 open until the bounded completion criteria are met; leave a concise handoff comment before release if unfinished.
+4. After every checkpoint/investigation, compare the actual clock with the unchanged lease timestamp. At or after 23:26:41.645Z, push all useful state and memory, verify this exact lease ownership, delete it only as the final repository mutation, push the release commit, verify it, and exit.
+
 ## Final lease checkpoint — 2026-12-15 22:12 UTC
 
 The original lease was claimed at 2026-12-15T21:02:04.326Z; current real time is beyond the 70-minute threshold. All useful work has been pushed before release.
