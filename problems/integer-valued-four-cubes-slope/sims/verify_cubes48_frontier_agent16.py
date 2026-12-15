@@ -86,8 +86,22 @@ def in_span(A, target, extra_row=None, extra_rhs=0):
         rows.append(list(extra_row) + [extra_rhs])
     return rank_mod3(rows) == rank_mod3([row[:-1] for row in rows])
 
-def cube_coeff5(p):
-    return sum(p[i]*p[j]*p[k] for i in range(len(p)) for j in range(len(p)) for k in range(len(p)) if i+j+k == 5)
+def cube_coeff(p, degree):
+    return sum(p[i]*p[j]*p[k] for i in range(len(p)) for j in range(len(p)) for k in range(len(p)) if i+j+k == degree)
+
+def mul_integer(a, b):
+    out = [0] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            out[i+j] += x*y
+    return out
+
+def add_integer(*ps):
+    n = max((len(p) for p in ps), default=0)
+    return [sum(p[i] if i < len(p) else 0 for p in ps) for i in range(n)]
+
+def cube_integer(p):
+    return mul_integer(mul_integer(p, p), p)
 
 def span_rank(A):
     sq = [mul(a, a) for a in A]
@@ -138,8 +152,17 @@ for A, M in A_candidates:
         # coefficient is 1+2*a_(i,2)*b_(i,2), and its right side is
         # -(1/3)[w^5]sum B_i^3.  Degree 8 vanishes because the top B
         # coefficients occur as 1,2 and an opposite pair.
-        b5 = sum(cube_coeff5(Bi) for Bi in Bs)
+        b5 = sum(cube_coeff(Bi, 5) for Bi in Bs)
+        b6 = sum(cube_coeff(Bi, 6) for Bi in Bs)
         assert b5 % 3 == 0
+        assert b6 % 9 == 0
+        # Check the complete constant-class identity modulo 9, not only its
+        # highest-degree coefficients.
+        sum_a_cubes = add_integer(*(cube_integer(Ai) for Ai in A))
+        sum_b_cubes = add_integer(*(cube_integer(Bi) for Bi in Bs))
+        shifted_b = [0, 0] + [3*x for x in sum_b_cubes]
+        constant_residual = add_integer(sum_a_cubes, shifted_b, [-4])
+        assert all(x % 9 == 0 for x in constant_residual)
         high_rhs = (-b5 // 3) % 3
         high_row = [0] * 12
         for i in range(4):
