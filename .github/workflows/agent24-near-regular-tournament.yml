@@ -1,0 +1,22 @@
+name: Agent24 near-regular tournament certificate
+on:
+  push:
+    branches: [ci/agent24]
+    paths:
+      - '.github/workflows/agent24-near-regular-tournament.yml'
+      - 'problems/regular-tournament-acyclic-triples/sims/near_regular_certificate24.py'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/regular-tournament-acyclic-triples/sims/near_regular_certificate24.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          test "$(git hash-object problems/regular-tournament-acyclic-triples/sims/near_regular_certificate24.py)" = bf631e6e769e34cc5e730b68405ef61139e25bb9
+          python3 -B problems/regular-tournament-acyclic-triples/sims/near_regular_certificate24.py
