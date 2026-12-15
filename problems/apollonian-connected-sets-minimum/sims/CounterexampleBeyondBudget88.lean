@@ -9,8 +9,8 @@ def parents (v : Nat) : List Nat :=
   match v with
   | 0 => []
   | 1 => [0]
-  | 2 => [0]
-  | 3 => [0]
+  | 2 => [1]
+  | 3 => [2]
   | _ => []
 
 def sourceMask (a b : Nat) : Nat :=
