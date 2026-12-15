@@ -105,6 +105,28 @@ The exact C++ census `sims/awan_squares63.cpp` checks every pair in the stated r
 
 The Lean file `sims/AwanSquareReduction63.lean` kernel-checks the polynomial identity, the difference/monotonicity and injectivity facts, and the exact sum-of-squares reduction. It also kernel-checks the p=5 divisibility forcing and the exact modulo-125 consequence; it does not formalize the classical Gaussian factorization formula or the analytic divisor estimate.
 
+## Mod-5 restriction on pairwise Gaussian rotations
+
+There is a further necessary condition on the rational rotation between any two original representations. Let
+\[
+z=A(a)+iA(b),\qquad z'=A(c)+iA(d),\qquad |z|^2=|z'|^2=M.
+\]
+Because \(A(n)\equiv n^2\pmod5\), each coordinate is in \(\{0,\pm1\}\pmod5\). If \(5\nmid M\), then \(M\equiv1\) or \(2\pmod5\). For \(M\equiv1\), the possible Gaussian residues are \(\{\pm1,\pm i\}\); for \(M\equiv2\), they are the coset \((1+i)\{\pm1,\pm i\}\). In either case \(z,z'\) are units modulo 5 and
+\[
+\rho=z'/z\pmod5\in\{\pm1,\pm i\}.
+\]
+Parameterize the rational unit rotation by coprime integers \(p,q\):
+\[
+\rho=\frac{p+qi}{p-qi}
+\]
+(up to replacing \(q\) by \(-q\)). Since the four possible residues correspond respectively to \(q=0\), \(p=0\), \(p=q\), or \(p=-q\) modulo 5, every collision with \(5\nmid M\) satisfies
+\[
+\boxed{5\mid p\,q\,(p-q)\,(p+q).}
+\]
+If \(5\mid M\), the preceding p=5 argument gives \(z=5w,z'=5w'\), with both coordinates of \(w,w'\) congruent to 1 modulo 5. Hence \(w'/w\equiv1\pmod5\), and the rotation parameter instead satisfies \(q\equiv0\pmod5\).
+
+The two explicit double levels obey this restriction: the near-diagonal Pell witness has primitive parameters \((p,q)=(25,2)\), while the wide witness has \((523,\pm58)\); respectively \(5\mid p\) and \(5\mid p\mp q\). This gives a cheap exact sieve on candidate rotations. It does not yet bound the number of valid rotations, and so does not prove a uniform multiplicity bound.
+
 ## What remains open
 
 The decisive missing step is to exploit the simultaneous restrictions \(X=A(a)\), \(Y=A(b)\) to replace the divisor-product bound by an absolute constant, or else construct levels for which the number of such restricted representations grows without bound. The conic/sum-of-two-squares quotient is only an upper-bound device; counting all of its points as original representations would be incorrect. No claim is made that the divisor bound is sharp for this polynomial sequence.
