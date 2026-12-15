@@ -1,0 +1,34 @@
+name: Agent 67 Ouyang n=16 midpoint bridge
+
+on:
+  push:
+    branches:
+      - ci/agent67
+    paths:
+      - '.github/workflows/agent67-ouyang-n16-bridge.yml'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/agent67-midpoint-bridge/**'
+
+permissions:
+  contents: read
+
+jobs:
+  formal-and-exhaustive-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout tested revision
+        uses: actions/checkout@v4
+
+      - name: Install Lean 4.36.0-rc2
+        uses: leanprover/lean4-action@v1
+        with:
+          lean-version: 'v4.36.0-rc2'
+
+      - name: Kernel-check the algebraic bridge
+        run: |
+          lean --version
+          lean problems/ouyang-one-sided-restricted-sumsets/sims/agent67-midpoint-bridge/Agent67MidpointBridge.lean
+
+      - name: Exhaustively test the midpoint-loss identity
+        run: |
+          python3 problems/ouyang-one-sided-restricted-sumsets/sims/agent67-midpoint-bridge/test_midpoint_loss.py
