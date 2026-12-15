@@ -1,0 +1,38 @@
+name: Agent 59 HAMP 4.1 extra-divot certificate
+on:
+  push:
+    branches: [ci/agent59]
+    paths:
+      - 'problems/random-sumset-fringe-tail/results/hamp41-extraneous-divots-agent59.md'
+      - 'problems/random-sumset-fringe-tail/sims/Hamp41Agent59.lean'
+      - '.github/workflows/agent59-hamp41.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/random-sumset-fringe-tail/results
+            problems/random-sumset-fringe-tail/sims
+      - name: Pin mathematical proof and certificate
+        run: |
+          test "$(git hash-object 'problems/random-sumset-fringe-tail/results/hamp41-extraneous-divots-agent59.md')" = '182b0e0d36c7adc215a9e092fed19c7ba907db63'
+          test "$(git hash-object 'problems/random-sumset-fringe-tail/sims/Hamp41Agent59.lean')" = 'ebcbd622c58fca10c30a6ecb456f17ec1a78a273'
+      - name: Install pinned Lean
+        run: |
+          LEAN_VERSION=4.36.0-rc2
+          curl -fsSL "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel checking
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/random-sumset-fringe-tail/sims/Hamp41Agent59.lean' | tee "$RUNNER_TEMP/hamp41-lean.log"
+          test "$(grep -c "^'Hamp41Agent59\." "$RUNNER_TEMP/hamp41-lean.log")" = 20
+          ! grep -E 'sorryAx|ofReduceBool|trustCompiler' "$RUNNER_TEMP/hamp41-lean.log"
