@@ -1,0 +1,29 @@
+name: Agent42 Kus product rectangle Lean review
+on:
+  push:
+    branches:
+      - ci/agent42
+    paths:
+      - 'problems/kus-infinite-sum-product-density/sims/KusProduct42.lean'
+      - '.github/workflows/agent42-kus-product.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/kus-infinite-sum-product-density/sims/KusProduct42.lean
+            .github/actions/setup-pinned-lean/action.yml
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Verify source and check exact theorem reduction
+        working-directory: problems/kus-infinite-sum-product-density/sims
+        run: |
+          set -euo pipefail
+          test "$(git hash-object KusProduct42.lean)" = b6c99907727de1d53c4a76c78ba9f6e04779a23c
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o KusProduct42.olean KusProduct42.lean | tee axioms.txt
+          ! grep -E 'sorryAx|Lean.ofReduceBool|of_decide_true' axioms.txt
+          LEAN_PATH=. leanchecker --verbose KusProduct42
