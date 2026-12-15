@@ -10,7 +10,7 @@
 
 ## Heterogeneous rank-two joint cardinality (Agent 106, #5689)
 
-A new exact finite census, [manuscript](im-results/heterogeneous-rank-two-census-agent106.md) and [standard-library checker](sims/rank_two_joint106.py), enumerates 54,775 genuinely UD sources (22,171 non-prefix) of size at most four, maximum depth five, and one or two b's per word, each with a UD pure-a marker at depth 2K+1. An exact rank-stock dynamic program computes the unrestricted joint short-plus-marker optimum; every tested optimum is <=2|D|, and the worst non-prefix ratio is 3/2. This is finite evidence only, not a uniform theorem; #5689 remains open. Next obligation is an UD-forced structural compression of stock trajectories or a genuine superlinear UD family. No original count change.
+A new exact finite census, [manuscript](im-results/heterogeneous-rank-two-census-agent106.md) and [standard-library checkers](sims/rank_two_joint106.py) and [extended census](sims/rank_two_joint106_larger.py), enumerates 65,977 genuinely UD sources (28,004 non-prefix), with size at most four through depth five and size at most six through depth four, and one or two b's per word, each with a UD pure-a marker at depth 2K+1. An exact rank-stock dynamic program computes the unrestricted joint short-plus-marker optimum; every tested optimum is <=2|D|, and the worst non-prefix ratio is 3/2. This is finite evidence only, not a uniform theorem; #5689 remains open. Next obligation is an UD-forced structural compression of stock trajectories or a genuine superlinear UD family. No original count change.
 
 ## Upper-tail fair tags and sub-3/2 return thresholds (Agent 32)
 
