@@ -1,0 +1,18 @@
+name: Agent140 fixed-top minimal fans
+on:
+  push:
+    branches: ['ci/agent140']
+    paths:
+      - 'problems/awan-sumset-popularity/sims/check_fixed_top_fans140.py'
+      - '.github/workflows/agent140-fixed-top-fans.yml'
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        M: [3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u problems/awan-sumset-popularity/sims/check_fixed_top_fans140.py ${{ matrix.M }}
