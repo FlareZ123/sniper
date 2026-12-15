@@ -144,6 +144,14 @@ theorem run_deficit_four_point_link_lower (d newPoints : Nat)
 #print axioms run_deficit_four_point_link_lower
 #print axioms separator_defect_future_high_lower
 #print axioms separator_defect_future_low_lower
+
+/-- The separator defect also bounds the total number of low links in a
+    22-link chain: each high run needs at least one high link. -/
+theorem low_link_count_le_twelve (L R : Nat) (hL : L <= 22)
+    (hsep : L + 1 - R <= 3) (hruns : R <= 22 - L) :
+    L <= 12 := by omega
+
+#print axioms low_link_count_le_twelve
 #print axioms cut21
 #print axioms cut22
 #print axioms two_link_interval
