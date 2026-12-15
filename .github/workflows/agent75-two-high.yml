@@ -2,6 +2,11 @@ name: Agent75 two-high-gap kernel certificate
 on:
   push:
     branches: ["ci/agent75"]
+    paths:
+      - ".github/workflows/agent75-two-high.yml"
+      - ".github/actions/setup-pinned-lean/**"
+      - "problems/bernardini-even-gap-multiplicity-monotonicity/sims/TwoHighCertificate.lean"
+      - "problems/bernardini-even-gap-multiplicity-monotonicity/sims/two_high_certificate_agent75.py"
 permissions:
   contents: read
 jobs:
@@ -10,12 +15,19 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: python3 problems/bernardini-even-gap-multiplicity-monotonicity/sims/two_high_certificate_agent75.py --max-M 25 --group-max 35
-      - name: Install Lean 4.36.0-rc2
-        run: |
-          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Kernel check finite certificate
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/bernardini-even-gap-multiplicity-monotonicity/sims
+      - run: |
+          test "$(git hash-object problems/bernardini-even-gap-multiplicity-monotonicity/sims/TwoHighCertificate.lean)" = 78a7e58de8ab35023042967dbe6979921130d2c1
+          test "$(git hash-object problems/bernardini-even-gap-multiplicity-monotonicity/sims/two_high_certificate_agent75.py)" = 326ef85b373a9679a814e551a705a47bb84ad81f
+          python3 problems/bernardini-even-gap-multiplicity-monotonicity/sims/two_high_certificate_agent75.py --max-M 25 --group-max 35
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel check and replay
+        working-directory: problems/bernardini-even-gap-multiplicity-monotonicity/sims
         run: |
           lean --version
-          lean problems/bernardini-even-gap-multiplicity-monotonicity/sims/TwoHighCertificate.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o TwoHighCertificate.olean TwoHighCertificate.lean
+          LEAN_PATH="$PWD" leanchecker --verbose TwoHighCertificate
