@@ -4,7 +4,7 @@
 
 ## Exact scope
 
-This is the Q=9 two-double slice of the all-heavy M=309, no-rescue, C=5, restored active-star branch in Director issue [#5356](https://github.com/FlareZ123/sniper/issues/5356). It inherits the restoration, support-census, and rank-state hypotheses used by the earlier C6–C8 reductions. It does not resolve the other C5 Q=7/Q=8 cases or the other Q=9 partition types.
+This is the Q=9 two-double slice of the all-heavy M=309, no-rescue, C=5, restored active-star branch in Director issue [#5356](https://github.com/FlareZ123/sniper/issues/5356). The support census and C5 partition classification are inherited from Agent147 and Agent76: the 12-support Q=9 slice and its unique (2,2) partition shape were already identified there. This investigation does not claim that discovery; it advances the next step by extending the physical-row rank-first matcher so that the two groups are represented separately. It inherits the restoration, support-census, and rank-state hypotheses used by the earlier C6–C8 reductions and does not resolve the other C5 Q=7/Q=8 cases or the other Q=9 partition types.
 
 Rebuilding the canonical M=309 support census gives 1,479 support families. Exactly 12 supports satisfy the target slice:
 1382, 1385, 1395, 1401, 1402, 1407, 1412, 1417, 1418, 1442, 1455, 1456.
@@ -60,4 +60,4 @@ For w=0, the baseline cost sum is 4: D=1 gives one allocation, while D=0 leaves 
 - Latest exact workflow run at this checkpoint: [49663395275](https://github.com/FlareZ123/sniper/actions/runs/49663395275), head SHA ba53fe8289d350f009c8747db0d049fa5fac48c4, still queued. No remote compile, Lean, or rank-matcher result is claimed until that run completes.
 - The matcher uses a 2,000,000-node limit per allocation. EXCLUDE means the exact rank-first necessary-condition search found no compatible row selection; PASS means a relaxation survivor, not a literal magma witness; UNKNOWN means the node limit prevented a conclusion. All 144 allocations must be classified before this slice can be called excluded.
 
-The inherited Lean file is checked in CI as a prerequisite; it formalizes the C5 tight-row deficit inequalities but is not a new theorem from this investigation. The original issue remains open and no solution count changes.
+Agent76's C5 restoration-cost and nine-shape partition classification, together with Agent147's support census, are upstream inputs rather than new claims here. The inherited Agent147 Lean file is checked in this workflow as a prerequisite; it formalizes the C5 tight-row deficit inequalities but is not a new theorem from this investigation. The original issue remains open and no solution count changes.
