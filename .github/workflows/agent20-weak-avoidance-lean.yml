@@ -1,0 +1,30 @@
+name: Agent 20 weak avoidance quantitative Lean replay
+on:
+  push:
+    branches: [ci/agent20]
+    paths:
+      - '.github/workflows/agent20-weak-avoidance-lean.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/sparse-grouping-ternary/sims/WeakAvoidance.lean'
+permissions:
+  contents: read
+jobs:
+  universal-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/sparse-grouping-ternary/sims/WeakAvoidance.lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict universal lower bound and kernel replay
+        working-directory: problems/sparse-grouping-ternary/sims
+        run: |
+          set -euo pipefail
+          test "$(git hash-object WeakAvoidance.lean)" = ef00d7520dcf79ecef2c73893a4244be689df355
+          lean --trust=0 --error=hasSorry -o WeakAvoidance.olean WeakAvoidance.lean
+          LEAN_PATH="$PWD" leanchecker --verbose WeakAvoidance
