@@ -1,0 +1,38 @@
+name: Agent 39 uniform odd layer Lean algebra
+on:
+  push:
+    branches: [ci/agent39]
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/OddLayer39.lean'
+      - '.github/workflows/agent39-odd-layer-lean.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/wang-sun-circular-restricted-sumsets/sims
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Checkout $(git rev-parse HEAD)"
+          git hash-object 'problems/wang-sun-circular-restricted-sumsets/sims/OddLayer39.lean'
+          lean --version
+          ! grep -nE '\b(sorry|admit|native_decide|axiom)\b' 'problems/wang-sun-circular-restricted-sumsets/sims/OddLayer39.lean'
+          lean --trust=0 'problems/wang-sun-circular-restricted-sumsets/sims/OddLayer39.lean' | tee "$RUNNER_TEMP/OddLayer39.log"
+          ! grep -iE 'sorryAx|ofReduceBool|implemented_by' "$RUNNER_TEMP/OddLayer39.log"
