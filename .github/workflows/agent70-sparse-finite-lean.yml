@@ -1,4 +1,4 @@
-name: Agent70 end-to-end finite sparse grouping lower bound
+name: Agent70 end-to-end finite lower bound and exact shallow feasibility
 on:
   push:
     branches: [ci/agent70]
@@ -28,6 +28,7 @@ jobs:
             problems/sparse-grouping-ternary/sims/SparseMoment70.lean
             problems/sparse-grouping-ternary/sims/SparseCount70.lean
             problems/sparse-grouping-ternary/sims/SparseFinite70.lean
+            problems/sparse-grouping-ternary/sims/SparseShallow70.lean
       - uses: ./.github/actions/setup-pinned-lean
       - name: Strict compile and independent kernel replay of entire literal proof
         working-directory: problems/sparse-grouping-ternary/sims
@@ -61,3 +62,6 @@ jobs:
           test "$(git hash-object SparseFinite70.lean)" = 675d13a2dc88b6b5498b95895a095326cb4dcc58
           lean --trust=0 -DwarningAsError=true --error=hasSorry -o SparseFinite70.olean SparseFinite70.lean
           leanchecker --verbose SparseFinite70
+          test "$(git hash-object SparseShallow70.lean)" = c5996fda99b11027e0107c548efd9249d13ef4bd
+          lean --trust=0 -DwarningAsError=true --error=hasSorry -o SparseShallow70.olean SparseShallow70.lean
+          leanchecker --verbose SparseShallow70
