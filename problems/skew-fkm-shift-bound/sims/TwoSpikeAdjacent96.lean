@@ -35,11 +35,37 @@ def closedMixed (p s q a b : Nat) : Nat :=
 def closedCoefficient (p s q r : Nat) : Int :=
   signed (q - 1) (closedMixed p s q r (q - r - 1) : Int)
 
+def endpointReducedCoefficient (p s q : Nat) : Int :=
+  signed (q - 2)
+    ((scaledD p s q 0 (q - 2) : Int) -
+      (scaledD p s q 0 (q - 1) : Int))
+
+def endpointClosedMixed (p s q : Nat) : Nat :=
+  let n := p + s + q + 1
+  let P := p + s
+  let separate := (fact n / (fact (p + 1) * fact (s + q))) *
+    (s * fact (q - 1))
+  let joined := (fact n / fact n) * (P * fact q)
+  separate - joined
+
 theorem exact_mixed_difference_upto_8 :
     ∀ p ∈ List.range 8, ∀ s ∈ List.range 8,
       ∀ q ∈ List.range 8, ∀ r ∈ List.range q,
         reducedCoefficient (p + 1) (s + 1) (q + 3) (r + 1) =
           closedCoefficient (p + 1) (s + 1) (q + 3) (r + 1) := by
+  native_decide
+
+theorem endpoint_exact_upto_8 :
+    ∀ p ∈ List.range 8, ∀ s ∈ List.range 8,
+      ∀ q ∈ List.range 8,
+        endpointReducedCoefficient (p + 1) (s + 1) (q + 3) =
+          signed (q + 1) (endpointClosedMixed (p + 1) (s + 1) (q + 3) : Int) := by
+  native_decide
+
+theorem endpoint_positive_upto_12 :
+    ∀ p ∈ List.range 12, ∀ s ∈ List.range 12,
+      ∀ q ∈ List.range 12,
+        0 < endpointClosedMixed (p + 1) (s + 1) (q + 3) := by
   native_decide
 
 theorem mixed_difference_positive_upto_12 :
