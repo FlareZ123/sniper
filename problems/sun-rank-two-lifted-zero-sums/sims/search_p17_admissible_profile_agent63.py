@@ -1,3 +1,4 @@
+# Deterministic certificate extractor for the locally admissible p=17 profile.
 from itertools import combinations
 P=17
 X=[
