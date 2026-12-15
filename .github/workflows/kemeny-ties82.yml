@@ -1,0 +1,20 @@
+name: Agent82 Kemeny no-tie certificate
+on:
+  push:
+    branches: [ci/agent82]
+    paths:
+      - '.github/workflows/kemeny-ties82.yml'
+      - 'problems/kemeny-edge-derivative-extrema/sims/kemeny_tie_runge82.py'
+      - 'problems/kemeny-edge-derivative-extrema/sims/kemeny_tie_sieve82.cpp'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/kemeny-edge-derivative-extrema/sims/kemeny_tie_runge82.py
+      - run: |
+          g++ -std=c++17 -O3 -Wall -Wextra problems/kemeny-edge-derivative-extrema/sims/kemeny_tie_sieve82.cpp -o /tmp/kemeny-tie-sieve
+          /tmp/kemeny-tie-sieve
