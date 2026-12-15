@@ -243,7 +243,7 @@ def signed_price_cuts(rows):
         tariffs[j] = t
         base_caps[j] = low_cap[j] + t
 
-    def low_top(d, count):
+    def low_top(j, d, count):
         return sum(sorted((cert.best[j][e] for e in range(201, 223) if e != d),
                           reverse=True)[:count])
 
@@ -254,7 +254,7 @@ def signed_price_cuts(rows):
             for j, sign in price_indices:
                 actual = sum(cert.W[j][x - 1] for x in points)
                 if d <= 222:
-                    cap = tariffs[j] + actual + low_top(d, 3 if k == 9 else 4)
+                    cap = tariffs[j] + actual + low_top(j, d, 3 if k == 9 else 4)
                 elif d in forced_band:
                     cap = base_caps[j] - cert.best[j][d] + actual
                 else:
@@ -277,7 +277,7 @@ def signed_price_cuts(rows):
             good = True
             for j, sign in price_indices:
                 if d <= 222:
-                    cap = tariffs[j] + low_top(d, 4)
+                    cap = tariffs[j] + low_top(j, d, 4)
                 else:
                     eps = sign * cert.S if d >= 501 else 0
                     tariff = max(0, cert.best[j][d] + eps)
