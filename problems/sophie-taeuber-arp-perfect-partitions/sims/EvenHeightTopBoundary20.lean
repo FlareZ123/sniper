@@ -65,3 +65,41 @@ theorem row_area_interpolation_scaled
         - (c1 - c0)^2 - (d1 - d0)^2) := by
   rw [hk0, hk1]
   grind
+
+
+/-- The quadratic weight t(1-t) is at least 3/16 on [1/4,3/4]. -/
+theorem near_midpoint_weight_lower_bound (p q : Int)
+    (hq : 0 < q) (hlo : q <= 4 * p) (hhi : 4 * p <= 3 * q) :
+    3 * q^2 <= 16 * p * (q - p) := by
+  have h1 : 0 <= 4 * p - q := by omega
+  have h2 : 0 <= 3 * q - 4 * p := by omega
+  have hprod : 0 <= (4 * p - q) * (3 * q - 4 * p) := mul_nonneg h1 h2
+  nlinarith
+
+/--
+A cap-matched interpolation in [1/4,3/4] cannot keep the bottom row in
+[A,A+D] once its midpoint commutator is at least 4A/H^2 and A/H^2>4D/3.
+All denominators are cleared; Q0,Q1,Q are integer-scaled area numerators.
+-/
+theorem near_midpoint_interpolation_below_band
+    (A D H p q Q0 Q1 w Q : Int)
+    (hq : 0 < q)
+    (hlo : q <= 4 * p)
+    (hhi : 4 * p <= 3 * q)
+    (hA : 0 < A)
+    (hD : 0 <= D)
+    (hH : 0 < H)
+    (hW : 4 * A <= H^2 * w)
+    (hQ0 : Q0 <= A + D)
+    (hQ1 : Q1 <= A + D)
+    (hinterp : q^2 * Q = q * (q - p) * Q0 + q * p * Q1 - p * (q - p) * w)
+    (hlarge : 4 * D * H^2 < 3 * A) :
+    H^2 * q^2 * Q < H^2 * q^2 * A := by
+  have hwgt := near_midpoint_weight_lower_bound p q hq hlo hhi
+  have hp0 : 0 <= p := by omega
+  have hqp0 : 0 <= q - p := by omega
+  have hchord : q * (q - p) * Q0 + q * p * Q1 <= q^2 * (A + D) := by
+    nlinarith
+  have hpen : 4 * H^2 * (p * (q - p) * w) >= 3 * q^2 * A := by
+    nlinarith [hwgt, hW]
+  nlinarith [hinterp, hchord, hpen, hlarge]
