@@ -1,0 +1,35 @@
+name: Agent136 wedge polynomial algebra and bridge sieve
+on:
+  push:
+    branches:
+      - ci/agent136
+    paths:
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/HexWedgeAlgebra136.lean'
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/bridge_defect_scc136.cpp'
+      - '.github/workflows/agent136-wedge-algebra-bridge.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/sophie-taeuber-arp-perfect-partitions/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict coefficient algebra and exhaustive bounded-defect bridge sieve
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/sophie-taeuber-arp-perfect-partitions/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true HexWedgeAlgebra136.lean | tee algebra.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool' algebra.log
+          g++ -O3 -std=c++17 -Wall -Wextra bridge_defect_scc136.cpp -o /tmp/bridge_defect_scc136
+          /tmp/bridge_defect_scc136 10 64 150 10000000 21 | tee bridge.log
+          grep -Fx 'RESULT D 10 B 64 primes 21 max 45 aff 12 nodes 8775372 EXHAUSTED' bridge.log
+          echo WEDGE_ALGEBRA_BRIDGE_136_PASS
