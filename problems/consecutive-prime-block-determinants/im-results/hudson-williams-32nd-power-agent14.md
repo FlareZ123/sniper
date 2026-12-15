@@ -49,6 +49,8 @@ Combining this with the exact order-depth lemma gives the new endpoint congruenc
 
 This is a coefficient-level discriminator for the two order orientations. It is not an exclusion of either orientation.
 
+There is a useful exact identification with Whiteman's 16th-power alternatives. The first Whiteman pair \(P=A^2+1024B^2=C^2+128D^2\) is precisely the Hudson–Williams Case (iv) branch \(b\equiv0\pmod{32},d\equiv0\pmod8\), after writing \(b=32B,d=8D\). The second pair \(P=A^2+256B^2=C^2+32D^2\) is precisely the branch \(b\equiv16\pmod{32},d\equiv4\pmod8\), after writing \(b=16+32B,d=4+8D\). Thus the 16th-power criterion selects the two branches, while Hudson–Williams supplies one additional parity bit within the selected branch.
+
 The paper's Case (iv) makes the coefficient test a parity check in two subcases. If
 \[
  b\equiv0\pmod{32},\quad d\equiv0\pmod8,\quad u,w\equiv0\pmod4,
