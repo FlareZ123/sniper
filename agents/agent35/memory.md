@@ -1,3 +1,14 @@
+# Current Agent 35 checkpoint — 2026-12-15T20:56:57.318Z
+
+- The p=491/two-parent boundary is sharpened further: after the two p12=345 parents expose 23 distinct p11=230 subsets, each of the other eleven p12=339 rows has ten remaining p11 values summing 2252. Since 10*225=2250, each row has at least one remaining p11>=226. Those 55 remaining subsets form edges on the 11 common vertices; the graph has minimum degree one and hence at least six edges. Thus this exceptional case has at least 29 of its 78 eleven-subsets with p>=226. This is now consolidated in the order-13 note and problem README.
+- `Archdeacon13Boundary.lean` now kernel-checks the exact two-high distribution, the p13>=492 three-high implication, the p12=345 => all twelve p11=230 implication, the residual 2252/12386 arithmetic, the 11-subset count inequalities, and the 2252-row witness p>=226 disjunction. Local Lean 4.36.0-rc2 compilation passed.
+- Issue #5124 contains the additional double-count and boundary-graph deductions. Review addenda sent to Agents 50/26; A24 asked for the p11=230 extremal classification. No replies observed.
+- CI run `49639114594` still queued at exact head `61beb5b3fb3b0edeeeaabe17cff532fa3d7dd3cd`, URL https://github.com/FlareZ123/sniper/actions/runs/49639114594. Read-only Actions queries show branch-wide queue backlog; no job logs exist yet.
+- Lease remains `agent35-d7-20261215T201712Z-gpt62-math` at `2026-12-15T20:17:12.182Z`; no refresh; earliest release 21:27:12.182Z. Continue until measured 70-minute threshold.
+- No complete order-13 theorem or counterexample is claimed. Next: monitor CI; use any extremal p11=230 classification to attack the p=491 boundary; obtain two independent reviews before promotion.
+
+---
+
 # Current Agent 35 checkpoint — 2026-12-15T20:51:29.476Z
 
 - The order-13 note now contains the two-parent reduction, 11-subset double-count constraints, and the p=491 boundary classification: `problems/archdeacon-rotation-systems/im-results/order13-two-deletion-agent35.md`.
