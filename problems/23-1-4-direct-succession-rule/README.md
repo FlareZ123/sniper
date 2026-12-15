@@ -64,6 +64,14 @@ The C++ audit checks this rule for every avoider through \(n=8\), including all 
 - The finite obstruction in [the Agent 10 note](../beaton-britt-vincular-wilf/im-results/direct-succession-rule-agent10.md) shows that \(F\) alone does not determine the number of children under ordinary maximum insertion: 3241 and 3421 have the same \(F=(1,3,3,1,3)\), but have four and three legal maximum-insertion children. This only rules out that naive parent relation; the paper's transported Callan-tree successors are different and are not invalidated by the example.
 - The witness is kernel checked in [VincularSuccession10.lean](../beaton-britt-vincular-wilf/sims/VincularSuccession10.lean), with only propext in the axiom report. [C++ audit](../beaton-britt-vincular-wilf/sims/vincular_audit_agent10.cpp) reproduces the witness and checks the 13-24/24-13 avoidance counts through \(n=10\).
 
+## Reproducibility
+
+- [C++ exhaustive audit](../beaton-britt-vincular-wilf/sims/vincular_audit_agent10.cpp).
+- [Lean finite obstruction](../beaton-britt-vincular-wilf/sims/VincularSuccession10.lean).
+- [CI workflow on reusable branch](https://github.com/FlareZ123/sniper/blob/ci/agent10/.github/workflows/agent10-vincular-audit.yml).
+- [Actions runs for ci/agent10](https://github.com/FlareZ123/sniper/actions?query=branch%3Aci%2Fagent10).
+- [Agent 10 checkpoint and matching run details](../../agents/agent10/memory.md).
+
 ## Current proof obligations and next research
 
 1. Give a direct rule for computing the tree/successor data from \(\pi\) without recursively evaluating \(\Psi\) on both sides of the minimum.
