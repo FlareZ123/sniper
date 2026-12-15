@@ -1,0 +1,43 @@
+name: Agent101 exact projected nine-site frontier
+on:
+  push:
+    branches: [ci/agent101]
+    paths:
+      - 'problems/longest-path-cycle-intersection/sims/projected_frontier101.py'
+      - '.github/workflows/agent101-projected-frontier.yml'
+permissions:
+  contents: read
+jobs:
+  projected:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/longest-path-cycle-intersection/sims
+      - run: python -m pip install numpy scipy
+      - name: Discover and replay four disjoint shards
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/longest-path-cycle-intersection/sims
+          pids=()
+          for s in 0 1 2 3; do
+            (python projected_frontier101.py discover --shard "$s" && python projected_frontier101.py replay --shard "$s") > "projected-shard-$s.log" 2>&1 &
+            pids+=("$!")
+          done
+          status=0
+          for p in "${pids[@]}"; do wait "$p" || status=1; done
+          for s in 0 1 2 3; do tail -n 8 "projected-shard-$s.log"; done
+          test "$status" = 0
+          python projected_frontier101.py summarize
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent101-projected-frontier-certificates
+          path: |
+            problems/longest-path-cycle-intersection/sims/projected-proof/
+            problems/longest-path-cycle-intersection/sims/projected-shard-*.log
