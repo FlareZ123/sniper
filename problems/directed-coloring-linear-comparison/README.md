@@ -22,7 +22,8 @@ For every n≥2, let P_n be the n-vertex path and put k=n−1. Then
 \overrightarrow{\mathrm{wcol}}_{n-1}^{+}(P_n)=1,
 \qquad
 \overrightarrow{\mathrm{wcol}}_{n-1}(P_n)
-\geq \left\lceil\log_2(n+1)\right\rceil.
+=\mathrm{wcol}_{n-1}(P_n)
+=\left\lceil\log_2(n+1)\right\rceil.
 \]
 Thus no function g:ℕ→ℕ, even an arbitrary finite-valued function, can bound the two-sided directed weak parameter in terms of the one-sided graph parameter for all G,k. This disproves the joint assertion of Problem 3.5 and its weak factor-two inequality (already on P_4).
 
