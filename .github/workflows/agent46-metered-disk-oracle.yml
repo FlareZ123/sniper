@@ -1,0 +1,37 @@
+name: Agent46 disk-backed score storage oracle
+on:
+  push:
+    branches: [ci/agent46]
+    paths:
+      - '.github/workflows/agent46-metered-disk-oracle.yml'
+      - 'problems/metered-permutation-invariance/sims/make_disk_finite_agent46.py'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          cd problems/metered-permutation-invariance/sims/
+          python make_disk_finite_agent46.py . /tmp/diskproof
+          cd /tmp/diskproof
+          g++ -O2 -std=c++17 -fopenmp -DORACLE -DDISK_SCORES -DDISK_THRESHOLD=1 parking_exact_mass_agent46.cpp -o disk_oracle
+          g++ -O2 -std=c++17 -fopenmp -DORACLE -DDISK_SCORES -DDISK_THRESHOLD=1 parking_two_step_saturated_agent46.cpp -o stream_oracle
+          export OMP_NUM_THREADS=2
+          for s in 1 -1; do
+            ./disk_oracle 8 4 5 2 1 "$s" 0 4 1
+            ./stream_oracle 8 4 5 2 1 "$s" 0 4 1
+          done
+          g++ -O3 -std=c++17 -fopenmp parking_exact_mass_finite_agent46.cpp -o finite_ram
+          g++ -O3 -std=c++17 -fopenmp -DDISK_SCORES -DDISK_THRESHOLD=1 parking_exact_mass_finite_agent46.cpp -o finite_disk
+          for s in 1 -1; do
+            ./finite_ram 8 4 5 2 1 "$s" 8 4 1 > /tmp/ram-$s
+            ./finite_disk 8 4 5 2 1 "$s" 8 4 1 > /tmp/disk-$s
+            diff -u /tmp/ram-$s /tmp/disk-$s
+          done
