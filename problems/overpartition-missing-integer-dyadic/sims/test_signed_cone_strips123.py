@@ -69,7 +69,7 @@ def check_local_identity():
 
 def main():
     check_local_identity()
-    for m in range(3, 19):
+    for m in range(3, 23):
         literal = literal_signed_count(m)
         reduced = divisor_strip_count(m)
         assert literal % 2 == reduced % 2, (m, literal, reduced)
