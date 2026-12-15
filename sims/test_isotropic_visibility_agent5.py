@@ -6,6 +6,7 @@ finite-range scaling geometry, and the blocking rectangle. They do not
 replace the analytic probability proof or the explicit visible-area theorem.
 """
 from fractions import Fraction as F
+from math import comb
 
 
 def test_radial_triangular_spectral_normalization():
@@ -104,7 +105,7 @@ def test_finite_range_kernel_support_geometry():
     tests = [
         test_radial_triangular_spectral_normalization,
         test_two_time_covariance_determinant_identity,
-        test_second_difference_spectral_multiplier,\n        test_general_two_increment_rank_polynomial,\n        test_finite_range_kernel_support_geometry,\n        test_rescaled_dependence_range_shrinks,
+        test_second_difference_spectral_multiplier,\n        test_general_two_increment_rank_polynomial,\n        test_finite_range_kernel_support_geometry,\n        test_rescaled_dependence_range_shrinks,\n        test_explicit_one_dimensional_bump_integrals,
         test_blocking_rectangle_is_open_and_nonempty,
     ]
     for test in tests:
