@@ -30,6 +30,10 @@ jobs:
           test "$(git hash-object problems/hartle-krapivsky-joint-count-local-clt/sims/check_full_profile98.py)" = 79678e49f4d03d9a3c96009f79f6cefce75d9ea0
           test "$(git hash-object problems/hartle-krapivsky-joint-count-local-clt/formal/FullProfile98.lean)" = 47d8bc6074e8d986c796395c6682baf25f8f1424
           python3 -B problems/hartle-krapivsky-joint-count-local-clt/sims/check_full_profile98.py
+          test "$(git hash-object problems/hartle-krapivsky-joint-count-local-clt/im-results/sharp-profile-topologies-agent98.md)" = 9cda2ecd948a9db658a0f05e6762dde40d5ad191
+          test "$(git hash-object problems/hartle-krapivsky-joint-count-local-clt/sims/check_covariance98.py)" = 1ba62b83a47d335701c4f7397259874185ffd393
+          test "$(git hash-object problems/hartle-krapivsky-joint-count-local-clt/formal/SharpProfile98.lean)" = de6ca983e268f466ab8e79539cdd93edacef5b73
+          python3 -B problems/hartle-krapivsky-joint-count-local-clt/sims/check_covariance98.py
       - name: Install pinned official Lean distribution
         run: |
           set -euo pipefail
@@ -46,3 +50,6 @@ jobs:
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/hartle-krapivsky-joint-count-local-clt/formal/FullProfile98.lean | tee "$RUNNER_TEMP/fullprofile98.log"
           test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$RUNNER_TEMP/fullprofile98.log")" -eq 3
           ! grep -Eq 'sorryAx|ofReduceBool|admit' "$RUNNER_TEMP/fullprofile98.log"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/hartle-krapivsky-joint-count-local-clt/formal/SharpProfile98.lean | tee "$RUNNER_TEMP/sharpprofile98.log"
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$RUNNER_TEMP/sharpprofile98.log")" -eq 5
+          ! grep -Eq 'sorryAx|ofReduceBool|admit' "$RUNNER_TEMP/sharpprofile98.log"
