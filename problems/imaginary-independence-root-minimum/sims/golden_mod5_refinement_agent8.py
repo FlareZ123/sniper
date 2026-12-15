@@ -210,6 +210,31 @@ def weighted_filter_at_t(q, t):
     lower_odd = least_crt_at_least(raw_odd, residue_odd, p, h*t, t**3)
     return (p, residue_even, residue_odd, raw_even, raw_odd, lower_even, lower_odd)
 
+
+def coefficient_level_constraints(q):
+    """Coefficient identities forced by P_H=(x^4+3x^2+1)R, deg R<=8."""
+    if q == 7:
+        c4_min, expected_even_shore, expected_odd_shore = 9, 366, -58
+    elif q == 8:
+        c4_min, expected_even_shore, expected_odd_shore = 19, 346, -44
+    else:
+        raise ValueError(q)
+    shore = lambda k: comb(12, k) + comb(q, k)
+    even_shore = shore(4) - 3*shore(6) + 8*shore(8) - 21*shore(10) + 55*shore(12)
+    odd_shore = shore(5) - 3*shore(7) + 8*shore(9) - 21*shore(11)
+    assert even_shore == expected_even_shore
+    assert odd_shore == expected_odd_shore
+    even_mixed_rhs = 1 - even_shore
+    odd_mixed_rhs = 23 - odd_shore
+    combo_lower = (c4_min - even_mixed_rhs + 2) // 3
+    return {
+        "shore_even": even_shore,
+        "shore_odd": odd_shore,
+        "mixed_even_rhs": even_mixed_rhs,
+        "mixed_odd_rhs": odd_mixed_rhs,
+        "m6_plus_7m10_lower": combo_lower,
+    }
+
 def main():
     q7_max, q7_witness = max_degree_sequence_c4_upper(8, 7)
     q8_max, q8_witness = max_degree_sequence_c4_upper(13, 8)
@@ -272,6 +297,16 @@ def main():
             actual = weighted_filter_at_t(q, t)
             assert actual == expected, (q, t, actual, expected)
             print(f"q={q}, t={t}, p={actual[0]} weighted filter: even>={actual[5]}, odd>={actual[6]}")
+    coefficient_expected = {
+        7: (366, -58, -365, 81, 125),
+        8: (346, -44, -345, 67, 122),
+    }
+    for q, expected in coefficient_expected.items():
+        result = coefficient_level_constraints(q)
+        actual = (result["shore_even"], result["shore_odd"], result["mixed_even_rhs"],
+                  result["mixed_odd_rhs"], result["m6_plus_7m10_lower"])
+        assert actual == expected, (q, actual, expected)
+        print(f"q={q} quotient coefficient constraints: {result}")
     print("PASS")
 
 
