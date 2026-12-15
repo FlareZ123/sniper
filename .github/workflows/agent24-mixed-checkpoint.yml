@@ -1,4 +1,4 @@
-name: Agent24 guarded mixed-arrangement checkpoint
+name: Agent24 guarded combined metric checkpoint
 on:
   push:
     branches: [ci/agent24]
@@ -21,7 +21,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '9264a2a464a4aab8092e5be6f7f63f62d8cd36dc'
+          PREPARED: '5bc449500f2a44944678261bed990a466e7662e3'
           AGENT: agent24
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: agent24-d9-2026-12-15T052521507Z-f6ca
