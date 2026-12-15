@@ -93,3 +93,29 @@ Consequently c,D,L,b,bC and its reflection are impossible, leaving only **two or
     cD,cL,L,C,b
     cD,cL,L,b,bC
 and their reflections. Both require S to have the cD followed by cL handoff. The central C+L+D and distinct-W branches also remain open. No original-problem count change.
+
+
+## 7. Eliminate the cL handoff, completing the exterior placement
+
+The two remaining patterns both require the directed link cL -> L-singleton. In fact no such handoff is possible, even without the small-Z bound.
+
+Use S's parameters U',p',q', kappa'=2U'^2/(1+U'^2) in the original frame. The d-singleton retains W and contacts R on c, so the one-tie lower bound of Section 1 applied after reflection gives p'>1/10. Also U'^2>5/2, so kappa'>10/7. Thus kappa' p'>1/7.
+
+At the cL double write a,v,z for the half-tangents at the respective corners (c,L),(c,G),(L,G). Along L the outgoing link decreases D_L to the singleton, as proved in the exterior path reduction. Its starting D_L>4 by pair comparison with the stable singleton, and the invariant fixed-base angle order requires z>a. In particular z>1 and 0<a<1 because a z<1. With z=(1-av)/(a+v), the inequality D_L=(1+a^2)(1+z^2)>4 implies exactly
+
+(1-a^2)^2 - 8av - (1-a^2)(a^2+3)v^2 > 0.
+
+Hence v<(1-a^2)^2/(8a). On base c, the weighted contact height corresponding to the L face, from fixed-base one-sided stationarity, is H_*=2v a^2/(1+a^2). This is a convex combination of h_c-n_c dot Z' and h_c-n_c dot Z: the active face is the segment [Z',Z] on L. In particular it lies between the endpoint heights, without requiring the weighted contact to be an endpoint. By S's peak extouch formula, the c-height of its far extouch F_S on d is kappa'p'. Along the boundary from F_S to Z' on d and from Z' to Z on L, this height is nondecreasing: each tangent e_theta has -n_c dot e_theta=sin(theta-c)>0 for theta=d,L, because c<d<L<c+pi (the latter strict inequality is the cL triangle's adjacent gap condition). Both endpoint heights on L are therefore at least kappa'p'. It follows that
+
+H_* >= kappa'p' > 1/7.
+
+On the other hand the high-D_L inequality above gives
+
+H_* < a(1-a^2)^2/[4(1+a^2)]
+     <= a(1-a^2)/4
+     = a(1-a)(1+a)/4
+     <= (1+a)/16 < 1/8.
+
+The penultimate inequality uses a(1-a)<=1/4. This contradicts H_*>1/7.
+
+Consequently neither remaining pattern is possible. Together with the unextended-case exclusion, the eight-pattern reduction and Sections 4--6, this **excludes the entire common-W exterior-gap placement** (including its reflection), conditional on the cited geometric lemmas, A6's prior overlap certificate, and the exact small-Z interval bound. The latter was fully checked locally against a transcription of the pinned arithmetic primitives and has a queued independent upstream-dependency CI replay; the combined argument has not yet been independently reviewed. There is no claim of a complete heptagon solution: central C+L+D and the distinct-W branch remain open. No original-problem count change.
