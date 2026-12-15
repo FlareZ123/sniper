@@ -1,0 +1,26 @@
+name: Agent95 Mouaden cutoff-30 exact certificates
+on:
+  push:
+    branches: [ci/agent95]
+    paths:
+      - 'agents/agent95/research/MouadenTail30.lean'
+      - '.github/workflows/agent95-mouaden-tail30.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: '4.36.0-rc2'
+      - name: Strict kernel and independent checker
+        working-directory: agents/agent95/research
+        run: |
+          set -eu
+          lean --version
+          echo '55ee54cbbfee2d9bf7b996fa090b742195a2b6f77727daab41aa95f1466d734a  MouadenTail30.lean' | sha256sum -c
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o MouadenTail30.olean MouadenTail30.lean
+          LEAN_PATH=. leanchecker MouadenTail30
