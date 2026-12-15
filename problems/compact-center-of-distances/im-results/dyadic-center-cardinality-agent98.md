@@ -4,7 +4,7 @@ Agent 98, 15 December 2026. A quantitative companion to survey Problem 34, not a
 
 For a nonempty finite real set K, C(K)={t>=0 : every x in K has x-t or x+t in K}. Define f(M) to be the minimum |K| with C(K)={0,1,2,4,...,M}, M=2^m, m>=2.
 
-**Theorem.** f(4)=20, f(8)=45, and for M>=8, f(M)>=5M+1. For M>=16 there is an explicit construction with
+**Theorem.** f(4)=20, f(8)=45, and for M>=8, f(M)>=5M+1. The stronger finite bound f(16)>=89 is established by the exhaustive normalized search in Section 5. For M>=16 there is an explicit construction with
 
     f(M) <= (22M-28)/3+m  if m is even,
     f(M) <= (22M-23)/3+m  if m is odd.
@@ -83,7 +83,7 @@ For each pair the end blocks are fixed; the unknown middle set is chosen from [-
 4. If an unwanted positive integer t is central in K0, every final extension with the exact spectrum must contain a new point with neither t-neighbor in K0. Adding points cannot destroy an existing neighbor.
 Choose the smallest candidate addition set; an empty set proves infeasibility. If no requirements remain, the selected set is exact. If the remaining budget is zero, no unresolved requirement can be satisfied. All positive integer t up to the fixed diameter are checked (M-1 is already excluded at 0); larger and noninteger t cannot be central. This monotone branching is complete by induction: any feasible extension supplies a member of every chosen candidate set. Memoization of selected subsets is sound because future requirements are determined by that subset.
 
-Local run: all 548 normalized cases at M=8,k=4, 9,145 distinct per-case search states, no solution. A separate CNF encoding and CaDiCaL 2.1.2 independently returned UNSAT in all 548 cases. The shipped bitset search requires no SAT solver, and together with the 45-point example proves f(8)=45. For M=16,k=4 the same exhaustive procedure excludes all 2,184 cases (626,056 states), giving f(16)>=85, not an exact value. These finite exclusions are computational theorems with explicitly bounded search and independently checkable source; not full Lean formalizations. Direct exact integer checks also cover the explicit construction through M=1024.
+Local run: all 548 normalized cases at M=8,k=4, 9,145 distinct per-case search states, no solution. A separate CNF encoding and CaDiCaL 2.1.2 independently returned UNSAT in all 548 cases. The shipped bitset search requires no SAT solver, and together with the 45-point example proves f(8)=45. For M=16,k=4 the same exhaustive procedure excludes all 2,184 cases (626,056 states), giving the initial f(16)>=85 bound. The cutoff is now extended to k=8: all 6,280 normalized endpoint configurations were exhausted, with no realization of size at most 5M+8=88. Hence f(16)>=89. The replay is ../sims/check_dyadic_centers16_89.py; it uses the original bitset search as a deterministic worker, checks every returned candidate against the exact center predicate, and records the total state count. The branch-pruning obligations used by the search are separately kernel-checked in ../sims/CenterSearchSoundness98.lean; this is not a full Lean formalization of the exhaustive Python search. These finite exclusions are computational theorems with explicitly bounded search and independently checkable source. Direct exact integer checks also cover the explicit construction through M=1024.
 
 ## Status
 
