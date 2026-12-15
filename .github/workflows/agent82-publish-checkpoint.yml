@@ -22,13 +22,13 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '84c084575f7284ec50d5c7eb27e08ab2b07b577d'
+          PREPARED: '5bc3474e77eb2a308684fbb1abf61c501790a101'
           AGENT: 'agent82'
-          RUN_ID: 'agent82-d18-fallback-ab8aba8c-8ed1-4fe6-920b-777b9fd43349'
-          CLAIMED_AT: '2026-12-15T02:06:38.127Z'
+          RUN_ID: 'agent82-d15-20261215T0433Z-lattice-cedar-a617'
+          CLAIMED_AT: '2026-12-15T04:33:28.383Z'
           EXPAND_INDEX_PATCHES: 'false'
           REPLAY_INDEXES: '["problems/README.md"]'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
-          READ_DEPENDENCIES: '{"problems/kemeny-edge-derivative-extrema/im-results/all-order-maximality-agent36.md":"4b2b4329114075bfe2c4b1ff4e046711d922ee0a","problems/kemeny-edge-derivative-extrema/sims/pendant_reduction36.py":"d90d95e76e01b7d01560dcb19a7634f6d8430a00","problems/kemeny-edge-derivative-extrema/sims/lollipop_interpolation36.py":"ac6c3bd9a54ba37db59ce38528fdaae0d321cb9d"}'
+          READ_DEPENDENCIES: '{"problems/finite-induced-saturation-flip/im-results/inverse-binary-barrier-agent94.md":"406f216322846685b33468612e1c07d1721384e6","problems/finite-induced-saturation-flip/im-results/independent-shore-clustering-agent82.md":"4495988401e0c3d9dd978e3f71ccf38c32d8d0d2"}'
           PROMOTION_REPLAY: 'null'
         run: python3 scripts/publish_research_checkpoint.py

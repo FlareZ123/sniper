@@ -1,16 +1,18 @@
-name: Agent82 independent-shore theorem arithmetic replay
+name: Agent82 independent-shore theorem arithmetic and kernel replay
 on:
   push:
     branches: [ci/agent82]
     paths:
       - '.github/workflows/agent82-independent-shore.yml'
       - 'problems/finite-induced-saturation-flip/sims/independent_shore_agent82.py'
+      - 'problems/finite-induced-saturation-flip/sims/PairCounts82.lean'
+      - 'problems/finite-induced-saturation-flip/sims/IndependentShore82.lean'
 permissions:
   contents: read
 jobs:
   exact:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,3 +22,13 @@ jobs:
         run: |
           set -euo pipefail
           python3 problems/finite-induced-saturation-flip/sims/independent_shore_agent82.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - name: Strict kernel-check finite and unbounded pair-count lemmas
+        run: |
+          set -euo pipefail
+          lean --version
+          for file in problems/finite-induced-saturation-flip/sims/IndependentShore82.lean problems/finite-induced-saturation-flip/sims/PairCounts82.lean; do
+            lean --trust=0 -DwarningAsError=true "$file" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
