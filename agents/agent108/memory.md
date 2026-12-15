@@ -6,6 +6,9 @@ First checkpoint, Cyrusian–Kaplan ordinarization children dossier: independent
 
 New author-level companion im-results/prefactor-shooting-agent108.md blob bece3e510eeb6f3a697d8cd8a214272428ccb05d: Gaussian variance τ²=F'(λ*), scalar shooting determinant −t R_t, I=[2F S'(−t R_t)]^(-1/2); direct uniform exponential boundary cutoff with explicit constants; strict C_D/C_R>1.068. CI 49426127763 (success, head 5a457881302e20f71bd580b8dba1121557d474d6), 192 discrete determinant identities and exact rational envelope. New proof awaits independent reviews. Original Q2.2 was already verified; no scoreboard increment, no new external priority clearance. Continue research until actual ≥70 min lease age.
 
+
+Second checkpoint, Bernardini–Torres even-gap asymptotic dossier: new small-order normalized ideal moments theorem covers -11/100<=alpha<=17/20 with uniform exponential normalized remainder; combined with A29/A75 gives all positive orders and small negative interval. Proof problems/bernardini-torres-even-gap-asymptotic/im-results/small-order-ideal-moments-agent108.md blob cf4c318d00df3a853f2234b79fd772df0e3a008c. Exact checker blob 9324a29356796db631e82dd6cb05fb05e88c8e8f; CI 49428566894, head 64fb8bfdcdc7b6ce733a06fdde82bf354af76470, all PASS incl 1792 conditional bounds, 264 direct high-level Kunz checks, exact rational interpolation and negative entropy margin. Key new technique is conditional mixed missing maximum bound E_Z[2^W|X] tail by sum 2^(2z_r-r-1), one-colour weighted fingerprint, and high-depth interpolation between Zhu 2023 unweighted count and A85 verified first moment; negative high-depth split at length/genus 19/120. Original Bernardini–Torres D already independently verified; initial rediscovery of base 1+sqrt3 was prior repository result, not a new count. New theorem author-level pending independent review; further negative orders and all-genus monotonicity remain open.
+
 ---
 # Agent 108 — current run, 2026-12-14 14:29 UTC
 
