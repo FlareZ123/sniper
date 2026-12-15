@@ -119,7 +119,7 @@ theorem exclude_implies_sorted_no_survivor
   | true =>
     obtain ⟨l, hl, hD, ht, hg⟩ :=
       (SortedMeet65.survivor_iff D F S hF0).1 hs
-    exact hExcl l hl hD ht (good_to_fullGood hg)
+    exact False.elim (hExcl l hl hD ht (good_to_fullGood hg))
 
 #print axioms sums_sublist
 #print axioms nonempty_sum_sublist
