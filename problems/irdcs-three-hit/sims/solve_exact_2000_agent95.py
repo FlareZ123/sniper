@@ -3,7 +3,7 @@
 
 The model uses literal full rows only.  It incorporates the frozen dual-budget
 row cuts, the 132 forced moduli, the four nine-hit rows in [201,222], the
-minimum/maximum modulus ratio, and the >=50 high-modulus four-hit rows.
+minimum/maximum modulus ratio, and the exact 93-or-94 high-modulus four-hit rows.
 A SAT assignment is accepted only after literal integer verification.
 UNSAT without an independently checked proof is reported as unverified.
 """
@@ -128,7 +128,7 @@ def load_dual(path, n):
     # Three disjoint mandatory modulus bands contribute independent lower
     # bounds to the exact dual slack budget:
     # (i) four 9-hit rows in [201,222], (ii) one row at each forced modulus
-    # 223..354, and (iii) at least fifty 4-hit rows above 500.
+    # 223..374, and (iii) at least 93 4-hit rows above 500.
     nine_min = {}
     for d in range(201, 223):
         vals = [row_slack(a, d, 9) for a in range(1, d + 1)
@@ -283,7 +283,7 @@ def encode(n, rows, forced, cnf_path):
     for dl in range(201, 220):
         if dl not in use_mod:
             continue
-        for dh in range(550, 667):
+        for dh in range(593, 630):
             if dh in use_mod and 211 * dh >= 555 * dl:
                 y = cnf.new_var()
                 cnf.add(-y, use_mod[dl])
@@ -292,10 +292,10 @@ def encode(n, rows, forced, cnf_path):
                 compatible_pairs.append(y)
     cnf.add(*compatible_pairs)
 
-    # At least 50 selected four-hit rows have modulus >500.  One Boolean per
+    # Exactly 93 or 94 selected four-hit rows have modulus >500.  One Boolean per
     # modulus suffices because the modulus AMO is already enforced.
     high_four = []
-    for d in range(501, 667):
+    for d in range(501, 630):
         xs = high_four_by_mod.get(d, [])
         if not xs:
             continue
