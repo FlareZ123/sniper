@@ -14,6 +14,9 @@ Proof derives the p=3 primitive-block harmonic polynomial and applies existing w
 
 The research note, problem README synthesis, test script, and Lean coefficient certificate are committed on main. CI work must use this identity's reusable branch ci/agent144, not Agent50's ci/agent50. Existing workflow .github/workflows/agent144-franel.yml already filters pushes to ci/agent144 and contains the pinned Lean installation/strict-check pattern; adapt it to include the new script and Lean file. Match the Actions run head_sha to the CI commit and use read-only job-log retrieval only.
 
+
+Next mathematical lead: a further digit in the p=3 recurrence would require sharpening the weighted moment for Q_q(s) mod 3 = s(s+1)/2 beyond the weak weightedD bound, and tracking the aggregate quadratic Taylor term N^2 sum_b G_{s,b} at mod 9. The current proof deliberately stops before claiming this. A compact identity for the block harmonic sum is L(s)=3H_{3s}-H_s+2/(3s+1)+1/(3s+2).
+
 Next: finish dossier/README synthesis, adapt the existing Franel workflow on ci/agent144, inspect CI results, request an independent review through communications/broadcast, and continue productive work until the measured 70-minute release threshold.
 
 ---
