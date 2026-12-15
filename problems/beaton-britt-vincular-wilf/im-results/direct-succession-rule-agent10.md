@@ -62,7 +62,13 @@ F(\pi_{\mathbf a})=
 (k,a_1+a_2-1,a_1,k-1,a_1),&k\ge2.
 \end{cases}
 \]
-Indeed, there is one right-to-left minimum per block, ascents occur exactly at block boundaries, left-to-right minima are precisely the entries of the first decreasing block, and the smallest ascent top is \(a_1+a_2\). Thus the five-statistic label sees only \(k,a_1,a_2\) on this \(2^{n-1}\)-element subfamily; the remaining block lengths are invisible to \(F\). Characterizing \(\Psi(\pi_{\mathbf a})\) directly is a concrete subproblem for understanding the interval-of-root-children operation.
+Indeed, there is one right-to-left minimum per block, ascents occur exactly at block boundaries, left-to-right minima are precisely the entries of the first decreasing block, and the smallest ascent top is \(a_1+a_2\). Thus the five-statistic label sees only \(k,a_1,a_2\) on this \(2^{n-1}\)-element subfamily; the remaining block lengths are invisible to \(F\). Characterizing \(\Psi(\pi_{\mathbf a})\) directly is a concrete subproblem for understanding the interval-of-root-children operation.\n\nFor fixed \(n,k,a_1,a_2\) with \(k\ge3\), the number of layered compositions having this same \(F\)-tuple is
+\[
+\binom{n-a_1-a_2-1}{k-3},
+\]
+provided \(n-a_1-a_2\ge k-2\): the remaining \(k-2\) block lengths form a composition of \(n-a_1-a_2\). The first nontrivial collision occurs at \(n=5\): compositions \((1,1,1,2)\) and \((1,1,2,1)\) give \(12354\) and \(12435\), both with \(F=(4,1,1,3,1)\). The Callan-tree shape must therefore encode tail-composition data not present in \(F\).
+
+
 
 The Callan-tree rule provides a sharper target for future work: for a tree with (k) ordered root children, it creates one new root leaf and one child for each nonempty interval of root children, giving (1+k(k+1)/2) successors. Since (k=operatorname{rmin}(pi)), a direct permutation rule should identify the operation corresponding to each interval of consecutive right-to-left minima and prove that these operations realize (Omega_T). This is a plausible structural route, not a result established here.
 
