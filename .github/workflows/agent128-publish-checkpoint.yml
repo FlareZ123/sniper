@@ -1,4 +1,4 @@
-name: Agent128 guarded pair-sink checkpoint publication
+name: Agent128 guarded terminal-merge checkpoint publication
 on:
   push:
     branches:
@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 1c00456673e8728c113c5310f0ce26bb76c43925
+          ref: 83629f7d7f05189a8d89e07d93507df819b70644
           fetch-depth: 1
           sparse-checkout: |
             /scripts/publish_research_checkpoint.py
@@ -23,7 +23,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '8475f8ee1029e1a3922be67c90a30117edad9a9d'
+          PREPARED: 'ef6a3cf7dc149ce1fdb01ded01acf8307eb078c0'
           AGENT: 'agent128'
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent128-d10-2026-12-15T01:34:39.434Z-finite-proof-review'
