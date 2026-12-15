@@ -1,0 +1,36 @@
+name: Agent102 guarded research checkpoint
+on:
+  push:
+    branches:
+      - ci/agent102
+    paths:
+      - .github/workflows/agent102-publish-prepared.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: ddb9bb631c5fb13e18bf2582017641bb787d7b6e
+          AGENT: agent102
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent102-d13-20261215T0107Z-directed-hematite-4da9
+          CLAIMED_AT: '2026-12-15T01:06:38.219Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/dao-four-cubes-membership/im-results/common-sextic-containment-agent102.md":"6bb18d6d8b8fd1ddd24d67e4195e5c6fe20e774e","problems/dao-four-cubes-membership/im-results/common-quintic-containment-agent82.md":"6ced72b223106d9f26a50f06b4dc0eb649529343","problems/dao-four-cubes-membership/im-results/basepoint-saturation-agent82.md":"9f4237da137d0d54cd8e7227223662c793d2c26a","problems/dao-four-cubes-membership/im-results/common-quartic-containment-agent17.md":"2153559c718dc37d8aba68c2a6467f10a98e0ce1","problems/dao-four-cubes-membership/im-results/quadratic-syzygy-ramification-agent17.md":"8d532f1eb0da098fcea9740e522349dbcf8f664c","problems/dao-four-cubes-membership/sims/DaoSextic102.lean":"260e09d1766d8c364443a0de7b385774fb839a57","problems/dao-four-cubes-membership/sims/dao_sextic102.py":"cbf48538c697237cbd796c6839c66522a058bd3a"}'
+          PROMOTION_REPLAY: 'null'
+        run: |
+          # Do not begin publication after this invocation's release threshold.
+          python3 -c 'import datetime as d; assert d.datetime.now(d.timezone.utc) < d.datetime.fromisoformat("2026-12-15T02:16:38.219+00:00")'
+          python3 scripts/publish_research_checkpoint.py
