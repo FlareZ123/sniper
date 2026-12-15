@@ -1,0 +1,35 @@
+name: Agent71 exact rank-six second independent audit
+on:
+  push:
+    branches: [ci/agent71]
+    paths:
+      - '.github/workflows/agent71-rank-six-review.yml'
+      - 'problems/equal-rank-support-partitions/sims/rank56_closure42.cpp'
+      - 'problems/equal-rank-support-partitions/sims/rank6_witness42.py'
+      - 'problems/equal-rank-support-partitions/sims/rank6_subspace71.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/equal-rank-support-partitions/sims
+          sparse-checkout-cone-mode: false
+      - name: Pinned author replay and independent incidence exclusion
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/equal-rank-support-partitions/sims
+          echo '434c3eb90078021178223674f81783d0a0668fed6f11d48af3431e2f8fb41f67  rank56_closure42.cpp' | sha256sum -c
+          echo '98dcea12393d8ba4ccf70995f8667be90b4483ff5af529706169410818a8f631  rank6_witness42.py' | sha256sum -c
+          echo '1b04c671e11834bb8383de8342476b8674e70284e973550f0a5e63875d2934e5  rank6_subspace71.py' | sha256sum -c
+          c++ -std=c++17 -O3 -Wall -Wextra rank56_closure42.cpp -o /tmp/rank56
+          /tmp/rank56 5 | tee /tmp/rank5.log
+          /tmp/rank56 6 | tee /tmp/rank6.log
+          python3 rank6_witness42.py
+          python3 rank6_subspace71.py
