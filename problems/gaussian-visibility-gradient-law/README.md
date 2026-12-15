@@ -66,3 +66,9 @@ The broad qualitative message that exact visibility can depend on spatial correl
 2. Compare the exact functional with Bourlier's finite-length shadowing functions, the 2024 GPIS/microfacet and discrete-Gaussian-microsurface literature; inspect the Wieacker 1989 full text.
 3. Retrieve primary MathOverflow 508304 metadata to resolve answer-count and priority uncertainty.
 4. Only then decide whether to promote the candidate to internally verified or to a more limited theorem with explicit scope.
+
+### Archived candidate summary from the results index
+
+This was the index’s status at the time, not a new verification or novelty decision.
+
+- [Gaussian visibility gradient-law counterexample](../../results/records/gaussian-visibility-gradient-law.md) — candidate, not verified: the explicit finite-frequency counterexample is mathematically accepted on the current main revision (with the Borel endpoint correction applied); a separate full-rank all-dimensional construction now has one-point gradient law N(0,I_n), including an explicit finite-frequency pair (plus an ergodic asymptotic variant), and is awaiting independent review. External novelty remains on hold; verified solution count unchanged.
