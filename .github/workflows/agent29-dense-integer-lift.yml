@@ -1,0 +1,26 @@
+name: Agent 29 dense integer shift-word lift verification
+
+on:
+  push:
+    branches:
+      - ci/agent29
+    paths:
+      - problems/skew-fkm-shift-bound/sims/digit_word_conductor25.py
+      - problems/skew-fkm-shift-bound/sims/verify_dense_integer_lift_agent29.py
+      - .github/workflows/agent29-dense-integer-lift.yml
+
+permissions:
+  contents: read
+
+jobs:
+  exact-integer-lift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Reproduce signed digit carry and dense determinant identity
+        run: python problems/skew-fkm-shift-bound/sims/digit_word_conductor25.py
+      - name: Independently reconstruct every coefficient from retained words
+        run: python problems/skew-fkm-shift-bound/sims/verify_dense_integer_lift_agent29.py
