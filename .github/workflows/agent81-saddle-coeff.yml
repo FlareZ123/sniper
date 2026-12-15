@@ -1,0 +1,22 @@
+name: Agent81 exact saddle recurrence and diagnostics
+on:
+  push:
+    branches: [ci/agent81]
+    paths:
+      - 'problems/reciprocal-mittag-leffler-cm-boundary/sims/saddle_coeff81.py'
+      - '.github/workflows/agent81-saddle-coeff.yml'
+jobs:
+  saddle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/reciprocal-mittag-leffler-cm-boundary/sims/saddle_coeff81.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install mpmath==1.3.0
+      - run: python problems/reciprocal-mittag-leffler-cm-boundary/sims/saddle_coeff81.py -n 8 --numeric
