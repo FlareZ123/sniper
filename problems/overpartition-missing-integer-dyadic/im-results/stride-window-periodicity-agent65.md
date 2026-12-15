@@ -28,6 +28,20 @@ is exactly the stride-two window
 C(a)=D_{a+1}+D_{a+3}+D_{a+5}+D_{a+7}.
 ]
 
+## Rank-lattice meaning of the 2/1 coefficients
+
+The same 2/1 combination has a useful interpretation directly in A27's rank formula. Regard each admissible pair (D,J) as a configuration with exact order L=h_D·lcm(r_ell:ell∈J) and its A27 weight. Restrict to configurations whose L has no prime factors outside {3,5}. Let W_b^(c) be the cumulative weight of configurations with v_3(L)≤b and v_5(L)≤c, and let R_(b,c) be the exact layer with v_3(L)=b and v_5(L)=c. Then, as an integer identity of finite weighted sums,
+[
+R_{(b,0)}=W_b^{(0)}-W_{b-1}^{(0)},qquad
+R_{(b,1)}=(W_b^{(1)}-W_{b-1}^{(1)})-(W_b^{(0)}-W_{b-1}^{(0)}).
+]
+Consequently
+[
+2R_{(b,0)}+R_{(b,1)}
+=Delta_bigl(W_b^{(0)}+W_b^{(1)}igr).
+]
+After applying A27's congruence and dividing its total by 4, this is exactly the rank-level analogue of D_b=F_b−F_{b−1}. The coefficient 2 on the pure 3-ray and coefficient 1 on the 5·3-ray are therefore a two-cutoff finite-difference operator in the 5-adic rank coordinate, not arbitrary weights. This reformulation is valid for the full rank sum, including all D and all permitted J; it does not discard the complementary two-rank configurations.
+
 ## Eventual cancellation forces an 8-periodic first difference
 
 The windows at a and a+2 overlap in three terms:
