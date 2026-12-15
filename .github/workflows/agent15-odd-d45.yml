@@ -1,0 +1,33 @@
+name: Agent15 odd d4 d5 exact classification
+on:
+  push:
+    branches: [ci/agent15]
+    paths:
+      - '.github/workflows/agent15-odd-d45.yml'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/odd_d45_edge15.py'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/odd_d45_finite15.cpp'
+jobs:
+  exact:
+    strategy:
+      matrix:
+        d: [4, 5]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test "$(git hash-object problems/nested-binomial-hypergraph-log-concavity/sims/odd_d45_edge15.py)" = "cfee6943c9da7799efdf38571404af00d4f19d0d"
+          test "$(git hash-object problems/nested-binomial-hypergraph-log-concavity/sims/odd_d45_finite15.cpp)" = "cbf888ba72dc6943174f107ce16ba6a7bf3d1192"
+          test "$(git hash-object problems/nested-binomial-hypergraph-log-concavity/sims/shifted_d4_cutoff15.py)" = "57e86c9b1c45d94411f0a628394d251398a70124"
+          test "$(git hash-object problems/nested-binomial-hypergraph-log-concavity/sims/shifted_d5_cutoff15.py)" = "9ea76075b11cc81e30738dbd00191b7f12bdafb0"
+      - run: python3 problems/nested-binomial-hypergraph-log-concavity/sims/odd_d45_edge15.py ${{ matrix.d }}
+      - run: sudo apt-get update && sudo apt-get install -y libgmp-dev
+      - run: g++ -O3 -std=c++17 problems/nested-binomial-hypergraph-log-concavity/sims/odd_d45_finite15.cpp -lgmpxx -lgmp -o /tmp/odd_d45
+      - run: |
+          set -o pipefail
+          /tmp/odd_d45 ${{ matrix.d }} | tee /tmp/results
+          grep -Fx "PASS d=${{ matrix.d }} t=3 nonreal=4 sturm" /tmp/results
+          if [ "${{ matrix.d }}" = 4 ]; then
+            grep -Fx 'PASS d=4 grid=125 sturm=1' /tmp/results
+          else
+            grep -Fx 'PASS d=5 grid=253 sturm=1' /tmp/results
+          fi
