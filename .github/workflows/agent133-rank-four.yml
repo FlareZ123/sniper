@@ -1,0 +1,44 @@
+name: Agent133 rank-four fixed alphabet
+on:
+  push:
+    branches:
+      - ci/agent133
+    paths:
+      - 'problems/rank-two-interval-universality/sims/RankFour133.lean.gz.b64'
+      - 'problems/rank-two-interval-universality/sims/rank_four133.py.gz.b64'
+      - '.github/workflows/agent133-rank-four.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/rank-two-interval-universality/sims
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Exact rational interval checks and Lean kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/rank-two-interval-universality/sims
+          test "$(git hash-object RankFour133.lean.gz.b64)" = 4072d9adbb3a823e4827ca938637e1aac6701b24
+          test "$(git hash-object rank_four133.py.gz.b64)" = 626936c537c2087b64330d78f685884ec6b4d7a2
+          base64 -d RankFour133.lean.gz.b64 | gzip -d > "$RUNNER_TEMP/RankFour133.lean"
+          base64 -d rank_four133.py.gz.b64 | gzip -d > "$RUNNER_TEMP/rank_four133.py"
+          cd "$RUNNER_TEMP"
+          echo "0d98f3f3109bd74ef1c4577309954d33e65e964708d2186843507500ef61dc0d  RankFour133.lean" | sha256sum -c
+          echo "35e16d895cd67436d39f514d9e70a5ab567f33df426e121cd5b1d1ae7d6ca68f  rank_four133.py" | sha256sum -c
+          lean --trust=0 -DwarningAsError=true RankFour133.lean | tee lean.log
+          test "$(grep -c 'depends on axioms:' lean.log)" = 19
+          ! grep -E 'sorryAx|Lean.ofReduceBool' lean.log
+          python3 rank_four133.py --ranks 4,5 | tee diagnostic.log
+          grep -F 'RANK_FOUR_133_EXACT_PASS total_interval_checks=442028' diagnostic.log
+          echo RANK_FOUR_133_OK
