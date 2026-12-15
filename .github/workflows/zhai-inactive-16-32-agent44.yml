@@ -1,0 +1,47 @@
+name: Agent 44 Zhai inactive-cost extension h16-h32
+
+on:
+  push:
+    branches:
+      - ci/agent44
+
+permissions:
+  contents: read
+
+jobs:
+  phase-free-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay uniform exact phase-free certificate for 16 <= h <= 32
+        run: python3 agents/agent142/research/zhai_phasefree142.py --qmin 25 --low 16 --H 32 --depth 2 --maxnodes 200000
+      - name: Check targeted exact full-metric cases in the new band
+        run: python3 agents/agent44/research/check_zhai_h16_32_agent44.py --cases 400
+
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check Lean toolchain
+        run: lean --version
+      - name: Check feedback substitution theorem and axiom dependencies
+        run: lean --trust=0 --error=hasSorry agents/agent44/research/ZhaiFeedbackMonotoneAgent44.lean
