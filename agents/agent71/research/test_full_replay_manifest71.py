@@ -71,6 +71,7 @@ def main() -> None:
         )
 
     for required in (
+        '"CoverClassification19"', '"FamilyAClose58"',
         "lean", "--trust=0", "--error=hasSorry", "DavenportJoined2_",
         "no_atom", "check_axioms", "expected-count", "source-revision",
     ):
