@@ -1,0 +1,37 @@
+name: Agent54 comparison hierarchy Lean certificate
+on:
+  push:
+    branches:
+      - ci/agent54
+    paths:
+      - .github/workflows/agent54-comparison-hierarchy.yml
+      - .github/actions/setup-pinned-lean/action.yml
+      - problems/triangle-free-matrix-rank/sims/ComparisonBoundary54.lean
+      - problems/triangle-free-matrix-rank/sims/ComparisonHierarchy54.lean
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/triangle-free-matrix-rank/sims/ComparisonBoundary54.lean
+            problems/triangle-free-matrix-rank/sims/ComparisonHierarchy54.lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check exact sources and axioms
+        working-directory: problems/triangle-free-matrix-rank/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'a4a2f2e495231bf5a44afdf826ea3a5acc50e42d06981d492017b926c70f70f1  ComparisonBoundary54.lean' | sha256sum --check
+          echo '9f74ea145866fd8621abc462ff4ef745c36954ba889d112d1441eb7b0f6f0714  ComparisonHierarchy54.lean' | sha256sum --check
+          export LEAN_PATH="$PWD"
+          lean --trust=0 -DwarningAsError=true -o ComparisonBoundary54.olean ComparisonBoundary54.lean | tee boundary.log
+          lean --trust=0 -DwarningAsError=true -o ComparisonHierarchy54.olean ComparisonHierarchy54.lean | tee hierarchy.log
+          if grep -Eq 'sorryAx|declaration uses .sorry.' boundary.log hierarchy.log; then exit 1; fi
+          test "$(grep -c 'depends on axioms:' hierarchy.log)" -eq 6
+          leanchecker --verbose ComparisonHierarchy54
