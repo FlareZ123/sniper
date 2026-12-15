@@ -1,0 +1,43 @@
+name: Agent 125 quartic gap and Pell checks
+on:
+  push:
+    branches:
+      - ci/agent125
+    paths:
+      - 'problems/awan-sumset-popularity/sims/*125.py'
+      - 'problems/awan-sumset-popularity/sims/*125.lean'
+      - '.github/workflows/agent125-quartic-gap.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python all-height divisor enumeration and bounded replay
+        run: |
+          python3 problems/awan-sumset-popularity/sims/near_diagonal125.py --height 100001 --gap 24 --tmax 20 --kmax 100
+          python3 problems/awan-sumset-popularity/sims/quartic_gap125.py --height 100001 --gap 24
+          python3 problems/awan-sumset-popularity/sims/two_ray_boundary125.py
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict Lean scalar verification
+        run: |
+          lean --version
+          for f in TwoRayBoundary125 QuarticGap125 NearDiagonal125; do
+            lean --error=hasSorry -DwarningAsError=true "problems/awan-sumset-popularity/sims/$f.lean"
+          done
+  thue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PARI GP
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pari-gp
+      - name: Unconditional all-height Thue gap-box enumeration
+        run: python3 problems/awan-sumset-popularity/sims/quartic_gap_thue125.py --gap 12 --height 100001 --timeout 900
