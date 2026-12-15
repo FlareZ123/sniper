@@ -1,0 +1,39 @@
+name: Agent63 affine, mixed matroid, and lattice diagnostics
+on:
+  push:
+    branches:
+      - 'ci/agent63'
+    paths:
+      - '.github/workflows/agent63-higher-and-lattice.yml'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/near_affine63.py'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/UniversalHigherCorrection63.lean'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/HexagonalCore63.lean'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/hexagonal_core63.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Exact affine and hexagonal diagnostics
+        run: |
+          python3 problems/sun-rank-two-lifted-zero-sums/sims/near_affine63.py
+          python3 problems/sun-rank-two-lifted-zero-sums/sims/hexagonal_core63.py
+      - name: Kernel check of arithmetic certificates
+        run: |
+          set -o pipefail
+          lean --trust=0 problems/sun-rank-two-lifted-zero-sums/sims/UniversalHigherCorrection63.lean | tee higher63.log
+          lean --trust=0 problems/sun-rank-two-lifted-zero-sums/sims/HexagonalCore63.lean | tee hex63.log
+          if grep -F 'sorryAx' higher63.log hex63.log; then exit 1; fi
