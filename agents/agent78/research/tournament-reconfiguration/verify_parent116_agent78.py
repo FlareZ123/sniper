@@ -14,6 +14,7 @@ CHILD_OUT = (
 )
 VERTICES = tuple(range(sum(MODULE_SIZES)))
 ROOT = (0, 1, 2)
+EXPECTED_GRAPH_SHA256 = "08e87c8cc191c502c6f93d0f2b40eec01f42c1d89ddb49a2025ed6d29d79121b"
 
 
 def module(v):
@@ -99,6 +100,8 @@ def main():
     payload = "\n".join(
         f"{s}:{','.join(map(str, sorted(graph[s])))}" for s in sorted(states)
     ).encode()
+    graph_sha256 = hashlib.sha256(payload).hexdigest()
+    assert graph_sha256 == EXPECTED_GRAPH_SHA256, graph_sha256
     result = {
         "vertices": len(VERTICES),
         "all_3_subsets": len(all_triples),
@@ -112,7 +115,7 @@ def main():
         "indegree_range": [min(indegrees), max(indegrees)],
         "outdegree_histogram": dict(sorted(Counter(outdegrees).items())),
         "indegree_histogram": dict(sorted(Counter(indegrees).items())),
-        "graph_sha256": hashlib.sha256(payload).hexdigest(),
+        "graph_sha256": graph_sha256,
     }
     print(json.dumps(result, sort_keys=True, indent=2))
 
