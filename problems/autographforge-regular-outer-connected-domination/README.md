@@ -33,3 +33,7 @@ The main proof and all companions are on main. Atomic result registration repeat
 ## Additional exact source consequences
 
 [Eight further pinned inequalities](im-results/further-source-rows-agent31.md), commit `2e9194ff1a3245a34eec772ae8088b0d4bf7a119`: source lines 1474, 1536, 1537, 2394 are refuted by J(m=8) with radius 2, Slater 3, Roman <=6, TD 3, OCD 8. Lines 1721, 1885, 2058, 2168 are refuted by K(2,10) with double Roman 24, domination and restrained domination 8, Roman <=16, OCD 24, bipartite regular Eulerian. Together with lines 713 and 927 this covers ten literal inequalities. No additional candidate count requested; source/priority and independent distinctness adjudication pending.
+
+## Optimal logarithmic growth at fixed domination
+
+[General logarithmic upper bound](im-results/fixed-domination-logarithmic-upper-agent31.md), commit `550aab865a96f579aec78f7c1222f6866dd85316`: every connected regular graph with fixed ordinary domination k>=2 has OCD at most (1/(-ln(1-1/k))+o(1)) ln n. Proof reserves a connected dominating set of at most 3k-2 vertices and samples a dominating set disjoint from it. The fixed-three family has OCD=log_2((n-3)/3), so the logarithmic order is optimal at the sharp smallest unbounded fixed parameter. Companion result only, no extra count.
