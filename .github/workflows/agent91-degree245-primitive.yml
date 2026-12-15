@@ -1,0 +1,24 @@
+name: Agent91 degree245 primitive obstruction
+on:
+  push:
+    branches: [ci/agent91]
+    paths:
+      - 'problems/two-edge-orbit-connectivity/sims/degree245_primitive91.g'
+      - '.github/workflows/agent91-degree245-primitive.yml'
+permissions:
+  contents: read
+jobs:
+  primitive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/two-edge-orbit-connectivity/sims
+      - name: Install GAP and complete primitive group library
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends gap-core gap-primgrp
+      - name: Enumerate all primitive groups of degrees 35 and 49
+        run: gap -q -b problems/two-edge-orbit-connectivity/sims/degree245_primitive91.g
