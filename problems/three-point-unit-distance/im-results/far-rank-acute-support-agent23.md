@@ -127,3 +127,61 @@ This is obtained by taking p=1/(2(H+1)) and using that t/(A+t) increases with t.
 ## Limits
 
 The original global acute-triple upper exponent would require controlling centers with exterior rank much larger than n^(7/9), or an independent decomposition reducing their effective exterior ranks without losing most support triples. The no-four-circle hypothesis alone does not impose a shallow-exterior rank bound. No original solution-count change is claimed.
+
+
+## Exact permutation certificate and improved exterior-rank threshold
+
+The pair-support count has the sharper exact form
+
+$$
+\sum_{e:|u-v|=1}\frac{1}{\binom{h_e+2}{2}}\le1,
+\qquad
+\#\{e:h_e\le H\}\le\binom{H+2}{2}.
+\tag{12}
+$$
+
+To prove this, take a uniformly random permutation of P. For e let its two endpoints precede every exterior point of B_(c_e). Its probability is 1/binom(h_e+2,2). For any distinct supports e,f, each endpoint set meets the exterior set of the other ball: otherwise that ball would contain the unit pair and hence have the same midpoint. Choose x in e exterior to B_(c_f) and y in f exterior to B_(c_e). The two permutation events would force both x before y and y before x. Thus the events are disjoint. This is the classical Bollobas set-pairs argument applied to the support geometry. In the same way, the number of distinct shallow-exterior acute centers is at most binom(H+3,3), by choosing one acute support per center.
+
+For multiple acute supports at one center we can use the union of their permutation events; these unions for different centers remain disjoint. Put Q_j(h)=binom(h+j,j). By the same ordered-pair second moment as (7), this gives the exact weighted inequality
+
+$$
+\sum_c \frac{(t_c/Q_3(h_c))^2}
+{t_c/Q_3(h_c)+3t_c(\Delta_c-1)/Q_5(h_c)+t_c^2/Q_6(h_c)}
+\le1,
+\tag{13}
+$$
+
+where Delta_c is the maximum degree in the linear support hypergraph. The probability of simultaneous occurrence of two events for supports at the same center is exactly 1/Q_j(h_c), where j is their union size. The denominator is an upper bound on the second moment (it harmlessly overcounts disjoint support pairs). This retains the full exterior-rank distribution without choosing a sample probability.
+
+There is also a complementary geometric improvement, using a single exterior vertex cover. Let B_0 be **any** closed radius-half ball, not necessarily a support ball, containing n-K of the points of P. Write S=P\B_0, so |S|=K. Every acute support triangle with center different from the center of B_0, and every unit pair with a different midpoint, must meet S, by (5). Supports centered at B_0 contribute O(n^2) acute triangles and at most one unit pair. We claim the **unrestricted** counts in this configuration satisfy
+
+$$
+A(P)=O(n^2+K n^{3/2}),
+\qquad
+U(P)=O(n+(nK)^{3/4}).
+\tag{14}
+$$
+
+Here A(P) is the total strictly acute circumdiameter-one count and U(P) the total unit-pair count, without exterior-rank restriction on their individual centers. For the unit-pair bound apply the equal-radius point-sphere incidence theorem of Zahl, *An improved bound on the number of point-surface incidences in three dimensions*, Contrib. Discrete Math. 8 (2013), [arXiv:1104.4987](https://arxiv.org/abs/1104.4987), to n points and the K unit spheres centered at S. Distinct unit spheres cannot share a circle in triples: the centers of fixed-radius spheres containing a given circle must be on its normal through its center and there are at most two such centers. This verifies the theorem's no-three-common-circle hypothesis. There is only one possible unit pair entirely inside B_0.
+
+For the acute count, fix an anchor a in S. Every vertex q of a strictly acute target triangle through a satisfies 0<|q-a|<1. On the sphere of possible centers |c-a|=1/2 let C_q be the circle
+
+$$
+(c-a)\cdot(q-a)=|q-a|^2/2.
+$$
+
+These are distinct nondegenerate circles: equality of their plane equations up to nonzero scaling forces the two displacement vectors equal. If a,q,r form a target triangle with circumcenter c, their associated circles C_q,C_r meet at c tangentially. Indeed the tangent-plane projections of q-a and r-a are nonzero and collinear, since c-a is in their span and lies on the normal of the tangent plane of the center sphere. Conversely, if three distinct C_q are mutually tangent at c, all three associated displacement vectors lie in the two-dimensional span of c-a and the common nonzero tangent-plane normal to their curves. The original points a,q,r,s would then lie on the radius-half circle in that plane through c, contrary to no-four. Stereographic projection from a pole avoiding the finitely many circles preserves tangencies and distinctness. Apply the O(n^(3/2)) tangency theorem for planar circles with no triple mutual tangency, Ellenberg–Solymosi–Zahl, *New bounds on curve tangencies and orthogonalities*, Discrete Analysis 2016:18, [arXiv:1509.05821](https://arxiv.org/abs/1509.05821). A triangle through a determines the unordered pair q,r, and a pair of distinct Euclidean circles can be tangent at at most one point. Thus each anchor accounts for O(n^(3/2)) acute triples. Summing over S and adding centered triangles proves (14).
+
+Consequently for any P admitting a radius-half ball with K=O(n^(7/9)) exterior points, the **full original triple statistic** satisfies F(P)=O(n^(7/3)). Indeed A(P)=O(n^2+K n^(3/2)), and nU(P)=O(n^2+n^(7/4)K^(3/4)); the latter dominates the required threshold. The acute-only bound allows K=O(n^(5/6)). This statement does not require that most counted centers themselves have small exterior rank.
+
+In particular, if the rank-restricted family is nonempty, choose one of its balls as B_0 with K<=H. Combining (2), (12) and (14) gives the sharpened rank-restricted bounds
+
+$$
+A_{\le H}=O\big(n^2+\min((H+1)^3,Hn^{3/2})\big),
+$$
+
+$$
+U_{\le H}=O\big(\min((H+1)^2,n+(nH)^{3/4})\big).
+$$
+
+The threshold in (4) therefore improves to H=O(n^(7/9)) for all triples and H=O(n^(5/6)) for acute triples. Even more, if any support center of rank <=H exists then (14) controls the full statistic. The external tangency and sphere incidence estimates are established results; the contribution here is the radius-half support/cover reduction and rank-distribution certificates, not a new unconditional tangency or unit-distance exponent.
