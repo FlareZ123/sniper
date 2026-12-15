@@ -3,9 +3,6 @@ on:
   push:
     branches:
       - ci/agent109
-    paths:
-      - 'problems/nonbacktracking-stationary-hitting/sims/cap21_*.py.gz'
-      - '.github/workflows/cap21-agent109.yml'
 permissions:
   contents: read
 jobs:
