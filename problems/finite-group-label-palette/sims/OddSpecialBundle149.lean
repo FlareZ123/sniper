@@ -26,6 +26,12 @@ theorem even_boundary_flip_preserves (q m : Nat) (hm : m % 2 = 0) :
     (q + m) % 2 = q % 2 := by
   omega
 
+/-- In the balanced 2+2 profile, each pole has two incidences into
+each component, so changing one pole's adverse side cannot normalize q. -/
+theorem balanced_two_incidence_preserves (q : Nat) :
+    (q + 2) % 2 = q % 2 := by
+  omega
+
 /-- Both poles have odd incidence into either component in a complementary
 1+3 / 3+1 split. -/
 theorem odd_split_has_odd_incidence
