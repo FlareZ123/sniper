@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact checks for the sharpened single-digit row-charge conductor bound."""
 from fractions import Fraction
-from math import comb, exp
+from math import comb, exp, ceil, factorial
 
 
 def binomial_row(A, n):
@@ -16,6 +16,23 @@ def row_peak(A, n):
 
 def row_bound(A, n):
     return Fraction(1) + Fraction(A - 2, A) * row_peak(A, n)
+
+
+def reserve(A, D):
+    return Fraction(D) + Fraction(A - 2, A) * sum(
+        (row_peak(A, n) for n in range(D)), Fraction(0))
+
+
+def poisson_mode_integral(lam):
+    total = 0.0
+    for k in range(ceil(lam)):
+        left, right = float(k), min(lam, float(k + 1))
+        if right <= left:
+            continue
+        def partial(x):
+            return sum(x**j / factorial(j) for j in range(k + 1))
+        total += exp(-left) * partial(left) - exp(-right) * partial(right)
+    return total
 
 
 def verify_row(A, n):
@@ -43,13 +60,20 @@ def main():
             verify_row(A, n)
             rows += 1
     print(f"PASS: {rows} exact binomial rows; all digit remainders 1..A-1.")
-    for kappa in (2.1, 2.5, 3.0, 4.0, 6.0, 10.0):
-        lam = 4.0 / kappa
-        if lam <= 1:
-            integral = 1.0 - exp(-lam)
-        else:
-            integral = 1.0 + exp(-1.0) - (1.0+lam)*exp(-lam)
-        print(f"kappa={kappa:g}: limiting reserve/D={1.0+integral/lam:.9f}")
+
+    A, D = 147, 580
+    r = reserve(A, D)
+    boundary = A + 2*D - 3 + reserve(A, D-2)
+    old_boundary = A + 4*D - 7
+    assert r < 2*D
+    assert boundary < old_boundary
+    print(f"d=9,m=145,A=147,D=580: R_D={float(r):.9f} (old 2D={2*D})")
+    print(f"boundary interior reserve={float(boundary):.9f} (old {old_boundary})")
+    print(f"integer thresholds: {ceil(r)} and {ceil(boundary)}")
+
+    lam = 4.0
+    integral = poisson_mode_integral(lam)
+    print(f"lambda=4: integral={integral:.12f}, limiting reserve/D={1+integral/lam:.12f}")
 
 
 if __name__ == "__main__":
