@@ -10,6 +10,8 @@ on:
       - problems/divisor-cross-energy-coefficients/sims/test_two_term_even_cap87.py
       - problems/divisor-cross-energy-coefficients/sims/PrimeKrawtchouk87.lean
       - problems/divisor-cross-energy-coefficients/sims/TwoTermEven87.lean
+      - problems/divisor-cross-energy-coefficients/im-results/two-term-even-exponent-cap-agent87.md
+      - problems/divisor-cross-energy-coefficients/README.md
       - .github/workflows/agent87-krawtchouk.yml
 
 permissions:
