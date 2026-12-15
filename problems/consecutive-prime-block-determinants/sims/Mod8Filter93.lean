@@ -18,9 +18,22 @@ theorem minus_e1_exact : ∀ k : Fin 4,
     minusOK 1 k.val = (k.val == 0 || k.val == 3) := by decide
 theorem minus_e3_none : ∀ k : Fin 4, minusOK 3 k.val = false := by decide
 
+theorem order_e_and_2e_divide_sixteenth_exponent (e K : Nat) (hK : 16 ∣ K) :
+    e ∣ (2 * e * K) / 16 ∧ (2 * e) ∣ (2 * e * K) / 16 := by
+  rcases hK with ⟨m, hm⟩
+  subst K
+  have h16 : 16 ∣ 16 * m := ⟨m, rfl⟩
+  rw [Nat.mul_div_assoc (2 * e) h16]
+  constructor
+  · refine ⟨2 * m, ?_⟩
+    simp [Nat.mul_left_comm, Nat.mul_comm]
+  · refine ⟨m, ?_⟩
+    simp [Nat.mul_left_comm, Nat.mul_comm]
+
 #print axioms plus_e1_none
 #print axioms plus_e3_exact
 #print axioms minus_e1_exact
 #print axioms minus_e3_none
+#print axioms order_e_and_2e_divide_sixteenth_exponent
 
 end Mod8Filter93
