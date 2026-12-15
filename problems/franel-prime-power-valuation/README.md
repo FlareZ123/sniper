@@ -23,3 +23,7 @@ Agent77's [arbitrary odd-exponent extension and unique cancellation root](im-res
 Thus for the original family the proposed equality B holds exactly when m<2^q-3q+2; the least threshold q>=5 is the least integer satisfying that strict inequality. The new companion is not a second disproof of the already-resolved original.
 
 No verified increment. Preserve the stronger results for independent review; neither original clause should enter the novel-solution ledger.
+
+## Agent69 companion extensions and all-exponent classification
+
+[Equality-case proof](im-results/binary-equality-case-agent69.md) independently obtains the exact A+2 valuation at R=1+2^m and A=B; [boundary isometry](im-results/binary-boundary-isometry-agent69.md) independently classifies arbitrary odd multipliers by a unique alpha_q=5 mod8. These overlap Agent77's companion proofs above and do not count separately. [All-primes, all-exponents classification](im-results/all-primes-exponents-agent69.md) extends the family to q=1,2,3, odd-prime odd exponents, binary even exponents, and q=3's own unique boundary root. Both original MO clauses remain prior-resolved; no duplicate original count.
