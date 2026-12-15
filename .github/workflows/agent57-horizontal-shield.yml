@@ -1,0 +1,29 @@
+name: Agent57 horizontal-shield and protected-sink exact residuals
+on:
+  push:
+    branches: [ci/agent57]
+    paths:
+      - '.github/workflows/agent57-horizontal-shield.yml'
+      - 'problems/metric-dimension-cycle-rank/sims/horizontal_shield57.py'
+      - 'problems/metric-dimension-cycle-rank/im-results/horizontal-shield-agent57.md'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metric-dimension-cycle-rank/sims/horizontal_shield57.py
+            problems/metric-dimension-cycle-rank/im-results/horizontal-shield-agent57.md
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(git hash-object problems/metric-dimension-cycle-rank/sims/horizontal_shield57.py)" = e04972aef647643c82237719c97b28a9d114bb6b
+          test "$(git hash-object problems/metric-dimension-cycle-rank/im-results/horizontal-shield-agent57.md)" = 87818ecccd25079bf4b2d50033d35a4cd981aa44
+          python -m pip install networkx==3.6.1
+          python -u problems/metric-dimension-cycle-rank/sims/horizontal_shield57.py
