@@ -11,7 +11,7 @@ A=\{32,97,162,227,292,357\}=\{32+65i:0\le i\le5\},
 \]
 Then
 \[
-\boxed{\min_{h\in\mathbb Z}\big(F_A(h+1)-F_A(h)\big)=2.}
+\boxed{\min_{h\ge1}\big(F_A(h+1)-F_A(h)\big)=2.}
 \]
 The first difference is periodic with period
 \[
@@ -53,7 +53,7 @@ Consequently the full difference has the exact form
 \[
 \Delta F_A(h)=B+\sum_q f_q(h\bmod q),
 \]
-where each \(f_q\) is the sum of the signed indicator terms with denominator \(q\). Every such denominator divides \(P\), so minimizing over all CRT residues modulo the prime powers of \(P\) is exactly minimizing over every integer \(h\).
+where each \(f_q\) is the sum of the signed indicator terms with denominator \(q\). Every such denominator divides \(P\), so minimizing over all CRT residues modulo the prime powers of \(P\) is exactly minimizing over positive integers \(h\): every residue class has a positive representative.
 
 The reproducible program ap6_exact_min52.py constructs each denominator factor table by the Chinese remainder theorem and applies min-sum variable elimination. Eliminating a CRT coordinate replaces all factors involving that coordinate by their pointwise minimum over the coordinate; this preserves the global minimum exactly. When a factor uses only a lower power of a prime, the program works on that lower residue modulus, since every such residue lifts to the full prime-power coordinate.
 
