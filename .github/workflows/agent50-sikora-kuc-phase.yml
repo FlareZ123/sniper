@@ -1,0 +1,25 @@
+name: Agent 50 Sikora-Kuc phase compactness
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/sikora-kuc-tournament-parity/im-results/even-phase-compactness-agent50.md'
+      - 'tests/test_sikora_kuc_phase_compactness_agent50.py'
+      - '.github/workflows/agent50-sikora-kuc-phase.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-rational-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exact rational coefficient regression
+        run: |
+          python3 -m unittest -v tests/test_sikora_kuc_phase_compactness_agent50.py
