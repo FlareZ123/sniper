@@ -83,3 +83,13 @@ For the additional A140 first and last phase increments, I independently reconst
 [Lean source](https://github.com/FlareZ123/sniper/blob/47d04e96226826897e46501b05306750bfe62c3d/problems/ehrenborg-overlapping-321-cycles/sims/PhaseTwo10.lean.gz), blob 316125bae42ee7b2353d1366a19803cb7fd30941, uncompressed SHA256 fdc12d0b03170edd52a8dabf8c9463c99d9237c5326e591b81804a9308eb2378. Strict local Lean 4.36.0-rc2 compile and independent leanchecker passed, nine standard-only named axiom reports, including the two global threshold equivalences for every finite cyclic profile and exact zero-ascent step possibilities. The cyclic Dyck segmentation and formal power-series derivation are proved in prose, not kernel-formalized.
 
 [Exact independent composition checker](https://github.com/FlareZ123/sniper/blob/47d04e96226826897e46501b05306750bfe62c3d/problems/ehrenborg-overlapping-321-cycles/sims/phase_two_agent10.py), blob db7372d517fd736d3a925c68e35e2547c8cb7173; exhaustive compositions and rational coefficient arithmetic for d=2,...,10 passed both threshold classifications, first/second cumulative and last-increment formulas. Push-only CI revision 47d04e96226826897e46501b05306750bfe62c3d on ci/agent10. General other intermediate phases still use the verified composition formula. Independent review of the new second phase requested.
+
+## 6. Asymptotic phase ratios
+
+A direct consequence of the exact phase GFs is a sharp nonuniformity comparison as d tends to infinity:
+
+    Delta_1(d) ~ (1/3) 4^d/sqrt(pi d),
+    Delta_2(d) ~ (4/13) 4^d/sqrt(pi d),
+    Delta_(d-1)(d) ~ (1/5) 4^d/sqrt(pi d).
+
+In particular Delta_2/Delta_1 tends to 12/13, and Delta_(d-1)/Delta_1 tends to 3/5. The proof does not extrapolate the finite data. Put h=sqrt(1-4y), so E=1/4-h/2+h^2/2. For |y|<=1/4 the nonnegative Catalan coefficients imply |E|<=1/4, |(1+y)^2 E|<=25/64, |y+E|<=1/2, and |y+yE+E^2|<=3/8. Hence all relevant logarithms are analytic off the Catalan square-root singularity in a dented neighborhood of the closed disk, with no competing singularities on its boundary. Their Puiseux expansions at y=1/4 have leading nonanalytic terms respectively -2h/3, -8h/13, and -2h/5. For the second, the cumulative coefficient is -50h/39 and subtracting the first gives -8h/13; for the last, differentiate log((1-y-yE-E^2)/(1-y-E)) with respect to E at y=E=1/4, obtaining 4/5, and multiply by -h/2. Standard square-root coefficient transfer (or the binomial coefficient asymptotic) uses [y^d]h ~ -4^d/(2 sqrt(pi) d^(3/2)); multiplying by d gives the displayed constants. Analytic even powers do not contribute the leading asymptotic, and the next odd term is O(d^(-5/2)4^d) before multiplying by d. This is a prose analytic corollary, not part of the Lean certificate.
