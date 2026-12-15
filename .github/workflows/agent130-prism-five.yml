@@ -7,12 +7,13 @@ on:
       - 'problems/alon-defant-multipartite-irredundance/sims/prism_five_agent130.py'
       - 'problems/alon-defant-multipartite-irredundance/sims/PrismFive130.template.lean'
       - 'problems/alon-defant-multipartite-irredundance/sims/residual_five_pairs_agent130.cpp'
+      - 'problems/alon-defant-multipartite-irredundance/sims/prism_five_unbounded_agent130.py'
 permissions:
   contents: read
 jobs:
   exact:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,6 +24,8 @@ jobs:
         run: |
           g++ -std=c++17 -O3 -Wall -Wextra -Werror problems/alon-defant-multipartite-irredundance/sims/residual_five_pairs_agent130.cpp -o residual5
           ./residual5
+      - name: Exclude arbitrary-alphabet three-pair residuals
+        run: python3 problems/alon-defant-multipartite-irredundance/sims/prism_five_unbounded_agent130.py
       - uses: leanprover/lean4-action@v1
         with:
           lean-version: "4.36.0-rc2"
