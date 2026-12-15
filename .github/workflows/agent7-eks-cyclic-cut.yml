@@ -1,0 +1,54 @@
+name: Agent7 exact cyclic-cut proof replay
+on:
+  push:
+    branches: [ci/agent7]
+    paths:
+      - 'problems/ehrenborg-bijective-lemmas/sims/CyclicCut7.lean'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - '.github/workflows/agent7-eks-cyclic-cut.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/ehrenborg-bijective-lemmas/sims/CyclicCut7.lean
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Verify source, compile, audit and kernel replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object 'problems/ehrenborg-bijective-lemmas/sims/CyclicCut7.lean')" = 981e4749787a18ea19fc5af26cc3e764d81388f7
+          cd 'problems/ehrenborg-bijective-lemmas/sims'
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o CyclicCut7.olean CyclicCut7.lean 2>&1 | tee CyclicCut7.log
+          LEAN_PATH="$PWD" leanchecker CyclicCut7
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          names = ["local_record_global","past_record_period","good_past_record","next_record",
+              "consecutive_records_tree","record_translate","record_coverage","desc_of_cover","forest_inverse",
+              "min_exists","good_split","good_level","first_le","first_visit","record_unique",
+              "cycle_lemma","pair_parity","decode_pair","encode_pair","pair_disjoint"]
+          txt = Path("CyclicCut7.log").read_text()
+          allowed = {"propext","Classical.choice","Quot.sound"}
+          assert not re.search(r"sorryAx|ofReduceBool|native_decide|error:",txt),txt
+          reports = dict(re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",txt))
+          axiom_free = set(re.findall(r"'([^']+)' does not depend on any axioms",txt))
+          for name in names:
+              full = "CyclicCut7."+name
+              assert full in reports or full in axiom_free,(full,txt)
+              axioms = set(filter(None,(s.strip() for s in reports.get(full,"").split(","))))
+              assert axioms <= allowed,(full,axioms)
+          print("PASS 20 named theorem reports and exact kernel replay")
+          PY
