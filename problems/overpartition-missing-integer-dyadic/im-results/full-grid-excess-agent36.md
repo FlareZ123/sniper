@@ -1,0 +1,87 @@
+# Full two-dimensional Deuring-excess strip and vertical recurrence
+
+**Status: rigorous partial reduction; eventual cancellation remains open.** This combines Agent 133's all-order Deuring excess identity with Agent 136's full two-parameter necessary strip. It does not evaluate the residual class-group sums.
+
+## 1. Deuring divisibility on the full grid
+
+For odd exact order (t>1), write
+[
+2G(t)=I(t)/t-E(t),quad I(t)=sum_{dmid t}mu(t/d)2^d,quad
+E(t)=sum_{h_m=t}2^{omega(m)-1}(K_m-1),
+]
+where the sum includes all odd order discriminants, including nonfundamental orders. These are the established identities in [Agent 133's reduction](class-group-excess-agent133.md).
+
+For (bge2,cge0),
+[
+I(3^b)=2^{3^b}-2^{3^{b-1}},
+]
+and, for (cge1),
+[
+I(3^b5^c)=2^{3^b5^c}-2^{3^{b-1}5^c}
+-2^{3^b5^{c-1}}+2^{3^{b-1}5^{c-1}}.
+]
+Factoring powers of two gives
+[
+v_2(I(3^b5^c))=
+egin{cases}3^{b-1},&c=0,\3^{b-1}5^{c-1},&cge1.end{cases}
+]
+For (cge1), factor out (2^u), (u=3^{b-1}5^{c-1}); the remaining factor is (2^{14u}-2^{4u}-2^{2u}+1), which is odd. For (c=0), factor (2^{3^{b-1}}(2^{2cdot3^{b-1}}-1)). Hence (8mid I(t)) throughout this grid. Since (t) is odd and the exact-order class-number identity gives (tmid I(t)), we obtain
+[
+I(3^b5^c)/(3^b5^c)equiv0pmod8.
+]
+This extends the earlier pure-(3) and single-(5)-factor divisibility to every fifth-power exponent.
+
+## 2. Full-grid excess identity
+
+The existing necessary strip is
+[
+C(a,c)=sum_{j=0}^3left(
+2sum_{ell=0}^{c}G(3^{a+2j+1}5^ell)
++G(3^{a+2j+1}5^{c+1})ight).
+]
+For (age1), every exponent (b=a+2j+1ge2). Substituting (2G(t)=I(t)/t-E(t)), and using the divisibility above, yields
+[
+oxed{2C(a,c)equiv-
+sum_{j=0}^3left(
+2sum_{ell=0}^{c}E(3^{a+2j+1}5^ell)
++E(3^{a+2j+1}5^{c+1})ight)pmod8.}
+]
+Thus (C(a,c)equiv0pmod4) is equivalent to vanishing of the displayed excess combination modulo eight. At (c=0) this specializes to Agent 133's earlier (2E(3^b)+E(5cdot3^b)) formula; the extension is uniform in every (c).
+
+## 3. New vertical recurrence
+
+For fixed (a), set (F_c(a)=sum_{j=0}^3E(3^{a+2j+1}5^c)). The strip equation becomes
+[
+2sum_{ell=0}^{c}F_ell(a)+F_{c+1}(a)equiv0pmod8.
+]
+Subtracting the equations at (c) and (c+1) gives the necessary recurrence
+[
+oxed{F_{c+1}(a)+F_{c+2}(a)equiv0pmod8.}
+]
+Every (E(t)) is even: for genus rank one its summand is (u_m-1) with (u_m) odd, and for higher genus rank it has a factor two. Therefore
+[
+oxed{F_{c+1}(a)equiv F_{c+2}(a)pmod4.}
+]
+If Q1 holds, the four-ray excess is eventually constant modulo four in the fifth-power direction for each sufficiently large fixed (a); modulo eight it alternates by negation. This is a new necessary condition, not a disproof.
+
+## 4. Low-genus layers controlling the recurrence
+
+Write (K_m=2^{s_m}u_m) with (u_m) odd. A summand of (E(t)) is (2^{omega(m)-1}(2^{s_m}u_m-1)). Its residues are:
+
+| (omega(m)) | (s_m) | modulo 8 | modulo 4 |
+|---:|---:|---:|---:|
+| 1 | 0 | (u_m-1) | (u_m-1) |
+| 2 | 0 | (2(u_m-1)) | 0 |
+| 2 | 1 | 2 | 2 |
+| 2 | at least 2 | 6 | 2 |
+| 3 | 0 | 0 | 0 |
+| 3 | at least 1 | 4 | 0 |
+| at least 4 | any | 0 | 0 |
+
+Consequently (F_c(a)mod4) depends only on the odd class-number quotients in genus rank one and the parity of genus-rank-two fields with (s_mge1). Three-prime and higher-genus layers vanish from this projection, though some still affect the terminal mod-eight equation. This isolates a smaller obstruction: evaluate or disprove eventual constancy of this rank-one/semiprime statistic as (c) varies. Existing semiprime/triple and local conductor formulas are possible inputs, not yet a solution.
+
+## 5. Formal and computational scope
+
+[FullGridExcess36.lean](../sims/FullGridExcess36.lean) formalizes the 2-primary residue table, full-grid Deuring-sum divisibility, odd-quotient step, lower-ray aggregation, and adjacent-window implication. Strict Lean 4.36.0-rc2 checking with `--trust=0 --error=hasSorry -DwarningAsError=true` succeeds; printed axiom reports contain only `propext` and `Quot.sound`. The analytic Deuring/class-number identities and genus-theory interpretation remain inputs.
+
+[Exact regression](../sims/test_full_grid_excess36.py) checks finite Deuring-grid valuations, all listed 2-primary residue cases, synthetic full-grid blocks, and adjacent even-residue pairs. It is an arithmetic regression, not evidence for unbounded class-group cancellation. No original-problem solution count changes; independent review and external novelty assessment remain pending.
