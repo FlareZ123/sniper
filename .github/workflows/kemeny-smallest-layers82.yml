@@ -1,0 +1,20 @@
+name: Agent82 independent smallest counterexample certificate
+on:
+  push:
+    branches: [ci/agent82]
+    paths:
+      - 'problems/kemeny-edge-derivative-extrema/sims/kemeny_smallest_layers82.cpp'
+      - 'problems/kemeny-edge-derivative-extrema/sims/kemeny_smallest_counterexample82.cpp'
+      - '.github/workflows/kemeny-smallest-layers82.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -std=c++17 -O3 -Wall -Wextra problems/kemeny-edge-derivative-extrema/sims/kemeny_smallest_layers82.cpp -o /tmp/kemeny-layers
+      - run: |
+          set -euo pipefail
+          for n in {2..10}; do /tmp/kemeny-layers "$n"; done
