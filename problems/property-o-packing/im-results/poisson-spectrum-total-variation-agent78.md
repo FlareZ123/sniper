@@ -221,11 +221,11 @@ where p_r=0 for r<0. Hence, with r_h=-p_h h(h-3)/2,
 k^2\left(t_{k,h}-p_h-\frac{r_h}{k}\right)\longrightarrow q_h.
 \]
 
-The summable domination above allows the absolute-value expansion to be summed over h. For h=1,2, r_h>0; for h>=4, r_h<0; and r_0=r_3=q_0=q_3=0. Also q_1=2e^{-2}, q_2=0, and sum_h q_h=0. Therefore the coefficient of k^{-2} in total variation is
+The summable domination above allows the absolute-value expansion to be summed over h. For h=1,2, r_h>0; for h>=4, r_h<0; at h=3 the first-order coefficient vanishes but q_3=-4e^{-2}, so its absolute contribution at second order is 4e^{-2}; q_0=0. Also q_1=2e^{-2}, q_2=0, and sum_h q_h=0, whence sum_{h>=4}q_h=2e^{-2}. Therefore the coefficient of k^{-2} in total variation is
 
 \[
-\frac12\left(q_1+q_2-\sum_{h\ge4}q_h\right)
-=\frac12\left(2e^{-2}+2e^{-2}\right)
+\frac12\left(q_1+q_2+|q_3|-\sum_{h\ge4}q_h\right)
+=\frac12\left(2e^{-2}+4e^{-2}-2e^{-2}\right)
 =2e^{-2}.
 \]
 
