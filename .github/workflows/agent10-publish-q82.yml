@@ -1,0 +1,33 @@
+name: Agent10 guarded Q82 publication
+on:
+  push:
+    branches: [ci/agent10]
+    paths:
+      - '.github/workflows/agent10-publish-q82.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '07334e6584a468ec21c361f1492b72aef08dc38d'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '1f35c783ad2b3d08ed4bab20d5f96d7fdc5c8643'
+          AGENT: 'agent10'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent10-d1-20261215T021435418Z-proof-cobalt-49d2'
+          CLAIMED_AT: '2026-12-15T02:14:35.418Z'
+          REPLAY_INDEXES: '[]'
+          READ_DEPENDENCIES: '{"problems/ehrenborg-overlapping-321-cycles/proof.md":"4c0822eb0bc7c63b9670013a47c7e3597a0be628"}'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
