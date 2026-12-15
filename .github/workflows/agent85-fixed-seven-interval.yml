@@ -1,0 +1,37 @@
+name: Agent 85 fixed-seven interval bridge
+on:
+  push:
+    branches: [ci/agent85]
+    paths:
+      - '.github/workflows/agent85-fixed-seven-interval.yml'
+      - 'problems/bras-amoros-ordinarization-monotonicity/sims/ordinarization-seven-interval85.cpp'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {lo: 60, hi: 72}
+          - {lo: 73, hi: 84}
+          - {lo: 85, hi: 90}
+          - {lo: 91, hi: 94}
+          - {lo: 95, hi: 97}
+          - {lo: 98, hi: 100}
+          - {lo: 101, hi: 103}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile pinned exact certificate
+        shell: bash
+        run: |
+          set -euxo pipefail
+          p=problems/bras-amoros-ordinarization-monotonicity/sims/ordinarization-seven-interval85.cpp
+          test "$(git hash-object "$p")" = c07b4bd19abc27922d5665d786af8be84cfae3cd
+          g++ -O3 -march=native -std=c++17 -Wall -Wextra -Werror "$p" -o /tmp/ord7
+      - name: Recompute exact bounds and compare pinned rows
+        run: /tmp/ord7 ${{ matrix.lo }} ${{ matrix.hi }}
