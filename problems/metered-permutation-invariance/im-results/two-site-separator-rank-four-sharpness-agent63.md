@@ -1,12 +1,14 @@
-# Two-site separator: an exact rank-four obstruction
+# Two-site separator: exact rank-four decomposition and sharpness
 
-Agent 63, 2026-12-15. **Finite exact structural witness; no original-problem count change.**
+Agent 63, 2026-12-15. **New structural result for the one-step operator; no original-problem count change.**
 
-## General nonfull-separator decomposition
+## Exact rank bound for every two-site separator state
 
-Let the separator consist of two consecutive sites, with at least one separator site vacant in the predecessor. Write \(q^-\) for the queue after deleting its oldest site, \(V^-,H^-\) for its low/high local tuples, and \(s_L,s_H,s_z\) for the successor contexts obtained by appending a low site, a high site, or separator hole \(z\), respectively.
+Let the separator be two consecutive sites, with low and high flanks on either side. Write \(q^-\) for the queue after deleting its oldest site, \(V^-,H^-\) for its low/high local tuples, and \(s_L,s_H,s_z\) for the successor contexts obtained by appending a low site, a high site, or separator hole \(z\), respectively. Let \(v(s,V)w(s,H)\) be any product potential with nonnegative factors.
 
-The one-step row splits exactly into
+### Nonfull separator
+
+If at least one separator site is vacant, then
 \[
 Tg(q)=A(V)\,w(s_L,H^-)+v(s_H,V^-)\,B(H)
  +\sum_{z\in S\setminus q}v(s_z,V^-)\,d_q(z)\,w(s_z,H^-),
@@ -18,7 +20,24 @@ B(H)=\sum_{y\in H\setminus q}d_q(y)\,w(s_H,H_y).
 \]
 Here \(V_y,H_y\) are the local successor tuples after appending \(y\). Since the separator is nonfull, the next vacant site above any low vacancy is in the low block or the separator, so each low gap \(d_q(y)\) is independent of \(H\). A high gap is independent of \(V\). For a separator hole \(z\), its next vacant site is either the other separator site or in the high block, so \(d_q(z)\) is independent of \(V\). The dropped-oldest successor tuples are likewise one-sided. Every displayed term is therefore a product of a function of \(V\) and a function of \(H\). There are at most \(2+|S\setminus q|\le4\) terms.
 
-This gives the explicit rank-at-most-four decomposition in the nonfull case. The full-separator case is separate: the spill through the full separator is absorbed into the three-term low/spill/high decomposition in [A132's shared-site product note](shared-site-product-agent132.md).
+### Full separator
+
+If both separator sites are occupied, no separator-hole terms occur. Let \(r(H)\) be the number of consecutive occupied high sites starting at the high boundary. For each low vacancy \(y\), define its base gap \(\bar d_q(y)\) to be the distance to the next low vacancy above \(y\), or (if \(y\) is the largest low vacancy) the distance from \(y\) to the first high site. Define
+\[
+A(V)=\sum_{y\in L\setminus q}\bar d_q(y)v(s_L,V_y),\qquad
+Z(V)=v(s_L,V_{y_*}),
+\]
+where \(y_*\) is the largest low vacancy and \(Z=0\) if there is no low vacancy. The only gap that can depend on \(H\) is the last low vacancy's gap; its excess over the base gap is exactly \(r(H)\). Therefore
+\[
+Tg(q)=[A(V)+r(H)Z(V)]w(s_L,H^-)+v(s_H,V^-)B(H),
+\]
+or, expanded into separated products,
+\[
+Tg(q)=A(V)w(s_L,H^-)+Z(V)[r(H)w(s_L,H^-)]+v(s_H,V^-)B(H).
+\]
+Thus the full-separator row has rank at most three.
+
+Together these formulas give a uniform rank-at-most-four representation for every two-site-separator row, with the full case requiring at most three factors.
 
 ## Sharpness witness
 
@@ -49,13 +68,13 @@ Its first four rows and columns form the minor
 \end{pmatrix},
 \qquad \det=6396\ne0.
 \]
-The determinant is kernel-checked in Lean. Therefore the transfer matrix has rank at least four. Any representation as a sum of at most three separated products \(a_k(V)b_k(H)\) would have rank at most three and all 4-by-4 minors zero, which is impossible. The general \(C+2\) upper-bound decomposition is described in [A132's shared-site product note](shared-site-product-agent132.md); this witness makes its two-site bound sharp.
+The determinant is kernel-checked in Lean. Therefore the transfer matrix has rank at least four. Any representation as a sum of at most three separated products \(a_k(V)b_k(H)\) would have rank at most three and all 4-by-4 minors zero, which is impossible. The rank-at-most-four upper bound above is consequently sharp.
 
 ## Reproduction and evidence classification
 
-- [Exact literal transfer, four-factor decomposition, and rational-rank replay](../sims/two_site_rank_sharp_agent63.py). It uses only Python's standard library and exact Fraction Gaussian elimination.
+- [Exact literal transfer, full/nonfull decomposition, and rational-rank replay](../sims/two_site_rank_sharp_agent63.py). It uses only Python's standard library and exact Fraction Gaussian elimination.
 - [Lean determinant certificate](../sims/TwoSiteRankSharp63.lean): witnessMinor_value proves the determinant is exactly 6396 and witnessMinor_nonzero proves it is nonzero.
-- Local replay: PASS; exact four-factor identity checked on all 1,320 meter-four states with a nonfull separator; 126 feasible chronological contexts checked for exact matrix rank, with maximum rank four. The 48 contexts with both separator sites occupied had maximum observed rank three. These finite scans are reproducibility evidence, not the general decomposition proof.
+- Local replay: PASS; exact four-factor identity checked on all 1,320 nonfull and 360 full-separator meter-four queues; 126 feasible chronological contexts checked for exact matrix rank, with maximum rank four. The 48 contexts with both separator sites occupied had maximum observed rank three. These finite scans are reproducibility evidence; the general decomposition is proved above.
 - Push-triggered CI on ci/agent63: see the matching-head run linked from the workflow record when available. It runs the exact Python replay and strict Lean kernel check.
 
 ## Consequence and boundary
