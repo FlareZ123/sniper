@@ -44,3 +44,9 @@ theorem same_parity_gap_even {a b : Nat} (hab : a ≤ b) (hpar : a % 2 = b % 2) 
 theorem common_submass_is_fair_coin {a b beta : Nat}
     (ha : beta ≤ a) (hb : beta ≤ b) : 2 * beta ≤ a + b := by
   omega
+
+theorem signature_cell_mass_lower_bound (q : Nat) (xs : List Nat)
+    (hne : xs ≠ []) (hlen : xs.length = 2 ^ q) :
+    ∃ w, w ∈ xs ∧ 2 ^ q * w ≥ xs.sum := by
+  obtain ⟨w, hw, hmass⟩ := exists_cell_with_average_mass xs hne
+  exact ⟨w, hw, by simpa [hlen] using hmass⟩
