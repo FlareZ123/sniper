@@ -130,6 +130,26 @@ H(t)=\sum_{k\ge1}h_k(z)t^k=\frac{1-(1-t)^z}{z}.
 \]
 A row composition is a sequence of such intervals with a factor \(z\) between intervals, so its generating function is \(H(t)/(1-zH(t))=((1-t)^{-z}-1)/z\). Its coefficient of \(t^m\) is (5), whose coefficients are the unsigned Stirling numbers of the first kind divided by \(m!\). This proves positivity for the entire all-zero profile family, not just for the tested finite cases.
 
+This extends to finite \(B\) without approximation. Put \(c=1-z/B\) and \(\alpha=z/c\). The one-interval weight is
+\[
+h_k^{(B)}(z)=\frac1{k!}\prod_{p=1}^{k-1}(pc-z)
+=\frac{c^{k-1}(1-\alpha)^{\overline{k-1}}}{k!}.
+\]
+Its ordinary generating function satisfies
+\[
+H_B'(t)=(1-ct)^{\alpha-1},\qquad
+H_B(t)=\frac{1-(1-ct)^\alpha}{z}.
+\]
+As before, a composition is a sequence of intervals with separator weight \(z\), so its generating function is \(H_B/(1-zH_B)=((1-ct)^{-\alpha}-1)/z\). Extracting \(t^m\) gives the finite-conductor formula
+\[
+\boxed{
+A_B(z,0)=\frac1{m!}\prod_{j=1}^{m-1}
+\left(j+z\left(1-\frac jB\right)\right).
+}
+\tag{6}
+\]
+Thus every coefficient is nonnegative whenever \(B\ge m-1\). Formula (6) reduces to (5) as \(B\to\infty\).
+
 ## Reproducibility and formal evidence
 
 - [Exact standard-library checker](../sims/LabelAggregation73.py) reconstructs the local-label sum and the interval transform independently using rational arithmetic. It checks the negative local example, the six exact aggregate values, finite-\(B\) positivity, 12,024 exhaustive profile/degree cases for \(2\le m\le6\) and \(a_i\in\{0,1,2\}\), at both \(B=\infty\) and \(B=m\), plus 430 seeded profile/degree cases with \(8\le m\le12\), steps 0–4 and several finite-\(B\) regimes. A quadratic-in-\(m\) renewal recurrence is checked against direct interval enumeration on the exhaustive corpus; four additional finite-\(B\) cases replay the original label sum directly with steps up to 8.
