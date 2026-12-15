@@ -14,6 +14,14 @@ def pair_pairing(u, v):
     return (u[0] * v[1] + u[1] * v[0] + u[2] * v[2]) % 3
 
 
+def gl2_action(g, u):
+    (a, b), (c, d) = g
+    x, y, z = u
+    return ((a*a*x + b*b*y + a*b*z) % 3,
+            (c*c*x + d*d*y + c*d*z) % 3,
+            (2*a*c*x + 2*b*d*y + (a*d+b*c)*z) % 3)
+
+
 def main():
     # Independently exhaust all 8^4 inputs for the symmetric-square identity.
     for a, b, c, d in product(Q, repeat=4):
@@ -47,6 +55,32 @@ def main():
     assert len(all_q) == 20
     by_c = {c: {q for cc, q in signatures if cc == c} for c in range(3)}
     assert len(by_c[0]) == 16 and by_c[1] == all_q and by_c[2] == all_q
+    assert Counter(pair_pairing(q, q) for q in all_q) == Counter({0: 8, 1: 12})
+    gl2 = [((a, b), (c, d)) for a, b, c, d in product(range(3), repeat=4)
+           if (a*d-b*c) % 3]
+    seen = set()
+    orbits = []
+    for q in sorted(all_q):
+        if q not in seen:
+            orbit = {gl2_action(g, q) for g in gl2}
+            assert orbit <= all_q
+            seen |= orbit
+            orbits.append(orbit)
+    orbits.sort(key=lambda o: (-len(o), min(o)))
+    assert sorted(len(o) for o in orbits) == [4, 4, 12]
+    assert any(by_c[0] == all_q - orbit for orbit in orbits if len(orbit) == 4)
+    orbit_id = {q: i for i, orbit in enumerate(orbits) for q in orbit}
+    orbit_edges = {}
+    for target in (0, 1):
+        counts = Counter()
+        ordered_q = sorted(all_q)
+        for i, q in enumerate(ordered_q):
+            for q2 in ordered_q[i:]:
+                if pair_pairing(q, q2) == target:
+                    counts[tuple(sorted((orbit_id[q], orbit_id[q2])))] += 1
+        orbit_edges[target] = counts
+    assert orbit_edges[0] == Counter({(0,0):12,(0,1):24,(0,2):24,(1,1):4,(1,2):4,(2,2):4})
+    assert orbit_edges[1] == Counter({(0,0):36,(0,1):12,(0,2):12,(1,1):6,(2,2):6})
     scalar_support = Counter((c, tuple(sorted(hist))) for (c, _), hist in signatures.items())
     assert scalar_support == Counter({(0, (1,)): 16, (1, (0, 1)): 12,
                                       (1, (1,)): 4, (1, (0,)): 4,
@@ -86,6 +120,8 @@ def main():
     print('ordered six-tuples:', ordered)
     print('distinct symmetric-square quotient signatures:', len(signatures))
     print('max signature multiplicity:', max(sum(v.values()) for v in signatures.values()))
+    print('GL2 symmetric-square orbit sizes:', sorted(len(o) for o in orbits))
+    print('compatible edge-orbit counts:', {t: dict(v) for t, v in orbit_edges.items()})
     print('unordered compatible symmetric-square signature pairs:', signature_pairs,
           dict(sorted(signature_pairs_by_c.items())))
     print('represented ordered tuple pairs:', sum(pair_counts.values()))
