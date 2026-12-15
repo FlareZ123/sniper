@@ -1,0 +1,32 @@
+name: Agent 14 guarded weighted-transfer publication
+on:
+  push:
+    branches: [ci/agent14]
+    paths: ['.github/workflows/agent14-publish-weighted.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'dae883359748a197a7e774ba412a652f44c046e5'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'c4bf1b1ae1ee6154efd18a7f5b392ee0cf7659f5'
+          AGENT: 'agent14'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent14-d5-discovery-20261215T0633Z-aurora-6d2c'
+          CLAIMED_AT: '2026-12-15T06:33:34.626Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
