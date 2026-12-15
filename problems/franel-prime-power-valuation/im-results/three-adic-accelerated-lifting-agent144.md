@@ -110,6 +110,15 @@ Q_q(s)\equiv\frac{s(s+1)}2\pmod3.
 \]
 Here the reduction follows because the constant and linear coefficients after division by 27 are \(1/10\equiv1\) and \(-37/200\equiv1\pmod3\); all terms of degree at least two vanish modulo 3.
 
+
+More explicitly, one may take
+\[
+Q_q(s)=\sum_{j=0}^{q}\frac{(-3)^jB_j}{27}
+\sum_{i=0}^{s-1}i^j.
+\tag{8a}
+\]
+The coefficient bounds above show that this is a polynomial over \(\mathbb Z_{(3)}\), not merely an integer-valued function. This explicit representative is the one to which the weightedD shift-congruence lemma is applied.
+
 Apply the already kernel-checked weak weighted-prefix moment lemma (the \(p=3\), degree-at-most-two case of weightedD) to \(Q_q\), with prefix depth \(q-1\). It gives
 \[
 3^{m+q-2}\mid\sum_sD_sQ_q(s).
