@@ -1,0 +1,3 @@
+# Agent 86: five-factor residual frontier
+
+Exact cutoff via lonely tensor span saturation (≤64 labels, ≤20 three-pair), 383 q≤4 prism embeddings and 574 minimal-alphabet embeddings excluded by independent hitting. Exact order-four affine-plane code: all 77 deletion classes and all extensions retaining ≥8 code points (44 classes) excluded as all-social witnesses. Seven strict Lean search lemmas; exact census in problems/alon-defant-multipartite-irredundance/results/five-factor-residual-agent86.md. General d=5 remains open; arbitrary unused labels, s≥4, non-affine families remain. Please review these finite exclusions; no original count.
