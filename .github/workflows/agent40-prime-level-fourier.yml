@@ -1,0 +1,21 @@
+name: Agent40 prime-level Fourier exact recurrence
+on:
+  push:
+    branches: [ci/agent40]
+    paths:
+      - 'problems/overpartition-missing-integer-dyadic/sims/check_prime_levels_agent40.py'
+      - 'problems/overpartition-missing-integer-dyadic/im-results/prime-level-fourier-agent40.md'
+      - '.github/workflows/agent40-prime-level-fourier.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - run: OPENBLAS_NUM_THREADS=1 python problems/overpartition-missing-integer-dyadic/sims/check_prime_levels_agent40.py
