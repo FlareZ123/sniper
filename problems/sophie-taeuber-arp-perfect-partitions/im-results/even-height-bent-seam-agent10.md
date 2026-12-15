@@ -227,7 +227,7 @@ This supplies a concrete route around the hybrid seam obstruction: average the t
 
 ## Formal and computational evidence
 
-- The Lean file EvenHeightBentSeam10.lean contains 14 strict kernel-checked declarations for the hybrid height/drop identities, the single seam flux-numerator formula, longitudinal/transverse seam identities, and the two linear residual decompositions. It compiles with Lean 4.36.0-rc2, --trust=0, warnings-as-errors, and no sorry.
-- The Python file check_even_height_bent_seam10.py checks the exact rational formulas (3)–(10) on 52,800 seeded instances, with positive row heights and arbitrary integer defects. It also reproduces the exact homogeneous \(D=0\) seam residuals \(+5/3\) and \(-5/3\). These are algebraic checks, not evidence for the asymptotic bounds needed in the contraction.
+- The Lean file EvenHeightBentSeam10.lean contains 16 strict kernel-checked declarations for the hybrid height/drop identities, the single seam flux-numerator formula, longitudinal/transverse seam identities, the two linear residual decompositions, and the exact adjacent-column product/square covariance identities. It compiles with Lean 4.36.0-rc2, --trust=0, warnings-as-errors, and no sorry.
+- The Python file check_even_height_bent_seam10.py checks the exact rational formulas (3)–(10) on 52,800 seeded instances, with positive row heights and arbitrary integer defects, including exact covariance identities and bounds. It also reproduces the exact homogeneous \(D=0\) seam residuals \(+5/3\) and \(-5/3\). These are algebraic checks, not evidence for the asymptotic bounds needed in the contraction.
 
 **Status:** exact central-kink algebra established; naive hybridization has an exact local obstruction; control of the seam source and the even-height contraction remain open. No original-problem solution count change.
