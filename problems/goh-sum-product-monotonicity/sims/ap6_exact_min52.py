@@ -215,7 +215,7 @@ if __name__ == "__main__":
             if value < sweep_best[0]:
                 sweep_best = (value, (a, d, witness, sweep_period))
             assert value >= 0
-    assert sweep_count == 252
+    assert sweep_count == 255
     assert sweep_best[0] == 6 and sweep_best[1][:2] == (13, 16)
     print("complete exact coprime parameter sweep 1<=a,d<=20:", sweep_count,
           "progressions; minimum =", sweep_best)
