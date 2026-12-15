@@ -3,7 +3,7 @@
 
 Unlike the one-coordinate projection, this uses the full odd period
 M=C*R=2^67-1. It tests a primitive order-13385 character in (Z/C)^*
-together with the primitive order-631706681 component in (Z/R)^*.
+together with the primitive order-(R-1)/2 component in (Z/R)^*.
 """
 from itertools import product
 from math import gcd, isqrt
@@ -19,8 +19,7 @@ GR = 3
 GC = 59
 Q_C = 5 * 2677
 Q_C_FACTORS = (5, 2677)
-Q_R = 29 * 2551 * 8539
-Q_R_FACTORS = (29, 2551, 8539)
+Q_R_FACTORS = (3, 29, 67, 2551, 8539)
 START = 12
 
 
@@ -36,7 +35,7 @@ def main():
     assert C - 1 == 2**3 * 3**3 * 5 * 67 * 2677
     assert R - 1 == 2 * 3**2 * 29 * 67 * 2551 * 8539
     assert Q_C == 13385 and (C - 1) % Q_C == 0
-    assert Q_R == 631706681 and (R - 1) % Q_R == 0
+    assert Q_R == (R - 1) // 2 == 380919128643
     assert gcd(Q_C, Q_R) == 1
     assert all(is_prime(q) for q in (2, 3, 5, 29, 67, 2551, 2677, 8539))
     assert all(pow(GC, (C - 1) // q, C) != 1 for q in (2, 3, 5, 67, 2677))
@@ -78,7 +77,7 @@ def main():
         for bits in product((0, 1), repeat=len(shifts_r))
     ]
     assert len(set(mult_c)) == 4
-    assert len(set(mult_r)) == 8
+    assert len(set(mult_r)) == 32
 
     cache = {}
     def f(x, y):
