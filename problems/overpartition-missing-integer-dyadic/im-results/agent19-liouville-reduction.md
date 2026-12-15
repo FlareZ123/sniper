@@ -79,3 +79,17 @@ prime factors.
 
 This is a proved reduction from the existing exact (D=7) identity, not a
 finite numerical signature and not a solution of Issue #5701.
+
+## Global consequence of the four-term window
+
+Write (T_b=2G(3^b)+G(5\cdot3^b)). Then
+(C(a)=T_{a+1}+T_{a+3}+T_{a+5}+T_{a+7}\pmod4), so
+[
+C(a+2)-C(a)=T_{a+9}-T_{a+1}\pmod4.
+]
+Consequently, if (C(a)=0) for every sufficiently large (a), then
+(T_{b+8}=T_b\pmod4) for every sufficiently large (b). Thus eventual
+vanishing of the strip requires eventual period (8) of the entire
+3/5-combined rank sum. The (D=7) Liouville formula above is one component
+of this sequence; the complementary fields must be included before concluding
+that (T_b) is or is not eventually periodic.
