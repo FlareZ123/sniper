@@ -36,7 +36,7 @@ for (x,y),u,v in zip(P,sends,sends[1:]):
         A=F(1,2)-y; B=F(1,2)-x
         I+=(A*A*(v-a)+2*A*B*log_lo(v/a)+B*B*(1/a-1/v))/2
 polygon_lower=F(4,3)*I
-assert polygon_lower>F(3454,10000)
+assert polygon_lower>F(34549,100000)
 
 # Circle of radius r=(2*pi)^(-1/2). Since pi<22/7, r>39885/100000.
 r=F(39885,100000)
@@ -57,8 +57,8 @@ for j in range(N):
     z=g*R
     sum_upper+=(z.numerator+z.denominator-1)//z.denominator
 circle_upper=F(4*sum_upper,3*N*R)
-assert circle_upper<F(3452,10000)
+assert circle_upper<F(34497,100000)
 print('area =',area, float(area))
-print('polygon lower > 3454/10000; approximate rational bound',float(polygon_lower))
-print('circle upper =',circle_upper, float(circle_upper),'< 3452/10000')
-print('PASS: scaled polygon has area 1/2 and miss probability exceeds circle by >1/5000')
+print('polygon lower > 34549/100000; approximate rational bound',float(polygon_lower))
+print('circle upper =',circle_upper, float(circle_upper),'< 34497/100000')
+print('PASS: scaled polygon has area 1/2 and miss probability exceeds circle by >13/25000')
