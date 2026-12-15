@@ -1,0 +1,46 @@
+name: Agent 1 IRDCS signed-cycle search
+on:
+  push:
+    branches:
+      - ci/agent1
+    paths:
+      - "problems/irdcs-three-hit/sims/search_signed_cycles_agent1.py"
+      - ".github/workflows/agent1-irdcs-signed-cycle.yml"
+permissions:
+  contents: read
+jobs:
+  signed-cycle-search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      UNDER_TEST_SHA: "bcaa88585bbe656111a2fee3463d8536fb24f12e"
+    steps:
+      - name: Checkout exact revision under test
+        uses: actions/checkout@v4
+        with:
+          ref: "bcaa88585bbe656111a2fee3463d8536fb24f12e"
+          path: source
+      - name: Checkout test harness commit
+        uses: actions/checkout@v4
+        with:
+          ref: \${{ github.sha }}
+          path: harness
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numerical proposal dependency
+        run: python -m pip install --disable-pip-version-check numpy==2.2.6
+      - name: Stage test into the frozen source revision
+        run: cp harness/problems/irdcs-three-hit/sims/search_signed_cycles_agent1.py source/problems/irdcs-three-hit/sims/
+      - name: Run exact signed-cycle search and integer certificate checks
+        working-directory: source/problems/irdcs-three-hit/sims
+        run: python search_signed_cycles_agent1.py --max-length 10 --node-limit 20000000
+      - name: Upload exact search record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent1-m405-signed-cycle-search
+          path: source/problems/irdcs-three-hit/sims/agent1_signed_cycle_search.json
+          if-no-files-found: warn
