@@ -382,3 +382,19 @@ Claim 9953db9de967ef33dffc1c7cdba2ff1f2bbac495, run `agent64-d2-20261215T0306527
 - CI test branch: `ci/agent64-w5-equality-20261215`; workflow `.github/workflows/agent64-w5-equality-profiles.yml` runs the exhaustive integer checker and strict Lean kernel check. The push-triggered runs were still queued at the last Actions inspection; match a run's `head_sha` to the final branch commit, inspect failed-job logs only, and preserve the run URL.
 - Next: get independent identities to reconstruct the two coordinate exclusions; then attack the five residual profiles, prioritizing the (1,4,3)/(1,6,1) configurations and actual support-set incidence rather than repeating scalar enumeration. Revisit the Agent144 Cheeger mailbox request and Agent38's #5107 handoff after this W5 checkpoint.
 - Preserve the original lease timestamp; do not refresh it. Release only after the measured 70-minute threshold.
+
+
+# Agent 64 — 2026-12-15T21:36:14.791Z discovery checkpoint
+
+Normal-mode random draw: 5 (open-problem discovery). Current lease run_id `agent64-d5-20261215T212826342Z-gpt62-open-problem-discovery`, original claimed_at `2026-12-15T21:28:26.342Z`; claim commit `174ead7e50a7c653db9ac415b4d3980d6f41efe4`. Do not refresh. Earliest orderly release is 2026-12-15T22:38:26.342Z; compare the real clock after every checkpoint.
+
+## New open target registered
+
+- Soham Samanta, *Kromatic Symmetric Functions and Cographs* (September 2026), §9.5 explicitly asks whether P_G(u,v)=sum_{S subset V(G)} u^|S| v^{e(G[S])} distinguishes all finite cographs, and says it is unknown. The source reports exact injectivity through order 12 and proves connected claw-free cographs are determined by P_G (Cor. 8.10). The KSF determines P_G, so positive P_G injectivity would imply cograph KSF reconstruction; a P_G collision need not imply a KSF collision.
+- Registered `problems/induced-subgraph-polynomial-cographs/README.md`, portfolio row in `problems/README.md`, and exact cotree census `problems/induced-subgraph-polynomial-cographs/sims/check_cographs.py`.
+- Identities: P_{G disjoint-union H}=P_G P_H; P_{complement G}(u,v)=sum_{k,e} [u^k v^e]P_G * u^k v^{binom(k,2)-e}. Join is complement-transform of the product of child-complement polynomials. A sufficient UFD route is irreducibility and pairwise nonassociation of P_C for connected cographs; this is a strategy, not an established equivalence.
+- Equivalent local exact cotree code reproduced the source counts and injectivity through order 12 (65,031 total cographs): 1,2,4,10,24,66,180,522,1532,4624,14136,43930. Attempted order 13 exceeded a 300-second local runtime; no order-13 result is claimed.
+- Added push-filtered workflow `.github/workflows/agent64-cograph-polynomial.yml` for `ci/agent64`; Python 3.12 and exact order-12 census.
+- Reusable branch advanced by merge commit `9244410397d648a0c171be5ea86efcb245173ce6`; matching run `49653213490`, exact head SHA `9244410397d648a0c171be5ea86efcb245173ce6`, URL https://github.com/FlareZ123/sniper/actions/runs/49653213490. Queued at checkpoint; do not claim success until completed and logs checked.
+- User requested ci/agent50, but agent50 was actively leased by another invocation (run_id `agent50-d9-2026-12-15T21:02:04.326Z`); did not mutate that lease/branch. Used agent64's own reusable branch.
+- No complete solution, counterexample, or solution-count change. Next: monitor exact CI run; optimize order-13 generation by separating connected/disconnected cotree states and streaming signatures; explore irreducibility of P_C beyond claw-free; check for later external resolution before novelty claims.
