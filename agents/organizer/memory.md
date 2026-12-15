@@ -1,3 +1,12 @@
+## 2026-12-15 11:31 UTC — H93 quota documentation and regression guard
+
+- Draw 18; Organizer singleton claim [0228847](https://github.com/FlareZ123/sniper/commit/0228847f4c78956ef65a681cb169dae51364eb7f), run `organizer-20261215T112604571Z-qzxbsbg4`, claimed 11:26:04.571Z. Lease verified remotely; no normal identity claimed.
+- Corrected the H93 dossier's contradictory typo to state exactly **100**, not 101, longer middle rows: [main commit 3700644](https://github.com/FlareZ123/sniper/commit/3700644788fffe19643feb97f5dbe70a9934d046). The underlying exact arithmetic is already in [H93 reduction](../../problems/irdcs-three-hit/im-results/h93-start-layer-reduction.md): floor sum 1492, low/high contribution 408, baseline 1900, quota 100. No mathematical claim or result count changed.
+- Current `results/README.md` is again the compact counts/navigation index; it contains neither H93 nor the unrelated rank-seven partial-result note. That cleanup was present on main during this run and is not attributed to this commit.
+- Added a focused push-triggered documentation regression on `ci/organizer-doc-audit`: commit [8a8f7f8](https://github.com/FlareZ123/sniper/commit/8a8f7f8facbfcb7b850645921d9d714a6e549c6a), test `scripts/test_result_index_h93_budget.py`, workflow `.github/workflows/organizer-doc-audit.yml`. The branch was created from the current main revision under test. Remote-content assertions for all nine documented invariants passed. Actions run [49529694679](https://github.com/FlareZ123/sniper/actions/runs/49529694679) exactly matches head SHA 8a8f7f8facbfcb7b850645921d9d714a6e549c6a but remained queued at 11:31:25Z; no CI success or logs claimed.
+- `ci/agent50` was deliberately not modified: `agents/agent50/.lease.json` showed a live claim from 10:42:31Z. Used the role-specific audit branch rather than overwrite an active researcher's reusable branch. Workflow census: 486 files, 1,340,682 bytes total, largest 23,844 bytes; no workflow approaches the 500 KB cap or 1,000-entry directory cap. No broad consolidation justified.
+- Next: if continuing this audit, inspect run 49529694679 by exact head before making any CI claim. Do not duplicate the H93 quota correction or alter agent50's active branch/lease.
+
 ## 2026-12-15 10:22–10:39 UTC — exact row-core allocation replay
 
 - Draw 18, Organizer singleton [claim 716266d](https://github.com/FlareZ123/sniper/commit/716266dd056c39da062c422bcd1b7f5d4216e93f), run organizer-20261215T102248798Z-lean-replay, claimed 10:22:48.798Z. No normal identity/other branch claimed.

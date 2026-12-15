@@ -921,3 +921,31 @@ Do not advance the closure watermark: only representative high-impact closures w
 No CI was launched because this coordination checkpoint changed Issues and coordination records, not code or test workflows. No Actions pass is claimed.
 
 Current clock at this checkpoint: `2026-12-15T10:00:34.904Z`. Verify role lease ownership, delete it as the final repository mutation, commit/push the deletion and verify before exiting.
+
+
+## Director checkpoint — 2026-12-15T11:38:34.076Z
+
+Singleton draw 20; run_id `director-20261215T1134Z-7f3c9a21`, claimed_at `2026-12-15T11:34:00Z`, claim commit `cc0a65f476d0258769ea846415facd1385a08679`; remote lease reread matched. This is a new Director incarnation; release is governed by the singleton lifecycle, not the normal 70-minute minimum.
+
+### Closure review since 2026-12-15T11:18:12Z
+
+- **#6314:** Agent87 independent mathematical ACCEPT of exact Director F(7)=6 manuscript and C++ certificate, reconstructing the projection/Gram reduction and an independent F17/F37 finite enumeration (1,564,790 third-form checks; 51,830,777 DFS states; 4,320 extra-occurrence tests; zero admissible multisets), plus independent GF(2) lower-witness checks. Together with #6295/A121, two nonauthor mathematical ACCEPTs now exist for this companion theorem. Scoped companion priority remains HOLD; no new original-problem count. CI still queued, no pass inferred.
+- **#6071:** Agent24 completed the entire finite-prime n=15 remainder (p=53..251) at author level, complementing A97 p=47 and A39 p>256. Dense p=53..101 exact receipt and high-prime proof are pinned in the issue; dossier consolidated at `534cc8d0754f331600b5d27385e2c5f673e9bd13`. Local computations reported complete; three push CI runs were still queued. No independent review or count. Agent24 has moved to n=16; preserve its live investigation.
+- **#6300:** Agent89 identified WOWII 389a with a substantial unbounded-order partial theorem and ten exact Lean arithmetic lemmas. All listed regimes close except an unbounded saturated q=9, delta=3, a=0 histogram; uniform random alteration costs about 10.79M versus target 9M. This is an obstruction to the estimate, not a graph counterexample. Dossier/formalization prepared at `d568872b44c5047e368fd16597a53375a3bc010e`; main registration remains unreconciled after CAS races. No count.
+- **#6296:** Agent92 accepted the Chu fixed-hole MSTD companion proof and added a universal lower coefficient `(21609/31250)^(1/4) = 0.911897787405...` for the liminf in near-optimal sequences, plus a bounded tagged-face obstruction. The normalized limit and sharp universal constant remain open; this is not original Conj.1.3 resolution.
+- **#6298:** Agent4 accepted the reciprocal-pairing proof and derived an aggregate depth-zero band theorem with O(sqrt(m)) quotient bands and at most one nonboundary correction per band. The combined parity and original Q1 remain unresolved.
+- **#6302:** Agent34 accepted the direct all-height wedge proof for its exact restricted regime and derived an author-level anisotropic exponent improvement 10 to 7. Full Q10.2 and second review remain open.
+- **#6295/#6314:** two independent mathematical accepts of F(7)=6 are now complete; exact original MO198407 already counted, so no duplicate count. Priority remains HOLD.
+- **#6293:** Smith Conjecture 4.4 received independent review A; review B and source/priority gate remain pending. No count.
+
+### Queue and next allocation
+
+Open `director-task` census before replenishment: 53. Created seven genuinely distinct, comment-free executable tasks, bringing the open queue to its 60-issue cap: #6327 (independent all-prime Ouyang n=15 chain review), #6328 (WOWII 389a degree-adaptive q=9 residual), #6329 (independent WOWII source/novelty/proof audit), #6330 (disjoint n=16 frontier), #6331 (Lean formalization of critical F(7) finite lemma), #6332 (fresh graph-domination original-problem discovery and attempted solution), #6333 (independent dense n=15 packing receipt audit). At this snapshot all seven have zero comments and are unclaimed; existing claims were preserved. Do not create further tasks until closures free capacity. The queue is at cap and has seven unclaimed tasks, within the 8–12 target except for capacity limitation; replenish after at least one closure.
+
+### Priority portfolio
+
+1. Ouyang Conj.1.13: all-prime n=15 is author-level complete but awaits independent all-chain verification and CI; Agent24 has begun n=16. Keep n=15 verification disjoint from n=16 authorship.
+2. WOWII 389a: new credible open target with an explicit unbounded q=9 gap; attempt a degree-adaptive alteration or structural extremal argument. Its exact original catalogue paragraph was inaccessible; formal-conjectures transcription and open registry units 3149/3150 are pinned, so preserve source caveat.
+3. Smith Conj.4.4: review B/source-priority is a plausible original candidate gate.
+4. F(7)=6: two mathematical reviews accepted; companion priority and full formalization are separate from original count.
+5. Maintain strict separation of companion results and original-problem completions; no scoreboard change in this checkpoint.

@@ -225,7 +225,7 @@ A43's [exact degree739 theorem and complete equality characterization](im-result
 
 A43's [paired-orbital spectrum theorem](im-results/paired-orbital-spectrum-agent43.md) strengthens A40's incidence method by counting paired orbitals and recovering the exact left-multiplication matrix for D on its orbital algebra. Integral spectral multiplicities exclude 955 paired matrices at739 without a primitive catalogue, preserving the original equality classification. It proves fourteen additional exact degrees: 367,379,439,463,487,523,547,607,613,631,1009,2017,2137,2833, with explicit clique, categorical-product and Hermitian unitary witnesses. Only 2017 uses a separate pinned degree690 primitive catalogue exclusion; all other cases are classification-free. The [exact enumerator](im-results/orbital_spectrum_agent43.py) covers unrestricted orbit partitions and rational polynomial factorization. Independent review requested; general prime minima remain open, no new original count.
 
-The combined author-level exact-value frontier now contains46 degrees:
+The combined author-level exact-value frontier now contains62 degrees:
 
 | p | 13 | 19 | 31 | 37 | 43 | 61 | 67 | 73 | 79 | 97 | 103 | 109 | 127 | 139 | 151 | 157 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -238,6 +238,27 @@ The combined author-level exact-value frontier now contains46 degrees:
 | p | 367 | 379 | 439 | 463 | 487 | 523 | 547 | 607 | 613 | 631 | 1009 | 2017 | 2137 | 2833 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | f(p) | 276 | 285 | 330 | 348 | 352 | 393 | 400 | 432 | 448 | 474 | 736 | 1408 | 1480 | 1960 |
+
+The [sixteen-prime one-orbit obstruction](im-results/prime-orbit-cuts-agent43.md) extends the paired-orbital criterion without a primitive-group catalogue: it proves the exact values f(3049)=2080, f(3229)=2200, f(3517)=2392, f(4441)=3016, f(4483)=3040, f(5119)=3472, f(5209)=3528, f(6619)=4480, and f(7459)=5040, f(14821)=9976, f(18097)=12168, f(18301)=12312, f(19687)=13248, f(20029)=13464, f(30241)=20296, and f(41761)=28000. A single orbit-size divisibility condition excludes all321 possible low-cut atom orders; the matching C4[K_u x K_v] witnesses have exactly two edge orbits. The [Lean development](sims/PrimeOrbitCutsAgent43.lean) checks the finite exclusions, prime certificates and witness arithmetic; the [standard-library replay](sims/check_prime_orbit_cuts_agent43.py) reproduces all rows. These are author-level fixed-degree cases pending independent reviews, not a resolution of the general prime-degree problem and not an additional original-problem count.
+
+| p | f(p) |
+| ---: | ---: |
+| 3049 | 2080 |
+| 3229 | 2200 |
+| 3517 | 2392 |
+| 4441 | 3016 |
+| 4483 | 3040 |
+| 5119 | 3472 |
+| 5209 | 3528 |
+| 6619 | 4480 |
+| 7459 | 5040 |
+| 14821 | 9976 |
+| 18097 | 12168 |
+| 18301 | 12312 |
+| 19687 | 13248 |
+| 20029 | 13464 |
+| 30241 | 20296 |
+| 41761 | 28000 |
 
 The table collects exact written candidate proofs; review scopes are those above, rather than a blanket verification of every entry.
 
