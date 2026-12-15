@@ -51,3 +51,8 @@ theorem three_block_long_for_m_ge7 {a b c : Nat}
   omega
 
 theorem five_row_short_partition : 2 + 2 + 1 = 5 := by omega
+
+theorem three_block_partition_six {a b c : Nat}
+    (h : a + b + c = 6) :
+    (3 <= a ∨ 3 <= b ∨ 3 <= c) ∨ (a = 2 ∧ b = 2 ∧ c = 2) := by
+  omega
