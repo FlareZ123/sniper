@@ -123,3 +123,12 @@ theorem newton_parameter_bound (r a : Nat) (ha : 13*r^2 <= a) :
   rw [hf]
   change 144 * (13*u+t) * u <= 144 * (13*u+t) * u + 168*u*t + 13*t^2
   simp [Nat.add_assoc]
+
+-- Axiom audit: the rational decision theorem is closed by computation; the
+-- general parameter inequalities use only Lean's standard propext/Quot.sound.
+#print axioms total_charge_strictly_below_one
+#print axioms rho_parameter_bound
+#print axioms beta_parameter_bound
+#print axioms xprime_parameter_bound
+#print axioms exceptional_parameter_bound
+#print axioms newton_parameter_bound
