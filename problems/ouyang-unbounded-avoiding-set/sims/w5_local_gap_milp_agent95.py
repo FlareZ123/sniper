@@ -85,6 +85,10 @@ result = milp(
 print("local-gap status:", result.status, result.message)
 print("local-gap objective:", result.fun)
 print("local-gap MIP gap:", result.mip_gap)
+if result.status != 0:
+    raise SystemExit(f"local-gap MILP did not prove optimality: status={result.status}")
+assert result.fun >= 60, result.fun
+assert result.mip_gap is not None and result.mip_gap <= 1e-9, result.mip_gap
 if result.x is not None:
     print("local-gap pair excesses:", [int(round(v)) for v in result.x[:15]])
     print("local-gap triangle excesses:", [int(round(v)) for v in result.x[15:33]])
