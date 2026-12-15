@@ -8,6 +8,9 @@ on:
       - 'problems/davenport-c6-rank4/im-results/even-complement-agent4.md'
       - 'problems/davenport-c6-rank4/sims/agent4_zero_residual.py'
       - 'problems/davenport-c6-rank4/sims/EvenComplement4.lean'
+      - 'problems/davenport-c6-rank4/im-results/nonzero-singleton-profile-agent4.md'
+      - 'problems/davenport-c6-rank4/sims/NonzeroSingleton4.lean'
+      - 'problems/davenport-c6-rank4/sims/agent4_nonzero_singleton_profiles.py'
       - '.github/workflows/agent4-davenport-zero-residual.yml'
 permissions:
   contents: read
@@ -31,6 +34,8 @@ jobs:
         env:
           OPENBLAS_NUM_THREADS: '1'
         run: python 'problems/davenport-c6-rank4/sims/agent4_zero_residual.py' --shape ${{ matrix.shape }} --cmax 2 --require-closed
+      - name: New three-profile nonzero-singleton replay
+        run: python 'problems/davenport-c6-rank4/sims/agent4_nonzero_singleton_profiles.py'
   kernel:
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -51,6 +56,7 @@ jobs:
           lean --version
           lean --trust=0 'problems/davenport-c6-rank4/sims/ZeroSingleton4.lean' | tee /tmp/zero-lean.log
           lean --trust=0 'problems/davenport-c6-rank4/sims/EvenComplement4.lean' | tee /tmp/even-lean.log
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/davenport-c6-rank4/sims/NonzeroSingleton4.lean' | tee /tmp/nonzero-singleton-lean.log
           grep -F "'ZeroSingleton4.coverage' does not depend on any axioms" /tmp/zero-lean.log
           grep -F "'ZeroSingleton4.all_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/zero-lean.log
           grep -F "'EvenComplement4.one_zero_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/even-lean.log
