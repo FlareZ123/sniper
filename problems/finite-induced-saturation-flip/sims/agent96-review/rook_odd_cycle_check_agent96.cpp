@@ -5,7 +5,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <cstdio>
-#include <functional>
+#include <cstdlib>
 #include <vector>
 using namespace std;
 
@@ -39,12 +39,10 @@ int main(int argc, char** argv) {
     cycles.push_back(mask);
   } while (next_permutation(p.begin() + 1, p.end()));
   sort(cycles.begin(), cycles.end());
-  if (cycles.size() != 1u) {
-    unsigned long long expected = 1;
-    for (int j = 2; j <= ell - 1; ++j) expected *= j;
-    expected /= 2;
-    if (cycles.size() != expected) return 3;
-  }
+  unsigned long long expected = 1;
+  for (int j = 2; j <= ell - 1; ++j) expected *= j;
+  expected /= 2;
+  if (cycles.size() != expected) return 3;
 
   vector<vector<int>> subsets, byPair(n * n);
   vector<int> cur;
