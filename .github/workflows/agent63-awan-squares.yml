@@ -9,6 +9,7 @@ on:
       - 'problems/awan-sumset-popularity/sims/AwanLocalPrime11.lean'
       - 'problems/awan-sumset-popularity/sims/check_awan_local_prime11.py'
       - 'problems/awan-sumset-popularity/sims/check_local_prime_rigidity63.py'
+      - 'problems/awan-sumset-popularity/sims/awan_1001_census63.cpp'
 permissions:
   contents: read
 jobs:
@@ -26,6 +27,7 @@ jobs:
             problems/awan-sumset-popularity/sims/AwanLocalPrime11.lean
             problems/awan-sumset-popularity/sims/check_awan_local_prime11.py
             problems/awan-sumset-popularity/sims/check_local_prime_rigidity63.py
+            problems/awan-sumset-popularity/sims/awan_1001_census63.cpp
       - name: Compile and exhaustively replay exact pair-sum census
         run: |
           source=problems/awan-sumset-popularity/sims/awan_squares63.cpp
@@ -43,6 +45,11 @@ jobs:
         run: python3 problems/awan-sumset-popularity/sims/check_awan_local_prime11.py
       - name: Classify all small local-rigidity primes and replay explicit witnesses
         run: python3 problems/awan-sumset-popularity/sims/check_local_prime_rigidity63.py
+      - name: Exhaustively census all 1001-divisible pair sums through h=250000
+        run: |
+          source=problems/awan-sumset-popularity/sims/awan_1001_census63.cpp
+          g++ -std=c++20 -O3 -Wall -Wextra -Werror "$source" -o "$RUNNER_TEMP/awan_1001_census63"
+          "$RUNNER_TEMP/awan_1001_census63" | tee "$RUNNER_TEMP/awan_1001-census63.jsonl"
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
