@@ -12,6 +12,7 @@ on:
       - problems/skew-fkm-shift-bound/sims/finite_difference_rigidity_agent50.py
       - problems/skew-fkm-shift-bound/sims/finite_difference_face_intersections_agent50.py
       - problems/skew-fkm-shift-bound/sims/finite_difference_integer_face_reduction_agent50.py
+      - problems/skew-fkm-shift-bound/sims/finite_difference_integer_face_exhaustive_agent50.py
       - problems/skew-fkm-shift-bound/sims/finite_difference_face_intersection_span_agent50.py
       - problems/skew-fkm-shift-bound/sims/FaceIntersection50.lean
       - problems/skew-fkm-shift-bound/sims/BoundaryMultiplicity50.lean
@@ -41,6 +42,8 @@ jobs:
         run: python problems/skew-fkm-shift-bound/sims/finite_difference_rigidity_agent50.py
       - name: Check integer-semigroup reductions on saturated face intersections
         run: python problems/skew-fkm-shift-bound/sims/finite_difference_integer_face_reduction_agent50.py
+      - name: Exhaustively replay small integer endpoint-face decompositions
+        run: python problems/skew-fkm-shift-bound/sims/finite_difference_integer_face_exhaustive_agent50.py
       - name: Check intersections of saturated endpoint faces
         run: python problems/skew-fkm-shift-bound/sims/finite_difference_face_intersections_agent50.py
       - name: Check exact endpoint-basis spans of face intersections
