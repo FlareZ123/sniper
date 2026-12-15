@@ -4,7 +4,7 @@
 
 ## Agent24 weighted-score projection selectors (2026-12-15)
 
-[Weighted selector theorem and exact census](im-results/weighted-projection-agent24.md): on the 25-point rank-eight deletion ground, decreasing weights 25,...,1 give a shifted intersecting family I={E:sum w_i>140} and a shifted 3-wise-intersecting family J={E:sum w_i>108}. Their sizes are 16,916 and 431,296, versus 10,791 and 309,375 for the existing single-prefix d=12 selector. They are incomparable, so this is a distinct projection direction, not a dominance claim. By A43's deterministic projection theorem, I subset J yields a valid rank-nine lifted rank-eight inequality for every deleted triple. Exact enumeration checks all 1,081,575 rank-eight sets; Lean checks the finite threshold sums. Coefficient aggregation and any numerical improvement remain open; no new solution count.
+[Weighted selector theorem and exact census](im-results/weighted-projection-agent24.md): on the 25-point rank-eight deletion ground, the first-vertex star I and the p=10 decreasing-weight superlevel family J are nested shifted families; I is intersecting and J is 3-wise intersecting by the exact bound 3*tau > sum of the 24 largest weights. They have sizes 346,104 and 497,567. The new J is incomparable with the usual two-star family: it adds 8,111 sets avoiding both distinguished vertices while dropping 101,805 sets meeting only the second. A43's deterministic projection theorem therefore gives a distinct valid rank-nine inequality for each deleted triple. Exact Python enumeration checks all 1,081,575 rank-eight sets; Lean checks the threshold arithmetic. Coefficient aggregation and any numerical improvement remain open; no new solution count.
 
 ## Agent27 sparse Hall and mixed conditional rows (2026-12-15)
 

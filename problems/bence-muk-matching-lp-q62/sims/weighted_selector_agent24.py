@@ -1,18 +1,22 @@
 from itertools import combinations
 def test():
- n,k=25,8; w=tuple(range(25,0,-1)); sets=tuple(combinations(range(n),k)); wi,wj,pi,pj=set(),set(),set(),set()
+ n,k=25,8; w=tuple((25-i)**10 for i in range(n)); sets=tuple(combinations(range(n),k))
+ top24=sum(w[:24]); tau=top24//3+1
+ I,J,two=set(),set(),set()
  for e in sets:
-  s=sum(w[i] for i in e); p=sum(i<12 for i in e)
-  if s>=141: wi.add(e)
-  if s>=109: wj.add(e)
-  if 2*p>12: pi.add(e)
-  if 3*p>12: pj.add(e)
- assert len(sets)==1081575 and sum(w[:16])==280 and sum(w[:24])==324
- assert 2*141>280 and 3*109>324 and wi<=wj and pi<=pj
+  s=sum(w[i] for i in e)
+  if 0 in e: I.add(e)
+  if s>=tau: J.add(e)
+  if 0 in e or 1 in e: two.add(e)
+ min_star=w[0]+sum(j**10 for j in range(1,8))
+ assert len(sets)==1081575 and top24==267600699270124
+ assert tau==89200233090042 and 3*tau>top24
+ assert min_star==95367785456325 and min_star>tau
+ assert I<=J and len(I)==346104 and len(J)==497567
+ assert len(J-I)==151463 and len(sets)-len(J)==584008
+ assert len(J-two)==8111 and len(two-J)==101805 and len(J&two)==489456
  assert all(w[i]>=w[j] for i in range(n) for j in range(i,n))
- assert wi-pi and pi-wi and wj-pj and pj-wj
- assert (len(wi),len(wj))==(16916,431296)
- assert (len(pi),len(pj))==(10791,309375)
- assert (len(wi&pi),len(wj&pj))==(7256,281217)
- print("Weighted selector census PASS:",len(wi),len(wj))
+ print("Weighted selector |I|, |J|, |J\\I|:",len(I),len(J),len(J-I))
+ print("Against two-star: J\\J2, J2\\J, intersection:",len(J-two),len(two-J),len(J&two))
+ print("Exact p=10 weighted selector census: PASS")
 if __name__=="__main__": test()
