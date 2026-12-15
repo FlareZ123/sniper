@@ -1,6 +1,6 @@
 # Improved quadratic threshold for the four-run skew shift theorem
 
-**Superseded:** The stronger [threshold-four proof](uniform-middle-threshold-four-agent3.md) now establishes the same cap at (S\ge4(c+2)^2). This file preserves the intermediate threshold-eight derivation as historical supporting evidence; use the threshold-four proof and current problem README for the authoritative statement.
+**Superseded:** The stronger [threshold-four proof](uniform-middle-threshold-four-agent3.md) now establishes the same cap at \(S\ge4(c+2)^2\). This file preserves the intermediate threshold-eight derivation as historical supporting evidence; use the threshold-four proof and current problem README for the authoritative statement.
 
 
 
