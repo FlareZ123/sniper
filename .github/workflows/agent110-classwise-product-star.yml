@@ -1,0 +1,35 @@
+name: Agent 110 classwise-product odd-star minimax
+
+on:
+  push:
+    branches:
+      - ci/agent110
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          lean --version
+
+      - name: Check Lean aggregation certificate
+        run: lean problems/l1-factor-compression-incidence/sims/finite_jensen_certificate110.lean
+
+      - name: Run deterministic numerical regression
+        run: python3 problems/l1-factor-compression-incidence/sims/test_classwise_product_star110.py
