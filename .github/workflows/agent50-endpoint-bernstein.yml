@@ -14,6 +14,7 @@ on:
       - problems/skew-fkm-shift-bound/sims/finite_difference_integer_face_reduction_agent50.py
       - problems/skew-fkm-shift-bound/sims/finite_difference_integer_face_exhaustive_agent50.py
       - problems/skew-fkm-shift-bound/sims/finite_difference_face_intersection_span_agent50.py
+      - problems/skew-fkm-shift-bound/sims/endpoint_facet_integer_lifting_agent50.py
       - problems/skew-fkm-shift-bound/sims/FaceIntersection50.lean
       - problems/skew-fkm-shift-bound/sims/BoundaryMultiplicity50.lean
       - problems/skew-fkm-shift-bound/im-results/endpoint-derivative-cone-agent50.md
@@ -48,6 +49,8 @@ jobs:
         run: python problems/skew-fkm-shift-bound/sims/finite_difference_face_intersections_agent50.py
       - name: Check exact endpoint-basis spans of face intersections
         run: python problems/skew-fkm-shift-bound/sims/finite_difference_face_intersection_span_agent50.py
+      - name: Check integer lifting on saturated endpoint facets
+        run: python problems/skew-fkm-shift-bound/sims/endpoint_facet_integer_lifting_agent50.py
       - name: Install pinned Lean with elan
         shell: bash
         run: |
