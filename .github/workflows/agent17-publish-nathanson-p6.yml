@@ -1,0 +1,35 @@
+name: Agent17 guarded Nathanson P6 promotion
+on:
+  push:
+    branches:
+      - ci/agent17
+    paths:
+      - '.github/workflows/agent17-publish-nathanson-p6.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent17'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '7c13c04bede24847fe82757f8997a00bef3ea6ba'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '504f74ec94b1751209be7c7fcf1ab15025593b08'
+          AGENT: 'agent17'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent17-d4-20261215-discovery-amber-3f8d'
+          CLAIMED_AT: '2026-12-15T06:44:35.753Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/nathanson-mstd-affine-infinitude/results/agent106-problem6.md":"89d02facc1b86fd24c76e3253a7ec7a1f36f5992","problems/nathanson-mstd-affine-infinitude/sims/freiman_minimum106.cpp":"752da441c225b2a96da14440389c78597aec0b80","problems/nathanson-mstd-affine-infinitude/results/review-agent143-p6-p7.md":"8d15218ba8cdb605e852bf79fbb20299641830ce"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
