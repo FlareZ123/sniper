@@ -1,0 +1,21 @@
+name: Agent 50 dense caterpillar valuation regression
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - problems/caterpillar-ps4-reconstruction/sims/agent50/dense_valuation_regression.py
+      - .github/workflows/agent50-dense-caterpillar.yml
+permissions:
+  contents: read
+jobs:
+  exact-transfer-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Compare exact transfer DP with minimum-cover formula
+        run: python3 problems/caterpillar-ps4-reconstruction/sims/agent50/dense_valuation_regression.py
