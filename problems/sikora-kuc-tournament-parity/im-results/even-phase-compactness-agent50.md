@@ -165,15 +165,15 @@ Thus, after the proposed finite-difference approximation is independently justif
 
 ## Conditional local-atom corollary
 
-The preceding lemmas give the following precise implication. Fix a phase bound \(C\), and take \(\varepsilon_0=1/10\). The compactness theorem supplies \(N,\eta>0\). Suppose the exact block-phase calculation establishes, for every \(1\le k\le N+1\), sampled-value errors
+The preceding lemmas give the following precise implication. Fix a phase bound \(C\), and take \(\varepsilon_0=1/10\). The compactness theorem supplies \(M,\eta>0\); enlarge \(M\) if necessary so \(M\ge2\), and put \(N=2M\). Suppose the exact block-phase calculation establishes, for every \(1\le k\le N+1\), sampled-value errors
 \[
-|G_e(k\lambda)-F_e(k\lambda)|\le C_N\lambda^{N+1}
+|G_e(k\lambda)-F_e(k\lambda)|\le C_{N,B}\lambda^{N+1}
 \]
-for both parities, with coefficient bounds \(B^n\) as above. The Vandermonde lemma then gives
+for both parities, with coefficient bounds \(B^n\) as above. The phase-concentration estimate supplies this error whenever the exact block decomposition holds and \(d_\lambda\le c\lambda^{3N+2}\). The Vandermonde lemma then gives
 \[
 \max_{n\le N}|a_n-f_n|\le K_{N,B}\lambda.
 \]
-Since every original \(a_{2m}\ge0\), this forces \(f_{0,2m}\ge-K_{N,B}\lambda\) for \(m\le N/2\). For sufficiently small \(\lambda\), the compactness witness \(f_{0,2m}\le-\eta\) rules out \(\max(|c_0|,|c_1|)\ge1/10\). Hence both phase parameters lie within \(1/10\) of zero. The explicit bounds above then give
+Since every original \(a_{2m}\ge0\), this forces \(f_{0,2m}\ge-K_{N,B}\lambda\) for \(m\le M\). For sufficiently small \(\lambda\), the compactness witness \(f_{0,2m}\le-\eta\) rules out \(\max(|c_0|,|c_1|)\ge1/10\). Hence both phase parameters lie within \(1/10\) of zero. The explicit bounds above then give
 \[
 f_{0,2}\ge0.79,\qquad f_{1,1}\ge0.9,\qquad f_{1,3}\ge0.67.
 \]
