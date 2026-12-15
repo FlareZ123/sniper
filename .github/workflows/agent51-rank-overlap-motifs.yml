@@ -1,0 +1,22 @@
+name: Agent 51 rank overlap motif pole gate
+on:
+  push:
+    branches: [ci/agent51]
+    paths:
+      - '.github/workflows/agent51-rank-overlap-motifs.yml'
+      - 'problems/mahonian-positive-representations/sims/rank_overlap_motifs51.py'
+      - 'problems/mahonian-positive-representations/im-results/rank-overlap-motifs-agent51.md'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/mahonian-positive-representations/sims
+            problems/mahonian-positive-representations/im-results
+      - run: python3 -u problems/mahonian-positive-representations/sims/rank_overlap_motifs51.py
