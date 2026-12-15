@@ -98,6 +98,20 @@ Summing the disjoint (e\)-shells gives the all-prefix bound
 ]
 The example (C=\{b,ab,aab\}\) shows why the sum over (e\) is needed: the same trimmed core can occur in different exterior-padding phases, but the core injection is valid within each fixed-(e\) shell. When (r=0\) and (J\le3\), (2) simplifies to (\binom{N+t+J}{J}\), still cubic or lower. Positive-(r\) shells retain the higher-degree terms identified above.
 
+### Closed form when J<=3 and r<=2
+
+Write (m=N+t) and (\\Theta_{J,r}(m)=\\sum_{e=0}^{J}\\Psi_{J-e+r}(m)). For (J\\le3) and (r\\le2), the preceding hockey-stick identities give
+[
+\\Theta_{J,r}(m)
+=
+\\binom{m+J+r}{J+r}
+-
+\\mathbf 1_{r\\ge1}\\binom{m+r-1}{r-1}
+-
+\\mathbf 1_{(J,r)=(3,2)}.
+]
+In particular, (\\Theta_{J,0}(m)=\\binom{m+J}{J}) has degree at most three. For positive (r), the formula makes the degree-four/five contribution explicit rather than hiding it in a sum over exterior phases.
+
 ## Why this is useful, and what it does not prove
 
 The existing complete-core inequality counts complete source words and complete multi-factor realizations. Equation (1) adds a controlled *unfinished last factor* without pretending that an arbitrary partial factor is itself a codeword. It is an exact shell bound, with the remaining (a)- and (b)-counts of the unfinished suffix kept visible.
