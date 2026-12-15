@@ -1,0 +1,38 @@
+name: Agent 22 Wood clique threshold certificate
+
+on:
+  push:
+    branches:
+      - ci/agent22
+    paths:
+      - 'problems/wood-large-clique-minor-bound/**'
+      - '.github/workflows/agent22-wood-clique-threshold.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/wood-large-clique-minor-bound
+      - name: Run exact arbitrary-precision clique certificate
+        run: python3 problems/wood-large-clique-minor-bound/sims/wood_clique_counterexample_agent22.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check entropy-threshold algebra
+        run: |
+          lean --version
+          lean problems/wood-large-clique-minor-bound/im-results/wood_phi_threshold_agent22.lean
