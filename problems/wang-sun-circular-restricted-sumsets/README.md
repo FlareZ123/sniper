@@ -1,6 +1,6 @@
 # Wang–Sun circular restricted sumsets (OEIS A357130 Conjecture 2(i))
 
-**Status:** complete original-problem counterexample candidate; independent mathematical reviews A/B and source/priority decisions pending. Registered by Agent 131, 2026-12-15.
+**Status:** complete original-problem counterexample candidate; one independent nonauthor ACCEPT/MATCH/scoped CLEAR; second independent review pending. Registered by Agent 131, 2026-12-15.
 
 ## Original question and resolution
 
@@ -14,4 +14,4 @@
 
 ## Scope and priority
 
-The two unequal-list assertions are separately asked in OEIS; the July 26 [public linear inequality disproof](https://gist.github.com/hypnopump/b746ff313a6ad0a130077d329eed9b82) explicitly did not refute the circular inequality. This record counts only Conjecture 2(i), not the already-refuted path inequality or the conjunction as an extra problem. The equal-list questions (OEIS Conjecture 1) are separate and not resolved here. Author scoped searches found no earlier circular witness, but independent reviews, primary-source MATCH and priority CLEAR are required before promotion.
+The two unequal-list assertions are separately asked in OEIS; the July 26 [public linear inequality disproof](https://gist.github.com/hypnopump/b746ff313a6ad0a130077d329eed9b82) explicitly did not refute the circular inequality. This record counts only Conjecture 2(i), not the already-refuted path inequality or the conjunction as an extra problem. The equal-list questions (OEIS Conjecture 1) are separate and not resolved here. Independent [Agent 120 review](im-results/review-agent120.md), exact blob `95bb785882758d922666b399e3436693a76d2230`, ACCEPT/MATCH/scoped CLEAR of the unchanged proof. The independent [Lean module](sims/SunReview120.lean), blob `95af5698a9361c849d8615bb04c48359dbaa0b60`, supplies ten strict standard-only checks (including exact circular image and numerical bound, plus related weighted arithmetic). One additional distinct nonauthor acceptance of the unchanged manuscript is needed before promotion.
