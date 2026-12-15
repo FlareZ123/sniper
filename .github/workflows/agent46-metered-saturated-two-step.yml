@@ -1,0 +1,73 @@
+name: Agent46 n19 saturated-tail two-arrival witness
+on:
+  push:
+    branches: [ci/agent46]
+    paths:
+      - '.github/workflows/agent46-metered-saturated-two-step.yml'
+      - 'problems/metered-permutation-invariance/sims/parking_two_step_saturated_agent46.cpp'
+      - 'problems/metered-permutation-invariance/sims/verify_two_step_saturated_agent46.py'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - run: |
+          cd problems/metered-permutation-invariance/sims/
+          g++ -O2 -std=c++17 -fopenmp -DORACLE parking_two_step_saturated_agent46.cpp -o /tmp/oracle
+          export OMP_NUM_THREADS=2
+          for s in 1 -1; do
+            /tmp/oracle 9 4 4 1 2 "$s" 0 4 1
+            /tmp/oracle 9 4 5 2 2 "$s" 0 5 2
+            /tmp/oracle 9 5 6 2 1 "$s" 0 5 1
+            /tmp/oracle 8 4 7 1 2 "$s" 0 4 1
+            /tmp/oracle 8 3 6 2 0 "$s" 0 4 2
+            /tmp/oracle 9 2 8 0 2 "$s" 0 4 1
+          done
+  bounds:
+    needs: oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {side: lower-small, t: 10, L: 11, K: 4, O: 2, sign: 1, H: 30}
+          - {side: upper-small, t: 11, L: 10, K: 4, O: 2, sign: -1, H: 30}
+          - {side: lower, t: 10, L: 12, K: 4, O: 2, sign: 1, H: 36}
+          - {side: upper, t: 11, L: 11, K: 4, O: 2, sign: -1, H: 36}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          cd problems/metered-permutation-invariance/sims/
+          g++ -O3 -march=native -std=c++17 -fopenmp parking_two_step_saturated_agent46.cpp -o /tmp/parking
+          OMP_NUM_THREADS=4 /tmp/parking 19 ${{ matrix.t }} ${{ matrix.L }} ${{ matrix.K }} ${{ matrix.O }} ${{ matrix.sign }} ${{ matrix.H }} 8 2 | tee /tmp/${{ matrix.side }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.side }}-trace
+          path: /tmp/${{ matrix.side }}.log
+  certificate:
+    if: always() && needs.oracle.result == 'success'
+    needs: [oracle, bounds]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*-trace'
+          merge-multiple: true
+          path: /tmp/traces
+      - run: python3 problems/metered-permutation-invariance/sims/verify_two_step_saturated_agent46.py /tmp/traces/lower.log /tmp/traces/upper.log --lower-extra /tmp/traces/lower-small.log --upper-extra /tmp/traces/upper-small.log --through 300
