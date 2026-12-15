@@ -1,10 +1,17 @@
-name: Agent83 n22 exact all-length gate
+name: Agent83 n21 large signed rate separation
 on:
   push:
     branches: [ci/agent83]
 jobs:
-  gate:
+  investigate:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {t: 10, sign: 1, L: 13, K: 5, old: 2, side: lower}
+          - {t: 11, sign: -1, L: 12, K: 5, old: 2, side: upper}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -12,12 +19,28 @@ jobs:
       - run: |
           set -euxo pipefail
           cd problems/metered-permutation-invariance
-          python3 sims/verify_count22_agent83.py
-          g++ -O3 -std=c++17 -fopenmp -DORACLE sims/disk_ferrers_agent83.cpp -o /tmp/oracle
-          export OMP_NUM_THREADS=2
-          /tmp/oracle 7 4 5 1 0 0 1 0 1 2108 100 1
-          /tmp/oracle 7 4 5 1 0 0 1 1 -1 2108 100 1
-          /tmp/oracle 8 5 5 2 0 0 2,1 0 1 2108 100 1
-          /tmp/oracle 6 4 5 1 0 0 1 0 -1 2108 100 1
-          /tmp/oracle 6 4 6 0 0 0 1 0 1 2108 100 1
-          /tmp/oracle 8 5 5 1 0 0 2,1 1,0 -1 2108 100 1
+          g++ -O3 -march=native -std=c++17 -fopenmp sims/disk_ferrers_agent83.cpp -o /tmp/disk
+          export OMP_NUM_THREADS=4
+          free -h
+          df -h /tmp
+          /tmp/disk 21 ${{ matrix.t }} ${{ matrix.L }} ${{ matrix.K }} 0 0 ${{ matrix.old }} 0 ${{ matrix.sign }} 4007 200 75 | tee /tmp/${{ matrix.side }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.side }}
+          path: /tmp/${{ matrix.side }}.log
+  gate:
+    needs: investigate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*'
+          path: /tmp/traces
+      - run: |
+          set -euxo pipefail
+          cd problems/metered-permutation-invariance
+          python3 sims/verify_disk_rate_envelopes_agent83.py 21 10 --lower /tmp/traces/lower/lower.log --upper /tmp/traces/upper/upper.log
