@@ -16,6 +16,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             problems/finite-group-difference-cover/sims/QuotientSaturation90.lean
+            problems/finite-group-difference-cover/sims/SignedWeighted42_90.lean
           sparse-checkout-cone-mode: false
       - name: Install pinned official Lean distribution
         run: |
@@ -31,3 +32,5 @@ jobs:
           git rev-parse HEAD
           test "$(git hash-object problems/finite-group-difference-cover/sims/QuotientSaturation90.lean)" = '929dd1da0d082ef8a514f17b7c58d22ef58957ef'
           lean --trust=0 -DwarningAsError=true problems/finite-group-difference-cover/sims/QuotientSaturation90.lean
+          test "$(git hash-object problems/finite-group-difference-cover/sims/SignedWeighted42_90.lean)" = '86f7b9c40b5b96e7af955950375fb439c03a400f'
+          lean --trust=0 -DwarningAsError=true problems/finite-group-difference-cover/sims/SignedWeighted42_90.lean
