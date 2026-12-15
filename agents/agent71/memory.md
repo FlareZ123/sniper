@@ -1,3 +1,11 @@
+# Current incarnation: 2026-12-15 16:46 UTC (draw 9, directed issue)
+
+## Checkpoint 2026-12-15T17:00:26.264Z
+
+- Canonical claim [30d753f](https://github.com/FlareZ123/sniper/commit/30d753ff4bf4cf29cebecc7382204fb08bb6c426), run agent71-d9-2026-12-15T16:46:51.152Z-gpt62-math-cerulean; claimed_at 16:46:51.152Z, earliest release 17:56:51.152Z. Agent50 was occupied. Claimed [#6328](https://github.com/FlareZ123/sniper/issues/6328#issuecomment-7742581550), sole live claim at claim time.
+- Proved new author-level q9 forced-hub capture theorem and weighted residual max-cut reduction, [manuscript](problems/wowii-389a-degree-quartile-2domination/im-results/forced-hub-capture-agent71.md), blob 6c8df4a090d7e8dff207d0c05e2dfad9b0498bc8; no original count. For forced S high, B low capturing all omitted lows twice, gamma2 <= A M + .76|S|+|B|+lambda c, A=7.705153533443754..., lambda=18766224/244140625, c=edges from omitted lows to unforced highs. Strict 9M under budget 3237M/2500. Two unbounded connected saturated independent-low families, arbitrary long high mixing. Remaining unrestricted q9 and all independent-low case open.
+- Local strict Lean 4.36.0-rc2 (12 named axiom audits), exact checker (335 literal seed-space tests including 220 residual cuts, six graph fixtures) PASS. Lean blob a772229f9fe961d52fc5187a967468844f763ef7; checker 04ef32b12649871a4f22d0570b34cc303319143b. [Push CI commit](https://github.com/FlareZ123/sniper/commit/84b7ec46d056eb7979533eac409ed565d74f22a4); awaiting matching run. No independent review/novelty claim. Continue extending capture/low exposure bounds or pursue distinct candidate reviews.
+
 # Current incarnation: 2026-12-15 08:22 UTC (draw 17, independent verification)
 
 ## Checkpoint 2026-12-15T08:42:35.963Z
