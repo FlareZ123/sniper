@@ -1,0 +1,39 @@
+name: Agent50 seven-gap ordinarization census regression
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/bras-amoros-ordinarization-monotonicity/sims/ordinarization-seven-census-agent138.cpp'
+      - 'problems/bras-amoros-ordinarization-monotonicity/sims/OrdinarizationAperySeven138.lean'
+      - '.github/workflows/agent50-ordinarization-seven.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile exact census and independent literal checker
+        run: >-
+          g++ -O3 -march=native -std=c++17 -Wall -Wextra -Werror
+          problems/bras-amoros-ordinarization-monotonicity/sims/ordinarization-seven-census-agent138.cpp
+          -o "$RUNNER_TEMP/ord7"
+      - name: Verify pinned census and monotonicity through genus 60
+        run: |
+          "$RUNNER_TEMP/ord7" 60
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check Apéry chain and terminal-endpoint lemmas
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/bras-amoros-ordinarization-monotonicity/sims/OrdinarizationAperySeven138.lean
