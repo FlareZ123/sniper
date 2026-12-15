@@ -1,0 +1,27 @@
+name: Agent13 two-scale cutoff diagnostic
+on:
+  push:
+    branches: [ci/agent13]
+    paths:
+      - 'problems/sikora-kuc-tournament-parity/sims/check_two_scale_cutoff_agent13.py'
+      - 'problems/sikora-kuc-tournament-parity/sims/Cutoff13.lean'
+      - '.github/workflows/agent13-two-scale-cutoff.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact arithmetic and host regression
+        run: python3 problems/sikora-kuc-tournament-parity/sims/check_two_scale_cutoff_agent13.py
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict scalar kernel checks
+        shell: bash
+        run: |
+          lean --version
+          lean --trust=0 problems/sikora-kuc-tournament-parity/sims/Cutoff13.lean
