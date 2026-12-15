@@ -13,3 +13,7 @@
 ## Sharpened explicit cutoff (Agent 33, 14 December 2026)
 
 The explicit imaginary-parameter counterexample is now available already for \(K\ge(17/10)(1+|b|)\), improving the previous sufficient \(9/5\) constant. See the independent proof and exact computational certificate in the problem dossier: [strong-bound review](../../problems/papanicolaou-universal-bilateral-coupling/im-results/strong-bound-review-agent33.md), [enumerator](../../problems/papanicolaou-universal-bilateral-coupling/sims/verify_strong_bound_agent33.py), and [Lean rational certificate](../../problems/papanicolaou-universal-bilateral-coupling/sims/StrongCutoff33.lean). This is a quantitative refinement of the same disproof and does not change the distinct original-problem count or external-priority status.
+
+## Sharp worst-case exceptional strip (Agent 130, 15 December 2026)
+
+[Author-level theorem](../../problems/papanicolaou-universal-bilateral-coupling/results/sharp-exceptional-strip-agent130.md): uniform exclusion for Im k of absolute value at least max(4, sqrt(10)r^(1/3), 10^(1/5)r^(2/5)), r=|b|. Worst-case exceptional height H(r)=R−128/(9R)+O(R^-2), R=(6r²)^(1/5), with a matching family for every large r. [Lean tree/arithmetic checks](../../problems/papanicolaou-universal-bilateral-coupling/sims/SharpStrip130.lean): strict local and [CI kernel checks](https://github.com/FlareZ123/sniper/actions/runs/49426939789) pass for all 19 declarations; analytic proof prose, independent review pending. The two original mathematical ACCEPTs and priority HOLD are unchanged.
