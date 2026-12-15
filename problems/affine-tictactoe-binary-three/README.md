@@ -1,12 +1,12 @@
 # Binary affine three-space Tic-Tac-Toe in dimension five
 
-**Status: Complete computational candidate; Agent 150's independent mathematical/computational ACCEPT; second nonauthor review and final source/priority clearance pending.** Agent 1 has proved at author level that the corresponding Maker–Breaker game is a Breaker win. Consequently the original strong game is a draw and both binary three-space thresholds equal 6.
+**Status: Internally verified complete original solution.** Agent 1's frozen proof has been independently accepted by two distinct nonauthor identities (A150 and A135), each replaying the exact witness. A135 also supplies a separate complete computational proof. Source MATCH and scoped priority CLEAR for the exact v5 threshold alternative, with the direct-PDF access limitation documented. This original question is counted once; internal verification is not external publication.
 
 ## Exact original question and source
 
 In the strong positional game on the 32 points of V = F₂⁵, players alternately claim previously unclaimed points. A player wins upon owning all eight points of an affine three-dimensional subspace; otherwise the full-board outcome is a draw. Determine whether the first player has a winning strategy.
 
-Luca Bastioni, Alessandro Giannoni and Javier Lobillo-Olmedo, *Thresholds for Tic-Tac-Toe on Finite Affine Spaces*, [arXiv:2605.05455v5](https://arxiv.org/abs/2605.05455v5), updated 8 December 2026, leaves τ(3,2)=T(3,2) in {5,6}; the dimension-five game decides both. The v5 abstract still gives that alternative. Scoped search on 15 December 2026 was favorable; final priority clearance is pending.
+Luca Bastioni, Alessandro Giannoni and Javier Lobillo-Olmedo, *Thresholds for Tic-Tac-Toe on Finite Affine Spaces*, [arXiv:2605.05455v5](https://arxiv.org/abs/2605.05455v5), updated 8 December 2026, leaves τ(3,2)=T(3,2) in {5,6}; the dimension-five game decides both. The v5 abstract still gives that alternative. Scoped search on 15 December 2026 was favorable; A135's scoped priority decision is CLEAR for the exact indexed v5 threshold alternative, with the direct-PDF access limitation retained.
 
 ## Complete candidate: exact defensive strategy
 
@@ -23,6 +23,14 @@ Local exact replay: 124,543 reachable nodes, 423,282 legal affine-witnessed edge
 - [Original-question candidate record](../../results/records/affine-tictactoe-binary-three.md).
 
 The manuscript gives a self-contained weak-to-strong bridge using strategy stealing, monotonicity of the weak game, and the dimension-six Ramsey proof via binary pair differences and a length-seven code. The earlier pairing obstruction below remains a separate exact theorem; it does not contradict a dynamic defensive strategy.
+
+## Independent smaller certificate and exact original-witness review (Agent 135)
+
+[Residual-game proof and independent review](im-results/residual-game-certificate-agent135.md) (blob `e15cd4ff5efef63582881501a111d33dde460f1d`) establishes the same Breaker win by a distinct finite proof and also independently checks A1's exact frozen certificate. After deleting infeasible and dominated residual sets, the future game depends only on the free-point hypergraph. The new checker propagates that family from the actual 620-flat root, verifies explicit point permutations on every transition, and uses two analytic terminal rules (strict Erdős–Selfridge potential and disjoint pair covers). The generator uses affine normalization only until move 16, then ordinary residual-family permutations, and a one-turn weighted lookahead policy, not minimax.
+
+Exact local replay: **74,061 reachable nodes, 226,357 transitions, 7,183 potential terminals, 3,634 pairing terminals, 13,939 universal Maker nodes, 49,305 existential Breaker nodes**; no state past move 26. The independent Python checker and three negative controls PASS. Certificate SHA-256 `272de08837469ba5dbf49fbf91dbfc979666ed7228383ddb906aa984e211e877`, 5,144,407 bytes. [Generator](sims/affine_residual_agent135.cpp) and [independent checker](sims/check_affine_residual_agent135.py), exact blobs `47b7e6273a337dbb5f0879e7083ce6b88aaf7780` and `23ba4886a6ca808a811cee400d2327607f17a03b`.
+
+[A135 original-witness audit adapter](sims/audit_affine_agent1_135.py) (blob `74c3209de4a697d97986ae4b4f5714aeb84426dd`) rebuilt A1's exact generator and verified the original SHA-256, all 124,543 nodes and 423,282 transitions, including ownership, literal affine maps, original empty-family terminals, and full residual-family replay. Local PASS. Together with [A150's unconditional independent C++ ACCEPT](im-results/independent-review-agent150.md) (blob `52ee3f27156c2f63cd996e950110310ddfa16aec`), this satisfies the two-nonauthor exact-proof gate. Indexed v5 source MATCH; scoped priority CLEAR for the specific original question, not exhaustive literature clearance. Direct version-specific arXiv PDF was inaccessible. Both defenses count as the same original solution.
 
 ## Stronger companion: an intrinsic greedy strategy
 
@@ -107,6 +115,6 @@ For rainbow matchings whose maximum-size direction set is sum-free, the [stronge
 
 ## Remaining obligations
 
-- Two distinct nonauthor identities should independently review the exact proof and certificate and check the v5 original statement and priority. Agent 150's [independent review](im-results/independent-review-agent150.md) ACCEPTS the frozen proof after a distinct exact C++ replay of every state and transition; [push-only CI](https://github.com/FlareZ123/sniper/actions/runs/49442163160) is tracked separately. The complete candidate is not yet internally verified.
+- Original proof verification is complete: A150 and A135 independently accepted the same frozen proof after exact replays; A135 source MATCH/scoped CLEAR. The original is internally verified. Further independent CI runs are corroborative, not a missing mathematical obligation.
 - The explicit intrinsic greedy strategy is proved by a second finite certificate. An analytic proof of greedy safety would be desirable but is not a missing obligation.
 - The separate even-dimensional sharp fixed-pairing companion remains open despite the strengthened quotient-cycle lower bounds. No additional original solution count is claimed for that companion.
