@@ -8,6 +8,9 @@ A residual is reported, not silently counted as an exclusion.
 """
 import argparse
 import json
+import itertools as I
+import time
+from math import factorial, prod
 from collections import Counter
 from math import gcd
 import numpy as np
@@ -59,14 +62,14 @@ def initspace(ms,p):
     V=np.zeros((k,k),dtype=np.int64)
     V[:-1,:-1]=np.eye(k-1,dtype=np.int64)*ms[-1]
     V[-1,:-1]=-np.array(ms[:-1])
-    V[-1,-1]=-1
+    V[-1,-1]=sum(ms)-6
     if p:
         return V*pow(ms[-1],-1,p)%p,1
     return V,ms[-1]
 
 
 def child(V,D,h,p):
-    k=next(i for i,x in enumerate(h[:-1]) if x)
+    k=max(i for i,x in enumerate(h[:-1]) if x)
     h=np.array(h,dtype=np.int64)
     a=int(h[k])
     keep=[i for i in range(len(h)) if i!=k]
@@ -170,43 +173,225 @@ def best_dual(E,ds,g,cap,sole,V,D,p=0,cmax=2):
     return best
 
 
-def solve(E,ds,g,cap,sole,p=0,cmax=2,limit=10000):
+def perms_groups(ds):
+    pos=0
+    blocks=[]
+    for d in ds:
+        by={}
+        for i,m in enumerate(d[6],pos):
+            by.setdefault(m,[]).append(i)
+        for v in by.values():
+            blocks.append((tuple(v),tuple(I.permutations(v))))
+        pos+=len(d[6])
+    for opts in I.product(*(x[1] for x in blocks)):
+        pi=list(range(pos))
+        for (inds,_),values in zip(blocks,opts):
+            for i,j in zip(inds,values):
+                pi[i]=j
+        yield tuple(pi)
+
+
+def rref_space(V,D,pi,p):
+    R=[list(map(int,V[list(pi),j]))+[D*(j==V.shape[1]-1)]
+       for j in range(V.shape[1])]
+    m=len(R)
+    n=len(R[0])
+    r=0
+    for j in range(n):
+        h=next((k for k in range(r,m)
+                if (R[k][j]%p if p else R[k][j])!=0),None)
+        if h is None:
+            continue
+        R[r],R[h]=R[h],R[r]
+        a=R[r][j]
+        if p:
+            R[r]=[x*pow(a,-1,p)%p for x in R[r]]
+            a=1
+        else:
+            R[r]=list(primitive(R[r]))
+            a=R[r][j]
+        for k in range(m):
+            if k==r:
+                continue
+            b=R[k][j]
+            if not b:
+                continue
+            row=[a*x-b*y for x,y in zip(R[k],R[r])]
+            R[k]=[x%p for x in row] if p else list(primitive(row))
+        r+=1
+        if r==m:
+            break
+    assert r==m
+    return tuple(tuple(x) for x in R)
+
+
+def bits(n):
+    while n:
+        low=n&-n
+        yield low.bit_length()-1
+        n^=low
+
+
+class ClauseSet:
+    """Globally necessary ORs of original missing-column hyperplanes."""
+    def __init__(self,k,p):
+        self.k=k
+        self.p=p
+        self.forms=[]
+        self.index={}
+        self.clauses=[]
+        self.seen=set()
+
+    def add(self,forms,rhs):
+        p=self.p
+        assert rhs and (not p or rhs%p)
+        mask=0
+        for v in forms:
+            v=tuple(map(int,v))
+            if p:
+                v=tuple(x%p for x in v)
+                if any(v):
+                    inv=pow(next(x for x in v if x),-1,p)
+                    v=tuple(x*inv%p for x in v)
+            else:
+                # For R=5,6 and C<=4, original coefficients/constant
+                # are bounded by 9: primitive reduction cannot lose a prime >=11.
+                assert not pf(gcd(*v))
+                v=primitive(v)
+            if not any(v):
+                return False
+            if v not in self.index:
+                self.index[v]=len(self.forms)
+                self.forms.append(v)
+            mask|=1<<self.index[v]
+        if mask in self.seen:
+            return False
+        if any((m&mask)==m for m,r in self.clauses):
+            return False
+        self.clauses=[(m,r) for m,r in self.clauses if (m&mask)!=mask]
+        self.clauses.append((mask,rhs))
+        self.seen.add(mask)
+        return True
+
+    def export(self):
+        return [(tuple(self.forms[i] for i in bits(m)),r)
+                for m,r in self.clauses]
+
+    def choose(self,V,D):
+        p=self.p
+        if not self.clauses:
+            return None
+        M=np.array(self.forms,dtype=np.int64).reshape(-1,self.k+1)
+        assert (self.k+1)*vmax(M)*(vmax(V)+D)<2**62
+        A=M[:,:-1]@V
+        A[:,-1]+=M[:,-1]*D
+        if p:
+            A%=p
+        true=0
+        free=0
+        for i in np.flatnonzero(np.all(A==0,axis=1)):
+            true|=1<<int(i)
+        for i in np.flatnonzero(np.any(A[:,:-1]!=0,axis=1)):
+            free|=1<<int(i)
+        opts=[]
+        for m,r in self.clauses:
+            if m&true:
+                continue
+            opts.append(((m&free).bit_count(),m,r))
+        if not opts:
+            return None
+        opts.sort()
+        best=None
+        for count,m,rhs in opts[:min(12,len(opts))]:
+            hs=set()
+            for i in bits(m&free):
+                v=A[i]
+                if p:
+                    inv=pow(next(int(x) for x in v if x),-1,p)
+                    assert vmax(v)*inv<2**62
+                    h=tuple((v*inv%p).tolist())
+                else:
+                    h=primitive(v)
+                hs.add(h)
+            if best is None or len(hs)<len(best[0]):
+                best=(hs,A,m,rhs)
+            if not hs:
+                break
+        return best
+
+
+def learn_clause(E,ans):
+    hs,eqs,ix,rhs,spec,Q=ans
+    ns,ts,par,hit,targets=spec
+    X,_=grid(E,ns,ts,par,hit)
+    forms=[]
+    for i in ix:
+        if i:
+            for t in targets:
+                forms.append(tuple(X[i,4:].tolist())+(int(X[i,:4].sum())-t,))
+    return forms,rhs
+
+
+def solve(E,ds,g,cap,sole,p=0,cmax=3,limit=100000,seed=()):
     ms=tuple(m for d in ds for m in d[6])
+    assert sum(ms) in (5,6)
+    assert not p or (11<=p<2**30 and pf(p)=={p})
     V,D=initspace(ms,p)
     ex=set()
     stats=Counter()
     bad=[]
     cache=set()
+    perms=tuple(perms_groups(ds))
+    identity=tuple(range(len(ms)))
+    clauses=ClauseSet(len(ms),p)
+    for forms,rhs in seed:
+        if not p or rhs%p:
+            clauses.add(forms,rhs%p if p else rhs)
     def visit(V,D):
-        key=(D,tuple(V.ravel().tolist()))
+        assert D>0 and vmax(V)+D<2**60
+        # The free-variable rows give rank preservation modulo any p not dividing D.
+        rows=set(map(tuple,V.tolist()))
+        for j in range(V.shape[1]-1):
+            assert tuple(D*(i==j) for i in range(V.shape[1])) in rows
+        if not p:
+            ex.update(pf(D))
+        key=rref_space(V,D,identity,p)
         if key in cache:
             return
-        cache.add(key)
+        cache.update(rref_space(V,D,pi,p) for pi in perms)
         stats['nodes']+=1
         if stats['nodes']>limit:
             raise RuntimeError('node limit')
-        assert vmax(V)+D<2**60
         if forbidden(ds,cap,V,D,p):
             stats['forbidden']+=1
             return
+        chosen=clauses.choose(V,D)
+        if chosen is None:
+            ans=best_dual(E,ds,g,cap,sole,V,D,p,min(cmax,2))
+            for C in range(3,cmax+1):
+                if ans is None:
+                    ans=best_dual(E,ds,g,cap,sole,V,D,p,C)
+            if ans is None:
+                bad.append((V.tolist(),D))
+                stats['unresolved']+=1
+                return
+            forms,rhs=learn_clause(E,ans)
+            assert clauses.add(forms,rhs),(forms,rhs)
+            stats['learned']+=1
+            if not p:
+                ex.update(pf(rhs))
+            chosen=clauses.choose(V,D)
+            assert chosen is not None
+        else:
+            stats['reused']+=1
+        hs,A,m,rhs=chosen
         if not p:
-            ex.update(pf(D))
-        ans=best_dual(E,ds,g,cap,sole,V,D,p,cmax)
-        if ans is None:
-            bad.append((V.tolist(),D))
-            stats['unresolved']+=1
-            return
-        hs,eqs,ix,rhs,spec,Q=ans
-        if not p:
-            ex.update(pf(rhs))
-            for i in ix:
-                if i:
-                    for v in eqs[i]:
-                        z=gcd(*v.tolist())
-                        if z:
-                            ex.update(pf(z))
+            for i in bits(m):
+                z=gcd(*A[i].tolist())
+                if z:
+                    ex.update(pf(z))
             for h in hs:
-                ex.update(pf(next(x for x in h[:-1] if x)))
+                ex.update(pf(next(x for x in reversed(h[:-1]) if x)))
         stats['certificates']+=1
         if not hs:
             stats['terminal']+=1
@@ -214,53 +399,66 @@ def solve(E,ds,g,cap,sole,p=0,cmax=2,limit=10000):
             W,DD=child(V,D,h,p)
             visit(W,DD)
     visit(V,D)
-    return bad,stats,ex
+    return bad,stats,ex,clauses.export()
 
 
-def all_cases(shape,groups):
+def all_cases(shape,groups,R=5):
     E=ES[shape]
-    cases=[c for c in gen(E) if sum(len(d[6]) for d in c[0])>=3]
-    assert len(cases)==(54,40,158,80)[shape]
-    assert sum(sum(len(d[6]) for d in c[0])==3 for c in cases)==(34,25,98,50)[shape]
-    assert not any(c[3] for c in cases)
+    cases=[c for c in gen(E,R) if sum(len(d[6]) for d in c[0])>=3]
+    if R==5:
+        assert len(cases)==(54,40,158,80)[shape]
+        assert sum(sum(len(d[6]) for d in c[0])==3 for c in cases)==(34,25,98,50)[shape]
+        assert not any(c[3] for c in cases)
     return [(i,c) for i,c in enumerate(cases) if sum(len(d[6]) for d in c[0])==groups]
 
 
 def run_case(shape,i,case,cmax,limit):
     E=ES[shape]
-    bad,stats,ex=solve(E,*case,cmax=cmax,limit=limit)
+    start=time.monotonic()
+    bad,stats,ex,cs=solve(E,*case,cmax=cmax,limit=limit)
     field_bad=[]
     field_stats={}
     if not bad:
         for p in sorted(ex):
-            b,s,_=solve(E,*case,p=p,cmax=cmax,limit=limit)
+            b,s,_,_=solve(E,*case,p=p,cmax=cmax,limit=limit,seed=cs)
             field_stats[p]=dict(s)
             if b:
                 field_bad.append((p,b))
     return dict(shape=shape,case=i,description=case,rational=bad,
                 exceptional=sorted(ex),fields=field_bad,
-                stats=dict(stats),field_stats=field_stats)
+                stats=dict(stats),field_stats=field_stats,clauses=len(cs),
+                seconds=round(time.monotonic()-start,2))
 
 
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--shape',type=int,required=True,choices=range(4))
-    parser.add_argument('--groups',type=int,default=3,choices=(3,5))
+    parser.add_argument('--R',type=int,default=5,choices=(5,6))
+    parser.add_argument('--groups',type=int,default=3,choices=(3,4,5,6))
     parser.add_argument('--case',type=int,action='append')
-    parser.add_argument('--cmax',type=int,default=2,choices=(2,3,4))
-    parser.add_argument('--limit',type=int,default=10000)
+    parser.add_argument('--cmax',type=int,default=3,choices=(2,3,4))
+    parser.add_argument('--limit',type=int,default=100000)
+    parser.add_argument('--group-specs',action='store_true')
     parser.add_argument('--require-closed',action='store_true')
     a=parser.parse_args()
-    cases=all_cases(a.shape,a.groups)
+    cases=all_cases(a.shape,a.groups,a.R)
     if a.case is not None:
         assert set(a.case)<={i for i,c in cases}
         cases=[(i,c) for i,c in cases if i in a.case]
-    closed=0
+    batches={}
     for i,c in cases:
+        ds,g,cap,sole=c
+        sig=(ds,tuple(specs(ES[a.shape],*c,cmax=a.cmax)),
+             tuple(bool(d[0] or x) for d,x in zip(ds,cap)))
+        batches.setdefault(sig if a.group_specs else i,[]).append((i,c))
+    closed=0
+    for batch in batches.values():
+        i,c=batch[0]
         r=run_case(a.shape,i,c,a.cmax,a.limit)
-        closed+=int(not r['rational'] and not r['fields'])
+        r['covers']=[j for j,_ in batch]
+        closed+=len(batch)*int(not r['rational'] and not r['fields'])
         print(json.dumps(r,sort_keys=True),flush=True)
-    print('SUMMARY',a.shape,a.groups,closed,len(cases),flush=True)
+    print('SUMMARY',a.R,a.shape,a.groups,closed,len(cases),flush=True)
     if a.require_closed:
         assert closed==len(cases)
 
