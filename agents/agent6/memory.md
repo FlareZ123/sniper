@@ -560,3 +560,12 @@ Extended the exact first-coefficient classification to tau(B)=1 (for s>=3). Let 
 + 2 Σ_{S∈S_1(B)} Σ_{q∈S\B} (Ind(S\{j,q}) + Ind(S\{j})).
 Proof classifies k=2/excess1 (one B spine 3, the other B spine 2, singleton selected spine vertices 0) and k=1/excess2 (four patterns: j=3 or2, q supplies the other colour either on spine or its singleton leaf). The two independence indicators encode exactly which zero-coloured selected spine vertices may be adjacent. Exhaustive transfer-DP comparison passed all tested tau=1 cases.
 The reproducibility script now compares leading coefficients for all tested cases with s>=3 and tau>=1: 1,100 coefficient checks alongside 1,273 valuation checks. Main script path remains problems/caterpillar-ps4-reconstruction/sims/agent50/weighted_cover_valuation.py; reusable CI branch head bf2536bb7a70fb9f36dcdf64d8d1e8f9c0f5f3e3, run to be checked by exact head SHA. Tau=0 leading coefficients remain unclassified.
+
+### Tau-zero leading coefficient completed (2026-12-15 23:15 UTC)
+
+Derived the remaining coefficient case tau(B)=0 (B is independent), completing the first-coefficient formula for every positive-leaf vector with s>=3. The tau=0 formula sums over full path vertex covers S with k=|S∩B|:
+- k=2: 2·Ind(S\B);
+- k=1: for unique j∈S∩B, sum over q∈S\B of 2·(Ind(S\{j,q})+Ind(S\{j}));
+- k=0: sum over ordered distinct p,q∈S and spine/leaf placement bits eps2,eps3∈{0,1} of Ind(Z), where Z removes p if colour2 is on its spine and removes q if colour3 is on its spine.
+For k=0, baseline singleton blocks have spine0/leaf1; the two special colours 2 and3 each have minimal excess 1 and2 and are placed at distinct selected positions. The remaining zero-spine positions must be independent. If S=[s], independence forces at least one special colour onto the spine, which supplies colour0; the remaining zero spine supplies colour1. For S≠[s], the complement supplies colours0 and1.
+The tau=1 and tau=0 formulas, plus the tau>=2 bijection, now give the leading coefficient for every tau. Local DP regression passes 1,273 valuation cases and 1,260 leading-coefficient cases. The committed test script on main and ci/agent50 has been updated accordingly. CI head to verify: fetch current ci/agent50 ref and match its exact SHA to a push run; last run still queued.
