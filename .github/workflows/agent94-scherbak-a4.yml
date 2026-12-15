@@ -1,0 +1,47 @@
+name: Agent94 Scherbak first-index-four exact all-residue certificate
+on:
+  push:
+    branches: [ci/agent94]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/a4_sieve_agent94.cpp'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/verify_a4_sieve_agent94.cpp'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_a4_annulus_agent94.py'
+      - '.github/workflows/agent94-scherbak-a4.yml'
+permissions:
+  contents: read
+jobs:
+  residue-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - {lo: 5, hi: 30, expected: 2340}
+          - {lo: 31, hi: 50, expected: 3563}
+          - {lo: 51, hi: 70, expected: 5153}
+          - {lo: 71, hi: 85, expected: 4905}
+          - {lo: 86, hi: 99, expected: 5390}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact analytic margins and all-residue certificate
+        shell: bash
+        env:
+          LO: ${{ matrix.lo }}
+          HI: ${{ matrix.hi }}
+          EXPECTED: ${{ matrix.expected }}
+        run: |
+          set -euo pipefail
+          python3 problems/scherbak-truncated-binomial-degeneracy/sims/check_a4_annulus_agent94.py
+          g++ -O3 -Wall -Wextra -Werror -std=c++17 problems/scherbak-truncated-binomial-degeneracy/sims/a4_sieve_agent94.cpp -o a4sieve
+          g++ -O3 -Wall -Wextra -Werror -std=c++17 problems/scherbak-truncated-binomial-degeneracy/sims/verify_a4_sieve_agent94.cpp -o a4verify
+          ./a4sieve "$LO" "$HI" 2000 > witnesses.csv
+          test "$(wc -l < witnesses.csv)" -eq "$EXPECTED"
+          ./a4verify "$LO" "$HI" < witnesses.csv
+          sha256sum witnesses.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a4-witnesses-${{ matrix.lo }}-${{ matrix.hi }}
+          path: witnesses.csv
+          retention-days: 7
