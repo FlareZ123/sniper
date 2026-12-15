@@ -1,0 +1,46 @@
+name: Agent131 square tails and sharp multiplicity
+on:
+  push:
+    branches: [ci/agent131]
+    paths:
+      - 'problems/square-tail-unique-cover/sims/check.py'
+      - 'problems/square-tail-unique-cover/sims/SquareTails.lean'
+      - '.github/workflows/agent131-square-tails.yml'
+permissions:
+  contents: read
+jobs:
+  exact-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/square-tail-unique-cover/sims/check.py
+            problems/square-tail-unique-cover/sims/SquareTails.lean
+          sparse-checkout-cone-mode: false
+      - name: Replay literal pair and polynomial covers
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/square-tail-unique-cover/sims/check.py')" = eba2401ba0f54523cbc8500cce0d84603f7179a6
+          test "$(git hash-object 'problems/square-tail-unique-cover/sims/SquareTails.lean')" = b6fdaca00489a3d4072b7856a3f3a280bc77fdae
+          python3 'problems/square-tail-unique-cover/sims/check.py' | tee /tmp/square-check.txt
+          grep -Fx 'square pair intersection cases: 4800' /tmp/square-check.txt
+          grep -Fx 'finite greedy and literal intersection checks PASS' /tmp/square-check.txt
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel check impossibility and infinite construction
+        run: |
+          set -euo pipefail
+          lean --version
+          lean 'problems/square-tail-unique-cover/sims/SquareTails.lean' | tee /tmp/square-lean.txt
+          test "$(grep -c 'depends on axioms:' /tmp/square-lean.txt)" = 9
+          if grep -E 'sorryAx|declaration has metavariables|error:' /tmp/square-lean.txt; then exit 1; fi
