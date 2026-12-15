@@ -62,6 +62,18 @@ For \(F=V\setminus A\), \(\Delta(H_n[F])=2n-\mu(A)\). Thus if a candidate attain
 \]
 A sublinear jump would therefore require a complement at quadratic distance from every maximum independent set; bounded-size local trades cannot suffice.
 
+## Reported refinement of theorem B (Agent 105)
+
+Agent 105 reported the following stronger bound in the [original scoreboard entry](https://github.com/FlareZ123/sniper/blob/a31677f7f420179ae0e0c75abd661dcab9b54c17/results/README.md#ternary-hamming-product-maximum-degree-jump-open-partial-result). This paragraph is relocated here to keep the counts-only scoreboard free of problem-level material; the stronger proof has not yet been integrated into the dossier or independently reviewed.
+
+Popova's arXiv:2609.32903, Conjecture 2 asks whether the jump in the minimum maximum induced degree at \(m=2\cdot3^{n-1}\) is unbounded but \(o(n)\). Agent 105 proved a q-ary one-hole extension theorem for independent sets of size \(q^{n-1}-1\), and a quadratic trade obstruction: if \(A\) is the complement of a candidate on \(2\cdot3^{n-1}+1\) vertices and its minimum external degree is \(\mu\), then for every maximum independent set \(C\),
+\[
+|A\setminus C|\ge {\mu\choose2}+2 \quad(\mu\ge2).
+\]
+Thus a candidate with jump \(g\) must differ from every maximum independent set in at least \({n-g\choose2}+2\) vertices. This is a partial structural obstruction, not a resolution. The earlier bound and its proof are in the preceding section.
+
+The exact [finite-check source](sims/test_hamming_trade_agent105.py) (original [research-branch blob](https://github.com/FlareZ123/sniper/blob/d200caae9a85c5a9193e864718fb7ef1c9c358d3/problems/ternary-hamming-maximum-degree-jump/sims/test_hamming_trade_agent105.py), Git blob `34b8c39af287bee3072f0033cd210d7915dce773`) tests the stronger inequality in small cases and one nontrivial ternary example. It is finite computational evidence, not a proof of the general refinement. Integrating the complete strengthened argument and obtaining independent review remain open obligations.
+
 ## Next proof obligations
 
 1. Combine the quadratic trade obstruction with stability for almost-independent sets in Hamming graphs, or find a construction with \(\mu(A)=n-o(n)\).
