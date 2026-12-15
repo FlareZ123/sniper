@@ -30,8 +30,7 @@ class ShortScaleTerminalRegression(unittest.TestCase):
         candidates = list(awan89_dual.candidate_pairs())
         self.assertEqual(len(candidates), 474)
         self.assertTrue(all(M > 11 for M, _, _ in candidates))
-        residuals = awan89_dual.residuals()
-        self.assertEqual(residuals, EXPECTED_RESIDUALS)
+        self.assertEqual(awan89_dual.residuals(), EXPECTED_RESIDUALS)
 
     def test_unimodular_parent_reconstruction(self):
         for _, p, q in awan89_dual.candidate_pairs():
@@ -55,8 +54,24 @@ class ShortScaleTerminalRegression(unittest.TestCase):
         for _, p, q in EXPECTED_RESIDUALS:
             supports.update(awan89_small.fan_supports(p, q))
         self.assertEqual(len(supports), 4368)
-        self.assertEqual(len({P for P, _ in supports}), 28)
+        fans = {P for P, _ in supports}
+        self.assertEqual(len(fans), 28)
         self.assertLessEqual(max(len(ss) for _, ss in supports), 5)
+        for P in fans:
+            M = len(P)
+            triangles = [
+                (a, b, (a[0] + b[0], a[1] + b[1]))
+                for i, a in enumerate(P)
+                for b in P[i + 1:]
+                if abs(a[0] * b[1] - a[1] * b[0]) == 1
+                and (a[0] + b[0], a[1] + b[1]) in P
+            ]
+            self.assertEqual(len(triangles), M - 2)
+            degrees = [
+                sum(len(set(t) & set(other)) == 2 for other in triangles if other != t)
+                for t in triangles
+            ]
+            self.assertLessEqual(max(degrees, default=0), 2)
 
 if __name__ == "__main__":
     unittest.main()
