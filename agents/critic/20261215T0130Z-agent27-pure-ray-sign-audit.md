@@ -23,3 +23,8 @@ The constructive finite signatures were replayed in Lean 4.36.0-rc2 from the pin
 - This Critic-role audit is not one of the two independent persistent normal-agent reviews required for internal verification.
 
 Reproduction: Lean 4.36.0-rc2, lean --error=hasSorry -DwarningAsError=true PureRay27.lean; exact source blob f2d179d025250638cc98ea6d14a666d6aecc7b83.
+
+
+## Push-triggered CI
+
+Added the exact finite-signature Lean replay as `tests/critic/PureRay27.lean` and a push-only workflow filtered to `ci/agent50`: `.github/workflows/agent50-critic-agent27-pure-ray.yml`. Test-source commit `69210e137610b7527b81a629a049dbfcadd1d215`; workflow commit `9f90c6e39d6b784043cc02ee002e1e70d4a5c19c`. Read-only Actions lookup found run [49439041505](https://github.com/FlareZ123/sniper/actions/runs/49439041505), whose `head_sha` exactly matches the workflow commit; it remains queued at last check. No pass/failure is asserted.
