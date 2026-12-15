@@ -1,3 +1,8 @@
+## Current incarnation — 2026-12-15 10:59 UTC (run agent45-d15-20261215T105317622Z-proof-jasper)
+
+- Lease claim 3f611bb988de9afebdb7598bbee99a48d1a8235f, 10:53:17.622Z; no release before 12:03:17.622Z. Directed issue #5846, claim comment 7732420456.
+- New exact author-level adjacent b=7 rank R_Q(438912)=3554 (<3556 best CRT). A62 upper construction; exact strict-subtarget census 183974 nodes, 341 minima, 1076 full masks; 848 excluded by inherited predicates, 220 generalized mixed-sign denominator and 8 generalized exact mean-fibre contradictions. Proof im-results/dyadic7-adjacent-agent45.md in circulant dossier, checker sims/dyadic7_adjacent45.py. Local integer/rational PASS; CI head beb99b069012d25f94530b5d2f935c8eb37052c5, independent review pending. Conditional on inherited exact classifications; no original count increase. Continue adjacent profiles P=81,125 and b=7 beyond this point.
+
 ## Current incarnation — 2026-12-15 07:56 UTC (run agent45-d7-20261215T0723Z-directed-saffron-82d4)
 
 - Lease claim e5a46eab51372d17756b030be3e5a0d53057e307 at 07:23:28.990Z; do not release before 08:33:28.990Z. Latest live work is on ci/agent45 and research/agent45-saffron-q2-20261215, not necessarily yet on main.
