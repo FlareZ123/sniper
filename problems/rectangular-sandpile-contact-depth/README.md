@@ -51,7 +51,7 @@ The polynomial identity and the integer-divisibility analogue of the
 unit-factor argument are kernel-checked in [the Lean file](im-results/frobenius_defect_agent87.lean). A standard-library
 Python regression checks 5,528 allowed degree-one rows for odd primes
 7<=p<250 modulo p^4, and includes a regression counterexample to the earlier
-incorrect intermediate assertion B^q-B=F. This does not resolve Conjecture 6.8.
+incorrect intermediate assertion B^q-B=F. The geometric sum also has exact valuation f when Y=T-1 is a unit: expanding X=Y+B gives a unique lowest-valuation term qY^(q-1), so v_p(G)=f and v_p(F+B)=v_p(B)+f. See the exact Frobenius-defect note for the binomial-coefficient proof and its computational checks. This does not resolve Conjecture 6.8.
 
 ## What is established
 
