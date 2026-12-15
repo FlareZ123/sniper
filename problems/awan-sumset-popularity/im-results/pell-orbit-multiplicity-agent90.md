@@ -26,7 +26,7 @@ Then
 \]
 The quotient is an integer whenever representations exist: N≡7 (mod 8), and all inert-prime exponents are even, so at least one split prime p≡7 (mod 8) has odd exponent and contributes an even factor to P₂(N). If an inert prime has odd exponent, there are no representations.
 
-In particular, if N=384D+7 is prime, then P₂(N)=2 and R(D)≤1. The bound applies to every subfamily with additional restrictions such as a height cutoff or the far-deficit triangle. It is complementary to the existing Gaussian divisor bound in 12D+1, rather than uniformly stronger. For D=1821, N=699271 is prime and 7 mod 8, so the new bound is 1; the existing Gaussian bound from 12D+1=21853=13·41² is 3. The actual pair (0,12) is unique.
+In particular, if N=384D+7 is prime, then P₂(N)=2 and R(D)≤1. Since N≡1 (mod 3), the inert prime 3 never divides N. The inert prime 5 forces v₅(N) even: in particular D≡7,12,17,22 (mod 25) gives v₅(N)=1 and hence R(D)=0; if D≡2 (mod 5), any representation forces D≡2 (mod 25). The bound applies to every subfamily with additional restrictions such as a height cutoff or the far-deficit triangle. It is complementary to the existing Gaussian divisor bound in 12D+1, rather than uniformly stronger. For D=1821, N=699271 is prime and 7 mod 8, so the new bound is 1; the existing Gaussian bound from 12D+1=21853=13·41² is 3. The actual pair (0,12) is unique.
 
 ## Exact Pell reduction
 
