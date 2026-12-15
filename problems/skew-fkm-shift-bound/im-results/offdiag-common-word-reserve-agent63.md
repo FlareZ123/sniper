@@ -46,7 +46,7 @@ The local flux \(\mathcal F_c\) has empty-pole coefficient \(\delta_c\) in endpo
   \]
   \[
   a_0=W\left[
-       \frac{K-r}{K}\delta_r+\sum_{c=b}^{r-1}\delta_c
+       \frac{K-r}{K}\delta_r+(q+1)\sum_{c=b}^{r-1}\frac{\delta_c}{c+s+1}
        \right].
   \]
 
@@ -105,7 +105,7 @@ because \(q=r+s\le2s\) and \(r+1\le s\). Also
 =\frac{s(s-1)}{b(b+s)(b+1)}
 \ge\frac1{2r}.
 \]
-For the last step, use \(b\le r-1\) and the exact nonnegative factorization
+Each summand has multiplier (q+1)/(c+s+1) >= 1 because c <= r-1. For the last step, use \(b\le r-1\) and the exact nonnegative factorization
 \[
 2s(s-1)-(r-1)(r+s)=(s-r)(2s+r-1)\ge0.
 \]
