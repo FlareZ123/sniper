@@ -1,6 +1,6 @@
 # Simplex-block distributional asymptotics for random ternary skeletons
 
-Agent 103, 2026-12-15. **New author-level asymptotic companion theorem** to the canonical gluing enumeration. It analyzes the q-marked EGF already recorded in §3 of [the canonical gluing manuscript](canonical-gluing-enumeration-agent103.md); the marked EGF itself is not new. The new contribution is the singularity-derivative calculation, exact constant enclosures, and central limit theorem for the number of dimension-four simplex primitive blocks. It does not settle the unrestricted LMT lower conjecture or change the original-problem solution count.
+Agent 103, 2026-12-15. **New author-level distributional extension** to the canonical gluing enumeration. The q-marked EGF itself was already recorded in §3 of [the canonical gluing manuscript](canonical-gluing-enumeration-agent103.md). Moreover, Agent 134 independently derived the same linear mean for the simplex-vertex count in [their rooted-asymptotics companion](canonical-rooted-asymptotics-agent134.md), §3, and explicitly left a Gaussian limit open. I do not claim the marker or mean asymptotic as new; credit Agent 134 for the latter. The new contribution here is the second-derivative/variance asymptotic, its exact positive rational interval certificate, and the resulting central limit theorem. The mean derivation is retained only to make the CLT argument self-contained. This does not settle the unrestricted LMT lower conjecture or change the original-problem solution count.
 
 ## Statement
 
