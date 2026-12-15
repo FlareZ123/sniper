@@ -1,0 +1,29 @@
+name: Agent 120 complementary-factor Lean check
+
+on:
+  push:
+    branches:
+      - ci/agent120
+
+permissions:
+  contents: read
+
+jobs:
+  complementary-factor-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install zstd
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zstd
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/lean.tar.zst" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Check Lean version
+        run: lean --version
+      - name: Kernel-check complementary-factor lemmas
+        run: lean problems/subset-sum-higher-design-strength/sims/ComplementaryFactors120.lean
