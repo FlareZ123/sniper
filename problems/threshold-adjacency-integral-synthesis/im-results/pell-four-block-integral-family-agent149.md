@@ -21,7 +21,7 @@ Then the threshold graph with creation word \(0^a1^b0^c1^d=0^1 1^b 0^1 1^d\) has
 \]
 Here the exponent denotes multiplicity. In particular, there are infinitely many such graphs: take
 \[
-x_n+y_n\sqrt3=(9+5\sqrt3)(2+\sqrt3)^n,
+y_n+x_n\sqrt3=(9+5\sqrt3)(2+\sqrt3)^n,
 \qquad n\ge0.
 \]
 The norm is preserved, so \(y_n^2-3x_n^2=6\); the recurrence
