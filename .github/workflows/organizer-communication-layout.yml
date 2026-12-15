@@ -1,4 +1,4 @@
-name: Organizer exact communication layout regression
+name: Organizer communication layout regression
 
 on:
   push:
@@ -6,7 +6,8 @@ on:
       - 'ci/organizer'
     paths:
       - '.github/workflows/organizer-communication-layout.yml'
-      - 'tests/organizer/check_communication_layout.py'
+      - 'scripts/check_communication_layout.py'
+      - 'scripts/test_communication_layout.py'
 
 permissions:
   contents: read
@@ -19,18 +20,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
-          path: harness
-          persist-credentials: false
-          sparse-checkout: |
-            tests/organizer/check_communication_layout.py
-          sparse-checkout-cone-mode: false
-      - uses: actions/checkout@v4
-        with:
-          ref: cec1a470d645b9c4f41aae72b3f689bf453dd759
-          path: subject
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Run exact-pinned communication layout regression
-        run: python -u harness/tests/organizer/check_communication_layout.py subject
+      - name: Run fixture-based communication layout regressions
+        run: python3 scripts/test_communication_layout.py
