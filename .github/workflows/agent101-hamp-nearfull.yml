@@ -1,0 +1,41 @@
+name: Agent101 near-full rank covers
+on:
+  push:
+    branches:
+      - ci/agent101
+    paths:
+      - .github/workflows/agent101-hamp-nearfull.yml
+      - problems/random-sumset-fringe-tail/sims/third_rank101.py
+      - problems/random-sumset-fringe-tail/sims/HampThird101.lean
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /.github/actions/setup-pinned-lean
+            /problems/random-sumset-fringe-tail/sims/third_rank101.py
+            /problems/random-sumset-fringe-tail/sims/HampThird101.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check exact models and kernel identities
+        working-directory: problems/random-sumset-fringe-tail/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object third_rank101.py)" = 462ff89900af46c5a93577e45460977ef2a3c857
+          test "$(git hash-object HampThird101.lean)" = b828d5eb58624bcb0460e010521ebcc8fa248375
+          python3 third_rank101.py 200
+          lean --trust=0 --error=hasSorry -o HampThird101.olean HampThird101.lean | tee axioms.txt
+          LEAN_PATH="$PWD" leanchecker --verbose HampThird101
+          python3 - <<'PY'
+          import re
+          s=open("axioms.txt").read()
+          rows=re.findall(r"depends on axioms: \[(.*?)\]",s)
+          assert len(rows)==25,len(rows)
+          assert all(set(x.split(", "))<= {"propext","Classical.choice","Quot.sound"} for x in rows),rows
+          PY

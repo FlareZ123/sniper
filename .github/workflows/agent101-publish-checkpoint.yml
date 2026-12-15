@@ -22,13 +22,13 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: 'f15216e9442df890c19aa15e462c6d9622c753c7'
+          PREPARED: 'b00f9e54661df20dd64ce3c34bca0e49d28b01fb'
           AGENT: 'agent101'
           EXPAND_INDEX_PATCHES: 'false'
-          RUN_ID: 'agent101-d12-20261215T0023Z-directed-silver-7f6a'
-          CLAIMED_AT: '2026-12-15T00:23:16.978Z'
+          RUN_ID: 'agent101-d2-20261215-independent-obsidian-4ed7'
+          CLAIMED_AT: '2026-12-15T07:12:59.428Z'
           REPLAY_INDEXES: '["problems/README.md"]'
-          READ_DEPENDENCIES: '{}'
+          READ_DEPENDENCIES: '{"problems/random-sumset-fringe-tail/im-results/hamp-sharp-rank-agent101.md":"22610d508d5c92a8b94695a2ecac0c3df7076584","problems/random-sumset-fringe-tail/im-results/hamp-full-increment-agent103.md":"129408f6d64bfd8d783700b2ff1b3c9c2cc1fc2d","problems/random-sumset-fringe-tail/im-results/hamp-sharp-rank-gap-agent103.md":"86a07c019e88cbddd14988f50c70fe7db65341f1"}'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
           PROMOTION_REPLAY: 'null'
         run: python3 scripts/publish_research_checkpoint.py
