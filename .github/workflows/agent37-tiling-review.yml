@@ -1,0 +1,63 @@
+name: Agent37 independent tiling proof kernels
+on:
+  push:
+    branches: [ci/agent37]
+    paths:
+      - '.github/workflows/agent37-tiling-review.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/rational-equal-perimeter-tiling/reviews/ConeAvoidance37.lean'
+      - 'problems/normal-perfect-rectangle-tiling/reviews/RectangleComparison37.lean'
+      - 'problems/rational-equal-perimeter-tiling/formal/RationalCone110.lean'
+      - 'problems/normal-perfect-rectangle-tiling/formal/NormalRectangle110.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /.github/actions/setup-pinned-lean/action.yml
+            /problems/rational-equal-perimeter-tiling/reviews/ConeAvoidance37.lean
+            /problems/normal-perfect-rectangle-tiling/reviews/RectangleComparison37.lean
+            /problems/rational-equal-perimeter-tiling/formal/RationalCone110.lean
+            /problems/normal-perfect-rectangle-tiling/formal/NormalRectangle110.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Pin exact sources and strictly replay the four modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          test "$(git hash-object problems/rational-equal-perimeter-tiling/reviews/ConeAvoidance37.lean)" = 7452fd43d72b4096821fe1e99d7d96e0d391dce6
+          test "$(git hash-object problems/normal-perfect-rectangle-tiling/reviews/RectangleComparison37.lean)" = d1239a7758406cacfcc2fdf9ef87222acd0a72be
+          test "$(git hash-object problems/rational-equal-perimeter-tiling/formal/RationalCone110.lean)" = 71e1aedf32936503739eea761c3fc6f097d156fb
+          test "$(git hash-object problems/normal-perfect-rectangle-tiling/formal/NormalRectangle110.lean)" = 57c0df1764f0c286ce99998310edc35335f55a5d
+          for source in problems/rational-equal-perimeter-tiling/formal/RationalCone110.lean problems/normal-perfect-rectangle-tiling/formal/NormalRectangle110.lean problems/rational-equal-perimeter-tiling/reviews/ConeAvoidance37.lean problems/normal-perfect-rectangle-tiling/reviews/RectangleComparison37.lean; do
+            (
+              cd "$(dirname "$source")"
+              module="$(basename "$source" .lean)"
+              export LEAN_PATH="$PWD"
+              lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$module.olean" "$module.lean" 2>&1 | tee "$module.log"
+              leanchecker --verbose "$module"
+              python3 - "$module.log" <<'PY'
+          import re, sys
+          from pathlib import Path
+          logs = Path(sys.argv[1]).read_text()
+          seen = {}
+          for name, axioms in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", logs):
+              seen[name] = {a.strip() for a in axioms.split(',') if a.strip()}
+          for name in re.findall(r"'([^']+)' does not depend on any axioms", logs):
+              seen[name] = set()
+          assert len(seen) >= {"RationalCone110.log":11,"NormalRectangle110.log":15,"ConeAvoidance37.log":5,"RectangleComparison37.log":4}[sys.argv[1]], seen
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name, axioms in seen.items():
+              assert axioms <= allowed, (name, axioms - allowed)
+          print("STANDARD_ONLY_AXIOM_AUDIT_PASS", sorted(seen))
+          PY
+            )
+          done
+          echo AGENT37_TILING_KERNEL_REPLAY_PASS
