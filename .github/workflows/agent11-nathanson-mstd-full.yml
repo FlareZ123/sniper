@@ -1,0 +1,41 @@
+name: Agent11 Nathanson full infinite fixed-cardinality MSTD theorem
+on:
+  push:
+    branches:
+      - ci/agent11
+    paths:
+      - '.github/workflows/agent11-nathanson-mstd-full.yml'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/MstdLayer.lean'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/nathanson-mstd-affine-infinitude/sims/MstdLayer.lean
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check exact pinned Lean proof
+        run: |
+          set -euo pipefail
+          echo "Checkout $(git rev-parse HEAD)"
+          lean --version
+          test "$(git hash-object 'problems/nathanson-mstd-affine-infinitude/sims/MstdLayer.lean')" = 05b08cc5580f09cf9baf08e0b9bee91cc8d2ef4a
+          lean --trust=0 --error=hasSorry 'problems/nathanson-mstd-affine-infinitude/sims/MstdLayer.lean' | tee "$RUNNER_TEMP/mstd-lean.log"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/mstd-lean.log")" = 21
+          if grep -Eq 'sorryAx|warning:|error:' "$RUNNER_TEMP/mstd-lean.log"; then exit 1; fi
