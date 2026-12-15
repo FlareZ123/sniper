@@ -1,0 +1,20 @@
+Local author replay, 2026-12-15 13:08–13:11 UTC, Linux x86_64.
+GCC -O3 -std=c++17 -fno-fast-math -ffp-contract=off -frounding-math, OpenMP precompute, MPFR 4.x runtime libmpfr.so.6, GMP. 2304-bit MPFR, 64-bit-mantissa long double. No NDEBUG.
+Exact Git blobs: precompute 579383de17e27dc48dace4aefdc960ce550217f4; verifier 45072f1dd1619ec073e7d5a52bace6ab5095b3a2; ABI fallback header 509050ff96e653c89a73bc2b4f22741e1413fc91.
+PASS small-time positivity 112 rational intervals plus Taylor origin
+58 tiles complete.
+uniform extras 0 1.56611e-21 1.19024e-19 8.56974e-18 3.13222e-21
+uniform extras 1 1.73582e-25 1.31919e-23 9.49846e-22 3.48284e-25
+PASS central tail derivative boxes=4 subdivisions=3 min widths 0 0.0537109
+PASS late stationary curvature boxes=8024 subdivisions=7978 min widths 0.015625 9.09495e-13
+PASS central early stationary curvature boxes=43 subdivisions=39 min widths 0.125 0.0268555
+PASS low order excludes early boxes=167 subdivisions=155 min widths 0.03125 0.00378418
+PASS central early dominates outside boxes=741 subdivisions=686 min widths 0.03125 0.00299072
+PASS high order excludes early boxes=202 subdivisions=190 min widths 0.015625 0.00701904
+PASS lower band outside windows boxes=83 subdivisions=30 min widths 0.03125 0.00390625
+PASS upper band outside windows boxes=122 subdivisions=71 min widths 0.03125 0.0078125
+PASS lower band early slope boxes=12 subdivisions=9 min widths 0.0625 0.015625
+PASS lower band late slope boxes=4 subdivisions=0 min widths 0.5 0.015625
+PASS upper band early slope boxes=11 subdivisions=9 min widths 0.03125 0.015625
+PASS upper band late slope boxes=8 subdivisions=3 min widths 0.25 0.03125
+Exit 0. Local execution; not claimed as an independent review or a GitHub Actions run.

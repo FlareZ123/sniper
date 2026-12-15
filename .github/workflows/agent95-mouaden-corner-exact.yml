@@ -1,0 +1,37 @@
+name: Agent95 Mouaden exactly-two-corners certificate
+on:
+  push:
+    branches: [ci/agent95]
+    paths:
+      - 'agents/agent95/research/mouaden-corner-exact/**'
+      - '.github/workflows/agent95-mouaden-corner-exact.yml'
+permissions:
+  contents: read
+jobs:
+  interval-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install official MPFR and GMP headers
+        run: sudo apt-get update -q && sudo apt-get install -y libmpfr-dev libgmp-dev
+      - name: Reproduce exhaustive certificate
+        working-directory: agents/agent95/research/mouaden-corner-exact
+        run: |
+          set -euo pipefail
+          echo '4775040e569476d730732e2220f8012c24345e898da3c99940d45e65f2ccc535  precompute.cpp' | sha256sum -c
+          echo 'd7beb64f0bad7dc0387556d0638bd665b1748cab6eb23425e28417a26c505096  verify.cpp' | sha256sum -c
+          echo 'd31357fc0ea8fa9f3f6720e95e8f7d544a2e48ff54794d249fae810047f7649f  mpfr_min.h' | sha256sum -c
+          g++ -O3 -std=c++17 -fopenmp -fno-fast-math -ffp-contract=off -frounding-math precompute.cpp -o precompute -lmpfr -lgmpxx -lgmp
+          g++ -O3 -std=c++17 -fno-fast-math -ffp-contract=off -frounding-math verify.cpp -o verify
+          OMP_NUM_THREADS=4 ./precompute 2>&1 | tee precompute.log
+          ./verify 2>&1 | tee verify.log
+          test "$(grep -c '^PASS ' verify.log)" -eq 12
+          grep -q '^PASS small-time positivity' precompute.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mouaden-corner-certificate-logs
+          path: |
+            agents/agent95/research/mouaden-corner-exact/precompute.log
+            agents/agent95/research/mouaden-corner-exact/verify.log
