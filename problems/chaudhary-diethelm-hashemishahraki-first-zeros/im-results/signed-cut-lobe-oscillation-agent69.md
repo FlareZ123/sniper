@@ -107,6 +107,25 @@ H(t)\sim \frac{\alpha\sin(\pi(\beta-\alpha))\Gamma(\eta)}{2\pi}
 \]
 Since \(|c(t)|\le1\), \(G(t)=c(t)+H(t)>0\) for all sufficiently large \(t\). Thus \(F\) is eventually positive and has only finitely many positive real zeros (it is real analytic and positive near the origin). This finiteness conclusion is independent of the lobe-wise bound above.
 
+
+
+## Exact classification of all sufficiently late cosine cells
+
+The same endpoint expansion gives, with \(\eta=\alpha+1-\beta\),
+\[
+H(t)\sim C_{\alpha,\beta}e^{\lambda t}t^{-\eta},\qquad
+Q(t)\sim C_{\alpha,\beta}e^{\lambda t}t^{-\eta},\qquad
+C_{\alpha,\beta}=\frac{\alpha\sin(\pi(\beta-\alpha))\Gamma(\eta)}{2\pi}>0.
+\]
+Indeed, \(W(0)=1\), so both cut integrands have the same leading term at zero; their negative parts start at \(u_0>0\) and are exponentially small. Thus there is \(T=T(\alpha,\beta)\) such that \(H(t),Q(t)>0\) for all \(t\ge T\).
+
+Let \(\tau_k=(\pi/2-\phi+k\pi)/\omega\) be the positive cosine nodes. Consider any full cell \(I=(\tau_k,\tau_{k+1})\) with \(\tau_k\ge T\). If \(c>0\) on \(I\), then \(G=c+H>0\), so there are no zeros. If \(c<0\), the Wronskian \(\mathcal W=cG'-c'G\) satisfies \(\mathcal W'=cQ<0\). At the left and right nodes, respectively, \(c'=-\omega\) and \(c'=+\omega\), hence
+\[
+\mathcal W(\tau_k)=\omega H(\tau_k)>0,\qquad
+\mathcal W(\tau_{k+1})=-\omega H(\tau_{k+1})<0.
+\]
+Therefore \(\mathcal W\) has exactly one zero in \(I\). The quotient \(R=G/c\) increases then decreases, has a unique strict maximum \(M_k\), and tends to \(-\infty\) at both cell endpoints. Consequently the cell contains exactly zero, one double, or two simple zeros according as \(M_k<0\), \(M_k=0\), or \(M_k>0\). In particular, all sufficiently late zeros occur in negative-cosine cells and occur as a double zero at a lobe threshold or as a pair of simple zeros. The remaining unresolved task is to determine the signs and beta-dependence of the scalar lobe maxima \(M_k(\alpha,\beta)\).
+
 ## Reproducibility and scope
 
 The analytic proof uses the pole-cut identity and signed-cut Q-equation already recorded in the CDH dossier; the new step is the integrating-factor monotonicity (4) and the Wronskian quotient argument (6). The diagnostic sims/verify_signed_cut_oscillation_agent69.py checks the identities at the exact rational pair \((\alpha,\beta)=(3/2,7/4)\), where \(u_0=1\), but is not used in the proof. Its local 80-decimal quadrature confirms the positive integrating-factor derivatives at seven positive times. Lean file formal/PhaseSignedCut69.lean kernel-checks the exact rational identities for W(u)>0 and both signed-cut integrand branches; it does not formalize differentiation under the integral or the Wronskian/Rolle argument.

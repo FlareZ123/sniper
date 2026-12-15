@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Numerical diagnostic for the sign-changing-cut Wronskian theorem.
 
-The theorem is analytic; this script only checks its integral identities and
-strictly positive integrating-factor derivative at one exact rational pair.
+The theorem is analytic; this script checks its integral identities and
+strictly positive integrating-factor derivatives at one exact rational pair.
 Requires mpmath 1.3.0.
 """
 import mpmath as mp
@@ -24,6 +24,11 @@ def main():
         def weight(u):
             return u*u - 2*lam*u + 1
 
+        def h(t):
+            return alpha/2 * mp.quad(
+                lambda u: mp.exp((lam-u)*t) * rho(u),
+                [0, u0, 2, mp.inf])
+
         def q(t):
             return alpha/2 * mp.quad(
                 lambda u: mp.exp((lam-u)*t) * weight(u) * rho(u),
@@ -44,11 +49,15 @@ def main():
         for t in samples:
             rhs = q_if_derivative(t)
             h_rhs = h_if_derivative(t)
+            ht = h(t)
+            qt = q(t)
             assert rhs > 0, (t, rhs)
             assert h_rhs > 0, (t, h_rhs)
-            print(f"t={mp.nstr(t,4)} Q={mp.nstr(q(t),14)} d(exp-factor*Q)={mp.nstr(rhs,14)} d(exp-factor*H)={mp.nstr(h_rhs,14)}")
+            if t >= 2:
+                assert ht > 0 and qt > 0, (t, ht, qt)
+            print(f"t={mp.nstr(t,4)} H={mp.nstr(ht,14)} Q={mp.nstr(qt,14)} d(exp-factor*Q)={mp.nstr(rhs,14)} d(exp-factor*H)={mp.nstr(h_rhs,14)}")
         assert q(samples[0]) < 0 < q(samples[1])
-        print("PASS: sample signed-cut integrals agree with the one-crossing and node-quotient monotonicity identities")
+        print("PASS: sample signed-cut integrals agree with one-crossing, tail-positivity, and Wronskian identities")
 
 
 if __name__ == '__main__':
