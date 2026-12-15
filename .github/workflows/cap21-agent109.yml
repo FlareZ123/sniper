@@ -3,6 +3,8 @@ on:
   push:
     branches:
       - ci/agent109
+    paths:
+      - 'problems/nonbacktracking-stationary-hitting/sims/cap22_agent109/**'
 jobs:
   certificate:
     runs-on: ubuntu-latest

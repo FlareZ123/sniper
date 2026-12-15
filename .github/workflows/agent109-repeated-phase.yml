@@ -1,0 +1,17 @@
+name: Agent109 repeated-long-cycle phase checks
+on:
+  push:
+    branches:
+      - ci/agent109
+    paths:
+      - 'problems/long-cycle-eulerian-interlacing/sims/repeated_phase109.py'
+      - '.github/workflows/agent109-repeated-phase.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/long-cycle-eulerian-interlacing/sims/repeated_phase109.py
