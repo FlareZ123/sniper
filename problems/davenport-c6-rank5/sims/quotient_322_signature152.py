@@ -40,6 +40,7 @@ def main():
     items = list(signatures.items())
     pair_counts = Counter()
     signature_pairs = 0
+    signature_pairs_by_c = Counter()
     for i, (left, left_weight) in enumerate(items):
         c, pair = left
         if c not in (1, 2):
@@ -49,6 +50,7 @@ def main():
             if c2 != c or phi4((*pair, *pair2)) != (c - 1) % 3:
                 continue
             signature_pairs += 1
+            signature_pairs_by_c[c] += 1
             for s, wa in left_weight.items():
                 for s2, wb in right_weight.items():
                     weight = wa * wb
@@ -64,11 +66,12 @@ def main():
     })
     assert pair_counts == expected
     assert signature_pairs == 450
+    assert signature_pairs_by_c == Counter({1: 216, 2: 234})
     assert sum(pair_counts.values()) == 50932800
     print('ordered six-tuples:', ordered)
     print('distinct quotient signatures:', len(signatures))
     print('max signature multiplicity:', max(signatures.values()))
-    print('unordered compatible signature pairs:', signature_pairs)
+    print('unordered compatible signature pairs:', signature_pairs, dict(sorted(signature_pairs_by_c.items())))
     print('represented ordered tuple pairs:', sum(pair_counts.values()))
     print('exact scalar/census table:', dict(sorted(pair_counts.items())))
     print('PASS')
