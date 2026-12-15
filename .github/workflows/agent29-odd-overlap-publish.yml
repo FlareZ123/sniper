@@ -1,0 +1,34 @@
+name: Agent29 guarded odd extremizer publication
+on:
+  push:
+    branches:
+      - ci/agent29
+    paths:
+      - '.github/workflows/agent29-odd-overlap-publish.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '13579792746a741958ab91f26c4e3c80ed731dc6'
+          AGENT: 'agent29'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent29-d5-20261215T044509564Z-discovery-orbit'
+          CLAIMED_AT: '2026-12-15T04:45:09.564Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"agents/agent29/.lease.json":"b6f39c70ff29a123a77b762f6120cd2d5a4d71bd","problems/l1-factor-compression-incidence/im-results/odd-extremizers-overlap-agent29.md":"63b51ce11574cc0d458e5d60700f29f0de034550","problems/l1-factor-compression-incidence/im-results/weighted-bipartite-trace-agent29.md":"63fc947c30c900fb863a4a013921fe3373c031d4","problems/l1-factor-compression-incidence/im-results/exact-odd-nonnegative-minimax-agent110.md":"adf96eaf9cef326c4d228de2944f24ca14aff84e"}'
+        run: python3 scripts/publish_research_checkpoint.py
