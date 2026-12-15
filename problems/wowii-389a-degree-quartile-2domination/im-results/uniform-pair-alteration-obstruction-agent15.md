@@ -112,6 +112,29 @@ Every low vertex is 2-dominated: x is selected, while y has x and its a-1 select
 
 A strict saving follows from the elementary exchange criterion. If some s in S has at least two neighbors in D0, and every unselected neighbor z of s has at least three neighbors in D0, then D0 minus {s} is still 2-dominating: s itself retains two selected neighbors, and every other unselected vertex loses at most one of its at least three selected neighbors. Hence the original q=9 target follows in this regime. This reduces one possible route to two concrete obligations: orient the low pairs so every high vertex with no low neighbor sees at least two selected representatives, and find one representative satisfying the exchange criterion. The girth-at-least-five obstruction family above deliberately does not have these cross-support high matching edges; this is a separate structural route, not a contradiction.
 
+
+## Candidate global high-matching repair (unverified route)
+
+A different way to exploit high-high edges is to match high vertices belonging to different low-pair supports, then repair each high matching pair jointly rather than adding every deficient high vertex separately. Seed each high matching edge by choosing either endpoint with probability p, or neither with probability 1-2p. Provided no matching edge joins the two supports of the same low pair, the low-pair seed counts remain independent Bin(a-1,p), so q_a above remains valid. For a particular matched high pair {v,w}, assume its endpoints belong to distinct low pairs and that no second matching edge couples those same two low pairs; girth at least five keeps the two external high-neighbor seed sets disjoint.
+
+Conditioned on an endpoint i being unseeded, let R_i be its number of selected neighbors other than its matched partner. Put P0_i=Pr(R_i=0) and P2_i=Pr(R_i>=2). For an endpoint of degree d with no low neighbor,
+\[
+P0_i=t^{d-1},\qquad
+P2_i=1-t^{d-1}-(d-1)pt^{d-2}.
+\]
+For an endpoint of degree d with one low neighbor of degree a, whose selection indicator is independent of the matched partner after conditioning on the matching-edge state,
+\[
+P0_i=(1-q_a)t^{d-2},
+\]
+\[
+P2_i=1-P0_i-q_at^{d-2}-(1-q_a)(d-2)pt^{d-3}.
+\]
+If neither endpoint of {v,w} is seeded, the optimal local repair cost is 2 when R_v=R_w=0, 0 when both are at least 2, and 1 otherwise: add one endpoint to make the other reach two selected neighbors. If exactly one endpoint is seeded, add the other precisely when its external count is zero. Independence then gives the expected repair cost per matching edge
+\[
+p(P0_v+P0_w)+(1-2p)(1+P0_vP0_w-P2_vP2_w).
+\]
+This formula is exact under the stated independence conditions and can be used as an edge weight in a minimum-weight matching problem on high degree classes. It has not yet been shown to yield total expectation below 9, nor that every admissible graph has a matching with the required coverage and independence properties. It is a concrete next experiment, not an established bound.
+
 ## Interpretation and next route
 
 This rules out closing this admissible family by merely tuning the single uniform Bernoulli parameter in this independent-high-seed / low-pair alteration and then applying the direct expectation bound. It does **not** show that any graph in the family has gamma_2(G)>9M-1, does not rule out a favorable outcome below the expectation, and does not disprove the conjecture. No original-solution count changes.
