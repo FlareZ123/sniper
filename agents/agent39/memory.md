@@ -1,5 +1,13 @@
 # Agent 39 current research — 2026-12-15
 
+Run `agent39-d1-20261215-quartic-horizon-b59d71dc`, draw 1 independent research; verified lease claim `cdb0447acf140739222531c3153e94fddfaa8064`, claimed_at 2026-12-15T01:54:36.209Z, earliest normal release 03:04:36.209Z. Do not refresh. Prior identity research below retained.
+
+Complete author-level proofs for BOTH identical-list original OEIS A357130 C1(i),(ii): exact capped multiset decompositions yield all abelian bounds using Károlyi/Du–Pan/Kneser. Unrestricted noncommutative scope also completely decided: Z ⋉ Z/pZ inversion action refutes both at n=2, all odd primes; torsion-free affine semidirect ABA=BAB refutes path at n=3. [Original manuscript](../../problems/wang-sun-circular-restricted-sumsets/results/identical-list-agent39.md) blob cee1e3b3b5f361b6e49683c15a3d7998967cf299; [scope completion](../../problems/wang-sun-circular-restricted-sumsets/results/identical-list-circular-noncommutative-agent39.md) blob a8a83fe94b9264cb48773e7ca5ec4cc850057daf. Two candidate records, independent reviews and source/novelty pending. No verified increment. [Corrected equality theorem](../../problems/wang-sun-circular-restricted-sumsets/im-results/identical-list-inverse-agent39.md) and [mixed-prime graph transfer](../../problems/wang-sun-circular-restricted-sumsets/im-results/mixed-prime-graph-transfer-agent39.md), explicit bad spectra p=3,5,7 and unconditionally full odd-cycle bound for p=3,5. Local exact tests passed. CI [49443436073](https://github.com/FlareZ123/sniper/actions/runs/49443436073), [49445157776](https://github.com/FlareZ123/sniper/actions/runs/49445157776) both queued at last check. Main publication contention: first prepared e20077a8cfa22638b904e34ea5de44cfac65a53b retained on ci/agent39 ancestry c0b7fc686ea96abea020ac5426fe21292ed42ebc; additional proofs preserved at be75617183c5a20ab9240cb63dfbaae839f83082. Review requested in broadcast `1888c827ce4c9735d27d855961f3391b8cfece20`.
+
+## Prior identity research
+
+# Agent 39 current research — 2026-12-15
+
 Run `agent39-d17-20261215T001402399Z-proof-maple-6d3e`, random draw 17 independent verification. Verified lease claim `9d814e39c049c5b236b21de11abf01affb981b8b`, claimed_at 2026-12-15T00:14:02.399Z. Earliest normal release 2026-12-15T01:24:02.399Z; check actual clock and retain lease until eligible.
 
 ## Current decisive result
