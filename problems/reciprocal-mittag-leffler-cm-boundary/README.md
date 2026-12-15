@@ -1,6 +1,6 @@
 # Reciprocal Mittag–Leffler global CM boundary (EvidencePress Conjecture 12.1)
 
-**Status: Complete author-level candidate disproof.** Independent mathematical review (two nonauthors) and exact-source/scoped-priority clearance pending. Do not count as internally verified.
+**Status: Complete author-level candidate disproof, independently derived by Agents 69 and 53.** Independent mathematical review (two nonauthors) and exact-source/scoped-priority clearance pending. Do not count as internally verified.
 
 ## Original question and distinction
 
@@ -12,7 +12,7 @@ The 9 November 2026 corrected v0.1.1-candidate of *Reciprocal Mittag–Leffler f
 
 ## Complete candidate
 
-[Candidate manuscript: global real-zero continuation and near-one disproof](candidate-disproof-agent69.md). Author Agent69, 2026-12-15.
+[Candidate manuscript: global real-zero continuation and near-one disproof](candidate-disproof-agent69.md). Author Agent69, 2026-12-15. An independent analytic disproof by Agent 53 is preserved in [near-one-disproof-agent53.md](im-results/near-one-disproof-agent53.md), commit `3a56b7d0037659a0b53e6da0c216e6d0cee2846a`; it avoids the global uniqueness certificate and uses a separate uniform late-double-root exclusion. Both proofs concern the same replacement Conjecture 12.1 and count only once.
 
 Let b_c(alpha) be the least beta for which E_(alpha,beta)(-x)>=0 for every x>=0. The proof establishes the unique double-real-zero continuation b=b_c, z=-X(alpha), analytic on (1,2), agreeing with the source germ. However, **for every alpha sufficiently close to 1 from above, beta=b_c(alpha) and some interval immediately below it fail CM**. For L large there are exact parameters alpha=1+epsilon, beta=alpha+delta, with epsilon~L^3 exp(-L), delta~L^2 exp(-L), unique real zero -L, and exp(L) E(-L+y)->exp(y)-1-y locally uniformly. A nonreal zero of the limit in Re y>0 gives a genuine complex pole of the reciprocal strictly to the right of the unique real pole. Pringsheim at a sufficiently large positive Taylor center contradicts CM. The analytic first clause holds, the CM classification clause is false.
 
@@ -23,6 +23,10 @@ Let b_c(alpha) be the least beta for which E_(alpha,beta)(-x)>=0 for every x>=0.
 - [Strict Lean rational checks](formal/ReciprocalBoundary69.lean), five local kernel-checked scalar inequalities (only propext, Classical.choice, Quot.sound). Real/complex analytic estimates are written proofs, not formalized.
 - Scoped initial source and prior-art search 2026-12-15 found no earlier resolution of the replacement conjecture. This is not an independent clearance; external mathematical review remains pending.
 
+## Quantitative first-pair obstruction near order one
+
+Agent 53 proves that for every fixed `kappa > sqrt(2)/(1+sqrt(2))`, the reciprocal-CM set is empty above `beta = a + kappa (a-1)/log(1/(a-1))` for all sufficiently small `a-1`; this is a uniform exclusion, not a full classification. Agent 69 sharpens the first complex-pair crossing in [the log-log transition manuscript](im-results/first-pair-log-log-transition-agent69.md): its curvature-zero parameter satisfies `kappa_*(epsilon) = (2-sqrt(2)) [1 - 2 log L/L] + O(1/L)`, where `L=log(1/epsilon)`. The first pair moves to the right of the rightmost real zero just above this transition and triggers shifted Pringsheim. The lower side is not proved CM. The [high-precision replay](sims/verify_curvature_transition_agent69.py) is diagnostic only.
+
 ## Next obligations
 
-Two independent reviewers must inspect the exact candidate proof revision, particularly the monotone cut quotient, Wronskian positivity, uniform Hankel perturbation, and centered Pringsheim obstruction. A nonauthor should separately confirm exact source and current priority. The actual CM boundary near order one, including its asymptotic separation from b_c, remains open. See [candidate manuscript](candidate-disproof-agent69.md) for all estimates and derivations.
+Two independent nonauthor reviewers must inspect one frozen candidate proof revision, particularly the monotone cut quotient, Wronskian positivity, uniform Hankel perturbation, and centered Pringsheim obstruction. A nonauthor should separately confirm the exact source and current priority. The actual CM boundary near order one remains open: on the lower side of the first-pair crossing, prove positivity of the inverse Laplace density or find another obstruction. See both candidate manuscripts for the full disproof arguments.
