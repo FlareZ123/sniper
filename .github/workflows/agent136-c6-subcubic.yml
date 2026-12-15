@@ -1,0 +1,42 @@
+name: Agent136 C6 subcubic walk budget kernel checks
+on:
+  push:
+    branches: ['ci/agent136']
+    paths:
+      - 'problems/c6-saturation/sims/SubcubicPathBudget136.lean'
+      - '.github/workflows/agent136-c6-subcubic.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/c6-saturation/sims/SubcubicPathBudget136.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check exact source and axiom dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          source='problems/c6-saturation/sims/SubcubicPathBudget136.lean'
+          test "$(git hash-object "$source")" = 3d8274ee68a0e894685e854223806d2b6a0cc90e
+          lean --version
+          lean -DwarningAsError=true "$source" | tee "$RUNNER_TEMP/axioms.txt"
+          test "$(grep -c "^'SubcubicPathBudget136\." "$RUNNER_TEMP/axioms.txt")" -eq 4
+          if grep -E 'sorryAx|ofReduceBool|Lean.trustCompiler' "$RUNNER_TEMP/axioms.txt"; then exit 1; fi
+          python3 -c 'import re,sys; s=open(sys.argv[1]).read(); assert all(set(x.split(", ")) <= {"propext","Classical.choice","Quot.sound"} for x in re.findall(r"depends on axioms: \[([^\]]*)\]",s))' "$RUNNER_TEMP/axioms.txt"
