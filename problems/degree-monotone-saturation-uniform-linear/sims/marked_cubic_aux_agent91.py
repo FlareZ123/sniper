@@ -196,6 +196,11 @@ def check_graph(g, name):
                     assert b not in k[a], (name, v, "marked matching is not induced")
             assert has_girth_at_least_five(k), (name, v, "auxiliary graph has girth below five")
             assert edge_connectivity_at_least_three(k), (name, v, "auxiliary graph has a cut of size below three")
+            unmarked_k = [set(ns) for ns in k]
+            for a, b in marked:
+                unmarked_k[a].remove(b)
+                unmarked_k[b].remove(a)
+            assert has_girth_at_least(unmarked_k, 6), (name, v, "unmarked auxiliary graph has a cycle of length at most five")
     return True
 
 

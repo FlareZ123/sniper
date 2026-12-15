@@ -65,8 +65,8 @@ In \(\mathbb Z[i]\), \(5=(2+i)(2-i)\). Because \(A(a)+iA(b)\) is divisible by \(
 \[
  P_5(m)=
  \begin{cases}
- P(m)/3,&5\mid m,\\
- P(m),&5\nmid m.
+ P(m)/3,&v_5(m)=2,\\
+ P(m),&v_5(m)\ne2.
  \end{cases}
 \]
 The refined bound is therefore
@@ -74,7 +74,7 @@ The refined bound is therefore
  \boxed{R_h(D)\le\left\lfloor\frac{P_5(12D+1)+1}{2}\right\rfloor.}
 \]
 In particular, a level with at least three representations must have \(P_5(m)\ge5\); if \(m\) is not a square, then \(P_5(m)\) is even and at least 6. This gives a cheap factorization-based filter for any search for a triple level.
-When \(5\mid m\), the quotient \(P(m)/3\) is integral because the 5-factor in \(P(m)\) is exactly \(v_5(m)+1=3\).
+For represented levels, (5\mid m) forces (v_5(m)=2), so the quotient (P(m)/3) is integral because the 5-factor in (P(m)) is exactly (v_5(m)+1=3).
 
 A small exact example is \(D=1127,h=10\), with the unique admissible pair \((a,b)=(5,10)\). Here \(m=13525=5^2\cdot541\), \(541=21^2+10^2\) is prime, \(P(m)=6\), and \(P_5(m)=2\). The unrestricted sum-of-two-squares equation has three positive unordered representations, whereas the refined bound is one and the original region has exactly one pair. Also \(D\equiv2\pmod{125}\). The Lean and C++ artifacts check the arithmetic forcing and this finite witness; the Gaussian allocation count remains the classical factorization argument.
 

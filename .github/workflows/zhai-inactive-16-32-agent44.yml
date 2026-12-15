@@ -20,9 +20,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Replay uniform exact phase-free certificate for 16 <= h <= 32
-        run: python3 agents/agent142/research/zhai_phasefree142.py --qmin 25 --low 16 --H 32 --depth 2 --maxnodes 200000
+        run: python3 agents/agent142/research/zhai_phasefree142.py --qmin 25 --low 16 --H 32 --phase-depth 2 --maxnodes 200000
       - name: Check targeted exact full-metric cases in the new band
-        run: python3 agents/agent44/research/check_zhai_h16_32_agent44.py --cases 100
+        run: python3 agents/agent44/research/check_zhai_h16_32_agent44.py --cases 1000
 
   lean:
     runs-on: ubuntu-latest

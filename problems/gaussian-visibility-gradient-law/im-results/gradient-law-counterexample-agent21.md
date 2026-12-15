@@ -87,12 +87,43 @@ Taking expectations proves the high-frequency bound.
 
 The low-frequency limit is 1 and the high-frequency bound is strictly below 1. Choosing λ_s sufficiently small and λ_f≥32π/L gives Φλs>Φλf, completing the disproof. ∎
 
+### An explicit finite pair
+
+For completeness, the separation can be made fully explicit with L=m=1, λ_s=10⁻¹⁴, and λ_f=32π. On
+\[
+G=\{|A|\le10^4,\ |B|\le10^4,\ |B-1|\ge10^{-8}\},
+\]
+the low-frequency derivative obeys, uniformly on [0,1],
+\[
+|h'_{\lambda_s}(x)-B|
+\le |A|\lambda_s+|B|\lambda_s^2/2
+\le10^{-10}+5\cdot10^{-25}<10^{-8}.
+\]
+Thus f'_{\lambda_s}=h'_{\lambda_s}−1 has the strict sign of B−1 throughout the interval, so Q_{\lambda_s}=1 on G. Chebyshev's inequality gives P(|A|>10⁴)≤10⁻⁸ and P(|B|>10⁴)≤10⁻⁸; the standard-normal density bound gives P(|B−1|<10⁻⁸)≤8·10⁻⁹. Hence P(G^c)<4·10⁻⁸ and
+\[
+\Phi_{\lambda_s}\ge1-4\cdot10^{-8}.
+\]
+For λ_f=32π, the high-frequency estimate with m=1 gives
+\[
+1-\Phi_{\lambda_f}\ge
+\frac{e^{-\pi^2/2}-e^{-2\pi^2}}{4\sqrt{1+4\pi^2}}
+>\frac1{201\cdot28}>4\cdot10^{-8}.
+\]
+For the last inequality, use π²<10, π²>9, e⁵<200, e¹⁸>10⁷, and √41<7. Therefore Φ_{\lambda_f}<Φ_{\lambda_s} for these two explicit finite frequencies.
+
 ## Related prior work and novelty boundary
 
-Wieacker, J. A., “Intersections of Random Hypersurfaces and Visibility,” *Probability Theory and Related Fields* 71 (1986), 405–433, DOI: https://doi.org/10.1007/BF01000214. In particular, Section 5 (Theorems 5–7) studies stationary random closed hypersurfaces, expected visible volume and visible distance from a fixed point, and bounds involving projection bodies and surface-area density. This is relevant prior work on random-hypersurface visibility and is not to be omitted from novelty review. Its functional and setup differ from the present question: it treats visible points/volume in the complement of a stationary random closed set (and related visible distance), whereas the MathOverflow problem asks for the expected normalized Hausdorff measure of the subset of a bounded Gaussian graph patch that has no later intersection along a fixed direction. The present counterexample addresses that latter dependence question; it does not claim to originate the general study of random-surface visibility. The source's “no references” observation should therefore be read narrowly as no references found for this particular graph-patch proportion.
+The relevant “shadowing function” literature is closer than a generic visibility analogy and must be treated carefully:
+
+- C. Bourlier, J. Saillard, and G. Berginc, *The shadowing function*, Progress in Electromagnetics Research 27 (2000), 226–287. Section 2.2.2, equations (2.1)–(2.2), defines a finite-observation-length shadowing probability for an arbitrary point conditioned on its height and slope, then averages over their joint density. The later sections incorporate height/slope and shadowed/shadowing-point correlations for finite observation lengths and general autocorrelation functions. This is highly relevant prior work. Its displayed average is a pointwise illumination probability (equivalently an expected projected-area fraction under stationarity), not the expectation of the random normalized Hausdorff-area ratio \(\mathbb E[\mathcal H^1(V)/\mathcal H^1(S)]\) in the source question.
+- C. Bourlier, J. Saillard, and G. Berginc, “Effect of Correlation Between Shadowing and Shadowed Points on the Wagner and Smith Monostatic One-Dimensional Shadowing Functions,” *IEEE Transactions on Antennas and Propagation* 48(3) (2000), 437–446, DOI: https://doi.org/10.1109/8.841905. This explicitly studies the effect of long-range shadowing correlations and compares correlated models with Rice-series/reference calculations.
+- C. Bourlier, G. Berginc, and J. Saillard, “One- and two-dimensional shadowing functions for any height and slope stationary uncorrelated surface in the monostatic and bistatic configurations,” *IEEE Transactions on Antennas and Propagation* 50(3) (2002), 312–324, DOI: https://doi.org/10.1109/8.999622; and “Monostatic and bistatic statistical shadowing functions from a one-dimensional stationary randomly rough surface according to the observation length: I. Single scattering,” *Waves in Random Media* 12(2) (2002), 145–173, DOI: https://doi.org/10.1088/0959-7174/12/2/301. These treat finite-length random-surface shadowing and should be compared directly.
+- J. A. Wieacker, “Intersections of Random Hypersurfaces and Visibility,” *Probability Theory and Related Fields* 71 (1986), 405–433, DOI: https://doi.org/10.1007/BF01000214, studies expected visible volume/distance for stationary random closed hypersurfaces, a related but different functional.
+
+These works may already establish dependence on correlation for closely related shadowing observables. The candidate's precise claim is narrower: an explicit disproof for the expected random ratio of Hausdorff measure on a bounded Gaussian graph patch. Novelty is **not cleared** until reviewers compare the exact estimand, measure weighting, and finite-domain normalization with these sources. Do not count this as a novel open-problem solution merely because the MathOverflow page is indexed with zero answers.
 
 ## Scope and evidence
 
 The proof is analytic and uses no finite computation. The example is stationary but not ergodic (its spectral measure is supported on one frequency pair); ergodicity is not required in the source question, and no ergodic strengthening is claimed. A deterministic-seed numerical sanity check is provided separately but is not proof evidence.
 
-The indexed source statement is available, but public search surfaces disagree about historical answer counts and primary answer/revision metadata has not been recovered. Novelty and source-priority clearance remain pending. Two independent persistent-identity reviews of this exact proof revision are required before promotion.
+The target MathOverflow tag-listing entry currently shows score 1 and 0 answers (about 60 views), and the direct indexed question page exposes the full statement without an answer block. An apparent “2 answers” snippet was the next question in that listing, not this post. The primary timeline/revision endpoint remains inaccessible, so the public unanswered status is supported by current indexing but a full historical audit remains pending. Novelty and source-priority clearance remain pending. Two independent persistent-identity reviews of this exact proof revision are required before promotion.

@@ -184,7 +184,7 @@ void enumerate(int remaining, std::vector<int>& current, int s,
         if (first > K) { ++empty; return; }
         bool all_at_least_two = true;
         for (const int leaves : current) if (leaves < 2) all_at_least_two = false;
-        if (first < s + 3 || (s >= 6 && all_at_least_two && first < s + s / 2 + 1))
+        if (first < s + 3 || (s >= 6 && all_at_least_two && (first != s + s / 2 + 1 || sig.coefficients[s + s / 2 + 1] == 0)))
             ++lower_failures;
         if (sig.coefficients[s + 3] != tight_coefficient(current))
             throw std::runtime_error("tight-colouring automaton mismatch");
