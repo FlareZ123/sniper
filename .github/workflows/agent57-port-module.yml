@@ -1,0 +1,43 @@
+name: Agent57 auxiliary tree and terminal module replay
+on:
+  push:
+    branches: [ci/agent57]
+    paths:
+      - '.github/workflows/agent57-port-module.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/metric-dimension-cycle-rank/sims/BinaryGate57.lean'
+      - 'problems/metric-dimension-cycle-rank/sims/ParentSwitch57.lean'
+      - 'problems/metric-dimension-cycle-rank/sims/TerminalRegion57.lean'
+      - 'problems/metric-dimension-cycle-rank/sims/port_module57.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/metric-dimension-cycle-rank/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Exact source and kernel replay
+        working-directory: problems/metric-dimension-cycle-rank/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object BinaryGate57.lean)" = 7fd70bf9d8b348eb5647b01f775b3965b7ee2541
+          test "$(git hash-object ParentSwitch57.lean)" = 3f791e2a051f7630f570133ed7ac9d0dad52119a
+          test "$(git hash-object TerminalRegion57.lean)" = 690e6c2eab2f0a63af2be6a8229f1057ff8edae3
+          test "$(git hash-object port_module57.py)" = e2636bf2189d66c94a5e2027f9cd280f93f0e56e
+          lean --version
+          export LEAN_PATH="$PWD"
+          for name in BinaryGate57 ParentSwitch57 TerminalRegion57; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$name.olean" "$name.lean" | tee "$name.axioms.txt"
+            leanchecker --verbose "$name"
+          done
+          grep -F "'BinaryGate57.Model.resolves_parent_switch' depends on axioms: [propext, Classical.choice, Quot.sound]" ParentSwitch57.axioms.txt
+          grep -F "'BinaryGate57.Model.lift_terminal_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]" TerminalRegion57.axioms.txt
+          python3 port_module57.py
