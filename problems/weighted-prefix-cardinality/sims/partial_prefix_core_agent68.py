@@ -153,7 +153,15 @@ def main():
     assert is_ud(("b", "abba"))
     assert is_ud(("b", "ab", "aab"))
     assert trim_core("ab")[0] == trim_core("bab")[0] == "a"
-    print("PASS trailing-b phase and exterior-padding controls")
+    assert is_ud(("b", "aab", "abba"))
+    x = "aab" + "bb" + "a"
+    y = "aab" + "bb" + "abba"
+    core, left, right = trim_core(y)
+    assert y.startswith(x) and (x.count("a"), x.count("b")) == (3, 3)
+    suffix = y[len(x):]
+    assert (suffix.count("a"), suffix.count("b")) == (1, 2)
+    assert (left, right, core.count("a"), core.count("b")) == (0, 0, 4, 5)
+    print("PASS trailing-b phase, exterior-padding, and reachable degree-five controls")
     print("scope: two positive-a codewords, word length <=5,")
     print("       <=2 completed factors, leading/internal gaps <=2")
 
