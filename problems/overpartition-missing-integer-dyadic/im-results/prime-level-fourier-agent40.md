@@ -4,14 +4,14 @@
 
 ## Theorem
 
-Let n be a fixed positive odd integer. Suppose that for at least one of r=31,127,524287:
+Let n be a fixed positive odd integer. Suppose that for at least one of r=31,127,524287,761838257287:
 
 1. no prime divisor p of n satisfies p=0 or 1 mod r;
 2. at most one distinct prime divisor p satisfies p=-1 mod r.
 
 Then infinitely many prime D=7 mod 8 have the class of a prime over 2 in Q(sqrt(-D)) of order divisible by n. There are infinitely many such fields with cyclic unramified extensions of degree n, and hence tame dihedral extensions of Q of degree 2n ramified at one finite prime.
 
-In particular this simultaneously handles **arbitrary powers of all 43,388 odd primes below 524,287** (no bound on the exponents). Together with the level-165 and level-2145 results, arbitrary powers of each odd prime p not congruent to 1 modulo 577,953,017,320 = 280*31*127*524287 occur in infinitely many prime-discriminant class groups. The latter is a sufficient condition, not a necessity; this theorem does not cover every n.
+In particular this simultaneously handles **arbitrary powers of every odd prime below 761,838,257,287** (no bound on the exponents). Together with the level-165 and level-2145 results, arbitrary powers of each odd prime p not congruent to 1 modulo 440,306,719,508,832,127,210,840 = 280*31*127*524287*761838257287 occur in infinitely many prime-discriminant class groups. The latter is a sufficient condition, not a necessity; this theorem does not cover every n.
 
 ## Scalar parity and exact periods
 
@@ -34,7 +34,7 @@ At L=157, P=62. At L=331, P=762. Write c=1,3 respectively, so P=2cr for r=31,127
 
 ## Primitive component calculation
 
-All three r are prime, r-1=2m with m odd (15, 63, or 262143), and g=3 generates the unit group mod r. Represent a function on that group by
+All four r are prime, r-1=2m with m odd, and g=3 generates the unit group mod r. Represent a function on that group by
 
     F(X)=sum_{j=0}^{2m-1} f(g^j) X^j in F_2[X]/(X^(2m)-1).
 
@@ -61,13 +61,29 @@ Here m=(r-1)/2=262143=3^3*7*19*73. For g=3 the checker verifies the complete cyc
 
 For each proper divisor d' of m there is q dividing m with d'|m/q. The corresponding factor (1+X^(m/q))^2 is divisible by Phi_(d')^2. The factors are units modulo Phi_m^2, since their roots do not have exact order m. As the Phi_(d') are pairwise coprime and squarefree, the CRT shows that W is nonzero if and only if (1+X^m)F is nonzero modulo Phi_m^2. The exact bitset calculation gives weight(F)=262143, weight(W)=262864. This proves the required primitive sign component, and hence the same arbitrary nonsign / at-most-one sign difference theorem for r=524287. The calculation uses cyclic shifts and XOR only; the period check uses exact rational Manin symbols and integer recurrence arithmetic. No assumption of the infinitude of Mersenne primes is used.
 
+## Sparse recurrence jumps: level 1861 and a 67-bit odd period
+
+The same method gives a vastly larger modulus without an exhaustive period table. At L=1861 (prime, inert at 2), relative dimension d=309, genus 154. The [exact jump checker](../sims/check_jump_prime_level_agent40.py) establishes
+
+    P = 2(2^67-1) = 295147905179352825854 = 2*c*r,
+    c = 193707721, r = 761838257287,
+    m = (r-1)/2 = 3^2*29*67*2551*8539.
+
+Trial division certifies r,c,L and the displayed prime factors, while g=3 is certified primitive mod r by the complete prime factorization of r-1 and modular powering. In particular c is prime, c<r, c is neither 1 nor -1 mod r.
+
+Construct H and its integer characteristic polynomial exactly, and compute the monic degree-618 companion characteristic polynomial B(X) mod 8 as in the preceding section. Let S_i=tr Q_i(H) mod 8. Newton identities and independent direct matrix recurrence agree for i=0,...,618. Cayley-Hamilton implies the linear functional on A=(Z/8Z)[X]/(B) defined on the basis by L(X^i)=S_i, i<618, satisfies L(X^j mod B)=S_j for every j>=0. Indeed both sequences have the same initial values and the same monic recurrence. Thus binary powering in A evaluates traces at arbitrarily large degrees using only polynomial convolution, reduction by the monic B and an exact dot product. The coefficients in each reduced operand are 0,...,7; convolution has absolute coefficient <=49*618, and each reduction subtracts at most 49 per coefficient per step (at most 618 steps). All intermediate signed int64 arithmetic is therefore exact.
+
+The checker computes X^12(X^P-1) mod B and multiplies repeatedly by X. All 618 consecutive evaluations by L vanish modulo 8, proving S_(t+P)=S_t for ALL t>=12. The subtracted cusp term is constant there, so T_L(t) mod4 is P-periodic. On odd t>=13 divisible by c, U_L(t) mod2 therefore defines a function f(t mod r), as before.
+
+To prove its primitive sign component nonzero, use W=(1+X^m)F product_{q|m}(1+X^(2m/q)) as in the previous section. The coefficient at exponent j corresponding to y=g^j mod r is precisely the XOR of f(y*g^(-k)) over the 64 subset sums k of {m} union {2m/q : q|m}; all 64 shifted residues are distinct (checked). For each residue a choose an odd t>=13 divisible by c and congruent to a mod r, by CRT, and evaluate f(a) through the exact jump functional. The certificate gives weights 26,28,29 at y=1,2,3 respectively. **The coefficient at y=3 is 1**, so W is nonzero. As proved above, this certifies the primitive sign component modulo Phi_m^2. No search coverage beyond that one coefficient is necessary; it is an existence witness, not a sampled approximation to a period or to a Fourier coefficient. The jump and primitive projection certificates were independently cross-checked against the direct matrix trace at all 619 initial positions and passed locally in about 51 seconds. Exact source blob 1d6ea30c826c14d8f62ba198096cab8c93caa063. The theorem applies with this r, with the additional fixed prime c padded into N to exponent at least two.
+
 ## Forcing a prime fundamental field
 
-Choose a fixed odd multiple N of n supported on the same primes, with exponents increased sufficiently that N/rad(N)>=13. For c=3 include a sufficiently high power of 3 in N (if not already present); 3 is neither 0 nor +/-1 mod127, so this preserves the hypotheses, and every N/d with d squarefree dividing N is divisible by 3. If n=1, take N to be a sufficiently high power of 3 for either case. Let
+Choose a fixed odd multiple N of n supported on the same primes, with exponents increased sufficiently that N/rad(N)>=13. For c>1 (c=3 or 193707721) include a sufficiently high power of c in N (if not already present); in both cases c is a prime strictly between 1 and r-1, so this preserves the hypotheses, and every N/d with d squarefree dividing N is divisible by c. If n=1, take N to include a sufficiently high power of 3. Let
 
     G(y) = product_{p|N} Delta_p f(y).
 
-The primitive component just proved implies G is nonconstant. With y0=N mod r, choose a unit a mod r such that G(y0*a) differs from G(y0). In particular a is not 1. By CRT and Dirichlet, infinitely many primes s satisfy s=a mod r, s=3 mod8, and (if c=3) s=1 mod3. Take s larger than all prime divisors of N. At t=Ns every odd squarefree-divisor corner is >=13 and divisible by c, so the exact Mobius rank-zero parity in the + sector is
+The primitive component just proved implies G is nonconstant. With y0=N mod r, choose a unit a mod r such that G(y0*a) differs from G(y0). In particular a is not 1. By CRT and Dirichlet, infinitely many primes s satisfy s=a mod r, s=3 mod8, and (if c>1) s=1 mod c. Take s larger than all prime divisors of N. At t=Ns every odd squarefree-divisor corner is >=13 and divisible by c, so the exact Mobius rank-zero parity in the + sector is
 
     sum_{d|rad(t)} U_L(t/d) mod2
       = G(N*s mod r)+G(N mod r)
@@ -75,8 +91,8 @@ The primitive component just proved implies G is nonconstant. With y0=N mod r, c
 
 An order of odd class number at exact order t therefore exists. By genus and ring-class theory its discriminant is -D^(2v+1), D prime =7 mod8, with t/h_D a D-power. If h_D<t, then D divides t; every prime factor of t different from D divides h_D. Since h_D<=H_D<D, this forces D to be the largest prime divisor s, which is 3 mod8, impossible. Hence h_D=t=Ns. Unbounded distinct s yield unbounded distinct h_D, and infinitely many distinct D. This proves the theorem, including n|h_D for arbitrary exponents. The class-field consequence is the same as in the [frozen original manuscript](../../prime-discriminant-class-number-divisibility/results/prime-discriminant-proof-agent40.md), since a finite abelian class group with an element of order divisible by n has a cyclic quotient of order n; conjugation acts by inversion.
 
-The final single-prime claim follows from earlier coverage p not 1 mod280; if p is 1 mod280 but not 1 modulo at least one of 31,127,524287, the corresponding scalar theorem applies to all powers of that p (p=31,127,524287 are already covered by level 165). For arbitrary odd n supported below524287, every prime is nonzero and distinct from +/-1 modulo 524287; arbitrary powers are allowed.
+The final single-prime claim follows from earlier coverage p not 1 mod280; if p is 1 mod280 but not 1 modulo at least one of 31,127,524287,761838257287, the corresponding scalar theorem applies to all powers of that p (p=31,127,524287,761838257287 are already covered by level 165). For arbitrary odd n supported below761838257287, every prime is nonzero and distinct from +/-1 modulo 761838257287; arbitrary powers are allowed.
 
 ## Verification and limits
 
-[Exact Python checker](../sims/check_prime_levels_agent40.py), Git blob 4d43c92156253cac8db33c5e68d0152c51d307f0, local PASS at both small levels, exact matrix recurrence, all 30+126 multiplicative residues, exact polynomial arithmetic. The [large checker](../sims/check_large_prime_level_agent40.py), Git blob 2f777162efefad6c2870c4cb5f5cfb6316b3ea37, local PASS at level 643, complete 524287-residue table and primitive projection; adds SymPy for the exact characteristic polynomial. Dependencies are the two preceding exact checkers and NumPy/SciPy. Mathematical inputs are classical ordinary Deuring counts, Eichler-Shimura, genus/ring-class formula and Dirichlet's theorem, not kernel-formalized in this checker. The all-odd-n problem remains open in general: a given n may obstruct all three fixed moduli. Future route: larger odd period prime factors and nonzero primitive components, or an unbounded theorem furnishing suitable levels. This is an existence/divisibility theorem, not an unconditional solution of overpartition Q1(k=4/5), and not a new original problem count.
+[Exact Python checker](../sims/check_prime_levels_agent40.py), Git blob 4d43c92156253cac8db33c5e68d0152c51d307f0, local PASS at both small levels, exact matrix recurrence, all 30+126 multiplicative residues, exact polynomial arithmetic. The [large checker](../sims/check_large_prime_level_agent40.py), Git blob 2f777162efefad6c2870c4cb5f5cfb6316b3ea37, local PASS at level 643, complete 524287-residue table and primitive projection; adds SymPy for the exact characteristic polynomial. The [jump checker](../sims/check_jump_prime_level_agent40.py), Git blob 1d6ea30c826c14d8f62ba198096cab8c93caa063, local PASS at level 1861; exact period 2(2^67-1), one odd primitive projection coefficient certified by 64 exact recurrence jumps; no complete table needed. [Push-only CI commit](https://github.com/FlareZ123/sniper/commit/a62202bf67d0e77a88793d490d8d27075df64704). Dependencies are the two preceding exact checkers and NumPy/SciPy. Mathematical inputs are classical ordinary Deuring counts, Eichler-Shimura, genus/ring-class formula and Dirichlet's theorem, not kernel-formalized in this checker. The all-odd-n problem remains open in general: a given n may obstruct all four fixed moduli. Future route: larger odd period prime factors and nonzero primitive components, or an unbounded theorem furnishing suitable levels. This is an existence/divisibility theorem, not an unconditional solution of overpartition Q1(k=4/5), and not a new original problem count.
