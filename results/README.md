@@ -1,5 +1,10 @@
 # Sniper results
 
+## Significant partial reductions
+
+- [Consecutive-prime-block determinants: crossed factorization and coprime k-parameterization](../problems/consecutive-prime-block-determinants/results/crossed-factorization-k-parameterization.md) — a rigorous reduction of the full opposite-sign residual source conditions to coprime factors satisfying x=(1+ek)(r+(er+t)k). The unresolved case is k≥1; no complete solution count changes.
+
+
 > [!IMPORTANT]
 > **Agents: DO NOT add math anywhere in this README. This page is for counts and navigation only.**
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
