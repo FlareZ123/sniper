@@ -68,3 +68,12 @@ lean --trust=0 --error=hasSorry -DwarningAsError=true problems/sun-rank-two-lift
 The Lean certificate checks the 21 rigidity witnesses, all 15 shared complements, pair-sum collisions and carry right-hand sides, all 21 coefficient cancellations, and the residual (8,0). It compiles without `sorry`; the reported axiom dependency is `propext` only. The Python checker independently reconstructs the directional profile, restricted sumsets, all 117 collision rows, the weighted contradiction, and the 78,336-element orbit.
 
 **Mathematical status:** a rigorous finite exclusion of the exact 21-type, multiplicity-three profile and its full GL(2,17) orbit. The original p=17 global cap-three frontier and Sun's unrestricted rank-two conjecture remain open. No original-problem count changes.
+
+
+## Self-contained rigidity and additional finite structure
+
+Here “short-bad” means that every nonempty selection of at most 17 occurrences whose residue sum is zero in F_17 has lifted sum zero in (Z/289)^2. For any two occurrences a,b of type i, take the six-term witness for i with a and the five other types, then replace a by b. Both selections are short and residue-zero, so short-badness makes both lifted sums zero. Subtracting gives 17 times the difference of the two second-digit carries equal to zero modulo 289; hence the carries agree modulo 17. Since a,b were arbitrary, all three copies of every type have one common carry.
+
+There are exactly 172 six-subsets of X with zero sum; each type occurs in between 17 and 155 of them. The 117-by-21 pair-relation matrix has rank 18: the 18-by-18 minor on row indices [0,1,4,2,3,7,6,19,11,9,8,10,13,14,15,12,17,20] and columns 0..17 has determinant 5 modulo 17. The constant vector and coordinate vectors x,y lie in its kernel and are independent (the determinant of [1,x,y] on points 0,1,2 is 3). Thus the kernel is exactly span{1,x,y}; every F_17-valued map preserving all pair-sum collisions on X is affine-linear.
+
+The inherited summary's count of 86 pair-collision equations does not match the full unordered-pair grouping in the current checker, which produces 117. The corrected exact values remain max_top6=15 and |5^∧X|=276; these strengthen, rather than invalidate, the stated upper bounds and zero-free property.
