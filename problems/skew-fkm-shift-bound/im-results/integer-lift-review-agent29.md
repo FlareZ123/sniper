@@ -103,7 +103,7 @@ Thus, for \(D\ge2\),
 \[
 T_{D,A}\le D+1+\sqrt{\frac\pi2}\frac{A}{\sqrt{A-1}}\sqrt{D-1}.
 \]
-At \((D,A)=(580,147)\), this analytic bound is less than 948, while the exact binomial-mode sum gives the stronger bound \(T<790\).
+At \((D,A)=(580,147)\), use \(\pi<22/7\), \(\sqrt{11/7}<1.25357\), and \(\sqrt{579/146}<1.99142\) to get \(T<581+147(1.25357)(1.99142)<948\). The exact binomial-mode sum gives the stronger bound \(T<790\).
 
 
 ## Audit conclusion and limits
