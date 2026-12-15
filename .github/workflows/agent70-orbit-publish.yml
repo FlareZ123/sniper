@@ -1,0 +1,33 @@
+name: Agent70 guarded orbit-bijection publication
+on:
+  push:
+    branches: [ci/agent70]
+    paths:
+      - '.github/workflows/agent70-orbit-publish.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f27ddb2d1a49ff7869c35dd5679ae50d16359d50
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '4ebcdb7efd836d248e200fc495829dafcbb8929b'
+          AGENT: agent70
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent70-d4-20261215-discovery-elm-9f62
+          CLAIMED_AT: '2026-12-15T04:42:56.250Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py

@@ -1,0 +1,25 @@
+name: Agent70 signed orbit cancellation
+on:
+  push:
+    branches: [ci/agent70]
+    paths:
+      - '.github/workflows/agent70-orbit-cancellation.yml'
+      - 'problems/furnsinn-gangl-rubey-graph-bijections/sims/**'
+      - 'problems/furnsinn-gangl-rubey-graph-bijections/im-results/orbit-cancellation-agent70.md'
+permissions:
+  contents: read
+jobs:
+  matching:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/furnsinn-gangl-rubey-graph-bijections/sims/
+            /problems/furnsinn-gangl-rubey-graph-bijections/im-results/orbit-cancellation-agent70.md
+          sparse-checkout-cone-mode: false
+      - name: Verify pinned mathematical manuscript
+        run: test "$(git hash-object problems/furnsinn-gangl-rubey-graph-bijections/im-results/orbit-cancellation-agent70.md)" = a77433391c0cf278fcf4db1f2feb6d0a41811755
+      - name: Exhaustive small permutation groups and randomized larger groups
+        run: python3 problems/furnsinn-gangl-rubey-graph-bijections/sims/orbit_toggle_agent70.py --exhaustive-n 4 --samples 100 --max-tokens 7
