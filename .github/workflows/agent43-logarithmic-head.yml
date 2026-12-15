@@ -1,0 +1,18 @@
+name: Agent43 logarithmic near-deficit certificate
+on:
+  push:
+    branches:
+      - ci/agent43
+    paths:
+      - 'problems/weighted-prefix-cardinality/sims/logarithmic_head43.py'
+      - '.github/workflows/agent43-logarithmic-head.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact integer certificate and literal diagnostics
+        run: python3 problems/weighted-prefix-cardinality/sims/logarithmic_head43.py
