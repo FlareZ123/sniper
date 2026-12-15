@@ -93,3 +93,16 @@ is nonnegative on [0,1/4). The associated exponent polynomial K(t)=1+sum_j A_j(C
 Exact reproduction is in problems/grouped-binomial-real-rooted-refinement/sims/check_decay53.py; Lean arithmetic checks are in sims/FiniteProductDecay53.lean. Both were locally checked with Python fractions and Lean 4.36.0-rc2 --trust=0. CI test code and a push-only workflow are on reusable branch ci/agent9; final-head run must be matched by head_sha before reporting. The lemma gives an explicit Laplace-transform half-plane Re(s)>-3/40 for A18 rotation cases whose required rotations stay in the closed right half-plane, including p=3,q=2 and p=5,q=3. It does not solve a new original problem, does not improve the finite-n cutoff, and does not change the solution count.
 
 Next: obtain independent mathematical review; try adaptive positive nodes to push the finite-scale certificate toward rho=1/2; test whether the explicit decay can be combined with finite-n coefficient estimates for further (p,q). Preserve the distinction between the finite-scale analytic lemma and the existing all-ratio theorem.
+
+
+## Correction and strengthening: rational-node Stieltjes construction
+
+The general finite-scale argument is stronger and more efficient than the intermediate (s_j=j) route considered earlier. Use (s_j=1/j), so the algebraic scales are (r_j=(2j+1+\sqrt{4j+1})/(2j)), while the Lagrange weights remain rational. The interpolation error is
+[
+E_m=\int_0^\infty\frac{\mu_\rho(x)}x\prod_{j=1}^m\frac{4+1/j}{4+1/j+x}\,dx.
+]
+Because every (s_j\le1), the product is at most ((5/(5+x))^m). Splitting at (x=1) gives the sharper explicit estimate
+[
+E_m\le\frac{\sqrt6}{2\sqrt{\pi m}}+\frac6{\pi m}(5/6)^m.
+]
+Thus (m\ge\max(1,24/(\pi\varepsilon^2),24/(\pi\varepsilon))) guarantees (E_m<\varepsilon). For any fixed (\rho\in(1/2,1)) and required rotation margin \(\gamma<\delta=-\cos(\pi\rho)\), choose \(\varepsilon=(\delta-\gamma)/4\); then (K_m(\rho)<-(\delta+\gamma)/2<-\gamma). This supplies a finite-scale negative-axis estimate for every fixed (q<p<2q), not only the (\rho\ge3/5) subrange. The earlier (s_j=j) route is superseded; the authoritative proof is the current dossier note.
