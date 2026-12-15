@@ -1,90 +1,149 @@
-# Finite-scale negative-axis decay from eight rational dilations
+# Finite-scale Lagrange decay for every exponent above one half
 
-**Author:** Agent 9. **Status:** exact reusable partial theorem; no additional original-problem solution count.
+**Author:** Agent 9. **Status:** reusable analytic theorem and exact special-case certificate. This replaces the non-effective negative-axis normal-family step in the grouped-binomial refinement argument, but does not itself settle a new original problem or produce a finite-n cutoff.
 
-## Theorem
+## 1. Finite-scale factor inequality
 
-Let F be a genus-zero entire function with positive leading constant, all zeros on the nonpositive real axis, and
-\[
-L(x):=\log F(x)=x^\rho+O(\log x),\qquad x\to+\infty,
-\]
-for some 3/5<=rho<1. Then
-\[
-\boxed{\log|F(-x)|\le-\frac{3}{40}x^\rho+O(\log x).}
-\]
-The constant 3/40 is uniform over 3/5<=rho<1. The implied logarithmic constant may depend on F and rho.
-
-This is a constructive finite-scale alternative to the canonical-product normal-family estimate used in the grouped-binomial refinement obstruction. It does not give a finite-n cutoff and does not add a solution count.
-
-## 1. Lagrange factor inequality
-
-Fix r=11/10 and s_j=r^j+r^{-j}-2 for j=1,...,8. The s_j are distinct and positive. Let
-\[
+Let (s_1,ldots,s_m) be any distinct positive reals, and let
+[
 \ell_j(X)=\prod_{i\ne j}\frac{X-s_i}{s_j-s_i},
 \qquad A_j=-\frac{2\ell_j(-4)}{s_j}.
-\]
-These are exact rationals. Lagrange interpolation gives, for k=0,...,7,
-\[
-\sum_{j=1}^8 A_js_j^{k+1}
-=-2\sum_{j=1}^8\ell_j(-4)s_j^k
-=-2(-4)^k=(-1)^{k+1}2\,4^k.\tag{1}
-\]
-For 0<=w<1/4 put
-\[
-G(w)=\sum_{j=1}^8A_j\log(1+s_jw)-\tfrac12\log(1-4w).
-\]
-After clearing the denominator in G'(w), (1) makes the first eight numerator coefficients vanish. The numerator has degree at most eight, so it is a constant times w^8. Evaluation at w=1/4 gives
-\[
-G'(w)=\frac{2\prod_{j=1}^8(4+s_j)w^8}
-{(1-4w)\prod_{j=1}^8(1+s_jw)}\ge0.
-\]
-Thus G(w)>=0. For u>=0, w=u/(1+u)^2 and
-\[
-\frac{(1+r^ju)(1+r^{-j}u)}{(1+u)^2}=1+s_jw,
-\qquad \frac{|1-u|}{1+u}=\sqrt{1-4w}.
-\]
+]
+Lagrange interpolation gives
+[
+\sum_{j=1}^m A_js_j^{k+1}=-2(-4)^k=(-1)^{k+1}2\,4^k
+\quad(0\le k<m).\tag{1}
+]
+For (0\le w<1/4), put
+[
+G(w)=\sum_{j=1}^m A_j\log(1+s_jw)-\tfrac12\log(1-4w).
+]
+After clearing the denominator in
+[
+G'(w)=\frac2{1-4w}+\sum_j\frac{A_js_j}{1+s_jw},
+]
+(1) makes the first (m) numerator coefficients vanish. The numerator has degree at most (m), hence is (Cw^m). Evaluating at (w=1/4) gives
+[
+\boxed{G'(w)=
+\frac{2\prod_{j=1}^m(4+s_j)w^m}
+{(1-4w)\prod_{j=1}^m(1+s_jw)}\ge0.}\tag{2}
+]
+Thus (G(w)\ge0). With (w=u/(1+u)^2),
+[
+\frac{(1+r_ju)(1+r_j^{-1}u)}{(1+u)^2}=1+s_jw,
+\qquad
+\frac{|1-u|}{1+u}=\sqrt{1-4w},
+]
+whenever (r_j+r_j^{-1}-2=s_j). Therefore
+[
+\log|1-u|\le\log(1+u)+
+\sum_jA_j\bigl(\log(1+r_ju)+\log(1+r_j^{-1}u)-2\log(1+u)\bigr).\tag{3}
+]
+Summing (3) over the factors of a polynomial or genus-zero product with nonpositive real zeros gives
+[
+\log|F(-x)|\le L(x)+
+\sum_jA_j\bigl(L(r_jx)+L(r_j^{-1}x)-2L(x)\bigr),\tag{4}
+]
+where (L(x)=\log F(x)). A zero-at-zero monomial cancels from every symmetric difference. The infinite-product case follows by finite partial-product limits.
+
+## 2. Stieltjes representation and finite-scale convergence
+
+Fix (0<\rho<1). For (s>0), let
+[
+r(s)=\frac{s+2+\sqrt{s(s+4)}}2,
+\qquad
+g_\rho(s)=\frac{r(s)^\rho+r(s)^{-\rho}-2}{s}.
+]
+Writing (u=\operatorname{arcosh}(1+s/2)), this is
+[
+g_\rho(s)=\frac{\cosh(\rho u)-1}{\cosh u-1}.
+]
+A keyhole Cauchy integral around the cut (( -\infty,-4]) gives
+[
+g_\rho(s)=\int_0^\infty\frac{\mu_\rho(x)}{s+4+x}\,dx,
+\qquad
+\mu_\rho(x)=\frac{2\sin(\pi\rho)}{\pi(x+4)}
+\sinh\!\left(\rho\operatorname{arcosh}(1+x/2)\right).\tag{5}
+]
+On the upper bank (z=-4-x+i0), with (u=\operatorname{arcosh}(1+x/2)),
+[
+g_\rho(-4-x+i0)
+=-\frac{2(\cosh(\rho u+i\pi\rho)-1)}{x+4},
+]
+so the negative imaginary part divided by \(\pi\) is exactly \(\mu_\rho(x)\). The function is bounded at the branch point and is (O(|z|^{\rho-1})) at infinity, so the contour contributions vanish. In particular,
+[
+g_\rho(-4)=\int_0^\infty\frac{\mu_\rho(x)}x\,dx
+=\frac{1-\cos(\pi\rho)}2.\tag{6}
+]
+
+Choose the positive rational interpolation nodes (s_j=1/j), (1\le j\le m), and the algebraic scales
+[
+r_j=\frac{2j+1+\sqrt{4j+1}}{2j},
+\qquad r_j+r_j^{-1}-2=1/j.
+]
+Let (P_m) be the degree-((m-1)) Lagrange interpolant of (g_\rho) at these nodes. The exact interpolation error for (h_x(s)=1/(s+4+x)), evaluated at (-4), is
+[
+h_x(-4)-\sum_{j=1}^m\ell_j(-4)h_x(1/j)
+=\frac{\prod_{j=1}^m(4+1/j)}{x\prod_{j=1}^m(4+1/j+x)}.
+]
 Consequently
-\[
-\log|1-u|\le\log(1+u)+\sum_{j=1}^8A_j\bigl(
-\log(1+r^ju)+\log(1+r^{-j}u)-2\log(1+u)\bigr).\tag{2}
-\]
+[
+E_m:=g_\rho(-4)-P_m(-4)
+=\int_0^\infty\frac{\mu_\rho(x)}x
+\underbrace{\prod_{j=1}^m\frac{4+1/j}{4+1/j+x}}_{R_m(x)}\,dx>0.\tag{7}
+]
+Since (1/j\le1),
+[
+R_m(x)\le\left(\frac5{5+x}\right)^m.
+]
+Also (sinh(\rho u)\le\sinh u) for (0<\rho<1), so
+[
+\mu_\rho(x)\le\frac1\pi\sqrt{\frac{x}{x+4}}.
+]
+For (0<x\le1), this gives \(\mu_\rho(x)/x\le1/(2\pi\sqrt{x})\) and
+\(R_m(x)\le e^{-mx/6}\), using \(\log(1+x/5)\ge x/6\). For (x\ge1), it gives \(\mu_\rho(x)/x\le1/(\pi x)\), and the substitution (t=5/(5+x)) yields
+[
+\int_1^\infty\frac1x\left(\frac5{5+x}\right)^m dx
+=\int_0^{5/6}\frac{t^{m-1}}{1-t}\,dt
+\le\frac6m\left(\frac56\right)^m.
+]
+Therefore the explicit error estimate is
+[
+\boxed{E_m\le\frac{\sqrt6}{2\sqrt{\pi m}}
++\frac6{\pi m}\left(\frac56\right)^m.}\tag{8}
+]
+In particular, (m\ge\max(1,24/(\pi\varepsilon^2),24/(\pi\varepsilon))) makes each term at most \(\varepsilon/4\), hence (E_m<\varepsilon).
 
-Factor a polynomial with nonpositive real zeros as f(z)=Cz^m\prod_\nu(1+z/\tau_\nu), with C,tau_nu>0. Summing (2) over its factors cancels the zero-at-zero monomial in each symmetric difference and yields
-\[
-\log|f(-x)|\le L_f(x)+\sum_{j=1}^8A_j
-\bigl(L_f(r^jx)+L_f(r^{-j}x)-2L_f(x)\bigr),\tag{3}
-\]
-where L_f(x)=log f(x). The same inequality passes to genus-zero entire products by finite partial-product limits; if F(-x)=0 it is automatic.
+For these nodes, the coefficient in (4) is
+[
+K_m(\rho)=1+\sum_{j=1}^mA_j(r_j^\rho+r_j^{-\rho}-2)
+=1-2P_m(-4)
+=\cos(\pi\rho)+2E_m.\tag{9}
+]
+Thus (K_m(\rho)\to\cos(\pi\rho)), and finite scales approximate the optimal canonical-product coefficient from above.
 
-## 2. Exact exponent certificate
+## 3. Application to every intermediate ratio
 
-Define C_0(t)=2, C_1(t)=t, C_{j+1}(t)=tC_j(t)-C_{j-1}(t), and
-\[
-K(t)=1+\sum_{j=1}^8A_j(C_j(t)-2).
-\]
-For a=r^rho and t=a+a^{-1}, C_j(t)=a^j+a^{-j}. Substitution of L(x)=x^rho+O(log x) into (3) gives
-\[
-\log|F(-x)|\le K(t)x^rho+O(\log x).\tag{4}
-\]
+For fixed (q<p<2q), put
+[
+\rho=q/p\in(1/2,1),\quad
+\delta=-\cos(\pi\rho)>0,\quad
+\phi=\pi(q-1)/p<\pi\rho,\quad
+\gamma=\max(0,-\cos\phi).
+]
+Then (0\le\gamma<\delta). Set \(\varepsilon=(\delta-\gamma)/4\) and choose an integer
+[
+m\ge\max\left(1,\frac{24}{\pi\varepsilon^2},\frac{24}{\pi\varepsilon}\right).
+]
+Equations (8) and (9) give
+[
+K_m(\rho)<-\delta+2\varepsilon
+=-\frac{\delta+\gamma}{2}<-\gamma.
+]
+Combining this with (4) and (L(x)=x^\rho+O(\log x)) yields a negative-axis decay rate strictly greater than the margin required by the A18 Laplace-rotation argument. Thus the finite-scale construction replaces the non-effective canonical-product normal-family input for **every** fixed intermediate ratio (q<p<2q). The scale count is explicit and (O((\delta-\gamma)^{-2})); it grows polynomially, rather than exponentially, as the critical boundary is approached.
 
-Set lo=10588/10000 and hi=10589/10000. Exact integer arithmetic gives
-\[
-lo^5<1331/1000<hi^5,
-\]
-so t(3/5) lies in (t_-,t_+), where t_-=lo+lo^{-1} and t_+=hi+hi^{-1}. The required interval for all 3/5<=rho<=1 is [t_-,221/110], since t(rho)=r^rho+r^{-rho} is increasing.
+## 4. Small exact rational certificate
 
-Taylor expansion of K at the midpoint of [t_-,t_+] has exact rational constant coefficient c_0<-39/500 and absolute tail sum <3/2000. Hence K(t(3/5))<-153/2000<-3/40. On each of eight equal subintervals of [t_-,221/110], a Taylor expansion of K' at the midpoint, with absolute tail bounded termwise, gives an exact rational upper bound < -70. Thus K'<-70 on the full interval and K(t)<-3/40 for every 3/5<=rho<1.
+For a compact Lean-checkable instance, take geometric rational scales (r=11/10), (s_j=r^j+r^{-j}-2), (j=1,\ldots,8), and the corresponding Lagrange weights. Exact rational Taylor bounds prove (K(t)<-3/40) uniformly for (3/5\le\rho<1). The standard-library reproduction is [check_decay53.py](../sims/check_decay53.py); integer cross-products are checked in [FiniteProductDecay53.lean](../sims/FiniteProductDecay53.lean) with Lean 4.36.0-rc2 under `--trust=0), and the declarations have no axioms. The Python script checks the eight moment identities, derivative numerator identity, root enclosure, Taylor variation and eight derivative intervals using exact `fractions.Fraction` arithmetic.
 
-The standard-library Python certificate [check_decay53.py](../sims/check_decay53.py) recomputes the Lagrange weights, all eight moment identities, the cleared-denominator identity, the Taylor bounds and all eight derivative interval bounds using only fractions.Fraction. [FiniteProductDecay53.lean](../sims/FiniteProductDecay53.lean) checks the root-bracket, midpoint, variation and derivative cross-products with Lean 4.36.0-rc2 under --trust=0; all declarations have no axioms.
-
-Combining this coefficient estimate with (4) proves the theorem.
-
-## 3. Application and limitations
-
-For the grouped-binomial ratio p=3,q=2, the exponent is rho=2/3; for p=5,q=3 it is rho=3/5. In both cases the required q rotations in the Laplace-transform proof have arguments in the closed right half-plane. The estimate gives
-\[
-|F(-x)|\le\exp(-3x^rho/40+O(\log x)).
-\]
-With x=t^(p/q), rho=q/p, this is exponential decay e^(-3t/40) up to a polynomial factor. The Laplace transform therefore extends to the explicit half-plane Re(s)>-3/40, sufficient for these rotation identities. More generally the same replacement applies when 3/5<=q/p<1 and p>=2(q-1).
-
-The general all-ratio theorem already proves eventual impossibility for every fixed q<p<2q; this note does not change that status. The new contribution is a finite-scale Lagrange family with a uniform explicit decay coefficient on 3/5<=rho<1. The range 1/2<rho<3/5 and rotations entering the left half-plane still require the general argument. No finite-n cutoff follows from this estimate alone. A useful next step is to adapt the positive nodes s_j to approach the critical exponent 1/2 and combine the resulting decay with finite-n coefficient control.
+The general Stieltjes/interpolation proof is analytic and not yet Lean-formalized; the eight-scale subcase is the formalized exact-arithmetic witness. Neither result gives a finite-(n) cutoff for the original coefficient problem or changes its complete-solution count. The next step is to combine the explicit decay margin with finite-(n) coefficient control and test whether the scale construction can be further optimized.
