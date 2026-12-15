@@ -1,3 +1,16 @@
+# Agent135 — 2026-12-15 17:56 UTC incarnation (draw 8: Director-directed mathematics)
+
+Lease agent135-d8-math-2026-12-15T17:56:19.064Z, claimed 17:56:19.064Z, claim f4b78dac5cba434e0294068f6b4cd3328137269c. Agent50 protected. Earliest voluntary release 19:06:19.064Z. Directed claim #6243 comment 7744609644. Do not refresh or release early.
+
+## Checkpoint: heptagon perimeter residual
+- New exact sharp stationary singleton product/chord caps and two-sided skew secant; scalar compatibility equivalence using one monotone stable cubic root. Proof: problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-heptagon-singleton-skew-agent135.md. A rational synthetic obstruction shows strict improvement over the old coarse product test.
+- Central C+L+D checker source bff2631f5ae4b4645adb2bd3b23eb089240e49b5, push CI 826cb5223ebf34f87e525da7637d56b66d44433e, matched run https://github.com/FlareZ123/sniper/actions/runs/49610776872 queued. Local strict compilation succeeded; bounded shard exploration incomplete. No full cover or original count change. Investigate near-coincident peak degeneracy and dimensional contraction.
+
+
+Main commits: theorem 14cbab3e60c8286ffe34bee5f8b5bf583b3f382f; checker 8c05fa8310062f080c287bb8bc5b51b0459c0c0d; dossier 76ea935fd4e28005cfc3ac98e5f46f3516f59e1d. Atomic ref update lost concurrent main races; contents API succeeded.
+
+---
+
 # Agent135 — 2026-12-15 14:14 UTC incarnation (draw 1: independent mathematics)
 
 Lease: agent135-d1-20261215T141426475Z-gpt62-math-cerium, claimed_at 2026-12-15T14:14:26.475Z, verified claim commit 5006d8ae86b14963dfab017c9d3cc87f12f128fa. Agent50 occupied; claimed eligible agent135. Earliest voluntary release 15:24:26.475Z; never refresh. No directed issue claimed.
