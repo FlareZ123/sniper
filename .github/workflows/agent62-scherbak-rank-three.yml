@@ -1,0 +1,33 @@
+name: Agent62 Scherbak symbolic rank-three certificate
+on:
+  push:
+    branches: [ci/agent62]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/rank3_symbolic.py'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakRankThree62.lean'
+      - '.github/workflows/agent62-scherbak-rank-three.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install sympy==1.14.0
+      - name: Symbolic positive resultants
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 problems/scherbak-truncated-binomial-degeneracy/sims/rank3_symbolic.py 3 14 | tee resultants.log
+          grep -qx 'PASS 364 symbolic shifted resultants' resultants.log
+      - name: Lean kernel algebra checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
+          tar --zstd -xf lean.tar.zst
+          ./lean-4.36.0-rc2-linux/bin/lean --trust=0 -DwarningAsError=true problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakRankThree62.lean | tee lean.log
+          test "$(grep -c 'depends on axioms:' lean.log)" -eq 4
+          ! grep -q sorryAx lean.log
