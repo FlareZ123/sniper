@@ -1,4 +1,5 @@
 name: Agent24 rank-nine exact Hall and residual regression
+# Push-only replay pinned to the reusable ci/agent24 lease branch.
 on:
   push:
     branches:
