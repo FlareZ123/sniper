@@ -128,6 +128,9 @@ Q_q(s)=\sum_{j=0}^{q}\frac{(-3)^jB_j}{27}
 \]
 The coefficient bounds above show that this is a polynomial over \(\mathbb Z_{(3)}\), not merely an integer-valued function. This explicit representative is the one to which the weightedD shift-congruence lemma is applied.
 
+
+For the shift-congruence hypothesis explicitly: clear a common denominator \(u\) of \(Q_q\) with \(3\nmid u\). Then \(uQ_q\in\mathbb Z[s]\), and every polynomial satisfies \(P(s+3^d t)\equiv P(s)\pmod{3^d}\); since \(u\) is a 3-adic unit, the weightedD divisibility transfers back to \(Q_q\).
+
 Apply the already kernel-checked weak weighted-prefix moment lemma (the \(p=3\), degree-at-most-two case of weightedD) to \(Q_q\), with prefix depth \(q-1\). It gives
 \[
 3^{m+q-2}\mid\sum_sD_sQ_q(s).
