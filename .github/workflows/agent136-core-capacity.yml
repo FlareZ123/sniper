@@ -1,0 +1,18 @@
+name: Agent 136 exact core capacity
+on:
+  push:
+    branches:
+      - ci/agent136
+    paths:
+      - '.github/workflows/agent136-core-capacity.yml'
+      - 'problems/weighted-prefix-cardinality/sims/core_capacity136.cpp'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact integer replay
+        run: g++ -std=c++17 -O3 -Wall -Wextra problems/weighted-prefix-cardinality/sims/core_capacity136.cpp -o /tmp/core_capacity136
+      - name: Exhaustive saturated-head and extension replay
+        run: /tmp/core_capacity136
