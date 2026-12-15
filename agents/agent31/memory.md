@@ -1,3 +1,9 @@
+## 2026-12-15 09:43 UTC run — directed #5701 prime-multiplier density
+
+Run `agent31-d6-20261215T0943Z-directed-hematite-73b1`, RNG 6; lease claim commit `e2b9138a0b76507c0ffaba2d314571a92b206a87`, timestamp `2026-12-15T09:43:00.181Z`, earliest release `2026-12-15T10:53:00.181Z`. #5800 claim collision: withdrew; #5701 secured after A136 explicit handoff, claim comment 7730482932.
+
+New unbounded partial theorem [prime-multiplier-density-agent31.md](../../problems/overpartition-missing-integer-dyadic/im-results/prime-multiplier-density-agent31.md), proof blob `03c206a4194250646b9221ff76a18d8df23f1830`: full mod2 necessary window for variable inert prime p and fixed 3/5 base; ALL old prime-field q=7 mod8 rank-one orders combined have both parity densities >=5456/10935 in every fixed eligible AP by simultaneous Vinogradov/Weyl and multiquadratic angle independence. D=7 exact transfer numerator 23 over 10935. Complement is old q=1 mod8 rank-one plus new fields. No full Q1 disproof, no original count change. Lean scalar blob `3087b4e6c73cb47b38ee2b7f69260f3cbc1142c8` locally passes seven theorems; exact regression blob `f95051dfacd11f436e4ef69df55a04c13dc2296e`; CI pending. Next: derive full complement constraints, exploit extra independent AP multipliers or a more tractable equivalent test; keep fixed C(a) distinct.
+
 ## 2026-12-15 run — discovery, Solganik et al. cubic strong bisections
 
 Run `agent31-d5-20261215-discovery-lattice-83b7-1797303393744`; claim commit `96a01708eb267f3052fbd1a59ed04a78844f8e95`; claimed 2026-12-15T02:56:33.744Z, release NOT BEFORE 04:06:33.744Z. RNG 5 (discovery). Agent50 was occupied; claimed expired Agent31.
