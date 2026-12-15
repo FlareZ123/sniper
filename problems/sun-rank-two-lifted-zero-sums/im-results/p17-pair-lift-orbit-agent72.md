@@ -1,7 +1,7 @@
 # p=17 triple-profile obstruction: rigidity, carry certificate, and full linear orbit
 
 ## Scope and theorem
-A sequence is short-bad if every nonempty selection of at most 17 terms whose residue sum is zero in F_17 has lifted sum zero in (Z/289)^2. Let X be the 21-point subset of F_17^2 listed below, and take exactly three occurrences of each type. Then no lift of this 63-term profile to (Z/289)^2 is short-bad: some nonempty residue-zero submultiset of size at most 17 has lifted sum nonzero modulo 289. The proof uses the swap-rigidity lemma, explicit six-term witnesses for every type, and a 15-row carry contradiction. This is a finite profile exclusion, not a solution of Sun's unrestricted rank-two conjecture.
+A sequence is short-bad if every nonempty selection of at most 17 terms whose residue sum is zero in F_17 has lifted sum zero in (Z/289)^2. Let X be the 21-point subset of F_17^2 listed below. The minimal forbidden subprofile takes exactly three occurrences of each type (63 terms); more generally, any sequence containing at least three copies of every point of X has no short-bad lift to (Z/289)^2: some nonempty residue-zero submultiset of size at most 17 has lifted sum nonzero modulo 289. The proof uses the swap-rigidity lemma, explicit six-term witnesses for every type, and a 15-row carry contradiction. This is a finite profile exclusion, not a solution of Sun's unrestricted rank-two conjecture.
 
 ## Exact support and local profile
 ```
