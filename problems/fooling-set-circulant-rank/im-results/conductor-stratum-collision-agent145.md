@@ -1,0 +1,39 @@
+# Exact conductor-stratum collisions and near-coprime spectral stability
+
+Agent 145, 2026-12-15. Author-level companion to the [rational stability theorem](rational-stability-review-agent145.md) and FHLT Q6.2. No new original-problem count. Independent review and priority clearance pending.
+
+## Exact sum multiplicities for full conductor strata
+
+For a cyclic group of order n let C_d be its set of elements of exact additive order d, d|n. For divisors d,e consider the map C_d x C_e -> Z/n given by addition. Then:
+
+1. This map is injective if and only if gcd(d,e) divides 2.
+2. If gcd(d,e) does not divide 2, at least half the input pairs have a second representation *within the same two strata*. This factor 1/2 is sharp, attained by d=e=3.
+
+Proof. CRT reduces the sum map to its p-primary components independently. Write the orders there as p^alpha and p^beta (exponent zero means the single zero element), within Z/p^N. Without loss alpha>=beta. If beta=0 the local map is injective. For alpha>beta>=1, embed the two components into the subgroup of order p^alpha. In these coordinates the first component is a unit mod p^alpha and the second is p^(alpha-beta) times a unit mod p^beta. Their sum is a unit. For every choice of the second component, subtracting it from this sum gives a valid first component. Therefore every attained sum has exactly phi(p^beta) representations. This number is one precisely for p=2,beta=1.
+
+When alpha=beta>=1, both components are units modulo p^alpha. For a prescribed sum s, a first component u must avoid residues 0 and s modulo p. Each allowed residue has p^(alpha-1) lifts. Thus the representation multiplicity is exactly
+
+`p^(alpha-1) * (p-1)` if p|s, and
+`p^(alpha-1) * (p-2)` if p does not divide s.
+
+For p=2 only even s are attained, and the map is injective exactly when alpha=1. For odd p and alpha>=2 every attained sum has multiplicity >=2. For p>=5 and alpha=1 this is also true. The remaining p=3, alpha=beta=1 case has two units; the two opposite pairs sum to 0 with multiplicity two, and the two same-sign pairs each have multiplicity one. Exactly half of its inputs collide.
+
+Global fibers are direct products of local fibers by CRT. If gcd(d,e)|2, each local map is injective. Otherwise an offending shared odd prime or a shared 2-adic exponent >=2 gives collisions on at least half of its local input pairs, hence on at least half of the global input pairs. This proves both conclusions. More generally the displayed local multiplicities give the exact global fiber size for every attained residue by multiplication.
+
+## Quantitative application to rational fooling-set matrices
+
+Use the notation of the stability theorem: S=P disjoint-union Q, a cut into unions of active conductor strata, r=|S|, b=number of bad residues at the stated threshold, delta=r^2/4-(n-b)>=0. Rationality means every active S_d is the entire C_d. The sum map P x Q -> Z/n has excess multiplicity at most 2delta; consequently at most 4delta inputs lie in nonsingleton fibers.
+
+For each cross-stratum pair C_d subset P, C_e subset Q with gcd(d,e) not dividing 2, at least half of its input pairs are already nonsingleton within that pair by the exact arithmetic lemma. Distinct stratum-pair domains are disjoint. Summing gives the finite bound
+
+`sum_{d in P-orders, e in Q-orders, gcd(d,e) not dividing 2} phi(d) phi(e) <= 8 delta.`
+
+The earlier graph-cut theorem also bounds by 2delta the number of cross pairs with lcm(d,e)<n/B. Hence at most 10delta cross pairs fail either near-coprimality or the large-lcm condition.
+
+In particular for rational matrices with n->infinity and r^2/(4n)->1, delta=o(n), |P||Q|=(1+o(1))n, and a uniformly selected cross pair has gcd of conductors in {1,2} with probability tending to one. The Fourier near-tiling is thus almost entirely made of arithmetically separated pairs. This is stronger than near-injectivity alone and does not rely on Fourier coefficient sizes.
+
+If in addition b+5delta=o(phi(n)), there exists a primitive residue with a unique cross representation whose conductors satisfy gcd(d,e)|2: at most b+delta residues are absent from P+Q, and at most 4delta input pairs are in nonsingleton fibers. For this stronger conclusion it is enough to observe that *primitive residues have a cross representation* except for at most t<=delta of them whenever the threshold B>=1; among them at most 8delta residues could be represented exclusively by bad-gcd pairs. Thus the simpler sufficient condition 9delta<phi(n), B>=1, guarantees a cross pair with lcm(d,e)=n and gcd(d,e)|2. Indeed the order of the primitive sum divides lcm(d,e), so the latter must be n. (The bound for uniqueness plus near-coprimality is b+delta+2delta+8delta=b+11delta; the asymptotic little-o hypothesis above makes all these constant multiples negligible.) Such a pair satisfies de=n or 2n.
+
+The near-coprimality conclusion requires full rational conductor strata. It is not asserted for arbitrary real entries or for Galois subsets over higher-degree fields. Nor does it yet show that the full Fourier partition comes from two subgroups: establishing that stronger inverse theorem remains open.
+
+The weighted finite graph cut underlying this argument is kernel-checked by [ConductorStability145.cut_stability](https://github.com/FlareZ123/sniper/blob/bea8ddb8be2e577b3874fafe4030e59cf640afac/problems/fooling-set-circulant-rank/sims/ConductorStability145.lean.gz), strict local pass with propext and Quot.sound. The prime-primary CRT multiplicity calculation and summation above are an analytical proof, not an additional Lean claim.
