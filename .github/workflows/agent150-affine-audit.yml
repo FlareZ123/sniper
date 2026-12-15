@@ -1,0 +1,54 @@
+name: Agent 150 independent affine defense audit
+on:
+  push:
+    branches: [ci/agent150]
+    paths:
+      - '.github/workflows/agent150-affine-audit.yml'
+      - 'problems/affine-tictactoe-binary-three/sims/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/affine-tictactoe-binary-three/sims
+          sparse-checkout-cone-mode: true
+      - name: Generate the exact frozen witness
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/affine-tictactoe-binary-three/sims
+          g++ -std=c++17 -O3 -Wall -Wextra -pedantic affine_mb_dag.cpp -o "$RUNNER_TEMP/generate"
+          "$RUNNER_TEMP/generate" "$RUNNER_TEMP/defense.dag"
+          echo "5c8d678754f435e7ab651f670e91bd2ec364aa3bc1ffba0d71317a88da22037e  $RUNNER_TEMP/defense.dag" | sha256sum --check
+      - name: Independent exhaustive subset and backward-DAG verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/affine-tictactoe-binary-three/sims
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror -pedantic affine_defense_audit_agent150.cpp -o "$RUNNER_TEMP/audit"
+          "$RUNNER_TEMP/audit" "$RUNNER_TEMP/defense.dag"
+          # Fail closed: the empty board is not a valid terminal and an omitted
+          # root move must invalidate an otherwise complete defense certificate.
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          d=Path(os.environ['RUNNER_TEMP'])
+          rows=(d/'defense.dag').read_text().splitlines()
+          assert rows[1].split()[:2]==['0','M']
+          (d/'bad-terminal.dag').write_text('affine-mb-dag-v1\n0 T\n')
+          root=rows[1].split()
+          (d/'bad-coverage.dag').write_text('\n'.join([rows[0], ' '.join(root[:-2]), *rows[2:]])+'\n')
+          (d/'bad-affine.dag').write_text('\n'.join([rows[0], ' '.join(root[:3]+['0']+root[4:]), *rows[2:]])+'\n')
+          PY
+          for bad in bad-terminal bad-coverage bad-affine; do
+            if "$RUNNER_TEMP/audit" "$RUNNER_TEMP/$bad.dag"; then
+              echo "ERROR: accepted $bad"
+              exit 1
+            fi
+          done
+          echo "All three negative controls rejected"
