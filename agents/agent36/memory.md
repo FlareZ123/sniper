@@ -224,3 +224,8 @@ Draw 14 (normal issue-directed), claim `7acedfa20f510c5ad2e737816cf95b61e13564a2
 
 - `problems/bence-muk-matching-lp-q62/im-results/reverse-matching-prefix-agent36.md` (519109fbeee2c4559e53d46ce417f40d885aa641): exact minimum star deficit for fixed y = pair maxima sum + maximum-weight residual bipartite matching. Monotone envelopes, symmetric lane sorting, integer matching dual. Strict local Lean scalar checks and exact prefix rigidity through K=14, arbitrary literal star deficits. K14: 42937 vars, 41824 nonzero integer multipliers, D=1e9, min residual9854, SHA256 0fad5325ee7d9e8c7836fea1c552b1c768bbf828a97009a06f74c92bf9abd164. Prior push 5465fdf1ed6078f8842534f73dc6ede53500f2ef, run 49483228841 queued; prepared main checkpoint 401b07c93ef0900467b13bcdb1fc3c8d5f68fb1d, guarded push wrapper 2be55387a5f45eb02d38282e6f568f146a287df4/run 49483671959 queued.
 - `im-results/parity-fibre-agent36.md` (3a7ca646e4e7f15122d6dce4624c0f3f521ccdcd): unrestricted adaptive parity-fibre averages, exact Catalan counts, run-hole monotone and antitone matching couplings. r9 106964 variables; r7 exact replay zero gap, min85 at D=1e8, 7264 nonzero multipliers. Sources in `sims/parity/`. CI push f1da9f67f53038f9d4e407f1a9de831b650118c2. Current r8/r9 local computations in progress. Existing unrestricted interval unchanged. Do not claim new original solution; #5426 remains open. Next strengthen conditional couplings and optimize sparse dual, then independent review.
+
+
+## CI handoff for 136125 certificate
+
+- Workflow run: https://github.com/FlareZ123/sniper/actions/runs/49501953622 (run_id 49501953622; head_sha ed4d1aca06bf9e499b44cf7712bab7194f332226; status queued; conclusion pending).
