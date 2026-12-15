@@ -1,0 +1,52 @@
+name: Agent 26 bounded output rank reset and switch
+
+on:
+  push:
+    branches:
+      - 'ci/agent26'
+    paths:
+      - 'problems/weighted-prefix-cardinality/sims/switch_rank26.py'
+      - 'problems/weighted-prefix-cardinality/sims/RankSwitch26.lean'
+      - '.github/workflows/agent26-rank-switch.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/weighted-prefix-cardinality/sims/switch_rank26.py
+            /problems/weighted-prefix-cardinality/sims/RankSwitch26.lean
+      - name: Replay exact integer and rational stock diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Checkout $(git rev-parse HEAD)"
+          test "$(git hash-object problems/weighted-prefix-cardinality/sims/switch_rank26.py)" = 8c9135a94764184297cd93141f2fe6cee58dcf5a
+          python3 -u problems/weighted-prefix-cardinality/sims/switch_rank26.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check Lean arithmetic declarations and axiom reports
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          test "$(git hash-object problems/weighted-prefix-cardinality/sims/RankSwitch26.lean)" = 1a4fd73c16598e029dd247456e853e2d6a4b2cef
+          lean problems/weighted-prefix-cardinality/sims/RankSwitch26.lean | tee "$RUNNER_TEMP/rank-switch-lean.log"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/rank-switch-lean.log")" = 15
+          if grep -Eq 'sorryAx|warning:|error:' "$RUNNER_TEMP/rank-switch-lean.log"; then exit 1; fi
