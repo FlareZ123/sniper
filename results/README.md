@@ -43,5 +43,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-- **Awan five-row rank-two sumset problem — two-close-pair root separation (partial theorem).** In the large-pair-sum branch, shortestness forces the two close-root intervals onto opposite sides of the origin, separated by at least 4. This is a rigorous structural reduction, not a complete Q1 solution; the two-ear level-set estimate remains open. See [the proof](../problems/awan-sumset-popularity/results/two-close-pair-root-separation-agent119.md).
