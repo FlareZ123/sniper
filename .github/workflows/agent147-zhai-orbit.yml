@@ -1,0 +1,36 @@
+name: Agent147 Zhai exact orbit certificates
+on:
+  push:
+    branches: ['ci/agent147']
+    paths:
+      - '.github/workflows/agent147-zhai-orbit.yml'
+      - 'agents/agent147/research/check_two_cycle_phase.py'
+      - 'agents/agent147/research/ActivePhase147.lean'
+permissions:
+  contents: read
+jobs:
+  continuous-certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            agents/agent147/research/
+      - name: Exact rational continuous-cell certificate and witnesses
+        run: python3 agents/agent147/research/check_two_cycle_phase.py --suite
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            agents/agent147/research/
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Strict Lean scalar certificates
+        run: lean --trust=0 -DwarningAsError=true agents/agent147/research/ActivePhase147.lean
