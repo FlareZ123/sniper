@@ -9,6 +9,8 @@ on:
       - problems/ternary-box-double-cover/sims/critic_wall_replay72.py
       - problems/ternary-box-double-cover/sims/ternary_primitive_classification72.py
       - problems/ternary-box-double-cover/sims/WhiteC3Review71.lean
+      - problems/ternary-box-double-cover/sims/WhiteTraceObstruction151.lean
+      - problems/ternary-box-double-cover/sims/check_white_c3_151.py
       - problems/ternary-box-double-cover/sims/OddTrifference72.lean
       - problems/ternary-box-double-cover/sims/TernaryGluing72.lean
       - .github/workflows/critic-wall72-replay.yml
@@ -34,8 +36,10 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD:problems/ternary-box-double-cover/im-results/primitive-classification-and-wall-agent72.md)" = "b31a5cede45a033fe74e4f57978b9023ad7677d3"
-      - name: Independent direct-incidence replay of C3 fibers and lifts
+      - name: Independent graph/Kraft replay of C3 fibers and lifts
         run: python3 -S problems/ternary-box-double-cover/sims/critic_wall_replay72.py
+      - name: Independent direct-incidence and full permutation-orbit replay
+        run: python3 -S problems/ternary-box-double-cover/sims/check_white_c3_151.py
       - name: Replay the author's C3 through C8 cut table
         run: python3 -S problems/ternary-box-double-cover/sims/ternary_primitive_classification72.py
       - name: Install pinned Lean 4.36.0-rc2
@@ -48,12 +52,17 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Kernel-check the independent C3 direct-incidence certificate
+      - name: Kernel-check independent direct-incidence certificate
         shell: bash
         run: |
           set -euo pipefail
           lean --version
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/ternary-box-double-cover/sims/WhiteC3Review71.lean
+      - name: Kernel-check universal two/three-trace obstruction
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/ternary-box-double-cover/sims/WhiteTraceObstruction151.lean
       - name: Kernel-check parity and exact gluing arithmetic lemmas
         shell: bash
         run: |
