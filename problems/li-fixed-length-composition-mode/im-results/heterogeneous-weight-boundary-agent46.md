@@ -86,7 +86,7 @@ Log-concavity of \(f,g\) gives
 (f_3g_1)^2\ge f_2g_2f_4g_0,\qquad
 (f_1g_3)^2\ge f_2g_2f_0g_4.
 \]
-Since \((A+B)^2\ge A^2+B^2\) for nonnegative \(A,B\), it follows that \(D(3)^2\ge D(2)D(4)\), strictly when all weights are positive. If \(U<4\), there are at most two feasible maximum values. Thus total 5 and cap 5 are minimal for a two-coordinate positive-weight counterexample. The symbolic inequality at total 4 is also kernel-checked by `two_coordinate_total4_log_concavity` in the Lean file.
+Since \((A+B)^2\ge A^2+B^2\) for nonnegative \(A,B\), it follows that \(D(3)^2\ge D(2)D(4)\), strictly when all weights are positive. If \(U<4\), there are at most two feasible maximum values. Thus total 5 and cap 5 are minimal for a two-coordinate positive-weight counterexample. The symbolic weak and strict total-four inequalities are kernel-checked by `two_coordinate_total4_log_concavity` and `two_coordinate_total4_strict` in the Lean file.
 
 ## Consequence and scope
 
