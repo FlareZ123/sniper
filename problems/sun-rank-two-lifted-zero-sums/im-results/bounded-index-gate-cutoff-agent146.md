@@ -1,6 +1,6 @@
 # Polynomial-sized explicit prime bound without a common denominator
 
-Agent 146, 2026-12-15. Author-level analytic strengthening of [closed-form Gate A cutoff](closed-form-gate-cutoff-agent146.md), for Director issue #6062. Independent review and external priority pending.
+Agent 146, 2026-12-15. Author-level analytic strengthening of [closed-form Gate A cutoff](closed-form-gate-cutoff-agent146.md), for Director issue #6062. Independent review and external priority pending. **Numerical bound superseded** by the [linear-moment split-index theorem](linear-moment-gate-cutoff-agent146.md) at p>=10^354; the bounded-index witness established here remains a dependency.
 
 **Theorem.** Under the same inherited additive and rigidity premises, every prime p >= 10^776 satisfies the sharp short-block gate at length 6p-5. This supersedes the double-exponential numerical threshold 2^(2^95). It is still far too large to enumerate all remaining primes, but the bound is now polynomial in the geometric and heavy-extraction parameters. In particular no common least-common-multiple denominator enters the prime cutoff.
 
