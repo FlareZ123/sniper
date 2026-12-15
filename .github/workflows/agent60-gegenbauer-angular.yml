@@ -1,0 +1,21 @@
+name: Agent60 exact Gegenbauer angular families
+on:
+  push:
+    branches:
+      - ci/agent60
+    paths:
+      - 'problems/jacobi-exterior-modulus-classification/sims/gegenbauer_angular_packed60.py'
+      - '.github/workflows/agent60-gegenbauer-angular.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/jacobi-exterior-modulus-classification/sims/gegenbauer_angular_packed60.py
+          sparse-checkout-cone-mode: false
+      - run: python problems/jacobi-exterior-modulus-classification/sims/gegenbauer_angular_packed60.py --max-m 28
