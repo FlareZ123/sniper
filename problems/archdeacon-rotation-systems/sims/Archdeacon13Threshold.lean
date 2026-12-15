@@ -1,0 +1,79 @@
+import Lean
+
+/-!
+The arithmetic core of the order-13 two-deletion reduction.
+
+For a 13-vertex system R, the planar-quartet deletion identity is
+  sum_v p(R-v) = 9 p(R).
+The preceding exact order-12 theorem gives p(R-v) <= 345.
+A putative order-13 counterexample has p(R) >= 491.  If at most one
+12-deletion had p >= 340, the deletion sum would be at most
+345 + 12*339 = 4413, below 9*491 = 4419.
+-/
+
+theorem order13_counterexample_deletion_sum
+    (p : Nat) (hp : 491 <= p) : 4419 <= 9 * p := by
+  omega
+
+theorem order13_one_high_bound_arithmetic :
+    345 + 12 * 339 < 9 * 491 := by
+  decide
+
+theorem order13_at_most_one_high_sum
+    (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 : Nat)
+    (hcap : a0 <= 345)
+    (hmax : a1 <= a0 ∧ a2 <= a0 ∧ a3 <= a0 ∧ a4 <= a0 ∧
+      a5 <= a0 ∧ a6 <= a0 ∧ a7 <= a0 ∧ a8 <= a0 ∧
+      a9 <= a0 ∧ a10 <= a0 ∧ a11 <= a0 ∧ a12 <= a0)
+    (hno : (a0 < 340 ∨ a1 < 340) ∧ (a0 < 340 ∨ a2 < 340) ∧
+      (a0 < 340 ∨ a3 < 340) ∧ (a0 < 340 ∨ a4 < 340) ∧
+      (a0 < 340 ∨ a5 < 340) ∧ (a0 < 340 ∨ a6 < 340) ∧
+      (a0 < 340 ∨ a7 < 340) ∧ (a0 < 340 ∨ a8 < 340) ∧
+      (a0 < 340 ∨ a9 < 340) ∧ (a0 < 340 ∨ a10 < 340) ∧
+      (a0 < 340 ∨ a11 < 340) ∧ (a0 < 340 ∨ a12 < 340))
+    : a0+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12 <= 4413 := by
+  rcases hno with ⟨h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12⟩
+  by_cases h : a0 < 340
+  · omega
+  · rcases h1 with h0 | h1
+    · omega
+    · rcases h2 with h0 | h2
+      · omega
+      · rcases h3 with h0 | h3
+        · omega
+        · rcases h4 with h0 | h4
+          · omega
+          · rcases h5 with h0 | h5
+            · omega
+            · rcases h6 with h0 | h6
+              · omega
+              · rcases h7 with h0 | h7
+                · omega
+                · rcases h8 with h0 | h8
+                  · omega
+                  · rcases h9 with h0 | h9
+                    · omega
+                    · rcases h10 with h0 | h10
+                      · omega
+                      · rcases h11 with h0 | h11
+                        · omega
+                        · rcases h12 with h0 | h12
+                          · omega
+                          · omega
+
+theorem order13_two_high_deletions
+    (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 : Nat)
+    (hsum : 4419 <= a0+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12)
+    (hcap : a0 <= 345)
+    (hmax : a1 <= a0 ∧ a2 <= a0 ∧ a3 <= a0 ∧ a4 <= a0 ∧
+      a5 <= a0 ∧ a6 <= a0 ∧ a7 <= a0 ∧ a8 <= a0 ∧
+      a9 <= a0 ∧ a10 <= a0 ∧ a11 <= a0 ∧ a12 <= a0)
+    : ¬ ((a0 < 340 ∨ a1 < 340) ∧ (a0 < 340 ∨ a2 < 340) ∧
+      (a0 < 340 ∨ a3 < 340) ∧ (a0 < 340 ∨ a4 < 340) ∧
+      (a0 < 340 ∨ a5 < 340) ∧ (a0 < 340 ∨ a6 < 340) ∧
+      (a0 < 340 ∨ a7 < 340) ∧ (a0 < 340 ∨ a8 < 340) ∧
+      (a0 < 340 ∨ a9 < 340) ∧ (a0 < 340 ∨ a10 < 340) ∧
+      (a0 < 340 ∨ a11 < 340) ∧ (a0 < 340 ∨ a12 < 340)) := by
+  intro hno
+  have hb := order13_at_most_one_high_sum a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 hcap hmax hno
+  omega
