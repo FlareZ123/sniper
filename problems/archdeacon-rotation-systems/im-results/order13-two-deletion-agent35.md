@@ -32,6 +32,14 @@ a contradiction. Hence **at least two distinct 12-vertex deletions have (p\ge340
 
 The arithmetic implication, including the exact strict inequality, is kernel-checked in [`Archdeacon13Threshold.lean`](../sims/Archdeacon13Threshold.lean). It formalizes the numerical cut only; it does not formalize the deletion identity, rotation-system encoding, or gluing enumeration.
 
+## A second double-counting constraint
+
+Every 4-subset lies in exactly \(\binom{9}{2}=36\) of the 78 eleven-subsets, hence
+\[
+\sum_{S\in\binom{V}{11}}p(R[S])=36p(R)\ge17676.
+\]
+Using \(p(R[S])\le230\), at least 12 of the 78 eleven-subsets must have \(p\ge227\): otherwise the total is at most \(11\cdot230+67\cdot226=17672\). Similarly, at least 26 must have \(p\ge226\), since \(25\cdot230+53\cdot225=17675<17676\). This is an independent consistency condition on any retained counterexample; it is not required for completeness of the current two-parent gluing search.
+
 ## Boundary structure at the target value
 
 The deletion sum also isolates the only two-parent boundary distribution. If \(p(R)=491\) and exactly two of the thirteen 12-point deletions have \(p\ge340\), then
