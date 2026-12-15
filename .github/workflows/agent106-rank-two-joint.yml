@@ -1,0 +1,22 @@
+name: Agent 106 rank-two joint cardinality census
+
+on:
+  push:
+    branches:
+      - ci/agent106
+
+permissions:
+  contents: read
+
+jobs:
+  exact-census:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out tested revision
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact Sardinas-Patterson and prefix-stock census
+        run: python problems/weighted-prefix-cardinality/sims/rank_two_joint106.py
