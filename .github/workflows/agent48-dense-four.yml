@@ -1,0 +1,16 @@
+name: Agent48 dense four-shore certificate
+on:
+  push:
+    branches:
+      - ci/agent48
+    paths:
+      - 'problems/nonbacktracking-stationary-hitting/sims/dense_four_shore48.py'
+      - '.github/workflows/agent48-dense-four.yml'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/nonbacktracking-stationary-hitting/sims/dense_four_shore48.py
