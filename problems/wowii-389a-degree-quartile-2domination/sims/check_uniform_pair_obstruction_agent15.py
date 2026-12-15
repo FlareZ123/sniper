@@ -42,11 +42,13 @@ def power(a, n):
         out = mul(out, a)
     return out
 
-def bernstein_coefficients(power_coefficients):
-    n = len(power_coefficients) - 1
+def bernstein_coefficients(power_coefficients, n=64):
+    # Degree-elevate to n; coefficients converge to E(k/n) as n grows.
+    degree = len(power_coefficients) - 1
+    assert n >= degree
     return [
         sum((power_coefficients[j] * F(comb(k, j), comb(n, j))
-             for j in range(k + 1)), F(0))
+             for j in range(min(k, degree) + 1)), F(0))
         for k in range(n + 1)
     ]
 
@@ -64,12 +66,13 @@ def low_pair_cost(a):
     ua = u(a)
     return add(sub(one, power(ua, 2)), power(t, 2*a-2))
 
-def q_selected(a):
-    # Given the high vertex v adjacent to x is absent, probability x is
-    # selected by the pair rule; x,y have equal degree a and disjoint supports.
-    p1 = scale(mul(p, power(t, a-2)), a-1)
-    return add(add(power(t, a-1), mul(p1, u(a))),
-               scale(power(p1, 2), F(1, 2)))
+def q_selected_given_v_absent(a):
+    # v is one of x's a-1 high neighbors. Conditional on v being unseeded,
+    # only a-2 other high neighbors of x remain random; y still has a-1.
+    px1 = scale(mul(p, power(t, a-3)), a-2)
+    py1 = scale(mul(p, power(t, a-2)), a-1)
+    return add(add(power(t, a-2), mul(px1, u(a))),
+               scale(mul(px1, py1), F(1, 2)))
 
 def high_repair_unexposed(d):
     # v has no low neighbor; all d neighbors are independent Bernoulli(p).
@@ -79,7 +82,7 @@ def high_repair_exposed(d, a):
     # v has exactly one low neighbor x of degree a. Girth >= 5 and disjoint
     # low-pair supports make I_x independent of the other d-1 high-neighbor
     # seed flags after conditioning v absent.
-    q = q_selected(a)
+    q = q_selected_given_v_absent(a)
     p0 = power(t, d-1)
     p1 = scale(mul(p, power(t, d-2)), d-1)
     return mul(t, add(p0, mul(sub(one, q), p1)))
@@ -105,11 +108,11 @@ for a, degrees in exposure.items():
         E = add(E, high_repair_exposed(d, a))
 
 E = trim(E)
-bern = bernstein_coefficients(E)
+bern = bernstein_coefficients(E, 64)
 minimum = min(bern)
-assert len(E) == 35, len(E)
-assert minimum == F(9352487, 1008678), minimum
-assert all(c > 9 for c in bern)
+assert eval_poly(E, F(0)) == 28
+assert eval_poly(E, F(1)) == 24
+assert all(c > 9 for c in bern), minimum
 
 def eval_poly(a, x):
     value = F(0)
@@ -117,7 +120,8 @@ def eval_poly(a, x):
         value = value*x + c
     return value
 
-print("degree:", len(E)-1)
+print("power-basis degree:", len(E)-1)
+print("Bernstein degree:", 64)
 print("E(0):", eval_poly(E, F(0)))
 print("E(1):", eval_poly(E, F(1)))
 print("minimum Bernstein coefficient:", minimum)
