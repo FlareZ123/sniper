@@ -5,7 +5,7 @@ from pathlib import Path
 changes={
 "core9.cpp":("constexpr int N=9,p=257,R=16;","constexpr int N=9,p=293,R=17;"),
 "classify.cpp":("kernel(b,257,r,dim)","kernel(b,293,r,dim)"),
-"extend.cpp":("R=k+8","R=k+9"),
+"extend.cpp":("k=atoi(argv[2]);R=k+8;","k=atoi(argv[2]);R=k+9;"),
 }
 for name,(old,new) in changes.items():
     p=Path(name)
