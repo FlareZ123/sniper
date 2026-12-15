@@ -1,0 +1,56 @@
+name: Agent43 cactus and long-ear full VD edge index
+on:
+  push:
+    branches: [ci/agent43]
+    paths:
+      - '.github/workflows/agent43-block-vd.yml'
+      - 'problems/central-graph-avd-total-coloring/sims/BlockVD43.lean'
+      - 'problems/central-graph-avd-total-coloring/sims/block_vd_agent43.py'
+      - 'problems/central-graph-avd-total-coloring/sims/pseudoforest_vd_agent43.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            problems/central-graph-avd-total-coloring/sims/
+            scripts/check_lean_text_axioms.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay cactus and extension VD colorings
+        run: |
+          set -euo pipefail
+          python3 problems/central-graph-avd-total-coloring/sims/block_vd_agent43.py | tee "$RUNNER_TEMP/block-vd-replay.txt"
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict universal block-gluing kernel check
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/central-graph-avd-total-coloring/sims/BlockVD43.lean | tee "$RUNNER_TEMP/block-vd-axioms.txt"
+          python3 scripts/check_lean_text_axioms.py "$RUNNER_TEMP/block-vd-axioms.txt" \
+            --declaration BlockVD.glue_localVD \
+            --allow-axiom propext --allow-axiom Classical.choice --allow-axiom Quot.sound
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent43-block-vd-evidence
+          path: |
+            ${{ runner.temp }}/block-vd-axioms.txt
+            ${{ runner.temp }}/block-vd-replay.txt
+          if-no-files-found: warn
