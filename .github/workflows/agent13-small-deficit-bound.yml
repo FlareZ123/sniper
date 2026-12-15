@@ -1,0 +1,27 @@
+name: Agent13 exact singleton small-deficit bound
+on:
+  push:
+    branches:
+      - ci/agent13
+    paths:
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/verify_singleton_small_deficit_agent13.py'
+      - '.github/workflows/agent13-small-deficit-bound.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 138c5dbd0897963c6cc3a911dd09859dba232745
+          path: under-test
+          persist-credentials: false
+      - name: Verify exact rational correction against pinned manuscript
+        run: |
+          set -euo pipefail
+          python3 problems/nandakumar-enclosing-triangle-multiplicity/sims/verify_singleton_small_deficit_agent13.py under-test/problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-heptagon-singleton-skew-agent135.md
