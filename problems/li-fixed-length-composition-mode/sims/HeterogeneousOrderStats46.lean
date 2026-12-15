@@ -77,6 +77,32 @@ theorem two_coordinate_total4_log_concavity
     f2 * g2 * (f4 * g0 + f0 * g4) = f2 * g2 * f4 * g0 + f2 * g2 * f0 * g4 := by simp [Nat.mul_add, Nat.mul_assoc]
     _ <= (f3 * g1 + f1 * g3) * (f3 * g1 + f1 * g3) := hsum
 
+theorem exponential_tilt_identity (A B u : Nat) (hu : 0 < u) :
+    (A + u * B) * (u * A + B) = u * (A + B) * (A + B) + A * B * (u - 1) * (u - 1) := by
+  have hle : 1 <= u := by omega
+  have h : u - 1 + 1 = u := Nat.sub_add_cancel hle
+  rw [← h]
+  simp [Nat.add_mul, Nat.mul_add, Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+  omega
+
+theorem exponential_tilt_failure (A B q : Nat) (hA : 0 < A) (hB : 0 < B) (hq : 1 < q) :
+    (A + q * q * B) * (q * q * A + B) >
+      (q * (A + B)) * (q * (A + B)) := by
+  have hqpos : 0 < q := by omega
+  have hq2 : 0 < q * q := Nat.mul_pos hqpos hqpos
+  have hid := exponential_tilt_identity A B (q * q) hq2
+  have hqle : 2 <= q := by omega
+  have hq2two : 2 <= q * q := Nat.le_trans hqle (Nat.le_mul_self q)
+  have hq2sub : 0 < q * q - 1 := by omega
+  have hAB : 0 < A * B := Nat.mul_pos hA hB
+  have hABq : 0 < A * B * (q * q - 1) := Nat.mul_pos hAB hq2sub
+  have hextra : 0 < A * B * (q * q - 1) * (q * q - 1) := Nat.mul_pos hABq hq2sub
+  rw [hid]
+  have hmul : q * q * (A + B) * (A + B) = (q * (A + B)) * (q * (A + B)) := by
+    simp [Nat.mul_left_comm, Nat.mul_comm]
+  rw [hmul]
+  exact Nat.lt_add_of_pos_right hextra
+
 theorem first_positive : positive6 first := by unfold positive6; decide
 theorem second_positive : positive6 second := by unfold positive6; decide
 theorem first_log_concave : logConcave6 first := by unfold logConcave6; decide
