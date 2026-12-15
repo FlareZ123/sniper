@@ -1,0 +1,40 @@
+name: Agent20 degree-hardness literal core and exact graph checks
+on:
+  push:
+    branches: [ci/agent20]
+    paths:
+      - 'problems/bose-maheshwari-miraftab-mohammadi-degree-complexity/sims/**'
+      - '.github/workflows/agent20-degree-hardness.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/bose-maheshwari-miraftab-mohammadi-degree-complexity/sims
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Recover byte-identical tested sources
+        shell: bash
+        run: |
+          cd 'problems/bose-maheshwari-miraftab-mohammadi-degree-complexity/sims'
+          gzip -dc OrbitColouring20.lean.gz > OrbitColouring20.lean
+          gzip -dc check_degree_hardness20.py.gz > check_degree_hardness20.py
+          test "$(git hash-object OrbitColouring20.lean)" = c2f4590b9ac3bcaa2e774ff4e9f47cc1829528b4
+          test "$(git hash-object check_degree_hardness20.py)" = 15cd6457a349a61a11886553e0d5281a806bd579
+      - name: Strict Lean kernel check
+        shell: bash
+        run: |
+          cd 'problems/bose-maheshwari-miraftab-mohammadi-degree-complexity/sims'
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o OrbitColouring20.olean OrbitColouring20.lean
+      - name: Exact graph constructions
+        shell: bash
+        run: |
+          python -m pip install networkx==3.6.1
+          python 'problems/bose-maheshwari-miraftab-mohammadi-degree-complexity/sims/check_degree_hardness20.py'
