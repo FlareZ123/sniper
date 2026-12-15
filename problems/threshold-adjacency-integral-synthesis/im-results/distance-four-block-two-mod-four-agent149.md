@@ -1,6 +1,6 @@
 # A 2-adic obstruction for four-block ordinary-distance integrality
 
-**Status:** author-level partial theorem for the adjacency-specific part of Manna–Mandal–Tura Open Problem 15.9; not an original-problem solution or a new verified count. The argument is exact and unconditional within the stated four-block class. Independent review is pending.
+**Status:** author-level partial theorem for the ordinary-distance part of Manna–Mandal–Tura Open Problem 15.9; not an original-problem solution or a new verified count. The argument is exact and unconditional within the stated four-block class. Independent review is pending.
 
 ## Theorem
 
@@ -52,7 +52,7 @@ Set (a=2A,b=2B,c=2C,d=2D). The hypotheses say (B,C,D) are odd. Vieta's formulas 
 egin{aligned}
 4uv+4(u+v)(s+t+1)+(2s+1)(2t+1)
 &=1+4AB+4AD+4CD-4A-4B-4C-4D-8BC,\
-2(u+v)(2s+1)(2t+1)+4uv(2s+2t+2)
+-2(u+v)(2s+1)(2t+1)-4uv(2s+2t+2)
 &=16ABC+4AB+4AD+8BCD-8BC-2B+4CD-2D,\
 4uv(2s+1)(2t+1)&=8BCD(1-2A).
 end{aligned}
@@ -66,7 +66,7 @@ The first right-hand side is (1mod4). Its left-hand side has its first two term
 ]
 In particular this odd product is a unit modulo four.
 
-The second right-hand side is (0mod4): all terms are visibly divisible by four except (-2B-2D), which is also divisible by four because (B,D) are odd. Its second left-hand term is divisible by four. Using the preceding odd-product congruence in the first term yields
+Since the coefficient of x is -e3, the second Vieta identity has the negative left-hand side displayed above. Its right-hand side is (0mod4): all terms are visibly divisible by four except (-2B-2D), which is also divisible by four because (B,D) are odd. Its second left-hand term is divisible by four. Using the preceding odd-product congruence in the first term yields
 [
 2(u+v)equiv0pmod4,
 ]

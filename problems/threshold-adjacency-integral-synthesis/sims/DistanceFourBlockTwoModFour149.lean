@@ -37,15 +37,17 @@ theorem no_four_block_vieta_when_bcd_two_mod_four
     (h2 : 4*(u*v) + 4*((u+v)*(s+t+1)) + (2*s+1)*(2*t+1) =
       1 + 4*(A*B) + 4*(A*D) + 4*(C*D) - 4*A - 4*B - 4*C - 4*D - 8*(B*C))
     (h3 : 2*((u+v)*((2*s+1)*(2*t+1))) + 4*((u*v)*(2*s+2*t+2)) =
-      16*(A*B*C) + 4*(A*B) + 4*(A*D) + 8*(B*C*D) - 8*(B*C) - 2*B + 4*(C*D) - 2*D)
+      -(16*(A*B*C) + 4*(A*B) + 4*(A*D) + 8*(B*C*D) - 8*(B*C) - 2*B + 4*(C*D) - 2*D))
     (h4 : 4*((u*v)*((2*s+1)*(2*t+1))) = 8*(B*C*D*(1-2*A))) : False := by
   have q2mod :
       (1 + 4*(A*B) + 4*(A*D) + 4*(C*D) - 4*A - 4*B - 4*C - 4*D - 8*(B*C)) % 4 = 1 := by omega
   have hOddProd : ((2*s+1)*(2*t+1)) % 4 = 1 := by omega
   have q3mod :
       (16*(A*B*C) + 4*(A*B) + 4*(A*D) + 8*(B*C*D) - 8*(B*C) - 2*B + 4*(C*D) - 2*D) % 4 = 0 := by omega
+  have q3negmod :
+      (-(16*(A*B*C) + 4*(A*B) + 4*(A*D) + 8*(B*C*D) - 8*(B*C) - 2*B + 4*(C*D) - 2*D)) % 4 = 0 := by omega
   have h3div :
-      (2*((u+v)*((2*s+1)*(2*t+1))) + 4*((u*v)*(2*s+2*t+2))) % 4 = 0 := by rw [h3]; exact q3mod
+      (2*((u+v)*((2*s+1)*(2*t+1))) + 4*((u*v)*(2*s+2*t+2))) % 4 = 0 := by rw [h3]; exact q3negmod
   have hsecond : (4*((u*v)*(2*s+2*t+2))) % 4 = 0 := by
     have hm := Int.mul_emod 4 ((u*v)*(2*s+2*t+2)) 4
     omega

@@ -48,3 +48,5 @@ jobs:
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/threshold-adjacency-integral-synthesis/sims/FourRunQuartic149.lean
       - name: Replay exact quartic criterion for all six matrices
         run: python3 problems/threshold-adjacency-integral-synthesis/sims/four_run_quartic_agent149.py
+      - name: Regression-test quartic divisor branches, repeated roots, and Vieta sign
+        run: python3 problems/threshold-adjacency-integral-synthesis/sims/test_four_run_quartic_agent149.py
