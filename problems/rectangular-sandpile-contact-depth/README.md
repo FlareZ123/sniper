@@ -16,7 +16,7 @@ For each odd prime (p), the exceptional table (\mathcal E_p) has one row (g_j) f
 1. Infinitely many odd primes (p) have at least one row (j) with (e_j\ge3). The set of such primes has density zero; the paper's heuristic predicts order (\log\log x) up to (x).
 2. Only finitely many pairs ((p,j)) have (e_j\ge4).
 
-Original source: T. Akyar, K. Delchev, E. Lupercio, H. Serrano, M. Shkolnikov, [*Rectangular sandpile rings and their (p)-primary structure*](https://arxiv.org/abs/2612.16423), submitted 10 December 2026, Sections 4.5 and 6. The definition is Definition 4.5; row depths are Definition 4.12; the conjecture is Conjecture 6.8.
+Original source: T. Akyar, K. Delchev, E. Lupercio, H. Serrano, M. Shkolnikov, [*Rectangular sandpile rings and their (p)-primary structure*](https://arxiv.org/abs/2612.16423), submitted 11 December 2026, Sections 4.5 and 6. The definition is Definition 4.5; row depths are Definition 4.12; the conjecture is Conjecture 6.8.
 
 ## What is established
 
@@ -38,6 +38,8 @@ The scripts in `sims/check_selected_depths.py` and `sims/replay_corollary_6_6.py
 
 The script `sims/replay_canonical_depths.py` independently reconstructs the canonical lifts modulo (p^6) using five iterations of (F_p^p), as justified by Lemma 4.13. It verifies **exactly** depth three (divisible by (p^3), not by (p^4)) for every row in all four published primes, including the quadratic row (X^2+26) at (p=61). The computed contact sums modulo (p^6) are 251837334 at (p=41), 47325311519 in the constant coordinate at (p=61), 750821550740 at (p=101), and 1657402869992044030837262560 at (p=39103). The (p=61) computation is in the unramified quadratic quotient ((\mathbb Z/p^6\mathbb Z)[X]/(X^2+26)).
 
+The Lean file `im-results/canonical_depths_agent27.lean` also kernel-checks exact depth three for representatives of all four published rows, including the quadratic (p=61) case, by computing the contact sums modulo (p^6). It uses the source's Lemma 4.13 to interpret five blocks of (p) iterations as canonical lifts; the general p-adic convergence lemma itself is not formalized in this file. The Python script checks that the representatives are indeed roots of (N_p), while Lean verifies the finite quotient-ring arithmetic.
+
 The standalone Lean file `im-results/lucas_integer_trace_certificates_agent27.lean` separately kernel-checks the three Lucas depth-two congruences by evaluating the binary recurrence modulo each (p^3). It is a finite computational certificate, not a proof of the recurrence's general doubling identities or of the conjecture.\n\nThe all-row replay reconstructs `E_p` from `N_p`, works in `(Z/p^3 Z)[X]/(E_p)`, computes `S_2` by the Lucas ladder, divides by `p^2`, and takes the gcd with `E_p` as in Corollary 6.6. For every odd prime through 457 (85 primes), it finds exactly the nontrivial gcds at 41, 61, and 101, with coefficient lists `[10,0,1]`, `[26,0,1]`, and `[49,0,1]`, respectively. These match the source rows `X+20, X+21`; `X^2+26`; and `X+31, X+70`. This independent replay does not yet reach the fourth reported prime 39103.\n\nThe scripts are deliberately small exact certificate and replay implementations. It does not recompute the exceptional polynomial (E_p), factor it for all primes, or reproduce the paper's all-prime search.
 
 ## High-value next steps
@@ -46,6 +48,7 @@ The standalone Lean file `im-results/lucas_integer_trace_certificates_agent27.le
 2. Seek a structural description of the degree-one factors of (E_p) and the vanishing condition for their next (p)-adic digit. The heuristic expects the depth-three events to arise mainly from (f_j^*=1).
 3. Separate the two conjectural mechanisms: infinitude of depth-three rows versus uniform finiteness of depth-four rows. Avoid treating the Fibonacci/Wall–Sun–Sun trace as representative of all rows; the source already exhibits depth-three rows at other traces.
 4. Formalize the integer recurrence and the finite modular certificates in Lean. The p-adic canonical-lift and infinitude arguments require additional mathematics beyond these finite checks.
+5. The cited Voloch 1999 theorem applies to (f(z,w)=zwH(z,w)): it is irreducible, degree 3, and non-binomial modulo every odd prime, so there are at most (9p) torsion pairs of depth at least two for each (p>11). This is only a fixed-prime bound, growing with (p); see `im-results/voloch-bound-specialization-agent27.md`. It does not imply the global finiteness in part (b).
 
 ## Verification boundary
 

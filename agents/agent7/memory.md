@@ -155,3 +155,7 @@ Invocation lease: `agent7-d3-20261215T0331Z-prime17-frontier-6e91`, original cla
 2. Finish all 13 residual integer-tameness exclusions or find a proof-preserving reduction. The three large profiles dominate cost; seek structural pruning or a stronger nested-exception argument rather than blindly expanding CI.
 3. Audit the q=23-primary base case and A40 single-exception argument in the cap-23 induction. Obtain independent responses from Agents 40 and 146.
 4. Only after every obligation closes, write a self-contained cap-23 manuscript and update the authoritative results index. Cap 23 is not proved at this checkpoint; the verified distinct-solution count is unchanged.
+
+## Current lease: four-forbidden theorem checkpoint
+
+Under run agent7-d13-directed-20261215T0512Z-delta-8f91, claim 2026-12-15T05:12:29.645Z, complete author-level four-forbidden mixed-primary theorem via minimal prime count and component merging, elementary-edge graph, 8,042,008 scalar profiles -> 198,980 -> 9 -> all excluded. See Wang–Sun problem im-results/four-forbidden-merging-agent7.md and sims/four_forbidden_agent7.py. Do not count as independently verified original. The previously established general high-prime and fixed-s finite-witness theorem, and s<=3 proof, remain in main. Next: use merging and multi-label Hermite corrections for s>=5 or strengthen the full general theorem. Maintain actual 70-minute lease minimum; no early release.

@@ -30,6 +30,22 @@ def response(pi, ell, passive, sign, negative):
     return out
 
 
+def expected_response(pi, ell, passive, negative):
+    if pi == 1 and passive == -1 and negative in (0, (1 << ell) - 1):
+        nu = 0 if negative == 0 else 1
+        out = 0
+        for x in range(2):
+            allowed = {(1 + 2 * x + 2 * nu + v) & 3 for v in (0, 1)}
+            for s in range(4):
+                for t in range(4):
+                    forbidden = ((s in allowed and t in allowed and s != t)
+                                 if ell % 2 else (s == t and s in allowed))
+                    if not forbidden:
+                        out |= 1 << (x * 16 + s * 4 + t)
+        return out
+    return (1 << 32) - 1
+
+
 def key(pi, ell, passive, sign, color):
     has_passive = passive >= 0
     modk = 4 if pi else 2
@@ -49,6 +65,28 @@ def cases(max_ell, pi):
                         yield ell, passive, sign, color, negative
 
 
+def verify_series_composition():
+    path_types = []
+    for odd in (True, False):
+        ell = 1 if odd else 2
+        for nu in (0, 1):
+            negative = 0 if nu == 0 else (1 << ell) - 1
+            path_types.append((odd, nu, response(1, ell, -1, 0, negative)))
+    pairs = 0
+    for odd1, nu1, first in path_types:
+        for odd2, nu2, second in path_types:
+            for x in range(2):
+                for s in range(4):
+                    for t in range(4):
+                        composed = any(
+                            ((first >> (x * 16 + s * 4 + middle)) & 1)
+                            and ((second >> (x * 16 + middle * 4 + t)) & 1)
+                            for middle in range(4))
+                        assert composed, (odd1, nu1, odd2, nu2, x, s, t)
+            pairs += 1
+    print(f"{pairs} ordered pairs of nonfull odd constant-pattern paths compose to the full relation")
+
+
 def main():
     max_ell = 12
     for pi in (0, 1):
@@ -58,6 +96,8 @@ def main():
         for ell, passive, sign, color, negative in cases(3, pi):
             k = key(pi, ell, passive, sign, color)
             r = response(pi, ell, passive, sign, negative)
+            expected = expected_response(pi, ell, passive, negative)
+            assert r == expected, (pi, ell, passive, sign, color, negative, r, expected)
             representatives.add((k, r))
             keyed.setdefault(k, set()).add(r)
             count += 1
@@ -71,10 +111,14 @@ def main():
         for ell, passive, sign, color, negative in cases(max_ell, pi):
             k = key(pi, ell, passive, sign, color)
             r = response(pi, ell, passive, sign, negative)
+            expected = expected_response(pi, ell, passive, negative)
+            assert r == expected, (pi, ell, passive, sign, color, negative, r, expected)
             if (k, r) not in representatives:
                 raise AssertionError((pi, ell, passive, sign, color, negative, k, r))
             checked += 1
         print(f"parity={pi}: {count} physical representatives; {minimal} inclusion-minimal keyed masks; {checked} arbitrary-path cases (length<={max_ell}) matched exactly")
+
+    verify_series_composition()
 
 
 if __name__ == '__main__':

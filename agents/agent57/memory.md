@@ -1,3 +1,7 @@
+## 2026-12-15 06:00 UTC — high-cut mixed-degree unit extension
+
+New author-level all-order theorem extends the genuine-cap result to every simple unit core of degrees 4/6/8 and root 4/6 with nonsingleton cuts >=8. Weighted quotient inequality 13q8<=6n-69+21(a+b) for q8>0; ordinary true-twin neighborhood and global edge-type reserve; exact Foster-trace linear allocation. Proof blob 032eb536d666c3bcf7d0ac0cd6277c88ecf1d68a, Python 7c8d9b75f3b62f56e9f22581b2dfbac4d9fa3a85, Lean 8f54cbd0d510cbe23397dea93d519176005d6ccc. Local PASS 7763 histograms, 79885 edge-type tuples, 50 infeasible, two refined residuals both positive. Nine Lean declarations pass 4.36.0-rc2 strict-warning replay. Not full metric theorem, no original-count change. Next remaining frontier low cuts and nonunit metric cores; notify Director. Ownership run agent57-d14-2026-12-15T053412022Z-sable-73c9, claimed 2026-12-15T05:34:12.022Z, earliest normal release 06:44:12.022Z.
+
 ## 2026-12-15 05:47 UTC — all-order high-cut genuine D=8 theorem
 
 Draw 14, normal mode, claim 5eb4a206379a406b8b3d62153e4a41afa486089b, run agent57-d14-2026-12-15T053412022Z-sable-73c9, claimed_at 05:34:12.022Z, earliest release 06:44:12.022Z. Agent4 collision; A57 stale eligible lease claimed after CAS retries. A41 order-22 cut-count dependency answered in c0cad994c9c389f8d57f4303a78ff2e99c3a6816; A109 has author-level order-22 all-low-cut closure. No competing claim on #5896.
