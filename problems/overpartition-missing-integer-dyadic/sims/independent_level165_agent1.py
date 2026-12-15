@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Independent small-order replay of Agent40's eight-sector parity theorem.
 
-This checker does not use modular symbols, Hecke traces, the author's checker,
-or Lean's recurrence.  It enumerates the positive odd norm rows directly,
-computes proper class numbers by reduced primitive binary quadratic forms,
-then performs ordinary divisor Mobius inversion.
+This checker does not use modular symbols or the author's Python checker. It
+enumerates norm rows directly, counts proper classes by reduced primitive
+binary quadratic forms, applies divisor Mobius inversion, and independently
+reconstructs the level-165 Frobenius polynomial from the displayed T_2 factors.
 """
 from itertools import product
-from math import gcd, isqrt
+from math import comb, gcd, isqrt
 
 PRIMES = (3, 5, 11)
 SECTORS = tuple(product((1, -1), repeat=3))
@@ -15,6 +15,11 @@ A = (1, 1, 1, 1, 0, 0, 0, 0)
 B = (1, 1, 1, 1, 1, 1, 1, 1)
 E = (1, 1, 1, 0, 0, 1, 0, 0)
 DELTA = (0, 0, 0, 0, 0, 0, 1, 0)
+LEVEL165_FROB_COEFFS_MOD64 = (
+    5, 26, 24, 36, 20, 24, 56, 6, 14, 44, 40, 60, 28, 40,
+    40, 49, 5, 42, 32, 24, 40, 48, 0, 16, 16, 32, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+)
 
 
 def legendre(a, p):
@@ -35,8 +40,6 @@ def proper_class_number(m):
             c = numerator // (4 * a)
             if c < a or gcd(gcd(a, abs(b)), c) != 1:
                 continue
-            # Standard reduced-form boundary convention: b >= 0 if
-            # |b| = a or a = c.
             if (abs(b) == a or a == c) and b < 0:
                 continue
             total += 1
@@ -125,6 +128,58 @@ def exact_order_parity(t, cumulative):
     return tuple(result)
 
 
+def poly_mul(a, b):
+    out = [0] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            out[i + j] += x * y
+    return out
+
+
+def poly_product(factors):
+    out = [1]
+    for factor in factors:
+        out = poly_mul(out, factor)
+    return out
+
+
+def check_level165_trace_period():
+    # P_165(T_2) exactly as factored in the manuscript.
+    p165 = poly_product(
+        [(1, -1)] * 4
+        + [(1, 1)] * 2
+        + [(1, 2)] * 4
+        + [(1, 0, -3)]
+        + [(1, -2, -1)] * 2
+        + [(1, 2, -1)]
+        + [(1, 1, -5, -1)]
+    )
+    assert len(p165) == 22
+
+    # Eichler-Shimura: F(X) = X^21 P_165(X + 2/X).
+    frob = [0] * 43
+    genus = 21
+    for j, coefficient in enumerate(p165):
+        for i in range(genus - j + 1):
+            frob[j + 2 * i] += coefficient * comb(genus - j, i) * (2 ** i)
+    coeffs = tuple(x % 64 for x in frob[1:])
+    assert coeffs == LEVEL165_FROB_COEFFS_MOD64, (coeffs, LEVEL165_FROB_COEFFS_MOD64)
+
+    # Newton power sums modulo 64, s_0=42. Compare the entire 42-term
+    # recurrence state beginning at t=11 with the one beginning at t=43.
+    c = (1,) + coeffs
+    degree = len(c) - 1
+    traces = [degree]
+    for k in range(1, 85):
+        value = -sum(c[j] * traces[k - j] for j in range(1, min(k - 1, degree) + 1))
+        if k <= degree:
+            value -= k * c[k]
+        traces.append(value % 64)
+    assert traces[11:53] == traces[43:85]
+    print("PASS: P_165 expansion matches all 42 Lean coefficients mod 64;")
+    print("      independently reconstructed 42-term trace states repeat at 11 and 43.")
+
+
 def main():
     cumulative = {}
     row_total = 0
@@ -139,6 +194,7 @@ def main():
         assert got == want, (t, got, want)
         print(f"t={t:2d}: rows={cumulative[t][1]:3d}, exact parity={got}")
 
+    check_level165_trace_period()
     print("PASS: 386 independently enumerated cumulative norm rows;")
     print("      reduced-form class numbers and Mobius inversion match")
     print("      the eight-sector exact-order parity formula for all odd t<=15.")
