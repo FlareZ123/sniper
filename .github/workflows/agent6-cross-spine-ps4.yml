@@ -1,0 +1,31 @@
+name: Agent 6 cross-spine PS4 lower-degree checks
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - problems/caterpillar-ps4-reconstruction/sims/cross_spine_low_degree_agent6.cpp
+      - problems/caterpillar-ps4-reconstruction/sims/PositiveCaterpillarValuation6.lean
+      - .github/workflows/agent6-cross-spine-ps4.yml
+
+permissions:
+  contents: read
+
+jobs:
+  exact-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact transfer checker
+        run: g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/caterpillar-ps4-reconstruction/sims/cross_spine_low_degree_agent6.cpp -o /tmp/cross-spine-ps4
+      - name: Reproduce exhaustive cross-spine search
+        run: /tmp/cross-spine-ps4 22
+      - name: Install pinned Lean with elan
+        shell: bash
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - name: Kernel-check the positive-spine lower bound
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/caterpillar-ps4-reconstruction/sims/PositiveCaterpillarValuation6.lean
