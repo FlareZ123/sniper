@@ -21,7 +21,7 @@ def main():
     for p in ps:
         assert len(p.states) == 30
         assert sum(1 for _ in p.clauses()) == 12000
-        assert all(len(c) == 7 for c in p.clauses() if c[-1] > 0 and c[-1] > p.offset)
+        assert all(len(c) == 7 for c in p.clauses() if all(v > 0 for v in c) and c[-1] > p.offset)
         assert all(len(c) == 4 for c in p.clauses() if c[0] < 0 and c[-1] > 0)
 
     # Reproduce the independently enumerated small-table and near-seed checks.
