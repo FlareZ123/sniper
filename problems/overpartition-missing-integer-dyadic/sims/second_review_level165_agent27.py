@@ -28,6 +28,10 @@ def is_prime(n):
     return n >= 2 and all(n % p for p in range(2, isqrt(n) + 1))
 
 
+def is_prime(n):
+    return n >= 2 and all(n % p for p in range(2, isqrt(n) + 1))
+
+
 def proper_h(m):
     # Reduced primitive positive forms [a,b,c], b^2-4ac=-m.
     count = 0
@@ -94,6 +98,17 @@ def norm_census():
                     a_D += 1
                 if a_D % 2 == 0:
                     new_fundamental_even_a[e] += 1
+                    fundamental_examples[e].append((m, v, a_D))
+            if m != 7 and is_prime(m):
+                # Since h_m divides the prime 17 and m>7, its order is 17.
+                # The row coefficient v is V_D(1), so v_D(v)=a_D.
+                a_D = 0
+                vv0 = v
+                while vv0 % m == 0:
+                    vv0 //= m
+                    a_D += 1
+                if a_D % 2 == 0:
+                    new_fundamental_even_a[e] += 1
     cumulative = tuple(values[e] % 2 for e in SECTORS)
     pp = tuple(prime_power_parity[e] % 2 for e in SECTORS)
     counts = tuple(prime_power_counts[e] for e in SECTORS)
@@ -116,10 +131,14 @@ def main():
     print("exact-order omega(m)=1 parity:", exact_prime_power)
     print("new prime fundamental fields with even a_D counts:", fundamental_counts)
     print("new prime fundamental fields with even a_D parity:", fundamental)
+    print("first witnesses by sector:", {e: fundamental_examples[e][:3] for e in SECTORS})
+    print("new prime fundamental fields with even a_D counts:", fundamental_counts)
+    print("new prime fundamental fields with even a_D parity:", fundamental)
     assert rows == 381
     assert class_total == 131071
     assert exact == EXPECTED, (exact, EXPECTED)
     assert exact_prime_power == EXPECTED, (exact_prime_power, EXPECTED)
+    assert fundamental == EXPECTED, (fundamental, EXPECTED)
     assert fundamental == EXPECTED, (fundamental, EXPECTED)
 
     D = NORM - 1
