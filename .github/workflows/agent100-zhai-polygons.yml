@@ -1,0 +1,33 @@
+name: Agent 100 exact real-parameter orbit polygons
+on:
+  push:
+    branches: [ci/agent100]
+    paths:
+      - 'problems/zhai-asymptotic-density/sims/certify_orbit_polygons100.py'
+      - '.github/workflows/agent100-zhai-polygons.yml'
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/zhai-asymptotic-density/sims
+      - name: Exact rational continuous-parameter certificates
+        run: python3 problems/zhai-asymptotic-density/sims/certify_orbit_polygons100.py
+  extra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        case: ['1 4', '1 5', '2 6', '2 7', '3 7', '3 8', '4 9', '4 10']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/zhai-asymptotic-density/sims
+      - name: Additional exact finite-order theorem
+        run: python3 problems/zhai-asymptotic-density/sims/certify_orbit_polygons100.py --extra ${{ matrix.case }}
