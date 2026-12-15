@@ -1,0 +1,34 @@
+name: Agent24 mixed affine collision certificates
+on:
+  push:
+    branches: [ci/agent24]
+    paths:
+      - '.github/workflows/agent24-mixed-arrangement.yml'
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/MixedArrangement24.lean'
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/mixed_arrangement24.py'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/metric-dimension-cyclomatic-fpt/sims/MixedArrangement24.lean
+            /problems/metric-dimension-cyclomatic-fpt/sims/mixed_arrangement24.py
+            /.github/actions/setup-pinned-lean/action.yml
+      - name: Literal distance and collision regression
+        run: python3 problems/metric-dimension-cyclomatic-fpt/sims/mixed_arrangement24.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict scalar proofs
+        run: |
+          cd problems/metric-dimension-cyclomatic-fpt/sims/
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o MixedArrangement24.olean MixedArrangement24.lean | tee lean24.log
+          test "$(grep -c 'depends on axioms:' lean24.log)" = 12
+          ! grep -q 'sorryAx' lean24.log
+          LEAN_PATH="$PWD" leanchecker --verbose MixedArrangement24
