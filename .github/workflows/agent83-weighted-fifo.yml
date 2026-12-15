@@ -1,45 +1,11 @@
-name: Agent83 exact classical prefix mass and full-only rate
+name: Agent83 adaptive module parity diagnostics
 on:
   push:
     branches: [ci/agent83]
 jobs:
-  oracle:
+  module-diagnostic:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: problems/metered-permutation-invariance
-      - run: |
-          set -euxo pipefail
-          cd problems/metered-permutation-invariance
-          python3 sims/build_prefix_ferrers_agent83.py /tmp/prefix.cpp
-          g++ -O3 -std=c++17 -fopenmp -I sims -DORACLE /tmp/prefix.cpp -o /tmp/prefix_oracle
-          export OMP_NUM_THREADS=2
-          /tmp/prefix_oracle 7 4 5 1 0 0 1 0 1 2000 100 1
-          /tmp/prefix_oracle 7 4 5 1 0 0 1 1 -1 2000 100 1
-          /tmp/prefix_oracle 8 5 5 2 0 0 2,1 0 1 2000 100 1
-          /tmp/prefix_oracle 6 4 5 1 0 0 1 0 -1 2000 100 1
-          /tmp/prefix_oracle 6 4 6 0 0 0 1 0 1 2000 100 1
-          /tmp/prefix_oracle 8 5 5 1 0 0 2,1 1,0 -1 2000 100 1
-          /tmp/prefix_oracle 8 5 6 1 3 1 2 0 1 2000 100 1
-          /tmp/prefix_oracle 7 5 1 0 0 0 0 0 -1 2000 100 1
-          python3 sims/verify_prefix_rate_agent83.py 22 10 --lower im-results/count22-agent83/lower.log --upper im-results/count22-agent83/upper.log
-          g++ -O3 -std=c++17 -fopenmp -I sims /tmp/prefix.cpp -o /tmp/prefix
-          /tmp/prefix 7 4 5 3 0 0 2 0 1 700 100 35 | tee /tmp/lower.log
-          /tmp/prefix 7 5 5 3 0 0 2 0 -1 100 100 35 | tee /tmp/upper.log
-          python3 sims/verify_prefix_rate_agent83.py 7 4 --lower /tmp/lower.log --upper /tmp/upper.log --allow-partial
-  smoke:
-    needs: oracle
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: problems/metered-permutation-invariance
-      - run: |
-          set -euxo pipefail
-          cd problems/metered-permutation-invariance
-          python3 sims/build_prefix_ferrers_agent83.py /tmp/prefix.cpp
-          g++ -O3 -march=native -std=c++17 -fopenmp -I sims /tmp/prefix.cpp -o /tmp/prefix
-          export OMP_NUM_THREADS=4
-          /usr/bin/time -v /tmp/prefix 21 11 9 2 0 0 2 0 -1 4007 200 3
+      - run: python3 problems/sikora-kuc-tournament-parity/sims/check_adaptive_module83.py
