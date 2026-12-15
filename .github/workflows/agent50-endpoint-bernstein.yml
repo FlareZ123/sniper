@@ -8,6 +8,7 @@ on:
       - problems/skew-fkm-shift-bound/sims/EndpointBernstein50.lean
       - problems/skew-fkm-shift-bound/sims/endpoint_bernstein_agent50.py
       - problems/skew-fkm-shift-bound/sims/endpoint_boundary_multiplicity_agent50.py
+      - problems/skew-fkm-shift-bound/sims/ratio_rigidity_agent50.py
       - problems/skew-fkm-shift-bound/sims/BoundaryMultiplicity50.lean
       - problems/skew-fkm-shift-bound/im-results/endpoint-derivative-cone-agent50.md
       - .github/workflows/agent50-endpoint-bernstein.yml
@@ -29,6 +30,8 @@ jobs:
         run: python problems/skew-fkm-shift-bound/sims/endpoint_bernstein_agent50.py
       - name: Check boundary-root multiplicity rigidity
         run: python problems/skew-fkm-shift-bound/sims/endpoint_boundary_multiplicity_agent50.py
+      - name: Check equality rigidity of coefficient-ratio cone
+        run: python problems/skew-fkm-shift-bound/sims/ratio_rigidity_agent50.py
       - name: Install pinned Lean with elan
         shell: bash
         run: |
@@ -41,15 +44,4 @@ jobs:
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/skew-fkm-shift-bound/sims/BoundaryMultiplicity50.lean
 
 # Push-triggered validation is intentionally isolated to ci/agent50.
-
-# Revalidate the coefficient-ratio certificate at the current branch head.
-
-# Include the Lean factor-ratio lemma in the next push verification.
-
-# Include the exact final-coefficient margin in the next push check.
-
-# Include the endpoint derivative hierarchy margins in the next check.
-
-# Include the closed endpoint trace formula regression in the next check.
-
-# Recheck the corrected endpoint block determinant and trace.
+# The workflow also checks the equality cases of the adjacent coefficient inequalities.
