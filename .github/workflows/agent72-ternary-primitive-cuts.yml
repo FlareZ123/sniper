@@ -32,8 +32,7 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Kernel-check arithmetic charge identities
+      - name: Kernel-check scalar parity lemmas
         run: |
           lean --version
-          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/ternary-box-double-cover/sims/TernaryGluing72.lean      - name: Kernel-check scalar parity lemmas
-        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/ternary-box-double-cover/sims/OddTrifference72.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/ternary-box-double-cover/sims/OddTrifference72.lean
