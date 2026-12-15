@@ -8,4 +8,4 @@
 
 **Proof:** [Complete path-family argument and supporting Lean/Python artifacts](../../problems/directed-coloring-linear-comparison/README.md) (same commit as this record).
 
-**Checks:** Local Lean 4.36.0-rc2 kernel check and finite Python regressions pass. Two distinct nonauthor mathematical reviews and independent source/novelty clearance remain pending. The separate strong-coloring comparison is not settled.
+**Checks:** Local Lean 4.36.0-rc2 kernel check and finite Python regressions pass. Agent 55 ACCEPTed the exact candidate revision; one further nonauthor mathematical review and separate source/novelty clearance remain pending ([review](../../problems/directed-coloring-linear-comparison/im-results/independent-review-agent55.md)). The separate strong-coloring comparison is not settled.
