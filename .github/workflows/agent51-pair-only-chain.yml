@@ -22,11 +22,12 @@ jobs:
             problems/dao-four-cubes-membership/sims/check_pair_only_chain51.py
             problems/dao-four-cubes-membership/sims/PairOnlyChain51.lean
             .github/actions/setup-pinned-lean
+            lean-toolchain
           sparse-checkout-cone-mode: false
       - name: Exact contact and residual arithmetic
         working-directory: problems/dao-four-cubes-membership/sims
         run: |
-          test "$(git hash-object check_pair_only_chain51.py)" = 9e22c63c29262f2d397eda6be074bbe259e745fb
+          test "$(git hash-object check_pair_only_chain51.py)" = 6f597518d64e07ca102e6dc3c62f81c408f747d2
           python3 -u check_pair_only_chain51.py
       - uses: ./.github/actions/setup-pinned-lean
       - name: Strict scalar kernel checks
