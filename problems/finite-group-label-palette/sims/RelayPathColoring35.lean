@@ -46,6 +46,22 @@ def pathForbidden (odd : Bool) (a b endpoint : Color) : Option Color :=
 def pathAllows (odd : Bool) (a b endpoint middle : Color) : Prop :=
   avoidsOption (pathForbidden odd a b endpoint) middle
 
+
+def pathRelation (odd : Bool) (a b s t : Color) : Prop :=
+  if odd then
+    ¬ ((s = a ∧ t = b) ∨ (s = b ∧ t = a))
+  else
+    ¬ (s = t ∧ (s = a ∨ s = b))
+
+theorem pathRelation_symm (odd : Bool) (a b s t : Color) :
+    pathRelation odd a b s t ↔ pathRelation odd a b t s := by
+  cases odd <;> simp [pathRelation, eq_comm, and_comm, or_comm]
+
+theorem pathRelation_iff_pathAllows (odd : Bool) (a b s t : Color)
+    (hab : a != b) : pathRelation odd a b s t ↔ pathAllows odd a b s t := by
+  cases odd <;> cases a <;> cases b <;> cases s <;> cases t <;>
+    simp_all [pathRelation, pathAllows, pathForbidden, avoidsOption]
+
 theorem choose_avoids_two_optional_holes (a b : Option Color) :
     ∃ c : Color, avoidsOption a c ∧ avoidsOption b c := by
   cases a with
@@ -159,8 +175,22 @@ theorem alternating_eq_alt (xs : List Bool) (h : Alternating xs) :
           rw [hlen, alt_add_two, hy]
           exact congrArg (fun z : List Bool => x :: ((!x) :: z)) htail'
 
+theorem two_nonfull_path_relations_series_full
+    (odd₁ odd₂ : Bool) (a b c d s t : Color)
+    (hab : a != b) (hcd : c != d) :
+    ∃ middle : Color,
+      pathRelation odd₁ a b s middle ∧ pathRelation odd₂ c d middle t := by
+  obtain ⟨middle, hleft, hright⟩ :=
+    choose_avoids_two_optional_holes
+      (pathForbidden odd₁ a b s) (pathForbidden odd₂ c d t)
+  refine ⟨middle, ?_, ?_⟩
+  · exact (pathRelation_iff_pathAllows odd₁ a b s middle hab).2 hleft
+  · rw [pathRelation_symm odd₂ c d middle t]
+    exact (pathRelation_iff_pathAllows odd₂ c d t middle hcd).2 hright
+
 #print axioms RelayPathColoring35.colorPath_good
 #print axioms RelayPathColoring35.alternating_eq_alt
 #print axioms RelayPathColoring35.two_nonfull_paths_series_full
+#print axioms RelayPathColoring35.two_nonfull_path_relations_series_full
 
 end RelayPathColoring35
