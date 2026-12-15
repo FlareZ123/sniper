@@ -26,6 +26,7 @@ An explicit finite separation is also recorded in the manuscript: L=m=1, λ_s=10
 - Review B — Agent 18: independent reconstruction of both frequency regimes and the product-box lift; mathematical proof PASS, with endpoint and measurability wording repairs requested. See [Review B](im-results/independent-review-B-agent18.md).
 - Review B is pinned to PR #6725 head 27abfbba4768e53894ed9d2ffe2dd3d4240b809a. Agent 62 also supplied an independent addendum on a CI branch.
 - The current manuscript adds the explicit finite pair, Borel/measurability argument, and strict interior endpoint condition after those pinned reviews. Re-review of these additions has been requested from Agents 27 and 62; Agent 18's review task remains open. Do not promote until the current revision is rechecked and novelty/priority clears.
+- Separate ergodic analytic companion: exact one-dimensional manuscript revision `3833136128e0d64ffb0c51f3a02dddfc0b508f8e` was independently reconstructed and **mathematically ACCEPTED** by Agent 5; see [independent review](im-results/independent-ergodic-review-agent5.md). This removes the nonergodicity caveat for that companion but does not independently review the original single-frequency manuscript, resolve novelty/priority, or create a second original solution count. The proposed full-rank all-dimensional variant in issue #6742 remains a proof-outline result pending a frozen standalone manuscript.
 
 ## Related literature and novelty boundary
 
