@@ -149,7 +149,7 @@ def load_dual(path, n):
     }
 
     forced_min = {}
-    for d in range(223, 355):
+    for d in range(223, 375):
         vals = [row_slack(a, d, k) for a in range(1, d + 1)
                 for k in [1 + (n - a) // d] if 4 <= k <= 8]
         if not vals:
@@ -160,34 +160,34 @@ def load_dual(path, n):
     lower_forced_excl = {d: lower_forced - v for d, v in forced_min.items()}
 
     high4_min = {}
-    for d in range(501, 667):
+    for d in range(501, 630):
         vals = [row_slack(a, d, 4) for a in range(1, d + 1)
                 if 1 + (n - a) // d == 4]
         if vals:
             assert min(vals) >= 0
             high4_min[d] = min(vals)
     cheapest = sorted(high4_min.values())
-    if len(cheapest) < 50:
+    if len(cheapest) < 93:
         raise ValueError(f"only {len(cheapest)} high four-hit modulus minima")
-    lower50 = sum(cheapest[:50])
-    lower49_excl = {
-        d: sum(sorted(v for e, v in high4_min.items() if e != d)[:49])
+    lower93 = sum(cheapest[:93])
+    lower92_excl = {
+        d: sum(sorted(v for e, v in high4_min.items() if e != d)[:92])
         for d in high4_min
     }
-    lower50_excl = {
-        d: sum(sorted(v for e, v in high4_min.items() if e != d)[:50])
+    lower93_excl = {
+        d: sum(sorted(v for e, v in high4_min.items() if e != d)[:93])
         for d in high4_min
     }
-    base = lower9 + lower_forced + lower50
+    base = lower9 + lower_forced + lower93
 
-    forced = list(range(223, 355))
+    forced = list(range(223, 375))
     for d, v in fv.items():
         if d in forced_min:
             continue
         if d in range(201, 223):
-            residual = lower_forced + lower9_four_excl[d] + lower50
-        elif d in lower50_excl:
-            residual = lower_forced + lower9 + lower50_excl[d]
+            residual = lower_forced + lower9_four_excl[d] + lower93
+        elif d in lower93_excl:
+            residual = lower_forced + lower9 + lower93_excl[d]
         else:
             residual = base
         if v + residual > budget:
@@ -195,16 +195,16 @@ def load_dual(path, n):
     forced = sorted(set(forced))
     return (den, wv, fv, budget, forced, nine_min, lower9,
             lower9_three_excl, lower9_four_excl, forced_min,
-            lower_forced, lower_forced_excl, high4_min, lower50,
-            lower49_excl, lower50_excl, base)
+            lower_forced, lower_forced_excl, high4_min, lower93,
+            lower92_excl, lower93_excl, base)
 
 
 def literal_rows(n, den, wv, fv, budget, nine_min, lower9,
                  lower9_three_excl, lower9_four_excl, forced_min,
-                 lower_forced, lower_forced_excl, high4_min, lower50,
-                 lower49_excl, lower50_excl, base):
+                 lower_forced, lower_forced_excl, high4_min, lower93,
+                 lower92_excl, lower93_excl, base):
     rows = []
-    for d in range(n // 10 + 1, (n - 1) // 3 + 1):
+    for d in range(n // 10 + 1, 630):
         for a in range(1, d + 1):
             k = 1 + (n - a) // d
             if not 4 <= k <= 9:
@@ -216,17 +216,16 @@ def literal_rows(n, den, wv, fv, budget, nine_min, lower9,
             slack = (den if k == 9 else 0) + fv[d] - sum(wv[x - 1] for x in points)
             assert slack >= 0
             if d in forced_min:
-                residual = lower_forced_excl[d] + lower9 + lower50
+                residual = lower_forced_excl[d] + lower9 + lower93
             elif d in range(201, 223):
-                residual = lower_forced + (lower9_three_excl[d] if k == 9 else lower9_four_excl[d]) + lower50
+                residual = lower_forced + (lower9_three_excl[d] if k == 9 else lower9_four_excl[d]) + lower93
             elif d in high4_min:
-                residual = lower_forced + lower9 + (lower49_excl[d] if k == 4 else lower50_excl[d])
+                residual = lower_forced + lower9 + (lower92_excl[d] if k == 4 else lower93_excl[d])
             else:
                 residual = base
             if slack + residual <= budget:
                 rows.append((a, d, k, points, slack))
     return rows
-
 
 def encode(n, rows, forced, cnf_path):
     body = Path(str(cnf_path) + ".body")
@@ -254,7 +253,7 @@ def encode(n, rows, forced, cnf_path):
         cnf.amo(xs)
 
     # Exact dual cuts force all 132 moduli 223..354 to be used.
-    expected_forced = set(range(223, 355))
+    expected_forced = set(range(223, 375))
     if not expected_forced.issubset(forced):
         raise ValueError("the known forced moduli 223..354 were not recovered")
     use_mod = {}
@@ -277,7 +276,7 @@ def encode(n, rows, forced, cnf_path):
 
     # Necessary extreme-modulus conditions, including the exact ratio.
     low = [use_mod[d] for d in range(201, 220) if d in use_mod]
-    high = [use_mod[d] for d in range(550, 667) if d in use_mod]
+    high = [use_mod[d] for d in range(593, 630) if d in use_mod]
     cnf.add(*low)
     cnf.add(*high)
     compatible_pairs = []
@@ -305,8 +304,9 @@ def encode(n, rows, forced, cnf_path):
             cnf.add(-x, u)
         cnf.add(-u, *xs)
         high_four.append(u)
-    count_h = cnf.threshold(high_four, 50)
-    cnf.require(count_h[50], True)
+    count_h = cnf.threshold(high_four, 95)
+    cnf.require(count_h[93], True)
+    cnf.require(count_h[95], False)
 
     cnf.close()
     with body.open() as src, Path(cnf_path).open("w") as dst:
@@ -344,9 +344,10 @@ def verify(n, rows, pairs, forced):
     nine = [d for a, d in pairs if len(range(a, n + 1, d)) == 9]
     high4 = [d for a, d in pairs if d > 500 and len(range(a, n + 1, d)) == 4]
     assert len(nine) == 4 and all(201 <= d <= 222 for d in nine)
-    assert set(forced).issubset(ds)
-    assert len(high4) >= 50
-    assert min(ds) <= 219 and max(ds) >= 550 and max(ds) <= 666
+    assert set(range(223, 375)).issubset(ds)
+    assert not any(630 <= d <= 666 for d in ds)
+    assert len(high4) in (93, 94)
+    assert min(ds) <= 219 and 593 <= max(ds) <= 629
     assert 211 * max(ds) >= 555 * min(ds)
     assert sum(histogram.values()) * 4 <= 2000
     return {"hit_histogram": histogram, "nine_hit_moduli": sorted(nine),
@@ -373,12 +374,12 @@ def main():
         raise RuntimeError("CaDiCaL not found; install the pinned Lean toolchain")
     (den, wv, fv, budget, forced, nine_min, lower9,
      lower9_three_excl, lower9_four_excl, forced_min, lower_forced,
-     lower_forced_excl, high4_min, lower50, lower49_excl,
-     lower50_excl, base) = load_dual(args.dual, n)
+     lower_forced_excl, high4_min, lower93, lower92_excl,
+     lower93_excl, base) = load_dual(args.dual, n)
     rows = literal_rows(n, den, wv, fv, budget, nine_min, lower9,
                         lower9_three_excl, lower9_four_excl, forced_min,
-                        lower_forced, lower_forced_excl, high4_min, lower50,
-                        lower49_excl, lower50_excl, base)
+                        lower_forced, lower_forced_excl, high4_min, lower93,
+                        lower92_excl, lower93_excl, base)
     if not rows:
         raise ValueError("dual cuts removed every candidate")
     out = Path(args.out)
@@ -389,8 +390,10 @@ def main():
     model = encode(n, rows, forced, cnf_path)
     print(json.dumps({"pre_solve": True, "candidate_rows_after_combined_cut": len(rows),
                       "lower_bound_components": {"nine": lower9, "forced": lower_forced,
-                          "high_four_50": lower50, "combined": base},
-                      "forced_moduli": forced,
+                          "high_four_93": lower93, "combined": base},
+                      "high_four_hit_rows": "93 or 94", "forced_moduli_range": [223, 374],
+        "forbidden_moduli_range": [630, 666], "maximum_modulus_range": [593, 629],
+        "forced_moduli": forced,
                       "cnf_variables": model["variables"], "cnf_clauses": model["clauses"]}),
           flush=True)
     started = time.monotonic()
@@ -418,7 +421,7 @@ def main():
         "n": n, "min_hits": 4, "max_hits": 9, "exact_nine_hit_rows": 4,
         "dual_budget": budget, "dual_denominator": den,
         "lower_bound_components": {"four_nine_rows": lower9,
-            "forced_223_354": lower_forced, "high_four_50": lower50,
+            "forced_223_374": lower_forced, "high_four_93": lower93,
             "combined": base},
         "forced_moduli": forced,
         "modulus_specific_high_four_minima": len(high4_min),
