@@ -59,3 +59,18 @@ for r in (2,3):
 ## Verification status
 
 This is a computer-assisted, unbounded parametric reduction and a successful exact QF_LIA decision, rather than a bounded enumeration. The arithmetic solver is a trusted dependency; no Lean verification of the full statement or independently checked SMT proof is claimed. Next: extract independently checkable case/Farkas certificates or prove the two interval inequalities directly; compare the exact revised-source theorem for B AP. The general l>=4 case remains open in this dossier. No new original result count.
+
+## Independent formulation cross-check
+
+A second exact LIA encoding also returned UNSAT in both run counts using Z3 4.13.3.0. It uses no interval intersection length, minimum/maximum, overlap sum or removed-diagonal count. Instead, for r=2 add one arbitrary integer hole (input coordinate), while for r=3 allow no hole, and universally require every x in A other than b and the permitted hole to satisfy x+b mod p in C0. This coverage property is equivalent to at most 3-r new contributions because x->x+b is a bijection. Retain all the preceding interval, size, modulus, missing-sum and non-AP conditions. The extra constraint in the Python formulation is
+
+```python
+x, hole = Ints("x hole")
+allow = (x == hole) if r == 2 else BoolVal(False)
+sol.add(ForAll([x], Implies(And(member(x,A), x != b),
+    Or(allow,
+       And(x+b < p, member(x+b,C0)),
+       And(x+b >= p, member(x+b-p,C0))))))
+```
+
+Replace the overlap/removed assertion with this universal condition and use Solver() rather than SolverFor("QF_LIA"). The actual run used the default libz3 solver and exact SMT-LIB with logic LIA, returning UNSAT quickly for both cases. This checks the arithmetic modeling in a different way, but it is still the same solver family, not a separately checked proof or Lean formalization.
