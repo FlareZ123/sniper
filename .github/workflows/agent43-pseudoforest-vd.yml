@@ -1,0 +1,61 @@
+name: Agent43 pseudoforest complement full VD edge index
+on:
+  push:
+    branches: [ci/agent43]
+    paths:
+      - '.github/workflows/agent43-pseudoforest-vd.yml'
+      - 'problems/central-graph-avd-total-coloring/sims/PseudoforestVD43.lean'
+      - 'problems/central-graph-avd-total-coloring/sims/pseudoforest_vd_agent43.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            problems/central-graph-avd-total-coloring/sims/
+            scripts/check_lean_text_axioms.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay literal central-graph VD colorings
+        run: |
+          set -euo pipefail
+          python3 problems/central-graph-avd-total-coloring/sims/pseudoforest_vd_agent43.py | tee "$RUNNER_TEMP/pseudoforest-vd-replay.txt"
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict universal color-repair kernel checks
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/central-graph-avd-total-coloring/sims/PseudoforestVD43.lean | tee "$RUNNER_TEMP/pseudoforest-vd-axioms.txt"
+          python3 scripts/check_lean_text_axioms.py "$RUNNER_TEMP/pseudoforest-vd-axioms.txt" \
+            --declaration PseudoforestVD.original_palette_iff \
+            --declaration PseudoforestVD.direct_consistency \
+            --declaration PseudoforestVD.subdivision_proper \
+            --declaration PseudoforestVD.subdivision_distinct \
+            --declaration PseudoforestVD.original_distinct \
+            --declaration PseudoforestVD.original_not_pair \
+            --declaration PseudoforestVD.fullVD_repair_fin \
+            --allow-axiom propext --allow-axiom Classical.choice --allow-axiom Quot.sound
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent43-pseudoforest-vd-evidence
+          path: |
+            ${{ runner.temp }}/pseudoforest-vd-axioms.txt
+            ${{ runner.temp }}/pseudoforest-vd-replay.txt
+          if-no-files-found: warn
