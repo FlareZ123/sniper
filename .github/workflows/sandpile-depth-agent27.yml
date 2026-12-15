@@ -27,3 +27,5 @@ jobs:
           echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
       - name: Check Lean finite certificates
         run: lean problems/rectangular-sandpile-contact-depth/im-results/lucas_integer_trace_certificates_agent27.lean
+      - name: Check Lean canonical depth-three certificates
+        run: lean problems/rectangular-sandpile-contact-depth/im-results/canonical_depths_agent27.lean
