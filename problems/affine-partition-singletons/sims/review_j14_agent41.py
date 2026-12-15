@@ -62,6 +62,20 @@ def marked_profiles(t):
         out.append(p)
     return out
 
+def pats(total, cap=18, k=6):
+    if total < 0 or cap < 0: return
+    if k == 1:
+        if total <= cap: yield (total,)
+        return
+    for n in range(min(total//k, cap)+1):
+        for h in pats(total-n*k, cap-n, k-1): yield h+(n,)
+
+def features(p):
+    from itertools import combinations
+    return (1,*p,*(c2(x) for x in p),*(p[i]*p[j] for i,j in combinations(range(6),2)))
+
+NEW=[-15,100,100,100,-100,-100,-100,61,1,92,75,6,37,18,-100,4,-14,100,-14,-24,10,37,100,-7,-100,-67,13,-60,100,-100,100,12,-44,46,100,100,100]
+
 def scalar_checks():
     assert 324*19 <= 174*(19+17) and 324*20 > 174*(20+17)
     assert 948-187*9+17*14 == -497
@@ -78,6 +92,15 @@ def main(catalog_path="lacunary.out"):
     assert len(unit)==367 and unit.isdisjoint(EXCLUDED)
     assert all(sum((i+1)*x for i,x in enumerate(p))==29 and sum(p)<=18 and sum(p[:5])>0 and local_cut(1,p)<0 for p in EXCLUDED)
     assert all(local_cut(1,p)>=0 for p in unit)
+    bad=set()
+    for t in range(3):
+        for p in pats(12+17*t):
+            if (t==0 and sum(p)<3) or not sum(p[:5]): continue
+            col=features(p)+(tuple(int(t==j) for j in range(3)))+tuple(t*x for x in p)
+            if sum(x*y for x,y in zip(NEW,col))<0:
+                assert t==1 and p not in unit and sum(p)<18
+                bad.add(p)
+    assert bad==EXCLUDED,(len(bad),len(EXCLUDED),bad^EXCLUDED)
     assert len(EXCLUDED)==38
     six_counts=[]
     for t in range(3):
@@ -100,7 +123,7 @@ def main(catalog_path="lacunary.out"):
       +5*c2(H[0])+80*c2(H[2])+4*c2(H[4])-11*H[0]*H[2]-5*H[0]*H[4]
       -10*H[2]*H[5]-19*267-3*20+5*7*22+(13*13+17*13))
     assert rhs==-206,rhs
-    print("PASS regenerated 367-profile Frobenius catalog; 38 excluded profiles are disjoint and negative")
+    print("PASS regenerated 367-profile Frobenius catalog; exact 38-profile negative set matches Lean exclusions")
     print("PASS scalar e=9/e<=5/e=5/e=2 inequalities")
     print("PASS six-type local separator; profile counts:",six_counts,"excluded:",len(EXCLUDED))
     print("PASS marked local separator; profile counts:",marked_counts,"aggregate RHS:",rhs)
