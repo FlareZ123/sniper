@@ -42,8 +42,21 @@ theorem exceptional_even_pair_bounds (A : Nat)
     (A - 2) / 2 + A / 2 = A - 1 := by
   omega
 
+theorem quotient_remainder_bounds (A m t : Nat)
+    (hA : 2 ≤ A) (hm : 1 ≤ m) (hmA : m ≤ A - 1)
+    (ht : t ≤ A - 1) :
+    t / m ≤ (A - 1) / m ∧ t % m < m ∧
+    t / m ≤ A - 1 ∧ t % m ≤ A - 2 ∧
+    1 ≤ A - m ∧ A - m ≤ A ∧
+    1 ≤ A - (t % m) ∧ A - (t % m) ≤ A := by
+  have hq := Nat.div_le_div_right (c := m) ht
+  have hr := Nat.mod_lt t (by omega : 0 < m)
+  have hqA : (A - 1) / m ≤ A - 1 := Nat.div_le_self (A - 1) m
+  omega
+
 #print axioms exponent_bounds
 #print axioms positive_digit_pair_bounds
 #print axioms exceptional_odd_pair_bounds
 #print axioms exceptional_even_pair_bounds
+#print axioms quotient_remainder_bounds
 end EvenBoundaryConductor105
