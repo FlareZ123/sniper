@@ -28,7 +28,7 @@ Write B={2,3,4,5} and S={0,1,3,4,5}.
 
 ### U5-freeness of H
 
-Use the paper's U5, equivalently the tournament obtained from the regular cyclic T5 by reversing 0 -> 1. Its score multiset is (1,2,2,2,3), and it has no transitive 4-vertex subset.
+Use Liu's U5: v2 -> v1, and v_i -> v_j if j-i is 1 or 2 modulo 5 except for the reversed pair {1,2}; in zero-based labels this is the regular cyclic T5 with 0 -> 1 reversed. See [G. Liu, “Structure theorem for U5-free tournaments,” arXiv:1208.0398](https://arxiv.org/abs/1208.0398). Its score multiset is (1,2,2,2,3), and it has no transitive 4-vertex subset.
 
 The six 5-subsets of H have the following score multisets and numbers of transitive 4-subsets:
 
