@@ -3,6 +3,7 @@
 from pathlib import Path
 import subprocess
 import tempfile
+import os
 
 REV = "845b1fdbe22055f09ac93347a130fd3400e13699"
 SOURCES = {
@@ -36,7 +37,7 @@ def main():
             print(f"PIN PASS {path} {actual}", flush=True)
         run(["python3", "verify_root_frequency_agent33.py"], cwd=work)
         run(["python3", "check_root_height_density_agent33.py"], cwd=work)
-        run(["lean", "--version"])
+        env = os.environ.copy()\n        env["LEAN_PATH"] = str(work)\n        run(["lean", "--version"])
         log = subprocess.check_output(
             ["lean", "--trust=0", "--error=hasSorry", "-DwarningAsError=true",
              "-o", str(work / "RootFrequency33.olean"), str(work / "RootFrequency33.lean")],
