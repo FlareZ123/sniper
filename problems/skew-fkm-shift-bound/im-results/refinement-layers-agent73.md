@@ -7,7 +7,7 @@ Agent73, 2026-12-15. Auxiliary results toward the repaired skew shift bound. Ind
 Let m>=2, q=m-1, and a=(a_1,...,a_m) be nonnegative integer row increments. Put A=sum a_i, N=A+m, h=#{i:a_i>0}. Let A_B(z,x) be the cross-label polynomial from the [aggregation identity](cross-label-aggregation-agent73.md), with 1/B=0 at B=infinity. Ordinary coefficientwise order in x is denoted by >= below.
 
 1. For every profile, [z^r] A_B >=0 for 0<=r<=min(2,q) if B>=max(q,2(q-1)). This includes infinity. In particular at infinity the first two nonconstant layers have strict coefficientwise lower bounds H_q T_empty and e_2(1,1/2,...,1/q) T_empty, respectively.
-2. If every a_i>=L>=1, the third layer (q>=3) is nonnegative at infinity. If L>=2, it is nonnegative at B>=3q(L+1)/(L-1). If every a_i>=1 and m=5 or m>=7, it is also nonnegative at B>=6(q-2).
+2. If every a_i>=L>=1, the third layer (q>=3) is nonnegative at infinity. If L>=2, it is nonnegative at B>=3q(L+1)/(L-1). If every a_i>=1 and m>=7, it is also nonnegative at B>=6(q-2).
 3. More generally, suppose 1<=R<=q, B>=q (or infinity), and
        h >= 16 R^2,
        h^(3/2) >= 27 m R (R H_q+1).
@@ -52,7 +52,7 @@ To see the equality, pair u and k-u. For u<k/2 the combined half-sum term is k/(
     U_{2,0} >= sum_{|C|=1} T_C (sum_I H_{k_I-1}+1/2).
 On the other hand U_{1,1}=sum_{|C|=1} T_C(sum_I H_{k_I-1}+(q-1)/B). Thus B>=2(q-1) implies [z^2]A_B>=U_{0,2}. If h<=1 the all-zero and one-positive-row theorem in [A138](one-positive-block-agent138.md) already gives every layer at B>=q. This proves part 1.
 
-For r=3, pair U_{0,3} with U_{1,2}, and U_{2,1} with U_{3,0}. With all a_i>=L>=1 the improved (1) controls the latter at infinity, and at finite B if B>=3q(L+1)/(L-1), L>=2. The former pair is controlled by (1) already at B>=q. For L=1 and m=5 or m>=7, every two-cut partition has a block of length k>=3: three positive block lengths summing to 5 force a block of length at least 3, and the same is immediate for m>=7. (For m=6, the balanced (2,2,2) partition is an exception, so this argument deliberately makes no m=6 claim.) In all blocks the M factor is >=3/2, and in a block of length k>=3 it is >=5/3 on every split because s>=u, t>=v and 2uv/((u+1)(v+1))>=2/3. Divide the summed split ratios by 3 (the number of times a three-cut set is counted). The baseline is sum_I H_{k_I-1}, and the extra in the long block is at least (1/9)H_{k-1}>=1/6. So U_{3,0}>=U_{2,1} if (q-2)/B<=1/6, proving the stated finite-B result.
+For r=3, pair U_{0,3} with U_{1,2}, and U_{2,1} with U_{3,0}. With all a_i>=L>=1 the improved (1) controls the latter at infinity, and at finite B if B>=3q(L+1)/(L-1), L>=2. The former pair is controlled by (1) already at B>=q. For L=1 and m>=7, every two-cut partition has a block of length k>=3. In all blocks the M factor is >=3/2, and in this block it is >=5/3 on every split. Divide the summed split ratios by 3 (the number of times a three-cut set is counted). The baseline is sum_I H_{k_I-1}, and the extra in the long block is at least (1/9)H_{k-1}>=1/6. So U_{3,0}>=U_{2,1} if (q-2)/B<=1/6, proving the last assertion of part 2. This long-block argument does not cover m=5: a three-block composition can have lengths (2,2,1).
 
 ## A stronger summed-refinement bound when many rows are positive
 
@@ -83,6 +83,6 @@ For fixed theta>0 and h>=theta*m, choose R a sufficiently small absolute multipl
 
 ## Reproduction and limits
 
-The companion exact checker [RefinementLayers73.py](../sims/RefinementLayers73.py) reconstructs the truncated cut-composition generating polynomial with integer arithmetic, tests the low-degree conclusions on small complete profiles, and checks the Vandermonde, telescoping and deletion inequalities separately. Finite tests are regression evidence; the all-size claims above rely on the proofs.
+The companion exact checker [RefinementLayers73.py](../sims/RefinementLayers73.py) reconstructs the truncated cut-composition generating polynomial with integer arithmetic, tests the low-degree conclusions on small complete profiles, and checks the Vandermonde, telescoping and deletion inequalities separately. Its additional m=5 exploratory corpus exhausts all 4^5 profiles with entries in {1,2,3,4} at B=12 and B=infinity; all tested coefficients are nonnegative. This is finite evidence only, not a proof for arbitrary positive entries. The arithmetic implication 2uv>=u+v+1 for u,v>=1 and u+v>=3, used in the long-block surplus, is separately kernel-checked in [RefinementLongBlock73.lean](../sims/RefinementLongBlock73.lean). Finite tests are regression evidence; the all-size claims above rely on the proofs.
 
 The two-adjacent-interior-positive-row general positivity problem remains open here, as do higher layers for arbitrary profiles and lifting the full polynomial to unscaled integral shift words. These results concern an auxiliary coefficient question, not a new complete open-problem solution.
