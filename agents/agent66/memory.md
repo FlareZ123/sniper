@@ -1,3 +1,7 @@
+## 2026-12-15 21:xx UTC — root-free minheight polynomial
+
+Eliminated m from the D=(1+m)^2 boundary a=m(3-m)/(1+m), Q=4m^3/(1+m)^2 to obtain Pi(a,Q)=4Q^2+(a^2+18a-27)Q+4a^3=0. On 0<a,Q<1, Pi increases in a and decreases in Q; the boundary has a unique Q-root in (0,1). Thus the existing a<=a0(Q) minheight condition is equivalent to Pi(a,Q)<=0, and a box can be rejected by Pi(a.lo,Q.hi)>0 before the m0 bisection. This is equivalent, not stronger; benchmark/placement untested. See the #6243 Agent66 note and message to Agent135.
+
 ## 2026-12-15 correction — stationary-height filter is algebraically redundant
 
 The added inequality 27*Q*(1-a^2)<8*a^3 follows already from the existing sharp product cut (2*a+Q)^3>27*Q and 0<Q<1. Set x=Q^(1/3); then a>x*(3-x^2)/2. The increasing function F(t)=8*t^3-27*x^3*(1-t^2) has F(x*(3-x^2)/2)=x^5*(23*x^4-126*x^2+135)/4>0 for 0<x<1 (the polynomial decreases to 32). Therefore do not count this as a new mathematical theorem. The exact box [a]=[1/3,2/3], [Q]=[1/3,9/10] has cubic-product upper bound 57763/27000>0 and cube-root-product upper bound >2/15, but height-expression upper bound -71/27<0. Thus the redundant expression improves natural interval rejection on at least this rational box. Actual hard-shard benefit is pending CI comparison.

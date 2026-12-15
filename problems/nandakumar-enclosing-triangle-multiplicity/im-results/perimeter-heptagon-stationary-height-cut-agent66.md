@@ -24,6 +24,19 @@ Put x=Q^(1/3) in (0,1). The product cut gives 2a+Q>3x, hence a>g(x)=x(3-x^2)/2. 
 
 For z=x^2 in (0,1), 23z^2-126z+135 is decreasing and at least 32. Thus F(a)>0, proving the redundancy.
 
+## Root-free polynomial form of the existing minheight bound
+
+The existing condition a<=a0(Q), where m0 solves Q=4m0^3/(1+m0)^2 and a0=m0(3-m0)/(1+m0), can also be expressed without solving for m0. On the boundary set
+
+    a=m(3-m)/(1+m),    Q=4m^3/(1+m)^2.
+
+Eliminating m gives
+
+    Pi(a,Q)=4Q^2+(a^2+18a-27)Q+4a^3=0.
+
+For 0<a,Q<1, Pi is strictly increasing in a and strictly decreasing in Q:
+`dPi/da=(2a+18)Q+12a^2>0` and `dPi/dQ=8Q+a^2+18a-27<0`. Moreover Pi(a,0)>0 and Pi(a,1)<0 for a<1, so there is a unique root Q0(a) in (0,1). Since a0(Q) is increasing, a<=a0(Q) is equivalent to Q>=Q0(a), hence Pi(a,Q)<=0. This gives a root-free endpoint precheck: a box may be rejected before the m0 bisection when Pi(a.lo,Q.hi)>0. It is exactly equivalent to the existing minheight bound, not a stronger mathematical restriction; its potential benefit is avoiding root-solve work. It has not yet been benchmarked or added to the checker.
+
 ## Why evaluate it separately?
 
 Although logically redundant, the second expression can be a better interval preconditioner because natural interval arithmetic loses dependencies differently. For the exact rational box
