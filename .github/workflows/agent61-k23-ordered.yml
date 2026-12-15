@@ -1,0 +1,15 @@
+name: Agent61 K23-free ordered splitting
+on:
+  push:
+    branches: [ci/agent61]
+    paths:
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/k23_ordered61.py'
+      - '.github/workflows/agent61-k23-ordered.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/wowii-389a-degree-quartile-2domination/sims/k23_ordered61.py
