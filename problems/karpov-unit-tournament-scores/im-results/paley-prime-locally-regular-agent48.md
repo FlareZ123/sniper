@@ -18,6 +18,34 @@ Necessity: a pair on which L₁ disagrees with T must be supported by both other
 
 This is the missing hypothesis in the weighted construction: local regularity does not establish that the base tournament is a unit three-ballot majority tournament.
 
+## Exact parametrization of regular unit three-ballot tournaments
+
+Let n=2r+1. Relabel a unit three-ballot profile so ballot 2 is 0<1<⋯<2r, and let π_i be the position of alternative i in ballot 3. Let P be the intersection of ballots 2 and 3: for i<j, i<_{P}j exactly when π_i<π_j. Put A equal to the reverse of ballot 1. The no-unanimity condition says A is a linear extension of P.
+
+Write in_P(i), out_P(i) for the numbers of strict predecessors and successors of i in P. The majority tournament has
+[
+d_T^+(i)=out_P(i)+pos_A(i)-in_P(i),
+]
+because it beats all comparable successors and all incomparable elements preceding i in A. Also
+[
+in_P(i)-out_P(i)=i+pi_i-(n-1)=i+pi_i-2r.
+]
+Indeed, if L_i is the number of earlier positions j<i with π_j<π_i, then in_P(i)=L_i and out_P(i)=n-1-i-π_i+L_i.
+
+Consequently T is regular of degree r iff
+[
+pos_A(i)=i+pi_i-r
+]
+for every i, which is possible exactly when the sums i+π_i are all distinct and form the interval {r,r+1,…,3r}. Conversely, every permutation π with this interval-sum property yields a regular unit three-ballot profile by taking ballot 2 to be the identity order, ballot 3 to order vertices by π_i, and ballot 1 to be the reverse of the order by i+π_i. Its majority orientation for i<j is
+[
+i\to j\quad\Longleftrightarrow\quad
+\pi_i<\pi_j\ \text{or}\ i+\pi_i>j+\pi_j.
+]
+
+Thus the search for locally regular regular unit three-ballot tournaments reduces exactly to finding interval-sum permutations whose induced tournament has regular in- and out-neighborhoods at some vertex. This is a smaller and more structured search space than arbitrary triples of ballots.
+
+A simple baseline exists for every odd n: π_i=r(i+1) mod (2r+1). For i=2k its sum is r+k; for i=2k+1 its sum is 2r+k+1, so the sums are exactly [r,3r]. This recovers a regular unit profile for every odd order, but at vertex 0 its two neighborhoods are transitive, so it does not solve the local-regularity requirement for r>1.
+
 ## An exact 8-vertex Paley(11) obstruction
 
 The induced subtournament of Paley(11) on V={0,1,2,3,4,5,6,8}⊂F₁₁ is not the majority tournament of three linear orders with no unanimous pair.
