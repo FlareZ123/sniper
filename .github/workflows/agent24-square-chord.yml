@@ -1,0 +1,38 @@
+name: Agent24 independent fixed-point square-chord certificate
+on:
+  push:
+    branches:
+      - ci/agent24
+    paths:
+      - '.github/workflows/agent24-square-chord.yml'
+      - 'problems/square-random-lines-largest-cell/sims/Switch24.cpp'
+      - 'problems/square-random-lines-largest-cell/sims/Switch24.lean'
+      - '.github/actions/setup-pinned-lean/**'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/square-random-lines-largest-cell/sims
+            /.github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Independent integer interval proof
+        working-directory: problems/square-random-lines-largest-cell/sims
+        run: |
+          set -euo pipefail
+          git hash-object Switch24.cpp
+          g++ -std=c++17 -O3 -Wall -Wextra Switch24.cpp -o /tmp/switch24
+          /tmp/switch24
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel check algebraic lemmas
+        working-directory: problems/square-random-lines-largest-cell/sims
+        run: |
+          set -euo pipefail
+          git hash-object Switch24.lean
+          lean -o Switch24.olean Switch24.lean | tee lean-switch.log
+          if grep -q 'sorryAx' lean-switch.log; then exit 1; fi
