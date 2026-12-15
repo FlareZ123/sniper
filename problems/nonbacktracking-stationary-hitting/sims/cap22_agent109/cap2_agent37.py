@@ -199,6 +199,23 @@ def special(n,S,T):
         return "triangle-articulation",target(S.m,6)+target(T.s,6)+F(10,9)
     return None
 
+def concentrated(n,S,T,P,Q):
+    # A vertex carrying both ordinary ports is an articulation. Use the
+    # established smaller genuine-cap theorem on the opposite augmented shore.
+    if len(S.ports)==1 and S.b0==0:
+        assert T.s+1<=18
+        return "ordinary-articulation",P[0]+target(T.s+1,2)
+    # A degree-one rooted shore bridge, and coincident ports on one core,
+    # leave a genuine root-six block and a root-two cap with one edge subdivided.
+    # The latter has only the three exact small-cap complement types below.
+    if P[-1] and P[3]==0 and Q[3]>0 and T.s+1 in (10,11):
+        assert S.m<=18
+        return "subdivision",target(S.m,6)+small_cap_j0(T.s+1,True)
+    if P[-1] and Q[3]==0 and P[3]>0 and S.s in (10,11):
+        assert T.s<=18
+        return "subdivision",target(T.s,6)+small_cap_j0(S.s,True)
+    return None
+
 def run(n,subdivisions):
     start=time.monotonic();counts=Counter(); margins={};residuals=[]
     for k,s in product((2,4,6),range(9,n-8)):
@@ -215,9 +232,13 @@ def run(n,subdivisions):
                 old=P[1]+Q[1]+delta
                 if z>=target(n,k) and subdivisions<16:
                     delta=correction(P,Q,16);z=P[0]+Q[0]+delta
-                cat="direct";row[cat]+=1
+                cat="direct"
                 row["direct-bound-better"]+=int(P[0]+Q[0]<P[1]+Q[1])
-                row["direct-bound-needed"]+=int(old>=target(n,k)>z)
+                row["direct-bound-needed"]+=int(P[1]+Q[1]+delta>=target(n,k)>z)
+                if z>=target(n,k):
+                    h=concentrated(n,S,T,P,Q)
+                    if h and h[1]<z:cat,z=h
+                row[cat]+=1
             margin=target(n,k)-z
             margins[cat]=min(margins.get(cat,margin),margin)
             if margin<0 or (margin==0 and cat=="direct"):
@@ -252,7 +273,38 @@ def green(n,edges,g):
     for i,j in product(ii,repeat=2):U[i][j]=P[ix[i]][ix[j]]
     return U
 
+@lru_cache(None)
+def small_cap_j0(n,subdivide=False):
+    """Exhaustive root-two caps of orders 10 and 11, up to relabeling.
+    Complement at n=10: root star plus an edge. At n=11: after deleting
+    complement root, four paths with eight endpoints and two internal vertices.
+    Subdivide both possible root edges (duplicates harmless)."""
+    if n==10:
+        misses=[{(0,i) for i in range(1,8)}|{(8,9)}]
+    else:
+        assert n==11
+        misses=[]
+        for lengths in [(4,2,2,2),(3,3,2,2)]:
+            C=set();j=1
+            for l in lengths:
+                C|={(0,j),(0,j+l-1)}|{(i,i+1) for i in range(j,j+l-1)}
+                j+=l
+            assert j==n
+            misses.append(C)
+    out=[]
+    for C in misses:
+        edges=set(combinations(range(n),2))-C
+        degrees=[sum(i in e for e in edges) for i in range(n)]
+        assert degrees==[2]+[8]*(n-1)
+        for e in [x for x in edges if 0 in x] if subdivide else [None]:
+            es=edges-{e}|{(0,n),(e[1],n)} if e else edges
+            U=green(n+int(subdivide),es,0)
+            out.append(sum((U[i][i]-U[i][j])**2+(U[j][j]-U[i][j])**2 for i,j in es))
+    return max(out)
+
 def regression():
+    assert small_cap_j0(10,True)==F(31334,14283)
+    assert small_cap_j0(11,True)==F(83407916,35820225)
     rng=random.Random(370121)
     for trial in range(80):
         n=rng.randrange(3,10)
