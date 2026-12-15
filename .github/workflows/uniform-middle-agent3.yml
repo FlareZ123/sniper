@@ -29,5 +29,5 @@ jobs:
           echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
       - name: Check Lean recurrence and budget lemmas
         run: lean problems/skew-fkm-shift-bound/sims/UniformMiddle3.lean
-      - name: Check Lean threshold-eight carry bounds
+      - name: Check Lean threshold-four carry bounds
         run: lean problems/skew-fkm-shift-bound/sims/UniformMiddleThreshold8.lean
