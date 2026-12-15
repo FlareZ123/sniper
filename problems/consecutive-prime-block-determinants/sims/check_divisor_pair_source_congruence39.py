@@ -77,3 +77,44 @@ print("all relaxed tuples have reconstructed p=1")
 for row in relaxed:
     e, x, y, z, v, s, t, r, p, q = row
     print(f"e={e}: x={x}, y={y}, z={z}, v={v}, s={s}, t={t}, r={r}, p={p}, q={q}, q-p={q-p}")
+
+# Reproduce the explicit infinite p=1 family on a finite sample. Dirichlet's
+# theorem, not this finite loop, supplies infinitely many Q == 11 (mod 12).
+def is_prime(n):
+    if n < 2:
+        return False
+    for d in range(2, isqrt(n) + 1):
+        if n % d == 0:
+            return False
+    return True
+
+family_samples = 0
+for Q in range(11, 5000):
+    if Q % 12 != 11 or not is_prime(Q):
+        continue
+    e = (Q - 1) // 2
+    assert e % 2 == 1 and e % 3 != 0
+    a = 1 << e
+    residue = pow(2, e, Q)
+    assert residue in (1, Q - 1)
+    t = 1 if residue == 1 else -1
+    n = (a - t) // Q
+    assert (a - t) % Q == 0 and n > 0 and n % 2 == 1
+    m = a + t
+    p, q = 1, Q
+    x, y = n * p, m * q
+    z = e * (m - n)
+    s = (e * n + t) // 2
+    assert (e * n + t) % 2 == 0 and s > 0
+    assert q - p == 2 * e
+    assert m - n == 2 * e * n + 2 * t
+    assert z == 4 * e * s
+    assert x * y == a * a - 1
+    assert x + y == 2 * (a + z)
+    v = (y - x) // 2
+    assert v == e * (m + n) + t
+    assert (v - t) % (2 * e) == 0
+    assert v * v == z * z + 1 + z * (1 << (e + 1))
+    family_samples += 1
+assert family_samples > 0
+print(f"infinite p=1 family samples checked (Q<5000, Q=11 mod 12): {family_samples}")
