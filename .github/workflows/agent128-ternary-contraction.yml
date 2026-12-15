@@ -1,0 +1,82 @@
+name: Agent128 majority contraction and two remaining ternary covers
+on:
+  push:
+    branches:
+      - ci/agent128
+    paths:
+      - .github/workflows/agent128-ternary-contraction.yml
+      - problems/cartesian-square-threshold/sims/ternary_cover_orbit_q4.cpp
+      - problems/cartesian-square-threshold/sims/ternary_cover_classes_q4.cpp
+      - problems/cartesian-square-threshold/sims/ternary_cover_filter_contraction.cpp
+      - problems/cartesian-square-threshold/sims/ternary_self10_quadratic.py
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [0, 1]
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+      CASE: ${{ matrix.case }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/cartesian-square-threshold/sims
+      - name: Exact quadratic and majority contraction frontier
+        run: |
+          set -euo pipefail
+          cd problems/cartesian-square-threshold/sims/
+          g++ -std=c++17 -O3 -DQVAL=4 -DMIN_SIZE=10 ternary_cover_orbit_q4.cpp -o cover4
+          g++ -std=c++17 -O3 -DQVAL=4 ternary_cover_classes_q4.cpp -o classify4
+          ./cover4 > cover4orbit.out
+          grep -Fx 'nodes 932 raw 437 minimal 161' cover4orbit.out
+          ./classify4 cover4orbit.out cover4classes.out | tee classes4.txt
+          grep -Fx 'rank 6 classes 3 / 40' classes4.txt
+          python3 ternary_self10_quadratic.py cover4classes.out | tee quadratic.txt
+          g++ -std=c++17 -O3 ternary_cover_orbit.cpp -o cover5
+          g++ -std=c++17 -O3 ternary_cover_classes.cpp -o classify5
+          g++ -std=c++17 -O3 ternary_cover_filter_contraction.cpp -o contract5
+          ./cover5 > cover5orbit.out
+          ./contract5 cover5orbit.out cover5survive.out | tee filter.txt
+          ./classify5 cover5survive.out cover5classes.out | tee classes.txt
+          grep -Fx 'rank 6 classes 7 / 772' classes.txt
+          grep -Fx 'rank 7 classes 2 / 92' classes.txt
+          grep -Fx '8 result 5: 1543' filter.txt
+          test "$(wc -l < cover5classes.out)" = 9
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean CNF theorem and remaining LRAT case
+        run: |
+          set -euo pipefail
+          cd problems/cartesian-square-threshold/sims/
+          test "$(cadical --version)" = 2.1.2
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -c TernaryCNF128.c TernaryCNF128.lean | tee cnf-axioms.txt
+          python3 -c 'import re; t=open("cnf-axioms.txt").read(); a=re.findall(r"depends on axioms: \[(.*?)\]",t); assert len(a)==4 and all(set(x.split(", "))<=set(["propext","Classical.choice","Quot.sound"]) for x in a),a'
+          leanc -O3 -o ternary-cnf TernaryCNF128.c
+          python3 ternary_cover_lrat.py --ranks 7 --indices "$CASE" --jobs 1 --limit 1800 | tee lrat-case.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contraction-case-${{ matrix.case }}
+          path: |
+            problems/cartesian-square-threshold/sims/classes4.txt
+            problems/cartesian-square-threshold/sims/quadratic.txt
+            problems/cartesian-square-threshold/sims/filter.txt
+            problems/cartesian-square-threshold/sims/classes.txt
+            problems/cartesian-square-threshold/sims/cover5classes.out
+            problems/cartesian-square-threshold/sims/cnf-axioms.txt
+            problems/cartesian-square-threshold/sims/lrat-case.txt
+          if-no-files-found: warn
