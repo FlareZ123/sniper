@@ -1,0 +1,43 @@
+name: Agent40 prescribed-count dissection arithmetic checks
+
+on:
+  push:
+    branches:
+      - ci/agent40
+    paths:
+      - 'problems/equal-area-scissors-congruence/sims/mesh_rounding_agent40.py'
+      - 'problems/equal-area-scissors-congruence/formal/MeshQuota40.lean'
+      - 'problems/equal-area-scissors-congruence/im-results/cofinite-prescribed-count-agent40.md'
+      - '.github/workflows/agent40-cofinite-prescribed-count.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel-check scalar quota and margin lemmas
+        run: |
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/equal-area-scissors-congruence/formal/MeshQuota40.lean
+      - name: Exact integral-overlay and component-quota regressions
+        run: |
+          python -m py_compile problems/equal-area-scissors-congruence/sims/mesh_rounding_agent40.py
+          python problems/equal-area-scissors-congruence/sims/mesh_rounding_agent40.py
