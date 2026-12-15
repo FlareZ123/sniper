@@ -1,0 +1,38 @@
+name: Agent 101 independent fractional-orbit replay
+on:
+  push:
+    branches:
+      - ci/agent101
+    paths:
+      - problems/zhai-asymptotic-density/sims/review_fractional_orbit101.py
+      - .github/workflows/agent101-fractional-orbit-review.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout review harness
+        uses: actions/checkout@v4
+      - name: Checkout immutable proof revision
+        uses: actions/checkout@v4
+        with:
+          ref: 94b5d6c8764d0ff30adc1e7464f0cafcb82067be
+          path: pinned
+          sparse-checkout: |
+            problems/zhai-asymptotic-density/sims/FractionalOrbit18.lean
+            problems/zhai-asymptotic-density/sims/check_finite_orbit_fractional18.py
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean
+        run: |
+          curl -L --fail --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Replay pinned Lean arithmetic
+        run: lean --trust=0 --error=hasSorry pinned/problems/zhai-asymptotic-density/sims/FractionalOrbit18.lean
+      - name: Replay pinned exact checker
+        run: python3 pinned/problems/zhai-asymptotic-density/sims/check_finite_orbit_fractional18.py
+      - name: Independent Agent 101 exact metric replay
+        run: python3 problems/zhai-asymptotic-density/sims/review_fractional_orbit101.py
