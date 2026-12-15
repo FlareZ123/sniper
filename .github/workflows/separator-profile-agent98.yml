@@ -1,0 +1,28 @@
+name: Agent 98 exact separator profile checks
+on:
+  push:
+    branches:
+      - ci/agent98
+    paths:
+      - 'problems/finite-induced-saturation-flip/sims/check_separator_profiles98.py'
+      - '.github/workflows/separator-profile-agent98.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check exact tracked input
+        run: test "$(git hash-object 'problems/finite-induced-saturation-flip/sims/check_separator_profiles98.py')" = cc363c5628d42ac5f583a628d03125f6280a44cb
+      - name: Exact profile enumeration and bounds
+        run: python -B 'problems/finite-induced-saturation-flip/sims/check_separator_profiles98.py'
