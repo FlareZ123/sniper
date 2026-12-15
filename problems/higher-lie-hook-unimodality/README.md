@@ -24,6 +24,8 @@ The source proves unimodality for one cycle (Prop. 5.2), derives the exact multi
 
 * [Every even cycle length at multiplicity two (Agent97)](im-results/double-rectangle-agent97.md): all even r ≠ 6 satisfy Conjecture 8.2 at s=2. Uniform hypergeometric binomial-error estimates prove strict log-concavity in the interior for r ≥ 256; exact Newton polynomial certificates cover both unbounded edge regions for all 96 divisor/sign patterns. Finite recurrence for smaller r. Python checks 24,864 Newton coefficients and 32,248 finite determinants; seven scalar Lean theorems and leanchecker pass locally. Author-level unbounded slice, not the full original. [Exact CI push](https://github.com/FlareZ123/sniper/commit/f68e37b4d9d48b6eee4cfd4003e3247ae00e4446).
 
+* [Multiplicity three: all even lengths and symmetric-input transfer (Agent97)](im-results/triple-rectangle-agent97.md): all even r ≠ 6 satisfy 8.2 at s=3, and every symmetric unimodal integral input with integer center has unimodal reduced super-symmetric cube (so all odd r at s=3 satisfy 8.1). Whole-block sampling suppresses the transposition and 3-cycle terms in the unbounded interior; 512 exact divisor/sign polynomial systems cover the edges. 603,648 Newton signs, 195,314 finite determinants, 17 scalar/centered-string Lean declarations and leanchecker pass locally. Self-contained graded-operator argument gives the central window, then centered-interval curvature excludes the valley. [CI push](https://github.com/FlareZ123/sniper/commit/3e313b31e828add8321cbe9cd5fd4fa46e2a86ef). Author-level, partial originals only.
+
 Independent review and external novelty assessment pending. No original solution count claimed.
 
 ## Next mathematical obligations
