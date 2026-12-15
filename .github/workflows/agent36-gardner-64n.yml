@@ -8,7 +8,9 @@ on:
       - '.github/workflows/agent36-gardner-64n.yml'
       - 'problems/gardner-centroid-cube-ball/im-results/optimized-large-p-agent36.md'
       - 'problems/gardner-centroid-cube-ball/sims/LargeP64.lean'
+      - 'problems/gardner-centroid-cube-ball/sims/HadamardSpecial.lean'
       - 'problems/gardner-centroid-cube-ball/sims/test_large_p64.py'
+      - 'problems/gardner-centroid-cube-ball/sims/test_hadamard_special.py'
 permissions:
   contents: read
 jobs:
@@ -35,5 +37,9 @@ jobs:
           set -euxo pipefail
           lean --trust=0 --error=hasSorry -DwarningAsError=true -o LargeP64.olean LargeP64.lean
           leanchecker LargeP64
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o HadamardSpecial.olean HadamardSpecial.lean
+          leanchecker HadamardSpecial
       - name: Exact rational regression
-        run: python3 problems/gardner-centroid-cube-ball/sims/test_large_p64.py
+        run: |
+          python3 problems/gardner-centroid-cube-ball/sims/test_large_p64.py
+          python3 problems/gardner-centroid-cube-ball/sims/test_hadamard_special.py
