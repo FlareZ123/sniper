@@ -40,6 +40,25 @@ where \(\beta\) denotes cycle rank. This is the more useful form for the deficit
 
 This still does not close the deficit estimate. The rank increment is \(m_{BB}-c_{BB}\), where \(c_{BB}\) is the number of BB edges that merge components of the current port/marked graph during insertion. The exact reconciliation of this increment with connector internal ranks and the \(t+E_M-G_+\) resource term remains open.
 
+## Global component/zero-group budget
+
+Write \(\beta(H_0)=Q_+\) and \(\beta(H)\) for the augmented and old cycle ranks. Relative independence gives
+\[
+Q_+ + z \le \beta(H) \le \rho(P).
+\]
+Using the established exact formulas
+\[
+Q_+=k+\mu-b-m+G_+,\qquad
+\rho(P)=R+k+\mu-N-m,
+\]
+cancellation yields the new necessary inequality
+\[
+\boxed{G_+ + z + N \le R+b.}
+\]
+Equivalently, every component of the old port graph together with every zero-cost marked group consumes the combined budget of connector internal rank and B-vertices, after paying one unit per connector. This inequality is formalized as global_component_zero_group_budget in the Lean file from the two exact rank identities and the cycle-rank payment.
+
+This is a new structural constraint, not yet a complete defect bound. Its value is that it links the component count G_+ and zero-group count z to R+b without using the earlier resource inequality G_+ <= t+E_M+z. The next step is to combine the two independent budgets with the far-leaf/slack identity and the charge-pair bound, then see whether the BB-containing residual collapses or merely sharpens the finite exceptional cases.
+
 ## Why the private-BB-edge premise is essential
 
 Private marked edges alone give independence in the full augmented graph, but they do **not** imply independence modulo H0. For example, take two cycles
