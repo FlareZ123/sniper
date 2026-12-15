@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Exact lower-layer subset test for four-way ties, 162 <= A <= 181.
+"""Exact lower-layer subset test for four-way ties, 122 <= A <= 181.
 
 F_41[Z]/Phi_11(Z), Phi_11=1+Z+...+Z^10. All 2^15 subsets
 of nonscalar multiples of 11 up to 180 are checked, preserving masks.
 No numerical arithmetic. The upper-layer reduction is a separate lemma.
 """
 from itertools import product
+from collections import defaultdict
 P=41
 D=10
 ONE=(1,)+(0,)*(D-1)
@@ -50,6 +51,7 @@ def main():
     assert pow(20,20,P)==1 and pow(20,10,P)!=1 and pow(20,4,P)!=1
     assert ratio(121)==scale(ONE,24)
     assert ratio_exp(726)==scale(ONE,16)
+    assert ratio_exp(1694)==scale(ONE,25)
     prefixes=[s for s in range(11,181,11) if s!=121]
     assert len(prefixes)==15
     factors=[ratio(s) for s in prefixes]
@@ -57,17 +59,25 @@ def main():
     for s,f in zip(prefixes,factors):
         states += [(mul(v,f),ss+(s,)) for v,ss in states]
     assert len(states)==2**15
-    for A in range(162,182):
+    lookup=defaultdict(list)
+    for v,ss in states:
+        lookup[v].append(ss)
+    for A in range(122,182):
         matches=[]
-        for d,e in product(range(2),repeat=2):
-            target=scale(ONE,((-1)**d)*pow(pow(16,d,P)*pow(24,e,P)%P,-1,P)%P)
+        # n=0: coincident attachments. Otherwise the tied maximum region
+        # contains n arms, with n=3 possible only for A<=161.
+        for n,e in product([0,2,3],range(2)):
+            if n==3 and A>161:
+                continue
+            scalar={0:1,2:16,3:25}[n]
+            target=scale(ONE,(-1 if n else 1)*pow(scalar*pow(24,e,P)%P,-1,P)%P)
             if A%11==0:
                 target=mul(target,inv(ratio_exp(-A)))
-            for v,ss in states:
-                if v==target and (not ss or ss[-1]<A):
-                    matches.append((d,e,ss))
+            for ss in lookup[target]:
+                if not ss or ss[-1]<A:
+                    matches.append((n,e,ss))
         expected=[(0,0,(A-121,))] if A%11==0 else [(0,0,())]
         print(A, 'matches:',matches)
         assert matches==expected, (A,matches,expected)
-    print('PASS: 20 masses; 32768 distinct prefix masks, four targets per mass')
+    print('PASS: 60 masses; 32768 distinct lower masks; 320 target rows')
 if __name__=='__main__': main()

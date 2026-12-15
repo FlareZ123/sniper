@@ -1,25 +1,22 @@
-name: Agent 55 four-way reverse-arm core exact verification
-
+name: Agent 55 four-way fine-core arithmetic
 on:
   push:
-    branches:
-      - ci/agent55
+    branches: [ci/agent55]
     paths:
-      - problems/forest-quiver-zeta-residues/sims/four_tie_core55.py
-      - .github/workflows/agent55-four-tie-core.yml
-
+      - 'problems/forest-quiver-zeta-residues/sims/four_tie_*55.*'
+      - '.github/workflows/agent55-four-tie-core.yml'
 permissions:
   contents: read
-
 jobs:
-  four-tie-core:
+  certificates:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - name: Check out pushed revision
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Exact intermediate-field subset enumeration
-        run: python3 problems/forest-quiver-zeta-residues/sims/four_tie_core55.py
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libgmp-dev
+      - working-directory: problems/forest-quiver-zeta-residues
+        run: |
+          python3 sims/four_tie_core55.py
+          g++ -O3 -std=c++17 -fopenmp sims/four_tie_upper55.cpp -lgmpxx -lgmp -o /tmp/four55
+          OMP_NUM_THREADS=4 /tmp/four55
+          OMP_NUM_THREADS=4 /tmp/four55 --mass
