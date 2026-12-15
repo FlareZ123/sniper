@@ -26,7 +26,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Replay nine exact prime-degree orbit obstructions
-        run: python3 problems/two-edge-orbit-connectivity/sims/check_prime_orbit_cuts_agent43.py
+        run: |
+          set -euo pipefail
+          python3 problems/two-edge-orbit-connectivity/sims/check_prime_orbit_cuts_agent43.py | tee "$RUNNER_TEMP/prime-orbit-cuts-replay.txt"
       - name: Install pinned official Lean distribution
         run: |
           set -euo pipefail
