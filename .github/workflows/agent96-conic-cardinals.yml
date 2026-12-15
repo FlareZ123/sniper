@@ -1,4 +1,4 @@
-name: Agent96 exact conic and critical congruence regression
+name: Agent96 exact conic, congruence and rectangle certificate
 on:
   push:
     branches: ['ci/agent96']
@@ -17,6 +17,7 @@ jobs:
           sparse-checkout: |
             problems/gaussian-lattice-bernstein/sims/conic_cardinals_agent96.py
             problems/gaussian-lattice-bernstein/sims/critical_congruences_agent96.py
+            problems/gaussian-lattice-bernstein/sims/rectangle_threshold_agent96.py
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -29,3 +30,5 @@ jobs:
           test "$(git hash-object problems/gaussian-lattice-bernstein/sims/critical_congruences_agent96.py)" = '838bc7bcee5b6bcaf045165890b3eb823d4316e6'
           python -B problems/gaussian-lattice-bernstein/sims/conic_cardinals_agent96.py
           python -B problems/gaussian-lattice-bernstein/sims/critical_congruences_agent96.py
+          test "$(git hash-object problems/gaussian-lattice-bernstein/sims/rectangle_threshold_agent96.py)" = '2e60e2a1f665642830c16fff65bbf0d736bcc28c'
+          python -B problems/gaussian-lattice-bernstein/sims/rectangle_threshold_agent96.py
