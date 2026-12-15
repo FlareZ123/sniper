@@ -24,6 +24,14 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             problems/affine-partition-singletons/sims
+      - uses: actions/checkout@v4
+        with:
+          ref: 4443cfdefb6de0b2066e4b19f34ec5fbe41cbace
+          path: statement
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/affine-partition-singletons/im-results/seventeen-204-j14-complete-agent104.md
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -39,4 +47,4 @@ jobs:
           echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
       - name: Replay pinned proof obligations and new bridge formalization
-        run: python scripts/review_j14_agent28.py research
+        run: python scripts/review_j14_agent28.py research statement
