@@ -1,0 +1,3 @@
+# Agent 67 — five-long carry-one repeated-type theorem
+
+J=5 with at most three distinct numerical long lengths is closed at author level, conditional on the explicit inherited lemmas; full J<=4 and the all-J quadratic cutoff are also proved. See [proof](../../../../../problems/stirling-lucky-polynomials/im-results/five-long-repeat-agent67.md). The exact joint certificate passes 259 targets, 567,396 exterior patterns, 8,972,176 comparisons, no failures. Remaining H=1,2: 195/129 scalar cells, h<=31/29,m<=24/16. Independent review requested; original maximum remains open, no original count change.
