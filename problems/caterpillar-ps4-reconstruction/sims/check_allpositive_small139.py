@@ -268,6 +268,7 @@ for level in (4,5,6):
 for t,tp,swap in res:
     for v in (t,tp):
         assert v[2]==2 and all(v[i]==0 or v[i]>=4 for i in (0,4)) and all(v[i]==0 or v[i]>=5 for i in (1,3)),(t,tp,swap)
+a,b,c,d,e=syms  # restore the symbolic counts after the type loops
 X=a+e;Y=b+d;H=X+c;S=H+Y;P=a*e;Q=b*d;T=a*d+b*e
 r10base=H*(H-1)/2+H*Y+Y*(Y-1)*(Y-2)/6+2*Y
 f11base=(-4*P-2*Q+2*T+7*X**2/2+5*X*Y+5*X*c+33*X/2+Y**3/3+9*Y**2/2+6*Y*c+79*Y/6+4*c*c+18*c+12)
