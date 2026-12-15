@@ -41,6 +41,30 @@ void build(){
  cerr<<"states="<<es.size()<<" arcs="<<arcs<<"\n";
  assert(es.size()==4032&&arcs==297360);
 }
+// Regression control: the known 22-link near-witness has 22 rich links,
+// valid exact transitions, and misses precisely (2,0,0),(2,3,0).
+void validate_near_witness(){
+ vector<V> v={{0,3,1},{0,-1,1},{3,5,1},{3,0,1},{3,0,3},
+ {0,0,3},{3,3,0},{3,0,0},{0,3,3},{3,3,3},{0,-6,0},
+ {0,4,0},{3,1,3},{0,1,3},{1,3,0},{1,-1,0},{4,2,3},
+ {-1,2,3},{3,2,-1},{0,-1,2},{0,3,2},{4,3,2},{1,0,2}};
+ vector<int> path;U cover=0;
+ for(int i=0;i<22;i++){
+  V seg=sub(v[i+1],v[i]);int n=gcd(gcd(abs(seg[0]),abs(seg[1])),abs(seg[2]));
+  V dir=seg;for(int&x:dir)x/=n;
+  vector<pair<int,int>> pts;
+  for(int p=0;p<64;p++){
+   V diff=sub(grid[p],v[i]);if(cr(diff,dir)!=V{0,0,0})continue;
+   int t=0;for(int k=0;k<3;k++)if(dir[k]){assert(diff[k]%dir[k]==0);t=diff[k]/dir[k];break;}
+   if(t>=0&&t<=n&&add(v[i],dir,t)==grid[p])pts.push_back({t,p});
+  }
+  sort(pts.begin(),pts.end());assert(pts.size()>=2);
+  int e=id[pts.front().second][pts.back().second];path.push_back(e);cover|=es[e].mask;
+ }
+ for(int i=0;i<21;i++)assert(find(adj[path[i]].begin(),adj[path[i]].end(),path[i+1])!=adj[path[i]].end());
+ assert(cover==(~U(0)^((U(1)<<32)|(U(1)<<44))));
+ cerr<<"known 22-link near-witness transition regression PASS (62/64)\\n";
+}
 bool canonical(int e){
  auto a=es[e];V s={0,1,2};
  do{for(int r=0;r<8;r++){
@@ -98,7 +122,7 @@ bool dfs(int k,int e){
  return false;
 }
 int main(){
- build();seen.resize(es.size());t0=chrono::steady_clock::now();int count=0;
+ build();validate_near_witness();seen.resize(es.size());t0=chrono::steady_clock::now();int count=0;
  for(int e=0;e<(int)es.size();e++)if(pc(es[e].mask)>=2&&canonical(e)){
   long long n=nodes;cov[1]=es[e].mask;delta[1]=pc(cov[1])-3;
   trace[1]=e;crossed[1][1]=0;
