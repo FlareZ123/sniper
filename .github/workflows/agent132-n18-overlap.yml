@@ -1,0 +1,78 @@
+name: Agent132 n18 overlapping product
+on:
+  push:
+    branches:
+      - ci/agent132
+    paths:
+      - '.github/workflows/agent132-n18-overlap.yml'
+      - 'problems/metered-permutation-invariance/sims/overlap_product132.cpp'
+      - 'problems/metered-permutation-invariance/sims/check_overlap132.py'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/overlap_product132.cpp
+          sparse-checkout-cone-mode: false
+      - name: Exhaustive literal common-completion, directed fit and prefix oracle
+        shell: bash
+        run: |
+          set -euxo pipefail
+          g++ -O3 -std=c++17 -fopenmp problems/metered-permutation-invariance/sims/overlap_product132.cpp -o /tmp/overlap132
+          /tmp/overlap132 --oracle
+  count:
+    needs: oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - meter: 10
+            sign: 1
+            label: lower
+            prefix_from: 14
+          - meter: 11
+            sign: -1
+            label: upper
+            prefix_from: 13
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/overlap_product132.cpp
+          sparse-checkout-cone-mode: false
+      - name: Exact signed overlap board
+        shell: bash
+        run: |
+          set -euxo pipefail
+          g++ -O3 -std=c++17 -march=native -fopenmp problems/metered-permutation-invariance/sims/overlap_product132.cpp -o /tmp/overlap132
+          /tmp/overlap132 18 ${{ matrix.meter }} 8 2 1 2 1 ${{ matrix.sign }} 34 1048576 1048576 ${{ matrix.prefix_from }} 2 4 | tee ${{ matrix.label }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: overlap-${{ matrix.label }}
+          path: ${{ matrix.label }}.log
+  gate:
+    needs: count
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/check_overlap132.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: overlap-*
+          merge-multiple: true
+      - run: python3 problems/metered-permutation-invariance/sims/check_overlap132.py lower.log upper.log
