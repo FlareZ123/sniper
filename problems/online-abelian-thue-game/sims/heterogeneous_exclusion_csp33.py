@@ -148,6 +148,19 @@ def uniform_cover(w,q,h):
             if survive(rr[i],P,h): out|=1<<g
     return out
 
+def uniform_failure_profile(w,q,h):
+    full=(1<<q)-1; rows=[]
+    for F in range(1,full):
+        if not any(F>>c&1 for c in w): continue
+        rr,rg=runs(w,F); P=full^F
+        cuts=cut_constraints(w,F,rg,h)
+        if cuts:
+            rows.append((F,'margin',len(cuts)))
+        else:
+            failed=[i for i,r in enumerate(rr) if not survive(r,P,h-1)]
+            rows.append((F,'local',failed))
+    return tuple(rows)
+
 def brute_exists(w,q,F,h,gap):
     rr,rg=runs(w,F); A=((1<<q)-1)&~F; selected=rg[gap]
     choices=[]
@@ -216,6 +229,10 @@ def verify():
 
     w=tuple(map(int,'142123134102')); q=5; h=2
     assert safe(w) and uniform_cover(w,q,h)==0
+    profile=uniform_failure_profile(w,q,h)
+    assert len(profile)==30
+    assert sum(reason=='margin' for _,reason,_ in profile)==28
+    assert [(F,detail) for F,reason,detail in profile if reason=='local']==[(1,[0]),(30,[10])]
     for g in (0,9,12):
         cert=None
         for F in range(1,(1<<q)-1):
@@ -229,7 +246,7 @@ def verify():
                   12:(14,(17,17,1,1,1,1,1,17,17,17))}
         assert (F,P)==expected[g],(g,F,P)
         assert not reachable(w,F,P,h)
-    print('PASS new q=5, h=2 strictness witness 142123134102: uniform cover 0/13 gaps; heterogeneous cover at gaps 0,9,12')
+    print('PASS 142123134102: uniform cover 0/13 gaps; 28 F have a repairable <=2 cut, F=1/30 fail local horizon; heterogeneous gaps 0,9,12')
 
 
 if __name__=='__main__': verify()
