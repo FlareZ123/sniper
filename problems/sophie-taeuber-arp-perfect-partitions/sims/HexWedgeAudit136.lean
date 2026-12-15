@@ -14,24 +14,24 @@ def auditConstant : Poly := fun k => if k = 0 then 3 else 0
 
 theorem auditLinear_supported : Supported auditLinear 1 := by
   intro k hk
-  simp [auditLinear]
-  omega
+  have h : k ≠ 1 := by omega
+  simp [auditLinear, h]
 
 theorem auditLinear_nonzero : auditLinear 1 ≠ 0 := by
   simp [auditLinear]
 
 theorem auditQuadratic_supported : Supported auditQuadratic 2 := by
   intro k hk
-  simp [auditQuadratic]
-  omega
+  have h : k ≠ 2 := by omega
+  simp [auditQuadratic, h]
 
 theorem auditQuadratic_nonzero : auditQuadratic 2 ≠ 0 := by
   simp [auditQuadratic]
 
 theorem auditConstant_supported : Supported auditConstant 0 := by
   intro k hk
-  simp [auditConstant]
-  omega
+  have h : k ≠ 0 := by omega
+  simp [auditConstant, h]
 
 theorem audit_cap_without_internal_rows :
     ∃ k, 1 < k ∧ capPoly auditLinear [] k ≠ 0 := by
