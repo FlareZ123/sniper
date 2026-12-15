@@ -44,3 +44,5 @@ jobs:
       - name: Kernel-check arithmetic lemmas with no sorry
         run: |
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/finite-induced-saturation-flip/sims/agent96-review/RegularSaturation51.lean
+    - name: Check multipartite code-bound arithmetic
+      run: python3 problems/finite-induced-saturation-flip/sims/agent96-review/ktt_code_bound_agent96.py
