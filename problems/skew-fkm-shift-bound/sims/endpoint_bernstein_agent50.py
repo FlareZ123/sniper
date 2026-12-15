@@ -1,0 +1,126 @@
+"""Exact endpoint-Mobius coefficient and derivative-cone checks.
+Requires sympy==1.14.0. All decisive comparisons are rational.
+"""
+from fractions import Fraction as Q
+from itertools import product, permutations
+from math import factorial
+import sympy as sp
+
+def rising(x, n):
+    return sp.prod(x + j for j in range(n))
+
+def falling(x, n):
+    return sp.prod(x - j for j in range(n))
+
+def det4(M):
+    return sum((-1)**sum(p[i] > p[j] for i in range(4) for j in range(i+1, 4)) *
+               sp.prod(M[i][p[i]] for i in range(4)) for p in permutations(range(4)))
+
+def cleared(d, m):
+    u = sp.Symbol("u")
+    x = sp.Poly(u + m, u, domain=sp.QQ)
+    U = x - m
+    X, Z = falling(U, d), falling(U, 2*d)
+    Yd, WoverY = rising(U + 1, d), rising(U + d + 1, d)
+    mid, bot = rising(m + 1, d + 1), rising(m - d, d + 1)
+    hi, lo = rising(m + 1, 2*d + 3), rising(m - 2*d - 2, 2*d + 3)
+    p = X * (x + 1).mul_ground(sp.Rational(1, mid))
+    pc = p * (x + 2).mul_ground(sp.Rational(1, m + d + 2))
+    z = Z * rising(x + 1, 3).mul_ground(sp.Rational(1, hi))
+    r1, r2 = x * Yd, (x - 1) * x * Yd
+    r3 = rising(x - 2, 3) * Yd * WoverY
+    a = (x + 1).mul_ground(sp.Rational(1, m + 1))
+    M = [[sp.Poly(1, u, domain=sp.QQ), p, pc, z],
+         [sp.Poly(bot, u, domain=sp.QQ), r1, r1*a, r1*pc],
+         [sp.Poly(bot*(m-d-1), u, domain=sp.QQ), m*(x-1)*Yd, r2, r2*p],
+         [sp.Poly(lo, u, domain=sp.QQ), bot*(m-d-1)*(x-2)*WoverY,
+          bot*(x-2)*(x-1)*WoverY, r3]]
+    return det4(M), r1*r2*r3
+
+def mul_linear(coeffs, a, b):
+    out = [Q(0)] * (len(coeffs) + 1)
+    for k, x in enumerate(coeffs):
+        out[k] += a * x
+        out[k + 1] += b * x
+    return out
+
+def endpoint_coefficients(C, shifts):
+    coeffs = [Q(1)]
+    for s in shifts:
+        assert 0 <= s <= C
+        coeffs = mul_linear(coeffs, Q(C + 1 - s), Q(C - s))
+    return coeffs
+
+def check_word_identity():
+    cases = 0
+    for C in range(1, 5):
+        for n in (2, 4, 6):
+            for shifts in product(range(C + 1), repeat=n):
+                coeffs = endpoint_coefficients(C, shifts)
+                assert all(x >= 0 for x in coeffs)
+                for z in (Q(0), Q(1, 3), Q(2), Q(7, 5)):
+                    lhs = (1 + z) ** n
+                    for s in shifts:
+                        lhs *= Q(s - C - 1) + z / (1 + z)
+                    rhs = sum(x * z**k for k, x in enumerate(coeffs))
+                    assert lhs == rhs
+                cases += 1
+    print(f"endpoint Mobius word identity and nonnegative coefficients: PASS ({cases} words)")
+
+def log_derivative_hierarchy(d, m, at, max_order):
+    u = sp.Symbol("u")
+    P, R = cleared(d, m)
+    v = sp.Rational(at.numerator, at.denominator)
+    pv = P.eval(v)
+    assert pv != 0 and R.eval(v) != 0
+    qP = [sp.Integer(1)] + [sp.diff(P.as_expr(), u, k).subs(u, v) / pv
+                             for k in range(1, min(P.degree(), max_order) + 1)]
+    qP += [sp.Integer(0)] * (max_order + 1 - len(qP))
+    logP = []
+    for k in range(1, max_order + 1):
+        value = qP[k]
+        for j in range(1, k):
+            value -= sp.binomial(k - 1, j - 1) * logP[j - 1] * qP[k - j]
+        logP.append(value)
+    roots = [(m, 2), (m - 1, 1), (m - 2, 1), (m - 3, 1), (m - 4, 1)]
+    roots += [(j, 3) for j in range(1, d + 1)]
+    roots += [(j, 1) for j in range(d + 1, 2 * d + 1)]
+    logR = [(-1)**(k - 1) * factorial(k - 1) *
+            sum(mult / (v + root)**k for root, mult in roots)
+            for k in range(1, max_order + 1)]
+    logCentral4 = [4 * (-1)**(k - 1) * factorial(k - 1) *
+                   sum(1 / (v + h)**k for h in range(1, m + 1))
+                   for k in range(1, max_order + 1)]
+    logOmega = [logCentral4[k - 1] + logP[k - 1] - logR[k - 1]
+                for k in range(1, max_order + 1)]
+    derivatives = [sp.Integer(1)]
+    for r in range(1, max_order + 1):
+        derivatives.append(sum(sp.binomial(r - 1, k - 1) * logOmega[k - 1] *
+                               derivatives[r - k] for k in range(1, r + 1)))
+    return derivatives
+
+def check_derivative_cone():
+    d, m, N = 9, 145, 580
+    u = Q(21, 20)
+    vals = log_derivative_hierarchy(d, m, u, 10)
+    lower = sp.Rational(N, 1) / (sp.Rational(u.numerator, u.denominator) + m)
+    assert vals[1] < lower
+    print("cap 146 excluded by the r=1 member of the exact cone hierarchy: PASS")
+    u = Q(41, 20)
+    vals = log_derivative_hierarchy(d, m, u, 10)
+    x = sp.Rational(u.numerator, u.denominator)
+    for r in range(1, 11):
+        falling_n = sp.prod(N - j for j in range(r))
+        lo = falling_n / (x + m) ** r
+        hi = falling_n / (x + m - 147) ** r
+        assert lo <= vals[r] <= hi, ("absolute", r)
+    for r in range(0, 10):
+        lo = sp.Rational(N - r, 1) / (x + m)
+        hi = sp.Rational(N - r, 1) / (x + m - 147)
+        ratio = vals[r + 1] / vals[r]
+        assert lo <= ratio <= hi, ("successive", r)
+    print("cap 147 exact derivative and successive-derivative envelopes r<=10: PASS")
+
+if __name__ == "__main__":
+    check_word_identity()
+    check_derivative_cone()
