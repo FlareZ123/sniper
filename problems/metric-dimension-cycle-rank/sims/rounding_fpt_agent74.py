@@ -167,8 +167,10 @@ def self_test():
    cot0=edge_set-tree0
    for gate in range(n0):
     if gate==root:continue
-    ds0,cs0,_=build_csp(graph,root,gate,cot0);sol0=solve(ds0,cs0)
+    ds0,cs0,(hh0,dist0,_)=build_csp(graph,root,gate,cot0);sol0=solve(ds0,cs0)
     assert sol0 is not None and resolving(graph,root,gate,cot0,sol0)
+    min_fb_holes=[min(comp,key=lambda v:dist0[gate][v]-hh0[v]) for comp in ds0]
+    assert resolving(graph,root,gate,cot0,min_fb_holes)
     checked_pairs+=1
  assert checked_pairs==2628
  for k in (2,3,4,8,16,32,64):
@@ -200,7 +202,7 @@ def self_test():
   brute=[a for a in product(*ds) if not any(all(a[i]==v for i,v in q.items()) for q in cs)]
   assert set(solve(ds,cs,True))==set(brute)
  print("PASS: A61 graph-level CSP: 192 assignments, 16 clauses, 7 DRSs")
- print("PASS: all 2628 BFS-root/gate pairs on k=2,3,4 family members")
+ print("PASS: all 2628 BFS-root/gate pairs; min-F_b omission rule also resolves all")
  print("PASS: A61 parallel-ear family k=2,3,4,8,16,32,64")
  print("PASS: all component-edge compositions through c=18")
  print("PASS: 1000 deterministic random CSP comparisons")
