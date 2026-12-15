@@ -1,0 +1,27 @@
+name: Agent146 p17 complete B4 exclusion
+on:
+  push:
+    branches: [ci/agent146]
+    paths:
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/Scalar25Agent146.cpp'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/QuotientB4Agent146.cpp'
+      - '.github/workflows/agent146-b4-frontier.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/sun-rank-two-lifted-zero-sums/sims/Scalar25Agent146.cpp
+            problems/sun-rank-two-lifted-zero-sums/sims/QuotientB4Agent146.cpp
+          sparse-checkout-cone-mode: false
+      - run: |
+          set -eux
+          g++ -O3 -std=c++17 problems/sun-rank-two-lifted-zero-sums/sims/Scalar25Agent146.cpp -o /tmp/scalar25
+          /tmp/scalar25
+          g++ -O3 -std=c++17 problems/sun-rank-two-lifted-zero-sums/sims/QuotientB4Agent146.cpp -o /tmp/hist4
+          /tmp/hist4
