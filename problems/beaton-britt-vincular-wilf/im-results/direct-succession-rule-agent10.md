@@ -46,6 +46,22 @@ For a legal slot \(s<b(\pi)\), every old prepattern ending at or after \(b(\pi)\
 
 This gives a direct, complete generating tree for the permutation class, with an unbounded descent-word label. It does **not** reproduce the Callan-tree rule \(\Omega_T\): for \(\pi=123\), ordinary maximum insertion has four children, whereas the tree-transport rule in the paper has seven. Thus the compact/Callan-tree-compatible direct rule remains open. The C++ audit checks the active-slot and child-label formulas exhaustively for every avoider through \(n=8\); the proof above is the all-\(n\) argument.
 
+## Exponential lower bound on max-insertion label complexity
+
+The descent word is not merely an artifact of the construction. For each \(D\subseteq[n-1]\), cut the positions \(1,\ldots,n\) between \(d\) and \(d+1\) exactly when \(d\notin D\). Assign consecutive value intervals to the resulting blocks in increasing order from left to right, and list each block in decreasing order. The resulting layered permutation \(\pi_D\) has descent set exactly \(D\). Every ascent is at a block boundary, and every later entry is larger than every entry in the preceding block; hence no later entry is smaller than the lower member of an ascent. Thus \(\pi_D\) avoids 23-1-4 and \(b(\pi_D)=n+1\).
+
+For each maximum-insertion slot \(s=0,\ldots,n\), the child bound is
+\[
+b(\pi_D^{(s)})=
+\begin{cases}
+s+2,&s\in D,\\
+n+2,&s\notin D.
+\end{cases}
+\]
+The multiset of child bounds therefore recovers \(D\) exactly. Consequently, in any deterministic generating tree based on maximum insertion whose parent label determines its multiset of child labels (and whose child label determines its own offspring count), the \(2^{n-1}\) layered parents \(\pi_D\) must all have distinct labels: otherwise they would have the same child-label multiset and hence the same multiset of child bounds, forcing their descent sets to agree. **No fixed finite label alphabet can describe this maximum-insertion generating tree.** The state \((b,D)\) is an explicit unbounded-word rule; exponential label growth is unavoidable for this parent relation.
+
+The C++ audit constructs every \(\pi_D\) through \(n=8\) and checks that all \(2^{n-1}\) child-bound profiles are distinct, in addition to checking the all-\(n\) formulas on every avoider through \(n=8\). This computational check corroborates, but does not replace, the proof above.
+
 ## A precise obstruction to using F alone
 
 **Scope warning.** The source's indirect successor relation is defined by first computing \(T=\Psi(P)\), applying the Callan-tree rule \(\Omega_T\), and mapping each resulting tree back with \(\Lambda\) (Section 6.1). Those are not the standard maximum-insertion children tested here: for example, the paper lists seven tree-transport successors of 123, whereas ordinary insertion of 4 has only four slots. The finite witness below therefore rules out only the tempting F-only maximum-insertion model. It neither contradicts the paper's tree-transport construction nor rules out a direct rule for that different successor relation.
