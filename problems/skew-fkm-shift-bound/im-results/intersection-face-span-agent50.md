@@ -43,7 +43,7 @@ Then (Ale c). Every (a_i>A) must also exceed (c), by maximality, so feasibility 
 
 As (A) increases, (B(A)) is nonincreasing. A candidate with the same (B) as an earlier feasible candidate is dominated by that earlier one; a strict decrease in (B) gives an incomparable Pareto pair. Hence sorting the distinct (a_i), computing suffix maxima of (b_i), retaining feasible candidates, and deleting repeated (B)-values gives (mathcal P) in (O(mlog m)) time and (O(m)) space. This replaces the exponential DNF compiler while preserving its exact output.
 
-The Python regression retains the exponential compiler as a small-instance oracle and compares it with the suffix-max algorithm on all 24,157 exhaustive collections and 22,500 seeded collections; it also exercises a 10,000-constraint input. The large case returns a two-pair frontier without enumerating assignments.
+The Python regression retains the exponential compiler as a small-instance oracle and compares it with the suffix-max algorithm on all 24,157 exhaustive nontrivial N=7 collections, 9,139 exhaustive general N=4 collections (including trivial/duplicate faces), and 22,500 seeded collections; it also exercises a 10,000-constraint input. The large case returns a two-pair frontier without enumerating assignments.
 
 ## Proof
 
