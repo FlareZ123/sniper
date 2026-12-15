@@ -1,0 +1,50 @@
+name: Agent30 compact monotone-tree certificates
+on:
+  push:
+    branches:
+      - ci/agent30
+    paths:
+      - 'problems/monotone-binary-tree-hypercube/sims/embedding30.cpp'
+      - '.github/workflows/agent30-monotone-tree.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/monotone-binary-tree-hypercube/sims/embedding30.cpp
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Compile and check fixed-rank/tail-index generator
+        run: |
+          test "$(git hash-object problems/monotone-binary-tree-hypercube/sims/embedding30.cpp)" = f973487474050ed7a56f547dd948de7e9af20e4c
+          g++ -O3 -march=native -std=c++17 -Wall -Wextra -Werror problems/monotone-binary-tree-hypercube/sims/embedding30.cpp -o /tmp/embedding30
+          /tmp/embedding30 8 5 30 4 1 1
+      - name: Exact lower bounds for heights 20 through 24
+        run: |
+          python - <<'PY'
+          from math import comb
+          def tail(n,d):
+              return sum(comb(n,k) for k in range(d,n+1))
+          for d,n in [(20,27),(21,29),(22,30),(23,31),(24,33)]:
+              assert tail(n-1,d)-tail(n-3,d)<2**d
+              assert tail(n,d)-tail(n-2,d)>=2**d
+              print("LOWER",d,n)
+          PY
+      - name: Construct and verify full masks (deterministic seeds)
+        run: |
+          set -o pipefail
+          for spec in "27 20 30 10 1 1" "29 21 30 10 0 0" "30 22 30 10 0 0" "31 23 30 10 0 0" "33 24 30 10 0 0"; do
+            read -ra a <<< "$spec"
+            echo "CASE $spec"
+            # Failure or timeout is an unsuccessful search, never a lower-bound proof.
+            if timeout 240 /tmp/embedding30 "${a[@]}"; then
+              echo "CERTIFIED $spec"
+            else
+              echo "SEARCH_UNSUCCESSFUL $spec"
+            fi
+          done
