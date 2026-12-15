@@ -1,16 +1,10 @@
-# Uniform Thue–Mahler reduction for the odd binary-cubic residual
+# Uniform Thue–Mahler reduction conditional on binary cubic-plus-linear structure
 
 **Status:** a rigorous arithmetic lemma for the residual two-form factor, conditional on verifying that the whole factor has the required two-form structure and rank two on the variables being counted. If those hypotheses hold, the local fixed-\(\rho\) cubic point-count loss can be removed. This is not yet a globally verified solution of Awan Q1.
 
 ## 1. Structural input from the existing investigation
 
-For odd \(n\), the centered symbolic-lifting result in \`im-results/centered-kernel-agent123.md\` identifies a cubic factor whose centered total-degree pieces are cubic and linear. The residual branch in \`im-results/ear-curvature-agent50.md\` says the **whole factor** depends on at most two real linear forms. Since the factor has rational coefficients, its essential linear space has a rational basis. In the rank-two case, write the factor in its two quotient coordinates as
-\[
-f(x)=F(L_1(x),L_2(x))+L(L_1(x),L_2(x)),
-\]
-where \(F\) is a homogeneous binary cubic and \(L\) is homogeneous linear. The argument below only needs \(L\ne0\); the additional proportionality \(L\parallel S_1\) from the symbolic-lifting analysis is not needed for the arithmetic lemma itself.
-
-If \(F\) is reducible over \(\mathbb Q\), it has a rational linear factor and belongs to the already separated rational-divisor branch. If \(F\) is irreducible and \(L=0\), then \(F(X,Y)=0\) has only the zero rational pair, so the quotient count is trivial. The nontrivial case is \(F\) irreducible and \(L\ne0\).
+The structural reduction needed here is **not yet established for odd n**. In [A123](centered-kernel-agent123.md), Theorem B assumes even n. Its separate odd-n paragraph gives only a necessary condition on the lowest-total-degree linear piece of a coprime-leading odd-degree factor; it does not show that the full factor has only total-degree 3 and 1 pieces. The parity of the centered polynomial P(T,z) does not repair this: the level polynomial P(T,z)-D is not odd under (T,z)->(-T,-z) when D is nonzero. A50's residual branch supplies a two-form cylinder, but that alone does not remove possible quadratic/constant terms in the two quotient coordinates. Therefore the representation below is an **additional hypothesis** for odd n, not a consequence currently proved by A123/A50. The arithmetic lemma remains valid whenever this exact shape is independently established.
 
 **Variable-scope condition.** The two-form assertion must apply to the whole factor, not merely its leading cubic, and the two forms' linear parts must remain independent on the variables being counted. If an auxiliary threshold \(T\) is fixed, the quotient coordinates \(X=L_1(T_0,z)\), \(Y=L_2(T_0,z)\) are affine in \(z\). This is harmless: in \((X,Y)\) the equation is still the same binary cubic-plus-linear equation, and clearing denominators puts the image of integer \(z\) inside an affine sublattice of \(\mathbb Z^2\). But if the two \(z\)-linear parts become dependent after fixing \(T\), the rank-two fiber bound does not follow; that branch needs separate treatment.
 

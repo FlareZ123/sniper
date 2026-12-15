@@ -48,9 +48,11 @@ This rank condition is essential. A two-form description in a space that include
 
 The arithmetic lemma applies to an irreducible binary homogeneous F of degree at least three plus a nonzero binary linear form. If F is reducible over Q in degree three, it has a rational linear factor and belongs to the separately treated rational-divisor branch. If the linear term vanishes, irreducibility leaves only the origin in the quotient.
 
-This audit verifies the uniform theorem, the divisibility reduction, and polynomial coefficient-height control. It does not silently promote every odd-n residual to this form. In particular, the symbolic lifting in A123 is stated for coprime leading factors; shared-leading multiplicity must be checked separately. A50's geometric cylinder statement supplies a two-dimensional essential space in its residual case, but the exact centered cubic-plus-linear form and its applicability to each shared-leading branch must be matched before replacing rho by epsilon globally.
+This audit verifies the uniform theorem, the divisibility reduction, and polynomial coefficient-height control. It does not establish that an odd-n residual factor has the required cubic-plus-linear shape. A123's Theorem B assumes even n; its odd-n paragraph gives only a necessary condition on the lowest-total-degree linear piece of a coprime-leading factor. It does not prove that the entire factor has only total-degree 3 and 1 terms. Also, P(T,z)-D is not odd under simultaneous sign reversal when D!=0, so parity alone cannot supply that missing step. A50's geometric cylinder gives a two-form essential space, but not the missing lower-degree shape. Shared-leading multiplicity requires separate treatment as well.
 
-For the coprime-leading odd-n cubic branch satisfying these hypotheses, A138's high-V cubic loss can be replaced by epsilon. Its exponent becomes
+A direct audit of A138 also identifies a separate bookkeeping obligation: besides the generic >=3-minimum local factor estimate O(h^epsilon X^(2n-2+rho) and its derived high-/low-V terms, A138 separately states that the A23/A123 <=2-minimum contribution has loss at most rho. This note does not prove that the latter contribution is covered by the same binary-cubic-plus-linear factor. A138 §6 also uses rho in A42's even-n top-scale argument, outside the odd-n Thue branch. These terms must remain in the global maximum until separately improved; a global rho-to-epsilon substitution is not justified by this lemma alone.
+
+If an independent argument establishes the exact shape and rank-two hypotheses for a coprime-leading odd-n cubic branch, A138's generic >=3-minimum high-V cubic loss can be replaced by epsilon. Its exponent would become
 
     2n-4 + epsilon + (7-n-2epsilon) alpha.
 
