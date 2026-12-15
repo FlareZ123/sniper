@@ -9,6 +9,7 @@ on:
       - problems/gaussian-visibility-gradient-law/sims/GaussianVisibility48.lean
       - problems/gaussian-visibility-gradient-law/sims/TwoTimeBlocker48.lean
       - problems/gaussian-visibility-gradient-law/im-results/independent-scalar-review-agent48.md
+      - problems/gaussian-visibility-gradient-law/im-results/isotropic-mixing-counterexample-agent48.md
       - .github/workflows/agent48-gaussian-visibility-review.yml
 
 permissions:
