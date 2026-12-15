@@ -24,36 +24,14 @@ Indeed, with X=V\\S, A={x in X:c->x->b}, and C={x in X:b->x->a}, the no-slide as
 
 Applying the lemma to the reversed tournament gives the incoming analogue: if neither extreme has a legal incoming slide, then d+(a)+d+(c)>=n-1, and equality forces d+(a)>=d+(b)+1. Thus a transitive triple with no incoming or outgoing moves from either extreme would have d+(a)>d+(b)>d+(c) and d+(a)+d+(c)=n-1. In a regular tournament this is impossible, recovering positive in- and out-degree at every state.
 
-## Theorem (extreme-token escape)
+## Corollary (extreme-token escape in regular tournaments)
 
-Let T be a regular tournament of order 2m+1>=5, and let S={a,b,c} be transitive in the order a->b->c with a->c. Then at least one of the following exists:
+Let T be regular of order 2m+1>=5, and let S={a,b,c} be transitive in the order a->b->c with a->c. Then at least one of the following exists:
 
-- a vertex x outside S with a->x such that {x,b,c} is transitive; or
-- a vertex x outside S with c->x such that {a,b,x} is transitive.
+- x outside S with a->x such that {x,b,c} is transitive; or
+- x outside S with c->x such that {a,b,x} is transitive.
 
-In particular, every vertex of R_3(T) has positive outdegree. Applying the theorem to the reversed regular tournament shows that every vertex of R_3(T) also has positive indegree.
-
-## Proof
-
-Suppose, for a contradiction, that neither extreme token can move. Put X=V(T)\\S and define
-```
-A = {x in X : c->x and x->b},
-C = {x in X : b->x and x->a}.
-```
-
-If a->x for x in X, then {x,b,c} cannot be transitive by the supposition. Since b->c, the only cyclic orientation on these three vertices is b->c->x->b. Hence N+(a) intersect X is a subset of A.
-
-Likewise, if c->x, then {a,b,x} must be cyclic. Since a->b, this forces a->b->x->a, so N+(c) intersect X is a subset of C.
-
-The sets A and C are disjoint: A requires x->b, whereas C requires b->x. Regularity and the transitive orientation inside S give
-```
-|N+(a) intersect X| = m-2,
-|N+(c) intersect X| = m,
-|X| = 2m-2.
-```
-Consequently |A|>=m-2 and |C|>=m. Since A and C are disjoint subsets of X, equality is forced throughout: A union C=X, |C|=m, and C=N+(c) intersect X.
-
-But every x in C satisfies b->x by definition of C. Thus b has at least m out-neighbors outside S, in addition to its out-neighbor c inside S. This gives d+(b)>=m+1, contradicting regularity d+(b)=m. The contradiction proves the theorem. The reverse-tournament argument gives positive indegree. `QED`
+**Proof.** If neither extreme can slide, the degree-sum lemma gives d+(a)+d+(c)<=n-1. Regularity makes this an equality, and the equality clause forces d+(b)>=d+(c)+1, contradicting d+(b)=d+(c)=m. Apply the same argument to the reversed regular tournament to obtain a legal incoming move at one of the extremes. Thus every vertex of R_3(T) has positive indegree and outdegree. `QED`
 
 ## What this does and does not establish
 
