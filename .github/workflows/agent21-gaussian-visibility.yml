@@ -1,3 +1,4 @@
+# Registered on the default branch so this push-filtered workflow can run on ci/agent21.
 name: Agent21 Gaussian visibility counterexample sanity check
 on:
   push:
