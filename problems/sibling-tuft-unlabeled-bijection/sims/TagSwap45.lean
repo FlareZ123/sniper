@@ -110,3 +110,19 @@ theorem valid_swap_iff_graphCriteria {V : Type u} (adj : V → V → Prop)
       SwapClosed (ClosedNeighborhoodEq adj) (HasUniqueNeighbor adj) tag) := by
   exact valid_swap_iff_swapClosed (ClosedNeighborhoodEq adj)
     (HasUniqueNeighbor adj) (IsolatedBy adj) tag
+
+
+theorem swapClosed_invariant {V : Type u} (sib leaf : V → V → Prop)
+    (isolated : V → Prop) (tag : V → Tag)
+    (hvalid : ValidDecoration sib leaf isolated tag)
+    (hclosed : SwapClosed sib leaf tag) :
+    SwapClosed sib leaf (fun v => Tag.swap (tag v)) := by
+  rcases hvalid with ⟨hi, hsib, hleaf⟩
+  rcases hclosed with ⟨hsibS, hnoLeaf⟩
+  constructor
+  · intro u v huv hne
+    have ht := hsib u v huv hne
+    simpa only [Tag.isS_swap_iff_isT] using ht
+  · intro u v hpair
+    have hnone : tag u = Tag.none := (Tag.swap_none_iff (tag u)).mp hpair.2
+    exact (hnoLeaf u v ⟨hpair.1, hnone⟩).elim
