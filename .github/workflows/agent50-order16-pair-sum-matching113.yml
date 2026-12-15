@@ -1,0 +1,67 @@
+name: Agent50 order-16 pair-sum matching cut (polarity-corrected)
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/matching_support_agent113.py'
+      - '.github/workflows/agent50-order16-pair-sum-matching113.yml'
+permissions:
+  contents: read
+jobs:
+  matching-cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: ci
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 745033e68cc50def49b246640aa5d2eb5f195b07
+          path: repo
+          persist-credentials: false
+          sparse-checkout: |
+            problems/wang-yang-lu-even-blowup-inversion/sims
+      - name: Verify the matching indicator encoding
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile ci/problems/wang-yang-lu-even-blowup-inversion/sims/matching_support_agent113.py
+          python3 ci/problems/wang-yang-lu-even-blowup-inversion/sims/matching_support_agent113.py selftest
+          python3 repo/problems/wang-yang-lu-even-blowup-inversion/sims/verify_matching_support69.py
+      - name: Install CaDiCaL
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libcadical-dev
+      - name: Generate pinned shapes and build corrected matching solver
+        working-directory: repo/problems/wang-yang-lu-even-blowup-inversion/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++20 sharp_core_shapes58.cpp -o shapes
+          ./shapes 16 > shapes16.txt
+          echo '961981f3dede3a4efa432b4ce559002d458889f18c9259f429cfdb48534b7fdf  shapes16.txt' | sha256sum --check
+          python3 "$GITHUB_WORKSPACE/ci/problems/wang-yang-lu-even-blowup-inversion/sims/matching_support_agent113.py" patch --source sharp_core_deletion142.cpp --output "$RUNNER_TEMP/cover_matching.cpp"
+          g++ -O3 -std=c++20 "$RUNNER_TEMP/cover_matching.cpp" -lcadical -lpthread -o cover_matching
+      - name: Run corrected matching-cut shard
+        working-directory: repo/problems/wang-yang-lu-even-blowup-inversion/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./cover_matching shapes16.txt "$SHARD" 8 2841 30 10000000 | tee "$RUNNER_TEMP/matching-shard-${SHARD}.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent50-order16-matching-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/matching-shard-${{ matrix.shard }}.log
+          if-no-files-found: warn
+          retention-days: 7
