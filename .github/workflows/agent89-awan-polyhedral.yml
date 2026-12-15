@@ -1,0 +1,48 @@
+name: Agent89 exact short-scale polyhedral quartic proof
+on:
+  push:
+    branches: [ci/agent89]
+    paths:
+      - '.github/workflows/agent89-awan-polyhedral.yml'
+      - 'problems/awan-sumset-popularity/sims/awan89_polyhedral.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/awan-sumset-popularity/sims/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install LP witness proposal engine
+        run: |
+          set -euxo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Verify pinned engines and compile
+        run: |
+          set -euxo pipefail
+          cd problems/awan-sumset-popularity/sims/
+          test "$(git hash-object top_fan119.py)" = "d6fc0872bf14bd5f840409c860392fe221719103"
+          test "$(git hash-object fast109.py)" = "a16aa74d0ad234d24304ad8b05f2b4390e247526"
+          test "$(git hash-object weighted109.py)" = "821b14cc4970f7e4571519947559bf25d8fe6eb5"
+          test "$(git hash-object rank3_109.cpp)" = "74ac4955ee915c8507d18a5bcc3697ed98caa933"
+          test "$(git hash-object awan89_dual.py)" = "3519fd219e3028147e3bd2ac9f6ab0654c6309a1"
+          test "$(git hash-object awan89_small.py)" = "fe2039a2a08c37d5deb830cb1109afcdad505854"
+          g++ -O3 -std=c++17 rank3_109.cpp -o rank3_109
+      - name: Exact rational dual and finite-field proof
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          set -euxo pipefail
+          python -u problems/awan-sumset-popularity/sims/awan89_polyhedral.py 4 ${{ matrix.shard }}
