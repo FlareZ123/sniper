@@ -1,0 +1,30 @@
+name: Agent 124 ST optimized t=10
+on:
+  push:
+    branches: [ci/agent124]
+    paths:
+      - '.github/workflows/agent124-st-optimized.yml'
+      - 'problems/du-zhan-revised-st-conjecture/sims/SmallOutsideST124Optimized.cpp'
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/du-zhan-revised-st-conjecture/sims/SmallOutsideST124Optimized.cpp -o st124
+      - name: Exact t=10 shard group
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          for ((s=GROUP; s<32; s+=8)); do
+            echo "SHARD $s of 32"
+            ./st124 10 "$s" 32
+          done
