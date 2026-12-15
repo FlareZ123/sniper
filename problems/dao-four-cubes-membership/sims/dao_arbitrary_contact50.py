@@ -53,7 +53,7 @@ def coarse():
                     cost=a[2]+b[2]; key=(d,l,h)
                     lanes[key]=min(lanes.get(key,10**9),cost)
     by_d={d:[(k,v) for k,v in lanes.items() if k[0]==d] for d in range(17)}
-    count=Counter(); triples15=[]; budgets={}
+    count=Counter(); triples15=[]; budgets={}; singular=[]
     for d in range(17):
         for e in range(d,17-d):
             for f in range(e,17-d-e):
@@ -65,6 +65,9 @@ def coarse():
                     cap=2976*8-27*8*m
                     if v+w+z>cap:
                         continue
+                    if sum(x[1] for x in tr)<=18:
+                        singular.append((tr,v+w+z,cap))
+                        assert v+w+z+54*8>cap,(tr,v+w+z,cap)
                     total=d+e+f
                     count[total]+=1
                     assert total>=15,tr
@@ -75,6 +78,8 @@ def coarse():
                             key=x[:2]
                             budgets[key]=max(budgets.get(key,-1),cap-other)
     assert count[15] and count[16]
+    assert len(singular)==1,singular
+    print('Singular coefficient cap 18:',len(singular),'coarse lane before penalty 54; zero afterward')
     print('Coarse:',len(Q),'contact profiles;',len(lanes),'lanes;',dict(sorted(count.items())))
     return triples15,budgets
 
