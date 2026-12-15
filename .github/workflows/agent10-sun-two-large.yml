@@ -1,0 +1,48 @@
+name: Agent10 pinned-edge two-larger-list theorem
+on:
+  push:
+    branches: [ci/agent10]
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/SunTwoLarge10.lean'
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/sun_two_large10.py'
+      - '.github/workflows/agent10-sun-two-large.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wang-sun-circular-restricted-sumsets/sims/SunTwoLarge10.lean
+            problems/wang-sun-circular-restricted-sumsets/sims/sun_two_large10.py
+          sparse-checkout-cone-mode: false
+      - name: Pinned Lean install
+        run: |
+          set -euxo pipefail
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Strict kernel and exact image diagnostics
+        run: |
+          set -euxo pipefail
+          cd problems/wang-sun-circular-restricted-sumsets/sims
+          echo '76cfc9b49031b3ef8a0974ab97c207e302f23d3ad2c32f40c1c9102b5eb3b32c  SunTwoLarge10.lean' | sha256sum -c
+          echo '357fa0995659eceb53ab73abc0387c7c6306c352fca0000a4e644bae8807ba39  sun_two_large10.py' | sha256sum -c
+          cp SunTwoLarge10.lean /tmp/
+          cd /tmp
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -j1 -o SunTwoLarge10.olean SunTwoLarge10.lean | tee sun.log
+          LEAN_PATH=. leanchecker --verbose SunTwoLarge10
+          python3 - <<'PY'
+          import re
+          s=open("sun.log").read()
+          rows=re.findall(r"'SunTwoLarge10\.(\w+)' depends on axioms: \[(.*?)\]",s)
+          expected=set("pair bad_cut_next_good impossible_four_bad opp_zero six_good triple_antidiag triple_not_diagonal five_not_diagonal".split())
+          assert len(rows)==len(expected) and {n for n,_ in rows}==expected, rows
+          for n,a in rows:assert set(x.strip() for x in a.split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"}, (n,a)
+          print("PASS 8 strict axiom audits")
+          PY
+          python3 "$GITHUB_WORKSPACE/problems/wang-sun-circular-restricted-sumsets/sims/sun_two_large10.py"
