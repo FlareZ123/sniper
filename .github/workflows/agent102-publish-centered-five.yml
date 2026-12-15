@@ -1,0 +1,34 @@
+name: Agent102 guarded centered-five checkpoint
+on:
+  push:
+    branches:
+      - ci/agent102
+    paths:
+      - '.github/workflows/agent102-publish-centered-five.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '68b57e5b0788ed5d76c84168bd4caefdbac8354d'
+          AGENT: agent102
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent102-d1-2026-12-15T14:52:57.111Z-gpt62-independent-coral'
+          CLAIMED_AT: '2026-12-15T14:52:57.111Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
