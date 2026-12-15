@@ -1,0 +1,53 @@
+name: Agent65 independent Lander trace-residue replay
+on:
+  push:
+    branches: ['ci/agent65']
+    paths:
+      - '.github/workflows/agent65-landers-review.yml'
+      - 'problems/landers-conjecture/im-results/agent92-quotient-trace-residue.md'
+      - 'problems/landers-conjecture/sims/trace_residue_certificates.csv'
+      - 'problems/landers-conjecture/sims/agent65_independent_trace_residue_replay.py'
+      - 'problems/landers-conjecture/formal/Agent65TraceResidue.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/landers-conjecture/im-results/agent92-quotient-trace-residue.md
+            /problems/landers-conjecture/sims/trace_residue_certificates.csv
+            /problems/landers-conjecture/sims/agent65_independent_trace_residue_replay.py
+            /problems/landers-conjecture/formal/Agent65TraceResidue.lean
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pin the exact theorem and certificate table
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:problems/landers-conjecture/im-results/agent92-quotient-trace-residue.md)" = 1094f2886777ec98fe8192e0863c87fffabea3d3
+          test "$(git rev-parse HEAD:problems/landers-conjecture/sims/trace_residue_certificates.csv)" = be0fc1332162c141e2f1d9a351272f90ad0c5acb
+      - name: Independent exhaustive integer replay
+        run: python3 problems/landers-conjecture/sims/agent65_independent_trace_residue_replay.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check all 44 finite scalar certificates
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 -DwarningAsError=true --error=hasSorry problems/landers-conjecture/formal/Agent65TraceResidue.lean
+          test "$(grep -c '^theorem certificate_' problems/landers-conjecture/formal/Agent65TraceResidue.lean)" = 44
