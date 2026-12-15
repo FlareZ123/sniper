@@ -1,0 +1,42 @@
+name: Agent136 Sokal group 6 exact geometry
+on:
+  push:
+    branches: ['ci/agent136']
+    paths:
+      - '.github/workflows/agent136-sokal-group6.yml'
+      - 'problems/sokal-rogers-ramanujan-exponent/sims/rr_boundary_group6_build136.py'
+      - 'problems/sokal-rogers-ramanujan-exponent/sims/rr_group6_scalar136.py'
+permissions:
+  contents: read
+jobs:
+  geometry:
+    strategy:
+      fail-fast: false
+      matrix:
+        band: ['808:810','810:812','812:814','814:816','816:818','818:820']
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy<3' 'scipy>=1.15,<2'
+      - name: Exact boundary certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=problems/sokal-rogers-ramanujan-exponent
+          export OPENBLAS_NUM_THREADS=1 RR_BOUNDARY_BITS=56
+          python "$D/sims/rr_boundary_group6_build136.py" "$D/sims" "$RUNNER_TEMP/rrb56"
+          export RR_BOUNDARY_EXE="$RUNNER_TEMP/rrb56/check"
+          IFS=: read -r lo hi <<< "${{ matrix.band }}"
+          python "$D/sims/rr_group6_scalar136.py"
+          python "$RUNNER_TEMP/rrb56/quarter_driver.py" 6 "$lo" "$hi" 250
+          python "$D/sims/rr_group6_scalar136.py" "$lo" "$hi"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: group6-${{ strategy.job-index }}
+          path: /tmp/rr_boundary_quarter_6_*.json
+          if-no-files-found: warn
