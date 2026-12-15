@@ -88,22 +88,31 @@ Equivalently, since 2 is invertible modulo 5,
 \end{cases}\pmod5.
 \]
 
-Taking the existing geometric bounds \(D_Q\ge7,C_4(E)\ge5\) for \(q=7\), and \(D_Q\ge11,C_4(E)\ge10\) for \(q=8\), gives stronger integer lower bounds. Here \(D_Q=\sum_{z\in Z}|N_Q(z)|\), so its incidences are distinct non-shore 2-cliques; every cross-shore 4-cycle is a distinct non-shore 4-clique. Hence
+The cross-shore edge count \(e=|E|\) also has a short independent lower bound from the same cycle condition. Sort the 12 degrees on the \(K\)-side as \(d_1\ge\cdots\ge d_{12}\). For each pair of K-vertices, their common Q-neighborhood has size at most the smaller degree, so
 \[
-\sum_{j\text{ even}}m_j\ge D_Q+C_4(E),\qquad
-\sum_{j\text{ even}}j m_j\ge2D_Q+4C_4(E).
+C_4(E)=\sum_{i<j}\binom{|N_Q(k_i)\cap N_Q(k_j)|}{2}
+\le \sum_{j=2}^{12}(j-1)\binom{d_j}{2}.
 \]
-Also \(\sum_{j\text{ odd}}m_j\ge h\), since all mark singletons occur, and every other odd non-shore clique has size at least 3. Combining these raw bounds with the congruence residues gives
+If \(e\le7\), split by \(d_2\): for \(d_2\le1\) the right side is zero; for \(d_2=2\) at most three degrees can be at least 2, giving at most \(1+2=3\); for \(d_2=3\) at most two degrees can be at least 3, giving at most 3; and \(d_2\ge4\) would require at least 8 edges. Thus \(C_4(E)\le3\), so the q=7 bound \(C_4(E)\ge5\) forces \(e\ge8\).
+
+If \(e\le9\), similarly: \(d_2\le1\) gives 0; \(d_2=2\) gives at most \(1+2+3=6\); \(d_2=3\) gives at most \(3+6=9\); \(d_2=4\) gives at most 6 because the remaining degree sum is at most 1; and \(d_2\ge5\) is impossible. Hence \(C_4(E)\le9\), so the q=8 bound \(C_4(E)\ge10\) forces \(e\ge10\).
+
+Now use the existing mark-incidence bounds \(D_Q\ge7\) for q=7 and \(D_Q\ge11\) for q=8. Cross-shore edges, mark-Q incidences, and four-cycles give pairwise distinct non-shore cliques of sizes 2, 2, and 4, respectively. Therefore
+\[
+\sum_{j\text{ even}}m_j\ge e+D_Q+C_4(E),\qquad
+\sum_{j\text{ even}}j m_j\ge2e+2D_Q+4C_4(E).
+\]
+The odd bounds use the \(h=11-q\) mark singletons and the fact that every other odd non-shore clique has size at least 3. Rounding the raw bounds to the required residues yields
 \[
 \begin{array}{c|rrrr}
 q & \sum_{j\text{ even}}m_j & \sum_{j\text{ odd}}m_j &
 \sum_{j\text{ even}}j m_j & \sum_{j\text{ odd}}j m_j\\
 \hline
-7 & \ge 14 & \ge 8 & \ge 38 & \ge 18\\
-8 & \ge 25 & \ge 4 & \ge 65 & \ge 10
+7 & \ge 24 & \ge 8 & \ge 53 & \ge 18\\
+8 & \ge 35 & \ge 4 & \ge 85 & \ge 10
 \end{array}
 \]
-These bounds are conditional only on the already established \(D_Q,C_4\) lower bounds and the stated two-clique geometry. They are additional integer constraints, not an exclusion of either branch.
+These are additional integer constraints, not an exclusion of either branch.
 
 ## Formal and executable artifacts
 
