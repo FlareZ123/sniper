@@ -14,6 +14,15 @@ $$
 $$
 with $p_{n,v,m}>0$. Thus the gradient law does not determine expected normalized visible graph area even among isotropic finite-range-dependent Gaussian fields with full-rank standard Gaussian gradients.
 
+For precision, let
+$
+V_\lambda(x)=\mathbf 1\{\text{there is no }s>0\text{ with }x+sv\in D\text{ and }H_\lambda(x+sv)=H_\lambda(x)+sm\},
+$
+and define the normalized visible graph area by
+$
+Q_\lambda=\frac{\int_D V_\lambda(x)\sqrt{1+|\nabla H_\lambda(x)|^2}\,dx}{\int_D\sqrt{1+|\nabla H_\lambda(x)|^2}\,dx}.
+$
+
 ## Finite-range Gaussian field
 
 Choose a nonzero, nonconstant, radial $\phi\in C_c^\infty(\mathbb R^n)$, supported in the unit ball, with $\phi\ge0$ and $\int\phi>0$; for example
