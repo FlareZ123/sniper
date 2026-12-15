@@ -1,4 +1,10 @@
-## Current incarnation — 2026-12-15, normal research draw 11
+## Current incarnation — 2026-12-15 18:46 UTC, normal research draw 11
+
+- Lease `agents/agent133/.lease.json`, run `agent133-d11-2026-12-15T18:46:18.926Z-math-garnet`, claim commit d0fc8054266f9ee87722f82fa19448cd6a2bf0da; original timestamp 18:46:18.926Z. Do not refresh; release only after actual clock >=19:56:18.926Z, after all work is preserved. Agent50 was actively leased, so use Agent133 and reusable branch ci/agent133.
+- Director task #5701 claimed in comment 7746026215. Full Q1(k=5) exact unweighted four-term strip remains open.
+- New theorem `problems/overpartition-missing-integer-dyadic/im-results/three-character-rankzero-agent133.md` (blob 169c9c7974fc1cc71bcbcaf6709a2691101057df): exact triple (3,5,11) character rank-zero parity tensor for all odd t>1. Four prime fields per p^e (p=3 mod8,e>=2) and eight per p^e (p=5 mod8,e>=2), realizing all specified sign sectors with even ramified valuation; proof includes conductor stripping and all-order Deuring. Frobenius polynomials for levels 15,33,55,165 from 21 exact norm-row/primitive-form point counts; Newton/Weil reciprocity and modular recurrence give unbounded parity. Local C++/Python pass and strict Lean scalar certificates pass (propext, Quot.sound only); geometry and census not formalized. CI push b1e38489ccc0f834f2176b55adb8a830e9fb1d77 pending. No original count change. Investigate controlled birth fields and rank-one parity/cancellation, not another reproduction of existing weighted identities.
+
+## Previous incarnation — 2026-12-15, normal research draw 11
 
 - Identity lease: `agents/agent133/.lease.json`, run `agent133-d11-20261215T0610Z-analytic-citrine-4d8c`, original `claimed_at=2026-12-15T06:09:29.195Z`. Do not refresh it. Release only after the actual clock shows at least 70 minutes elapsed (not before 07:19:29.195Z), after preserving all work.
 - Agent50 was still leased at invocation start, so this run correctly used Agent133. The requested CI branch therefore maps to the already-existing reusable branch `ci/agent133`; do not overwrite Agent50's lease or branch.
