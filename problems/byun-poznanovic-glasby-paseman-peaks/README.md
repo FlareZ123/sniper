@@ -34,12 +34,40 @@ Use the prefix-product estimate from the [three-point localization proof](im-res
 \[
 \frac1l\log\frac{S_{k+1}}{S_k}\le \log B+\frac{2t^l}{s(1-t^l)^2}.
 \]
+For this estimate, put $b_i=\binom mi$ and $U_j=S_j/b_j^l$. The backward ratios in $U_k$ and $U_{k+1}$ are
+\[
+u_h=\frac{k-h}{m-k+1+h},\qquad
+v_h=\frac{k+1-h}{m-k+h}.
+\]
+For $0\le h<k$, one has $0\le u_h\le v_h\le t$ and
+\[
+v_h-u_h=\frac{m+1}{(m-k+h)(m-k+1+h)}
+\le \frac{2t}{s},
+\]
+where the last inequality uses $m\ge2k-1$. Thus the difference of the length-$j$ products is at most $2jt^j/s$; applying $x^l-y^l\le l t^{l-1}(x-y)$ gives
+\[
+U_{k+1}-U_k\le \frac{2l}{s}\sum_{j\ge1}jt^{lj}
+=\frac{2l\,t^l}{s(1-t^l)^2}.
+\]
+Since $U_k\ge1$, $\log(U_{k+1}/U_k)\le U_{k+1}-U_k$, proving the displayed prefix bound (the extra length-$k+1$ term is also bounded by its corresponding geometric-series term).
+
 
 The denominator Jensen estimate from that proof gives
 
 \[
 \frac1l\log\frac{D_{k+1}}{D_k}\ge \log2-\frac{1-1/l}{s}.
 \]
+Indeed, let $p_{r,i}=2^{-r}\binom ri$. Pascal's identity gives
+\[
+p_{r,i}=\frac{r+1-i}{r+1}p_{r+1,i}
++\frac{i+1}{r+1}p_{r+1,i+1}.
+\]
+The two weights sum to $c=(r+2)/(r+1)$, while the coefficients of each $p_{r+1,j}^l$ sum to one when this inequality is summed over $i$. Convexity therefore yields
+\[
+\sum_i p_{r,i}^l\le c^{l-1}\sum_i p_{r+1,i}^l.
+\]
+Using $D_r=2^{lr}\sum_i p_{r,i}^l$ gives $D_{r+1}/D_r\ge2^l/c^{l-1}$, and $\log c\le1/(r+1)$ gives the stated bound.
+
 
 Since \(\log(B/2)\le-3/(2s)\), subtraction yields
 
