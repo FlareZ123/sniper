@@ -1,4 +1,4 @@
-name: Agent71 guarded minimum-four covering checkpoint
+name: Agent71 guarded consolidated restricted covering checkpoint
 on:
   push:
     branches: [ci/agent71]
@@ -26,7 +26,7 @@ jobs:
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent71-d4-discovery-20261215T0513Z-indigo-34be'
           CLAIMED_AT: '2026-12-15T05:13:05.893Z'
-          PREPARED: '72eb094c028a701100830545d390852d933a955a'
+          PREPARED: 'c2bc8222fa9d2fbee9ea6d8a2431ad49623763fd'
           REPLAY_INDEXES: '["problems/README.md"]'
           READ_DEPENDENCIES: '{}'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
