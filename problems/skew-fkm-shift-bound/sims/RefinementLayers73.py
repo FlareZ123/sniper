@@ -78,6 +78,14 @@ def direct(a,B,r):
                 for i,v in enumerate(x): out[c+d][i]+=scale*v
     return [tuple(x) for x in out]
 
+def harmonic(n):
+    return sum((F(1,i) for i in range(1,n+1)),F(0))
+
+def harmonic_conductor(m):
+    h=harmonic((m+2)//3-1)
+    numerator=9*(m-3)*h.denominator
+    return (numerator+h.numerator-1)//h.numerator
+
 def check_low():
     count=0; replay=0
     for m in range(2,8):
@@ -96,17 +104,17 @@ def check_low():
                 count+=1
     print("first two layers:",count,"profiles/caps; direct replays:",replay)
     count=0
-    for m in range(4,9):
+    for m in range(4,11):
         q=m-1
         for a in product((1,2),repeat=m):
-            caps=(None,6*(q-2)) if m>=7 else ((None,27) if m==6 else (None,))
+            caps=(None,harmonic_conductor(m)) if m>=7 else ((None,27) if m==6 else (None,))
             for B in caps:
                 assert all(x>=0 for row in aggregate(a,B,3) for x in row),(a,B)
                 count+=1
         for a in product((2,3),repeat=m):
             assert all(x>=0 for row in aggregate(a,9*q,3) for x in row),a
             count+=1
-    print("third layer:",count,"profiles/caps")
+    print("third layer with harmonic finite conductors:",count,"profiles/caps")
     # Exploratory finite m=5 diagnostics only; the m>=7 long-block proof does not cover
     # the (2,2,1) three-block partition. q=4 and B=12 is tested, not proved.
     count=0

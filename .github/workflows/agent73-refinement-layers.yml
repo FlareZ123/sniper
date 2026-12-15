@@ -21,7 +21,7 @@ jobs:
           sparse-checkout: |
             problems/skew-fkm-shift-bound/sims/RefinementLayers73.py
             problems/skew-fkm-shift-bound/sims/RefinementLongBlock73.lean
-      - name: Exact rational, integer, and finite m=5 and m=6 third-layer regressions
+      - name: Exact rational, integer, and finite m=5 exploratory, m=6 exceptional, and harmonic-conductor regressions
         run: python3 problems/skew-fkm-shift-bound/sims/RefinementLayers73.py
 
       - name: Install pinned Lean 4.36.0-rc2

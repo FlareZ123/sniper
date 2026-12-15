@@ -56,3 +56,8 @@ theorem three_block_partition_six {a b c : Nat}
     (h : a + b + c = 6) :
     (3 <= a ∨ 3 <= b ∨ 3 <= c) ∨ (a = 2 ∧ b = 2 ∧ c = 2) := by
   omega
+
+theorem three_blocks_sum_le_three_times_upper_bound {a b c K : Nat}
+    (ha : a <= K) (hb : b <= K) (hc : c <= K) :
+    a + b + c <= 3 * K := by
+  omega
