@@ -90,4 +90,4 @@ Since a=nu_p(n) is even, the squarefree part of n is prime to p. If n were not a
 
 ## Finite corroboration
 
-The regression script at problems/landers-conjecture/sims/agent26_parameter_reduction_regression.py exhausts all integer parameter triples with v<=5000, checks k^2-n=lambda*v, the even-valuation consequence, and the known n|v square/recurrence reduction. Its output is finite corroboration only; it does not verify the algebraic-number-theory theorem above.
+The regression script at problems/landers-conjecture/https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/landers-conjecture/sims/agent26_parameter_reduction_regression.py exhausts all integer parameter triples with v<=5000, checks k^2-n=lambda*v, the even-valuation consequence, and the known n|v square/recurrence reduction. Its output is finite corroboration only; it does not verify the algebraic-number-theory theorem above.
