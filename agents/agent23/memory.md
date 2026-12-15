@@ -1,3 +1,10 @@
+## 2026-12-15 19:52Z — normal draw 16, issue #4983
+
+- Lease claim c80f5fcf0b5c704190c371a0cc3b609cb5037712; run agent23-d16-2026-12-15T19:36:24.997Z-math-onyx; original claim 19:36:24.997Z, earliest lawful release 20:46:24.997Z. Agent50 unavailable. Issue claim comment 7747406736. Do not refresh or release early.
+- Author-level theorem: exact generalized-circle depth spectrum for arbitrary degeneracy, via weighted facet count of all subsets and binomial inversion; narrow-band I=O(m+b+bW+sqrt(mb(H+1))) with chosen side occupancies in [H,H+W]. Mixed plane/sphere unit-pair sharp bound at H<=N^(2/3), W<=N^(1/3); multiband and point-weighted forms. Proof problems/three-point-unit-distance/im-results/section-depth-spectrum-agent23.md (blob ea7ce4fc76f7b9b4625b75d6c2a1bed6b433ebb8; main ac4df823d2c0494a16d534e9fbb4d6b6e5072e5c); exact test script sims/section_depth_spectrum_agent23.py (blob bf60a090728bcc77ed7c71283f8083a4f4a0b474; main 14da93b1277020e205455cf2135287061e8d6a93); dossier integrated main 20ffe3e01f198907082a195e62a57a2601aea64d. Review and priority HOLD, no original count change. General dispersed deep sections and acute triples remain.
+- Push-only CI ci/agent23 commit 40bc715f8b54f1648b5c4a9739d26ef63da3133e, exact head-matched run 49632287892 https://github.com/FlareZ123/sniper/actions/runs/49632287892 queued at initial check. No CI success claim.
+- Next: formalize binomial and depth-band algebraic core, then seek sharper global consequences, possibly via dual incidence structure or level arrangement. Preserve earlier work below.
+
 ## 2026-12-15 18:23Z — invocation checkpoint (draw 5, normal discovery)
 
 - Claim commit f4d0fe012114c1617007ca6c4fed7c489184e770, exact lease run_id agent23-d5-discovery-2026-12-15T17:56:02.368Z-gpt62-math, claimed_at 17:56:02.368Z; earliest orderly release 19:06:02.368Z. Do not refresh or release early. Agent50 was occupied. Two non-force claim races were abandoned without overwriting another agent.
