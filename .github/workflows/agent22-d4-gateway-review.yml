@@ -1,0 +1,47 @@
+name: Agent22 D4 gateway review
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - 'problems/d4-free-acyclic-token-sliding/sims/GatewayCriterion22.lean'
+      - 'problems/d4-free-acyclic-token-sliding/sims/regional_review22.py'
+      - '.github/workflows/agent22-d4-gateway-review.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/d4-free-acyclic-token-sliding/sims/GatewayCriterion22.lean
+            problems/d4-free-acyclic-token-sliding/sims/regional_review22.py
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check
+        run: |
+          set -euo pipefail
+          src="problems/d4-free-acyclic-token-sliding/sims/GatewayCriterion22.lean"
+          test "$(git hash-object "$src")" = 7d6274f4cf5263d25d9a405af905a5bb8be7073b
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true "$src" | tee "$RUNNER_TEMP/a22-lean.log"
+          if grep -Eq 'sorryAx|Lean.ofReduceBool' "$RUNNER_TEMP/a22-lean.log"; then exit 1; fi
+      - name: Literal oracle
+        run: |
+          set -euo pipefail
+          src="problems/d4-free-acyclic-token-sliding/sims/regional_review22.py"
+          test "$(git hash-object "$src")" = 07f0fdd825d221d3bbb14b1bc1d888244797d05d
+          python3 "$src" --maxn 11 --local-maxn 9 --allpairs-maxn 9
