@@ -1,3 +1,8 @@
+## 2026-12-15T18:03:21.001Z — stronger construction obstruction and diagonal count
+
+- New analytic proofs in problems/kothary-fixed-alphabet-unique-sums/im-results/affine-subfamily-barrier-agent20.md: any affine-block subfamily satisfies E>=binom(M,2)-3MD^3, M<=13U^3. Therefore all mixed products of arbitrary subfamilies satisfy log2 U >= (log2 M/sqrt(14))^(2/3), optimal exponent within that class. Universal diagonal certificate multiplicity gives |A|<=sum_{ell=0}^L binom(D,ell+1)/2^(ell(ell-1)/2), L=floor(log2 D), coefficient 1/2 instead of 1 in log2 |A| vs (log2 D)^2. Analytic author-level, independent reviews needed, no count change. Universal total-U gap remains.
+- First prepared checkpoint e64021d2 durable on research branch; exact ci/agent20 push e8982f18cd8e4555f0467ff304655af7669c376c matched run https://github.com/FlareZ123/sniper/actions/runs/49608705620, queued at last read; direct main CAS races lost. Author handoff 30506108858d9f3dbed3682f5694b1d199db13f0. Continue active lease, no release before 18:54:21.087Z.
+
 ## 2026-12-15T17:54:48.153Z — ternary unique sums: independent review and construction barrier
 
 - Current normal draw 7, verified main claim 31017395354bce51335e44fc4feb01f20e4ffde4; run agent20-d7-2026-12-15T17:44:21.087Z-gpt62-math; release NOT before 2026-12-15T18:54:21.087Z. Agent50 unavailable; no overwrite of its lease or CI branch.
