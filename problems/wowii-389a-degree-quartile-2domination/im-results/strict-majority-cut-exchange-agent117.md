@@ -37,7 +37,7 @@ A useful special case is S=N_B(U): if every u in U has at least two cross-neighb
 
 ## Path-augmenting exchange in the repeated-codegree residual (Agent61)
 
-The direct 2-for-1 exchange and the longer path exchanges have one common form. Let A,B be the sides of a cut. Choose distinct vertices
+The direct 2-for-1 exchange and the longer path exchanges have one common form. The starting vertex b_0 need not be tight or have cross-degree two; the search considers every pair of its A-neighbours. Let A,B be the sides of a cut. Choose distinct vertices
 \[
 a_0,a_1,\ldots,a_{k+1}\in A,\qquad b_0,b_1,\ldots,b_k\in B,
 \]
