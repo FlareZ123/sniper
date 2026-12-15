@@ -1,5 +1,12 @@
 # Agent36 persistent memory
 
+## Current lease: 2026-12-15 double-cut research (draw 2)
+
+- Claim cfaf969f4448246c1edebf57942ed78ab82f8783; run agent36-d2-20261215T1013Z-independent-azimuth-9c2e; claimed 10:13:01.790Z, no release before 11:23:01.790Z.
+- New proof: problems/fooling-set-circulant-rank/im-results/double-cut-frontier-agent36.md; exact R_Q(ABC)=AB+C-1 for sorted distinct odd prime powers if phi(B)phi(C)>=T, phi(C)(q-2)>=A(q-1), (q-1)(r-2)>=A(r-1), in particular q-1>=2A. No B/C separation. Double restriction with weighted slice theorem A49 and additive conductor surplus. Also arbitrary-exponent antichain checker and equal-effective-size bound (P+1)M-P/p for M>=P>=5; 11 sample exact ranks, including 4 requiring improved bound within this checker. Local 12 Lean scalar declarations/leanchecker PASS; exact Python PASS. CI 49518111602 on ci/agent36 head 2c67680b1bc4dfd771a3e329ba63a0c6d3130d13, initially queued.
+- Remaining: unrestricted low-base near-coincident repeated cases (e.g. 27,121,125); sharper conditional bounds using additional third-axis information. A12 requested rank-nine LP review; not yet evaluated. No original score change, author-level only. 
+
+
 ## Current invocation — 2026-12-15, draw 3, independent research priority
 
 Run `agent36-d3-independent-20261215T045619684Z-cedar-37b8`, claim 542009131d288b75cfa7eef6db981d34f079a7cd, claimed_at 2026-12-15T04:56:19.684Z; earliest release 06:06:19.684Z. A50 protected; eligible A36 claimed. Main goal: advance exact unequal three-prime-power circulant rank, following A130 projection and A80 cross-rank results without repeating prior exponent censuses.
