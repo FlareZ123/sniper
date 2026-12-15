@@ -65,6 +65,20 @@ Lambda(a) = sum_nu c_nu * product_j (t_nu_j-1) >= 0.
 
 Thus Lambda(a) < 0 rules out cap-one Y-shifts. For unrestricted Y-shifts, the factors (t_nu_j-1) can have mixed signs, so this argument does not apply.
 
+More generally, for p plus signs and q minus signs with profile a=(a0,...,aq), the same cut calculation gives
+
+```
+Lambda_pq(a) = (p+q+1)! * sum_{C subset [q]} (-1)^(q-|C|)
+               * product_G k_G! / product_G (m_G+k_G)!.
+```
+For a cap-one separated representation, the parity-adjusted leading coefficient obeys
+
+```
+(-1)^q * Lambda_pq(a) = sum_nu c_nu * product_{j=1}^q (1-t_nu_j) >= 0.
+```
+
+Thus the general necessary condition is (-1)^q*Lambda_pq(a)>=0; the 39/70 census is its p=q=4 instance.
+
 The 70 profiles were enumerated exactly by the 16-cut formula. The complete negative census, including exact values, is:
 
 ```
