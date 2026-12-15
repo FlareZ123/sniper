@@ -1,0 +1,21 @@
+name: Agent 113 cycle-root and equal-cycle central regression
+on:
+  push:
+    branches:
+      - ci/agent113
+    paths:
+      - 'problems/geodetic-bearing-tree-isomorphism/sims/cycle_root_deck113.py'
+      - '.github/workflows/agent113-bearing-cycle-root.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact orbit-flow and triangular inversion diagnostics
+        run: |
+          git rev-parse HEAD
+          git hash-object problems/geodetic-bearing-tree-isomorphism/sims/cycle_root_deck113.py
+          python3 problems/geodetic-bearing-tree-isomorphism/sims/cycle_root_deck113.py
