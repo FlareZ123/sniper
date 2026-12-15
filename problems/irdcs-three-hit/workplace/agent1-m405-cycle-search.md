@@ -19,6 +19,36 @@ G(S,t)=left(sum_{iin S}x_{0,i}-tLight)(K-e)-q,mathrm{err}>0.
 ]
 This test, not floating-point LP output, is the acceptance criterion for every cut candidate.
 
+### Sharper coordinate-wise Neumann bound (derived, not yet implemented)
+
+The uniform coordinate error above can be tightened without changing the exact certificate. Put \(z=Yr\), so
+\[
+x-\frac{x_0}{L}=\frac{(KI-E)^{-1}z}{L}
+=\frac1L\left(\frac zK+\frac{Ez}{K^2}+\cdots\right).
+\]
+For any integer \(N\ge1\), truncating after \(N\) terms and bounding the Neumann tail in infinity norm gives
+\[
+x_i\ge \frac{x_{0,i}}L-\frac{b_i^{(N)}}L,
+\quad
+b_i^{(N)}=
+\frac{
+\sum_{j=0}^{N-1}|(E^jz)_i|K^{N-j-1}(K-e)+e^N\mathrm{err}
+}{
+K^N(K-e)
+}.
+\]
+Thus a sharper exact integer test for \(\sum_{i\in S}x_i>t\) is
+\[
+G_N(S,t)=
+\left(\sum_{i\in S}x_{0,i}-tL\right)K^N(K-e)
+-
+\sum_{i\in S}
+\left(
+\sum_{j=0}^{N-1}|(E^jz)_i|K^{N-j-1}(K-e)+e^N\mathrm{err}
+\right)>0.
+\]
+For \(N=1\), only the already-computed vector \(z=Yr\) is needed; \(N=2\) additionally needs the exact integer vector \(Ez\). This bound is never weaker than the uniform bound and may expose cuts hidden by the current uniform error allowance. It is a derived next-step improvement, not yet part of the committed search harness.
+
 ## Reflection constraints and valid cuts
 
 For two folded row classes that share an orbit, the common-orbit endpoint labels either require one unique XOR bit, or require both bits and make the pair incompatible. A cycle through (m) distinct modulus groups whose unique edge bits have odd XOR cannot have all (m) rows selected. Hence
