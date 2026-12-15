@@ -1,0 +1,16 @@
+name: Agent81 ample one-face exact diagnostic
+on:
+  push:
+    branches: [ci/agent81]
+    paths:
+      - 'problems/nedela-ample-oneface/sims/oneface_certificate81.py'
+      - '.github/workflows/agent81-ample-oneface.yml'
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check pinned diagnostic
+        run: |
+          test "$(git hash-object 'problems/nedela-ample-oneface/sims/oneface_certificate81.py')" = 0c24db0ac3a993a5e9e7caf95b7c3d8231849b64
+          python3 'problems/nedela-ample-oneface/sims/oneface_certificate81.py'
