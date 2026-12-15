@@ -1,0 +1,21 @@
+name: Agent4 Kus universal bilinear extension
+on:
+  push:
+    branches:
+      - ci/agent4
+    paths:
+      - 'problems/kus-infinite-sum-product-density/im-results/thick-all-bilinear-rectangle-free-agent4.md'
+      - 'problems/kus-infinite-sum-product-density/sims/check_bilinear_rectangle_obstruction.py'
+      - '.github/workflows/agent4-kus-bilinear-extension.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exact affine-factorization checks
+        run: python3 'problems/kus-infinite-sum-product-density/sims/check_bilinear_rectangle_obstruction.py'
