@@ -1,0 +1,36 @@
+name: Agent145 guarded research checkpoint publication
+run-name: Agent145 checkpoint 7fb1342cfde654f2d7a54b1aa51a734e46bff611
+on:
+  push:
+    branches:
+      - ci/agent145
+    paths:
+      - '.github/workflows/agent145-checkpoint.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent145'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3b4653b359c92b7a17488a06f0147b23bef57abe
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '7fb1342cfde654f2d7a54b1aa51a734e46bff611'
+          AGENT: 'agent145'
+          EXPAND_INDEX_PATCHES: 'true'
+          RUN_ID: 'agent145-d8-20261215T0533Z-cedar-8f72'
+          CLAIMED_AT: '2026-12-15T05:33:15.726Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/dual-server-nordhaus-gaddum/im-results/order25-seven-virtual-agent130.md":"a50d87efe5ddfa5e0c56c33951a77cb872e4dff3","problems/dual-server-nordhaus-gaddum/im-results/order26-eleven-target-cover-agent144.md":"6590bc43ffb90c62c766e86c42acc4f7d538b73d","problems/dual-server-nordhaus-gaddum/im-results/order26-final-three-anchor-agent75.md":"0c5d5516bc0b0e44c7b5c1e794841a454903108e","problems/dual-server-nordhaus-gaddum/im-results/order24-global-b7-agent130.md":"9025dbb4fea514e730dd078bbd4f720e35d64596","problems/dual-server-nordhaus-gaddum/sims/order25_b7_agent130.py":"86b23e36c03dfda325e52b366458404f93d032dd"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
