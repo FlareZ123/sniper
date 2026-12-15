@@ -58,15 +58,23 @@ Thus the quotient-only constraints retain 50,932,800 of the 541,958,400 raw orde
 
 The scalar-conservation identity in the Agent103 dossier is proved under a rank-two core hypothesis. The present six-projection `(3,2,2)` branch is part of the rank-three-core investigation, so that identity cannot be imported here. No restriction to scalar totals `(1,1)` and no 35,159,616-pair count is justified for this branch. The valid quotient-only count remains 50,932,800 of 541,958,400. The separate Lean arithmetic lemma that was briefly added for the proposed implication has been withdrawn; it did not establish the missing rank-three premise.
 
-## Exact signature compression of the quotient-only pair stage
+## Symmetric-square compression of the quotient-only pair stage
 
-The 23,280 ordered six-tuples can be grouped by the signature `(c,{z0,z1})`, with a two-entry scalar-total histogram attached as a weight, where `s` is the invariant scalar total and `c=Phi4(z2,z3,z4,z5)`. This is sufficient for all twelve quotient-only equations: the eight `(3,4)` identities use only `c`, and the four `(3,3)` identities use only the distinguished pair through `Phi4(z0,z1,z'0,z'1)`, together with `c`. The four remaining projections enter only through `c`; their detailed multiset and ordering are irrelevant to this stage.
+For `a=(a1,a2)` and `b=(b1,b2)` in `F_3^2`, define
 
-An exact replay compresses the 23,280 ordered tuples to **104 signatures**, with maximum total multiplicity 432: 32 at `c=0`, 36 at `c=1`, and 36 at `c=2`. At `c=1` and `c=2`, every unordered pair of nonzero vectors in `F_3^2` occurs; at `c=0`, exactly the four opposite-vector pairs are absent. The scalar-total supports are rigidly classified: all 32 `c=0` keys have only `s=1`; at `c=1`, 24 keys have both `s=0,1`, eight only `s=1`, and four only `s=0`; at `c=2`, 24 have both and 12 only `s=1`. Enumerating unordered pairs of signatures and restoring their scalar-total histogram, multiplicity, and orientation weights gives **450 compatible unordered signature pairs** (216 with `c=1`, 234 with `c=2`), representing exactly **50,932,800 ordered tuple pairs**. The full eight-entry `(c,s,s')` table agrees with the independent pair census in `quotient_322152.py` exactly.
+    q(a,b) = (a1*b1, a2*b2, a1*b2 + a2*b1) in F_3^3,
 
-This is a lossless compression for the twelve quotient-only equations, not for the remaining lift equations: the other cross-socle identities distinguish the positions of the four remaining projections. Therefore each surviving signature pair must be expanded to its ordered representatives before the 216-by-51 lift system is tested. The result gives a compact, auditable front end for that next computation; it does not reduce the mathematical candidate count or exclude the `(3,2,2)` branch.
+and `B(u,v)=u1*v2+u2*v1+u3*v3`. Direct expansion gives the exact factorization
 
-Reproduction: run `python sims/quotient_322_signature152.py` from the problem directory after `six_cofactor152.py` is available. The script asserts the 104-signature count, multiplicities, compatible signature-pair count, and exact weighted pair table.
+    Phi4(a,b,c,d) = B(q(a,b), q(c,d)).
+
+This is also kernel-checked by `four_form_pairing_identity` in `sims/SixCofactor152.lean`; the replay independently exhausts all 8^4 nonzero-vector quadruples. Thus the twelve quotient-only identities depend on each six-tuple only through `(c,q(z0,z1))`, where `c=Phi4(z2,z3,z4,z5)`. The scalar total `s` is retained as a histogram attached to each key, not as part of the compatibility key.
+
+The 23,280 ordered local six-tuples compress to **56 symmetric-square keys**: 16 at `c=0`, 20 at `c=1`, and 20 at `c=2`; maximum combined multiplicity is 648. The `c=1` and `c=2` layers each contain all 20 possible pair-symmetric vectors `q(a,b)`, while the `c=0` layer contains 16. The scalar supports are exact: all 16 `c=0` keys have only `s=1`; at `c=1`, 12 keys have both `s=0,1`, four only `s=1`, and four only `s=0`; at `c=2`, 12 have both and eight only `s=1`.
+
+Enumerating unordered compatible key pairs under `B(q,q')=c-1` gives **144 pairs**: 72 at `c=1` and 72 at `c=2`. Restoring scalar histograms, multiplicities and both orientations reproduces exactly the full eight-entry `(c,s,s')` table and **50,932,800 ordered candidate pairs**. This is a lossless compression for the twelve quotient-only equations, not a reduction in mathematical candidates: the remaining 180 position-sensitive cross-socle identities still require ordered representatives and the 216-by-51 lift system.
+
+Reproduction: run `python sims/quotient_322_signature152.py` from the problem directory after `six_cofactor152.py` is available. The script asserts the symmetric-square factorization on all 8^4 quadruples, local partition witnesses, the 56-key support, 144 compatible key pairs, and the exact weighted pair table.
 
 ## Reproduction
 
