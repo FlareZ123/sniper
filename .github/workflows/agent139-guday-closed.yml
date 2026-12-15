@@ -1,0 +1,59 @@
+name: Agent139 exact count closed form and range
+on:
+  push:
+    branches:
+      - ci/agent139
+    paths:
+      - '.github/workflows/agent139-guday-closed.yml'
+      - 'problems/guday-sahin-periodic-recurrences/formal/Guday139Closed.lean'
+      - 'problems/guday-sahin-periodic-recurrences/formal/Guday139Range.lean'
+      - 'problems/guday-sahin-periodic-recurrences/sims/guday139closed.py'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/guday-sahin-periodic-recurrences/formal/Guday139Count.lean
+            problems/guday-sahin-periodic-recurrences/formal/Guday139Range.lean
+            problems/guday-sahin-periodic-recurrences/formal/Guday139Closed.lean
+            problems/guday-sahin-periodic-recurrences/sims/guday139closed.py
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Replay exact source blobs
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/guday-sahin-periodic-recurrences/formal/Guday139Count.lean')" = d5dd89926aaa29964ba30154032976034755fd76
+          test "$(git hash-object 'problems/guday-sahin-periodic-recurrences/formal/Guday139Range.lean')" = 5869c1cd7a0e70d17eb7676d3412c336a7585c1b
+          test "$(git hash-object 'problems/guday-sahin-periodic-recurrences/formal/Guday139Closed.lean')" = 59eb513af0d9a1913d8817e3856eee3dde258603
+          test "$(git hash-object 'problems/guday-sahin-periodic-recurrences/sims/guday139closed.py')" = 3df78634102fd642635fa3a7bfe147ea33cd55f6
+          cd 'problems/guday-sahin-periodic-recurrences/formal'
+          lean -o Guday139Count.olean Guday139Count.lean
+          LEAN_PATH="$PWD" lean Guday139Range.lean | tee range.log
+          LEAN_PATH="$PWD" lean Guday139Closed.lean | tee closed.log
+          python3 - <<'PY'
+          import re
+          for fn, ns, count in [('range.log', 'Guday139Range', 9), ('closed.log', 'Guday139Closed', 14)]:
+              s = open(fn).read()
+              assert 'sorryAx' not in s
+              entries = re.findall(r"'"+ns+r"\.([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(entries) == count, (fn, entries)
+              for name, axioms in entries:
+                  assert set(filter(None, (a.strip() for a in axioms.split(',')))) <= {'propext','Classical.choice','Quot.sound'}, (name, axioms)
+              print(fn, len(entries), 'audited declarations')
+          PY
+      - name: Exact arithmetic and direct checks
+        run: python3 'problems/guday-sahin-periodic-recurrences/sims/guday139closed.py'
