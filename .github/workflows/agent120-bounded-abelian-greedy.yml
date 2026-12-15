@@ -1,0 +1,35 @@
+name: Agent120 bounded abelian greedy extension
+on:
+  push:
+    branches: [ci/agent120]
+    paths:
+      - 'problems/online-abelian-thue-game/sims/GreedyGap120.lean'
+      - '.github/workflows/agent120-bounded-abelian-greedy.yml'
+      - '.github/actions/setup-pinned-lean/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/online-abelian-thue-game/sims/GreedyGap120.lean
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Confirm exact source
+        run: test "$(git hash-object 'problems/online-abelian-thue-game/sims/GreedyGap120.lean')" = b4fe2458827e8b48043617d8baafcd2aefa64c4e
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Elaborate and independently replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean --version
+          cp 'problems/online-abelian-thue-game/sims/GreedyGap120.lean' /tmp/GreedyGap120.lean
+          cd /tmp
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o GreedyGap120.olean GreedyGap120.lean | tee axioms.txt
+          test "$(grep -c 'depends on axioms:' axioms.txt)" = 5
+          if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' axioms.txt; then exit 1; fi
+          LEAN_PATH=/tmp leanchecker --verbose GreedyGap120
