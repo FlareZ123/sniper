@@ -75,7 +75,8 @@ int block_component_bound(W comp,int starts,int q){
  std::vector<std::vector<int>> tree(node_count);
  std::vector<int> weight(node_count);
  for(int i=0;i<(int)blocks.size();++i){
-  weight[i]=(int)blocks[i].size()-2;
+  W block_mask=0;for(int v:blocks[i])block_mask|=W(1)<<v;
+  weight[i]=std::min((int)blocks[i].size()-2,2*match_bound(block_mask,q)-1);
   for(int v:blocks[i])if(art_node[v]>=0){int a=art_node[v];tree[i].push_back(a);tree[a].push_back(i);}
  }
  for(int v=0;v<(1<<q);++v)if(art_node[v]>=0)weight[art_node[v]]=1;
