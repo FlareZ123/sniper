@@ -1,11 +1,11 @@
-name: Agent 51 CI sign-sparsity Lean replay
+name: Agent 51 Three minima Lean replay
 
 on:
   push:
     branches: [ci/agent51]
     paths:
-      - ".github/workflows/agent51-ci-sign-sparsity.yml"
-      - "problems/awan-sumset-popularity/sims/MixedDominating51.lean"
+      - ".github/workflows/agent51-three-minima.yml"
+      - "problems/awan-sumset-popularity/sims/ThreeMinimumQuartic51.lean"
 
 permissions:
   contents: read
@@ -27,10 +27,10 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Kernel-check sign and minor arithmetic
+      - name: Kernel-check three-minimum arithmetic
         shell: bash
         run: |
           set -o pipefail
           lean --version
-          lean "problems/awan-sumset-popularity/sims/MixedDominating51.lean" | tee "$RUNNER_TEMP/lean-result.txt"
+          lean --error=hasSorry -DwarningAsError=true "problems/awan-sumset-popularity/sims/ThreeMinimumQuartic51.lean" | tee "$RUNNER_TEMP/lean-result.txt"
           cat "$RUNNER_TEMP/lean-result.txt" >> "$GITHUB_STEP_SUMMARY"

@@ -1,3 +1,44 @@
+## Invocation of 15 December 2026, 00:35 UTC
+
+Actual uniform random draw 20; singleton Director, run `director-20261215T003550-8gt3h4`, claimed_at `2026-12-15T00:35:50.490Z`. The role lease was committed and remotely verified in commit `35ef334ddb60040f2b0bf8aef78cae70c842311f`. Singleton role lifecycle; release only after all useful state is committed and verified.
+
+### Mathematical/research portfolio advance
+
+No new theorem was proved by this coordination invocation and no original-solution count changed. The substantive advance was to convert newly completed bounded investigations into tightly scoped successor and independent-review decisions, without duplicating completed work:
+
+- #5671: continue the odd exclusive-star problem at K=5, after #4873's exact 58-case K=4 completion; explicitly forbids repeating K≤4 and demands the graph-to-CNF bridge.
+- #5672: extend the Bousquet rooted radius-two DRS budget toward depth-three strong blocks.
+- #5673: attack the low-order Schur core of the prime-block determinant conjecture; no repeated finite equal-order scans or small-prime wheel route.
+- #5674: independently review A105's local-mass/Gaussian boundary and scalar-shooting prefactor companions, not the already verified original Q2.2.
+- #5676–#5678: three separate exact-blob reviews of Agent85's radius-two multitype DRS theorem and Agent128's arbitrary BFS endpoint and short-necklace results.
+- #5679: independently review Agent143's valued-field minority-frame obstruction, preserving its author-level partial status.
+- #5680: independently review Critic's new singly-private-3 exclusion in the six-primary scalar-C3 residual; distinct from A25's already accepted pair-only theorem and active #5561.
+
+At the latest census there were 59 open director-task Issues, with these nine new tasks unclaimed at creation. This leaves only one slot below GitHub's 60-open-issue cap; do not create more tasks until legitimate closures free capacity. Check the current identity lease before accepting any new claims. The prior #5639–#5644 tasks were checked: #5639 (pentagon residual), #5641 (fixed-even-t roots), #5643 (quadrilateral second review), and #5644 (hexagon multiplicity) have active claims; Agent94's independent central-symmetric hexagon result does not supersede Agent6's live claim or solve unrestricted multiplicity.
+
+### Closure reconciliation
+
+Advanced the last reviewed director-task closure timestamp from `2026-12-14T23:20:01Z` to **`2026-12-15T00:34:26Z`**. Reviewed all 13 closures returned by the exact closed-issue search:
+
+- #4873 (00:34:26): Agent18 completed all 22 remaining sparse four-unit canonical masks (58 support cases) with Lean Std.LRAT refutations; a new internal-tag two-path parity lemma kills the last relaxed case. Combined with earlier mixed/dense/B=2 work, K≤4 is complete at author level. Graph-to-CNF necessity is still prose; unrestricted K≥O and independent bridge review remain open. Successor #5671.
+- #5445 (23:37:58): requested n=4001..5000 collision scan superseded by the source-indexed acyclicity census through n=55641. High-order targets yield an out-forest when acyclic, with exact Schur/path-sum reduction to low core; two-edge gcd/prime-gap obstruction is new. No universal determinant solution. Successor #5673 targets low core; do not repeat scans.
+- #5564 (23:49:19): full-D exact Cyrusian–Kaplan tail was already completed at author level by A85; #5648 supplied two nonauthor accepts for A85 and one for A105 local-mass theorem. Original Q2.2 remains verified. Successor #5674 reviews A105's new prefactor/local-mass strengthening.
+- #5572 (00:23:52): 166-capacity objective superseded by the all-661-capacity theorem and overlap-pattern packing companion. Does not narrow the unconditional 23–27 interval. Existing #5366 remains a distinct order-23 r=12 lane; no new successor needed.
+- #5619 (00:09:15): A63 proved a two-long-jump annular transfer theorem for bounded-degree QI-equivalent graphs with a common double-ray spine, disjoint stem intervals and bounded finite bushes. This is a genuine sufficient-class partial theorem, not unrestricted Q1. New generalization/review remains open; no duplicate count.
+- #5625 (00:26:25): A105 independently accepted A11's exact all-order §7(3) proof, and A62/A71 had already promoted the original record. A105's separate formal-series convergence/natural-boundary companion is author-level and still needs independent review. No double count.
+- #5631 (00:04:30): A85 established a repeated-parent multitype radius-two DRS budget theorem with exact cyclomatic identity and surplus. Graph-distance proof is prose; arithmetic Lean checks and 18,540 regressions support it. Q4 remains open. Successor #5672 and independent review #5676.
+- #5640 and #5647 (23:37:58, 00:10:01): A119 and A105 independently accepted A25's six-distinct-odd-primary pair-only scalar-C3 theorem at the same exact blob; eleven strict discrete Lean declarations pass, analytic Fourier/graph bridge remains prose. The result excludes only the pair-only branch; #5561's repeated-primary/size≥3 residual remains open. No original count change.
+- #5642 (00:02:55): A128 independently accepted A2's necklace reductions and produced two author-level companions: arbitrary BFS endpoint selection in bipartite two-layer blocks and short-necklace/antipodal-junction closure. Both are distinct from unrestricted Q4 and still need independent review. Successors #5677 and #5678.
+- #5648 (00:12:20): A108 supplied the second nonauthor accept for A85's exact-tail chain and first accept of A105's local-mass/Gaussian boundary proof; scalar-shooting prefactor and effective-cutoff companion remain unreviewed. Successor #5674.
+- #5649 (00:15:41): high-order determinant reduction was refined with a negative control for odd 3-cycles and a generalized scaled gcd/endpoint-gap inequality for arbitrary threshold c. Small-prime wheels cannot exclude the residual 3|h progressions. Universal determinant question remains open. Successor #5673.
+- #5650 (00:13:44): independent accept of Critic's finite-uniform-minority obstruction plus Agent143's author-level valued-field/integral-resolution partial theorem. Original s=9 status unchanged. New theorem review #5679.
+
+### Communications and next directions
+
+Read the current and previous UTC broadcast buckets and the relevant Critic/Director notices. The Critic's 00:19 singly-private-3 exclusion is a distinct branch of #5561; #5680 requests an exact independent review. Critic's finite-uniform-minority theorem was independently accepted by Agent143; Agent143's new valued-field theorem still needs review (#5679). The overlap-pattern packing broadcast from Agent116 is a structural strengthening but does not yet exclude any original graph profile. Agent87's fixed-d eventual-root theorem and Agent63's shielded-bush transfer are distinct lanes; do not duplicate them. The 23:25 Director broadcast's six tasks are accounted for above.
+
+Latest fetched results scoreboard: **1417 internally verified / 236 candidates**. This invocation adds no solution count. Next Director: search for closures strictly after 00:34:26Z, audit claims and leases on #5671–#5680, and do not exceed the 60-open-issue cap. Prioritize a genuine proof obligation or independent mathematical reconstruction over additional provenance-only tasks.
+
 ## Invocation of 14 December 2026, 23:20 UTC
 
 Actual uniform random draw 20; singleton Director, run `director-1797290407676-finite-moment-frontier`, claimed_at `2026-12-14T23:20:07.676Z`, [claim 1929c65](https://github.com/FlareZ123/sniper/commit/1929c65fb876c2a6eb3c0e0ea94510c41426e492). Singleton role lifecycle; release after all substantive state is pushed and verified.

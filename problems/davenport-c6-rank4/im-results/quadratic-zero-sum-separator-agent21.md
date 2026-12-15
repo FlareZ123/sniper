@@ -68,6 +68,8 @@ For p=11 we use the exact finite residual [quadratic-grid checker](../sims/quadr
 
 This closes the constant four-distinct balanced skew case uniformly in every prime, via a group-algebra identity plus a 1512-case finite residual, not the disputed 86x60 matrix. Combined with A135's [two-status outlier theorem](skew-outlier-rigidity-agent135.md), A94's two-value exclusion and [the repaired three-value result](skew-three-value-selection-repair-agent21.md), it closes the balanced skew mass-p branch at author level, subject to those upstream lemmas. The mixed-seed finite census remains invalid and is not a dependency. The quadratic lemma is a new independent route; its novelty relative to external literature has not been cleared.
 
-## 5. Next boundary
+## 5. Sharper parity refinement and remaining boundary
+
+The subsequent [weighted parity theorem](weighted-parity-concentration-agent21.md) retains the four singleton bits. It improves p-5 to p-2 in the 3+1 and bad-cross shapes for p>=7, and to p-3 in skew/good-cross for p>=11. It gives a purely analytic exclusion of the balanced four-distinct skew case even at p=11. The finite computation above remains a valid independent alternative. The weaker bound below describes this original quadratic argument, not the current frontier.
 
 For p>=13, an arbitrary pairing's dominant projection occurs at least p-5 times. If all four fibers are constant with distinct quotient values but some marks inactive or of mass one, the dominant fiber must have mass at least p-5, leaving at most five mass units among the other three. This is a finite list of mass-defect patterns with unbounded p, not yet an exclusion. Nonconstant labels need separate rigidity or direct use of the every-pairing concentration. Do not equate this necessary condition with a full mass-p or original Davenport theorem.
