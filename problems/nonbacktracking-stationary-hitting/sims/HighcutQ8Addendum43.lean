@@ -4,6 +4,18 @@ def rootFreeRemainderLower (r : Nat) : Nat := r * (9-r)
 def rootedRemainderLower (r : Nat) : Nat :=
   8 * (r-1) + 6 - 2 * (((r-1)*(r-2))/2 + (r-1))
 
+
+def rootFreeCutLower (s : Nat) : Nat := s * (9-s)
+def rootedCutLower (s : Nat) : Nat := 6 + 8*(s-1) - s*(s-1)
+
+theorem rootFreeEightCutShoreSize (s : Nat) (h2 : 2 <= s) (h7 : s <= 7) :
+    8 < rootFreeCutLower s := by
+  interval_cases s <;> decide
+
+theorem rootedEightCutShoreSize (s : Nat) (h2 : 2 <= s) (h7 : s <= 7) :
+    8 < rootedCutLower s := by
+  interval_cases s <;> decide
+
 theorem five_selected_shores_force_long_chains (a b : Nat)
     (ha : a <= 3) (hb : b <= 3) (h : 5 <= a+b) :
     (a = 3 ∧ 2 <= b) ∨ (b = 3 ∧ 2 <= a) := by
@@ -37,6 +49,8 @@ theorem q8_remainder_boundary_contradiction (rooted : Bool) (r : Nat)
     16 < (if rooted then rootedRemainderLower r else rootFreeRemainderLower r) := by
   cases rooted <;> cases hr <;> decide
 
+#print axioms rootFreeEightCutShoreSize
+#print axioms rootedEightCutShoreSize
 #print axioms five_selected_shores_force_long_chains
 #print axioms three_chain_bottom_is_eight
 #print axioms two_chain_bottom_is_eight_or_nine
