@@ -1,20 +1,41 @@
-name: Agent54 CRT circulant parametric Lean certificate
+name: Agent54 CRT parametric Lean certificate (pinned distribution)
 on:
   push:
     branches: [ci/agent54]
     paths:
       - 'problems/fooling-set-circulant-rank/results/CRTProof.lean'
+      - 'problems/fooling-set-circulant-rank/results/crt-proof-agent54.md'
       - '.github/workflows/agent54-crt-lean.yml'
+permissions:
+  contents: read
 jobs:
-  formal-check:
+  verify:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean4-action@v1
         with:
-          lean_version: "4.36.0-rc2"
-      - name: Check parametric signed support and periodic decomposition
+          persist-credentials: false
+          sparse-checkout: problems/fooling-set-circulant-rank
+      - name: Validate exact mathematical inputs
         run: |
+          test "$(git hash-object problems/fooling-set-circulant-rank/results/CRTProof.lean)" = 9c296f86abf140c0130a0499a7f8eb4a265be487
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and axiom check
+        shell: bash
+        run: |
+          set -euo pipefail
           lean --version
-          lean problems/fooling-set-circulant-rank/results/CRTProof.lean
+          lean --trust=0 problems/fooling-set-circulant-rank/results/CRTProof.lean | tee "$RUNNER_TEMP/crt-axioms.txt"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/crt-axioms.txt")" -eq 7
+          ! grep -Eq 'sorryAx|warning:|error:' "$RUNNER_TEMP/crt-axioms.txt"
+          python3 -c 'import re,sys; allowed={"propext","Classical.choice","Quot.sound"}; rows=re.findall(r"depends on axioms: \[(.*?)\]",open(sys.argv[1]).read()); assert len(rows)==7 and all(set(x.split(", "))<=allowed for x in rows)' "$RUNNER_TEMP/crt-axioms.txt"
