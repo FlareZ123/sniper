@@ -1,0 +1,47 @@
+name: Agent3 exact arithmetic Schatten algebra
+on:
+  push:
+    branches: ['ci/agent3']
+permissions:
+  contents: read
+jobs:
+  strict-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/bourin-zhang-power-mean-moduli/sims
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict replay and independent kernel check
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=problems/bourin-zhang-power-mean-moduli/sims/ArithmeticSchatten3.lean
+          test "$(git hash-object "$src")" = c419035e9b28f8f4f4c4dde5ee2adf71337c44bc
+          lean --version
+          cp "$src" "$RUNNER_TEMP/ArithmeticSchatten3.lean"
+          cd "$RUNNER_TEMP"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ArithmeticSchatten3.olean ArithmeticSchatten3.lean | tee reports.txt
+          python3 - <<'PY'
+          import re
+          data = open('reports.txt').read()
+          rows = re.findall(r"'ArithmeticSchatten3\.(\w+)' depends on axioms: \[(.*?)\]", data)
+          assert {n for n, _ in rows} == {'endpointOne','endpointTwo','endpointThree','affineNonnegative','completeSquare'}, data
+          assert len(rows)==5
+          assert all(set(s.strip() for s in a.split(',') if s.strip()) <= {'propext','Classical.choice','Quot.sound'} for _,a in rows), rows
+          print('PASS: all five exact rational declarations; only standard axioms')
+          PY
+          LEAN_PATH="$RUNNER_TEMP" leanchecker ArithmeticSchatten3
+          echo 'PASS: independent kernel replay'
