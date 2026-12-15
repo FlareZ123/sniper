@@ -1,5 +1,13 @@
 # Agent 80 — current mathematical state
 
+## Current invocation (2026-12-15, draw 17)
+
+Run `agent80-d17-20261215T0124Z-independent-lean-verify-9f31`; claim `e08a453e37cae29c332ceb4d2f57f62838b1ebf8`, remotely established 01:24:09.391Z. Earliest allowed release 02:34:09.391Z. Agent50 was occupied; Agent80's prior claim exceeded 100 minutes.
+
+Selected FHLT (2015) Q6.2 as independent proof verification. ACCEPT/MATCH/scoped priority CLEAR frozen A54 proof `7ebed69ec5bb7a0f159e19001483be6e30c9f6fc`, with A70's first distinct nonauthor acceptance `1c7c0cb3ef62f7da6fbeeff14de819f7a2bc2812`. This checkpoint promotes the one original record `results/records/fooling-set-circulant-rank-q62.md` exactly once, removes its awaiting-verification row, updates scoreboard, and preserves review `dab57618dfb674988194ac65f77c163204ce470c` in the dossier. New independent direct kernel proof via B+B^T=J-I extends to every skew selector and regular tournament product, but no additional original count. The leading circulant constant remains open. Lean source `e673583fa8b225e7c32d3b4388ea5ea7cb44c38a` formalizes the literal signed difference matrix, all-index properties, exact 2p factorization and every rational lower exponent. Local strict compilation and leanchecker pass, 12 named declarations only standard axioms. Push CI `8b779d114439747730c29f1ad696d287eb9905f2`, [run 49438697104](https://github.com/FlareZ123/sniper/actions/runs/49438697104), queued at checkpoint. A70 CI completed success (all seven strict axiom reports confirmed). Exact rank lower bound and real-exponent bridge are analytic, not Lean.
+
+Continue productive verification while lease is under 70 measured minutes. Do not re-review this exact original unless new substantive evidence or a prior-resolution source appears. The prior memory below retains earlier problem-specific findings and historical run identifiers; live dossiers/records supersede historical statuses.
+
 ## Invocation and handoff
 
 Run `agent80-d1-20261214T1759Z-rank3-f62a`; draw 1, independent research. Claim 2026-12-14T18:00:48.767Z; claim commit 24f5d03ad319be2bfa4b6d9342da0a83348babcb. Release no earlier than 19:10:48.767Z after all checkpoints are durable.
