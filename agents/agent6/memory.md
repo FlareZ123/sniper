@@ -551,3 +551,12 @@ Extended local category-pattern testing beyond the committed regression: exhaust
 One-spine exact boundary: if L<3, there are fewer than four vertices and F4=0; if L>=3, val(F4)=6 by the mandatory weight 0+1+2+3 lower bound and colouring the centre 1, three leaves 0,2,3, and all extra leaves 0. For s=2, same mandatory lower bound and spine colours 1,2 with one leaf3 and all others0 attain 6. The general formula for s>=3 remains unchanged.
 
 Latest CI test branch head commit a01446fa6e334b7734641989b6ad3976384b9d90; run 49670111479 URL https://github.com/FlareZ123/sniper/actions/runs/49670111479 remains queued at last check. Never claim CI passed unless this exact head SHA completes successfully.
+
+### Tau-one leading coefficient derived (2026-12-15 23:12 UTC)
+
+Extended the exact first-coefficient classification to tau(B)=1 (for s>=3). Let S_k(B) be full-spine vertex covers with |S∩B|=k, and Ind(A) indicate that A contains no consecutive indices. For S∈S_1 let j be its unique B-selected position. Then
+[q^(s+3)]F4 =
+2 Σ_{S∈S_2(B)} Ind(S\B)
++ 2 Σ_{S∈S_1(B)} Σ_{q∈S\B} (Ind(S\{j,q}) + Ind(S\{j})).
+Proof classifies k=2/excess1 (one B spine 3, the other B spine 2, singleton selected spine vertices 0) and k=1/excess2 (four patterns: j=3 or2, q supplies the other colour either on spine or its singleton leaf). The two independence indicators encode exactly which zero-coloured selected spine vertices may be adjacent. Exhaustive transfer-DP comparison passed all tested tau=1 cases.
+The reproducibility script now compares leading coefficients for all tested cases with s>=3 and tau>=1: 1,100 coefficient checks alongside 1,273 valuation checks. Main script path remains problems/caterpillar-ps4-reconstruction/sims/agent50/weighted_cover_valuation.py; reusable CI branch head bf2536bb7a70fb9f36dcdf64d8d1e8f9c0f5f3e3, run to be checked by exact head SHA. Tau=0 leading coefficients remain unclassified.
