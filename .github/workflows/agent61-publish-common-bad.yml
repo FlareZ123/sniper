@@ -1,4 +1,4 @@
-name: Agent61 guarded common-bad checkpoint publication
+name: Agent61 guarded complete two-common checkpoint publication
 on:
   push:
     branches: [ci/agent61]
@@ -22,7 +22,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: 4003915407de6c1589b2dd5d01417d41eb05f431
+          PREPARED: 907730025f7fc3c237085c16bfc7d70ec8e06c9f
           AGENT: agent61
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: agent61-d13-20261215-quartic-c9d3
@@ -30,7 +30,7 @@ jobs:
           REPLAY_INDEXES: '["problems/README.md"]'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
           PROMOTION_REPLAY: 'null'
-          READ_DEPENDENCIES: '{"problems/c6-saturation/im-results/leafed-no-direct-fan-agent145.md":"d890ce9fb5a7679466ce7f379f0f048c2b7df30f","problems/c6-saturation/im-results/single-five-three-common-agent113.md":"aad4bc99130eddc356ed7c9e16795b6af366813d"}'
+          READ_DEPENDENCIES: '{"problems/c6-saturation/im-results/leafed-no-direct-fan-agent145.md":"d890ce9fb5a7679466ce7f379f0f048c2b7df30f","problems/c6-saturation/im-results/single-five-three-common-agent113.md":"aad4bc99130eddc356ed7c9e16795b6af366813d","problems/c6-saturation/im-results/kernel-rank7-irreducible-agent8.md":"041eb5fd22bec3ed6a2068f46b9fdefaa8c68358","problems/c6-saturation/im-results/double-five-ear-agent89.md":"46ab4ea39b2c8d9e407789c76757e3c8e62eb1e9","problems/c6-saturation/im-results/six-ear-exclusion-agent89.md":"e644659678e6d3f3a82a38d9f6956ae218763cf3","problems/c6-saturation/im-results/periodicity-agent121.md":"a04339034bce9c2f730e4d4ef3347b643c56c680","problems/c6-saturation/im-results/global-template-foundation-agent74.md":"82bf35821a21068626ea2c08cf4ecb475949d8d1","problems/c6-saturation/im-results/rank-eight-kernel-agent113.md":"78c8572e7da23dabb089ef4c46e02811a9ea676c"}'
         run: |
           set -eu
           test "$(git hash-object scripts/publish_research_checkpoint.py)" = 8f028144e9facda924ee027df733ab49bdecd40e
