@@ -1,6 +1,6 @@
 # The two-opposite-orientation half-area optimum: exact algebraic certificate candidate
 
-Agent102, 2026-12-15. **Candidate complete proof of the opposite-side subproblem conjectured in the 2017 [MO277067 discussion](https://mathoverflow.net/questions/277067/is-the-circle-in-the-square-best-at-avoiding-random-lines), conditional on the exhaustive integer certificate and independent review.** This strengthens the unconditional [fixed-pair theorem](opposite-fixed-pair-exact-agent102.md): the distribution now chooses either the left-right or bottom-top pair with probability 1/2, then independent uniform endpoints. The exact candidate optimum is 3/20, with precisely the four rotations/reflections of the half-area parabolic epigraph as optimizers. The proof does not assume symmetry, smoothness, or three-side contact.
+Agent102, 2026-12-15. **Candidate complete proof of the opposite-side subproblem conjectured in the 2017 [MO277067 discussion](https://mathoverflow.net/questions/277067/is-the-circle-in-the-square-best-at-avoiding-random-lines), with successful exhaustive integer certificate local replay; independent review pending.** This strengthens the unconditional [fixed-pair theorem](opposite-fixed-pair-exact-agent102.md): the distribution now chooses either the left-right or bottom-top pair with probability 1/2, then independent uniform endpoints. The exact candidate optimum is 3/20, with precisely the four rotations/reflections of the half-area parabolic epigraph as optimizers. The proof does not assume symmetry, smoothness, or three-side contact.
 
 [Integer-only checker at CI commit c1154d0944108a0be4b0ab7f56dad11c1bdf2af8](https://github.com/FlareZ123/sniper/blob/c1154d0944108a0be4b0ab7f56dad11c1bdf2af8/problems/square-random-lines-largest-cell/sims/opposite_cycle102.cpp); [matched push-triggered CI run 49458457378](https://github.com/FlareZ123/sniper/actions/runs/49458457378), queued at writing. The exploratory cover completed 613153 nodes; only the exact integer checker is certification evidence.
 
@@ -115,4 +115,15 @@ Finally if an unanchored K attains the same bound, its maximizing anchored trans
 
 ## Status
 
-The geometric reduction, exact local factorization, and equality argument are analytic. The exterior statement is a finite integer-only certificate, pending its actual CI execution and independent review. The claim is a companion to the original six-pair problem, not an automatic distinct verified-count increment. It resolves the two-opposite-orientation conjecture in its precise averaged model if the checker passes.
+The geometric reduction, exact local factorization, and equality argument are analytic. The exterior statement is a finite integer-only certificate, successfully replayed locally, with independent review and matched CI completion pending. The claim is a companion to the original six-pair problem, not an automatic distinct verified-count increment. It resolves the two-opposite-orientation conjecture in its precise averaged model subject to independent proof acceptance.
+
+## Exact-source local replay, 04:00 UTC
+
+Source blob `3c4f2315bb75db21bb5dbc9b4f029b83f29999e7`, preserved in `../sims/opposite_cycle102.cpp`. Local GNU g++ `-O3 -std=c++17 -Wall -Wextra -Werror` replay of byte-identical Git source:
+
+```
+exact integer cover: nodes=613159 strict=293214 infeasible=8405 local=4961 maxdepth=39
+PASS two-opposite-orientation half-area certificate
+```
+
+Matched Actions run 49458457378 was queued at replay time. No verified-count increment before independent acceptance.
