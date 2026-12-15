@@ -115,6 +115,22 @@ theorem q8_mod29_crt_values :
     4363002 % 29 = 10 ∧ 4363002 % 2744 = 42 := by
   decide
 
+def degreeSequenceC4MaxAux : Nat -> Nat -> Nat -> Nat
+| 0, _, _ => 0
+| n + 1, prev, budget =>
+    let weight := 12 - (n + 1)
+    (List.range (Nat.min prev budget + 1)).foldl
+      (fun best d =>
+        Nat.max best (weight * choose2 d + degreeSequenceC4MaxAux n d (budget - d))) 0
+
+theorem q7_degree_sequence_c4_max :
+    degreeSequenceC4MaxAux 12 7 8 = 6 := by
+  decide
+
+theorem q8_degree_sequence_c4_max :
+    degreeSequenceC4MaxAux 12 8 13 = 18 := by
+  decide
+
 #print axioms q7_residues
 #print axioms q8_residues
 #print axioms q7_rounding
@@ -122,6 +138,8 @@ theorem q8_mod29_crt_values :
 #print axioms q7_aggregate
 #print axioms q8_aggregate
 #print axioms triangle_moment_thresholds
+#print axioms q7_degree_sequence_c4_max
+#print axioms q8_degree_sequence_c4_max
 #print axioms f_roots_mod29
 #print axioms q7_mod29_residues
 #print axioms q8_mod29_residues
