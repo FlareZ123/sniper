@@ -1,0 +1,16 @@
+name: Agent54 W5 tight-facet bookkeeping
+on:
+  push:
+    branches: [ci/agent54]
+    paths:
+      - 'problems/ouyang-unbounded-avoiding-set/sims/w5_tight_facets54.py'
+      - '.github/workflows/agent54-w5-tight-facets.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/ouyang-unbounded-avoiding-set/sims/w5_tight_facets54.py
