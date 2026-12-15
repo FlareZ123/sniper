@@ -1,0 +1,61 @@
+name: Agent22 near-extremal mass 240
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - 'problems/forest-quiver-zeta-residues/sims/near240-agent22/**'
+      - '.github/workflows/agent22-near240.yml'
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: problems/forest-quiver-zeta-residues/sims/near240-agent22
+jobs:
+  exact-field:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/forest-quiver-zeta-residues/sims/near240-agent22
+      - run: |
+          python3 project240.py > a240-proj.txt
+          g++ -O3 -std=c++17 sparse240.cpp -o sparse240
+          ./sparse240 < a240-proj.txt > a240-upper-hits.txt
+          python3 replay240.py
+          python3 show240.py
+          g++ -O3 -std=c++17 mass240.cpp -o mass240
+          ./mass240 < a240-proj.txt | tee mass.log
+          python3 test240.py field
+  sparse-light:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        group: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/forest-quiver-zeta-residues/sims/near240-agent22
+      - run: |
+          cp expected-cores.json a240-cores.json
+          g=${{ matrix.group }}
+          seq "$((g*5))" "$((g*5+4))" | xargs -P 2 -n 1 python3 closure240.py
+          python3 test240.py residual $(seq "$((g*5))" "$((g*5+4))")
+  high-unsplit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        core: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/forest-quiver-zeta-residues/sims/near240-agent22
+      - run: |
+          python3 high240.py ${{ matrix.core }}
+          python3 test240.py high ${{ matrix.core }}
