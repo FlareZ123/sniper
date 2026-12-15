@@ -1,4 +1,4 @@
-# CI for the piecewise 117n / 64n Gardner cube–ball bound.
+# CI for the self-contained piecewise 117n / 64n Gardner cube–ball bound.
 name: Agent36 Gardner piecewise large-exponent bounds
 on:
   push:
