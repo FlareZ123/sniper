@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/agent126-mixed-gap-boundary.yml'
       - 'problems/prime-cyclic-unfair-inequality/sims/mixed_gap_boundary_agent126.py'
+      - 'problems/prime-cyclic-unfair-inequality/sims/mixed_gap_six_agent126.py'
 permissions:
   contents: read
 jobs:
@@ -15,3 +16,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Replay literal shifts, path optimizers and exact angular checks
         run: python3 problems/prime-cyclic-unfair-inequality/sims/mixed_gap_boundary_agent126.py
+      - name: Replay six-point scalar dual certificate
+        run: python3 problems/prime-cyclic-unfair-inequality/sims/mixed_gap_six_agent126.py
