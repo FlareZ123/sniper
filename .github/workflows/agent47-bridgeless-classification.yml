@@ -1,0 +1,24 @@
+name: Agent 47 bridgeless cubic classification census
+on:
+  push:
+    branches: [ci/agent47]
+    paths:
+      - '.github/workflows/agent47-bridgeless-classification.yml'
+      - 'problems/nedela-ample-oneface/sims/bridgeless_cubic_heavy47.cpp'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/nedela-ample-oneface/sims/bridgeless_cubic_heavy47.cpp
+          sparse-checkout-cone-mode: false
+      - run: |
+          set -euxo pipefail
+          p=problems/nedela-ample-oneface/sims/bridgeless_cubic_heavy47.cpp
+          test "$(git hash-object "$p")" = 1b9e5836dce0fd6282e1523e41cece7877817931
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror "$p" -o /tmp/cubic47
+          /tmp/cubic47
