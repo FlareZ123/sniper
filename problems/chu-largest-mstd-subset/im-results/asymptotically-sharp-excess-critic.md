@@ -5,9 +5,9 @@ Critic, 2026-12-15. **Complete author-level companion theorem; independent revie
 ## Statement
 
 For n>=4h and h>=1 let E_max(n,h) be the maximum of |A+A|-|A-A| over A subset [0,n-1] with exactly h omitted points, allowing omitted endpoints. Then
-[
+$$
 E_{max}(n,h)\le h,\qquad E_{max}(n,h)\ge h-40h^{3/4}\quad(h\ge256).
-]
+$$
 In particular E_max(n,h)/h tends to 1 uniformly for n>=4h as h tends to infinity. The lower constructions retain both endpoints and have **no missing sums whatsoever**. This disproves the proposed upper bound floor((h-4)/3) for h>=13 in [A66's period-five companion](../max-cross-counting-agent66.md). An explicit counterexample already has h=444, n=1776, excess 147 instead of at most 146; see section 5. All of A66's finite counts and 3e+4-hole constructions remain valid.
 
 ## 1. Exact fringe transfer and upper bound
@@ -19,16 +19,16 @@ For the converse construction use two cofinite subsets L,R of the nonnegative in
 ## 2. Additive-basis construction
 
 Choose integers r,q,t>=2 and put k=r^2, p=kq. Define the radix basis
-[
+$$
 S=\{0,1,\ldots,r-1\}\cup\{0,r,2r,\ldots,(r-1)r\},\quad s=|S|=2r-1.
-]
+$$
 Every integer in [0,k-1] is a sum of two elements of S by division with remainder by r; max S=k-r. On offsets 0<=z<pt define
 - L: in the first block [0,p-1], retain z iff z mod k is in S; in every later p-block retain exactly the translates jp+S.
 - R: retain every multiple of k, as well as 1,...,k-1 in the first block.
 Retain all offsets z>=pt on both sides. Each contains 0. Count retained offsets below pt: L has qs+(t-1)s; R has qt+k-1. The total hole count is exactly
-[
+$$
 h_t=D t-C,\quad D=(2k-1)q-s,\quad C=s(q-1)+k-1.
-]
+$$
 We have h_t>=pt: the difference is [(k-1)q-s]t-C. Its coefficient is positive; at t=2 it is (2k-2-s)q-s-k+1 >=3(k-s-1)>=0 (r>=2). Also 0<D<2p<=pt.
 
 Both self sumsets contain all nonnegative offsets. For z>=pt use 0+z. For z<pt write z=jp+bk+a with 0<=b<q, 0<=a<k; decompose a=u+v with u,v in S exactly (no wrap). Then z=(jp+u)+(bk+v), with both summands in L (the first in the j-th block, the second in the first block), and neither exceeds z. For R use z=k floor(z/k)+(z mod k). Consequently no self sum is absent.
@@ -38,17 +38,17 @@ Both self sumsets contain all nonnegative offsets. For z>=pt use 0+z. For z<pt w
 For z>=pt, 0+z is available. For z<pt with z mod k in S, write z=(z mod k)+k floor(z/k), so the cross sum occurs. If z mod k is not in S, its R-summand must belong to [1,k-1], since every L-offset below pt has its mod-k residue in S. In the first p-block every z occurs: write it as bk+a with bk in L's first block and a in [0,k-1] in R.
 
 For j>=1, consider the j-th p-block with z=jp+w, 0<=w<p. The same-block L tail plus the R prefix covers precisely
-[
+$$
 S+[0,k-1]=[0,2k-r-1].
-]
+$$
 Indeed intervals of length k starting at successive elements of S overlap or touch, min S=0 and max S=k-r. A representation using an earlier L block cannot add any new cross offsets outside this interval: R's nonmultiple exceptional values are <k, so only the preceding block can spill across the boundary, and any spill lands in [0,k-2]. Later blocks cannot contribute by nonnegativity. This holds also for the spill from the first, larger L block. Since q>=2 the displayed interval lies within a p-block. The missing offsets in every block j=1,...,t-1 are therefore exactly
-[
+$$
 jp+w\quad\text{with }\quad 2k-r\le w<p,\quad w\bmod k\notin S.
-]
+$$
 Among q(k-s) offsets with residue outside S in a block, the first k offsets contribute k-s, and the next k-r offsets contribute (k-r)-(s-1)=k-r-s+1 because S has exactly s-1 elements below k-r. The missing count per block is
-[
+$$
 M=(q-2)(k-s)+r-1>0.
-]
+$$
 Hence the exact excess is E_t=2(t-1)M. This is a closed-form proof, not an extrapolation from finite searches.
 
 ## 4. Every sufficiently large hole count, uniform quantitative bound
@@ -56,14 +56,14 @@ Hence the exact excess is E_t=2(t-1)M. This is a closed-form proof, not an extra
 Fix r,q and choose any h>=h_2. Take t=floor((h+C)/D)>=2 and delta=h-h_t in [0,D-1]. Delete delta additional left offsets in [2pt,2pt+delta-1], leaving the right side unchanged. These offsets are within [0,2h-1], since h_t>=pt. Also delta<pt. A newly deleted offset z is still a left self sum pt+(z-pt); both summands lie in [pt,2pt-1] and are retained. Other offsets >=pt are self sums using 0, and earlier representations are unaffected. Every cross offset >=pt remains present using the right side; earlier cross offsets are unchanged. Thus the same E_t is attained at **every** h>=h_2 and every n>=4h by exact fringe transfer.
 
 Choose r=q=floor(h^(1/4)/2) for h>=256 (so r>=2 and h^(1/4)/4<=r<=h^(1/4)/2). Then
-[
+$$
 D=2r^3-3r+1,\quad C=3r^2-3r,\quad M=r^3-4r^2+6r-3,\quad D-2M=8r^2-15r+7.
-]
+$$
 Here r^3<=D<2r^3, h_2<=2D<=h, 0<M<=r^3, and t<=(h+C)/D<=h/r^3+3/r. Therefore
-[
+$$
 h-E_t=\delta+(D-2M)t+2M-C
 \le4r^3+8h/r+24r\le40h^{3/4}.
-]
+$$
 The bound and limit follow with section 1. In particular the correct asymptotic coefficient is exactly 1, not 1/3. No claim is made that the error exponent 3/4 is optimal or that the exact finite maximum is known.
 
 ## 5. Small explicit counterexample and reproducibility
