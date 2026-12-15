@@ -1,0 +1,39 @@
+name: Agent 50 Wiesner C5 two-double rank-first audit
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - problems/wiesner-medial-magma-matching/sims/agent50/**
+      - .github/workflows/agent50-wiesner-c5-two-double.yml
+permissions:
+  contents: read
+jobs:
+  exact-two-double:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check sparse C5 deficit theorem
+        run: lean --trust=0 --error=hasSorry problems/wiesner-medial-magma-matching/sims/agent50/C5DeficitRows147.lean
+      - name: Rebuild canonical M309 support census
+        run: python3 problems/wiesner-medial-magma-matching/sims/agent50/census309_agent9_50.py > /tmp/census309.txt
+      - name: Generate exact two-double cost/deficit ledger
+        run: python3 problems/wiesner-medial-magma-matching/sims/agent50/generate_c5_two_double_ledger50.py /tmp/census309.txt /tmp/c5-ledger.txt
+      - name: Compile physical-row rank-first matcher
+        run: g++ -std=c++17 -O2 -pipe problems/wiesner-medial-magma-matching/sims/agent50/rank_match_two_double50.cpp -o /tmp/c5-rank-match
+      - name: Run exact matcher shard
+        run: /tmp/c5-rank-match /tmp/census309.txt /tmp/c5-ledger.txt $(( ${{ matrix.shard }} * 12 )) $(( (${{ matrix.shard }} + 1) * 12 )) 2000000 > /tmp/c5-output.txt
+      - name: Verify completed allocations and report survivors
+        run: python3 problems/wiesner-medial-magma-matching/sims/agent50/verify_c5_two_double_output50.py /tmp/c5-output.txt ${{ matrix.shard }}
