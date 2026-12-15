@@ -1,0 +1,21 @@
+name: Agent119 small odd kernel rigidity
+on:
+  push:
+    branches: ['ci/agent119']
+    paths:
+      - 'problems/awan-sumset-popularity/sims/SmallOddKernel119.lean'
+      - 'problems/awan-sumset-popularity/im-results/small-odd-nonzero-first-moment-kernel-agent119.md'
+      - '.github/workflows/agent119-small-odd-kernel.yml'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/awan-sumset-popularity/sims
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/awan-sumset-popularity/sims/SmallOddKernel119.lean
