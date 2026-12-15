@@ -1,0 +1,85 @@
+name: Agent64 sharp Hodge vertex minima review
+on:
+  push:
+    branches:
+      - ci/agent64
+    paths:
+      - '.github/workflows/agent64-hodge-vertex-minima.yml'
+      - 'problems/hodge-isospectral-balls/sims/HodgeCounts64.lean'
+      - 'problems/hodge-isospectral-balls/sims/HodgeDual64.lean'
+      - 'problems/hodge-isospectral-balls/sims/check_hodge_minimum.py'
+permissions:
+  contents: read
+jobs:
+  exact-census-and-witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/hodge-isospectral-balls/sims/minimal_balls65.py
+            /problems/hodge-isospectral-balls/sims/check_hodge_minimum.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: |
+          cd problems/hodge-isospectral-balls/sims
+          test "$(git hash-object minimal_balls65.py)" = 42bb67cf70192a59bb1da538e6ab19747c9aac35
+          test "$(git hash-object check_hodge_minimum.py)" = 342ab52bdaf4a95ab06c3b8f94b1182cfd8a05cd
+          python3 minimal_balls65.py
+          python3 check_hodge_minimum.py
+  lean-core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/hodge-isospectral-balls/sims/HodgeCounts64.lean
+            /problems/hodge-isospectral-balls/sims/HodgeDual64.lean
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and named axioms
+        run: |
+          cd problems/hodge-isospectral-balls/sims
+          test "$(git hash-object HodgeCounts64.lean)" = 50e5264edfff07e2e6180c8c920484404f49f276
+          test "$(git hash-object HodgeDual64.lean)" = bc2902ec1f46de1dff7af8ff9e16d38922352c52
+          lean --version
+          for f in HodgeCounts64.lean HodgeDual64.lean; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true "$f" | tee -a "$RUNNER_TEMP/hodge-core.log"
+          done
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/hodge-core.log")" = 7
+          ! grep -F 'sorryAx' "$RUNNER_TEMP/hodge-core.log"
+  guarded-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e9b948bcd83169dbe4aaa265cf5931915abc5c1a
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 41993b0c3a93d744593711db061d5e77d9a2515c
+          AGENT: agent64
+          RUN_ID: agent64-d12-20261215T0822Z-proof-audit-9cd84e
+          CLAIMED_AT: '2026-12-15T08:24:19.236Z'
+          READ_DEPENDENCIES: '{}'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          EXPAND_INDEX_PATCHES: 'false'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
