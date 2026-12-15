@@ -55,48 +55,42 @@ Using A→B→C→A, the complete interclass transitions are:
 
 The last three classes have no outgoing edge to another class. Since each class is internally strongly connected, they are three distinct sink SCCs. The first three classes are the remaining SCCs. Hence R₃(T) has exactly six SCCs and is not strongly connected.
 
-## 2. Classification for the entire cyclic-C3 blow-up family
+## 2. Classification for lexicographic products of regular tournaments
 
-Let Q be a regular tournament of order k=2m+1≥3. Form T=Q[C₃] by replacing every vertex x of Q by a block B_x inducing a directed 3-cycle, and orienting every cross-block arc from B_x to B_y exactly when x→y in Q. T is regular: every vertex has one out-neighbor inside its block and 3m out-neighbors in successor blocks, so its outdegree is 1+3m=(3k−1)/2.
+Let Q and R be regular tournaments of odd orders k,r≥3. Form T=Q[R] by replacing each vertex x of Q by a block B_x inducing a copy of R, and orienting every cross-block arc from B_x to B_y exactly when x→y in Q. The product is regular, with outdegree d⁺(R)+r·d⁺(Q).
 
-**Theorem.** If k=3, R₃(T) is the six-SCC counterexample in Section 1. If k≥5, R₃(T) is strongly connected.
+**Theorem.** R₃(Q[R]) is strongly connected unless k=r=3. In the exceptional case Q=R=C₃, it has exactly the six SCCs described in Section 1.
 
-### Lemma: deleting one vertex from a regular tournament of order at least five leaves a strongly connected tournament
+### Two connectivity lemmas
 
-Let Q have order 2m+1 with m≥2, and fix v. Suppose Q−v is not strongly connected. The condensation of a tournament is a transitive tournament, so it has distinct source and sink SCCs X,Y. All arcs from X to other components point outward, and all arcs from other components into Y point inward.
+First, every regular tournament P of odd order at least 3 is strongly connected. Otherwise its SCC condensation, itself a transitive tournament, has distinct source and sink components X,Y. If |X|=1, its vertex has outdegree |P|−1, contradicting regularity. If |X|≥2, each x∈X beats every vertex outside X and has at least one out-neighbor inside X, forcing |X|≥(|P|+3)/2. The dual bound holds for Y, impossible for disjoint X,Y.
 
-If |X|=1, its unique vertex beats all 2m−1 other vertices of Q−v, contradicting outdegree m. Thus |X|≥2. Every x∈X has at least one out-neighbor inside X and beats all 2m−|X| vertices outside X in Q−v. Hence
-m=d_Q⁺(x)≥2m−|X|+1,
-so |X|≥m+1. The dual argument gives |Y|≥m+1. This is impossible because X and Y are disjoint subsets of Q−v, which has 2m vertices. Thus Q−v is strongly connected.
+Second, if P is regular of order at least 5, then P−v is strongly connected for every v. Write |P|=2m+1 with m≥2. If P−v were not strong, let X,Y be its distinct source and sink SCCs. A singleton X would have outdegree at least 2m−1>m in P. Otherwise each x∈X has at least 2m−|X| external out-neighbors and one internal out-neighbor, so m≥2m−|X|+1 and |X|≥m+1. Dually |Y|≥m+1, impossible inside the 2m vertices of P−v.
 
-The same source/sink-component argument (with 2m+1 vertices and no deleted vertex) shows that Q itself is strongly connected.
+It follows that the directed token-sliding graph on 2-subsets of any regular tournament P of order at least 3 is strongly connected. For |P|=3 it is a directed 3-cycle. For |P|≥5, the states containing a fixed vertex v form a copy of P−v and hence are strongly connected; every arc u→v of P gives a transition from the star at u to the star at v, and P itself is strongly connected. The one-token graph of P is also strongly connected.
 
-### The 2+1 states form one strongly connected core
+### The 2+1 states
 
-The transitive triples in T have two possible block patterns:
-- two vertices in one block D and one in a different block S; these are always transitive;
-- one vertex in each of three distinct blocks; these are transitive exactly when the corresponding triple in Q is transitive.
+Every triple with two vertices in a block D and one in a different block S is transitive. For each ordered block pair (D,S), its nine-or-more states form the product of the 2-token sliding graph inside D and the 1-token graph inside S. By the preceding lemmas, each class (D,S) is internally strongly connected.
 
-Three vertices in one block are cyclic.
+If k≥5, fix D. Singleton moves realize every arc of Q−D on the class labels (D,S), so all classes with double block D form one strongly connected star. For every quotient arc D→S, moving one D-token to an unoccupied vertex of S gives an edge (D,S)→(S,D). Since Q is strongly connected, these star-to-star edges make the entire 2+1 state core strongly connected.
 
-For each fixed D, consider all 2+1 states whose double block is D. Their class labels are (D,S), S≠D. Whenever S→R in Q with R≠D, moving the singleton token from B_S to an unoccupied vertex of B_R is legal and sends class (D,S) to (D,R). Thus the class graph contains Q−D. By the lemma, Q−D is strongly connected, and each individual class (D,S) is internally strongly connected (the pair in B_D cycles through its three 2-subsets, and the singleton in B_S cycles). Hence all states with fixed double block D form one strongly connected star.
+If k=3, the quotient is the directed 3-cycle. The six classes have the source/sink transition table in Section 1. When r=3 there are no transitive triples wholly inside a block, so the six classes remain six SCCs. When r≥5, each block R contains a transitive triple (choose a vertex and two of its out-neighbors). More generally, every transitive triple U inside block D has an incoming edge from class (D,P), where P→D is the predecessor block, by moving the P-token to the unused third vertex of U; it has an outgoing edge to class (D,S), where D→S is the successor block, by moving one D-token to an unoccupied S-vertex. Thus each sink class feeds into internal-block states, which feed into the source class of the same block. Together with the source-to-sink class transitions of Section 1, this closes a directed cycle through all six classes and all internal transitive triples. Hence the full graph is strongly connected.
 
-For every quotient arc D→S, a state in class (D,S) can move one of its two D-tokens to an unoccupied vertex of B_S, giving class (S,D). Thus the star for D has an edge to the star for S. Since Q is strongly connected, these star-to-star edges make the entire 2+1 state core strongly connected.
+### One-per-block states
 
-### One-per-block states join the core
+A triple with one vertex in each of three blocks is transitive exactly when the corresponding quotient triple is transitive. In its transitive order write D→S→R and D→R. Such a state has an incoming edge from class (D,R), by moving a D-token to the chosen S-vertex, and an outgoing edge to class (R,D), by moving its S-token to an unoccupied R-vertex. Therefore all one-per-block states join the 2+1 core whenever k≥5. For k=3 there are no transitive quotient triples, so this case does not arise.
 
-Take any transitive one-per-block state with quotient blocks D,S,R. Relabel them in their transitive order D→S→R and D→R.
-
-It has an incoming edge from class (D,R): start with two tokens in B_D and one in B_R, then move one D-token to the chosen S-vertex along D→S. It has an outgoing edge to class (R,D): move its S-token to an unoccupied vertex in B_R along S→R. Both resulting triples are transitive. Therefore every one-per-block state has both an incoming and an outgoing edge to the strongly connected 2+1 core, and hence belongs to that same SCC.
-
-This proves strong connectivity for every regular quotient Q of order at least five. For k=3 the quotient is the directed 3-cycle and Section 1 gives exactly six SCCs. Thus the cyclic-C3 blow-up family is completely classified.
+Combining the cases proves the theorem: within lexicographic products of two regular tournaments of odd orders at least 3, the sole failure is C₃[C₃].
 
 ## 3. Exact reproduction and finite checks
 
 The standard-library-only companion checker, sims/regular_tournament_counterexample_agent20.py:
 - enumerates all 54 states and legal moves in the order-nine example, verifies all six internal SCCs and the exact six interclass transitions;
 - exhausts every regular tournament of orders 5 and 7 (24 and 2,640 labeled tournaments) and verifies R₃ connectivity;
-- checks all 24 regular quotient tournaments of order 5 and 100 deterministic regular quotients of order 7 after cyclic-C3 blow-up, corroborating the general theorem.
+- tests lexicographic products Q[R] for all 24 regular factors of order 5 in each asymmetric role, 100 deterministic factors of order 7 in each role, and 24 paired order-five factors. The exceptional C₃[C₃] case is checked separately.
+
+These finite tests corroborate the analytic classification; they are not used to infer the general theorem.
 
 The counterexample and blow-up classification are analytic proofs; finite computation is corroboration and establishes the smallest order of the counterexample. The script uses only the Python standard library.
 

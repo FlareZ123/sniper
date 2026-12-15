@@ -10,7 +10,7 @@ The motivating source is M. Belavadi, K. Cameron, N. L. D. Sintiari, and S. Spir
 
 **Universal conjecture disproved.** The cyclic 3-block blow-up of a directed 3-cycle is a regular tournament of order 9 whose transitive-triple reconfiguration digraph has six strongly connected components, each of size 9, including three distinct sink components.
 
-**A broader family is now classified.** Let Q be any regular tournament and replace each vertex of Q by a directed 3-cycle, orienting all cross-block arcs according to Q. If |V(Q)|=3, the resulting R₃ is the six-SCC counterexample. If |V(Q)|≥5, the resulting R₃ is strongly connected. The proof is in the counterexample manuscript below. This does not classify arbitrary regular tournaments.
+**A broader family is now classified.** For regular tournaments Q and R of odd orders at least 3, form the lexicographic product Q[R] by replacing each quotient vertex with a copy of R and orienting cross-block arcs according to Q. Its transitive-triple reconfiguration graph is strongly connected unless Q=R=C₃. The exceptional product is the order-nine six-SCC counterexample. This does not classify arbitrary regular tournaments.
 
 The earlier local source/sink escape lemma remains valid: every transitive triple has at least one outgoing move that replaces its source or sink; reversing the tournament gives positive indegree. This local property does not imply strong connectivity.
 
