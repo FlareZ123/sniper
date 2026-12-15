@@ -46,3 +46,17 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+## Candidate result awaiting final novelty assessment
+
+### Qi–Li Problem 2.2 — global phase classification
+
+**Status:** internally verified candidate; novelty assessment pending; not included in the distinct complete-solution count.
+
+The literal three-regime request is impossible because (u_\tau'(x)>0) on ((0,2)) for every (\tau\ge0), ruling out global decrease. The replacement classification is governed by the unique minimum (T=\min\Theta): strict increase for (\tau\le T), one degenerate stationary point at (T), and exactly two simple stationary points for every (\tau>T). The 2017 follow-up already reports increase through (\tau=25) and a numerical threshold in ((212,213)); the candidate contribution is the rigorous global classification, not the first counterexample or numerical estimate.
+
+Independent review accepted the proof after correcting the displayed tail numerator to (p=2hv-yK(2v+K)); the exact interval verifier already uses that expression. Additional asymptotics describe both critical branches:
+- upper branch: (x_+=\lambda Z(u)+W(u)+\lambda^{-1}V(u)+O(\lambda^{-2}));
+- lower branch: (x_-=a+\frac{(2a+1)a(a-1)L(a)}{2J'(a)}\tau^{-1}+O(\tau^{-2})).
+
+Problem dossier: [Qi–Li monotonicity transition](../problems/qi-li-gamma-monotonicity-transition/README.md). Independent review and supporting derivations are linked from that dossier.
+
