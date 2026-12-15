@@ -1,0 +1,20 @@
+name: Agent23 weighted DRS optimizer
+on:
+  push:
+    branches: [ci/agent23]
+    paths:
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/weighted_drs_solver_agent23.js'
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/drs_flat_core_agent23.js'
+      - '.github/workflows/agent23-weighted-drs.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node problems/metric-dimension-cyclomatic-fpt/sims/weighted_drs_solver_agent23.js --regression
