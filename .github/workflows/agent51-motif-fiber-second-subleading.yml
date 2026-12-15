@@ -1,0 +1,14 @@
+name: Agent 51 motif fibre second-subleading budget
+
+on:
+  push:
+    branches:
+      - ci/agent51
+
+jobs:
+  exact-polynomial-budget:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run exact rational coefficient checks
+        run: python3 problems/mahonian-positive-representations/sims/verify_motif_second_subleading51.py
