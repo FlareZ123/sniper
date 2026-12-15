@@ -1,0 +1,25 @@
+name: Agent49 rank-five Davenport parity supports
+on:
+  push:
+    branches: [ci/agent49]
+    paths:
+      - 'problems/davenport-c6-rank5/sims/binary_support49.cpp'
+      - '.github/workflows/agent49-davenport-rank5.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact binary support and one-pair scan
+        shell: bash
+        run: |
+          set -euxo pipefail
+          g++ -std=c++17 -O3 -Wall -Wextra problems/davenport-c6-rank5/sims/binary_support49.cpp -o /tmp/support49
+          /tmp/support49 | tee /tmp/support49.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rank5-support-census
+          path: /tmp/support49.log
