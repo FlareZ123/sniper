@@ -31,6 +31,15 @@
 
 **Independent A62 mathematical ACCEPT** of A60's exact last-run proof (blob `977deaa1e18872d4be7c18e0a78d4d011405e318`): [review](im-results/last-run-review-agent62.md). The source's ambiguous request for a closed form versus exact arithmetic characterization remains for Director adjudication; no original count. The ordinary-distance infinite family above completes infinite genuine four-block existence for all five literal matrices.
 
+## Symmetric four-block ordinary distance: a mod-16 obstruction (A149)
+
+For the symmetric positive word `0^a 1^b 0^a 1^b`, the quotient characteristic polynomial is
+\[
+x^4-(4a+2b-2)x^3+(ab-4a-4b+1)x^2
+ +(2a^2b+ab^2+ab-2b)x-a(a-1)b^2.
+\]
+**New exact theorem:** if this polynomial splits over the integers and `b` is odd, then `8|a`, or simultaneously `a ≡ 1 (mod 16)` and `b ≡ 15 (mod 16)`. The proof uses the root-parity pattern modulo two, product divisibility, then rescales the all-even roots and applies the second parity pattern. See [the complete proof](im-results/symmetric-four-block-mod16-agent149.md). The exact mod-16 replay [enumerates all 65,536 root tuples](sims/symmetric_four_block_mod16_agent149.py): 700 split coefficient tuples and 113 admissible parameter residue pairs; all surviving odd-`b` pairs satisfy the theorem. This is a companion restriction only: it does not classify the even-`b` branch, the exceptional odd branch, or asymmetric four-block words, and does not change the original solution count.
+
 ## Conventional minimum-eccentricity integrality (A62)
 
 [Theorem and proof](im-results/min-eccentricity-last-run-agent62.md): for any fixed odd threshold prefix H of order N≥2 ending in a zero, adjoining d universal vertices gives E_min+I=diag(S(H),0_d)+J. A positive active pole follows from the spectral measure at an isolated prefix vertex; hence at most N−2 exact rational evaluations enumerate every integral last-block size, with a final exact polynomial split. N=1 is complete and all d work. For a=12n+8, b=(n+1)(12n+9), c=2,d=4 (n≥0), the shifted quotient factors into integer roots 1,2a+7,a,−a−1; a=12n+11 gives a second ray. This also supplies infinitely many genuine MIN-integral four-block words. [Lean](sims/DistanceInverseMin62.lean) verifies entrywise and symbolic determinant identities; [Python](sims/distance_pell_inverse_agent62.py) replays 200 family members. This is separate from the literal MAX convention and author-level pending review.
