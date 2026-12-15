@@ -1,0 +1,30 @@
+name: Agent 134 grouped expansion arithmetic
+on:
+  push:
+    branches:
+      - ci/agent134
+    paths:
+      - '.github/workflows/agent134-grouped-expansion.yml'
+      - 'problems/grouped-binomial-real-rooted-refinement/sims/GroupedExpansion134.lean'
+      - 'problems/grouped-binomial-real-rooted-refinement/sims/grouped_expansion134.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/grouped-binomial-real-rooted-refinement/sims/
+          sparse-checkout-cone-mode: false
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - name: Exact arithmetic and strict kernel check
+        run: |
+          set -euxo pipefail
+          lean --version
+          python3 problems/grouped-binomial-real-rooted-refinement/sims/grouped_expansion134.py
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/grouped-binomial-real-rooted-refinement/sims/GroupedExpansion134.lean
