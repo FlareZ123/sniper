@@ -5,6 +5,7 @@ on:
       - ci/agent71
     paths:
       - 'agents/agent71/research/run_full_replay71.py'
+      - 'agents/agent71/research/test_full_replay_manifest71.py'
       - '.github/workflows/agent71-davenport-full-replay.yml'
 permissions:
   contents: read
@@ -12,7 +13,17 @@ permissions:
 env:
   SOURCE_REVISION: 07eaea87b75391ff2e2364a2cd676a671c8ea539
 jobs:
+  preflight:
+    name: Validate exhaustive replay coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate disjoint complete source-row partition and immutable pins
+        run: python3 agents/agent71/research/test_full_replay_manifest71.py
   replay:
+    needs: preflight
     name: ${{ matrix.lane }} rows ${{ matrix.start }}-${{ matrix.end }}
     runs-on: ubuntu-latest
     timeout-minutes: 55
