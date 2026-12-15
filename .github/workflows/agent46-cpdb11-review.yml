@@ -7,6 +7,8 @@ on:
       - '.github/workflows/agent46-cpdb11-review.yml'
       - 'problems/bohemian-hollow-height/sims/CPDB11Review46.lean'
       - 'problems/bohemian-hollow-height/sims/cpdb11_review46.py'
+      - 'problems/bohemian-hollow-height/sims/HollowBound46.lean'
+      - 'problems/bohemian-hollow-height/sims/hollow_bound46.py'
 permissions:
   contents: read
 jobs:
@@ -33,3 +35,7 @@ jobs:
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/bohemian-hollow-height/sims/CPDB11Review46.lean
       - name: Independent integer subset-DP checks
         run: python3 problems/bohemian-hollow-height/sims/cpdb11_review46.py
+      - name: Kernel check state cover and exact tail
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/bohemian-hollow-height/sims/HollowBound46.lean
+      - name: Independently regenerate finite-state cover
+        run: python3 problems/bohemian-hollow-height/sims/hollow_bound46.py
