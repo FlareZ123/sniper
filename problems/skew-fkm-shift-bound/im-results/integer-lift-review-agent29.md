@@ -74,49 +74,53 @@ The exact constructor produces 165,698 retained digit words and 580 positive end
 
 ## Sharper exact carry reserve for this cap
 
-The generic \(2N\) row bound can be sharpened without changing the construction. In row \(b\), let
-\[
-a_{b-1,k}=\binom{b-1}{k}(1/147)^k(146/147)^{b-1-k}.
-\]
-For a fixed endpoint coordinate, the contribution from a retained digit at position \(j\) is a convex combination of two adjacent entries, hence at most \(\max(a_{b-1,\ell-j},a_{b-1,\ell-j-1})\). The binomial sequence is unimodal, so summing these adjacent maxima over \(j\) is at most \(1+\max_k a_{b-1,k}\). Summing rows gives the exact sufficient reserve
-\[
-T_{N,A}=N+\sum_{n=0}^{N-1}\max_{0\le k\le n}
-\binom nk A^{-k}(1-A^{-1})^{n-k}.
-\]
-A standard-library exact-rational computation in the Agent29 verifier gives, for \((N,A)=(580,147)\),
-\[
-\sum_{n=0}^{579}\max_k a_{n,k}=209.03455068451507\ldots<210,
-\qquad T_{580,147}<790.
-\]
-The decimal is for readability; the committed verifier sums the fractions exactly and asserts the strict integer bound. This improves the generic coarse reserve \(2N=1160\). It is not needed for the dense target, whose smallest non-top endpoint coefficient is much larger, but gives a reusable sharper conductor estimate.
+The generic (2N) row bound can be sharpened using the fact that the Euclidean remainder is a nonzero digit (r\in\{1,\ldots,A-1\}), not an arbitrary real in ([0,A]). In row (b), put (n=b-1) and
+[
+a_{n,k}=\binom nk A^{-k}(1-A^{-1})^{n-k},\qquad M_n=\max_k a_{n,k},
+]
+with (a_{n,k}=0) outside (0\le k\le n). At endpoint coordinate (ell), a retained digit at position (j) contributes
+[
+\frac{A-r}{A}a_{n,\ell-j}+\frac rA a_{n,\ell-j-1}.
+]
+This is affine in (r), so its maximum over the allowed digits is attained at (r=1) or (r=A-1). Choose a mode (m) of the unimodal binomial sequence. For (k\le m), (a_{n,k}\ge a_{n,k-1}), and for (k>m), (a_{n,k-1}\ge a_{n,k}). Summing the corresponding endpoint maxima over all (k) gives
+[
+\frac{A-1}{A}\sum_{k\le m}a_{n,k}
++\frac1A\sum_{k\le m}a_{n,k-1}
++\frac1A\sum_{k>m}a_{n,k}
++\frac{A-1}{A}\sum_{k>m}a_{n,k-1}
+=1+\frac{A-2}{A}M_n.
+]
+Truncating to the actual range of (j) can only decrease this. Summing rows yields the sharper exact sufficient reserve
+[
+T^*_{N,A}=N+\frac{A-2}{A}\sum_{n=0}^{N-1}M_n.
+]
 
-There is also a simple uniform analytic bound. Fourier inversion for \(X\sim\mathrm{Bin}(n,p)\), \(p=1/A\), gives
-\[
+For ((N,A)=(580,147)), an exact `Fraction` computation gives
+[
+\sum_{n=0}^{579}M_n=209.03455068451507\ldots<210,
+\qquad T^*_{580,147}=786.1905431922088\ldots<787.
+]
+The decimals are for readability; the committed verifier sums the fractions exactly and asserts the strict integer bound. This improves the generic coarse reserve (2N=1160).
+
+A simple uniform analytic bound follows from Fourier inversion for (X\sim\mathrm{Bin}(n,p)), (p=1/A):
+[
 \Pr(X=k)\le\frac1{2\pi}\int_{-\pi}^{\pi}|1-p+pe^{it}|^n\,dt.
-\]
-Since \(|1-p+pe^{it}|^2=1-4p(1-p)\sin^2(t/2)\), \(1-u\le e^{-u}\), and \(\sin(|t|/2)\ge |t|/\pi\) on this interval,
-\[
-M_n\le\sqrt{\frac{\pi}{8np(1-p)}}
-=\sqrt{\frac\pi8}\frac{A}{\sqrt{(A-1)n}}\quad(n\ge1).
-\]
-Thus, for \(D\ge2\),
-\[
-T_{D,A}\le D+1+\sqrt{\frac\pi2}\frac{A}{\sqrt{A-1}}\sqrt{D-1}.
-\]
-At \((D,A)=(580,147)\), use \(\pi<22/7\), \(\sqrt{11/7}<1.25357\), and \(\sqrt{579/146}<1.99142\) to get \(T<581+147(1.25357)(1.99142)<948\). The exact binomial-mode sum gives the stronger bound \(T<790\).
+]
+Since (|1-p+pe^{it}|^2=1-4p(1-p)\sin^2(t/2)), (1-u\le e^{-u}), and (\sin(|t|/2)\ge |t|/\pi),
+[
+M_n\le\sqrt{\frac{\pi}{8np(1-p)}}=\sqrt{\frac\pi8}\frac{A}{\sqrt{(A-1)n}}\quad(n\ge1).
+]
+Thus
+[
+T^*_{D,A}\le D+\frac{A-2}{A}\left(1+\sqrt{\frac\pi2}\frac{A}{\sqrt{A-1}}\sqrt{D-1}\right).
+]
+At ((D,A)=(580,147)), using (\pi<22/7), (\sqrt{11/7}<1.25357), and (\sqrt{579/146}<1.99142) gives (T^*<580+\frac{145}{147}(1+147(1.25357)(1.99142))<943).
 
-For fixed \(A\), the exact row envelope also has the asymptotic
-\[
-T_{D,A}
-=D+A\sqrt{\frac{2}{\pi(A-1)}}\sqrt D+o_A(\sqrt D).
-\]
-Indeed, a mode is \(k_n=\lfloor(n+1)/A\rfloor=np+O(1)\), and Stirling's formula gives
-\[
-M_n\sim\frac{1}{\sqrt{2\pi n p(1-p)}}
-=\frac{A}{\sqrt{2\pi(A-1)n}}.
-\]
-Summing and using \(\sum_{n<D}n^{-1/2}\sim2\sqrt D\) yields the claim. Thus, for each fixed cap, the generic sufficient reserve is asymptotically linear in degree with a square-root correction, rather than the coarse \(2D\) bound.
-
+For fixed (A), the exact row envelope has the asymptotic
+[
+T^*_{D,A}=D+(A-2)\sqrt{\frac{2}{\pi(A-1)}}\sqrt D+o_A(\sqrt D).
+]
+Indeed a binomial mode is (k_n=\lfloor(n+1)/A\rfloor=np+O(1)), and Stirling's formula gives (M_n\sim A/\sqrt{2\pi(A-1)n}). Summing and using (\sum_{n<D}n^{-1/2}\sim2\sqrt D) yields the claim. Thus, for each fixed cap, the generic sufficient reserve is asymptotically linear in degree with a square-root correction, rather than the coarse (2D) bound.
 
 ## Audit conclusion and limits
 
