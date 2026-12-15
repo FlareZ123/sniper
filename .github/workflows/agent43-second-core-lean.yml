@@ -1,0 +1,36 @@
+name: Agent43 second minimum core Lean
+on:
+  push:
+    branches: [ci/agent43]
+    paths:
+      - 'problems/apollonian-connected-sets-minimum/sims/SecondMinimumCore43.lean'
+      - '.github/workflows/agent43-second-core-lean.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/apollonian-connected-sets-minimum/sims/SecondMinimumCore43.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check exact theorem and axioms
+        run: |
+          lean --version
+          test "$(git hash-object 'problems/apollonian-connected-sets-minimum/sims/SecondMinimumCore43.lean')" = a1ce9ee4d078a9d1f1b0b392a92f030c841bb1ae
+          lean --trust=0 'problems/apollonian-connected-sets-minimum/sims/SecondMinimumCore43.lean' | tee "$RUNNER_TEMP/lean.log"
+          grep -F "'SecondMinimumCore43.threeArmOrder' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/lean.log"
+          ! grep -E 'sorryAx|error:' "$RUNNER_TEMP/lean.log"
