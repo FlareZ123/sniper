@@ -155,7 +155,7 @@ The necessary endpoint derivative inequality requires \(M_d(m)\le0\), so a posit
 - \(d=19\), every \(m=80,81,82,83,84,85\);
 - \(d=20\), every \(m=81,82,83,84\).
 
-The full reduced fractions are pinned in check_trace_finite_bridges in the endpoint Python checker; each is asserted exactly and is strictly positive. For d=20,m=80 the derivative margin is negative, so this first-order route does not extend to that case. Agent104's separate exact negative-tail certificate reports all-m tails beginning at m=86 for d=18 and d=19, and m=85 for d=20. Conditional on that tail certificate, combining the finite bridges proves cap m+1 impossible for all m>=80 when d=18 or 19, and all m>=81 when d=20. This improves the tail starts by six, six, and four parameter values respectively. It is an integrated lower-bound improvement, not a complete solution; the d=20,m=80 case remains unresolved by this derivative test.
+The full reduced fractions are pinned in check_trace_finite_bridges in the endpoint Python checker; each is asserted exactly and is strictly positive. The finite bridge does not settle d=20,m=80. Agent104's separate exact negative-tail certificate reports all-m tails beginning at m=86 for d=18 and d=19, and m=85 for d=20. Conditional on that tail certificate, combining the finite bridges proves cap m+1 impossible for all m>=80 when d=18 or 19, and all m>=81 when d=20. This improves the tail starts by six, six, and four parameter values respectively. It is an integrated lower-bound improvement, not a complete solution; the d=20,m=80 case remains unresolved by this derivative test.
 
 
 ## 5. Boundary-root multiplicity rigidity
