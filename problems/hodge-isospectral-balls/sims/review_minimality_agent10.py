@@ -111,6 +111,14 @@ def check_exchange():
     dualA = {tuple(sorted(swap56(v) for v in set(range(7))-set(t))) for t in missA}
     dualB = {tuple(sorted(swap56(v) for v in set(range(7))-set(t))) for t in missB}
     assert dualA == set(B) and dualB == set(A)
+    # Verify the full Alexander dual face definition, not just its facet candidates.
+    for facets, expected in ((set(A),set(B)),(set(B),set(A))):
+        complex_faces = {s for f in facets for k in range(5) for s in combinations(f,k)}
+        dual_faces = {s for k in range(8) for s in combinations(range(7),k)
+                      if tuple(sorted(set(range(7))-set(s))) not in complex_faces}
+        dual_facets = {s for s in dual_faces
+                       if not any(set(s) < set(t) for t in dual_faces)}
+        assert {tuple(sorted(swap56(v) for v in t)) for t in dual_facets} == expected
     # No absent tetrahedron is a minimal nonface: it contains an absent triangle.
     for facets, missing in ((set(A),set(missA)),(set(B),set(missB))):
         for tet in combinations(range(7),4):
