@@ -1,0 +1,35 @@
+name: Agent120 rank-seven weighted capacity theorem
+on:
+  push:
+    branches: [ci/agent120]
+    paths:
+      - 'problems/equal-rank-support-partitions/sims/RankSevenCapacity120.lean'
+      - '.github/workflows/agent120-rank-seven-capacity.yml'
+      - '.github/actions/setup-pinned-lean/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/equal-rank-support-partitions/sims/RankSevenCapacity120.lean
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Confirm exact source
+        run: test "$(git hash-object 'problems/equal-rank-support-partitions/sims/RankSevenCapacity120.lean')" = 8b02b487b608080e6b708642f62e7956591ec192
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Elaborate and independently replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean --version
+          cp 'problems/equal-rank-support-partitions/sims/RankSevenCapacity120.lean' /tmp/RankSevenCapacity120.lean
+          cd /tmp
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o RankSevenCapacity120.olean RankSevenCapacity120.lean | tee axioms.txt
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' axioms.txt)" = 9
+          if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler|_native' axioms.txt; then exit 1; fi
+          LEAN_PATH=/tmp leanchecker --verbose RankSevenCapacity120
