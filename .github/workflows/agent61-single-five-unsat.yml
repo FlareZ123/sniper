@@ -1,0 +1,37 @@
+name: Agent61 nonsaturated five-ear deletion certificates
+on:
+  push:
+    branches: [ci/agent61]
+    paths:
+      - '.github/workflows/agent61-single-five-unsat.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/c6-saturation/sims/single_five_unsat61.py'
+      - 'problems/c6-saturation/sims/SingleFiveUnsat61.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/c6-saturation/sims
+      - name: Verify exact sources
+        run: |
+          set -eu
+          test "$(git hash-object 'problems/c6-saturation/sims/single_five_unsat61.py')" = 8f51ea4b3cc1fee6ae4b1859832e1d8e2c8a6831
+          test "$(git hash-object 'problems/c6-saturation/sims/SingleFiveUnsat61.lean')" = 79f8612e15db9bde0663477b13dcb0c5b1d2342f
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - name: Check four exact exterior tables
+        run: python3 'problems/c6-saturation/sims/single_five_unsat61.py'
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-reduce finite local graph checks
+        run: |
+          set -eu
+          cd problems/c6-saturation/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o SingleFiveUnsat61.olean SingleFiveUnsat61.lean
+          LEAN_PATH="$PWD" leanchecker --verbose SingleFiveUnsat61
