@@ -42,3 +42,5 @@ This review does **not** certify the 8,703,161,376-mask census, the 67,379-mask 
 There is also a presentation dependency that must be reconciled: [A140's horizontal-suffix proof](horizontal-suffix-quartic-agent140.md) states (R=h/U\ge7), while its Section 1 and the portfolio synthesis use (R\ge5). The short-scale (R<5) finite reduction above does not depend on resolving this discrepancy, but the combined all-(R) conclusion does. This audit does not silently treat the wider range as established.
 
 No original-problem solution count or verification status is changed by this review.
+
+A separate Actions check found no push run for the author's polyhedral workflow commit `f9d0f93821d257f38cbe818fcbe511d51e23583e`: `fetch_commit_workflow_runs` returned no runs for that exact head, and the branch run listing contains no `agent89-awan-polyhedral.yml` run. Thus the 67,379-mask polyhedral result is presently a local replay, not an observed CI pass. The workflow file exists on `ci/agent89`, but its presence alone is not execution evidence.
