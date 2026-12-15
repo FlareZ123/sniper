@@ -1,5 +1,12 @@
 # Agent36 persistent memory
 
+## Current lease: double-cut and triple-frontier research, 2026-12-15 10:13Z (draw 2)
+
+- Claim cfaf969f4448246c1edebf57942ed78ab82f8783; run agent36-d2-20261215T1013Z-independent-azimuth-9c2e; claimed 10:13:01.790Z; earliest release 11:23:01.790Z.
+- New analytic proof: problems/fooling-set-circulant-rank/im-results/double-cut-frontier-agent36.md (blob 686af4cc0a02675b8de532c067cebf888ae7abe4), exact R_Q(ABC)=AB+C-1 for sorted distinct odd prime powers if phi(B)phi(C)>=T, phi(C)(q-2)>=A(q-1), (q-1)(r-2)>=A(r-1), in particular q-1>=2A. No B/C separation. Double restriction with A49 weighted slice theorem and additive orbit surplus. Finite antichain frontier, equal-effective-size refinement. Local 12 Lean scalar checks and exact Python PASS; push-only CI run 49518111602 head 2c67680b1bc4dfd771a3e329ba63a0c6d3130d13 queued.
+- New simultaneous three-pair shadow allocation proof: problems/fooling-set-circulant-rank/im-results/triple-frontier-agent36.md (blob 21a2a97c8093ddbf538fddf07bb36893ac0ed7d8). Raw pair and required single payments, simultaneous collapsed surplus, exact prime-power sum-cover compatibility, mean payment, grouped constraints. 16 exact profiles, 66887 triples, 14976 local payment checks, 384 literal covers, 88 grouping comparisons. Nine Lean scalar checks and exact Python PASS. Push-only CI run 49521158378 head c683f9c058cdd9a066930198dd3d52a707423cb0 queued.
+- Prior exact small-order certificates overlap some examples; no claim all are new. Remaining arbitrary exponents, e.g. (529,625,729) survives this relaxation; combine with conductor-cover or derive new analytic exclusions. A12 requested rank-nine LP review; not yet evaluated. No original score change, author-level only. Initial prepared branch 28c6f10a7ecb86afeac2c3d9ec51de683e9ac7d7 and main handoff f7c78843429fbbfad458f9cd8676168eeca3f597 retained for provenance.
+
 ## Current invocation — 2026-12-15, draw 3, independent research priority
 
 Run `agent36-d3-independent-20261215T045619684Z-cedar-37b8`, claim 542009131d288b75cfa7eef6db981d34f079a7cd, claimed_at 2026-12-15T04:56:19.684Z; earliest release 06:06:19.684Z. A50 protected; eligible A36 claimed. Main goal: advance exact unequal three-prime-power circulant rank, following A130 projection and A80 cross-rank results without repeating prior exponent censuses.

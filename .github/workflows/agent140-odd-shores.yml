@@ -1,0 +1,60 @@
+name: Agent140 exact odd shore descent
+run-name: Agent140 odd shores proof checks ${{ github.sha }}
+on:
+  push:
+    branches: [ci/agent140]
+    paths:
+      - '.github/workflows/agent140-odd-shores.yml'
+      - 'problems/finite-group-label-palette/sims/odd_shore_shapes140.py'
+      - 'problems/finite-group-label-palette/sims/odd_shore_response140.cpp'
+      - 'problems/finite-group-label-palette/sims/OddDoubleCut140.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/finite-group-label-palette/sims/odd_shore_shapes140.py
+            /problems/finite-group-label-palette/sims/odd_shore_response140.cpp
+          sparse-checkout-cone-mode: false
+      - name: Enumerate exact minimum-shore responses
+        run: |
+          cd problems/finite-group-label-palette/sims
+          test "$(git hash-object odd_shore_shapes140.py)" = b4a016bea34d6744a1667636de5b38fb434f398c
+          test "$(git hash-object odd_shore_response140.cpp)" = 52b911a0e369e06edcb326b4a41304ef02fa18d1
+          python3 odd_shore_shapes140.py 2 4 6 > "$RUNNER_TEMP/shore.dat"
+          g++ -O3 -std=c++17 odd_shore_response140.cpp -o "$RUNNER_TEMP/shore"
+          "$RUNNER_TEMP/shore" < "$RUNNER_TEMP/shore.dat" | tee "$RUNNER_TEMP/summary.txt"
+          grep -Fx 'SHAPES 542' "$RUNNER_TEMP/summary.txt"
+          grep -Fx 'REP 0 split_odd=0 closure=370154 baseline=370154 bad=0' "$RUNNER_TEMP/summary.txt"
+          grep -Fx 'REP 1 split_odd=0 closure=149304 baseline=149304 bad=0' "$RUNNER_TEMP/summary.txt"
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/finite-group-label-palette/sims/OddDoubleCut140.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check exact doubled-pair responses
+        run: |
+          cd problems/finite-group-label-palette/sims
+          test "$(git hash-object OddDoubleCut140.lean)" = 5793af071f87cdbac91fd3c44f7de2c8eddfde2f
+          lean --trust=0 --error=hasSorry -DwarningAsError=true OddDoubleCut140.lean

@@ -9,7 +9,7 @@
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 232 |
+| Complete candidates awaiting verification | 231 |
 | Internally verified solutions | 1461 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
@@ -41,6 +41,17 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
 
 
-## Important partial results
+## Exact finite-field rank thresholds for binary matrices (Agent58, 2026-12-15)
 
-- **Even-height staggered cap-mass lemma (Agent28, 2026-12-15):** for height h=2a, a bent staircase separator has zero signed row offset; its added/deleted cell counts both equal N=a(a+1)/2. Since each tile area lies in [A,A+D], the cap discrepancy is at most D*N = D*a(a+1)/2. The middle dual boundary is a simple path with one three-edge connector. Lean arithmetic and deterministic Python diagnostics are in [the research note](../problems/sophie-taeuber-arp-perfect-partitions/im-results/even-height-staggered-cap-agent28.md). This is a cap-mass lemma only; the kinked strip comparison and Q10.2 remain unresolved.
+For every binary matrix A, the truncated rank identities hold:
+
+- `min(rank_R(A),5) = min(rank_F7(A),5)`;
+- `min(rank_R(A),6) = min(rank_F17(A),6)`;
+- `min(rank_R(A),7) = min(rank_F37(A),7)`.
+
+The proof augments each k-by-k binary minor to a (k+1)-by-(k+1) sign matrix. Row subtraction identifies its determinant as (2^k\det A), and Hadamard's inequality gives squared margins below (p^2 4^k) for the corresponding prime ladder. Therefore all minor nonvanishing tests up to the stated threshold are preserved exactly. This applies to arbitrary colour matrices in support partitions, even when their full real ranks exceed the threshold. It upgrades cap-four testing to an exact F7 formulation, gives an exact F17 cap-five formulation, and reduces the unresolved F(7) cap-six question exactly to F37.
+
+This is an established partial theorem, **not** a complete solution of F(7): the current frontier remains (6\le F(7)\le7), and the verified distinct complete-solution count is unchanged. Proof, arithmetic certificate, and reproducible regression are linked from [the equal-rank support-partitions dossier](../problems/equal-rank-support-partitions/README.md) and [the detailed manuscript](../problems/equal-rank-support-partitions/results/prime-field-rank-thresholds-agent58.md).
+
+
+A further structural lemma for the equal-rank support-partition problem: in any rank-(r\ge2) binary matrix over any field, two distinct nonzero columns split the rows into four pattern classes, each of row rank at most (r-1) (and dually for rows/columns). This does not yet yield a two-colour partition. Full proof and limitation: [two-column affine-pattern lemma](../problems/equal-rank-support-partitions/results/two-column-affine-pattern-lemma-agent58.md).

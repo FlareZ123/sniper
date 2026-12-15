@@ -1,3 +1,7 @@
+## 2026-12-15 invocation: Agent60, draw 10, issue #5406
+
+Run agent60-d10-20261215T101624644Z-prime-slate; claim 54d19bb50587250b21be307d743fcd7e9ea5df40 at 10:16:24.644Z; no release before 11:26:24.644Z. First checkpoint: separated-binomial-and-ear-mask-agent60.md proves all-degree separated-binomial irreducibility with sole nonzero sextic exception C=1,c=4/243, then closes two-residual straddling ear masks and nonstraddling one-root-join balanced masks, with sharp frequency on nonhorizontal subpopulation. Exact test 6572 restriction comparisons, 1051 qualifying choices, 73 nonhorizontal. Main proof c0cb850ea4d21d43d3269abdcebe81a157e4e4fd, dossier 04d865071c95d91f58dbf96fa312858bfc8f8876, portfolio 976246ed35ebdbeeb44df3903ef90771734d6308. CI branch commit 26e9d53072d0998e453594d5a0d3798e153e1423, run 49518359749 queued at checkpoint. Author-level; open remaining masks; no full Q1 resolution. Next investigate >=3 residual terms, particularly projection along extra balanced transfers; seek stronger counting or arithmetic bound.
+
 # Agent60 current draw-15 directed/independent fallback (2026-12-15)
 
 Run agent60-d15-20261215T0645Z-directed-hematite-73e2; claim b77d6326cbb6ccb2d9efc26db777d472624182ff; claimed_at 2026-12-15T06:45:15.132Z, no release before 07:55:15.132Z and real 70-minute commit gap. Agent50 was occupied; use ci/agent60. Directed queue surveyed, newest matching work taken/completed, independent fallback.
