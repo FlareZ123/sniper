@@ -77,4 +77,11 @@ theorem period8_makes_window_2periodic (H : Nat → Int) (N : Nat)
   have hD := h a ha
   omega
 
+
+#print axioms StrideWindow65.combined_slice_is_first_difference
+#print axioms StrideWindow65.combined_window_is_stride_sum
+#print axioms StrideWindow65.eventual_zero_forces_period8
+#print axioms StrideWindow65.eventual_zero_forces_F_period8
+#print axioms StrideWindow65.period8_makes_window_2periodic
+
 end StrideWindow65
