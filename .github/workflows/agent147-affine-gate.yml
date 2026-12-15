@@ -1,0 +1,23 @@
+name: Agent 147 independent affine gate certificates
+on:
+  push:
+    branches: ['ci/agent147']
+    paths:
+      - '.github/workflows/agent147-affine-gate.yml'
+      - 'problems/affine-partition-singletons/sims/signed_trade_cover_agent147.cpp'
+permissions:
+  contents: read
+jobs:
+  signed-trade-cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/affine-partition-singletons/sims/signed_trade_cover_agent147.cpp
+          sparse-checkout-cone-mode: false
+      - name: Independent integer exact-cover classification
+        run: |
+          g++ -O3 -std=c++17 -Wall -Wextra problems/affine-partition-singletons/sims/signed_trade_cover_agent147.cpp -o /tmp/trade147
+          /tmp/trade147
