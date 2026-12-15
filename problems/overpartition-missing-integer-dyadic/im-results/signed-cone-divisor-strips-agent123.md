@@ -88,7 +88,7 @@ Consequently, for any fixed pair ((v,a)), the second shell can contain at most t
 
 - [`ParityCone123.lean`](../sims/ParityCone123.lean) kernel-checks both orientation reductions, diagonal cancellation, both factor-free shell equivalences, the fact that either shell forces the strict smaller factor, and the unordered-pair shell parity identity. Strict local command:
   `lean --trust=0 -DwarningAsError=true ParityCone123.lean`.
-- [`test_signed_cone_strips123.py`](../sims/test_signed_cone_strips123.py) compares the original signed ordered-factor count, the two-strip count, and the single-divisor shell count. It checks (3\le m\le22), and exhaustively checks local inequalities for (1\le v<20), (1\le a<48), (a\le b<64). These are regression checks, not a proof of an infinite-tail statement.
+- [`test_signed_cone_strips123.py`](../sims/test_signed_cone_strips123.py) compares the original signed ordered-factor count, the two-strip count, and the single-divisor shell count. It checks (3\le m\le22), and exhaustively checks local inequalities for (1\le v<20), (1\le a<48), (a\le b<64). The script also checks the piecewise lower-endpoint simplification and the (13/5) width bound on a finite grid. These are regression checks, not a proof of an infinite-tail statement.
 - The CI workflow is branch-scoped to `ci/agent123`; a run counts as completed evidence only after its `head_sha` matches the final test commit.
 
 ## What this changes, and what it does not
