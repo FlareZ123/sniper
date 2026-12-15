@@ -74,7 +74,7 @@ For context, this path/forest family does not give an unbounded strong-coloring 
 
 ## Formal and computational support
 
-- sims/PathWeakBound.lean kernel-checks the numerical binary-split lemma |T|≤2^{height(T)}−1 and its corollary that height(T)≤M implies |T|≤2^M−1. The path-order-to-split-tree correspondence and weak-reachability ancestor argument are proved above; the Lean file formalizes the numerical lemma, not the entire graph-theoretic correspondence.
+- sims/PathWeakBound.lean kernel-checks the numerical binary-split lemma |T|≤2^{height(T)}−1 and its corollary that height(T)≤M implies |T|≤2^M−1. The path-order-to-split-tree correspondence and weak-reachability ancestor argument are proved above; the Lean file formalizes the numerical lemma and height corollary, not the graph-theoretic correspondence or the balanced-order upper-bound construction.
 - sims/check_path_weak_bound.py exhausts all orderings through P_8 and all 126 orientations for 2≤n≤7. These are regression checks, not the all-n proof.
 - Local Lean 4.36.0-rc2 passes with no sorry; #print axioms split_tree_size_bound reports only [propext, Quot.sound].
 
