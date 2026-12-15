@@ -12,14 +12,20 @@ For a marker a^N, no intermediate depth is prescribed. If s_j prefixes of rank j
 
 ## Exhaustive finite result
 
-The script `sims/rank_two_joint106.py` implements Sardinas–Patterson, the exact stock DP, and marker completion. It enumerates every subset of size 1 through 4 from all binary words of lengths at most K with exactly one or two b's, for K=2,3,4,5. For each UD source it separately checks that adjoining a^(2K+1) remains UD.
+The scripts `sims/rank_two_joint106.py` and `sims/rank_two_joint106_larger.py` implement Sardinas–Patterson, the exact stock DP, and marker completion. The first enumerates subsets of size 1 through 4 from all binary words of lengths at most K with exactly one or two b's, for K=2,3,4,5. The second extends the census to sizes 5 and 6 for K=3,4. For every UD source it separately checks that adjoining a^(2K+1) remains UD.
 
-- 66,130 source subsets tested; 54,775 were UD and passed the marker-extension check.
-- Every exact joint optimum was at most 2|D|, including all 22,171 non-prefix UD sources.
+- 120,856 source subsets tested; 65,977 were UD and passed the marker-extension check.
+- Every exact joint optimum was at most 2|D|, including all 28,004 non-prefix UD sources.
 - The largest ratio among non-prefix sources was 3/2, attained by D={b,ba}: demands (1,2), exact joint optimum 3 leaves.
 - The overall largest ratio was 2, attained by D={b}, with one short leaf and one marker leaf.
 
-All arithmetic is integer exact. The finite census is reproducible with Python's standard library and runs in the push-triggered workflow on `ci/agent106`.
+All arithmetic is integer exact. The finite census is reproducible with Python's standard library; both scripts run in the push-triggered workflow on `ci/agent106`.
+
+## A scalar obstruction that UD excludes
+
+The weighted Kraft inequality alone does not force the observed small cardinality. Consider numerical demands W_1=1, W_2=4, W_3=4 and a marker at N=7. Their weighted Kraft sum is 1/3+4/9+4/27=25/27. The smallest rank-one/rank-two source realization has four short words: b at depth one, ab and ba at depth two, and any one of aab, aba, baa at depth three. Its exact joint optimum is 12 leaves, exceeding 2(4+1)=10.
+
+This profile is not UD: it necessarily contains b, ab, ba, and the explicit collision b·ab=ba·b. A kernel-checked list-of-characters identity is recorded in `sims/RankTwoJoint106.lean`. This is a useful negative control: a Kraft-only relaxation admits a profile that would defeat the constant 2, while the actual UD hypothesis excludes it before optimization. The larger numerical profile W_2=5, W_3=10 similarly forces the length-two set {ab,ba,bb} and two rank-one length-three words; every such pair has one of the three exact collisions in the same Lean file.
 
 ## Scope and next obligation
 
