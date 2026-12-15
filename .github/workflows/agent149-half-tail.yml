@@ -1,0 +1,37 @@
+name: Agent149 half-tail threshold transport
+on:
+  push:
+    branches: [ci/agent149]
+    paths:
+      - 'problems/tian-wu-rainbow-stability/sims/HalfTail149.lean'
+      - 'problems/tian-wu-rainbow-stability/sims/check_half_tail149.py'
+      - '.github/workflows/agent149-half-tail.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          curl --fail --location --retry 3 'https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst' -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Exact source and strict independent kernel checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'c64fb1555647b9e88c422b57b75dc4693946f36e7757352aa6348c44ff427e72  problems/tian-wu-rainbow-stability/sims/HalfTail149.lean' | sha256sum -c -
+          echo 'f5240e87434297e1a644386f8aaaff5cffbad25a21e4f12f86b95d0f022577c6  problems/tian-wu-rainbow-stability/sims/check_half_tail149.py' | sha256sum -c -
+          cp 'problems/tian-wu-rainbow-stability/sims/HalfTail149.lean' "$RUNNER_TEMP/"
+          cd "$RUNNER_TEMP"
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o HalfTail149.olean HalfTail149.lean | tee axioms.txt
+          if grep -E 'sorryAx|ofReduceBool|trustCompiler' axioms.txt; then exit 1; fi
+          test "$(grep -c 'axioms' axioms.txt)" -eq 13
+          LEAN_PATH="$PWD" leanchecker HalfTail149
+      - name: Exact rank and literal-mask transport diagnostics
+        run: python3 'problems/tian-wu-rainbow-stability/sims/check_half_tail149.py'
