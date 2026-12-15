@@ -158,15 +158,17 @@ def endpoint_transform_of_determinant(d, m, C):
 def check_endpoint_coefficient_ratio():
     d, m, N = 9, 145, 580
     bad_by_cap = {}
+    coeffs_by_cap = {}
     for C in (146, 147):
         coeffs = endpoint_transform_of_determinant(d, m, C)
+        coeffs_by_cap[C] = coeffs
         rho = Q(C, C+1)
         bad = [k for k in range(N)
                if (k+1)*coeffs[k+1] > (N-k)*rho*coeffs[k]]
         bad_by_cap[C] = bad
     assert bad_by_cap[146] == list(range(547, 580))
     assert bad_by_cap[147] == []
-    margin = 580*endpoint_transform_of_determinant(d, m, 146)[580] - Q(146, 147)*endpoint_transform_of_determinant(d, m, 146)[579]
+    margin = 580*coeffs_by_cap[146][580] - Q(146, 147)*coeffs_by_cap[146][579]
     assert margin == Q(
         1272459693185227138016170358206331188465121239570855779922791898127592503,
         134110432146385883894154387061581584005507359601325475358460636014500)
