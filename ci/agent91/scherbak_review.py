@@ -34,7 +34,7 @@ def compile_lean(work, name, expected_axioms, env):
         text=True, env=env,
     )
     print(log, flush=True)
-    declarations = re.findall(r"depends on axioms: \\[(.*?)\\]", log)
+    declarations = re.findall(r"depends on axioms: \[(.*?)\]", log)
     allowed = {"propext", "Classical.choice", "Quot.sound"}
     used = {axiom.strip() for declaration in declarations for axiom in declaration.split(",")}
     if len(declarations) != expected_axioms or not used <= allowed or "sorryAx" in log or "Lean.ofReduceBool" in log:
