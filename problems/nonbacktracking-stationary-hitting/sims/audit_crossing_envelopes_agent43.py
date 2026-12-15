@@ -132,7 +132,7 @@ def trial(rng,K,k):
         deleted=[(u-(u>root),v-(v>root)) for u,v in edges if u!=root and v!=root]
         a,b=[v-(v>root) for v in rn]
         if not connected(n-1,deleted):return ("ROOT_DELETION_DISCONNECTED",rn)
-        Ld,vd,ixd=grounded_laplacian(n-1,deleted,a);Gd=inverse(Ld)
+        ground=next(i for i in range(n-1) if i not in (a,b))\n        Ld,vd,ixd=grounded_laplacian(n-1,deleted,ground);Gd=inverse(Ld)
         rdel=Gd[ixd[a]][ixd[a]]+Gd[ixd[b]][ixd[b]]-2*Gd[ixd[a]][ixd[b]]
         expected=(1+rdel)/(2+rdel)
         if root_res[0]!=expected:return ("ROOT_PAIR_FORMULA",root_res[0],expected,rdel)
