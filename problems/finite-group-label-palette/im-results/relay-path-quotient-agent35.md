@@ -16,7 +16,7 @@ Fix an input bit x at the left endpoint. If the unique passive edge has sign sig
 
 ### Even ambient parity
 
-Every list has three residues. If ell=1 there are at most two forbidden endpoint residues, so at least one choice. If ell>=2, restrict the first and last lists by their genuine endpoint comparison, leaving at least two choices at each; greedily color from left to right, each step avoiding at most the preceding color. Across a passive edge no comparison is imposed. Thus **every even relay path has exactly the full target-row bit relation y=x xor sigma**, independent of length and negative-loop pattern. Each target pair admits both possible input bits.
+Every list has three residues, i.e. it is the complement of one forbidden color in a four-color set. The kernel-checked generic lemma `sims/RelayPathColoring35.lean` (`colorPath_good`) constructs a proper coloring of any finite path with such lists between arbitrary prescribed endpoint colors. Apply it directly when all core edges are genuine. A passive edge splits the comparison path into at most two chains, each with at most one prescribed external endpoint; apply the same lemma with an arbitrary dummy endpoint color at the unconstrained end. Thus **every even relay path has exactly the full target-row bit relation y=x xor sigma**, independent of length and negative-loop pattern. Each target pair admits both possible input bits.
 
 ### Odd ambient parity
 
@@ -76,7 +76,7 @@ This completes the analytic reduction to 206 physical seed representatives per p
 [CI 49453057172](https://github.com/FlareZ123/sniper/actions/runs/49453057172), head `d7cdfe5d6a01d50f0573526899c245b1dbb4758a`, completed with mixed results. Arithmetic job 152231065821 **SUCCESS**: 5,832 triple and 104,976 quadruple sumset cases, thin counts 0–8, 512 binary rectangles, 320 literal rigid-wire rows, 2,016 hub local-state trials, and the 24-vertex fixture full 16×9 response and explicit global witness. Relay job 152231065559 **FAILURE**: its old ordinary odd certificate has 3,344 masks in each thin-end filter and the direct relay join is uncovered at ordered S-P keys 1111,1139, negative-indicator option 1 (bitmask 2). Decoded inputs are (p,q,m,n,c,d,g,k,a,b,f)=(1,1,1,0,1,0,1,0,0,1,0) and (1,1,0,0,1,1,1,0,0,1,0), output (1,1,1,0,0,0,1,2,0,0,0). This is an exact failure of closure of the **old antichain under the additional relay operation**, not a graph-level obstruction or failure of the ordinary odd theorem. It demonstrates why an extension is required; the preferred 14/28 seed-only route and both direct fallback workflows are queued. No claim is made that this particular mask pair has been reconstructed as a minimal literal graph.
 
 
-## 4. Independent relay-path checks (2026-12-15)
+## 6. Independent relay-path checks (2026-12-15)
 
 The even-parity path response has a separate kernel-checked combinatorial core. In `sims/RelayPathColoring35.lean`, four colors are represented by a finite inductive type, and each internal vertex is allowed every color except one. The theorem `colorPath_good` constructs a proper coloring between arbitrary prescribed endpoint colors for every finite path. Its local greedy step excludes at most two colors; the final step excludes at most three. The axiom inventory reports only Lean's standard `propext`.
 
