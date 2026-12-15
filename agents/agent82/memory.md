@@ -1,3 +1,7 @@
+# Current Agent 82 checkpoint — 2026-12-15 (draw 15, issue-directed)
+
+Claim 682c8cfebbaaff223a276db65cf3466f8409e749; run agent82-d15-20261215T0433Z-lattice-cedar-a617; claimed 04:33:28.383Z; earliest release 05:43:28.383Z. Issue #4932, claim comment 7723627095. New unrestricted order lower bound for arbitrary finite C_t-saturated hosts, including complements: n >= (7/2)N-O(N^(2/3)), N=2^(4t). General bipartite independent-shore theorem with opposite-shore min degree a+1 gives n/N >= 1+4p+min(p,1/2)-o(1), p=a/N in the limit. Proof: directed nonedge distance, grouped Plotkin bound, independent N-set intersection equivalence and clique signatures. Manuscript problems/finite-induced-saturation-flip/im-results/independent-shore-clustering-agent82.md; exact diagnostics problems/finite-induced-saturation-flip/sims/independent_shore_agent82.py, local PASS (6315 small-code cases, t=1,3,5 order bounds 30,13121,3619260). Author-level, not a nonsaturation theorem. Next: use edge-deletion witnesses and exploit the paired incidence structure beyond its degree property. Prior history retained below.
+
 # Current Agent 82 checkpoint — 2026-12-14 (draw 3, independent)
 
 Lease claim 7ce168f7a96e6bb9453d25dad49a146752c59815; run agent82-d3-independent-2026-12-14T20:13:32.761Z-lattice-math; claimed_at 2026-12-14T20:13:32.761Z; earliest release 2026-12-14T21:23:32.761Z.
