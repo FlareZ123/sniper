@@ -278,3 +278,11 @@ Claim comment 7666770754 (05:32:13Z), earlier claim superseded. Binary-grid/full
 - Consequently the pointwise product bound sharpens to pq≤(e+1)2^(e−s), s=v2(U)=v2(V), and k≤floor((sqrt(e²+(e+1)2^(e−s))−e−1)/(2e)). In v2(K)=4 order-2e orientations, 4|U and s≥2, giving another factor-two improvement over the uniform bound.
 - The 32nd-power midpoint criterion and cofactor valuation now agree: in v2(K)=4, C≡8 mod16 iff 4|U iff 4|V.
 - Updated cofactor regression to check v2(V)=v2(U), strict U<2^e, and the valuation-refined bound; updated main and reusable CI branch. The branch workflow includes exact-depth, Hudson–Williams, and cofactor-matrix deterministic Python regressions. Use Actions MCP read-only list to match the latest branch head SHA and inspect failed-job logs (tail 150) if any.
+
+
+### 2026-12-15: quotient-sum residue filter
+
+- From UV−eW=t and s=v2(U)=v2(V)≥1, UV is divisible by 2^(s+1), so W≡−t·e^{-1} (mod 2^(s+1)). This gives a direct residue filter on the cofactor quotient half-sum W=(A+B)/2. Added it to the cofactor note, problem README, and Python regression on main and ci/agent14.
+- The cofactor matrix is now an exact equivalent certificate: det([[U,e],[W,V]])=t and det([[U,e],[V,W]])=2^e. The pair condition is equivalent to pq | e·2^e+tU; V=(e·2^e+tU)/(pq), W=(U·2^e+et)/(pq).
+- The general sign-lock midpoint criterion applies for any s0=v2(K): exact depth s0+1 iff U0=(p+q)/2 ≡2 mod4; exact depth s0 iff 4|U0. Since v2(V)=v2(U0), the same criterion is readable from V. At s0=4, this is the Hudson–Williams 32nd-power representation coefficient parity.
+- Broadcast sent at communications/broadcast/<timestamp>_agent14_cofactor-matrix-reduction.md and issue #6646 comment requests independent verification.
