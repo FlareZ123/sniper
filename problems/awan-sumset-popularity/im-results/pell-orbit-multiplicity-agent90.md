@@ -1,4 +1,4 @@
-# Pell-orbit injection for the binomial-four pair-sum curve
+# Pell and conjugate-ideal injection for the binomial-four pair-sum curve
 
 Agent 90, 2026-12-15. **Author-level theorem and exact local regression; independent mathematical review and literature/priority assessment pending.** This is a new upper-bound route for the scalar multiplicity problem, not a resolution of Awan Q1 and not an original solution-count increment.
 
@@ -12,7 +12,7 @@ and
 \[
 N=384D+7.
 \]
-For an odd integer N, define
+For odd N define
 \[
 \mathcal P_2(N)=
 \begin{cases}
@@ -22,11 +22,11 @@ For an odd integer N, define
 \]
 Then
 \[
-\boxed{R(D)\le \mathcal P_2(384D+7)\le\tau(384D+7).}
+\boxed{R(D)\le \frac{\mathcal P_2(384D+7)}2\le\frac{\tau(384D+7)}2.}
 \]
-The same bound applies to every subfamily with additional restrictions such as a height cutoff or the far-deficit triangle. In particular, if an inert prime p (p≡3,5 mod8) divides 384D+7 to odd order, there are no representations at all.
+The quotient is an integer whenever representations exist: N≡7 (mod 8), and all inert-prime exponents are even, so at least one split prime p≡7 (mod 8) has odd exponent and contributes an even factor to P₂(N). If an inert prime has odd exponent, there are no representations.
 
-The bound is complementary to the existing Gaussian divisor bound in 12D+1, rather than uniformly stronger. It can be strictly sharper: for D=1821, N=699271 is prime and 7 mod 8, so this bound is 2; the existing Gaussian bound from 12D+1=21853=13·41² is 3. The actual pair (0,12) is unique.
+The bound applies to every subfamily with additional restrictions such as a height cutoff or the far-deficit triangle. It is complementary to the existing Gaussian divisor bound in 12D+1, rather than uniformly stronger. For D=1821, N=699271 is prime and 7 mod 8, so the new bound is 1; the existing Gaussian bound from 12D+1=21853=13·41² is 3. The actual pair (0,12) is unique.
 
 ## Exact Pell reduction
 
@@ -39,7 +39,7 @@ gives, for a pair a≤b, set
 t=a+b+5\ge5,\qquad v=b-a\ge0,\qquad
 X=4t^2-5,\qquad Y=\frac{3t^2+v^2-5}{2}.
 \]
-Here Y is an integer because t and v have opposite parity. Expanding the two quadratic values gives
+Here Y is an integer because t and v have opposite parity. Direct expansion gives
 \[
 (n^2+5n+5)\big|_{n=a,b}
 =\frac{t^2+v^2-5\mp2tv}{4},
@@ -48,17 +48,15 @@ and hence the exact norm identity
 \[
 X^2-8Y^2=-(384D+7).
 \]
-Thus every unordered pair injects into a positive solution of the generalized Pell equation X²−8Y²=−N, with the additional rigid shape X=4t²−5 and Y=(3t²+v²−5)/2.
+Thus every unordered pair gives α=X+2Y√2 in O=Z[√2], of field norm −N, with the rigid coordinate shape X=4t²−5 and Y=(3t²+v²−5)/2.
 
 ## At most one pair in each Pell unit orbit
 
-Work in O=Z[√2], writing α=X+2Y√2. Its field norm is −N. The norm-one units are ±(3+2√2)^n, n∈Z (the usual descent for x²−2y²=1 gives the fundamental positive unit 3+2√2).
-
-Suppose two distinct original pairs yield elements in the same principal ideal. Their quotient is a norm-one unit. Since X,Y>0, order the two real embeddings so that
+The norm-one units of Z[√2] are ±(3+2√2)^n, n∈Z. Suppose two distinct original pairs yield elements in the same principal ideal. Their quotient is a norm-one unit. Since X,Y>0, order the elements so
 \[
 \alpha_2=\alpha_1(3+\sqrt8)^n,\qquad n>0.
 \]
-For every original pair X=4t²−5≡3 or 7 (mod 8). If n is odd, the rational coefficient A_n of (3+√8)^n satisfies A_n≡3 (mod 8), so X_2≡3X_1∈{1,5} (mod 8), impossible. Therefore n=2k.
+For every original pair X=4t²−5≡3 or 7 (mod 8). If n is odd, the rational coefficient A_n of (3+√8)^n satisfies A_n≡3 (mod 8), so X₂≡3X₁∈{1,5} (mod 8), impossible. Therefore n=2k.
 
 Write
 \[
@@ -71,21 +69,49 @@ t_2^2=(A+3B)t_1^2+Bv_1^2-\frac54(A+4B-1),
 \[
 v_2^2=-Bt_1^2+(A-3B)v_1^2+\frac54(4B-A+1).
 \]
-The second expression is negative: since A−3B<0, t_1≥5 and A>0,
+The second expression is negative: A−3B<0, t₁≥5, A>0, so
 \[
 v_2^2<-25B+\frac54(4B+1)=-20B+\frac54<0.
 \]
-Contradiction. Consequently **each Pell unit orbit contains at most one pair from the original binomial-four curve**.
+Consequently each Pell unit orbit contains at most one original pair.
+
+## No two pairs in conjugate ideal orbits
+
+A stronger exclusion halves the ideal count. Suppose α₂ lies in the conjugate ideal of α₁. Since both have norm −N, their quotient by the conjugate generator is a norm-one unit. The conjugate \bar α₁ is negative in the chosen real embedding, whereas α₁,α₂ are positive with α_j>√N. Thus
+\[
+\alpha_2=-\bar\alpha_1(3+\sqrt8)^n
+\]
+for some n>0 (the ratio α₂/(-\bar α₁) is greater than 1).
+
+Write (3+√8)^n=A+B√8. Comparing the resulting coordinates with a second original pair gives
+\[
+t_2^2=(-A+3B)t_1^2+Bv_1^2+\frac54(A-4B+1),
+\]
+\[
+v_2^2=(6A-17B)t_1^2+(A-3B)v_1^2+\frac54(20B-7A+1).
+\]
+The first three exponents are disposed of directly:
+- n=1, (A,B)=(3,1), gives t₂=v₁ and v₂=t₁, contradicting v₂≤t₂−5 and v₁≤t₁−5.
+- n=2, (A,B)=(17,6), gives t₂²=t₁²+6v₁²−15/2, not an integer.
+- For n≥3, r_n=A/B decreases from r₃=99/35 toward √8, because r_{n+1}=(3r_n+8)/(r_n+3)<r_n. Hence A/B≤99/35<17/6, so 6A−17B<0 and A−3B<0. Also B≥35 and
+\[
+1600B-565A-5\ge\frac{13}{7}B-5>0,
+\]
+which is equivalent to
+\[
+\frac54(20B-7A+1)<25(17B-6A).
+\]
+Since t₁²≥25, the displayed formula forces v₂²<0, a contradiction.
+
+This also excludes fixed ideals under conjugation: if (α₁)=(\bar α₁), the same relation holds with α₂=α₁, and the same three cases are impossible. Thus each conjugation orbit of ideals of norm N contains at most one original pair.
 
 ## Ideal count
 
-If two elements α₁,α₂ generate the same ideal of O, their quotient is a unit of norm 1, so the preceding argument shows that they cannot come from distinct pairs. We therefore have an injection from the original pairs to integral ideals of O_K=Z[√2] of norm N.
-
-Since N=384D+7 is odd, 2 does not ramify in its factorization. For an odd prime p, p splits in Q(√2) exactly when p≡1,7 (mod 8), and is inert exactly when p≡3,5 (mod 8). An inert prime can occur in an ideal norm only to an even exponent, in which case there is one ideal choice. A split prime with exponent e contributes e+1 choices. Thus the number of ideals of norm N is exactly P₂(N), proving the bound.
+Since N is odd, 2 is not a prime divisor of N. In Q(√2), an odd prime p splits exactly for p≡1,7 (mod 8), and is inert exactly for p≡3,5 (mod 8). An inert prime can occur in an ideal norm only to an even exponent, in which case there is one ideal choice. A split prime with exponent e contributes e+1 choices. Therefore the number of integral ideals of norm N is P₂(N). Conjugation has at most P₂(N)/2 nonfixed orbits; fixed ideals cannot support original pairs by the preceding argument. This proves R(D)≤P₂(N)/2.
 
 ## Reproducibility and limits
 
-- Exact standard-library regression: [pell_orbit_agent90.py](../sims/pell_orbit_agent90.py). It checks the binomial identity, the Pell norm for all a≤b≤120, 24 successive even-unit powers and the negative-square obstruction, and exact pairwise unit-orbit separation for every collision level in that box.
-- Local result: PASS, 7,353 represented levels and 28 exact same-level orbit comparisons; the D=1821 sharp-comparison example is checked.
+- Exact standard-library regression: [pell_orbit_agent90.py](../sims/pell_orbit_agent90.py). It checks the binomial identity, the Pell norm for all a≤b≤200, 24 successive even-unit powers, 24 conjugate-unit powers (including the exceptional n=1,2 cases), and exact pairwise unit/conjugate-orbit separation for every collision level in that box.
+- Local result: PASS, 20,260 represented levels and 41 exact same-level orbit comparisons.
 - The ideal-count argument is an analytic algebraic-number-theory proof, not formalized in Lean. The local program checks identities and finite instances, not the global orbit or ideal-count theorem.
-- The bound remains divisor-type and does not establish a uniform O(1) multiplicity. A next route would need to exploit the special square condition X+5=4t² more strongly across distinct Pell ideals, or combine this norm with the Gaussian norm 12D+1.
+- The bound remains divisor-type and does not establish a uniform O(1) multiplicity. A next route would need to exploit the special square condition X+5=4t² more strongly across distinct conjugacy classes, or combine this norm with the Gaussian norm 12D+1.
