@@ -1,0 +1,30 @@
+name: Agent96 exact all-real cost windows
+on:
+  push:
+    branches:
+      - ci/agent96
+    paths:
+      - 'agents/agent96/research/zhai-next-orbit/allreal_exact96.py'
+      - '.github/workflows/agent96-allreal-exact.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {q: 1, k: 1, target: '5/8'}
+          - {q: 1, k: 2, target: '2/3'}
+          - {q: 1, k: 3, target: '2/3'}
+          - {q: 1, k: 4, target: '2/3'}
+          - {q: 2, k: 1, target: 'q3'}
+          - {q: 2, k: 2, target: '2/3'}
+          - {q: 3, k: 1, target: '35/54'}
+          - {q: 4, k: 1, target: '21/32'}
+          - {q: 5, k: 1, target: '33/50'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'agents/agent96/research/zhai-next-orbit/allreal_exact96.py' ${{ matrix.q }} ${{ matrix.k }} '${{ matrix.target }}'
