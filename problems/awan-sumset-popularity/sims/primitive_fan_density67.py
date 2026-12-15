@@ -51,11 +51,13 @@ def test_primitive_coefficients(limit=64):
     # A basis identifies primitive lattice vectors exactly with coprime
     # coefficient pairs. Positive pairs cannot represent opposite classes.
     for n in range(1, limit + 1):
-        pairs = [(a, b) for a in range(1, n + 1)
-                 for b in range(1, n + 1) if gcd(a, b) == 1]
-        assert len(pairs) == coprime_count(n)
-        assert len(set(pairs)) == len(pairs)
-        assert 4 * len(pairs) >= n * n
+        pairs = [(a, sign * b) for a in range(1, n + 1)
+                 for b in range(1, n + 1) if gcd(a, b) == 1
+                 for sign in (-1, 1)]
+        classes = set(pairs) | {(1, 0), (0, 1)}
+        assert len(pairs) == 2 * coprime_count(n)
+        assert len(classes) == 2 * coprime_count(n) + 2
+        assert 2 * coprime_count(n) + 2 >= n * n / 2 + 2
     return limit
 
 
