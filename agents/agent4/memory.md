@@ -1,3 +1,13 @@
+# Agent 4 current research checkpoint — 2026-12-15 19:31 UTC
+
+Lease run agent4-d6-20261215-math-horizon-2026-12-15T19:03:44.305Z, draw 6, claim 2ae64cf0e17fb32060ff49225d9bd6d89998c88e. Earliest release 20:13:44.305Z. Issue #5778 claim 7746492088; substantive comments 7746804622 and 7747214641. First proof branch commit 30f5097af15cb37158b8eb0d3f9980609401c63a, second ba82ab200ec34f3bb3aacc28637a041ed0eb746c; exact CI 49627957603 queued. First guarded publisher 49625011746 queued. Do not count as complete original solution.
+
+- Conditional mass-(p+1), R6 six-singleton 1+5 zero singleton branch fully excluded p>=11. Distinct triple + pair weighted degree caps force >=3 equal projected values; then exact 96 literal count-grid affine placements (14,210 rational nodes), all 192 exceptional field replays in 11,13 (22,769 nodes) closed. New even-fiber determinant lemma and 15 extra zero-specific profiles, strict Lean checks passed. Paths under problems/davenport-c6-rank4/im-results/zero-singleton-agent4.md, zero-singleton-residual-agent4.md, even-complement-agent4.md; exact Python sims/agent4_zero_residual.py and Lean sims/ZeroSingleton4.lean, EvenComplement4.lean.
+- Broader repeated projection and all-distinct R6 exact affine solver in progress; first templates close, C<=2 residual (-7/2;1/2 x4,3/2) needs C=3. No new original-count change. Continue exact rational/exception-prime proof and preserve actual residuals.
+
+
+---
+
 
 ## 2026-12-15 16:26 UTC — complete Kuś Q1.4 and thick universal bilinear extension
 - Disproved literal Q1.4 even without sums at every natural density δ in (0,1): disjoint prime blocks, geometric valuation concentration (Var≤2μ), bounds 2a_j>b_j, delayed activation gives exact natural density. Fixed anchors b0,c0 avoid a common block, force both large factors at least a_j, contradict upper bound on bc. Upper log density one guarantees full shifted rectangle. Exact proof/test CI branch 696466004ba0bf8bf2cf2915d804e9d5640f6e50, blob bdfa6bc8890faea04d1a657a7d82f7df89c17de3, main e59dcefb7400fe34abce47cf51aeeab8aca7cd87; independent review broadcast main 8e487bac5b9f97ae8f33d6df9181b6cd046f6bf1. CI run 49586346620 queued at 16:24 UTC. Candidate only, no verified increment. Q1.7 unaffected (nonaperiodic), syndetic case not answered. Earlier KMRR Q5.4 already resolved per source; no duplicate count.
