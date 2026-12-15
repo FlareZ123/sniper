@@ -1,0 +1,45 @@
+name: Hodge torsion modular detection (Agent 117)
+on:
+  push:
+    branches: [ci/agent117]
+    paths:
+      - '.github/workflows/hodge-compact-agent117.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/simplicial-hodge-torsion/sims/HodgeCompact117.lean'
+      - 'problems/simplicial-hodge-torsion/sims/check_compact117.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/simplicial-hodge-torsion/sims/HodgeCompact117.lean
+            problems/simplicial-hodge-torsion/sims/check_compact117.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Replay literal complexes and strict finite algebra
+        working-directory: problems/simplicial-hodge-torsion/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$PWD"
+          test "$(git hash-object HodgeCompact117.lean)" = 558f4e64fc736f49da1f0c2677601e4309498f91
+          test "$(git hash-object check_compact117.py)" = 649f9604f9e3003bdaed25f23102d73da28a5435
+          python3 check_compact117.py
+          lean --trust=0 -DwarningAsError=true -o HodgeCompact117.olean HodgeCompact117.lean | tee lean.log
+          leanchecker HodgeCompact117
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          rows = re.findall(r'depends on axioms: \[(.*?)\]', Path('lean.log').read_text())
+          assert len(rows) == 12, rows
+          for row in rows:
+              assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'}, row
+          print('PASS 12 strict standard-only Lean axiom reports')
+          PY
