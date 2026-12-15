@@ -133,6 +133,7 @@ def load_dual(path, n):
             if 1 + (n - a) // d != 4:
                 continue
             cost = fv[d] - sum(wv[x - 1] for x in range(a, n + 1, d))
+            assert cost >= 0
             best = cost if best is None else min(best, cost)
         if best is not None:
             high4_min[d] = best
@@ -169,6 +170,7 @@ def literal_rows(n, den, wv, fv, budget, high4_min, lower50, lower49_excl, lower
             points = tuple(range(a, n + 1, d))
             assert len(points) == k
             slack = (den if k == 9 else 0) + fv[d] - sum(wv[x - 1] for x in points)
+            assert slack >= 0
             if d in high4_min:
                 residual = lower49_excl[d] if k == 4 else lower50_excl[d]
             else:
@@ -331,6 +333,10 @@ def main():
     sol_path = Path(str(out) + ".sol")
     report_path = Path(str(out) + ".json")
     model = encode(n, rows, forced, cnf_path)
+    print(json.dumps({"pre_solve": True, "candidate_rows_after_H50_cut": len(rows),
+                      "high_four_hit_lower_bound": lower50, "forced_moduli": forced,
+                      "cnf_variables": model["variables"], "cnf_clauses": model["clauses"]}),
+          flush=True)
     started = time.monotonic()
     command = [cadical, "--sat", f"--seed={args.seed}", "-q", "-t", str(args.seconds),
                "-w", str(sol_path), str(cnf_path)]
