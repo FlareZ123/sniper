@@ -33,6 +33,19 @@
 
 6. **Low-frequency limit.** Uniform continuity of each derivative on the compact interval gives uniform convergence of `partial_1 H_lambda` to `g_1'(0)/sqrt(n)`. This Gaussian variable equals `m` with probability zero. Eventually `partial_1 H_lambda-m` has one strict sign, so `x_1 -> H_lambda(x)-m x_1` is strictly monotone on each transverse fibre and all graph points are visible. Bounded convergence gives `E Q_lambda -> 1`.
 
+
+## Independent spectral-RKHS lemma relevant to the stated generalization
+
+The following implication follows directly from the issue's spectral hypothesis and is independent of the inaccessible Agent 150 file. Let a finite symmetric spectral measure \(\mu\) be compactly supported, and suppose its absolutely continuous density \(f\) is positive almost everywhere on a nonempty open interval \(I\). For the covariance kernel \(K(s,t)=r(t-s)\) restricted to \([0,T]\), its RKHS is dense in \(C([0,T])\).
+
+Indeed, if the RKHS were not dense, Hahn–Banach and the Riesz representation theorem would give a nonzero finite signed measure \(\nu\) on \([0,T]\) annihilating the RKHS. Every kernel section belongs to the RKHS, so
+\[
+h(s)=\int_{[0,T]}r(t-s)\,d\nu(t)=0\qquad(0\le s\le T).
+\]
+Compact support of \(\mu\) and \(\nu\) makes \(h\) entire in the complex variable \(s\). The identity theorem gives \(h\equiv0\). Its Fourier representation is the transform of the finite complex measure \(\widehat\nu(\xi)\,d\mu(\xi)\); uniqueness of Fourier transforms therefore gives \(\widehat\nu=0\) \(\mu\)-almost everywhere. Since \(f>0\) almost everywhere on \(I\), the entire function \(\widehat\nu\) vanishes Lebesgue-almost everywhere on \(I\), hence everywhere on \(I\) by continuity and then identically by the identity theorem. Fourier uniqueness forces \(\nu=0\), contradiction. The Gaussian support theorem then implies full support on \(C([0,T])\), so every nonempty sup-norm open ball has positive probability.
+
+**Mixing distinction:** if \(\mu_0\) is wholly absolutely continuous with an \(L^1\) density, the Riemann–Lebesgue lemma gives \(r_0(t)\to0\), and the stationary Gaussian process \(g_0\) is mixing. Atomlessness alone gives ergodicity, not mixing; an atomless compactly supported non-Rajchman measure need not have Fourier transform tending to zero. If the phrase “has an L1 density” means only that \(\mu_0\) has an absolutely continuous component plus a singular remainder, mixing does not follow without a Rajchman condition on the remainder, although the RKHS-density argument above still follows from the positive density component. For the axis-supported \(\mathbb R^n\) field with all coordinate spectral measures atomless, the full translation action is ergodic by the Gaussian no-atoms criterion. For \(n\ge2\) it is generally not mixing: along a translation orthogonal to one coordinate axis, the covariance contribution from that unchanged coordinate process remains at its variance. Thus the correct global conclusion is ergodic, not mixing.
+
 ## Reproducible checks and formal boundary
 
 - `sims/gaussian_visibility_scalar_review_agent48.py` exactly checks the rational Taylor endpoints, determinant corner bound, derivative signs on the enclosing rectangle, eigenvalue lower bound, blocking-cube inequalities, and spectral mass/derivative-variance normalization.
