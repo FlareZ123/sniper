@@ -1,0 +1,39 @@
+name: Agent 139 virtual bayonet strip
+on:
+  push:
+    branches: [ci/agent139]
+    paths:
+      - 'problems/weighted-prefix-cardinality/sims/bayonet_virtual139.py'
+      - 'problems/weighted-prefix-cardinality/sims/bayonet_frontier139.py'
+      - 'problems/weighted-prefix-cardinality/sims/bayonet_cut125.py'
+      - 'problems/weighted-prefix-cardinality/sims/bayonet_window125.py'
+      - '.github/workflows/agent139-bayonet-virtual.yml'
+permissions:
+  contents: read
+jobs:
+  virtual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/weighted-prefix-cardinality/sims/bayonet_virtual139.py --trials 400 --max-m 45
+  cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {gap: 16, mode: short}
+          - {gap: 17, mode: short}
+          - {gap: 18, mode: short}
+          - {gap: 19, mode: short}
+          - {gap: 20, mode: short}
+          - {gap: 21, mode: terminal}
+          - {gap: 22, mode: terminal}
+          - {gap: 23, mode: terminal}
+          - {gap: 24, mode: terminal}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libz3-4
+      - run: python3 problems/weighted-prefix-cardinality/sims/bayonet_frontier139.py ${{ matrix.gap }} --mode ${{ matrix.mode }} --timeout 30000
