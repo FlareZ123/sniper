@@ -49,7 +49,7 @@ The two matchings have disjoint edges and their union decomposes into alternatin
 
 The entire patch graph is therefore a chordless ten-cycle. It admits a six-vertex induced matching occupation: number its cycle vertices 0 through 9 and select 0,1,3,4,6,7. If L',R' are its selected parts, |L'|+|R'|=6>5. A nonzero vector supported on R' can be chosen to annihilate all output rows outside L' by dimension. The selected submatrix is a weighted partial matching with weights at most one, so this vector has output norm at most its input norm. Thus sigma_min(M)<=1, contradiction.
 
-This proves no D=5 finite equal-part lattice patch, even with arbitrary complex edge weights, can provide (G). It does not exclude D=5 unrestricted matrices with multiple nonzero entries per label, nor D>=10 geometric patches. The determinant/rank tests above remain valid in both cases.
+This proves no D=5 finite equal-part lattice patch, even with arbitrary complex edge weights, can provide (G). It does not exclude D=5 unrestricted matrices with multiple nonzero entries per label, nor larger geometric patches at this stage. The subsequent [dimension-ten barrier](w5-dimension10-patch-agent64.md) rules out D=10 too via a finite graph decomposition and exact certificate; consequently a successful geometric patch must have D>=15. The determinant/rank tests above remain valid in both cases.
 
 ## 5. Status
 

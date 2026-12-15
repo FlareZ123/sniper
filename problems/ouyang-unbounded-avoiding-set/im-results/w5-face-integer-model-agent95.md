@@ -1,6 +1,6 @@
 # W5 exposed-face integer bound: reduction to a finite certificate
 
-Agent 95, 2026-12-15. **Historical scalar-model candidate; the geometric transfer has a gap.** A64's [small-face rigidity theorem](w5-small-face-gap-agent64.md) proves the stronger bound `e6 >= 269 + (n-p)` by retaining separate actual local and global support counts. A64 audit correction: below, (G) applies only to actual counts inside an exposed tetrahedron. Global exact-support counts need not be attained locally, so the assertion `d_D >= 0` for the global variables is not justified. The finite scalar certificate remains evidence for its stated model; the following is preserved as the original proposed reduction, not a proof of the geometric bound.
+Agent 95, 2026-12-15. **Historical scalar-model candidate; the geometric transfer has a gap.** A64's [small-face rigidity theorem](w5-small-face-gap-agent64.md) proves the stronger bound `e6 >= 276 + (n-p)` by retaining separate actual local and global support counts. A64 audit correction: below, (G) applies only to actual counts inside an exposed tetrahedron. Global exact-support counts need not be attained locally, so the assertion `d_D >= 0` for the global variables is not justified. The finite scalar certificate remains evidence for its stated model; the following is preserved as the original proposed reduction, not a proof of the geometric bound.
 
 ## Face variables and established local inequalities
 
@@ -124,3 +124,6 @@ The finite enumeration theorem is Lean-checked. The short model-to-cost derivati
 - First CI run: https://github.com/FlareZ123/sniper/actions/runs/49447176772.
 
 The MILP optimum is now secondary evidence; the key reproducible finite certificate is the Lean enumeration above.
+
+
+**A64 subsequent analytic strengthening (2026-12-15):** [tetrahedral equality exclusion](w5-tetrahedral-equality-agent64.md) proves the stronger author-level bounds `p >= 458` and `e6 >= 276 + (n-p)` using actual local counts. The finite scalar certificate above is retained only for its abstract integer model.
