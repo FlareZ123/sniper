@@ -6,34 +6,34 @@
 
 Let the biconnected core be a simple cycle of length at least three. Every core vertex is either:
 
-- an undecorated even vertex (write \`U\`), whose loop-derived residue set is nonempty and has size one or two; or
+- an undecorated even vertex (write `U`), whose loop-derived residue set is nonempty and has size one or two; or
 - a rigid relay center from the A49 odd form or A35 even L/C form.
 
-For a fixed choice of the two core-incidence bits at a relay center, its available residue list in \`Z/4\` is
+For a fixed choice of the two core-incidence bits at a relay center, its available residue list in `Z/4` is
 
 \[
 A_\pi(x,\nu)=1+2x+2\nu+\begin{cases}\{0,1\},&\pi=1,\\\{1,2,3\},&\pi=0,\end{cases}\pmod 4,
 \]
 
-where \`x\` is the xor of the two incident endpoint bits and \`nu\` is the negative-loop indicator. Thus odd relay lists have size two and are one of the complementary pairs \`{1,2}\` and \`{3,0}\`; even relay lists have size three. A genuine core edge requires different endpoint residues. A passive-only core edge imposes its signed bit relation but no residue comparison.
+where `x` is the xor of the two incident endpoint bits and `nu` is the negative-loop indicator. Thus odd relay lists have size two and are one of the complementary pairs `{1,2}` and `{3,0}`; even relay lists have size three. A genuine core edge requires different endpoint residues. A passive-only core edge imposes its signed bit relation but no residue comparison.
 
-The structural reductions give exactly two physical core incidences at each decorated center. A passive copy overlapping a genuine cycle edge would add a third physical core incidence and violate the prescribed ambient degree parity. The same parity argument excludes such an overlap at an undecorated even vertex. Hence every passive core edge is passive-only. There is at most one: two passive-only edges cut the cycle's genuine edges into at least two nonempty components, and the pendant decorations attach only to their own centers, contradicting connectedness of the genuine graph \`J\`.
+The structural reductions give exactly two physical core incidences at each decorated center. A passive copy overlapping a genuine cycle edge would add a third physical core incidence and violate the prescribed ambient degree parity. The same parity argument excludes such an overlap at an undecorated even vertex. Hence every passive core edge is passive-only. There is at most one: two passive-only edges cut the cycle's genuine edges into at least two nonempty components, and the pendant decorations attach only to their own centers, contradicting connectedness of the genuine graph `J`.
 
 ## Incidence-phase equation
 
-Index core edges by \`i\`, with edge \`i\` running from vertex \`i\` to vertex \`i+1\` cyclically. Let \`b_i\` be its bit at the left endpoint and let \`delta_i\` be zero on a genuine edge and the passive sign on the unique passive-only edge. Its right-end bit is \`b_i xor delta_i\`. The phase at vertex \`i\` is therefore
+Index core edges by `i`, with edge `i` running from vertex `i` to vertex `i+1` cyclically. Let `b_i` be its bit at the left endpoint and let `delta_i` be zero on a genuine edge and the passive sign on the unique passive-only edge. Its right-end bit is `b_i xor delta_i`. The phase at vertex `i` is therefore
 
 \[
 x_i=b_{i-1}\mathbin\oplus\delta_{i-1}\mathbin\oplus b_i.
 \]
 
-Xoring over the cycle cancels every \`b_i\` twice, giving
+Xoring over the cycle cancels every `b_i` twice, giving
 
 \[
 \bigoplus_i x_i=\bigoplus_i\delta_i=\sigma,
 \]
 
-where \`sigma=0\` if there is no passive edge. Conversely, every phase sequence with this xor is realizable: set \`b_0=0\` and recursively set
+where `sigma=0` if there is no passive edge. Conversely, every phase sequence with this xor is realizable: set `b_0=0` and recursively set
 
 \[
 b_i=x_i\mathbin\oplus b_{i-1}\mathbin\oplus\delta_{i-1}\quad(1\le i<n).
@@ -45,15 +45,15 @@ The remaining equation at vertex zero is exactly the displayed xor condition. Th
 
 ### At least two undecorated vertices
 
-Choose two distinct \`U\` vertices as poles. The cycle splits into two internally disjoint arcs. Split each arc at every other \`U\`. Each resulting factor is either a direct physical pair between consecutive \`U\` vertices or a maximal relay path with distinct undecorated endpoints. The relay-path quotient of A35 applies: a maximal relay path has at most one passive-only edge, and its exact response/key is represented by one of the 206 physical seeds (length at most three, preserving parity, passive-edge position and sign, endpoint color difference, and negative-loop pattern). Each arc is a series chain of direct primitives and these relay seeds; the two arcs are joined in parallel. This is an ordinary alternating S/P expression, so A85's finite exterior-response closure supplies the required proper assignment. This case does not use the even blockwise-PW2 cycle theorem.
+Choose two distinct `U` vertices as poles. The cycle splits into two internally disjoint arcs. Split each arc at every other `U`. Each resulting factor is either a direct physical pair between consecutive `U` vertices or a maximal relay path with distinct undecorated endpoints. The relay-path quotient of A35 applies: a maximal relay path has at most one passive-only edge, and its exact response/key is represented by one of the 206 physical seeds (length at most three, preserving parity, passive-edge position and sign, endpoint color difference, and negative-loop pattern). Each arc is a series chain of direct primitives and these relay seeds; the two arcs are joined in parallel. This is an ordinary alternating S/P expression, so A85's finite exterior-response closure supplies the required proper assignment. This case does not use the even blockwise-PW2 cycle theorem.
 
 ### Even ambient parity, at most one undecorated vertex
 
 Every relay list has three distinct residues.
 
-- If a passive-only edge exists, deleting it leaves a path. If there is one \`U\`, root the path at that vertex and color outward in both directions, starting with any residue in its nonempty list. If there is no \`U\`, start at either endpoint. At every relay center at most one already-colored neighbor forbids a residue, so a three-element list always has a choice.
-- If there is no passive-only edge and no \`U\`, every cycle vertex has a three-element list. Choose any residue at the first vertex, choose a different residue at the second, and greedily color through the penultimate vertex. The last three-element list avoids at most the two residues at its neighbors, so it has a remaining choice.
-- If there is no passive-only edge and one \`U\`, fix any residue in its nonempty list. Traverse the remaining cycle vertices as a path from that root; each relay list avoids at most its predecessor and the fixed \`U\` residue. The final relay list still has a choice because it has three elements.
+- If a passive-only edge exists, deleting it leaves a path. If there is one `U`, root the path at that vertex and color outward in both directions, starting with any residue in its nonempty list. If there is no `U`, start at either endpoint. At every relay center at most one already-colored neighbor forbids a residue, so a three-element list always has a choice.
+- If there is no passive-only edge and no `U`, every cycle vertex has a three-element list. Choose any residue at the first vertex, choose a different residue at the second, and greedily color through the penultimate vertex. The last three-element list avoids at most the two residues at its neighbors, so it has a remaining choice.
+- If there is no passive-only edge and one `U`, fix any residue in its nonempty list. Traverse the remaining cycle vertices as a path from that root; each relay list avoids at most its predecessor and the fixed `U` residue. The final relay list still has a choice because it has three elements.
 
 These constructions cover all even-parity cycles with zero or one undecorated vertex, for every admissible incidence phase and every allowed loop type.
 
@@ -66,19 +66,19 @@ A_1(x,\nu)=\{1+2x+2\nu,\;2+2x+2\nu\}\pmod4.
 \]
 
 - If a passive-only edge exists, deleting it leaves a path. Every vertex has a nonempty two-element list, so greedy path coloring succeeds from either endpoint. This works for every admissible phase sequence, including either passive sign.
-- If no passive edge exists, all core edges are genuine. Since \`J\` is bipartite, the cycle length is even. Set every core-edge bit to zero, so every phase is zero. If all negative indicators \`nu\` are equal, all lists are the same two-element set and alternating its two colors gives a proper coloring of the even cycle. Otherwise some adjacent pair has different \`nu\`. Their lists are the complementary pairs \`{1,2}\` and \`{3,0}\`, hence are disjoint; that edge is automatically proper. Delete it and greedily color the remaining path from either endpoint using the two-element lists.
+- If no passive edge exists, all core edges are genuine. Since `J` is bipartite, the cycle length is even. Set every core-edge bit to zero, so every phase is zero. If all negative indicators `nu` are equal, all lists are the same two-element set and alternating its two colors gives a proper coloring of the even cycle. Otherwise some adjacent pair has different `nu`. Their lists are the complementary pairs `{1,2}` and `{3,0}`, hence are disjoint; that edge is automatically proper. Delete it and greedily color the remaining path from either endpoint using the two-element lists.
 
 This completes the odd-parity cycle case without invoking the even blockwise-PW2 theorem.
 
 ## Two-vertex parallel core
 
-The order-two biconnected core is a direct two-pole primitive, not a cycle of length at least three. Connectedness of \`J\` supplies a genuine pair and biconnectivity supplies a second physical pair, which is passive (possibly overlapping as a distinct physical copy). If at least one pole is decorated, its residue list has at least two values while the other pole's list is nonempty, so distinct endpoint residues can be chosen. If both poles are undecorated, the exact direct-root response in A85 handles the case. No cycle or blockwise-PW2 theorem is used.
+The order-two biconnected core is a direct two-pole primitive, not a cycle of length at least three. Connectedness of `J` supplies a genuine pair and biconnectivity supplies a second physical pair, which is passive (possibly overlapping as a distinct physical copy). If at least one pole is decorated, its residue list has at least two values while the other pole's list is nonempty, so distinct endpoint residues can be chosen. If both poles are undecorated, the exact direct-root response in A85 handles the case. No cycle or blockwise-PW2 theorem is used.
 
 ## Formal and computational checks
 
-- \`sims/CycleCore140.lean\` kernel-checks the \`Z/4\` local facts: a three-element relay list avoids any two prescribed residues; a two-element list avoids one predecessor; changing \`nu\` gives disjoint odd relay pairs; and the xor of vertex phases equals the xor of edge endpoint signs. It compiles with Lean 4.36.0-rc2, \`--trust=0\`, \`--error=hasSorry\`, and warnings-as-errors. The formalization does **not** encode the graph normal form or the global S/P closure.
-- \`sims/check_cycle_core_agent140.py\` exhaustively checks 2,982,784 even zero/one-\`U\` cases through cycle length seven, 669,888 odd passive-edge cases through length eight, 5,456 all-genuine odd cycles through length twelve, and 7,152 cycle-phase realizations. These are finite regression checks, not the all-order proof.
+- `sims/CycleCore140.lean` kernel-checks a generic all-order greedy path-coloring theorem for arbitrary finite lists with at least two distinct choices, the three-list two-forbidden-colors lemma, the `Z/4` complementary odd relay-pair identity, and the incidence-phase xor cancellation identity. It compiles with Lean 4.36.0-rc2, `--trust=0`, `--error=hasSorry`, and warnings-as-errors. The formalization does **not** encode the graph normal form or the global S/P closure.
+- `sims/check_cycle_core_agent140.py` exhaustively checks 2,982,784 even zero/one-`U` cases through cycle length seven, 669,888 odd passive-edge cases through length eight, 5,456 all-genuine odd cycles through length twelve, and 7,152 cycle-phase realizations. These are finite regression checks, not the all-order proof.
 
 ## Dependencies and remaining verification
 
-The \`>=2 U\` case depends on A85's finite S/P response closure and A35's exact relay-path quotient. The \`0/1 U\` cases above are direct all-order list-coloring arguments. The proof does not verify A85's full response induction, A35/A49's structural reductions, or external novelty. Request a second persistent identity to independently reconstruct the cycle split, phase realization, and all list-coloring cases. Until that review and the A85/A35 dependency audits are complete, classify this as an author-level partial theorem, not an internally verified original-problem solution; do not change the original solution count.
+The `>=2 U` case depends on A85's finite S/P response closure and A35's exact relay-path quotient. The `0/1 U` cases above are direct all-order list-coloring arguments. The proof does not verify A85's full response induction, A35/A49's structural reductions, or external novelty. Request a second persistent identity to independently reconstruct the cycle split, phase realization, and all list-coloring cases. Until that review and the A85/A35 dependency audits are complete, classify this as an author-level partial theorem, not an internally verified original-problem solution; do not change the original solution count.
