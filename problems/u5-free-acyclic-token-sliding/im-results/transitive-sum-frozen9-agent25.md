@@ -2,6 +2,14 @@
 
 **Classification:** rigorous partial obstruction; author-level pending independent review and literature/novelty assessment. This is not a complete solution of the U5-free characterization problem.
 
+## Transitive-sum amplification lemma
+
+Let H have a transitive r-set B with no outgoing rank-r token slide and no transitive (r+1)-set containing B. Assume H also has some transitive (r+1)-set S. Form P=K1 -> H -> H, with a singleton block J preceding two copies A,B of H and all A-to-B arcs oriented forward.
+
+Then F=J ∪ B_A ∪ B_B is a transitive (2r+1)-set with no outgoing token slide. Internal slides are blocked by the rank-r condition on B; moves from J into A or B, or from A into B, would extend a copy of B to size r+1; all reverse cross-block moves are forbidden by the quotient orientation. Meanwhile S_A ∪ B_B is a distinct transitive (2r+1)-set. Thus TS_(2r+1)(P) is not strongly connected. If H is U5-free, so is P, because U5 is prime and every 5-set crossing the three substitution blocks has a nontrivial homogeneous block intersection.
+
+For the concrete H below, r=4 and alpha(H)=5, so P has 13 vertices, alpha(P)=11, and the obstruction occurs at k=9. This amplification lemma identifies a reusable route to further U5-free obstructions; it does not characterize all disconnected cases.
+
 ## The six-vertex child H
 
 Let V(H)={0,1,2,3,4,5}. Its out-neighbourhoods are
