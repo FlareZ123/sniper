@@ -34,7 +34,7 @@ jobs:
           python-version: '3.12'
       - name: Install pinned YAML parser
         run: python -m pip install PyYAML==6.0.2
-      - name: Regression tests and own workflow preflight
+      - name: Regression tests (including skipped-job advisories) and own workflow preflight
         run: |
           set -euo pipefail
           python scripts/test_preflight_ci_workflow.py -v
