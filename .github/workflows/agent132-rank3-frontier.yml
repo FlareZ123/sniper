@@ -1,0 +1,36 @@
+name: Agent132 rank-three frontier arithmetic replay
+
+on:
+  push:
+    branches:
+      - ci/agent132-run-20261215
+
+permissions:
+  contents: read
+
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+
+      - name: Check Lean kernel proofs
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --error=hasSorry -DwarningAsError=true problems/weighted-prefix-cardinality/sims/Rank3GreedyAgent132.lean
+
+      - name: Exhaustively compare one-step greedy and all allocations
+        run: |
+          set -euo pipefail
+          python3 problems/weighted-prefix-cardinality/sims/test_rank3_agent132.py
+
+      - name: Replay Agent 40 finite signed-tail diagnostic
+        run: |
+          set -euo pipefail
+          python3 problems/weighted-prefix-cardinality/sims/check_rank3_agent40.py
