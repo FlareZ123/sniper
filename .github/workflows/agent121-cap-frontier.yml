@@ -1,0 +1,21 @@
+name: Agent121 exact arbitrary-rank cap frontier
+on:
+  push:
+    branches:
+      - ci/agent121
+    paths:
+      - 'problems/weighted-prefix-cardinality/sims/cap_frontier121.py'
+      - '.github/workflows/agent121-cap-frontier.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/weighted-prefix-cardinality/sims/cap_frontier121.py
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/weighted-prefix-cardinality/sims/cap_frontier121.py
