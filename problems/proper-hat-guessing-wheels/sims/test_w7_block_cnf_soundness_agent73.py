@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Regression tests for the W7 block-CNF empty-clause soundness defect."""
+"""Regression tests for the W7 block-CNF empty-clause soundness defect.
+
+The workflow runs on pushes to the persistent Agent 73 CI branch only.
+"""
 import importlib.util
 from pathlib import Path
 import unittest
