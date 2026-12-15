@@ -1,5 +1,9 @@
 # Additional directed lane: overpartition 3/5 rank-sum strip (#5701)
 
+## Exact C dichotomy formalized (2026-12-15T02:06:39.176Z)
+
+Under eventual F-period8, Lean now proves both C(a+2)=C(a) and C(a+1)=−C(a). Therefore C is either eventually zero at every index or eventually nonzero at every index; no mixed sparse pattern is possible in that branch. Together with eventual C=0 ⇒ eventual F-period8, this gives a clean dichotomy: either F_b=H(3^b)+H(5·3^b) fails eventual period8 (forcing infinitely many nonzero C), or F is period8 and a single sufficiently late C value decides the outcome. New theorem `eventual_F_period8_forces_adjacent_negation` is printed with `#print axioms` and copied to the CI branch; workflow was pushed again.
+
 ## Exact D=7 divisor-square packaging (2026-12-15T01:59:27.216Z)
 
 Strengthened the D=7 sector reduction. For odd m supported on {3,5}, the norm identity A_m²+7U_m²=2^(m+2) (with α=(1+√−7)/2, β=conj α, U_m=(α^m−β^m)/(α−β), A_m=α^m+β^m) implies every odd prime ell|U_m has (2/ell)=1, hence ell≡1 or7 mod8; ell=3,5 are excluded, and ell=7 cannot occur because its rank 7 does not divide m. By Lucas valuation lifting, the rank valuation e_ell is v_ell(U_m). Therefore the cumulative product ∏_{r_ell|m}(1+2e_ell)=τ(U_m²). Expanding it and Möbius-inverting the lcm layers gives
