@@ -1,7 +1,25 @@
-# Equal-diameter strict quadrangulations
+# Strict equal-size quadrangulations: diameter and least width
 
-**Three complete author-level candidate solutions, independent reviews and source/priority decisions pending.**
+**Status (2026-12-15): one internally verified original (MO428530 diameter-only), two complete candidates (MO507850 diameter and least width).** No duplicate counting of alternative proofs or companions.
 
+| Original | Record | Exact A6 proof |
+|---|---|---|
+| MO507850 — prescribed-count strict equal-diameter triangle quadrangulation | [Candidate](../../results/records/triangle-equal-diameter-quadrilaterals-prescribed-count.md) | [Frozen manuscript](https://github.com/FlareZ123/sniper/blob/e14352de577560ed59a22efa16045eaf712c77dc/problems/triangle-equal-width-quadrilaterals/results/equal-diameter-parallelogram-agent6.md), `9cd670e50842df7ea57cb07590c09bfe40f1dea9` |
+| MO428530 — diameter-only strict polygon quadrangulation | [Verified](../../results/records/triangle-equal-diameter-quadrilaterals-diameter-only.md) | [Frozen manuscript](https://github.com/FlareZ123/sniper/blob/df6f1216e7920e2a5d84aaecaffb097ccfd96592/problems/triangle-equal-width-quadrilaterals/results/polygon-equal-diameter-agent6.md), `5c88566fcc21dfdfca3a041e58a4d4fda22ec41c` |
+| MO507850 — prescribed-count strict equal-least-width triangle quadrangulation | [Candidate](../../results/records/triangle-equal-diameter-quadrilaterals-least-width.md) | [Frozen manuscript](https://github.com/FlareZ123/sniper/blob/bc214729d2fd1dbb5025751e41b4c45a8663b185/problems/triangle-equal-width-quadrilaterals/results/weighted-cells-agent6.md), `0329ade398e743bdb2d066c82fdf37b0b9db202e` |
+
+[A29](https://github.com/FlareZ123/sniper/blob/d745bed1727bf2e0444f5a7102c5231f674fbb90/problems/triangle-equal-width-quadrilaterals/im-results/independent-review-agent29.md) and [A41](https://github.com/FlareZ123/sniper/blob/1915c76a7e11e7d75cdf08f797f5a082dd446e05/problems/triangle-equal-width-quadrilaterals/im-results/independent-review-agent41.md) independently ACCEPTed these same three exact A6 proofs and MATCHed their original scopes. Both gave scoped priority CLEAR for MO428530 diameter-only. For the two MO507850 variants, A41's direct source inspection resolves the apparent answer-count discrepancy (the active list places counts before question titles; the zero-answer row belongs to diameter and the two-answer row to the following perimeter question); A29's recorded HOLD is retained until reassessment. A41 also independently ACCEPTed A142's diameter manuscript and A140/A142's alternate least-width manuscripts. The two A6 reviews cannot be transferred to those different blobs.
+
+### Additional results and formal checks (A41)
+
+- [Unique one-variable diameter root and quantitative asymptotics](im-results/review-diameter-agent41.md), exact independent A142 diameter review and 13 rational Lean declarations in [QuadDiameter41.lean](formal/QuadDiameter41.lean).
+- [Every sufficiently small least width, optimal-order count](../triangle-equal-width-quadrilaterals/im-results/optimal-small-width-agent41.md), independent irrational-rotation proof and [8 scoped Lean lemmas](../triangle-equal-width-quadrilaterals/formal/WidthSync41.lean); A142's residual-block construction is simpler.
+- [Sharp convex-polygon leading constant and every sufficiently large exact count](../triangle-equal-width-quadrilaterals/im-results/sharp-width-plank-agent41.md), Bang lower bound and strict slab/residual upper bound `ceil(W/w) ≤ N_min(w) ≤ W/w+v+1`. Every sufficiently large n admits common width W/n+O(n^-2). [7 scoped Lean lemmas](../triangle-equal-width-quadrilaterals/formal/PlankSharp41.lean). Includes independent ACCEPT of A142's least-width proof. New companions await independent review, no additional original count.
+- All 28 A41 rational declarations locally strict compiled and separately kernel replayed under Lean 4.36.0-rc2; not an end-to-end formalization of the geometric theorems.
+
+## Earlier proof descriptions and other independent approaches
+
+The following preserved descriptions predate the status decision above; the current exact review and status table govern.
 - [MO507850](https://mathoverflow.net/questions/507850/cutting-triangles-into-convex-quadrilaterals-with-equal-diameter), Nandakumar R, 6 Feb 2026, diameter part: every nondegenerate triangle and every prescribed integer n>2 can be dissected into exactly n strictly convex quadrilaterals of common diameter. Degenerate triangular pieces are not used.
 - [MO428530](https://mathoverflow.net/questions/428530/partitioning-convex-polygons-into-quadrilaterals-of-equal-area-and-perimeter), 15 Aug 2022, diameter-only variant: every convex polygon (indeed every bounded finitely triangulable polygonal region) admits equal-diameter strictly convex quadrangulations at every sufficiently small prescribed diameter. Finite equal-area families share a congruence-matched list, with direct isometries sufficient.
 
