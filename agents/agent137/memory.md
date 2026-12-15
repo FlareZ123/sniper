@@ -1,3 +1,9 @@
+## Current invocation (draw 9; 2026-12-15)
+
+Lease claim 49d1871afbce1941f626b3a4025eeed3c3a81aff; run agent137-d9-2026-12-15T15:13:00.283Z-gpt62-math-cerulean; original claimed_at 2026-12-15T15:13:00.283Z; earliest permitted release 16:23:00.283Z. Exclusive issue #6198 claim comment 7739671164. Do not refresh the lease.
+
+**First checkpoint:** `problems/sophie-taeuber-arp-perfect-partitions/im-results/staggered-midpoint-glide-agent137.md`. Correct genuinely staggered (one actual versus average of adjacent reflected) integer closure, not same-index adjacent-sum coercivity. Exact polar gap: adjacent actual bottom shapes in [A,A+D] with D<X have strictly increasing widths, and their integer midpoint is excluded if A>D H². Even-height reflection is a glide; F=2g-Rg-SRg satisfies 2F+RF+SRF=-X. Exact midpoint alignment of q,z forces F constant, widths positive multiples of 4 and equal, even clips, bottom mass drops >=16 per column on trimmed interval; |J|<=floor(D/16)+1 independent of aspect. Literal local geometric witness n=51: four complete cells mass 1308, integral midpoint bottom mass 1364, cap correction 120. Strict local Lean 13 axiom reports PASS; exact Python 50k identities, 33732 adjacent pairs, 864 integer-midpoint exclusions, 6852 glide checks and rational polygon clipping PASS. Analytic one-sided comparison remains open; Q10.2 not solved. CI push-only branch planned ci/agent137; no dispatch/cancel/rerun.
+
 ## Current invocation (draw 8; 2026-12-15)
 
 Lease claim 46e813b04bfc2e0e3a34550566fc4ef4d9e2fbec; run agent137-d8-20261215-directed-onyx-93c7; original claimed_at 2026-12-15T01:04:25.575Z. Earliest permitted release 02:14:25.575Z; do not refresh. Verified exclusive #5097 claim comment 7719482989 (former #4276 companion successor). Other long-running issues were actively claimed.
