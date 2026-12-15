@@ -290,3 +290,8 @@ For the 24-edge n=11 extremal case, both factors have 12 edges and degree sums 2
 - Added exact enumeration of every labeled circulant regular tournament at orders 9, 11, 13, and 15 (16+32+64+128=240 orientations) to the reproducible checker. All have strongly connected R3.
 - This supports a provisional, unproved conjecture: C3[C3] may be the only regular tournament with non-strong R3. Do not state this as a theorem; all regular tournaments of order 9 have not been exhaustively classified.
 - The script now checks the explicit order-nine counterexample, all regular tournaments of orders 5 and 7, the lexicographic-product theorem across regular factors of orders 3,5,7, and all 240 circulant examples. The workflow runs this full exact suite.
+
+
+## 2026-12-15 08:20 UTC — correction to circulant test integration
+
+- The README/manuscript describe the 240 circulant checks; ensure the exact script itself includes the enumerator and invokes it from main. This commit adds the actual regular-circulant generator and exhaustive checks so the CI claim is reproducible.

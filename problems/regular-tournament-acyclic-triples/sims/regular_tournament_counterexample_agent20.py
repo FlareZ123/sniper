@@ -185,6 +185,29 @@ def check_cyclic_three_block_blowups():
               f"all R_3 strongly connected")
 
 
+def regular_circulant_tournament(n, mask):
+    """The 2^((n-1)/2) circulant regular tournaments on Z_n."""
+    m = (n - 1) // 2
+    offsets = {d if (mask >> (d - 1)) & 1 else n - d
+               for d in range(1, m + 1)}
+    return [{(u + d) % n for d in offsets} for u in range(n)]
+
+
+def check_circulant_family():
+    # Exhaust every labeled circulant regular tournament at orders 9,11,13,15.
+    for n in (9, 11, 13, 15):
+        count = 0
+        for mask in range(1 << ((n - 1) // 2)):
+            out = regular_circulant_tournament(n, mask)
+            assert all(len(out[v]) == (n - 1) // 2 for v in range(n))
+            states, adj, radj = states_and_moves(out)
+            assert states
+            assert len(reachable(states[0], adj)) == len(states), (n, mask, "out")
+            assert len(reachable(states[0], radj)) == len(states), (n, mask, "in")
+            count += 1
+        print(f"PASS circulant regular tournaments: order {n}, {count} orientations")
+
+
 def main():
     check_blowup_counterexample()
     check_small_orders()
