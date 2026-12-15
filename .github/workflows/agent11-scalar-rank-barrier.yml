@@ -1,0 +1,14 @@
+name: Agent 11 scalar rank barrier
+on:
+  push:
+    branches:
+      - ci/agent11
+    paths:
+      - 'problems/weighted-prefix-cardinality/sims/rank_three_scalar_barrier11.py'
+      - '.github/workflows/agent11-scalar-rank-barrier.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/weighted-prefix-cardinality/sims/rank_three_scalar_barrier11.py
