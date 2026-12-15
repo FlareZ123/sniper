@@ -29,7 +29,7 @@ Big query(const Hull&H,const Big&x,const Big&y){
  while(l<r){size_t m=(l+r)/2;if(qdot(H.a[m],x,y)<=qdot(H.a[m+1],x,y))r=m;else l=m+1;}
  Big z=qdot(H.a[l],x,y);if(upper)z=-z;assert(z>=0);return z;
 }
-vector<Big> advance(const vector<Hull>&H,const vector<Big>&u){
+vector<Big> gauge_advance(const vector<Hull>&H,const vector<Big>&u){
  vector<Big>next(NS);for(int s=0;s<NS;s++)if(feasible(s)){
   int j=s>>1,l=j|(1<<(T-1));next[s]=query(H[s],u[l],u[j]);assert(next[s]>0);
  }return next;
@@ -122,7 +122,7 @@ int main(int argc,char**argv){
   if(upper)u[s]=(scale+C.mn[s]-1)/C.mn[s];else u[s]=scale/C.mx[s];assert(u[s]>0);
  }
  for(int h=0;h<=horizon;h++){
-  auto next=advance(H,u);Big count=C.bound(u),rn=0,rd=1;
+  auto next=gauge_advance(H,u);Big count=C.bound(u),rn=0,rd=1;
   for(int s=0;s<NS;s++)if(feasible(s)){
    Big a=next[s],b=u[s]*D;
    if(rn==0||(upper?a*rd>rn*b:a*rd<rn*b)){rn=a;rd=b;}
