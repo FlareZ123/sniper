@@ -1,0 +1,49 @@
+name: Agent25 diagonal BC independent replay
+on:
+  push:
+    branches: [ci/agent25]
+    paths:
+      - '.github/workflows/agent25-diagonal-push.yml'
+      - 'problems/q-polynomial-equitable-partitions/sims/diag_bc_small_span25.py'
+      - 'problems/q-polynomial-equitable-partitions/sims/binary_cube25.py'
+      - 'problems/q-polynomial-equitable-partitions/sims/DiagonalBC25.lean'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/q-polynomial-equitable-partitions/sims/diag_bc_small_span25.py
+            problems/q-polynomial-equitable-partitions/sims/binary_cube25.py
+            problems/q-polynomial-equitable-partitions/sims/one_z_independent25.py
+            problems/q-polynomial-equitable-partitions/sims/DiagonalBC25.lean
+          sparse-checkout-cone-mode: false
+      - name: Verify source hashes and exact rational sieve
+        working-directory: problems/q-polynomial-equitable-partitions/sims/
+        run: |
+          test "$(git hash-object diag_bc_small_span25.py)" = c2389762cc9fcdcf6d1fc478f4598b8f4f2b85d0
+          test "$(git hash-object binary_cube25.py)" = f5cc9521c9fb3c127d69fd958af8ba9c6ceeb906
+          test "$(git hash-object one_z_independent25.py)" = c2f73c46829c34672528f87ec63dc65b37704633
+          test "$(git hash-object DiagonalBC25.lean)" = 5474313cf9ed94d06f736b31023cf9a4f4be144d
+          python3 diag_bc_small_span25.py
+      - name: Install pinned Lean
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          echo "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  $archive" | sha256sum -c
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean replay and axiom audit
+        working-directory: problems/q-polynomial-equitable-partitions/sims/
+        run: |
+          lean --version
+          lean --trust=0 -DwarningAsError=true --error=hasSorry DiagonalBC25.lean | tee "$RUNNER_TEMP/lean.log"
+          test "$(grep -c 'DiagonalBC25\.' "$RUNNER_TEMP/lean.log")" = 8
+          ! grep -E 'sorryAx|Classical.choice' "$RUNNER_TEMP/lean.log"
