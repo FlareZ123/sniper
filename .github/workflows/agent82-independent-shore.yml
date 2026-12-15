@@ -1,0 +1,22 @@
+name: Agent82 independent-shore theorem arithmetic replay
+on:
+  push:
+    branches: [ci/agent82]
+    paths:
+      - '.github/workflows/agent82-independent-shore.yml'
+      - 'problems/finite-induced-saturation-flip/sims/independent_shore_agent82.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Replay exact directed-distance and incidence diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 problems/finite-induced-saturation-flip/sims/independent_shore_agent82.py | tee -a "$GITHUB_STEP_SUMMARY"
