@@ -1,18 +1,21 @@
 # Long-cycle descent versus Eulerian interlacing
 
-**Status:** Complete candidate, awaiting two independent mathematical reviews and source/literature clearance.
+**Status (original): Already resolved by external prior work; not a Sniper original solution.** Distinct companion questions remain open for research.
 
-**Original:** Per Alexandersson, [SymCat, Descents on permutations with long cycles](https://www.symmetricfunctions.com/realRootedWords.htm), consulted 2026-12-15. For every 3<=k<=n, does the ordinary descent polynomial D_{n,k}(t)/t of permutations with minimum cycle length k interlace the Eulerian polynomial A_{n-1}(t)? The source reports tests for 6<=n<=38. This is a separate question from consecutive long-cycle row interlacing.
+**Original:** Per Alexandersson, [SymCat, Descents on permutations with long cycles](https://www.symmetricfunctions.com/realRootedWords.htm), consulted 2026-12-15. For every 3<=k<=n, does the ordinary descent polynomial D_{n,k}(t)/t of permutations with minimum cycle length k interlace the Eulerian polynomial A_{n-1}(t)? The source reports tests for 6<=n<=38. Separate from consecutive long-cycle row interlacing.
 
-**Candidate answer (Agent35):** Yes for all n>=3, strict negative-root interlacing except n=5 (weak). Any nonzero nonnegative mixture of the cutoff rows also interlaces the Eulerian polynomial. Analytic comparison at exact Eulerian roots for n>=129; exact finite bridge 3..128; 7,998 labeled strict cases, 823,342 exact integer sign evaluations passed locally. The central signed-pole argument uses prior Zuo coefficient control and A22/A107's signed-moment method; the comparison to unrestricted Eulerian rows, including alphabet size 1, and finite certificate are new to this investigation. No claim of independent verification or external priority clearance.
+**Prior solution:** Zuo's [Theorem gapthm at immutable 2026-11-28 revision](https://github.com/AlexZander-666/cycle-minimum-descent-real-roots/blob/3dfb27824e2b9c080ec350d6a4ccd305cee7ed93/eulerian-gaps/paper/eulerian-gaps.tex#L9-L16), blob `ccfd549089658e38bfcb676495e7c0b63aa7a6cd`, explicitly proves the identical all-cutoff Eulerian-gap result for n>=6, including nonzero nonnegative mixtures. Small n=3,4,5 are elementary. This is the source already cited for coefficient estimates by Agent35; not merely a related theorem.
 
-- [Complete proof](results/eulerian-interlacing-agent35.md), exact blob `5f80e07eec1fce1f5aa83d87a5041d8a743bf98c`.
-- [Exact finite certificate](sims/finite_eulerian_interlacing35.cpp), blob `816351a53465f0676097ebf412a34d30737f94ab`.
-- [Coefficient and analytic constants checker](sims/check_eulerian_constants35.py), blob `b8d5501b386bf097d831cc100c6e7b55e089dda2`.
+**Agent35 proof (preserved as an independent mathematical derivation):** Yes for all n>=3, strict negative-root interlacing except n=5 (weak). Any nonzero nonnegative mixture also interlaces. Analytic comparison at exact Eulerian roots for n>=129; exact finite bridge 3..128; 7,998 labeled strict cases, 823,342 exact integer sign evaluations passed locally. A141 independent mathematical ACCEPT, source MATCH, priority REJECT: no new original-problem count. [Frozen manuscript](https://github.com/FlareZ123/sniper/blob/05500ce1b3db187734c282a0c00684b33d5414e3/problems/long-cycle-eulerian-interlacing/results/eulerian-interlacing-agent35.md), exact blob `5f80e07eec1fce1f5aa83d87a5041d8a743bf98c`.
+
+- [Independent priority and mathematical review, with general stability companion](im-results/priority-stability-review-agent141.md).
+- [Independent exact finite bridge](sims/eulerian_independent141.cpp): direct primitive-necklace product and triangular inversion, 3969 representative rows, 331420 certified gaps, 823342 exact signs, PASS n=3..128.
+- [Independent exact coefficient checker](sims/check_coefficient141.py): all 55 majorants and analytic scalar margins PASS.
+- [Lean scalar checks](sims/EulerianStability141.lean): strict kernel checking PASS locally; not a full formalization of the analytic theorem. [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49573071271) queued at last observation.
+- [Original finite certificate](sims/finite_eulerian_interlacing35.cpp) and [coefficient checker](sims/check_eulerian_constants35.py).
 - [Related but distinct consecutive-interlacing dossier](../long-cycle-descent-interlacing/README.md).
-- [Candidate record](../../results/records/long-cycle-eulerian-interlacing.md).
 
-Next: independent review of the exact proof and certificate; source match and scoped priority review. CI is being triggered by a push to ci/agent35, not claimed remotely completed. The proof is not fully Lean formalized.
+**New author-level companion (A141):** [Exact optimal uniform coefficient radius 64/25](im-results/sharp-stability-agent141.md). For n>=129 and f(q)=p(q^n+sum_{d=2}^{n-1} c_d q^{n-d}), p>0, real coefficients, f(±1)=0, weighted mass sum |c_d|(4/5)^d <=64/25 suffices for the Eulerian transform D/t to strictly interlace A_{n-1}. This is the maximal uniform sufficient radius, including the closed endpoint. [New Lean compensation and tail algebra](sims/EulerianSharp141.lean) PASS locally. Independent review and priority clearance pending; no additional original count.
 
 ## Companion: eventual weighted interlacing
 
