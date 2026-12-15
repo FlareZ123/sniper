@@ -26,6 +26,13 @@ Choosing a center with \(d_i=M^2\) gives
 \frac{m_{r-1}(AB)}{T^2}
 \le 2\kappa\left(1-\frac{1}{m+\sqrt{m(m+1)}}\right)^2.
 }
+More finely, the same proof gives the data-dependent estimate
+\[
+\frac{m_{r-1}(AB)}{T^2}
+\le 2\kappa\left(1-
+\max\left\{\frac{1}{m+\sqrt{m(m+1)}},\frac{D}{S^2}\right\}\right)^2,
+\]
+because \(D=\sum_{i\in L}d_i\le M\sum_{i\in L}\sqrt{d_i}\le MS\), so \(M/S\ge D/S^2\).
 \]
 Here \(m_{r-1}(Z)\) denotes the infimum of \(\|U\|_1\|V\|_1\) over width-(r-1) factorizations \(UV=Z\). The diagonal-spread factor \(\kappa\) is the only loss relative to the scalar-diagonal case.
 
