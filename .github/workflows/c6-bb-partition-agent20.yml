@@ -1,0 +1,25 @@
+name: Agent20 C6 BB witness partition audit
+on:
+  push:
+    branches:
+      - ci/agent20
+    paths:
+      - '.github/workflows/c6-bb-partition-agent20.yml'
+      - 'problems/c6-saturation/sims/BBPartition20.lean'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - name: Strict kernel and arithmetic audit
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 -DwarningAsError=true problems/c6-saturation/sims/BBPartition20.lean | tee /tmp/lean-audit.txt
+          if grep -Eq 'sorryAx|declaration uses .sorry.' /tmp/lean-audit.txt; then exit 1; fi
