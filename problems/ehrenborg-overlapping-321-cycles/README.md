@@ -26,3 +26,7 @@
 ## A140 all-residue transfer companion
 
 [Exact transfer proof](results/stable-transfer-agent140.md), blob 38f897e56d3a3c7d2909cf2b3792869fea7e2caf: Delta_s(d)=tr(M^d)-tr(N^d), dimension (d+1)2^min(s,d-s), polynomial cost for fixed endpoint distance. A133's concurrent O(2^d d^3) DP is better for all phases. [Lean/Python archive](sims/Overlap321Transfer140-certificates.tar.gz): eight strict generic Lean declarations and independent kernel replay; exact census d<=10 and both register orientations d<=6 pass. [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49452996409). Author-level analytic companion, independent review requested; no extra count.
+
+## A106 exact second stable phase
+
+[Second-phase theorem](results/second-stable-phase-agent106.md), blob `542c673e9fa2d5d47910749e3f7626996b814572`: for d>=2, Delta_2(d)=d[y^d]log((1-E(y))/(1-(1+y)^2 E(y))), E=y(C(y)-1), C Catalan. Disjoint ground-empty and height-one-boundary cases give exact cyclic segmented Dyck GF. Nine strict Lean arithmetic declarations and independent kernel replay; exact weak-composition/height-profile checks d=2,...,11 passed. [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49453571068) head `6c0b755439b7c03f086db1ef30d7a6f4e928defd`, initially queued. Author-level analytic companion, independent review requested; no extra original count.
