@@ -60,7 +60,7 @@ For a signed component we claim that its internal comparisons admit a representa
 
 For each projected arc a→b with offset t, impose x_b−x_a>−e*t. Around every directed closed residue walk the sum of right-hand sides is a strictly negative integer. Add epsilon=1/(s+1) to the lower bound for each arc in a component of size s. Each simple directed cycle has length at most s, so its adjusted weight is still negative; all directed closed walks have nonpositive adjusted weight. Introduce a new source with weight-zero edge to every vertex. Let x_b be the maximum adjusted weight of a directed path from that source to b. This maximum exists because cycles can be removed without decreasing weight, so one may maximize over finitely many simple paths. Appending an arc gives x_b≥x_a−e*t+epsilon. Hence all strict inequalities hold. This also handles loops, whose inequalities are automatically satisfied with the chosen sign.
 
-For e=+1 the pattern of comparisons within B is exactly a chamber of A_B. For e=−1 it is obtained by reversing every comparison of the positive representation with offsets negated, i.e. negating x_a+j. Distinct signs cannot give the same oriented data whenever a closed residue walk exists, because its offset sum determines the sign.
+For e=+1 the pattern of comparisons within B is exactly a chamber of A_B. For e=−1 set y_a=−x_a; then x_a−j=−(y_a+j), so the negative-sign comparison pattern is obtained by reversing every comparison of a positive-sign chamber at the same time offsets. Distinct signs cannot give the same oriented data whenever a closed residue walk exists, because its offset sum determines the sign.
 
 A chamber is bounded modulo translations precisely when its residue comparison digraph is strongly connected. Its closure is given by the weak forms of the strict comparison inequalities (approximate any weak solution by convex combination with one interior point). Its recession vectors satisfy y_b−y_a≥0 on every projected arc a→b. If the graph is strongly connected, y is constant, zero in the translation quotient. This implies boundedness, for an unbounded sequence normalized by its norm would give a nonzero recession vector. Conversely a nonstrong digraph has a nonconstant increasing assignment to its strongly connected components, giving a nonzero recession vector. Thus each nontrivial strongly connected component is counted by exactly w(B)b(B); singletons satisfy the same statement with the stated conventions.
 
@@ -68,7 +68,7 @@ Between the actual components, all parallel comparisons must point in one direct
 
 ## 3. Evaluating the bounded chamber counts
 
-We use the standard Zaslavsky region-count theorem: in an essential real affine hyperplane arrangement of dimension l, the bounded chamber count equals (−1)^l times its characteristic polynomial evaluated at 1. For example, see R. P. Stanley, *An Introduction to Hyperplane Arrangements*, in IAS/Park City Mathematics Series 13 (2007), Theorem 2.5. For connected H[B] the arrangement is essential in the s−1 dimensional translation quotient, since its normals span all coordinate differences. The usual inclusion-exclusion formula for the characteristic polynomial sums (−1)^|F| t^dim(intersection F) over consistent hyperplane subsets; each such dimension here is c(F)−1, where c(F) counts graph components including isolated vertices. Evaluating at 1 gives Theorem B's finite formula.
+We use the standard Zaslavsky region-count theorem: in an essential real affine hyperplane arrangement of dimension l, the bounded chamber count equals (−1)^l times its characteristic polynomial evaluated at 1. For example, see R. P. Stanley, *An Introduction to Hyperplane Arrangements*, in IAS/Park City Mathematics Series 13 (2007), §2.2. For connected H[B] the arrangement is essential in the s−1 dimensional translation quotient, since its normals span all coordinate differences. The usual inclusion-exclusion formula for the characteristic polynomial sums (−1)^|F| t^dim(intersection F) over consistent hyperplane subsets; each such dimension here is c(F)−1, where c(F) counts graph components including isolated vertices. Evaluating at 1 gives Theorem B's finite formula.
 
 When n≥d all pairs are locally compared, so H is complete; its partition quotient is complete and has k! acyclic orientations, in bijection with orders of its k blocks. It remains to prove the binomial expression for b(B).
 
@@ -89,3 +89,51 @@ If r=0, for a circular order starting at its minimum label, C=(q+1)s−1−des(p
 If P(n,d) counts primitive closed edge cycles up to cyclic rotation, then W(n,d)=sum_{e|d} e P(n,e). This holds for multigraphs as long as edges are distinguished, since the minimal period of the rooted sequence is a divisor of d. Möbius inversion gives P(n,d)=(1/d)sum_{e|d}mu(d/e)W(n,e).
 
 The companion program sims/unrestricted_cycles.py checks the binomial formula against independent adjacency traces for 1≤d≤n≤6, the multiple-of-d specialization for d≤9 and q=1,2,4, and the general partition/arrangement formula against traces for n≤4,d≤6 (excluding n=4,d=6 for the intentionally small regression). The bounded count is implemented by signed consistent-subset recursion, not a region-orientation oracle; acyclic orientations by the independent source-set recurrence. All local checks passed. The two classical ingredients (Zaslavsky and finite-field counting of arrangements) are not claimed new. The local periodic-order SCC classification and exact formulas for G(n) are the contributions; scoped priority and independent reviews are pending.
+
+
+## 5. Exponential generating function and phase transition along multiples
+
+Fix an integer q≥1 and let F_d=W(qd,d), with F_0=1 as an empty-set convention. Write T(z) for the rooted labelled tree series defined by T=z exp(T), T(0)=0. Lagrange inversion gives for s≥1
+
+    [z^s] exp(−T(qz)/q) = −(qs−1)^(s−1)/s!.
+
+Indeed the standard coefficient formula is [u^s]exp(a T(u))=a(s+a)^(s−1)/s!; take a=−1/q and u=qz. Thus Theorem A's ordered-block formula is equivalently
+
+    sum_{d≥0} F_d z^d/d! = 1/(2 exp(−T(qz)/q)−1).
+
+This implies two different asymptotic regimes.
+
+**Theorem C.** For d→∞,
+
+    W(d,d) ∼ d! ((1−log 2)/log 2) (2/log 2)^d;
+    W(qd,d) ∼ K_q (qd)^d/d, q≥2 fixed,
+
+where
+
+    K_q = (2 exp(−1/q)/q)/(2 exp(−1/q)−1)^2.
+
+In the same regimes the number of primitive cycles up to rotation is asymptotic to W(qd,d)/d.
+
+Proof. The series T(u) has positive coefficients for every positive degree, radius 1/e, and T(1/e)=1 (for instance by Lagrange inversion and Stirling's formula). At q=1 the denominator first vanishes at T=log 2, i.e. z=ρ=(log 2)/2<1/e. There are no other zeros on |z|≤ρ: the possible values are log 2+2π i k, but |T(z)|≤T(|z|)≤log 2, with strict inequality away from the positive radius by positivity of all coefficients. The pole is simple since T'(z)=T(z)/(z(1−T(z))). Therefore near ρ the generating function is
+
+    ((1−log 2)/log 2)/(1−z/ρ) + analytic term.
+
+The analytic remainder has radius strictly greater than ρ; the pole coefficient gives the first asymptotic.
+
+For q≥2 all denominator zeros require |T|≥q log 2>1. On the closed disk |qz|≤1/e, T is continuous by absolute convergence and |T|≤1. At every boundary point except qz=1/e it has |T|<1 and extends by the analytic implicit function theorem (the derivative of t exp(−t) is nonzero). At the positive boundary ρ=1/(qe), inversion of t exp(−t) around t=1 gives the convergent square-root expansion
+
+    T(qz)=1−sqrt(2(1−z/ρ))+O(1−z/ρ).
+
+These facts give analyticity in a dented disk at ρ (choose the branch continuous from real z<ρ and use compactness on the remaining circle). Composition yields constant term minus K_q sqrt(2(1−z/ρ)), followed by analytic linear and higher Puiseux terms. The standard square-root coefficient transfer (or the binomial coefficient asymptotic with the analytic terms removed) gives
+
+    [z^d] sum F_j z^j/j! ∼ K_q ρ^(−d) d^(−3/2)/sqrt(2π).
+
+Stirling's formula yields the second regime.
+
+For primitive cycles, let e be a proper divisor of d, so e≤d/2. For any block size s in Theorem A applied to W(n,e) with n=qd, the circular gap sum is at most (n/e+2)s, hence b(B)≤((n/e+2)s)^(s−1), using (s−1)! times the binomial bound. Summing over ordered block sizes, use s^(s−1)/s!≤exp(s), at most 2^(e−1) compositions, and the factor 2^k≤2^e. This gives
+
+    W(n,e) ≤ e! (4 exp(1)(n/e+2))^e ≤ (4 exp(1)(n+2e))^e.
+
+Consequently the sum of the proper-divisor terms in Möbius inversion is at most d (4 exp(1)(q+1)d)^(d/2), which is negligible compared with either main term at fixed q. Divide by d to conclude.
+
+Thus the diagonal is governed by a simple pole, whereas every higher fixed multiple is governed by the rooted-tree branch point. The result is a direct consequence of the exact unrestricted cycle enumeration, rather than a heuristic extrapolation of small d.

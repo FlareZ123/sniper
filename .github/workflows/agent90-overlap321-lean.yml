@@ -1,0 +1,35 @@
+name: Agent 90 Lean replay of 321 local inversion structure
+on:
+  push:
+    branches: ['ci/agent90']
+    paths:
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/OverlapLocal321.lean'
+      - '.github/workflows/agent90-overlap321-lean.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/ehrenborg-overlapping-321-cycles/sims/OverlapLocal321.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict local theorem replay
+        run: |
+          lean --version
+          git rev-parse HEAD
+          lean --trust=0 -DwarningAsError=true problems/ehrenborg-overlapping-321-cycles/sims/OverlapLocal321.lean
