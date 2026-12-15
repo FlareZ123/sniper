@@ -42,6 +42,25 @@ so 3b+T[c,b]=0. Both cg and (c+b)g have order 3 and are distinct lifts differing
 
 The base S=A⋊E is extraspecial of order 27 and has cyclic centralizer D≅C9. However, the two translated complements A⋊<cg> and A⋊<(c+b)g> each have centralizer C3×C3, not cyclic; neither is primitive. Explicit generators are <a0,3c+e> and <a0,-3c+e>, respectively. Thus this is not a counterexample to the theorem. It does prove that the claimed cancellation cannot be inferred merely from C'≤A, A central in C, transvection action, and cyclic D. The primitive-centralizer hypothesis is essential to any repair.
 
+## Exhaustive bracket classification for the allowed module J=(3T²)
+
+The finite example can be sharpened beyond one selected bracket. Let K=W/A with basis \(\bar w,\bar c,\bar e\), so \(T\bar c=-\bar w+\bar e\) and \(T\bar w=T\bar e=0\). Let \(a_0,a_1\) be the basis of A with \(Ta_1=a_0\), \(Ta_0=0\). Every E-equivariant alternating bilinear map \(\beta:\Lambda^2 K\to A\) has the form
+\[
+\beta(c,w)=\lambda a_1+q a_0,\qquad
+\beta(c,e)=\lambda a_1+s a_0,\qquad
+\beta(e,w)=\lambda a_0,
+\]
+for \(\lambda,q,s\in\mathbb F_3\). The derived-image condition \(\operatorname{im}\beta=A\) is exactly \(\lambda\ne0\), giving 18 possible brackets.
+
+For the lift \(cg\), the cube is zero exactly when \(q=s\). For \((c+b)g\), the cube difference from \(cg\) is \((1+\lambda)a_0\). Consequently, a collision occurs exactly for \(\lambda=2\) and \(q=s\), giving three bracket forms. In each of these three cases the centralizers are explicitly
+\[
+C_H(A\langle cg\rangle)=\langle a_0,\,3(1+q)c+e\rangle\cong C_3^2,
+\]
+\[
+C_H(A\langle(c+b)g\rangle)=\langle a_0,\,3(2+q)c+e\rangle\cong C_3^2.
+\]
+Thus every collision in this entire 18-form family is nonprimitive. The updated exhaustive script checks all 18 forms and the explicit centralizers. This establishes the desired primitivity-sensitive conclusion for this one allowed module, not for arbitrary \(J\subseteq U\) or higher-rank E.
+
 ## Required repair and current verdict
 
 A blanket assertion [C,D]≤Z is false in the local setup above. The appropriate missing lemma is more targeted: if two root tuples differ by a nonzero element of D/(D∩A), then the corresponding candidate subgroup must have noncyclic centralizer, contradicting primitivity. Prove this implication under the full hypotheses, or give a different injectivity/counting argument that handles 3b+(1-g²)[c,b]. In particular, isolate the order-9 case where 3b lies in Z.
