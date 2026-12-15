@@ -50,7 +50,7 @@ def _scale(c, a):
     return [c * x for x in a]
 
 
-def _mul(a, b):
+def mul(a, b):
     out = [0] * (len(a) + len(b) - 1)
     for i, x in enumerate(a):
         for j, y in enumerate(b):
@@ -63,7 +63,7 @@ def test_second_difference_spectral_multiplier():
     z_minus_one = [-1, 1]
     z2_minus_one = [-1, 0, 1]
     lhs = _add(_scale(2, z_minus_one), _scale(-1, z2_minus_one))
-    rhs = _scale(-1, _mul(z_minus_one, z_minus_one))
+    rhs = _scale(-1, mul(z_minus_one, z_minus_one))
     assert lhs == rhs == [-1, 2, -1]
     # The polynomial has only z=1 as a zero, so it cannot vanish on
     # the whole interval of projected spectral support.
@@ -87,7 +87,7 @@ def test_general_two_increment_rank_polynomial():
     for a in range(-20, 21):
         for b in range(-20, 21):
             lhs = [-(a + b), a, b]
-            rhs = _mul([-1, 1], [a + b, b])
+            rhs = mul([-1, 1], [a + b, b])
             assert lhs == rhs
             assert (lhs == [0, 0, 0]) == (a == 0 and b == 0)
 
