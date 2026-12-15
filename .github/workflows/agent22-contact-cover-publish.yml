@@ -1,0 +1,36 @@
+name: Agent22 guarded Borsuk contact checkpoint
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - '.github/workflows/agent22-contact-cover-publish.yml'
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent22'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data with repository lease and dependency guards
+        env:
+          PREPARED: 33b6413a79de3d3fbc66e8d8ab1c3a4a532c102d
+          AGENT: agent22
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent22-d9-2026-12-15T16:06:20.134Z-gpt62-math-ash
+          CLAIMED_AT: '2026-12-15T16:06:20.134Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
