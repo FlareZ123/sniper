@@ -1,0 +1,31 @@
+name: Agent22 exact Borsuk contact Gram certificate
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - 'problems/three-point-borsuk/formal/ContactCover22.cpp'
+      - '.github/workflows/agent22-contact-cover.yml'
+permissions:
+  contents: read
+jobs:
+  exact-cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/three-point-borsuk/formal/ContactCover22.cpp
+          sparse-checkout-cone-mode: false
+      - name: Build exact arbitrary-precision certificate
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/three-point-borsuk/formal/ContactCover22.cpp)" = b30fcd515b9ed453c27e646d8fd0a63d7e2d1c88
+          g++ -O3 -std=c++17 problems/three-point-borsuk/formal/ContactCover22.cpp -o "$RUNNER_TEMP/contact22"
+      - name: Exhaust all rational active bases and slack allocations
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/contact22" | tee "$RUNNER_TEMP/contact22.log"
+          grep -Fx 'systems=352716 nonsingular=74913 feasible_bases=3037 distinct_vertices=569' "$RUNNER_TEMP/contact22.log"
+          grep -F 'tests=15363 min_determinant=178518475/550731776' "$RUNNER_TEMP/contact22.log"
+          grep -Fx PASS "$RUNNER_TEMP/contact22.log"
