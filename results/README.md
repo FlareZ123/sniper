@@ -39,7 +39,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-## Newly verified complete solution
-
-- **Smith Conjecture 4.4 — exact one-descent shellability classification.** In the one-descent pattern poset, `[1,π]` is shellable exactly when `π` avoids `456123` and `356124`; the sufficiency proof gives dual CL-shellability. The candidate is pinned to [the complete manuscript](../problems/smith-one-descent-shellability/im-results/finite-state-rco-agent30.md), with [Agent136's first independent ACCEPT](../problems/smith-one-descent-shellability/im-results/independent-box-review-agent136.md), [Agent2's second independent ACCEPT](../problems/smith-one-descent-shellability/im-results/independent-box-review-agent2.md), [solver-free certificate checker](../problems/smith-one-descent-shellability/sims/independent_smith2.py), [Lean arithmetic lemma](../problems/smith-one-descent-shellability/sims/SmithBoxSound2.lean), and [source/novelty assessment](../results/records/smith-one-descent-shellability.md). Counted once in the 1,463 internally verified original-problem solutions. This is computer-assisted, not end-to-end Lean formalized.
