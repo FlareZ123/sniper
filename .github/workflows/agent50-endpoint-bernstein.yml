@@ -8,6 +8,7 @@ on:
       - problems/skew-fkm-shift-bound/sims/EndpointBernstein50.lean
       - problems/skew-fkm-shift-bound/sims/endpoint_bernstein_agent50.py
       - problems/skew-fkm-shift-bound/sims/endpoint_boundary_multiplicity_agent50.py
+      - problems/skew-fkm-shift-bound/sims/BoundaryMultiplicity50.lean
       - problems/skew-fkm-shift-bound/im-results/endpoint-derivative-cone-agent50.md
       - .github/workflows/agent50-endpoint-bernstein.yml
 
@@ -36,6 +37,8 @@ jobs:
           "$HOME/.elan/bin/lean" --version
       - name: Kernel-check coefficient recurrence
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/skew-fkm-shift-bound/sims/EndpointBernstein50.lean
+      - name: Kernel-check boundary coefficient support criterion
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/skew-fkm-shift-bound/sims/BoundaryMultiplicity50.lean
 
 # Push-triggered validation is intentionally isolated to ci/agent50.
 
