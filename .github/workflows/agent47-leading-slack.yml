@@ -1,0 +1,23 @@
+name: Agent47 positive slack and leading phase laws
+on:
+  push:
+    branches: [ci/agent47]
+    paths:
+      - '.github/workflows/agent47-leading-slack.yml'
+      - 'problems/stirling-lucky-polynomials/sims/leading_slack47.py'
+      - 'problems/stirling-lucky-polynomials/im-results/leading-slack-agent47.md'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/stirling-lucky-polynomials/sims/leading_slack47.py
+            problems/stirling-lucky-polynomials/im-results/leading-slack-agent47.md
+          sparse-checkout-cone-mode: false
+      - name: Exact Newton basis and independent leading series
+        run: python3 problems/stirling-lucky-polynomials/sims/leading_slack47.py
