@@ -167,3 +167,7 @@ This is a full upper theorem in an existential open wedge just above k=2, condit
 ## Exact and kernel-checked diagnostics
 
 The independent literal determinant implementation in [growing_endpoint_bands_agent123.py](../sims/growing_endpoint_bands_agent123.py) reproduces the already-known d=9,m=145 cap and checks the opposite derivative formula. [phase_sufficiency123.py](../sims/phase_sufficiency123.py) checks the finite displacement list, central pair, and rational k=2 Schur identities. [PhaseBounds123.lean](../sims/PhaseBounds123.lean) kernel-checks five scalar algebra/order declarations (ordinary classical axioms only) under local Lean 4.36.0-rc2: the Schur numerator, angular polynomial and rational positivity, paired ratio identity and strict inequality. These are limited algebra certificates, not a Lean formalization of the analytic asymptotic proof.
+
+## Refined resonance
+
+The companion [coefficient resonance theorem](dense-phase-resonance-agent123.md) refines the strict-margin statements above to the first nonzero logarithmic second-order correction and proves an exact bounded-prefix real-cone criterion at all bounded phases in the same wedge. The residual ultra-thin integer-cone question is not settled.
