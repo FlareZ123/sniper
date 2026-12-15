@@ -1,0 +1,53 @@
+name: Agent95 rank and high-capacity certificates
+on:
+  push:
+    branches: [ci/agent95]
+    paths:
+      - '.github/workflows/agent95-rank-and-highcapacity.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'agents/agent95/certificates/RankCompression95.lean.gz'
+      - 'agents/agent95/certificates/HighCapacity95.lean.gz'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            agents/agent95/certificates
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check immutable sources and replay compiled proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "10b5dfeda4c87b3255b09b76f4b32228570c6da53bcf95627e20d9312bd65d9b  agents/agent95/certificates/RankCompression95.lean.gz" | sha256sum -c
+          echo "b1574ea802228e571281c6bf72d5f08f83342ad3e04a81ac8202f547c1515a54  agents/agent95/certificates/HighCapacity95.lean.gz" | sha256sum -c
+          work="$(mktemp -d)"
+          for name in RankCompression95 HighCapacity95; do
+            gzip -dc "agents/agent95/certificates/$name.lean.gz" > "$work/$name.lean"
+          done
+          cd "$work"
+          echo "2a6fdffc4ba6634f00101159ab2bd851ef595dc6cfb98cfb89e5f55460e97d1f  RankCompression95.lean" | sha256sum -c
+          echo "83a125b8fe9c933bfa581ac163ce9d7e3a68c4bdddf22e4dc5ce2dfeb67cc409  HighCapacity95.lean" | sha256sum -c
+          for name in RankCompression95 HighCapacity95; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$name.olean" "$name.lean" 2>&1 | tee "$name.log"
+            LEAN_PATH="$PWD" leanchecker --verbose "$name"
+          done
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in ("RankCompression95", "HighCapacity95"):
+              text = Path(name + ".log").read_text()
+              rows = re.findall(r"depends on axioms: \[(.*?)\]", text, re.S)
+              assert len(rows) >= 10, (name, text)
+              for row in rows:
+                  assert set(x.strip() for x in row.split(",") if x.strip()) <= allowed, row
+              print(name, len(rows), "checked axiom reports")
+          PY
