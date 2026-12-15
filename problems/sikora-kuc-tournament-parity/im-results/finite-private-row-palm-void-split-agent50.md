@@ -24,7 +24,7 @@ where \(f(y)=0\) means untouched and \(f(y)=i\) means private to core \(i\). Let
 - if \(f(y)=i\), core \(i\) hits \(A_i(y)\), and every other core process avoids its corresponding \(A_j(y)\);
 - no condition is imposed on rows in \(B\).
 
-For fixed \(B\), the events \(E_{B,f}\) are disjoint as \(f\) varies. Every configuration with at most \(hK\) multi-touch rows belongs to at least one such event: take \(B\) to contain all multi-touch rows and label every remaining row by its unique touch core or by 0. Allowing \(B\) to be a superset only overcounts, by at most
+For fixed \(B\), the events \(E_{B,f}\) are disjoint as \(f\) varies. Every configuration with at most \(hK\) multi-touch rows belongs to at least one such event: take \(B\) to contain all multi-touch rows and label every remaining row by its unique touch core or by 0. The same exceptional set may also contain rows from overfull private cores that are deliberately discarded; the only requirement for the entropy bound is that the total omitted set still has size at most \(hK\). Allowing \(B\) to be a superset only overcounts, by at most
 \[
 \sum_{j\le hK}\binom{|Y|}{j}.
 \]
