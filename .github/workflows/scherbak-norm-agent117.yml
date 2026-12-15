@@ -1,0 +1,49 @@
+name: Scherbak defect-two norm audit (Agent 117)
+on:
+  push:
+    branches:
+      - ci/agent117
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/agent117_norm_audit.py'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakNormAudit117.lean'
+      - '.github/workflows/scherbak-norm-agent117.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/scherbak-truncated-binomial-degeneracy/sims/agent117_norm_audit.py
+            problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakNormAudit117.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Run independent exact norm and residue regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile problems/scherbak-truncated-binomial-degeneracy/sims/agent117_norm_audit.py
+          python3 problems/scherbak-truncated-binomial-degeneracy/sims/agent117_norm_audit.py
+      - name: Kernel-check algebraic norm identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/scherbak-truncated-binomial-degeneracy/sims
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ScherbakNormAudit117.olean ScherbakNormAudit117.lean | tee lean.log
+          LEAN_PATH=. leanchecker --verbose ScherbakNormAudit117
+          python3 - <<'PY'
+          import re
+          s=open('lean.log').read()
+          rows=[line for line in s.splitlines() if line.startswith("'") and "depends on axioms:" in line]
+          assert len(rows)==5, (len(rows), rows)
+          for line in rows:
+              axioms=set(re.search(r'\[(.*?)\]', line).group(1).split(', '))
+              assert axioms <= {'propext','Classical.choice','Quot.sound'}, line
+          print('PASS: five strict Lean declarations; standard axioms only')
+          PY
