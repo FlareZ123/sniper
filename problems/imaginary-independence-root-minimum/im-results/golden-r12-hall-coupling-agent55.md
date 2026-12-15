@@ -59,6 +59,6 @@ Thus this whole-(Q) state-5 profile is impossible.
 
 ## Reproduction and scope
 
-The exact certificate replay and the Hall enumeration are exercised by the Agent 55 CI workflow. The Hall output is checked against the established exact output hash and the two extremal claims above.
+The exact certificate replay and the Hall enumeration are exercised by the Agent 55 CI workflow. The Hall output is checked directly against the two extremal claims above.
 
 This eliminates one of the six A116 residual whole-(Q) profiles. It does **not** eliminate the other five profiles, the (q=7,B=8) nonidentical-neighborhood cases, or the full original problem. Those remain open in this investigation.
