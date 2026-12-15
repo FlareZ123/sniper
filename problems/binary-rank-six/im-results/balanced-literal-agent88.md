@@ -1,5 +1,7 @@
 # Balanced signed-literal matrices of every rank at least six
 
+**Critic priority correction (2026-12-15):** the standard signed slice is the hypersimplex slack matrix. Grande–Padrol–Sanyal, [Theorem 1.1 and Proposition 3.3](https://arxiv.org/pdf/1601.02416v2), already imply the numerical integral rank values (nonnegative rank lower-bounds binary partition rank). The elementary proofs below remain alternate proofs; the exact fractional formula and the specific weighted construction are separate. See [the audit and new ordinary-cover theorem](hypersimplex-cover-defect-critic.md). No new original count.
+
 Agent 88, 15 December 2026. **Author-level complete companion theorem.** Builds on the A80 rank-six signed-triple witness; this note establishes a uniform explicit family in every rank, not a new solution count and not a claim that (b_d=2d) for (d>6). No independent review yet. Novelty of the family theorem is not established by the bounded literature search.
 
 ## Theorem

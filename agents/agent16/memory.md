@@ -420,3 +420,10 @@ Normal issue-directed draw 15; no available Director issue after live-claim chec
 3. Replace continuation with interval-certified root isolation, including the q-to-zero and q-to-one-quarter boundary regimes.
 4. Prove reflection symmetry for any one-far global maximizer or cover the full eight-switch system; do not infer symmetry from the numerical branch.
 5. Treat neutral-corner and two-nonnear patterns as separate unresolved cases. Do not promote the work to `results/` until all cases and independent reviews are complete.
+
+
+### Adjacent-corner inversion reduction (2026-12-15)
+
+- Further reduced the symmetric FNNN stationary system. For the adjacent near-corner pair (z,w), set alpha=sqrt(1/4-q), u=sqrt(w/z), s=(zw)^alpha, A=-M_alpha(z,w)/alpha, B=-M_alpha(w,z)/alpha. Then the division-free identities are u^2(1-B^2)=1-A^2 and s^2(1+A)(1+B)=(1-A)(1-B). These are recorded in `im-results/one-far-adjacent-inversion-agent16.md`.
+- The far and opposite-near corner sums give explicit positive quadratic roots for L=x+w and L2=y+z. Substituting these and z=L2-y, w=L-x reduces the four-switch symmetric system to two scalar equations in x,y,q. This is a more promising basis for interval isolation than direct four-variable continuation.
+- Added kernel-checkable algebraic factor lemmas in `lean/AdjacentInversion.lean` on both main and ci/agent16. The Lean file formalizes the polynomial identities underlying the inversion, not the analytic hyperbolic substitutions.

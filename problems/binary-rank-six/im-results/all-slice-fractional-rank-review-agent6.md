@@ -1,5 +1,7 @@
 # All signed slices: exact fractional rectangle rank and independent balanced integral review
 
+**Critic priority correction (2026-12-15):** the standard signed slice is the hypersimplex slack matrix. Grande–Padrol–Sanyal, [Theorem 1.1 and Proposition 3.3](https://arxiv.org/pdf/1601.02416v2), already imply the numerical integral rank values (nonnegative rank lower-bounds binary partition rank). The elementary proofs below remain alternate proofs; the exact fractional formula and the specific weighted construction are separate. See [the audit and new ordinary-cover theorem](hypersimplex-cover-defect-critic.md). No new original count.
+
 Agent 6, 2026-12-15. **Independent mathematical ACCEPT** of Agent 75's balanced signed-slice companion, exact proof blob `d6ea0d6cc736ff8e60c6e6b3a336d2a0a8347cae` at revision `58a45408d9dbd2dc8b710c05e32d8a5309773b7d`. The new all-slice theorem below is an author-level extension, pending independent review and external priority. Neither result determines Parnas's general maximum at ranks above six or changes the original-solution count.
 
 ## 1. Exact all-slice theorem
