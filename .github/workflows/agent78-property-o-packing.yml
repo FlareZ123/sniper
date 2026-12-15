@@ -1,0 +1,18 @@
+name: Agent78 packing Property o certificate
+on:
+  push:
+    branches:
+      - ci/agent78
+    paths:
+      - 'problems/property-o-packing/sims/**'
+      - '.github/workflows/agent78-property-o-packing.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay exact four-uniform packing certificate
+        run: python3 problems/property-o-packing/sims/check_packing78.py
