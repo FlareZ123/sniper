@@ -4,6 +4,7 @@ on:
     branches: [ci/agent114]
     paths:
       - 'problems/wowii-395a-2domination-mode-matching/sims/GreedyDegreeSlots114.lean'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/SmallComponent114.lean'
       - 'problems/wowii-395a-2domination-mode-matching/sims/degree_slot_greedy114.py'
       - '.github/workflows/agent114-wowii395a-degree-slot-audit.yml'
 permissions:
@@ -17,6 +18,7 @@ jobs:
         with:
           sparse-checkout: |
             problems/wowii-395a-2domination-mode-matching/sims/GreedyDegreeSlots114.lean
+            problems/wowii-395a-2domination-mode-matching/sims/SmallComponent114.lean
             problems/wowii-395a-2domination-mode-matching/sims/degree_slot_greedy114.py
           sparse-checkout-cone-mode: false
       - name: Verify exact assignment optimum
@@ -39,3 +41,4 @@ jobs:
           set -euo pipefail
           lean --version
           lean --trust=0 -DwarningAsError=true problems/wowii-395a-2domination-mode-matching/sims/GreedyDegreeSlots114.lean
+          lean --trust=0 -DwarningAsError=true problems/wowii-395a-2domination-mode-matching/sims/SmallComponent114.lean
