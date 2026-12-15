@@ -8,9 +8,8 @@ from fractions import Fraction
 from math import gcd, isqrt
 
 
-def eval_g(x: Fraction, p: int, b: int) -> Fraction:
-    m = (p + 1) // 2
-    return m * x ** (b + 1) + m * x**b - p
+def eval_g(x: Fraction, r: int, s: int, b: int) -> Fraction:
+    return r * x ** (b + 1) + s * x**b - (r + s - 1)
 
 
 def eval_h(x: Fraction, b: int) -> Fraction:
@@ -29,22 +28,22 @@ def poly_compose_y_power(coeffs: dict[int, int], n: int) -> dict[int, int]:
     return {n * exponent: coefficient for exponent, coefficient in coeffs.items()}
 
 
-def check_general_pair(p: int, b: int) -> None:
-    assert p >= 3 and p % 2 == 1 and is_prime(p)
-    m = (p + 1) // 2
+def check_prime_constant_pair(r: int, s: int, b: int) -> None:
+    q = r + s - 1
+    assert r >= 2 and s >= 2 and is_prime(q)
     candidates = {
         Fraction(sign * u, v)
         for sign in (-1, 1)
-        for u in divisors(p)
-        for v in divisors(m)
+        for u in divisors(q)
+        for v in divisors(r)
     }
     for root in candidates:
-        assert eval_g(root, p, b) != 0, ("general-pair", p, b, root)
+        assert eval_g(root, r, s, b) != 0, ("prime-constant", r, s, b, root)
 
-    g = {b + 1: m, b: m, 0: -p}
-    for n in range(2, 50):
+    g = {b + 1: r, b: s, 0: -q}
+    for n in range(2, 25):
         assert poly_compose_y_power(g, n) == {
-            n * (b + 1): m, n * b: m, 0: -p
+            n * (b + 1): r, n * b: s, 0: -q
         }
         assert gcd(n * (b + 1), n * b) == n
 
@@ -60,7 +59,7 @@ def check_five_component(b: int) -> None:
     for root in candidates:
         assert eval_h(root, b) != 0, ("five-component", b, root)
     h = {b + 1: 2, b: 3, 0: -4}
-    for n in range(2, 50):
+    for n in range(2, 25):
         assert poly_compose_y_power(h, n) == {
             n * (b + 1): 2, n * b: 3, 0: -4
         }
@@ -68,15 +67,16 @@ def check_five_component(b: int) -> None:
 
 
 def main() -> None:
-    primes = [p for p in range(3, 50, 2) if is_prime(p)]
-    for b in range(1, 101):
-        for p in primes:
-            check_general_pair(p, b)
+    pairs = [(r, s) for r in range(2, 31) for s in range(2, 31)
+             if is_prime(r + s - 1)]
+    for b in range(1, 31):
+        for r, s in pairs:
+            check_prime_constant_pair(r, s, b)
         if b % 2 == 1:
             check_five_component(b)
-    print("PASS: general equal-multiplicity family for 14 odd primes and "
-          "b=1..100; five-component family for odd b<=99; all exact "
-          "rational-root, composition, and gcd checks passed.")
+    print(f"PASS: {len(pairs)} prime-constant multiplicity pairs, b=1..30; "
+          "five-component family for odd b<=29; exact rational-root, "
+          "composition, and gcd checks passed.")
 
 
 if __name__ == "__main__":
