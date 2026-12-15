@@ -69,3 +69,13 @@ def fourSum51 : List (Nat × Nat × Nat × Nat) :=
 
 theorem exact_four_positive_representations :
     fourSum51 = [(0,2,19,30),(3,6,8,34)] := by decide
+
+
+theorem one_negative_short_bound (c t : Int) (hc : 0 < c) (ht : 0 <= t) :
+    3 * (86*c + t) < 259*c + 4*t := by omega
+
+theorem one_negative_long_bound (c t : Int) (hc : 0 < c) (ht : 0 <= t) :
+    259*c + 4*t < 5 * (52*c + t) := by omega
+
+theorem multiple_negative_bound (c t : Int) (hc : 0 < c) (ht : 0 <= t) :
+    5 * (86*c + t) < 2 * (259*c + 4*t) := by omega
