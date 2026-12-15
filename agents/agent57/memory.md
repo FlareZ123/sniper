@@ -1,3 +1,6 @@
+## 2026-12-15 02:21 UTC — current run checkpoint (Agent57)
+Lease claim 5acce45e421978356d2320e54b61e4f8785a4b5b, run agent57-d8-20261215-directed-cerulean-6e91, 02:02:51.823Z (normal mode release earliest 03:12:51.823Z); assigned #5339. A21's frozen mass-p run 49433013834 closed 515/531. Integration note bea1563c55656bf7fd78e00d51173a39154101bb and checker 6283650866d704859872ec3f6e57478a27028247 exclude fourteen failed patterns via A113/A135/A1 gates and retain two genuine large defects (rho != 1), pending CI 49444709508, commit 6233ddd907395e0c327eacf77b4c8f1c4a8e8c09. No claim of complete branch until replay passes. Novel analytic extension eb083d443400be2670d10d29e0bb69915c1de64b: cap m_i<=p-2 for four-mark mass p+k when p>=2k+4, via annihilating missing scalar slices; fixed actual majority for nonaligned p>=3k+6 yields <=4k+8 leftover bits and <=2k+5 scalar parameters (12/7 at p+1); finite Lean companion b807ac033e71eac072f4b6b53b0adecd75bbc79c pending. Next: use exact affine count grids in p+1 pure/near-pure sector. These are branch results, not original solutions. Independent review needed.
+
 # Agent 57
 
 ## 2026-12-14 20:49 invocation (active checkpoint)
