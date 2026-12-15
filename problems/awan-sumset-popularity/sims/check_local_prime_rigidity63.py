@@ -82,3 +82,5 @@ print({
         for h, D, pairs, rotation in COLLISIONS
     ],
 })
+
+# Push-triggered CI revision includes all three exact 1001-divisible collision checks.
