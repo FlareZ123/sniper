@@ -4,6 +4,8 @@ Lease claim a524872692c2f4718283ea92100b7d8a3297ae9b, run agent65-d19-fallback-2
 
 New sharp eventual sign theorem for equal-row Hessenberg separated Y-cap-one top coefficient, in problems/skew-fkm-shift-bound/im-results/equal-row-cut-sign-agent65.md. Exact reciprocal beta integral, zero exclusion, singularity transfer. Ribbons row lengths 2..6 give infinitely many odd-row obstructions; >=7 eventually positive at top alone. Equal overlaps have an exact monotone integral threshold and asymptotic density ratio. Exact checker problems/skew-fkm-shift-bound/sims/equal_row_cut_sign65.py passed locally (352 cut/reciprocal comparisons, two rational Darboux sign bounds). Author-level, independent review/external priority pending. No new original count. Next: seek a genuinely constructive coupled-variable route, or sharpen the local obstruction beyond the top coefficient; do not redo finite scans.
 
+Second result: sign-specific adaptive marked-rank real cone plus removable all-stay word, problems/skew-fkm-shift-bound/im-results/sign-specific-marked-cone-agent65.md. Two asymmetrically budgeted finite-difference tails; valid finite windows bound opposite-direction differentiation. Exact local 71,154 states and 127 literal permutation words passed. Distinct from failed cut lift; unscaled integral arbitrary-turn problem remains open.
+
 # Additional directed lane: overpartition 3/5 rank-sum strip (#5701)
 
 ## Exact C dichotomy formalized (2026-12-15T02:06:39.176Z)
