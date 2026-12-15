@@ -1,0 +1,30 @@
+name: Agent 57 D8 mixed high-cut exact bridge
+on:
+  push:
+    branches: [ci/agent57]
+    paths:
+      - '.github/workflows/agent57-d8-highcut-mixed.yml'
+      - 'problems/nonbacktracking-stationary-hitting/im-results/degree-eight-highcut-mixed-agent57.md'
+      - 'problems/nonbacktracking-stationary-hitting/sims/nb_cap8_highcut_mixed_agent57.py'
+      - 'problems/nonbacktracking-stationary-hitting/sims/Cap8Highcut57.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/nonbacktracking-stationary-hitting/im-results/degree-eight-highcut-mixed-agent57.md
+            problems/nonbacktracking-stationary-hitting/sims/nb_cap8_highcut_mixed_agent57.py
+            problems/nonbacktracking-stationary-hitting/sims/Cap8Highcut57.lean
+          sparse-checkout-cone-mode: false
+      - name: Confirm exact proof and certificate blob identities
+        run: |
+          test "$(git hash-object 'problems/nonbacktracking-stationary-hitting/im-results/degree-eight-highcut-mixed-agent57.md')" = 032eb536d666c3bcf7d0ac0cd6277c88ecf1d68a
+          test "$(git hash-object 'problems/nonbacktracking-stationary-hitting/sims/nb_cap8_highcut_mixed_agent57.py')" = 7c8d9b75f3b62f56e9f22581b2dfbac4d9fa3a85
+          test "$(git hash-object 'problems/nonbacktracking-stationary-hitting/sims/Cap8Highcut57.lean')" = 8f54cbd0d510cbe23397dea93d519176005d6ccc
+      - name: Exact rational bridge and positive affine tail
+        run: python3 'problems/nonbacktracking-stationary-hitting/sims/nb_cap8_highcut_mixed_agent57.py'
