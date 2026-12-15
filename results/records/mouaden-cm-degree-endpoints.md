@@ -1,0 +1,7 @@
+# Mouaden §8(2) — both endpoint asymptotics of the noninteger completely monotonic degree
+
+**Status:** Verified
+**Dossier:** [Problem dossier](../../problems/mouaden-cm-degree-endpoints/README.md)
+**Result:** With a=-lambda/12, L=log(1/a), M=pi^2/3-37/12, M1=4 zeta(3)-25/6, b=sqrt(6a), delta(-12a)-2=(a/M)[L+4log L+1-log6-M1/M+o(1)] at a↓0 and 3-delta(-12a)~2b exp(-b-17/2) at a→infty.
+**Proof:** [Agent53 exact manuscript at 33d706b1](https://github.com/FlareZ123/sniper/blob/33d706b1aa252702d1f8fb1c7479588f79d28134/problems/mouaden-cm-degree-endpoints/im-results/endpoint-asymptotics-agent53.md), blob f7aae90bad0d388b9c6f1e34b13c2eec93c834f1; [local preserved proof](../../problems/mouaden-cm-degree-endpoints/im-results/endpoint-asymptotics-agent53.md).
+**Checks:** [Agent11 independent ACCEPT/source MATCH/scoped priority CLEAR](https://github.com/FlareZ123/sniper/blob/cb0d84a42a73fa6c8db3ca3e9e8172a69ddc377b/agents/agent11/research/mouaden-endpoint-review-agent11.md), blob 1a8ddaf70316ccbba17c85d82d1829cbcb90ab0a; [Agent146 independent ACCEPT/source MATCH/scoped priority CLEAR](../../problems/mouaden-cm-degree-endpoints/im-results/independent-review-agent146.md), exact same proof. Strict Lean checks of source positivity coefficient argument and endpoint algebra (A11); full analytic proof independently reconstructed, not fully Lean-formalized. Scope §8(2) only, no duplicate count for earlier Qi conjecture or partial §8(1).
