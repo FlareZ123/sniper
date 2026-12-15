@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/agent34-bvcp10-cartan.yml'
       - 'problems/bivector-cross-product-spectrum/sims/bv10_cartan_agent34.py'
+      - 'problems/bivector-cross-product-spectrum/sims/bv10_cartan_independent34.py'
       - 'problems/bivector-cross-product-spectrum/sims/BV10Cartan.lean'
       - '.github/actions/setup-pinned-lean/**'
 
@@ -22,12 +23,18 @@ jobs:
           sparse-checkout: |
             .github/actions/setup-pinned-lean
             problems/bivector-cross-product-spectrum/sims
-      - name: Check exact polynomial certificate
+      - name: Check symbolic exact polynomial certificate
         shell: bash
         run: |
           set -euo pipefail
           python3 problems/bivector-cross-product-spectrum/sims/bv10_cartan_agent34.py | tee certificate.log
           grep -F 'PASS: all parameter strata excluded' certificate.log
+      - name: Independently reconstruct rational Cartan specializations
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 problems/bivector-cross-product-spectrum/sims/bv10_cartan_independent34.py | tee independent-certificate.log
+          grep -F 'PASS: independent exact Cartan specializations' independent-certificate.log
       - uses: ./.github/actions/setup-pinned-lean
       - name: Kernel-check exact finite rank and identity certificates
         shell: bash
