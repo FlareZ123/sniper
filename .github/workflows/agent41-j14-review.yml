@@ -1,27 +1,63 @@
-name: Agent 41 J14 independent arithmetic replay
+name: Agent 41 J14 independent proof replay
 on:
   push:
     branches: [ci/agent41-j14]
     paths:
       - '.github/workflows/agent41-j14-review.yml'
       - 'problems/affine-partition-singletons/sims/review_j14_agent41.py'
+      - 'problems/affine-partition-singletons/sims/PairedSplitJ14Agent104.cpp'
+      - 'problems/affine-partition-singletons/sims/PairedQuadJ14Agent104.cpp'
+      - 'problems/affine-partition-singletons/sims/J14Pencils104.lean'
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
             problems/affine-partition-singletons/sims/review_j14_agent41.py
-      - name: Replay independent finite arithmetic checks
-        shell: bash
+            problems/affine-partition-singletons/sims/PairedSplitJ14Agent104.cpp
+            problems/affine-partition-singletons/sims/PairedQuadJ14Agent104.cpp
+            problems/affine-partition-singletons/sims/J14Pencils104.lean
+      - name: Pin reviewed revision and exact source blobs
         run: |
           set -euxo pipefail
           git cat-file -e 4443cfdefb6de0b2066e4b19f34ec5fbe41cbace^{commit}
           git merge-base --is-ancestor 4443cfdefb6de0b2066e4b19f34ec5fbe41cbace HEAD
           test "$(git hash-object problems/affine-partition-singletons/sims/review_j14_agent41.py)" = f54b38df8db8e597216b0922d7f436b054ec94eb
-          python3 problems/affine-partition-singletons/sims/review_j14_agent41.py
+          test "$(git hash-object problems/affine-partition-singletons/sims/PairedSplitJ14Agent104.cpp)" = ec2738a40d066b995ee195d8251bfe385f40f3c0
+          test "$(git hash-object problems/affine-partition-singletons/sims/PairedQuadJ14Agent104.cpp)" = d10f11d324d968013a8aae129071ffdaaeafac7f
+          test "$(git hash-object problems/affine-partition-singletons/sims/J14Pencils104.lean)" = 493ceffc9101a9a2726e0b8bcdab43d05c33d102
+      - name: Independent integer replay of J14 scalar and profile cuts
+        run: python3 problems/affine-partition-singletons/sims/review_j14_agent41.py
+      - name: Exact cost-seven paired-class census
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 problems/affine-partition-singletons/sims/PairedSplitJ14Agent104.cpp -o "$RUNNER_TEMP/split"
+          g++ -O3 -std=c++17 problems/affine-partition-singletons/sims/PairedQuadJ14Agent104.cpp -o "$RUNNER_TEMP/quad"
+          for m in 2 3; do
+            "$RUNNER_TEMP/split" "$m" >"$RUNNER_TEMP/split-$m.out" 2>"$RUNNER_TEMP/split-$m.log"
+            test ! -s "$RUNNER_TEMP/split-$m.out"
+            test "$(grep -c 'paired 0 after cap12 0 unique signatures 0' "$RUNNER_TEMP/split-$m.log")" -eq 2
+          done
+          "$RUNNER_TEMP/quad" >"$RUNNER_TEMP/quad.out" 2>"$RUNNER_TEMP/quad.log"
+          grep -Fx 'TOTAL paired=712656 cap=0 noncone=0' "$RUNNER_TEMP/quad.out"
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check scalar pencil obligations
+        run: |
+          set -euo pipefail
+          lean --trust=0 problems/affine-partition-singletons/sims/J14Pencils104.lean | tee "$RUNNER_TEMP/pencils.log"
+          if grep -Eq 'sorryAx|ofReduceBool|native_decide' "$RUNNER_TEMP/pencils.log"; then exit 1; fi
