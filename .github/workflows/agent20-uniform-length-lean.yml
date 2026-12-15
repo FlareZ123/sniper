@@ -1,0 +1,33 @@
+name: Agent20 uniform weak-avoidance length proof lemmas
+on:
+  push:
+    branches: [ci/agent20]
+    paths:
+      - 'problems/sparse-grouping-ternary/sims/UniformLength.lean'
+      - '.github/workflows/agent20-uniform-length-lean.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/sparse-grouping-ternary/sims/WeakAvoidance.lean
+            problems/sparse-grouping-ternary/sims/JointLength.lean
+            problems/sparse-grouping-ternary/sims/UniformLength.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check exact sources and replay all three kernels
+        working-directory: problems/sparse-grouping-ternary/sims
+        run: |
+          test "$(git hash-object WeakAvoidance.lean)" = ef00d7520dcf79ecef2c73893a4244be689df355
+          test "$(git hash-object JointLength.lean)" = 176b1320ecdcc4ad73e66aef9c70b5a8aa662881
+          test "$(git hash-object UniformLength.lean)" = 6979d983ae6a09e4a06961514a4eb2136b4389f9
+          lean --trust=0 --error=hasSorry -o WeakAvoidance.olean WeakAvoidance.lean
+          LEAN_PATH="$PWD" lean --trust=0 --error=hasSorry -o JointLength.olean JointLength.lean
+          LEAN_PATH="$PWD" lean --trust=0 --error=hasSorry -o UniformLength.olean UniformLength.lean
+          for module in WeakAvoidance JointLength UniformLength; do LEAN_PATH="$PWD" leanchecker --verbose "$module"; done
