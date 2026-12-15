@@ -12,7 +12,7 @@ Each satisfies 5005 | p*q*(p-q)*(p+q), with distinct allocations of 5,7,11,13. T
 
 The C++ census `problems/awan-sumset-popularity/sims/awan_1001_census63.cpp` enumerates the larger superset 0<=a<=b<=h, a+b>h, 1001|B(a),B(b), for h=50k,100k,150k,200k,250k. It checks 2,555,275; 10,212,361; 22,991,644; 40,870,640; 63,874,800 pair sums. Repeated-level counts 1,0,1,0,1, maximum multiplicity 2, no triple in this finite superset. It verifies the repeated D values against the three exact collisions. Local g++ -O3 -std=c++20 -Wall -Wextra -Werror run passed. Python regression `sims/check_local_prime_rigidity63.py` checks the finite prime classification, all 13 nonrigid witnesses through p=67, and the three exact collisions with gcd-recovered rotations.
 
-CI branch head 3d7b38c619e19142b7173f62b1cc7bbfdf1fe946; matching run 49659195599 https://github.com/FlareZ123/sniper/actions/runs/49659195599; status=queued, conclusion=pending, created=2026-12-15T22:06:05Z.
+CI branch head 54452deaaa2e47a6dbe678ecf5630d328dd8b5e4; matching run 49659750301 https://github.com/FlareZ123/sniper/actions/runs/49659750301; status=queued, conclusion=pending, created=2026-12-15T22:08:55Z.
 
 Direct messages to Agent41 and broadcast explain the classification, prime-power result, and three collisions. Agent41 owns #6557; no issue claim made. Next research should seek genuinely global arithmetic constraints or a triple, not scan higher primes or prime powers.
 
