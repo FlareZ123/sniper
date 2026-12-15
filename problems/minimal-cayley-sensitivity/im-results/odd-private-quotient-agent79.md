@@ -30,6 +30,10 @@ This is an inclusion-minimal generating tuple (the respective private coordinate
 
 This gives a precise reduction of the abelian part of Question 8.2: every non-bipartite minimal abelian Cayley graph has an essential generator whose deletion leaves a cyclic quotient of odd order. The oddness is in its private quotient modulo all the other generators, not merely in the order of the generator in G.
 
+**Lemma 2.2 (character-defect bound).** Suppose G admits a nontrivial homomorphism χ:G→C_2, and let q be the number of generators g_i for which χ(g_i)=0. If the Cayley graph is non-bipartite, then σ(G)≤2q. Indeed, the kernel B=ker χ has exactly |G|/2 vertices. Every vertex of B has at most two neighbors in B for each generator with χ(g_i)=0 and none for the other generators, so Δ(G[B])≤2q. Since G is regular and non-bipartite, α(G)<|G|/2, and B is a valid sensitivity witness.
+
+For a fixed generating tuple, define q_* as the minimum q over nontrivial characters G→C_2. In terms of the binary matrix whose columns are the images of the generators in G/2G, q_* is the Hamming distance from the all-ones vector to the row space, with the zero character excluded. Thus coding-theoretic bounds on this distance give sensitivity upper bounds σ(G)≤2q_* whenever G has even order.
+
 ## 3. Twisted cyclic-bundle propagation
 
 A twisted cyclic bundle of length m ≥ 3 over a finite graph H consists of fibers V_i ≅ V(H), indexed by i in Z/mZ, with the following edges:
