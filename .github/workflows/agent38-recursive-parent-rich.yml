@@ -1,0 +1,25 @@
+name: Agent 38 recursive parent-rich BFS rounding
+on:
+  push:
+    branches:
+      - ci/agent38
+    paths:
+      - 'problems/metric-dimension-cycle-rank/sims/recursive_parent_rich38.py'
+      - 'problems/metric-dimension-cycle-rank/im-results/recursive-parent-rich-agent38.md'
+      - '.github/workflows/agent38-recursive-parent-rich.yml'
+permissions:
+  contents: read
+jobs:
+  exact-rounding:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm frozen test inputs and exercise nested deficiency construction
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/metric-dimension-cycle-rank/sims/recursive_parent_rich38.py')" = 94de407d9d3f3a95ae26cab09ec72e3de72891f1
+          test "$(git hash-object 'problems/metric-dimension-cycle-rank/im-results/recursive-parent-rich-agent38.md')" = 219e2994699a30eb4f346d55f4da01564698db0f
+          python3 'problems/metric-dimension-cycle-rank/sims/recursive_parent_rich38.py' --seed 3843375 --trials 12000
