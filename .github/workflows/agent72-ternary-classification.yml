@@ -1,0 +1,21 @@
+name: Agent72 primitive skeleton classification finite base
+on:
+  push:
+    branches:
+      - ci/agent72
+    paths:
+      - '.github/workflows/agent72-ternary-classification.yml'
+      - 'problems/ternary-box-double-cover/sims/ternary_primitive_classification72.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/ternary-box-double-cover/sims
+      - name: Check exceptional C3 cut table and seed isomorphisms
+        run: python3 problems/ternary-box-double-cover/sims/ternary_primitive_classification72.py
