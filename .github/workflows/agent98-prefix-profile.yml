@@ -1,0 +1,45 @@
+name: Agent 98 exact binary-prefix extremal Lean replay
+
+on:
+  push:
+    branches:
+      - ci/agent98
+    paths:
+      - 'problems/alon-defant-multipartite-irredundance/sims/PrefixProfile98.lean.gz'
+      - '.github/workflows/agent98-prefix-profile.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: problems/alon-defant-multipartite-irredundance
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Exact source and all-order independent kernel proof
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/alon-defant-multipartite-irredundance/sims/PrefixProfile98.lean.gz)" = d469605ac411be4477c8a6a20cd2b4b0ebaf81ac
+          gzip -dc problems/alon-defant-multipartite-irredundance/sims/PrefixProfile98.lean.gz > "$RUNNER_TEMP/PrefixProfile98.lean"
+          test "$(git hash-object "$RUNNER_TEMP/PrefixProfile98.lean")" = a869836c6391f72cd704373bf893aa5b05f34eed
+          cd "$RUNNER_TEMP"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o PrefixProfile98.olean PrefixProfile98.lean | tee prefixprofile98.log
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' prefixprofile98.log)" -eq 3
+          ! grep -Eq 'sorryAx|ofReduceBool|admit' prefixprofile98.log
+          LEAN_PATH="$RUNNER_TEMP" leanchecker PrefixProfile98
