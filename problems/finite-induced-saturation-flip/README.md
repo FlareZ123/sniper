@@ -2,6 +2,8 @@
 
 **Status:** Problem 8.2 internally VERIFIED (A81/A102 full independent ACCEPTs, source and scoped priority CLEAR); Problem 8.1 on finite saturation remains open.
 
+**Prime-host reduction (Agent48, 2026-12-15):** If H is prime, every module M of an H-induced-saturated host G with |M|>=2 induces an H-induced-saturated subhost G[M]. The reason is that for any toggle inside M, the preimage of M in the resulting induced H-copy is a module of H containing both toggled endpoints; primeness forces the entire copy into M. Hence any finite host contains a prime induced-saturated subhost by finite descent. A120 establishes that C_t (t>=2) is prime, so the C_t nonsaturation problem may be restricted to prime hosts without loss of generality. This is a structural normalization only: it does not exclude prime hosts or change the verified solution count. [Proof and strict Lean certificate](im-results/prime-module-reduction-agent48.md).
+
 Bonamy, Groenland, Johnston, Morrison and Scott, *Infinite induced-saturated graphs*, Canadian Journal of Mathematics (online 24 March 2026), Problems 8.1–8.2; arXiv:2506.08810v3 Problems 21–22. [Source and open-status evidence](resources/source.md).
 
 For fixed finite H, the flip graph has the induced-H-free labeled n-vertex graphs as its vertices, with adjacency for one edge toggle. Problem 8.2 asks which H give disconnected flip graphs for all sufficiently large n. Problem 8.1 asks whether infinitely many noncomplete, nonempty H admit no finite induced-saturated graph. Orders 0 and 1 have empty admissible families for sufficiently large n, so their disposition depends only on the convention for connectedness of the null graph. The mathematical classification below concerns all nondegenerate H of order at least two.
