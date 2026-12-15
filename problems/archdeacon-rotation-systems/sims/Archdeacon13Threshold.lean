@@ -117,3 +117,9 @@ theorem high_order11_incidence_ceilings :
     3 * 18 >= 2 * 26 ∧ 3 * 17 < 2 * 26 ∧
     3 * 20 >= 2 * 29 ∧ 3 * 19 < 2 * 29 := by
   decide
+
+/-- The forced order-10 parents imply further order-9 incidence ceilings. -/
+theorem high_order10_to_order9_incidence_ceilings :
+    4 * 9 >= 2 * 18 ∧ 4 * 8 < 2 * 18 ∧
+    4 * 10 >= 2 * 20 ∧ 4 * 9 < 2 * 20 := by
+  decide
