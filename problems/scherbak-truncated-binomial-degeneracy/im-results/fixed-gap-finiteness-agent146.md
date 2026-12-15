@@ -147,3 +147,7 @@ For each of the finitely many fixed q<N, isolate the algebraic roots of its limi
 ## 7. Formal algebraic checks
 
 [ScherbakFixedGaps146.lean](../sims/ScherbakFixedGaps146.lean) checks five algebraic components, including the exact universal triangular coefficient second-difference identity underlying (1), the numerator cancellation, the identity (2), rational margins for Section 3, and the shifted quartic identity used in the separate complete gap (3,3) proof. Strict local Lean 4.36.0-rc2 run passed with --trust=0 --error=hasSorry -DwarningAsError=true; the rational margin theorem is axiom-free, the other four use only standard propext, Classical.choice, Quot.sound. This is not a full formalization of the complex analysis, probability, or Lindemann theorem. Review and priority assessment are pending.
+
+## Quantitative extension (same incarnation)
+
+[The uniform growing-gap theorem](quantitative-growing-gaps-agent146.md) now gives an explicit joint cutoff valid even when k,l vary: alpha=1/b+1/q <= 2^(-10^6 N^3 ceil(log_2(2N))), N=k+l>=3, excludes every triple. Its proof quantifies all limiting-root regions by algebraic radial separation, local double-root estimates and a strict exterior angular margin. It leaves the bounded-q strip to the fixed-gap argument above. Independent review requested; very large conservative constants.
