@@ -67,6 +67,21 @@ for e in range(1, 21):
         t = 1 if (2 * s) % e == 1 % e else -1
         r, rem = divmod(2 * s - t, e)
         assert rem == 0 and r > 0 and r % 2 == 1
+        c = v - z
+        X = gcd(x, c - 1)
+        Y = x // X
+        A = (a - 1) // X
+        B = (a + 1) // Y
+        g_minus = (B - X) // 2
+        g_plus = (A - Y) // 2
+        assert Y * g_minus - X * g_plus == 1
+        assert g_minus * g_plus == 2 * e * s
+        if t == 1:
+            assert (Y * g_minus - 1) % e == 0
+            assert (X * g_plus) % e == 0
+        else:
+            assert (Y * g_minus) % e == 0
+            assert (X * g_plus + 1) % e == 0
         admissible.append((e, x, y, z, v, s, t, r))
 
 print(f"factor pairs checked: {checked_pairs}")

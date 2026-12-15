@@ -101,6 +101,26 @@ In particular,
 
 with coprime X,Y dividing the respective cyclotomic halves and with the complementary quotients differing from the opposite divisor by only 2g_+ and 2g_-. The small gaps have product 2es.
 
+The source parity parameter supplies an additional allocation law. Since v=hV+t=2eV+t, while expansion of y=AB=(Y+2g_+)(X+2g_-) gives
+
+[
+v=Yg_-+Xg_++2g_-g_+,
+]
+
+and 2g_-g_+=4es is divisible by 2e, we have Yg_-+Xg_+ congruent to t modulo 2e. Together with Yg_--Xg_+=1, this gives
+
+[
+egin{array}{c|cc}
+t & Yg_- pmod e & Xg_+ pmod e\
++1 & 1 & 0\
+-1 & 0 & -1
+end{array}
+]
+
+Thus exactly one of the cross-products Yg_- and Xg_+ is a unit modulo e, and the other is divisible by e. All prime-power factors of e are allocated to that latter cross-product; the pairwise coprimality within (X,Y) and within (g_-,g_+) constrains how each prime power can split between its two factors.
+
+For the special case e=p prime with p>3, Fermat gives 2^p congruent to 2 modulo p. Since X divides 2^p-1 and Y divides 2^p+1, neither X nor Y is divisible by p. Therefore p divides g_+ when t=+1 and g_- when t=-1. Also p does not divide s because 2s congruent to t modulo p. Since g_-g_+=2ps and gcd(g_-,g_+)=1, the selected gap has p-adic valuation exactly one. This prime-exponent case is a concrete starting point for the sparse-support analysis.
+
 The determinant-one relation also bounds the divisor ratio. From Yg_-=Xg_++1,
 
 [
