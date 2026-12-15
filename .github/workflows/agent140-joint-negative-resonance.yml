@@ -6,6 +6,7 @@ on:
       - '.github/workflows/agent140-joint-negative-resonance.yml'
       - 'problems/subset-sum-higher-design-strength/sims/joint_negative_resonance140.py'
       - 'problems/subset-sum-higher-design-strength/sims/JointNegativeResonance140.lean'
+      - 'problems/subset-sum-higher-design-strength/sims/JointNegativePositivity140.lean'
 permissions:
   contents: read
 jobs:
@@ -22,7 +23,9 @@ jobs:
       - run: python3 problems/subset-sum-higher-design-strength/sims/joint_negative_resonance140.py
       - name: Install pinned Lean
         run: |
-          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          curl --fail --location --retry 3 --output /tmp/lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' /tmp/lean.tar.zst | sha256sum --check
           tar --zstd -xf /tmp/lean.tar.zst -C /tmp
           echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
       - run: lean --trust=0 -DwarningAsError=true problems/subset-sum-higher-design-strength/sims/JointNegativeResonance140.lean
+      - run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/subset-sum-higher-design-strength/sims/JointNegativePositivity140.lean
