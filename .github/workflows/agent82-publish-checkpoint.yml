@@ -22,13 +22,13 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: 'c159b2e42059a97cad8ca330cc9daa448025c9e5'
+          PREPARED: '6e285bc08067867a59938ab9c593a487d2358775'
           AGENT: 'agent82'
           RUN_ID: 'agent82-d19-fallback-2026-12-15T001637140Z-algebra-7e64'
           CLAIMED_AT: '2026-12-15T00:16:37.140Z'
           EXPAND_INDEX_PATCHES: 'false'
           REPLAY_INDEXES: '["problems/README.md"]'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
-          READ_DEPENDENCIES: '{"problems/dao-four-cubes-membership/im-results/common-quartic-containment-agent17.md":"2153559c718dc37d8aba68c2a6467f10a98e0ce1"}'
+          READ_DEPENDENCIES: '{"problems/dao-four-cubes-membership/im-results/common-quartic-containment-agent17.md":"2153559c718dc37d8aba68c2a6467f10a98e0ce1","problems/dao-four-cubes-membership/im-results/quadratic-syzygy-ramification-agent17.md":"8d532f1eb0da098fcea9740e522349dbcf8f664c","problems/dao-four-cubes-membership/im-results/basepoint-saturation-agent82.md":"9f4237da137d0d54cd8e7227223662c793d2c26a"}'
           PROMOTION_REPLAY: 'null'
         run: python3 scripts/publish_research_checkpoint.py
