@@ -113,6 +113,61 @@ def weighted_color_set_formula(left_lists, right_lists, q, left_weights=None, ri
     return total
 
 
+def mat_zero(d):
+    return tuple(tuple(0 for _ in range(d)) for _ in range(d))
+
+
+def mat_identity(d):
+    return tuple(tuple(int(i == j) for j in range(d)) for i in range(d))
+
+
+def mat_add(A, B):
+    return tuple(tuple(A[i][j] + B[i][j] for j in range(len(A)))
+                 for i in range(len(A)))
+
+
+def mat_mul(A, B):
+    d = len(A)
+    return tuple(tuple(sum(A[i][k] * B[k][j] for k in range(d))
+                       for j in range(d)) for i in range(d))
+
+
+def mat_sum(mats, d):
+    out = mat_zero(d)
+    for M in mats:
+        out = mat_add(out, M)
+    return out
+
+
+def matrix_subset_dp(lists, matrices, q, d):
+    """For each exact used-color set S, sum ordered left matrix products."""
+    dp = {0: mat_identity(d)}
+    for L, by_color in zip(lists, matrices):
+        nxt = {}
+        for used, prefix in dp.items():
+            for c in L:
+                key = used | (1 << c)
+                term = mat_mul(prefix, by_color[c])
+                nxt[key] = mat_add(nxt.get(key, mat_zero(d)), term)
+        dp = nxt
+    return dp
+
+
+def matrix_color_set_formula(left_lists, right_lists, left_matrices,
+                             right_matrices, q, d):
+    """Noncommutative matrix partition function of list-colorings of K_{m,n}."""
+    left_by_used = matrix_subset_dp(left_lists, left_matrices, q, d)
+    total = mat_zero(d)
+    for S in range(1 << q):
+        prefix = left_by_used.get(S, mat_zero(d))
+        suffix = mat_identity(d)
+        for L, by_color in zip(right_lists, right_matrices):
+            allowed = [by_color[c] for c in L if not ((S >> c) & 1)]
+            suffix = mat_mul(suffix, mat_sum(allowed, d))
+        total = mat_add(total, mat_mul(prefix, suffix))
+    return total
+
+
 def brute_weighted_colorings(left_lists, right_lists, q, left_weights=None, right_weights=None):
     left_weights = left_weights or [[1] * q for _ in left_lists]
     right_weights = right_weights or [[1] * q for _ in right_lists]
@@ -132,6 +187,24 @@ def brute_weighted_colorings(left_lists, right_lists, q, left_weights=None, righ
     return total
 
 
+def brute_matrix_colorings(left_lists, right_lists, left_matrices,
+                           right_matrices, q, d):
+    total = mat_zero(d)
+    for left in product(*left_lists):
+        used = set(left)
+        prefix = mat_identity(d)
+        for c, by_color in zip(left, left_matrices):
+            prefix = mat_mul(prefix, by_color[c])
+        for right in product(*right_lists):
+            if used.intersection(right):
+                continue
+            term = prefix
+            for c, by_color in zip(right, right_matrices):
+                term = mat_mul(term, by_color[c])
+            total = mat_add(total, term)
+    return total
+
+
 def main():
     for m in range(2, 11):
         n, edges = grounded_l_graph(m)
@@ -145,7 +218,6 @@ def main():
         verify_na_exhaustive(m)
     print("PASS exhaustive NA check for K_{m,m}, m=2..4")
 
-    # Exhaust every nonempty list profile on K_{2,2} for q=3.
     nonempty = [tuple(c for c in range(3) if (mask >> c) & 1)
                 for mask in range(1, 1 << 3)]
     checked = 0
@@ -157,14 +229,18 @@ def main():
         checked += 1
     print("PASS K_{2,2} list-coloring inclusion-exclusion profiles:", checked)
 
-    # Weighted scalar identity, a specialization of the ordered matrix product.
+    # Noncommuting 2x2 matrix weights: test the ordered subset-DP identity.
     left = ((0, 1), (1, 2), (0, 2))
     right = ((0, 1, 2), (0, 2))
-    lw = ((2, 3, 5), (7, 11, 13), (17, 19, 23))
-    rw = ((29, 31, 37), (41, 43, 47))
-    assert weighted_color_set_formula(left, right, 3, lw, rw) == \
-           brute_weighted_colorings(left, right, 3, lw, rw)
-    print("PASS weighted K_{3,2} color-set identity")
+    def make_matrix(seed, c):
+        return ((seed + c + 1, 2 * seed - c + 1),
+                (3 * seed + c + 2, seed - 2 * c + 5))
+    lm = tuple(tuple(make_matrix(2 + i, c) for c in range(3)) for i in range(3))
+    rm = tuple(tuple(make_matrix(7 + j, c) for c in range(3)) for j in range(2))
+    exact_matrix = matrix_color_set_formula(left, right, lm, rm, 3, 2)
+    brute_matrix = brute_matrix_colorings(left, right, lm, rm, 3, 2)
+    assert exact_matrix == brute_matrix
+    print("PASS noncommutative matrix-valued K_{3,2} color-set identity")
 
 
 if __name__ == "__main__":
