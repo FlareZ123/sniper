@@ -1,0 +1,58 @@
+name: Agent112 high-ratio trace terminal gates
+on:
+  push:
+    branches: ['ci/agent112']
+    paths:
+      - '.github/workflows/agent112-cone-trace.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/nonbacktracking-stationary-hitting/sims/ConeTrace112.lean'
+      - 'problems/nonbacktracking-stationary-hitting/sims/cone_high_ratio112.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /.github/actions/setup-pinned-lean/action.yml
+            /problems/nonbacktracking-stationary-hitting/sims/ConeTrace112.lean
+            /problems/nonbacktracking-stationary-hitting/sims/cone_high_ratio112.py
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact rational coefficient and sector certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/nonbacktracking-stationary-hitting/sims/cone_high_ratio112.py')" = 0fd106c3d79c364a6daefc5ca91589b2dfbb32d0
+          python -m pip install 'sympy==1.14.0'
+          python 'problems/nonbacktracking-stationary-hitting/sims/cone_high_ratio112.py'
+      - name: Exact Lean source, kernel replay and axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/nonbacktracking-stationary-hitting/sims/ConeTrace112.lean')" = c99378a1233be8a491e30f40da54c0702c23c488
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          cd problems/nonbacktracking-stationary-hitting/sims
+          lean --trust=0 -DwarningAsError=true -o ConeTrace112.olean ConeTrace112.lean | tee axioms112.log
+          LEAN_PATH="$PWD" leanchecker --verbose ConeTrace112
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("axioms112.log").read_text().splitlines()
+          names = set()
+          for line in lines:
+              match = re.fullmatch(r"'ConeTrace112\.(\w+)' (does not depend on any axioms|depends on axioms: \[(.*)\])", line)
+              assert match, line
+              names.add(match.group(1))
+              assert set((match.group(3) or "").split(", ")) - {""} <= {"propext", "Classical.choice", "Quot.sound"}, line
+          expected = set("sqrt18Bound positiveHomCubic sector1 sector2 sector3 sector4 sector5".split())
+          assert names == expected and len(lines) == len(expected), (names, expected)
+          print("PASS: seven exact named declarations, strict kernel replay, standard axioms only")
+          PY
