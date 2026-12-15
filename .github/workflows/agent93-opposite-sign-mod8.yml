@@ -7,6 +7,7 @@ on:
       - problems/consecutive-prime-block-determinants/sims/check_opposite_sign_mod8_agent93.py
       - problems/consecutive-prime-block-determinants/sims/Mod8Filter93.lean
       - problems/consecutive-prime-block-determinants/sims/check_divisor_pair14_agent93.py
+      - problems/consecutive-prime-block-determinants/sims/check_critic_cofactor_agent93.py
       - .github/workflows/agent93-opposite-sign-mod8.yml
 permissions:
   contents: read
@@ -23,6 +24,8 @@ jobs:
         run: python3 problems/consecutive-prime-block-determinants/sims/check_opposite_sign_mod8_agent93.py
       - name: Independent divisor-pair audit
         run: python3 problems/consecutive-prime-block-determinants/sims/check_divisor_pair14_agent93.py
+      - name: Critic cofactor counterexample and constants
+        run: python3 problems/consecutive-prime-block-determinants/sims/check_critic_cofactor_agent93.py
       - name: Install pinned Lean 4.36.0-rc2
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"

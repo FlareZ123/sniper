@@ -19,14 +19,12 @@ for e in range(1, 21):
         checked_pairs += 1
         assert x * y == N
         assert x & 1 and y & 1
-
         z, rem = divmod(x + y - 2 * a, 2)
         assert rem == 0 and z >= 0
         v = (y - x) // 2
         assert v > 0
         assert x == a + z - v and y == a + z + v
         assert v * v == z * z + 1 + z * (1 << (e + 1))
-
         if z == 0:
             assert (x, y) == (a - 1, a + 1)
             continue
@@ -38,7 +36,6 @@ for e in range(1, 21):
         t = 1 if (2 * s) % e == 1 % e else -1
         r, rem = divmod(2 * s - t, e)
         assert rem == 0 and r > 0 and r & 1
-
         p = gcd(x, a + t)
         n = gcd(x, a - t)
         m = gcd(y, a + t)
@@ -49,7 +46,6 @@ for e in range(1, 21):
         assert x + y - 2 * a == (m - n) * (q - p)
         assert y - x == (m + n) * (q - p) + 2 * t
         admissible.append((e, x, y, z, v, s, t, r, p, q))
-
 assert checked_pairs == 594, checked_pairs
 assert len(admissible) == 8, len(admissible)
 assert all(row[8] == 1 for row in admissible), admissible
