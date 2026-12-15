@@ -13,7 +13,9 @@ def eval_g(x: Fraction, r: int, s: int, b: int) -> Fraction:
 
 
 def eval_h(x: Fraction, b: int) -> Fraction:
-    return 2 * x ** (b + 1) + 3 * x**b - 4
+    if b % 2:
+        return 2 * x ** (b + 1) + 3 * x**b - 4
+    return 3 * x ** (b + 1) + 2 * x**b - 4
 
 
 def divisors(n: int) -> list[int]:
@@ -49,19 +51,27 @@ def check_prime_constant_pair(r: int, s: int, b: int) -> None:
 
 
 def check_five_component(b: int) -> None:
-    assert b % 2 == 1
-    candidates = {
-        Fraction(sign * num, den)
-        for sign in (-1, 1)
-        for num in (1, 2, 4)
-        for den in (1, 2)
-    }
+    if b % 2:
+        candidates = {
+            Fraction(sign * num, den)
+            for sign in (-1, 1)
+            for num in (1, 2, 4)
+            for den in (1, 2)
+        }
+        h = {b + 1: 2, b: 3, 0: -4}
+    else:
+        candidates = {
+            Fraction(sign * num, den)
+            for sign in (-1, 1)
+            for num in (1, 2, 4)
+            for den in (1, 2, 3)
+        }
+        h = {b + 1: 3, b: 2, 0: -4}
     for root in candidates:
         assert eval_h(root, b) != 0, ("five-component", b, root)
-    h = {b + 1: 2, b: 3, 0: -4}
     for n in range(2, 25):
         assert poly_compose_y_power(h, n) == {
-            n * (b + 1): 2, n * b: 3, 0: -4
+            n * (b + 1): h[b + 1], n * b: h[b], 0: -4
         }
         assert gcd(n * (b + 1), n * b) == n
 
@@ -72,11 +82,10 @@ def main() -> None:
     for b in range(1, 31):
         for r, s in pairs:
             check_prime_constant_pair(r, s, b)
-        if b % 2 == 1:
-            check_five_component(b)
+        check_five_component(b)
     print(f"PASS: {len(pairs)} prime-constant multiplicity pairs, b=1..30; "
-          "five-component family for odd b<=29; exact rational-root, "
-          "composition, and gcd checks passed.")
+          "five-component parity-split family for b=1..30; exact "
+          "rational-root, composition, and gcd checks passed.")
 
 
 if __name__ == "__main__":
