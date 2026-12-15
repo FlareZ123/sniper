@@ -1,0 +1,44 @@
+name: Agent49 perimeter hexagon algebra audit
+on:
+  push:
+    branches: [ci/agent49-hexagon]
+    paths:
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-cyclic-block-agent94.md'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/im-results/positive-component-peaks-agent4.md'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-peak-contact-barrier-agent4.md'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-eight-bound-agent4.md'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-peak-interlacing-agent94.md'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-disjoint-peak-exclusion-agent6.md'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-seven-bound-agent6.md'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_seven_bound6.py'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_hexagon_review49.py'
+      - '.github/workflows/perimeter-hexagon-agent49.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-cyclic-block-agent94.md
+            problems/nandakumar-enclosing-triangle-multiplicity/im-results/positive-component-peaks-agent4.md
+            problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-peak-contact-barrier-agent4.md
+            problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-eight-bound-agent4.md
+            problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-peak-interlacing-agent94.md
+            problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-disjoint-peak-exclusion-agent6.md
+            problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-seven-bound-agent6.md
+            problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_seven_bound6.py
+            problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_hexagon_review49.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy==1.14.0
+      - name: Run independent pinned algebra and domain regressions
+        run: python3 problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_hexagon_review49.py
+      - name: Replay author symbolic identities
+        run: python3 problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_seven_bound6.py
