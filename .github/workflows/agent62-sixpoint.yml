@@ -1,0 +1,20 @@
+name: Agent 62 six-point compatibility census
+
+on:
+  push:
+    branches:
+      - ci/agent62
+    paths:
+      - 'problems/archdeacon-rotation-systems/sims/agent62_sixpoint_slack.cpp'
+      - '.github/workflows/agent62-sixpoint.yml'
+
+jobs:
+  exhaustive-sixpoint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact census
+        run: g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/archdeacon-rotation-systems/sims/agent62_sixpoint_slack.cpp -o /tmp/agent62-sixpoint
+      - name: Enumerate all normalized six-point rotation systems
+        run: /tmp/agent62-sixpoint
