@@ -1,0 +1,43 @@
+name: Agent 18 linear rank-two cardinality exact checks
+on:
+  push:
+    branches:
+      - ci/agent18
+    paths:
+      - 'problems/weighted-prefix-cardinality/sims/linear_rank2_18.py'
+      - 'problems/weighted-prefix-cardinality/sims/LinearRankTwo18.lean'
+      - '.github/workflows/agent18-linear-rank-two.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/weighted-prefix-cardinality/sims/linear_rank2_18.py
+            /problems/weighted-prefix-cardinality/sims/LinearRankTwo18.lean
+          sparse-checkout-cone-mode: false
+      - name: Independent subset-sum DP, literal UD and signed stock checks
+        run: python3 problems/weighted-prefix-cardinality/sims/linear_rank2_18.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and independent checker
+        working-directory: problems/weighted-prefix-cardinality/sims
+        run: |
+          set -euxo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o LinearRankTwo18.olean LinearRankTwo18.lean
+          LEAN_PATH=. leanchecker LinearRankTwo18
