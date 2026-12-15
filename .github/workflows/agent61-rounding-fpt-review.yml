@@ -1,0 +1,31 @@
+name: Agent 61 independent omission-CSP FPT review
+on:
+  push:
+    branches:
+      - ci/agent61
+    paths:
+      - 'problems/metric-dimension-cycle-rank/sims/RoundingFPT74.lean'
+      - 'problems/metric-dimension-cycle-rank/sims/rounding_fpt_agent74.py'
+      - 'problems/metric-dimension-cycle-rank/sims/rounding_fpt_review_agent61.py'
+      - '.github/workflows/agent61-rounding-fpt-review.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: '4.36.0-rc2'
+      - name: Check Lean omission-domain bound
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/metric-dimension-cycle-rank/sims/RoundingFPT74.lean
+      - name: Run exact CSP regression and corrected tie counterexample
+        run: python3 problems/metric-dimension-cycle-rank/sims/rounding_fpt_agent74.py
+      - name: Run independent direct FPT and extension audit
+        run: python3 problems/metric-dimension-cycle-rank/sims/rounding_fpt_review_agent61.py
