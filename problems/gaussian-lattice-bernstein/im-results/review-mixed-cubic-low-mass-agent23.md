@@ -21,7 +21,7 @@ The finite algebraic mechanism in Sections 2–3 is coherent under its stated lo
 
 5. The residual degree-`e >= 4` estimate has the claimed order. For `4 <= e <= log(CZ)`, `e(CZ)^(1/e)` is decreasing, so its maximum is at `e=4`, giving `O(Z^(1/4))`. For `e > log(2Z)`, combine `m_i/e` with `m_i/e <= C e log^a(2Z)` to obtain `O(sqrt(m) log^(a/2)(2Z))`. With `Z=O(r^4)`, this yields the advertised `r log^a r` term plus the mass-dependent square-root term. The manuscript's phrase “decreases to its minimum” should be corrected: the relevant upper bound uses the **maximum at `e=4`**, not the minimum at `e approximately log Z`. The inequality itself is valid.
 
-The external point-count input is BCN, Theorem 2, integer-point bound (28) in the 2024 paper, DOI [10.1093/imrn/rnae034](https://doi.org/10.1093/imrn/rnae034). Its stated exponent `H^(1/e) log^a H` is the one used here; the logarithmic exponent remains an inherited absolute constant.
+The external point-count input is BCN, Theorem 2, integer-point bound (27) in the 2024 paper, DOI [10.1093/imrn/rnae034](https://doi.org/10.1093/imrn/rnae034). Its stated exponent `H^(1/e) log^a H` is the one used here; the logarithmic exponent remains an inherited absolute constant.
 
 ## Required precision in the greedy-peel description
 
