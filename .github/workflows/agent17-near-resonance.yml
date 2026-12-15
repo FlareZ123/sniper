@@ -5,6 +5,7 @@ on:
       - ci/agent17
     paths:
       - 'problems/subset-sum-higher-design-strength/sims/NearResonance17.lean'
+      - 'problems/subset-sum-higher-design-strength/sims/NearResonanceReduction17.lean'
       - '.github/workflows/agent17-near-resonance.yml'
 permissions:
   contents: read
@@ -31,4 +32,7 @@ jobs:
         run: |
           lean --version
           test "$(git hash-object problems/subset-sum-higher-design-strength/sims/NearResonance17.lean)" = c3986fa2603b54c8cb55ec9c73010ffcc73e15f8
-          lean --trust=0 -DwarningAsError=true problems/subset-sum-higher-design-strength/sims/NearResonance17.lean
+          test "$(git hash-object problems/subset-sum-higher-design-strength/sims/NearResonanceReduction17.lean)" = 0b42d42ff4e21deab87724c05cf30b09dac4a821
+          cd problems/subset-sum-higher-design-strength/sims
+          lean --trust=0 -DwarningAsError=true -o "$RUNNER_TEMP/NearResonance17.olean" NearResonance17.lean
+          LEAN_PATH="$RUNNER_TEMP" lean --trust=0 -DwarningAsError=true NearResonanceReduction17.lean
