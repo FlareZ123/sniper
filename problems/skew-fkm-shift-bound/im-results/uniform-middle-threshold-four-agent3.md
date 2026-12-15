@@ -85,6 +85,17 @@ P(0)=v_0-\beta s/(r+s)+W(0)\le v_0+W(0)
 \]
 Here \(v_0=c!/(s+1)_c\le1/(s+1)\), and each of the \(c\) summands in \(W(0)\) is at most \(1/R\).
 
+The sign can be checked directly by polynomial division. For odd \(c\),
+\[
+t^{c+1}=(t+k)\sum_{j=0}^{c}(-k)^j t^{c-j}+(-k)^{c+1},
+\]
+so the quotient has constant \((-k)^c=-k^c\), while the residue is \(k^{c+1}\). For even \(c\), put \(d=K-k>0\); then
+\[
+t^c(t+K)=(t+k)t^c+d\,t^c,\qquad
+t^c=(t+k)\sum_{j=0}^{c-1}(-k)^j t^{c-1-j}+(-k)^c.
+\]
+The quotient constant is \(d(-k)^{c-1}=-dk^{c-1}\), while the residue is \(dk^c\). In both cases the residue term evaluated at zero is \(H_k/(Ck)\), and the polynomial-part constant is its negative.
+
 For each positive pole \(t=-k\), the fractionally transported main rational term vanishes at \(t=0\). Its residue term has value \(H_k/(Ck)\), so the polynomial part has constant \(-H_k/(Ck)\). Subtracting that polynomial part therefore adds \(+H_k/(Ck)\) to the remaining constant. Every other residue-word quotient contains the pole factor \(t+k\) and reduces to a product of \(c\) nonnegative shift factors; its constant is nonnegative, so subtracting it cannot increase \(f_0\).
 
 The regular constant contributed by the positive-pole main words is at most
