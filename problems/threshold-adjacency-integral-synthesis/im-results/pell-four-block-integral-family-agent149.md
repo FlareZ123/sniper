@@ -86,48 +86,4 @@ The earlier all-odd 2-adic theorem applies when \(d_n\) is odd, which occurs for
 
 ## Reproducibility and novelty
 
-The companion script sims/pell_four_block_integral_agent149.py checks the Pell recurrence, positivity/integrality, quotient factorization, and full distance-spectrum multiplicities for initial members using exact integer arithmetic. The Lean file sims/PellFourBlockFamilyAgent149.lean formalizes the Pell recurrence invariant and the three Vieta identities; the proofs use kernel-checked arithmetic tactics and report no axioms. The source survey is Manna–Mandal–Tura, arXiv:2610.22838v1, Open Problem 15.9, which leaves the general four-block case open. An exact-sequence literature search did not identify this family, but publication-priority novelty remains unverified pending broader review.
-
-
-## The same Pell family is not adjacency-integral
-
-For the same word, the block-constant quotient of the adjacency matrix is
-\[
-A_Q=\begin{pmatrix}
-0&b&0&d\\
-1&b-1&0&d\\
-0&0&0&d\\
-1&b&1&d-1
-\end{pmatrix},
-\]
-with characteristic polynomial
-\[
-\chi_{A_Q}(t)=(t+1)C(t),\qquad
-C(t)=t^3-(b+d-1)t^2-(b+2d)t+bd.
-\]
-If the full adjacency spectrum were integral, the three roots of C would be integers. They are real because the quotient of a symmetric matrix is diagonally similar to a symmetric matrix. Since their product is \(-bd<0\) and their sum is \(b+d-1>0\), they consist of two positive integers and one negative integer \(-m\), with \(m\ge1\).
-
-Vieta's formulas for the roots \(p,q,-m\) give
-\[
-p+q=m+b+d-1,\quad
-pq=m(p+q)-(b+2d),\quad
-mpq=bd.
-\]
-Eliminating p,q yields
-\[
-F(m)=m^3+m^2(b+d-1)-m(b+2d)-bd=0.
-\]
-For the Pell parameters, exact substitution and use of \(y^2=3x^2+6\) gives
-\[
-F(x)=-2x(x^2+x+xy-y-2)<0,
-\]
-\[
-F(x+1)=3x^3+\frac{x^2}{2}+x^2y+\frac{3xy}{2}+x+2>0.
-\]
-Moreover, for every integer \(m\ge1\),
-\[
-F(m+1)-F(m)
-=3m^2+3m+1+(2m+1)(b+d-1)-(b+2d)
-\ge 4+2b+d>0.
-\]
-Thus F is strictly increasing on the positive integers and its unique positive zero lies strictly between x and x+1. No integer m can satisfy F(m)=0, contradicting integral adjacency eigenvalues. Hence this infinite family is integral for D but not for A.
+The companion script sims/pell_four_block_integral_agent149.py checks the Pell recurrence, positivity/integrality, quotient factorization, full distance-spectrum multiplicities, and the adjacency nonintegrality inequalities for initial members using exact integer arithmetic. The Lean file sims/PellFourBlockFamilyAgent149.lean formalizes the Pell recurrence invariant and the three Vieta identities; the proofs use kernel-checked arithmetic tactics and report no axioms. The source survey is Manna–Mandal–Tura, arXiv:2610.22838v1, Open Problem 15.9, which leaves the general four-block case open. An exact-sequence literature search did not identify this family, but publication-priority novelty remains unverified pending broader review.
