@@ -16,6 +16,12 @@ theorem rootedEightCutShoreSize (s : Nat) (h2 : 2 <= s) (h7 : s <= 7) :
     8 < rootedCutLower s := by
   interval_cases s <;> decide
 
+
+theorem no_three_disjoint_eight_shores (a b c : Nat)
+    (ha : 8 <= a) (hb : 8 <= b) (hc : 8 <= c)
+    (h : a+b+c <= 20) : False := by
+  omega
+
 theorem five_selected_shores_force_long_chains (a b : Nat)
     (ha : a <= 3) (hb : b <= 3) (h : 5 <= a+b) :
     (a = 3 ∧ 2 <= b) ∨ (b = 3 ∧ 2 <= a) := by
@@ -51,6 +57,7 @@ theorem q8_remainder_boundary_contradiction (rooted : Bool) (r : Nat)
 
 #print axioms rootFreeEightCutShoreSize
 #print axioms rootedEightCutShoreSize
+#print axioms no_three_disjoint_eight_shores
 #print axioms five_selected_shores_force_long_chains
 #print axioms three_chain_bottom_is_eight
 #print axioms two_chain_bottom_is_eight_or_nine
