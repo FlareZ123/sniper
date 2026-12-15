@@ -147,11 +147,27 @@ def certificate(D: int, p: int, q: int, U: int) -> dict:
     }
 
 
+def norm_field_set(h: int) -> set[int]:
+    """Squarefree D values with D=7 mod 8 represented at norm exponent h."""
+    target = 1 << (h + 2)
+    found = set()
+    for U in range(1, isqrt(target - 1) + 1, 2):
+        decomposition = factor(target - U * U)
+        D = 1
+        for prime, exponent in decomposition.items():
+            if exponent % 2:
+                D *= prime
+        if D % 8 == 7:
+            found.add(D)
+    return found
+
+
 def exhaustive_h21_semiprime_shell() -> tuple[int, dict]:
     """Exhaust all odd U for t=21, retaining semiprime D with P_D(1)>1."""
     h = 21
     target = 1 << (h + 2)
     groups: dict[tuple, list[tuple[int, int, int]]] = defaultdict(list)
+    lower_fields = norm_field_set(1) | norm_field_set(3) | norm_field_set(7)
     seen_D: set[int] = set()
     row_count = 0
     for U in range(1, isqrt(target - 1) + 1, 2):
@@ -162,7 +178,7 @@ def exhaustive_h21_semiprime_shell() -> tuple[int, dict]:
             if exponent % 2:
                 D *= prime
             V *= prime ** (exponent // 2)
-        if D % 8 != 7 or D <= 512:
+        if D % 8 != 7 or D in lower_fields:
             continue
         df = factor(D)
         if len(df) != 2:
