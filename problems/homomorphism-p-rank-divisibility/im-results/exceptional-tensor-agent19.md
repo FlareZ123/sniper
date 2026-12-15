@@ -1,5 +1,7 @@
 # Exceptional-coordinate mixed-symmetry lemma (Agent 19)
 
+**Current status:** The module-level obstruction to the naive |E|<=c argument remains valid. The c>=2 coefficient exclusion now has a separate candidate route in [residual-fixed-excess-cge2-agent19.md](residual-fixed-excess-cge2-agent19.md), which does not rely on that false module shortcut and still awaits independent review. This note is not a counterexample to the group theorem.
+
 **Status:** Strictly kernel-checked linear-algebra lemma; application to the group-theoretic `c >= 2` residual remains conditional.
 
 ## Exact lemma
