@@ -90,6 +90,16 @@ def main():
     wi,wj=(lookup[r] for r in witness_pair)
     witness_gap=(int(x0[wi])+int(x0[wj])-L)*(K-e)-2*err
     assert masks[wi][wj]==3 and witness_gap>0
+    # Direct Farkas-style certificate: for every nonnegative solution Bx=b,
+    # group equations imply 0<=x_j<=1. Summing rows wi,wj of YB=KI-E
+    # forces x_wi+x_wj>1, contradicting pair incompatibility.
+    pair_dual=Y[wi,:]+Y[wj,:]
+    pair_error=E[wi,:]+E[wj,:]
+    assert int(np.max(abs(pair_dual)))*sum(map(abs,map(int,bv))) < 2**62
+    pair_dual_value=int(pair_dual @ bv)
+    pair_error_l1=sum(map(abs,map(int,pair_error)))
+    dual_gap=pair_dual_value-pair_error_l1-K
+    assert dual_gap>0
 
     found=[]; by_length=Counter(); max_depth=0
     path=[]; used=set(); groups=set()
@@ -137,7 +147,8 @@ def main():
     print("pair masks:",dict(sorted(pair_counts.items())),"signed edges:",sum(map(len,adj))//2)
     print("inverse-residual K,L,e,err,min(x0):",K,L,e,err,min_x0)
     print("violated mask-3 pair cuts:",len(bad_pairs))
-    print("frontier-exclusion witness pair:",witness_pair,"exact gap numerator",witness_gap)
+    print("frontier-exclusion witness pair:",witness_pair,"exact point gap numerator",witness_gap)
+    print("direct dual certificate value,error_l1,gap:",pair_dual_value,pair_error_l1,dual_gap)
     for gap,i,j in sorted(bad_pairs,reverse=True):print("pair",rows[i],rows[j],"gap numerator",gap)
     print("minimal violated odd cycles:",dict(sorted(by_length.items())),"max feasible path depth:",max_depth)
     for m,gap,c in found:
