@@ -1,8 +1,11 @@
-name: Agent74 peripheral foundation
+name: Agent74 peripheral and principal foundations
 on:
   push:
     branches:
       - ci/agent74
+    paths:
+      - 'problems/c6-saturation/im-results/*Foundation74.lean'
+      - '.github/workflows/agent74-peripheral-foundation.yml'
 permissions:
   contents: read
 jobs:
@@ -16,7 +19,8 @@ jobs:
       - uses: leanprover/lean4-action@v1
         with:
           lean-version: "4.36.0-rc2"
-      - name: Kernel-check general graph path lemmas
+      - name: Kernel-check both sets of general graph path lemmas
         run: |
           lean --version
           lean --trust=0 -DwarningAsError=true problems/c6-saturation/im-results/PeripheralFoundation74.lean
+          lean --trust=0 -DwarningAsError=true problems/c6-saturation/im-results/PrincipalFoundation74.lean
