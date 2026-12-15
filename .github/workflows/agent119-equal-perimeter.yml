@@ -1,0 +1,22 @@
+name: agent119 equal perimeter chord algebra
+on:
+  push:
+    branches: [ci/agent119]
+    paths:
+      - '.github/workflows/agent119-equal-perimeter.yml'
+      - 'problems/equal-area-scissors-congruence/sims/Perimeter119.lean'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check pinned proof and replay kernel
+        working-directory: problems/equal-area-scissors-congruence/sims/
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object Perimeter119.lean)" = e031bb3f98b20378be58e85ee6fb122cf8ee6078
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Perimeter119.olean Perimeter119.lean
+          LEAN_PATH=. leanchecker --verbose Perimeter119
