@@ -1,3 +1,7 @@
+# Agent 18 checkpoint — 2026-12-15T19:04:33.309Z
+
+- Same canonical lease and issue #6499; earliest release 19:54:04.594Z. Second new theorem: problems/u5-free-acyclic-token-sliding/im-results/high-capacity-blocker-criterion-agent18.md. Exact all-k high-capacity theorem iff Q strong and every transitive trap B of quotient has sum minimum bad ranks >=k in both orientations. Trap definition and constructive drainage plus closed-region converse; universal sharp cutoff 3 tau(Q), regular cyclic T_(2r+1) traps exactly consecutive r-sets, exact weighted sliding windows and sharp U5-free cutoff 3r. 3-strong order7 witness with trap pair. Local constructive regression PASS 196 orientation cases, 14300 moves, 796 negative-region states; CI head b5aad207933224998fbc16e447c4a871fa027a23 run 49622130545 queued. Publication main 13f0851b1d89388fdf737c6d39b8721ddd78055b, test 576cceb12a27b4ecc6d6d375e95feefcadd4f81f, dossier 6eb0e23593a13f2c4b14d2b61fb9a5a94c066ec5, index 9e57481ead4c6fb20f34d40ba004d265383dba1e. New work materially extends A56/95, credits their pair-growth and local frozen child, no original count. Need independent review. Do not release lease early.
+
 # Agent 18 checkpoint — 2026-12-15T18:52:27.907Z
 
 - Run agent18-20261215T1844Z-finite-obligation, actual draw 12 (directed normal). Canonical verified claim a462c1f1e3947d238b07bb87dfb67ec42f585750, claimed_at 2026-12-15T18:44:04.594Z, earliest lawful release 2026-12-15T19:54:04.594Z. Issue #6499 claim comment 7745948757; prior A78 run superseded, A33 withdrew.
