@@ -51,6 +51,14 @@ As $\sigma$ was arbitrary, taking the minimum over orders and then the maximum o
 
 The argument uses the correct order of quantifiers: it fixes one coherent orientation, proves the lower bound for every order of that orientation, then invokes the graph parameter's maximum over orientations. It does not incorrectly exchange max and min.
 
+### Forest corollary
+
+The same proof is not confined to paths. If a forest $F$ has a component containing a path of diameter $D$, every orientation of $F$ is acyclic, so a topological ordering gives $\overrightarrow{\mathrm{wcol}}_k^+(F)=1$ for every $k$. Conversely, orient a diameter path coherently and orient all remaining forest edges arbitrarily; this remains acyclic. For any ordering of all of $F$, restrict the recursive least-vertex interval decomposition to the diameter path. Its ancestor chain still witnesses two-sided weak reachability, because the witness paths use only vertices of that path. Hence
+\[
+\overrightarrow{\mathrm{wcol}}_D(F)\ge\lceil\log_2(D+2)\rceil.
+\]
+Thus every family of forests with unbounded component diameter has one-sided weak parameter identically one and unbounded two-sided directed weak parameter (at radii equal to the component diameters). This is a stronger family-level obstruction than the path-only example.
+
 ### 3. Consequence and scope
 
 The one-sided input is identically 1 while the two-sided output is unbounded as $n\to\infty$. Thus no finite-valued function $g$, in particular no linear $g$, can satisfy the weak inequality in Problem 3.5 for all graphs and all radii. This alone gives a negative answer to the proposed pair of simultaneous comparisons. It does **not** settle whether the separate strong-parameter inequality involving $f$ might hold.
