@@ -112,6 +112,10 @@ def decomposition_conditions(C, omega, k, r):
         for m in range(1, min(a,j)+1):
             rhs -= g[m]*q[j-m]
         q.append(rhs/g[0])
+        explicit = sum((omega[i] * (-1)**(j-i) *
+                        comb(a+j-i-1, j-i) * C**(-a-j+i)
+                        for i in range(j+1)), Q(0))
+        assert q[j] == explicit
     return all(q[j] == 0 for j in range(k,b)), q[:k], g, b
 
 
