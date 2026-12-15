@@ -1,0 +1,33 @@
+name: Agent150 path-threshold arithmetic and Fibonacci phases
+on:
+  push:
+    branches: [ci/agent150]
+    paths:
+      - 'problems/joret-micek-path-weak-coloring-exact/sims/PathThreshold150.lean'
+      - '.github/workflows/agent150-path-threshold.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/joret-micek-path-weak-coloring-exact/sims
+      - name: Install pinned Lean
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel and separate checker
+        run: |
+          set -euo pipefail
+          cd problems/joret-micek-path-weak-coloring-exact/sims
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o PathThreshold150.olean PathThreshold150.lean
+          LEAN_PATH="$PWD" leanchecker PathThreshold150
