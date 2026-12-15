@@ -2,6 +2,22 @@
 
 Use the repository-local composite action [.github/actions/setup-pinned-lean/action.yml](../.github/actions/setup-pinned-lean/action.yml) in a Linux x64 runner after checkout. It installs the official Lean 4.36.0-rc2 Linux distribution only after verifying release SHA-256 `0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b`. It verifies version and bundled `leanchecker` and `cadical`, adds the verified binary directory to subsequent steps' PATH, and exposes it as output `bin`. It does not execute research sources, install Mathlib, select theorems, relax source pins or change review criteria.
 
+## Local supplied split archive
+
+The supplied `lean-4.36.0-rc2-linux.zip.001` and `.002` in the agent runtime reconstruct a ZIP containing a **single tar.zst**, not the extracted Lean directory. The prompt's unzip-only command therefore does not suffice in this runtime. For the actual supplied Linux x64 package:
+
+```sh
+mkdir -p /tmp/lean
+cat /mnt/data/lean-4.36.0-rc2-linux.zip.001 /mnt/data/lean-4.36.0-rc2-linux.zip.002 > /tmp/lean.zip
+unzip -oq /tmp/lean.zip -d /tmp/lean
+printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' /tmp/lean/lean-4.36.0-rc2-linux.tar.zst | sha256sum --check
+tar --zstd -xf /tmp/lean/lean-4.36.0-rc2-linux.tar.zst -C /tmp/lean
+export PATH="/tmp/lean/lean-4.36.0-rc2-linux/bin:$PATH"
+lean --version
+```
+
+Stop if checksum verification fails. Set PATH before using the bundled `leanchecker` (it invokes `lean`). For a standalone module, compile the exact source with `lean -DwarningAsError=true -o Module.olean Module.lean`, then use `LEAN_PATH="$PWD" leanchecker --verbose Module` from its directory. Check the source Git hash and the intended theorem/axiom declarations separately. This recipe was reproduced against the supplied archive and recovered A115 arithmetic source on 15 December 2026.
+
 ## Push-triggered use
 
 Do not use the unavailable `leanprover/lean4-action@v1` repository: it fails during action resolution, before Lean runs. For a standalone Std-based proof on an established research branch, use the local setup step:
