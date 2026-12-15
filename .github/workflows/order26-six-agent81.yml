@@ -1,0 +1,11 @@
+name: Agent81 order-26 singleton exact certificates
+on:
+  push:
+    branches:
+      - ci/agent81
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/dual-server-nordhaus-gaddum/sims/order26-six-agent81/verify.py
