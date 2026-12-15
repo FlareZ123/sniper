@@ -80,6 +80,22 @@ The hockey-stick identity yields
 ]
 Thus (1) is (|\\mathcal P_{N,J,t,r}|\\le\\Psi_{J+r}(N+t)). In particular, if (J+r\\le4), the bound is exactly the cumulative internal-b core capacity. The (r=0) shells with (J\\le3) have degree at most three; positive-(r) shells can introduce the degree-four/five terms that still need to be controlled against the rank-three frontier.
 
+## A reachable degree-five phase
+
+The (j=5) layer in the positive-r bound is not merely an artifact of summing impossible boundary phases. The code
+[
+C=\{b,aab,abba\}
+]
+is prefix-free, hence UD. Take the partial realization
+[
+x=aab\,bb\,a
+]
+with completed word
+[
+y=aab\,bb\,abba.
+]
+Here (N=3), (J=3), the unfinished suffix of the final (abba) is (bba), so ((t,r)=(1,2)); the leading and trailing b-runs are both zero. Thus (m=N+t=4) and the trimmed core has (j=5) internal b's. This exhibits a genuine phase-resolved shell at the degree-five layer. Any rank-three argument must control or charge such positive-r states by additional structure, not simply assert that the high layers are unreachable.
+
 ## Lean-checked prefix sublemma
 
 The file [PartialPrefixCountsAgent68.lean](../sims/PartialPrefixCountsAgent68.lean) uses only Lean's standard library and kernel-checks the prefix-uniqueness step: if two prefixes of the same binary word have equal a-count and equal b-count, then the prefixes are equal. This formalizes the cumulative-count argument used in the completion-map injection. It does **not** formalize the UD padding/core injection or the full completion-shell theorem. Checked locally with Lean 4.36.0-rc2.
