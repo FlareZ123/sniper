@@ -57,6 +57,29 @@ def isHamilton (p : List (Fin 12)) : Bool :=
   (List.finRange 12).all (fun v => (p.filter (fun x => x == v)).length == 1) &&
   (List.zip p (List.drop 1 p)).all (fun q => adjacent q.1 q.2)
 
+def edgeList2 : List (Nat × Nat) := [
+  (0,1),(0,2),(0,4),(0,6),(1,2),(1,8),(1,9),(2,3),(2,10),(3,4),
+  (3,5),(3,10),(4,5),(4,6),(5,7),(5,11),(6,7),(6,8),(7,8),(7,11),
+  (8,9),(9,10),(9,11),(10,11)
+]
+def adjacent2 (x y : Fin 12) : Bool :=
+  mul x 1 == y || mul x 2 == y || mul x 4 == y || mul x 6 == y ||
+  mul y 1 == x || mul y 2 == x || mul y 4 == x || mul y 6 == x
+def edgeListAdjacent2 (x y : Fin 12) : Bool := edgeList2.contains (normEdge x.val y.val)
+def pathQ : List (Fin 12) := [0,1,2,10,9,11,5,3,4,6,8,7]
+def pathT : List (Fin 12) := [0,4,6,8,1,9,10,2,3,5,11,7]
+def paths2 : List (List (Fin 12)) := (List.finRange 12).flatMap fun g =>
+  [translate g pathQ, translate g pathT]
+def pathEdges2 (p : List (Fin 12)) : List (Nat × Nat) :=
+  (List.zip p (List.drop 1 p)).map fun q => normEdge q.1.val q.2.val
+def allPathEdges2 : List (Nat × Nat) := paths2.flatMap pathEdges2
+def countEdge2 (e : Nat × Nat) : Nat :=
+  allPathEdges2.foldl (fun n q => if q == e then n + 1 else n) 0
+def isHamilton2 (p : List (Fin 12)) : Bool :=
+  p.length == 12 &&
+  (List.finRange 12).all (fun v => (p.filter (fun x => x == v)).length == 1) &&
+  (List.zip p (List.drop 1 p)).all (fun q => adjacent2 q.1 q.2)
+
 theorem group_identity_left : ∀ x : Fin 12, mul 0 x = x := by decide
 theorem group_identity_right : ∀ x : Fin 12, mul x 0 = x := by decide
 theorem group_associative : ∀ x y z : Fin 12, mul (mul x y) z = mul x (mul y z) := by decide
@@ -71,6 +94,12 @@ theorem permutations_distinct :
 theorem edge_list_exact : ∀ x y : Fin 12, adjacent x y = edgeListAdjacent x y := by decide
 theorem all_36_paths_hamiltonian : paths.all isHamilton = true := by decide
 theorem every_edge_occurs_22_times : ∀ e, e ∈ edgeList → countEdge e = 22 := by decide
+theorem edge_list2_exact : ∀ x y : Fin 12, adjacent2 x y = edgeListAdjacent2 x y := by decide
+theorem all_24_paths2_hamiltonian : paths2.all isHamilton2 = true := by decide
+theorem every_edge2_occurs_11_times : ∀ e, e ∈ edgeList2 → countEdge2 e = 11 := by decide
+theorem path_count2 : paths2.length = 24 := by decide
+theorem graph_edge_count2 : edgeList2.length = 24 := by decide
+
 theorem path_count : paths.length = 36 := by decide
 theorem graph_edge_count : edgeList.length = 18 := by decide
 
@@ -81,3 +110,7 @@ theorem graph_edge_count : edgeList.length = 18 := by decide
 #print axioms all_36_paths_hamiltonian
 #print axioms every_edge_occurs_22_times
 end A4FairTraversal43
+
+#print axioms A4FairTraversal43.edge_list2_exact
+#print axioms A4FairTraversal43.all_24_paths2_hamiltonian
+#print axioms A4FairTraversal43.every_edge2_occurs_11_times
