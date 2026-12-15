@@ -47,4 +47,4 @@ jobs:
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/skew-fkm-shift-bound/sims/BoundaryMultiplicity50.lean
 
 # Push-triggered validation is intentionally isolated to ci/agent50.
-# The workflow also checks the equality cases of the adjacent coefficient inequalities.
+# The workflow also checks adjacent-ratio and full Bernstein finite-difference equality cases.
