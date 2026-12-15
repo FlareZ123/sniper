@@ -105,7 +105,7 @@ def check_area_bounds(seed: int = 0x28A2026, trials: int = 20000) -> int:
         assert abs(dl + dr) <= 2 * defect * a * a
 
         db = cap_delta(rows, cut, bent_offsets(a))
-        assert abs(db) <= defect * a * (a + 1)
+        assert abs(db) <= defect * a * (a + 1) // 2
     return trials
 
 
