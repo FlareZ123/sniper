@@ -36,9 +36,7 @@ class CNF:
         return self.variables
 
     def add(self, *lits):
-        if not lits:
-            raise ValueError("unexpected empty clause")
-        self.file.write(" ".join(map(str, lits)) + " 0\n")
+        self.file.write((" ".join(map(str, lits)) + " " if lits else "") + "0\n")
         self.clauses += 1
 
     def amo(self, xs):
@@ -164,8 +162,6 @@ def encode(n, rows, forced, cnf_path):
     # Every point is covered exactly once; every modulus is used at most once.
     for x in range(1, n + 1):
         xs = point_rows[x]
-        if not xs:
-            raise ValueError(f"point {x} has no candidate row")
         cnf.add(*xs)
         cnf.amo(xs)
     for d, xs in mod_rows.items():
@@ -184,8 +180,9 @@ def encode(n, rows, forced, cnf_path):
         cnf.add(-u, *xs)
     for d in forced:
         if d not in use_mod:
-            raise ValueError(f"forced modulus {d} has no candidate")
-        cnf.add(use_mod[d])
+            cnf.add()
+        else:
+            cnf.add(use_mod[d])
 
     # The four 9-hit rows all lie in the exact boundary band [201,222].
     count9 = cnf.threshold(nine_rows, 5)
@@ -222,8 +219,6 @@ def encode(n, rows, forced, cnf_path):
             cnf.add(-x, u)
         cnf.add(-u, *xs)
         high_four.append(u)
-    if len(high_four) < 50:
-        raise ValueError(f"only {len(high_four)} high four-hit modulus flags")
     count_h = cnf.threshold(high_four, 50)
     cnf.require(count_h[50], True)
 
