@@ -1,0 +1,51 @@
+name: Agent115 uniform gamma forest certificates
+on:
+  push:
+    branches: [ci/agent115]
+    paths:
+      - '.github/workflows/agent115-uniform-forest.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/xie-feng-xu-cotree-cube-unimodality/sims/forest_uniform_rows115.json'
+      - 'problems/xie-feng-xu-cotree-cube-unimodality/sims/verify_uniform_forest115.py'
+      - 'problems/xie-feng-xu-cotree-cube-unimodality/sims/UniformForestCert115.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/setup-pinned-lean/action.yml
+            /problems/xie-feng-xu-cotree-cube-unimodality/sims/forest_uniform_rows115.json
+            /problems/xie-feng-xu-cotree-cube-unimodality/sims/verify_uniform_forest115.py
+            /problems/xie-feng-xu-cotree-cube-unimodality/sims/UniformForestCert115.lean
+      - name: Verify pinned setup and sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          test "$(git hash-object problems/xie-feng-xu-cotree-cube-unimodality/sims/forest_uniform_rows115.json)" = 0b08bc242f8b1e8b75e0d3e9b8517286f52a9a8d
+          test "$(git hash-object problems/xie-feng-xu-cotree-cube-unimodality/sims/verify_uniform_forest115.py)" = c4f7c5ea3cf05f0d79ac82f9803da0634f844238
+          test "$(git hash-object problems/xie-feng-xu-cotree-cube-unimodality/sims/UniformForestCert115.lean)" = b417d6944768018d44e1052e418b9a87c3703d21
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Exact rational verification and independent Lean kernel replay
+        shell: bash
+        working-directory: problems/xie-feng-xu-cotree-cube-unimodality/sims
+        run: |
+          set -euo pipefail
+          lean --version
+          python3 verify_uniform_forest115.py --emit-lean .
+          export LEAN_PATH="$PWD"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o UniformForestCert115.olean UniformForestCert115.lean
+          leanchecker --verbose UniformForestCert115
+          for j in $(seq 2 21); do
+            module="ForestUniformRank$j"
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$module.olean" "$module.lean" | tee "$module.log"
+            grep -F "'boxesOK$j' does not depend on any axioms" "$module.log"
+            leanchecker --verbose "$module"
+          done
