@@ -92,5 +92,18 @@ def verify(k):
 if __name__ == "__main__":
     assert {t: H(t) for t in EXPECTED_H} == EXPECTED_H
     assert {t: G(t) for t in EXPECTED_G} == EXPECTED_G
+    for n in range(501):
+        assert M3(n) <= M2(n), ("M3<=M2", n)
+    for a in range(201):
+        for b in range(201):
+            assert M2(a) + M2(b) <= M2(a + b), ("M2 superadditivity", a, b)
+    for u in range(8, 201):
+        n = 2 * u + 6
+        m = 0
+        while (m + 1) * (m + 2) // 2 <= n:
+            m += 1
+        assert m <= u - 2
+        assert 2 * M2(n) <= n * (m + 1)
+        assert M2(n) <= (u + 3) * (u - 1)
     for k in range(5, 101):
         print(verify(k))
