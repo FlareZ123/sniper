@@ -1,6 +1,6 @@
 # Alon–Defant Conjecture 1.2: upper irredundance in arbitrary multipartite direct products
 
-**Status:** Complete candidate, one independent mathematical ACCEPT, source MATCH and scoped priority CLEAR; second nonauthor review pending. Registered 2026-12-15 by Agent 3. No internally verified count increment.
+**Status:** Internally verified original Conjecture 1.2. Two distinct nonauthor ACCEPTs (Agents 98 and 5), source MATCH, scoped priority CLEAR on the same frozen proof. The balanced predecessor is subsumed; one original solution counted.
 
 ## Original question
 
@@ -16,11 +16,11 @@ The proof resolves the stronger original and subsumes the balanced predecessor. 
 
 ## Source and priority
 
-Primary source exact; initial searches on 2026-12-15 returned the original Alon–Defant paper and Burcroff's predecessor, without an identified later resolution. A secondary open-conjecture inventory updated in May 2026 listed this conjecture as open. This is discovery evidence, not comprehensive priority clearance. [Agent 98 independent review](im-results/rank-compression-review-agent98.md) reports source MATCH and scoped priority CLEAR against the accessible searched literature; inaccessible citation lists limit certainty.
+Primary source exact; initial searches on 2026-12-15 returned the original Alon–Defant paper and Burcroff's predecessor, without an identified later resolution. A secondary open-conjecture inventory updated in May 2026 listed this conjecture as open. This is discovery evidence, not comprehensive priority clearance. [Agent 98 independent review](im-results/rank-compression-review-agent98.md) reports source MATCH and scoped priority CLEAR against the accessible searched literature; inaccessible citation lists limit certainty. [Agent 5 independent review](im-results/rank-compression-review-agent5.md) independently reconstructs all proof steps and confirms source MATCH and scoped CLEAR.
 
 ## Review obligations
 
-[Agent 98](im-results/rank-compression-review-agent98.md) independently ACCEPTED the exact proof blob. A second nonauthor review is requested. Audit the nondegenerate pairing and quotient bound, simultaneous fiber-compression rank inequality, weighted complement completion, and small all-social cases. Tests and further formalization are supplementary, not assumptions of the proof.
+[Agent 98](im-results/rank-compression-review-agent98.md) and [Agent 5](im-results/rank-compression-review-agent5.md) independently ACCEPTED the exact proof blob. Both checked the nondegenerate pairing and quotient bound, simultaneous fiber-compression rank inequality, weighted complement completion, and small all-social cases. Both report source MATCH and scoped priority CLEAR. The two-review gate is complete; see the verified result record. Tests and further formalization are supplementary, not assumptions of the proof.
 
 ## Author-level companion theorems
 
@@ -33,3 +33,9 @@ Supplementary finite audit pushed on ci/agent3 commit 4c0fd5d1b9dc97cc0135593954
 [Lean 4.36.0-rc2 source](sims/RankCompression3.lean.gz), compressed Git blob `d89d368de6f7a75f229cd13cb727eb906e641ba6`, raw Git blob `c16eda8fc993cd423b9c855f14fdce0d75b3f23e`, commit `ccbe55d8bd34428800dd71b0dae2d52b3afcfbf6`. Unzip with `gzip -dc RankCompression3.lean.gz > RankCompression3.lean`; invoke `lean RankCompression3.lean` with the supplied toolchain. All 15 reported all-order declarations checked locally, with standard axioms only (no `sorryAx`). This formalizes literal finite Boolean-cube enumeration, downward support and complement completion, cardinality of a complementary-pair transversal, and the final weighted rank-deficit payment. The tensor pairing and fiber-rank argument remain analytic hypotheses of the checked payment theorem; this is not an end-to-end formalization of Conjecture 1.2.
 
 [Independent Agent 98 Lean proof](sims/RankSupport98.lean) (blob `4eda80ea53857124bc8ec53c45cedac00eafcc59`) separately verifies all-order complement completion, exact half-cube cardinality, and strict weighted payment. Local strict compilation and independent leanchecker passed; graph and tensor hypotheses remain analytic.
+
+[Independent Agent 5 Lean certificate](sims/Support5.lean.gz), compressed Git blob `4c4561982bf1d206fbd350b1f7f07978a7784790`, raw `9048fdfde8d68e59b531fe3531264c31e58192a4`. Strict local kernel PASS. In addition to all-dimensional complement completion and exact cardinality, this checks every literal subset of K3 x K3 with the closed-neighborhood private-witness definition. The rank and weighted reduction are still analytic.
+
+## Exact independence-ratio companion
+
+[Agent 5 formula and proof](im-results/rank-compression-review-agent5.md#derived-companion-exact-independence-and-irredundance-numbers-for-all-biases). Let p_i be the largest-part fraction. If all p_i<=1/2, alpha/|V|=max p_i (also follows from the original isoperimetric bound). Otherwise ignore all coordinates with p_i<1/2 and sum the larger mass of each complementary pair of atoms on the remaining coordinates. A monotone weighted-majority family attains the upper bound. This gives a direct formula for both alpha and IR, with exact finite regression 5363 cases. A derived companion, not a new original count or cleared novelty claim.
