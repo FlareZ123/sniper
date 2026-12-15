@@ -1,4 +1,4 @@
-name: Agent108 Bier literal ghost inversion
+name: Agent108 Bier pair-only recognition and exact census
 on:
   push:
     branches:
@@ -37,3 +37,35 @@ jobs:
           test "$(grep -c 'depends on axioms' "$RUNNER_TEMP/result.txt")" -eq 11
           test "$(grep -cF 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$RUNNER_TEMP/result.txt")" -eq 11
           ! grep -q 'sorryAx' "$RUNNER_TEMP/result.txt"
+      - name: Strict universal matching-cut graph checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/bier-nestohedra/sims/BierPairCut108.lean.gz)" = e2c9511d8e882456edfb104fc6c49a15ec81165b
+          gzip -dc problems/bier-nestohedra/sims/BierPairCut108.lean.gz > "$RUNNER_TEMP/BierPairCut108.lean"
+          printf '%s  %s\n' 24b883ba311132ffc7328c5921049714d963e904de7d383d4a9201bdb2f8c1b7 "$RUNNER_TEMP/BierPairCut108.lean" | sha256sum --check
+          lean --trust=0 --error=hasSorry -DwarningAsError=true "$RUNNER_TEMP/BierPairCut108.lean" | tee "$RUNNER_TEMP/pair.txt"
+          test "$(grep -cF 'does not depend on any axioms' "$RUNNER_TEMP/pair.txt")" -eq 3
+          test "$(grep -cF 'depends on axioms: [propext, Quot.sound]' "$RUNNER_TEMP/pair.txt")" -eq 1
+          test "$(grep -cF 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$RUNNER_TEMP/pair.txt")" -eq 3
+          ! grep -q 'sorryAx' "$RUNNER_TEMP/pair.txt"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact isomorphism library
+        run: python -m pip install networkx==3.6.1
+      - name: Exact recursive census
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/bier-nestohedra/sims/bier_pair_enum.py)" = 8b36305449d5a877ed4ca20b32899df2c9fc7381
+          test "$(git hash-object problems/bier-nestohedra/sims/bier_pair_enum.cpp)" = a0387e98c502eb09823fc7e026eb04e4f3ba44b3
+          python problems/bier-nestohedra/sims/bier_pair_enum.py 3 4 5 6 7 8 | tee "$RUNNER_TEMP/census.txt"
+          python - "$RUNNER_TEMP/census.txt" <<'PY'
+          import json, sys
+          expected = [(3,4,4),(4,20,12),(5,98,36),(6,460,106),(7,2001,305),(8,8387,887)]
+          rows = [json.loads(x) for x in open(sys.argv[1]) if x.startswith('{')]
+          assert [(x['n'],x['pair_only_building_sets'],x['abstract_sphere_types']) for x in rows] == expected
+          assert all(x['pair_only_building_sets']==x['full_building_sets'] and not x['counterexamples'] for x in rows)
+          print("PASS exact ground-permutation and sphere-type counts through n=8")
+          PY
