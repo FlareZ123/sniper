@@ -35,7 +35,7 @@ def generate(args,mode,seed,tries,number,path):
     if mode=='sep':
         generators.extend([
             ('partial',args.partial_gen,path.with_name(path.stem+'.partial'+path.suffix)),
-            ('residual',args.residual_gen,path.with_name(path.stem+'.residual'+path.suffix)),
+            ('weighted-residual',args.residual_gen,path.with_name(path.stem+'.weighted'+path.suffix)),
         ])
     mats=[];objective=None
     for label,exe,out in generators:
@@ -131,7 +131,7 @@ if __name__=='__main__':
     p.add_argument('r',type=int)
     p.add_argument('--gen',default='./parity_caps32')
     p.add_argument('--partial-gen',default='./partial27')
-    p.add_argument('--residual-gen',default='./residual27')
+    p.add_argument('--residual-gen',default='./weighted_residual27')
     p.add_argument('--dir',required=True)
     p.add_argument('--rounds',type=int,default=3)
     p.add_argument('--tries',type=int,default=8)
