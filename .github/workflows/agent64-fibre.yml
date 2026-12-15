@@ -1,0 +1,26 @@
+name: A64 exact fibre and packed pricing tests
+on:
+  push:
+    branches: [ci/agent64]
+    paths:
+      - 'problems/bence-muk-matching-lp-q62/sims/**'
+      - '.github/workflows/agent64-fibre.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: problems/bence-muk-matching-lp-q62/sims
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build exact census and packed oracle
+        run: |
+          g++ -O3 -std=c++17 -Wall -Wextra check_fibre64.cpp -o check_fibre64
+          g++ -O3 -std=c++17 -Wall -Wextra -fopenmp test_zeta64.cpp -o test_zeta64
+      - name: Exhaustive fibre census through rank nine
+        run: for r in {2..9}; do ./check_fibre64 "$r"; done
+      - name: Packed transform versus literal ordered splits
+        env:
+          OMP_NUM_THREADS: "4"
+        run: ./test_zeta64
