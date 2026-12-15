@@ -53,6 +53,33 @@ Thus theta is strictly above the upper endpoint in (2), and no stable odd A is i
 
 The endpoints in (2) are not odd integers (H is even and d+,d- are odd). Counting positive and negative odd integers separately gives the two floors in the result formula.
 
+## A genuine c>1 partial-activation family
+
+The c=1 all-or-none theorem must not be extrapolated to arbitrary odd c. There is an infinite family with fixed c=35 in which a positive-depth layer has both inactive and non-inactive stable parameters.
+
+For every t>=14, set m=2t+6 and c=35. Since bit_length(35)=6,
+```
+T=min(floor((m-2)/2),floor((m+t+6-2)/3))=t+2,
+k=2, B=floor(140*sqrt(2))=197, v=0,
+r=t+2, b=197, z=140, H=2^(t+2), q=t+4, i=2, S=2^(q-i)=H.
+```
+The candidate is admissible: gcd(197,35)=1 and q=r+2. Its stable parameters satisfy
+```
+-H/83 < A < H/477,       197*A = H (mod 35).
+```
+Since 197=22 (mod 35) and 22^{-1}=8 (mod 35), the odd admissible A form one residue class modulo 70.
+
+The inactivity threshold is theta=H*(1-1/f), where f=140*sqrt(2)-197. The Pell identity 99^2-2*70^2=1 explains the near-boundary approximation. Exact square comparisons give 1979/2000 < f < 1: the lower bound follows from sqrt(2)>395979/280000, certified by 395979^2 < 2*280000^2; the upper bound follows from 140*sqrt(2)<198, certified by 2*140^2<198^2. Consequently -21/1979 < theta/H < 0, so theta lies strictly inside (-H/83,H/477).
+
+For t>=14, H>=2^16 and both subintervals on either side of theta have length greater than 70:
+```
+theta-(-H/83) > 236*H/(83*1979) > 70,
+H/477-theta > H/477 > 70.
+```
+The bounds follow from 236*2^16 >70*83*1979 and 2^16>70*477. Every open interval of length greater than 70 contains a member of the admissible residue class modulo 70. Hence at least one stable A below theta fails the inactive inequality and at least one above theta satisfies it, for every t>=14.
+
+This proves an infinite family of genuinely intermediate c=35 contributions, not merely a finite example. At t=14 (m=34), the direct integer checker finds 13 stable parameters, 11 inactive. This explains why the c=1 argument is special: its cutoff exponent L=s+2v is positive, while general c can have L=0; Pell-quality near-approximations can put theta inside the stable interval. Global cancellation after summing other c, bands and the lower-q strip remains unresolved.
+
 ## Fixed-parameter periodicity
 
 For fixed k,v,s, the trigger is constant as t varies along m=3k+2t+s. The denominators d+,d- are fixed, while H=2^(k+t-v). For any positive P satisfying d+ | 2^P-1 and d- | 2^P-1, and e=k+t-v>=2, 2^(e+P)=2^e+4*d±*q± for suitable integers q±. Each floor floor((2^e+d±)/(2d±)) consequently changes by an even integer after t increases by P. The result parity is periodic in t, with any common multiplicative-order period modulo d+*d- a valid period.
@@ -61,7 +88,7 @@ The c=1 contribution at fixed (k,s) does not itself supply the nonperiodic movin
 
 ## Verification
 
-- sims/unit_modulus_agent147.py: integer-only regression; 492 direct signed-norm comparisons and 12,039 rational-floor parity period comparisons PASS.
+- sims/unit_modulus_agent147.py: integer-only regression; 492 direct signed-norm comparisons, 12,039 rational-floor parity period comparisons, and 17 tested members (t=14..30) of the c=35 infinite partial-activation family PASS.
 - sims/UnitModulus147.lean: strict Lean 4.36.0-rc2 check with --trust=0 -DwarningAsError=true. It proves the half-floor shift, dyadic multiplicative-order shift and two-floor parity periodicity. Only propext and Quot.sound appear in axiom reports. The analytic threshold separation and binary coding are proved above, not claimed as Lean-formalized.
 
 The tests are finite diagnostics; the all-or-none classification and fixed-parameter periodicity are proved for the stated infinite ranges. Scoped partial theorem only; independent review and external novelty assessment remain pending.

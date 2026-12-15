@@ -54,6 +54,28 @@ def floor_pair(k,v,t):
     dp,dm=2*z+b,2*z-b
     return (H+dp)//(2*dp)+(H+dm)//(2*dm)
 
+
+def c35_family_counts(t):
+    """Pell-derived c=35, k=2, L=0 family; return stable/inactive A."""
+    assert t >= 14
+    m, c = 2*t + 6, 35
+    T = min((m - 2)//2, (m + t + c.bit_length() - 2)//3)
+    assert T == t + 2
+    k = T - t
+    B = isqrt(2*c*c*(1 << (2*k)))
+    assert (k, B, B & 1) == (2, 197, 1)
+    z, H, b = 140, 1 << (t+2), 197
+    S = H
+    residue = (8*H) % 35
+    if residue % 2 == 0:
+        residue += 35
+    lo = (-H)//83 + 1
+    hi = (H-1)//477
+    lo += (residue-lo) % 70
+    stable = list(range(lo, hi+1, 70))
+    inactive = [A for A in stable if 2*z*z*(S-A)**2 <= (H+b*(S-A))**2]
+    return stable, inactive
+
 def verify():
     direct=0
     for m in range(8,61):
@@ -74,6 +96,14 @@ def verify():
                 periods+=1
     print(f"PASS: {direct} independent signed-norm comparisons")
     print(f"PASS: {periods} rational-floor parity period comparisons")
+    family_cases = 0
+    for t in range(14, 31):
+        stable, inactive = c35_family_counts(t)
+        assert 0 < len(inactive) < len(stable), (t, stable, inactive)
+        family_cases += 1
+    assert 236*(1 << 16) > 70*83*1979
+    assert (1 << 16) > 70*477
+    print(f"PASS: {family_cases} members of the c=35 infinite partial-activation family")
     print("PASS: exact integer arithmetic only")
 
 if __name__=="__main__":verify()

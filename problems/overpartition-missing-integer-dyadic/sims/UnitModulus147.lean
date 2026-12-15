@@ -71,3 +71,21 @@ end UnitModulus147
 #print axioms UnitModulus147.dyadic_shift
 #print axioms UnitModulus147.halfFloor_dyadic_period
 #print axioms UnitModulus147.floorPair_dyadic_period
+
+
+namespace UnitModulus147
+theorem pell_99_70 : 99^2 = 2*70^2 + 1 := by decide
+theorem c35_floor_lower : 197^2 < 2*140^2 := by decide
+theorem c35_floor_upper : 2*140^2 < 198^2 := by decide
+theorem c35_rational_sqrt_lower : 395979^2 < 2*280000^2 := by decide
+theorem c35_inverse_modulus : (22*8) % 35 = 1 := by decide
+theorem c35_lower_segment_nonempty_bound : 70*83*1979 < 236*2^16 := by decide
+theorem c35_upper_segment_nonempty_bound : 70*477 < 2^16 := by decide
+end UnitModulus147
+#print axioms UnitModulus147.pell_99_70
+#print axioms UnitModulus147.c35_floor_lower
+#print axioms UnitModulus147.c35_floor_upper
+#print axioms UnitModulus147.c35_rational_sqrt_lower
+#print axioms UnitModulus147.c35_inverse_modulus
+#print axioms UnitModulus147.c35_lower_segment_nonempty_bound
+#print axioms UnitModulus147.c35_upper_segment_nonempty_bound
