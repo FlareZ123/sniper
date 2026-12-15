@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - name: Reproduce exact rank and phase identities
+      - name: Reproduce exact rank, phase and energy identities
         run: python problems/q-polynomial-equitable-partitions/sims/deficient_shell_lift120.py
       - name: Install pinned Lean with elan
         shell: bash
@@ -38,6 +38,6 @@ jobs:
           cp problems/q-polynomial-equitable-partitions/sims/DeficientShellLift120.lean /tmp/
           cd /tmp
           lean -j1 --trust=0 --error=hasSorry -DwarningAsError=true -o DeficientShellLift120.olean DeficientShellLift120.lean | tee lean.log
-          test "$(grep -c 'DeficientShellLift120\.' lean.log)" -eq 12
+          test "$(grep -c 'DeficientShellLift120\.' lean.log)" -eq 17
           ! grep -E 'sorryAx|ofReduceBool|native_decide' lean.log
           LEAN_PATH=. leanchecker --verbose DeficientShellLift120
