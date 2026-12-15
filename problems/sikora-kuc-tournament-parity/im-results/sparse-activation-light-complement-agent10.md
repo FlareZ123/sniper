@@ -167,3 +167,25 @@ Therefore, for any \(h>0\),
 \le\sqrt2\exp\!\left[\left(\frac{2\epsilon}{\theta_0}-h\log2\right)k\right].
 \]
 Choosing \(\epsilon\le h\theta_0\log2/4\) makes this \(O(e^{-c k})\). Thus the common high-rate exception has an exponentially small weighted count tail, not merely a small expected intensity.
+
+
+## Noncircular order for the global structural tails
+
+For a target exceptional fraction \(a>0\), the global constants can be selected in this order.
+
+1. Fix \(t=1\) in the two cover estimates and choose \(\eta>0\) so small that both cover exponents are negative:
+\[
+2\eta\log\!\left(\frac{eC(1)}{2\eta}\right)<a/4,
+\qquad \eta<a/4,
+\]
+where \(C(1)=e^{SL e^{SD e}}-1\).
+2. Choose \(\theta_0>0\) so that both matching bases are below \(1/2\), for example
+\[
+\theta_0\le \min\!\left\{\frac{\eta\kappa}{eS^3R},\frac{\eta\kappa}{2eS^2R}\right\}.
+\]
+3. Choose \(\epsilon>0\) with \(\epsilon\le a\theta_0\log2/8\), then use the layer-cake cutoff
+\[
+B\le \exp\!\left(\frac{R}{\kappa\epsilon}+1\right),\qquad
+\theta=\frac{\theta_0}{1+B}.
+\]
+The high-rate, multi-touch, and active-active exceptional counts then all have exponential \(V\)-weighted tails at scale \(k=\theta K\). The choice of \(\eta,\theta_0,\epsilon,B\) is noncircular. The remaining parameter comparison concerns only the local marked count-atom lower bound versus the superexponential candidate/private occupancy tails in private-occupancy-tail-agent10.md.
