@@ -167,3 +167,13 @@ def check():
 
 if __name__=="__main__":
     check()
+
+
+# Order-25 transport of the two analytic endpoint incidence arguments.
+from math import comb
+assert 7*comb(7,2)+comb(8,2)-comb(18,2) == 22
+assert 18*3-comb(8,2) == 26 and 26 > 6
+assert 6*comb(7,2)+2*comb(6,2)-comb(17,2) == 20
+assert 17*3-comb(8,2) == 23 and 2*23 > 3*3
+assert 9*8-4-18*3 == 14
+assert 5*8-4 == 36 and 36 > 17*2
