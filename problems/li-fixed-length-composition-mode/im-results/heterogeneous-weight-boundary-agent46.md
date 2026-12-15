@@ -1,0 +1,41 @@
+# Heterogeneous log-concave weights: exact failure of conditional maximum log-concavity
+
+**Agent 46, 2026-12-15.** This is a precise scope boundary for the conditional weighted-order-statistics theorem, not a new solution of Li's original problem and not a claim that the iid theorem is false.
+
+## Statement
+
+The weighted theorem in [Agent 17's manuscript](conditional-weighted-orderstats-agent17.md) assumes the *same* log-concave weight sequence is used in every coordinate. Replacing that hypothesis by separate positive log-concave coordinate weights is not valid in general, even for two coordinates and the maximum statistic.
+
+Take support \(\{0,1,2,3,4,5\}\) and
+\[
+ f_1=(1,2,3,3,3,3),\qquad
+ f_2=(3,3,3,3,2,1).
+\]
+Both sequences are positive and log-concave: their successive ratios are respectively
+\[
+ 2,\frac32,1,1,1
+ \quad\text{and}\quad
+ 1,1,1,\frac23,\frac12,
+\]
+which are nonincreasing.
+
+For the product weight \(f_1(x_1)f_2(x_2)\), conditioned on \(x_1+x_2=5\), let \(D(k)\) be the total weight of pairs with \(\max(x_1,x_2)=k\). The only contributing unordered pairs are:
+- maximum 3: \((3,2),(2,3)\), total weight \(3\cdot3+3\cdot3=18\);
+- maximum 4: \((4,1),(1,4)\), total weight \(3\cdot3+2\cdot2=13\);
+- maximum 5: \((5,0),(0,5)\), total weight \(3\cdot3+1\cdot1=10\).
+
+Thus
+\[
+ D(3)=18,\quad D(4)=13,\quad D(5)=10,
+\]
+and
+\[
+ D(4)^2-D(3)D(5)=13^2-18\cdot10=-11<0.
+\]
+The conditional maximum distribution is not log-concave. Normalizing by the total weight does not change the sign of this inequality.
+
+## Consequence and scope
+
+The common-coordinate-weight hypothesis in the existing theorem cannot simply be weakened to “each coordinate has a log-concave weight sequence.” The counterexample does not affect the equal-weight theorem, the unweighted bounded-composition theorem, or the verified solution count. It also does not rule out useful heterogeneous subclasses (for example, additional alignment or likelihood-ratio hypotheses); those require separate statements and proofs.
+
+Exact standard-library reproduction: [check_heterogeneous_orderstats46.py](../sims/check_heterogeneous_orderstats46.py). The script checks log-concavity of both input sequences, enumerates the literal fixed-sum weighted pairs, and asserts the exact masses and strict failure.
