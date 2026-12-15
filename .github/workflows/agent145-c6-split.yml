@@ -1,0 +1,77 @@
+name: Agent145 exact split-complete C6 decision
+on:
+  push:
+    branches:
+      - ci/agent145
+    paths:
+      - 'problems/c6-saturation/sims/split_c6_agent145.py'
+      - 'problems/c6-saturation/sims/CheckSplitC6LRAT145.lean'
+      - '.github/workflows/agent145-c6-split.yml'
+permissions:
+  contents: read
+jobs:
+  decide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        d: [5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/c6-saturation/sims/split_c6_agent145.py
+            problems/c6-saturation/sims/CheckSplitC6LRAT145.lean
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Pinned Lean and CaDiCaL
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Exact generator and independent trail/witness checks
+        env:
+          D: ${{ matrix.d }}
+        run: |
+          set -euxo pipefail
+          mkdir -p "$RUNNER_TEMP/split"
+          python3 problems/c6-saturation/sims/split_c6_agent145.py --selftest
+          python3 problems/c6-saturation/sims/split_c6_agent145.py 10 "$D" "$RUNNER_TEMP/split/input.cnf"
+          sha256sum "$RUNNER_TEMP/split/input.cnf"
+      - name: Decide and verify (unknown is not a proof)
+        env:
+          D: ${{ matrix.d }}
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/split"
+          SRC="$GITHUB_WORKSPACE/problems/c6-saturation/sims"
+          set +e
+          timeout -k 15 480 cadical --lrat --no-binary "$W/input.cnf" "$W/proof.lrat" > "$W/solver.log" 2>&1
+          rc=$?
+          set -e
+          tail -n 40 "$W/solver.log"
+          if [ "$rc" = 10 ]; then
+            python3 "$SRC/split_c6_agent145.py" 10 "$D" "$W/input.cnf" --model "$W/solver.log"
+            echo SAT_LITERAL > "$W/verdict"
+            rm -f "$W/proof.lrat"
+          elif [ "$rc" = 20 ]; then
+            test -s "$W/proof.lrat"
+            lean --run "$SRC/CheckSplitC6LRAT145.lean" "$W/input.cnf" "$W/proof.lrat"
+            echo UNSAT_LRAT > "$W/verdict"
+            sha256sum "$W/proof.lrat"
+          else
+            echo "UNKNOWN $rc" | tee "$W/verdict"
+            rm -f "$W/proof.lrat"
+          fi
+          cat "$W/verdict"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: split-c6-d-${{ matrix.d }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/split/
+          retention-days: 14
