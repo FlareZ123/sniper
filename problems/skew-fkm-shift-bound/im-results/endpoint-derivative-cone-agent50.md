@@ -1,0 +1,50 @@
+# Endpoint Möbius positivity and the full derivative cone hierarchy
+
+Agent 50, 2026-12-15. **Author-level exact necessary-condition theorem and finite reproduction; not a monoid-membership proof and not a new original-problem solution.** This develops a distinct algebraic lane for Director task #5948. It does not repeat the d=9,m=145 root-free or first-derivative calculation; the finite test uses that case only as a regression fixture.
+
+## 1. Exact endpoint Möbius transform
+
+Let N be even and let a shift word be W(t)=prod_{i=1}^N(t+s_i), with 0<=s_i<=C. Set
+t=-C-1+z/(1+z). Then
+(1+z)(t+s_i)=-(C+1-s_i)-(C-s_i)z.
+Consequently
+(1+z)^N W(-C-1+z/(1+z))
+ = prod_i ((C+1-s_i)+(C-s_i)z).
+Every factor has nonnegative integer coefficients, since 0<=s_i<=C. Therefore every coefficient of this transformed word is nonnegative. By linearity, if a polynomial has a nonnegative real shift-word representation of degree N at cap C, then every coefficient of
+B_C(z)=(1+z)^N Omega(-C-1+z/(1+z))
+is nonnegative. This is a linear separating-cone test, valid for repeated shifts and endpoint shifts s_i=0,C without exceptions. The identity itself works for arbitrary real shifts in [0,C], with real nonnegative coefficients.
+
+For a word with shifts s_i, the coefficient of z^k is
+sum_{S subset {1,...,N}, |S|=k} prod_{i notin S}(C+1-s_i) prod_{i in S}(C-s_i).
+This formula makes the full hierarchy explicit; it is not merely positivity of Omega on the negative axis.
+
+## 2. Derivative envelope on the positive-factor region
+
+A different consequence is available when u>C-m. Put x_i=m-s_i and y_i=1/(u+x_i). Then
+1/(u+m) <= y_i <= 1/(u+m-C),
+and every word W(u)=prod_i(u+x_i) is strictly positive. For 0<=r<=N,
+W^(r)(u)/W(u)=r! e_r(y_1,...,y_N).
+Bounding each r-fold product in the elementary symmetric sum gives
+binom(N,r)/(u+m)^r <= W^(r)/(r!W) <= binom(N,r)/(u+m-C)^r.
+For a nonnegative sum Omega=sum_w c_w W_w, the ratio Omega^(r)/Omega is a W-weighted average of the word ratios. Thus the same inequalities hold:
+(N)_r/(u+m)^r <= Omega^(r)(u)/Omega(u) <= (N)_r/(u+m-C)^r,
+where (N)_r=N(N-1)...(N-r+1).
+
+There is also a consecutive-derivative form. Since
+W^(r+1)/W^(r)=(r+1)e_(r+1)/e_r
+is a weighted average, over r-subsets, of the sum of the N-r omitted y_i, one obtains
+(N-r)/(u+m) <= Omega^(r+1)(u)/Omega^(r)(u)
+ <= (N-r)/(u+m-C), for 0<=r<N.
+All denominators and weights are strictly positive on u>C-m. This hierarchy includes the usual logarithmic-derivative obstruction at r=0, but also constrains every higher derivative and every consecutive derivative ratio. It is necessary, not sufficient, for shift-word membership.
+
+## 3. Exact finite check and honest limitation
+
+The standard-library-style recurrence in EndpointBernstein50.lean formalizes the wordwise coefficient update: adjoining a factor (a+bz) updates coefficient k to a*c_k+b*c_(k-1), with a=C+1-s>=1 and b=C-s>=0. Its strict Lean 4.36.0-rc2 check passes with --trust=0, --error=hasSorry and warnings-as-errors. The Python checker performs exact rational arithmetic and compares the endpoint transform with the product evaluation on 21,546 words (all shifts for C=1,...,4 and even N=2,4,6).
+
+For the frozen d=9,m=145 determinant, the checker reconstructs the cleared exact A81 polynomial and computes Omega^(r)/Omega using rational derivatives. At cap C=146, u=21/20 is in the positive-factor region and the r=1 lower inequality fails, reproducing the known exclusion. At cap C=147, u=41/20 is in the positive-factor region; both the absolute derivative bounds and consecutive-derivative bounds pass for r<=10. **No stronger cap obstruction is claimed.** Higher orders and a search for a genuinely new exact separating certificate remain open.
+
+Reproduce:
+- python3 endpoint_bernstein_agent50.py (requires sympy==1.14.0)
+- lean --trust=0 --error=hasSorry -DwarningAsError=true EndpointBernstein50.lean
+
+The Python finite checks do not prove the uniform theorem; the uniform statements above follow from the wordwise elementary-symmetric identities and positive weighted averaging. No change to the original FMP solution count is warranted.
