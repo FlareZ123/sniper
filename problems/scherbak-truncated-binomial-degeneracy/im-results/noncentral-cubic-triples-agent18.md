@@ -116,3 +116,12 @@ Moreover q<k. Indeed, if q^2>=2p, then q>141 (as p>10000) and
 contrary to `16q^3<2916p`. Thus q^2<2p, and k>2p/q+1>q+1.
 
 Consequently k+3>q. The prime k+3 cannot divide both p and p+q, because it would then divide their difference q. Hence **at most one of p and p+q has a prime factor exceeding k; if such a factor exists, it is exactly k+3**. Together with Sections 6–7, both p and p+q are composite, and apart from this single possible exceptional factor both are k-smooth. This is a new arithmetic shape constraint on the remaining cases, not their elimination.
+
+
+## 10. Refined exact census through numerator 30,000
+
+Using the improved bound `q^3<27.270901p), the exact divisor search has been extended beyond the earlier p<=10000 census. For each reduced pair (p,q) with 10001<=p<=30000, it uses Sections 6–7 to discard prime p and prime p+q, then enumerates every signed divisor D of
+`(2p+q)(2p-2q)(2p+4q)`,
+the exact product whose divisors contain every possible `D=qk-(2p+q)). It checks the integer H equation, the divisibility of T=3Hp/q, the exact discriminant square and parity, middle-root ordering, all three Y_i congruences, positive distinct distances, and the original three Vieta identities.
+
+The reproducible C++ implementation is `sims/noncentral_refined_census.cpp`. Its exact run over this interval tested **676,403** admissible composite pairs and found zero candidates. This is finite exhaustive evidence for the stated interval, not an extrapolation to larger p.
