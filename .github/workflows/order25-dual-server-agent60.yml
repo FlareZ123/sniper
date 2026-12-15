@@ -1,0 +1,25 @@
+name: Agent 60 order-25 dual-server residual replay
+
+on:
+  push:
+    branches:
+      - ci/agent60
+    paths:
+      - problems/dual-server-nordhaus-gaddum/sims/order25-agent60/**
+      - .github/workflows/order25-dual-server-agent60.yml
+
+permissions:
+  contents: read
+
+jobs:
+  order25-b7:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay order-25 adapted trace/Farkas frontier
+        run: |
+          python3 --version
+          python3 problems/dual-server-nordhaus-gaddum/sims/order25-agent60/verify25_final_agent60.py
