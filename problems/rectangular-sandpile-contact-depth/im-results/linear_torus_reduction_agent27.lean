@@ -94,3 +94,22 @@ theorem param_quartic (t : Rat) (ht : t ≠ 0) (hp : t + 1 ≠ 0)
   rw [param_lambda t ht hp hm]
   field_simp
   ring
+
+
+/-- The quartic trace relation is quadratic in u=t-t^{-1}. -/
+theorem param_u_quadratic (t : Rat) (ht : t ≠ 0) (hp : t + 1 ≠ 0)
+    (hm : t - 1 ≠ 0) :
+    (t - t⁻¹) ^ 2 +
+      (2 - zParam t - (zParam t)⁻¹) * (t - t⁻¹) + 4 = 0 := by
+  have htm1 : t ^ 2 - 1 ≠ 0 := by
+    intro h
+    have hfactor : (t - 1) * (t + 1) = 0 := by
+      calc
+        (t - 1) * (t + 1) = t ^ 2 - 1 := by ring
+        _ = 0 := h
+    rcases mul_eq_zero.mp hfactor with h | h
+    · exact hm h
+    · exact hp h
+  rw [param_lambda t ht hp hm]
+  field_simp [ht, htm1]
+  ring
