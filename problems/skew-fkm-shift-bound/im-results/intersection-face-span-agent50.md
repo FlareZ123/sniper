@@ -109,6 +109,27 @@ Therefore **the minimum integer cap for the real shift-word cone is exactly 147*
 
 The exact check is part of `sims/endpoint_bernstein_agent50.py`: it reuses the already computed (C=146,147) transformed determinant coefficient arrays, converts them to endpoint-basis coefficients with a common integer denominator, and asserts the exact sign patterns ({1,2}) and (arnothing) respectively, with zero index ({580}) at both caps. Local optimized exact-rational computation independently confirmed these sign patterns.
 
+
+## Discrete lifting consequence on the saturated cap facet
+
+For the frozen target at cap C=147, the endpoint-basis coefficient alpha_580 is exactly zero while alpha_0,...,alpha_579 are strictly positive. In any representation
+\[
+\Omega(t)=\sum_{\nu} w_\nu\prod_{i=1}^{580}(t+s_{\nu i}),
+\qquad w_\nu\in\mathbb Z_{>0},\quad s_{\nu i}\in\{0,1,\ldots,147\},
+\]
+the coefficient of E_580=(t+147)^580 in each word's endpoint expansion is
+\[
+\prod_{i=1}^{580}(147-s_{\nu i})\ge0.
+\]
+Since the sum of these quantities with positive integer weights is alpha_580=0, every individual word has at least one shift equal to 147. Thus every summand is divisible by t+147, and division gives the exact lower-degree integer-semigroup reduction
+\[
+\frac{\Omega(t)}{t+147}=\sum_\nu w_\nu\prod_{i=1}^{579}(t+s'_{\nu i}),
+\qquad s'_{\nu i}\in\{0,1,\ldots,147\}.
+\]
+This is stronger than merely observing that the target polynomial is divisible by t+147: it proves that *any* admissible integer representation must be termwise divisible, so no cancellation can hide a summand off the saturated face. It removes one factor without changing the cap, coefficient signs, or integrality. The same argument iterates if alpha_579, alpha_578, ... also vanish; for this target they do not, so only one forced factor is obtained.
+
+The new exact regression `sims/endpoint_facet_integer_lifting_agent50.py` checks the word-level product formula, positive-mixture noncancellation, and exact quotient reconstruction. It exhausts all words for C=1,...,4 and N=1,...,6, samples bounded pair-mixture supports with several positive integer weights, and checks 5,000 seeded mixtures. The CI workflow runs it on pushes to `ci/agent50`. This is a necessary reduction, not a construction or disproof of the remaining degree-579 representation; the integer-lifting problem remains open.
+
 ## Sharp disconnected example
 
 Take (N=5) and one constraint ((a,b)=(3,4)), so (cge3) or (zge4). Its Pareto frontier is
