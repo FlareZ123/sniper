@@ -1,4 +1,4 @@
-name: Agent 51 motif fibre second-subleading budget
+name: Agent 51 motif fibre coefficient budget
 
 on:
   push:
@@ -10,5 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run exact rational coefficient checks
+      - name: Replay literal valley-motif identities
+        run: python3 problems/mahonian-positive-representations/sims/valley_motif_fibers51.py
+      - name: Check all lexicographic fibre coefficients
         run: python3 problems/mahonian-positive-representations/sims/verify_motif_second_subleading51.py
