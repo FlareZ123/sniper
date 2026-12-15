@@ -20,10 +20,17 @@ def log_lam(j: int) -> float:
     return lk + math.log1p(3.0 * math.exp(-lk / 3.0))
 
 def check() -> None:
-    # mu_1 < 0.017; the remaining block masses decay super-geometrically.
+    # mu_1 < 0.017; the remaining block masses decay geometrically.
     first_mass = math.exp(log_lam(1) - log_n(1))
     tail_mass_bound = 2.0 * math.exp(log_lam(2) - log_n(2))
     assert first_mass + tail_mass_bound < 0.017
+
+    # Check the elementary ratio estimate mu_{j+1}/mu_j <= 4/n_j.
+    # This direct floating-point comparison is restricted to modest j to
+    # avoid loss of relative precision after the logarithms become enormous.
+    for j in range(1, 30):
+        ln_ratio = log_lam(j + 1) - log_lam(j) + log_n(j) - log_n(j + 1)
+        assert ln_ratio < math.log(4.0) - log_n(j)
 
     for j in range(5, 141):
         ln_n = log_n(j)
