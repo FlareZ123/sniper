@@ -1,4 +1,4 @@
-// Agent29 candidate rank-eight obstruction: exhaustive literal support splits.
+// Agent29 rank-eight obstruction: two directional projected exact exclusions.
 #include <algorithm>
 #include <array>
 #include <cassert>
@@ -12,36 +12,45 @@
 using namespace std;
 using U=uint32_t; using V=uint16_t;
 const vector<string> M={
-"000100001101100000",
-"010001101000010101",
-"010110101001100101",
-"011110110000100001",
-"100000001111101000",
-"100001110000001000",
-"111001001110010000",
-"111010000010000000",
-"110111101001000100",
-"111111110000000000",
-"001000010110111011",
-"000001110000011111",
-"000101001101010110",
-"001101010100010010",
-"011010000010010111",
-"000110000001000110",
-"000110110001101111"
+"0011100000111011100011",
+"0010010000110111000010",
+"0011000110100000101011",
+"0011011010100111001011",
+"0011111011000011000011",
+"1000000000111111010010",
+"1000000111000000010010",
+"1111100100111001100010",
+"1001001010101111011011",
+"1101101000001001000000",
+"1001101011001011010011",
+"1111011110100101001010",
+"1111111111000001000010",
+"0000000000111111111111",
+"0000100001011011110111",
+"0000000111000000111111",
+"0110010100110101101110",
+"0110110101010001100110",
+"0101101000001001101101",
+"0100011000000101001100",
+"0000011011000111011111",
+"0111111111000001101111",
+"1100000100111101111110",
+"1100100101011001110110",
+"1101101111001001111111",
+"1100011111000101011110"
 };
 void check_rank_factor(){
-  const int J[8]={0,1,2,3,4,5,6,8};
-  const int Y[8][18]={
-  {1,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,-1,-1,-1},
-  {0,1,0,0,0,0,0,-1,0,-1,-1,-1,-1,-1,-2,-1,-2,-1},
-  {0,0,1,0,0,0,0,1,0,1,1,0,1,1,1,0,1,1},
-  {0,0,0,1,0,0,0,0,0,0,-1,0,0,-1,-1,-1,-1,-1},
-  {0,0,0,0,1,0,0,0,0,0,1,1,0,1,1,2,2,1},
-  {0,0,0,0,0,1,0,0,0,0,0,0,-1,1,0,1,1,0},
-  {0,0,0,0,0,0,1,1,0,0,0,0,1,0,1,0,0,1},
-  {0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1}};
-  for(int i=0;i<17;i++)for(int j=0;j<18;j++){
+  const int J[8]={0,1,2,3,4,5,7,10};
+  const int Y[8][22]={
+  {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,-1,-1,0,-1},
+  {0,1,0,0,0,0,0,0,-1,-1,0,0,0,0,-1,0,0,-1,0,0,-1,-1},
+  {0,0,1,0,0,0,-1,0,-1,-1,0,0,-1,-1,-1,-1,-1,-2,-2,-2,-1,-2},
+  {0,0,0,1,0,0,1,0,1,0,0,-1,0,0,0,0,0,0,1,0,0,1},
+  {0,0,0,0,1,0,0,0,0,1,0,1,1,0,1,1,1,1,0,1,1,1},
+  {0,0,0,0,0,1,1,0,1,1,0,0,0,1,1,1,0,1,1,1,1,1},
+  {0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1},
+  {0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1}};
+  for(int i=0;i<26;i++)for(int j=0;j<22;j++){
     assert(M[i][j]=='0'||M[i][j]=='1');
     int x=0; for(int k=0;k<8;k++)x+=(M[i][J[k]]-'0')*Y[k][j];
     assert(x==M[i][j]-'0');
@@ -183,7 +192,16 @@ int main(int argc,char**argv){
   int shard=atoi(argv[2]), nshards=atoi(argv[3]);
   assert(nshards>0&&shard>=0&&shard<nshards);
   check_rank_factor();
-  auto a=orientation=="columns"?M:transpose(M);
+  // A full cap-six split has joint dimensions C+R<=20 over F2.
+  // C<=10: restrict all columns to these 17 rows.
+  // C>=11: R<=9; restrict all rows to these 18 columns and transpose.
+  vector<string>a;
+  if(orientation=="columns"){
+    for(int i:{1,2,3,4,5,6,7,9,11,12,14,15,16,17,18,19,20})a.push_back(M[i]);
+  }else{
+    auto t=transpose(M);
+    for(int j:{0,3,4,5,6,7,8,9,10,11,12,13,14,16,17,18,19,21})a.push_back(t[j]);
+  }
   int n=a.size(),m=a[0].size();
   vector<U>cs;
   for(int j=0;j<m;j++){
@@ -203,22 +221,31 @@ int main(int argc,char**argv){
       if(x==0)break;x=(x-1)&c;
     }
   }
-  uint64_t total=uint64_t(Q-1)*(Q-2)/6, ordinal=0, done=0;
-  // Every 2-plane has three nonzero vectors p<q<p^q. Check exactly one pair.
-  // Assign ordinal mod nshards, an exhaustive disjoint sharding.
-  for(int p=1;p<Q;p++)for(int q=p+1;q<Q;q++)if(q<(p^q)){
+  vector<pair<int,int>> extensions;
+  if(orientation=="columns"){
+    // Each 2-plane has exactly three nonzero vectors p<q<p^q.
+    // Every smaller quotient space is contained in some such plane.
+    for(int p=1;p<Q;p++)for(int q=p+1;q<Q;q++)if(q<(p^q))extensions.push_back({p,q});
+    assert(extensions.size()==uint64_t(Q-1)*(Q-2)/6 && extensions.size()==43435);
+  }else{
+    // Every quotient subspace of dimension zero or one in F2^10.
+    for(int p=0;p<Q;p++)extensions.push_back({p,0});
+    assert(extensions.size()==1024);
+  }
+  uint64_t total=extensions.size(),ordinal=0,done=0;
+  for(auto [p,q]:extensions){
     uint64_t id=ordinal++;
     if(id%uint64_t(nshards)!=uint64_t(shard))continue;
     opts.clear();
     for(int j=0;j<m;j++){
       Col c{cv[j],{},j,cs[j]};
-      for(int t=0;t<4;t++){
+      for(int t=0;t<(q?4:p?2:1);t++){
         int h=(t&1?p:0)^(t&2?q:0);
         for(V z:all[j][h])c.opts.push_back({V(z|(t<<8)),W.lift(z,h)});
       }
       opts.push_back(move(c));
     }
-    stable_sort(opts.begin(),opts.end(),[](auto&a,auto&b){return a.opts.size()<b.opts.size();});
+    sort(opts.begin(),opts.end(),[](auto&a,auto&b){return a.opts.size()<b.opts.size();});
     cache.clear();cache.resize(m);chosen.resize(m);
     if(dfs(0,Basis{},Basis{},Tri{},Tri{})){
       cerr<<"MODULAR SPLIT "<<orientation<<" plane "<<p<<","<<q<<" ordinal "<<id<<" states "<<states<<"\n";
@@ -239,6 +266,6 @@ int main(int argc,char**argv){
   assert(ordinal==total);
   uint64_t expected=total/uint64_t(nshards)+(uint64_t(shard)<total%uint64_t(nshards));
   assert(done==expected);
-  cout<<"PASS "<<orientation<<" shard "<<shard<<"/"<<nshards<<" checked "<<done<<" of "<<total<<" planes; "<<states<<" states\n";
+  cout<<"PASS "<<orientation<<" shard "<<shard<<"/"<<nshards<<" checked "<<done<<" of "<<total<<" extensions; "<<states<<" states\n";
   return 0;
 }

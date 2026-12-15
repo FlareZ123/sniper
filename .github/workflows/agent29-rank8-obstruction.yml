@@ -1,4 +1,4 @@
-name: Agent29 rank-eight literal support obstruction
+name: Agent29 rank-eight projected support obstruction
 on:
   push:
     branches:
@@ -9,13 +9,12 @@ on:
 permissions:
   contents: read
 jobs:
-  exclude:
+  column-planes:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        orientation: [columns, rows]
         shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v4
@@ -26,5 +25,19 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Compile exact binary and ternary rank search
         run: g++ -O3 -std=c++17 problems/equal-rank-support-partitions/sims/rank8_obstruction29.cpp -o "$RUNNER_TEMP/rank8"
-      - name: Exhaust one disjoint quotient-plane shard
-        run: '"$RUNNER_TEMP/rank8" ${{ matrix.orientation }} ${{ matrix.shard }} 8'
+      - name: Exhaust a disjoint quotient-plane shard
+        run: '"$RUNNER_TEMP/rank8" columns ${{ matrix.shard }} 8'
+  row-lines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/equal-rank-support-partitions/sims/rank8_obstruction29.cpp
+          sparse-checkout-cone-mode: false
+      - name: Compile exact binary and ternary rank search
+        run: g++ -O3 -std=c++17 problems/equal-rank-support-partitions/sims/rank8_obstruction29.cpp -o "$RUNNER_TEMP/rank8"
+      - name: Exhaust every quotient line including zero
+        run: '"$RUNNER_TEMP/rank8" rows 0 1'
