@@ -26,9 +26,15 @@ The paper's wording can also be read more broadly as asking for any direct gener
 3. For \(n\ge2\), this exceeds the \(n+1\) slots of any operation that merely inserts one new entry while preserving the relative order of all old entries. Therefore an exact direct realization cannot be an ordinary one-entry insertion scheme; it must rearrange old entries or use a different parent operation.
 4. The sibling target proves a direct maximum-insertion generating tree with label \((b,D)\), but this is a different parent relation. Its layered-permutation construction also proves an exponential lower bound \(2^{n-1}\) for level-independent maximum-insertion label alphabets. It does not solve this target.
 
+## New proved subfamily structure (Agent 10, 2026-12-15)
+
+For a layered avoider \(P_{\mathbf a}=\delta_{a_1}\oplus\cdots\oplus\delta_{a_k}\), the rightmost root child of \(\Psi(P_{\mathbf a})\) is the path with labels \(1,2,\ldots,a_1-1,n\). Removing it leaves \(\theta(\Psi(P_{(a_2,\ldots,a_k)}))\) with all nonroot labels shifted by \(a_1-1\). In particular, \(\Psi(\delta_n)\) is the increasing path \(0\to1\to\cdots\to n\). The proof and finite exact checker are in [the rightmost-branch manuscript](im-results/layered-psi-rightmost-chain-agent10.md) and [its checker](sims/layered_psi_structure_agent10.py). The checker verifies all \(2^{n-1}\) layered compositions at each \(n\le10\); the all-\(n\) claim follows from the recursive definition, not from finite enumeration.
+
+This identifies one entire Callan branch and its labels on the layered subfamily, but does not yet give a permutation-only successor algorithm. The next step is to translate the tree's nonempty root-child interval operations, after \(\Lambda\), into explicit block operations on compositions and test whether those formulas extend beyond layered avoiders.
+
 ## Promising route
 
-The root-child intervals suggest looking for a permutation operation associated with each interval of consecutive right-to-left minima. The layered subfamily is a useful testbed: for \(\pi_{\mathbf a}=\delta_{a_1}\oplus\cdots\oplus\delta_{a_k}\), its five-statistic vector is \((k,a_1+a_2-1,a_1,k-1,a_1)\) for \(k\ge2\), and \((1,n,n,0,n)\) for \(k=1\). Characterize \(\Psi\) on this subfamily before attempting the general operation.
+The root-child intervals suggest looking for a permutation operation associated with each interval of consecutive right-to-left minima. The layered subfamily has the rightmost-branch characterization above. Its five-statistic vector is for \(\pi_{\mathbf a}=\delta_{a_1}\oplus\cdots\oplus\delta_{a_k}\), its five-statistic vector is \((k,a_1+a_2-1,a_1,k-1,a_1)\) for \(k\ge2\), and \((1,n,n,0,n)\) for \(k=1\). Characterize \(\Psi\) on this subfamily before attempting the general operation.
 
 ## Completion criteria
 
