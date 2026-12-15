@@ -117,4 +117,73 @@ theorem level_mod_125 (a b D : Nat)
   rw [hlevel] at h
   omega
 
+theorem A_mod_13 (n : Nat) :
+    A n % 13 = 1 ∨ A n % 13 = 2 ∨ A n % 13 = 3 ∨
+    A n % 13 = 5 ∨ A n % 13 = 6 ∨ A n % 13 = 11 ∨ A n % 13 = 12 := by
+  have hlt : n % 13 < 13 := Nat.mod_lt _ (by decide)
+  have hcases : n % 13 = 0 ∨ n % 13 = 1 ∨ n % 13 = 2 ∨
+      n % 13 = 3 ∨ n % 13 = 4 ∨ n % 13 = 5 ∨ n % 13 = 6 ∨
+      n % 13 = 7 ∨ n % 13 = 8 ∨ n % 13 = 9 ∨ n % 13 = 10 ∨
+      n % 13 = 11 ∨ n % 13 = 12 := by omega
+  rcases hcases with h | h | h | h | h | h | h | h | h | h | h | h | h <;>
+    simp [A, Nat.add_mod, Nat.mul_mod, Nat.pow_mod, h]
+
+theorem A_pair_mod_13 (a b : Nat)
+    (h : (A a * A a + A b * A b) % 13 = 2) :
+    (A a % 13 = 1 ∨ A a % 13 = 12) ∧
+    (A b % 13 = 1 ∨ A b % 13 = 12) := by
+  have ha := A_mod_13 a
+  have hb := A_mod_13 b
+  have hsum : ((A a % 13) * (A a % 13) % 13 +
+      (A b % 13) * (A b % 13) % 13) % 13 = 2 := by
+    simpa [Nat.add_mod, Nat.mul_mod] using h
+  rcases ha with ha | ha | ha | ha | ha | ha | ha
+  all_goals rcases hb with hb | hb | hb | hb | hb | hb | hb
+  all_goals
+    simp [ha, hb] at hsum
+    simp [ha, hb]
+
+theorem represented_pair_mod_13 (a b D : Nat)
+    (hlevel : A a * A a + A b * A b = 24*D+2)
+    (hD : 13 ∣ D) :
+    (A a % 13 = 1 ∨ A a % 13 = 12) ∧
+    (A b % 13 = 1 ∨ A b % 13 = 12) := by
+  apply A_pair_mod_13
+  rw [hlevel]
+  have hDmod : D % 13 = 0 := (Nat.dvd_iff_mod_eq_zero).mp hD
+  omega
+
+theorem A_mod_7 (n : Nat) :
+    A n % 7 = 1 \/ A n % 7 = 4 \/ A n % 7 = 5 \/ A n % 7 = 6 := by
+  have hlt : n % 7 < 7 := Nat.mod_lt _ (by decide)
+  have hcases : n % 7 = 0 \/ n % 7 = 1 \/ n % 7 = 2 \/
+      n % 7 = 3 \/ n % 7 = 4 \/ n % 7 = 5 \/ n % 7 = 6 := by omega
+  rcases hcases with h | h | h | h | h | h | h <;>
+    simp [A, Nat.add_mod, Nat.mul_mod, Nat.pow_mod, h]
+
+theorem A_pair_mod_7 (a b : Nat)
+    (h : (A a * A a + A b * A b) % 7 = 2) :
+    (A a % 7 = 1 \/ A a % 7 = 6) /\
+    (A b % 7 = 1 \/ A b % 7 = 6) := by
+  have ha := A_mod_7 a
+  have hb := A_mod_7 b
+  have hsum : ((A a % 7) * (A a % 7) % 7 +
+      (A b % 7) * (A b % 7) % 7) % 7 = 2 := by
+    simpa [Nat.add_mod, Nat.mul_mod] using h
+  rcases ha with ha | ha | ha | ha
+  all_goals rcases hb with hb | hb | hb | hb
+  all_goals
+    simp [ha, hb] at hsum
+    simp [ha, hb]
+
+theorem represented_pair_mod_7 (a b D : Nat)
+    (hlevel : A a * A a + A b * A b = 24*D+2)
+    (hD : 7 ∣ D) :
+    (A a % 7 = 1 \/ A a % 7 = 6) /\
+    (A b % 7 = 1 \/ A b % 7 = 6) := by
+  apply A_pair_mod_7
+  rw [hlevel]
+  have hDmod : D % 7 = 0 := (Nat.dvd_iff_mod_eq_zero).mp hD
+  omega
+
 end AwanFiveAdic

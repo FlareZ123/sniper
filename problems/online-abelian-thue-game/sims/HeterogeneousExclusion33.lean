@@ -117,3 +117,23 @@ theorem localSurvives_relabel (safe : List Nat → Prop) (f : Nat → Nat)
             simpa [map_insertAt, hfc] using hnext
           exact (ih (insertAt w g c) P).mpr hnext'
 
+
+
+def allCutsBlocked (excluded : Nat → Nat → Bool) (cuts : List (List Option)) : Prop :=
+  ∀ options, options ∈ cuts → obstructed excluded options
+
+def allCutsUnrepairable (excluded : Nat → Nat → Bool) (cuts : List (List Option)) : Prop :=
+  ∀ options, options ∈ cuts → ¬ repairable excluded options
+
+theorem allCutsBlocked_iff_unrepairable (excluded : Nat → Nat → Bool)
+    (cuts : List (List Option)) :
+    allCutsBlocked excluded cuts ↔ allCutsUnrepairable excluded cuts := by
+  constructor
+  · intro hb options hm hr
+    exact (repairable_iff_not_obstructed excluded options).mp hr (hb options hm)
+  · intro hu options hm
+    apply Classical.byContradiction
+    intro hn
+    apply hu options hm
+    exact (repairable_iff_not_obstructed excluded options).mpr hn
+

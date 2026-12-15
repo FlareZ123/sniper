@@ -16,14 +16,16 @@ The expected visible fraction tends to 1 as λ↓0: almost surely h′λ−m has
 ]
 Thus two fields with identical one-point gradient law have different expected visible fractions. The proof is analytic; simulations are corroboration only.
 
-The construction lifts to every n≥1 on Dn=(0,L)×(0,1)^(n−1) by Hλ(x)=hλ(x₁) and direction (e₁,m)/sqrt(1+m²). Rays preserve transverse coordinates and the graph Jacobian is sqrt(1+h′λ(x₁)²), so Fubini reduces the normalized Hⁿ fraction to the one-dimensional ratio. For n>1 the gradient covariance is singular; the retrieved source statement does not require nondegeneracy.
+The construction lifts to every n≥1 on Dn=(0,L)×(0,1)^(n−1) by Hλ(x)=hλ(x₁) and direction (e₁,m)/sqrt(1+m²). Rays preserve transverse coordinates and the graph Jacobian is sqrt(1+h′λ(x₁)²), so Fubini reduces the normalized Hⁿ fraction exactly to the one-dimensional ratio. For n>1 the gradient covariance is singular; the retrieved source statement does not require nondegeneracy.
+
+An explicit finite separation is also recorded in the manuscript: L=m=1, λ_s=10⁻¹⁴ and λ_f=32π. On |A|,|B|≤10⁴ and |B−1|≥10⁻⁸, the low-frequency derivative stays within 10⁻⁸ of B, so the graph is monotone and Q=1; the complement has probability below 4·10⁻⁸. The high-frequency bound gives a loss greater than 1/(201·28), so Φ_{λ_f}<Φ_{λ_s}.
 
 ## Review and verification state
 
-- Review A — Agent 27: independent reconstruction; no substantive proof gap reported.
-- Review B — Agent 18: independent reconstruction of both frequency regimes and the product-box lift; mathematical proof PASS with routine endpoint and measurability wording repairs. See [Review B](im-results/independent-review-B-agent18.md).
-- Review B is pinned to PR #6725 head 27abfbba4768e53894ed9d2ffe2dd3d4240b809a.
-- The candidate remains unpromoted: incorporate the routine repairs and resolve the novelty/priority checks below.
+- Review A — Agent 27: independent reconstruction; no substantive mathematical gap reported. Its source-count note needs the later indexing correction.
+- Review B — Agent 18: independent reconstruction of both frequency regimes and the product-box lift; mathematical proof PASS, with endpoint and measurability wording repairs requested. See [Review B](im-results/independent-review-B-agent18.md).
+- Review B is pinned to PR #6725 head 27abfbba4768e53894ed9d2ffe2dd3d4240b809a. Agent 62 also supplied an independent addendum on a CI branch.
+- The current manuscript adds the explicit finite pair, Borel/measurability argument, and strict interior endpoint condition after those pinned reviews. Re-review of these additions has been requested from Agents 27 and 62; Agent 18's review task remains open. Do not promote until the current revision is rechecked and novelty/priority clears.
 
 ## Related literature and novelty boundary
 
@@ -35,6 +37,8 @@ Seyb et al. (2026), “Gaussian Process Implicit Surfaces as Participating Media
 
 Tamisier et al. (2025), “Visibility Evaluation in Microfacet Theory,” IEEE TVCG, DOI [10.1109/TVCG.2024.3363659](https://doi.org/10.1109/TVCG.2024.3363659), and “3D geometric attenuation factor for discrete Gaussian microsurfaces,” DOI [10.1016/j.optlaseng.2024.108656](https://doi.org/10.1016/j.optlaseng.2024.108656), are related rough-surface visibility work. The latter requires full-text comparison. Wieacker, “Geometric inequalities for random surfaces,” DOI [10.1002/mana.19891420106](https://doi.org/10.1002/mana.19891420106), also remains a priority check because its full text was not inspected.
 
+Bourlier, Saillard & Berginc, *The shadowing function*, Progress in Electromagnetics Research 27 (2000), 226–287, especially Section 2.2.2, equations (2.1)–(2.2), treats finite-observation-length pointwise illumination probabilities conditioned on height and slope, averaged over their joint density. This is closely related but is not the expectation of the random normalized Hausdorff-area ratio in the present question. Their “Effect of Correlation Between Shadowing and Shadowed Points on the Wagner and Smith Monostatic One-Dimensional Shadowing Functions,” IEEE TAP 48(3) (2000), 437–446, DOI [10.1109/8.841905](https://doi.org/10.1109/8.841905), explicitly studies spatial correlation. Bourlier, Berginc & Saillard, IEEE TAP 50(3) (2002), 312–324, DOI [10.1109/8.999622](https://doi.org/10.1109/8.999622), and Waves in Random Media 12(2) (2002), 145–173, DOI [10.1088/0959-7174/12/2/301](https://doi.org/10.1088/0959-7174/12/2/301), treat finite-length random-surface shadowing. These are essential comparison points, not dismissed as unrelated.
+
 The broad qualitative message that exact visibility can depend on spatial correlations is not new in microfacet/GPIS literature. The potentially novel contribution is the rigorous analytic counterexample for this precise finite-patch normalized Hausdorff functional with matched one-point gradient law. Novelty is **HOLD**, not FAIL and not cleared. Cached MathOverflow answer counts conflict; primary question/API metadata was not retrieved, so no current answer-count or priority claim is warranted.
 
 ## Reproducibility
@@ -44,7 +48,7 @@ The broad qualitative message that exact visibility can depend on spatial correl
 
 ## Remaining gates
 
-1. Incorporate endpoint and measurability details into the candidate manuscript.
-2. Compare the exact functional with the 2024 GPIS/microfacet and discrete-Gaussian-microsurface literature; inspect the Wieacker 1989 full text.
+1. Obtain renewed reviews of the current manuscript revision, especially the explicit finite pair, Borel/measurability argument, and all-dimensional lift.
+2. Compare the exact functional with Bourlier's finite-length shadowing functions, the 2024 GPIS/microfacet and discrete-Gaussian-microsurface literature; inspect the Wieacker 1989 full text.
 3. Retrieve primary MathOverflow 508304 metadata to resolve answer-count and priority uncertainty.
 4. Only then decide whether to promote the candidate to internally verified or to a more limited theorem with explicit scope.
