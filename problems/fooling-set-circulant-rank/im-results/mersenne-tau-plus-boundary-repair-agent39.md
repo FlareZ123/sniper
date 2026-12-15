@@ -31,11 +31,13 @@ At z=0 the shifts are A−2x and A−2y. If both vanish, x=y=A/2 and x+y=A. If e
 
 For a nonzero z-pair, exactly one zero shift is impossible by the same product argument: it forces L=0, x=u, and D=0 then forces A=u+beta∈{0,gamma,1,1+gamma}, contrary to 0<A<gamma<1.
 
-If both shifts are nonzero, reflect if necessary so beta=gamma and beta'=0. Then
-`D=A−2x+u−gamma`
-has reduced p-power denominator p^t>h, while hL is p-integral. Equation (5), `hL+nD=0`, forces p^t|n. Since 0≤n≤h<p^t, n=0. Hence L=0 and x=u. The second equation gives L'+D'=0, i.e. O'=0; because tau=− and beta'=0, this gives y=A. Combining with x+y=A from z=0 yields x=0 and u=0. Returning to z=0, the first equation (5) now has L=−c0 and D=A, so its integer n0 must be
+If both shifts are nonzero, reflect if necessary so beta=gamma and beta'=0, and write u'=1-u. From z=0 we have x+y=A. The two equations (5), after substituting y=A−x, become
+`(h−2n)x+nA+n lambda−n−u(h−n)=0`
+and
+`(h−2n)x+nA−n(1−u)=0`.
+Subtracting gives `n lambda=uh`. If u=1, then n=h/lambda>h because lambda<2/h<1, contradicting n≤h. If u=0, then n=0, and the first equation gives x=0, hence y=A. At z=0 the first shift is D=A and L=−c0, so (5) forces
 `n0=hc0/A=K(h−1)/2>h`,
-contrary to n0∈[0,h].
+contrary to n0∈[0,h]. This tau=− exclusion therefore needs no p-adic denominator argument.
 
 Thus the full boundary-mean branch (matching tau=+, opposite tau=+, and tau=−) is accounted for, with the tau=+ opposite-orientation arithmetic repaired. This does not certify the other sections or inherited A49/A62 lemmas.
 
