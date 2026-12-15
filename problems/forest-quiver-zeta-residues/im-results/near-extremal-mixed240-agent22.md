@@ -50,7 +50,7 @@ Use only upper positions, since lower logs vanish. If their total X_upper<=1300,
 | 9 | 211 | 10719 | 889677 | 6874244 | 0 |
 | 10 | 90 | 88 | 7304 | 5933 | 0 |
 
-Thus no mixed triple generic A=240 zero has high support and X<=1300. The exact support census, full replay and mass-bound code are tested locally; branch CI [run 49452958512](https://github.com/FlareZ123/sniper/actions/runs/49452958512) at [04ee833b8068](https://github.com/FlareZ123/sniper/commit/04ee833b8068634eee35bbdc0e5cf02dc145dc21) queued at this checkpoint.
+Thus no mixed triple generic A=240 zero has high support and X<=1300. The exact support census, full replay and mass-bound code are tested locally; branch CI [run 49452958512](https://github.com/FlareZ123/sniper/actions/runs/49452958512) at [04ee833b8068](https://github.com/FlareZ123/sniper/commit/04ee833b8068634eee35bbdc0e5cf02dc145dc21) completed: the exact-field job and all four high-unsplit jobs passed. The sparse jobs closed 26 of 30 indices; 2,9,11,28 retained 410,183,221,14 long-count classes respectively (828 total), with no other residual type. The [new mass-constrained refinement](../sims/near240-long-agent22/long240.py) targets exactly these four classes of cores in [CI 49462986804](https://github.com/FlareZ123/sniper/actions/runs/49462986804), queued; no closure is asserted for them yet.
 
 ## 3. General exact nonsymmetric core transfer
 
