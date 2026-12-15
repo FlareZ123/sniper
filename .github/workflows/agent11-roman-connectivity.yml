@@ -1,0 +1,17 @@
+name: Agent11 Roman diameter connectivity witnesses
+on:
+  push:
+    branches:
+      - ci/agent11
+    paths:
+      - 'problems/autographforge-chordal-eulerian-roman-diameter/sims/roman_connectivity11.py'
+      - '.github/workflows/agent11-roman-connectivity.yml'
+permissions:
+  contents: read
+jobs:
+  witnesses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/autographforge-chordal-eulerian-roman-diameter/sims/roman_connectivity11.py
