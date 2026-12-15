@@ -33,7 +33,7 @@ assert sp.expand(4*u+2*v-2*m)==0
 U,M=sp.symbols('U M', integer=True)
 V=M-2*U
 assert sp.expand((4*U**2+4*U*V-2*M)/2+1-(2*U*(M-U)-M+1))==0
-assert sp.factor(2*U*(M-U)-2*(M-1))==2*(M-U-1)*(U-1)
+assert sp.expand(2*U*(M-U)-2*(M-1)-2*(M-U-1)*(U-1))==0
 # For an odd-degree budget d, nonfixed orbits consume at least 4 units of norm degree.
 # m_j+1 <= 2^m_j and sum m_j<=d: direct small partitions as regression.
 def parts(n,k=1):
