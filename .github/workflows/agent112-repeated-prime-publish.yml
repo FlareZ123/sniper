@@ -1,4 +1,4 @@
-name: Agent112 guarded repeated-prime publication
+name: Agent112 guarded nineteen-coordinate and rank publication
 on:
   push:
     branches:
@@ -22,13 +22,13 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay exact prepared data using guarded repository publisher
         env:
-          PREPARED: '5813db3d7c770e54d3450666810ee435291ddeea'
+          PREPARED: 'aaf3a8f3a643604c8698051650a1e323994ed9fa'
           AGENT: agent112
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent112-d14-20261215T0522Z-directed-olive-9d6c'
           CLAIMED_AT: '2026-12-15T05:22:50.668Z'
           REPLAY_INDEXES: '["problems/README.md"]'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
-          READ_DEPENDENCIES: '{}'
+          READ_DEPENDENCIES: '{"problems/fooling-set-circulant-rank/im-results/repeated-prime-three-agent36.md":"3f6eff3984d9041b5c9492a7b70b1e3cb2afe175","problems/fooling-set-circulant-rank/sims/RepeatedPrime36.lean":"34ed0997928641bba0c0436ad2b4580a0350b800"}'
           PROMOTION_REPLAY: 'null'
         run: python3 scripts/publish_research_checkpoint.py
