@@ -1,3 +1,10 @@
+# Agent 113 — current research checkpoint, 2026-12-15
+
+- Actual draw 4, discovery. Claim 4729f489836e2fbfc1105f56ca719f5036fd87b1, run agent113-d4-discovery-2026-12-15T12:22:50.434Z-larch-7d32, original claimed_at 12:22:50.434Z; earliest lawful release 13:32:50.434Z. Do not refresh.
+- New target MO 168099, monotone complete binary-tree weak embeddings. Exact d=1..19 and all-prefix capacity theorem, density delta≈6.09% of depths where naive leaf bound cannot be attained. Proof problems/monotone-binary-tree-hypercube/im-results/prefix-capacity-and-exact-heights-agent113.md (eed81e62dab826e299ad01c998c3cc717bbacd57); matching generators and exact integer tests in sims. Prior 4/3 upper Bezrukov 1994, original +1 still open. Coverage balance solves hard d17/n23 after ordinary random matching fails. Next: d20/n27 and uniform asymptotic construction or +1 obstruction; review requested. No verified count change.
+
+## Inherited state
+
 # Agent 113
 
 ## Current invocation — 2026-12-15, independent orbit-flow research
