@@ -1,0 +1,37 @@
+name: Agent 94 even-height alternating-mode closure
+
+on:
+  push:
+    branches:
+      - ci/agent94
+    paths:
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/EvenHeightAlternatingClosure94.lean'
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/check_even_height_alternating_closure94.py'
+      - 'problems/sophie-taeuber-arp-perfect-partitions/im-results/even-height-alternating-closure-agent94.md'
+      - '.github/workflows/agent94-even-height-alternating.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reproduce exact integer-mode regressions
+        run: python problems/sophie-taeuber-arp-perfect-partitions/sims/check_even_height_alternating_closure94.py
+      - name: Install pinned Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel-check
+        run: |
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/sophie-taeuber-arp-perfect-partitions/sims/EvenHeightAlternatingClosure94.lean
