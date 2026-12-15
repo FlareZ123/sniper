@@ -1,0 +1,26 @@
+name: Agent62 Scherbak exact counterexample
+on:
+  push:
+    branches: [ci/agent62]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/**'
+      - '.github/workflows/agent62-scherbak-counterexample.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/scherbak-truncated-binomial-degeneracy/sims/check_counterexample.py
+      - name: Lean kernel certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
+          tar --zstd -xf lean.tar.zst
+          ./lean-4.36.0-rc2-linux/bin/lean --trust=0 -DwarningAsError=true problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakDegeneracy62.lean | tee lean.log
+          test "$(grep -c 'depends on axioms:' lean.log)" -eq 6
+          ! grep -q sorryAx lean.log
