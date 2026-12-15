@@ -34,7 +34,7 @@ def divisor_strip_count(m):
     for v in range(1, isqrt(M - 1) + 1, 2):
         N = M - v * v
         for a, b in divisors(N):
-            if not (a & 1 and b & 1) or a == b:
+            if a == b:
                 continue
             first = a <= 2 * v and 2 * v + a < 2 * b
             second = (
@@ -43,6 +43,24 @@ def divisor_strip_count(m):
                 and b < 2 * a + 2 * v
             )
             total += first + second
+    return total
+
+
+def single_divisor_shell_count(m):
+    """Count the same parity using all divisors and quadratic M-windows."""
+    M = 1 << m
+    total = 0
+    for v in range(1, isqrt(M - 1) + 1, 2):
+        N = M - v * v
+        for small, large in divisors(N):
+            for a in {small, large}:
+                first = a <= 2 * v and 2 * M > 2 * v * v + 2 * a * v + a * a
+                second = (
+                    v * v + 2 * a * v < M
+                    and v * v + 2 * a * a <= M + 2 * a * v
+                    and M < v * v + 2 * a * v + 2 * a * a
+                )
+                total += first + second
     return total
 
 
@@ -72,9 +90,11 @@ def main():
     for m in range(3, 23):
         literal = literal_signed_count(m)
         reduced = divisor_strip_count(m)
+        shell = single_divisor_shell_count(m)
         assert literal % 2 == reduced % 2, (m, literal, reduced)
-        print(f"m={m:2d}: signed={literal}, strips={reduced}, parity={literal % 2}")
-    print("All local and full-cone parity checks passed.")
+        assert reduced % 2 == shell % 2, (m, reduced, shell)
+        print(f"m={m:2d}: signed={literal}, strips={reduced}, shells={shell}, parity={literal % 2}")
+    print("All local, divisor-strip, and single-divisor shell checks passed.")
 
 
 if __name__ == "__main__":
