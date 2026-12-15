@@ -1,0 +1,9 @@
+'HampHigh85.scalar_image_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HampHigh85.scalar_loss_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HampHigh85.all_drop_bound' depends on axioms: [propext, Quot.sound]
+'HampHigh85.rank_five_incidence_bound' depends on axioms: [propext, Quot.sound]
+'HampHigh85.witness185' depends on axioms: [propext]
+'HampHigh85.witness465' depends on axioms: [propext]
+'HampHigh85.witness161' depends on axioms: [propext]
+'HampHigh85.witness425' depends on axioms: [propext]
+'HampHigh85.bin_arithmetic' does not depend on any axioms
