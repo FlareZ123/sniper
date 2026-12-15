@@ -1,0 +1,14 @@
+name: Agent90 shadow cover regression
+on:
+  push:
+    branches: ['ci/agent90']
+    paths:
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/shadow_cover_agent90.js'
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/monotone_weighted_multiplicity_agent90.js'
+      - '.github/workflows/agent90-shadow-cover.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node problems/metric-dimension-cyclomatic-fpt/sims/shadow_cover_agent90.js
