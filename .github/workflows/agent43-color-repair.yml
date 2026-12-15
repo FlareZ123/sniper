@@ -1,0 +1,18 @@
+name: Agent 43 exact color repair
+on:
+  push:
+    branches:
+      - ci/agent43
+    paths:
+      - 'problems/archdeacon-rotation-systems/sims/ArchdeaconColorRepair43.py'
+      - '.github/workflows/agent43-color-repair.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exhaust signed and colored local parity identities
+        run: python3 problems/archdeacon-rotation-systems/sims/ArchdeaconColorRepair43.py
