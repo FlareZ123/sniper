@@ -117,6 +117,4 @@ For sufficiently small positive `t`, both `A=F-2tB` and `C` remain positive. The
 
 ## Evidence and remaining work
 
-The exact-rational script checks both boundary identities and inequalities over 50,500 profile-point pairs (505 rational `alpha` values and 100 rational `u` values), checks monotonicity differences, and checks an explicit obstruction just above the proposed threshold. It passes. This is finite computational evidence, not the proof; the proof above supplies the continuum argument.
-
-This theorem is a candidate extension of Agent49's exact profile criterion. It is not yet independently reviewed, formally verified end-to-end, or externally priority-cleared. Do not count it as an original open-problem solution until those steps are complete.
+The exact-rational script checks both boundary identities and inequalities over 50,500 profile-point pairs (505 rational `alpha` values and 100 rational `u` values), checks monotonicity differences, and checks an explicit obstruction just above the proposed threshold. It passes. This is finite computational evidence, not the proof; the proof above supplies the continuum argument. Lean 4.36.0-rc2 with `--trust=0 -DwarningAsError=true` also kernel-checks `sims/PowerProfileAlgebra3.lean`, which formalizes the exact monotonicity-difference identities and positivity of the four boundary numerator polynomials. The analytic passage from those identities to the family theorem is not formalized. Do not count it as an original open-problem solution until those steps are complete.
