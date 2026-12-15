@@ -1,0 +1,51 @@
+name: Agent146 exact unstabilized Hodge profiles
+on:
+  push:
+    branches:
+      - ci/agent146
+    paths:
+      - 'problems/simplicial-hodge-torsion/sims/UnstabilizedFano146.lean'
+      - 'problems/simplicial-hodge-torsion/sims/unstabilized_fano146.py'
+      - 'problems/simplicial-hodge-torsion/sims/TernaryUnits146.lean'
+      - 'problems/simplicial-hodge-torsion/sims/unstabilized_allprime146.py'
+      - '.github/workflows/agent146-unstabilized.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/simplicial-hodge-torsion/sims
+      - name: Exact Fano and all-prime tests
+        run: |
+          echo "Head: $(git rev-parse HEAD)"
+          test "$(git hash-object problems/simplicial-hodge-torsion/sims/unstabilized_fano146.py)" = 7c4dd1055b29d087c56a0832b105c06f20ba4f8d
+          python3 problems/simplicial-hodge-torsion/sims/unstabilized_fano146.py
+          test "$(git hash-object problems/simplicial-hodge-torsion/sims/unstabilized_allprime146.py)" = 76472c67f044dc90ca2ce767a1933937a6a93feb
+          python3 problems/simplicial-hodge-torsion/sims/unstabilized_allprime146.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel checks
+        run: |
+          set -o pipefail
+          lean --version
+          test "$(git hash-object problems/simplicial-hodge-torsion/sims/UnstabilizedFano146.lean)" = d7c75993bf792ce6e549c0bd2c67b30c1d0b0382
+          lean --trust=0 -DwarningAsError=true problems/simplicial-hodge-torsion/sims/UnstabilizedFano146.lean | tee "$RUNNER_TEMP/$(basename problems/simplicial-hodge-torsion/sims/UnstabilizedFano146.lean).txt"
+          test "$(grep -c "^'$(basename problems/simplicial-hodge-torsion/sims/UnstabilizedFano146.lean .lean)\." "$RUNNER_TEMP/$(basename problems/simplicial-hodge-torsion/sims/UnstabilizedFano146.lean).txt")" -eq 6
+          ! grep -Eq 'sorryAx|Lean\.ofReduceBool|Lean\.ofReduceNat|native_decide' "$RUNNER_TEMP/$(basename problems/simplicial-hodge-torsion/sims/UnstabilizedFano146.lean).txt"
+          test "$(git hash-object problems/simplicial-hodge-torsion/sims/TernaryUnits146.lean)" = 82a08a269225ed9f788ecae431a8014553443f30
+          lean --trust=0 -DwarningAsError=true problems/simplicial-hodge-torsion/sims/TernaryUnits146.lean | tee "$RUNNER_TEMP/$(basename problems/simplicial-hodge-torsion/sims/TernaryUnits146.lean).txt"
+          test "$(grep -c "^'$(basename problems/simplicial-hodge-torsion/sims/TernaryUnits146.lean .lean)\." "$RUNNER_TEMP/$(basename problems/simplicial-hodge-torsion/sims/TernaryUnits146.lean).txt")" -eq 6
+          ! grep -Eq 'sorryAx|Lean\.ofReduceBool|Lean\.ofReduceNat|native_decide' "$RUNNER_TEMP/$(basename problems/simplicial-hodge-torsion/sims/TernaryUnits146.lean).txt"
