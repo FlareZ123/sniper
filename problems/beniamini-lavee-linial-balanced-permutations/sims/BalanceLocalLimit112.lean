@@ -37,21 +37,24 @@ theorem lattice_inverse (m x0 x1 x2 x3 x4 : Int) :
 
 theorem lattice_primitive : (1:Int)-0=1 := by decide
 
+-- Integer identities after clearing the common denominator 90.
+-- Covariance entries (4/45, -1/90, -7/90, 1/45) become (8,-1,-7,2).
 theorem bernstein_covariance_eigenvectors :
-    let a : Rat := 4/45
-    let b : Rat := -1/90
-    let c : Rat := -7/90
-    let d : Rat := 1/45
-    a-c=1/6 ∧ a-2*b+c=1/30 ∧ 2*b-2*d = -2/30 ∧
+    let a : Int := 8
+    let b : Int := -1
+    let c : Int := -7
+    let d : Int := 2
+    a-c=15 ∧ a-2*b+c=3 ∧ 2*b-2*d = -6 ∧
       a+b+c=0 ∧ 2*b+d=0 := by decide
 
+-- Cross-multiplication of the three exact rational products.
 theorem gaussian_covariance_eigenvalues :
-    ((3:Rat)/16)*(1/6)*(1/6)=1/192 ∧
-    ((3:Rat)/16)*(1/6)*(1/30)=1/960 ∧
-    ((3:Rat)/16)*(1/30)*(1/30)=1/4800 := by decide
+    (3:Int)*192 = 16*6*6 ∧
+    (3:Int)*960 = 16*6*30 ∧
+    (3:Int)*4800 = 16*30*30 := by decide
 
 theorem gaussian_determinant :
-    (1:Rat)/192/960/960/4800 = 1/(921600*921600) := by decide
+    (192:Int)*960*960*4800 = 921600*921600 := by decide
 
 theorem parity_row_kernel (a : Int) :
     (2*a-3*a*a)-(1-2*a)+(1-4*a+3*a*a)=0 := by omega
