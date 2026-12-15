@@ -1,0 +1,45 @@
+name: Agent71 quartile-nine forced-hub capture
+on:
+  push:
+    branches: ['ci/agent71']
+    paths:
+      - '.github/workflows/agent71-hub-capture.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/wowii-389a-degree-quartile-2domination/formal/HubCapture71.lean'
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/check_hub_capture71.py'
+      - 'problems/wowii-389a-degree-quartile-2domination/im-results/forced-hub-capture-agent71.md'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/wowii-389a-degree-quartile-2domination/formal/HubCapture71.lean
+            problems/wowii-389a-degree-quartile-2domination/sims/check_hub_capture71.py
+            problems/wowii-389a-degree-quartile-2domination/im-results/forced-hub-capture-agent71.md
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Replay exact rational and literal graph certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '1a8f887dee807dc2b1c79641cbb39125d3da6eb53af333fa06b8cb3de575f39b  problems/wowii-389a-degree-quartile-2domination/sims/check_hub_capture71.py' | sha256sum -c
+          echo '5536b28819559a2ca9957989975df1c92e1180a605f02aca7206afabd09debbd  problems/wowii-389a-degree-quartile-2domination/im-results/forced-hub-capture-agent71.md' | sha256sum -c
+          python3 problems/wowii-389a-degree-quartile-2domination/sims/check_hub_capture71.py
+      - name: Strict Lean elaboration and named axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '09113fc0dc1448ee3a3f286bbc143676fc9b485a7f30a625a7325ddf05650949  problems/wowii-389a-degree-quartile-2domination/formal/HubCapture71.lean' | sha256sum -c
+          work="$(mktemp -d)"
+          cp problems/wowii-389a-degree-quartile-2domination/formal/HubCapture71.lean "$work/"
+          cd "$work"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o HubCapture71.olean HubCapture71.lean | tee axioms.txt
+          python3 -c 'import re; t=open("axioms.txt").read(); a=re.findall(r"depends on axioms: \[([^\]]*)\]",t); n=t.count("does not depend on any axioms"); assert len(a)+n==12; assert all(set(s.split(", ")) <= {"propext","Classical.choice","Quot.sound"} for s in a); print("AXIOM AUDIT PASS")'
+          LEAN_PATH="$PWD" leanchecker --verbose HubCapture71
