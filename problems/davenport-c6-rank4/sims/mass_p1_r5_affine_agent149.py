@@ -54,7 +54,7 @@ def pf(n):
 
 
 def vmax(V):
-    return max(abs(int(x)) for x in V.flat)
+    return max((abs(int(x)) for x in V.flat),default=0)
 
 
 def initspace(ms,p):
@@ -107,7 +107,7 @@ def forbidden(ds,cap,V,D,p):
                 bad.append(vs[j]+vs[l])
     if p:
         bad=[x%p for x in bad]
-    return any(not np.any(x) for x in bad) or len({tuple(x) for x in V})<3
+    return any(not np.any(x) for x in bad) or len({tuple(x) for x in V})<(3 if sum(sum(d[6]) for d in ds) in (5,6) else 2)
 
 
 def best_dual(E,ds,g,cap,sole,V,D,p=0,cmax=2):
@@ -254,7 +254,7 @@ class ClauseSet:
                     inv=pow(next(x for x in v if x),-1,p)
                     v=tuple(x*inv%p for x in v)
             else:
-                # For R=5,6 and C<=4, original coefficients/constant
+                # For R>=5 and C<=4, original coefficients/constant
                 # are bounded by 9: primitive reduction cannot lose a prime >=11.
                 assert not pf(gcd(*v))
                 v=primitive(v)
@@ -332,9 +332,41 @@ def learn_clause(E,ans):
     return forms,rhs
 
 
+def merge_equal(ds,V):
+    """At a fixed affine point, pool equal labels within one marked type."""
+    out=[]
+    rows=[]
+    pos=0
+    for d in ds:
+        groups={}
+        for m,v in zip(d[6],V[pos:pos+len(d[6])]):
+            key=tuple(v)
+            groups[key]=groups.get(key,0)+m
+        pos+=len(d[6])
+        out.append((*d[:6],tuple(groups.values())))
+        rows.extend(groups)
+    return tuple(out),np.array(rows,dtype=np.int64)
+
+
+def merged_point(E,ds,g,cap,sole,V,D,p,cmax):
+    if V.shape[1]!=1:
+        return None
+    dm,W=merge_equal(ds,V)
+    if len(W)==len(V):
+        return None
+    ans=best_dual(E,dm,g,cap,sole,W,D,p,cmax)
+    if ans is not None:
+        assert not ans[0]
+    return ans
+
+
+def pool_size(spec):
+    return (sum(spec[0])-6)//2 if spec[3] is None else 0
+
+
 def solve(E,ds,g,cap,sole,p=0,cmax=3,limit=100000,seed=()):
     ms=tuple(m for d in ds for m in d[6])
-    assert sum(ms) in (5,6)
+    assert 5<=sum(ms)<=11
     assert not p or (11<=p<2**30 and pf(p)=={p})
     V,D=initspace(ms,p)
     ex=set()
@@ -368,6 +400,19 @@ def solve(E,ds,g,cap,sole,p=0,cmax=3,limit=100000,seed=()):
         chosen=clauses.choose(V,D)
         if chosen is None:
             ans=best_dual(E,ds,g,cap,sole,V,D,p,min(cmax,2))
+            if ans is None and V.shape[1]==1:
+                merged=merged_point(E,ds,g,cap,sole,V,D,p,cmax)
+                if merged is not None:
+                    _,eqs,ix,rhs,spec,Q=merged
+                    if not p:
+                        ex.update(pf(rhs))
+                        for i in ix:
+                            if i:
+                                for v in eqs[i]:
+                                    ex.update(pf(gcd(*v.tolist())))
+                    stats['merged_point']+=1
+                    stats['maxpool']=max(stats['maxpool'],pool_size(spec))
+                    return
             for C in range(3,cmax+1):
                 if ans is None:
                     ans=best_dual(E,ds,g,cap,sole,V,D,p,C)
@@ -376,6 +421,7 @@ def solve(E,ds,g,cap,sole,p=0,cmax=3,limit=100000,seed=()):
                 stats['unresolved']+=1
                 return
             forms,rhs=learn_clause(E,ans)
+            stats['maxpool']=max(stats['maxpool'],pool_size(ans[4]))
             assert clauses.add(forms,rhs),(forms,rhs)
             stats['learned']+=1
             if not p:
@@ -404,12 +450,122 @@ def solve(E,ds,g,cap,sole,p=0,cmax=3,limit=100000,seed=()):
 
 def all_cases(shape,groups,R=5):
     E=ES[shape]
-    cases=[c for c in gen(E,R) if sum(len(d[6]) for d in c[0])>=3]
+    cases=[c for c in gen(E,R) if sum(len(d[6]) for d in c[0])>=(3 if R in (5,6) else 2)]
     if R==5:
         assert len(cases)==(54,40,158,80)[shape]
         assert sum(sum(len(d[6]) for d in c[0])==3 for c in cases)==(34,25,98,50)[shape]
         assert not any(c[3] for c in cases)
+    if R==6:
+        assert len(cases)==(63,47,187,94)[shape]
+        assert sum(sum(len(d[6]) for d in c[0])==3 for c in cases)==(28,21,84,42)[shape]
+        assert sum(sum(len(d[6]) for d in c[0])==4 for c in cases)==(28,21,84,42)[shape]
     return [(i,c) for i,c in enumerate(cases) if sum(len(d[6]) for d in c[0])==groups]
+
+
+def finite_fields(E,ds,g,cap,sole,p,cmax,clauses,limit,max_assignments=3000000):
+    """Exhaustive finite field replay, filtering by necessary global clauses.
+
+    Canonicalize only interchangeable same-type, equal-multiplicity groups.
+    Every remaining point gets an exact Fourier dual or is reported unresolved.
+    New modular duals give globally necessary clauses for other field points.
+    """
+    ms=tuple(m for d in ds for m in d[6])
+    k=len(ms)
+    R=sum(ms)
+    assert 11<=p<2**30 and pf(p)=={p}
+    if p**(k-1)>max_assignments:
+        b,s,_,_=solve(E,ds,g,cap,sole,p=p,cmax=cmax,limit=limit,seed=clauses)
+        return b,dict(s)
+    cfs=[]
+    for forms,rhs in clauses:
+        if rhs%p:
+            assert all(not pf(gcd(*v)) for v in forms)
+            fs=tuple(sorted(set(tuple(x%p for x in v) for v in forms)))
+            if any(not any(v) for v in fs):
+                continue
+            cfs.append(np.array(fs,dtype=np.int64).reshape(-1,k+1))
+    cfs.sort(key=len)
+    offsets=[]
+    pos=0
+    for d in ds:
+        offsets.append(tuple(range(pos,pos+len(d[6]))))
+        pos+=len(d[6])
+    stats=Counter()
+    bad=[]
+    chunksize=40000
+    for start in range(0,p**(k-1),chunksize):
+        vals=np.arange(start,min(start+chunksize,p**(k-1)),dtype=np.int64)
+        xs=[]
+        for j in range(k-1):
+            xs.append(vals%p)
+            vals//=p
+        X=np.column_stack(xs)
+        last=((R-6-X@np.array(ms[:-1],dtype=np.int64))*pow(ms[-1],-1,p))%p
+        X=np.column_stack((X,last))
+        stats['raw']+=len(X)
+        ok=np.all(X!=1,axis=1)
+        for i,d in enumerate(ds):
+            ids=offsets[i]
+            for j in ids:
+                if ms[j]>=2:
+                    ok &= X[:,j]!=0
+                if d[0] or cap[i]:
+                    ok &= X[:,j]!=p-1
+                for h in ids:
+                    if h<j:
+                        ok &= (X[:,h]+X[:,j])%p!=0
+                        if ms[h]==ms[j]:
+                            ok &= X[:,h]<=X[:,j]
+        ok &= np.count_nonzero(np.diff(np.sort(X,axis=1),axis=1),axis=1)>=(2 if R in (5,6) else 1)
+        X=X[ok]
+        stats['valid_orbits']+=len(X)
+        for F in cfs:
+            if not len(X):
+                break
+            if not len(F):
+                X=X[:0]
+                break
+            assert (k+1)*(p-1)**2<2**62
+            ok=np.any((X@F[:,:-1].T+F[:,-1])%p==0,axis=1)
+            X=X[ok]
+        stats['clause_survivors']+=len(X)
+        while len(X):
+            x=X[0]
+            V=x.reshape(k,1)
+            assert not forbidden(ds,cap,V,1,p)
+            ans=best_dual(E,ds,g,cap,sole,V,1,p,min(cmax,2))
+            merged=False
+            if ans is None:
+                ans=merged_point(E,ds,g,cap,sole,V,1,p,cmax)
+                merged=ans is not None
+            for C in range(3,cmax+1):
+                if ans is None:
+                    ans=best_dual(E,ds,g,cap,sole,V,1,p,C)
+            if ans is None:
+                bad.append(x.tolist())
+                stats['unresolved']+=1
+                X=X[1:]
+                continue
+            assert not ans[0]
+            stats['point_dual']+=1
+            stats['maxpool']=max(stats['maxpool'],pool_size(ans[4]))
+            if merged:
+                X=X[1:]
+                stats['point_closed']+=1
+                continue
+            forms,rhs=learn_clause(E,ans)
+            assert rhs%p
+            fs=tuple(sorted(set(tuple(a%p for a in v) for v in forms)))
+            assert all(any(v) for v in fs)
+            F=np.array(fs,dtype=np.int64).reshape(-1,k+1)
+            ok=np.any((X@F[:,:-1].T+F[:,-1])%p==0,axis=1) if len(F) else np.zeros(len(X),dtype=bool)
+            assert not ok[0]
+            stats['point_closed']+=len(X)-int(np.count_nonzero(ok))
+            X=X[ok]
+            cfs.append(F)
+            stats['new_mod_clause']+=1
+    assert stats['raw']==p**(k-1)
+    return bad,dict(stats)
 
 
 def run_case(shape,i,case,cmax,limit):
@@ -420,7 +576,7 @@ def run_case(shape,i,case,cmax,limit):
     field_stats={}
     if not bad:
         for p in sorted(ex):
-            b,s,_,_=solve(E,*case,p=p,cmax=cmax,limit=limit,seed=cs)
+            b,s=finite_fields(E,*case,p,cmax,cs,limit)
             field_stats[p]=dict(s)
             if b:
                 field_bad.append((p,b))
@@ -433,8 +589,8 @@ def run_case(shape,i,case,cmax,limit):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--shape',type=int,required=True,choices=range(4))
-    parser.add_argument('--R',type=int,default=5,choices=(5,6))
-    parser.add_argument('--groups',type=int,default=3,choices=(3,4,5,6))
+    parser.add_argument('--R',type=int,default=5,choices=range(5,12))
+    parser.add_argument('--groups',type=int,default=3,choices=range(2,8))
     parser.add_argument('--case',type=int,action='append')
     parser.add_argument('--cmax',type=int,default=3,choices=(2,3,4))
     parser.add_argument('--limit',type=int,default=100000)
@@ -445,19 +601,36 @@ def main():
     if a.case is not None:
         assert set(a.case)<={i for i,c in cases}
         cases=[(i,c) for i,c in cases if i in a.case]
+    def signature(c,C):
+        ds,g,cap,sole=c
+        return (ds,tuple(specs(ES[a.shape],*c,cmax=C)),
+                tuple(bool(d[0] or x) for d,x in zip(ds,cap)))
     batches={}
     for i,c in cases:
-        ds,g,cap,sole=c
-        sig=(ds,tuple(specs(ES[a.shape],*c,cmax=a.cmax)),
-             tuple(bool(d[0] or x) for d,x in zip(ds,cap)))
-        batches.setdefault(sig if a.group_specs else i,[]).append((i,c))
+        batches.setdefault(signature(c,min(a.cmax,2)) if a.group_specs else i,[]).append((i,c))
     closed=0
+    def emit(r,covered):
+        nonlocal closed
+        r['covers']=covered
+        closed+=len(covered)*int(not r['rational'] and not r['fields'])
+        print(json.dumps(r,sort_keys=True),flush=True)
     for batch in batches.values():
         i,c=batch[0]
         r=run_case(a.shape,i,c,a.cmax,a.limit)
-        r['covers']=[j for j,_ in batch]
-        closed+=len(batch)*int(not r['rational'] and not r['fields'])
-        print(json.dumps(r,sort_keys=True),flush=True)
+        mx=max(r['stats'].get('maxpool',0),*(s.get('maxpool',0) for s in r['field_stats'].values()),0)
+        if not (r['rational'] or r['fields']) and mx<=2:
+            emit(r,[j for j,_ in batch])
+            continue
+        sig=signature(c,a.cmax)
+        emit(r,[j for j,v in batch if signature(v,a.cmax)==sig])
+        rest={}
+        for j,v in batch:
+            s=signature(v,a.cmax)
+            if s!=sig:
+                rest.setdefault(s,[]).append((j,v))
+        for sub in rest.values():
+            j,v=sub[0]
+            emit(run_case(a.shape,j,v,a.cmax,a.limit),[jj for jj,_ in sub])
     print('SUMMARY',a.R,a.shape,a.groups,closed,len(cases),flush=True)
     if a.require_closed:
         assert closed==len(cases)
