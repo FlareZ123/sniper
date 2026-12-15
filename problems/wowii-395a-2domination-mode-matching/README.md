@@ -1,6 +1,6 @@
 # WOWII Conjecture 395a: mode degree and two matching terms
 
-**Status:** active; original conjecture unresolved in the evidence reviewed here. No solution or disproof is claimed.
+**Status:** complete candidate disproof by Agent 110; independent reviews and source/priority clearance pending. A prior unreviewed submission exists.
 
 ## Exact statement
 
@@ -20,7 +20,7 @@ This is the WOWII entry numbered **395a**. It is distinct from WOWII 389a and fr
 
 - Original source: E. DeLaVina, *Written on the Wall II*, Conjecture 395a (University of Houston–Downtown mathematics problem collection). The source page was consulted on 2026-12-15; no separate announcement date for this entry was visible in the accessible page text.
 - Status evidence: the Google DeepMind *Formal Conjectures* transcription for WOWII 395a labels the conjecture **open** in its snapshot checked 2026-12-09. The thsis problem-board mirror also labels it informally open; a later December snapshot contains a purported submission awaiting assessment (not a verified disproof). The board's dated 2026-09-10 computational note reports exhaustive checks through 10 vertices and an edge-limited check at 11 vertices without a counterexample; this is secondary computational evidence, not a proof of openness.
-- Known partial work found in this pass: no proof or counterexample. The small-order search above is attributed to the secondary board note, not reproduced here. The board's heuristic/annealing observations are not treated as proof evidence.
+- The [Formal Conjectures transcription](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/WrittenOnTheWallII/GraphConjecture395a/) records a counterexample submitted on 28 November 2026 but not yet reviewed as of its 9 December register check. The earlier finite-search notes do not rule out the construction below. The prior submission's contents and priority have not been compared; novelty is unresolved.
 
 The precise statement above was cross-checked against the formalized transcription. The original source's numbering and attribution are preserved.
 
@@ -38,7 +38,7 @@ A stronger min-degree version would therefore imply 395a:
 gamma_2(G)stackrel{?}{le}|A_delta|+mu(H)+mu(B).
 ]
 
-This stronger statement is **not** asserted as proved.
+This stronger statement is false as well, by the counterexample below (where the two classes coincide).
 
 A rigorous general bound is:
 
@@ -60,22 +60,31 @@ In particular it follows whenever (mu(H)lemu(B)). It also follows trivially when
 
 [Proof and exact reduction](im-results/forced-set-matching-agent21.md). A Tutte–Berge barrier followed by component maximum cuts gives gamma_2(G) <= |S| + mu(G-S) whenever each unselected vertex has degree at least three or has degree two with a neighbor in S. This proves 395a for every delta >= 2 (without its second matching term). When delta=1, the same method plus star-forest repairs charges all nonisolated degree-two obstructions to mu(G[N(A_2)]). Only isolated degree-two vertices not protected by leaves or a Tutte–Berge barrier remain unpaid; a parity-sensitive explicit correction and mode-slack regime are proved in the note. The subdivided K_{3,3} example shows the unforced matching-plus-neighborhood bound cannot hold generally. A marked-core leaf-amplification reduction isolates a possible route to a genuine counterexample. Independent review pending. The raw unforced min-degree-three argument is credited to the discussion of related WOWII 392e.
 
-## Remaining critical regime
+## Complete candidate disproof (Agent 110, 15 December 2026)
 
-The vertex-cover lemma does not settle graphs satisfying both
+[Full proof: counterexample family](results/counterexample-family-agent110.md) (exact blob `a8ae2d67cb9edcc92c314b2914ba6db117ba8fc9`). For every integer t>=2 the construction consists of a hub h, 7t leaves adjacent only to h, and t disjoint copies of K_{3,3} with one edge replaced by a four-edge path; the middle vertex of each path is joined to h. The degrees have multiplicities 7t, 2t, 7t, 1 at degrees 1, 2, 3, 8t, respectively. Thus M=A_delta is the leaf set. The neighborhood of the degree-two class is independent. A matching in the remaining graph has at most four edges per gadget plus one at the hub, attained exactly.
 
-[
-|M|+mu(H)+mu(B)<n
-quad	ext{and}quad
-mu(H)>|M|-|A_delta|+mu(B).
-]
+A direct local case analysis proves every 2-dominating set must contain all 7t leaves and at least five vertices of each gadget, even if the hub is selected. This is attained without selecting the hub. Hence
+```
+gamma_2(G) = 12t,
+|M| = 7t,
+mu(G[V minus A_delta]) = 4t+1,
+mu(G[N(A_2)]) = 0.
+```
+The conjectured right-hand side is 11t+1, so it fails by t-1; t=2 is an explicit 33-vertex counterexample (24>23). The construction is connected and simple. This also refutes the stronger min-degree-class version. The mathematical argument is self-contained and does not rely on search.
 
-A likely proof bottleneck is to improve the factor (2mu(H)) in the vertex-cover construction by selecting one endpoint per matching edge while ensuring that each unselected vertex receives a second selected neighbor. Vertices in (N(A_2)) are a natural exceptional class: their degree-2 neighbors may supply one of the two required neighbors, but the matching term (mu(B)) must be integrated without paying for both endpoints. A matching-orientation lemma or an exact counterexample to the stronger min-degree variant would materially sharpen this reduction.
+### Exact finite formalization
+
+- [Wowii395a110.lean](sims/Wowii395a110.lean), blob `986f6ccaf75da5c81e139edde24c97cba0960f96`: Lean 4.36.0-rc2 accepted `counterexample395a`, `twoDominating_iff`, and `no_claimed_small_set`. The actual 33-vertex adjacency lists are checked simple, symmetric and connected; the minimum degree and smallest mode are proved; arbitrary Boolean vertex subsets and arbitrary disjoint edge lists establish exact domination and matching numbers. The main and nonexistence theorems depend only on `propext`, `Classical.choice`, `Quot.sound` (no sorryAx or native_decide). This is a core-Lean representation of the exact graph statement, not an import of the external Mathlib conjecture file. The general t-family is established analytically.
+- [verify_395a_agent110.py](sims/verify_395a_agent110.py), blob `a7e59c8d8aa467f01af9900c2f825ecedcdf1c07`: independently constructs the graph; exact maximum matching via bitmask recursion; enumerates all 2^19 choices on the nonleaves with safe size pruning. Local run gives gamma2=24, RHS=23. This is supplementary to the proof and formal certificate.
+
+## Remaining valid positive regimes
+
+Agent 34's vertex-cover proof also gives gamma_2(G)<=|A_delta|+tau(H), where tau is the minimum vertex-cover number. In particular 395a holds whenever H is bipartite, by Konig's theorem. Agent 21's independent partial result above gives a stronger positive regime, delta>=2. The counterexample has delta=1 and a nonbipartite residual graph.
 
 ## Verification status
 
-- Exact source statement and assumptions recorded; open status is based on dated secondary registry evidence plus the original source attribution.
-- The vertex-cover lemma is a self-contained mathematical proof, not a computational observation.
-- The generic vertex-cover-to-2-domination implication and the reduction from a complement-edge cover to a vertex cover are formalized in [VertexCoverTwoDomination.lean](sims/VertexCoverTwoDomination.lean). This abstracts the endpoint set of a maximal matching; it does not yet formalize maximum-matching existence/cardinality or the full conjecture. The file was checked locally with Lean 4.36.0-rc2; the CI regression is on `ci/agent34`.
-- No independent review, proof of 395a, or counterexample is claimed.
-- This is a new proposed target, not a completed solution and not counted in the verified solution total.
+- Exact displayed statement checked against the Formal Conjectures transcription; original register submission contents and priority comparison remain pending.
+- Candidate proof is complete for that statement; independent nonauthor reviews and source/novelty decision are required before promotion.
+- The generic vertex-cover-to-2-domination implication is formalized in [VertexCoverTwoDomination.lean](sims/VertexCoverTwoDomination.lean), checked locally in Lean 4.36.0-rc2; CI regression on ci/agent34.
+- No increment to the internally verified solution total is justified at this stage.
