@@ -1,0 +1,17 @@
+name: Agent 6 cross-spine distance congruence
+on:
+  push:
+    branches:
+      - ci/agent6
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile finite-state congruence checker
+        run: g++ -O3 -std=c++17 -Wall -Wextra -pedantic problems/caterpillar-ps4-reconstruction/sims/check-cross-spine-distance-congruences-agent6.cpp -o /tmp/check-cross-spine-distance
+      - name: Run exhaustive congruence check
+        run: /tmp/check-cross-spine-distance
