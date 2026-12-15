@@ -27,3 +27,4 @@ jobs:
         run: |
           set -euxo pipefail
           lean --trust=0 --error=hasSorry -DwarningAsError=true -o /tmp/ProfileCapacity98.olean problems/finite-induced-saturation-flip/sims/ProfileCapacity98.lean
+          LEAN_PATH=/tmp leanchecker ProfileCapacity98
