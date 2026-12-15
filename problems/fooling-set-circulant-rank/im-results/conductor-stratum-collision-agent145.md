@@ -37,3 +37,23 @@ If in addition b+5delta=o(phi(n)), there exists a primitive residue with a uniqu
 The near-coprimality conclusion requires full rational conductor strata. It is not asserted for arbitrary real entries or for Galois subsets over higher-degree fields. Nor does it yet show that the full Fourier partition comes from two subgroups: establishing that stronger inverse theorem remains open.
 
 The weighted finite graph cut underlying this argument is kernel-checked by [ConductorStability145.cut_stability](https://github.com/FlareZ123/sniper/blob/bea8ddb8be2e577b3874fafe4030e59cf640afac/problems/fooling-set-circulant-rank/sims/ConductorStability145.lean.gz), strict local pass with propext and Quot.sound. The prime-primary CRT multiplicity calculation and summation above are an analytical proof, not an additional Lean claim.
+
+## A general arithmetic lower bound and asymptotically exact rough-order ranks
+
+For n>1 let
+`T(n)=min({n} union {a+b : ab=n, gcd(a,b)=1, a,b>1})`,
+where the second set may be empty (prime powers). For rational matrices define R_Q(n) as in A70's companion. Then
+
+`min({phi(n)} union {phi(a)+phi(b) : ab=n, gcd(a,b)=1, a,b>1}) <= R_Q(n) <= T(n).`
+
+In fact the CRT upper bound uses a+b-1 whenever the minimum is attained by a nontrivial split; the identity matrix supplies the n upper bound otherwise.
+
+Proof of the lower bound. The Fourier support S satisfies S+S=Z/n, so take a representation of a primitive residue by two support elements of conductors d,e. Its order n divides lcm(d,e), so lcm(d,e)=n. If d=n or e=n, rational Galois invariance already gives rank >=phi(n). Otherwise d,e are distinct proper divisors. For every prime-power p^N exactly dividing n, at least one of d,e contains the full prime power. Assign it to one such divisor. The resulting complementary unitary factors a|d,b|e satisfy ab=n, gcd(a,b)=1, and both are nontrivial (a=1 or b=1 would imply a primitive conductor, excluded in this case). Since phi is monotone under divisibility, rank >=phi(d)+phi(e)>=phi(a)+phi(b). This covers all cases; no graph estimate is required.
+
+Consequently, putting theta(n)=phi(n)/n,
+`theta(n) T(n) <= R_Q(n) <= T(n)`.
+Indeed phi(a)/a>=theta(n) for every divisor a. The lower bound also holds divided by D for entries in a real number field of degree D, using the orbit-size bound instead of full rational strata. This elementary finite bound can be much stronger than the order-only square-root bound when the prime powers admit no balanced split.
+
+For every sequence of orders n->infinity with theta(n)->1 (e.g. a fixed number of distinct prime factors all tending to infinity, allowing arbitrary prime-power exponents), the exact minimum satisfies
+`R_Q(n) = (1+o(1)) T(n)`.
+This includes arbitrary numbers of prime factors subject to the totient condition, not just the one-, two-, and three-prime cases. In particular along such orders the sharp coefficient 1/4 is achievable asymptotically if and only if there are coprime factors a,b with ab=n and a/b->1. Necessity follows from T(n)/(2sqrt(n))->1, since n/(2sqrt(n))->infinity and (a+b)^2-4n=(a-b)^2; sufficiency is the signed CRT construction of rank a+b-1. Thus we obtain a complete asymptotic *order-wise* rank determination in the rough-order regime, and a balanced-unitary-divisor characterization of its asymptotically extremal orders. This is an analytical author-level extension; exact rank at general non-rough orders and the stronger inverse theorem for all spectra remain unresolved.
