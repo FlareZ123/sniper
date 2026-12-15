@@ -1,0 +1,39 @@
+name: Agent15 even-cap greedy saturation theorem
+on:
+  push:
+    branches:
+      - ci/agent15
+    paths:
+      - '.github/workflows/agent15-even-greedy.yml'
+      - 'problems/online-abelian-thue-game/sims/EvenGreedy15.lean'
+      - 'problems/online-abelian-thue-game/sims/EvenGap6Check15.cpp'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/online-abelian-thue-game/sims/EvenGreedy15.lean
+            problems/online-abelian-thue-game/sims/EvenGap6Check15.cpp
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - run: |
+          test "$(git hash-object problems/online-abelian-thue-game/sims/EvenGreedy15.lean)" = c7a66f84a26328d65c5d6e10b6dcbd532e02ba27
+          test "$(git hash-object problems/online-abelian-thue-game/sims/EvenGap6Check15.cpp)" = 97760dd4fd4d0e742cf8a6d02c261297d214dac6
+          lean --version
+          cp problems/online-abelian-thue-game/sims/EvenGreedy15.lean /tmp/EvenGreedy15.lean
+          cd /tmp
+          set -o pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o EvenGreedy15.olean EvenGreedy15.lean | tee even-greedy.log
+          test "$(grep -c '^.EvenGreedy15\.' even-greedy.log)" = 24
+          ! grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' even-greedy.log
+          LEAN_PATH="$PWD" leanchecker --verbose EvenGreedy15
+      - run: |
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/online-abelian-thue-game/sims/EvenGap6Check15.cpp -o /tmp/even-gap6
+          /tmp/even-gap6
