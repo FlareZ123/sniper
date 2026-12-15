@@ -1,0 +1,11 @@
+# Complementary spectral extremals for weighted joins
+
+Original: Meng, Zhang and Zhang, *Complementary spectral extremals for weighted joins*, arXiv:2612.16427v1 (2026-12-10), Problem 5.1, https://arxiv.org/abs/2612.16427. In the reciprocal-weight normalization, for simple graph pairs of fixed orders a,b and positive tau, maximize the sum of the Perron roots of W_tau(G,H) and W_tau(complement G,complement H), where W_tau has tau times the internal adjacency matrices on its diagonal blocks and all-one cross-block matrices.
+
+Status: **partial; author-level**. The preprint resolves balanced orders, proves threshold-pair reduction, gives small-weight expansion and large-weight leading-order comparison; the full finite-weight problem remains open. This branch adds:
+
+1. [Small-weight classification](im-results/small-weight-exact-classification-agent93.md): for 0<tau<=1/(256*(ab)^(3/2)*max(a-1,b-1)^3), all maximizers are clique-plus-isolate or complement pairs. Exact second-order filter and at most 4ab quartic quotient comparisons, all equality cases, explicit perturbation bound. Also an exact finite algebraic phase-diagram algorithm (exponential in a+b) for arbitrary weights.
+2. [Large-weight classification](im-results/large-weight-exact-classification-agent93.md): for each 1<=a<=b, eventually the unique pair, modulo within-block isomorphism and simultaneous complements, is (K_a,K_floor(b/3) join empty_(b-floor(b/3))) when a<=floor(b/3), and (K_a,empty_b) otherwise. Resolves the exact second-order tie at b=3u+2,a=u+1 and gives an effective threshold. Depends on the ordinary spectral Nordhaus-Gaddum theorem of Cheng–Weng.
+3. [Small-weight diagnostics](sims/check_small_weight_agent93.py) and [large-weight diagnostics](sims/check_large_weight_agent93.py); run by push-filtered workflows on ci/agent93. These diagnostics are ancillary; no test result is asserted until its matched run completes.
+
+No original count increment. Independent proof review and priority clearance are pending. Full source PDF was not directly accessible; indexed page excerpts were available. Next target: simplify the intermediate-weight candidate family, or show where more complicated threshold graphs are required.

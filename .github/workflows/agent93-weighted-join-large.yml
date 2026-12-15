@@ -1,0 +1,16 @@
+name: Agent93 large-weight classification diagnostics
+on:
+  push:
+    branches: [ci/agent93]
+    paths:
+      - 'problems/weighted-join-spectral-extremals/sims/check_large_weight_agent93.py'
+      - '.github/workflows/agent93-weighted-join-large.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/weighted-join-spectral-extremals/sims/check_large_weight_agent93.py
