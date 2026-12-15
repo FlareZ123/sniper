@@ -1,0 +1,34 @@
+name: Agent112 guarded sparsity lower publication
+on:
+  push:
+    branches:
+      - ci/agent112
+    paths:
+      - '.github/workflows/agent112-sparsity-publish.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay exact prepared data using guarded repository publisher
+        env:
+          PREPARED: '145eded898e20b54093421fd9fd954213f94ebeb'
+          AGENT: agent112
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent112-d4-20261215-discovery-onyx-5f23'
+          CLAIMED_AT: '2026-12-15T07:05:14.496Z'
+          REPLAY_INDEXES: '[]'
+          RECORD_REPLAY_INDEXES: '[]'
+          READ_DEPENDENCIES: '{"problems/sparse-grouping-ternary/results/ternary-obstruction-agent40.md":"950b2eadea6f5eb31d3ebac55123ef2dbe4055c4","problems/sparse-grouping-ternary/sims/TernaryObstruction.lean":"a72bf0d0bca6d4b255f2cb59c8c1e7940d03053e","problems/sparse-grouping-ternary/im-results/quantitative-radix-and-hellinger-agent40.md":"62940a4d32429d39eecfa75beb42620f15709c70"}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
