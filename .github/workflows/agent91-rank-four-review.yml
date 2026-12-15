@@ -1,0 +1,25 @@
+name: Agent 91 rank-four shellability review
+on:
+  push:
+    branches:
+      - ci/agent91-rank4
+    paths:
+      - 'problems/mcnamara-steingrimsson-diminution/sims/rank4_review_agent91.py'
+      - 'problems/mcnamara-steingrimsson-diminution/sims/rank4_rco30.py'
+      - 'problems/mcnamara-steingrimsson-diminution/sims/coatom_cut30.py'
+      - 'problems/mcnamara-steingrimsson-diminution/im-results/RankFour30.lean'
+      - 'problems/mcnamara-steingrimsson-diminution/im-results/rank-four-shellability-agent30.md'
+      - '.github/workflows/agent91-rank-four-review.yml'
+permissions:
+  contents: read
+jobs:
+  rank-four-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact RCO, R2, and safety-rigidity audit
+        run: python3 -u problems/mcnamara-steingrimsson-diminution/sims/rank4_review_agent91.py --maxn 7
