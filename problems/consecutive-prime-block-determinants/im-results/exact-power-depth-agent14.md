@@ -28,7 +28,7 @@ More generally, for any element of order \(d\) in a cyclic group of order \(n\),
 \]
 Indeed, writing the element as \(g^a\), one has \(n/d=\gcd(n,a)\), and the element is a \(2^r\)-th power exactly when \(2^r\mid\gcd(n,a)\). The endpoint formula above is the specialization \(n/d=2K\) or \(K\).
 
-For the four opposite-sign mod-8 sign-lock survivors, let \(U_0=(p+q)/2=1+e(2k+1)\) and \(s=v_2(K)\). The residue \(U_0\pmod4\) records which order branch occurs:
+For the four opposite-sign mod-8 sign-lock survivors, write \(p=1+2ek\), \(q=p+2e\), with \(p\mid2^e+t\) and \(q\mid2^e-t\); here \(k\) is the lower pair index. The sign-locked endpoint \(\ell=1+2eK\) is \(p\) with \(K=k\) when \(k\equiv0\pmod4\), and \(q\) with \(K=k+1\) when \(k\equiv3\pmod4\). Put \(U_0=(p+q)/2=1+e(2k+1)\) and \(s=v_2(K)\). The residue \(U_0\pmod4\) records which order branch occurs:
 | \(t\) | \(e\pmod4\) | \(k\pmod4\) | \(U_0\pmod4\) | \(\operatorname{ord}(2)\) | exact depth |
 |---:|---:|---:|---:|---:|---:|
 | \(+1\) | 3 | 0 | 0 | \(2e\) | \(s\) |
