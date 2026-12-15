@@ -1,0 +1,49 @@
+name: Agent52 q8 one-path graph-bridge relaxation audit
+on:
+  push:
+    branches: [ci/agent52]
+    paths:
+      - '.github/workflows/agent52-q8-onepath-bridge-audit.yml'
+      - 'problems/edge-mapping-exclusive-ps/sims/q8_onepath144_relaxed_agent52.py'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/edge-mapping-exclusive-ps/sims/cycle6_projection144.py
+            problems/edge-mapping-exclusive-ps/sims/q8_onepath144_relaxed_agent52.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 2e5754f6e1666c9dde857bcb45837a435f86c06d
+          path: reference
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/edge-mapping-exclusive-ps/sims/Mask594LRAT33.lean
+            problems/edge-mapping-exclusive-ps/sims/cycle6_projection144.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 96df5d8e182ca740fa21c20995a4e6e09f3865e8
+          path: ledger-reference
+          sparse-checkout: |
+            problems/edge-mapping-exclusive-ps/sims/three_ledger122_k6.py
+          sparse-checkout-cone-mode: false
+      - uses: ./reference/.github/actions/setup-pinned-lean
+      - name: Strict LRAT replay and exact ledger filter
+        run: |
+          set -euo pipefail
+          ref=reference/problems/edge-mapping-exclusive-ps/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o /tmp/Mask594LRAT33.olean -c /tmp/Mask594LRAT33.c "$ref/Mask594LRAT33.lean"
+          leanc -O2 -o /tmp/lrat144 /tmp/Mask594LRAT33.c
+          PYTHONPATH="$ref" python3 problems/edge-mapping-exclusive-ps/sims/q8_onepath144_relaxed_agent52.py --checker /tmp/lrat144 --cadical "$(command -v cadical)" --ledger ledger-reference/problems/edge-mapping-exclusive-ps/sims/three_ledger122_k6.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q8-onepath-bridge-audit
+          path: q8-onepath-144-out/
