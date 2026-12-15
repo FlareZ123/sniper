@@ -1,0 +1,28 @@
+name: Critic four-digit MSTD exact checks
+on:
+  push:
+    branches: [ci/critic]
+    paths:
+      - 'problems/chu-largest-mstd-subset/sims/check_four_digit_critic.py'
+      - 'problems/chu-largest-mstd-subset/sims/DigitMasksCritic.lean'
+      - '.github/workflows/critic-four-digit-excess.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay literal fringe and finite-set checks
+        run: python3 problems/chu-largest-mstd-subset/sims/check_four_digit_critic.py
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - name: Kernel-check scalar carry and padding lemmas
+        run: lean problems/chu-largest-mstd-subset/sims/DigitMasksCritic.lean
