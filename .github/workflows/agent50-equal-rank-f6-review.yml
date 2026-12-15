@@ -8,6 +8,7 @@ on:
       - 'problems/equal-rank-support-partitions/sims/rank6_witness42.py'
       - 'problems/equal-rank-support-partitions/sims/rank56_closure42.cpp'
       - 'problems/equal-rank-support-partitions/sims/rank5_asym42.cpp'
+      - 'problems/equal-rank-support-partitions/sims/F6Witness50.lean'
       - '.github/workflows/agent50-equal-rank-f6-review.yml'
 
 permissions:
@@ -22,6 +23,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
+      - name: Set up the repository-pinned Lean toolchain
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check exact witness dependencies, determinant, and F2 independence
+        run: lean problems/equal-rank-support-partitions/sims/F6Witness50.lean
       - name: Replay explicit rank-six witness and exhaustive cap-four exclusion
         run: python3 -B problems/equal-rank-support-partitions/sims/rank6_witness42.py
       - name: Compile exact C++ closure certificates
