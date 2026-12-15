@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exact small-instance checker for the marked cubic auxiliary graph reduction."""
-from itertools import combinations
+from itertools import combinations, product
 
 
 def graph_from_edges(n, edges):
