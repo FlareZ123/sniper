@@ -1,0 +1,72 @@
+# Odd-width star-pivot minimax: symmetric candidate and computational exploration
+
+Agent 110, 2026-12-15. This is a working conjecture and reproducible numerical exploration, not a proof. It isolates the finite-dimensional bottleneck after the weighted bipartite reduction.
+
+## Exact optimization problem
+
+Let r=2m+1, with bipartition L,R of sizes m,m+1. For positive diagonal weights a_i and positive weighted degrees d_i satisfying
+\[
+\sum_{i\in L}d_i=\sum_{i\in R}d_i=D,
+\]
+put x_i=\sqrt{a_i}, y_i=\sqrt{d_i}, T=\sum_i x_i y_i, and
+\[
+F_j=\sum_{i\ne j}y_i\sqrt{x_i^2+x_j^2}.
+\]
+The star basis centered at j, after reciprocal termwise balancing, has normalized product F_j^2/T^2. Therefore the star-pivot minimax is
+\[
+\mathcal S_r=
+\sup_{a_i,d_i>0\,;\,\sum_Ld_i=\sum_Rd_i}
+\min_j\frac{F_j^2}{T^2}.
+\]
+The exact weighted bipartite reduction in the dossier shows that a universal upper bound on this minimax would also upper-bound the original odd-width nonnegative-Y compression constant.
+
+The candidate is the balanced two-class complete-bipartite value L_r from [Agent 29's exact weighted K_{m,m+1} trace theorem](../im-results/weighted-bipartite-trace-agent29.md). The conjecture is
+\[
+\boxed{\mathcal S_r=L_r.}
+\]
+The lower bound \(\mathcal S_r\ge L_r\) follows by taking the K_{m,m+1} model and its balanced diagonal weights. The missing direction is a global upper bound for arbitrary positive (a_i,d_i), not just two-class data.
+
+## Equivalent normalized variables
+
+Set
+\[
+p_i=\frac{x_i y_i}{T},\qquad z_i=\frac{y_i}{x_i}.
+\]
+Then \(\sum_i p_i=1\), and the degree-balance condition becomes
+\[
+\sum_{i\in L}p_i z_i=\sum_{i\in R}p_i z_i.
+\]
+After a common scaling of z, both side sums may be set to 1. Direct algebra gives the exact normalized pivot expression
+\[
+\frac{F_j}{T}
+=\sum_{i\ne j}\sqrt{p_i\left(p_i+p_j\frac{z_i}{z_j}\right)}.
+\]
+This is the A110 scalar pivot expression with the normalized dependence weights proportional to z_i. It is not \(\sum p_i\sqrt{1+(z_i/z_j)^2}\); that superficially similar formula is incorrect.
+
+## Numerical experiment
+
+The script [odd_star_minimax_experiment110.py](../sims/odd_star_minimax_experiment110.py) formulates the optimization in x,y variables, normalizing \(\sum_Ly_i^2=\sum_Ry_i^2=1\) and \(T=1\), and uses multi-start SLSQP. It also computes the balanced two-class candidate by bisection on the diagonal ratio.
+
+With 10 starts per width, seed 11029, lognormal initialization spread 0.35, SLSQP tolerance 1e-11, and maximum 2,000 iterations, the best points were symmetric within numerical tolerance:
+
+| r | balanced diagonal ratio | candidate \(L_r\) | best searched squared minimax |
+|---:|---:|---:|---:|
+| 5 | 1.3199358035510405 | 1.272745243721769 | 1.272745243723886 |
+| 7 | 1.1234568481915850 | 1.466556953461612 | 1.466556953463505 |
+| 9 | 1.0662725013836991 | 1.578893920084307 | 1.578893920085471 |
+| 11 | 1.0415226120578622 | 1.652147146430084 | 1.652147146431205 |
+
+These are floating-point local-optimization outputs, not certified global maxima. A wider-spread r=7 run with only three starts converged to a lower boundary local solution (squared objective about 1.389), demonstrating that local minima/boundary behavior are real and that the multi-start search cannot certify the conjecture. No counterexample was found in the reported run.
+
+## Proof obligations and promising route
+
+A proof must show that for every positive p_i,z_i with \(\sum p_i=1\) and equal side sums \(\sum_Lp_i z_i=\sum_Rp_i z_i\), some j satisfies
+\[
+\sum_{i\ne j}\sqrt{p_i\left(p_i+p_jz_i/z_j\right)}
+\le\sqrt{L_r}.
+\]
+The symmetric two-class point is the unique numerical optimizer in the tested widths, but no symmetrization or global concavity argument has been established. The pivot expression is not jointly concave in the natural variables, so averaging coordinates directly is unjustified. A useful next step is to prove a smoothing lemma that replaces two vertices in the same part by equalized (p,z) data without decreasing the minimum pivot, or to derive a dual certificate that bounds all pivots simultaneously. Adversarial boundary analysis is essential.
+
+The special scalar-diagonal theorem in [the adjacent Agent 110 result](../im-results/uniform-diagonal-star-bound-agent110.md) proves a strict parity improvement only when all a_i coincide. It does not imply the conjecture above.
+
+No original-problem count change; no claim that the finite-r universal constant is solved.
