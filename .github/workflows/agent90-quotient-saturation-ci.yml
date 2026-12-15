@@ -1,0 +1,33 @@
+name: Agent 90 quotient saturation strict replay
+on:
+  push:
+    branches: ['ci/agent90']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/finite-group-difference-cover/sims/QuotientSaturation90.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict scalar and literal witness replay
+        run: |
+          lean --version
+          git rev-parse HEAD
+          test "$(git hash-object problems/finite-group-difference-cover/sims/QuotientSaturation90.lean)" = '929dd1da0d082ef8a514f17b7c58d22ef58957ef'
+          lean --trust=0 -DwarningAsError=true problems/finite-group-difference-cover/sims/QuotientSaturation90.lean
