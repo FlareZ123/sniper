@@ -126,6 +126,10 @@ Write (m=N+t) and (\\Theta_{J,r}(m)=\\sum_{e=0}^{J}\\Psi_{J-e+r}(m)). For (J\\le
 ]
 Thus the no-remaining-b shell (r=0) is degree at most three. Positive-(r) shells expose the degree-four/five contribution explicitly.
 
+## Finite regression scope
+
+The current Python regression `sims/partial_prefix_core_agent68.py` enumerates all exact-Sardinas–Patterson-checked dictionaries of the form `{b,w1,w2}`, with positive-a words of length at most five and one or two b's. For each dictionary it enumerates up to two completed positive-a factors, leading singleton-b phase (e<=2), and internal singleton-b gaps (0..2). It counts distinct witnessed histories `(x,y,e)`, partitions by `(N,J,t,r,e)`, checks the summed `Psi` shell bound and each fixed-`(e,p,q)` `Gamma` layer bound, and verifies core-to-completion injectivity within each e-phase. Explicit controls cover the trailing-phase collision `{b,abba}`, the cross-e core collision `{b,ab,aab}`, and the reachable degree-five witness `{b,aab,abba}`. This is bounded exhaustive evidence only; it is not a proof for arbitrary dictionaries or frontier-state correspondence.
+
 ## Why this is useful, and what it does not prove
 
 The existing complete-core inequality counts complete source words and complete multi-factor realizations. Equation (1) adds a controlled *unfinished last factor* without pretending that an arbitrary partial factor is itself a codeword. It is an exact shell bound, with the remaining (a)- and (b)-counts of the unfinished suffix kept visible.
