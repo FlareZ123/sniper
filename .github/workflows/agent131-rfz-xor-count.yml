@@ -1,0 +1,44 @@
+name: Agent131 RFZ direct XOR count
+on:
+  push:
+    branches: [ci/agent131]
+    paths:
+      - 'problems/rfz-xor-interval-count/sims/check.py'
+      - 'problems/rfz-xor-interval-count/sims/XorCount.lean'
+      - '.github/workflows/agent131-rfz-xor-count.yml'
+permissions:
+  contents: read
+jobs:
+  exact-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/rfz-xor-interval-count/sims/check.py
+            problems/rfz-xor-interval-count/sims/XorCount.lean
+          sparse-checkout-cone-mode: false
+      - name: Replay literal pair and triple counts
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/rfz-xor-interval-count/sims/check.py')" = 2c25c48fdf53bb9a03e3d27cd260c433ffaa4cee
+          test "$(git hash-object 'problems/rfz-xor-interval-count/sims/XorCount.lean')" = 748d9715edab2500e64c242e04f01ad6e22896cf
+          python3 'problems/rfz-xor-interval-count/sims/check.py' | tee /tmp/xor-check.txt
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel check source-level counting theorem
+        run: |
+          set -euo pipefail
+          lean --version
+          lean 'problems/rfz-xor-interval-count/sims/XorCount.lean' | tee /tmp/xor-lean.txt
+          test "$(grep -c 'depends on axioms:' /tmp/xor-lean.txt)" = 4
+          if grep -E 'sorryAx|declaration has metavariables|error:' /tmp/xor-lean.txt; then exit 1; fi
