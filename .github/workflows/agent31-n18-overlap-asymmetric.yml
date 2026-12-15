@@ -1,0 +1,35 @@
+name: Agent 31 n18 asymmetric overlap transfer
+on:
+  push:
+    branches:
+      - ci/agent31
+    paths:
+      - .github/workflows/agent31-n18-overlap-asymmetric.yml
+      - ci/agent31_n18_overlap_asymmetric.sh
+
+permissions:
+  contents: read
+
+jobs:
+  asymmetric-overlap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - name: Checkout reusable CI branch
+        uses: actions/checkout@v4
+        with:
+          ref: ci/agent31
+          path: trigger
+      - name: Checkout exact source revision under test
+        uses: actions/checkout@v4
+        with:
+          ref: 240f5ba79960b0d9365c57f9e6a099c08475876a
+          path: source
+      - name: Run asymmetric exact-transfer experiment
+        run: bash trigger/ci/agent31_n18_overlap_asymmetric.sh
+      - name: Preserve exact logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent31-n18-asymmetric-overlap
+          path: ${{ runner.temp }}/agent31-overlap-asymmetric/
