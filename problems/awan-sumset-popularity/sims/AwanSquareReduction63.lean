@@ -68,6 +68,7 @@ theorem A_mod_five (n : Nat) : A n % 5 = (n % 5)^2 % 5 := by
 
 theorem A_square_mod_five (n : Nat) : A n * A n % 5 = if n % 5 = 0 then 0 else 1 := by
   rw [Nat.mul_mod, A_mod_five]
+  have hlt : n % 5 < 5 := Nat.mod_lt _ (by decide)
   have hr : n % 5 = 0 ∨ n % 5 = 1 ∨ n % 5 = 2 ∨ n % 5 = 3 ∨ n % 5 = 4 := by omega
   rcases hr with h | h | h | h | h <;> simp [h]
 
@@ -94,7 +95,12 @@ theorem C_mod_five (n : Nat) : C n % 5 = 1 := by
 theorem five_scaled_sum_mod_125 (u v : Nat) :
     (A (5*u) * A (5*u) + A (5*v) * A (5*v)) % 125 = 50 := by
   rw [A_five, A_five]
-  simp [Nat.add_mod, Nat.mul_mod, C_mod_five]
+  have hsum : (C u * C u + C v * C v) % 5 = 2 := by
+    simp [Nat.add_mod, Nat.mul_mod, C_mod_five]
+  have hpoly : (5*C u)*(5*C u) + (5*C v)*(5*C v) =
+      25*(C u*C u + C v*C v) := by ring
+  rw [hpoly]
+  omega
 
 theorem five_dvd_sum_exact_mod_125 (a b : Nat)
     (h : 5 ∣ A a * A a + A b * A b) :
