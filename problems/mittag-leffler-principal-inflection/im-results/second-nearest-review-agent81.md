@@ -23,3 +23,15 @@ Each closed alpha cell covers every alpha, not sample points. Bound H(rho) by it
 ## Remaining scope
 
 No new original result count: this is a stronger companion to a distinct already Verified original. The result is a full uniform ordering of the first two moduli for beta=alpha-2. Further extension to all -1<beta<0, alpha+beta>0 would require new conditions or a counterexample; existing general quantitative gap L remains valid. 
+
+## Quantitative third-modulus exclusion (new companion)
+
+The same two coefficient tests give more than uniqueness of the second zero: **exactly two zeros, counting multiplicity, lie in the closed disk |w|<=2L**. In fact set
+[
+U=\min\{SL/(S-L),\;c_2/c_3-S\}>2L,
+]
+where R<L<S<2L are as above. Every zero other than R and -S has modulus strictly greater than U. No further numerical tests are needed.
+
+Proof: at m=0 the identity c_1=d_0+S d_1 and d_0=c_0/S imply d_0/d_1=SL/(S-L); here S>L by the first quotient gap. This is >2L since S<2L. At every m>=1 the alternating expansion gives d_m>c_{m+1}-S c_{m+2} and 0<d_{m+1}<c_{m+2}. Hence d_m/d_{m+1}>c_{m+1}/c_{m+2}-S>=c_2/c_3-S. The first coefficient test gives c_2/c_3>4L and S<2L, so that bound is also >2L. Therefore all coefficient ratios d_m/d_{m+1}>=U, strict for m>=1. The entire (1-w/U)K(w) has constant term d_0, a nonpositive linear term, and strictly negative terms of every degree n>=2. Their positive magnitudes weighted by U^n sum to d_0, by evaluation at U. The triangle inequality excludes all zeros of K for |w|<U; on the boundary equality of the real parts of terms n=2 and n=3 forces w^2=U^2 and w^3=U^3, hence w=U, where K(U)>0. This proves the claimed strict quantitative gap, including the closed disk of radius 2L.
+
+The statement applies to the whole special beta=alpha-2 strip by A92's conditions (C), independently certified above. The general negative-parameter nearest-root gap does not by itself imply these stronger conditions; no claim beyond the proved hypotheses. Uncounted companion.
