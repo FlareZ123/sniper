@@ -276,3 +276,121 @@ theorem divot_persistence_of_nonnegative_slopes
 
 #print axioms weighted_positive_future_of_prefix_nonneg
 #print axioms divot_persistence_of_nonnegative_slopes
+
+
+def negPart (x : Int) : Int := if x < 0 then -x else 0
+
+theorem negPart_lower_bound (x : Int) : -negPart x <= x := by
+  by_cases h : x < 0 <;> simp [negPart, h] <;> omega
+
+theorem sumRange_ge_negPart (f : Nat -> Int) (n : Nat) :
+    -sumRange (fun m => negPart (f m)) n <= sumRange f n := by
+  induction n with
+  | zero => simp [sumRange]
+  | succ n ih =>
+      simp only [sumRange]
+      have hb := negPart_lower_bound (f n)
+      omega
+
+theorem weighted_shift (g : Nat -> Int) (n k : Nat) :
+    weightedDirect g (n + k) =
+      weightedDirect g n + sumRange (fun j => prefixAt g (n + j)) k := by
+  induction k with
+  | zero => simp [sumRange]
+  | succ k ih =>
+      rw [show n + (k + 1) = (n + k) + 1 by omega, weighted_succ, ih]
+      simp [sumRange, Int.add_assoc]
+
+theorem weighted_positive_if_negative_budget (g : Nat -> Int) (n k : Nat)
+    (hbudget : sumRange (fun j => negPart (prefixAt g (n + j))) k < weightedDirect g n) :
+    0 < weightedDirect g (n + k) := by
+  rw [weighted_shift]
+  have hsum := sumRange_ge_negPart (fun j => prefixAt g (n + j)) k
+  omega
+
+theorem sumRange_mono_nonneg (f : Nat -> Int) (n m : Nat)
+    (hnm : n <= m) (hpos : forall i, 0 <= f i) :
+    sumRange f n <= sumRange f m := by
+  induction m generalizing n with
+  | zero =>
+      have : n = 0 := by omega
+      subst n
+      omega
+  | succ m ih =>
+      by_cases h : n <= m
+      · have hmono := ih n h hpos
+        have hlast : 0 <= f m := hpos m
+        simp only [sumRange]
+        omega
+      · have : n = m + 1 := by omega
+        subst n
+        omega
+
+theorem weighted_positive_persists_of_eventual_nonneg
+    (g : Nat -> Int) (n K : Nat)
+    (hnK : n <= K)
+    (hbudget : sumRange (fun j => negPart (prefixAt g (n + j))) (K - n) <
+      weightedDirect g n)
+    (hfuture : forall j, K <= j -> 0 <= prefixAt g j)
+    (k : Nat) :
+    0 < weightedDirect g (n + k) := by
+  by_cases hk : k <= K - n
+  · have hmono := sumRange_mono_nonneg
+      (fun j => negPart (prefixAt g (n + j))) k (K - n) hk
+      (fun j => by unfold negPart; split <;> omega)
+    have hbudgetK : sumRange
+        (fun j => negPart (prefixAt g (n + j))) k < weightedDirect g n := by
+      omega
+    exact weighted_positive_if_negative_budget g n k hbudgetK
+  · have hK : 0 < weightedDirect g K := by
+      have h := weighted_positive_if_negative_budget g n (K - n) hbudget
+      simpa [Nat.add_sub_of_le hnK] using h
+    have hfutureK := weighted_positive_future_of_prefix_nonneg g K (k - (K - n))
+      (fun j hj => hfuture j (by omega)) hK
+    have hsum : K + (k - (K - n)) = n + k := by omega
+    simpa [hsum] using hfutureK
+
+theorem divot_persistence_of_negative_budgets
+    (H : Nat -> Nat -> Int) (h n0 : Nat)
+    (leftBudget : forall k, sumRange
+      (fun j => negPart (prefixAt (fun m => H m (h - 1) - H m h) (n0 + j))) k <
+      countFromDiameter H (h - 1) n0 - countFromDiameter H h n0)
+    (rightBudget : forall k, sumRange
+      (fun j => negPart (prefixAt (fun m => H m (h + 1) - H m h) (n0 + j))) k <
+      countFromDiameter H (h + 1) n0 - countFromDiameter H h n0)
+    (n : Nat) (hn : n0 <= n)
+    (leftAtN0 : 0 < countFromDiameter H (h - 1) n0 - countFromDiameter H h n0)
+    (rightAtN0 : 0 < countFromDiameter H (h + 1) n0 - countFromDiameter H h n0) :
+    0 < countFromDiameter H (h - 1) n - countFromDiameter H h n /\
+    0 < countFromDiameter H (h + 1) n - countFromDiameter H h n := by
+  have leftAt : 0 < weightedDirect (fun m => H m (h - 1) - H m h) n0 := by
+    rw [← count_gap_left]
+    exact leftAtN0
+  have rightAt : 0 < weightedDirect (fun m => H m (h + 1) - H m h) n0 := by
+    rw [← count_gap_right]
+    exact rightAtN0
+  have leftBud : sumRange
+      (fun j => negPart (prefixAt (fun m => H m (h - 1) - H m h) (n0 + j)))
+      (n - n0) < weightedDirect (fun m => H m (h - 1) - H m h) n0 := by
+    rw [← count_gap_left]
+    exact leftBudget (n - n0)
+  have rightBud : sumRange
+      (fun j => negPart (prefixAt (fun m => H m (h + 1) - H m h) (n0 + j)))
+      (n - n0) < weightedDirect (fun m => H m (h + 1) - H m h) n0 := by
+    rw [← count_gap_right]
+    exact rightBudget (n - n0)
+  have leftFuture := weighted_positive_if_negative_budget
+    (fun m => H m (h - 1) - H m h) n0 (n - n0) leftBud
+  have rightFuture := weighted_positive_if_negative_budget
+    (fun m => H m (h + 1) - H m h) n0 (n - n0) rightBud
+  have hsum : n0 + (n - n0) = n := by omega
+  rw [hsum] at leftFuture rightFuture
+  constructor
+  · rw [count_gap_left]
+    exact leftFuture
+  · rw [count_gap_right]
+    exact rightFuture
+
+#print axioms weighted_positive_if_negative_budget
+#print axioms weighted_positive_persists_of_eventual_nonneg
+#print axioms divot_persistence_of_negative_budgets
