@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finite phase checks supporting the H93/H94 first-three-term reduction."""
+"""Finite checks for the H93 first-three-term reduction and length budget."""
 
 N = 2000
 
@@ -37,22 +37,36 @@ def main() -> None:
 
     assert low_phases and middle_phases and high_phases
 
-    # H93 has 4 low + 278 middle + 93 high rows.
     rows = 4 + 278 + 93
     assert rows == 375
     assert rows - 223 == 152
+    assert len(range(447, 501)) == 54
 
-    # The 223 points [224,446] split between starts and second terms.
-    # At most 54 of the 152 extra starts can lie in [447,500].
     t_min = 223 - 152
     t_max = 223 - (152 - 54)
     assert (t_min, t_max) == (71, 125)
     assert (t_min - 4, t_max - 4) == (67, 121)
 
+    bands = [
+        (223, 250, 8),
+        (251, 285, 7),
+        (286, 333, 6),
+        (334, 399, 5),
+        (400, 500, 4),
+    ]
+    grouped = 0
+    for lo, hi, floor_value in bands:
+        assert all(N // d == floor_value for d in range(lo, hi + 1))
+        grouped += (hi - lo + 1) * floor_value
+    direct = sum(N // d for d in range(223, 501))
+    assert grouped == direct == 1491
+    baseline = 4 * 9 + direct + 93 * 4
+    assert baseline == 1899
+    assert N - baseline == 101
+
     print(
-        "PASS: all noninitial terms exceed 223; all third terms are >=447; "
-        "71..125 second terms occur in [224,446], including 67..121 "
-        "from middle moduli 223..445."
+        "PASS: 223 mandatory starts; 71..125 second terms in [224,446]; "
+        "67..121 from middle d=223..445; exactly 101 longer middle rows."
     )
 
 
