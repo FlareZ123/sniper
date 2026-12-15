@@ -1,4 +1,4 @@
-name: Agent 78 rank-three finite reduction
+name: Agent 78 bounded-rank bayonet packing
 on:
   push:
     branches:
@@ -9,10 +9,14 @@ jobs:
   explore:
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        rank: [4, 5, 6]
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            /problems/weighted-prefix-cardinality/sims/bayonet_rank3_scalar78.py
+            /problems/weighted-prefix-cardinality/sims/bayonet_bounded_rank78.py
           sparse-checkout-cone-mode: false
-      - run: python3 problems/weighted-prefix-cardinality/sims/bayonet_rank3_scalar78.py 30
+      - run: python3 problems/weighted-prefix-cardinality/sims/bayonet_bounded_rank78.py ${{ matrix.rank }} 30
