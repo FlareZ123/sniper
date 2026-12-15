@@ -1,0 +1,86 @@
+name: Agent46 n19 calibrated adaptive stopping and literal lifts
+on:
+  push:
+    branches: [ci/agent46]
+    paths:
+      - '.github/workflows/agent46-metered-adaptive-stop.yml'
+      - 'problems/metered-permutation-invariance/sims/parking_literal_lift_agent46.cpp'
+      - 'problems/metered-permutation-invariance/sims/parking_adaptive_stop_agent46.cpp'
+      - 'problems/metered-permutation-invariance/sims/verify_adaptive_stop_agent46.py'
+      - 'problems/metered-permutation-invariance/sims/StoppingHorizon46.lean'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - run: |
+          cd problems/metered-permutation-invariance/sims/
+          g++ -O2 -std=c++17 -fopenmp -DORACLE parking_literal_lift_agent46.cpp -o /tmp/liftoracle
+          g++ -O2 -std=c++17 -fopenmp -DORACLE parking_adaptive_stop_agent46.cpp -o /tmp/adaptoracle
+          export OMP_NUM_THREADS=2
+          /tmp/liftoracle 4 2 1 1 1 1 0
+          for s in 1 -1; do
+            for cfg in '9 4 4 1 2 4 1' '9 4 5 2 2 5 2' '9 5 6 2 1 5 1' '8 4 7 1 2 4 1' '8 3 6 2 0 4 2' '9 2 8 0 2 4 1'; do
+              read -r n t l k o b q <<< "$cfg"
+              /tmp/liftoracle "$n" "$t" "$l" "$k" "$o" "$s" 0 "$b" "$q"
+              /tmp/adaptoracle "$n" "$t" "$l" "$k" "$o" "$s" 0 0 "$b" "$q" 75 10
+            done
+          done
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          "$HOME/.elan/bin/lean" problems/metered-permutation-invariance/sims/StoppingHorizon46.lean | tee /tmp/lean.log
+          if grep -E 'sorryAx|warning: declaration uses' /tmp/lean.log; then exit 1; fi
+  bounds:
+    needs: oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {side: lower, t: 10, L: 11, sign: 1}
+          - {side: upper, t: 11, L: 10, sign: -1}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          cd problems/metered-permutation-invariance/sims/
+          g++ -O3 -march=native -std=c++17 -fopenmp parking_adaptive_stop_agent46.cpp -o /tmp/adapt
+          OMP_NUM_THREADS=4 /tmp/adapt 19 ${{ matrix.t }} ${{ matrix.L }} 4 2 ${{ matrix.sign }} 18 18 8 2 177 10 | tee /tmp/${{ matrix.side }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.side }}-adaptive
+          path: /tmp/${{ matrix.side }}.log
+  gate:
+    if: always() && needs.oracle.result == 'success'
+    needs: [oracle, bounds]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*-adaptive'
+          merge-multiple: true
+          path: /tmp/logs
+      - run: python 'problems/metered-permutation-invariance/sims/verify_adaptive_stop_agent46.py' --lower /tmp/logs/lower.log --upper /tmp/logs/upper.log --through 300
