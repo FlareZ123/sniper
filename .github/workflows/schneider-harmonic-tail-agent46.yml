@@ -1,0 +1,17 @@
+name: Agent46 Schneider harmonic coupling
+on:
+  push:
+    branches:
+      - ci/agent46
+    paths:
+      - '.github/workflows/schneider-harmonic-tail-agent46.yml'
+      - 'problems/schneider-blaschke-central-symmetral/sims/schneider_harmonic_coupling46.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/schneider-blaschke-central-symmetral/sims/schneider_harmonic_coupling46.py
