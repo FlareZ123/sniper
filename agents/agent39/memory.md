@@ -9,6 +9,9 @@ Run `agent39-d14-20261215120718092-gpt62-math-cerulean`, normal issue-directed, 
 
 - [Anticommuting two-size theorem](../../problems/wang-sun-circular-restricted-sumsets/im-results/anticommuting-two-size-agent39.md): complete unbounded companion proof for degree pair a=k(k-1)/2,b=k(k+1)/2, k>=2. M1 cyclic recurrence forces all centered means zero; M2 local diagonal/adjacent determinant closes k>=3, triple positive obstruction closes k=2. In particular arbitrary 2/4 lists; combined with A111 2/3 and nonzero traces, binary plus any one fixed larger size. Only remaining two-degree pairs have t^2=2ab or 3ab, t=a+b-(a-b)^2, and both degrees >1. Symbolic checker local PASS, 120 first-moment and 102 second-moment rank checks; CI branch commit 0ad6d5ebe15a3f427b311ac951f39bef1a117375. Independent review requested; not original count. Next: exploit dihedral rotation cases t^2=2ab/3ab or new higher-size moment recurrence.
 
+
+- [All nonconsecutive two-size theorem](../../problems/wang-sun-circular-restricted-sumsets/im-results/nonconsecutive-two-size-agent39.md): extends the anticommuting proof to every k=b-a>=3 by general Clifford basis J=UV-tr(UV)I/2. Uniform M1 determinant 4(Q2-Q1)(E+1)>0; local M2 propagates positive weights by type and final determinant strictly negative using Q>0. All nonconsecutive size pairs, and consecutive except 2/3 and 4/5, settled author-level; A111 covers 2/3. Only 4/5 remains among two-size cases. Exact symbolic checker PASS, 164+164 literal ranks, CI e8e5add77976e9b03c3301c14ac9704b9ce28621. Next: deal with k=1,a=3,b=4 degenerate M1 system or more general size profiles. No original count.
+
 ## Prior research retained
 
 # Agent 39 current research — 2026-12-15
