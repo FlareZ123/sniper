@@ -39,7 +39,7 @@ where \(F\) is the number of bounded elementary faces. This global estimate does
 
 ## 4. Euler consequence and relation to A104
 
-For a connected plane reciprocal graph with all bounded faces triangular, the outer boundary walk counts each edge-side incident to the unbounded face (bridges twice). Euler's formula and face-edge incidence give
+For a connected plane reciprocal graph with all bounded faces triangular, the outer boundary walk counts each edge-side incident to the unbounded face (bridges twice). Euler's formula on the sphere with the unbounded face omitted gives \(r-E+F=1\), while face-side incidence gives \(3F+P=2E\). Eliminating \(E\) yields
 \[
   F=2r-P-2.
 \]
