@@ -121,11 +121,43 @@ def load_dual(path, n):
         else:
             fv[d] = 2 * interp_num(B, N // 9, N * d, n)
     budget = 4 * den - sum(wv) + sum(fv.values())
-    forced = [d for d, v in fv.items() if v > budget]
-    return den, wv, fv, budget, forced
+
+    # New consequence of the known H>=50 theorem: every high four-hit row
+    # consumes at least its modulus-specific minimum reduced cost.  Since
+    # those rows use distinct moduli, the 50 cheapest per-modulus minima give
+    # an exact lower bound that can be reserved before pruning any other row.
+    high4_min = {}
+    for d in range(501, 667):
+        best = None
+        for a in range(1, d + 1):
+            if 1 + (n - a) // d != 4:
+                continue
+            cost = fv[d] - sum(wv[x - 1] for x in range(a, n + 1, d))
+            best = cost if best is None else min(best, cost)
+        if best is not None:
+            high4_min[d] = best
+    cheapest = sorted(high4_min.values())
+    if len(cheapest) < 50:
+        raise ValueError(f"only {len(cheapest)} high four-hit modulus minima")
+    lower50 = sum(cheapest[:50])
+    lower49_excl = {
+        d: sum(sorted(v for e, v in high4_min.items() if e != d)[:49])
+        for d in high4_min
+    }
+    lower50_excl = {
+        d: sum(sorted(v for e, v in high4_min.items() if e != d)[:50])
+        for d in high4_min
+    }
+
+    forced = []
+    for d, v in fv.items():
+        residual = lower50_excl[d] if d in lower50_excl else lower50
+        if v + residual > budget:
+            forced.append(d)
+    return den, wv, fv, budget, forced, high4_min, lower50, lower49_excl, lower50_excl
 
 
-def literal_rows(n, den, wv, fv, budget):
+def literal_rows(n, den, wv, fv, budget, high4_min, lower50, lower49_excl, lower50_excl):
     rows = []
     for d in range(n // 10 + 1, (n - 1) // 3 + 1):
         for a in range(1, d + 1):
@@ -137,7 +169,11 @@ def literal_rows(n, den, wv, fv, budget):
             points = tuple(range(a, n + 1, d))
             assert len(points) == k
             slack = (den if k == 9 else 0) + fv[d] - sum(wv[x - 1] for x in points)
-            if slack <= budget:
+            if d in high4_min:
+                residual = lower49_excl[d] if k == 4 else lower50_excl[d]
+            else:
+                residual = lower50
+            if slack + residual <= budget:
                 rows.append((a, d, k, points, slack))
     return rows
 
@@ -168,9 +204,9 @@ def encode(n, rows, forced, cnf_path):
         cnf.amo(xs)
 
     # Exact dual cuts force all 132 moduli 223..354 to be used.
-    expected_forced = list(range(223, 355))
-    if forced != expected_forced:
-        raise ValueError(f"unexpected forced-modulus set: {forced[:10]} ... {forced[-10:]}")
+    expected_forced = set(range(223, 355))
+    if not expected_forced.issubset(forced):
+        raise ValueError("the known forced moduli 223..354 were not recovered")
     use_mod = {}
     for d, xs in mod_rows.items():
         u = cnf.new_var()
@@ -285,10 +321,8 @@ def main():
             cadical = str(candidate)
     if not cadical:
         raise RuntimeError("CaDiCaL not found; install the pinned Lean toolchain")
-    den, wv, fv, budget, forced = load_dual(args.dual, n)
-    if forced != list(range(223, 355)):
-        raise ValueError(f"dual forced set changed: {forced}")
-    rows = literal_rows(n, den, wv, fv, budget)
+    den, wv, fv, budget, forced, high4_min, lower50, lower49_excl, lower50_excl = load_dual(args.dual, n)
+    rows = literal_rows(n, den, wv, fv, budget, high4_min, lower50, lower49_excl, lower50_excl)
     if not rows:
         raise ValueError("dual cuts removed every candidate")
     out = Path(args.out)
@@ -320,7 +354,11 @@ def main():
         status = "solver-unsat-unverified"
     report = {
         "n": n, "min_hits": 4, "max_hits": 9, "exact_nine_hit_rows": 4,
-        "dual_budget": budget, "dual_denominator": den, "model": model,
+        "dual_budget": budget, "dual_denominator": den,
+        "high_four_hit_slack_lower_bound_50": lower50,
+        "forced_moduli": forced,
+        "modulus_specific_high_four_minima": len(high4_min),
+        "model": model,
         "solver": subprocess.run([cadical, "--version"], capture_output=True, text=True).stdout.strip(),
         "seed": args.seed, "seconds_limit": args.seconds,
         "elapsed_seconds": time.monotonic() - started, "exitcode": exitcode,
