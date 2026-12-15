@@ -1,0 +1,20 @@
+name: Agent 7 long factor bridge theorem
+on:
+  push:
+    branches: ['ci/agent7']
+    paths:
+      - 'problems/cubic-induced-cycle-half-bound/sims/long_factor_bridge_agent7.py'
+      - '.github/workflows/agent7-long-factor-bridge.yml'
+permissions:
+  contents: read
+jobs:
+  literal-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/cubic-induced-cycle-half-bound/sims/long_factor_bridge_agent7.py
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/cubic-induced-cycle-half-bound/sims/long_factor_bridge_agent7.py
