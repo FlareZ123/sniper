@@ -1,0 +1,66 @@
+name: Agent 38 order-26 singleton-triangle audit
+on:
+  push:
+    branches:
+      - ci/agent38
+    paths:
+      - .github/workflows/agent38-order26-singleton-triangle.yml
+      - problems/dual-server-nordhaus-gaddum/sims/SingletonArms139.lean
+      - problems/dual-server-nordhaus-gaddum/sims/SingletonTriangle115.lean
+      - problems/dual-server-nordhaus-gaddum/sims/Agent38Triangle115Axioms.lean
+      - problems/dual-server-nordhaus-gaddum/sims/verify_agent38_triangle115.py
+      - problems/dual-server-nordhaus-gaddum/sims/verify26_final_agent75.py
+      - problems/dual-server-nordhaus-gaddum/sims/verify26_coverage_agent75.py
+      - problems/dual-server-nordhaus-gaddum/sims/order27_high_agent30.py
+      - problems/dual-server-nordhaus-gaddum/sims/order26_final_farkas_agent75.b64
+      - problems/dual-server-nordhaus-gaddum/sims/order26-six-agent81/**
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/dual-server-nordhaus-gaddum/sims
+            problems/dual-server-nordhaus-gaddum/im-results
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 --retry-delay 2 -o "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          echo "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  $archive" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP/lean"
+          echo "$RUNNER_TEMP/lean/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile Lean proofs and inspect axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/dual-server-nordhaus-gaddum/sims
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o SingletonArms139.olean SingletonArms139.lean
+          LEAN_PATH="$PWD" lean --trust=0 --error=hasSorry -DwarningAsError=true -o SingletonTriangle115.olean SingletonTriangle115.lean
+          LEAN_PATH="$PWD" lean --trust=0 --error=hasSorry -DwarningAsError=true Agent38Triangle115Axioms.lean | tee axioms.txt
+          LEAN_PATH="$PWD" leanchecker SingletonArms139
+          LEAN_PATH="$PWD" leanchecker SingletonTriangle115
+          if grep -q "sorryAx" axioms.txt; then
+            echo "Unexpected sorryAx dependency" >&2
+            exit 1
+          fi
+      - name: Replay theorem arithmetic and edge-family dichotomy
+        run: python3 problems/dual-server-nordhaus-gaddum/sims/verify_agent38_triangle115.py
+      - name: Replay b=6 profiles after singleton-triangle elimination
+        run: python3 problems/dual-server-nordhaus-gaddum/sims/order26-six-agent81/verify_agent38_a115_reduction.py
+      - name: Replay b=7 Farkas certificates and product coverage
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/dual-server-nordhaus-gaddum/sims
+          python3 verify26_final_agent75.py
+          python3 verify26_coverage_agent75.py
