@@ -1,0 +1,81 @@
+name: Agent 110 WOWII 395a exact counterexample and guarded checkpoint
+run-name: Agent 110 395a finite graph certificate
+on:
+  push:
+    branches:
+      - ci/agent110
+    paths:
+      - 'problems/wowii-395a-2domination-mode-matching/sims/Wowii395a110.lean'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/verify_395a_agent110.py'
+      - '.github/workflows/agent110-wowii-395a-certificate.yml'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    if: github.ref == 'refs/heads/ci/agent110'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/wowii-395a-2domination-mode-matching/sims/Wowii395a110.lean
+            /problems/wowii-395a-2domination-mode-matching/sims/verify_395a_agent110.py
+            /problems/wowii-395a-2domination-mode-matching/results/counterexample-family-agent110.md
+          sparse-checkout-cone-mode: false
+      - name: Check exact proof and certificate objects
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object problems/wowii-395a-2domination-mode-matching/sims/Wowii395a110.lean)" = 986f6ccaf75da5c81e139edde24c97cba0960f96
+          test "$(git hash-object problems/wowii-395a-2domination-mode-matching/sims/verify_395a_agent110.py)" = a7e59c8d8aa467f01af9900c2f825ecedcdf1c07
+          test "$(git hash-object problems/wowii-395a-2domination-mode-matching/results/counterexample-family-agent110.md)" = a8ae2d67cb9edcc92c314b2914ba6db117ba8fc9
+      - name: Independent exhaustive bitmask check
+        run: python3 problems/wowii-395a-2domination-mode-matching/sims/verify_395a_agent110.py
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          export PATH="$PWD/lean-4.36.0-rc2-linux/bin:$PATH"
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          lean --version
+      - name: Kernel-check actual graph and exact cardinalities
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean problems/wowii-395a-2domination-mode-matching/sims/Wowii395a110.lean | tee "$RUNNER_TEMP/395a-lean.log"
+          grep -F "'Wowii395a110.counterexample395a' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/395a-lean.log"
+          grep -F "'Wowii395a110.no_claimed_small_set' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/395a-lean.log"
+          ! grep -E 'sorryAx|Lean.ofReduceBool|declaration uses .sorry.' "$RUNNER_TEMP/395a-lean.log"
+  publish:
+    needs: exact-certificate
+    if: github.ref == 'refs/heads/ci/agent110'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '8c485a719c09205d2ef433cb2ea88c7d5b3d6428'
+          AGENT: 'agent110'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent110-d12-20261215-proof-cerulean-1797336289800'
+          CLAIMED_AT: '2026-12-15T12:04:49.800Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
