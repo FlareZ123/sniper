@@ -66,6 +66,14 @@ def centralizer(generators):
     return [h for h in all_h()
             if all(hprod(h, z) == hprod(z, h) for z in generators)]
 
+def dual_g(v):
+    p, q, r = v
+    return (7 * p % 9, (p + q + 6 * r) % 9, (q + r) % 3)
+
+def dual_T(v):
+    gv = dual_g(v)
+    return ((gv[0] - v[0]) % 9, (gv[1] - v[1]) % 9, (gv[2] - v[2]) % 3)
+
 def order_h(x):
     y = (ZERO, 0)
     for k in range(1, 100):
@@ -91,6 +99,9 @@ def main():
     # W^vee is cyclic as a Z_3[E]-module. In dual coordinates (p,q,r),
     # g^vee(p,q,r)=(7p,p+q+6r,q+r); m=(1,0,0) and its T^vee-orbit
     # (6,1,0),(0,6,1) generate all 9*9*3 dual elements.
+    m = (1, 0, 0)
+    assert dual_T(m) == (6, 1, 0)
+    assert dual_T(dual_T(m)) == (0, 6, 1)
     dual_span = {
         ((a + 6 * bb) % 9, (bb + 6 * cc) % 9, cc % 3)
         for a in range(9) for bb in range(9) for cc in range(3)
