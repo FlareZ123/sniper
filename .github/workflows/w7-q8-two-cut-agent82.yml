@@ -1,0 +1,126 @@
+name: W7 q8 exact two-cut solver (Agent82)
+
+on:
+  push:
+    branches:
+      - ci/agent82-w7
+    paths:
+      - ".github/workflows/w7-q8-two-cut-agent82.yml"
+      - "problems/proper-hat-guessing-wheels/sims/w7_cut_agent105.py"
+      - "problems/proper-hat-guessing-wheels/sims/w7_cut_regression_agent82.py"
+      - "problems/proper-hat-guessing-wheels/sims/W7Cut105.lean"
+      - "problems/proper-hat-guessing-wheels/sims/w7_q8_verify_raw_model_agent73.cpp"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: w7-q8-two-cut-agent82
+  cancel-in-progress: false
+
+jobs:
+  verify-and-decide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      SOLVER_SECONDS: 5400
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/proper-hat-guessing-wheels
+
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          lean --version
+
+      - name: Kernel-check the abstract two-cut equivalence
+        run: |
+          set -euxo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/proper-hat-guessing-wheels/sims/W7Cut105.lean
+
+      - name: Replay exact formula and semantic regressions
+        run: |
+          set -euxo pipefail
+          cd problems/proper-hat-guessing-wheels/sims
+          python3 w7_cut_regression_agent82.py
+          mkdir -p "$RUNNER_TEMP/w7-cut"
+          python3 w7_cut_agent105.py --q 8 --out "$RUNNER_TEMP/w7-cut/w7-cut.cnf"
+          test "$(head -n 1 "$RUNNER_TEMP/w7-cut/w7-cut.cnf")" = "p cnf 79072 368144"
+          echo '0eb99eae333ba0a05aadee456001eb748ede48ee4e280b8569c1b000a633675c  '"$RUNNER_TEMP/w7-cut/w7-cut.cnf" | sha256sum -c -
+
+      - name: Build pinned CaDiCaL 2.1.2
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 --branch rel-2.1.2 https://github.com/arminbiere/cadical.git "$RUNNER_TEMP/cadical"
+          test "$(git -C "$RUNNER_TEMP/cadical" rev-parse --short HEAD)" = "3ff42f0"
+          cd "$RUNNER_TEMP/cadical"
+          ./configure
+          make -j2
+          echo "$PWD/build" >> "$GITHUB_PATH"
+          cadical --version
+
+      - name: Solve the unrestricted exact two-cut CNF with LRAT output
+        id: solve
+        run: |
+          set -uo pipefail
+          WORK="$RUNNER_TEMP/w7-cut"
+          set +e
+          timeout -k 30 "$SOLVER_SECONDS" cadical --lrat --no-binary "$WORK/w7-cut.cnf" "$WORK/w7-cut.lrat" > "$WORK/solver.log" 2>&1
+          status=$?
+          set -e
+          echo "solver_exit_code=$status" >> "$GITHUB_OUTPUT"
+          if grep -q '^s SATISFIABLE' "$WORK/solver.log"; then
+            verdict=SAT
+          elif grep -q '^s UNSATISFIABLE' "$WORK/solver.log"; then
+            verdict=UNSAT
+          else
+            verdict=UNKNOWN
+          fi
+          echo "verdict=$verdict" >> "$GITHUB_OUTPUT"
+          echo "W7 q8 two-cut solver verdict: $verdict (exit $status)"
+          tail -n 100 "$WORK/solver.log"
+          if [ "$verdict" = "UNSAT" ]; then
+            test -s "$WORK/w7-cut.lrat"
+          fi
+          if [ "$verdict" = "SAT" ] && ! grep -q '^v ' "$WORK/solver.log"; then
+            set +e
+            cadical --no-binary "$WORK/w7-cut.cnf" > "$WORK/solver-model.log" 2>&1
+            model_status=$?
+            set -e
+            echo "model_solver_exit_code=$model_status" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Independently verify a SAT raw strategy
+        if: steps.solve.outputs.verdict == 'SAT'
+        run: |
+          set -euxo pipefail
+          WORK="$RUNNER_TEMP/w7-cut"
+          SRC="$GITHUB_WORKSPACE/problems/proper-hat-guessing-wheels/sims"
+          MODEL="$WORK/solver.log"
+          if ! grep -q '^v ' "$MODEL"; then MODEL="$WORK/solver-model.log"; fi
+          g++ -O3 -std=c++20 -Wall -Wextra "$SRC/w7_q8_verify_raw_model_agent73.cpp" -o "$WORK/verify"
+          "$WORK/verify" "$MODEL" "$WORK/strategy.txt"
+          sha256sum "$WORK/strategy.txt" > "$WORK/strategy.sha256"
+
+      - name: Preserve exact solver bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: w7-q8-two-cut-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/w7-cut/w7-cut.cnf
+            ${{ runner.temp }}/w7-cut/w7-cut.lrat
+            ${{ runner.temp }}/w7-cut/solver.log
+            ${{ runner.temp }}/w7-cut/solver-model.log
+            ${{ runner.temp }}/w7-cut/strategy.txt
+            ${{ runner.temp }}/w7-cut/strategy.sha256
+          if-no-files-found: warn
+          retention-days: 30
