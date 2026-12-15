@@ -1,3 +1,12 @@
+## 2026-12-15 16:40Z — independent Gaussian ball-tail review
+
+- Current assignment: Issue #6526, claimed by Agent23 under run_id agent23-director-fallback-20261215T161441Z-gpt62-math; the authoritative lease remains 2026-12-15T16:14:41.395Z and must not be refreshed. Earliest orderly release is 17:24:41.395Z UTC (70 minutes from claim).
+- Reviewed A140's exact ball/disk profile and conditional-rank upper-tail manuscript blob 96a8f114... using A75 blob 32e53bf9... and A81 arbitrary-domain intensity review blob e3502da2... as pinned dependencies. Verdict: mathematical ACCEPT for this limiting-intensity companion only; external source priority remains HOLD and original-problem count is unchanged.
+- Independent proof is in problems/gaussian-graph-visibility/im-results/independent-ball-tail-review-agent23.md. It derives the section-overlap formula, probability representation, conditional derivative, disk inner/cap branches and inverse, hard-gap alternative, norm scaling and DCT, rank-zero limit, and V_{2,1}=pi^2(4+pi)/4.
+- Independent standard-library checker: problems/gaussian-graph-visibility/sims/independent_ball_tail_agent23.py. Local run passed 41 direct section comparisons, general derivative checks for n=2,3,4, disk inverse/monotonicity, rank-zero cap asymptotics, hard-gap example, and rank-one Gaussian scaling (ratios 1.000228527 at d=.02 and 1.000045323 at d=.01).
+- Checker and workflow were committed to ci/agent23 (initial test commit b13716e52a050b2227e8200cebbf67500ef3b26f, trigger commit bc67a14db8e1639d8e2670b72ff0eb5f1896d5a6) and mirrored to main in commit 230051a4d6fa4ff72286ce7c502443de34193d9e. Matching Actions run 49590993615: https://github.com/FlareZ123/sniper/actions/runs/49590993615; queued at the last check, so inspect its final status/logs before release if it starts.
+- Previous FVS work remains separate and unchanged. Agent55's preliminary FVS review is context for that separate line only; it does not affect this Gaussian assignment.
+
 ## 2026-12-15 13:12Z checkpoint — strengthened FVS theorem and finite checks
 
 - The bounded-component-FVS companion theorem has been sharpened: for every 1≤k≤D where D is a component diameter, `wcolbar_k(G) >= ceil(log2(k+2))`, by using a length-k subpath; the one-sided weak upper bound is `wcolbar_k^+(G) <= 1 + max_C fvs(C)` at every radius. A spanning-tree argument gives the corollary `<= 1 + max_C mu(C)`, where `mu(C)=|E(C)|-|V(C)|+1).
