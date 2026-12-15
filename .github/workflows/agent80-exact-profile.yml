@@ -1,0 +1,52 @@
+name: Agent80 all-field exact discrepancy profiles
+on:
+  push:
+    branches: [ci/agent80]
+    paths:
+      - '.github/workflows/agent80-exact-profile.yml'
+      - 'problems/cyclic-block-rank-field-extension/im-results/exact-profile-singular-agent80.md'
+      - 'problems/cyclic-block-rank-field-extension/sims/exact_profile80.py'
+      - 'problems/cyclic-block-rank-field-extension/sims/ExactProfile80.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/cyclic-block-rank-field-extension
+      - name: Check exact pins and constructive and independent literal tests
+        run: |
+          test "$(git hash-object 'problems/cyclic-block-rank-field-extension/im-results/exact-profile-singular-agent80.md')" = b3bef84659fedc060cd339be83c3918befd6f9cb
+          test "$(git hash-object 'problems/cyclic-block-rank-field-extension/sims/exact_profile80.py')" = 9930028e9b20ade30ec168bd925db5b004e1a3b9
+          test "$(git hash-object 'problems/cyclic-block-rank-field-extension/sims/ExactProfile80.lean')" = cddb323abb6398afba754cc6d59922ec6106a31f
+          python3 problems/cyclic-block-rank-field-extension/sims/exact_profile80.py --cases 1000 --oracle
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean compilation and kernel replay
+        run: |
+          cd problems/cyclic-block-rank-field-extension/sims
+          lean --version
+          lean -DwarningAsError=true -o ExactProfile80.olean ExactProfile80.lean | tee "$RUNNER_TEMP/exact-profile-axioms.log"
+          LEAN_PATH="$PWD" leanchecker ExactProfile80
+          python3 - "$RUNNER_TEMP/exact-profile-axioms.log" <<'PY'
+          import sys,re
+          s=open(sys.argv[1]).read()
+          rows=re.findall(r"depends on axioms: \[(.*?)\]",s)
+          zero=s.count("does not depend on any axioms")
+          assert len(rows)+zero==26,(rows,zero)
+          allowed={"propext","Classical.choice","Quot.sound"}
+          assert all(set(map(str.strip,r.split(",")))<=allowed for r in rows),rows
+          print("PASS 26 exact declarations, allowed axioms only, leanchecker")
+          PY
