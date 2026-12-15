@@ -1,0 +1,56 @@
+name: Agent 110 binary eventual-flat theorem
+run-name: Agent 110 eventual flat proof arithmetic and strict Lean on push
+on:
+  push:
+    branches:
+      - ci/agent110
+    paths:
+      - 'problems/l1-factor-compression-incidence/sims/BinaryEventualFlat110.lean'
+      - 'problems/l1-factor-compression-incidence/sims/binary_eventual_flat110.py'
+      - '.github/workflows/agent110-binary-eventual-flat.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/l1-factor-compression-incidence/sims/BinaryEventualFlat110.lean
+            /problems/l1-factor-compression-incidence/sims/binary_eventual_flat110.py
+            /problems/l1-factor-compression-incidence/im-results/binary-eventual-flat-agent110.md
+          sparse-checkout-cone-mode: false
+      - name: Pinned exact rational regression
+        run: |
+          test "$(git hash-object problems/l1-factor-compression-incidence/sims/BinaryEventualFlat110.lean)" = 30b899ee2445910192f5527dfffe7cf1a7c43bc5
+          test "$(git hash-object problems/l1-factor-compression-incidence/sims/binary_eventual_flat110.py)" = 4d268f5d50b4fb8f061c4d3cd710fdfb8a9ef4cc
+          test "$(git hash-object problems/l1-factor-compression-incidence/im-results/binary-eventual-flat-agent110.md)" = 4e227edb7dbca37b21daa223df73c55ee59b9efe
+          python3 problems/l1-factor-compression-incidence/sims/binary_eventual_flat110.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and named axiom checks
+        shell: bash
+        run: |
+          set -o pipefail
+          lean --version
+          lean --trust=0 -DwarningAsError=true problems/l1-factor-compression-incidence/sims/BinaryEventualFlat110.lean | tee "$RUNNER_TEMP/lean-audit.txt"
+          python3 - "$RUNNER_TEMP/lean-audit.txt" <<'PY'
+          import re, sys
+          s=open(sys.argv[1]).read()
+          rows=re.findall(r"'BinaryEventualFlat110\.([^']+)' depends on axioms: \[([^\]]*)\]", s)
+          assert len(rows)==13, rows
+          for name, axioms in rows:
+              assert set(axioms.replace(' ','').split(',')) <= {'propext','Classical.choice','Quot.sound',''}, (name,axioms)
+          print("PASS: thirteen named reports; standard axioms only")
+          PY
