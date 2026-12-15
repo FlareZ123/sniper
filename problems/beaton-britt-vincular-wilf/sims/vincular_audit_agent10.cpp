@@ -115,6 +115,53 @@ void check_active_site_rule() {
   }
 }
 
+Perm layered_for_descent_mask(int n, unsigned mask) {
+  Perm p(n);
+  int start = 0, base = 0;
+  for (int pos = 1; pos <= n; ++pos) {
+    const bool cut = (pos == n) || ((mask & (1u << (pos - 1))) == 0);
+    if (cut) {
+      const int len = pos - start;
+      for (int k = 0; k < len; ++k) p[start + k] = base + len - k;
+      base += len;
+      start = pos;
+    }
+  }
+  return p;
+}
+
+void check_descent_set_lower_bound() {
+  for (int n = 1; n <= 8; ++n) {
+    std::vector<std::vector<int>> profiles;
+    for (unsigned mask = 0; mask < (1u << (n - 1)); ++mask) {
+      const Perm p = layered_for_descent_mask(n, mask);
+      assert(avoids_23_1_4(p));
+      assert(active_bound(p) == n + 1);
+      const auto d = descents(p);
+      std::vector<int> expected_descents;
+      for (int x = 1; x < n; ++x)
+        if (mask & (1u << (x - 1))) expected_descents.push_back(x);
+      assert(d == expected_descents);
+      std::vector<int> profile;
+      for (int slot = 0; slot <= n; ++slot) {
+        Perm child = p;
+        child.insert(child.begin() + slot, n + 1);
+        const bool is_descent = slot > 0 && slot < n && (mask & (1u << (slot - 1)));
+        const int expected_b = is_descent ? slot + 2 : n + 2;
+        assert(active_bound(child) == expected_b);
+        profile.push_back(active_bound(child));
+      }
+      std::sort(profile.begin(), profile.end());
+      profiles.push_back(profile);
+    }
+    std::sort(profiles.begin(), profiles.end());
+    assert(std::adjacent_find(profiles.begin(), profiles.end()) == profiles.end());
+    assert(profiles.size() == (1u << (n - 1)));
+    std::cout << "23-1-4 n=" << n << " distinct descent profiles="
+              << profiles.size() << " PASS\n";
+  }
+}
+
 int max_insertion_child_count(const Perm& p) {
   const int n = static_cast<int>(p.size());
   int count = 0;
@@ -146,6 +193,7 @@ int main() {
   }
 
   check_active_site_rule();
+  check_descent_set_lower_bound();
 
   const Perm p = {3, 2, 4, 1};
   const Perm q = {3, 4, 2, 1};
