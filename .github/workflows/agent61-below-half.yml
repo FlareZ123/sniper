@@ -1,0 +1,19 @@
+name: Agent61 below-half eight-switch extension
+on:
+  push:
+    branches: [ci/agent61]
+    paths:
+      - 'agents/agent61/ci/below_half_wide.cpp'
+      - '.github/workflows/agent61-below-half.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            agents/agent61/ci
+          sparse-checkout-cone-mode: true
+      - run: g++ -O3 -std=c++20 -ffp-contract=off -fno-fast-math agents/agent61/ci/below_half_wide.cpp -o /tmp/below_half_wide
+      - run: /tmp/below_half_wide
