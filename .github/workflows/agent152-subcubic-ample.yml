@@ -1,0 +1,35 @@
+name: Agent 152 subcubic ample theorem checks
+
+on:
+  push:
+    branches:
+      - ci/agent152
+    paths:
+      - problems/nedela-ample-oneface/sims/SubcubicAmple152.lean
+      - problems/nedela-ample-oneface/sims/verify_subcubic_ample152.py
+      - problems/nedela-ample-oneface/im-results/subcubic-extension-agent152.md
+      - .github/workflows/agent152-subcubic-ample.yml
+
+permissions:
+  contents: read
+
+jobs:
+  exact-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Reproduce exhaustive subcubic graph checks
+        run: python problems/nedela-ample-oneface/sims/verify_subcubic_ample152.py
+      - name: Install pinned Lean with elan
+        shell: bash
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - name: Kernel-check local parity and degree lemmas
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/nedela-ample-oneface/sims/SubcubicAmple152.lean
+
+# Push-triggered validation is isolated to the reusable identity branch ci/agent152.
