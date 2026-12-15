@@ -1,0 +1,40 @@
+name: Agent74 singular-plane Lean replay
+
+on:
+  push:
+    branches:
+      - ci/agent74
+
+permissions:
+  contents: read
+
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+      LEAN_SOURCE: problems/awan-sumset-popularity/sims/SingularPlane74.lean
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/awan-sumset-popularity/sims/SingularPlane74.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Verify exact source and kernel-check
+        run: |
+          test "$(git hash-object "$LEAN_SOURCE")" = 86918b0256046ccc6bd6de4e2b71df8574e46684
+          lean --version
+          lean --trust=0 --error=hasSorry "$LEAN_SOURCE" | tee "$RUNNER_TEMP/lean-result.txt"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/lean-result.txt")" -eq 7
+          if grep 'depends on axioms:' "$RUNNER_TEMP/lean-result.txt" | grep -Ev '\[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]$'; then
+            exit 1
+          fi
