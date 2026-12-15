@@ -4,6 +4,7 @@ on:
     branches: [ci/agent49]
     paths:
       - 'problems/davenport-c6-rank5/sims/binary_support49.cpp'
+      - 'problems/davenport-c6-rank5/sims/divisible_pairs49.cpp'
       - '.github/workflows/agent49-davenport-rank5.yml'
 permissions:
   contents: read
@@ -19,7 +20,17 @@ jobs:
           set -euxo pipefail
           g++ -std=c++17 -O3 -Wall -Wextra problems/davenport-c6-rank5/sims/binary_support49.cpp -o /tmp/support49
           /tmp/support49 | tee /tmp/support49.log
+      - name: Complete 4-divisible witness enumeration
+        shell: bash
+        run: |
+          set -euxo pipefail
+          sed -nE 's/.* O=([0-9a-f]+).* forbidden=([0-9a-f]+).*/\1 \2/p' /tmp/support49.log > /tmp/odd-support49.txt
+          test "$(wc -l < /tmp/odd-support49.txt)" -eq 36
+          g++ -std=c++17 -O3 -Wall -Wextra problems/davenport-c6-rank5/sims/divisible_pairs49.cpp -o /tmp/divisible49
+          /tmp/divisible49 < /tmp/odd-support49.txt | tee /tmp/divisible49.log
       - uses: actions/upload-artifact@v4
         with:
           name: rank5-support-census
-          path: /tmp/support49.log
+          path: |
+            /tmp/support49.log
+            /tmp/divisible49.log
