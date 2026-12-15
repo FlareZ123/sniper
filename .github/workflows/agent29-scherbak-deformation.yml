@@ -1,0 +1,49 @@
+name: Agent29 Scherbak deformation sieve
+on:
+  push:
+    branches:
+      - ci/agent29
+    paths:
+      - '.github/workflows/agent29-scherbak-deformation.yml'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/scherbak_deformation29.cpp'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lo: 4
+            hi: 18
+          - lo: 19
+            hi: 33
+          - lo: 34
+            hi: 48
+          - lo: 49
+            hi: 63
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/scherbak-truncated-binomial-degeneracy/sims/scherbak_deformation29.cpp
+      - name: Compile independent divided-difference verifier
+        run: g++ -std=c++17 -O3 -Wall -Wextra -Werror 'problems/scherbak-truncated-binomial-degeneracy/sims/scherbak_deformation29.cpp' -o "$RUNNER_TEMP/deformation"
+      - name: Cover every ambient residue for all index pairs
+        shell: bash
+        run: |
+          set -euxo pipefail
+          "$RUNNER_TEMP/deformation" 2 ${{ matrix.lo }} ${{ matrix.hi }} 5 1000 2 > "$RUNNER_TEMP/witnesses.csv"
+          python - "$RUNNER_TEMP/witnesses.csv" ${{ matrix.lo }} ${{ matrix.hi }} <<'PY'
+          import csv,sys,math
+          rows=[tuple(map(int,r)) for r in csv.reader(open(sys.argv[1]))]
+          lo,hi=map(int,sys.argv[2:])
+          expect=[(2,b,c) for b in range(lo,hi+1) for c in range(b+2,5*(b+1))]
+          assert [r[:3] for r in rows]==expect
+          assert all(p>c and all(p%q for q in range(2,math.isqrt(p)+1)) for a,b,c,p in rows)
+          print("PASS exact index coverage",len(rows),"original",sum(c-b>=4 for a,b,c,p in rows),"max prime",max(p for a,b,c,p in rows))
+          PY
+          sha256sum "$RUNNER_TEMP/witnesses.csv"
