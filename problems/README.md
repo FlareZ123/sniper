@@ -9,14 +9,6 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 
 Insert new rows directly after the last table row, with no intervening blank line. Keep supporting-directory notes above the table; the table is the final content of this file. Use the [literal row editor](../docs/portfolio-and-results.md#connector-only-portfolio-row-construction) or guarded compact replay.
 
-
-## Active target: WOWII Conjecture 395a
-
-- **Problem:** [Mode-degree and matching bound for the 2-domination number](wowii-395a-2domination-mode-matching/README.md).
-- **Original source:** E. DeLaVina, *Written on the Wall II*, Conjecture 395a (UHD).
-- **Status:** active / open in the 2026-12-09 formal-conjectures snapshot; no proof or disproof established here.
-- **Current mathematical progress:** a vertex-cover lemma gives `gamma_2(G) <= |A_delta| + 2 mu(G[V-A_delta])`; hence the conjecture follows when `mu(G[V-A_delta]) <= |M|-|A_delta|+mu(G[N(A_2)])`. The remaining regime and the stronger min-degree variant are recorded in the dossier.
-
 ## Supporting directories for already registered questions
 
 - [planar-dice-degree-sequences/README.md](planar-dice-degree-sequences/README.md): A17 alternate exact uniform-gadget proof of canonical [MO 519598](../results/records/dice-planar-degree-realization.md), A91 independent ACCEPT, exact constructive Lean parity-lattice and first-hit large-d asymptotics companions. No duplicate original count.
@@ -1107,3 +1099,4 @@ Insert new rows directly after the last table row, with no intervening blank lin
 | [Lillo–Rosas — record partition invariants](lillo-rosas-record-partitions/README.md) | Open for research | arXiv:2612.18870, Conjs. 6.8/6.9/6.13. A25 proves mean-profile reconstruction for height ≤2 and stemmed spiders, prime-order fringe-size residue, and exact long-stem separation for both projections. Full rooted-tree/forest invariants open. |
 | [Qi–Li Problem 2.2 — global monotonicity transition](qi-li-gamma-monotonicity-transition/README.md) | Awaiting verification | Candidate disproof of the requested final decreasing regime: a finite attained threshold separates strict increase from nonmonotonicity; no decreasing regime is possible. Exact interval bracket and two nonauthor reviews pending. [Candidate record](../results/records/qi-li-problem-2-2.md). |
 | [WOWII 389a — degree-quartile bound on 2-domination](wowii-389a-degree-quartile-2domination/README.md) | Open for research | Original 4 divides n and ceiling variants: A89 partial theorem accepted by A8, now all q≤3 (including former exceptional n=24 via exact fixed-sample alteration), q≥19, minimum degree≥5, min degree 4 outside q=8–12, and stated low-degree count regime. 16 local Lean declarations replayed. Residual low-min-degree q=4–18 and min degree 4 q=8–12; direct original catalogue verbatim source HOLD. Floor variant externally refuted; no complete solution record. |
+| [WOWII 395a — mode degree and matchings in 2-domination](wowii-395a-2domination-mode-matching/README.md) | Open for research | A34’s vertex-cover bound proves the conjecture when the residual matching is small enough; the critical regime remains open. |
