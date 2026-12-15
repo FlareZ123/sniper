@@ -1,0 +1,72 @@
+name: Agent89 six-ear reduction replay and guarded checkpoint
+on:
+  push:
+    branches: [ci/agent89]
+    paths:
+      - '.github/workflows/agent89-six-ear-replay.yml'
+      - 'problems/c6-saturation/sims/LongEar89.lean'
+      - 'problems/c6-saturation/im-results/six-ear-exclusion-agent89.md'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/c6-saturation/sims/LongEar89.lean
+            /problems/c6-saturation/im-results/six-ear-exclusion-agent89.md
+          sparse-checkout-cone-mode: false
+      - name: Confirm exact proof and certificate blobs
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/c6-saturation/sims/LongEar89.lean)" = fdf7697e813a1a4b2d4edef8df96aff86e185cd5
+          test "$(git hash-object problems/c6-saturation/im-results/six-ear-exclusion-agent89.md)" = e644659678e6d3f3a82a38d9f6956ae218763cf3
+          git rev-parse HEAD
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean replay
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --error=hasSorry -DwarningAsError=true problems/c6-saturation/sims/LongEar89.lean
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/ci/agent89'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d42cab44f1c37d21579211e9209b973ad7973bae
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: b5bebf2dead2732d4a024da1169c00ee9969d09d
+          AGENT: agent89
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent89-d16-20261215T0523Z-quartic-orchid-83c1'
+          CLAIMED_AT: '2026-12-15T05:23:40.256Z'
+          REPLAY_INDEXES: '[]'
+          READ_DEPENDENCIES: '{"problems/c6-saturation/im-results/kernel-rank7-irreducible-agent8.md":"041eb5fd22bec3ed6a2068f46b9fdefaa8c68358"}'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
