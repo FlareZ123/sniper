@@ -49,7 +49,7 @@ def build_candidates():
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--time-limit", type=float, default=900.0)
-    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--seed", type=int, default=20261215)
     parser.add_argument("--output", default="h93_solution.json")
     args = parser.parse_args()
