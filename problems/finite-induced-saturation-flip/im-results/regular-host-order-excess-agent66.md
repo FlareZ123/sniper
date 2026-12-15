@@ -105,7 +105,9 @@ Thus equality in (1) is impossible, proving
 ## General nonregular inequality
 
 Let (delta=delta(H)) and (ardelta=delta(overline H)), both at
-least two. The same neighbor/nonneighbor witnesses give
+least two. For the regular case, \(r\ge3\) follows from the already established \(n\ge h+3\) obstruction. For the nonregular inequality below, assume \(r\ge3\).
+
+The same neighbor/nonneighbor witnesses give
 [
 delta+1le d_G(v)le h+r-2-ardelta.
 ]
