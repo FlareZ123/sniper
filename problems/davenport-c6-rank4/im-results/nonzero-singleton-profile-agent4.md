@@ -87,6 +87,16 @@ For each row, every \(g\notin C\) is hit by at least two members of \(W\), \(\su
 
 The pure-Python verifier checks the 30 integral profiles, four half-integral primal witnesses, fourteen exact dual certificates, and the disjoint exhaustive partition of all 48 placements. ProfileLPAgent4.lean kernel-checks all four primal and fourteen dual certificate predicates with the strict Lean trust and sorry checks.
 
+## Signed affine incidence cancellation: a candidate bridge
+
+For each of the two fractional-only placement classes, there is now an exact signed affine combination of ordinary five-subset profiles \(P\). The coefficients \(c_P\in\frac12\mathbb Z\) sum to \(1\), and their marginals reproduce the fractional shift vector: \(\sum_{P\ni g}c_P=\delta_g\). More strongly, for every forbidden character \(w\),
+\[
+\sum_{P:\,\operatorname{gap}_P(w)=0}c_P=0.
+\]
+The first combination (common pair \(C=\{5,8\}\)) has 14 nonzero terms; the second (\(C=\{5,12\}\)) has 16. The exact signed coefficients are embedded in the Python and Lean certificates. Lean checks the marginal equations and every forbidden-character cancellation.
+
+This gives an incidence-level cancellation of unsafe zero-gap characters while preserving a common \(1/2\) right-hand side, provided the minimum-orbit identities for the constituent \(P\)'s can be combined linearly. It is not yet a proof that the corresponding exterior-algebra products cancel: the high-degree term for a fixed \(w\) may carry a \(P\)-dependent product of \(H\)-only factors. The remaining bridge is to show that this factor is common up to a normalizable scalar (or to solve the stronger product-valued cancellation system using the actual-position weights). Until then, this is a rigorous combinatorial certificate and a concrete route, not a Davenport exclusion.
+
 **Scope warning.** This is an exact classification of the stated auxiliary profile relaxation. The four half-integral points are not yet imported into the Fourier/exterior-degree proof: the weighted-product construction must be generalized to justify arbitrary rational shifts. Thus the original mathematical exclusion remains established for the 30 integral placements only. The remaining 14 placements are impossible for this entire relaxation, not automatically for the original Fourier problem. The inherited \(p\ge11\) hypotheses, five-fiber multiplicity-at-most-two condition, and unresolved 3+3/larger-exception branches remain unchanged.
 
 ## Mathematical deduction

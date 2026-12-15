@@ -117,6 +117,59 @@ def upperDuals : List UpperDual := [
 theorem four_fractional_optimality_duals_checked : upperDuals.all upperValid = true := by decide
 theorem four_fractional_optimality_duals_count : upperDuals.length = 4 := by decide
 
+structure AffineCombo where
+  shape : List Nat
+  common : List Nat
+  singleton : Nat
+  five : Nat
+  d2 : List Nat
+  terms : List (List Nat × Int)
+  deriving DecidableEq, Repr
+
+def profileGap (common P : List Nat) (w : Nat) : Int :=
+  types.foldl (fun acc g =>
+    if hit w g then
+      acc + 1 - 2 * (if common.contains g then (-1 : Int) else if P.contains g then 1 else 0)
+    else acc) 0
+
+def affineMarginal (a : AffineCombo) (g : Nat) : Int :=
+  (a.terms.filter (fun t => t.1.contains g)).foldl (fun acc t => acc + t.2) 0
+
+def affineZeroCoefficient (a : AffineCombo) (w : Nat) : Int :=
+  (a.terms.filter (fun t => profileGap a.common t.1 w == 0)).foldl (fun acc t => acc + t.2) 0
+
+def affineValid (a : AffineCombo) : Bool :=
+  a.shape.length == 4 && a.common.length == 2 && a.terms.length > 0 &&
+  a.common.all (fun g => a.shape.contains g) &&
+  a.shape.contains a.singleton && a.shape.contains a.five && a.singleton != a.five &&
+  !(a.common.contains a.singleton) && !(a.common.contains a.five) &&
+  a.d2.length == 12 && a.d2.foldl (· + ·) 0 == 10 &&
+  a.terms.all (fun t => t.1.length == 5 && !(t.1.any (a.common.contains))) &&
+  a.terms.foldl (fun acc t => acc + t.2) 0 == 2 &&
+  (types.filter (fun g => !(a.common.contains g))).all
+    (fun g => affineMarginal a g == Int.ofNat (a.d2.getD (g - 4) 0)) &&
+  (List.range 16).all (fun w =>
+    if forbidden w a.common a.singleton a.five then affineZeroCoefficient a w == 0 else true)
+
+def affineCombos : List AffineCombo := [
+  ⟨[4,5,8,12],[5,8],4,12,[0,0,1,1,0,0,1,1,1,3,1,1],[
+    ([4,6,7,12,15],1),([4,6,7,14,15],-2),([4,6,10,11,14],-1),
+    ([4,6,11,14,15],2),([6,7,11,12,14],1),([7,12,13,14,15],1),
+    ([9,10,11,12,13],3),([9,10,11,12,15],-2),([9,10,12,13,15],2),
+    ([9,10,12,14,15],-1),([9,11,12,13,14],-2),([10,11,12,13,15],-3),
+    ([10,11,12,14,15],1),([10,11,13,14,15],2)]⟩,
+  ⟨[4,5,8,12],[5,12],4,8,[0,0,1,1,1,3,1,1,0,0,1,1],[
+    ([4,6,7,8,11],-1),([4,6,7,9,10],2),([4,6,7,9,11],-1),
+    ([4,6,8,9,11],1),([4,7,8,9,11],1),([4,7,9,10,11],-2),
+    ([4,8,9,10,11],-2),([4,9,10,11,13],2),([7,8,9,10,11],2),
+    ([8,9,10,11,13],-2),([8,9,10,11,15],1),([8,9,10,13,14],1),
+    ([8,9,10,14,15],-1),([8,9,11,14,15],1),([9,10,11,14,15],1),
+    ([9,10,13,14,15],-1)]⟩
+]
+
+theorem two_affine_incidence_cancellations_checked : affineCombos.all affineValid = true := by decide
+theorem two_affine_incidence_cancellations_count : affineCombos.length = 2 := by decide
+
 theorem four_fractional_profiles_checked : fractional.all primalValid = true := by decide
 theorem fourteen_dual_obstructions_checked : duals.all dualValid = true := by decide
 theorem four_fractional_profiles_count : fractional.length = 4 := by decide

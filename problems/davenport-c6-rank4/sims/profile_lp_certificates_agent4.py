@@ -34,6 +34,22 @@ UPPER_DUALS = [
     ((4,5,8,12),(5,12),8,4,(1,3,13,15)),
 ]
 
+AFFINE_CASES = [
+    ((4,5,8,12),(5,8),4,12,{6:1,7:1,10:1,11:1,12:1,13:3,14:1,15:1},[
+      ((4,6,7,12,15),1),((4,6,7,14,15),-2),((4,6,10,11,14),-1),
+      ((4,6,11,14,15),2),((6,7,11,12,14),1),((7,12,13,14,15),1),
+      ((9,10,11,12,13),3),((9,10,11,12,15),-2),((9,10,12,13,15),2),
+      ((9,10,12,14,15),-1),((9,11,12,13,14),-2),((10,11,12,13,15),-3),
+      ((10,11,12,14,15),1),((10,11,13,14,15),2)]),
+    ((4,5,8,12),(5,12),4,8,{6:1,7:1,8:1,9:3,10:1,11:1,14:1,15:1},[
+      ((4,6,7,8,11),-1),((4,6,7,9,10),2),((4,6,7,9,11),-1),
+      ((4,6,8,9,11),1),((4,7,8,9,11),1),((4,7,9,10,11),-2),
+      ((4,8,9,10,11),-2),((4,9,10,11,13),2),((7,8,9,10,11),2),
+      ((8,9,10,11,13),-2),((8,9,10,11,15),1),((8,9,10,13,14),1),
+      ((8,9,10,14,15),-1),((8,9,11,14,15),1),((9,10,11,14,15),1),
+      ((9,10,13,14,15),-1)])
+]
+
 def hit(w, g):
     return (w & g).bit_count() % 2 == 1
 
@@ -106,6 +122,23 @@ def verify_upper_dual(item):
                + sum(hit(w, g) for g in C)) for w in W)
     assert rhs == 14
 
+def profile_gap(common, P, w):
+    return sum(1 - 2 * (-1 if g in common else 1 if g in P else 0)
+               for g in range(4, 16) if hit(w, g))
+
+def verify_affine_combo(item):
+    E, C, singleton, five, d2, terms = item
+    assert sum(c for P, c in terms) == 2
+    assert sum(d2.values()) == 10
+    assert all(len(P) == 5 and not (set(P) & set(C)) for P, c in terms)
+    for g in range(4, 16):
+        if g not in C:
+            assert sum(c for P, c in terms if g in P) == d2.get(g, 0), (C, g)
+    for w in range(16):
+        bad = any(hit(w, g) for g in C) or (hit(w, singleton) and hit(w, five))
+        if bad:
+            assert sum(c for P, c in terms if profile_gap(C, P, w) == 0) == 0, (C, w)
+
 def main():
     integral = set()
     for E, C, singleton, five, plus in PROFILES:
@@ -121,6 +154,8 @@ def main():
         dual.add(item[:4])
     for item in UPPER_DUALS:
         verify_upper_dual(item)
+    for item in AFFINE_CASES:
+        verify_affine_combo(item)
     all_placements = placement_set()
     assert len(all_placements) == 48
     # Exhaust every nonnegative integer shift vector, not only 0/1 five-subsets.
@@ -139,6 +174,7 @@ def main():
     print("PASS: 30 integral profiles, 4 half-integral profiles, 14 exact dual obstructions.")
     print("PASS: 96,096 nonnegative integer compositions give exactly 42 certificates on 30 placements.")
     print("PASS: four matching dual upper bounds prove the half-integral LP optimum is exactly 2.")
+    print("PASS: two signed affine combinations match fractional marginals and cancel forbidden zero-gap incidence.")
     print("PASS: exhaustive disjoint 30+4+14 partition of all 48 ordered placements.")
 
 if __name__ == "__main__":
