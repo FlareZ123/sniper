@@ -49,6 +49,19 @@ def check_top_slack_formula(max_n=1000):
         assert (n + 2) * slack_sum == 2 * (n - 1) * catalan
 
 
+def check_tail_product(max_n=100):
+    for n in range(1, max_n + 1):
+        catalan = comb(2 * n, n) // (n + 1)
+        product = Fraction(1)
+        for slack in range(n):
+            product *= Fraction(n - slack, 2 * n - slack)
+            count = ballot_cutoff_count(n, n - slack)
+            tail = Fraction(count, catalan)
+            expected_tail = (slack + 2) * product
+            assert tail == expected_tail, (n, slack, tail, expected_tail)
+            assert tail <= Fraction(slack + 2, 2 ** (slack + 1))
+
+
 def add_scaled(dst, src, scale=1, shift=0):
     need = len(src) + shift
     if len(dst) < need:
@@ -118,9 +131,11 @@ def check_curvature_counterexample():
 def main():
     check_ballot_counts()
     check_top_slack_formula()
+    check_tail_product()
     rho, curvature = check_curvature_counterexample()
     print("PASS: ballot cutoff counts agree with literal Catalan states through n=12")
     print("PASS: rho[n,n] = 2(n-1)/(n+2), exact integer identity for n=1..1000")
+    print("PASS: exact product-form slack tail and negative-binomial domination, n=1..100")
     print("PASS: exact reverse-history diagnostic refutes global concavity at n=5")
     print("rho_5:", ", ".join(f"{k}:{v}" for k, v in rho.items()))
     print("Delta^2 rho[4] =", curvature)

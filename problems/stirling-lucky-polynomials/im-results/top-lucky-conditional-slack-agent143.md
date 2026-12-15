@@ -42,7 +42,23 @@ Encode \(c_j\) as a ballot word with \(c_j\) north steps followed by one east st
 \]
 with the second binomial interpreted as zero for \(u=1\).
 
-Since \(\rho_{m,m}=\sum_{u=1}^{m-1}\Pr(M(H)\le u\mid K=m)\), summing the ballot count gives
+Put \(S=m-M(H)\). For \(0\le s\le m-1\), substituting \(u=m-s\) in the ballot count gives the exact tail law
+\[
+\Pr(S\ge s\mid K=m)
+=\frac{(s+2)\binom{2m-s-1}{m-s-1}}{\binom{2m}{m}}
+=(s+2)\prod_{j=0}^{s}\frac{m-j}{2m-j}.
+\]
+Each factor in the product is at most \(1/2\), so
+\[
+\Pr(S\ge s\mid K=m)\le\frac{s+2}{2^{s+1}}.
+\]
+For each fixed \(s\), the tail converges to \((s+2)/2^{s+1}\). Taking successive tail differences, the limiting probability mass function is
+\[
+\Pr(S=s)\longrightarrow\frac{s+1}{2^{s+2}},
+\]
+the negative-binomial distribution with parameters \((2,1/2)\), of mean 2 and variance 4. The uniform exponential tail bound implies convergence of every fixed moment.
+
+In particular, \(\rho_{m,m}=\mathbb E[S\mid K=m]\). Summing the ballot counts gives
 \[
 \begin{aligned}
 C_m\rho_{m,m}
@@ -52,8 +68,11 @@ C_m\rho_{m,m}
 &=\frac{4}{m+2}\binom{2m-1}{m-2}.
 \end{aligned}
 \]
-For \(m\ge2\), dividing by \(C_m\) and simplifying gives \(2(m-1)/(m+2)\); the formula is also immediate at \(m=1\). \(\square\)
-
+For \(m\ge2\), dividing by \(C_m\) and simplifying gives
+\[
+\boxed{\rho_{m,m}=\frac{2(m-1)}{m+2},}
+\]
+and the formula is immediate at \(m=1\).
 ## Exact obstruction to global concavity
 
 The same conditional-slack definition does **not** give a globally concave sequence in \(k\). At order five, direct exact reverse-history enumeration gives
