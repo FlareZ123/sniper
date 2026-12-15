@@ -79,3 +79,27 @@ The test imports the original encoded pair, independently rechecks the bridge,
 constructs the fan-conflict matching, checks matching uniqueness and Hall-tight
 pruning, and verifies the 174+1 path bound. The adjacent CI workflow also runs
 the original pair checker and strict Lean arithmetic kernel check.
+
+
+## General bridge criterion exposed by this example
+
+The mechanism is not specific to the numerical certificate. Let T and U be
+triangulations with k internal d-faces, and let F_v be a fan. Suppose there
+are faces a in T and b in U, both outside F_v, such that
+U'=(U minus {b}) union {a} is a triangulation. Suppose also that the
+fan-conflict neighborhood of a in F_v minus T is a singleton {f}.
+Then {a} is a Hall-tight subset in the common-fan interval theorem: the
+unique perfect matching must match a to f. Since a is common to T and U'
+and is not in F_v, the maximum shared fan interval has size at least one.
+Because neither a nor b contains v, the fan incidences are unchanged by the
+bridge flip. Therefore
+
+`dist(T,U) <= 2k - t_v(T) - t_v(U) - 1.`
+
+In the C(19,4) extremal-incidence case, k=105 and
+t_v(T)+t_v(U)=34, so this criterion yields 175. Thus a possible route to
+the global 175 upper bound is to show that every pair saturating the fan
+incidence bound admits such a one-face bridge at at least one apex with
+combined incidence 34, or to find a different argument for pairs where this
+criterion fails. The current computation establishes the criterion for this
+one pair only.
