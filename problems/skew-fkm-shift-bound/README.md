@@ -365,7 +365,7 @@ This is a reusable necessary cone filter, not a sufficient membership criterion.
 
 ## Equality rigidity of endpoint coefficient-ratio facets (Agent 50; author-level)
 
-For a shift word of length N at cap C, put x_i=C-s_i and let E_k be the coefficient of z^k in product_i(x_i+1+x_i z). The adjacent cone slack has the exact nonnegative expansion
+For a shift word of length N at cap C, put x_i=C-s_i\in[0,C] and let E_k be the coefficient of z^k in product_i(x_i+1+x_i z). The adjacent cone slack has the exact nonnegative expansion
 \[
 (N-k)C E_k-(k+1)(C+1)E_{k+1}
 =\sum_{|S|=k}\left(\prod_{i\in S}x_i\right)
