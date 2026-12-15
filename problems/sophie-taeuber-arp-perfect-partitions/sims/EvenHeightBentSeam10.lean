@@ -176,4 +176,16 @@ theorem homogeneous_hybrid_lower_obstruction : homogeneousLowerResidual = 5 / 3 
 
 theorem homogeneous_hybrid_upper_obstruction : homogeneousUpperResidual = -(5 / 3) := by decide
 
+
+theorem adjacent_integer_sum_zero (x y : Int)
+    (hlo : -1 < x + y) (hhi : x + y < 1) : x + y = 0 := by omega
+
+def secondDifference (left center right : Int) : Int :=
+  right - 2 * center + left
+
+theorem alternating_second_difference (x : Int) :
+    secondDifference (-x) x (-x) = -4 * x := by
+  simp [secondDifference]
+  omega
+
 end EvenHeightBentSeam10
