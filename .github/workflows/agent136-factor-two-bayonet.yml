@@ -1,0 +1,16 @@
+name: Agent136 factor-two bayonet credit replay
+on:
+  push:
+    branches:
+      - ci/agent136
+    paths:
+      - 'problems/weighted-prefix-cardinality/sims/factor_two_bayonet136.py'
+      - 'problems/weighted-prefix-cardinality/sims/bayonet_unbounded52.py'
+      - '.github/workflows/agent136-factor-two-bayonet.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/weighted-prefix-cardinality/sims/factor_two_bayonet136.py
