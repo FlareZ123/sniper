@@ -1,0 +1,37 @@
+name: Agent81 signed-cut triple root diagnostics and algebra
+on:
+  push:
+    branches: [ci/agent81]
+    paths:
+      - '.github/workflows/agent81-triple-zero-sharpness.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/chaudhary-diethelm-hashemishahraki-first-zeros/sims/ml_triple81.py'
+      - 'problems/chaudhary-diethelm-hashemishahraki-first-zeros/formal/TripleZero81.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/chaudhary-diethelm-hashemishahraki-first-zeros/sims
+            problems/chaudhary-diethelm-hashemishahraki-first-zeros/formal
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Install numerical diagnostic dependency
+        run: python3 -m pip install mpmath==1.3.0
+      - name: Verify pinned diagnostics and strict algebraic kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/chaudhary-diethelm-hashemishahraki-first-zeros/sims/ml_triple81.py')" = 327b736fefefdcaf2406816e701c8d7a04c541bb
+          test "$(git hash-object 'problems/chaudhary-diethelm-hashemishahraki-first-zeros/formal/TripleZero81.lean')" = 5c3b88d8fbdf9967ae77da1a0666418bf594cbeb
+          python3 'problems/chaudhary-diethelm-hashemishahraki-first-zeros/sims/ml_triple81.py'
+          cp 'problems/chaudhary-diethelm-hashemishahraki-first-zeros/formal/TripleZero81.lean' /tmp/TripleZero81.lean
+          cd /tmp
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o TripleZero81.olean TripleZero81.lean
+          LEAN_PATH=/tmp leanchecker --verbose TripleZero81
