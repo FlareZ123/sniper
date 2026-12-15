@@ -1,0 +1,22 @@
+name: Agent 98 dyadic center exhaustive replay
+on:
+  push:
+    branches: [ci/agent98]
+    paths:
+      - 'problems/compact-center-of-distances/sims/check_dyadic_centers98.py'
+      - '.github/workflows/dyadic-centers-agent98.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Check pinned source
+        run: test "$(git hash-object 'problems/compact-center-of-distances/sims/check_dyadic_centers98.py')" = b6828bea7ebccd741c6e03e9313fc63ea1d47639
+      - name: Independent exhaustive replay
+        run: python3 'problems/compact-center-of-distances/sims/check_dyadic_centers98.py' --jobs 4
