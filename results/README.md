@@ -70,3 +70,10 @@ Hence (D\le1) requires (t+\ell\ge r+s+1); proving (t+\ell\le r+s) would exclude 
 For distinct maximal chains (P=x\ldots y) and (Q=u\ldots v), saturation of any pair of their internal vertices forces a simple outside endpoint path of length (5-d_P-d_Q) for at least one endpoint pair. In particular, 2/2 chain pairs require a 3-path between some endpoint pair; 2/3 pairs require a 2- or 3-path; and 3/3 pairs require a 1-, 2-, or 3-path. The unresolved step is a cycle-space rank/degree-excess bound handling cyclic predecessor dependencies, shared-endpoint spokes, length-three witness overlaps, and leaf supports.
 
 Supporting derivation and exact predecessor conditions: [short-chain predecessor note](../problems/c6-saturation/im-results/short-chain-predecessor-agent30.md). The arithmetic identity and its defect implications are kernel-checked in [Lean](../problems/c6-saturation/im-results/short-chain-defect-invariant-agent30.lean). No complete solution is claimed.
+
+
+## Important partial research
+
+### Cograph induced-subgraph polynomial
+
+The open cograph reconstruction question now has an exact exhaustive computational extension through 15 vertices: all 1,399,068 unlabeled cographs of order 15 have distinct polynomials. Any counterexample must have at least 16 vertices. This is finite evidence, not an all-order solution; the problem remains open. See [the problem dossier](../problems/induced-subgraph-polynomial-cographs/README.md) for the source statement, methods, reproducible code, structural reductions, and unresolved proof obligations.
