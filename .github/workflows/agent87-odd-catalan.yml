@@ -1,0 +1,43 @@
+name: Agent 87 odd Catalan modular review
+on:
+  push:
+    branches:
+      - ci/agent87
+    paths:
+      - problems/boolean-zeta-catalan-eigenspaces/formal/OddCatalan87.lean
+      - problems/boolean-zeta-catalan-eigenspaces/sims/check_odd_catalan59.py
+      - .github/workflows/agent87-odd-catalan.yml
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pinned author's rational diagnostics
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/boolean-zeta-catalan-eigenspaces/sims/check_odd_catalan59.py)" = 3ee16ae8acf9ce753543dfb81c108a603068aa48
+          python3 problems/boolean-zeta-catalan-eigenspaces/sims/check_odd_catalan59.py --max-k 12
+      - name: Install pinned official Lean distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check of all-degree projective evaluations
+        run: |
+          set -euo pipefail
+          lean --version
+          test "$(git hash-object problems/boolean-zeta-catalan-eigenspaces/formal/OddCatalan87.lean)" = b780156954b9cad0861404e26d727c5457728ebb
+          lean --trust=0 -DwarningAsError=true problems/boolean-zeta-catalan-eigenspaces/formal/OddCatalan87.lean | tee "$RUNNER_TEMP/axioms.txt"
+          if grep -Eq 'sorryAx|native_decide|ofReduceBool' "$RUNNER_TEMP/axioms.txt"; then exit 1; fi
