@@ -1,0 +1,21 @@
+name: Agent126 all-radix four-block exact certificate
+on:
+  push:
+    branches: [ci/agent126]
+    paths:
+      - '.github/workflows/agent126-general-four-block-boundary.yml'
+      - 'problems/prime-cyclic-unfair-inequality/sims/ordinary_general_four_block_agent126.py'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/prime-cyclic-unfair-inequality/sims/ordinary_general_four_block_agent126.py
+          sparse-checkout-cone-mode: false
+      - name: Check literal exact certificate
+        run: |
+          test "$(git hash-object 'problems/prime-cyclic-unfair-inequality/sims/ordinary_general_four_block_agent126.py')" = '66ebca412bc0def6caf0975304d68bce8e86cbe1'
+          python3 'problems/prime-cyclic-unfair-inequality/sims/ordinary_general_four_block_agent126.py' --amax 6 --bmax 6 --cmax 7 --dmax 6
