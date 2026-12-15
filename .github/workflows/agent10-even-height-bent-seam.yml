@@ -1,0 +1,32 @@
+name: Agent 10 even-height bent-seam exact checks
+
+on:
+  push:
+    branches:
+      - ci/agent10-d10
+    paths:
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/check_even_height_bent_seam10.py'
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/EvenHeightBentSeam10.lean'
+      - '.github/workflows/agent10-even-height-bent-seam.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact rational bent-seam regression
+        run: python problems/sophie-taeuber-arp-perfect-partitions/sims/check_even_height_bent_seam10.py
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel-check of bent-seam identities
+        run: |
+          lean --trust=0 -DwarningAsError=true --error=hasSorry problems/sophie-taeuber-arp-perfect-partitions/sims/EvenHeightBentSeam10.lean
