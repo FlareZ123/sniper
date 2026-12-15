@@ -121,7 +121,7 @@ void job(int p,int S,Scratch &scratch){
    for(int y=0;y<=k+1;y++){
     if(!full&&y!=k+1)continue;if(h+(y==k)>G)continue;
     Line row[J]{},sum{};int ids[J],gaps[J],q=0;
-    for(int z=0;z<=k;z++)if(z!=y){
+    for(int z=0;z<=k;z++)if(y>=k||z!=y){
      row[z]=sec[z].base;
      if(y<k)add(row[z],sec[z].remove[y],1);
      if(z<k)ids[q++]=z;
