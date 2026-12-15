@@ -1,0 +1,75 @@
+name: Agent 131 shape 69 tight core extension
+on:
+  push:
+    branches: [ci/agent131]
+    paths:
+      - '.github/workflows/agent131-tight-core.yml'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/core69_extension_agent131.cpp'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/wang-yang-lu-even-blowup-inversion/sims/
+      - name: Install solver
+        run: |
+          set -euxo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libcadical-dev
+      - name: Build and verify first seven classes
+        working-directory: problems/wang-yang-lu-even-blowup-inversion/sims/
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD:problems/wang-yang-lu-even-blowup-inversion/sims/sharp_core_deletion142.cpp)" = 65680de80f6d4e45f6b7608cbfd55a8e4439d08c
+          test "$(git rev-parse HEAD:problems/wang-yang-lu-even-blowup-inversion/sims/build_projected_cover17.py)" = 4c3bbdc7d2c33ec86111caf13edf4f1d79c6b86b
+          python3 build_projected_cover17.py sharp_core_deletion142.cpp corebuild
+          g++ -O3 -std=c++20 core69_extension_agent131.cpp -lcadical -lpthread -o core69
+          mkdir -p core69-output
+          ./core69 0 7 1 1000000 2>&1 | tee core69-output/benchmark.txt
+          grep -E 'TOTAL cores=7 .*params=56 eliminated=56 .*remain=0 .*lowcap=0 tuplecap=0' core69-output/benchmark.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core69-benchmark
+          path: problems/wang-yang-lu-even-blowup-inversion/sims/core69-output/
+          retention-days: 7
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        start: [7, 23, 39, 55, 71, 87, 103, 119]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/wang-yang-lu-even-blowup-inversion/sims/
+      - name: Install solver
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libcadical-dev
+      - name: Build and test disjoint core classes
+        working-directory: problems/wang-yang-lu-even-blowup-inversion/sims/
+        env:
+          START: ${{ matrix.start }}
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD:problems/wang-yang-lu-even-blowup-inversion/sims/sharp_core_deletion142.cpp)" = 65680de80f6d4e45f6b7608cbfd55a8e4439d08c
+          test "$(git rev-parse HEAD:problems/wang-yang-lu-even-blowup-inversion/sims/build_projected_cover17.py)" = 4c3bbdc7d2c33ec86111caf13edf4f1d79c6b86b
+          python3 build_projected_cover17.py sharp_core_deletion142.cpp corebuild
+          g++ -O3 -std=c++20 core69_extension_agent131.cpp -lcadical -lpthread -o core69
+          mkdir -p core69-output
+          ./core69 "$START" "$((START+16))" 1 1000000 2>&1 | tee core69-output/result.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core69-sample-${{ matrix.start }}
+          path: problems/wang-yang-lu-even-blowup-inversion/sims/core69-output/
+          retention-days: 7
