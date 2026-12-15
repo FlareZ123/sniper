@@ -80,6 +80,21 @@ because any nonempty U+U contains a translate of U. The empty U case is immediat
 
 The same ceiling holds if the phases are distributed with Haar measure in a compact abelian group K containing G as a finite translation subgroup, and the S_g are Borel subsets of K. Define D_g={h in G : S_g intersects (U+h)} and assume the same obstruction for each g. On any coset of G, identify its points with G by a choice of basepoint; its local difference sets are subsets of the global D_g, so the finite inequality applies to that coset. Average over the quotient, or simply integrate the sum over s+h for h in G over Haar s, to obtain 1/4. This covers the direct finite-character translation-difference obstruction irrespective of the size of the character group or number of phase coordinates. It does NOT prove that every possible obstruction has this architecture, nor establish sharpness for all aperiodic sets. A construction surpassing 1/4 must escape at least one of the uniform-distribution or direct-difference assumptions.
 
+## 4a. Stability: near-optimal finite profiles are binary sign profiles
+
+In the finite phase model of section 4 (phase group G itself), write u=|U|/|G|, v=|U+U|/|G|, and d=(sum_g |S_g|)/|G|^2. If d>=0.24, then there exists an index-two subgroup H of G and a coset x+H such that
+
+    S_g is empty for g in H,
+    S_g is contained in x+H for g outside H.
+
+In particular any extremizer with d=1/4 is exactly the binary profile (all outside-H characters allowed, every phase in that coset). More quantitatively, if d>=1/4-epsilon with 0<=epsilon<=0.01, the profile is a subset of a full binary profile and misses at most epsilon |G|^2 of its pairs.
+
+Proof. From section 4, d<=u(1-v)<=u(1-u). Thus |u-1/2|<=sqrt(epsilon), so 0.4<=u<=0.6. Also u(v-u)=u(1-u)-u(1-v)<=epsilon, hence v-u<=0.025, and 0.4<=v<=0.625. In particular |U+U|<3|U|/2.
+
+Here is an elementary small-doubling argument, requiring no structure theorem. For every h in D=U-U, write h=a-b with a,b in U. Both a+U and b+U are subsets of U+U, so their intersection has size >=2|U|-|U+U|>|U|/2. Translating shows |U intersect (U+h)|>|U|/2. For h,l in D the sets U intersect (U+h) and U intersect (U-l) therefore intersect. An x in their intersection has x-h and x+l in U, giving h+l in D. With symmetry and zero, D is a subgroup. Summing |U intersect (U+h)| over h in D counts all ordered pairs in U exactly once; thus |D|<2|U|. Since U lies in one coset x+D and occupies more than half of it, U+U=2x+D (two subsets each larger than half the subgroup intersect for every target sum). Therefore v=|D|/|G| is the reciprocal of an integer. The interval [0.4,0.625] permits only 1/2. Put H=D.
+
+For any s in U, 2s-(U+U)=H, so the forbidden-character test of section 4 permits only g outside H. The full binary profile (g outside H, s in x+H) has exactly |G|^2/4 pairs, contains the actual profile, and differs from it in at most epsilon |G|^2 pairs. This proves stability. This refinement concerns the stated finite obstruction model, not all aperiodic constructions or arbitrary nonuniform phase distributions.
+
 ## 5. Formal evidence and scope
 
 [sims/KusShift42.lean](../sims/KusShift42.lean) (exact blob c07db4e0cadc2dd04b419b75600d3f18952334fd) passed strict local Lean 4.36.0-rc2 elaboration and independent leanchecker replay. Six reported declarations have only standard axioms (propext, Classical.choice, Quot.sound). The square-block guard, quotient residue hit, exclusion of every q-step k-term progression, and exclusion of even a nonempty shifted product rectangle are formalized with no analytic premises. The final declaration checks the integer arithmetic bound 4s <= g^2 when s <= u(g-u). The equidistribution/counting limits, profile double counting and imported group sumset theorem are prose, not formalized.
