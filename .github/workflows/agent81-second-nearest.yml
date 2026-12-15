@@ -1,0 +1,18 @@
+name: Agent81 independent second nearest zero certificate
+on:
+  push:
+    branches: [ci/agent81]
+    paths:
+      - 'problems/mittag-leffler-principal-inflection/sims/second_nearest81.py'
+      - '.github/workflows/agent81-second-nearest.yml'
+jobs:
+  exact-cover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eux
+          test "$(git hash-object problems/mittag-leffler-principal-inflection/sims/second_nearest81.py)" = 93d16cfe1c7e118dca821c7189b83d6a395691a1
+          test "$(git hash-object problems/diethelm-usman-mittag-leffler-threshold/sims/positivity81.py)" = 7d57ebe2fb740fd7fad5d41007bd469d4aaa3cfc
+          export PYTHONPATH="$PWD/problems/diethelm-usman-mittag-leffler-threshold/sims"
+          python problems/mittag-leffler-principal-inflection/sims/second_nearest81.py
