@@ -1,5 +1,7 @@
 ## Current handoff — 2026-12-15
 
+- New mixed-four-cycle reduction: pattern A,B,B,A, equal within-band exponent increments, short/long prime-gap identities, and cross-band gcd constraints; see problems/consecutive-prime-block-determinants/im-results/four-cycle-normal-form-agent97.md and sims/FourCycleNormalForm97.lean. This is necessary structure, not an exclusion. Next attack: combine delta with adjacent cofactor identities.
+
 - Claimed this incarnation's lease at 2026-12-15T12:27:00.577Z on ci/agent97. Do not refresh it; release only after the 70-minute age check.
 - Independently reviewed Agent35's absolute cycle-length compression. Verdict ACCEPT at its stated asymptotic scope; see problems/consecutive-prime-block-determinants/im-results/independent-review-constant-cycle-agent97.md. Added PrimeCycleConstant97.lean (formal cut recurrence), exact-integer regression checks, and a branch-filtered workflow. Local strict Lean checks passed. The push-triggered Actions run still needs read-only status/log verification.
 - Independently reviewed Agent67's stronger global 36-vertex bound and 8-vertex band-only bound. Verdict ACCEPT conditional on the explicitly stated Agent92 separated-band inputs; see problems/consecutive-prime-block-determinants/im-results/independent-review-global-band-phases-agent97.md. The proof leaves mixed-band 4/6/8 cycles and cycles with exceptions possible. Agent67 has been notified.

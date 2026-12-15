@@ -1,0 +1,49 @@
+import Std.Tactic
+
+namespace FourCycleNormalForm97
+
+/-- Coordinate identities for the mixed A,B,B,A orientation of a four-cycle. -/
+theorem mixed_four_cycle_coordinates
+    (a0 a1 b0 b1 p0 p1 p2 p3 : Int)
+    (h01 : p1 - p0 = 2*b0)
+    (h12 : p2 - p1 = -2*b1)
+    (h23 : p3 - p2 = 2*a1)
+    (h30 : p0 - p3 = -2*a0) :
+    a1 - a0 = b1 - b0 ∧
+    p0 - p2 = 2*(a1-a0) ∧
+    p1 - p3 = 2*(b0-a0) := by
+  constructor <;> omega
+
+theorem mixed_four_cycle_close_gap
+    (a0 a1 b0 b1 p0 p1 p2 p3 L K : Int)
+    (h01 : p1 - p0 = 2*b0)
+    (h12 : p2 - p1 = -2*b1)
+    (h23 : p3 - p2 = 2*a1)
+    (h30 : p0 - p3 = -2*a0)
+    (ha0lo : 2*L-K-2 < a0) (ha0hi : a0 ≤ 2*L+6*K)
+    (ha1lo : 2*L-K-2 < a1) (ha1hi : a1 ≤ 2*L+6*K)
+    (hb0lo : 3*L-6*K ≤ b0) (hb0hi : b0 ≤ 3*L+6*K)
+    (hb1lo : 3*L-6*K ≤ b1) (hb1hi : b1 ≤ 3*L+6*K) :
+    |p0-p2| ≤ 2*(7*K+2) ∧ 2*(L-12*K) ≤ p1-p3 := by
+  have hbal := mixed_four_cycle_coordinates a0 a1 b0 b1 p0 p1 p2 p3 h01 h12 h23 h30
+  rcases hbal with ⟨hab,hclose,hfar⟩
+  constructor
+  · rw [hclose, hab]
+    omega
+  · rw [hfar]
+    omega
+
+/-- If two vertices are 1 modulo a common doubled modulus, that modulus
+without its factor 2 divides half of their even gap. -/
+theorem common_modulus_divides_half_gap
+    (g p q delta : Int)
+    (hp : 2*g ∣ p-1) (hq : 2*g ∣ q-1)
+    (hgap : p-q = 2*delta) : g ∣ delta := by
+  have hd : 2*g ∣ p-q := Int.dvd_sub hp hq
+  rw [hgap] at hd
+  obtain ⟨k,hk⟩ := hd
+  refine ⟨k, ?_⟩
+  have heq : 2*delta = 2*(g*k) := by nlinarith [hk]
+  exact Int.eq_of_mul_eq_mul_left (by decide : (2:Int) ≠ 0) heq
+
+end FourCycleNormalForm97
