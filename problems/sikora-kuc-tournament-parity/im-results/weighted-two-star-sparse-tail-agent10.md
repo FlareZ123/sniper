@@ -112,3 +112,31 @@ Equations (3) and (6) provide the weighted, exponentially small exceptional-tail
 - no residual label outside those neighborhoods touched by a retained active core.
 
 The remaining step is to insert this sample-adaptive decomposition into A46's local phase/count-atom dichotomy and verify that the fixed residual-residual arcs between private neighborhoods are absorbed as unary marks after revealing the residual list. The present note establishes the weighted two-star and active-active tails; it does not claim that final local factorization or the full rank-ready certificate without that check.
+
+
+## 5. Removing the occupancy cutoff from the interaction tails
+
+The fixed occupancy cutoff \(J\) in the cover estimates is convenient but not necessary. One can sum over the random number of candidate anchors in the matched core endpoints.
+
+For a maximal matching of size \(s<r=\eta k\), let \(S_C\) be its \(2s\) core endpoints and let \(N_C\) be the total number of pooled candidate labels in those cores. The union of their edit neighborhoods has measure at most \(DN_C\). In the two-star cover case, at least \(\ell\ge(a-\eta)k\) distinct bad residual labels lie in this union. For fixed anchor counts \(n_1,\ldots,n_{2s}\ge1\), the factorial-witness bound for the anchors and leaves is
+
+\[
+\sqrt2\,\theta^{2s}
+\left(\prod_{j=1}^{2s}\frac{(SL)^{n_j}}{n_j!}\right)
+\frac{(SD\sum_j n_j)^\ell}{\ell!}.
+\]
+
+For any fixed \(t>0\), use \(x^\ell/\ell!\le e^{-t\ell}e^{xe^t}\), then sum over all anchor counts. The cover contribution for this \(s\) is at most
+
+\[
+\sqrt2\,{K\choose 2s}\theta^{2s}e^{-t\ell}
+\left(e^{SL e^{SD e^t}}-1\right)^{2s}
+\le
+\sqrt2\left(\frac{e k C(t)}{2s}\right)^{2s}e^{-t\ell},
+\tag{7}
+\]
+where \(C(t)=e^{SL e^{SD e^t}}-1<\infty\). Since \(\ell\ge(a-\eta)k\), choose \(t=1\) and then \(\eta>0\) sufficiently small; the right side is \(e^{-c k}\), uniformly over \(1\le s<\eta k\). Thus the two-star tail does not require a per-core occupancy cutoff.
+
+For the active-active core graph, a maximal matching of size \(s<\eta k\) has at most \(2s\) endpoint cores, and all but \(2s\) bad cores supply distinct candidate-label leaves in the union of the endpoint neighborhoods. Here \(\ell\ge(a-2\eta)k\). The same calculation, with \(\ell\ge(a-2\eta)k\), proves an exponential cover tail without an occupancy cutoff.
+
+The matching estimates already required no occupancy cutoff. Consequently, the weighted multi-touch and active-active interaction tails hold for the full Poisson candidate pools. A fixed occupancy cutoff is needed only if one wants a deterministic per-core bound on the private-region intensity \(\mu(B_i)\le D J_0\) for the local marked theorem; it is no longer needed to prove the interaction deletion estimates.
