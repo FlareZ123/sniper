@@ -1,0 +1,40 @@
+name: Ouyang sixteen scalar and exact finite replay (Agent 24)
+on:
+  push:
+    branches: [ci/agent24]
+    paths:
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-sixteen/**'
+      - '.github/workflows/agent24-ouyang-sixteen.yml'
+jobs:
+  scalar:
+    timeout-minutes: 90
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-sixteen
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 make16.py
+          g++ -O3 -march=native -std=c++17 -DSIZE=16 hist16.cpp -o hist16
+          g++ -O3 -march=native -std=c++17 -DSIZE=16 hist16-prefix.cpp -o hist16-prefix
+          g++ -O3 -march=native -std=c++17 gap16.cpp -o gap16
+          ./gap16
+          python3 replay16.py scalar
+  finite:
+    timeout-minutes: 90
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        prime: [73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251]
+    defaults:
+      run:
+        working-directory: problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-sixteen
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 make16.py
+          g++ -O3 -march=native -std=c++17 runs16.cpp -o runs16
+          g++ -O3 -march=native -std=c++17 witness16.cpp -o witness16
+      - run: python3 replay16.py ${{ matrix.prime }}
