@@ -98,9 +98,9 @@ Then the signature cell gives \(\gamma_q\ge c'\,2^{-Jq}\). On the other hand, (2
 
 Fix an exceptional fraction \(a>0\). Choose \(\eta,\theta_0,\epsilon,B,\theta\) in the noncircular order recorded in sparse-activation-light-complement-agent10.md. The high-rate common exception has an exponential \(V\)-weighted count tail; the multi-touch and active-active interaction sets have exponential tails by the untruncated matching/cover estimates in weighted-two-star-sparse-tail-agent10.md. For any fixed local cutoff \(Q\), the total candidate labels in cores with \(N_i\ge Q\) and the total private residual labels in cores with \(q_i\ge Q\) have exponential weighted tails by private-occupancy-tail-agent10.md.
 
-Taking a union bound, there are constants \(c,C>0\), depending on the fixed parameters but not on \(m\), such that
+Assuming A123's pooled factorial-witness estimate, taking a union bound gives constants \(c,C>0\), depending on the fixed parameters but not on \(m\), such that
 \[
 \mathbb E\!\left[V\,\mathbf1_{\{\text{more than }a k\text{ constraints are omitted}\}}\right]
 \le C e^{-ck}. \tag{4}
 \]
-Moreover, the occupancy-tail rates can be made smaller than any prescribed \(e^{-uQ}\) by increasing \(Q\). Thus the *global* sparse-activation, interaction deletion, and conditional factorization steps are complete at the weighted exponential scale. The only remaining proof obligation is to compare the local count-atom lower bound for the retained bounded local system with these occupancy tails; no global interaction or layer-cake estimate remains open.
+Moreover, the occupancy-tail rates can be made smaller than any prescribed \(e^{-uQ}\) by increasing \(Q\). Thus, conditional on A123's estimate, the *global* sparse-activation, interaction deletion, and conditional factorization steps are complete at the weighted exponential scale. The only remaining proof obligation is to compare the local count-atom lower bound for the retained bounded local system with these occupancy tails; no global interaction or layer-cake estimate remains open.
