@@ -8,6 +8,7 @@ on:
       - 'problems/proper-hat-guessing-wheels/sims/w7_low_exception_triples_agent89.py'
       - 'problems/proper-hat-guessing-wheels/sims/w7_low_exception_residual_agent89.py'
       - 'problems/proper-hat-guessing-wheels/sims/CheckLRAT54.lean'
+      - 'problems/proper-hat-guessing-wheels/sims/W7ResidualCases89.lean'
       - '.github/workflows/agent89-w7-low-exception-residual.yml'
 
 permissions:
@@ -35,6 +36,7 @@ jobs:
             /problems/proper-hat-guessing-wheels/sims/w7_low_exception_triples_agent89.py
             /problems/proper-hat-guessing-wheels/sims/w7_triple_patterns_agent89.py
             /problems/proper-hat-guessing-wheels/sims/CheckLRAT54.lean
+            /problems/proper-hat-guessing-wheels/sims/W7ResidualCases89.lean
           sparse-checkout-cone-mode: false
 
       - name: Install checksum-pinned Lean and CaDiCaL
@@ -50,6 +52,10 @@ jobs:
           ./configure
           make -j2
           echo "$PWD/build" >> "$GITHUB_PATH"
+
+      - name: Kernel-check exact residual orbit catalogue
+        run: |
+          lean --trust=0 --error=hasSorry -DwarningAsError=true "$GITHUB_WORKSPACE/problems/proper-hat-guessing-wheels/sims/W7ResidualCases89.lean"
 
       - name: Solve and independently certify the ten residual patterns
         env:
