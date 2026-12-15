@@ -1,8 +1,8 @@
 import Std
 namespace BinaryChainLogic16
 def AClause (x : Nat -> Bool) (i : Nat) : Prop := x 0 = true -> x i = true
-def BClause (x : Nat -> Bool) (i : Nat) : Prop := x 0 = true \/ (Exists fun j => 1 <= j /\\ j < i /\\ x j = false) \/ x i = true
-def CClause (x : Nat -> Bool) (k : Nat) : Prop := x 0 = true \/ Exists fun j => 1 <= j /\\ j <= k /\\ x j = false
+def BClause (x : Nat -> Bool) (i : Nat) : Prop := x 0 = true \/ (Exists fun j => 1 <= j /\ j < i /\ x j = false) \/ x i = true
+def CClause (x : Nat -> Bool) (k : Nat) : Prop := x 0 = true \/ Exists fun j => 1 <= j /\ j <= k /\ x j = false
 theorem prefix_true_of_zero_false (k : Nat) (x : Nat -> Bool) (hx0 : x 0 = false)
     (hB : forall i, 1 <= i -> i <= k -> BClause x i) :
     forall i, 1 <= i -> i <= k -> x i = true := by
@@ -54,11 +54,12 @@ end BinaryChainLogic16
 #print axioms BinaryChainLogic16.unique_solution
 
 
+namespace BinaryChainLogic16
 def allTrue : Nat -> Bool := fun _ => true
 
 theorem all_true_satisfies (k : Nat) :
-    (forall i, 1 <= i -> i <= k -> AClause allTrue i) /\\
-    (forall i, 1 <= i -> i <= k -> BClause allTrue i) /\\
+    (forall i, 1 <= i -> i <= k -> AClause allTrue i) /\
+    (forall i, 1 <= i -> i <= k -> BClause allTrue i) /\
     CClause allTrue k := by
   constructor
   · intro i hi1 hik hx
@@ -70,15 +71,15 @@ theorem all_true_satisfies (k : Nat) :
 
 theorem exists_unique_solution (k : Nat) :
     Exists fun x =>
-      (forall i, 1 <= i -> i <= k -> AClause x i) /\\
-      (forall i, 1 <= i -> i <= k -> BClause x i) /\\
-      CClause x k /\\
+      (forall i, 1 <= i -> i <= k -> AClause x i) /\
+      (forall i, 1 <= i -> i <= k -> BClause x i) /\
+      CClause x k /\
       (forall i, i <= k -> x i = true) := by
   refine ⟨allTrue, ?_⟩
   rcases all_true_satisfies k with ⟨hA, hB, hC⟩
   refine ⟨hA, hB, hC, ?_⟩
   intro i hik
   rfl
-
+end BinaryChainLogic16
 #print axioms BinaryChainLogic16.all_true_satisfies
 #print axioms BinaryChainLogic16.exists_unique_solution
