@@ -1,4 +1,4 @@
-name: Agent84 doubly resolving sets exact core reduction
+name: Agent84 Wang-Sun exact coefficient layers
 on:
   push:
     branches:
@@ -8,11 +8,11 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: problems/metric-dimension-cyclomatic-fpt
+          sparse-checkout: problems/wang-sun-circular-restricted-sumsets
       - name: Pinned Lean 4.36.0-rc2
         shell: bash
         run: |
@@ -22,35 +22,18 @@ jobs:
           echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
           tar --zstd -xf /tmp/lean.tar.zst -C /tmp
           echo "/tmp/lean-$v-linux/bin" >> "$GITHUB_PATH"
-      - name: Exact source and graph-semantic DRS theorem
-        working-directory: problems/metric-dimension-cyclomatic-fpt/sims/
+      - name: Strict universal weak-intersection lemma
+        working-directory: problems/wang-sun-circular-restricted-sumsets/sims
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object Route84.lean.gz)" = 21cd270927751b750ade53e097169e908353b1db
-          test "$(git hash-object Graft84.lean.gz)" = 15605a756d0972d0d1588df65535a05c2ed850f9
-          test "$(git hash-object DRSGraft84.lean.gz)" = f8c654555e4fe04886ceb8f78a79283d76a3987d
-          for f in Route84 Graft84 DRSGraft84; do gzip -dc "$f.lean.gz" > "$f.lean"; done
-          echo "1092a5c6174a7fee2cff66dc865c7e3e3e57e56ffe8585a57b613ad31732c00a  DRSGraft84.lean" | sha256sum -c
-          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Route84.olean Route84.lean
-          LEAN_PATH=. lean --trust=0 --error=hasSorry -DwarningAsError=true -o Graft84.olean Graft84.lean
-          LEAN_PATH=. lean --trust=0 --error=hasSorry -DwarningAsError=true DRSGraft84.lean | tee /tmp/drs84.log
-          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' /tmp/drs84.log)" -eq 6
-          if grep 'depends on axioms:' /tmp/drs84.log | grep -Ev 'depends on axioms: \[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]$'; then exit 1; fi
-      - name: Independent exhaustive connected graph atlas
-        working-directory: problems/metric-dimension-cyclomatic-fpt/sims/
+          lean --trust=0 --error=hasSorry -DwarningAsError=true WeakCycle84.lean | tee /tmp/weak84.log
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' /tmp/weak84.log)" -eq 4
+          if grep 'depends on axioms:' /tmp/weak84.log | grep -Ev 'depends on axioms: \[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]$'; then exit 1; fi
+      - name: Exact rational moment and rank-one census
+        working-directory: problems/wang-sun-circular-restricted-sumsets/sims
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object drs_core84.py)" = 2c2ebf0d9f6d64791a3dbb4f7be442a4a18a8f26
-          python -m pip install networkx==3.6.1
-          python drs_core84.py
-      - name: Strict universal representative compression proof
-        working-directory: problems/metric-dimension-cyclomatic-fpt/sims
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(git hash-object Compression84.lean)" = 0a7cb7341465c4ba3c9fb89713efc579a1e83445
-          lean --trust=0 --error=hasSorry -DwarningAsError=true Compression84.lean | tee /tmp/compression84.log
-          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' /tmp/compression84.log)" -eq 5
-          if grep 'depends on axioms:' /tmp/compression84.log | grep -Ev 'depends on axioms: \[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]$'; then exit 1; fi
+          python -m pip install sympy==1.14.0
+          python sun_moment84.py --max-excess 8
