@@ -71,7 +71,21 @@ lies in the blocking event: on \(C\), \(x_1-x_0>a\) and \(x_2-x_0<2a\). Let
 \quad b=3\sin1,\quad c=\frac32\sin2,\quad d=\det\Sigma
 =27-6b^2+2b^2c-3c^2.
 \]
-The alternating Taylor series give \(0.8414<\sin1<0.8416\) and \(0.9092<\sin2<0.9094\). Hence \(2.5242<b<2.5248\), \(1.3638<c<1.3641\). On this rectangle, \(\partial_b d=4b(c-3)<0\) and \(\partial_c d=2b^2-6c>0\), so
+The alternating Taylor series give the explicit rational enclosures
+\[
+1-\frac16+\frac1{120}-\frac1{5040}
+<\sin1<
+1-\frac16+\frac1{120}-\frac1{5040}+\frac1{362880},
+\]
+\[
+2-\frac86+\frac{32}{120}-\frac{128}{5040}
++\frac{512}{362880}-\frac{2048}{39916800}
+<\sin2<
+2-\frac86+\frac{32}{120}-\frac{128}{5040}
++\frac{512}{362880}-\frac{2048}{39916800}
++\frac{8192}{6227020800}.
+\]
+Comparison of these rational numbers gives \(0.8414<\sin1<0.8416\) and \(0.9092<\sin2<0.9094\). Hence \(2.5242<b<2.5248\), \(1.3638<c<1.3641\). On this rectangle, \(\partial_b d=4b(c-3)<0\) and \(\partial_c d=2b^2-6c>0\), so
 \[
 d>d(2.5248,1.3638)>0.55.
 \]
