@@ -18,7 +18,7 @@ The H93 length budget is also exact: the middle floor-length sum is 1491, and th
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 232 |
+| Complete candidates awaiting verification | 233 |
 | Internally verified solutions | 1462 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
