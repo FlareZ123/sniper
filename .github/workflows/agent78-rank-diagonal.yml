@@ -1,4 +1,4 @@
-name: Agent 78 bounded-rank literal pruning
+name: Agent 78 lower bayonet rank caps
 on:
   push:
     branches:
@@ -12,17 +12,21 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        rank: [3, 4, 5, 6]
+        rank: [2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
             /problems/weighted-prefix-cardinality/sims/bayonet_bounded_rank78.py
           sparse-checkout-cone-mode: false
-      - run: python3 problems/weighted-prefix-cardinality/sims/bayonet_bounded_rank78.py ${{ matrix.rank }} 30
+      - run: python3 problems/weighted-prefix-cardinality/sims/bayonet_bounded_rank78.py ${{ matrix.rank }} 30 0,2,1,1,2,2
   ud:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        prof: ['0,2,1,1,2', '0,2,1,1,2,0,4']
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,4 +35,4 @@ jobs:
           sparse-checkout-cone-mode: false
       - run: |
           python3 -c "import ctypes; ctypes.CDLL('libz3.so.4')" || (sudo apt-get update && sudo apt-get install -y libz3-4)
-          python3 problems/weighted-prefix-cardinality/sims/bayonet_shifted_ud78.py 0,2,1,1,2,2 120000
+          python3 problems/weighted-prefix-cardinality/sims/bayonet_shifted_ud78.py ${{ matrix.prof }} 120000
