@@ -1,0 +1,52 @@
+name: Agent7 unequal maxima rainbow stability kernel certificate
+on:
+  push:
+    branches: [ci/agent7]
+    paths:
+      - 'problems/tian-wu-rainbow-stability/sims/UnequalRainbow7.lean.gz'
+      - 'problems/tian-wu-rainbow-stability/im-results/unequal-maxima-sharp-stability-agent7.md'
+      - 'problems/tian-wu-rainbow-stability/im-results/rainbow-stability-review-agent7.md'
+      - 'problems/tian-wu-rainbow-stability/results/root-compression-stability-agent98.md'
+      - 'problems/tian-wu-rainbow-stability/results/complete-intersection-sharp-stability-agent3.md'
+      - '.github/workflows/agent7-rainbow-stability.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/tian-wu-rainbow-stability/sims/UnequalRainbow7.lean.gz
+            problems/tian-wu-rainbow-stability/im-results/unequal-maxima-sharp-stability-agent7.md
+            problems/tian-wu-rainbow-stability/im-results/rainbow-stability-review-agent7.md
+            problems/tian-wu-rainbow-stability/results/root-compression-stability-agent98.md
+            problems/tian-wu-rainbow-stability/results/complete-intersection-sharp-stability-agent3.md
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Check frozen source, strict compile and kernel replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object 'problems/tian-wu-rainbow-stability/sims/UnequalRainbow7.lean.gz')" = 1966712942784c8a3b68a7a4cb2477aa15c86257
+          test "$(git hash-object 'problems/tian-wu-rainbow-stability/im-results/unequal-maxima-sharp-stability-agent7.md')" = f8ccaaffa10471cd983643a5d8286e2f0f23be8f
+          test "$(git hash-object 'problems/tian-wu-rainbow-stability/im-results/rainbow-stability-review-agent7.md')" = 116f7920bd1542722e900f617720d7c425aec664
+          test "$(git hash-object 'problems/tian-wu-rainbow-stability/results/root-compression-stability-agent98.md')" = 594addf477416921e2196c965ae87f89e182234e
+          test "$(git hash-object 'problems/tian-wu-rainbow-stability/results/complete-intersection-sharp-stability-agent3.md')" = fc7ba79cdce419a66283f36f606b1fe12caad40a
+          gzip -dc 'problems/tian-wu-rainbow-stability/sims/UnequalRainbow7.lean.gz' > UnequalRainbow7.lean
+          test "$(git hash-object UnequalRainbow7.lean)" = ee59f02ffa86e60a1e230212e8f032a60f2d8984
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o UnequalRainbow7.olean UnequalRainbow7.lean 2>&1 | tee compile.log
+          grep -Fx "'UnequalRainbow7.heterogeneous_bound' depends on axioms: [propext, Classical.choice, Quot.sound]" compile.log
+          grep -Fx "'UnequalRainbow7.heterogeneous_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]" compile.log
+          grep -Fx "'UnequalRainbow7.root_supports_intersecting' depends on axioms: [propext, Classical.choice, Quot.sound]" compile.log
+          grep -Fx "'UnequalRainbow7.compression_compatible' depends on axioms: [propext, Quot.sound]" compile.log
+          ! grep -E 'sorryAx|native_decide|error:' compile.log
+          LEAN_PATH="$PWD" leanchecker UnequalRainbow7
