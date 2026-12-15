@@ -1,0 +1,22 @@
+name: Agent42 rank-six exact GF2 obstruction
+on:
+  push:
+    branches: [ci/agent42]
+    paths:
+      - 'problems/equal-rank-support-partitions/sims/rank6_witness42.py'
+      - '.github/workflows/agent42-rank6-witness.yml'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/equal-rank-support-partitions/sims/rank6_witness42.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          test "$(git hash-object 'problems/equal-rank-support-partitions/sims/rank6_witness42.py')" = c2c291ba1b332c25ea5ed8d21e8c020617af170a
+          python3 'problems/equal-rank-support-partitions/sims/rank6_witness42.py'
