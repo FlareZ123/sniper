@@ -21,7 +21,7 @@ def main():
         assert B - A == M
         assert A*B == 1 + M*x
         assert x == r + (2*k+1)*(r*h+t) + k*(k+1)*h*c
-        assert x >= 2*h*(h-2)
+        assert x >= 2*h*h-h-2
         assert gcd(A, B) == 1
         assert gcd(A, M) == 1
         assert gcd(B, M) == 1
@@ -33,7 +33,7 @@ def main():
 
 
     for h in (6, 10, 14, 18):
-        assert (1 << (h//2)) < 2*h*(h-2)
+        assert (1 << (h//2)) < 2*h*h-h-2
     print("small-gap exclusions: 6, 10, 14, 18")
 
 
