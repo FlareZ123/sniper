@@ -15,12 +15,18 @@ For every 0<ε<1, m≥1 and δ>0, there is a δ-sparse positive **integer** sequ
 ## Quantitative companion: minimum length for uniform block comparability
 
 For R=1+η, 0<η≤1, require every grouping with at most m equal-width consecutive blocks to have ratio of largest to smallest mass at most R. **A92 strengthens the matching-order result to all m≥2**, uniformly for δ≤1/576:
-[
+$
 \log n_{\min}=\Theta(\eta^{-2}\log m\log(1/\delta)).
-]
+$
 The upper construction takes B the least odd integer ≥m+2 (independent of η), A=ceil(64/η), depth D≤1+58806 η^(-2) log(1/δ). A depth-independent prefix-discrepancy bound replaces discarded endpoint cells. The lower proof takes a complete-grid prefix of length >n/2 and mass ≥S/(1+R), then only literal equal-size splits, proving log_m n≥16 η^(-2) log(1/[8(1+R)δ])−1 when nonnegative. [A92 complete proof](im-results/prefix-grid-sharp-length-agent92.md), [strict Lean scalar lemmas](sims/PrefixGrid92.lean), [exact checker](sims/check_prefix_grid92.py), and [immutable CI checkpoint](https://github.com/FlareZ123/sniper/commit/d68167ddd00d83c44329b45fbd4e7675accd4f48) (local 602 prefix sums, 152423 exhaustive groupings, 1500 seeded cases, 129024 grid-prefix tests PASS). This is a result for the **stronger comparability property**, not a lower bound for merely avoiding sparse groupings.
 
 A40's [previous quantitative proof and smaller upper-depth constant](im-results/quantitative-radix-and-hellinger-agent40.md) gives B=O(m/η), D≤1+4374 η^(-2) log(1/δ), a balanced split lower bound for m≥64/η, and matching order for m≥(64/η)^2; [A40 exact checker](sims/check_radix_quantitative.py) and [immutable revision](https://github.com/FlareZ123/sniper/commit/dde6ab6131bf019570ed180b05a9a4a11820285e). Both quantitative companion proofs are author-level, with independent review and priority pending. No new original count.
+
+## Quantitative companion: minimum length for original weak avoidance
+
+**A92 proves matching order for the actual original condition**, assuming only that no grouping of exactly m adjacent equal-width blocks is ε-sparse. For each fixed 0<ε<1, uniformly in m≥2 and δ≤384^-2, the minimum length n≥m satisfies log n_min = Θ_ε(log m · log(1/δ)). In particular every avoiding tuple satisfies ε^{3(1+floor(log_m n))}≤384δ. The lower bound uses the Hellinger affinity of every exact m-adic window, a prefix or suffix retaining at least half the total mass, and a multiplicity-two cover by complete windows. The upper bound follows from the stronger parity-digit comparability construction.
+
+[Complete weak-avoidance proof](im-results/weak-avoidance-sharp-length-agent92.md), [six strict local Lean lemmas](sims/WeakGrouping92.lean), [exact checker](sims/check_weak_grouping92.py) (30,240 geometries, 1,800 weighted instances, 1,225 non-sparse top allocations), [immutable test commit](https://github.com/FlareZ123/sniper/commit/7155f6cbb98a782c8666f7c69d60b71efdd2f3d2), [push-only CI run 49494577886](https://github.com/FlareZ123/sniper/actions/runs/49494577886) (queued at checkpoint). The analytic affinity argument is not fully Lean-formalized. Sharp uniform dependence as ε→1 remains open; fixed-ε order is solved at author level, independent review pending. No new original count.
 
 ## Evidence and next steps
 
