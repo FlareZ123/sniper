@@ -164,3 +164,12 @@ theorem localRegularCards_force_empty_or_complete
     by_contra hfalse
     have htrue : adj x y = true := by cases h : adj x y <;> simp_all
     exact hedge ⟨x, y, hxy, htrue⟩
+
+
+/-- Handshake identity for a graph whose one-vertex-deleted cards all have
+the same edge count. If the original graph is r-regular on k+1 vertices and
+each deleted card has m edges, then 2m=(k-1)r. -/
+theorem uniformCardEdgeCount_divisibility (k m r e : Nat)
+    (hcard : e = m + r)
+    (hhandshake : 2 * e = (k + 1) * r) :
+    2 * m = (k - 1) * r := by omega
