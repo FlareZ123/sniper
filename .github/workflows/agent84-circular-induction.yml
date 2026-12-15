@@ -1,0 +1,44 @@
+name: Agent 84 all-even circular sumset formalization
+on:
+  push:
+    branches:
+      - ci/agent84
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/wang-sun-circular-restricted-sumsets
+      - name: Pin author and test sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Checkout $(git rev-parse HEAD)"
+          test "$(git hash-object problems/wang-sun-circular-restricted-sumsets/results/disproof-agent131.md)" = 1bc41dcbfeec2fb71fe47269d7bf38ba525694cb
+          test "$(git hash-object problems/wang-sun-circular-restricted-sumsets/sims/SunCircular84.lean)" = c0cc71e92a6743ad8714ad27303cbd0875531432
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay generic semantics and unbounded even-cycle theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          f=problems/wang-sun-circular-restricted-sumsets/sims/SunCircular84.lean
+          ! grep -nE '\b(sorry|admit|native_decide|axiom)\b' "$f"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true "$f" | tee "$RUNNER_TEMP/SunCircular84.log"
+          ! grep -iE 'sorryAx|ofReduceBool|implemented_by' "$RUNNER_TEMP/SunCircular84.log"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/SunCircular84.log")" = 18
