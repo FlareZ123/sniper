@@ -1,0 +1,55 @@
+name: Agent 28 d3 effective cutoff and finite exception classification
+on:
+  push:
+    branches:
+      - ci/agent28
+    paths:
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/shifted_d3_cutoff28.py'
+      - '.github/workflows/agent28-shifted-d3.yml'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/nested-binomial-hypergraph-log-concavity/sims/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python problems/nested-binomial-hypergraph-log-concavity/sims/shifted_d3_cutoff28.py
+  finite-sturm:
+    strategy:
+      fail-fast: false
+      matrix:
+        range: ['4 20', '22 40', '42 62']
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/nested-binomial-hypergraph-log-concavity/sims/
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libgmp-dev
+          g++ -O3 -std=c++17 problems/nested-binomial-hypergraph-log-concavity/sims/shifted_roots10.cpp -lgmpxx -lgmp -o /tmp/sturm
+          read lo hi <<< "${{ matrix.range }}"
+          /tmp/sturm "$hi" 3 "$lo" 3 | tee /tmp/sturm.log
+          python - "$lo" "$hi" <<'PY'
+          import sys
+          lo,hi=map(int,sys.argv[1:])
+          lines=open('/tmp/sturm.log').read().splitlines()
+          rows=[l.split() for l in lines if l and l[0].isdigit()]
+          assert [int(r[0]) for r in rows]==list(range(lo,hi+1,2))
+          for r in rows:
+              t=int(r[0])
+              assert int(r[1])==3
+              if t in (4,6):
+                  assert r[-2:]==['not','RR-simple'],r
+                  assert int(r[6])<int(r[3]),r
+              else:
+                  assert r[-1]=='RR-simple',r
+          print('PASS exact finite exception classification',lo,hi)
+          PY
