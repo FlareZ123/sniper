@@ -32,10 +32,10 @@ The established positive-hook and correction-recurrence estimates give, for \(1\
 [t^{j-1}]W/p_j\le(c^2/R)(c/R)^{j-1},\qquad
 [t^j]W/p_j\le(c^2/R)(c/R)^j.
 \]
-Since \(S\ge4(c+2)^2\), we have \(c/S\le1/36\), \(c^2/S\le1/4\), and \(c^3/S^2\le1/144\). Therefore
+Since \(S\ge4(c+2)^2\), we have \(c/S\le1/32\), \(c^2/S\le1/4\), and \(c^3/S^2\le1/128\). Therefore
 \[
-\frac{13}{18}p_j\le [t^j]P\le
-\left(1+\frac12+\frac1{144}\right)p_j.
+\frac{23}{32}p_j\le [t^j]P\le
+\left(1+\frac12+\frac1{128}\right)p_j.
 \tag{A}
 \]
 
@@ -64,7 +64,7 @@ For example, \(c!\le2^{c^2}\) and \(c+2\le2^{c+1}\) make the strict inequality i
 \boxed{\frac{Cp_j}{2}\le f_j\le2Cp_j\quad(1\le j\le c).}
 \tag{B}
 \]
-For the lower inequality, \(13/18-1/8-1/32>1/2\); for the upper inequality, \(1+1/2+1/144+1/8+1/32<2\).
+For the lower inequality, \(23/32-1/8-1/32>1/2\); for the upper inequality, \(1+1/2+1/128+1/8+1/32<2\).
 
 ## The constant coefficient
 
