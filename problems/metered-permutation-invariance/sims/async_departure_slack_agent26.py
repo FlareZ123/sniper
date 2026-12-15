@@ -68,8 +68,55 @@ def check_deletions():
     return checked
 
 
+def fifo_trace(preferences, n, meter):
+    queue = []
+    occupied = set()
+    rows = []
+    for i, a in enumerate(preferences, 1):
+        site = next((p for p in range(a, n) if p not in occupied), None)
+        if site is None:
+            rows.append({"arrival": i, "failed": True, "occupied": set(occupied)})
+            return rows
+        queue.append((i, site))
+        occupied.add(site)
+        before_departure = set(occupied)
+        departed = None
+        if len(queue) > meter:
+            departed = queue.pop(0)
+            occupied.remove(departed[1])
+        rows.append({
+            "arrival": i, "parked": site, "before_departure": before_departure,
+            "departed": departed, "occupied": set(occupied),
+        })
+    return rows
+
+
+def check_fifo_counterexample():
+    # Forward coordinates, first vacant site >= preference.
+    preferences = [2, 1, 0, 2, 1, 1, 0, 3]
+    small = fifo_trace(preferences, 4, 2)
+    large = fifo_trace(preferences, 4, 3)
+    assert small[-1]["failed"] is True
+    assert large[-1]["parked"] == 3
+    # At arrival 7, after both parking insertions but before releases,
+    # the cut h=3 has zero slack. The smaller releases site 1, the larger
+    # releases site 3, consuming that zero slack and breaking domination.
+    srow, lrow = small[6], large[6]
+    c, d = srow["before_departure"], lrow["before_departure"]
+    assert c == {0, 1, 3} and d == {0, 1, 2, 3}
+    assert tail(sum(1 << x for x in c), 3, 4) == 1
+    assert tail(sum(1 << x for x in d), 3, 4) == 1
+    assert srow["departed"] == (5, 1)
+    assert lrow["departed"] == (4, 3)
+    assert tail(sum(1 << x for x in srow["occupied"]), 3, 4) == 1
+    assert tail(sum(1 << x for x in lrow["occupied"]), 3, 4) == 0
+    return preferences
+
+
 if __name__ == "__main__":
     ni = check_insertions()
     nd = check_deletions()
+    witness = check_fifo_counterexample()
     print(f"INSERTION PASS: {ni} exact dominated-set/preference cases, n<=8")
     print(f"DELETION PASS: {nd} exact dominated-set/departure-pair cases, n<=7")
+    print(f"FIFO COUNTEREXAMPLE PASS: n=4, meters 2/3, preferences={witness}; larger succeeds, smaller fails")
