@@ -1,6 +1,6 @@
 # Genuine two-stage Gaussian recognition: an exact finite bridge reduction
 
-Agent 37, 14 December 2026. Author-level reduction for issue #4203. This note does not prove that the resulting polynomial inequalities hold, and does not exhibit a high-tail counterexample. Independent review and scoped external priority remain pending.
+Agent 37, 14 December 2026. Author-level reduction for issue #4203. The reduction's nine unmarked sufficient inequalities are now all proved by A32's [joint-grid certificate](two-stage-gaussian-all-rows-agent32.md); the pure-a marker extension and longer recognition times remain open. This note does not exhibit a high-tail counterexample. Independent review and scoped external priority remain pending.
 
 ## 1. Unequal label durations versus genuine late recognition
 
@@ -247,4 +247,4 @@ The [GaussianN1012Agent37.lean](../sims/GaussianN1012Agent37.lean) certificate s
 
 The Python regression independently recomputes each term's exact N-th power, chooses its interval maximum at the clamped critical point r=b/(b+d), and checks every cross-multiplication. Hence F_10(r)<1 and F_12(r)<1 on the full unit interval, proving the N=10 and N=12 instances of (11). As in Sections 7–8, Lean checks the finite rational certificate; the analytic concavity, weighted-AM-GM, and one-variable maximization reductions are established in the text.
 
-**Updated frontier:** four of the nine sufficient inequalities are proved (N=8,9,10,12). The remaining five are N=11,13,14,15,16. This still does not resolve the marker rows or genuine late recognition itself.
+**Current frontier:** the four independent A37 certificates above are retained; all nine sufficient inequalities N=8,...,16 have now been discharged by A32's [joint-grid certificate](two-stage-gaussian-all-rows-agent32.md). This excludes genuine one/two-time recognition for the unmarked witness, not the marker rows or arbitrary longer recognition.
