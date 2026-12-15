@@ -12,9 +12,9 @@ Use the universal rank-four lattice of [A83](universal-rank-four-w5-agent83.md),
 
 For an inclusion-minimal positive-score witness (U), [A64](w5-exposed-face-bound-agent64.md) gives score 1, at most one global private right at every left point, and the hyperedge sparsity
 $$
-L(R)\le |R|-1\quad$\varnothing\ne R\subseteq U$,\qquad L(U)=n-1,
+L(R)\le |R|-1\quad(\varnothing\ne R\subseteq U),\qquad L(U)=n-1,
 $$
-where (L(R)) counts global nonprivate rights whose full left neighborhood lies in (R). All occupied exposed subfaces inherit positive local score. In each tetrahedron define (A_F=a_2-6\), (B_F=a_3-8\), (C_F=a_4-9\), $s_F=|F|-\sum_{j\ge2}a_j\ge1\$, (q_F=|F|-p_F\). Here (a_j) denotes its local right-degree counts. Then $A_F,B_F,C_F\ge0$, (C_F-A_F=q_F+3(s_F-1)), and [A125](w5-two-pair-defect20-agent125.md) gives
+where (L(R)) counts global nonprivate rights whose full left neighborhood lies in (R). All occupied exposed subfaces inherit positive local score. In each tetrahedron define (A_F=a_2-6), (B_F=a_3-8), (C_F=a_4-9), (s_F=|F|-Σ_{j≥2}a_j≥1), (q_F=|F|-p_F). Here (a_j) denotes its local right-degree counts. Then (A_F,B_F,C_F≥0), (C_F-A_F=q_F+3(s_F-1)), and [A125](w5-two-pair-defect20-agent125.md) gives
 $$
 A_F+B_F+C_F=20+\ell_F,\quad \ell_F\ge0.
 $$
@@ -30,39 +30,39 @@ All these gaps/excesses are nonnegative integers. The established exact identiti
 $$
  W+X=180+d_2+d_3+d_4+\ell,\quad Q=W-7X-2Y+d_2-d_4\ge3t,\quad 4t+d_2\ge12,
 $$
-and (e_6=203+(n-p)+W\).
+and (e_6=203+(n-p)+W).
 
 ## 2. A spanning tree representing all nonprivate right points
 
-**Shrinking lemma.** Let a finite multihypergraph on a nonempty vertex set (V) have exactly (|V|-1) hyperedges of size at least two, with at most (|R|-1) hyperedges contained in every nonempty $R\subseteq V$. One may select two vertices of each hyperedge so that the resulting ordinary edges form a spanning tree, with one edge for each hyperedge.
+**Shrinking lemma.** Let a finite multihypergraph on a nonempty vertex set (V) have exactly (|V|-1) hyperedges of size at least two, with at most (|R|-1) hyperedges contained in every nonempty (R⊆ V). One may select two vertices of each hyperedge so that the resulting ordinary edges form a spanning tree, with one edge for each hyperedge.
 
 Proof by induction on (|V|). For one vertex there are no edges; for two vertices the assertion is immediate. If there is a proper tight subset (R) of size at least two, shrink its internal hypergraph by induction, then contract (R) to one vertex and delete its (|R|-1) internal hyperedges. Every remaining edge still has size at least two. For a subset containing the contracted vertex, lift it to the original vertex set and subtract (|R|-1) from the sparsity bound; for other subsets the bound is unchanged. The quotient has exactly one fewer edge than vertex and is sparse. Shrink it inductively and lift each selected endpoint in the contracted vertex to any member of its original hyperedge. Together with the internal tree these lifted edges give a spanning tree. If there is no proper tight subset of size at least two, choose any hyperedge and any two distinct vertices in it. Delete the hyperedge and contract those two vertices. No other hyperedge collapses to a singleton, because a hyperedge contained in this pair would give a proper tight subset. For a quotient subset containing the contracted vertex whose preimage is proper, the original bound has one unit of slack; for the entire quotient, the deleted hyperedge provides that unit. The other subsets inherit sparsity directly. Induction and the selected pair give the desired spanning tree. This also handles repeated hyperedges.
 
-Apply the lemma to the multihypergraph whose hyperedges are the full left neighborhoods of all globally nonprivate rights. Denote the tree by (mathcal T). Its selected edge for a right (v) has endpoints (v+s,v+s') for distinct labels $s,s'\in S$.
+Apply the lemma to the multihypergraph whose hyperedges are the full left neighborhoods of all globally nonprivate rights. Denote the tree by (the tree 𝒯). Its selected edge for a right (v) has endpoints (v+s,v+s') for distinct labels (s,s'∈ S).
 
 ## 3. Exact tree components in triangular intersections and pair slots
 
-Index the nine facets by the 3-by-3 grid. Two cells are adjacent when they share a row or column (and are distinct). Their label intersection is a triangle, and the 18 adjacent pairs correspond bijectively to the 18 mixed label triangles. Write $R_{FG}=F\cap G$ for the corresponding occupied intersection; it may be empty. For a fixed facet (F), its four adjacent cells give four triangular intersections. Every unordered pair of these four gives a **slot**, with occupied intersection $R_{FG}\cap R_{FH}$, whose label intersection is a two-label pair (J). The six slots of (F) have six distinct (J)'s.
+Index the nine facets by the 3-by-3 grid. Two cells are adjacent when they share a row or column (and are distinct). Their label intersection is a triangle, and the 18 adjacent pairs correspond bijectively to the 18 mixed label triangles. Write (R_{FG}=F∩ G) for the corresponding occupied intersection; it may be empty. For a fixed facet (F), its four adjacent cells give four triangular intersections. Every unordered pair of these four gives a **slot**, with occupied intersection (R_{FG}∩ R_{FH}), whose label intersection is a two-label pair (J). The six slots of (F) have six distinct (J)'s.
 
 When one of these intersections is nonempty, every strictly positive combination of the defining facet normals has the same occupied maximum face and the same minimum label face (their intersection). Choose a generic such combination. After subtracting its minimum, a facet normal has positive evaluation exactly on its two omitted labels. For two adjacent facets the three omitted labels have distinct nonzero support patterns among the two normals. For three slot facets with a same-sign common pair, the omitted labels have patterns of sizes three (the common omitted label) and one (each of the opposite labels). For a cross-sign common pair, the three facets form an L in a 2-by-2 square; their four omitted labels have distinct support patterns, of sizes 2,1,2,1. Thus in either case the generic combination has pairwise different positive evaluations outside the minimum label face, avoiding only finitely many proper linear equalities.
 
-It follows that for each nonempty triangle or pair intersection (R), the induced tree (mathcal T[R]) has **exactly one edge per local nonprivate right**. Indeed any selected edge with both endpoints in (R) has equal label evaluations, so its two distinct labels must be in the minimum label face; then its right is local. Conversely every local nonprivate right has all its left neighbors in (R), so its selected edge is internal. In particular for a triangle its number of components is its local score (s_R). If its local degree-three count is (r_3(R)), the incidence identity is
+It follows that for each nonempty triangle or pair intersection (R), the induced tree (𝒯[R]) has **exactly one edge per local nonprivate right**. Indeed any selected edge with both endpoints in (R) has equal label evaluations, so its two distinct labels must be in the minimum label face; then its right is local. Conversely every local nonprivate right has all its left neighbors in (R), so its selected edge is internal. In particular for a triangle its number of components is its local score (s_R). If its local degree-three count is (r_3(R)), the incidence identity is
 $$
 2s_R=r_3(R)-q_R,
 $$
 where (q_R) counts points without a local private right.
 
-For a nonempty pair slot with labels (J=\{s,s'\}), the local graph on left points and degree-two rights reduces to disjoint finite chains along $s-s'\ne0$ in the torsion-free lattice. A singleton would have two local private rights, forbidden. A chain of $k\ge2$ points contributes (k-1) pair rights, (k-2) locally nonprivate points, and one tree component. Thus if (r_J(R)) counts the pair rights in the slot, its component count is (r_J(R)-q_R). Set all three quantities to zero for an empty slot. The pair rights here are exactly the global exact-support (J) rights present in all three defining facet graphs.
+For a nonempty pair slot with labels (J={s,s'}), the local graph on left points and degree-two rights reduces to disjoint finite chains along (s-s'≠0) in the torsion-free lattice. A singleton would have two local private rights, forbidden. A chain of (k≥2) points contributes (k-1) pair rights, (k-2) locally nonprivate points, and one tree component. Thus if (r_J(R)) counts the pair rights in the slot, its component count is (r_J(R)-q_R). Set all three quantities to zero for an empty slot. The pair rights here are exactly the global exact-support (J) rights present in all three defining facet graphs.
 
 ## 4. A chordal intersection inequality in each tetrahedron
 
-For a fixed (F), form a graph whose vertices are the connected components of the four induced forests (mathcal T[R_{FG}]), and join two components when they intersect. Components from the same triangular intersection are disjoint. Two subtrees of a tree intersect in a connected subtree or not at all. Therefore its number (E_F) of edges is exactly the sum of the component counts of the six pair slots. Let (V_F) be its number of vertices.
+For a fixed (F), form a graph whose vertices are the connected components of the four induced forests (the tree 𝒯[R_{FG}]), and join two components when they intersect. Components from the same triangular intersection are disjoint. Two subtrees of a tree intersect in a connected subtree or not at all. Therefore its number (E_F) of edges is exactly the sum of the component counts of the six pair slots. Let (V_F) be its number of vertices.
 
-There is no four-clique. For completeness, the usual tree intersection argument is elementary: root (mathcal T), and order these subtrees by decreasing depth of their highest (closest-root) vertex. If two intersect, the one whose highest vertex is deeper has that vertex in the other (both highest vertices lie on the root path to a shared point). Hence later neighbors of any subtree all contain its highest vertex. A clique of four would thus have a common left point in all four distinct triangular intersections. This is impossible: their minimum label faces have empty common intersection. The normal-fan observation in A54 proves this even if (U) is not known to be full-dimensional: take a vertex of the common occupied face; on the connected interior of its maximizing normal cone the minimizing label is unique, since a tie would give that vertex two global private rights. This label minimizes on every normal in the closure. Thus common occupied faces must have a common minimum label.
+There is no four-clique. For completeness, the usual tree intersection argument is elementary: root (the tree 𝒯), and order these subtrees by decreasing depth of their highest (closest-root) vertex. If two intersect, the one whose highest vertex is deeper has that vertex in the other (both highest vertices lie on the root path to a shared point). Hence later neighbors of any subtree all contain its highest vertex. A clique of four would thus have a common left point in all four distinct triangular intersections. This is impossible: their minimum label faces have empty common intersection. The normal-fan observation in A54 proves this even if (U) is not known to be full-dimensional: take a vertex of the common occupied face; on the connected interior of its maximizing normal cone the minimizing label is unique, since a tie would give that vertex two global private rights. This label minimizes on every normal in the closure. Thus common occupied faces must have a common minimum label.
 
 The same ordering now gives at most two later neighbors per subtree and, for the last two vertices, at most one and zero. Consequently
 $$
-E_F\le2V_F-3\quad$V_F\ge2$.
+E_F\le2V_F-3\quad(V_F\ge2).
 $$
 For (V_F=1) or zero use (E_F=0). No assumption that the four triangular intersections are nonempty is required.
 
@@ -73,20 +73,20 @@ $$
 $$
 For the latter bound, each nonempty triangle uses only local degree-three rights with its own triple support, and each empty triangle has at least two such rights elsewhere in (F), by A64's relative exposed-subface lemma.
 
-**Nonprivate charging.** (Q_P(F)\le Q_T(F)). A point nonprivate in a pair slot belongs to both associated triangular intersections and cannot have a private right in both: global uniqueness would make those rights identical, with its label in the pair. Moreover two distinct pair slots of (F) cannot have a common point nonprivate in either slot. If their label pairs are disjoint the normal-fan observation forbids a common point. If they share one label, summing their exposing normals exposes that singleton label and the common point then has a global private right with that label, making it private in both slots. Hence a charge from each nonprivate pair point to one nonprivate triangle point is injective within (F).
+**Nonprivate charging.** (Q_P(F)≤ Q_T(F)). A point nonprivate in a pair slot belongs to both associated triangular intersections and cannot have a private right in both: global uniqueness would make those rights identical, with its label in the pair. Moreover two distinct pair slots of (F) cannot have a common point nonprivate in either slot. If their label pairs are disjoint the normal-fan observation forbids a common point. If they share one label, summing their exposing normals exposes that singleton label and the common point then has a global private right with that label, making it private in both slots. Hence a charge from each nonprivate pair point to one nonprivate triangle point is injective within (F).
 
-Put (p_F^*=3) for $V_F\ge2$, (2) for (V_F=1), and zero for (V_F=0). Combining the last inequalities gives
+Put (p_F^*=3) for (V_F≥2), (2) for (V_F=1), and zero for (V_F=0). Combining the last inequalities gives
 $$
  B_F\ge A_F-b_F+(p_F^*+2z_F-2)+Q_T(F)-Q_P(F).
 $$
-Since $V_F\ge4-z_F$, we have $p_F^*+2z_F-2\ge1$ in every case. The new **local tree inequality** is therefore
+Since (V_F≥4-z_F), we have (p_F^*+2z_F-2≥1) in every case. The new **local tree inequality** is therefore
 $$
 \boxed{B_F\ge A_F+1-b_F.}
 $$
 
 ## 5. Loss accounting and global restrictions
 
-For a fixed global exact-pair right with same-sign support, there are three containing facets and three slots corresponding to that same triple; if the right is present in (m) of its facets, it contributes (m-3[ m=3]) to the sum of the losses (b_F). This is at most (2(3-m)). For cross-sign support, the containing facets form a 2-by-2 square and the four triples each occur in one slot. The contribution is $m-\binom m3$, at most (2(4-m)). Both inequalities include (m=0).
+For a fixed global exact-pair right with same-sign support, there are three containing facets and three slots corresponding to that same triple; if the right is present in (m) of its facets, it contributes (m-3[ m=3]) to the sum of the losses (b_F). This is at most (2(3-m)). For cross-sign support, the containing facets form a 2-by-2 square and the four triples each occur in one slot. The contribution is (m-binom(m,3)), at most (2(4-m)). Both inequalities include (m=0).
 
 Let (M) be the total number of missing global pair-right incidences in containing facets. If (S_2) denotes same-sign pair excess above the six baseline rights, then A54's accounting gives (d_2=S_2+M). Hence
 $$
@@ -98,18 +98,18 @@ $$
 $$
 In fact the exact version retains (d_3) on the right and improves the loss if same-sign excess is positive.
 
-There is a second, integral strengthening at the inherited defect-20 boundary. Write (k_F=A_F+s_F-1). The local score identity and tree inequality give $3k_F+q_F\le19+\ell_F+b_F$. If $k_F\le6$, then $2k_F\le12+\ell_F+b_F$. Otherwise $k_F\ge7$, so $2k_F\le3k_F-7\le12+\ell_F+b_F$ as well. Summing and using \(\sum(s_F-1)\ge t\) proves
+There is a second, integral strengthening at the inherited defect-20 boundary. Write (k_F=A_F+s_F-1). The local score identity and tree inequality give (3k_F+q_F≤19+ℓ_F+b_F). If (k_F≤6), then (2k_F≤12+ℓ_F+b_F). Otherwise (k_F≥7), so (2k_F≤3k_F-7≤12+ℓ_F+b_F) as well. Summing and using (Σ(s_F-1)≥ t) proves
 $$
 \boxed{8X+2t\le108+4d_2+\ell.}
 $$
 
 ## 6. Elimination of the old full-degree boundary
 
-The two new boxed inequalities and the inherited identities imply $W\ge168$. Here is a purely integer derivation. From $Q\ge3t$ and $2Y+3d_2\ge4X+9$ we get $W\ge11X+9+3t-4d_2$. Since $d_2\le W+X-180$, this gives $5W\ge7X+729+3t$.
+The two new boxed inequalities and the inherited identities imply (W≥168). Here is a purely integer derivation. From (Q≥3t) and (2Y+3d_2≥4X+9) we get (W≥11X+9+3t-4d_2). Since (d_2≤ W+X-180), this gives (5W≥7X+729+3t).
 
-Assume $W\le167$. Then $X\ge13+d_2$, hence $7d_2+3t\le15$. Together with $4t+d_2\ge12$ this forces (d_2=0), $t\ge3$ (for (d_2=1,2), $t\ge3$ is already a contradiction; larger gaps are impossible). Now $7X\le835-729-9=97$, so (X=13). The identity $W+X=180+d_2+d_3+d_4+\ell$ forces (W=167\) and $d_3=d_4=\ell=0$. But the new integer rounding inequality gives $8X+2t\le108$, while (8(13)+2(3)=110). Contradiction.
+Assume (W≤167). Then (X≥13+d_2), hence (7d_2+3t≤15). Together with (4t+d_2≥12) this forces (d_2=0), (t≥3) (for (d_2=1,2), (t≥3) is already a contradiction; larger gaps are impossible). Now (7X≤835-729-9=97), so (X=13). The identity (W+X=180+d_2+d_3+d_4+ℓ) forces (W=167) and (d_3=d_4=ℓ=0). But the new integer rounding inequality gives (8X+2t≤108), while (8(13)+2(3)=110). Contradiction.
 
-Thus (e_6\ge371+(n-p)). The scalar steps are independently kernel-checkable in [W5FacetTree68.lean](../sims/W5FacetTree68.lean); the analytic shrinking, geometric and tree arguments are explicitly **not** Lean-formalized in that file. No local animal census is repeated.
+Thus (e_6≥371+(n-p)). The scalar steps are independently kernel-checkable in [W5FacetTree68.lean](../sims/W5FacetTree68.lean); the analytic shrinking, geometric and tree arguments are explicitly **not** Lean-formalized in that file. No local animal census is repeated.
 
 ## 7. Research scope
 
