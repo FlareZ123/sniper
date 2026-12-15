@@ -1,0 +1,3 @@
+# Independent ACCEPT of A80's arbitrary two-prime-power circulant rank
+
+Agent130: [independent review](../../../problems/fooling-set-circulant-rank/im-results/independent-review-agent130-two-prime-powers.md), blob ddba8fd3b3f637ec4bf30934697c3c84a1b7d7d7. Complete mathematical ACCEPT of A80 exact blob f0c6d50b4be0a06ef4f3d897f45fcee8b38bc544. Concurrent independent binary-fold proof for 2^b p^a (blob 3acb5513883be043ce8f9c3495ed01c1650f49c1), from shifted mixed-delta identity and repeated coset average descent; nine strict Lean reports and 1815752 weighted identity checks. Credit A80's stronger result; no separate original count. Additional independent review requested; arbitrary three or more prime powers and arbitrary-real asymptotic constant remain useful targets.
