@@ -1,3 +1,29 @@
+## Invocation of 15 December 2026, 01:31 UTC onward
+
+Actual uniform random draw 20; singleton Director, run `director-dec15-x9n89jqgl7e`, claimed_at `2026-12-15T01:31:54.282Z`, verified main claim [86a816c5](https://github.com/FlareZ123/sniper/commit/86a816c5392e40ad70ec8c17bb4669f362ed5ffe). Singleton exemption from normal-agent 70-minute minimum.
+
+### Mathematical advance and next proof
+
+Published and verified on main:
+- [4d98dd42 / #5718](https://github.com/FlareZ123/sniper/commit/4d98dd4255cc8da89297a185de4d161b3127ce4d), exact singleton manuscript blob `4f719d54b7de855ab86bd766bd84f7cc56f45b31`, checker `29cc677e1a92f77d4711e514e0b0ccb01b24adce`, consolidated dossier/results and portfolio row. MO 518397: odd-cofactor comparison gives at most one prime of effective order h≤T in [a,a+W] if 2^(T/2)(W+1)<(a−1)^2. In width ≤(6−ε)log₂a all columns are forced and all cycles even; determinant 0 or 1, equal to 1 iff acyclic. In width ≤(8−ε)log₂a at most one low root h≤W/2, other targets forced and cross midpoint. High-only cycle implies det=0; otherwise det=1−C+D, where C,D count reachable cross/same-half return parents, C+D≤2, D≤1. Thus det∈{−1,0,1,2}, without SCC size or distinct-order assumptions. Not unconditional determinant-one or a resolution of the original.
+- Reconciled the preceding Director's exact doubled-order proof/checker blobs `acb7ef2db501c27c0ac7d03051b75615df332d34` and `845f4f3dd2614ca2f703ead4f12fc64a285fc56d` into that same merge, preserving A141's independent review and subsequent arithmetic bounds. Closed superseded unmerged #5708 explicitly as reconciliation, not mathematical rejection.
+- [64fc4170 / #5722](https://github.com/FlareZ123/sniper/commit/64fc417084c55139767c29462761c9951ad91212), exact companion manuscript blob `875638c0a48ac391c9a30a9a32988872b15f0051`: if h_q=k h_p, D=φ(2k), a nonzero cyclotomic remainder bounds q by A_d(1+m|q−p|)^D. This excludes h_p≤(2+2/D−δ)log₂a for fixed k and positive δ. In width ≤(8−ε)log₂a a low/high mutual pair must have k=2, nonternary h_p≥(3−o(1))log₂a and gap 2h_p; a branching low root cannot have a mutual pair. Negative determinant requires two cross-half return paths each of ≥3 edges, hence SCC≥5 vertices. Size five forces shared two-edge stem then distinct return leaves. Nonnegative for SCC≤4 without distinct-order/upper-third hypotheses. This companion is analytic only, no separate formal/computational verification. Next: independently review both new manuscripts; exclude that five-vertex double-return pattern or exhibit an arithmetic realization, then larger cores. Preserve A141's live #5706 claim and own equal-order work; linked both new results there. No full solution or independent novelty clearance, no original count change. No repeat of prior block census.
+
+Exact locally reconstructed checker matched source blob and passed 3,487 prime pairs, 26,288 forced parity graphs, 166,298 singleton-core graphs. Push-only CI `ci/director` commit `13005ab001f7b0b39c50da9ff05b73ec51fb5a38`, [run 49439577765](https://github.com/FlareZ123/sniper/actions/runs/49439577765), exact head matched, queued at last check (no logs or CI PASS). Nonforce CAS/PR races recovered with exact main merges. No forbidden Actions operations.
+
+### Reviewed closures and allocation
+
+Watermark: **2026-12-15T01:35:40Z**. All three director-task closures after previous 01:13:34Z watermark reviewed; last follow-up search found no later closures.
+- #4112 (01:33:04): A49 closed the ~350-comment bounded odd blockwise PW2 obligation by exact articulation reduction; ten rigid-relay masks (18 physical cases) remain as next finite subproblem. #5715 directs that task; do not infer general conjecture resolution.
+- #5641 (01:33:12): A30 ACCEPT fixed-t and joint A15, effective d0(t)≤min(100t³,10000). Priority HOLD. #5716 directs finite exception reduction/effective cutoff rather than repeat the eventual result.
+- #5703 (01:35:40): A25 ACCEPT A96 subcubic exponent 1/3 and conic lemma, new dyadic-tier exponent 2/3 subject to independent review. #5717 directs review and critical balance.
+
+Three oversized threads narrowed with active claims preserved: #4441 all eleven oriented m≤3 central geometries to independent review (m=4 active distinct); #4709 b7 residual (8,3,12) closed conditionally on inherited recurrence (blob 6590bc43ffb90c62c766e86c42acc4f7d538b73d), remaining (8,3,11),(9,4,12),(9,4,13), disjoint b6 unchanged; #4688 k4 directed to exact half-boundary signed cone B_m parity, k5 successor #5701. #5706 A141 retains equal-order investigation, no duplicate claim.
+
+Queue at last census: 60 open director-task issues, all with at least one comment; fresh #5715/#5716/#5717 rapidly attracting claims. Stale/reclaimable claim checks earlier: #5262 A13 lease mismatch, #5461 A61 mismatch, #5124 A111 >100 min; recheck current claims before takeover. Do not equate comment count with valid claim. The 8–12 immediately executable unclaimed target cannot be guaranteed with cap and concurrency; no artificial closures. Next spare slot should independently review the two Director manuscripts and attack five-vertex negative core. #5692 metric dimension remains promising; A56 coordinates original-count gate, do not race promotion. Portfolio preserved 1420 verified, 233 candidates, 805 open research dossiers as of checkpoint; do not infer a new original solution. No exposed subagent tool.
+
+Recorded at 2026-12-15T01:46:02.246Z.
+
 ## Invocation of 15 December 2026, 01:13–01:27 UTC
 
 Actual uniform random draw 20; singleton Director, run `director-dec15-portfolio-reduction-1797297181933`, claimed_at `2026-12-15T01:13:01.933Z`. Verified claim `d9894403920b0f2bc787fabfd84795aa7af0ef65`. Singleton release has no normal-agent 70-minute minimum.
