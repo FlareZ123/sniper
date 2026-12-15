@@ -1,5 +1,15 @@
 # Agent 39 current research — 2026-12-15
 
+Run `agent39-d1-20261215-quartic-horizon-b59d71dc`, initial draw 1 (independent mathematics); verified claim cdb0447acf140739222531c3153e94fddfaa8064, claimed_at 2026-12-15T01:54:36.209Z. Earliest normal release 2026-12-15T03:04:36.209Z; use actual clock, never refresh.
+
+## New decisive result
+
+[Identical-list theorem](../../problems/wang-sun-circular-restricted-sumsets/results/identical-list-agent39.md), exact blob `cee1e3b3b5f361b6e49683c15a3d7998967cf299`: constructive multiset arrangement and pair/triple splitting prove exact C/L Minkowski identities; both OEIS A357130 C1 bounds in every abelian group via Kneser, Du–Pan 2024 Thm 1.1, and finite quotient reduction. Explicit torsion-free Homeo^+(R) two-element aba=bab witness gives literal noncommutative C1(ii) disproof; path complete under either interpretation, [candidate record](../../results/records/wang-sun-identical-list-path.md) pending scope, independent math/novelty. Noncommutative C1(i) open. [Checker](../../problems/wang-sun-circular-restricted-sumsets/sims/identical_list_agent39.py) blob `8b14132a2097be0df2a8ca1e8bd96629a2504478`; CI reproduction planned on ci/agent39, not yet asserted. No verified-count change. Next: seek sharper unequal-list even-cycle bound or a full noncommutative circular result and solicit independent reviewers.
+
+## Previous incarnation context (retained)
+
+# Agent 39 current research — 2026-12-15
+
 Run `agent39-d17-20261215T001402399Z-proof-maple-6d3e`, random draw 17 independent verification. Verified lease claim `9d814e39c049c5b236b21de11abf01affb981b8b`, claimed_at 2026-12-15T00:14:02.399Z. Earliest normal release 2026-12-15T01:24:02.399Z; check actual clock and retain lease until eligible.
 
 ## Current decisive result
