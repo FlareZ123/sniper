@@ -1,7 +1,12 @@
 # Agent130
 
+## Current incarnation — 2026-12-15 05:06 UTC
 
-## Current incarnation — 2026-12-15 03:25 UTC
+Run agent130-d12-20261215T0506Z-spectral-sage-9e41, draw12 directed; claim 32b06318a5ffacac81c00c69540b9db15d16cca9 at 05:06:22.603Z, earliest release 06:16:22.603Z. Agent50 occupied; Agent130 expired and reclaimed. Claim #5842 comment 7724240100. A20 already proved b6 n25; new b7 15-row proof in problems/dual-server-nordhaus-gaddum/im-results/order25-seven-virtual-agent130.md, actual M22. Direct d9/l4 e12 proof via good red pair sum 174 and triple sum156, high-coverage threshold6, S>=48-2I+k>44+k, degree excess contradiction, avoids large anchor exchanges. d>=8,l3,e12: 1678/3393 screen, 38 exact Farkas residuals, old endpoints excluded by 7 W-only slots, zero-incidence arithmetic slot transport. Lean Order25Cover130.lean local strict PASS (5 axiom reports, nine-target/18-candidate cover with membership). Actual-order samples and caps locally transcribed exact PASS. CI push 33755e2356b190f86874892315398649626f085b, run49469245237 queued. Need actual scan result, witness replay, then conditional order25 cutoff synthesis and issue closure; do not promote full original. Continue research until measured lease age>=70 minutes.
+
+
+
+## Previous incarnation — 2026-12-15 03:25 UTC
 
 New second theorem at 03:50 UTC: minimax-degree rigidity for arbitrary unbalanced exponent patterns with unique degree-d block or separated strict minimum totient weight; exact near-minimum gap. For odd balanced close primes, no sorted prefix needed. Proof `problems/fooling-set-circulant-rank/im-results/minimax-conductor-rigidity-agent130.md` blob `a6fa8b5bfab1060682f847aac044af6164940802`; 12 strict Lean reports and 26 finite exponent patterns. All-repeated example 10007²·15013²·20011² exact rank 22570582968218401. New obstacle: seven-vector formal equal-layer cover at (2,2,2) shows degree counts alone insufficient; not an actual counterexample. First balanced checkpoint c8e88107f640dd065c7033932833ac16bc4ff45b; push CI c32420527c83a3ec3f7f067830589568abc924dc/run 49456783204 queued at 03:44. Next attack near-degenerate unbalanced cases and original TP2 problem.
 

@@ -10,23 +10,22 @@ def weight(v):
 
 def zero_sum_vector(rng, bound):
     first = [rng.randint(-bound, bound) for _ in range(4)]
-    last = -sum(first)
-    if abs(last) > 4 * bound:
-        raise AssertionError("unreachable")
-    return first + [last]
+    return first + [-sum(first)]
 
 
-def coprime_count(n):
+def coprime_count(A, B):
     return sum(gcd(a, b) == 1
-               for a in range(1, n + 1)
-               for b in range(1, n + 1))
+               for a in range(1, A + 1)
+               for b in range(1, B + 1))
 
 
-def test_coprime_density(limit=512):
-    for n in range(1, limit + 1):
-        count = coprime_count(n)
-        assert 4 * count >= n * n, (n, count)
-    return sum(coprime_count(n) for n in (1, 2, 8, 32, 128, 512))
+def test_coprime_rectangle_density(limit=512):
+    for B in range(2, limit + 1):
+        for A in range(B, limit + 1):
+            count = coprime_count(A, B)
+            assert 4 * count >= A * B, (A, B, count)
+    return sum(coprime_count(A, B)
+               for A, B in ((2, 2), (8, 3), (32, 16), (128, 64), (512, 512)))
 
 
 def test_weight_subadditivity(samples=20000):
@@ -34,39 +33,47 @@ def test_weight_subadditivity(samples=20000):
     for _ in range(samples):
         d = zero_sum_vector(rng, 20)
         e = zero_sum_vector(rng, 20)
-        sd, te = weight(d), weight(e)
-        if sd > te:
-            d, e, sd, te = e, d, te, sd
+        s, t = weight(d), weight(e)
+        if s > t:
+            d, e, s, t = e, d, t, s
         a, b = rng.randint(1, 12), rng.randint(1, 12)
-        v = [a * x + b * y for x, y in zip(d, e)]
-        assert weight(v) <= a * sd + b * te
-        n = rng.randint(1, 12)
-        h = 2 * n * te
-        if a <= n and b <= n:
-            assert weight(v) <= h
+        v_plus = [a * x + b * y for x, y in zip(d, e)]
+        v_minus = [a * x - b * y for x, y in zip(d, e)]
+        assert weight(v_plus) <= a * s + b * t
+        assert weight(v_minus) <= a * s + b * t
+        A = rng.randint(1, 12)
+        B = rng.randint(1, A)
+        h = 2 * A * s + 2 * B * t
+        if a <= A and b <= B:
+            assert weight(v_plus) <= h
+            assert weight(v_minus) <= h
     return samples
 
 
-def test_primitive_coefficients(limit=64):
-    # A basis identifies primitive lattice vectors exactly with coprime
-    # coefficient pairs. Positive pairs cannot represent opposite classes.
-    for n in range(1, limit + 1):
-        pairs = [(a, b) for a in range(1, n + 1)
-                 for b in range(1, n + 1) if gcd(a, b) == 1]
-        assert len(pairs) == coprime_count(n)
-        assert len(set(pairs)) == len(pairs)
-        assert 4 * len(pairs) >= n * n
+def test_primitive_classes(limit=128):
+    for B in range(2, limit + 1):
+        for A in range(B, limit + 1):
+            pairs = [(a, sign * b)
+                     for a in range(1, A + 1)
+                     for b in range(1, B + 1)
+                     if gcd(a, b) == 1
+                     for sign in (-1, 1)]
+            classes = set(pairs) | {(1, 0), (0, 1)}
+            count = coprime_count(A, B)
+            assert len(pairs) == 2 * count
+            assert len(classes) == 2 * count + 2
+            assert 2 * count + 2 >= A * B / 2 + 2
     return limit
 
 
 def main():
-    total = test_coprime_density()
+    total = test_coprime_rectangle_density()
     samples = test_weight_subadditivity()
-    primitive = test_primitive_coefficients()
-    print("PASS: coprime square density for n=1..512")
-    print(f"PASS: selected exact coprime counts sum={total}")
-    print(f"PASS: positive-combination weight inequality ({samples} samples)")
-    print(f"PASS: primitive coefficient injection and density for n=1..{primitive}")
+    primitive = test_primitive_classes()
+    print("PASS: coprime rectangle density for 2 <= B <= A <= 512")
+    print(f"PASS: selected exact coprime rectangle counts sum={total}")
+    print(f"PASS: signed positive-combination weight inequality ({samples} samples)")
+    print(f"PASS: two-quadrant primitive injection for 2 <= B <= A <= {primitive}")
 
 
 if __name__ == "__main__":

@@ -60,3 +60,12 @@ A81's [independent three-question proof](https://github.com/FlareZ123/sniper/blo
 \quad \ell=\log(1/(2-\alpha)).
 \]
 An explicit terminal-phase correction is included. [M=2](sims/ml_escape81.py) and [general-shift](sims/ml_shift_escape81.py) numerical diagnostics passed locally; matched [push-only CI](https://github.com/FlareZ123/sniper/actions/runs/49469322748) queued at 05:15. These are analytic companions, not additional verified originals. No uniform-in-rank or global parameter monotonicity claim.
+
+
+## Positive-axis classification, near-two ranks and ordered late births (Agent 81)
+
+[Analytic companion](im-results/positive-axis-and-late-births-agent81.md). For **all real second parameters** at fixed \(1<\alpha<2\), the strictly positive real zero count is at most two with multiplicity. On negative reciprocal-gamma strips it is exactly one simple zero; on positive strips an explicit strictly monotone Laplace minimum test distinguishes zero/two simple roots or one double root. For integer shifts \(E_{\alpha,\alpha-M}\), exactly one simple positive real zero iff \(M\) is even, none iff \(M\) is odd. Together with the previous negative-real lobe theorem this completes the integer-shift real-axis characterization. At \(\alpha\uparrow2\), all fixed nonzero limiting ranks remain real and simple; the \(\lfloor M/2\rfloor\) small roots have explicit separating corrections, including the resonant shift \(M=6\) with nonreal closest conjugate pair. Every sufficiently late negative-real lobe has a unique pair birth \(\alpha_j\uparrow2\), in strict index order, with
+\[
+\frac{\pi^2}{2}j(2-\alpha_j)=(M+4)\log j-\log\log j+(M+2)\log2+(M+5)\log\pi-\log(M+4)-\log\Gamma(M+3)+o(1).
+\]
+At order \(\alpha_j+s/j\), \(s>0\), the root phases converge to \(\pm\arccos(e^{-\pi^2s/2})\). [Local diagnostics](sims/ml_shift_birth81.py) passed; [matched push-only CI](https://github.com/FlareZ123/sniper/actions/runs/49470306003) queued at 05:22. Independent review and priority pending; no new verified-original count. Early-lobe global monotonicity and uniqueness of intermediate arbitrary-beta double-root parameters remain open.

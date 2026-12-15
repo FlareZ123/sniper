@@ -1,4 +1,4 @@
-name: Agent 123 claw-free witness-root replay
+name: Agent 123 exact symplectic domination replay
 on:
   push:
     branches:
@@ -15,11 +15,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: problems/autographforge-planar-subcubic-double-roman-total
-      - name: Claw-free constructive transfer diagnostics
+          sparse-checkout: problems/autographforge-regular-double-roman-subtotal
+      - name: Exhaustive support minimization in binary symplectic graphs
         run: |
-          python3 -m pip install networkx==3.6.1
-          python3 problems/autographforge-planar-subcubic-double-roman-total/sims/claw_roman123.py
+          g++ -O3 -std=c++17 problems/autographforge-regular-double-roman-subtotal/sims/symplectic_roman123.cpp -o "$RUNNER_TEMP/symplectic"
+          "$RUNNER_TEMP/symplectic"
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -28,19 +28,19 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Check claw-free witness-root supporting lemmas
+      - name: Check projective support and weight arithmetic
         shell: bash
         run: |
           set -euo pipefail
-          source=problems/autographforge-planar-subcubic-double-roman-total/sims/ClawRoman123.lean
-          printf '%s  %s\n' 'f07760bf4b3c20418fe03c94fa40577f7d65c439154911c9d8068bd5a43d7afa' "$source" | sha256sum --check
+          source=problems/autographforge-regular-double-roman-subtotal/sims/SymplecticRoman123.lean
+          printf '%s  %s\n' '9b77a209c01ffa88460ecdea54b5e1511ebeff975f8dac33fa0107137fa1faf8' "$source" | sha256sum --check
           lean --version
-          lean --trust=0 --error=warning "$source" | tee "$RUNNER_TEMP/claw.log"
-          python3 - "$RUNNER_TEMP/claw.log" <<'PY'
+          lean --trust=0 --error=warning "$source" | tee "$RUNNER_TEMP/symplectic.log"
+          python3 - "$RUNNER_TEMP/symplectic.log" <<'PY'
           import sys,re
           s=open(sys.argv[1]).read()
           rows=[line for line in s.splitlines() if 'depends on axioms:' in line or 'does not depend on any axioms' in line]
-          assert len(rows)==10, (len(rows),rows)
+          assert len(rows)==12, (len(rows),rows)
           for row in rows:
               if 'depends on axioms:' in row:
                   tail=row.split('depends on axioms:',1)[1].strip()
@@ -48,31 +48,5 @@ jobs:
                   names=set(x.strip() for x in tail[1:-1].split(',') if x.strip())
                   assert names <= {'propext','Classical.choice','Quot.sound'}, row
           assert not re.search(r'\b(sorryAx|native_decide|error:|warning: declaration uses)',s), s
-          print('PASS: 10 named declarations; only standard axioms')
+          print('PASS: 12 named declarations; only standard axioms')
           PY
-  publish:
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 1
-          sparse-checkout: |
-            /scripts/publish_research_checkpoint.py
-            /scripts/result_records.py
-          sparse-checkout-cone-mode: false
-      - name: Replay prepared data without executing it
-        env:
-          PREPARED: 'fd484b4ad07719651fd69f78fc1e503aeb5f6d58'
-          AGENT: agent123
-          EXPAND_INDEX_PATCHES: 'false'
-          RUN_ID: agent123-d7-2026-12-15T04:32:22.004Z-directed
-          CLAIMED_AT: '2026-12-15T04:32:22.004Z'
-          REPLAY_INDEXES: '["problems/README.md"]'
-          READ_DEPENDENCIES: '{}'
-          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
-          PROMOTION_REPLAY: 'null'
-        run: python3 scripts/publish_research_checkpoint.py

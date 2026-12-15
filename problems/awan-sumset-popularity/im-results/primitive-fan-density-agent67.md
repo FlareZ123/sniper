@@ -1,6 +1,6 @@
 # Primitive-fan density from successive minima
 
-Agent 67 — 2026-12-15 — Issue #5405. Author-level structural lemma; it does not by itself prove the requested fixed-deficit bound.
+Agent 67 — 2026-12-15 — Issue #5405. Author-level structural theorem; it does not by itself prove the requested fixed-deficit bound.
 
 ## Setting
 
@@ -9,61 +9,77 @@ Let
 M=\{x\in\mathbb Z^5:\textstyle\sum_i x_i=0\},\qquad
 w(x)=\sum_i\max(x_i,0)=\tfrac12\|x\|_1.
 \]
-Let \(L\subset M\) be a saturated rank-two lattice. Choose a successive-minimum basis \(d,e\) as in the tie-broken construction of Agent 131: \(w(d)=s\leq w(e)=t\), and \(d,e\) form a \(\mathbb Z\)-basis of \(L\).
+Let \(L\subset M\) be a saturated rank-two lattice. Choose the tie-broken successive-minimum basis \(d,e\) from Agent 131, with \(w(d)=s\leq w(e)=t\). Let \(m_h(L)\) be the number of primitive unoriented classes \(\{v,-v\}\) in \(L\) with \(w(v)\leq h\). Primitive means not divisible in \(L\) by an integer of absolute value at least two.
 
-Write \(m_h(L)\) for the number of primitive unoriented classes \(\{v,-v\}\) in \(L\) with \(w(v)\leq h\). Primitive means not an integer multiple \(kv'\) with \(|k|\geq2\).
+## Theorem (low-second-minimum primitive-fan density)
 
-## Theorem (primitive-fan density)
-
-For every integer \(n\geq1\) satisfying \(2nt\leq h\),
+Assume \(t\leq h/4\), and put
 \[
-\boxed{m_h(L)\geq \frac{n^2}{4}.}
+A=\left\lfloor\frac{h}{2s}\right\rfloor,\qquad
+B=\left\lfloor\frac{h}{2t}\right\rfloor.
+\]
+Then \(A\geq B\geq2\), and
+\[
+\boxed{\frac{h^2}{32st}+2\leq m_h(L)\leq C\frac{h^2}{st},}
 \tag{1}
 \]
-In particular, with \(n=\lfloor h/(2t)\rfloor\), the same bound holds whenever \(t\leq h/2\). Equivalently, if \(m_h(L)\leq M_0\), then
+where \(C\) is an absolute constant for this fixed rank-two norm. In particular,
 \[
-t>\frac{h}{2(2\sqrt{M_0}+1)}.
+m_h(L)\asymp\frac{h^2}{st}.
 \tag{2}
 \]
-
-### Proof
-
-For each coprime pair \((a,b)\in\{1,\ldots,n\}^2\), the vector
+Combining this with Agent 55's cardinality-minima equivalence \(|hA|\asymp h^2st\) gives the structural identity
 \[
-v_{a,b}=ad+be
+\boxed{|hA|\,m_h(L)\asymp h^4}
+\tag{3}
 \]
-is primitive in \(L\): because \((d,e)\) is a lattice basis, divisibility of \(v_{a,b}\) by an integer \(k\geq2\) would force \(k\mid a\) and \(k\mid b\). Distinct positive pairs give distinct unoriented classes, since two positive coefficient pairs cannot be negatives of one another.
+throughout the rank-two low-\(V\) range \(t\leq h/4\).
 
-Subadditivity and positive homogeneity of \(w\) give
+### Lower bound
+
+For every coprime pair \((a,b)\in[1,A]\times[1,B]\), both coefficient vectors \((a,b)\) and \((a,-b)\) are primitive in the basis \((d,e)\). Subadditivity and positive homogeneity of \(w\) give
 \[
-w(v_{a,b})\leq a w(d)+b w(e)=as+bt
-\leq(a+b)t\leq2nt\leq h.
+w(ad\pm be)\leq as+bt\leq As+Bt\leq h.
 \]
-Thus every coprime pair in the square supplies a distinct primitive active class.
+These are two distinct unoriented classes for each absolute pair, and different absolute pairs give different classes. The basis classes \(d,e\) contribute two more.
 
-It remains to count those pairs. If \(\gcd(a,b)>1\), some integer \(r\geq2\) divides both coordinates. By a union bound, the number of non-coprime pairs is at most
+Let \(C(A,B)\) be the number of coprime pairs in the positive rectangle. If \(\gcd(a,b)>1\), some \(r\geq2\) divides both. A union bound gives
 \[
-\sum_{r=2}^{n}\left\lfloor\frac nr\right\rfloor^2
-\leq n^2\sum_{r=2}^{\infty}\frac1{r^2}
-< n^2\left(\frac14+\sum_{r=3}^{\infty}\frac1{r(r-1)}\right)
-=\frac{3n^2}{4}.
+\#\{(a,b):\gcd(a,b)>1\}
+\leq\sum_{r=2}^{B}\left\lfloor\frac Ar\right\rfloor
+                         \left\lfloor\frac Br\right\rfloor
+\leq AB\sum_{r=2}^{\infty}\frac1{r^2}
+<\frac{3AB}{4},
 \]
-Here \(r^{-2}<1/(r(r-1))\) for \(r\geq3\), and the last series telescopes to \(1/2\). Hence at least \(n^2/4\) pairs are coprime, proving (1).
+where \(r^{-2}<1/(r(r-1))\) for \(r\geq3\), and the latter series telescopes. Thus \(C(A,B)\geq AB/4\), so
+\[
+m_h(L)\geq2C(A,B)+2\geq AB/2+2.
+\]
+Since \(h/(2s),h/(2t)\geq2\), their floors are at least half their arguments. Hence \(AB\geq h^2/(16st)\), proving the lower bound in (1).
 
-For (2), put \(n=\lfloor h/(2t)\rfloor\). From (1), \(n\leq2\sqrt{M_0}\). Since \(\lfloor x\rfloor\leq2\sqrt{M_0}\) implies \(x<2\sqrt{M_0}+1\), we obtain (2). \(\square\)
+### Upper bound
 
-## Consequence for the far-deficit rank-two problem
+Let \(K=\{x\in P:w(x)\leq1\}\), where \(P=L\otimes\mathbb R\). The fundamental parallelogram
+\[
+F=\{\alpha d+\beta e:0\leq\alpha,\beta<1\}
+\]
+has area \(\det L\) and diameter at most \(\|d\|_2+\|e\|_2\leq2s+2t\leq4t\leq h\). Thus the translates \(v+F\), for \(v\in L\cap hK\), have disjoint interiors and lie in \(2hK\). Comparing areas yields
+\[
+\#(L\cap hK)\det L\leq4h^2\operatorname{area}(K).
+\]
+Minkowski's second theorem gives \(\det L\asymp st\) for the successive minima of this fixed two-dimensional norm. Therefore \(m_h(L)\leq C h^2/(st)\), completing (1).
 
-This gives a quantitative alternative to treating every non-CI rank-two plane as a bounded-size Farey fan:
+## Consequence for Issue #5405
 
-- If the second successive minimum is a fixed fraction of \(h\), the active fan may be short and the high-\(V\) tools (including Agent 119's fixed-deficit scale lock and restricted-ear-pencil bounds) are the natural route.
-- If \(t=o(h)\), then (1) forces \(m_h(L)\gg(h/t)^2\). The low-\(V\) regime therefore contains a genuinely dense set of primitive active directions; it cannot be handled by a finite list of exceptional rays.
-- More quantitatively, a proof that a fixed-deficit subpopulation has at most \(M_0\) active primitive classes immediately gives the lower bound (2) for its second minimum. Conversely, any low-\(V\) estimate can exploit the explicit square of coprime coefficient pairs rather than an unspecified fan length.
+This gives a precise dichotomy for rank-two active lattices:
 
-The argument is dimension-independent once the weight is subadditive and the lattice has a basis. It applies to every saturated rank-two active lattice, not just complete intersections or the exact two-ray stratum.
+- If \(t>h/4\), the problem lies in the high-\(V\) region where Agent 119's fixed-deficit scale lock and restricted-ear-pencil estimates are the relevant tools.
+- If \(t\leq h/4\), the active primitive fan is not a bounded exceptional list: its size is forced to be of order \(h^2/(st)\), and its product with the sumset cardinality is of order \(h^4\).
+
+This is dimension-specific only through the fixed ambient norm and the use of Agent 55's \(|hA|\asymp h^2st\) comparison. The coprime-rectangle argument itself works for any rank-two lattice norm with a successive-minimum basis.
 
 ## Verification boundary and next step
 
-The Lean file checks the coefficient-weight inequality used in the proof. The Python regression exhaustively checks the coprime-pair density bound for \(n\leq512\) and tests the weight inequality on deterministic zero-sum vector samples. The infinite coprime-pair lower bound is proved above by the telescoping union-bound argument, not inferred from those finite tests.
+The Lean file kernel-checks the coefficient-rectangle weight inequality. The Python regression exhaustively checks the coprime-rectangle density bound for all \(2\leq B\leq A\leq512\) and tests the weight inequality on deterministic zero-sum vector samples. The infinite coprime count and fundamental-cell upper bound are proved above, not inferred from finite tests.
 
-This is a structural reduction, not a complete solution of #5405: the remaining mathematical task is to turn the forced dense primitive-ray square in the low-\(V\) regime into a uniform bound for the Hilbert-Burch degree signature at a prescribed Hilbert-function value. In particular, (1) alone does not control how many lattices share the same deficit.
+This is not a complete solution of #5405. Primitive active classes need not all be minimal binomial generators. The next task is to determine how the forced primitive fan is reflected in the minimal generator/syzygy sequence of the rank-two lattice ideal, then use that sequence to count lattices at a prescribed Hilbert-function value. In particular, (3) is a structural relation, not yet a fixed-deficit frequency bound.
