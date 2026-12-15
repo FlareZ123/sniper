@@ -114,3 +114,55 @@ if __name__=="__main__":
         for p,a in seeds:check_seed(p,a,hs)
     check_mixed()
     print("PASS 18 seeds in five common-order profiles; unbounded product closure proved analytically")
+
+
+def check_heterogeneous():
+    from math import lcm,gcd
+    from fractions import Fraction
+    from itertools import combinations
+    profiles=[(10,25),(14,49),(7,28),(13,52),(32,64)]
+    check_seed(197,178,(7,28,28))
+    checked=0
+    for k in range(1,len(profiles)+1):
+        for S in combinations(profiles,k):
+            B=lcm(*(b for b,h in S)); H=lcm(*(h for b,h in S))
+            assert H%3==1 and B%3 and H>=2*B and H>=25
+            assert Fraction(2*B//3,B)<=Fraction(2*H//3,H)
+            checked+=1
+    assert checked==31
+    p,a,q,b=101,14,197,161
+    hp=(10,25,25); hq=(14,49,49);good=[1,2]
+    xs,X=tags(p,a,hp,good); ys,Y=tags(q,b,hq,good)
+    def label(s,a):
+        if s=="zero":return "zero"
+        if s is None:return "inf"
+        if s in (0,1):return s
+        if s==a:return "lambda"
+        return "nonedge"
+    total=edges=nonedges=0
+    for s,t in product(xs,ys):
+        if s==t=="zero":continue
+        L={label(s,a),label(t,b)}-{"zero"}
+        edge=len(L)==1 and "nonedge" not in L
+        hit=False
+        for i in good:
+            for j in (0,1):
+                x1,y1,k1=X[(i,j,s)];x2,y2,k2=Y[(i,j,t)]
+                if (x1==x2==0) or (y1==y2==0):continue
+                if "different" in (k1,k2):same=False
+                elif "any" in (k1,k2):same=True
+                else:same=(k1-k2)%gcd(hp[i],hq[i])==0
+                if edge:
+                    ks={k1,k2}-{"any"}
+                    if same and len(ks)==1 and ks<={0,1}:hit=True
+                elif not same:hit=True
+        assert hit,(s,t,edge)
+        total+=1;edges+=edge;nonedges+=not edge
+    assert total==(p+2)*(q+2)-1
+    N=p*q;H=lcm(25,49)
+    K=(p-1)//25*(2*25//3)+(q-1)//49*(2*49//3)+(p-1)*(q-1)//H*(2*H//3)
+    assert K==13248 and K+1==13249 and 5*K>3*N and N*N==395890609
+    print(f"PASS all {checked} heterogeneous support profile comparisons; F101 x F197: {total} nonzero direction types ({edges} edges, {nonedges} nonedges), m={K+1}")
+
+if __name__=="__main__":
+    check_heterogeneous()
