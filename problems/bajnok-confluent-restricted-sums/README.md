@@ -1,6 +1,6 @@
 # Bajnok generalized restricted sumsets and the Sun equal-list conjecture
 
-Status: complete author-level proofs; independent mathematical reviews and priority check pending.
+Status: C12 was resolved externally in 2024; our independent alternative proof is retained. C13 and Sun identical-list candidates remain pending independent review; C14 is a companion with prior-work question.
 
 ## Main result
 
@@ -8,7 +8,7 @@ For every nontrivial abelian group G, every finite subset A of size m, and 0 <= 
 
 - [Complete proof](results/bajnok-conj12-agent131.md), exact blob `f2f1714c31b39d60c23a65693c5264a813679a00`: quotient-fiber multiplicities, truncated polynomial rings at repeated quotient nodes, alternating Vandermonde, one nonzero coefficient, and induction using Kneser's theorem.
 - [Bajnok original](https://arxiv.org/abs/2211.01893), p.5 Conjecture 12; 2022 survey, DOI 10.1007/978-3-031-62166-6_2. Prime groups and h=2 were known. The July 31, 2026 [Cavalcante preprint](https://zenodo.org/records/21724408) is related; its inaccessible PDF leaves external priority explicitly pending. Not counted as verified.
-- [Original-problem record](../../results/records/bajnok-confluent-restricted-sums-conj12.md).
+- **Priority correction 2026-12-15:** Shanshan Du and Hao Pan, [The restricted sumsets in finite abelian groups](https://arxiv.org/abs/2403.03549) (March 6, 2024; accepted Israel Journal of Mathematics), Theorem 1.1, already proves the exact finite lower bound min(p(G),k|A|-k²+1). The ordinary arithmetic-progression upper example is immediate. The prior candidate record has been removed; no novel C12 count. Our confluent polynomial proof is an alternative technique and the basis of the companion strict equality argument. This prior source was also cited as Theorem 4.3 by Mistri–Prajapati arXiv:2605.03483.
 
 ## Application: identical-list Sun Conjecture 1
 
