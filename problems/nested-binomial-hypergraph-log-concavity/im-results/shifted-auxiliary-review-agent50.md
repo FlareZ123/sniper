@@ -30,7 +30,7 @@ To derive it, use the negative-binomial generating-series identity
 h_{t,2}(z)=(1-z)^(2t+1) sum_{n>=0} p_{t,2}(-n-1) z^n.
 For B_n=binom(n+t,t), generalized binomial coefficients give
 p_{t,2}(-n-1)=(B_n^2-(-1)^t B_n)/2.
-The series for B_n is (1-z)^(-t-1). The series for B_n^2 is H_t(z)(1-z)^(-2t-1): merge two weakly increasing lists of length t, with entries in {0,...,n}, by sorting and breaking ties with type 1 before type 2. A word with j descents of type 2-to-1 forces j strict increases among the 2t successive values, giving binom(n+2t-j,2t) choices. The number of such words is binom(t,j)^2, since the j descent positions are encoded by the j distinct prefix counts of each letter. Combining the two generating series proves (1).
+The series for B_n is (1-z)^(-t-1). The series for B_n^2 is H_t(z)(1-z)^(-2t-1): merge two weakly increasing lists of length t, with entries in {0,...,n}, by sorting and breaking ties with type 1 before type 2. A word with j descents of type 2-to-1 forces j strict increases among the 2t successive values, giving binom(n+2t-j,2t) choices. To count these words, record at each descent the pair (a,b) of prefix counts: a is the number of twos and b the number of ones immediately before the descent. The j pairs give 1<=a_1<...<a_j<=t and 0<=b_1<...<b_j<=t-1. Conversely these two j-element subsets uniquely reconstruct the word as 1^{b_1}2^{a_1}1^{b_2-b_1}2^{a_2-a_1}...1^{b_j-b_{j-1}}2^{a_j-a_{j-1}}1^{t-b_j}2^{t-a_j}. Hence there are binom(t,j)^2 words. Combining the two generating series proves (1).
 
 For u>0, H_t(-u) is the constant Fourier coefficient of
 (1+i sqrt(u) exp(i theta))^t(1+i sqrt(u) exp(-i theta))^t
@@ -44,7 +44,7 @@ because the integrand modulus is strictly below 1+u except at the two points wit
 
 There are no positive real roots either. For 0<x<1, H_t(x)>1>(1-x)^t, and for x>=1, H_t(x)>=x^t>(x-1)^t. Apply (1), with the plus sign on 0<x<1 when t is odd. At zero, the coefficient formula from (1) gives
 2[z^j]h_{t,2}=binom(t,j)^2-(-1)^(t-j)binom(t,j).
-Thus h_{t,2}(0)=0 for even t, with [z]h_{t,2}=t(t+1)/2>0; for odd t, h_{t,2}(0)=1. Since the degree is t-1 for t>=2, the classification is:
+Thus h_{t,2}(0)=0 for even t, with [z]h_{t,2}=t(t+1)/2>0; for odd t, h_{t,2}(0)=1. For 1<=j<=t-1, binom(t,j)>=t>=2, so every interior coefficient is strictly positive; the coefficient at j=t is zero. In particular the degree is t-1 for t>=2, and the classification is:
 - t=1: h=1;
 - t>=3 odd: no real roots (all t-1 roots are nonreal, counted with multiplicity);
 - t>=2 even: exactly one real root, the simple root at zero (the other t-2 roots are nonreal, counted with multiplicity).
