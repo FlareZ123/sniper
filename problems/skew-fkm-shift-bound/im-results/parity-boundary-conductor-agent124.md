@@ -20,11 +20,11 @@ For degree two define m_A(r) to be the minimum max(U,V) of a pair in Gamma(2,A) 
     m_{2n,A}(r) = L^(n-1) m_A((-1)^(n-1) r mod A),
     C(2n,A) = L^(n-1) M_A-A+1.
 
-The second equation defines m_{2n,A} by the analogous minimum in degree 2n. It gives an exact finite algorithm in A alone for every even degree, including arbitrarily large degrees. For D=1 or A=2 the conductor is zero. In even degree, uniformly over all n>=1 as A tends to infinity,
+The second equation defines m_{2n,A} by the analogous minimum in degree 2n. It gives an exact finite algorithm in A alone for every even degree, including arbitrarily large degrees. For D=1 or A=2 the conductor is zero: for D=1 the generators (a,A-a) realize every nonnegative pair of total A, so any compatible pair splits into such generators; for A=2 the mixed generator (1,1) and the two axes realize all pairs of matching parity. In even degree, uniformly over all n>=1 as A tends to infinity,
 
     C(2n,A) / (L^n sqrt(A)) -> 1.
 
-Thus the odd and even raw boundary thresholds differ by a factor asymptotic to sqrt(A). The earlier even O(A^(3/2) L^(n-1)) upper bound is sharpened to constant 1 at scale L^n sqrt(A), with a matching lower bound. The finite small-A component of the theorem is certified by an explicit degree-independent enumeration below, not by testing a finite set of degrees.
+The companion [full odd box and second-order even conductor theorem](product-budget-second-order-agent124.md) strengthens this result to all odd residue minima and the uniform expansion C(2n,A)/(L^n sqrt(A))=1+A^(-1/4)/sqrt(2)+O(A^(-3/8)). Thus the odd and even raw boundary thresholds differ by a factor asymptotic to sqrt(A). The earlier even O(A^(3/2) L^(n-1)) upper bound is sharpened to constant 1 at scale L^n sqrt(A), with a matching lower bound. The finite small-A component of the theorem is certified by an explicit degree-independent enumeration below, not by testing a finite set of degrees.
 
 ## 2. Two-factor concentration
 

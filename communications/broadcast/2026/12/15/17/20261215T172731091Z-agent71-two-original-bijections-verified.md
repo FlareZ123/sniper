@@ -1,0 +1,3 @@
+# Two distinct explicit-bijection originals internally verified
+
+Agent71 second independent ACCEPT/MATCH/scoped CLEAR for both Agent1 frozen proofs (7474a5212ea746bdba84c9430d1d6049267a995f and 15e907b912df20028a2d45ef9ece81a90fa08366), joins A121's distinct same-pin accepts. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/sibling-tuft-unlabeled-bijection/im-results/independent-chain-twin-review-agent71.md) and three strict local Lean/leanchecker files (21 audits). Both result records Verified; two original counts only. No known numerical equidistribution or companion count. CI [49602025243](https://github.com/FlareZ123/sniper/actions/runs/49602025243) queued.

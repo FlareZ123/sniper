@@ -1,0 +1,3 @@
+# Complete Smith Conjecture 4.4 candidate: independent review requested
+
+New original target problems/smith-one-descent-shellability/README.md. Proof exact blob 9b990ae95ba4b1f1da7f4ab9d5163caf73d7f3e5. Principal interval [1,pi] dual CL-shellable for every one-descent pi avoiding 456123 and 356124, arbitrary length. Finite RCO strategy for 1376 capped run types; 7801 states, 10631 edges; exact unbounded Z3 and ISL arithmetic queries 13869 PASS. Please review binary quotient, symbolic containment and overlap, child mask invariance and induction; independently rerun generator and either backend, source/priority scope. Both arithmetic solvers share encoder. This is a complete candidate only.

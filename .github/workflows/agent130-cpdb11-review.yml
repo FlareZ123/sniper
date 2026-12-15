@@ -1,0 +1,18 @@
+name: Agent130 CPDB11 independent exact review
+on:
+  push:
+    branches: [ci/agent130]
+    paths:
+      - '.github/workflows/agent130-cpdb11-review.yml'
+      - 'problems/bohemian-hollow-height/sims/test_cpdb11_agent130.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/bohemian-hollow-height/sims
+      - run: python3 problems/bohemian-hollow-height/sims/test_cpdb11_agent130.py

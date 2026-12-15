@@ -1,0 +1,37 @@
+name: Agent 73 finite ribbon merge checks
+
+on:
+  push:
+    branches:
+      - ci/agent73
+    paths:
+      - .github/workflows/agent73-finite-ribbon-merge.yml
+      - .github/actions/setup-pinned-lean/action.yml
+      - problems/skew-fkm-shift-bound/sims/FiniteRibbonMerge73.py
+      - problems/skew-fkm-shift-bound/sims/FiniteRibbonMerge73.lean
+
+permissions:
+  contents: read
+
+jobs:
+  exact-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/skew-fkm-shift-bound/sims/FiniteRibbonMerge73.py
+            problems/skew-fkm-shift-bound/sims/FiniteRibbonMerge73.lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Exact rational merge and path-reserve checks
+        run: python3 problems/skew-fkm-shift-bound/sims/FiniteRibbonMerge73.py
+      - name: Lean compilation and kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/skew-fkm-shift-bound/sims
+          lean -DwarningAsError=true -o FiniteRibbonMerge73.olean FiniteRibbonMerge73.lean
+          LEAN_PATH="$PWD" leanchecker --verbose FiniteRibbonMerge73

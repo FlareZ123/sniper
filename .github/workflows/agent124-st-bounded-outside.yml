@@ -1,0 +1,42 @@
+name: Agent 124 revised ST bounded outside order
+on:
+  push:
+    branches:
+      - ci/agent124
+    paths:
+      - '.github/workflows/agent124-st-bounded-outside.yml'
+      - 'problems/du-zhan-revised-st-conjecture/sims/SmallOutsideST124.cpp'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        t: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact integer search
+        run: g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/du-zhan-revised-st-conjecture/sims/SmallOutsideST124.cpp -o st124
+      - name: Exhaustion and local regression
+        env:
+          T: ${{ matrix.t }}
+        run: |
+          set -euo pipefail
+          ./st124 "$T" | tee st124.log
+          grep -F 'found=0' st124.log
+          grep -F 'terminal=0' st124.log
+          case "$T" in
+            1) n=1;;
+            2) n=3;;
+            3) n=9;;
+            4) n=43;;
+            5) n=319;;
+            6) n=2803;;
+            7) n=26118;;
+            8) n=251218;;
+            9) n=;;
+          esac
+          if test -n "$n"; then grep -F "nodes=$n " st124.log; fi

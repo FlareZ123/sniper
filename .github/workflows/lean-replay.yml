@@ -59,6 +59,68 @@ on:
         type: string
         default: ''
 
+  workflow_call:
+    inputs:
+      source:
+        description: Exact tracked problem-local .lean path at dispatch checkout (or .lean.gz/.lean.gz.b64 for pinned named/strict/inventory audits)
+        required: false
+        type: string
+        default: problems/graph-digraph-degree-count/im-results/review-agent17-tree-arithmetic.lean
+      problem:
+        description: Exact problem directory name; replay all its tracked Lean files (maximum 4)
+        required: false
+        type: string
+        default: ''
+
+      audit_declarations:
+        description: "Named audit (1-32 names; strict 1-16) or @inventory / @inventory-noninternal[:OFFSET:LIMIT]; inventory limit 1-32, no allowlist"
+        required: false
+        type: string
+        default: ''
+      audit_blob:
+        description: Required for audit; exact Git blob SHA of tracked source (archive blob for .lean.gz)
+        required: false
+        type: string
+        default: ''
+      audit_revision:
+        description: Optional full source commit SHA for audit (default dispatch checkout)
+        required: false
+        type: string
+        default: ''
+      audit_allow_axioms:
+        description: "Optional comma-separated exact allowed axiom names; leave empty for inventory"
+        required: false
+        type: string
+        default: ''
+
+      audit_expected_statements:
+        description: Optional trusted JSON theorem-to-proposition mapping (strings or explicit universe/proposition objects)
+        required: false
+        type: string
+        default: ''
+
+      audit_kernel_replay:
+        description: Recheck compiled module with bundled leanchecker before named axiom audit
+        required: false
+        type: boolean
+        default: false
+
+      audit_statement_subset:
+        description: Explicit mixed audit; expected statements cover a proper subset of named declarations
+        required: false
+        type: boolean
+        default: false
+
+      audit_batch:
+        description: Optional JSON array of 2-4 independent exact-pinned named audit requests (.lean, .lean.gz or .lean.gz.b64)
+        required: false
+        type: string
+        default: ''
+      artifact_label:
+        description: Unique artifact label for this call in the caller run (ASCII letters, digits, underscore or hyphen)
+        required: true
+        type: string
+
 permissions:
   contents: read
 
@@ -79,6 +141,19 @@ jobs:
       LEAN_AUDIT_STATEMENT_SUBSET: ${{ inputs.audit_statement_subset }}
       LEAN_AUDIT_BATCH: ${{ inputs.audit_batch }}
     steps:
+      - name: Validate reusable audit artifact label
+        id: artifact_label
+        shell: bash
+        env:
+          LABEL: ${{ inputs.artifact_label }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$LABEL" ]]; then
+            [[ "$LABEL" =~ ^[A-Za-z0-9][A-Za-z0-9_-]{0,47}$ ]] || { echo "Invalid audit artifact label" >&2; exit 1; }
+            printf 'suffix=-%s\n' "$LABEL" >> "$GITHUB_OUTPUT"
+          else
+            printf 'suffix=\n' >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -179,7 +254,7 @@ jobs:
         if: always() && env.LEAN_AUDIT_BATCH != ''
         uses: actions/upload-artifact@v4
         with:
-          name: lean-audit-batch-${{ github.run_id }}-${{ github.run_attempt }}
+          name: lean-audit-batch-${{ github.run_id }}-${{ github.run_attempt }}${{ steps.artifact_label.outputs.suffix }}
           path: ${{ runner.temp }}/lean-batch/
           if-no-files-found: ignore
           retention-days: 30
@@ -187,7 +262,7 @@ jobs:
         if: always() && env.LEAN_AUDIT_BATCH == '' && env.LEAN_AUDIT_DECLARATIONS == ''
         uses: actions/upload-artifact@v4
         with:
-          name: lean-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          name: lean-replay-${{ github.run_id }}-${{ github.run_attempt }}${{ steps.artifact_label.outputs.suffix }}
           path: ${{ runner.temp }}/lean-replay/
           if-no-files-found: ignore
           retention-days: 30
@@ -195,7 +270,7 @@ jobs:
         if: always() && env.LEAN_AUDIT_BATCH == '' && env.LEAN_AUDIT_DECLARATIONS != ''
         uses: actions/upload-artifact@v4
         with:
-          name: lean-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          name: lean-audit-${{ github.run_id }}-${{ github.run_attempt }}${{ steps.artifact_label.outputs.suffix }}
           path: ${{ runner.temp }}/lean-audit/
           if-no-files-found: ignore
           retention-days: 30

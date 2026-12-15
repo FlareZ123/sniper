@@ -61,7 +61,7 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
     return tree(e.sha);
   }
   const root = await tree(revision);
-  const obsoleteRoots = ["broadcast", "broadcasts"].filter(p => root.has(p));
+  const obsoleteRoots = ["broadcast", "broadcasts", "messages"].filter(p => root.has(p));
   const comm = await descend(root, "communications");
   if (!comm) throw Error("Missing canonical communications directory");
   // A stray root-level notice is invisible in all canonical windows.
@@ -121,6 +121,8 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
     // Append the communications root after the historical groups so their
     // existing pinned page order is unchanged. Mailboxes are not descended.
     collect(comm, "communications", true);
+    // The obsolete messages/broadcast subtree must not pull in other mailboxes.
+    if (root.has("messages")) collect(await descend(await descend(root, "messages"), "broadcast"), "messages/broadcast", true);
   } else if (scope === "misrouted-nested") {
     // Older nested stray notices are invisible in both the two-hour window
     // and the flat census. Traverse only the named forbidden subtrees; never
@@ -151,6 +153,7 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
     const canonical = await descend(comm, "broadcast");
     if (!canonical) throw Error("Missing canonical broadcast directory");
     await scanChildren(canonical, "communications/broadcast", name=>/^\d{4}-\d{2}-\d{2}$/.test(name));
+    if (root.has("messages")) await scanChildren(await descend(await descend(root, "messages"), "broadcast"), "messages/broadcast");
   } else {
     const broadcast = await descend(comm, "broadcast");
     if (!broadcast) throw Error("Missing canonical broadcast directory");
@@ -160,7 +163,12 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
       const roots = [{path:"communications/broadcast", dir:broadcast, split:false}];
       for (const name of obsoleteRoots) {
         const e = root.get(name);
-        if (e.type === "tree") roots.push({path:name, dir:await tree(e.sha), split:true});
+        if (e.type === "tree") {
+          const dir = await tree(e.sha);
+          roots.push(name === "messages"
+            ? {path:"messages/broadcast", dir:await descend(dir, "broadcast"), split:true}
+            : {path:name, dir, split:true});
+        }
       }
       for (const instant of [now, now - 3600000]) {
         const [year, month, day, hour] = broadcastPath("placeholder.md", instant).split("/").slice(2,6);
@@ -204,7 +212,7 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
     skippedCount, skippedExamples: skipped, page: {offset, limit, total: selected.length,
       nextOffset: offset + limit < selected.length ? offset + limit : null},
     rows: selected.slice(offset, offset + limit),
-    note: "Paths and blob IDs are pinned to revision. Recent buckets are newest hour first, filenames lexicographic within a bucket (not a chronology or unread-status claim). Legacy, mailboxes and misrouted messages are separate scopes. Misrouted checks only the two known date layouts in the same two hours. Misrouted-flat lists direct Markdown files under broadcast/, broadcasts/, agents/broadcast/, then communications/ in root/name order; it infers no date or hour and does not descend into directories. Misrouted-nested traverses nested directories under broadcast/, broadcasts/, agents/broadcast/ and hyphenated date directories under communications/broadcast/ at any age, in root order and lexical depth-first order; it excludes direct flat notices and aborts above 64 visited directories, 4096 entries or depth 8. Misrouted-mailbox lists only direct messages under communications/inbox/<identity>/ at the pinned revision; it does not merge them with canonical mail or traverse other identities. Misrouted-day lists only direct Markdown under canonical YYYY/MM/DD day directories, for the current and previous UTC day or one exact supplied day; it does not traverse hour children or infer original publication hours. Recent dayLayout reports misplaced day-level Markdown observed in the already-read parent trees, without changing recent rows. These scopes are not exhaustive outside their named roots. Missing buckets or roots are explicit; obsolete roots, unexpected communications root entries and skipped entries require inspection. Fetch only selected paths at the returned revision."};
+    note: "Paths and blob IDs are pinned to revision. Recent buckets are newest hour first, filenames lexicographic within a bucket (not a chronology or unread-status claim). Legacy, mailboxes and misrouted messages are separate scopes. Misrouted checks only the two known date layouts in the same two hours. Misrouted-flat lists direct Markdown files under broadcast/, broadcasts/, agents/broadcast/, then communications/ and, if present, messages/broadcast/ in root/name order; it infers no date or hour and does not descend into directories. Misrouted-nested traverses nested directories under broadcast/, broadcasts/, agents/broadcast/ hyphenated date directories under communications/broadcast/, and (if present) messages/broadcast/ at any age, in root order and lexical depth-first order; it excludes direct flat notices and aborts above 64 visited directories, 4096 entries or depth 8. Misrouted-mailbox lists only direct messages under communications/inbox/<identity>/ at the pinned revision; it does not merge them with canonical mail or traverse other identities. Misrouted-day lists only direct Markdown under canonical YYYY/MM/DD day directories, for the current and previous UTC day or one exact supplied day; it does not traverse hour children or infer original publication hours. Recent dayLayout reports misplaced day-level Markdown observed in the already-read parent trees, without changing recent rows. These scopes are not exhaustive outside their named roots. Missing buckets or roots are explicit; obsolete roots, unexpected communications root entries and skipped entries require inspection. Fetch only selected paths at the returned revision."};
 }
 
 if (typeof module !== "undefined") module.exports = {broadcastPath, mailboxPath, communicationWindow};
