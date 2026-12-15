@@ -3,6 +3,7 @@
 from math import gcd, isqrt
 
 checked = 0
+reconstruction_checks = 0
 relaxed = []
 midpoint_compatible = []
 exact_gap = []
@@ -21,6 +22,16 @@ for e in range(1, 21):
         v = (y - x) // 2
         assert x == a + z - v and y == a + z + v
         assert v * v == z * z + 1 + z * (1 << (e + 1))
+        for sign in (-1, 1):
+            pp = gcd(x, a + sign)
+            nn = gcd(x, a - sign)
+            mm = gcd(y, a + sign)
+            qq = gcd(y, a - sign)
+            assert x == nn * pp and y == mm * qq
+            assert a + sign == mm * pp and a - sign == nn * qq
+            assert x + y - 2 * a == (mm - nn) * (qq - pp)
+            assert y - x == (mm + nn) * (qq - pp) + 2 * sign
+            reconstruction_checks += 1
         if z == 0 or z % (4 * e):
             continue
         s = z // (4 * e)
@@ -50,6 +61,7 @@ for e in range(1, 21):
             exact_gap.append(row)
 
 assert checked == 594, checked
+assert reconstruction_checks == 1188, reconstruction_checks
 assert len(relaxed) == 8, len(relaxed)
 assert len(midpoint_compatible) == 7, len(midpoint_compatible)
 assert len(exact_gap) == 5, len(exact_gap)
@@ -57,6 +69,7 @@ assert all(row[8] == 1 for row in relaxed)
 assert [row[0] for row in relaxed if row not in exact_gap] == [7, 13, 19]
 assert [row[0] for row in relaxed if row not in midpoint_compatible] == [7]
 print(f"factor pairs checked: {checked}")
+print(f"crossed reconstructions checked: {reconstruction_checks}")
 print(f"relaxed s-congruence tuples: {len(relaxed)}")
 print(f"also midpoint-compatible: {len(midpoint_compatible)}")
 print(f"exact source-gap tuples: {len(exact_gap)}")
