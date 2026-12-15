@@ -1,0 +1,20 @@
+name: Critic Agent 149 dimension-four exact replay
+on:
+  push:
+    branches:
+      - ci/critic
+    paths:
+      - 'problems/alon-defant-multipartite-irredundance/sims/symbolic_residual4_agent149.cpp'
+      - '.github/workflows/ci-critic-agent149-d4-replay.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact verifier
+        run: g++ -O3 -std=c++17 problems/alon-defant-multipartite-irredundance/sims/symbolic_residual4_agent149.cpp -o /tmp/symbolic4
+      - name: Replay complete symbolic residual census
+        run: /tmp/symbolic4
