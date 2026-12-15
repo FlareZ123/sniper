@@ -6,6 +6,7 @@ from edge leverage and a complete spanning-tree sum on small graphs.
 from fractions import Fraction as F
 from itertools import combinations
 import random
+from cap22_profiles109 import Complement
 
 
 def inverse(matrix):
@@ -176,3 +177,38 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def check_complement_bounds(n, edges, rng):
+    degrees = [0] * n
+    for x, y in edges:
+        degrees[x] += 1
+        degrees[y] += 1
+    missing_degrees = tuple(n - 1 - d for d in degrees)
+    bound = Complement(missing_degrees)
+    u = green(n, edges, n - 1)
+    for _ in range(12):
+        vector = [rng.randrange(-3, 4) for _ in range(n - 1)]
+        vector.append(-sum(vector))
+        vector = tuple(map(F, vector))
+        exact = sum(vector[i] * u(i, j) * vector[j]
+                    for i in range(n) for j in range(n))
+        assert exact <= bound.energy(vector), (n, edges, vector, exact, bound.energy(vector))
+    for x, y in edges:
+        exact = u(x, x) + u(y, y) - 2 * u(x, y)
+        assert exact <= bound.edge(x, y), (n, edges, (x, y), exact, bound.edge(x, y))
+
+
+# Insert the profile-bound test into the deterministic main test batch.
+_original_main = main
+def main():
+    _original_main()
+    rng = random.Random(710615)
+    edge_count = 0
+    for _ in range(200):
+        n = rng.randrange(3, 9)
+        edges = random_graph(n, rng)
+        check_complement_bounds(n, edges, rng)
+        edge_count += len(edges)
+    print("PASS: 200 exact complement-energy profiles;",
+          edge_count, "present-edge leverage bounds")

@@ -30,6 +30,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Independently verify the two-port identity
+        env:
+          PYTHONPATH: ${{ github.workspace }}/research/problems/nonbacktracking-stationary-hitting/sims/cap22_agent109
         run: python -B control/problems/nonbacktracking-stationary-hitting/sims/cap22_agent109/test_twoport_identity_independent_agent71.py
       - name: Replay the complete order-22 certificate
         working-directory: research/problems/nonbacktracking-stationary-hitting/sims/cap22_agent109
