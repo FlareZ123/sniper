@@ -1,0 +1,36 @@
+name: Agent94 Scherbak rank-three exact companions
+on:
+  push:
+    branches: [ci/agent94]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakRankThree94.lean'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/rank_three_exact_agent94.py'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/rank_three_modular_agent94.cpp'
+      - '.github/workflows/agent94-scherbak-rank-three.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact modular and symbolic certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install sympy==1.14.0
+          g++ -O3 -std=c++17 problems/scherbak-truncated-binomial-degeneracy/sims/rank_three_modular_agent94.cpp -o rank-three
+          ./rank-three 100 > survivors.txt
+          test "$(wc -l < survivors.txt)" -eq 5
+          python3 problems/scherbak-truncated-binomial-degeneracy/sims/rank_three_exact_agent94.py --survivors survivors.txt --symbolic 12
+      - name: Lean kernel certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
+          tar --zstd -xf lean.tar.zst
+          ./lean-4.36.0-rc2-linux/bin/lean --trust=0 --error=hasSorry -DwarningAsError=true problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakRankThree94.lean | tee lean.log
+          test "$(grep -c 'ScherbakRankThree94\.' lean.log)" -eq 7
+          ! grep -q sorryAx lean.log
