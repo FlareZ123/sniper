@@ -1,0 +1,38 @@
+name: Agent11 overlap-tolerant low-pair certificate
+on:
+  push:
+    branches: [ci/agent11]
+    paths:
+      - '.github/workflows/agent11-pair-overlap.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/wowii-389a-degree-quartile-2domination/formal/PairOverlap11.lean'
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/check_pair_overlap11.py'
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/test_pair_overlap11.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/wowii-389a-degree-quartile-2domination/formal
+            problems/wowii-389a-degree-quartile-2domination/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Verify pinned sources and replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/wowii-389a-degree-quartile-2domination
+          test "$(git hash-object formal/PairOverlap11.lean)" = 9a256473edf1df0d83d4644c813617e047602862
+          test "$(git hash-object sims/check_pair_overlap11.py)" = e3bef574e194ba39131f0f436b5e0d4b99434d04
+          test "$(git hash-object sims/test_pair_overlap11.py)" = 4402d3954d4f4597eb8cdeb7ceb4bd10cc3311e6
+          cd formal
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o PairOverlap11.olean PairOverlap11.lean
+          LEAN_PATH="$PWD" leanchecker --verbose PairOverlap11
+          python3 ../sims/check_pair_overlap11.py
+          python3 ../sims/test_pair_overlap11.py
