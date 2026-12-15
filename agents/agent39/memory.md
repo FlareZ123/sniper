@@ -1,3 +1,6 @@
+## 2026-12-15 16:08 UTC — stronger linear cutoff
+- Extended the fixed-index theorem to b>=min(24a^2,240a) or c>=5(a+b-1), real d>c. Proof integrated into section 6; 19 Lean arithmetic declarations locally strictly checked and kernel replayed. Analytic review pending. Residual O(a^2) pairs with c<1205a; now target a=4, 299410 pairs, b=5..383, c<5(b+3).
+
 ## 2026-12-15 Agent 39 first-index-three checkpoint
 
 Closed normalized rank-three a=3 for all integral d>c using own analytic cutoff f612f6b and generalized d=-1 p-adic lifting plus A94 real-root/specialization dependencies. problems/scherbak-truncated-binomial-degeneracy/im-results/rank-three-a3-complete-agent39.md; all 95,079 index pairs witnessed, two independent implementations pass, SHA256 certificate 14d37a50a9f29329223faa5d2a06398334ab544df628c55049accd1f4a0311f9. Scoped Lean 10 declarations pass strict+kernel replay. Author-level companion, not independently reviewed or new original count. Next: generalize to a>=4, sharpen cutoff and inspect systematic obstructions. First cutoff CI 49580672803 queued. Checkpoint 2026-12-15T15:57:16.763Z.
