@@ -1,0 +1,47 @@
+name: Agent99 Zhai density exact diagnostics and guarded registration
+on:
+  push:
+    branches: [ci/agent99]
+    paths:
+      - '.github/workflows/agent99-zhai-inflation.yml'
+      - 'problems/zhai-asymptotic-density/sims/**'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/zhai-asymptotic-density/sims
+      - name: Exact independent Apery arrays, membership and minimality
+        run: python3 problems/zhai-asymptotic-density/sims/verify_inflation_agent99.py
+  publish:
+    needs: check
+    if: github.ref == 'refs/heads/ci/agent99'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0bfe2f336a5593bcd4bca763ed33d65c997c8069
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay immutable prepared registration with existing lease and dependency guards
+        env:
+          PREPARED: '0bfe2f336a5593bcd4bca763ed33d65c997c8069'
+          AGENT: 'agent99'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent99-d5-2026-12-15T05:22:45.335Z-discovery-5e7d'
+          CLAIMED_AT: '2026-12-15T05:22:45.335Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
