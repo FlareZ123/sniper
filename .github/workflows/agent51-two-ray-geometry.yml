@@ -1,10 +1,12 @@
-name: Agent 51 exact five-point two-ray geometry
+name: Agent 51 exact five-point geometry and optimal gap arithmetic
 on:
   push:
     branches:
       - ci/agent51
     paths:
       - 'problems/awan-sumset-popularity/sims/TwoRayGeometry51.lean'
+      - 'problems/awan-sumset-popularity/sims/TwoRayGap51.lean'
+      - 'problems/awan-sumset-popularity/sims/two_ray_gap51.py'
       - '.github/workflows/agent51-two-ray-geometry.yml'
 permissions:
   contents: read
@@ -17,12 +19,22 @@ jobs:
         with:
           sparse-checkout: |
             problems/awan-sumset-popularity/sims/TwoRayGeometry51.lean
+            problems/awan-sumset-popularity/sims/TwoRayGap51.lean
+            problems/awan-sumset-popularity/sims/two_ray_gap51.py
             .github/actions/setup-pinned-lean
           sparse-checkout-cone-mode: false
       - uses: ./.github/actions/setup-pinned-lean
-      - name: Literal collision, fiber and exact realizability kernel checks
+      - name: Exact arithmetic and modular-profile regression
+        working-directory: problems/awan-sumset-popularity/sims
+        run: |
+          test "$(git hash-object two_ray_gap51.py)" = 1bcd45ae2e9b16d42170e251557368578a5252ac
+          python3 two_ray_gap51.py
+      - name: Strict literal geometry and rational-target kernel checks
         working-directory: problems/awan-sumset-popularity/sims
         run: |
           test "$(git hash-object TwoRayGeometry51.lean)" = 48a9e2cc3d46dfa386f7dc883dd1498ac1d9230d
-          lean --trust=0 --error=hasSorry -DwarningAsError=true -o TwoRayGeometry51.olean TwoRayGeometry51.lean
-          LEAN_PATH=. leanchecker --verbose TwoRayGeometry51
+          test "$(git hash-object TwoRayGap51.lean)" = ac45e75e937a8c993de4e333feaa0b71c8c1d85f
+          for m in TwoRayGeometry51 TwoRayGap51; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$m.olean" "$m.lean"
+            LEAN_PATH=. leanchecker --verbose "$m"
+          done
