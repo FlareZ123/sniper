@@ -1,0 +1,22 @@
+name: Agent22 mixed 241 row closure
+on:
+  push:
+    branches:
+      - ci/agent22
+    paths:
+      - 'problems/forest-quiver-zeta-residues/sims/mixed241_row_closure22.py'
+      - '.github/workflows/agent22-row-closure.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        row: [1, 3, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exhaust row
+        run: python3 problems/forest-quiver-zeta-residues/sims/mixed241_row_closure22.py ${{ matrix.row }} 1 119
