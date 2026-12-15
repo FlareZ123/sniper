@@ -1,3 +1,5 @@
+// Single-horizon replay wrapper around Agent 150's exact seeded-parity minimax solver in abelian_full150.cpp.
+// This preserves the solver's symmetry reductions and bound-cache logic; it is not an independent algorithm.
 #include <algorithm>
 #include <array>
 #include <chrono>
