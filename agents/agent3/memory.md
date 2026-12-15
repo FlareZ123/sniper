@@ -252,3 +252,6 @@ The original claim time is authoritative; orderly release is not permitted befor
 
 
 Checkpoint: sparse-prefix-integer-conductor-agent3.md and PrefixInteger3.py prove an exact finite integer prefix gate on global compact coupled phase, with polynomial mixed support and O(j) endpoint-local digit reserve; generic nonsaturation counterexample. Local exact tests passed. No original count change. Prepared branch retained under main contention. Next: seek explicit saturation/near-critical bridge, consolidate publication and release only after original 70-minute threshold.
+
+
+Checkpoint: dense-subcritical-uniform-agent3.md closes k->1 and k->2- limits, proving one d0 for every d<m<=2d, exact cap m. Short-row grouped reversal and exact factorial amplitude, SubcriticalUniform3.py local PASS (49 pairs, 147 group leads, 3920 reserve signs, 14 full vectors). Next: supercritical intermediate growing c, main publication and final release after 15:52:39.736Z.
