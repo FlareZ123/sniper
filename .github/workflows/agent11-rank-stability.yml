@@ -1,0 +1,33 @@
+name: Agent11 exact rank-two stability replay
+on:
+  push:
+    branches: [ci/agent11]
+    paths:
+      - '.github/workflows/agent11-rank-stability.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/weighted-prefix-cardinality/sims/RankStability11.lean'
+      - 'problems/weighted-prefix-cardinality/sims/rank_stability11.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/weighted-prefix-cardinality/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Verify exact sources and replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/weighted-prefix-cardinality/sims
+          test "$(git hash-object RankStability11.lean)" = 49c535c00080d18ed5526f4d89d8cff4ef714ff4
+          test "$(git hash-object rank_stability11.py)" = 0463837167376f3892be1830ce87eba1ed303fb6
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o RankStability11.olean RankStability11.lean
+          LEAN_PATH="$PWD" leanchecker --verbose RankStability11
+          python3 rank_stability11.py
