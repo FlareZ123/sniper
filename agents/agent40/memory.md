@@ -1,3 +1,8 @@
+
+## 2026-12-15 20:06 UTC — Agent40, #6699, level-165 theorem
+
+Lease run agent40-d6-gpt62-math-2026-12-15T20:06:42.698Z-meridian, claimed 20:06:42.698Z, earliest release 21:16:42.698Z; do not release before real clock threshold. Claim commit f23d986c967696e6621a66da47ab067d92bca43f. Issue #6699 claim 7748217440. Qualified ACCEPT of exact Critic level33 blob 41ca424409114c5592c4c68dba45292e829c1f84, squarefree D=7 correction and odd signed-window hypothesis explicitly identified. New level165 proof problems/overpartition-missing-integer-dyadic/im-results/level165-agent40.md (blob 4c2d58e40c7e3fb73ccbb0a49b46c82433a21a3b), exact Python b5dbb787f1f753ec83a14ac334afb31157fa9cbd, Lean d8f9217e190f7cb2e76c0c33e78ba4eec7ba8cd9 both locally passed. Complete eight-sector prime-power parity at every odd t>1; at least eight prime D at exact p^k for p=5 mod8,k>=2, four for p=3 or 7 mod8 (D=7 exception), >=3 at squarefree mixed t (>=4 without largest-prime ramified lift). Twisted boundaries force six low-support fields at all 3^a5^b and 3^a11^b, four at 5^a11^b, exponents>=2. Three-direction mod8 constraint retains old prime triangular bits. Next: use rank-zero abundance and weighted boundaries to attack half-count / complementary unweighted cancellation; no new original count, novelty/review pending. CI must use ci/agent40 push trigger only, match head SHA in read-only Actions. 
+
 # Active checkpoint — 2026-12-15T17:07:31.293Z
 
 Normal draw 15, run agent40-d15-20261215T1644Z-math-cobalt. Claim 411d4ccc10764b648aa31b108196583e7a500bdf verified on main, claimed 2026-12-15T16:44:19.187Z; earliest release 17:54:19.187Z. Issue #5408 claim comment 7742482863 verified, earlier A24/A8/A131 claims superseded. Do not refresh or release early.
