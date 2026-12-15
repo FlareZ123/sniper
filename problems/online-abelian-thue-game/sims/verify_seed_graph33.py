@@ -53,6 +53,52 @@ def matching(vertices,q):
     return sum(augment(u,set()) for u in sorted(vertices) if u.bit_count()%2==0)
 
 
+
+def block_path_bound(component,start,q):
+    """Upper bound from the weighted block-cut tree of the induced graph."""
+    discovery={};low={};edge_stack=[];pieces=[];clock=0
+    def dfs(u,parent):
+        nonlocal clock
+        clock+=1;discovery[u]=low[u]=clock
+        for k in range(q):
+            v=u^(1<<k)
+            if v not in component:continue
+            if v not in discovery:
+                edge_stack.append((u,v));dfs(v,u);low[u]=min(low[u],low[v])
+                if low[v]>=discovery[u]:
+                    block=set()
+                    while edge_stack:
+                        edge=edge_stack.pop();block.update(edge)
+                        if edge==(u,v):break
+                    pieces.append(block)
+            elif v!=parent and discovery[v]<discovery[u]:
+                edge_stack.append((u,v));low[u]=min(low[u],discovery[v])
+    for u in sorted(component):
+        if u not in discovery:dfs(u,None)
+    if not pieces:pieces=[set(component)]
+    memberships={v:[] for v in component}
+    for i,block in enumerate(pieces):
+        for v in block:memberships[v].append(i)
+    articulations={v for v,ids in memberships.items() if len(ids)>1}
+    art_nodes={v:len(pieces)+i for i,v in enumerate(sorted(articulations))}
+    tree=[[] for _ in range(len(pieces)+len(articulations))]
+    weight=[0]*len(tree)
+    for i,block in enumerate(pieces):
+        weight[i]=len(block)-2
+        for v in block&articulations:
+            a=art_nodes[v];tree[i].append(a);tree[a].append(i)
+    for v,a in art_nodes.items():weight[a]=1
+    is_art=start in articulations
+    node=art_nodes[start] if is_art else memberships[start][0]
+    def walk(x,parent,acc):
+        total=acc+weight[x]
+        best=total+(1 if x<len(pieces) else 0)
+        for y in tree[x]:
+            if y!=parent:best=max(best,walk(y,x,total))
+        return best
+    return walk(node,-1,0)+(0 if is_art else 1)
+
+
 def bound(w,g,o,q,mode):
     bad=forbidden(w,g,o,q)
     v0=sum(v.bit_count()%2==0 for v in bad);v1=len(bad)-v0
@@ -74,18 +120,20 @@ def bound(w,g,o,q,mode):
         B=min(2*E+2,2*O+1)
         if mode>=2:
             B=min(B,2*matching(reached,q)+2,2*matching(reached-{u},q)+3)
-        if mode>=3:
+        if mode==3:
             nxt=[u^(1<<k) for k in range(q) if (u^(1<<k)) in reached]
             prefix_bound=(max(2*matching(reached-{u,v},q)+4 for v in nxt)
                           if nxt else 2)
             B=min(B,prefix_bound)
+        if mode>=4:
+            B=min(B,block_path_bound(reached,u,q)+1)
         result=max(result,B)
     return min(parity,result)
 
 
 def verify(path,q,depth,target,mode):
     raw=Path(path).read_bytes();nodes={}
-    assert 1<=q<=7 and 0<=depth<target and mode in (0,1,2,3)
+    assert 1<=q<=7 and 0<=depth<target and mode in (0,1,2,3,4)
     for ln,line in enumerate(raw.decode().splitlines(),1):
         p=line.split();assert len(p) in (3,4),(ln,line)
         w=() if p[0]=='-' else tuple(map(int,p[0]))
