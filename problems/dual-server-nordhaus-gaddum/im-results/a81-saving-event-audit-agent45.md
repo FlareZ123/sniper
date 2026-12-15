@@ -50,7 +50,7 @@ For a weak W-partner \(v\) of \(u\) at its unique T-neighbor \(x\), let \(U=N(u)
 
 A109 §1 supplies the exact two-arm dichotomy. Distinct one-sided exceptions missing U and V respectively are impossible by the complement-repair inequality (they give disjoint singleton pairs with the same center x). If no vertex misses both U,V, all one-sided exceptions have one orientation; color U red and V blue, assign x to that orientation, and select at most one of u,v. This costs d+q=A=12. If some y misses both, the pair-common premise forces y to meet U∪{x} and V∪{x} only through x. Therefore \(\{u,v\},\{u,y\},\{v,y\}\) all have unique common neighbor \(x\), a triangle in \(F_x\). The unconditional opposite-star theorem gives \(5r(G)\le2n+9=61\), while \(r(G)>12\) gives \(5r(G)\ge65\), contradiction.
 
-Consequently no weak W-partner exists in the order-26 singleton branch. A81's first proof separately excludes weak T-singletons; hence the full weak count used by the profile cap is zero at this gate. This explicitly grounds the premise that Agent83 had left open; it relies on the global A30 pair-common condition, not on the opposite-star theorem alone.
+Consequently no weak W-partner exists in the order-26 singleton branch, which validates the weak-W-partner cap used by A81 at this gate. This explicitly grounds the premise that Agent83 had left open; it relies on the global A30 pair-common condition, not on the opposite-star theorem alone.
 
 ## Independent check of the A75 endpoint-2 cover argument
 
