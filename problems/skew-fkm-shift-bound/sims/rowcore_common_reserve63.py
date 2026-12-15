@@ -6,7 +6,7 @@ All arithmetic is exact.
 """
 from fractions import Fraction
 from math import comb, factorial
-from rowcorefull77 import sparse
+from rowcorefull77 import sparse, flux
 
 
 def delta(c: int, s: int) -> Fraction:
@@ -37,8 +37,47 @@ def closed_empty_coefficients(r: int, s: int, b: int):
     return K, W, a0, b0
 
 
+def verify_top_previous(r: int, s: int):
+    if s > r:
+        return
+    K = r - 1
+    q = r + s
+    top = flux(r, s, K)
+    previous = flux(r - 1, s, K)
+    for pole_set, top_vector in top.items():
+        previous_vector = previous.get(pole_set, [Fraction(0)] * len(top_vector))
+        assert len(previous_vector) == len(top_vector)
+        for j, top_coefficient in enumerate(top_vector):
+            assert top_coefficient <= Fraction(3 * K, 4) * previous_vector[j]
+
+    # Independently check the closed singleton and adjacent-pair ratios.
+    for k in range(s):
+        if s == r and k in (0, K):
+            top_left = previous_left = Fraction(0)
+        else:
+            top_left = (
+                1
+                - Fraction((r - k) * (s - 1 - k), r * K - 2 * (k + 1))
+                - Fraction(k * k, r * K - 2 * (k - 1))
+            )
+            previous_left = (
+                1
+                - Fraction((K - k) * (s - 1 - k), K * K)
+                - Fraction(k * k, K * K)
+            )
+        if previous_left == 0:
+            assert top_left == 0
+        else:
+            assert top_left <= 2 * previous_left
+            q_ratio = Fraction(r * r, q * (r - k))
+            assert q_ratio * top_left / previous_left <= Fraction(3 * K, 4)
+    for k in range(s - 1):
+        edge_ratio = Fraction(r * K, q * (K - k))
+        assert edge_ratio <= Fraction(3 * K, 4)
+
+
 def verify(r: int, s: int, b: int):
-    K, m, W0, excess, weights = sparse(r, s, b)
+    verify_top_previous(r, s)\n    K, m, W0, excess, weights = sparse(r, s, b)
     assert excess == 1
     K1, W, a0, b0 = closed_empty_coefficients(r, s, b)
     assert K == K1 and W0 == W
