@@ -1,0 +1,40 @@
+name: Agent26 exact first-index 20 through 30
+on:
+  push:
+    branches: [ci/agent26]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/im-results/rank-three-a20-a30-complete-agent26.md'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/sieve_fixed5_agent26.cpp'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/verify_fixed5_agent26.cpp'
+      - '.github/workflows/agent26-scherbak-fixed5.yml'
+jobs:
+  all-ambient:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {a: 20, rows: 26365, sha: 'fe334a9b509cc319487c17e1295cadd17275d533da28c4c61a9d21cf12e47ec1'}
+          - {a: 21, rows: 29109, sha: 'eead9a6d6b04818c9e6b486ae0877881f350b2833414f280e5a24d89ca2d75ea'}
+          - {a: 22, rows: 31988, sha: '97a35f6f4860a67956ec930ecce50013d997e81d75929dc15f3fdcc42741bcc9'}
+          - {a: 23, rows: 35003, sha: '1aaba7b8e381f50d67da160b5190670c65169126a790313e7d55f51f12d529a8'}
+          - {a: 24, rows: 38154, sha: 'cbf27db90f320da952f368b71e4f4dc46367f7a2fb37514862c69e594d54efe2'}
+          - {a: 25, rows: 41441, sha: '5490afd21647d8c74c1c3914e8ae9ede98692311a18eec976b836eb8e89be564'}
+          - {a: 26, rows: 44863, sha: '77bce6f69e2d8e1b28754dbd546848b4c7aab8964dd6ed53b8195ed55c8bcb40'}
+          - {a: 27, rows: 48421, sha: 'bd2f3abfceac8d131ea5df447442536be813b5c0624b2cf2421c9b4b933b2adf'}
+          - {a: 28, rows: 52115, sha: 'e1d76b709d875481f2d94c4fa977caafcb4b2507323c73c8025cda901af3d638'}
+          - {a: 29, rows: 55945, sha: '9aaabd64fff56cff8c7777c711cf20e8f6dae6ab6bc1db91463de7a11d1e9ac1'}
+          - {a: 30, rows: 59910, sha: 'fd11df42b47b5b9c8fda8eff332b394da25f66a98fe59642f84b3d5a2b344984'}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd problems/scherbak-truncated-binomial-degeneracy/sims
+          python3 check_relative_radius_agent26.py
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror sieve_fixed5_agent26.cpp -o /tmp/generator
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror verify_fixed5_agent26.cpp -o /tmp/verifier
+      - run: |
+          a=${{ matrix.a }}
+          /tmp/generator "$a" "$((a+1))" "$((5*a-1))" 4000 > /tmp/cert.csv
+          test "$(wc -l < /tmp/cert.csv)" = "${{ matrix.rows }}"
+          echo "${{ matrix.sha }}  /tmp/cert.csv" | sha256sum -c -
+          /tmp/verifier "$a" "$((a+1))" "$((5*a-1))" < /tmp/cert.csv
