@@ -35,6 +35,8 @@ jobs:
         run: python problems/skew-fkm-shift-bound/sims/ratio_rigidity_agent50.py
       - name: Check finite-difference equality rigidity
         run: python problems/skew-fkm-shift-bound/sims/finite_difference_rigidity_agent50.py
+      - name: Check intersections of saturated endpoint faces
+        run: python problems/skew-fkm-shift-bound/sims/finite_difference_face_intersections_agent50.py
       - name: Install pinned Lean with elan
         shell: bash
         run: |

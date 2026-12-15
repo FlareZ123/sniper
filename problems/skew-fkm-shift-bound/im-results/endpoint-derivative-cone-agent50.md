@@ -295,3 +295,15 @@ The exact checker verifies the subset identity and the iff equality classificati
     python problems/skew-fkm-shift-bound/sims/finite_difference_rigidity_agent50.py
 
 This is exhaustive finite regression only; the all-real theorem follows from the displayed identity and the disjoint-selection criterion. It is not yet Lean-formalized and does not change the original solution count.
+
+## 9. Intersections of several saturated finite-difference faces
+
+For a face indexed by (k,r), put a=N-k+1 and b=N-r+1. Every constituent word in a positive representation of a polynomial on this face satisfies c>=a or z>=b, where c and z count shifts equal to C and 0. For a finite family of faces (a_i,b_i), simultaneous saturation is therefore equivalent, word by word, to
+
+    AND_i (c>=a_i OR z>=b_i).
+
+Distribute the conjunction: choose one endpoint disjunct from each face and take the coordinatewise maxima A,B. The resulting exact DNF is the disjunction over all choices epsilon in {0,1}^m of (c>=A_epsilon AND z>=B_epsilon), where each maximum is taken over the selected thresholds and an empty maximum is zero. Since c+z<=N, every clause with A+B>N is impossible. Among remaining clauses, any pair coordinatewise dominated by another pair is redundant. The nondominated feasible pairs are a canonical Pareto-minimal support certificate for the intersection.
+
+This gives a finite algorithm that compresses m equality conditions to at most 2^m feasible endpoint threshold pairs, often substantially fewer. It exposes when simultaneous saturation forces a single endpoint-heavy class, when two disjoint endpoint classes survive, and when the intersection is empty. For a positive mixture, the criterion applies to every constituent separately because each face slack is a sum of nonnegative word slacks with strictly positive weights.
+
+The standard-library regression problems/skew-fkm-shift-bound/sims/finite_difference_face_intersections_agent50.py checks the exact DNF and Pareto pruning for every collection of one through four distinct admissible face types at N=7 (24,157 collections), and 12,000 seeded collections for N=1,...,12. This verifies the finite combinatorial compiler, not the underlying all-real subset identity, which is proved in Section 8. The result does not settle the discrete integer-lifting obstruction or change the original solution count.
