@@ -49,3 +49,13 @@ Proof: F_0(w)=w^2 exp(w), since the first two reciprocal-Gamma coefficients vani
 |F_\delta(w)-w^2e^w|\le\delta[C(1+r+r^2)+2r^2(r^2+7r+9)e^r].
 ]
 Indeed sum_{j>=0}(j+3)^2 r^j/j!=(r^2+7r+9)e^r; extending the positive bound to j=0 only enlarges it. Since |w^2e^w|>=r^2 e^{-r}, the ratio tends uniformly to 0 for r=(1/2-eta)log(1/delta), because delta e^{2r}=delta^{2eta}. Rouche's theorem gives exactly two zeros counted with multiplicity in that disk, with no boundary zeros by the strict comparison. The already proved two nearest zeros lie there (their moduli are <=2L=O(sqrt(delta)) by the near-one estimates with b1=O(delta), R<=sqrt(delta), c1>=1). They are simple. This proves the claimed quantitative escape. No extra original count; independent review pending.
+
+## All fixed finite ranks are real and simple near alpha=2
+
+For each fixed N>=1, as alpha increases to 2 through the special strip beta=alpha-2, the first N+1 modulus-ranked zeros of F(w)=E_{alpha,alpha-2}(w) are real, simple, and have limits 0,-pi^2,-4pi^2,...,-N^2 pi^2, respectively. Their branches extend real-analytically through alpha=2. This is a fixed-rank conclusion, not an all-rank claim uniform in alpha.
+
+Proof: at alpha=2, F(w)=sqrt(w)sinh(sqrt(w)) by the entire power series, with simple zeros w=0 and w_k=-pi^2 k^2 (k>=1), derivative F_w(0)=1 and F_w(w_k)=(-1)^k/2. Uniform Stirling on compact complex alpha neighborhoods of 2 gives local normal convergence and joint analyticity in alpha,w, including the reciprocal-Gamma zeros. The complex implicit function theorem supplies one analytic zero branch near each of these simple zeros; real coefficients and uniqueness make the branch real for real alpha. On any circle with radius strictly between pi^2 N^2 and pi^2(N+1)^2, uniform convergence to F_2 and Rouche's theorem count exactly N+1 zeros for alpha close enough to 2. These are precisely the simple branches, with modulus order unchanged by strict limiting separation. For k>=1, the explicit first-order slope as epsilon=2-alpha decreases to zero is
+[
+w_k(2-\epsilon)=-\pi^2 k^2+2(-1)^k\epsilon\left[1-\sum_{n\ge1}\frac{(n+1)(H_{2n-1}-\gamma)(-\pi^2 k^2)^n}{(2n-1)!}\right]+O_k(\epsilon^2).
+]
+Here H_j are harmonic numbers and gamma is Euler's constant. This is implicit differentiation, using derivative 1 of 1/Gamma at zero for the n=0 term and digamma(2n)=H_{2n-1}-gamma for n>=1. The absolutely convergent sum is the exact coefficient, not a numerical estimate. The k=0 branch is epsilon+O(epsilon^2). Together with the preceding logarithmic escape theorem, this describes opposite endpoint behavior of all fixed finite ranks beyond the first two. No separate original count; independent review pending.
