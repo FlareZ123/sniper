@@ -1,0 +1,41 @@
+name: Agent150 RFZ literal XOR count
+on:
+  push:
+    branches: [ci/agent150]
+    paths:
+      - 'problems/rfz-xor-interval-count/sims/XorCount.lean'
+      - 'problems/rfz-xor-interval-count/sims/XorDirect150.lean'
+      - 'problems/rfz-xor-interval-count/sims/check_upper_agent150.py'
+      - '.github/workflows/agent150-rfz-xor-direct.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/rfz-xor-interval-count/sims
+      - name: Install pinned Lean
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel and separate checker
+        run: |
+          set -euo pipefail
+          cd problems/rfz-xor-interval-count/sims
+          lean --version
+          test "$(git hash-object XorCount.lean)" = 748d9715edab2500e64c242e04f01ad6e22896cf
+          test "$(git hash-object XorDirect150.lean)" = 7654fb6553a64498473ef93181a4b6e93a4513b7
+          test "$(git hash-object check_upper_agent150.py)" = 356fdbf3b98b051a6c85fcfd2be14d5d51e077a2
+          for m in XorCount XorDirect150; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$m.olean" "$m.lean"
+            LEAN_PATH="$PWD" leanchecker "$m"
+          done
+          python3 check_upper_agent150.py
