@@ -1,0 +1,24 @@
+name: Agent 137 inradius boundary-cover regression
+on:
+  push:
+    branches:
+      - ci/agent137
+    paths:
+      - 'scripts/test_inradius_boundary_cover_agent137.py'
+      - '.github/workflows/agent137-inradius-boundary-cover.yml'
+permissions:
+  contents: read
+jobs:
+  polyomino-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/test_inradius_boundary_cover_agent137.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exhaust free polyominoes through nine cells
+        run: python -B scripts/test_inradius_boundary_cover_agent137.py
