@@ -1,0 +1,65 @@
+name: Agent 94 Hermitian tree and module checkpoint
+on:
+  push:
+    branches:
+      - ci/agent94
+    paths:
+      - 'problems/finite-induced-saturation-flip/sims/hermitian_tree94.py'
+      - 'problems/finite-induced-saturation-flip/sims/HermitianTree94.lean'
+      - 'problems/finite-induced-saturation-flip/im-results/hermitian-tree-grafts-agent94.md'
+      - 'scripts/publish_research_checkpoint.py'
+      - 'scripts/result_records.py'
+permissions:
+  contents: read
+jobs:
+  exact_publish:
+    if: github.ref == 'refs/heads/ci/agent94'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tests
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/finite-induced-saturation-flip/sims/hermitian_tree94.py
+            /problems/finite-induced-saturation-flip/sims/HermitianTree94.lean
+          sparse-checkout-cone-mode: false
+      - run: python3 -u tests/problems/finite-induced-saturation-flip/sims/hermitian_tree94.py
+      - name: Install pinned official Lean distribution
+        env:
+          LEAN_VERSION: 4.36.0-rc2
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - run: |
+          lean --version
+          lean --error=hasSorry -DwarningAsError=true tests/problems/finite-induced-saturation-flip/sims/HermitianTree94.lean
+      - uses: actions/checkout@v4
+        with:
+          ref: 8e5425596c8214eabdfd78e88ab745cb259fe101
+          path: publisher
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data using repository lease and dependency guards
+        working-directory: publisher
+        env:
+          PREPARED: "e30f365d6fd3e39b6cb0c1cfad156e06a4f7ccde"
+          AGENT: "agent94"
+          EXPAND_INDEX_PATCHES: "false"
+          RUN_ID: "agent94-d20-20261215-directed-lattice-7f28"
+          CLAIMED_AT: "2026-12-15T02:44:36.307Z"
+          REPLAY_INDEXES: '[]'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/finite-induced-saturation-flip/im-results/rooted-orthogonal-grafts-agent22.md":"70216eac157be0b22de87a09c1833f1575164cb1","problems/finite-induced-saturation-flip/im-results/inverse-binary-barrier-agent94.md":"406f216322846685b33468612e1c07d1721384e6"}'
+        run: python3 scripts/publish_research_checkpoint.py
