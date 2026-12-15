@@ -156,4 +156,46 @@ theorem adjacent_square_covariance (x x1 : Int) :
   simp only [Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub]
   omega
 
+
+def homogeneousBaseFlux : Rat := (8 : Rat) / 20
+def homogeneousSeamFlux : Rat := (8 : Rat) / 24
+def homogeneousSeamCoeff : Rat := (192 : Rat) / 240
+
+def homogeneousOriginalResidual : Rat :=
+  (192 : Rat) / 200 * 0 - (homogeneousBaseFlux - homogeneousBaseFlux)
+
+def homogeneousLowerResidual : Rat :=
+  homogeneousSeamCoeff * 2 - (homogeneousSeamFlux - homogeneousBaseFlux)
+
+def homogeneousUpperResidual : Rat :=
+  homogeneousSeamCoeff * (-2) - (homogeneousBaseFlux - homogeneousSeamFlux)
+
+theorem homogeneous_original_row_exact : homogeneousOriginalResidual = 0 := by decide
+
+theorem homogeneous_hybrid_lower_obstruction : homogeneousLowerResidual = 5 / 3 := by decide
+
+theorem homogeneous_hybrid_upper_obstruction : homogeneousUpperResidual = -(5 / 3) := by decide
+
+
+theorem adjacent_integer_sum_zero (x y : Int)
+    (hlo : -1 < x + y) (hhi : x + y < 1) : x + y = 0 := by omega
+
+def secondDifference (left center right : Int) : Int :=
+  right - 2 * center + left
+
+theorem alternating_second_difference (x : Int) :
+    secondDifference (-x) x (-x) = -4 * x := by
+  simp [secondDifference]
+  omega
+
+
+theorem averaged_row_equation_identity
+    (l0 l1 a0 a1 v0 v1 f0 f1 g0 g1 : Int)
+    (h0 : l0 + a0 * v0 = f0 - g0)
+    (h1 : l1 + a1 * v1 = f1 - g1) :
+    2 * (l0 + l1) + (a0 + a1) * (v0 + v1) +
+      (a1 - a0) * (v1 - v0) = 2 * (f0 + f1 - g0 - g1) := by
+  have hc := adjacent_product_covariance a0 a1 v0 v1
+  omega
+
 end EvenHeightBentSeam10

@@ -1,11 +1,11 @@
-name: Agent 12 prime mutual-pair packing checks
+name: Agent 12 prime mutual-pair polynomial rigidity checks
 on:
   push:
     branches: ['ci/agent12']
     paths:
-      - 'problems/consecutive-prime-block-determinants/sims/check_pair_packing12.py'
-      - 'problems/consecutive-prime-block-determinants/sims/PrimePairPacking12.lean'
-      - '.github/workflows/agent12-prime-pair-packing.yml'
+      - 'problems/consecutive-prime-block-determinants/sims/check_pair_polynomial12.py'
+      - 'problems/consecutive-prime-block-determinants/sims/PrimePairPolynomial12.lean'
+      - '.github/workflows/agent12-prime-pair-polynomial.yml'
 permissions:
   contents: read
 jobs:
@@ -16,10 +16,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            problems/consecutive-prime-block-determinants/sims/check_pair_packing12.py
-            problems/consecutive-prime-block-determinants/sims/PrimePairPacking12.lean
+            problems/consecutive-prime-block-determinants/sims/check_pair_polynomial12.py
+            problems/consecutive-prime-block-determinants/sims/PrimePairPolynomial12.lean
           sparse-checkout-cone-mode: false
-      - run: python3 problems/consecutive-prime-block-determinants/sims/check_pair_packing12.py
+      - run: python3 problems/consecutive-prime-block-determinants/sims/check_pair_polynomial12.py
       - name: Install pinned official Lean distribution
         env:
           LEAN_VERSION: 4.36.0-rc2
@@ -30,4 +30,4 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - run: lean --trust=0 --error=hasSorry problems/consecutive-prime-block-determinants/sims/PrimePairPacking12.lean
+      - run: lean --trust=0 --error=hasSorry problems/consecutive-prime-block-determinants/sims/PrimePairPolynomial12.lean

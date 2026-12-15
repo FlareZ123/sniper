@@ -225,9 +225,87 @@ where \(\bar e_z=(e_z(i)+e_z(i+1))/2\) is precisely the top averaged row error \
 
 This supplies a concrete route around the hybrid seam obstruction: average the two exact integer-column cap identities and retain the covariance terms (13) explicitly, rather than forming the false hybrid chart. It is not yet a complete even-height proof. The averaged cap controls \(e_h\), not \(e_z\) pointwise; an alternating top-slope mode \(e_z(i+1)=-e_z(i)\) is invisible to the average. A final top-boundary argument must eliminate that mode (or show it is harmless for the target cell congruence), and the averaged strip equations still need a full maximum-principle/contraction derivation. This is the next critical proof obligation.
 
+## Exact cap identity and the three-edge connector
+
+For row \(j\), the bent threshold is \(k_j=i+j-a\) when \(j<a\), and \(k_j=i+j-a+1\) when \(j\ge a\). Its signed offset is therefore \(j-a\) below the seam and \(j-a+1\) above it. With \(K_{k,j}=A+d_{k,j}\), \(0\le d_{k,j}\le D\), the exact signed cap difference is
+\[
+\Delta_b(i)=
+\sum_{j=0}^{a-1}\sum_{t=j-a+1}^{0}K_{i+t,j}
+-\sum_{j=a}^{2a-1}\sum_{t=1}^{j-a+1}K_{i+t,j}.
+\tag{16}
+\]
+The two sums each contain
+\[
+N=\sum_{s=1}^{a}s=\frac{a(a+1)}2
+\]
+tiles. Hence the \(A\)-terms cancel exactly and
+\[
+\Delta_b(i)=
+\sum_{j<a}\sum_{t=j-a+1}^{0}d_{i+t,j}
+-\sum_{j\ge a}\sum_{t=1}^{j-a+1}d_{i+t,j},
+\qquad |\Delta_b(i)|\le DN.
+\tag{17}
+\]
+There is no extra boundary-tile or fractional-corner area in (16)–(17): the bent dual path separates the symmetric difference into whole tiles, including the first and last corridor rows. The terminal horizontal dual edges attach to the two exterior parent-side rows.
+
+For the central transition, \(k_{a-1}=i-1\) and \(k_a=i+1\). With dual vertices \(U(k,j),D(k,j)\), the edge conventions are
+\[
+H(k,j):U(k,j)\!-\!D(k,j-1),\quad
+V(k,j):U(k-1,j)\!-\!D(k,j),\quad
+G(k,j):U(k,j)\!-\!D(k,j).
+\]
+The local boundary chain is
+\[
+\begin{aligned}
+D(i-1,a-2)&-H(i-1,a-1)-U(i-1,a-1)\\
+&-V(i,a-1)-D(i,a-1)-G(i,a-1)-U(i,a-1)\\
+&-V(i+1,a-1)-D(i+1,a-1)-H(i+1,a)-U(i+1,a).
+\end{aligned}
+\tag{18}
+\]
+Thus the connector between the two horizontal row-boundary edges is exactly \(V(i,a-1),G(i,a-1),V(i+1,a-1)\): two vertical crossing edges and one diagonal crossing edge. Ordinary row transitions have only one \(V\)-edge connector. The chain (18) has no branch or cycle; the endpoint horizontal edges continue into the adjacent ordinary connectors. This is the local combinatorial reason the bent cut is a simple dual separator.
+
+Equations (16)–(18) settle the cap-area and path-topology boundary accounting. They do **not** by themselves give the local strip equation at the kink: the row equation (1) is derived for a single straight-column chart, whereas (18) is a three-edge connector. The hybrid residuals (8)–(12) quantify the defect of the simplest piecewise row substitution, but are not yet the true three-edge connector flux law. Deriving that law, including its local corner contribution, remains part of the proof obligation; no corner term is silently set to zero in the strip equations.
+
+## Exact averaged strip equation for the V-G-V connector
+
+The two adjacent-column row equations can be averaged without replacing either chart by the invalid hybrid profile. For any row quantity \(x\), write
+\[
+\bar x=\frac{x(i)+x(i+1)}2,\qquad
+\delta x=x(i+1)-x(i).
+\]
+Averaging (1) at columns \(i,i+1\), and using the product identity (13), gives the exact equation
+\[
+\Delta_i^2\bar q_j(i)+\bar\alpha_j(i)\Delta_j^2\bar q_j(i)
+=\bar F_j(i)-\bar F_{j-1}(i)
+-\frac{\delta\alpha_j(i)\,
+\delta(\Delta_j^2q_j)(i)}4.
+\tag{22}
+\]
+Here \(\bar q_j(i)=(q_j(i)+q_j(i+1))/2\) and
+\(\bar\alpha_j(i)=(\alpha_j(i)+\alpha_j(i+1))/2\). The last term is an exact coefficient/curvature covariance, not an error estimate.
+
+For two actual charts, subtracting their averaged equations gives
+\[
+\begin{aligned}
+\Delta_i^2\bar e_j+\bar\alpha_j\Delta_j^2\bar e_j
+&=\overline{(F_j-\widetilde F_j)-(F_{j-1}-\widetilde F_{j-1})}\\
+&\quad-(\bar\alpha_j-\overline{\widetilde\alpha}_j)
+       \Delta_j^2\overline{\widetilde q}_j\\
+&\quad-\frac14\left[
+\delta\alpha_j\,\delta(\Delta_j^2q_j)
+-\delta\widetilde\alpha_j\,\delta(\Delta_j^2\widetilde q_j)
+\right].
+\end{aligned}
+\tag{23}
+\]
+This is a genuine two-column averaged strip system with no hybrid-chart seam residual. Applied at the middle rows \(a-1,a\), its two column-flux contributions are the natural algebraic counterparts of the two vertical crossings; the covariance is the candidate diagonal-corner contribution of the G edge. The exact algebraic identity (22) is proved, but the identification of its covariance with the geometric G-edge weight in the original reciprocal cell complex still needs a direct edge-area derivation. Thus (22)–(23) are the strongest current candidate for the localized V-G-V strip law, not a claim that the geometric corner calculation is finished.
+
+The covariance estimates above bound the last term in (23) at the same absorbable scale as the other row errors. This leaves a concrete path: prove the averaged maximum-principle contraction from (23), use (19)–(21) to eliminate the alternating internal-row mode, and separately account for the two terminal parent-side cells and the pointwise top slope.
+
 ## Formal and computational evidence
 
-- The Lean file EvenHeightBentSeam10.lean contains 16 strict kernel-checked declarations for the hybrid height/drop identities, the single seam flux-numerator formula, longitudinal/transverse seam identities, the two linear residual decompositions, and the exact adjacent-column product/square covariance identities. It compiles with Lean 4.36.0-rc2, --trust=0, warnings-as-errors, and no sorry.
-- The Python file check_even_height_bent_seam10.py checks the exact rational formulas (3)–(10) on 52,800 seeded instances, with positive row heights and arbitrary integer defects, including exact covariance identities and bounds. It also reproduces the exact homogeneous \(D=0\) seam residuals \(+5/3\) and \(-5/3\). These are algebraic checks, not evidence for the asymptotic bounds needed in the contraction.
+- The Lean file EvenHeightBentSeam10.lean contains 19 strict kernel-checked declarations for the hybrid height/drop identities, the single seam flux-numerator formula, longitudinal/transverse seam identities, the two linear residual decompositions, and the exact adjacent-column product/square covariance identities, and the homogeneous D=0 residual values 0, +5/3, and -5/3. It compiles with Lean 4.36.0-rc2, --trust=0, warnings-as-errors, and no sorry.
+- The Python file check_even_height_bent_seam10.py checks the exact rational formulas (3)–(10) on 52,800 seeded instances, with positive row heights and arbitrary integer defects, including exact covariance identities and bounds. It also checks the exact averaged strip equation (22) on every seeded instance and reproduces the homogeneous \(D=0\) seam residuals \(+5/3\) and \(-5/3\). These are algebraic checks, not evidence for the asymptotic bounds needed in the contraction.
 
 **Status:** exact central-kink algebra established; naive hybridization has an exact local obstruction; control of the seam source and the even-height contraction remain open. No original-problem solution count change.

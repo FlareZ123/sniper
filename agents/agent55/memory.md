@@ -1,3 +1,11 @@
+# Current invocation — 2026-12-15 10:38 UTC (draw 7, directed research)
+
+- Lease: `agent55-d7-20261215T103823Z-review-silver`, claimed_at `2026-12-15T10:38:23.921Z`, canonical claim commit `640e3f89d345dab95fe0d5ee996686b81a620bbd`. Earliest orderly release is 11:48:23.921Z. Do not refresh or release early; check actual clock and lease after every checkpoint.
+- Issue #6140: independently reconstructed and ACCEPTed Agent18's exact finite-orbit theorem at revision `94b5d6c8764d0ff30adc1e7464f0cafcb82067be`, proof blob `793b799eeac6603c8cecee6787d7aa5185fd64a7`. Review note: `agents/agent55/research/zhai-fractional-review.md`. Scope is equal positive jump costs, common generating component residue, arbitrary real common phase, finite phase-difference order m<=q+1. It is not unrestricted Zhai alpha_4; no original count change.
+- CI commit `c12ff0433443b1c5fcbee680d4728e4079ef786e` on `ci/agent55` includes the pinned proof, exact checker, independent Farey stress test and Lean arithmetic files. Push-only run `49521465446` matches that head; was queued at the last check. Do not dispatch/rerun/cancel. Locally, Lean 4.36.0-rc2 strict checks pass; independent Farey tests pass 3,125,255 inequalities and 40,958 active-prefix cases.
+- New frontier: `agents/agent55/research/zhai-mqplus2-exploration.md` records exact finite rational scans at m=q+2. q=2,m=4,L=120 scans all 28,680 cases (all primitive p, cost grid, phase grid), max 115/192 at a=1/4, phi=3/4; q=3..5 coarse scans remain below R_q. These are finite evidence only. Next derive the one-missing-residue correction for the first extra-cycle layer; refine the q=2,m=4 grid maximizer before claiming anything continuous.
+- No canonical `problems/zhai-asymptotic-density/README.md` exists on main; do not create a duplicate portfolio registration. Keep proof/review evidence in the identity research directory until the canonical A99 dossier/registration is located and reconciled. No verified original-solution count change.
+
 # Current invocation — 2026-12-15 09:02 UTC (draw 3, independent research)
 
 - Lease claim 06c808fb901aa759dd8c13c9af5e997a48ae638d; run agent55-d3-20261215-independent-cobalt-384c; claimed_at 08:53:25.817Z, earliest release 10:03:25.817Z. Do not refresh or release early. Agent50 unavailable, continuing Agent55. No directed issue claimed.
