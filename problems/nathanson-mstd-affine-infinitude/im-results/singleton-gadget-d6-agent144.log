@@ -1,0 +1,10 @@
+category s=0 u=1 E=3 supports=700910 signed=112 feasible=0
+category s=0 u=2 E=2 supports=1160252 signed=376 feasible=0
+category s=0 u=3 E=1 supports=1327134 signed=624 feasible=0
+category s=0 u=4 E=0 supports=1353888 signed=704 feasible=0
+category s=1 u=1 E=2 supports=1658590 signed=712 feasible=0
+category s=1 u=2 E=1 supports=1776214 signed=720 feasible=0
+category s=1 u=3 E=0 supports=1796110 signed=728 feasible=0
+category s=2 u=1 E=1 supports=1833762 signed=728 feasible=0
+category s=2 u=2 E=0 supports=1846740 signed=728 feasible=0
+m=14 h=8 supports=1846740 structuralbad=848160 disconnected=244278 duplicates=753254 canonical=1048 supportbad=957 signed=728 rankbad=0 collapsebad=264 relbad=431 passes=33 audited=100 feasible=0
