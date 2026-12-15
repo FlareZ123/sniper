@@ -40,3 +40,16 @@ As usual, mark one ground visit and place it at one of d physical labels; divide
 At u=1/2, y=u(1-u)=1/4 and dy/du=0. The rational quotient R=1+y^m u/(1-u) has R(1/2)=1+4^-m and R'(1/2)=4*4^-m. It is nonzero on the closed critical disk, either by domination of the scalar unmarked block GF or directly from P(1/4)=1/2. Singularity transfer therefore gives leading coefficient c_lower=R'(1/2)/(4R(1/2))=1/(4^m+1). The coefficientwise comparison and already established sharp asymptotics imply the claimed stronger bound.
 
 Exact integer coefficient check through d=30, m=1..4: construct u_n=Cat_(n-1) for n>=1 and u_0=0, P0_n=u_n-u_(n-m), and for each P in {u,P0} compute E_0=1, E_n=sum_(j=1)^n P_j E_(n-j), F_n=sum_(j=1)^n j P_j E_(n-j). The difference F(u)-F(P0) was nonnegative and at most the independent exact matrix series in every tested case; m=1 gave equality at every d. This refinement is author-level, independent review pending.
+
+
+## Matching forward refinement
+
+There is a complementary lower bound c_(+m)>=1/(4^m-1), exact for m=1. Restrict to normalized cyclic profiles in which every ground block starts with m consecutive sinks, then takes an arbitrary nonnegative interior path relative to height m, then descends to ground by a source. The block GF is B_m=y^(m+1)C^2=y^(m-1)u^2. The ground sources all have m sink successors; any other source is at height at least m. Therefore the minimum of u_j+delta_j(m) is m and that at m-1 is m-1, so each such labelled profile contributes. By the same ground-visit trace-log count,
+
+    Delta_(+m) coefficientwise >= y d/dy[-log(1-y^(m-1)u^2)].
+
+When m=1 this is exactly the event that there is no empty ground block, equivalent to a positive first increment. At y=1/4,u=1/2, B_m=4^-m and dB_m/du=4*4^-m (since dy/du=0). The determinant quotient 1/(1-B_m) is nonzero and finite on the critical disk by domination, giving leading constant 1/(4^m-1). This proves the companion stronger forward bound. Exact series for m1..4 through d30 verified coefficientwise domination by the independent matrix calculation, with equality for m1. Use the same scalar E,F recurrence as in the marked backward refinement with P_n=[y^n]B_m. Both new bounds are uniform explicit positive lower constants (not a uniform-in-m asymptotic error assertion):
+
+    c_(+m) >= 1/(4^m-1),    c_(-m) >= 1/(4^m+1).
+
+Independent review pending; neither is an additional original-problem count.
