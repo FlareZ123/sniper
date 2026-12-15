@@ -45,7 +45,7 @@ theorem residual_gram_is_identity :
 /-- The six rows have exactly the path-cut support prescribed by their labels. -/
 theorem path_cut_support :
     ∀ i j : Fin 6,
-      decide (pRow i |>.getD j.val 0 ≠ 0) =
+      decide ((pRow i).getD j.val 0 ≠ 0) =
         supportExpected (i.val + 1) (j.val + 1) := by
   decide
 
