@@ -1,8 +1,9 @@
 import Std
 
-/-! Exact finite rational certificate for the conditional-cap extension in
-    protected-star-q4-agent48.md. This formalizes the finite local dual and
-    strict short-cycle margin; the graph/probability reduction remains analytic. -/
+/-! Exact arithmetic certificate for the all-degree conditional-cap tail.
+    The induction proving the analytic tail envelope is documented in the
+    problem manuscript; this file checks its finite rational premises and
+    the complete finite degree dual. -/
 namespace EnhancedShortCycle48
 
 structure Q where
@@ -26,15 +27,16 @@ infix:50 " ≈q " => eqQ
 
 def qmin (a b : Q) : Q := if a ≤ b then a else b
 def fromNat (n : Nat) : Q := ⟨(n : Int),1⟩
-def p : Q := 9/50
-def u : Q := 17/50
-def v : Q := 34/125
-def lam : Q := 113/1000
+def p : Q := 3/20
+def s : Q := 17/20
+def u : Q := 31/100
+def v : Q := 6/25
+def lam : Q := 9/100
 
-def F1 (c : Nat) : Q := 1-(1-p)^c
-def F2 (c : Nat) : Q := F1 c-(fromNat c)*p*(1-p)^(c-1)
+def F1 (c : Nat) : Q := 1-s^c
+def F2 (c : Nat) : Q := F1 c-(fromNat c)*p*s^(c-1)
 def B (c l : Nat) (z : Q) : Q :=
-  z^c*(1-p)^l*(1+(fromNat c)*(1-z)/z+(fromNat l)*p/(1-p))
+  z^c*s^l*(1+(fromNat c)*(1-z)/z+(fromNat l)*p/s)
 
 def gain (d c : Nat) (r : Bool) : Q :=
   let U := if r then v else u
@@ -45,50 +47,74 @@ def gain (d c : Nat) (r : Bool) : Q :=
 def value (d c : Nat) (r : Bool) : Q :=
   let t := d=3 && c=2
   let z := if t then v else u
-  p+(1-p)*B c (d-c) z-gain d c r-
+  p+s*B c (d-c) z-gain d c r-
     lam*((if r then 1 else 0)-(if t then 2 else 0))
 
-def weight (i : Fin 8) : Q :=
+def weight (i : Fin 7) : Q :=
   match i.val with
-  | 0 => 44465531/78125000
-  | 1 => 44317991/312500000
-  | 2 => 551329/7812500000
-  | 3 => -15558401159/156250000000
-  | 4 => -722978677767/4882812500000
-  | 5 => -428345976723107892968641/2360003419921875000000000
-  | 6 => -567375991849899997249653269/3181942958544921875000000000
-  | _ => -2949965185424147297159955798403/16860663395659179687500000000000
+  | 0 => 251889/500000
+  | 1 => 50443843/400000000
+  | 2 => 368143279/25000000000
+  | 3 => -250746907037/4000000000000
+  | 4 => -1029622609933/8000000000000
+  | 5 => -257731947392417/1600000000000000
+  | _ => -1309567424927269/8000000000000000
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem dual_types : ∀ (i : Fin 8) (c : Fin 11) (r : Bool),
+theorem dual_types : ∀ (i : Fin 7) (c : Fin 10) (r : Bool),
     let d := i.val+3
     d/2+1 ≤ c.val → c.val ≤ d → (d-c.val ≥ 2 → r=true) →
     value d c.val r ≤ weight i := by decide
 
-theorem dual_denominators : ∀ (i : Fin 8) (c : Fin 11) (r : Bool),
+theorem dual_denominators : ∀ (i : Fin 7) (c : Fin 10) (r : Bool),
     0 < (value (i.val+3) c.val r).den ∧ 0 < (weight i).den := by decide
 
-def total : Q := weight 0+weight 1+weight 2+weight 3+weight 4+weight 5+weight 6+weight 7
+theorem degree8_tail : ∀ (c : Fin 10) (r : Bool),
+    8/2+1 ≤ c.val → c.val ≤ 8 → (8-c.val ≥ 2 → r=true) →
+    value 8 c.val r ≤ p-u := by decide
 
-theorem exact_sum : total ≈q
-    -148744830557405417794869905286335791014254332879/
-     2084203694896848476277926208413085937500000000000 := by decide
+theorem degree9_tail : ∀ (c : Fin 10) (r : Bool),
+    9/2+1 ≤ c.val → c.val ≤ 9 → (9-c.val ≥ 2 → r=true) →
+    value 9 c.val r ≤ p-u := by decide
 
-theorem strict_dual_margin : total < -7/100 := by decide
+theorem degree_histogram_order :
+    p-u ≤ weight 2 ∧ p-u ≤ weight 3 ∧ p-u ≤ weight 4 := by decide
 
 theorem constants : 0 < v ∧ v < u ∧ u < 1/2 ∧ 0 < p ∧ p < 1 ∧ 0 ≤ lam := by decide
 
-theorem conditional_short_cycle_charge :
-    (1-p)*(2*v) ≈q 1394/3125 := by decide
+theorem tail_gain_constants :
+    F2 9 > u ∧ F1 8 > 2*u ∧ F1 6/2 > v := by decide
 
-theorem strict_seven_to_one_margin : total+(1394/3125)/7 < 0 := by decide
+def q : Q := u/s
+def A0 (c : Nat) : Q := s*q^(c-2)*(u+(fromNat c)*(1-u))/((p^2)*(fromNat c-1))
+def A1 (c : Nat) : Q := q^(c-2)*(s*(u+(fromNat c)*(1-u))+u*p)/p
+
+theorem tail_contraction : q*(3/2) < 1 := by decide
+theorem tail_base_ratios : A0 10 < 1 ∧ A1 9 < 1 := by decide
+theorem tail_protected_slack : lam-(u-v) > s*B 6 0 u := by decide
+
+def total : Q := weight 0+weight 1+weight 2+weight 3+weight 4+3*(p-u)
+theorem exact_sum : total ≈q -214209714727/8000000000000 := by decide
+theorem strict_sixteen_margin : total+(51/125)/16 < 0 := by decide
+theorem strict_65_per_1000_margin : total+(51/125)*(65/1000) < 0 := by decide
+
+theorem short_cycle_charge : s*(2*v) ≈q 51/125 := by decide
+theorem charge_dominates_other_case : 2*v > 3*u/2 := by decide
 
 #print axioms dual_types
 #print axioms dual_denominators
-#print axioms exact_sum
-#print axioms strict_dual_margin
+#print axioms degree8_tail
+#print axioms degree9_tail
 #print axioms constants
-#print axioms conditional_short_cycle_charge
-#print axioms strict_seven_to_one_margin
+#print axioms tail_gain_constants
+#print axioms tail_contraction
+#print axioms tail_base_ratios
+#print axioms tail_protected_slack
+#print axioms exact_sum
+#print axioms strict_sixteen_margin
+#print axioms strict_65_per_1000_margin
+#print axioms degree_histogram_order
+#print axioms short_cycle_charge
+#print axioms charge_dominates_other_case
 end EnhancedShortCycle48

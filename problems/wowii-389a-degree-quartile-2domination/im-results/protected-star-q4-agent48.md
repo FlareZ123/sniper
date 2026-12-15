@@ -111,7 +111,7 @@ a decreasing function of d. Exact arithmetic gives sum_{d=3}^{10} e_bip(d) < -1/
 
 ## Sharper short-cycle charges and conditional caps (Agent48)
 
-The preceding protected-star theorem remains valid, with the following stronger thresholds. Let K count vertices on triangles or four-cycles. For arbitrary maximum degree it suffices that 4063 K <=250 M (about 0.0615M, improving M/34). If maximum degree is at most 10, it suffices that 7K<=M. Both are unbounded in M.
+The preceding protected-star theorem remains valid, with the following refinements. Let K count vertices on triangles or four-cycles. The first-moment repair charge with the original unconditional caps gives 4063 K <=250 M for arbitrary maximum degree (about 0.0615M), while the separate p=9/50 conditional-cap certificate gives 7K<=M when maximum degree is at most 10. The all-degree conditional-cap theorem below supersedes the former arbitrary-degree threshold: 16K<=M suffices without any maximum-degree bound.
 
 **First-moment repair charge.** In the original construction, even at a short-cycle vertex b, conditional on b unseeded each cross neighbor is removed with probability <=z, where z=v if b in T and u otherwise. No independence is needed for this statement. Let L be the number of removed cross neighbors. A deficient b must have L>=c(b)-1, even ignoring its internal selected neighbors. Markov's inequality bounds the conditional deficiency probability by E[L]/(c-1)<=c z/(c-1). For b in T this is 2v; otherwise c>=3 gives <=3u/2. Thus in the signed bracket the extra charge per short-cycle vertex above the original independent formula is at most (1-p) max(2v,3u/2), since the independent formula is nonnegative. At the original constants the charge is 4063/10000. The exact original dual is strictly below -M/40, so 4063K<=250M suffices. The small-transversal proof remains unchanged.
 
@@ -129,4 +129,81 @@ The middle case cannot be a large-star center because internal degree is one. In
       /2084203694896848476277926208413085937500000000000
     < -7/100.
 
-The new short-cycle charge is 1394/3125, so 7K<=M makes the signed bracket strictly negative. The exact standard-library [checker](../sims/shortcycle48.py) verifies both thresholds and the new local dual sum. Local PASS, blob 2f544fa16ac9d0deaf7001045d340bb9e80f700c. The new conditional cap argument is analytic and its improved constants are not in the earlier Lean modules. In the unbounded degree case the enhanced gain need not be monotone (its cap ratio tends to one), so no unjustified degree-10 tail extrapolation is claimed.
+The new short-cycle charge is 1394/3125, so 7K<=M makes the signed bracket strictly negative. The exact standard-library [checker](../sims/shortcycle48.py) verifies both thresholds and the new local dual sum. Local PASS, blob 2f544fa16ac9d0deaf7001045d340bb9e80f700c. The new conditional cap argument is analytic and its improved constants are not in the earlier Lean modules. The p=9/50 parameter set above is still only asserted through degree 10; the distinct all-degree parameter set and its explicit tail proof are given below.
+
+
+## All-degree conditional-cap tail (Agent48, December 15, 2026)
+
+This strengthens the arbitrary-maximum-degree short-cycle threshold, without imposing a maximum-degree bound or a girth condition. It uses the same protected-star construction and conditional thinning mechanism, but a separate parameter set:
+
+    p=3/20, u=31/100, v=6/25, lambda=9/100.
+
+For degrees 3 through 9, the exact maximum signed local costs
+`e(d,c,r,t)-lambda(r-2t)` are, respectively,
+
+    251889/500000,
+    50443843/400000000,
+    368143279/25000000000,
+   -250746907037/4000000000000,
+   -1029622609933/8000000000000,
+   -257731947392417/1600000000000000,
+   -1309567424927269/8000000000000000.
+
+The degree-8 and degree-9 maxima are both at most the tail cap `p-u=-4/25`. The same bound holds for every degree d>=10, by the following analytic argument (not by extrapolating a finite table).
+
+Write s=1-p=17/20, q=u/s=31/85. Let c be cross-degree and l=d-c. Recall
+
+    F1(c)=1-s^c,
+    F2(c)=1-s^c-c p s^(c-1),
+    B(c,l,u)=u^c s^l (1+c(1-u)/u+l p/s).
+
+For d>=10, c>=6. If r=1 (the vertex lies in P), then the conditional-cap gain is at least v: for l=0 use F2(c)>=F2(9)>u>v; for l=1 use F1(c)/2>=F1(8)/2>u>v; for l>=2 use F1(c)/2>=F1(6)/2>v. Also B(c,l,u)<=B(6,0,u), since adding independent Bernoulli trials cannot increase the probability of fewer than two successes. The exact slack
+
+    lambda-(u-v)=1/50 > (1-p)B(6,0,u)
+                         = 43315905463/4000000000000
+
+therefore gives e-lambda <= p-u.
+
+If r=0, the structural lemma forces l<=1. For l=0, c=d>=10 and F2(c-1)>=F2(9)>u, so the active gain is u F2(c)/F2(c-1). Since
+
+    F2(c)-F2(c-1)=(c-1)p^2 s^(c-2),
+
+it exceeds u by at least u(c-1)p^2 s^(c-2). The ratio of the B-term to this extra gain is
+
+    A0(c)=s q^(c-2) (u+c(1-u))/(p^2(c-1)).
+
+Exact arithmetic gives A0(10)<1. Moreover
+
+    A0(c+1)/A0(c)
+      = q (u+(c+1)(1-u))/(u+c(1-u)) (c-1)/c
+      <= 3q/2 = 93/170 < 1
+
+for c>=10; the middle factor is at most 3/2 because u+c(1-u)>=2(1-u). Thus A0(c)<=1 throughout the tail, and e-lambda<=p-u.
+
+For l=1, c=d-1>=9 and F1(c-1)>=F1(8)>2u, so the active gain is u F1(c)/F1(c-1), exceeding u by at least u p s^(c-1). The corresponding ratio is
+
+    A1(c)=q^(c-2) (s(u+c(1-u))+up)/p.
+
+Exact arithmetic gives A1(9)<1. Its successive ratio is at most 3q/2<1 because s(u+c(1-u))+up >=2s(1-u) for c>=9. Hence A1(c)<=1 and again e-lambda<=p-u.
+
+The finite degree-8 and degree-9 inequalities plus this tail prove that every vertex of degree at least 8 has signed local cost at most p-u. The degree-5,6,7 weights are all at least p-u. In the saturated equality histogram, degree 3 and 4 each occur exactly M times, and the remaining 6M vertices have at most M in each degree class. Filling the degree-5,6,7 bins first and bounding the remaining 3M vertices by p-u gives the exact total signed cost
+
+    w3+w4+w5+w6+w7+3(p-u)
+      = -214209714727/8000000000000 < 0.
+
+The short-cycle Markov charge is
+
+    (1-p) max(2v,3u/2) = 51/125.
+
+Thus the signed bracket is strictly negative whenever
+
+    1000 K <= 65 M.
+
+More sharply, the exact dual and charge permit
+
+    K/M <= 214209714727/3264000000000
+         = 0.065627976325674... .
+
+The clean integer condition 1000K<=65M improves the previous arbitrary-degree sufficient condition 4063K<=250M, and requires no maximum-degree restriction. This remains a partial theorem: it does not cover arbitrary short-cycle-rich graphs beyond the exact threshold above, nor does it solve the full original quartile-four problem.
+
+[Exact rational checker](../sims/shortcycle48_unbounded.py) passes. [EnhancedShortCycle48.lean](../formal/EnhancedShortCycle48.lean) kernel-checks all finite local types, the degree-8/9 tail caps, the exact tail base constants and contractions, the exact signed total, and the strict 1000K<=65M margin. Lean 4.36.0-rc2 passes with trust zero, no sorry, and warnings-as-errors; the arithmetic comparisons report only propext. The induction of A0/A1 and the graph/probability reductions are proved analytically above, not claimed as Lean-formalized. Push-triggered CI is configured on reusable branch ci/agent48; independent review and external novelty clearance remain pending.
