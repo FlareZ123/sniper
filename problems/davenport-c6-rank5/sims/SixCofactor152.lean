@@ -35,6 +35,33 @@ def phi4 (a b c d : Nat × Nat) : Nat :=
   mod3 (a.1*b.1*c.2*d.2 + a.1*b.2*c.1*d.2 + a.1*b.2*c.2*d.1 +
         a.2*b.1*c.1*d.2 + a.2*b.1*c.2*d.1 + a.2*b.2*c.1*d.1)
 
+def qvecNat (n : Nat) : Nat × Nat := (n % 3, (n / 3) % 3)
+
+def addQ (a b : Nat × Nat) : Nat × Nat := (mod3 (a.1+b.1), mod3 (a.2+b.2))
+
+def bit5 (m i : Nat) : Bool := ((m / (2^i)) % 2) == 1
+
+def fiveVec (a : Fin 59049) (i : Nat) : Nat × Nat := qvecNat ((a.val / (9^i)) % 9)
+
+def fiveMaskSum (a : Fin 59049) (mask : Nat) : Nat × Nat :=
+  (List.range 5).foldl (fun s i => if bit5 mask i then addQ s (fiveVec a i) else s) (0,0)
+
+def isFiveAtom (a : Fin 59049) : Bool :=
+  fiveMaskSum a 31 == (0,0) &&
+  (List.range 30).all fun m => fiveMaskSum a (m+1) != (0,0)
+
+def fiveDeletionPhi (a : Fin 59049) (i : Nat) : Nat :=
+  match (List.range 5).filterMap (fun j => if j != i then some (fiveVec a j) else none) with
+  | [u,v,w,x] => phi4 u v w x
+  | _ => 0
+
+def allFiveDeletionPhiOne (a : Fin 59049) : Bool :=
+  (List.range 5).all fun i => fiveDeletionPhi a i == 1
+
+theorem five_atom_four_deletion_phi_one :
+    ∀ a : Fin 59049, isFiveAtom a = true → allFiveDeletionPhiOne a = true := by
+  decide
+
 def others (r i j : Nat) : List (Nat × Nat) :=
   (List.range 6).filterMap fun k =>
     if k != i && k != j then some (z r k) else none

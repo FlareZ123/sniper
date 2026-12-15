@@ -19,7 +19,7 @@ The four triples occurring on a three-pure side are
 
 The eight `(3,4)` identities pair each of these triples with, once each, the four Q-projection positions `(12,13,14,15)` in block 1 and `(20,21,22,23)` in block 2. The four `(3,3)` identities pair `T00` with `T01`, and `T10` with `T11`; the four Q positions on the two sides are respectively `(4,5,6,7)` in the five-projection block and `(10,11,18,19)` across the two six-projection blocks.
 
-For every five-term zero-sum atom in `F_3^2`, all five four-deletion coefficients `Phi_4` equal `1`; the exact enumeration checks all 720 ordered five-atoms. Write
+For every five-term zero-sum atom in `F_3^2`, all five four-deletion coefficients `Phi_4` equal `1`. Lean kernel-checks this implication for all `9^5=59,049` ordered five-tuples (including non-atoms in the finite domain), and the independent exact enumeration checks all 720 ordered five-atoms. Write
 
 - `c_1 = Phi_4(z_{1,2},z_{1,3},z_{1,4},z_{1,5})`,
 - `c_2 = Phi_4(z_{2,2},z_{2,3},z_{2,4},z_{2,5})`,
