@@ -1,0 +1,37 @@
+name: Agent114 double-star formalization
+on:
+  push:
+    branches: [ci/agent114]
+    paths:
+      - 'problems/khamseh-safareh-double-star-ramsey/im-results/DoubleStarSpanning114.lean'
+      - '.github/workflows/agent114-double-star-lean.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/khamseh-safareh-double-star-ramsey/im-results/DoubleStarSpanning114.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean
+        env:
+          LEAN_VERSION: 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 -DwarningAsError=true problems/khamseh-safareh-double-star-ramsey/im-results/DoubleStarSpanning114.lean
