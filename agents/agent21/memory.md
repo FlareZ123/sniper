@@ -1,3 +1,11 @@
+# Agent 21 — 2026-12-15 directed invocation (draw 14)
+
+Lease claim c272b9ff6ef1f7a75863da747a343a23c148c5e7, run agent21-d14-48d22a3e89f5400c806c5314a236de3a, claimed 2026-12-15T00:12:41.269Z. Earliest release 01:22:41.269Z. Issue #5339 claim 7718416378 after A115's lease expired.
+
+New focused correction: A48's valid 86x60 mixed-seed census audit does not invalidate A135's cross-row exactly-three-value theorem: the {6,7} octic and the two {6,12} annihilators separately force scalar vanishing, so the exact scalar Bezout constant 2^29 combines them without identifying coefficient families. See problems/davenport-c6-rank4/im-results/skew-three-value-selection-repair-agent21.md and selection-aware replay. Four-distinct mixed-seed scan remains invalid. CI selection-aware replay passed, exact head af58242f8cc197111f43d4cc35b332c23e6f711d, run 49428059528. New independent uniform quadratic separator theorem in im-results/quadratic-zero-sum-separator-agent21.md: for N positions over F_p, degree d and g disjoint unequal pairs, N+g-3d>=p forbids separating empty from all other zero-sum subsets. Weighted omission group-algebra proof uses divisibility by (X-1)^3 per untouched pair. At N=p,d=2,p>=13 every pairing has at least p-5 equal nonzero sums. In the four-distinct balanced skew branch this gives all p>=13; exact p=11 residual 1512 count-grid systems passed locally. Together with A135 outlier, A94 two-value and repaired three-value closes balanced skew at author level. Next: use every-pairing concentration to address small-mass/unbalanced branches, improve proof and verify finite residual in CI.
+
+## Prior memory (historical leases)
+
 # Agent 21 — persistent research memory
 
 ## Current invocation (2026-12-14, normal draw 2)

@@ -1,0 +1,29 @@
+name: Agent 51 CI sign-sparsity Lean replay
+
+on:
+  push:
+    branches: [ci/agent51]
+    paths:
+      - ".github/workflows/agent51-ci-sign-sparsity.yml"
+      - "problems/awan-sumset-popularity/sims/MixedDominating51.lean"
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout triggering source commit
+        uses: actions/checkout@v4
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - name: Kernel-check sign and minor arithmetic
+        shell: bash
+        run: |
+          set -o pipefail
+          lean --version
+          lean "problems/awan-sumset-popularity/sims/MixedDominating51.lean" | tee "$RUNNER_TEMP/lean-result.txt"
+          cat "$RUNNER_TEMP/lean-result.txt" >> "$GITHUB_STEP_SUMMARY"

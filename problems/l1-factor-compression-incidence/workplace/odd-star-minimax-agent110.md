@@ -43,6 +43,45 @@ After a common scaling of z, both side sums may be set to 1. Direct algebra give
 \]
 This is the A110 scalar pivot expression with the normalized dependence weights proportional to z_i. It is not \(\sum p_i\sqrt{1+(z_i/z_j)^2}\); that superficially similar formula is incorrect.
 
+## A further exact reduction by degree masses
+
+Rescale the positive z_i so that each side sum is 1, and put
+\[
+u_i=p_i z_i,\qquad \sum_{i\in L}u_i=\sum_{i\in R}u_i=1.
+\]
+Then the pivot expression becomes
+\[
+G_j=\sum_{i\ne j}\sqrt{p_i^2+u_i\frac{p_j^2}{u_j}}.
+\]
+Define
+\[
+c_j=\frac{p_j^2}{u_j},\qquad
+H(c)=\sum_i\sqrt{p_i^2+c u_i}.
+\]
+Since the i=j summand of H(c_j) is \(\sqrt2 p_j\), there is the exact identity
+\[
+G_j=H(c_j)-\sqrt2 p_j.
+\]
+The function H is increasing and concave. For the left part, use weights \(w_j=u_j/p_j\) (whose sum is \(S_L=\sum_{j\in L}u_j/p_j\)). Their weighted averages satisfy
+\[
+\frac{\sum_{j\in L}w_jc_j}{S_L}=\frac{P_L}{S_L},
+\qquad
+\frac{\sum_{j\in L}w_jp_j}{S_L}=\frac1{S_L},
+\quad P_L=\sum_{j\in L}p_j.
+\]
+Jensen therefore gives the exact upper reduction
+\[
+\min_{j\in L}G_j
+\le H(P_L/S_L)-\frac{\sqrt2}{S_L}.
+\]
+The analogous right-part bound is \(\min_{j\in R}G_j\le H(P_R/S_R)-\sqrt2/S_R\), with \(S_R=\sum_{j\in R}u_j/p_j\). A second, groupwise Cauchy bound is
+\[
+H(c)\le
+\sqrt{m\left(\sum_{i\in L}p_i^2+c\right)}
++\sqrt{n\left(\sum_{i\in R}p_i^2+c\right)}.
+\]
+These identities are exact; the resulting upper bounds are not yet sharp enough to prove the conjecture. The unresolved difficulty is controlling the tradeoff between the side masses P_L,P_R, the square sums, and S_L,S_R without losing the extremal two-class configuration.
+
 ## Numerical experiment
 
 The script [odd_star_minimax_experiment110.py](../sims/odd_star_minimax_experiment110.py) formulates the optimization in x,y variables, normalizing \(\sum_Ly_i^2=\sum_Ry_i^2=1\) and \(T=1\), and uses multi-start SLSQP. It also computes the balanced two-class candidate by bisection on the diagonal ratio.
@@ -56,7 +95,7 @@ With 10 starts per width, seed 11029, lognormal initialization spread 0.35, SLSQ
 | 9 | 1.0662725013836991 | 1.578893920084307 | 1.578893920085471 |
 | 11 | 1.0415226120578622 | 1.652147146430084 | 1.652147146431205 |
 
-These are floating-point local-optimization outputs, not certified global maxima. A wider-spread r=7 run with only three starts converged to a lower boundary local solution (squared objective about 1.389), demonstrating that local minima/boundary behavior are real and that the multi-start search cannot certify the conjecture. No counterexample was found in the reported run.
+These are floating-point local-optimization outputs, not certified global maxima. A wider-spread r=7 run with only three starts converged to a lower local solution (squared objective about 1.389), demonstrating that local minima/boundary behavior are real and that the multi-start search cannot certify the conjecture. No counterexample was found in the reported run.
 
 ## Proof obligations and promising route
 
