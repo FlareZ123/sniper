@@ -1,0 +1,25 @@
+name: Agent 9 forest-quiver audit
+on:
+  push:
+    branches:
+      - ci/agent9
+jobs:
+  forest-quiver-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: 4.36.0-rc2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ libgmp-dev libboost-dev
+      - name: Run independent mathematical replay suite
+        run: bash tests/forest-quiver-agent9/verify.sh
