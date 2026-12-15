@@ -19,7 +19,7 @@ under the critical order cap |H|<=3^(2k+7). The established vector-derived machi
 3. For a fixed rank h in a stratum, the number of primitives is at most 3^{M_2(c_h)}, where c_h=c+2(s-h).
 4. If q=0, the group is in the scalar-derived centralizer case and the all-cost coefficient envelope is G(c)=max(F(c),M_2(c-1)).
 
-Here M_d is the degree-d Macaulay raise, and F,G are as in the pinned A6 synthesis. These are imported prior lemmas, not reproved in this note.
+Here M_d is the degree-d Macaulay raise, and G is the central-derived all-cost envelope from the pinned A6 synthesis. These are imported prior lemmas, not reproved in this note.
 For clarity, write T_m=m(m+1)/2. For n>=1, let m be maximal with T_m<=n and put v=n-T_m (so 0<=v<=m). Then
 \[
 M_2(n)=\binom{m+2}{3}+\binom{v+1}{2},\qquad
