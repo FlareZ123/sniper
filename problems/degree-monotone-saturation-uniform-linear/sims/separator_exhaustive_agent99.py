@@ -71,11 +71,32 @@ def check_separator(n, adj, k):
         block = [v for v in range(n) if deg[v] == d]
         count = len(component_sizes(block, adj)) if block else 0
         assert count <= r + 3, (n, k, d, count, r)
+        comps = []
+        unseen = set(block)
+        while unseen:
+            root = unseen.pop()
+            stack = [root]
+            comp = {root}
+            while stack:
+                v = stack.pop()
+                for w in tuple(unseen):
+                    if (adj[v] >> w) & 1:
+                        unseen.remove(w)
+                        comp.add(w)
+                        stack.append(w)
+            comps.append(comp)
         if count == r + 3:
             for v in block:
                 assert not any((adj[v] >> w) & 1 for w in block if w != v), (
                     n, k, d, block
                 )
+        if count == r + 2:
+            for comp in comps:
+                for v in comp:
+                    remainder = comp - {v}
+                    assert len(component_sizes(remainder, adj)) <= 1, (
+                        n, k, d, comp, v
+                    )
         for size in range(1, len(block) + 1):
             for separator in combinations(block, size):
                 removed = set(separator)
