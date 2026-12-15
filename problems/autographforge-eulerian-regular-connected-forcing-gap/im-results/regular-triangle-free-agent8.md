@@ -17,7 +17,7 @@ In particular the graph of order 14 already disproves both source inequalities a
 **Theorem B.** For every integer D >= 4 and l >= 1 there is a simple D-regular bipartite graph G_(D,l) of exact vertex connectivity D on 2(D-2)l+4D vertices with
 
     Z(G_(D,l)) = Z_t(G_(D,l)) = 2D,
-    l+6 <= Z_c(G_(D,l)) <= l+2D.
+    Z_c(G_(D,l)) = l+2D.
 
 Thus no bound on connected forcing in terms of ordinary or total forcing alone exists even at fixed regular degree D and the largest possible vertex connectivity. For D=3 the same construction gives Theorem A and exact connectivity two.
 
@@ -83,7 +83,46 @@ The base i=2 follows from z_0=S z_1; the recurrence follows because S commutes w
 
 For every arbitrary z_1 in R^(2r) the recurrence and cap formulas now satisfy all tube and port equations, with two freely chosen twin differences in each cap. This supplies a linear subspace of ker(A) of dimension 2r+4: the original z_1 and the four differences can be recovered directly from the full vector, proving injectivity of the parameter map. Hence Z>=2r+4=2D. Combined with the total forcing witness in Section 4, we obtain the exact theorem Z=Z_t=2D for every D>=3 and l>=1. No generic rank or unverified existence assertion is used: every weight and every kernel coordinate is given by the displayed recurrences. The cubic combinatorial lower bound in Section 3 is an independent proof for D=3.
 
-## 6. Maximal connectivity for D>=4
+## 6. Exact connected forcing for every D: side resources and a stalled equality case
+
+The upper bound l+2D was constructed in Section 4. We give a purely graph-theoretic lower bound matching it, without a connectivity-dependent matrix argument. It suffices to treat r=D-2>=2, since Section 3 settles r=1.
+
+Call the two sides in every part (the two caps and the l columns) X and Y, consistently with the longitudinal attachment labels. These are local side labels, not the global bipartition colors, which alternate from column to column. For each of the 2r side-index labels, its rail including both corresponding cap ports is a path on l+2 vertices. All edges are either within a part, joining opposite labels, or longitudinal along a single label.
+
+Let S be an initial forcing set. Each cap's twin pair on each side must meet S. For a side s in {X,Y}, let I_s count the distinct indices on side s for which S contains some rail vertex or either corresponding port; let e_s count the extra twin vertices on side s, i.e. the number of caps where both of that side's nonport twins are selected (0, 1 or 2). Thus S has exactly 4+e_X+e_Y nonport seeds.
+
+**Resource lemma.** For each side s, I_s+e_s >= r-1.
+
+Proof. Call a side s ready at a given moment if some column contains at least r-1 black vertices on side s or some cap contains at least r black vertices on that side. Before the first readiness of side s, no within-part force can color a new vertex of that side: in a column at least two of the r opposite vertices are white, and in a cap at least three of the D opposite vertices are white while any source misses at most one. Hence before and at the first readiness all black rail/port vertices of side s have indices already seeded on that side (longitudinal forces preserve index), and the black nonport twins on that side are exactly the originally seeded twins. At the first ready column one needs r-1 distinct active indices; at the first ready cap one needs at least r black vertices, but at most I_s+1+e_s are available there. Every successful forcing process eventually reaches readiness on each side. This proves the lemma, including cases already ready initially.
+
+Now suppose S is connected. Write I=I_X+I_Y, e=e_X+e_Y, and m=|S|-4-e for the number of selected rail/port vertices. The longitudinal edges induced by these m vertices form disjoint paths. If C is the total number of nonempty selected intervals along the 2r rails, then C>=I and there are exactly m-C selected longitudinal edges. The set S meets both caps by the twin obstruction and is connected, so at least one such edge crosses each of the l+1 boundaries between consecutive parts. Therefore
+
+    m-C >= l+1,  C>=I,
+    |S| = 4+e+m >= l+5+I+e >= l+5+2(r-1)=l+2D-1.
+
+We exclude equality. Suppose |S|<=l+2D-1. Every displayed inequality is then equality. Consequently:
+
+1. Each side has I_s+e_s=r-1.
+2. On each active rail, the initially selected vertices form a single contiguous interval (C=I).
+3. There is exactly one initially selected longitudinal edge across every boundary.
+
+Initially each column side has at most r-1 black vertices and each cap side at most r black vertices (at most I_s+1+e_s). Thus no longitudinal force is initially legal: a tube source has at least one white opposite-side neighbor in addition to its white longitudinal target, and a cap port has at least two white opposite-side vertices, missing at most one, in addition to its white attachment target. Since S is not the whole graph and is assumed forcing, there must be a first force, necessarily within a part. Write s for the target side and t for the other side.
+
+If the first force is within a column C_i, the target side s has exactly r-1 black vertices and the source on side t has both longitudinal neighbors black. By equality of the resources, all active s indices are selected in C_i and e_s=0. The unique selected longitudinal edge at each boundary of C_i is on the t rail of the source; hence none of these selected s vertices has a selected longitudinal neighbor. Their contiguous-interval property forces every initially selected s rail/port vertex to lie in C_i.
+
+If the first force is within a cap, the target side s has exactly r black vertices: otherwise three or more are white and every source sees at least two. The source must be a port on t (a nonport sees both whites), with black attachment; it misses one of the two whites and forces the other. Equality of resources implies every active s index is selected in this cap and every extra s twin is in it. The unique selected longitudinal edge across the cap boundary is the t source's attachment. Thus none of the selected s ports has a selected longitudinal neighbor, and the interval property again implies that every initially selected s rail/port vertex lies in this single cap.
+
+In either case call that part the special part. All selected s rail/port vertices lie there, and every cap outside that part has exactly one selected s nonport twin. Across every boundary the unique selected longitudinal edge is on side t. These edges must all be on a **single complete t rail**: at any nonspecial tube column only t vertices are selected, with no within-column edges between them, so a connected path across that column must enter and leave at the same vertex. At a special tube column the two boundary edges already have the same t source. This gives the same label across all boundaries, including both cap attachments. In every nonspecial tube column the only selected vertex is the one on this complete rail, because any additional t vertex there would have no selected longitudinal edge and no selected opposite-side neighbor, contradicting connectivity.
+
+We now exhibit a proper stalled superset B of S in each case. Recall that if every black vertex of a proper set B has either zero or at least two white neighbors, then no subset of B can force the graph: any first force out of B would have a source in B with at least two neighbors outside B.
+
+* Special part is a tube column C_i. Add to S the remaining white vertices on side s of C_i, making that side entirely black. Every black s vertex there has both longitudinal neighbors white, because no s rail/port vertices are selected outside C_i. Every black t vertex there has all its opposite neighbors black; the baseline rail's vertex has both longitudinal neighbors black, and any other selected t vertex has both longitudinal neighbors white by uniqueness of the boundary edges. Outside C_i each tube column has just its one baseline t vertex and all r>=2 opposite vertices white. In each cap only the one s twin is black on side s, while at most r vertices on side t are black; the s nonport sees at least two t whites, and every t vertex sees at least (D-1)-1=r>=2 s whites. Thus B is stalled and proper.
+
+* Special part is a cap. Add to S all vertices on side s of that cap, and add the tube attachment of every initially selected t port of that cap. No s tube vertex is black. Every black t vertex in the special cap sees all its internal neighbors black and, if a port, its attachment black. Every black s nonport in that cap sees at least two t whites (there remain at most r black t cap vertices); a black s port sees at least one t white internally and also its own white tube attachment, giving at least two. All black tube vertices lie on side t and have all r>=2 opposite column neighbors white. The other cap has only its one s twin black on s and at most r black vertices on t, so is stalled by the same count as above. Again B is stalled and proper.
+
+Both cases contradict that S is a forcing set. Equality at l+2D-1 is impossible; the integer lower bound is l+2D. Together with Section 4, we obtain the full exact formula Z_c=l+2D for every D>=3 and l>=1. The proof uses all graph neighbors, including cap ports, and is valid for a tube consisting of just one column.
+
+## 7. Maximal connectivity for D>=4
 
 Let D>=4, r=D-2>=2, and delete an arbitrary set X of at most D-1=r+1 vertices. Partition the graph into the two caps and the l columns. Between any consecutive two parts there are 2r disjoint edges. Since 2r>r+1, at least one such edge survives every boundary. Every column has at least 2r-(r+1)=r-1>=1 remaining vertices. Every cap has at least D+1 remaining vertices and both of its sides nonempty.
 
@@ -95,8 +134,8 @@ It remains to consider a column with a completely deleted side. All other column
 
 In all cases the surviving graph is connected. Deletion of fewer than D vertices therefore never disconnects the graph, and deleting the D neighbors of any vertex isolates it in a graph with more than D+1 vertices. Thus vertex connectivity is exactly D.
 
-## 7. Scope and priority
+## 8. Scope and priority
 
-This is a full analytic construction and proof, not an extrapolation from numerical evidence. The supported symmetric-matrix construction independently certifies the exact all-degree ordinary and total forcing values, and the graph-semantic argument establishes maximal connectivity. The two source rows are nested, so they are recorded as one conservative candidate. Unlike the dossier's previous regular Eulerian and interval constructions, the present witness is triangle-free, cubic already suffices, and the gap persists at every fixed regular degree with maximal connectivity whenever D>=4.
+This is a full analytic construction and proof, not an extrapolation from numerical evidence. The supported symmetric-matrix construction certifies the exact all-degree ordinary and total forcing values; the side-resource count and stalled equality argument prove the exact connected forcing number, and the deletion argument establishes maximal connectivity. The two source rows are nested, so they are recorded as one conservative candidate. Unlike the dossier's previous regular Eulerian and interval constructions, the present witness is triangle-free, cubic already suffices, and the gap persists at every fixed regular degree with maximal connectivity whenever D>=4.
 
 Source comparison: the exact frozen AutoGraphForge lines and standard Lean definitions are linked above. Scoped searches on 2026-12-15 for "connected zero forcing" cubic, regular, triangle-free, bipartite, ladder, and unbounded gap found related results but no earlier exact resolution of the touch-139 restriction: [Brimkov and Hicks, Complexity and computation of connected zero forcing](https://doi.org/10.1016/j.dam.2017.05.016), [Davila et al., Bounds on the connected forcing number of a graph](https://link.springer.com/search?query=Bounds+on+the+connected+forcing+number+of+a+graph), and the [zero-forcing/connected/total survey, Inverse Problems and Zero Forcing for Graphs](https://www.scribd.com/document/762587546/Inverse-Problems-and-Zero-Forcing-for-Graphs) cover general inequalities and variations; the classical graph-class restrictions and known Eulerian counterexamples in this dossier do not immediately imply the new triangle-free result. The ordinary forcing vs independence and domination counterexamples using subdivided K_(3,3) are different inequalities. Absence of a hit is not proof of novelty. Independent scoped priority decision and two nonauthor mathematical reviews are required before promotion. No CI or formal kernel claim is made in this manuscript.
