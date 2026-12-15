@@ -63,7 +63,7 @@ Let \(K=\{x\in P:w(x)\leq1\}\), where \(P=L\otimes\mathbb R\). The fundamental p
 \[
 F=\{\alpha d+\beta e:0\leq\alpha,\beta<1\}
 \]
-has area \(\det L\) and diameter at most \(\|d\|_2+\|e\|_2\leq2s+2t\leq4t\leq h\). Thus the translates \(v+F\), for \(v\in L\cap hK\), have disjoint interiors and lie in \(2hK\). Comparing areas yields
+has area \(\det L\). By subadditivity, every \(f=\alpha d+\beta e\in F\) satisfies \(w(f)\leq\alpha s+\beta t\leq s+t\leq2t\leq h/2\), so \(F\subseteq(h/2)K\). Thus the translates \(v+F\), for \(v\in L\cap hK\), have disjoint interiors and lie in \((3h/2)K\subseteq2hK\). Comparing areas yields
 \[
 \#(L\cap hK)\det L\leq4h^2\operatorname{area}(K).
 \]
