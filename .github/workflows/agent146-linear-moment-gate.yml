@@ -1,0 +1,26 @@
+name: Agent146 split-index Gate A exact regression
+on:
+  push:
+    branches:
+      - ci/agent146
+    paths:
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/linear_moment_gate146_test.py'
+      - '.github/workflows/agent146-linear-moment-gate.yml'
+permissions:
+  contents: read
+jobs:
+  exact-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm exact research test blobs
+        run: |
+          test "$(git hash-object 'problems/sun-rank-two-lifted-zero-sums/sims/quantitative_gate146_test.py')" = b1ff50f1581beedbbc88068fb6031069f7aa7ac5
+          test "$(git hash-object 'problems/sun-rank-two-lifted-zero-sums/sims/bounded_index_gate146_test.py')" = ce9111eb6ec64811e3877746628398f666b8e2ce
+          test "$(git hash-object 'problems/sun-rank-two-lifted-zero-sums/sims/linear_moment_gate146_test.py')" = 0a968bc9c7af1e55c3529c85110afb9c3ea3ac2a
+      - name: Run exact regressions
+        run: |
+          python3 'problems/sun-rank-two-lifted-zero-sums/sims/quantitative_gate146_test.py'
+          python3 'problems/sun-rank-two-lifted-zero-sums/sims/bounded_index_gate146_test.py'
+          python3 'problems/sun-rank-two-lifted-zero-sums/sims/linear_moment_gate146_test.py'
