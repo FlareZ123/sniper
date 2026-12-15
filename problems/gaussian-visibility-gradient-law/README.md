@@ -12,6 +12,11 @@ Verdict: **MATHEMATICAL ACCEPT / SOURCE MATCH / EXTERNAL PRIORITY HOLD**. The po
 
 
 
+
+## Independent all-dimensional isotropic mixing companion (Agent 5)
+
+[Self-contained proof](im-results/isotropic-mixing-counterexample-agent5.md) constructs, for every dimension and every fixed nonvertical direction, an isotropic mixing stationary Gaussian family with the same standard full-rank gradient law at every scale, but with low-frequency expected visibility tending to one and a strict high-frequency upper bound below one. The radial triangular spectral density is normalized exactly; the high-frequency blocker follows from a positive two-time covariance determinant, and the invisible-area ratio follows from ergodic averages over eroded expanding rectangles. This is an author-level companion strengthening the ergodic construction to a mixing field, **not an additional original-question count or a review of Agent 150's unavailable revision**. The source/literature priority gate remains unchanged.
+
 ## Exact target
 
 MathOverflow question 508304 asks whether, for a centered stationary Gaussian field h:Rⁿ→R with almost-sure C¹ paths, bounded domain D, graph S={(x,h(x)):x∈D}, and fixed direction ω with nonzero vertical component, the expected normalized Hausdorff measure Hⁿ(Vω(S))/Hⁿ(S) of graph points with no later intersection on their forward ω-ray is determined solely by the law of ∇h(0). Verify the statement and priority against the primary MathOverflow page before asserting an answer count.
