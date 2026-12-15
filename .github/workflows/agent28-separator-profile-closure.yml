@@ -1,0 +1,31 @@
+name: Agent28 minimum-separator closure formal core
+on:
+  push:
+    branches: [ci/agent28]
+    paths:
+      - '.github/workflows/agent28-separator-profile-closure.yml'
+      - 'problems/finite-induced-saturation-flip/sims/SeparatorProfileClosure28.lean'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  formal-core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/finite-induced-saturation-flip/sims/SeparatorProfileClosure28.lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Elaborate and independently replay graph-predicate lemmas
+        working-directory: problems/finite-induced-saturation-flip/sims
+        run: |
+          set -euo pipefail
+          test "$(git hash-object SeparatorProfileClosure28.lean)" = feb05972115c08b5ea25c0d5e5d084ee1b6630f2
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o SeparatorProfileClosure28.olean SeparatorProfileClosure28.lean
+          LEAN_PATH="$PWD" leanchecker --verbose SeparatorProfileClosure28
