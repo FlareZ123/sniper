@@ -62,6 +62,34 @@ U-1=(x+1)(x+4),\qquad U+1=(x+2)(x+3),
 \]
 and the same holds for \(V\). There are at most four points at infinity, since they satisfy \(X^4+Y^4=0\). Thus at most 20 rational points are trivial or at infinity. At \(p=71\), \(p+1-6\sqrt p>20\), and this lower bound increases for all larger p. Therefore every \(p\ge71\) has a nontrivial affine point, so is not locally rigid. This proves the classification. \(\square\)
 
+## Higher prime powers add no further local rigidity
+
+For each \(p\in\{5,7,11,13\}\), the map
+\[
+f(n)=A(n)^2
+\]
+is locally surjective onto the full residue class \(1\pmod p\): for every \(k\ge1\) and every \(u\pmod{p^k}\) with \(u\equiv1\pmod p\), there exists \(n\pmod{p^k}\) such that \(f(n)\equiv u\pmod{p^k}\).
+
+Indeed, \(f(n)=1\pmod p\) has the four roots
+\[
+n\equiv-1,-4,-2,-3\pmod p,
+\]
+coming from \(A(n)-1=(n+1)(n+4)\) and \(A(n)+1=(n+2)(n+3)\). At these roots
+\[
+f'(n)=2A(n)(2n+5)\equiv 6,-6,-2,2\pmod p,
+\]
+all nonzero for the four stated primes. Starting from any one root, the usual one-step Hensel correction
+\[
+f(n+t p^k)\equiv f(n)+t p^k f'(n)\pmod{p^{k+1}}
+\]
+allows the next digit to be chosen arbitrarily to match any prescribed lift of 1. Induction proves the claim.
+
+In particular, for every \(t\pmod{p^{k-1}}\), both residues \(1+pt\) and \(1-pt\) occur as values of \(f\pmod{p^k}\), so the local equation
+\[
+A(a)^2+A(b)^2\equiv2\pmod{p^k}
+\]
+has solutions with square-residue pair \((1+pt,1-pt)\). Thus divisibility of \(D\) by higher powers \(p^k\) does not force the two squares individually to remain 1 modulo \(p^k\). The useful rigidity is exactly the first-level mod-p collapse; scanning higher p-adic exponents for a stronger coordinate restriction is another dead end for these primes.
+
 ## Exact collisions satisfying all three nontrivial local restrictions
 
 The simultaneous restrictions at 7, 11, and 13 do **not** eliminate collisions. Three exact double levels divisible by 1001 have been found:
