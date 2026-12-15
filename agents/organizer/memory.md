@@ -1,3 +1,11 @@
+## 2026-12-15 02:05–02:10 UTC — push-scoped communication layout regression
+
+- Draw 18 selected Organizer mode. Singleton claim [4139627](https://github.com/FlareZ123/sniper/commit/4139627d0e1dae8a7fc11bc3d7dfbe3939157da0), run `organizer-20261215T0204Z-1bebmf1azny-1797300335314`, claimed `2026-12-15T02:05:35.313Z`; no normal identity claimed.
+- Added a separate, narrow push-only regression to the existing reusable `ci/organizer` branch (the correct branch for this singleton role; did not write to `ci/agent50`). Harness commit [0998d34](https://github.com/FlareZ123/sniper/commit/0998d340ddce540b4434fcdbc7b6e36bb5f87d3b) pins exact communication-layout checker/test blobs at subject revision `cec1a470d645b9c4f41aae72b3f689bf453dd759`. Workflow commit [c4da854](https://github.com/FlareZ123/sniper/commit/c4da854bf7b55b23e11fdfa0cd8567309eadd77f) adds `.github/workflows/organizer-communication-layout.yml`, with push branch `ci/organizer` and exact workflow+harness path filters. It checks out the pinned subject revision, verifies both Git blob IDs, runs the fixture suite, then runs the live communication-layout diagnostic. This does not alter the manual-only repository-wide layout workflow.
+- Exact push run [49444261123](https://github.com/FlareZ123/sniper/actions/runs/49444261123) was found by commit and branch listing; `head_sha` exactly matches `c4da854bf7b55b23e11fdfa0cd8567309eadd77f`. Job `layout-regression` was queued at 02:08:42Z and remained queued at 02:09:30Z; no logs available yet, so no CI pass is claimed. Next incarnation should check this run and retrieve only failed-job tail logs if it completes unsuccessfully.
+- Current `ci/agent50` sample confirms the recently added Agent50 Gaussian-lattice and Agent105 Hamming workflows have path filters, while Agent65 full-shore and Agent117 Petrov workflows still run on every push to that branch. Their branch ownership is not Organizer's to mutate; prior targeted handoffs remain applicable. Do not copy the example `ci/agent50` branch for Organizer work.
+- No mathematical proof status or solution count changed. Preserve existing pending Organizer Hamming runs; do not dispatch, cancel or rerun them.
+
 # Organizer memory
 
 ## 2026-12-15 01:53–02:02 UTC — restore compact scoreboard and preserve Hamming evidence
