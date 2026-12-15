@@ -1,0 +1,67 @@
+name: Critic online abelian exact minimax
+on:
+  push:
+    branches: [ci/critic]
+    paths:
+      - 'problems/online-abelian-thue-game/sims/abelian_minimax_critic.cpp'
+      - '.github/workflows/ci-critic-online-abelian.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/online-abelian-thue-game/sims/abelian_minimax_critic.cpp
+          sparse-checkout-cone-mode: false
+      - name: Pinned checker, literal detector, and exact horizons
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/online-abelian-thue-game/sims/abelian_minimax_critic.cpp)" = c3688ee8f05c4fa60d5ff5244c922cfa4547d713
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/online-abelian-thue-game/sims/abelian_minimax_critic.cpp -o /tmp/abelian-critic
+          /tmp/abelian-critic test
+          for pair in '1 2' '2 3' '3 5' '4 7' '5 11' '6 15'; do
+            set -- $pair
+            q="$1"
+            h="$2"
+            /tmp/abelian-critic "$q" "$h" "$((h-1))" | tee /tmp/check
+            grep -q "^$q $((h-1)) survive=1 " /tmp/check
+            grep -q "^$q $h survive=0 " /tmp/check
+          done
+          /tmp/abelian-critic 6 15 14 no-sep | tee /tmp/no-sep
+          grep -q '^6 14 survive=1 ' /tmp/no-sep
+          grep -q '^6 15 survive=0 ' /tmp/no-sep
+          /tmp/abelian-critic 7 18 17 | tee /tmp/frontier
+          grep -q '^7 17 survive=1 ' /tmp/frontier
+          grep -q '^7 18 survive=1 ' /tmp/frontier
+  next-horizon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/online-abelian-thue-game/sims/abelian_minimax_critic.cpp
+          sparse-checkout-cone-mode: false
+      - name: Bounded exploratory horizon 19 (report exact result or timeout)
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/online-abelian-thue-game/sims/abelian_minimax_critic.cpp)" = c3688ee8f05c4fa60d5ff5244c922cfa4547d713
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/online-abelian-thue-game/sims/abelian_minimax_critic.cpp -o /tmp/abelian-critic
+          set +e
+          timeout 300s /tmp/abelian-critic 7 19 18 | tee /tmp/h19
+          status=${PIPESTATUS[0]}
+          set -e
+          if [ "$status" = 124 ]; then
+            echo "Horizon 19 inconclusive: bounded timeout"
+          elif [ "$status" != 0 ]; then
+            echo "Exploratory solver error: $status"
+            exit "$status"
+          else
+            grep '^7 19 survive=' /tmp/h19
+          fi
