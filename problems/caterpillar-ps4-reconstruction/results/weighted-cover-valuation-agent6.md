@@ -1,34 +1,34 @@
 # Exact PS4 valuation from a weighted spine vertex cover
 
-**Status: established partial theorem; exact transfer-DP regression agrees on 1,233 cases.** This determines the first nonzero degree for every positive-leaf caterpillar with at least four non-leaf spine vertices. It does not by itself reconstruct the leaf vector, and it does not solve the full fourth-principal-specialization conjecture.
+**Status: established partial theorem; exact transfer-DP regression agrees in 1,260 cases, with leading coefficients checked in 628 cases.** This determines the first nonzero degree for every positive-leaf caterpillar with at least three non-leaf spine vertices. It does not by itself reconstruct the leaf vector, and it does not solve the full fourth-principal-specialization conjecture.
 
 ## Statement
 
-Let a caterpillar have spine path \(P_s\), where \(s\geq3\), and let \(L_i\geq1\) be the number of leaves attached to spine vertex (i). Define
-\\[
+Let a caterpillar have spine path \(P_s\), where \(s\geq3\), and let \(L_i\geq1\) be the number of leaves attached to spine vertex \(i\). Define
+\[
 B=\{i:L_i\geq2\},
-\\]
+\]
 and let \(P_s[B]\) denote the subgraph induced by these spine positions. It is a disjoint union of paths. Write
-\\[
-\tau(B)=\tau\(P_s[B]\)
-=\sum_{R}\left\lfloor\frac{|R|}{2}\right\rfloor,
-\\]
-where the sum is over maximal consecutive runs (R) of positions in (B).
+\[
+\tau(B)=\tau(P_s[B])
+=\sum_R\left\lfloor\frac{|R|}{2}\right\rfloor,
+\]
+where the sum is over maximal consecutive runs \(R\) of positions in \(B\).
 
 For
-\\[
-F_4(q)=[t^4]Z_T\(1,q,q^2,q^3,0,\ldots;t\),
-\\]
+\[
+F_4(q)=[t^4]Z_T(1,q,q^2,q^3,0,\ldots;t),
+\]
 the exact valuation is
-\\[
-\boxed{\operatorname{val}\(F_4\)=s+\max\{3,\tau(B)+1\}.}
-\\]
+\[
+\boxed{\operatorname{val}(F_4)=s+\max\{3,\tau(B)+1\}.}
+\]
 Thus the first nonzero degree depends on the leaf-count vector only through the positions carrying at least two leaves, and through the minimum vertex-cover number of their induced path subgraph.
 
 **Corollaries.**
-- If every \(L_i\geq2\), then \(B=[s]\), (\tau(B)=\lfloor s/2\rfloor\), and the formula gives \(s+\lfloor s/2\rfloor+1\), for \(s\geq4\), recovering the dense-class formula.
-- If every \(L_i=1\), then \(B=\varnothing\), so the valuation is (s+3).
-- More generally, each maximal run of positions with at least two leaves contributes \(\lfloor |R|/2\rfloor\) to the statistic. Isolated such positions do not increase the valuation beyond the universal (s+3) floor.
+- If every \(L_i\geq2\), then \(B=[s]\), \(\tau(B)=\lfloor s/2\rfloor\), and for \(s\geq4\) the formula gives \(s+\lfloor s/2\rfloor+1\), recovering the dense-class formula.
+- If every \(L_i=1\), then \(B=\varnothing\), so the valuation is \(s+3\).
+- More generally, each maximal run of positions with at least two leaves contributes \(\lfloor |R|/2\rfloor\) to the statistic. Isolated such positions do not increase the valuation beyond the universal \(s+3\) floor.
 
 ## Proof
 
