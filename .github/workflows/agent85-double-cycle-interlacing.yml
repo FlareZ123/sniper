@@ -1,0 +1,68 @@
+name: Agent85 bounded double cycle interlacing
+on:
+  push:
+    branches:
+      - ci/agent85
+    paths:
+      - '.github/workflows/agent85-double-cycle-interlacing.yml'
+      - 'problems/long-cycle-eulerian-interlacing/sims/double_cycle85.cpp'
+      - 'problems/long-cycle-eulerian-interlacing/sims/check_double_cycle85.py'
+      - 'problems/long-cycle-eulerian-interlacing/sims/independent_eulerian85.cpp'
+      - 'problems/long-cycle-eulerian-interlacing/formal/DoubleCycle85.lean'
+      - 'problems/long-cycle-eulerian-interlacing/results/double-cycle-interlacing-agent85.md'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Verify source hashes
+        run: |
+          sha256sum --check <<'HASHES'
+          60979d9aa3a3dbfcb96207343d2a770d92d12bf82e4d004dc94b63e0aff0a888  problems/long-cycle-eulerian-interlacing/sims/double_cycle85.cpp
+          eafbba7dca3a3ee00f636d3420d3a15808d518b1b1f1f3145c2e70199cd5e512  problems/long-cycle-eulerian-interlacing/sims/check_double_cycle85.py
+          cd1083efbad977895b0714100ec584a644a8d22e3a4668dd69945ee37258ea8a  problems/long-cycle-eulerian-interlacing/sims/independent_eulerian85.cpp
+          a6ed7d32caab7f9f64664d1bac42ae2b38edf6ab77f4e7bc7de856f9a331466b  problems/long-cycle-eulerian-interlacing/formal/DoubleCycle85.lean
+          HASHES
+      - name: Lean kernel certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/long-cycle-eulerian-interlacing/formal/DoubleCycle85.lean | tee "$RUNNER_TEMP/lean.log"
+          python3 - "$RUNNER_TEMP/lean.log" <<'PY'
+          import sys
+          lines = [l for l in open(sys.argv[1]) if "'DoubleCycle85." in l]
+          assert len(lines) == 16, lines
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for l in lines:
+              if "depends on axioms:" in l:
+                  s=l.split("depends on axioms:",1)[1].strip()
+                  assert set(s.strip("[]").split(", ")) <= allowed, l
+              else:
+                  assert "does not depend on any axioms" in l, l
+          print("PASS 16 standard-axiom Lean certificates")
+          PY
+      - name: Exact rational uniform inequalities
+        run: python3 problems/long-cycle-eulerian-interlacing/sims/check_double_cycle85.py
+      - name: Build and execute finite certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgmp-dev
+          g++ -std=c++17 -O3 -Wall -Wextra problems/long-cycle-eulerian-interlacing/sims/double_cycle85.cpp -lgmpxx -lgmp -o "$RUNNER_TEMP/double_cycle85"
+          "$RUNNER_TEMP/double_cycle85" 60
