@@ -28,7 +28,14 @@ The [Lean arithmetic supplement](../sims/ForestTripleFine22.lean) kernel-checks 
 
 ## Exact consequences and remaining range
 
-At d=12 the balanced separated and pendant domains have been fully checked using [coarse.cpp](../sims/triple-light-agent22/coarse.cpp): separated left/right counts 256787334/370915038, pendant 352246/4836703, both zero exact and hash hits. The much stronger unrestricted computation below supersedes this mass-specific restriction, while the fine partition remains useful at larger d. At d=13 the pendant domain likewise completes with 1058786/15955518, zero hash and exact hits; separated computation is running locally, not yet asserted. A complete balanced d=13 certificate would cover every fine pattern except the doubled two-residual one, and (by the earlier coarse theorem) every case with all light weights >=13.
+At d=12 the balanced separated and pendant domains have been fully checked using [coarse.cpp](../sims/triple-light-balanced-agent22/coarse.cpp): separated left/right counts 256787334/370915038, pendant 352246/4848162, both zero exact and hash hits. The much stronger unrestricted computation below supersedes this mass-specific restriction, while the fine partition remains useful at larger d. At d=13 both domains completed locally. For the separated domain, split at m=19 and q=1; reflection about c=19.5 maps its complement rectangle q=2 to the tested one. Monotonicity gives complete coverage by these two rectangles, since no list can have j>=2 on the left and j<=1 on the right. The boundary factors at (d,1,0) and (2d,2,1) cancel. The [disk-bucket balanced search](../sims/triple-light-balanced-agent22/balanced_external.cpp) restricts each other position to its region's two allowed j-values and checks the exact counts of all disjoint shards.
+
+| d=13 family | stored | queried | Bloom pass | common hashes | exact pairs |
+|---|---:|---:|---:|---:|---:|
+| separated, m=19,q=1 |771854994|3859274970|54344779|0|0|
+| pendant |1058786|15955518|not recorded|0|0|
+
+Total 4,648,144,268 half-list visits for the two families. Local separated exit status 0 (04:57 UTC). The necessary intermediate equation is impossible at A=229 for every balanced fine pattern and also for every coarse pattern with all light weights >=13. The doubled two-residual fine pattern with a light weight <13 remains open (both maxima in the small region are separately excluded by width). Compile balanced_external.cpp with g++ -O3 -std=c++17 -pthread; regenerate projected.txt as above; run ./balanced 13 19 1 4 /tmp/balanced-d13 < projected.txt and ./coarse 13 pend < projected.txt. Local balanced source SHA256 d6bbc6ed30c421630b6a439f30f7146dbc3e471e18074bb64e0ee8e5f4c0f95f, coarse source SHA256 2a1f96fd35012af1840287c6754c508d9dd16667c93e18cb6317f1479e706301. [CI 49467190415](https://github.com/FlareZ123/sniper/actions/runs/49467190415) at 3345adbe1c02052dc10f3e7e2064a9570e917b64 was queued at 05:00 UTC. No hosted success asserted.
 
 ### Unrestricted A=230 completed
 
