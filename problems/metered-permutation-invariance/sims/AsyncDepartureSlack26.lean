@@ -1,4 +1,5 @@
 import Lean
+import Lean.Elab.Tactic.Omega
 
 namespace AsyncDepartureSlack26
 
@@ -15,8 +16,9 @@ theorem deletion_slack_identity
     (hy : suffixBit h y <= d) :
     (c - suffixBit h z) + slack + suffixBit h z =
       (d - suffixBit h y) + suffixBit h y := by
-  unfold suffixBit
-  split_ifs <;> omega
+  have hc : c - suffixBit h z + suffixBit h z = c := Nat.sub_add_cancel hz
+  have hd : d - suffixBit h y + suffixBit h y = d := Nat.sub_add_cancel hy
+  omega
 
 /-- If the right-hand departure is no farther right than the left-hand
 departure, deletion cannot consume suffix slack. -/
@@ -28,8 +30,12 @@ theorem deletion_preserves_slack
     (horder : y <= z) :
     c - suffixBit h z <= d - suffixBit h y := by
   have hbits : suffixBit h y <= suffixBit h z := by
-    unfold suffixBit
-    split_ifs <;> omega
+    by_cases hy' : h <= y
+    · have hz' : h <= z := Nat.le_trans hy' horder
+      simp [suffixBit, hy', hz']
+    · simp [suffixBit, hy']
+  have hc : c - suffixBit h z + suffixBit h z = c := Nat.sub_add_cancel hz
+  have hd : d - suffixBit h y + suffixBit h y = d := Nat.sub_add_cancel hy
   omega
 
 /-- A right departure strictly to the right of z consumes one unit
@@ -38,32 +44,27 @@ theorem right_departure_consumes_one
     (c d slack h z y : Nat)
     (hdom : c + slack = d)
     (hz : suffixBit h z <= c)
-    (hy : suffixBit h y <= d)
     (hcut : z < h)
     (hright : h <= y)
     (hpositive : 0 < slack) :
     (d - suffixBit h y) - (c - suffixBit h z) = slack - 1 := by
   have hzbit : suffixBit h z = 0 := by
-    unfold suffixBit
-    split_ifs <;> omega
+    simp [suffixBit, Nat.not_le.mpr hcut]
   have hybit : suffixBit h y = 1 := by
-    unfold suffixBit
-    split_ifs <;> omega
+    simp [suffixBit, hright]
   rw [hzbit, hybit]
   omega
 
 /-- If the available slack is zero, a right departure across the cut
 destroys tail domination rather than producing a negative natural slack. -/
 theorem zero_slack_departure_breaks
-    (c d h z y : Nat)
+    (c d h y : Nat)
     (hdom : c = d)
     (hy : suffixBit h y <= d)
-    (hcut : z < h)
     (hright : h <= y) :
     ¬ c <= d - suffixBit h y := by
   have hybit : suffixBit h y = 1 := by
-    unfold suffixBit
-    split_ifs <;> omega
+    simp [suffixBit, hright]
   rw [hybit, hdom]
   omega
 
