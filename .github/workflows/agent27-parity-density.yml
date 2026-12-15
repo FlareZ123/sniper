@@ -54,3 +54,55 @@ jobs:
             problems/bence-muk-matching-lp-q62/sims/layercut9_141.txt
           if-no-files-found: warn
           retention-days: 30
+
+  rank-nine-adaptive-parity-lp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned LP libraries
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Compile exact base and partial-Hall row generators
+        working-directory: problems/bence-muk-matching-lp-q62/sims/parity
+        run: |
+          g++ -O3 -march=native -fopenmp -std=c++20 parity_caps32.cpp -o parity_caps32
+          g++ -O3 -march=native -fopenmp -std=c++20 partial27.cpp -o partial27
+          g++ -O3 -march=native -fopenmp -std=c++20 residual27.cpp -o residual27
+      - name: Calibrate partial-Hall LP at rank seven
+        working-directory: problems/bence-muk-matching-lp-q62/sims/parity
+        run: |
+          python -u parity_lp27.py 7 --dir "$RUNNER_TEMP/agent27-rank7" --rounds 2 --tries 8 --initial 1 --limit 120 | tee "$RUNNER_TEMP/agent27-rank7.log"
+          if [[ -f "$RUNNER_TEMP/agent27-rank7/best.json" ]]; then
+            python -u parity_lp27.py 7 --dir "$RUNNER_TEMP/agent27-rank7" --verify | tee "$RUNNER_TEMP/agent27-rank7-replay.log"
+          else
+            echo "RANK7_NO_DUAL_CERTIFICATE"
+          fi
+      - name: Probe rank-nine LP with partial-Hall and reverse residual cuts
+        working-directory: problems/bence-muk-matching-lp-q62/sims/parity
+        run: |
+          python -u parity_lp27.py 9 --dir "$RUNNER_TEMP/agent27-rank9" --rounds 3 --tries 8 --initial 1 --limit 120 | tee "$RUNNER_TEMP/agent27-rank9.log"
+          if [[ -f "$RUNNER_TEMP/agent27-rank9/best.json" ]]; then
+            python -u parity_lp27.py 9 --dir "$RUNNER_TEMP/agent27-rank9" --verify | tee "$RUNNER_TEMP/agent27-rank9-replay.log"
+          else
+            echo "RANK9_NO_DUAL_CERTIFICATE"
+          fi
+      - name: Preserve adaptive LP certificates and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent27-partial-hall-lp-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/agent27-rank7/
+            ${{ runner.temp }}/agent27-rank9/
+            ${{ runner.temp }}/agent27-rank7.log
+            ${{ runner.temp }}/agent27-rank9.log
+            ${{ runner.temp }}/agent27-rank7-replay.log
+            ${{ runner.temp }}/agent27-rank9-replay.log
+          if-no-files-found: warn
+          retention-days: 30
