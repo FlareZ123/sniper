@@ -1,0 +1,60 @@
+name: Agent144 balanced double-star small cases
+on:
+  push:
+    branches:
+      - ci/agent144
+    paths:
+      - '.github/workflows/agent144-double-star.yml'
+      - 'problems/khamseh-safareh-double-star-ramsey/sims/small_balanced144.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - {a: 2, shard: 0, shards: 1}
+          - {a: 3, shard: 0, shards: 2}
+          - {a: 3, shard: 1, shards: 2}
+          - {a: 4, shard: 0, shards: 3}
+          - {a: 4, shard: 1, shards: 3}
+          - {a: 4, shard: 2, shards: 3}
+          - {a: 5, shard: 0, shards: 4}
+          - {a: 5, shard: 1, shards: 4}
+          - {a: 5, shard: 2, shards: 4}
+          - {a: 5, shard: 3, shards: 4}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/khamseh-safareh-double-star-ramsey/sims/small_balanced144.py
+            problems/weighted-prefix-cardinality/sims/agent26_h4/rup.cpp
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install SAT proof proposal engine
+        run: python -m pip install --disable-pip-version-check python-sat
+      - name: Build and test independent RUP checker
+        run: |
+          g++ -std=c++17 -O3 -Wall -Wextra problems/weighted-prefix-cardinality/sims/agent26_h4/rup.cpp -o rup
+          printf 'p cnf 2 4\n1 2 0\n1 -2 0\n-1 2 0\n-1 -2 0\n' > toy.cnf
+          printf '1 0\n0\n' > toy.drup
+          ./rup toy.cnf toy.drup
+          printf 'p cnf 2 1\n1 2 0\n' > sat.cnf
+          if ./rup sat.cnf toy.drup; then exit 1; fi
+      - name: Exact classification with certificates
+        run: |
+          python -u problems/khamseh-safareh-double-star-ramsey/sims/small_balanced144.py --a ${{ matrix.a }} --shard ${{ matrix.shard }} --shards ${{ matrix.shards }} --rup "$PWD/rup" --out certificates
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: double-star-a${{ matrix.a }}-shard${{ matrix.shard }}
+          path: certificates/
+          if-no-files-found: warn
+          retention-days: 30
