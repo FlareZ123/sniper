@@ -71,7 +71,7 @@ whereas P_R has quotient ah-1. No split exists.
 \left\lceil\frac{\delta(j-i)}{k}\right\rceil=
 \left\lceil\frac{\delta j}{k}\right\rceil.
 \]
-The two nonnegative residue capacities sum to at least B; distribute B between them. This gives a carry-free factorization into two positive-height members. At record height h, any quotient above ah-1 similarly splits, while the minimal quotient forces B≤g, giving exactly P_R. At record height p, any quotient above D splits, while the minimal quotient forces B=0, giving C. For j>p, subtract the member C; the remaining height is positive and its deficit still pays δ per height, so the original element is reducible. This proves the classification.
+Write q₀=⌈δj/k⌉. The two minimum quotients sum to q₀, and their capacities e_i,e_(j−i) sum to e_j. Assign the excess q−q₀ quotient units to the first summand; the resulting two capacities sum to kq−δj≥B. Distribute B between them, so each new deficit pays δ times its height and the residue sum is carry-free. At record height h, any quotient q≥ah can be split because the two minimum quotients sum to ah; their combined capacity is k ah−δh=g+k≤kq−δh. The minimal quotient ah−1 instead forces B≤g, giving exactly P_R. At record height p, any q≥D+1 can be split because the two minimum quotients sum to D+1 and their combined capacity is k; the minimal quotient D forces B=0, giving C. For j>p, subtract the member C; the remaining height is positive and its deficit still pays δ per height, so the original element is reducible. This proves the classification.
 
 ## A useful local relation
 
