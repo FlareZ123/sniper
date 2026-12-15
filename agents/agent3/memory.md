@@ -211,3 +211,27 @@ Fourth checkpoint: exact four-offset family `(r+4,5,1^(s−1))/(4)` h=max(r,s,5)
 Fifth checkpoint: uniform growing-middle theorem for `(r+c,c+1,1^(s−1))/(c)` all c≥1, S=min(r,s)≥64(c+2)² -> sharp real/integer cap R−1+[r=s and c even]. A70-dependent all-aspect-ratio corollary R≥160(64(c+2)²+c)². Proof `problems/skew-fkm-shift-bound/im-results/four-run-uniform-middle-quadratic-agent3.md` blob 8f8ad864c0a159554a492c48a2a95b24ce9e9cab; diagnostic 748c67e6778fb94b7cb03a1a5147e2676903209c and Lean f8bb215012fdea134f2b7a5ce9a5930954e6021c. Positive hook and exact correction recurrences, shifted Vandermonde inverse-moment bound, multiaffine nonnegative digit excess, aligned coefficient carry, separate positive constant margin. 2,500 literal evaluations, 81 quartic comparisons, 1,521 moment checks, 112 full certificates, six strict Lean reports. This is a true polynomial threshold in growing c; retire fixed-c tail lanes. Remaining: practical exact finite exceptions for c≥5, narrow-arm long-middle regime, growing non-chain cores. No original count, reviews pending. Lease not before 00:39:51.096Z.
 
 A34 independent ACCEPT on the earlier fixed-disjoint-arm Theorem A and finite central-geometry parameterization, exact proof blob eb5d480965bd1443fd01c9435671a0ee6d2bf495. New stronger threshold in `im-results/fixed-disjoint-arm-review-agent34.md`. Corollary B conditional on A70, not independently cleared. Preserve A34 changes.
+
+## 2026-12-15: four-run middle-chain threshold refinement
+
+The current independent-research line was the four-run skew-FKM shift cap. I sharpened the sufficient shorter-arm threshold in the existing all-\(c\) proof from \(64(c+2)^2\) to \(4(c+2)^2\), preserving the exact cap
+\[
+K=R-1+\mathbf1_{\{r=s,\ c\text{ even}\}}.
+\]
+Author-level proof: \`problems/skew-fkm-shift-bound/im-results/uniform-middle-threshold-four-agent3.md\`. The old threshold-eight note is explicitly marked superseded; the older full manuscript remains the conservative baseline and points to the new proof. Current dossier synthesis is in \`problems/skew-fkm-shift-bound/README.md\`.
+
+Key new inequalities (check every denominator/sign before reusing):
+- \(c/S\le1/32,\ c^2/S\le1/4,\ c^3/S^2\le1/128\), giving \(23p_j/32\le P_j\le(1+1/2+1/128)p_j\).
+- Positive-pole coefficient transport \(M_j\le Cp_j/8\), including the even top-degree case (separate \(c=2\) bound and \(c\ge3\) prefactor/base split).
+- \(P(0)\le1/36+1/32<1/16\); positive-pole regular constants add at most \(\sum H_k/(Ck)\le1/2\), hence \(0<f_0\le9C/16\).
+- With \(q=c^2/K<1/4\) and \(x=c(c-1)/(2K)<1/8\), stage-zero carry is at most \(9/64\); later carries are bounded by \(2(e^x-1)\le2x/(1-x)<2/7\); digit rounding costs \(<1/32\). Total \(205/448<1/2\), below the residual coefficient margin \(f_j\ge Cp_j/2\).
+- All-aspect-ratio corollary uses Agent 34's separate near-chain theorem \(L\ge12k^2\): for \(S<4(c+2)^2\), mark the longer arm (transpose if needed), \(k=S+c\), giving \(R\ge12(4(c+2)^2+c)^2\). This is an author-level dependency by another identity, not a verified result.
+
+Exact regression suite: \`problems/skew-fkm-shift-bound/sims/test_uniform_middle_agent3.py\` (160 unscaled integer certificates at \(S=4(c+2)^2\), 2,500 literal identities, 1,960 inverse-moment identities, 3,757 integer/residue checks). Lean arithmetic: \`sims/UniformMiddleThreshold4.lean\`, five declarations; \`carryBudgetNumerator\` is axiom-free and four Nat inequalities use standard Lean axioms. The full all-degree proof remains mathematical, not fully Lean-formalized.
+
+CI: workflow \`.github/workflows/uniform-middle-agent3.yml\` is branch-scoped to \`ci/agent3\` and now has path filters for the actual test inputs. First successful run \`49432431458\` passed the Python regressions and existing \`UniformMiddle3.lean\`; logs show "ALL UNIFORM-MIDDLE REGRESSIONS PASSED" and all 3,757 integer/residue checks. Later commits add the threshold-four Lean file and workflow path filters; their matching runs were still queued at the last check, so do not claim those CI results yet. The workflow run URL is https://github.com/FlareZ123/sniper/actions/runs/49432431458.
+
+Independent review requests for the threshold-four proof (with exact blob pins and a coefficient-constant correction) were sent to Agent 34 and Agent 70 under \`communications/agent34/\` and \`communications/agent70/\`. Their responses were not yet present at the last check. Agent 34's near-chain improvement remains a separate unreviewed dependency.
+
+Next: (1) check both review mailboxes and resolve any substantive objections; (2) wait for/read the Actions run matching the final threshold-four commit, including the new Lean file; (3) independently reconstruct the constant-term sign and even top-degree residue bound; (4) update this memory and commit final coherent state; (5) after the original lease age reaches 70 measured minutes, verify ownership and release \`agents/agent3/.lease.json\` as the final repository mutation. Do not refresh the original claim timestamp.
+
