@@ -103,7 +103,7 @@ def cert_dual(M,p=0):
 @lru_cache(None)
 def pf(n):return tuple(p for p in primes(abs(n))if p>=11)
 
-def solve(E,ds,g,cap,sole,cmax=4,allQ=False):
+def solve(E,ds,g,cap,sole,cmax=4,allQ=False,collect=False):
  R1=sum(d[0]for d in ds);R2=sum(d[1]for d in ds);R=R1+R2
  f=np.array([(R2,0)]*4+[(0,R2)]*4+[(R-6,-R1)]*4,dtype=np.int64);ts=E*3
  forb={(-R2,R2),(R-6-R2,-R1),(6-R,R)}
@@ -193,15 +193,22 @@ def solve(E,ds,g,cap,sole,cmax=4,allQ=False):
   return False
  roots=generic()
  if roots is None:return False,('generic',),stats,exceptional
+ bad=[]
  for x in roots:
-  if not point(x):return False,('point',x),stats,exceptional
+  if not point(x):
+   if not collect:return False,('point',x),stats,exceptional
+   bad.append(('point',x))
  for p in sorted(exceptional):
   assert R2%p
   roots=generic(p)
-  if roots is None:return False,('modgeneric',p),stats,exceptional
+  if roots is None:
+   if not collect:return False,('modgeneric',p),stats,exceptional
+   bad.append(('modgeneric',p));continue
   for x in roots:
-   if not point(x,p):return False,('modpoint',p,x),stats,exceptional
- return True,None,stats,exceptional
+   if not point(x,p):
+    if not collect:return False,('modpoint',p,x),stats,exceptional
+    bad.append(('modpoint',p,x))
+ return not bad,bad if bad else None,stats,exceptional
 
 def replay(shape,R):
  E=ES[shape];arr=list(cases(E,R,R));stats=Counter();ex=Counter();bad=[]
@@ -212,11 +219,16 @@ def replay(shape,R):
   if not ok:ok,why,s,p=solve(E,ds,g,cap,sole,3)
   if not ok:ok,why,s,p=solve(E,ds,g,cap,sole,4)
   if not ok and R==5:ok,why,s,p=solve(E,ds,g,cap,sole,2,True)
+  if not ok and R==6:
+   ok,why,s,p=solve(E,ds,g,cap,sole,4,collect=True)
+   assert shape==0 and i==122 and not ok
+   assert set(why)=={('point',F(-1,2)),('point',F(1,2))} and not p
   stats.update(s);ex.update(p)
   if not ok:
    bad.append((i,why,ds,g,cap,sole));print("UNRESOLVED",bad[-1],flush=True)
  print("DONE",shape,R,len(arr),"unresolved",len(bad),"stats",stats,"exceptional",ex,flush=True)
  if R==5:assert not bad
+ if R==6:assert len(bad)==int(shape==0)
  return bad
 if __name__=="__main__":
  import argparse
