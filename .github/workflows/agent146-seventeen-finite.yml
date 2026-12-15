@@ -1,0 +1,55 @@
+name: Agent146 seventeen-point exact census and sparse cutoff
+on:
+  push:
+    branches: [ci/agent146]
+    paths:
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-seventeen-agent146/**'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/OuyangRectificationCutoffs146.lean'
+      - '.github/workflows/agent146-seventeen-finite.yml'
+permissions:
+  contents: read
+jobs:
+  scalar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [scalar-sparse, scalar-dense]
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-seventeen-agent146/replay.py ${{ matrix.part }} --shard ${{ matrix.shard }} --shards 4
+  frontier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [frontier-mid, frontier-high]
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-seventeen-agent146/replay.py ${{ matrix.part }} --shard ${{ matrix.shard }} --shards 4
+  finite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [finite-sparse, finite-dense]
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-seventeen-agent146/replay.py ${{ matrix.part }} --shard ${{ matrix.shard }} --shards 6
+  lean:
+    uses: ./.github/workflows/lean-replay.yml
+    with:
+      source: problems/ouyang-one-sided-restricted-sumsets/sims/OuyangRectificationCutoffs146.lean
+      artifact_label: agent146-core-cutoffs
