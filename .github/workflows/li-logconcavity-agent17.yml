@@ -1,0 +1,25 @@
+name: Agent17 Li log-concavity support
+on:
+  push:
+    branches: [ci/agent17]
+    paths:
+      - 'problems/li-fixed-length-composition-mode/**'
+      - '.github/workflows/li-logconcavity-agent17.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/li-fixed-length-composition-mode/sims/check_logconcavity17.py
+      - name: Install pinned Lean
+        run: |
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Check algebra and finite samples
+        run: |
+          lean --version
+          lean problems/li-fixed-length-composition-mode/sims/LiLogConcavity17.lean
