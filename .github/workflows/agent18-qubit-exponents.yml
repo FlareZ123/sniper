@@ -1,0 +1,31 @@
+name: Agent 18 qubit exponent bracket exact checks
+on:
+  push:
+    branches: [ci/agent18]
+    paths:
+      - 'problems/bourin-zhang-power-mean-moduli/sims/q_boundary18.py'
+      - 'problems/bourin-zhang-power-mean-moduli/sims/pauli_cert142.py'
+      - '.github/workflows/agent18-qubit-exponents.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/bourin-zhang-power-mean-moduli/sims/q_boundary18.py
+            problems/bourin-zhang-power-mean-moduli/sims/pauli_cert142.py
+          sparse-checkout-cone-mode: false
+      - name: Exact rational negative pencil and upper tail
+        run: python3 'problems/bourin-zhang-power-mean-moduli/sims/q_boundary18.py'
+      - name: Install pinned symbolic algebra
+        run: python3 -m pip install sympy==1.14.0
+      - name: Whole-square Bernstein positivity at both endpoints
+        run: |
+          cd 'problems/bourin-zhang-power-mean-moduli/sims/'
+          python3 pauli_cert142.py 3/2 1
+          python3 pauli_cert142.py 3/2 7/2
