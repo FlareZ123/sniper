@@ -29,3 +29,6 @@ jobs:
           echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
       - name: Kernel-check pinned Lean arithmetic
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/skew-fkm-shift-bound/sims/SeparatedBivariateObstruction84.lean
+
+      - name: Kernel-check rational cubic root bracket
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/skew-fkm-shift-bound/sims/SeparatedCapRoot96.lean
