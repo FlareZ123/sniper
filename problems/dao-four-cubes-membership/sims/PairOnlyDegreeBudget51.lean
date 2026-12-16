@@ -73,4 +73,32 @@ theorem flex_count_conflict (n1 : Nat)
 theorem flex_count_conflict_14 (n1 : Nat)
     (hneeded : 12 <= n1) (hflex : n1 <= 11) : False := by omega
 
+theorem no_repeat_14 (n1 n3 : Nat)
+    (hcontact : 14 = n1 + n3) (hline : n1 <= 11)
+    (hdegree : 14 + 2 * n3 <= 19) : False := by omega
+
+theorem no_repeat_15 (n1 n3 : Nat)
+    (hcontact : 15 = n1 + n3) (hline : n1 <= 11)
+    (hdegree : 15 + 2 * n3 <= 19) : False := by omega
+
+theorem no_repeat_16 (n1 n3 : Nat)
+    (hcontact : 16 = n1 + n3) (hline : n1 <= 11)
+    (hdegree : 16 + 2 * n3 <= 17) : False := by omega
+
+theorem k13_cubic_lower (n1 n3 : Nat)
+    (hcontact : 13 = n1 + n3) (hline : n1 <= 12) : 1 <= n3 := by omega
+
+theorem k13_cubic_upper (n3 : Nat)
+    (hdegree : 13 + 2 * n3 <= 19) : n3 <= 3 := by omega
+
+theorem k13_cubic_after_parity (n3 : Nat)
+    (hbound : n3 <= 3) (hparity : Not (n3 = 3)) : n3 <= 2 := by omega
+
+theorem k12_cubic_upper (n3 : Nat)
+    (hdegree : 12 + 2 * n3 <= 21) : n3 <= 4 := by omega
+
+theorem k16_repeated_contact_min (n1 repeated : Nat)
+    (hcontact : 16 = n1 + repeated) (hline : n1 <= 11) :
+    5 <= repeated := by omega
+
 end PairOnlyDegreeBudget51
