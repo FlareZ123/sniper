@@ -13,6 +13,7 @@ on:
       - problems/davenport-c6-rank5/sims/stabilizer_322.py
       - problems/davenport-c6-rank5/sims/stabilizer_322_group.py
       - problems/davenport-c6-rank5/sims/stabilizer_322_global.py
+      - problems/davenport-c6-rank5/sims/GlobalOrbits322.lean
       - problems/davenport-c6-rank5/im-results/quotient-322-agent152.md
       - problems/davenport-c6-rank5/im-results/six-projection-cofactor-normal-form-agent152.md
       - .github/workflows/agent152-davenport-six-cofactor.yml
@@ -44,6 +45,8 @@ jobs:
           curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/lean" --version
+      - name: Kernel-check exact 3+2+2 global orbit decomposition
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/davenport-c6-rank5/sims/GlobalOrbits322.lean
       - name: Kernel-check all six canonical projection forms
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/davenport-c6-rank5/sims/SixCofactor152.lean
       - name: Kernel-check symmetric-square factorization and norm identity
