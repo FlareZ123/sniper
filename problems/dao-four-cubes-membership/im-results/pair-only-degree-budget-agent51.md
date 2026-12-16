@@ -157,6 +157,13 @@ In particular, the distinct repeated-support degree \(D_s-H_{2,s}\) is between \
 
 The no-repeated-through-\(p\) case is now excluded for every \(k=12,\ldots,16\), so a repeated component of the high-contact pair sum must pass through \(p\) throughout this long-chain range. The repeated component's local degree, multiplicity, branch structure, and contact with \(L_i,L_j\) are not yet classified. At \(k=16\), its total weighted contact is at least \(11\), every component of degree \(c\) and multiplicity \(r\) satisfies \((r-1)c\le7\) and \((r-2)c\le2\), and its two coefficient-quartic contact orders are congruent to \(c\) modulo \(3\). For \(k=12,\ldots,15\), the residual common-intersection support away from \(p\) can modify the componentwise congruence; the line-count argument controls simple lines but not the repeated component.
 
+A promising geometric route is to normalize a repeated component \(R\). The restricted syzygy gives
+\[
+ \frac{L_i}{L_j}=-\left(\frac{A_j}{A_i}\right)^3
+ \quad\text{in }k(R).
+\]
+If \(R\) is smooth, the two contact orders at \(p\) coincide at \(m\), and there are no other common zeros on \(R\), then the cube-root map has degree \((4c-m)/3\). The budget-compatible examples \((c,m)=(4,7)\) and \((5,8)\) give degrees \(3\) and \(4\), respectively, equal to the gonality of a smooth plane quartic or quintic; \((6,6)\) gives degree \(6\). Thus the elementary gonality bound does not itself rule out these candidates, but it may interact with the global pair-partition constraints. Singular \(R\), multiple branches above \(p\), and unequal contact orders require separate treatment.
+
 The next proof obligation is to combine these local constraints with the remaining pair-partition degree identities and the residual Jacobian factor, either to rule out the long-chain configuration or to derive a contradiction from the forced repeated component. This is a substantial partial reduction, not a complete proof of the original Dao four-cubes membership statement.
 
 ## Reproducibility
