@@ -84,6 +84,6 @@ class PeriodicVisibilityLimitTests(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    unittest.main(exit=False)
     for slope in (0.25, 0.5, 1.0, 2.0):
         print(f"m={slope:g}: limiting expected visible area fraction={expected_limit(slope):.10f}")
