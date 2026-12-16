@@ -11,11 +11,7 @@ This is only a local avoidance condition, not a global elimination of B>=4. Prof
 
 A second, distinct four-type carry family strengthens local partner-avoidance tests for every odd prime p. Let A,C be distinct nonzero points on one line with A=-uC, and let B be off that line and D=tC-B. Choose 1<=u<=p-2, 2<=t<=p-1, r,a>=1, and put s=p-rt, c=au-t. If s>=0, 2r+s<=p, c>=0, and a+c+2<=p, then a p-short-bad list cannot have h(A)>=a, h(B),h(D)>=r, h(C)>=max(s,u,c).
 
-The zero-residue blocks are rB+sC+rD, A+uC, and aA+B+cC+D. Put z=p-r and choose y in {1,...,p} with y congruent to ar modulo p. Then y+az, r+z, and s+uy+cz are all divisible by p, and
-[
-((y+az)/p)A+B+((s+uy+cz)/p)C+D=C
-]
-in F_p^2. The corresponding weighted sum of the three lifted zero-block equations is p*C_hat=0 mod p^2, impossible because C is nonzero mod p.
+The zero-residue blocks are rB+sC+rD, A+uC, and aA+B+cC+D. Put z=p-r and choose y in {1,...,p} with y congruent to ar modulo p. Then y+az, r+z, and s+uy+cz are all divisible by p, and in F_p^2 the exact identity ((y+az)/p)A+B+((s+uy+cz)/p)C+D=C holds. The corresponding weighted sum of the three lifted zero-block equations is p*C_hat=0 mod p^2, impossible because C is nonzero mod p.
 
 For p=17, the exact parameter checker enumerates **1,081** admissible certificates. Its minimum total height requirement a+2r+max(s,u,c) is **10**, attained by 18 parameter choices. The new (u,t,r,a)=(4,7,2,2) instance has thresholds (h(A),h(B),h(D),h(C)) >= (2,2,2,4), improving the previous family's total threshold 11. The algebraic quotient identity is kernel-checked in [Lean](sims/FourTypeLiftCarry49.lean); exact finite parameter checks are in [the Python checker](sims/check_four_type_lift_certificates_agent49.py), with the full proof in [the research note](im-results/four-type-lift-linear-family-agent49.md).
 
