@@ -89,8 +89,6 @@ rotations = [p for p in induced if perm_power(p, 4) == IDENT
              and perm_power(p, 2) != IDENT]
 assert len(rotations) == 2
 r = rotations[0]
-s = next(p for p in induced if perm_power(p, 2) == IDENT
-         and compose(compose(safe_inverse(r), p), r) == p) if False else None
 # Find a reflection s with s r s = r^{-1}.
 def inverse(p):
     q = [0] * len(p)
@@ -117,7 +115,7 @@ def compose_params(f, g):
     ap, bp, cp, tp = g
     # f(g(x,y,z))
     return ((a + ap + b*cp) % 2, (b + bp) % 2,
-            (c + cp) % 2, (t + tp + b*cp) % 2)
+            (c + cp) % 2, (t + tp) % 2)
 
 for h in H:
     assert compose_params(h, (1, 0, 0, 1)) == compose_params((1, 0, 0, 1), h)
