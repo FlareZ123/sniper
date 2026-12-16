@@ -88,6 +88,33 @@ The exact expression is the rigorous bound; the displayed decimals are numerical
 
 The independent standard-library regression script `sims/finite_range_visibility_audit_agent48.py` recomputes the exact polynomial integrals, normalized covariance, determinant, four corner values, and both blocker lower bounds.
 
+
+### Stronger m=1 bound from marginal Gaussian tails
+
+The rectangle bound above is not optimal even as a simple estimate. Since
+```
+{X1>1, X2<2} = {X1>1} minus {X1>1, X2>=2},
+P(X1>1, X2<2) >= P(X1>1)-P(X2>=2).
+```
+The exact marginal variances are sigma11=12083/26624 and sigma22=20/39. Put
+```
+a = sqrt(26624/12083),   b = 2*sqrt(39/20),
+phi(t) = exp(-t^2/2)/sqrt(2*pi).
+```
+The standard Mills inequalities, valid for t>0,
+```
+phi(t)*t/(t^2+1) <= P(Z>t) <= phi(t)/t,   Z~N(0,1),
+```
+give the rigorous bound
+```
+p_(1,1,1) >= L := phi(a)*a/(a^2+1) - phi(b)/b.
+```
+Numerically L is approximately 0.05854. Therefore
+```
+limsup E[Q_lambda] <= 1-L/sqrt(2),
+```
+which is numerically approximately 0.95861. The exact expression in L is the rigorous claim; the decimals are numerical evaluations. This marginal-tail bound is substantially stronger than the bivariate rectangle bound and requires no estimate of the correlation.
+
 ## Scope
 
 - ACCEPT is limited to the exact PR head above and the stated companion theorem.
