@@ -11,7 +11,7 @@ theorem residual_jacobian_collapse
     (hDegree : E + D + Omega = 16)
     (hPoint : 1 <= E)
     (hBudget : H2 + Lambda <= 2) :
-    Lambda = 2 /\\ H2 = 0 /\\ Omega = 0 /\\ D = 15 /\\ E = 1 := by
+    Lambda = 2 /\ H2 = 0 /\ Omega = 0 /\ D = 15 /\ E = 1 := by
   omega
 
 /-- The three partition excesses have the unique balanced profile. -/
@@ -22,7 +22,7 @@ theorem equal_partition_excess
     (hOrder23 : d2 <= d3)
     (hTotal : d1 + d2 + d3 = 15)
     (hTop : d1 + d2 >= 10) :
-    d1 = 5 /\\ d2 = 5 /\\ d3 = 5 := by
+    d1 = 5 /\ d2 = 5 /\ d3 = 5 := by
   omega
 
 /-- Each pair partition consequently has simple degree 15. -/
