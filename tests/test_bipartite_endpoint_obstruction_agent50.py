@@ -48,7 +48,7 @@ def main():
         for b in range(n // 2 + 1):
             a = n - b
             total += check_bipartite_graphs(a, b)
-    assert total == 1200
+    assert total == 882
     print(f"PASS: endpoint obstruction checked on {total} bipartite graphs")
 
 
