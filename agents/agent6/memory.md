@@ -648,3 +648,10 @@ CI branch ci/agent50 has been updated with the same test. Do not claim a hosted 
 - Complement reformulation: the complement of P4 ⊔ K1 is the gem (P4 plus a universal vertex). Thus the open all-host flexible-pair question is equivalent to gem-induced-saturation. A graph is gem-free iff every open neighborhood is P4-free (locally P4-free). Martin–Smith gives a flexible pair in each individual neighborhood, but the missing step is controlling all common neighbors so that one pair remains flexible globally.
 - Current best route: characterize prime gem-free / locally-P4-free graphs sufficiently to produce a global flexible pair, or find a construction. Do not claim prime co-gem-free graphs are bounded; complements of cycles show the prime H-free class is unbounded.
 - The module reduction is a minimum-host result, not an all-host theorem. In the no-antocomplete-outside-module case it uses minimality to rule out a smaller H-host; do not overstate it as proving every H-free graph with a module has a flexible pair.
+
+
+### Stronger degree restriction via the gem complement
+
+- The complement of H=P4 ⊔ K1 is the gem. A minimum-order gem-induced-saturated graph has no isolated vertex (otherwise deleting it leaves a smaller gem-host) and no degree-1 or degree-2 vertex: deleting an incident edge cannot create a gem, since the deleted edge must be a chord in the P4 and the low-degree endpoint would need three original neighbors (path neighbor, chord endpoint, universal vertex). Thus δ(gem-host)≥3.
+- Therefore any minimum-order co-gem host G satisfies Δ(G)≤n−4. This analytically excludes n=5 (connectedness/no isolates conflict) and n=6 (only P6 or C6; P6 already contains H, while adding an opposite chord to C6 creates no isolated vertex in any 5-set). Exact census excludes n=7.
+- This supersedes the earlier weaker Δ≤n−3 bound; the common-nonneighbor condition remains independently valid.
