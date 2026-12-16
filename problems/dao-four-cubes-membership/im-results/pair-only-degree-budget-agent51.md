@@ -140,6 +140,19 @@ The partition budget also bounds the type of each repeated component. Since \(H_
 \]
 In particular \(r\le4\); if \(r=3\), then \(c\le2\); if \(r=4\), then \(c=1\); and if \(r=2\), then \(c\le6\). Indeed, \(r=2,c=7\) would saturate \(D_s=7\), leave \(H_{2,s}=0\), and force \(\sigma_s=25-14=11\), contradicting \(\sigma_s\ge13\). These are necessary conditions, not a classification.
 
+The full \(k=16\) partition identity also gives a short list of possible budget profiles. We have \(4\le D_s\le7\), \(0\le H_{2,s}\le2\), \(13\le\sigma_s\le17\), and
+\[
+ \sigma_s=25+H_{2,s}-2D_s.
+\]
+Thus the only possible triples \((H_{2,s},D_s,\sigma_s)\) are
+\[
+ (0,4,17),(0,5,15),(0,6,13),
+ (1,5,16),(1,6,14),
+ (2,5,17),(2,6,15),(2,7,13).
+\]
+In particular, the distinct repeated-support degree \(D_s-H_{2,s}\) is between \(3\) and \(6\). Two arithmetically admissible local patterns illustrate the remaining issue: a double sextic through \(p\) with contact \(6\) to each quartic and four simple flex lines gives \((H_{2,s},D_s,\sigma_s)=(0,6,13)\); a double quartic with contact \(7\) and two simple flex lines gives \((0,4,17)\). These are budget-compatible possibilities only, not constructions or existence claims.
+
+
 ## What remains open
 
 The no-repeated-through-\(p\) case is now excluded for every \(k=12,\ldots,16\), so a repeated component of the high-contact pair sum must pass through \(p\) throughout this long-chain range. The repeated component's local degree, multiplicity, branch structure, and contact with \(L_i,L_j\) are not yet classified. At \(k=16\), its total weighted contact is at least \(11\), every component of degree \(c\) and multiplicity \(r\) satisfies \((r-1)c\le7\) and \((r-2)c\le2\), and its two coefficient-quartic contact orders are congruent to \(c\) modulo \(3\). For \(k=12,\ldots,15\), the residual common-intersection support away from \(p\) can modify the componentwise congruence; the line-count argument controls simple lines but not the repeated component.
