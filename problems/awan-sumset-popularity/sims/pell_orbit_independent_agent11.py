@@ -189,6 +189,8 @@ def check_inert_prime_pinning(limit=80):
                 assert not pairs
             checked += 1
         assert inert_product <= (2*h + 5)**2
+        assert n % (inert_product*inert_product) == 0
+        assert all(r % 8 not in (3, 5) for r in factor(n // (inert_product*inert_product)))
         for a, b in pairs:
             assert ((2*a + 5)*(2*b + 5)) % inert_product == 0
     assert factor(384*40 + 7).get(11) == 2
