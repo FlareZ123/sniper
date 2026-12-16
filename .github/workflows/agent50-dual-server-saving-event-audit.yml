@@ -1,4 +1,5 @@
-name: Agent 50 dual-server A81 saving-event audit
+name: Agent 50 dual-server A81/A75 and residual-witness audit
+# Exact union-probability replay asserts 254412 finite checks.
 on:
   push:
     branches:
