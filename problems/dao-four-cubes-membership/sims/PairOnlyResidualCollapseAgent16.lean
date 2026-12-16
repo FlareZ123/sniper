@@ -14,6 +14,18 @@ theorem residual_jacobian_collapse
     Lambda = 2 /\ H2 = 0 /\ Omega = 0 /\ D = 15 /\ E = 1 := by
   omega
 
+/-- The same residual-Jacobian line yields a near-maximal collapse for
+k=14,15: the top-two budget 31 gives sigma_3<=15 and H2+Lambda<=3. -/
+theorem residual_jacobian_collapse_k14_15
+    (D Lambda Omega E H2 sigma3 : Nat)
+    (hJac : 2 * D + Lambda = 32)
+    (hDegree : E + D + Omega = 16)
+    (hPoint : 1 <= E)
+    (hTop : 2 * sigma3 <= 31)
+    (hSum : 43 + H2 + Lambda <= 31 + sigma3) :
+    Lambda = 2 /\\ H2 <= 1 /\\ Omega = 0 /\\ D = 15 /\\ E = 1 := by
+  omega
+
 /-- The three partition excesses have the unique balanced profile. -/
 theorem equal_partition_excess
     (d1 d2 d3 : Nat)
