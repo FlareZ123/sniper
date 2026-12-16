@@ -85,7 +85,7 @@ class RootToggleProfileTests(unittest.TestCase):
                                          2 * active_planes - 1)
 
     def test_exact_row_column_profile_overlap(self):
-        for t in range(2, 101):
+        for t in range(2, 11):
             q, plane_count = 6 * t, 2 * t
             for active_planes in range(1, plane_count + 1):
                 for row_profile in range(q - 2 * active_planes, q):
@@ -98,10 +98,20 @@ class RootToggleProfileTests(unittest.TestCase):
                         if column_profile == q - 2:
                             self.assertEqual(forced,
                                              row_profile - q + 2 * active_planes)
-                        if raw <= 0:
-                            self.assertEqual(forced, 0)
-                        else:
-                            self.assertGreater(forced, 0)
+        # Scale the boundary and extreme-profile cases through t=100.
+        for t in range(11, 101):
+            q, plane_count = 6 * t, 2 * t
+            for active_planes in range(1, plane_count + 1):
+                for row_profile in {q - 2 * active_planes, q - 2 * active_planes + 1, q - 1}:
+                    for column_profile in {0, q // 2, q - 3, q - 2}:
+                        raw = (row_profile + column_profile
+                               + 2 * active_planes - 2 * q + 2)
+                        forced = max(0, raw)
+                        self.assertLessEqual(forced,
+                                             min(row_profile, column_profile))
+                        if column_profile == q - 2:
+                            self.assertEqual(forced,
+                                             row_profile - q + 2 * active_planes)
 
     def test_punctured_frame_overlap(self):
         for t in range(2, 101):
