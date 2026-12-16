@@ -232,6 +232,26 @@ Equation (7) is not yet the desired unweighted \(N_r(t)\) sector count. The Deur
 
 The sign-sector inversion (7) is exact once the divisor-level traces are evaluated. The remaining higher-modulus congruences and conversion to unweighted low-support counts still need proof; this construction alone does not extend the 16-sector theorem.
 
+## Exact quotient obstruction between Deuring and genus weights
+
+After exact-order Möbius inversion in \(t\), the Deuring decomposition counts each \(m\) with \(h_m=t\) once: the principal generator of the prime ideal above \(2\), raised to its exact order \(t\), is unique up to the units \(\{\pm1\}\); conjugation changes the sign of \(v\), and choosing \(u,v>0\) selects one norm row. Thus, after summing the eight sign sectors,
+\[
+B(t):=\sum_{T\subseteq\{3,5,19\}}B_T(t)
+=\sum_{h_m=t}h(-m).
+\tag{10}
+\]
+Write the genus factorization \(h(-m)=2^{\omega(m)-1}K_m\), with \(K_m\) odd. Comparing (10) with the exact genus-weight identity (1) gives
+\[
+B(t)-2G(t)\equiv
+\sum_{\substack{h_m=t\\\omega(m)=1}}(K_m-1)
++2\sum_{\substack{h_m=t\\\omega(m)=2}}(K_m-1)
+\pmod8.
+\tag{11}
+\]
+The \(\omega=3\) discrepancy is \(4(K_m-1)\equiv0\pmod8\), and every \(\omega\ge4\) term vanishes modulo 8. Therefore the trace route recovers the desired \(2G(t)\pmod8\) exactly if and only if the two displayed quotient-error sums vanish modulo 8; sufficient pointwise conditions are \(K_m\equiv1\pmod8\) for \(\omega=1\) and \(K_m\equiv1\pmod4\) for \(\omega=2\). The aggregate congruences are weaker and are the actual requirement.
+
+This identifies the precise remaining arithmetic obstruction rather than treating the Deuring trace as if it were already the unweighted count. For the four-term strip, (11) must be summed at \(t=3^{n_j}\) and \(t=5\cdot3^{n_j}\), with the latter contribution halved modulo 4. A proof that these quotient-error sums cancel in the prescribed strip would complete the conversion; an unbounded nonzero residue would disprove eventual cancellation.
+
 ## What this does and does not resolve
 
 Equation (3) removes the odd quotient sizes (K_m), individual Liouville signs, and higher-support fields from the *final* expression. The exact unresolved data are:
