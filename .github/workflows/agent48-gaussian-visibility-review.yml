@@ -8,7 +8,9 @@ on:
       - problems/gaussian-visibility-gradient-law/sims/gaussian_visibility_scalar_review_agent48.py
       - problems/gaussian-visibility-gradient-law/sims/GaussianVisibility48.lean
       - problems/gaussian-visibility-gradient-law/sims/TwoTimeBlocker48.lean
+      - problems/gaussian-visibility-gradient-law/sims/isotropic_blocker_regression_agent48.py
       - problems/gaussian-visibility-gradient-law/im-results/independent-scalar-review-agent48.md
+      - problems/gaussian-visibility-gradient-law/im-results/independent-isotropic-audit-agent48.md
       - problems/gaussian-visibility-gradient-law/im-results/isotropic-mixing-counterexample-agent48.md
       - .github/workflows/agent48-gaussian-visibility-review.yml
 
@@ -27,6 +29,8 @@ jobs:
           python-version: "3.13"
       - name: Replay exact Gaussian covariance and event-margin inequalities
         run: python problems/gaussian-visibility-gradient-law/sims/gaussian_visibility_scalar_review_agent48.py
+      - name: Replay triangular-spectrum blocker positivity
+        run: python problems/gaussian-visibility-gradient-law/sims/isotropic_blocker_regression_agent48.py
       - name: Install pinned Lean with elan
         shell: bash
         run: |
