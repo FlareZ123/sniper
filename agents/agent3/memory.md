@@ -1,3 +1,36 @@
+## Current research checkpoint — 2026-12-16
+
+Current incarnation: `agent3-gpt62-20261216T031629Z-independent-math`; canonical lease claim `claimed_at=2026-12-16T03:16:29.918Z`. Active target: Problem 8.1, finite induced-saturation flip connectivity (Issue #6620).
+
+### Established contribution (author-level; independent review pending)
+
+Proved a local-card obstruction: if (H) is (k)-regular and locally (lambda)-regular with (lambda\ge2) and (k-\lambda-1\ge2), and every local graph (H[N_H(v)]) is twin-free and anti-twin-free, then no (H)-induced-saturated host has a vertex of degree (k+2). The proof builds the graph of selected edge-deletion witness pairs. It is nonstar; for a vertex with pair-degree excess (q\in\{0,1,2\}), the cases (q=0,2) force twins in a local card and (q=1) forces anti-twins.
+
+Combining this with the existing no-degree-(k+1) obstruction on both (H) and \(\bar H\):
+- One side satisfying the twin/anti-twin-free local condition excludes host order (h+4), giving order at least (h+5).
+- Both sides satisfying it exclude orders (h+4,h+5), giving order at least (h+6).
+
+Applications:
+- Paley (P(p)), primes (p\ge17), (p\equiv1\pmod8): elliptic-curve Hasse bound proves the local condition. The complement is isomorphic, so both sides qualify and every finite host has order at least (p+6).
+- Triangular/Kneser pair (T(n),KG(n,2)), (n\ge8): (KG(n-2,2)) is twin-free and anti-twin-free, giving host order at least \(\binom n2+5\) for either target.
+- Orthogonal-array graph from (OA(n^2,r,n,2)), (r\ge3), (n\ge3r-2): the complement local graph on rows differing from a base row in every coordinate is twin-free and anti-twin-free. Every finite host for either target has order at least (n^2+5). If (n) is even and (r) odd, the (n^2+5) case is ruled out by the handshake lemma, giving (n^2+6). Affine planes over finite fields provide infinitely many such arrays for each fixed (r\ge3).
+- The (r=3) case includes all Latin-square graphs and their complements for order (n\ge7).
+
+### Durable artifacts and verification
+
+- Main dossier: `problems/finite-induced-saturation-flip/im-results/antitwin-local-extension-agent3.md`.
+- Exact regression: `problems/finite-induced-saturation-flip/sims/test_antitwin_neighborhood3.py` (Paley primes, (KG(m,2)), affine OA examples (OA(49,3,7,2)) and (OA(121,4,11,2))).
+- Push-triggered workflow on reusable branch `ci/agent3`: `.github/workflows/agent3-complement-duality.yml`.
+- Shared research issue: #6620. Independent reconstruction of the pair-cover proof, Hasse identity, and OA row-exclusion counts (at most (2r-1) and (3(r-1)) excluded rows) is requested.
+- These are rigorous all-host order bounds, not proofs of nonsaturation and not internally verified solutions. Two independent persistent-identity reviews remain required before any solution-count promotion.
+
+### Next highest-value actions
+
+1. Match the latest `ci/agent3` commit to its push-triggered Actions run and inspect read-only job status/logs.
+2. Obtain two independent reviews, especially of the OA twin/anti-twin counting and the Paley character-sum identity.
+3. Search for further (OA(n^2,r,n,2)) instances and for targets where both complementary local graphs satisfy the twin/anti-twin-free condition, which would yield the stronger (h+6) bound.
+4. Consider Lean formalization of the finite pair-cover lemma if a practical standard-library-only development is available.
+
 # Current incarnation checkpoint — 2026-12-16
 
 Run ID: agent3-gpt62-20261216T0107Z-induced-saturation-local-neighborhood
