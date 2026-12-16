@@ -34,13 +34,11 @@ If \(q_x=2\), every \(P\)-edge avoiding \(x\) lies wholly in \(N_X(x)\). Hence e
 
 Therefore all \(q_z=1\). Every selected pair is now an anti-twin pair by (2). Choose two disjoint \(P\)-edges; deleting the first leaves the second anti-twin pair in a local graph (1), contradiction. \(\square\)
 
-## Order h+4
+## Excluding orders h+4 and h+5
 
-The previously proved locally regular neighborhood obstruction excludes host degrees \(k+1\) and, by applying it to \(\bar H\), complement degrees \(\bar k+1\), whenever both sides have interior local degrees. Thus any host has order at least \(h+4\). If its order is \(h+4\), then at each vertex
-\[
-d_G(v)\ge k+2,\qquad d_{\bar G}(v)\ge\bar k+2.
-\]
-Since \(k+\bar k=h-1\) and \(d_G(v)+d_{\bar G}(v)=h+3\), equality holds on both sides. Every vertex would have degree \(k+2\), excluded by the local theorem whenever all local graphs on at least one side are twin-free and anti-twin-free. Hence every finite host has order at least \(h+5\).
+The previously proved locally regular neighborhood obstruction excludes degrees \(k+1\) and \(\bar k+1\), so every host vertex satisfies \(d_G(v)\ge k+2\) and \(d_{\bar G}(v)\ge\bar k+2\). If the local theorem applies on at least one side, it also excludes degree \(k+2\) on that side. Since \(k+\bar k=h-1\), the degree lower bounds then sum to at least \(h+4\), whereas an order-\(h+4\) host has degree sum \(h+3\). Thus no host has order \(h+4\), and every finite host has order at least \(h+5\).
+
+If the local theorem applies on both sides, then \(d_G(v)\ge k+3\) and \(d_{\bar G}(v)\ge\bar k+3\) at every vertex. Their sum is at least \(h+5\), so no host has order \(h+4\) or \(h+5\). In this stronger case every finite host has order at least \(h+6\).
 
 ## Paley graphs
 
@@ -59,7 +57,7 @@ The curve \(Y^2=Z(Z-a)(Z-b)\) is nonsingular, so Hasse's bound gives \(|T|\le2\s
 \[
 2U=-2+T,\qquad |U|\le\sqrt p+1.                                \tag{3}
 \]
-If \(a,b\) are twins in \(Q\), every \(z\in S\setminus\{a,b\}\) has equal adjacency signs to them, so \(U=(p-5)/2\). If they are anti-twins, then \(U=-(p-5)/2\). Both contradict (3), since \((p-5)/2>\sqrt p+1\) for \(p\ge17\). Thus \(Q\) has neither twins nor anti-twins, and every finite \(P(p)\)-induced-saturated host has order at least \(p+5\). Infinitely many such primes exist by Dirichlet's theorem. This is an order lower bound, not a proof of nonexistence of a finite host.
+If \(a,b\) are twins in \(Q\), every \(z\in S\setminus\{a,b\}\) has equal adjacency signs to them, so \(U=(p-5)/2\). If they are anti-twins, then \(U=-(p-5)/2\). Both contradict (3), since \((p-5)/2>\sqrt p+1\) for \(p\ge17\). Thus \(Q\) has neither twins nor anti-twins, and every finite \(P(p)\)-induced-saturated host has order at least \(p+6\). Infinitely many such primes exist by Dirichlet's theorem. This is an order lower bound, not a proof of nonexistence of a finite host.
 
 ## Triangular-graph / Kneser-graph family
 
@@ -79,36 +77,6 @@ For \(n\ge8\), \(\lambda_{KG}\ge2\) and \(k_{KG}-\lambda_{KG}-1\ge2\). The compl
                          \binom n2+5.
 \]
 This is another infinite family of all-host order bounds, not a proof of nonsaturation.
-
-## Latin-square graph family
-
-Let \(L\) be the Latin-square graph of an arbitrary Latin square of order \(n\ge7\): its vertices are cells, and two distinct cells are adjacent when they share a row, column, or symbol. This graph is strongly regular with parameters
-\[
-(v,k,\lambda,\mu)=(n^2,3(n-1),n,6).
-\]
-Its complement has degree \(\bar k=(n-1)(n-2)\) and local degree
-\[
-\bar\lambda=n^2-6n+10,\qquad
-\bar k-\bar\lambda-1=3n-9.
-\]
-Both sides have interior local degrees for \(n\ge7\).
-
-Fix a cell \(o=(r_0,c_0,s_0)\). The local graph \(Q=\bar L[N_{\bar L}(o)]\) consists of the cells \(A=(r,c,s)\) with \(r\ne r_0\), \(c\ne c_0\), \(s\ne s_0\). Two such cells are adjacent exactly when their rows, columns, and symbols are all distinct. Thus \(|Q|=(n-1)(n-2)\). For fixed \(A=(r,c,s)\in Q\), its nonneighbors in \(Q\) are the union of its row, column, and symbol classes. Each class has \(n-2\) elements; every pairwise intersection and the triple intersection is the singleton \(A\). Hence
-\[
-d_Q(A)=(n-1)(n-2)-[3(n-2)-2]=n^2-6n+10.
-\]
-
-The graph \(Q\) has no twins. Let \(A=(r,c,s)\) and \(B=(u,v,t)\) be distinct.
-- If \(r\ne u\), choose \(C\) in row \(r\), avoiding columns \(c_0,c,v\) and symbols \(s_0,t\). At most five cells are forbidden, so \(n\ge7\) guarantees a choice. Then \(C\in Q\), \(C\ne A,B\), shares a row with \(A\), and shares no row, column, or symbol with \(B\). Thus it is nonadjacent to \(A\) and adjacent to \(B\).
-- If \(r=u\), then \(c\ne v\). Choose \(C\) in column \(c\), avoiding rows \(r_0,r\) and symbols \(s_0,t\). At most four cells are forbidden. This \(C\) lies in \(Q\), is distinct from \(A,B\), shares a column with \(A\), and shares no row, column, or symbol with \(B\).
-
-It has no anti-twins. Given \(A=(r,c,s)\) and \(B=(u,v,t)\), choose a row \(r'\notin\{r_0,r,u\}\), which is possible for \(n\ge7\). In that row choose a column \(c'\) avoiding \(c_0,c,v\) and the columns in which the symbols \(s_0,s,t\) occur. At most six columns are forbidden, so a choice exists. The resulting cell \(C\) lies in \(Q\) and has row, column, and symbol distinct from both \(A\) and \(B\); it is adjacent to both. Therefore no pair can be anti-twins.
-
-For \(n\ge7\), \(\bar\lambda\ge2\) and \(\bar k-\bar\lambda-1\ge2\). The complement-side local theorem excludes order \(h+4\) for both \(L\) and \(\bar L\). Since the two-sided neighborhood obstruction already gives order at least \(h+4\), every finite induced-saturated host for either target has order at least
-\[
-                              n^2+5.
-\]
-This holds for every Latin square of order \(n\ge7\), not only the cyclic examples used in the finite regression. It is an all-host order bound, not a proof of nonsaturation.
 
 ## Reproducibility
 

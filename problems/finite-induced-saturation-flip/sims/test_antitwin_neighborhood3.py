@@ -68,15 +68,17 @@ def check_kneser(m: int) -> None:
             assert not opposite, (m, a, b, "anti-twins")
 
 
-def check_cyclic_latin_local(n: int) -> None:
-    assert n >= 7
-    vertices = [(i, j) for i in range(1, n) for j in range(1, n) if (i + j) % n != 0]
-    adj = {
-        a: {b for b in vertices if a != b and a[0] != b[0] and a[1] != b[1] and sum(a) % n != sum(b) % n}
-        for a in vertices
-    }
-    expected_degree = n * n - 6 * n + 10
-    assert len(vertices) == (n - 1) * (n - 2)
+def check_oa_complement_local(q: int, forms: list[tuple[int, int]]) -> None:
+    r = len(forms)
+    assert q >= 3 * r - 2 and r >= 3
+    rows = [(x, y) for x in range(q) for y in range(q)]
+    values = {row: tuple((a * row[0] + b * row[1]) % q for a, b in forms) for row in rows}
+    base = values[(0, 0)]
+    vertices = [row for row in rows if all(v != b for v, b in zip(values[row], base))]
+    adj = {a: {b for b in vertices if a != b and all(x != y for x, y in zip(values[a], values[b]))} for a in vertices}
+    expected_size = (q - 1) * (q + 1 - r)
+    expected_degree = (q - r) ** 2 + r - 2
+    assert len(vertices) == expected_size
     assert all(len(adj[a]) == expected_degree for a in vertices)
     for i, a in enumerate(vertices):
         for b in vertices[i + 1:]:
@@ -87,8 +89,37 @@ def check_cyclic_latin_local(n: int) -> None:
                 az, bz = int(z in adj[a]), int(z in adj[b])
                 same &= az == bz
                 opposite &= az + bz == 1
-            assert not same, (n, a, b, "twins")
-            assert not opposite, (n, a, b, "anti-twins")
+            assert not same, (q, r, a, b, "twins")
+            assert not opposite, (q, r, a, b, "anti-twins")
+
+
+def legendre_symbol_local(a: int, p: int) -> int:
+    a %= p
+    if a == 0:
+        return 0
+    return 1 if pow(a, (p - 1) // 2, p) == 1 else -1
+
+
+def check_paley_local_both_sides(p: int, epsilon: int) -> None:
+    assert p >= 17 and p % 4 == 1 and epsilon in (-1, 1)
+    chi = lambda x: legendre_symbol_local(x, p)
+    vertices = [a for a in range(1, p) if chi(a) == epsilon]
+    adj = {a: {b for b in vertices if a != b and chi(a - b) == epsilon} for a in vertices}
+    for i, a in enumerate(vertices):
+        for b in vertices[i + 1:]:
+            U = sum(chi((z - a) * (z - b)) for z in vertices if z != a and z != b)
+            T = sum(chi(z * (z - a) * (z - b)) for z in range(p))
+            assert 2 * U == -2 + epsilon * T, (p, epsilon, a, b, "character identity")
+            assert T * T <= 4 * p, (p, epsilon, a, b, "Hasse bound")
+            same = opposite = True
+            for z in vertices:
+                if z == a or z == b:
+                    continue
+                az, bz = int(z in adj[a]), int(z in adj[b])
+                same &= az == bz
+                opposite &= az + bz == 1
+            assert not same, (p, epsilon, a, b, "twins")
+            assert not opposite, (p, epsilon, a, b, "anti-twins")
 
 
 def main() -> None:
@@ -102,10 +133,19 @@ def main() -> None:
         check_kneser(m)
         print(f"m={m}: KG(m,2) local card twin/anti-twin free")
     print("PASS: Kneser local graphs checked exactly")
-    for n in range(7, 15):
-        check_cyclic_latin_local(n)
-        print(f"n={n}: cyclic Latin-square complement local card twin/anti-twin free")
-    print("PASS: cyclic Latin-square local graphs checked exactly")
+
+    check_oa_complement_local(7, [(1, 0), (0, 1), (1, 1)])
+    print("PASS: OA(49,3,7,2) complement local graph")
+    check_oa_complement_local(11, [(1, 0), (0, 1), (1, 1), (1, 2)])
+    print("PASS: OA(121,4,11,2) complement local graph")
+
+    check_oa_complement_local(13, [(1, 0), (0, 1), (1, 1), (1, 2), (1, 3)])
+
+    check_oa_complement_local(17, [(1, 0), (0, 1), (1, 1), (1, 2), (1, 3), (1, 4)])
+
+    for p in (17, 29, 37, 41, 53):
+        for epsilon in (-1, 1):
+            check_paley_local_both_sides(p, epsilon)
 
 
 if __name__ == "__main__":
