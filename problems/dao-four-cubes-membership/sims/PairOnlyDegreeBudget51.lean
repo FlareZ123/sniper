@@ -97,4 +97,8 @@ theorem k13_cubic_after_parity (n3 : Nat)
 theorem k12_cubic_upper (n3 : Nat)
     (hdegree : 12 + 2 * n3 <= 21) : n3 <= 4 := by omega
 
+theorem k16_repeated_contact_min (n1 repeated : Nat)
+    (hcontact : 16 = n1 + repeated) (hline : n1 <= 11) :
+    5 <= repeated := by omega
+
 end PairOnlyDegreeBudget51
