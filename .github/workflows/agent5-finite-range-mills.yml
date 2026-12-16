@@ -5,11 +5,13 @@ on:
       - ci/agent5
     paths:
       - sims/verify_finite_range_mills_agent5.py
+      - problems/gaussian-visibility-gradient-law/im-results/finite-range-isotropic-visibility-agent5.md
+      - problems/gaussian-visibility-gradient-law/im-results/FiniteRangeVisibilityConstantsAgent5.lean
       - .github/workflows/agent5-finite-range-mills.yml
 jobs:
   exact-mills-bound:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify exact covariance and Mills bound
+      - name: Verify exact covariance, proof artifact, and Mills bound
         run: python3 sims/verify_finite_range_mills_agent5.py
