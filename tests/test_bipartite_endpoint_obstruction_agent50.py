@@ -14,6 +14,27 @@ def has_hamilton_path_ending(adj, vertices, endpoint):
     return False
 
 
+def is_endpoint_saturated(adj):
+    vertices = tuple(adj)
+    if any(
+        all(order[i + 1] in adj[order[i]] for i in range(len(order) - 1))
+        for order in permutations(vertices)
+    ):
+        return False
+    for i, u in enumerate(vertices):
+        for v in vertices[i + 1:]:
+            if v in adj[u]:
+                continue
+            minus_v = tuple(w for w in vertices if w != v)
+            minus_u = tuple(w for w in vertices if w != u)
+            if not (
+                has_hamilton_path_ending(adj, minus_v, u)
+                or has_hamilton_path_ending(adj, minus_u, v)
+            ):
+                return False
+    return True
+
+
 def check_bipartite_graphs(a, b):
     x = tuple(range(a))
     y = tuple(range(a, a + b))
@@ -43,6 +64,9 @@ def check_bipartite_graphs(a, b):
 
 
 def main():
+    # The order-four star shows that the theorem's bound is sharp.
+    star = {0: {1, 2, 3}, 1: {0}, 2: {0}, 3: {0}}
+    assert is_endpoint_saturated(star)
     total = 0
     for n in (5, 6):
         for b in range(n // 2 + 1):
