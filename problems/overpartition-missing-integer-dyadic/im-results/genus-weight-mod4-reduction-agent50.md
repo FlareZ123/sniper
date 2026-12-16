@@ -312,7 +312,7 @@ This is an integer and is even because \(q_n,\chi_n\) are odd and \(n\) is odd. 
 \]
 to \(E(9n)\).
 
-Taking \(n=3^{b-2}\) for \(b\ge6\) gives at least one \(\omega=3,\ s\ge1\) exact-order field at every pure-ray order \(t=3^b\). Taking \(n=5\cdot3^{b-2}\) for \(b\ge4\) gives one at every mixed-ray order \(t=5\cdot3^b\). Distinct \(n\) give distinct \(q_n\) because their Lucas ranks differ. The first explicit mixed and pure witnesses are
+Taking \(n=3^{b-2}\) for \(b\ge6\) gives at least one \(\omega=3,\ s\ge1\) exact-order field at every pure-ray order \(t=3^b\). Taking \(n=5\cdot3^{b-2}\) for \(b\ge4\) gives one at every mixed-ray order \(t=5\cdot3^b\). Distinct \(n\) give distinct \(q_n\) because their Lucas ranks differ. Thus, writing (N_{3,+}(t)=\#\{m:h_m=t,\ \omega(m)=3,\ s_m\ge1\}), we have (N_{3,+}(3^b)\ge1) for (b\ge6) and (N_{3,+}(5\cdot3^b)\ge1) for (b\ge4). The first explicit mixed and pure witnesses are
 \[
 (n,q_n,t,K_{m_n})=(45,1912681,405,42504),\qquad
 (81,13121,729,162);
