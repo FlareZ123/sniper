@@ -141,3 +141,32 @@ a-inom{s}{2}le s-inom{s}{2}=rac{s(3-s)}2le0.
 In every case the rank increase is at least the increase (a-inom{s}{2}) in (k-I-T). Induction proves the bound, including repeated columns and arbitrary support sizes.
 
 This proves the exact inequality needed for the mesoscopic route: on the event (max_y d(y)le2), every non-singleton support has size two and (T=T_B). The rank conclusion then reduces to controlling isolated active cores (I) and the two-star budget (T_B); the lemma itself makes no claim that either is small. A standard-library exact regression exhausts every simple hypergraph on up to four vertices and checks 40,000 seeded multihypergraphs on 8 and 16 vertices, in addition to the induction-step inequalities for all support sizes through 64. Source: `sims/rank_defect8.py`; push-triggered CI is configured on `ci/agent8`.
+
+
+## Private-incidence bridge: eliminate the isolated-row variable (Agent 8)
+
+The same incidence family gives a useful consequence that trades the unknown isolated-row count for total incidence. Write
+[
+L=sum_y |S_y|,qquad P=|{y:|S_y|=1}|,
+]
+and suppose every core is the unique owner of at most (J) residual rows (the private-row occupancy cutoff). For every (sge2), (sle2inom{s}{2}), hence the total incidences on multi-touch rows are at most (2T). Therefore
+[
+P=L-sum_{|S_y|ge2}|S_y|ge L-2T.
+]
+Every private row belongs to a nonisolated core, and at most (J) private rows belong to each core, so
+[
+k-Ige P/Jge (L-2T)/J.
+]
+Combining with the proved rank-defect inequality gives the explicit bound
+[
+oxed{operatorname{rank}_{mathbb F_2}(M)
+ge rac LJ-left(1+rac2Jight)T.}
+]
+In particular, if (Lgealpha k) and (Tle	au k), then
+[
+operatorname{rank}(M)ge
+left(rac{alpha}{J}-left(1+rac2Jight)	auight)k.
+]
+The right side is useful whenever its coefficient is positive. If overfull cores are discarded first, apply the same statement to the incidence matrix restricted to the retained cores and recompute (L,T,P) there; no monotonicity of the restricted L or T is being assumed.
+
+This isolates the remaining mathematical issue sharply: after the private-row cutoff and two-star bound, it is enough to prove a linear lower bound for the **number of core/residual incidences** (L) on the retained light system. The inequality does not manufacture that lower bound from the row-degree upper bounds alone. The regression script sims/rank_defect8.py checks this corollary as well as the original rank bound.
