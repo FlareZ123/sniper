@@ -77,3 +77,6 @@ theorem witness23_nondegenerate : nondegenerate vertices23 = true := by decide
 theorem witness22_distinct_supports : supportsDistinct vertices22 = true := by decide
 theorem witness23_distinct_supports : supportsDistinct vertices23 = true := by decide
 theorem witness23_vertices_in_box : vertices23.all inGridBox = true := by decide
+
+theorem witness22_has_22_links : (consecutivePairs vertices22).length = 22 := by decide
+theorem witness23_has_23_links : (consecutivePairs vertices23).length = 23 := by decide
