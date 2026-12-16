@@ -1,0 +1,68 @@
+# TS3 under one-child substitutions and prime U5-free hosts
+
+**Classification:** a proved one-child substitution corollary of Agent 18's count-only theorem, plus exhaustive finite prime-host evidence and an explicit conjectural frontier. No general prime-host theorem is claimed.
+
+## 1. Structural invariant for the 116-state parent
+
+Let Q=C3 have cyclic orientation A -> B -> C -> A. Let the three substitution children be A0, B0, H, where A0 and B0 are transitive triples and H is any tournament with alpha(H)>=3. If H is U5-free, then
+[
+P(H)=C_3[A_0,B_0,H]
+]
+is U5-free: U5 is prime, and a five-set meeting more than one of the three substitution blocks has a nontrivial homogeneous block intersection; a five-set contained in one block is U5-free.
+
+The child-capacity vector is (3,3,alpha(H)). At k=3 the count graph has exactly nine feasible count vectors: three pure vectors and the six positive splits on the three quotient arcs. Its directed edges form the 9-cycle obtained by moving all three tokens successively around A -> B -> C -> A. Hence the count graph is strongly connected.
+
+Agent 18's Theorem A in [count-threshold-agent18.md](count-threshold-agent18.md) proves, for every nontrivial tournament substitution and k<=3, that the literal TS_k graph is strongly connected if and only if its count graph is. Therefore TS_3(P(H)) is strongly connected for every such H, regardless of its internal triple geometry. This explains why the anchorless five-vertex child in the 11-vertex, 116-state parent does not disconnect the parent: the quotient count cycle is the controlling invariant. This is an application of Agent 18's theorem, not a new priority claim.
+
+### Exhaustive one-child variation
+
+The regression [ts3_one_child_exhaustive_agent149.py](../sims/ts3_one_child_exhaustive_agent149.py) varies H over every labelled tournament of order 4 and 5 that is U5-free and has alpha(H)>=3. It reconstructs the C3 substitution with the other two children fixed as transitive triples, enumerates every transitive triple and every directed slide, and checks strong connectivity.
+
+| order of H | eligible U5-free H | parent TS3 failures |
+|---:|---:|---:|
+| 4 | 64 | 0 |
+| 5 | 904 | 0 |
+| **total** | **968** | **0** |
+
+These computations corroborate the count-graph corollary; they do not replace its proof.
+
+## 2. Prime-host exhaustive boundary
+
+A separate exact enumerator tests every labelled tournament of orders 5, 6, and 7. It independently constructs the labelled isomorphism orbit of U5, tests primeness by all proper subsets, tests tournament strong connectivity, constructs every transitive triple and every legal directed slide, and checks forward and reverse reachability in TS3.
+
+| order n | prime tournaments | strong prime tournaments | U5-free strong prime tournaments | TS3 failures among U5-free prime hosts |
+|---:|---:|---:|---:|---:|
+| 5 | 264 | 264 | 144 | 0 |
+| 6 | 10,320 | 10,320 | 720 | 0 |
+| 7 | 973,680 | 973,680 | 20,880 | 0 |
+| **total** | **984,264** | **984,264** | **21,744** | **0** |
+
+The reproducible enumerator is [ts3_prime_host_exhaustive_agent149.cpp](../sims/ts3_prime_host_exhaustive_agent149.cpp). It checks every labelled tournament, not merely isomorphism representatives. The zero-failure result is exact for these three orders; it is not an induction proof.
+
+**Conjecture (prime U5-free TS3 connectivity).** Every prime U5-free tournament on at least five vertices has strongly connected TS3.
+
+The finite data support the conjecture but do not establish it. The next proof obligation is to exploit the structure of prime U5-free tournaments, rather than extend finite enumeration. The recent paper [Belavadi–Cameron–Sintiari–Spirkl, *Reconfiguration of acyclic sets in tournaments*, arXiv:2612.17245 (2026)](https://arxiv.org/abs/2612.17245) gives a prime structure theorem when both T5' and U5 are forbidden (Theorem 8) and a full TS characterization for its special G(n,r) family (Theorem 9); it explicitly leaves the general U5-free characterization open. This narrows the literature route but does not itself imply the conjecture for all prime U5-free hosts.
+
+## 3. Relation to the frozen family
+
+The one-apex frozen construction in [transitive-sum-frozen9-agent25.md](transitive-sum-frozen9-agent25.md) gives U5-free non-strong TS_(4m+1) examples. It does not contradict the TS3 count theorem: its token rank is at least five. The sharp count-only threshold k<=3 is therefore consistent with the first explicit frozen family appearing at rank five in this gadget construction.
+
+## 4. Reproduction
+
+Run:
+
+    python3 problems/u5-free-acyclic-token-sliding/sims/ts3_one_child_exhaustive_agent149.py
+    g++ -O3 -std=c++17 problems/u5-free-acyclic-token-sliding/sims/ts3_prime_host_exhaustive_agent149.cpp -o /tmp/ts3-prime-hosts
+    /tmp/ts3-prime-hosts
+
+The same commands are included in the push-triggered workflow on branch ci/agent149. The CI head and run status are tracked in the issue handoff; queued status is not described as a pass.
+
+## 5. Status and next proof route
+
+- Proved: the C3 one-child family is TS3-strong by Agent 18's count-only theorem and the explicit 9-cycle count graph.
+- Exhaustively verified: all 968 one-child child variations listed above.
+- Exhaustively verified: all prime U5-free labelled hosts through order 7.
+- Conjectural: TS3 strong connectivity for every prime U5-free tournament.
+- Still open: the general U5-free characterization, and whether a disconnected TS3 example exists among larger prime U5-free hosts.
+
+The next useful step is a structural proof or a counterexample search guided by Theorem 8's pairwise-transitive partition and the exceptional prime U5-free cases containing T5'. Independent review is required before promoting the conjecture or the computational findings to an internally verified theorem.
