@@ -59,13 +59,15 @@ def check_cube_blocks_all_slopes(m0: Fraction, m1: Fraction, eps: Fraction):
     max_second_increment = 2 * eps
     assert min_first_increment - m1 == eps > 0
     assert 2 * m0 - max_second_increment >= Fraction(3, 2) * m0 > 0
-    # Grid check includes all eight vertices and a rational interior grid.
+    # Check a full rational 5-by-5-by-5 grid inside the support cube.
     for i in range(5):
         x0 = -eps + Fraction(i, 2) * eps
-        x1 = center1 - eps + Fraction(i, 2) * eps
-        x2 = -eps + Fraction(i, 2) * eps
-        assert x1 - x0 > m1
-        assert x2 - x0 < 2 * m0
+        for j in range(5):
+            x1 = center1 - eps + Fraction(j, 2) * eps
+            for k in range(5):
+                x2 = -eps + Fraction(k, 2) * eps
+                assert x1 - x0 > m1
+                assert x2 - x0 < 2 * m0
 
 
 def main():
