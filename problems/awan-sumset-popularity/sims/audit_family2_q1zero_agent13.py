@@ -37,4 +37,14 @@ for kval in range(1, 100):
     ]
     assert all(value < 0 for value in vals)
 
-print("PASS: both Family 2 Q1=0 quartic transformations and all line constants are exact")
+
+# Verify the centering identity used in the nonsquare lemma.
+A0, B0, lam, C0, s = sp.symbols("A0 B0 lam C0 s")
+shift = B0 * lam / (A0 + B0)
+binary = C0 * u**4 + A0 * t**4 + B0 * (t - lam * u) ** 4
+centered = sp.expand(binary.subs(t, s + shift * u))
+assert sp.factor(centered.coeff(s, 3)) == 0
+expected_su3 = 4 * A0 * B0 * (B0 - A0) * lam**3 / (A0 + B0) ** 2
+assert sp.factor(centered.coeff(s, 1) - expected_su3 * u**3) == 0
+
+print("PASS: quartic transformations, line constants, and nonsquare centering identity are exact")
