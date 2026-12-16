@@ -15,6 +15,7 @@ on:
       - problems/davenport-c6-rank5/sims/stabilizer_322_global.py
       - problems/davenport-c6-rank5/sims/GlobalOrbits322.lean
       - problems/davenport-c6-rank5/sims/pairfree_322_global_orbits152.py
+      - problems/davenport-c6-rank5/sims/pairfree_322_burnside152.py
       - problems/davenport-c6-rank5/im-results/quotient-322-agent152.md
       - problems/davenport-c6-rank5/im-results/six-projection-cofactor-normal-form-agent152.md
       - .github/workflows/agent152-davenport-six-cofactor.yml
@@ -42,6 +43,8 @@ jobs:
         run: python problems/davenport-c6-rank5/sims/stabilizer_322_global.py
       - name: Quotient all 50.9 million 3+2+2 candidates by the global C2^3 action
         run: python problems/davenport-c6-rank5/sims/pairfree_322_global_orbits152.py
+      - name: Independently verify the coupled C2^3 orbit count by Burnside
+        run: python problems/davenport-c6-rank5/sims/pairfree_322_burnside152.py
       - name: Install pinned Lean with elan
         shell: bash
         run: |
