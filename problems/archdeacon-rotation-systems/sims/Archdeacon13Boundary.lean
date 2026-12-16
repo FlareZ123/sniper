@@ -95,3 +95,54 @@ theorem order11_uniform_common_has_p90
     x0=90 ∨ x1=90 ∨ x2=90 ∨ x3=90 ∨ x4=90 ∨
     x5=90 ∨ x6=90 ∨ x7=90 ∨ x8=90 ∨ x9=90 := by
   omega
+
+
+/-- If a0 is a largest deletion count and a1 is second largest, the
+order-11 deletion sum forces a1>=147 (using the global order-10 cap 150). -/
+theorem order11_second_largest_parent_ge147
+    (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 : Nat)
+    (hsum : 1617 <= a0+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10)
+    (hcap : a0 <= 150)
+    (h01 : a1 <= a0)
+    (h02 : a2 <= a0) (h03 : a3 <= a0) (h04 : a4 <= a0)
+    (h05 : a5 <= a0) (h06 : a6 <= a0) (h07 : a7 <= a0)
+    (h08 : a8 <= a0) (h09 : a9 <= a0) (h010 : a10 <= a0)
+    (h12 : a2 <= a1) (h13 : a3 <= a1) (h14 : a4 <= a1)
+    (h15 : a5 <= a1) (h16 : a6 <= a1) (h17 : a7 <= a1)
+    (h18 : a8 <= a1) (h19 : a9 <= a1) (h110 : a10 <= a1)
+    : 147 <= a1 := by
+  omega
+
+/-- Complete arithmetic split for the two largest order-10 deletions:
+either all eleven equal 147, or the top two are >=148 and >=147. -/
+theorem order11_top_two_parent_split
+    (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 : Nat)
+    (hsum : 1617 <= a0+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10)
+    (hcap : a0 <= 150)
+    (h01 : a1 <= a0)
+    (h02 : a2 <= a0) (h03 : a3 <= a0) (h04 : a4 <= a0)
+    (h05 : a5 <= a0) (h06 : a6 <= a0) (h07 : a7 <= a0)
+    (h08 : a8 <= a0) (h09 : a9 <= a0) (h010 : a10 <= a0)
+    (h12 : a2 <= a1) (h13 : a3 <= a1) (h14 : a4 <= a1)
+    (h15 : a5 <= a1) (h16 : a6 <= a1) (h17 : a7 <= a1)
+    (h18 : a8 <= a1) (h19 : a9 <= a1) (h110 : a10 <= a1) :
+    (a0=147 ∧ a1=147 ∧ a2=147 ∧ a3=147 ∧ a4=147 ∧ a5=147 ∧
+      a6=147 ∧ a7=147 ∧ a8=147 ∧ a9=147 ∧ a10=147) ∨
+    (148 <= a0 ∧ 147 <= a1) := by
+  by_cases h : a0 <= 147
+  · have h1 : a1 <= 147 := by omega
+    have h2 : a2 <= 147 := by omega
+    have h3 : a3 <= 147 := by omega
+    have h4 : a4 <= 147 := by omega
+    have h5 : a5 <= 147 := by omega
+    have h6 : a6 <= 147 := by omega
+    have h7 : a7 <= 147 := by omega
+    have h8 : a8 <= 147 := by omega
+    have h9 : a9 <= 147 := by omega
+    have h10 : a10 <= 147 := by omega
+    have hExact := order11_uniform_deletions_exact147 a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 hsum h h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
+    exact Or.inl hExact
+  · have h148 : 148 <= a0 := by omega
+    have h147 : 147 <= a1 :=
+      order11_second_largest_parent_ge147 a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 hsum hcap h01 h02 h03 h04 h05 h06 h07 h08 h09 h010 h12 h13 h14 h15 h16 h17 h18 h19 h110
+    exact Or.inr ⟨h148,h147⟩
