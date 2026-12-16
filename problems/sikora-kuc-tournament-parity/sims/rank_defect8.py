@@ -144,7 +144,7 @@ def main():
     check_fixed_target_gap_obstruction()
     sparse_count = exhaustive_sparse_matrices()
     random_sparse_matrices(20000, 0xD1A8)
-    print(f"PASS: exhaustive={total}, tight={tight}, random=40000, induction-cases=87360, private-incidence bridge checked, fixed-target gap obstruction checked, sparse-matrix exhaustive={sparse_count}, random=20000")
+    print(f"PASS: exhaustive={total}, tight={tight}, random=40000, induction-cases=47840, private-incidence bridge checked, fixed-target gap obstruction checked, sparse-matrix exhaustive={sparse_count}, random=20000")
 
 
 if __name__ == "__main__":
