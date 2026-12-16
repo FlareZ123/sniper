@@ -156,6 +156,14 @@ Thus (p\equiv3\pmod8) makes (2) inert modulo (p), while the Frobenius value (2^t
 ]
 where (D) is the squarefree part of the Frobenius discriminant. This identifies the stable Legendre symbol as an actual modular-curve sector coordinate. An exploratory Sage script, `sims/level285_modular_symbol_trace_agent50.sage`, now computes the raw Hecke and Atkin-Lehner twisted traces modulo 16 for (t=45,135,405,1215). The push-filtered workflow `.github/workflows/agent50-level285-trace.yml` runs it on `ci/agent50`. These raw traces are not yet converted into CM sign-sector sums; the Eichler–Selberg and cusp corrections still need to be identified.
 
+### Uniform nonramification of the three level primes
+
+For every odd (t), every odd (u), and (Delta=u^2-4\cdot2^t), one has (3\nmid\Delta) and (5\nmid\Delta). Indeed, (2^t\equiv-1\pmod3), so (Delta\equiv u^2+1\not\equiv0\pmod3). Modulo 5, (2^t\in\{2,3\}) and (4\cdot2^t\in\{3,2\}), whereas an odd square is (0,1,) or (4), so equality is impossible.
+
+For (t=5\cdot3^b) with (b\ge2), (operatorname{ord}_{19}(2)=18) and (3^b\equiv9\pmod{18}), hence (2^t\equiv-1\pmod{19}). Therefore (Delta\equiv u^2+4\not\equiv0\pmod{19}), since (-1) is a nonsquare modulo 19. Thus every discriminant in the target (c=1) ray is coprime to (3\cdot5\cdot19). Its fundamental discriminant part has the same three Legendre signs, all in ({\pm1\}), because its conductor is also coprime to these primes.
+
+For an ordinary elliptic curve over (mathbb F_{2^t}) with Frobenius polynomial (X^2-uX+2^t), the discriminant modulo each (p\in\{3,5,19\}) is nonzero. Hence Frobenius has (1+\left(\frac{\Delta}{p}\right)) invariant lines on (E[p]): two in the split case and none in the inert case. For squarefree (d\mid285), the number of Frobenius-stable cyclic subgroups of order (d) is the product of these local factors. This gives a clean geometric encoding of the three sign coordinates along the whole target ray. It does not by itself recover the unweighted low-support counts: a trace on (X_0(d)) is a class-number-weighted statistic, and the exact conversion to the (N_r(t)) census remains an outstanding obligation.
+
 Independence and the required higher-modulus sector congruences still need proof; this construction alone does not extend the 16-sector theorem.
 
 ## What this does and does not resolve
