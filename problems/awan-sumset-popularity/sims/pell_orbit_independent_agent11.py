@@ -165,6 +165,12 @@ def check_inert_prime_pinning(limit=80):
     for (h, d), pairs in by_level.items():
         n = 384*d + 7
         inert_product = 1
+        gaussian_product = 1
+        for gp, ge in factor(12*d + 1).items():
+            if gp % 4 == 3:
+                assert ge % 2 == 0
+                gaussian_product *= gp ** (ge//2)
+        assert gcd(gaussian_product, inert_product) == 1
         prime_powers = []
         for p, exponent in factor(n).items():
             if p % 8 not in (3, 5):
@@ -196,6 +202,8 @@ def check_inert_prime_pinning(limit=80):
         assert all(r % 8 not in (3, 5) for r in factor(n // (inert_product*inert_product)))
         for a, b in pairs:
             u, v = 2*a + 5, 2*b + 5
+            assert (u*u - 5) % gaussian_product == 0
+            assert (v*v - 5) % gaussian_product == 0
             assert (u*v) % inert_product == 0
             found_partition = False
             for mask in range(1 << len(prime_powers)):
@@ -204,7 +212,7 @@ def check_inert_prime_pinning(limit=80):
                     if p == 5 or (mask >> i) & 1:
                         left *= q
                 right = inert_product // left
-                if u % left == 0 and v % right == 0 and (v*v - 5) % left == 0 and (u*u - 5) % right == 0:
+                if u % left == 0 and v % right == 0 and (v*v - 5) % (gaussian_product*left) == 0 and (u*u - 5) % (gaussian_product*right) == 0:
                     found_partition = True
                     break
             assert found_partition
