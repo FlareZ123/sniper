@@ -1,6 +1,6 @@
 # Product-valued incidence equations for the two fractional profiles
 
-**Status: exact algebraic reduction; not a Davenport exclusion.** This note replaces the provisional scalar-factor discussion in the earlier incidence note with the actual five-position-fibre factors. The two candidate profile families still require additional mathematical input to exclude their exceptional projection loci.
+**Status: exact exceptional-fibre factor calculation and conditional scalar-system reduction; not a Davenport exclusion.** This note sharpens the provisional scalar-factor discussion in the earlier incidence note. It identifies the actual five-position-fibre elementary symmetric factors, but the H-only remainder can still depend on both the profile and the character. The two candidate profile families therefore remain open.
 
 ## Actual-position factors
 
