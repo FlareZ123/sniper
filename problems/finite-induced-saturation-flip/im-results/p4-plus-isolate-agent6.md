@@ -47,6 +47,12 @@ If no vertex outside \(M\) is anticomplete to \(M\), then a copy \(H'\) cannot m
 
 This is a useful reduction, not yet a nonexistence proof: it remains to exclude prime co-gem-free graphs satisfying the full toggle conditions. In particular, do not assume that all prime \((P_4+P_1)\)-free graphs have bounded order without proving or sourcing that claim.
 
+## Complement reformulation: gem-free graphs are locally P4-free
+
+The complement of \(P_4\dot\cup K_1\) is the **gem**, namely a \(P_4\) plus a universal vertex, because \(P_4\) is self-complementary. Induced saturation is invariant under graph complementation, so the target is equivalent to asking whether every finite gem-free graph has a flexible pair.
+
+A graph is gem-free exactly when every open neighborhood \(G[N(v)]\) is \(P_4\)-free: a gem is precisely a vertex that is universal to an induced \(P_4\) in its neighborhood. Thus the unresolved case can also be studied as a locally \(P_4\)-free graph. Martin–Smith guarantees a flexible pair inside each individual neighborhood, but it does not by itself guarantee one pair that remains flexible in the whole graph; controlling the other common neighbors of that pair is the missing step.
+
 ## General isolate-extension lemma
 
 The module argument above generalizes. Let \(F\) be a connected prime graph with at least four vertices and no finite \(F\)-induced-saturated graph, and put \(H=F\dot\cup K_1\). Then the only proper nontrivial module of \(H\) is \(F\): a module contained properly in \(F\) would be a nontrivial module of \(F\), while a module containing the isolated vertex and a nonempty proper subset of \(F\) would force that subset to have no edges to its complement, contradicting connectedness of \(F\). Consequently the same proof shows that any minimum-order finite \(H\)-induced-saturated host must be prime. This is a reusable reduction for any such base graph \(F\); it does not by itself prove that \(H\) has no finite host.
