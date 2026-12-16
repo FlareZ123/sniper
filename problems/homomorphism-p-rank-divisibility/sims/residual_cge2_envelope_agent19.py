@@ -96,6 +96,12 @@ if __name__ == "__main__":
     for a in range(201):
         for b in range(201):
             assert M2(a) + M2(b) <= M2(a + b), ("M2 superadditivity", a, b)
+    for a in range(101):
+        for b in range(101):
+            assert M3(a) + M3(b) <= M3(a + b), ("M3 superadditivity", a, b)
+    for degree in range(3, 9):
+        for n in range(501):
+            assert macaulay_raise(n, degree) <= M3(n), ("Md<=M3", degree, n)
     for u in range(8, 201):
         n = 2 * u + 6
         m = 0
