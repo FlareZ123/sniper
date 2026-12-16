@@ -6,6 +6,7 @@ on:
     paths:
       - 'problems/ripa-cubic-covering-trail/sims/audit_external_witnesses.py'
       - 'problems/ripa-cubic-covering-trail/sims/audit_transition_graph.cpp'
+      - 'problems/ripa-cubic-covering-trail/sims/WitnessAudit.lean'
       - '.github/workflows/agent8-ripa-external-witness-audit.yml'
 permissions:
   contents: read
@@ -22,3 +23,13 @@ jobs:
         run: g++ -O3 -std=c++17 -Wall -Wextra problems/ripa-cubic-covering-trail/sims/audit_transition_graph.cpp -o /tmp/audit_transition_graph
       - name: Reconstruct the 54,624 admissible directed transitions
         run: /tmp/audit_transition_graph
+
+  lean-witnesses:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: 'v4.36.0-rc2'
+      - name: Kernel-check exact witness coverage
+        run: lean problems/ripa-cubic-covering-trail/sims/WitnessAudit.lean
