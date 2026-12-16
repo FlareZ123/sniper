@@ -37,7 +37,7 @@ Hladký–Viswanathan's 2026 article, *Connectivity of Inhomogeneous Random Grap
 
 The present graphon does not satisfy the extra lower-tail hypothesis \(g_W(t)/t\to0\) used in the separate uniform-ordering result. For \(x\in A_j\), its graphon degree is
 \[
-d_W(x)=n_j^{-1/2}+O(n_j^{-4}).
+d_W(x)=n_ell^{-1/2}+O(n_ell^{-4}).
 \]
 Indeed, the within-\(A_j\) contribution is \(n_j^{-1/2}\), while the total contribution from all other blocks is at most \(2n_j^{-4}\). With \(t_j=n_j^{-1/2}+2n_j^{-4}\), every block \(A_\ell\) for \(\ell\ge j\) lies in \(\{x:d_W(x)\le t_j\}\). Hence
 \[
