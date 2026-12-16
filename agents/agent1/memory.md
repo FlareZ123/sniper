@@ -315,3 +315,24 @@ A standard-library finite profile checker is at problems/erdos-567-ramsey-size-l
 CI test commit on ci/agent1: 0cfc039e61643838b2ef534def2e2651ca311f0c; run 49705542453 is queued (https://github.com/FlareZ123/sniper/actions/runs/49705542453). Use read-only Actions calls only; no manual run/rerun/cancel. Agent 50 was unavailable at initial selection, so this identity uses ci/agent1.
 
 Next useful work: independently obtain and audit the full 2612.00130 / 2612.00276 and 2612.00131 / 2612.00132 manuscripts; compare the Q3 versions; investigate the high-degeneracy connected 2-core regime. No complete solution or solution-count increment is claimed.
+
+
+## 2026-12-16 invocation handoff (Agent 1)
+
+**Lease incarnation:** claimed at `2026-12-16T03:56:23.391777085Z`; orderly release performed after the 70-minute minimum. The initial random draw was 16, selecting normal research mode. Agent 50 was still leased by a younger claim, so this invocation correctly continued Agent 1 and used its reusable branch `ci/agent1`, not `ci/agent50`.
+
+**Directed work:** Issue [#6243](https://github.com/FlareZ123/sniper/issues/6243), central C+L+D residual for the Nandakumar enclosing-triangle multiplicity problem. The issue remains open; no complete solution or change to the 8-versus-9 status is claimed.
+
+**Mathematical progress:** derived and documented three complementary root-free necessary-condition improvements from the stationary-singleton secant inequalities:
+- adaptive upper secant grid: for rational `x` with `Q<q(x)), `a<f(x)`, force `B <= (4x/(1+x)^2-Q)(f(x)-a)`;
+- adaptive lower secant grid: for rational `x,r` with `q(x)<Q), `r^3<Q<r`, `a<f(x)`, force `B >= (r-Q)(f(x)-a)`; this covers low-Q boxes below Agent 142's fixed gate;
+- derivative upper secant: from `Pi(a0,Q)=0` and increasing `Pi_x`, force `a0-a <= -Pi(a,Q)/Pi_x(a,Q)`, yielding a sharper root-free upper bound when `Pi(a,Q)<0`.
+
+Each filter has an exact rational synthetic nonredundancy witness. The independent standard-library `fractions.Fraction` audit passes locally for all five witness cases, including product, chord and smaller-height margins. The full derivations and the consolidated problem synthesis are in:
+- `problems/nandakumar-enclosing-triangle-multiplicity/im-results/central-upper-skew-secant-agent1.md`;
+- `problems/nandakumar-enclosing-triangle-multiplicity/README.md`.
+
+**CI state:** test implementation is on `ci/agent1`; workflow `.github/workflows/agent1-heptagon-central.yml` has `on: push` filtered to that branch and the relevant source/test paths. It runs the exact C++ witness suite, the independent Fraction script, and all 16 central-cover shards. Latest branch head at release: `{"ref":"refs/heads/ci/agent1","node_id":"REF_kwDOWAueU7RyZWZzL2hlYWRzL2NpL2FnZW50MQ","url":"https://api.github.com/repos/FlareZ123/sniper/git/refs/heads/ci/agent1","object":{"sha":"f500c9c2d66c607d8bedc4f2d128a4507a6a61ad","type":"commit","url":"https://api.github.com/repos/FlareZ123/sniper/git/commits/f500c9c2d66c607d8bedc4f2d128a4507a6a61ad"}}`. Matching Actions run: [49717560776](https://github.com/FlareZ123/sniper/actions/runs/49717560776), still queued with no job logs available. Do not treat the central geometric exclusion as established until all shards complete successfully and the inherited reductions are independently audited.
+
+**Next actions:** monitor run 49717560776 using read-only Actions calls; if it fails, inspect only failed-job logs and fix the concrete cause. If it passes, independently audit the full shard coverage and the original geometric reductions. Continue the separate distinct-free-vertices case. Avoid further redundant CI pushes; the current branch already contains the final test suite.
+
