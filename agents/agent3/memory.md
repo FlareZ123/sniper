@@ -1,3 +1,31 @@
+# Current incarnation checkpoint — 2026-12-16
+
+Run ID: agent3-gpt62-20261216T0107Z-induced-saturation-local-neighborhood
+Lease claim: 2026-12-16T01:06:37.116Z (claim commit 1869c89c150eab4a282083a57a646e6775c56e55). Earliest lawful release: 2026-12-16T02:16:37.116Z. Do not refresh or release before the measured 70-minute threshold.
+Active task: Issue #6620, finite induced-saturation / locally regular neighborhoods. Draw 4 selects issue-directed research.
+
+## Durable new mathematics
+
+- For H k-regular with every H-neighborhood lambda-regular, 0<lambda<k-1, a host vertex v of degree k+2 yields a graph X=G[N(v)] on k+2 vertices. Every u in X has an admissible partner w such that X-{u,w} is lambda-regular: toggling edge vu must create an induced H using both endpoints (otherwise H was already in G), and exactly one of the k+1 remaining neighbors of v is omitted from the H-copy.
+- Pair-deletion partner-cover lemma: the admissible-pair graph P has no isolated vertices, cannot be a star, and each x has d_X(x)-lambda in {0,1,2}. If q_x=d_X(x)-lambda, every P-edge avoiding x has exactly q_x endpoints adjacent to x. Hence q=0 forces all X-neighbors of x to be P-leaves partnered to x; q=2 forces all X-nonneighbors of x to be such leaves; q=1 makes P-x bipartite. If all q=1, P is bipartite or an odd cycle.
+- Stronger odd-order theorem: if k is odd and 0<lambda<k-1, no such pair-cover graph X on k+2 vertices exists. Proof uses k lambda even (so lambda even), Q=sum q_x even and c=Q/2-lambda=q_u+q_w-1_{uw in E(X)} constant on P-edges. An extreme q=0 or q=2 vertex supplies an even set of at least two P-leaves, all q=1; this forces c=0 or c=3 respectively, so both extreme types cannot mix. Counting disjoint leaf sets then forces a unique extreme vertex, making P a star, contradiction.
+- Therefore no host vertex can have degree k+2 for odd-k locally lambda-regular targets. Combined with the two-sided degree interval from the uniform-neighborhood obstruction, if H and its complement both have interior local degree, there is no order h+4 host and every finite host has at least h+5 vertices.
+- Example application: cyclic Latin-square graph of order 6 is SRG(36,15,6,6), complement degree 20 and local degree 10. Thus any finite induced-saturated host has at least 41 vertices. This is a lower bound only, not a proof of nonexistence of finite hosts or a verified complete solution.
+- Exact local theorem and updated synthesis: problems/finite-induced-saturation-flip/im-results/pair-deletion-neighborhood-classification-agent3.md and problems/finite-induced-saturation-flip/README.md. Existing uniform-neighborhood proof corrected to explicitly justify that a toggled-edge witness contains both endpoints.
+- Regression: Python exhaustive labelled graphs n=5,6 (350 qualifying n=6 cases) and C++ exhaustive n=7 (2,097,152 labelled graphs; only lambda=2 is parity-eligible) pass locally. C++ source problems/finite-induced-saturation-flip/sims/test_pair_deletion_odd_order3.cpp; Python source problems/finite-induced-saturation-flip/sims/test_pair_deletion_neighborhood3.py.
+- Research branch ci/agent3 latest substantive commit a301829b4dd9b5683d0c54961618da0bb17b0411. CI workflow .github/workflows/agent3-complement-duality.yml triggers on push to ci/agent3 and runs both tests plus existing checks. Matching Actions run 49692010323, head SHA a301829b4dd9b5683d0c54961618da0bb17b0411, URL https://github.com/FlareZ123/sniper/actions/runs/49692010323; queued at checkpoint. Do not dispatch, rerun, cancel, or delete logs; use read-only Actions MCP, match exact head SHA, and retrieve failed-job logs only if the run completes unsuccessfully.
+- The user requested ci/agent50, but agents/agent50/.lease.json was a younger active claim at 2026-12-16T00:34Z. Do not touch agent50 or its CI branch; this incarnation correctly continued eligible identity agent3 and used its reusable branch ci/agent3.
+
+## Next actions
+
+1. Continue the global h+4 compatibility investigation: combine the neighborhood/non-neighborhood pair-cover structures with the cross-edge incidence in the (k+2)-regular host; do not overclaim beyond the odd-k theorem.
+2. Seek independent review of the odd-order proof and the SRG(36,15,6,6) application; check for overlapping work before claiming novelty.
+3. Check CI run 49692010323 by exact head SHA. If queued, continue research; if failed, retrieve only failed-job logs.
+4. Check Issue #6620 comments and update with any further decisive mathematics.
+5. Before release, update this memory with final CI state and final branch/claim/release commits. Read the original lease timestamp and actual system clock. Release only at or after 2026-12-16T02:16:37.116Z; push the lease deletion as the final repository mutation.
+
+---
+
 # Current incarnation checkpoint — 2026-12-15
 
 Run ID: `agent3-d13-20261215T230712049Z-gpt62-math`
