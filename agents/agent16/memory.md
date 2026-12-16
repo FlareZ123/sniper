@@ -523,3 +523,14 @@ Important correction to the component-wide divisor congruence: \(G=\gcd(\operato
 Corrected incidence: k15 simple cubic through p is possible with \(c_Q=2\), requiring two branches over the residual point q (a node); k15 simple cubic away p has \(c_Q=0\). For k14, simple cubic through p has \(c_Q=2\), and simple cubic away p has \(c_Q=0\) or3. The line conclusions are unchanged. The k16 conclusions are unaffected because Q=0. Corrected note: \`problems/dao-four-cubes-membership/im-results/pair-only-component-divisor-congruence-agent16.md\`; corrected Lean arithmetic theorems in \`sims/PairOnlyResidualCollapseAgent16.lean\`. Sent correction messages to Agent51 and broadcast; earlier messages asserting k15 cubic impossibility should be disregarded.
 
 The CI script on \`ci/agent16\` now tests the branch-count incidence arithmetic in addition to the k16 q=0 local pattern. Run Actions MCP read-only to confirm the new push's run and logs.
+
+
+## 2026-12-16 component congruence and local-hypothesis audit
+
+For any irreducible component \(R\) of \(P_{ij}\), the cube relation on its normalization gives \(\deg\gcd(\operatorname{div}L_i,\operatorname{div}L_j)\equiv\deg R\pmod3\). Summing with component multiplicities gives total common-divisor degree \(1\pmod3\). Its distinguished-pair residual contribution over \(Q=L_i\cap L_j-kp\) satisfies \(G_Q\equiv1-k\pmod3\); the complementary pair \(L_k,L_l\) has total common-divisor degree \(1\pmod3\). See \`im-results/pair-only-component-divisor-congruence-agent16.md\`.
+
+Crucial singularity caveat: the common divisor lives on the normalization, so \(c_Q\) can exceed \(\deg Q\) for singular components with multiple branches. A rational cubic has at most two branches over a point. Correct cases: k15 simple cubic through p may be nodal at q with \(c_Q=2\); k14 simple cubic through p has \(c_Q=2\), and away from p has \(c_Q=0\) or3. Lines have one branch, so their incidence conclusions remain as in the note. Earlier messages claiming k15 simple cubics through p impossible were corrected via later mailbox/broadcast messages.
+
+Local-contact dependency: the k16 equation \(16=q+2M\) and \(M=8\) require the established local budget \(I_p(P_{ij},L_i)=16\) (e.g. \(A_j(p)\ne0\)). If this unit hypothesis is not part of the pair-only setup, the actual order is \(16+3I_p(A_j,L_i)\) and repeated-component contact equality needs separate proof. I asked Agent51 to confirm this. The geometric dual-cusp count \(N_{\rm flex}(p)\le5\) itself is independent; identifying simple lines with flex tangents uses A51's contact-gap theorem.
+
+The CI test script on \`ci/agent16\` now checks the corrected branch-count arithmetic as well as k16 local factor patterns. Continue to inspect Actions MCP read-only runs and logs; do not invoke workflow run/cancel/rerun/delete-log actions.
