@@ -84,7 +84,38 @@ def check_convolution(n, z):
     assert lhs == rhs, (n, z, lhs, rhs)
 
 
+def legendre(a, p):
+    a %= p
+    if a == 0:
+        return 0
+    return 1 if pow(a, (p - 1) // 2, p) == 1 else -1
+
+
+def invariant_line_count(t, u, p):
+    q = pow(2, t, p)
+    return sum(1 for y in range(p) if (q * y * y + u * y + 1) % p == 0)
+
+
+def check_local_isogeny_dictionary():
+    for t in range(1, 32, 2):
+        for u in range(1, 100, 2):
+            delta = u * u - 4 * (1 << t)
+            for p in (3, 5):
+                assert delta % p != 0, (t, u, p, delta)
+                expected = 1 + legendre(delta, p)
+                actual = invariant_line_count(t, u, p)
+                assert actual == expected, (t, u, p, actual, expected)
+    for t in (45, 135, 405, 1215):
+        for u in range(1, 200, 2):
+            delta = u * u - 4 * (1 << t)
+            assert delta % 19 != 0, (t, u, delta)
+            expected = 1 + legendre(delta, 19)
+            actual = invariant_line_count(t, u, 19)
+            assert actual == expected, (t, u, 19, actual, expected)
+
+
 def main():
+    check_local_isogeny_dictionary()
     checked = 0
     for n in range(7, 100_008, 8):
         factors = factorization(n)
