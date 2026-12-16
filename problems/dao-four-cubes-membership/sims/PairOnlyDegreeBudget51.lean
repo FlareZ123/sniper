@@ -50,4 +50,24 @@ theorem each_partition_repeat_16 (sigma d h2 : Nat)
     (hsigma : sigma <= 17) (hdegree : 25 + h2 = sigma + 2 * d) :
     4 <= d := by omega
 
+theorem cubic_count_15_bound (n3 : Nat)
+    (hdegree : 15 + 2 * n3 <= 19) : n3 <= 2 := by omega
+
+theorem cubic_count_16_bound (n3 : Nat)
+    (hdegree : 16 + 2 * n3 <= 17) : n3 = 0 := by omega
+
+theorem two_cubic_parity_conflict (d : Nat)
+    (hdegree : 25 = 12 + 2 * d) : False := by omega
+
+theorem line_count_15 (n1 n3 : Nat)
+    (hcontact : 15 = n1 + n3) (hcubics : n3 <= 1) :
+    14 <= n1 := by omega
+
+theorem line_count_16 (n1 n3 : Nat)
+    (hcontact : 16 = n1 + n3) (hcubics : n3 = 0) :
+    n1 = 16 := by omega
+
+theorem flex_count_conflict (n1 : Nat)
+    (hneeded : 14 <= n1) (hflex : n1 <= 12) : False := by omega
+
 end PairOnlyDegreeBudget51
