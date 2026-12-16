@@ -152,7 +152,10 @@ int pair_component_bound(W comp,int starts,int q,int cap){
   auto it=cache.find(key);if(it!=cache.end())return it->second;
   W both=block_masks[bi]&~(W(1)<<a)&~(W(1)<<b);
   int value=std::min({(int)blocks[bi].size()-2,
-    2*match_bound(block_masks[bi],q)-1,2*match_bound(both,q)+1});
+    2*match_bound(block_masks[bi],q)-1,
+    2*match_bound(block_masks[bi]&~(W(1)<<a),q),
+    2*match_bound(block_masks[bi]&~(W(1)<<b),q),
+    2*match_bound(both,q)+1});
   cache.emplace(key,value);return value;
  };
  auto walk=[&](auto&&self,int node,int parent,int entry)->int{

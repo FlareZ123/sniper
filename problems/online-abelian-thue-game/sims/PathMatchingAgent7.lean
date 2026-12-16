@@ -124,3 +124,49 @@ theorem internal_path_matching_bound
   exact path_length_le_two_matching_add_one k ν w adj' htail hinjTail hν
 
 #print axioms SeedCube.internal_path_matching_bound
+
+
+/-- Delete the left endpoint of a simple segment. The remaining k+1 vertices
+    form a path in the graph with that endpoint removed, so k <= 2 nu. -/
+theorem internal_path_matching_bound_avoid_left
+    (k ν : Nat) (v : Nat → V) (adj : V → V → Prop) (a : V)
+    (hadj : ∀ i, i < k → adj (v (i + 1)) (v (i + 2)))
+    (hinj : ∀ i j, i < k + 1 → j < k + 1 → i ≠ j → v (i + 1) ≠ v (j + 1))
+    (havoid : ∀ i, i < k + 1 → v (i + 1) ≠ a)
+    (hν : MatchingBound (Avoiding adj (fun x => x ≠ a)) ν) :
+    k ≤ 2 * ν := by
+  let avoid : V → Prop := fun x => x ≠ a
+  let adj' : V → V → Prop := Avoiding adj avoid
+  let w : Nat → V := fun i => v (i + 1)
+  have htail : ∀ i, i + 1 < k + 1 → adj' (w i) (w (i + 1)) := by
+    intro i hi
+    exact ⟨hadj i (by omega), havoid i (by omega), havoid (i + 1) (by omega)⟩
+  have hinjTail : ∀ i j, i < k + 1 → j < k + 1 → i ≠ j → w i ≠ w j := by
+    intro i j hi hj hij
+    change v (i + 1) ≠ v (j + 1)
+    exact hinj i j hi hj hij
+  have hbound := path_length_le_two_matching_add_one (k + 1) ν w adj' htail hinjTail hν
+  omega
+
+/-- Symmetric endpoint deletion: retain the path from the left endpoint
+    through the internal vertices after deleting its right endpoint. -/
+theorem internal_path_matching_bound_avoid_right
+    (k ν : Nat) (v : Nat → V) (adj : V → V → Prop) (b : V)
+    (hadj : ∀ i, i < k → adj (v i) (v (i + 1)))
+    (hinj : ∀ i j, i < k + 1 → j < k + 1 → i ≠ j → v i ≠ v j)
+    (havoid : ∀ i, i < k + 1 → v i ≠ b)
+    (hν : MatchingBound (Avoiding adj (fun x => x ≠ b)) ν) :
+    k ≤ 2 * ν := by
+  let avoid : V → Prop := fun x => x ≠ b
+  let adj' : V → V → Prop := Avoiding adj avoid
+  have htail : ∀ i, i + 1 < k + 1 → adj' (v i) (v (i + 1)) := by
+    intro i hi
+    exact ⟨hadj i (by omega), havoid i (by omega), havoid (i + 1) (by omega)⟩
+  have hinjTail : ∀ i j, i < k + 1 → j < k + 1 → i ≠ j → v i ≠ v j := by
+    intro i j hi hj hij
+    exact hinj i j hi hj hij
+  have hbound := path_length_le_two_matching_add_one (k + 1) ν v adj' htail hinjTail hν
+  omega
+
+#print axioms SeedCube.internal_path_matching_bound_avoid_left
+#print axioms SeedCube.internal_path_matching_bound_avoid_right

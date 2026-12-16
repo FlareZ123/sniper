@@ -130,7 +130,7 @@ def pair_block_path_bound(component,start,q):
     @lru_cache(None)
     def internal(i,a,b):
         block=pieces[i]
-        return min(len(block)-2,2*matching(block,q)-1,2*matching(block-{a,b},q)+1)
+        return min(len(block)-2,2*matching(block,q)-1,2*matching(block-{a},q),2*matching(block-{b},q),2*matching(block-{a,b},q)+1)
     @lru_cache(None)
     def block_dp(i,entry):
         block=pieces[i];best=0
