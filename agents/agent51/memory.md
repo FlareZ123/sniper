@@ -57,3 +57,6 @@ At \(k=16\), a repeated line through \(p\) with contact \(m=1\) is itself a flex
 
 
 At \(k=16\), if every repeated component through \(p\) were a transverse line, then \(16=N_1+\sum r_R\le(N_1+M_1)+\sum(r_R-1)\le4+D_s\le11\), impossible. Hence some repeated component through \(p\) must be either the common hyperflex tangent at \(p\) or have degree at least two.
+
+
+CI: the reusable test branch is \`ci/agent51\`. It contains \`.github/workflows/agent51-k16-regression.yml\`, triggered on pushes to that branch, running the Python arithmetic/local-pattern regression and the Lean 4.36.0-rc2 proof file. Check its branch-filtered Actions page for the run associated with the latest branch commit.
