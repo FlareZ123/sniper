@@ -84,6 +84,65 @@ theorem pivot_update_sat {input : List Row} {r p : Row} {a : F}
       (∀ q ∈ input ++ [pivotUpdate r p a], sat n q x) :=
   row_equivalent_sat (pivot_update_row_equivalent input r p a hp)
 
+/-- Decode the 64 packed lanes as the 40 coefficients, affine RHS, and
+    23 unused zero lanes of a scalar row. -/
+def rowCoeff (r : Row) (i : Fin 64) : F :=
+  if h : i.val < 40 then r.lhs i.val
+  else if h40 : i.val = 40 then r.rhs else 0
+
+def Represents (x : Packed) (r : Row) : Prop :=
+  ∀ i : Fin 64, lane x i = TwoBasis79.bits (rowCoeff r i)
+
+theorem rowCoeff_plus (r s : Row) (i : Fin 64) :
+    rowCoeff (plus r s) i = rowCoeff r i + rowCoeff s i := by
+  by_cases h : i.val < 40
+  · simp [rowCoeff, h, plus]
+  · by_cases h40 : i.val = 40
+    · simp [rowCoeff, h, h40, plus]
+    · simp [rowCoeff, h, h40, plus]
+
+theorem row_mul_zero5 : ∀ a : F, a * 0 = 0 := by decide
+
+theorem rowCoeff_scale (k : F) (r : Row) (i : Fin 64) :
+    rowCoeff (scale k r) i = k * rowCoeff r i := by
+  by_cases h : i.val < 40
+  · simp [rowCoeff, h, scale]
+  · by_cases h40 : i.val = 40
+    · simp [rowCoeff, h, h40, scale]
+    · simp [rowCoeff, h, h40, scale, row_mul_zero5]
+
+/-- Packed addition represents scalar row addition at every lane. -/
+theorem represents_padd {x y : Packed} {r s : Row}
+    (hx : Represents x r) (hy : Represents y s) :
+    Represents (padd x y) (plus r s) := by
+  intro i
+  rw [BitSliced79.lane_padd, hx i, hy i, TwoBasis79.plane_add_exact,
+      rowCoeff_plus]
+
+/-- Packed scalar multiplication represents scalar row scaling at every lane. -/
+theorem represents_pscale {x : Packed} {r : Row}
+    (hx : Represents x r) (k : F) :
+    Represents (pscale x k) (scale k r) := by
+  intro i
+  rw [BitSliced79.lane_pscale, hx i, TwoBasis79.plane_scale_exact,
+      rowCoeff_scale]
+
+/-- The packed FastLin update is exactly the corresponding scalar row update. -/
+theorem represents_pivot_update {x y : Packed} {r p : Row}
+    (hx : Represents x r) (hy : Represents y p) (a : F) :
+    Represents (padd x (pscale y (-a))) (pivotUpdate r p a) :=
+  represents_padd hx (represents_pscale hy (-a))
+
+/-- One packed pivot update simultaneously preserves the scalar affine
+    solution set and represents the exact scalar row after the update. -/
+theorem packed_update_sound {input : List Row} {x y : Packed}
+    {r p : Row} {a : F} (hx : Represents x r) (hy : Represents y p)
+    (hp : Derived input p) {n : Nat} {v : Vec} :
+    Represents (padd x (pscale y (-a))) (pivotUpdate r p a) ∧
+      ((∀ q ∈ input ++ [r], sat n q v) ↔
+       (∀ q ∈ input ++ [pivotUpdate r p a], sat n q v)) :=
+  ⟨represents_pivot_update hx hy a, pivot_update_sat hp⟩
+
 /-- A single FastLin pivot update is exactly a scalar F5 row cancellation
     at the selected bit-plane lane. -/
 theorem lane_pivot_cancel (x y : Packed) (i : Fin 64) (a : F)
