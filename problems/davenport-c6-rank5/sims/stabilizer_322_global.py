@@ -105,11 +105,14 @@ def compose_local(f, g):
     return ((a + ap + b*cp) % 2, (b + bp) % 2,
             (c + cp) % 2, (t + tp) % 2)
 
-for hs in actual:
-    assert all(compose_local(hs[i], hs[i]) == (0, 0, 0, 0)
-               for i in range(3))
-    assert all(compose_local(hs[i], hs[j]) == compose_local(hs[j], hs[i])
-               for i in range(3) for j in range(3))
+IDENTITY = ((0, 0, 0, 0),) * 3
+for g in actual:
+    assert tuple(compose_local(g[j], g[j]) for j in range(3)) == IDENTITY
+    for h in actual:
+        gh = tuple(compose_local(g[j], h[j]) for j in range(3))
+        hg = tuple(compose_local(h[j], g[j]) for j in range(3))
+        assert gh in actual
+        assert gh == hg
 
 print("192 ordered seven-set pairs: exact incidence family reconstructed")
 print("independent local stabilizer triples tested:", len(H)**3)
