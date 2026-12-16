@@ -115,6 +115,23 @@ limsup E[Q_lambda] <= 1-L/sqrt(2),
 ```
 which is numerically approximately 0.95861. The exact expression in L is the rigorous claim; the decimals are numerical evaluations. Its positivity can also be certified coarsely without trusting decimals: a<3/2, b>27/10, phi decreases, and t/(t^2+1) decreases for t>1. Using e^(9/8)<4, sqrt(2*pi)<3, e^(729/200)>8, and sqrt(2*pi)>12/5 gives phi(3/2)>1/12 and phi(27/10)/(27/10)<25/1296. Hence L>1/26-25/1296=323/16848>0. This marginal-tail bound is substantially stronger than the bivariate rectangle bound and requires no estimate of the correlation.
 
+
+### Stronger rational threshold m=7/10
+
+Optimizing the same marginal-tail estimate over a few rational thresholds improves the constant further. Take m=7/10, so
+```
+a = (7/10)*sqrt(26624/12083),
+b = (7/5)*sqrt(39/20),
+L_07 = phi(a)*a/(a^2+1) - phi(b)/b.
+```
+The same Mills/union argument gives
+```
+P(X1>7/10, X2<7/5) >= L_07,
+L_07 approximately 0.0860,
+limsup E[Q_lambda] <= 1-L_07/sqrt(2), approximately 0.9392.
+```
+Again the exact expression is the rigorous bound and the decimals are numerical evaluations. Positivity can be certified coarsely: 1<a<11/10 and 19/10<b<2. Monotonicity gives the first term greater than (110/221)*phi(11/10), and the second less than phi(19/10)/(19/10). From e<11/4, pi<4 obtain phi(11/10)>1/6; from e>8/3, pi>3 obtain phi(19/10)/(19/10)<25/456. Thus L_07>55/663-25/456=945/33592>0. This m=7/10 estimate supersedes the m=1 Mills estimate above as the strongest explicit constant currently recorded.
+
 ## Scope
 
 - ACCEPT is limited to the exact PR head above and the stated companion theorem.
