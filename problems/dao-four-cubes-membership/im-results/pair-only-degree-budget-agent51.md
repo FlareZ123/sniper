@@ -62,6 +62,13 @@ Since \(2D+\Lambda=32\), \(\Lambda\) is even. Also \(D-H_2\) is exactly the tota
 | 15 | \(\le3\) | \(\ge13\) |
 | 16 | \(\le2\) | \(\ge14\) |
 
+There is also a lower bound on the smallest of the three simple degrees. Since \(S-T=\sigma_{(3)}\), \(S\ge43\), and the bounds above give \(T\le32,31,30\) for \(k\ge12, k\ge13, k=16\), respectively, one obtains
+\[
+ \sigma_{(3)}\ge11,\quad \sigma_{(3)}\ge12,\quad
+ \sigma_{(3)}\ge13
+\]
+in those three ranges. Thus **each** of the three pair partitions carries at least 11, 12, or 13 degrees of simple components, respectively; the budget is not achieved by concentrating all simple degree in one partition.
+
 Thus the longest pair-only chains force at least 11–14 degrees of distinct repeated support across the three pair sums, while the combined excess-above-double and Jacobian slack is at most 5–2. The integer divisibility of \(m\) and the presence of three pair partitions are essential: the coarser estimate \(m\ge2S\) loses one or two units in several contact orders.
 
 ## What remains open
