@@ -19,9 +19,9 @@ a^\top\Sigma a=\frac32\int_{-1}^{1}
 \]
 If this vanishes, the polynomial \(a_0+a_1z+a_2z^2\) vanishes on the whole unit-circle arc \(z=e^{i\xi}\), \(-1<\xi<1\), hence is identically zero. Thus \(\Sigma\) is positive definite and \(X\) has an everywhere-positive density.
 
-The open cube of radius \(1/4\) about \((0,2,0)\) lies inside the blocker: throughout it,
+The open cube of radius \(1/16\) about \((0,2,0)\) lies inside the blocker: throughout it,
 \[
-F(1)-F(0)>1/2,\qquad F(2)-F(0)<-3/2.
+F(1)-F(0)>7/8,\qquad F(2)-F(0)<-15/8.
 \]
 Consequently \(p>0\). This verifies the actual two-step event, not merely a one-point slope event.
 
@@ -43,18 +43,18 @@ Consequently
 \frac{1069281/3125000}{7.3641}
 =\frac{712854}{15341875}>\frac{46}{1000}.
 \]
-The three eigenvalues are positive and sum to 9, so \(\det\Sigma\le27\) by AM-GM. On the radius-\(1/4\) cube about \((0,2,0)\), \(\|x\|^2<83/16\); hence the Gaussian density throughout the cube is at least
+The three eigenvalues are positive and sum to 9, so \(\det\Sigma\le27\) by AM-GM. On the radius-\(1/16\) cube about \((0,2,0)\), \(\|x\|^2<1091/256\); hence the Gaussian density throughout the cube is at least
 \[
 \frac{1}{(2\pi)^{3/2}\sqrt{27}}
-\exp\!\left(-\frac{83}{16}\frac{15341875}{2\cdot712854}\right)
+\exp\!\left(-\frac{1091}{256}\frac{15341875}{2\cdot712854}\right)
 =
-\frac{\exp(-1273375625/22811328)}{(2\pi)^{3/2}\sqrt{27}}.
+\frac{\exp(-16737985625/364981248)}{(2\pi)^{3/2}\sqrt{27}}.
 \]
-The cube has volume \(1/8\). Thus
+The cube has volume \(1/512\). Thus
 \[
 p\ge p_0:=
-\frac{\exp(-1273375625/22811328)}
-{8(2\pi)^{3/2}\sqrt{27}}>0.
+\frac{\exp(-16737985625/364981248)}
+{512(2\pi)^{3/2}\sqrt{27}}>0.
 \]
 Combining this with the exact denominator moment below gives the explicit uniform-in-dimension estimate
 \(\limsup_{\lambda\to\infty}\mathbb E Q_\lambda^{(n)}
