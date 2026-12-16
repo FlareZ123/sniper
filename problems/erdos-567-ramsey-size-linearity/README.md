@@ -78,6 +78,17 @@ These are reported preprint claims, not results accepted by this repository.
 - **\(Q_3\), extremal route.** The EFRS criterion says a bipartite fixed graph \(F\) with \(\operatorname{ex}(N,F)=O(N^{3/2})\) is Ramsey-size-linear. For the cube, Erdős–Simonovits give \((1/2+o(1))N^{3/2}\leq\operatorname{ex}(N,Q_3)\ll N^{8/5}\); the lower bound comes from \(C_4\)-free graphs. Janzer–Sudakov's [2024 paper](https://doi.org/10.1017/fms.2024.27) gives a general hypercube exponent \(13/8\) at dimension 3, which is weaker than \(8/5\), and explicitly leaves the \(Q_3\) upper bound unimproved. The sharper \(O(N^{3/2})\) upper bound would close the Ramsey question by the EFRS criterion, but is itself open (see [Erdős Problem 576](https://www.erdosproblems.com/576)).
 - **\(K_{3,3}\), extremal obstruction.** Kővári–Sós–Turán and norm-graph constructions give \(\operatorname{ex}(N,K_{3,3})=\Theta(N^{5/3})\). Therefore the \(N^{3/2}\) EFRS criterion cannot settle this case; any successful proof must use structure beyond the global extremal edge count.
 
+
+## Reproducible finite profile check
+
+The standard-library test \`sims/k33_multipartite_check.py\` enumerates all integer partitions in the three finite MP reductions, checks the \(H_5\subseteq K_5-e\) embedding, and compares the closed forms with the general matching formula for \(1\leq n\leq100\). Run:
+
+\`\`\`bash
+python3 -m unittest -v problems/erdos-567-ramsey-size-linearity/sims/k33_multipartite_check.py
+\`\`\`
+
+This is a finite check of the partition cases and arithmetic specializations only. The all-\(n\) Ramsey theorem rests on the written Tutte–Berge proof, not on this finite test.
+
 ## Research decisions and proof obligations
 
 1. Audit the December 2026 AI-assisted \(K_{3,3}\) and \(Q_3\) papers from their full manuscripts. Reconstruct the embedding argument independently, check every parameter and quantifier, and search for counterexamples to the stated ordering/degeneracy hypotheses. Do not cite their claims as established until that is done.
