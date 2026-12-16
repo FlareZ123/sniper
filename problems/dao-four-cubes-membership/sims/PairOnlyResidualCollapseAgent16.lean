@@ -34,6 +34,32 @@ theorem simple_degree_fifteen
     sigma_s = 15 := by
   omega
 
+/-- Divisor congruence 4*deg(R)-m = 0 mod 3 forces m = deg(R) mod 3. -/
+theorem repeated_contact_congruence
+    (d m t : Nat)
+    (hDiv : m + 3 * t = 4 * d) :
+    m % 3 = d % 3 := by
+  omega
+
+/-- The simple-factor and local-intersection budgets leave only q=0 or q=6. -/
+theorem k16_local_factor_patterns
+    (q M t : Nat)
+    (hLocal : 16 = q + 2 * M)
+    (hSimpleAway : 15 - q = 3 * t)
+    (hFlex : q <= 11) :
+    (q = 0 /\ M = 8) \/ (q = 6 /\ M = 5) := by
+  omega
+
+/-- Since off-point repeated support has degree divisible by three, its
+complement in the total repeated degree five is two or five. -/
+theorem k16_onpoint_support_degree
+    (on off t : Nat)
+    (hTotal : on + off = 5)
+    (hOff : off = 3 * t)
+    (hOn : 1 <= on) :
+    on = 2 \/ on = 5 := by
+  omega
+
 /-- In the long-chain case, 16 transverse simple intersection units cannot
 fit into a simple-factor degree budget of 15. -/
 theorem long_chain_forces_repeated_component
