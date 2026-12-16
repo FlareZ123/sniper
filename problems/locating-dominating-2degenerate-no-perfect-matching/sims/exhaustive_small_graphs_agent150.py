@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Exhaustive small-graph checks for the 2-degenerate LD-partition target.
+"""Exhaustive and seeded sample checks for the 2-degenerate LD-partition target.
 
 Requires NetworkX 3.x. The graph-atlas portion exhausts all connected,
 isolate-free, twin-free graphs on at most seven vertices and separately counts
-the 2-degenerate subclass. A separate 14-vertex example has no perfect
-matching but does have an LD-partition.
+the 2-degenerate subclass. A seeded sample extends the 2-degenerate search to
+orders 8--15. A separate 14-vertex example has no perfect matching but does
+have an LD-partition.
 """
 from collections import Counter
+import random
+
 import networkx as nx
 
 
@@ -82,6 +85,34 @@ def check_graph_atlas():
     return all_counts, all_no_perfect_matching, deg2_counts, deg2_no_perfect_matching
 
 
+def check_seeded_sample():
+    rng = random.Random(150)
+    tested = Counter()
+    deficient = Counter()
+    for n in range(8, 16):
+        for _ in range(250):
+            graph = nx.Graph()
+            graph.add_node(0)
+            for vertex in range(1, n):
+                k = min(rng.choice((1, 1, 2)), vertex)
+                graph.add_edges_from(
+                    (vertex, neighbour) for neighbour in rng.sample(range(vertex), k)
+                )
+            if not twin_free(graph):
+                continue
+            assert two_degenerate(graph) and nx.is_connected(graph)
+            tested[n] += 1
+            matching = nx.max_weight_matching(graph, maxcardinality=True)
+            if 2 * len(matching) < n:
+                deficient[n] += 1
+            assert find_ld_partition(graph) is not None, (
+                f"counterexample in seeded sample: n={n}, edges={list(graph.edges())}"
+            )
+    assert sum(tested.values()) == 911
+    assert sum(deficient.values()) == 571
+    return tested, deficient
+
+
 def check_even_order_no_matching_example():
     graph = nx.Graph()
     graph.add_edge("c", "leaf")
@@ -107,10 +138,15 @@ def main():
     for n in sorted(all_counts):
         print(f"  order {n}: {all_counts[n]} graphs; no perfect matching: {all_deficient[n]}")
     print(f"  total: {sum(all_counts.values())}; deficient: {sum(all_deficient.values())}")
-    print("2-degenerate subclass:")
+    print("2-degenerate atlas subclass:")
     for n in sorted(deg2_counts):
         print(f"  order {n}: {deg2_counts[n]} graphs; no perfect matching: {deg2_deficient[n]}")
     print(f"  total: {sum(deg2_counts.values())}; deficient: {sum(deg2_deficient.values())}")
+    sampled, sampled_deficient = check_seeded_sample()
+    print("seeded 2-degenerate sample (seed=150, 250 attempts per order 8--15):")
+    for n in sorted(sampled):
+        print(f"  order {n}: {sampled[n]} twin-free graphs; no perfect matching: {sampled_deficient[n]}")
+    print(f"  total: {sum(sampled.values())}; deficient: {sum(sampled_deficient.values())}")
     matching, (first, second) = check_even_order_no_matching_example()
     print("14-vertex even-order no-perfect-matching example: PASS")
     print(f"  maximum matching size: {len(matching)}")
