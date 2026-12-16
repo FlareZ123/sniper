@@ -58,6 +58,35 @@ B - upper_bound = 53190381019/1073344500000 > 0.
 ```
 Thus the new inequality rejects these rational stationary data although the earlier product, chord and smaller-height tests do not. This is a scalar-filter nonredundancy witness only; it is not asserted to arise from a realizable polygon or global minimum.
 
+## Root-free derivative upper secant
+
+The polynomial identity `Pi(a0,Q)=0` and monotonicity of `Pi(x,Q)` give a sharper upper bound than the endpoint grid. Its derivative
+```
+Pi_x(x,Q) = (2x+18)Q + 12x^2
+```
+is increasing for `x>=0`. If `Pi(a,Q)<0`, the mean-value theorem supplies `xi in (a,a0)` with
+```
+a0-a = -Pi(a,Q)/Pi_x(xi,Q) <= -Pi(a,Q)/Pi_x(a,Q).
+```
+Also `Q<q(29/100)` implies `m0<29/100`, hence
+`Q/m0^2-Q <= 4(29/100)/(1+29/100)^2-Q`. Combining with the upper skew secant yields
+```
+B <= (4x/(1+x)^2-Q) * (-Pi(a,Q))/((2a+18)Q+12a^2),
+x=29/100.                                      (U-Pi)
+```
+It is applied only when the interval box certifies `Q<q(x)` and `Pi(a,Q)<0`; both denominator factors are then positive. This derivative estimate can be substantially tighter than the coarse `(f(x)-a)` upper grid.
+
+An exact synthetic witness not rejected by the coarse upper grid is
+```
+H=1/4, J=1/16, a=2/5, Q=1/64, B=9/256, C=2529/6400.
+```
+Here `q(29/100)-Q=1144871/26625600>0`,
+`Pi(a,Q)=-6387/128000`, and `Pi_x(a,Q)=1771/800`. The derivative upper bound is
+```
+1545140911/100595066880,
+```
+so `B` exceeds it by `1991404409/100595066880`. The coarser `x=1/4` upper-grid bound is `2997/32000>B` and does not reject. The product and chord margins are `3955581/32768000` and `9924163011/262144000000`; the smaller-height squared margin is `9/1792`. This remains synthetic stationary data, not a polygon or a global-minimum witness.
+
 ## Adaptive rational threshold grid
 
 The upper-secant estimate is valid for **every** rational `x in (0,1)` satisfying `Q<q(x)=4x^3/(1+x)^2` and `a<f(x)`, not only for `x=29/100`. The two right-hand factors
@@ -115,11 +144,10 @@ Thus (L) forces `B>=1617/387500`, while `B=1/2500`; the excess is `731/193750>0`
 ## Implementation and status
 
 The implementation and independent regressions are in the Agent 1 replay branch:
-- fixed upper-secant checker: `349dee29a0fd768a998507e177eec4ce7a696ac9`;
-- adaptive upper-secant grid: `dc23e7a3499b383c439df62b54c767ae6c5c6939`;
-- adaptive lower-secant grid: `beba824f1ced9a2ee2adc5329de64f028998f487`;
-- C++ exact witness suite: `af591493daede718c18678a719321ce8f19f965f`;
-- independent exact-Fraction audit: `60524aa48f8fcc0168a24b8eb0444e138bc5d405`;
-- matching 16-shard Actions run: [49716295511](https://github.com/FlareZ123/sniper/actions/runs/49716295511).
+- adaptive upper and lower grids: `beba824f1ced9a2ee2adc5329de64f028998f487`;
+- derivative upper-secant checker: `e917dde1443e4a9eb9e4acaf2bbeaeeb2ea54306`;
+- C++ exact witness suite: `6e1f3ce847abd95d9e2b8a3113d706bc978d7cf4`;
+- independent exact-Fraction audit: `b4e0d6d22b9a76ec8c6a93e77c32378905c34099`;
+- matching 16-shard Actions run: [49717073222](https://github.com/FlareZ123/sniper/actions/runs/49717073222).
 
 The Fraction audit passes locally. The matching Actions run was queued when this note was updated. Until all shards complete successfully and the inherited geometric reductions are independently audited, the central C+L+D case remains unresolved. The N=7 perimeter maximum remains 8 or 9; no complete-solution count changes.
