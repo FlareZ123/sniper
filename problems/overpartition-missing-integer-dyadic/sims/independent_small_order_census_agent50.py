@@ -100,6 +100,21 @@ def xor_vectors(*vectors):
         out = [x ^ y for x,y in zip(out,v)]
     return tuple(out)
 
+def old_field_boundary_check():
+    rhs = 1 << 9
+    witness = None
+    for v in range(1, isqrt(rhs//7) + 1, 2):
+        for u in range(1, isqrt(rhs - 7*v*v) + 1, 2):
+            rem = rhs - u*u
+            if rem % (v*v) == 0 and rem // (v*v) == 343:
+                witness = (u, v)
+    assert witness == (13, 1), witness
+    assert proper_class_number(7) == 1
+    assert proper_class_number(343) == 7
+    assert tuple(legendre(-343, p) for p in PRIMES) == (-1, -1, 1)
+    # D=7 has a_D=v_7(1)=0; its one exact-order lift at t=7 is old.
+    print("PASS: D=7 old-field boundary m=343 occurs once in sector (--+) at t=7.")
+
 def mobius_formula_regression():
     zero = (0,) * 8
     for t in range(3, 10000, 2):
@@ -184,6 +199,7 @@ def main():
     assert cache[17] == (1,1,1,0,0,1,1,0)
     assert exact(15, cache) == E and exact(17, cache) == E
     mobius_formula_regression()
+    old_field_boundary_check()
     fields = prime_field_counts(17)
     assert fields == (9,5,7,14,16,19,26,26), fields
     assert tuple(x % 2 for x in fields) == E
