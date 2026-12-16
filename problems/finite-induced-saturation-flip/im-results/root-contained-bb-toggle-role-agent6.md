@@ -38,6 +38,20 @@ Since |P_u| = q-1, at least one element of P_u lies in P_v. Therefore P_u inters
 
 Thus a root-containing witness with a tight row endpoint and a q-2-profile column endpoint forces their separator profiles to intersect. In particular, if such a pair has disjoint profiles, an addition witness must avoid x; a deletion witness containing x cannot put the q-2-profile endpoint on the column shore.
 
+## Quantitative row-distance refinement
+
+The same argument gives a stronger bound that depends on the Hamming distance of the two target rows. Let k be the number of binary planes on which the row representing u differs from the row representing x; then k >= 1. In each active plane exactly two of the three mask coordinates change, so u and x have exactly q-2k common neighbors among S_x. Consequently
+`|P_u intersect S_x| = q-2k`.
+
+Put R = S minus S_x. Then |R| = q-2 and P_v is a subset of R. If p = |P_v| and r = |P_u intersect P_v|, the part R minus P_v has only q-2-p vertices. Since exactly 2k-1 elements of P_u lie in R, at least
+`2k-1-(q-2-p) = p+2k-q+1`
+of them must lie in P_v. Therefore
+`|P_u intersect P_v| >= max(0, p+2k-q+1)`.
+
+At the boundary p=q-2 this becomes the sharp necessary bound
+`|P_u intersect P_v| >= 2k-1`,
+not merely nonempty intersection. Thus the farther apart the two target rows x and u are in the binary-plane code, the larger the separator-profile overlap required of the column endpoint v. For p <= q-2k-1 the inequality forces no positive overlap; this identifies exactly where this particular count stops helping.
+
 This is the first point where the target's minimum row distance strengthens the pure cardinality argument. It is still only a necessary pairwise compatibility condition: nonempty intersection does not construct a witness, and disjoint profiles do not rule out a row-row deletion witness.
 
 ## What this does and does not resolve
