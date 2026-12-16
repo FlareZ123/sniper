@@ -30,7 +30,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - name: Enumerate local aggregate partitions and global bounds
+      - name: Enumerate aggregate partitions and global bounds
         run: python3 problems/affine-partition-singletons/sims/enumerate_zero_pencil_weights14.py
       - uses: ./.github/actions/setup-pinned-lean
       - name: Kernel-check representative partitions and scalar bounds
