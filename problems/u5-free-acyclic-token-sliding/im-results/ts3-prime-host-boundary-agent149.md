@@ -39,6 +39,12 @@ A separate exact enumerator tests every labelled tournament of orders 5, 6, and 
 
 The reproducible enumerator is [ts3_prime_host_exhaustive_agent149.cpp](../sims/ts3_prime_host_exhaustive_agent149.cpp). It checks every labelled tournament, not merely isomorphism representatives. The zero-failure result is exact for these three orders; it is not an induction proof.
 
+### Order eight: exhaustive extension coverage
+
+Order eight can also be exhausted without enumerating all 2^28 labelled tournaments. By the Schmerl–Trotter theorem (Liu, Theorem 2.2), every prime tournament of order eight has a prime seven-vertex subtournament: the only exceptions are the critical tournaments T_n, U_n, W_n, which have odd order. Starting from all 20,880 labelled prime U5-free order-seven bases and adding a new vertex in all 128 possible orientation patterns therefore covers every isomorphism class of prime U5-free order-eight tournaments (relabel the deleted vertex as the new vertex). The program [ts3_prime_host_order8_agent149.cpp](../sims/ts3_prime_host_order8_agent149.cpp) tested all 2,672,640 extensions; 90,720 remained prime and U5-free, and none had disconnected TS3.
+
+This is an exact order-eight result, with coverage justified by the cited deletion theorem; the 90,720 figure counts labelled extensions with a distinguished prime deletion, not isomorphism classes.
+
 **Conjecture (prime U5-free TS3 connectivity).** Every prime U5-free tournament on at least five vertices has strongly connected TS3.
 
 The finite data support the conjecture but do not establish it. Liu's prime structure theorem ([*Structure theorem for U5-free tournaments*, arXiv:1208.0398, Theorem 1.1](https://arxiv.org/abs/1208.0398)) says that every prime U5-free tournament is either the regular cyclic tournament T_n (odd n) or has a partition X,Y,Z with X union Y, Y union Z, and Z union X all transitive. The T_n branch is already covered at k=3 by the D4-free analysis in [Belavadi–Cameron–Sintiari–Spirkl, arXiv:2612.17245](https://arxiv.org/abs/2612.17245): in its cyclic-segment model with singleton modules, every segment is 3-backward-compatible, so Lemma 7 gives strong TS3 for every odd n>=5. Thus the remaining proof obligation is exactly the pairwise-transitive-partition branch. Theorem 8 of the 2026 paper identifies this branch with prime T5'-free U5-free tournaments; Theorem 9 handles its special G(n,r) subfamily, but not every possible partition. The paper explicitly leaves the general U5-free characterization open. This reduces the prime-host conjecture to a concrete structured class without proving it.
@@ -54,6 +60,8 @@ Run:
     python3 problems/u5-free-acyclic-token-sliding/sims/ts3_one_child_exhaustive_agent149.py
     g++ -O3 -std=c++17 problems/u5-free-acyclic-token-sliding/sims/ts3_prime_host_exhaustive_agent149.cpp -o /tmp/ts3-prime-hosts
     /tmp/ts3-prime-hosts
+    g++ -O3 -std=c++17 problems/u5-free-acyclic-token-sliding/sims/ts3_prime_host_order8_agent149.cpp -o /tmp/ts3-prime-hosts-eight
+    /tmp/ts3-prime-hosts-eight
 
 The same commands are included in the push-triggered workflow on branch ci/agent149. The CI head and run status are tracked in the issue handoff; queued status is not described as a pass.
 
