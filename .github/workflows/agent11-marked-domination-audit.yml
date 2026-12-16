@@ -20,3 +20,5 @@ jobs:
         run: python3 -m pip install networkx==3.4.2
       - name: Exhaustively check all graph-atlas cases through order seven
         run: python3 agents/agent11/research/atlas_marked_domination_agent11.py
+      - name: Reproduce the three-port (5,1,1) cycle configuration
+        run: python3 agents/agent11/research/three_port_cycle_witness_agent11.py
