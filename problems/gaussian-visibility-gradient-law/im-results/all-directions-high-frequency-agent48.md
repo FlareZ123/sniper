@@ -101,7 +101,7 @@ Q_lambda(v,m)
           / [lambda^(-n) integral_(lambda D)J].
 ```
 
-Taking the minimum over the finite family yields the common deterministic constant c_r=min_i(q_i/M_n)>0. The minimum of the finitely many ergodic ratios converges to c_r, so eventually it is at least c_r/2. Hence, on one probability-one event, for all sufficiently large lambda and every (v,m) in K_r,
+If the ergodic theorem is first applied along integer lambda, monotonicity of the nonnegative integrals over the nested cubes C_(r,lambda) and lambda D, together with the ratios of consecutive volumes tending to one, extends the limits to all real lambda. Taking the minimum over the finite family yields the common deterministic constant c_r=min_i(q_i/M_n)>0. The minimum of the finitely many ergodic ratios converges to c_r, so eventually it is at least c_r/2. Hence, on one probability-one event, for all sufficiently large lambda and every (v,m) in K_r,
 
 ```
 Q_lambda(v,m) <= 1-c_r/2.
