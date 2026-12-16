@@ -1,0 +1,20 @@
+name: Agent 147 fibre-area independent review
+on:
+  push:
+    branches: [ci/agent147-fibre-area-review]
+    paths:
+      - 'problems/gaussian-visibility-gradient-law/sims/test_fibre_area_review_agent147.py'
+      - '.github/workflows/agent147-fibre-area-review.yml'
+permissions:
+  contents: read
+jobs:
+  fibre-area-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run independent deterministic regressions
+        run: python problems/gaussian-visibility-gradient-law/sims/test_fibre_area_review_agent147.py
