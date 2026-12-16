@@ -51,7 +51,7 @@ def cube_lower_bound(m0: float, m1: float):
 
 
 def check_cube_blocks_all_slopes(m0: Fraction, m1: Fraction, eps: Fraction):
-    assert 0 < m0 < m1 and 0 < eps <= m0 / 4
+    assert 0 < m0 < m1 and 0 < eps <= m0
     center1 = m1 + 2 * eps
     # The open faces make the limiting first increment m1 and second
     # increment 2*eps strict throughout the open cube; eps <= m0.
@@ -81,13 +81,13 @@ def main():
              (Fraction(1, 10), Fraction(10)), (Fraction(1, 1000), Fraction(1)),
              (Fraction(2), Fraction(21, 10))]
     for m0, m1 in cases:
-        eps = min(m0 / 4, Fraction(1, 1000))
+        eps = min(m0, Fraction(1, 1000))
         check_cube_blocks_all_slopes(m0, m1, eps)
         eps_feasible, log_q = cube_lower_bound(float(m0), float(m1))
         root = optimized_epsilon(float(m0), float(m1))
         assert eps_feasible > 0 and isfinite(log_q)
         # The unconstrained cube radius is the unique maximizer; the actual
-        # choice is capped at m0/4 when that maximizer is infeasible.
+        # choice is capped at m0 when that maximizer is infeasible.
         derivative = lambda e: 3 / e - (18_750 * float(m1) + 68_750 * e) / 296
         assert derivative(root * 0.99) > 0
         assert derivative(root * 1.01) < 0
