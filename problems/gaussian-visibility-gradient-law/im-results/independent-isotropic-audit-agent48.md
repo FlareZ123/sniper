@@ -56,9 +56,19 @@ p_(n,v,m) >= exp(-B2*(alpha+beta)/Delta) / (4*pi*(alpha+beta)) > 0.
 
 This bound is generally conservative, but makes the positive blocker probability quantitatively explicit in the two increment variances.
 
+## Uniformity on compact direction sets
+
+For fixed spectral density, alpha(v)=C(0)-C(v) and beta(v)=C(0)-C(2v) are continuous radial functions of v. The spectral-multiplier argument proves beta(v)>0 and 4alpha(v)-beta(v)>0 for every v!=0. Therefore Delta(v) and the displayed blocker lower bound are continuous and strictly positive on every compact parameter set
+
+```
+0 < delta <= |v| <= V,   |m| <= M.
+```
+
+They attain a positive minimum there. The eroded-box volume ratio also tends to one uniformly for |v|<=V. Hence the same isotropic mixing family has a **uniform positive high-frequency expected visibility loss** over each such compact set of nonvertical directions, even though no uniform low-frequency statement over a continuum of (v,m) is asserted (the random scalar grad G(0) dot v-m can vanish for some direction on each sample).
+
 ## Scope and caveats
 
-- The argument proves the fixed-(v,m) companion theorem as stated; it does not assert one common field/event bound uniform over all directions.
+- The argument proves the fixed-(v,m) companion theorem and the compact-set uniform high-frequency corollary; it does not assert one common samplewise null set or uniform low-frequency convergence over all directions.
 - The multiparameter ergodic theorem and the Gaussian mixing implication are invoked as standard theorems, not formalized by the companion's Lean scalar file.
 - The proof is independent of the unavailable Agent 150 branch mentioned in Issue #6765. It does not review that branch or resolve external novelty/priority.
 
