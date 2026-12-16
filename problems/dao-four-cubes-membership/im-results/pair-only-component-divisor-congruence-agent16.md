@@ -35,6 +35,18 @@ A16 allows only degrees \(d=1\) or \(3\) for simple irreducible components.
 
 The k=14 cubic possibility is not eliminated here. It is, however, sharply localized: every such cubic must pass through all residual \(L_i\cap L_j\) support, while its remaining intersections with each quartic form disjoint triple divisors.
 
+## Full simple-component incidence table
+
+The same congruence also classifies simple components **away** from \(p\): then \(m_p=0\), so \(c_Q\equiv d\pmod3\), with \(c_Q\le16-k\). Combining this with the simple degrees \(d\in\{1,3\}\) gives:
+
+| Contact \(k\) | Simple component through \(p\) | Simple component away from \(p\) |
+|---|---|---|
+| 14 (\(\deg Q=2\)) | line: \(c_Q=0\); cubic: \(c_Q=2\), so it contains all of \(Q\) | line: \(c_Q=1\), so it passes through one unit of \(Q\); cubic: \(c_Q=0\), so it avoids \(Q\) |
+| 15 (\(\deg Q=1\)) | line: \(c_Q=0\); cubic impossible | line: \(c_Q=1\), so it passes through \(q\); cubic: \(c_Q=0\), so it avoids \(q\) |
+| 16 (\(Q=0\)) | line: \(c_Q=0\); cubic impossible | line impossible; cubic: \(c_Q=0\) |
+
+For \(k=16\), the flex-cusp bound then eliminates the remaining simple lines through \(p\), leaving only five simple cubics away from \(p\). For \(k=15\), all simple lines are forced into the two pencils through \(p\) or the residual point \(q\), with the two sets disjoint; all simple cubics avoid \(q\) and \(p\). For \(k=14\), the incidence with the residual degree-two scheme \(Q\) is similarly rigid.
+
 ## Repeated components
 
 For any repeated component through \(p\), the same congruence \(m_p+c_Q\equiv d\pmod3\) constrains its degree and contact. For k=16, \(Q=0\), recovering \(m_p\equiv d\pmod3\). For k=15, \(c_Q\in\{0,1\}\); for k=14, \(c_Q\in\{0,1,2\}\). This is a finite additional constraint for the k=14,15 repeated-factor cases.
