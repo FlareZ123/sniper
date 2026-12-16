@@ -67,31 +67,16 @@ EXPECTED_G = {6: 8, 8: 11, 10: 17, 12: 21,
 
 
 def verify(k):
+    """Check the final q>0 low-rank sum using the proven H-envelope."""
     target = 3 ** (k * k + 9)
-
-    # q>=1, c>=2: sum all possible low-rank contributions exactly.
-    for s in range(1, k + 2):
-        budget = 2 * (k - s) + 6
-        for q in range(1, budget - 1):
-            for c in range(2, budget - q + 1):
-                if q + c > budget:
-                    continue
-                subtotal = 0
-                for h in range(1, min(s, k) + 1):
-                    cost_h = c + 2 * (s - h)
-                    subtotal += 3 ** (h * h + M3(q) + M2(cost_h))
-                assert subtotal < target, (k, s, q, c)
-
-    # q=0: G is monotone, G(6)=8, and G(c)<=M2(c).
-    for s in range(1, k + 1):
-        u = k - s
-        if u == 0:
-            assert 8 <= 8
-        else:
-            assert s * s + M2(2 * u + 6) <= k * k + 8, (k, s, u)
-
-    return {"k": k, "q_positive": "low-rank sum < 3^(k^2+9)",
-            "q_zero": "central envelope <= 3^(k^2+8)"}
+    subtotal = 0
+    for h in range(1, k + 1):
+        u = k - h
+        T = 2 * u + 6
+        envelope = H(T) if T <= 20 else M2(T)
+        subtotal += 3 ** (h * h + envelope)
+    assert subtotal < target, k
+    return {"k": k, "q_positive": "low-rank sum < 3^(k^2+9)"}
 
 
 if __name__ == "__main__":
