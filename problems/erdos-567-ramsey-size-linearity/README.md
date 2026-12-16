@@ -43,7 +43,7 @@ Then, for every \(n\geq1\),
 \boxed{R(F,nK_2)=\max\{v+n-1,\;2n+\tau-1\}.}
 \]
 
-**Proof.** For the lower bound \(v+n-1\), on \(v+n-2\) vertices colour red \(K_{v-1}\dot\cup K_{n-1}\) and blue its complete bipartite complement. The red graph has no connected \(F\), and the blue graph has matching number \(n-1\). For the lower bound \(2n+\tau-1\), on \(2n+\tau-2\) vertices let blue be \(K_{2n-1}\) together with \(\tau-1\) isolated vertices. Its matching number is \(n-1\); its red complement is \(K_{\tau-1}\vee\overline{K}_{2n-1}\), which cannot contain \(F\), since the vertices mapped to the \(K_{\tau-1}\) side would be a vertex cover of \(F\) of size at most \(\tau-1\).
+**Proof.** If \(n\leq\alpha\), then \(v+n-1\geq2n+\tau-1\). On \(v+n-2\) vertices colour red \(K_{v-1}\dot\cup K_{n-1}\) and blue its complete bipartite complement. Both red components have fewer than \(v\) vertices, and the blue matching number is \(n-1\), giving the lower bound \(v+n-1\). If \(n>\alpha\), then \(2n+\tau-1>v+n-1\), so only the second term is needed. For the lower bound \(2n+\tau-1\), on \(2n+\tau-2\) vertices let blue be \(K_{2n-1}\) together with \(\tau-1\) isolated vertices. Its matching number is \(n-1\); its red complement is \(K_{\tau-1}\vee\overline{K}_{2n-1}\), which cannot contain \(F\), since the vertices mapped to the \(K_{\tau-1}\) side would be a vertex cover of \(F\) of size at most \(\tau-1\). The second construction works for every \(n\), so the two constructions give the maximum of the two lower-bound terms.
 
 For the upper bound put \(N=\max\{v+n-1,2n+\tau-1\}\), and suppose a blue graph \(B\) has no \(n\)-matching. By Tutte–Berge there is \(S\subseteq V(B)\), \(|S|=s\), such that the number \(r\) of odd components of \(B-S\) satisfies
 \[
