@@ -73,6 +73,31 @@ The first family of averaging boxes is a fixed translate of ((0,\lambda-4r)^n); 
 
 For (y\in(2r,\lambda-2r)^n), all points (y,y+v,y+2v) lie in ((0,\lambda)^n) for every (v) in (K_r). If the corresponding robust event (E_i(y)) occurs, then for every parameter in its neighborhood the ray function has opposite signs at (s=1/\lambda) and (s=2/\lambda). By continuity, the base point (x=y/\lambda) is invisible. The graph-area ratio is consequently bounded by one minus the corresponding blocked-area ratio. Taking the minimum of the finitely many positive limits (q_i/M) proves the common eventual bound on (K_r). Intersecting the probability-one events over (r\in\mathbb N) gives the simultaneous all-nonvertical-direction conclusion. A measurable finite random threshold for the finite family gives the uniform expectation corollary exactly as in the finite-range proof.
 
+## Exact Gaussian increment nondegeneracy criterion
+
+Let \(\mu\) be the spectral measure of a real stationary scalar Gaussian field. For fixed \(v\ne0\), the covariance matrix of
+\[
+X_1=G(v)-G(0),\qquad X_2=G(2v)-G(0)
+\]
+is positive definite if and only if
+\[
+\mu\{\xi:\xi\cdot v\notin\pi\mathbb Z\}>0.
+\]
+Indeed, the variance of a real linear combination with coefficients \((a,b)\) is the spectral integral of
+\[
+\left|a(e^{it}-1)+b(e^{2it}-1)\right|^2
+=\left|(e^{it}-1)(a+b(e^{it}+1))\right|^2,
+\qquad t=\xi\cdot v.
+\]
+If \(t\notin\pi\mathbb Z\), then \(\sin t\ne0\), so the second factor cannot vanish for nonzero real \((a,b)\): its imaginary part forces \(b=0\), then its real part forces \(a=0\). Thus positive spectral mass off the hyperplanes \(\xi\cdot v\in\pi\mathbb Z\) makes every nontrivial linear-combination variance positive. Conversely, on \(\pi\mathbb Z\), the two increment multipliers are either \((0,0)\) or \((-2,0)\), so the covariance matrix has rank at most one.
+
+Consequently, a stationary Gaussian field satisfies the blocker-probability hypothesis for every \(v\ne0,m\in\mathbb R\) whenever its spectral measure is atomless and
+\[
+\mu\{\xi:\xi\cdot v\notin\pi\mathbb Z\}>0
+\quad\text{for every }v\ne0.
+\]
+Atomlessness gives ergodicity by the classical Maruyama criterion; positive-definite increment covariance gives a full-support bivariate Gaussian, hence positive probability of every nonempty open blocker quadrant.
+
 ## Gaussian sufficient condition
 
 A convenient sufficient condition for the hypotheses is:
