@@ -1,6 +1,6 @@
 # The forbidden graph P4 plus one isolated vertex
 
-**Status:** Open; one structural necessary condition and an exact finite computational census. No nonexistence theorem is claimed.
+**Status:** Open; structural reductions and an exact finite computational census. No nonexistence theorem is claimed.
 
 ## Exact target
 
@@ -21,25 +21,27 @@ This rules out isolated vertices in every host.
 
 ## Stronger reduction: every host contains a dominating P4
 
-**Proposition.** Every finite \\(H=P_4\\dot\\cup K_1\\)-induced-saturated graph contains an induced \\(P_4\\). Consequently every induced \\(P_4\\) in such a host is a dominating set, and the host is connected.
+**Proposition.** Every finite \(H=P_4\dot\cup K_1\)-induced-saturated graph contains an induced \(P_4\). Consequently every induced \(P_4\) in such a host is a dominating set, and the host is connected.
 
-**Proof.** First, a host cannot have an isolated vertex by the preceding proposition. Now suppose, for a contradiction, that \\(G\\) is \\(P_4\\)-free.
+**Proof.** First, a host cannot have an isolated vertex by the preceding proposition. Now suppose, for a contradiction, that \(G\) is \(P_4\)-free.
 
-If \\(G\\) is disconnected, each component has at least two vertices. Choose a component \\(C\\). It is finite and \\(P_4\\)-free, so by the Martin–Smith nonexistence theorem it is not \\(P_4\\)-induced-saturated. Hence some pair in \\(C\\) can be toggled without creating an induced \\(P_4\\) in \\(C\\). Toggling this pair in \\(G\\) cannot create a \\(P_4\\) spanning components, since the graph remains disconnected with no cross-edges, and no other component changes. Thus the toggle creates no \\(P_4\\) anywhere and in particular creates no \\(H\\), a contradiction.
+If \(G\) is disconnected, each component has at least two vertices. Choose a component \(C\). It is finite and \(P_4\)-free, so by the Martin–Smith nonexistence theorem it is not \(P_4\)-induced-saturated. Hence some pair in \(C\) can be toggled without creating an induced \(P_4\) in \(C\). Toggling this pair in \(G\) cannot create a \(P_4\) spanning components, since the graph remains disconnected with no cross-edges, and no other component changes. Thus the toggle creates no \(P_4\) anywhere and in particular creates no \(H\), a contradiction.
 
-If \\(G\\) is connected and \\(P_4\\)-free, Seinsche's theorem says that \\(\\overline G\\) is disconnected. Thus \\(G=A\\vee B\\) for a nontrivial partition \\(V(G)=A\\sqcup B\\), with all cross-edges present. Choose a cross-edge \\(uv\\), where \\(u\\in A\\), \\(v\\in B\\), and delete it. Any induced \\(P_4\\) in \\(G-uv\\) must contain both \\(u,v\\), because otherwise it would already have been present in the (P_4)-free graph \\(G\\). Therefore this path meets both \\(A\\) and \\(B\\). Its fifth vertex \\(z\\), if an induced \\(P_4\\dot\\cup K_1\\) were created, lies in one of the two join parts. If \\(z\\in A\\), it is adjacent to every path vertex in \\(B\\), and at least one such vertex exists; the only deleted edge is \\(uv\\), and \\(z\\ne u\\), so this adjacency remains. The case \\(z\\in B\\) is symmetric. Hence \\(G-uv\\) contains no induced \\(P_4\\dot\\cup K_1\\), again a contradiction.
+If \(G\) is connected and \(P_4\)-free, Seinsche's theorem says that \(\overline G\) is disconnected. Thus \(G=A\vee B\) for a nontrivial partition \(V(G)=A\sqcup B\), with all cross-edges present. Choose a cross-edge \(uv\), where \(u\in A\), \(v\in B\), and delete it. Any induced \(P_4\) in \(G-uv\) must contain both \(u,v\), because otherwise it would already have been present in the \(P_4\)-free graph \(G\). Therefore this path meets both \(A\) and \(B\). Its fifth vertex \(z\), if an induced \(P_4\dot\cup K_1\) were created, lies in one of the two join parts. If \(z\in A\), it is adjacent to every path vertex in \(B\), and at least one such vertex exists; the only deleted edge is \(uv\), and \(z\ne u\), so this adjacency remains. The case \(z\in B\) is symmetric. Hence \(G-uv\) contains no induced \(P_4\dot\cup K_1\), again a contradiction.
 
-So \\(G\\) must contain an induced \\(P_4\\). Since \\(G\\) is \\(H\\)-free, every vertex outside any such path has at least one neighbor on it; otherwise it would form the isolated vertex of an induced \\(P_4\\dot\\cup K_1\\). Thus every induced \\(P_4\\) dominates \\(G\\), and \\(G\\) is connected. \\(\\square\\)
+So \(G\) must contain an induced \(P_4\). Since \(G\) is \(H\)-free, every vertex outside any such path has at least one neighbor on it; otherwise it would form the isolated vertex of an induced \(P_4\dot\cup K_1\). Thus every induced \(P_4\) dominates \(G\), and \(G\) is connected. \(\square\)
 
-**Minimal-host refinement.** If a finite host exists, one of minimum order has no universal vertex. If \\(x\\) were universal, then no induced copy of \\(H\\) created by toggling a pair outside \\(x\\) could use \\(x\\), because \\(\\Delta(H)=2\\) while \\(x\\) has degree four in every five-vertex induced subgraph. Deleting \\(x\\) would therefore leave a smaller \\(H\\)-free graph in which every pair toggle creates \\(H\\), a contradiction. Thus a minimum-order host, if one exists, has all degrees in \\([1,n-2]\\).
+**Minimal-host refinement.** If a finite host exists, one of minimum order has no universal vertex. If \(x\) were universal, then no induced copy of \(H\) created by toggling a pair outside \(x\) could use \(x\), because \(\Delta(H)=2\) while \(x\) has degree four in every five-vertex induced subgraph. Deleting \(x\) would therefore leave a smaller \(H\)-free graph in which every pair toggle creates \(H\), a contradiction.
+
+**Degree consequence.** For every nonedge \(uv\) of any host, adding \(uv\) creates an induced \(H\). The new edge must be a path edge, so the isolated vertex \(z\) of that copy is distinct from and nonadjacent to both \(u\) and \(v\) already in \(G\). Thus every nonedge has a common nonneighbor. In a minimum-order host, there are no universal vertices, so every vertex has at least two nonneighbors. Together with the no-isolate proposition, any minimum-order host would satisfy \(1\leq \delta(G)\leq\Delta(G)\leq n-3\).
 
 ## Local witness taxonomy
 
 The all-pairs saturation condition can be rewritten as a finite list of local patterns. This is an exact consequence of the fact that the toggled pair must belong to the newly created copy.
 
-- **Adding a nonedge (uv):** the pair must become one of the three path edges of the (P_4); it cannot be incident with the isolated vertex. Before the addition, the five-set therefore induces either (P_3\dot\cup 2K_1) (if (uv) is an end-edge of the path) or (2K_2\dot\cup K_1) (if it is the middle edge).
-- **Deleting an edge (uv), both endpoints in the (P_4):** before deletion the five-set induces either (C_4\dot\cup K_1) (the added chord joins the path endpoints) or a paw\(\dot\cup K_1\) (the chord joins vertices at distance two on the path).
-- **Deleting an edge (uv), one endpoint the isolated vertex:** before deletion the five-set is a (P_4) with one pendant vertex attached to exactly one path vertex. Attaching at an endpoint gives (P_5); attaching at an internal path vertex gives the four-vertex fork plus its pendant.
+- **Adding a nonedge \(uv\):** the pair must become one of the three path edges of the \(P_4\); it cannot be incident with the isolated vertex. Before the addition, the five-set therefore induces either \(P_3\dot\cup 2K_1\) (if \(uv\) is an end-edge of the path) or \(2K_2\dot\cup K_1\) (if it is the middle edge).
+- **Deleting an edge \(uv\), both endpoints in the \(P_4\):** before deletion the five-set induces either \(C_4\dot\cup K_1\) (the added chord joins the path endpoints) or a paw\(\dot\cup K_1\) (the chord joins vertices at distance two on the path).
+- **Deleting an edge \(uv\), one endpoint the isolated vertex:** before deletion the five-set is a \(P_4\) with one pendant vertex attached to exactly one path vertex. Attaching at an endpoint gives \(P_5\); attaching at an internal path vertex gives the four-vertex fork plus its pendant.
 
 Thus every nonedge must lie in one of the first two patterns, and every edge must lie in one of the latter three patterns. This reformulation is not itself a contradiction, but it isolates the only witness types a global proof must handle.
 
