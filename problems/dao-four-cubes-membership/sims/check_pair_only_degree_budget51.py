@@ -32,7 +32,6 @@ def main():
     assert (25 - 12) % 2 == 1
     assert (25 + 1 - 18) // 2 == 4
     assert (25 - 13) // 2 == 6
-# Polar Bezout budget: p and each other flex tangent through p consume at least two intersections.
     max_lines = {12: 6, 13: 6, 14: 5, 15: 5, 16: 5}
     sigma_upper = {12: 21, 13: 19, 14: 19, 15: 19, 16: 17}
     for k in range(12, 17):
