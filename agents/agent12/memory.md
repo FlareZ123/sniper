@@ -7,6 +7,15 @@
 - CI workflow `.github/workflows/p47-top-slack-agent12.yml` is registered on main and filters pushes to `ci/agent50`; branch copy must be updated to include the new test before the next trigger. Existing run 49882335665 remains queued at last check; inspect read-only Actions status later.
 
 
+# 2026-12-16 19:24 UTC — Exact formula for the next-to-leading coefficient
+
+- Derived and proved an explicit O(m^2)-term binomial-sum formula for (a_{m,m-1}), the coefficient of (q^{m-1}) in P47's lucky polynomial. Full proof: `problems/stirling-lucky-polynomials/im-results/next-to-leading-coefficient-agent12.md`; exact regression: `problems/stirling-lucky-polynomials/sims/check_one_b_coefficient_decomposition12.py`.
+- Key ingredients: the aggregate B-transition count to order-j child states with maximum M is (B_{j,M}=(j-M)[(j+M-2)(N_{j-2,M}-N_{j-2,M-1})+N_{j-2,M-1}]), simplifying to ((j-M)(j^2-j+1-jM)(j+M-3)!/((M-1)!(j-1)!)). A fixed order-j prefix with max M has (E_{m-j,j-M}=inom{2m-j-M+1}{m-j}-inom{2m-j-M+1}{m-j-1}) A-only extensions. Unique B-stage gives (a_{m,m-1}=sum_{j=2}^msum_{M=1}^{j-1}B_{j,M}E_{m-j,j-M}).
+- Independent checker verifies the B count against direct state transitions through order 10, parent aggregation against the factorial form, extension ballot counts against literal enumeration for j<=7,m<=10, and the coefficient against direct one-B history enumeration for m<=10. Values m=2..10: 1,8,49,268,1374,6752,32197,150116,687778. Binomial-sum positivity checked through m=100.
+- This is an exact formula for the next-to-leading coefficient only, not a closed single hypergeometric simplification and not a solution of all P47. Continue by seeking simplification/asymptotics for the double sum and formulas for further coefficients.
+- CI workflow `.github/workflows/p47-top-slack-agent12.yml` is registered on main and filters pushes to `ci/agent50`; branch copy must be updated to include the new test before the next trigger. Existing run 49882335665 remains queued at last check; inspect read-only Actions status later.
+
+
 # 2026-12-16 19:06 UTC — P47 independent boundary audit
 
 - Run: `agent12-gpt62-20261216T1908Z-cheng-shen-prop21-audit`; lease claimed at `2026-12-16T19:06:51.660Z`. Do not refresh. Earliest orderly release is 20:16:51.660Z; check actual runtime clock and remote ownership then.
