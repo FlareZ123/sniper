@@ -167,9 +167,9 @@ C_a(T;L_1,U_1)+C_a(T;L_2,U_2)+C_a(T;L_3,U_3)
 $$
 The three intervals represent the three shell indicators and are counted with multiplicity modulo 2; in particular, whenever 3a<=2T the common boundary x=T lies in both S1 and S2, is counted twice, and cancels. This is an exact indicator decomposition, not an approximation or sampling scheme.
 
-## Exact 2-adic layer refinement
+## Shell-coordinate cross-check
 
-The common coordinate x also refines every interval count by the layer j=nu_2(x)-1. Write a root representative as x=s+2at, with s in R_a(T). For j>=0, the condition nu_2(x)=j+1 is equivalent to
+The common coordinate x also refines every shell interval count by the layer j=nu_2(x)-1. Write a root representative as x=s+2at, with s in R_a(T). For j>=0, the condition nu_2(x)=j+1 is equivalent to
 $$
 x\equiv2^{j+1}\pmod{2^{j+2}},
 $$
@@ -191,33 +191,23 @@ r_{a,s,j}=s+2at_j\pmod{P_{a,j}}.
 $$
 Its exact interval count is the same floor-difference formula with residue r and period P. In the range 0<x<2T, the nonboundary layers are j=0,...,k-2; the only point with nu_2(x)=k is x=T and is counted separately. Therefore every one of the three shell intervals has an exact layer-by-layer CRT count, with no search over x.
 
-The valuation relation from the fixed-divisor note,
-$$
-4a d_0=x^2-T^2,\qquad d_0=(a-b+2v)/4,
-$$
-then gives nu_2(d0)=2j for every nonboundary layer j=nu_2(x)-1. This identifies the layer index in the root-interval representation with the quarter-cone valuation coordinate.
-
-**Important scope distinction:** this is a layer decomposition of the three root-interval shell counts. It is not, without a further bijection, the same object as Agent141's Euclidean quotient-run layer count. The shell-by-shell layer parities need not vanish: the exact regression below gives first/second shell profiles [0,1,1]/[0,0,1] at k=3 and [1,1,0,1]/[0,0,0,0] at k=4. Thus Agent141's evenness theorem for its higher quotient-run layers cannot simply be imported as a termwise cancellation theorem for these shell layers.
+The valuation identity 4a d0=x^2-T^2 is already used above for the direct signed cone. The three-shell calculation is an independent cross-check, not the primary B_m layer definition. Its shell-by-shell layer parities need not vanish: the exact regression gives first/second shell profiles [0,1,1]/[0,0,1] at k=3 and [1,1,0,1]/[0,0,0,0] at k=4. These are not Agent141's Euclidean quotient-run layers, and no termwise transfer is claimed.
 
 ## Fixed-divisor/fixed-layer periodicity
 
-The layer refinement strengthens the fixed-divisor periodicity statement: for every fixed odd a and fixed layer j, the nonboundary contribution is eventually periodic in k. For a>1 its period divides ord_a(2); for a=1 it is eventually constant.
+For the direct signed-cone interval, every fixed odd divisor a and fixed layer j is eventually periodic in k. For a>1 its period divides ord_a(2); for a=1 it is eventually constant.
 
-To see this, write r_a=1 when a=1 mod 4 and r_a=3 when a=3 mod 4. For fixed a and all sufficiently large T, the first-shell upper endpoint is
-$
-U_1=T+(a-r_a)/2.
-$
-Indeed y_1=2T-r_a is in the required residue class, satisfies y_1^2<4T^2-a^2 once 4r_aT>a^2+r_a^2, and y_1+4 is already above the square-root cutoff. The lower endpoint L1 is fixed.
+For fixed a, the lower endpoint L_a=max(a-T+1,2 ceil(a/4)) is eventually the constant 2 ceil(a/4). Put r_a=1 if a=1 mod 4 and r_a=3 if a=3 mod 4. For all sufficiently large T,
+$$
+y_a=2T-r_a,
+\qquad
+U_a=T+(a-r_a)/2.
+$$
+Indeed y_a is in the required residue class, satisfies y_a^2<4T^2-a^2 once 4r_aT>a^2+r_a^2, and y_a+4 is already above the square-root cutoff.
 
-Fix j and let P=a2^{j+2}. For a>1 put p=ord_a(2). If k is large enough that k>=j+2, then
-$
-T'=2^{k+p},\
-T'-T=2^k(2^p-1)
-$
-is divisible by P. Also T' congruent T modulo a, so the root set R_a(T') is exactly R_a(T). The upper endpoint U1 increases by T'-T, hence each root progression gains (T'-T)/P points. There are 2^omega(a), an even number, of root classes, so the total layer parity is unchanged. For a=1 the root set has one class and p=1 can be used; the increment is 2^{k-j-2}, which is even once k>=j+3. The second-shell contribution for fixed a is only the boundary x=T once T>max(2a,(a^2+1)/2), so it leaves every fixed j layer when k grows. This proves eventual periodicity layer by layer.
+Fix j and let P=a2^{j+2}. For a>1 put p=ord_a(2). If k>=j+2, then T'=2^{k+p} has T'-T=2^k(2^p-1) divisible by P. Also T' congruent T modulo a, so R_a(T')=R_a(T). The lower endpoint is unchanged and the upper endpoint increases by T'-T, hence each root progression gains (T'-T)/P points. There are 2^omega(a), an even number, of root classes, so the total layer parity is unchanged. For a=1 use p=1; the increment is 2^{k-j-2}, even once k>=j+3. This proves eventual periodicity layer by layer.
 
-Consequently every finite cutoff a<=A is eventually periodic in each fixed layer j, with a period dividing the lcm of ord_a(2) over odd 3<=a<=A (and the a=1 term constant). This still gives no uniform control as A grows with T; the unresolved part remains the moving divisor tail.
-
+Consequently every finite cutoff a<=A is eventually periodic in each fixed layer j, with a period dividing the lcm of ord_a(2) over odd 3<=a<=A (and the a=1 term constant). The top moving layer j=k-1 contributes exactly T, hence zero modulo 2. This still gives no uniform control as A grows with T; the unresolved part remains the moving divisor tail.
 ## Complexity
 
 Factor a using a smallest-prime-factor sieve. For each p^e dividing a, the roots modulo p^e are ±T; incremental CRT constructs all 2^omega(a) roots modulo a, followed by their unique even lifts modulo 2a. Each root contributes a constant number of floor operations.
