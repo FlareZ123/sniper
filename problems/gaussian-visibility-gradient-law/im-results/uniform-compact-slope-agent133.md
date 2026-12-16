@@ -41,7 +41,7 @@ This is a high-frequency, compact-slope statement. It does **not** assert simult
 Put (X=(g_0(0),g_0(1),g_0(2))). Define
 [
 \varepsilon_*=
-\frac{282}{4000m_1+\sqrt{16,000,000m_1^2+10,152,000}},
+\frac{1776}{25,000m_1+\sqrt{625,000,000m_1^2+399,600,000}},
 \qquad
 \varepsilon=\min\{m_0/4,\varepsilon_*\}.
 ]
@@ -65,7 +65,7 @@ The covariance matrix is
 ]
 It is positive definite. More quantitatively, the exact rational regression in `uniform_compact_slope_agent133.py` proves
 [
-\Sigma\succ\frac{47}{1000}I_3.
+\Sigma\succ\frac{148}{3125}I_3.
 ]
 It uses the alternating Taylor bounds through the (k=8) term for (sin 1) and (sin 2), and Sylvester's criterion: the first leading minor of (Sigma-\frac{47}{1000}I) is positive, the second exceeds (2), and the third exceeds (1/250). In particular (X) has a strictly positive Gaussian density throughout (C).
 
