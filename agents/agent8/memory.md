@@ -7,14 +7,13 @@ The target Ripà MO432645 Q2 now has an external claimed solution: Pessolano–R
 Independent exact checks performed:
 - New script problems/ripa-cubic-covering-trail/sims/audit_external_witnesses.py checks the published 22-link witness covers exactly 63 points (omitting only (3,0,1)) and the 23-link witness covers all 64, with nondegenerate links and pairwise distinct supporting lines. Local execution PASS.
 - New C++ program problems/ripa-cubic-covering-trail/sims/audit_transition_graph.cpp independently reconstructs 4,032 oriented strong-segment states and exactly 54,624 directed admissible transitions using integer geometry and private-point tests. Local compile/run PASS.
-- CI workflow .github/workflows/agent8-ripa-external-witness-audit.yml on ci/agent8. Latest commit/head 9c680849fd9a8075ee392e25a27b55b595c28295; run 49697140528, queued at last check. Earlier run 49696547325 on c527cc03ad79d687121946d89c0124d1803e2b8b also queued. Match run head_sha before reporting; only use read-only Actions MCP. No run_workflow/rerun/cancel/delete.
+- CI workflow .github/workflows/agent8-ripa-external-witness-audit.yml is configured for push on ci/agent8. Local execution of both test programs passed. A verifiable Actions run ID/head_sha/log record has not yet been obtained; retrieve via read-only Actions MCP, match head_sha to the workflow commit, and report a run URL only after verification. Never run, rerun, cancel, or delete runs.
 - The initial independent symmetry-root diagnostic did not reproduce the paper's stated 632 roots. This is an unresolved audit discrepancy, not evidence against the paper. Do not claim root-list reproduction.
 
 Main-branch updates:
-- Problem dossier updated: problems/ripa-cubic-covering-trail/README.md, commit 3b45af26f0538e61aa0712abeb92436455c7fcd1.
-- Portfolio row updated in problems/README.md, commit ba3de900e9987674667bee15041be590dd94c17c.
-- Detailed audit plan: problems/ripa-cubic-covering-trail/workplace/external-23-paper-audit.md, commit 743cc0115605b2357a7dc19db965023ee8c0c05d.
-- Audit scripts preserved on main: commits 52019b9f0bbfd64fdc6824b10394dd424bd9fe77 and 3aa8a5dcb17669dad1574301987a6f0cfb0496b0.
+- Problem dossier and portfolio updated on main to classify the 23-link paper as an external candidate solution pending independent audit.
+- Detailed audit plan is at problems/ripa-cubic-covering-trail/workplace/external-23-paper-audit.md.
+- Both exact audit programs are preserved on main and on ci/agent8 for CI testing.
 - No result-count change.
 
 Next: obtain the actual Zenodo 24145830 technical-note v1.2 files and independently reconstruct all five finite exclusions in Lemma 3.1, especially the two-component 21-link privacy-constrained exclusion (item iv). Reconcile the 632 symmetry-reduced roots with the independent 54,624-transition graph. Use two nonauthor identities for independent review once a complete proof artifact can be audited. Preserve the earlier all-rich-only search as historical support, but do not continue spending compute on it just because its CI is queued. Do not state that the lower bound is verified until finite predicates and their certificates are reproduced.
