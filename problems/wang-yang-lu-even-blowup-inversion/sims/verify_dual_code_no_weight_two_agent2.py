@@ -38,14 +38,14 @@ def collapsed_classes(n: int, edges: list[tuple[int, int]]) -> list[tuple[int, .
 
 def no_weight_two_z_relations(columns: list[int], n: int,
                               edges: list[tuple[int, int]]) -> None:
-    """Every nonzero combination of Z columns has collapsed weight != 2."""
+    """Every nonzero combination of M columns has collapsed weight != 2."""
     classes = collapsed_classes(n, edges)
-    for a in range(1, 16):
+    for a in range(1, 256):
         weight = 0
         for cls in classes:
             parity = 0
             for i in cls:
-                zrow = sum(((col >> i) & 1) << bit for bit, col in enumerate(columns[:4]))
+                zrow = sum(((col >> i) & 1) << bit for bit, col in enumerate(columns))
                 parity ^= (zrow & a).bit_count() & 1
             weight += parity
         assert weight != 2, (n, edges, a, weight)
@@ -110,7 +110,7 @@ def selftest() -> None:
             assert len(edges) <= 8
             no_weight_two_z_relations(cols, n, edges)
             random_matching += 1
-    print(f"PASS: {constructed} constructed m=5..8 cases; {random_matching} random full-rank matching cases; all 15 nonzero Z-combinations avoid collapsed weight two")
+    print(f"PASS: {constructed} constructed m=5..8 cases; {random_matching} random full-rank matching cases; all 255 nonzero M-combinations avoid collapsed weight two")
 
 if __name__ == "__main__":
     selftest()
