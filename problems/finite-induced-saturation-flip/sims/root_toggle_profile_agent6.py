@@ -14,6 +14,20 @@ def tight_endpoint_may_be_column(profile_size, q, m):
     return m - profile_size >= q
 
 
+def admissible_roles(toggle, tight_u, tight_v):
+    """Role pairs forced by the toggled adjacency and the profile lemma."""
+    if toggle == "add":
+        candidates = (("row", "column"), ("column", "row"))
+    elif toggle == "delete":
+        candidates = (("row", "row"), ("row", "column"),
+                      ("column", "row"), ("column", "column"))
+    else:
+        raise ValueError(toggle)
+    return tuple((u, v) for u, v in candidates
+                 if (not tight_u or u == "row")
+                 and (not tight_v or v == "row"))
+
+
 class RootToggleProfileTests(unittest.TestCase):
     def test_binary_plane_distance(self):
         self.assertEqual(plane_changed_masks((0, 0)), 0)
@@ -40,14 +54,23 @@ class RootToggleProfileTests(unittest.TestCase):
     def test_tight_endpoint_role_table(self):
         for t in range(2, 101):
             q, m = 6 * t, 12 * t - 2
-            # Added B-B edge: endpoints are opposite shores. A tight
-            # endpoint cannot be the column endpoint.
-            self.assertFalse(m - (q - 1) >= q)
-            # Deleted B-B edge: if the endpoints are opposite shores,
-            # the same column restriction applies; if same-shore, a
-            # tight endpoint can only be on the row shore when the other
-            # endpoint is also a column-side candidate.
-            self.assertLess(m - (q - 1), q)
+            self.assertFalse(tight_endpoint_may_be_column(q - 1, q, m))
+            self.assertTrue(tight_endpoint_may_be_column(q - 2, q, m))
+            # Added edges force opposite shores. A tight endpoint must
+            # be the row endpoint, so two tight endpoints are impossible.
+            self.assertEqual(admissible_roles("add", True, True), ())
+            self.assertEqual(admissible_roles("add", True, False),
+                             (("row", "column"),))
+            self.assertEqual(admissible_roles("add", False, True),
+                             (("column", "row"),))
+            # Deleted edges leave a nonedge. If both endpoints are tight,
+            # only the row-row placement can contain x.
+            self.assertEqual(admissible_roles("delete", True, True),
+                             (("row", "row"),))
+            self.assertEqual(admissible_roles("delete", True, False),
+                             (("row", "row"), ("row", "column")))
+            self.assertEqual(admissible_roles("delete", False, True),
+                             (("row", "row"), ("column", "row")))
 
 
 if __name__ == "__main__":
