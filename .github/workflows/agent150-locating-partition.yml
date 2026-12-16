@@ -1,0 +1,23 @@
+name: Agent150 locating-partition graph atlas audit
+on:
+  push:
+    branches: [ci/agent150-locating-partition]
+    paths:
+      - 'problems/locating-dominating-2degenerate-no-perfect-matching/sims/exhaustive_small_graphs_agent150.py'
+      - '.github/workflows/agent150-locating-partition.yml'
+permissions:
+  contents: read
+jobs:
+  exact-atlas-and-seeded-sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install exact graph-enumeration dependency
+        run: python -m pip install networkx==3.5
+      - name: Verify graph atlas, fixed-seed sample, and no-matching witness
+        run: python3 problems/locating-dominating-2degenerate-no-perfect-matching/sims/exhaustive_small_graphs_agent150.py
