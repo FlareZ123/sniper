@@ -39,7 +39,10 @@ In the rotated coordinates y=R^T x, the covariance is
   Cov(H_lambda(x),H_lambda(z))
     = lambda^{-2} r_0(lambda(y_1-z_1))
       + sum_{j=2}^n r_{j-1}(y_j-z_j),
-where r_j is the covariance of g_j. It depends only on x-z, so H_lambda is stationary. Its spectral measure is the sum of the scaled atomless measure of g_0 on the first coordinate axis and the atomless measures of g_1,...,g_{n-1} on the remaining coordinate axes. This sum has no atoms. The Gaussian ergodicity criterion (Maruyama) therefore gives ergodicity under the full R^n translation action. This is ergodicity, not generally mixing: for n>=2, covariance need not tend to zero along translations parallel to the first axis because the transverse coordinate terms remain at zero lag.
+where r_j is the covariance of g_j. It depends only on x-z, so H_lambda is stationary. Its spectral measure is the sum of the scaled atomless measure of g_0 on the first coordinate axis and the atomless measures of g_1,...,g_{n-1} on the remaining coordinate axes. This sum has no atoms. The Gaussian ergodicity criterion (Maruyama) therefore gives ergodicity under the full R^n translation action. This is ergodicity, not generally mixing: for n>=2,
+  lim_{t->infinity} Cov(H_lambda(0),H_lambda(t e_1))
+    = sum_{j=1}^{n-1} Var(g_j(0)) > 0,
+because the transverse coordinate terms remain at zero lag.
 
 In these coordinates the gradient components are
   (g_0'(lambda y_1), g_1'(y_2), ..., g_{n-1}'(y_n)).
