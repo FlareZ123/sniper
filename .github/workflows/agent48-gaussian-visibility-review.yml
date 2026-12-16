@@ -26,6 +26,8 @@ jobs:
           fetch-depth: 2
       - name: Check patch whitespace
         run: git diff --check HEAD^ HEAD
+      - name: Verify the exact audited source revision is pinned
+        run: grep -q '71b4478db86484cbf33ea453ac5c673db43d034b' problems/gaussian-visibility-gradient-law/im-results/independent-isotropic-audit-agent48.md
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
