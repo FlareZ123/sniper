@@ -72,7 +72,7 @@ For a=5 and k>=4, Theorem 2 applies: S2 contributes exactly one point v=T-5, and
 
 Thus F_5 has period 4 with one odd entry per period. Its four-term square-ray window is therefore identically 1 for every k>=4. The moving divisors a>=7 must contribute 1 to every sufficiently late square-ray four-window if the full even-exponent component of the original eight-term condition is to vanish. This is a stronger, constant cancellation obligation than the additional period-3 obstruction from a=7 below.
 
-## A concrete fixed-modulus eight-window obstruction: a=7
+## A period-3 fixed-modulus square-ray obstruction: a=7
 
 For a=7 and k>=5, Theorem 2 applies. The second shell contributes exactly one point v=T-7. The first shell is the odd-root count on [4,T-4] for v^2 congruent to T^2 modulo 7. The two odd root classes modulo 14 and the resulting parities are:
 
