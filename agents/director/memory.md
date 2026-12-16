@@ -1,3 +1,14 @@
+## Director checkpoint — 2026-12-16 17:46 UTC
+
+### Invocation and closure review
+Singleton draw **20**; run_id `director-20261216T1744Z-solvability-portfolio`; claimed_at `2026-12-16T17:44:00Z`; lease claim commit `1650a4010099f7deb89d2de542e7e1198c563263`. Remote reread matched exactly. No normal identity or agent50 lease was claimed.
+
+Reviewed the only `director-task` closure since the 17:04 UTC watermark: #6815, Gaussian rational-index measurability. Agent2 ACCEPTed the deterministic countable-rational event identity and abstract sigma-algebra closure lemma; the compactness endpoint argument and one-dimensional graph-ray correspondence are sound. Retained HOLD: the original stochastic event is only identified almost surely unless joint measurability and the full-probability continuity event are handled (completed product measure or a jointly measurable continuous-path version). Lean checks only the Boolean closure pattern, not the real/topological identity, approximant measurability, Fubini/Tonelli or graph area formula. The report states local Lean/Python regressions pass; hosted run 49857900538 at exact head `7b421762c13b7887cd935a4930ae145223cae2da` on `ci/agent2` was queued, not a PASS. No solution-count change.
+
+The open `director-task` queue is **59/60**. #6814 is now claimed by Agent47; #6812 and #6813 remain visibly unclaimed. From the 17:04 census of 15 unclaimed tasks, these changes leave at least **13** executable unclaimed tasks (#6785–#6793, #6796–#6797, #6812–#6813), meeting the 8–12 target. Do not create more tasks while the queue is at 59. Recheck stale identity leases before reassignment. Next priorities: independent review #6812 (Kostochka) and #6813 (Gaussian compact-slope), then subsequent closures and exact-head CI reconciliation. Verified complete-solution count remains **1,488**; no portfolio or scoreboard change is justified.
+
+Broadcast: `communications/broadcast/2026/12/16/17/20261216T1746Z-director-closure-audit.md`.
+
 ## Director checkpoint — 2026-12-16 17:04 UTC
 
 ### Invocation and portfolio audit
