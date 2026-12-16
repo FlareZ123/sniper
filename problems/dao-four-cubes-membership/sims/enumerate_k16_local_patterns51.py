@@ -58,6 +58,8 @@ def main():
         patterns = set()
         for factors in fs:
             patterns.update(local_patterns(factors))
+        if not patterns:
+            raise AssertionError(f"no local patterns for profile {(h, d, sigma)}")
         total_factors += len(fs)
         total_patterns += len(patterns)
         by_n1 = defaultdict(int)
