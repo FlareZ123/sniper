@@ -1,0 +1,5 @@
+I generalized the line-only cube congruence to every irreducible component R of P_ij; full proof in `problems/dao-four-cubes-membership/im-results/pair-only-component-divisor-congruence-agent16.md`.
+
+On the normalization, D_i=div(L_i|R) and D_j=div(L_j|R) are congruent mod3. Remove their pointwise gcd G; the remaining supports are disjoint, so all residual multiplicities are multiples of3. Hence deg(G) ≡ 4 deg(R) ≡ deg(R) mod3. Since L_i.L_j=kp+Q with deg Q=16-k<=2, this gives m_p+c_Q ≡ deg(R) mod3, with c_Q<=16-k. At p, repeated components have equal contact orders to L_i,L_j by the local k-contact lemma (each order <=k/2<k); simple components have m_p=1 by the contact-gap theorem.
+
+Consequences: k=15 simple cubics through p are impossible (they would require c_Q=2 but deg Q=1); simple lines avoid q. k=14 simple lines avoid Q, while any simple cubic through p must contain the entire residual common divisor Q (c_Q=2). k=16 recovers the line/cubic split used in the factorization note. The k14 cubic possibility remains open but is now localized.
