@@ -145,6 +145,14 @@ int pair_component_bound(W comp,int starts,int q,int cap){
   art_node[v]=(int)blocks.size()+(int)art_vertices.size();
   art_vertices.push_back(v);
  }
+ std::vector<int> full_matching(blocks.size());
+ std::vector<std::vector<int>> single_matching(blocks.size(),std::vector<int>(1<<q,-1));
+ for(int i=0;i<(int)blocks.size();++i)full_matching[i]=match_bound(block_masks[i],q);
+ auto one_match=[&](int bi,int v)->int{
+  int &value=single_matching[bi][v];
+  if(value<0)value=match_bound(block_masks[bi]&~(W(1)<<v),q);
+  return value;
+ };
  std::unordered_map<uint32_t,int> cache;
  auto pair_weight=[&](int bi,int a,int b)->int{
   if(a>b)std::swap(a,b);
@@ -152,9 +160,9 @@ int pair_component_bound(W comp,int starts,int q,int cap){
   auto it=cache.find(key);if(it!=cache.end())return it->second;
   W both=block_masks[bi]&~(W(1)<<a)&~(W(1)<<b);
   int value=std::min({(int)blocks[bi].size()-2,
-    2*match_bound(block_masks[bi],q)-1,
-    2*match_bound(block_masks[bi]&~(W(1)<<a),q),
-    2*match_bound(block_masks[bi]&~(W(1)<<b),q),
+    2*full_matching[bi]-1,
+    2*one_match(bi,a),
+    2*one_match(bi,b),
     2*match_bound(both,q)+1});
   cache.emplace(key,value);return value;
  };
