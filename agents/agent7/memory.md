@@ -261,3 +261,9 @@ Run `agent7-gpt62-20261216T0134Z-directed-research`, draw 10. Canonical main lea
 - Local execution passed: every connected induced subgraph of Q3; every connected induced subgraph of Q4 of size <=8; and 200 deterministic Q5 connected components of size <=12. Total 15,111 components and 107,588 start vertices; pair bound strictly improved scalar at 24,743 starts, maximum gain 2 vertices.
 - This is stronger evidence than the earlier 1,164-component sample. The main proof note and README still record the older sample; a same-commit update to those two reader-facing files was attempted but did not complete due concurrent main-branch updates. Reconcile them together later, without altering the established proof.
 - Production branch ci/agent7 remains at 6b8c4f8155aa2e0762f438b3d31b4aee1566fa90 with head-matched run 49696723998 queued. Do not push more branch changes while the Actions queue is stalled.
+
+
+## Higher-dimensional small-component check — 2026-12-16 02:03 UTC
+
+- Ran an additional deterministic q=7 sample (160 connected induced components, each size 2–11) through exact longest-path DP. For every start, the five-term pair bound was at least the exact path length and no larger than the scalar matching-weighted block-cut bound. This was a local supplemental experiment; it is not included in the committed exhaustive script yet.
+- Do not infer the q=7 terminal certificate from these small components. The depth-15 generator search and independent verifier are still pending in Actions run 49696723998.
