@@ -278,3 +278,29 @@ Taking (s=\log(h/(2c\eta))), and choosing (h/(2c\eta)\ge e^2), gives
 The actual/ghost weights ((2,1)) are dominated by the all-points weight (2^{N_{\rm rare}}), so the same upper bound applies to the pooled weighted process. This makes the high-count tail of pruned signature classes exponentially negligible.
 
 The complementary event (N_{\rm rare}<hk) is **not** disposed of by this estimate: its remaining vertices and parity constraints must be incorporated into the shared-exception/Palm decomposition. In particular, the bound does not justify simply deleting all rare classes at zero cost.
+
+
+### 10.3. Large-twist endpoint contraction (marginal statement only)
+
+There is a useful complementary estimate when the unmarked core is near-resonant but one signature twist is not. Let (Z_i(\chi;t)) be the local Poisson generating factor after twisting the unary target by a mark character \(\chi\), and let (d_i(\chi)) be its A46 phase deficit. Write (M_i(t)) for the common maximal envelope in the A46 phase identity. The triangle inequality in that identity gives
+[
+|Z_i(\chi;t)|\le M_i(t)(1-d_i(\chi)).
+]
+If the unmarked deficit is at most \(\epsilon\), A46's quantitative near-resonance estimate gives
+[
+Z_i(0;t)\ge M_i(t)(1-\delta(\epsilon)).
+]
+The endpoint Fourier coefficient therefore satisfies
+[
+|\widehat\mu_i(\chi)|
+=\frac{|Z_i(\chi;t)|}{Z_i(0;t)}
+\le\frac{1-d_i(\chi)}{1-\delta(\epsilon)}.
+]
+In particular, if (d_i(\chi)\ge\eta>\delta(\epsilon)), then
+[
+|\widehat\mu_i(\chi)|\le
+1-\frac{\eta-\delta(\epsilon)}{1-\delta(\epsilon)}<1,
+]
+so the corresponding endpoint bit has both values with probability bounded away from zero.
+
+This is a rigorous marginal endpoint contraction for a large twist and complements the all-twists-small marked-endpoint theorem. It does **not yet** give two bounded occupancy atoms conditional on each endpoint. Consequently it cannot simply be substituted into §10.1's fixed-total-count estimate; a joint endpoint/count coefficient bound is still required for this branch.
