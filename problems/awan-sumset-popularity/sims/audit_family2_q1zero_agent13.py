@@ -22,7 +22,11 @@ a1 = (u + v) / 2
 x1 = (u - v) / 2
 y1 = z + u / 3
 F2_uzv = sp.expand(F2.subs({a: a1, x: x1, y: y1}))
-C = sp.expand(F2_uzv - (3 * z**4 + (u**2 + 3 * v**2) * z**2 + u * (u - 3 * v) * (u + 3 * v) * z / 9))
+assert sp.factor(F2_uzv.coeff(z, 4) - 3) == 0
+assert sp.factor(F2_uzv.coeff(z, 3)) == 0
+assert sp.factor(F2_uzv.coeff(z, 2) - (u**2 + 3 * v**2)) == 0
+assert sp.factor(F2_uzv.coeff(z, 1) - u * (u - 3 * v) * (u + 3 * v) / 9) == 0
+C = sp.expand(F2_uzv.coeff(z, 0))
 assert sp.factor(F2_uzv - (3 * z**4 + (u**2 + 3 * v**2) * z**2 + u * (u - 3 * v) * (u + 3 * v) * z / 9 + C)) == 0
 assert sp.factor(C.subs(u, 0) / v**4 + (2 * k + 1) ** 4 / 16) == 0
 assert sp.factor(C.subs(u, 3 * v) / v**4 + (k - 1) ** 4 + 15) == 0
