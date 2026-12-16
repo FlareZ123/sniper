@@ -55,60 +55,6 @@ DUAL_CODE_CUT = r"""
        if (!already_true) s.clause(clause);
      }
  }
- // The same dual-code condition applies to the four U columns. Choose the
- // canonical representatives supported on the free coordinates of qmap:
- // q(u)=y is represented by putting y on freeMask and zero on Z pivots.
- int free_index[17];
- for (int i=0; i<17; ++i) free_index[i] = -1;
- int free_count = 0;
- for (int i=0; i<c.n; ++i)
-   if ((c.freeMask >> i) & 1) free_index[i] = free_count++;
- assert(free_count == c.D);
- int urow[17][4] = {};
- for (int i=0; i<c.n; ++i) if (free_index[i] >= 0)
-   for (int b=0; b<4; ++b) urow[i][b] = Y[1<<b][free_index[i]];
- for (int a=1; a<16; ++a) {
-   vector<int> terms;
-   for (const auto &edge : pair_edges) {
-     vector<int> bits;
-     for (int b=0; b<4; ++b) if ((a>>b)&1) {
-       if (urow[edge.i][b]) bits.push_back(urow[edge.i][b]);
-       if (urow[edge.j][b]) bits.push_back(urow[edge.j][b]);
-     }
-     if (bits.empty()) continue;
-     int parity = bits[0];
-     for (int k=1; k<(int)bits.size(); ++k) parity = s.xor_(parity, bits[k]);
-     if (edge.var == -1) terms.push_back(parity);
-     else {
-       int term = s.var();
-       s.clause({-term, edge.var});
-       s.clause({-term, parity});
-       s.clause({term, -edge.var, -parity});
-       terms.push_back(term);
-     }
-   }
-   for (int i=0; i<c.n; ++i) {
-     vector<int> bits;
-     for (int b=0; b<4; ++b) if ((a>>b)&1)
-       if (urow[i][b]) bits.push_back(urow[i][b]);
-     if (bits.empty()) continue;
-     int parity = bits[0];
-     for (int k=1; k<(int)bits.size(); ++k) parity = s.xor_(parity, bits[k]);
-     int term = s.var();
-     s.clause({-term, unmatched[i]});
-     s.clause({-term, parity});
-     s.clause({term, -unmatched[i], -parity});
-     terms.push_back(term);
-   }
-   // The U-only collapsed codeword also cannot have weight exactly two.
-   for (int p=0; p<(int)terms.size(); ++p)
-     for (int q=p+1; q<(int)terms.size(); ++q) {
-       vector<int> clause = {-terms[p], -terms[q]};
-       for (int k=0; k<(int)terms.size(); ++k)
-         if (k!=p && k!=q) clause.push_back(terms[k]);
-       s.clause(clause);
-     }
- }
  // The collapsed images of all four Z columns span a space of dimension
  // at most 8-m. This includes singleton classes, unlike the pair-only cut.
  int present[16] = {};
