@@ -109,6 +109,93 @@ DUAL_CODE_CUT = r"""
        s.clause(clause);
      }
  }
+ // The collapsed images of all four Z columns span a space of dimension
+ // at most 8-m. This includes singleton classes, unlike the pair-only cut.
+ int present[16] = {};
+ for (int t=1; t<16; ++t) {
+   vector<int> sources;
+   bool fixed_true = false;
+   for (const auto &edge : pair_edges) {
+     int type = ztype[edge.i] ^ ztype[edge.j];
+     if (type != t) continue;
+     if (edge.var == -1) fixed_true = true;
+     else if (edge.var > 0) sources.push_back(edge.var);
+   }
+   for (int i=0; i<c.n; ++i)
+     if (ztype[i] == t) sources.push_back(unmatched[i]);
+   if (fixed_true) present[t] = -1;
+   else if (!sources.empty()) {
+     present[t] = s.var();
+     vector<int> reverse_clause = {-present[t]};
+     for (int x : sources) {
+       s.clause({-x, present[t]});
+       reverse_clause.push_back(x);
+     }
+     s.clause(reverse_clause);
+   }
+ }
+ vector<int> variable_edges;
+ int fixed_edges = 0;
+ for (const auto &edge : pair_edges) {
+   if (edge.var == -1) ++fixed_edges;
+   else if (edge.var > 0) variable_edges.push_back(edge.var);
+ }
+ vector<vector<int>> seen(variable_edges.size()+1, vector<int>(9, 0));
+ for (int i=1; i<=(int)variable_edges.size(); ++i) {
+   for (int j=1; j<=8; ++j) {
+     seen[i][j] = s.var();
+     if (seen[i-1][j]) s.clause({-seen[i-1][j], seen[i][j]});
+     if (j==1) s.clause({-variable_edges[i-1], seen[i][j]});
+     else if (seen[i-1][j-1])
+       s.clause({-variable_edges[i-1], -seen[i-1][j-1], seen[i][j]});
+   }
+ }
+ int ge[9] = {};
+ for (int k=5; k<=8; ++k) {
+   int need = k - fixed_edges;
+   if (need <= 0) ge[k] = -1;
+   else if (need > (int)variable_edges.size()) ge[k] = 0;
+   else ge[k] = seen[variable_edges.size()][need];
+ }
+ auto rank4 = [](vector<int> values) {
+   int pivot[4] = {};
+   int r = 0;
+   for (int x : values) {
+     for (int b=3; b>=0; --b) if ((x>>b)&1) {
+       if (pivot[b]) x ^= pivot[b];
+       else { pivot[b] = x; ++r; break; }
+     }
+   }
+   return r;
+ };
+ auto add_rank_clause = [&](const vector<int> &types, int threshold) {
+   if (rank4(types) != (int)types.size() || ge[threshold] == 0) return;
+   vector<int> clause;
+   if (ge[threshold] > 0) clause.push_back(-ge[threshold]);
+   for (int t : types) {
+     if (present[t] == 0) return;
+     if (present[t] > 0) clause.push_back(-present[t]);
+   }
+   s.clause(clause);
+ };
+ for (int k=5; k<=8; ++k) {
+   int need = 9-k; // m>=k implies rank(collapsed Z)<=8-k.
+   vector<int> types;
+   auto enumerate = [&](auto &&self, int first) -> void {
+     if ((int)types.size() == need) {
+       add_rank_clause(types, k);
+       return;
+     }
+     int remaining = need - (int)types.size();
+     for (int t=first; t<=16-remaining; ++t) {
+       types.push_back(t);
+       self(self, t+1);
+       types.pop_back();
+     }
+   };
+   enumerate(enumerate, 1);
+ }
+
 """
 
 def patch(source: Path, output: Path) -> None:
