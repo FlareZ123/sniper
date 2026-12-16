@@ -3,13 +3,6 @@
 from fractions import Fraction as F
 from math import comb, exp, pi, asin, sqrt
 
-def add(a, b):
-    out = [F(0)] * max(len(a), len(b))
-    for i, x in enumerate(a):
-        out[i] += x
-    for i, x in enumerate(b):
-        out[i] += x
-    return out
 
 def mul(a, b):
     out = [F(0)] * (len(a) + len(b) - 1)
@@ -18,20 +11,21 @@ def mul(a, b):
             out[i + j] += x * y
     return out
 
+
 def integral(poly, lo, hi):
     return sum(c * (F(hi) ** (k + 1) - F(lo) ** (k + 1)) / (k + 1)
                for k, c in enumerate(poly))
 
+
 def shift_one(poly):
-    # Return coefficients of poly(x+1).
     out = [F(0)] * len(poly)
     for k, c in enumerate(poly):
         for j in range(k + 1):
             out[j] += c * comb(k, j)
     return out
 
+
 def main():
-    # phi_3(x)=(1-x^2)^3 on [-1,1].
     phi = [F(1), F(0), F(-3), F(0), F(3), F(0), F(-1)]
     phi_prime = [F(0), F(-6), F(0), F(12), F(0), F(-6)]
 
@@ -51,19 +45,35 @@ def main():
     assert sigma22 == F(20, 39), sigma22
 
     det = sigma11 * sigma22 - sigma12 * sigma12
-    trace = sigma11 + sigma22
     assert det == F(130045, 778752), det
+    inv11, inv12, inv22 = sigma22 / det, -sigma12 / det, sigma11 / det
+
+    # Improved m=1 rectangle (1,4/3) x (1/7,19/14), area 17/42.
+    # The Mahalanobis norm is convex, so its maximum is at a corner.
+    corners = [
+        (F(1), F(1, 7)),
+        (F(1), F(19, 14)),
+        (F(4, 3), F(1, 7)),
+        (F(4, 3), F(19, 14)),
+    ]
+    q_values = [inv11 * x*x + 2*inv12*x*y + inv22*y*y
+                for x, y in corners]
+    q_max = max(q_values)
+    assert q_max == F(376977133, 76466460), q_max
+    area = F(17, 42)
+    p_lower = (float(area) / (2 * pi * sqrt(float(det)))
+               * exp(-float(q_max) / 2))
+    assert 0.01339 < p_lower < 0.01342
+    q_upper = 1 - p_lower / sqrt(2)
+    assert 0.99050 < q_upper < 0.99055
+
+    # The PR's original Euclidean-radius bound is also correct.
+    trace = sigma11 + sigma22
     disc = sqrt(float((sigma11 - sigma22) ** 2 + 4 * sigma12 ** 2))
     lambda_min = (float(trace) - disc) / 2
-    assert lambda_min > 0.2252
-
-    # m=1 rectangle (1,6/5) x (-1/2,1/2), area 1/5,
-    # and squared radius at most 169/100.
-    p_lower = (1 / (10 * pi * sqrt(float(det)))
-               * exp(-169 / (200 * lambda_min)))
-    assert 0.00182 < p_lower < 0.00184
-    q_upper = 1 - p_lower / sqrt(2)
-    assert 0.99870 < q_upper < 0.99872
+    p_old = (1 / (10 * pi * sqrt(float(det)))
+             * exp(-169 / (200 * lambda_min)))
+    assert 0.00182 < p_old < 0.00184
 
     # m=0 exact sign-probability illustration.
     rho_sq = F(10240, 36249)
@@ -74,8 +84,9 @@ def main():
     assert 0.8862 < q_zero < 0.8864
 
     print("PASS: exact phi3 integrals, normalized increment covariance, determinant,")
-    print("      and m=0/m=1 Gaussian blocker lower-bound regressions")
+    print("      improved m=1 Mahalanobis-rectangle bound, and m=0 sign formula")
     print(f"m=1 p lower bound: {p_lower:.12g}; limsup E[Q] upper bound: {q_upper:.12g}")
+
 
 if __name__ == "__main__":
     main()
