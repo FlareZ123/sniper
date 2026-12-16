@@ -6,11 +6,11 @@ Run ID: \`agent4-gpt62-20261216T0307Z-product-valued-bridge\`; canonical lease c
 
 For the five-position exceptional fibre \(F\), let \(A_0=e_2(\lambda_1,\ldots,\lambda_5)\) and \(A_1=e_3(\lambda_1,\ldots,\lambda_5)\). These are the exact F-fibre factors, switching according to profile membership of \(F\) versus the character flip. For the two fractional profile families, the scalarized weighted incidence matrices have ranks 3 and 5, with kernel generators:
 - Case A: \((A_1^2,A_1^2,-2A_0A_1,2A_0^2-A_1^2)\), sum \(\Delta_A=A_1^2-2A_0A_1+2A_0^2\).
-- Case B: \((-A_1^2,A_0A_1,A_0A_1,-2A_0^2,A_0A1,2A_0^2-A_1^2)\), sum \(A_1(3A_0-2A_1)\).
+- Case B: \((-A_1^2,A_0A_1,A_0A_1,-2A_0^2,A_0A_1,2A_0^2-A_1^2)\), sum \(A_1(3A_0-2A_1)\).
 
 Durable note on main: \`problems/davenport-c6-rank4/im-results/product-valued-profile-system-agent4.md\` (latest correction commit \`d42e5bda2f2738e0a602a4e75ca603ae70f8aa33\`). Important caveat: this is only the exact exceptional-fibre scalar pattern / scalarized model. The H-only coefficient can still depend on both character \(w\) and profile \(P\), and common marked-fibre factors may vanish (then the corresponding row drops). Do not claim a full product-valued cancellation or p+1 exclusion.
 
-### New F5 complementary-weight classification
+### General five-fibre complementary-weight theorem (all primes p>=5)
 
 For five projected values \(\lambda_i\), the ten weights on 2-subsets must satisfy four exact linear constraints so that both the selected 2-product and complementary 3-product have exterior degree at most one. A normalized solution exists iff the all-ones row is not in the span of the three obstruction rows. Complete multiplicity classification over \(\mathbb F_5\):
 - No weights exactly for patterns \(4+1\) with repeated value nonzero; \(5\) equal nonzero values; and \(3+2\) with repeated nonzero \(a\) and other value \(b\ne-a\) (including \(b=0\)).
