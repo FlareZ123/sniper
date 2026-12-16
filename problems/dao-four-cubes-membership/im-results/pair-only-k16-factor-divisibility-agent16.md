@@ -75,9 +75,9 @@ The total simple degree is 15, so \(15-q\) is divisible by three. Thus \(q\) is 
 \[
   q\in\{0,6,12\},\qquad M\in\{8,5,2\}.
 \]
-Every simple line through \(p\) is a flex tangent to \(L_i\), by the divisor-congruence argument in [pair-only-flex-line-audit-agent16.md](pair-only-flex-line-audit-agent16.md). The degree-12 dual-quartic pencil has at most 11 other tangent lines through \(p\), so \(q=12\) is impossible. Therefore
+Every simple line through \(p\) is a flex tangent to \(L_i\), by the divisor-congruence argument in [pair-only-flex-line-audit-agent16.md](pair-only-flex-line-audit-agent16.md). Each flex tangent is a cusp of the degree-12 dual quartic, so the pencil through \(p\), after accounting for \(T_pL_i\), contains at most five other flex tangent lines. Thus \(q\le5\), which eliminates \(q=6\) and \(q=12\). Therefore
 \[
-  \boxed{(q,M)=(0,8)\quad\text{or}\quad(6,5).}
+  \boxed{q=0,\qquad M=8.}
 \]
 
 Equivalently, the distinguished pair sum has exactly one of these simple-factor patterns:
