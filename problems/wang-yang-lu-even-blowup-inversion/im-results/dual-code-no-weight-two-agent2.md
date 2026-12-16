@@ -75,6 +75,14 @@ Thus rank(R)=8-m for the rank-8 matrices targeted by this frontier. Independentl
 
 The new independent regression checks the exact row rank and all 255 linear forms on 512 synthetic matching instances (orders 16 and 17, m=5,...,8), including canonical quotient representatives. A separate exhaustive truth-table check validates the cardinality recurrence on every Boolean input through length 10. The isolated C++20 injection harness compiles with `-Wall -Wextra -Werror`; exhaustive gate truth tables also validate the signed-literal XOR, AND, OR and OR-AND clauses. The exact unary-counter invariant is also proved for arbitrary finite Boolean lists in [Lean 4.36.0-rc2](../sims/verify_full_dual_counter_agent2.lean), using only the Lean core; `#print axioms not_exactly_two` reports only `propext` and `Quot.sound`. The kernel implication from pairwise-distinct binary columns to absence of weight-two kernel vectors is separately proved in [Lean](../sims/verify_dual_code_kernel_agent2.lean), with the same axiom report. The workflow on `ci/agent50` compiles the injected C++ and runs a bounded 16-shape-per-order smoke census; this is a syntax/propagation check, not an exhaustive 2,841/4,368-shape search. Latest run [49706732151](https://github.com/FlareZ123/sniper/actions/runs/49706732151) matches source head `b00b257016333ed65231721d689de378e476caed`; all four jobs remain queued at the latest read-only check. No SAT exclusion, tournament witness, solution-count change or [16,18] interval change is claimed.
 
+## Active-coordinate bound
+
+Let (t) be the number of nonzero columns of a generator matrix for the collapsed code (C), equivalently the number of pair/singleton classes on which some collapsed linear form is nonzero. Delete the (d-t) zero coordinates. This preserves the dimension (r=\operatorname{rank}(M)-m) and the absence of weight-two codewords. A parity-check matrix for the resulting ([t,r]) code has (t-r) rows. Its columns must be pairwise distinct, since equal columns would put a weight-two vector in the kernel. Therefore
+
+    t \le 2^{t-r}.
+
+For (r=3), this forces (t\ge 6); for (r=2), it forces (t\ge 4). For (r=1), it gives (t\ge1), and (t=2) is separately impossible because the unique nonzero codeword would then have weight two; hence (t=1) or (t\ge3). In the rank-eight specialization these apply to (m=5,6,7), respectively. This is a cheap necessary cardinality condition worth testing as a SAT propagation cut once the active-class flags are exposed. It is not yet encoded in the current wrapper and is not an exclusion result.
+
 ## Reproducibility and scope
 
 - Local deterministic regression passed 512 constructed full-rank matrices with exactly 5, 6, 7, or 8 matching edges (64 per order/edge count), checking all 255 nonzero M-combinations and canonical-section invariance.
