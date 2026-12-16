@@ -84,16 +84,40 @@ theorem nonstar_final_parents_positive (w : List Bool)
           exact run_pos_when_p_axis w (1, 0) (vadd (1, 0) (0, 1))
             (by decide) rfl hq (by simpa using ha)
 
-theorem m3_all_D_coefficient_positive (w : List Bool)
-    (ha : List.contains w true = true) (hb : List.contains w false = true) :
-    (((run w (1, 0) (0, 1)).2.1 + 3 * (run w (1, 0) (0, 1)).1.1) ^ 4
-      > (run w (1, 0) (0, 1)).2.1 ^ 4) := by
-  have h := nonstar_final_parents_positive w ha hb
-  have hp : 0 < (run w (1, 0) (0, 1)).1.1 := h.1.1
-  have hbase : (run w (1, 0) (0, 1)).2.1 <
-      (run w (1, 0) (0, 1)).2.1 + 3 * (run w (1, 0) (0, 1)).1.1 := by
-    exact Nat.lt_add_of_pos_right (Nat.mul_pos (by decide : 0 < 3) hp)
+theorem run_append (u v : List Bool) (p q : V2) :
+    run (u ++ v) p q = run v (run u p q).1 (run u p q).2 := by
+  induction u generalizing p q with
+  | nil => rfl
+  | cons a u ih =>
+      cases a <;> simp [run, ih]
+
+theorem run_false_replicate_preserves_p (n : Nat) (p q : V2) :
+    (run (List.replicate n false) p q).1 = p := by
+  induction n generalizing p q with
+  | zero => rfl
+  | succ n ih =>
+      rw [List.replicate_succ]
+      exact ih p (vadd p q)
+
+theorem retained_parent_positive_b_suffix (pre : List Bool) (m : Nat)
+    (ha : List.contains (pre ++ List.replicate m false) true = true)
+    (hb : List.contains (pre ++ List.replicate m false) false = true) :
+    Pos (run pre (1, 0) (0, 1)).1 := by
+  have h := nonstar_final_parents_positive (pre ++ List.replicate m false) ha hb
+  have hkeep : (run (pre ++ List.replicate m false) (1, 0) (0, 1)).1 =
+      (run pre (1, 0) (0, 1)).1 := by
+    rw [run_append]
+    exact run_false_replicate_preserves_p m (run pre (1, 0) (0, 1)).1
+      (run pre (1, 0) (0, 1)).2
+  rw [hkeep] at h
+  exact h.1
+
+theorem m3_coefficient_positive_for_any_incoming_Q (p1 q1 : Nat) (hp1 : 0 < p1) :
+    (q1 + 3 * p1) ^ 4 > q1 ^ 4 := by
+  have hbase : q1 < q1 + 3 * p1 :=
+    Nat.lt_add_of_pos_right (Nat.mul_pos (by decide : 0 < 3) hp1)
   exact Nat.pow_lt_pow_left hbase (by decide : 4 ≠ 0)
 
 #print axioms nonstar_final_parents_positive
-#print axioms m3_all_D_coefficient_positive
+#print axioms retained_parent_positive_b_suffix
+#print axioms m3_coefficient_positive_for_any_incoming_Q
