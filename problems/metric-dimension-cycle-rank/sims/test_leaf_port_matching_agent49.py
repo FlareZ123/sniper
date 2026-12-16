@@ -72,8 +72,8 @@ def check(n_left, n_right, edges):
 
 def main():
     exhaustive = 0
-    for nl in range(1, 4):
-        for nr in range(1, 4):
+    for nl in range(1, 5):
+        for nr in range(1, 5):
             slots = [(u, v) for u in range(nl) for v in range(nr)]
             for bits in product((0, 1), repeat=len(slots)):
                 es = [e for e, bit in zip(slots, bits) if bit]
