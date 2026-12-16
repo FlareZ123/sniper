@@ -1,0 +1,49 @@
+# Pair-deletion regular-card obstruction at the h+4 boundary
+
+**Status:** Analytic necessary condition for the unresolved degree-(k+2) boundary. Exhaustive small-graph regression passes for every labelled graph on five and six vertices. This is not a nonsaturation proof.
+
+## Theorem — partner-cover classification
+
+Let \(X\) be a finite simple graph on \(k+2\) vertices, where \(k\geq3\), and let \(0<\lambda<k-1\). Call an unordered pair \(\{u,w\}\) admissible when \(X-\{u,w\}\) is \(\lambda\)-regular. Suppose every vertex of \(X\) belongs to at least one admissible pair. Then the admissible-pair graph is not a star, and every vertex \(x\in V(X)\) satisfies
+\[
+\lambda\leq d_X(x)\leq\lambda+2.
+\]
+
+**Proof.** Let \(P\) be the graph on \(V(X)\) whose edges are the admissible pairs. The hypothesis says that \(P\) has no isolated vertices. For every edge \(uw\in E(P)\) and every \(x\notin\{u,w\}\), regularity of \(X-\{u,w\}\) gives
+\[
+d_X(x)-\mathbf1_{xu\in E(X)}-\mathbf1_{xw\in E(X)}=\lambda. \tag{1}
+\]
+
+Suppose \(P\) is a star with centre \(c\). Since \(P\) has no isolated vertices, every \(y\ne c\) is joined to \(c\) in \(P\). Fix \(z\ne c\). For every \(y\notin\{c,z\}\), apply (1) to the admissible pair \(cy\):
+\[
+\mathbf1_{zy\in E(X)}=d_X(z)-\lambda-\mathbf1_{zc\in E(X)}.
+\]
+The right-hand side is independent of \(y\). Thus each vertex of \(X-c\) is adjacent either to all other vertices of \(X-c\), or to none. Symmetry and the presence of at least three vertices in \(X-c\) imply that \(X-c\) is complete or empty. But \(X-\{c,y\}\) is then respectively complete or empty on \(k\) vertices, so its regular degree is \(k-1\) or \(0\), contradicting \(0<\lambda<k-1\). Hence \(P\) is not a star.
+
+For any \(x\in V(X)\), if every edge of \(P\) were incident to \(x\), then the absence of isolated vertices would make \(P\) a star centred at \(x\). Since \(P\) is not a star, choose an admissible pair \(uw\) avoiding \(x\). Equation (1) now yields
+\[
+d_X(x)=\lambda+\mathbf1_{xu\in E(X)}+\mathbf1_{xw\in E(X)}
+\in\{\lambda,\lambda+1,\lambda+2\}.
+\]
+This proves the claims. \(\square\)
+
+## Application to induced-saturated hosts
+
+Let \(H\) be \(k\)-regular and suppose every neighbourhood \(H[N_H(a)]\) is \(\lambda\)-regular, with \(0<\lambda<k-1\). If a finite \(H\)-induced-saturated graph \(G\) has a vertex \(v\) of degree \(k+2\), put \(X=G[N_G(v)]\).
+
+For each \(u\in N_G(v)\), delete \(vu\). In the induced copy of \(H\) in \(G-vu\), the image of \(v\) has exactly \(k\) neighbours. There are \(k+1\) vertices in \(N_G(v)\setminus\{u\}\), so exactly one, say \(w\), is omitted from the copy. The remaining \(k\) vertices induce the neighbourhood of the image of \(v\) in \(H\), and therefore \(X-\{u,w\}\) is \(\lambda\)-regular. Thus every vertex of \(X\) belongs to an admissible pair, and the theorem applies:
+\[
+\boxed{\lambda\leq d_X(x)\leq\lambda+2\quad(x\in V(X)).}
+\]
+
+The argument applied in the complement gives the same restriction on the induced graph of non-neighbours of \(v\), using the complement's local degree when it is interior. At the two-sided \(h+4\) boundary the earlier degree-interval theorem already forces \(G\) to be \((k+2)\)-regular. The present result consequently constrains both sides of each vertex's neighbourhood/non-neighbourhood partition.
+
+This is a local compatibility restriction only. It does not show that the constrained neighbourhood graphs cannot be assembled globally, and it does not rule out an order-\(h+4\) host.
+
+## Exhaustive regression
+
+The companion Python test enumerates every labelled simple graph on five and six vertices, all interior values of \(\lambda\), and all candidate deleted pairs. Among graphs for which every vertex has an admissible partner, it checks that the admissible-pair graph is not a star and that all degrees lie in \([\lambda,\lambda+2]\). The run examines 350 qualifying six-vertex graph/parameter cases; there are no qualifying five-vertex cases. This finite census is a regression of the lemma, not its proof.
+
+## Next obligation
+
+Use the simultaneous restrictions on the neighbourhood and non-neighbourhood of each vertex, together with the cross-edge incidence forced by global \((k+2)\)-regularity, to derive a contradiction for an explicit infinite family or construct an actual host. The local degree interval alone is insufficient.

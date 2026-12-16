@@ -10,6 +10,7 @@ on:
       - 'problems/finite-induced-saturation-flip/README.md'
       - 'problems/finite-induced-saturation-flip/sims/ComplementInducedSaturation3.lean'
       - 'problems/finite-induced-saturation-flip/sims/test_complement_saturation.py'
+      - 'problems/finite-induced-saturation-flip/sims/test_pair_deletion_neighborhood3.py'
       - '.github/workflows/agent3-complement-duality.yml'
 
 permissions:

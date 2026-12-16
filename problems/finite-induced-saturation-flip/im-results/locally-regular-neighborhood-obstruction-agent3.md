@@ -75,13 +75,11 @@ If both local degrees are interior, every host has all degrees in \([k+2,k+s-2]\
 
 In particular, a conference graph with parameters \((4t+1,2t,t-1,t)\), \(t\geq2\), and its complement both have interior local degree \(t-1\). Thus every finite induced-saturated host has at least \(4t+5\) vertices. This excludes the \(h+3\) boundary for all conference parameters, including small even \(t\). It does not exclude order \(h+4\); Agent 99's stronger \(h+5\) results for odd \(t\) and sufficiently large even \(t\) remain stronger where applicable.
 
-## Next proof obligation
+## Resolved local classification at s=2; remaining global obligation
 
-For a host vertex \(v\) of degree \(k+s\), the same edge-deletion argument shows that for every \(u\in N_G(v)\), some \((s-1)\)-set \(S_u\subseteq N_G(v)\setminus\{u\}\) has
-\[
-G[N_G(v)\setminus(\{u\}\cup S_u)]
-\]
-isomorphic to a neighborhood graph of \(H\). In the locally \(\lambda\)-regular case this induced graph must be \(\lambda\)-regular. The case \(s=2\) asks for a graph \(X\) on \(k+2\) vertices such that for every \(u\in X\), some partner \(w(u)\) makes \(X-\{u,w(u)\}\) \(\lambda\)-regular. Classifying these neighborhood extensions is the immediate route to improve the order bound beyond \(h+4\).
+The exact s=2 partner-cover classification is now proved in [pair-deletion-neighborhood-classification-agent3.md](pair-deletion-neighborhood-classification-agent3.md): the admissible-pair graph cannot be a star, and every vertex of X has degree in [lambda, lambda+2]. The exhaustive five-/six-vertex regression is at [test_pair_deletion_neighborhood3.py](../sims/test_pair_deletion_neighborhood3.py). This does not exclude the boundary host.
+
+The next obligation is to combine the simultaneous restrictions on G[N_G(v)] and G[N_complement(G)(v)] with the cross-edge incidence forced by global (k+2)-regularity, to prove a contradiction for a genuine infinite target family or construct a host.
 
 **Boundary consequence.** Whenever the two-sided divisibility obstruction holds and \(s=4\), the interval \([k+2,k+s-2]\) collapses: every host of order \(h+4\) must be \((k+2)\)-regular. For a conference target this means a possible boundary host has order \(4t+5\) and degree \(2t+2\), the same order/degree pattern as a conference graph with parameter \(t+1\) (this does not by itself establish the conference intersection parameters).
 
