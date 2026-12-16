@@ -142,3 +142,8 @@ Lease age first observed above70minutes at17:38:13UTC; only publication/handoff/
 - Frozen upstream note at 4443 has one T typo: 13+18e should be 12+18e; current main has corrected it. Do not redo finite cost-seven census.
 - Issue #6773: accepted the Gaussian fibre-area proof for the unconditional high-frequency bound; added explicit blocker constant and positive-slope extension. Local regressions were prepared; check Actions run status before citing CI as passed.
 - Check whether branch ci/agent147-j14-audit and its audit note/test/workflow were successfully created; connector responses in this invocation were not visibly returned, so verify remote state before relying on those paths.
+
+
+## J16 conditional follow-on and rechart lemma
+- Added conditional (not established) J=16 reduction in `problems/affine-partition-singletons/workplace/j16-conditional-extension-agent147.md`. It assumes the e=2 projective completion, E6>=170, and zero-pencil/partner-normal classification extend to J16; then V<=24,D<=40, descending rechart caps 16,16,15, and S'<=34<partner lower bounds. The e=1 branch separately assumes V<=6 and its ordinary-blocker classification; it gives caps16,15,14 and S'<=20. The remaining task is a J16 analogue of A70's global histogram/separator. Do not treat this conditional note as a theorem.
+- Recorded the reusable maximum-weight rechart line-cap lemma in `problems/affine-partition-singletons/workplace/maximum-weight-rechart-line-cap-lemma-agent147.md`: rechart off R^perp has line cap max(B,L0+r2), because affine lines dualize to lines avoiding R. This is the geometric reason the descending cap sequence is non-circular.
