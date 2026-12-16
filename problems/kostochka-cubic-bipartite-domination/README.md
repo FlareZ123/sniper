@@ -22,4 +22,4 @@ The exact finite witness replay is in `sims/verify_terminal_kernel_agent7.py`; a
 
 ## Remaining open scope
 
-The arguments above do not handle cubic bipartite graphs containing at least two 4-cycles. The full Kostochka conjecture remains open here. Do not count this subcase theorem as a solution of the full original conjecture.
+By applying the zero-cycle theorem and the exactly-one-cycle theorem componentwise, the bound also holds when every connected component contains at most one 4-cycle. The arguments above do not handle a connected component containing two or more 4-cycles. The full Kostochka conjecture remains open here. Do not count this subcase theorem as a solution of the full original conjecture.
