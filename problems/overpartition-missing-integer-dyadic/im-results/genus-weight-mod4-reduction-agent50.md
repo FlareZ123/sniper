@@ -191,6 +191,26 @@ A_S(t)=2^{|S|}\sum_{T\supseteq S}B_T(t),
 B_T(t)=\sum_{S\supseteq T}(-1)^{|S|-|T|}\frac{A_S(t)}{2^{|S|}}.
 \tag{7}
 \]
+### Supersingular correction is constant on the odd ray
+
+The supersingular correction in (7) can be reduced to the single field \(\mathbb F_2\). Use the model
+\[
+E_0:y^2+y=x^3
+\]
+over \(\mathbb F_2\). It has three rational points, so its Frobenius \(\pi\) has trace \(0\) and satisfies \(\pi^2+2=0\) by Cayley–Hamilton. Thus \(\pi^2=[-2]\) as an endomorphism. Since every \(d\mid285\) is odd, multiplication by \(-2\) preserves every cyclic subgroup of order \(d\). Hence Frobenius squared fixes every geometric cyclic subgroup, and therefore every point in the supersingular fiber of \(X_0(d)\). It follows that
+\[
+SS_d(t)=SS_d(1)\qquad\text{for every odd }t.
+\tag{8}
+\]
+At \(t=1\), \(q=2\), the only ordinary trace pair is \(u=\pm1\), with \(\Delta=-7\) and Deuring weight \(\mathcal H(-7)=1\). Consequently the finite correction is explicitly
+\[
+SS_d(1)=3-\operatorname{Tr}\!\left(T_2\mid S_2(\Gamma_0(d))\right)
+-2^{\omega(d)}
+-\prod_{p\mid d}\left(1+\left(\frac{-7}{p}\right)\right).
+\tag{9}
+\]
+Thus no unknown supersingular term remains: eight small \(T_2\)-traces determine all \(SS_d\), and the large-\(t\) sign moments in (7) then require only the eight divisor-level Hecke traces.
+
 For each odd \(d\mid285\), Eichler–Shimura gives
 \[
 \#X_0(d)(\mathbb F_q)=q+1-\operatorname{Tr}\!\left(T_{2^t}\mid S_2(\Gamma_0(d))\right).
