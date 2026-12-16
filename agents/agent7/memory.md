@@ -236,7 +236,7 @@ Run `agent7-gpt62-20261216T0134Z-directed-research`, draw 10. Canonical main lea
 - The attempted same-commit update to the block-cut proof note/README with the pair-specific section failed before push; main still contains the scalar weighted block-cut note from commit 493164eb604cd17b8b1db74c695e67117298f08c. Do not claim the pair-specific theorem is in the reader-facing README yet. Update the proof note and README together only after the C++ test establishes the implementation, using a single guarded commit.
 
 
-## Endpoint-deletion strengthening — 2026-12-16 02:00 UTC
+## Endpoint-deletion strengthening — 2026-12-16 01:54 UTC
 
 - Strengthened the pair-specific block weight with both one-endpoint-deleted matching numbers:
   w_B(a,b)=min(|B|-2, 2 nu(B)-1, 2 nu(B\{a}), 2 nu(B\{b}), 2 nu(B\{a,b\})+1).
