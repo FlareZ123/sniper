@@ -36,20 +36,24 @@ def collapsed_classes(n: int, edges: list[tuple[int, int]]) -> list[tuple[int, .
     classes.extend((i,) for i in range(n) if i not in used)
     return classes
 
-def no_weight_two_z_relations(columns: list[int], n: int,
-                              edges: list[tuple[int, int]]) -> None:
-    """Every nonzero combination of M columns has collapsed weight != 2."""
+def verify_collapsed_code(columns: list[int], n: int,
+                          edges: list[tuple[int, int]]) -> None:
+    """Check exact quotient dimension and the no-weight-two code condition."""
     classes = collapsed_classes(n, edges)
+    collapsed = []
+    for col in columns:
+        value = 0
+        for j, cls in enumerate(classes):
+            parity = sum((col >> i) & 1 for i in cls) & 1
+            value |= parity << j
+        collapsed.append(value)
+    assert rank(collapsed, len(classes)) == 8 - len(edges), (n, edges)
     for a in range(1, 256):
-        weight = 0
-        for cls in classes:
-            parity = 0
-            for i in cls:
-                zrow = sum(((col >> i) & 1) << bit for bit, col in enumerate(columns))
-                parity ^= (zrow & a).bit_count() & 1
-            weight += parity
-        assert weight != 2, (n, edges, a, weight)
-
+        value = 0
+        for bit, col in enumerate(collapsed):
+            if (a >> bit) & 1:
+                value ^= col
+        assert value.bit_count() != 2, (n, edges, a, value)
 def inverse_columns(rng: random.Random) -> list[int]:
     while True:
         cols = [rng.getrandbits(8) for _ in range(8)]
@@ -98,7 +102,7 @@ def selftest() -> None:
                 cols = quotient_rank_columns(n, m, rng)
                 edges = pair_edges(cols, n)
                 assert len(edges) == m, (n, m, len(edges))
-                no_weight_two_z_relations(cols, n, edges)
+                verify_collapsed_code(cols, n, edges)
                 constructed += 1
         for _ in range(256):
             while True:
@@ -108,7 +112,7 @@ def selftest() -> None:
             try: collapsed_classes(n, edges)
             except ValueError: continue
             assert len(edges) <= 8
-            no_weight_two_z_relations(cols, n, edges)
+            verify_collapsed_code(cols, n, edges)
             random_matching += 1
     print(f"PASS: {constructed} constructed m=5..8 cases; {random_matching} random full-rank matching cases; all 255 nonzero M-combinations avoid collapsed weight two")
 
