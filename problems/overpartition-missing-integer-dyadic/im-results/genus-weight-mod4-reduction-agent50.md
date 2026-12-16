@@ -63,7 +63,7 @@ The pure-ray (2N_3) term vanishes after multiplication by (2), and all (omegage4
 The same multiplicative weight gives a useful relation between the odd-(u) ray and the unrestricted sum. For odd (n), define
 [
 S_n(z)=sum_{substack{u>0\u	ext{ odd}\u^2<2^n}}f_z(2^n-u^2),qquad
-T_n(z)=sum_{substack{u\0\le u^2<2^n}}f_z(2^n-u^2).
+T_n(z)=sum_{substack{u\ge0\\,u^2<2^n}}f_z(2^n-u^2).
 ]
 If (u=2^k w) with (w) odd, then
 [
