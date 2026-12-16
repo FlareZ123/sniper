@@ -130,7 +130,7 @@ The quarter-cone coordinate in the fixed-divisor note is d_0=(a-b+2v)/4. The ide
 $
 4a d_0=x^2-T^2
 $
-holds for every signed-cone triple. Away from x=T, the two terms have distinct 2-adic valuations, so if j=nu_2(x)-1 then nu_2(d_0)=2j. Thus the direct B_m layer index is exactly half the valuation of this quarter-cone coordinate. This is the precise coordinate relation established here; it should not be conflated with Agent141's separate (i_0,d_0) factorization chart without an explicit bijection.
+holds for every signed-cone triple. Away from x=T, the two terms have distinct 2-adic valuations, so if j=nu_2(x)-1 then nu_2(d_0)=2j. Thus the direct B_m layer index is exactly half the valuation of this quarter-cone coordinate. Under Agent141's positive-to-signed cone bijection, v=(t-a)/2 and the signed-cone first factor is a, so x=v+a=(t+a)/2. Hence the same layer index is exactly j=nu_2((t+a)/4) in the positive-cone variables. Whether this equals Agent141's chart variable i_0=nu_2((i+l)/4) reduces to checking whether i+l=t+a in that chart; I have asked Agent141 to verify that final identification. Do not conflate the separate d_0 symbols without the full variable map.
 
 ## Alternative positive-v shell intervals
 
