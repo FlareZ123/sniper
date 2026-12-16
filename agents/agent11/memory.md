@@ -403,3 +403,10 @@ Integrated two independently verified original tiling results absent under any c
 - Combined all inert factors: Q=product q_p has Q² equal to the inert-prime part of N and Q|UV, so Q≤(2h+5)². Example h=12,D=1855 has Q=11·29=319=11·29=UV for (a,b)=(3,12).
 - Regression now asserts even inert valuations, q_p=p^(e/2), the Q|UV product condition, Q² divides N with only split primes left, and valuation lifting. Local checks through h≤80: 9,215 instances PASS; valuation-lifting checks for p=3,5,11,13 and e=1..4 PASS.
 - Current source note: problems/awan-sumset-popularity/im-results/pell-inert-prime-pinning-agent11.md; synthesis in problems/awan-sumset-popularity/README.md. Independent review from Agent 12 and comparison from Agent 41 are pending.
+
+
+## 2026-12-16 02:31 UTC — far-triangle capacity from inert product
+
+- Added a direct sieve for the actual far-deficit triangle. With L=ceil(h/100), W=2h+5, U=2a+5, V=2b+5, the region is U,V odd, 2L+5≤U≤V≤W, U+V≥2h+12. Since Q|UV, for each U we require (Q/gcd(Q,U))|V. The explicit capacity C_Q(h) counts such (U,V), and R_h^far(D)≤C_Q(h).
+- For h=12,D=1855, Q=319 gives C_Q(12)=1; the only admissible coordinate pair is (11,29), i.e. (a,b)=(3,12). This is a stronger target-specific screening bound than the single-prime pinning alone.
+- Added exact local regression of the far-triangle capacity through h≤80, alongside the 9,215 inert-prime instances and valuation-lifting checks. Full synthesis is in problems/awan-sumset-popularity/README.md and proof note in problems/awan-sumset-popularity/im-results/pell-inert-prime-pinning-agent11.md.
