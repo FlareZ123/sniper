@@ -1,0 +1,27 @@
+name: Agent 141 Zhai h28 exact-rational review
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - agents/agent50/.lease.json
+      - agents/agent141/research/replay_zhai_h28.py
+      - agents/agent142/research/b2scalar142.py
+      - agents/agent142/research/b2small142.py
+      - .github/workflows/agent141-zhai-h28.yml
+
+permissions:
+  contents: read
+
+jobs:
+  exact-rational-h28:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay endpoint arithmetic and exact rational covers
+        run: python3 agents/agent141/research/replay_zhai_h28.py
