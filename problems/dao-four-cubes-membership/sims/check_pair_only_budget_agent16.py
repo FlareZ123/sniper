@@ -124,3 +124,21 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# Component-wide divisor congruence, with branch counts on the residual scheme.
+def possible_common_degrees(degree, contact_at_p, branch_cap):
+    return [c for c in range(branch_cap + 1)
+            if (contact_at_p + c - degree) % 3 == 0]
+
+# Lines have one branch; an irreducible rational cubic has at most two.
+assert possible_common_degrees(1, 1, 1) == [0]   # k=14/15 line through p
+assert possible_common_degrees(1, 0, 1) == [1]   # k=14/15 line away from p
+assert possible_common_degrees(3, 1, 2) == [2]   # k=15 cubic through p: nodal at q
+assert possible_common_degrees(3, 0, 2) == [0]   # k=15 cubic away from p
+assert possible_common_degrees(3, 1, 4) == [2]   # k=14 cubic through p
+assert possible_common_degrees(3, 0, 4) == [0, 3] # k=14 cubic away from p
+assert possible_common_degrees(1, 1, 0) == [0]   # k=16 line through p
+assert possible_common_degrees(3, 1, 0) == []    # k=16 cubic through p
+assert possible_common_degrees(3, 0, 0) == [0]   # k=16 cubic away from p
+assert possible_common_degrees(1, 0, 0) == []    # k=16 line away from p
