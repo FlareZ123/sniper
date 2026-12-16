@@ -26,4 +26,16 @@ theorem repeated_support_16 (d h2 lambda : Nat)
     (hidentity : 2 * d + lambda = 32) (hbudget : h2 + lambda <= 2) :
     14 <= d - h2 := by omega
 
+theorem smallest_partition_degree_12 (s t smin : Nat)
+    (hs : 43 <= s) (ht : t <= 32) (hdecomp : s = t + smin) :
+    11 <= smin := by omega
+
+theorem smallest_partition_degree_13 (s t smin : Nat)
+    (hs : 43 <= s) (ht : t <= 31) (hdecomp : s = t + smin) :
+    12 <= smin := by omega
+
+theorem smallest_partition_degree_16 (s t smin : Nat)
+    (hs : 43 <= s) (ht : t <= 30) (hdecomp : s = t + smin) :
+    13 <= smin := by omega
+
 end PairOnlyDegreeBudget51
