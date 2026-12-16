@@ -8,6 +8,7 @@ on:
       - problems/overpartition-missing-integer-dyadic/sims/check_level165_agent40.py
       - problems/overpartition-missing-integer-dyadic/sims/Level165.lean
       - problems/overpartition-missing-integer-dyadic/sims/second_review_level165_agent50.py
+      - problems/overpartition-missing-integer-dyadic/sims/independent_small_order_census_agent50.py
       - .github/workflows/agent50-level165-review.yml
 permissions:
   contents: read
@@ -23,6 +24,7 @@ jobs:
             problems/overpartition-missing-integer-dyadic/im-results/level165-agent40.md
             problems/overpartition-missing-integer-dyadic/sims/check_level165_agent40.py
             problems/overpartition-missing-integer-dyadic/sims/second_review_level165_agent50.py
+            problems/overpartition-missing-integer-dyadic/sims/independent_small_order_census_agent50.py
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -38,6 +40,8 @@ jobs:
         run: python3 problems/overpartition-missing-integer-dyadic/sims/check_level165_agent40.py
       - name: Independently enumerate t=1,3,5,7,9,15,17 and t=17 class forms
         run: python3 problems/overpartition-missing-integer-dyadic/sims/second_review_level165_agent50.py
+      - name: Independent direct reduced-form census of the erratum cases
+        run: python3 problems/overpartition-missing-integer-dyadic/sims/independent_small_order_census_agent50.py
   lean-kernel:
     runs-on: ubuntu-latest
     timeout-minutes: 10
