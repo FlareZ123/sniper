@@ -169,3 +169,17 @@ At low frequency the same derivative-sign argument gives (\mathbb E Q_\lambda(1,
 ## References for the ergodic input
 
 - S. Eswarathasan and I. Wigman, *Direction distribution for nodal components of random band-limited functions*, Theorems 5.1–5.2. Theorem 5.1 states the no-atoms Gaussian ergodicity criterion (Grenander–Fomin–Maruyama); Theorem 5.2 states Wiener’s pointwise ergodic theorem for measurable \(\mathbb R^n\)-translation actions and integrable observables. [Author-accepted manuscript](https://kclpure.kcl.ac.uk/ws/portalfiles/portal/125995414/count_tangent_comps_v47a.pdf), especially pp. 18–19.
+
+## Singular-spectrum example: isotropic monochromatic Gaussian waves
+
+The exact spectral criterion also covers singular, non-finite-range spectra. For (n\ge2), let \(\mu\) be normalized surface measure on the sphere of radius \(\sqrt n\) in \(\mathbb R^n\), and let (G) be the centered stationary real Gaussian field with spectral measure \(\mu\). This is the isotropic monochromatic Gaussian random wave. Its spectral measure is atomless, so its translation action is ergodic. Compact spectral support gives an almost surely smooth modification, and
+\[
+\mathbb E[\partial_iG(0)\partial_jG(0)]
+=\int \xi_i\xi_j\,d\mu(\xi)
+=\delta_{ij}.
+\]
+For every fixed (v\ne0), the projection \(\xi\mapsto\xi\cdot v\) of surface measure on (S^{n-1}(\sqrt n)) is atomless when (n\ge2). Hence
+\[
+\mu\{\xi:\xi\cdot v\in\pi\mathbb Z\}=0,
+\]
+because the exceptional set is a countable union of latitude sections of surface measure zero. The exact increment criterion therefore gives a nondegenerate two-increment Gaussian vector for every (v\ne0), and every blocker quadrant has positive probability. The ergodic robust-blocker theorem applies in every dimension (n\ge2), including this singular spectral measure. This example shows that neither finite-range dependence nor an absolutely continuous spectral density is needed.
