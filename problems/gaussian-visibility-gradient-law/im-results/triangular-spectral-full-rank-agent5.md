@@ -10,7 +10,7 @@ MathOverflow Question 508304 asks whether the expected normalized Hausdorff meas
 
 Throughout, the spectral convention is r(t)=integral exp(i xi t) mu(dxi), so Var(g'(0))=integral xi^2 mu(dxi).
 
-Let n >= 1. Let g_0,...,g_{n-1} be independent centered stationary real Gaussian processes with compactly supported atomless spectral measures and Var(g_j'(0))=1. Suppose the spectral measure of g_0 is absolutely continuous, mu_0(dxi)=rho_0(xi) dxi with rho_0 in L1, and rho_0 is positive almost everywhere on a nonempty interval. Fix any nonvertical direction with horizontal unit vector e and vertical-to-horizontal slope m != 0. Choose an orthogonal coordinate change R whose first horizontal axis is e, and define, in rotated coordinates y=R^T x,
+Let n >= 1. Let g_0,...,g_{n-1} be independent centered stationary real Gaussian processes with compactly supported atomless spectral measures and Var(g_j'(0))=1. Suppose mu_0 has an absolutely continuous component rho_0(xi) dxi with rho_0 in L1 and rho_0 positive almost everywhere on a nonempty interval. Fix any nonvertical direction with horizontal unit vector e and vertical-to-horizontal slope m != 0. Choose an orthogonal coordinate change R whose first horizontal axis is e, and define, in rotated coordinates y=R^T x,
   H_lambda(x) = lambda^{-1} g_0(lambda y_1)
                 + sum_{j=2}^n g_{j-1}(y_j).
 Then H_lambda is a stationary mean-zero Gaussian field and
@@ -86,7 +86,7 @@ vanishes on [0,5]. Compact spectral support makes this function entire. Its Four
 Choose a continuous piecewise-linear function phi_m on [0,5] which equals -3m on [0,1/2], equals 3m at 2, and equals -6m at 4. Set
   E_k = { sup_{0<=s<=5} |g_0(5k+s)-phi_m(s)| < m/10 },
   p_m = P(E_0) > 0.
-Because mu_0 has an L1 density, its covariance r_0(t) tends to zero as |t| tends to infinity by the Riemann-Lebesgue lemma. A stationary Gaussian process whose covariance tends to zero is mixing: for any two finite collections of time evaluations, all cross-covariances between one collection and a translate of the other tend to zero, so the joint Gaussian characteristic function factors in the limit; a monotone-class argument extends this from cylinder events to the path sigma-field. Thus the shift by 5 is mixing and in particular ergodic. Birkhoff therefore applies to the event sequence E_k. Birkhoff gives
+Since mu_0 is atomless, its pushforward under xi -> exp(5 i xi) is atomless (each fibre is countable). The sampled Gaussian process under shift by 5 is therefore ergodic by the no-atoms Gaussian criterion, so Birkhoff applies to E_k. If mu_0 itself is absolutely continuous with an L1 density, then the Riemann-Lebesgue lemma gives r_0(t)->0; the finite-dimensional Gaussian characteristic functions then factor under distant shifts, and a monotone-class argument gives mixing of g_0. Thus the issue's stronger mixing claim holds when “has an L1 density” means the entire spectral measure is absolutely continuous. The visibility proof itself needs only atomless ergodicity, so it remains valid even if an additional singular-continuous component is allowed. Birkhoff gives
   (1/N) sum_{k<N} 1_{E_k} -> p_m
 almost surely.
 
