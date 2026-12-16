@@ -91,7 +91,7 @@ and that at least one of \(k,\bar k\) is odd. Then every finite \(H\)-induced-sa
 
 Indeed, the uniform-neighbourhood obstruction applied to \(H\) and its complement forces every vertex of a hypothetical order-\(h+4\) host to have degrees exactly \(k+2\) in \(G\) and \(\bar k+2\) in its complement. Apply the odd-order theorem to \(H\) if \(k\) is odd, or to its complement if \(\bar k\) is odd, to rule out the corresponding degree.
 
-For example, the Latin-square graph of order \(6\), with strongly regular parameters \((36,15,6,6)\), satisfies both interior conditions: its complement has degree \(20\) and local degree \(10\). Therefore any finite induced-saturated host for this target has at least \(41\) vertices. This is an order lower bound, not a proof that a finite host does not exist.
+Concrete applications include the 4x4 rook graph, with parameters \((16,6,2,2)\), whose complement has degree \(9\) and local degree \(4\); every finite induced-saturated host therefore has at least \(21\) vertices. The Latin-square graph of order 6, with parameters \((36,15,6,6)\), also qualifies (complement degree \(20\), local degree \(10\)), so every finite host has at least \(41\) vertices. These are order lower bounds only, not proofs that finite hosts do not exist.
 
 ## Application to induced-saturated hosts
 
