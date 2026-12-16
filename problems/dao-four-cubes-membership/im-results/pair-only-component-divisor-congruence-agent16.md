@@ -59,3 +59,10 @@ Thus \(G_Q\equiv1\pmod3\) for k=15, \(G_Q\equiv2\pmod3\) for k=14, and \(G_Q=0\)
 ## Repeated components
 
 For repeated components, the congruence \(m_p+c_Q\equiv d\pmod3\) remains valid, but \(c_Q\) may be larger than \(\deg Q\) if the component has multiple branches over a residual point. Any stronger bound must use the singularity type or branch count of the particular repeated component. For k=16, \(Q=0\), so this issue disappears and the clean congruence \(m_p\equiv d\pmod3\) applies.
+
+The complementary pair gives a parallel condition. Since every component \(R\) of \(P_{ij}\) is also a component of \(P_{kl}=-P_{ij}\), the cube relation for \(L_k/L_l\) gives a common divisor \(G_R^{kl}\) of degree congruent to \(\deg R\pmod3\). Summing over components with multiplicities yields
+\[
+  \boxed{\sum_R r_R\deg G_R^{kl}\equiv25\equiv1\pmod3,}
+\]
+where the total common divisor is supported on \(L_k\cap L_l\). This is independent of the special contact point \(p\) and couples every factor of the distinguished pair sum to the complementary quartic intersection scheme.
+
