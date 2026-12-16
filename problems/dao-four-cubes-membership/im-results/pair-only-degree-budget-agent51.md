@@ -74,53 +74,51 @@ For each partition \(s\), its degree identity is \(25+H_{2,s}=\sigma_s+2D_s\). S
 Thus the longest pair-only chains force at least 11–14 degrees of distinct repeated support across the three pair sums, while the combined excess-above-double and Jacobian slack is at most 5–2. The integer divisibility of \(m\) and the presence of three pair partitions are essential: the coarser estimate \(m\ge2S\) loses one or two units in several contact orders.
 
 
-## A repeated factor is forced through p for k=15,16
+## A repeated factor is forced through p for k=14,15,16
 
-Assume \(a=4\) or \(5\) and \(k\in\{15,16\}\). The contact-gap theorem forces every multiplicity-one component through \(p\) to meet both \(L_i,L_j\) transversely. Suppose, for contradiction, that no repeated component passes through \(p\). Let \(N_1,N_3\) be the numbers of simple components through \(p\) of degrees \(1,3\), respectively. The A16 classification gives no other simple degrees, and the local intersection order is
+Assume \(a=4\) or \(5\) and \(12\le k\le16\). The simple-branch contact gap forces every multiplicity-one component through \(p\) to meet both \(L_i,L_j\) transversely. Let \(N_1,N_3\) denote the numbers of simple line and simple cubic components through \(p\). If no repeated component passes through \(p\), then
 \[
- k=N_1+N_3.
+ k=N_1+N_3,\qquad \sigma_p\ge N_1+3N_3=k+2N_3.       \tag{3}
 \]
-If \(\sigma_p\) is the total simple degree in the pair partition containing \(p\), then
-\[
- \sigma_p\ge N_1+3N_3=k+2N_3.
-\]
-The three-partition bounds above give \(\sigma_p\le19\) for \(k=15\), and \(\sigma_p\le17\) for \(k=16\). Hence \(N_3\le2\) for \(k=15\), and \(N_3=0\) for \(k=16\).
 
-The remaining \(k=15,N_3=2\) case is arithmetically impossible. It would force \(\sigma_p=19\) and the other two simple degrees to be \(12,12\), because \(T\le31\) and the smallest simple degree is at least \(12\). Thus \(S=43\), so \(H_2=\Lambda=0\). Each partition then has
-\[
- 25=\sigma_s+2D_s,
-\]
-which forces every \(\sigma_s\) to be odd, contradicting the two values \(12\). Consequently \(N_3\le1\) and \(N_1\ge14\) for \(k=15\); for \(k=16\), \(N_1=16\).
+### Line-count lemma
 
-Now let \(R\) be one of these simple line components. On \(R\simeq\mathbf P^1\), the identity \(L_iA_i^3=-L_jA_j^3\) gives the divisor congruence
+Let \(R\) be a simple line component through \(p\). On \(R\simeq\mathbf P^1\), the identity \(L_iA_i^3=-L_jA_j^3\) gives
 \[
  \operatorname{div}(L_i|_R)\equiv
  \operatorname{div}(L_j|_R)\pmod 3.
 \]
-For \(k=16\), the quartics have no common point away from \(p\). For \(k=15\), they have exactly one such point \(q\), and \(I_q(L_i,L_j)=1\). In the latter case, if \(R\) passed through \(q\), its intersection orders with the two quartics at \(q\) would be congruent modulo \(3\) and at most \(3\). Orders \(1,1\) or \(2,2\) leave residual degree \(2\) or \(1\), which cannot be supported with all remaining multiplicities divisible by \(3\); orders \(3,3\) would force \(I_q(L_i,L_j)\ge3\). Thus \(R\) avoids \(q\). In either case, the residual divisors of \(L_i|_R\) and \(L_j|_R\), each of degree \(3\), have disjoint support. The congruence forces each residual divisor to be a single triple point. Hence \(R\) is a flex tangent to \(L_i\).
+Both divisors have degree \(4\), and their coefficient at \(p\) is \(1\). Their residual divisors therefore have degree \(3\). Put \(B=16-k\), the total intersection multiplicity of \(L_i,L_j\) away from \(p\).
 
-The dual curve of a smooth plane quartic has degree \(4(4-1)=12\). The pencil of lines through \(p\) is a line in the dual plane and contains the tangent line \(T_pL_i\). None of the \(R\)'s is \(T_pL_i\), since each is transverse to \(L_i\) at \(p\). Hence there are at most \(11\) other tangent lines through \(p\), in particular at most \(11\) flex tangents at points other than \(p\). This contradicts \(N_1\ge14\) for \(k=15\) or \(N_1=16\) for \(k=16\). Therefore:
+If \(R\) meets a common point \(q\ne p\) of \(L_i,L_j\), the two intersection orders on \(R\) at \(q\) are congruent modulo \(3\), and each is at most \(3\); hence they are equal. Their common value is at most \(I_q(L_i,L_j)\). At noncommon points, the divisor congruence forces all residual intersection multiplicities to be divisible by \(3\). Consequently the total contribution \(C_R\) of common points to the residual divisor on \(R\) satisfies \(3-C_R\equiv0\pmod3\). Since \(0\le C_R\le3\), either \(C_R=0\) or \(C_R=3\). Thus every line component through \(p\) is of one of two types:
 
+1. It avoids \(L_i\cap L_j\setminus\{p\}\); then its residual intersections with both quartics are triple points, so it is a flex tangent to \(L_i\) at a point other than \(p\).
+2. It meets the residual common-intersection divisor with total multiplicity \(3\), consuming three units of \(B\).
+
+Distinct lines through \(p\) cannot share a residual common point. Hence there are at most \(\lfloor B/3\rfloor\) lines of type 2. The dual curve of a smooth quartic has degree \(12\), so the pencil of lines through \(p\) contains at most \(12\) tangent lines to \(L_i\). One is \(T_pL_i\), and none of the \(R\)'s is \(T_pL_i\) because they are transverse at \(p\). Thus at most \(11\) lines of type 1 occur. We obtain the uniform bound
 \[
- \boxed{\text{If }a\in\{4,5\}\text{ and }k\in\{15,16\},
- \text{ some repeated component of }P_{ij}\text{ passes through }p.}
+ N_1\le 11+\left\lfloor\frac{16-k}{3}\right\rfloor. \tag{4}
 \]
 
-This is a local reduction, not a full exclusion. It uses the A16 line/cubic classification, the A51 contact gap, the exact three-partition budget, the divisor congruence on a simple line, and the Plücker degree of the dual quartic. The argument does not yet classify the repeated component or handle \(k=12,13\).
+### Consequences for each contact order
 
+Combining (3), (4), and the global simple-degree upper bounds gives:
 
-### The \(k=14,a=4\) no-repeated-through-\(p\) exception
+| \(k\) | \(\sigma_p\) upper bound | \(N_1\) upper bound | \(N_3\) upper bound from (3) | No-repeated-through-\(p\) consequence |
+|---:|---:|---:|---:|---|
+| 12 | 21 | 12 | 4 | \(N_3\in\{0,1,2,3,4\}\) remains possible |
+| 13 | 19 | 12 | 3 | \(N_3\ge1\); \(N_3=3\) is parity-impossible, so \(N_3\in\{1,2\}\) |
+| 14 | 19 | 11 | 2 | Impossible: \(N_3\ge3\) but \(N_3\le2\) |
+| 15 | 19 | 11 | 2 | Impossible: \(N_3\ge4\) but \(N_3\le2\) |
+| 16 | 17 | 11 | 0 | Impossible: \(N_3\ge5\) but \(N_3=0\) |
 
-The same line-divisor argument gives a sharp residual candidate at \(k=14,a=4\). Here the total residual intersection \(L_i\cdot L_j-k\) away from \(p\) is \(2\). A simple line through \(p\) cannot pass through any of those residual common points: if its intersection orders with \(L_i,L_j\) there are congruent modulo \(3\), the possible equal orders \(1,2\) leave residual degree \(2,1\); two distinct simple common points leave residual degree \(1\); and order \(3\) at one point would force common intersection multiplicity at least \(3\). Thus every simple line through \(p\) is again a flex tangent to \(L_i\), and there are at most \(12\).
+For \(k=13,N_3=3\), (3) forces \(\sigma_p=19\); then \(T\le31\) and \(\sigma_{(3)}\ge12\) force the other two simple degrees to be \(12,12\). Hence \(S=43\), so \(H_2=\Lambda=0\), and \(25=\sigma_s+2D_s\) makes every simple degree odd, a contradiction.
 
-If no repeated component passes through \(p\), write \(14=N_1+N_3\). The global simple-degree bound \(\sigma_p\le19\) gives \(N_3\le2\), while the flex bound gives \(N_1\le12\). Hence \(N_3=2,N_1=12\). If \(\sigma_p=19\), \(T\le31\) forces the other two degrees to be \(12,12\), so \(S=43\); this is impossible because \(H_2=\Lambda=0\) would make every \(\sigma_s\) odd. Thus \(\sigma_p=18\). The other two degrees lie between \(12\) and \(13\); their sum cannot be \(24\) because \(S\ge43\), and cannot be \(25\) because \(S=43\) again forces all simple degrees odd. Hence they are \(13,13\), so \(S=44\), \(H_2=1\), and \(\Lambda=0\). The per-partition degree identities then force \(D_p=4,D_{s_2}=D_{s_3}=6\), with \(H_{2,p}=1,H_{2,s_2}=H_{2,s_3}=0\). The only remaining no-repeated-through-\(p\) profile is
+We conclude that a repeated component of \(P_{ij}\) must pass through \(p\) whenever
 \[
- (\sigma_p,\sigma_{s_2},\sigma_{s_3})=(18,13,13),\quad
- H_2=1,\quad \Lambda=0,\quad
- (D_p,D_{s_2},D_{s_3})=(4,6,6),\quad
- (H_{2,p},H_{2,s_2},H_{2,s_3})=(1,0,0).
+ a\in\{4,5\},\qquad k\in\{14,15,16\}.
 \]
-In this exceptional profile the \(p\)-partition would have exactly \(12\) simple lines through \(p\), all flex tangents to \(L_i\), and two simple cubics through \(p\). The two cubics must use the residual common-intersection support to satisfy the mod-\(3\) divisor congruence. But the \(12\) flex lines are all tangent at points other than \(p\), while the pencil through \(p\) also contains \(T_pL_i\); the degree-\(12\) dual curve therefore permits at most \(11\) such other tangent lines. This contradiction eliminates the no-repeated-through-\(p\) profile. Thus for \(a=4,k=14\), a repeated component also must pass through \(p\).
+For \(k=13\), the no-repeated-through-\(p\) case is reduced to one or two simple cubics through \(p\); for \(k=12\), it has at most four. The local type of the forced repeated component remains unresolved.
 
 ## What remains open
 
