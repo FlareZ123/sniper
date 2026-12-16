@@ -110,7 +110,7 @@ Distinct lines through \(p\) cannot share a residual common point. By (4), at mo
 
 ### Excluding every no-repeated-through-\(p\) case
 
-Combining (3), (5), and the global simple-degree upper bounds gives:
+Write \(T=\sigma_{(1)}+\sigma_{(2)}\) for the sum of the two largest simple degrees and \(\sigma_{(3)}\) for the smallest. For any one partition, \(\sigma_p\le\sigma_{(1)}\le T-\sigma_{(3)}\); the established bounds \(T\le(32,31,31,31,30)\) and \(\sigma_{(3)}\ge(11,12,12,12,13)\) give the \(\sigma_p\) upper-bound column below. Combining (3), (5), and these global simple-degree upper bounds gives:
 
 | \(k\) | \(\sigma_p\) upper bound | \(N_1\) upper bound | \(N_3\) lower bound if no repeated factor | \(N_3\) upper bound from (3) |
 |---:|---:|---:|---:|---:|
