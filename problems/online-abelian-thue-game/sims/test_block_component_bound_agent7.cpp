@@ -79,6 +79,6 @@ int main() {
       int size=std::uniform_int_distribution<int>(2,12)(rng);
       check(random_connected(rng,q,size),q); ++cases;
     }
-  std::cout<<"PASS: production C++ block_component_bound dominates exact "
+  std::cout<<"PASS: production C++ scalar and pair-specific block bounds dominate exact "
            <<"longest paths on "<<cases<<" connected induced-cube components\n";
 }
