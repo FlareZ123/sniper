@@ -21,8 +21,11 @@ def in_span(target: int, columns: list[int]) -> bool:
     return target in span
 
 def pair_edges(columns: list[int], n: int) -> list[tuple[int, int]]:
+    span = {0}
+    for col in columns:
+        span |= {x ^ col for x in tuple(span)}
     return [(i, j) for i in range(n) for j in range(i + 1, n)
-            if in_span((1 << i) | (1 << j), columns)]
+            if ((1 << i) | (1 << j)) in span]
 
 def collapsed_classes(n: int, edges: list[tuple[int, int]]) -> list[tuple[int, ...]]:
     used: set[int] = set()
