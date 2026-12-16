@@ -89,16 +89,21 @@ void singleton135(I H,I J,I a,I C,I B){
  // then (lambda-P)(a0-a) >= (3/8-P)(-Pi)/M.
  I xrf=I::rat(29,100), qlo=I::rat(27,512), qhi=I::rat(3,8);
  I qcap=4*cube(xrf)/sq(1+xrf);
- // Root-free upper skew-secant prefilter. The exact upper secant is
- // B <= (Q/m0^2-Q)*(a0-a), with Q/m0^2=4*m0/(1+m0)^2.
- // Since Q<qcap forces m0<29/100, both increasing factors are bounded
- // above by their values at 29/100. No algebraic root is evaluated here.
- I a0up=f135(xrf);
- if(P.h<qcap.l && a.h<a0up.l){
-   I upperCoefficient=4*xrf/sq(1+xrf)-P;
-   needpos(upperCoefficient);
-   I upperSkew=upperCoefficient*(a0up-a);
-   if((B-upperSkew).l>0)throw Reject{"root-free upper skew secant"};
+ // Root-free upper skew-secant prefilter. For any rational x in (0,1),
+ // Q<4*x^3/(1+x)^2 gives m0<x, hence
+ // B <= (4*x/(1+x)^2-Q)*(f(x)-a) whenever a<f(x).
+ // Try a small exact grid from below; the first admissible x gives the
+ // strongest bound. This also reaches boxes with Q below the old 27/512 gate.
+ const std::array<I,5> upper_grid = {I::rat(1,4),I::rat(13,50),I::rat(27,100),I::rat(7,25),xrf};
+ for(I x:upper_grid){
+   I qx=4*cube(x)/sq(1+x), ax=f135(x);
+   if(P.h<qx.l && a.h<ax.l){
+     I upperCoefficient=4*x/sq(1+x)-P;
+     needpos(upperCoefficient);
+     I upperSkew=upperCoefficient*(ax-a);
+     if((B-upperSkew).l>0)throw Reject{"root-free upper skew secant"};
+     break;
+   }
  }
  I pi=4*sq(P)+(sq(a)+18*a-27)*P+4*cube(a);
  if(P.l>qlo.h&&P.h<qhi.l&&P.h<qcap.l&&pi.h<0){
