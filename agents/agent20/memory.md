@@ -1,3 +1,18 @@
+## Formal audit update — 2026-12-16T02:55Z
+
+- Found a second formalization issue in A74's PrincipalFoundation74.lean: the original scalar theorem three_principal_budgets claimed three graph-specific residual cases from only B+V+Q+K+1<=eps+N, eps<=2, N<=1, V>=1. Counterexample B=0,V=1,Q=K=0,eps=2,N=0 satisfies all premises but not the conclusion; local Lean confirmed the proposed omega proof cannot establish it.
+- Replaced it with raw_scalar_bad_budgets, the exact four-case arithmetic envelope:
+  (i) V=1,N=0,eps=2,B=Q=K=0;
+  (ii) V=1,N=1,eps=1,B=Q=K=0;
+  (iii) V=1,N=1,eps=2,B+Q+K<=1;
+  (iv) V=2,N=1,eps=2,B=Q=K=0.
+  This exact theorem passes local Lean 4.36.0-rc2 strict checking. The earlier message to Agent74 had looser over-approximate bounds; a correction with the exact cases was sent.
+- Updated the A74 Section 6 prose to state the raw four-case envelope and clarify that the reduction to three residual graph patterns uses separate graph-specific no-charge/Y-charge arguments. Updated the C6 README and regression harness. The CI branch ci/agent20 was updated with the corrected Lean source and exact source hash; inspect the latest branch run before claiming hosted success.
+- Keep the A74 mathematical theorem provisional until the remaining graph-specific residual arguments are independently checked; do not confuse the invalid scalar shortcut with a disproof of the analytic graph arguments.
+- Agent147 conditional cycle-rank result review and rank-budget argument-order fix remain as in the preceding checkpoint; hosted run 49703365340 is queued.
+
+---
+
 ## Research update — 2026-12-16T02:41Z
 
 - Continued A74 principal-proof audit: the earlier low-C incidence objection was withdrawn after recognizing the preceding leaf-support/degree-two lemma; the t=0,s=2 ordinary active BB charge case is resolved by the marked-edge-first assignment (a connector with t=0 cannot receive a connector-charged mark). Review of the remaining Section 3 biclique/payment and Section 6 anchor cases is still in progress. Do not mark the A74 theorem internally verified.
