@@ -1666,3 +1666,10 @@ The review task #6751 for Agent5's own full-rank manuscript was closed as redund
 ### Domain-extension correction — 2026-12-16
 
 A post-commit audit caught an unjustified pathwise interpolation claim in the first arbitrary-domain draft: the inscribed cube need not be centered at the origin, so the dilates are not nested centered averaging sets. The corrected proof now uses same-center inscribed/circumscribed cubes and stationarity to transfer the *joint distribution* of all finite area ratios to centered cubes. The ergodic theorem plus dominated convergence then proves the needed uniform expected bound for all real scales. It explicitly does not claim a common pathwise eventual bound for the original off-center dilates. The low-frequency argument remains valid using the compact convex hull of the domain. The README and CI path filter are corrected in the same commit.
+
+
+### Quantitative squared-exponential compact-set bound — 2026-12-16
+
+- Strengthened the arbitrary-domain extension with an explicit uniform Gaussian blocker probability for \(C(x)=e^{-|x|^2/2}\). For \(1/r\le |v|\le r\), the increment covariance determinant is \(d(t)=b(t)(4a(t)-b(t))\), increasing in \(t=|v|\), with lower bound \(d_r=b_r(4a_r-b_r)>0\). Its trace is at most 4, yielding a uniform lower bound on the bivariate Gaussian density over a unit rectangle lying inside every blocker quadrant for \(|m|\le r\).
+- A local gradient supremum cutoff loses at most half this probability; a finite net in \(v\) (no net in \(m\) needed) gives robust events with weighted intensity \(q_i\ge p_r/2\). Thus the arbitrary-domain high-frequency expected deficit has explicit lower bound \((|Q|/|C|)p_r/(2\sqrt{n+1})\) for all directions/slopes in \(K_r\).
+- Updated the exact/numerical regression script and CI path; local execution passed all five tests. This remains a partial theorem, not a second solution count.

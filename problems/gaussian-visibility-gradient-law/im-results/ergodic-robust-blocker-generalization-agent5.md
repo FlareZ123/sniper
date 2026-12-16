@@ -111,6 +111,61 @@ This is an all-real-scales uniform expected bound. The stationarity step is dist
 
 The low-frequency full-visibility conclusion also extends to such \(D\). In the uniform-gradient argument, use the compact convex hull of \(\overline D\); it contains every segment between two points of \(D\). If \(\Pr(\nabla G(0)\cdot v=m)=0\), the directional derivative has one strict sign throughout this hull for all sufficiently small \(\lambda\), so every admissible ray segment is strictly monotone and \(Q_\lambda(v,m)\to1\) almost surely and in expectation.
 
+## Explicit uniform blocker bound for the squared-exponential field
+
+For the isotropic Gaussian field with covariance \(C(x)=e^{-|x|^2/2}\), the compact-set blocker probability admits an explicit lower bound. Fix an integer \(r\ge1\), and set
+\[
+a_r=1-e^{-1/(2r^2)},\quad b_r=1-e^{-2/r^2},\quad d_r=b_r(4a_r-b_r),
+\quad R_r^2=(r+2)^2+(2r+2)^2,
+\]
+\[
+p_r=\frac1{8\pi}\exp\!\left(-\frac{2R_r^2}{d_r}\right)>0.
+\]
+For \(t=|v|\), the increment vector \(X_1=G(v)-G(0)\), \(X_2=G(2v)-G(0)\) has covariance
+\[
+\Sigma(t)=\begin{pmatrix}2a(t)&b(t)\\b(t)&2b(t)\end{pmatrix},
+\quad a(t)=1-e^{-t^2/2},\quad b(t)=1-e^{-2t^2}.
+\]
+Its determinant is \(d(t)=b(t)(4a(t)-b(t))\). Both factors are increasing for \(t>0\), since
+\[
+(4a-b)'(t)=4t(e^{-t^2/2}-e^{-2t^2})>0.
+\]
+Thus \(d(t)\ge d_r\) for \(1/r\le t\le r\). Also \(\operatorname{tr}\Sigma(t)\le4\), so \(\lambda_{\min}(\Sigma(t))\ge d_r/4\) and \(\lambda_{\max}(\Sigma(t))\le4\). The bivariate Gaussian density is consequently at least
+\[
+\frac1{8\pi}\exp\!\left(-\frac{2|x|^2}{d_r}\right).
+\]
+The unit-area rectangle
+\[
+(r+1,r+2)\times(-2r-2,-2r-1)
+\]
+lies inside \(\{x_1>m,\ x_2<2m\}\) for every \(|m|\le r\), and has \(|x|^2\le R_r^2\). Hence
+\[
+\Pr(X_1>m,\ X_2<2m)\ge p_r
+\]
+uniformly over \(1/r\le|v|\le r\) and \(|m|\le r\).
+
+To obtain robust events, put \(L_r(y)=\sup_{|z-y|\le2r+1}|\nabla G(z)|\), finite almost surely by smoothness. Choose \(k_r\ge1\) with \(\Pr(L_r(0)>k_r)\le p_r/2\). Take a finite \(\varepsilon_r\)-net of \(\{v:1/r\le|v|\le r\}\), where \(\varepsilon_r=1/(4k_r)\). At each net centre \(v_0\), require that the increment pair lie in the displayed rectangle and \(L_r(y)\le k_r\). Each such event has probability at least \(p_r/2\). If \(|v-v_0|<\varepsilon_r\), the mean-value theorem gives
+\[
+|X_1^v-X_1^{v_0}|\le\tfrac14,\qquad
+|X_2^v-X_2^{v_0}|\le\tfrac12.
+\]
+Consequently, on this event, simultaneously for every \(|m|\le r\),
+\[
+X_1^v-m>\tfrac34,\qquad 2m-X_2^v>\tfrac12.
+\]
+The finite net therefore covers all of \(K_r\) by robust blocker events. Each has weighted intensity \(q_i=\mathbb E[\mathbf1_{E_i(0)}J(0)]\ge p_r/2\), because \(J\ge1\).
+
+Combining with the arbitrary-domain estimate gives
+\[
+\limsup_{\lambda\to\infty}\sup_{(v,m)\in K_r}\mathbb E Q_\lambda(v,m)
+\le
+1-\frac{|Q|}{|C|}\frac{p_r}{2M_n}
+\le
+1-\frac{|Q|}{|C|}\frac{p_r}{2\sqrt{n+1}}
+<1,
+\]
+where \(Q,C\) are the same-centre inscribed/circumscribed cubes for \(D\), and \(M_n=\mathbb E\sqrt{1+\chi_n^2}\le\sqrt{n+1}\). The net size and \(k_r\) affect the construction but not this explicit lower bound on the deficit. This is a quantitative all-direction, bounded-slope strengthening for this isotropic mixing Gaussian field, not an additional original-question solution count.
+
 ## Low-frequency full-visibility lemma
 
 For any fixed \((v,m)\) such that
