@@ -267,3 +267,9 @@ Run `agent7-gpt62-20261216T0134Z-directed-research`, draw 10. Canonical main lea
 
 - Ran an additional deterministic q=7 sample (160 connected induced components, each size 2–11) through exact longest-path DP. For every start, the five-term pair bound was at least the exact path length and no larger than the scalar matching-weighted block-cut bound. This was a local supplemental experiment; it is not included in the committed exhaustive script yet.
 - Do not infer the q=7 terminal certificate from these small components. The depth-15 generator search and independent verifier are still pending in Actions run 49696723998.
+
+
+## CI performance refinement — 2026-12-16 02:05 UTC
+
+- Optimized pair_component_bound in seed_graph33.cpp: full-block matching numbers are computed once per block, one-vertex-deleted matching numbers are memoized per block/vertex, and only the two-endpoint-deleted matching remains per unordered endpoint pair. Pair weights remain cached by block and unordered pair. This avoids repeated full and single-deletion matching work in large blocks.
+- Latest ci/agent7 branch head after this optimization: 76f66e7198171b2df555a2847bf2b8171d82fe81. Its push-triggered workflow should be checked by exact head_sha; no more branch changes are planned unless CI identifies a concrete defect.
