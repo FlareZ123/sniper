@@ -75,8 +75,22 @@ le O!left(mrac{(sigma	heta_0)^{t_m-1}}{t_m!}ight)
 ]
 This is below the fixed-size optimizer mass lower scale (c/sqrt m) used in the current de-Poissonization route. It replaces a fixed maximum-touch cutoff by a slowly growing one, with a negligible weighted error.
 
-## What this does not prove
+## Mesoscopic activation re-optimization
 
-The (t=2) Markov bound is a small constant in the full Poissonized weighted measure, not (o(m^{-1/2})); it alone does not control (T_B>	au K) on the (N=m) slice. The growing-(t) estimate controls the maximum degree, but combining it with a tail for the *number* of distinct two-touch labels via (T_Bleinom{t_m}{2}|B|) loses a factor (asymplog^2m/log^2log m) and does not give the needed size-slice tail. A further size-conditioned concentration or higher-order tail for the total two-star count is still required.
+The first-moment estimate is stronger if the rank target is expressed in the number (k) of **active** cores, rather than the total available count (K_0). With (k=\theta K_0), (K_0\ge\kappa m), and (	heta=\theta_0/(1+B)),
+[
+\mathbb E[V1_{\{T_B>\tau k\}}]
+\le \frac{\mathbb E[VT_B]}{\tau k}
+\le \frac{\sqrt2\,\sigma^3R}{2\tau\kappa}\,\theta_0.
+]
+Thus taking (\theta_0=m^{-2/3}) makes this error (O(m^{-2/3})=o(m^{-1/2})), while for fixed B the active-core count remains (k=\Theta(m^{1/3})). The rank condition can then be (\operatorname{rank}\ge c k), not necessarily (cK_0).
 
-The result is therefore a reusable factorial-moment lemma and a max-touch cutoff, not the full light-complement extraction lemma or a rank theorem.
+The same scaling gives a fixed maximum-touch cutoff: for t=3,
+[
+\mathbb E[VW_3]\le
+\frac{\sqrt2\,\sigma^4R}{6\kappa}\,k\theta_0^2
+=O(m^{-1})=o(m^{-1/2}),
+]
+so the event that any light residual label is touched by at least three active cores has negligible mass on the (N=m) slice. Consequently every multi-touch label has exactly two active-core incidences on the good event, and (T_B=|B|). The existing distinct-label matching/cover tail and fixed private-row occupancy tail operate at scale k; if their constants are uniform as (\theta_0\downarrow0), they give errors (e^{-c k}=e^{-c m^{1/3}}), also negligible against (m^{-1/2}).
+
+This is a genuine parameter re-optimization, but it closes the exceptional-set gate only if the downstream parity argument needs rank (\Omega(k)), and (k\to\infty) faster than \(\log m\) is sufficient to beat the optimizer mass. It does **not** prove the stronger requested rank (\Omega(K_0)). Two checks remain before promoting it: (i) verify the local finite-row atom and overfull-row tail uniformly for the shrinking activation parameter; (ii) verify that the final contradiction requires only rank (\Omega(m^{1/3})), not a positive fraction of all (K_0\asymp m) cores.
