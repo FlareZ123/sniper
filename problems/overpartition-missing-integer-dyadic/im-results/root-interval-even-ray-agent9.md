@@ -39,7 +39,88 @@ C_a(T;L,U)=
 $$
 with C=0 when L>U. This counts exactly the even x in the interval satisfying the required congruence.
 
-## Exact interval formulas
+## Direct signed-cone interval for B_m
+
+There is also a direct one-interval-per-divisor chart for the signed cone itself, avoiding the positive-v S1/S2 parity decomposition. Define
+$
+B^*(T^2)=\#\{(v,a,b): v\in\mathbb Z\text{ odd},\ a,b>0\text{ odd},v^2+ab=T^2,\ 0<2v+a<2b\}.
+$
+By the exact smaller-cone bijection in Agent141's half-boundary manuscript, this is the same B_m used in the Q1 reduction when T=2^k and m=2k.
+
+For each odd a, the inequalities imply a<2T: putting x=v+a and y=2x-a=2v+a, we have y>0 and
+$
+y^2+a^2<4T^2.
+$
+Conversely we may sum over every odd 1<=a<2T. The variable x is even, positive, and satisfies
+$
+x\equiv s\pmod{2a}\quad(s\in R_a(T)),
+\qquad
+a-T<x<a+T,
+\qquad
+x>a/2,
+\qquad
+(2x-a)^2<4T^2-a^2.
+$
+The first two lower bounds give the least even endpoint
+$
+L_a=\max\left(a-T+1,\ 2\left\lceil\frac a4\right\rceil\right).
+$
+Let
+$
+Y_a=\left\lfloor\sqrt{4T^2-a^2-1}\right\rfloor,
+\qquad
+y_a=Y_a-((Y_a+a)\bmod4),
+\qquad
+U_a=\frac{a+y_a}{2}.
+$
+Here y_a is the largest positive integer congruent to -a modulo 4 whose square is strictly below 4T^2-a^2; it is positive because 2T-a is already an admissible candidate for a<2T. The endpoint U_a is even. The upper bound x<a+T is automatic because U_a<T+a/2<a+T.
+
+This gives an exact integer identity, not merely a parity identity:
+$
+B^*(T^2)=
+\sum_{\substack{1\le a<2T\\a\text{ odd}}}
+\sum_{s\in R_a(T)}
+\left(
+\left\lfloor\frac{U_a-s}{2a}\right\rfloor
+-
+\left\lfloor\frac{L_a-1-s}{2a}\right\rfloor
+\right).
+$
+Indeed, an x counted on the right gives v=x-a, which is odd and lies in (-T,T), and b=(T^2-v^2)/a is a positive odd integer. The lower endpoint gives 2v+a>0, and the upper endpoint is equivalent to 2v+a<2b. This construction is inverse to (v,a,b)↦(x=v+a,a), so every signed-cone triple is counted exactly once.
+
+The boundary x=T belongs to every interval: y=2T-a is admissible for each odd a<2T, and both lower bounds are at most T. It corresponds to v=T-a and b=2T-a. There are exactly T odd a in [1,2T), so the entire top layer nu_2(x)=k contributes exactly T, an even number, to B^*(T^2).
+
+## Exact 2-adic layer refinement
+
+The direct signed-cone interval and all three shell intervals above can be refined by the same coordinate x. For an even root class x=s+2at, the condition nu_2(x)=j+1 is equivalent to
+$
+x\equiv2^{j+1}\pmod{2^{j+2}},
+$
+or, after substituting and dividing by 2,
+$
+at\equiv2^j-s/2\pmod{2^{j+1}}.
+$
+Because a is odd, there is a unique t_j modulo 2^{j+1}. Thus the intersection is one arithmetic progression
+$
+x\equiv r_{a,s,j}\pmod{P_{a,j}},
+\qquad
+P_{a,j}=a2^{j+2},
+$
+where
+$
+t_j=(2^j-s/2)a^{-1}\pmod{2^{j+1}},
+\qquad
+r_{a,s,j}=s+2at_j\pmod{P_{a,j}}.
+$
+Its exact interval count is the same floor-difference formula with residue r and period P. In 0<x<2T, the nonboundary layers are j=0,...,k-2; x=T is the sole point with nu_2(x)=k and is counted separately. For the direct signed-cone interval, the boundary contributes exactly T as above.
+
+The quarter-cone coordinate in the fixed-divisor note is d_0=(a-b+2v)/4. The identity
+$
+4a d_0=x^2-T^2
+$
+holds for every signed-cone triple. Away from x=T, the two terms have distinct 2-adic valuations, so if j=nu_2(x)-1 then nu_2(d_0)=2j. Thus the direct B_m layer index is exactly half the valuation of this quarter-cone coordinate. This is the precise coordinate relation established here; it should not be conflated with Agent141's separate (i_0,d_0) factorization chart without an explicit bijection.
+
+## Alternative positive-v shell intervals
 
 All endpoints below are rounded to even integers when counting. Let L1 be the least even integer at least (3a+1)/2. Let y1 be the largest integer satisfying
 $$
