@@ -87,6 +87,16 @@ def check_fixed_target_gap_obstruction(limit=10000):
                 assert (((n + 2) * (n + 1) // 2 - (n + 2) * target_parity) & 1) == 1
 
 
+def check_nonconstant_target_gap_two_example():
+    # The singleton {a} and transitive tournament a->b, a->c, b->c
+    # both satisfy the same fixed unary target u=(0,1,0).
+    target = (0, 1, 0)
+    singleton_outdegree_parity = (0,)
+    transitive_outdegree_parity = (2 % 2, 1 % 2, 0 % 2)
+    assert singleton_outdegree_parity[0] == target[0]
+    assert transitive_outdegree_parity == target
+
+
 def check_sparse_row_rank(columns, n_rows, max_row_degree):
     row_degrees = [0] * n_rows
     for col in columns:
@@ -142,9 +152,10 @@ def main():
     for n in range(1, 65):
         check_incremental_proof_cases(n)
     check_fixed_target_gap_obstruction()
+    check_nonconstant_target_gap_two_example()
     sparse_count = exhaustive_sparse_matrices()
     random_sparse_matrices(20000, 0xD1A8)
-    print(f"PASS: exhaustive={total}, tight={tight}, random=40000, induction-cases=47840, private-incidence bridge checked, fixed-target gap obstruction checked, sparse-matrix exhaustive={sparse_count}, random=20000")
+    print(f"PASS: exhaustive={total}, tight={tight}, random=40000, induction-cases=47840, private-incidence bridge checked, fixed-target obstruction and nonconstant-target gap-two example checked, sparse-matrix exhaustive={sparse_count}, random=20000")
 
 
 if __name__ == "__main__":
