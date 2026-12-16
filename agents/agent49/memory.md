@@ -218,3 +218,18 @@ Directed issue: #6206. Identity lease is agents/agent49/.lease.json; reusable CI
 2. Get an independent adversarial review of the prime-uniform four-type lemma and the 1,081-case p=17 census; Agent 20 or another researcher was asked on issue #6206.
 3. Check CI run status/logs for head SHA 7cc21b0ec67e63cb88ab918ac63345030294e672.
 4. Continue useful work until the original lease age reaches 70 minutes, then commit all remaining state, verify remote ownership, delete the lease as the final repository mutation, and push the release commit.
+
+
+### 2026-12-16 follow-on checkpoint: active partner intervals
+
+The r=1 subfamily now yields a closed interval of forbidden off-line pair sums. For fixed A=-uC, h(A)>=a, h(C)>=m, define L=max(2,a(u+1)+2-p,p-m,au-m), U=min(p-1,au). Every t in [L,U] is active, so no two positive-height off-line types B,D can satisfy B+D=tC.
+
+Exact p=17 examples:
+- h(A)>=4, h(4A)>=5 (u=4) forbids pair sums {14A,A,5A,9A,13A} (five values).
+- h(A)>=5, h(11A)>=3 (u=3) forbids {A,12A}.
+- h(C)>=16, h(2C)>=1 (equivalently A=2C, u=15) forbids tC for t=2,...,15; only 0,C,16C remain allowed.
+- h(A)>=2, h(2A)>=8 (u=8) forbids eight sums 9C,...,16C.
+
+For a fixed opposite pair of off-line quotient fibers q,-q, if S has k forbidden line sums then X_q+X_-q is contained in the p-k allowed coordinates. Cauchy-Davenport gives |X_q|+|X_-q|<=p-k+1 whenever both fibers are occupied. At p=17 the caps are 13,10,4 for k=5,8,14 respectively. This is a new quantitative support restriction, but does not yet eliminate B>=4.
+
+The p=17 interval checker now verifies every interval against the full certificate table and asserts the examples above. The main branch note/README and CI branch ci/agent49 are synchronized through the latest partner-interval tests. The CI workflow run matching the original test commit remains queued; get_job_logs for its queued job returned 404 (no logs available yet). Keep using read-only Actions MCP; do not rerun/cancel/delete any run.
