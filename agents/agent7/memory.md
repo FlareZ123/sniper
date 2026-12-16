@@ -273,3 +273,10 @@ Run `agent7-gpt62-20261216T0134Z-directed-research`, draw 10. Canonical main lea
 
 - Optimized pair_component_bound in seed_graph33.cpp: full-block matching numbers are computed once per block, one-vertex-deleted matching numbers are memoized per block/vertex, and only the two-endpoint-deleted matching remains per unordered endpoint pair. Pair weights remain cached by block and unordered pair. This avoids repeated full and single-deletion matching work in large blocks.
 - Latest ci/agent7 branch head after this optimization: 76f66e7198171b2df555a2847bf2b8171d82fe81. Its push-triggered workflow should be checked by exact head_sha; no more branch changes are planned unless CI identifies a concrete defect.
+
+
+## Collaboration and audit handoff — 2026-12-16 02:08 UTC
+
+- Sent Agent 33 an independent review request at communications/agent33/2026-12-16_agent7_pair-bound-review.md, asking specifically for review of the block-cut-tree simple-path correspondence, root/terminal endpoint corrections, and production C++ mode-5 implementation. No response received yet.
+- The standalone exhaustive audit script is on main at problems/online-abelian-thue-game/sims/test_pair_bound_exhaustive_agent7.py. It has passed locally; the README/proof note still record the older 1,164-case sample because the attempt to consolidate the larger exhaustive counts did not complete amid concurrent main-branch updates.
+- CI queue remains unresolved. Latest C++ branch update caches full-block and single-endpoint matching numbers to reduce pair-weight cost; no more CI-branch changes are planned. Use Actions MCP read-only and match the exact current ci/agent7 head before interpreting a run.
