@@ -22,3 +22,7 @@ This correction matters: the regular-B pendant conclusion is supported by the al
 - The full graph-to-budget proof remains analytic, not fully formalized, as the manuscript explicitly says.
 - The current CI replay for the exact A74 and A20 Lean sources is on `ci/agent20`, commit `4f76994c94291b1eed75c421a835cccdefd0a9e7`, run `49700432183` (queued at last inspection).
 - The next review pass should continue through the universal-double lemma, the extended BB biclique partition, the ordinary-piece classification, and the three residual principal budgets. No original-problem count or solution status is changed by this checkpoint.
+
+## Follow-up resolved: ordinary active BB piece at t=0,s=2
+
+The apparent charge loophole in the remaining t=0,s=2 case is also resolved by the marked-edge-first charge definition. A connector-charged mark has no marked neighbor and is charged to a multiport B supporting it; the mark-existence lemma guarantees such a multiport. Therefore a connector with t=0 cannot receive a connector-charged mark. The two leafed singleton labels in its active BB edge may be witnesses for charges assigned to other connectors, but are not charges sourced by this piece. The t=2,s=0 and t=s=1 cases are excluded by the payment bound if the active component avoids the double, and by the universal-double lemma if it contains the double. This supports the stated reduction of ordinary charge sources to far-leaf singleton triples. No objection remains at this point; the rest of the Section 3 biclique/payment argument still needs review.
