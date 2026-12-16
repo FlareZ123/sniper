@@ -25,3 +25,19 @@ theorem archdeacon_uniform_147_forces_all
     a1 = 147 ∧ a2 = 147 ∧ a3 = 147 ∧ a4 = 147 ∧ a5 = 147 ∧
     a6 = 147 ∧ a7 = 147 ∧ a8 = 147 ∧ a9 = 147 ∧ a10 = 147 ∧ a11 = 147 := by
   omega
+
+theorem archdeacon_p2_147_caps_p_at_231
+    (p p1 p2 : Nat)
+    (hp1 : p1 <= 150)
+    (hp2 : p2 = 147)
+    (hpair : 7*p <= p1 + 10*p2) :
+    p <= 231 := by
+  omega
+
+theorem archdeacon_p_at_least_232_forces_p2_ge148
+    (p p1 p2 : Nat)
+    (hp1 : p1 <= 150)
+    (hpair : 7*p <= p1 + 10*p2)
+    (hp : 232 <= p) :
+    148 <= p2 := by
+  omega
