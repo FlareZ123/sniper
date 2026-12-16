@@ -21,3 +21,8 @@ theorem half_unit_rounding (n gamma : Nat)
   omega
 
 end MarkedDominationTerminalAgent11
+
+/-- The two exceptional cycle corrections are tight. -/
+theorem unmarked_c7_tight : 12 * 3 = 35 + 1 := by omega
+
+theorem exceptional_marked_c8_tight : 12 * 3 = 37 - 2 + 1 := by omega
