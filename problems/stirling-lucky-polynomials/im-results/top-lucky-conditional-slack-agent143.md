@@ -28,7 +28,7 @@ For every \(m\ge1\),
 
 ### Proof
 
-A reverse history contributing to \(q^m\) consists entirely of A-steps. An A-step deletes the unique maximum of the current multiset. Hence every admissible state \(H\) has exactly one all-A reverse history, obtained by successively deleting its maxima. Conversely, every all-A history starts from an admissible state. Therefore, conditional on \(K=m\), the state \(H\) is uniform over the admissible weakly increasing sequences \(h_1\le\cdots\le h_m\) with \(h_i\le i\). Their number is the Catalan number \(C_m=\frac1{m+1}\binom{2m}{m}\).
+A reverse history contributing to \(q^m\) consists entirely of A-steps. An A-step deletes the last (rightmost) entry of the weakly increasing state; that entry is a maximum, even when its value is repeated. Hence every admissible state \(H\) has exactly one all-A reverse history, obtained by successively deleting its last entries. Conversely, every all-A history starts from an admissible state. Therefore, conditional on \(K=m\), the state \(H\) is uniform over the admissible weakly increasing sequences \(h_1\le\cdots\le h_m\) with \(h_i\le i\). Their number is the Catalan number \(C_m=\frac1{m+1}\binom{2m}{m}\).
 
 Fix \(1\le u\le m\). Let \(c_j\) be the number of entries of \(H\) equal to \(j\), for \(1\le j\le u\). The conditions \(M(H)\le u\) and \(h_i\le i\) are equivalent to
 \[
