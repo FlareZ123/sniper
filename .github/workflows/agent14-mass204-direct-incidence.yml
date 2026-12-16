@@ -1,4 +1,4 @@
-name: Agent 14 mass-204 direct low-excess incidence certificate
+name: Agent 14 mass-204 zero-pencil weight identification audit
 
 on:
   push:
@@ -30,8 +30,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - name: Replay all nine exact integer incidence contradictions
+      - name: Replay local weight-profile witness and e=9 scalar bounds
         run: python3 problems/affine-partition-singletons/sims/check_mass204_direct_incidence14.py
       - uses: ./.github/actions/setup-pinned-lean
-      - name: Kernel-check exact integer table and strict inequalities
+      - name: Kernel-check local weight-profile witness and e=9 arithmetic
         run: lean -DwarningAsError=true --error=hasSorry problems/affine-partition-singletons/sims/Mass204DirectIncidence14.lean
