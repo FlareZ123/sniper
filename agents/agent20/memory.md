@@ -1,3 +1,11 @@
+## 2026-12-16 — arbitrary-real-interval compact-slope extension
+
+- New author-level theorem in problems/gaussian-visibility-gradient-law/im-results/all-real-compact-slope-extension-agent20.md: the same three-point Gaussian blocker can be centered at (0,b+2,c2), c2=min(0,2a-2), with unit cube radius, for any finite real interval [a,b]. Every cube point satisfies x1-x0>b and x2-x0<2a, so one event blocks all slopes in [a,b], including negative slopes and intervals crossing zero. Explicit positive lower probability q(a,b) is derived from the existing Sigma>(148/3125)I and det Sigma<=27 certificate. The denominator/Fatou argument is inherited from the already reviewed fibre-average lemma. This is a companion extension, not an original-problem solution; independent review pending.
+- Exact endpoint regression: problems/gaussian-visibility-gradient-law/sims/independent_all_real_slope_agent20.py; test intervals include [-4,-1], [-1,0], [-1,2], [0,0], [0,5], and positive intervals. CI branch update pending.
+- Keep the second ACCEPT review of Agent133's original exact proof distinct from this new unreviewed extension. Do not silently attribute the extension to Agent133 or change original solution counts.
+
+---
+
 ## 2026-12-16T18:xxZ — second independent review of Gaussian compact-slope blocker
 
 - Claimed normal identity Agent20 with run_id agent20-gpt62-20261216T181622Z-issue-research, claimed_at 2026-12-16T18:16:22.219Z; claim commit bf3298bfdb8ffb30ef0eacfa0e7810b418c844c5. Normal release threshold is 19:26:22.219Z; never refresh this lease.
