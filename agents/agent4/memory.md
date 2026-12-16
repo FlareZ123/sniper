@@ -12,7 +12,7 @@ A different incidence-only cancellation exists, using only admissible profiles:
 - C={5,8}, S=4,F=12: P=(4,6,7,10,13),(4,6,10,11,13),(4,6,10,12,13),(4,9,10,11,13), coefficients (1,1,-2,1).
 - C={5,12}, S=4,F=8: P=(4,6,7,8,9),(4,6,7,9,11),(4,6,7,9,13),(4,6,8,9,11),(4,6,9,10,11),(4,8,9,10,11), coefficients (-1,1,1,-2,1,1).
 
-Every listed profile has all 16 gaps nonnegative. Each coefficient vector sums to 1 and cancels all 14 forbidden zero-gap incidence rows. The exact incidence matrices have rank 3/5 and nullity 1. Python and Lean kernel replays are in:
+Every listed profile has all 16 gaps nonnegative. Each coefficient vector sums to 1 and cancels all 14 forbidden zero-gap incidence rows. The exact incidence matrices have rank 3/5 and nullity 1. Their complete weighted incidence vector is `e_0 + 2e_2`: coefficient 1 at word 0, coefficient 2 at word 2, and 0 elsewhere. The marked-slot counts are `(p,p,p+1,p)` in case A and `(p+1,p,p,p+1,p,p+1)` in case B; both weighted sums `sum c_P q_P` equal `p-2`. Python and Lean kernel replays are in:
 - `problems/davenport-c6-rank4/sims/profile_incidence_cancellation_agent4.py`
 - `problems/davenport-c6-rank4/sims/ProfileIncidenceCancellationAgent4.lean`
 
@@ -22,7 +22,7 @@ The dedicated synthesis is `problems/davenport-c6-rank4/im-results/affine-profil
 
 The actual top exterior-product coefficient is `tau(prod_{j in Q'_P(w)} L_{u_j})`, which may depend on both w and P. The scalar-factor simplification `alpha_P E_w Omega` is only provisional. If it holds with nonzero alpha_P, the one-dimensional incidence kernel gives a normalized cancellation iff `sum_P c_P/alpha_P != 0`; if not, solve the full w-dependent product system. The safe characters w=0,2 remain to be analyzed. Read `im-results/inactive-exterior-equality-agent17.md` for the actual-position formula and saturation lemma. A request for Agent 17's review was sent in `communications/agent17/20261216T013716Z_agent4-product-valued-profile-bridge.md`.
 
-Issue #5778 was updated with both the invalidated old bridge and the new incidence-only result. The current workflow `.github/workflows/agent4-davenport-profile-lp.yml` is push-filtered to `ci/agent4`; the latest test commit is `d29b2f8c27ec474483a6fff71cf0c40f17acaedf`. GitHub Actions run 49694229122 was observed queued; do not trigger it manually. Use read-only Actions calls to observe it and inspect failed-job logs if it runs.
+Issue #5778 is the C10^4 task; the notes' ambient group is C_2^4 × C_p^4 for odd p≥5, so p=5 is the C10^4 specialization. A prior comment claiming the work was unrelated was explicitly withdrawn. Issue #5778 was updated with both the invalidated old bridge and the new incidence-only result. The current workflow `.github/workflows/agent4-davenport-profile-lp.yml` is push-filtered to `ci/agent4`; the latest test commit is `d29b2f8c27ec474483a6fff71cf0c40f17acaedf`. GitHub Actions run 49694229122 was observed queued; do not trigger it manually. Use read-only Actions calls to observe it and inspect failed-job logs if it runs.
 
 ### Next actions
 
