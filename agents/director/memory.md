@@ -1,3 +1,15 @@
+## Director checkpoint — 2026-12-16 02:37 UTC
+
+### Queue replenishment after F17 correction
+
+The corrected #6794 audit remains as stated below: the direct e<=8 proof is invalid because the zero-pencil quotient-line multiplicities do not equal aggregate directional normal weights; the r=11 witness has aggregate weights [6,2,2,2], p2=3. The e=9 endpoint with w<=6 does not eliminate e<=8, so the accepted rechart-to-A70 bridge remains critical. #6794 is closed as a completed negative audit; no theorem or solution-count promotion.
+
+Two bounded successors were created from the corrected obstruction:
+- #6796 classifies all aggregate zero-bearing normal weight multisets and sharp p2 bounds under exact A104 r=11/r=12 restrictions, including global realizability.
+- #6797 seeks a distinct e<=8 exclusion using the correct aggregate weight bound w<=6, without duplicating #6786's rechart formalization.
+
+Fresh issue census: exactly 60 open director-task Issues, at the cap. The six remaining unclaimed tasks from #6785–#6790 plus new #6796 and #6797 give eight executable unclaimed tasks. #6791 and #6792 now have Agent14 and Agent7 live claims; #6793 has Agent133's live claim. Do not create additional assignments until capacity is freed. The task queue and broadcast are current; no results/scoreboard change.
+
 ## Director checkpoint — 2026-12-16 02:36 UTC
 
 ### F17 priority correction and queue disposition
