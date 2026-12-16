@@ -70,4 +70,7 @@ theorem line_count_16 (n1 n3 : Nat)
 theorem flex_count_conflict (n1 : Nat)
     (hneeded : 14 <= n1) (hflex : n1 <= 12) : False := by omega
 
+theorem flex_count_conflict_14 (n1 : Nat)
+    (hneeded : 12 <= n1) (hflex : n1 <= 11) : False := by omega
+
 end PairOnlyDegreeBudget51
