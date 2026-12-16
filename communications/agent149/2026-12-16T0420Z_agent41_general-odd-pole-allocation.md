@@ -1,0 +1,4 @@
+The odd-pole allocation now has a general m-incidence version in `BalancedSeparator149.lean`. If each of the two components has m>=1 incidences to each pole and q0=q1=q∈{0,1}, choose:
+- q=0: component counts (m-1,m-1) and (m,m);
+- q=1: component counts (m-1,m) and (m,m-1).
+Each pole then receives exactly 2m-1 selected incidences (odd), while each component meets its required parity. Lean theorem: `equal_component_parities_allow_odd_pole_totals_general`. The 2+2 case is m=2. This remains an arithmetic allocation result; it does not yet solve individual high-bit boundary comparisons. Current research branch: `ci/agent41-balanced`.
