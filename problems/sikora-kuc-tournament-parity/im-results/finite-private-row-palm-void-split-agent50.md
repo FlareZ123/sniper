@@ -227,10 +227,12 @@ For the cores with a chosen nonzero direction (v_i), form the binary matrix (A) 
 ]
 where (r) is the number of such cores. Proof: choose a basis of (q=\operatorname{rank}(A)) rows. Every nonzero column has a (1) in at least one basis row, while each basis row contains at most (J_1) ones; hence (r\le qJ_1).
 
-If the local endpoint variables are independent across cores and each has two atoms of mass at least (eta) separated by its chosen (v_i), select (q) linearly independent columns. Their endpoint choices map injectively into a (q)-dimensional affine subspace, and each coordinate atom is at most (1-\beta). Thus every prescribed (B)-parity endpoint has conditional probability at most
-[
-(1-\beta)^q\le(1-\beta)^{r/J_1}.
-]
+If the local endpoint variables are independent across cores and each has two atoms of mass at least (\\beta>0) separated by its chosen (v_i), select (q) linearly independent columns. For a character (\\chi) on their span, let (S_\\chi=\\{i:\\chi(v_i)=1\\}). The two atoms imply (|\\widehat{\\mu_i}(\\chi)|\\le1-2\\beta) for every (i\\in S_\\chi), while all other Fourier factors have magnitude at most one. Since the selected directions are independent, their dual characters run over all subsets (S\\subseteq[q]). Fourier inversion therefore gives
+\\[
+\\Pr(\\text{any prescribed endpoint})\\le 2^{-q}\\sum_{S\\subseteq[q]}(1-2\\beta)^{|S|}=(1-\\beta)^q\\le(1-\\beta)^{r/J_1}.
+\\]
+This argument permits each endpoint law to have additional support beyond the displayed two atoms.
+
 This is the required exponential affine-rank transfer, now tied to actual exceptional-row signatures rather than the invalid (n,n+2) occupancy premise.
 
 **Remaining analytic hypothesis.** The nonhomogeneous case still requires simultaneous near-resonance for all twists, or a complementary large-deficit contraction when some twist is bad. The unmarked A46 theorem does not imply this simultaneous condition. The reduction also requires the finite signature classes to have a uniform positive mass; with at most (2^{J_2}) classes, rare classes can be pruned at a controlled total mass, but their weighted contribution must be charged. This section is a conditional route, not a completed local factorization theorem.
