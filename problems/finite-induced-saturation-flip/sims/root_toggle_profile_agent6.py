@@ -65,6 +65,25 @@ class RootToggleProfileTests(unittest.TestCase):
                 if intersection >= 1:
                     self.assertLessEqual(outside, q - 2)
 
+    def test_quantitative_profile_overlap_by_active_planes(self):
+        for t in range(2, 101):
+            q, plane_count = 6 * t, 2 * t
+            for profile_size in range(q - 1):
+                for active_planes in range(1, plane_count + 1):
+                    raw_bound = profile_size + 2 * active_planes - q + 1
+                    forced_overlap = max(0, raw_bound)
+                    spare_slots = q - 2 - profile_size
+                    self.assertLessEqual(forced_overlap, profile_size)
+                    if raw_bound > 0:
+                        self.assertEqual(forced_overlap + spare_slots,
+                                         2 * active_planes - 1)
+                    else:
+                        self.assertGreaterEqual(spare_slots,
+                                                2 * active_planes - 1)
+                    if profile_size == q - 2:
+                        self.assertEqual(forced_overlap,
+                                         2 * active_planes - 1)
+
     def test_tight_endpoint_role_table(self):
         for t in range(2, 101):
             q, m = 6 * t, 12 * t - 2
