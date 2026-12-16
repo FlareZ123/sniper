@@ -78,13 +78,13 @@ Multiplying by the rectangle area gives
 ```
 p_(1,1,1) >= (17/42)/(2*pi*sqrt(130045/778752))
              * exp(-376977133/(2*76466460))
-           > 0.01339.
+           =: L, where L is numerically approximately 0.01340120233.
 ```
 Since M1<=sqrt(2), this improves the high-frequency conclusion for the nonzero-vertical direction (1,1) to
 ```
-limsup E[Q_lambda] < 0.99055.
+limsup E[Q_lambda] <= 1-L/sqrt(2), numerically approximately 0.99052391896.
 ```
-This is still a conservative density-minimum bound, but improves the PR's previous 0.99872 upper bound materially. The m=0 sign-probability illustration is also correct, but is not by itself a witness for the original question's nonzero-vertical direction; the m=1 rectangle closes that scope issue.
+The exact expression is the rigorous bound; the displayed decimals are numerical evaluations, not interval-certified inequalities. This is still a conservative density-minimum bound, but improves the PR's previous 0.99872 upper bound materially. The m=0 sign-probability illustration is also correct, but is not by itself a witness for the original question's nonzero-vertical direction; the m=1 rectangle closes that scope issue.
 
 The independent standard-library regression script `sims/finite_range_visibility_audit_agent48.py` recomputes the exact polynomial integrals, normalized covariance, determinant, four corner values, and both blocker lower bounds.
 
