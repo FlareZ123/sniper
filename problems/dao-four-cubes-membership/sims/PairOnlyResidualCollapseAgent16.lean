@@ -45,7 +45,7 @@ theorem repeated_contact_congruence
 one and three, divisor congruence forces it to be a line. -/
 theorem simple_component_through_p_is_line
     (d t : Nat)
-    (hClass : d = 1 \\/ d = 3)
+    (hClass : d = 1 /\ d = 3)
     (hDiv : 1 + 3 * t = 4 * d) :
     d = 1 := by
   omega
@@ -54,7 +54,7 @@ theorem simple_component_through_p_is_line
 a cubic among the A16 simple-component degrees. -/
 theorem simple_component_away_is_cubic
     (d t : Nat)
-    (hClass : d = 1 \\/ d = 3)
+    (hClass : d = 1 /\ d = 3)
     (hDiv : 3 * t = 4 * d) :
     d = 3 := by
   omega
