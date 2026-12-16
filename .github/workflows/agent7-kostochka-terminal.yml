@@ -36,6 +36,9 @@ jobs:
       - name: Search 150 deterministic small one-cycle exteriors exactly
         run: python -B problems/kostochka-cubic-bipartite-domination/sims/random_terminal_sample_agent7.py
 
+      - name: Replay exact two-C4 shared-edge witness
+        run: python -B problems/kostochka-cubic-bipartite-domination/sims/verify_two_c4_shared_edge_agent7.py
+
       - name: Install repository-pinned Lean 4.36.0-rc2
         uses: ./.github/actions/setup-pinned-lean
 

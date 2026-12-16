@@ -16,3 +16,12 @@ theorem one_cycle_weight_bound (n b : Nat) (hn : 4 <= n)
 theorem one_cycle_floor_identity (n : Nat) (hn : 2 <= n) :
     2 + (n - 2) / 3 = (n + 4) / 3 := by
   omega
+
+theorem shared_edge_weight_bound (n b : Nat) (hn : 4 <= n)
+    (hb : b = 4 \/ b = 6) :
+    4 * n + b - 12 <= 4 * n - 6 := by
+  omega
+
+theorem shared_edge_floor_identity (n : Nat) (hn : 4 <= n) :
+    (4 * n - 6) / 12 = (n - 2) / 3 := by
+  omega
