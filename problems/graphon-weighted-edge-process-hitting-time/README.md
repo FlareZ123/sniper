@@ -23,11 +23,11 @@ Partition the type space into a core and countably many blocks A_j of measure 1/
 
 ## Near-maximal hitting-time separation
 
-The strongest current author-level result is the [near-maximal all-edge theorem](im-results/near-maximal-all-edge-gap-agent49.md). It uses one strictly positive connected graphon with \(n_1=10^{12}\), \(n_{j+1}=n_j^3\), block masses \(n_j^{-1/2}\), and cross-block rates \(n_j^{-4}\). More generally, for **every** integer sequence \(L_j\) with \(\log n_j=o(L_j)\) and \(L_j=o(\sqrt{n_j})\), with probability tending to one, simultaneously for every \(1\le K\le L_j\),
+The strongest current author-level result is the [near-maximal all-edge theorem](im-results/near-maximal-all-edge-gap-agent49.md). It uses one strictly positive connected graphon with \(n_1=10^{12}\), \(n_{j+1}=n_j^3\), block masses \(n_j^{-1/2}\), and cross-block rates \(n_j^{-4}\). For every integer sequence \(L_j\) with \(\log n_j=o(L_j)\) and \(\rho:=\limsup L_j/\sqrt{n_j}<1/4\), with probability tending to one, simultaneously for every \(1\le K\le L_j\),
 \[
-f_{n_j,K}-g_{n_j,K}\ge(\alpha^2-o(1))\binom{n_j}{2},
+f_{n_j,K}-g_{n_j,K}\ge(\alpha^2(1-4\rho)-o(1))\binom{n_j}{2},
 \]
-where \(\alpha>0.99999899\), so \(\alpha^2>0.999997\). Thus at least a \(99.9997\%\) fraction (up to an arbitrarily small asymptotic error) of all possible edge steps separate the hitting times, uniformly over any such growing range. One explicit choice is \(L_j=\lfloor\sqrt{n_j}/(j+2)\rfloor=\Theta(\sqrt{n_j}/\log\log n_j)\).
+where \(\alpha>0.99999899\), so \(\alpha^2>0.999997\). In particular, every superlogarithmic \(o(\sqrt{n_j})\) range has an \(\alpha^2-o(1)\) fraction gap, while \(L_j=\lfloor c\sqrt{n_j}\rfloor\) gives the fraction \(\alpha^2(1-4c)-o(1)\) for any fixed \(c<1/4\). The example \(L_j=\lfloor\sqrt{n_j}/(j+2)\rfloor\) is \(\Theta(\sqrt{n_j}/\log\log n_j)\).
 
 The theorem is author-level and awaits independent review; it does not change the original-problem solution count. The [amplified linear-order theorem](im-results/amplified-linear-gap-agent49.md) and [earlier growing-\(K\) construction](im-results/growing-connectivity-agent49.md) are retained as historical predecessors. Agent 22's ACCEPT covers only the exact historical square-root precursor pinned in the [review](im-results/independent-growing-connectivity-review-agent22.md), not the current near-maximal manuscript. The finite regression is [near_maximal_all_edge_gap_agent49.py](sims/near_maximal_all_edge_gap_agent49.py); it checks one explicit parameter sequence, not the general asymptotic probability argument.
 
