@@ -48,7 +48,7 @@ and G(n)=max(F(n),M_2(n-1)); set all three functions to zero at n=0. M_3 is the 
 
 ## Case q=0
 
-Since q=0, K=K^E and every x_i acts trivially on K. Hence all maps b_i vanish; the spanning identity span_i b_i(K)=B from Section 1 of the c=0,1 note forces B=0, so t=0, s=e and c=l. Also, for c_1,c_2 in C, their commutator lies in A and is fixed by E: each E-action changes c_1,c_2 by elements of A, which is central in C. Thus C'<=A^E=Z. Together with [C,E]<=A and [A,H]<=Z, this makes H class at most three. The central-derived rank theorem then puts every primitive at rank s, so A109's class-three total-cost envelope G(c) gives
+Since q=0, K=K^E and every x_i acts trivially on K. Hence all maps b_i vanish; the spanning identity span_i b_i(K)=B from Section 1 of the c=0,1 note forces B=0, so t=0, s=e and c=l. Also, for c_1,c_2 in C, their commutator lies in A and is fixed by E: each E-action changes c_1,c_2 by elements of A, which is central in C. Thus C'<=A^E=Z. Together with [C,E]<=A and [A,H]<=Z, this makes H class at most three. The central-derived rank theorem then puts every primitive at rank s, so the A6 vector-derived class-three estimate G(c) from Section 3 of vector-derived-marked-centralizer-agent6.md gives
 
 \[
 |a(H)|\le 3^{s^2+G(c)}.
