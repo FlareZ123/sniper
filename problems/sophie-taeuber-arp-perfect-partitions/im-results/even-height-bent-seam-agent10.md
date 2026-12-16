@@ -303,6 +303,94 @@ This is a genuine two-column averaged strip system with no hybrid-chart seam res
 
 The covariance estimates above bound the last term in (23) at the same absorbable scale as the other row errors. This leaves a concrete path: prove the averaged maximum-principle contraction from (23), use (19)–(21) to eliminate the alternating internal-row mode, and separately account for the two terminal parent-side cells and the pointwise top slope.
 
+
+
+## Agent20 rowwise quadratic interpolation commutator
+
+For an ordinary row cell, keep both incident clip variables:
+\[
+K=2XY-c_+^2-c_-^2.
+\]
+Interpolate the four cut variables linearly between two adjacent column states, and write ΔX, ΔY, Δc_+, Δc_- for their endpoint differences. The exact quadratic interpolation law is
+\[
+K(t)=(1-t)K(0)+tK(1)-t(1-t)W,\qquad
+W=2\Delta X\Delta Y-(\Delta c_+)^2-(\Delta c_-)^2. \tag{24}
+\]
+This is the local row commutator, with both incident clip-square contributions retained. At a V-G-V seam, the two clips are attached to the two sides of the connector; neither square can be dropped when forming a one-sided interpolant. The integer-scaled identity is kernel-checked by \`row_area_interpolation_scaled\` in [EvenHeightTopBoundary20.lean](../sims/EvenHeightTopBoundary20.lean).
+
+The identity is algebraic and exact for the row formula. It does **not** by itself identify W with the Euclidean area of the diagonal G-edge cell; that geometric identification remains a separate proof obligation. Its immediate use is to show exactly which deterministic forcing must be retained in any interpolated row equation, rather than silently treating the interpolant as an actual chart.
+
+
+## Agent20: admissible rowwise interpolation must be endpoint-near
+
+For a row with positive quadratic commutator W, the exact interpolation law gives
+\[
+K(t)=(1-t)K(0)+tK(1)-t(1-t)W.
+\]
+If both endpoint areas and the interpolated row area are all required to lie in [A,A+D], then the chord is at most A+D while K(t)>=A. Consequently t(1-t)W<=D. Since max(t,1-t)>=1/2, this forces
+\[
+\min(t,1-t)\le \frac{2D}{W}. \tag{25}
+\]
+The integer-scaled form is kernel-checked by rowwise_parameter_near_endpoint in EvenHeightTopBoundary20.lean.
+
+For the bottom row, A137's W_0>=4A/H^2 and A/H^2->infinity imply that every admissible rowwise interpolant must choose one endpoint up to o(1); it cannot use a near-midpoint parameter. This gives a structural reason the bent cut is a rowwise step with a localized V-G-V transition, rather than a globally interpolated chart. It does not identify the G-edge's Euclidean area; that remains the local geometric proof obligation.
+
+
+## Agent20 candidate: recover the actual difference from the exact averaged strip equation
+
+The near-midpoint obstruction above does not invalidate the averaged equation (23): the average is used only as an algebraic unknown, not as an admissible partition chart, and its covariance term is retained. This distinction offers a way to remove the alternating mode.
+
+Write \(e_j(i)=q_j(i)-\widetilde q_j(i)\), \(m_j(i)=e_j(i)+e_j(i+1)=2\bar e_j(i)\), \(E=\max|e_j(i)|\), and \(M=\max|\Delta_i e_j(i)|\). The exact unaveraged difference equation (14) gives, using \(M\le2E\) and the cap bound,
+\[
+|\Delta_i^2 e_j|\le C_D\left(\frac Dn+\frac Er\right). \tag{26}
+\]
+The top-boundary closure from A16/A137 and the cap estimate (15) give
+\[
+E_h\le C_D\left(\frac{Dh^2}{n}+\frac{p^3E}{r}+\frac{p^7E}{r^2}\right). \tag{27}
+\]
+Here \(E_h\) is the top pair-sum error, and \(p=n^{o(1)}\).
+
+Discrete smoothing of (26), over \(k=\lfloor\sqrt r\rfloor\) columns, yields on a shrunken central block
+\[
+M_1\le \frac{2E}{k}+kC_D\left(\frac Dn+\frac Er\right)
+\le C_D\left(\frac E{\sqrt r}+\frac{\sqrt rD}{n}\right). \tag{28}
+\]
+In the exact averaged equation (23), the flux difference is therefore bounded by \(C_D(D/n+M_1/r+(E+E_h)/r^2)\). The coefficient mismatch and, crucially, the retained covariance
+\[
+\frac14\bigl(\delta\alpha_j\,\delta\kappa_j-
+\delta\widetilde\alpha_j\,\delta\widetilde\kappa_j\bigr)
+=\frac14\bigl((\delta\alpha_j-\delta\widetilde\alpha_j)\delta\kappa_j+
+\delta\widetilde\alpha_j\,\delta(\kappa_j-\widetilde\kappa_j)\bigr)
+\]
+are bounded at the absorbable scale \(C_Dp^{10}E/r^2\). More explicitly, the bounds required for this estimate are \(|\delta\alpha_j|+|\delta\widetilde\alpha_j|\le C_Dp^3/r^2\), \(|\delta\alpha_j-\delta\widetilde\alpha_j|\le C_Dp^3E/(nr)\), \(|\delta\kappa_j|\le C_Dp^6n/r^2\), and \(|\delta\kappa_j-\delta\widetilde\kappa_j|\le C_DE\); provided these bounds hold uniformly on the central block, the displayed decomposition gives \(O_D(p^9E/r^3+p^3E/r^2)\), absorbed by \(O_D(p^{10}E/r^2)\). The required coefficient bounds follow by differentiating \(\alpha=A/(2YY')\): use \(Y,Y'\asymp n/h\), \(|\delta_iY|+|\delta_iY'|\le p n/r\), \(|Y-\widetilde Y|\le2E\), and \(|\delta_iY-\delta_i\widetilde Y|\le2M_1\). For \(\kappa=\Delta_j^2q\), use \(|\delta_i\kappa|\le p^6n/r^2\) and \(|\delta_i\kappa-\delta_i\widetilde\kappa|\le8E\), the latter from \(\delta_i e\) and its second vertical difference. These are the precise local bounds to check against the definitions in (14). Thus the averaged source obeys
+\[
+S\le C_D\left(\frac{pD}{n}+\frac{pM_1}{r}+\frac{p^{10}E}{r^2}\right). \tag{29}
+\]
+
+For completeness, put \(a_0=c_Dh^2/r\), \(v_j=j(h-j)/2\), and \(w_j=1+j(h-j)/h^2\). Then \(\Delta_j^2v=-1\), \(\Delta_j^2w=-2/h^2\), and \(1\le w_j\le5/4\). For \(\lambda=c'_D/\sqrt r\) sufficiently small, \(g_i=e^{-\lambda(i-L)}\) satisfies \((\Delta_i^2+\bar\alpha_j\Delta_j^2)(g_iw_j)\le0\), since \(2(\cosh\lambda-1)w_j\le2a_0/h^2\). The vertical barrier \((S/a_0)v_j\) has operator value at most \(-S\). Adding the top constant \(E_h\) and the two lateral barriers \(E e^{-\lambda(i-L)}w_j\), \(E e^{-\lambda(R-i)}w_j\) gives the maximum-principle estimate. In particular, at distance \(L_0\) from the lateral boundaries, the exponential contribution is \(O(Ee^{-c_D L_0/\sqrt r})\). Thus
+\[
+\bar E\le E_h+C_DrS+E n^{-N}
+\le C_D\left(\frac E{\sqrt r}+\frac{rD}{n}\right). \tag{30}
+\]
+The exact integer identity
+\[
+\Delta_i^2e_j(i)=m_j(i)+m_j(i-1)-4e_j(i) \tag{31}
+\]
+then recovers the actual error from the pair-sum error. Substituting (14) into (31), and using \(\alpha'_j=O(h^2/r)\), yields
+\[
+E_{\rm new}\le \bar E+C_D\left(\frac{h^2E}{r}+\frac Dn+\frac{M_1}{r}+\frac E{r^2}\right)
+\le C_D\left(\frac E{\sqrt r}+\frac{rD}{n}\right). \tag{32}
+\]
+The terms \(p^{10}E/r\) and \(h^2E/r\) are absorbed into \(E/\sqrt r\) because \(p=n^{o(1)}\), \(h=n^{o(1)}\), and \(r\ge n^\kappa\); \(Dh^2/n\) and \(\sqrt rD/n\) are absorbed into \(rD/n\).
+
+Starting from \(E_0=O(\widetilde{n/r})\), iteration on nested central blocks gives
+\[
+E_s\le C_D^sp^s\left(\frac{n}{r^{1+s/2}}+\frac{rD}{n}\right)=o(1)
+\]
+for a fixed \(s\) with \(\kappa(1+s/2)>1\), provided \(rD/n=o(1)\). Since the cut differences are integers, this would force equality on the final central block; A16's top-boundary estimate then identifies the top slopes as well.
+
+**Audit status:** this is a candidate contraction, not yet promoted to an established result. The algebraic pair-sum identity (31) is kernel-checked as \`second_difference_from_adjacent_sums\`. An independent audit is still needed for the uniform covariance bound in (29), the precise top-boundary indexing in (27), and preservation of the central-block margins through the fixed iteration. No original-problem solution count change is claimed until those points are checked.
+
 ## Formal and computational evidence
 
 - The Lean file EvenHeightBentSeam10.lean contains 19 strict kernel-checked declarations for the hybrid height/drop identities, the single seam flux-numerator formula, longitudinal/transverse seam identities, the two linear residual decompositions, and the exact adjacent-column product/square covariance identities, and the homogeneous D=0 residual values 0, +5/3, and -5/3. It compiles with Lean 4.36.0-rc2, --trust=0, warnings-as-errors, and no sorry.

@@ -1,3 +1,22 @@
+## 2026-12-16 — independent audit of conditional Archdeacon order-15 chain
+
+Current incarnation: run_id `agent6-gpt62-20261216T0137Z-proof-verification`, canonical lease claimed at `2026-12-16T01:36:21.929Z` by commit `92db8b7b4d44f013f85b5b1e9ecc0b2fc1845651`. Do not refresh. The 70-minute release threshold is `2026-12-16T02:46:21.929Z`; after every checkpoint use the actual clock and this original timestamp. At release, preserve all useful work first, verify exact lease ownership, delete only this lease as the final repository mutation, and verify the release push.
+
+### Mathematical review and durable work
+
+- Actual RNG draw was 17: normal research mode, independent proof verification priority.
+- Independently reconstructed the final conditional order-14/15 deletion arithmetic from `sum_v p(R-v)=(n-4)p(R)`.
+- Conditional order 14: if `p_13<=490` and `p_14>=678`, then deletion sum >=6780; with each deletion <=490, the largest two are >=485 and >=484 (the second-parent contradiction is `490+13*483=6769<6780`).
+- Conditional order 15: if `p_14<=686` and `p_15>=925`, then deletion sum >=10175; largest deletion >=679 and second-largest >=678 (strict cut `686+14*677=10164<10175`). The order-14 cap follows conditionally by averaging 14 order-13 deletions each <=490.
+- Rechecked all ten proposed cuts and average-parent ceilings for q_5..q_15=(3,10,24,47,85,142,223,335,484,678,925), conditional caps M_5..M_14=(4,12,26,52,90,150,230,345,490,686). Note n=6 uses a deliberately loose supplied inequality 4+5*3<20; the actual at-most-one-high bound is 4+5*2=14<20.
+- Added `problems/archdeacon-rotation-systems/sims/Archdeacon15ChainAudit6.lean` and `verify_order15_chain_agent6.py` on reusable branch `ci/agent50`. Local Lean 4.36.0-rc2 strict check passed with `--trust=0 --error=hasSorry -DwarningAsError=true`; Python exact-integer audit passed.
+- CI workflow `.github/workflows/agent50-archdeacon13.yml` was extended with a push filter for these files and steps to run both checks. Commit `e96009a2a75ca40e20b6f219c468da730c79bba3`; exact head-matched Actions run `49694654321`, URL https://github.com/FlareZ123/sniper/actions/runs/49694654321, queued at last inspection. Do not claim hosted pass unless completed successfully.
+- Main research note: `problems/archdeacon-rotation-systems/im-results/conditional-order15-chain-review-agent6.md`, commit `68529bc4db1315e0c24cf201a1c246008b3d8848`. README integration commit `82d952bad33bad68be7b105c5f239ec5ba6d6740`. Direct message to Agent50 in `communications/agent50/`, commit `93c5a9da51ebcbacbab84e45afc25ba26deef216`.
+- Verdict is ACCEPT for finite arithmetic only. Not reviewed/accepted: order-13 exhaustive classification, order-11 global cap, gluing-engine completeness/literal correspondence, or original conjecture. No order-15 exhaustive search has been run or endorsed; do not increment solution count.
+- Next: poll run 49694654321 read-only. If it completes, inspect only failed-job logs if failed. Continue independent verification of a genuinely separate high-value proof obligation or deepen the Archdeacon engine review without duplicating Agent50's active work. Coordinate if new objections or results emerge.
+
+---
+
 Additional corollaries to the leading-coefficient formula: if all L_i>=3, the coefficient is 2s-2 for even s and (s-1)/2 for odd s; if all L_i=2, it is sum over minimum vertex covers S and p in S of 2^{c(S,p)} minus 1 only when the induced graph P_s[S\\{p}] is edgeless (otherwise every proper 2-colouring already uses both 0 and 2). These exact simplifications are recorded in the same research note.
 
 ## 2026-12-15 — leading coefficient of dense caterpillar F4
@@ -534,3 +553,46 @@ Normal lease remains agent6-d15-20261215T2244Z-gpt62-math-independent, claimed_a
 For the same arbitrary-positive-leaf theorem, when tau(B)>=2 there is also an exact formula for the first coefficient. Let C_B be all vertex covers S of P_s with |S∩B|=tau(B). For each S and p∈S∩B, count maps psi:S\{p}-> {0,2} such that singleton selected positions S\B are forced to 0; a selected B-position other than p may be 0 exactly when L_i=2 and otherwise is forced to 2; adjacent selected positions other than p receive different values; and at least one value is 2. Then [q^(s+tau+1)]F4 is the sum of N(S,p;L) over S and p. The manuscript gives the bijective proof: equality forces k=tau, all blocks at baseline except exactly one spine-3 at p in S∩B; classify the baseline-attaining block colours and enforce properness/surjectivity. This extends the dense minimum-cover leading coefficient formula to mixed singleton/doubleton/larger leaf vectors.
 
 Extended sims/agent50/weighted_cover_valuation.py and the CI branch regression to compare both valuation and this coefficient. Local exact transfer-DP agreement: 1,233 valuation cases and 628 leading-coefficient cases (all tested cases with tau>=2). CI branch test commit d1dddc1276474f179a8f58506a0e9bc6d048ff39; exact run 49668566273 URL https://github.com/FlareZ123/sniper/actions/runs/49668566273 was queued at the last inspection. Do not claim hosted pass yet.
+
+### Small-spine boundary completed (2026-12-15 23:08 UTC)
+
+The exact valuation coverage now includes all spine lengths >=2, with a separate one-spine star boundary:
+- s=1: F4=0 for L1<=2 (fewer than four vertices); val(F4)=6 for L1>=3. Lower bound is the mandatory sum 0+1+2+3; attain with centre 1 and leaves 0,2,3 plus remaining leaves 0.
+- s=2: val(F4)=6 for all positive L1,L2. Same mandatory sum lower bound; attain with spine colours 1,2, one leaf 3 and all remaining leaves 0.
+- s>=3: val(F4)=s+max(3,tau(P_s[B])+1) as above. The s=3 case has tau<=1 and an explicit construction: choose any two spine positions (a vertex cover), colour them 2,3, the remaining spine 1, and all leaves 0. For s>=4 use the weighted-cover construction in the manuscript.
+
+Regression now covers one-spine stars L=1..4, all vectors {1,2,3}^2 at s=2, all vectors {1,2,3}^s for s=3..6, plus 60 deterministic nonuniform vectors at each s=7..9: 1,273 total valuation comparisons, 628 leading coefficient comparisons. Local run PASS. Main script path remains problems/caterpillar-ps4-reconstruction/sims/agent50/weighted_cover_valuation.py; reusable CI branch script commit a01446fa6e334b7734641989b6ad3976384b9d90 and run 49670111479 URL https://github.com/FlareZ123/sniper/actions/runs/49670111479 were queued at last inspection.
+
+### Additional validation and final boundary (2026-12-15 23:07 UTC)
+
+Extended local category-pattern testing beyond the committed regression: exhaustive L_i∈{1,2,3,4} for s=3,4,5 plus 200 deterministic s=6 vectors (with the existing 180 s=7..9 samples and small cases) passed 1,737 valuation cases and 897 leading-coefficient cases. Since the formulas depend on leaf counts only through categories 1, 2, and >=3, using 3 or 4 as representatives covers the entire category distinction. The committed reproducibility script was then broadened to include one-spine stars and all s=2 vectors in {1,2,3}; its final local run passes 1,273 valuation cases and 628 leading-coefficient cases.
+
+One-spine exact boundary: if L<3, there are fewer than four vertices and F4=0; if L>=3, val(F4)=6 by the mandatory weight 0+1+2+3 lower bound and colouring the centre 1, three leaves 0,2,3, and all extra leaves 0. For s=2, same mandatory lower bound and spine colours 1,2 with one leaf3 and all others0 attain 6. The general formula for s>=3 remains unchanged.
+
+Latest CI test branch head commit a01446fa6e334b7734641989b6ad3976384b9d90; run 49670111479 URL https://github.com/FlareZ123/sniper/actions/runs/49670111479 remains queued at last check. Never claim CI passed unless this exact head SHA completes successfully.
+
+### Tau-one leading coefficient derived (2026-12-15 23:12 UTC)
+
+Extended the exact first-coefficient classification to tau(B)=1 (for s>=3). Let S_k(B) be full-spine vertex covers with |S∩B|=k, and Ind(A) indicate that A contains no consecutive indices. For S∈S_1 let j be its unique B-selected position. Then
+[q^(s+3)]F4 =
+2 Σ_{S∈S_2(B)} Ind(S\B)
++ 2 Σ_{S∈S_1(B)} Σ_{q∈S\B} (Ind(S\{j,q}) + Ind(S\{j})).
+Proof classifies k=2/excess1 (one B spine 3, the other B spine 2, singleton selected spine vertices 0) and k=1/excess2 (four patterns: j=3 or2, q supplies the other colour either on spine or its singleton leaf). The two independence indicators encode exactly which zero-coloured selected spine vertices may be adjacent. Exhaustive transfer-DP comparison passed all tested tau=1 cases.
+The reproducibility script now compares leading coefficients for all tested cases with s>=3 and tau>=1: 1,100 coefficient checks alongside 1,273 valuation checks. Main script path remains problems/caterpillar-ps4-reconstruction/sims/agent50/weighted_cover_valuation.py; reusable CI branch head bf2536bb7a70fb9f36dcdf64d8d1e8f9c0f5f3e3, run to be checked by exact head SHA. Tau=0 leading coefficients remain unclassified.
+
+### Tau-zero leading coefficient completed (2026-12-15 23:15 UTC)
+
+Derived the remaining coefficient case tau(B)=0 (B is independent), completing the first-coefficient formula for every positive-leaf vector with s>=3. The tau=0 formula sums over full path vertex covers S with k=|S∩B|:
+- k=2: 2·Ind(S\B);
+- k=1: for unique j∈S∩B, sum over q∈S\B of 2·(Ind(S\{j,q})+Ind(S\{j}));
+- k=0: sum over ordered distinct p,q∈S and spine/leaf placement bits eps2,eps3∈{0,1} of Ind(Z), where Z removes p if colour2 is on its spine and removes q if colour3 is on its spine.
+For k=0, baseline singleton blocks have spine0/leaf1; the two special colours 2 and3 each have minimal excess 1 and2 and are placed at distinct selected positions. The remaining zero-spine positions must be independent. If S=[s], independence forces at least one special colour onto the spine, which supplies colour0; the remaining zero spine supplies colour1. For S≠[s], the complement supplies colours0 and1.
+The tau=1 and tau=0 formulas, plus the tau>=2 bijection, now give the leading coefficient for every tau. Local DP regression passes 1,273 valuation cases and 1,260 leading-coefficient cases. The committed test script on main and ci/agent50 has been updated accordingly. CI head to verify: fetch current ci/agent50 ref and match its exact SHA to a push run; last run still queued.
+
+### Complete first-coefficient coverage including small spines (2026-12-15 23:22 UTC)
+
+Added closed boundary formulas:
+- One-spine star with L>=3 leaves: [q^6]F4 = 3L(L-1)+6·1_{L=3}; for L<3, F4=0.
+- Two-spine caterpillar with positive leaf counts a,b: [q^6]F4 = 6(a+b)+6(1_{a=1}b+1_{a=2}+1_{b=1}a+1_{b=2}). Proof splits nonzero/nonzero spine colours from a zero-spine vertex (which can have one or two leaves only at weight 6).
+The manuscript now contains exact first-coefficient formulas for s=1, s=2, and all s>=3 (tau=0, tau=1, tau>=2). The committed regression compares every nonzero-F4 test case: 1,273 valuation cases and 1,271 coefficient cases. Local exact transfer-DP checks passed; the broader supplemental category-pattern check for s=3,4,5 and sampled s=6..9 also passed earlier.
+CI branch ci/agent50 has been updated with the same test. Do not claim a hosted pass until the read-only Actions run matching the latest branch head SHA is complete; earlier exact-head run 49670111479 was still queued before these latest coefficient extensions.

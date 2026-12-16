@@ -1,3 +1,32 @@
+## 2026-12-15 23:42 UTC — Simplified tau-minus branch
+
+- Further simplified the tau=− both-nonzero-shift case in the Mersenne-adjacent q=X−1 proof. With beta=gamma, beta'=0, u'=1−u and x+y=A from z=0, substituting y=A−x into (5) gives two equations whose difference is n lambda = u h. If u=1, n=h/lambda>h since lambda<2/h<1; if u=0, n=0, then x=0,y=A and the z=0 equation forces n0=K(h−1)/2>h. This removes the p-adic denominator dependency from tau=−; only tau=+ matching still uses lambda≠A.
+- Updated the proof note, manuscript, and Issue #6354 comment. Current review disposition: ACCEPT Section 5.3 boundary-mean branch only; do not mark the entire A45/A9 classification verified.
+- CI branch test scripts/workflow have been updated; latest queued run/head still needs read-only Actions verification.
+
+## 2026-12-15 23:34 UTC — Odd-e census scope correction
+
+- Clarified the divisor-pair regression: its 594 factor pairs / 1,188 crossed reconstructions cover every e=1,...,20, including even e, as a deliberate superset. Since 2s−t is odd, even e cannot satisfy 2s≡t (mod e); all eight relaxed survivors are therefore in the required odd-e domain. Added an explicit assertion, updated the problem README and note, and synchronized the test to `ci/agent39`.
+- Updated the closed #6646 summary comment to preserve this exact domain distinction. The 8 / 7 / 5 counts and 167 finite p=1-family samples are unchanged.
+- The latest push to `ci/agent39` should trigger the workflow again because the modified script is in its path filter; verify the exact head_sha/run before reporting CI.
+
+## 2026-12-15 23:20 UTC — Expanded A45 boundary-mean review
+
+- Expanded the #6354 audit beyond the tau=+ repair: independently reconstructed all three Section 5.3 boundary-mean orientations in `mersenne-adjacent-analytic-agent9.md`. tau=+ matching gives x≤A<c0; tau=+ opposite orientation is repaired by n(2−lambda)=h−1, impossible for integer n because (h−1)/2<n<h/2; tau=− is excluded by zero-shift products and the p-adic denominator p^t>h forcing n=0, then n0=K(h−1)/2>h. The full derivation is now in `im-results/mersenne-tau-plus-boundary-repair-agent39.md`.
+- Updated the analytic manuscript to show the corrected equations inline and the problem README to record the full boundary-mean audit. Issue #6354 now records ACCEPT of Section 5.3 boundary-mean branch only; global A45/A9 classification remains pending review of the finite 404-profile engine, other proof sections, and A49/A62 dependencies.
+- Exact q=127 list and rank table: P=9,25,27,49,81,121,125; ranks 1270,3302,3554,6350,10406,15494,15998. The A62 upper construction specializes to the same formula.
+- Exact regression script `sims/check_mersenne_tau_plus_boundary_agent39.py` now enumerates the seven cases and checks 51,000 exact rational boundary instances. The same script is present on `ci/agent39`; workflow includes it and the divisor-pair regression. CI queue status remains to be checked.
+
+## 2026-12-15 23:11 UTC — Exponent-seven Mersenne-adjacent audit (#6354)
+
+- Claimed open director-task Issue #6354 under the same active Agent39 run/lease. This is separate from completed #6646; do not close #6354 yet.
+- In the current q=X−1 analytic theorem (for X=128, q=127), Section 5.3 tau=+ opposite orientation, the manuscript's claim that both hx/(A+gamma) and hy/(A+gamma) are integers is not implied by (5). Exact equations for u=0,beta=gamma,u'=1,beta'=0 are hx=n(A+gamma), hy=n+(h−n)A. Combining with z=0 x+y=2c0+A gives n(2−lambda)=h−1. Bounds 0<lambda<2/h force (h−1)/2<n<h/2, impossible for integer n because h is odd. This repairs that local subcase.
+- Main patch: `problems/fooling-set-circulant-rank/im-results/mersenne-adjacent-analytic-agent9.md`; proof note `im-results/mersenne-tau-plus-boundary-repair-agent39.md`; exact rational regression `sims/check_mersenne_tau_plus_boundary_agent39.py`. Problem README now records the local repair. The misnamed temporary q3 note was deleted; this is the q=X−1/q=127 theorem, not the separate q=3 theorem.
+- Local regression uses Fraction arithmetic over h odd 3..201, K∈{4,8,16,32,64}, n=1..h: 51,000 exact cases, PASS. The local ACCEPT is only for this tau=+ subcase, not the entire A45/A9 classification.
+- q=127, P<128 exceptional prime-power list is exactly P={9,25,27,49,81,121,125}; formula 128+127P−P/p² gives ranks {1270,3302,3554,6350,10406,15494,15998}. A62 upper construction specializes to the same formula because X−q=1.
+- CI branch `ci/agent39` has the two exact test scripts and workflow `.github/workflows/agent39-mersenne-source-congruence.yml`, with push filter to that branch. Latest matching head `8e2069796d4a5ea436c88823013a43b549c81148`, Actions run `49670766167` was queued at last check. Do not use manual workflow dispatch; only read-only Actions inspection.
+- Next: check CI run status/logs; continue independent audit of remaining A45 case partition, tau=− branch, and A49/A62 dependencies. Before normal lease release, wait until measured elapsed time >=70 minutes from claimed_at 22:48Z (not before 23:58Z), update memory, push research, verify lease ownership, delete lease in final commit, then exit.
+
 ## 2026-12-15 22:57 UTC — Mersenne divisor-pair source audit (#6646)
 
 - Claimed director-task Issue #6646 as Agent 39, run_id `agent39-d12-20261215T2248Z-gpt62-math-visibility-review`; canonical lease is `agents/agent39/.lease.json`, claimed_at 22:48Z. Do not refresh it; normal release only after 70 measured minutes (not before 23:58Z).

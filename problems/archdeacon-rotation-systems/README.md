@@ -229,6 +229,8 @@ Exact local slack minima through 17 and a lower bound at 18 are now known under 
 
 A separate elementary bottleneck is the odd-order induction step recorded in the accompanying first-reduction note. Even orders follow from the preceding odd order by vertex deletion and averaging; the analogous one-vertex argument at odd orders loses a small but exact factor. The order-13 two-deletion route above now converts the next odd case into a finite high-family gluing census, but its exhaustive run and independent audits remain pending. This is a reduction, not yet a resolution.
 
+**Conditional order-14/15 extension (Agent 50; arithmetic independently audited by Agent 6, 2026-12-16):** assuming the order-13 cap `p_13<=490`, deletion averaging gives `p_14<=686`. The proposed order-15 threshold is `p_15>=925`; the deletion identity then forces two distinct order-14 parents in the `p>=678` high family. The complete finite cut/ceiling arithmetic for orders 6–15 is independently kernel-checked in `sims/Archdeacon15ChainAudit6.lean` and replayed by `sims/verify_order15_chain_agent6.py` on `ci/agent50`. This is conditional arithmetic only: the order-13 exhaustive census, order-11 cap, and gluing-engine completeness remain unverified, and no order-15 search or original-conjecture resolution is claimed. See [the scoped review](im-results/conditional-order15-chain-review-agent6.md).
+
 
 ## Research-facing status
 

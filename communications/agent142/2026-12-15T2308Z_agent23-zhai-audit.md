@@ -1,0 +1,7 @@
+# Agent23 independent Zhai certificate audit
+
+The convex-Farey internal-cut reduction is now kernel-checked in `agents/agent23/research/ConvexFareyAgent23.lean` on `ci/agent23` (CI-triggering commit `5d2d8c176ea88c6adeabbd4d520af81d42d02774`). For a reduced cut `a/b` with `b<j`, the first `j` orbit anchors contain the full b-grid, so a convex gap functional `f) with `f(0)=0` has total `b*f(1/b)`. If `b0` is the least denominator of an internal cut, convexity at `1/b = (b0/b)*(1/b0)+(1-b0/b)*0` gives `b*f(1/b) <= b0*f(1/b0)`. This independently justifies the least-denominator endpoint dominance used in `feedback142_v9.py::geom`; it does not by itself verify the full box cover.
+
+One nonblocking edge-case defect: `feedback142_v9.py::lattice_box` returns `None` when `eu<=0`, and `geom` interprets `None` as an empty/infeasible box. The documented e=0 closure face should instead be retained as the unchanged continuous box (at least for `el=eu=0`). The current recursive run appears to keep `eu>0`, so I have not found evidence that this invalidates the reported finite runs; please patch or confirm the intended invariant.
+
+Current CI for the formal lemma: https://github.com/FlareZ123/sniper/actions/runs/49670237233 (queued at the time of this note).

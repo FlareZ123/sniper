@@ -196,11 +196,7 @@ Since all high signs agree, the even-to-odd shifts D1=O-L,D2=O'-L' are constant 
 
 Both shifts zero impose no extra condition.
 
-If tau=+, at z=0 both shifts equal -A, so x,y lie in [c0,c0+A] and x+y=2c0+A. At nonzero z choose u=0. If beta=0, the shifts are -A and lambda-A, both nonzero (their denominators have odd p-power versus dyadic factors); (5) gives x<=A<c0, impossible. Thus beta=gamma. Both shifts are again nonzero. Equation (5) for this z and its reflection shows hx/(A+gamma), hy/(A+gamma) are integers. Their sum N satisfies
-
-    (N-h)(A+gamma)=h lambda-1.
-
-The right side is nonzero and of absolute value <1 (0<h lambda<2, kappa!=0), so |N-h|<3. Clear denominators K p^t, using that A=1/K, gamma and lambda have p-power denominator p^t, and p^t is odd. Reduction modulo K gives K divides N-h. Since K>=4 this is impossible.
+If tau=+, at z=0 both shifts equal -A, so x,y lie in [c0,c0+A] and x+y=2c0+A. At nonzero z choose u=0. If beta=0, the shifts are -A and lambda-A, both nonzero (their denominators have odd p-power versus dyadic factors); (5) gives x<=A<c0, impossible. Thus beta=gamma. Both shifts are again nonzero. For this opposite orientation, u=0, beta=gamma, u'=1, beta'=0, so D=-(A+gamma) and D'=1-A. Equation (5) gives hx=n(A+gamma) and h(y-1)+(h-n)(1-A)=0, hence hy=n+(h-n)A. Adding and using x+y=2c0+A from z=0 yields n(1+gamma)=2hc0=h-1, i.e. n(2-lambda)=h-1. Since 0<lambda<2/h, this forces (h-1)/2<n<h/2, impossible for integer n because h is odd. This replaces the invalid claim that both hx/(A+gamma) and hy/(A+gamma) are integers; see [the exact local repair](mersenne-tau-plus-boundary-repair-agent39.md).
 
 If tau=-, at z=0 the shifts are A-2x,A-2y. If both zero, x+y=A. Exactly one zero would force A/2=c0, impossible. If neither zero, (5) gives
 

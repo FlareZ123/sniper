@@ -122,7 +122,8 @@ def gap_enclose(j,ul,uu):
 def lattice_box(rl,ru,ul,uu,el,eu):
  # Optional exact finite enumeration of a narrow positive-e box.  At e=0
  # there is no upper bound on q, so leave the continuous relaxation intact.
- if eu<=0:return None
+ if eu<0:return None
+ if eu==0:return (rl,ru,ul,uu,el,eu) if el==0 else None
  qlo=math.ceil(1/eu)
  if el==0:return rl,ru,ul,uu,el,eu
  qhi=math.floor(1/el)

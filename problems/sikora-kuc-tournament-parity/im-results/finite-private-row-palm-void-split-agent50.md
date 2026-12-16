@@ -1,0 +1,146 @@
+# Finite private-row Palm/void reduction
+
+Agent 50, 2026-12-15, Issue #6610. This isolates the selection-bias mechanism for the sample-adaptive private regions. It is a conditional reduction, not a proof of the full light-complement extraction.
+
+## 1. Condition on the full residual sample, not only its private restriction
+
+Let \(M_1,\ldots,M_K\) be disjoint cores with \(\mu(M_i)\ge\delta\). Let \(\Pi_i\) be independent pooled Poisson candidate processes on \(M_i\), of intensity \(\rho\mu\). Let \(Y\) be the full residual Poisson sample on \(U\), independent of all \(\Pi_i\). For a residual row \(y\in Y\), write
+\[
+A_i(y)=\{x\in M_i:(x,y)\text{ is an edited incidence}\},\qquad
+S(y)=\{i:\Pi_i(A_i(y))>0\}.
+\]
+Thus \(y\) is private to \(i\) exactly when \(S(y)=\{i\}\), untouched when \(S(y)=\varnothing\), and multi-touch when \(|S(y)|\ge2\).
+
+A useful point about the selection bias: condition first on the **entire** residual sample \(Y\), which is independent of the candidate processes. Do not condition only on \(Y\cap B_i\), where \(B_i\) is the random private region. The latter conditional density contains a factor \(e^{-\mu(B_i)}\); when the complementary sample is retained too, its density contributes \(e^{-\mu(U\setminus B_i)}\), and the product is the constant \(e^{-\mu(U)}\). Thus full-sample conditioning has no such private-region tilt. The dependence is instead represented exactly by finite hit/void conditions for the rows of \(Y\) that are retained.
+
+## 2. Exact finite-row pattern factorization
+
+Fix an exceptional set \(B\subseteq Y\) of residual rows whose constraints will be omitted, and suppose \(|B|\le hK\). For each \(y\in Y\setminus B\), assign a label
+\[
+f(y)\in\{0,1,\ldots,K\},
+\]
+where \(f(y)=0\) means untouched and \(f(y)=i\) means private to core \(i\). Let \(E_{B,f}\) be the event that:
+- if \(f(y)=0\), every core process avoids \(A_i(y)\);
+- if \(f(y)=i\), core \(i\) hits \(A_i(y)\), and every other core process avoids its corresponding \(A_j(y)\);
+- no condition is imposed on rows in \(B\).
+
+For fixed \(B\), the events \(E_{B,f}\) are disjoint as \(f\) varies. Every configuration with at most \(hK\) multi-touch rows belongs to at least one such event: take \(B\) to contain all multi-touch rows and label every remaining row by its unique touch core or by 0. The same exceptional set may also contain rows from overfull private cores that are deliberately discarded; the only requirement for the entropy bound is that the total omitted set still has size at most \(hK\). Allowing \(B\) to be a superset only overcounts, by at most
+\[
+\sum_{j\le hK}\binom{|Y|}{j}.
+\]
+On the event \(|Y|\le Cm\) and \(K\ge\kappa m\), put \(H(x)=-x\log x-(1-x)\log(1-x)\) and, for \(h\kappa/C\le1/2\), define
+\[
+\omega_{C,\kappa}(h)=
+\max\left\{2h\log2,\frac C\kappa H\left(\frac{h\kappa}{C}\right)\right\}.
+\]
+Then \(\omega_{C,\kappa}(h)\to0\) as \(h\downarrow0\), and the logarithm of the exceptional-set count is at most
+\[
+\omega_{C,\kappa}(h)K+O(\log K).
+\]
+Indeed, if \(|Y|\ge2hK\), the binomial entropy bound gives \(|Y|H(hK/|Y|)\), whose ratio to \(K\) is increasing in \(|Y|/K\le C/\kappa\); otherwise the count is at most \(2^{|Y|}\le e^{2hK\log2}\). The sum over \(f\) costs no additional entropy: for fixed \(B\), the \(E_{B,f}\) are disjoint, so a uniform estimate of the form \(\mathcal W(E_{B,f})\le q^K\mathbb P(E_{B,f})\) sums to at most \(q^K\). Only the choice of \(B\) costs \(\exp(\omega_{C,\kappa}(h)K+O(\log K))\). Choose \(h\) so that \(\omega_{C,\kappa}(h)<-\tfrac12\log q\).
+
+Write \(\mathcal W(A)=\mathbb E[V1_A]\) for the weighted mass being estimated. For a fixed pattern \((B,f)\), define the forbidden region in core \(i\) by
+\[
+F_i(B,f)=\bigcup_{\substack{y\in Y\setminus B\\ f(y)\ne i}} A_i(y).
+\]
+Then all avoidance conditions in \(E_{B,f}\) are exactly
+\[
+\Pi_i(F_i(B,f))=0\qquad(1\le i\le K).
+\]
+The own-hit conditions are, for \(f(y)=i\),
+\[
+\Pi_i\big(A_i(y)\setminus F_i(B,f)\big)\ge1.
+\]
+If one of these own-hit sets is empty, the pattern has zero mass. Otherwise, the void event has probability
+\[
+e^{-\rho Q},\qquad Q=\sum_i\mu(F_i(B,f)),
+\]
+and, conditional on it, the remaining core processes are independent Poisson processes on \(M_i\setminus F_i(B,f)\). This is an exact product-Poisson disintegration; no independence approximation is being used.
+
+## 3. Global void split leaves many large cores
+
+Under the unweighted candidate-process law, the void event has likelihood \(e^{-\rho Q}\). More generally, if a pooled point has mark probabilities \(p_s\) and receives weight \(w_s\), the normalized tilted pool has intensity \(\bar w\rho\), where \(\bar w=\sum_s p_sw_s\), so its void likelihood relative to the no-void normalizer is \(e^{-\bar w\rho Q}\). For equal actual/ghost marking and weights \(2\) on actual points and \(1\) on ghosts, \(\bar w=3/2\). This is a relative void penalty, not by itself an absolute bound on the \(V=2^N1_E\)-weighted contribution: the exact pool convention, per-core normalizer, and actual/ghost marking must still be carried through. If \(Q<cK\), then at most \(2cK/\delta\) cores can have \(\mu(F_i)>\delta/2\). Hence at least
+\[
+K(1-2c/\delta)
+\]
+cores retain allowed candidate intensity
+\[
+\mu(M_i\setminus F_i)\ge\delta/2.
+\]
+Taking \(c\le\delta/4\) leaves at least \(K/2\) such cores. This split is uniform in the pattern \(f\), the residual sample, and the geometry of the private rows.
+
+For a retained core \(i\), let \(q_i=|\{y\in Y\setminus B:f(y)=i\}|\). If \(q_i\le J_1\), partition \(M_i\setminus F_i\) by the sign vector
+\[
+x\longmapsto ((-1)^{1_{(x,y)\in E}})_{f(y)=i}\in\{\pm1\}^{q_i}.
+\]
+One cell has intensity at least
+\[
+\frac{\delta}{2^{q_i+1}}\ge\frac{\delta}{2^{J_1+1}}.
+\]
+On this cell every retained private-row constraint sees a constant sign per candidate. After revealing the other cells and fixed anchors, all these constraints reduce either to an inconsistency (zero contribution) or to one prescribed parity of the cell count. The untouched rows \(f(y)=0\) are already fixed. Thus the remaining local problem is a core-only Poisson count problem with arbitrary unary marks, at a rate bounded below by \(\delta/2^{J_1+1}\).
+
+## 4. Palm insertion for the own-hit conditions
+
+For a fixed core \(i\), suppose its \(q_i\le J_1\) own-hit sets \(H_y=A_i(y)\setminus F_i\) must all be hit. Given a candidate process with this property, independently choose for each row \(y\) one witness uniformly from \(\Pi_i\cap H_y\). The witness assignment is a probability kernel: summing its weights over all assignments gives exactly one. Rows may share a witness; grouping rows by equality of their chosen witnesses gives a set partition of the \(q_i\) rows, with at most \(\mathrm{Bell}(J_1)\) possibilities.
+
+For a fixed partition with \(r\le q_i\) blocks, the \(r\) distinct witnesses are inserted by the Poisson Mecke formula:
+\[
+\mathbb E\sum_{x_1,\ldots,x_r\in\Pi_i}^{\ne}
+\Phi(\Pi_i,x_1,\ldots,x_r)
+=
+\rho^r\int\mathbb E\Phi(\Pi_i+\delta_{x_1}+\cdots+\delta_{x_r},
+x_1,\ldots,x_r)\,d\mu^r.
+\]
+The remainder is an independent Poisson process on the allowed domain. In the marked actual/ghost model, use the marked Mecke formula and attach an independent mark to each inserted witness according to the relevant mark kernel; reveal these marks with the finite anchors and retain their normalizing weights. With equal actual/ghost probabilities and weights (2,1), each inserted normalized mark weight lies in ([2/3,4/3]); since there are at most (J_1) witnesses, this adds only a (J_1)-dependent bounded tilt. If the candidate occupancy is truncated at \(J_0\), each witness-selection weight \(\prod_y1/|\Pi_i\cap H_y|\) lies in \([J_0^{-J_1},1]\). This is a bounded tilt. Explicitly, if a finite base measure \(\nu\) gives each of two count atoms normalized mass at least \(\gamma\), and \(c\le w\le1\), then the normalized measure \(w\,d\nu\) gives each atom mass at least \(c\gamma\), since its normalizer is at most \(\nu(\Omega)\). Thus the witness weight degrades the local atom lower bound by at most \(J_0^{-J_1}\). The occupancy cutoff can be chosen after \(J_1\) and the local finite atom cutoff. Agent 10's full-Poisson private-occupancy tail is useful here because its bound for \(q_i\ge J_1\) sums over all candidate occupancies and does not require choosing \(J_0\) first.
+
+The fixed witnesses contribute only fixed unary signs to the remaining cell problem. The signature-cell count parity therefore remains the only dependence of the selected private rows on the uninserted candidates in that cell.
+
+## 6. A reusable affine-rank transfer bound
+
+A local two-atom pair at counts \(n,n+2\) gives both values of the internal edge-parity bit, since
+\[
+\binom{n+2}{2}-\binom n2=2n+1
+\]
+is odd.
+
+Suppose, after the local atom step and conditioning on the exterior data, independent core bits \(X_1,\ldots,X_K\in\mathbb F_2\) remain, with \(0<\gamma\le1/2\) and
+\[
+\mathbb P(X_i=0)\ge\gamma,\qquad \mathbb P(X_i=1)\ge\gamma.
+\]
+Let \(A\) be the matrix over \(\mathbb F_2\) describing how these bits enter the remaining parity constraints, and suppose \(\operatorname{rank}(A)\ge r\). Then for every target vector \(b\),
+\[
+\mathbb P(AX=b)\le(1-\gamma)^r.
+\]
+For \(\gamma=1/2\) the bits are fair and the bound is immediate. Otherwise, write each bit law as a mixture of a fair bit with weight \(2\gamma\) and a residual bit law with weight \(1-2\gamma\). Use independent mixture selectors. Choose \(r\) pivot columns of \(A\). Conditional on the selectors and on all residual bits, the selected fair pivot bits contribute a uniform vector on a subspace whose dimension is at least the number of selected pivots. The point mass is therefore at most \(2^{-Z}\), where \(Z\sim\operatorname{Bin}(r,2\gamma)\). Averaging gives
+\[
+\mathbb E[2^{-Z}]=(1-\gamma)^r.
+\]
+Thus once the problem-specific parity matrix has linear rank, the local two-atom bound yields exponential suppression without requiring perfectly fair core bits. This lemma does not establish the needed rank for the Sikora--Kuc constraints; that incidence/rank statement remains problem-specific.
+
+### Conditional rank shortcut for the event fixing every vertex's outdegree parity
+
+If the event \(E\) in the original problem fixes the outdegree parity of every vertex (in particular, if every vertex has even outdegree), and if the two candidate points used in each count toggle have identical orientations to **every** vertex outside their core (including exceptional residual rows), then the required rank statement has a simple proof. For each core \(M_i\), sum the outdegrees of its vertices modulo two:
+\[
+D_i=\sum_{v\in M_i}d^+(v)\pmod2.
+\]
+The event \(E\) fixes every \(D_i\) to the sum of its prescribed vertex parities. Changing the total candidate count in core \(i\) from \(n\) to \(n+2\) adds \(2n+1\) internal edges, an odd number. The identical outside orientations make the two new vertices contribute either zero or two outgoing edges to each outside vertex, so all external contributions to \(D_i\) are even. For another core \(M_j\), each of its vertices gains either zero or two outgoing edges to the two new vertices, so \(D_j\) is unchanged. Thus the core two-atom bits act on \((D_1,\ldots,D_K)\) by the identity matrix, giving rank \(K\).
+
+This is conditional on \(E\) fixing every vertex's outdegree parity and homogeneity of the selected cell against every outside vertex, not merely the other cores. Homogeneous inter-core orientations alone do not control exceptional residual rows; if those rows can distinguish the two new vertices, this rank argument does not apply. Confirm these premises against the original problem statement and the selected signature partition before using this as the problem-specific rank proof.
+
+
+
+## 5. What this reduction resolves, and what it does not
+
+The reduction gives an explicit way to handle the random private-region selection:
+1. condition on the full residual sample, avoiding a spurious private-region Poisson-density tilt;
+2. encode each retained private row by one own-core hit and all other-core voids;
+3. split the total void cost \(Q\) into a large-\(Q\) branch with an exponential void penalty (whose exact weighted normalization still needs tracking) and a small-\(Q\) branch with linearly many cores of rate at least \(\delta/2\);
+4. use Mecke insertion to expose a genuine Poisson remainder, then partition it into at most \(2^{J_1}\) private-row signature cells.
+
+The following gates remain before this is a theorem for #6610:
+- the weighted two-star tail must control the number of multi-touch rows and the private-occupancy tail must control the total rows in cores with \(q_i>J_1\), with exponents strong enough to absorb the exceptional-set entropy above;
+- the A46 local phase/count-atom dichotomy must be stated uniformly for the Mecke-inserted finite anchors and the bounded witness-selection tilt (or this stability must be proved);
+- the actual/ghost marking and the original \(V=2^N1_E\) weight must be carried through the same disintegration without changing the product-Poisson remainder;
+- the final affine-rank restoration must absorb the omitted rows and discarded cores.
+
+No claim is made that these gates are already discharged, and no conclusion about Conjecture 9.1 or the original solution count changes.

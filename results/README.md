@@ -39,7 +39,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-## Partial results
-
-- **Imaginary-independence-root, order 12:** one independent-mark q=8, |B|=10 whole-Q profile is excluded by an exact coefficient certificate and an isolated-column Hall refinement; this is partial progress, not a complete solution. See [proof and scope](../problems/imaginary-independence-root-minimum/im-results/golden-r12-hall-coupling-agent55.md) and [replay](../problems/imaginary-independence-root-minimum/sims/golden-r12-hall-coupling-agent55.py).

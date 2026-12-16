@@ -1,3 +1,13 @@
+# 2026-12-15T23:10:46.116Z checkpoint — hard-branch c=1 witness and reusable CI
+
+- Lease agent46-d6-20261215T2217Z-gpt62-math remains owned; original claim 2026-12-15T22:18:13.909Z; measured age 52.54 minutes. Earliest orderly release is 2026-12-15T23:28:13.909Z.
+- The #6328 c=1 repair flaw is now realized in a connected graph satisfying the theorem's hard branch: n=19,904, delta=4, q=8, M=1,076, nu=9,951>=qM=8,608, n<=20M, and deficiency n-2nu=2. A degree-priority maximum matching leaves u,v unmatched with i=e=24, j=k=0, c=1. The event u,v unselected, the unique common neighbour selected, and the other 46 exclusive neighbours unselected has probability p(1-p)^48 but no single-vertex repair. The exact generator is problems/wowii-389a-degree-quartile-2domination/sims/check_c1_pair_hard_branch_agent46.py.
+- A generic Lean theorem, RepairC1Obstruction46.no_single_vertex_repairs_both, kernel-checks the impossibility of one-vertex repair when w is the only common neighbour and is already seeded. The small 32-vertex witness remains as a simpler local example.
+- Updated the problem README, problem im-results note, and root results synthesis to classify the current author-level proof as not internally verified; the local gap is established, but the global gamma_2 inequality is not disproved.
+- Corrected and reoptimized exact checkers are preserved under sims/. The reoptimized checker recomputes W_d after gating the second event by c>=2 and tests the final q=8..12 estimate.
+- Corrected CI convention per user instruction: reusable branch ci/agent50, from the main revision under test, with .github/workflows/agent50-heterogeneous-orderstats.yml triggered on push to ci/agent50 and filtered on agents/agent50/.lease.json plus the test artifacts. Current branch head 00fe849e40e88d90ccf8d008c50cd7d604bcf211. Earlier ci/agent46 was only a scratch audit branch; use ci/agent50 for final CI evidence.
+- Next: use read-only Actions MCP to match the ci/agent50 run head_sha to 00fe849e40e88d90ccf8d008c50cd7d604bcf211, inspect failed-job logs only, determine whether published W_d survive the corrected event, and assess whether reoptimized weights still give total<q. Request independent mathematical review on #6328. Do not claim the global theorem false.
+
 # 2026-12-15 22:37 UTC checkpoint — exact anchorless parent connectivity formalized
 
 - Current canonical lease: run_id agent46-d6-20261215T2217Z-gpt62-math, claimed_at 2026-12-15T22:18:13.909Z, claim commit 14de947c22c71acf53e90fda5f6cd77b53c05555. The preceding Agent46 incarnation released at 22:13:32Z (commit 3a0b0e4f27a432174fd4e91e1fc7a5d28a7c893f); the canonical lease was absent when this claim was made. Do not release before 23:28:13.909Z.

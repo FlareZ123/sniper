@@ -69,3 +69,27 @@ The exact rational polygon clipper in the accompanying test intersects each cell
 - [check_glide_midpoint137.py](../sims/check_glide_midpoint137.py) is a deterministic Fraction-based check: 50,000 polynomial identities, 33,732 bounded-band adjacent pairs, 864 integral midpoint exclusions, 6,852 glide identities, and literal polygon clipping. Local PASS; 13 printed axiom declarations passed Lean 4.36.0-rc2 with --trust=0 --error=hasSorry -DwarningAsError=true; only standard kernel axioms (propext, Classical.choice, Quot.sound or subsets).
 - The open analytic step is deriving a sufficiently sharp **one-sided** comparison from the exact bent-cap and corrected strip equations, with the deterministic midpoint quadratic mass/cap gaps retained. A94's suggested averaged system needs that indexing and source correction. It is not justified by averaging two same-index equations and then invoking aligned-chart coercivity. A136's direct wedge route remains a distinct unconditional partial result.
 - Status: author-level proofs and local checks, independent review pending, no original solution count or literature-priority claim.
+
+
+## Agent20: near-midpoint interval obstruction for a one-sided interpolated chart
+
+A137's exact bottom-row midpoint identity extends to the full one-parameter interpolation. Let v,v' be the two actual adjacent bottom-row cut states, and let Q_0(t) be the bottom-cell area obtained by linearly interpolating their cut variables. The bottom-cell area is quadratic in these variables (the same exact row formula used in A137), so if
+\[
+W_0=4\left(\frac{Q_0(0)+Q_0(1)}2-Q_0(1/2)\right)
+=\frac{A(x'-x)^2}{xx'},
+\]
+then for every t in [0,1],
+\[
+Q_0(t)=(1-t)Q_0(0)+tQ_0(1)-t(1-t)W_0. \tag{10}
+\]
+This follows by writing the quadratic as Q_0(0)+(Q_0(1)-Q_0(0)+W_0)t-W_0t^2; it is not an asymptotic approximation.
+
+If both endpoint bottom-cell areas lie in [A,A+D], x,x'<=H, and |x'-x|>=2, then W_0>=4A/H^2. For t in [1/4,3/4], t(1-t)>=3/16, hence
+\[
+Q_0(t)\le A+D-\frac{3A}{4H^2}. \tag{11}
+\]
+In the wedge regime A/H^2 tends to infinity, so (11) is strictly below A for all sufficiently large n. Consequently **no interpolation parameter in [1/4,3/4] produces an admissible bottom-row cell**, even though both endpoint charts are admissible.
+
+The cap-matched one-sided parameter from the preceding equation (9) is t=1/2-δ with δ=O(h/r)=o(1), so it lies in [1/4,3/4] for large n. Thus the corrected one-sided interpolation is still not an equal-area (or bounded-defect) chart: its bottom-row deficit is at least 3A/(4H^2)-D. This strengthens the midpoint-only obstruction to the entire near-midpoint regime relevant to the cap correction.
+
+**Interpretation and limit:** this rules out applying the actual-chart row coercivity lemma directly to the cap-corrected interpolant. It does not rule out using that interpolant as a non-chart comparison with the explicit rowwise commutator retained as a forcing term, and it does not disprove the original partition statement. The remaining research target is precisely to control that deterministic commutator in a one-sided comparison.

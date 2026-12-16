@@ -65,6 +65,7 @@ assert reconstruction_checks == 1188, reconstruction_checks
 assert len(relaxed) == 8, len(relaxed)
 assert len(midpoint_compatible) == 7, len(midpoint_compatible)
 assert len(exact_gap) == 5, len(exact_gap)
+assert all(row[0] % 2 == 1 for row in relaxed)
 assert all(row[8] == 1 for row in relaxed)
 assert [row[0] for row in relaxed if row not in exact_gap] == [7, 13, 19]
 assert [row[0] for row in relaxed if row not in midpoint_compatible] == [7]

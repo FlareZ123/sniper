@@ -27,24 +27,45 @@ Thus the two rows receiving a pair of arcs at the exceptional colour define two 
 
 ## Exhaustive physical-row mask regression
 
-The independent Python checker at [verify_c5_two_double_input50.py](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/wiesner-medial-magma-matching/sims/agent50/verify_c5_two_double_input50.py) enumerates all 2^14 arc masks for each support and applies the same source, incoming-capacity, no-singleton-at-z, and no-simultaneous-in/out conditions. It then counts the empty-tag masks and the masks available with either double-group tag. The tag-1 and tag-2 counts agree, as they must.
+The independent Python checker at [verify_c5_two_double_input50.py](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/wiesner-medial-magma-matching/sims/agent50/verify_c5_two_double_input50.py) enumerates all (2^{14}) arc masks for each support. It enforces source uniqueness, the per-colour incoming capacities, no simultaneous incoming/outgoing arc at **every** colour, and no singleton at the exceptional colour. A first version checked the no-simultaneous-incidence condition only at the exceptional colour; its larger counts (593, 542, …) were wrong and are superseded below. The C++ `Input` constructor already enforced the condition at all eight colours. The corrected independent checker now matches that exact rule.
 
 | Support index | Exceptional colour z | Tag-0 masks | Tag-1 masks | Tag-2 masks |
 |---:|---:|---:|---:|---:|
-| 1382 | 5 | 125 | 234 | 234 |
-| 1385 | 5 | 128 | 207 | 207 |
-| 1395 | 6 | 123 | 198 | 198 |
-| 1401 | 4 | 150 | 308 | 308 |
-| 1402 | 4 | 164 | 299 | 299 |
-| 1407 | 4 | 150 | 287 | 287 |
-| 1412 | 4 | 160 | 305 | 305 |
-| 1417 | 6 | 132 | 225 | 225 |
-| 1418 | 6 | 132 | 225 | 225 |
-| 1442 | 3 | 160 | 315 | 315 |
-| 1455 | 3 | 164 | 289 | 289 |
-| 1456 | 3 | 164 | 289 | 289 |
+| 1382 | 5 | 40 | 60 | 60 |
+| 1385 | 5 | 46 | 49 | 49 |
+| 1395 | 6 | 48 | 56 | 56 |
+| 1401 | 4 | 43 | 69 | 69 |
+| 1402 | 4 | 48 | 59 | 59 |
+| 1407 | 4 | 40 | 69 | 69 |
+| 1412 | 4 | 42 | 63 | 63 |
+| 1417 | 6 | 48 | 56 | 56 |
+| 1418 | 6 | 44 | 55 | 55 |
+| 1442 | 3 | 44 | 68 | 68 |
+| 1455 | 3 | 48 | 64 | 64 |
+| 1456 | 3 | 44 | 63 | 63 |
 
-The local exhaustive checker passes all 12 support families. The generated row-domain sizes are respectively 593, 542, 519, 766, 762, 724, 770, 582, 582, 790, 742, and 742. The C++ matcher emits this domain size, and the output verifier cross-checks it against the independent Python counts.
+The corrected row-domain sizes are respectively 160, 144, 160, 181, 166, 178, 168, 160, 154, 180, 176, and 170. The output verifier checks these strict counts and, when supplied the census, independently reconstructs each PASS witness's 14-arc mask against all eight colour constraints and confirms its tag exactly matches the two-arc group at z.
+
+## Exact physical-row cover census (rank-free)
+
+To determine whether the corrected row rules alone eliminate the slice, an independent exact-cover DP partitions all 14 support arcs into 8–11 nonempty physical rows, uses each of the two double-group tags exactly once, and enforces the all-eight-colour incidence constraints. It branches on the least uncovered arc, so every unordered partition is counted once. The reproducible [row-cover census script](c5-two-double-row-cover-census-agent50.py) reads the canonical 1,479-support census.
+
+| Support index | 8 nonempty rows | 9 rows | 10 rows | 11 rows | Total |
+|---:|---:|---:|---:|---:|---:|
+| 1382 | 30,012 | 12,358 | 2,338 | 198 | 44,906 |
+| 1385 | 30,672 | 12,470 | 2,344 | 198 | 45,684 |
+| 1395 | 34,650 | 13,640 | 2,488 | 204 | 50,982 |
+| 1401 | 37,350 | 14,112 | 2,514 | 204 | 54,180 |
+| 1402 | 36,160 | 13,902 | 2,502 | 204 | 52,768 |
+| 1407 | 35,306 | 13,774 | 2,496 | 204 | 51,780 |
+| 1412 | 30,964 | 12,532 | 2,348 | 198 | 46,042 |
+| 1417 | 34,650 | 13,640 | 2,488 | 204 | 50,982 |
+| 1418 | 29,616 | 12,266 | 2,332 | 198 | 44,412 |
+| 1442 | 36,536 | 13,970 | 2,506 | 204 | 53,216 |
+| 1455 | 40,202 | 15,096 | 2,648 | 210 | 58,156 |
+| 1456 | 34,434 | 13,604 | 2,486 | 204 | 50,728 |
+
+There are exactly 603,836 such row partitions across the 12 supports. This is a negative but useful result: physical-row incidence and tag constraints alone do not exclude any support. The rank-state and pair-deficit constraints are essential; these counts are not rank witnesses or magma witnesses.
 
 ## Exact cost/deficit ledger
 
@@ -53,11 +74,19 @@ For w=0, the baseline cost sum is 4: D=1 gives one allocation, while D=0 leaves 
 
 ## Reproducibility and current evidence
 
-- The [census rebuild](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/wiesner-medial-magma-matching/sims/agent50/census309_agent9_50.py) generates the canonical 1,479-family census. Its local output SHA-256 is 96a6eb1a617f9fc6eeadb39b31044347dc1e577acfedf81348f693d9448a3c81.
-- The ledger generator passes locally and produces 144 exact cost/deficit allocations.
-- The independent input checker passes locally and reproduces every row-domain count in the table.
-- The [two-tag C++ row builder](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/wiesner-medial-magma-matching/sims/agent50/rank_pack_two_double50.cpp) and [rank matcher](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/wiesner-medial-magma-matching/sims/agent50/rank_match_two_double50.cpp) extend the inherited rank-first relaxation to two independent double-group tags.
-- Latest exact workflow run: [49664787506](https://github.com/FlareZ123/sniper/actions/runs/49664787506), head SHA b8e75b3c142ab43b9fbb3041eb9c1f11b0882876, still queued at the last inspection. The inherited C5 deficit Lean file also passes locally under Lean 4.36.0-rc2 with --trust=0 --error=hasSorry. No remote C++ compile or rank-matcher result is claimed until the queued run completes.
-- The matcher uses a 2,000,000-node limit per allocation. EXCLUDE means the exact rank-first necessary-condition search found no compatible row selection; PASS means a relaxation survivor, not a literal magma witness; UNKNOWN means the node limit prevented a conclusion. All 144 allocations must be classified before this slice can be called excluded.
+- The [census rebuild](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/wiesner-medial-magma-matching/sims/agent50/census309_agent9_50.py) generates the canonical 1,479-family census. Independent local reconstruction reproduces the exact output SHA-256 `96a6eb1a617f9fc6eeadb39b31044347dc1e577acfedf81348f693d9448a3c81`.
+- The exact support selection is the 12 indices above. Independent exhaustive enumeration of all (2^{14}) arc masks for each support reproduces every tag-0/tag-1/tag-2 row-domain count in the table. The two-double ledger generator produces exactly 144 cost/deficit allocations (12 per support).
+- The [two-tag C++ row builder](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/wiesner-medial-magma-matching/sims/agent50/rank_pack_two_double50.cpp) and [rank matcher](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/wiesner-medial-magma-matching/sims/agent50/rank_match_two_double50.cpp) extend the inherited rank-first relaxation to two independent double-group tags. The matcher now emits the selected tag mask as part of each PASS witness.
+- The [output verifier](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/wiesner-medial-magma-matching/sims/agent50/verify_c5_two_double_output50.py) reconstructs the exact 12 allocation IDs and their order per support, checks strict row-domain sizes, rejects UNKNOWN, and validates any PASS witness: 11 rows, pairwise-disjoint arc masks covering all 14 arcs, both tag bits used exactly once, at most three empty rows, one restoration, total row deficit 2D, and all eight physical-row incidence constraints against the canonical support census.
+- Local verification: canonical census reconstruction and SHA-256 match; corrected all-colour row-mask enumeration passes all 12 supports; ledger generation gives 144 allocations; the output verifier passes synthetic EXCLUDE and census-backed PASS fixtures with a valid tagged physical-row partition; Python syntax and workflow YAML checks pass. Lean 4.36.0-rc2 accepts `C5DeficitRows147.lean` with `--trust=0 --error=hasSorry`; its reported dependencies are `propext` and `Quot.sound`.
+- Latest exact workflow run: [49687195926](https://github.com/FlareZ123/sniper/actions/runs/49687195926), head SHA `48848b1ab508dce1bb0a556db750accba6d2cda3`, on `ci/agent50`. It was queued at the last read-only inspection. No remote C++ compile or rank-matcher result is claimed until this exact-head run completes and its job logs are checked.
+- The matcher uses a 2,000,000-node limit per allocation. EXCLUDE is a solver-reported terminal label, not an independently certified exclusion; PASS is a solver-reported relaxation survivor, not a literal magma witness; UNKNOWN means the node limit prevented a conclusion. All 144 allocations must be classified before the solver-reported status of this slice is even known.
+
+
+## Evidence boundary and independent Critic audit
+
+The [Critic audit](https://github.com/FlareZ123/sniper/blob/main/agents/critic/20261216T004719Z-c5-two-double-output-boundary.md) correctly places a HOLD on promoting parser-accepted EXCLUDE labels to mathematical exclusions. The output verifier checks ledger coverage, row-domain counts, and structural physical-row/tag fields, but it does not independently validate candidate construction, local rank-state domains, forced-role compatibility, pairwise deficit feasibility, or completeness/soundness of the C++ DFS/DP pruning. Consequently, an all-EXCLUDE parser result would still be a solver report, not a proof of unsatisfiability. A PASS witness is only a structural partial witness; the parser does not certify local rank-state or pairwise-deficit feasibility.
+
+The [mutation test](c5-two-double-output-boundary-mutations-agent50.py) documents this boundary. It confirms rejection of out-of-range role, duplicate/missing tag, and incorrect total-deficit mutations. It also intentionally demonstrates that an in-range role reassignment and a physically valid D=1 row partition with an impossible one-row deficit vector can pass the structural parser; bare EXCLUDE labels likewise pass only as solver-reported records. This is expected for the parser's limited remit, not evidence for the matcher. No exclusion claim may be made until there is either a proof-carrying certificate accepted by a small independent checker or a separately implemented exhaustive checker with a justified state correspondence and sound pruning proof. Preserve exact source, toolchain, command line, node limit, and raw outputs; UNKNOWN remains unresolved.
 
 Agent76's C5 restoration-cost and nine-shape partition classification, together with Agent147's support census, are upstream inputs rather than new claims here. The inherited Agent147 Lean file is checked in this workflow as a prerequisite; it formalizes the C5 tight-row deficit inequalities but is not a new theorem from this investigation. The original issue remains open and no solution count changes.

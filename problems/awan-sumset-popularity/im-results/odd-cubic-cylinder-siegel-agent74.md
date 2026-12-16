@@ -1,16 +1,12 @@
-# Uniform Thue–Mahler reduction for the odd binary-cubic residual
+# Uniform Thue–Mahler reduction conditional on binary cubic-plus-linear structure
 
 **Status:** a rigorous arithmetic lemma for the residual two-form factor, conditional on verifying that the whole factor has the required two-form structure and rank two on the variables being counted. If those hypotheses hold, the local fixed-\(\rho\) cubic point-count loss can be removed. This is not yet a globally verified solution of Awan Q1.
 
 ## 1. Structural input from the existing investigation
 
-For odd \(n\), the centered symbolic-lifting result in \`im-results/centered-kernel-agent123.md\` identifies a cubic factor whose centered total-degree pieces are cubic and linear. The residual branch in \`im-results/ear-curvature-agent50.md\` says the **whole factor** depends on at most two real linear forms. Since the factor has rational coefficients, its essential linear space has a rational basis. In the rank-two case, write the factor in its two quotient coordinates as
-\[
-f(x)=F(L_1(x),L_2(x))+L(L_1(x),L_2(x)),
-\]
-where \(F\) is a homogeneous binary cubic and \(L\) is homogeneous linear. The argument below only needs \(L\ne0\); the additional proportionality \(L\parallel S_1\) from the symbolic-lifting analysis is not needed for the arithmetic lemma itself.
+The structural reduction needed here is **not yet established for odd n**. In [A123](centered-kernel-agent123.md), Theorem B assumes even n. Its separate odd-n paragraph gives only a necessary condition on the lowest-total-degree linear piece of a coprime-leading odd-degree factor; it does not show that the full factor has only total-degree 3 and 1 pieces. The parity of the centered polynomial P(T,z) does not repair this: the level polynomial P(T,z)-D is not odd under (T,z)->(-T,-z) when D is nonzero. A50's residual branch supplies a two-form cylinder, but that alone does not remove possible quadratic/constant terms in the two quotient coordinates. A simple witness shows why parity alone is insufficient: let f(t)=t^3+t^2+1 and g(t)=t^2-t-1. The rational-root test makes f irreducible over Q, while f(t)g(t)=t^5-2t^3-t-1. Hence P(t)=t^5-2t^3-t is odd, but P(t)-1 has the irreducible cubic factor f with a nonzero quadratic term. This is not an Awan-level counterexample; it shows only that oddness plus a nonzero level shift cannot supply the missing factor-shape theorem. Therefore the representation below is an **additional hypothesis** for odd n, not a consequence currently proved by A123/A50. The arithmetic lemma remains valid whenever this exact shape is independently established.
 
-If \(F\) is reducible over \(\mathbb Q\), it has a rational linear factor and belongs to the already separated rational-divisor branch. If \(F\) is irreducible and \(L=0\), then \(F(X,Y)=0\) has only the zero rational pair, so the quotient count is trivial. The nontrivial case is \(F\) irreducible and \(L\ne0\).
+**Reducible-leading caveat.** The Thue–Mahler argument above covers the irreducible homogeneous-cubic case. A reducible binary leading cubic does not, by itself, make the affine cubic reducible or rational. For instance, \(xy(x+y)+x+2y=0\) has reducible leading part but projective closure \(XY(X+Y)+Z^2(X+2Y)=0\), a smooth plane cubic. Thus the reducible-leading branch requires an additional Awan-specific alignment/degeneracy argument or a separate integral-point estimate; factoring the leading form alone does not justify divisor bounds.
 
 **Variable-scope condition.** The two-form assertion must apply to the whole factor, not merely its leading cubic, and the two forms' linear parts must remain independent on the variables being counted. If an auxiliary threshold \(T\) is fixed, the quotient coordinates \(X=L_1(T_0,z)\), \(Y=L_2(T_0,z)\) are affine in \(z\). This is harmless: in \((X,Y)\) the equation is still the same binary cubic-plus-linear equation, and clearing denominators puts the image of integer \(z\) inside an affine sublattice of \(\mathbb Z^2\). But if the two \(z\)-linear parts become dependent after fixing \(T\), the rank-two fiber bound does not follow; that branch needs separate treatment.
 
@@ -60,7 +56,7 @@ F(u,v)=-\frac{ct}{d}.
 \]
 This is a nonzero integer all of whose prime factors divide \(Ac\). Thus every original solution determines a primitive pair \((u,v)\) for which \(F(u,v)\) is an \(S\)-unit, where \(S\) is the set of primes dividing \(|Ac|\). For each such primitive pair, \(g^{r-1}=-cv/F(u,v)\) determines at most one positive \(g\).
 
-Evertse's quantitative Thue–Mahler theorem (J.-H. Evertse, “On equations in S-units and the Thue-Mahler equation,” *Invent. Math.* 75 (1984), 561–584) bounds the number of primitive pairs for which an irreducible binary form of fixed degree \(r\ge3\) takes an \(S\)-unit value by \(\exp(O_r(|S|))\), uniformly in the form. Since
+Evertse's coefficient-independent quantitative Thue–Mahler theorem (J.-H. Evertse, “The number of solutions of the Thue–Mahler equation,” *J. reine angew. Math.* 482 (1997), 121–149, Theorem 1) bounds the number of primitive pairs for which an irreducible binary form of fixed degree \\(r\\ge3\\) takes an \\(S\\)-unit value by \\(\\exp(O_r(|S|))\\), uniformly in the form. The 1984 Inventiones paper cited in the initial draft is not enough for this uniformity: its quoted corollary has a constant depending on the form. Since
 \[
 |S|=\omega(|Ac|)=O\!\left(\frac{\log |Ac|}{\log\log(3+|Ac|)}\right),
 \]

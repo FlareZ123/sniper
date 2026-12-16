@@ -21,19 +21,31 @@ The weighted sampling-without-replacement process has an exact exponential-clock
 Partition the type space into a core and countably many blocks A_j of measure 1/n_j, where n_1=4 and n_{j+1}=n_j^2. Set W=1 inside each block and in the core; between distinct blocks use a strictly positive weight at most n_j^-3 for every pair leaving A_j. At sample size n_j, the event that A_j contains exactly K+1 vertices has limiting probability e^-1/(K+1)!. With probability tending to one, no vertices lie in later blocks, all vertices outside A_j acquire K internal edges by clock time 1, all edges inside A_j arrive by time 1, and no edge leaves A_j by time 1. At the first minimum-degree-K time, A_j is therefore a complete isolated component.
 
 
-## Growing-connectivity companion
+## Near-maximal hitting-time separation
 
-The same phenomenon can be made much stronger when the connectivity order is allowed to grow with the sample size. The [growing-connectivity proof](im-results/growing-connectivity-agent49.md) constructs one strictly positive graphon and sequences with `n_j -> infinity` and `K_j = sqrt(n_j) -> infinity`, for which `Pr(f_{n_j,K_j} > g_{n_j,K_j}) -> 1`.
+The strongest current author-level result is the [near-maximal all-edge theorem](im-results/near-maximal-all-edge-gap-agent49.md). It uses one strictly positive connected graphon with \(n_1=10^{12}\), \(n_{j+1}=n_j^3\), block masses \(n_j^{-1/2}\), and cross-block rates \(n_j^{-4}\). For every integer sequence \(L_j\) with \(\log n_j=o(L_j)\) and \(\rho:=\limsup L_j/\sqrt{n_j}<1/4\), with probability tending to one, simultaneously for every \(1\le K\le L_j\),
+\[
+f_{n_j,K}-g_{n_j,K}\ge(\alpha^2(1-4\rho)-o(1))\binom{n_j}{2},
+\]
+where \(\alpha>0.99999899\), so \(\alpha^2>0.999997\). In particular, every superlogarithmic \(o(\sqrt{n_j})\) range has an \(\alpha^2-o(1)\) fraction gap, while \(L_j=\lfloor c\sqrt{n_j}\rfloor\) gives the fraction \(\alpha^2(1-4c)-o(1)\) for any fixed \(c<1/4\). The example \(L_j=\lfloor\sqrt{n_j}/(j+2)\rfloor\) is \(\Theta(\sqrt{n_j}/\log\log n_j)\).
 
-It uses `n_1 = 10^6`, `n_{j+1} = n_j^2`, `K_j = floor(n_j^(1/(j+2)))`, block mass `(K_j + 3 K_j^(2/3))/n_j`, cross-block rates `n_j^-4`, and clock time `log K_j`. The block `A_j` is nonempty, has internal minimum degree at least `K_j` by that time, and has no edge to its complement; all other blocks also have minimum degree at least `K_j`. Thus the minimum-degree hitting time occurs while the graph is disconnected, with probability tending to one, even though `K_j = n_j^(o(1))`. Since `K_j -> infinity`, the same event also yields `Pr(f_{n_j,K} > g_{n_j,K}) -> 1` for every fixed K. A clock-count argument strengthens this to a discrete step gap of at least `c n_j^2/K_j >= c n_j^(2-1/(j+2))`, simultaneously for every `1 <= K <= K_j`, with probability tending to one; this is `n_j^(2-o(1))`.
-
-This is a non-uniform-in-`K` companion, not a change to Conjecture 16's fixed-`K` quantifiers and not a new original-question solution count. The supporting parameter regression and Lean cut lemma are in `sims/growing_connectivity_agent49.py` and `sims/growing_cut_agent49.lean`; CI is push-triggered on `ci/agent49`. The finite regression and Lean lemma support the proof but do not formalize its probabilistic asymptotics.
+The theorem is author-level and awaits independent review; it does not change the original-problem solution count. The [amplified linear-order theorem](im-results/amplified-linear-gap-agent49.md) and [earlier growing-\(K\) construction](im-results/growing-connectivity-agent49.md) are retained as historical predecessors. Agent 22's ACCEPT covers only the exact historical square-root precursor pinned in the [review](im-results/independent-growing-connectivity-review-agent22.md), not the current near-maximal manuscript. The finite regression is [near_maximal_all_edge_gap_agent49.py](sims/near_maximal_all_edge_gap_agent49.py); it checks one explicit parameter sequence, not the general asymptotic probability argument.
 
 ## Dated open-status evidence
 
-The original article first appeared in *Random Structures & Algorithms* on 20 September 2026. More importantly, Gacitúa Fuentes, Kiwi and Pavez-Signe's arXiv:2611.33540 v1, submitted 24 November 2026, explicitly restates in its §5 that Hladky and Viswanathan asked whether the two hitting times coincide in the W-edge-incremental process. This is dated independent evidence that Conjecture 16 was still treated as unresolved after the original article. A search on 15 December 2026 found no report resolving this exact weighted process.
+Hladký–Viswanathan's 2026 article, *Connectivity of Inhomogeneous Random Graphs II*, poses Conjecture 16 for the \(W\)-edge-incremental process: all currently absent pairs remain eligible, and a pair is selected proportionally to \(W(x_i,x_j)\). A distinct paper by Gacitúa Fuentes, Kiwi and Pavez-Signé, arXiv:2611.33540 v1 (submitted 24 November 2026), explicitly distinguishes these processes in §1.1 and §5. It proves a hitting-time result for the \(W\)-random graph process (first sample \(G(n,W)\), then uniformly order its present edges), and formulates its own Conjecture 5.1 for that different process under the additional condition \(g_W(t)/t\to0\). Its discussion continues to identify Hladký–Viswanathan's \(W\)-edge-incremental question as a separate conjecture. This is dated evidence that the exact target remained open as of 24 November 2026. A targeted literature search on 16 December 2026 found no report resolving this exact weighted pair-selection process.
 
-The counterexample does not meet the extra lower-tail hypothesis used for the separate uniform-ordering process. For x in A_j, its graphon degree satisfies 1/n_j <= d_W(x) <= 1/n_j+n_j^-3. Taking t_j=1/n_j+2n_j^-3, all blocks A_l with l>=j lie in {x:d_W(x)<t_j}; hence g_W(t_j)/t_j >= (sum_{l>=j}1/n_l)/t_j -> 1. Thus this construction does not contradict results that assume g_W(t)/t -> 0.
+The present graphon does not satisfy the extra lower-tail hypothesis \(g_W(t)/t\to0\) used in the separate uniform-ordering result. For \(x\in A_\ell\), its graphon degree is
+\[
+d_W(x)=n_\ell^{-1/2}+O(n_\ell^{-4}).
+\]
+Indeed, the within-\(A_\ell\) contribution is \(n_\ell^{-1/2}\), while the total contribution from all other blocks is at most \(2n_\ell^{-4}\). With \(t_j=n_j^{-1/2}+2n_j^{-4}\), every block \(A_\ell\) for \(\ell\ge j\) lies in \(\{x:d_W(x)\le t_j\}\). Hence
+\[
+\frac{g_W(t_j)}{t_j}\ge
+\frac{\sum_{\ell\ge j}n_\ell^{-1/2}}{n_j^{-1/2}+2n_j^{-4}}
+\ge\frac{n_j^{-1/2}}{n_j^{-1/2}+2n_j^{-4}}\longrightarrow1.
+\]
+Thus this construction does not contradict results that assume \(g_W(t)/t\to0\).
 
 ## Known results and scope distinctions
 

@@ -1,6 +1,6 @@
-# Exact PS4 valuation from a weighted spine vertex cover
+# Exact first-term PS4 formulas from weighted spine vertex covers
 
-**Status: established partial theorem; exact transfer-DP regression agrees in 1,269 cases, with leading coefficients checked in 628 cases.** This determines the first nonzero degree for every positive-leaf caterpillar with at least two spine vertices, together with the one-spine star boundary. It does not by itself reconstruct the leaf vector, and it does not solve the full fourth-principal-specialization conjecture.
+**Status: established partial theorem; exact transfer-DP regression agrees in 1,269 cases, with leading coefficients checked in 1,271 cases.** This determines the first nonzero degree for every positive-leaf caterpillar with at least two spine vertices, together with the one-spine star boundary. It does not by itself reconstruct the leaf vector, and it does not solve the full fourth-principal-specialization conjecture.
 
 ## Statement
 
@@ -32,7 +32,7 @@ Thus the first nonzero degree depends on the leaf-count vector only through the 
 **Corollaries.**
 - If every \(L_i\geq2\), then \(B=[s]\), \(\tau(B)=\lfloor s/2\rfloor\), and for \(s\geq4\) the formula gives \(s+\lfloor s/2\rfloor+1\), recovering the dense-class formula.
 - If every \(L_i=1\), then \(B=\varnothing\), so the valuation is \(s+3\).
-- More generally, each maximal run of positions with at least two leaves contributes \(\lfloor |R|/2\rfloor\) to the statistic. Isolated such positions do not increase the valuation beyond the universal \(s+3\) floor.
+- More generally, each maximal run of positions with at least two leaves contributes \(\lfloor |R|/2\rfloor\) to the statistic. Isolated such positions do not increase the valuation beyond the universal \(s+3\) floor. In particular, if \(\tau(B)\leq2\), then \(\operatorname{val}(F_4)=s+3\), so PS4 distinguishes any two such positive-leaf caterpillars with different spine lengths.
 
 ## Proof
 
@@ -49,9 +49,9 @@ We need the additional surjectivity costs. Write \(a_i\) for the block weight mi
 
 If \(k\geq2\), the occurrence of colour 3 forces \(\sum_i a_i\geq1\): a spine 3 costs at least one more than the baseline of its block, and a leaf 3 costs still more. Hence the total weight is at least (s+k+1).
 
-If \(k=1\), let (j) be the unique position in \(S\cap B\). The colours 2 and 3 cannot both be supplied at baseline cost: if 3 is on the spine at (j), colour 2 must occur either on a singleton-leaf spine block or on a leaf, adding at least one further unit; if 3 is elsewhere, its block contributes at least two extra units unless it is on (j), the preceding case. Thus \(\sum_i a_i\geq2\), and the total is at least (s+3).
+If \(k=1\), let \(j\) be the unique position in \(S\cap B\). If colour 3 is on the spine at \(j\), its block contributes one unit of excess above baseline 2. If colour 2 occurs in another block, that block adds at least one further unit; if it occurs in the same block, the exceptional block excess is already at least three. If colour 3 is not on the spine at \(j\), its own block contributes at least two units of excess: a spine 3 or a leaf 3 outside the exceptional block has this property, and a leaf 3 in the exceptional block has weight at least \(L_j+2\geq4\) because all its other leaves must be positive. Thus \(\sum_i a_i\geq2\), and the total is at least \(s+3\).
 
-If \(k=0\), every selected spine position has exactly one leaf. Both colours 2 and 3 must then be supplied by spine vertices in (S) or by leaves. A spine 2 costs at least one above its block baseline, a spine 3 costs at least two, a leaf 2 costs at least one, and a leaf 3 costs at least two. They cannot be supplied by the same vertex, so \(\sum_i a_i\geq3\). The total is again at least (s+3).
+If \(k=0\), every block has baseline 1. Colour 2 contributes at least one unit of block excess, and colour 3 contributes at least two. They occur at distinct vertices. If they lie in different blocks, the excesses add; if they lie in the same block, adding their vertex weights directly still gives block excess at least three (a spine and a leaf, or two distinct leaves, are the only possibilities). Hence \(\sum_i a_i\geq3\), and the total is again at least \(s+3\).
 
 It follows that every surjective proper colouring has weight at least
 \\[
@@ -71,7 +71,7 @@ Finally, minimizing \(k=|S\cap B|\) over vertex covers \(S\\) of \(P_s\) gives e
 
 ## Reproducibility and scope
 
-The exact transfer-DP regression is `sims/agent50/weighted_cover_valuation.py`. It enumerates proper four-colourings through a spine-state dynamic program and compares the first surjective degree with the weighted-cover formula in 1,273 cases: one-spine stars with 1 to 4 leaves, all leaf vectors in `{1,2,3}^2` for `s=2`, together with all leaf vectors in `\\{1,2,3\\}^s` for `3<=s<=6`, plus 60 deterministic nonuniform vectors at each `7<=s<=9`. For the 628 tested cases with `tau(B)>=2`, it also compares the first coefficient with the equality-case bijection above. The experiment is corroboration; both formulas are proved analytically.
+The exact transfer-DP regression is `sims/agent50/weighted_cover_valuation.py`. It enumerates proper four-colourings through a spine-state dynamic program and compares the first surjective degree with the weighted-cover formula in 1,273 cases: one-spine stars with 1 to 4 leaves, all leaf vectors in `{1,2,3}^2` for `s=2`, together with all leaf vectors in `\\{1,2,3\\}^s` for `3<=s<=6`, plus 60 deterministic nonuniform vectors at each `7<=s<=9`. For all 1,271 tested cases with nonzero `F_4`, it also compares the first coefficient with the equality-case bijection above. The experiment is corroboration; both formulas are proved analytically.
 
 This result supplies a new cross-spine and mixed-leaf lower-degree invariant. It is not a reconstruction theorem: distinct leaf vectors can have the same \(B\\), and the full coefficient data beyond the valuation remain necessary.
 
@@ -101,3 +101,81 @@ Then the coefficient of the first nonzero term is exactly
 **Proof.** Equality in the valuation lower bound when \(\tau(B)\geq2\) forces \\(S\cap B\\) to be a minimum vertex cover of \\(P_s[B]\\), and forces the total excess over the block baselines to be exactly one. This can only be supplied by a spine vertex of colour 3 at a position \\(p\in S\cap B\\): a spine 3 at a singleton position, or a leaf 3, costs at least two extra units. Every other block must attain its baseline. At a singleton position in \\(S\\), this forces spine colour 0 and its unique leaf colour 1. At a position in \(\(S\cap B\)\setminus\{p\}\), baseline 2 is attained either by spine colour 2 with all leaves 0, or by spine colour 0 with all leaves 1, the latter possible exactly when \\(L_i=2\\). The adjacent-spine properness condition is precisely condition 3. Surjectivity requires colour 2, giving condition 4; colours 0 and 1 already occur on the leaves and spine complement because \(B\setminus\(S\cap B\)\ne\varnothing\). Conversely every tuple \(\(S,p,\psi\)\) counted above gives one proper surjective colouring of weight \(s+\tau(B)+1\). This is a bijection, proving the formula.
 
 For \\(B=[s]\\), this specializes to the dense minimum-vertex-cover formula: zero is allowed at a selected position exactly when it has two leaves. For mixed singleton/doubleton/dense leaf patterns it additionally records which singleton positions must be zero and which doubleton positions can be zero.
+
+
+## Leading coefficient when the weighted-cover number is one
+
+Assume \(s\geq3\) and \(\tau(B)=1\). Let
+\[
+\mathcal S_k(B)=\{S\subseteq[s]:S\text{ is a vertex cover of }P_s,\ |S\cap B|=k\}.
+\]
+For a set \(A\subseteq[s]\), write \(\operatorname{Ind}(A)=1\) if no two positions in \(A\) are consecutive, and 0 otherwise. For \(S\in\mathcal S_1(B)\), let \(j\) be its unique element of \(S\cap B\). Then
+\[
+\begin{aligned}
+[q^{s+3}]F_4(q)
+={}&2\sum_{S\in\mathcal S_2(B)}\operatorname{Ind}(S\setminus B)\\
+&+2\sum_{S\in\mathcal S_1(B)}
+\sum_{q\in S\setminus B}
+\left(\operatorname{Ind}(S\setminus\{j,q\})
++\operatorname{Ind}(S\setminus\{j\})\right).
+\end{aligned}
+\]
+
+**Proof.** Any colouring of weight \(s+3\) has \(k=|S\cap B|\geq1\). Since its block baselines sum to \(s+k\) and colour 3 forces at least one unit of excess, necessarily \(k\leq2\).
+
+If \(k=2\), the excess must be exactly one. Thus colour 3 is on the spine at one of the two selected \(B\)-positions and colour 2 is on the other; every selected singleton position has spine colour 0 and its unique leaf colour 1, while all other leaves are 0. There are two choices for which selected \(B\)-position receives colour 3. Properness is equivalent to \(S\setminus B\) being independent. This gives the first sum.
+
+If \(k=1\), write \(S\cap B=\{j\}\). There must be a selected singleton position \(q\in S\setminus B\). There are four equality patterns:
+- spine colours \(c_j=3,c_q=2\);
+- spine colour \(c_j=3,c_q=0\), with the unique leaf at \(q\) coloured 2;
+- spine colours \(c_j=2,c_q=3\);
+- spine colour \(c_j=2,c_q=0\), with the unique leaf at \(q\) coloured 3.
+
+All other selected singleton positions have spine colour 0 and leaf colour 1; spine positions outside \(S\) have colour 1 and all their leaves colour 0. In the first and third patterns, properness is equivalent to \(S\setminus\{j,q\}\) being independent. In the second and fourth, it is equivalent to \(S\setminus\{j\}\) being independent. Each indicator therefore contributes two patterns, giving the second sum. These patterns are exhaustive: if colour 3 is on the spine at \(j\), colour 2 must contribute exactly one extra unit at a singleton position; otherwise colour 3 contributes two extra units and colour 2 must already be the spine colour at \(j\). Surjectivity of colours 0 and 1 is automatic: for \(k=1\), \(\tau(B)=1\) ensures another \(B\)-position lies outside \(S\); for \(k=2\), either \(B\setminus S\) is nonempty, or \(B\) has exactly two positions and the nonempty singleton set \(S\setminus B\) supplies colour 1 on its leaves while the selected \(B\)-blocks supply colour 0.
+
+Finally, \(k\geq3\) would already give baseline \(s+k\geq s+3\), with a further positive excess forced by colour 3, so it cannot contribute to degree \(s+3\). The classification is bijective and proves the coefficient formula.
+
+
+## Leading coefficient when the weighted-cover number is zero
+
+Assume \(s\geq3\) and \(\tau(B)=0\), so \(B\) is an independent set. For \(S\in\mathcal S_0(B)\), and distinct \(p,q\in S\), choose \(\epsilon_2,\epsilon_3\in\{0,1\}\), where \(\epsilon_2=1\) (respectively \(\epsilon_3=1\)) means that colour 2 (respectively 3) is placed on the spine vertex, while value 0 means it is placed on that vertex's unique leaf. Put
+\[
+Z(S;p,q;\epsilon_2,\epsilon_3)
+=S\setminus\bigl(\{p:\epsilon_2=1\}\cup\{q:\epsilon_3=1\}\bigr).
+\]
+Then
+\[
+\begin{aligned}
+[q^{s+3}]F_4(q)
+={}&2\sum_{S\in\mathcal S_2(B)}\operatorname{Ind}(S\setminus B)\\
+&+2\sum_{S\in\mathcal S_1(B)}
+\sum_{q\in S\setminus B}
+\left(\operatorname{Ind}(S\setminus\{j,q\})
++\operatorname{Ind}(S\setminus\{j\})\right)\\
+&+\sum_{S\in\mathcal S_0(B)}
+\sum_{\substack{p,q\in S\\p\ne q}}
+\sum_{\epsilon_2,\epsilon_3\in\{0,1\}}
+\operatorname{Ind}\bigl(Z(S;p,q;\epsilon_2,\epsilon_3)\bigr),
+\end{aligned}
+\]
+where \(j\) in the middle sum is the unique element of \(S\cap B\).
+
+**Proof.** The \(k=2\) and \(k=1\) equality cases are exactly the first two families from the \(\tau=1\) proof. When \(k=0\), every selected spine vertex has exactly one leaf and every block has baseline 1. To attain total weight \(s+3\), colour 2 must contribute exactly one unit of excess and colour 3 exactly two. They must occur at distinct selected singleton blocks \(p,q\). Each may be placed either on its spine vertex or on its unique leaf, giving the four choices \((\epsilon_2,\epsilon_3)\). Every other selected spine vertex has colour 0 and its leaf colour 1. Properness is equivalent to the set \(Z\) of spine positions still coloured 0 being independent. Conversely every such choice gives a proper colouring of weight \(s+3\). If \(S\ne[s]\), the spine complement supplies colours 1 and 0. If \(S=[s]\), the condition that \(Z\) is independent forces at least one of the two special colours onto the spine (otherwise \(Z=[s]\) is not independent); since \(s\geq3\), \(Z\) is then nonempty. The spine-coloured special vertex has leaves 0, and a vertex in \(Z\) has its leaf 1. Thus the colouring is surjective in this case too. Values \(k\geq3\) cannot contribute because colour 3 forces positive excess above the baseline \(s+k\). This proves the formula.
+
+
+## Leading coefficients for one- and two-spine boundaries
+
+For a one-spine star with \(L\geq3\) leaves,
+\[
+[q^6]F_4(q)=3L(L-1)+6\mathbf 1_{\{L=3\}}.
+\]
+Indeed, if the centre is 1, 2, or 3, choose distinct leaves for the other two nonzero colours and colour all remaining leaves 0, giving \(3L(L-1)\) colourings. If \(L=3\), the additional six colourings have centre 0 and leaves 1, 2, and 3. No other colouring can have weight 6. For \(L<3\), \(F_4=0\).
+
+For a two-spine caterpillar with positive leaf counts \(a,b\),
+\[
+[q^6]F_4(q)=6(a+b)+6\left(
+\mathbf 1_{\{a=1\}}b+\mathbf 1_{\{a=2\}}
++\mathbf 1_{\{b=1\}}a+\mathbf 1_{\{b=2\}}
+\right).
+\]
+At weight 6, surjectivity forces exactly one occurrence of each of colours 1, 2, and 3, with every other vertex coloured 0. If both spine vertices are nonzero, they are an ordered pair of distinct colours from \(\{1,2,3\}\), and one leaf carries the remaining colour, giving \(6(a+b)\). If one spine vertex is 0 and the other is \(c\in\{1,2,3\}\), the zero-spine vertex can have one leaf (the other missing colour must be on the opposite side) or two leaves (the two missing colours occupy both leaves); these contribute the four indicator terms. More than two leaves at a zero-spine vertex would force additional positive weight. This exhausts the equality cases.
