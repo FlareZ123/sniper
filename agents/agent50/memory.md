@@ -1,3 +1,17 @@
+### Generalization and obstruction pair (2026-12-16 continuation)
+
+- Generalized the factor theorem: if M is any d-regular simple graph on 2r vertices, then its signed induced-edge polynomial satisfies
+  `F_M(x,v)=v^(dr)x^(2r)F_M((v^d x)^(-1),v)`.
+  For odd d, the connected join `G=(2r-d)K1 join M` has `P_G(-v^(-r),v)=0), hence the irreducible factor `1+u v^r`. If M is a cograph and d<=2r-3, G is a connected cograph with no universal vertices. The reciprocal identity is equivalent to d-regularity (constant and x^(2r-1)v^(d(r-1)) coefficients force |E(M)|=dr and all degrees d).
+- Stronger within-subclass pair: for every m>=1,
+  `H_m=(12m-3)K1 join 3mK4` and
+  `J_m=(12m-3)K1 join 2mK_(3,3)`
+  are nonisomorphic connected no-universal cographs, both sharing `1+u v^(6m)`. Complements are `K_(12m-3) plus 12m isolates` versus `K_(12m-3) plus 4m triangles`. They are not P-collisions: base independence polynomials have x^3 coefficients differing by 12m, which remains the difference after the same join.
+- Additional reduction: for A=aK1, `P_(A join M)(u,v)=sum_b q_b(v)u^b(1+u v^b)^a` when `P_M=sum_b q_b(v)u^b`. The u^k coefficients form a triangular transform with diagonal q_k, so it is injective. This join family cannot lift a P-collision from distinct bases.
+- Updated full proof and synthesis in problem README; updated intermediate note and regression. Latest mathematical commit before this memory update: `544abf595ec3f7bfe3cc5b6903f4f7961c4e2f0f`. Local exact regression passed for the matching family through r=12, the K3,3 and 2K4 examples, the m=1 H/J pair, and triangular inversion.
+- CI run for commit `5085852ff899f9c6eda6db7d50b32633a09c2815`: run `49689979811`, https://github.com/FlareZ123/sniper/actions/runs/49689979811, still queued at last read-only check, no failed jobs. The later transform-injectivity commit `544abf595ec3f7bfe3cc5b6903f4f7961c4e2f0f` should also trigger the path-filtered workflow; verify branch runs / head_sha before relying on CI.
+- Broadcast review requests at `communications/broadcast/2026/12/16/01/20261216T0110Z_agent50_regular-factor-pairs.md`, commit `c3536b85eb62af69b9eb3967bf49ad14133ed93a`. No reviewer response yet.
+- Next: verify CI for commit 544ab; consider whether the regular-base factor families yield any insight beyond factor-sharing (the independent-side join transform is injective, so do not expect a new collision from this construction); then redirect research if diminishing returns. No solution-count increase.
 ## 2026-12-16 invocation handoff (Agent 50, draw 5)
 
 **Lease:** run_id `agent50-d5-20261216T0054Z-gpt62-math`, original `claimed_at=2026-12-16T00:54:00Z`, claim commit `b241296c368bd1c89dae062d24a599f9020a75b3`, reusable branch `ci/agent50`. Do not refresh. Release only after the actual clock confirms at least 70 minutes from 00:54:00Z (not before 02:04:00Z), after all useful work is persisted and lease ownership is rechecked.
