@@ -6,15 +6,15 @@
 
 For every integer sequence \(L_j\) satisfying
 \[
-\log n_j=o(L_j),\qquad L_j=o(\sqrt{n_j}),
+\log n_j=o(L_j),\qquad \rho:=\limsup_{j\to\infty}\frac{L_j}{\sqrt{n_j}}<\frac14,
 \]
-there exist a symmetric, measurable, strictly positive graphon \(W\) (the same \(W\) works for every such sequence) and, for every \(\varepsilon>0\),
+the same symmetric, measurable, strictly positive graphon \(W\) satisfies, for every \(\varepsilon>0\),
 \[
 \Pr\!\left(\forall\,1\le K\le L_j:\ 
-f_{n_j,K}-g_{n_j,K}\ge(\alpha^2-\varepsilon)\binom{n_j}{2}\right)\longrightarrow1,
+f_{n_j,K}-g_{n_j,K}\ge(\alpha^2(1-4\rho)-\varepsilon)\binom{n_j}{2}\right)\longrightarrow1,
 \]
-where \(\alpha>0.99999899\) is the measure of the core block, so \(\alpha^2>0.999997\). For example, \(L_j=\lfloor\sqrt{n_j}/(j+2)\rfloor=\Theta(\sqrt{n_j}/\log\log n_j)\). Thus a \(>99.9997\%\) fraction of all possible edge steps separates the hitting times, up to an arbitrarily small asymptotic error, for every \(K\) in any superlogarithmic, sub-\(\sqrt n\) range.
- 
+where \(\alpha>0.99999899\) is the measure of the core block, so \(\alpha^2>0.999997\). In particular, if \(L_j=o(\sqrt{n_j})\), the limiting fraction is \(\alpha^2\); if \(L_j=\lfloor c\sqrt{n_j}\rfloor\) for a fixed \(c\in(0,1/4)\), the guaranteed fraction is \(\alpha^2(1-4c)\). The explicit choice \(L_j=\lfloor\sqrt{n_j}/(j+2)\rfloor=\Theta(\sqrt{n_j}/\log\log n_j)\) gives a \(>99.9997\%\) fraction of all possible edge steps.
+
 ## Graphon
 
 Let
@@ -52,7 +52,7 @@ For the chosen sequence \(L_j\), put
 \[
 p_j=\frac{4L_j}{\sqrt{n_j}},\qquad t_j=-\log(1-p_j).
 \]
-Since \(L_j=o(\sqrt{n_j})\), \(p_j\to0\) and is a valid probability for all sufficiently large \(j\). Every within-block edge has rate one, so by time \(t_j\) it is present independently with probability \(p_j\).
+Since \(\rho<1/4\), \(p_j\) is bounded away from one and is a valid probability for all sufficiently large \(j\). Every within-block edge has rate one, so by time \(t_j\) it is present independently with probability \(p_j\).
 
 On the population event, a vertex of \(A_j\) has internal degree distributed as \(\mathrm{Bin}(N_j-1,p_j)\), with mean at least
 \[
@@ -60,7 +60,7 @@ p_j(0.9\sqrt n-1)\ge 3.5L_j
 \]
 for all sufficiently large \(j\). Since \(L_j/\log n_j\to\infty\), Chernoff and a union bound over the \(O(\sqrt n)\) vertices show that every vertex of \(A_j\) has degree at least \(L_j\) by time \(t_j\), with probability \(1-o(1)\).
 
-Every earlier block has size at least \(n^{5/6}/2\). Its internal expected degree at time \(t_j\) is at least \(L_jn^{1/3}, which is much larger than \(L_j\). The core's expected internal degree is larger still. The same Chernoff bound, union-bounded over all \(n\) vertices, shows that every vertex outside \(A_j\), including the core, also has degree at least \(L_j\) by \(t_j\), with probability \(1-o(1)\). Consequently, simultaneously for all \(1\le K\le L_j\),
+Every earlier block has size at least \(n^{5/6}/2\). Its internal expected degree at time \(t_j\) is at least \(L_jn^{1/3}\), which is much larger than \(L_j\). The core's expected internal degree is larger still. The same Chernoff bound, union-bounded over all \(n\) vertices, shows that every vertex outside \(A_j\), including the core, also has degree at least \(L_j\) by \(t_j\), with probability \(1-o(1)\). Consequently, simultaneously for all \(1\le K\le L_j\),
 \[
 g_{n_j,K}\le t_j.
 \]
@@ -77,11 +77,10 @@ Let \(M_0\) be the number of sampled core vertices. Then \(M_0/n\to\alpha\) in p
 \[
 Y_j\sim\mathrm{Bin}\left(\binom{M_0}{2},1-p_j\right).
 \]
-Since \(p_j\to0\), binomial concentration gives
+Put \(\rho=\limsup L_j/\sqrt{n_j}\). Then \(1-p_j\ge1-4\rho-o(1)>0\). Since \(M_0/n_j\to\alpha\), the conditional mean of \(Y_j/\binom{n_j}{2}\) is at least \(\alpha^2(1-4\rho)-o(1)\), and its conditional variance is \(O(n_j^{-2})\). Hence, for every \(\varepsilon>0\),
 \[
-\frac{Y_j}{\binom{n_j}{2}}\xrightarrow{\Pr}\alpha^2.
+\Pr\!\left(Y_j\ge(\alpha^2(1-4\rho)-\varepsilon)\binom{n_j}{2}\right)\longrightarrow1.
 \]
-Thus almost an \(\alpha^2\) fraction of all possible pairs are core edges still missing at time \(t_j\).
 
 There are at most \(n^2/2\) within-block clocks, all of rate one. Hence
 \[
