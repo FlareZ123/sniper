@@ -57,7 +57,7 @@ class SharedFactorFamilyTests(unittest.TestCase):
     def test_r2_recovers_documented_seven_vertex_example(self):
         poly = join_polynomial(2)
         self.assertEqual(max(k for k, _ in poly), 7)
-        self.assertEqual(poly[7, 21], 1)
+        self.assertEqual(poly[7, 14], 1)
 
 
 if __name__ == "__main__":

@@ -175,7 +175,7 @@ For j'=2r-1-j, direct substitution gives
 \[
 B_{j'}=v^{-1-2(j-r)}B_j.
 \]
-Consequently the j'-summand equals the negative of the j-summand: the binomial coefficients agree, the signs differ, and the total powers of v agree. The involution j↦2r-1-j has no fixed point, so the sum is zero. This proves the claimed factor for every r.
+Consequently the j'-summand equals the negative of the j-summand: the binomial coefficients agree, the signs differ, and the total powers of v agree. The involution j↦2r-1-j has no fixed point, so the sum is zero. The factor is irreducible in Z[u,v]: it is primitive and linear in u over Q(v). This proves the claimed irreducible factor for every r.
 
 For r>=2, \(|V(K_{2r+1})|=2r+1\) and \(|V(G_r)|=4r-1\), so the graphs are nonisomorphic. The join makes \(G_r\) connected; every vertex has degree 2r, strictly below 4r-2=|V(G_r)|-1, so it has no universal vertex.
 
