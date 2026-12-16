@@ -90,7 +90,7 @@ There are at most \(n^2/2\) within-block clocks, all of rate one. Hence
 \]
 For large \(j\), \(t_j<4\log n<n^2\). With probability \(1-o(1)\), every one of the \(Y_j\) core edges therefore arrives after \(t_j\) and before \(T_j\).
 
-Before \(T_j\), the sampled part of \(A_j\) is a nonempty proper subset with no crossing edge, while the core is nonempty. The graph is disconnected, so it cannot be \(K\)-vertex-connected for any \(K\ge1\). Thus every \(f_{n_j,K}\) occurs no earlier than \(T_j\). On the other hand, all minimum-degree-\(K_j\) thresholds have already been reached by \(t_j\), so \(g_{n_j,K}\le t_j\) for every \(K\le K_j\). All \(Y_j\) edges lie strictly between these two hitting steps. Therefore, simultaneously for every \(1\le K\le L_j\),
+Before \(T_j\), the sampled part of \(A_j\) is a nonempty proper subset with no crossing edge, while the core is nonempty. The graph is disconnected, so it cannot be \(K\)-vertex-connected for any \(K\ge1\). Thus every \(f_{n_j,K}\) occurs no earlier than \(T_j\). On the other hand, the minimum-degree-\(L_j\) threshold has already been reached by \(t_j\), so \(g_{n_j,K}\le t_j\) for every \(K\le L_j\). All \(Y_j\) edges lie strictly between these two hitting steps. Therefore, simultaneously for every \(1\le K\le L_j\),
 \[
 f_{n_j,K}-g_{n_j,K}\ge Y_j,
 \qquad
