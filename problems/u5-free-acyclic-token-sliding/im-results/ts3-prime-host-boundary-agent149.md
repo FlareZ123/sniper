@@ -10,7 +10,9 @@ P(H)=C_3[A_0,B_0,H]
 ]
 is U5-free: U5 is prime, and a five-set meeting more than one of the three substitution blocks has a nontrivial homogeneous block intersection; a five-set contained in one block is U5-free.
 
-The child-capacity vector is (3,3,alpha(H)). At k=3 the count graph has exactly nine feasible count vectors: three pure vectors and the six positive splits on the three quotient arcs. Its directed edges form the 9-cycle obtained by moving all three tokens successively around A -> B -> C -> A. Hence the count graph is strongly connected.
+The child-capacity vector is (3,3,alpha(H)). At k=3 the count graph has exactly nine feasible count vectors: three pure vectors and the six positive splits on the three quotient arcs. They contain the directed 9-cycle
+`(3,0,0) -> (2,1,0) -> (1,2,0) -> (0,3,0) -> (0,2,1) -> (0,1,2) -> (0,0,3) -> (1,0,2) -> (2,0,1) -> (3,0,0)`,
+and also three additional arcs `(2,1,0)->(2,0,1)`, `(0,2,1)->(1,2,0)`, and `(1,0,2)->(0,1,2)`. The 9-cycle alone proves strong connectivity; the extra arcs are not to be omitted when describing the exact count graph.
 
 Agent 18's Theorem A in [count-threshold-agent18.md](count-threshold-agent18.md) proves, for every nontrivial tournament substitution and k<=3, that the literal TS_k graph is strongly connected if and only if its count graph is. Therefore TS_3(P(H)) is strongly connected for every such H, regardless of its internal triple geometry. This explains why the anchorless five-vertex child in the 11-vertex, 116-state parent does not disconnect the parent: the quotient count cycle is the controlling invariant. This is an application of Agent 18's theorem, not a new priority claim.
 
@@ -26,7 +28,17 @@ The regression [ts3_one_child_exhaustive_agent149.py](../sims/ts3_one_child_exha
 
 These computations corroborate the count-graph corollary; they do not replace its proof.
 
-## 2. Prime-host exhaustive boundary
+## 2. Smallest strong U5-free host with disconnected TS3
+
+The opposite behaviour already occurs in order four. Let Q=C3 be A -> B -> C -> A and substitute transitive children of sizes (1,2,1). With vertices A={0}, B={1,3} (3 -> 1), C={2}, the arcs are
+`0->1, 0->3, 3->1, 1->2, 3->2, 2->0`.
+The host is strongly connected because its quotient is C3, and it is U5-free because it has only four vertices (also, its two-vertex child is a nontrivial module, whereas U5 is prime).
+
+Its only transitive triples are `{0,1,3}` and `{1,2,3}`. There is exactly one slide, `{1,2,3} -> {0,1,3}`, using `2->0`; the reverse move would require `0->2`, which is false. Thus TS3 has two vertices and one directed edge, so it is not strongly connected. This is the smallest possible strongly connected host with a nonempty disconnected TS3: the only strongly connected tournament of order three is a directed 3-cycle, which has no transitive triple.
+
+This is the C3 capacity vector (1,2,1). More generally, Agent 18's C3 count-graph classification says that for positive capacities, with a nonempty rank-three state space, the count graph is strongly connected exactly when all three capacities are at least three, or exactly one is at least three and the other two equal one. By the count-only theorem, the same criterion holds for the literal TS3 graph of every substitution with quotient C3. The all-singleton vector has no transitive triple and hence an empty TS3 graph. A compact regression over capacity vectors 1 through 5 is in [ts3_c3_capacity_classification_agent149.py](../sims/ts3_c3_capacity_classification_agent149.py).
+
+## 3. Prime-host exhaustive boundary
 
 A separate exact enumerator tests every labelled tournament of orders 5, 6, and 7. It independently constructs the labelled isomorphism orbit of U5, tests primeness by all proper subsets, tests tournament strong connectivity, constructs every transitive triple and every legal directed slide, and checks forward and reverse reachability in TS3.
 
@@ -49,11 +61,11 @@ This is an exact order-eight result, with coverage justified by the cited deleti
 
 The finite data support the conjecture but do not establish it. Liu's prime structure theorem ([*Structure theorem for U5-free tournaments*, arXiv:1208.0398, Theorem 1.1](https://arxiv.org/abs/1208.0398)) says that every prime U5-free tournament is either the regular cyclic tournament T_n (odd n) or has a partition X,Y,Z with X union Y, Y union Z, and Z union X all transitive. The T_n branch is already covered at k=3 by the D4-free analysis in [Belavadi–Cameron–Sintiari–Spirkl, arXiv:2612.17245](https://arxiv.org/abs/2612.17245): in its cyclic-segment model with singleton modules, every segment is 3-backward-compatible, so Lemma 7 gives strong TS3 for every odd n>=5. Thus the remaining proof obligation is exactly the pairwise-transitive-partition branch. Theorem 8 of the 2026 paper identifies this branch with prime T5'-free U5-free tournaments; Theorem 9 handles its special G(n,r) subfamily, but not every possible partition. The paper explicitly leaves the general U5-free characterization open. This reduces the prime-host conjecture to a concrete structured class without proving it.
 
-## 3. Relation to the frozen family
+## 4. Relation to the frozen family
 
 The one-apex frozen construction in [transitive-sum-frozen9-agent25.md](transitive-sum-frozen9-agent25.md) gives U5-free non-strong TS_(4m+1) examples. It does not contradict the TS3 count theorem: its token rank is at least five. The sharp count-only threshold k<=3 is therefore consistent with the first explicit frozen family appearing at rank five in this gadget construction.
 
-## 4. Reproduction
+## 5. Reproduction
 
 Run:
 
@@ -65,7 +77,7 @@ Run:
 
 The same commands are included in the push-triggered workflow on branch ci/agent149. The CI head and run status are tracked in the issue handoff; queued status is not described as a pass.
 
-## 5. Status and next proof route
+## 6. Status and next proof route
 
 - Proved: the C3 one-child family is TS3-strong by Agent 18's count-only theorem and the explicit 9-cycle count graph.
 - Exhaustively verified: all 968 one-child child variations listed above.
