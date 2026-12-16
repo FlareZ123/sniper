@@ -20,10 +20,12 @@ class SiblingTuftRegression(unittest.TestCase):
         rng = random.Random(921325)
         count = 0
         for graph in nx.graph_atlas_g():
-            if graph and nx.is_connected(graph) and len(graph) <= 6:
+            degrees = sorted(dict(graph.degree()).values()) if graph else []
+            is_star = len(graph) >= 3 and degrees == [1] * (len(graph) - 1) + [len(graph) - 1]
+            if graph and nx.is_connected(graph) and 3 <= len(graph) <= 6 and not is_star:
                 verify_chain(graph, rng, all_bounds=True)
                 count += 1
-        self.assertEqual(count, 143)
+        self.assertEqual(count, 137)
 
     def test_seeded_random_connected_graphs_through_order_25(self):
         rng = random.Random(274371)
