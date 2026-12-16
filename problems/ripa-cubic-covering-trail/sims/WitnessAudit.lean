@@ -51,3 +51,29 @@ theorem witness22_covers_63 : coveredCount vertices22 = 63 := by decide
 theorem witness22_omits_only_301 : missing vertices22 = [⟨3,0,1⟩] := by decide
 theorem witness23_covers_all : coveredCount vertices23 = 64 := by decide
 theorem grid_has_64_points : grid.length = 64 := by decide
+
+
+def nondegenerate (vertices : List Point) : Bool :=
+  (consecutivePairs vertices).all (fun s => decide (s.1 != s.2))
+
+def sameSupportingLine (s t : Point × Point) : Bool :=
+  let d := sub s.2 s.1
+  let e := sub t.2 t.1
+  decide (cross d e = zero) && decide (cross (sub t.1 s.1) d = zero)
+
+def noRepeatedSupport : List (Point × Point) → Bool
+  | [] => true
+  | s :: xs => xs.all (fun t => !(sameSupportingLine s t)) && noRepeatedSupport xs
+
+def supportsDistinct (vertices : List Point) : Bool :=
+  noRepeatedSupport (consecutivePairs vertices)
+
+def inGridBox (p : Point) : Bool :=
+  decide (0 <= p.x) && decide (p.x <= 4) && decide (0 <= p.y) &&
+  decide (p.y <= 4) && decide (0 <= p.z) && decide (p.z <= 4)
+
+theorem witness22_nondegenerate : nondegenerate vertices22 = true := by decide
+theorem witness23_nondegenerate : nondegenerate vertices23 = true := by decide
+theorem witness22_distinct_supports : supportsDistinct vertices22 = true := by decide
+theorem witness23_distinct_supports : supportsDistinct vertices23 = true := by decide
+theorem witness23_vertices_in_box : vertices23.all inGridBox = true := by decide
