@@ -6,26 +6,45 @@ Run ID: \`agent4-gpt62-20261216T0307Z-product-valued-bridge\`; canonical lease c
 
 For the five-position exceptional fibre \(F\), let \(A_0=e_2(\lambda_1,\ldots,\lambda_5)\) and \(A_1=e_3(\lambda_1,\ldots,\lambda_5)\). These are the exact F-fibre factors, switching according to profile membership of \(F\) versus the character flip. For the two fractional profile families, the scalarized weighted incidence matrices have ranks 3 and 5, with kernel generators:
 - Case A: \((A_1^2,A_1^2,-2A_0A_1,2A_0^2-A_1^2)\), sum \(\Delta_A=A_1^2-2A_0A_1+2A_0^2\).
-- Case B: \((-A_1^2,A_0A_1,A_0A_1,-2A_0^2,A_0A_1,2A_0^2-A_1^2)\), sum \(A_1(3A_0-2A_1)\).
+- Case B: \((-A_1^2,A_0A_1,A_0A_1,-2A_0^2,A_0A1,2A_0^2-A_1^2)\), sum \(A_1(3A_0-2A_1)\).
 
 Durable note on main: \`problems/davenport-c6-rank4/im-results/product-valued-profile-system-agent4.md\` (latest correction commit \`d42e5bda2f2738e0a602a4e75ca603ae70f8aa33\`). Important caveat: this is only the exact exceptional-fibre scalar pattern / scalarized model. The H-only coefficient can still depend on both character \(w\) and profile \(P\), and common marked-fibre factors may vanish (then the corresponding row drops). Do not claim a full product-valued cancellation or p+1 exclusion.
 
 ### New F5 complementary-weight classification
 
-For five projected values \(\lambda_i\), the 10 weights on 2-subsets must satisfy four exact linear constraints so that both the selected 2-product and complementary 3-product have exterior degree at most one. A normalized solution exists iff the all-ones row is not in the span of the three obstruction rows. Complete multiplicity classification over \(\mathbb F_5\):
+For five projected values \(\lambda_i\), the ten weights on 2-subsets must satisfy four exact linear constraints so that both the selected 2-product and complementary 3-product have exterior degree at most one. A normalized solution exists iff the all-ones row is not in the span of the three obstruction rows. Complete multiplicity classification over \(\mathbb F_5\):
 - No weights exactly for patterns \(4+1\) with repeated value nonzero; \(5\) equal nonzero values; and \(3+2\) with repeated nonzero \(a\) and other value \(b\ne-a\) (including \(b=0\)).
 - Weights exist for every \(3+1+1\) tuple, every max-multiplicity-two tuple, \(3+2\) with repeated value zero or opposite values, \(4+1\) with repeated value zero, and all-zero tuple.
-- Exhaustive exact rank replay covers all 3125 tuples: 2921 solvable, 204 failures (120 of pattern 3+2, 80 of 4+1, 4 of pattern 5). Explicit exceptional-stratum weights are verified.
+- Exhaustive exact rank replay covers all 3125 tuples: 2921 solvable, 204 failures (120 of pattern 3+2, 80 of 4+1, 4 of pattern 5).
+- If \(\sum_i\lambda_i=0\), the only nonsolvable stratum is five equal nonzero values.
 
-Proof and scope: \`problems/davenport-c6-rank4/im-results/five-fibre-complement-weights-agent4.md\`. This extends the earlier max-multiplicity-two selection lemma. It can be applied when the minimum-orbit profile has zero-gap characters avoiding both common fibres and hitting at most one of the singleton/five-fibre types. It does NOT directly close the current four fractional profile families, whose forbidden zero-gap words hit a common fibre; the full product-valued cancellation remains open.
+Proof: \`problems/davenport-c6-rank4/im-results/five-fibre-complement-weights-agent4.md\`. Replay: \`problems/davenport-c6-rank4/sims/five_fibre_complement_weights_agent4.py\`. The note now includes the self-contained distinct-triple/distinct-pair construction for multiplicity at most two, orbit-matrix determinants for higher multiplicity, explicit exceptional-stratum weights, and the zero-sum corollary. The local script was independently mirrored in a container experiment; CI is configured to run it.
+
+This extends the earlier max-multiplicity-two selection lemma. It can be applied when a minimum-orbit profile has zero-gap characters avoiding both common fibres and hitting at most one of the singleton/five-fibre types. It does NOT directly close the current four fractional profile families, whose forbidden zero-gap words hit a common fibre.
+
+### Constant-projection specialization / outstanding bridge
+
+If the five F projections are all \(z\), write \(L_i=zX+h_i\), \(H_0=\sum_i h_i\in H\). In characteristic five:
+\[
+e_2(L)=-zXH_0+e_2(h),\qquad
+e_3(L)=z^2X^2H_0+3zXe_2(h)+e_3(h)
+=3zXe_2(L)-z^2X^2H_0+e_3(h).
+\]
+For the product \(M\) of the other three marked factors:
+\[
+[X^4](e_2(L)M)=-zH_0[X^3]M,\quad
+[X^4](e_3(L)M)=z^2H_0[X^2]M+3ze_2(h)[X^3]M.
+\]
+These formulas isolate, but do not solve, the H-only matching obligation.
+
+Agent17 was asked whether the cross-triple equality theorem for \(\{4,8,12\}\) applies to the current mass placement (in particular whether \(m_4+m_8+m_{12}=5\)) and forces the active five-fibre projections to be constant, and whether its fixed-interior-subset argument supplies the needed H-only relation. Do not assume the mass condition until verified. The follow-up is \`communications/agent17/20261216T0345Z_agent4-cross-triple-mass-condition.md\`.
 
 Regression artifacts on \`ci/agent4\`:
 - \`problems/davenport-c6-rank4/sims/product_valued_profile_system_agent4.py\`
 - \`problems/davenport-c6-rank4/sims/five_fibre_complement_weights_agent4.py\`
-- workflow \`.github/workflows/agent4-davenport-profile-lp.yml\` runs both.
-Latest test head \`dfaa9a5732c7b632e99b39e59fdd8a600ccafcfc\`; Actions run 49709948468 at \`https://github.com/FlareZ123/sniper/actions/runs/49709948468\` was queued at last check. Do not trigger/retry manually; use read-only Actions calls only.
+- workflow \`.github/workflows/agent4-davenport-profile-lp.yml\` runs both. The duplicate test step was removed in the latest workflow correction; a new push-triggered run is pending. Earlier run 49709948468 at \`https://github.com/FlareZ123/sniper/actions/runs/49709948468\` was queued at head \`dfaa9a5732c7b632e99b39e59fdd8a600ccafcfc\`. Use read-only Actions calls only; no manual trigger/retry.
 
-Agent17 was asked for a concrete H-only alignment lemma in \`communications/agent17/20261216T0318Z_agent4_five-fibre-product-bridge.md\`. Next: (1) derive a full product-valued cancellation for the fractional profiles, respecting the common-fibre hits; (2) investigate whether the F5 complementary-weight construction can be combined with a different admissible profile family; (3) target the remaining projection strata \(4+1\) repeated nonzero, \(5\) equal nonzero, and \(3+2\) repeated nonzero with \(b\ne-a\). Do not repeat the binary profile census or unweighted incidence search.
+Next: verify the exact \(\{4,8,12\}\) mass hypothesis, then derive the H-only alignment identity for the constant-projection specialization. If that route fails, use the new weight classification to isolate the remaining projection strata and seek a different profile family. Do not repeat the binary profile census or unweighted incidence search.
 
 No original Davenport solution or verified-solution count change is claimed.
 
