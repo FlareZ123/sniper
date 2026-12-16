@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Independent direct norm-row / reduced-form census for the level-165 parity errata."""
+from math import gcd, isqrt
+from itertools import product
+
+PRIMES = (3, 5, 11)
+SECTORS = tuple(product((1, -1), repeat=3))
+DELTA = (0, 0, 0, 0, 0, 0, 1, 0)
+E = (1, 1, 1, 0, 0, 1, 0, 0)
+A = (1, 1, 1, 1, 0, 0, 0, 0)
+B = (1, 1, 1, 1, 1, 1, 1, 1)
+
+def legendre(a, p):
+    a %= p
+    if a == 0:
+        return 0
+    return 1 if pow(a, (p - 1)//2, p) == 1 else -1
+
+def proper_class_number(m):
+    total = 0
+    for a in range(1, isqrt(m//3) + 1):
+        for b in range(-a, a + 1):
+            z = b*b + m
+            if z % (4*a):
+                continue
+            c = z // (4*a)
+            if c < a or gcd(gcd(a, abs(b)), c) != 1:
+                continue
+            if b < 0 and (abs(b) == a or a == c):
+                continue
+            total += 1
+    return total
+
+def cumulative(t):
+    rhs = 1 << (t + 2)
+    sums = [0] * 8
+    rows = 0
+    for v in range(1, isqrt(rhs//7) + 1, 2):
+        vv = v*v
+        for u in range(1, isqrt(rhs - 7*vv) + 1, 2):
+            rem = rhs - u*u
+            if rem % vv:
+                continue
+            m = rem // vv
+            if m < 7 or m % 8 != 7:
+                continue
+            assert gcd(u, v) == 1
+            e = tuple(legendre(-m, p) for p in PRIMES)
+            assert all(x in (-1, 1) for x in e)
+            sums[SECTORS.index(e)] += proper_class_number(m)
+            rows += 1
+    return tuple(x % 2 for x in sums), rows, sum(sums), tuple(x % 8 for x in sums)
+
+def squarefree(n):
+    p = 2
+    while p*p <= n:
+        if n % (p*p) == 0:
+            return False
+        p += 1
+    return True
+
+def exact(t, cache):
+    out = [0]*8
+    for d, v in cache.items():
+        if t % d == 0 and squarefree(t//d):
+            out = [x ^ y for x,y in zip(out,v)]
+    return tuple(out)
+
+def xor_vectors(*vectors):
+    out = [0]*8
+    for v in vectors:
+        out = [x ^ y for x,y in zip(out,v)]
+    return tuple(out)
+
+def main():
+    ts = (1,3,5,7,9,15,17)
+    cache = {}
+    for t in ts:
+        v, rows, total, mod8 = cumulative(t)
+        cache[t] = v
+        print(f"t={t}: rows={rows}, class_sum={total}, V={v}, U_mod8={mod8}")
+    expected_v = {
+        1: DELTA,
+        3: xor_vectors(DELTA,E,A),
+        5: xor_vectors(DELTA,E,B),
+        7: xor_vectors(DELTA,E,A,B),
+        9: xor_vectors(DELTA,E),
+        15: xor_vectors(DELTA,E,A,B),
+        17: xor_vectors(DELTA,E),
+    }
+    assert cache == expected_v, (cache, expected_v)
+    expected_r = {
+        1: DELTA,
+        3: xor_vectors(E,A),
+        5: xor_vectors(E,B),
+        7: xor_vectors(E,A,B),
+        9: A,
+        15: E,
+        17: E,
+    }
+    for t in ts:
+        got = exact(t, cache)
+        print(f"R({t})={got}")
+        assert got == expected_r[t], (t, got, expected_r[t])
+    assert cache[17] == (1,1,1,0,0,1,1,0)
+    assert exact(15, cache) == E and exact(17, cache) == E
+    print("PASS: direct norm-row census independently confirms both corrected identities.")
+if __name__ == "__main__":
+    main()
