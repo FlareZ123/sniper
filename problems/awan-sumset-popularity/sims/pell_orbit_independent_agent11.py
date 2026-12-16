@@ -166,11 +166,19 @@ def check_inert_prime_pinning(limit=80):
         for p, exponent in factor(n).items():
             if p % 8 not in (3, 5):
                 continue
-            if p != 5 and pow(5, (p - 1)//2, p) == p - 1:
-                assert not pairs
-                checked += 1
-                continue
-            q = p ** ((exponent + 3)//4)
+            if p == 5:
+                if exponent != 2:
+                    assert not pairs
+                    checked += 1
+                    continue
+                q = 5
+                assert all(a % 5 == 0 and b % 5 == 0 for a, b in pairs)
+            else:
+                if pow(5, (p - 1)//2, p) == p - 1:
+                    assert not pairs
+                    checked += 1
+                    continue
+                q = p ** ((exponent + 1)//2)
             candidates = [i for i in range(h + 1) if (2*i + 5) % q == 0]
             r = (q - 5) // 2
             expected = 0 if h < r else 1 + (h - r) // q
