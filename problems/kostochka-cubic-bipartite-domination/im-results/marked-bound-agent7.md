@@ -44,6 +44,18 @@ Consequently
 
 The argument applies to any pair of terminals for the six cycle-pair states. In the connected case (s=1), it does not reach the target when (n\equiv0\) or (1\pmod3). For (n\equiv1\pmod3), even (s=2) gives only (\dot\gamma\le\lfloor n/3\rfloor), one too large. The four mixed states have larger (P(D_0)) and are not covered by this direct marking argument.
 
+## Reproducible finite evidence
+
+The exact Heawood-derived witness and its ten states are checked by `sims/verify_terminal_kernel_agent7.py`. A separate fixed-seed search `sims/random_terminal_sample_agent7.py` generated 25 connected valid exteriors at each (|H|=16,18,20,22,24,26), and performed exact minimum dominating-set search for all ten states in every sample. Best-state-size distributions were:
+- (|H|=16): 25 samples with best size 4 (bound 4).
+- (|H|=18): 25 samples with best size 4 (bound 5).
+- (|H|=20): 10 with best size 4, 15 with best size 5 (bound 6).
+- (|H|=22): 23 with best size 5, 2 with best size 6 (bound 6).
+- (|H|=24): 25 with best size 6 (bound 7).
+- (|H|=26): 24 with best size 6, 1 with best size 7 (bound 8).
+
+The sample uses seed 20261216 and is a reproducible experiment, not a universal proof.
+
 ## What this does and does not establish
 
 This is a rigorous partial theorem conditional only on the cited published Proposition 2.1 and the stated exterior hypotheses. It is not a proof of the universal four-terminal lemma. It does not settle the connected residue-zero or residue-one cases, and it does not independently establish the full Kostochka conjecture. No original-problem solution count is changed.
