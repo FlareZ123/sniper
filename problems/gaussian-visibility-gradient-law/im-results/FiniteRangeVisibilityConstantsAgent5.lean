@@ -46,3 +46,32 @@ theorem phi3_increment_correlation_squared :
 
 theorem phi3_increment_correlation_lt_one : 10240 < 36249 := by
   decide
+
+/-- Exact determinant of the m=1 two-increment covariance matrix. -/
+theorem increment_covariance_determinant :
+    (12083 * 20 * 39 - 26624 * 100) * 778752
+      = 26624 * 39 * 39 * 130045 := by
+  decide
+
+/-- a^2=26624/12083 is strictly below (3/2)^2. -/
+theorem standardized_first_threshold_lt_three_halves :
+    4 * 26624 < 9 * 12083 := by
+  decide
+
+/-- b^2=39/5 is strictly above (27/10)^2. -/
+theorem standardized_second_threshold_gt_27_10 :
+    780 > 729 := by
+  decide
+
+/-- The elementary rational lower bound in the Mills positivity certificate. -/
+theorem mills_margin_common_denominator :
+    1296 - 25 * 26 = 646 := by
+  decide
+
+theorem mills_margin_reduced_fraction :
+    646 * 16848 = 323 * 33696 := by
+  decide
+
+theorem mills_positive_rational_certificate :
+    323 * 16848 > 0 := by
+  decide
