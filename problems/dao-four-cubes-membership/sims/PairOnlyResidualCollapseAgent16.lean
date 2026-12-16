@@ -138,4 +138,42 @@ theorem long_chain_forces_repeated_component
     (hSimpleBudget : q <= 15) : False := by
   omega
 
+theorem simple_degree_profile_h2_zero
+    (a b c : Nat)
+    (hOrder1 : a <= b)
+    (hOrder2 : b <= c)
+    (hMin : 14 <= a)
+    (hSum : a + b + c = 45)
+    (hTop : a + b <= 31) :
+    (a = 14 /\ b = 14 /\ c = 17) \/
+    (a = 14 /\ b = 15 /\ c = 16) \/
+    (a = 15 /\ b = 15 /\ c = 15) := by
+  omega
+
+theorem simple_degree_profile_h2_one
+    (a b c : Nat)
+    (hOrder1 : a <= b)
+    (hOrder2 : b <= c)
+    (hMin : 15 <= a)
+    (hSum : a + b + c = 46)
+    (hTop : a + b <= 31) :
+    a = 15 /\ b = 15 /\ c = 16 := by
+  omega
+
+theorem k15_each_partition_has_two_simple_cubics
+    (sigma lines cubics : Nat)
+    (hDegree : sigma = lines + 3 * cubics)
+    (hSigma : 14 <= sigma)
+    (hLines : lines <= 10) :
+    2 <= cubics := by
+  omega
+
+theorem k14_large_partition_has_simple_cubic
+    (sigma lines cubics : Nat)
+    (hDegree : sigma = lines + 3 * cubics)
+    (hSigma : 16 <= sigma)
+    (hLines : lines <= 15) :
+    1 <= cubics := by
+  omega
+
 end PairOnlyResidualCollapseAgent16
