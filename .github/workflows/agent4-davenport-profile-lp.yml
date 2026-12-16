@@ -14,6 +14,7 @@ on:
       - 'problems/davenport-c6-rank4/sims/ProfileAdmissibilityAgent4.lean'
       - 'problems/davenport-c6-rank4/im-results/affine-profile-cancellation-agent4.md'
       - 'problems/davenport-c6-rank4/sims/ProfileLPAgent4.lean'
+      - 'problems/davenport-c6-rank4/sims/product_valued_profile_system_agent4.py'
       - '.github/workflows/agent4-davenport-profile-lp.yml'
 permissions:
   contents: read
@@ -40,6 +41,8 @@ jobs:
         run: python3 problems/davenport-c6-rank4/sims/profile_incidence_cancellation_agent4.py
       - name: Kernel-check admissible incidence cancellations
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/davenport-c6-rank4/sims/ProfileIncidenceCancellationAgent4.lean
+      - name: Verify product-valued incidence systems and finite-field obstruction witnesses
+        run: python3 problems/davenport-c6-rank4/sims/product_valued_profile_system_agent4.py
       - name: Kernel-check admissible-profile enumeration
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/davenport-c6-rank4/sims/ProfileAdmissibilityAgent4.lean
       - name: Kernel-check rational certificates
