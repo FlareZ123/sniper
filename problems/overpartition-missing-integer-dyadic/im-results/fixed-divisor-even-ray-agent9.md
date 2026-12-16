@@ -57,6 +57,21 @@ Every finite truncation to odd divisors a<=A is consequently eventually periodic
 
 
 
+
+
+## A constant four-window obstruction from the fixed divisor a=5
+
+For a=5 and k>=4, Theorem 2 applies: S2 contributes exactly one point v=T-5, and S1 counts odd v in [3,T-3] with v^2 congruent to T^2 modulo 5. The odd root classes modulo 10 and first-shell parities are:
+
+| k mod 4 | odd root classes mod 10 | first-shell parity | combined fixed-a parity F_5(k) |
+|---:|---|---:|---:|
+| 0 | {1,9} | 0 | 1 |
+| 1 | {3,7} | 0 | 1 |
+| 2 | {1,9} | 0 | 1 |
+| 3 | {3,7} | 1 | 0 |
+
+Thus F_5 has period 4 with one odd entry per period. Its four-term square-ray window is therefore identically 1 for every k>=4. The moving divisors a>=7 must contribute 1 to every sufficiently late square-ray four-window if the full even-exponent component of the original eight-term condition is to vanish. This is a stronger, constant cancellation obligation than the additional period-3 obstruction from a=7 below.
+
 ## A concrete fixed-modulus eight-window obstruction: a=7
 
 For a=7 and k>=5, Theorem 2 applies. The second shell contributes exactly one point v=T-7. The first shell is the odd-root count on [4,T-4] for v^2 congruent to T^2 modulo 7. The two odd root classes modulo 14 and the resulting parities are:
