@@ -1,4 +1,4 @@
-name: Agent9 exact 2-adic square-ray layer decomposition
+name: Agent9 exact 2-adic square-ray layer decomposition (branch test)
 on:
   push:
     branches:
