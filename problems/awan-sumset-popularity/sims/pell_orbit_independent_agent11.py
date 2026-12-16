@@ -218,6 +218,7 @@ def check_inert_prime_pinning(limit=80):
             assert found_partition
         far_pairs = [(a, b) for a, b in pairs if a >= (h + 99)//100 and a + b > h]
         assert len(far_pairs) <= far_pair_capacity(inert_product, h)
+        assert len(far_pairs) <= far_pair_capacity_sqrt(prime_powers, h, gaussian_product)
     assert factor(384*40 + 7).get(11) == 2
     assert (1, 3) in by_level[(5, 40)] and len(by_level[(5, 40)]) == 1
     assert factor(384*1855 + 7).get(29) == 2
@@ -258,7 +259,7 @@ def far_pair_capacity(q, h):
     return total
 
 
-def far_pair_capacity_sqrt(prime_powers, h):
+def far_pair_capacity_sqrt(prime_powers, h, gaussian_product=1):
     lower_a = (h + 99)//100
     upper = 2*h + 5
     q_total = 1
@@ -273,7 +274,7 @@ def far_pair_capacity_sqrt(prime_powers, h):
                     if p == 5 or (mask >> i) & 1:
                         left *= q
                 right = q_total // left
-                if u % left == 0 and v % right == 0 and (v*v - 5) % left == 0 and (u*u - 5) % right == 0:
+                if u % left == 0 and v % right == 0 and (v*v - 5) % (gaussian_product*left) == 0 and (u*u - 5) % (gaussian_product*right) == 0:
                     count += 1
                     break
     return count
