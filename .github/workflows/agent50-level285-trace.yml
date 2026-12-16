@@ -5,6 +5,7 @@ on:
       - ci/agent50
     paths:
       - 'problems/overpartition-missing-integer-dyadic/sims/level285_modular_symbol_trace_agent50.sage'
+      - 'problems/overpartition-missing-integer-dyadic/sims/test_closed_support_agent50.py'
       - '.github/workflows/agent50-level285-trace.yml'
   workflow_dispatch:
 permissions:
@@ -15,6 +16,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Verify closed low-support coefficients and even-u convolution
+        run: python3 problems/overpartition-missing-integer-dyadic/sims/test_closed_support_agent50.py
       - name: Compute level-285 Hecke traces
         run: |
           docker run --rm -v "$PWD:/work" -w /work sagemath/sagemath:latest sage -python problems/overpartition-missing-integer-dyadic/sims/level285_modular_symbol_trace_agent50.sage
