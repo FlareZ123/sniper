@@ -223,7 +223,7 @@ S_d=\sum_{\substack{1\le u<2^d\\u\text{ odd}}}\tau(4^d-u^2),
 $
 where tau is the ordinary divisor-counting function. Every summand is even: for d=1 the argument is 3 modulo 8, and for d>=2 it is 7 modulo 8, so it cannot be a square.
 
-Proof. Write x=2^{k-d}u with u odd and 1<=u<2^{d+1}. If u<2^d, then x<T and the signed-cone inequalities reduce exactly to a|T^2-x^2 and 0<a<2x. Since
+Proof. Write x=2^{k-d}u with u odd and 1<=u<2^{d+1}. If u<2^d, then x<T and the signed-cone inequalities reduce exactly to a|T^2-x^2 and 0<a<2x: with y=2x-a and c=(T^2-x^2)/a>0, we have b=y+c, so y<2b is automatic. Since
 $
 T^2-x^2=2^{2(k-d)}(4^d-u^2),
 $
