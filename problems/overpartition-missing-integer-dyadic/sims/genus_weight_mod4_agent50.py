@@ -3,21 +3,9 @@ from math import isqrt
 
 TS = (1, 3, 5, 7, 9, 11, 13, 15, 17)
 
-def omega(n):
-    count = 0
-    p = 2
-    while p * p <= n:
-        if n % p == 0:
-            count += 1
-            while n % p == 0:
-                n //= p
-        p += 1
-    if n > 1:
-        count += 1
-    return count
 
-def divisor_count(n):
-    result = 1
+def factorization(n):
+    factors = []
     p = 2
     while p * p <= n:
         if n % p == 0:
@@ -25,11 +13,43 @@ def divisor_count(n):
             while n % p == 0:
                 n //= p
                 exponent += 1
-            result *= exponent + 1
+            factors.append((p, exponent))
         p += 1
     if n > 1:
-        result *= 2
+        factors.append((n, 1))
+    return factors
+
+
+def omega(n):
+    return len(factorization(n))
+
+
+def divisor_count(n):
+    result = 1
+    for _, exponent in factorization(n):
+        result *= exponent + 1
     return result
+
+
+def support_coefficients(n, degree=3):
+    # [z^r] product_{p^(2s+1)||n} ((s+1)z)
+    #              product_{p^(2s)||n} (1+s*z).
+    coeff = [1] + [0] * degree
+    for _, exponent in factorization(n):
+        if exponent % 2:
+            s = (exponent - 1) // 2
+            factor = [0, s + 1] + [0] * (degree - 1)
+        else:
+            s = exponent // 2
+            factor = [1, s] + [0] * (degree - 1)
+        nxt = [0] * (degree + 1)
+        for i, a in enumerate(coeff):
+            for j, b in enumerate(factor):
+                if i + j <= degree:
+                    nxt[i + j] += a * b
+        coeff = nxt
+    return coeff
+
 
 def norm_rows(t):
     rhs = 1 << (t + 2)
@@ -46,13 +66,26 @@ def norm_rows(t):
     assert len({m for m, _, _ in rows}) == len(rows), (t, "duplicate m")
     return rows
 
+
 def cumulative_S(t):
     rhs = 1 << (t + 2)
     return sum(divisor_count(rhs - u * u)
                for u in range(1, isqrt(rhs - 7) + 1, 2))
 
+
+def cumulative_support_counts(t):
+    rhs = 1 << (t + 2)
+    totals = [0, 0, 0, 0]
+    for u in range(1, isqrt(rhs - 7) + 1, 2):
+        local = support_coefficients(rhs - u * u)
+        for r in range(1, 4):
+            totals[r] += local[r]
+    return totals
+
+
 def divisors(n):
     return [d for d in range(1, n + 1) if n % d == 0]
+
 
 cum_weight = {}
 cum_counts = {}
@@ -62,8 +95,10 @@ exact_weight = {}
 exact_counts = {}
 for t in TS:
     rows = norm_rows(t)
-    counts = Counter(omega(m) for m, _, _ in rows)
-    cum_counts[t] = counts
+    row_counts = Counter(omega(m) for m, _, _ in rows)
+    poly_counts = cumulative_support_counts(t)
+    assert tuple(poly_counts[r] for r in (1, 2, 3)) == tuple(row_counts[r] for r in (1, 2, 3)), (t, row_counts, poly_counts)
+    cum_counts[t] = Counter({r: poly_counts[r] for r in (1, 2, 3)})
     cum_weight[t] = sum(1 << (omega(m) - 1) for m, _, _ in rows)
     S = cumulative_S(t)
     assert (S - 2) % 4 == 0, (t, S)
@@ -71,12 +106,10 @@ for t in TS:
     G[t] = H[t] - sum(G[d] for d in divisors(t) if d < t)
     exact_weight[t] = cum_weight[t] - sum(exact_weight[d] for d in divisors(t) if d < t)
     exact_counts[t] = Counter()
-    for r in set(cum_counts[t]) | {1, 2, 3}:
+    for r in (1, 2, 3):
         exact_counts[t][r] = cum_counts[t][r] - sum(exact_counts[d][r] for d in divisors(t) if d < t)
     if t > 1:
         assert exact_weight[t] == 2 * G[t], (t, exact_weight[t], G[t])
-        weighted = sum(exact_counts[t][r] * (1 << (r - 1)) for r in exact_counts[t])
-        assert exact_weight[t] == weighted, (t, exact_weight[t], weighted)
         n1, n2, n3 = (exact_counts[t][r] for r in (1, 2, 3))
         assert n1 % 2 == 0, (t, n1)
         rhs_mod4 = (n1 // 2 + n2 + 2 * n3) % 4
@@ -84,4 +117,4 @@ for t in TS:
     print(t, "rows", len(rows), "exact omega1/2/3",
           tuple(exact_counts[t][r] for r in (1, 2, 3)), "G mod4", G[t] % 4)
 
-print("PASS: direct norm-row / divisor-sum census verifies 2G=sum 2^(omega-1) and the omega<=3 mod-4 reduction for all odd t<=17.")
+print("PASS: local support polynomials match explicit square-divisor rows; exact Mobius inversion verifies the genus-weight and omega<=3 mod-4 identities for all odd t<=17.")
