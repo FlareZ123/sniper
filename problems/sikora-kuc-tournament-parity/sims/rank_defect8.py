@@ -87,6 +87,49 @@ def check_fixed_target_gap_obstruction(limit=10000):
                 assert (((n + 2) * (n + 1) // 2 - (n + 2) * target_parity) & 1) == 1
 
 
+def check_sparse_row_rank(columns, n_rows, max_row_degree):
+    row_degrees = [0] * n_rows
+    for col in columns:
+        assert col != 0
+        for row in range(n_rows):
+            row_degrees[row] += (col >> row) & 1
+    assert max(row_degrees, default=0) <= max_row_degree
+    rank = rank_gf2(columns, n_rows)
+    assert rank * max_row_degree >= len(columns), (columns, n_rows, max_row_degree, rank)
+    return rank
+
+
+def exhaustive_sparse_matrices():
+    checked = 0
+    for n_rows in range(1, 4):
+        for n_cols in range(1, 5):
+            for packed in range((1 << n_rows) ** n_cols):
+                x = packed
+                columns = []
+                for _ in range(n_cols):
+                    columns.append(x % (1 << n_rows))
+                    x //= (1 << n_rows)
+                if any(c == 0 for c in columns):
+                    continue
+                for cutoff in range(1, n_cols + 1):
+                    if max((sum((c >> row) & 1 for c in columns) for row in range(n_rows)), default=0) <= cutoff:
+                        check_sparse_row_rank(columns, n_rows, cutoff)
+                        checked += 1
+    return checked
+
+
+def random_sparse_matrices(trials, seed):
+    rng = random.Random(seed)
+    for _ in range(trials):
+        n_rows = rng.randrange(2, 20)
+        n_cols = rng.randrange(1, 40)
+        cutoff = rng.randrange(1, n_cols + 1)
+        columns = [rng.randrange(1, 1 << n_rows) for _ in range(n_cols)]
+        row_degrees = [sum((c >> row) & 1 for c in columns) for row in range(n_rows)]
+        if max(row_degrees) <= cutoff:
+            check_sparse_row_rank(columns, n_rows, cutoff)
+
+
 def main():
     total = tight = 0
     for n in range(1, 5):
@@ -99,7 +142,9 @@ def main():
     for n in range(1, 65):
         check_incremental_proof_cases(n)
     check_fixed_target_gap_obstruction()
-    print(f"PASS: exhaustive={total}, tight={tight}, random=40000, induction-cases=87360, private-incidence bridge checked, fixed-target gap obstruction checked")
+    sparse_count = exhaustive_sparse_matrices()
+    random_sparse_matrices(20000, 0xD1A8)
+    print(f"PASS: exhaustive={total}, tight={tight}, random=40000, induction-cases=87360, private-incidence bridge checked, fixed-target gap obstruction checked, sparse-matrix exhaustive={sparse_count}, random=20000")
 
 
 if __name__ == "__main__":
