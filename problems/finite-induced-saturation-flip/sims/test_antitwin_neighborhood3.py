@@ -110,6 +110,10 @@ def main() -> None:
     check_oa_complement_local(11, [(1, 0), (0, 1), (1, 1), (1, 2)])
     print("PASS: OA(121,4,11,2) complement local graph")
 
+    check_oa_complement_local(13, [(1, 0), (0, 1), (1, 1), (1, 2), (1, 3)])
+
+    check_oa_complement_local(17, [(1, 0), (0, 1), (1, 1), (1, 2), (1, 3), (1, 4)])
+
 
 if __name__ == "__main__":
     main()
