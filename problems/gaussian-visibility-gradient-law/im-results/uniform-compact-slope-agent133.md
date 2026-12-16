@@ -7,31 +7,31 @@
 ## Setup and statement
 
 Use Agent 5's full-rank ergodic lift. Let (g_0,ldots,g_{n-1}) be independent copies of the centered stationary smooth Gaussian process with covariance
-[
+\[
 r(t)=3\frac{\sin t}{t},\qquad r(0)=3.
-]
+\]
 For (L>0), (D=(0,L)\times(0,1)^{n-1}), and
-[
+\[
 H_\lambda(x)=\lambda^{-1}g_0(\lambda x_1)+\sum_{j=1}^{n-1}g_j(x_{j+1}),
-]
+\]
 the gradient at the origin has law (N(0,I_n)), independently of \(\lambda\). Write (Q_\lambda^{(n)}(m)) for the graph-area fraction visible in direction
-[
+\[
 \omega_m=(e_1,m)/\sqrt{1+m^2}.
-]
+\]
 Fix any compact slope interval (0<m_0<m_1<\infty).
 
 **Theorem.** There is an explicit constant (q_*(m_0,m_1)>0), given below, such that
-[
+\[
 \limsup_{\lambda\to\infty}\sup_{m\in[m_0,m_1]}
 \mathbb E Q_\lambda^{(n)}(m)
 \le 1-\frac{q_*(m_0,m_1)}{m_n}<1.
-]
+\]
 In fact, on one probability-one event, the following bound holds for every slope in the interval:
-[
+\[
 \forall m\in[m_0,m_1],\qquad
 \liminf_{\lambda\to\infty}(1-Q_\lambda^{(n)}(m))
 \ge \frac{q_*}{D_\perp}.
-]
+\]
 where \(D_\perp\) is the same finite positive random denominator integral as in Agent 5's accepted fibre-area proof. Its expectation is exactly \(m_n:=\mathbb E\sqrt{1+\chi_n^2}<\sqrt{n+1}\), since the transverse derivative coordinates are independent standard Gaussians and square root is strictly concave.
 
 This is a high-frequency, compact-slope statement. It does **not** assert simultaneous low-frequency full visibility for every slope in the interval: if (g_0'(0)\in[m_0,m_1]), the low-frequency derivative-sign argument does not give that conclusion.
@@ -90,32 +90,32 @@ whose unique positive root is the displayed value.
 ## Uniform ergodic area estimate
 
 For (t\in\mathbb R), let
-[
+\[
 E(t)=\{g_0(t+1)-g_0(t)>m_1, 
 g_0(t+2)-g_0(t)<2m_0}.
-]
+\]
 This is a stationary measurable factor of the mixing translation flow of (g_0). Its probability (p_*\) is at least (q_*), by the cube event above. Continuous-time Birkhoff gives
-[
+\[
 \frac1T\operatorname{Leb}\{t\in[0,T-2]:E(t)\}
 \longrightarrow p_*\ge q_*
 \quad\text{a.s.}
-]
+\]
 If (E(t)) occurs, then for every (m\in[m_0,m_1]), the function
-[
+\[
 s\longmapsto g_0(t+s)-g_0(t)-ms
-]
+\]
 is positive at (s=1) and negative at (s=2). Continuity supplies a zero at some (s\in(1,2)). With (T=\lambda L) and (t\le T-2), this witness lies inside the finite rescaled (x_1)-fibre. The transverse summands cancel along the direction (\omega_m). Therefore the same base-point set is invisible for every slope in the interval.
 
 The denominator is independent of (m). With
-[
+\[
 c(x')=\sum_{j=1}^{n-1}g_j'(x_{j+1})^2,qquad
 A_T(c)=\frac1T\int_0^T\sqrt{1+g_0'(t)^2+c}\,dt,
-]
+\]
 the rational-parameter Birkhoff intersection and the common (1/2)-Lipschitz bound in (c) imply uniform convergence on compact (c)-intervals, exactly as in Agent 5's manuscript. Thus
-[
+\[
 D_\perp=\int_{(0,1)^{n-1}}
 \mathbb E_{Z\sim N(0,1)}\sqrt{1+Z^2+c(x')},dx'
-]
+\]
 is the samplewise limiting denominator integral, finite and at least one. The common invisible fibres yield the same slope-independent finite-\(T\) loss bound. For each \(T=\lambda L\), put
 \\]
 R_T=\frac{\operatorname{Leb}\{t\in[0,T-2]:E(t)\}/T}
