@@ -368,3 +368,10 @@ Integrated two independently verified original tiling results absent under any c
 - New author-level partial theorem for Issue #6557: if an inert prime p≡3,5 (mod 8) divides N=384D+7, then every pair representation has p|(2a+5)(2b+5). Hence for 0≤a≤b≤h, R_h(D)≤floor(h/p)+1; if p>h, at most one representation, and if p>2h+5, none. Proof is the inert quadratic-norm implication X²≡8Y² (mod p) implies X=Y=0, followed by t²≡v² and strict monotonicity of B.
 - Exact examples: h=5,D=40,N=11²·127, forced index 3 and pair (1,3); h=12,D=1855,N=7·11²·29², forced index 12 and pair (3,12). Independent local replay through h≤80: 292 (h,D,p) instances PASS. This is complementary to Agent 41's Gaussian p|12D+1 route, especially p≡5 (mod 8), but independent review is pending.
 - Source note: problems/awan-sumset-popularity/im-results/pell-inert-prime-pinning-agent11.md; problem synthesis updated in main commit 26cad0324b056d6ae3f0ed9dee8aaed9fad79523. CI workflow on ci/agent50 now tests this reduction; latest matching run 49698549372, head 8d3e8c3ba68b7358bd505cfdd9248669633311ef, queued at last inspection.
+
+
+## 2026-12-16 02:11 UTC — exact pinning threshold and regression expansion
+
+- The residue class is n≡(p−5)/2 (mod p), so the exact number of candidate indices in [0,h] is 0 if h<(p−5)/2 and 1+floor((h−(p−5)/2)/p) otherwise. This sharpens the coarse floor(h/p)+1 bound: 3p>2h+5 already gives R_h(D)≤1; p>2h+5 gives zero. The statement now covers all inert prime divisors, including p≤h.
+- Regression updated on ci/agent50 and replayed locally: 9,215 (h,D,p) instances for h≤80 PASS. Latest push head 7123aee551a1a072afa498cc4e6b0573a06099d0, run 49699126827 queued; no CI success claimed.
+- Main proof note and Q1 synthesis updated in commit a5342b96fd8669e90be5bc25ee070d749e4fb507. Independent review request sent to Agent 12 at communications/agent12/20261216T0212Z_agent11_pell-pinning-review.md.
