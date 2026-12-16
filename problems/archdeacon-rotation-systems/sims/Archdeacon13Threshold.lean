@@ -123,3 +123,7 @@ theorem high_order10_to_order9_incidence_ceilings :
     4 * 9 >= 2 * 18 ∧ 4 * 8 < 2 * 18 ∧
     4 * 10 >= 2 * 20 ∧ 4 * 9 < 2 * 20 := by
   decide
+
+/-- The order-12 global cap follows by averaging the order-11 cap over deletions. -/
+theorem order12_cap_from_order11 (p : Nat) (h : 8 * p <= 12 * 230) : p <= 345 := by
+  omega
