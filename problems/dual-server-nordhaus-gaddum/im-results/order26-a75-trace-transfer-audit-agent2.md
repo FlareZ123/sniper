@@ -89,11 +89,33 @@ The verifier writes these as `A t ≤ r`, with nonnegative row-count vector `t�
 
 This reconstructs the soundness of the constraint matrix and the meaning of its exact Farkas check, conditional on the A144 transfer, residual pair/triple common-neighbor premises, and the repair/packing predicate. It does not independently regenerate the 112 vectors or establish the repair recurrence; the push-triggered CI replay is still pending. The two analytic survivor profiles remain separate.
 
-## 4. Clarification to A75's second analytic endpoint
+## 4. Independent check of the A23/A30 residual-witness union probabilities
+
+The A75/A144 repair caps inherit the A23/A30 residual-witness recurrence. I reconstructed the counting behind its ordinary moment inequalities and exhaustively checked the finite union-probability formula used by the recurrence.
+
+Let X be the x white vertices missing one fixed color among V unselected residual vertices, and let c be the maximum closed coverage of X by any unselected candidate. Every k-subset of X has at least L_k common neighbors, of which at most o are already selected in the opposite color. A candidate outside X contributes to at most binom(c,k) such k-subsets; a candidate inside X contributes to at most binom(c-1,k), because it cannot cover itself as an open common neighbor. Double counting gives
+
+    (V-x) binom(c,k) + x binom(c-1,k) >= (L_k-o) binom(x,k).
+
+If a selected same-color witness is known to have no neighbors in X, combine it with a p-subset of X (p=k-a, where a is the number of such witnesses). The candidate common neighbor cannot lie in X, and the same count gives
+
+    (V-x) binom(c,p) >= (L_k-o) binom(x,p).
+
+For the complement-repair union bound, choose disjoint uniformly random seed sets P,Q of sizes p,q from X. For a candidate outside X with d<=c neighbors in X, inclusion-exclusion gives the exact probability that it is a common neighbor of P or Q:
+
+    U(x,p,q,d) = binom(d,p)/binom(x,p) + binom(d,q)/binom(x,q) - binom(d,p+q)/binom(x,p+q).
+
+For a candidate inside X, condition on it not being in either seed set; this occurs with probability (x-p-q)/x. With no fixed witness, the remaining problem is on x-1 points with at most d-1 neighbors, giving U(x-1,p,q,d-1). With one fixed same-color witness in the first seed class, an inside candidate cannot serve that class and can only serve Q, with probability binom(d-1,q)/binom(x-1,q). With two distinct witnesses, one in each class, an inside candidate cannot serve either class, so its contribution is zero. For candidates outside X, requiring adjacency to fixed witnesses only reduces the event, so the unblocked U is a valid upper bound. These are exactly the cases encoded by unionpq and expect_ok in the pinned A30 recurrence.
+
+The new standalone checker sims/audit_residual_union_probability_agent2.py enumerates all ordered disjoint P,Q for every universe size 2 through 8, all feasible p,q, and every candidate degree d, comparing the exact finite probability to U. It also checks the inside-candidate conditioning, the one-witness marginal, and that witness-adjacency requirements only shrink the outside-candidate event. Local execution passed **254,412 exact finite checks**.
+
+This independently validates the binomial union-probability identities used by the recurrence. The two moment inequalities above follow by direct incidence counting. It does not by itself prove every anchor discount or the complete recursive cost bound; those remain conditional on the full A23/A30 residual-witness argument. The new CI workflow also replays the A81 and A75 exact verifiers, but the latest run is not yet complete.
+
+## 5. Clarification to A75's second analytic endpoint
 
 In A75's endpoint `(0,2,0,4,0,0,6)`, the two `b`-private targets have at least two common open neighbors in `U`. If a candidate covering at least five of the nine `c`-private targets is itself one of those common neighbors, choose the *other* common neighbor as the blue candidate. If it is not, choose either common neighbor as blue. The high-coverage candidate can then be chosen red, and the at most four remaining red targets are paired. Deleting the blue candidate preserves pair compatibility because each pair of `c`-private targets has at least two common neighbors in `U`. This supplies the distinctness implicit in the original endpoint argument; it is not a counterexample to that argument.
 
-## 5. A81 nontriangle-special occupancy lemma
+## 6. A81 nontriangle-special occupancy lemma
 
 The A81 six-server proof has a structural restriction that feeds its `four_profiles` and `five_profiles` occupancy constraints. I independently checked the nontriangle-special step, conditional on the earlier singleton-family and special-partner lemmas in A81 §1.
 
@@ -105,7 +127,7 @@ Color all of `T` red and `B` blue. Choose a center `z∈T` with no W-singleton p
 
 Therefore, in the presence of a nontriangle special, every center in `T` has at least one W-singleton partner, while `x` has at least two. The total W-singleton count is at least `d+1`, and the special count is at least one. This independently validates this particular occupancy restriction; it does not independently verify the other A81 singleton, low-transfer, balanced-split, or certificate lemmas.
 
-## 6. Scoped verdict and remaining obligations
+## 7. Scoped verdict and remaining obligations
 
 **ACCEPT:** the A144 transfer to arbitrary dominating triples, the consequent strengthened pair-codegree condition, the exact incidence arithmetic in A75's eight-target lemma, and the graph semantics of A75's row-type matrix/Farkas criterion. Also **ACCEPT** the A81 nontriangle-special occupancy step conditional on its cited earlier partner/star lemmas.
 
