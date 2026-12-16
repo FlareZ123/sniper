@@ -32,6 +32,24 @@ Suppose a residual pair has a common neighbor in `E` and exactly three common ne
 
 Likewise, if a minimum-codegree pair has exactly three common neighbors, its common-neighbor triple dominates `R`. If it met `E`, the transfer would finish the coloring; hence that triple must lie wholly in `W`. This validates `C ⊂ W` in the `(8,3,11)` tail.
 
+### Six- and seven-target packing observations used by A75
+
+The profile predicate `solves_c` also uses the A144 six-target observation (at most five full targets) and seven-target observation (at most three full targets). I independently checked both combinatorial arguments.
+
+**Six targets, at most five full.**
+- With at most three full targets, match each full target to a distinct partial target, then pair the remaining partial targets. Every pair involving a partial target is compatible.
+- With four full and two partial targets, two full targets are compatible because four pairwise-incompatible full candidate sets would be disjoint sets of size at least six in a 20-set. Pair those two, then match the other two full targets to the two partial targets.
+- With five full and one partial target, consider the compatibility graph on the five full targets. Two disjoint edges give two pair covers; pair the remaining full target with the partial one. Otherwise all edges pairwise intersect, so the graph is a star or a triangle plus isolated vertices. A star (including fewer than two edges) gives four pairwise-incompatible full targets, impossible. In the triangle case the two isolated full candidate sets are disjoint from each other and from the triangle's three candidate sets. They reserve at least 12 of the 20 candidates, leaving at most eight for the triangle. The three triangle targets have at least 18 candidate incidences, so some remaining candidate covers all three. Pair one isolated full with the partial target and select the other isolated target itself. Three selections suffice.
+
+**Seven targets, at most three full.**
+- With at most two full, there are at least 47 candidate incidences, exceeding 40, so some candidate covers at least three. The four remaining targets have at most two full and can be paired.
+- With three full and a compatible full pair, the at least 46 incidences again give a candidate covering at least three. If it covers a full target, at most two full remain and the other four can be paired. If it covers only partial targets, pair the compatible full pair and pair the remaining full target with the remaining partial target.
+- If the three full targets are pairwise incompatible, their candidate sets are disjoint; their union J has size at least 18. The four partial targets have at least 28 incidences. If every candidate in J covered at most one partial, the total partial incidences would be at most |J|+4(20-|J|)≤26. Hence a candidate in J covers a full target and at least two partial targets. The two remaining full targets can each be paired with one of the two remaining partial targets.
+
+**Subprofile padding in `solves_c`.** The A75 profile has 12 exterior targets and, after the recoloring filter, at most six full targets. If a recursive residual profile has n≤6 targets and f≤5 full targets, then among the 12-n already-covered targets there are at least (12-n)-(6-f)=6-n+f≥6-n partial targets. Add 6-n such covered partial targets and apply the six-target observation. Any candidate used only to cover a dummy target can be dropped, so this still covers the residual targets in at most three new selections. If n≤7 and f≤3, the same count supplies 7-n covered partial targets whenever n<7 and f≥1; if f=0 then n≤6 and the six-target observation applies. Thus the `n≤6,f≤5` and `n≤7,f≤3` base cases in `solves_c` are justified without assuming that dummy targets are new graph vertices.
+
+These observations are sufficient cover predicates, not necessary characterizations. Their use to discard candidate rows is therefore sound: any actual candidate whose residual target profile satisfies one of them would already complete the required cover.
+
 ## 2. Exact arithmetic in A75's eight-target lemma
 
 After one blue candidate is removed, each of the at most eight red-deficient singleton-trace targets has at least seven remaining closed candidates. Every pair of these targets is compatible: they share exactly one neighbor in `C`, have at least three common open neighbors in `R`, and therefore have at least two common open neighbors in `U`; deleting one blue candidate leaves at least one.
