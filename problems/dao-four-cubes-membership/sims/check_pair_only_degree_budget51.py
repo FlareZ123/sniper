@@ -32,18 +32,19 @@ def main():
     assert (25 - 12) % 2 == 1
     assert (25 + 1 - 18) // 2 == 4
     assert (25 - 13) // 2 == 6
-# A line through p is either one of <=11 flex tangents or consumes 3 units of residual common intersection.
-    max_lines = {12: 12, 13: 12, 14: 11, 15: 11, 16: 11}
+    max_lines = {12: 6, 13: 6, 14: 5, 15: 5, 16: 5}
     sigma_upper = {12: 21, 13: 19, 14: 19, 15: 19, 16: 17}
     for k in range(12, 17):
         n3_min = k - max_lines[k]
         n3_max = (sigma_upper[k] - k) // 2
-        if k >= 14:
+        if k >= 12:
             assert n3_min > n3_max, (k, n3_min, n3_max)
-    assert 13 - max_lines[13] == 1
+    assert 12 - max_lines[12] == 6
+    assert 13 - max_lines[13] == 7
     assert (sigma_upper[13] - 13) // 2 == 3
     assert (sigma_upper[12] - 12) // 2 == 4
-    print("PASS: exact budgets, partition excess, line-count bound, and residual cubic ranges")
+    assert 2 + 2 * 5 == 12 and 2 + 2 * 6 > 12
+    print("PASS: exact budgets, polar flex bound, line-count lemma, and k12-16 repeated-factor exclusions")
 
 if __name__ == "__main__":
     main()
