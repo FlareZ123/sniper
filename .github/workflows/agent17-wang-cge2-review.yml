@@ -1,0 +1,29 @@
+name: Agent17 Wang c>=2 envelope regression
+
+on:
+  push:
+    branches:
+      - ci/agent17-cge2
+    paths:
+      - ".github/workflows/agent17-wang-cge2-review.yml"
+      - "problems/homomorphism-p-rank-divisibility/sims/residual_cge2_envelope_agent19.py"
+
+permissions:
+  contents: read
+
+jobs:
+  exact-envelope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay exact Macaulay envelope
+        run: |
+          set -euo pipefail
+          python3 -u problems/homomorphism-p-rank-divisibility/sims/residual_cge2_envelope_agent19.py
