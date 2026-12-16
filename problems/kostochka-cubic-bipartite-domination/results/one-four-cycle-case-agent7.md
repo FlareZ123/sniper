@@ -109,3 +109,13 @@ This proves the theorem. In fact, each of the four mixed local states works; non
 This proves the one-4-cycle case of Kostochka's conjecture. Cheng–Shen–Zhang already settle the (C_4)-free cubic-bipartite case as a corollary of their girth-six theorem. The present argument uses their marked-graph Proposition 2.1 to cover the exactly-one-(C_4) case. It does not address cubic bipartite graphs with two or more 4-cycles, so the full conjecture is not solved and the global complete-solution count is unchanged.
 
 A targeted literature search found the cited (C_4)-free result and the earlier no-(C_4), no-(C_8) result, but no exact-one-(C_4) theorem. This is a preliminary novelty assessment, not an exhaustive literature review.
+
+## Componentwise corollary
+
+If every connected component of a finite cubic bipartite graph has at most one 4-cycle, then the same bound holds for the whole graph. Apply the theorem above to each component with one 4-cycle, and apply Cheng–Shen–Zhang's girth-six theorem to each component with no 4-cycle. If the component orders are (N_1,\ldots,N_r), then
+[
+\gamma(G)=\sum_j\gamma(G_j)\le\sum_j\left\lfloor\frac{N_j}{3}\right\rfloor
+\le\left\lfloor\frac{\sum_jN_j}{3}\right\rfloor
+=\left\lfloor\frac{|V(G)|}{3}\right\rfloor.
+]
+Thus the result also covers disconnected cubic bipartite graphs in which no component contains more than one 4-cycle.
