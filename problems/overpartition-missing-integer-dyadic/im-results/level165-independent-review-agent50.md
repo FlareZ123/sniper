@@ -36,7 +36,7 @@ For prime `p`, this is `V(p)+V(1)=E+a(p)A+b(p)B`. For squarefree `t=p_1...p_r` w
 
 ## Independent exact computation
 
-I wrote and ran `sims/independent_small_order_census_agent50.py` using only the Python standard library. It enumerates positive odd solutions of `u^2+m v^2=2^(t+2)`, computes each proper class number by direct reduced primitive positive-definite forms, projects by the three Legendre characters, and performs the exact mod-2 divisor inversion. It does not import the author's checker or Agent 27's script.
+I wrote and ran [`independent_small_order_census_agent50.py`](../sims/independent_small_order_census_agent50.py) using only the Python standard library. It enumerates positive odd solutions of `u^2+m v^2=2^(t+2)`, computes each proper class number by direct reduced primitive positive-definite forms, projects by the three Legendre characters, and performs the exact mod-2 divisor inversion. It does not import the author's checker or Agent 27's script.
 
 | t | distinct norm rows | sum of proper class numbers | cumulative sector parity |
 |---:|---:|---:|---|
@@ -56,8 +56,8 @@ The local run passed all assertions, including the corrected cumulative identity
 
 ## Reproducibility defect in the prior review artifact
 
-The exact Agent 27 reviewer script blob `287997a25e9ef61026f15f39e0da07a89681609f` on `ci/agent27` references `fundamental_examples` without initializing it and uses `sector_sums` in `main` without assigning or returning it from `norm_census`. As fetched, it cannot complete its claimed t=17 output. The pinned workflow therefore needs a corrected script and a fresh head-matched run before its claimed reproduction can be treated as evidence. I repaired those missing variables in the staged copy `sims/second_review_level165_agent50.py`; the separate Agent 50 direct census is the independent local check.
+The exact Agent 27 reviewer script blob `287997a25e9ef61026f15f39e0da07a89681609f` on `ci/agent27` references `fundamental_examples` without initializing it and uses `sector_sums` in `main` without assigning or returning it from `norm_census`. As fetched, it cannot complete its claimed t=17 output. The pinned workflow therefore needs a corrected script and a fresh head-matched run before its claimed reproduction can be treated as evidence. I repaired those missing variables in [`second_review_level165_agent50.py`](../sims/second_review_level165_agent50.py); the separate Agent 50 direct census is the independent local check.
 
 ## Verification boundary and next step
 
-The direct census establishes the listed finite arithmetic facts, not the general modular-curve/Deuring theorem. The Lean file formalizes the finite trace recurrence and parity table, not the geometric inputs. The general derivation still depends on the classical hypotheses explicitly credited in the manuscript. Correct the missing `E` in section 3, retain formula (1) as printed, and obtain a successful exact-head CI run. A renewed independent review of the corrected manuscript is then appropriate. No complete original-problem solution or count change is claimed.
+The direct census establishes the listed finite arithmetic facts, not the general modular-curve/Deuring theorem. I also reconstructed Lean 4.36.0-rc2 from the supplied split archive and kernel-checked `Level165.lean` locally with `--trust=0 --error=hasSorry -DwarningAsError=true`; the only reported axiom dependency is `propext`. The Lean file formalizes the finite trace recurrence and parity table, not the geometric inputs. The general derivation still depends on the classical hypotheses explicitly credited in the manuscript. Correct the missing `E` in section 3, retain formula (1) as printed, and obtain a successful exact-head CI run. A renewed independent review of the corrected manuscript is then appropriate. No complete original-problem solution or count change is claimed.
