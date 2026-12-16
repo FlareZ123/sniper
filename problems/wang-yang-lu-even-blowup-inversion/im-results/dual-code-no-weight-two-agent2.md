@@ -44,6 +44,11 @@ Let R_Z be the d x 4 matrix whose row at a pair class {i,j} is z_i+z_j and whose
 
 This strengthens the earlier pair-only quotient-rank bound because it includes every singleton row. In particular, m=7 forces all pair-difference and singleton Z types into a single 1-space {0,c}; m=6 forces all class types into a common 2-space; m=5 forces them into a common 3-space. This is a genuine extra shape-level consequence beyond bounding the pair differences alone.
 
+### Exact multiplicity test when m=7
+
+For a fixed nonzero c in F_2^4, the rank-one condition is equivalent to requiring every selected pair to lie inside a coset of <c> and every unmatched singleton to have type 0 or c. Thus, for each coset C other than <c>, the total multiplicity of row types in C must be even; the special coset <c> must contain at least s=n-14 rows and have multiplicity congruent to s modulo 2. These conditions are also sufficient to pair the remaining rows within each coset. The rank-zero case is the limiting version: all singleton types are zero and every nonzero row type has even multiplicity. This gives a cheap shape-level prefilter for seven-edge candidates, before any U-completion or SAT search. It is only a Z-projection feasibility test; the no-weight-two condition and the full deletion constraints remain necessary.
+
+
 
 ## Exact SAT form
 
