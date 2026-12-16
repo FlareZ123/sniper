@@ -151,3 +151,40 @@ theorem order14_cap_from_order13_deletions
 /-- C(14,4)-H(14)=1001-315=686: this is exactly Archdeacon's order-14 target. -/
 theorem order14_planar_cap_is_archdeacon_target : 1001 - 315 = 686 := by
   decide
+
+
+/-! Conditional next-stage route: if the sharp order-13 cap 490 is established,
+then order 14 has cap 686 by deletion averaging. The following cuts would make
+an exact two-parent search for a hypothetical order-15 counterexample (p>=925)
+complete, conditional on those caps and on the same gluing engine. -/
+/-- Strict two-parent inequalities for the proposed order-6 through order-15 chain. -/
+theorem order15_chain_two_parent_cuts :
+    4 + 5 * 3 < 2 * 10 ∧
+    12 + 6 * 9 < 3 * 24 ∧
+    26 + 7 * 23 < 4 * 47 ∧
+    52 + 8 * 46 < 5 * 85 ∧
+    90 + 9 * 84 < 6 * 142 ∧
+    150 + 10 * 141 < 7 * 223 ∧
+    230 + 11 * 222 < 8 * 335 ∧
+    345 + 12 * 334 < 9 * 484 ∧
+    490 + 13 * 483 < 10 * 678 ∧
+    686 + 14 * 677 < 11 * 925 := by
+  decide
+
+/-- Exact average-deletion ceilings for the proposed order-15 chain. -/
+theorem order15_chain_largest_parent_ceilings :
+    6 * 4 >= 2 * 10 ∧ 6 * 3 < 2 * 10 ∧
+    7 * 11 >= 3 * 24 ∧ 7 * 10 < 3 * 24 ∧
+    8 * 24 >= 4 * 47 ∧ 8 * 23 < 4 * 47 ∧
+    9 * 48 >= 5 * 85 ∧ 9 * 47 < 5 * 85 ∧
+    10 * 86 >= 6 * 142 ∧ 10 * 85 < 6 * 142 ∧
+    11 * 142 >= 7 * 223 ∧ 11 * 141 < 7 * 223 ∧
+    12 * 224 >= 8 * 335 ∧ 12 * 223 < 8 * 335 ∧
+    13 * 336 >= 9 * 484 ∧ 13 * 335 < 9 * 484 ∧
+    14 * 485 >= 10 * 678 ∧ 14 * 484 < 10 * 678 ∧
+    15 * 679 >= 11 * 925 ∧ 15 * 678 < 11 * 925 := by
+  decide
+
+/-- The order-15 counterexample threshold is one above the conjectured planar cap. -/
+theorem order15_planar_cap_is_924 : 1365 - 441 = 924 := by
+  decide
