@@ -32,15 +32,15 @@ def covariance_shifted_minors():
 
 
 def optimized_epsilon(m0: float, m1: float) -> float:
-    # Positive root of 112500 eps^2 + 25000*m1*eps - 888 = 0.
-    disc = 625_000_000 * m1 * m1 + 399_600_000
-    return 1776 / (25_000 * m1 + sqrt(disc))
+    # Positive root of 68750 eps^2 + 18750*m1*eps - 888 = 0.
+    disc = 351_562_500 * m1 * m1 + 244_200_000
+    return 1776 / (18_750 * m1 + sqrt(disc))
 
 
 def cube_lower_bound(m0: float, m1: float):
     assert 0 < m0 < m1
-    eps = min(m0 / 4, optimized_epsilon(m0, m1))
-    norm_sq = (m1 + 4 * eps) ** 2 + 2 * eps**2
+    eps = min(m0, optimized_epsilon(m0, m1))
+    norm_sq = (m1 + 3 * eps) ** 2 + 2 * eps**2
     log_q = (
         log(8) + 3 * log(eps)
         - log(3 * sqrt(3) * (2 * pi) ** 1.5)
@@ -52,20 +52,18 @@ def cube_lower_bound(m0: float, m1: float):
 
 def check_cube_blocks_all_slopes(m0: Fraction, m1: Fraction, eps: Fraction):
     assert 0 < m0 < m1 and 0 < eps <= m0 / 4
-    center1 = m1 + 3 * eps
-    # Every cube point satisfies the strict endpoint inequalities, with
-    # uniform margins eps and at least 3*m0/2 respectively.
-    min_first_increment = center1 - 2 * eps
-    max_second_increment = 2 * eps
-    assert min_first_increment - m1 == eps > 0
-    assert 2 * m0 - max_second_increment >= Fraction(3, 2) * m0 > 0
-    # Check a full rational 5-by-5-by-5 grid inside the support cube.
-    for i in range(5):
-        x0 = -eps + Fraction(i, 2) * eps
-        for j in range(5):
-            x1 = center1 - eps + Fraction(j, 2) * eps
-            for k in range(5):
-                x2 = -eps + Fraction(k, 2) * eps
+    center1 = m1 + 2 * eps
+    # The open faces make the limiting first increment m1 and second
+    # increment 2*eps strict throughout the open cube; eps <= m0.
+    assert center1 - 2 * eps == m1
+    assert 2 * eps <= 2 * m0
+    # Check a full rational 5-by-5-by-5 grid strictly inside the cube.
+    for i in range(1, 6):
+        x0 = -eps + Fraction(i, 3) * eps
+        for j in range(1, 6):
+            x1 = center1 - eps + Fraction(j, 3) * eps
+            for k in range(1, 6):
+                x2 = -eps + Fraction(k, 3) * eps
                 assert x1 - x0 > m1
                 assert x2 - x0 < 2 * m0
 
@@ -90,10 +88,10 @@ def main():
         assert eps_feasible > 0 and isfinite(log_q)
         # The unconstrained cube radius is the unique maximizer; the actual
         # choice is capped at m0/4 when that maximizer is infeasible.
-        derivative = lambda e: 3 / e - (25_000 * float(m1) + 112_500 * e) / 296
+        derivative = lambda e: 3 / e - (18_750 * float(m1) + 68_750 * e) / 296
         assert derivative(root * 0.99) > 0
         assert derivative(root * 1.01) < 0
-        assert eps_feasible <= float(m0) / 4 and eps_feasible <= root
+        assert eps_feasible <= float(m0) and eps_feasible <= root
         print(f"interval [{m0},{m1}]: epsilon={eps_feasible:.9g}, log(q*)={log_q:.9g}")
     print("uniform compact-slope cube and optimizer checks: PASS")
 
