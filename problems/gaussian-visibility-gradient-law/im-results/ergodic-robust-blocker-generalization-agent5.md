@@ -5,7 +5,7 @@
 
 ## Visibility functional and measurability
 
-For (D=(0,1)^n), set (H_\lambda(x)=\lambda^{-1}G(\lambda x)), (J_\lambda(x)=\sqrt{1+|\nabla H_\lambda(x)|^2}=J(\lambda x)), and
+For (D=B(0,1)), set (H_\lambda(x)=\lambda^{-1}G(\lambda x)), (J_\lambda(x)=\sqrt{1+|\nabla H_\lambda(x)|^2}=J(\lambda x)), and
 \[
 V_\lambda(v,m)=\{x\in D:\text{there is no }s>0\text{ with }x+sv\in D
 \text{ and }H_\lambda(x+sv)-H_\lambda(x)=sm\}.
@@ -33,7 +33,7 @@ Suppose that for every (v\ne0) and (m\in\mathbb R),
 \[
 p(v,m):=\Pr\big(G(v)-G(0)>m,\ G(2v)-G(0)<2m\big)>0.
 \]
-For (D=(0,1)^n), (H_\lambda(x)=\lambda^{-1}G(\lambda x)), and the graph-area visibility fraction (Q_\lambda(v,m)), the conclusion of the robust-blocker theorem holds: for every compact (K\Subset\{(v,m):v\ne0\}), there is a deterministic (c_K>0) and an event of probability one on which, for all sufficiently large \(\lambda\), simultaneously for all ((v,m)\in K),
+For (D=B(0,1)), (H_\lambda(x)=\lambda^{-1}G(\lambda x)),  and the graph-area visibility fraction (Q_\lambda(v,m)), the conclusion of the robust-blocker theorem holds: for every compact (K\Subset\{(v,m):v\ne0\}), there is a deterministic (c_K>0) and an event of probability one on which, for all sufficiently large \(\lambda\), simultaneously for all ((v,m)\in K),
 \[
 Q_\lambda(v,m)\le1-c_K/2.
 \]
@@ -58,20 +58,20 @@ Let (J(y)=\sqrt{1+|\nabla G(y)|^2}). Each
 \[
 F_i(\omega)=\mathbf1_{E_i(0)}J(0)
 \]
-is integrable and is a measurable factor of the original stationary action. Ergodicity of the original action therefore implies ergodicity of each factor. The multiparameter pointwise ergodic theorem for the measure-preserving (\mathbb R^n)-action gives, simultaneously for this finite family,
+is integrable and is a measurable factor of the original stationary action. Ergodicity of the original action therefore implies ergodicity of each factor. Wiener's pointwise ergodic theorem for the measure-preserving (\mathbb R^n)-action gives, simultaneously for this finite family,
 \[
-\lambda^{-n}\int_{(2r,\lambda-2r)^n}
+\frac{1}{|B(0,\lambda-2r)|}\int_{B(0,\lambda-2r)}
 \mathbf1_{E_i(y)}J(y)\,dy\longrightarrow
 q_i:=\mathbb E[\mathbf1_{E_i(0)}J(0)]>0,
 \]
 and
 \[
-\lambda^{-n}\int_{(0,\lambda)^n}J(y)\,dy
+\frac{1}{|B(0,\lambda)|}\int_{B(0,\lambda)}J(y)\,dy
 \longrightarrow M:=\mathbb E J(0)>0.
 \]
 The first family of averaging boxes is a fixed translate of ((0,\lambda-4r)^n); its volume divided by (\lambda^n) tends to one, so the same ergodic theorem applies directly for real (\lambda\). No finite-range independence and no integer-scale interpolation are needed.
 
-For (y\in(2r,\lambda-2r)^n), all points (y,y+v,y+2v) lie in ((0,\lambda)^n) for every (v) in (K_r). If the corresponding robust event (E_i(y)) occurs, then for every parameter in its neighborhood the ray function has opposite signs at (s=1/\lambda) and (s=2/\lambda). By continuity, the base point (x=y/\lambda) is invisible. The graph-area ratio is consequently bounded by one minus the corresponding blocked-area ratio. Taking the minimum of the finitely many positive limits (q_i/M) proves the common eventual bound on (K_r). Intersecting the probability-one events over (r\in\mathbb N) gives the simultaneous all-nonvertical-direction conclusion. A measurable finite random threshold for the finite family gives the uniform expectation corollary exactly as in the finite-range proof.
+For (y\in B(0,\lambda-2r)), all points (y,y+v,y+2v) lie in (B(0,\lambda)) for every (v) in (K_r), since (|v|\le r). If the corresponding robust event (E_i(y)) occurs, then for every parameter in its neighborhood the ray function has opposite signs at (s=1/\lambda) and (s=2/\lambda). By continuity, the base point (x=y/\lambda) is invisible. The graph-area ratio is consequently bounded by one minus the corresponding blocked-area ratio. Taking the minimum of the finitely many positive limits (q_i/M) proves the common eventual bound on (K_r). Intersecting the probability-one events over (r\in\mathbb N) gives the simultaneous all-nonvertical-direction conclusion. A measurable finite random threshold for the finite family gives the uniform expectation corollary exactly as in the finite-range proof.
 
 ## Exact Gaussian increment nondegeneracy criterion
 
