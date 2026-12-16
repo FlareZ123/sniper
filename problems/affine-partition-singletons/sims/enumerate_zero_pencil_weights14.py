@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Enumerate local aggregate zero-pencil weight partitions and global bounds."""
+
+from math import floor
+
+
+def partitions(total: int, max_part: int, min_parts: int = 3) -> list[tuple[int, ...]]:
+    out: list[tuple[int, ...]] = []
+
+    def visit(remaining: int, ceiling: int, prefix: tuple[int, ...]) -> None:
+        if remaining == 0:
+            if len(prefix) >= min_parts:
+                out.append(prefix)
+            return
+        for part in range(min(ceiling, remaining), 0, -1):
+            visit(remaining - part, part, prefix + (part,))
+
+    visit(total, max_part, ())
+    return out
+
+
+def main() -> None:
+    r12 = partitions(12, 5)
+    r11 = [p for p in partitions(12, 6) if p != (1,) * 12]
+    assert len(r12) == 47
+    assert len(r11) == 56
+    assert len(set(r12) & set(r11)) == 46
+    assert len(set(r12) | set(r11)) == 57
+    assert all(3 <= len(p) <= 12 and max(p) <= 5 for p in r12)
+    assert all(3 <= len(p) <= 11 and max(p) <= 6 for p in r11)
+    assert all(any(x >= 2 for x in p) for p in r11)
+
+    p2_r12 = {p.count(2) for p in r12}
+    p2_r11 = {p.count(2) for p in r11}
+    assert p2_r12 == set(range(7))
+    assert p2_r11 == set(range(7))
+    witnesses = {
+        0: (4, 4, 4),
+        1: (5, 5, 2),
+        2: (4, 4, 2, 2),
+        3: (6, 2, 2, 2),
+        4: (4, 2, 2, 2, 2),
+        5: (2, 2, 2, 2, 2, 1, 1),
+        6: (2, 2, 2, 2, 2, 2),
+    }
+    for p2, witness in witnesses.items():
+        assert witness in r11 or witness in r12
+        assert witness.count(2) == p2
+
+    # At t=j>=1, 18 weights lie in [0,6] and sum to 12+17j.
+    p2_upper = {
+        t: min((12 + 17 * t) // 2, (108 - (12 + 17 * t)) // 4)
+        for t in range(1, 6)
+    }
+    assert p2_upper == {1: 14, 2: 15, 3: 11, 4: 7, 5: 2}
+
+    # Double-bearing normals have disjoint zero-point sets, at least 12-e
+    # zero points each, and each contributes >=2 to S<=106-8e.
+    double_normal_bounds = []
+    for e in range(9):
+        zero_points = 295 - 18 * e
+        line_zero_min = 12 - e
+        by_disjoint_zero_sets = zero_points // line_zero_min
+        by_collision_mass = (106 - 8 * e) // 2
+        double_normal_bounds.append(min(by_disjoint_zero_sets, by_collision_mass))
+    assert double_normal_bounds == [24, 25, 25, 26, 27, 29, 29, 25, 21]
+
+    print(f"PASS: r12={len(r12)} partitions, r11={len(r11)} partitions, union=57")
+    print("PASS: zero-pencil p2 range 0..6; t=1..5 upper bounds", p2_upper)
+    print("PASS: double-bearing normal bounds for e=0..8:", double_normal_bounds)
+
+
+if __name__ == "__main__":
+    main()
