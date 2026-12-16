@@ -118,4 +118,4 @@ Numerically (L_0\approx0.00915627473907). The single-event ergodic area argument
 \le1-\frac{L_0}{\sqrt2}
 \approx0.993525536042<1.
 \]
-At low frequency the same derivative-sign argument gives (\mathbb E Q_\lambda(1,1)\to1). This is an explicit counterexample with an everywhere-positive spectral density and no finite-range dependence; the finite-range construction remains useful for its sharper rational quantitative bound.
+At low frequency the same derivative-sign argument gives (\mathbb E Q_\lambda(1,1)\to1). Since the high-frequency limsup is strictly below one, there exist finite 0<lambda_s<lambda_f with E[Q_{lambda_s}(1,1)]>E[Q_{lambda_f}(1,1)], although both fields have exactly the same N(0,1) derivative law. This is an explicit counterexample with an everywhere-positive spectral density and no finite-range dependence; the finite-range construction remains useful for its sharper rational quantitative bound.
