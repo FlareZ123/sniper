@@ -5,6 +5,7 @@ on:
       - ci/agent8
     paths:
       - 'problems/ripa-cubic-covering-trail/sims/audit_external_witnesses.py'
+      - 'problems/ripa-cubic-covering-trail/sims/audit_transition_graph.cpp'
       - '.github/workflows/agent8-ripa-external-witness-audit.yml'
 permissions:
   contents: read
@@ -17,3 +18,7 @@ jobs:
         run: python3 -m py_compile problems/ripa-cubic-covering-trail/sims/audit_external_witnesses.py
       - name: Verify published witnesses with exact arithmetic
         run: python3 problems/ripa-cubic-covering-trail/sims/audit_external_witnesses.py
+      - name: Compile independent exact transition audit
+        run: g++ -O3 -std=c++17 -Wall -Wextra problems/ripa-cubic-covering-trail/sims/audit_transition_graph.cpp -o /tmp/audit_transition_graph
+      - name: Reconstruct the 54,624 admissible directed transitions
+        run: /tmp/audit_transition_graph
