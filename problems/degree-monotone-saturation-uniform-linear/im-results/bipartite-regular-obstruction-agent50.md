@@ -19,6 +19,16 @@ If H is endpoint-saturated on n vertices, then
 
 This is a necessary condition for every endpoint-saturated graph, with no regularity or connectivity assumption.
 
+### Extremal independence case
+
+If \(\alpha(H)=\lfloor n/2\rfloor+1\), then:
+- for even n=2m, the complement T of a maximum independent set S (|S|=m+1, |T|=m−1) is a clique and is complete to S. Hence every vertex of T is universal;
+- for odd n=2m+1, T has size m and must be a clique.
+
+For even n, if t,t'∈T were nonadjacent, H−t would still contain the independent set S of size m+1, exceeding the independence number m of a Hamilton path on 2m−1 vertices. Thus T is a clique. If s∈S and t∈T were nonadjacent, H−s would have to contain a Hamilton path ending at t. But S\{s} is an independent set of size m, maximum in P_(2m−1); the unique maximum independent set of that path consists of its odd positions, so both path endpoints lie in S\{s}, a contradiction. Thus every t∈T is universal. For odd n, any nonedge t,t'∈T would leave the independent set S of size m+1 in H−t, a graph with 2m vertices whose Hamilton paths have independence number m; hence T is a clique.
+
+**Bounded-degree corollary.** If H is endpoint-saturated with maximum degree Δ and n≥2Δ+5, then \(\alpha(H)\le\lfloor n/2\rfloor\) and \(\tau(H)\ge\lceil n/2\rceil\). Otherwise the extremal case above forces either a universal vertex (even n) or a clique of size (n−1)/2 (odd n), contradicting the degree bound.
+
 ## Theorem 2 — bipartite endpoint-saturated graphs have order at most four
 
 If H is bipartite and endpoint-saturated, then \(|V(H)|\le4\). The bound is sharp: the star \(K_{1,3}\) is endpoint-saturated.
