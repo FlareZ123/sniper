@@ -15,7 +15,7 @@ Define the inert norm products
 P=\prod_{r\equiv3\ (4)}r^{v_r(m)/2},\qquad
 Q=\prod_{p\equiv3,5\ (8)}p^{v_p(N)/2}.
 \]
-If any displayed inert valuation is odd, or if any prime \(r\mid P\) has \((5/r)=-1\), then \(R_h(D)=0\). For a represented level, the \(p=5\) factor of \(Q\), if present, is exactly 5. Set \(c=5\) if \(5\mid Q\), and \(c=1\) otherwise; put \(Q'=Q/c\), \(k=\omega(Q')\), and let \(\sigma_{-1}(Q')=\sum_{d\mid Q'}1/d\).
+If any displayed inert valuation is odd, or if any prime \(r\mid P\) has \((5/r)=-1\), then \(R_h(D)=0\). For a represented level, the \(p=5\) factor of \(Q\), if present, is exactly 5. Set \(c=5\) if \(5\mid Q\), and \(c=1\) otherwise; put \(Q'=Q/c\), \(k=\omega(Q')\), and let \(s(Q')=\prod_{p\mid Q'}(1+1/q_p)\), where \(q_p=p^{v_p(N)/2}\) is the complete prime-power block in \(Q'\).
 
 Then
 \[
@@ -32,12 +32,12 @@ In particular, expanding the floors gives the simpler (weaker) bound
 \[
 R_h(D)\le4^{\omega(P)}
 \left[
-2^k+\frac WP\left(1+\frac1c\right)\sigma_{-1}(Q')
+2^k+\frac{2W}{cP}s(Q')
 +\left(\frac WP\right)^2\frac{2^k}{cQ}
 \right].
 \tag{2}
 \]
-The exact bound (1) is an inexpensive arithmetic alternative to enumerating the admissible triangle of pairs. It may be combined with the independently established Pell/conjugate-ideal bound \(R(D)\le P_2(N)/2\) by taking the minimum.
+Here and below, the sum in (1) is over the subset-products of the complete prime-power blocks of \(Q'\), including 1 and \(Q'\). The exact bound (1) is an inexpensive arithmetic alternative to enumerating the admissible triangle of pairs. It may be combined with the independently established Pell/conjugate-ideal bound \(R(D)\le P_2(N)/2\) by taking the minimum.
 
 ## Proof
 
@@ -60,7 +60,7 @@ Q\mid UV.
 \]
 For every prime-power factor \(q_p=p^{v_p(N)/2}\mid Q\) with \(p\ne5\), exactly one of \(U,V\) is divisible by \(q_p\), and the other satisfies \(x^2\equiv5\pmod{q_p}\). The exceptional factor 5 divides both \(U,V\). Also \(P,Q\) are coprime: \(N=32m-25\), so any common prime divisor of \(m,N\) divides 25, whereas 5 is not a factor of \(P\).
 
-Fix an assignment of each prime-power factor of \(Q'\) to one of \(U,V\), and write \(A\mid Q'\) for the product assigned to \(U\). Then
+Fix an assignment of each prime-power factor of \(Q'\) to one of \(U,V\), and write \(A\) for the product of the complete prime-power blocks assigned to \(U\); thus \(A\) ranges over the \(2^k\) subset-products, not arbitrary divisors. Then
 \[
 PcA\mid U,\qquad Pc(Q'/A)\mid V,
 \]
@@ -70,11 +70,10 @@ while (3) supplies at most \(2^{\omega(P)}\) compatible residue classes for each
 \left(1+\left\lfloor\frac{W}{PcA}\right\rfloor\right)
 \left(1+\left\lfloor\frac{W}{Pc(Q'/A)}\right\rfloor\right).
 \]
-Summing over all \(A\mid Q'\) proves (1). Dropping floors and expanding, using
+Summing over all \(A\mid Q'\) proves (1). Dropping floors and expanding, using the complement involution on subset-products and
 \[
-\sum_{A\mid Q'}\left(\frac1{cA}+\frac1{c(Q'/A)}\right)
-=\left(1+\frac1c\right)\sigma_{-1}(Q'),\quad
-\sum_{A\mid Q'}\frac1{c^2Q'}=\frac{2^k}{cQ},
+\sum_A\frac1A=\sum_A\frac1{Q'/A}=s(Q'),\qquad
+\sum_A\frac1{c^2Q'}=\frac{2^k}{cQ}.
 \]
 gives (2).
 
