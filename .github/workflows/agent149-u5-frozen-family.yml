@@ -9,6 +9,7 @@ on:
       - problems/u5-free-acyclic-token-sliding/sims/transitive_sum_frozen_family_agent149.py
       - problems/u5-free-acyclic-token-sliding/sims/ts3_one_child_exhaustive_agent149.py
       - problems/u5-free-acyclic-token-sliding/sims/ts3_prime_host_exhaustive_agent149.cpp
+      - problems/u5-free-acyclic-token-sliding/sims/ts3_prime_host_order8_agent149.cpp
 
 permissions:
   contents: read
@@ -32,3 +33,7 @@ jobs:
         run: |
           g++ -O3 -std=c++17 problems/u5-free-acyclic-token-sliding/sims/ts3_prime_host_exhaustive_agent149.cpp -o /tmp/ts3-prime-hosts
           /tmp/ts3-prime-hosts
+      - name: Exhaust prime U5-free order-eight hosts via prime order-seven deletions
+        run: |
+          g++ -O3 -std=c++17 problems/u5-free-acyclic-token-sliding/sims/ts3_prime_host_order8_agent149.cpp -o /tmp/ts3-prime-hosts-eight
+          /tmp/ts3-prime-hosts-eight
