@@ -178,3 +178,24 @@ For the pattern in Section 2, take (U=\bigsqcup_i F_i(B,f)), so (mu(U)=Q). The b
 
 
 **Essential aggregation caveat.** The factor (e^{-\rho Q}) is per fixed pattern ((B,f)). It does **not** by itself prove that the union of all patterns with (Q_f\ge cK) has weighted mass (O(e^{-\rho cK})): the restricted partition functions (Z_{X\setminus U_f}(E_{X\setminus U_f})) vary with (f), and summing their individual (sqrt2) bounds may incur the full pattern entropy. Disjointness of the original events (E_{B,f}) does not automatically transfer to these different restricted spaces after the void factors are removed. A global large-(Q) estimate still needs either an aggregate bound on the restricted partition functions or a reweighting argument that preserves disjointness. Thus this identity fixes the exact per-pattern normalization, but does not close the global void-split gate on its own.
+
+
+## 9. Gap-two audit of the proposed affine-rank shortcut (Agent 8)
+
+Section 6 is conditional on a local pair of successful occupancy atoms at (n) and (n+2). The unary-resonance theorem in A46, Section 4, guarantees two distinct atoms in one fixed occupancy-parity class, but it does **not** guarantee that their gap is (2). This distinction is essential: the affine bit in Section 6 is the internal-edge parity (inom n2\bmod2), and it changes under (n\mapsto n+2), but need not change under a larger even gap.
+
+There is also a sharp obstruction in the constant-target case. In any tournament on (n) vertices,
+[
+\sum_v d^+(v)=\binom n2.
+]
+If every vertex has the same prescribed outdegree parity (p\in\{0,1\}), then necessarily
+[
+\binom n2\equiv np\pmod2.
+]
+For fixed (p) and fixed (n\bmod2), this forces a unique residue of (n\bmod4): for (p=0), even (n\equiv0) and odd (n\equiv1); for (p=1), even (n\equiv0) and odd (n\equiv3). Consequently any two feasible occupancies of the same parity in a fixed target sector differ by a multiple of (4). If (g\equiv0\pmod4), then
+[
+\binom{n+g}{2}-\binom n2=gn+\binom g2\equiv0\pmod2,
+]
+so the internal-edge parity bit does not change. In particular, a successful (n,n+2) pair cannot exist within a fixed constant-target sector.
+
+Thus the A46 two-atom lemma alone does not supply the independent parity bit required by Section 6; in the fixed-target case it cannot supply it via two atoms of the same count parity. If the original event allows both common parity targets, conditioning on that target makes the same obstruction apply, while leaving it unconditioned introduces one shared global bit rather than independent per-core bits. A valid rank restoration must therefore identify a different local mark/constraint whose affine response is nontrivial for the actual A46 atom pair, or prove a stronger local statement under a genuinely different conditioning. This is a proof-obligation warning, not a counterexample to Conjecture 9.1.
