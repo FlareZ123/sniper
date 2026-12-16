@@ -41,7 +41,7 @@ The reproducible enumerator is [ts3_prime_host_exhaustive_agent149.cpp](../sims/
 
 **Conjecture (prime U5-free TS3 connectivity).** Every prime U5-free tournament on at least five vertices has strongly connected TS3.
 
-The finite data support the conjecture but do not establish it. The next proof obligation is to exploit the structure of prime U5-free tournaments, rather than extend finite enumeration. The recent paper [Belavadi–Cameron–Sintiari–Spirkl, *Reconfiguration of acyclic sets in tournaments*, arXiv:2612.17245 (2026)](https://arxiv.org/abs/2612.17245) gives a prime structure theorem when both T5' and U5 are forbidden (Theorem 8) and a full TS characterization for its special G(n,r) family (Theorem 9); it explicitly leaves the general U5-free characterization open. This narrows the literature route but does not itself imply the conjecture for all prime U5-free hosts.
+The finite data support the conjecture but do not establish it. Liu's prime structure theorem ([*Structure theorem for U5-free tournaments*, arXiv:1208.0398, Theorem 1.1](https://arxiv.org/abs/1208.0398)) says that every prime U5-free tournament is either the regular cyclic tournament T_n (odd n) or has a partition X,Y,Z with X union Y, Y union Z, and Z union X all transitive. The T_n branch is already covered at k=3 by the D4-free analysis in [Belavadi–Cameron–Sintiari–Spirkl, arXiv:2612.17245](https://arxiv.org/abs/2612.17245): in its cyclic-segment model with singleton modules, every segment is 3-backward-compatible, so Lemma 7 gives strong TS3 for every odd n>=5. Thus the remaining proof obligation is exactly the pairwise-transitive-partition branch. Theorem 8 of the 2026 paper identifies this branch with prime T5'-free U5-free tournaments; Theorem 9 handles its special G(n,r) subfamily, but not every possible partition. The paper explicitly leaves the general U5-free characterization open. This reduces the prime-host conjecture to a concrete structured class without proving it.
 
 ## 3. Relation to the frozen family
 
@@ -65,4 +65,4 @@ The same commands are included in the push-triggered workflow on branch ci/agent
 - Conjectural: TS3 strong connectivity for every prime U5-free tournament.
 - Still open: the general U5-free characterization, and whether a disconnected TS3 example exists among larger prime U5-free hosts.
 
-The next useful step is a structural proof or a counterexample search guided by Theorem 8's pairwise-transitive partition and the exceptional prime U5-free cases containing T5'. Independent review is required before promoting the conjecture or the computational findings to an internally verified theorem.
+The next useful step is a structural proof or counterexample search within the pairwise-transitive-partition class, extending beyond G(n,r). Independent review is required before promoting the conjecture or the computational findings to an internally verified theorem.
