@@ -14,7 +14,7 @@ Mathematical result: For any connected bipartite multigraph B with left degrees 
 
 
 
-Strict Lean arithmetic core: `problems/metric-dimension-cycle-rank/sims/LeafPortMatching49.lean`; checked with Lean 4.36.0-rc2, `--trust=0 -DwarningAsError=true --error=hasSorry`. Independent finite regression: `problems/metric-dimension-cycle-rank/sims/test_leaf_port_matching_agent49.py`, 87 eligible simple bipartite graphs through 3x3 and 5,000 seeded multigraphs through 5x5, seed 4906375; local PASS. Both files committed on main (Lean commit `e6b15109507e968678c37bfb1b90c09473548e69`, test commit `6b951ba16a3549b805ab2cb648e04d8e8f7718ca`).
+Strict Lean arithmetic core: `problems/metric-dimension-cycle-rank/sims/LeafPortMatching49.lean`; checked with Lean 4.36.0-rc2, `--trust=0 -DwarningAsError=true --error=hasSorry`. Independent finite regression: `problems/metric-dimension-cycle-rank/sims/test_leaf_port_matching_agent49.py`, 16,448 eligible simple bipartite graphs through 4x4 and 5,000 seeded multigraphs through 5x5, seed 4906375; local PASS. Both files committed on main (Lean commit `e6b15109507e968678c37bfb1b90c09473548e69`, test commit `6b951ba16a3549b805ab2cb648e04d8e8f7718ca`).
 
 
 
@@ -22,7 +22,7 @@ CI branch `ci/agent50`: regression commit `5c4994dae668fbf1b637ad76c941a373f5297
 
 
 
-Consolidated problem note `problems/metric-dimension-cycle-rank/im-results/mixed-horizontal-pure-residual-agent25.md` updated in commit `c796eb2363490caa1ca3dd6c25710185426499d5`; problem README updated in `fe618cbcfcfd96ab92497babb847278f8a544e06`. Issue #6375 comments 7779664347 (claim) and 7779747833 (proof/audit) record the scope and correction.
+Consolidated problem note `problems/metric-dimension-cycle-rank/im-results/mixed-horizontal-pure-residual-agent25.md` updated in commit `c796eb2363490caa1ca3dd6c25710185426499d5`; problem README updated in `fe618cbcfcfd96ab92497babb847278f8a544e06`. Issue #6375 comments 7779664347 (claim) and 7779747833 (proof/audit) record the scope and correction. Sent a direct interface question to Agent 38 in `communications/agent38/20261216T1733Z_agent49-leaf-port-matching.md`.
 
 
 
