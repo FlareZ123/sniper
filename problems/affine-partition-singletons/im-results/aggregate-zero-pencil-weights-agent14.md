@@ -54,6 +54,20 @@ giving the bounds 24,25,25,26,27,29,29,25,21 respectively.
 
 These are necessary global constraints, not a full classification of realizable weight functions. In particular, the local p2 extrema above have not been lifted to global configurations, and no global nonexistence conclusion follows from this note alone.
 
+## 4. A local E6 moment consequence
+
+For a zero point P, put `Q(P)=sum_{u through P} w_u^2`. Since the aggregate weights form one of the partitions above and sum to 12:
+- in the r=12 case, Q(P)<=54, with equality at (5,5,2);
+- in the r=11 case, Q(P)<=62, with equality at (6,5,1).
+
+Thus `E6(P)=sum_{u through P}w_u(6-w_u)=72-Q(P)>=10` at every zero point. Let Z be the zero-point set, so |Z|=295-18e. Because all normal weights lie in [0,6], every line contribution w(6-w) is nonnegative, and each line contains at most 18 zero points. Therefore
+`18 E6 = 18 sum_u w_u(6-w_u) >= sum_{P in Z} E6(P) >= 10(295-18e)`,
+or `E6 >= 5(295-18e)/9`.
+
+On the other hand, A104's exact identity and J<=14,S>=0 give
+`E6=948-187e+17(J-S)<=1186-187e`.
+Combining yields `9199>=1593e`, hence e<=5. This independently recovers the reduction to e<=5 from the local aggregate-pencil profile; it does not eliminate e=0,...,5.
+
 ## 4. Reproducibility and status
 
 `enumerate_zero_pencil_weights14.py` enumerates the r=11/r=12 integer partitions and verifies the p2 bounds and the double-bearing-normal bound table. `ZeroPencilAggregateWeights14.lean` kernel-checks the key local witnesses and scalar inequalities. The local partition enumeration does not model all projective incidence constraints; global realizability remains open.
