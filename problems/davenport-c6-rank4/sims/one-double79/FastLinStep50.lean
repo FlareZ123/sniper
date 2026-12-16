@@ -38,8 +38,18 @@ theorem pivotUpdate_inverse (r p : Row) (a : F) :
 
 /-- Replacing a row by itself plus a multiple of an existing input row
     preserves the complete row space in both directions. -/
+theorem derived_weaken {input output : List Row} {r : Row}
+    (h : Derived input r) (hs : ∀ q ∈ input, q ∈ output) :
+    Derived output r := by
+  induction h with
+  | original hmem => exact Derived.original (hs _ hmem)
+  | sum h1 h2 ih1 ih2 => exact Derived.sum ih1 ih2
+  | scalar k h ih => exact Derived.scalar k ih
+
+/-- Replacing a row by itself plus a multiple of any row derived from the
+    existing input preserves the complete row space in both directions. -/
 theorem pivot_update_row_equivalent (input : List Row) (r p : Row) (a : F)
-    (hp : p ∈ input) :
+    (hp : Derived input p) :
     RowEquivalent (input ++ [r]) (input ++ [pivotUpdate r p a]) := by
   constructor
   · intro q hq
@@ -48,10 +58,10 @@ theorem pivot_update_row_equivalent (input : List Row) (r p : Row) (a : F)
     · have hq' : q = pivotUpdate r p a := List.mem_singleton.mp hq
       subst q
       have hr : r ∈ input ++ [r] := by simp
-      have hp' : p ∈ input ++ [r] := by simp [hp]
+      have hp' : Derived (input ++ [r]) p :=
+        derived_weaken hp (by intro t ht; simp [ht])
       change Derived (input ++ [r]) (plus r (scale (-a) p))
-      exact Derived.sum (Derived.original hr)
-        (Derived.scalar (-a) (Derived.original hp'))
+      exact Derived.sum (Derived.original hr) (Derived.scalar (-a) hp')
   · intro q hq
     rcases List.mem_append.mp hq with hq | hq
     · exact Derived.original (by simp [hq])
@@ -59,17 +69,17 @@ theorem pivot_update_row_equivalent (input : List Row) (r p : Row) (a : F)
       subst q
       let output := input ++ [pivotUpdate r p a]
       have hnew : pivotUpdate r p a ∈ output := by simp [output]
-      have hp' : p ∈ output := by simp [output, hp]
+      have hp' : Derived output p :=
+        derived_weaken hp (by intro t ht; simp [output, ht])
       have hcomb : Derived output
           (plus (pivotUpdate r p a) (scale a p)) :=
-        Derived.sum (Derived.original hnew)
-          (Derived.scalar a (Derived.original hp'))
+        Derived.sum (Derived.original hnew) (Derived.scalar a hp')
       change Derived output r
       exact (pivotUpdate_inverse r p a) ▸ hcomb
 
 /-- The pivot update preserves the exact affine solution set. -/
 theorem pivot_update_sat {input : List Row} {r p : Row} {a : F}
-    (hp : p ∈ input) {n : Nat} {x : Vec} :
+    (hp : Derived input p) {n : Nat} {x : Vec} :
     (∀ q ∈ input ++ [r], sat n q x) ↔
       (∀ q ∈ input ++ [pivotUpdate r p a], sat n q x) :=
   row_equivalent_sat (pivot_update_row_equivalent input r p a hp)
