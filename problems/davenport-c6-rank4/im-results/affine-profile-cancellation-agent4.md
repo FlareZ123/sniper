@@ -41,7 +41,7 @@ whereas the required fractional target asks for (sum_P c_P=2) and (sum_{P\ni g_*
 
 The earlier 14-term signed list for (C=\{5,8\}) contains 11 inadmissible profiles; the 16-term list for (C=\{5,12\}) contains 3. Every inadmissible listed profile has minimum gap exactly (-2). Consequently those terms cannot be treated as minimum-weight representatives, and their minimum-orbit identities are unavailable.
 
-The exact finite proof is reproduced by `sims/profile_admissibility_audit_agent4.py`. It enumerates all 252 profiles in each placement, checks all 16 gaps, proves the forced-type property, and verifies the inconsistency of the required total and marginal. The audit is a finite combinatorial result; it is not an end-to-end Lean proof.
+The exact finite proof is reproduced by `sims/profile_admissibility_audit_agent4.py`. It enumerates all 252 profiles in each placement, checks all 16 gaps, proves the forced-type property, and verifies the inconsistency of the required total and marginal. The finite enumeration is also checked by [the Lean kernel certificate](../sims/ProfileAdmissibilityAgent4.lean) using strict `--trust=0 --error=hasSorry -DwarningAsError=true` compilation. The Fourier/minimum-orbit application remains an analytic proof obligation.
 
 ## Research consequence
 
