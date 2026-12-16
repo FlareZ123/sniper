@@ -49,12 +49,12 @@ def box_bound(h, D):
             return 0, P, Q
     c = 5 if Q % 5 == 0 else 1
     Qp = Q // c
-    W = 2 * h + 5
+    L = (h + 99) // 100\n    T = 2 * (h - L)
     total = 0
     for A in block_subset_products(Qp):
         MU = P * c * A
         MV = P * c * (Qp // A)
-        total += (W // MU + 1) * (W // MV + 1)
+        total += (T // MU + 1) * (T // MV + 1)
     return (4 ** len(factor(P))) * total, P, Q
 
 def run(H=100):
