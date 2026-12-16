@@ -73,6 +73,27 @@ The averaging sets are concentric balls, so Wiener's theorem applies directly; m
 
 For (y\in B(0,\lambda-2r)), all points (y,y+v,y+2v) lie in (B(0,\lambda)) for every (v) in (K_r), since (|v|\le r). If the corresponding robust event (E_i(y)) occurs, then for every parameter in its neighborhood the ray function has opposite signs at (s=1/\lambda) and (s=2/\lambda). By continuity, the base point (x=y/\lambda) is invisible. The graph-area ratio is consequently bounded by one minus the corresponding blocked-area ratio. Taking the minimum of the finitely many positive limits (q_i/M) proves the common eventual bound on (K_r). Intersecting the probability-one events over (r\in\mathbb N) gives the simultaneous all-nonvertical-direction conclusion. A measurable finite random threshold for the finite family gives the uniform expectation corollary exactly as in the finite-range proof.
 
+## Low-frequency full-visibility lemma
+
+For any fixed \((v,m)\) such that
+\[
+\Pr(\nabla G(0)\cdot v=m)=0,
+\]
+the low-frequency family satisfies
+\[
+Q_\lambda(v,m)\longrightarrow1
+\quad\text{almost surely and in expectation as }\lambda\downarrow0.
+\]
+Indeed, almost surely \(\nabla G(0)\cdot v-m\ne0\). By continuity of the gradient, for all sufficiently small \(\lambda\), the function
+\[
+z\longmapsto\nabla G(\lambda z)\cdot v-m
+\]
+has a constant strict sign throughout \(D=B(0,1)\). For every base point (x\in D), the derivative of the ray function
+\[
+s\longmapsto H_\lambda(x+sv)-H_\lambda(x)-sm
+\]
+is \(\nabla G(\lambda(x+sv))\cdot v-m\), so it has that same strict sign wherever the ray remains in the domain. The ray function starts at zero and is strictly monotone, hence has no later zero; every graph point is visible and (Q_\lambda=1). Bounded convergence gives the expectation limit.
+
 ## Exact Gaussian increment nondegeneracy criterion
 
 Let \(\mu\) be the spectral measure of a real stationary scalar Gaussian field. For fixed \(v\ne0\), the covariance matrix of
