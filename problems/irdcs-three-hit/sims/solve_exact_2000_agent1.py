@@ -644,7 +644,7 @@ def main():
         "dual_budget": budget, "dual_denominator": den,
         "lower_bound_components": {"four_nine_rows": lower9,
             "forced_223_374": lower_forced, "high_four_93": lower93,
-            "combined": base},
+            "combined_H93": base93, "combined_H94": base94},
         "forced_moduli": forced,
         "signed_price_cut": price_receipt,
         "modulus_specific_high_four_minima": len(high4_min),
