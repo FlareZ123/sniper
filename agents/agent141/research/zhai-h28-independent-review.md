@@ -63,4 +63,4 @@ However, the existing scalar interval routines do not close at Hmin=16: `b2scala
 
 ## Current verdict
 
-The h>=28 geometric extension is proved by the inequalities above, conditional only on the already-reviewed h>=30 scalar and mean-envelope arguments. The h=28 exact scalar cover remains pending the head-matched hosted replay. No new complete solution of the original Zhai problem is claimed.
+The h>=28 geometric extension is proved by the inequalities above, conditional on the previously reviewed mean-envelope and diameter arguments. The d=1,2 scalar cover passes, but the current d>=3 scalar cover has an unresolved exact box. The h=28..30 exact-lattice fallback is pending hosted replay. Therefore the proposed h>=28 theorem is **not yet independently verified**; no complete solution of the original Zhai problem is claimed.
