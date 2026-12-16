@@ -14,7 +14,7 @@ permissions:
 jobs:
   exact-terminal-kernel:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout tested revision
         uses: actions/checkout@v4
@@ -35,3 +35,9 @@ jobs:
 
       - name: Search 150 deterministic small one-cycle exteriors exactly
         run: python -B problems/kostochka-cubic-bipartite-domination/sims/random_terminal_sample_agent7.py
+
+      - name: Install repository-pinned Lean 4.36.0-rc2
+        uses: ./.github/actions/setup-pinned-lean
+
+      - name: Check weight and floor arithmetic lemmas
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/kostochka-cubic-bipartite-domination/sims/OneCycleArithmeticAgent7.lean
