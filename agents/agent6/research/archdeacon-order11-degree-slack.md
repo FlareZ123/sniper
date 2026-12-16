@@ -25,3 +25,8 @@ For an order-10 parent A with p(A)=p_A, its ten order-9 deletions have sum 6p_A 
 For the common system C of the two top parents, this gives
 `p(C) >= 90-6(150-p_1)=6p_1-810`.
 Thus p_1=150 forces p(C)=90; p_1=149 forces p(C)>=84; p_1=148 forces p(C)>=78; and p_1=147 forces p(C)>=72. The common deletion's deficit is one term in each parent's deficit budget, so this also bounds the total deficit available to the other nine order-9 deletions in both parents.
+
+More precisely, if `e_C=90-p(C)`, the nine non-common order-9 deletions of A and B have exact total deficits
+`sum_{v in C}(90-p(A-v))=6(150-p_1)-e_C`,
+`sum_{v in C}(90-p(B-v))=6(150-p_2)-e_C`.
+For p_1=150, e_C=0, so every one of A's nine other order-9 deletions is also saturated at90. These defect budgets may further constrain the parent-pair roots.
