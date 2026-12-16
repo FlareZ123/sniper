@@ -142,9 +142,9 @@ In particular \(r\le4\); if \(r=3\), then \(c\le2\); if \(r=4\), then \(c=1\); a
 
 ## What remains open
 
-The inequality does not locate the repeated factors at \(p\), nor does it exclude a configuration in which many simple components pass transversely through \(p\) while the repeated support is elsewhere. The exact unresolved task is to combine the local pair-only chain valuations with the location and multiplicity of the repeated components and the residual Jacobian factor. In particular, do not infer that every repeated component through \(p\) is ruled out by the simple-branch contact gap: that theorem applies to multiplicity-one components.
+The no-repeated-through-\(p\) case is now excluded for every \(k=12,\ldots,16\), so a repeated component of the high-contact pair sum must pass through \(p\) throughout this long-chain range. The repeated component's local degree, multiplicity, branch structure, and contact with \(L_i,L_j\) are not yet classified. At \(k=16\), its total weighted contact is at least \(11\), every component of degree \(c\) and multiplicity \(r\) satisfies \((r-1)c\le7\) and \((r-2)c\le2\), and its two coefficient-quartic contact orders are congruent to \(c\) modulo \(3\). For \(k=12,\ldots,15\), the residual common-intersection support away from \(p\) can modify the componentwise congruence; the line-count argument controls simple lines but not the repeated component.
 
-No complete proof or disproof of the degree-seven residue implication is claimed. No original solution count changes.
+The next proof obligation is to combine these local constraints with the remaining pair-partition degree identities and the residual Jacobian factor, either to rule out the long-chain configuration or to derive a contradiction from the forced repeated component. This is a substantial partial reduction, not a complete proof of the original Dao four-cubes membership statement.
 
 ## Reproducibility
 
