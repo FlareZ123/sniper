@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/agent9-square-ray-layers.yml'
       - 'problems/overpartition-missing-integer-dyadic/sims/square_ray_2adic_layers_agent9.py'
+      - 'problems/overpartition-missing-integer-dyadic/sims/signed_Bstar_root_interval_agent9.py'
 permissions:
   contents: read
 jobs:
@@ -19,3 +20,5 @@ jobs:
           python-version: '3.13'
       - name: Verify 2-adic CRT layers against exact shell counts
         run: python problems/overpartition-missing-integer-dyadic/sims/square_ray_2adic_layers_agent9.py
+      - name: Verify direct signed-cone B_m intervals and every 2-adic layer
+        run: python problems/overpartition-missing-integer-dyadic/sims/signed_Bstar_root_interval_agent9.py
