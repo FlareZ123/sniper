@@ -1,0 +1,18 @@
+name: Agent 13 nonstar parent positivity
+
+on:
+  push:
+    branches:
+      - ci/agent13
+
+jobs:
+  exact-parent-positivity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check all two-type Farey words through length 12
+        run: python problems/awan-sumset-popularity/sims/test_nonstar_parent_positivity_agent13.py
