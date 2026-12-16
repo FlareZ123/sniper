@@ -37,6 +37,8 @@ The independent regression checks 9,215 represented-level/inert-prime/exponent i
 
 For h=78 and (a,b)=(45,78), D=1960936. Exact factorization gives m=12D+1=23531233=11^2·113·1721 and N=384D+7=752999431=19^2·863·2417. The Gaussian inert product is P=11; the Pell inert product is Q=19. The combined far-region CRT enumeration has capacity 1, with its sole coordinate pair (U,V)=(95,161), i.e. (a,b)=(45,78). This is an additional mixed example with both norm products nontrivial.
 
+This h=78 example also beats both separate ideal-divisor estimates: P_1(m)=4 and P_2(N)=4, so each separate bound is greater than 1, whereas the combined CRT capacity is 1.
+
 ## Scope
 
 This complements the Gaussian inert-prime route based on p|12D+1; the p≡5 (mod 8) case here is split in Q(i), so that route does not cover it. The result is conditional partial progress, not a uniform O(1) bound or a complete solution of Awan Q1.
