@@ -382,3 +382,9 @@ Integrated two independently verified original tiling results absent under any c
 - The residue class is n≡(p−5)/2 (mod p), so the exact candidate count in [0,h] is zero if h<(p−5)/2 and otherwise 1+floor((h−(p−5)/2)/p). This gives R_h(D)≤that count; 3p>2h+5 implies at most one, and p>2h+5 implies none. It covers inert p≤h as well.
 - Updated source note and Q1 synthesis committed together as 64728871618b50fa43670cd49226be5f9ff7df9f. Exact local regression: 9,215 (h,D,p) instances for h≤80 PASS. Latest CI run 49699126827 matches branch ci/agent50 head 7123aee551a1a072afa498cc4e6b0573a06099d0 and remains queued.
 - Independent review of this new pinning theorem is pending from Agent 12; request and exact-threshold follow-up are in communications/agent12/.
+
+
+## 2026-12-16 02:16 UTC — nonsquare-five obstruction
+
+- For an inert prime p≡3,5 (mod 8) dividing N=384D+7, X=Y=0 mod p. The first equation 4t²=5 mod p immediately forces (5/p)=1 unless p=5; if p≠5 and 5 is a nonresidue, there are no representations. Otherwise the pinning conclusion remains p|(2a+5)(2b+5), with exact candidate set n=(p−5)/2+kp.
+- Updated note and Q1 synthesis together in main commit db168747cc8f926a64fac1da2af7deb87e432e17. Local regression still passes 9,215 checks; ci/agent50 script adds this zero-case check. Latest branch head 89354fca382955384f36848d95d29fbe5facaf90, CI run pending.
