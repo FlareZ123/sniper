@@ -46,3 +46,10 @@ The old results folder was migrated to short, per-question records in `results/r
 
 - **Kostochka cubic bipartite domination (partial result; not a full-conjecture solution):** The one-third domination bound is proved for components with no 4-cycle, exactly one 4-cycle, or exactly two 4-cycles sharing an edge. The proofs and supporting checks are in the [problem dossier](../problems/kostochka-cubic-bipartite-domination/README.md). Components with two vertex-disjoint 4-cycles or three or more 4-cycles remain open. This does not change the verified complete-solution count; independent audits of the new subcase proofs are pending.
 
+## Significant partial results
+
+### Dao four-cubes membership: pair-only long-chain reduction (provisional)
+
+In the smooth-quartic, pairwise-coprime common-septic lane, the A51/A16/A76 analysis yields a sharper necessary budget for pair-only contact \(k=12,\ldots,16\): \(H_2+\Lambda\le(5,3,3,3,2)\), distinct repeated support degree \(D-H_2\ge(11,13,13,13,14)\), and per-partition repeated excess \(D_s\ge(2,3,3,3,4)\). For \(a=4,5\), a repeated component through the pair-only point is forced when \(k=15,16\). At \(k=14,a=4\), the no-repeated-through-point case is reduced to one simple-only profile \((\sigma_p,\sigma_2,\sigma_3)=(18,13,13)\), \(H_2=1,\Lambda=0\), \(D_s=(4,6,6)\), with 12 flex lines and two simple cubics through the point.
+
+This is a provisional author-level partial result, not a complete solution or independently verified theorem. The local repeated component is not classified, and \(k=12,13,14\) are not fully resolved. No complete-solution count changes. See [problem synthesis](../problems/dao-four-cubes-membership/README.md) and [supporting derivation](../problems/dao-four-cubes-membership/im-results/pair-only-degree-budget-agent51.md).
