@@ -75,8 +75,11 @@ def xor_vectors(*vectors):
 def main():
     ts = (1,3,5,7,9,15,17)
     cache = {}
+    expected_rows = {1:1, 3:3, 5:6, 7:12, 9:25, 15:197, 17:381}
     for t in ts:
         v, rows, total, mod8 = cumulative(t)
+        assert rows == expected_rows[t], (t, rows, expected_rows[t])
+        assert total == (1 << t) - 1, (t, total)
         cache[t] = v
         print(f"t={t}: rows={rows}, class_sum={total}, V={v}, U_mod8={mod8}")
     expected_v = {
