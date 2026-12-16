@@ -8,7 +8,7 @@ Let A_n={0,p,...,np} mod m, with q anchors at n=q-1 and positive cyclic gaps g_1
 `Delta_i=P_(i-1)-P_i=2b_i c_i`,
 and
 `L_i Delta_i = (2/3)(T_(i-1)-T_i)`.
-For i>=2, the component i-1 and a cell just before the gap give `D >= (i-1)a+L_i`: the preceding-anchor distance is L_i-1, and the other routes do not clip it because h>=m-1 implies I_1>=m-2 while any gap of A_(i-1) has length at most m-1 (so its distance is at most m-2). For i=1, the component-zero last-cell argument gives `D>=m-e`, where e<=delta/2 and delta=m-h.
+For i>=2, the component i-1 and a cell just before the gap give `D >= (i-1)a+L_i`: the preceding-anchor distance is L_i-1, and the other routes do not clip it. For s in [0,1), h>=m-1 gives `I_1=t+ceil(phi-s)>=m-2` and `I_2=2t+ceil(2phi-s)>=2m-4>=m-2`; any gap of A_(i-1) has length at most m-i, so its distance is at most m-i-1<=m-2. Taking s up to 1 yields L_i. For i=1, the component-zero last-cell argument gives `D>=m-e`, where e<=delta/2 and delta=m-h: if t>=m-1 then D>=m; otherwise write t=m-2+alpha with alpha in [0,1), so alpha+phi=2-delta and max(alpha,phi)>=1-delta/2, giving D>=m-delta/2.
 
 Summing the insertion decrements and using `G_(q-1) P_(q-1)>=T_(q-1)` for the largest q-gap G_(q-1), together with `T_(q-1)>=m^3/q^2` by convexity, yields
 `sum_(n=0)^(q-1) P_n <= (D/a+1)m^2 - 2m^3/(3a) - T_(q-1)/(3a) + e Delta_1/a`.
