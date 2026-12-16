@@ -6,6 +6,7 @@ on:
     paths:
       - problems/edge-mapping-exclusive-ps/sims/cycle7_projection1.py
       - problems/edge-mapping-exclusive-ps/sims/Mask594LRAT33.lean
+      - formal/C7TwoChords.lean
       - .github/workflows/agent1-k6-cycle7.yml
 permissions:
   contents: read
@@ -28,6 +29,8 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
+      - name: Kernel-check C7 two-chord lemma
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true formal/C7TwoChords.lean
       - name: Generate all seven orbit CNFs and check strict Lean LRAT proofs
         run: |
           python problems/edge-mapping-exclusive-ps/sims/cycle7_projection1.py \
