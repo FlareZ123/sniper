@@ -2,6 +2,7 @@
 """Exact binomial-sum formula for the next-to-leading P47 coefficient."""
 from collections import Counter
 from math import comb, factorial
+from check_top_slack143 import exact_slack_row
 
 def states(n):
     out=[]
@@ -93,9 +94,11 @@ def main():
         formula=coefficient_formula(m)
         assert direct==formula==expected[m],(m,direct,formula)
         print(f"m={m}: a[m,m-1]={formula}")
+    full,_=exact_slack_row(10)
+    assert full[9]==coefficient_formula(10)
     for m in range(2,101):
         assert coefficient_formula(m)>0
-    print("PASS: statewise B count, parent aggregation, ballot extension, and coefficient formula")
+    print("PASS: statewise B count, parent aggregation, ballot extension, full-row cross-check, and coefficient formula")
 
 if __name__=="__main__":
     main()
