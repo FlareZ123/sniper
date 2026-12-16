@@ -31,12 +31,15 @@ Both corrected witnesses have:
 - two components after deleting poles 2 and 3, each with boundary size 4 and two incidences at each pole;
 - proper residue labels on every genuine edge.
 
+## Formal verification
+
+`BalancedWitnessAgent41.lean` checks the physical degrees, bipartition, both compatibility equations, the compressed core's minimum nontrivial cut, the full-component signatures, and every genuine-edge comparison for both masks and allowed mixed-loop values. It compiles with Lean 4.36.0-rc2 under `--trust=0 --error=hasSorry -DwarningAsError=true`. Its finite witness theorems depend only on `propext`; the compatibility, degree, and bipartition checks have no additional axiom dependencies.
+
 This supplies finite examples for both equal-signature parity states. It does not prove that every balanced 2+2 separator can be glued, and it does not discharge the general high-bit boundary-response obligation.
 
 ## Reproduction
 
 ```bash
+lean --trust=0 --error=hasSorry -DwarningAsError=true problems/finite-group-label-palette/sims/BalancedWitnessAgent41.lean
 python3 problems/finite-group-label-palette/sims/check_balanced_equal_signature149_agent41.py
 ```
-
-The push-triggered workflow reruns the strict Lean arithmetic, odd-split incidence replay, unequal-signature witness, and both corrected equal-signature witnesses.

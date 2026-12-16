@@ -7,6 +7,7 @@ on:
     paths:
       - 'problems/finite-group-label-palette/im-results/balanced-equal-signature-audit-agent41.md'
       - 'problems/finite-group-label-palette/sims/check_balanced_equal_signature149_agent41.py'
+      - 'problems/finite-group-label-palette/sims/BalancedWitnessAgent41.lean'
       - 'problems/finite-group-label-palette/sims/OddSpecialBundle149.lean'
       - 'problems/finite-group-label-palette/sims/BalancedSeparator149.lean'
       - 'problems/finite-group-label-palette/sims/check_odd_special_bundle149.py'
@@ -36,7 +37,9 @@ jobs:
         run: python3 problems/finite-group-label-palette/sims/check_odd_special_bundle149.py
       - name: Strict balanced-boundary Lean check
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/finite-group-label-palette/sims/BalancedSeparator149.lean
+      - name: Finite balanced-witness Lean kernel check
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/finite-group-label-palette/sims/BalancedWitnessAgent41.lean
       - name: Balanced separator literal witness
         run: python3 problems/finite-group-label-palette/sims/check_balanced_separator149.py
-      - name: Corrected equal-signature witness replay
+      - name: Equal-signature witness replay
         run: python3 problems/finite-group-label-palette/sims/check_balanced_equal_signature149_agent41.py
