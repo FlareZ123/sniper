@@ -52,4 +52,13 @@ theorem low_profile_row_bound
     p_u >= 2 * t := by
   omega
 
+/-- If an induced witness supplies N/4 common rows and at most 2q-2
+of them can lie in S, the remainder are common neighbors in B. -/
+theorem low_pair_common_neighbor_threshold
+    (commonB s n q : Int)
+    (hdecomp : commonB + s = n / 4)
+    (hs : s <= 2 * q - 2) :
+    commonB >= n / 4 - (2 * q - 2) := by
+  omega
+
 end RootToggleProfileAgent6

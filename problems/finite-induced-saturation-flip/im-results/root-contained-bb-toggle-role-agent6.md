@@ -48,6 +48,9 @@ For a tight row endpoint p_u=q-1 this is exactly 2k-1.
 `p_u >= q-2k >= q-4t = 2t`.
 Thus a B vertex with profile size below 2t can only occupy the column shore in an x-containing B-B witness. If u and v both have profile size below 2t and uv is a nonedge, their addition witness has uv as an edge and therefore needs opposite shores; neither endpoint can be the row. Hence every such low-low nonedge addition witness must avoid x. In particular, this applies to empty-profile pairs in the pointed construction.
 
+**Low-low edge-deletion common-neighborhood dichotomy.** Suppose u,v in B both have profile size below 2t and uv is an edge. If a witness in G-uv contains x, neither endpoint can be a row, so both are target columns. Since x is a row nonadjacent to both, u and v correspond to the unique opposite-sign columns for two distinct masks. Any two distinct nonzero masks are linearly independent over F_2, so the two target columns have exactly N/4 common target rows. These N/4 vertices are common neighbors of u and v in G as well, because only uv was deleted. None is x, and at most |S|=2q-2 can lie in S. Therefore
+`|N_G(u) intersect N_G(v) intersect B| >= N/4 - (2q-2)`.
+Consequently, if a low-low edge has fewer than N/4-(2q-2) common B-neighbors, its deletion witness must avoid x too. Together with the preceding nonedge result, every toggle of such a low-low pair is root-avoiding whenever this common-neighborhood threshold fails. This is a conditional obstruction, not a contradiction for arbitrary hosts.
 
 ## Punctured-frame pitfall
 
