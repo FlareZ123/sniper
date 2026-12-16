@@ -19,13 +19,13 @@ The constants may deteriorate as K approaches the vertical axis v=0 or becomes u
 
 ## Abstract robust-blocker lemma
 
-The compact-cover argument is not specifically Gaussian. It applies to any stationary C1 random field G with finite-range dependence, E[sqrt(1+|grad G(0)|^2)]<infinity, and the property that for every v!=0,m in R,
+The compact-cover argument is not specifically Gaussian. It applies to any stationary C1 random field G whose C1-restriction sigma-fields have finite-range dependence (so local gradient suprema and J are local factors), with E[sqrt(1+|grad G(0)|^2)]<infinity, and the property that for every v!=0,m in R,
 
 ```
 P(G(v)-G(0)>m, G(2v)-G(0)<2m)>0.
 ```
 
-Gaussianity is used only to establish this positive-probability condition for the constructed field. The finite-range assumption supplies ergodicity for the finitely many robust local factors. Thus the proof gives a reusable criterion for simultaneous directional visibility loss, not merely a special Gaussian calculation.
+Gaussianity is used only to establish this positive-probability condition for the constructed field. The finite-range assumption on C1 restrictions supplies ergodicity for the finitely many robust local factors. Thus the proof gives a reusable criterion for simultaneous directional visibility loss, not merely a special Gaussian calculation.
 
 ## Proof
 
