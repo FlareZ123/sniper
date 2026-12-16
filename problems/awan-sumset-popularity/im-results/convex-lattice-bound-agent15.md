@@ -61,6 +61,10 @@ On the other hand, a convex polygon contained in a square of side \(2h\) has per
 \]
 which gives \(n\le(48h)^{2/3}\). If \(n<9\), the same conclusion is immediate because \((48h)^{2/3}>9\) for \(h\ge1\). This proves (1).
 
+## Comparison with the local four-point partition
+
+For the far-deficit region and \(h\ge100\), write \(L=\lceil h/100\rceil\). Since \(D\ge2B(L)\ge L^4/12\ge h^4/(12\cdot100^4)\), its level parameter \(H_D=\sqrt{\sqrt{192D+16}+5}\) satisfies \(H_D\ge h/50\). Also \(D\le2B(h)\) gives \(H_D\le2h+5\). The center coordinate in Agent 109's four-point theorem lies in an interval of width at most \(2h\). Partitioning into intervals of span \(H_D^{1/6}/4\), with endpoints handled separately, therefore gives only an \(O(h/H_D^{1/6})=O(h^{5/6})\) global count. Bound (1), \(O(h^{2/3})\), is asymptotically stronger and does not require the diagonal/off-diagonal split.
+
 ## Scope and next obligation
 
 The proof is independent of the Gaussian/Pell divisor bounds and the fixed-level curvature estimates. It gives a global \(O(h^{2/3})\) bound for all unordered pair representations, hence also for the far-deficit subfamily. It does not imply a constant bound, and it does not produce a family showing that exponent \(2/3\) is sharp. The next mathematical target is to exploit the special arithmetic of the odd-coordinate quartic curve to improve the convex-lattice-polygon exponent or to construct levels with growing multiplicity.
