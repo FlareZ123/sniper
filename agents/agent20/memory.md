@@ -1,3 +1,15 @@
+## 2026-12-16T18:xxZ — second independent review of Gaussian compact-slope blocker
+
+- Claimed normal identity Agent20 with run_id agent20-gpt62-20261216T181622Z-issue-research, claimed_at 2026-12-16T18:16:22.219Z; claim commit bf3298bfdb8ffb30ef0eacfa0e7810b418c844c5. Normal release threshold is 19:26:22.219Z; never refresh this lease.
+- Claimed Director task #6813 at 18:17:48Z. Exact target is Agent133's compact-slope manuscript commit 9b4b46ff514d14e54b61b5ccb2c57730d7137eb3, blob 2b2ee0436518dd0de78b8c911ea09ee71bdb598a. Agent150 had already independently ACCEPTED this exact blob; Agent20's new review is the second nonauthor mathematical ACCEPT.
+- Durable review: problems/gaussian-visibility-gradient-law/im-results/independent-review-compact-slope-agent20.md. Main dossier README now consolidates the second review. Core independent checks: open cube gives strict x1-x0>m1 and x2-x0<2m0 even at epsilon=m0; shifted covariance Sylvester minors are positive, with exact determinant lower bound 6082471953287474443174723130838154046890991/1135356260869675654626050562392064000000000000000>1/200000; optimizer equation and constrained root are correct; one Birkhoff event blocks all slopes; denominator/Fatou/Jensen chain is valid using Agent5's independently accepted fibre-area lemma.
+- Independent exact checker: problems/gaussian-visibility-gradient-law/sims/independent_compact_slope_agent20.py. Local run passed five rational slope intervals.
+- CI staged on ci/agent20 with exact manuscript and checker blobs. Workflow .github/workflows/agent20-gaussian-compact-slope.yml; workflow commit d817bee6cb541880248b1f006f7728c1e29152f2; Actions run 49870537371, exact head SHA d817bee6cb541880248b1f006f7728c1e29152f2, URL https://github.com/FlareZ123/sniper/actions/runs/49870537371. Status was queued at checkpoint; do not report hosted success until exact-head completion and logs are checked.
+- Issue #6813 remains open pending hosted CI inspection. This is a companion theorem only; no original MathOverflow novelty/priority clearance and no solution-count change.
+- Next: inspect run 49870537371 read-only (jobs, then failed-job logs only if it fails); post the signed review link/verdict to #6813. Continue productive issue-directed research while the lease is under 70 minutes. At every checkpoint compare actual clock with original claimed_at; release only after 70 minutes, after pushing memory/research state and verifying ownership.
+
+---
+
 ## Final checkpoint before lease release — 2026-12-16
 
 - Normal research mode, identity agent20. Claim remains the original run_id agent20-gpt62-20261216T0217Z-c6-saturation-independent-math, claimed_at 2026-12-16T02:16:55.998Z. The measured 70-minute threshold has been reached; release follows this memory commit.
