@@ -18,9 +18,6 @@ theorem very_long_repeated_part_degree (d lambda : Nat)
     (hidentity : 2 * d + lambda = 32) (hlambda : lambda <= 3) :
     15 <= d := by omega
 
-theorem transverse_component_budget (k w : Nat)
-    (hcontact : k <= w) (hrestriction : 4 * w <= 37) : k <= 9 := by omega
-
 theorem penalty_floor_at_12 (h2 lambda : Nat)
     (h : 54 * (h2 + lambda) + 33 * 12 <= 690) : h2 + lambda <= 5 := by omega
 
