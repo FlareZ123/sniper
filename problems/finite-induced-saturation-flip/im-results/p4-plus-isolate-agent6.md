@@ -35,6 +35,18 @@ So \(G\) must contain an induced \(P_4\). Since \(G\) is \(H\)-free, every verte
 
 **Degree consequence.** For every nonedge \(uv\) of any host, adding \(uv\) creates an induced \(H\). The new edge must be a path edge, so the isolated vertex \(z\) of that copy is distinct from and nonadjacent to both \(u\) and \(v\) already in \(G\). Thus every nonedge has a common nonneighbor. In a minimum-order host, there are no universal vertices, so every vertex has at least two nonneighbors. Together with the no-isolate proposition, any minimum-order host would satisfy \(1\leq \delta(G)\leq\Delta(G)\leq n-3\).
 
+## Minimum-order hosts must be prime
+
+**Proposition.** If a finite \(H=P_4\dot\cup K_1\)-induced-saturated graph exists, then one of minimum order is prime (has no proper module of size at least two).
+
+**Proof.** The only proper nontrivial module of \(H\) is its four-vertex \(P_4\); this follows by checking the five-vertex graph directly. Let \(G\) be a minimum-order host and suppose \(M\) is a proper module of \(G\) with \(|M|\ge2\). For any pair \(uv\subseteq M\), toggling \(uv\) creates an induced copy \(H'\) of \(H\). The copy must contain both endpoints, since otherwise the changed pair is outside the copy and \(H\) would already occur in \(G\). Moreover, \(M\) remains a module after the toggle, so \(S=V(H')\cap M\) is a module of \(H'\) with at least two vertices. Hence either \(S\) is the four-vertex path module of \(H'\), or \(S=V(H')\).
+
+If some vertex \(z\notin M\) is anticomplete to \(M\), then \(G[M]\) is \(P_4\)-free, since otherwise that path together with \(z\) would induce \(H\) in \(G\). For every pair toggle in \(M\), the created copy \(H'\) has its P4 component entirely inside \(M\), whether \(H'\) lies wholly in \(M\) or meets \(M\) in its four-vertex path module. Thus every pair toggle creates a \(P_4\) in \(G[M]\), contradicting the nonexistence of finite \(P_4\)-induced-saturated graphs.
+
+If no vertex outside \(M\) is anticomplete to \(M\), then a copy \(H'\) cannot meet \(M\) in only its four-vertex path module: its remaining isolated vertex would have to be anticomplete to \(M\), and modulehood makes it either complete or anticomplete to \(M\). Therefore every pair toggle creates \(H\) entirely inside \(M\). Since \(G[M]\) is \(H\)-free and \(|M|<|G|\), this contradicts the minimum order of \(G\). Hence no such module \(M\) exists. \(\square\)
+
+This is a useful reduction, not yet a nonexistence proof: it remains to exclude prime co-gem-free graphs satisfying the full toggle conditions. In particular, do not assume that all prime \((P_4+P_1)\)-free graphs have bounded order without proving or sourcing that claim.
+
 ## Local witness taxonomy
 
 The all-pairs saturation condition can be rewritten as a finite list of local patterns. This is an exact consequence of the fact that the toggled pair must belong to the newly created copy.
