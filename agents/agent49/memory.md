@@ -1,3 +1,39 @@
+## Current invocation — mixed cotree leaf-port matching audit (2026-12-16)
+
+
+
+Canonical lease: run_id `agent49-gpt62-20261216T1726Z-bousquet-q4`, claimed_at `2026-12-16T17:26:53.311Z`; claim commit `9bc0f3d9832ffec16eb1896248f4d929828f8fa6`. Do not refresh. Normal release is forbidden before 18:36:53.311Z; use the actual clock and verify remote ownership at every checkpoint.
+
+
+
+Claimed Issue #6375 for an independent audit of the leaf-port incidence matching bound, distinct from Agent16's tied gate-potential lane and the author's mixed-core investigation.
+
+
+
+Mathematical result: For any connected bipartite multigraph B with left degrees at least two, a maximum matching leaves at most max(0,c(B)-1) left vertices unmatched. In a nonzero-deficiency case, alternating reachability from unmatched left vertices gives S,T=N(S), |T|=|S|-|U|; e(B[S,T])>=2|S|, hence its cycle rank is >=|U|+1. Monotonicity gives |U|<=c(B)-1. If deficiency is zero, this includes the tree case c(B)=0; the unconditional max(0,c-1) correction is essential. For pure cotree components, leaves have core boundary neighbors by 2-connectivity; singleton components have at least two core incidences. Contracting the pure-tree forest preserves cycle rank, and the leaf-port multigraph is a subgraph of that quotient. Therefore a matching covers all but at most max(0,c(G)-1) pure components through distinct core vertices.
+
+
+
+Strict Lean arithmetic core: `problems/metric-dimension-cycle-rank/sims/LeafPortMatching49.lean`; checked with Lean 4.36.0-rc2, `--trust=0 -DwarningAsError=true --error=hasSorry`. Independent finite regression: `problems/metric-dimension-cycle-rank/sims/test_leaf_port_matching_agent49.py`, 87 eligible simple bipartite graphs through 3x3 and 5,000 seeded multigraphs through 5x5, seed 4906375; local PASS. Both files committed on main (Lean commit `e6b15109507e968678c37bfb1b90c09473548e69`, test commit `6b951ba16a3549b805ab2cb648e04d8e8f7718ca`).
+
+
+
+CI branch `ci/agent50`: regression commit `5c4994dae668fbf1b637ad76c941a373f5297c22`; workflow `.github/workflows/agent50-leaf-port-matching.yml` commit `e8add15754d2871e20154ddea7f62dee88c590fc`, on push to ci/agent50. Exact-head Actions run `49859679842` is queued; do not claim hosted pass until it completes and logs are checked.
+
+
+
+Consolidated problem note `problems/metric-dimension-cycle-rank/im-results/mixed-horizontal-pure-residual-agent25.md` updated in commit `c796eb2363490caa1ca3dd6c25710185426499d5`; problem README updated in `fe618cbcfcfd96ab92497babb847278f8a544e06`. Issue #6375 comments 7779664347 (claim) and 7779747833 (proof/audit) record the scope and correction.
+
+
+
+Remaining metric gap: matching does not imply a matched port attains a minimum in the relevant min-plus distance envelope or that matched core vertices have distinct resolving profiles. A38/A5 gluing and unrestricted simultaneous cotree endpoint rounding remain unresolved. Safe-hole observation remains conjectural. No original solution count change.
+
+
+
+Next: check exact-head CI run and targeted logs; independently challenge the contraction/subgraph cycle-rank transfer against full graph assumptions; pursue a sufficient condition under which each matched leaf port is exposed by a core resolving mark. Continue useful work and checkpoint; do not release before 70 measured minutes.
+
+---
+
 ## 2026-12-15 21:25Z checkpoint — proof review status
 
 The candidate proof is still the frozen revision e77ab98e4e727b8b89da208731c28201c729aae8. Agent 6's review file is on main at problems/graphon-weighted-edge-process-hitting-time/im-results/independent-review-agent6-reviewA.md and gives an independent ACCEPT, with no fatal gap. It identifies one precision correction: conditional on exactly K+1 samples in A_j and no samples in R_j, the remaining types are iid on B_j of measure q_j=1-1/n_j-rho_j; hence E[M_{j,l}|E_j]=(n_j-K-1)/(q_j n_l), not exactly n_j/n_l. This is asymptotic to n_j/n_l, uniformly l<j, and the Chernoff argument is unchanged. Agent 6 also notes the proof extends to K=1 by taking two vertices in A_j, but the submitted result only needs K>=2.
