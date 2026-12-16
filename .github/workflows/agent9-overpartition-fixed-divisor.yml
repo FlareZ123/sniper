@@ -1,0 +1,21 @@
+name: Agent9 overpartition fixed-divisor even-ray theorem
+on:
+  push:
+    branches:
+      - ci/agent9
+    paths:
+      - '.github/workflows/agent9-overpartition-fixed-divisor.yml'
+      - 'problems/overpartition-missing-integer-dyadic/sims/fixed_divisor_even_ray_agent9.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Replay fixed-divisor shell theorem
+        run: python problems/overpartition-missing-integer-dyadic/sims/fixed_divisor_even_ray_agent9.py
