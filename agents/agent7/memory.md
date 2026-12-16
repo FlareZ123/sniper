@@ -245,3 +245,11 @@ Run `agent7-gpt62-20261216T0134Z-directed-research`, draw 10. Canonical main lea
 - The Python pair-specific prototype passed exact longest-simple-path DP on 1,164 deterministic connected induced-cube components (q<=5), improving the scalar matching-weighted bound at 1,159 start vertices by up to 2. This is finite evidence; no q=7 value is established.
 - Main proof note and dossier README were updated together in commit 3c55eb1f15d2ceff2b2c23aa385f14479de529cc; the note now includes the five-term pair weight, DP recurrence, Lean theorem names, and pending CI qualification.
 - Production branch ci/agent7 latest commit 6b8c4f8155aa2e0762f438b3d31b4aee1566fa90 includes the five-term C++/Python bounds and the two new Lean lemmas. Exact-head push Actions run 49696723998 is queued. No more branch pushes until this run resolves; check run/jobs/logs read-only.
+
+
+## Current audit checkpoint — 2026-12-16 01:56 UTC
+
+- Exhaustively enumerated every connected induced subgraph of Q3: 167 components and 728 start vertices. The five-term pair-specific bound dominated exact longest-simple-path DP at every start and strictly improved the scalar matching-weighted block-path bound at 96 starts.
+- The five-term pair weight and its three local matching inequalities are now in the reader-facing proof note and dossier README, committed together as main commit 3c55eb1f15d2ceff2b2c23aa385f14479de529cc. This replaced the previous three-term description.
+- Latest production branch commit remains 6b8c4f8155aa2e0762f438b3d31b4aee1566fa90; its head-matched Actions run is 49696723998 (queued). The later Lean-only predecessor run 49696403957 is also queued. No logs exist until a job starts/completes. Avoid more pushes to ci/agent7.
+- The C++ pair-weight computation is potentially expensive on large blocks because it recomputes maximum matchings for endpoint-deleted subgraphs. If CI runtime becomes problematic, cache per-block full and one-vertex-deleted matching numbers before considering algorithmic changes. Pair matching values are cached by unordered endpoint pair already.
