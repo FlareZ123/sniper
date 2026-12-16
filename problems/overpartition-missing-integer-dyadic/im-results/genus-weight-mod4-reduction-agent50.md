@@ -90,6 +90,21 @@ Thus
 ]
 At (z=2), the denominator is (1+x), explaining the alternating component in the odd-ray inversion. Equations (4)–(5) isolate that obstruction exactly and may connect the all-(u) ray to the low-support coefficient functions. They do not by themselves establish the required 3/5 cancellation.
 
+## Stable inert auxiliary primes on the c=1 ray
+
+There are explicit auxiliary primes whose Frobenius residue is stable along (t=5\cdot3^b). For (k\ge2),
+[
+\Phi_{2\cdot3^k}(2)=2^{2\cdot3^{k-1}}-2^{3^{k-1}}+1.
+]
+At (k=2), this is (57=3\cdot19), with (19) prime, (19\equiv3\pmod8), and (\operatorname{ord}_{19}(2)=18=2\cdot3^2). At (k=3), it is (261633=3\cdot87211); trial division proves (87211) prime, (87211\equiv3\pmod8), and (\operatorname{ord}_{87211}(2)=54=2\cdot3^3) (in particular (2^{27}\equiv-1) and (2^{18}\not\equiv1\pmod{87211})).
+
+For either prime (p) with (\operatorname{ord}_p(2)=2\cdot3^k), every (b\ge k) gives
+[
+5\cdot3^b\equiv3^k\pmod{2\cdot3^k},
+\qquad 2^{5\cdot3^b}\equiv-1\pmod p.
+]
+Thus (p\equiv3\pmod8) makes (2) inert modulo (p), while the Frobenius value (2^t=-1) remains fixed throughout the c=1 ray. These primes are concrete candidates for adding stable quadratic-character sectors to a modular-curve trace argument. Independence and the required higher-modulus sector congruences still need proof; this construction alone does not extend the 16-sector theorem.
+
 ## What this does and does not resolve
 
 Equation (3) removes the odd quotient sizes (K_m), individual Liouville signs, and higher-support fields from the *final* expression. The exact unresolved data are:
