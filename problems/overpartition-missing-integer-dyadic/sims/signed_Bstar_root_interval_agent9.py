@@ -77,6 +77,8 @@ def crt_signed_B_layers(T, k):
         roots = roots_even(a, T)
         L, U = signed_B_interval(a, T)
         assert L % 2 == 0 and U % 2 == 0, (k, a, L, U)
+        assert L <= T <= U, (k, a, L, U, T)
+        boundary_hits = 0
         for s in roots:
             for j in range(k - 1):
                 residue, period = layer_residue(a, s, j)
@@ -85,10 +87,13 @@ def crt_signed_B_layers(T, k):
                 exact_total += n
                 checks += 1
             # T is the only x in 0<x<2T with v2(x)=k.
-            if L <= T <= U and (T - s) % (2 * a) == 0:
+            if (T - s) % (2 * a) == 0:
                 out[k - 1] += 1
                 exact_total += 1
+                boundary_hits += 1
             checks += 1
+        assert boundary_hits == 1, (k, a, roots, boundary_hits)
+    assert out[k - 1] == T, (k, out[k - 1], T)
     return out, exact_total, checks
 
 
