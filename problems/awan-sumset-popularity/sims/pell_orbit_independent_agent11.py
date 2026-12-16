@@ -190,6 +190,18 @@ def check_inert_prime_pinning(limit=80):
     return checked
 
 
+def check_inert_valuation_lifting():
+    # For inert p, p^e | X^2-8Y^2 forces p^ceil(e/2) | X,Y.
+    for p in (3, 5, 11, 13):
+        for e in range(1, 5):
+            modulus = p**e
+            forced = p**((e + 1)//2)
+            for x in range(-100, 101):
+                for y in range(-100, 101):
+                    if (x*x - 8*y*y) % modulus == 0:
+                        assert x % forced == 0 and y % forced == 0
+
+
 def main():
     for n in range(500):
         assert 24*B(n) == (n*n + 5*n + 5)**2 - 1
@@ -197,11 +209,12 @@ def main():
     check_symbolic_inequality_prefix()
     levels, comparisons = check_exhaustive_pairs()
     check_ideal_counts()
+    check_inert_valuation_lifting()
     pinned = check_inert_prime_pinning()
     assert coords(0, 12)[0] == 1821
     print(f"PASS: identities; 79 same/conjugate unit transforms; "
           f"{levels} levels; {comparisons} exact same-level comparisons; ideal counts; "
-          f"{pinned} inert-prime pinning checks")
+          f"{pinned} inert-prime pinning checks and valuation lifting")
 
 
 if __name__ == "__main__":
