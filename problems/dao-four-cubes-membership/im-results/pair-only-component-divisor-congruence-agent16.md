@@ -39,6 +39,24 @@ A16 allows only degrees \(d=1\) or \(3\) for simple irreducible components. A li
 
 For \(k=16\), every simple line through \(p\) is a flex tangent to \(L_i\) by the triple residual divisor argument. The dual-cusp count in [pair-only-flex-line-audit-agent16.md](pair-only-flex-line-audit-agent16.md) bounds the number of such lines by five; the exact k=16 factorization budget sharpens this to zero.
 
+## Weighted global common-divisor constraint
+
+Summing the component congruence with multiplicities \(r_R\) gives
+\[
+  \sum_R r_R\deg G_R\equiv\sum_R r_R\deg R=25\equiv1\pmod3.
+\]
+The common divisor is supported on \(L_i\cap L_j=kp+Q\). Over \(p\), branchwise contact equality gives the weighted common-divisor contribution
+\[
+  \sum_{R\ni p}r_R\,m_p(R)
+    =I_p(P_{ij},L_i)
+    =k+3I_p(A_j,L_i)\equiv k\pmod3.
+\]
+Consequently the total common-divisor degree over \(Q\) satisfies
+\[
+  \boxed{G_Q\equiv1-k\pmod3.}
+\]
+Thus \(G_Q\equiv1\pmod3\) for k=15, \(G_Q\equiv2\pmod3\) for k=14, and \(G_Q=0\) for k=16 (where \(Q=0\)). Since \(P_{ij}\) vanishes at every point of \(Q\), at least one branch contributes over each residual support point. In particular, for k=14 the total residual common-divisor degree must be at least two. This global condition is compatible with the branch-count cases above and may help constrain the distribution of simple and repeated components.
+
 ## Repeated components
 
 For repeated components, the congruence \(m_p+c_Q\equiv d\pmod3\) remains valid, but \(c_Q\) may be larger than \(\deg Q\) if the component has multiple branches over a residual point. Any stronger bound must use the singularity type or branch count of the particular repeated component. For k=16, \(Q=0\), so this issue disappears and the clean congruence \(m_p\equiv d\pmod3\) applies.
