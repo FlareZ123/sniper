@@ -150,16 +150,17 @@ theorem ordinary_charge_budget (w X Y Z V : Nat)
     w = 5 /\ X = 1 /\ Y = 0 /\ Z = 1 /\ V = 2 := by omega
 
 -- Principal bad budgets after neutral multiplicity and reserve.
-theorem three_principal_budgets (B V Q K eps N : Nat)
-    (hV : 1 ≤ V) (he : eps ≤ 2) (hN : N ≤ 1)
-    (hbad : B + V + Q + K + 1 ≤ eps + N) :
-    (V = 1 /\ B = 0) \/
-    (V = 1 /\ B = 1 /\ eps = 2 /\ N = 1 /\ Q = 0 /\ K = 0) \/
-    (V = 2 /\ B = 0 /\ eps = 2 /\ N = 1 /\ Q = 0 /\ K = 0) := by omega
+theorem raw_scalar_bad_budgets (B V Q K eps N : Nat)
+    (hbad : B + V + Q + K + 1 <= eps + N)
+    (heps : eps <= 2) (hN : N <= 1) (hV : 1 <= V) :
+    (V = 1 /\ N = 0 /\ eps = 2 /\ B = 0 /\ Q = 0 /\ K = 0) \/
+    (V = 1 /\ N = 1 /\ eps = 1 /\ B + Q + K <= 1) \/
+    (V = 1 /\ N = 1 /\ eps = 2 /\ B + Q + K <= 2) \/
+    (V = 2 /\ N = 1 /\ eps = 2 /\ B = 0 /\ Q = 0 /\ K = 0) := by
+  omega
 
--- Once every ordinary charged double is ruled out, a single
--- positive connector carrying a charge has the same four candidates
--- as in the peripheral proof, with no global order assumption.
+#print axioms raw_scalar_bad_budgets
+
 theorem positive_candidates (r s t h : Nat)
     (hpay : r+s+t = h+2) (hactive : 2*h ≤ s) (ht : 1 ≤ t) :
     (r=0 /\ s=0 /\ t=2 /\ h=0) \/
@@ -176,7 +177,7 @@ theorem positive_candidates (r s t h : Nat)
 #print axioms high_three_force_other_port
 #print axioms anchor_reserve
 #print axioms ordinary_charge_budget
-#print axioms three_principal_budgets
+#print axioms raw_scalar_bad_budgets
 #print axioms positive_candidates
 
 end PrincipalFoundation74
