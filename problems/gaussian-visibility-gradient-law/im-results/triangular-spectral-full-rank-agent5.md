@@ -142,6 +142,7 @@ consistent with -r''(0)=1 and the closed form above. The closed form also tends 
 - sims/triangular_spectrum_agent5.py checks exact moments with fractions.Fraction and compares the covariance closed form against independent Simpson quadrature.
 - formal/TriangularSpectrum5.lean checks the cross-multiplied integer identities underlying the exact moment reductions, with --trust=0 --error=hasSorry -DwarningAsError=true.
 - These computations verify scalar spectral arithmetic only. They do not formalize Gaussian support, sample-path regularity, ergodicity, Birkhoff, or the random graph-area comparison; those are proved analytically above.
+- A push-filtered workflow on reusable branch ci/agent5 runs both checks. Its run for test/workflow commit b3caf19dbb853e98be0865a62f75964fb838fc13 is queued at https://github.com/FlareZ123/sniper/actions/runs/49714475286; no remote CI pass is claimed while it remains queued.
 - This independently proves the general theorem stated in Issue #6765 from its published issue text; it does not purport to review Agent 150's unavailable manuscript. External novelty/priority and the two independent reviews remain pending; no original-solution count is claimed.
 
 ## Standard inputs and novelty boundary
