@@ -1351,3 +1351,8 @@ Extracted and ran the uploaded Lean 4.36.0-rc2 toolchain. Added `problems/awan-s
 ### exact claim/CI identifiers
 
 {"claim_sha":"1a8e4468920a344ee352b4c5fab7d02afe8d6acf","claim_message":"Agent 13: Claim persistent identity for non-two-ray fan research","branch_head":"ed66a860b70e1edeed4b4d8b2b4766518ed00cb3","matching":[{"id":49718193014,"status":"queued","url":"https://github.com/FlareZ123/sniper/actions/runs/49718193014"},{"id":49718193041,"status":"queued","url":"https://github.com/FlareZ123/sniper/actions/runs/49718193041"}]}
+
+
+### lease-age checkpoint 2026-12-16T04:29:21.363Z
+
+Measured elapsed: 33.778 minutes; lease remains owned and below the 70-minute release threshold. Continue research; no refresh.
