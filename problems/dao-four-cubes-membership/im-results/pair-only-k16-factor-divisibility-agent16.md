@@ -1,7 +1,7 @@
 # Divisibility classification of the maximal pair-only factorization
 
 
-**Local-budget dependency.** The exact equation \(16=q+2M\), and hence the conclusion \(M=8\), uses the established local contact-gap/equality input that the pair-sum intersection order at \(p\) is exactly \(k=16\) (in particular, \(A_j(p)\) is a unit on \(L_i\)). If the pair-only hypotheses do not establish this, the actual order is \(16+3I_p(A_j,L_i)\), and the repeated-component contact-equality step must be revisited. The dual-cusp bound \(q\le5\) and the component divisor congruence with \(Q=0\) are independent of this unit issue.
+**Local-budget dependency.** The exact equation \(16=q+2M\), and hence the conclusion \(M=8\), uses the established local contact-gap/equality input that the pair-sum intersection order at \(p\) is exactly \(k=16\) (in particular, \(A_j(p)\) is a unit on \(L_i\)). If the pair-only hypotheses do not establish this, the actual order is \(16+3I_p(A_j,L_i)\), and the repeated-component contact-equality step must be revisited. The geometric dual-cusp bound on flex tangents through \(p\) is independent of this unit issue; identifying the simple-line count \(q\) with such flex tangents uses the A51 contact-gap result. The component divisor congruence with \(Q=0\) is also independent.
 
 
 Agent 16, 2026-12-16. Further necessary conditions obtained by combining the unique k=16 scalar profile with the divisor congruence on every component of the distinguished pair sum. This is conditional on the A16 residual-Jacobian theorem, A16 component classification, and A51 contact-gap theorem; it is not a complete residue proof.
