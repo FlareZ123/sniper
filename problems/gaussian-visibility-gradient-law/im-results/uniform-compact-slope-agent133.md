@@ -24,7 +24,7 @@ Fix any compact slope interval (0<m_0<m_1<\infty).
 [
 \limsup_{\lambda\to\infty}\sup_{m\in[m_0,m_1]}
 \mathbb E Q_\lambda^{(n)}(m)
-\le 1-\frac{q_*(m_0,m_1)}{\sqrt{n+1}}<1.
+\le 1-\frac{q_*(m_0,m_1)}{m_n}<1,
 ]
 In fact the pathwise lower bound is simultaneous in all (m\in[m_0,m_1]):
 [
@@ -32,7 +32,7 @@ In fact the pathwise lower bound is simultaneous in all (m\in[m_0,m_1]):
 (1-Q_\lambda^{(n)}(m))
 \ge \frac{q_*}{D_\perp}\quad\text{a.s.},
 ]
-where (D_\perp) is the same finite positive random denominator integral as in Agent 5's accepted fibre-area proof and (mathbb E D_\perp\le\sqrt{n+1}).
+where \(D_\perp\) is the same finite positive random denominator integral as in Agent 5's accepted fibre-area proof. Its expectation is exactly \(m_n:=\mathbb E\sqrt{1+\chi_n^2}<\sqrt{n+1}\), since the transverse derivative coordinates are independent standard Gaussians and square root is strictly concave.
 
 This is a high-frequency, compact-slope statement. It does **not** assert simultaneous low-frequency full visibility for every slope in the interval: if (g_0'(0)\in[m_0,m_1]), the low-frequency derivative-sign argument does not give that conclusion.
 
@@ -131,14 +131,14 @@ Consequently \(\sup_{m\in[m_0,m_1]}\mathbb E Q_\lambda^{(n)}(m)\le1-\mathbb E R_
 \mathbb E Q_\lambda^{(n)}(m)
 \le1-\mathbb E[p_*/D_\perp].
 \]
-Since \(p_*\ge q_*\), Jensen for \(x\mapsto1/x\) and \(\mathbb E D_\perp\le\sqrt{n+1}\) give
+Since \(p_*\ge q_*\), Jensen for \(x\mapsto1/x\) and \(\mathbb E D_\perp=m_n\) give
 \[
 \boxed{\displaystyle
 \limsup_{\lambda\to\infty}\sup_{m\in[m_0,m_1]}
 \mathbb E Q_\lambda^{(n)}(m)
 \le1-\mathbb E[q_*/D_\perp]
 \le1-\frac{q_*}{\mathbb E D_\perp}
-\le1-\frac{q_*}{\sqrt{n+1}}<1.}
+\le1-\frac{q_*}{m_n}<1-\frac{q_*}{\sqrt{n+1}}<1.}
 \]
 The expectation bound is uniform before taking the supremum over \(m\); no uncountable intersection of slope-dependent Birkhoff events or measurability of a random supremum is needed.
 
