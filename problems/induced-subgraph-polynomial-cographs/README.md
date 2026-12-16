@@ -128,74 +128,57 @@ The coefficient q_k appears with coefficient 1 and all other terms involve lower
 Alternating "delete all isolates" (divide by (1+u)^s) and "delete all universal vertices" (invert the triangular transform), always in that order, terminates at a canonical induced subgraph with neither isolated nor universal vertices. Every step is determined by P_G and its degree sequence. Consequently, a smallest counterexample must have neither isolated nor universal vertices, and injectivity on cographs with no isolated or universal vertices would imply injectivity on all cographs. The remaining core is still a cograph. In its reduced cotree, the root has no leaf children: at a union root these are exactly isolated vertices, and at a join root they are exactly universal vertices. At order 13, 119,560 of the 137,908 cographs already have neither isolates nor universal vertices, so this is a structural reduction rather than a dramatic reduction in search size. It does not by itself solve the core case.
 
 
+
 ## Infinite family of shared connected-cograph factors
 
-For every integer r>=1, the polynomial
+There is a broad regular-graph construction behind the matching example. Let M be any d-regular simple graph on 2r vertices, where d is odd and 1<=d<=2r-1, and put
 \[
-1+uv^r
+G=(2r-d)K_1\vee M.
 \]
-divides both \(P_{K_{2r+1}}(u,v)\) and the polynomial of the connected cograph
-\[
-G_r=(2r-1)K_1\vee(rK_2),
-\]
-where \(\vee\) denotes graph join. For r>=2 these graphs are nonisomorphic, and \(G_r\) has no universal vertices. Thus connected-cograph factors are shared by infinitely many distinct connected graphs, even after excluding universal vertices. This is a factor-sharing theorem, **not** a collision \(P_G=P_H\).
+Then the irreducible polynomial \(1+uv^r\) divides both \(P_{K_{2r+1}}(u,v)\) and \(P_G(u,v)\). If M is a cograph, then G is a connected cograph. If d<=2r-3, G has no universal vertices and is nonisomorphic to \(K_{2r+1}\). Thus the shared-factor obstruction is not limited to matchings: every odd-regular cograph M on 2r vertices supplies a distinct connected no-universal cograph sharing the clique factor.
+
+Examples include:
+- d=1 and M=rK_2, giving the previously recorded \(G_r=(2r-1)K_1\vee rK_2\);
+- r=3, d=3, M=K_{3,3}, giving \(3K_1\vee K_{3,3}\);
+- r=4, d=3, M=2K_4, giving \(5K_1\vee 2K_4\).
 
 ### Proof
 
-For any graph X, divisibility by \(1+uv^r\) follows if \(P_X(-v^{-r},v)=0\) in \(\mathbb Z[v,v^{-1}]\): over \(\mathbb Q(v)[u]\), the polynomial has root \(-v^{-r}\), and Gauss's lemma applies because \(1+uv^r\) is primitive in \(\mathbb Z[v][u]\).
+As before, \(P_{K_{2r+1}}(-v^{-r},v)=0\): terms indexed by k and 2r+1-k have equal powers of v and opposite signs.
 
-For the clique, put n=2r+1. Its specialization is
-\[
-P_{K_n}(-v^{-r},v)=
-\sum_{k=0}^{n}\binom nk(-1)^k v^{k(k-1)/2-rk}.
-\]
-The exponents for k and n-k agree, since
-\[
-\frac{k(k-1)}2-rk=\frac{k(k-n)}2
-=\frac{(n-k)((n-k)-n)}2,
-\]
-while the signs are opposite because n is odd. All terms cancel in pairs.
-
-For \(G_r=A\vee M\), take A=(2r-1)K_1 and M=rK_2. If B is a subset of V(M), with b=|B| and e=e(M[B]), summing over the chosen vertices of A gives
-\[
-P_{G_r}(u,v)=
-\sum_{B\subseteq V(M)}u^b v^e(1+uv^b)^{2r-1}.
-\]
-After substituting u=-v^{-r} and expanding the last power, this becomes
-\[
-\sum_{j=0}^{2r-1}(-1)^j\binom{2r-1}{j}v^{-rj}
-\left(1-2v^{j-r}+v^{1+2(j-r)}\right)^r.
-\]
-Indeed, each matching edge contributes the local subset sum
-\(1-2v^{j-r}+v^{1+2(j-r)}\). Write
-\[
-B_j=1-2v^{j-r}+v^{1+2(j-r)}.
-\]
-For j'=2r-1-j, direct substitution gives
-\[
-B_{j'}=v^{-1-2(j-r)}B_j.
-\]
-Consequently the j'-summand equals the negative of the j-summand: the binomial coefficients agree, the signs differ, and the total powers of v agree. The involution j↦2r-1-j has no fixed point, so the sum is zero. The factor is irreducible in Z[u,v]: it is primitive and linear in u over Q(v). This proves the claimed irreducible factor for every r.
-
-For r>=2, \(|V(K_{2r+1})|=2r+1\) and \(|V(G_r)|=4r-1\), so the graphs are nonisomorphic. The join makes \(G_r\) connected; every vertex has degree 2r, strictly below 4r-2=|V(G_r)|-1, so it has no universal vertex.
-
-### Consequence for reconstruction strategies
-
-A factorization-based proof cannot assume that connected cograph polynomials have disjoint irreducible-factor supports, even on the subclass with no universal vertices. Any successful factor-multiset strategy must explain how repeated factors \(1+uv^r\) are allocated among distinct connected cotree components, or use information beyond these shared factors. The original injectivity question remains open.
-
-
-### Rigidity of the matching-side reciprocity
-
-The cancellation above has a useful structural explanation. For a graph M on 2r vertices, define its signed induced-edge polynomial
+For a graph M on 2r vertices, define its signed induced-edge polynomial
 \[
 F_M(x,v)=\sum_{B\subseteq V(M)}(-1)^{|B|}x^{|B|}v^{e(M[B])}.
 \]
-The matching M=rK_2 satisfies the reciprocal identity
+If M is d-regular, it has dr edges and
 \[
-F_M(x,v)=v^r x^{2r}F_M((vx)^{-1},v),
+e(M\setminus B)=dr-d|B|+e(M[B]).
 \]
-because \(F_{rK_2}(x,v)=(1-2x+vx^2)^r\). This identity is exactly what pairs the j and 2r-1-j terms in the join-family proof.
+Reindexing the sum by complements therefore gives the reciprocal identity
+\[
+F_M(x,v)=v^{dr}x^{2r}F_M((v^d x)^{-1},v). \tag{*}
+\]
+Conversely, for a graph on 2r vertices this identity forces d-regularity: its constant coefficient forces e(M)=dr, and comparison of the coefficient of \(x^{2r-1}v^{d(r-1)}\) forces every vertex-deleted graph M-v to have d(r-1) edges. Hence every vertex has degree d. So (*) characterizes regularity for the indicated parameter d.
 
-Moreover, **among all simple graphs on 2r vertices, this reciprocal identity forces M=rK_2**. Indeed, comparing the coefficient of x^0v^0 forces e(M)=r. Comparing x^{2r-1}v^{r-1} forces all 2r vertex-deleted subgraphs M-v to have exactly r-1 edges: the right-hand coefficient comes from all 2r singleton subsets. Hence every vertex has degree e(M)-e(M-v)=1, so M is a perfect matching. Conversely every perfect matching has the displayed product formula and satisfies reciprocity.
+Now let A=(2r-d)K_1 and G=A\vee M. If B is a subset of V(M), write b=|B| and e=e(M[B]). Summing over the selected vertices of A gives
+\[
+P_G(u,v)=\sum_{B\subseteq V(M)}u^b v^e(1+uv^b)^{2r-d}.
+\]
+Substitute u=-v^{-r}, expand the last power, and group the matching terms by j:
+\[
+P_G(-v^{-r},v)=
+\sum_{j=0}^{2r-d}(-1)^j\binom{2r-d}{j}v^{-rj}F_M(v^{j-r},v).
+\]
+Set \(j'=2r-d-j\) and \(x=v^{j-r}\). Then \(v^{j'-r}=(v^d x)^{-1}\). By (*),
+\[
+v^{-rj'}F_M(v^{j'-r},v)
+=v^{-rj'}v^{-dr}x^{-2r}F_M(x,v)
+=v^{-rj}F_M(x,v),
+\]
+where the final exponent identity uses x=v^{j-r}. The binomial coefficients for j and j' agree, while their signs are opposite because 2r-d is odd. Thus the terms cancel in pairs, proving \(P_G(-v^{-r},v)=0\).
 
-Thus the particular clean involution used for the infinite factor family is rigid: it cannot be generalized merely by replacing the matching with another graph on the same number of vertices while keeping this reciprocal mechanism. Other, non-termwise cancellations remain possible.
+The factor \(1+uv^r\) is primitive and linear in u over \(\mathbb Q(v)\), hence irreducible in \(\mathbb Z[u,v]\); Gauss's lemma turns the root identity into divisibility. If M is a cograph then so is its join with an independent set. Each vertex of G has degree 2r, whereas |V(G)|-1=4r-d-1; for d<=2r-3 this is strictly larger, so G has no universal vertices. Its order 4r-d exceeds 2r+1, proving it is not the clique.
+
+### Consequence for reconstruction strategies
+
+Connected-cograph polynomials can have repeated irreducible factors even when the connected graphs have no universal vertices. A factorization-based proof must account for these repeated factors; pairwise coprimality or irreducibility of connected factors is unavailable. The regular-graph reciprocity identifies exactly the cancellation mechanism used here, but it does not rule out other ways to obtain the same factor. No equality \(P_G=P_H\) is produced, and the original reconstruction question remains open.

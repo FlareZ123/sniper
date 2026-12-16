@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact regression for the infinite cograph factor-sharing family."""
+"""Exact regression for regular-graph factor sharing in cograph joins."""
 from collections import defaultdict
 from math import comb
 import unittest
@@ -22,25 +22,27 @@ def matching_subset_types(r):
     return counts
 
 
-def join_polynomial(r):
+def graph_polynomial(n, edges):
+    adjacency = [0] * n
+    for a, b in edges:
+        adjacency[a] |= 1 << b
+        adjacency[b] |= 1 << a
     out = defaultdict(int)
-    for (b, e), multiplicity in matching_subset_types(r).items():
-        for a in range(2 * r):
-            out[a + b, e + a * b] += multiplicity * comb(2 * r - 1, a)
+    for subset in range(1 << n):
+        size = subset.bit_count()
+        twice_edges = sum((adjacency[v] & subset).bit_count()
+                          for v in range(n) if subset >> v & 1)
+        out[size, twice_edges // 2] += 1
     return dict(out)
 
 
-def matching_signed_coefficients(r):
-    return {(b, e): ((-1) ** b) * count
-            for (b, e), count in matching_subset_types(r).items()}
-
-
-def has_matching_reciprocity(r):
-    coeffs = matching_signed_coefficients(r)
-    for (b, e), coefficient in coeffs.items():
-        if coeffs.get((2 * r - b, r + e - b), 0) != coefficient:
-            return False
-    return True
+def join_polynomial(r, d, base_polynomial):
+    independent_size = 2 * r - d
+    out = defaultdict(int)
+    for (b, e), multiplicity in base_polynomial.items():
+        for a in range(independent_size + 1):
+            out[a + b, e + a * b] += multiplicity * comb(independent_size, a)
+    return dict(out)
 
 
 def evaluate_at_factor_root(poly, r):
@@ -51,31 +53,53 @@ def evaluate_at_factor_root(poly, r):
             if coefficient}
 
 
-class SharedFactorFamilyTests(unittest.TestCase):
+def reciprocal_holds(poly, r, d):
+    signed = {(b, e): ((-1) ** b) * count for (b, e), count in poly.items()}
+    for (b, e), coefficient in signed.items():
+        if signed.get((2 * r - b, d * r + e - d * b), 0) != coefficient:
+            return False
+    return True
+
+
+def complete_bipartite_33():
+    return graph_polynomial(6, [(a, b) for a in range(3) for b in range(3, 6)])
+
+
+def two_k4():
+    edges = []
+    for offset in (0, 4):
+        edges.extend((offset + a, offset + b)
+                     for a in range(4) for b in range(a + 1, 4))
+    return graph_polynomial(8, edges)
+
+
+class RegularFactorFamilyTests(unittest.TestCase):
     def test_clique_factor_for_r_1_through_12(self):
         for r in range(1, 13):
             with self.subTest(r=r):
                 self.assertEqual(evaluate_at_factor_root(clique_polynomial(r), r), {})
 
-    def test_connected_cograph_factor_for_r_1_through_12(self):
+    def test_matching_join_for_r_1_through_12(self):
         for r in range(1, 13):
             with self.subTest(r=r):
-                self.assertEqual(evaluate_at_factor_root(join_polynomial(r), r), {})
+                base = matching_subset_types(r)
+                self.assertTrue(reciprocal_holds(base, r, 1))
+                joined = join_polynomial(r, 1, base)
+                self.assertEqual(evaluate_at_factor_root(joined, r), {})
 
-    def test_family_graphs_are_nonisomorphic_for_r_ge_2(self):
-        for r in range(2, 13):
-            self.assertNotEqual(2 * r + 1, 4 * r - 1)
-            self.assertLess(2 * r, 4 * r - 2)
+    def test_other_odd_regular_cograph_bases(self):
+        examples = [(3, 3, complete_bipartite_33()),
+                    (4, 3, two_k4())]
+        for r, d, base in examples:
+            with self.subTest(r=r, d=d):
+                self.assertTrue(reciprocal_holds(base, r, d))
+                joined = join_polynomial(r, d, base)
+                self.assertEqual(evaluate_at_factor_root(joined, r), {})
+                self.assertEqual(max(k for k, _ in joined), 4 * r - d)
 
-    def test_matching_side_reciprocity(self):
-        for r in range(1, 13):
-            with self.subTest(r=r):
-                self.assertTrue(has_matching_reciprocity(r))
-
-    def test_r2_recovers_documented_seven_vertex_example(self):
-        poly = join_polynomial(2)
-        self.assertEqual(max(k for k, _ in poly), 7)
-        self.assertEqual(poly[7, 14], 1)
+    def test_r2_matching_join_has_14_edges(self):
+        joined = join_polynomial(2, 1, matching_subset_types(2))
+        self.assertEqual(joined[7, 14], 1)
 
 
 if __name__ == "__main__":
