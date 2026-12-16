@@ -103,7 +103,12 @@ For either prime (p) with (\operatorname{ord}_p(2)=2\cdot3^k), every (b\ge k) gi
 5\cdot3^b\equiv3^k\pmod{2\cdot3^k},
 \qquad 2^{5\cdot3^b}\equiv-1\pmod p.
 ]
-Thus (p\equiv3\pmod8) makes (2) inert modulo (p), while the Frobenius value (2^t=-1) remains fixed throughout the c=1 ray. These primes are concrete candidates for adding stable quadratic-character sectors to a modular-curve trace argument. Independence and the required higher-modulus sector congruences still need proof; this construction alone does not extend the 16-sector theorem.
+Thus (p\equiv3\pmod8) makes (2) inert modulo (p), while the Frobenius value (2^t=-1) remains fixed throughout the c=1 ray. These primes are concrete candidates for adding stable quadratic-character sectors to a modular-curve trace argument. For such an inert prime (p\equiv3\pmod8), the Frobenius characteristic polynomial of an ordinary elliptic curve over \(\mathbb F_{2^t}\) is (X^2-aX+2^t). Modulo (p), its discriminant is (a^2-4\cdot2^t\equiv a^2+4), which is never zero because (-1) is a nonsquare modulo (p). Hence the number of Frobenius-invariant lines in (E[p]), equivalently the number of rational cyclic subgroups of order (p), is
+[
+1+\left(\frac{a^2+4}{p}\right)
+=1+\left(\frac{D}{p}\right),
+]
+where (D) is the squarefree part of the Frobenius discriminant. This identifies the stable Legendre symbol as an actual modular-curve sector coordinate. Independence and the required higher-modulus sector congruences still need proof; this construction alone does not extend the 16-sector theorem.
 
 ## What this does and does not resolve
 
