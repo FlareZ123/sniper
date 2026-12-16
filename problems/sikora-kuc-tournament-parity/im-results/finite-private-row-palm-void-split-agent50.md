@@ -248,3 +248,33 @@ The endpoint-rank estimate can be combined with A46's bounded two-atom count smo
 Indeed, condition first on the tuple of endpoint values. The Fourier argument in §10 bounds the probability of the target endpoint by ((1-\beta_1)^{r/J_1}). For every endpoint tuple in the support, the conditional count variables remain independent and each has two same-parity atoms with uniformly bounded locations and masses; A46's sum anti-concentration lemma bounds the probability of total (m) by (C(B_0,\beta_0)/\sqrt{k}), uniformly in the endpoint tuple. Multiplication gives the claim.
 
 This is the desired form of local extraction: the endpoint factor pays for the exceptional-row constraints, while the (k^{-1/2}) factor survives for de-Poissonization. The hypotheses are deliberately explicit. Establishing them uniformly for the actual/ghost Palm pattern—especially the all-twists near-resonance condition for nonhomogeneous signature cores, and the cost of pruning rare signature classes—is still open.
+
+
+### 10.2. Quantitative rare-signature pruning
+
+If each core touches at most (J_2) exceptional rows, it has at most (S=2^{J_2}) edge-signature classes. Fix (0<\eta<1/S). For each core, either:
+
+- some signature class has relative mass greater than (1-(S-1)\eta), in which case the union of all other (rare) classes has relative mass at most ((S-1)\eta); or
+- the largest class has mass at most (1-(S-1)\eta), in which case the largest class has mass at least (1/S) and the remaining classes have total mass at least ((S-1)\eta), so at least one second class has mass at least (\eta).
+
+Thus every core is either almost homogeneous, with rare mass at most ((S-1)\eta), or has two signature classes of mass at least (ho=\min(1/S,\eta)). The latter is the quantitative input needed by the marked-endpoint theorem.
+
+Suppose each core's candidate domain has measure at most (L), there are (k) cores, and the base candidate process has intensity multiplier (ho_0). The total rare-region intensity is at most
+[
+\Lambda\le c\eta k,\qquad c=\rho_0 L(S-1).
+]
+If (N_{\rm rare}\sim\operatorname{Poisson}(\Lambda)), then for every (s>0),
+[
+\mathbb E[2^{N_{\rm rare}}\mathbf1_{N_{\rm rare}\ge hk}]
+\le \exp\{-shk+\Lambda(2e^s-1)\}.
+]
+Taking (s=\log(h/(2c\eta))), and choosing (h/(2c\eta)\ge e^2), gives
+[
+\boxed{
+\mathbb E[2^{N_{\rm rare}}\mathbf1_{N_{\rm rare}\ge hk}]
+\le e^{-hk-c\eta k}\le e^{-hk}.
+}
+]
+The actual/ghost weights ((2,1)) are dominated by the all-points weight (2^{N_{\rm rare}}), so the same upper bound applies to the pooled weighted process. This makes the high-count tail of pruned signature classes exponentially negligible.
+
+The complementary event (N_{\rm rare}<hk) is **not** disposed of by this estimate: its remaining vertices and parity constraints must be incorporated into the shared-exception/Palm decomposition. In particular, the bound does not justify simply deleting all rare classes at zero cost.
