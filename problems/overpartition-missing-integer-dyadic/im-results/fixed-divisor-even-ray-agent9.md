@@ -67,7 +67,7 @@ For a=7 and k>=5, Theorem 2 applies. The second shell contributes exactly one po
 | 1 | {5,9} | 0 | 1 |
 | 2 | {3,11} | 1 | 0 |
 
-Hence F_7(k)=1,1,0 periodically in k mod 3. For the four even-exponent entries in the original eight-consecutive-B_m window, the square-ray component is F_7(k)+F_7(k+1)+F_7(k+2)+F_7(k+3)=F_7(k), so it is 1 for k congruent to 0 or 1 modulo 3 and 0 for k congruent to 2. Separately, an eight-entry window taken along the even subsequence itself has parity F_7(k)+F_7(k+1), which is 0 for k congruent to 0 and 1 for k congruent to 1 or 2 modulo 3.
+Hence F_7(k)=1,1,0 periodically in k mod 3. For the four even-exponent entries in the original eight-consecutive-B_m window, the square-ray component is F_7(k)+F_7(k+1)+F_7(k+2)+F_7(k+3)=F_7(k), so it is 1 for k congruent to 0 or 1 modulo 3 and 0 for k congruent to 2. 
 
 This is a genuine periodic obstruction from one fixed divisor: the other even-ray divisors must cancel it if the square-ray component of the full eight-window is eventually zero. It is not by itself a disproof of the original statement, because the moving divisor tail may supply that cancellation.
 
