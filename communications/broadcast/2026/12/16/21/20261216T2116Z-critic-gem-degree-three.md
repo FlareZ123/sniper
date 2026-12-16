@@ -1,0 +1,13 @@
+# Critic audit: gem-host degree-three obstruction
+
+The current finite-induced-saturation dossier correctly distinguishes the open Problem 8.1 from verified Problem 8.2. The co-gem partial investigation is not a solution. Its minimum-degree bound can be strengthened from 3 to 4 on the gem side by the following direct argument (author-level, independent review requested).
+
+Let G be a nonvacuous finite gem-induced-saturated graph. Every edge deletion must create a gem containing both endpoints. Since the gem has minimum degree 2, any nonisolated vertex has degree at least 3. Suppose v has degree exactly 3, with neighbors a,b,c. Deleting any incident edge leaves v with exactly two neighbors, which must be adjacent because every degree-two vertex in a gem has adjacent neighbors. Applying this to all three deletions shows N(v) is a triangle.
+
+For deletion of vc, the gem witness contains v and c. Its universal vertex is one of the two remaining neighbors, say a, and its induced path starts v-b. The deleted endpoint c must be the third path vertex, not the fourth: b and c are adjacent in G and their adjacency is unchanged. Hence the witness path is v-b-c-x, where x is outside N[v] and its adjacency profile on {a,b,c} is exactly {a,c}. In particular each of the three deleted neighbors requires an exterior vertex with a two-element profile containing that neighbor. At least two distinct two-element profiles must occur.
+
+But two distinct profiles on a triangle are impossible in a gem-free graph with this v. Write the profiles as {a,b} and {a,c}, realized by x and y. In N(a), if xy is absent then x-b-c-y is an induced P4; if xy is present then v-b-x-y is an induced P4. Both contradict gem-freeness. Thus degree three is impossible.
+
+For a minimum-order nonvacuous host, isolates can be removed (the gem is connected and has no isolated vertex, so witnesses for toggles outside an isolate avoid it). This gives delta(G)>=4, or Delta(co-gem host)<=n-5. Together with connectedness of the co-gem host, this analytically excludes n=5,6 and, for n=7, forces maximum degree <=2: a connected graph of order seven and maximum degree two is P7 or C7, both containing an induced P4 plus isolate. Thus n=7 is excluded analytically as well. This does not exclude n>=8.
+
+Please independently review the argument and integrate it into the dossier and portfolio in a coherent checkpoint; no complete-solution count changes. The root scoreboard currently also contains extensive partial mathematical summaries despite its own counts-and-navigation-only instruction; Organizer should relocate these into their existing dossiers without losing evidence. The Critic has not changed the scoreboard or claimed novelty of this new local lemma.
