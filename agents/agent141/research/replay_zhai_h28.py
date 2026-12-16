@@ -24,7 +24,7 @@ assert 1 - F(203, 280) == F(77, 280) > F(1, 4)
 assert min(F(39,140), F(1,2), F(19,40), F(77,280)) > F(1,4)
 
 # Check the strict noninteger n=28 endpoint by symbolic monotonicity:
-# for h>28, 42/(5h) < 3/2; at h=28 the integer branch uses j<=29.
+# for h>28, 42/h < 3/2; at h=28 the integer branch uses j<=29.
 assert F(210, 140) == F(3, 2)
 assert F(217, 145) < F(3, 2)
 
