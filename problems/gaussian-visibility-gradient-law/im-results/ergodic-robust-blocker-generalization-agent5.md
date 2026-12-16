@@ -75,39 +75,41 @@ For (y\in B(0,\lambda-2r)), all points (y,y+v,y+2v) lie in (B(0,\lambda)) for ev
 
 ## Extension to arbitrary bounded domains
 
-The compact-cover theorem above is not restricted to a ball or a convex observation window. Let \(D\subset\mathbb R^n\) be any bounded nonempty open domain. Choose axis-parallel open cubes \(Q,C\) with
-\[
-\overline Q\subset D\subset C.
-\]
-The first exists because \(D\) is open and nonempty; the second exists because \(D\) is bounded. Fix \(K_r=\{(v,m):1/r\le |v|\le r,\ |m|\le r\}\), and take the finite robust blocker events \(E_1,\ldots,E_N\) already constructed for this parameter set.
+The compact-cover argument also gives a uniform expected-visibility deficit for every bounded nonempty open domain \(D\), without convexity or boundary regularity. Choose an axis-parallel open cube \(Q\) with \(\overline Q\subset D\), let \(c\) be its center, and choose a larger axis-parallel open cube \(C\), with the same center \(c\), such that \(D\subset C\). Write \(Q_0=Q-c\) and \(C_0=C-c\); these are cubes centered at the origin.
 
-For sufficiently large \(\lambda\), let \(Q_{\lambda,r}\) be the cube obtained from \(\lambda Q\) by removing a margin \(2r\) from each face. If \(y\in Q_{\lambda,r}\), \((v,m)\in K_r\), and \(0\le s\le2\), then each coordinate of \(sv\) has absolute value at most \(2r\), so
+Fix \(K_r=\{(v,m):1/r\le |v|\le r,\ |m|\le r\}\), and take the finite robust blocker events \(E_1,\ldots,E_N\) already constructed for this parameter set. For sufficiently large \(\lambda\), let \(Q_{\lambda,r}\) be the cube obtained from \(\lambda Q\) by removing a margin \(2r\) from each face. If \(y\in Q_{\lambda,r}\), \((v,m)\in K_r\), and \(0\le s\le2\), then each coordinate of \(sv\) has absolute value at most \(2r\), so
 \[
 y+sv\in\lambda Q\subset\lambda D.
 \]
-Thus whenever \(E_i(y)\) holds and \((v,m)\) lies in its parameter neighborhood, the two strict signs at \(s=1/\lambda,2/\lambda\) force a later intersection along a segment wholly contained in the observation domain. The corresponding base point is invisible.
+Thus whenever \(E_i(y)\) holds and \((v,m)\) lies in its parameter neighborhood, the strict signs at \(s=1/\lambda,2/\lambda\) force a later intersection along a segment wholly contained in the observation domain. The corresponding base point is invisible.
 
-Write \(J(y)=\sqrt{1+|\nabla G(y)|^2}\), \(M=\mathbb E J(0)\), and \(q_i=\mathbb E[\mathbf1_{E_i(0)}J(0)]>0\). Ergodicity gives, simultaneously for the finite family,
+Set \(J(y)=\sqrt{1+|\nabla G(y)|^2}\), \(M=\mathbb E J(0)\), and \(q_i=\mathbb E[\mathbf1_{E_i(0)}J(0)]>0\). Define
 \[
-\lambda^{-n}\int_{Q_{\lambda,r}}\mathbf1_{E_i(y)}J(y)\,dy
-\longrightarrow |Q|q_i,
+A_i(\lambda)=\lambda^{-n}\int_{Q_{\lambda,r}}\mathbf1_{E_i(y)}J(y)\,dy,
 \qquad
-\lambda^{-n}\int_{\lambda C}J(y)\,dy
-\longrightarrow |C|M.
+B(\lambda)=\lambda^{-n}\int_{\lambda C}J(y)\,dy.
 \]
-The first integral is a lower bound for invisible graph area in \(\lambda D\); the second is an upper bound for total graph area there, since \(J\ge0\) and \(D\subset C\). Therefore, for the selected \(i\),
+Because \(Q_{\lambda,r}\subset\lambda D\subset\lambda C\), the blocked-area and total-area comparison gives, for every \((v,m)\in K_r\),
 \[
-Q_\lambda(v,m)\le
-1-\frac{\lambda^{-n}\int_{Q_{\lambda,r}}\mathbf1_{E_i(y)}J(y)\,dy}
-{\lambda^{-n}\int_{\lambda C}J(y)\,dy}.
+Q_\lambda(v,m)\le1-\min_{1\le i\le N}\frac{A_i(\lambda)}{B(\lambda)}.
 \]
-Taking the minimum of the finitely many limits gives the deterministic positive constant
-\[
-c_{D,r}=\frac{|Q|}{|C|M}\min_{1\le i\le N}q_i>0,
-\]
-and hence \(Q_\lambda(v,m)\le1-c_{D,r}/2\) eventually, simultaneously for every \((v,m)\in K_r\), on one probability-one event. The same measurable-threshold argument gives the uniform expected-fraction bound.
+(The selected robust event may depend on \((v,m)\), but the minimum does not.)
 
-This argument needs no boundary regularity, convexity, or connectedness of \(D\). It uses only one inscribed cube to supply a positive-volume family of blockers and one circumscribed cube to dominate the random total-area denominator. For the low-frequency full-visibility conclusion, replace \(\overline D\) in the uniform-gradient argument by the compact convex hull of \(\overline D\); this contains every segment between two points of \(D\), so the directional derivative keeps one strict sign along every admissible ray segment.
+The cubes \(Q\) and \(C\) share center \(c\). By stationarity, for each fixed \(\lambda\) the joint law of \((A_1(\lambda),\ldots,A_N(\lambda),B(\lambda))\) is the same as the joint law of the corresponding integrals over the centered cubes \(\lambda Q_0,\lambda C_0\), with the same \(2r\)-erosion on \(Q_0\). The latter are averages of stationary ergodic integrable factors over centered cubes. The multiparameter ergodic theorem therefore gives, almost surely,
+\[
+A_i^0(\lambda)\longrightarrow |Q|q_i,\qquad
+B^0(\lambda)\longrightarrow |C|M.
+\]
+Since \(0\le\min_i A_i^0/B^0\le1\), dominated convergence and equality in joint law yield
+\[
+\limsup_{\lambda\to\infty}\sup_{(v,m)\in K_r}\mathbb E Q_\lambda(v,m)
+\le
+1-\frac{|Q|}{|C|M}\min_{1\le i\le N}q_i
+<1.
+\]
+This is an all-real-scales uniform expected bound. The stationarity step is distributional; it does not assert a common pathwise eventual bound for the original, off-center dilates \(\lambda Q,\lambda C\). The pathwise all-directions theorem above remains as stated for its centered-ball setting.
+
+The low-frequency full-visibility conclusion also extends to such \(D\). In the uniform-gradient argument, use the compact convex hull of \(\overline D\); it contains every segment between two points of \(D\). If \(\Pr(\nabla G(0)\cdot v=m)=0\), the directional derivative has one strict sign throughout this hull for all sufficiently small \(\lambda\), so every admissible ray segment is strictly monotone and \(Q_\lambda(v,m)\to1\) almost surely and in expectation.
 
 ## Low-frequency full-visibility lemma
 
