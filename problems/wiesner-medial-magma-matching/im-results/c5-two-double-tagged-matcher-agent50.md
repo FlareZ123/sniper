@@ -27,25 +27,24 @@ Thus the two rows receiving a pair of arcs at the exceptional colour define two 
 
 ## Exhaustive physical-row mask regression
 
-The independent Python checker at [verify_c5_two_double_input50.py](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/wiesner-medial-magma-matching/sims/agent50/verify_c5_two_double_input50.py) enumerates all 2^14 arc masks for each support and applies the same source, incoming-capacity, no-singleton-at-z, and no-simultaneous-in/out conditions. It then counts the empty-tag masks and the masks available with either double-group tag. The tag-1 and tag-2 counts agree, as they must.
+The independent Python checker at [verify_c5_two_double_input50.py](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/wiesner-medial-magma-matching/sims/agent50/verify_c5_two_double_input50.py) enumerates all (2^{14}) arc masks for each support. It enforces source uniqueness, the per-colour incoming capacities, no simultaneous incoming/outgoing arc at **every** colour, and no singleton at the exceptional colour. A first version checked the no-simultaneous-incidence condition only at the exceptional colour; its larger counts (593, 542, …) were wrong and are superseded below. The C++ `Input` constructor already enforced the condition at all eight colours. The corrected independent checker now matches that exact rule.
 
 | Support index | Exceptional colour z | Tag-0 masks | Tag-1 masks | Tag-2 masks |
 |---:|---:|---:|---:|---:|
-| 1382 | 5 | 125 | 234 | 234 |
-| 1385 | 5 | 128 | 207 | 207 |
-| 1395 | 6 | 123 | 198 | 198 |
-| 1401 | 4 | 150 | 308 | 308 |
-| 1402 | 4 | 164 | 299 | 299 |
-| 1407 | 4 | 150 | 287 | 287 |
-| 1412 | 4 | 160 | 305 | 305 |
-| 1417 | 6 | 132 | 225 | 225 |
-| 1418 | 6 | 132 | 225 | 225 |
-| 1442 | 3 | 160 | 315 | 315 |
-| 1455 | 3 | 164 | 289 | 289 |
-| 1456 | 3 | 164 | 289 | 289 |
+| 1382 | 5 | 40 | 60 | 60 |
+| 1385 | 5 | 46 | 49 | 49 |
+| 1395 | 6 | 48 | 56 | 56 |
+| 1401 | 4 | 43 | 69 | 69 |
+| 1402 | 4 | 48 | 59 | 59 |
+| 1407 | 4 | 40 | 69 | 69 |
+| 1412 | 4 | 42 | 63 | 63 |
+| 1417 | 6 | 48 | 56 | 56 |
+| 1418 | 6 | 44 | 55 | 55 |
+| 1442 | 3 | 44 | 68 | 68 |
+| 1455 | 3 | 48 | 64 | 64 |
+| 1456 | 3 | 44 | 63 | 63 |
 
-The local exhaustive checker passes all 12 support families. The generated row-domain sizes are respectively 593, 542, 519, 766, 762, 724, 770, 582, 582, 790, 742, and 742. The C++ matcher emits this domain size, and the output verifier cross-checks it against the independent Python counts.
-
+The corrected row-domain sizes are respectively 160, 144, 160, 181, 166, 178, 168, 160, 154, 180, 176, and 170. The output verifier checks these strict counts and, when supplied the census, independently reconstructs each PASS witness's 14-arc mask against all eight colour constraints and confirms its tag exactly matches the two-arc group at z.
 ## Exact cost/deficit ledger
 
 For each support, the restored active-star baseline has F=1. The admissible restoration colours in this slice are the star colour w=0 and the three nonstar colours with e_w=2, namely w=5,6,7. The local-cost vector c and pair-deficit budget D satisfy sum_z c_z + D = 5.
