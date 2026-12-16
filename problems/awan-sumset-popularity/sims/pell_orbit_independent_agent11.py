@@ -228,6 +228,8 @@ def check_inert_prime_pinning(limit=80):
     assert factor(12*213696 + 1) == {11: 2, 21193: 1}
     assert factor(384*213696 + 7) == {7: 2, 19: 2, 4639: 1}
     assert far_pair_capacity_sqrt([(19, 19)], 45, 11) == 1
+    assert by_level[(78, 1960936)] == [(45, 78)]
+    assert far_pair_capacity_sqrt([(19, 19)], 78, 11) == 1
     return checked
 
 
