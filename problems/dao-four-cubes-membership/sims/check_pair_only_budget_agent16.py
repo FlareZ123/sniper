@@ -106,7 +106,20 @@ def main():
     # In the a=4,5 branch every simple component through p is transverse,
     # so 15 total simple degree cannot account for all 16 intersection units.
     assert parts[0][0] == 15 < 16
-    print(f"PASS: {total} ordered simple-degree triples; unique residual-Jacobian k=16 profile")
+    feasible_local = set()
+    for q in range(16):
+        for repeated_contact in range(9):
+            if 16 == q + 2 * repeated_contact and (15 - q) % 3 == 0 and q <= 11:
+                feasible_local.add((q, repeated_contact))
+    assert feasible_local == {(0, 8), (6, 5)}, feasible_local
+
+    feasible_onpoint = set()
+    for onpoint_degree in range(1, 6):
+        for offpoint_degree in range(6):
+            if onpoint_degree + offpoint_degree == 5 and offpoint_degree % 3 == 0:
+                feasible_onpoint.add(onpoint_degree)
+    assert feasible_onpoint == {2, 5}, feasible_onpoint
+    print(f"PASS: {total} ordered simple-degree triples; unique residual-Jacobian k=16 profile; exact local patterns {sorted(feasible_local)}")
     
 
 if __name__ == "__main__":
