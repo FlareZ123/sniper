@@ -31,7 +31,7 @@ assert sp.factor(C.subs(u, -3 * v) / v**4 + (k + 2) ** 4 + 15) == 0
 # For integer k>=1, the three line constants are strictly negative.
 for kval in range(1, 100):
     vals = [
-        -(2 * kval + 1) ** 4 / 16,
+        sp.Rational(-(2 * kval + 1) ** 4, 16),
         -(kval - 1) ** 4 - 15,
         -(kval + 2) ** 4 - 15,
     ]
