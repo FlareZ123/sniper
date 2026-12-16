@@ -12,7 +12,7 @@ There exist a symmetric, measurable, strictly positive graphon \(W\) and sample 
 \qquad
 K_j:=\left\lfloor\frac{\sqrt{n_j}}{j+2}\right\rfloor,
 \]
-where \(\alpha>0.999998\) is the measure of the core block. In particular, with probability \(1-o(1)\), simultaneously for every \(1\le K\le K_j\),
+where \(\alpha>0.99999899\) is the measure of the core block. In particular, with probability \(1-o(1)\), simultaneously for every \(1\le K\le K_j\),
 \[
 f_{n_j,K}-g_{n_j,K}\ge (0.999997-o(1))\binom{n_j}{2}.
 \]
@@ -96,8 +96,9 @@ For large \(j\), \(t_j<4\log n<n^2\). With probability \(1-o(1)\), every one of 
 
 Before \(T_j\), the sampled part of \(A_j\) is a nonempty proper subset with no crossing edge, while the core is nonempty. The graph is disconnected, so it cannot be \(K\)-vertex-connected for any \(K\ge1\). Thus every \(f_{n_j,K}\) occurs no earlier than \(T_j\). On the other hand, all minimum-degree-\(K_j\) thresholds have already been reached by \(t_j\), so \(g_{n_j,K}\le t_j\) for every \(K\le K_j\). All \(Y_j\) edges lie strictly between these two hitting steps. Therefore, simultaneously for every \(1\le K\le K_j\),
 \[
-f_{n_j,K}-g_{n_j,K}\ge Y_j
-=(\alpha^2-o_{\Pr}(1))\binom{n_j}{2}.
+f_{n_j,K}-g_{n_j,K}\ge Y_j,
+\qquad
+\frac{Y_j}{\binom{n_j}{2}}\xrightarrow{\Pr}\alpha^2.
 \]
 This proves the theorem.
 

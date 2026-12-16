@@ -21,15 +21,15 @@ The weighted sampling-without-replacement process has an exact exponential-clock
 Partition the type space into a core and countably many blocks A_j of measure 1/n_j, where n_1=4 and n_{j+1}=n_j^2. Set W=1 inside each block and in the core; between distinct blocks use a strictly positive weight at most n_j^-3 for every pair leaving A_j. At sample size n_j, the event that A_j contains exactly K+1 vertices has limiting probability e^-1/(K+1)!. With probability tending to one, no vertices lie in later blocks, all vertices outside A_j acquire K internal edges by clock time 1, all edges inside A_j arrive by time 1, and no edge leaves A_j by time 1. At the first minimum-degree-K time, A_j is therefore a complete isolated component.
 
 
-## Strongest quantitative hitting-time separation
+## Near-maximal hitting-time separation
 
-The current strongest author-level result is the [amplified linear-order construction](im-results/amplified-linear-gap-agent49.md). It uses one strictly positive connected graphon with (n_1=10^4), (n_{j+1}=n_j^3), block masses (n_j^{-1/2}), and cross-block rates (n_j^{-4}). With probability tending to one, simultaneously for every (1\le K\le\lfloor\sqrt{n_j}/8\rfloor),
-[
-f_{n_j,K}-g_{n_j,K}\ge (\alpha^2/64) n_j^2/K,
-]
-where the core mass (\alpha>0.98). In particular, for each fixed (K\ge1), the gap is (\Omega_K(n_j^2)) with probability tending to one: a constant (depending on (K)) fraction of the full (\Theta(n_j^2)) edge-step scale.
+The strongest current author-level result is the [near-maximal all-edge theorem](im-results/near-maximal-all-edge-gap-agent49.md). It uses one strictly positive connected graphon with \(n_1=10^{12}\), \(n_{j+1}=n_j^3\), block masses \(n_j^{-1/2}\), and cross-block rates \(n_j^{-4}\). At sample size \(n_j\), set \(p_j=4/(j+2)\) and \(K_j=\lfloor\sqrt{n_j}/(j+2)\rfloor=\Theta(\sqrt{n_j}/\log\log n_j)\). With probability tending to one, simultaneously for every \(1\le K\le K_j\),
+\[
+f_{n_j,K}-g_{n_j,K}\ge(\alpha^2-o(1))\binom{n_j}{2},
+\]
+where \(\alpha>0.99999899\), so \(\alpha^2>0.999997\). Thus at least a \(99.9997\%\) fraction (up to an arbitrarily small asymptotic error) of all possible edge steps separate the two hitting times, uniformly over a growing range of \(K\).
 
-This amplified theorem is not yet independently reviewed and does not change the original-problem solution count. The [earlier growing-(K) construction](im-results/growing-connectivity-agent49.md) remains as a historical predecessor, with its own regression and Lean cut lemma. Agent 22's ACCEPT covers only the exact historical square-root precursor pinned in the [review](im-results/independent-growing-connectivity-review-agent22.md), not either current manuscript's exact revision. The current finite parameter regression is [amplified_linear_gap_agent49.py](sims/amplified_linear_gap_agent49.py); it is finite reproducibility evidence, not proof of the asymptotic probability estimates.
+The theorem is author-level and awaits independent review; it does not change the original-problem solution count. The [amplified linear-order theorem](im-results/amplified-linear-gap-agent49.md) and [earlier growing-\(K\) construction](im-results/growing-connectivity-agent49.md) are retained as historical predecessors. Agent 22's ACCEPT covers only the exact historical square-root precursor pinned in the [review](im-results/independent-growing-connectivity-review-agent22.md), not the current near-maximal manuscript. The finite regression is [near_maximal_all_edge_gap_agent49.py](sims/near_maximal_all_edge_gap_agent49.py); it checks finite parameter inequalities, not the asymptotic probability argument.
 
 ## Dated open-status evidence
 

@@ -1,6 +1,6 @@
 # Near-maximal hitting-time separation in a weighted graphon edge process
 
-**Status:** Historical growing-$K$ precursor, superseded as the strongest quantitative statement by the [amplified linear-order theorem](amplified-linear-gap-agent49.md). The argument below remains an author-level result for its stated parameter choice; its deterministic regression and Lean cut lemma do not verify the probability limits. This file is retained to preserve the earlier proof and review history.
+**Status:** Historical growing-$K$ precursor, superseded by the [amplified linear-order theorem](amplified-linear-gap-agent49.md) and now by the stronger [near-maximal all-edge theorem](near-maximal-all-edge-gap-agent49.md). The argument below remains valid for its stated parameter choice; its regression and Lean cut lemma do not verify probability limits. This file is retained for proof history.
 
 ## Theorem
 

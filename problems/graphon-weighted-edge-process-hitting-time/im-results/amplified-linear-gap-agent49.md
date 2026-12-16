@@ -1,6 +1,6 @@
 # A linear-order hitting-time gap for every fixed K in one connected graphon
 
-**Status:** New author-level theorem. It strengthens the previously recorded \(n_j^2/(j+2)\) lower bound to a simultaneous \(\Omega(n_j^2/K)\) bound for every \(1\le K\le K_j\), where \(K_j\asymp\sqrt{n_j}\). In particular, for each fixed \(K\), the gap is \(\Omega_K(n_j^2)\) with probability tending to one. This is not yet independently reviewed and does not change the original-problem solution count.
+**Status:** Historical author-level theorem, superseded by the [near-maximal all-edge theorem](near-maximal-all-edge-gap-agent49.md). It strengthens the previously recorded \(n_j^2/(j+2)\) lower bound to a simultaneous \(\Omega(n_j^2/K)\) bound for every \(1\le K\le K_j\), where \(K_j\asymp\sqrt{n_j}\). In particular, for each fixed \(K\), the gap is \(\Omega_K(n_j^2)\) with probability tending to one. This is not yet independently reviewed and does not change the original-problem solution count.
 
 ## Theorem
 

@@ -9,7 +9,7 @@ from __future__ import annotations
 import math
 
 N1 = 10**12
-ALPHA_LOWER = 0.999998
+ALPHA_LOWER = 0.99999899
 log_n = math.log(N1)
 
 
@@ -22,9 +22,9 @@ def check() -> None:
         h = j + 2
         log_k = log_n / 2.0 - math.log(h)
 
-        # p_j=4/h is a valid probability and tends to zero.
+        # p_j=4/h is a valid probability, bounded away from 1, and tends to zero.
         p = 4.0 / h
-        assert 0.0 < p < 1.0
+        assert 0.0 < p <= 0.8
 
         # A_j: mean internal degree >= 3.5 sqrt(n)/h >= 3 K_j.
         log_mu_a = math.log(3.5) + log_n / 2.0 - math.log(h)
@@ -32,7 +32,7 @@ def check() -> None:
 
         # Earlier blocks: mean internal degree >= 2 n^(5/6)/h,
         # much larger than K_j; Chernoff exponent dominates log n.
-        log_mu_old = math.log(2.0) + 5.0 * log_n / 6.0 - math.log(h)
+        log_mu_old = 5.0 * log_n / 6.0 - math.log(h)
         assert log_mu_old - math.log(2.0) > log_k
         assert log_mu_old - math.log(8.0) > math.log(log_n)
 
@@ -44,7 +44,7 @@ def check() -> None:
         assert math.log(1.1) - log_n / 2.0 < 0.0
 
         # Core missing-edge mean is Theta(n^2); its Chernoff exponent dominates log n.
-        log_y_exponent = 2.0 * log_n + 2.0 * math.log(ALPHA_LOWER) - math.log(32.0)
+        log_y_exponent = 2.0 * log_n + 2.0 * math.log(ALPHA_LOWER) - math.log(80.0)
         assert log_y_exponent - math.log(8.0) > math.log(log_n)
 
         # The within-block maximum-clock tail is <= 1/(2 n^2).
