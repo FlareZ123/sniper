@@ -242,6 +242,6 @@ At low frequency the fibre derivative is \(g_0'(\lambda x_1)-m\), which has a fi
 ## Reproducibility
 
 - Added sims/test_fibre_area_review_agent147.py.
-- Four deterministic regressions pass: exact blocker-cube margins; 10,000 seeded square-root Lipschitz checks; rational Taylor enclosures and an exact rational symmetric-block eigenvalue lower bound for the explicit blocker constant; and Simpson evaluation of m_n for 1<=n<=12, confirming the strict Jensen sharpening.
+- Five deterministic regressions pass: exact blocker-cube margins; 10,000 seeded square-root Lipschitz checks; rational Taylor enclosures and an exact rational symmetric-block eigenvalue lower bound for the explicit blocker constant; and Simpson evaluation of m_n for 1<=n<=12, confirming the strict Jensen sharpening.
 - These tests are arithmetic/numerical sanity checks, not formal verification of Gaussian mixing, Birkhoff, the area formula, Fubini, or Fatou.
 - I did not claim a Lean proof of the measure-theoretic argument; the available standalone Lean compiler lacks the required measure-theory library environment.
