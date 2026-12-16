@@ -66,15 +66,18 @@ FULL_CODE_CUT = r"""
    reverse_c.push_back(c0);
    s.clause(reverse_c);
  };
+ int linear[256][17] = {};
+ for (int a=1; a<256; ++a)
+   for (int i=0; i<c.n; ++i) linear[a][i] = linear_value(a, i);
  for (int a=1; a<256; ++a) {
    vector<int> terms;
    for (const auto &edge : pair_edges) {
-     int parity = xor_literal(linear_value(a, edge.i), linear_value(a, edge.j));
+     int parity = xor_literal(linear[a][edge.i], linear[a][edge.j]);
      int term = edge.var == -1 ? parity : and_literal(edge.var, parity);
      if (term) terms.push_back(term);
    }
    for (int i=0; i<c.n; ++i) {
-     int term = and_literal(unmatched[i], linear_value(a, i));
+     int term = and_literal(unmatched[i], linear[a][i]);
      if (term) terms.push_back(term);
    }
    int true_var = 0;
