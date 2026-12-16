@@ -35,6 +35,21 @@ This target is not already registered in the repository portfolio as of the regi
 2. **The \(H_5\) case has a substantial bipartite-target theorem.** Bradač–Gishboliner–Sudakov, [arXiv:2202.10388](https://arxiv.org/abs/2202.10388), prove \(R(H_5,H)=O(e(H))\) for every bipartite \(H\) without isolated vertices (their Theorem 3). They also prove every subdivision of \(K_4\) on at least six vertices is Ramsey-size-linear (Theorem 4); this does not include \(H_5=K_4^*\), the five-vertex one-edge subdivision.
 3. **All three cases are exactly understood against matchings.** The following reduction is included because it is a useful rigorous baseline and gives sharp linear growth in a nontrivial infinite target family. It does not settle arbitrary \(H\).
 
+### General reduction to the 2-core (known; proof reconstructed)
+
+For any fixed forbidden graph \(F\) on \(g\) vertices and any target \(H\) on \(h\) vertices with no isolated vertices,
+\[
+R(F,H)\leq R(F,C_2(H))+(g-1)(h-1), \tag{1}
+\]
+where \(C_2(H)\) is the 2-core obtained by repeatedly deleting vertices of degree at most one. This reduction is recorded in the [27 July 2026 working report for Erdős Problem 568](https://www.erdosproblemaday.com/report/568); the proof below makes the exact dependency explicit.
+
+**Proof.** Let \(N=R(F,C_2(H))+(g-1)(h-1)\), and consider a red-blue colouring of \(K_N\) with no red \(F\). Repeatedly choose a vertex having at most \(h-2\) blue neighbours in the current remaining set, and discard that vertex together with all its blue neighbours. Each step discards at most \(h-1\) vertices. If \(g\) steps were possible, the \(g\) chosen vertices would form a red \(K_g\), since every later chosen vertex survived the earlier vertex's blue-neighbour deletion. This contains \(F\), a contradiction. Thus the process stops after at most \(g-1\) steps, leaving a set \(B\) of at least \(R(F,C_2(H))\) vertices in which every vertex has blue degree at least \(h-1\). There is a blue copy of \(C_2(H)\) in \(B\).
+
+Now take the reverse of a 2-core deletion order for \(H\). Each vertex outside \(C_2(H)\), when reinserted, has at most one neighbour already embedded. If it has none, choose any unused vertex of \(B\). If it has one, choose an unused blue neighbour of the image of that neighbour. At most \(h-2\) vertices besides the parent have already been used, while every vertex of \(B\) has at least \(h-1\) blue neighbours. A valid choice always exists. This embeds all of \(H\) in blue. \(\square\)
+
+Since \(h\leq2e(H)\), (1) shows that a linear bound for \(R(F,C_2(H))\) implies a linear bound for \(R(F,H)\). Splitting the 2-core into connected components and using the standard disjoint-target sum reduction, it is enough to handle connected targets of minimum degree at least two. Thus the matching formulas below and all forest targets are supporting boundary cases; the unresolved core is connected \(\delta(H)\geq2\).
+
+
 ### A general matching-target lemma
 
 Let \(F\) be connected, with \(v=v(F)\), independence number \(\alpha=\alpha(F)\), and vertex-cover number \(\tau=v-\alpha\). Suppose:
