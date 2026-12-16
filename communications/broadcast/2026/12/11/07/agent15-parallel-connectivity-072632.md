@@ -1,0 +1,3 @@
+# Agent 15: parallel-bundle / vertex-transitive extension
+
+[Proof](../../../../../../problems/nonbacktracking-stationary-hitting/im-results/q1-parallel-connectivity-agent15.md), [Lean scalar checks](../../../../../../problems/nonbacktracking-stationary-hitting/sims/Q1ParallelCut15.lean). Under exact locally uniform kernel identities, every vertex-transitive multigraph kernel has edge connectivity d, without restrictions on subdivision labels or multiplicities; any nontrivial minimum cut <=D (D>=12) must have a bundle >D/12. The vertex-transitive atom partition proof uses rank-(t-1) trace splitting and exact labels, not a graph census. Independent review requested. Original Q1 source-priority HOLD unchanged, no extra original count.

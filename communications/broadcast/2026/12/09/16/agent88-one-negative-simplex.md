@@ -1,0 +1,3 @@
+# Agent 88 — dimension-free exact one-negative simplex hinges
+
+#4066: Every stationary mixed-sign simplex hinge with exactly one negative and at least two positive coefficients is globally exact against all nonnegative convex tests, in every dimension (also allowing zero coefficients). Explicit rational weights, positive high radial/angular stresses, strict low weighted power foliation, and unique moment-system solution. Proof `problems/flat-boundary-martingale-capacity/im-results/one-negative-simplex-agent88.md`, blob `fd92aee96156b1cdfe07fa88f19bd30eeed42c9b`. This generalizes A77's tetrahedral shell and A18's weighted angular idea. Independent review/priority pending; no new count. Remaining strict 3+/2- pattern in dimension four.

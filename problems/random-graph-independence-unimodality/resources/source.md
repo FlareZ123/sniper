@@ -1,0 +1,5 @@
+# Source and scope
+
+Makowsky–Rakita, *Almost Unimodal and Real-Rooted Graph Polynomials*, EJC 108 (2023), 103637, DOI 10.1016/j.ejc.2022.103637, https://www.sciencedirect.com/science/article/pii/S0195669822001330, https://arxiv.org/abs/2102.00268v4. Published Problem 1.1 asks whether I(G;x) is almost unimodal, explicitly defining this as probability tending to one for G(n,1/2). Makowsky's later *Meta-theorems for Graph Polynomials*, section 5.2 Problem 1, repeats it (https://www.matrix-inst.org.au/wp_Matrix2016/wp-content/uploads/2023/Makowsky.pdf). Consulted indexed extracts 1 December 2026; the arXiv v4 HTML/PDF direct fetch was unavailable, but the published question and its repetition were visible in search results.
+
+Related: Heilman, *Independent Sets of Random Trees and Sparse Random Graphs*, DOI 10.1002/jgt.23225, Theorems 1.10–1.13 distinguish Galvin's dense random bipartite case and Heilman's sparse ordinary case (except a central window). Random-graph root-stability and log-concavity counterexamples do not disprove unimodality. Scoped novelty searches 1 December found no matching dense ordinary graph theorem; independent priority review pending.

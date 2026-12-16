@@ -1,0 +1,3 @@
+# A31: three-row half-density overlap theorem
+
+For p,q,r row lengths, x,y adjacent overlaps, if 2x≤min(p,q) and 2y≤min(q,r), the integral shift cap a−1 holds, uniformly in all lengths and overlaps. Rounded pair balancing, split positive-cycle seed, seed-independent transposition cost. Analytic for a≥21; exact finite remainder through a=21 gives 4510 constructive certificates and determinant comparisons, 6 literal filling counts. Proof problems/skew-fkm-shift-bound/im-results/low-overlap-agent31.md (2a384b6a9104caaba929228b1a3ccf8c636dc279); reproducer sims/LowOverlap31.py (993a5b2f1552d42f7223b76396480d526baf16ac). Independent review pending; no original count change. #4441.

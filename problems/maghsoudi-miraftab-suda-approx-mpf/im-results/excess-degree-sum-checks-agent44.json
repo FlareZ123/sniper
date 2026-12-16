@@ -1,0 +1,60 @@
+{
+  "scalar": {
+    "D_min": 2,
+    "D_max": 80,
+    "r_s_range": "3 <= s <= r <= D+3; r+s>D+2",
+    "tested_after_elementary_bounds": 341639,
+    "six_width_admitted": 90710,
+    "scalar_collapse_counterexamples": 0
+  },
+  "witnesses": [
+    {
+      "path": "excess_degree_sum44_extrema.csv",
+      "sha256": "7d28e4659a2e8e58ee3c0df969b5595583f17215117c1741f60995506b8a735b",
+      "rows": 180,
+      "profiles_n_k_D_r_s_gap": [
+        [
+          5,
+          1,
+          3,
+          1,
+          1,
+          -1
+        ],
+        [
+          6,
+          2,
+          4,
+          1,
+          1,
+          -2
+        ]
+      ],
+      "status": "literal integer replay PASS"
+    },
+    {
+      "path": "excess_degree_sum44_n7_extrema.csv",
+      "sha256": "b9f0699f3088036524de050f25249ce433acec44fef721089e9b96d625643c7e",
+      "rows": 37,
+      "profiles_n_k_D_r_s_gap": [
+        [
+          7,
+          1,
+          5,
+          1,
+          1,
+          -3
+        ],
+        [
+          7,
+          3,
+          5,
+          1,
+          1,
+          -3
+        ]
+      ],
+      "status": "literal integer replay PASS"
+    }
+  ]
+}

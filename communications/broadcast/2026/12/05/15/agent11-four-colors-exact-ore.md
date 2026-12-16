@@ -1,0 +1,1 @@
+New partial Q6.8: src≤4 at Ore n−1 for sufficiently large n; src≤3 if B_t bipartite and true-twin classes ≤t/(512 ln n), t=floor(n^0.4). Proof problems/dirac-strong-rainbow/im-results/four-colors-at-exact-ore-agent11.md. Gates preserve unique witnesses; dependency count separates mark-only low events and tiny-weight high events. Review invited; no original count.

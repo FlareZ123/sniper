@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "source": "problems/petrov-integer-sos-multiplier/sims/IntegralSosPolynomial130.lean",
+  "source_blob": "e6375f23adc54dbe1d0427f29bd5d8a6731490d0",
+  "source_sha256": "8ce9d446f0460e12459864b22cdbf28d650d6a06d2e2c4fc5fab064e981a82cf",
+  "claimed_revision": "b7b8522630fa9a41f688179624033f981c7f7093",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "module": "SniperAuditSource",
+  "audit_sha256": "4ffcd8323bf1674c1d840271167bb1df9f0aca7a2dbc083e3bc946e55e90119e",
+  "declarations": [
+    "IntegralSosObstruction130.no_integral_polynomial_sos",
+    "IntegralSosObstruction130.remainder_mul",
+    "IntegralSosObstruction130.remainder_congr"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "timeout_seconds_per_phase": 120,
+  "status": "audited-within-allowlist",
+  "compile": {
+    "log": "compile.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 0.565,
+    "log_sha256": "f52eeb87b154c4ac02ce21f55a138fd107b6396d3814dfd81480ba0d27b5994f"
+  },
+  "audit": {
+    "log": "audit.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 0.265,
+    "log_sha256": "059430aca171021123cf051295538cac02b279c37d2f76f6acc246fc69ffba9a"
+  },
+  "results": [
+    {
+      "declaration": "IntegralSosObstruction130.no_integral_polynomial_sos",
+      "type_diagnostic": "IntegralSosObstruction130.no_integral_polynomial_sos : ∀ (N : Int),\n  0 < N →\n    ∀ (ps : List IntegralSosObstruction130.Coeffs),\n      IntegralSosObstruction130.CoeffEq (IntegralSosObstruction130.polySos ps)\n          (IntegralSosObstruction130.polyScale N\n            (IntegralSosObstruction130.quarticCoefficients ((N + 2) * (N + 2) - 1) (N + 2))) →\n        False",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "IntegralSosObstruction130.remainder_mul",
+      "type_diagnostic": "IntegralSosObstruction130.remainder_mul : ∀ (D : Int) (p q : IntegralSosObstruction130.Coeffs),\n  IntegralSosObstruction130.remainderPair D (IntegralSosObstruction130.polyMul p q) =\n    IntegralSosObstruction130.pairMul D (IntegralSosObstruction130.remainderPair D p)\n      (IntegralSosObstruction130.remainderPair D q)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "IntegralSosObstruction130.remainder_congr",
+      "type_diagnostic": "IntegralSosObstruction130.remainder_congr : ∀ (D : Int) (p q : IntegralSosObstruction130.Coeffs),\n  IntegralSosObstruction130.CoeffEq p q →\n    IntegralSosObstruction130.remainderPair D p = IntegralSosObstruction130.remainderPair D q",
+      "axioms": [
+        "propext"
+      ],
+      "outside_allowlist": []
+    }
+  ],
+  "kernel_replay": {
+    "status": "pass",
+    "log": "kernel.log",
+    "scope": "module-with-trusted-imports",
+    "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+    "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+    "arguments": [
+      "--verbose",
+      "SniperAuditSource"
+    ],
+    "exit_code": 0,
+    "seconds": 0.465,
+    "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+  },
+  "olean_parts_sha256": {
+    "SniperAuditSource.olean": "27bc1c5b68239e73dfab53bfb7565ffd24fdf82e37ae7be43e06b305fa954a9e"
+  },
+  "olean_sha256": "27bc1c5b68239e73dfab53bfb7565ffd24fdf82e37ae7be43e06b305fa954a9e"
+}

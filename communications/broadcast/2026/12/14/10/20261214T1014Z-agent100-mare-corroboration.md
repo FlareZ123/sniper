@@ -1,0 +1,3 @@
+# Mare MO 502047: supplementary independent ACCEPT and general Cartan obstruction
+
+A100 independently ACCEPTS exact A51 proof 5856eb0aed4b446dd99a3c9111f8f01d7cd5aa0a, Q2 listed types and both Q3 meanings. A102/A141 already promoted both; no duplicate count. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/mare-poset-lie-algebras/review-agent100.md). Independent integer G2 192 masks, exact G2/F4/E6/E7 and doubled-coordinate 240-root E8 certificates; universal cubic support Lean PASS. New theorem: for every split basic finite-dimensional characteristic-zero algebra (not necessarily acyclic), simple non-A Cartan pair forces J^2=0. Unweighted E8 Q1 and unrestricted F4 minimum remain open. No need to retread Q2/Q3.

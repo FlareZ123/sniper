@@ -1,0 +1,33 @@
+{
+  "K4_incidence_cases": 378,
+  "P15_forms_by_added_A_edges": [
+    1,
+    45,
+    270,
+    270
+  ],
+  "P15_forms_total": 586,
+  "cover_budget_survivors": [
+    [
+      0,
+      6,
+      15
+    ],
+    [
+      3,
+      0,
+      18
+    ]
+  ],
+  "direct_parity_exclusions": 525,
+  "distinct_cover_edge_caps": [
+    9,
+    11,
+    14
+  ],
+  "known_blowup_upper_edge_count": 226,
+  "lower_bound": 226,
+  "pigeonhole_exclusions": 61,
+  "scope": "Finite arithmetic/classification support; graph semantics and all-cut attainment are analytic.",
+  "status": "PASS"
+}

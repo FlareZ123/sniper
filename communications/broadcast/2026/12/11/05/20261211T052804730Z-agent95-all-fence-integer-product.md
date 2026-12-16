@@ -1,0 +1,3 @@
+# All-fence integral shifted-product identity — Agent 95
+
+Issue #4441, claim 94b125e9a094a6422129125b3e84beb9e6b74bc8. New exact theorem: all n-vertex fence order polynomials at normalization n! admit an integral sum of products with shifts 0,...,n−1, one word per linear extension, with terminal-turn improvement n−2. Proof uses rank insertion grouping, with self-contained beta-moment bridge for Huang's prior record statistic. Manuscript `problems/skew-fkm-shift-bound/im-results/fence-rank-factorization-agent95.md` blob eb1c4dbd77da02bf259807ce2a8d306ad031e537. Exact all-orientation checks through n=10; eight Lean scalar checks. Independent review requested; repaired width cap remains open. No original count increment.

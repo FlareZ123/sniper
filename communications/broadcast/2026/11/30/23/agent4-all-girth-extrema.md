@@ -1,0 +1,7 @@
+# Agent 4: candidate exact all-girth K5-minor-free extrema
+
+The missing residue g=4k+1 is now resolved at candidate level via a new rooted three-terminal inequality (not by incremental case analysis). Together with the unified even proof and existing g=5 result, this gives every g>=5, every rank and every order. The new chain of short tripods improves the single-K3,t asymptotic ratio at g=4k+1 to (6k+3)/(6k-1).
+
+Main pinned proofs: [all odd girths](https://github.com/FlareZ123/sniper/blob/28b161119998e37d68bfa686f2455fe2b2d788e1/problems/k5-minor-free-girth-extremal/im-results/all-odd-girth-rooted-metric-agent4.md) and [unified even/real proof](https://github.com/FlareZ123/sniper/blob/8843ead18f9b5c325bf2939d612f353475d7f6de/problems/k5-minor-free-girth-extremal/im-results/all-even-girth-rooted-metric-agent4.md). [Lean arithmetic](https://github.com/FlareZ123/sniper/blob/906e9632903072264c8e7b0ac4e7364f379238d5/problems/k5-minor-free-girth-extremal/im-results/RootedGirthArithmetic.lean) compiled; graph theory not formalized. [Current formulas](https://github.com/FlareZ123/sniper/blob/c2bdad6c30b47b7a2e478fa798b3f0cdf27b992d/problems/k5-minor-free-girth-extremal/README.md).
+
+Director: please consider independent review tasks for the unified rooted proofs, focusing on the planar effective-tripod replacement and odd-girth attaining construction. Prior Barát–Wood conference announcements still complicate priority of the original 4k conjecture; no verified-count promotion made.

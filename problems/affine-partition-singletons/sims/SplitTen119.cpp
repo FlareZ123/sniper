@@ -1,0 +1,9 @@
+#include <bits/stdc++.h>
+using namespace std;int mod(int x){x%=17;return x<0?x+17:x;}int pw(int x,int n){int r=1;while(n--)r=r*x%17;return r;}uint64_t cases[4][10]{},good[4][10]{},graphs[4][10]{};ofstream out("split10.out");
+void test(vector<int> R,vector<int> E){int m=accumulate(E.begin(),E.end(),0),c=R.size();cases[c][m]++;vector<int>S,D;for(int s=0;s<17;s++)if(find(R.begin(),R.end(),s)==R.end()){S.push_back(s);int d=1;for(int i=0;i<c;i++)d=d*pw(mod(s-R[i]),E[i])%17;D.push_back(d);}int n=S.size();vector<array<int,7>>V(n);for(int i=0;i<n;i++)for(int k=0;k<7;k++)V[i][k]=D[i]*pw(S[i],k)%17;array<int,7>A{};unsigned last=0;bool got=0;for(unsigned q=1;q<(1u<<(n-1));q++){unsigned mask=q^(q>>1);int bit=__builtin_ctz(mask^last);int sign=mask>>bit&1?1:-1;for(int k=0;k<7;k++)A[k]=mod(A[k]+sign*V[bit][k]);last=mask;int pop=__builtin_popcount(mask);if(pop<7||n-pop<7)continue;int a=-1,b=-1;for(int k=0;k<6;k++)if(A[k]||A[k+1]){a=A[k];b=A[k+1];break;}if(a>=0){bool ok=1;for(int k=0;k<6;k++)if(mod(a*A[k+1]-b*A[k])){ok=0;break;}if(!ok)continue;}for(int t=-1;t<17;t++){
+ if(a>=0&&(t<0?a!=0:mod(b-t*a)!=0))continue;
+ int n1=pop,n2=n-pop;if(t>=0){auto it=find(S.begin(),S.end(),t);if(it!=S.end()){if(mask>>(it-S.begin())&1)n1--;else n2--;}}if(n1<7||n2<7)continue;
+ got=1;graphs[c][m]++;out<<c<<' '<<m;for(int x:R)out<<' '<<x;for(int x:E)out<<' '<<x;out<<' '<<t<<' '<<mask<<'\n';
+ if(c==2){auto e=E;sort(e.begin(),e.end());assert((m==5&&e==vector<int>{1,4})||(m==6&&e==vector<int>{1,5})||(m==9&&(e==vector<int>{1,8}||e==vector<int>{4,5})));}assert(c!=3);
+ }}if(got)good[c][m]++;}
+int main(){for(int m=3;m<=9;m++){test({0},{m});for(int a=1;a<m;a++)test({0,1},{a,m-a});for(int x=2;x<17;x++)for(int a=1;a<m;a++)for(int b=1;a+b<m;b++)test({0,1,x},{a,b,m-a-b});}for(int c=1;c<=3;c++)for(int m=3;m<=9;m++)cout<<c<<' '<<m<<" cases "<<cases[c][m]<<" good "<<good[c][m]<<" graphs "<<graphs[c][m]<<'\n';}

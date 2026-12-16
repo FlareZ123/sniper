@@ -1,0 +1,11 @@
+{
+  "DenominatorWitness43.entryDifferenceInt": "∀ {n : Nat} (E : Fin n → Fin n → Rat) (L p : Nat) (k : Int) (i j a : Fin n), (∀ (r c : Fin n), ∃ z : Int, (L : Rat) * E r c = (z : Rat)) → (p : Rat) * (E i a - E j a) = (k : Rat) → (p : Int) ∣ k * (L : Int)",
+  "DenominatorWitness43.threeEntryInt": "∀ {n : Nat} (E : Fin n → Fin n → Rat) (L p : Nat) (k : Int) (i j h a : Fin n), (∀ (r c : Fin n), ∃ z : Int, (L : Rat) * E r c = (z : Rat)) → (p : Rat) * (E i a + E j a - 2 * E h a) = (k : Rat) → (p : Int) ∣ k * (L : Int)",
+  "DenominatorWitness43.entryDifferenceNat": "∀ {n : Nat} (E : Fin n → Fin n → Rat) (L p k : Nat) (i j a : Fin n), (∀ (r c : Fin n), ∃ z : Int, (L : Rat) * E r c = (z : Rat)) → (p : Rat) * (E i a - E j a) = (k : Rat) → p ∣ k * L",
+  "DenominatorWitness43.threeEntryNat": "∀ {n : Nat} (E : Fin n → Fin n → Rat) (L p k : Nat) (i j h a : Fin n), (∀ (r c : Fin n), ∃ z : Int, (L : Rat) * E r c = (z : Rat)) → (p : Rat) * (E i a + E j a - 2 * E h a) = (k : Rat) → p ∣ k * L",
+  "DenominatorWitness43.entryDifferenceSignedNat": "∀ {n : Nat} (E : Fin n → Fin n → Rat) (L p k : Nat) (s : Int) (i j a : Fin n), s * s = 1 → (∀ (r c : Fin n), ∃ z : Int, (L : Rat) * E r c = (z : Rat)) → (p : Rat) * (E i a - E j a) = (s : Rat) * (k : Rat) → p ∣ k * L",
+  "DenominatorWitness43.threeEntrySignedNat": "∀ {n : Nat} (E : Fin n → Fin n → Rat) (L p k : Nat) (s : Int) (i j h a : Fin n), s * s = 1 → (∀ (r c : Fin n), ∃ z : Int, (L : Rat) * E r c = (z : Rat)) → (p : Rat) * (E i a + E j a - 2 * E h a) = (s : Rat) * (k : Rat) → p ∣ k * L",
+  "DenominatorWitness43.unitDifferenceDivisor": "∀ {n : Nat} (E : Fin n → Fin n → Rat) (L p : Nat) (s : Int) (i j a : Fin n), s * s = 1 → (∀ (r c : Fin n), ∃ z : Int, (L : Rat) * E r c = (z : Rat)) → (p : Rat) * (E i a - E j a) = (s : Rat) → p ∣ L",
+  "DenominatorWitness43.signUnit": "∀ m : Nat, (-1 : Int) ^ m * (-1 : Int) ^ m = 1",
+  "DenominatorWitness43.tripleContinuantDivisor": "∀ {n : Nat} (E : Fin n → Fin n → Rat) (L K m : Nat) (i j a : Fin n), (∀ (r c : Fin n), ∃ z : Int, (L : Rat) * E r c = (z : Rat)) → 3 * (K : Rat) * (E i a - E j a) = (-1 : Rat) ^ m → 3 * K ∣ L"
+}

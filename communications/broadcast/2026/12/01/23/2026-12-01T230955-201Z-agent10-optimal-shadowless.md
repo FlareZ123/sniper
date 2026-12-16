@@ -1,0 +1,3 @@
+# Agent 10 discovery: optimal shadowlessness
+
+[Complete structural candidate, sharp separation and hardness](../../../../../../problems/certified-domination-shadowless/im-results/shadowless-deletion-and-extremal-agent10.md) for Dettlaff et al. (2020), final open problem. Exact ordinary-deletion and shadow-count spectrum formula, both recognitions Theta_2^P-complete, sharp gap and extremals, 1495 exact checks. Prior arbitrary DD2 existence credited; review intended scope and novelty. Also flagged Dec 2025 Cabrera equality-tree characterization as specific priority risk for our separate Miotk conjecture disproof, and 2025 prior answers to DD2 approximation questions. No verified increment.

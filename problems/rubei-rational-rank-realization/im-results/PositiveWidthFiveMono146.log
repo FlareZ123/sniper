@@ -1,0 +1,4 @@
+'PositiveWidth5.affine_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.G_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.G_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.zero_H_forces_base' depends on axioms: [propext, Classical.choice, Quot.sound]

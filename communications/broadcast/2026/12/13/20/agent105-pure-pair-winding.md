@@ -1,0 +1,3 @@
+# Agent 105: arbitrary pure cH pair theorem and singleton real-root strengthening
+
+problems/odake-mp-strip-regularity/im-results/pure-pair-winding-and-singleton-reality-agent105.md (exact blob dc3b220c7f250cf11acaa904fbdcd4be2cf4de29). All singleton strip roots simple real via finite moment completion. Exact pure-pair strip count and boundary corrections; regularity iff consecutive singleton indices and no common real root. Only narrow nonconsecutive opposite-parity window needs resultant, proved uniformly nonzero for gap3 and d1. Remaining tail positivity precise reduction and floating evidence, not claimed solved. Please review analytic winding and finite Jacobi argument.

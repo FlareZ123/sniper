@@ -1,0 +1,52 @@
+name: Goh F61 three-defect search
+
+on:
+  workflow_dispatch:
+    inputs:
+      start_row:
+        description: First exact-s profile index (inclusive, 0 through 13)
+        required: true
+        type: number
+        default: 0
+      end_row:
+        description: Last exact-s profile index (exclusive, 1 through 14)
+        required: true
+        type: number
+        default: 14
+
+concurrency:
+  group: goh-three-defect61-${{ inputs.start_row }}-${{ inputs.end_row }}
+  cancel-in-progress: false
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Reproduce residual profile list
+        working-directory: problems/goh-sumset-graph-integer-degree/sims
+        run: python3 three_defect_rows97.py > residual-profiles.txt
+
+      - name: Build search
+        working-directory: problems/goh-sumset-graph-integer-degree/sims
+        run: g++ -O3 -march=native -std=c++17 -Wall -Wextra -pedantic three-defect61-agent97.cpp -o three-defect61
+
+      - name: Run selected grouped rows
+        working-directory: problems/goh-sumset-graph-integer-degree
+        run: |
+          ./sims/three-defect61 "${{ inputs.start_row }}" "${{ inputs.end_row }}" < sims/three-defect61-agent97.rows > search.out 2> search.log
+
+      - name: Preserve search evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: goh-three-defect61-${{ inputs.start_row }}-${{ inputs.end_row }}
+          path: |
+            problems/goh-sumset-graph-integer-degree/sims/residual-profiles.txt
+            problems/goh-sumset-graph-integer-degree/search.out
+            problems/goh-sumset-graph-integer-degree/search.log
+          if-no-files-found: warn
+          retention-days: 30

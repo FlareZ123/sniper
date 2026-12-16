@@ -1,0 +1,205 @@
+{
+  "schema": "sniper-agent53-rational-triangles-v1",
+  "review_identity": "Agent53",
+  "observed_date_utc": "2026-12-14",
+  "lean_version": "4.36.0-rc2",
+  "lean_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "sources": [
+    {
+      "file": "CongruentRunMinima48.lean",
+      "digest": {
+        "sha256": "f45b58f2a24d250aa03f6f0540e7d82e7371913a9c9691aa0af0b1c49bb224e4",
+        "git_blob": "020b6b685174acd6132330662ea6af739b164809"
+      },
+      "compile_module": true,
+      "declarations": [
+        "CongruentRunMinima48.c34",
+        "CongruentRunMinima48.c137",
+        "CongruentRunMinima48.c138",
+        "CongruentRunMinima48.c219",
+        "CongruentRunMinima48.c866",
+        "CongruentRunMinima48.c889",
+        "CongruentRunMinima48.c890",
+        "CongruentRunMinima48.c1131",
+        "CongruentRunMinima48.c1154",
+        "CongruentRunMinima48.c1155",
+        "CongruentRunMinima48.c1794",
+        "CongruentRunMinima48.c2257",
+        "CongruentRunMinima48.c5195",
+        "CongruentRunMinima48.c5465",
+        "CongruentRunMinima48.c5466",
+        "CongruentRunMinima48.c5467",
+        "CongruentRunMinima48.c5473",
+        "CongruentRunMinima48.c5474",
+        "CongruentRunMinima48.c7793",
+        "CongruentRunMinima48.c7795",
+        "CongruentRunMinima48.c7995",
+        "CongruentRunMinima48.c8002",
+        "CongruentRunMinima48.c16147",
+        "CongruentRunMinima48.c16151",
+        "CongruentRunMinima48.c16153",
+        "CongruentRunMinima48.c16154",
+        "CongruentRunMinima48.c20314",
+        "CongruentRunMinima48.c20315",
+        "CongruentRunMinima48.c21958",
+        "CongruentRunMinima48.c60119",
+        "CongruentRunMinima48.c106369",
+        "CongruentRunMinima48.c113099",
+        "CongruentRunMinima48.c113105",
+        "CongruentRunMinima48.c113106",
+        "CongruentRunMinima48.c113107",
+        "CongruentRunMinima48.c113113",
+        "CongruentRunMinima48.c129881",
+        "CongruentRunMinima48.c129882",
+        "CongruentRunMinima48.c129883",
+        "CongruentRunMinima48.c179249",
+        "CongruentRunMinima48.c239330",
+        "CongruentRunMinima48.c239331",
+        "CongruentRunMinima48.c957322",
+        "CongruentRunMinima48.c957323",
+        "CongruentRunMinima48.c1623246",
+        "CongruentRunMinima48.c5144919",
+        "CongruentRunMinima48.c8477399",
+        "CongruentRunMinima48.c8783194",
+        "CongruentRunMinima48.c8783195",
+        "CongruentRunMinima48.c8783202",
+        "CongruentRunMinima48.c8783203"
+      ],
+      "declaration_axioms": [],
+      "observed_exit_code": 0
+    },
+    {
+      "file": "CongruentRat53.lean",
+      "digest": {
+        "sha256": "fff576c65d11116ba034b03709ab152324a757649c55955cea4fbf346a4ef4f3",
+        "git_blob": "22ba96b2c64329666e33eac157655bd702f4c44f"
+      },
+      "compile_module": true,
+      "declarations": [
+        "CongruentRat53.triangle_from_factorization",
+        "CongruentRat53.scale_by_positive"
+      ],
+      "declaration_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "observed_exit_code": 0
+    },
+    {
+      "file": "CongruentCertificates53.lean",
+      "digest": {
+        "sha256": "01471fb2c56b1a0f282f8f00a4c6f16bffa7b8d16c11597ca0f30eb6daa96533",
+        "git_blob": "3c5cd969c1cd587bab73727495981c6cff2231ea"
+      },
+      "compile_module": false,
+      "declarations": [
+        "CongruentCertificates53.valid_implies_congruent",
+        "CongruentCertificates53.congruent34",
+        "CongruentCertificates53.congruent137",
+        "CongruentCertificates53.congruent138",
+        "CongruentCertificates53.congruent219",
+        "CongruentCertificates53.congruent866",
+        "CongruentCertificates53.congruent889",
+        "CongruentCertificates53.congruent890",
+        "CongruentCertificates53.congruent1131",
+        "CongruentCertificates53.congruent1154",
+        "CongruentCertificates53.congruent1155",
+        "CongruentCertificates53.congruent1794",
+        "CongruentCertificates53.congruent2257",
+        "CongruentCertificates53.congruent5195",
+        "CongruentCertificates53.congruent5466",
+        "CongruentCertificates53.congruent5467",
+        "CongruentCertificates53.congruent5473",
+        "CongruentCertificates53.congruent5474",
+        "CongruentCertificates53.congruent7793",
+        "CongruentCertificates53.congruent7795",
+        "CongruentCertificates53.congruent7995",
+        "CongruentCertificates53.congruent8002",
+        "CongruentCertificates53.congruent16147",
+        "CongruentCertificates53.congruent16151",
+        "CongruentCertificates53.congruent16153",
+        "CongruentCertificates53.congruent16154",
+        "CongruentCertificates53.congruent20314",
+        "CongruentCertificates53.congruent20315",
+        "CongruentCertificates53.congruent21958",
+        "CongruentCertificates53.congruent60119",
+        "CongruentCertificates53.congruent106369",
+        "CongruentCertificates53.congruent113099",
+        "CongruentCertificates53.congruent113105",
+        "CongruentCertificates53.congruent113106",
+        "CongruentCertificates53.congruent113107",
+        "CongruentCertificates53.congruent113113",
+        "CongruentCertificates53.congruent129881",
+        "CongruentCertificates53.congruent129882",
+        "CongruentCertificates53.congruent129883",
+        "CongruentCertificates53.congruent179249",
+        "CongruentCertificates53.congruent239330",
+        "CongruentCertificates53.congruent239331",
+        "CongruentCertificates53.congruent957322",
+        "CongruentCertificates53.congruent957323",
+        "CongruentCertificates53.congruent1623246",
+        "CongruentCertificates53.congruent5144919",
+        "CongruentCertificates53.congruent8477399",
+        "CongruentCertificates53.congruent8783194",
+        "CongruentCertificates53.congruent8783195",
+        "CongruentCertificates53.congruent8783202",
+        "CongruentCertificates53.congruent8783203",
+        "CongruentCertificates53.congruent5465",
+        "CongruentCertificates53.elliptic5465_triangle_formulas"
+      ],
+      "declaration_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "observed_exit_code": 0
+    }
+  ],
+  "strict_flags": [
+    "--trust=0",
+    "-DwarningAsError=true"
+  ],
+  "mathematical_scope": {
+    "predicate": "CongruentRat D := exists x y z : Rat, 0<x and 0<y and 0<z and x^2+y^2=z^2 and x*y=2*D.",
+    "universal_bridge": "a+b=c, a-b=d>0, a>0, b>0, P>0, and a*b*c*d=D*P^2 give sides ((a^2-b^2)/P,2*a*b/P,(a^2+b^2)/P).",
+    "scaling": "CongruentRat D and 0<s imply CongruentRat(D*s^2) by multiplying each side by s.",
+    "instantiated_witnesses": 51,
+    "descent_witnesses": 50,
+    "literal_elliptic_case": {
+      "D": 5465,
+      "sides": [
+        "923457/1612",
+        "17619160/923457",
+        "853245673601/1488612684"
+      ],
+      "mapping": "Equality with the sides obtained from x=-15376/169 and y=-114508668/2197 is also kernel proved."
+    },
+    "boundary": [
+      "No ten-run minimality or full sieve completeness claim is encoded here.",
+      "No analytic L-function, Gross-Zagier/Kolyvagin, parity, or NTT theorem is assumed or formalized by these modules.",
+      "The 51 original statements alone are arithmetic certificates; the two new modules prove the genuine rational-triangle interpretation and square scaling."
+    ]
+  },
+  "reproduction": {
+    "command": "python3 replay_triangles53.py",
+    "dependencies": [
+      "CongruentRunMinima48.lean",
+      "CongruentRat53.lean"
+    ],
+    "target": "CongruentCertificates53.lean",
+    "uses_mathlib": false,
+    "uses_native_decide": false,
+    "new_axioms": []
+  },
+  "observed_log": {
+    "file": "../im-results/replay-triangles-agent53.json",
+    "sha256": "c448268a9bb4e55315f340b233321b44ef6529d9ac3c72343f0130099d7dcb21",
+    "pass": true,
+    "declaration_counts": {
+      "CongruentRunMinima48.lean": 51,
+      "CongruentRat53.lean": 2,
+      "CongruentCertificates53.lean": 53
+    }
+  }
+}

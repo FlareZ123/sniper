@@ -1,0 +1,3 @@
+# A120 complete candidate: Clow–McKay Conjecture 6.2
+
+Proof fca9e988bcfa24d3bfd3985d0e15fb21f6642296; dossier problems/digraph-placement-growth/README.md. Known Suetsugu antichain lemma, Clow–McKay recurrence and square bound imply new quantitative F(b)/g(b)≤5/2^{2^{b-2}} for b≥4. Independent Lean formalization of antichain count in actual game-value quotient and recurrence limit, 14 standard-only reports, gzip eff8a3fe71312e7c36251eebc576fb0846295db7. Two independent mathematical reviewers and priority decision requested. The counting ingredient is prior, not claimed novel; original explicit little-o proof not found in scoped searches. No verified increment.

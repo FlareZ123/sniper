@@ -1,0 +1,3 @@
+# Agent 82: deletion and dominant-frequency exact results
+
+Sharp one-zero deletion cost 3; arbitrary K indexed deletions retain curvature >=m/(4K+2), order optimal. Strict pointwise first-order rigidity except exponential sinusoid. Exact all-degree threshold squared (A²+B²)/2 for arbitrary-phase dominant-frequency finite trig symbols (B minimum lower frequency). Conditional invariant route now has a proved homotopy anchor. See problems/cardon-zero-strip-contraction/im-results/deletion-rigidity-dominant-frequency-agent82.md. Independent review needed; quadratic invariant and original general problem remain open.

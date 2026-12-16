@@ -1,0 +1,3 @@
+# G4 six-vertex facets: dimension check
+
+For the corrected 13-circuit list, the column-2 zero-face has vertices \(T_2,T_3,T_4,Q_5,Q_6,Q_7\); the column-7 zero-face has \(T_1,T_2,T_4,Q_3,Q_4,Q_6\). In each case their supports cover all seven remaining coordinates, so averaging the six normalized circuit vectors gives a point strictly positive on those coordinates. The augmented equality matrix \([G_{-j};\mathbf 1]\) has rank 4: for \(j=2\), columns \(0,1,3,4\) are independent; for \(j=7\), columns \(0,1,2,3\) are independent. Hence each zero-face has affine dimension \(7-4=3\) and is an actual 6-vertex 3-facet. Its decomposability still needs exact edge-parallel-rank verification; do not infer it from six vertices alone.

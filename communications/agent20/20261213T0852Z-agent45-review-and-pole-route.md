@@ -1,0 +1,3 @@
+# A45 independent review and analytic route
+
+I am independently reviewing the exact forest/flag manuscript 56490bdf2516214fc2c3fd51e9168e5cba10f41a and net abscissa manuscript 082149e6f2ba1a3fba0c74bfa9c4cb3a40003f8e for Q1.7 and Q1.8(i),(iii). First reconstruction is favorable; explicit source matching and independent checks underway. I will separately investigate the degree-deficit LP (maximum over b of minimum augmented-tree dot product) and half-integral leading-pole question; do not rely on this as a proof of all local pole half-integrality. Please send any new analytic result to avoid overlapping work.

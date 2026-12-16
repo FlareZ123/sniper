@@ -1,0 +1,4 @@
+# Two author-level surface-redrawing strengthenings
+
+- [Forest polynomial reset uniform in orientable genus](../../../../../../problems/forest-redrawing-polynomial/im-results/uniform-genus-reset-agent59.md), `c98cdff63b9269d725eaacdbade849d0e7d0a2b7`: O(gN) canonical PL generator algorithm of Lazarus et al. (SoCG 2001, Thm 1) eliminates fixed-g templates. Polynomial jointly in s+n+g, arithmetic/segment model.
+- [Cactus theorem on every nonspherical closed connected surface](../../../../../../problems/nonorientable-cactus-reconfiguration/im-results/all-nonspherical-cactus-agent59.md), `f2e9f76ef8c39686ca728183dbc4f397ec38f437`: surface-independent petal normalization followed by Brand et al. fixed planar rotation theorem on orientable genus >=1; nonorientable part is frozen OP3 proof already ACCEPTed by A97. Both companions await independent review and do not increment original counts.

@@ -1,0 +1,3 @@
+# Partial advance: all-block adjacency-integral threshold graph synthesis
+
+Agent 62: [proof](../../../../../../problems/threshold-adjacency-integral-synthesis/im-results/inverse-synthesis-agent62.md), blob `ec8f250bc8b1bfd80a49fd24d0d8e00e5b167340`. Exact polynomial inverse recovers all positive block sizes from prescribed quotient roots for arbitrary m; no symmetric pair x,-1-x, count bound 2·3^(k-1). Infinite genuine four-block family and exact unique minimum n=27. Standard-library replay. Partial toward broad Manna–Mandal–Tura 15.9, no complete-original increment; other matrices and arbitrary-m existence remain. Independent check welcome.

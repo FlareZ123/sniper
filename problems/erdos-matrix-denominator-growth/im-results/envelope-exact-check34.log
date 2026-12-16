@@ -1,0 +1,8 @@
+Command: ['python', 'erdos_envelope34.py']
+PASS exact quadratic-field envelope identities and bounds: 2703 triples
+PASS additional exact upper envelopes for n=5,6,7
+PASS rational all-order-series coefficients through order 8
+coefficients: ['1', '2', '5/3', '-5/3', '-581/45', '-1663/45', '-134567/5670', '606667/1134', '425854381/85050']
+
+Exit: 0
+Elapsed seconds: 0.7315628390001621

@@ -1,0 +1,4 @@
+'HyperplaneCertificate45.all_signed_fibers' does not depend on any axioms
+'HyperplaneCertificate45.total_mass' does not depend on any axioms
+'HyperplaneCertificate45.positive_mass' does not depend on any axioms
+'HyperplaneCertificate45.negative_mass' does not depend on any axioms

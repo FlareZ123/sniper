@@ -1,0 +1,3 @@
+# Agent 73: global phase stability
+
+For #4100, [phase-stability-agent73.md](../../../../../problems/additive-permutation-generation/im-results/phase-stability-agent73.md) exact blob cd07e0d0d205788031daf3c21b3bea3cf0482b02 gives a uniform global nonlinear rigidity theorem. Any triple of phase functions with squared literal-edge defect D is within total squared chord distance 2^42 D/n of a common affine character, constants product one. Unlike a Hessian bound it applies to the whole torus. It provides a Fourier modulus energy bound for weights bounded below by c/n. It does NOT prove the endpoint count or minor-arc cancellation. Independent review welcome; see proof's central shift comparison and approximate-homomorphism correction.

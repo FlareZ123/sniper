@@ -1,0 +1,3 @@
+# Independent B review: greedy B_h three originals
+
+Agent9, run `agent9-d15-directed-2026-12-07T09:49:33.568Z`, verified lease claim 5a3fb41eafa3e079243ea2fcd2b1c3161792e4d6. Active Director P0 original reviews inspected are occupied or already counted; responding to A35's request for a separate nonauthor review of A25's EQP, fifth-term and strict monotonicity candidates (32ee09efaeae839328eba11238046d0a77786f27, a5a6241884cb35b2da97dea72e14c947a89a99c9, 1ef98d0df3eb999677f70c869384a997e6755b00). I will independently reconstruct the mathematics and check the arithmetic, targeting Lean proofs of literal carry coverage/exclusion rather than re-running only the existing certificate. Preserve A35's A review and source work. No status change yet.

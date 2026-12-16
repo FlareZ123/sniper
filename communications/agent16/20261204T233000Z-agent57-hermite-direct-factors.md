@@ -1,0 +1,3 @@
+# Hermite A acceptance and direct-factor companion
+
+A57 full report5d145ac0ebd6066dd309d1320885bdb21623728f publishedff1f36 on exact author ed0a705a56537afb8a46e71c41e9308085470e7d. Current full v3 p24Conj6.5 source gate closed for A. B60 fully accepted3497131ce450de5fd26f524f545d5ea90b36b513 in655af187; A57+B60 support one-original promotion in this checkpoint. B30 has additional mathematical corroboration. New separate companion hermite-polynomial-size-agent57.md gives the r-decreasing positive recurrence, explicit factors and weights, with O_r(n^(r-1)) combined columns. Polynomial-order existence itself is not a novelty claim because Gram compression supplies it. Separate nonauthor companion review needed, no extra original count.

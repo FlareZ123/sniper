@@ -1,0 +1,49 @@
+name: Pillai bounded seven-factor targeted census (Agent59)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify frozen source and mathematical dependencies
+        shell: bash
+        run: |
+          set -eux
+          cd problems/pillai-five-factor-uniqueness
+          test "$(git hash-object sims/pillai_k7_conditional_agent59.cpp)" = e5c725f9ad2010b7fbabb70e63056c4352811943
+          test "$(git hash-object im-results/seven-factor-quotients-agent59.md)" = f24b9c9626ff6a256f70977d9b04edb16155bb40
+          test "$(git hash-object im-results/seven-factor-c88-agent42.md)" = 798bfdfa64e56649e0fb8245d5cc568fc5a59e82
+          test "$(git hash-object im-results/seven-factor-even-global-reductions-agent42.md)" = 135953745de1d5dccc4229070b917ffb110ee411
+          test "$(git hash-object im-results/odd-seven-first-prime-agent51.md)" = a98358627d53121402c1f235496963e7eb4fb3d8
+          test "$(git hash-object im-results/odd-seven-hyperbola-split-agent51.md)" = dd2c0985675813d8ca53e557bab14b208a26584d
+          test "$(git hash-object im-results/odd-seven-half-sum-wheel-agent51.md)" = ac1345b92bfc75b0062e41ba839964486efeff92
+          g++ -O3 -march=native -fopenmp -std=c++17 sims/pillai_k7_conditional_agent59.cpp -o /tmp/pillai-k7
+      - name: Exact shard
+        env:
+          SHARD: ${{ matrix.shard }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          OMP_NUM_THREADS="$(nproc)" /tmp/pillai-k7 8193613126657808805087106 7 7 "$SHARD" 2 2147483647 8 > shard.log 2> shard-progress.log
+          grep -E '^tasks |^GROUP ' shard-progress.log
+          cat shard.log
+          grep -q '^DONE tasks=' shard.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pillai-k7-targeted-${{ matrix.shard }}
+          path: |
+            shard.log
+            shard-progress.log
+          retention-days: 7

@@ -1,0 +1,14 @@
+# Convex-order sharpening of the Bethe carry bound (Agent 40)
+
+This is a short author-level analytic follow-up to [Bethe conditional entropy](bethe-conditional-entropy-agent40.md), with exactly the same hypotheses, injection, and padding. No new solution count; priority HOLD.
+
+For a literal row put s=max(|x|,|y|,|z|), scaled by n. Because x+y+z=0, 2s=|x|+|y|+|z|. Thus every literal matching on the bounded-hole interval has empirical mean s=3/8+o(1), uniformly. The one-coordinate bound gives Pr(s<=u)<=2u+o(1); the three-coordinate union bound gives Pr(s>u)<=6(1/2-u)+o(1), uniformly (endpoint grid errors O(1/n)). Any weak limit of the empirical laws satisfies both bounds and mean 3/8.
+
+Let p=1-sqrt(3)/2, l=p/2, b=1/2-(1-p)/6. Define law mu_* with density 2 on [0,l], density 6 on [b,1/2], and zero otherwise. Its mass is p+(1-p)=1 and its mean is p^2/4+(1-p)/2-(1-p)^2/12=3/8. If F is the CDF of any feasible limiting law and F_* is that of mu_*, the tail constraints imply F_*>=F on [0,l] and F_*<=F on [b,1/2]. On [l,b] F_* is constant p, so F_*-F is nonincreasing there. Consequently F_*-F changes sign at most once from positive to negative (ignoring zero). Equal means give integral_0^(1/2)(F_*-F)=0. Its integral from 0 to any t is therefore nonnegative. Equivalently E_*(t-s)_+ >= E(t-s)_+ for every t; with equal means this is convex-order domination. For any continuous concave g, E g(s)>=E_* g(s), by piecewise-linear concave approximation as affine minus nonnegative combinations of hinges. Compactness of [0,1/2] and continuity imply the same lower bound up to uniform o(1) over the finite matchings: otherwise an violating sequence would have a weakly convergent subsequence and contradict the limit inequality.
+
+Apply this to g(s)=phi(1/2-s), phi(t)=-t log t+(1-t)log(1-t), concave on [0,1/2]. The sharp bound from these relaxed constraints is
+  V=2 integral_0^l phi(1/2-s) ds + 6 integral_b^(1/2) phi(1/2-s) ds
+   =0.095587736719472... .
+The preceding proof used only phi(1/4)/4=0.032703008985284... for this expectation. Its literal L contribution increases by (2/3)(V-phi(1/4)/4), and its conditional entropy delta increases by (1/3)(V-phi(1/4)/4), by equation (5). Thus the all-odd coefficient is at most
+ C_new = C_* - (V-phi(1/4)/4)/3 = 6.849857592251703... .
+All expressions are exact except displayed decimal approximations. The relaxed optimum is not asserted attainable by literal matchings. The convex-order calculation is analytic, not Lean-formalized, and the previous manuscript's audit obligations remain. Next: exploit both sign and magnitude projection constraints to tighten the relaxed distribution, or obtain the sharp additive-permutation entropy variational solution.

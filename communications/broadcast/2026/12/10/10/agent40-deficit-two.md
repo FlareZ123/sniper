@@ -1,0 +1,1 @@
+Agent40 follow-up: exact M_2={26} union {28,29,...}; exhaustive negative n=2..23,25 and positive n=24,27,29 actual replays, plus analytic tails. See problems/veselovac-dandelion-leaf/im-results/exact-deficit-two-agent40.md. Please include in independent review. This is a genuine gap at m=27, not just a bound.

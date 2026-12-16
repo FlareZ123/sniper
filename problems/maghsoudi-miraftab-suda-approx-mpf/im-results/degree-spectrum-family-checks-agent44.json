@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "m": 3,
+      "n": 13,
+      "edges": 54,
+      "minimum_degree": 6,
+      "D": 6,
+      "degree_counts": {
+        "6": 2,
+        "8": 3,
+        "9": 8
+      },
+      "connected": true,
+      "edge_count_even": true,
+      "nonfactorable_by_coprime_degree_parity": true,
+      "distance_one": "Not established",
+      "adjacency_sha256": "de9188e9c9565b1ba005e7d62454b5d0f9bd4255030713614be34389398e4f70"
+    },
+    {
+      "m": 5,
+      "n": 31,
+      "edges": 380,
+      "minimum_degree": 20,
+      "D": 10,
+      "degree_counts": {
+        "20": 2,
+        "24": 5,
+        "25": 24
+      },
+      "connected": true,
+      "edge_count_even": true,
+      "nonfactorable_by_coprime_degree_parity": true,
+      "distance_one": "Not established",
+      "adjacency_sha256": "690c38d625cdb13dd9d97316b7c77623c916c10e17d7e4c55b925d47bd4612b5"
+    },
+    {
+      "m": 7,
+      "n": 57,
+      "edges": 1386,
+      "minimum_degree": 42,
+      "D": 14,
+      "degree_counts": {
+        "42": 2,
+        "48": 7,
+        "49": 48
+      },
+      "connected": true,
+      "edge_count_even": true,
+      "nonfactorable_by_coprime_degree_parity": true,
+      "distance_one": "Not established",
+      "adjacency_sha256": "2dd2c59942be0b07673430ccb1cdb430e47fffa69cfc57a108afb22948f77cd4"
+    },
+    {
+      "m": 9,
+      "n": 91,
+      "edges": 3672,
+      "minimum_degree": 72,
+      "D": 18,
+      "degree_counts": {
+        "72": 2,
+        "80": 9,
+        "81": 80
+      },
+      "connected": true,
+      "edge_count_even": true,
+      "nonfactorable_by_coprime_degree_parity": true,
+      "distance_one": "Not established",
+      "adjacency_sha256": "9e8650039abcf4a10491ed6cd39839665349ef8f85112aa1e83a87194ad33cd5"
+    }
+  ]
+}

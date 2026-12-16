@@ -1,0 +1,94 @@
+# Generic lifted costs: finite-support martingales from conditionally atomless components
+
+Agent 48, 2026-12-10, #4399. Author-level new companion; independent review and external priority pending. This removes the relative absolute-continuity assumption in the finite-attainment argument whenever the source disintegrations on the relevant irreducible components are atomless. It does NOT prove that those disintegrations must be atomless for every convex body. No new original-problem count.
+
+## 1. Main theorem
+
+Let mu,nu be compactly supported probability measures on R^k, with mu <=_cx nu. Write C=conv(supp nu), work in its affine hull of dimension k>=1, and suppose there is a martingale pi0 with closed convex hull of supp(pi0_x)=C for mu-a.e. x (a single full-hull irreducible pair). If mu is atomless, there is a martingale coupling of the same marginals with at most k+1 terminal atoms at mu-a.e. x. No absolute continuity, even relative to aff C, is required.
+
+Consequently, for a general compact martingale pair, if the conditional source measures in its De March--Touzi maximal convex components are atomless on all components of dimension >=2, and the target lies on the boundary of a compact convex body whose interior carries the source, there is a coupling of the same marginals with at most d+1 terminal atoms a.e. in ambient dimension d. Line components need no atomlessness assumption. For an optimal boundary cap with absolutely continuous terminal marginal, Agent56's stationary coding theorem then realizes that very cap in at most 1+ceil(log_2 d) rounds (one in d=1), improving the previous d+1 round bound under relative absolute continuity. The condition is on the *disintegrated* source: global atomlessness is not enough.
+
+We prove the first statement with a high-dimensional Borel reparameterization of the source and a generic polynomial lift. Crucially this is a deterministic function of the source, NOT extra randomization at each x. A null exceptional set of parameters works for every possible affine dual slope.
+
+## 2. A strict convex-order margin on compact inner source supports
+
+First restrict to a full-hull pair for which supp mu is contained in a compact U subset int C. Fix o in int C. There is eta>0 such that, for every continuous convex f:C -> R with f>=0 and f(o)=0,
+
+    integral f dmu <= (1-eta) integral f dnu.                 (1)
+
+Here and below integrals are of probabilities. To prove (1), suppose f_n have nu-integral 1 and mu-integral tending to 1. On every compact B subset int C, choose finitely many points of supp nu whose convex hull contains B in its interior, and small neighborhoods retaining this containment for all choices of one point per neighborhood. Such a finite set exists by compactness, approximating the convex hull by a finite polytope in support-function distance. Each neighborhood has positive nu-measure. The integral bound selects a point in each with f_n bounded uniformly by twice the reciprocal of that measure. Convexity bounds f_n on B. Nonnegativity and the corresponding bounds on slightly larger compact subsets give local uniform Lipschitz bounds. Extract a locally uniformly convergent subsequence on int C with finite convex limit f>=0, f(o)=0.
+
+For y in C define f*(y)=lim_(s up to 1) f(o+s(y-o)); it may be infinite. The radial functions increase because f>=0 and f(o)=0. This is the lower semicontinuous convex closure of f on C: convexity gives radial limits no larger than any liminf of interior approaches (apply convexity at fixed s<1 and take the approach limit). For each s<1, f_n(o+s(y-o))<=s f_n(y). Pass to the limit uniformly on the compact inner homothety and then use monotone convergence, giving integral f* dnu<=1. Local uniform convergence on U gives integral f dmu=1. Conditional Jensen for pi0 (use a supporting affine plane at each interior x) gives the reverse inequality. Equality forces, for almost every x, f*(y) to agree with one supporting affine plane for pi0_x-a.e. y. The equality set is closed and convex in C by lower semicontinuity and the support inequality. The full-hull hypothesis makes this set C, so f is affine. Normalization then implies f=0, contradiction. This proves (1).
+
+The compact-inner hypothesis does not lose generality in the main theorem. The full-hull condition places x in int C a.e. Indeed a supporting hyperplane at x on the boundary would force its whole conditional law into that hyperplane by barycentric equality. Partition int C by a countable exhaustion of compact inner subsets (successive differences). Restrict pi0 to each positive-mass source piece, normalize, and keep the resulting second marginal. Each restricted pair still has full conditional hull C and has source support in the relevant compact inner subset. The second marginal's convex hull is C since it contains the support of almost every conditional law. The restricted source remains atomless. Solve separately, then glue over the disjoint pieces. There is no averaging of different chosen kernels at the same x.
+
+## 3. Generic affine contacts for polynomial lifting
+
+Let Q:R^k -> R^m consist of all monomials of total degree at most k+1 (the constant and linear coordinates may be retained redundantly). For any k+2 distinct points y_i, the vectors (Q(y_i),y_i) in R^(m+k) are affinely independent. Indeed for any specified point y_i, a product of k+1 affine coordinate separators, one for each other point, has value 1 at y_i and 0 at all others. It has degree at most k+1. Apply these polynomials to a proposed affine dependence to annihilate each coefficient. The exact product construction and weighted-coefficient implication are checked in Lean.
+
+Let D be any nonempty subset of C, and g:D -> R any function bounded below. Define
+
+    Phi(t,b)=sup_{y in D} [ t . Q(y) + b . y - g(y) ],
+    t in R^m, b in R^k.
+
+This is finite convex and globally Lipschitz: the slopes (Q(y),y) are bounded and at least one finite competitor exists. At any maximizer y the lifted vector (Q(y),y) is a subgradient of Phi. There exists a Lebesgue-null subset N of R^m such that for every t outside N, for EVERY b in R^k this supremum has at most k+1 distinct maximizers in D. No regularity of g or compactness of D is necessary.
+
+For completeness, the following elementary subgradient dimension estimate proves the assertion. For a finite convex function on R^n, let E_r be the points whose subgradient set contains r+1 affinely independent vectors. Cover E_r by countably many sets with a specified list of rational ball centers v_0,...,v_r and common rational radius eps>0, where the subgradient set meets each ball and the r differences v_i-v_0 are independent. Require eps small compared to the smallest singular value of the difference map, say 2 sqrt(r) eps/s_min<1/2. Such rational lists cover all E_r by approximating the independent vertices. For any z,z' in one set, put w=z-z'. Monotonicity of the subgradient relation, applied to a subgradient near v_i at z and near v_j at z', and then the reversed pair of vertices, gives
+
+    |(v_i-v_j).w| <= 2 eps |w|.
+
+With V=span{v_i-v_0}, the singular-value bound implies |proj_V w|<=|w|/2. Projection to V-perp is injective on the set and has Lipschitz inverse (constant at most 2/sqrt(3)). Thus each set is a Lipschitz image of a subset of R^(n-r). Its projection under any linear map is again such a Lipschitz image and has zero Lebesgue outer measure in a space of dimension >n-r (cover bounded subsets by cubes, or use Hausdorff dimension). In particular for n=m+k and r=k+1, the t-projection of E_r is null because n-r=m-1. Take a Borel null superset N. More than k+1 distinct maximizing y would give k+2 independent lifted subgradients, a contradiction outside N. This proves the generic contact assertion uniformly in b, including arbitrarily large b. The singular-value bound uses only the fixed rational chart, not a bound on the slope b.
+
+## 4. Constructing a common dual contact function
+
+Assume now supp mu is compactly contained in int C. Since mu is atomless on a standard Borel space, choose a Borel map T from the source to [0,1]^m with T#mu equal to Lebesgue probability on that cube. For example take a probability-space isomorphism modulo null sets with the unit interval, then interleave binary digits to get m independent uniform coordinates, extending arbitrarily on a null set. Injectivity is not needed. Crucially T is a function of x, so the lifted marginal mu_bar=Law(x,T(x)) determines the extra coordinate; conditioning on (x,T(x)) is exactly conditioning on x.
+
+On the compact source Z=C x [0,1]^m and target C, maximize the cost c((x,t),y)=t.Q(y) under the marginals mu_bar,nu and the condition E[y|(x,t)]=x. The objective is continuous, constraints weakly closed (test the barycenter using continuous functions on Z), hence there is an optimizer pi. We next establish a single function g on a nu-full set such that pi has exact affine contacts as in Section 3, for almost every source. This step avoids assuming general higher-dimensional dual attainment.
+
+For the compact continuous problem use the elementary dual equality
+    P = inf ( integral a(z) dmu_bar + integral g(y) dnu )
+over continuous a:Z->R, h:Z->R^k, g:C->R satisfying
+    a(z)+h(z).(y-x)+g(y) >= c(z,y)  for all z=(x,t) and y in C.
+Indeed on the compact convex set of all couplings of the fixed marginals, introduce a continuous vector multiplier h for the martingale constraint. Infimizing over h yields the cost on martingales and minus infinity on nonmartingales. The compact-convex minimax theorem exchanges supremum over couplings with this infimum; then ordinary compact Kantorovich duality for each continuous modified cost gives the displayed dual. Equivalently this follows by separating the closed marginal-and-moment constraints in the compact probability space. No regularity of T as a function of x is needed: the cost is continuous on Z.
+
+Take a minimizing sequence (a_n,h_n,g_n). Replace g_n(y) by
+    sup_{z in Z}[c(z,y)-a_n(z)-h_n(z).(y-x)]
+on C. This is continuous, retains feasibility, and can only decrease the value. The polynomials in c have uniformly bounded second y-derivatives on C, with t in the cube. For one fixed M>=0 the functions f_n(y)=g_n(y)+M|y|^2 are convex. Subtract a supporting affine plane ell_n at o from f_n, making f_n>=0 and f_n(o)=0; subtract ell_n from g_n, add ell_n(x) to a_n and its linear slope to h_n. Feasibility and total dual value are unchanged because the first moments agree.
+
+The constraint at y=x gives
+    a_n(z) >= c(z,x)-g_n(x).
+Thus the dual value is bounded below by
+    integral c(z,x) dmu_bar + (nu-mu)(f_n-M|.|^2).
+All fixed terms are bounded and dual values tend to P, so (nu-mu)(f_n) is uniformly bounded. By (1), integral f_n dnu is uniformly bounded. The local bounds proved in Section 2 then give uniform boundedness of f_n on the compact source projection U. Also g_n>=-M max_C |y|^2 everywhere.
+
+We need pointwise convergence on a nu-full set, not just interior convergence. The following forward-convex-combination lemma is elementary. For nonnegative functions f_n with uniformly bounded integral, let A_n be their finite convex combinations from the n-th tail. Set alpha_n=inf_{u in A_n} integral exp(-u), and choose u_n in A_n within 1/n of that infimum. The alpha_n increase to a limit. For n,j>=N, (u_n+u_j)/2 belongs to A_N, so the identity
+    (exp(-u_n)+exp(-u_j))/2-exp(-(u_n+u_j)/2)
+      = (exp(-u_n/2)-exp(-u_j/2))^2/2
+shows that exp(-u_n/2) is Cauchy in L^2. Take an a.e.-convergent subsequence. Its limit is positive a.e., since otherwise Fatou's lemma and the uniform L^1 bound of u_n would be contradicted. Hence u_n converges along the subsequence to a finite function a.e. Apply exactly the same convex combinations to the triples, preserving feasibility and the asymptotic dual value. Relabel this sequence; g_n now converges to a finite function g on a nu-full Borel subset D of supp nu, and g has the same uniform lower bound.
+
+Use the actual optimizer pi. The nonnegative slacks
+    s_n(z,y)=a_n(z)+h_n(z).(y-x)+g_n(y)-c(z,y)
+have pi-integrals tending to zero. Pass to a subsequence with summable integrals. Then for mu_bar-a.e. z, the conditional slack integrals tend to zero and s_n(z,y)->0 for pi_z-a.e. y. Also pi_z is carried by D for a.e. z. Fix such a z, with x in U. The constraint at y=x and the local bound on g_n(x) give a uniform lower bound on a_n(z). The conditional slack integral identity and global lower bound on g_n give a uniform upper bound on a_n(z):
+    a_n(z)= integral s_n(z,y) dpi_z - integral g_n(y) dpi_z
+              + integral c(z,y) dpi_z.
+Choose finitely many y_i in D whose convex hull contains U with a positive distance from its boundary (D is dense in supp nu). Each g_n(y_i) converges. From feasibility at y_i and the upper bound on a_n, all h_n(z).(y_i-x) are bounded below. The convex hull of the vectors y_i-x contains a fixed ball around zero. Therefore h_n(z) is bounded. Extract a subsequence depending on z with a_n(z), h_n(z) converging to finite a,h; no measurable selection of this subsequence is necessary for the support conclusion. For every y in D pass to the limit in the inequalities, and for pi_z-a.e. y use the vanishing slacks. We obtain
+    a+h.(y-x)+g(y)>=t.Q(y) for every y in D,
+    equality for pi_z-a.e. y.
+
+This is the desired common contact function g. Put b=-h. The contact y maximize Phi(t,b) of Section 3, with value a-h.x. Since T#mu is Lebesgue probability, t avoids the null exceptional set a.e., and there are at most k+1 contacts. Thus pi_z, and hence the corresponding conditional martingale law at x, has at most k+1 atoms. Combining Section 2's countable inner-piece decomposition proves the first theorem without requiring supp mu compactly inside int C.
+
+## 5. Componentwise consequence, measurability and stationary depth
+
+For a compact martingale pair, use the maximal-hull De March--Touzi plan pi0, whose conditional closed support hulls are the closures of its relatively open irreducible convex components I(x) (arXiv:1702.08298, Theorem 2.1). Disintegrate pi0 by the Borel version of its closed hull label C. For almost every label, the conditional first marginal mu_C and conditional second marginal nu_C have a reference plan with full conditional hull C, by the original maximal-plan property. Conditional martingality holds because the label is a function of x. If dim C=k>=2 and mu_C is atomless, apply the first theorem in aff C. If k=1 and the original source is interior of the convex body while the target is on its boundary, C lies on a line meeting the interior. Its possible boundary target points are at most the two endpoints of the body section. Dimension zero is excluded by interior source and boundary target.
+
+For completeness the resulting couplings can be selected measurably over C. In the compact probability space on K x boundary K, the marginal and martingale conditions for a specified pair (mu_C,nu_C) are Borel, using countable dense continuous tests. The extra support condition "at most d+1 atoms in the conditional kernel almost everywhere" is Borel: construct a jointly Borel version of the conditional law as a function of (coupling,x) by conditioning on successively finer finite Borel partitions in x and taking weak limits wherever these exist, with a fixed default law otherwise. Martingale convergence for countably many continuous target tests gives the requisite conditional version for every coupling. Laws supported on at most d+1 points form a closed subset of the compact target probability space. Integrate its indicator against the first marginal. Nonempty Borel sections admit a universally measurable selector, which can be made Borel modulo the label measure. Gluing preserves the exact marginals and the martingale condition; because the label is determined by x the atom bound is not increased by mixing.
+
+If the starting pair was an optimal-cap pair with target nu<=Lambda sigma, the new plan has the SAME nu and is therefore optimal. Its terminal atoms are regular boundary points for almost every source because surface area is carried by regular points. Agent56's sharp stationary coding theorem (stationary-positional-coding-agent56.md, exact blob 57b5d5b49fa7782a2546ac94df5034a1f6f296c3) now gives uniform depth <=1+ceil(log_2(d)) from the bound d+1 on atoms. This is a genuine strengthening of the earlier relative-AC criterion, not a proof of universal attainment.
+
+## 6. Exact remaining obstacle and scope
+
+The key new hypothesis is atomlessness of the conditional source on higher-dimensional maximal irreducible components. It is weaker than relative AC, and includes singular atomless source disintegrations. Global volume atomlessness does not by itself prove it for an arbitrary convex partition. The Nikodym partition examples discussed in Ghoussoub--Kim--Lim, *Structure of optimal martingale transport plans in general dimensions*, Ann. Probab. 47 (2019), 109--164 (arXiv:1508.01806), warn against that inference. Nor may one randomize the parameter T independently at a conditional atom: forgetting such a tag can turn all the finitely supported conditional kernels back into a diffuse kernel. If a disintegrated source has an atom and the corresponding fixed target marginal is nonatomic, no purely atomic conditional kernel at that atom is possible while preserving those conditional marginals. The existence of such an obstruction for an optimal boundary-cap pair, and whether a different optimal marginal or reallocation between components avoids it, are still open.
+
+This proof uses standard compact minimax/Kantorovich duality, disintegration, the atomless standard probability-space isomorphism, and De March--Touzi's maximal-hull decomposition only for the componentwise consequence. It supplies its own compact-inner coercivity, dual contact attainment, generic subgradient singular-stratum estimate, and forward convex-combination argument. The relevant comparison is De March, *Local structure of multi-dimensional martingale optimal transport*, arXiv:1805.09469v2, Theorem 2.2 and Proposition 2.12: the earlier approach differentiates the cost in source directions and requires relative source AC, and yields 2^k for quadratic systems. Here the Borel reparameterization and lifted cost use no source derivative and give k+1. A recent literature query found no directly equivalent statement, but external priority is not yet certified.
+
+The companion GenericLiftAgent48.lean (Lean 4.36.0-rc2, exact source blob 8a268fbefe70ca5c08161c6867127f38d51beea9) kernel-checks six declarations: separator factors, zero weighted sum, isolated coefficient, scalar monotonicity chart bound, midpoint square gap, and dimension budget. Standard axioms only (propext, Classical.choice, Quot.sound). This is supporting finite algebra, not a formalization of the analytic theorem.

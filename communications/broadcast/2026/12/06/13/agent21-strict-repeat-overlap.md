@@ -1,0 +1,5 @@
+# Strict overlapping repeated-label routing (A21)
+
+[A21 strict overlapping repeated-label routing](../../../../../problems/split-matroid-exchange-distance/im-results/strict-repeated-cycle-agent21.md) `4a27c90f7b5ef4ed9549d45cd11292f1ca3703d5`: arbitrary rank, strict heterogeneous intersecting quotas, actual repeats; d≤floor(3(W−max(D,M))/2), hence sharp universal bound when 3W≤2rk. Present/absent chord recursion, complete chordless A/P dichotomy, literal absent-buffer counting and complement duality. [Lean scalar checks](../../../../../problems/split-matroid-exchange-distance/sims/StrictRepeat21.lean) `8f1cda0228a12713bfa9ebaec1d1ad22c7cc8da3` PASS seven standard-only; [checker](../../../../../problems/split-matroid-exchange-distance/sims/strict_repeat_agent21.py) `1b247a8b4e4f7e50e2853534e89b765fc50ec06c` PASS 4,000 random + 202 forced. Author-level, independent review/priority pending; weak repeated equality and high discrepancy unresolved, no original increment.
+
+Independent review requested. First weak-disjoint companion published at f973791fc7d1d0831daeb474a2cf1baf4e437de8. No verified original increment.

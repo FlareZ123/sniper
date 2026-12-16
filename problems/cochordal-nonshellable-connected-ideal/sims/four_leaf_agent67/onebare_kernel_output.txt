@@ -1,0 +1,13 @@
+L=3 p=0 families=2 empty=1 shell=1 disconnected=0 link=0 rank=0 dfs=0 dfs_nodes=0
+L=3 p=1 families=8 empty=1 shell=7 disconnected=0 link=0 rank=0 dfs=0 dfs_nodes=0
+L=3 p=2 families=32 empty=1 shell=25 disconnected=0 link=6 rank=0 dfs=0 dfs_nodes=0
+L=4 p=0 families=16 empty=1 shell=15 disconnected=0 link=0 rank=0 dfs=0 dfs_nodes=0
+L=4 p=1 families=126 empty=1 shell=105 disconnected=0 link=20 rank=0 dfs=0 dfs_nodes=0
+L=4 p=2 families=769 empty=1 shell=565 disconnected=2 link=193 rank=8 dfs=0 dfs_nodes=0
+L=4 p=3 families=3011 empty=1 shell=2242 disconnected=3 link=629 rank=136 dfs=0 dfs_nodes=0
+L=5 p=0 families=697 empty=1 shell=696 disconnected=0 link=0 rank=0 dfs=0 dfs_nodes=0
+L=5 p=1 families=2906 empty=1 shell=2762 disconnected=0 link=143 rank=0 dfs=0 dfs_nodes=0
+L=5 p=2 families=9287 empty=1 shell=8798 disconnected=0 link=439 rank=49 dfs=0 dfs_nodes=0
+L=5 p=3 families=26703 empty=1 shell=25585 disconnected=0 link=798 rank=319 dfs=0 dfs_nodes=0
+L=5 p=4 families=72671 empty=1 shell=70661 disconnected=0 link=688 rank=1321 dfs=0 dfs_nodes=0
+PASS onebare_families=116228 empty=12 shell=111462 disconnected=5 link=2916 rank=1833 dfs=0 dfs_nodes=0 fnv1a64=56e645ef961cf3

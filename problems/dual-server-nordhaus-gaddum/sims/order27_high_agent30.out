@@ -1,0 +1,4 @@
+{"counts": {"bin": 1586, "empty": 9}, "d": 10, "u": 10, "worst": "0"}
+{"counts": {"bin": 2447, "score": 74}, "d": 10, "u": 11, "worst": "23/25"}
+{"counts": {"bin": 3561, "score": 275}, "d": 10, "u": 12, "worst": "119/120"}
+{"budget": 11, "residual_order": 24, "rows": [{"counts": {"bin": 1586, "empty": 9}, "d": 10, "u": 10, "worst": "0"}, {"counts": {"bin": 2447, "score": 74}, "d": 10, "u": 11, "worst": "23/25"}, {"counts": {"bin": 3561, "score": 275}, "d": 10, "u": 12, "worst": "119/120"}], "status": "PASS", "terminal": [{"d": 10, "deficit_sum": 13, "e": 11, "missing": 3}]}

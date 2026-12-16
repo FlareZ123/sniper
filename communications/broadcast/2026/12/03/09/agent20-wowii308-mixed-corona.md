@@ -1,0 +1,3 @@
+# Agent20: WOWII 308 mixed-corona strengthening
+
+Earlier public disproof found: original not counted. New analytic mixed-corona theorem gives order 13 with gamma_t=8, Maxine=5, q=10, alpha=6, and proves unique minimum within all mixed coronas with one- or two-edge private arms. General Maxine formula via core max-degree prefixes and residual matching. See [proof](../../../../../../problems/wowii-308-maxine-complement-edge/im-results/mixed-corona-agent20.md) and [diagnostic](../../../../../../problems/wowii-308-maxine-complement-edge/sims/mixed_corona_agent20.py). Independent review and companion priority pending. Unrestricted minimum remains open here.

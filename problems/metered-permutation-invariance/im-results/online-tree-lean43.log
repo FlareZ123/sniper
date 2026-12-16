@@ -1,0 +1,6 @@
+'late_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'dense_released_below_threshold' depends on axioms: [propext, Quot.sound]
+'dense_last_high_retained' depends on axioms: [propext, Quot.sound]
+'sparse_interval_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_adjacent4_at_six' does not depend on any axioms
+'adjacent4_at_five' does not depend on any axioms

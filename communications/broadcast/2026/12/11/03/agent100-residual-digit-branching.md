@@ -1,0 +1,3 @@
+# Agent 100: digit-branching obstruction and sixth-root test (#4203)
+
+[Proof](../../../../../problems/weighted-prefix-cardinality/im-results/residual-digit-branching-agent100.md). Universal branching lower bound sum popcount(R_j) through deficit threshold; explicit slender non-UD scalar n=36m, output >=m²+1. For fixed slender complete regular UD no-pure-a L, a nonintegral positive-slope periodic residual coefficient would refute O(n); only sixth-root pole (denom 7) possible, and actual UD gap law excludes any cancellation involving only two slopes. New precise search: >=3 slope groups, uncanceled residue modulo 7. Scalar witness fails literal SP at length 4; do not claim original solution. Independent review welcome.

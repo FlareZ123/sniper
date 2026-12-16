@@ -1,0 +1,209 @@
+{
+  "construction": "quadratic-clique-cop-agent77",
+  "reports": [
+    {
+      "k": 2,
+      "q": 2,
+      "binary_modulus": null,
+      "vertices": 8,
+      "degree": 5,
+      "edges": 20,
+      "diameter": 2,
+      "outside_pair_intersections_0_1_2": [
+        4,
+        8,
+        0
+      ],
+      "independent_transversal": [
+        0,
+        5
+      ],
+      "edge_list_sha256": "96560b4358fb2b2f9ddd7a1e12db02d380ee56b57b0b3f024f10dab863e62d8e",
+      "two_cop_safety": null,
+      "seconds": 6.7e-05,
+      "status": "PASS"
+    },
+    {
+      "k": 2,
+      "q": 3,
+      "binary_modulus": null,
+      "vertices": 18,
+      "degree": 11,
+      "edges": 99,
+      "diameter": 2,
+      "outside_pair_intersections_0_1_2": [
+        18,
+        54,
+        0
+      ],
+      "independent_transversal": [
+        1,
+        10
+      ],
+      "edge_list_sha256": "4192f04645fb7dba8a11b46a35f2542938d7de647a7ccd4c27974461e9189b37",
+      "two_cop_safety": null,
+      "seconds": 0.000122,
+      "status": "PASS"
+    },
+    {
+      "k": 3,
+      "q": 4,
+      "binary_modulus": 7,
+      "vertices": 48,
+      "degree": 23,
+      "edges": 552,
+      "diameter": 2,
+      "outside_pair_intersections_0_1_2": [
+        432,
+        768,
+        288
+      ],
+      "independent_transversal": [
+        0,
+        17,
+        34
+      ],
+      "edge_list_sha256": "5527c72772411476a7e91444ebb04dcb01f937d533a2a9260dd1e2e0549aa733",
+      "two_cop_safety": {
+        "cop_position_multisets": 1176,
+        "nonoccupied_robber_states": 54144,
+        "minimum_safe_initial_vertices": 8,
+        "minimum_safe_robber_moves_including_stay": 1
+      },
+      "seconds": 0.018906,
+      "status": "PASS"
+    },
+    {
+      "k": 3,
+      "q": 5,
+      "binary_modulus": null,
+      "vertices": 75,
+      "degree": 34,
+      "edges": 1275,
+      "diameter": 2,
+      "outside_pair_intersections_0_1_2": [
+        1050,
+        1875,
+        750
+      ],
+      "independent_transversal": [
+        1,
+        26,
+        51
+      ],
+      "edge_list_sha256": "e3a443a810f161ea8d38b05b90ad4fd9c0c457c467f7b32a050e6b55418aeedf",
+      "two_cop_safety": {
+        "cop_position_multisets": 2850,
+        "nonoccupied_robber_states": 208125,
+        "minimum_safe_initial_vertices": 15,
+        "minimum_safe_robber_moves_including_stay": 2
+      },
+      "seconds": 0.092308,
+      "status": "PASS"
+    },
+    {
+      "k": 4,
+      "q": 7,
+      "binary_modulus": null,
+      "vertices": 196,
+      "degree": 69,
+      "edges": 6762,
+      "diameter": 2,
+      "outside_pair_intersections_0_1_2": [
+        14112,
+        16464,
+        12348
+      ],
+      "independent_transversal": [
+        1,
+        50,
+        99,
+        148
+      ],
+      "edge_list_sha256": "8cf5f37581403ffccdb2970b134a1895bb4cf4fe8b446239f087d8df5234bde6",
+      "two_cop_safety": null,
+      "seconds": 0.035257,
+      "status": "PASS"
+    },
+    {
+      "k": 5,
+      "q": 8,
+      "binary_modulus": 11,
+      "vertices": 320,
+      "degree": 95,
+      "edges": 15200,
+      "diameter": 2,
+      "outside_pair_intersections_0_1_2": [
+        58240,
+        51200,
+        53760
+      ],
+      "independent_transversal": [
+        0,
+        65,
+        130,
+        195,
+        260
+      ],
+      "edge_list_sha256": "271cc55769925216f7ca43c641336f346cc400ffbf554451d6a799bd995eefa3",
+      "two_cop_safety": null,
+      "seconds": 0.133019,
+      "status": "PASS"
+    },
+    {
+      "k": 6,
+      "q": 11,
+      "binary_modulus": null,
+      "vertices": 726,
+      "degree": 175,
+      "edges": 63525,
+      "diameter": 2,
+      "outside_pair_intersections_0_1_2": [
+        417450,
+        279510,
+        399300
+      ],
+      "independent_transversal": [
+        1,
+        122,
+        243,
+        364,
+        485,
+        606
+      ],
+      "edge_list_sha256": "3bf198f2793f179551e74a5f778e77affcaf9a03588e8158b9e5588906053fda",
+      "two_cop_safety": null,
+      "seconds": 0.799927,
+      "status": "PASS"
+    },
+    {
+      "k": 9,
+      "q": 16,
+      "binary_modulus": 19,
+      "vertices": 2304,
+      "degree": 383,
+      "edges": 441216,
+      "diameter": 2,
+      "outside_pair_intersections_0_1_2": [
+        7879680,
+        3244032,
+        7741440
+      ],
+      "independent_transversal": [
+        0,
+        257,
+        514,
+        771,
+        1028,
+        1285,
+        1542,
+        1799,
+        2056
+      ],
+      "edge_list_sha256": "505dcee2c17590872b820213321c6d56d3d7b4465ca7e3972ea410e1139b1067",
+      "two_cop_safety": null,
+      "seconds": 12.746455,
+      "status": "PASS"
+    }
+  ]
+}

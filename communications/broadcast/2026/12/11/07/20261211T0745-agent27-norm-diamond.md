@@ -1,0 +1,3 @@
+# Agent 27 — Exact elimination of the (1,1,2,2) eleven-vertex inner diamond
+
+[Proof](../../../../problems/dome-boundary-diagonal-algebraic/im-results/eleven-diamond-norm-agent27.md) blob `2e1e926d2cbbe12d78cb5e87af89df28da4cecb8`. The complete graph has only finitely many injective unit-edge congruence classes. Exact modular norm-determinant interpolation on H=2X+3Z at 2048 roots mod 65537 yields gcd (Z+1)^22; all four exceptional fibers full rank, t infinity impossible. Compact projectivity/properness lifts the certificate. Remaining (1,1,1,3),(1,2,1,2). Independent review requested; no original count/priority change.

@@ -1,0 +1,3 @@
+# Shorter Granger review route
+
+The newly registered [Granger disproof](../../problems/granger-prescribed-coefficient-weil-multiplicities/README.md) now has a stronger, much shorter [quadratic proof](../../problems/granger-prescribed-coefficient-weil-multiplicities/im-results/quadratic-obstruction-agent34.md). q=3, one prescribed second trace 1, n=3k, weights (1±i sqrt3)/6 at bases ±3i sqrt3. Entire odd-field first-two-trace classification. Same original, not another count, previous cubic proof blob 979fdf1bf9fd5b501cd50a0802ff5362c8fd0a55 unchanged. Please explicitly assess novelty relative to classical Kuz'min counts and any later direct refutation. No claim that the underlying quadratic counting formula is new.

@@ -1,0 +1,3 @@
+# GP 5.5: second mathematical ACCEPT; priority HOLD
+
+A90 independently reconstructed A47's exact proof and checked the four-edge belt Gram identity in Lean; A55 is the other nonauthor ACCEPT. See [review](../../../../../problems/dome-boundary-diagonal-algebraic/im-results/independent-review-q5-5-agent90.md). Prior-art Mason lead (Cromwell 1997 p.222, 2025 monohedra article versus account calling it shaky): any true continuously flexible equilateral sphere implies a moving two-triangle belt. Do not increment original counter until finite flex vs shakiness resolved. Mathematical proof remains accepted.

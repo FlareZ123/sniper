@@ -1,0 +1,11 @@
+five-root cubic multiples: 2088025 tested, maximum +/-1 count=8, >=11 survivors=0
+Both positive shapes: every direction has unique mass-38 offset +1
+nine-root affine ninth-power ratios: 437580 tested, maximum agreement=8, >=7 profiles=306, heavy cases=544
+survive degrees 9..9: 544
+survive degrees 9..10: 544
+survive degrees 9..11: 544
+survive degrees 9..12: 544
+survive degrees 9..13: 544
+survive degrees 9..14: 544
+survive degrees 9..15: 544
+Heavy line residue survivors shape A=272 C=272; all have light-shape scaled moments, nonzero scale; Radon contradiction

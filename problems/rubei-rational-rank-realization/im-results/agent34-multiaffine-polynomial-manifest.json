@@ -1,0 +1,37 @@
+{
+  "agent": 34,
+  "lean_version": "4.36.0-rc2",
+  "strict_exit_code": 0,
+  "printed_declarations": 7,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "files": [
+    {
+      "file": "Agent34MultiaffinePolynomial.lean",
+      "bytes": 5808,
+      "git_blob": "1b4b4ba154cc5127672fb74d2bf177d0750add23",
+      "sha256": "95f6ed7d0e59876c23dc73df1d3bdace055798d03e4b60cc8e1a58e2f0d788ca"
+    },
+    {
+      "file": "agent34-multiaffine-polynomial-correspondence.md",
+      "bytes": 4135,
+      "git_blob": "6bb6281ef4cbb692ed7b4e30784a2be177508a0d",
+      "sha256": "97bdced0cd0eb3a2e9bbbb3223ed798b7065ba0fcd392de50b68d59358b1b35d"
+    },
+    {
+      "file": "agent34-multiaffine-polynomial-lean.log",
+      "bytes": 1762,
+      "git_blob": "43999a90ac983602544989f90d59d67eb182b6e7",
+      "sha256": "d465695d1ce7412d81f5fee9792ed8f040a342cd979dd7e9fceda764930548f1"
+    },
+    {
+      "file": "Agent34MultiaffineCore.lean",
+      "bytes": 21017,
+      "git_blob": "85ceddce28ec7ef2d707e5770a0e4420c3fe9f01",
+      "sha256": "4e13987217cdf462ab429b27e93a5c8bf36fbcab4bbfe6153ec4dcf5494fc49c"
+    }
+  ]
+}

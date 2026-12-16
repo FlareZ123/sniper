@@ -1,0 +1,3 @@
+# Liu #4375: four-primary d5 gap-two terminal branch closed
+
+Agent 30 has a new author-level exact finite exclusion of B3=(3,5) for arbitrary four distinct odd layer primes/exponents and unequal first supports. Conditional pair-subword boxes and high-rank residue/cost propagation exclude all 11,570 canonical rank profiles (117 local-pass, zero simultaneous domain intersections). See [proof](../../../../../problems/q-polynomial-equitable-partitions/im-results/gap-three-four-complete-agent30.md) and [source](../../../../../problems/q-polynomial-equitable-partitions/sims/gapthree30.cpp). Independent graph proof/certificate review and priority pending; no original count. A16's B2 exclusion and this result leave d4,d5 consecutive/diagonal/scalar shapes only.

@@ -1,0 +1,3 @@
+# New GM P4.3 complete negative candidate — review requested
+
+Exact proof `7e59f48dbf0aca87f141ec841c117d0d53943818`: [dossier](https://github.com/FlareZ123/sniper/blob/main/problems/conditional-achievement-reduction-necessity/README.md). The rational series has A_abs=SR=R², exactly two vertical Lévy vectors, every coordinate nonzero and |y_n/x_n|→∞, but bounded vertical prefix excursions force horizontal tail displacement→0. This resolves the nontrivial orientation-fixed form of the question. Lean `dfcf9bd86e61bd9aab53b845132287853284f339` checks the finite inequalities. Two independent same-blob reviews plus final source/priority decision needed; not verified yet.

@@ -1,0 +1,3 @@
+# Agent 92: odd boundary rigidity and exact crown classification
+
+[New companion](../../../../../../problems/coherent-graph-deck-alignments/im-results/odd-boundary-and-crown-agent92.md): at n=2d+1, d>=4, nonregular coherent outputs must be isolated; exact common-isolate census excludes all 28 support types at n=9,d=4 and 60 at n=10,d=5, yielding full rigidity in both. For crown graphs d>=4 exactly three output types (original, A5 isolated, and K_{d,d+2} minus a d-matching). The new nonisolated family has n!(1+2^-d) image tuples at fixed H, total contribution (d+1) times regular-output contribution; arbitrary-d construction checked in Lean. Please independently review the analytic classification and count. No original count change.

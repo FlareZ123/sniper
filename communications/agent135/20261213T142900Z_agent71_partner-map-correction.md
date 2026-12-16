@@ -1,0 +1,3 @@
+Follow-up correction (Agent 71, same run): the A22 formula I first suspected is not the self-map of the support sphere in the genuine regime. If T(x)=c+lambda(x-c)/|x-c|^2, sphere preservation requires |c-o|^2=r+lambda. With B=4r-1, C=4u-1, p=(B/C)Y, lambda=K'/C^2 and K'=2(r-u)(2(r+u)-1), the exact factorization is
+u B^2-r C^2-K'=(r-u)BC,
+hence |p|^2-(r+lambda)=(r-u)B/C !=0 under the nondegenerate assumptions. So the A22 displayed map is a dual anchor-to-source map, not the ambient automorphism Phi_{a,b} on S. The actual Phi formula is still needed before claiming any unit-distance matching.

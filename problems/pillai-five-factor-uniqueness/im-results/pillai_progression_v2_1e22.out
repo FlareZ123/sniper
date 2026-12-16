@@ -1,0 +1,10 @@
+CANDIDATE k=7 c=122 n=6416126252574496763933 factors=17,41,127,277,4549,20323,2830433
+k=7 states=1,47,465,32466,3501221, ranges=3074528 potential r2=77362255 ints=4664221706 valid2=70789569 xtries=9539754 qtries=5088845 product2=70620685 product3=2730362 productR=0 roots=4463749 integral=1 maxcap=264721
+k=8 states=1,97,746,15173,472039,22578648, ranges=20089158 potential r2=188052937 ints=18445559306 valid2=175925162 xtries=188472 qtries=5274875 product2=175334738 product3=18845329 productR=6895 roots=274287 integral=0 maxcap=116243
+k=9 states=1,49,461,7676,133489,2943769,55658555, ranges=49271359 potential r2=38124430 ints=28716222551 valid2=36546053 xtries=0 qtries=6946120 product2=36322939 product3=48759236 productR=1311558 roots=3432 integral=0 maxcap=66804
+k=10 states=1,37,515,5683,61209,734590,9970885,24899015, ranges=22907972 potential r2=920402 ints=11365486594 valid2=893280 xtries=0 qtries=7133143 product2=883750 product3=22881438 productR=7921823 roots=33 integral=0 maxcap=32323
+k=11 states=1,25,294,2490,18024,132558,1084736,5940316,15785754, ranges=19498775 potential r2=0 ints=4326276717 valid2=0 xtries=0 qtries=2077500 product2=0 product3=19498775 productR=5369187 roots=1 integral=0 maxcap=9646
+k=12 states=1,19,163,831,4018,18601,87930,415274,1601639,8987352, ranges=15876625 potential r2=0 ints=1596211464 valid2=0 xtries=0 qtries=141303 product2=0 product3=15876625 productR=1106022 roots=0 integral=0 maxcap=3228
+k=13 states=1,15,81,272,756,2209,6278,18567,44942,131521,456578, ranges=1190590 potential r2=0 ints=62030573 valid2=0 xtries=0 qtries=5382 product2=0 product3=1190590 productR=48224 roots=0 integral=0 maxcap=934
+k=14 states=1,12,45,75,132,169,253,340,425,506,720,1128, ranges=3198 potential r2=0 ints=76455 valid2=0 xtries=0 qtries=31 product2=0 product3=3198 productR=180 roots=0 integral=0 maxcap=196
+DONE tasks=64666 sec=125.091

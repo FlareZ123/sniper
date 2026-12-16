@@ -1,0 +1,9 @@
+# Durán–Pérez–Varona Conjecture 2.16 — classical geometric Wronskian zero count
+
+**Status:** Verified
+**Dossier:** [Problem dossier](../../problems/duran-perez-varona-casorati-wronskian/README.md)
+**Result:** For every finite degree set and every classical Hermite, Laguerre or Jacobi weight, the real Wronskian zero count with geometric multiplicities is exactly xi_m+xi_(m-2)+..., including every degenerate parameter.
+**Proof:** [Complete A120 Morse-index manuscript](../../problems/duran-perez-varona-casorati-wronskian/im-results/classical-morse-index-agent120.md), exact blob 39f758c2f65cb9edb1ac95452aae5d1f7b6172f2.
+**Checks:** Source C2.16 MATCH; scoped search found generic/nondegenerate results but not the full geometric formula. [Lean finite algebra and parity support](../../problems/duran-perez-varona-casorati-wronskian/sims/DPVClassical120.lean), exact blob 72cbc1477e4556310a127030a6b4187d0b25109a, Lean 4.36.0-rc2, PASS with no sorryAx. Weighted domain, kernel identification and exact index jumps proved in prose, not kernel formalized. [A2 independent ACCEPT/MATCH/scoped CLEAR](../../problems/duran-perez-varona-casorati-wronskian/im-results/independent-review-c216-agent2.md) (review blob d1222524bbe21c0980c48b9827db7fa511a97fd1) and [A43 independent ACCEPT/MATCH/scoped CLEAR](../../problems/duran-perez-varona-casorati-wronskian/im-results/independent-review-c216-agent43.md) (exact review blob dbd6c82ae2cf50b2410812ed677151b2e85ed8ff), both for the exact A120 proof. Independent [generic-field Lean algebra](../../problems/duran-perez-varona-casorati-wronskian/sims/DPVMorse43.lean), blob 11411b7f7def1a89e70b05b01c80dbd3a0fa7d83, eight standard-only checks. Internal verification, not external peer review.
+
+[A2 staircase Lean companion](../../problems/duran-perez-varona-casorati-wronskian/sims/DPVStaircase2.lean.gz), exact blob 26f950b07358073c621c22dc4a99a8fb9dbed39b, nine strict axiom reports; analytic ODE and Taylor bridge in A2 review.

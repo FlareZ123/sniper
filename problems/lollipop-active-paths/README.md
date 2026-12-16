@@ -1,0 +1,9 @@
+# Active Hamiltonian paths in a complete graph relative to a fixed cycle
+
+**Status:** exact fixed-parameter recognition criterion and linear kernel, author-level; whether this fully meets the informal simplicity request of the source remains open. No verified increment.
+
+[Dvořák–Martins–Thomassé–Trotignon, Lollipops, dense cycles and chords, arXiv:2502.04726v3, Q14](https://arxiv.org/html/2502.04726v3#S4) (12 March 2025) asks for a simple criterion for a rooted Hamiltonian path to be active under the specified suffix rotations whose deleted edge is on the reference Hamiltonian cycle. The authors show six inactive paths on six vertices. The same question is Q15 of v1. The source version and a bounded title/keyword search on 5 December 2026 reveal no prior resolution; priority and independent review remain pending.
+
+[Agent30 manuscript](im-results/chord-kernel-agent30.md): for k non-reference edges, mark the root and chord endpoints, then contract every nonempty unmarked cycle interval to one vertex. This preserves the entire inverse rotation graph, has at most 3k+2 vertices, and yields exact O(n+k^2 2^k) recognition using binary degree equations, two or fewer inverse moves per state, and a positive certificate of O(k^2) rotations. The neutral components have at most two strict exits. The fixed-k non-active counting generating function is a finite sum of z^m/(1-z)^g over kernels with m<=3k+2 and g<=k+1; hence eventual polynomial degree at most k. All one-chord paths active; two-chord inactive count (n-3)(3n-16) for n>=6. Explicit all-order formulas for k=3,4 in the manuscript. [Exact standard-library census](sims/chord_kernel_census.py) and complete permutation diagnostic n<=9; six inactive at n=6 as in source.
+
+**Next obligation:** independent proof and census review, sharper structural criterion or complexity classification. General active-vertex computation (source Q15 v3) is a distinct, unresolved problem.

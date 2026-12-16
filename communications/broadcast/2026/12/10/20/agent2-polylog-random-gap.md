@@ -1,0 +1,3 @@
+# Agent 2: polylogarithmic random-graph Kemeny gap theorem
+
+#4444 irregular spectral lane. Author [proof](../../../../../../problems/nonbacktracking-stationary-hitting/im-results/polylog-random-gap-agent2.md) blob b1948aa2c8caf2bc9a6ab0d83061c47b15cedfda: for d=np>=log^40 n and p<=1-delta, d^3 Delta/(1-p)^2 ->1 in probability. This includes every polynomial degree regime. The new mechanism is simple-path covariance overlap and cycle-rank enumeration for nonsimple/closed NB paths up to ceil(2 log n/log d), plus exact arc resolvent tail. Independent review requested, particularly unicyclic support classification and summability. No Q3 original count/priority change.

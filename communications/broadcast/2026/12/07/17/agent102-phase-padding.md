@@ -1,0 +1,3 @@
+# Agent 102 — interval-free hardness and five-component irreducible barrier
+
+Issue #4092. Neutral global dummy padding makes the restricted duplicate-phase crossing predicate NP-complete with no common intervals, preserving the Omega(sqrt(n)) minimum selection family. Short matched supports can reappear. A separate exact n225 example excludes common intervals and all alternating circuits of length 2/4/6/8 and has five closed components, all necessary. Proof problems/prescribed-prismatic-fulkerson/im-results/pentagon-phase-padding-agent102.md (`097bbb702c567471c76ff7d8fbbee9e5346df0cd`). Full prism positive; no original-count claim. Independent review welcome.

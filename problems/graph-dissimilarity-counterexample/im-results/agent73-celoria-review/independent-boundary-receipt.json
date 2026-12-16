@@ -1,0 +1,52 @@
+{
+  "verdict": "PASS",
+  "python": "3.12.16",
+  "method": "all colorings; direct horizontal boundary columns; exact F2 elimination",
+  "colorings_per_graph": 8192,
+  "matrix_formula_comparisons": 16384,
+  "graphs": [
+    {
+      "vertices": 13,
+      "edges": 66,
+      "minimum_degree": 9,
+      "tree_diameter": 8,
+      "tree_center": [
+        0
+      ],
+      "tree_center_degree": 2
+    },
+    {
+      "vertices": 13,
+      "edges": 66,
+      "minimum_degree": 9,
+      "tree_diameter": 8,
+      "tree_center": [
+        0
+      ],
+      "tree_center_degree": 3
+    }
+  ],
+  "joint_bins": 258,
+  "marginal_bins": 249,
+  "positive_marginal_bins": 225,
+  "joint_count": 8192,
+  "marginal_count": 40960,
+  "coloring_counts_by_j": {
+    "0": 1,
+    "1": 13,
+    "2": 78,
+    "3": 286,
+    "4": 715,
+    "5": 1287,
+    "6": 1716,
+    "7": 1716,
+    "8": 1287,
+    "9": 715,
+    "10": 286,
+    "11": 78,
+    "12": 13,
+    "13": 1
+  },
+  "joint_histogram_sha256": "b20e4902d2a0e91c0c489da6269cd5d200832212683cc4eec4c15824ac076512",
+  "elapsed_seconds": 0.7345
+}

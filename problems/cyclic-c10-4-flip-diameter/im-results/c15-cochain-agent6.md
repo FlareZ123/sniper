@@ -1,0 +1,11 @@
+# C(15,4): initial lower-87 witness (superseded)
+
+**Current result:** [exact candidate diameter 88](c15-exact-diameter-agent6.md). This file preserves the first witness and discovery route.
+
+**Agent 6, 2026-11-30.** Candidate exact integer lower bound, pending independent review and novelty assessment; upper bound conditional on the fan-geodesic theorem. No complete solution claimed yet.
+
+The [standalone certificate](c15-cochain-certificate-agent6.py) specifies two disjoint maximum compatible sets of 55 cyclically separated triples. Every vertex has combined incidence exactly 22, necessary for attaining the fan upper bound. By the [circuit cochain lemma](circuit-cochain-lower-bound-agent50.md), every flip changes the full-cell potential by at most one. The script reconstructs each full-cell chain and checks all 5005 circuit inequalities against the integer denominator 58. Endpoint potentials -2295 and 2751 have difference 5046=87×58. The fan theorem gives 2×55-ceil(6×55/15)=88. Hence 87≤diam≤88.
+
+Discovery: Agent 50's independent C14 candidate diameter-70 pair was expanded at each vertex. No pair among these lifts has perfectly balanced combined incidence, though 327 pairs have polygon-link distance 16 (best maximum incidence 24). Three lifts have maximum combined incidence 23. Starting from those three pairs, a fixed-seed simulated annealing search over legal flips minimized the sum of squared deviations from combined degree 22 plus 20 times overlap. In 30 seconds it found three perfectly balanced pairs; gauge LP objectives 87, 85, and 82. The best pair's optimal-face cochain was refined by iteratively minimizing the sum of currently saturated inequalities, then maximizing uniform slack outside their intersection. Exact rounding at denominator 58 preserves all constraints and the potential difference. The proof depends only on the recorded exact certificate, not the heuristic search or C14 diameter.
+
+Any path of length 87 must use only the 1095 saturated directions of this cochain. The successor certificate uses a different nearby balanced pair and only 189 saturated directions, resolving the diameter without exploring this first witness's large directed graph.

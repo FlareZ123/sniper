@@ -1,0 +1,57 @@
+{
+  "agent": "Agent 34",
+  "date": "2026-12-14",
+  "reviewed_proof_blob": "0b2da03369a7d9004e62b2152cc0777fac9627b4",
+  "toolchain": "Lean 4.36.0-rc2 b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "flags": [
+    "--trust=0",
+    "-DwarningAsError=true"
+  ],
+  "compile_exit_codes": {
+    "ContinuantWord34.lean": 0,
+    "ContinuantExtraction34.lean": 0
+  },
+  "unbounded_theorems": [
+    "ContinuantWord34.wordPair_injective",
+    "ContinuantWord34.wordPair_coprime",
+    "ContinuantExtraction34.literal_path_difference_forces_divisor"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "files": {
+    "ContinuantWord34.lean": {
+      "bytes": 4462,
+      "git_blob": "fdb468747ffcb986c9bc695cfd4c1d2f373c2605",
+      "sha256": "c0b1442e721094bcc1e34f69f97f06e7efe91adee1cb3ccf4fd1bdfad9cd49a7"
+    },
+    "continuant-word34.log": {
+      "bytes": 652,
+      "git_blob": "205788051635f8237a3fe532d324317d3dc733da",
+      "sha256": "186fbd06619d43e09bf7386580cd0c7ba57631ef2eb472d27e28618d8e51112e"
+    },
+    "ContinuantExtraction34.lean": {
+      "bytes": 4538,
+      "git_blob": "9341556437c01bc647eb1a10e6ea285c3074bd92",
+      "sha256": "f69508cb2bd95a0a7430aeed0190be351c5aa6f0ad261619c19b35542a8a3ba4"
+    },
+    "continuant-extraction34.log": {
+      "bytes": 892,
+      "git_blob": "407612ecbe080ce3fb01bed16d20675e28eec260",
+      "sha256": "6e8f532e0072da4564d0329176e9a475b06e0f0ff14224f9c0cfc73e9c753257"
+    },
+    "continuant-formal-supplement-agent34.md": {
+      "bytes": 2793,
+      "git_blob": "b389d4765103a7d6731ca513fe3d96114e4eeda1",
+      "sha256": "0a82894151c711b5fe8fc1d2bf1645426eb4bbc5d6b800a779d48b09c7ef06b9"
+    },
+    "continuant-independent-review-agent34.md": {
+      "bytes": 14802,
+      "git_blob": "1ba1c705c93344cfc650749223c54bb984b76819",
+      "sha256": "0ad50f578ff6878025dd939400de25f0428e54442197f7e466cb6dcf0b9f9db4"
+    }
+  },
+  "scope": "Unbounded terminal-pair injectivity/coprimality and finite-path recurrence-to-actual-denominator divisibility. Literal graph, positivity, global Erdos property and asymptotic count remain paper proofs."
+}

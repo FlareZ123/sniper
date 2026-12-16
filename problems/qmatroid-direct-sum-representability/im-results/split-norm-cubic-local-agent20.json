@@ -1,0 +1,101 @@
+{
+  "source_blob": "095022776330b86d0cdf92ddfe6c8949af85c7e4",
+  "group": 0,
+  "norm1": 1,
+  "totals": {
+    "theta": 1302000,
+    "a_holes": 35317246,
+    "b_holes": 1095584677,
+    "pair_holes": 29720728422,
+    "visits": 87255468871,
+    "empty_a": 0,
+    "wins": 0,
+    "all_parameter_pairs": 630656250000
+  },
+  "rows": [
+    {
+      "group": 0,
+      "class": 0,
+      "lo": 0,
+      "hi": 217000,
+      "theta": 217000,
+      "a_holes": 5951131,
+      "b_holes": 185343078,
+      "pair_holes": 5082759824,
+      "visits": 14800413875,
+      "empty_a": 0,
+      "wins": 0,
+      "seconds": 147.575
+    },
+    {
+      "group": 0,
+      "class": 1,
+      "lo": 0,
+      "hi": 217000,
+      "theta": 217000,
+      "a_holes": 5976789,
+      "b_holes": 185342906,
+      "pair_holes": 5104681583,
+      "visits": 14816865023,
+      "empty_a": 0,
+      "wins": 0,
+      "seconds": 147.575
+    },
+    {
+      "group": 0,
+      "class": 2,
+      "lo": 0,
+      "hi": 217000,
+      "theta": 217000,
+      "a_holes": 5845595,
+      "b_holes": 181158029,
+      "pair_holes": 4880039199,
+      "visits": 14404515004,
+      "empty_a": 0,
+      "wins": 0,
+      "seconds": 147.575
+    },
+    {
+      "group": 0,
+      "class": 3,
+      "lo": 0,
+      "hi": 217000,
+      "theta": 217000,
+      "a_holes": 5845981,
+      "b_holes": 181156256,
+      "pair_holes": 4880400813,
+      "visits": 14404389944,
+      "empty_a": 0,
+      "wins": 0,
+      "seconds": 147.575
+    },
+    {
+      "group": 0,
+      "class": 4,
+      "lo": 0,
+      "hi": 217000,
+      "theta": 217000,
+      "a_holes": 5848357,
+      "b_holes": 181304469,
+      "pair_holes": 4886339588,
+      "visits": 14414538870,
+      "empty_a": 0,
+      "wins": 0,
+      "seconds": 147.575
+    },
+    {
+      "group": 0,
+      "class": 5,
+      "lo": 0,
+      "hi": 217000,
+      "theta": 217000,
+      "a_holes": 5849393,
+      "b_holes": 181279939,
+      "pair_holes": 4886507415,
+      "visits": 14414746155,
+      "empty_a": 0,
+      "wins": 0,
+      "seconds": 147.575
+    }
+  ]
+}

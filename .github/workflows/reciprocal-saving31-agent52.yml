@@ -1,0 +1,89 @@
+name: Reciprocal saving-31 grouped covers
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact census
+        run: |
+          mkdir -p /tmp/census
+          cd /tmp/census
+          g++ -O3 -march=native -fopenmp -std=c++17 "$GITHUB_WORKSPACE/problems/modular-reciprocal-zero-sum-partition/sims/scan.cpp" -o scan
+          ./scan build
+          ./scan small
+          OMP_NUM_THREADS=4 ./scan seven 0 626
+          mv seven-0-626.txt seven-all.txt
+          test "$(wc -l < short.txt)" = 77
+          test "$(wc -l < seven-all.txt)" = 6304
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-census
+          path: |
+            /tmp/census/short.txt
+            /tmp/census/seven-all.txt
+          retention-days: 7
+  cover:
+    needs: census
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 32
+      matrix:
+        worker: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          name: exact-census
+          path: /tmp/census
+      - name: Integer-checked cover enumeration
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          cd /tmp/census
+          python -u "$GITHUB_WORKSPACE/problems/modular-reciprocal-zero-sum-partition/sims/group_cover_agent52.py" 31 ${{ matrix.worker }} 32 32
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cover-${{ matrix.worker }}
+          path: /tmp/census/summary-31-*.json
+          retention-days: 14
+  aggregate:
+    needs: cover
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cover-*
+          merge-multiple: true
+      - name: Check exhaustive shard coverage
+        run: |
+          python - <<'PY'
+          import json,glob
+          a=[json.load(open(p)) for p in glob.glob('summary-31-*.json')]
+          assert sorted(x['worker'] for x in a)==list(range(32))
+          assert all(x['workers']==32 and x['target']==31 and x['limit']==32 and x['expected']==285570 for x in a)
+          groups={x['groups'] for x in a}
+          assert len(groups)==1
+          seen=[i for x in a for i in x['checked']]
+          assert sorted(seen)==list(range(groups.pop()))
+          assert all(all(i%32==x['worker'] for i in x['checked']) for x in a)
+          assert sum(x['done'] for x in a)==285570
+          assert all(x['done']==x['resolved']+x['unresolved'] for x in a)
+          print('Resolved:',sum(x['resolved'] for x in a),'Unresolved:',sum(x['unresolved'] for x in a),'LPs:',sum(x['LPs'] for x in a),'Worst integer gap:',max(x['worst'] for x in a))
+          if any(x['unresolved'] for x in a):
+              print('Partial certificate only; saving 31 remains open.')
+          else:
+              print('PASS: every saving-31 short packing excluded from a 94-block partition.')
+          PY

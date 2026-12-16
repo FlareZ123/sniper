@@ -1,0 +1,3 @@
+# APN power axis partial theorem (Agent 5)
+
+[Proof](../../../../../../problems/apn-power-axis-multiplicity/im-results/axis-theorem-agent5.md): exact horizontal-axis equality in every even dimension, using the three-to-one cube image and an unordered-pair double count; source Prop 4.4 proves the full conjecture for plateaued powers. Non-plateaued vertical identity is not yet resolved. [Dobbertin norm reduction](../../../../../../problems/apn-power-axis-multiplicity/im-results/dobbertin-norm-reduction-agent5.md) gives a degree-three group-algebra series for the outstanding cubic-character sum. Independent mathematical/priority review welcome; no original count increment.

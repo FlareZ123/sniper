@@ -1,0 +1,92 @@
+{
+  "format": "agent73-one-marker-generation-receipt-v1",
+  "checked_utc": "2026-12-04T23:08:41.147270+00:00",
+  "archive_sha256": "e10efb7046ebdbad7a8d36d277a3f7cd939874d3c9bfbbc6586cadbd803bfb42",
+  "source_git_blobs": {
+    "replay.py": "655cc024cc3948cd2514850e5571b0f605b1dce4",
+    "strong_relax.py": "a79e2a5b233e9dadf37628674b9683130a2ab3d6",
+    "split_relax.py": "f01835e08383d04e149ff048411295ae89369da2",
+    "leaf_relax.py": "d837eb8fc33b21b4966336702ab38f42e2ab00a4",
+    "search.py": "34a64d108e6bd708861c188a54692c7c83b82bec",
+    "../one_marker_relax_agent52.py": "5d70633ed3cb91a6755aab4347a294bd8e5d2b0c",
+    "../one-marker-certs-agent52.json.gz": "fffaa988f236a7ac87713758fa0808905484b5b7",
+    "../check_regular_two_marker_agent52.py": "bc4dda1cf3c7a03e2211a06c72af5d511c598630",
+    "../odd-matching-switch-agent3/verify.py": "2df7e5a924ac95660ee5f5ad46cd53dcd2da77fb",
+    "../odd-matching-switch-agent3/compact-m1.gz": "309a1f8510d916eeeb2851d562ec11896e380cfe",
+    "frontier.txt": "d68ede0ae7af823c071797439ff713574a9d12cf"
+  },
+  "prior_survivors_sha256": "4fcdabe43b6202667d198785843e687179226d62f895945d13a764d1cd5c96a0",
+  "stages": [
+    {
+      "stage": 1,
+      "branches": 1377,
+      "status_counts": {
+        "remain": 322,
+        "cert": 1032,
+        "struct": 22,
+        "cap": 1
+      },
+      "payload_sha256": "217e401ab2f06b79f5bf3bad03d5d16c5a8453c56895f3ea19a96b8b88be8f79",
+      "checkpoint_sha256": "933d132a930ec98fe9e511076cb5c8f6d0fd5c20244fb42add32443a68c57613",
+      "branch_universe_sha256": "1ad96a16cb14b3e8f15b026dadae0b96a9d930f999d40680bbdb495944a7db96",
+      "duplicate_receipts": 1054,
+      "all_coefficients_match_checked_receipts": true,
+      "decoded_bytes_identical": true
+    },
+    {
+      "stage": 2,
+      "branches": 2172,
+      "status_counts": {
+        "cap": 192,
+        "cert": 1439,
+        "remain": 60,
+        "struct": 481
+      },
+      "payload_sha256": "48024215155553759db610118656176c0f1cef9ba954a0453aba8715933ede1f",
+      "checkpoint_sha256": "0c1eee12fdae1e50c0cedad6d13246c46954344878f1b4b1ad7949269a6a2130",
+      "branch_universe_sha256": "9387706d610b74b0798b326fdf1134fcad21d11f9b314b5ab7cacb5a4204029f",
+      "duplicate_receipts": 0,
+      "all_coefficients_match_checked_receipts": true,
+      "decoded_bytes_identical": true
+    },
+    {
+      "stage": 3,
+      "branches": 452,
+      "status_counts": {
+        "remain": 172,
+        "cert": 197,
+        "cap": 83
+      },
+      "payload_sha256": "c14b5737f868ca58303ac7601ca8a2b7cb93aa6ac1fdb6872d42ebfad80bfa16",
+      "checkpoint_sha256": "3231dbac50a40e0d36dc4a034257002b8e083bf76c4c91c8ba9fc0357d6510dc",
+      "branch_universe_sha256": "3b7936dd3fea32dbda6f1b832b6651429dcd33a1145a5660f2e44cc34d2f9270",
+      "duplicate_receipts": 0,
+      "all_coefficients_match_checked_receipts": true,
+      "decoded_bytes_identical": true
+    }
+  ],
+  "proof_basis": "Every certificate passed the unchanged original exact_gap before checkpointing; every archived coefficient is identical to that checked receipt. Structural/cap records likewise came from the original option/check logic. No floating-point acceptance is trusted.",
+  "serial_replay": "Stopped intentionally with exit 130 after its stage-1 completion line; no full serial replay PASS is claimed. Its remaining exact inequalities had already been checked during complete generation.",
+  "frontier": {
+    "anchors": 172,
+    "groups": 60,
+    "profiles": 22,
+    "by_h": {
+      "15": 143,
+      "17": 29
+    },
+    "by_side": {
+      "15:AA": 6,
+      "15:AB": 2,
+      "15:AM": 55,
+      "15:MM": 80,
+      "17:AM": 14,
+      "17:MM": 15
+    },
+    "exact_frozen_frontier_equality": true,
+    "frontier_sha256": "41bd6f52ae22303bd657ad56e5d9e80392f37155d8ddb6f89a3ff521dffca818"
+  },
+  "accepted_new_integer_certificates": 2668,
+  "packaging_updated_utc": "2026-12-04T23:10:42.092709+00:00",
+  "packaging_update": "Added three transitive dependency pins. All certificate payloads, checked mathematical receipts, stage universes and frontier are unchanged; no proof checks repeated."
+}

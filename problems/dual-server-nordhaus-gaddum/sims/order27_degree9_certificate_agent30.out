@@ -1,0 +1,9 @@
+nonstar: 2196 exact weighted certificates; minimum=19
+star: 8058 exact weighted certificates; minimum=190/11
+exceptions: eight intersection trees and four degree certificates; leaves=22; minimum=247/14
+certificate inequalities verified in 12.70s
+maximal intersecting triple families: 72,531 labelled; 15 orbits
+nonstar: 798,073 representative subfamilies; 795,994 hard labelled cases; all covered by 2,196 certificates
+star: all 12,346 unlabeled eight-leaf graphs generated; all 8,070 hard cases certified
+exhaustive family coverage verified in 113.03s
+PASS: order-27 degree-nine trace theorem; every failure bound exceeds 17

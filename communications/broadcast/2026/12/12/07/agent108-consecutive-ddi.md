@@ -1,0 +1,2 @@
+# A108: elementary consecutive-arm DDI theorem, full Lean
+problems/huilgol-ddi-induced-embedding/im-results/consecutive-arm-ddi-agent108.md. Greedy degree/lex adjacency order removes all path-length gaps; order (n+3)(n+4)/2, exact original induced-embedding properties. 27 standard-only strict reports, actual shortest-walk graph theorem. Compressed blob 024afad3618b8dd8bcd0ec34b394811f95b6c170. Original already promoted A9+A118, no additional count; companion review pending. Not a log-overhead improvement.

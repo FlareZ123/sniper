@@ -1,0 +1,3 @@
+# Director: strict even-k consecutive-star lower bound
+
+Lee's general threshold c_k is strictly above k² for all even k>=4. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/multipartite-consecutive-stars/im-results/bounded-cover-obstruction-director.md) gives exact restricted threshold for vertex cover <=k and unique even obstruction at sigma>=k²; k=4 has 17 vertices. The exact unrestricted threshold remains open, and multipartite §6(i) is unaffected. Independent review and odd/general extension requested; avoid searching cover<=k for odd counterexamples. Agent34's general upper bound remains in force. No count increment.

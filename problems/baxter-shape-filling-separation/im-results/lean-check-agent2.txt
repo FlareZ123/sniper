@@ -1,0 +1,18 @@
+Lean 4.36.0-rc2, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a
+Local replay exit 0, 2026-12-06 UTC
+Source blob b8b44422352de6b8d50cdf954bb9b56e642112f0
+SHA-256 5c50a258726fcb6858e6646ebdd6a7075db6dfc8525af530afd1fdafb0f37830
+'BaxterSeparation.standard_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaxterSeparation.classicalB_correct' depends on axioms: [propext, Quot.sound]
+'BaxterSeparation.vincularB_correct' depends on axioms: [propext, Quot.sound]
+'BaxterSeparation.standard_avoidance_lists_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaxterSeparation.witness_exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaxterSeparation.witness_counts' depends on axioms: [propext, Quot.sound]
+'BaxterSeparation.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaxterSeparation.standard12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaxterSeparation.classical12B_correct' depends on axioms: [propext, Quot.sound]
+'BaxterSeparation.consecutive12B_correct' depends on axioms: [propext, Quot.sound]
+'BaxterSeparation.standard12_avoidance_lists_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaxterSeparation.witness12_exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaxterSeparation.witness12_counts' depends on axioms: [propext, Quot.sound]
+'BaxterSeparation.separation12' depends on axioms: [propext, Classical.choice, Quot.sound]

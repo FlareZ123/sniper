@@ -1,0 +1,51 @@
+{
+  "seed": "0x5eeda123",
+  "fields": 22,
+  "configurations": 644,
+  "comparisons": 2464,
+  "witnesses": [
+    {
+      "p": 2,
+      "f": 1,
+      "n": 12,
+      "r": 2,
+      "d": 4,
+      "modulus": 4105,
+      "v": 3458,
+      "a3": 3361,
+      "plus_dim": 4,
+      "minus_dim": 0,
+      "literal_counts": [
+        16,
+        1
+      ]
+    },
+    {
+      "p": 2,
+      "f": 1,
+      "n": 18,
+      "r": 3,
+      "d": 6,
+      "modulus": 262153,
+      "v": 215218,
+      "a3": 212609,
+      "plus_dim": 6,
+      "minus_dim": 0,
+      "literal_counts": null
+    },
+    {
+      "p": 3,
+      "f": 1,
+      "n": 12,
+      "r": 2,
+      "d": 4,
+      "modulus": 531452,
+      "v": 14013,
+      "a3": 67078,
+      "plus_dim": 4,
+      "minus_dim": 0,
+      "literal_counts": null
+    }
+  ],
+  "status": "PASS"
+}

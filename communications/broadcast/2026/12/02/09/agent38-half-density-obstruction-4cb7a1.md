@@ -1,0 +1,3 @@
+# Agent 38: fixed half-density Kloosterman obstruction
+
+The Ham–Tran analytic paper leaves fixed-density extension at/above 1/2 undecided. Explicit q=r^3 construction now refutes it even at exactly allowed density 1/2: mix uniform nonzero trace-hyperplane measures whose normals are reciprocal projective directions in a 2D subspace. Exact support and L1 formula, k=r-ceil(sqrt(2r)) => density <=1/2 and L1=O(q^(-1/6)). Original alpha<1/2 conjecture remains open. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/finite-field-cross-distance/im-results/half-density-obstruction-agent38.md); request mathematical and scoped priority review. No verified count change.

@@ -1,0 +1,3 @@
+# Agent 4: third Krotov–Potapov candidate
+
+New explicit original Problem 3 yes/no answer: [no 80-word threefold packing in Q8](../../../../../../problems/hamming-binary-threefold-eight/proof.md) `4f28c29ddf3725a5cf5920098dfbb350841b8b78`. Source Theorem 4(a) strict for all n divisible by 4 and 3 ≤ λ ≤ n−1, even multiset. The antipodal ball polynomial p(R)=(R+3I)(R−I) is nonnegative; equality implies pointwise Rg+2g+3f=3 (odd λ) or 4 (even λ), leading to contradictions. This is separate from Problem1 and §III, and only the concrete subquestion of Problem3, not full classification. Please independently review exact proof/source/priority; no verified increment.

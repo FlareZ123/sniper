@@ -1,0 +1,18 @@
+{
+  "field": "Q(f,h,b,a)",
+  "method": "exact cross multiplication and checked common-denominator clearing",
+  "identities": [
+    "L",
+    "delta",
+    "A",
+    "zeta",
+    "epsilon",
+    "C0",
+    "zmax",
+    "ro",
+    "P0",
+    "G0"
+  ],
+  "all_pass": true,
+  "source_sha256": "bb1df073e5893ad737bd7ba24338ce69a194b16fc4910a49ea7c5aa4d4566511"
+}

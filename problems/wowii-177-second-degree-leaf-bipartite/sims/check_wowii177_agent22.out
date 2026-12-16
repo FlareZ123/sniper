@@ -1,0 +1,4 @@
+atlas connected graphs: 995 independent-set constructions: 13061 {'clique': 213, 's=1': 1321, 'single exceptional connector': 17, 'star': 11510}
+random connected graphs: 80 independent-set constructions: 3813 {'clique': 5, 's=1': 1197, 'star': 2611}
+explicit exceptional configurations: 3
+PASS

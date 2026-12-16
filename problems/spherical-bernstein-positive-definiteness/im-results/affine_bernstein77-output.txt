@@ -1,0 +1,12 @@
+Local Python exact integer run, 2026-12-06. Source d=2,n=4,l=6 asserted negative.
+d=2: exact negative witnesses on 97/97 degrees; nonnegative degrees=[]
+d=3: exact negative witnesses on 96/97 degrees; nonnegative degrees=[4]
+d=4: exact negative witnesses on 95/97 degrees; nonnegative degrees=[4, 5]
+d=5: exact negative witnesses on 93/97 degrees; nonnegative degrees=[4, 5, 6, 8]
+d=6: exact negative witnesses on 91/97 degrees; nonnegative degrees=[4, 5, 6, 7, 8, 9]
+d=7: exact negative witnesses on 90/97 degrees; nonnegative degrees=[4, 5, 6, 7, 8, 9, 10]
+d=8: exact negative witnesses on 89/97 degrees; nonnegative degrees=[4, 5, 6, 7, 8, 9, 10, 11]
+d=9: exact negative witnesses on 87/97 degrees; nonnegative degrees=[4, 5, 6, 7, 8, 9, 10, 11, 12, 15]
+d=10: exact negative witnesses on 85/97 degrees; nonnegative degrees=[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16]
+d=11: exact negative witnesses on 83/97 degrees; nonnegative degrees=[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+d=12: exact negative witnesses on 82/97 degrees; nonnegative degrees=[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]

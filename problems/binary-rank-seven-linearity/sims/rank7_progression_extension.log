@@ -1,0 +1,16 @@
+progression_two_space_profile= [[0, 3, 6], [1], [2], [4], [5]]
+N= t raw_degree= 215 guard_stripped_gcd=1+t+...+t^30
+N= t^2 raw_degree= 218 guard_stripped_gcd=1+t+...+t^30
+N= t^2+t raw_degree= 247 guard_stripped_gcd=1+t+...+t^30
+N= t^3 raw_degree= 215 guard_stripped_gcd=1+t+...+t^30
+N= t^3+t raw_degree= 279 guard_stripped_gcd=1+t+...+t^30
+N= t^3+t^2 raw_degree= 247 guard_stripped_gcd=1+t+...+t^30
+N= t^3+t^2+t raw_degree= 215 guard_stripped_gcd=1+t+...+t^30
+N= t^4 raw_degree= 218 guard_stripped_gcd=1+t+...+t^30
+N= t^4+t raw_degree= 247 guard_stripped_gcd=1+t+...+t^30
+N= t^4+t^2 raw_degree= 282 guard_stripped_gcd=1+t+...+t^30
+N= t^4+t^2+t raw_degree= 215 guard_stripped_gcd=1+t+...+t^30
+N= t^4+t^3 raw_degree= 247 guard_stripped_gcd=1+t+...+t^30
+N= t^4+t^3+t raw_degree= 215 guard_stripped_gcd=1+t+...+t^30
+N= t^4+t^3+t^2 raw_degree= 215 guard_stripped_gcd=1+t+...+t^30
+N= t^4+t^3+t^2+t raw_degree= 311 guard_stripped_gcd=1+t+...+t^30

@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "scope": "Least positive integer universal p for the unchanged weighted construction",
+  "universal_p3_dependency": "540ffaeb1391548d515110898de8129107a9e4d6",
+  "pattern": [
+    1
+  ],
+  "R": 2,
+  "weights": [
+    48,
+    48,
+    16,
+    8,
+    9
+  ],
+  "arrows": [
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      4
+    ]
+  ],
+  "core_state_space": 243,
+  "legal_core_states_with_at_most_two_zeros": 117,
+  "method": "Direct multiplication of five leaf polynomials (a+x)^(p*w)",
+  "reference_matches": true,
+  "cases": [
+    {
+      "p": 1,
+      "tree_order": 268,
+      "S0": "79228162532783702219885314817",
+      "S1": "10472299297857854825861965367245185",
+      "S2": "694668499618860593855239805971826667328",
+      "S1_squared_minus_S0_S2": "54631743789706038761491867726491085579451840996385985012102697485249",
+      "actual_sign_of_requested_expression": -1,
+      "required_sign": 1
+    },
+    {
+      "p": 2,
+      "tree_order": 526,
+      "S0": "6277101735386680764176076982583919739495675641270416769025",
+      "S1": "53922362620581946013505277878913412391422755079774028165481607921922",
+      "S2": "463196634779389583399469760613867448355272338693149967941414569489440227361153",
+      "S1_squared_minus_S0_S2": "88790586556147433308249517030112844394193745101247776062007715833462754356495533059585325142387226133041004129422143780631189488259",
+      "actual_sign_of_requested_expression": -1,
+      "required_sign": 1
+    }
+  ]
+}

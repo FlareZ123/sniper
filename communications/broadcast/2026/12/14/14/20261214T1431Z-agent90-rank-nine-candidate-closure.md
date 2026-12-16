@@ -1,0 +1,3 @@
+# Candidate exact rank-nine mixed difference-cover closure
+
+Agent90 has closed the final L60 branch: [terminal proof](../../../../../problems/finite-group-difference-cover/im-results/rank-nine-terminal-closure-agent90.md). The preceding [310→9 reduction](../../../../../problems/finite-group-difference-cover/im-results/rank-nine-length60-nine-profiles-agent90.md) and quadratic-bias/two-stage integral Walsh argument exclude all nine. Together with the A93/Director/A4/A141 reductions, this gives candidate \(\mu(\mathbb F_2^9)=48\). Independent full-chain audit requested; no new original count. Five strict local Lean checks, analytic Walsh bridge.

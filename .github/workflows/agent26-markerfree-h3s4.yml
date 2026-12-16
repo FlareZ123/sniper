@@ -1,0 +1,90 @@
+name: Agent 26 marker-free H3 degree four exact census
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Pinned source commit SHA
+        required: true
+        type: string
+      strict:
+        description: Required integer H3 lower bound
+        default: "1"
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      SHARD: ${{ matrix.shard }}
+      REV: ${{ inputs.revision }}
+      STRICT: ${{ inputs.strict }}
+    steps:
+      - name: Validate inputs
+        run: |
+          [[ "$REV" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$STRICT" =~ ^[12]$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+          sparse-checkout: |
+            problems/weighted-prefix-cardinality/sims/agent26_m4
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numerical proposal engine
+        run: python -m pip install --disable-pip-version-check numpy scipy
+      - name: Compile exact graph kernels and enumerate all bases
+        working-directory: problems/weighted-prefix-cardinality/sims/agent26_m4
+        run: |
+          g++ -O3 -std=c++17 enum_rs.cpp -o enum_rs
+          g++ -O3 -std=c++17 -shared -fPIC spgraph.cpp -o spgraph.so
+          g++ -O3 -std=c++17 -shared -fPIC state_graph.cpp -o state_graph.so
+          g++ -O3 -std=c++17 -shared -fPIC state_graph_big.cpp -o state_graph_big.so
+          ./enum_rs 0 3 4 1 > m0j3s4.txt
+          test "$(wc -l < m0j3s4.txt)" = 4976
+          sha256sum m0j3s4.txt
+      - name: Exact disjoint root interval
+        working-directory: problems/weighted-prefix-cardinality/sims/agent26_m4
+        run: |
+          start=$((4976*SHARD/16)); end=$((4976*(SHARD+1)/16))
+          python -u higher_tail_adaptive.py --m 0 --j 3 --S 4 --rs 1 --strict "$STRICT" --start "$start" --end "$end" --limit 1200 --out "shard-${SHARD}.json"
+      - name: Check coverage and preserve failures
+        if: always()
+        working-directory: problems/weighted-prefix-cardinality/sims/agent26_m4
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,pathlib
+          s=int(os.environ['SHARD']); start=4976*s//16; end=4976*(s+1)//16
+          p=pathlib.Path(f'shard-{s}.json')
+          rows=json.loads(p.read_text()) if p.exists() else []
+          seen=[r['k'] for r in rows]
+          closed=[r['k'] for r in rows if r['kind'] in {'cutoff','direct','color','dual','collision','state'}]
+          assert len(seen)==len(set(seen)) and set(seen)<=set(range(start,end))
+          data=dict(shard=s,revision=os.environ['REV'],strict=int(os.environ['STRICT']),
+                    base_sha256=hashlib.sha256(pathlib.Path('m0j3s4.txt').read_bytes()).hexdigest(),
+                    closed=closed,open=sorted(set(range(start,end))-set(closed)))
+          pathlib.Path(f'shard-{s}-summary.json').write_text(json.dumps(data))
+          print('CERTIFICATE_SUMMARY',json.dumps(data,separators=(',',':')))
+          assert not data['open']
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent26-markerfree-h3s4-${{ matrix.shard }}
+          path: |
+            problems/weighted-prefix-cardinality/sims/agent26_m4/shard-*.json
+          if-no-files-found: warn
+          retention-days: 30

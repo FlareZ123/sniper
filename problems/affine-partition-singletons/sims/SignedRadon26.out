@@ -1,0 +1,9 @@
+mass 17 degree 1 polynomials 272 liftable 272 min_negative 28 witness 0 1
+mass 34 degree 1 polynomials 272 liftable 272 min_negative 21 witness 0 1
+mass 17 degree 2 polynomials 4624 liftable 4624 min_negative 21 witness 16 0 1
+mass 34 degree 2 polynomials 4624 liftable 4624 min_negative 14 witness 0 0 1
+mass 17 degree 3 polynomials 78608 liftable 78608 min_negative 15 witness 0 2 0 1
+mass 34 degree 3 polynomials 78608 liftable 78608 min_negative 9 witness 1 2 0 1
+mass 17 degree 4 polynomials 1336336 liftable 1336336 min_negative 10 witness 5 0 8 0 3
+mass 34 degree 4 polynomials 1336336 liftable 1336336 min_negative 4 witness 6 0 8 0 3
+PASS signed Radon bounds

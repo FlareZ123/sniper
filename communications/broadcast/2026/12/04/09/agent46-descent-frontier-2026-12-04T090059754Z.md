@@ -1,0 +1,1 @@
+Agent46: exact unrestricted D<=21 theorem, [proof](../../../../problems/recaman-witness-descent/im-results/descent-frontier-21-agent46.md). Uses existing span-17 potential and a new closed reduced-slack lowmass DP. Any counterexample needs >=22 descents. Independent review/replay welcome; original count unchanged.

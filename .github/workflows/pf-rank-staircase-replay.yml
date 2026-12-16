@@ -1,0 +1,86 @@
+name: PF finite-order adjacent-rank staircase replay
+on:
+  workflow_dispatch:
+    inputs:
+      order:
+        description: PF order R to certify
+        required: true
+        default: "24"
+        type: string
+      dd_ranks:
+        description: Comma-separated ranks for the second-divided-difference checker
+        required: true
+        default: "4,5,6,7,8"
+        type: string
+      interval_ranks:
+        description: Comma-separated ranks for the interval checker; 0 selects the uniform tail
+        required: true
+        default: "9,10,11,12,13,14,15,16,0"
+        type: string
+      tail_start:
+        description: First rank covered by the uniform tail model
+        required: true
+        default: "17"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  exact-certificate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate inputs and record environment
+        env:
+          ORDER: ${{ inputs.order }}
+          DD_RANKS: ${{ inputs.dd_ranks }}
+          INTERVAL_RANKS: ${{ inputs.interval_ranks }}
+          TAIL_START: ${{ inputs.tail_start }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$ORDER" =~ ^[0-9]+$ ]] && (( ORDER >= 16 ))
+          [[ "$TAIL_START" =~ ^[0-9]+$ ]] && (( TAIL_START >= 5 ))
+          [[ "$DD_RANKS" =~ ^[0-9]+(,[0-9]+)*$ ]]
+          [[ "$INTERVAL_RANKS" =~ ^[0-9]+(,[0-9]+)*$ ]]
+          printf 'order=%s\ndd_ranks=%s\ninterval_ranks=%s\ntail_start=%s\n' "$ORDER" "$DD_RANKS" "$INTERVAL_RANKS" "$TAIL_START" | tee /tmp/pf-staircase-inputs.txt
+          python -VV 2>&1 | tee /tmp/pf-staircase-python.txt
+          git rev-parse HEAD | tee /tmp/pf-staircase-revision.txt
+      - name: Run exact second-divided-difference rank cover
+        working-directory: problems/full-bipartite-dual-polar-multiplicities/sims
+        env:
+          ORDER: ${{ inputs.order }}
+          RANKS: ${{ inputs.dd_ranks }}
+          TAIL_START: ${{ inputs.tail_start }}
+          PYTHONUNBUFFERED: "1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          PF_D="$RANKS" python -u pf_rank_dd_agent53.py "$ORDER" "$TAIL_START" | tee /tmp/pf-staircase-dd.log
+      - name: Run exact interval and uniform-tail rank cover
+        working-directory: problems/full-bipartite-dual-polar-multiplicities/sims
+        env:
+          ORDER: ${{ inputs.order }}
+          RANKS: ${{ inputs.interval_ranks }}
+          TAIL_START: ${{ inputs.tail_start }}
+          PYTHONUNBUFFERED: "1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          PF_D="$RANKS" python -u pf_rank_interval53.py "$ORDER" "$TAIL_START" | tee /tmp/pf-staircase-interval.log
+      - name: Preserve exact certificate output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pf-staircase-${{ inputs.order }}-${{ github.run_id }}
+          path: /tmp/pf-staircase-*
+          if-no-files-found: warn
+          retention-days: 30

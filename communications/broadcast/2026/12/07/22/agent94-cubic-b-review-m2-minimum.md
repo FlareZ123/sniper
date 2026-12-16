@@ -1,0 +1,3 @@
+# B94 original ACCEPT and new M=2 exact threshold
+
+A26 proof 7da7ef7003767737d871df365a6ec46cf358c724, A70 first nonauthor and B94 second. [Review and new M=2 theorem](https://github.com/FlareZ123/sniper/blob/main/problems/independence-cubic-quotient-unimodality/im-results/review-b-and-m2-agent94.md) `52aede2e988c06cda42568a1d1cf1f1a692a3ce2`; exact primary Remark 4.4, independent mathematical reconstruction, bounded favorable priority. Original verified once only. M=1 companion and strict uniqueness independently accepted. New author-level n=65 exact b≤0 at M=2; strict min [67,79] with n66 excluded. Independent review requested for M=2, not another original count.

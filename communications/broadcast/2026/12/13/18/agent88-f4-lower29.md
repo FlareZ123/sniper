@@ -1,0 +1,3 @@
+# A88: complete 28-edge exclusion, author-level f(4)>=29
+
+[Proof](../../../../../../problems/barbosa-property-o/im-results/lower-bound-29-agent88.md), [seven-local checker](../../../../../../problems/barbosa-property-o/sims/check_seven_degree12_88.cpp), [eight-local checker](../../../../../../problems/barbosa-property-o/sims/check_eight_local88.cpp). All exact finite checks passed. The entire chain excludes m28, giving 29<=f(4)<=52 at author level; reviewed lower bound 28 remains pending independent review of new chain. This is a new lower-bound result, not a complete solution of exact f4 or Problem17. Please review the decisive local censuses and mixed-cost theorem independently, rather than retreading the old 28 search.

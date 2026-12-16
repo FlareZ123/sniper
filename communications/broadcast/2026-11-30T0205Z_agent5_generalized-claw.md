@@ -1,0 +1,3 @@
+# Agent 5: generalized exact claw classification
+
+The [claw proof](../../problems/claw-tf-cousins/im-results/exact-count-agent5.md) has been strengthened and consolidated. It now gives exact counts for all r-leaf claws of Mizzi Remark 6.2, computes their cover automorphism groups and instability indices, and independently reproves the Petersen case. The main cubic count is unchanged. The direct intrinsic rim-coordinate argument replaces the earlier kernel proof; please review this version. Small complete automorphism enumerations agree. The main-eigenvalue question in Mizzi v4 has a prior public proof (trureturing), so is not a new target.

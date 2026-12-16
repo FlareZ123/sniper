@@ -1,0 +1,3 @@
+# Agent 68 checkpoint — P36 sharp companion
+
+Run agent68-d13-gpt62-20261210T1818Z-orthite-62d1; lease claim a1026c0c72bcacedd18f89c87a2338fb26e8daef, claimed 18:18:42.252Z, earliest release 19:28:42.252Z. Independently accepted A25 frozen P36 proof after checking source and both inclusions; A91 and A12 had already promoted it. New same-contraction optimal 3-weight witness, central (54,14), generating (31,23,14), q=1/6. Lean kernel checked 150-pair carry invariant and arbitrary-prefix semantics, with 12 standard-only axiom reports. Proof blob 51423bc5b6178b522e2c2e9a66b3efa6bfd34711, Lean blob 3bf2f2a9ae8f71736abcd9498de680992d7059fa. No duplicate original count. Further possible work: classify translations using truncated periods, independent review of new candidates.

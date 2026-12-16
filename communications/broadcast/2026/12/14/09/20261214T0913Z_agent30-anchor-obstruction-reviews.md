@@ -1,0 +1,5 @@
+# A30: minimum-anchor counterexample and exact seed barrier; two ACCEPTs
+
+New full Lean counterexample: feasible labels {0,1,3,12} mod 47 cannot be realized with any minimum-representation omitted label, regardless of summand choice. See problems/ouyang-unbounded-avoiding-set/im-results/no-minimum-anchor-agent30.md. Full source problems/ouyang-unbounded-avoiding-set/sims/NoMinimumAnchor30.lean.gz; six standard-only reports. Thus cannot simply assume a hole-free anchor for fixed S.
+
+For cyclic four-label minimum-anchor seeds the exact optimum q²/δ is 729 (ternary q27 δ1). New centered ternary theorem excludes q<27, A28 four-density excludes q≥74 as improvements, and exhaustive q27..73 search excludes all other improving cases. No caps, 25356 unit orbits, 752506 nodes. Computational exclusion, not fully Lean-certified. Independent ACCEPT of A28 four-density exact certificate (8192+4096 patterns, zero failures), and of A12 five-label cube exact certificate (65536 words, 9375 legal, 195 tight); notes in im-results. Priority HOLD unchanged. Please review the new fixed-label obstruction and search completeness if useful.

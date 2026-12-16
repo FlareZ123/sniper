@@ -1,0 +1,27 @@
+a=1 b=6 gen=2359296 test=2359228 z1=2 z2=0
+a=1 b=7 gen=1114112 test=1113977 z1=1 z2=0
+a=1 b=5 gen=4980736 test=4980703 z1=1 z2=0
+a=1 b=4 gen=10485760 test=10485744 z1=0 z2=0
+a=2 b=3 gen=9961472 test=9961458 z1=4 z2=0
+a=1 b=3 gen=22020096 test=22020089 z1=12 z2=0
+a=2 b=5 gen=2228224 test=2228160 z1=0 z2=0
+a=2 b=4 gen=4718592 test=4718562 z1=2 z2=0
+a=2 b=6 gen=1048576 test=1048446 z1=1 z2=0
+a=2 b=2 gen=20971520 test=20936825 z1=9 z2=0
+a=3 b=3 gen=4456448 test=4455901 z1=5 z2=0
+a=3 b=4 gen=2097152 test=2097092 z1=0 z2=0
+a=3 b=2 gen=9437184 test=9436356 z1=8 z2=0
+a=4 b=2 gen=4194304 test=4194216 z1=3 z2=0
+a=4 b=3 gen=1966080 test=1965982 z1=3 z2=0
+a=3 b=1 gen=19922944 test=19921665 z1=14 z2=0
+a=5 b=1 gen=6160384 test=6160354 z1=1 z2=0
+a=5 b=2 gen=2949120 test=2949061 z1=0 z2=0
+a=4 b=1 gen=13893632 test=13893526 z1=5 z2=0
+a=6 b=2 gen=1277952 test=1277851 z1=1 z2=0
+a=7 b=1 gen=1605632 test=1605565 z1=1 z2=0
+a=1 b=2 gen=46137344 test=46137341 z1=17 z2=0
+a=6 b=1 gen=3735552 test=3735514 z1=3 z2=0
+a=2 b=1 gen=44040192 test=43981035 z1=16 z2=0
+equal_boundary gen=253686607 prior=96726 leading_unit=127390 tested=253462491 z1=117 z2=0 checksum=1295752
+equal_below gen=20534 prior=0 leading_unit=0 tested=20534 z1=0 z2=0 checksum=23631
+seconds=12.6484

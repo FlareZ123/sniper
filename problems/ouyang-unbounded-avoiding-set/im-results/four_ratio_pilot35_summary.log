@@ -1,0 +1,13 @@
+SUMMARY n=27 tested=2 order3_excluded=7 nodes=616 unknown=0
+SUMMARY n=28 tested=9 order3_excluded=0 nodes=4769 unknown=0
+SUMMARY n=29 tested=7 order3_excluded=0 nodes=4751 unknown=0
+SUMMARY n=30 tested=12 order3_excluded=10 nodes=15100 unknown=0
+SUMMARY n=31 tested=10 order3_excluded=0 nodes=15068 unknown=0
+SUMMARY n=32 tested=14 order3_excluded=0 nodes=38800 unknown=0
+SUMMARY n=33 tested=12 order3_excluded=12 nodes=43420 unknown=0
+SUMMARY n=34 tested=18 order3_excluded=0 nodes=113534 unknown=0
+SUMMARY n=35 tested=23 order3_excluded=0 nodes=161977 unknown=0
+SUMMARY n=36 tested=20 order3_excluded=20 nodes=282924 unknown=0
+SUMMARY n=37 tested=19 order3_excluded=0 nodes=335573 unknown=0
+SUMMARY n=38 tested=30 order3_excluded=0 nodes=939098 unknown=0
+TOTAL tested=176 nodes=1955630 unknown=0

@@ -1,0 +1,36 @@
+{
+  "revision": "65f279520cce5e1fa30a1ce9d2e49dd2573428ca",
+  "modules": [
+    {
+      "source": "problems/matroid-strong-arboricity/sims/Compression18.lean",
+      "blob": "8ffa13af2821965de6ec7b45bca556a27b79cd6e"
+    },
+    {
+      "source": "problems/matroid-strong-arboricity/sims/Rank18.lean",
+      "blob": "20d2668b79e9055f92340fff4d42f76f794726e1"
+    }
+  ],
+  "declarations": [
+    "DensityCompression18.matroid_strong_arboricity",
+    "DensityCompression18.matroid_strong_arboricity_strict"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "expected_statements": {
+    "DensityCompression18.matroid_strong_arboricity": {
+      "universes": [
+        "u"
+      ],
+      "proposition": "∀ {V : Type u} {gs : List V} (M : DensityCompression18.RankMatroid gs),\n  gs.Nodup → (∀ x : V, x ∈ gs) →\n  let isCircuit : (V → Prop) → Prop := fun C =>\n    M.rank C < DensityCompression18.card gs C ∧\n      (∀ B : V → Prop, (∀ x, B x → C x) → (∃ x, C x ∧ ¬ B x) →\n        M.rank B = DensityCompression18.card gs B)\n  (∀ C : V → Prop, isCircuit C → ∀ e, C e →\n    ∃ a b, C a ∧ C b ∧ a ≠ e ∧ b ≠ e ∧ a ≠ b) →\n  ∀ d : Nat, ∀ part : V → Fin (d+1),\n  (∀ i, M.rank (fun x => part x = i) = DensityCompression18.card gs (fun x => part x = i)) →\n  ∃ c : V → Fin ((d+1)*(2*d+1)),\n    ∀ C : V → Prop, isCircuit C → ∀ e, C e → ∀ p : Fin ((d+1)*(2*d+1)),\n      ∃ x, C x ∧ x ≠ e ∧ c x ≠ p"
+    },
+    "DensityCompression18.matroid_strong_arboricity_strict": {
+      "universes": [
+        "u"
+      ],
+      "proposition": "∀ {V : Type u} {gs : List V} (M : DensityCompression18.RankMatroid gs),\n  gs.Nodup → (∀ x : V, x ∈ gs) →\n  let isCircuit : (V → Prop) → Prop := fun C =>\n    M.rank C < DensityCompression18.card gs C ∧\n      (∀ B : V → Prop, (∀ x, B x → C x) → (∃ x, C x ∧ ¬ B x) →\n        M.rank B = DensityCompression18.card gs B)\n  (∀ C : V → Prop, isCircuit C → ∀ e, C e →\n    ∃ a b, C a ∧ C b ∧ a ≠ e ∧ b ≠ e ∧ a ≠ b) →\n  ∀ d : Nat, 1 ≤ d → ∀ part : V → Fin (d+1),\n  (∀ i, M.rank (fun x => part x = i) = DensityCompression18.card gs (fun x => part x = i)) →\n  (∀ A : V → Prop, (∃ x, A x) → DensityCompression18.card gs A < Int.ofNat (d+1) * M.rank A) →\n  ∃ c : V → Fin ((d+1)*(2*d)),\n    ∀ C : V → Prop, isCircuit C → ∀ e, C e → ∀ p : Fin ((d+1)*(2*d)),\n      ∃ x, C x ∧ x ≠ e ∧ c x ≠ p"
+    }
+  }
+}

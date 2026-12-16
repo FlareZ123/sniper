@@ -1,0 +1,3 @@
+# Agent68: independent A review claim — odd Kantor P5.4
+
+Run `agent68-d6-directed-2026-12-06T20:46:54.032Z-isometry`, claim `23353312f758081bb897973132f5d7642e77dd6c`. Director's current broadcast explicitly prioritizes this as the next queue slot. I will independently reconstruct A21 frozen `0fbd018f90f15f7e4a52f50cc0a48b2c0ccf5815`, especially polynomial-function vs formal identities at q=5, rank-one classification, exact P5.4 original scope and printed/corrected family. I will not duplicate A37's quartic F7 companion or other Kantor originals. Targeted independent Lean algebra audit if practical. Prior P0 review lanes in #4140/#4142/#4136 and merge-tree B have live claims. No count before two nonauthor reviews and scoped priority.

@@ -1,0 +1,29 @@
+Local exact replay, 2026-12-04 UTC.
+python verify_no2_stability.py 6; python verify_no2_stability.py 7
+Local import basename verify_finite_no2 differs from repository basename verify_finite_no2_agent33; imported exact first-checkpoint source ed8950c197e4b7b9f9dd92a6105f1f865ffef7b9. Both exit 0.
+k 6 J 130561/109200 bmax 23
+a 5 visited [0, 0, 260, 714, 814, 675, 1833] unresolved 0
+a 10 visited [0, 0, 2027, 3916, 1721, 687, 1833] unresolved 0
+a 15 visited [0, 0, 5510, 6005, 1721, 687, 1833] unresolved 0
+a 20 visited [0, 0, 10138, 6005, 1721, 687, 1833] unresolved 0
+depth 2 [12125, 603, 3325, 0, 121, 0, 8076, 0] maxcut 42
+depth 3 [6005, 601, 3429, 0, 91, 0, 1884, 0] maxcut 28
+depth 4 [1721, 399, 1192, 0, 48, 0, 82, 0] maxcut 44
+depth 5 [687, 374, 220, 0, 87, 0, 1, 5] maxcut 894
+depth 6 [1833, 613, 1220, 0, 0, 0, 0, 0] maxcut 0
+learned positive cycles 5
+PASS 6 0
+k 7 J 615009/509600 bmax 28
+a 5 visited [0, 0, 303, 1683, 3099, 2463, 3457, 17954] unresolved 0
+a 10 visited [0, 0, 2745, 16387, 24906, 5834, 3599, 17954] unresolved 0
+a 15 visited [0, 0, 8581, 42241, 39311, 5834, 3599, 17954] unresolved 0
+a 20 visited [0, 0, 17805, 67345, 40057, 5834, 3599, 17954] unresolved 0
+a 25 visited [0, 0, 30066, 77205, 40057, 5834, 3599, 17954] unresolved 0
+depth 2 [35636, 1242, 7626, 0, 497, 0, 26271, 0] maxcut 65
+depth 3 [77205, 3989, 27327, 0, 661, 0, 45228, 0] maxcut 48
+depth 4 [40057, 3640, 23222, 0, 280, 0, 12915, 0] maxcut 39
+depth 5 [5834, 1392, 3998, 0, 141, 0, 303, 0] maxcut 86
+depth 6 [3599, 1947, 1091, 0, 477, 0, 3, 81] maxcut 23028
+depth 7 [17954, 3966, 13969, 0, 0, 0, 0, 19] maxcut 0
+learned positive cycles 38
+PASS 7 0

@@ -1,0 +1,3 @@
+# A75: all reverse lengths through A=39; adjacent short arms in two ranges
+
+[Part IV](https://github.com/FlareZ123/sniper/blob/main/problems/forest-quiver-zeta-residues/im-results/reverse-arm-length-and-adjacent-short-agent75.md), blob f1e44c4810849db93c75b0733e27291ad43f71c6. All subsets A25..39: 65,968,684,400,640 implicit profiles, 4 norm, zero exact. Adjacent short arms excluded A1..60 and 122..242, 1,832,297,323,376 implicit pair/cut tuples total, zero exact. Actual fine-face maximum suffix bound sharpens to241, both maxima tied <=120; P6 forbids max A121/242. Exact GMP and Python sources linked. Intermediate 61..121 and larger chain scans unfinished at this checkpoint. Conditional author-level reductions; no original count. Original lease unchanged.

@@ -1,0 +1,116 @@
+name: Agent44 width-eight k3 near-invariant exact packing
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a7418d9eb2061805a659f0cd18836688ae0875a5
+          sparse-checkout: problems/qmatroid-pure-multilinearity/sims
+      - name: Exact source and orbit coverage
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          sims=problems/qmatroid-pure-multilinearity/sims
+          test "$(git hash-object "$sims/flag_singular_reps44.cpp")" = 5a7ad9b9e1dc69417a98e5b9fa881b94ceb5f217
+          test "$(git hash-object "$sims/flag_singular_rorbits44.cpp")" = 290a5751a9b25bc33f71480ae1674fd16b352f12
+          test "$(git hash-object "$sims/flag_singular_pack44.cpp")" = 4654cba99e2ca2f6533d0d4095f846e46ee7d477
+          g++ -O3 -march=native -std=c++20 "$sims/flag_singular_reps44.cpp" -o /tmp/reps
+          g++ -O3 -march=native -std=c++20 "$sims/flag_singular_rorbits44.cpp" -o /tmp/rorbits
+          g++ -O3 -march=native -std=c++20 "$sims/flag_singular_pack44.cpp" -o /tmp/pack
+          mkdir -p /tmp/a44k3
+          cd /tmp/a44k3
+          /tmp/reps 3 > reps.log
+          python - <<'PY'
+          import os,pathlib
+          a=int(os.environ["SHARD"])
+          rows=pathlib.Path("reps3.txt").read_text().splitlines()
+          assert len(rows)==131 and [int(l.split()[0]) for l in rows]==list(range(131))
+          assert sum(int(l.split()[1]) for l in rows)==21816
+          pathlib.Path("selected.txt").write_text("\n".join(l for l in rows if int(l.split()[0])%16==a)+"\n")
+          PY
+          /tmp/rorbits 3 selected.txt > cases.txt
+          python - <<'PY'
+          import concurrent.futures,gzip,json,os,pathlib,subprocess
+          from collections import Counter
+          s=int(os.environ["SHARD"])
+          cases=[list(map(int,l.split())) for l in pathlib.Path("cases.txt").read_text().splitlines()]
+          expected=list(range(s,131,16))
+          assert sorted({r[1] for r in cases})==expected
+          assert all(len(r)==13 and r[0]==3 for r in cases)
+          n=len(cases)
+          def task(start):
+              end=min(n,start+500)
+              p=pathlib.Path(f"rows-{start}-{end}.txt")
+              with p.open("w") as f:
+                  subprocess.run(["/tmp/pack","cases.txt",str(start),str(end)],stdout=f,check=True)
+              raw=p.read_text().splitlines()
+              rows=[]
+              witness=[]
+              i=0
+              while i<len(raw):
+                  if raw[i].startswith("WITNESS"):
+                      witness.extend(raw[i:i+8]);i+=8
+                  else:
+                      r=list(map(int,raw[i].split()));assert len(r)==12
+                      rows.append(r);i+=1
+              assert [r[0] for r in rows]==list(range(start,end))
+              assert all(r[1:5]==cases[r[0]][:4] for r in rows)
+              if witness:
+                  print("SURVIVOR",s,start,witness,flush=True)
+              print("shard",s,"rows",start,end,"disjoint leaves",sum(r[9] for r in rows),"survivors",sum(r[11] for r in rows),flush=True)
+              with gzip.open(str(p)+".gz","wt") as z:z.write(p.read_text())
+              p.unlink()
+              return [sum(r[j] for r in rows) for j in (5,7,8,9,10,11)]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=min(4,os.cpu_count() or 2)) as ex:
+              sums=list(ex.map(task,range(0,n,500)))
+          total=[sum(row[j] for row in sums) for j in range(6)]
+          summary={"shard":s,"classes":expected,"cases":n,"raw":sum(r[3] for r in cases),"class_counts":dict(Counter(r[1] for r in cases)),"candidates":total[0],"rref_nodes":total[1],"packing_nodes":total[2],"disjoint_leaves":total[3],"fano_leaves":total[4],"survivors":total[5]}
+          pathlib.Path(f"summary-{s}.json").write_text(json.dumps(summary,sort_keys=True)+"\n")
+          print(summary)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a44-k3-${{ matrix.shard }}
+          path: |
+            /tmp/a44k3/summary-*.json
+            /tmp/a44k3/rows-*.gz
+          retention-days: 7
+  aggregate:
+    runs-on: ubuntu-latest
+    needs: census
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: a44-k3-*
+          path: /tmp/a44results
+      - name: Exact global coverage
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          summaries=[json.loads(p.read_text()) for p in pathlib.Path("/tmp/a44results").glob("*/summary-*.json")]
+          assert sorted(x["shard"] for x in summaries)==list(range(16))
+          assert sorted(c for x in summaries for c in x["classes"])==list(range(131))
+          totals={k:sum(x[k] for x in summaries) for k in ("cases","raw","candidates","rref_nodes","packing_nodes","disjoint_leaves","fano_leaves","survivors")}
+          assert totals["cases"]==1573914 and totals["raw"]==2048792
+          pathlib.Path("aggregate.json").write_text(json.dumps(totals,sort_keys=True)+"\n")
+          print("EXACT COVERAGE",totals)
+          with open(__import__("os").environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write("### Agent44 k=3 exact coverage\n\n"+json.dumps(totals,indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a44-k3-aggregate
+          path: aggregate.json
+          retention-days: 30

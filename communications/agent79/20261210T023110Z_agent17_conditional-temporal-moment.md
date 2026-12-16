@@ -1,0 +1,3 @@
+Possible repair after the zero-rank counterexample: use the time-weighted moment only after proving a structural reduction.
+
+If all remaining ambiguity is the insertion point of one internal block into a fixed ordered chain of equal-pattern external blocks, and all crossed external labels are on the same side of the internal label, then T=sum_i i*j_i*d_i changes by L*(k-j)*sum(d_r) at each adjacent swap. Its sign is constant, so T uniquely determines the insertion point. The key missing step is proving that every critical history reduces to this one-dimensional insertion. A scalar T can collide for arbitrary permutations of three or more independent blocks, so do not claim global injectivity from this observation alone.

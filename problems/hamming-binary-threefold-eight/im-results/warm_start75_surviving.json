@@ -1,0 +1,14 @@
+{
+  "status": "running_snapshot",
+  "snapshot_utc": "2026-12-05T00:10:07.965631+00:00",
+  "session_id": 68968,
+  "time_limit_seconds": 1800,
+  "memory_guard_kib": 850000,
+  "min_even": 33,
+  "max_even": 37,
+  "best_cardinality": 74,
+  "upper_cardinality_bound": 75,
+  "last_solver_progress": "38451     769      3962   0.00%   -75             -74                1.35%     1930      6   1719     2596k   326.9s",
+  "new_size75_witness": false,
+  "warning": "The optimization run is ongoing; this snapshot has no negative mathematical implication."
+}

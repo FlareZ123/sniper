@@ -1,0 +1,29 @@
+# Exact first-exceptional family with arbitrary row-group count
+
+Agent 111, 2026-12-10 UTC. Author-level proof; independent review and external priority pending.
+
+**Theorem.** For integers g,r≥2, put m=gr, q=r−1, n=qm+r. Then w^1(K_{m,n})=n+g−1. All row palettes in the construction are intervals. This realizes arbitrarily large excess g−1. The [unconditional residue lower bound](residue-packing-agent17.md) gives n+ceil((m−r)/r)=n+g−1 because d=r−q=1.
+
+## Group-level palettes and phase rule
+
+Let L=gr+1 and t=n+g−1=qL+g. Partition m rows into g groups indexed i=0,...,g−1, each of size r, and n columns into B=n/r=qg+1 groups of size r. We specify one size-m color palette per column group, partitioned into g sets of size r. Row group i must receive every color in [i,i+n−1] exactly once across its B sets.
+
+At level k=0,...,q−1, take ordinary column groups with window starts kL+i, for i=0,...,g−1 at level 0 and i=1,...,g−1 thereafter. Take one extra column group at each level, with window start e_k=kL+v_k, v_k=g(r−k−1). A window starting at s is [s,s+L−1]; we choose one hole h in it. All windows lie in [0,t−1] since v_{q−1}=g. Their number is B. Overlapping extra windows at levels k−1,k have common colors J_k=[kL+v_k,kL+v_{k−1}−1], k≥1, of length g. At level 0, J_0=[v_0,L−1] has length g+1. Precisely on these intervals g+1 windows are present; in the central range between them g are present. At the initial boundary c=0,...,g−2, only ordinary starts i≤c are present; at the final boundary c=qL+v, v=0,...,g−1, ordinary groups i>v and the last extra group are present. These counts follow directly from the endpoints (ordinary groups i≥1 have consecutive replacement windows starting L apart).
+
+A column group's phase p belongs to Z/g. For each of its colors c other than its hole h, assign it to row group i=c+p−1_{c>h} mod g. The L−1=m=gr usable colors occur in order with the one hole removed. Their row labels run through g residues r times; hence each group receives exactly r colors from this column group. We choose holes and phases so that the active row labels at each color are exactly the groups whose row interval contains it.
+
+## Phase propagation
+
+At level 0 set the ordinary phase p_i=−i mod g. Before any holes, at c=0,...,g−2 active labels are c−i for 0≤i≤c, exactly 0,...,c. Once all ordinary groups enter, all g phases are present.
+
+At the beginning of J_0 the extra group enters with phase p=0, duplicating ordinary group 0's phase. Put the first hole at v_0 in that extra group. From the next color onward its phase decreases by 1. This creates a duplicate phase p−1. Put the next hole in the ordinary group of initial phase p−1. Continue with ordinary groups of phases p−2,...,p−g, in that order. The g+1 colors of J_0 have each been deleted in exactly one group, every group at level 0 has exactly one hole, and the active phases at every color of J_0 are all g distinct residues (the missing group has precisely the duplicated phase). After the last hole all g+1 phases have been decreased by 1; the duplicate phase p−1 belongs to ordinary group 0 and the extra group. When ordinary group 0 expires at L, its removal leaves all phases distinct.
+
+For k≥1, each ordinary group i is the replacement for its predecessor at level k−1, starting exactly when that predecessor's window ends. Give it the predecessor's ending phase (initial phase minus 1). Let p be the ending phase of the previous extra group. At e_k the new extra group enters with this same phase p. The g old active groups are the g−1 ordinary groups and the previous extra group, with distinct phases. During J_k, first put a hole in the new extra group, and then put holes in the ordinary groups in descending phase order p−1,p−2,...,p−(g−1). Exactly one hole is assigned to each of the g new groups. After each hole, the duplicate phase decreases by 1; after all g holes, the duplicate is back at p. The previous extra group (whose phase did not change) expires exactly after J_k, so all remaining phases are again distinct. No holes are needed between these overlaps. Induction proves that each central color appears in exactly one palette of each row group.
+
+At the final boundary, each surviving ordinary index i≥1 has ending phase −i−q, since its phase decreased once at each of q levels. Its window expires at color qL+i. Because L≡1 (mod g), its hypothetical row label at this expiration color is qL+i−i−q≡0 mod g. At c=qL all g phases are present. Thereafter at each c=qL+v, v=1,...,g−1, all remaining labels advance by 1 modulo g and the expiring ordinary group (label 0 after advancement) is removed. Thus active labels are exactly v,...,g−1. The row interval [i,i+n−1]=[i,qL+i] contains the initial boundary precisely when i≤c, contains every central color, and contains qL+v precisely when i≥v. This establishes the required palette identity.
+
+## Expansion
+
+For each pair of row and column groups, the preceding partition supplies r distinct colors b_0,...,b_{r−1}. In its r by r submatrix put color b_{(a+b) mod r} at local row a, column b. Each submatrix is a Latin square. Thus each actual row uses each of its group palette colors once, and each actual column uses each of its column group palette colors once. Rows are intervals [i,i+n−1]; columns lie in an L-element interval with one color removed. All colors 0,...,t−1 appear, since the row intervals cover that range. Shift by 1 if desired. This proves equality.
+
+[Executable construction](../sims/near_interval_group111.py): 361 pairs 2≤g,r≤20 passed all group-level palette and multiplicity checks, with explicit full-matrix expansion checked on 49 pairs 2≤g,r≤8. The argument is analytic. Equal multiplicities r and d=1 are used essentially; arbitrary remainder and d≥2 cases are not claimed. The unrestricted original remains open.

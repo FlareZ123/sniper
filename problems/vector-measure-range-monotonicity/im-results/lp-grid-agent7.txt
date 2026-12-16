@@ -1,0 +1,11 @@
+2.1 k= 40 m= 4398046511104 analytic certificate only
+2.5 k= 8 m= 1024 gap= 1.236508188728891e-06 guaranteed= 9.5367431640625e-07
+3 k= 4 m= 64 gap= 0.0003445176685574758 guaranteed= 0.000244140625
+4 k= 2 m= 16 gap= 0.006064454117604257 guaranteed= 0.00390625
+5 k= 1 m= 8 gap= 0.019996336860922614 guaranteed= 0.015625
+8 k= 1 m= 8 gap= 0.03033546037395274 guaranteed= 0.015625
+16 k= 1 m= 8 gap= 0.031248140275128122 guaranteed= 0.015625
+32 k= 1 m= 8 gap= 0.03124999998549649 guaranteed= 0.015625
+64 k= 1 m= 8 gap= 0.03125 guaranteed= 0.015625
+100 k= 1 m= 8 gap= 0.03125 guaranteed= 0.015625
+exact support diagnostic passed 9261 directions

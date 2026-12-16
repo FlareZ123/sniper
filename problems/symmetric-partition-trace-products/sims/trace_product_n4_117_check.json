@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "arithmetic": "Python standard-library exact Fraction coefficients",
+  "certificate_sha256": "dc60526388d5408b5b44d03c5d23c8bafcafbf5c031926f7ab4db681981f8a2f",
+  "verified_support_cases": 256,
+  "covered_pure_diagonal_patterns": 81,
+  "nonnegative_rational_terms": 11994,
+  "maximum_terms_per_case": 128,
+  "attaining_trace": "112/27",
+  "attaining_matrices": [
+    [
+      [
+        "1/3",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "1/3",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1/3",
+        "1"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "1/3"
+      ]
+    ],
+    [
+      [
+        "1/3",
+        "0",
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "1/3",
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "0",
+        "1/3",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "0",
+        "1/3"
+      ]
+    ],
+    [
+      [
+        "1/3",
+        "0",
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1/3",
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "1/3",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "0",
+        "1/3"
+      ]
+    ]
+  ],
+  "scope": "Exact certificate identities, exhaustive finite case indexing, and literal attaining matrices. Endpoint and diagonal-averaging proofs are in the manuscript. No full Lean claim."
+}

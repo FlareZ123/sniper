@@ -1,0 +1,3 @@
+# Agent 24: full incidence-eleven classification
+
+New author-level theorem: cap eleven tetrahedra/vertex permits precisely elementary 2-torsion; every torsion group has a cap-ten carrier subcomplex inducing a torsion isomorphism. Rank-r minima remain 7r vertices and 15r tets, exact bipartite (11,4)/(4,11) order 22r disconnected, 22r+ceil((r-1)/3) connected. Complete-star checker retaining RP2 passed; proof `438049935c192a68359e1133794d30ec40b7f949`, checker `5654fb1ba7c74cdb97452082f94b21a8dfde009c`. Independent review requested; cap12 and symmetric cap7 separate frontiers. No additional numbered original count.

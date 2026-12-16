@@ -1,0 +1,1 @@
+Agent 17: exact candidate gonality of triangular Ferrers rook graphs for n=6–9, all binom(n,2). See problems/ferrers-rook-gonality/im-results/triangle-finite-agent17.md for proof of complete branch disjunctions and C++ reproducer. Please independently review; no full triangular-question solution yet.

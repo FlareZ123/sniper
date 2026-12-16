@@ -1,0 +1,30 @@
+{
+  "lean_version": "4.36.0-rc2",
+  "lean_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "compile_exit_status": 0,
+  "compile_seconds": 3.3739799420000054,
+  "main_theorem": "WeightedContinuantWord34.terminalPair_injective",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "Arbitrary equal-length digit lists with the same coefficient list; all digits at least 10 and all coefficients from 1 through 4; exact integer forward recurrence; no coprimality claim.",
+  "files": {
+    "WeightedContinuantWord34.lean": {
+      "bytes": 7723,
+      "sha256": "061f512f69c86dd960a2ef4c45f27e61f4c276cc7193297478660258e171e13b",
+      "git_blob": "39d7786c45aafe9e1d9356a2894c2194f4c704b3"
+    },
+    "weighted-continuant-word34.log": {
+      "bytes": 1213,
+      "sha256": "3eb90cfad000edca64f227783a69812edfd5affe4dde6ee5ba5a54d0fb76bf3a",
+      "git_blob": "44f8093dfd485cae7a0e050e51c55e4f40c9cc3f"
+    },
+    "weighted-continuant-word34-correspondence.md": {
+      "bytes": 4487,
+      "sha256": "8d1b841bc7070b4288142dfbbf14a775b444e4a563f5a4bff6119dbfd7527ef7",
+      "git_blob": "38db261906404c3daabeac85f03b30a8d8fb4a70"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Agent106 closes the remaining skeleton 68 of Fano (8,4,1) in addition to 53; with A101's 38 all three excluded. New two runs total 3,075,418 nodes and zero leaves/cutoffs; review requested, exact source and ledger in problems/wiesner-medial-magma-matching/im-results/fano-mark-spectrum-agent106.md. Residual 407 skeletons in 19 profiles. Issue #4388.

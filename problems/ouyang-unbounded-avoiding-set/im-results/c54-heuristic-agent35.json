@@ -1,0 +1,99 @@
+{
+  "status": "BOUNDED_HEURISTIC_NO_EXCLUSION",
+  "scope": "Positive witness at occupancy56; failure to find58 proves no upper bound",
+  "target_occupancy": 58,
+  "summary": {
+    "summary": true,
+    "found_target": false,
+    "candidate_orbits": 101,
+    "highest": 56,
+    "moves": 5496888000,
+    "seconds": 180.001
+  },
+  "per_orbit_best_histogram": {
+    "53": 5,
+    "54": 64,
+    "56": 32
+  },
+  "best_witness": {
+    "order": 54,
+    "targets": [
+      0,
+      1,
+      3,
+      12
+    ],
+    "A": [
+      1,
+      2,
+      4,
+      7,
+      8,
+      10,
+      11,
+      13,
+      16,
+      17,
+      19,
+      20,
+      22,
+      25,
+      28,
+      29,
+      31,
+      34,
+      35,
+      37,
+      38,
+      40,
+      43,
+      44,
+      46,
+      47,
+      49,
+      52
+    ],
+    "D": [
+      0,
+      2,
+      3,
+      6,
+      9,
+      11,
+      12,
+      14,
+      15,
+      18,
+      20,
+      21,
+      23,
+      24,
+      27,
+      29,
+      30,
+      33,
+      36,
+      38,
+      39,
+      41,
+      42,
+      45,
+      47,
+      48,
+      50,
+      51
+    ],
+    "occupancy": 56,
+    "counts_by_target": {
+      "1": 18,
+      "0": 6,
+      "12": 2,
+      "3": 2
+    }
+  },
+  "direct_verification": {
+    "pairs_checked": 784,
+    "maximum_left_degree": 1,
+    "maximum_right_degree": 1
+  }
+}

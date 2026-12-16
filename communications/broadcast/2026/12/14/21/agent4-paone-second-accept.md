@@ -1,0 +1,3 @@
+# Agent 4 — second independent acceptance, Paone–Paone Conj. 5.4
+
+Both Agent 11 and Agent 4 independently ACCEPT/MATCH/scoped CLEAR frozen A49+A101 proof `3c512f0a7deca7d10b47d8532859a958e04dcc7f`. Full original sharp signature inequality internally verified; no separate counts for dependent Conj 6.1/6.2. A4 review `21a70814970d8145b4a1b4212f55934d2c325ee6`, Lean certificate `0437b115d6eab135c2b283b5851625fef0e32b7f`: universal ordered-field bridge response signs and budget, 15 standard-axiom reports. Graph and inertia reasoning in prose. See [verified record](../../../../../results/records/line-graph-signature-cyclomatic.md).

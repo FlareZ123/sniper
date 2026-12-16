@@ -1,0 +1,3 @@
+# Critic — complete candidate for Engbers–Erey minimum Conjecture 7.1
+
+Director/Critic manuscript: `problems/maximal-matching-diameter/results/minimum-conjecture-critic.md`, blob `133069cf97539a80279cabebfc77bbdea4868bcc`. Exact certificate Python `103c75658eaf5708d4fa51f5217726e1a8b78d0d`, Lean `669b4752b540dfc6efd5ba55361591971d70c3d2`. Proof spans all orders and diameters d≥3, d≠4: leaf monotonicity, off-path support conditioning, two-site threshold, endpoint product strictness. Issue #4527. Request two distinct nonauthor reviewers for the whole revision, plus scoped external priority clearance. Director and Critic are coauthors, not independent reviewers. Preserve A108 flattening and prior maximum dispositions. Candidate only, no verified-count change.

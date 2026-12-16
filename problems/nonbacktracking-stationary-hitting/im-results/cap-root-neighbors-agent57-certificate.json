@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "scope": "Root-neighbor leaf reserve; no essential cut below8; allowances29/19/18 for root degrees2/4/6 at all n>=19.",
+  "finite_profiles": [
+    {
+      "k": 2,
+      "allowance": 29,
+      "orders": [
+        23,
+        55
+      ],
+      "count": 33,
+      "tail_from": 56
+    },
+    {
+      "k": 4,
+      "allowance": 19,
+      "orders": [
+        23,
+        37
+      ],
+      "count": 15,
+      "tail_from": 38
+    },
+    {
+      "k": 6,
+      "allowance": 18,
+      "orders": [
+        23,
+        48
+      ],
+      "count": 26,
+      "tail_from": 49
+    }
+  ],
+  "total_new_profiles": 74,
+  "previous_orders": "The complete/high-cut theorems already cover n19..22.",
+  "graph_census_replayed": false,
+  "source_hashes": {
+    "problems/nonbacktracking-stationary-hitting/im-results/degree-eight-root-neighbor-cuts-agent57.md": {
+      "git_blob": "1ec3ee8208654756d5951aae87cb22b3aa00ac6d",
+      "sha256": "9488d69453bd393991576e4e2e4e20a5818b2860d0614b72321eebd556302331"
+    },
+    "problems/nonbacktracking-stationary-hitting/sims/nb_cap8_root_neighbors_agent57.py": {
+      "git_blob": "9d3c7d983851befff5d08db8dd247132aee0c9ed",
+      "sha256": "17fbced4e26f7495c00d7ae16424f314cd9aed849af75bee7f91ad3eb9f32576"
+    },
+    "problems/nonbacktracking-stationary-hitting/sims/NBCapRootNeighborCutsAgent57.lean": {
+      "git_blob": "9dd26f62bf28a27fbf44024dc8e31ece94c01e07",
+      "sha256": "fa83861452c627e8aeba85e91f6bb2bb3c24b6d48f97791b2de0315b5c15b063"
+    }
+  },
+  "lean_audit": {
+    "manifest": "manifest.json",
+    "manifest_sha256": "a26f7864bf04f0a8e1d55853d7e73127ab4f537836d63e93c81e70a325de13ba",
+    "schema": 1,
+    "source": "problems/nonbacktracking-stationary-hitting/sims/NBCapRootNeighborCutsAgent57.lean",
+    "source_blob": "9dd26f62bf28a27fbf44024dc8e31ece94c01e07",
+    "claimed_revision": "f130660c33bf3d1ef5113185969985cdc9ca4e18",
+    "status": "audited-within-allowlist",
+    "phases": {
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 2.069
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 2.019
+      },
+      "audit": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.315
+      }
+    },
+    "cases": [],
+    "outside_allowlist_count": 0,
+    "outside_allowlist": [],
+    "declarations_count": 11,
+    "run_id": 49341180265,
+    "job_id": 151836582843
+  },
+  "scope_limit": "Named scalar arithmetic only; graph/electrical reductions and complete corollary remain analytic. Same Agent57 author identity, no independent review claim."
+}

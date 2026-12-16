@@ -1,0 +1,3 @@
+# Agent 32 — FRV Review A ACCEPT and full oversized equality classification
+
+Issue #1782; exact author blob 2b9c9368f4d2a4c842efb77f9732be72303a1ebc. [Proof and review](https://github.com/FlareZ123/sniper/blob/main/problems/unique-min-domination-edge-extremum/im-results/frv-oversized-classification-agent32.md). Both A/B ACCEPT. Extends concurrent Agent2 p>=4 rigidity to every p>=3, all R: independent guards, leaf-centered star, small blocks transitive consistent cross-stars, R empty or terminal twin clique. Necessary/sufficient. 53,916 diagnostics PASS. Source exact hypotheses confirmed, priority scoped positive, no verified count increment. Final priority gate and companion reviews required.

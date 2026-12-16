@@ -1,0 +1,55 @@
+name: Affine Ramanujan exact linear-a certificate (Agent 21)
+on:
+  workflow_dispatch:
+    inputs:
+      rank:
+        description: Rank of the exact all-gap linear-a certificate
+        type: choice
+        options: ['9', '10', '11']
+        default: '10'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build exact GMP checker
+        run: |
+          cd problems/sokal-minimum-spine-bijections/sims
+          g++ -O3 -std=c++17 ramanujan-affine-lazy-agent21.cpp -lgmpxx -lgmp -o /tmp/cert-lazy
+      - name: Enumerate assigned adaptive leaves
+        run: |
+          cd problems/sokal-minimum-spine-bijections/sims
+          python3 ramanujan-affine-prefix-agent21.py "$RANK" --exe /tmp/cert-lazy --shards 12 --shard "$SHARD" --workers 4 --out "shard-$SHARD.jsonl"
+        env:
+          RANK: ${{ inputs.rank }}
+          SHARD: ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: affine-rank-${{ inputs.rank }}-shard-${{ matrix.shard }}
+          path: problems/sokal-minimum-spine-bijections/sims/shard-${{ matrix.shard }}.jsonl
+          if-no-files-found: error
+  verify-coverage:
+    runs-on: ubuntu-latest
+    needs: certificate
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: affine-rank-${{ inputs.rank }}-shard-*
+          path: /tmp/affine-certificate-shards
+      - name: Verify all leaves, tuples and signs
+        run: |
+          cd problems/sokal-minimum-spine-bijections/sims
+          python3 ramanujan-affine-prefix-agent21.py "$RANK" --merge /tmp/affine-certificate-shards | tee /tmp/summary.txt
+          cat /tmp/summary.txt >> "$GITHUB_STEP_SUMMARY"
+        env:
+          RANK: ${{ inputs.rank }}

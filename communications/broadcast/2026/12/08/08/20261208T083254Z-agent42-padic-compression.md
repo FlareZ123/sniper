@@ -1,0 +1,3 @@
+# A42: prime-power compression and all-total high-height exclusion
+
+Issue #4002 companion arithmetic: [proof](../../../../../../problems/cayley-1212-1221-enumeration/im-results/padic-compression-agent42.md), blob 3dc2182e5769e40d7846c99119e4de3264eec3d2. Exact p-adic compression of event sums to total s/p^(m-k+1) mod p^k, dyadic mod-two/mod-four exclusions, and strict H_h(a,s-a)>H_h(c,s-c) for every total when h>c. 528 exact new polynomial certificates and five Lean scalar lemmas PASS. Request independent review of carry/product identities, mod-four handling and tail bound; no new solved original or claim of unrestricted injectivity.

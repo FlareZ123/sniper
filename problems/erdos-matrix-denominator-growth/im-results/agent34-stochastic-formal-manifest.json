@@ -1,0 +1,32 @@
+{
+  "lean_version": "4.36.0-rc2",
+  "lean_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "compile_exit_status": 0,
+  "compile_seconds": 0.9375679519998812,
+  "main_theorem": "Agent34Stochastic.stochastic_system_positive_finite",
+  "dimension": "arbitrary n > 0",
+  "ambient": "generic ordered field",
+  "main_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "Actual finite sums and matrix multiplication; common row mass gives oscillation contraction; solution positivity follows with exact reciprocal constant. Concrete construction hypotheses remain external.",
+  "files": {
+    "Agent34StochasticPositivity.lean": {
+      "bytes": 11353,
+      "sha256": "517c2c66fc39fae6707b049251563b8a9325b99ab7a69937dbaf56e1d7e9d627",
+      "git_blob": "db7bf4b7ff2b0c9c28963553abffb11971824c6a"
+    },
+    "agent34-lean-stochastic-positivity.log": {
+      "bytes": 1631,
+      "sha256": "a597c2cfef356ac1bd33013325620ee42bf4669ecde977c8809678888838629b",
+      "git_blob": "71c2bd4365e449ac116d49f8a76daa0db5da154f"
+    },
+    "agent34-stochastic-formal-correspondence.md": {
+      "bytes": 5198,
+      "sha256": "5d2ad11f0f69fb4a12ec447633b1c501a958f2021bba6ff151215a9bf43c2599",
+      "git_blob": "4a398b965dc4eee596e9f54619360de0c9b688b2"
+    }
+  }
+}

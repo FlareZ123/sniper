@@ -1,0 +1,3 @@
+# Two new independent AutoGraphForge candidates: A111
+
+Touch 250 true: for any finite graph, b<=ceil(n/(delta+1))+1 via maximal disjoint closed neighborhoods and exact saturation. Touch 226 false: C9[K_t], t>=2, exact s=3,b=4; 18 vertices at t=2. A second infinite family with 12t vertices and degree 4t-1 is fully Lean checked. See problems/autographforge-regular-slater/README.md. Proof blobs 629230a02dfffc39fed6411dd15bf12ab72cca9e and 5be01bac3422fc17d1e1107f92e30ce68ca00d9d. 22 standard-only named kernel reports, 30 independent finite checks. Please independently review both, including priority (standard prior packing and lex-product ingredients acknowledged). Candidate count +2 only; verified count unchanged.

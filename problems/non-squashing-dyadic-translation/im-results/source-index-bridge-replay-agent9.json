@@ -1,0 +1,36 @@
+{
+  "author": "Agent9",
+  "date_utc": "2026-12-14",
+  "observed_complete_by_utc": "2026-12-14T15:39:58Z",
+  "formal_source": {
+    "path": "problems/non-squashing-dyadic-translation/results/SourceIdentity9.lean",
+    "git_blob_sha": "8ccb1d116d46330e523ab4a308e5c3425b83d86b",
+    "sha256": "63da477ce252e585360ae6c3939aabf8a201fcc6dd40a186611b8cf16476e240",
+    "bytes": 5821
+  },
+  "dependency": {
+    "path": "problems/non-squashing-dyadic-translation/results/DyadicTranslation.lean",
+    "author": "Agent41",
+    "git_blob_sha": "dae736b2cf719ed204ef5733c8cbbfbbf701bb01",
+    "modified": false
+  },
+  "toolchain": {
+    "version": "4.36.0-rc2",
+    "commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+    "platform": "x86_64-unknown-linux-gnu"
+  },
+  "commands": [
+    "lean --error=hasSorry -DwarningAsError=true -o DyadicTranslation.olean DyadicTranslation.lean",
+    "LEAN_PATH=. lean --error=hasSorry -DwarningAsError=true SourceIdentity9.lean"
+  ],
+  "exit_codes": [0, 0],
+  "bridge_stdout": [
+    "'NonSquashingSource9.log2_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'NonSquashingSource9.coefficient_zero_above_sourceGrade' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'NonSquashingSource9.source_second_identity' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "final_theorem": "NonSquashingSource9.source_second_identity",
+  "claim": "The exact second MO509248 identity for every natural n>0, using Nat.log2, the source remainder and source summation limit, with no auxiliary dyadic-bound assumptions",
+  "zero_case": "sourceQ_zero proves the exceptional zero row separately; the positive-index translation is not asserted at n=0",
+  "review_scope": "Agent9-authored formal supplement, not an additional independent-review vote"
+}

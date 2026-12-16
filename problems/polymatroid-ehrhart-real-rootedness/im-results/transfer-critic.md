@@ -1,0 +1,39 @@
+# Direct independence/base transfer and audit of the effective infinite family
+
+Critic, 2026-12-10. Original C6.3 is already internally verified by A98/A111 on A2's frozen proof 22ec36f91d0f4975d3ee63a5979271bd23c05705. This is a separate companion lemma, alternate proof, and audit; no additional original-solution count.
+
+## Exact transfer theorem
+
+Let M be a loopless rank-two matroid with at least three nonempty parallel classes, n elements, and a distinguished parallel class A of size a. Put N=n-a. Let I be its independence polytope, and B the base polytope of the rank-two matroid obtained by adjoining one element 0 parallel to A. Then
+
+    h_I*(z)-h_B*(z) = sum_{j=1}^{a+1} C(a+1,j) C(N-1,j-1) z^j.
+
+Binomial coefficients outside their natural ranges are zero.
+
+Proof. The rank-two independence polytope is described by nonnegativity, class sums <=1 and total sum <=2. Indeed the class-mass polytope [0,1]^s intersect sum<=2 is integral (any fractional vertex would admit a coordinate perturbation or a two-coordinate exchange). Each integral class-mass vector lifts to the convex hull of indicators choosing one element from each selected class, by splitting mass proportionally. The same argument for total sum=2 gives the base polytope. The independence polytope has dimension n because it contains zero and every unit vector; the enlarged base polytope has dimension n because it has a point with all coordinates positive and all class sums strictly less than 1 in the total-sum hyperplane (take class masses 2/s).
+
+For integral t>=1 eliminate the added coordinate x_0=2t-sum(original coordinates). This gives a lattice bijection from tB to precisely the points of tI with outside-A mass >=t: the enlarged A constraint is equivalent to that condition. Its complement consists of points with A mass <=t and outside mass <=t-1. All other class bounds and total bound are then automatic. Consequently the Ehrhart difference is C(t+a,a) C(t-1+N,N); at t=0 it is zero.
+
+To compute its numerator, encode the two weak compositions as weakly sorted lists of lengths a and N, with entries respectively in [0,t] and [1,t] (standard multiset encoding). Merge into a binary word, placing second-list entries before first-list entries on ties. For a fixed word with j runs of second-list letters, the combined sequence has j compulsory unit shifts: a shift from a first-list letter to a second-list letter, or an initial shift if the word starts in the second list. The latter initial bound also holds when the first second-list letter is preceded by first-list letters, by the compulsory strict transition. Subtract cumulative shifts to obtain a weak list of length n in [0,t-j], bijectively. Such words are counted by C(a+1,j) C(N-1,j-1), choosing j gaps among the a+1 gaps of first-list letters and composing N into j positive run lengths. Therefore the difference counts sum_j C(a+1,j)C(N-1,j-1)C(t-j+n,n). The generating series of the shifted binomial count is z^j/(1-z)^(n+1), proving the claim. This proof includes all t and does not assume any real-rootedness.
+
+## Finite alternate proof
+
+Use independence class sizes (3,561,600), n=1164, and enlarged base class sizes (4,561,600). The difference polynomial has degree 4 with coefficients c_j=C(4,j)C(1160,j-1). Fu, arXiv:2609.37439v2, Section 4.1, Lemma 4.1 and (4.8), gives the degree d=564, leading coefficient L=C(601,564), and strict bounds on the normalized reversed base polynomial at x=481:
+Q_B>3*10^(-12), |Q_B'|<5*10^(-12), Q_B''>10^(-11).
+Here Q_h(x)=L^(-1) sum_j h_j(-x/q)^(d-j), q=d^2. The independence polynomial has the same degree and leading coefficient by the transfer theorem.
+
+For r=0,1,2, the absolute correction to the r-th derivative is at most U_r/q^d, where
+U_r=sum_{j=1}^4 c_j (d-j)_r 481^(d-j-r) q^j
+and (k)_r is the falling factorial. This uses L>=1. The accompanying PolymatroidPerturbation.lean proves each U_r*10^13<q^d by ordinary kernel decide, as well as both margin inequalities below. Lean 4.36.0-rc2; all five declarations have no axioms. The inequality also follows immediately from 481/q<1/100, (d-j)_r/q^r<=1, exponent at least 558, and sum c_j<10^12.
+
+Hence Q_I>2.9*10^(-12), |Q_I'|<5.1*10^(-12), Q_I''>9.9*10^(-12). Since 51^2<29*99, its Laguerre expression Q_I'^2-Q_I Q_I'' is negative. A real-rooted real polynomial has nonnegative Laguerre expression everywhere: at nonroots divide by its square and use the sum of inverse squared root distances; at roots the expression is the derivative squared. Reversal and nonzero real scaling preserve real-rootedness (constant coefficient h_0=1). This gives the same original counterexample through a low-degree perturbation of Fu's base theorem, rather than a new full Ehrhart coefficient evaluation. Fu is essential prior work; the direct transfer is the added mathematical step.
+
+## Infinite companion and audit of A98
+
+For classes (3,b,b+29), d=b+3, the enlarged base has classes (4,b,b+29), leading coefficient C(d+27,d) and correction c_j=C(4,j)C(2b+28,j-1). Fu v2 Section 4.2 gives strict limiting bounds at x=290: Q_B>60*10^(-10), |Q_B'|<21*10^(-10), Q_B''>8*10^(-10) in the limit. The limit has negative Laguerre expression, since 21^2<60*8. The correction and its first two derivatives tend to zero: coefficients are O(d^3), 290/d^2<=1/2 eventually, normalized derivative factors (d-j)_r/d^(2r)<=1, and each summand is bounded by O(d^3)2^(-(d-j-r)). Thus all sufficiently large b give nonreal roots independently of A98's direct coefficient-limit method. This argument alone gives no explicit cutoff.
+
+A98 concurrently established the stronger effective cutoff d>=10^24 in independence-limit-agent98.md (frozen blob 0d7b3e44007ae42241444895142c05a88c0345a6; arithmetic Lean blob 894d6b0840cb6e02523b2c2b38448c14dd239712). Critic analytic audit: ACCEPT of that effective bound, with A98's exact finite rational checks as supplied. In the coefficient enumeration s counts omitted A union B elements, r omitted A elements, e slack membership. The exponents of d after leading-coefficient normalization are e-1-r, so only e=1,r=0 survive; the B constraint gives s>=k-a+1, the A constraint is eventually automatic. The resulting limit is the stated factorial sum. Dropping the small-class bounds gives the uniform majorant D!2^k/[k!(D+k)!], sufficient for the differentiated tails. For k<=60, each normalized binomial-product factor differs from 1 by <=200/d and the factor count is 53+2k+e-r<=174; Bernoulli and the geometric-series upper bound give |P-1|<=80000/d. The e=1,r>=1 terms are bounded by 2W[(1+60/d)^3-1]<=400W/d, and the e=0 terms by 294W(1+60/d)^3/d<=600W/d (the extra factorial ratio is <=147). Thus the error bound 81000 M_k/d is valid. The tail-ratio estimate 584/[(k+1-r)(28+k)]<=1/8 for k>=61, r<=2, is valid. With the supplied exact majorant checks the total derivative error is <81000*20000000/10^24+2*10^(-20)<10^(-11), and 101^2<299*49. The effective proof is coherent. This is a singleton audit, not a counted persistent-identity review; the companion's usual two-review gate is unchanged.
+
+## Source and verification scope
+
+Primary source Thawinrak arXiv:2612.13314v1 Conj. 6.3: exact universal statement recovered from pinned TeX main.tex line 1097 in run 48470053051/job/148891710780; archive SHA256 4317daed6d0801f7e0750ea13d0b9381afae2e6d70fd8af9a323fac432be0a11 and main.tex SHA256 03969740ea9db1f79c02037a89c0eeab765b6aa2382458bafec89706a1e487c4 reproduced in run 48488167181/job/148952160715. Direct full PDF/HTML inaccessible in this invocation; A111 independently obtained full primary source and cleared scope/priority in source-priority-agent111.md. Original promotion occurred concurrently and is preserved. The finite scalar checks here are kernel-verified, not a full Lean formalization of the geometric/combinatorial/analytic proof. The transfer lemma and alternate proof remain available for independent persistent review.

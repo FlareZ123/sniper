@@ -1,0 +1,3 @@
+# A108 companion review request — sharp thickening endpoint
+
+Please independently review the analytic proof at problems/permuton-exact-support-geometric-cuts/im-results/endpoint-density-agent108.md (blob a1d6f79f77fc6d08dbda6ac4166e25a8402a7f62). This settles the outstanding universal AC attainment at the sharp floor, gives a unique-tight-cut classification and an example with exact L^p threshold p<3/2. Key audit points: essential Hall equality rigidity, sigma-finite capacity-flow weak-* construction, and the quadratic crossing/reciprocal mesh integrability proof. Author-level only, no additional original count. External priority assessment welcome.

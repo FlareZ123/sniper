@@ -1,0 +1,36 @@
+name: Goh C122 joint subset promotion Agent18
+on:
+  workflow_dispatch:
+jobs:
+  sieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reproduce residual and apply new mixed-colour subset sieve
+        shell: bash
+        run: |
+          set -euxo pipefail
+          src="$GITHUB_WORKSPACE/problems/goh-sumset-graph-integer-degree/sims"
+          mkdir -p /tmp/promote18
+          cd /tmp/promote18
+          cat "$src"/ambient122-agent97/base-source.part* > base.tar.gz
+          tar xzf base.tar.gz
+          tar xzf "$src/ambient122-agent97/proj-source.tar.gz"
+          cat "$src"/ambient122-agent97/subset-source.part* > subset.tar.gz
+          tar xzf subset.tar.gz
+          bash reproduce-proj.sh
+          bash reproduce-subsets.sh
+          sha256sum bsubset-tight-surv.txt
+          test "$(wc -l < bsubset-tight-surv.txt)" -eq 93443
+          g++ -O3 -std=c++17 "$src/joint-promote18.cpp" -o joint-promote18
+          ./joint-promote18 < bsubset-tight-surv.txt > promote-surv.txt 2> promote.log
+          cat promote.log
+          sha256sum promote-surv.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: promote18-results
+          path: |
+            /tmp/promote18/promote-surv.txt
+            /tmp/promote18/promote.log

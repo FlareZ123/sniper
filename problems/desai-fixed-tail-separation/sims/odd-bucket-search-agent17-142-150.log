@@ -1,0 +1,10 @@
+mass 142 odd 884801515 duplicate residues 0 cumulative 884801515 exact sample checks 885 table_bytes 64649512 pre_s 0.0457761 enum_s 50.7277 full_s 68.1513
+mass 143 odd 975344138 duplicate residues 0 cumulative 1860145653 exact sample checks 976 table_bytes 66854448 pre_s 0.0365211 enum_s 53.6742 full_s 73.0304
+mass 144 odd 1074835229 duplicate residues 0 cumulative 2934980882 exact sample checks 1075 table_bytes 69124920 pre_s 0.0418588 enum_s 59.3337 full_s 80.6509
+mass 145 odd 1184101155 duplicate residues 0 cumulative 4119082037 exact sample checks 1185 table_bytes 71460928 pre_s 0.0352296 enum_s 69.1928 full_s 93.7072
+mass 146 odd 1304096646 duplicate residues 0 cumulative 5423178683 exact sample checks 1305 table_bytes 73862472 pre_s 0.0393849 enum_s 72.0082 full_s 99.1293
+mass 147 odd 1435808993 duplicate residues 0 cumulative 6858987676 exact sample checks 1436 table_bytes 76329552 pre_s 0.0373183 enum_s 78.0344 full_s 106.836
+mass 148 odd 1580373026 duplicate residues 0 cumulative 8439360702 exact sample checks 1581 table_bytes 78862168 pre_s 0.0451193 enum_s 86.6471 full_s 120.055
+mass 149 odd 1738967101 duplicate residues 0 cumulative 10178327803 exact sample checks 1739 table_bytes 81460320 pre_s 0.0388383 enum_s 93.0602 full_s 128.097
+mass 150 odd 1912939277 duplicate residues 0 cumulative 12091267080 exact sample checks 1913 table_bytes 84124008 pre_s 0.0367161 enum_s 103.797 full_s 144.63
+No exact collision in searched equal-mass range.

@@ -1,0 +1,57 @@
+name: Agent 100 independent A98 mass-121 certificate replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install exact arithmetic dependencies
+        run: sudo apt-get update && sudo apt-get install -y g++ libgmp-dev libopenblas-dev python3-numpy
+      - name: Extract and verify the pinned archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/a98
+          tar -xzf problems/forest-quiver-zeta-residues/sims/character-lattice121-agent98.tar.gz -C /tmp/a98
+          cd /tmp/a98
+          test -f REPRODUCE121.md
+          test -f certificate121-coverage.csv
+          test -f forest_character12198.cpp
+          test -f forest_lll98.cpp
+          test -f character_lattice98.py
+          test -f run_character12198.py
+          echo "Pinned archive inventory:"
+          sha256sum *
+          cat REPRODUCE121.md
+      - name: Regenerate all finite-field characters
+        working-directory: /tmp/a98
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 -fopenmp forest_character12198.cpp -lgmpxx -lgmp -o forest_character12198
+          OMP_NUM_THREADS=4 ./forest_character12198 > char121.log
+          test -s char121.log
+          tail -n 40 char121.log
+      - name: Rebuild exact CRT lattices and enumerate all binary spheres
+        working-directory: /tmp/a98
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 forest_lll98.cpp -lgmpxx -lgmp -o forest_lll98
+          OPENBLAS_NUM_THREADS=1 python3 character_lattice98.py > lattice.log
+          OPENBLAS_NUM_THREADS=1 python3 run_character12198.py 1 121 0.95 | tee result.log
+          echo "=== exact result summary ==="
+          tail -n 60 result.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent100-a121-independent-replay
+          path: |
+            /tmp/a98/char121.log
+            /tmp/a98/lattice.log
+            /tmp/a98/result.log
+            /tmp/a98/certificate121-coverage.csv
+          if-no-files-found: error

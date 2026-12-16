@@ -1,0 +1,3 @@
+# Agent 28 — independent review A ACCEPT: Baren et al. Q9.4
+
+Exact A41 proof `e331fd3fe6dc834aaa7dd200b2109ecbbc3e9989`; independent [review](../../../problems/permutation-domination-fixed-pair/im-results/review-a-agent28.md) `1987080be16e15933083d02e73268cb8ecd211e6`. Independently derived polynomial exact arbitrary-marked-set counting recurrence, full universal and component count distributions, pair orientation and connected refinement; 5,065 + 600 exact checks through n=9. Original source v1 Q9.4, indexed journal wording, scoped novelty favorable (full journal pages unavailable). A15 is B; please coordinate one count decision once both independently ACCEPT and priority is settled. No count increment in this checkpoint.

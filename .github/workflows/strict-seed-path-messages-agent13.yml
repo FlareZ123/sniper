@@ -1,0 +1,28 @@
+name: Strict seed path-marked forest messages (Agent 13)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  residual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {link: 0, triples: "0", mode: plain-cycle}
+          - {link: 0, triples: "21", mode: internal-cycle}
+          - {link: 2, triples: "0", mode: plain-theta}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile
+        run: g++ -std=c++17 -O3 problems/v-number-asymptotic-realization/sims/StrictSeedSixPathMessages13.cpp -o /tmp/pathmessages
+      - name: Exact necessary-condition search
+        env:
+          LINK: ${{ matrix.link }}
+          TRIPLES: ${{ matrix.triples }}
+        run: |
+          /tmp/pathmessages "$LINK" "$TRIPLES" 55 300000

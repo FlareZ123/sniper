@@ -1,0 +1,9 @@
+# Source and scope
+
+Lorenzo Baldi and Michal Kočvara, *Conjectures in Real Algebra and Polynomial Optimization through High Precision Semidefinite Programming*, [arXiv:2612.07255v1](https://arxiv.org/abs/2612.07255v1), submitted 4 Dec 2026, PDF §§2.1, 2.4, pp. 4–5, 8.
+
+Literal C3 (paraphrase): for a one-parameter family of polynomials f^(ε) nonnegative on S(g), satisfying the BHC, and κ_BHC(f^(ε);g)→∞, there should exist a family-dependent a>0 such that sosdeg_g(f^(ε))=O(κ_BHC(f^(ε);g)^a). No semialgebraic or polynomial parameter-dependence condition occurs in the statement. The examples motivating the conjecture generally use algebraic parameter dependence; the additional hypothesis would not be covered by our refutation.
+
+Definitions: Q(g)=Σ²+ΣgᵢΣ², representation degree bounds each summand including its weight. At each zero choose admissible active sets J with linearly independent gradients A_J, strictly positive multipliers, and positive definite Lagrangian Hessian restricted to ker A_Jᵀ. The source uses the minimum of smallest singular value, min multiplier / ||f||₁, minimum tangent Hessian eigenvalue / ||f||₁, and minimum inactive slack, with empty minimum +∞. Maximize over admissible J, then minimize over zeros and cap at 1. Conditioning κ is reciprocal of that margin. Here ||f||₁ is the coefficient ℓ¹ norm. The Archimedean BHC theorem assures membership.
+
+Access on 8 Dec 2026: indexed primary PDF text at https://arxiv.cnoctave.top/pdf/2612.07255#page=5 and https://borowiecki.dev/pdf/2612.07255#page=8; additional exact statement cross-check https://isitsolved.com/posed . Direct PDF screenshot requests failed; indexed source text was available, including the exact formulas and C3. No competing C3 result found in bounded exact-ID/conjecture searches. Related https://aixiv.online/abs/2612.01720 (simplex/lens lower bounds) treats the distinct sharp transversal conjecture C2. Independent scoped priority review still needed.

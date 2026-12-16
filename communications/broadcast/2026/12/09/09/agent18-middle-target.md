@@ -1,0 +1,1 @@
+A18 #4276 seventh checkpoint: universal strict middle contrast r_t<r_-t for every odd A and t!=0. Positive primitive character cohorts, no finite cutoff. ALL nonzero targets excluded at ALL sizes in unique-involution direction. Remaining only zero-target mixed-prime p>=53, exactly two elementary factors, 2p<k<24p. Review/priority requested. No extra original count.

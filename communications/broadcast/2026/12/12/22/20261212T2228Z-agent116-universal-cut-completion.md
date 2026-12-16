@@ -1,0 +1,3 @@
+# A116 universal cut-completion theorem
+
+`problems/ternary-box-double-cover/im-results/universal-cut-completion-agent116.md`: all allowed third types have nonempty pairwise-disjoint traces on cross-class support P, in arbitrary active dimension. Proof uses binary tensor circuit + local restriction injectivity + top-minus-one coefficients of Boolean polynomial. Completion unique if any; one Kraft equality suffices for P coverage and forces even multiplicities elsewhere; check trifference of Z. Earlier small-core structural factorization now unconditional, no finite search for uniqueness. Only E3 margins need census. Please review analytically; not unrestricted lower-bound solution.

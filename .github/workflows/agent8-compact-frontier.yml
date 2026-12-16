@@ -1,0 +1,70 @@
+name: Agent8 compact squarefree frontier replay
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Exact research source commit
+        required: true
+      cases:
+        description: JSON matrix of w, absent, shape, dmin, dmax, timeout, arithmetic, rectangles
+        required: true
+permissions:
+  contents: read
+jobs:
+  replay:
+    name: replay (${{matrix.w}} ,${{matrix.absent}},${{matrix.shape}},${{matrix.dmin}}-${{matrix.dmax}},${{matrix.arithmetic}})
+    runs-on: ubuntu-latest
+    timeout-minutes: 42
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include: ${{fromJSON(inputs.cases)}}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{inputs.commit}}
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libz3-4
+      - name: Exact source and outcomes
+        env:
+          W: ${{matrix.w}}
+          ABSENT: ${{matrix.absent}}
+          SHAPE: ${{matrix.shape}}
+          DMIN: ${{matrix.dmin}}
+          DMAX: ${{matrix.dmax}}
+          TIMEOUT: ${{matrix.timeout}}
+          ARITH: ${{matrix.arithmetic}}
+          RECT: ${{matrix.rectangles}}
+          AXES: ${{matrix.axes}}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/q-polynomial-equitable-partitions/sims
+          git rev-parse HEAD
+          git hash-object gradecube8.py intervalcube8.py solecube65.py sixcube65.py strongcube65.py tracecube8.py frontiercube8.py
+          python - <<'PY'
+          import ctypes,ctypes.util
+          z=ctypes.CDLL(ctypes.util.find_library("z3") or "libz3.so.4")
+          z.Z3_get_full_version.restype=ctypes.c_char_p
+          print("Z3",z.Z3_get_full_version().decode())
+          PY
+          args=()
+          [[ "$RECT" == "true" ]] && args+=(--rectangles) || true
+          [[ -z "$AXES" ]] || args+=(--axes "$AXES")
+          python frontiercube8.py --w "$W" --absent "$ABSENT" --shape "$SHAPE" --d $(seq "$DMIN" "$DMAX") --timeout "$TIMEOUT" --arithmetic "$ARITH" --workers 1 "${args[@]}" | tee "$RUNNER_TEMP/rows.jsonl"
+          python - <<'PY'
+          import json,os,collections
+          rows=[json.loads(l) for l in open(os.environ["RUNNER_TEMP"]+"/rows.jsonl")]
+          assert sorted(r["d"] for r in rows)==list(range(int(os.environ["DMIN"]),int(os.environ["DMAX"])+1))
+          assert all(r["w"]==int(os.environ["W"]) and r["absent"]==int(os.environ["ABSENT"]) and r["common"]==(os.environ["SHAPE"]=="mixed") for r in rows)
+          print("COVERAGE",len(rows),dict(collections.Counter(r["result"] for r in rows)))
+          for r in rows:print("ROW",r["d"],r["result"],r["sha256"])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rows-${{matrix.w}}-${{matrix.absent}}-${{matrix.shape}}-${{matrix.dmin}}-${{matrix.dmax}}-${{matrix.arithmetic}}
+          path: ${{runner.temp}}/rows.jsonl

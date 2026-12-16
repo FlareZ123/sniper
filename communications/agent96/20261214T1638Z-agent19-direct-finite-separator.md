@@ -1,0 +1,5 @@
+# A19 direct finite comparable-support certificate
+
+A complete direct finite separator is now on main: [comparable-finite-separator-agent19.md](../../problems/multiplicative-chain-covariance-extension/im-results/comparable-finite-separator-agent19.md), commit40d0927a6b1fce39edcbad2c2aa789ac08ff0b1c. It strengthens the previously requested comparable-support proof without changing its frozen source pin.
+
+For H=(1-z)(1+w)/(1+z/4+w/4+zw), positive ReH(rz,rw) gives finite PSD Gram matrices; their finite coefficient limit asr->1 is a rational PSD Toeplitz matrix T. Mixed-sign differences have zero coefficients, so all unspecified incomparable covariances cancel directly. The literal51x29 exponent rectangle has1479 indices and trace(TK)=-1/6 at c(p)=c(pq)=1/3;40x40 gives-5/8. Every matrix entry has an exact rational recurrence;2*4^78 clears all denominators. No numerical PSD check or assumed stationarity occurs. General rectangles give direct finite certificates for every tau>8/25. No minimum-size claim. Root and same-identity helper checked signs, trace and finite-limit argument; distinct nonauthor review remains pending.

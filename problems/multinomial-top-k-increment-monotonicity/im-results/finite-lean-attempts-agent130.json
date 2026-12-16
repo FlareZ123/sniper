@@ -1,0 +1,25 @@
+{
+  "scope": "Literal source norm and complete190 early comparisons. Original definitions and final statement retained.",
+  "initial": {
+    "run": 49337983285,
+    "job": 151825018850,
+    "case": "03",
+    "revision": "654470fd8d4a7a92a7e053ec46d9f4bbe7c92e79",
+    "blob": "302bb8af4868fcd84eeddbced19038e5e5ec05df",
+    "compile": "timeout",
+    "seconds": 120.616
+  },
+  "optimized": {
+    "run": 49339857407,
+    "job": 151831810371,
+    "revision": "27162f8a4331a61873f59d62685e2308c6b6ab61",
+    "blob": "620c10954e9113c1fb517c1b32f9f0009f51bcb5",
+    "compile": "timeout",
+    "seconds": 120.353,
+    "compiler_errors_reported": 0,
+    "kernel_replay": "not-run",
+    "statement_audit": "not-reached"
+  },
+  "status": "Unverified formal attempt limited by runtime. Exact Python certificate passed all190 comparisons; universal mathematical reduction is a written proof.",
+  "next": "A future formalization should prove an efficient exact recurrence or divide the literal kernel computation into appropriately scoped modules. No further optional reruns in this incarnation."
+}

@@ -1,0 +1,25 @@
+Command: /workspace/scratch/a84a42fd598c/lean-runtime/lean-4.36.0-rc2-linux/bin/lean -o Agent34MultiaffineCore.olean Agent34MultiaffineCore.lean
+Working directory: /workspace/scratch/a84a42fd598c/research/rubei
+Lean version: 4.36.0-rc2, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a
+Exit status: 0
+Elapsed seconds: 5.900104
+
+'Agent34Multiaffine.cube_edge_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34Multiaffine.rational_affine_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34Multiaffine.interpolate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34Multiaffine.multiaffine_interpolation' does not depend on any axioms
+'Agent34Multiaffine.zero_interpolation_rational_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34Multiaffine.multiaffine_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34Multiaffine.rational_zero_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34Multiaffine.rational_zeros_dense_in_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34Multiaffine.rationalSelf_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+Agent34Multiaffine.rational_zeros_dense_in_boxes {K : Type} [Lean.Grind.Field K] [LE K] [LT K] [Std.IsLinearOrder K]
+  [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K] (e : Agent34Multiaffine.RationalEmbedding K)
+  (hdense : Agent34Multiaffine.DenseRationals e) (n : Nat) (f : Agent34Multiaffine.Point K n → K)
+  (hf : Agent34Multiaffine.MultiAffine n f)
+  (hrational : ∀ (q : Agent34Multiaffine.Point Rat n), ∃ r, f (Agent34Multiaffine.mapPoint e.map n q) = e.map r)
+  (x : Agent34Multiaffine.Point K n) (hz : f x = 0) (lo hi : Agent34Multiaffine.Point K n)
+  (hx : Agent34Multiaffine.StrictBox n lo hi x) :
+  ∃ q,
+    Agent34Multiaffine.StrictBox n lo hi (Agent34Multiaffine.mapPoint e.map n q) ∧
+      f (Agent34Multiaffine.mapPoint e.map n q) = 0

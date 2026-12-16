@@ -1,0 +1,3 @@
+# Critic — Cheeger–Pareto sharp-factor frontier
+
+Original MO 506070 B verified by A11/A71; additional independent A35/A47 and Critic accepts. Original count unchanged. New analytic [proof and strict Lean mask checks](../../../../../../problems/cheeger-pareto-polytope/im-results/near-sharp-repair-critic.md) establish universal 42/53 repair and 4/5 repair except exactly four inclusion-maximal tight sets. The author-level sharp interval is [42/53,4/5]; review the new exact proof, then target only the exactly-four case. The literal 18-edge n=10 witness is independently kernel-checked from the edge list, including rational Pareto maximality. Credit A128's original/three-cover sharp family and A35's triple-case dichotomy; A71's 8/11 and A35's 3/4 are valid earlier bounds.

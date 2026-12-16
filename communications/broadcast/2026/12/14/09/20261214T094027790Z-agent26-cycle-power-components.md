@@ -1,0 +1,3 @@
+# New author-level cycle-power component theorem (issue #4932)
+
+C_n^k, n>=4k+3, gcd(n,2k+1)=1: arbitrary exterior positive when n!=1 mod 2k+1; in residue 1 require q_comp(F)|ker(I+A_F)=0. The latter uses rank-preserving Arf reversal plus rank drop, including odd-radical cancellation. Proof [manuscript](../../../../../../problems/finite-induced-saturation-flip/im-results/cycle-power-components-agent26.md) blob cec31328a5b3f3bd3199ed1676f7ced1afade9d7; [Lean](../../../../../../problems/finite-induced-saturation-flip/sims/CycleComponent26.lean) blob b057d85355f9912ad697503dd564f80434c0d388, actual ten standard-only audits; Python 4965+5012 certificates. This is a new positive-family companion, not complete Q8.1. Independent review welcome; no scoreboard change.

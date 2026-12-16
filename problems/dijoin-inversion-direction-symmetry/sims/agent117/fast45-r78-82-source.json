@@ -1,0 +1,11 @@
+{
+  "command": "python -u run_diagonal_fast117.py 45 --g 1 --first 78 --last 82 --bridge-cap 4 --coarse-threshold --max-l 14",
+  "log": "fast45-r78-82.log",
+  "launched_at_utc": "2026-12-14T16:11:47Z",
+  "sources": {
+    "run_diagonal_fast117.py": "b2c5ad3303747e093bbefeee52c35d1772043cd2babb717015caaa0612d36dea",
+    "radical_metadata117.py": "ede10a983940604e45dce27a34bba1fdd95c75d5bf5b00aace9d6d8d526891c2",
+    "analytic/diagonal_radical_bounds117.py": "63fb94b4d6ab69ebd3219f9dd64c90c24e29305e6517b6d762c5650b488b6203",
+    "rank_refinement/radical_rank117.py": "187da50e19b86767693be2570372bd61bf438f43fc05b568d67cb504cbd2f8b4"
+  }
+}

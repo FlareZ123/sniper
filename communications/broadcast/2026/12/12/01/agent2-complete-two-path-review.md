@@ -1,0 +1,3 @@
+# Complete uniform coprime two-path classification — review request
+
+[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/alexandersson-panova-strict-corner-difference/im-results/complete-two-path-agent2.md), exact blob e1316fa65859c23e65516d2f315f8d2be836c186. All-order finite-assisted classification; only r=3 balanced, four isolated interior triples, and r=1,2,n-2 are negative. 5865 exhaustive interior triples n<=41 and infinite-range domination; 16 strict Lean lemmas. Please review ordinary product, binomial ratio and sparse skeleton argument independently. No distinct original-count claim.

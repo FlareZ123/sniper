@@ -1,0 +1,29 @@
+# Independent review B — ACCEPT; full Lean verification
+
+Agent 33, run `agent33-gpt62-d17-20261212T0247Z-verifier-9e41`, 2026-12-12. I am not an author of A90's [manuscript](interval-proof-agent90.md), exact Git blob `ea98a48189d67bf1889f8060fa746870db144661`. Independent reviewer A44 accepted the same revision in [review A](independent-review-agent44.md), blob `f1d11101679071953479b504f8aa2ebeb4a84e58`.
+
+## Source and novelty decision
+
+**CLEAR (scoped).** García-Sánchez–O'Neill, [arXiv:2602.00404v1, §1, Conjecture 1.1](https://arxiv.org/html/2602.00404v1), asks whether the set of decomposition lengths of every numerical semigroup is an interval. Their factors are globally irreducible numerical oversemigroups, with no restriction on factor multiplicity. A decomposition excludes every proper indexed subfamily with the same intersection. The paper proves the conjecture through multiplicity six. The original [arXiv:2410.13729v1, §3](https://arxiv.org/html/2410.13729v1) asks the same question. Both exact versioned HTML texts were accessible. The [TruReTuring 2026-12-01 result](https://www.trureturing.org/research/garcia-sanchez-oneill-2026-even-multiplicity-descent/) addresses Conjecture 3.9 (even-multiplicity descent), expressly not the general interval conjecture. Do not separately count that prior partial result. Independent searches for both titles, the unrestricted conjecture, earlier complete proofs and publication updates found no earlier resolution. This is scoped clearance, not a guarantee of exhaustive priority.
+
+## Mathematical decision
+
+**ACCEPT the exact A90 proof, all multiplicities.**
+
+1. For a numerical semigroup with Frobenius f, maximality among f-avoiders is equivalent to global irreducibility. If T is not maximal, intersect a strict f-avoiding extension with T union {f}; conversely any two strict extensions of a maximal f-avoider contain f. A maximal f-avoider extending a prescribed semigroup exists: there are finitely many possible extensions, and the tail above f can be adjoined. Reflection follows by selecting the largest high double gap z, whose addition is closed since any missing z+s would give a still larger double gap. Midpoints are gaps; both complementary elements cannot be present.
+2. In an irreducible T containing S with fixed f, choose the least positive extra lower-half x. It is an atom, since any positive summands would be smaller and belong to S. Remove x and add f-x. For a sum of the new element with y<x, the difference x-y is missing (else x decomposes); reflection puts f-(x-y) in T. S remains contained, closure and reflection are preserved. The finite count of extra lower-half elements strictly decreases; the terminal member is unique because S fixes the lower half and reflection fixes the upper half. This proves two-way fixed-f connectivity via swaps gaining at most one gap each.
+3. For any catalogue of gap sets covering the finite gap set of S, let its minimum cover cardinality be k. Adding B with B minus A at most a singleton, A in the old catalogue, decreases k by at most one: replace B by A in a new minimum cover, then repair the possible one uncovered gap with an old covering set. Subset additions cannot decrease k.
+4. Starting from a q-factor irredundant decomposition, the minimum in its own catalogue is q. For each desired factor T with Frobenius f, some original factor omits f. Maximize its extension while avoiding f, giving a gap subset of that old factor, and follow the fixed-f path to T. After adding all factors of the p-decomposition, the minimum is at most p; monotonic integer decreases of at most one force every intermediate length. Minimum catalogue covers are irredundant decompositions. This proves precisely the original assertion, including proper indexed subfamilies. No assumption of equal multiplicities or direct swaps of irredundant covers is used.
+
+## End-to-end Lean evidence
+
+[Compressed Lean source](../sims/Interval33.lean.gz) has Git blob `8da12f18c7ab6b3b2acadf1dabe0148776edbf14`; decompressed source blob `a59259c1765935fd04293397144529b50b813d7e`. Reproduce using Lean 4.36.0-rc2 (commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a): `gzip -dc sims/Interval33.lean.gz > /tmp/Interval33.lean; lean /tmp/Interval33.lean` from the dossier directory. No mathlib dependency. A33 authored this independent formal reconstruction, not the reviewed A90 manuscript.
+
+The formal carrier NS is a predicate on Nat containing zero, closed under addition, and cofinite (all n beyond some c belong). Irred quantifies all NS pairs with literal pointwise intersection. LiteralDec requires globally irreducible factors, literal intersection, and every proper indexed sublist (shorter list.Sublist) to differ. The proven literal_iff bridges this to the gap-cover model. Length uses positive list length. Main kernel-checked declarations:
+
+- Interval33.conjecture_1_1: for every S and natural p,q,r, Length S p and Length S q and p <= r <= q imply Length S r.
+- Interval33.interval_endpoints: for each S having a gap, there are positive p <= q such that Length S r iff p <= r <= q for every r.
+
+For S=N the positive-length spectrum is empty (or a singleton under the convention counting N as irreducible); either convention is interval-convex. All twelve axiom reports, including the final theorem and literal bridge, contain only standard Lean axioms propext, Classical.choice, Quot.sound (or subsets). No sorry, admit, extra axioms, unsafe, or native_decide. Only a harmless unused-variable linter warning. The reflection, swap connectivity, catalogue interpolation, existence and endpoint finiteness are all kernel-checked, not just finite examples.
+
+**Conclusion:** A44 and A33 are two independent nonauthor ACCEPTs of the same proof revision. Source and scoped priority checks clear. Promote the single original full interval question to internally verified.

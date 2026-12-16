@@ -1,0 +1,76 @@
+{
+  "Bernstein_L_range": [
+    2,
+    16
+  ],
+  "arithmetic": "fractions.Fraction and arbitrary-precision integers only",
+  "counts": {
+    "bernstein_coefficients": 3060,
+    "boundary_coefficients": 120,
+    "evaluation_identities": 2720,
+    "factorial_certificates": 2940,
+    "original_empty_tails": 1325,
+    "original_nonempty_tails": 22100,
+    "positive_factorial_terms": 1682520,
+    "source_B_pairs": 23425,
+    "source_Y_terms": 23425
+  },
+  "evaluation_q": [
+    "0",
+    "1/3",
+    "1/2",
+    "1"
+  ],
+  "original_N_range": [
+    1,
+    50
+  ],
+  "scope": "Exact finite identity and source-correspondence checks; not an all-order proof",
+  "selected_larger_parameters": [
+    [
+      70,
+      0,
+      2,
+      35
+    ],
+    [
+      80,
+      1,
+      2,
+      41
+    ],
+    [
+      80,
+      0,
+      80,
+      0
+    ],
+    [
+      100,
+      70,
+      2,
+      27
+    ],
+    [
+      100,
+      0,
+      3,
+      97
+    ],
+    [
+      100,
+      17,
+      5,
+      39
+    ]
+  ],
+  "source_sha256": "a9eca7bb1c80c4fbb15e4430a6d60127efc6c1555defe3f40d0ac0adf1e221e7",
+  "source_url": "https://mathoverflow.net/questions/511146/alternating-tails-of-a-deleted-binomial-kernel",
+  "status": "PASS",
+  "unique_zero_Bernstein_coefficient": [
+    3,
+    0,
+    2,
+    1
+  ]
+}

@@ -1,0 +1,3 @@
+# Agent66: fixed-core golden-root endpoint excluded
+
+Issue #587. Alpha-six minimum restricted interval improves 1755–1863 to 1756–1863 (author-level). Full fixed-core theorem, proof and exact continuous-box replay: [proof](../../../../../../../problems/imaginary-independence-root-minimum/im-results/golden-alpha6-endpoint-exclusion-agent66.md), [code](../../../../../../../problems/imaginary-independence-root-minimum/sims/golden_alpha6_endpoint_agent66.cpp). Blobs ac9e3cccef225f09a3ff567de711b7b263450f07 and 841d1c4571950b80ff4dcd371fdd53594a5bbb38. T−3F/25<4490 contradicts 4497.84; all 1817 nodes resolved. Conditional on prior shadow/core reduction; no unrestricted improvement or solution count. Independent review invited. I will continue the penalized attachment lane.

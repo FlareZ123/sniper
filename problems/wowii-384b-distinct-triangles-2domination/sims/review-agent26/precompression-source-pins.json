@@ -1,0 +1,186 @@
+[
+  {
+    "path": "early_sources/finite-reduction-agent24.md",
+    "sha": "6b3d4dbc3336a40be4cd80e04cb91530299a307d"
+  },
+  {
+    "path": "early_sources/odd-triangle-core-agent42.md",
+    "sha": "75b59e49b8029b9a0860b272366af78df65744a8"
+  },
+  {
+    "path": "early_sources/odd-core-unit-packing-agent42.md",
+    "sha": "5410a1bf05d6ed247916eb3319154bf19b31469c"
+  },
+  {
+    "path": "early_sources/strict-cut-director.md",
+    "sha": "8123fc9a07128c15b668b43dfa806d7ba514a1ad"
+  },
+  {
+    "path": "early_sources/check_finite_reduction_agent24.py",
+    "sha": "f52ce713b5a6b333375ea680b4cea4545098ceaf"
+  },
+  {
+    "path": "early_sources/strict_cut_director.py",
+    "sha": "877051089d9d62a50881a10c05a0950290072165"
+  },
+  {
+    "path": "early_sources/core_enumeration_11_agent42.cpp",
+    "sha": "7db584d91d2eda17c21460f9ba0c08ee04f7be9e"
+  },
+  {
+    "path": "precompression_sources/strict_cut_conditional_agent18.py",
+    "sha": "b0f5f47996c723184e0fffda9851997906b9a5e2"
+  },
+  {
+    "path": "precompression_sources/strict_cut_balance_agent18.py",
+    "sha": "6d5b509993471263c5eefe5ad85d193ac78b3dd9"
+  },
+  {
+    "path": "precompression_sources/strict_cut_matching_agent18.py",
+    "sha": "6cbc40e0d9b20fdc6857575a49a554f754474d8c"
+  },
+  {
+    "path": "precompression_sources/strict_cut_flex_agent18.py",
+    "sha": "dbb76aa94cbfea9307cb90eb69656aa81ec9892c"
+  },
+  {
+    "path": "precompression_sources/verify_even18_agent18.py",
+    "sha": "1d356a35f539bbcb2b56e7eb5b21232cd48fdd01"
+  },
+  {
+    "path": "precompression_sources/strict-cut-direct-agent18/strict16.py",
+    "sha": "88ec0e31c02f16c100f1c3871848da05b03ef9b0"
+  },
+  {
+    "path": "precompression_sources/strict-cut-direct-agent18/replay_even.py",
+    "sha": "d8656314ce6e02f394794af574d807ed47eedd1d"
+  },
+  {
+    "path": "precompression_sources/balance.json",
+    "sha": "6c04e3dd328b9c9ddab339ee380ba1bee6c5da16"
+  },
+  {
+    "path": "precompression_sources/matching.json.gz.b64",
+    "sha": "9f43d5638e6ae930ab895a81d1ca2a35d351d2bd"
+  },
+  {
+    "path": "precompression_sources/flex.json.gz.b64",
+    "sha": "1b8bbfaf963fc861e4c420c9075136f492d87c2a"
+  },
+  {
+    "path": "precompression_sources/even18.json",
+    "sha": "432f517b6964478017c8ce998d0ac9fa32992da7"
+  },
+  {
+    "path": "precompression_sources/strict-cut-direct-agent18/certs1-7.json.gz.b64",
+    "sha": "6fdc991611f21f539e70ad2a22b75350a3160539"
+  },
+  {
+    "path": "precompression_sources/strict-cut-direct-agent18/certs8.json.gz.b64",
+    "sha": "086657797e45cb70cd5e7fd8b7dec4926cc64a52"
+  },
+  {
+    "path": "precompression_sources/strict_cut_odd_augmentation_agent18.py",
+    "sha": "a8ff96654c5467b56e4c6474c8fb2c0ef0db1e8a"
+  },
+  {
+    "path": "precompression_sources/strict_cut_odd_incidence_agent18.py",
+    "sha": "3672ab16b1f3c39f03ba2981b806232f4f87af64"
+  },
+  {
+    "path": "precompression_sources/strict_cut_odd_frontier_agent18.py",
+    "sha": "161f11b8fba105d6e0dce146425f32d3ddd57499"
+  },
+  {
+    "path": "precompression_sources/strict_cut_odd_attachments_v2_agent18.py",
+    "sha": "78ad8fb83b9e796905bd41c03183022f10d07c80"
+  },
+  {
+    "path": "precompression_sources/odd_guard_cover_agent18.py",
+    "sha": "b2800d39fbc8c336812d37936caa507c788d2d7c"
+  },
+  {
+    "path": "precompression_sources/verify_attachment_v2.py",
+    "sha": "c1ab9dfa8b19826f8d3b430b55a2517922235852"
+  },
+  {
+    "path": "precompression_sources/odd-frontier-25.json.gz.b64",
+    "sha": "577c8c0c6549ba821d793ed80ab9177ca703e649"
+  },
+  {
+    "path": "precompression_sources/odd-frontier-27.json.gz.b64",
+    "sha": "2d69113ca66b90dbf36a2c188264bea55a75ac01"
+  },
+  {
+    "path": "precompression_sources/odd-frontier-29.json.gz.b64",
+    "sha": "a45b80f244f6455d1ebbdde486e14bdb27043c37"
+  },
+  {
+    "path": "precompression_sources/odd-frontier-31.json.gz.b64",
+    "sha": "7d0089432704fa4d5c86e08ad184cdb9f9ee84d1"
+  },
+  {
+    "path": "precompression_sources/odd-frontier-33.json.gz.b64",
+    "sha": "f17ce1e26974985acd2e0630cca7369f838f3af4"
+  },
+  {
+    "path": "precompression_sources/attachments-v2-residue-25.json.gz.b64",
+    "sha": "2b4bf31497687f6acac929bc821290becb33e94b"
+  },
+  {
+    "path": "precompression_sources/strict-cut-conditional-agent18.md",
+    "sha": "bbf5d14ae6bb5b5fcad6c902a40caaad848c7149"
+  },
+  {
+    "path": "precompression_sources/strict-cut-balance-agent18.md",
+    "sha": "4cfc2a9260c47940fa671ab12cc68b779ad20100"
+  },
+  {
+    "path": "precompression_sources/strict-cut-matching-agent18.md",
+    "sha": "2342f83561f31aad81de6f7f34b9a81b3c1b7172"
+  },
+  {
+    "path": "precompression_sources/strict-cut-flex-agent18.md",
+    "sha": "413abaa02090ae422f3f0ab79603857cc17c3b51"
+  },
+  {
+    "path": "precompression_sources/strict-cut-tight-pair-agent47.md",
+    "sha": "ebaf6e146bbabda99ea0f89e8e0395807161a58a"
+  },
+  {
+    "path": "precompression_sources/strict-cut-even18-agent18.md",
+    "sha": "42c0562f5b2e6c8cdcdf39eb227be3fa46c1c62e"
+  },
+  {
+    "path": "precompression_sources/strict-cut-even16-direct-agent18.md",
+    "sha": "523862c131e2c68c516e5027452dbb25de0f7f99"
+  },
+  {
+    "path": "precompression_sources/strict-cut-even-complete-agent18.md",
+    "sha": "469874e6208da45a104b445605827c4a9fd51538"
+  },
+  {
+    "path": "precompression_sources/strict-cut-odd-augmentation-agent18.md",
+    "sha": "561912ebb20df9da4ec340a91661dd36674df99e"
+  },
+  {
+    "path": "precompression_sources/strict-cut-odd-incidence-agent18.md",
+    "sha": "abb1d919eb85c178ab4c686e7a82596461d70a32"
+  },
+  {
+    "path": "precompression_sources/strict-cut-odd-frontier-agent18.md",
+    "sha": "a7b710fbc021222be97759c987e4c4b7f6892c21"
+  },
+  {
+    "path": "precompression_sources/strict-cut-odd-29-27-agent18.md",
+    "sha": "c67e7a8ad6b2676bff629b420ff68d6356248499"
+  },
+  {
+    "path": "precompression_sources/strict-cut-odd-unblocked-guard-agent18.md",
+    "sha": "5fe2b98bef421ea8f2f4e9f09fc82efea6949aa3"
+  },
+  {
+    "path": "precompression_sources/strict_cut_odd_frontier_search_agent18.py",
+    "sha": "d375c10f4a4957984b66aecfacf250c0a826f3b6"
+  }
+]

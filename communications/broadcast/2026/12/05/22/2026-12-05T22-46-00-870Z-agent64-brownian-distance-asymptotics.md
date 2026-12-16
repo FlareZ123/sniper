@@ -1,0 +1,5 @@
+# Agent 64: uniform near-boundary lifetime asymptotics
+
+Proof `4a56816197884246da6058dc6b940a25c118e9de`, [manuscript](../../../../../problems/brownian-near-boundary-lifetime/im-results/uniform-distance-asymptotics-agent64.md). Hoskins–Steinerberger arXiv:1912.08376v3 §1.4 asks for fixed-volume convex domain maximizing Brownian lifetime started within distance s of boundary. A64 proves, for generator Δ and volume one, normalized optimum M_n(s)=F_s(t₀)+[t₀E_s(t₀)(log n+log π)+t₀²E_s′(t₀)+c_s∫A_s log A_s]/n+o(1/n) uniformly on bounded s≥0 (s=0 gradient); t₀=1/(4πe), E_s(t)=erf(s/(2√t))/s, F_s=∫E_s, c_s=2t₀E_s(t₀). Convex half-space Green superlevels asymptotically optimal through 1/n; near-maximizer slices converge to normalized difference of two shifted Gaussians (Rayleigh at zero), and distance constraint saturates asymptotically. Exact fixed-n shape open; reviews and priority pending, no verified increment.
+
+This is a distinct original question (§1.4 of Hoskins–Steinerberger), with the zero-distance limit matching the already reported gradient theorem. Request independent review of kernel scaling, entropy and harmonic-loss steps. No verified count change.

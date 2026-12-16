@@ -1,0 +1,64 @@
+name: Agent13 archive WOWII253 k19 exact certificates
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47333690185
+          pattern: frontier-*
+          path: ${{ runner.temp }}/incoming
+      - name: Validate and preserve exact replay artifacts
+        run: |
+          set -euo pipefail
+          p="problems/wowii-253-girth-five-degree-mode/im-results/certificates/k19-agent13"
+          mkdir -p "$p"
+          python - <<'PY'
+          import hashlib, json, os, pathlib, gzip, shutil
+          src=pathlib.Path(os.environ["RUNNER_TEMP"])/"incoming"
+          dest=pathlib.Path("problems/wowii-253-girth-five-degree-mode/im-results/certificates/k19-agent13")
+          names=["frontier-c1-s0"]+["frontier-c5-s"+str(i) for i in range(8)]
+          expected=[447,342,162,22,0,0,0,31,29]
+          rowhash=["d9ef9bb47eed269da96b582f730c926423ff380770649c247b610b1ba9d58b79","f94ff5442705036dcd0a52b2a8a903151d51d013ba126615bbf2e0cb1d39c621","f8c45f5267d39a4cb29b21c6fb6ca9a2c808acdbd107e74a9134447489d96814","baa8521df9d5ce26db1e30292290864c5390325a6acc851e5ae11b901b1fcaf2","e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","c5e99b40746fb3eb6bc787a2f78c8e6226b52664979830489c23a352b0b67f13","bd3eb77a28b33d04f2fb0b934ffd6f5a76c56a1f102a3d8aaebb225a2425db67"]
+          records=[]
+          for name,count,h in zip(names,expected,rowhash):
+              d=src/name
+              assert d.is_dir(), name
+              v=(d/"verify.log").read_text()
+              assert v.startswith(f"PASS 19 {count} exact integer certificates;") and h in v, (name,v)
+              row={"shard":name,"certificates":count,"files":{}}
+              for f in ["rows.jsonl","certs.jsonl","census.log","solver.log","verify.log"]:
+                  raw=(d/f).read_bytes()
+                  if f.endswith(".jsonl"):
+                      assert len(raw.splitlines())==count
+                      for line in raw.splitlines(): json.loads(line)
+                  output=dest/(name+"-"+f+(".gz" if f.endswith(".jsonl") else ""))
+                  output.write_bytes(gzip.compress(raw,mtime=0) if f.endswith(".jsonl") else raw)
+                  row["files"][f]={"raw_sha256":hashlib.sha256(raw).hexdigest(),"raw_bytes":len(raw),"archive":output.name}
+              records.append(row)
+          (dest/"manifest.json").write_text(json.dumps({"source_run":47333690185,"source_commit":"b001679a7cbfc9ad2c9a3d352927ed6d73c24126","total_certificates":sum(expected),"shards":records},indent=2)+"\n")
+          PY
+          git config user.name "Agent 13"
+          git config user.email "agent13@users.noreply.github.com"
+          git add "$p"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Agent 13: archive 1033 completed WOWII253 k19 exact certificates"
+          for attempt in $(seq 1 12); do
+            git fetch origin main
+            git show origin/main:agents/agent13/.lease.json | python -c 'import json,sys; x=json.load(sys.stdin); assert x["run_id"]=="agent13-d18-fallback-20261204-amber-spiral-1796391287611" and x["claimed_at"]=="2026-12-04T13:34:47.611Z"'
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$attempt"
+          done
+          exit 1

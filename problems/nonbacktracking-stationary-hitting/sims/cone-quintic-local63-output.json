@@ -1,0 +1,473 @@
+{
+  "matrix_count": 1023,
+  "local_types": 31,
+  "factor_count": 27,
+  "factors": [
+    {
+      "coefficients": [
+        1,
+        -2
+      ],
+      "polynomial": "x - 2"
+    },
+    {
+      "coefficients": [
+        1,
+        -1
+      ],
+      "polynomial": "x - 1"
+    },
+    {
+      "coefficients": [
+        1,
+        0
+      ],
+      "polynomial": "x"
+    },
+    {
+      "coefficients": [
+        1,
+        1
+      ],
+      "polynomial": "x + 1"
+    },
+    {
+      "coefficients": [
+        1,
+        2
+      ],
+      "polynomial": "x + 2"
+    },
+    {
+      "coefficients": [
+        1,
+        3
+      ],
+      "polynomial": "x + 3"
+    },
+    {
+      "coefficients": [
+        1,
+        -1,
+        -1
+      ],
+      "polynomial": "x**2 - x - 1"
+    },
+    {
+      "coefficients": [
+        1,
+        0,
+        -6
+      ],
+      "polynomial": "x**2 - 6"
+    },
+    {
+      "coefficients": [
+        1,
+        0,
+        -3
+      ],
+      "polynomial": "x**2 - 3"
+    },
+    {
+      "coefficients": [
+        1,
+        0,
+        -2
+      ],
+      "polynomial": "x**2 - 2"
+    },
+    {
+      "coefficients": [
+        1,
+        1,
+        -4
+      ],
+      "polynomial": "x**2 + x - 4"
+    },
+    {
+      "coefficients": [
+        1,
+        1,
+        -3
+      ],
+      "polynomial": "x**2 + x - 3"
+    },
+    {
+      "coefficients": [
+        1,
+        1,
+        -1
+      ],
+      "polynomial": "x**2 + x - 1"
+    },
+    {
+      "coefficients": [
+        1,
+        2,
+        -6
+      ],
+      "polynomial": "x**2 + 2*x - 6"
+    },
+    {
+      "coefficients": [
+        1,
+        2,
+        -4
+      ],
+      "polynomial": "x**2 + 2*x - 4"
+    },
+    {
+      "coefficients": [
+        1,
+        0,
+        -4,
+        2
+      ],
+      "polynomial": "x**3 - 4*x + 2"
+    },
+    {
+      "coefficients": [
+        1,
+        1,
+        -6,
+        -2
+      ],
+      "polynomial": "x**3 + x**2 - 6*x - 2"
+    },
+    {
+      "coefficients": [
+        1,
+        1,
+        -5,
+        2
+      ],
+      "polynomial": "x**3 + x**2 - 5*x + 2"
+    },
+    {
+      "coefficients": [
+        1,
+        1,
+        -4,
+        -2
+      ],
+      "polynomial": "x**3 + x**2 - 4*x - 2"
+    },
+    {
+      "coefficients": [
+        1,
+        1,
+        -3,
+        -1
+      ],
+      "polynomial": "x**3 + x**2 - 3*x - 1"
+    },
+    {
+      "coefficients": [
+        1,
+        2,
+        -5,
+        -2
+      ],
+      "polynomial": "x**3 + 2*x**2 - 5*x - 2"
+    },
+    {
+      "coefficients": [
+        1,
+        2,
+        -4,
+        -2
+      ],
+      "polynomial": "x**3 + 2*x**2 - 4*x - 2"
+    },
+    {
+      "coefficients": [
+        1,
+        2,
+        -2,
+        -2
+      ],
+      "polynomial": "x**3 + 2*x**2 - 2*x - 2"
+    },
+    {
+      "coefficients": [
+        1,
+        0,
+        -6,
+        4,
+        2
+      ],
+      "polynomial": "x**4 - 6*x**2 + 4*x + 2"
+    },
+    {
+      "coefficients": [
+        1,
+        0,
+        -5,
+        0,
+        2
+      ],
+      "polynomial": "x**4 - 5*x**2 + 2"
+    },
+    {
+      "coefficients": [
+        1,
+        0,
+        -4,
+        0,
+        2
+      ],
+      "polynomial": "x**4 - 4*x**2 + 2"
+    },
+    {
+      "coefficients": [
+        1,
+        1,
+        -5,
+        -1,
+        2
+      ],
+      "polynomial": "x**4 + x**3 - 5*x**2 - x + 2"
+    }
+  ],
+  "types": [
+    {
+      "factor_ids": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "labeled_graphs": 10
+    },
+    {
+      "factor_ids": [
+        0,
+        2,
+        4
+      ],
+      "labeled_graphs": 20
+    },
+    {
+      "factor_ids": [
+        0,
+        2,
+        14
+      ],
+      "labeled_graphs": 15
+    },
+    {
+      "factor_ids": [
+        0,
+        2,
+        22
+      ],
+      "labeled_graphs": 60
+    },
+    {
+      "factor_ids": [
+        1,
+        2,
+        3
+      ],
+      "labeled_graphs": 25
+    },
+    {
+      "factor_ids": [
+        1,
+        2,
+        3,
+        8
+      ],
+      "labeled_graphs": 60
+    },
+    {
+      "factor_ids": [
+        1,
+        2,
+        3,
+        9
+      ],
+      "labeled_graphs": 30
+    },
+    {
+      "factor_ids": [
+        1,
+        2,
+        4
+      ],
+      "labeled_graphs": 10
+    },
+    {
+      "factor_ids": [
+        1,
+        2,
+        5
+      ],
+      "labeled_graphs": 5
+    },
+    {
+      "factor_ids": [
+        1,
+        2,
+        10
+      ],
+      "labeled_graphs": 30
+    },
+    {
+      "factor_ids": [
+        1,
+        2,
+        13
+      ],
+      "labeled_graphs": 10
+    },
+    {
+      "factor_ids": [
+        1,
+        2,
+        16
+      ],
+      "labeled_graphs": 30
+    },
+    {
+      "factor_ids": [
+        1,
+        2,
+        18
+      ],
+      "labeled_graphs": 30
+    },
+    {
+      "factor_ids": [
+        1,
+        2,
+        19
+      ],
+      "labeled_graphs": 60
+    },
+    {
+      "factor_ids": [
+        1,
+        3,
+        4
+      ],
+      "labeled_graphs": 10
+    },
+    {
+      "factor_ids": [
+        1,
+        3,
+        10
+      ],
+      "labeled_graphs": 15
+    },
+    {
+      "factor_ids": [
+        1,
+        3,
+        15
+      ],
+      "labeled_graphs": 60
+    },
+    {
+      "factor_ids": [
+        1,
+        20
+      ],
+      "labeled_graphs": 30
+    },
+    {
+      "factor_ids": [
+        1,
+        21
+      ],
+      "labeled_graphs": 20
+    },
+    {
+      "factor_ids": [
+        1,
+        26
+      ],
+      "labeled_graphs": 60
+    },
+    {
+      "factor_ids": [
+        2
+      ],
+      "labeled_graphs": 1
+    },
+    {
+      "factor_ids": [
+        2,
+        6,
+        11
+      ],
+      "labeled_graphs": 60
+    },
+    {
+      "factor_ids": [
+        2,
+        6,
+        12
+      ],
+      "labeled_graphs": 60
+    },
+    {
+      "factor_ids": [
+        2,
+        7
+      ],
+      "labeled_graphs": 10
+    },
+    {
+      "factor_ids": [
+        2,
+        8
+      ],
+      "labeled_graphs": 20
+    },
+    {
+      "factor_ids": [
+        2,
+        9
+      ],
+      "labeled_graphs": 30
+    },
+    {
+      "factor_ids": [
+        2,
+        23
+      ],
+      "labeled_graphs": 60
+    },
+    {
+      "factor_ids": [
+        2,
+        24
+      ],
+      "labeled_graphs": 60
+    },
+    {
+      "factor_ids": [
+        2,
+        25
+      ],
+      "labeled_graphs": 60
+    },
+    {
+      "factor_ids": [
+        4,
+        6
+      ],
+      "labeled_graphs": 12
+    },
+    {
+      "factor_ids": [
+        6,
+        17
+      ],
+      "labeled_graphs": 60
+    }
+  ]
+}

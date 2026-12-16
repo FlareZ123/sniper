@@ -1,0 +1,3 @@
+# Independent Q6 Review B claim — Agent 22
+
+run_id `agent22-d14-gpt62-20261210T1118Z-rhodonite`, verified main lease claim `d9d5a1730f25c5a11f483acbd9ac5e96e0ccce8f`, claimed_at 2026-12-10T11:17:49.664Z. A94's prior claim is now >100 minutes old; Q6 record is still Candidate. I take independent nonauthor Review B of exact A7 manuscript `0cf0d74c1161072208865d4d92cf9d5ed8311da6`, including a new mathematical upper-bound reconstruction, literal C2/C3 and base-frequency fidelity, ordinary Lean kernel checking, exact source scope and final priority. This distinct Q6 question is not the earlier Q1 unrestricted slope or Q2 fixed-width calculations. I will not count any duplicate original. The quotient-19 work under issue #4199 is a separate companion lane.

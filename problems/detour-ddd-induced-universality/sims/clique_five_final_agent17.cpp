@@ -1,0 +1,96 @@
+#include <algorithm>
+#include <array>
+#include <bitset>
+#include <cassert>
+#include <chrono>
+#include <cstdint>
+#include <cstdlib>
+#include <functional>
+#include <iostream>
+#include <numeric>
+#include <map>
+#include <set>
+#include <unordered_map>
+#include <unordered_set>
+#include <utility>
+#include <vector>
+using namespace std;
+using Mask=uint32_t;using Edge=pair<int,int>;using Row=array<int,5>;using Bits=bitset<128>;
+const int M=5;
+struct Solver{
+ int n; vector<int> g,s,out; Mask sm=0,full;vector<Edge> opt;vector<int> active; array<int,32> idx,center;
+ vector<vector<int>> adj,edg; vector<int8_t> dp;unordered_map<uint64_t,int> sparse;Row f;array<Bits,M> fs;Bits badSupport;bool bad=false;uint64_t states=0,calls=0;
+ vector<pair<Bits,vector<Row>>> seeds; vector<Bits> pairbad,conflicts; vector<vector<int>> cfindex; Bits all; vector<Mask> baseAdj,optionalAdj; int eno[32][32];
+ uint64_t searchNodes=0,oracleCalls=0,oracleNodes=0,memoHits=0,conflictHits=0; bool report=false;
+ Solver(vector<int> g0):g(g0){n=M+accumulate(g.begin(),g.end(),0);int p=0;for(int a:g){s.push_back(p);sm|=1u<<p;p++;while(a--)out.push_back(p++);}assert(p==n&&n<=30);full=(1u<<n)-1;}
+ static bool valid(Row r){sort(r.begin(),r.end());for(int j=0;j<M;j++)if(r[j]<j)return false;return true;}
+ void build(int w,const vector<Edge>& E,const vector<int>* ids=nullptr){Mask a=sm|(1u<<w);for(auto [x,y]:E)a|=(1u<<x)|(1u<<y);active.clear();idx.fill(-1);center.fill(-1);for(int i=0;i<n;i++)if(a>>i&1u){idx[i]=active.size();active.push_back(i);}int k=active.size();adj.assign(k,vector<int>(k));edg.assign(k,vector<int>(k,-1));auto add=[&](int x,int y,int z,int id=-1){if(z>adj[x][y]){adj[x][y]=adj[y][x]=z;edg[x][y]=edg[y][x]=id;}};for(int i=0;i<k;i++){int j=(i+1)%k;add(i,j,(active[j]-active[i]+n)%n);}for(int i=0;i<M;i++){center[idx[s[i]]]=i;for(int j=0;j<i;j++)add(idx[s[i]],idx[s[j]],1);}for(int i=0;i<(int)E.size();i++){auto[x,y]=E[i];add(idx[x],idx[y],1,ids?(*ids)[i]:-1);}if(k<=17)dp.assign((size_t(1)<<k)*k,-1);else sparse.clear();}
+ void dfs(Mask mask,int u,int len,Bits supp){int k=active.size();size_t key=size_t(mask)*k+u;if(k<=17){auto &v=dp[key];if(v>=len)return;v=len;}else{auto it=sparse.find(key);if(it!=sparse.end()&&it->second>=len)return;sparse[key]=len;}++states;int j=center[u];if(j>=0&&n-1-len<f[j]){f[j]=n-1-len;fs[j]=supp;if(!valid(f)){bad=true;badSupport.reset();for(int d=0;d<M-1;d++){int count=0;Bits b;for(int t=0;t<M;t++)if(f[t]<=d){count++;b|=fs[t];}if(count>d+1){badSupport=b;break;}}return;}}for(int v=0;v<k;v++)if(!(mask>>v&1u)&&adj[u][v]){Bits b=supp;if(edg[u][v]>=0)b.set(edg[u][v]);dfs(mask|(1u<<v),v,len+adj[u][v],b);if(bad)return;}}
+ bool rows(const vector<Edge>&E,vector<Row>&rs,const vector<Row>* upper=nullptr,const vector<int>* ids=nullptr){rs.resize(n);for(int w:out){++calls;build(w,E,ids);bad=false;if(upper)f=(*upper)[w];else f.fill(n);for(auto& x:fs)x.reset();int i=idx[w];dfs(1u<<i,i,0,Bits{});if(bad)return false;rs[w]=f;}return true;}
+ vector<Edge> allowed(const vector<Row>&base){vector<Edge> E;for(int x=0;x<n;x++)for(int y=x+1;y<n;y++)if(y!=x+1&&!(x==0&&y==n-1)&&!((sm>>x&1u)&&(sm>>y&1u))){vector<Row> rs;if(rows({{x,y}},rs,&base))E.emplace_back(x,y);}return E;}
+ void setup(vector<Row>&base){opt=allowed(base);int p=opt.size();assert(p<=128);pairbad.assign(p,Bits{});cfindex.assign(p,{});baseAdj.assign(n,0);optionalAdj.assign(n,0);for(int i=0;i<n;i++)for(int j=0;j<n;j++)eno[i][j]=-1;auto add=[&](int x,int y){baseAdj[x]|=1u<<y;baseAdj[y]|=1u<<x;};for(int i=0;i<n;i++)add(i,(i+1)%n);for(int i=0;i<M;i++)for(int j=0;j<i;j++)add(s[i],s[j]);all.reset();for(int i=0;i<p;i++){all.set(i);auto[x,y]=opt[i];eno[x][y]=eno[y][x]=i;optionalAdj[x]|=1u<<y;optionalAdj[y]|=1u<<x;}for(int i=0;i<p;i++){Bits b;b.set(i);vector<Row> rs;assert(rows({opt[i]},rs,&base));seeds.emplace_back(b,move(rs));}for(int i=0;i<p;i++)for(int j=0;j<i;j++){vector<Row> rs;if(!rows({opt[i],opt[j]},rs,&base)){pairbad[i].set(j);pairbad[j].set(i);}else{Bits b;b.set(i);b.set(j);seeds.emplace_back(b,move(rs));}}}
+ using U=__uint128_t;
+ struct Pack { array<U,4> a{}; void merge(const Pack& o){for(int d=0;d<4;d++)a[d]|=o.a[d];} };
+ Pack basePack; vector<Pack> singles; vector<vector<Pack>> pairs; array<U,4> offsets{}; U lsb=0, guard=0; int rowIdx[32],selIdx[32];
+ Pack pack(const vector<Row>&rs){Pack q;for(int w:out)for(int t=0;t<M;t++)for(int d=0;d<4;d++)if(rs[w][t]<=d)q.a[d]|=U(1)<<(rowIdx[w]*5+t);return q;}
+ bool packValid(const Pack& p){for(int d=0;d<4;d++){U x=p.a[d];U sum=(x&lsb)+((x>>1)&lsb)+((x>>2)&lsb)+((x>>3)&lsb)+((x>>4)&lsb);if((sum+offsets[d])&guard)return false;}return true;}
+ void initPack(const vector<Row>& base){fill(rowIdx,rowIdx+32,-1);fill(selIdx,selIdx+32,-1);for(int i=0;i<(int)out.size();i++){rowIdx[out[i]]=i;lsb|=U(1)<<(5*i);}for(int i=0;i<M;i++)selIdx[s[i]]=i;guard=lsb<<3;for(int d=0;d<4;d++)offsets[d]=lsb*(6-d);basePack=pack(base);assert(packValid(basePack));int p=opt.size();singles.resize(p);pairs.assign(p,vector<Pack>(p));for(auto& [b,r]:seeds){int e=b._Find_first(),f=b._Find_next(e);Pack q=pack(r);assert(packValid(q));if(f>=128)singles[e]=q;else pairs[e][f]=pairs[f][e]=q;}}
+ bool subset(const Bits&a,const Bits&b){return (a&b)==a;}
+ void learn(const Bits& C){for(auto &x:conflicts)if(subset(x,C))return;int k=conflicts.size();conflicts.push_back(C);for(int i=C._Find_first();i<128;i=C._Find_next(i))cfindex[i].push_back(k);if(C.count()==2){int a=C._Find_first(),b=C._Find_next(a);pairbad[a].set(b);pairbad[b].set(a);}}
+ bool reduce(const Bits&C,Bits& avail){avail=all;for(int i=C._Find_first();i<128;i=C._Find_next(i)){if((C&pairbad[i]).any())return false;avail&=~pairbad[i];}for(auto &x:conflicts){Bits miss=x&~C;if(miss.none())return false;if(miss.count()==1)avail&=~miss;}return true;}
+ bool addEdge(Bits& C,Bits& avail,int e,Pack& known){if(C[e])return true;if(!avail[e])return false;known.merge(singles[e]);for(int i=C._Find_first();i<128;i=C._Find_next(i))known.merge(pairs[e][i]);if(!packValid(known)){++packPrunes;return false;}C.set(e);avail&=~pairbad[e];for(int j:cfindex[e]){Bits miss=conflicts[j]&~C;if(miss.none())return false;if(miss.count()==1)avail&=~miss;}return true;}
+ struct Key{uint64_t q;Bits C;bool operator==(const Key&o)const{return q==o.q&&C==o.C;}};struct KH{size_t operator()(const Key&k)const{return hash<Bits>{}(k.C)^(k.q*0x9e3779b97f4a7c15ULL);}};
+ unordered_set<Key,KH> memo;int need,targ,start,cap,threshold;Mask tnb; uint64_t packPrunes=0,rotationPrunes=0,cutPrunes=0;
+ Mask neigh(int v,Mask allowedVertices,const Bits& avail){Mask a=baseAdj[v]&allowedVertices;Mask b=optionalAdj[v]&allowedVertices;while(b){int u=__builtin_ctz(b);b&=b-1;if(avail[eno[v][u]])a|=1u<<u;}return a;}
+ Mask flood(int v,Mask keep,const Bits& avail){Mask reach=1u<<v,q=reach;while(q){int u=__builtin_ctz(q);q&=q-1;Mask a=neigh(u,keep,avail)&~reach;reach|=a;q|=a;}return reach;}
+ bool feasible(Mask mask,int v,int depth,const Bits& avail){Mask keep=(full&~mask)|(1u<<v);int must=need-depth+1; if(__builtin_popcount(keep)<must)return false;
+   bool changed=true;while(changed){changed=false;Mask x=keep&~((1u<<v)|(1u<<targ));while(x){int u=__builtin_ctz(x);x&=x-1;if(__builtin_popcount(neigh(u,keep,avail))<2){keep&=~(1u<<u);changed=true;}}if(__builtin_popcount(keep)<must)return false;}
+   if(!(neigh(v,keep,avail))||!(neigh(targ,keep,avail)))return false;
+   Mask reach=flood(v,keep,avail);if(!(reach>>targ&1u)||__builtin_popcount(reach)<must)return false;
+   if(depth>=n/2&&must>=5){Mask x=reach;while(x){int u=__builtin_ctz(x);x&=x-1;Mask k=reach&~(1u<<u);Mask R=0;if(u!=v)R=flood(v,k,avail);if(u!=targ&&!(R>>targ&1u))R|=flood(targ,k,avail);if(__builtin_popcount(R)+1<must){++cutPrunes;return false;}}}
+   return true;
+ }
+ vector<Bits> family;
+ bool hasSupport(const Bits&C){for(auto &x:family)if(subset(x,C))return true;return false;}
+ void addSupport(const Bits&C){if(hasSupport(C))return;family.erase(remove_if(family.begin(),family.end(),[&](const Bits&x){return subset(C,x);}),family.end());family.push_back(C);}
+ unsigned selectedKnown(const Pack& known){if(threshold>=4)return 0;return unsigned((known.a[threshold]>>(5*rowIdx[start]))&31);}
+ void enumerateWalk(Mask mask,int v,int depth,Bits C,Bits avail,Pack known,unsigned rot,bool pivot){++oracleNodes;if(hasSupport(C))return;if(v==targ){if(depth>=need)addSupport(C);return;}Mask rem=full&~mask;Mask nb=neigh(v,rem,avail);if(depth+1<need)nb&=~(1u<<targ);if(!nb)return;
+   Key key{(uint64_t(pivot)<<40)|(uint64_t(rot)<<35)|(uint64_t(mask)<<5)|uint64_t(v),C};if(memo.find(key)!=memo.end()){++memoHits;return;}
+   if((depth>n/3 || __builtin_popcount(nb)<=2)&&!feasible(mask,v,depth,avail)){if(memo.size()<500000) memo.insert(key);return;}
+   Mask b=nb&baseAdj[v];for(int phase=0;phase<3;phase++){Mask q=phase==0?b:nb&~b;while(q){int u=__builtin_ctz(q);q&=q-1;int e=eno[v][u];if(phase>0&&((phase==1)!=bool(C[e])))continue;Bits c=C,a=avail;Pack p=known;if(e>=0&&!addEdge(c,a,e,p))continue;unsigned rr=rot;bool pp=pivot;if(selIdx[u]>=0&&(tnb>>v&1u)){rr|=1u<<selIdx[u];pp=true;}if(pivot&&selIdx[u]>=0&&selIdx[v]>=0)rr|=1u<<selIdx[v];if(__builtin_popcount(rr|selectedKnown(p))>cap){++rotationPrunes;continue;}enumerateWalk(mask|(1u<<u),u,depth+1,c,a,p,rr,pp);}}
+   if(memo.size()<500000)memo.insert(key);
+ }
+ void enumerateSupport(int w,int t,int d){targ=t;need=n-d;start=w;cap=d+1;threshold=d;tnb=baseAdj[t];unsigned rot=1u<<selIdx[t];if(__builtin_popcount(rot|selectedKnown(basePack))>cap)return;memo.clear();enumerateWalk(1u<<w,w,1,Bits{},all,basePack,rot,false);}
+ bool exactRows(const Bits& C,vector<Row>& rs){vector<Edge>E;vector<int> ids;for(int i=C._Find_first();i<128;i=C._Find_next(i)){E.push_back(opt[i]);ids.push_back(i);}return rows(E,rs,nullptr,&ids);}
+};
+int main(int argc,char**argv){Solver s({4,4,4,4,5});vector<Row> base;assert(s.rows({},base));s.setup(base);s.initPack(base);cout<<"allowed="<<s.opt.size()<<" seeds="<<s.seeds.size()<<endl;
+ using Families=vector<Bits>;struct Cat{bool ready=false;Families f;};vector<array<vector<Cat>,5>> cat(s.n);for(int w:s.out)for(int t=0;t<5;t++)cat[w][t].resize(base[w][t]);
+ vector<vector<int>> maps;for(int refl=0;refl<2;refl++)for(int k=0;k<s.n;k++){vector<int>a(s.n);Mask b=0;for(int x=0;x<s.n;x++){a[x]=((refl?s.n-x:x)+k)%s.n;if(s.sm>>x&1u)b|=1u<<a[x];}if(b==s.sm)maps.push_back(a);}
+ auto minimize=[&](Families&f,Bits C){for(auto x:f)if(s.subset(x,C))return;f.erase(remove_if(f.begin(),f.end(),[&](Bits x){return s.subset(C,x);}),f.end());f.push_back(C);};
+ unordered_map<Bits,bool> supportGood;for(auto &p:s.seeds)supportGood[p.first]=true;uint64_t cats=0;
+ function<Families&(int,int,int)> getCat=[&](int w,int t,int d)->Families&{
+   assert(d>=0&&d<base[w][t]);auto &cc=cat[w][t][d];if(cc.ready)return cc.f;
+   s.family.clear();for(int k=0;k<d;k++)if(cat[w][t][k].ready)for(auto X:cat[w][t][k].f)minimize(s.family,X);
+   for(auto &[X,rr]:s.seeds)if(rr[w][t]<=d)minimize(s.family,X);
+   cerr<<"starting cat "<<w<<","<<t<<","<<d<<" seeds="<<s.family.size()<<endl;
+   s.enumerateSupport(w,s.s[t],d);Families f;
+   for(auto X:s.family){Bits a;if(!s.reduce(X,a))continue;auto it=supportGood.find(X);bool good;if(it==supportGood.end()){vector<Row> rr;good=s.exactRows(X,rr);supportGood[X]=good;if(!good)s.learn(s.badSupport);else if(X.count()<=3)s.seeds.emplace_back(X,move(rr));}else good=it->second;if(good)f.push_back(X);}
+   for(auto &mapv:maps){int ww=mapv[w],tt=find(s.s.begin(),s.s.end(),mapv[s.s[t]])-s.s.begin();assert(tt<5&&base[ww][tt]==base[w][t]);auto&dst=cat[ww][tt][d];if(dst.ready)continue;dst.ready=true;for(auto X:f){Bits D;for(int i=X._Find_first();i<128;i=X._Find_next(i)){auto[x,y]=s.opt[i];x=mapv[x];y=mapv[y];assert(s.eno[x][y]>=0);D.set(s.eno[x][y]);}dst.f.push_back(D);}}
+   ++cats;assert(cc.ready);cerr<<"catalogs="<<cats<<" last="<<w<<","<<t<<","<<d<<" supports="<<cc.f.size()<<" pathnodes="<<s.oracleNodes<<" conflicts="<<s.conflicts.size()<<" packprune="<<s.packPrunes<<" rotprune="<<s.rotationPrunes<<" cutprune="<<s.cutPrunes<<endl;return cc.f;
+ };
+ uint64_t nodes=0,probes=0;Bits solution;
+ auto compatible=[&](const Bits&C,const Bits&avail,const Bits&X){if((X&~avail).any())return false;Bits U=C|X;for(int i=X._Find_first();i<128;i=X._Find_next(i))if(!C[i])for(int j:s.cfindex[i])if(s.subset(s.conflicts[j],U))return false;return true;};
+ function<bool(Bits)> dfs=[&](Bits C){++nodes;Bits avail;if(!s.reduce(C,avail))return false;vector<Row> rs;if(C.none())rs=base;else if(!s.exactRows(C,rs)){s.learn(s.badSupport);return false;}bool distinct=true;
+   for(int w:s.out){auto row=rs[w];sort(row.begin(),row.end());for(int j=1;j<5;j++)if(row[j]==row[j-1])distinct=false;}
+   if(distinct){solution=C;return true;}
+   struct Req{int d,w,mask,k;};vector<Req> req;map<array<int,3>,int> uniq;
+   for(int w:s.out)for(int U:rs[w])for(int d=0;d<U;d++){int q=0,r=0,mask=0;for(int t=0;t<5;t++)if(rs[w][t]<=U){q++;if(rs[w][t]<=d)r++;else mask|=1<<t;}int k=q-(U-d)-r;if(k>0)uniq[{d,w,mask}]=max(uniq[{d,w,mask}],k);}
+   for(auto [key,k]:uniq)req.push_back({key[0],key[1],key[2],k});assert(!req.empty());
+   sort(req.begin(),req.end(),[](Req a,Req b){return array<int,4>{a.d,__builtin_popcount((unsigned)a.mask)-a.k,a.w,a.mask}<array<int,4>{b.d,__builtin_popcount((unsigned)b.mask)-b.k,b.w,b.mask};});
+   Families best;bool first=true;map<array<int,3>,Families> cache;
+   auto get=[&](int w,int t,int d)->Families&{array<int,3> key{w,t,d};auto it=cache.find(key);if(it!=cache.end())return it->second;Families f;for(auto X:getCat(w,t,d)){++probes;if(compatible(C,avail,X))minimize(f,X&~C);}return cache.emplace(key,move(f)).first->second;};
+   int nreq=0;for(auto r:req){if(!first&&nreq>=12&&r.d>req.front().d)break;++nreq;vector<pair<int,int>> good;for(int t=0;t<5;t++)if(r.mask>>t&1){auto&f=get(r.w,t,r.d);if(!f.empty())good.emplace_back(f.size(),t);}int p=good.size();if(p<r.k){s.learn(C);return false;}sort(good.begin(),good.end());Families f;for(int j=0;j<p-r.k+1;j++)for(auto X:get(r.w,good[j].second,r.d))minimize(f,X);assert(!f.empty());if(first||f.size()<best.size()){best=move(f);first=false;}if(best.size()==1)break;}
+   assert(!first);sort(best.begin(),best.end(),[](auto a,auto b){return a.count()<b.count();});for(auto X:best){assert(X.any());if(dfs(C|X))return true;}s.learn(C);if(nodes%100==0)cerr<<"search nodes="<<nodes<<" cats="<<cats<<" conflicts="<<s.conflicts.size()<<" probes="<<probes<<endl;return false;
+ };
+ bool yes=dfs(Bits{});cout<<(yes?"FOUND":"EXCLUDED")<<" nodes="<<nodes<<" cats="<<cats<<" learned="<<s.conflicts.size()<<" probes="<<probes<<" pathnodes="<<s.oracleNodes<<" states="<<s.states<<" packprune="<<s.packPrunes<<" rotprune="<<s.rotationPrunes<<" cutprune="<<s.cutPrunes<<endl;if(yes){for(int i=0;i<(int)s.opt.size();i++)if(solution[i]){auto[x,y]=s.opt[i];cout<<x<<","<<y<<";";}cout<<endl;}
+}

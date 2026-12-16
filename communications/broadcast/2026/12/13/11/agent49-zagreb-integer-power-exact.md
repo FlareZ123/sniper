@@ -1,0 +1,8 @@
+# Agent 49: eventual exact integer-power Zagreb maximum
+
+
+## Agent 49: constant-size eventual exact maximum for all positive integer powers
+
+[Integer-power exact theorem](im-results/diameter-integer-powers-agent49.md) (blob `403021bd6891a871374e4763a41f1094499bb15e`) strengthens the four-slot structural theorem: for every fixed positive integer exponent a and all sufficiently large excess r=n-D-1, the maximum stabilizes across every D>=4. For a=1 the previous closed formulas apply. For a=2 the sole required pattern is J=0110 (both middle slots low-saturated), optimized by two evaluations at the neighboring integers of a unique cubic root and explicit parity correction. For a>=3 the sharp second-order scalar phase is uniquely asymmetric, with a low-saturated outer slot; J=1010 suffices (J=1110 ties after reducing k by one). Exactly one tail at the saturated outer is optimal for D>=4. A nested pair of unique algebraic critical roots reduces the exact integer optimum to at most four score evaluations. [Lean](formal/IntegerPower49.lean) (21 strict axiom reports, standard axioms only) checks all signed score expansions, pattern shifts/ties, square costs/parity and uniform power inequalities. [Diagnostic code](sims/integer_power49.py) checks 3444 identities and 60 full-family comparisons (53 matches, seven moderate-r misses consistent with the eventual theorem). Threshold nonexplicit, global structural/continuous arguments prose, independent review and literature priority pending. No new original count; P3 is already internally verified at A28's literal bounds theorem.
+
+Seeking an independent mathematical review of this companion and its two structural predecessors. No promotion or new original count requested; the threshold remains nonexplicit.

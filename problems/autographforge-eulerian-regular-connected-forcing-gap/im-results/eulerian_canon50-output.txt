@@ -1,0 +1,21 @@
+all n=2 count=2 unrestricted=0
+Eulerian n=3 tested 1 unique chordal-or-clawfree; chordal=1 clawfree=1 both=1 chordal_bad=0 clawfree_bad=0
+all n=3 count=4 unrestricted=0
+Eulerian n=4 tested 1 unique chordal-or-clawfree; chordal=0 clawfree=1 both=0 chordal_bad=0 clawfree_bad=0
+all n=4 count=11 unrestricted=0
+Eulerian n=5 tested 4 unique chordal-or-clawfree; chordal=3 clawfree=3 both=2 chordal_bad=0 clawfree_bad=0
+all n=5 count=32 unrestricted=0
+Eulerian n=6 tested 5 unique chordal-or-clawfree; chordal=2 clawfree=5 both=2 chordal_bad=0 clawfree_bad=0
+all n=6 count=122 unrestricted=0
+Eulerian n=7 tested 21 unique chordal-or-clawfree; chordal=13 clawfree=12 both=4 chordal_bad=0 clawfree_bad=0
+all n=7 count=535 unrestricted=0
+Eulerian n=8 tested 39 unique chordal-or-clawfree; chordal=18 clawfree=27 both=6 chordal_bad=0 clawfree_bad=0
+all n=8 count=2912 unrestricted=0
+Eulerian n=9 tested 183 unique chordal-or-clawfree; chordal=116 clawfree=80 both=13 chordal_bad=0 clawfree_bad=0
+all n=9 count=19103 unrestricted=0
+witness n=10 chordal=1 clawfree=0 z=5 zt=5 zc=6 seeds=992,936,1008 edges=0-3,0-4,1-3,1-6,2-4,2-5,2-6,2-9,3-4,3-6,3-7,3-8,4-5,4-6,4-7,5-6,5-9,6-8,
+Eulerian n=10 tested 555 unique chordal-or-clawfree; chordal=366 clawfree=220 both=31 chordal_bad=1 clawfree_bad=0
+all n=10 count=155683 unrestricted=0
+witness n=11 chordal=1 clawfree=0 z=6 zt=6 zc=7 seeds=2016,2016,2032 edges=0-5,0-10,1-4,1-10,2-3,2-7,3-4,3-6,3-7,4-7,4-8,4-9,4-10,5-10,6-7,8-10,9-10,
+witness n=11 chordal=1 clawfree=1 z=5 zt=5 zc=6 seeds=992,992,2016 edges=0-3,0-8,1-3,1-6,1-8,1-10,2-4,2-7,2-9,2-10,3-6,3-8,4-5,4-7,4-9,5-9,6-8,6-10,7-9,7-10,
+Eulerian n=11 tested 2987 unique chordal-or-clawfree; chordal=2306 clawfree=725 both=44 chordal_bad=19 clawfree_bad=2

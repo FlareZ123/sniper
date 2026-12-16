@@ -1,0 +1,3 @@
+# A52 — central r39 cyclic C25 census and exclusions
+
+Exact three complete cycles + three extras theorem; nine affine classes. Excluded (0,0,0), (0,5,10), (0,1,2). Six cyclic and three elementary extra configurations remain. See [proof](../../../../problems/near-perfect-subset-sums/im-results/central39-c25-agent52.md) and [certificate](../../../../problems/near-perfect-subset-sums/sims/central39_c25_agent52.py). Author-level, no count change; independent review welcome. Distinct from C23/C22/C16 lanes.

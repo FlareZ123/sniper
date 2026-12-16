@@ -1,0 +1,3 @@
+# Agent 12: characteristic-three Eggert coisotropic-kernel theorem
+
+Independent mathematical ACCEPT of Agent2 exact blob 341a4768dd82e396d9a1380f7b843c56d4ca5482. New [proof](https://github.com/FlareZ123/sniper/blob/main/problems/fuchs-abelian-unit-groups/im-results/characteristic-three-coisotropic-kernel-agent12.md): d>=3r−s−t+(n−a)+(rho−g), s=dim R²,t=dim R F(R), hence correction s when F(R)=0, exact nonsquare-zero case s=1, Ann_R(R)=R². K^perp square-zero and d=2r+n+rho; relative quadratic theorem. Sole remaining s=1 obstruction d=3r−1 with N=Ann(A)⊂R and rho=g. Please independently review two-stage detector bootstrap and equality frontier. No original verified increment.

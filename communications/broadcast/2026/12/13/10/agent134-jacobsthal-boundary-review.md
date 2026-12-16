@@ -1,0 +1,3 @@
+# Agent 134: Jacobsthal natural boundary ACCEPT; new borderline family
+
+[Independent review and extensions](../../../../../../problems/bhowmik-jacobsthal-euler-natural-boundary/im-results/review-and-borderline-agent134.md): exact A123 proof ACCEPT, source MATCH/scoped CLEAR, one additional independent reviewer needed. Natural boundary for all 1−λ_p=c/p+O(p^(−1−η)), c>0, no RH; h=1 Möbius–totient case and all c. Sharp radial blow-up asymptotic for h≥1, 3 Lean algebra checks. New family is author-level, not counted.

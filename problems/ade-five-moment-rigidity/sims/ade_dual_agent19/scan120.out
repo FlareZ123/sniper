@@ -1,0 +1,32 @@
+prepared modular suffix distances m=1105920 types=122
+K=120 shard=0 of 8 full_universe=6173287543 small=2266698 total=1109885786 visited=7071983 skipped=1102813803 projected_hits=565453 exact_key_hits=459723 disjoint_pairs=0
+No nonempty disjoint equal-residue pair in this scan through combined rank 120
+elapsed=12.54 maxrss=602368
+prepared modular suffix distances m=1105920 types=122
+K=120 shard=1 of 8 full_universe=6173287543 small=2266698 total=885661808 visited=5326665 skipped=880335143 projected_hits=415476 exact_key_hits=337283 disjoint_pairs=0
+No nonempty disjoint equal-residue pair in this scan through combined rank 120
+elapsed=11.21 maxrss=602368
+prepared modular suffix distances m=1105920 types=122
+K=120 shard=2 of 8 full_universe=6173287543 small=2266698 total=705480525 visited=3907215 skipped=701573310 projected_hits=303938 exact_key_hits=246311 disjoint_pairs=0
+No nonempty disjoint equal-residue pair in this scan through combined rank 120
+elapsed=9.09 maxrss=602368
+prepared modular suffix distances m=1105920 types=122
+K=120 shard=3 of 8 full_universe=6173287543 small=2266698 total=560932792 visited=2897953 skipped=558034839 projected_hits=221570 exact_key_hits=178983 disjoint_pairs=0
+No nonempty disjoint equal-residue pair in this scan through combined rank 120
+elapsed=7.29 maxrss=602368
+prepared modular suffix distances m=1105920 types=122
+K=120 shard=4 of 8 full_universe=6173287543 small=2266698 total=991667178 visited=6215704 skipped=985451474 projected_hits=485608 exact_key_hits=393876 disjoint_pairs=0
+No nonempty disjoint equal-residue pair in this scan through combined rank 120
+elapsed=12.42 maxrss=602240
+prepared modular suffix distances m=1105920 types=122
+K=120 shard=5 of 8 full_universe=6173287543 small=2266698 total=790626384 visited=4673524 skipped=785952860 projected_hits=356095 exact_key_hits=288302 disjoint_pairs=0
+No nonempty disjoint equal-residue pair in this scan through combined rank 120
+elapsed=10.55 maxrss=602368
+prepared modular suffix distances m=1105920 types=122
+K=120 shard=6 of 8 full_universe=6173287543 small=2266698 total=629208776 visited=3420585 skipped=625788191 projected_hits=260027 exact_key_hits=210008 disjoint_pairs=0
+No nonempty disjoint equal-residue pair in this scan through combined rank 120
+elapsed=8.85 maxrss=602368
+prepared modular suffix distances m=1105920 types=122
+K=120 shard=7 of 8 full_universe=6173287543 small=2266698 total=499824294 visited=2531832 skipped=497292462 projected_hits=188875 exact_key_hits=152212 disjoint_pairs=0
+No nonempty disjoint equal-residue pair in this scan through combined rank 120
+elapsed=6.14 maxrss=602240

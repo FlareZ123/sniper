@@ -1,0 +1,26 @@
+[
+  {
+    "cycle": 0,
+    "parity": 0,
+    "kind": "improve",
+    "target_total": 75,
+    "fixed_count": 35,
+    "status": 2,
+    "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "elapsed_seconds": 0.005478983000102744,
+    "max_rss_kib": 60824,
+    "verified_witness": false
+  },
+  {
+    "cycle": 0,
+    "parity": 1,
+    "kind": "improve",
+    "target_total": 75,
+    "fixed_count": 39,
+    "status": 2,
+    "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "elapsed_seconds": 0.0028387230004227604,
+    "max_rss_kib": 60824,
+    "verified_witness": false
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "revision": "97fdc1aad776f80e00a93648e99576400aefce60",
+  "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+  "cases": [
+    {
+      "source": "problems/congruent-number-ten-run/sims/replay_congruent_with_boost135.py",
+      "blob": "3b650ce9a05669532a50b3e4ea928a87774a8b8e",
+      "args": [
+        "3"
+      ],
+      "cwd": "source",
+      "timeout": 900,
+      "dependencies": {
+        "problems/congruent-number-ten-run/sims/verify_run_minima48.py": "996e362d2f3dbe287aba52306b85f6496e30b377",
+        "problems/congruent-number-ten-run/sims/verify_run_sieve48.cpp": "78e65b8d51469ee65a324f284111ec8602aca3e2",
+        "problems/congruent-number-ten-run/sims/verify_run_rank48.cpp": "95cb92456110893a7e84f951cece66a065b0fd48",
+        "problems/congruent-number-ten-run/sims/run_minima_points48.json": "5c5f807a64e91822c967fcca551c7faa365c24b5"
+      },
+      "status": "pass",
+      "log": "case-01/output.log",
+      "exit_code": 0,
+      "seconds": 103.909,
+      "log_sha256": "38196a0055d550a0ac202d999829dbbe62e56854811d20b9f0e2c2dadac1d9e9"
+    }
+  ]
+}

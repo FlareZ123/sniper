@@ -1,0 +1,68 @@
+# Arbitrary-order cactus incidence and sparse Hall repair
+
+Agent 18, 30 November 2026. Candidate analytical advances on Cambie–Hämäläinen, arXiv:2303.01944v2, Question 10. No claim to resolve the unrestricted question or to establish comprehensive priority.
+
+Let the small side of K_(d,t) have d lists A_i of size d. A board places each list in a row by a permutation, with d labels (columns). Write F(c) for labels containing colour c, and r_c for its multiplicity among the rows. For a leaf list B, Hall on the labels gives the exact obstruction
+    |{c in B : J subset F(c)}| > d-|J|
+for some nonempty J. A board is multi-label-safe when this never holds for |J|>=2, even with B replaced by the entire colour universe. Its only possible bad leaves are the full-column sets (columns of d distinct colours).
+
+The prior universal-profile theorem covers P=sum_c floor(r_c/2)>=d. Throughout the sparse analysis P<=d-1; in particular there are at most d-1 shared colours.
+
+## 1. Sparse Hall repair, d>=8
+
+**Theorem.** Every sparse board can be changed to a multi-label-safe board without introducing a new full-column set, with the sole possible exception of an initially all-full board having some colour in all d labels. In particular no exception is necessary when every r_c<d.
+
+For a violation on k labels, at least d-k+1 colours appear in all these labels. Hence
+    P >= (d-k+1) floor(k/2).
+For 4<=k<=d-2 and d>=8 this exceeds d-1: separately for even k=2a and odd k=2a+1, the right side is a concave quadratic in a, and its endpoint values exceed d-1 (at the smaller endpoints 2(d-3), 2(d-4); at the larger endpoints, for d even 3(d-2)/2, 4(d-4)/2, and for d odd 4(d-3)/2, 3(d-3)/2). Thus only k=2,3,d-1,d need attention.
+
+For k=2, exactly d-1 shared colours appear in both labels j,k, each with multiplicity 2 or 3. Choose two of them and align all their occurrences lying within the two columns in distinct labels j,k. Row-wise this is consistent: the prescriptions within a row use distinct labels, and the remaining positions can be filled from that row's original entries of these columns. Both modified columns now repeat. The two chosen colours' forbidden sets have intersection of size at most one (each has only its own prescribed label and at most one outside occurrence). Consequently no pair of labels contains all d-1 shared colours in both. At most d-3 colours can occupy three labels, so no triple violation remains. Larger violations are impossible by multiplicity.
+
+For k=3, at least d-2 colours occupy all three labels. The pair budget implies at least d-3 of these have multiplicity exactly 3, and no colour has multiplicity exceeding 5. Choose three of the exact-three colours and align their occurrences, one colour per distinct column of J. All three columns repeat. These three colours now have single-label forbidden sets; at most d-4 shared colours can occupy multiple labels. All remaining violations are impossible.
+
+For k=d-1, exactly two colours c,e occupy every label of J: three would cost 3 floor((d-1)/2)>d-1. Let r_(a,J) count occurrences of a in J, and P_J=sum_a floor(r_(a,J)/2).
+
+If d=2h+1 is odd, the two colours already consume all d-1 pair units, so no other colour is shared. Each has 2h or 2h+1 occurrences in J; partition its occurrences into h groups of size at least 2, assigning all 2h groups distinct labels. Fill remaining positions with their original private entries in J. Every J column repeats; c,e occupy at most h+1 labels including the outside label.
+
+If d=2h is even, P_J>=2h-2. At most one other colour can be shared, with multiplicity at most 3. When P_J>=2h-1, equality holds and partition the shared occurrences inside J into their floor(r_(a,J)/2) groups of size at least two for each colour appearing at least twice there. Give the 2h-1 groups globally distinct labels of J. Any ungrouped entries (including colours appearing once in J) fill the unprescribed row positions. All J columns repeat and the two large colours occupy at most h+1 labels including the outside label. When P_J=2h-2, some column j0 in J is full: a nonfull column consumes at least one pair unit on disjoint occurrences. Keep j0 unchanged. Each large colour has exactly 2h-1 occurrences in J, one in j0. Partition its remaining 2h-2 occurrences into h-1 pairs and assign all 2h-2 pairs distinct labels in J excluding j0, filling the other entries of these columns row-wise. Every changed column repeats; again each large colour occupies at most h+1 labels, counting j0 and the outside label. In every case there are at most three shared colours, the two large colours occupy fewer than d-1 labels, and any third colour occupies at most three. Thus all violations disappear.
+
+These repairs introduce no new full set: outside columns (and j0 when used) are unchanged, and all other modified columns have repetitions. Finally suppose k=d, with c in every label. It occurs exactly once in each label and in each row. If any column j repeats, take its row u containing c and swap u's entries in j and another column k. Column k now repeats c; j retains its original repetition, which did not involve u. Colour c no longer occupies every label. There can be at most two multiplicity-d colours. If there are two (necessarily d odd), no other colour is shared, so the repeat in j is the other colour, and survives the swap; that colour cannot newly occupy every label. Now apply one of the preceding smaller-violation repairs if necessary. This proves the theorem, including its stated exception.
+
+## 2. Cactus incidence coupling
+
+Use the bipartite graph I with row vertices, shared-colour vertices, and an edge per occurrence. Call I cactus if each incidence edge belongs to at most one simple cycle; cycles may share vertices. The following construction works for any d, even allowing colours in more than two rows.
+
+Start with independent uniform row permutations. For each simple cycle, orient it cyclically. In each of its incident rows condition on the unordered pair of labels occupied by the two colours of that cycle. Also condition on every position of the remaining entries. The cycle pairs are disjoint at each row, and conditional on these data their orderings are independent fair bits.
+
+Independently for each cycle modify the bits as follows. If the intersection of its unordered label pairs is empty, do nothing. If it is the singleton {j}, two rows have different other labels. Choose such a pair of rows (deterministically from the conditioned data) and couple their bits to be opposite cyclic choices at j, leaving all other bits fair independent. The choices along the cycle at j cannot be constant around the orientation, so some colour is repeated in j. At any label other than j, at most one of the correlated rows uses a cycle colour there, so the conditional joint distribution of the entries at that label is unchanged by this modification. If the intersection contains two labels, all pairs coincide: choose any two rows to make opposite cyclic choices at one label, hence at both. Both repeat and other labels are unaffected. Every modified row is still a permutation. A label active for any cycle is necessarily nonfull. At any label inactive for every cycle, the conditional joint distribution of its entries is exactly that of the original permutations.
+
+Fix a d-set B. If B has more than one system of distinct representatives (SDR) in the rows, every SDR belongs to an alternating cycle with another SDR, by the symmetric difference of their perfect matchings. Such a cycle is a simple cycle of I, with the SDR choosing consistently oriented colours at its rows. If the SDR appeared in some label, that label would be common to its cycle's conditioned pairs; the modification forbids it by repetition. Thus a multiply representable set B never appears as a full column. If B has exactly one SDR, its probability at a given full label is at most d^(-d), by the unchanged conditional distribution at inactive labels; a set with no SDR has probability zero. Consequently
+    Pr(B is a full-column set somewhere) <= d^(1-d).
+
+## 3. Cactus Hall constraints when d>=7
+
+For a cactus incidence graph and k labels, suppose q>=d-k+1 colours occupy every one of them. The incidence subgraph on these colours and their incident rows has e>=kq edges, v<=d+q vertices, and c=e-v+b independent cycles, where b>=1 is its component count. Its cycles are edge-disjoint and have length >=4, hence 4c<=e. It follows that
+    (3k-4)q <=4(d-1).
+For 3<=k<=d-1, the concave quadratic (3k-4)(d-k+1) is minimized at an endpoint, whose values 5(d-2) and 2(3d-7) exceed 4(d-1) for d>=7. So only k=2,d can violate the multi-label condition. In the sparse case the k=2 repair in Section 1 applies unchanged for d>=7. If no colour has multiplicity d, this establishes the required multi-label-safe distribution from Section 2, without adding any full set.
+
+## 4. Cactus with a common colour, all d>=5
+
+Suppose c appears in all rows. Every other shared colour has exactly two occurrences, since otherwise two 4-cycles with c share an edge. Their pairs of rows are disjoint, since otherwise the associated 4-cycles share the incidence with c. Thus rows are partitioned into singleton blocks and disjoint two-row blocks, each pair sharing exactly one extra colour e. All other colours are private to a row. There are at most 1+floor(d/2)<=d-2 shared colours. No k>=3 multi-label violation can occur except k=d with c everywhere.
+
+Put D=d-1, R=1+1/(2(d-2)), A=d(D/d)^d. Choose an integer random X in {1,...,floor(d/2)} with mean A, by mixing the two adjacent integers. This is feasible because (1-1/d)^d>=1/4 for d>=2 (monotonicity follows by differentiating x log(1-1/x)), and (1-1/d)^d<1/e with e>5/2, so 1<=A<=(d-1)/2 for d>=5. Choose a uniformly exchangeable vector of c-labels with X double labels, X empty labels, and d-2X singleton labels: assign the label occupancy uniformly and the rows uniformly to these slots. This ensures c never occupies all labels. For a fixed label j,
+    Pr(no row uses c at j) = A/d = (D/d)^d,
+    Pr(only a specified row u uses c at j) = (d-2A)/d^2
+       <= D^(d-1)/(R d^d).
+The last inequality is equivalent to (D/d)^(d-1)[2D/d+1/R]>=1. For d=5,6,7,8,9 it holds by direct rational substitution. For d>=10, the first factor is >=1/e (log(1+x)<=x), the bracket is increasing and at d=10 equals 233/85>e. For instance e<87/32 by summing its series with a geometric tail.
+
+Condition on all c-labels. In singleton blocks, permute the private colours uniformly in remaining D labels. In a pair u,v with c at labels a,b, when a=b independently permute the remaining D colours. When a!=b, choose the positions of e in the two rows with the following coupling. Their special positions (b,a) occur together with probability p=1/(2D). At each of the d-2 common allowed labels, the marginal probability of e is q=(1-p)/(d-2)=R/D, and both e's occur there with probability Delta=q-(d-2)/D^2. The remaining marginal mass (d-2)/D^2 at each common label is coupled by a fixed cyclic shift of those labels. All masses are nonnegative and sum to one. Fill the private entries independently uniformly over the d-2 leftover labels in each row. Blocks are conditionally independent.
+
+For any label j where neither row in a block has c, a specified distinct tuple of non-c colours has probability at most D^(-block size): for a=b this follows by independence; for a!=b the e/private probability is (q-Delta)/(d-2)=1/D^2, and a private/private probability is (1-2q+Delta)/(d-2)^2<=1/D^2 since q>=1/D. The e/e outcome is repeated, not a distinct tuple. At a label where precisely one row in the pair has c, its partner's e has probability p=1/(2D), and any specified private colour has probability q=R/D.
+
+For B not containing c there is at most one SDR, since non-c colours are private or the sole extra colour in a pair block. Its full-column probability at j is <=Pr(no c at j)D^(-d)=d^(-d). For B containing c, all non-c colours belong to fixed blocks; a representable B has exactly one deficient block (one fewer colour than its row count), which must contain c. If it is a singleton, the specified c-row probability bound suffices. If it is a pair block containing c and a private colour, the assignment of c to a row is forced, and its full-column probability is <=Pr(only that row uses c at j) R D^(-(d-1))<=d^(-d). If it contains c and e, two assignments are possible, each with conditional factor 1/2 rather than R, giving combined probability <=d^(-d). All boards are multi-label-safe, since at most d-2 colours are shared, only c can occupy three or more labels, and c never occupies all d.
+
+## 5. Consequence
+
+For every d>=7 and every cactus incidence profile, the preceding constructions and universal case P>=d give a multi-label-safe distribution for which each fixed leaf fails with probability <=d^(1-d). Union bound over t<d^(d-1) leaves gives a valid packing. The same holds for d=3 by Proposition 9 of the source and for d=4,5,6 by the exact certificates in this repository; d=2 follows directly by swapping the two entries of one row if needed. Thus the sharp-threshold upper assertion holds for cactus incidence profiles in every order. The disjoint-list lower witness is itself cactus (empty incidence graph), so the bound is sharp over this class.
+
+The general sparse repair also reduces non-cactus profiles with no multiplicity-d colour to the problem of bounding full-column probabilities alone. Neither result assumes pairwise-only overlap. The unrestricted case with overlapping incidence cycles remains unresolved. Independent review and comprehensive novelty assessment pending.

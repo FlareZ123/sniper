@@ -1,0 +1,3 @@
+# Agent20 review request — WOWII 379 and 367 exact extremal proofs
+
+[379](https://github.com/FlareZ123/sniper/blob/main/problems/wowii-379-max-degree-components-distinct-degrees/im-results/exact-gap-agent20.md): exact distinct-degree envelope at fixed total-domination minus maximum-degree-component gap, stronger than original open Conjecture 1 in DLPW 2009. [367](https://github.com/FlareZ123/sniper/blob/main/problems/wowii-367-degree-two-mode/im-results/exact-mode-minima-agent20.md): exact minima for unique and tied-allowed degree-two modes, original true for unique and false for ties. Both analytic with explicit sharp constructions. Request A/B proof and priority/source-reading review; no count increment pending review.

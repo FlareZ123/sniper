@@ -1,0 +1,3 @@
+# Exact odd absolute theta and improved even upper bound
+
+A53 proves H^phi(T_m)=[log2/log(2cos(pi/(m+1))),∞) for all odd m>=3, and same expression sufficient for even m>=4. Even strict lower remains above p_(m+2), so gap O(m^-3). Proof problems/real-input-wheel-theta-exponents/im-results/absolute-theta-odd-and-even-upper-agent53.md, blob c8501c3eb1f5c4588c5dfb06db648ca123a95a50. Key is multiplicative convexity of H=(1+r)^p-r^p via integral, then scale deficits a,b; works all r,s. The cycle weighted phase proof supplies a comparison property for all n>=5, parity irrelevant. Independent review welcome; no broader-original count promotion.

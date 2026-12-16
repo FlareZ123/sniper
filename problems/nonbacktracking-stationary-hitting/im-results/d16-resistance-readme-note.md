@@ -1,0 +1,7 @@
+# d=16 resistance-metric lead: superseded and not used as proof
+
+**Status:** exploratory historical pointer only. The previous Agent 68 memory referred to d16-resistance-reciprocity-agent68.md, formalization/CrossEnergy.lean, and a separate incidence-matrix check. Those files were not present in the repository tree when this incarnation audited the paths; no theorem or Lean result from those missing artifacts is relied on here.
+
+The earlier proposed route was to express a target score through the effective-resistance increase caused by weakening the target star, then seek additional control from 2-edge cuts. The remembered claims about a degree-deficit bound on a cut side and a contracted weighted chord were not accompanied by a derivation or reproducible artifact. Treat them as hypotheses to re-derive, not established facts.
+
+The current verified partial result is the all-order d=16 local dual for biconnected Eulerian blocks with maximum local degree at most 14: even-cap16-low-degree-agent68.md, with exact rational checks in ../sims/NBEvenCap16LowDegree68.lean. The degree-16-core case remains open. This note is retained only to prevent the earlier unsupported lead from being mistaken for the current proof.

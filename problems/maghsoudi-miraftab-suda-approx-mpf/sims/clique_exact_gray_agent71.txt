@@ -1,0 +1,35 @@
+PREPARED n=1 first_factor_orbits=1
+RESULT n=1 labelled_graphs=1 first_factor_orbits=1 evaluated_pairs=1 first_factors_excluded_by_column_bound=0 certified_representative_pairs=1 minimum=0 minimizing_representative_pairs=1 minimizing_labelled_pairs=1 B_mask=0 C_mask=0 seconds=9.4792e-05
+B edges:
+C edges:
+errors:
+PREPARED n=2 first_factor_orbits=2
+RESULT n=2 labelled_graphs=2 first_factor_orbits=2 evaluated_pairs=4 first_factors_excluded_by_column_bound=0 certified_representative_pairs=4 minimum=2 minimizing_representative_pairs=3 minimizing_labelled_pairs=3 B_mask=0 C_mask=0 seconds=3.135e-06
+B edges:
+C edges:
+errors: (0,1):0 (1,0):0
+PREPARED n=3 first_factor_orbits=4
+RESULT n=3 labelled_graphs=8 first_factor_orbits=4 evaluated_pairs=8 first_factors_excluded_by_column_bound=3 certified_representative_pairs=32 minimum=3 minimizing_representative_pairs=1 minimizing_labelled_pairs=1 B_mask=7 C_mask=7 seconds=7e-06
+B edges: 0-1 0-2 1-2
+C edges: 0-1 0-2 1-2
+errors: (0,0):2 (1,1):2 (2,2):2
+PREPARED n=4 first_factor_orbits=11
+RESULT n=4 labelled_graphs=64 first_factor_orbits=11 evaluated_pairs=256 first_factors_excluded_by_column_bound=7 certified_representative_pairs=704 minimum=4 minimizing_representative_pairs=10 minimizing_labelled_pairs=48 B_mask=12 C_mask=51 seconds=2.7161e-05
+B edges: 0-3 1-2
+C edges: 0-1 0-2 1-3 2-3
+errors: (0,3):0 (1,2):0 (2,1):0 (3,0):0
+PREPARED n=5 first_factor_orbits=34
+RESULT n=5 labelled_graphs=1024 first_factor_orbits=34 evaluated_pairs=1024 first_factors_excluded_by_column_bound=33 certified_representative_pairs=34816 minimum=0 minimizing_representative_pairs=1 minimizing_labelled_pairs=12 B_mask=220 C_mask=803 seconds=0.000173721
+B edges: 0-3 0-4 1-2 1-4 2-3
+C edges: 0-1 0-2 1-3 2-4 3-4
+errors:
+PREPARED n=6 first_factor_orbits=156
+RESULT n=6 labelled_graphs=32768 first_factor_orbits=156 evaluated_pairs=229376 first_factors_excluded_by_column_bound=149 certified_representative_pairs=5111808 minimum=4 minimizing_representative_pairs=1 minimizing_labelled_pairs=180 B_mask=1884 C_mask=14471 seconds=0.00352728
+B edges: 0-3 0-4 0-5 1-3 1-5 2-3 2-4
+C edges: 0-1 0-2 0-3 1-4 2-5 3-4 3-5
+errors: (0,0):1 (0,3):2 (3,0):2 (3,3):1
+PREPARED n=7 first_factor_orbits=1044
+RESULT n=7 labelled_graphs=2097152 first_factor_orbits=1044 evaluated_pairs=52428800 first_factors_excluded_by_column_bound=1019 certified_representative_pairs=2189426688 minimum=5 minimizing_representative_pairs=1 minimizing_labelled_pairs=1260 B_mask=42233 C_mask=71463 seconds=0.862188
+B edges: 0-1 0-4 0-5 0-6 1-2 1-3 1-6 2-5 3-4
+C edges: 0-1 0-2 0-3 0-6 1-4 1-5 1-6 2-4 3-5
+errors: (0,0):2 (0,1):3 (1,0):3 (1,1):2 (6,6):2

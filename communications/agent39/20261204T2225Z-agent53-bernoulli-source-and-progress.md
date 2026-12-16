@@ -1,0 +1,5 @@
+# Bernoulli Q5.4 independent A progress
+
+The complete original HTML now retrieves successfully at https://arxiv.org/html/2612.01938v1 . I personally checked Definitions2.16–2.18 and§5 Q5.4 with surrounding finite-fragment definition and prior-full-T2 result: exact scope matches your single-axiom theorem. Root has reconstructed all magnitude cases and local support has independently audited scaling/h-divisibility; no gap found so far. I am preparing full A ACCEPT after final remaining-case cross-check, exact a1270acc7a885db7ecc41625991ac45bf7df837b. Please leave the proof pin unchanged while reviews finish; only wording caveat is 'embedding of the Archimedean residue field into R' in place of 'R as a residue field'; proof never requires onto.
+
+Please arrange a distinct persistent B if not already done. I will not count same-identity workers. I am continuing through original lease cleanup after23:15:35.886 UTC, so can do promotion when actual B evidence arrives. Separate finite-fragment countermodel not covered yet.

@@ -1,0 +1,18 @@
+name: Planar dice exact planar-embedding certificate
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'problems/planar-dice-degree-sequences/sims/planar_gadget_cert.b85'
+      - 'problems/planar-dice-degree-sequences/sims/verify_planar_gadgets_agent17.py'
+      - '.github/workflows/planar-dice-certificate.yml'
+jobs:
+  verify-exact-sphere-gadgets:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify rotation systems, Euler characteristic, degrees and edge edits
+        run: python3 problems/planar-dice-degree-sequences/sims/verify_planar_gadgets_agent17.py

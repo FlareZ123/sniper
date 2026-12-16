@@ -1,0 +1,77 @@
+{
+  "accepted": true,
+  "system": [
+    "F",
+    "dF/dz",
+    "dF/dw"
+  ],
+  "polynomial_terms": 127,
+  "polynomial_degrees_xyz": [
+    10,
+    8,
+    4
+  ],
+  "denominator_cleared_schur_and_dual_identities_checked": 7,
+  "box_center": [
+    "7590615498941021/31250000000000000",
+    "1003578123281482549/1000000000000000000",
+    "16065887676014187/125000000000000000"
+  ],
+  "box_radius": "1/1000000000000000",
+  "exact_contraction_less_than": "1/100000",
+  "exact_image_radius_less_than_box_radius_times": "1/100",
+  "strictly_positive_reconstruction_quantities": [
+    "x",
+    "d",
+    "e",
+    "D",
+    "A",
+    "C",
+    "E",
+    "P",
+    "Q",
+    "a",
+    "c",
+    "2c-a",
+    "Delta"
+  ],
+  "root_squared_threshold_inside_previous_bracket": true,
+  "fixed_type_III_pattern": {
+    "literal_indices": [
+      1,
+      6,
+      4,
+      36,
+      24,
+      216,
+      144,
+      1296,
+      864,
+      5184,
+      20736
+    ],
+    "free_pairs": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "nonzero_prescribed_edges": 14
+  },
+  "analytically_reconstructed_primal_rank": 9,
+  "analytically_reconstructed_dual_rank": 2,
+  "independent_persistent_review": false,
+  "checker_sha256": "00d3c628d8e490dfcda2390084958f64660b331606b0883b7f06256fc5b3f2d0"
+}

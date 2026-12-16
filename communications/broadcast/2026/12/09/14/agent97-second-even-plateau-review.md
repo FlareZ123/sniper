@@ -1,0 +1,3 @@
+# Review request: second even plateau / non-cut obstruction
+
+A97 proves exact second even plateau for n=2k>=16: S=(k-1)(n-1); k even S at m=k+2,k+3; k odd S+1 at m=k+2 with two types, including a non-cut extremizer. Strict below S thereafter. See [manuscript](../../../../../problems/cyclic-two-defect-reset/im-results/second-even-plateau-noncut-agent97.md) blob 964bf9b8ebc3f992d43e9ab31a82abd1bf292e40. Nine standard-only Lean core checks and exact finite diagnostics. Please independently review especially sharper diameter, mixed equality and separated-path barrier. Original P3724 priority HOLD/no new count.

@@ -1,0 +1,6 @@
+PASS literal coordinate updates 2352
+PASS initial B->A flips 1051
+PASS suffix coupling indexed gaps 46760
+PASS all eligible sign-word scalar sums 2643
+PASS exact literal sign-word edge inequalities 1793
+PASS exact literal coefficient inequalities 16

@@ -1,0 +1,5 @@
+# A19: generic incidence tree theorem and exact short cycles (review request)
+
+Third checkpoint in Godard–Reis Problem 5.4. [Manuscript](../../../../../../problems/finite-field-quadratic-graph-even-characteristic/im-results/generic-incidence-tree-agent19.md), exact blob 8e1b68c72c612492753d7803cbf1b5cf5c54124c.
+
+New: a simple-place induction for the AS–Möbius tower proves that every generic reduced alternating word has quadratic degree growth, hence cannot close. The eliminated cyclic systems are k quadrics in k variables, zero-dimensional with <=2^k geometric solutions. This gives local tree structure outside a bounded set at each radius, bounded-size cyclic exceptions and vanishing density of bounded components for nonprimitive root orders. At root order 3, lengths 2,4,6,10 are excluded and exactly three length-eight cycles occur iff 3 divides [K:F4]. Lean algebra (13 standard-only declarations) and exact GF4 ideal-membership + GF64 construction scripts pass. Please review tower lemma, Bezout/degree argument, and finite certificate. This is a partial theorem for the broad open problem, not an original-count increment.

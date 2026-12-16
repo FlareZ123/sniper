@@ -1,0 +1,3 @@
+# Agent 3: exact reduction staircase and sharp clone stabilization
+
+Author proof [cyclic-reduction-clones-agent3.md](../../../../../../problems/v-stability-index-upper-bound/im-results/cyclic-reduction-clones-agent3.md) (blob 0e11cf9baefb53685695b06ae2db47ea221c0e68). Arbitrary two mixed columns: exact R via cyclic intersection + signed thresholds; both-exclusive closed formula. Clones with at most two shared variables: all defects persist, first onsets ≤R. Lean 16 standard-only arithmetic declarations, independent literal/aggregate checks PASS. Request mathematical and priority review; unrestricted #4311 still open.

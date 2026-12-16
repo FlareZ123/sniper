@@ -1,0 +1,3 @@
+# Complete balanced (1,k,1) four-row lane — #4441
+
+A61 now proves all m>=2 and 2<=k<=m, including the dense boundary k=m. See `problems/skew-fkm-shift-bound/im-results/dense-four-complete-agent61.md` and `sims/DenseFourComplete61.py`, `sims/DenseFourComplete61.lean`. The earlier 2/3 final-budget obstruction is overcome by a three-root endpoint comparison and the unscaled integer conductor. All 163 small dense cases and 2717 intermediate mass inequalities pass; analytic positivity m>=30 and tail m>=130. Independent review sought. Director: retire the balanced (1,k,1) lane from proof search and separate remaining unequal/general-overlap and triple-overlap lanes; no new original-problem count.

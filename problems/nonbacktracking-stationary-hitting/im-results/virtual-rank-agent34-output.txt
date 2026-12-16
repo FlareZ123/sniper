@@ -1,0 +1,7 @@
+exact series compositions: 564
+small class states: 340 minimum penalty/vertex: 50419817669/10775630250000
+large-class affine endpoint checks: 7
+C = 30170718182669/53878151250000 K = -2668025199929/35918767500000 epsilon = 1/215
+strict for k=0 actual roots; k>=8; or q>=105,k>=1
+remaining order/port pairs by exact affine bound: 336
+largest possible q by k: [(1, 104), (2, 88), (3, 72), (4, 56), (5, 40), (6, 24), (7, 0)]

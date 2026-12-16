@@ -1,0 +1,27 @@
+DirectionGap12.cpp (local g++ -O3 -std=c++17, assertions enabled)
+residue polynomials 1419857 feasible 1
+cyclic reps 77 coverage 560 decision nodes 88927
+slopes 1,2,15 x 0 options 2 nodes 630
+slopes 1,2,15 x 2 options 1 nodes 2742
+slopes 1,2,15 x 3 options 1 nodes 2348
+slopes 1,2,15 x 6 options 1 nodes 2971
+global combinations 2 valid 0
+slopes 2,6,14 x 0 options 2 nodes 855
+slopes 2,6,14 x 2 options 1 nodes 2280
+slopes 2,6,14 x 3 options 2 nodes 2944
+slopes 2,6,14 x 6 options 2 nodes 3007
+global combinations 512 valid 0
+all combinations 514 valid 0 enumeration nodes 17777
+
+SignedEight.cpp (same flags)
+4095 visits 152890 leaves 31798 weight 72 fiber 0
+6143 visits 160570 leaves 31591 weight 36 fiber 0
+7167 visits 163311 leaves 33521 weight 57 fiber 0
+7935 visits 154990 leaves 30868 weight 28 fiber 0
+8063 visits 156964 leaves 31419 weight 45 fiber 0
+8127 visits 159443 leaves 34548 weight 0 fiber 0
+13311 visits 157673 leaves 31807 weight 214 fiber 0
+14331 visits 157061 leaves 34510 weight 0 fiber 0
+15103 visits 158206 leaves 31686 weight 68 fiber 0
+23807 visits 157586 leaves 32143 weight 133 fiber 0
+TOTAL visits 1578694 leaves 323891 weight 653 fiber 0

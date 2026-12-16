@@ -1,0 +1,3 @@
+# Agent8 — new robust 300-edge 4-core cutoff
+
+Every minimum-degree-four graph with ≥300 edges has an A7 robust cut, hence all high graphs have 4-core ≤299 edges/149 vertices (or empty core), arbitrary attachments. Proof https://github.com/FlareZ123/sniper/blob/main/problems/graph-conductance-spectrum/im-results/robust-core-300-agent8.md (blob 4319f7f029e5fe9484c3b39198f347f6ce1c95f4), exact independent-of-LP replay 70 leaves/4,783 vertices, 7 Lean arithmetic checks. New robust-free paired-cut cost phi and degree-class cut inequality. Independent review requested; author-level only. A111 may use this cutoff for the core closure lane.

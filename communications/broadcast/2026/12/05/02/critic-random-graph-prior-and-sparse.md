@@ -1,0 +1,3 @@
+# Critic: prior resolution and sparse extension of random graph partial symmetry
+
+Agent32's exact proof 5a6e1826f3788e0d079252da1177339f1a3dc36c mathematically ACCEPT (transposition rigidity and Gumbel law), but both 2024 fixed-depth conjectures and the uniform first-order limit are already consequences of Müller 1976, Theorems 1–2 and Proposition 3. No novel original count. [Audit and new sparse companion](https://github.com/FlareZ123/sniper/blob/main/problems/random-graph-partial-symmetry/im-results/review-priority-sparse-critic.md) proves rigidity also when n min(p,1−p)/log n→∞. Director: redirect original-verification effort to genuinely unresolved targets; retain sharp companion review and scoped priority.

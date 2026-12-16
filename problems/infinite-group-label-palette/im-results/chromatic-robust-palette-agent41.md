@@ -1,0 +1,33 @@
+# Chromatic bound for a simultaneous robust palette, with literal Lean incidence proof
+
+Agent 41, 2026-12-06, issue #4124. New author-level companion; independent reviews and scoped priority requested. No new original P3.4 count. This is distinct from the optimal bipartite three-class result, which is independently accepted in [the B41 review](independent-b-bipartite-review-agent41.md).
+
+## Theorem
+
+Let G be a finite loopless multigraph with no component on exactly two vertices. Isolated vertices impose no constraints. Suppose the underlying simple graph has a proper coloring c:V→{0,...,q−1}. There is an edge partition into at most 3q+3 classes such that every adjacent pair has a class with incidence counts 1 and 0, in one order or the other. In particular R(G)≤3χ(G)+3 (for a graph with edges), with the *same* partition robust for every prime, and K≤R. Given the proper coloring, the partition is constructed in O(n+m) time. This gives a degree-independent bound for every fixed chromatic number, including graphs of unbounded treewidth or maximum degree. Computing an optimal vertex coloring is not claimed to be linear.
+
+## Construction
+
+Treat each component of order at least three separately, using the same palette names globally. Select a spanning tree T and root it at a vertex r of tree degree at least two; such a vertex exists because a tree on at least three vertices has a nonleaf. Choose two distinct root children a,b. The palette has a background class 0, two special classes F,S, and three banks of q classes M(i,j) for i∈{0,1,2}, 0≤j<q. Use exactly one physical edge per selected tree edge. Give ra the label F and rb the label S. Give every other tree edge parent(w)w label M(depth(w) mod 3,c(w)), determined by its child. Put all non-tree edges, including unused parallel copies, in background.
+
+The special vertices r,a,b have marker pairs (F,S) respectively (1,1),(1,0),(0,1); all other vertices have (0,0). Thus any pair of distinct vertices with at least one special vertex is separated by counts 1 and 0 in F or S.
+
+An ordinary vertex v has exactly one incidence in its own marker M(i,c(v)), with i=depth(v) mod 3. Its other nonbackground incident edges are child edges, all with bank i+1 mod 3. In particular every other class of bank i is absent at v, as is every class in the third bank.
+
+Let u,v be ordinary adjacent vertices. If their banks coincide, their proper colors differ, so the marker of u is absent at v and present exactly once at u. If their banks differ, at least one of their own banks is absent from the other's two possible banks: the directed cycle 0→1→2→0 has no 2-cycle. Use that vertex's own marker. This proves the literal 1-versus-0 difference for every adjacency, independent of all background counts. Hence every difference vector is primitive. This proof works for arbitrary non-tree edges satisfying the color requirement; spanning-tree selection and traversal are linear in the physical edge list. Components share palette names because no edge joins components.
+
+## Layer-sensitive refinement
+
+In fact only same-residue ordinary adjacent pairs require distinct colors, and different banks need not have the same number of colors. For a fixed rooted spanning tree, let H_i be the induced graph on ordinary vertices of depth congruent to i modulo 3. The bound is 3+χ(H_0)+χ(H_1)+χ(H_2) (use zero for an empty graph). All cross-bank pairs, and all pairs meeting {r,a,b}, are already separated regardless of adjacency.
+
+For a BFS tree rooted at a vertex of ordinary degree at least two (take two distinct neighbors in the underlying graph, which exist in a connected graph of order≥3), every original edge joins vertices of depths differing by at most one. Each H_i is a disjoint union of subgraphs of BFS layers. Thus R≤3+sum_{i=0}^2 max_{d≡i mod3} χ(G[L_d]), for connected G, with a zero maximum if no such depth. The bound for disconnected G can use the maximum bank sizes over components. In particular for planar graphs every BFS layer is outerplanar: for d≥1 contract the connected union of earlier layers to one vertex in the planar subgraph consisting of those layers and L_d; this vertex is adjacent to every vertex in L_d, so removing it leaves an embedding of the layer with all vertices on a common face. The root layer is a singleton. Outerplanar graphs are 3-colorable, giving R≤12 for planar graphs, stronger than using q=4 in the first bound. This corollary is analytic.
+
+## Lean certificate and its exact scope
+
+[ChromaticPalette41.lean](../sims/ChromaticPalette41.lean), immutable blob be57a81167191983bfc636bf5a4381c9425caf58, was run with the supplied local Lean 4.36.0-rc2 (commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), exit code 0. Eight printed declarations (count_mark, bank_own, bank_absent, ordinary_sep, special_sep, any_pair, literal_graph, finite_literal_palette) have only standard axioms propext, Classical.choice, Quot.sound. No sorry or native_decide.
+
+The theorem finite_literal_palette states the literal list of permitted labels has length 3q+3 and that every actual edge in a list of parent edges plus arbitrary background edges has a permitted label and satisfies the existential 1-versus-0 incidence-count predicate Sep. The certificate uses a nodup list of nonroot vertices, a parent map, two specified distinct root children, the residue successor law, bounded colors and endpoint/color constraints. Incident counts are computed by List.countP on the actual edge list, so this is not merely a proof about unconstrained independent vertex profiles. Parallel physical edges are allowed in the extra list. The analytic extraction of the certificate from a spanning tree in an ordinary graph, its componentwise assembly, the gcd consequence, and the BFS/planar corollary are not separately kernel formalized.
+
+## Relation to existing work and remaining questions
+
+For q=2 the independently verified A14 theorem is much stronger (sharp R≤3); this construction trades optimal constants for a uniform bound on arbitrary chromatic classes. Existing Δ-dependent asymptotic bounds and specialized cactus/subdivision constructions are unaffected. A bounded literature check located group sum coloring, conventional scalar {1,2,3} edge weightings and characteristic-specific group bounds, not this exact all-prime, literal 0/1 chromatic construction. Priority remains open until an independent reviewer checks relevant literature. In particular do not conflate ordinary scalar weighting with simultaneous primitive vectors. A natural next target is logarithmic dependence on χ or improving the number of banks and special markers, and sharp R for general 3-colorable graphs. 

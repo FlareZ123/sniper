@@ -1,0 +1,49 @@
+SymPy 1.14.0
+PATTERN 2x4  0 leaves=30 candidates=8 exact_cores=8
+PATTERN 2x4  1 leaves=1 candidates=0 exact_cores=0
+PATTERN 2x4  2 leaves=1 candidates=0 exact_cores=0
+PATTERN 2x4  3 leaves=1 candidates=0 exact_cores=0
+PATTERN 2x4  4 leaves=0 candidates=0 exact_cores=0
+PATTERN 2x4  5 leaves=0 candidates=0 exact_cores=0
+PATTERN 2x4  6 leaves=1 candidates=0 exact_cores=0
+PATTERN 2x4  7 leaves=14 candidates=7 exact_cores=7
+PATTERN 2x4  8 leaves=3 candidates=1 exact_cores=1
+PATTERN 2x4  9 leaves=1 candidates=0 exact_cores=0
+PATTERN 2x4 10 leaves=3 candidates=1 exact_cores=1
+PATTERN 2x4 11 leaves=14 candidates=7 exact_cores=7
+PATTERN 2x4 12 leaves=0 candidates=0 exact_cores=0
+PATTERN 2x4 13 leaves=0 candidates=0 exact_cores=0
+PASS 2x4: 14 collision patterns; 24 exact algebraic tuples; all cores independently UNSAT; leaf counts {'no integral positive': 22, 'integral positive': 28, 'no integral primitive': 13, 'boundary only': 6}
+SymPy 1.14.0
+PATTERN 3x3  0 leaves=8 candidates=6 exact_cores=6
+PATTERN 3x3  1 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3  2 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3  3 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3  4 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3  5 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3  6 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3  7 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3  8 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3  9 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3 10 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3 11 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3 12 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3 13 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3 14 leaves=2 candidates=1 exact_cores=1
+PATTERN 3x3 15 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3 16 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3 17 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3 18 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3 19 leaves=2 candidates=1 exact_cores=1
+PATTERN 3x3 20 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3 21 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3 22 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3 23 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3 24 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3 25 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3 26 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3 27 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3 28 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3 29 leaves=0 candidates=0 exact_cores=0
+PATTERN 3x3 30 leaves=14 candidates=0 exact_cores=0
+PASS 3x3: 31 collision patterns; 8 exact algebraic tuples; all cores independently UNSAT; leaf counts {'integral positive': 10, 'no integral positive': 15, 'no integral primitive': 1}

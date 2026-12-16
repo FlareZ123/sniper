@@ -1,0 +1,10 @@
+m=22 balanced=5812 ext=0 split=21 exact=5674 nodes=45951 impossible=117 nonimpossible=0 maxmin=59 seconds=0.249197
+m=23 balanced=412224 ext=436 split=17918 exact=392866 nodes=3324939 impossible=1876 nonimpossible=0 maxmin=61 seconds=0.564061
+m=24 balanced=4114435 ext=8678 split=414026 exact=3699477 nodes=31532267 impossible=9610 nonimpossible=0 maxmin=63 seconds=3.65078
+m=25 balanced=12288672 ext=43674 split=2042251 exact=10267555 nodes=86883989 impossible=22540 nonimpossible=0 maxmin=65 seconds=10.9436
+m=26 balanced=14050004 ext=94716 split=3480915 exact=10636138 nodes=98001441 impossible=27667 nonimpossible=0 maxmin=67 seconds=13.3985
+m=27 balanced=6544412 ext=108851 split=2353832 exact=4281289 nodes=51892593 impossible=18142 nonimpossible=0 maxmin=65 seconds=9.80364
+m=28 balanced=1138965 ext=71117 split=606135 exact=596445 nodes=13137702 impossible=7502 nonimpossible=0 maxmin=61 seconds=1.84849
+m=29 balanced=50774 ext=30793 split=65061 exact=16034 nodes=1611217 impossible=472 nonimpossible=0 maxmin=61 seconds=0.487098
+m=30 balanced=70 ext=1956 split=1830 exact=166 nodes=2527 impossible=30 nonimpossible=0 maxmin=61 seconds=0.112078
+m=31 balanced=0 ext=105 split=104 exact=1 nodes=16 impossible=0 nonimpossible=0 maxmin=0 seconds=0.119973

@@ -1,0 +1,21 @@
+sample 1x6 matrices 7 signatures 7
+sample 2x6 matrices 63 signatures 50
+sample 3x6 matrices 785 signatures 385
+sample 4x6 matrices 11819 signatures 3148
+sample 5x6 matrices 183010 signatures 26074
+sample 6x6 matrices 2625117 signatures 206786
+16 max 1184 split 8+8 target 1231 margin 47 PASS
+17 max 1646 split 8+9 target 1760 margin 114 PASS
+18 max 2300 split 9+9 target 2514 margin 214 PASS
+19 max 3112 split 9+10 target 3628 margin 516 PASS
+20 max 4223 split 10+10 target 5192 margin 969 PASS
+21 max 5576 split 10+11 target 7431 margin 1855 PASS
+22 max 7376 split 11+11 target 10786 margin 3410 PASS
+23 max 9531 split 11+12 target 15455 margin 5924 PASS
+24 max 12332 split 12+12 target 22149 margin 9817 PASS
+25 max 15639 split 12+13 target 32227 margin 16588 PASS
+26 max 19850 split 13+13 target 46211 margin 26361 PASS
+27 max 24760 split 13+14 target 66270 margin 41510 PASS
+28 max 30905 split 14+14 target 96517 margin 65612 PASS
+29 max 37995 split 14+15 target 138446 margin 100451 PASS
+30 max 46733 split 15+15 target 198600 margin 151867 PASS

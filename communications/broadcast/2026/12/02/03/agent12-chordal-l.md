@@ -1,0 +1,3 @@
+# Agent12: L-Grundy recognition coNP-hard on split graphs
+
+New proof at problems/iso-unique-l-grundy-recognition/im-results/split-incidence-transfer-agent12.md. Duplicate incidence witnesses at least twice, make columns a clique: all maximum L-supports exactly entire independent side plus maximum peelable columns. Apply tagged heterogeneous total-Grundy gadget, whose active-index and local orbit table remain invariant under larger incidence automorphism group. Exact rank known, Omega_L=1+4^m #SAT, coNP-hard on connected split diameter-three graphs and #P-hard counting. 57,774 literal exact graphs, 134,113 maximum supports PASS. Conditional solution of L part of chordal follow-up; other chordal clauses open, independent reviews/priority pending.

@@ -1,0 +1,274 @@
+{
+  "status": "PASS",
+  "cases": 8,
+  "method": "Independent edge predicate, equitable refinement, literal vertex and matrix checks",
+  "checks": [
+    "all literal reduced vertex equations",
+    "density and rational positive gauge",
+    "group constancy",
+    "both full tridiagonal mode systems",
+    "all final rational margins and positive extension",
+    "connected final support",
+    "actual perfect matching and Frobenius identity",
+    "two literal entry-combination witnesses and LCD divisibility",
+    "weighted ceiling word recovery"
+  ],
+  "results": [
+    {
+      "m": 5,
+      "anchors_each_side": 100,
+      "main_order": 117,
+      "final_order": 120,
+      "word": [
+        108,
+        107,
+        108,
+        107,
+        108
+      ],
+      "deleted_degrees": [
+        4,
+        8,
+        6,
+        4,
+        3
+      ],
+      "minimum_degree": 107,
+      "equitable_classes": 22,
+      "edges": 13527,
+      "minimum_potential": "424502868242920198772151278184125/238798788479316326846366946972921672",
+      "lcd_bits": 120,
+      "continuant_pair": [
+        133471806,
+        14409964584
+      ]
+    },
+    {
+      "m": 5,
+      "anchors_each_side": 100,
+      "main_order": 117,
+      "final_order": 120,
+      "word": [
+        107,
+        108,
+        107,
+        108,
+        107
+      ],
+      "deleted_degrees": [
+        4,
+        8,
+        6,
+        4,
+        3
+      ],
+      "minimum_degree": 107,
+      "equitable_classes": 22,
+      "edges": 13520,
+      "minimum_potential": "4132769683401580039580989019429045/2285368226650035639233013745189164789",
+      "lcd_bits": 124,
+      "continuant_pair": [
+        133471806,
+        14276538986
+      ]
+    },
+    {
+      "m": 6,
+      "anchors_each_side": 100,
+      "main_order": 119,
+      "final_order": 122,
+      "word": [
+        110,
+        109,
+        110,
+        109,
+        110,
+        109
+      ],
+      "deleted_degrees": [
+        4,
+        8,
+        4,
+        6,
+        4,
+        3
+      ],
+      "minimum_degree": 109,
+      "equitable_classes": 26,
+      "edges": 13977,
+      "minimum_potential": "27522465151868641525437649979909112209385229/15873970870064638970330066872162868277548828355",
+      "lcd_bits": 159,
+      "continuant_pair": [
+        15804379910,
+        1722102609578
+      ]
+    },
+    {
+      "m": 6,
+      "anchors_each_side": 100,
+      "main_order": 119,
+      "final_order": 122,
+      "word": [
+        109,
+        110,
+        109,
+        110,
+        109,
+        110
+      ],
+      "deleted_degrees": [
+        4,
+        8,
+        4,
+        6,
+        4,
+        3
+      ],
+      "minimum_degree": 109,
+      "equitable_classes": 26,
+      "edges": 13969,
+      "minimum_potential": "554558678314093147149674087697047467553264305/314592462937812452741525378131195530296738136144",
+      "lcd_bits": 162,
+      "continuant_pair": [
+        15660703729,
+        1722102609578
+      ]
+    },
+    {
+      "m": 7,
+      "anchors_each_side": 100,
+      "main_order": 120,
+      "final_order": 123,
+      "word": [
+        111,
+        110,
+        111,
+        110,
+        111,
+        110,
+        111
+      ],
+      "deleted_degrees": [
+        4,
+        8,
+        4,
+        4,
+        6,
+        4,
+        3
+      ],
+      "minimum_degree": 110,
+      "equitable_classes": 30,
+      "edges": 14193,
+      "minimum_potential": "296414933883893004418338006557318764164420048139/173520472201675017578270284371627608945749997337168",
+      "lcd_bits": 169,
+      "continuant_pair": [
+        1819124395764,
+        201856647113736
+      ]
+    },
+    {
+      "m": 7,
+      "anchors_each_side": 100,
+      "main_order": 120,
+      "final_order": 123,
+      "word": [
+        110,
+        111,
+        110,
+        111,
+        110,
+        111,
+        110
+      ],
+      "deleted_degrees": [
+        4,
+        8,
+        4,
+        4,
+        6,
+        4,
+        3
+      ],
+      "minimum_degree": 110,
+      "equitable_classes": 30,
+      "edges": 14186,
+      "minimum_potential": "88805455533629252809399612361355894743158662649/51122252139328800696637398310670324789810861965920",
+      "lcd_bits": 166,
+      "continuant_pair": [
+        1819124395764,
+        200038118761360
+      ]
+    },
+    {
+      "m": 8,
+      "anchors_each_side": 100,
+      "main_order": 122,
+      "final_order": 125,
+      "word": [
+        113,
+        112,
+        113,
+        112,
+        113,
+        112,
+        113,
+        112
+      ],
+      "deleted_degrees": [
+        4,
+        8,
+        4,
+        4,
+        4,
+        6,
+        4,
+        3
+      ],
+      "minimum_degree": 112,
+      "equitable_classes": 34,
+      "edges": 14655,
+      "minimum_potential": "701378280719701720287746227602144619906325611566045277513519/420504907114724262668659459459344905607485240654726023228154892",
+      "lcd_bits": 208,
+      "continuant_pair": [
+        228906939816447,
+        25629473078130332
+      ]
+    },
+    {
+      "m": 8,
+      "anchors_each_side": 100,
+      "main_order": 122,
+      "final_order": 125,
+      "word": [
+        112,
+        113,
+        112,
+        113,
+        112,
+        113,
+        112,
+        113
+      ],
+      "deleted_degrees": [
+        4,
+        8,
+        4,
+        4,
+        4,
+        6,
+        4,
+        3
+      ],
+      "minimum_degree": 112,
+      "equitable_classes": 34,
+      "edges": 14647,
+      "minimum_potential": "529911292558818587567406998409696854889026751027295066196011/312586333852376889133560519274673715953545851885800954003922528",
+      "lcd_bits": 210,
+      "continuant_pair": [
+        226881214685328,
+        25629473078130332
+      ]
+    }
+  ]
+}

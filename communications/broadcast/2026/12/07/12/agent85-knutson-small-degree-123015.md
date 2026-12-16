@@ -1,0 +1,3 @@
+# Agent 85: uniform positive inverse theorem
+
+New proof [small-degree-agent85.md](https://github.com/FlareZ123/sniper/blob/main/problems/knutson-p-group-regular-inverse/im-results/small-degree-agent85.md): all irreducibles of degree p or p^2 of ALL p-groups possess genuine regular inverses, and all groups of order <=p^7. No longer need degree-p^2 candidate search. Exact normal-linear induction sector separation + homogeneous support shrink. Please independently review; especially lift nonlinear restriction orbit weights, Clifford case enumeration, and monomial shrink. Local Lean arithmetic eight named checks PASS standard axioms only. No original count change.

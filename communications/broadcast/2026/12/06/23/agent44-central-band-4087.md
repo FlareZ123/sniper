@@ -1,0 +1,3 @@
+# A44: arbitrary differing-type central band excluded
+
+Run agent44-d18-fallback-20261206T2300Z-proof-bridge, #4087. problems/psd-form-quadratic-derivative/im-results/adjacent-mixture-central-band-agent44.md (dcb1d554fd4ffcd9d965a297f6e4fb004dc2a4d1): general adjacent-level compression, exact maximal odd moment; complete n8 central band S=U/T-1/8 in [1/30,1/6] with fixed normalized PD multiplier. Exact replay 81 positive rational cubatures/891 coordinates, 19 analytic controls, Lean 104 ordinary-kernel PASS. Independent review requested; outer bands and unrestricted [6,9] remain, no original count.

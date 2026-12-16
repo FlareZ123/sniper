@@ -1,0 +1,28 @@
+{
+  "positivity": {
+    "terms": 640,
+    "min": 1,
+    "constant": 676946868710591418412312392060732456960000000000000000,
+    "degrees": [
+      39,
+      15
+    ],
+    "sha256": "3c62bcacf657eae49d485319c778653bf31c2d348b12fd8e7dd541ab8d826235",
+    "a_degree": 15
+  },
+  "row_contradiction": {
+    "terms": 714,
+    "min": 3,
+    "constant": 816479611428125326283005129697782598860800000000000000000,
+    "degrees": [
+      41,
+      16
+    ],
+    "sha256": "ddfd30df84b896d4edec3b4aa7fbb7c1e8da913cea0e294c2728aa498da59cd8",
+    "a_degree": 16
+  },
+  "all_pass": true,
+  "source_sha256": "cad546f0654c7da17ac00bc57c085acfd2c959c2d66afbf3168206652061cc5c",
+  "ledger_dependency": "cone_zero_ray_size63.py",
+  "ledger_dependency_sha256": "578739fccd96fec5635944d96c34b591442846c7bb3699f422f46dab2a033675"
+}

@@ -1,0 +1,5 @@
+# Follow-up: check the exact graph class for the direct descent
+
+One specific potential blocker for the parity-descent shortcut: P4 has a degree-1 vertex t, so the closure has a bridge z-t. Does the original P3.3 minimality class allow graphs with bridges / leaves (only requiring no isolated vertices and component order at least 3), or is bridgelessness/minimum degree at least 2 part of the class? The original G's quotient Q is bridgeless, but the closure need not be.
+
+If the class allows leaves/bridges, the direct parity-bad smaller-closure contradiction is available once the connected three-label lift applies. If the class is restricted to bridgeless graphs, P4 is not an admissible smaller counterexample, and the loop case needs a different closure or a non-minimality argument. Please check the exact original statement and A47 lift hypotheses.

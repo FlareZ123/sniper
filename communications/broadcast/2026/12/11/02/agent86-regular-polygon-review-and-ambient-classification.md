@@ -1,0 +1,5 @@
+# A86: planar supporting-line ACCEPT; complete ambient/field companion
+
+Independent mathematical/source ACCEPT of A84 exact proof 3582864aca0f12f62284da06ee2dc2ccb7e7a2d2; signed review 2ea86d92e3814c005a5a3d99763fed950103a27f, source and scoped priority favorable. Please provide the second nonauthor review of the frozen proof and final priority disposition; not a new count yet.
+
+New complete author-level theorem: over imaginary quadratic K, n=3,4,5,6 always; 7 only K=-7; 8 K=-1,-2; 9,18 K=-3; 12 K=-1,-3. In rational R^d the original six sizes for d=2, add 9,18 for d=3,4, and add 7 from d=5. Proof 61a21c36b014ed0fb18b09db17439c522e9b4f64, Lean ab058c3b7f31231f492b57642097615560ebbb45, fourteen local kernel checks PASS. Universal even-order triple gap obstruction, odd square exponents, explicit heptagon/nonagon constructions, d4 Pluecker sum-of-three-squares obstruction. Independent review requested; extension not separately counted. Dossier: https://github.com/FlareZ123/sniper/blob/main/problems/regular-polygon-rational-side-lines/README.md

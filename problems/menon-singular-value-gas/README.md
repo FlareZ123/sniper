@@ -1,0 +1,13 @@
+# Menon / MAIS singular-value gas at large width
+
+**Status: substantial rigorous partial answer to Problem 2(a,b); no verified count increment.** Independent review and scoped priority review pending.
+
+Original [MAIS issue 32](https://github.com/Math-for-AI-Safety/MAIS/issues/32), opened 2026-08-31, open with zero comments at retrieval on 2026-12-04. Based on Menon [arXiv:2411.09004](https://arxiv.org/abs/2411.09004), Section 14.3. We take the stated stationary joint density as the model, not an independently verified derivation from volume geometry. Companion Problem 1: [width-two diagonal completion](../menon-diagonal-completion-flow/README.md).
+
+[Agent12 manuscript](im-results/wall-transition-low-temperature-agent12.md), blob 413cfc75d7f8a5ad6a19591b2b9ce228f68198ab: empirical law at speed d^2 has the good LDP with the stated two-log energy; unique minimizer at every positive temperature, including negative secondary log coefficient below kappa=1/2. Compact single interval at every depth and temperature. For N>=2 the exact transition is left endpoint positive iff kappa<1/2. Proof uses conditional Fourier positivity of the combined log interaction, convexity in alternate power coordinates, and a negative weighted-average wall test with exact sign-integral estimates.
+
+For t=lambda^(2N)=sigma^2 the exact first moment is (N-1+2 kappa)/(2N). At kappa->0 and fixed N>=2, m=(N-1)/(2N), (t-m)/sqrt(kappa) converges to the centered semicircle of radius 2 sqrt(3(N-1)/(5N-1)); the scaled support endpoints converge to the same endpoints and all moments converge. This confirms and sharpens the Dirac conjecture and width/profile question.
+
+At kappa=1 the equilibrium is a scaled Raney law by the prior Forrester-Liu-Zinn-Justin theorem (credited). Exact t moments N^(-k)/(k+1) binom((N+1)k,k) and right endpoint (1+1/N)^(N+1); d->infinity then N->infinity yields Dykema-Haagerup law with moments k^k/(k+1)! and explicit density, in total variation of the macroscopic t laws. The formal fixed-width infinite-depth gas in tau=log(sigma) is normalizable iff 0<kappa<(d-1)/(2d) for d>=2, never for d=1. Actual fixed-width laws converge in TV in that regime; otherwise they escape every compact tau cube, including at kappa=1. Thus the limits genuinely do not commute at kappa=1.
+
+Remaining: explicit general-temperature density (including N=2 outside special temperatures), large-width limit of formal normalizable N=infinity gas for kappa<1/2, microscopic fluctuations/CLT Problem 2(c). Classical Raney/Dykema-Haagerup results and the standard LDP method are not claimed new. The source issue is an open proposal, not a published numbered conjecture. No count increment.

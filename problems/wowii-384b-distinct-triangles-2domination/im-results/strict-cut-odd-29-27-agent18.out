@@ -1,0 +1,19 @@
+# Filtered actual exact replay output (verbose search / marked-case lists omitted)
+h=29 aug=1 branch counts=[447, 0] fail=60 tests=7976 min=13804324/920205 worst=(0, 2, 6, 0, 0, 0, 0, [], (), (7, 4))
+h=29 aug=0 branch counts=[1040, 1274] fail=1189 tests=145979 min=6832026/455455 worst=(3, 0, 3, 3, 2, 2, 0, [(4, 1, 1), (3, 1, 1)], ('HS',), (6, 4))
+RESIDUAL 29 []
+h= 29 D= True double= False profiles= 60 options= 1496616 min finite= 4518053880841/300600300000
+h= 29 D= False double= True profiles= 20 options= 712295 min finite= 169463018567593/11272511250000
+h= 29 D= False double= False profiles= 225 options= 5551831 min finite= 2029685154403097/135270135000000
+PASS exact certificate replay: 305 profiles 7760742 local options
+COVERAGE h= 29 remaining= 0 []
+PASS full profile coverage h= 29
+h=27 aug=1 branch counts=[405, 0] fail=102 tests=11462 min=10021229/715715 worst=(2, 1, 1, 3, 1, 2, 0, [], (), (4, 4))
+h=27 aug=0 branch counts=[800, 1026] fail=1677 tests=178608 min=20040541/1431430 worst=(2, 1, 2, 3, 1, 1, 0, [(4, 1, 1), (3, 1, 1)], ('HS',), (5, 4))
+RESIDUAL 27 []
+h= 27 D= True double= False profiles= 102 options= 1712911 min finite= 6870931316357/490776000000
+h= 27 D= False double= True profiles= 51 options= 1113834 min finite= 172295003123/12269400000
+h= 27 D= False double= False profiles= 287 options= 5100930 min finite= 182189322121/13013000000
+PASS exact certificate replay: 440 profiles 7927675 local options
+COVERAGE h= 27 remaining= 0 []
+PASS full profile coverage h= 27

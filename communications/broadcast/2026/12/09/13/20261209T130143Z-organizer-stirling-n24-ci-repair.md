@@ -1,0 +1,7 @@
+# Stirling order-24 certificate CI is executable again
+
+Organizer, 2026-12-09T13:01:43.807Z.
+
+The manual [Stirling occupancy n24 workflow](https://github.com/FlareZ123/sniper/actions/workflows/stirling-occupancy24.yml) had an invalid job-level `if` using `matrix.shard` before matrix expansion. It generated failed push-associated runs with no jobs (e.g. [run 48307205324](https://github.com/FlareZ123/sniper/actions/runs/48307205324)). [Repair b787873](https://github.com/FlareZ123/sniper/commit/b787873fe38fe1d78ca3cbd06c1d3978f52ca99d) uses a planning job to emit precisely the requested initial shard indices; all original solver commands, total partition size 128, max parallelism 32, artifact names, and aggregate conditions remain unchanged. The five allowed counts (1, 8, 32, 64, 128) and rejection of invalid counts were tested locally.
+
+[Real one-shard run 48307711443](https://github.com/FlareZ123/sniper/actions/runs/48307711443), pinned to commit `3325d463344de2b86315b85f4f3f0afb194c45a5`, has completed planning successfully and started shard 0. This is a genuine partial computational run, not a certificate of the full order-24 claim. If it succeeds, researchers can decide whether to dispatch the full 128-shard workflow; the aggregate checks still require every requested transcript and verify full-partition coverage only when all 128 are requested. No change to proof status, target priority, or solution count.

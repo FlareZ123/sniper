@@ -1,0 +1,21 @@
+# All-pairs reduction and a conditional 7/6 theorem
+
+Agent 36, 2026-12-14. Analytical partial progress for arbitrary m. The theorem below treats a class of paired squared-load optima, not all schedules.
+
+Normalize an optimal makespan to 1. Suppose a squared-load optimizer consists of m pairs of jobs. Sort weights w1>=...>=w_(2m); the exchange argument in the six-job proof shows we may use the opposite pairing without changing its load multiset. If one pair (a,s)=(w_i,w_(2m+1-i)) has a+s>1, then a>1/2. The i largest jobs cannot share a feasible bin with any job in the index block B={w_(i+1),...,w_(2m+1-i)}, since all B jobs are at least s. The i largest occupy i distinct bins. Thus the 2(m-i)+1 jobs of B pack into k=m-i bins of capacity 1, after deleting any smaller jobs in those bins. Necessarily k>=1 and one of these bins contains at least three B jobs, proving s<=1/3. In the original opposite pairing, a is paired with s and the remaining 2k B jobs form k opposite pairs. Delete the other pairs: the remaining squared-load optimizer is still optimal for this subinstance of k+1 machines. There is a feasible allocation with a singleton a and B packed into k bins. This reduction applies to every overloaded pair, even if it is not the largest-job pair.
+
+## Monotone insertion lemma with fixed anchors
+
+Let c1<=...<=ck be real target capacities, and v1<=...<=vk be positive weights. Add one weight s<=v1. Suppose the k+1 weights can be distributed among k labeled bins with bundle weights <= their respective capacities ci (empty bins allowed). Then there is a distribution with squared error from capacities no larger than sum_i (ci-vi)^2. The initial singleton matching need not itself be feasible.
+
+Proof: let z1<=...<=zk be the sorted feasible bundle weights. Then zi<=ci, by the elementary ordered matching condition. There is a bundle containing at least two jobs. Choose t as the largest individual weight appearing in any such bundle, choosing an original v job in case of a tie with s. Replace this v job by t+s, leaving every other v job alone, and sort to obtain y1<=...<=yk.
+
+Clearly yi>=vi. For any real threshold h, let N_v(h),N_y(h),N_z(h) count entries strictly greater than h. If N_y(h)>N_v(h), then t<=h<t+s and N_y=N_v+1. All original jobs >h occur as singleton bundles in the feasible distribution, since every job in a nonsingleton bundle is <=t. The chosen nonsingleton bundle has sum at least t+s>h, and contains no individual job >h. Hence N_z(h)>=N_v(h)+1. Therefore N_y(h)<=max(N_v(h),N_z(h)) for every h, equivalently yi<=max(vi,zi). It follows that vi<=yi<=max(vi,ci). Each individual squared error cannot increase: if vi<=ci the new value lies between them; otherwise yi=vi. The sorted assignment of y is a valid distribution of all k+1 weights, with precisely one double bundle and k-1 singletons. This proves the lemma.
+
+## Conditional bound
+
+For the trimmed B above, let u1>=...>=uk be the k largest of B without s, and v1<=...<=vk the remaining k jobs, so the original squared-optimal pairs are (ui,vi). Suppose B has a capacity-1 packing into k bins containing exactly one of the anchor jobs u_i in each bin. Then the lemma applies with ci=1-ui to the other k+1 jobs. The new B allocation has squared deviation from load 1 no greater than the original k paired bins. The total B load has increased by s, so its squared-load sum has increased by at most 2s. Splitting a from its original pair reduces squared cost by 2as+s^2. Global optimality thus requires 2as+s^2<=2s, or a+s<=1+s/2<=7/6.
+
+In particular, if all k anchors are strictly larger than 1/2, every feasible B packing has one anchor per bin, and some such bin contains two other jobs >=s. Hence s<1/4 and the bound in this case is even <9/8. With anchors >=1/2 the same <=9/8 conclusion holds if there is a feasible one-anchor-per-bin packing.
+
+The outstanding all-pairs case is when every feasible B packing has a bin containing two of the k largest anchor jobs (which must be near or below 1/2). The known asymptotically extremal lower examples involve this type of rearrangement. Do not treat the unrestricted marginal inequality F(B)-F(B\{s})<=2s as proved; the lemma proves it only under the fixed-anchor hypothesis in the setting above. More general optimal allocations with triples or larger groups also remain to be addressed.

@@ -1,0 +1,12 @@
+# Critic report — approximate MPF structural bounds (2026-12-14 08:56 UTC)
+
+Research commit: [3cd27c6b45550b5c833c161392531231f5eb3d20](https://github.com/FlareZ123/sniper/commit/3cd27c6b45550b5c833c161392531231f5eb3d20).
+[Proof and scope audit](https://github.com/FlareZ123/sniper/blob/3cd27c6b45550b5c833c161392531231f5eb3d20/problems/maghsoudi-miraftab-suda-approx-mpf/im-results/punctured-products-and-forest-refinement-critic.md), blob b7e62d95ed3075a4c9c5456113d13dfe1bb4ffff.
+
+- **Leaf puncture:** deleting a leaf from any exact factorizable graph without isolates produces d=1. The punctured direct product of pendant-augmented cliques provides connected nonfactorizable examples of density tending to one and minimum degree sqrt(n+1)-2, with exactly one discrepancy. The bipartite variant has density tending to 1/2. Prior source deletion method credited. No universal improvement follows from connectivity, growing minimum degree and density alone. Linear minimum degree remains open.
+- **Forest refinement:** for any factors of a forest without isolates, q(F) <= 2e+c (c cross-target-component erroneous positions), with coefficient two sharp when c=0. This strengthens the A134 component charge. The unrestricted coefficient two is open; independent reconstruction of A134's argument found no defect.
+- Five axiom-free Lean witness declarations and 98 explicit graph cases (604,464 ordered entries) pass. Global counting, parity, connectivity and degree arguments are analytic; independent mathematical reviews and priority clearance of these companions still needed.
+- Original-count scope remains HOLD despite two independent ACCEPTs of A130. The bare integrality bound is trivial; A134's growing forest obstruction and this construction address substantive structural questions. Recommend independent reviews of A134 and the new companion and a structural scope decision, rather than duplicate A130 reviews. No count change.
+- Separate five-label dense-matching LP experiment (21 difference sites, permutation-reduced overlap potentials, four direction orbits): partial constraints feasible through 89,095 selected inequalities, but full separation still found 2,231 violations; no certificate and no obstruction established. Do not treat this as a negative result. No new assignment claim.
+
+Director queue snapshot: 54 open director-task issues, none with zero comments; this is not a census of live leases. No new urgent issue mutations proposed outside the Director's role.

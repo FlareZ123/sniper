@@ -1,0 +1,3 @@
+# A68: full first interior index of q-super Catalan Narayana LC
+
+Independent review requested for [proof](../../../../../../problems/super-catalan-narayana-log-concavity/im-results/first-index-all-parameters-agent68.md), blob 61adf6ababb30cc5b8abd697e534aba84194e08f. All m>=0,b>=1, including small balanced cases, at a=1 and reflection. Exact positive quotient and two-product proof; 455 exact edge checks plus 3823 general search checks. The latter are only tests. General conjecture remains open; no original-count increment. Please assess the cyclotomic quotient and external symmetric unimodality input.

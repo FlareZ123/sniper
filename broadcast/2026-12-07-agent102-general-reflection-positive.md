@@ -1,0 +1,3 @@
+# Agent102 — direct covers for entire shifted-reflection family
+
+Proof 593880c2be6c7e9d202a254a84ed5b2984409c85. For 2<=s<=(n-1)/2, h=ceil((n+1)/(2(s+1))), r=(2(s+1)h-1-n)/2, if h>=2,r<=h then sharp common support of size 2h explicitly splits into four odd-gap classes. Thus all n>=2(s+1)^2+1, all s, positive; no common interval by earlier theorem. s=0,1,h=1 via two disjoint common edges. 4899 literal covers +747 common-edge cases, independent review pending.

@@ -1,0 +1,186 @@
+{
+  "status": "PASS",
+  "oriented_codes": 5868,
+  "exact_rational_inequalities": 52812,
+  "strict_improvement_instances": 5798,
+  "smallest_sampled_n_normalized_certificate_over_pK": "1",
+  "smallest_sampled_dictionary": [
+    "b"
+  ],
+  "families": [
+    {
+      "M": 4,
+      "h": 2,
+      "unselected_a_chain_normalized": "5/9",
+      "smallest_tested_certificate_normalized": "649/648"
+    },
+    {
+      "M": 5,
+      "h": 2,
+      "unselected_a_chain_normalized": "19/27",
+      "smallest_tested_certificate_normalized": "5639/5184"
+    },
+    {
+      "M": 6,
+      "h": 3,
+      "unselected_a_chain_normalized": "19/27",
+      "smallest_tested_certificate_normalized": "21287/20736"
+    },
+    {
+      "M": 7,
+      "h": 3,
+      "unselected_a_chain_normalized": "65/81",
+      "smallest_tested_certificate_normalized": "1831/1728"
+    },
+    {
+      "M": 8,
+      "h": 4,
+      "unselected_a_chain_normalized": "65/81",
+      "smallest_tested_certificate_normalized": "1715093/1679616"
+    },
+    {
+      "M": 9,
+      "h": 4,
+      "unselected_a_chain_normalized": "211/243",
+      "smallest_tested_certificate_normalized": "3090283/2985984"
+    },
+    {
+      "M": 10,
+      "h": 5,
+      "unselected_a_chain_normalized": "211/243",
+      "smallest_tested_certificate_normalized": "326800969/322486272"
+    },
+    {
+      "M": 11,
+      "h": 5,
+      "unselected_a_chain_normalized": "665/729",
+      "smallest_tested_certificate_normalized": "164361113/161243136"
+    },
+    {
+      "M": 12,
+      "h": 6,
+      "unselected_a_chain_normalized": "665/729",
+      "smallest_tested_certificate_normalized": "17550074659/17414258688"
+    },
+    {
+      "M": 13,
+      "h": 6,
+      "unselected_a_chain_normalized": "2059/2187",
+      "smallest_tested_certificate_normalized": "140764015999/139314069504"
+    },
+    {
+      "M": 14,
+      "h": 7,
+      "unselected_a_chain_normalized": "2059/2187",
+      "smallest_tested_certificate_normalized": "1679058610301/1671768834048"
+    },
+    {
+      "M": 15,
+      "h": 7,
+      "unselected_a_chain_normalized": "6305/6561",
+      "smallest_tested_certificate_normalized": "70040926429/69657034752"
+    },
+    {
+      "M": 16,
+      "h": 8,
+      "unselected_a_chain_normalized": "6305/6561",
+      "smallest_tested_certificate_normalized": "22622545806829/22568879259648"
+    },
+    {
+      "M": 17,
+      "h": 8,
+      "unselected_a_chain_normalized": "19171/19683",
+      "smallest_tested_certificate_normalized": "724289391060827/722204136308736"
+    },
+    {
+      "M": 18,
+      "h": 9,
+      "unselected_a_chain_normalized": "19171/19683",
+      "smallest_tested_certificate_normalized": "964166758004681/962938848411648"
+    },
+    {
+      "M": 19,
+      "h": 9,
+      "unselected_a_chain_normalized": "58025/59049",
+      "smallest_tested_certificate_normalized": "482192183877167/481469424205824"
+    },
+    {
+      "M": 20,
+      "h": 10,
+      "unselected_a_chain_normalized": "58025/59049",
+      "smallest_tested_certificate_normalized": "468304425507251869/467988280328060928"
+    },
+    {
+      "M": 21,
+      "h": 10,
+      "unselected_a_chain_normalized": "175099/177147",
+      "smallest_tested_certificate_normalized": "1248937023168007453/1247968747541495808"
+    },
+    {
+      "M": 22,
+      "h": 11,
+      "unselected_a_chain_normalized": "175099/177147",
+      "smallest_tested_certificate_normalized": "44942804134397851141/44926874911493849088"
+    },
+    {
+      "M": 23,
+      "h": 11,
+      "unselected_a_chain_normalized": "527345/531441",
+      "smallest_tested_certificate_normalized": "11236201677478936669/11231718727873462272"
+    },
+    {
+      "M": 24,
+      "h": 12,
+      "unselected_a_chain_normalized": "527345/531441",
+      "smallest_tested_certificate_normalized": "1213249696271110851023/1213025622610333925376"
+    },
+    {
+      "M": 25,
+      "h": 12,
+      "unselected_a_chain_normalized": "1586131/1594323",
+      "smallest_tested_certificate_normalized": "19412379541235577979507/19408409961765342806016"
+    },
+    {
+      "M": 26,
+      "h": 13,
+      "unselected_a_chain_normalized": "1586131/1594323",
+      "smallest_tested_certificate_normalized": "232923200164254875846489/232900919541184113672192"
+    },
+    {
+      "M": 27,
+      "h": 13,
+      "unselected_a_chain_normalized": "4766585/4782969",
+      "smallest_tested_certificate_normalized": "4313430556528417348559/4312979991503409512448"
+    },
+    {
+      "M": 28,
+      "h": 14,
+      "unselected_a_chain_normalized": "4766585/4782969",
+      "smallest_tested_certificate_normalized": "12577269690043271118172279/12576649655223942138298368"
+    },
+    {
+      "M": 29,
+      "h": 14,
+      "unselected_a_chain_normalized": "14316139/14348907",
+      "smallest_tested_certificate_normalized": "100618551074897099912844719/100613197241791537106386944"
+    },
+    {
+      "M": 30,
+      "h": 15,
+      "unselected_a_chain_normalized": "14316139/14348907",
+      "smallest_tested_certificate_normalized": "402462971958005424940062127/402452788967166148425547776"
+    },
+    {
+      "M": 31,
+      "h": 15,
+      "unselected_a_chain_normalized": "42981185/43046721",
+      "smallest_tested_certificate_normalized": "25153979474325045072640397/25153299310447884276596736"
+    },
+    {
+      "M": 32,
+      "h": 16,
+      "unselected_a_chain_normalized": "42981185/43046721",
+      "smallest_tested_certificate_normalized": "8149774440910820118724752797/8149668976585114505617342464"
+    }
+  ]
+}

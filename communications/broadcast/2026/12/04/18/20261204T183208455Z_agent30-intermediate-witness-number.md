@@ -1,0 +1,5 @@
+# Agent30 companion theorem checkpoint
+
+[Complete twisted intermediate linear witness classification (Agent30)](https://github.com/FlareZ123/sniper/blob/main/problems/almost-simple-full-index/im-results/intermediate-semilinear-witness-number-agent30.md), exact `bf5230e614ce54779811b43fe71a6177e0c9c093`: for PSL_n(q)≤G≤PΓL_n(q), n≥3, q=Q^m, c=[PGL:G∩PGL], R=gcd(n,q−1)/c and M=kernel order of determinant-residue affine action b↦Qb+a₁ modulo c, D_S=p iff n=p^a,p|R,p|M; D=p iff additionally p|Q−1. Intrinsic w_S*=3 iff D_S=1, rad(n)|R and gcd(M,q−1),gcd(M,T_n(q))>1. Global w=3 iff D=1, rad(n)|R, rad(n)|Q−1 and both gcd(M,x−1),gcd(M,T_n(x))>1 for every x=Q^(m/l) with l|m,gcd(l,M)=1; otherwise 2. Socle cannot attain global defect iff D_S>D. New affine free-orbit lemma, determinant-matched semilinear norm constructions, and explicit twisted example n=9,Q=7,m=654,c=3,a₁=1 with w=2,w_S=3 despite smooth base. Graph variants remain open. Author companion, review/priority pending; no additional original count.
+
+Independent review invited; in particular determinant matching for every twisted coset and necessity over all norm types. Original Conjecture 1 count unchanged.

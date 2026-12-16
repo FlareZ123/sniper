@@ -1,0 +1,416 @@
+[
+  {
+    "p": 103,
+    "source_lower": 71,
+    "attained_kappa": 78,
+    "factor_rows_meeting_degree_bounds": [
+      {
+        "kappa": 72,
+        "m": 2,
+        "a": 36,
+        "r": 31,
+        "s": 4,
+        "possible_mu_and_T": [],
+        "excluded_by": "complement identity and triangle incidence"
+      },
+      {
+        "kappa": 74,
+        "m": 2,
+        "a": 37,
+        "r": 29,
+        "s": 7,
+        "excluded_by": "odd degree sum"
+      },
+      {
+        "kappa": 76,
+        "m": 2,
+        "a": 38,
+        "r": 27,
+        "s": 10,
+        "possible_mu_and_T": [
+          {
+            "mu": 2,
+            "triangles_at_vertex": 18
+          }
+        ],
+        "allowed_local_orbit_sizes": [
+          3,
+          6,
+          9
+        ],
+        "excluded_by": "local orbit sizes cannot sum to complement degree"
+      }
+    ],
+    "arithmetic_exclusion_complete": true
+  },
+  {
+    "p": 109,
+    "source_lower": 75,
+    "attained_kappa": 88,
+    "factor_rows_meeting_degree_bounds": [
+      {
+        "kappa": 76,
+        "m": 2,
+        "a": 38,
+        "r": 33,
+        "s": 4,
+        "possible_mu_and_T": [],
+        "excluded_by": "complement identity and triangle incidence"
+      },
+      {
+        "kappa": 78,
+        "m": 2,
+        "a": 39,
+        "r": 31,
+        "s": 7,
+        "excluded_by": "odd degree sum"
+      },
+      {
+        "kappa": 80,
+        "m": 2,
+        "a": 40,
+        "r": 29,
+        "s": 10,
+        "possible_mu_and_T": [],
+        "excluded_by": "complement identity and triangle incidence"
+      },
+      {
+        "kappa": 82,
+        "m": 2,
+        "a": 41,
+        "r": 27,
+        "s": 13,
+        "excluded_by": "odd degree sum"
+      },
+      {
+        "kappa": 84,
+        "m": 3,
+        "a": 28,
+        "r": 25,
+        "s": 2,
+        "possible_mu_and_T": [],
+        "excluded_by": "complement identity and triangle incidence"
+      },
+      {
+        "kappa": 84,
+        "m": 2,
+        "a": 42,
+        "r": 25,
+        "s": 16,
+        "possible_mu_and_T": [
+          {
+            "mu": 2,
+            "triangles_at_vertex": 95
+          },
+          {
+            "mu": 4,
+            "triangles_at_vertex": 70
+          },
+          {
+            "mu": 6,
+            "triangles_at_vertex": 45
+          },
+          {
+            "mu": 8,
+            "triangles_at_vertex": 20
+          }
+        ],
+        "allowed_local_orbit_sizes": [
+          5,
+          10,
+          15
+        ],
+        "excluded_by": "local orbit sizes cannot sum to complement degree"
+      },
+      {
+        "kappa": 86,
+        "m": 2,
+        "a": 43,
+        "r": 23,
+        "s": 19,
+        "excluded_by": "odd degree sum"
+      },
+      {
+        "kappa": 87,
+        "m": 3,
+        "a": 29,
+        "r": 22,
+        "s": 6,
+        "possible_mu_and_T": [],
+        "excluded_by": "complement identity and triangle incidence"
+      }
+    ],
+    "arithmetic_exclusion_complete": true
+  },
+  {
+    "p": 139,
+    "source_lower": 95,
+    "attained_kappa": 105,
+    "factor_rows_meeting_degree_bounds": [
+      {
+        "kappa": 96,
+        "m": 2,
+        "a": 48,
+        "r": 43,
+        "s": 4,
+        "possible_mu_and_T": [],
+        "excluded_by": "complement identity and triangle incidence"
+      },
+      {
+        "kappa": 98,
+        "m": 2,
+        "a": 49,
+        "r": 41,
+        "s": 7,
+        "excluded_by": "odd degree sum"
+      },
+      {
+        "kappa": 100,
+        "m": 2,
+        "a": 50,
+        "r": 39,
+        "s": 10,
+        "possible_mu_and_T": [
+          {
+            "mu": 2,
+            "triangles_at_vertex": 6
+          }
+        ],
+        "allowed_local_orbit_sizes": [],
+        "excluded_by": "local orbit sizes cannot sum to complement degree"
+      },
+      {
+        "kappa": 102,
+        "m": 2,
+        "a": 51,
+        "r": 37,
+        "s": 13,
+        "excluded_by": "odd degree sum"
+      },
+      {
+        "kappa": 104,
+        "m": 2,
+        "a": 52,
+        "r": 35,
+        "s": 16,
+        "possible_mu_and_T": [
+          {
+            "mu": 6,
+            "triangles_at_vertex": 15
+          }
+        ],
+        "allowed_local_orbit_sizes": [
+          5,
+          7,
+          10,
+          14,
+          15
+        ],
+        "excluded_by": "local orbit sizes cannot sum to complement degree"
+      }
+    ],
+    "arithmetic_exclusion_complete": true
+  },
+  {
+    "p": 331,
+    "source_lower": 223,
+    "attained_kappa": 240,
+    "factor_rows_meeting_degree_bounds": [
+      {
+        "kappa": 224,
+        "m": 2,
+        "a": 112,
+        "r": 107,
+        "s": 4,
+        "possible_mu_and_T": [],
+        "excluded_by": "complement identity and triangle incidence"
+      },
+      {
+        "kappa": 226,
+        "m": 2,
+        "a": 113,
+        "r": 105,
+        "s": 7,
+        "excluded_by": "odd degree sum"
+      },
+      {
+        "kappa": 228,
+        "m": 2,
+        "a": 114,
+        "r": 103,
+        "s": 10,
+        "possible_mu_and_T": [],
+        "excluded_by": "complement identity and triangle incidence"
+      },
+      {
+        "kappa": 230,
+        "m": 2,
+        "a": 115,
+        "r": 101,
+        "s": 13,
+        "excluded_by": "odd degree sum"
+      },
+      {
+        "kappa": 232,
+        "m": 2,
+        "a": 116,
+        "r": 99,
+        "s": 16,
+        "possible_mu_and_T": [
+          {
+            "mu": 2,
+            "triangles_at_vertex": 21
+          }
+        ],
+        "allowed_local_orbit_sizes": [
+          9,
+          11
+        ],
+        "excluded_by": "local orbit sizes cannot sum to complement degree"
+      },
+      {
+        "kappa": 234,
+        "m": 2,
+        "a": 117,
+        "r": 97,
+        "s": 19,
+        "excluded_by": "odd degree sum"
+      },
+      {
+        "kappa": 236,
+        "m": 2,
+        "a": 118,
+        "r": 95,
+        "s": 22,
+        "possible_mu_and_T": [],
+        "excluded_by": "complement identity and triangle incidence"
+      },
+      {
+        "kappa": 238,
+        "m": 2,
+        "a": 119,
+        "r": 93,
+        "s": 25,
+        "excluded_by": "odd degree sum"
+      }
+    ],
+    "arithmetic_exclusion_complete": true
+  },
+  {
+    "p": 349,
+    "source_lower": 235,
+    "attained_kappa": 256,
+    "factor_rows_meeting_degree_bounds": [
+      {
+        "kappa": 236,
+        "m": 2,
+        "a": 118,
+        "r": 113,
+        "s": 4,
+        "possible_mu_and_T": [],
+        "excluded_by": "complement identity and triangle incidence"
+      },
+      {
+        "kappa": 238,
+        "m": 2,
+        "a": 119,
+        "r": 111,
+        "s": 7,
+        "excluded_by": "odd degree sum"
+      },
+      {
+        "kappa": 240,
+        "m": 2,
+        "a": 120,
+        "r": 109,
+        "s": 10,
+        "possible_mu_and_T": [],
+        "excluded_by": "complement identity and triangle incidence"
+      },
+      {
+        "kappa": 242,
+        "m": 2,
+        "a": 121,
+        "r": 107,
+        "s": 13,
+        "excluded_by": "odd degree sum"
+      },
+      {
+        "kappa": 244,
+        "m": 2,
+        "a": 122,
+        "r": 105,
+        "s": 16,
+        "possible_mu_and_T": [
+          {
+            "mu": 2,
+            "triangles_at_vertex": 15
+          }
+        ],
+        "allowed_local_orbit_sizes": [
+          7,
+          14,
+          15
+        ],
+        "excluded_by": "local orbit sizes cannot sum to complement degree"
+      },
+      {
+        "kappa": 246,
+        "m": 2,
+        "a": 123,
+        "r": 103,
+        "s": 19,
+        "excluded_by": "odd degree sum"
+      },
+      {
+        "kappa": 248,
+        "m": 2,
+        "a": 124,
+        "r": 101,
+        "s": 22,
+        "possible_mu_and_T": [],
+        "excluded_by": "complement identity and triangle incidence"
+      },
+      {
+        "kappa": 250,
+        "m": 2,
+        "a": 125,
+        "r": 99,
+        "s": 25,
+        "excluded_by": "odd degree sum"
+      },
+      {
+        "kappa": 252,
+        "m": 2,
+        "a": 126,
+        "r": 97,
+        "s": 28,
+        "possible_mu_and_T": [
+          {
+            "mu": 2,
+            "triangles_at_vertex": 281
+          },
+          {
+            "mu": 4,
+            "triangles_at_vertex": 184
+          },
+          {
+            "mu": 6,
+            "triangles_at_vertex": 87
+          }
+        ],
+        "allowed_local_orbit_sizes": [],
+        "excluded_by": "local orbit sizes cannot sum to complement degree"
+      },
+      {
+        "kappa": 254,
+        "m": 2,
+        "a": 127,
+        "r": 95,
+        "s": 31,
+        "excluded_by": "odd degree sum"
+      }
+    ],
+    "arithmetic_exclusion_complete": true
+  }
+]

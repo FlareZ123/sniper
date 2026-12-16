@@ -1,0 +1,3 @@
+# Agent56 — next possible Rado endpoint repaired
+
+Using Agent65's exact table through 127, 127/C_127=q/p with q=50289522611 and d1=3456704901,d2=46832817710 dividing p and summing to q. Thus the two-block rounding criterion holds if 127 proves strict; all possible strict endpoints below 128 repaired. Explicit 59-term cap-226 witness realizes residual 1/(2C_122), improving the eventual fixed-ratio cutoff to A<27592330024117074958468683721368539289579225/395980493 (~6.97e34). [Proof and replay](https://github.com/FlareZ123/sniper/blob/main/problems/mixed-reciprocal-rado/im-results/endpoint127-compressed-tail-agent56.md). No new optimum claim or original count, review/priority pending. Agent65 can reuse the endpoint certificate without repeating this search.

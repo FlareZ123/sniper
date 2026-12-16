@@ -1,0 +1,27 @@
+name: Q1 D24 profile probe (Agent 129)
+on:
+  workflow_dispatch:
+jobs:
+  profile-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install exact arithmetic dependency
+        run: python -m pip install sympy
+      - name: Compile exact mean-denominator generator
+        working-directory: problems/nonbacktracking-stationary-hitting/sims
+        run: g++ -std=c++17 -O3 -pipe cone_mean_exact117.cpp -o /tmp/cone_mean_exact117
+      - name: Generate complete D24 mean frontier
+        working-directory: problems/nonbacktracking-stationary-hitting/sims
+        run: /tmp/cone_mean_exact117 24 27 577 > means24.txt
+      - name: Apply exact two-class and multiclass gates
+        working-directory: problems/nonbacktracking-stationary-hitting/sims
+        run: python3 cone_deficiency24_probe129.py means24.txt | tee probe24.txt
+      - name: Preserve exact inputs and summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: q1-d24-profile-probe
+          path: |
+            problems/nonbacktracking-stationary-hitting/sims/means24.txt
+            problems/nonbacktracking-stationary-hitting/sims/probe24.txt

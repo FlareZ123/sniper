@@ -1,0 +1,5 @@
+'JointCharge91.merge_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointCharge91.joint_charge_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointCharge91.joint_charge_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointCharge91.finite_joint_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointCharge91.joint_slope_guard' depends on axioms: [propext, Classical.choice, Quot.sound]

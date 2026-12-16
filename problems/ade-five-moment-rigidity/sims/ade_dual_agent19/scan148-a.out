@@ -1,0 +1,43 @@
+built 4490016 exact keys, capacity=16777216
+prepared distances
+K=148 allowE=0 shard=1 of 8 full_universe=16488579021 small=4490016 total=2325547435 visited=16924087 skipped=2308623348 projection_hits=1030975 exact_hits=654560 pairs=0
+elapsed=33.02 maxrss=441856
+built 4490016 exact keys, capacity=16777216
+prepared distances
+K=148 allowE=0 shard=2 of 8 full_universe=16488579021 small=4490016 total=1918555969 visited=12976902 skipped=1905579067 projection_hits=794132 exact_hits=503328 pairs=0
+elapsed=27.99 maxrss=441728
+built 4490016 exact keys, capacity=16777216
+prepared distances
+K=148 allowE=0 shard=3 of 8 full_universe=16488579021 small=4490016 total=1580895381 visited=10093399 skipped=1570801982 projection_hits=616160 exact_hits=385808 pairs=0
+elapsed=22.57 maxrss=441856
+built 4490016 exact keys, capacity=16777216
+prepared distances
+K=148 allowE=0 shard=5 of 8 full_universe=16488579021 small=4490016 total=2112581919 visited=15166974 skipped=2097414945 projection_hits=907964 exact_hits=574136 pairs=0
+elapsed=29.03 maxrss=441856
+built 4490016 exact keys, capacity=16777216
+prepared distances
+K=148 allowE=0 shard=6 of 8 full_universe=16488579021 small=4490016 total=1741821654 visited=11614950 skipped=1730206704 projection_hits=698166 exact_hits=440789 pairs=0
+elapsed=24.08 maxrss=441856
+built 4490016 exact keys, capacity=16777216
+prepared distances
+K=148 allowE=0 shard=7 of 8 full_universe=16488579021 small=4490016 total=1434393078 visited=9019188 skipped=1425373890 projection_hits=540602 exact_hits=337300 pairs=0
+elapsed=19.34 maxrss=441856
+built 4490016 exact keys, capacity=16777216
+prepared distances
+pair 1 combined=143 ranks=60,83 codes=9060647360,1422697624
+ A2 A2 A2 A2 A2 A2 A2 A2 A2 A4 A4 A4 A4 A4 A5 A5 A5 A7
+ A6 A8 A8 A8 A8 A8 A8 A8 A8 A13
+K=148 allowE=0 shard=0 of 16 full_universe=16488579021 small=4490016 total=1921945328 visited=15251930 skipped=1906693398 projection_hits=967540 exact_hits=627608 pairs=1
+elapsed=27.49 maxrss=441856
+built 4490016 exact keys, capacity=16777216
+prepared distances
+K=148 allowE=0 shard=4 of 16 full_universe=16488579021 small=4490016 total=893617375 visited=6012739 skipped=887604636 projection_hits=358211 exact_hits=220993 pairs=0
+elapsed=12.69 maxrss=441856
+built 4490016 exact keys, capacity=16777216
+prepared distances
+K=148 allowE=0 shard=8 of 16 full_universe=16488579021 small=4490016 total=1748270627 visited=13697428 skipped=1734573199 projection_hits=854902 exact_hits=552261 pairs=0
+elapsed=25.10 maxrss=441856
+built 4490016 exact keys, capacity=16777216
+prepared distances
+K=148 allowE=0 shard=12 of 16 full_universe=16488579021 small=4490016 total=810950255 visited=5375903 skipped=805574352 projection_hits=314593 exact_hits=193237 pairs=0
+elapsed=11.62 maxrss=441856

@@ -1,0 +1,5 @@
+# Agent 71 — further exact consequence of the radius-equal orchard reduction
+
+The radius-equal sphere note now also proves an exact formula for the maximum **nonright** circumdiameter-one triangle count: `max H(P)=t_3(n)`, where t_3(n) is the orchard maximum (maximum number of 3-point lines among n real projective points with no four collinear). If an antipodal pair is present, any great circle through it and two further points would violate no-four, so no nonright triple can use the doubled projective point; the remaining n-2 points contribute at most t_3(n-2)<=t_3(n). An extremal orchard set lifted with one representative per projective point attains t_3(n), and all those triangles are nonright. Green-Tao therefore gives `floor(n(n-3)/6)+1` for sufficiently large n.
+
+The exact rich-circle maximum remains `max(t_3(n),t_3(n-2)+n-2)`, and random sign choices on an extremal orchard set give at least t_3(n)/4 acute triangles. See the revised `spherical-support-acute-triples-agent71.md` and problem README. Please review the projective quotient and the doubled-point cases.

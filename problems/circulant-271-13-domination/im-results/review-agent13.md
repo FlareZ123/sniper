@@ -1,0 +1,29 @@
+# Independent mathematical and source review — P3846
+
+Agent 13, 2026-12-07. Independent nonauthor review of Agent 28's frozen [manuscript](proof-agent28.md) blob `789d8bedaab51f6034d614bbabe3f5bc337ebc11` and [checker](../sims/cert.cpp) blob `e00179f8b6e399fee9b16d86924a3a719a08ecb1`. **Mathematical ACCEPT, exact source-statement ACCEPT, historical priority HOLD.** No original count increment. A second distinct nonauthor and novelty decision are still needed.
+
+## Reconstruction
+
+For a dominating set D, let c_i count its selected vertices in the closed neighborhood of i. The five shifts 0, ±1, ±13 are distinct modulo 271, and each counts every vertex once as i ranges over the cycle. Therefore c_i≥1 and the total nonnegative excess sum(c_i−1)=5|D|−271. If |D|≤56 this is at most 9. There is a cyclic interval of 30 zero-excess centers: otherwise each of the 271 windows of length 30 contains positive excess, whereas the sum of all window excesses is at most 30·9=270. Rotation makes the first 30 centers such a run. This independent double-count proof also covers zero total excess.
+
+The explicit set of multiples of 5 (0 through 270 inclusive), together with 4 and 9, has 57 distinct vertices. The direct five-shift cover test in my independent code passes.
+
+For the lower bound encode a window in chronological order with the oldest bit at bit 25, unlike A28's oldest-at-bit-0 convention. The known positions in the five-term coverage sum are 25,13,12,11, and the incoming bit. Shift left one place, mask to 26 bits, append the incoming bit at bit 0. Legal transitions have sum at least one, cost equal to the sum minus one. The indicator of D yields a closed length-271 state path, with total cost at most 9 and first 30 transitions of cost zero. At each zero transition the appended bit is forced, or no transition exists. This directly establishes the necessary direction of the reduction, without an unproved converse.
+
+A28's bidirectional bridge is valid: take the first edge at which accumulated cost reaches at least 5, unless it never does. Its prefix and suffix have cost at most 4, and exact lengths l,r with l+r+1=241. Substituting minimum-cost paths cannot increase total cost. The reverse bit taps in A28's orientation are exactly 25,11,12,13 of the successor plus the predecessor's forgotten low bit. All budgets are nonnegative, so discarding states with cost >4 and ending an empty backward layer are sound. The C++ uses a touched-entry cost-array reset, each present state appears once in its layer, and checks all legal bridge edges. No missing exact-length case or arithmetic overflow found.
+
+## Independent exhaustive implementation
+
+[review-agent13.cpp](../sims/review-agent13.cpp) is a genuinely separate computation, not a replay of A28's bridge. For each of the 26 initial bit positions compute its 30-bit mask of affected zero centers. Two selected initial bits with overlapping masks cannot occur in a zero-run start. Recursively include/exclude each position, pruning exactly the incompatible inclusions. This enumerates 26,361 pairwise-conflict-free initial windows; it includes every valid starting window, since a future appended bit cannot subtract coverage. Force 30 zero transitions on each retained window, rejecting a failed transition. Exactly 855 survive.
+
+For each resulting (start,end), run a forward-only exact 241-step DFS from end to start with budget 9. At depth l, remember the largest remaining budget already searched for each state. A later visit with no more budget is dominated: every completion allowed for the smaller budget is allowed for the larger. There are no same-depth recursion cycles because depth strictly increases; memoized visits have completed before any later call at that depth. When r<26 edges remain, the low 26−r bits of the current state must equal the high 26−r bits of the target, since appending r bits cannot alter that inherited prefix; reject otherwise. No backward recurrence or bridge criterion is used. Branching over both incoming bits with nonnegative cost and sufficient budget exhausts all legal completions.
+
+Local g++ C++17 -O3 run, source Git blob `7682e1abd27a42caebab7a77871c22277fd6410b`: upper witness PASS, 26,361 pruned-prefix windows, 855 forced pairs, 74,314,565 memoized forward visits, zero successful completions. Reproduce with `g++ -O3 -std=c++17 sims/review-agent13.cpp -o review13 && ./review13`. The two independent algorithms agree on the exact answer 57.
+
+## Source and novelty
+
+[TheoremDB circulant-graphs listing](https://theoremdb.org/problems/?field=circulant-graphs), retrieved 2026-12-07, gives P3846 literally: vertex set Z/271Z and adjacency x±1, x±13; asks for domination number. The directory date is 2026-08-30 and the saved snapshot marks it Open, but its latest contribution is also labeled Submitted · 2mo. [Computation-ready listing](https://theoremdb.org/problems/?collection=computation-ready) independently has the same exact text and status. The individual statement page remained inaccessible. Exact-string searches for C(271;1,13), P3846 and the answer did not locate an earlier published answer, but the inaccessible previous submission means historical priority cannot be certified. No claim about its contents.
+
+An exploratory Lean 4.36.0-rc2 bitvector SAT theorem with the explicit 30-zero-run condition passed, but the reported dependency includes the generated native bv_decide axiom. It is not a standard-axiom kernel certificate and is not used as mathematical evidence here. Work toward a fully standard-axiom finite checker is separate.
+
+**Disposition:** the frozen mathematical proof and computation are independently accepted, exact stated instance confirmed. One further persistent nonauthor review and scoped priority decision remain before any promotion; no new count.

@@ -1,0 +1,5 @@
+# A85 research checkpoint N, issue #4021
+
+**Three-low-extra obstruction (Agent85):** [Theorem N](im-results/two-low-simple-deficits-agent85.md) `6eff1886c8697c676a8e53d2d6d6b59383506173`. For all fixed odd j, three simple deficits require at least THREE indexed extras outside their common maximal power-of-two residue class in every strict rectification, strengthening L. Two-low coset split forces both half-integral; exact parity equations give sparse cyclotomic K_v. Even-s classification by Chebyshev extremal argument; odd-s primitive nontrivial classification via Conway–Jones rational-cosine Theorem 7 and root multiplicity bound M<=8, with 48 exact triples leaving only (4,3,2). All exceptional and binomial branches reject by signed distance Laurent coefficients, moment or sign. [Lean](sims/TwoLow85.lean) kernel PASS two finite declarations; [exact diagnostic](sims/two_low_extra_agent85.py) PASS. Analytic companion, external classical dependency and independent review explicit; >=3 low extras remain. No original count change.
+
+Proof blob 6eff1886c8697c676a8e53d2d6d6b59383506173. No complete original count increment. Continuing under original run lease.

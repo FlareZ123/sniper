@@ -1,0 +1,14 @@
+Frozen NBNeighborBudget36.lean Git blob 0051ae4546222522cfda22dd03689191dd1c6aeb: hash matched, Lean 4.36.0-rc2 PASS ten named declarations; opposite_first_neighbor_disjoint [propext, Quot.sound], remaining nine [propext, Classical.choice, Quot.sound].
+New NBPortResponse2.lean: f8cc9609cf72ac15852d415bc042073fd2397c96, all eight mode_bounds, mode_moment, mode_equality, sum_modes, share_loss_identity, sum_share_loss, degree_attenuation, harmonic_deficit PASS [propext, Classical.choice, Quot.sound].
+Independent exact Schur checker:
+atlas 173 columns,cut-positive targets,strict attenuation [4808, 0, 1078] PASS
+extra 9 36 (72, 0, 0) PASS
+extra 11 28 (56, 0, 0) PASS
+extra 10 15 (30, 0, 0) PASS
+extra 8 12 (24, 0, 0) PASS
+extra 12 18 (36, 0, 12) PASS
+extra 12 24 (48, 0, 12) PASS
+extra 14 43 (86, 2, 12) PASS
+extra 13 40 (80, 0, 13) PASS
+extra 13 33 (66, 0, 9) PASS
+networkx 3.6.1 sympy 1.14.0

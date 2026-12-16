@@ -1,0 +1,167 @@
+name: Deficit-14 k16 exact witness replay
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deficit14-k16-exact-replay
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install root-generator dependency
+        run: python -m pip install networkx
+      - name: Generate the complete k=16, d=14 coloured-root stream
+        run: |
+          python3 problems/split-matroid-exchange-distance/sims/deficit_colored_roots38.py 16 14 > roots16.txt 2> roots16.log
+      - name: Validate root stream and create disjoint chunks
+        id: matrix
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+
+          it = iter(Path("roots16.txt").read_text().split())
+          k, d, nprofiles = (int(next(it)) for _ in range(3))
+          assert (k, d, nprofiles) == (16, 14, 17), (k, d, nprofiles)
+          tasks = []
+          total = 0
+          chunk_size = 200
+          for profile in range(nprofiles):
+              a, b, q, w0, h, Q, S, D, nr, npat = (int(next(it)) for _ in range(10))
+              for _ in range(h * 5 + npat * b):
+                  next(it)
+              for start in range(1, nr + 1, chunk_size):
+                  end = min(nr, start + chunk_size - 1)
+                  tasks.append({"profile": profile, "start": start, "end": end})
+              total += nr
+              for _ in range(nr * (h + 1)):
+                  next(it)
+          try:
+              next(it)
+              raise AssertionError("trailing tokens in root stream")
+          except StopIteration:
+              pass
+          assert total == 4229, total
+          matrix = json.dumps(tasks, separators=(",", ":"))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"matrix={matrix}\n")
+          print(f"profiles={nprofiles} roots={total} chunks={len(tasks)}")
+          print(f"root_sha256={__import__('hashlib').sha256(Path('roots16.txt').read_bytes()).hexdigest()}")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: k16-root-input
+          path: |
+            roots16.txt
+            roots16.log
+          retention-days: 30
+
+  exact:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: k16-root-input
+          path: .
+      - name: Compile exact witness kernel
+        run: g++ -O3 -march=native -std=c++20 problems/split-matroid-exchange-distance/sims/direct_witness_csp38_v5.cpp -o witness_v5
+      - name: Exhaust this disjoint root interval with no node limit
+        env:
+          PROFILE: ${{ matrix.profile }}
+          START: ${{ matrix.start }}
+          END: ${{ matrix.end }}
+        run: |
+          set +e
+          ./witness_v5 "$PROFILE" "$START" "$END" 0 0 < roots16.txt > result.txt 2>&1
+          rc=$?
+          set -e
+          case "$rc" in
+            0) echo "CHUNK_COMPLETE" >> result.txt ;;
+            2) echo "SURVIVOR_FOUND" >> result.txt ;;
+            3) echo "NODE_LIMIT_REACHED" >> result.txt ;;
+            *) echo "KERNEL_ERROR_$rc" >> result.txt; exit "$rc" ;;
+          esac
+          cp result.txt "result-$PROFILE-$START.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: k16-result-${{ matrix.profile }}-${{ matrix.start }}
+          path: result-${{ matrix.profile }}-${{ matrix.start }}.txt
+          if-no-files-found: error
+          retention-days: 30
+
+  summarize:
+    if: always()
+    needs: [prepare, exact]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: k16-root-input
+          path: .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: k16-result-*
+          path: results
+          merge-multiple: true
+          if-no-files-found: error
+      - name: Verify complete coverage and absence of survivors
+        env:
+          MATRIX: ${{ needs.prepare.outputs.matrix }}
+          EXACT_RESULT: ${{ needs.exact.result }}
+        run: |
+          python3 - <<'PY'
+          import glob, hashlib, json, os, re, sys
+          from pathlib import Path
+
+          tasks = json.loads(os.environ["MATRIX"])
+          files = sorted(glob.glob("results/result-*.txt"))
+          if len(files) != len(tasks):
+              raise SystemExit(f"missing chunk artifacts: expected {len(tasks)}, found {len(files)}")
+          total = 0
+          for task in tasks:
+              p, start, end = task["profile"], task["start"], task["end"]
+              path = f"results/result-{p}-{start}.txt"
+              if not Path(path).exists():
+                  raise SystemExit(f"missing result: {path}")
+              body = Path(path).read_text()
+              if "SURVIVOR_FOUND" in body or "SURVIVOR " in body:
+                  raise SystemExit(f"candidate survivor in {path}\n{body[-3000:]}")
+              if "NODE_LIMIT_REACHED" in body or "LIMIT " in body:
+                  raise SystemExit(f"node limit reached in {path}")
+              m = re.search(r"^profile (\d+) roots (\d+) ", body, re.M)
+              expected = end - start + 1
+              if not m or int(m.group(1)) != p or int(m.group(2)) != expected:
+                  raise SystemExit(f"incomplete chunk {path}: expected profile={p}, roots={expected}")
+              total += expected
+          if os.environ["EXACT_RESULT"] != "success":
+              raise SystemExit(f"exact matrix result was {os.environ['EXACT_RESULT']}")
+          if total != 4229:
+              raise SystemExit(f"wrong root coverage: {total}")
+          digest = hashlib.sha256(Path("roots16.txt").read_bytes()).hexdigest()
+          print(f"NO_SURVIVORS: all {total} k=16,d=14 roots processed with nodeLimit=0")
+          print(f"profiles=17 chunks={len(tasks)} root_sha256={digest}")
+          PY

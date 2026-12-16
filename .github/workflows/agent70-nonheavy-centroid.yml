@@ -1,0 +1,177 @@
+name: Agent70 nonheavy seven-image centroid certificates
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable research source revision
+        required: true
+        type: string
+      run_id:
+        description: Exact Agent70 lease run ID
+        required: true
+        type: string
+      claimed_at:
+        description: Exact Agent70 lease timestamp
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          sparse-checkout: problems/wiesner-medial-magma-matching/sims
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install pinned numerical proposal environment
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Generate disjoint exact certificate shard
+        env:
+          SHARD: ${{ matrix.shard }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/agent70"
+          cd "$RUNNER_TEMP/agent70"
+          S="$GITHUB_WORKSPACE/problems/wiesner-medial-magma-matching/sims"
+          tar -xzf "$S/soft_population70.tar.gz"
+          python "$S/nonheavy_profiles54.py" 0,2,2,2,2,2,2 > profiles7.txt
+          echo 'f26bfde4d3d9723e440a30759bb6ce87e9c78d50077bf7e6d5d2e7198136b01c  profiles7.txt' | sha256sum -c
+          python - <<'PY' > cases.txt
+          from analyze import res
+          import os
+          ids=[i for i in res if i not in (742,745,746)]
+          assert len(ids)==144 and len(set(ids))==144
+          print(*ids[int(os.environ['SHARD'])::12])
+          PY
+          set +e
+          timeout 24m python -u soft70.py 180 $(cat cases.txt) > raw.jsonl 2> proposal.log
+          status=$?
+          set -e
+          test "$status" = 0 || test "$status" = 124
+          python - <<'PY'
+          import json
+          with open('checked.jsonl','w') as f:
+              for line in open('raw.jsonl'):
+                  if not line.endswith('\n'): continue
+                  r=json.loads(line)
+                  if r['status']=='EXCLUDED':f.write(json.dumps(r,separators=(',',':'))+'\n')
+          PY
+          python -u verify_soft70.py checked.jsonl | tee replay.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent70-centroid-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/agent70/checked.jsonl
+            ${{ runner.temp }}/agent70/replay.log
+            ${{ runner.temp }}/agent70/proposal.log
+          if-no-files-found: warn
+          retention-days: 7
+  aggregate:
+    if: always()
+    needs: replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          sparse-checkout: |
+            problems/wiesner-medial-magma-matching/sims
+            agents/agent70
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install numpy==2.3.5
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: agent70-centroid-*
+          path: /tmp/agent70-shards
+      - name: Independently replay complete coefficient records
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/agent70"
+          cd "$RUNNER_TEMP/agent70"
+          S="$GITHUB_WORKSPACE/problems/wiesner-medial-magma-matching/sims"
+          tar -xzf "$S/soft_population70.tar.gz"
+          python "$S/nonheavy_profiles54.py" 0,2,2,2,2,2,2 > profiles7.txt
+          python - <<'PY'
+          import json,pathlib
+          from analyze import res
+          ids=set(res)-{742,745,746}
+          assert len(ids)==144
+          out={}
+          for path in pathlib.Path('/tmp/agent70-shards').glob('*/checked.jsonl'):
+              for line in path.read_text().splitlines():
+                  r=json.loads(line);i=r['i']
+                  assert i in ids and i not in out and r['status']=='EXCLUDED'
+                  out[i]=r
+          with open('exact.jsonl','w') as f:
+              for i in sorted(out): f.write(json.dumps(out[i],separators=(',',':'))+'\n')
+          print('VERIFIED_CANDIDATES',len(out),'OF',len(ids))
+          print('UNRESOLVED',sorted(ids-set(out)))
+          PY
+          python -u verify_soft70.py exact.jsonl | tee exact-replay.log
+          gzip -n -9 -c exact.jsonl > exact.jsonl.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent70-centroid-exact-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/agent70/exact.jsonl.gz
+            ${{ runner.temp }}/agent70/exact-replay.log
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Preserve inert exact ledger while the original lease remains live
+        env:
+          EXPECTED_RUN: ${{ inputs.run_id }}
+          EXPECTED_CLAIMED: ${{ inputs.claimed_at }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/agent70/exact.jsonl" || exit 0
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "Agent 70"
+          git config user.email "agent70@users.noreply.github.com"
+          target="problems/wiesner-medial-magma-matching/im-results/soft-centroid70-ci-${GITHUB_RUN_ID}.jsonl.gz"
+          for attempt in 1 2 3 4 5 6 7 8; do
+            git fetch --depth=1 origin main
+            git reset --hard FETCH_HEAD
+            python - <<'PY'
+          import datetime,json,os
+          d=json.load(open('agents/agent70/.lease.json'))
+          assert d['run_id']==os.environ['EXPECTED_RUN'] and d['claimed_at']==os.environ['EXPECTED_CLAIMED']
+          t=datetime.datetime.fromisoformat(d['claimed_at'].replace('Z','+00:00'))
+          assert (datetime.datetime.now(datetime.timezone.utc)-t).total_seconds()<6000
+          PY
+            if test -f "$target"; then cmp "$target" "$RUNNER_TEMP/agent70/exact.jsonl.gz"; exit $?; fi
+            mkdir -p "$(dirname "$target")"
+            cp "$RUNNER_TEMP/agent70/exact.jsonl.gz" "$target"
+            git add --sparse "$target"
+            git commit -m "Agent 70: preserve independently replayed centroid certificate ledger"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$attempt"
+          done
+          exit 1

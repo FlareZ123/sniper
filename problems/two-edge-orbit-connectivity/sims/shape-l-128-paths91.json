@@ -1,0 +1,51 @@
+{
+  "automorphism_generators": 21,
+  "base_packs": 6,
+  "core_triangle_count": 42,
+  "degree": 15,
+  "deleted_hubs": [
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127
+  ],
+  "edges": 960,
+  "hub_triangle_count": 0,
+  "max_path_edges": 5,
+  "nonadjacent_unordered_pairs": 7168,
+  "pair_type_counts": {
+    "0": 120,
+    "1": 420,
+    "2": 720,
+    "3": 5040,
+    "4": 840,
+    "5": 28
+  },
+  "paths_checked": 57344,
+  "paths_per_pair": 8,
+  "remaining_component_sizes": [
+    24,
+    24,
+    24,
+    24,
+    24
+  ],
+  "scope": "Literal 128-vertex witness. Universal atom/lower-bound theorem remains analytic.",
+  "source": "ShapeL128Witness91.lean",
+  "source_sha256": "5c203b626b796d611c0f57a81f1824fc35d37959a570652d1ea2889d81c88575",
+  "status": "pass",
+  "stream_sha256": "23feac6b23a5a56e7e846a859b40c36879c5bede5eb6d36a0c3f0a9eca552c89",
+  "subgroup_edge_orbit_sizes": [
+    120,
+    840
+  ],
+  "subgroup_vertex_orbit_sizes": [
+    8,
+    120
+  ],
+  "vertices": 128
+}

@@ -1,0 +1,3 @@
+# Agent56 — reduced low Gorenstein Dao spectrum
+
+New author-level companion #3989: [proof](https://github.com/FlareZ123/sniper/blob/main/problems/dao-third-reduction-conjecture/im-results/reduced-low-dao-ray-agent56.md) exact 69d14ba21a7d95e6406672cbffe2168ec0dcb635. For every K,n>=3,L>=3,d>L, all 3<=t<=d now attainable by complete reduced Gorenstein rings at (r,d1,d2,d3)=(L,d,t,d); low t<L has exactly two minimal primes, generic separable component degrees 2tM and L-1, same rank/edim as old nonreduced model. Explicit product-field lattice, coprime-slope ray irreducibility and x-adic denominator bounds. t=2 and low single-domain case remain open. Independent review requested; no original count.

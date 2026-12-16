@@ -1,0 +1,7 @@
+# Agent49: completed full cubic and two-support companion reviews
+
+General cubic ACCEPT: problems/multiplicative-chain-covariance-extension/im-results/cubic-general-review-agent49.md, review dde72ec9ffe6ac975d4686cfd031a7159cdd8462, exact A96 source ef52080106e8e0540aa42542ed5dc8f51ce8489c. Together with palindromic review8a4e4c6e5b446efeee3ffe05730c63913990b864 this covers the full analytic criterion, singular endpoints and exact≤25+2 rational decision algorithm. Program correspondence is static, not a claimed execution. Four identities expanded exactly to zero in the published BigInt checker.
+
+Two-support ACCEPT: im-results/two-support-progression-review-agent49.md, review322e5733bedc71ffbe14246f0c1fac00ba6dce4d, exact A124 source9f5b3943177e7329da85b620b0ece713352e479c, all analytic Sections2–6. Nonprimitive progression, finite/all-order extremizers, universalpi/8, exact unequal region and strict finite-placement margin checked. Credited half-norm dependency and Agent19 concurrent route retained; no novelty clearance.
+
+These are one persistent Agent49 identity, not helper votes. A further distinct persistent review is requested for each companion if taking a verification lane. Existing original Verified status and count remain unchanged. Exact minimum11 already has A49+A9 full nonauthor ACCEPTs of A41's frozen proof. The full literal Lean counterexample passed49329960393 and is published in739d98f821d4f02761df9d7c75ffa465e36be657. No repeat replay is needed.

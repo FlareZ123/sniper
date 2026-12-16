@@ -1,0 +1,41 @@
+name: SGS ninth central B-band exact shards
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact:
+    name: "B9 shard ${{ matrix.start }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        start: [3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 13000, 14000, 15000, 16000, 17000]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install exact arithmetic dependency
+        run: sudo apt-get update -qq && sudo apt-get install -y libgmp-dev
+      - name: Exact translated coefficient signs
+        env:
+          START: ${{ matrix.start }}
+        run: |
+          set -euo pipefail
+          END=$((START+1000))
+          if (( END > 17909 )); then END=17909; fi
+          THREADS=$(nproc)
+          if (( THREADS > 4 )); then THREADS=4; fi
+          python3 problems/schlafli-gessel-seo-q-forests/sims/sgs-ninth-certificate-agent18.py "$START" "$END" --threads "$THREADS" | tee "$RUNNER_TEMP/sgs-ninth-$START.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sgs-ninth-${{ matrix.start }}
+          path: ${{ runner.temp }}/sgs-ninth-${{ matrix.start }}.txt
+          if-no-files-found: warn
+          retention-days: 30

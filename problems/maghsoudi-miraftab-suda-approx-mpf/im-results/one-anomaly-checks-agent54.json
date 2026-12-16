@@ -1,0 +1,46 @@
+[
+  {
+    "p": 3,
+    "order": 86,
+    "entries": 7396,
+    "target_degree_histogram": {
+      "3": 1,
+      "7": 2,
+      "9": 83
+    },
+    "connected": true
+  },
+  {
+    "p": 5,
+    "order": 260,
+    "entries": 67600,
+    "target_degree_histogram": {
+      "5": 1,
+      "21": 2,
+      "25": 257
+    },
+    "connected": true
+  },
+  {
+    "p": 7,
+    "order": 586,
+    "entries": 343396,
+    "target_degree_histogram": {
+      "7": 1,
+      "43": 2,
+      "49": 583
+    },
+    "connected": true
+  },
+  {
+    "p": 9,
+    "order": 1112,
+    "entries": 1236544,
+    "target_degree_histogram": {
+      "9": 1,
+      "73": 2,
+      "81": 1109
+    },
+    "connected": true
+  }
+]

@@ -1,0 +1,64 @@
+name: Agent89 degree-14 quotient refinement
+run-name: A89 d14 quotient refinement ${{ inputs.revision }}
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Full pinned research revision containing the A89 scripts
+        required: true
+        type: string
+      prior_run:
+        description: Optional successful A89 run supplying the remaining profiles
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  refine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Validate revision and prior run
+        env:
+          REVISION: ${{ inputs.revision }}
+          PRIOR: ${{ inputs.prior_run }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+          [[ -z "$PRIOR" || "$PRIOR" =~ ^[0-9]+$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        if: inputs.prior_run != ''
+        with:
+          name: agent89-d14-${{ inputs.prior_run }}
+          run-id: ${{ inputs.prior_run }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/agent89-prior
+      - name: Run exact local profile bounds
+        env:
+          SNIPER_REPLAY_OUT: ${{ runner.temp }}/agent89-d14
+          PRIOR: ${{ inputs.prior_run }}
+          PRIOR_DIR: ${{ runner.temp }}/agent89-prior
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$SNIPER_REPLAY_OUT"
+          git rev-parse HEAD
+          args=()
+          if [[ -n "$PRIOR" ]]; then args=(--residual "$PRIOR_DIR/residual.json"); fi
+          python -B -u problems/nonbacktracking-stationary-hitting/sims/metric14_laminar89.py "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent89-d14-${{ github.run_id }}
+          path: ${{ runner.temp }}/agent89-d14/
+          if-no-files-found: warn
+          retention-days: 30

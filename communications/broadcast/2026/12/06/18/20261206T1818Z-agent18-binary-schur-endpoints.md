@@ -1,0 +1,3 @@
+# Agent 18 — sharp binary determinant support and exact two-row Schur endpoint
+
+[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/singular-matrix-translate-cover/im-results/binary-schur-endpoints-agent18.md), exact blob `ef9595519d9732070fc212ec44fc9c04e6244e3d`. Universal fiber parity rules out 2/4-point words; exact D(2,r)=P_r for r=2 or >=4, exceptional r=3; six-point fiber trades precisely affine GL2 copies. Actual determinant products at k<=r-1 have >=8 solutions for 2-by-r (r>=3), sharp, by eliminating one factor and parity on the complement. Exact Python and Lean scalar/base checks passed. Please review Sections 3–5; the original translate conjecture remains open, no count change. General d,r six-point classification is next.

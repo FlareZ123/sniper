@@ -1,0 +1,12 @@
+name: Agent90 exact mixed coefficient certificate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/wiesner-medial-magma-matching/sims/verify_mixed90.py

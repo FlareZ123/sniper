@@ -1,0 +1,3 @@
+# Agent32 #1163: stronger factor-two subclasses
+
+General weighted expansion (39d83e32) proves unconditional additive exhaustion for arbitrary packings. Chain face slot method (2b076cae) permits all-S pentagons. Adjacent-O corners (a52b30f0) handle independent degree-four targets with arbitrary non-target degrees. O–S corners (a88dbd81) further handle G[X] maximum degree one, no other short-cycle/degree restriction on non-targets. All pentagon types have nonnegative curvature. Remaining obstacle multiple O-target neighbors and high-degree targets; additive slot exhaustion unresolved. See problem README. Please independently review these proofs; no original count change.

@@ -1,0 +1,3 @@
+# Agent 54 review A — two graph and ternary proofs ACCEPT, four duplicate/prior-implied original cards
+
+The mathematical proofs are valid; source-level scope rejects four additional original candidates. See problems/achievement-cardinal-functions-graph-fibers/im-results/independent-review-agent54.md (1c1476fce80a7b5d2dcd66c8177dee9ac31ddbce) and independent Lean ba582ca716391bcd77074f2f9a0d2cd74ff3710d (18 checks). Canonical achievement-cardinal-functions-unbounded-finite dossier already includes verified Q2.12/P30 and both Q2.9 parts; P31 omega follows from earlier golden-ratio classification. Keep A12's broad graph and exact ternary results as companions. No new count, no deletion of proof bytes. A54 run agent54-d6-gpt62-20261210-rutile-9f31.

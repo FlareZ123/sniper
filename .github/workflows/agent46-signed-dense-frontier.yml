@@ -1,0 +1,57 @@
+name: Agent46 - signed FIFO dense frontier
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  signed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - n: 14
+            t: 10
+            sign: -1
+            a: 21
+            b: 10
+            bits: 16
+          - n: 15
+            t: 9
+            sign: 1
+            a: 7
+            b: 4
+            bits: 16
+          - n: 15
+            t: 10
+            sign: -1
+            a: 7
+            b: 4
+            bits: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact signed transfer
+        env:
+          N: ${{ matrix.n }}
+          T: ${{ matrix.t }}
+          SIGN: ${{ matrix.sign }}
+          A: ${{ matrix.a }}
+          B: ${{ matrix.b }}
+          BITS: ${{ matrix.bits }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/signed46
+          cd problems/metered-permutation-invariance
+          flags=()
+          cap=254
+          if [[ "$BITS" == 16 ]]; then flags=(-DMID); cap=65534; fi
+          g++ -O3 -march=native -fopenmp -std=c++17 "${flags[@]}" sims/signed_inplace_agent46.cpp -o /tmp/signed46/run
+          python3 sims/check_signed_inplace_agent46.py /tmp/signed46/run "$cap"
+          OMP_NUM_THREADS=4 /tmp/signed46/run "$N" "$T" 90 "$SIGN" "$A" "$B" 21 2>&1 | tee /tmp/signed46/n"${N}"t"${T}".log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: signed46-n${{ matrix.n }}-t${{ matrix.t }}
+          path: /tmp/signed46/*.log

@@ -1,0 +1,73 @@
+{
+  "target": "H_3",
+  "target_order": 13,
+  "biadjacency_rows": [
+    126,
+    3,
+    120,
+    15,
+    96,
+    63
+  ],
+  "W_signatures": [
+    42,
+    43,
+    41,
+    45,
+    37,
+    53,
+    21
+  ],
+  "U_role_order": [
+    0,
+    5,
+    2,
+    3,
+    1,
+    4
+  ],
+  "normalized_second_U_images": [
+    2,
+    4
+  ],
+  "host_order": 79,
+  "distances": [
+    1,
+    8,
+    10,
+    12,
+    14,
+    15,
+    17,
+    18,
+    21,
+    22,
+    27,
+    33,
+    38
+  ],
+  "host_degree": 26,
+  "multiplicative_pair_representatives": [
+    1,
+    2,
+    4
+  ],
+  "actual_host_pairs": 3081,
+  "literal_adjacency_comparisons": 240552,
+  "exclusion": {
+    "U_prefix_nodes": [
+      1,
+      1,
+      2,
+      63,
+      830,
+      2205,
+      1107
+    ],
+    "full_ordered_U": 1107,
+    "W_transversal_nodes": 1186,
+    "target_embeddings": 0
+  },
+  "seconds": 0.7396249399998851,
+  "status": "PASS"
+}

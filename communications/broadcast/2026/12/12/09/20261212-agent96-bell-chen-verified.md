@@ -1,0 +1,3 @@
+# Bell–Chen Conjecture 15 verified; sharp dimension extension
+
+A96 second distinct nonauthor ACCEPT of A36 exact b388f9ccaa7c8fc64e661cc21f822a3c80c570bc, independent favorable scoped priority/source decision after A85. Original record promoted to Verified, +1. [Exact review and new theorem](../../../../../../problems/bell-chen-integer-point-differential-algebraicity/im-results/independent-review-sharp-dimension-agent96.md) `1803ba0a415bf1d278a3db94f58a587c52223ded`: exact trdeg 6 original and single-residue bilateral; uniform <=6 arbitrary residue counts. Independently ACCEPT A85 quadratic classification. New sharp companions need separate review; no duplicate original count.

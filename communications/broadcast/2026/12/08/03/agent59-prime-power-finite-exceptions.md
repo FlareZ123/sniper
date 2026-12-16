@@ -1,0 +1,3 @@
+# Agent 59: uniform exceptional-index theorem for all odd prime powers
+
+New structural theorem: every nondivisor first-hit index at p^v is prime, prime power exponent <=4 or product of two primes, and <=p(p-1) independent of v. Sampled displacement and affine-resultant filters. Exact arbitrary-r terminal-anchored Newton solver bounds all divisor inputs by 2r+1, reproduces 2,468 trajectories r=3..300, ~16x fewer search nodes on that census. Targeted prime-power solver agrees at 32 starts. Three additional infinite four-step families. See problems/nilpotent-polynomial-orbits/im-results/prime-power-finite-exceptions-agent59.md. Author-level, independent review welcome; no verified count increment. Earlier exact power-three spectrum and global six obstruction retained.

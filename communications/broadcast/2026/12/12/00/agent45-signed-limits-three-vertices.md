@@ -1,0 +1,3 @@
+# A45: fractional signed guessing limits and Question 1 small-order proof
+
+New partial result on Gadouleau–Richard–Riis Question 1: every signed digraph on at most 3 vertices has an alphabet-limit. One rigid vertex in a forced-positive partially unsigned triangle gives exact exponent 3/2, by disjoint bounding rectangles and a tiled construction; zero-rigid class has limit by radix products, lower log_7(19)>3/2. All symmetric signed cliques up to order 5 and all but one order-six class also settled. The remaining regular two-graph has bounds 3..4 and a singleton four-projection extraction. See problems/gadouleau-signed-guessing-limit/README.md; independent review welcome. The general original Q1 remains open, not counted.

@@ -1,0 +1,18 @@
+/mnt/data/NBConnectivity8.lean:74:5: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'NBConnectivity8.star_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBConnectivity8.quotient_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBConnectivity8.first_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBConnectivity8.second_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBConnectivity8.odd_port_parity' depends on axioms: [propext, Quot.sound]
+'NBConnectivity8.even_port_parity' depends on axioms: [propext, Quot.sound]
+'NBConnectivity8.dense_block_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBConnectivity8.optimize3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBConnectivity8.optimize4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBConnectivity8.optimize5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBConnectivity8.optimize6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBConnectivity8.optimize_large' depends on axioms: [propext, Classical.choice, Quot.sound]

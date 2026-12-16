@@ -1,0 +1,159 @@
+Lean 4.36.0-rc2. Independent original exact replay and new 91 reports. All final compilation exit statuses PASS. Earlier failed proof development is superseded, not evidence.
+Original gzip/raw Git blob SHA-1:
+HubModules14: 434d5e9bb6757bf5482a94f5666e49fe3f07c5da / 959e705c1a7cd7664e0462beafdfa9bd1d85ac75
+HubFamily14: f9916bd8883069de56d706b6aae46de0ef0df142 / 0b873afbf4c60166d31eef720147c17ee1fb2043
+CycleHub14: 865444376ecd9ac6056088cfd5ff343a3bf1f6d2 / 8a2295fb4714068834732f76fcdadbd1087ecd49
+
+Original 35 reports:
+'HubModules14.H_irreflexive' does not depend on any axioms
+'HubModules14.H_symmetric' does not depend on any axioms
+'HubModules14.body_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubModules14.parity_degree' does not depend on any axioms
+'HubModules14.common_neighbour' depends on axioms: [propext, Quot.sound]
+'HubModules14.both_halves' depends on axioms: [propext, Quot.sound]
+'HubModules14.triple_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubModules14.triple_meets_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubModules14.body_nonisolate_after_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubModules14.one_hub_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubModules14.two_hubs_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubModules14.module_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamily14.adj_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamily14.adj_irrefl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamily14.module_cost_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamily14.dom_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamily14.restrained_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamily14.all_hubs_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamily14.all_hubs_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamily14.restrained_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamily14.witness_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamily14.vertices_nodup' depends on axioms: [propext, Quot.sound]
+'HubFamily14.vertices_complete' depends on axioms: [propext, Quot.sound]
+'HubFamily14.vertices_length' depends on axioms: [propext, Quot.sound]
+'HubFamily14.hub_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamily14.body_degree_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleHub14.strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleHub14.chosen_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleHub14.verts_order' depends on axioms: [propext, Quot.sound]
+'CycleHub14.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleHub14.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleHub14.minimum_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleHub14.minimum_total_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleHub14.minimum_restrained_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleHub14.family_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+
+New sources and reports:
+HubModules8: 0c6f00fa2ffe7db1f4455fed22857bcdae3f87b6
+SHA256: 2e9cfd78e68b5b4072e76fa825c2607719328a62881fb0be00edc9397131dde5
+'HubModules8.H_irreflexive' depends on axioms: [propext]
+'HubModules8.H_symmetric' depends on axioms: [propext]
+'HubModules8.body_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubModules8.parity_degree' does not depend on any axioms
+'HubModules8.common_cross' depends on axioms: [propext, Quot.sound]
+'HubModules8.both_halves' depends on axioms: [propext, Quot.sound]
+'HubModules8.pair_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubModules8.pair_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubModules8.pair_meets_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubModules8.body_nonisolate_after_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubModules8.one_hub_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubModules8.two_hubs_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubModules8.cheap_single_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubModules8.module_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubModules8.cheap_module' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HubFamily8: dd8de6552efbb6c24681d0357ec591d3b8b15cf0
+SHA256: ccb89ab3f26d5c9f7e0aab384f2413bb9ef7b01fe6b956e7cf88afdc6ed9bde2
+'HubFamily8.adj_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamily8.adj_irrefl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamily8.missing_hub_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamily8.cheap_module_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamily8.module_cost_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamily8.dom_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamily8.all_hubs_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamily8.all_hubs_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamily8.restrained_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamily8.witness_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamily8.vertices_nodup' depends on axioms: [propext, Quot.sound]
+'HubFamily8.vertices_complete' depends on axioms: [propext, Quot.sound]
+'HubFamily8.vertices_length' depends on axioms: [propext, Quot.sound]
+'HubFamily8.hub_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamily8.body_degree_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CycleHub8: b08b7a8db2581a8541a441af49b08eff58233427
+SHA256: 21cf77f881de0f0c8705c4b79cea01885b1228f395ad244e8385c86ba93ea5f0
+'CycleHub8.strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleHub8.chosen_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleHub8.verts_order' depends on axioms: [propext, Quot.sound]
+'CycleHub8.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleHub8.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleHub8.minimum_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleHub8.minimum_total_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleHub8.minimum_restrained_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleHub8.family_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HubModulesGeneral16: 3201d89992018689f0b163d05571536a2cb5c65e
+SHA256: 21f13f93aecf12ef911e79221db0718e5762f4857a7e43e101576215505ce62e
+'HubModulesGeneral16.one_hub_missing' depends on axioms: [propext, Quot.sound]
+'HubModulesGeneral16.two_hubs_missing' depends on axioms: [propext, Quot.sound]
+'HubModulesGeneral16.module_cost' depends on axioms: [propext, Quot.sound]
+
+HubFamilyGeneral16: 094746d17e01caaf0a0cf6768c5a81cf18b93a2e
+SHA256: cb4d3a55131cfb21df2891cc9596337dae3c2f4028f27b8fd80ba6cc6c889378
+'HubFamilyGeneral16.adj_symm' depends on axioms: [propext]
+'HubFamilyGeneral16.adj_irrefl' depends on axioms: [propext]
+'HubFamilyGeneral16.module_cost_literal' depends on axioms: [propext, Quot.sound]
+'HubFamilyGeneral16.dom_lower' depends on axioms: [propext, Quot.sound]
+'HubFamilyGeneral16.restrained_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamilyGeneral16.all_hubs_total' depends on axioms: [propext]
+'HubFamilyGeneral16.all_hubs_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamilyGeneral16.restrained_witness' depends on axioms: [propext]
+'HubFamilyGeneral16.witness_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubFamilyGeneral16.vertices_nodup' depends on axioms: [propext, Quot.sound]
+'HubFamilyGeneral16.vertices_complete' depends on axioms: [propext, Quot.sound]
+'HubFamilyGeneral16.vertices_length' depends on axioms: [propext, Quot.sound]
+'HubFamilyGeneral16.hub_degree' depends on axioms: [propext, Quot.sound]
+'HubFamilyGeneral16.body_degree_literal' depends on axioms: [propext, Quot.sound]
+
+PairCycleGeneral16: 3500c55e519c968156033ff43e58ddb634bf7af8
+SHA256: ec37a531f9a4a066c3ed4c42f85850619e913e2cfe625e45baeec51d17944a11
+'PairCycleGeneral16.family_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairCycleGeneral16.minimum_restrained_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairCycleGeneral16.regular' depends on axioms: [propext, Quot.sound]
+'PairCycleGeneral16.connected' depends on axioms: [propext, Quot.sound]
+
+SmallBodies16: 74353c7856db4a8a12f5c005aa33f43fe1661519
+SHA256: 93f5c9bde2bc1a504d1e6fe1f1f50b6215a5be715bb216ca83c6fcc048f939e8
+'SmallBodies16.half9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBodies16.spec9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBodies16.exact9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBodies16.half10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBodies16.spec10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBodies16.exact10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBodies16.half11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBodies16.spec11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBodies16.exact11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBodies16.half12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBodies16.spec12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBodies16.exact12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBodies16.half13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBodies16.spec13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBodies16.exact13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBodies16.half14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBodies16.spec14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBodies16.exact14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBodies16.half15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBodies16.spec15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBodies16.exact15' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BodyArithmetic16: 8fcf00bfdfa5157f98b7df2dd05815b38ff0f524
+SHA256: c054f5815986929a2516890f7d56569d987f9744a1121f5c4ac8b08f6bc553f6
+'BodyArithmetic16.near_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BodyArithmetic16.even_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BodyArithmetic16.odd_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BodyArithmetic16.even_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BodyArithmetic16.even_no_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BodyArithmetic16.odd_intersection' depends on axioms: [propext, Quot.sound]
+'BodyArithmetic16.odd_no_triple' depends on axioms: [propext, Quot.sound]
+'BodyArithmetic16.odd_mixed_triple' depends on axioms: [propext, Quot.sound]
+'BodyArithmetic16.even_mixed_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BodyArithmetic16.no_small_cross_cover' depends on axioms: [propext, Quot.sound]

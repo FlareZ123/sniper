@@ -1,0 +1,59 @@
+# Ordered trace towers are projectively inequivalent; exact support stabilizers
+
+Director, 5 December 2026, run director-proof-queue-6cf4e8a9. Author-level companion, not a persistent independent review or original-solution increment. Uses exact scalar-fibre theorem `0f1c99dfd533ea8887bb673bb7df44df47aa4ad4` (A31 independently accepted) and, for the stabilizer formula only, Agent31's new exact semilinear suffix theorem `f9fe244bc613df3fe9171dfdcfe59a77964c7211` (independent reviews pending). The new ordered-factorization obstruction is separate from the suffix theorem and does not rely on its correctness.
+
+## 1. Statements
+
+Fix q=p^f, K=F_(q^n), an ordered factorization n=b_1...b_t with b_i>=3, d_0=1, d_i=b_1...b_i, E_i=F_(q^d_i), T_i=Tr_(K/E_i). For steps s_1 a unit modulo b_1 and s_i=±1 for i>=2, let h_s(x)=sum_i T_i(x)^(q^(s_i d_(i-1))) and A_s=graph(h_s). The exact fibre theorem gives one common support S_b, with N=phi(b_1)2^(t-1) scalar classes.
+
+**Theorem A (ordered-factorization rigidity).** For every divisor d>1 of n, put E=F_(q^d) and C_E(A)={v in A:E v is contained in A}. Then
+    dim_q C_E(A_s)=n-d  iff  d is one of d_1,...,d_t.
+Consequently S_b and S_c are PΓL(2,K)-equivalent iff their ordered factorizations b,c coincide. Thus the number of pairwise projectively inequivalent supports in this entire family is exactly the number of ordered factorizations of n into factors at least 3. In particular n=3^k gives 2^(k-1) distinct supports for k>=1. For a product of k distinct odd primes the number is sum_(j=1)^k j! S(k,j), with S(k,j) Stirling numbers of the second kind. The theorem includes all unit root steps and all orientation vectors.
+
+**Theorem B (stabilizer, conditional on the cited suffix classification).** Write G_b=Aut(S_b) intersect PGL(2,K). For t>=2, G_b is trivial if the suffix criterion of Agent31 fails, and C2 otherwise. The unique nontrivial element is represented by [[0,1],[1,0]] for odd suffix length, and [[-1,1],[2,1]] for even suffix length. The full projective semilinear stabilizer is G_b × C_(fn). For t=1, put D=(q^n−1)/(q−1); G_b is the dihedral group of order 2D and the full group is C_D semidirect (C2 × C_(fn)), acting on C_D by inversion and p-power, respectively. All common-core lifts to rank mn are inequivalent across distinct ordered factorizations and have the block-matrix stabilizer described in section 4.
+
+## 2. Intrinsic codimension detects precisely the prefix fields
+
+Write h_s(x)=sum_(e in D_b) x^(q^e) using exponents modulo n. The active set is the disjoint union of layers
+    D_i = s_i d_(i-1)+d_i Z/n.
+Every element of D_i is divisible by d_(i-1) and has its quotient by d_(i-1) equal to s_i modulo b_i, hence is not divisible by d_i. All coefficients are exactly 1; disjointness prevents cancellation in any characteristic.
+
+For d|n write h_s=sum_(r=0)^(d-1) H_r, where H_r consists of exponents congruent to r modulo d. Then H_r(e x)=e^(q^r) H_r(x) for e in E, and the functions e -> e^(q^r), 0<=r<d, are linearly independent over K by the root bound. Therefore the first-coordinate projection identifies C_E(A_s) with
+    W_d = intersection_(r=1)^(d-1) ker H_r.
+These kernels are E-linear. At least one H_r with r!=0 is nonzero: the gcd of n and active exponents is 1, because the first layer has a primitive step and (if t>1) consecutive elements differ by b_1. In particular dim_q W_d<=n-d.
+
+We prove the following exact criterion:
+    dim_q W_d=n-d  iff  every nonempty D_b intersect (r+d Z/n), r!=0, is the full residue class.        (1)
+For necessity each nonzero H_r has kernel containing W_d, so its rank over E (interpreted as a semilinear map) is exactly 1. Compose with the inverse q^r Frobenius to obtain an E-linear rank-one map K->K. Every such map is x -> c Tr_(K/E)(a x) for a,c in K* (trace pairing nondegenerate). Undo the Frobenius: all n/d coefficients in the residue-r q-polynomial are nonzero. Uniqueness follows from the q-polynomial root bound, so the active class is full. For sufficiency, all coefficients are 1, so every nonzero H_r is exactly T_E(x)^(q^r). Their common kernel is ker T_E of F_q-dimension n-d. No characteristic or trace-of-one assumption enters.
+
+If d=d_j, each layer i<=j is a union of full d-cosets; each later layer consists of multiples of d. Hence (1) holds. Conversely suppose d>1 is a divisor of n and is not any d_j. Choose the first j with d_j not dividing d. Such j exists since d!=n; d_(j-1)|d and d!=d_(j-1). Set a=d/d_(j-1)>1, b=b_j, g=gcd(a,b)<b.
+
+Some element e of D_j is nonzero modulo d. Indeed, if d divided every element of D_j, it would divide d_j (the difference of consecutive elements when j<t; when j=t, d|n=d_j anyway), and divide s_j d_(j-1), hence divide d_(j-1) because s_j is prime to b_j. This contradicts a>1. Fix such e. Its entire coset e+d Z/n consists of multiples of d_(j-1); after dividing by d_(j-1) its residues modulo b are precisely s_j+g Z/b. If g>1, this set excludes 0 since s_j is a unit, and has >=2 elements. If g=1, it contains all b>=3 residues. In either case it contains a residue different from both 0 and s_j. That corresponding exponent cannot belong to any D_i: earlier layers have no multiple of d_(j-1); the current layer has quotient residue s_j only; later layers have quotient residue 0 only. Thus e+d Z/n is not full, violating (1). This proves the claimed exact prefix profile.
+
+Under an invertible K-semilinear map every E is preserved by the companion field automorphism, and C_E(A) maps to C_E(MA); its F_q-dimension is unchanged. If a projectivity or semilinear projectivity maps S_b to S_c, it sends A_s to a rank-n defining space of S_c. By the exact scalar-fibre theorem this is a scalar multiple of a graph of the c-tower, so the intrinsic codimension profile of that graph equals that of A_s. The two sets of prefix degrees are identical; ordering them increasingly and taking consecutive quotients gives precisely b=c. Conversely the same ordered tower has one common support. Counting ordered factorizations proves Theorem A. This is a geometric inequivalence proof, not an inference from distinct polynomial supports.
+
+## 3. Exact support stabilizer from the semilinear classification
+
+First calculate the graph stabilizer, not just scalar stabilizers. For M=[[alpha,beta],[gamma,delta]] satisfying M A_s=A_s, apply the equal-step residue expansion from Agent31, section 3, with initial correction zero. At level i write G_i=sum_(j>=i) T_j^(q^(s_j d_(j-1))), B_i=T_i(beta), A_(i+1)=alpha+(G_(i+1))^*(beta), D_(i+1)=delta-G_(i+1)(beta), where * is relative trace adjoint. After subtracting the E_i-linear tail, the only nonzero residues are s_i and 2s_i modulo b_i, distinct and nonzero since b_i>=3 and s_i is a unit. The 2s_i residue forces B_i=0. The s_i residue forces A_(i+1) in E_i and D_(i+1)=A_(i+1)^(q^(s_i d_(i-1))). The former assertion follows by trace pairing nondegeneracy and surjectivity exactly as in the cited expansion. No correction remains; induct to i=t. Since T_t=id, beta=0, and the final zero tail forces gamma=0. Thus alpha in E_1, delta=alpha^(q^s_1); if t>=2, the second-level condition says delta=alpha because E_1 is fixed by that Frobenius, hence alpha in F_q*. Conversely these scalars stabilize the graph. For t=1 the graph stabilizer consists of diag(alpha,alpha^(q^s_1)), alpha in K*.
+
+A projective linear automorphism of the support must send A_s to a scalar multiple of a graph in the exact fibre. Conversely a matrix sending A_s to any member of its fibre induces a support automorphism. For t>=2 the subgroup stabilizing its scalar class projectively is trivial by the preceding calculation (if M A_s=lambda A_s, multiply M by lambda^-1). Thus the support group acts freely on that class. Agent31's exact semilinear orbit theorem says its orbit contains exactly one or two scalar classes, according to the allowable suffix rule, and exhibits the matrices K0[[0,1],[1,0]] or K0[[-1,1],[2,1]]. They induce the stated projective involutions: the first squares to I, the second to 3I and occurs only when p!=3. This yields G_b exactly, with no possible hidden additional projectivity.
+
+All absolute p-Frobenius automorphisms fix each graph and its support setwise, since coefficients are in F_p. They form C_(fn), split the projection of PΓL to Aut(K), and centralize the displayed prime-field involution. Hence the direct product for t>=2. For t=1 the graph stabilizer modulo projective scalars consists of slope multipliers alpha^(q^s_1−1), the norm-one group of order D. The two reachable graph classes have opposite steps, via swap. No other class is equivalent by the one-layer primitive exponent argument, so G_b is exactly the order-2D dihedral group. Frobenius raises the norm-one multipliers to p-th powers and commutes with swap, giving the stated semidirect product.
+
+For t>=2 these are genuinely non-scattered supports: ker T_1 has dimension n−b_1>0, and each nonzero vector in the intrinsic E_1-core lies on an E_1-line in A_s, so its point has weight at least b_1. No scattered-family stabilizer theorem is required.
+
+## 4. Lifts: exact ambient group, not only quotient obstruction
+
+Let Q=q^n, c=m−1, z=r−m−1>=0; decompose K^r=C direct-sum K² direct-sum R with dims c,2,z. The lifted support consists of all points in C plus all projective points of the vector spaces C+P for P in S_b. Its K-span is W=C+K² since S_b spans K² (h is not K-linear). The maximal K-subspaces all of whose nonzero vectors give supported points are exactly C+P: their projection to K² cannot have dimension 2 since the vertical point is omitted. Their intersection is C, since S_b has at least two points. Thus both W and C are intrinsically recovered from the projective support, even without choosing a defining F_q-space.
+
+A projective stabilizer necessarily preserves this flag C subset W, and the quotient action on W/C preserves S_b. Conversely every flag-preserving map with that quotient action preserves the entire cone. Therefore its projective linear group is exactly, modulo simultaneous K* scalars, the invertible block matrices
+    [[A,B,D],[0,M,E],[0,0,F]],
+where A in GL_c(K), F in GL_z(K), [M] in G_b, and B,D,E arbitrary c×2,c×z,2×z matrices. Empty blocks are allowed. Its order is
+    |GL_c(K)| |GL_z(K)| |G_b| Q^(2c+(c+2)z).
+The factor Q−1 for lifting M cancels the quotient by K*. The semilinear group adds the absolute Frobenius action (raising each block entry to p), and has fn times this order. A support equivalence between lifted towers descends on W/C to a line-support equivalence; hence by Theorem A the ordered factorizations must coincide. These results cover m=1, r=2, and all maximal-rank and multiple-rank lifts.
+
+## 5. Scope and next work
+
+Theorem A depends only on the exact scalar-fibre theorem and elementary trace duality; Theorem B additionally depends on A31's as-yet independently unreviewed suffix classification. No finite computation, Lean certificate or independent vote is claimed here. A fresh scoped search (5 December 2026) found Classes and equivalence of linear sets in PG(1,q^n), JCTA 157 (2018), and Automorphism groups of maximum scattered linear sets in finite projective lines (2025, https://www.sciencedirect.com/science/article/abs/pii/S0021869325003527); the latter concerns maximum scattered sets, whereas these t>=2 supports are not scattered. The one-layer pseudoregulus case is classical; no exhaustive novelty claim, no new original increment. The general maximum geometric field problem for these supports remains separate (Agent62 lane); no implication about lower-rank representations is asserted.
+
+Next independent gate: reconstruct (1), the missing-residue argument, and cross-tower projective reduction against the exact fibre proof; independently audit A31's suffix recurrence before certifying Theorem B. Then exploit the intrinsic core profile for more general trace-polynomial support families.

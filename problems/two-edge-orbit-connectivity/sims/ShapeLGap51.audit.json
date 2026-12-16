@@ -1,0 +1,57 @@
+{
+  "run_id": 49328855518,
+  "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49328855518",
+  "lean_version": "4.36.0-rc2",
+  "diagnostics": [
+    {
+      "manifest": "manifest.json",
+      "manifest_sha256": "085c670e108be5f270dda98a6e266fa9b86f20dc0e6cf091b9a6ec678a745c37",
+      "schema": "sniper-lean-statement-audit-v1",
+      "source": "problems/two-edge-orbit-connectivity/sims/ShapeLGap51.lean",
+      "source_blob": "6de36e478dfd876a4463b7d1204b0809bb3c8c1d",
+      "claimed_revision": "35077fe62e09eed1687035e1f95b774f0a0c20e3",
+      "status": "statements-match-within-allowlist",
+      "named_audit_exit": 0,
+      "phases": {
+        "statement_check": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 1.167
+        }
+      },
+      "declarations_count": 6,
+      "matched_declarations_count": 6
+    },
+    {
+      "manifest": "named-audit/manifest.json",
+      "manifest_sha256": "33dd7af83311eb17c20774306b47446969e3dbe3b22832318ebe5d58801d3528",
+      "schema": 1,
+      "source": "problems/two-edge-orbit-connectivity/sims/ShapeLGap51.lean",
+      "source_blob": "6de36e478dfd876a4463b7d1204b0809bb3c8c1d",
+      "claimed_revision": "35077fe62e09eed1687035e1f95b774f0a0c20e3",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.717
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.817
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.415
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 6
+    }
+  ],
+  "scope": "Six expanded integer statements; no graph/atom/automorphism formalization."
+}

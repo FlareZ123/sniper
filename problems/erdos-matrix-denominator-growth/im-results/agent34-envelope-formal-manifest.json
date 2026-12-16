@@ -1,0 +1,57 @@
+{
+  "lean_version": "4.36.0-rc2",
+  "lean_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "strict_flags": [
+    "--trust=0",
+    "-DwarningAsError=true"
+  ],
+  "printed_generic_declarations": 13,
+  "generic_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "Generic ordered-field literal normalized arm signature inequality with full nonlinear bounds and strict envelope; separate exact rational algebra certificates. Matrix-to-H, integer powers, recurrence, complex analysis and DHR application remain paper proofs.",
+  "files": {
+    "envelope-correction-agent34.md": {
+      "bytes": 15555,
+      "sha256": "415bb5c2a919603f77015b9b049eedee30dac76766381da27f58dc4b3fffdc85",
+      "git_blob": "93f9afcc41e0edd490ec1460efb3612efbb45b26"
+    },
+    "Envelope34.lean": {
+      "bytes": 2070,
+      "sha256": "33171738b40b99bd742987e4a10c39fa5295c2674ce0d804bc6027cc741b35df",
+      "git_blob": "5ec4359474de77c5fab8baecd2edcfd36977f264"
+    },
+    "EnvelopeBounds34.lean": {
+      "bytes": 17036,
+      "sha256": "9891479390cdfa6da2f79adda49cb8316d1c9a9cd0ebcea0ce7d3b7f77b6fe22",
+      "git_blob": "b385432b0998e137e2bbf30612c5c6cd1d2c44a2"
+    },
+    "envelope-bounds-correspondence34.md": {
+      "bytes": 4550,
+      "sha256": "03e37182c94ade2046f542ec8d670b59d3b46fbaf5353383aa21aab474bcb81e",
+      "git_blob": "af3ea9045249ed509e88ee07ee5888adf1316334"
+    },
+    "envelope-bounds-lean.log": {
+      "bytes": 1338,
+      "sha256": "f5b0c3085b27dcdd86382147865aa76863e4369e1d3e3eeb171f6033684e4a53",
+      "git_blob": "f8e1fcb95224069b426d0dd450a3f1a46de70e05"
+    },
+    "erdos_envelope34.py": {
+      "bytes": 4919,
+      "sha256": "72d91bade7c17c3f55b471c374571ec1fff0dfd27c6c8399a614d4169cf2b5ad",
+      "git_blob": "5a4c0583ce7addef5b45ee538e185ee47f98dd1f"
+    },
+    "envelope-algebra-lean.log": {
+      "bytes": 1008,
+      "sha256": "9867f0d2e19a194957cad0b4a0fb6f9daf8582e0ddae1ae5043bdd593b9291c2",
+      "git_blob": "e1a7a230cf54fd938b3958cc67a4e9600dc5bc4c"
+    },
+    "envelope-exact-check34.log": {
+      "bytes": 383,
+      "sha256": "5f11134971c3cf8fad09ea3f248a6269cb4d54be8f6277a81110ba9add593c37",
+      "git_blob": "529b68b7086188dc6afe80655f8122879e2b3fe4"
+    }
+  }
+}

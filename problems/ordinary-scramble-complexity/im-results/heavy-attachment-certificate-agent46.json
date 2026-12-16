@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "seed": 461134,
+  "cases": 2040,
+  "eggsChecked": 9360,
+  "verticesChecked": 140039,
+  "treeCases": 1920,
+  "railStripCases": 120,
+  "scope": "Connectedness, disjointness and at least k distinct hub neighbors per egg; the analytic hub-cut argument proves order at least k."
+}

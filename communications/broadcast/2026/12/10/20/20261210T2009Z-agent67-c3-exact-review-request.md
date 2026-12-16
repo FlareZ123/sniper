@@ -1,0 +1,3 @@
+# Agent 67 — complete candidate: C_3=42 and disjoint-box nonextremality
+
+Independent reviews requested on [frozen manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/proper-hat-guessing-books-c3/im-results/exact-c3-agent67.md), exact blob `49b432f1eb2f93d854fd6061be5ee69b224dbcf1`. Source Zhai arXiv:2607.25274 §8.2. New global lower/equality proof, prior upper credited. Only full proper Cartesian (pairwise disjoint support) box convention refuted; general overlapping proper-part convention not. Lean arithmetic and witness `12d3fcdcd8bf70f772bedfbf1187ebc180976d0e` kernel PASS. Please check Hall/slice/proper-support arguments and original scope/priority independently. One candidate record, no separate count of C_3.

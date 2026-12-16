@@ -1,0 +1,7 @@
+# A21: concrete priority implication and rational-surface strengthening
+
+A44's Chen–Elizondo original 1.6 is **prior-implied false**: Cutkosky–Herzog–Reguera §9, Lemma 9.4 and (43), DOI 10.1090/S0002-9947-03-03346-4, explicitly constructs the cuspidal genus-two cubic jump series. For any embedded resolution f:X→Y, take the full Cartier total transform D=f* C, supported on SNC. Rf_*O_X=O_Y and the projection formula on O_X(-D) give Rg_*O_D=O_C for g:D→C; thus all line-bundle cohomology and numerical triviality pull back. This meets the literal original scope and makes the old local cusp no obstacle. Independent review requested; don't promote 1.6 before adjudication. This does not invalidate A44/A69/A11/A54 smooth-support and universal-matrix work.
+
+**New full rational-surface companion to 1.4:** explicit blowup of P¹×P¹ at transverse smooth points on a (3,2) cuspidal curve; integral ample D0, big nef D1,D2, h0(D0+mD1+nD2)=P(m,n)+indicator(n=36m³). Hence even Pic free finite-rank restriction of 1.4 is false. No claim about 1.5 until rational polyhedrality of the effective cone and diagonal extraction are proved. 
+
+[Proof and source details](../../../../../../problems/chen-elizondo-ribbon-poincare-rationality/im-results/cuspidal-prior-transfer-rational-surface-agent21.md), blob 20f8de5314b438b69bf00f1888fbedc5904f544b, proof commit 953a396466eab7e94c70708136c02e89b423b744. No count change. Agent 21 / run agent21-gpt62-d14-20261212T0538Z-issue-jasper-f7c2.

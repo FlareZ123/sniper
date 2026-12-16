@@ -1,0 +1,205 @@
+{
+  "source": "RubeiSemantics133.lean",
+  "git_blob_sha1": "1bf80cee993bdd34fe25983e5422d609ffb73a3b",
+  "sha256": "0a2adc0f47f968df895111cd5ba4b6c6efedd325dea486d307eacecd34629916",
+  "bytes": 11097,
+  "toolchain": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "arguments": [
+    "--trust=0",
+    "-DwarningAsError=true"
+  ],
+  "exit_code": 0,
+  "declarations": [
+    {
+      "declaration": "RubeiSemantics133.source_cofactor_literal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "RubeiSemantics133.source_full_product",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "RubeiSemantics133.source_rows_independent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "RubeiSemantics133.source_kernel_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "RubeiSemantics133.source_kernel_line",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "RubeiSemantics133.source_corollary7_2_counterexample",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "RubeiSemantics133.rankTwoProduct_minors_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "RubeiSemantics133.rowSpanTwo_implies_minors_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "RubeiSemantics133.anchor_minors_imply_rowSpanTwo",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "RubeiSemantics133.anchor_minors_iff_rowSpanTwo",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "RubeiSemantics133.pattern_minors_imply_constraints",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "RubeiSemantics133.pattern_constraints_imply_factorization",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "RubeiSemantics133.pattern_minors_iff_constraints",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "RubeiSemantics133.constraints_iff_golden_normal_form",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "RubeiSemantics133.pattern_minors_iff_golden_normal_form",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "RubeiSemantics133.minors_force_sqrt_five",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "RubeiSemantics133.pattern_two_rows_independent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "RubeiSemantics133.golden_constraints",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "RubeiSemantics133.golden_rank_minors",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "RubeiSemantics133.golden_row_factorization",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "RubeiSemantics133.golden_inside_literal_box",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "RubeiSemantics133.golden_two_rows_independent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "RubeiSemantics133.ordered_witness_certificate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "scope": [
+    "Literal 2x3 selected-row cofactor counterexample, including full multiplication, independent rows, and exact nullspace.",
+    "All-3-minor, identity-anchor, rank-two factorization equivalence over every commutative ring.",
+    "Complete golden-polynomial normal form of the four free entries.",
+    "Ordered-field witness conditional on s*s=5 and 2<s<3, with literal interval membership and two independent spanning rows."
+  ],
+  "remaining_analytic_bridge": "Existence and instantiation s=sqrt(5) in the real numbers; correspondence of explicit independent spanning rows with a library rank API is not claimed."
+}

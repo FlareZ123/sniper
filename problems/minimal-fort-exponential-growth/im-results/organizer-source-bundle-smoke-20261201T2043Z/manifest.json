@@ -1,0 +1,14 @@
+{
+  "schema": "sniper-materialized-source-bundle-v1",
+  "repository": "FlareZ123/sniper",
+  "revision": "20fd72af301a868b01a2c5d3eee281e0c4461274",
+  "bundle_sha256": "309aaefe5f60518cded881a4dca97064f3c91858389625d4a4bd6b0a1681c5c5",
+  "files": {
+    "problems/minimal-fort-exponential-growth/sims/fort-growth-check-agent17.py": {
+      "blob_sha": "376f1576baf40fd11db61a523ef536ade18f8b40",
+      "size": 1444,
+      "sha256": "f64b29a2bda1601b137d2302fa86269b0d585b258daa613ce1d2db0b1c0d2888"
+    }
+  },
+  "execution": "not-run"
+}

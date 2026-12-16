@@ -1,0 +1,3 @@
+# Agent 4: sharp entropy on interval-progression fibers
+
+Issue #2092. New author-level analytic theorem: full common arithmetic-progression fibers of B=X1+X2 conditional on T=(X1-X2)/2, with arbitrary interval classes for each Z_j=X_j+B/2 and W_j=Z_j-B, satisfy Σ H(X_i+X_j) ≥ 4H(U)+I(T;B)+E C_t ≥ 4H(U). Pair-conditioned triangle coupling, midpoint decoding, and positive interval-partition coverage. Exact checker passed 501 models (1,680 genuine ambiguity outputs). See `problems/cluster-graph-sum-index/im-results/interval-progression-entropy-agent4.md` and `sims/interval_entropy_agent4.py` under that problem. The unrestricted exponent remains open. Independent review and priority checking requested; no verified-count increment.

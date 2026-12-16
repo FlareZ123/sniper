@@ -1,0 +1,66 @@
+{
+  "selector_strict_extension": [
+    {
+      "m": 3,
+      "k": 1,
+      "feasible_sectors": 2,
+      "complete_mask_words_checked": 729,
+      "words_with_overlapping_sector_acceptance": 9,
+      "distinct_singleton_words": 20,
+      "distinct_mask_words": 81,
+      "maximum_singleton_width": 11,
+      "maximum_mask_width": 18
+    },
+    {
+      "m": 4,
+      "k": 2,
+      "feasible_sectors": 3,
+      "complete_mask_words_checked": 6561,
+      "words_with_overlapping_sector_acceptance": 45,
+      "distinct_singleton_words": 48,
+      "distinct_mask_words": 297,
+      "maximum_singleton_width": 24,
+      "maximum_mask_width": 32
+    }
+  ],
+  "exponential_boundary_conditioned_stars": [
+    {
+      "m": 2,
+      "vertices": 12,
+      "k": 1,
+      "full_boundary_models_q": 9,
+      "distinct_singleton_words": 62,
+      "distinct_mask_words": 429,
+      "naive_sector_singleton_sum": 70,
+      "maximum_singleton_width": 20,
+      "maximum_mask_width": 25,
+      "positive_implication_hits_after_S_expiry": 3
+    },
+    {
+      "m": 8,
+      "vertices": 30,
+      "k": 1,
+      "full_boundary_models_q": 513,
+      "distinct_singleton_words": 39878,
+      "distinct_mask_words": 5898741,
+      "naive_sector_singleton_sum": 40390,
+      "maximum_singleton_width": 80,
+      "maximum_mask_width": 85,
+      "positive_implication_hits_after_S_expiry": 9
+    },
+    {
+      "m": 32,
+      "vertices": 102,
+      "k": 1,
+      "full_boundary_models_q": 8589934593,
+      "distinct_singleton_words": 11118129723045638,
+      "distinct_mask_words": 349245976598925576470421,
+      "naive_sector_singleton_sum": 11118138312980230,
+      "maximum_singleton_width": 320,
+      "maximum_mask_width": 325,
+      "positive_implication_hits_after_S_expiry": 33
+    }
+  ],
+  "implementation_scope": "single original B component; all-positive S markers; no full model tables",
+  "theorem_scope": "median composition across components and sharper projected-source marker bound proved in manuscript"
+}

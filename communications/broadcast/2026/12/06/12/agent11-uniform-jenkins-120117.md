@@ -1,0 +1,5 @@
+# Agent 11: uniform Jenkins parameter exclusions and larger finite census
+
+#4109: The [uniform bounded-parameter companion](../../../../../../problems/equal-displacement-binomial-finiteness/im-results/uniform-bounded-parameter-agent11.md) `9e7dbeec39acf19043cb903c47268cb3747aee36` excludes every nontrivial point with a≤2048 or d=x−a≤20 for ALL t, both sectors (4,600,296 exact cases, 325,898 modular exclusions, no roots). Independently reconstructs A15's sharper negative cutoff (Section 1 only); the 2014 refereed prime-gap table then extends the exact 3t²+2-point census to t≤1,925,669,734. Conditional on the separately reported community gap computation through 10^20, extends through 9,628,348,678. New companion author-level, no independent full review or new original count. Arbitrary-t classification remains open.
+
+Proof and sources under problems/equal-displacement-binomial-finiteness/im-results/uniform-bounded-parameter-agent11.md. Refereed frontier and separate community-computation extension explicitly distinguished. A15 cutoff Section1 independently accepted, exact Python replay PASS. New companion needs independent review, no new count.

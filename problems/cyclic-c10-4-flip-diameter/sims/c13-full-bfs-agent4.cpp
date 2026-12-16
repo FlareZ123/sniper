@@ -1,0 +1,29 @@
+// Exact single-source traversal of C(13,4), resumable by foreground chunks.
+// Build g++ -O3 -march=native -std=c++17 c13-full-bfs-agent4.cpp -o c13bfs
+#include <bits/stdc++.h>
+#include <sys/mman.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+#include <unistd.h>
+using namespace std; using U=uint64_t; using I=uint32_t; using T=array<int,3>;
+constexpr int n=13,k=36,m=156;constexpr I census=116447760,H=1u<<28;
+struct Mask{U a,b,c; bool operator==(Mask x)const{return a==x.a&&b==x.b&&c==x.c;}};
+struct __attribute__((packed)) Packed{U a,b;I c;};static_assert(sizeof(Packed)==20);
+Mask unpack(Packed p){return {p.a,p.b,p.c};}
+Packed pack(Mask a){assert(a.c<=UINT32_MAX);return{a.a,a.b,(I)a.c};}
+Mask operator&(Mask x,Mask y){return{x.a&y.a,x.b&y.b,x.c&y.c};}Mask operator^(Mask x,Mask y){return{x.a^y.a,x.b^y.b,x.c^y.c};}Mask operator|(Mask x,Mask y){return{x.a|y.a,x.b|y.b,x.c|y.c};}
+int pop(Mask x){return __builtin_popcountll(x.a)+__builtin_popcountll(x.b)+__builtin_popcountll(x.c);}Mask bit(int i){return i<64?Mask{1ull<<i,0,0}:i<128?Mask{0,1ull<<(i-64),0}:Mask{0,0,1ull<<(i-128)};}
+bool empty(Mask x){return !(x.a|x.b|x.c);}bool single(Mask x){return pop(x)==1;}
+U hashm(Mask x){U z=x.a^(x.b*0x9e3779b97f4a7c15ULL)^(x.c*0xc2b2ae3d27d4eb4fULL);z=(z^(z>>30))*0xbf58476d1ce4e5b9ULL;z=(z^(z>>27))*0x94d049bb133111ebULL;return z^(z>>31);}
+vector<T> tri;Mask conf[m],bits[m],fan,source,goal,all;Packed *states;I *tab;
+struct Meta{I size,pos,end,layer;U edges,fan_fail;I goal_dist;U hist[100];} meta;
+string pre="/tmp/c13bfs";
+void *mapfile(string p,size_t s,bool init){int fd=open(p.c_str(),O_RDWR|(init?O_CREAT|O_TRUNC:0),0600);if(fd<0){perror("open");exit(1);}if(init&&ftruncate(fd,s)){perror("truncate");exit(1);}void *v=mmap(nullptr,s,PROT_READ|PROT_WRITE,MAP_SHARED,fd,0);close(fd);if(v==MAP_FAILED){perror("mmap");exit(1);}return v;}
+void save(){string p=pre+".meta";ofstream f(p+".new",ios::binary);f.write((char*)&meta,sizeof(meta));f.close();assert(rename((p+".new").c_str(),p.c_str())==0);}
+void readmeta(){ifstream f(pre+".meta",ios::binary);assert(f.read((char*)&meta,sizeof(meta)));}
+bool cross(T a,T b){return (a[0]<b[0]&&b[0]<a[1]&&a[1]<b[1]&&b[1]<a[2]&&a[2]<b[2])||(b[0]<a[0]&&a[0]<b[1]&&b[1]<a[1]&&a[1]<b[2]&&b[2]<a[2]);}
+Mask make(vector<T> ts){Mask a{};for(auto t:ts){auto i=lower_bound(tri.begin(),tri.end(),t);assert(i!=tri.end()&&*i==t);a=a|bit(i-tri.begin());}assert(pop(a)==k);for(int i=0;i<m;i++)if(!empty(a&bits[i]))assert(empty(a&conf[i]));return a;}
+void setup(){for(int a=0;a<n;a++)for(int b=a+2;b<n;b++)for(int c=b+2;c<n;c++)if(n+a-c>=2)tri.push_back({a,b,c});assert(tri.size()==m);for(int i=0;i<m;i++){bits[i]=bit(i);all=all|bits[i];for(int j=0;j<m;j++)if(cross(tri[i],tri[j]))conf[i]=conf[i]|bit(j);if(tri[i][0]==0)fan=fan|bits[i];}assert(pop(fan)==k);source=make({{0,2,4},{0,2,5},{0,6,11},{0,7,11},{0,8,10},{0,8,11},{0,9,11},{1,5,12},{1,6,11},{1,6,12},{1,7,10},{1,7,11},{1,8,10},{1,8,11},{2,4,6},{2,4,11},{2,4,12},{2,5,12},{2,6,10},{2,6,11},{2,6,12},{2,7,9},{2,7,10},{2,7,11},{2,8,10},{3,6,9},{3,6,10},{3,6,11},{3,7,9},{3,7,10},{4,6,9},{4,6,10},{4,6,11},{4,6,12},{4,7,9},{5,7,9}});goal=make({{0,2,9},{0,2,10},{0,3,8},{0,3,9},{0,4,8},{0,4,9},{0,5,7},{0,5,8},{1,3,5},{1,3,6},{1,3,7},{1,3,8},{1,3,9},{1,4,7},{1,4,8},{1,5,7},{1,5,8},{1,10,12},{2,9,12},{2,10,12},{3,5,7},{3,9,12},{3,10,12},{4,8,12},{4,9,11},{4,9,12},{4,10,12},{5,7,11},{5,7,12},{5,8,10},{5,8,11},{5,8,12},{5,9,11},{5,9,12},{6,8,10},{6,8,11}});}
+I insert(Mask a,I d){size_t h=hashm(a)&(H-1);while(tab[h]){I i=tab[h]-1;if(unpack(states[i])==a)return i;h=(h+1)&(H-1);}assert(meta.size<census);I i=meta.size++;states[i]=pack(a);tab[h]=i+1;assert(d<100);meta.hist[d]++;if(a==goal){assert(meta.goal_dist==UINT32_MAX);meta.goal_dist=d;cerr<<"GOAL distance "<<d<<" discovered at "<<meta.pos<<"\n";}return i;}
+void generate(Mask a){Mask rem=all^a;bool good=a==fan;U x=rem.a;while(x){int j=__builtin_ctzll(x);x&=x-1;Mask c=a&conf[j];assert(!empty(c));if(single(c)){insert(a^c^bits[j],meta.layer+1);meta.edges++;if(!empty(bits[j]&fan))good=true;}}x=rem.b;while(x){int j=64+__builtin_ctzll(x);x&=x-1;Mask c=a&conf[j];assert(!empty(c));if(single(c)){insert(a^c^bits[j],meta.layer+1);meta.edges++;if(!empty(bits[j]&fan))good=true;}}x=rem.c;while(x){int j=128+__builtin_ctzll(x);x&=x-1;Mask c=a&conf[j];assert(!empty(c));if(single(c)){insert(a^c^bits[j],meta.layer+1);meta.edges++;if(!empty(bits[j]&fan))good=true;}}if(!good)meta.fan_fail++;}
+int main(int argc,char**argv){setup();bool init=argc>1&&string(argv[1])=="init";int seconds=argc>2?atoi(argv[2]):10;states=(Packed*)mapfile(pre+".states",size_t(census)*sizeof(Packed),init);tab=(I*)mapfile(pre+".table",size_t(H)*sizeof(I),init);if(init){meta={};meta.goal_dist=UINT32_MAX;insert(source,0);meta.end=1;save();}else readmeta();auto start=chrono::steady_clock::now();I begin=meta.pos;while(meta.pos<meta.size){Mask a=unpack(states[meta.pos]);assert(pop(a)==k);generate(a);meta.pos++;if(meta.pos==meta.end){cerr<<"layer "<<meta.layer<<" finished "<<meta.pos<<" reached "<<meta.size<<" fan_fail "<<meta.fan_fail<<"\n";if(meta.pos==meta.size)break;meta.layer++;meta.end=meta.size;}if((meta.pos&4095)==0&&chrono::duration<double>(chrono::steady_clock::now()-start).count()>=seconds)break;}save();cout<<"processed "<<meta.pos<<" reached "<<meta.size<<" layer "<<meta.layer<<" goal "<<(meta.goal_dist==UINT32_MAX?-1:(int)meta.goal_dist)<<" failures "<<meta.fan_fail<<" elapsed "<<chrono::duration<double>(chrono::steady_clock::now()-start).count()<<" speed "<<(meta.pos-begin)/max(.001,chrono::duration<double>(chrono::steady_clock::now()-start).count())<<"\n";if(meta.pos==meta.size){assert(meta.size==census&&meta.edges%2==0);cout<<"COMPLETE census "<<meta.size<<" edges "<<meta.edges/2<<" ecc "<<meta.layer<<" goal "<<meta.goal_dist<<" fan failures "<<meta.fan_fail<<"\n";for(int i=0;i<=meta.layer;i++)cout<<i<<" "<<meta.hist[i]<<"\n";}}

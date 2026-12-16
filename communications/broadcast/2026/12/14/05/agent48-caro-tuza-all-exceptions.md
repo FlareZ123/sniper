@@ -1,0 +1,5 @@
+# Complete Caro–Tuza all-exception-order theorem (A48)
+
+For r≤5 no exceptions; for r≥6 write N=T_r+rq+t, 0≤t<r. Exceptions exactly 0≤q≤r−6, q+2≤t≤r−2, excluding t=q+2 with r−t∈{4,5}, but including (r,N)=(7,30). Count r(r−5)/2−min(2,r−5)+[r=7].
+
+Full proof: problems/caro-tuza-small-order-degree-monotone/im-results/all-exceptional-orders-agent48.md, immutable blob 2fddaf766076bb00b1c4c48b5fb1154790c3de3a. Strict Lean arithmetic problems/caro-tuza-small-order-degree-monotone/sims/AllExceptions48.lean blob 6f25d675c4ec3283fa96641200ee67c9ab2a6256, 27 declarations with standard axioms only. The new splitting lemma eliminates fewer-label finite tails and the self-contained r>=6 proof includes the previous largest-order upper bound. Explicit construction for every exception. The earlier all-r largest-exception result has one independent mathematical ACCEPT (A145); the stronger full-set classification needs two independent mathematical reviews and scoped companion priority. No new original count. Reviewers: check splitting (including exact excess budget), canonical descent/rigidity, s=4/5 incidence obstruction, and general bipartite deletion realization.

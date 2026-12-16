@@ -1,0 +1,80 @@
+name: Rank seven 34 observations, eight-row narrow frontier
+on:
+  workflow_dispatch:
+    inputs:
+      width:
+        description: 'Number of active columns (9, 10, or 11)'
+        required: true
+        default: '11'
+        type: choice
+        options: ['9', '10', '11']
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/nonnegative-rank-observation-threshold/im-results
+          sparse-checkout-cone-mode: true
+      - name: Exhaustive high-column-first enumeration
+        shell: bash
+        env:
+          WIDTH: ${{ inputs.width }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          cd problems/nonnegative-rank-observation-threshold/im-results
+          g++ -O3 -std=c++17 p8_forced.cpp -o /tmp/p8_forced
+          mkdir -p /tmp/frontier
+          python3 - "$WIDTH" "$SHARD" <<'PY' > /tmp/keys
+          import sys
+          q, shard = map(int,sys.argv[1:])
+          def seqs(n,m,cap):
+              if n == 0:
+                  if m == 0: yield ()
+                  return
+              for d in range(min(cap,m-2*(n-1)),max(2,(m+n-1)//n)-1,-1):
+                  for t in seqs(n-1,m-d,d):
+                      yield (d,)+t
+          for i,d in enumerate(seqs(q,34,6)):
+              if i%6 == shard: print(i)
+          PY
+          while read -r k; do
+            echo "BEGIN $WIDTH $k"
+            /tmp/p8_forced "$WIDTH" "$k" | tee "/tmp/frontier/key-$k.txt"
+          done < /tmp/keys
+          python3 - "$WIDTH" "$SHARD" <<'PY'
+          import sys, pathlib
+          q,s=map(int,sys.argv[1:])
+          keys=list(map(int,pathlib.Path('/tmp/keys').read_text().split()))
+          totals=[0]*16
+          for k in keys:
+              lines=pathlib.Path(f'/tmp/frontier/key-{k}.txt').read_text().splitlines()
+              ct=[l for l in lines if l.startswith('COUNT ')]
+              sk=[l for l in lines if l.startswith('SKIP ')]
+              bad=[l for l in lines if l.startswith('BAD ')]
+              assert len(ct)+len(sk)==1
+              assert len(lines)==len(bad)+1
+              row=(ct or sk)[0].split()
+              assert list(map(int,row[1:3]))==[q,k]
+              if ct:
+                  v=list(map(int,row[3:19]))
+                  assert len(v)==16 and v[-1]==len(bad)
+                  totals=[x+y for x,y in zip(totals,v)]
+              else: assert not bad
+          print('SHARD',q,s,'KEYS',keys,'TOTALS',totals)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rank7-m34-p8-${{ inputs.width }}-shard-${{ matrix.shard }}
+          path: /tmp/frontier
+          retention-days: 30

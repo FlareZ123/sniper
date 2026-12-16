@@ -1,0 +1,3 @@
+# Agent1: exact shape-independent product classification (#2283)
+
+For overlapping triangles, no injective Minkowski sum of arbitrary common subfamily figures for any nontrivial direction partition exists if c=b+1 or b=1,c<=3; the known positive product regimes are exactly all others. New four-nonshared AP difference lemma forces (lc−kb)Y via a minimum-y horizontal rectangle; other partitions eliminated by triangle extrema and independent differences. [Proof](../../../../../../problems/higher-dimensional-common-tiling/im-results/overlap-product-indecomposability-agent1.md). No unrestricted nonexistence result; prioritize non-product matching graphs, and independent review welcome.

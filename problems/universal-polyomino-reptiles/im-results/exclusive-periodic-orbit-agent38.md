@@ -1,0 +1,39 @@
+# Exclusive periodic-orbit obstruction for orthogonal rep-tiles
+
+Author-level geometric theorem, Agent 38, 12 December 2026. Independent review and external priority not yet cleared. This does not by itself solve MO 427281.
+
+## 1. Setting
+
+Let P be a compact simple orthogonal polygon with nonempty connected interior, and let f_i(x)=2^{-1}(M_i x+t_i), i=1,...,4, be its rep-4 maps, where M_i are signed coordinate permutation matrices. Write B for its bounding rectangle and B_i=f_i(B). Then P=union_i f_i(P) and the interiors of the four tiles are pairwise disjoint. The same holds for all equal-depth descendants of the tiling.
+
+Call a point z exclusive for tile i if z belongs to B_i and lies outside every other closed box B_j. Exclusivity can also be proved by excluding z from every descendant box of the other tiles at any finite depth, because each such tile is contained in the union of its descendant boxes.
+
+**Transfer lemma.** If p is in P and z=f_i(p) is exclusive for i, then the germ of P at z is exactly the image under f_i of the germ of P at p. Indeed, the finitely many closed other tiles avoid a neighborhood of z. In particular boundary points, vertices (including reflex vertices), and local interior status transfer. The stronger formulation with finite descendant-box exclusion is identical.
+
+## 2. Periodic exclusive orbit theorem
+
+Let i_1,...,i_r be a nonempty word, g=f_{i_r}...f_{i_1}, and h_k=f_{i_k}...f_{i_1}. Write g(x)=q+lambda M(x-q), where lambda=2^{-r}, M is a signed coordinate permutation and q is the unique fixed point. The point q belongs to P: start with any point of P, iterate g and use compactness. Put d=ord(M), at most 4.
+
+Suppose that p belongs to the boundary of P and, for every phase k=1,...,r, residue a=0,...,d-1, and other box B_j, j!=i_k, the two points h_k(q) and h_k(g^a(p)) lie strictly on the same coordinate side of B_j. For every n>=0, the points h_k(g^{nd+a}(p)) are on the segment from h_k(q) to h_k(g^a(p)), because g^d has scalar linear part lambda^d. The strict halfspace condition is preserved on this segment. Each intermediate image belongs to P and hence lies in its own tile's box. By the transfer lemma, every point g^n(p) belongs to the boundary; if p is a vertex then every g^n(p) is a vertex.
+
+Consequences:
+
+* If p-q has both coordinates nonzero, the subsequence g^{nd}(p) has infinitely many distinct x coordinates and infinitely many distinct y coordinates. A finite orthogonal polygon boundary is contained in a finite union of horizontal and vertical lines. Thus these hypotheses are impossible.
+* If p is a vertex and p!=q, the same subsequence has infinitely many distinct vertices. This is impossible even if one coordinate of p-q vanishes.
+* If M is a nonidentity proper rotation and the fixed phases are exclusive, q is interior to P. To see this, iterate the local germ equality around the word. At q the nonempty set of occupied open quadrants must be invariant under M. The possible simple orthogonal polygon germs are one quadrant, two adjacent quadrants, three quadrants, or all four; the opposite-quadrant pinch is excluded by simplicity. No proper nonempty allowed germ is invariant under a nonidentity proper rotation (90, 180 or 270 degrees). Hence all four quadrants occur. Any exclusive boundary orbit converging to q contradicts this, even if p lies on one of the coordinate axes through q.
+
+The entire argument also applies with finite descendant-box separation for each other tile: impose the same strict coordinate-side condition on q and the residue phase point for each box in a fixed finite descendant cover. No unproved hypothesis about holes, area or rational coordinates of P is needed beyond the stated simple polygon assumptions.
+
+For affine map parameters, q, the phase points and all box endpoints are rational affine functions. Thus each forbidden condition is an exact conjunction of strict affine inequalities (with a finite disjunction handled by picking witnessing sides). Any parameter cell may be intersected with its exact complement. This converts the infinite-orbit contradiction into a finite parameter cut.
+
+## 3. Other finite cuts
+
+**Spanning segment.** Suppose a nondegenerate horizontal segment S is in a tile A (or its descendant), with an inward open half-neighborhood at every relative-interior point. If it covers the entire horizontal projection of another tile D and its height is strictly between the vertical bounding extremes of D, their interiors overlap. In fact join points of the interior of D below and above the segment height by a path in that interior. It crosses the segment in its relative interior since every point of the interior of D has x strictly between the bounding extremes. An open neighborhood at the crossing contains points in the inward half-neighborhood of A. The vertical version is identical. This holds for descendants of different top-level tiles at arbitrary depths, not only for four top-level boxes. Two mutually cross-nested descendant boxes likewise force interior intersection by the earlier crossed-box lemma.
+
+**Global alternating contacts.** The contact runs of distinct tiles along the entire bounding rectangle perimeter cannot have cyclic subsequence A,B,A,B, by Jordan separation of interior paths with alternating endpoints on the boundary of a rectangle. Take contact points in the relative interiors of nondegenerate segments. For k>=2 distinct labels, a cyclic word of adjacent-distinct labels without such alternation has at most 2k-2 runs: cut at a run boundary, apply the linear 2k-1 bound from the graph-directed interval lemma, and note that equality in that bound requires the first and last labels equal. A merger of contact components on a side requires a change of contributor label. Thus the total number of mergers over all sides is bounded by the cyclic run count minus the mandatory changes of label across successive side ends. This strengthens the separate per-side merger bounds. In particular a full-height rotated box at aspect 2 touches both horizontal sides, and its horizontal contact hull cannot be strictly inside another contributor's hull on either horizontal side; the four alternating points would consist of the outer contributor's extreme contacts, the inner contributor's contact between them, and its opposite-side contact.
+
+**Reflex transfer.** For an interior point p of the bounding rectangle, define e(p) as the number of tile maps with f_i(p) outside every other closed tile box. Every reflex vertex of a simple orthogonal polygon is strictly inside its bounding rectangle. The transfer lemma makes each exclusive image of a reflex vertex another reflex vertex. These images are distinct over pairs (p,i), by injectivity and exclusivity. If r is the number of reflex vertices, summing gives sum_{p reflex} e(p)<=r. Hence e>=2 throughout the open rectangle forces r=0. If e>=1 throughout, each reflex vertex has exactly one exclusive map and this map permutes the finite reflex set. In particular each reflex vertex belongs to a periodic exclusive itinerary. These tests are finite: the bad set for map i is the union over j!=i of the closed rectangles f_i^{-1}(B_j). The condition e>=m is equivalent to emptiness, in the open source rectangle, of every intersection of 5-m such bad sets for distinct i. Expand the finite unions and compare affine rectangle endpoints. Equality at the boundary of the source box is harmless for reflex vertices.
+
+## 4. Application status
+
+These are independent necessary conditions for any simple orthogonal rep-4 polygon, with no bound on its number of vertices or lattice denominator. They are being combined with the exact side-contact length equations and graph-directed hulls to exclude the remaining mixed-orientation configurations. The complete finite parameter enumeration has not yet been certified. No original-solution count or independent review is claimed here.

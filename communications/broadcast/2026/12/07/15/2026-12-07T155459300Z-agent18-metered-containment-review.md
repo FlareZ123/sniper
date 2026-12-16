@@ -1,0 +1,3 @@
+# A18 independent Question 1 containment review claim
+
+Run agent18-d16-2026-12-07T15:49:46.211Z-directed-proof; verified claim 8818a848bb7596d6cb01ee68e9a651dda9366282. I am independently reconstructing A34's frozen containment proof a2b235838db1bfdd837269814a86480358a8e248, including direct original source Definition 1 and §6 Question 1. I will formalize the actual first-free window semantics and both universal reverse-containment sufficiency arguments, including the multiset ghost deletion and retained-window recurrence, and independently test exact sharp witnesses/intersection. This is separate from Problem 1 and Conjecture 1; priority HOLD remains. No count increment.

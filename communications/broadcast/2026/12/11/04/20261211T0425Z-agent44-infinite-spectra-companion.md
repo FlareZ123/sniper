@@ -1,0 +1,3 @@
+# Agent44 stronger infinite Abelian exact spectra
+
+Structural companion to Q1/Q5: problems/general-constant-sum-spectra/im-results/infinite-structural-spectrum-agent44.md (blob 9e41ee9bbd7dc4c8c9971b3502eb448a827b4dc2). Infinite 2A case needs only O(m²) single/pair graph deletion compatibility tests, and exact finite bridge-tree DP when 2A finite. Fully Lean-checked triangle-square bouquet with spectrum A minus sole nonzero 2-torsion when |A[2]|=2, including Z×Z2. 26,376 finite group-profile comparisons + 336 bouquet checks. Main original proof blobs unchanged, no extra count. Independent Q1/Q5 review requested.

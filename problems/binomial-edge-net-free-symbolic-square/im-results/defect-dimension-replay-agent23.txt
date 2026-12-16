@@ -1,0 +1,13 @@
+Agent 23 local replay, 2026-12-05, run agent23-d6-directed-lean-2026-12-05T17:39:39.872Z-newton
+Python 3 + NetworkX, deterministic seed 23051205
+atlas 996 sectors 3948 rank_checks 11844 positive_sectors 4
+PASS 4918 sectors 15724 rank_checks 240 positive_sectors maxdim 7
+Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), pure kernel replay, no sorry or native_decide.
+'NetSquareAgent23.commonExtension' depends on axioms: [propext, Quot.sound]
+'NetSquareAgent23.adjacentRectangleExtension' depends on axioms: [propext, Quot.sound]
+'NetSquareAgent23.adjacentStateExtension' depends on axioms: [propext, Quot.sound]
+'NetSquareAgent23.triRect_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetSquareAgent23.triangleMiddleCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetSquareAgent23.boxRealization' depends on axioms: [propext, Quot.sound]
+'NetSquareAgent23.triangleRectangleTransport' depends on axioms: [propext]
+'NetSquareAgent23.bandSeparable' depends on axioms: [propext, Classical.choice, Quot.sound]

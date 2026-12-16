@@ -1,0 +1,76 @@
+name: Metered n14 grouped exact signed certificates (Agent56)
+on:
+  workflow_dispatch:
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        meter: [9, 10]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+      - name: Replay independent naive grouped-transfer diagnostic
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/metered-permutation-invariance/sims
+          g++ -O3 -march=native -fopenmp -std=c++17 grouped_transfer101.cpp -o "$RUNNER_TEMP/grouped101-check"
+          python3 test_grouped101.py "$RUNNER_TEMP/grouped101-check"
+      - name: Run n14 grouped signed transfer
+        shell: bash
+        env:
+          METER: ${{ matrix.meter }}
+        run: |
+          set -euo pipefail
+          cd problems/metered-permutation-invariance/sims
+          free -h
+          export OMP_NUM_THREADS="$(nproc)"
+          g++ -O3 -march=native -fopenmp -std=c++17 grouped_transfer101.cpp -o "$RUNNER_TEMP/grouped101"
+          if [ "$METER" = 9 ]; then
+            "$RUNNER_TEMP/grouped101" 9 100 1 17 10 1 1 1 1 1 1 1 1 1 1 4 2>&1 | tee "$RUNNER_TEMP/certificate.txt"
+          elif [ "$METER" = 10 ]; then
+            "$RUNNER_TEMP/grouped101" 10 100 -1 17 10 1 1 1 1 1 1 1 1 1 5 2>&1 | tee "$RUNNER_TEMP/certificate.txt"
+          else
+            exit 2
+          fi
+      - name: Check state coverage and all-length tail conditions
+        shell: bash
+        env:
+          METER: ${{ matrix.meter }}
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP/certificate.txt" "$METER" <<'PY'
+          import re, sys
+          path, meter = sys.argv[1], int(sys.argv[2])
+          text = open(path, encoding="utf-8").read()
+          expected = 58242240
+          m = re.search(r"state=(\\d+)", text)
+          assert m and int(m.group(1)) == expected, (m.group(1) if m else None, expected)
+          rows = []
+          for line in text.splitlines():
+              p = line.split()
+              if len(p) == 5 and p[0].isdigit():
+                  rows.append(tuple(map(int, p)))
+          assert rows and rows[0][0] == 1 and all(b[0] == a[0] + 1 for a,b in zip(rows, rows[1:])), rows[-5:]
+          tail_start = 21 - meter
+          terminal_h, terminal_min, terminal_empty, divisor, maxabs = rows[-1]
+          prefix = [r[2] for r in rows if tail_start <= r[0] < terminal_h]
+          print("meter", meter, "states", expected, "terminal", rows[-1], "tail_start_h", tail_start,
+                "prefix_min", min(prefix) if prefix else "covered by terminal positivity")
+          if terminal_min > 0:
+              assert all(x > 0 for x in prefix), prefix
+              print("ALL_LENGTH_TAIL_CERTIFICATE", meter, "H", terminal_h)
+          else:
+              print("NO_ALL_STATE_CERTIFICATE", meter, "H", terminal_h)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: metered-n14-grouped-t${{ matrix.meter }}-agent56
+          path: ${{ runner.temp }}/certificate.txt
+          if-no-files-found: warn
+          retention-days: 7

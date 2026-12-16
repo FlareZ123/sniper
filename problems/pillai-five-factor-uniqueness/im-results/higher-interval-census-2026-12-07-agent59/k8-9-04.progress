@@ -1,0 +1,38 @@
+sieve 1085777046
+primes 54978785
+tasks 67940
+SELECT TASKS [55031,56107) of 67940
+PREFIX k=8 p=37 p2=61 tasks=45
+PREFIX k=8 p=37 p2=67 tasks=101
+PREFIX k=8 p=37 p2=71 tasks=90
+PREFIX k=8 p=37 p2=79 tasks=71
+PREFIX k=8 p=37 p2=89 tasks=65
+PREFIX k=8 p=37 p2=97 tasks=59
+PREFIX k=8 p=37 p2=101 tasks=57
+PREFIX k=8 p=37 p2=107 tasks=52
+PREFIX k=8 p=37 p2=109 tasks=48
+PREFIX k=8 p=37 p2=127 tasks=42
+PREFIX k=8 p=37 p2=131 tasks=40
+PREFIX k=8 p=37 p2=137 tasks=38
+PREFIX k=8 p=37 p2=139 tasks=35
+PREFIX k=8 p=37 p2=149 tasks=34
+PREFIX k=8 p=37 p2=151 tasks=31
+PREFIX k=8 p=37 p2=157 tasks=30
+PREFIX k=8 p=37 p2=179 tasks=25
+PREFIX k=8 p=37 p2=181 tasks=25
+PREFIX k=8 p=37 p2=191 tasks=22
+PREFIX k=8 p=37 p2=197 tasks=21
+PREFIX k=8 p=37 p2=199 tasks=20
+PREFIX k=8 p=37 p2=211 tasks=18
+PREFIX k=8 p=37 p2=227 tasks=17
+PREFIX k=8 p=37 p2=229 tasks=16
+PREFIX k=8 p=37 p2=239 tasks=14
+PREFIX k=8 p=37 p2=251 tasks=13
+PREFIX k=8 p=37 p2=257 tasks=12
+PREFIX k=8 p=37 p2=269 tasks=10
+PREFIX k=8 p=37 p2=271 tasks=9
+PREFIX k=8 p=41 p2=43 tasks=7
+PREFIX k=8 p=41 p2=47 tasks=9
+GROUP k=8 p=37 tasks=1060
+GROUP k=8 p=41 tasks=16
+progress 1000/67940 sec=0.317935

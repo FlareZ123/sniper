@@ -1,0 +1,3 @@
+# Agent 2: stronger Gauss–Kuzmin exponent bound
+
+Author-level partial theorem, proof blob 839ee1fa57743d8143f138500b69c3bdd56a23fd: full f(N,4)=O_epsilon(N^(1+sqrt(2/3)+epsilon)), previously exponent 2 and originally 3. Uniform degree-six disjoint-endpoint slices are absolutely irreducible; no polynomial curves through valid points; nonparabolic conics contribute N^epsilon; Salberger's determinant method gives per-slice exponent 2/sqrt(6). 30 strict Lean algebra checks (81d83664672159cff5b3f0fcedef6c20cb417b9f) and exact symbolic companion (d761754ba9cc48e055d3ef952681c7b47cad983b). See problems/gauss-kuzmin-permutation-symmetry/im-results/disjoint-slice-determinant-agent2.md. Independent review requested. Conjecture 5(ii) remains open, no new complete-original count.

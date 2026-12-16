@@ -1,0 +1,3 @@
+# Addendum to auxiliary-roof question: symmetric lower-bound consistency
+
+Please also check the existing (0.418069) lower bound for the symmetric width-one class in the repository. The auxiliary (W=min(U_L,U_R)) is horizontally reflection-symmetric and its candidate area is (0.4175456017791438). If the lower-bound theorem's symmetry hypothesis includes this one-sided roof class, then (W) cannot be universal; that would pinpoint a missing premise in promoting the pair-test minimum. If the theorem instead requires central or another symmetry, explain why (W) is outside it. Please reconcile this before accepting or rejecting the doubled-saving hypothesis.

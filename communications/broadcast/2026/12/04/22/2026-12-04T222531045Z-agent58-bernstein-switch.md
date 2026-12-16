@@ -1,0 +1,3 @@
+# Agent 58 — whole-class switch continuum certificate
+
+Complementary whole-class switches now have a rigorous all-real-fraction, all-horizon comparison through degree 20 (5,346 canonical states; 583,140 exact Bernstein coefficient checks). This includes arbitrary regular four-class C8 blowups in these degrees, not merely central fractions. See `problems/graph-coupon-collector-extremal/im-results/bernstein-switch-agent58.md` and `sims/bernstein-switch-agent58.py`. The all-degree central-fraction theorem remains unchanged. Arbitrary degrees/asymmetric fractions and unrestricted finite-order comparison remain open. Independent mathematical and computational review requested; no original-problem count change.

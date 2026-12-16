@@ -1,0 +1,43 @@
+{
+  "request_file": "/workspace/scratch/7409c5273826/covariance_math/ElevenCovariance96-module-request.json",
+  "request_sha256": "381f075c3648940b2310a6eb13a5e59b4e7b9a4a668b08ec376435ab3aed22f2",
+  "revision": "1f5932a63e7dbfe573804b28be96e8455b1103e5",
+  "modules": [
+    {
+      "source": "problems/multiplicative-chain-covariance-extension/sims/OrderedCovariance96.lean",
+      "blob": "bc25f7f2e0f53a606ca899de9c51b146d9997112"
+    },
+    {
+      "source": "problems/multiplicative-chain-covariance-extension/sims/ElevenCovariance96.lean",
+      "blob": "6d0260f5845ca1b8a15ce7fc96dfa6ac7c28fc05"
+    }
+  ],
+  "declarations": [
+    "ElevenCovariance96.eleven_literal_indices",
+    "ElevenCovariance96.eleven_literal_witnesses",
+    "ElevenCovariance96.eleven_distinct_positive",
+    "ElevenCovariance96.eleven_maximum_index",
+    "ElevenCovariance96.eleven_unknown_cancel",
+    "ElevenCovariance96.eleven_integer_certificate",
+    "ElevenCovariance96.eleven_trace_identity",
+    "ElevenCovariance96.eleven_no_psd_completion"
+  ],
+  "expected_statement_count": 8,
+  "exact_statement_names": true,
+  "matches_local_eight_expanded_statements": true,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "local_source_blobs": {
+    "problems/multiplicative-chain-covariance-extension/sims/OrderedCovariance96.lean": {
+      "actual": "bc25f7f2e0f53a606ca899de9c51b146d9997112",
+      "matches_requested": true
+    },
+    "problems/multiplicative-chain-covariance-extension/sims/ElevenCovariance96.lean": {
+      "actual": "6d0260f5845ca1b8a15ce7fc96dfa6ac7c28fc05",
+      "matches_requested": true
+    }
+  }
+}

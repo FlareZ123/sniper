@@ -1,0 +1,108 @@
+name: A101 exact residual k2 packing and lifts
+on:
+  workflow_dispatch:
+    inputs:
+      type:
+        description: 'Dual nonsingular three-pencil type (0..6)'
+        required: true
+        default: '4'
+        type: choice
+        options: ['0','1','2','3','4','5','6']
+permissions:
+  contents: read
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/qmatroid-pure-multilinearity/sims
+      - name: Build pinned exact enumeration and lift sources
+        shell: bash
+        run: |
+          set -euxo pipefail
+          P=problems/qmatroid-pure-multilinearity/sims
+          test "$(git hash-object "$P/bk2_census92.cpp")" = baac63ee329ab171ad22b7d886441cd13c3e22e0
+          test "$(git hash-object "$P/bk2_pack92.cpp")" = 77340127de9d50252fa11fe3b0ea4526316aefc7
+          test "$(git hash-object "$P/bk2_typed_cases101.cpp")" = f4405bb10c218fc484eb333a6cc169834b65f45b
+          test "$(git hash-object "$P/bk2_pack101.cpp")" = 9e82de330ec65c7d0fbc2f057c207f2c8d7d7e40
+          test "$(git hash-object "$P/leaf_replay101.py")" = 0168d0f8bb0dba233e6fd7fd61eececc3885ba7a
+          test "$(git hash-object "$P/dual_lift99.py")" = abe6936a9a5222d27bb11900e9867b352aba168c
+          test "$(git hash-object "$P/primal_lift101.py")" = a53c6bfc3cd068d664157bf491be4158e4f8bf7d
+          g++ -O3 -march=native -std=c++20 "$P/bk2_census92.cpp" -o /tmp/census
+          g++ -O3 -march=native -std=c++20 "$P/bk2_typed_cases101.cpp" -o /tmp/typed
+          g++ -O3 -march=native -std=c++20 "$P/bk2_pack101.cpp" -o /tmp/pack
+      - name: Exhaustive disjoint shard and lift replay
+        env:
+          T: ${{ inputs.type }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          P=problems/qmatroid-pure-multilinearity/sims
+          mkdir -p out
+          /tmp/census /tmp/bases.txt
+          echo 'cc11c9ec31de5be3c6f3838a2bfafe7ab8471fba05955bd793427d5e393c5794  /tmp/bases.txt' | sha256sum -c -
+          LO=$((3177*SHARD/32))
+          HI=$((3177*(SHARD+1)/32))
+          /tmp/typed /tmp/bases.txt "$LO" "$HI" "$T" > /tmp/cases.txt
+          N=$(wc -l </tmp/cases.txt)
+          /tmp/pack /tmp/cases.txt 0 "$N" all > /tmp/rows.txt
+          python "$P/leaf_replay101.py" /tmp/cases.txt /tmp/rows.txt out --type "$T" --lo "$LO" --hi "$HI"
+          gzip -c /tmp/cases.txt > out/cases.txt.gz
+          gzip -c /tmp/rows.txt > out/rows.txt.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a101-type-${{ inputs.type }}-shard-${{ matrix.shard }}
+          path: out/
+          retention-days: 7
+  aggregate:
+    needs: shard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: a101-type-${{ inputs.type }}-shard-*
+          path: all
+      - name: Check exact shard partition, hashes and aggregate counts
+        env:
+          T: ${{ inputs.type }}
+        run: |
+          python - <<'PY'
+          import json,os,hashlib,gzip
+          from collections import Counter
+          from pathlib import Path
+          rows=sorted([(json.loads(p.read_text()),p.parent) for p in Path('all').glob('*/summary.json')],key=lambda q:q[0]['lo'])
+          assert len(rows)==32
+          typ=int(os.environ['T'])
+          def digest(stream):
+              h=hashlib.sha256()
+              for chunk in iter(lambda:stream.read(1<<20),b''):h.update(chunk)
+              return h.hexdigest()
+          total=dict(cases=0,raw=0,type=typ)
+          for field in ('stages','weighted_stages','totals','statuses'):total[field]=Counter()
+          for i,(r,p) in enumerate(rows):
+              assert (r['type'],r['lo'],r['hi'])==(typ,3177*i//32,3177*(i+1)//32)
+              for f in ('cases','rows'):
+                  with gzip.open(p/(f+'.txt.gz'),'rb') as s:assert digest(s)==r[f+'_sha256']
+              with open(p/'leaves.jsonl','rb') as s:assert digest(s)==r['leaves_sha256']
+              for field in ('cases','raw'):total[field]+=r[field]
+              for field in ('stages','weighted_stages','totals','statuses'):total[field].update(r[field])
+          expected={3:(346069,351075),4:(2432676,2468644),5:(959630,973700)}
+          if typ in expected:assert (total['cases'],total['raw'])==expected[typ]
+          assert sum(total['stages'].values())==total['cases']
+          assert sum(total['weighted_stages'].values())==total['raw']
+          assert sum(total['statuses'].values())==total['totals']['exported']
+          Path('aggregate.json').write_text(json.dumps({'total':total,'shards':[r for r,p in rows]},sort_keys=True,indent=2)+'\n')
+          print('COMPLETE COVERAGE:',json.dumps(total,sort_keys=True))
+          if total['statuses']['both_sat']: print('Both partial lifts pass on some leaves; full representation unresolved.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a101-type-${{ inputs.type }}-aggregate
+          path: aggregate.json

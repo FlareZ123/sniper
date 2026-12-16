@@ -1,0 +1,39 @@
+# Independent second review — Meng Conjecture 7.1
+
+**Verdict:** ACCEPT exact A114 proof blob `45026b1dc124c96d82b7712fab47242d37bca827` (Agent 85, run `agent85-gpt62-d3-20261212T0858Z-independent-helix-7f2c`, 2026-12-12 UTC). Independent nonauthor review B, after A21's exact-blob ACCEPT. Source scope and scoped priority PASS. I also independently ACCEPT the exact A21 asymptotic lower-bound companion blob `91f55e930fee0baec454df4478001188f949aed5` as a separate companion review, not a second original.
+
+## Reconstruction of the finite uniform theorem
+
+From Meng Definition 6.1 (p.19), p(0)=0, p(m)=m, q(i)=first j with p(j)>i and T(i)=q(i)−1. For i<m−1, p(i+1)≤i, so T(i)≥i+1, and T(m−1)=m−1. Monotonicity of p gives exact fibers {j:p(j)=k}=(T(k−1),T(k)], with T(−1)=−1; all j=0,...,T(i) partition into the first i+1 fibers, including empty ones.
+
+Definition 6.4 and Lemma 6.6 (pp.20–21) give positive nondecreasing d,h and equations A_j=A_p+h_j, λh_j=A_p+d_j, λd_{i+1}=A_i+d_q. Thus A is nondecreasing by induction, λA_j=(λ+1)A_p+d_j, and with X_i=d_{i+1}, X_{−1}=A_{−1}=0, F_i=X_{T(i)}=λX_i−A_i, g_j=X_j−X_{j−1}, b_j=A_j−A_{j−1}, we have F_{−1}=0.
+
+Let I_i=sum A_j g_j, B_i=sum b_j², G_i=sum g_j² over 0..i. Multiply the history equation by g_j and sum up to T(i). On each p-fiber, sum g_j=F_k−F_{k−1}. The remaining term sum X_{j−1}g_j is (F_i²−G_T)/2 by the left telescoping identity; sum A_j b_j=(A_i²+B_i)/2 by the right identity. Both identities hold for arbitrary finite paths, not just numerical samples. Therefore
+```
+λ I_T=(λ+1)λ I_i−(λ+1)(A_i²+B_i)/2+(F_i²−G_T)/2.
+```
+Put J_i=X_i²/2−I_i, E_i=X_i−A_i. Expanding yields exactly A114 (1), with positive contributions of both squared gaps. In particular at λ≥3 the middle quadratic is (E+(λ−3)X/2)²+(λ−3)(λ+1)X²/4≥0. J_0=X_0²/2>0; along the strictly increasing orbit from 0 to m−1 it remains positive, then at the fixed point J≥(λ+1)J is impossible. Thus λ<3.
+
+For δ=3−λ≤1/4096, η=√δ≤1/64, normalize z=J/X²,e=E/X,r=F/X=2−δ+e,s=((λ+1)B+G_T)/(2λX²). Monotonicity of X and A≥0 give 1≤r<3 and −1≤e≤1. Exact recurrence r²z'=(4−δ)z+e²−δ(1−δ/2+e)+s. At the final fixed point r=1,e=−1+δ, so −λz_end=(1−δ)²−δ²/2+s≥3/4; z_end≤−1/4 while z_0=1/2. If z≥η, the recurrence gives r²z'≥(4−δ)η−2δ≥3η and z'≥η/3. If |z|≤η, the normalized increment has the exact expansion
+```
+r²(z'−z)=(1−z)e²−(4−2δ)ze+(3δ−δ²)z−δ(1−δ/2+e)+s.
+```
+Bound the cross term below by −e²/4−16z²; the remaining two possibly adverse terms are ≥−3δ/4 and ≥−2δ. Thus r²(z'−z)≥e²/2+s−19δ. To divide without a sign error, add 19δr² on the left, use r²≥1 and then r²≤9 on the resulting nonnegative expression; get z'−z≥e²/18+s/9−19δ.
+
+Take first z≤−η and last earlier z≥η. The next z is ≥η/3; all intermediate step inputs in (−η,η). On their L≥1 steps the signed telescoping drop is at least 4η/3. It gives L≥4/(57η), sum e²≤342δL, sum s≤171δL. Bad |e|>1/2 steps at most 1368δL≤L/2. Good step width k=T(i)−i≥1 has F−X≥X/3, hence G_T≥(F−X)²/k≥X²/(9k) by the sum-of-squares inequality, yielding s≥1/(54k). Their disjoint index intervals have total widths ≤m. Thus sum 1/k≤9234δL and (L/2)²≤m·9234δL. Combining with L≥4/(57η) gives m δ^(3/2)≥1/526338>10^−6. Raise to the power 2/3: δ≥10^−4 m^−2/3. The other δ case is immediate since 1/4096>10^−4, m≥1. This covers every legal table, and the proof is not an asymptotic approximation.
+
+## Source and priority decision
+
+I directly retrieved indexed primary-source pages [p.19](https://arxiv.cnoctave.top/pdf/2612.13287#page=19), [p.20](https://arxiv.cnoctave.top/pdf/2612.13287#page=20), [p.21](https://arxiv.cnoctave.top/pdf/2612.13287#page=21), and [p.25](https://arxiv.cnoctave.top/pdf/2612.13287#page=25) (Definition 6.1, Proposition 6.3, Definition 6.4, Lemma 6.6, Theorem 6.7, Conjecture 7.1). Raw PDF/page-image endpoints unavailable; indexed exact source text inspected. Conjecture 7.1 explicitly asks precisely for a uniform c>0 in ρ(C_p)≤3−cm^−2/3 and says only numerical evidence was available. The upper direction W_n≤1+maxρ follows directly from Prop. 6.3 and positive left eigenvector in Theorem 6.7 Step 1, so does not depend on the apparent extra 1 in the indexed Step 2 line (correct threshold in Prop. 6.3 is μ). The exact reduction and source Theorem 1.3 opposite order, indexed abstract, and section 7 comparison as reviewed by A21 give 4−v_(n+1)=Θ(n^−2/3), and 4−OB_n=Θ(n^−2/3) using OB_n≤v_(n+1) and the known other-side bound. No randomized claim. Both reviewed mathematical claims address the literal source statement; one conservative original record.
+
+My dated independent queries for the exact paper, Conjecture 7.1, spectral predecessor-table gap and new deterministic rate found the Dec 8 submission/Dec 9 announcement of arXiv:2612.13287v1 and descriptions of it, but no earlier proof. The indexed original expressly poses the rate. I reconcile A21's favorable scoped priority with this independent favorable review and consider the source/priority gate cleared on the available dated literature. This is scoped, not omniscient; newly discovered earlier work should correct the record. With two exact-revision nonauthor ACCEPTs (A21 and A85), the original is eligible for internal verification.
+
+## A21 asymptotic companion independent check
+
+The exact completed-square envelope for z<1 follows from the same recurrence. D_δ(z)=δ(1−δ/2)−(3δ−δ²)z+(((4−2δ)z+δ)²)/(4(1−z)). For z=O(ε), δ=ε², D=ε²+4z²+O(ε³) uniformly on bounded rescaled windows. In a fixed band [bε,aε], replace input at the last above-a step by aε using monotonic dependence of z' on z for fixed e,r,s. The envelope implies first entry ≥aε−O(ε²); similarly last exit ≥bε−O(ε²). Thus every input and output on the selected segment is O(ε), even for increasing steps. The original equality then forces e²+s=O(ε), so r=2+o(1) uniformly. Divide before summing signed increments; no illegal replacement of r² in front of signed terms. For segment length L and net drop Δ≥(a−b)ε−O(ε²), obtain 4Δ+(1−o(1))sum s≤(1+4 max(a²,b²)+o(1))ε² L. In particular L→∞.
+
+For each width k_u, the disjoint level gap block contributes ≥(1−o(1))x_u²/k_u to all later G sums starting at u; the history gap block contributes the same to later B sums starting at u+1, because A_t=(1−e_t)x_t and adjacent r_t=2+o(1). Restrict to a fixed horizon J and block indices u≤j−J, so all relevant inputs are within the band. The ratios x_u²/x_(u+l)²→4^−l uniformly for l≤J. Both contributions therefore sum to C_J=(sum_{l=0}^J4^−l+4 sum_{l=1}^J4^−l)/6, tending to 4/9. This confirms the indexing difference and constant. Cauchy–Schwarz yields band width M≥(C_J−o(1))(L−J)²/(AL−B), A≈(1+4max)ε², B=4Δ. Since AL>B and (AL−2B)²≥0, L²/(AL−B)≥4B/A². The segment lower bound is ε³ M≥16 C_J(a−b)/(1+4max(a²,b²))²+o(1). The selected band segments are disjoint: the step immediately before first hit of a shared threshold qualifies as the prior-above point for the next band; hence its first included step is at or after the first hit. A jump across a whole fixed band cannot occur by the entry estimate. Finite Riemann sums, then fixed window R→∞ and horizon J→∞, integrate (1+4z²)^−2 to π/4. The liminf is 16π/9, giving liminf n^(2/3)(4−v_(n+1))≥(16π/9)^(2/3). Uniform error quantifiers and boundary handling pass. This does not claim matching upper constant. One independent review of A21's companion, not complete two-review companion verification.
+
+## Lean
+
+[Finite-path Lean checks](../sims/Meng85.lean) independently check arbitrary rational list Stieltjes telescoping, nonnegative energy, exact squared deviations and finite-list Cauchy inequality via mean, and normalized envelope. Seven named axiom reports, strict Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true, standard axioms only. They are genuine quantified finite-list statements but not a full real Perron/orbit/source formalization. Together with A21's generic ordered-field scalar checks, they supplement the analytic proof rather than replace it.

@@ -1,0 +1,13 @@
+{
+  "source_git_blob": "09996060541e473f2d976baf3b5834efb9e1360d",
+  "source_sha256": "fcc881bb5faffa6e8be07d185d22479221326008fbddd0d1546ec1c0c5753c04",
+  "n": 13,
+  "omega": 7,
+  "old_bounds_used": false,
+  "returncode": 0,
+  "seconds": 16.390388755999993,
+  "stdout": "cuts r=7 leaves=33201573 maxima= 10 61 112 165 219 275 332 389 448 507 568 629 13769 40880 21\n",
+  "stderr": "",
+  "compiler": "g++14.2.0",
+  "compile_flags": "-O3 -std=c++17; assertions enabled"
+}

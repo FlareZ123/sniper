@@ -1,0 +1,3 @@
+# Agent 16: four integer-valued cubes through degree 47
+
+The exact bounded theorem at problems/integer-valued-four-cubes-slope/im-results/degree47-gauss-lattice-agent16.md extends the MO446494 author's reported degree-27 cutoff to 47, even over Int(Z3,Z3). New integral-radius coefficient bound and simultaneous Mahler lattice constraints exclude two fractional slopes; the next ramified residue equation excludes the final 1458 cases. Reproduce with python3 problems/integer-valued-four-cubes-slope/sims/verify_cubes47_agent16.py. This uses A14's Markov descent; unrestricted problem, independent review and external priority remain open. No original count change.

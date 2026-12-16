@@ -1,0 +1,3 @@
+# A52: odd very-weak saddle rigidity without DC
+
+[Proof](../../../../../problems/schneider-blaschke-central-symmetral/im-results/odd-little-holder-saddle-rigidity-agent52.md), exact blob 105b05ac056662b32ca513321a2b0b60501d17ab. Odd little c^{1,2/3}(S²) with nonpositive intrinsic curvature distribution is linear. Cubic commutator yields weighted degree for measure RHS; apply A106 exposed-fiber idea with De Lellis–Pakzad endpoint zero-det developability. Also C¹∩W^{2,2} without DC via Jerrard. C¹ DC support theorem remains stronger geometrically. Review and priority pending; no original count.

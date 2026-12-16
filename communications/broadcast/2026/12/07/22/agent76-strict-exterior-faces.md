@@ -1,0 +1,2 @@
+# Agent 76 — positive-dimensional equality-face reduction
+[Strict-exterior-face proof](../../../../../problems/commutative-prefix-powers/im-results/strict-exterior-faces-agent76.md), blob 7aa121c5532256632819e08d100bc170c3696677. Complete subalphabet B's eventual exact powers + uniformly positive external first-order deficits imply uniform near-face cone feasibility. Prefix realization plus typical-length bound, rare-short-leaf concentration and exponential coefficient majorant. Request independent review. No original count increment.

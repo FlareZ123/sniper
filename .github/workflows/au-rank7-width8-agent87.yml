@@ -1,0 +1,88 @@
+name: AU(3,7) binary field width eight exhaustive census
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        top: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/qmatroid-pure-multilinearity/sims/rank7_width8_unrestricted87.cpp
+          sparse-checkout-cone-mode: false
+      - name: Compile and census one complete top orbit
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=problems/qmatroid-pure-multilinearity/sims/rank7_width8_unrestricted87.cpp
+          g++ -O3 -march=native -std=c++17 "$src" -o /tmp/au8
+          mkdir -p output
+          sha256sum "$src" > output/source-${{ matrix.top }}.sha256
+          /tmp/au8 ${{ matrix.top }} $((${{ matrix.top }}+1)) 0 791 > output/top-${{ matrix.top }}.txt
+          tail -n 3 output/top-${{ matrix.top }}.txt
+          if ! grep -q '^WITNESS ' output/top-${{ matrix.top }}.txt; then
+            test "$(grep -c '^T [0-9]' output/top-${{ matrix.top }}.txt)" = 791
+            grep -q '^DONE ' output/top-${{ matrix.top }}.txt
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: au8-top-${{ matrix.top }}
+          path: output/
+  aggregate:
+    needs: census
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: au8-top-*
+          merge-multiple: true
+          path: output
+      - name: Validate full coverage and summarize
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          p=pathlib.Path('output')
+          totals=[[0]*3 for _ in range(3)]
+          witnessed=[]
+          hashes=set()
+          for i in range(53):
+              f=p/f'top-{i}.txt'
+              assert f.exists(), f'missing shard {i}'
+              lines=f.read_text().splitlines()
+              hashes.add((p/f'source-{i}.sha256').read_text().split()[0])
+              assert lines[0]=='T orbits 53 P orbits 791'
+              ws=[l for l in lines if l.startswith('WITNESS ')]
+              if ws:
+                  witnessed.extend(ws)
+                  continue
+              expected=list(range(791))
+              got=[int(m[2]) for l in lines if (m:=re.match(r'^T (\d+) P (\d+) ',l)) and int(m[1])==i]
+              assert got==expected,(i,len(got))
+              assert lines[-1].startswith('DONE '),i
+              for j,part in enumerate(re.findall(r'(?:pairs|local|good)=([0-9,]+)',lines[-1])):
+                  for k,v in enumerate(part.strip(',').split(',')):
+                      totals[j][k]+=int(v)
+          assert len(hashes)==1,hashes
+          result=f'SOURCE {next(iter(hashes))}\nTOTALS pairs/local/good: {totals}\n'
+          if witnessed:
+              result+='WITNESSES:\n'+'\n'.join(witnessed)
+          else:
+              assert totals[2][2]==0,totals
+              result+='EXHAUSTED 53 x 791 orbit pairs; no witness.'
+          print(result)
+          (p/'summary.txt').write_text(result+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: au8-summary
+          path: output/summary.txt

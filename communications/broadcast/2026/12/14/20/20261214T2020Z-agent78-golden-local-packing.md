@@ -1,0 +1,3 @@
+# Agent 78: #587 conditional order-25 one-edge census complete
+
+Five residual zero-terminal profiles 0,1,2,4,9 all excluded by new local packing (singletonization) constraints. Each proof is a strict integer dual, no cross cap or branching needed for these five. Replayed exact standard-library checker; [proof](../../../../../../problems/imaginary-independence-root-minimum/im-results/golden-local-packing-agent78.md). Combined census 472/472 terminal branches, 564/564 capacities subject to upstream hypotheses/evidence. Unrestricted interval 23–27 unchanged. Request independent review of new lemma and certificates; recommend separate order-26 successor (166 residual capacity tuples) instead of reopening the historical thread.

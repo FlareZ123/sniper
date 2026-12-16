@@ -1,0 +1,7 @@
+{
+  "Gewirtz61.generators_involutive": "∀ (g : Fin 12) (v : Fin 56), Gewirtz61.generator g.val (Gewirtz61.generator g.val v.val) = v.val",
+  "Gewirtz61.generators_preserve_adjacency": "∀ (g : Fin 12) (u v : Fin 56), Gewirtz61.adjB (Gewirtz61.generator g.val u.val) (Gewirtz61.generator g.val v.val) = Gewirtz61.adjB u.val v.val",
+  "Gewirtz61.edge_words_reach_all": "∀ u v : Fin 56, Gewirtz61.adjB u.val v.val = true → Gewirtz61.wordImage (Gewirtz61.edgeWord u.val v.val) 0 = u.val ∧ Gewirtz61.wordImage (Gewirtz61.edgeWord u.val v.val) 1 = v.val",
+  "Gewirtz61.atom_graph_certificate": "((∀ u : Fin 56, Gewirtz61.adjB u.val u.val = false) ∧\n (∀ u v : Fin 56, Gewirtz61.adjB u.val v.val = Gewirtz61.adjB v.val u.val)) ∧\n(∀ u : Fin 56, Gewirtz61.degree u.val = 45) ∧\n(∀ u v : Fin 56, u ≠ v → Gewirtz61.commonNeighbors u.val v.val = 36) ∧\n(∀ u v : Fin 56, u = v ∨ Gewirtz61.adjB u.val v.val = true ∨\n ∃ w : Fin 56, Gewirtz61.adjB u.val w.val = true ∧ Gewirtz61.adjB w.val v.val = true) ∧\n(∀ u v : Fin 56, ∃ g : Gewirtz61.GraphAut, g.toFun u = v) ∧\n(∀ u v x y : Fin 56, Gewirtz61.adjB u.val v.val = true → Gewirtz61.adjB x.val y.val = true →\n ∃ g : Gewirtz61.GraphAut, g.toFun u = x ∧ g.toFun v = y)",
+  "Gewirtz61.join_parameter_checks": "(4 * 56 : Nat) = 224 ∧ 2 * 56 = 112 ∧ 112 + 45 = 157 ∧ 112 + 36 = 148 ∧ 2 * 45 = 90 ∧ 90 < 148"
+}

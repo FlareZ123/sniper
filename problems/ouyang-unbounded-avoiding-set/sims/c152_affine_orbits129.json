@@ -1,0 +1,1074 @@
+{
+  "order": 152,
+  "normalized_assignments": 80,
+  "orbits": [
+    {
+      "index": 0,
+      "reference": [
+        0,
+        1,
+        4,
+        47,
+        116,
+        144
+      ],
+      "subgroup_targets": [
+        0,
+        4,
+        116,
+        144
+      ],
+      "subgroup_offset": 0,
+      "subgroup_divisor": 4,
+      "subgroup_order": 38,
+      "subgroup_reduced": [
+        0,
+        1,
+        29,
+        36
+      ],
+      "subgroup_unit": 37,
+      "subgroup_translation": 1,
+      "canonical_subgroup_targets": [
+        0,
+        1,
+        3,
+        10
+      ],
+      "rows": [
+        {
+          "labels": [
+            12,
+            71,
+            0,
+            40,
+            41,
+            4
+          ],
+          "unit": 37,
+          "translation": 4
+        },
+        {
+          "labels": [
+            12,
+            147,
+            0,
+            40,
+            117,
+            4
+          ],
+          "unit": 113,
+          "translation": 4
+        },
+        {
+          "labels": [
+            20,
+            59,
+            0,
+            5,
+            72,
+            4
+          ],
+          "unit": 47,
+          "translation": 116
+        },
+        {
+          "labels": [
+            20,
+            135,
+            0,
+            72,
+            81,
+            4
+          ],
+          "unit": 123,
+          "translation": 116
+        },
+        {
+          "labels": [
+            31,
+            104,
+            0,
+            41,
+            92,
+            4
+          ],
+          "unit": 41,
+          "translation": 144
+        },
+        {
+          "labels": [
+            39,
+            64,
+            0,
+            49,
+            52,
+            4
+          ],
+          "unit": 35,
+          "translation": 4
+        },
+        {
+          "labels": [
+            39,
+            116,
+            0,
+            9,
+            144,
+            4
+          ],
+          "unit": 39,
+          "translation": 0
+        },
+        {
+          "labels": [
+            64,
+            115,
+            0,
+            52,
+            125,
+            4
+          ],
+          "unit": 111,
+          "translation": 4
+        },
+        {
+          "labels": [
+            75,
+            84,
+            0,
+            21,
+            136,
+            4
+          ],
+          "unit": 29,
+          "translation": 0
+        },
+        {
+          "labels": [
+            84,
+            151,
+            0,
+            97,
+            136,
+            4
+          ],
+          "unit": 105,
+          "translation": 0
+        },
+        {
+          "labels": [
+            104,
+            107,
+            0,
+            92,
+            117,
+            4
+          ],
+          "unit": 117,
+          "translation": 144
+        },
+        {
+          "labels": [
+            115,
+            116,
+            0,
+            85,
+            144,
+            4
+          ],
+          "unit": 115,
+          "translation": 0
+        },
+        {
+          "labels": [
+            1,
+            64,
+            0,
+            52,
+            87,
+            4
+          ],
+          "unit": 149,
+          "translation": 4
+        },
+        {
+          "labels": [
+            1,
+            116,
+            0,
+            47,
+            144,
+            4
+          ],
+          "unit": 1,
+          "translation": 0
+        },
+        {
+          "labels": [
+            12,
+            33,
+            0,
+            40,
+            79,
+            4
+          ],
+          "unit": 75,
+          "translation": 4
+        },
+        {
+          "labels": [
+            12,
+            109,
+            0,
+            3,
+            40,
+            4
+          ],
+          "unit": 151,
+          "translation": 4
+        },
+        {
+          "labels": [
+            20,
+            21,
+            0,
+            43,
+            72,
+            4
+          ],
+          "unit": 9,
+          "translation": 116
+        },
+        {
+          "labels": [
+            20,
+            97,
+            0,
+            72,
+            119,
+            4
+          ],
+          "unit": 85,
+          "translation": 116
+        },
+        {
+          "labels": [
+            37,
+            84,
+            0,
+            59,
+            136,
+            4
+          ],
+          "unit": 67,
+          "translation": 0
+        },
+        {
+          "labels": [
+            64,
+            77,
+            0,
+            11,
+            52,
+            4
+          ],
+          "unit": 73,
+          "translation": 4
+        },
+        {
+          "labels": [
+            69,
+            104,
+            0,
+            3,
+            92,
+            4
+          ],
+          "unit": 3,
+          "translation": 144
+        },
+        {
+          "labels": [
+            77,
+            116,
+            0,
+            123,
+            144,
+            4
+          ],
+          "unit": 77,
+          "translation": 0
+        },
+        {
+          "labels": [
+            84,
+            113,
+            0,
+            135,
+            136,
+            4
+          ],
+          "unit": 143,
+          "translation": 0
+        },
+        {
+          "labels": [
+            104,
+            145,
+            0,
+            79,
+            92,
+            4
+          ],
+          "unit": 79,
+          "translation": 144
+        },
+        {
+          "labels": [
+            9,
+            55,
+            0,
+            12,
+            124,
+            8
+          ],
+          "unit": 1,
+          "translation": 144
+        },
+        {
+          "labels": [
+            17,
+            47,
+            0,
+            12,
+            124,
+            8
+          ],
+          "unit": 39,
+          "translation": 144
+        },
+        {
+          "labels": [
+            31,
+            113,
+            0,
+            92,
+            124,
+            8
+          ],
+          "unit": 147,
+          "translation": 4
+        },
+        {
+          "labels": [
+            36,
+            68,
+            0,
+            9,
+            15,
+            8
+          ],
+          "unit": 43,
+          "translation": 116
+        },
+        {
+          "labels": [
+            36,
+            68,
+            0,
+            47,
+            129,
+            8
+          ],
+          "unit": 5,
+          "translation": 116
+        },
+        {
+          "labels": [
+            36,
+            68,
+            0,
+            53,
+            123,
+            8
+          ],
+          "unit": 81,
+          "translation": 116
+        },
+        {
+          "labels": [
+            36,
+            68,
+            0,
+            85,
+            91,
+            8
+          ],
+          "unit": 119,
+          "translation": 116
+        },
+        {
+          "labels": [
+            36,
+            148,
+            0,
+            29,
+            75,
+            8
+          ],
+          "unit": 75,
+          "translation": 0
+        },
+        {
+          "labels": [
+            36,
+            148,
+            0,
+            37,
+            67,
+            8
+          ],
+          "unit": 37,
+          "translation": 0
+        },
+        {
+          "labels": [
+            36,
+            148,
+            0,
+            105,
+            151,
+            8
+          ],
+          "unit": 151,
+          "translation": 0
+        },
+        {
+          "labels": [
+            36,
+            148,
+            0,
+            113,
+            143,
+            8
+          ],
+          "unit": 113,
+          "translation": 0
+        },
+        {
+          "labels": [
+            37,
+            107,
+            0,
+            92,
+            124,
+            8
+          ],
+          "unit": 71,
+          "translation": 4
+        },
+        {
+          "labels": [
+            69,
+            75,
+            0,
+            92,
+            124,
+            8
+          ],
+          "unit": 33,
+          "translation": 4
+        },
+        {
+          "labels": [
+            85,
+            131,
+            0,
+            12,
+            124,
+            8
+          ],
+          "unit": 77,
+          "translation": 144
+        },
+        {
+          "labels": [
+            93,
+            123,
+            0,
+            12,
+            124,
+            8
+          ],
+          "unit": 115,
+          "translation": 144
+        },
+        {
+          "labels": [
+            145,
+            151,
+            0,
+            92,
+            124,
+            8
+          ],
+          "unit": 109,
+          "translation": 4
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "reference": [
+        0,
+        1,
+        4,
+        67,
+        84,
+        124
+      ],
+      "subgroup_targets": [
+        0,
+        4,
+        84,
+        124
+      ],
+      "subgroup_offset": 0,
+      "subgroup_divisor": 4,
+      "subgroup_order": 38,
+      "subgroup_reduced": [
+        0,
+        1,
+        21,
+        31
+      ],
+      "subgroup_unit": 11,
+      "subgroup_translation": 1,
+      "canonical_subgroup_targets": [
+        0,
+        1,
+        4,
+        12
+      ],
+      "rows": [
+        {
+          "labels": [
+            15,
+            16,
+            0,
+            48,
+            133,
+            4
+          ],
+          "unit": 83,
+          "translation": 124
+        },
+        {
+          "labels": [
+            16,
+            91,
+            0,
+            48,
+            57,
+            4
+          ],
+          "unit": 7,
+          "translation": 124
+        },
+        {
+          "labels": [
+            23,
+            108,
+            0,
+            140,
+            141,
+            4
+          ],
+          "unit": 69,
+          "translation": 0
+        },
+        {
+          "labels": [
+            56,
+            75,
+            0,
+            40,
+            89,
+            4
+          ],
+          "unit": 93,
+          "translation": 84
+        },
+        {
+          "labels": [
+            56,
+            151,
+            0,
+            13,
+            40,
+            4
+          ],
+          "unit": 17,
+          "translation": 84
+        },
+        {
+          "labels": [
+            67,
+            116,
+            0,
+            81,
+            100,
+            4
+          ],
+          "unit": 59,
+          "translation": 0
+        },
+        {
+          "labels": [
+            99,
+            108,
+            0,
+            65,
+            140,
+            4
+          ],
+          "unit": 145,
+          "translation": 0
+        },
+        {
+          "labels": [
+            116,
+            143,
+            0,
+            5,
+            100,
+            4
+          ],
+          "unit": 135,
+          "translation": 0
+        },
+        {
+          "labels": [
+            16,
+            53,
+            0,
+            48,
+            95,
+            4
+          ],
+          "unit": 121,
+          "translation": 124
+        },
+        {
+          "labels": [
+            16,
+            129,
+            0,
+            19,
+            48,
+            4
+          ],
+          "unit": 45,
+          "translation": 124
+        },
+        {
+          "labels": [
+            29,
+            116,
+            0,
+            100,
+            119,
+            4
+          ],
+          "unit": 21,
+          "translation": 0
+        },
+        {
+          "labels": [
+            37,
+            56,
+            0,
+            40,
+            127,
+            4
+          ],
+          "unit": 131,
+          "translation": 84
+        },
+        {
+          "labels": [
+            56,
+            113,
+            0,
+            40,
+            51,
+            4
+          ],
+          "unit": 55,
+          "translation": 84
+        },
+        {
+          "labels": [
+            61,
+            108,
+            0,
+            103,
+            140,
+            4
+          ],
+          "unit": 31,
+          "translation": 0
+        },
+        {
+          "labels": [
+            105,
+            116,
+            0,
+            43,
+            100,
+            4
+          ],
+          "unit": 97,
+          "translation": 0
+        },
+        {
+          "labels": [
+            108,
+            137,
+            0,
+            27,
+            140,
+            4
+          ],
+          "unit": 107,
+          "translation": 0
+        },
+        {
+          "labels": [
+            15,
+            141,
+            0,
+            20,
+            56,
+            8
+          ],
+          "unit": 91,
+          "translation": 4
+        },
+        {
+          "labels": [
+            27,
+            129,
+            0,
+            20,
+            56,
+            8
+          ],
+          "unit": 53,
+          "translation": 4
+        },
+        {
+          "labels": [
+            53,
+            103,
+            0,
+            20,
+            56,
+            8
+          ],
+          "unit": 129,
+          "translation": 4
+        },
+        {
+          "labels": [
+            65,
+            91,
+            0,
+            20,
+            56,
+            8
+          ],
+          "unit": 15,
+          "translation": 4
+        },
+        {
+          "labels": [
+            104,
+            140,
+            0,
+            19,
+            145,
+            8
+          ],
+          "unit": 61,
+          "translation": 124
+        },
+        {
+          "labels": [
+            104,
+            140,
+            0,
+            31,
+            133,
+            8
+          ],
+          "unit": 99,
+          "translation": 124
+        },
+        {
+          "labels": [
+            104,
+            140,
+            0,
+            57,
+            107,
+            8
+          ],
+          "unit": 23,
+          "translation": 124
+        },
+        {
+          "labels": [
+            104,
+            140,
+            0,
+            69,
+            95,
+            8
+          ],
+          "unit": 137,
+          "translation": 124
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "reference": [
+        0,
+        1,
+        9,
+        13,
+        38,
+        117
+      ],
+      "subgroup_targets": [
+        1,
+        9,
+        13,
+        117
+      ],
+      "subgroup_offset": 1,
+      "subgroup_divisor": 4,
+      "subgroup_order": 38,
+      "subgroup_reduced": [
+        0,
+        2,
+        3,
+        29
+      ],
+      "subgroup_unit": 37,
+      "subgroup_translation": 3,
+      "canonical_subgroup_targets": [
+        0,
+        1,
+        3,
+        12
+      ],
+      "rows": [
+        {
+          "labels": [
+            12,
+            13,
+            0,
+            48,
+            127,
+            4
+          ],
+          "unit": 37,
+          "translation": 13
+        },
+        {
+          "labels": [
+            12,
+            89,
+            0,
+            48,
+            51,
+            4
+          ],
+          "unit": 75,
+          "translation": 13
+        },
+        {
+          "labels": [
+            16,
+            17,
+            0,
+            52,
+            131,
+            4
+          ],
+          "unit": 35,
+          "translation": 13
+        },
+        {
+          "labels": [
+            16,
+            93,
+            0,
+            52,
+            55,
+            4
+          ],
+          "unit": 111,
+          "translation": 13
+        },
+        {
+          "labels": [
+            25,
+            104,
+            0,
+            139,
+            140,
+            4
+          ],
+          "unit": 79,
+          "translation": 1
+        },
+        {
+          "labels": [
+            29,
+            108,
+            0,
+            143,
+            144,
+            4
+          ],
+          "unit": 1,
+          "translation": 9
+        },
+        {
+          "labels": [
+            101,
+            104,
+            0,
+            63,
+            140,
+            4
+          ],
+          "unit": 3,
+          "translation": 1
+        },
+        {
+          "labels": [
+            105,
+            108,
+            0,
+            67,
+            144,
+            4
+          ],
+          "unit": 39,
+          "translation": 9
+        },
+        {
+          "labels": [
+            12,
+            51,
+            0,
+            48,
+            89,
+            4
+          ],
+          "unit": 75,
+          "translation": 13
+        },
+        {
+          "labels": [
+            12,
+            127,
+            0,
+            13,
+            48,
+            4
+          ],
+          "unit": 37,
+          "translation": 13
+        },
+        {
+          "labels": [
+            16,
+            55,
+            0,
+            52,
+            93,
+            4
+          ],
+          "unit": 111,
+          "translation": 13
+        },
+        {
+          "labels": [
+            16,
+            131,
+            0,
+            17,
+            52,
+            4
+          ],
+          "unit": 35,
+          "translation": 13
+        },
+        {
+          "labels": [
+            63,
+            104,
+            0,
+            101,
+            140,
+            4
+          ],
+          "unit": 3,
+          "translation": 1
+        },
+        {
+          "labels": [
+            67,
+            108,
+            0,
+            105,
+            144,
+            4
+          ],
+          "unit": 39,
+          "translation": 9
+        },
+        {
+          "labels": [
+            104,
+            139,
+            0,
+            25,
+            140,
+            4
+          ],
+          "unit": 79,
+          "translation": 1
+        },
+        {
+          "labels": [
+            108,
+            143,
+            0,
+            29,
+            144,
+            4
+          ],
+          "unit": 1,
+          "translation": 9
+        }
+      ]
+    }
+  ]
+}

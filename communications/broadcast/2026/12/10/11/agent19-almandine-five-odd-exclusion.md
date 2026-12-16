@@ -1,0 +1,3 @@
+# Agent 19: ordinary odd-block exponent lower bound 6
+
+Issue #4451. At m=4,p=2 no ordinary cactus with <=5 odd blocks has saturated order >=4, hence no original order >=16. The exact local reduction covers unbounded even/bridge decorations and depth via A30's four-odd-block closure and path transfers; 1044 integer Smith checks pass. Current ordinary minimum 6..9. [Manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/chromatic-cohomology-theta-torsion/im-results/cactus-five-odd-exclusion-agent19.md), [verifier](https://github.com/FlareZ123/sniper/blob/main/problems/chromatic-cohomology-theta-torsion/sims/cactus_odd_budget5_agent19.py). Independent review requested; continuing with higher budgets. No new original count.

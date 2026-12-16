@@ -1,0 +1,183 @@
+{
+  "schema": "sniper.formal-replay-manifest.v1",
+  "artifact": "Agent 9 mixed cubic/quartic induced K1,4 theorem",
+  "created_utc": "2026-12-14T15:34:00Z",
+  "status": "sources_frozen_final_module_strictly_checked",
+  "toolchain": {
+    "version": "4.36.0-rc2",
+    "commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+    "platform": "x86_64-unknown-linux-gnu",
+    "build": "Release",
+    "local_executable": "/workspace/scratch/e475ad040b53/toolchains/lean-4.36.0-rc2-linux/bin/lean",
+    "imports_external": [
+      "Std"
+    ],
+    "mathlib_used": false
+  },
+  "primary_mathematical_statement": "For every n >= 6, a simple undirected graph on Fin n with adjacent distinct cubic vertices a,b and all other vertices of degree four, whose saturation predicate uses actual recomputed degrees and permits either monotone orientation, contains an induced K1,4. Every attachment of a that is not adjacent to b is an induced K1,4 center.",
+  "literal_definitions": {
+    "adjacency": "E : Fin n -> Fin n -> Bool; symmetry and loop-freeness are explicit hypotheses.",
+    "degree": "MixedInterface9.Degree E v = (List.finRange n).countP (E v).",
+    "profile": "MixedInterface9.OldDegree a b v = if v=a or v=b then 3 else 4; final hypothesis equates every counted degree with this function.",
+    "hamilton_path": "MixedInterface9.Hamilton n Erel is an injective exhaustive ordering on valid indices 0,...,n-1 with all consecutive pairs adjacent.",
+    "monotonicity": "Increasing and Decreasing compare counted endpoint degrees for every pair of valid ordered positions; equality is permitted.",
+    "insertion": "MixedInterface9.InsertBool E u v adds both orientations of the missing undirected edge. Degree is recomputed by the same count function on the new adjacency relation.",
+    "saturation": "MixedInterface9.SaturatedEither E means no existing degree-monotone Hamilton path in either orientation, and every distinct nonadjacent pair becomes such a path after insertion and degree recomputation.",
+    "induced_star": "MixedStar9.InducedK14At E p existentially names a,r,s,t, requires [p,a,r,s,t].Nodup, four edges from p, and all six leaf pairs absent. Ambient symmetry is required by the final source theorem.",
+    "excluded_class": "MixedStar9.K14Free E means every p fails InducedK14At E p."
+  },
+  "entry_points": {
+    "MixedStar9.actual_clique_port_with_ordinary_support_not_saturated": "theorem actual_clique_port_with_ordinary_support_not_saturated {n : Nat}\n    (E : Fin n → Fin n → Bool) {a b p r s t : Fin n} (hn : 6≤n)\n    (hsymm : ∀u v, E u v=E v u) (hloop : ∀u, E u u=false)\n    (hab : a≠b) (habE : E a b=true)\n    (hpa : p≠a) (hpb : p≠b)\n    (hra : r≠a) (hrb : r≠b) (hsa : s≠a) (hsb : s≠b) (hta : t≠a) (htb : t≠b)\n    (hrs : r≠s) (hrt : r≠t) (hst : s≠t)\n    (hprofile : ∀v, Degree E v=OldDegree a b v)\n    (hport : E a p=true ∨ E b p=true)\n    (hneighbors : ∀v, v≠a → v≠b → (E p v=true ↔ v=r ∨ v=s ∨ v=t))\n    (har : E a r=false) (hbr : E b r=false)\n    (hrsE : E r s=true) (hrtE : E r t=true) (hstE : E s t=true) :\n    ¬SaturatedEither E",
+    "MixedStar9.exclusive_attachment_is_induced_star": "theorem exclusive_attachment_is_induced_star {n : Nat}\n    (E : Fin n → Fin n → Bool) {a b p : Fin n} (hn : 6≤n)\n    (hsymm : ∀u v, E u v=E v u) (hloop : ∀u, E u u=false)\n    (hab : a≠b) (habE : E a b=true)\n    (hpa : p≠a) (hpb : p≠b) (hap : E a p=true) (hbp : E b p=false)\n    (hprofile : ∀v, Degree E v=OldDegree a b v)\n    (hsat : SaturatedEither E) : InducedK14At E p",
+    "MixedStar9.literal_mixed_saturation_forces_induced_K14": "theorem literal_mixed_saturation_forces_induced_K14 {n : Nat}\n    (E : Fin n → Fin n → Bool) {a b : Fin n} (hn : 6≤n)\n    (hsymm : ∀u v, E u v=E v u) (hloop : ∀u, E u u=false)\n    (hab : a≠b) (habE : E a b=true)\n    (hprofile : ∀v, Degree E v=OldDegree a b v)\n    (hsat : SaturatedEither E) : ∃p, InducedK14At E p",
+    "MixedStar9.mixed_profile_K14_free_not_saturated": "theorem mixed_profile_K14_free_not_saturated {n : Nat}\n    (E : Fin n → Fin n → Bool) {a b : Fin n} (hn : 6≤n)\n    (hsymm : ∀u v, E u v=E v u) (hloop : ∀u, E u u=false)\n    (hab : a≠b) (habE : E a b=true)\n    (hprofile : ∀v, Degree E v=OldDegree a b v)\n    (hfree : K14Free E) : ¬SaturatedEither E"
+  },
+  "standard_axioms_for_each_entry_point": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "proof_restrictions": {
+    "sorry": false,
+    "native_decide": false,
+    "custom_axioms": false,
+    "finite_graph_census": false,
+    "assumed_interface_or_port_list_in_final_theorem": false
+  },
+  "source_dependency_order": [
+    "MixedInterface9",
+    "MixedOverlap9",
+    "MixedRootGate9",
+    "SparseBoundary9",
+    "MixedNeighborhood9",
+    "MixedDomination9",
+    "MixedPortCount9",
+    "K4Tip9",
+    "MixedStar9"
+  ],
+  "source_files": [
+    {
+      "module": "MixedInterface9",
+      "path": "research/degree-monotone-saturation-uniform-linear/formal/MixedInterface9.lean",
+      "bytes": 71366,
+      "lines": 1592,
+      "sha256": "7df6efe2589f80949f99e0288f8520692769868cfc8cbce87b5b580f27f34d8e",
+      "git_blob_sha1": "87ddafe8bb48859303cf41291148902adc4bcdf5",
+      "imports": [
+        "Std"
+      ]
+    },
+    {
+      "module": "MixedOverlap9",
+      "path": "research/degree-monotone-saturation-uniform-linear/formal/MixedOverlap9.lean",
+      "bytes": 12777,
+      "lines": 292,
+      "sha256": "3ab9a2e7ab7e0a453c6a5f0fd884e2a36412d280677714d92c192fd7fcdac052",
+      "git_blob_sha1": "404ea7618f55132b6b3a6927fb997f724954aac6",
+      "imports": [
+        "MixedInterface9"
+      ]
+    },
+    {
+      "module": "MixedRootGate9",
+      "path": "research/degree-monotone-saturation-uniform-linear/formal/MixedRootGate9.lean",
+      "bytes": 18645,
+      "lines": 438,
+      "sha256": "7b665bb6b47892756ca4ed8793f913413e4bd8ef85d2dc3f30b750324c294d61",
+      "git_blob_sha1": "9ebe9f2e4d5a9f633ddf82206fbbcee4a6a122ac",
+      "imports": [
+        "MixedInterface9",
+        "MixedOverlap9"
+      ]
+    },
+    {
+      "module": "SparseBoundary9",
+      "path": "research/degree-monotone-saturation-uniform-linear/formal/SparseBoundary9.lean",
+      "bytes": 15117,
+      "lines": 324,
+      "sha256": "cc102c64fcdc3587d8c9727f4a9c16996766c820850d716d07fe56eb72bb3e24",
+      "git_blob_sha1": "3a676d2dfa01126e117cde8a133607df3c68776d",
+      "imports": [
+        "MixedInterface9"
+      ]
+    },
+    {
+      "module": "MixedNeighborhood9",
+      "path": "research/degree-monotone-saturation-uniform-linear/formal/MixedNeighborhood9.lean",
+      "bytes": 15448,
+      "lines": 340,
+      "sha256": "603ca2b781997c6b3994f6f299e3f780bfc6c38b1c1a3640fdceec72de6c2d47",
+      "git_blob_sha1": "34adfe5f54ff71a637c2e75f6d53ef070f8301bd",
+      "imports": [
+        "MixedRootGate9",
+        "SparseBoundary9"
+      ]
+    },
+    {
+      "module": "MixedDomination9",
+      "path": "research/degree-monotone-saturation-uniform-linear/formal/MixedDomination9.lean",
+      "bytes": 11314,
+      "lines": 257,
+      "sha256": "a87d6ae72d621d0cde8359cc56ee1841e3318b4850b48478c09538b4a5546d40",
+      "git_blob_sha1": "34f56755ed6f69ea8ca57221f69f27a895b6ea14",
+      "imports": [
+        "MixedRootGate9"
+      ]
+    },
+    {
+      "module": "MixedPortCount9",
+      "path": "research/degree-monotone-saturation-uniform-linear/formal/MixedPortCount9.lean",
+      "bytes": 10057,
+      "lines": 234,
+      "sha256": "15116cb7e5c50bed816593ca1cee322524332c836ae8739afac0ca6750f4751b",
+      "git_blob_sha1": "fa5165a3f2bf1b06fad6256cf7776ec5efde9013",
+      "imports": [
+        "MixedNeighborhood9",
+        "MixedDomination9"
+      ]
+    },
+    {
+      "module": "K4Tip9",
+      "path": "research/degree-monotone-saturation-uniform-linear/formal/K4Tip9.lean",
+      "bytes": 19759,
+      "lines": 430,
+      "sha256": "a252b037bd5caddb6b1f20cdf1043e48af9617e490bef1e3a7d36f6136ae0cfa",
+      "git_blob_sha1": "cfe2835d30e86aef4eb909bcd758dccd0575e967",
+      "imports": [
+        "SparseBoundary9"
+      ]
+    },
+    {
+      "module": "MixedStar9",
+      "path": "research/degree-monotone-saturation-uniform-linear/formal/MixedStar9.lean",
+      "bytes": 9915,
+      "lines": 186,
+      "sha256": "89d0ee4dc1d32da346fd222292c3f42ad2cd8ce8c0c7fb9ac8059929de9b9b19",
+      "git_blob_sha1": "a572b146f50dbec76e34456aa034ee9aad099728",
+      "imports": [
+        "MixedPortCount9",
+        "K4Tip9"
+      ]
+    }
+  ],
+  "local_topological_rebuild_commands": [
+    "LEAN_PATH=/workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal /workspace/scratch/e475ad040b53/toolchains/lean-4.36.0-rc2-linux/bin/lean --error=hasSorry -DwarningAsError=true -o /workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal/MixedInterface9.olean /workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal/MixedInterface9.lean",
+    "LEAN_PATH=/workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal /workspace/scratch/e475ad040b53/toolchains/lean-4.36.0-rc2-linux/bin/lean --error=hasSorry -DwarningAsError=true -o /workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal/MixedOverlap9.olean /workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal/MixedOverlap9.lean",
+    "LEAN_PATH=/workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal /workspace/scratch/e475ad040b53/toolchains/lean-4.36.0-rc2-linux/bin/lean --error=hasSorry -DwarningAsError=true -o /workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal/MixedRootGate9.olean /workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal/MixedRootGate9.lean",
+    "LEAN_PATH=/workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal /workspace/scratch/e475ad040b53/toolchains/lean-4.36.0-rc2-linux/bin/lean --error=hasSorry -DwarningAsError=true -o /workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal/SparseBoundary9.olean /workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal/SparseBoundary9.lean",
+    "LEAN_PATH=/workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal /workspace/scratch/e475ad040b53/toolchains/lean-4.36.0-rc2-linux/bin/lean --error=hasSorry -DwarningAsError=true -o /workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal/MixedNeighborhood9.olean /workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal/MixedNeighborhood9.lean",
+    "LEAN_PATH=/workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal /workspace/scratch/e475ad040b53/toolchains/lean-4.36.0-rc2-linux/bin/lean --error=hasSorry -DwarningAsError=true -o /workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal/MixedDomination9.olean /workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal/MixedDomination9.lean",
+    "LEAN_PATH=/workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal /workspace/scratch/e475ad040b53/toolchains/lean-4.36.0-rc2-linux/bin/lean --error=hasSorry -DwarningAsError=true -o /workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal/MixedPortCount9.olean /workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal/MixedPortCount9.lean",
+    "LEAN_PATH=/workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal /workspace/scratch/e475ad040b53/toolchains/lean-4.36.0-rc2-linux/bin/lean --error=hasSorry -DwarningAsError=true -o /workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal/K4Tip9.olean /workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal/K4Tip9.lean",
+    "LEAN_PATH=/workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal /workspace/scratch/e475ad040b53/toolchains/lean-4.36.0-rc2-linux/bin/lean --error=hasSorry -DwarningAsError=true -o /workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal/MixedStar9.olean /workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal/MixedStar9.lean"
+  ],
+  "rebuild_policy": "Rebuild all nine source files in the listed order, writing each corresponding .olean before the next dependent source. Do not rely on previously cached .olean files for independent source/import consistency replay.",
+  "verification": {
+    "final_module_strict_command": "LEAN_PATH=/workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal /workspace/scratch/e475ad040b53/toolchains/lean-4.36.0-rc2-linux/bin/lean --error=hasSorry -DwarningAsError=true -o /workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal/MixedStar9.olean /workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal/MixedStar9.lean",
+    "final_module_exit_code": 0,
+    "reported_axiom_lists": "All four printed entry-point lists contain only propext, Classical.choice, Quot.sound.",
+    "individual_dependencies": "Each source was strictly compiled when frozen.",
+    "independent_full_source_rebuild": "PASS: parent researcher rebuilt all nine modules from source in a fresh temporary import directory with no preexisting project imports, strict flags and -j1. All sources were unchanged during the run. See mixed-star-root-replay-agent9.json for exact hashes, exit codes and axiom reports. This remains author-team validation, not another persistent-identity review."
+  },
+  "scope_limit": "This theorem excludes the entire mixed degree profile in induced-K1,4-free graphs. It does not exclude unrestricted graphs containing induced K1,4 and does not settle the project uniform-linear saturation objective."
+}

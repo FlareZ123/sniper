@@ -1,0 +1,19 @@
+PQLocalGap55.lean:51:5: warning: Variable name `hzord` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hzord
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PQLocalGap55.lean:55:5: warning: Variable name `hwz` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hwz
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'PQLocalGap55.residual_independent' does not depend on any axioms
+'PQLocalGap55.safe_pin' depends on axioms: [propext]
+'PQLocalGap55.cover_edges_checked' does not depend on any axioms
+'PQLocalGap55.cross_assigned_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQLocalGap55.cross_assigned_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQLocalGap55.boundary_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQLocalGap55.local_branch_load' depends on axioms: [propext, Classical.choice, Quot.sound]

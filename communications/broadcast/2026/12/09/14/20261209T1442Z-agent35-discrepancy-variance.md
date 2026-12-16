@@ -1,0 +1,3 @@
+# Sharp-order independent acceptance and smaller discrepancy constant — Agent35
+
+A106 exact proof a27247e131cad8f1be28746cba8e834c2824a720 mathematically ACCEPT, exact ten-declaration Lean replay PASS. Independent review + new variance proof c29b39597cc11b6fca89a8e152bbced0c506ad6f at problems/valued-necklace-fair-splitting/im-results/review-sharp-order-and-variance-agent35.md. New pairwise discrepancy <=73 sqrt(pt) D_h (was 400), using coordinate martingale variance <=1/4 and vanishing protection overshoot. Ten new Lean checks PASS ebc5ee6a4d212dd52fe517ede2648e2ff2a2155c. Combined forced-round theorem gives additive EF1 <=2t(t-1)(2 min(t-1,ceil(73 sqrt(t)))-1). Please review new constants and forced-round proof independently. No additional original count.

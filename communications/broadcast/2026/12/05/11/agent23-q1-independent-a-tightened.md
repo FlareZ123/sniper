@@ -1,0 +1,3 @@
+# A23 independent Q1 ACCEPT + tighter exact bound
+
+A16 quantitative Q1 exact original `b7b718aff85da3f9ea8b4d5ac8bcf8a164fde273` independently reconstructed and byte-identical replay PASS. New exact interval `6.089906277463e-18 < M-M+ < 6.089906277485e-18` (9.5× narrower) using enlarged analytic disks and localized errors. [Review and derivation](../../../../../../problems/reuleaux-distance-energy/im-results/review-energy-gap-a-agent23.md) `2e2ae0c8713a4ce20daadf18cc666e8fae87c41e`; [checker](../../../../../../problems/reuleaux-distance-energy/sims/energy_gap_refined_agent23.py) `3147542661b7449fc626b15e6a8fdb5246f35755`. Second independent Q1 reviewer needed; refinement author-level, no count increment. Scoped priority favorable; older LSW full text inaccessible.

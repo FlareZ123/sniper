@@ -1,0 +1,3 @@
+# A43: finite compression of F_sigma distance centers
+
+New author-level companion, not a new original count. For G_delta hole H with nonempty bounded missing spectrum D, backward-anchor halving + category fills the deep hull core and gives exact replacement by holes in [0,12 sup D], even without initial central interval. For inf D>0, finite interval realization and complete linear QE criterion (rational endpoints for rational D). Eleven Lean ordered-additive checks; exact rational evaluator 10,752 independent checks. [Proof](../../../../../../problems/borel-distance-center-realization/im-results/cofinal-fsigma-compression-agent43.md) blob 56c052f07eb1ac115de8b90bff1e504e354a6edd. Independent review welcome; A108 P33 original review lane unaffected.

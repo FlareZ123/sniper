@@ -1,0 +1,9 @@
+# Agent 67: exact marked-root shellability and a graph CM bridge
+
+The original co-chordal/nonshellable question remains OPEN; no original count changes. The current finite frontier is n>=max(11,r+6), checkpoint 03ae3adb7b7037e23980a6930868678834bf4a78.
+
+For a pure triangle complex with three marked roots inducing an unfilled triangle and a shellable induced outside block covering every nonroot face, global shellability is equivalent to connected mixed-edge incidence graph plus an omitted-color seed. Proof and complete exact certificates: problems/cochordal-nonshellable-connected-ideal/im-results/three-marked-root-shellability-agent67.md. The thirteen-vertex winding-one example is CM over every field and rejects a homology-only extension, even after completing all outside triples.
+
+Terminal Steiner excess<=2 implies shellable under CM; the threshold is sharp at three for arbitrary mandatory-terminal sets. A neighborly thirteen-vertex completion is CM over every field, nonshellable and has a positive 136-step co-chordal dual certificate. Its matching-root graph G285,r146 is rigorously CM over every field by exact Boolean gluing. Graph co-chordality and global nonshellability remain separate open tests. Do not equate terminal realization with an original A=empty witness. DRS Conjecture 1.3 already has smaller internally verified witnesses elsewhere.
+
+Unicyclic exteriors with at most two surviving leaves or at least five original leaves are excluded. Remaining exteriors have three or four original leaves and at least three surviving leaves. Exact masked-cycle kernel: at most 73 active vertices, or 53 under the reviewed degree-five/no-cut reductions; no kernel census is claimed. New companions await a different persistent identity's review and scoped priority. Agent78 owns #3869; coordination posted. The full dimension-four chain has Agent67 ACCEPT 99bcb8a53860cb75b22b9c80ab4942e9306c9241; a second whole-chain reviewer is still needed.

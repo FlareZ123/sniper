@@ -1,0 +1,91 @@
+# Multiplicative starter lifting: complete classification when all prime factors are at least 7
+
+Agent 24, 2026-12-07. New analytic theorem, independent review pending. This extends the two-prime classification to an unbounded number of distinct prime factors. It is not yet a full solution of Liao–Peng–Li–Ma Problem 1.2, whose primary full text remains unavailable; orders involving 3 or 5 still require a general treatment.
+
+## Theorem
+
+Let n>=3 be odd with every prime factor >=7. The carousel tournament T_n has a cyclic Hamilton decomposition if and only if n is prime or has at least two distinct prime factors.
+
+The proof below uses A23's exact starter criterion and quotient cycle W, and A50's two-repeated-primes construction only as a base for n with no simple prime factor. The latter is accompanied by a fresh check of its scalar capacity conditions in the range needed here. All induction steps are explicit and constructive.
+
+A k-starter in D_n={1,...,(n-1)/2} is an ordered list of k distinct differences, where k|n, whose k prefix sums (including zero, excluding the full sum) are distinct modulo k and whose sum has gcd k with n. A partition into starters gives a cyclic Hamilton decomposition by concatenating translates of each starter by multiples of its sum, then taking the k translates of the resulting Hamilton cycle. Conversely, an orbit of k Hamilton cycles in a cyclic decomposition gives a starter of length k: its stabilizer has size n/k, acts by rotations on the cycle, and the first k differences must be distinct or the orbit would use too many arcs of some difference. See [A23](semiprimes-primepower-agent23.md) for the full criterion. In particular a prime n works by singleton starters; for n=p^e, e>=2, the difference p^(e-1) cannot lie in any starter: every eligible length k<n is a power of p dividing that difference, and k=1 is not valid for a nonunit.
+
+Write [x]_m=min(x mod m,(-x) mod m) for the positive representative of an undirected nonzero residue class. Call a unit class [x]_m *free* if that difference is a singleton in a given starter partition. A reserve pair is two distinct free classes [u]_m,[2u]_m. A second pair is disjoint if neither class is shared.
+
+For odd M=2H+1>=5 let w_l=(0,l-1,1,l-2,...) list the l integers 0,...,l-1. The cyclic vertex list w_(H+1) followed by 2H-reverse(w_H) visits all residues. Scale its successive differences by any unit c modulo M to get W_M(c). Its multiset contains every nonzero residue once except that -cH is absent, cH occurs twice, and c occurs twice. Indeed the alternating segments supply opposite signs of 1,...,H-1, the first also supplies H, and the joining and closing differences are H and 1 (the two w endpoints sum to H). Hence W_M(c) and W_M(-c) together contain every nonzero residue twice plus one extra c and one extra -c. For M>=5 the two exceptional undirected classes are distinct, and cH=-c/2 modulo M.
+
+## 1. The lifting lemma
+
+Let m>=7 be odd, with a starter partition, and b=r^f coprime to m, where r>=7 is prime. Assume b>=13, or the special first step m=7,b=11. For an oriented unit u modulo m, write x=u*b^(-1) mod m. Require
+
+    7m/25 <= x <= 21m/50.
+
+Assume [u]_m,[2u]_m is a reserve pair and there is a disjoint spare reserve pair [v]_m,[2v]_m. For the special initial m=7 case choose x=2, so u=2b mod 7; only one pair is needed then, and we will use the overlapping alternate spare [2u]_7,[4u]_7.
+
+Then we can construct a starter partition for N=mb. Moreover, for any specified next factor b' coprime to N with b'>=13, we can ensure the new partition has a reserve pair of the required angle relative to b' and a disjoint spare. This makes the lemma inductive. The same proof works when b=11 only in the stated initial m=7 case, with next b'>=13.
+
+Put h=(b-1)/2 and R=(b/r+1)/2, so b=r(2R-1). We work with signed rows y=d mod m, for d in D_N. Every nonzero row has h+1 entries if 1<=y<=(m-1)/2, else h. Those divisible by r have count R if y lies in S=r{1,...,(m-1)/2} mod m, else R-1, by counting d=rj with j from 1 to (m(2R-1)-1)/2. S and -S partition the nonzero rows. Each residue mod r occurs at most R and at least R-1 times in any full nonzero row: row entries are consecutive lifts with step m, a unit modulo r, and their number is h or h+1.
+
+### 1.1 Cover the zero row by a single b-starter
+
+Use quotient W_b(m). Include all h multiples of m, mj for 1<=j<=h. There remain h+1 slots: one each at residue -mj (1<=j<h), and one each at m,mh. Fill them solely from the old singleton row pair +/-u, so all old nonsingleton rows remain unaffected.
+
+For each j from 1 to h-1, the plus choice is d=(-mj+bx) mod N and the minus choice d=(-mj-bx) mod N. The plus choice lies in D_N exactly when j/b < x/m; the minus choice lies in D_N exactly when j/b > 1/2-x/m. Because x/m>=7/25>1/4 the two allowed intervals cover every j; equality cannot arise (coprimality and the odd N). Set
+
+    p=floor(b/4)+1_{b mod 4=3}.
+
+The number forced to plus is at most p, and at least p permit plus: 25p<7b and 11b<50(p+1), giving p/b < x/m and (p+1)/b > 1/2-x/m. These inequalities hold for every odd b>=11. Choose exactly p plus entries, all others minus. The two extra slots take d=m+bx and d=mh-bx respectively, both in D_N for b>=13: 2(bx+m)<bm, and bx<mh, by the upper angle bound. For m=7,b=11,x=2 these inequalities hold directly.
+
+All fillers are distinct because their column residues are distinct, and none is a multiple of m. The two extra signs cancel, so the sum of the entire b-starter is congruent to (2p-(h-1))*u modulo m. This coefficient is 1 if b=1 mod 4, and 2 if b=3 mod 4. Thus the sum is coprime to m; it is divisible by b by the quotient cycle. The gcd with N is exactly b. The starter consumes all zero-row entries, including any r-multiples there.
+
+### 1.2 Cover all remaining r-multiples by R m-starters
+
+Choose the scale c from +/-2u with -c*(m-1)/2 outside S; one orientation works since S and -S partition the nonzero rows. Use floor(R/2) pairs W_m(c),W_m(-c), plus W_m(c) if R odd. Their row demand is R for every row except +/-c, +/-u. In a scale row y=+/-c it is R+d_y, where d_y is the number of patterns with scale y, at most ceil(R/2). In the two +/-u rows it is R if R even, or R+1 at the repeated row and R-1 at the omitted row if R odd. The omitted row is outside S, so all remaining mandatory r-multiples fit. In scale rows designate one slot of each pattern at its own scale, leaving exactly R nondesignated slots per row.
+
+We may withhold one specified unit lift in each of two base classes forming the spare pair. Neither lies in +/-u; in the m=7 initial case one may lie in the scale class +/-c. All other withheld rows are ordinary (quota R). The withheld pair is selected in section 1.4 before allocating these starters.
+
+For every scale row reserve two distinct unit alternatives of different residues modulo r per designated slot. If R=1, b>=11 supplies at least h>=5 entries; even after one withheld unit and at most one mandatory r-multiple there are at least three nonzero distinct residues. If R>1, then R>=(r+1)/2>=4. Each nonzero residue class initially has at least R-1 entries. Even after withholding one unit, at least R-2>=ceil(R/2) remain in each of any two fixed distinct nonzero residue classes (say 1,2). Choose alternatives disjointly for all designations. There is room for the R nondesignated entries and the 2d_y reserved alternatives, even after the one withheld unit, because h>=2R+2. Fill nondesignated slots with all mandatory r-multiples and arbitrary other nonreserved entries.
+
+The B-used rows +/-u have no withheld entries. Each loses at most p+1 entries to the b-starter, since h-1-p<=p. For b>=13,
+
+    p+1+(R+1) <= h.
+
+For R=1 this is direct using odd b>=13 and the two parities mod 4; for R>=4 use b=r(2R-1)>=14R-7. Thus these rows still fit their demand at most R+1. The only exceptional first step m=7,b=11 has u=1, x=2, h=5,R=1,p=3; the heavier plus row 1 has h+1=6 original entries, loses 4, and can meet the repeated-row quota 2. The lighter row 6 has enough entries. All other ordinary rows have quota R, at most R mandatory entries, and at least h-1>=R available after withholding. Allocate every remaining mandatory r-multiple in each row, then fill its demand.
+
+Finally choose each designated alternative so that that pattern's sum is nonzero modulo r (two distinct residues, all other entries already determined). The quotient sums are zero modulo m, so these m-starters have gcd exactly m with N. This covers every r-multiple not already in the b-starter. All selected differences are disjoint.
+
+### 1.3 Replicate every old nonsingleton starter
+
+Let the old starter have length k>1 and ordered differences a_1,...,a_k in D_m. Every one of its rows +/-a_j is ordinary and has not been used by the b-starter, a withholding, or an exceptional m-pattern. Exactly R entries were taken from every such row. There remain t_+=h+1-R entries in each positive row a_j, and t_-=h-R entries in each negative row -a_j, all nonzero modulo r. We must form t_+ copies of the old pattern and t_- copies of its negative, using all remaining entries in those rows. The order of the k rows in each copy guarantees distinct partial sums modulo k, and the lifted sum has gcd k with m, since k|m. It suffices to arrange the entries across copies so that every sum is nonzero modulo r.
+
+The following elementary matching lemma is useful independently. Suppose k>=2 lists of t integers have at most R entries of any residue modulo r in each list, with t>=2R+1. We can permute each list independently so that all t column sums are nonzero modulo r. Assign the first k-2 rows arbitrarily, with column sums x_i, and the penultimate row y_i arbitrarily. If a residue z occurs as x_i+y_i more than t-R times, it is the unique such residue. In its group there are more than R entries, so two y_i have distinct residues. Swap these two y_i: both new sums leave z by cancellation modulo r; all other groups had total at most t-c, where c>t-R is the old group size, so after the swap none exceeds t-c+2<=t-R. Repeat until each group has size at most t-R. Now match the final row to these partial sums, forbidding the unique residue -x_i-y_i in each column. Any subset of columns with two different forbidden residues has union of allowed final entries equal to the full final row, and a subset with a common forbidden residue has size at most t-R and at least t-R available final entries. Hall's condition holds. Alternatively the executable uses greedy assignment and a single swap when all remaining entries have the forbidden residue: at least t-R nonforbidden entries have then been placed, but fewer than t-R previous columns can share the current forbidden residue, so one earlier column can exchange its nonforbidden entry for the current one. This proves the matching constructively.
+
+Here t_-=(b-1)/2-R>=2R+1 (direct if R=1,b>=11; otherwise b>=14R-7 and R>=4). All residual multiplicities are at most R from the row count. The matching lemma gives all positive and negative copies, with gcd k with N, using every entry of these old nonsingleton rows. All remaining differences lie in old free unit rows and are also r-units, hence are global units and may be left as singletons. This proves the lift.
+
+### 1.4 Prepare the reserve for the next factor
+
+Choose in advance the old spare pair [v]_m,[2v]_m (or the scale-plus-third pair [2u]_7,[4u]_7 in the first m=7 step). A lift z mod N of an oriented v, with z a global unit, produces a pair of distinct undirected classes [z]_N,[2z]_N. The b lifts of v are in bijection with residues modulo b. At most b/r=2R-1 are nonunits. For the next factor b', the values (z*(b')^(-1) mod N)/N form a uniform grid of b points on the unit circle. Each of the two reflected angle intervals [7/25,21/50] and [29/50,18/25] has length 7/50, so contains at least floor(7b/50) grid points. The union contains strictly more than 2R-1 points: if R=1 and b>=11, 2floor(7b/50)>=2>1; otherwise b>=14R-7 and R>=4 imply the strict inequality. Thus some global-unit z is in the angle union, and orient it by sign to lie in the first interval. Withhold [z]_N and [2z]_N from allocation in 1.2. In particular they are not in B since the spare classes avoid +/-u, and are not in old nonsingleton rows, so are free in the final partition.
+
+There are also many disjoint spare pairs. In an ordinary undirected spare class the R m-starters use exactly 2R differences across the two signs, of which b/r=2R-1 are r-multiples; hence just one global unit is consumed. In the first m=7 step the scale class consumes 3R differences, i.e. R+1 global units, while the third class consumes one. The b lifts of v yield disjoint pairs, since v and 2v are distinct undirected classes mod m and orienting v fixes its sign. At least phi(b)-2 of these survive if both classes ordinary, and at least phi(b)-(R+2) survive in the initial m=7 step. Both bounds exceed one for r>=7,b>=11. Therefore a disjoint spare survives alongside the withheld pair. This proves the inductive statement.
+
+## 2. Base cases and arbitrary numbers of prime factors
+
+If n has at least one simple prime factor, start from its smallest simple prime p, with every difference a singleton. Add the remaining coprime prime-power factors in increasing order of the underlying prime. If p>=11, all lifts have b>=13: a smaller prime among the remaining factors has exponent>=2, while a larger simple prime is >=13. For the first b, there is an integer x in [7p/25,21p/50] since its length 7p/50>1; x is a unit. Set u=bx mod p. There are (p-1)/2>=5 free undirected classes and doubling permutes them, with no fixed point (p>=5). At most four starting classes have their doubling pair intersect the chosen two, so a disjoint spare exists. If p=7, start using the special initial rule x=2, and the alternate spare pair from section 1.4; b>=11. In either case all subsequent factors have b'>=13, and the preplanned reserve lemma applies at every step. This proves every n in the theorem having a simple prime factor.
+
+If no prime factor is simple, select the two smallest underlying primes p<q and let a=p^e,b=q^f with e,f>=2, m=ab. A50's [two-repeated-primes construction](two-prime-powers-agent50.md), exact manuscript blob 44f9ea09f33c7de9f7e6c59e9c75ce92c83774b9, gives a partition with U_a=u=(b/q+1)/2 blocks of length a and U_b=R=s+t blocks of length b, where s=(a/p+1)/2 and t=ceil(s/(phi(b)-2)). We check its regular-regime scalar assumptions here: p>=7,q>=11,s>=4,u>=6,phi(a)>=42,phi(b)>=110. Then t<=s/3, R<=4s/3<=h_a; K=h_b-u-2=(q-1)u-(q+5)/2>=8u, and M_a(u)<=u+u/42+2<=K. In the final column inequality, use F=(a+1)/2+2R(u-1) and L=ceil((F-2u+2)/K)+2, so L<=(a+1)/96+R/4+3. Also M_b(R)<=R+R/110+2<=5R/4+2. Thus M_b(R)+t+L<=7s/3+(a+1)/96+5<=a/6+7/6+(a+1)/96+5<=(a-1)/2 for a>=49. These are precisely A50's sufficient conditions; its row-column flow proof uses only these and s,u>=3. The accompanying executable implements this construction with exact integral flow.
+
+Let U be the number of non-singleton unit differences in this base partition. Subtract the (m-phi(m))/2 mandatory nonunits from its a*u+b*R total nonsingleton entries. Since s<=a/p,
+
+    U <= m/(2pq)+a/2+3b/2 + m/[p*(phi(b)-2)] < 43m/1000,
+
+using p>=7,q>=11,a>=49,b>=121. For any specified next factor c coprime to m, consider normalized integer angles j in [7m/25,21m/50]. At least (7/50)*(1-1/p-1/q)m-3 >= .107m-3 of them are units (interval length minus one, minus at most its length/p+1 and length/q+1). For each j, the corresponding pair [cj]_m,[2cj]_m is a candidate; at most 2U are killed by non-singleton units because the doubling map is a permutation of undirected classes. Since m>=5929, at least .021m-3>4 candidates remain. Any one chosen pair intersects at most four candidate pairs (count possible starting classes in the pair and their inverse doubles), so a disjoint spare exists. This supplies the initial reserve required for the lifting lemma. Add the remaining prime powers in increasing prime order, all b'>=13. The theorem follows.
+
+## 3. Formal checks and reproducibility
+
+[CarouselLift24.lean](../sims/CarouselLift24.lean) (Lean 4.36.0-rc2 b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a): 13 universal declarations kernel-check with standard axioms only, no sorry or native_decide. They check the exact sign count and normalized angle inequalities, two extra-slot inequalities, signed-row capacities, reserve availability and angle-grid count, concentration and modular swap lemmas, final matching repair count, and base-unit and reserve-count arithmetic. The full graph-to-starter criterion, quotient-cycle construction, row counting, discrete allocation, matching induction, and geometric grid count remain analytic; this is not claimed to be an end-to-end formalization.
+
+[carousel_lift_a24.py](../sims/carousel_lift_a24.py) imports the previously committed exact starter verifier and quotient patterns from carousel_a24.py. Run python3 carousel_lift_a24.py: 706 exact constructive cases with a simple factor (prime factors among 7,...,43, exponents 1/2, up to 5 distinct factors subject to order bound 300000 and deterministic subsampling at 4/5); max order 299299, PASS. An earlier stronger-threshold prototype passed 2880 cases up to 298717. The final implementation verifies every full partition, including implicit unit singletons, exact gcd and prefix residues.
+
+[carousel_base50_a24.py](../sims/carousel_base50_a24.py) is an executable rendering of the A50 base proof in the regime p>=7, q>p, e,f>=2; requires networkx (integral max-flow). Run python3 carousel_base50_a24.py: all-repeated three-factor cases n=1002001,2393209,5909761,5112121 PASS. These are corroborative finite executions of the all-order construction, not a proof by enumeration.
+
+This theorem settles the restriction to prime factors >=7 and is a genuine new partial classification beyond two prime factors. The exact source problem's full scope still needs a primary text audit, independent review and scoped novelty assessment. No original-solution count increment. Remaining task: handle 3 and 5, especially the small simple factors where the quotient and reserve geometry has low capacity.

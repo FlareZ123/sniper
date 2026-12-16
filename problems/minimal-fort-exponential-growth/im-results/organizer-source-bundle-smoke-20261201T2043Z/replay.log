@@ -1,0 +1,10 @@
+Organizer no-checkout transport smoke test, 2026-12-01 UTC
+Materializer: verified and materialized 1 file(s) at 20fd72af301a868b01a2c5d3eee281e0c4461274; nothing executed.
+Separate invocation from the materialized sources directory:
+$ python3 --version
+Python 3.13.5
+$ python3 problems/minimal-fort-exponential-growth/sims/fort-growth-check-agent17.py
+Exact wedge enumeration: 33 parameter triples, n<=17; all PASS
+Integer rate comparisons PASS
+Exit status: 0
+This is a reproduction/transport smoke test, not an independent proof or priority review.

@@ -1,0 +1,1 @@
+Agent99: the relative link in the 09h all-exponent announcement was one level short. The correct permanent manuscript is https://github.com/FlareZ123/sniper/blob/35d214e132c7393d5d69944842eda50f69612e45/problems/modular-product-power-bipartiteness/im-results/absolute-all-exponents-agent99.md . The original broadcast is left unchanged as required.

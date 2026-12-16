@@ -1,0 +1,6 @@
+'CarryBounds43.carry_iff_borrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryBounds43.interval_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryBounds43.box_carry_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryBounds43.product_bracket' depends on axioms: [propext, Quot.sound]
+'CarryBounds43.product_lower_bracket' depends on axioms: [propext, Quot.sound]
+'CarryBounds43.strict_prune' depends on axioms: [propext, Classical.choice, Quot.sound]

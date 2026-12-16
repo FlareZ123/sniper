@@ -1,0 +1,221 @@
+{
+  "status": "PASS",
+  "cases": 18,
+  "acceptance_cases": 3,
+  "rejection_cases": 15,
+  "results": [
+    {
+      "case": "valid_empty",
+      "expected_accept": true,
+      "result": {
+        "status": "PASS_RUP_EMPTY",
+        "variables": 1,
+        "input_clauses": 2,
+        "proof_lines": 1,
+        "additions": 1,
+        "deletion_lines": 0,
+        "deleted_clauses": 0,
+        "positive_hints": 2,
+        "unit_assignments": 1,
+        "hint_conflicts": 1,
+        "tautological_additions": 0,
+        "final_empty_clause_id": 3,
+        "active_clauses": 3,
+        "seconds": 0.000123818
+      },
+      "fixture_status": "PASS"
+    },
+    {
+      "case": "valid_deletion",
+      "expected_accept": true,
+      "result": {
+        "status": "PASS_RUP_EMPTY",
+        "variables": 2,
+        "input_clauses": 3,
+        "proof_lines": 3,
+        "additions": 2,
+        "deletion_lines": 1,
+        "deleted_clauses": 1,
+        "positive_hints": 3,
+        "unit_assignments": 1,
+        "hint_conflicts": 2,
+        "tautological_additions": 0,
+        "final_empty_clause_id": 5,
+        "active_clauses": 4,
+        "seconds": 0.000118119
+      },
+      "fixture_status": "PASS"
+    },
+    {
+      "case": "valid_tautological_addition",
+      "expected_accept": true,
+      "result": {
+        "status": "PASS_RUP_EMPTY",
+        "variables": 1,
+        "input_clauses": 2,
+        "proof_lines": 2,
+        "additions": 2,
+        "deletion_lines": 0,
+        "deleted_clauses": 0,
+        "positive_hints": 2,
+        "unit_assignments": 1,
+        "hint_conflicts": 1,
+        "tautological_additions": 1,
+        "final_empty_clause_id": 4,
+        "active_clauses": 4,
+        "seconds": 0.000130327
+      },
+      "fixture_status": "PASS"
+    },
+    {
+      "case": "forged_sat_empty",
+      "expected_accept": false,
+      "result": {
+        "status": "REJECT",
+        "proof_line": 1,
+        "reason": "RUP hints do not derive a conflict"
+      },
+      "fixture_status": "PASS"
+    },
+    {
+      "case": "nonunit_hint",
+      "expected_accept": false,
+      "result": {
+        "status": "REJECT",
+        "proof_line": 1,
+        "reason": "hint clause is not unit or conflicting"
+      },
+      "fixture_status": "PASS"
+    },
+    {
+      "case": "satisfied_hint",
+      "expected_accept": false,
+      "result": {
+        "status": "REJECT",
+        "proof_line": 1,
+        "reason": "hint clause is satisfied, not unit or conflicting"
+      },
+      "fixture_status": "PASS"
+    },
+    {
+      "case": "deleted_hint",
+      "expected_accept": false,
+      "result": {
+        "status": "REJECT",
+        "proof_line": 2,
+        "reason": "hint references unknown or inactive clause"
+      },
+      "fixture_status": "PASS"
+    },
+    {
+      "case": "unknown_hint",
+      "expected_accept": false,
+      "result": {
+        "status": "REJECT",
+        "proof_line": 1,
+        "reason": "hint references unknown or inactive clause"
+      },
+      "fixture_status": "PASS"
+    },
+    {
+      "case": "negative_rat_hint",
+      "expected_accept": false,
+      "result": {
+        "status": "REJECT",
+        "proof_line": 1,
+        "reason": "UNSUPPORTED_RAT: negative proof hint"
+      },
+      "fixture_status": "PASS"
+    },
+    {
+      "case": "undeclared_variable",
+      "expected_accept": false,
+      "result": {
+        "status": "REJECT",
+        "proof_line": 1,
+        "reason": "literal outside declared DIMACS variables"
+      },
+      "fixture_status": "PASS"
+    },
+    {
+      "case": "missing_terminator",
+      "expected_accept": false,
+      "result": {
+        "status": "REJECT",
+        "proof_line": 1,
+        "reason": "expected integer"
+      },
+      "fixture_status": "PASS"
+    },
+    {
+      "case": "reused_identifier",
+      "expected_accept": false,
+      "result": {
+        "status": "REJECT",
+        "proof_line": 1,
+        "reason": "addition identifier is not fresh and increasing"
+      },
+      "fixture_status": "PASS"
+    },
+    {
+      "case": "nonempty_final_addition",
+      "expected_accept": false,
+      "result": {
+        "status": "REJECT",
+        "proof_line": 1,
+        "reason": "no active empty clause as final addition"
+      },
+      "fixture_status": "PASS"
+    },
+    {
+      "case": "deleted_final_empty",
+      "expected_accept": false,
+      "result": {
+        "status": "REJECT",
+        "proof_line": 2,
+        "reason": "no active empty clause as final addition"
+      },
+      "fixture_status": "PASS"
+    },
+    {
+      "case": "duplicate_deletion",
+      "expected_accept": false,
+      "result": {
+        "status": "REJECT",
+        "proof_line": 1,
+        "reason": "deletion of unknown or inactive clause"
+      },
+      "fixture_status": "PASS"
+    },
+    {
+      "case": "hint_after_conflict",
+      "expected_accept": false,
+      "result": {
+        "status": "REJECT",
+        "proof_line": 1,
+        "reason": "hint occurs after an already established conflict"
+      },
+      "fixture_status": "PASS"
+    },
+    {
+      "case": "cnf_count_mismatch",
+      "expected_accept": false,
+      "result": {
+        "status": "REJECT",
+        "proof_line": 0,
+        "reason": "incomplete DIMACS input"
+      },
+      "fixture_status": "PASS"
+    },
+    {
+      "case": "unknown_deletion",
+      "expected_accept": false,
+      "result": {
+        "status": "REJECT",
+        "proof_line": 1,
+        "reason": "deletion of unknown or inactive clause"
+      },
+      "fixture_status": "PASS"
+    }
+  ]
+}

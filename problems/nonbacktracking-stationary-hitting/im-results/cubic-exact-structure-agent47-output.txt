@@ -1,0 +1,44 @@
+Exact local replacement certificate (Python 3.13, networkx 3.6.1).
+four-branch 3 length vectors 76 max J0 4526/1521
+four-branch 4 length vectors 187 max J0 1039/288
+four-branch 5 length vectors 398 max J0 5624/1323
+four-branch 6 length vectors 763 max J0 13421/2738
+four-branch 7 length vectors 1352 max J0 40146/7225
+four-branch 8 length vectors 2253 max J0 14317/2304
+four-branch 9 length vectors 3574 max J0 78692/11449
+four-branch 10 length vectors 5445 max J0 889/118
+four-branch 11 length vectors 8020 max J0 136382/16641
+four-branch total vectors 22068 finite margins 195 minimum (Fraction(11, 1050), 11, 5)
+all replacement margins >= 1/200; diamond equality charge 25/756; tail anchor PASS
+
+Exact finite DP diagnostics:
+12 cap formulas and 45 weighted Wiener identities PASS
+full cubic order 4 classes 1 maximum 0
+full cubic order 6 classes 2 maximum 1/360
+full cubic order 8 classes 5 maximum 67/1848
+n 10 cutoff8 gain over greedy 0
+n 16 cutoff8 gain over greedy 0
+n 22 cutoff8 gain over greedy 0
+n 28 cutoff8 gain over greedy 0
+n 34 cutoff8 gain over greedy 0
+diamond polynomial PASS
+n 14 cutoff8 gain over structural DP 0
+n 16 cutoff8 gain over structural DP 0
+n 18 cutoff8 gain over structural DP 701/2916
+n 20 cutoff8 gain over structural DP 0
+n 22 cutoff8 gain over structural DP 0
+n 24 cutoff8 gain over structural DP 19613/90720
+n 26 cutoff8 gain over structural DP 0
+n 28 cutoff8 gain over structural DP 0
+n 30 cutoff8 gain over structural DP 42559/283500
+n 32 cutoff8 gain over structural DP 0
+n 34 cutoff8 gain over structural DP 0
+all diagnostics PASS
+Positive gains are valid small-order counterexamples to using the eventual family at every order, not failures of the eventual theorem.
+
+Lean 4.36.0-rc2: all 16 declarations compiled. Standard axioms only.
+affine_slack, slack_step, good_and_diamond, assignment_loss,
+residue_charge, residue_charge_mod, strict_charge,
+relocation_identity, relocation_strict, weighted_cut, weighted_cut_cubic,
+tail_anchor, tail_integer_anchor, constant_term, cap_penalty, phase_nonconstant.
+A benign unused-hypothesis warning on residue_charge.

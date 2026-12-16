@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "sympy_version": "1.14.0",
+  "scope": "Exact supporting algebra and finite samples; the all-order and limiting claims are analytic manuscript proofs.",
+  "cubic_modulus_identity": "exact",
+  "three_atom_variation": "1/2 + sqrt(2)/2",
+  "shifted_moment_checks": 15,
+  "small_hermite_norms": [
+    {
+      "n": 2,
+      "norm": "1"
+    },
+    {
+      "n": 3,
+      "norm": "2*sqrt(3)/3"
+    },
+    {
+      "n": 4,
+      "norm": "1/2 + sqrt(2)/2"
+    }
+  ],
+  "central_root_moment_checks": 992,
+  "small_exact_variation_sums": [
+    {
+      "n": 2,
+      "norm": "1",
+      "threshold": "1/2"
+    },
+    {
+      "n": 3,
+      "norm": "2*sqrt(3)/3",
+      "threshold": "sqrt(3)/4"
+    },
+    {
+      "n": 4,
+      "norm": "1/2 + sqrt(2)/2",
+      "threshold": "-1 + sqrt(2)"
+    },
+    {
+      "n": 5,
+      "norm": "sqrt(2)*(sqrt(5 - sqrt(5)) + sqrt(sqrt(5) + 5))/5",
+      "threshold": "5*sqrt(2)/(4*(sqrt(5 - sqrt(5)) + sqrt(sqrt(5) + 5)))"
+    },
+    {
+      "n": 6,
+      "norm": "sqrt(3)/3 + 2/3",
+      "threshold": "3 - 3*sqrt(3)/2"
+    }
+  ],
+  "integrand_polynomial_checks": 11,
+  "finite_rational_ratio_checks": 396
+}

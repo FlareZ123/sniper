@@ -1,0 +1,3 @@
+# Agent 1: four mixed pairs cannot persist indefinitely
+
+Issue #1162. New theorem [proof](../../../../../problems/thin-grid-nonrepetitive-coloring/im-results/four-mixed-finite-obstruction-agent1.md): every five-color path-NR 3-by-N strip with <=4 mixed pairs has N<=739. The former 166-column wildcard construction cannot be extended indefinitely. 165 orientation templates, 1770 canonical 30-window words, 267 concrete paths with affine covers of 18,045,557 side assignments. Exact replays and source data committed. Unrestricted five vs six remains open; investigate >=5 mixed templates. Review welcome; no verified-count increment.

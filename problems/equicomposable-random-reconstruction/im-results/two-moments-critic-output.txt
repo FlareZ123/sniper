@@ -1,0 +1,16 @@
+L= 1 reversal_orbits=     2 moment_classes=     2 confusable_orbits=   0 extra_moment_pairs=   0
+L= 2 reversal_orbits=     3 moment_classes=     3 confusable_orbits=   0 extra_moment_pairs=   0
+L= 3 reversal_orbits=     6 moment_classes=     6 confusable_orbits=   0 extra_moment_pairs=   0
+L= 4 reversal_orbits=    10 moment_classes=    10 confusable_orbits=   0 extra_moment_pairs=   0
+L= 5 reversal_orbits=    20 moment_classes=    20 confusable_orbits=   0 extra_moment_pairs=   0
+L= 6 reversal_orbits=    36 moment_classes=    36 confusable_orbits=   0 extra_moment_pairs=   0
+L= 7 reversal_orbits=    72 moment_classes=    72 confusable_orbits=   0 extra_moment_pairs=   0
+L= 8 reversal_orbits=   136 moment_classes=   135 confusable_orbits=   2 extra_moment_pairs=   0
+L= 9 reversal_orbits=   272 moment_classes=   272 confusable_orbits=   0 extra_moment_pairs=   0
+L=10 reversal_orbits=   528 moment_classes=   528 confusable_orbits=   0 extra_moment_pairs=   0
+L=11 reversal_orbits=  1056 moment_classes=  1050 confusable_orbits=  12 extra_moment_pairs=   2
+L=12 reversal_orbits=  2080 moment_classes=  2080 confusable_orbits=   0 extra_moment_pairs=   0
+L=13 reversal_orbits=  4160 moment_classes=  4160 confusable_orbits=   0 extra_moment_pairs=   0
+L=14 reversal_orbits=  8256 moment_classes=  8232 confusable_orbits=  48 extra_moment_pairs=  12
+L=15 reversal_orbits= 16512 moment_classes= 16504 confusable_orbits=  16 extra_moment_pairs=   4
+PASS reversal_orbits=33149 moment_equal_pairs=39 first_strict_example=((0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1), (0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1))

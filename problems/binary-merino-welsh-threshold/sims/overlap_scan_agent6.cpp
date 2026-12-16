@@ -1,0 +1,14 @@
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+mt19937_64 rng(20261210);
+int t,all; double best=2.0576877932; long long tested=0;
+vector<int> span(const vector<int>&v){vector<int>s={0};for(int a:v){int m=s.size();for(int i=0;i<m;i++)s.push_back(a^s[i]);}sort(s.begin(),s.end());if(unique(s.begin(),s.end())!=s.end())return{};return s;}
+bool orth(int a, const vector<int>&v){for(int b:v)if(__builtin_parity(a&b))return false;return true;}
+bool good(vector<int>&s){if(s.empty())return false;for(int a:s)if(a&&__builtin_popcount(a)<3)return false;return true;}
+vector<int> dims(const vector<int>&s){vector<int>d(all+1);for(int a:s)d[a]=1;for(int i=1;i<=all;i*=2)for(int mask=0;mask<=all;mask++)if(mask&i)d[mask]+=d[mask^i];for(int&x:d)x=__builtin_ctz(x);return d;}
+vector<ll> coeff(const vector<int>&d){vector<ll>Q(t+1);for(int a=0;a<=all;a++)Q[__builtin_popcount(a)-d[a]]+=(d[a]%2)?-1:1;while(Q.back()==0)Q.pop_back();return Q;}
+long double val(const vector<ll>&L,const vector<ll>&R,ll P,double x){long double z=1/(x-1.0),l=0,r=0;for(int i=L.size()-1;i>=0;i--)l=l*z+L[i];for(int i=R.size()-1;i>=0;i--)r=r*z+R[i];return powl(x-1.,t)*l*r/(P*(long double)P);}
+int eval(const vector<int>&L,const vector<int>&R,bool print=true){auto ls=span(L),rs=span(R);if(!good(ls)||!good(rs))return 0;auto l=dims(ls),r=dims(rs);ll P=0;for(int a=0;a<=all;a++){if(__builtin_popcount(a)-l[a]-r[a]<min(2,__builtin_popcount(a)))return 0;P+=l[a]==0&&r[all^a]==0;}if(!P)return 0;auto qL=coeff(l),qR=coeff(r);tested++;if(val(qL,qR,P,best)<1-1e-10){double lo=best,hi=2.3;for(int i=0;i<48;i++){double m=(lo+hi)/2;if(val(qL,qR,P,m)<1)lo=m;else hi=m;}best=lo;if(print){cout<<setprecision(14)<<"NEW "<<best<<" t="<<t<<" L";for(int a:L)cout<<" "<<a;cout<<" R";for(int a:R)cout<<" "<<a;cout<<" P "<<P<<" QL";for(auto a:qL)cout<<" "<<a;cout<<" QR";for(auto a:qR)cout<<" "<<a;cout<<endl;}}return 1;}
+vector<int> sample(int n,int wt,const vector<int>&other){vector<int>v;auto ss=span(v);for(int j=0;j<n;j++){bool got=0;for(int k=0;k<100;k++){int a;if(wt==0)a=rng()&all;else{a=0;int w=wt+(rng()%3)-1;w=max(3,min(t,w));while(__builtin_popcount((unsigned)a)<w)a|=1<<(rng()%t);}if(!orth(a,other))continue;bool ok=1;for(int b:ss)if(__builtin_popcount((unsigned)(a^b))<3){ok=0;break;}if(!ok)continue;int m=ss.size();for(int i=0;i<m;i++)ss.push_back(ss[i]^a);v.push_back(a);got=1;break;}if(!got)return{};}return v;}
+int main(int argc,char**argv){int maxn=argc>1?atoi(argv[1]):16;int samples=argc>2?atoi(argv[2]):500;for(t=3;t<=maxn;t++){all=(1<<t)-1;long long start=tested;for(int dl=1;dl<=min(t-2,7);dl++)for(int dr=1;dr<=min(t-dl-1,7);dr++)for(int k=0;k<samples;k++){int wt=(k%4==0)?0:3+rng()%max(1,min(5,t-2));auto L=sample(dl,wt,{});if(L.empty())continue;auto R=sample(dr,k%3==0?0:3+rng()%max(1,min(5,t-2)),L);if(R.empty())continue;eval(L,R);}cout<<"done t="<<t<<" accepted="<<(tested-start)<<" cumulative="<<tested<<" best="<<setprecision(14)<<best<<endl;}}

@@ -1,0 +1,8 @@
+binary identities: 300
+first-state identities: 3000
+maximal-word identities: 2776
+type I-I explicit negatives: 1100
+type I-II explicit negatives: 4860
+type II-II explicit negatives: 300
+PASS: all section formulas exact; all prescribed exclusions equal -1.
+No finite positive prefix is used to accept a mask.

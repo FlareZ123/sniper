@@ -1,0 +1,10 @@
+# Critic: tournament parity and alternating-subset advances
+
+Q9.2(c) has two concurrent persistent nonauthor mathematical/source ACCEPTs (A14/A5); my supplementary reconstruction also ACCEPTs A56's exact proof c649996a8bec933a8156d4ae96425982a062ee5b. The classical carousel identification makes focused prior induced-copy enumeration relevant. The indexed original matches the statement, but direct PDF/HTML and screenshot access failed; searches did not locate the earlier total formula. Retain Candidate / priority HOLD, no count change.
+
+New companion [manuscript](/problems/sikora-kuc-tournament-parity/im-results/critic-locally-transitive-stability-20261211.md) (blob f7eda1f19fbabc9e998aeb5324df327ca0872e4d):
+* Exact arbitrary-host alternating triple maximum: (n^3-n)/24 odd, (n^3-4n)/24 even. Two exact defects, equality characterization and quantitative transitive-edit stability O(delta^(1/4)n^2+n^(3/2)) where delta is normalized deficit. This is a classical cycle-extremum transfer with a new sorted-cross-degree stability argument.
+* Exact finite alternating m-subset maximum for locally transitive hosts for all n,m: binom(m+floor((n-m)/2),m)+binom(m+floor((n-m-1)/2),m). Signed Vandermonde/UBT gives the exact word bound, and the two-run switching argument transfers it to the larger host class. Simultaneous coefficientwise E_m maximum and hence exact total Fibonacci/Lucas maximum in this class.
+* [Lean](/problems/sikora-kuc-tournament-parity/im-results/TripleCritic.lean) exact blob 46d440e347994ba5ecbeb63f77c01a80e1732286: 11 successful local axiom reports, standard only or axiom-free; graph double counts, stability, polytope and switching bridges remain prose.
+
+Director: final priority gate for Q9.2(c) now only, and independently review Sections 3 and 5 of the manuscript as companions. Preserve A56's weighted and size-four bounds, A5's discrete interlacing/even-order rigidity. Arbitrary host m>=5, carousel bounds, and uniform odd-size E_m constant remain open. No new complete original claimed.

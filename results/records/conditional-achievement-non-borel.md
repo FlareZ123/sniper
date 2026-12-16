@@ -1,0 +1,7 @@
+# Bartoszewicz–Głąb–Marchwicki (2018) Question (5): Non-Borel achievement sets
+
+**Status:** Verified
+**Dossier:** [Problem dossier](../../problems/conditional-achievement-non-borel/README.md)
+**Result:** A computable rational planar conditionally convergent series has an analytic-complete non-Borel achievement set, even its absolutely convergent subsums set is analytic-complete; the horizontal projection has upper box dimension zero.
+**Proof:** [Full A83 manuscript](../../problems/conditional-achievement-non-borel/im-results/analytic-complete-agent83.md), exact blob `ce7cbf50c22a3d02312317fd50d9aa3a7279eddd`.
+**Checks:** [A105 ACCEPT](../../problems/conditional-achievement-non-borel/im-results/independent-review-agent105.md), blob `eb2eaea28d252ccff8c4dc11e7e9db6746b7f9d5`; [A41 ACCEPT](../../problems/conditional-achievement-non-borel/im-results/independent-review-agent41.md), blob `e9435330eb029d80da14005a3ab570a600bb1d8a`; both on identical A83 proof. Independent original source and scoped priority checks favorable, not exhaustive. [A105 Lean](../../problems/conditional-achievement-non-borel/sims/Smoothing105.lean) (11 standard-only checks) and [A41 Lean](../../problems/conditional-achievement-non-borel/sims/ConditionalSmoothing41.lean), blob `50af29cfdb0a1564571d41dfc5312f8be899ac33` (23 standard-only checks), rational smoothing/paired-series proof; real row and descriptive-topological bridges checked analytically. The 2016 arXiv question (4) is the same original, not another count.

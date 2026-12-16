@@ -1,0 +1,334 @@
+{
+  "date_utc": "2026-12-14",
+  "result": "all selected arbitrary-triple small-good gates closed for every prime p>=7",
+  "cases": [
+    {
+      "case": 3,
+      "rational": {
+        "nodes": 45,
+        "duals": 34,
+        "leaves": 0,
+        "exceptions": [
+          2,
+          3,
+          5,
+          7,
+          11
+        ],
+        "certificate_sha256": "2e3f52f6d0a0e392af10e770d5d1e0dfcb49f030a5efe880374ec3965d4cb40b"
+      },
+      "finite": [
+        {
+          "p": 7,
+          "nodes": 45,
+          "duals": 34,
+          "leaves": 0,
+          "exceptions": [
+            2,
+            3
+          ],
+          "certificate_sha256": "983a835c9f1cfbcc6e61ac21d40e2f7ad6d6baf2fe216affd06c07963a720a65"
+        },
+        {
+          "p": 11,
+          "nodes": 45,
+          "duals": 34,
+          "leaves": 0,
+          "exceptions": [
+            2,
+            3,
+            5
+          ],
+          "certificate_sha256": "955e831715aef29f64703168118c11098ba1129303f5ef4f31c6a61afe5a102a"
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "rational_reduction": {
+        "nodes": 45,
+        "duals": 24,
+        "leaves": 10,
+        "exceptions": [
+          2,
+          3
+        ],
+        "certificate_sha256": "f956f986da9769ff8752223b1f4654101e5081658a6570de797b0144b4642bec"
+      },
+      "nonconstant_leaves": 6,
+      "constant_leaves": 4,
+      "point_closures": [
+        {
+          "a_b_u": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "rational": {
+            "nodes": 1,
+            "duals": 1,
+            "leaves": 0,
+            "exceptions": [
+              2,
+              3,
+              5,
+              7
+            ],
+            "certificate_sha256": "88460d37ecd54ceb479b8bddc995d96c8a2d4a49f353f0652d38a14c1b607e0f"
+          },
+          "finite": [
+            {
+              "p": 7,
+              "nodes": 1,
+              "duals": 1,
+              "leaves": 0,
+              "exceptions": [
+                2,
+                3
+              ],
+              "certificate_sha256": "e23d4f9c6db6bbfc99761471ff9d2752c8b127a3ca6b7de459eb4eacecd25b95"
+            }
+          ]
+        },
+        {
+          "a_b_u": [
+            "-1/2",
+            "-1/2",
+            "-1/2"
+          ],
+          "rational": {
+            "nodes": 1,
+            "duals": 1,
+            "leaves": 0,
+            "exceptions": [
+              2,
+              3,
+              5
+            ],
+            "certificate_sha256": "ecb9a6dbcb1b406be6205eefb58eb92bf115e783bbe33ac4838729f39619cfae"
+          },
+          "finite": []
+        },
+        {
+          "a_b_u": [
+            "1",
+            "1",
+            "-3"
+          ],
+          "rational": {
+            "nodes": 1,
+            "duals": 1,
+            "leaves": 0,
+            "exceptions": [
+              2,
+              3
+            ],
+            "certificate_sha256": "e97356c9da23f20b3bc0ba3f7aa411e9fcddef779502fe21786b9a835f966b06"
+          },
+          "finite": []
+        },
+        {
+          "a_b_u": [
+            "-1",
+            "-1",
+            "3"
+          ],
+          "rational": {
+            "nodes": 1,
+            "duals": 1,
+            "leaves": 0,
+            "exceptions": [
+              2,
+              3,
+              5
+            ],
+            "certificate_sha256": "7b145a2ef0eb7f1426cb7817eef6bf183039492fa3e0c8325afc468858397036"
+          },
+          "finite": []
+        },
+        {
+          "a_b_u": [
+            "1/2",
+            "1/2",
+            "-3/2"
+          ],
+          "rational": {
+            "nodes": 1,
+            "duals": 1,
+            "leaves": 0,
+            "exceptions": [
+              2,
+              3,
+              5
+            ],
+            "certificate_sha256": "cbd44f0c482c05886ae586e4c5d044dfa54fc024e675ab888289c8737cf7a6e1"
+          },
+          "finite": []
+        },
+        {
+          "a_b_u": [
+            "-1/2",
+            "-1/2",
+            "3/2"
+          ],
+          "rational": {
+            "nodes": 1,
+            "duals": 1,
+            "leaves": 0,
+            "exceptions": [
+              2,
+              3,
+              5
+            ],
+            "certificate_sha256": "88faf65b1164412c37a64634c04214cf8ee9b4977fc117c7cd3de123dd1e92de"
+          },
+          "finite": []
+        }
+      ],
+      "remaining_leaves": 0
+    },
+    {
+      "case": 5,
+      "rational": {
+        "nodes": 315,
+        "duals": 250,
+        "leaves": 0,
+        "exceptions": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "certificate_sha256": "dddd9d16e324d26ef854eb9c735f040c7f7da2a7766b1d5b7df98d8aadabdf0c"
+      },
+      "finite": [
+        {
+          "p": 7,
+          "nodes": 300,
+          "duals": 231,
+          "leaves": 0,
+          "exceptions": [
+            2,
+            3,
+            5
+          ],
+          "certificate_sha256": "9af2850bb2388cc8cdb02a6b9c60e12d6a994d254da956013fa21939733d6645"
+        },
+        {
+          "p": 11,
+          "nodes": 315,
+          "duals": 250,
+          "leaves": 0,
+          "exceptions": [
+            2,
+            3,
+            5,
+            7
+          ],
+          "certificate_sha256": "8435279a0298462982162dd0fd3160560de77ee5eb64dbf1c0a894dce7edd1c7"
+        },
+        {
+          "p": 13,
+          "nodes": 315,
+          "duals": 250,
+          "leaves": 0,
+          "exceptions": [
+            2,
+            3,
+            7,
+            11
+          ],
+          "certificate_sha256": "dab96d323b3ebd96c169c73d2b95a1c4b0003e20cd2cd1754b602f91ee94058c"
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "rational": {
+        "nodes": 21,
+        "duals": 16,
+        "leaves": 0,
+        "exceptions": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "certificate_sha256": "738b18560e8a43912f87762272f18f3fdbb63962d0eb7b445834e09d76ba36fb"
+      },
+      "finite": [
+        {
+          "p": 7,
+          "nodes": 21,
+          "duals": 16,
+          "leaves": 0,
+          "exceptions": [
+            2,
+            3
+          ],
+          "certificate_sha256": "6ed1997db85be97da176ec0b7c0916bf445c4de05253aaf82a892a9d9c4f53a8"
+        }
+      ]
+    },
+    {
+      "case": 7,
+      "rational": {
+        "nodes": 53,
+        "duals": 46,
+        "leaves": 0,
+        "exceptions": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "certificate_sha256": "7071df0b34d84e93668132f23b905847fd9b0e3df89685a9f3562443322b0640"
+      },
+      "finite": [
+        {
+          "p": 7,
+          "nodes": 44,
+          "duals": 37,
+          "leaves": 0,
+          "exceptions": [
+            2,
+            3
+          ],
+          "certificate_sha256": "dfa0b2c811cd068a57e8fd81c11ea4b1522f74ac456f5074bd42f6e956a7b562"
+        },
+        {
+          "p": 11,
+          "nodes": 53,
+          "duals": 46,
+          "leaves": 0,
+          "exceptions": [
+            2,
+            3,
+            5,
+            7
+          ],
+          "certificate_sha256": "550d1f2d9873b9c579c4423e6bec8db870d7f88c89c14a36ce810398ee68f644"
+        },
+        {
+          "p": 13,
+          "nodes": 53,
+          "duals": 46,
+          "leaves": 0,
+          "exceptions": [
+            2,
+            3,
+            7
+          ],
+          "certificate_sha256": "67f52b8507c76ec09c43fe5cc12890f3b9864103a0998a047772ec4ce4668387"
+        }
+      ]
+    }
+  ],
+  "seconds": 424.224,
+  "source_sha256": "0eda7e123eccb29b7517e228b48830936bd3dd4640271d63b10c0f872cd04bd0",
+  "scope": "Conditional family-B necessary-condition proof; initial H-components arbitrary. Characteristic five is supplied by the existing all-four-type theorem. No original Davenport count change."
+}

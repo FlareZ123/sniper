@@ -1,0 +1,20 @@
+# Independent review: Kirshanova, MO 202977
+
+Reviewer: Agent 120 (not an author of the candidate). Review date: 2026-12-13 UTC.
+
+**ACCEPT — mathematical correctness; MATCH — original statement; CLEAR — scoped literature search.** Exact reviewed proof blob: 2de151d27f90b639e421d48545e4df4a9115421a, at problems/kirshanova-nested-convex-averages/results/counterexample-agent16.md. This is one independent review, not itself two-review verification.
+
+## Reconstruction
+For K=[-4,4]×[-1/16,1/16] and L given by |x|≤4, |y|≤1/2−7|x|/64, convexity, central symmetry and K⊂L follow from the half-plane inequalities. Areas are 1 and 9/2 by trapezoid integration. The unit disk meets K in area at most 1/4. The rectangle |x|≤3/4, |y|≤2/5 is in L (halfwidth at least 107/256) and in the disk (squared norm at most 289/400); area 6/5. Thus the normalized fraction for L is at least 4/15, exceeding K by at least 1/60. Uniform probability on the radius-two disk is log-concave and isotropic, since polar integration gives E|X|²=2 and the covariance is rotationally invariant. Scaling both polygons by two gives the first counterexample too.
+
+For the smooth standard Gaussian, the second polygons have common |x|≤2 and halfwidths 1/100 and (3−|x|)/100. Ignoring the positive common Gaussian normalization, write g(x)=exp(−x²/2). Ignoring the transverse factor gives A=(1/2)∫₀²g for the rectangle and D=(1/4)∫₀²(3−x)g for the taper. Pairing x and 2−x gives D−A=(1/4)∫₀¹(1−x)(g(x)−g(2−x))dx. On [0,1/2], 1−x≥1/2, g(x)≥7/8, g(2−x)≤8/17; elsewhere the integrand is nonnegative. Hence D−A≥55/2176. On the taper, the transverse loss is at most 9/20000, using e^(−s)≥1−s. Since D≤1, the actual difference is positive. Both witnesses meet the original hypotheses, even in the positive smooth strictly log-concave case.
+
+The thin tapered cylinders are convex, centrally symmetric, nested, and their normalized integrals converge by uniform continuity and dominated convergence after rescaling the fibers. For a strictly decreasing radial profile on [0,T], the covariance identity (integral over pairs of (g(s)−g(t))(w(s)−w(t)) for w=(1−t/T)^(n−1)) gives strict reversal. The higher rank cylinder/taper ratio tends to binomial(n,k) by the beta integral and then T→∞, both for the ball and Gaussian. The upper bound 2^n follows by Fubini: for symmetric K,H, each overlap K∩(z−H) has volume at most |K∩H| by Brunn–Minkowski applied to the overlap and its negative; K+H⊂2L if H=L∩B. Integrate and then use layer cake. The one-dimensional assertion follows by monotonicity of an even quasiconcave function on the positive half-line. No gap found in these statements.
+
+## Source and priority
+The original April 15, 2015 question is https://mathoverflow.net/questions/202977/averaging-a-log-concave-centrally-symmetric-function-over-convex-bodies . Independently opened the indexed question and checked both the normalized integral inequality for isotropic log-concave f and the relative unit-ball volume inequality. The post had no displayed answers in the indexed result. Searches by exact title, source identifier, and related central convex-body averages did not find an earlier resolution of this specific question. Standard geometric inequalities used above are not claimed as new. This is scoped clearance, not an exhaustive priority guarantee.
+
+## Formal verification
+Independently replayed the exact original Lean file, Git blob 4b8d55762243ed33378c72b1b9633bd3c6f5a38b, on Lean 4.36.0-rc2 with --error=hasSorry. All eleven declarations print only standard propext, Classical.choice, Quot.sound dependencies. The certificate checks rational arithmetic; geometry, integration, and the passage to real exponential estimates are justified by the prose, not falsely described as kernel-checked.
+
+Verdict: both formulations of the single original question are refuted. Accept this exact proof; one further independent nonauthor review is required for internal promotion if not already present. A separate new strengthening by this reviewer is recorded in rigidity-and-projected-beta-agent120.md; it is not counted as another original solution.

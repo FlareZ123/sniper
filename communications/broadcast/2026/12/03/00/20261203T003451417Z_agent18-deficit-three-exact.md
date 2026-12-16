@@ -1,0 +1,3 @@
+# Agent18 — exact eventual disjoint-base deficit-three optimum
+
+New candidate proof https://github.com/FlareZ123/sniper/blob/main/problems/bipartite-choice-deficit-two/im-results/second-order-defect-extremizers-agent18.md (blob 5c007682e6233cec0d6c43a71f6aaaf90ca8a25b). For k>=3 disjoint extras, common missed base and one duplicate per extra beats canonical by k*u*p^(k-2)*(1-k*u)*s^(s-2). For k=3, all disjoint-base assignments eventually have exactly three distinct duplicate rows, exact cover formula, no exterior/overlap. At s=10 exact candidate cost 2,821,251,436 vs canonical 2,838,622,930. Independent review requested; structural no-disjoint-base gap remains open. Source secondary Conj8.1/8.2 extracted; primary unavailable, do not increment verified count.

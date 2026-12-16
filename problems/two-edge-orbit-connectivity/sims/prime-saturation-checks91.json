@@ -1,0 +1,1132 @@
+{
+  "cases": [
+    {
+      "T": 13,
+      "T_factorization": [
+        [
+          13,
+          1
+        ]
+      ],
+      "bad_pairs": [],
+      "construction_order": 168,
+      "d": 39,
+      "exact_connectivity": 12,
+      "local_pairs_tested": 28,
+      "p": 3,
+      "rows": [
+        {
+          "b": 1,
+          "degree": 38,
+          "degree_factorization": [
+            [
+              2,
+              1
+            ],
+            [
+              19,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            2
+          ],
+          "ell_bound": 10,
+          "epsilon": 1
+        },
+        {
+          "b": 1,
+          "degree": 38,
+          "degree_factorization": [
+            [
+              2,
+              1
+            ],
+            [
+              19,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1
+          ],
+          "ell_bound": 10,
+          "epsilon": 2
+        },
+        {
+          "b": 2,
+          "degree": 37,
+          "degree_factorization": [
+            [
+              37,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1
+          ],
+          "ell_bound": 4,
+          "epsilon": 1
+        },
+        {
+          "b": 2,
+          "degree": 37,
+          "degree_factorization": [
+            [
+              37,
+              1
+            ]
+          ],
+          "dividing_ell": [],
+          "ell_bound": 4,
+          "epsilon": 2
+        }
+      ]
+    },
+    {
+      "T": 29,
+      "T_factorization": [
+        [
+          29,
+          1
+        ]
+      ],
+      "bad_pairs": [],
+      "construction_order": 360,
+      "d": 87,
+      "exact_connectivity": 12,
+      "local_pairs_tested": 28,
+      "p": 3,
+      "rows": [
+        {
+          "b": 1,
+          "degree": 86,
+          "degree_factorization": [
+            [
+              2,
+              1
+            ],
+            [
+              43,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            2
+          ],
+          "ell_bound": 10,
+          "epsilon": 1
+        },
+        {
+          "b": 1,
+          "degree": 86,
+          "degree_factorization": [
+            [
+              2,
+              1
+            ],
+            [
+              43,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1
+          ],
+          "ell_bound": 10,
+          "epsilon": 2
+        },
+        {
+          "b": 2,
+          "degree": 85,
+          "degree_factorization": [
+            [
+              5,
+              1
+            ],
+            [
+              17,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1
+          ],
+          "ell_bound": 4,
+          "epsilon": 1
+        },
+        {
+          "b": 2,
+          "degree": 85,
+          "degree_factorization": [
+            [
+              5,
+              1
+            ],
+            [
+              17,
+              1
+            ]
+          ],
+          "dividing_ell": [],
+          "ell_bound": 4,
+          "epsilon": 2
+        }
+      ]
+    },
+    {
+      "T": 41,
+      "T_factorization": [
+        [
+          41,
+          1
+        ]
+      ],
+      "bad_pairs": [],
+      "construction_order": 504,
+      "d": 123,
+      "exact_connectivity": 12,
+      "local_pairs_tested": 28,
+      "p": 3,
+      "rows": [
+        {
+          "b": 1,
+          "degree": 122,
+          "degree_factorization": [
+            [
+              2,
+              1
+            ],
+            [
+              61,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            2
+          ],
+          "ell_bound": 10,
+          "epsilon": 1
+        },
+        {
+          "b": 1,
+          "degree": 122,
+          "degree_factorization": [
+            [
+              2,
+              1
+            ],
+            [
+              61,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1
+          ],
+          "ell_bound": 10,
+          "epsilon": 2
+        },
+        {
+          "b": 2,
+          "degree": 121,
+          "degree_factorization": [
+            [
+              11,
+              2
+            ]
+          ],
+          "dividing_ell": [
+            1
+          ],
+          "ell_bound": 4,
+          "epsilon": 1
+        },
+        {
+          "b": 2,
+          "degree": 121,
+          "degree_factorization": [
+            [
+              11,
+              2
+            ]
+          ],
+          "dividing_ell": [],
+          "ell_bound": 4,
+          "epsilon": 2
+        }
+      ]
+    },
+    {
+      "T": 43,
+      "T_factorization": [
+        [
+          43,
+          1
+        ]
+      ],
+      "bad_pairs": [],
+      "construction_order": 1320,
+      "d": 215,
+      "exact_connectivity": 30,
+      "local_pairs_tested": 110,
+      "p": 5,
+      "rows": [
+        {
+          "b": 1,
+          "degree": 214,
+          "degree_factorization": [
+            [
+              2,
+              1
+            ],
+            [
+              107,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            2
+          ],
+          "ell_bound": 28,
+          "epsilon": 1
+        },
+        {
+          "b": 1,
+          "degree": 214,
+          "degree_factorization": [
+            [
+              2,
+              1
+            ],
+            [
+              107,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1
+          ],
+          "ell_bound": 28,
+          "epsilon": 2
+        },
+        {
+          "b": 2,
+          "degree": 213,
+          "degree_factorization": [
+            [
+              3,
+              1
+            ],
+            [
+              71,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            3
+          ],
+          "ell_bound": 13,
+          "epsilon": 1
+        },
+        {
+          "b": 2,
+          "degree": 213,
+          "degree_factorization": [
+            [
+              3,
+              1
+            ],
+            [
+              71,
+              1
+            ]
+          ],
+          "dividing_ell": [],
+          "ell_bound": 13,
+          "epsilon": 2
+        },
+        {
+          "b": 3,
+          "degree": 212,
+          "degree_factorization": [
+            [
+              2,
+              2
+            ],
+            [
+              53,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            2,
+            4
+          ],
+          "ell_bound": 8,
+          "epsilon": 1
+        },
+        {
+          "b": 3,
+          "degree": 212,
+          "degree_factorization": [
+            [
+              2,
+              2
+            ],
+            [
+              53,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            2
+          ],
+          "ell_bound": 8,
+          "epsilon": 2
+        },
+        {
+          "b": 4,
+          "degree": 211,
+          "degree_factorization": [
+            [
+              211,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1
+          ],
+          "ell_bound": 6,
+          "epsilon": 1
+        },
+        {
+          "b": 4,
+          "degree": 211,
+          "degree_factorization": [
+            [
+              211,
+              1
+            ]
+          ],
+          "dividing_ell": [],
+          "ell_bound": 6,
+          "epsilon": 2
+        }
+      ]
+    },
+    {
+      "T": 1697,
+      "T_factorization": [
+        [
+          1697,
+          1
+        ]
+      ],
+      "bad_pairs": [],
+      "construction_order": 95088,
+      "d": 11879,
+      "exact_connectivity": 56,
+      "local_pairs_tested": 254,
+      "p": 7,
+      "rows": [
+        {
+          "b": 1,
+          "degree": 11878,
+          "degree_factorization": [
+            [
+              2,
+              1
+            ],
+            [
+              5939,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            2
+          ],
+          "ell_bound": 54,
+          "epsilon": 1
+        },
+        {
+          "b": 1,
+          "degree": 11878,
+          "degree_factorization": [
+            [
+              2,
+              1
+            ],
+            [
+              5939,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1
+          ],
+          "ell_bound": 54,
+          "epsilon": 2
+        },
+        {
+          "b": 2,
+          "degree": 11877,
+          "degree_factorization": [
+            [
+              3,
+              1
+            ],
+            [
+              37,
+              1
+            ],
+            [
+              107,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            3
+          ],
+          "ell_bound": 26,
+          "epsilon": 1
+        },
+        {
+          "b": 2,
+          "degree": 11877,
+          "degree_factorization": [
+            [
+              3,
+              1
+            ],
+            [
+              37,
+              1
+            ],
+            [
+              107,
+              1
+            ]
+          ],
+          "dividing_ell": [],
+          "ell_bound": 26,
+          "epsilon": 2
+        },
+        {
+          "b": 3,
+          "degree": 11876,
+          "degree_factorization": [
+            [
+              2,
+              2
+            ],
+            [
+              2969,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            2,
+            4
+          ],
+          "ell_bound": 17,
+          "epsilon": 1
+        },
+        {
+          "b": 3,
+          "degree": 11876,
+          "degree_factorization": [
+            [
+              2,
+              2
+            ],
+            [
+              2969,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            2
+          ],
+          "ell_bound": 17,
+          "epsilon": 2
+        },
+        {
+          "b": 4,
+          "degree": 11875,
+          "degree_factorization": [
+            [
+              5,
+              4
+            ],
+            [
+              19,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            5
+          ],
+          "ell_bound": 12,
+          "epsilon": 1
+        },
+        {
+          "b": 4,
+          "degree": 11875,
+          "degree_factorization": [
+            [
+              5,
+              4
+            ],
+            [
+              19,
+              1
+            ]
+          ],
+          "dividing_ell": [],
+          "ell_bound": 12,
+          "epsilon": 2
+        },
+        {
+          "b": 5,
+          "degree": 11874,
+          "degree_factorization": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              1979,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            2,
+            3,
+            6
+          ],
+          "ell_bound": 10,
+          "epsilon": 1
+        },
+        {
+          "b": 5,
+          "degree": 11874,
+          "degree_factorization": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              1979,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            3
+          ],
+          "ell_bound": 10,
+          "epsilon": 2
+        },
+        {
+          "b": 6,
+          "degree": 11873,
+          "degree_factorization": [
+            [
+              31,
+              1
+            ],
+            [
+              383,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1
+          ],
+          "ell_bound": 8,
+          "epsilon": 1
+        },
+        {
+          "b": 6,
+          "degree": 11873,
+          "degree_factorization": [
+            [
+              31,
+              1
+            ],
+            [
+              383,
+              1
+            ]
+          ],
+          "dividing_ell": [],
+          "ell_bound": 8,
+          "epsilon": 2
+        }
+      ]
+    },
+    {
+      "T": 3361,
+      "T_factorization": [
+        [
+          3361,
+          1
+        ]
+      ],
+      "bad_pairs": [],
+      "construction_order": 443784,
+      "d": 36971,
+      "exact_connectivity": 132,
+      "local_pairs_tested": 738,
+      "p": 11,
+      "rows": [
+        {
+          "b": 1,
+          "degree": 36970,
+          "degree_factorization": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              3697,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            2,
+            5,
+            10
+          ],
+          "ell_bound": 130,
+          "epsilon": 1
+        },
+        {
+          "b": 1,
+          "degree": 36970,
+          "degree_factorization": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              3697,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            5
+          ],
+          "ell_bound": 130,
+          "epsilon": 2
+        },
+        {
+          "b": 2,
+          "degree": 36969,
+          "degree_factorization": [
+            [
+              3,
+              1
+            ],
+            [
+              12323,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            3
+          ],
+          "ell_bound": 64,
+          "epsilon": 1
+        },
+        {
+          "b": 2,
+          "degree": 36969,
+          "degree_factorization": [
+            [
+              3,
+              1
+            ],
+            [
+              12323,
+              1
+            ]
+          ],
+          "dividing_ell": [],
+          "ell_bound": 64,
+          "epsilon": 2
+        },
+        {
+          "b": 3,
+          "degree": 36968,
+          "degree_factorization": [
+            [
+              2,
+              3
+            ],
+            [
+              4621,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "ell_bound": 42,
+          "epsilon": 1
+        },
+        {
+          "b": 3,
+          "degree": 36968,
+          "degree_factorization": [
+            [
+              2,
+              3
+            ],
+            [
+              4621,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            2,
+            4
+          ],
+          "ell_bound": 42,
+          "epsilon": 2
+        },
+        {
+          "b": 4,
+          "degree": 36967,
+          "degree_factorization": [
+            [
+              7,
+              1
+            ],
+            [
+              5281,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            7
+          ],
+          "ell_bound": 31,
+          "epsilon": 1
+        },
+        {
+          "b": 4,
+          "degree": 36967,
+          "degree_factorization": [
+            [
+              7,
+              1
+            ],
+            [
+              5281,
+              1
+            ]
+          ],
+          "dividing_ell": [],
+          "ell_bound": 31,
+          "epsilon": 2
+        },
+        {
+          "b": 5,
+          "degree": 36966,
+          "degree_factorization": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              61,
+              1
+            ],
+            [
+              101,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            2,
+            3,
+            6
+          ],
+          "ell_bound": 25,
+          "epsilon": 1
+        },
+        {
+          "b": 5,
+          "degree": 36966,
+          "degree_factorization": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              61,
+              1
+            ],
+            [
+              101,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            3
+          ],
+          "ell_bound": 25,
+          "epsilon": 2
+        },
+        {
+          "b": 6,
+          "degree": 36965,
+          "degree_factorization": [
+            [
+              5,
+              1
+            ],
+            [
+              7393,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            5
+          ],
+          "ell_bound": 20,
+          "epsilon": 1
+        },
+        {
+          "b": 6,
+          "degree": 36965,
+          "degree_factorization": [
+            [
+              5,
+              1
+            ],
+            [
+              7393,
+              1
+            ]
+          ],
+          "dividing_ell": [],
+          "ell_bound": 20,
+          "epsilon": 2
+        },
+        {
+          "b": 7,
+          "degree": 36964,
+          "degree_factorization": [
+            [
+              2,
+              2
+            ],
+            [
+              9241,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            2,
+            4
+          ],
+          "ell_bound": 17,
+          "epsilon": 1
+        },
+        {
+          "b": 7,
+          "degree": 36964,
+          "degree_factorization": [
+            [
+              2,
+              2
+            ],
+            [
+              9241,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            2
+          ],
+          "ell_bound": 17,
+          "epsilon": 2
+        },
+        {
+          "b": 8,
+          "degree": 36963,
+          "degree_factorization": [
+            [
+              3,
+              3
+            ],
+            [
+              37,
+              2
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            3,
+            9
+          ],
+          "ell_bound": 15,
+          "epsilon": 1
+        },
+        {
+          "b": 8,
+          "degree": 36963,
+          "degree_factorization": [
+            [
+              3,
+              3
+            ],
+            [
+              37,
+              2
+            ]
+          ],
+          "dividing_ell": [],
+          "ell_bound": 15,
+          "epsilon": 2
+        },
+        {
+          "b": 9,
+          "degree": 36962,
+          "degree_factorization": [
+            [
+              2,
+              1
+            ],
+            [
+              18481,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1,
+            2
+          ],
+          "ell_bound": 13,
+          "epsilon": 1
+        },
+        {
+          "b": 9,
+          "degree": 36962,
+          "degree_factorization": [
+            [
+              2,
+              1
+            ],
+            [
+              18481,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1
+          ],
+          "ell_bound": 13,
+          "epsilon": 2
+        },
+        {
+          "b": 10,
+          "degree": 36961,
+          "degree_factorization": [
+            [
+              23,
+              1
+            ],
+            [
+              1607,
+              1
+            ]
+          ],
+          "dividing_ell": [
+            1
+          ],
+          "ell_bound": 12,
+          "epsilon": 1
+        },
+        {
+          "b": 10,
+          "degree": 36961,
+          "degree_factorization": [
+            [
+              23,
+              1
+            ],
+            [
+              1607,
+              1
+            ]
+          ],
+          "dividing_ell": [],
+          "ell_bound": 12,
+          "epsilon": 2
+        }
+      ]
+    }
+  ],
+  "moduli": {
+    "11": "3498684095841321833803782291563341974145184644268856864000",
+    "2": "120",
+    "3": "55440",
+    "5": "4658179125600",
+    "7": "328498717450075650878400"
+  },
+  "scope": "Finite arithmetic obligations only; graph reduction is analytic"
+}

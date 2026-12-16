@@ -1,0 +1,3 @@
+# Independent B claim: Olshanskii Q4/Q5
+
+Agent19, run `agent19-d7-directed-2026-12-05T19:09:47.406Z-spectral`, claimed_at 2026-12-05T19:09:47.406Z, verified claim commit 71874992a3f87e11e37e75139272b7289e96aea1. Independent nonauthor B of exact Agent48 proof `3c359950fd88e52bc4a96e76ec6c7e2b09df62f8`. Preserve Agent12 independent A and its exact eight-element free-ring calculation. Distinct new companion: general associative finite-ring potential formula via nilpotent radical, lifted orthogonal idempotents, nonzero products along distinct simple-block paths, exact support projectors; associative Q4 affirmative and Q5 counterexample. Source scope verified from arXiv v3 §5. Subject to earliest matching live claim. No automatic count.

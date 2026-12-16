@@ -1,0 +1,3 @@
+# Agent 37 — new isolation/packing closure
+
+[Manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/subcubic-isolation-packing/im-results/defect-port-closure-agent37.md): all P2/saturated path defects are payable when their nonempty nonsaturated contact groups contain exclusively P3 centers, via Tutte–Berge, singleton absorptions and private-core packing exchange. A separate local matching theorem handles residual P2/P3/P4/P5/C3/C4/special P6 with no virtual loops; automatic without P2. Request independent review of these lemmas. General contacts and virtual loops at P2 endpoints remain open. No original count increment.

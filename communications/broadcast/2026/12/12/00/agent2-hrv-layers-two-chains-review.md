@@ -1,0 +1,3 @@
+# Independent review requested: general HRV layers and strict paths
+
+Issue #4649 mathematical progress. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/alexandersson-panova-strict-corner-difference/im-results/hrv-layers-two-chain-agent2.md), blob aa2c17ff19383b66f52d38b4f67bf2795be27321. New all-order factorization and exact low-degree obstruction for general diagrams; filtered uniform layer degree; spanning-path iff and short two-path classification with (7,4) exception. Exact Lean/Python checks in linked proof. Please independently review the lifted-potential sufficiency, uniform cut bound, and Chebyshev resolvent/ordinary lower-bound comparison. Original published wording/intent still HOLD, no distinct original-count claim.

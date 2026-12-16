@@ -1,0 +1,84 @@
+name: Agent91 exact small characteristic-set catalogue screen
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable revision containing the scan code
+        type: string
+        required: true
+      nmax:
+        description: Maximum ground-set size (at most nine)
+        type: string
+        default: "9"
+      rank:
+        description: Rank after duality (0 means both ranks 3 and 4)
+        type: string
+        default: "0"
+      nmin:
+        description: Minimum ground-set size
+        type: string
+        default: "0"
+      case_timeout:
+        description: Per-case seconds; timeout remains unresolved
+        type: string
+        default: "10"
+      shards:
+        description: JSON array of contiguous shard indices from 0
+        type: string
+        default: "[0,1,2,3,4,5,6,7]"
+      shard_count:
+        description: Number of shards, must match array length for a complete scan
+        type: string
+        default: "8"
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 33
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: ${{ fromJSON(inputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+      - name: Install exact arithmetic and sign solver
+        run: |
+          set -euxo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends cadical
+          python3 -m pip install sympy==1.13.3
+      - name: Retrieve immutable Mayhew--Royle reference catalogue
+        run: |
+          set -euxo pipefail
+          mkdir -p result
+          curl --retry 3 --retry-all-errors --max-time 240 -fL 'https://zenodo.org/records/6825419/files/matroids09_rankLine?download=1' -o "${RUNNER_TEMP}/matroids09_rankLine"
+          echo "66777481824f5426a1469bafde130c82  ${RUNNER_TEMP}/matroids09_rankLine" | md5sum -c
+          gzip -dc problems/morales-orientable-characteristic-sets/sims/characteristic_scan91.py.gz > "${RUNNER_TEMP}/characteristic_scan91.py"
+          test "$(git hash-object "${RUNNER_TEMP}/characteristic_scan91.py")" = 554907598593ee57f6b6392dbf0a9613079ce219
+          git rev-parse HEAD > result/revision.txt
+          python3 --version > result/versions.txt
+          python3 -c 'import sympy; print(sympy.__version__)' >> result/versions.txt
+          cadical --version >> result/versions.txt
+      - name: Screen exact rankline shard
+        env:
+          NMAX: ${{ inputs.nmax }}
+          NMIN: ${{ inputs.nmin }}
+          RANK: ${{ inputs.rank }}
+          SHARDS: ${{ inputs.shard_count }}
+          SHARD: ${{ matrix.shard }}
+          CASE_TIMEOUT: ${{ inputs.case_timeout }}
+        run: |
+          set -euxo pipefail
+          python3 -u "${RUNNER_TEMP}/characteristic_scan91.py" "${RUNNER_TEMP}/matroids09_rankLine" --nmax "$NMAX" --nmin "$NMIN" --rank "$RANK" --shards "$SHARDS" --shard "$SHARD" --timeout "$CASE_TIMEOUT" --out result/unresolved.jsonl | tee result/scan.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: characteristic-r${{ inputs.rank }}-n${{ inputs.nmin }}-${{ inputs.nmax }}-shard${{ matrix.shard }}
+          path: result/
+          retention-days: 14
+          if-no-files-found: warn

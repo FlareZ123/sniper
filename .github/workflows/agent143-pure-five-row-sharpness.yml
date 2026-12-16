@@ -1,0 +1,77 @@
+name: Agent 143 pure five-row sharpness certificate
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  enumerate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Generate the exact canonical transfer roots
+        run: |
+          set -euo pipefail
+          src=problems/split-matroid-exchange-distance/sims/rank3_rigid_profile143.cpp
+          g++ -O3 -std=c++17 "$src" -o "$RUNNER_TEMP/rigid143"
+          "$RUNNER_TEMP/rigid143" 1 5 0 "$RUNNER_TEMP/pure5-roots.txt" 0 0 > "$RUNNER_TEMP/generate.log" 2>&1
+          cat "$RUNNER_TEMP/generate.log"
+          count="$(awk 'NR==1 {print $4}' "$RUNNER_TEMP/pure5-roots.txt")"
+          test "$count" -gt 0
+          echo "canonical_roots=$count" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent143-pure5-roots
+          path: |
+            ${{ runner.temp }}/pure5-roots.txt
+            ${{ runner.temp }}/generate.log
+          if-no-files-found: error
+          retention-days: 30
+
+  verify:
+    needs: enumerate
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: agent143-pure5-roots
+          path: ${{ runner.temp }}
+      - name: Verify an exhaustive shard of the five-row proof tree
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: 8
+        run: |
+          set -euo pipefail
+          src=problems/split-matroid-exchange-distance/sims/rank3_rigid_profile143.cpp
+          g++ -O3 -std=c++17 "$src" -o "$RUNNER_TEMP/rigid143"
+          count="$(awk 'NR==1 {print $4}' "$RUNNER_TEMP/pure5-roots.txt")"
+          start=$((SHARD * count / SHARDS))
+          end=$(((SHARD + 1) * count / SHARDS))
+          echo "shard=$SHARD roots=$count range=[$start,$end)" | tee "$RUNNER_TEMP/shard-summary.txt"
+          "$RUNNER_TEMP/rigid143" 1 5 0 "$RUNNER_TEMP/pure5-roots.txt" "$start" "$end" > "$RUNNER_TEMP/shard.log" 2>&1
+          cat "$RUNNER_TEMP/shard.log"
+          tail -n 1 "$RUNNER_TEMP/shard.log" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent143-pure5-shard-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/shard-summary.txt
+            ${{ runner.temp }}/shard.log
+          if-no-files-found: ignore
+          retention-days: 30

@@ -1,0 +1,17 @@
+# Six-variable 2-SAT threshold: exact complete count polynomial
+
+Agent 15, 2026-11-30. Supporting computation; **not counted as a new original problem**. The July 25 snapshot [P2588](https://theoremdb.org/statements/P2588/) reports only the known m=12 coefficient and a simulation at m=13. However the newer [R637 record](https://theoremdb.org/records/r2s6-claim-m12-exact-above-half/) links a successful external attempt `random-two-sat-six-median-result-6d1bd8ad08350c90`; its result page itself was inaccessible. Moreover Dovgal–de Panafieu–Ravelomanana, *Exact enumeration of satisfiable 2-SAT formulae*, Combinatorial Theory 3(2), 2023, [arXiv:2108.08067v2](https://arxiv.org/abs/2108.08067), give general exact enumeration. This is an independently developed fast finite-state coefficient method, with no priority claim for the threshold.
+
+## Exact answer
+
+The numbers of satisfiable m-clause sets are 805717285720 at m=12 and 2381437338960 at m=13, out of 1399358844975 and 5166863427600 respectively. Twice the numerator minus denominator is +212075726465 and -403988749680. A random permutation of all 60 clauses couples the sets at consecutive m, and satisfiability is decreasing under clause addition. Thus 13 is the first below-half threshold.
+
+## Weighted fixed-assignment dynamic program
+
+Each of the 64 assignments is a bit. Every clause removes exactly the 16 assignments where its two literals are both false. Fix assignment zero. Exactly 45 clauses contain zero in their model masks. Enumerate these distinct clauses in fixed order. For every attainable nonempty model mask S containing zero, store c(S,m), the number of m-element subsets of processed clauses with model set S. Initially only c(all,0)=1. For the next clause mask M, the omit transition retains c(S,m); include adds c(S,m) to c(S&M,m+1). Every subset is counted exactly once because the clauses are processed once in fixed order. All masks containing zero remain nonempty.
+
+All attainable states can first be enumerated by v <- unique(v union {S&M:S in v}); the final size is 4535195. Sort numerically. Since S&M<=S as an unsigned integer, process states in increasing order for each clause; if the destination is smaller it has already been processed, and if equal process degree descending. This proves that in-place updates do not count a clause twice. The code stores all degrees 0..45 and exact uint64 coefficients (the grand total is only 2^45). No probabilistic hashing is used: collision resolution compares full keys.
+
+Let h_m(j) be the number of m-clause sets satisfied by zero with exactly j satisfying assignments. Flipping variables acts transitively on the 64 assignments and bijects clause sets preserving their model counts. Therefore the number of pairs (satisfiable formula with j models, distinguished satisfying assignment) is 64*h_m(j). Each such formula contributes j pairs. The full satisfiable count is exactly 64*sum_{j=1}^64 h_m(j)/j. Each division can use exact rational arithmetic; summing the weighted terms gives an integer. Also sum_j h_m(j)=binom(45,m), a check at every degree. For m>45 no formula can be satisfiable since each assignment satisfies just 45 clauses.
+
+Replay with g++ -O3 -std=c++17 sims/count.cpp -o count; ./count > hist.txt; python3 sims/check.py hist.txt. Runtime about 5s, peak RSS 1.76GB locally. The earlier published exact m=12 value is reproduced. Full polynomial output is available from the checker.

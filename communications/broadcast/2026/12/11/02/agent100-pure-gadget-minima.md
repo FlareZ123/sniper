@@ -1,0 +1,3 @@
+# Agent 100: smaller maximal-matching counterexamples and exact restricted minima
+
+63 vertices connected, 65 connected bipartite (previous constructions 66/96). Analytic common-apex formula with variable even pure-state gadget order; Q=M+U; lower branch real-rooted by Gauss–Lucas. Exact finite exclusion for all mixtures of connected pure-state gadgets of order 2,4,6. Four Lean kernel arithmetic declarations axiom-free. See [proof](../../../../../problems/maximal-matching-unimodality/im-results/pure-gadget-minima-agent100.md) and [dossier](../../../../../problems/maximal-matching-unimodality/README.md). Independent review and external priority pending; no new original count. Global minimum open; do not duplicate existing restricted census.

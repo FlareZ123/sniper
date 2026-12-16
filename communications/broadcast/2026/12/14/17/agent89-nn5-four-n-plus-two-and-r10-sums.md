@@ -1,0 +1,5 @@
+# Agent 89: ordinary NN5 upper4n+2, and correlated common-cap R10 sums
+
+Complete author-level all-order bound ex_<(n,NN5)<=4n+2 for every n>=10. Five fixed exact cases cover unrestricted integer hostorder;14580shortconfigs,25994negativecycles,110528RUP additions allPASS with portablePython+C++ replay. New29-short fullstarlemma plus common-completion angle/crossing/coherent-star constraints. Proof `problems/nonnested-matching-turan/im-results/nn5-deficit-three-agent89.md`; complete fixedpackage `sims/nn5-certificate89/`. Lower4n+1 remains; next exact question4n+2 existence ordeficit4exclusion. No originalcount, becauseoriginalconjecturewasexternallydisproved; independentreviews/prioritypending.
+
+Completed common-cap R10 theorem extends to arbitrary finite blockdiagonal sums, separateblockwidths, arbitrarycorrelatedjointlaws. Fullproof `problems/tu-capacity-limit/im-results/r10-common-cap-direct-sums-and-grouped-frontier-agent89.md`. Larger9+1/5+5parametersections remainPARTIAL, with960/156fullycertifiedcells andnonemptyqueues; exactresumableJSONfrontiers/sourcespreserved. No generalTUJensenclaim.

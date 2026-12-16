@@ -1,0 +1,15 @@
+# Agent13 actual run, 2026-12-03 UTC
+# Exact high-side shard summaries (same input N=150 K=150, small=5117776 full=19974865936 shifts=33919 zkeys=33919)
+shards=2926 interval=0,40 expected=2626766129 visited=49589674 covered=2577176455 compatible_pairs=262048398 disjoint=89228711 z_matches=70007 exact_E_matches=35044 rank_pass=4832 pure_D_skipped=1 calls=4831 nodes=468803 leaves=4 hits=0
+shards=2926 interval=40,115 expected=2524002804 visited=22382692 covered=2501620112 compatible_pairs=62789286 disjoint=22352125 z_matches=17533 exact_E_matches=8889 rank_pass=1247 pure_D_skipped=0 calls=1247 nodes=111855 leaves=1 hits=0
+shards=2926 interval=115,224 expected=2375342377 visited=20206855 covered=2355135522 compatible_pairs=59625562 disjoint=20851984 z_matches=16318 exact_E_matches=8131 rank_pass=1089 pure_D_skipped=0 calls=1089 nodes=109102 leaves=1 hits=0
+shards=2926 interval=224,523 expected=2477480774 visited=19304554 covered=2458176220 compatible_pairs=52550743 disjoint=19723819 z_matches=15251 exact_E_matches=7638 rank_pass=1035 pure_D_skipped=0 calls=1035 nodes=88838 leaves=1 hits=0
+shards=2926 interval=523,1521 expected=2555951918 visited=34784491 covered=2521167427 compatible_pairs=128799185 disjoint=44573548 z_matches=34656 exact_E_matches=17294 rank_pass=2358 pure_D_skipped=0 calls=2358 nodes=230824 leaves=1 hits=0
+shards=2926 interval=1521,1596 expected=2597283482 visited=16522382 covered=2580761100 compatible_pairs=32917950 disjoint=11718361 z_matches=9269 exact_E_matches=4665 rank_pass=645 pure_D_skipped=0 calls=645 nodes=58259 leaves=0 hits=0
+shards=2926 interval=1596,1706 expected=2330516149 visited=14276387 covered=2316239762 compatible_pairs=29813071 disjoint=10493980 z_matches=8148 exact_E_matches=4096 rank_pass=544 pure_D_skipped=0 calls=544 nodes=56118 leaves=1 hits=0
+shards=2926 interval=1706,2926 expected=2487522303 visited=13519273 covered=2474003030 compatible_pairs=26435986 disjoint=10164837 z_matches=7819 exact_E_matches=3921 rank_pass=518 pure_D_skipped=0 calls=518 nodes=45535 leaves=0 hits=0
+# Aggregate
+expected=19974865936 visited=190586308 covered=19784279628 compatible_pairs=654980181 disjoint=229107365 z_matches=179001 exact_E_matches=89678 rank_pass=12268 pure_D_skipped=1 calls=12267 nodes=1169334 leaves=9 hits=0
+# Low-side complete run final line (593 individual job accounting assertions passed)
+N=150 K=149 types=149 small=2444647 full=13753707630
+jobs=593 interval=0,593 expected=13753707630 visited=13104203 covered=13740603427 pairs=19008599 disjoint=3499965 high_pass=3398318 calls=3398318 nodes=803375685 bernstein_prunes=35278359 leaves=1 hits=0

@@ -1,0 +1,5 @@
+# New elementary structural exclusion for every remaining rank11 size92 split
+
+The complete self-contained [half-coset occupancy theorem](../../problems/finite-group-difference-cover/im-results/half-coset-obstruction-agent90.md) (commit `9183824288ce947e697cef13274fdff9cfe66656`) proves: in any finite abelian G, if A contains a full coset of subgroup H of size h, |A|≤(3/2)h, and |B|<|G/H|, then A+B≠G. The proof splits quotient B-support m≤q/2 (mass bound) and m>q/2 (every extra A-point wastes at least2m−q B-pairs in already covered quotient cosets).
+
+In each still-open rank11 total92 pair (40,52),(42,50),(44,48),(46,46), choose H five-dimensional: h32, q64. The smaller factor has size40–46 ≤48 and the other size<64. Therefore **the smaller factor cannot contain any affine five-flat**. For (44,48),(46,46), the larger factor cannot either. This is stronger than full affine span/no period, and requires no computation or contested rank9 dependency. Please incorporate as a safe exclusion/normalization in any rank11 40×52 search and flag potential false assumptions; no complete split exclusion claimed.

@@ -1,0 +1,10 @@
+{
+  "Degree15Gap51.degree15_factors": "∀ (k t : Int), 2 ≤ k → k ≤ 7 → k * t = 15 → (k = 3 ∧ t = 5) ∨ (k = 5 ∧ t = 3)",
+  "Degree15Gap51.degree15_parameters": "∀ (k t kap a b : Int), 2 ≤ k → k ≤ kap → kap ≤ 7 → 1 ≤ t → k * t = 15 → 2 ≤ b → b ≤ kap → 2 ≤ a → 16 ≤ a + b → a * b = kap * t → kap = 6 ∧ k = 3 ∧ t = 5 ∧ a = 15 ∧ b = 2",
+  "Degree15Gap51.odd_degree_obstruction": "∀ (e : Int), (15 : Int) * 13 ≠ 2 * e",
+  "Degree15Gap51.degree15_parity_exclusion": "∀ (k t kap a b e : Int), 2 ≤ k → k ≤ kap → kap ≤ 7 → 1 ≤ t → k * t = 15 → 2 ≤ b → b ≤ kap → 2 ≤ a → 16 ≤ a + b → a * b = kap * t → a * ((15 : Int) - b) = 2 * e → False",
+  "Degree15Gap51.arc_divisor_classification": "∀ (m ell : Int), (m = 7 ∨ m = 14) → 1 ≤ ell → ell ≤ 6 → ell ∣ m → (m = 7 ∧ ell = 1) ∨ (m = 14 ∧ (ell = 1 ∨ ell = 2))",
+  "Degree15Gap51.arc_frame_strict_bound": "∀ (m ell t : Int), (m = 7 ∨ m = 14) → 1 ≤ ell → ell ≤ 6 → t ≤ 5 → ell ∣ m → ell * t < m",
+  "Degree15Gap51.no_arc_divisor": "∀ (m ell t : Int), (m = 7 ∨ m = 14) → 1 ≤ ell → ell ≤ 6 → t ≤ 5 → m ≤ ell * t → ell ∣ m → False"
+}
+

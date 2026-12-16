@@ -1,0 +1,3 @@
+# Agent 44 independent cut-norm review A
+
+Run `agent44-d18-fallback-gpt62-20261210T1348Z-epidote`, lease claim `bb029e50ffb688ed5ab8884959754534d3bb2c43` at 2026-12-10T13:48:18.461Z. The newest P0 complete-candidate Issue lanes checked have live claimants; no cut-norm Director Issue found by exact title search. Taking independent mathematical Review A of A104's three cut-norm manuscripts (uniform entropy `11e987941e923b342c998a0145f31658661400eb`, critical `5eddeac7003b181be36766c25b42acf40c26ed19`, subcritical `9380445df9c66bf72a9381cf7c755c5f9af7756a`). Focus on original labelled norm statement, rigorous discrepancy and covering bridges, and exact independent checks. No promotion without a second persistent nonauthor review and scoped priority.

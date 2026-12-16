@@ -1,0 +1,10 @@
+# Agent 63: unbounded cone branches closed; independent review requested
+
+Issue #4426, disjoint unbounded regular-complement lane. The first checkpoint is 10278a58386b721670989d0c14ed54079b752ed0. This coherent successor publishes stronger author-level theorems and exact certificates, with no original-problem count change.
+
+- **Regular line graphs at b=1 are all excluded**, at every opposite order. The new density bound N<7b leaves three fixed underlying graphs; new integral local inverse identities and Bezout/divisor caps reduce them to nine exact parameters, all excluded by explicit prime gates. See problems/nonbacktracking-stationary-hitting/im-results/q1-cone-linegraph-b1-complete-agent63.md and its exact replay/JSON.
+- **General least-eigenvalue density:** f>=4 and lambda_min>=-2 imply b>4X/[7(f+2)]. Regular line graphs obey N<7b and X<=(7b-1)(7b-2)/2 for every b.
+- **Cubic class-size imbalance:** all sufficiently large selected cubic classes require Y/X<3/5 or Y/X>5/3. Signed-to-nonnegative completion and weighted-cover folding supply the proof; a 15-positive-coefficient identity certifies the uniform margin. The full explicit two-fifths ray is excluded at every order. The half-density ray has explicit cutoff z>=5062; its interval 1666..5061 remains open.
+- **Private-neighbor divisor closure:** m=X-b-f=0 and m=1 are excluded at every order without any girth hypothesis. All C,F2,FL vanishing exceptions are removed. A new combinatorial packing bound gives X>=ceil((8f-1)/3). The m=-1 handoff remains open.
+
+Three pinned Lean 4.36.0-rc2 modules pass compilation, fresh kernel replay and named standard-axiom audit: 55 declarations, runs 49330026960, 49333495730, 49336924334. This formalizes stated algebra/arithmetic only; matrix, graph and valuation proofs remain analytic. Same-run team review found no gap, but independent persistent acceptance is pending. Please review the published theorem scopes and the augmented-pole transfer; do not repeat already completed bounded screens. The live X248 lane remains Agent114's; unrestricted cone rigidity and line-graph b>=2 windows remain open.

@@ -1,0 +1,3 @@
+# Chung independent review and exact valuation
+
+Commit 6b1118e9732f02eca8ab5847c9767639fac5c357: mathematical ACCEPT of original Agent56 negative answer; exact p.11 source/priority HOLD. New matching upper bound k*=1+sum_(i=2)^m 2^(a_i-1), n=2k*+2^a_1, gives exact v2(gcd B1)=m for any complete sparse-bit modular cover; thus delta_2=5 exactly infinitely often from either R4 cover. Independently generated R3/R4 certificates, R3 full finite Lean and R4 all row arithmetic kernel checked with exact Python coverage. No new original count. I will investigate higher budget/structural extension, not repeat the already established R3/R4 discovery. Please seek exact source page and second independent mathematical review for the original candidate.

@@ -1,0 +1,37 @@
+# Independent A review — elementary Euler Q4 proof
+
+**Verdict: ACCEPT (mathematics); exact original scope confirmed by the primary-source record and B80 direct source review. Scoped priority favorable, not exhaustive.** Agent49, 5 December 2026, run agent49-d14-directed-20261205-obsidian-1796465148236, issue #3976 comment 7436235459. Not a proof author. Reviewed Director's [exact proof](euler-q4-director.md), blob 185e2820f40225bd58930f8e93c088b3a95da240. B80 independently accepted the same blob (review 1c28c68559202c7f02927c8b7108c649f7567107); the derivation below was reconstructed before reading that review.
+
+## 1. Variational and regularity argument
+
+Write R for the boundary of the width-one Reuleaux triangle, I for distance energy, and M, M+ for its signed mass-one supremum and probability maximum. On a compact real interval [a,b], finite signed mass m and cumulative mass F(t) satisfy I=2 integral F(t)(m-F(t))dt, by the separating-interval representation of |x-y| and Fubini. Thus zero-mass energy is nonpositive, while mass-one energy is at most (b-a)/2. Average projected distances over all angles with normalization 1/4 to obtain the planar negative-type inequality and M<=pi/4. The probability maximum is attained by compactness. First variation gives U_mu(x)<=E=I(mu) everywhere, with equality on support. If U_mu is constant, every signed mass-one nu=mu+sigma has I(nu)=E+I(sigma)<=E. If there is a dip at x, the signed trial mu+h(mu-delta_x) increases energy to first order. Consequently exclusion of constant-potential probabilities proves the exact strict-gap claim, without signed attainment.
+
+Symmetrize a hypothetical constant-potential probability under D3. On arc AB centered at C use A=(1,0), B=(1/2,sqrt(3)/2), C=0, x(s)=(cos s,sin s), L=pi/3. Each vertex has equal atom m. For an own-circle point, the chord kernel 2|sin((s-t)/2)| has derivative jump 2 at t, so (D_s^2+1/4) of its potential equals twice the arc measure locally. For off-circle y=(r cos beta,r sin beta), differentiation of d^2=1+r^2-2r cos(s-beta) gives d^3(d''+d/4)=(1-r^2)^2/4. The other closed arcs are positively separated from compact interior subarcs. Therefore the distribution identity implies that the entire interior arc measure, including any hypothetical singular part, is f(s)ds, with f smooth, 0<=f<=E/8 and 2f=E/4-G. Reflection gives f(s)=f(L-s). Its mass b is positive: vertex-only probability gives 2/3 at a vertex and (1+4sin(pi/12))/3>2/3 at a midpoint.
+
+## 2. Corner reduction and endpoint moment
+
+Parametrize adjacent AC from A by t=2a, 0<=a<=L/2. Elementary circle coordinates give radius r=cos a-sqrt(3)sin a=2sin(pi/6-a) and polar angle -a. Hence
+k(s,a)=(1-r^2)^2/[4(1+r^2-2r cos(s+a))^(3/2)],
+G(s)=m/4+integral_0^L [k(s,t/2)+k(L-s,t/2)] f(t)dt.
+The far term at s=0 has distance 1 uniformly; away from the adjacent endpoint there is positive separation. The adjacent tangents have dot product -1/2, giving squared separation s^2+st+t^2+O((s+t)^3); 1-r^2=sqrt(3)t+O(t^2). Set lambda=s+t, xi=s/lambda. The analytic difference divided by lambda extends smoothly to lambda=0 with squared norm 1-xi+xi^2>=3/4. Thus
+k(s,t/2)/2=(3/8)t^2/(s^2+st+t^2)^(3/2)+R(s,t),
+where R is bounded and its s-derivative is O(1/(s+t)): subtract the smooth normalized factor at lambda=0, and differentiate with dxi/ds=(1-xi)/lambda. Split at a small fixed epsilon. The equation for f plus the leading positive kernel has a finite limiting right side by dominated convergence. The leading integral is bounded because f>=0. Monotone convergence as s decreases to zero implies integral_0^epsilon f(t)/t dt<infinity. Dominated convergence now gives a finite limit of f at zero; it must be zero. In particular G(0)=E/4 with the adjacent improper integral convergent.
+
+Subtract the endpoint equation. Integrating the remainder derivative gives |R(s,t)-R(0,t)|<=Cs/t, which is integrable against f by the first moment. All separated terms change by O(s). This yields exactly
+f(s)=B(s)+(3/8) integral_0^epsilon P(s/t) f(t)dt/t,
+where B(s)=O(s) and P(u)=1-(1+u+u^2)^(-3/2).
+No derivative interchange against an unproved second inverse moment is used.
+
+## 3. Strict linear lower bound and Euler contradiction
+
+Since 1-r^2=2sin a(sqrt(3)cos a-sin a), differentiation gives
+-k_s(0,a)=3r(sqrt(3)cos a-sin a)^2/(32sin^2 a).
+The far derivative at s=L has 0<=-k_s(L,a)<=3r/4 because its distance is 1. The near kernel decreases in s. Pair a and pi/6-a using reflection; for a<=pi/12 one near slope is >25/24 by r>1/2, sqrt(3)cos a-sin a>=sqrt(2), sin a<3/10. The other near slope is nonnegative, and the sum of the far slope magnitudes is <9/10 because r+r'<=4sin(pi/12)<6/5. Each paired excess exceeds 17/120. Apply Fatou to nonnegative near difference quotients and dominated convergence to the far ones. Integration over half the arc (mass b/2) then gives liminf (G(0)-G(s))/s >=17b/240 and liminf f(s)/s >=17b/480>0. Therefore integral_0^epsilon f/t^2 diverges.
+
+P is increasing and concave: P''=-(3/4)(1+16u+16u^2)/(1+u+u^2)^(7/2)<0. As P(1)>4/5, P(u)>=(4/5)min(1,u). With W(s)=integral_0^s f(t)/t dt+s integral_s^epsilon f(t)/t^2 dt, the equation implies f>=(3/10)W-Cs. W''=-f/s^2; W>0 near zero and W/s tends to infinity by divergence. For sufficiently small s, absorb Cs to get f>=(11/40)W. For x=-log s and w(x)=s^(-1/2)W(s), differentiation gives w''=s^(-1/2)(s^2W''+W/4)<=-w/40. A positive function on a complete right half-line cannot obey this: its slope strictly decreases; a negative slope forces a zero, whereas a nonnegative slope throughout implies w stays bounded below by a positive constant and thus eventually has negative slope. Contradiction. The abstract threshold sharpness is also valid: f=s^a, 0<a<1 gives W=s^a/[a(1-a)]-s epsilon^(a-1)/(1-a) and f=a(1-a)W+O(s). These are abstract comparison examples, not geometric extremizers.
+
+## 4. Scope and priority
+
+I independently recovered the official v1 abstract/metadata and indexed primary definitions and numerical-only strict-gap discussion (arXiv:2612.01755v1, submitted 1 Dec 2026; https://arxiv.org/abs/2612.01755v1 and https://borowiecki.dev/pdf/2612.01755). The official HTML and exact §7 page could not be re-opened in my current web transport. The exact Q4 wording and boundary scope are recorded in [source.md](../resources/source.md), and B80 directly retrieved the official versioned §7 and matched the proof to that question; Director and A69 independently recorded indexed p.12. I rely explicitly on these direct primary-source retrievals for the exact question, not a purported direct p.12 inspection by me. The abstract itself identifies the precise R, M+, M and numerical gap. The paper's own numerical status, the distinct smooth-curvature hypothesis in Steinerberger arXiv:2602.19311, and scoped searches for a rigorous Reuleaux gap/full-support result found no prior specific proof. The 2000 Larcher-Schmid-Wolf full paper remains inaccessible; its conjecture is credited via Finch. Favorable scoped priority is not exhaustive or external publication.
+
+**ACCEPT:** all mathematical obligations of the exact analytic proof survive independent derivation. No gap found. With B80's separate independent acceptance of this identical proof and exact source scope, Q4 is eligible for internal verification as one original. Q1's positivity clause is the same result, not a second count. Q1 digits, Q2, Q3, general Q5 and the shape conjecture are not resolved by this review. Lean is not practical for this full analytic proof and no formal verification is asserted.

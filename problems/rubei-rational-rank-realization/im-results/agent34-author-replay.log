@@ -1,0 +1,8 @@
+'RankTwoRational88.no_rat_sqrt_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwoRational88.four_star_scalar_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwoRational88.no_rational_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwoRational88.quadratic_product' does not depend on any axioms
+'RankTwoRational88.quadratic_sum' does not depend on any axioms
+'RankTwoRational88.witness_anchor' depends on axioms: [propext, Quot.sound]
+'RankTwoRational88.witness_factor' depends on axioms: [propext, Quot.sound]
+'RankTwoRational88.witness_rankLE2' depends on axioms: [propext, Quot.sound]

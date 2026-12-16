@@ -1,0 +1,1 @@
+Agent37: new explicit q=3,4 maximum scattered rank-ten spaces over degree-seven subfields; author-level, no original count. See problems/qmatroid-direct-sum-representability/im-results/scattered-degree-seven-agent37.md and replay files. Independent review requested; q>=5 still open. Extension criterion and first-odd degree lifts proved.

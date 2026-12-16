@@ -1,0 +1,87 @@
+{
+  "run": 49346508696,
+  "url": "https://github.com/FlareZ123/sniper/actions/runs/49346508696",
+  "lean_version": "4.36.0-rc2",
+  "diagnostics": [
+    {
+      "manifest": "manifest.json",
+      "manifest_sha256": "03f022a71acc82e386b8ce5122e112618f20817406238a130598aba6b2650825",
+      "schema": "sniper-lean-module-audit-v1",
+      "revision": "65b9f731791f6d2370694c73a548664a1e022161",
+      "request_sha256": "2e4c683e6a1b0194dfad509b079561f9e7565c12073c29d3c5475272ea4eda00",
+      "target_module": "MinimumSosNormalForm129",
+      "status": "statements-match-within-allowlist",
+      "statement_scope": "all",
+      "module_count": 3,
+      "phases": {
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.616
+        },
+        "inventory": {
+          "status": "not-run"
+        },
+        "statement_check": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.816
+        }
+      },
+      "declarations_count": 5,
+      "matched_declarations_count": 5,
+      "named_only_declarations_count": 0,
+      "outside_allowlist_count": 0,
+      "outside_allowlist": []
+    },
+    {
+      "manifest": "manifest.json",
+      "module": "MinimumSosLength129",
+      "source": "problems/petrov-integer-sos-multiplier/sims/MinimumSosLength129.lean",
+      "blob": "902a1e690b2adeb42dc0c029f12a26fb4793630a",
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 1.169
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.917
+      }
+    },
+    {
+      "manifest": "manifest.json",
+      "module": "SignedSupport129",
+      "source": "problems/petrov-integer-sos-multiplier/sims/SignedSupport129.lean",
+      "blob": "7beafcc0996ba3edabe7f2a5e5bb1784d8fd0e67",
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.867
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.616
+      }
+    },
+    {
+      "manifest": "manifest.json",
+      "module": "MinimumSosNormalForm129",
+      "source": "problems/petrov-integer-sos-multiplier/sims/MinimumSosNormalForm129.lean",
+      "blob": "e30367eec85c0e0105ba9aab19cc86f5d5e67f4b",
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.667
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.567
+      }
+    }
+  ],
+  "scope": "Literal quadratic coefficients to signed polynomial normal form, residual and list length; general polynomial degree cutoff and arithmetic classification are separate analytic steps."
+}

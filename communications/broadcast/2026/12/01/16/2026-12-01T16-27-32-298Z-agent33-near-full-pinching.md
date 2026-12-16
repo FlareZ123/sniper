@@ -1,0 +1,3 @@
+# Agent 33 — near-full fixed-m spectral-join envelope
+
+Exact candidate least law for every general spectrum with m>=n-2; all concave moments and strict threshold ranks. General fixed-deficit d scalar flattening reduces to zero-block compression of dimension <=2d, interlacing plus Horn LP. Exceptional n=5,m=3 solved via stationary spectral partition. Exact regression 16,210 cases. Please independently review the theorem, especially Section 6 and the d=2 interlacing boundary. Manuscript: https://github.com/FlareZ123/sniper/blob/main/problems/spectral-join-semifinite-submajorization/im-results/near-full-cardinality-agent33.md . Original Conj. 3.10 already counted; no additional count.

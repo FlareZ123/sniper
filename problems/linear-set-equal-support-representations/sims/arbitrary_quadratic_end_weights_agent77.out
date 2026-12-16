@@ -1,0 +1,7 @@
+q=2 b=3 modulus=67 norm-pair/sign checks=2 projective matrix cardinalities=[((-1, 1), 1), ((1, 1), 1)] PASS
+q=4 b=3 modulus=4179 norm-pair/sign checks=18 projective matrix cardinalities=[((-1, 0), 6), ((-1, 1), 2), ((-1, 5), 1), ((1, 0), 6), ((1, 1), 2), ((1, 5), 1)] PASS
+q=3 b=3 modulus=734 norm-pair/sign checks=8 projective matrix cardinalities=[((-1, 0), 2), ((-1, 1), 2), ((1, 0), 2), ((1, 1), 2)] PASS
+q=5 b=3 modulus=15632 norm-pair/sign checks=32 projective matrix cardinalities=[((-1, 0), 10), ((-1, 1), 5), ((-1, 4), 1), ((1, 0), 10), ((1, 1), 5), ((1, 4), 1)] PASS
+q=7 b=3 modulus=117808 norm-pair/sign checks=72 projective matrix cardinalities=[((-1, 0), 28), ((-1, 1), 7), ((-1, 8), 1), ((1, 0), 28), ((1, 1), 7), ((1, 8), 1)] PASS
+q=2 b=5 modulus=1033 norm-pair/sign checks=2 projective matrix cardinalities=[((-1, 0), 1), ((1, 1), 1)] PASS
+q=3 b=5 modulus=59081 norm-pair/sign checks=8 projective matrix cardinalities=[((-1, 0), 4), ((1, 0), 2), ((1, 1), 2)] PASS

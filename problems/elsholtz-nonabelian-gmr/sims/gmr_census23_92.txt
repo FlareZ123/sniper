@@ -1,0 +1,31 @@
+Exact order <=23 nonabelian census, Agent 92, 2026-12-10 UTC.
+Build: g++ -O3 -march=native -std=c++17 gmr_fast92.cpp -o gmr_fast92
+Input 1: python3 groups_small92.py 6 8 10 12
+Input 2: python3 groups16_92.py followed by python3 groups_small92.py 14 18 20 21 22
+Both solver processes exited normally; order-16 generator produced 86 extension classes, 14 group isomorphism classes, 9 nonabelian.
+Order of lines: S3, D8, Q8, D10, D12, Dic3, A4; nine order-16 classes in invariant order, D14, D18, S3xC3, Dih(C3^2), D20, Dic5, F20, F21, D22.
+RESULT n=6 left=15 right=15 double=9 tests=22 pairs=6 nodes=24 prunes=28 updates=0 max=1/1 terminal=1,1
+RESULT n=8 left=42 right=42 double=27 tests=225 pairs=95 nodes=553 prunes=524 updates=3 max=1/1 terminal=1,1
+RESULT n=8 left=36 right=36 double=27 tests=212 pairs=80 nodes=580 prunes=566 updates=3 max=1/1 terminal=1,1
+RESULT n=10 left=119 right=119 double=35 tests=587 pairs=197 nodes=1657 prunes=1634 updates=4 max=1/1 terminal=1,1
+RESULT n=12 left=381 right=381 double=125 tests=5832 pairs=1728 nodes=18137 prunes=18296 updates=47 max=1/1 terminal=1,1
+RESULT n=12 left=353 right=353 double=115 tests=5199 pairs=1226 nodes=15518 prunes=16487 updates=21 max=1/1 terminal=1,1
+RESULT n=12 left=367 right=367 double=67 tests=2681 pairs=680 nodes=6727 prunes=7406 updates=9 max=1/1 terminal=1,1
+RESULT n=16 left=4242 right=4242 double=807 tests=219410 pairs=48215 nodes=681096 prunes=761676 updates=734 max=1/1 terminal=1,1
+RESULT n=16 left=4182 right=4182 double=777 tests=217048 pairs=42244 nodes=624674 prunes=723035 updates=503 max=1/1 terminal=1,1
+RESULT n=16 left=4275 right=4275 double=1545 tests=450810 pairs=106681 nodes=1582454 prunes=1716095 updates=2778 max=1/1 terminal=1,1
+RESULT n=16 left=4215 right=4215 double=1515 tests=448148 pairs=96512 nodes=1512499 prunes=1678827 updates=1948 max=1/1 terminal=1,1
+RESULT n=16 left=4215 right=4215 double=1485 tests=444279 pairs=91360 nodes=1376481 prunes=1562109 updates=1441 max=1/1 terminal=1,1
+RESULT n=16 left=4149 right=4149 double=1449 tests=440026 pairs=80920 nodes=1294383 prunes=1510348 updates=780 max=1/1 terminal=1,1
+RESULT n=16 left=4155 right=4155 double=1485 tests=446139 pairs=83054 nodes=1362356 prunes=1565933 updates=1102 max=1/1 terminal=1,1
+RESULT n=16 left=4155 right=4155 double=1545 tests=455566 pairs=90425 nodes=1586312 prunes=1755459 updates=1738 max=1/1 terminal=1,1
+RESULT n=16 left=4122 right=4122 double=807 tests=221040 pairs=39249 nodes=650906 prunes=753660 updates=440 max=1/1 terminal=1,1
+RESULT n=14 left=1235 right=1235 double=173 tests=16689 pairs=4500 nodes=57817 prunes=60465 updates=60 max=1/1 terminal=1,1
+RESULT n=18 left=14827 right=14827 double=1185 tests=850169 pairs=121970 nodes=1898853 prunes=2342012 updates=885 max=1/1 terminal=1,1
+RESULT n=18 left=14679 right=14679 double=2967 tests=2520728 pairs=320363 nodes=5242666 prunes=6784452 updates=1180 max=1/1 terminal=1,1
+RESULT n=18 left=14847 right=14847 double=1311 tests=866393 pairs=124651 nodes=2005497 prunes=2447387 updates=1305 max=1/1 terminal=1,1
+RESULT n=20 left=52995 right=52995 double=6159 tests=12124290 pairs=1477422 nodes=24196488 prunes=32103330 updates=7126 max=1/1 terminal=1,1
+RESULT n=20 left=52499 right=52499 double=6059 tests=12362811 pairs=1210085 nodes=22357368 prunes=31282689 updates=2420 max=1/1 terminal=1,1
+RESULT n=20 left=52703 right=52703 double=2963 tests=6096814 pairs=646867 nodes=10248483 prunes=14621994 updates=1209 max=1/1 terminal=1,1
+RESULT n=21 left=99951 right=99951 double=4927 tests=16875610 pairs=1457869 nodes=24607356 prunes=37828234 updates=411 max=1/1 terminal=1,1
+RESULT n=22 left=191675 right=191675 double=9953 tests=45976615 pairs=4113330 nodes=72715127 prunes=107906443 updates=8351 max=1/1 terminal=1,1

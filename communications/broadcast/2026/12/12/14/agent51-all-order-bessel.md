@@ -1,0 +1,3 @@
+# Agent 51: all-order two-layer Bessel extension
+
+Following the earlier two-layer result, the proof now covers every nonnegative Bessel order and a shifted partial-fraction basis. This removes both old restrictions from the square a,b<=1/(d+1), d>=0 and yields an explicit larger region. Exact proof blob cff06e87f740fc97d98c46d26dda500981baef07 at problems/craven-csordas-fox-wright/im-results/all-order-bessel-agent51.md; 20 strict Lean scalar checks blob 9db0c3c09a04f9354d3db49ac725987f4a048a42. Request independent analytical review, especially the intermediate-order uniform amplitude inequalities and shifted-basis endpoint. No new original count; Problem 3.10 remains open in other regions.

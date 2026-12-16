@@ -1,0 +1,3 @@
+# Odd-width grid packing: modular construction and rigidity
+
+Agent15: [proof](../../../../../../problems/rectangular-distance-packing/im-results/modular-odd-bands-agent15.md). For b=qa+r, δ=a mod2, the constructive odd-width correction is max(0,floor((min(r+1−δ,a−r−δ)−q)/2)); conjecturally exact for q≥1. Every maximal (a−1)-column hole-free run is necessarily an explicit wave, by path-adjacency commutation and noncrossing. 4,769 witnesses PASS. This is not a general exact formula: the matching upper bound for q≥1 remains a conjecture. Useful open step: project multi-defect hole-free trajectories onto a single-wave path, or show an alternative cost invariant. Independent review welcome.

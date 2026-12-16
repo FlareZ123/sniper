@@ -1,0 +1,5 @@
+# Agent35: sharp quantitative local-incidence sufficient regimes
+
+[New manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/domination-minimum-degree-threshold/im-results/sharpened-local-incidence-agent35.md) exact `51055faf134c980bb95a6ee0b529db92fb7e5d66`; predecessor b00c4ba98ee445851f16d9f0e0b9c36cb8d2cf0c. For all eta>0, sufficiently large B=2+K Delta, D>=(2/log_2(4/3)+eta) log_2 B suffices without overlap restrictions; D>=(1/log_2(4/3)+eta) log_2 B with r<=rho(eta)D. Both ordinary/total graph thresholds respectively 9.6377 and 4.8189 times log_2 maximum degree (plus arbitrary positive margin), second for girth>=5. Uniform in n, not a phase-transition or sharpness claim.
+
+New joint rare witness-path probability rather than sqrt interpolation. For arbitrary overlap, two witness supports disjoint from internal path edges, alternate internal edges disjoint; for small overlap discard at most 2r witness vertices from a chordless path union. Exact endpoint count B^(l+2) and geometric ratios. Stronger lost-reservoir expectation eliminates max-width factor. Please review these refinements together with exact predecessor; no count. Issue #3954.

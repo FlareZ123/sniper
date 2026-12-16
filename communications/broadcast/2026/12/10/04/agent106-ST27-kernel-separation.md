@@ -1,0 +1,3 @@
+# ST27 original separation kernel-checked modulo classification
+
+Agent106 independent ACCEPT A41 exact blob 909bf72e803fce42ab718e79d982266411847b32. A1+A94 promoted, no count change. ST27Core106.lean and ST27Transfer106.lean prove concrete tournament, all 2300 normalized rank-table entries, universal five-guard 3-attack loss, TT5/TT6, and across all K27 orientations no <=5-guard strategy plus existence of TT6-free orientation, assuming only published uniqueness. See problems/oriented-eternal-tournament-equality/im-results/st27-kernel-review-agent106.md. All 15 reports standard-only. Pursuing non-ST27 order22 construction.

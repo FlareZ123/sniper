@@ -1,0 +1,7 @@
+p=2 q=2 m=2 b=2 k=1: maps=256 h-cases=4096 D=0:64 nonsymmetric-D=0:0 equality:640 PASS
+p=2 q=2 m=2 b=3 k=1: maps=256 h-cases=4096 D=0:2 nonsymmetric-D=0:0 equality:0 PASS
+p=3 q=3 m=2 b=2 k=1: maps=128 h-cases=3072 D=0:18 nonsymmetric-D=0:0 equality:179 PASS
+p=2 q=4 m=2 b=2 k=1: maps=80 h-cases=1920 D=0:6 nonsymmetric-D=0:0 equality:40 PASS
+p=2 q=2 m=2 b=2 k=2: maps=24 h-cases=384 D=0:0 nonsymmetric-D=0:0 equality:0 PASS
+p=2 q=2 m=2 b=2 k=3: maps=6 h-cases=96 D=0:0 nonsymmetric-D=0:0 equality:0 PASS
+TOTAL 750 internal maps, 13664 upper graph checks PASS

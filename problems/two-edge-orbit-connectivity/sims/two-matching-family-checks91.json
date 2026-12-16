@@ -1,0 +1,82 @@
+{
+  "results": [
+    {
+      "T": 7,
+      "connectivity": 6,
+      "degree": 14,
+      "edge_orbit_sizes": [
+        84,
+        252
+      ],
+      "edges": 336,
+      "family": "aligned",
+      "full_group_order_from_structural_proof": 2438553600,
+      "generator_count": 6,
+      "hub_twin_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "maximum_path_length_edges": 4,
+      "nonadjacent_pairs_with_six_validated_paths": 792,
+      "projected_group_order": 96,
+      "six_hub_cut_components": [
+        21,
+        21
+      ],
+      "triangle_counts": {
+        "core": 30,
+        "hubs": 0
+      },
+      "validated_path_stream_sha256": "0cc70ba2c42a4ee3c74264417c570e3bc5f374dced694306acb01cad3c99c44c",
+      "validated_paths": 4752,
+      "vertex_orbit_sizes": [
+        6,
+        42
+      ],
+      "vertices": 48
+    },
+    {
+      "T": 7,
+      "connectivity": 6,
+      "degree": 14,
+      "edge_orbit_sizes": [
+        84,
+        252
+      ],
+      "edges": 336,
+      "family": "twisted",
+      "full_group_order_from_structural_proof": 304819200,
+      "generator_count": 4,
+      "hub_twin_pairs": [],
+      "maximum_path_length_edges": 4,
+      "nonadjacent_pairs_with_six_validated_paths": 792,
+      "projected_group_order": 12,
+      "six_hub_cut_components": [
+        21,
+        21
+      ],
+      "triangle_counts": {
+        "core": 30,
+        "hubs": 0
+      },
+      "validated_path_stream_sha256": "4b7283527dc7a58bfffd347594c01400a93f75867e1800f28b0ce8834b352c9e",
+      "validated_paths": 4752,
+      "vertex_orbit_sizes": [
+        6,
+        42
+      ],
+      "vertices": 48
+    }
+  ],
+  "scope": "Literal witnesses and exact path certificates; classification analytic"
+}

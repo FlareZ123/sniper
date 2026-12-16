@@ -1,0 +1,62 @@
+[
+  {
+    "file": "rainbow-diameter.cpp",
+    "bytes": 4885,
+    "sha256": "6573cf028909a716a6df43fe47863e881e5fb7b01eb4daeb7789c1701ac42cda",
+    "git_blob": "e55a8622f0d032679e1755ca53db173aa6def37b"
+  },
+  {
+    "file": "rainbow-diameter-note.md",
+    "bytes": 12109,
+    "sha256": "9e323a48ac165b4dbd018b233c27a55a72c93695d55a84dd317ba0b428cb7586",
+    "git_blob": "291c858bc43fcfaeddab21d75ea9ca18f3c4d5a6"
+  },
+  {
+    "file": "rainbow-distance-green-cliques.md",
+    "bytes": 13600,
+    "sha256": "a672331ec541c871525771bf3b9f55149b5bb894f05beebb14c08dc418ae620c",
+    "git_blob": "4f3f596656b9a040ec44b9ef91e1a0896845d68d"
+  },
+  {
+    "file": "rainbow-diameter-n3-k4.txt",
+    "bytes": 406,
+    "sha256": "5d20fc9df6c86efc97eb25fd213b05ad823046c0d78927ba6f5398a34615a52b",
+    "git_blob": "077b5b4b735bc7633f074ab8963525107a0d3758"
+  },
+  {
+    "file": "rainbow-diameter-n4-k4.txt",
+    "bytes": 562,
+    "sha256": "b8291bc0347963f464a05084c20639b5110c0fb1adeb2bae2415ec5b59c86074",
+    "git_blob": "e1301446df7547c80b71fd5590c2e59802445ecb"
+  },
+  {
+    "file": "rainbow-diameter-n4-k6.txt",
+    "bytes": 651,
+    "sha256": "8af1dc48a390796ba254212b6fc6b1c5ce67e038640767b0099528f0cc5ac9e7",
+    "git_blob": "0e076a04c8cad04d1f9b9edf1888d4a2a8866f12"
+  },
+  {
+    "file": "rainbow-diameter-n5-k3.txt",
+    "bytes": 754,
+    "sha256": "e1f3b032f341bfd56fc9f4fbef20adc343c5a45ec839a0667a93648a729c8da1",
+    "git_blob": "d1bfd3f4ff559222009a867d99ec4015ed2606f4"
+  },
+  {
+    "file": "rainbow-diameter-n5-k4.txt",
+    "bytes": 979,
+    "sha256": "68a3fb858191aad2263204c6cdf353d6a9a1ad62aee7d92fc4748352853de429",
+    "git_blob": "5a55192c3d22cd16df2bb4d67843258da05a6e8e"
+  },
+  {
+    "file": "rainbow-diameter-n5-k8.txt",
+    "bytes": 1127,
+    "sha256": "3de7b7db5e392f79d7934fb9256b1722c221d3df188336bc64fe4af6c14ce0fb",
+    "git_blob": "94fb233f0b617159f2c9c11ae7b82ce6ce12a780"
+  },
+  {
+    "file": "rainbow-diameter-n6-k3.txt",
+    "bytes": 1224,
+    "sha256": "c57537f9864af8c5a5f122068fab0a8d75bcf59e4f9f2ef036ecdd8fab420889",
+    "git_blob": "e386fb00669c44f39eaeb137e477be3209901430"
+  }
+]

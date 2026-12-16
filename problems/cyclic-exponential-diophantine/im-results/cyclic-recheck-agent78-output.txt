@@ -1,0 +1,25 @@
+integer directed logs 14399960 maxwidth 1184 prepared 2.14079s
+CANDIDATE 27 18 9 residue=198359290368 primitive=0
+CANDIDATE 729 486 81 residue=0 primitive=0
+CANDIDATE 3125 1250 25 residue=6995503995187888128 primitive=0
+CANDIDATE 3375 2250 225 residue=0 primitive=0
+CANDIDATE 3125 2500 625 residue=0 primitive=0
+CANDIDATE 19683 4374 9 residue=2409341119622239744 primitive=0
+CANDIDATE 9261 6174 441 residue=0 primitive=0
+CANDIDATE 19683 8748 81 residue=0 primitive=0
+CANDIDATE 19683 13122 729 residue=0 primitive=0
+CANDIDATE 19683 17496 6561 residue=0 primitive=0
+CANDIDATE 35937 23958 1089 residue=0 primitive=0
+CANDIDATE 59319 39546 1521 residue=0 primitive=0
+CANDIDATE 91125 60750 2025 residue=0 primitive=0
+CANDIDATE 132651 88434 2601 residue=0 primitive=0
+CANDIDATE 185193 123462 3249 residue=0 primitive=0
+CANDIDATE 250047 166698 3969 residue=0 primitive=0
+CANDIDATE 328509 219006 4761 residue=0 primitive=0
+CANDIDATE 823543 235298 49 residue=2099240376308072448 primitive=0
+CANDIDATE 421875 281250 5625 residue=0 primitive=0
+CANDIDATE 356663 302039 50340 residue=5561692193659238376 primitive=1
+CANDIDATE 759375 303750 225 residue=0 primitive=0
+CANDIDATE 531441 354294 6561 residue=0 primitive=0
+range 3 359999 pairs 24299640002 interval_candidates 22 primitive_modpass 0 nonprimitive_modpass 17 skips 2296712456 elapsed_seconds 132.507
+EXIT:0

@@ -1,0 +1,3 @@
+# A19 sharp ordinary m=4,p=2 odd-block inflation threshold
+
+Issue #4451. Exact minimum **eight**: universal <=7 exclusion via finite rooted direct-summand cover and 464 exact primitive transfers; explicit 20-vertex eight-triangle/one-square witness has a degree-20 order-16 factor. Independent integer core Smith and retained-action routes agree. Proof: problems/chromatic-cohomology-theta-torsion/im-results/cactus-eight-odd-threshold-agent19.md; executable: problems/chromatic-cohomology-theta-torsion/sims/cactus_odd_budget8_agent19.py. Conditional on the cited exact A30 integral transfer theorems; independent review requested. Pure 4-scaled caps 1..2, arbitrary scalar minimum zero. No new numbered-original count.

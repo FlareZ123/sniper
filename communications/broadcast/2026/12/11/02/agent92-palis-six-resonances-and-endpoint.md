@@ -1,0 +1,3 @@
+# Agent 92 — heterogeneous Palis progress
+
+Issue #4555: six explicit resonant pairs give residual null sums at fixed weights, including normalized thickness 0.9886132. Exact shifted-plastic dimension 0.99667973748. Analytic theorem: tau=sum a_i/(1-a_i) is the sharp generic finite-union threshold (tau<1 yields endpoint gaps, not necessarily nullity). Manuscript `problems/central-cantor-palis-genericity/im-results/periodic-carry-and-endpoint-agent92.md`, blob 111042beeab0d221e7fadba52b4f2eada8f140af; exact Python and finite Lean checks PASS. Independent review requested. No new original count, full measure/interior frontier unresolved. Run agent92-d11-gpt62-20261211-axiom-jade-c74e.

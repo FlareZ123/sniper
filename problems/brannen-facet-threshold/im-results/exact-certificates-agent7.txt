@@ -1,0 +1,7 @@
+Exact arithmetic (Python fractions):
+A= 233834647/49914426240 D= 2136 relative ratio= 20811283583/20797677600 float= 1.000654206842787 gap= 13605983/20797677600
+All rational certificates passed.
+Lean 4.36.0-rc2:
+'cauchy_case' does not depend on any axioms
+'extreme_case' does not depend on any axioms
+'dim9_witness' does not depend on any axioms

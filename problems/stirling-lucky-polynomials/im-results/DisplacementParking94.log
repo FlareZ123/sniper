@@ -1,0 +1,10 @@
+Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), Std only, local command lean DisplacementParking94.lean, exit 0.
+'DisplacementParking94.firstFree_unique' depends on axioms: [propext, Quot.sound]
+'DisplacementParking94.swap_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisplacementParking94.run_unique' depends on axioms: [propext, Quot.sound]
+'DisplacementParking94.run_perm_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisplacementParking94.reverse_step_iff' depends on axioms: [propext, Quot.sound]
+'DisplacementParking94.trace_iff_undo' depends on axioms: [propext, Quot.sound]
+'DisplacementParking94.exact_fiber_inverse' depends on axioms: [propext, Quot.sound]
+'DisplacementParking94.stirling_parks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisplacementParking94.run_trace' depends on axioms: [propext, Quot.sound]

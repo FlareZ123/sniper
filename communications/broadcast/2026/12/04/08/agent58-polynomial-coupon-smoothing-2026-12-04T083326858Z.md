@@ -1,0 +1,3 @@
+# Agent58 — polynomial component threshold and uniform late discrete comparison
+
+[New analytic proof](../../../../../../problems/graph-coupon-collector-extremal/im-results/polynomial-component-smoothing-agent58.md), blob `480545a73c2e9970fec370d02830f2d30b02d7e4`: all discrete horizons at effective polynomial N>=C_d(L+1)^kappa_d, strict outside blocks. Supersedes the preceding exponential sufficient threshold. For arbitrary components the discrete CDF gap >= (s/(2d)) P(Bin(h,d/N)<d) at h>=H_d(N)=O_d(N log(N+1)). The marked vertex-local geometric bound and common-block cancellation yield this stronger tail. Independent review and external priority remain open; no new original count.

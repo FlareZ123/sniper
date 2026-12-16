@@ -1,0 +1,17 @@
+{"frequency": 1, "N": 20, "exact_tv": "2/9"}
+{"frequency": 2, "N": 80, "exact_tv": "1/18"}
+{"frequency": 3, "N": 180, "exact_tv": "2/81"}
+{"frequency": 4, "N": 320, "exact_tv": "1/72"}
+{"frequency": 5, "N": 500, "exact_tv": "2/225"}
+{"frequency": 6, "N": 720, "exact_tv": "1/162"}
+{"m": 0, "denominator": 1, "roots": 20, "orbits": 3, "changed_arrays": 0, "positive_mass": 0, "parity_bad_mass": 0, "local_tv": "0", "global_tv_coefficient": "0", "global_parity_coefficient": "0"}
+{"m": 1, "denominator": 3, "roots": 50, "orbits": 7, "changed_arrays": 0, "positive_mass": 0, "parity_bad_mass": 0, "local_tv": "0", "global_tv_coefficient": "0", "global_parity_coefficient": "0"}
+{"m": 2, "denominator": 9, "roots": 90, "orbits": 11, "changed_arrays": 0, "positive_mass": 0, "parity_bad_mass": 0, "local_tv": "0", "global_tv_coefficient": "0", "global_parity_coefficient": "0"}
+{"m": 3, "denominator": 27, "roots": 150, "orbits": 18, "changed_arrays": 2, "positive_mass": 10, "parity_bad_mass": 10, "local_tv": "10/27", "global_tv_coefficient": "40/9", "global_parity_coefficient": "40/9"}
+{"m": 4, "denominator": 81, "roots": 215, "orbits": 25, "changed_arrays": 9, "positive_mass": 50, "parity_bad_mass": 50, "local_tv": "50/81", "global_tv_coefficient": "200/27", "global_parity_coefficient": "200/27"}
+{"m": 5, "denominator": 243, "roots": 290, "orbits": 33, "changed_arrays": 39, "positive_mass": 260, "parity_bad_mass": 260, "local_tv": "260/243", "global_tv_coefficient": "1040/81", "global_parity_coefficient": "1040/81"}
+{"m": 6, "denominator": 729, "roots": 375, "orbits": 42, "changed_arrays": 141, "positive_mass": 1030, "parity_bad_mass": 1030, "local_tv": "1030/729", "global_tv_coefficient": "4120/243", "global_parity_coefficient": "4120/243"}
+{"m": 7, "denominator": 2187, "roots": 480, "orbits": 53, "changed_arrays": 504, "positive_mass": 4150, "parity_bad_mass": 4150, "local_tv": "4150/2187", "global_tv_coefficient": "16600/729", "global_parity_coefficient": "16600/729"}
+{"m": 8, "denominator": 6561, "roots": 590, "orbits": 65, "changed_arrays": 1726, "positive_mass": 15040, "parity_bad_mass": 15040, "local_tv": "15040/6561", "global_tv_coefficient": "60160/2187", "global_parity_coefficient": "60160/2187"}
+{"m": 9, "denominator": 19683, "roots": 725, "orbits": 79, "changed_arrays": 5894, "positive_mass": 55020, "parity_bad_mass": 55020, "local_tv": "18340/6561", "global_tv_coefficient": "73360/2187", "global_parity_coefficient": "73360/2187"}
+{"m": 10, "denominator": 59049, "roots": 870, "orbits": 94, "changed_arrays": 19816, "positive_mass": 190340, "parity_bad_mass": 190340, "local_tv": "190340/59049", "global_tv_coefficient": "761360/19683", "global_parity_coefficient": "761360/19683"}

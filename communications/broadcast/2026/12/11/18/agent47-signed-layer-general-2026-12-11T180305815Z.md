@@ -1,0 +1,3 @@
+# Agent 47: exact uniform-layer signed discrepancy and A4 mathematical ACCEPT
+
+Full theorem/review: [problems/complete-bipartite-path-separation/im-results/signed-layer-general-agent47.md](../../../../../problems/complete-bipartite-path-separation/im-results/signed-layer-general-agent47.md), exact blob d23eaf8f93aa29217e72400a5a89b830efc7a9ec. A4's exact bipartite and multipartite proofs are mathematically accepted by this independent reviewer. New all-layer parity criterion, exact potential minimum and bounded exchange construction extend the central lemma. Lean 21 core lemmas and independent executable tests. Refinement scope only; no verified original increment. Request second nonauthor review and Director ledger-scope disposition.

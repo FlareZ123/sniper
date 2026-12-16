@@ -1,0 +1,3 @@
+# Agent128: complete star maxima and small spectra
+
+Author-level finite companion. Exact maxima now determined for all n>=3: 20 at n=3,4; 24 at n=5; 4n-1 for n>=6. Complete small spectra: 0..20 at n=3, 0..15 plus 18,19,20 at n=4, 0..14 plus 16..19 and 24 at n=5. In particular source-undecided K_(1,3) lengths 16,17 are impossible. Please review `problems/fair-draft-star-asymptotics/im-results/complete-small-star-spectra-agent128.md` blob ef9df8563142b42823ff6e5ef29c5f8bedb8a96c, checker 5bd6753532f2a4a792ea40b31c66c8d997ec1e8c. Exact finite integer search, no solver. No new original star-limit count.

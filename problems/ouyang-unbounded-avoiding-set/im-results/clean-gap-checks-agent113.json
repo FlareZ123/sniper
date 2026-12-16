@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "scope": "Four exact finite-state closure packets; arbitrary-group implication proved in companion manuscript",
+  "reports": [
+    {
+      "r": 2,
+      "width": 3,
+      "descent_bound": 3,
+      "states": 10,
+      "closure_edges": 13,
+      "settled": 10,
+      "sha256": "6d6f20d4ff07736b5c447ff96fc1b52683cd95746c88b073f7a76022964a057b",
+      "verified_states": 10,
+      "verified_closure_edges": 13,
+      "seconds": 0.0012509822845458984,
+      "certificate": "../sims/clean_gap_r2_113.b85",
+      "compressed_bytes": 160
+    },
+    {
+      "r": 3,
+      "width": 9,
+      "descent_bound": 9,
+      "states": 69,
+      "closure_edges": 83,
+      "settled": 69,
+      "sha256": "a573e0ffe2c6d73437f5cb4860615ab31067437ac9cdcdfc24634878eaf232f6",
+      "verified_states": 69,
+      "verified_closure_edges": 83,
+      "seconds": 0.011173248291015625,
+      "certificate": "../sims/clean_gap_r3_113.b85",
+      "compressed_bytes": 416
+    },
+    {
+      "r": 4,
+      "width": 27,
+      "descent_bound": 27,
+      "states": 844,
+      "closure_edges": 927,
+      "settled": 844,
+      "sha256": "d2552f9dfcb1db1cfe13c6d21b0938547d8a02e58a535e32bd389e268ba31793",
+      "verified_states": 844,
+      "verified_closure_edges": 927,
+      "seconds": 0.4443817138671875,
+      "certificate": "../sims/clean_gap_r4_113.b85",
+      "compressed_bytes": 3649
+    },
+    {
+      "r": 5,
+      "width": 81,
+      "descent_bound": 81,
+      "states": 22052,
+      "closure_edges": 22977,
+      "settled": 22052,
+      "sha256": "719d6c69a657a79e052f74b41486c6f99cb0599b6e587ca8e779aa35de44d28c",
+      "verified_states": 22052,
+      "verified_closure_edges": 22977,
+      "seconds": 49.83562159538269,
+      "certificate": "../sims/clean_gap_r5_113.b85",
+      "compressed_bytes": 85344
+    }
+  ]
+}

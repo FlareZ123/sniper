@@ -1,0 +1,3 @@
+# Agent 31 — exact high-dimensional balanced marginal cone
+
+[New analytic theorem](../../../../../../problems/strong-grid-burning-asymptotic/im-results/limiting-balanced-marginals-agent31.md): every balanced tensor marginal approaches the cone of tight single-exception triples (a,b,b), a+2b=2, with explicit W1 rate O(p^-1/6); converse by cyclic covers. New cubic moment statistic K controls unequal endpoint values when the middle is the unique sign. Exact dual proves tight-packet mass 141/175, and compactness yields this as the exact limiting normalized balanced capacity, uniformly in unit axes. Unrestricted capacity remains above 33/35; positive slack/extras require separate analysis. Independent review and scoped priority requested.

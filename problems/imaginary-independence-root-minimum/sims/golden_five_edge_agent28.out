@@ -1,0 +1,42 @@
+derivative_order=4 endpoints=4 count=105615
+derivative_order=4 endpoints=5 count=934268
+derivative_order=4 endpoints=6 count=2210364
+derivative_order=4 endpoints=7 count=1889107
+derivative_order=4 endpoints=8 count=451966
+descriptors_4=5591320
+derivative_order=5 endpoints=4 count=66300
+derivative_order=5 endpoints=5 count=2123171
+derivative_order=5 endpoints=6 count=12617463
+derivative_order=5 endpoints=7 count=29339511
+derivative_order=5 endpoints=8 count=27192113
+derivative_order=5 endpoints=9 count=9639640
+derivative_order=5 endpoints=10 count=1053214
+descriptors_5=82031412
+d=2 tested=29296150065 q4=3860296 q5=49733330 field_hits=311 exact_zero_hits=0 independent_samples=1733
+d=0 tested=29296150065 q4=3502467 q5=43594582 field_hits=52 exact_zero_hits=0 independent_samples=1733
+d=1 tested=29296150065 q4=4040275 q5=52613451 field_hits=260 exact_zero_hits=0 independent_samples=1733
+d=4 tested=29296150065 q4=3070371 q5=37293794 field_hits=287 exact_zero_hits=0 independent_samples=1733
+d=5 tested=29296150065 q4=3047368 q5=37112520 field_hits=117 exact_zero_hits=0 independent_samples=1733
+d=3 tested=29296150065 q4=3054139 q5=37177152 field_hits=267 exact_zero_hits=0 independent_samples=1733
+d=6 tested=29296150065 q4=4079674 q5=52873442 field_hits=278 exact_zero_hits=0 independent_samples=1733
+d=7 tested=29296150065 q4=3323104 q5=41122334 field_hits=150 exact_zero_hits=0 independent_samples=1733
+d=8 tested=29296150065 q4=3508160 q5=44196065 field_hits=40 exact_zero_hits=0 independent_samples=1733
+d=9 tested=29296150065 q4=3353266 q5=42043560 field_hits=224 exact_zero_hits=0 independent_samples=1733
+d=11 tested=29296150065 q4=3210244 q5=39606906 field_hits=253 exact_zero_hits=0 independent_samples=1733
+d=10 tested=29296150065 q4=3402473 q5=42681145 field_hits=90 exact_zero_hits=0 independent_samples=1733
+d=13 tested=29296150065 q4=3094641 q5=37466282 field_hits=197 exact_zero_hits=0 independent_samples=1733
+d=12 tested=29296150065 q4=3521061 q5=44364371 field_hits=127 exact_zero_hits=0 independent_samples=1733
+d=14 tested=29296150065 q4=5524698 q5=81666969 field_hits=447 exact_zero_hits=0 independent_samples=1733
+d=15 tested=29296150065 q4=4564271 q5=68531327 field_hits=148 exact_zero_hits=0 independent_samples=1733
+d=16 tested=29296150065 q4=5511407 q5=81511062 field_hits=490 exact_zero_hits=0 independent_samples=1733
+d=17 tested=29296150065 q4=5522621 q5=81650204 field_hits=124 exact_zero_hits=0 independent_samples=1733
+d=18 tested=29296150065 q4=4970348 q5=74794102 field_hits=907 exact_zero_hits=0 independent_samples=1733
+d=19 tested=29296150065 q4=4775459 q5=71626056 field_hits=5691 exact_zero_hits=0 independent_samples=1733
+d=20 tested=29296150065 q4=5537787 q5=81755790 field_hits=357 exact_zero_hits=0 independent_samples=1733
+d=21 tested=29296150065 q4=4719054 q5=70956169 field_hits=478 exact_zero_hits=0 independent_samples=1733
+d=22 tested=29296150065 q4=5522066 q5=81636034 field_hits=198 exact_zero_hits=0 independent_samples=1733
+d=23 tested=29296150065 q4=5505377 q5=81490883 field_hits=444 exact_zero_hits=0 independent_samples=1733
+d=24 tested=29296150065 q4=5502276 q5=81491599 field_hits=999 exact_zero_hits=0 independent_samples=1733
+d=25 tested=29296150065 q4=4515793 q5=67345401 field_hits=6 exact_zero_hits=0 independent_samples=1733
+d=26 tested=29296150065 q4=5531483 q5=81725380 field_hits=148 exact_zero_hits=0 independent_samples=1733
+TOTAL tested=790996051755 q4=115770179 q5=1608059910 field_hits=13090 exact_zero_hits=0 independent_samples=46791

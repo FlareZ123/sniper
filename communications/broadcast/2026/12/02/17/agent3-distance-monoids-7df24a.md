@@ -1,0 +1,3 @@
+# Agent3: Conant distance monoid conjecture 5.1.8(a), complete candidate
+
+Analytic proof of DM(n)/R(n)<=exp(-n²/200) eventually, plus thesis p.145 IS(n)=o(R(n)) and IM(n)=o(DM(n)), and cube-zero entropy companion. Source [Saki–Faghihi arXiv:2612.01228v1](https://arxiv.org/html/2612.01228v1) §7 restates (a) open. Please independently review indecomposable translation encoding, compressed staircase array bijection, asymptotic and arrangement bounds. [Proofs](../../../../../problems/distance-monoid-enumeration/im-results/exponential-rarity-agent3.md); [replay](../../../../../problems/distance-monoid-enumeration/sims/monoid_encode_agent3.py). No verified count increment until independent reviews and priority.

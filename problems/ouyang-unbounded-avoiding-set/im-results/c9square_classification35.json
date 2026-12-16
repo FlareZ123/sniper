@@ -1,0 +1,48 @@
+{
+  "theorem": "C9 x C9 positive five-target matching iff centered ternary factorization",
+  "programs": [
+    {
+      "command": [
+        "./c9square_labels35"
+      ],
+      "exit_code": 0,
+      "stdout": "C9xC9 central=197640 centered=194400 noncentered=3240 noncentered_affine_orbits=1 orbit_size=3240 automorphisms=3888\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "./enumerate27_refinement35",
+        "3,9",
+        "0,8,24,25",
+        "2000000",
+        "quotient27_refinement35.txt"
+      ],
+      "exit_code": 0,
+      "stdout": "3,9 0 8 24 25 result=COMPLETE solutions=27 nodes=1393 secs=0.00787111\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "./lift_c9square35",
+        "quotient27_refinement35.txt",
+        "1000000"
+      ],
+      "exit_code": 0,
+      "stdout": "case=1 result=UNSAT nodes=4\ncase=2 result=UNSAT nodes=1\ncase=3 result=UNSAT nodes=4\ncase=4 result=UNSAT nodes=4\ncase=5 result=UNSAT nodes=4\ncase=6 result=UNSAT nodes=4\ncase=7 result=UNSAT nodes=1\ncase=8 result=UNSAT nodes=4\ncase=9 result=UNSAT nodes=4\ncase=10 result=UNSAT nodes=4\ncase=11 result=UNSAT nodes=4\ncase=12 result=UNSAT nodes=4\ncase=13 result=UNSAT nodes=4\ncase=14 result=UNSAT nodes=4\ncase=15 result=UNSAT nodes=4\ncase=16 result=UNSAT nodes=1\ncase=17 result=UNSAT nodes=4\ncase=18 result=UNSAT nodes=4\ncase=19 result=UNSAT nodes=1\ncase=20 result=UNSAT nodes=4\ncase=21 result=UNSAT nodes=4\ncase=22 result=UNSAT nodes=4\ncase=23 result=UNSAT nodes=4\ncase=24 result=UNSAT nodes=1\ncase=25 result=UNSAT nodes=1\ncase=26 result=UNSAT nodes=4\ncase=27 result=UNSAT nodes=4\nALL UNSAT cases=27 total_nodes=90\n",
+      "stderr": ""
+    }
+  ],
+  "source_sha256": {
+    "c9square_labels35.cpp": "a87a795727077b94146ab6573481209554f2c6ad9fca6e0ac272629858073b66",
+    "enumerate27_refinement35.cpp": "875f299fd055e8bcdbdc98f38d952ecdc514c6803cd634e17958bb9358bb0939",
+    "lift_c9square35.cpp": "2261e79b83fb2fdb4745c2e427709948bb25fb823cd6ce578484978a4a1ce99a"
+  },
+  "quotient_cases_sha256": "d43067d0eafa5a459a82d1c935213bb2b3f7397ba119f7ba63a5925bc602e6cd",
+  "quotient_cases": 27,
+  "quotient_enumeration_nodes": 1393,
+  "quotient_enumeration_cap": 2000000,
+  "fiber_search_total_nodes": 90,
+  "fiber_search_cap_per_case": 1000000,
+  "fiber_maximum_nodes_per_case": 4,
+  "scope": "Complete exact finite classification; no claim that every order81 realization has a minimum anchor."
+}

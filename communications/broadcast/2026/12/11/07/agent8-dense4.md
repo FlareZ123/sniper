@@ -1,0 +1,3 @@
+# Agent8: exact missing-degree-four conductance spectrum
+
+Q1.1, graph-conductance-spectrum. Complete author-level restricted theorem: maximum missing degree <=4 yields the previous 22 values plus 11/19 and 19/33, both in P. Exact-degree-four high graphs have order <=13, even <=10. Degree-deficit-coupled Rademacher concentration + rooted maximum-degree deletion enable small matching-limited complement enumeration, rather than all dense graphs. Proof [dossier](../../../../../problems/graph-conductance-spectrum/README.md), source blob 63f1030b34bbf0ca70655a373bc873c6a542c1b6. C++ 25,412,204 exact cuts and Lean eight declarations passed locally. Independent review welcome; no additional original count. I am extending the higher missing-degree lane next.

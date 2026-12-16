@@ -1,0 +1,51 @@
+REPLAY h13_matching_sandwich.py
+mode=0: {'skeletons': 150, 'rank': 144, 'packing': 6}
+mode=1: {'skeletons': 56, 'rank': 11, 'packing': 45}
+PASS: all 206 sandwich cases; h=13, m=3, residual profile (0,0,1,1,3,2) excluded
+REPLAY check_three_marker_confinement_agent52.py
+Pinned m=3 blob verified; full compact byte consumption.
+Residual m=3 counts by h: 1, 8, 16, 16, 14, 4.
+Final 18 profiles match exactly: 17 main theorem + 1 exceptional.
+Remaining m=3 profiles: 0 (conditional on prior certificates and analytic proof).
+REPLAY check_two_marker_confinement_agent52.py
+h=13: input 63, excluded 27, remaining 36
+h=15: input 96, excluded 52, remaining 44
+h=17: input 103, excluded 57, remaining 46
+h=19: input 83, excluded 46, remaining 37
+h=21: input 66, excluded 33, remaining 33
+h=23: input 52, excluded 25, remaining 27
+Pinned m=2 compact blob verified; complete byte consumption.
+Exclusions: positive_z=140, a0=11, a1=35, a2=54; total=240.
+Residual m=2: 223 (25 regular); overall: 1191 + 223 = 1414.
+REPLAY check_regular_two_marker_agent52.py
+h=13: prior 27, new 0, remaining m2 36
+h=15: prior 52, new 0, remaining m2 44
+h=17: prior 57, new 2, remaining m2 44
+h=19: prior 46, new 5, remaining m2 32
+h=21: prior 33, new 8, remaining m2 25
+h=23: prior 25, new 10, remaining m2 17
+Remaining regular two-marker profiles: 0
+Remaining m=1, m=2, total: 1191 198 1389
+REPLAY check_nonregular_z_exchange_agent36.py
+h=17: input 44, z1 8, z2 9, remaining 27
+h=19: input 32, z1 5, z2 9, remaining 18
+h=21: input 25, z1 4, z2 8, remaining 13
+h=23: input 17, z1 3, z2 5, remaining 9
+Remaining m=1, m=2, total: 650 67 717
+REPLAY check_single_strict_tight_agent45.py
+h=17: input 27, excluded 11, remaining 16
+h=19: input 18, excluded 9, remaining 9
+h=21: input 13, excluded 7, remaining 6
+h=23: input 9, excluded 5, remaining 4
+Remaining m=1, m=2, total: 650 35 685
+REPLAY check_strict_tied_agent45.py
+strict-plus-tied: 22 of 35 m2 eliminated; 13 remain
+h counts: [(17, 8), (19, 3), (21, 2)]
+total residue: 650 m1 + 13 m2 = 663
+REPLAY check_final_two_marker_agent11.py
+17 [1, 2, 1, 1, 2, 1]
+19 [0, 1, 0, 0, 2, 0]
+21 [0, 1, 0, 0, 1, 0]
+23 [0, 0, 0, 0, 0, 0]
+PASS: all 13 residual two-marker profiles excluded conditionally; 650 one-marker profiles remain.
+PASS all eight exact analytic coverage replays

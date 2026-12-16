@@ -1,0 +1,28 @@
+q=2 ratios=(5,): 4 scalar classes, 6 pairs, 2 equivalent, 2 semilinear classes, PASS
+q=3 ratios=(8,): 4 scalar classes, 6 pairs, 2 equivalent, 2 semilinear classes, PASS
+q=4 ratios=(5,): 4 scalar classes, 6 pairs, 2 equivalent, 2 semilinear classes, PASS
+q=2 ratios=(3, 3): 4 scalar classes, 6 pairs, 2 equivalent, 2 semilinear classes, PASS
+q=2 ratios=(5, 3): 8 scalar classes, 28 pairs, 4 equivalent, 4 semilinear classes, PASS
+q=2 ratios=(5, 4): 8 scalar classes, 28 pairs, 4 equivalent, 4 semilinear classes, PASS
+q=2 ratios=(5, 5): 8 scalar classes, 28 pairs, 0 equivalent, 8 semilinear classes, PASS
+q=2 ratios=(5, 6): 8 scalar classes, 28 pairs, 4 equivalent, 4 semilinear classes, PASS
+q=3 ratios=(3, 3): 4 scalar classes, 6 pairs, 0 equivalent, 4 semilinear classes, PASS
+q=3 ratios=(4, 3): 4 scalar classes, 6 pairs, 2 equivalent, 2 semilinear classes, PASS
+q=3 ratios=(5, 3): 8 scalar classes, 28 pairs, 0 equivalent, 8 semilinear classes, PASS
+q=3 ratios=(4, 4): 4 scalar classes, 6 pairs, 0 equivalent, 4 semilinear classes, PASS
+q=5 ratios=(4, 3): 4 scalar classes, 6 pairs, 2 equivalent, 2 semilinear classes, PASS
+q=5 ratios=(3, 3): 4 scalar classes, 6 pairs, 0 equivalent, 4 semilinear classes, PASS
+q=5 ratios=(4, 5): 4 scalar classes, 6 pairs, 2 equivalent, 2 semilinear classes, PASS
+q=7 ratios=(6, 3): 4 scalar classes, 6 pairs, 2 equivalent, 2 semilinear classes, PASS
+q=4 ratios=(3, 3): 4 scalar classes, 6 pairs, 2 equivalent, 2 semilinear classes, PASS
+q=9 ratios=(4, 3): 4 scalar classes, 6 pairs, 2 equivalent, 2 semilinear classes, PASS
+q=2 ratios=(3, 3, 3): 8 scalar classes, 28 pairs, 4 equivalent, 4 semilinear classes, PASS
+q=2 ratios=(3, 3, 4): 8 scalar classes, 28 pairs, 4 equivalent, 4 semilinear classes, PASS
+q=2 ratios=(3, 4, 3): 8 scalar classes, 28 pairs, 4 equivalent, 4 semilinear classes, PASS
+q=2 ratios=(3, 4, 5): 8 scalar classes, 28 pairs, 0 equivalent, 8 semilinear classes, PASS
+q=2 ratios=(3, 3, 5): 8 scalar classes, 28 pairs, 4 equivalent, 4 semilinear classes, PASS
+q=2 ratios=(3, 5, 3): 8 scalar classes, 28 pairs, 0 equivalent, 8 semilinear classes, PASS
+q=2 ratios=(5, 3, 3): 16 scalar classes, 120 pairs, 8 equivalent, 8 semilinear classes, PASS
+q=3 ratios=(3, 3, 3): 8 scalar classes, 28 pairs, 0 equivalent, 8 semilinear classes, PASS
+q=5 ratios=(3, 3, 3): 8 scalar classes, 28 pairs, 0 equivalent, 8 semilinear classes, PASS
+TOTAL: 27 configurations, 562 unordered pairs, PASS

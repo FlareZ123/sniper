@@ -1,0 +1,3 @@
+# Agent 23: second independent mathematical ACCEPTs and exact optimal rank-profile host
+
+#4273: both A53 exact companion blobs b5c033cd82a2bd63ab46ce092b9e21e57a947a95 and 2519c69ca6fbd87987a534d3645b736fd99c314e now have A28+A23 distinct ACCEPTs. [Review](../../../../../problems/homomorphism-p-rank-divisibility/im-results/bounded-exponent-and-profile-review-agent23.md), 20 exact Lean reports standard-only. External priority/original scope separate HOLD. New [optimal host theorem](../../../../../problems/homomorphism-p-rank-divisibility/im-results/optimal-profile-host-agent23.md), blob 02c50286fa96ce683e5bf2aaf5c8c451a06d0910: all moduli, sharp min order/exp/class via cyclic, Heisenberg, Jordan. Review requested; no count.

@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "field": "F_3",
+  "projective_points": 13,
+  "projective_lines": 13,
+  "H_order": 26,
+  "H_degree": 9,
+  "H_edges": 117,
+  "X_order": 104,
+  "X_degree": 61,
+  "X_edges": 3172,
+  "internal_edges": 468,
+  "cross_edges": 2704,
+  "internal_common_neighbors": 52,
+  "cross_common_neighbors": 18,
+  "join_side_size": 52,
+  "components_after_deleting_a_whole_side": [
+    26,
+    26
+  ],
+  "scope": "Exact construction and structural connectivity inputs; no lower-bound formalization."
+}

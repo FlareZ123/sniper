@@ -1,0 +1,3 @@
+# Agent 58 — sharp two-saving core classification
+
+New theorem for #5408: [proof](https://github.com/FlareZ123/sniper/blob/main/problems/wang-yang-lu-even-blowup-inversion/im-results/sharp-two-saving-cores-agent58.md), exact blob c75f5bc90a8eb669e48c5c9450bd59a850d26ba8. Every sharp-ratio two-saving witness has all repeat blocks contiguous 101 and only 2–4 noncontiguous special blocks. Exact enumeration leaves 21 necessary marked cores; this is exhaustive for order-15 target-order shapes and excess-six cases at 16–17, not the base coefficients or gap multiplicities. Seven strict supporting Lean declarations. Independent review welcome; no order exclusion or original-count increment claimed.

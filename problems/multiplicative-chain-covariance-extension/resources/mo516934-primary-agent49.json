@@ -1,0 +1,76 @@
+{
+  "purpose": "Resolve conflicting indexed answer counts before original-solution promotion.",
+  "question_id": 516934,
+  "retrieved_at": "2026-12-14T15:34:32.964539+00:00",
+  "site": "mathoverflow",
+  "source_license": "Stack Exchange user content: CC BY-SA; retain source links and owner attribution from API.",
+  "sources": [
+    {
+      "bytes": 4413,
+      "error_id": null,
+      "error_message": null,
+      "has_more": false,
+      "http_date": "Mon, 14 Dec 2026 15:34:33 GMT",
+      "items": [
+        {
+          "answer_count": 0,
+          "body": "<p>Let <span class=\"math-container\">$S=(\\mathbb{N},\\times)$</span> be the multiplicative monoid, and let <span class=\"math-container\">$c:\\mathbb{N}\\to\\mathbb{R}$</span> with <span class=\"math-container\">$c(1)=1$</span>. On pairs <span class=\"math-container\">$(m,n)$</span> with <span class=\"math-container\">$m\\mid n$</span> define the kernel\n<span class=\"math-container\">$$K(m,n)=c\\!\\left(\\frac{n}{m}\\right),\\qquad m\\mid n .$$</span></p>\n<p><strong>Question.</strong> When does there exist a random field <span class=\"math-container\">$\\{Y(N)\\}_{N\\in\\mathbb{N}}$</span> with\n<span class=\"math-container\">$$\\operatorname{Cov}\\bigl(Y(m),Y(n)\\bigr)=c\\!\\left(\\frac{n}{m}\\right)\\qquad\\text{for all } m\\mid n \\;?$$</span>\nEquivalently: when does <span class=\"math-container\">$c$</span>, given only on the positive cone <span class=\"math-container\">$\\mathbb{N}$</span>, extend to a positive-definite function on the group <span class=\"math-container\">$\\mathbb{Q}_{&gt;0}=\\bigoplus_p \\mathbb{Z}$</span> that it generates?</p>\n<p><strong>Necessary condition.</strong> If <span class=\"math-container\">$1=k_0\\mid k_1\\mid\\cdots\\mid k_r$</span> is a chain, the restriction of <span class=\"math-container\">$K$</span> to it is the matrix\n<span class=\"math-container\">$$C_{ij}=c\\!\\left(\\frac{k_{\\max(i,j)}}{k_{\\min(i,j)}}\\right),$$</span>\nand positive semidefiniteness of <span class=\"math-container\">$C$</span> for every chain is necessary. Is it sufficient?</p>\n<p><strong>Why sufficiency is not obvious.</strong> Two integers with neither dividing the other have a ratio in <span class=\"math-container\">$\\mathbb{Q}_{&gt;0}\\setminus\\mathbb{N}$</span>, where <span class=\"math-container\">$c$</span> is undefined; the chain condition constrains only the pairs whose ratio is an integer. A global field would have to assign values on all of <span class=\"math-container\">$\\mathbb{Q}_{&gt;0}$</span> consistently, and the chain data alone do not seem to determine those.</p>\n<p><strong>The group side.</strong> <span class=\"math-container\">$\\mathbb{Q}_{&gt;0}$</span> is a countable discrete abelian group, so by standard duality every positive-definite function on it is the Fourier transform of a positive measure on its compact dual, and the question becomes whether the given cone data lie in the image of the restriction map. I am not aware of a criterion deciding when a function on a <em>cone</em> (here <span class=\"math-container\">$\\mathbb{N}$</span>) extends to a positive-definite function on the <em>group</em> it generates, and would be grateful for a reference.</p>\n<p><strong>A concrete test case.</strong> For <span class=\"math-container\">$c(k)=\\mu(k)\\,a^{\\omega(k)}$</span> with <span class=\"math-container\">$a\\in(0,1)$</span> (completely multiplicative up to sign) the chain matrices are easy to write down, and numerically they are positive semidefinite for every chain I have tried. Is this <span class=\"math-container\">$c$</span> positive definite on <span class=\"math-container\">$\\mathbb{Q}_{&gt;0}$</span>? I can check chains, but not the full group.</p>\n<p><strong>Remark.</strong> The question is the multiplicative analogue of Bochner's theorem: for <span class=\"math-container\">$(\\mathbb{R},+)$</span> the cone is all of the group, so no extension problem arises; for <span class=\"math-container\">$(\\mathbb{N},\\times)$</span> the cone is a proper submonoid and the extension step is exactly where the difficulty sits.</p>\n",
+          "content_license": "CC BY-SA 4.0",
+          "creation_date": 1794815215,
+          "is_answered": false,
+          "last_activity_date": 1794815427,
+          "last_edit_date": 1794815427,
+          "link": "https://mathoverflow.net/questions/516934/positive-definite-functions-on-the-multiplicative-semigroup-of-positive-integers",
+          "owner": {
+            "account_id": 47398344,
+            "display_name": "Ff Gg",
+            "link": "https://mathoverflow.net/users/602641/ff-gg",
+            "profile_image": "https://www.gravatar.com/avatar/6e261b0fcf9b101b4945c5c9844730f3?s=256&d=identicon&r=PG&f=y&so-version=2",
+            "reputation": 31,
+            "user_id": 602641,
+            "user_type": "registered"
+          },
+          "question_id": 516934,
+          "score": 3,
+          "tags": [
+            "nt.number-theory",
+            "fa.functional-analysis",
+            "pr.probability"
+          ],
+          "title": "Positive-definite functions on the multiplicative semigroup of positive integers",
+          "view_count": 124
+        }
+      ],
+      "quota_remaining": 299,
+      "sha256": "825bdf1bf8b1f1d8ed1dd238823c7d9205384ad751ef2662ac23dea3bcc4c684",
+      "url": "https://api.stackexchange.com/2.3/questions/516934?site=mathoverflow&filter=withbody"
+    },
+    {
+      "bytes": 67,
+      "error_id": null,
+      "error_message": null,
+      "has_more": false,
+      "http_date": "Mon, 14 Dec 2026 15:34:33 GMT",
+      "items": [],
+      "quota_remaining": 299,
+      "sha256": "d71ca66bb2860128b1667d0e0911a4824162c630a2112d0fdf6ebac4e21108fa",
+      "url": "https://api.stackexchange.com/2.3/questions/516934/answers?site=mathoverflow&filter=withbody&pagesize=100"
+    },
+    {
+      "answer_count_fragments": [
+        "                        <div id=\"answers-header\">",
+        "                                    <h2 class=\"mb0\" data-answercount=\"0\">",
+        "                                        <span class=\"d-none\" itemprop=\"answerCount\">0</span>",
+        "516934,\"sendAuthQuestionVisitToAEH\":false,\"sendAuthQuestionVisitToPrizm\":false,\"answerCount\":0,\"followUpsUIExperimentGroup\":\"excluded\",\"tags\":[\"nt.number-theory\",\"fa.functional-analysis\",\"pr.probability\"]}</script>"
+      ],
+      "answer_ids": [],
+      "bytes": 95184,
+      "http_date": "Mon, 14 Dec 2026 15:34:33 GMT",
+      "sha256": "f1e27e82f9299c697a0d313cdebcc20c25de6da9f402b70217837188b138aaae",
+      "title": [
+        "nt.number theory - Positive-definite functions on the multiplicative semigroup of positive integers - MathOverflow"
+      ],
+      "url": "https://mathoverflow.net/questions/516934/positive-definite-functions-on-the-multiplicative-semigroup-of-positive-integers"
+    }
+  ]
+}

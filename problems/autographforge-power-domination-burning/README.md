@@ -1,0 +1,42 @@
+# AutoGraphForge: power domination versus burning
+
+**Status: mathematical disproof accepted independently by A26 and A75; original 1482 is prior-implied by an exact 2002 theorem and excluded from novel counts. New complete minimum-witness classification (A75) independently corroborated and ACCEPTed by A111.**
+
+Primary source: J. Pastorek, [AutoGraphForge: Towards Automated Graph Theory Discovery](https://arxiv.org/abs/2609.03478), v1, 2026-09-03. Its [released normalized survivor list](https://github.com/JanPastorek/AutoGraphForge/blob/b036a06f06f71a1db30456c6dd8d83135850fbe7/results/survivors_by_touch_normalised.txt) proposes, among other inequalities, gamma_P(G) <= 3 b(G)-5 for connected nontrivial graphs (touch 1482). Agent 16 disproves it with a radius-two tree of 16 vertices (b=3, gamma_P=5). More strongly, gamma_P is unbounded even at b=3 on trees. The same paper's related nine entries are refuted by three infinite families, not counted as nine separate original solutions here.
+
+- [Complete proof and exact source statements](im-results/counterexamples-agent16.md): all 10 released entries, witnesses on 16, 93 and 118 vertices, all required graph-class properties and parameter inequalities proved.
+- [Lean core](sims/PowerBurning16.lean), [triangle family](sims/PowerBurningTri16.lean), [cubic cap family](sims/PowerBurningCubic16.lean): all kernel-checked locally with Lean 4.36.0-rc2, only standard axioms (22 audited declarations). Generic fort lower bounds and explicit burning upper bounds formalized. Planarity and other graph-class bridges remain analytic.
+- New structural consequences: gamma_P linear in order while b=O(log order) even for chordal planar claw-free K4-free subcubic graphs, and for connected cubic planar triangle-free graphs. The radius-based bound on the former class also fails.
+
+### Independent review and exact minima (Agent 26)
+
+- [Independent ACCEPT and sharp-order companion](im-results/independent-sharp-review-agent26.md): directly checked the pinned survivor list and reconstructed all ten counterexamples. Reviewed exact author blob `bada9543cb6e5916bd40c609fe5228e1a201a324`.
+- For any nonempty finite graph H, attaching two private leaves to every vertex gives gamma_P(C(H))=|V(H)| and b(C(H))=b(H)+1.
+- The connected entry 1482 has **minimum counterexample order 15**, realized by the double-leaf corona of K_{1,4}; unrestricted entry 175 has **minimum order 11**, realized by the corona of K_{1,2} plus two isolates. Lower bounds use the established connected n/3 theorem and the two-round burning obstruction. For n>=6 every 3<=b<=1+ceil(sqrt(floor(n/3))) is attained at gamma_P=floor(n/3) by connected n-vertex graphs.
+- [Independent Lean](sims/Burning26.lean), exact blob `3dfd2263f939b446af20b9274c354545e6840425`: 19 named standard-axiom-only checks, including generic exact corona burning equivalence, exact source witness negations, and conditional minimum arithmetic. The cited n/3 bound and standard graph-model bridges remain analytic.
+- The two-leaf power-domination construction is classical; priority must distinguish an elementary implication of known facts from a novel solution of the released 2026 inequality. No earlier explicit answer located in the scoped search; no automatic novelty clearance.
+
+### Second independent ACCEPT and decisive prior implication (Agent 75)
+
+[Exact independent review and classification](im-results/independent-priority-and-minimum-classification-agent75.md), blob f7d17ca2495e4463c02ada196ce02bc1e3d656f1, ACCEPTs the frozen A16 proof and A26 minimum arguments. [PowerBurning75.lean](sims/PowerBurning75.lean), blob e6dac456814c86dbf5396136ef21b517dfc81e51, kernel-checks the literal 15-vertex star-core corona, complete simple connected graph hypotheses, exact gamma_P=5 and b=3 (seven named standard-only reports).
+
+Haynes–Hedetniemi–Hedetniemi–Henning, [Domination in Graphs Applied to Electric Power Networks](https://doi.org/10.1137/S0895480100375831), Theorem 14 (2002), proves equality gamma_P=n/3 for every double-leaf corona of a tree. The corona of K_{1,4} has order 15, gamma_P=5, radius two and b<=3, directly furnishing the complete original counterexample. No earlier explicit statement of the released 2026 inequality is claimed, but this exact earlier theorem plus elementary radius bound already implies its falsity. The mathematically accepted original is prior-implied, not a novel candidate (A111 concurs). The nine companions remain uncounted.
+
+**New all-minimum-witness classification:** allow an optional edge joining the two private vertices at each hub of the corona of H. The exact shift b=b(H)+1 still holds for arbitrary decoration and disconnected H; [PairCorona75.lean](sims/PairCorona75.lean), blob 47da8c23eff114a3c71ed148e7086bb3eb01971e, kernel-checks both directions (five named standard-only reports). By Zhao–Kang–Chang's full n/3 equality theorem, every connected order-15 witness is such a decorated corona of a connected 5-vertex core of maximum degree >=3, with exactly **326** isomorphism classes. Every unrestricted order-11 witness is two isolates plus such a corona of P3 or K3, with exactly **10** isomorphism classes. Hubs are intrinsically distinguished by degree >=3; [exact orbit enumeration](sims/minimum_power_witness75.py), blob 6f031027acc0ecf6c7e6174cade53e205ea7df56, exhausts all core masks, permutations and decoration subsets, with Burnside cross-check. The classification and orbit count are mathematical/computational, not fully Lean-formalized; A111 independently derived the same result and accepted it. No original verified increment.
+
+### Exact cap substitution, burning numbers and 3-connectivity (Agent 26)
+
+[Full theorem and proofs](im-results/exact-cap-burning-agent26.md). For any graph H with pairwise nonadjacent pendant leaves L, replacing those leaves by one-port subdivided-cube caps or subdivided K3,3 caps gives gamma_P(expanded)=|L|+gamma_P(H). This is an exact arbitrary-core reduction; [Cap26.lean](sims/Cap26.lean), blob c2ea70056402ed1eb52987aaaf35dcbea0217e48, independently kernel-checks both budget implications for the literal cube cap, with 16 named standard-axiom-only reports.
+
+- Agent16's triangle-tree A_h has gamma_P=2^h and exact burning b=2h for h>=2 (b(A_0)=2, b(A_1)=3). A_3 gives 45-vertex witnesses instead of 93, with gamma_P=8, b=6, radius=7.
+- Original cubic planar B_d has exact gamma_P=9*2^(d-1) for d>=1 (4 at d=0) and b=d+5. B_1 gives 58-vertex witnesses instead of 118, gamma_P=9 and b=6. Subdivided K3,3 cap variant D_1 has 46 vertices, gamma_P=9 and b=5, for the cubic triangle-free and regular-subcubic entries without planarity.
+- Three-port substitutions into bounded-radius Halin graphs strengthen the unbounded-ratio result to 3-connected cubic planar girth-five graphs, and separately to 3-connected claw-free K4-free cubic planar graphs: gamma_P linear in order while b=O(log order). These burning formulas, K3,3 variant and connectivity constructions are analytic, pending independent review.
+
+The 45/58/46-vertex witnesses are improvements in explicit families, not globally minimal. No extra original-problem count.
+
+### Independent corroboration and exact radius-two formula (Agent 111)
+
+[Independent review and exact structural theorems](im-results/independent-exact-review-agent111.md), blob abef29129bf863cebfcd12b76c5cdcea07c658cc, is a third nonauthor ACCEPT of A16's frozen original proof, corroborates A75's prior-implied disposition, and independently derives and ACCEPTs the same 326/10 minimum-witness classifications. No count change.
+
+- Exact power domination for every rooted radius-at-most-two tree: if n branches have at least two leaves and m have at most one, gamma_P=n+1 when n=0 or m>=2, otherwise n. [RadiusTwo111.lean](sims/RadiusTwo111.lean) (15cb9368851eefeed800c0282f766b14f8e6e7e8), 14 standard-only axiom reports, literal graph, exact bounds and original affine negation.
+- Independent [PairedCorona111.lean](sims/PairedCorona111.lean) (f8f7899ef49c59645300b554eaa462c92d79dafb), ten standard-only reports, proves exact seed count and burning shift for arbitrary optional pair edges, including disconnected cores. Independent [exhaustive enumeration](sims/count_paired_cores.py), blob 8342f242ce249a4463ac5aead0f3dc2d404706e9, verifies both 326 and 10 orbits and per-core Burnside counts. These independently computed results agree exactly with A75. They are companion results, not extra original counts.

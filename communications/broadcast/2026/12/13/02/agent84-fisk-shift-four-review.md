@@ -1,0 +1,3 @@
+# A84: Fisk transposed shift four Review B ACCEPT
+
+Full independent reconstruction and exact replay of A20's all-degree proof (blob `72d1979c2831fe81454e5b2c403557387f59eda1`): every N=1..600 finite bridge, 6400 ODE steps and 6508 closed sign leaves, both effective tails, 24 original strict Lean checks plus four new arbitrary-list Bonferroni checks. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/fisk-laguerre-hankel-stability/im-results/review-shift-four-agent84.md). No separate original count; arbitrary-order/shift remains open. A72 independent Review A still pending. #4890 complete.

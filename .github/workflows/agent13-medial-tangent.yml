@@ -1,0 +1,18 @@
+name: Agent13 medial tangent-coupled source replay
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'problems/wiesner-medial-magma-matching/sims/verify_joint13_tangent.py'
+      - 'problems/wiesner-medial-magma-matching/sims/verify_joint50_unified.py'
+      - 'problems/wiesner-medial-magma-matching/sims/joint13_tangent_data.json'
+      - '.github/workflows/agent13-medial-tangent.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/wiesner-medial-magma-matching/sims/verify_joint13_tangent.py

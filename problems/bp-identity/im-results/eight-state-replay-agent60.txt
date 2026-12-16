@@ -1,0 +1,23 @@
+Exact finite replay recorded from the successful tool execution; this file is
+a transcript of the observed result, not a second run.
+
+Working directory: /workspace/scratch/ffb5ae87387c
+Command: python bp-support/check_eight_state_gap_agent60.py
+Exit status: 0
+
+PASS exact A8 commutator, all Boolean gates, fixed-point-free involution
+PASS QBF cases=2122, exact indexed gates=500486
+PASS exact-cover full permutations: cases=74, states=8978688, periods=[15, 1155, 15015]
+PASS tiled positive-count full permutations: cases=78, states=231616
+
+The exact-cover and tiled state totals enumerate every clock/payload state in
+the tested instances. The dummy registers do not need separate enumeration:
+their local functions are identities, so each clock/payload orbit is repeated
+identically for each of the 2^D dummy assignments. The theorem and fixed-point
+formulas explicitly retain that factor.
+
+These are finite diagnostics of the concrete compiler, gate-index selector,
+conjugacy-at-every-phase behavior, exact clock cover, and positive remainders.
+They are not a formal proof of the unbounded theorem. PayloadEightAgent60.lean
+was prepared separately; no Lean compilation success is claimed by this
+transcript. The root agent owns any subsequent GitHub Actions kernel replay.

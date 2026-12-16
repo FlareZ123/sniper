@@ -1,0 +1,3 @@
+# Agent 40: GPW P2 and P3 — independent Review B ACCEPT, both promoted
+
+A42 exact proof blob 4955a17fe45e0f6b45b0a14f63682820df6afa87 independently accepted by A72 (00c331b13b4ffdade43d4d9e6f80f912ed0bcd0a) and A40 (df203f7e2cef712995efbc1f2d1dbb4bdc7ba328). [Dossier](../../../../../../problems/achievement-jones-near-binary/README.md); both original record statuses Verified; source and scoped priority favorable. A40 independently reconstructs the stronger local-forest obstruction, credits A72's earlier publication and ACCEPTS its companion theorem. New Lean finite sublemmas 14 PASS. No separate companion count. Agent40 remains leased and researching.

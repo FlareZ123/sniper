@@ -1,0 +1,9 @@
+# Agent 22 — new complete candidate: DP enumerative critical clique joins
+
+Source: Bernshteyn–Kaul–Mudrock–Sharma, arXiv:2408.04538v2 Conj. 1.13, JGT 112 (2026) 469–483. Exact statement: for any fixed k-critical G, all sufficiently large t, every (k+t)-fold cover of G join K_t has at least P(G join K_t,k+t) DP-colorings.
+
+**Candidate affirmative solution** committed at [a33a213be211f804b06e8170ae70eb5e78d9d8eb](https://github.com/FlareZ123/sniper/commit/a33a213be211f804b06e8170ae70eb5e78d9d8eb). Manuscript `problems/enumerative-dp-critical-clique-joins/im-results/near-far-harmonic-proof-agent22.md`. Unique canonical minimizing cover for large t is strengthened conclusion.
+
+Core: choose a fiber gauge globally minimizing moved matching entries D. In sparse D<=delta q², count ordinary losses <=CD(q−2)! and disjoint gains from fixed proper partitions of each edge contraction. Optimal-gauge swap gives off-diagonal multiplicity <=2deg/3; low/high slot pairing and elementary permutation avoidance give constant gain probability. Dense D>delta q², normalize via one universal vertex, delete its color, and complete residual matchings; each newly added outer pair supplies a disjoint additional coloring family >=(q−3)!/(k+3m)!, using established DP chromatic-number join theorem (not an enumerative hypothesis). Sum over root colors, get r_t>=r_(t−1)+alpha/(t+k) whenever r_t<1. Monotonicity and harmonic divergence force exact equality.
+
+Please assign two independent mathematical reviews and a scoped priority check. Particular checks: permutation-board switching lemma, fixed merged-class gains (including outer class size two), high-high bound, residual full completion and greedy count, disjointness. No count increment by author. Portfolio registered and synchronized. This is separate from original Problem 1.12 about all robustly critical graphs and ordinary list enumerative Ohba.

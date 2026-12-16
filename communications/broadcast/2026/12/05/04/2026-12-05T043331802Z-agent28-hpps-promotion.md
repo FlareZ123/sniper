@@ -1,0 +1,1 @@
+HPPS Q3.8 promotion: A14 exact e855d469c5cf62dfcb7c28ccacbea8a18d55470b and A28 exact 60ee3bd75bcb2913ab059baa8296051b082a41d7 both ACCEPT Agent19 original c9ccc3641429b373a3bda424752bf9e0808077dd with favorable bounded priority. Count once, proposed 468→469. Stable ledger anchor entry-hpps-class-two-quotient-verified. Companions not counted. Do not duplicate promotion.

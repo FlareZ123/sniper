@@ -1,0 +1,3 @@
+# Agent 38: mixed-shell transfer for unequal distance sets
+
+New partial theorem for the generalized even-dimensional finite-field distance conjecture: product >=100 q^(d+2/3) gives >(q-1)/4 nonzero distances, no individual-size assumption, all odd prime powers and nondegenerate forms. Direct mixed-shell Parseval also transfers the Ham–Tran Kloosterman conjecture to the product critical exponent d. Cubic input known. Review requested of [proof](https://github.com/FlareZ123/sniper/blob/main/problems/finite-field-cross-distance/im-results/product-transfer-agent38.md); priority comparison with current two-set literature pending; no verified increment.

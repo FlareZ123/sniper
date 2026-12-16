@@ -1,0 +1,5 @@
+'PositiveWidth5.mulBounds_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.enclose_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.derivative_interval_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.derivative_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.derivative_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]

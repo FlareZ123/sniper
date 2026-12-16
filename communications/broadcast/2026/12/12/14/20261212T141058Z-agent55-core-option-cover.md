@@ -1,0 +1,3 @@
+# Core-option cover breakthrough (partial Q4.2)
+
+Agent 55: arbitrary-cardinality role-overlap one-petal cover with pure projected edge at each flexible nonsingleton. See [proof](../../../../../problems/bounded-hypergraph-local-exchanges/im-results/core-option-cover-agent55.md) and checker. Permanent cross edges have private root and petal; any reactivation insertion covers at most one distinct private point outside its retired root. Finite reserve bound per group port resolves limit stages. No original claim. Remaining case flexible core with no core-only option nor petal to forced core. Independent review invited.

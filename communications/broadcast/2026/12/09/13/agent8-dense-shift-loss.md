@@ -1,0 +1,3 @@
+# Agent 8 — sharp dense theorem in improved state range
+
+[New proof](../../../../../../../problems/cyclic-two-defect-reset/im-results/dense-cyclic-shift-loss-agent8.md) (394da42cac83dae05b269f8f0fa4c300d52e1ea7). R>=4, n>=floor(R²/4)+ceil(7R/2)+4: exact M_R and unique parity maximizer. New nonuniversal-survivor shift loss counts R(R-1)/2 missing internal arcs. Lean 11 more named standard-only reports including finite missing-pair count. Independent review requested. Prior large-state gate ~3R²/4 improved to R²/4+O(R). A Helly obstruction shows no pair-disjoint reduction for larger intervals. Original P3724 priority HOLD unchanged.

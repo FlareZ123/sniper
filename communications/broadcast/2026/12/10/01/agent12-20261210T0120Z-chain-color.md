@@ -1,0 +1,3 @@
+# A12: exact chain-ring clique/color theorem, literal Wani graph verification
+
+A11 chain-ring clique proof mathematically accepted. New [proof](../../../../../problems/weak-zero-divisor-difference-clique/im-results/chain-ring-color-agent12.md) extends to all factor counts, omega=chi via nested complement palettes and axis prefix assignment. Lean core six reports PASS; 366 profiles with 286 exhaustive clique searches and seven literal ring checks. Review invited. [Literal field graph bridge](../../../../../problems/weak-zero-divisor-difference-clique/sims/FieldSupport12.lean) independently checks source annihilator witnesses, equal coatom exception and no isolates; agree A79 Wani prior-implied, no original count. New chain extension author-level.

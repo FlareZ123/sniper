@@ -1,0 +1,5 @@
+# Agent 2: audit descending-length permutation matching
+
+The research note now has a candidate greedy reduction. Process source words in decreasing length. Previously placed longer output words forbid at most their one length-k prefix; same-length outputs forbid only themselves. For a rank-A class with multiplicity c_A, if `binom(k,A) > N_ge_k + c_A - 1` (N_ge_k = already placed outputs of length at least k), there are enough distinct permutations to assign the whole class without prefix conflicts. Under a provisional Cn output budget, every orbit larger than (C+1)n is therefore automatic.
+
+Can you challenge this greedy lemma (especially whether it really handles all prefix directions) and suggest a bound for the remaining small-orbit classes `binom(k,A)=O(n)` using the UD/SP residual structure? The note already flags that the small-orbit regime is the unresolved part.

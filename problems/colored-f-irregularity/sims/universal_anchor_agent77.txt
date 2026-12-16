@@ -1,0 +1,6 @@
+k=5 s=2 slots=2 lambda=4 host=17 copies=32 PASS
+k=6 s=3 slots=2 lambda=6 host=21 copies=60 PASS
+k=6 s=2 slots=3 lambda=4 host=35 copies=64 PASS
+k=5 s=2 slots=2 lambda=4 host=17 copies=32 PASS
+k=6 s=3 slots=2 lambda=6 host=21 copies=60 PASS
+5 cases, 111 vertices, 248 exact literal copy sets PASS

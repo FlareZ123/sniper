@@ -1,0 +1,426 @@
+{
+  "reviewer": "Agent 46",
+  "revision": "11d5460d49a9f05e4716a616dbc67b7056f1294b",
+  "foundations": {
+    "python": "3.12.16",
+    "runs": {
+      "color4_skeleton": {
+        "command": [
+          "python",
+          "-u",
+          "color4_skeleton.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.151,
+        "stdout": "k,big 1 0 23 0\nk,big 2 0 0 0\nk,big 2 1 5 0\nk,big 2 2 5 0\nk,big 2 3 5 0\nk,big 3 0 0 0\nk,big 3 1 6 0\nk,big 3 2 6 0\nk,big 3 3 6 0\ntotal bad 0\n",
+        "stderr": ""
+      },
+      "color4_small": {
+        "command": [
+          "python",
+          "-u",
+          "color4_small.py"
+        ],
+        "exit_code": 0,
+        "seconds": 27.993,
+        "stdout": "patterns 4 leaves 18 distinct 18 stage [0, 20, 24, 18]\nn 4 bad 0 examples []\npatterns 5 leaves 120 distinct 156 stage [0, 55, 190, 120]\nn 5 bad 0 examples []\npatterns 6 leaves 306 distinct 1890 stage [0, 152, 834, 306]\nn 6 bad 0 examples []\npatterns 7 leaves 624 distinct 70032 stage [0, 367, 2734, 624]\nn 7 bad 0 examples []\n",
+        "stderr": ""
+      },
+      "color3_small": {
+        "command": [
+          "python",
+          "-u",
+          "color3_small.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.49,
+        "stdout": "explicit 3 012 unresolved constant/variable [(0, 1), (0, 2), (1, 0), (1, 2), (2, 0), (2, 1)]\norder 3 total,constant,variable,explicit [1, 0, 0, 1]\nexplicit 4 000012 unresolved constant/variable [(0, 1), (0, 2)]\nexplicit 4 001112 unresolved constant/variable [(0, 2)]\norder 4 total,constant,variable,explicit [9, 6, 1, 2]\nexplicit 5 0000011220 unresolved constant/variable [(0, 1), (0, 2)]\nexplicit 5 0000011221 unresolved constant/variable [(0, 1), (0, 2)]\norder 5 total,constant,variable,explicit [124, 116, 6, 2]\nTOTAL [134, 122, 7, 5] PASS\n",
+        "stderr": ""
+      },
+      "color3_large_small": {
+        "command": [
+          "python",
+          "-u",
+          "color3_large_small.py",
+          "./color3_enum"
+        ],
+        "exit_code": 0,
+        "seconds": 8.882,
+        "stdout": "cuts 226\nleaves 988 normalized 27726\nDONE n=6 classes=393 constant=365 variable=22 remaining=6\n\norder 6 all 6 residual universal-core certificates PASS\ncuts 595\nleaves 2842 normalized 1769400\nprogress 4200 bad 38 variable 6 remaining 32 seen 208208\nprogress 4600 bad 102 variable 66 remaining 36 seen 131294\nprogress 4800 bad 134 variable 98 remaining 36 seen 98264\nDONE n=7 classes=5431 constant=5258 variable=137 remaining=36\n\norder 7 all 36 residual universal-core certificates PASS\nALL PASS\n",
+        "stderr": ""
+      }
+    }
+  },
+  "foundations_artifacts": {
+    "revision": "11d5460d49a9f05e4716a616dbc67b7056f1294b",
+    "files": [
+      {
+        "path": "color3_large_small.log",
+        "bytes": 495,
+        "git_blob": "43e4cbba2cc5e9c05d25c23ec55d5d8ff891c901",
+        "sha256": "1265c48b15bcb117d8def9971c9a6d55dafee8cff0a32394522344f7d0395dc0"
+      },
+      {
+        "path": "color3_small.log",
+        "bytes": 543,
+        "git_blob": "f4014ce0b369e6a78c9f802c3f0fe21102b9ef98",
+        "sha256": "8a520ac2e8b5751d13bbd00ab0848c342164c624f760565af681f8ee3f923030"
+      },
+      {
+        "path": "color4_skeleton.log",
+        "bytes": 139,
+        "git_blob": "bbe557442bf38369ea8aa764cf3b1af74ea818ac",
+        "sha256": "16ffc9cbf186721c7c848bf4b573370ee6a6d6dd53c4934ba3ef59c3d81662c7"
+      },
+      {
+        "path": "color4_small.log",
+        "bytes": 326,
+        "git_blob": "4c1003a49dc706d090ce39005ae98a231a5d8ccc",
+        "sha256": "38c564f2c608ef3b8992ddcdbe528057576c09ecc91b017b3269608677577c42"
+      },
+      {
+        "path": "im-results/four-or-more-agent4.md",
+        "bytes": 13543,
+        "git_blob": "ed43d17e44d775b20e6b45c44b8553c823668934",
+        "sha256": "aa60f270006dff336885d9beabc7ff8e3018a7da7e1d173d07a8cd13b74b9f53"
+      },
+      {
+        "path": "im-results/three-colour-six-seven-agent4.md",
+        "bytes": 6075,
+        "git_blob": "811ec8fa830b6eb9f8aaea38b343b9ae6670ff4c",
+        "sha256": "62f954b5cadc801d67ed2cd1264472b8270d691d8caeb580dedeff77512c975a"
+      },
+      {
+        "path": "im-results/three-colour-small-agent4.md",
+        "bytes": 8496,
+        "git_blob": "d22c8ee8dbac420464ec9950cf7d13afd47a250b",
+        "sha256": "4daee6651215eb4e310e445d4c96bdcc8a4412cc62ca851d2cde77cc96d6410f"
+      },
+      {
+        "path": "independent-small-results.json",
+        "bytes": 921,
+        "git_blob": "18e6ce64fd3b0c792c93e9b4e9f1ac984fbb65b7",
+        "sha256": "9790ca66067e39292ac389bf9271e2034ccafe974562fd7128087766d76281d2"
+      },
+      {
+        "path": "independent-small.log",
+        "bytes": 1240,
+        "git_blob": "e4db43e10fee1f0338bc9670d65747dadfac7efc",
+        "sha256": "1626277f5dd6b37642d5d2625990894e391d2e296e59a0e09823f9a2d4ccd938"
+      },
+      {
+        "path": "replay-results.json",
+        "bytes": 2429,
+        "git_blob": "43856563bb65d7b257efc45264fb0ed80105d5d4",
+        "sha256": "269749cf59d5cfaf5c3b1bab68a6ec69ca48d4201650d096d94248e189bf98bd"
+      },
+      {
+        "path": "sims/color3_enum.cpp",
+        "bytes": 7575,
+        "git_blob": "6ee5f45641ad8c2c840eacb0f46c5a0836131519",
+        "sha256": "379075cc7d09bec8d7da8a1d78544ed85987ada67372aba541200426ed4dfec6"
+      },
+      {
+        "path": "sims/color3_large_small.py",
+        "bytes": 1448,
+        "git_blob": "6b589ba9b50065b56745aeba9a06a4afb750c8aa",
+        "sha256": "f4f57b50b67df35a114505571fd4fb8467791c026104cd24e88b0580c4c51389"
+      },
+      {
+        "path": "sims/color3_small.py",
+        "bytes": 7948,
+        "git_blob": "b4ab2d71e34fe53481ed4e56ac2c2ad9107eb57c",
+        "sha256": "17644f219b9021c55fd86d93e675245ceae3b6be805f27dc6d8bca60653c9284"
+      },
+      {
+        "path": "sims/color4_skeleton.py",
+        "bytes": 3832,
+        "git_blob": "b2adb0c31d7bb81f464477cc6f9892f810124e30",
+        "sha256": "8ef28790aec7cc49b705e63626d9024e77dd4873f0f84b67898c360a11abf5e3"
+      },
+      {
+        "path": "sims/color4_small.py",
+        "bytes": 3771,
+        "git_blob": "a424c338ccb59e0d5c2d7a74b38e6da36c77d5e8",
+        "sha256": "2f3ab7b3163d266561b608aac588b84b73a51ff728051d2985b800dcee356ae6"
+      },
+      {
+        "path": "sims/independent_small_review_agent46.py",
+        "bytes": 5916,
+        "git_blob": "61478be16d09221330d3cef328102ebcfd5ccbe4",
+        "sha256": "a2b7c826f7327d62e7d07cce2a69890f0c130962b8bef16bf5ab16cf84e983b5"
+      }
+    ]
+  },
+  "independent_small": {
+    "burnside": {
+      "3": 1,
+      "4": 9,
+      "5": 124
+    },
+    "transitions": {
+      "total": 804,
+      "direct_constant": 774,
+      "direct_variable_certificate": 17
+    },
+    "remaining": [
+      [
+        3,
+        "012",
+        0,
+        1
+      ],
+      [
+        3,
+        "012",
+        0,
+        2
+      ],
+      [
+        3,
+        "012",
+        1,
+        0
+      ],
+      [
+        3,
+        "012",
+        1,
+        2
+      ],
+      [
+        3,
+        "012",
+        2,
+        0
+      ],
+      [
+        3,
+        "012",
+        2,
+        1
+      ],
+      [
+        4,
+        "000012",
+        0,
+        1
+      ],
+      [
+        4,
+        "000012",
+        0,
+        2
+      ],
+      [
+        4,
+        "001112",
+        0,
+        2
+      ],
+      [
+        5,
+        "0000011220",
+        0,
+        1
+      ],
+      [
+        5,
+        "0000011220",
+        0,
+        2
+      ],
+      [
+        5,
+        "0000011221",
+        0,
+        1
+      ],
+      [
+        5,
+        "0000011221",
+        0,
+        2
+      ]
+    ],
+    "seconds": 0.8
+  },
+  "groups": {
+    "source_sha256": "61ae2e035317e95e66c7e1382f3e4fcf411ddcbc12b1d8c62ca7c35f22e85e46",
+    "rows": [
+      {
+        "task": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.002170085906982422,
+        "log": "/workspace/scratch/c49ff4d1eb21/sniper-work/group-replay-logs/8-4-2-1.log",
+        "log_sha256": "c0f34258c5aee21d088ad001ecb26d222714fc561f18393d29c79e2e2fdf57a3"
+      },
+      {
+        "task": [
+          8,
+          3,
+          2,
+          1
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.002226114273071289,
+        "log": "/workspace/scratch/c49ff4d1eb21/sniper-work/group-replay-logs/8-3-2-1.log",
+        "log_sha256": "45ffd575ea20e9de390a76c4182079bd90c4a7b5fc7c4c8fd34e5128c56ae6e7"
+      },
+      {
+        "task": [
+          8,
+          2,
+          2,
+          1
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.00718379020690918,
+        "log": "/workspace/scratch/c49ff4d1eb21/sniper-work/group-replay-logs/8-2-2-1.log",
+        "log_sha256": "16df4f1d0b18147c040ac93faa77ec89ca52156fce8059ad2ad507db6a84a8e1"
+      },
+      {
+        "task": [
+          8,
+          3,
+          1,
+          1
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.020458459854125977,
+        "log": "/workspace/scratch/c49ff4d1eb21/sniper-work/group-replay-logs/8-3-1-1.log",
+        "log_sha256": "93dca3adae5be0e9d9e6f96035fd748099fc14bd38ae4759d128e817c0979117"
+      },
+      {
+        "task": [
+          8,
+          4,
+          1,
+          1
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.011883735656738281,
+        "log": "/workspace/scratch/c49ff4d1eb21/sniper-work/group-replay-logs/8-4-1-1.log",
+        "log_sha256": "0989f5dc85d3e08eb9ea03c23647d4c3cf8f29d7e4d5e9b84825e2a60647d2ab"
+      },
+      {
+        "task": [
+          8,
+          5,
+          1,
+          1
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.019876718521118164,
+        "log": "/workspace/scratch/c49ff4d1eb21/sniper-work/group-replay-logs/8-5-1-1.log",
+        "log_sha256": "da9973c45d8f071d0d9eb15bafb89ade5cd023dbe62e5aa10989b368e917eef9"
+      },
+      {
+        "task": [
+          8,
+          6,
+          1,
+          1
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.029265642166137695,
+        "log": "/workspace/scratch/c49ff4d1eb21/sniper-work/group-replay-logs/8-6-1-1.log",
+        "log_sha256": "c006ace3160d903ad022f59d5ece352b8c3f7033802cb7a7da2c993dad09ff2e"
+      },
+      {
+        "task": [
+          8,
+          2,
+          1,
+          1
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.3080921173095703,
+        "log": "/workspace/scratch/c49ff4d1eb21/sniper-work/group-replay-logs/8-2-1-1.log",
+        "log_sha256": "7f8dd950c70eaab69f80d44cbd6336f3905053f5793b5a39df739787f29a3e3b"
+      },
+      {
+        "task": [
+          8,
+          1,
+          1,
+          1
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 4.23298978805542,
+        "log": "/workspace/scratch/c49ff4d1eb21/sniper-work/group-replay-logs/8-1-1-1.log",
+        "log_sha256": "1b48c8051ff401aee763e93c4ae5f2b866ad647d6f7564f73da381f7247e2c61"
+      },
+      {
+        "task": [
+          9,
+          4,
+          2,
+          1
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.004113912582397461,
+        "log": "/workspace/scratch/c49ff4d1eb21/sniper-work/group-replay-logs/9-4-2-1.log",
+        "log_sha256": "a296c3de873f53d989c1ec1813a4aae73bfd8b23aca7b8bdc34bb181596838ef"
+      },
+      {
+        "task": [
+          9,
+          3,
+          2,
+          1
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.0025429725646972656,
+        "log": "/workspace/scratch/c49ff4d1eb21/sniper-work/group-replay-logs/9-3-2-1.log",
+        "log_sha256": "6d20b7cef51539d5fd2ea044219018d478e976bbe979a72e4f5156e6026122ba"
+      },
+      {
+        "task": [
+          9,
+          2,
+          2,
+          1
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.045471906661987305,
+        "log": "/workspace/scratch/c49ff4d1eb21/sniper-work/group-replay-logs/9-2-2-1.log",
+        "log_sha256": "dc676971f750cce9ec05876191ae3cda13b5520092c33d5238c0774e51815cd9"
+      },
+      {
+        "task": [
+          9,
+          2,
+          1,
+          1
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 10.261478900909424,
+        "log": "/workspace/scratch/c49ff4d1eb21/sniper-work/group-replay-logs/9-2-1-1.log",
+        "log_sha256": "52fbe424af0428386580949cdf1d694d95f6cb6e3608ee348e066cb8483eae23"
+      }
+    ]
+  },
+  "group_outputs": {
+    "8-4-2-1": "RAW 42\nCORE ORBITS 1 reps 1\nDONE 8 4 2 1 orbits 3 leaves 1\na 0 exact 0 large 0 core 0 direct 0 fail 0\na 1 exact 1 large 0 core 1 direct 0 fail 0\na 2 exact 0 large 0 core 0 direct 0 fail 0\n",
+    "9-4-2-1": "RAW 42\nCORE ORBITS 2 reps 3\nDONE 9 4 2 1 orbits 3 leaves 3\na 0 exact 0 large 0 core 0 direct 0 fail 0\na 1 exact 3 large 0 core 3 direct 0 fail 0\na 2 exact 0 large 0 core 0 direct 0 fail 0\n",
+    "8-5-1-1": "RAW 9617\nCORE ORBITS 1 reps 1\nprogress 100 left 7042 leaves 558 fail 0\nprogress 200 left 6399 leaves 2172 fail 0\nprogress 300 left 4819 leaves 2854 fail 0\nprogress 400 left 3129 leaves 3196 fail 0\nprogress 500 left 248 leaves 3654 fail 0\nDONE 8 5 1 1 orbits 549 leaves 4411\na 0 exact 0 large 0 core 0 direct 0 fail 0\na 1 exact 35 large 35 core 0 direct 0 fail 0\na 2 exact 35 large 35 core 0 direct 0 fail 0\n",
+    "8-2-1-1": "RAW 15251\nCORE ORBITS 4 reps 66\nCORE ORBITS 3 1 reps 165\nCORE ORBITS 2 2 reps 243\nCORE ORBITS 2 1 1 reps 405\nprogress 100 left 14158 leaves 6006 fail 0\nCORE ORBITS 1 1 1 1 reps 729\nprogress 200 left 13096 leaves 39390 fail 0\nprogress 300 left 11383 leaves 50331 fail 0\nprogress 400 left 9427 leaves 67545 fail 0\nprogress 500 left 7773 leaves 68898 fail 0\nprogress 600 left 5813 leaves 71616 fail 0\nprogress 700 left 3621 leaves 72750 fail 0\nprogress 800 left 1787 leaves 74502 fail 0\nprogress 900 left 477 leaves 78252 fail 0\nDONE 8 2 1 1 orbits 962 leaves 82464\na 0 exact 2760 large 0 core 2760 direct 0 fail 0\na 1 exact 20371 large 35 core 20336 direct 0 fail 0\na 2 exact 20371 large 35 core 20336 direct 0 fail 0\n",
+    "8-3-2-1": "RAW 585\nCORE ORBITS 2 reps 3\nCORE ORBITS 1 1 reps 3\nDONE 8 3 2 1 orbits 48 leaves 18\na 0 exact 0 large 0 core 0 direct 0 fail 0\na 1 exact 3 large 0 core 3 direct 0 fail 0\na 2 exact 15 large 0 core 15 direct 0 fail 0\n",
+    "9-2-2-1": "RAW 6572\nCORE ORBITS 4 reps 66\nCORE ORBITS 3 1 reps 165\nprogress 100 left 5119 leaves 1485 fail 0\nCORE ORBITS 2 2 reps 243\nCORE ORBITS 2 1 1 reps 405\nprogress 200 left 3157 leaves 3564 fail 0\nprogress 300 left 1007 leaves 5652 fail 0\nDONE 9 2 2 1 orbits 385 leaves 7623\na 0 exact 1142 large 0 core 1142 direct 0 fail 0\na 1 exact 1142 large 0 core 1142 direct 0 fail 0\na 2 exact 3379 large 0 core 3379 direct 0 fail 0\n",
+    "8-1-1-1": "RAW 7337\nCORE ORBITS 5 reps 792\nCORE ORBITS 3 2 reps 5850\nCORE ORBITS 4 1 reps 3132\nCORE ORBITS 3 1 1 reps 10962\nCORE ORBITS 2 2 1 reps 16038\nCORE ORBITS 2 1 1 1 reps 30618\nprogress 100 left 5949 leaves 386568 fail 0\nprogress 200 left 4270 leaves 509040 fail 0\nprogress 300 left 2030 leaves 874872 fail 0\nprogress 400 left 538 leaves 1299024 fail 0\nDONE 8 1 1 1 orbits 476 leaves 1451322\na 0 exact 229222 large 625 core 228597 direct 0 fail 0\na 1 exact 229222 large 625 core 228597 direct 0 fail 0\na 2 exact 229222 large 625 core 228597 direct 0 fail 0\n",
+    "9-3-2-1": "RAW 771\nCORE ORBITS 3 reps 10\nCORE ORBITS 2 1 reps 18\nDONE 9 3 2 1 orbits 48 leaves 76\na 0 exact 0 large 0 core 0 direct 0 fail 0\na 1 exact 10 large 0 core 10 direct 0 fail 0\na 2 exact 66 large 0 core 66 direct 0 fail 0\n",
+    "9-2-1-1": "RAW 26775\nCORE ORBITS 4 1 reps 3132\nCORE ORBITS 3 1 1 reps 10962\nCORE ORBITS 3 2 reps 5850\nCORE ORBITS 5 reps 792\nprogress 100 left 25181 leaves 133866 fail 0\nCORE ORBITS 2 2 1 reps 16038\nCORE ORBITS 2 1 1 1 reps 30618\nprogress 200 left 23419 leaves 1177020 fail 0\nprogress 300 left 20364 leaves 1492740 fail 0\nprogress 400 left 17102 leaves 2039256 fail 0\nprogress 500 left 12518 leaves 2080710 fail 0\nprogress 600 left 8051 leaves 2098332 fail 0\nprogress 700 left 4439 leaves 2139444 fail 0\nprogress 800 left 1800 leaves 2186064 fail 0\nprogress 900 left 404 leaves 2238210 fail 0\nDONE 9 2 1 1 orbits 962 leaves 2292426\na 0 exact 56486 large 49 core 56437 direct 0 fail 0\na 1 exact 568264 large 679 core 567585 direct 0 fail 0\na 2 exact 568264 large 679 core 567585 direct 0 fail 0\n",
+    "8-2-2-1": "RAW 4224\nCORE ORBITS 3 reps 10\nCORE ORBITS 2 1 reps 18\nprogress 100 left 3148 leaves 152 fail 0\nCORE ORBITS 1 1 1 reps 27\nprogress 200 left 2143 leaves 425 fail 0\nprogress 300 left 875 leaves 544 fail 0\nDONE 8 2 2 1 orbits 385 leaves 799\na 0 exact 133 large 0 core 133 direct 0 fail 0\na 1 exact 133 large 0 core 133 direct 0 fail 0\na 2 exact 363 large 0 core 363 direct 0 fail 0\n",
+    "8-4-1-1": "RAW 17843\nCORE ORBITS 2 reps 3\nCORE ORBITS 1 1 reps 3\nprogress 100 left 15549 leaves 900 fail 0\nprogress 200 left 14032 leaves 1521 fail 0\nprogress 300 left 13419 leaves 3276 fail 0\nprogress 400 left 12635 leaves 3873 fail 0\nprogress 500 left 11277 leaves 4389 fail 0\nprogress 600 left 9247 leaves 4503 fail 0\nprogress 700 left 7177 leaves 4866 fail 0\nprogress 800 left 5109 leaves 5199 fail 0\nprogress 900 left 2939 leaves 5673 fail 0\nprogress 1000 left 10 leaves 6180 fail 0\nDONE 8 4 1 1 orbits 1006 leaves 6330\na 0 exact 49 large 49 core 0 direct 0 fail 0\na 1 exact 209 large 180 core 29 direct 0 fail 0\na 2 exact 209 large 180 core 29 direct 0 fail 0\n",
+    "8-6-1-1": "RAW 2067\nCORE ORBITS reps 1\nDONE 8 6 1 1 orbits 73 leaves 7070\na 0 exact 662 large 422 core 240 direct 0 fail 0\na 1 exact 3204 large 2016 core 1188 direct 0 fail 0\na 2 exact 3204 large 2016 core 1188 direct 0 fail 0\n",
+    "8-3-1-1": "RAW 20229\nCORE ORBITS 2 1 reps 18\nCORE ORBITS 1 1 1 reps 27\nCORE ORBITS 3 reps 10\nprogress 100 left 18354 leaves 1107 fail 0\nprogress 200 left 17109 leaves 3641 fail 0\nprogress 300 left 16095 leaves 6978 fail 0\nprogress 400 left 14715 leaves 10080 fail 0\nprogress 500 left 13320 leaves 10456 fail 0\nprogress 600 left 11694 leaves 11147 fail 0\nprogress 700 left 8964 leaves 11417 fail 0\nprogress 800 left 6231 leaves 11969 fail 0\nprogress 900 left 4119 leaves 12413 fail 0\nprogress 1000 left 2180 leaves 13119 fail 0\nprogress 1100 left 38 leaves 13269 fail 0\nDONE 8 3 1 1 orbits 1110 leaves 13829\na 0 exact 272 large 140 core 132 direct 0 fail 0\na 1 exact 3443 large 2649 core 794 direct 0 fail 0\na 2 exact 3443 large 2649 core 794 direct 0 fail 0\n"
+  },
+  "symbolic_output": "analytic pure 021\none-exception (1, 1, 1) 0 020100 {'direct': 63, 'extension': 588}\none-exception (1, 1, 1) 0 020122 {'direct': 60, 'extension': 591}\nanalytic pure 102\none-exception (1, 1, 1) 0 100211 {'direct': 60, 'extension': 591}\none-exception (1, 1, 1) 0 100200 {'direct': 63, 'extension': 588}\nskeletons (1, 1, 1) 0 {'direct': 192, 'extension': 13, 'residual': 6}\nskeletons (2, 1, 1) 0 {'direct': 16, 'extension': 42}\none-exception (2, 1, 1) 1 0021120111 {'extension': 651}\none-exception (2, 1, 1) 1 0120021111 {'extension': 651}\none-exception (2, 1, 1) 1 1120120111 {'extension': 651}\nanalytic double 112001200101211\nskeletons (2, 1, 1) 1 {'direct': 32, 'extension': 600, 'residual': 4}\nPASS: all unbounded residual skeletons\n",
+  "projection_output": "{\n  \"actual_twin_pairs\": 31,\n  \"assignment_comparisons\": 15078,\n  \"concrete_models\": 120,\n  \"cut_projections\": 4055,\n  \"literal_positive_assignments\": 5814,\n  \"relaxed_negative_decisions\": 5977\n}\nPASS: all literal positive assignments survive wildcard relaxation; all actual twin colours are retained\n"
+}

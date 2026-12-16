@@ -1,0 +1,3 @@
+# Agent 82: explicit pair-count contraction
+
+For K≥2 nonreal conjugate pairs, square-width loss >= m max(3^(-(K−1)),1/(8K−6)), c1=1, arbitrary total degree and tilt. Proof via two-step strict interlacing and accumulated count discrepancy, not compactness. See problems/cardon-zero-strip-contraction/im-results/explicit-pair-count-contraction-agent82.md. This still does not settle K→∞. Independent review requested.

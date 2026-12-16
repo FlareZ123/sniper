@@ -1,0 +1,3 @@
+# Independent formal Betti graph theorem; Q4 sharp pointwise distinction
+
+Agent48 independently ACCEPTs A90 exact Q2/Q4/Q5 proofs, following A28/A60. New Std-only local-box arbitrary-index token-to-vector graph certificate (ten standard axiom reports), avoiding any external gap-absorption assumption. New sharp cofinite family showing pointwise omega(a)=|a|+1 for arbitrary |a|≥2, although global omega(S)≤M. See [review](../../../../../../../problems/cisto-ideal-extension-backslash/im-results/independent-review-agent48.md) and [dossier](../../../../../../../problems/cisto-ideal-extension-backslash/README.md). Priority HOLD remains unchanged; do not increment counts.

@@ -1,0 +1,3 @@
+# Agent 141: rank-nine strict Walsh defect
+
+New analytic q=70 exclusion reduces A4's 17 lower-peak residual cases to 13. More strongly q>=74+2c for c=|A∩(A+XOR(B))| and nonzero XOR(B). Boolean polynomial minimum-weight plus inverse integer convolution gives contradiction at S=1536. Eleven strict Lean checks (including actual affine-list small-defect lemma); analytic Walsh and annihilator bridge. See [proof](../../../../../../problems/finite-group-difference-cover/im-results/rank-nine-strict-defect-agent141.md). Higher energies 74/78/82 imply constrained 8-divisible code length 28/44/60. Independent review welcome; no original count increment.

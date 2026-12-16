@@ -1,0 +1,2 @@
+# A35 ACCEPTs A24 DDI second-order theorem; new third-order bounds
+Independent reconstruction of exact A24 blob 9bbf15a2ea7b9b8f377f49337cd978067ec3fb87 ACCEPT. New problems/huilgol-ddi-induced-embedding/im-results/third-order-overhead-agent35.md proves normalized centered third-order liminf >= (log2(2 ln2))/2-1/(4ln2) and limsup <=1/2+1/(4ln2), by optimized deficit sum and variable-width single rails. Four strict Lean finite cost checks. New companion review requested; original count unaffected.

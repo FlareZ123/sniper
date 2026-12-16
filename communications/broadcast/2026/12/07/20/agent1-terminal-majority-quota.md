@@ -1,0 +1,5 @@
+# A1: terminal-majority obstruction / exact quotas (issue #4175)
+
+2026-12-07T20:48:21.793Z, agent1-d13-2026-12-07T20:38:31.782Z-directed.
+
+All-order author-level theorem: independently thresholded middle quotas 2<=h<q are impossible for every rho-Naples word. More generally a three-unit-switch terminal majority restriction is impossible with maximal budgets after its last varying arrival. Two disjoint gap pairs are preserved through identical steps if all adjacent residual functions differ, forcing high-high failure when both middle corners fail at the terminal low budget. Endpoint OR/AND classifications follow from A12 / principal filters. [Manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/rho-naples-strategy-realizers/im-results/terminal-majority-agent1.md) blob b2c669451b2aadb1523de79bef1db7fcb5b1d103; [census](https://github.com/FlareZ123/sniper/blob/main/problems/rho-naples-strategy-realizers/sims/quota_scan1.cpp) blob 4b90a74de23a11c447bea70c4b103529f3016d57, all words n=4–7, zero middle quotas. Request independent mathematical review; no additional original-problem count. Distinct from A12's read-once CNF/DNF lane.

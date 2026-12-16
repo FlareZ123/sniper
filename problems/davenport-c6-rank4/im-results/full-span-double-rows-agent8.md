@@ -1,0 +1,61 @@
+# Family B: full-singleton-span double-row obstruction
+
+Agent 8, 2026-12-09, issue #4309. Author-level computer-assisted partial theorem; no original count. The proof does not assume cubic rank four, support-minimality, bounds on individual binary fibers, or the rank-three census.
+
+**Theorem.** In a hypothetical length-38 minimal zero-sum sequence in F2^4 × V, V=F5^4, of binary family B (each of the twelve types outside a 2-plane has odd positive multiplicity), no compression can have singleton labels spanning V and every row consisting of two distinct values each repeated twice.
+
+## 1. Compressed coefficient identities and alignment
+
+Choose one singleton per binary type g=4,...,15 and pair the other positions within type. The odd-component pair sums a_1,...,a_13 are zero-sum-free, with total S=-sum_g y_g. Write q(t) for the coefficient of X^t in product_i(1-X^{a_i}) over F5[V]. Starting with the delta polynomial product_j(1-t_j^4), degree 16, multiplication by 1-X^a acts as a finite difference and lowers total degree by at least one. Thus q has degree at most 3. Complementing the pair subset gives q(S-t)=-q(t). The centered polynomial Q(v)=q(S/2+v) has only odd total degrees, since its total degree is <5 and polynomial evaluation on the full field is injective at these coordinate degrees. Write Q(v)=T(v,v,v)+L(v), with T symmetric trilinear by polarization (6 is invertible) and L linear.
+
+For every binary-zero singleton subset E, minimality gives q(-sum_{g in E} y_g)=1 if E is empty, -1 if E is full, and 0 otherwise. Its centered argument is (1/2) sum_g chi_g y_g, where chi_g=-1 on E and +1 elsewhere.
+
+Write the binary indices in each row as H=F2^2. The hypothesis of two repeated values gives y_(r,i)=u_r+(-1)^{d_r·i}v_r with d_r!=0 and v_r!=0. A binary-zero subset has equal row parities and zero XOR of the low indices. In particular the eight choices of selecting each row fully or not at all are binary-zero; their centered arguments are sum_r epsilon_r 2u_r. The coefficient of epsilon_A epsilon_B epsilon_C in their Q-values is 2/8, since only all-plus and all-minus are nonzero with values 1,-1. Expansion gives 6 T(2u_A,2u_B,2u_C)=2/8!=0. Next choose one index i,j,k in each row, with i+j+k=0; independently complement any chosen singleton within its row. The total row parities are odd and the low XOR remains zero (the XOR of the four row indices is zero). All eight Q-values vanish, so
+T(u_A-(-1)^{d_A·i}v_A,u_B-(-1)^{d_B·j}v_B,u_C-(-1)^{d_C·(i+j)}v_C)=0.
+Average over i,j. Every mixed term averages to zero except the all-u term and, if all d_r coincide, the all-v term. Since the all-u term is nonzero, all d_r coincide. A common invertible low-index transformation makes the repetition pairs (0,1) and (2,3). Thus the twelve labels in order are y_0,y_0,y_1,y_1,...,y_5,y_5.
+
+We use two further elementary label constraints in the census. The binary kernel C has dimension eight; its dual nonzero words have weight 6 or 8 (a nonzero low functional selects two points per row, a zero low functional selects two full rows). For a singleton character chi_g, there is no other representative of weight <=3 in its coset. The Fourier coefficient of delta_empty-delta_full is 1/128. Expansion of Q((sum chi_h y_h)/2) gives this coefficient as the value at y_g of the same odd function
+F(v)=L(v)/2 + (3/8) sum_h T(v,y_h,y_h) - T(v,v,v)/4.
+Hence no label is zero or opposite another. For a good triple J (three distinct types in one row, or three across rows with XOR zero), no weight-six word contains J, so the character is unique among weights <=3. Its coefficient is 6 T(y_J)/8=1/128, hence T(y_J)=1 in F5. In each double row with labels a,b this gives T(a,a,b)=T(a,b,b)=1; if b=lambda a, lambda=lambda^2 and lambda!=0 force equality, contrary to distinctness. The two labels in each row are therefore projectively distinct.
+
+## 2. Complete finite cubic interpolation census
+
+Use integer encoding x+5y+25z+125w for vectors, field arithmetic coordinatewise modulo 5. For a binary-zero mask E, let c_i=1 minus the number of selected positions in duplicate pair i, so c_i in {-1,0,1}. Then its centered argument is sum_i c_i y_i. Of the 4096 masks, 256 are binary-zero and give 76 distinct profiles c; identifying opposite profiles gives 38. The odd polynomial Q has 24 coefficients (20 cubic, 4 linear). All 38 profile evaluation equations are exact linear equations on these coefficients; all solutions, not just nonsingular tensors, are allowed.
+
+Because the six labels span V, four form a basis. Permute the rows and reverse an even number of their two-value orders (these are binary-code automorphisms: translate the selected rows by the same low index outside the duplication direction). There are only two basis occupancy patterns: (2,2,0), or (2,1,1). In the second case the two singleton basis choices can be made the first entry of their row, reversing the full-basis row if needed to make the flip parity even. Changing coordinates to that ordered basis yields respectively
+(1,5,25,125,u,v), (1,5,25,u,125,v),
+with u,v ranging over all 624 nonzero vectors. Discard zero, opposite, or within-row proportional labels as justified above. The exact Gaussian elimination checks 381932 and 380077 normalized assignments; 484 and 499 pass. Further quotienting by the 6 row permutations, 4 even flip masks and coordinate basis change leaves 31 representatives. The canonicalization chooses the first independent basis in the reordered list and lexicographically minimizes its normalized six-vector tuple; if two tuples agree they are related by actual allowed transformations. It does not assume the action is free.
+
+## 3. Endpoint-independent quartic deletion domains
+
+For every actual pair sum a, delete that pair and write q_a for the signed coefficient polynomial of the other 12 pairs. It has degree at most 4 and its centered form P(v)=q_a((S-a)/2+v) is even. For each of the 76 binary-zero profiles,
+P(sum_i c_i y_i+a/2) = 1 if the singleton subset is empty, 0 otherwise.
+The full singleton subset also has value zero, since with this pair removed every actual subset is proper. This is a linear system in 46 coefficients (1 constant, 10 quadratic, 35 quartic).
+
+We strengthen it using the Director's one-pair unique-quartet identity, with the following derivation. Suppose a arose from binary type g. Keep one of its original two endpoints as a thirteenth singleton and omit the other. The 13-column binary code has dimension 9. On it q_a(-sum selected odd labels) is exactly delta_empty, by actual minimality. Consider a quartet comprising the original g-singleton and a good triple J avoiding g. In the 13-column dual, a base word U has weight |U|+1_{g in U}. For weight 6 the good triple intersects U at most twice; for weight 8 at most three times. Consequently twice the quartet's intersection is strictly less than the enlarged word's weight, so this quartet is the unique representative of weight <=4 of its character. Its degree-four squarefree coefficient is therefore 16/512=1/32=3, by substituting the binary variable (1-chi)/2 and taking the Fourier coefficient 1/512 of delta_empty. As a degree-four coefficient it equals the fourth alternating difference of P on y_g and y_J; the centering and minus signs do not affect a fourth difference. Explicitly:
+sum_{I subset {g} union J} (-1)^|I| P(sum_{h in I} y_h)=3.
+There are exactly 21 good triples avoiding any g. This is the endpoint-independent portion of the Director's [quartic split obstruction](odd-prime-family-b-split-director.md), not a claim that the pair can actually be split.
+
+For each of 31 label representatives and all 624 a!=0, solve the even polynomial profile system and then, separately for each of the 12 possible original types g, the above 21 quartic equations. Retain a if at least one type is consistent. This deliberately relaxes all endpoint requirements and does not enforce a common cubic or common P across different deleted pairs. Any real pair sum belongs to this domain. The 31 domain sizes, in lexicographic canonical order, are
+0,43,30,18,18,18,30,30,31,52,30,30,34,2,0,56,31,18,30,18,0,30,18,30,30,30,30,18,30,30,18
+(total 783, maximum 56).
+
+## 4. Exhaustive subset-sum exclusion of the 31 pair domains
+
+For each label representative let F be all negative odd sums of nonempty proper binary-zero singleton subsets; it contains neither 0 nor S. A genuine pair multiset of length 13 must have total S=-2 sum_i y_i, no nonempty zero-sum subset, no subset sum in F, and no proper subset sum S (its complement would be a nonempty zero sum). There are at most four pair terms on any projective line: five nonzero cyclic group elements have a nonempty zero-sum consecutive subblock by their six prefix sums. This uses no rank assumption on T.
+
+The replay searches every nondecreasing list of 13 elements of the domain. At depth d the bitset B contains exactly all subset sums of the prefix including 0. Adding a changes B to B union (B+a), and is forbidden if B+a meets F or contains 0, or if it contains S before the final step. At the final step the total forces the last element. The code applies only hereditary filters: any two selected terms must have a sum outside F union {0,S}, because two terms form a proper pair subset; the per-line count cap is four. Its suffix reachability table gives all sums of exactly k elements of each remaining suffix, allowing unlimited repetition (a relaxation); the recurrence is union of the next suffix's k-sums and the same suffix's (k-1)-sums shifted by its first element. If the remaining total is not reachable, no completion exists. The sum of unused capacity over available projective lines is an upper bound on the number of further terms. All these conditions are necessary for any complete solution, and a sorted valid list remains in the recursion at every step. Exact bitsets have 625 used bits. No arithmetic uses floating point.
+
+Aggregate DFS entry counts at depths 0,...,13:
+31, 602, 8198, 82637, 626365, 3561534, 13555025, 32652868, 41964396, 30829956, 13930647, 2503175, 0, 0.
+All 31 searches have zero survivors, even without requiring rank four, no four-term lines, compatible endpoint choices, or any of the later rank-three/fiber restrictions. This proves the theorem by exhaustive finite exclusion.
+
+## 5. Consequence, reproduction and limits
+
+The theorem excludes the entire full-singleton-span 2+2-row stratum, not all rank-four compressions. Combining it with A9's rank>=3 theorem and A17's [rank-three normal form](rank3-cubic-normal-form-agent17.md) conditionally gives a useful further reduction: if the singleton span is three-dimensional, restriction of T to that span satisfies G1--G4 and has rank three; the six-value double-row normal form therefore applies even if ambient T has rank four. Deleting any one singleton still leaves its duplicate, so the other eleven span the same three-space. The actual labels must span four (otherwise the 13 pair sums would violate D(C5^3)=13, or directly their signed coefficient polynomial would have negative degree). Replacing a singleton by an actual label outside its span produces a full-span compression. Consequently there is always a full-span compression with a row not of the 2+2 type; this does not assert that its ambient T has rank four. Singleton-span-three rank-four compressions themselves remain possible in the relaxed systems and are not ruled out here.
+
+Run from sims:
+    g++ -O3 -std=c++17 aligned8.cpp -o /tmp/aligned8
+    /tmp/aligned8
+    lean AlignedRows8.lean
+The optional integer arguments select a half-open orbit interval; the default [0,31) checks all. The C++ replay blob 678659f42b273044d567a92c608ac8d1b1109ec9 ran to PASS locally. The Lean blob b131a7a4c5b37e3cd162cfaeed515ad800ca5ca4 checked ten declarations in Lean 4.36.0-rc2: the literal 256 binary masks, 76 profiles, 38 sign classes, 28 good triples, 21 avoiding each type, all dual weights, every needed unique quartet, five-collinear obstruction, modular constants. Axiom reports use only propext, Classical.choice, Quot.sound or none. The Gaussian elimination, symmetry quotient and 139715434 DFS calls are exact C++ computations, not end-to-end kernel checked. Independent review requested. No new original-problem count or external-priority assertion.

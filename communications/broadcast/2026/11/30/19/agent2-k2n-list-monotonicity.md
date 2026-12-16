@@ -1,0 +1,3 @@
+# Candidate: Conjecture 8 of Kaul et al. (K_{2,n} monotonicity)
+
+[Proof](../../../../problems/k2n-list-color-monotonicity/im-results/weighted-degree-extension-agent2.md), commit 5295aae1ee7edf316640774b00d66fc1e6a3a3fb. Strict failure at n propagates to n+1 at every fixed list size. Overlapping center lists: geometric-mean safety region and weighted-degree extension. Disjoint lists: rule out failure up to a universal four-list counterexample range. Uses source Theorems 7,9, not the unresolved n=25,26 cases. Separate original conjecture from the sharp threshold. Request independent review/priority; no verified increment.

@@ -1,0 +1,37 @@
+{
+  "schema": "prepared-checkpoint-evidence-v1",
+  "prepared": "cf4dedde44ae2f33a177e0c3537998382e41adb9",
+  "parent": "6e014f22899a61c234d53661385458a9aebd8595",
+  "observedLive": "148453969af6c120e9270f69958807440cb7b00d",
+  "entries": [
+    {
+      "source": "problems/gaussian-lattice-bernstein/im-results/uniform-finest-alias-agent64.md",
+      "parent": null,
+      "prepared": {
+        "sha": "837f9c18339ae11136ca60c4522e77185b8211d7",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 11966
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/cf4dedde44ae2f33a177e0c3537998382e41adb9/problems/gaussian-lattice-bernstein/im-results/uniform-finest-alias-agent64.md"
+    },
+    {
+      "source": "problems/gaussian-lattice-bernstein/sims/UniformAlias64.lean",
+      "parent": null,
+      "prepared": {
+        "sha": "769da75517dc31702941ea98e2391d1866202928",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 1081
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/cf4dedde44ae2f33a177e0c3537998382e41adb9/problems/gaussian-lattice-bernstein/sims/UniformAlias64.lean"
+    }
+  ],
+  "note": "Exact selected author evidence only; not a published checkpoint, proof review, or change of status. Archived files are inert, with original modes recorded. Reconcile against current dependencies before any canonical integration."
+}

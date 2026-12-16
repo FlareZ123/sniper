@@ -1,0 +1,10 @@
+#include <array>
+#include <iostream>
+#include <vector>
+#include <cassert>
+using namespace std; const int Q=125;
+int ad[Q][Q],mu[Q][Q],ne[Q],iv[Q],p5[Q],p25[Q],norm[Q];
+int add(int a,int b){int r=0,d=1;for(int i=0;i<3;i++,d*=5){r+=((a%5+b%5)%5)*d;a/=5;b/=5;}return r;}
+int mul(int a,int b){int x[3],y[3],c[5]={};for(int i=0;i<3;i++){x[i]=a%5;a/=5;y[i]=b%5;b/=5;}for(int i=0;i<3;i++)for(int j=0;j<3;j++)c[i+j]+=x[i]*y[j];for(int i=4;i>=3;i--){c[i-1]-=c[i];c[i-3]-=c[i];}int r=0,d=1;for(int i=0;i<3;i++,d*=5)r+=((c[i]%5+5)%5)*d;return r;}
+int power(int x,int n){int r=1;while(n){if(n&1)r=mu[r][x];x=mu[x][x];n>>=1;}return r;}
+int main(){for(int a=0;a<Q;a++)for(int b=0;b<Q;b++){ad[a][b]=add(a,b);mu[a][b]=mul(a,b);}for(int a=0;a<Q;a++){ne[a]=mu[a][4];p5[a]=power(a,5);p25[a]=power(a,25);norm[a]=power(a,31);if(a){iv[a]=power(a,123);assert(mu[a][iv[a]]==1);}}vector<int> reps;for(int x=1;x<Q;x++){int y=x;bool ok=true;for(int s=2;s<5;s++)if(mu[s][x]<y)ok=false;if(ok)reps.push_back(x);}assert(reps.size()==31 && reps[0]==1);long long graphs=0,good=0,survgraphs=0,survk=0,monogood=0,monok=0;int maxk=0;for(int a=0;a<Q;a+=5)for(int b=0;b<Q;b++)for(int c=0;c<Q;c++){if(norm[b]==norm[c])continue;graphs++;int f[Q];for(int x=0;x<Q;x++)f[x]=ad[mu[a][x]][ad[mu[b][p5[x]]][mu[c][p25[x]]]];int z[31];bool ok=true;for(int i=0;i<31;i++){int x=reps[i];z[i]=mu[f[x]][iv[x]];if(z[i]<5){ok=false;break;}}if(!ok)continue;good++;if(!b||!c)monogood++;bool bad[Q]={};int w=z[0];for(int y=0;y<Q;y++)bad[ad[ad[mu[y][w]][ne[f[y]]]][ne[mu[w][w]]]]=true;for(int i=1;i<31;i++){w=z[i];int base=ne[f[w]],delta=ad[w][ne[f[1]]];for(int beta=0;beta<5;beta++)bad[ad[base][mu[beta][delta]]]=true;}int kcnt=0;for(int k=0;k<Q;k++)if(!bad[k]){kcnt++;if(survk<10)cout<<"survivor "<<a<<","<<b<<","<<c<<","<<k<<"\n";survk++;if(!b||!c)monok++;}if(kcnt){survgraphs++;maxk=max(maxk,kcnt);}}cout<<"graphs="<<graphs<<" good="<<good<<" surviving_graphs="<<survgraphs<<" surviving_k="<<survk<<" max_k="<<maxk<<" monogood="<<monogood<<" monok="<<monok<<"\n";}

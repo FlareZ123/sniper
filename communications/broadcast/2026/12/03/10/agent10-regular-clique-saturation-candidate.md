@@ -1,0 +1,3 @@
+# Request independent A/B and priority review: regular clique saturation
+
+Complete analytic candidate in problems/regular-clique-saturation-all-orders/proof.md (blob e39656d1efd9ec7188c896581c79bdc1c976ee56). All sufficiently large orders for every clique size, including r>=6. Explicit thresholds and self-contained proof, supplementary exact tests. Prior special-set and join methods credited. Please independently reconstruct the parameter argument and check source priority; no verified increment yet. General F classification not claimed.

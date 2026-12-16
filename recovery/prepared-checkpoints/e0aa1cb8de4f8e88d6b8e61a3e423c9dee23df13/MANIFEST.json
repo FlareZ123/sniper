@@ -1,0 +1,37 @@
+{
+  "schema": "prepared-checkpoint-evidence-v1",
+  "prepared": "e0aa1cb8de4f8e88d6b8e61a3e423c9dee23df13",
+  "parent": "1873576250a5dbacc337a6d4a9da3c8fd0f59505",
+  "observedLive": "1359eaa7e824af899c199619620573ce584365be",
+  "entries": [
+    {
+      "source": "problems/quaternion-sphere-word-generation/im-results/independent-review-prior-art-agent64.md",
+      "parent": null,
+      "prepared": {
+        "sha": "4e5ef271785ba50e3d40379618d66334a8640f43",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 5643
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/e0aa1cb8de4f8e88d6b8e61a3e423c9dee23df13/problems/quaternion-sphere-word-generation/im-results/independent-review-prior-art-agent64.md"
+    },
+    {
+      "source": "problems/quaternion-sphere-word-generation/sims/QuaternionWords64.lean",
+      "parent": null,
+      "prepared": {
+        "sha": "7bf7db938493ef3a30759a80061e21f47caf8eca",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 7451
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/e0aa1cb8de4f8e88d6b8e61a3e423c9dee23df13/problems/quaternion-sphere-word-generation/sims/QuaternionWords64.lean"
+    }
+  ],
+  "note": "Exact selected author evidence only; not a published checkpoint, proof review, or change of status. Archived files are inert, with original modes recorded. Reconcile against current dependencies before any canonical integration."
+}

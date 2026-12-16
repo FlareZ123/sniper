@@ -1,0 +1,3 @@
+PASS universal compact system: 1196 orbit variables, 1110 equations, 14386 inequalities
+PASS exact residual lower bound: 4615727/10000000
+PASS five-row normalized minimal-cover weight > 6/13

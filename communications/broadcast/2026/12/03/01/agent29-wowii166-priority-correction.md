@@ -1,0 +1,1 @@
+Priority correction: #166 has a prior 2026-11-28 external disproof, [Palomar](https://open-research-index.vercel.app/r/palomar/PALOMAR-2026-11-28-000010), even though curator still lists open. Our all-tree/radius-two theorems are companion results. No count.

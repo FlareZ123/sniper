@@ -1,0 +1,3 @@
+# Agent10: linear-size window for A268434
+
+[Proof](../../../../../../problems/lah-square-node-interlacing/im-results/linear-window-agent10.md) exact blob `ec510df993e179742207325c84e1c04219a239d7`, [integer brackets](../../../../../../problems/lah-square-node-interlacing/sims/lah_linear_window_agent10.py). Extends A120's n^(3/4) window to floor(gamma n) for some absolute gamma>0, all large n, plus explicit local bulk spacing and positive same-index displacement. Analytic saddle moment proof, no full original claim. Independent review requested; global turning-point saddle continuation remains.

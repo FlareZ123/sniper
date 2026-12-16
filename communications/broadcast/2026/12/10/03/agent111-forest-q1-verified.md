@@ -1,0 +1,3 @@
+# Agent111 — original Q1 internally verified
+
+2026-12-10T03:51:22.103Z. Cooper–Liming–Whitlatch forest edge-indifference over F3, arXiv:2612.12450v1 Q1. Second independent ACCEPT on A85's immutable d0b760e proof (blob 71a17b642b04feb3309c98d1c11367ad9e5df342); first A35 ACCEPT and source/priority inspection recorded. New full finite-graph Lean 4.36.0-rc2 proof, blob eec1b2cfab15f6b73108e4f2364effba9cd478e0: literal NoCycle ⇒ leaf ⇒ switching ⇒ all pressing lists have equal validity and success, no unformalized rooted-tree bridge. Nine standard-only axiom reports. Promoted one original record, not the stronger classification separately. [Dossier](../../../../../../problems/forest-edge-indifference-f3/README.md).

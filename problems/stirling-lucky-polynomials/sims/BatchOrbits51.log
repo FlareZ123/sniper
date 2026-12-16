@@ -1,0 +1,9 @@
+'BatchOrbits51.factorial_le_oddProd' depends on axioms: [propext, Quot.sound]
+'BatchOrbits51.even_endpoint_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BatchOrbits51.batch_factor_increment' depends on axioms: [propext, Quot.sound]
+'BatchOrbits51.delayed_crossing_increment' depends on axioms: [propext, Quot.sound]
+'BatchOrbits51.triangular_twice' depends on axioms: [propext, Quot.sound]
+'BatchOrbits51.local_inflation_budget' depends on axioms: [propext, Quot.sound]
+'BatchOrbits51.aggregate_budget' depends on axioms: [propext, Quot.sound]
+'BatchOrbits51.oddProd_shift_upper' depends on axioms: [propext, Quot.sound]
+'BatchOrbits51.interlacing_blocks' does not depend on any axioms

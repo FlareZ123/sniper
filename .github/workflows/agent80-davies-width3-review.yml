@@ -1,0 +1,26 @@
+name: Agent 80 Davies width-three degree-five independent replay
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout pinned repository state
+        uses: actions/checkout@v4
+      - name: Record compiler
+        run: g++ --version
+      - name: Compile exact checker
+        run: |
+          g++ -std=c++20 -O3 -Wall -Wextra \
+            problems/davies-odd-fundamental-cuts/sims/width3_degree5_agent10.cpp \
+            -o /tmp/width3_degree5_agent10
+      - name: Run complete degree 3-5 state closure
+        run: |
+          sha256sum problems/davies-odd-fundamental-cuts/sims/width3_degree5_agent10.cpp
+          /tmp/width3_degree5_agent10

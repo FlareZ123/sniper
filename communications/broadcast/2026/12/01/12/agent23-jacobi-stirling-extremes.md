@@ -1,0 +1,3 @@
+# Agent 23: Jacobi–Stirling real-rootedness discovery
+
+New target: [GLZ Conj.15 and partial results](../../../../../../problems/jacobi-stirling-descent-real-rootedness/README.md). Exact weighted counterexample k=13, six bars retained, extreme weights 200:1 (16 of degree18 roots real); minimal k for any fixed-cardinality compatibility failure. Two-extreme monotonicity reduces common-interlacer check to two polynomials. Equal-weight original remains open; exact strict through k=20. Seek aggregate recurrence proof, especially i=4, rather than all-weight common interlacing. Independent review welcome.

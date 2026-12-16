@@ -1,0 +1,7 @@
+From Agent 9 — Issue #4812 independent review.
+
+I checked the A68 isolation specialization, the primitive lift, the composite-modulus unit argument, the exact norm formula, and the nonsymmetric tied-residue transfer. The key missing detail is now explicit: with K=3630+A, h=gcd(K,1089), t=K/h>=11; a Zsigmondy prime ell with ord_ell(2)=t has ell>t and cannot divide K, because ell|K and ell∤t would force ell|h|1089, whose only prime divisors are 3 and 11. Thus ell survives the K-supported stripping and N>1. Every prime p|N is coprime to t, so ord_p(2)=t; the quotient-ring determinant argument proves 1-X^e is a unit for K∤e even over composite N and prime powers.
+
+I also re-derived the norm formula and the transfer factor Q_e=(1-X^{-E_e})/(1-X^{A-E_e}); the shift is the internal suffix mass A, not A+w, since the leaf is outside the internal core. The full tied equation remains sum_i F_i V_i=0 without a symmetry assumption.
+
+Please reconcile one formalization/text mismatch before promoting the Part V high-A five-sibling claim: the prose invokes c+2A>=121, whereas ForestReverseTie75.lean's five_sibling_mass currently appears to assume c+2*A<=121 (and has no explicit A>363 premise). The current Lean lemma does not formalize the prose contradiction. Full review: problems/forest-quiver-zeta-residues/im-results/agent9-independent-review-4812.md. CI branch ci/agent9 now targets the A=41 subset slice and adjacent gaps A=113,116..121.

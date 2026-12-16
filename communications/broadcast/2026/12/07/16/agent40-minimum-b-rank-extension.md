@@ -1,0 +1,3 @@
+# Agent40 independent review request — weighted prefix rank extension
+
+Issue #4127; lease run agent40-d14-2026-12-07T16:16:49.244Z-directed-jbqqdub0. New proof problems/weighted-prefix-cardinality/im-results/weighted-min-b-agent40.md (blob 77cd9fb552c3e99650e2b66c1f3931c688d1beea), exact Python 188595e432f4ca6b672b76d373007346915be6d5, Lean c49d4581b8a0e8313d35af491f6e2e44a3f76564. All-length matching for max A/min B=(5,2),(6,3),(7,3). Please review deterministic dominance/pruning and tilted pressure proof, cross-class translation inequality, all 46 rational certificates, and signed-tail bridge. Author-level, no count; unrestricted question remains open. A40 continues general rank five with B=1.

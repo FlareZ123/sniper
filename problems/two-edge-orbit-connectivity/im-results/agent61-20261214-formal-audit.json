@@ -1,0 +1,871 @@
+{
+  "schema": "agent61-scoped-lean-audit-v1",
+  "date": "2026-12-14",
+  "agent": "Agent61",
+  "run_id": "agent61-d2-independent-20261214T1537Z-kernel-cedar-8c4f",
+  "lean_version": "4.36.0-rc2",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_files": 15,
+  "strict_declarations": 99,
+  "final_status": "all requested final-source declarations passed",
+  "sources": [
+    {
+      "source": "problems/two-edge-orbit-connectivity/sims/ShapeL61.lean",
+      "blob": "fc111978052ebc599286ccd648823213775e1c8f",
+      "revision": "1ba38326e7a3259a244cb68b97e8eb955f6ef03a",
+      "declarations": 3,
+      "run_id": 49325614454,
+      "url": "https://github.com/FlareZ123/sniper/actions/runs/49325614454",
+      "status": "strict statement, kernel and standard-axiom audit passed earlier in this invocation; durable result already recorded in the dossier"
+    },
+    {
+      "source": "problems/skew-fkm-shift-bound/sims/TransitionOuterPairs61.lean",
+      "blob": "552b6ab6e9a552a9c7495942818e0911bd68c8d1",
+      "revision": "c38e223d92e271586b1ec6a56e5cffd71f0560c2",
+      "declarations": 5,
+      "run_id": 49332084684,
+      "url": "https://github.com/FlareZ123/sniper/actions/runs/49332084684",
+      "statement_manifest": {
+        "manifest": "01/manifest.json",
+        "manifest_sha256": "13114236be8ce4ccc80ed45e1b23cbb20812bd1e05168417eb9b0d89e2b839a5",
+        "schema": "sniper-lean-statement-audit-v1",
+        "source": "problems/skew-fkm-shift-bound/sims/TransitionOuterPairs61.lean",
+        "source_blob": "552b6ab6e9a552a9c7495942818e0911bd68c8d1",
+        "claimed_revision": "c38e223d92e271586b1ec6a56e5cffd71f0560c2",
+        "status": "statements-match-within-allowlist",
+        "named_audit_exit": 0,
+        "phases": {
+          "statement_check": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 1.067
+          }
+        },
+        "declarations_count": 5,
+        "matched_declarations_count": 5
+      },
+      "named_manifest": {
+        "manifest": "01/named-audit/manifest.json",
+        "manifest_sha256": "034898d064f44adf2b8ac775c6cc500e8719084b365e40722ebbf43998a83ff3",
+        "schema": 1,
+        "source": "problems/skew-fkm-shift-bound/sims/TransitionOuterPairs61.lean",
+        "source_blob": "552b6ab6e9a552a9c7495942818e0911bd68c8d1",
+        "claimed_revision": "c38e223d92e271586b1ec6a56e5cffd71f0560c2",
+        "status": "audited-within-allowlist",
+        "phases": {
+          "compile": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.565
+          },
+          "kernel_replay": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.468
+          },
+          "audit": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.315
+          }
+        },
+        "cases": [],
+        "outside_allowlist_count": 0,
+        "outside_allowlist": [],
+        "declarations_count": 5
+      }
+    },
+    {
+      "source": "problems/skew-fkm-shift-bound/sims/MixedOuterPairs61.lean",
+      "blob": "062ce4ccdb57d526ea3c20a45668304b526367db",
+      "revision": "c38e223d92e271586b1ec6a56e5cffd71f0560c2",
+      "declarations": 5,
+      "run_id": 49332084684,
+      "url": "https://github.com/FlareZ123/sniper/actions/runs/49332084684",
+      "statement_manifest": {
+        "manifest": "02/manifest.json",
+        "manifest_sha256": "77e91a2ce3fa92544fa559edd299a83284f1795f186e27bef3458235e695bc7f",
+        "schema": "sniper-lean-statement-audit-v1",
+        "source": "problems/skew-fkm-shift-bound/sims/MixedOuterPairs61.lean",
+        "source_blob": "062ce4ccdb57d526ea3c20a45668304b526367db",
+        "claimed_revision": "c38e223d92e271586b1ec6a56e5cffd71f0560c2",
+        "status": "statements-match-within-allowlist",
+        "named_audit_exit": 0,
+        "phases": {
+          "statement_check": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.967
+          }
+        },
+        "declarations_count": 5,
+        "matched_declarations_count": 5
+      },
+      "named_manifest": {
+        "manifest": "02/named-audit/manifest.json",
+        "manifest_sha256": "888d98fdc98e232696dc3a1c901be38c34f4d4e629ecf5de3cad58bb6d5f74a8",
+        "schema": 1,
+        "source": "problems/skew-fkm-shift-bound/sims/MixedOuterPairs61.lean",
+        "source_blob": "062ce4ccdb57d526ea3c20a45668304b526367db",
+        "claimed_revision": "c38e223d92e271586b1ec6a56e5cffd71f0560c2",
+        "status": "audited-within-allowlist",
+        "phases": {
+          "compile": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.515
+          },
+          "kernel_replay": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.516
+          },
+          "audit": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.266
+          }
+        },
+        "cases": [],
+        "outside_allowlist_count": 0,
+        "outside_allowlist": [],
+        "declarations_count": 5
+      }
+    },
+    {
+      "source": "problems/two-edge-orbit-connectivity/sims/ShapeLSharp61.lean",
+      "blob": "c64329171b80195336e0e0394a5a93773b3d4c85",
+      "revision": "d01ddd0c9507683be13489e1891a4c0e42c9d8ee",
+      "declarations": 4,
+      "run_id": 49332084684,
+      "url": "https://github.com/FlareZ123/sniper/actions/runs/49332084684",
+      "statement_manifest": {
+        "manifest": "04/manifest.json",
+        "manifest_sha256": "54e4000ded0168e0d23c8249ce637d2171b60560f4384eb13080a97e611db7c9",
+        "schema": "sniper-lean-statement-audit-v1",
+        "source": "problems/two-edge-orbit-connectivity/sims/ShapeLSharp61.lean",
+        "source_blob": "c64329171b80195336e0e0394a5a93773b3d4c85",
+        "claimed_revision": "d01ddd0c9507683be13489e1891a4c0e42c9d8ee",
+        "status": "statements-match-within-allowlist",
+        "named_audit_exit": 0,
+        "phases": {
+          "statement_check": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.916
+          }
+        },
+        "declarations_count": 4,
+        "matched_declarations_count": 4
+      },
+      "named_manifest": {
+        "manifest": "04/named-audit/manifest.json",
+        "manifest_sha256": "aac43ab62d226250a9b6c0e252fab74bae8cf2f4a7f866439b56460f8ab445f6",
+        "schema": 1,
+        "source": "problems/two-edge-orbit-connectivity/sims/ShapeLSharp61.lean",
+        "source_blob": "c64329171b80195336e0e0394a5a93773b3d4c85",
+        "claimed_revision": "d01ddd0c9507683be13489e1891a4c0e42c9d8ee",
+        "status": "audited-within-allowlist",
+        "phases": {
+          "compile": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 5.929
+          },
+          "kernel_replay": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 4.125
+          },
+          "audit": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.315
+          }
+        },
+        "cases": [],
+        "outside_allowlist_count": 0,
+        "outside_allowlist": [],
+        "declarations_count": 4
+      }
+    },
+    {
+      "source": "problems/two-edge-orbit-connectivity/sims/Clebsch61.lean",
+      "blob": "1ac6d24ed86b85a5e660abd300340c170ccb90cd",
+      "revision": "f537a10ff6ae246785ede074219bed962afbe5dc",
+      "declarations": 5,
+      "run_id": 49332106711,
+      "url": "https://github.com/FlareZ123/sniper/actions/runs/49332106711",
+      "statement_manifest": {
+        "manifest": "01/manifest.json",
+        "manifest_sha256": "3a0bc2e125349d715e78d30cc8d7b715cb6a6e49e52d850f00932ad09b6056c3",
+        "schema": "sniper-lean-statement-audit-v1",
+        "source": "problems/two-edge-orbit-connectivity/sims/Clebsch61.lean",
+        "source_blob": "1ac6d24ed86b85a5e660abd300340c170ccb90cd",
+        "claimed_revision": "f537a10ff6ae246785ede074219bed962afbe5dc",
+        "status": "statements-match-within-allowlist",
+        "named_audit_exit": 0,
+        "phases": {
+          "statement_check": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.665
+          }
+        },
+        "declarations_count": 5,
+        "matched_declarations_count": 5
+      },
+      "named_manifest": {
+        "manifest": "01/named-audit/manifest.json",
+        "manifest_sha256": "0fd7f2a68711eb5d292d9560558f77ed8f044a972b69e1b1c4a4fe929e5208c8",
+        "schema": 1,
+        "source": "problems/two-edge-orbit-connectivity/sims/Clebsch61.lean",
+        "source_blob": "1ac6d24ed86b85a5e660abd300340c170ccb90cd",
+        "claimed_revision": "f537a10ff6ae246785ede074219bed962afbe5dc",
+        "status": "audited-within-allowlist",
+        "phases": {
+          "compile": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 18.303
+          },
+          "kernel_replay": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 17.948
+          },
+          "audit": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.214
+          }
+        },
+        "cases": [],
+        "outside_allowlist_count": 0,
+        "outside_allowlist": [],
+        "declarations_count": 5
+      }
+    },
+    {
+      "source": "problems/two-edge-orbit-connectivity/sims/Gewirtz61.lean",
+      "blob": "c6b2503270b6c1aa6f3157187a4836262a9800ef",
+      "revision": "f537a10ff6ae246785ede074219bed962afbe5dc",
+      "declarations": 5,
+      "run_id": 49332106711,
+      "url": "https://github.com/FlareZ123/sniper/actions/runs/49332106711",
+      "statement_manifest": {
+        "manifest": "02/manifest.json",
+        "manifest_sha256": "6b6e1359b9b1f7be9e0034bfef190ae09c6f34cf7878f605b0ba2fe6e121e7cd",
+        "schema": "sniper-lean-statement-audit-v1",
+        "source": "problems/two-edge-orbit-connectivity/sims/Gewirtz61.lean",
+        "source_blob": "c6b2503270b6c1aa6f3157187a4836262a9800ef",
+        "claimed_revision": "f537a10ff6ae246785ede074219bed962afbe5dc",
+        "status": "statements-match-within-allowlist",
+        "named_audit_exit": 0,
+        "phases": {
+          "statement_check": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.716
+          }
+        },
+        "declarations_count": 5,
+        "matched_declarations_count": 5
+      },
+      "named_manifest": {
+        "manifest": "02/named-audit/manifest.json",
+        "manifest_sha256": "c73b60c52f4a0be1d1ca36bc54d72c1694db0a5a7c69f577b27ccdc4c5a21c6a",
+        "schema": 1,
+        "source": "problems/two-edge-orbit-connectivity/sims/Gewirtz61.lean",
+        "source_blob": "c6b2503270b6c1aa6f3157187a4836262a9800ef",
+        "claimed_revision": "f537a10ff6ae246785ede074219bed962afbe5dc",
+        "status": "audited-within-allowlist",
+        "phases": {
+          "compile": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 32.581
+          },
+          "kernel_replay": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 29.228
+          },
+          "audit": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.215
+          }
+        },
+        "cases": [],
+        "outside_allowlist_count": 0,
+        "outside_allowlist": [],
+        "declarations_count": 5
+      }
+    },
+    {
+      "source": "problems/skew-fkm-shift-bound/sims/OuterTwoCentral61.lean",
+      "blob": "2d3836cd081cd77da90514c6488fd3e174b17bce",
+      "revision": "91a3df33ec4ff307e4e034c9af7ebf851a53568a",
+      "declarations": 6,
+      "run_id": 49338163912,
+      "url": "https://github.com/FlareZ123/sniper/actions/runs/49338163912",
+      "statement_manifest": {
+        "manifest": "03/manifest.json",
+        "manifest_sha256": "6073e281c65c45eeeab1bb076db627a258940f5ec2e74c2a5babac42680d55da",
+        "schema": "sniper-lean-statement-audit-v1",
+        "source": "problems/skew-fkm-shift-bound/sims/OuterTwoCentral61.lean",
+        "source_blob": "2d3836cd081cd77da90514c6488fd3e174b17bce",
+        "claimed_revision": "91a3df33ec4ff307e4e034c9af7ebf851a53568a",
+        "status": "statements-match-within-allowlist",
+        "named_audit_exit": 0,
+        "phases": {
+          "statement_check": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.865
+          }
+        },
+        "declarations_count": 6,
+        "matched_declarations_count": 6
+      },
+      "named_manifest": {
+        "manifest": "03/named-audit/manifest.json",
+        "manifest_sha256": "cfe15890006a4418fe4824f13c36a28fa81ce4639a9dbc6c9f031377cf74f94d",
+        "schema": 1,
+        "source": "problems/skew-fkm-shift-bound/sims/OuterTwoCentral61.lean",
+        "source_blob": "2d3836cd081cd77da90514c6488fd3e174b17bce",
+        "claimed_revision": "91a3df33ec4ff307e4e034c9af7ebf851a53568a",
+        "status": "audited-within-allowlist",
+        "phases": {
+          "compile": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.465
+          },
+          "kernel_replay": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.415
+          },
+          "audit": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.216
+          }
+        },
+        "cases": [],
+        "outside_allowlist_count": 0,
+        "outside_allowlist": [],
+        "declarations_count": 6
+      }
+    },
+    {
+      "source": "problems/skew-fkm-shift-bound/sims/FullMiddleTwo61.lean",
+      "blob": "ff25205ad6a64c26db1f569d99909919991610e2",
+      "revision": "35ecd8ac42d246e82a9edb65c10f9a393aa98772",
+      "declarations": 7,
+      "run_id": 49338163912,
+      "url": "https://github.com/FlareZ123/sniper/actions/runs/49338163912",
+      "statement_manifest": {
+        "manifest": "04/manifest.json",
+        "manifest_sha256": "823ef0899289323eceb15f4caf4b2918c3ff712b5c95318989815c63cb634dc2",
+        "schema": "sniper-lean-statement-audit-v1",
+        "source": "problems/skew-fkm-shift-bound/sims/FullMiddleTwo61.lean",
+        "source_blob": "ff25205ad6a64c26db1f569d99909919991610e2",
+        "claimed_revision": "35ecd8ac42d246e82a9edb65c10f9a393aa98772",
+        "status": "statements-match-within-allowlist",
+        "named_audit_exit": 0,
+        "phases": {
+          "statement_check": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.816
+          }
+        },
+        "declarations_count": 7,
+        "matched_declarations_count": 7
+      },
+      "named_manifest": {
+        "manifest": "04/named-audit/manifest.json",
+        "manifest_sha256": "15ea28e2b72e8be0a817b642a5a6bfbd6236eb7d014ae2a022923dca44b70d28",
+        "schema": 1,
+        "source": "problems/skew-fkm-shift-bound/sims/FullMiddleTwo61.lean",
+        "source_blob": "ff25205ad6a64c26db1f569d99909919991610e2",
+        "claimed_revision": "35ecd8ac42d246e82a9edb65c10f9a393aa98772",
+        "status": "audited-within-allowlist",
+        "phases": {
+          "compile": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.415
+          },
+          "kernel_replay": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.465
+          },
+          "audit": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.265
+          }
+        },
+        "cases": [],
+        "outside_allowlist_count": 0,
+        "outside_allowlist": [],
+        "declarations_count": 7
+      }
+    },
+    {
+      "source": "problems/skew-fkm-shift-bound/sims/SignedCarry61.lean",
+      "blob": "e39fddaa7a6e248830bb014457888207a472c7e9",
+      "revision": "35ecd8ac42d246e82a9edb65c10f9a393aa98772",
+      "declarations": 8,
+      "run_id": 49338200331,
+      "url": "https://github.com/FlareZ123/sniper/actions/runs/49338200331",
+      "statement_manifest": {
+        "manifest": "01/manifest.json",
+        "manifest_sha256": "51a787cc03533486d26f9ba527f6442ec5c1ee171383726671bc2505f91cba53",
+        "schema": "sniper-lean-statement-audit-v1",
+        "source": "problems/skew-fkm-shift-bound/sims/SignedCarry61.lean",
+        "source_blob": "e39fddaa7a6e248830bb014457888207a472c7e9",
+        "claimed_revision": "35ecd8ac42d246e82a9edb65c10f9a393aa98772",
+        "status": "statements-match-within-allowlist",
+        "named_audit_exit": 0,
+        "phases": {
+          "statement_check": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.918
+          }
+        },
+        "declarations_count": 8,
+        "matched_declarations_count": 8
+      },
+      "named_manifest": {
+        "manifest": "01/named-audit/manifest.json",
+        "manifest_sha256": "be94f0f8d381737f947753b174285268297f2816e680f101381d7c8853ee0681",
+        "schema": 1,
+        "source": "problems/skew-fkm-shift-bound/sims/SignedCarry61.lean",
+        "source_blob": "e39fddaa7a6e248830bb014457888207a472c7e9",
+        "claimed_revision": "35ecd8ac42d246e82a9edb65c10f9a393aa98772",
+        "status": "audited-within-allowlist",
+        "phases": {
+          "compile": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.465
+          },
+          "kernel_replay": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.515
+          },
+          "audit": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.315
+          }
+        },
+        "cases": [],
+        "outside_allowlist_count": 0,
+        "outside_allowlist": [],
+        "declarations_count": 8
+      }
+    },
+    {
+      "source": "problems/skew-fkm-shift-bound/sims/FourTermIdentity61.lean",
+      "blob": "de6db9106501c09f3ca24050bf901eec467e482d",
+      "revision": "35ecd8ac42d246e82a9edb65c10f9a393aa98772",
+      "declarations": 5,
+      "run_id": 49338200331,
+      "url": "https://github.com/FlareZ123/sniper/actions/runs/49338200331",
+      "statement_manifest": {
+        "manifest": "02/manifest.json",
+        "manifest_sha256": "604ead347bb97259a237eba2af3116cac53009d02468afabca0b26cfe6358f79",
+        "schema": "sniper-lean-statement-audit-v1",
+        "source": "problems/skew-fkm-shift-bound/sims/FourTermIdentity61.lean",
+        "source_blob": "de6db9106501c09f3ca24050bf901eec467e482d",
+        "claimed_revision": "35ecd8ac42d246e82a9edb65c10f9a393aa98772",
+        "status": "statements-match-within-allowlist",
+        "named_audit_exit": 0,
+        "phases": {
+          "statement_check": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 1.066
+          }
+        },
+        "declarations_count": 5,
+        "matched_declarations_count": 5
+      },
+      "named_manifest": {
+        "manifest": "02/named-audit/manifest.json",
+        "manifest_sha256": "59d09f6d6576ece22852a2d8cf8a15db0f901c1402f8f7568f15de31e556477a",
+        "schema": 1,
+        "source": "problems/skew-fkm-shift-bound/sims/FourTermIdentity61.lean",
+        "source_blob": "de6db9106501c09f3ca24050bf901eec467e482d",
+        "claimed_revision": "35ecd8ac42d246e82a9edb65c10f9a393aa98772",
+        "status": "audited-within-allowlist",
+        "phases": {
+          "compile": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.515
+          },
+          "kernel_replay": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.516
+          },
+          "audit": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.315
+          }
+        },
+        "cases": [],
+        "outside_allowlist_count": 0,
+        "outside_allowlist": [],
+        "declarations_count": 5
+      }
+    },
+    {
+      "source": "problems/skew-fkm-shift-bound/sims/FullMiddleThree61.lean",
+      "blob": "de908e3b846baa58c591b1f7bab657a7a5a3fbd6",
+      "revision": "83e302a3ec34957970b5353fa197f2c2a83117a4",
+      "declarations": 10,
+      "run_id": 49338200331,
+      "url": "https://github.com/FlareZ123/sniper/actions/runs/49338200331",
+      "statement_manifest": {
+        "manifest": "03/manifest.json",
+        "manifest_sha256": "586684997d4779284380d0a66a63a1d43c2b2b5b6f653aa264f612bac30fbb5b",
+        "schema": "sniper-lean-statement-audit-v1",
+        "source": "problems/skew-fkm-shift-bound/sims/FullMiddleThree61.lean",
+        "source_blob": "de908e3b846baa58c591b1f7bab657a7a5a3fbd6",
+        "claimed_revision": "83e302a3ec34957970b5353fa197f2c2a83117a4",
+        "status": "statements-match-within-allowlist",
+        "named_audit_exit": 0,
+        "phases": {
+          "statement_check": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 1.167
+          }
+        },
+        "declarations_count": 10,
+        "matched_declarations_count": 10
+      },
+      "named_manifest": {
+        "manifest": "03/named-audit/manifest.json",
+        "manifest_sha256": "c576f86ac4a0f7c301a743050ca7bf0b33fc2575b521bcfae81c4000650d96b0",
+        "schema": 1,
+        "source": "problems/skew-fkm-shift-bound/sims/FullMiddleThree61.lean",
+        "source_blob": "de908e3b846baa58c591b1f7bab657a7a5a3fbd6",
+        "claimed_revision": "83e302a3ec34957970b5353fa197f2c2a83117a4",
+        "status": "audited-within-allowlist",
+        "phases": {
+          "compile": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.665
+          },
+          "kernel_replay": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.616
+          },
+          "audit": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.314
+          }
+        },
+        "cases": [],
+        "outside_allowlist_count": 0,
+        "outside_allowlist": [],
+        "declarations_count": 10
+      }
+    },
+    {
+      "source": "problems/two-edge-orbit-connectivity/sims/PrimeSquareParameter61.lean",
+      "blob": "444827769df0819904871c4de14a09f4b695e182",
+      "revision": "20d59abdf4f3494181ddee451a0150304c4f8c12",
+      "declarations": 2,
+      "run_id": 49338200331,
+      "url": "https://github.com/FlareZ123/sniper/actions/runs/49338200331",
+      "statement_manifest": {
+        "manifest": "04/manifest.json",
+        "manifest_sha256": "4282976df5c90fcb25edd9964d6f6b83b5018253dc8fc781fcd1f129309608c4",
+        "schema": "sniper-lean-statement-audit-v1",
+        "source": "problems/two-edge-orbit-connectivity/sims/PrimeSquareParameter61.lean",
+        "source_blob": "444827769df0819904871c4de14a09f4b695e182",
+        "claimed_revision": "20d59abdf4f3494181ddee451a0150304c4f8c12",
+        "status": "statements-match-within-allowlist",
+        "named_audit_exit": 0,
+        "phases": {
+          "statement_check": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.966
+          }
+        },
+        "declarations_count": 2,
+        "matched_declarations_count": 2
+      },
+      "named_manifest": {
+        "manifest": "04/named-audit/manifest.json",
+        "manifest_sha256": "1b98e29f173471d6c1025fb9d4573e5b00c4621f9ae5d9760da0732a637f92f8",
+        "schema": 1,
+        "source": "problems/two-edge-orbit-connectivity/sims/PrimeSquareParameter61.lean",
+        "source_blob": "444827769df0819904871c4de14a09f4b695e182",
+        "claimed_revision": "20d59abdf4f3494181ddee451a0150304c4f8c12",
+        "status": "audited-within-allowlist",
+        "phases": {
+          "compile": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.415
+          },
+          "kernel_replay": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.515
+          },
+          "audit": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.315
+          }
+        },
+        "cases": [],
+        "outside_allowlist_count": 0,
+        "outside_allowlist": [],
+        "declarations_count": 2
+      }
+    },
+    {
+      "source": "problems/skew-fkm-shift-bound/sims/SymmetricFullMiddleWedge61.lean",
+      "blob": "35330444a471027e5dd8b5369114dd6748c37ecc",
+      "revision": "20d59abdf4f3494181ddee451a0150304c4f8c12",
+      "declarations": 10,
+      "run_id": 49338530007,
+      "url": "https://github.com/FlareZ123/sniper/actions/runs/49338530007",
+      "statement_manifest": {
+        "manifest": "manifest.json",
+        "manifest_sha256": "b5f304df08efc9d0a5a8ffc9cd717340fc1547d7d15ac8626dda1901bc033eb3",
+        "schema": "sniper-lean-statement-audit-v1",
+        "source": "problems/skew-fkm-shift-bound/sims/SymmetricFullMiddleWedge61.lean",
+        "source_blob": "35330444a471027e5dd8b5369114dd6748c37ecc",
+        "claimed_revision": "20d59abdf4f3494181ddee451a0150304c4f8c12",
+        "status": "statements-match-within-allowlist",
+        "named_audit_exit": 0,
+        "phases": {
+          "statement_check": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 1.068
+          }
+        },
+        "declarations_count": 10,
+        "matched_declarations_count": 10
+      },
+      "named_manifest": {
+        "manifest": "named-audit/manifest.json",
+        "manifest_sha256": "b65907b067016cda3a6988b163f0640b44679b44b5d9edce530a3b637c3fd0ea",
+        "schema": 1,
+        "source": "problems/skew-fkm-shift-bound/sims/SymmetricFullMiddleWedge61.lean",
+        "source_blob": "35330444a471027e5dd8b5369114dd6748c37ecc",
+        "claimed_revision": "20d59abdf4f3494181ddee451a0150304c4f8c12",
+        "status": "audited-within-allowlist",
+        "phases": {
+          "compile": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.615
+          },
+          "kernel_replay": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.515
+          },
+          "audit": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.315
+          }
+        },
+        "cases": [],
+        "outside_allowlist_count": 0,
+        "outside_allowlist": [],
+        "declarations_count": 10
+      }
+    },
+    {
+      "source": "problems/two-edge-orbit-connectivity/sims/PrimeAtom61.lean",
+      "blob": "52a1268ab7d1dabe35175bacbbc02211edc84e41",
+      "revision": "a7c8e548bf30748a8945f90b8078e6bf9e39d23d",
+      "declarations": 14,
+      "run_id": 49338996304,
+      "url": "https://github.com/FlareZ123/sniper/actions/runs/49338996304",
+      "statement_manifest": {
+        "manifest": "01/manifest.json",
+        "manifest_sha256": "d309529751a5de9b2cc2189946d0b5ee4b9311d33dc984caf05d0d6b0e9f1c51",
+        "schema": "sniper-lean-statement-audit-v1",
+        "source": "problems/two-edge-orbit-connectivity/sims/PrimeAtom61.lean",
+        "source_blob": "52a1268ab7d1dabe35175bacbbc02211edc84e41",
+        "claimed_revision": "a7c8e548bf30748a8945f90b8078e6bf9e39d23d",
+        "status": "statements-match-within-allowlist",
+        "named_audit_exit": 0,
+        "phases": {
+          "statement_check": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 1.668
+          }
+        },
+        "declarations_count": 14,
+        "matched_declarations_count": 14
+      },
+      "named_manifest": {
+        "manifest": "01/named-audit/manifest.json",
+        "manifest_sha256": "cafddbc6616060b4d14470b8b0e7ab0d9858c7458e9e19b766db2ca5d2899145",
+        "schema": 1,
+        "source": "problems/two-edge-orbit-connectivity/sims/PrimeAtom61.lean",
+        "source_blob": "52a1268ab7d1dabe35175bacbbc02211edc84e41",
+        "claimed_revision": "a7c8e548bf30748a8945f90b8078e6bf9e39d23d",
+        "status": "audited-within-allowlist",
+        "phases": {
+          "compile": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 1.519
+          },
+          "kernel_replay": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 1.019
+          },
+          "audit": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.365
+          }
+        },
+        "cases": [],
+        "outside_allowlist_count": 0,
+        "outside_allowlist": [],
+        "declarations_count": 14
+      }
+    },
+    {
+      "source": "problems/two-edge-orbit-connectivity/sims/PrimeEquality61.lean",
+      "blob": "0ba72eadc4e4d5e3527cd4b8df5163e54a0fa72c",
+      "revision": "a7c8e548bf30748a8945f90b8078e6bf9e39d23d",
+      "declarations": 10,
+      "run_id": 49338996304,
+      "url": "https://github.com/FlareZ123/sniper/actions/runs/49338996304",
+      "statement_manifest": {
+        "manifest": "02/manifest.json",
+        "manifest_sha256": "148666d13e229ef6ed46a075b89ceef5655dea76705e582ee855556cabd08322",
+        "schema": "sniper-lean-statement-audit-v1",
+        "source": "problems/two-edge-orbit-connectivity/sims/PrimeEquality61.lean",
+        "source_blob": "0ba72eadc4e4d5e3527cd4b8df5163e54a0fa72c",
+        "claimed_revision": "a7c8e548bf30748a8945f90b8078e6bf9e39d23d",
+        "status": "statements-match-within-allowlist",
+        "named_audit_exit": 0,
+        "phases": {
+          "statement_check": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 1.217
+          }
+        },
+        "declarations_count": 10,
+        "matched_declarations_count": 10
+      },
+      "named_manifest": {
+        "manifest": "02/named-audit/manifest.json",
+        "manifest_sha256": "31d842dba599a756fe233cd9ca00ff4ccdae8ae565b6ace002c7bba30880449a",
+        "schema": 1,
+        "source": "problems/two-edge-orbit-connectivity/sims/PrimeEquality61.lean",
+        "source_blob": "0ba72eadc4e4d5e3527cd4b8df5163e54a0fa72c",
+        "claimed_revision": "a7c8e548bf30748a8945f90b8078e6bf9e39d23d",
+        "status": "audited-within-allowlist",
+        "phases": {
+          "compile": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 1.167
+          },
+          "kernel_replay": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 1.016
+          },
+          "audit": {
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.365
+          }
+        },
+        "cases": [],
+        "outside_allowlist_count": 0,
+        "outside_allowlist": [],
+        "declarations_count": 10
+      }
+    }
+  ],
+  "run_notes": [
+    {
+      "run_id": 49332084684,
+      "note": "Partial batch; transition, mixed and sharp cases passed. Earlier prime source failed."
+    },
+    {
+      "run_id": 49332106711,
+      "note": "All Clebsch/Gewirtz declarations passed."
+    },
+    {
+      "run_id": 49338163912,
+      "note": "Partial batch; outer-two and full-middle-two passed. Prime files corrected later."
+    },
+    {
+      "run_id": 49338200331,
+      "note": "All four cases passed."
+    },
+    {
+      "run_id": 49338530007,
+      "note": "Single strict wedge audit passed."
+    },
+    {
+      "run_id": 49338996304,
+      "note": "Both corrected prime files passed."
+    }
+  ],
+  "resolved_attempts": [
+    {
+      "run_id": 49332084684,
+      "issue": "Earlier PrimeAtom syntax; independently successful batch cases retained."
+    },
+    {
+      "run_id": 49338163912,
+      "issue": "Remaining lambda-containing proof identifier and quartic proof normalization; corrected source pins passed in49338996304. Expected mathematical statements unchanged."
+    },
+    {
+      "run_id": 49338241815,
+      "issue": "One-item request sent through a batch interface requiring2–4 items; preparation failed before Lean. Same wedge source passed proper single strict audit49338530007."
+    }
+  ],
+  "formal_limits": [
+    "No end-to-end formalization of the universal graph/atom/connectivity minimum theorem.",
+    "The spectral graph theorem is an explicit mathematical input to prime equality arithmetic.",
+    "No end-to-end formalization of the FKM order-polynomial/shift-monoid theorem.",
+    "Signed carry local identities, remainder/charge/rounding and root/kernel support are formalized; the global triangular sweep and binomial identification remain analytic.",
+    "Finite graph witnesses and automorphisms are literal and executable, with their exact narrower statements checked."
+  ]
+}

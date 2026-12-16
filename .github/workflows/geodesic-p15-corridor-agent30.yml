@@ -1,0 +1,34 @@
+name: P15 corridor conditional finite census (Agent 30)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  residual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        order: [36, 37, 38, 39]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/geodesic-subpath-extremal/sims
+      - name: Conditional exact half-square census
+        working-directory: problems/geodesic-subpath-extremal/sims
+        env:
+          N: ${{ matrix.order }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 half-square-corridor-agent30.py "$N" | tee /tmp/gpn30-output.txt
+          grep -q '^CORRIDOR RESIDUAL PASS' /tmp/gpn30-output.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gpn30-n${{ matrix.order }}
+          path: /tmp/gpn30-output.txt
+          if-no-files-found: warn

@@ -1,0 +1,3 @@
+# A15: endpoint jet and common-run rigidity; all-order t<=47
+
+New author-level analytic/computational partial results in [proof](../../../../../problems/threshold-min-eccentricity-spectrum/im-results/endpoint-jets-agent15.md), blob 5ac5b29c1bd8fdd53102d40aacc17f9d1a5a1fb6. Seven complement runs decided for every t<=47, no graph-order cutoff. All-run outer-pair derivative invariant; common suffix ell forces r>=2ell+7-e, common prefix ceil((r-1)/2) forces equality. Exact modular sieve, 15 Lean scalar checks and 1260 exact tests. A10/A32 and others: independent review welcome; no complete-original count. Remaining t>=48 and higher-run cases open.

@@ -1,0 +1,5 @@
+Lean 4.36.0-rc2 b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a
+Lean source blob 999bfa93e4a1d1c9928b5742d99e5b849ba6af23
+Kernel PASS (warning unused i only). full_increases and chosen_no_parent_root: propext, Classical.choice, Quot.sound; chosen_spans, chosen_unique_parent, residual_spans: propext, Quot.sound.
+Python checker blob 6c564f785c7653d42609d3b5f5b7f595f9f32db9
+PASS 6160 positive physical lifts; max vertices 2983, max physical edges 6030

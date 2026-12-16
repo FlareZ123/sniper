@@ -1,0 +1,75 @@
+# A125 — cross-half boundaries, origin-exact lifts, and small actual-group census
+
+2026-12-13. **Conditional analytic and finite reductions**, not a complete solution of BGGH. Following [paired-span descent](rank-one-paired-span-agent125.md), exact blob bc09540917e99705dcff56c95a2f0c52c5c8df77, the 23,065 relaxed profiles shrink to 17,599 by cross-half support boundaries and to 12,505 by origin-exact and ternary extraction plus prime-fibre layer-cake bounds. An exhaustive search then excludes all 101 surviving profiles of cardinality m<=23 (all compatible finite abelian group types). Thus m>=24 remains necessary, with 12,404 relaxed rows (m<=63, M<=1536). These statements inherit all the hypotheses in the previous manuscript, including lex-minimality, exactly one nonzero involution t, collision-free actual terms modulo {0,t}, sign invariance, and the previous m<=63 result. External priority and independent review HOLD; original-problem count unchanged.
+
+## 1. Cross-half bounds
+
+Retain the notation F, Q, m, M, N, p, u, and divisor DP L,U,O of the preceding manuscript. For a split with p opposite pairs and v,w singleton directions (v+w=u), take the disjoint antisymmetric halves W,V, with one representative of each pair in each half (opposite signs). Write B=Σ(W), C=Σ(V), b=|B|, c=|C|, J=<W>, K=<V>, j=|J|, k=|K|, h=jk/M=|J∩K|. For a deletion from a half of known support size b and span order j, the previous exact-span dichotomy bounds its support below by D: the minimum of the preserving-span lower bound L for the smaller state (only if L<b and the interval is nonempty), and b/2 if the smaller state can have support b/2 in a proper divisor span. If neither alternative exists the state is impossible.
+
+For x∈W, λ_B(x)=|(B+x)\B|≤b−D_W(x), by deleting x. For y∈V, B+{0,y} and Σ(V\{y}) have aperiodic sum B+C, so Kneser gives λ_B(y)≤N−b−D_V(y)+1. Thus on paired directions one takes the minimum of the two bounds (λ_B(x)=λ_B(−x)); on singleton directions use the corresponding bound. The analogous three bounds hold for C. All bounds are nonnegative, and if a direction occurs the corresponding upper bound must be positive (aperiodicity of B and C).
+
+Let E={0}∪±S. The previous whole-envelope Kneser/Vosper bounds give lower nonzero capacities C_r on rE. C_1=2(p+u). For each support B, assign the first-shell costs a_p,a_v,a_w repeated 2p,2v,2w times, sorted increasingly. For later shells assign cost r·max(a_p,a_v,a_w) to C_r−C_{r−1} further shifts; every such selection exists by the nested capacity bounds. For d=min(b,M−b), using the smaller of B and its complement, every k chosen distinct nonzero shifts have total boundary >=d(k−d+1). The total over all shifts is b(M−b). Charge each translation at most d in the total. Either necessary inequality can exclude the support state. The same test applies to C.
+
+In addition, if J is proper, some singleton direction of V is outside J because all paired directions lie in J and S generates G. Its boundary on B is b. Thus w>0 and the cost bound for V's singleton colour must be at least b; similarly for K.
+
+## 2. Coupled paired-core support
+
+Let P consist of the paired representatives in W, with support D=Σ(P), r=|D|, H=<P> of order H0 dividing h. Both D and −D occur from disjoint actual terms. All proper actual subsets have aperiodic support. Write S_v=O(0,v,j), S_w=O(0,w,k) (the empty state has support 1). The following upper bounds for r follow from Kneser, quotient saturation, or both:
+
+* r<=b−S_v+1, r<=c−S_w+1;
+* r<=floor(Nj/M)−b+1 and r<=floor(Nk/M)−c+1, by using all of W and the paired complement from V in J, or vice versa;
+* 2r−1+F(u)−1<=N, by partition into paired core and singleton set;
+* 2r−1<=floor(Nh/M) and 2r−1<=floor(NH0/M), from the paired core and quotient saturation (also valid when the subgroup is G).
+
+Also r>=ceil(b/2^v), r>=ceil(c/2^w) by the number of possible singleton sums. If v=0, D=B and H=J; if w=0, −D=C and H=K. Intersect these inequalities with the exact DP interval for type (p,0,H0).
+
+For paired x, λ_D(x)<=r−D_P(x). For singleton x in W, Kneser applied within W to D+{0,x} and the remaining singleton set gives λ_D(x)<=b−r−O(0,v−1,j)+1. Applying Kneser in S to D+{0,x}, −D, and the other singleton terms also gives λ_D(x)<=N−2r−F(u−1)+2. Take the smaller. Singleton y in V is analogous (sign invariance and λ_D symmetric). If H proper, a singleton direction must lie outside H and have boundary r. Apply the same sorted-shell boundary test to D. If p=0 omit the paired-core test.
+
+For each required split size, the code enumerates b,c,j,k,H0,r in their necessary intervals, includes the earlier half intersection constraints, and requires at least one surviving relaxed state. It searches N by monotonicity: DP intervals are fixed at Nmax=F(m)−1, while all N-dependent bounds and costs are nondecreasing. All actual configurations are included. From 23,065 rows /128,393 N-values, 17,599 rows /100,853 N-values survive (2,023 distinct m,M).
+
+## 3. Origin-exact extraction
+
+The previous B_h is the minimum over feasible proper lifts P of a budget m−a−c0, where a is the actual origin count, h'=|P|, q=M/h', C=h' for odd h' and h'/2 otherwise, L=F(a) for odd h' and max(F(a),h'/2) otherwise, z0=min(q,ceil((F(m)−qL)/(h'−L))), and c0 is the least nonnegative c with max(c+1,Z(c,C))>=z0. Here Z is the balanced layer expression from the preceding proof.
+
+If the actual origin count a in a specified H of order h is known, the same proof allows B(h,a)=min(m−a−c0(h,a), min_{h' proper strict multiples of h} B_{h'}). The exact lift H itself uses its known count; every larger lifted stabilizer is covered by its global divisor budget. B(h,a)>=B_h. Use this in the prime top-K gain bound, odd-bin bound, and two-bin bound of the preceding manuscript. For arbitrary-subgroup excess, use min(B(h,a), min_{d>1,d|h,d<h}B_d), because the extracted period may be a proper subgroup of H. In a projected W state only a lower bound for the actual S origin count is known; iterate all feasible larger counts, rather than assuming monotonicity. For signed envelope coset count the actual a is itself enumerated.
+
+## 4. Order-three reserve simplification
+
+Suppose H has order 3 and a=1; B_2>=3, B_l>=2 for every proper strict multiple l of 3 dividing M, and
+3[2F(d)+F(m−1−2d)−5]>=F(m)
+for every integer 1<=d<=(m−1)/2. All conditions are tested exactly. Then every actual nonorigin H-bin has size at most one, in every legal orientation.
+
+Indeed Q=G/H has a unique involution tbar. The lone actual origin term z has order 3, so any nonzero projection equal tbar, or any two distinct nonzero projected values differing by tbar, yields a signed relation to t using at most three distinct actual terms: adjust the one- or two-term difference by 0 or ±z. This would extract a full T-coset with B_2>=3. Hence projected nonzero values are noninvolutions, distinct modulo <tbar> whenever distinct.
+
+If some bin has multiplicity >=2, write D for the nonzero labels of multiplicity >=2 and V for the labels of odd multiplicity. Since a=1 and bin multiplicity <=3, 2d+v=m−1. Set U=Σ(D), R={x+y:x,y∈U,x≠y}, and Y=R+Σ(V). Each Y-fibre is full H: unequal subset sums imply at least one interior count in a repeated bin, and its >=2 choices plus the origin support of size 2 fill H. Also Y contains a translate of the residual projection with two copies of any chosen repeated label removed: swap its single selected copy between the two common layers, leaving an optional third in V; the layer difference changes by twice the label, nonzero. Therefore a nonzero stabilizer of Y gives a forbidden virtual cost-two extraction lifted to a strict multiple of 3 (or fills G). So Y is aperiodic.
+
+Use the symmetric restricted-double bound from A94 [rank-one-full-kernel-agent94.md](rank-one-full-kernel-agent94.md), exact blob 1c0babec144a0471f672e613776c2007fa47331e. For U=w−U, if a diagonal y=2x is missing in R, at most two elements Z of U double to y; the sets x+(U\{x}) and (w−x)+(U\(Z∪{w−x})) are disjoint subsets of R, since equality would give another representation of y. Thus |R|>=2|U|−4. If no diagonal is missing, aperiodic Kneser gives >=2|U|−1. If U has a stabilizer containing a shift z' with 2z'≠0, every diagonal sum has a distinct representation x+z'+x−z', making R periodic. Consequently the stabilizer of U is trivial or <tbar>. In the first case minimality gives |U|>=F(d); in the second, project distinct nonzero D to Q/<tbar>, where its support is aperiodic, giving |U|>=2F(d). Σ(V) is aperiodic and has size >=F(v). Hence |Y|>=2F(d)+F(v)−5 and N>=3|Y|>=F(m), impossible.
+
+This simplifies the earlier three-good-bin or full-bin reserve argument: the single actual order-three origin term suffices given exact B_2>=3.
+
+## 5. Prime-fibre layer cake
+
+In an invalid-witness lift to subgroup P of prime order l, let f be the previous lower bound on each represented fibre; f is a lower bound for the actual origin support because a nontrivial witness in prime P generates P. Let n_i be the aligned bin occupancies of projected W. The quotient support lower z follows from the existing balanced signed layers. For depths 0<=k_i<=floor(n_i/2), the prime restricted-sum theorem and Cauchy–Davenport inside P show that each label of the translated residual sequence (with 2k_i copies removed from bin i) has at least min(l,f+Σk_i(n_i−k_i)) lifts. Its quotient support is aperiodic because it is a translate of a summand of the original aperiodic quotient support. Compute a lower z'_t for this support by the same balanced signed layers.
+
+Take t successive largest positive marginals from the bin lists n_i−1,n_i−3,..., greedily removing two copies from a largest current bin; let g_t be their total and q_t=min(l−f,g_t). No nesting of the resulting label sets is needed: for each integer threshold f+q_{t−1}+1 through f+q_t, at least z'_t original fibres reach that threshold. Counting by levels gives
+|Σ(W)|>=fz+Σ_{t>=1}(q_t−q_{t−1})z'_t.
+Minimize over every permitted partition n_i and actual origin count, with prime-quotient triangular layers where applicable. This is stronger than the old fz bound. It uses only prime restricted sums, not a conjecture on general composite restricted sums.
+
+After §§3–5 and rerunning the cross-half test, 12,505 rows /58,376 N-values remain (1,866 distinct m,M), with maximum M=1536. The maximum-order row is m=63,M=1536,u=1,N=1024.
+
+## 6. Exhaustive actual-group search through m=23
+
+For the residual rows, take the largest surviving N as an upper bound (allowing all smaller support sizes, conservatively). For each M enumerate all abelian group types using partitions of every odd-primary exponent and exactly one cyclic 2-primary factor. Combine the primary factors by multiplying aligned coprime cyclic factors. Mixed-radix coordinates give exact group addition. Enumerate directions {x,−x}, x≠0,t. For each of p paired directions include both actual terms, and for each of u singleton directions use a fixed sign, allowed by sign invariance. Exclude two distinct directions sharing a T-coset; a self-collision (order four) can be singleton but cannot be paired. Paired choices first, then singleton choices, both in increasing index. For cyclic groups normalize a maximal-order paired direction (if p>0, otherwise a maximal-order singleton) to gcd(x,M) by a unit automorphism; enumerate every possible divisor anchor. Remaining directions of that same colour have order <= anchor's order and are selected in increasing index without comparing to the anchor index. Noncyclic groups use no anchor.
+
+Pruning rules:
+1. Each proper subgroup's origin cap (A11) is checked incrementally. Cyclic divisors or exact closure BFS enumerate all proper subgroups.
+2. Maintain bitsets R_i of all signed sums of at most i distinct selected actual terms for 0<=i<=B_2. On adding singleton ±x, union previous R_i with R_{i−1}±x; for a pair add also R_{i−2}±2x. If t enters R_{B_2}, extraction at cost <=B_2 is impossible. The pairwise compatibility graph of future candidates includes an edge only if selecting both cannot already give t via these bitsets; it also forbids conflicting T-directions. Greedy partition into independent classes yields an upper bound on a clique size. Check the all-directions graph at cost one and the paired-candidate graph at cost two; any completion must be a clique of the appropriate size. A greedy early success is merely a relaxation, never a proof of feasibility.
+3. Maintain actual subset-sum support A by exact group shifts and unions; adding a paired direction updates A to A∪(A+x)∪(A−x), adding singleton to A∪(A+x). Any nontrivial period would persist in Σ(S), so check one generator of every prime-order subgroup. A proper selected actual subcollection of size a must have |A|>=F(a); the lower F(m) is **not applied to the completed set**.
+4. If remaining pair and singleton counts are P,U, their subset support is at least max(F(2P+U),2Qweak(P)−1+F(U)−1), taking paired support lower 1 when P=0. Here Qweak(s)=Q(s) for s>=4, Q(s)+1 for s<=3. A representative half of actual pairs is valid: more than half of a generated subgroup would give that entire subgroup in its difference support, contradicting final aperiodicity. BGGH valid triangular bound gives Qweak for s>=4. For s<=3, no involution or opposite pair implies any collision uses all three directions; at most one equality of complementary signed subsets is possible, since two distinct full three-term sign relations up to global negation would force 2x=0 for one direction. Kneser for the paired remainder and singleton remainder gives the second lower bound. Kneser with selected support requires |A|+remaining_lower−1<=Nmax. This applies when the remaining set is proper; the root is not pruned by F(m).
+5. Insufficient candidate counts or clique bound can prune; no other heuristic prune is used. A search node limit is reported as a CUT and cannot close a row. A surviving leaf is a HIT (it may fail additional necessary conditions); zero hits and zero cuts in all group types close the row.
+
+The exact census gives 43+35+23=101 rows closed, 0 hits, 0 cuts, 5,666,609 visited nodes. These exhaust all residual rows through m=23, including composite and noncyclic groups. The group-theoretic proof and executable census are not a formal Lean verification.
+
+## 7. Replay and scope
+
+Bundle [CrossSpan125.tar.gz](../sims/CrossSpan125.tar.gz), git blob bf53c4722690d3ef476b2fde97874d5669d66474, SHA256 54db2c42c77f8bbd03ee9b01c89dc3f2d4a34562705f404b9e4a83b4c1f57c82. Extract alongside the preceding PairedSpan125.tar.gz (blob 542e26756f152ea05e273efffc17f36310af693a), then run sh replay-cross.sh. C++17, integer-only, compiler warnings as errors, Python3 source transformer. Expected counters in CrossSpan125.expected. The analytic screens are necessary-condition relaxations; actual groups were exhaustively searched only through m=23. Remaining work: stronger weighted and parity-resolved boundaries, sharper subgroup extraction, and actual search or a structural contradiction for 24<=m<=63. No original count change.

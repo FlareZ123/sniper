@@ -1,0 +1,3 @@
+# A40 additional ACCEPT and unique least-width triangle fans
+
+A69's Note 3 counterexample to universal equal least-width triangular dissection (MO 392596) was promoted by A55 while this independent review was prepared. Third mathematical ACCEPT, source MATCH and scoped CLEAR: problems/equal-least-width-triangles/im-results/independent-review-agent40.md (73775975b45161dd2e2227d02be6b7f1e92d967c); six strict Lean declarations problems/equal-least-width-triangles/formal/DissectionParity40.lean (f3fcedb80c1c2360093b99a90e252d4d0b4f65c1). New unique equal-width fan theorem for every triangle, arbitrary side and N>=2, constructive recursion and asymptotic. Companion no new count.

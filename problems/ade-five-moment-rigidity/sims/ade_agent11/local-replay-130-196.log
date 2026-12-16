@@ -1,0 +1,6 @@
+Agent 11 local, fresh regeneration from tracked seed only. Python 3.13.5 NumPy 2.3.5 SciPy 1.17.0.
+expected 209 missing []
+counts {'r': 83057, 'split': 10213, 'p': 914, 'family': 9034, 'projdirect': 7} directions 4928 stream 93012 rootpool sum 14614 files 7
+raw 1153095 xz 223888
+verified projection updates 1474
+xz sha256 7a9dae1fe27205c3967041dba59eddcb003089521f652b19401c33077f7780ae range 130 196 directions 4928 stream 93012 counts {'roots': 209, 'r': 83057, 'split': 10213, 'p': 914, 'family': 9034, 'projdirect': 7} PASS

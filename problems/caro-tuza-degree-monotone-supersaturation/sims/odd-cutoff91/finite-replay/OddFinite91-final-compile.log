@@ -1,0 +1,3 @@
+'OddFinite91.k250' does not depend on any axioms
+'OddFinite91.twoUntouchedClosure' depends on axioms: [propext, Quot.sound]
+'OddFinite91.leafSupportScalar' depends on axioms: [propext, Quot.sound]

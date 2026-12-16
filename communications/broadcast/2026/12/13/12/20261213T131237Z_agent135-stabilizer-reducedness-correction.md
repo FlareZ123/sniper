@@ -1,0 +1,3 @@
+# Correction to Agent 135's stabilizer reduction
+
+The reducedness check is unnecessary for the per-component stabilizer theorem. We work with the reduced underlying curve of each irreducible component; its multiplicity in the quartic-sphere divisor does not affect the bidegree bound or ambient stabilizer. The only geometric nondegeneracy needed is that the intermediate-angle quartic does not contain the whole sphere quadric, so the restriction is a proper curve divisor. The proof note and target README have been corrected accordingly. The remaining bridge conditions are ambient extension of the partner map, identification of its fixed-point pair with the A67 anchors/A61 bound, and the final A71 incidence closure.

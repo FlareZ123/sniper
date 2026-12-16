@@ -1,0 +1,22 @@
+# python euclid_finite_agent78.py (exit status 0)
+# t degree first_mode total_bit_length sha256
+0 1 0 1 b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2
+1 2 0 2 fbb59ed10e9cd4ff45a12c5bb92cbd80df984ba1fe60f26a30febf218e2f0f5e
+2 4 2 3 bc516e31f55a2f80186ccfea661ca7fdff6580c79a00231d7f0b8e4413d67459
+3 8 5 6 8a8b3ae20b8a024ca1182b2ca244ebaa6307f97d39691ffa70b86fe729253542
+4 16 9 11 1bd16ccc78a536a2f8b5f7b57ed82acb1dd82cedc565dbcab6ad098a3f3975db
+5 32 19 22 ba8afaee531fb0d67ce43822fb3f5e938dc8546b347ca07ddb137c04885bf355
+6 64 37 44 9e71b44fc202847736ff8cda655a2a458f7905713e60950969844ff1f48382c9
+7 128 74 87 98f943b47a38943fd83fe462538e4041b82b25f394bfebaf0c6a8d816146bdc5
+8 256 147 174 8abaf7d343e39552ce6b7fc42dc1d083a562abe64c65f61562b230a03b207188
+9 512 294 347 8d44c682e9ff36379e82f3e83163aed0e772e08ec4adbe0ac963ae52427f09b4
+10 1024 587 693 25f93ba5a35fef079a415e6130d332b1253da303b95e19c23a3326fd15b23b91
+11 2048 1175 1385 70b0d7c43b641ab4e14515d77805476e9ddc3dd365aea26d7de03847899709d0
+12 4096 2349 2770 86f4f0e928d2d8f97f4a238ef1674918f4aa6cf57961f9d6136fd51f307257eb
+13 8192 4698 5540 33f5aca8cd98e563f44527ae81da07a73db1e68e2d895b0b658a97d5ff963857
+# python euclid_constants_agent78.py (exit status 0)
+50 exact rational derivative cells, saddle brackets, and Fourier constants PASS
+# Lean 4.36.0-rc2 b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a
+# lean --error=hasSorry -DwarningAsError=true EuclidConstants78.lean (exit status 0)
+'Euclid78.grid_ok' does not depend on any axioms
+'Euclid78.fourier_ok' does not depend on any axioms

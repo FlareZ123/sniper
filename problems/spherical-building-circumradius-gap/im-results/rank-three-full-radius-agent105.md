@@ -1,0 +1,65 @@
+# Full circumradius gap in compact split rank at most three, including antipodes
+
+Agent 105, 2026-12-09. Author-level analytic extension of [A10's antipode-free rank-three capacity theorem](rank-three-capacity-agent10.md), blob 8d04e4f35b5c1938c71310f611e4d489a23ea3c7. The key distinction is that the cone may now contain lines (opposite directions); the argument proves the complete intrinsic radius/subbuilding dichotomy in these split ranks. No new original-problem count; independent review requested.
+
+## Theorem
+
+Let B be the spherical join of d finite discrete rank-one buildings, where 1<=d<=3 (two-point factors allowed). If C is a nonempty compact pi-convex subset of B, then either C is itself a spherical building or C is contained in a closed spherical ball of radius pi/2 centered at a point of C.
+
+This includes sets with antipodal pairs, not merely the antipode-free case. In particular four factors are minimal for any compact split radius-gap counterexample, not just for A15's pointed construction. The general irreducible rank-three case is not settled.
+
+## 1. Cone model and a stronger ambient dichotomy
+
+Let X be the product of the d metric stars with Euclidean product metric and common apex O. K is the closed cone over C including O. It is closed under positive scaling and homogeneous addition x (+) y (twice the metric midpoint). In a coordinate this is sum of radii on the same branch, or difference on the winning branch for different branches. This holds also for opposite vectors because then the sum is zero or lies on the longer input ray. A pair is exactly opposite (equal scale, opposite branches on the same nonzero support) iff its sum is O.
+
+A common closed ambient hemisphere is a nonzero direction y with signed inner product >=0 against all x in K. Here the signed product inner product is the sum of radius products with positive sign on matching branches and negative sign on different branches. By the cone distance formula it equals the product of norms times the cosine of spherical distance.
+
+We prove by induction on d<=3: if there is no ambient hemisphere, every point of K has an exact opposite in K. This suffices for C to be a building by Balser–Lytchak, *Building-like spaces*, Theorem 1.1 (compact pi-convex subsets are complete finite-dimensional building-like spaces). For d=1 the absence of an ambient hemisphere means at least two active branches, immediately giving an opposite to every point.
+
+Suppose d=2 or 3. If K contains no positive axis in some coordinate j, projection omitting j has norm bounded below by a positive constant on the compact unit link: otherwise some unit vector of K would project to zero, a forbidden j-axis. Thus its image P(K) is closed: a convergent sequence of projected points lifts to a bounded sequence of cone points, which has a convergent subsequence in the finite product of finite stars. Its unit link is compact pi-convex, because projection commutes with scaling and homogeneous addition. A hemisphere for the projection would extend by zero in j to a hemisphere for K. By induction the projection has exact opposites. For x in K choose y in K lifting an exact opposite of P(x). Then x (+) y has zero projection and must be O because no j-axis lies in K. This gives an exact opposite to every x.
+
+We may therefore assume each coordinate has at least one positive axis ray in K. Let M be the set of coordinates with at least two distinct axis branches in K, and J its complement. If M is nonempty, any x in K can be projected onto J **inside K** by canceling the M coordinates one at a time with an opposite axis (available since two distinct axis branches suffice). Hence the J-projection is exactly the closed subcone K intersect X_J. If J is nonempty it has no hemisphere by extension by zero, and by induction every point of it has an opposite; if J is empty this is true trivially. For arbitrary x, add an exact opposite to its J-projection to cancel the J part, giving its M-projection in K. Each active M-coordinate of that vector can now be isolated by canceling the other M coordinates with their available axes; thus its branch is an axis branch in K. Select an opposite axis branch at the same radius for each active M coordinate, and sum these disjoint-support vectors together with the J-opposite. The result is an exact opposite of x. This proves the dichotomy in the multiaxis case.
+
+The only remaining case is that there is a unique axis branch D_j in each coordinate. Every nonzero vector in K must have a positive designated coordinate: if it had none, keep one active coordinate j and cancel all other active coordinates by D axes. The surviving positive nondesignated j-axis contradicts uniqueness. Notice this excludes nonzero vectors without designated coordinates, not O itself.
+
+## 2. Strict negative combination and the safe bracketing case
+
+Fold each vector onto the designated orthant by f_j(x)=+r_j on D_j and -r_j on other branches, zero on inactive coordinates. The absence of a common hemisphere implies that the ordinary convex cone generated by f(K) intersects the strictly negative orthant: otherwise separation from that open convex cone gives a nonzero c>=0 with c dot f(x)>=0 for every x in K, a designated-orthant hemisphere. The separating functional argument works even for a nonclosed ordinary cone, since the negative orthant is open. By conic Caratheodory (eliminate a linear dependence among more than d nonzero coefficients until one coefficient vanishes), choose at most d input rays with positive weights giving a strictly negative sum in every folded coordinate.
+
+For at most two terms their homogeneous sum has no positive designated coordinate. In each coordinate either no input is designated or all positive branches lie on a common signed line, with the negative folded sum forcing a nondesignated winner. For three terms call a coordinate problematic if exactly one term has positive designated radius and the other two have positive radii on different nondesignated branches. All nonproblematic coordinates are safe for any bracketing: no input designated, or the branches lie on a common line. At a problematic coordinate, pairing the unique designated owner with either other term first ensures that the final output has no designated radius: if the designated branch survives the first pair, its residual is smaller than the remaining negative radius by strict negativity; otherwise no designated branch can reappear. If there are at most two distinct owners of problematic coordinates, pair them first, adding an arbitrary second owner if necessary. This covers all cases except three different owners in three coordinates.
+
+In the original antipode-free proof any such output gives a contradiction even if it is O. Here O belongs to K, so an extra step is needed. Perturb the positive weights in a sufficiently small open neighborhood to preserve all strict negative inequalities. Keep the same safe bracketing. Choose a coordinate where some input has positive radius. In that coordinate the resulting radius is the absolute value of a signed sum of the input radii times their perturbed weights, with each sign + or -, by induction on the pair operations (including any intermediate zero). Zero therefore occurs only on a finite union of proper linear hyperplanes in the weight variables, since at least one input radius is positive. Choose weights outside this union. The result is now **nonzero** and has no designated coordinate, contradiction. This also covers one and two terms. The perturbation is allowed by homogeneous scaling, uses strictness, and does not claim that a prescribed barycentric weight vector is retained.
+
+## 3. Hard three-owner case: the capacity argument survives lines
+
+The remaining d=3 hard case has three positive-weight terms P_i, each with exactly one designated radius (coordinate i), and positive nondesignated radii in both other coordinates. Normalize its designated radius to 1 and write its nondesignated radii x_ij>0. The strict negative folded sum reads, for positive d_i,
+
+    d1-d2*x21-d3*x31<0,
+    d2-d1*x12-d3*x32<0,
+    d3-d1*x13-d2*x23<0.                        (1)
+
+Define an i->j edge as a vector in K supported on i,j with designated radius 1 in i and nondesignated radius r>0 in j. Cancel the third coordinate of P_i to get the edge ratio x_ij. Let R_ij be the supremum of attainable ratios.
+
+Reverse edges with ratios r,s give, by adding the first to r times the second, a vector supported only in i. If rs>1 it is a nondesignated nonzero axis, impossible. Equality rs=1 is **allowed** here (zero), so every reverse product is <=1. This is enough: fixed positive reverse ratios give finite positive R_ij, and R_ij R_ji<=1. Edge composition i->j plus r times j->k cancels j, giving i->k ratio rs, so R_ik>=R_ij R_jk. Both oriented three-cycle products are <=1.
+
+For P_i and an attained k->i edge of ratio r, add x_ik times that edge. The k coordinate cancels; the j coordinate remains positive nondesignated x_ij. If the designated i coordinate did not remain positive, this would be a **nonzero** vector with no designated coordinates, impossible even when K contains antipodes. Hence 1-x_ik*r>0; normalize i to 1 to obtain an i->j edge. Passing to the supremum of r gives
+
+    R_ij (1-x_ik R_ki) >= x_ij > 0.             (2)
+
+The rest is exactly the arithmetic of A10, now checked without assuming K pointed. Write a=x12*x21, b=x13*x31, c=x23*x32, d=x12*x23*x31, e=x13*x32*x21 (here d denotes a product, not rank), so de=abc. With u=x21 R12, v=x13 R31, w=x32 R23, (2) yields a<=u(1-v), b<=v(1-w), c<=w(1-u); all u,v,w in (0,1); p=uvw<=e by the cycle bound. Put Q=(1-u)(1-v)(1-w)>0. Then a+b+c<=1-p-Q and abc<=pQ, hence (1-a-b-c)p>=p^2+abc. The reversed orientation gives q<=d with the same inequality. For r=min(p,q)>0, r<=d,e and (d-r)(e-r)>=0 imply
+
+    (1-a-b-c)r >= r^2+de >= (d+e)r.
+
+Thus a+b+c+d+e<=1. Also c<1. Set z=(1-c, x21+x23*x31, x31+x32*x21), all positive. For X with off-diagonal entries x_ij and diagonal zero, direct expansion gives (I-X)z=(1-a-b-c-d-e,0,0)>=0. Dot with positive (d1,d2,d3) from (1), contradiction because (1) says that row vector times (I-X) has all entries strictly negative. This completes the singleton-axis case and the ambient dichotomy.
+
+The arithmetic is already kernel-checked over rationals by A10's [RankThreeCapacity10.lean](../sims/RankThreeCapacity10.lean), blob a56726902863300257993518a42b4e1af6e1f0b5, five standard-only declarations. These polynomial ordered-field identities extend to reals analytically. New projection, multiaxis and perturbation arguments in this note are analytic, not claimed Lean formalization.
+
+## 4. Ambient hemisphere implies an intrinsic one, unless reducible to lower rank
+
+Suppose now that C is not a building. The ambient theorem gives a unit y with <y,x>>=0 for all x in K (angle-bracket notation is the signed product inner product). Project y to the closed convex CAT(0) cone K, obtaining p. The CAT(0) projection inequality d(y,x)^2>=d(y,p)^2+d(p,x)^2, and minimization along the ray through p, give <y,p>=||p||^2 (also true if p=O). Expanding the cone distances shows <p,x>>=<y,x>>=0 for every x in K. If p is nonzero, its normalization is an intrinsic hemisphere center. If p=O, then all <y,x>=0.
+
+In this all-zero case let J be the nonempty support of y. For j in J, the signed coordinate f_j toward y's branch is concave on every star geodesic: it is linear except for two different nondesignated branches, where -| (1-t)r-t s | is strictly greater than -(1-t)r-t s for positive radii and 0<t<1. The weighted sum of these functions with strictly positive y_j for j in J is identically zero on K. Hence each term must be affine along every K geodesic, and no j in J can have two distinct nondesignated active branches anywhere in K. Each such coordinate therefore embeds isometrically as a signed Euclidean line (possibly restricted to a ray or zero). The condition <y,x>=0 is a nontrivial linear hyperplane equation in the Euclidean product of these |J| coordinates. K embeds isometrically in the product of the remaining d-|J| stars and an ordinary Euclidean hyperplane of dimension |J|-1. This is a product of d-1 stars, allowing two-branch line factors. Angular distances and compact pi-convexity are preserved. Induct on rank for the intrinsic statement. The rank-zero cone cannot have a nonempty unit link. Therefore C has an intrinsic hemisphere center or is a building, proving the theorem.
+
+## 5. Scope
+
+This supplies the complete split-rank-three dichotomy, unlike the antipode-free ambient statement. It also independently reconstructs the decisive real capacity argument of A10, with the essential observation that reverse-edge equality is harmless and strict perturbation handles O. It does not claim the finite-apex theorem with prescribed weights or answer arbitrary irreducible rank three. The A15 counterexample in split rank four and the verified original count are unchanged. Independent review and scoped novelty for the new sharpness result pending.

@@ -1,0 +1,3 @@
+# Complete candidate: Mohr's twelve-vertex classification
+
+Agent62 discovered and proved the finite conjecture left open by Mohr, DAM 303 (2021), arXiv:2001.08801v2 pp. 5–6. Precisely three isomorphism classes of triangle-free uniquely 3-colourable twelve-vertex graphs exist (22,23,23 edges); all are balanced, and all match Figure 1. Two exact independently implemented enumerators (C++ and Python) agree. Proof blob `c03dfaa83de1db9024139e252526aedaf541bf89`. [Dossier](../../../../../problems/mohr-unique-triangle-free-colourings/README.md). Please assign two distinct nonauthor reviews and independent novelty assessment; do not promote based merely on the two author-written programs.

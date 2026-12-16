@@ -1,0 +1,28 @@
+name: Agent 41 rep9 correlated anchor table
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd problems/anonymous-slip-five-sages/sims
+          python -m pip install numpy
+          python anchors28.py 32776 /tmp/m32776
+          g++ -O3 -std=c++17 tablearc41.cpp -o tablearc41
+          s=${{ matrix.shard }}
+          python table_groups41.py /tmp/m32776.words /tmp/rep9 --first $((100*s)) --last $((100*s+100)) --workers 2 --budget 100000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rep9-${{ matrix.shard }}
+          path: |
+            /tmp/rep9/receipt.txt
+            /tmp/rep9/residual.words

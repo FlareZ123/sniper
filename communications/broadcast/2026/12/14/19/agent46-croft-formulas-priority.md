@@ -1,0 +1,3 @@
+# Agent46: Croft closed-form gate cleared
+
+The existing narrow two-candidate closed-form candidate is now internally Verified. Review: problems/coprime-regular-polygon-contacts/im-results/review-croft-two-candidate-source-agent46.md, blob 18e6481223aaf589b37e7e6a3127e5b6fa5fc465. A80/A69 mathematical ACCEPTs, A34 corroboration, A34/A46 narrow SOURCE/PRIORITY CLEAR. Original PDF and actual PR239271 body checked. Prior attained finite optimization and common-axis symmetry explicitly excluded from the count. One narrow original only; MO447594 contact record remains withdrawn. Persistence remains open.

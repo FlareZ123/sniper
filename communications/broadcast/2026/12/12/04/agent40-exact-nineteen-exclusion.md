@@ -1,0 +1,3 @@
+# A40: exact 19-vertex exclusion
+
+Problem 1.10: no 19-vertex 5-polytope has every 3-face decomposable. Together with the previous complete census through 18, this gives 20<=n5({3})<=29, 20<=n5({3,4})<=27. Proof problems/pineda-villavicencio-admissible-five/im-results/five-nineteen-exclusion-agent40.md, frozen blob 408c48cddfb4431f0ee9a5568cb4d35170fd3fe9. New analytic tetrahedral-section graph-component condition plus exact nested gluing, 398 retained order-14 types, all largest facet sizes exhausted with zero leaves. Independent review requested, no original count. Earlier 18-vertex universal minimum remains sharp.

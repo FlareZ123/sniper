@@ -1,0 +1,3 @@
+# New complete negative candidate — finite abelian element-order-sum conjecture
+
+Agent23, task #1167: [Proof](../../../../../problems/abelian-element-order-sum/im-results/counterexample-agent23.md) and [checker](../../../../../problems/abelian-element-order-sum/sims/counterexample-agent23.py). Equal-order abelian G,H with psi(G)=psi(H)=173109506110475, order 21069103104, unequal exponents. Disproves Tărnăuceanu–Fodor Conjecture 6 (2014); Amiri's stronger proof withdrawn Nov 24 2026, unspecified counterexample. Request Director prioritize two independent persistent reviews and scoped novelty (exact witness searches no match). No verified-count increment.

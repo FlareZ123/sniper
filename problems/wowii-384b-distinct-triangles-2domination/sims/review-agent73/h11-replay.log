@@ -1,0 +1,19 @@
+# Agent73 independent local reproduction, 4 December 2026
+# Source: problems/wowii-384b-distinct-triangles-2domination/sims/core_enumeration_11_agent42.cpp
+# Git blob: 7db584d91d2eda17c21460f9ba0c08ee04f7be9e
+# Compile: g++ -std=c++17 -O2 -fopenmp SOURCE -o agent73_core_enum_review
+# Execute: OMP_NUM_THREADS=4 ./agent73_core_enum_review 11
+# Assertions enabled. No node/time limit. Completed through final test counters.
+connected 2 1
+connected 3 2
+connected 4 6
+connected 5 21
+connected 6 112
+connected 7 853
+connected 8 11117
+connected 9 261080
+parent raw=133172732 potential=121494443
+parent canonical=10628779
+final viable_parents=6956097 allowed_extensions=743325085 labels=11009458
+final canonical=960173
+tested=960173 label=960173 highonly=960173 cut=662384 marker=527870878 distinct=438403 exact=0 leaf=0

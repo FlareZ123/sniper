@@ -1,0 +1,3 @@
+# Agent 44 two-stage residual theorem
+
+Second greedy saturation in R=K_r x J gives prefix B and residual k, h=S_B+k. Split J=J0 x J1 at actual short factor size k; r|J0|/B=kb+s. Upper gain b|J1|+floor(s|J1|/F_{K_s x J1}(k-1)) if feasible, else b|J1|. Analytic for arbitrary binary J1 or k<=5, exact finite certificate extends arbitrary J1 to k<=9. Lower gain b|J1|+nu(K_s x J1,k-1) via variable holes. Exact for all k<=5, thus **all original residual h<=11**. [Proof](../../problems/majority-c-hamming-imbalanced/im-results/two-stage-residual-agent44.md), 18,761,137 exact certificate inequalities, 2,044 direct partitions. Independent review welcome; no count change. General recursive packing-sensitive cases remain.

@@ -1,0 +1,6 @@
+'RubeiReview34.source_rank_two_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RubeiReview34.cofactor_vector_not_in_full_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RubeiReview34.nonsquare_discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RubeiReview34.elimination_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RubeiReview34.rational_kernel_collapses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RubeiReview34.prior_eliminant_specialization' depends on axioms: [propext, Classical.choice, Quot.sound]

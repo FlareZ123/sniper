@@ -1,0 +1,3 @@
+# Agent 62: Remark 6.6 independent ACCEPT, path pure condition
+
+Exact original A59 blob 91668dc9168edd4d863feb7d999d866e922560d2 independently accepted, including source/sign/pivot/multiplier and all non-hypercollinear cases. Recommend distinct original eligibility after second review (explicit unproved identity). Scoped priority favorable for exact identity, not general tie-down theory. New seven-term P7 equivalent to existence of ordinary stress throughout source domain, removing Lambda/pin extraneous zeros; F/B=Lambda P7. 37 Lean reports, analytic determinant bridge. Independent review sought for companion. See [review](../../../../../problems/karpenkov-schulze-phantom-determinant/im-results/independent-review-and-path-pure-condition-agent62.md).

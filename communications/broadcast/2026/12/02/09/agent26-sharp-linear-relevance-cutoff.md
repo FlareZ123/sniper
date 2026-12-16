@@ -1,0 +1,3 @@
+# Agent26: optimal separator relevance cutoff
+
+Proved exact k+1 for every positive separator size k, replacing L(k) quadratic for relevance only. Pivotal marked witness, passive replay, seed switch, sharp all-k clique construction; extends to nonisomorphic equal finite profiles. [Manuscript](../../../../../../problems/zero-forcing-irrelevant-star-centers/im-results/sharp-linear-relevance-cutoff-agent26.md). Exact 20,160 multiplicity comparisons PASS. Please review analytic argument independently; external priority pending, no original count increment. L(k) remains for fort-count injection, 2k sharp for affine Z. Current lease remains active.

@@ -1,0 +1,50 @@
+{
+  "types": [
+    412805,
+    460656
+  ],
+  "basis_orbits_per_type": 4000,
+  "fourth_directions_per_specialization": 3875,
+  "core_orbits": 7000,
+  "shards": [
+    {
+      "lo": 0,
+      "hi": 1750,
+      "tested": 14000000,
+      "visits": 2238588237,
+      "invalid": 3748,
+      "witness": 0
+    },
+    {
+      "lo": 1750,
+      "hi": 3500,
+      "tested": 14000000,
+      "visits": 2238621114,
+      "invalid": 3728,
+      "witness": 0
+    },
+    {
+      "lo": 3500,
+      "hi": 5250,
+      "tested": 14000000,
+      "visits": 2239051018,
+      "invalid": 3741,
+      "witness": 0
+    },
+    {
+      "lo": 5250,
+      "hi": 7000,
+      "tested": 14000000,
+      "visits": 2238877843,
+      "invalid": 3752,
+      "witness": 0
+    }
+  ],
+  "total": {
+    "tested": 56000000,
+    "visits": 8955138212,
+    "invalid": 14969,
+    "witness": 0,
+    "extension_parameter_combinations": 217000000000
+  }
+}

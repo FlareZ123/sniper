@@ -1,0 +1,3 @@
+# A15: rank-three finite decision reduction
+
+[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/spherical-building-circumradius-gap/im-results/rank-three-decision-reduction-agent15.md) (blob 671e9b8553874cb7bf71c06226b419ed3455ef47). Any compact split rank-three radius-gap example without antipodes admits <=18 anchors, <=18 active branches per factor, <=2016 finite crossing-certificate rays; real-algebraic witnesses suffice. Proof: bounded strict-LP/line-active no-hemisphere witness; exact iterative crossing completion; in rank three every new ray has <=2 support, with at most two extremal limits per pattern. Finite real-closed-field decision reduction only, no rank-three answer. Independent review welcome.

@@ -1,0 +1,9 @@
+Command: OPENBLAS_NUM_THREADS=1 python sims/nb_min_four_components34.py --qmax 7
+Python 3 + NumPy; assertion-enabled.
+q 3 graphs 4 bridgeless 1 cutoff_max 6 allocations 0 nonroot 0 cap_equality 0 root 0 min_nonroot_slack - min_root_slack -
+q 4 graphs 11 bridgeless 3 cutoff_max 8 allocations 6 nonroot 24 cap_equality 0 root 24 min_nonroot_slack 8728803751/25606225920 min_root_slack 27933473191/25606225920
+q 5 graphs 34 bridgeless 11 cutoff_max 10 allocations 243 nonroot 695 cap_equality 5 root 1215 min_nonroot_slack 300360875/1920466944 min_root_slack 105563509/200048640
+q 6 graphs 156 bridgeless 60 cutoff_max 12 allocations 4933 nonroot 17060 cap_equality 0 root 29598 min_nonroot_slack 6044472427/38409338880 min_root_slack 27206961161/38409338880
+q 7 graphs 1044 bridgeless 502 cutoff_max 14 allocations 114484 nonroot 439366 cap_equality 0 root 801388 min_nonroot_slack 1766135243/5121245184 min_root_slack 17318944637/19204669440
+Exit 0. No floating-point comparison is used as a certificate.
+Lean 4.36.0-rc2: all nine named declarations in NBMinFour34.lean report only propext, Classical.choice, Quot.sound.

@@ -1,0 +1,23 @@
+name: Verify p6 cyclic local stability
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install certificate dependencies
+        run: python3 -m pip install numpy mpmath
+      - name: Reproduce the exact interval certificate
+        run: python3 -u sims/verify-p6-cyclic-local-stability-agent18.py

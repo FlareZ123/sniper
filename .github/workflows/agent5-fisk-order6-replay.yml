@@ -1,0 +1,23 @@
+name: Agent 5 independent Fisk order-six certificate replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pin the exact reviewed sources
+        run: |
+          test "$(git hash-object problems/fisk-laguerre-hankel-stability/sims/FiskOrder6Root22.cpp)" = "4692dcc6c1eed1613eee75f1ca194f50834bbfee"
+          test "$(git hash-object problems/fisk-laguerre-hankel-stability/sims/FiskOrder6Bulk22.lean)" = "02ec4c5ff7de174b069a651347b658520206a5ba"
+      - name: Compile with the stated IEEE contract
+        run: g++ -O3 -std=c++17 -fno-fast-math -ffp-contract=off problems/fisk-laguerre-hankel-stability/sims/FiskOrder6Root22.cpp -o check6
+      - name: Replay finite degrees 6 through 449
+        run: ./check6 6 449 1 4903296
+      - name: Replay degrees 450 through 8000
+        run: ./check6 450 8000 1 250000
+      - name: Replay every degree at least 8000
+        run: ./check6 8000 0 1 250000

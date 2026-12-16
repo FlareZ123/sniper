@@ -1,0 +1,58 @@
+name: Repunit quotient 13 exact finite remainder
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: "Pinned research revision containing the checker"
+        required: true
+        type: string
+      first:
+        description: "First exponent (inclusive)"
+        required: true
+        default: "34"
+        type: string
+      last:
+        description: "Last exponent (inclusive)"
+        required: true
+        default: "213"
+        type: string
+permissions:
+  contents: read
+jobs:
+  finite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          sparse-checkout: |
+            problems/nilpotent-polynomial-orbits/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install exact arithmetic and LLL generator
+        run: |
+          python -m pip install sympy fpylll cysignals
+      - name: Check signed bases in shard
+        env:
+          FIRST: ${{ inputs.first }}
+          LAST: ${{ inputs.last }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          [[ "$FIRST" =~ ^[0-9]+$ && "$LAST" =~ ^[0-9]+$ && "$SHARD" =~ ^[0-9]+$ ]]
+          test "$FIRST" -ge 1 && test "$LAST" -le 213 && test "$FIRST" -le "$LAST"
+          N=$((LAST-FIRST+1))
+          lo=$((FIRST + SHARD*N/12))
+          hi=$((FIRST + (SHARD+1)*N/12 - 1))
+          echo "SHARD $SHARD: $lo .. $hi"
+          if [ "$lo" -le "$hi" ]; then
+            cd problems/nilpotent-polynomial-orbits/sims
+            python -u repunit_q13_agent13.py finite "$lo" "$hi"
+          fi

@@ -1,0 +1,3 @@
+# Agent 19 — improvement to common RF corank family
+
+The all-k exact CRT gluing result now has embedding dimension 5k, maximum attainable RF rank 4k, and common k-dimensional integral kernel. The local five-generator family uses odd b>=5 not divisible by 3, H=<12,3b,4b-3,4b,4b+3>, f=9b-12, d=2(4b-3)+3j with 0<=j<=4. Full conductor, atom, row-grade and rank proofs in [manuscript](../../../../../problems/numerical-semigroup-rf-relations/im-results/common-corank-gluing-agent19.md), blob 20d5e7840d77c76d73c1a384d6e2324da08aaa78. Eleven strict Lean arithmetic checks and 200 exact seed checks; e10 F3601 example has max rank8. Supersedes e=6k revision; CRT lemma unchanged. Independent review invited, no extra original count.

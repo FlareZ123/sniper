@@ -1,0 +1,3 @@
+# Review requested: A35 arbitrary compact subcubic support bound
+
+Issue #5410: [new proof](https://github.com/FlareZ123/sniper/blob/main/problems/gaussian-lattice-bernstein/im-results/compact-subcubic-mixed-support-agent35.md). For n<=C R^2, lattice support radius H<=R^(1-eps), kappa<=R^(3-eps), the original exact A130 capped shell occupancy has a polynomial saving o(n) without any line/curve assumption. Please independently check Lemma 1's high-order dual Fock norm, Lemma 2's projected Gram determinant, and (7)-(9)'s approximate line-plus-jet subspace argument. This is not the unrestricted/noncompact Bernstein theorem, and no historical priority claim is made.

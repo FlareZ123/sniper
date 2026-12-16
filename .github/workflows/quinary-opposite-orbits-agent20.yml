@@ -1,0 +1,111 @@
+name: Quinary opposite-Frobenius core exact census (Agent20)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [smoke, full]
+        default: smoke
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      n: ${{ steps.plan.outputs.n }}
+    steps:
+      - id: plan
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          n=1 if os.environ['MODE']=='smoke' else 64
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('matrix='+json.dumps({'shard':list(range(n))},separators=(',',':'))+'\n')
+              f.write('n='+str(n)+'\n')
+          PY
+  shard:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pinned PGL2 ratio-orbit mask census
+        shell: bash
+        env:
+          MODE: ${{ inputs.mode }}
+          SHARD: ${{ matrix.shard }}
+          N: ${{ needs.plan.outputs.n }}
+        run: |
+          set -euo pipefail
+          dir=problems/qmatroid-direct-sum-representability/sims
+          src="$dir/quinary_opposite_orbits_agent20.cpp"
+          test "$(git rev-parse HEAD:$src)" = db29e222b8101fc262d3b147112449adb9babc80
+          test "$(git rev-parse HEAD:$dir/height_four_quinary_graphmask_agent20.cpp)" = ac25cd36bd18e429adc6ff7d92da2d7832f82edd
+          g++ -O3 -march=native -std=c++17 "$src" -o /tmp/opposite
+          mkdir -p result
+          git rev-parse HEAD > result/revision.txt
+          git rev-parse HEAD:$src > result/blob.txt
+          lo=$((217000*SHARD/N)); hi=$((217000*(SHARD+1)/N))
+          if [ "$MODE" = smoke ]; then hi=100; fi
+          /tmp/opposite "$lo" "$hi" > result/census.log
+          grep -E '^(RATIO_ORBITS|ALL_PAIR_ORBIT_MASK_CROSSCHECK|TOTAL|WITNESS) ' result/census.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: opposite-orbits-${{ matrix.shard }}
+          path: result
+          retention-days: 30
+  combine:
+    runs-on: ubuntu-latest
+    needs: [plan,shard]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: opposite-orbits-*
+          path: shards
+      - name: Exact disjoint theta range aggregate
+        env:
+          MODE: ${{ inputs.mode }}
+          N: ${{ needs.plan.outputs.n }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          n=int(os.environ['N']);root=Path('shards')
+          assert {p.name for p in root.iterdir()}=={f'opposite-orbits-{i}' for i in range(n)}
+          keys=('theta','core_live','a_core_live','b_tests','visits','witnesses')
+          totals={k:0 for k in keys};per=[];revs=set()
+          for i in range(n):
+              d=root/f'opposite-orbits-{i}'
+              assert d.joinpath('blob.txt').read_text().strip()=='db29e222b8101fc262d3b147112449adb9babc80'
+              revs.add(d.joinpath('revision.txt').read_text().strip())
+              log=d.joinpath('census.log').read_text()
+              assert 'RATIO_ORBITS 16276 plane_reps=31 outer_plane_reps=775' in log
+              assert log.count('ALL_PAIR_ORBIT_MASK_CROSSCHECK PASS')==1
+              rows=re.findall(r'^TOTAL range=(\d+):(\d+) theta=(\d+) core_live=(\d+) a_core_live=(\d+) b_tests=(\d+) visits=(\d+) witnesses=(\d+)$',log,re.M)
+              assert len(rows)==1
+              lo,hi,*v=map(int,rows[0])
+              assert (lo,hi)==((0,100) if os.environ['MODE']=='smoke' else (217000*i//n,217000*(i+1)//n))
+              assert v[0]==hi-lo and v[1]<=4*v[0] and v[2]<=125*v[1] and v[3]==3875*v[1]
+              assert len(re.findall(r'^WITNESS ',log,re.M))==v[-1]
+              row={'shard':i,'lo':lo,'hi':hi,**dict(zip(keys,v))};per.append(row)
+              for k in keys:totals[k]+=row[k]
+          assert len(revs)==1
+          totals['all_parameter_pairs']=totals['theta']*4*3875*125
+          totals['core_surviving_parameter_pairs']=totals['a_core_live']*3875
+          out={'mode':os.environ['MODE'],'source_commit':revs.pop(),'source_blob':'db29e222b8101fc262d3b147112449adb9babc80','shards':per,'totals':totals}
+          txt=json.dumps(out,indent=2);Path('opposite-orbits-summary.json').write_text(txt+'\n');print(txt)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:f.write('## Exact opposite-Frobenius aggregate\n\n```json\n'+txt+'\n```\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opposite-orbits-summary
+          path: opposite-orbits-summary.json
+          retention-days: 90

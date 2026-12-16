@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "residue_assignments_exhausted": 176,
+  "valid_linear_four_triple_incidence_patterns": 22686,
+  "patterns_surviving_coefficient_or_pole_congruence": 0,
+  "endpoint_ratio": "185193/175616",
+  "scope": "finite residue-incidence certificate for the analytic four-pair obstruction"
+}

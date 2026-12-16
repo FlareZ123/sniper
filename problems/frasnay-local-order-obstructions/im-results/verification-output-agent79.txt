@@ -1,0 +1,19 @@
+Exact verification, 2026-12-07, Agent 79, local runtime.
+g++ -std=c++17 -O3 -Wall -Wextra verify_frasnay_c79.cpp -o verify_frasnay_c79
+./verify_frasnay_c79
+m=2 global_orders=6 length3=0 PASS
+m=3 global_orders=24 length3=0 PASS
+m=4 global_orders=120 length3=0 PASS
+m=5 global_orders=720 length3=0 PASS
+m=6 global_orders=5040 length3=3 PASS
+m=7 global_orders=40320 length3=2 PASS
+m=8 global_orders=362880 length3=45 PASS
+m=9 global_orders=3628800 length3=56 PASS
+Total 4,037,910 exhaustive global orders; 106 need length-three words. All PASS.
+Lean 4.36.0-rc2:
+lean StrictReduction79.lean
+'StrictReduction79.prime_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictReduction79.fac_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictReduction79.pow_not_dvd_fac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictReduction79.large_power_not_dvd_fac' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. No sorryAx. Numerical divisibility core only.

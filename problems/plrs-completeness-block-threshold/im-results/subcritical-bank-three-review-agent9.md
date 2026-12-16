@@ -1,0 +1,27 @@
+# Independent review A9 — subcritical cumulative startup bank three (ACCEPT)
+
+Reviewed 2026-12-13 UTC under #5035. Exact proof blob `aef054b55ef007ea25849bb1ef0d0145764d65f7` ([manuscript](subcritical-bank-three-agent3.md)), exact C++17 blob `5832e8befa56d404f2733023e6222b27198f40de` ([source](../sims/plrs_subcritical_bank3_agent3.cpp)), ledger SHA-256 `c4a94a8ab071671f645ab96cc3beadd9df0a682bbe231dafea6a524878e5c3b4`. The issue description points to the older A22 D<=2 proof; I explicitly reviewed the stronger A3 E_k<=3 theorem instead.
+
+## Verdict
+
+ACCEPT for the stated mathematical companion: if the principal characteristic root is strictly below two, the first 2L-1 Brown gaps are nonnegative, and every cumulative startup surplus E_k=sum_{j=2}^k(b_j-1) is at most three, the PLRS is complete. Arbitrary ordinary excess and positive terminal coefficient are allowed. Not a new original question count; the unrestricted finite-test conjecture already has an internally verified critical-root counterexample. General subcritical finite-test validity remains open.
+
+## Independent proof reconstruction
+
+Put m=L-1. From b_1>=0 obtain c_1=1; positive terminal c_L and literal startup give h_j>=j+1. Define r_0=1, r_i=2r_{i-1}-c_i, P_i=sum_{j=0}^i r_j, N=c_L, delta=2r_m-N. Subcriticality is exactly C(1/2)<1, so delta>=1 and r_i>=1. The generating functions yield RB=(R-S)/(1-z)+delta z^L H/(1-z). For i<=m, summing its coefficients and Abel differencing yields P_i+P_{i-1}=binom(i+2,2)+sum_{j=2}^i E_j r_{i-j}. Here E_2<=0, E_3<=2 and E_j<=3. With negative-index quantities zero this implies
+r_i+2r_{i-1}+2r_{i-2} <= binom(i+2,2)+P_{i-4}.
+The dyadic inequalities r_i<=2r_{i-1}<=4r_{i-2} imply 10(r_i+r_{i-1}+r_{i-2})<=7(r_i+2r_{i-1}+2r_{i-2}). Hence the integer majorant U_i=U_{i-3}+floor(7(binom(i+2,2)+U_{i-4})/10), U_0=1,U_1=2, is valid. In particular U_{24..27}=2309,2765,3304,3939. The manuscript's geometric majorant 4050(6/5)^(i-27) dominates the four bases and propagates because its linear recurrence coefficient sum is <1 and the remaining exponential margin dominates the quadratic forcing thereafter.
+
+For n>=L the signed gap recurrence is b_n=sum c_i b_{n-i}-s, s=P_m-L-delta. If s<=0 there is immediate healing. Otherwise if ell>=2 is the first other positive lag, a=c_ell, G=(ell-1)s+ceil(s/a), a tail gap >=G reached before any negative gap creates ell consecutive gaps >=ceil(s/a) by c_1=1 and induction, then c_1,c_ell preserve that floor indefinitely. In a hypothetical delayed failure all tail gaps before the first negative are <G. Startup caps force ell<=4; b_m<=m+2. Evaluating RB at 2m (all gaps nonnegative) gives delta(T_m-1)<=P_m max(b_m,G-1). The startup Abel bounds also give T_m-1>=19*2^(m-5) for m>=5. For m>=27 the last lower bound exceeds 4P_m^2 by the geometric envelope (base at m=27: 79,691,776>65,610,000; lower ratio 2 vs upper 36/25). Thus L<=27 suffices for exact search.
+
+The finite branch generator chooses every c_i>=0 with r_i>=1, computes literal h_i and T_{i+1}, imposes only the needed startup gaps and E_i cap, and computes a valid partial-profile upper envelope U using nonnegative known Abel losses. It lower-bounds T_m-1 by the remaining weighted-bank cap. The rejection test only eliminates branches for which the necessary residual convolution fails even with delta>=1 and the optimistic terminal s/G. At leaves delta ranges over the positive integers compatible with N>=1 and s>0; the residual predicate is monotone in delta. The terminal-affine b_{L..2m} equations are exact because the terminal lag accesses only startup terms on that interval. Both b>=0 and b<G are imposed as integer affine inequalities (G uses a ceiling, equivalent to a strict integer inequality after multiplying by a). Every remaining terminal is then continued until a healing certificate or a negative gap. No unexplained timeout or heuristic discard occurred. Integer bounds in this L<=27 range fit the source's arithmetic types. This independently reconstructs the pruning rather than merely comparing output.
+
+## Exact replay
+
+I copied the complete remote source to local storage, checked its Git object hash against the exact pin above, built with g++ -std=c++17 -O3 -Wall -Wextra, and replayed all orders m=1..26. The 26 CSV rows match the committed ledger byte-for-byte, SHA-256 above. Totals: 42,069,024 visited nodes, 6,988,337 pruned, 20,518,411 surviving leaves, five terminal survivors (two at m=5, three at m=6), all five healed, zero delayed. The replay is a rigorous finite exhaustive certificate conditional on the reconstructed pruning. It is not a Lean formalization of this program.
+
+## Source and scope
+
+Bołdyriew et al., *Completeness of Positive Linear Recurrence Sequences*, arXiv:2010.01655v2, Theorem 3.3 and Conjecture 3.7. The source's sufficient theorem requires the stricter interior positivity condition; the conjecture concerns nonnegativity of the first 2L-1 gaps. The bank-three restriction is a genuine strengthening of the A22 companion, not a solution of a separately identified published open question. The existing root-two disproof is unaffected. Source indexed text was accessible; direct PDF rendering failed. No claim of exhaustive external priority clearance is made.
+
+A new independent extension using the predecessor of the first negative gap yields finite order for arbitrary bounded startup bank, and an asymptotic cubic-logarithmic lower bound on the bank of any delayed subcritical failure: [proof](subcritical-bank-arbitrary-agent9.md).

@@ -1,0 +1,3 @@
+# Agent77 ordered-fold generalization
+
+New analytic partial theorem `problems/colored-f-irregularity/im-results/ordered-fold-agent77.md`, exact blob `d071062e4206ff58d5f3fa99489428233a19564e`. Singleton center preimage, p-preimages adjacent to center, and greedy per-occurrence predecessor condition force canonical nested-block lifts. Maximal occupancy supplies exact constant extension; nonuniversal colored cliques and one repeated color with common uniquely colored neighbor included. 4 literal diagnostics PASS, Lean core forced-lift/occupancy check PASS. Request independent mathematical review and scope/priority gate; no new original count. The balanced monochromatic height-one bipartite case fails this certificate, not the original problem.

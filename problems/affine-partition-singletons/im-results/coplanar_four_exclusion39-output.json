@@ -1,0 +1,340 @@
+{
+  "version": 1,
+  "field": 17,
+  "template": [
+    [
+      -1,
+      -1,
+      1,
+      1
+    ],
+    [
+      -1,
+      0,
+      0,
+      1
+    ],
+    [
+      -1,
+      0,
+      1,
+      0
+    ],
+    [
+      -1,
+      1,
+      -1,
+      1
+    ],
+    [
+      -1,
+      1,
+      0,
+      0
+    ],
+    [
+      -1,
+      1,
+      1,
+      -1
+    ],
+    [
+      0,
+      -1,
+      0,
+      1
+    ],
+    [
+      0,
+      -1,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      -1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      -1
+    ],
+    [
+      0,
+      1,
+      -1,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      -1
+    ],
+    [
+      1,
+      -1,
+      -1,
+      1
+    ],
+    [
+      1,
+      -1,
+      0,
+      0
+    ],
+    [
+      1,
+      -1,
+      1,
+      -1
+    ],
+    [
+      1,
+      0,
+      -1,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      -1
+    ],
+    [
+      1,
+      1,
+      -1,
+      -1
+    ]
+  ],
+  "scalar": [
+    {
+      "k": 12,
+      "b3": 18,
+      "b4": 12,
+      "largeClassDefectLowerBound": 20,
+      "remainingCollisions": 60,
+      "parallelMaximum": 5
+    },
+    {
+      "k": 13,
+      "b3": 22,
+      "b4": 15,
+      "largeClassDefectLowerBound": 20,
+      "remainingCollisions": 68,
+      "parallelMaximum": 4
+    },
+    {
+      "k": 14,
+      "b3": 26,
+      "b4": 18,
+      "largeClassDefectLowerBound": 20,
+      "remainingCollisions": 78,
+      "parallelMaximum": 4
+    },
+    {
+      "k": 15,
+      "b3": 30,
+      "b4": 21,
+      "largeClassDefectLowerBound": 20,
+      "remainingCollisions": 90,
+      "parallelMaximum": 4
+    },
+    {
+      "k": 16,
+      "b3": 35,
+      "b4": 24,
+      "largeClassDefectLowerBound": 21,
+      "remainingCollisions": 100,
+      "parallelMaximum": 4
+    },
+    {
+      "k": 17,
+      "b3": 40,
+      "b4": 28,
+      "largeClassDefectLowerBound": 21,
+      "remainingCollisions": 112,
+      "parallelMaximum": 4
+    },
+    {
+      "k": 18,
+      "b3": 45,
+      "b4": 32,
+      "largeClassDefectLowerBound": 21,
+      "remainingCollisions": 126,
+      "parallelMaximum": 3
+    },
+    {
+      "k": 19,
+      "b3": 51,
+      "b4": 36,
+      "largeClassDefectLowerBound": 21,
+      "remainingCollisions": 138,
+      "parallelMaximum": 3
+    }
+  ],
+  "results": [
+    {
+      "total": 51,
+      "weightVectors": 21,
+      "enumerationNodes": 2815,
+      "timeSets": 105,
+      "cases": 2205,
+      "minimum": {
+        "defectLowerBound": 38,
+        "highTimes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "weightIndex": 3,
+        "weights": [
+          3,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          2,
+          1,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          3
+        ],
+        "perTimeDefects": [
+          0,
+          0,
+          0,
+          0,
+          3,
+          2,
+          3,
+          3,
+          3,
+          2,
+          6,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3
+        ]
+      },
+      "histogram": {
+        "38": 6,
+        "39": 252,
+        "41": 36,
+        "42": 120,
+        "43": 72,
+        "44": 81,
+        "45": 756,
+        "47": 24,
+        "48": 156,
+        "49": 48,
+        "50": 84,
+        "51": 360,
+        "52": 42,
+        "53": 168
+      }
+    },
+    {
+      "total": 50,
+      "weightVectors": 657,
+      "enumerationNodes": 79970,
+      "timeSets": 105,
+      "cases": 68985,
+      "minimum": {
+        "defectLowerBound": 37,
+        "highTimes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "weightIndex": 125,
+        "weights": [
+          3,
+          3,
+          3,
+          3,
+          2,
+          3,
+          2,
+          3,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          2,
+          3,
+          3
+        ],
+        "perTimeDefects": [
+          0,
+          0,
+          0,
+          0,
+          3,
+          2,
+          3,
+          3,
+          3,
+          2,
+          5,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3
+        ]
+      },
+      "histogram": {
+        "37": 24,
+        "38": 246,
+        "39": 5877,
+        "40": 288,
+        "41": 1560,
+        "42": 4596,
+        "43": 5736,
+        "44": 1320,
+        "45": 19968,
+        "46": 384,
+        "47": 1608,
+        "48": 3312,
+        "49": 4560,
+        "50": 2760,
+        "51": 10374,
+        "52": 1572,
+        "53": 3840,
+        "55": 960
+      }
+    }
+  ],
+  "transcriptSHA256": "2eef157b2348362144c290d6c986a5fe96b7abbcad45cc986e5062de6ca8ce8b",
+  "verdict": "PASS: no coplanar four-high configuration with T=50 or51 and D<=14"
+}

@@ -1,0 +1,1 @@
+If available, please independently review Lau II Conjecture 3.2 combined proof cf30e467aeb6c29c38529ef9d7665e69a2371fc3 (problems/lau-lat-even-spiders/im-results/all-lengths-agent1-agent9.md). A56 already accepted and scoped priority CLEAR. A1/A9 are coauthors and cannot be independent reviewers. Please check all residue families and lower bound; acceptance not presumed.

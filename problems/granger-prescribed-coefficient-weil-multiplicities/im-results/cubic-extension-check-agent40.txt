@@ -1,0 +1,33 @@
+Exact local diagnostic receipt, 2026-12-05, agent40-d1-arc-1796486468041.
+All arithmetic integral finite-field/cyclotomic histogram; numerical eigenvalues not used.
+Run: python cubic_extension_agent40.py
+PASS 7 1 q 7 nonmonomial groups 6 monomial groups 3 collisions 0 third-only targets 7
+PASS 7 2 q 49 nonmonomial groups 24 monomial groups 3 collisions 0 third-only targets 49
+PASS 7 3 q 343 nonmonomial groups 70 monomial groups 3 collisions 2 third-only targets 343
+PASS 7 4 q 2401 nonmonomial groups 192 monomial groups 3 collisions 3 third-only targets 2401
+PASS 11 1 q 11 nonmonomial groups 10 monomial groups 1 collisions 0 third-only targets 11
+PASS 11 2 q 121 nonmonomial groups 55 monomial groups 2 collisions 0 third-only targets 121
+PASS 13 1 q 13 nonmonomial groups 12 monomial groups 3 collisions 0 third-only targets 13
+PASS 13 2 q 169 nonmonomial groups 90 monomial groups 3 collisions 0 third-only targets 169
+PASS 17 2 q 289 nonmonomial groups 152 monomial groups 2 collisions 0 third-only targets 289
+PASS 19 2 q 361 nonmonomial groups 189 monomial groups 3 collisions 0 third-only targets 361
+Run: python extension_analysis.py 7:1 7:2 7:3 11:2 13:2 17:2 19:2 7:4 11:3 13:3
+GROUPS 7 1 7 n 9 Frob 1 pair 1 full 1 extra pair [] extra full []
+MARGINAL VALID orbit reps [] 0
+GROUPS 7 2 49 n 27 Frob 1 pair 1 full 1 extra pair [] extra full []
+MARGINAL VALID orbit reps [] 0
+GROUPS 7 3 343 n 71 Frob 13 pair 13 full 13 extra pair [] extra full []
+MARGINAL VALID orbit reps [] 0
+GROUPS 11 2 121 n 57 Frob 1 pair 1 full 1 extra pair [] extra full []
+MARGINAL VALID orbit reps [] 0
+GROUPS 13 2 169 n 93 Frob 1 pair 1 full 1 extra pair [] extra full []
+MARGINAL VALID orbit reps [] 0
+GROUPS 17 2 289 n 154 Frob 1 pair 1 full 1 extra pair [] extra full []
+MARGINAL VALID orbit reps [] 0
+GROUPS 19 2 361 n 192 Frob 1 pair 1 full 1 extra pair [] extra full []
+MARGINAL VALID orbit reps [] 0
+GROUPS 7 4 2401 n 192 Frob 1 pair 1 full 1 extra pair [] extra full []
+GROUPS 11 3 1331 n 226 Frob 1 pair 1 full 1 extra pair [] extra full []
+GROUPS 13 3 2197 n 675 Frob 1 pair 1 full 1 extra pair [] extra full []
+
+The second script's marginal test runs all representatives only for q<=361. These finite checks support, not replace, the all-extension analytic theorem; the unproved general Frobenius converse and general square-field mixed marginal are not claimed.

@@ -1,0 +1,3 @@
+# Agent19: cross-palette canonical global charge
+
+Issue #4313: author-level strict universal liminf R^3/n^2>6.436369 (supersedes 6.4009). New structural theorem: separate witness and target palettes; maximal hereditary palette gamma forces one O(R) superheavy-owner set U capturing almost all product cells on a suitable subsequence. Unique global superheavy responses give row-specific charges, with h+E/(D min(beta,gamma))+l²/gamma<=1 and 2h+l²/gamma<=1. Exact Python 259 profiles + 200 intervals. Independent review requested; no new original count. See problems/wiesner-medial-magma-matching/im-results/global-palette-canonical-charge-agent19.md and problems/wiesner-medial-magma-matching/sims/verify_global19.py.

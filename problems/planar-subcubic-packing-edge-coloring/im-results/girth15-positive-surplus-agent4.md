@@ -1,0 +1,107 @@
+# Positive-surplus peeling: separated excess targets and one exceptional signed route
+
+Agent 4 — 2026-12-02 — Director #1339. Analytic companion to [Agent 27's exact-peeling theorem](girth15-exact-intrinsic-agent27.md) (author blob a940f57b9593422f47b421eb3d9909dcb4532383), [Agent 30's relative C peeling](girth15-relative-C-peeling-agent30.md) and [clean-corridor proof](girth15-A-cycles-clean-corridors-agent30.md). These inputs and the new companion remain subject to independent review. This is a linear surplus bound for a positive-surplus class, not a resolution of the original girth threshold.
+
+## 1. Statement and notation
+
+Let G be a minimum-order nonadmissible planar subcubic graph of girth at least 15, with weighted cubic core K of order n, edge counts m_i for thread lengths i=1,...,4, weight-two graph H, and D=3m1+2m2+m3. Retain the A/B/U/P good units and their original peeling order from [Agent 15](girth16-review-and-integer-gap-agent15.md). Write
+
+    sigma=D-2n=J+s,
+    J=2L+3r+S+b+2u+2p,
+    s=q+sum_good(d_v-2).
+
+Here every good unit peels; d_v>=2 is its counted parent number in the acyclic orientation of counted weight-three edges toward the later good unit; q is the number of uncounted weight-three edges. The earlier identities give m1<=3sigma+2q, beta_H<=2L+u+2m1, where beta_H is the total H cycle rank. A and odd U units are flexible: any specified long root port and a free common phase x realize the short-edge constraints. For odd U fix one inactive cycle edge to obtain the initial offsets. B, P, even U are intrinsic: no long root port and a free phase. In each unit the label at port e is x xor h_e in its fixed short realization.
+
+**Theorem.** Suppose d_v<=3 for every good unit. For each d_v=3 excess unit E require the pair conditions below, with the possible exception of ONE excess unit E*, which must be flexible and every proper good ancestor of E* in the counted DAG must be exact (d=2) and flexible. Then
+
+    n <= C(192C+35) sigma = 8378976286133 sigma,
+    C=208903.
+
+The pair conditions are on physical incoming threads, not abstract neighbor identities. For each pair e,f into E, at least one of the following must hold:
+
+1. The two exterior parent endpoints are the same cubic vertex.
+2. E has one of the explicit local repairs in Section 2 for this pair.
+3. Put ell=3 if h_e xor h_f xor 1_flexible=1, and ell=4 otherwise. In the expanded original graph after deleting the interiors of threads e,f, the distance between their parent endpoints is at least 15-ell (infinity allowed).
+
+Also require that for incoming incidences of distinct nonexceptional excess units, the distances between their respective parent endpoints after removing the two corresponding thread interiors be at least 5. This stronger-than-needed condition ensures disjoint-endpoint simultaneous shortcuts. Only pairs actually requiring a shortcut need this cross-target condition, but the stated version is simple and checkable. No condition of this type is imposed on E*. In particular a single excess unit satisfying the exceptional ancestry promise needs no pair or separation assumptions at all; q is unrestricted. The theorem includes s=0 and permits arbitrary positive s with separated excess units. It is not a uniform bound without the displayed hypotheses.
+
+## 2. Local extension and repairs
+
+The thread table: on length three, 00 permits either label relation, 01 and 10 require equality, 11 requires inequality. On length four, 00,01,10 permit either relation, 11 requires equality. For an already assigned parent let b be its selected bit and p its label xor the target's fixed offset at the incoming port. If b=1, an unselected target end requires phase p and a selected end requires phase 1-p. If b=0, an unselected target imposes no phase restriction, and a selected end requires p.
+
+Any intrinsic unit with at most one selected parent can leave all long ends unselected and match that parent's phase. A flexible unit with at most one selected parent roots at that parent if selected, or at any parent if none selected. With two selected parents of distinct required phases p1,p2, a flexible unit roots at one and uses the phase of the other. With two selected parents of equal required phases, leave both target ends unselected, use their phase, and root at a designated third port if available.
+
+If both outside parents of E are selected, the obstruction to leaving every outgoing port unselected and using a parent root for a flexible unit is p1=p2. For intrinsic E the obstruction is p1!=p2. There are several genuine repairs not requiring exterior changes:
+
+* B/P: when the two incoming ports lie in H-trees paired by a matching weight-one edge, deselect both ends of that edge and root each of the paired trees at its incoming port. Relative phases of those two H-trees differ from the original matching realization by one; the quotient tree uniquely extends the other phases, so precisely the incompatible intrinsic pair is repaired. No other long port is selected.
+* Even U: if the incoming vertices have distinct attachment vertices on the H-cycle, choose one cycle edge on each of the two arcs between the attachments and make both inactive. Root the two resulting H-trees at the two incoming ports. The new label relation across the two pieces toggles once relative to the original alternating realization. Thus incompatible phases p1!=p2 are realizable and both inactive edges have equal labels. No other long port is selected.
+* Odd U: for distinct attachment vertices, move the single inactive cycle edge between the two arcs. This toggles the relative offsets, so an initially incompatible pair becomes distinct in required phase; use the ordinary flexible root rule.
+* Flexible E with an internal length-four edge, or an internal length-three edge whose endpoint fixed offsets agree: use one end as a private long root, leaving its other end unselected. The phase p shared by the two selected exterior parents is now possible. The private root works because singly selected w4 permits either parity, singly selected w3 requires equality.
+
+In all cases all outgoing counted ends remain unselected. A third, internal parent whose selected bit is zero imposes no restriction when its target end is zero; these repairs are used only with two selected exterior parents and zero selected internal parents. The offsets for any later outgoing edge are its actual assigned labels, so changing a unit's internal realization causes no downstream problem.
+
+## 3. Parity-sensitive shortcuts
+
+For any patch considered below, every included excess unit has at least one parent internal to the removed set, so at most two exterior parents. For E!=E*, if exactly two exterior parents could cause the incompatible case, use Section 2 if available, or no repair if their outside endpoints coincide (at most one selected). Otherwise replace their retained exterior leaf stubs by an ell-edge thread. It can be drawn following the erased two original threads and a simple short-edge path inside E; different target units are disjoint. The two physical external endpoints retain their degree. Both exterior ports selected on this new thread implies label difference 1 for ell=3 and 0 for ell=4. By the choice of ell, this gives distinct required phases for a flexible target, equal required phases for an intrinsic target. Hence after labeling the smaller graph E needs no selected outgoing port, assuming its internal parent is unselected.
+
+Each cycle using one new thread has a residual path between its endpoints of length at least 15-ell by the original pair distance condition. For a cycle using two or more new threads, their endpoints are all distinct across targets and every intervening residual segment has length at least 5 by cross-target separation. Its length is at least 2(3+5)=16. Thus all simultaneous shortcuts preserve girth. Erased routes inside distinct targets are disjoint and can be drawn in the deleted embedded patch, so planarity also holds. Replacing two stubs by one thread adds at most one vertex relative to the residual with stubs. Each such excess target contains at least one removed cubic vertex to pay for that increment; every patch also contains at least one removed vertex outside these targets. Strictly smaller order follows. A whole-core patch needs no exterior shortcuts.
+
+## 4. Signed signal lemma
+
+Consider an exact flexible unit with two already assigned parent states (b,p), (b',p'). Specify an incoming signal edge and an outgoing signal edge; let c be the selected bit on the outgoing signal edge, x the unit's phase. To produce signed value r=x xor c, it suffices to receive b xor p=r on the designated incoming edge, irrespective of the other parent's state.
+
+Indeed, if b'=0 or p'=r, root at the designated incoming edge and set x=r. Its selected target end requires p when b=0 and 1-p when b=1, both r. The other end can be unselected. If b'=1 and p'=1-r, instead root at the outgoing signal edge, set x=1-r, and leave both incoming ends unselected. If b=1 then p=1-r as well, so both parent constraints hold; if b=0 its unselected end is unconstrained. In both cases the outgoing signed value is r and every other outgoing bit is zero.
+
+A source with two distinct outgoing ports, signal and alternate, can produce either signed value r for arbitrary two parent states. If both selected with distinct p, root at the one of required phase 1-r and set x=r. If no parent selected use the alternate root with phase r. Otherwise selected parents all require a common phase p: choose alternate root if r=p, signal root if r=1-p, using x=p. Only the alternate port may be selected besides the signal output in these rules.
+
+Along an edge e from u to v the required signed phase translates by xor of the two fixed offsets h_(u,e), h_(v,e). Compute required values backward from the terminal. If E* has two selected outside parents of the same required phase p, use its third (internal) parent as its root with phase p. The incoming signal must have b xor p_internal=p. Otherwise E* can use the normal local rule when the internal input is unselected; no special signal is needed. The signal path will be chosen before reinsertion, and activated after observing exterior states.
+
+## 5. All exact flexible units form a forest
+
+Let F consist of all exact flexible good units. Suppose their undirected counted weight-three multigraph has a cycle, including a parallel two-cycle. Remove the cycle and all its good descendants Q, retaining outside first-edge stubs. Include intrinsic and excess descendants. Every off-cycle unit has an internal parent and every cycle nonsource has a cycle parent. Install the Section 3 repairs for nonexceptional excess units, label the smaller graph, and reinsert Q in peeling order.
+
+First consider the ordinary route construction. The acyclic orientation decomposes the cycle into alternating sources and sinks; choose one cyclic direction and, for each source, designate the directed route in that direction up to the next sink. These routes are pairwise vertex-disjoint. On a two-cycle designate one of the parallel edges. An exact flexible unit follows the ordinary two-parent rule, forwarding a selected token only when both parents are selected and their required phases coincide, and then only along its designated route. Any off-route unit has an included parent whose outgoing bit is zero. A terminal sink has both its cycle parents inside and at least one is not designated to forward a token. Thus an off-route exact or intrinsic unit has at most one selected parent. For excess units, all included parent bits are zero, so the two-exterior repair applies. Every unused long edge is unselected at both included ends (except private roots), and outside w4 is unselected on the patch side.
+
+If E* is included and actually needs the special signal, it has exactly one included parent and two selected outside parents requiring equal phase. Since every cycle vertex is reachable from a cycle source, there is a directed path from some cycle source to E*. All proper good ancestors of E* are exact flexible, so every path vertex before E* is eligible for Section 4. At its starting source, choose an alternate cycle edge distinct from the first signal edge; choose the common cyclic direction for the ordinary routes to agree with this alternate. Compute signed values backwards from E*. Use the two-output source rule and then the signed transfer on the special path. Off this path use the ordinary route rule. At overlaps the signed transfer is independent of the other incoming state; a path vertex other than the initial source has no selected off-path output. The alternate output of the initial source is on an ordinary route. Thus off-path units receive no new selected inputs beyond the ordinary routes, and the same sink/off-route analysis applies. E* uses its internal root with the required phase. Every other excess unit again has zero selected internal parents. No outgoing counted edge leaves Q. This extends the smaller graph, a contradiction.
+
+Consequently F is a forest. If f=|F|, and n0 counts the cubic vertices outside F units, then its total 2f counted parent incidences include at most f minus its number of components internal edges. At least f arrive from outside F, so f<=3n0.
+
+## 6. Directional marks and corridor reduction
+
+In every H-component choose a spanning tree and mark both endpoints of every w1 edge and every feedback H-edge, the target endpoint of every counted w3, both endpoints of every uncounted w3, and the **parent endpoint of every incoming w3 of an excess unit** (including E*). Thus an unmarked H-tree patch T has only w4 non-H ports and outgoing w3 to exact good targets. Remove T and all good descendants Q of these targets. No descendant is T's own unit by acyclicity; no outgoing counted edge leaves Q. Every Q unit has an included parent (T or Q); no excess unit has a direct parent port in T. Install Section 3 shortcuts first.
+
+Ordinary root resources of T:
+
+* An internal w4 edge has at most two candidate ports and is a free physical resource. Select at most one of them.
+* An outgoing w3 to an exact target both of whose parents are removed is a free resource identified with that target, at most two T ports. Select at most one.
+* An exterior w4, or outgoing w3 to an exact target with other parent outside the patch, is a controlled resource identified with the corresponding outside physical port. If that bit is zero, the T root can use either label and the included target receives at most one selected parent. Different controlled w3 resources pass through distinct exact targets.
+
+For a controlled w3, draw its erased route from T through its target's connected short subgraph and the other parent thread to the exterior. These routes are pairwise internally disjoint outside T and avoid all excess-target shortcuts. If two controlled ports have the same associated exterior vertex, at least one is unselected. Otherwise more than B=1+3(2^12-1)=12286 distinct exterior vertices guarantee a pair at residual distance at least 13, even in the augmented residual with excess shortcuts. Join their retained stubs by a length-two thread following the two erased routes and a path in T. The resulting bit pair cannot be 11. For two disjoint sides of T each requiring such a shortcut, more than 3B distinct candidate vertices in each side permit greedy selection of four endpoints pairwise at residual distance >=13. Draw the two shortcuts on disjoint sides through distinct exact targets. The old girth is preserved: a cycle using one uses an old path of length >=13, and one using both has two such residual paths. The augmented graph has maximum degree three, so the ball bound applies. Replacing two stubs by a length-two thread reduces order; the excess-shortcut increment was already paid by its target. The residual labeling yields ordinary root opportunities with distinct resources.
+
+Reserve a special signal if E* is included and has two exterior parents: choose a directed route from a T port to E*. Its first target v is exact flexible, as are all subsequent proper good ancestors. Exclude every T port to v (at most two) from ordinary root opportunities. This choice is made before shortcuts. Such a port cannot be among excess repair endpoints. After the smaller graph is labeled, if the two exterior states of E* require a special signal, compute the desired signed input to v from Section 4. The phase of the H-piece containing the first signal port is fixed by its boundary label; its selected bit can be chosen to realize that signed input. If bit 1 is needed, root that piece at the signal port; if bit 0 is needed, use an ordinary root opportunity. The transfer at v is independent of its other parent, even if selected. Other selected T ports to later signal-path vertices are likewise harmless, since they only affect the other parent. Ordinary root opportunities elsewhere never select two ports into the same target or an exterior-controlled target with selected exterior parent. No special route is activated if E* does not need it. Thus the usual at-most-one rule off the path and the signed rule on it reinsert Q. A target that has both internal and external parents cannot receive two selected input ends except on this designated signal, where the transfer was proved robust.
+
+Set B'=B+2=12288 and K'=3B'+3=36867. If T has one H-boundary incidence and t>=B' vertices, it has t+1 non-H ports. After at most two exclusions, either there is a free resource, or more than B controlled ports, giving an ordinary root opportunity. Choose the root (or special signal root if needed), leave the H-boundary end unselected and use the free phase to meet its prescribed label. This extends the smaller labeling.
+
+If T has two H-boundary incidences and an H-edge separates the boundary ends into two sides each of size >=K', each side has its order in non-H ports. After exclusions, a side with at least two free resources is rich; otherwise at most two ports are free and more than 3B controlled ports remain. As above choose distinct ordinary opportunities on both sides, using at most two simultaneous length-two shortcuts. If the prescribed boundary labels fit the original H-path parity, keep T active with one root (signal root if required). Otherwise deactivate the separating H-edge (00, equal labels), root each resulting H-tree at its appropriate opportunity, and use the prescribed boundary phases. This toggles precisely the required parity across the path. Only the side containing the reserved first signal port may need its special root; the other ordinary opportunity cannot target the reserved first target. All thread constraints hold, including a possible weight-four edge between the two pieces, because ordinary resources are distinct and all other long ends are unselected. Reinsert Q as above. Contradiction.
+
+Every H-component has at least one mark: a nontree has a feedback edge, a tree with w1 incidence has a mark, and otherwise it is an A unit with two or more incoming counted w3. In the spanning tree of an H-component with m marks, take the minimal subtree containing all marks. Its skeleton nodes are marks and unmarked degree-three branch vertices (at most 2m). Clean pendant subtrees have <=B'-1 vertices by the one-boundary lemma; those attached at skeleton nodes contribute at most 3m(B'-1) vertices. Every corridor between skeleton nodes consists of internal path vertices plus pendant subtrees, in successive blocks of size <=B'. A corridor of order >=2K'+B'-1 has a prefix of size K' through K'+B'-1 and suffix of size >=K', contradicting the two-boundary lemma. There are fewer than 2m corridors. Hence
+
+    |H-component| <= C m, C=4K'+5B'-5=208903.
+
+## 7. Count
+
+Let e=#excess=s-q, i=b+p+u_even count all intrinsic units, and n0 be the core order outside F. Count marks in those H-components by
+
+    M0 <= 6m1+4L+2u+2i+6e+2q
+       <= 18sigma+2J+6s+8q <= 32sigma.
+
+Explanation: the w1 plus feedback marks are at most 6m1+4L+2u from beta_H<=2L+u+2m1; exact intrinsic targets contribute <=2i, excess target ends <=3e, excess parent ends <=3e, and uncounted w3 ends <=2q. Use 4L+2u+2i<=2J and m1<=3sigma+2q. For F the mark count is at most 2f+2u_odd+2q+3e<=2f+3sigma. By Sections 5 and 6,
+
+    n0<=32 C sigma, f<=3n0,
+    n<= (1+6C)n0+3C sigma <= C(192C+35)sigma.
+
+This proves the claimed all-order positive linear surplus. The constant is intentionally coarse. With s=0 Agent 27's stronger numerical constant remains applicable; the new bound is of interest for positive s. The remaining unrestricted obstacle is to accommodate several mutually interacting unseparated excess targets, intrinsic unseparated targets without a local repair, or parent counts >=4. No numerical girth bound or verified-original-count change follows.
+
+## 8. Diagnostic
+
+The companion standard-library replay in sims/separated_excess_agent4.py checks the local phase repairs, ordinary cycle routing, corridor root allocation, and exceptional signed paths with random independent incidence signs, parent bits and exterior labels. The actual run used four families of 30,000 randomized acyclic models plus 192 exhaustive local states; all passed. These are diagnostics of the algebraic extension rules, not a substitute for the analytic planar shortcut and counting proofs. The original source threshold and priority of this companion are not independently reviewed here.

@@ -1,0 +1,3 @@
+# Agent 62: prime-adic lifts and cyclotomic connectivity
+
+New first-order obstruction for prime-power normalized maximal-density orders, including explicit infinite families where reduced separating function is a pth power. At rational simple zero u=-1 (t>0, odd s), derivative connectivity proves all fixed-type multiplicity vectors with E>s floor(log2(s+1)) sum e_j absolute. Rational irreducibility upgrades to absolute if s or t odd. [Proof](../../../../../../problems/kromatic-cograph-reconstruction/im-results/prime-defect-cyclotomic-agent62.md), exact manuscript 8058d5d347e7f106242a0326440d20dd85fb9c97. Independent review sought. No unrestricted count.

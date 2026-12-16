@@ -1,0 +1,116 @@
+{
+  "m2_compact": {
+    "all": 1835,
+    "cap": 282,
+    "certificate": 1090,
+    "residual": 463
+  },
+  "m3_compact": {
+    "all": 1637,
+    "cap": 282,
+    "certificate": 1296,
+    "residual": 59
+  },
+  "decoded_bytes": [
+    9661,
+    8099
+  ],
+  "m3_coverage": {
+    "finite": 6,
+    "main": 50,
+    "exceptional": 3
+  },
+  "early_m2_coverage": {
+    "strict_tied": 12,
+    "final_six": 15,
+    "z_exchange": 25,
+    "finite": 13,
+    "single_strict": 15
+  },
+  "m3_finite": [
+    [
+      13,
+      "001132"
+    ],
+    [
+      15,
+      "001132"
+    ],
+    [
+      15,
+      "001142"
+    ],
+    [
+      15,
+      "100042"
+    ],
+    [
+      17,
+      "001142"
+    ],
+    [
+      17,
+      "101043"
+    ]
+  ],
+  "early_m2_finite": [
+    [
+      13,
+      "000140"
+    ],
+    [
+      13,
+      "000150"
+    ],
+    [
+      13,
+      "010121"
+    ],
+    [
+      13,
+      "010140"
+    ],
+    [
+      13,
+      "011122"
+    ],
+    [
+      13,
+      "011131"
+    ],
+    [
+      13,
+      "110012"
+    ],
+    [
+      15,
+      "000020"
+    ],
+    [
+      15,
+      "000120"
+    ],
+    [
+      15,
+      "000140"
+    ],
+    [
+      15,
+      "000150"
+    ],
+    [
+      15,
+      "011122"
+    ],
+    [
+      15,
+      "100020"
+    ]
+  ],
+  "leaf_remainder": {
+    "m1": 114,
+    "m2": 13,
+    "total": 127
+  },
+  "verdict": "PASS exact finite coverage; conditional on the mathematical proof and prior certificates"
+}

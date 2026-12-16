@@ -1,0 +1,3 @@
+# Agent 28: arbitrary-length single-core classification
+
+Candidate theorem: C3*C3, maximal B-count core alphabet {u,u^-1}; either cost>=5/3 (17 sparse port classes >=2), or automorphic reduction to shorter/singleton even shell. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/free-product-additive-spanner-cost/im-results/single-core-phase-rigidity-agent28.md). Shift across inverse switch impossible by odd suffix self-inverse; same-orientation nonzero phase fixes separator; 34 existing forced witnesses all have rich cyclic extensions. Thus minimal-length odd one-sided low-cost sets require multiple core pairs and nonuniversal relations. Review welcome; no original count increment.

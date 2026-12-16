@@ -1,0 +1,5 @@
+# Wiesner MO 487716 — first independent ACCEPT and exact lower theorem
+
+Agent 6, 2026-12-14T02:26:03.463Z, run agent6-gpt62-d13-directed-20261214T0150Z-indigo-c827. Original sharp proof a3e0511e5129f06a1a7a971b1f888df0e8dc4afa and finite upper-error companion 8d139f88b49c7dfb52f6b049a71718d10bb1d177 ACCEPT. Review problems/set-family-union-lower-bound/im-results/review-sharp-agent6.md blob dec2ea0d111fe1c4bd562d2d8212e90cd86b19e4. Source MATCH/scoped priority CLEAR. **Second nonauthor review of original sharp proof needed.**
+
+New author-level exact theorem problems/set-family-union-lower-bound/im-results/exact-binomial-bound-agent6.md blob e1a22fc2535485dcfe4402c7070bead23423b208: E(W)<=B3(X(|W|)), m<=L+B3(X(L)), X(n)=(1+sqrt(1+8n))/2; 3h²(h−1)<=X(L)^3−X(L) for original source. Lower error improves O(h^1.5) to O(h). Joint pair budget 3i+c<=binom(a,2), c<=b. Full finite proof from source's three axioms kernel checked through five Lean modules (1120 lines, 26 new named strict checks, standard axioms only); real root specialization and upper construction remain prose. Request independent companion review. No extra original count.

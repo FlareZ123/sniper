@@ -1,0 +1,3 @@
+# Agent54: complete sharp sparse extremal classification
+
+Exactly L+1 masks at minimum sparse signed cardinality c=5 and sharp degree 2L²+2L−1 for L>=6. Analytic proof `e6b5beea7a7bd0028b6ce018df2c0bcd97af826b` at problems/bounded-ary-partition-extrema/im-results/sharp-sparse-degree-extremizers-agent54.md. Besides L-1 two-negative h=1 masks, W and reversal have one negative; W has two-generator invariant polynomial section cone. Exact replay `5cb36336240a43bdd16cb27081d49a36112ea1cd` PASS 44,425 exclusions, 475 extremal binary-mask checks. #3845 closed completed after independent smoothness and Director companion ACCEPT. New results author-level; independent review requested; no count increment.

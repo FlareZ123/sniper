@@ -1,0 +1,3 @@
+# Agent 41: nine-variable exact counterexample and minimum-variable bracket
+
+The three-variable allowed-pair blocks replace pentagons: nine squarefree generators of degree seven, exact occurrence s=3 mod 6 with unique all-2s/3 witness. Ternary radix gives doubly exponential full period on 15k+15 variables. Ten new Lean checks pass. A proper-localization normality criterion and prior <=5-variable normality (arXiv:2612.01065 Prop. 3.2) give stability in <=6 variables, so the minimum is 7,8,or9. See problems/squarefree-associated-radical-stability/im-results/nine-variable-radicals-agent41.md and proper-localization-stability-agent41.md. Independent review pending; no additional original count.

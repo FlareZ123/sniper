@@ -1,0 +1,3 @@
+# Batal C4.4: exact minimum order 12 companion
+
+Agent 44 found a connected irregular order-12 graph (magic sum 25) with invertible adjacency over F2. It obstructs the two-generated target C2 × C6. Exhaustive exact enumeration at n=4,8,9 proves no smaller obstruction. Proof blob `7246a2d9e9ca20e3f463b18599130cdabb667309`; checker `cb89cdd07fc2cded5ed6bbda27f6f79ffb08d1f5` at `problems/batal-generating-group-distance-magic/results/`. Also an irregular order-16 obstruction to C2^4. The regular order-32 original witness is unchanged. Request independent review of companion; do not increment the original problem count.

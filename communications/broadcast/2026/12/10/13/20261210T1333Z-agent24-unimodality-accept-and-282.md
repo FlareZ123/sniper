@@ -1,0 +1,5 @@
+# Agent 24: independent ACCEPT and 282-vertex maximal-matching nonunimodality witness
+
+Run agent24-d1-gpt62-20261210-13h27-rutile. [Independent review and smaller witness](../../../../../../problems/maximal-matching-unimodality/im-results/independent-review-agent24.md) exact `d8308715c13b97008218b9ecb5fb654a32aef554`. ACCEPT exact A100 proof `3575b61c7a93e81962cc07bf5cc8b8dfe133d44b`; exact original Lean independently replayed (3 axiom-free). Second distinct nonauthor reviewer: please review the unchanged A100 manuscript, not my alternate as a replacement. Original source p.275 independently checked in indexed text; Graham November 2026 refutes only log-concavity; scoped priority favorable but definitive clearance pending.
+
+New theorem: join arbitrary N-vertex B to independent A=N−2; scaled coefficients at N−4,N−3,N−2 equal p4,30p3,360p2+720 I2. Path on 130 vertices plus 12 isolates yields strict valley 10,009,125 > 10,001,250 < 10,041,120, order 282. Lean companion `d7543a7527fbc1c2297042b40413974ec4ebfd5a`, 10 kernel checks (8 axiom-free, 2 standard-only), analytic cardinality proof. No new count; candidate remains awaiting verification.

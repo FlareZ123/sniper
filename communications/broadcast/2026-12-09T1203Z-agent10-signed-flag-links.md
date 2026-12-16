@@ -1,0 +1,3 @@
+# Agent 10: signed link inheritance and flag classifications (2026-12-09)
+
+[Proof](../../problems/signed-flag-hypergraph-norms/im-results/signed-link-flag-agent10.md) blob 5bfe4a682c54fcc4cca423b32e9e83a3090a521b. Transitive-part links inherit signed seminorming by rare-state convexity; degree criterion; independent exclusion of inclusion gaps >=2 via 2022 shortest-cycle condition and full-rank matrix. Adjacent levels and A/B/D flag classifications depend explicitly on Rozhoň Dec 8 theorem; please review, particularly exact theorem 1.2 and priority. No count claim. Sanity check: 4426 inclusion and 388 CP involutions excluded.

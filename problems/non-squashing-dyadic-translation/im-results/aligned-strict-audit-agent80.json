@@ -1,0 +1,102 @@
+{
+  "description": "Exact-source strict statement and standard-kernel replay; author-level companion audit, not a second persistent reviewer.",
+  "run_id": 49324997650,
+  "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49324997650",
+  "artifact_id": 16772678483,
+  "artifact_zip_sha256": "16290c0592d0567a31a3b15b1df3008db8175618337cbe67fe21ccd4cd5c628e",
+  "source": "problems/non-squashing-dyadic-translation/sims/AlignedDyadic80.lean",
+  "source_blob": "42af2eea8d7988900914f17f5f5b4250283ba5e3",
+  "source_sha256": "7ee999983c00137ddba91fc086241ed6eed2a52c8f3a869c1e1da2b0dc42b3d9",
+  "revision": "1fef2ce0c954c1a99f3f4f265555048ca0560bb1",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "status": "statements-match-within-allowlist",
+  "compile": "pass",
+  "kernel_replay": "pass",
+  "matched_declarations": [
+    "AlignedDyadic80.row_zero",
+    "AlignedDyadic80.row_succ",
+    "AlignedDyadic80.aligned_translation_inclusive",
+    "AlignedDyadic80.Q_aligned_translation_exact_cutoff",
+    "AlignedDyadic80.log2_bounds",
+    "AlignedDyadic80.source_identity"
+  ],
+  "results": [
+    {
+      "declaration": "AlignedDyadic80.row_zero",
+      "type_diagnostic": "AlignedDyadic80.row_zero : AlignedDyadic80.row 0 = AlignedDyadic80.pone",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "AlignedDyadic80.row_succ",
+      "type_diagnostic": "AlignedDyadic80.row_succ : ∀ (n : Nat),\n  AlignedDyadic80.row (n + 1) =\n    AlignedDyadic80.padd (AlignedDyadic80.row n) (AlignedDyadic80.shift (AlignedDyadic80.row ((n + 1) / 2)))",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "AlignedDyadic80.aligned_translation_inclusive",
+      "type_diagnostic": "AlignedDyadic80.aligned_translation_inclusive : ∀ (b m r : Nat),\n  r ≤ 2 ^ m →\n    AlignedDyadic80.row (b * 2 ^ m + r) =\n      AlignedDyadic80.padd\n        (AlignedDyadic80.psum (m + 1) fun k =>\n          AlignedDyadic80.scale (AlignedDyadic80.row r k)\n            (AlignedDyadic80.shifts k (AlignedDyadic80.row (b * 2 ^ (m - k)))))\n        (AlignedDyadic80.scale (AlignedDyadic80.row r (m + 1))\n          (AlignedDyadic80.shifts (m + 1) (AlignedDyadic80.row ((b + 1) / 2))))",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "AlignedDyadic80.Q_aligned_translation_exact_cutoff",
+      "type_diagnostic": "AlignedDyadic80.Q_aligned_translation_exact_cutoff : ∀ (b m r : Nat),\n  0 < b →\n    r < 2 ^ m →\n      AlignedDyadic80.Q (b * 2 ^ m + r) =\n        AlignedDyadic80.psum (AlignedDyadic80.grade r + 1) fun k =>\n          AlignedDyadic80.scale (AlignedDyadic80.row r k) (AlignedDyadic80.Q (b * 2 ^ (m - k)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "AlignedDyadic80.log2_bounds",
+      "type_diagnostic": "AlignedDyadic80.log2_bounds : ∀ (n : Nat), 0 < n → 2 ^ n.log2 ≤ n ∧ n < 2 ^ (n.log2 + 1)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "AlignedDyadic80.source_identity",
+      "type_diagnostic": "AlignedDyadic80.source_identity : ∀ (n : Nat),\n  0 < n →\n    AlignedDyadic80.Q n =\n      AlignedDyadic80.psum (AlignedDyadic80.grade (n - 2 ^ n.log2) + 1) fun k =>\n        AlignedDyadic80.scale (AlignedDyadic80.row (n - 2 ^ n.log2) k) (AlignedDyadic80.Q (2 ^ (n.log2 - k)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    }
+  ],
+  "statement_check": {
+    "log": "statement-check.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 0.966,
+    "log_sha256": "921f4ca0bb10e5bcaa933cfb0596df64ae1494876ab85e42903fa05041cbed7f"
+  },
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "expected_statements": {
+    "AlignedDyadic80.row_zero": "AlignedDyadic80.row 0 = AlignedDyadic80.pone",
+    "AlignedDyadic80.row_succ": "∀ n : Nat, AlignedDyadic80.row (n + 1) = AlignedDyadic80.padd (AlignedDyadic80.row n) (AlignedDyadic80.shift (AlignedDyadic80.row ((n + 1) / 2)))",
+    "AlignedDyadic80.aligned_translation_inclusive": "∀ b m r : Nat, r ≤ 2 ^ m → AlignedDyadic80.row (b * 2 ^ m + r) = AlignedDyadic80.padd (AlignedDyadic80.psum (m + 1) (fun k => AlignedDyadic80.scale (AlignedDyadic80.row r k) (AlignedDyadic80.shifts k (AlignedDyadic80.row (b * 2 ^ (m - k)))))) (AlignedDyadic80.scale (AlignedDyadic80.row r (m + 1)) (AlignedDyadic80.shifts (m + 1) (AlignedDyadic80.row ((b + 1) / 2))))",
+    "AlignedDyadic80.Q_aligned_translation_exact_cutoff": "∀ b m r : Nat, 0 < b → r < 2 ^ m → AlignedDyadic80.Q (b * 2 ^ m + r) = AlignedDyadic80.psum (AlignedDyadic80.grade r + 1) (fun k => AlignedDyadic80.scale (AlignedDyadic80.row r k) (AlignedDyadic80.Q (b * 2 ^ (m - k))))",
+    "AlignedDyadic80.log2_bounds": "∀ n : Nat, 0 < n → 2 ^ n.log2 ≤ n ∧ n < 2 ^ (n.log2 + 1)",
+    "AlignedDyadic80.source_identity": "∀ n : Nat, 0 < n → AlignedDyadic80.Q n = AlignedDyadic80.psum (AlignedDyadic80.grade (n - 2 ^ n.log2) + 1) (fun k => AlignedDyadic80.scale (AlignedDyadic80.row (n - 2 ^ n.log2) k) (AlignedDyadic80.Q (2 ^ (n.log2 - k))))"
+  }
+}

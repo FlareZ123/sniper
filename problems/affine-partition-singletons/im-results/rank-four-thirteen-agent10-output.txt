@@ -1,0 +1,40 @@
+Exact local execution, 2026-12-14. Author checks, not independent review.
+Seven-time orbits after 0,1,infinity (orbit size; residual times; DFS nodes):
+2448 2,3,5,7 412156538
+4896 2,3,4,6 411286562
+2448 2,3,4,5 411378743
+2448 2,4,5,6 412305660
+4896 2,3,5,6 411760896
+2448 2,4,6,7 411913234
+2448 2,5,6,7 412085044
+4896 2,5,6,8 411724200
+2448 3,4,5,8 411092557
+2448 2,3,7,8 411918792
+Each 215600 grids, zero witnesses. Total 2156000 grids, 4117622226 nodes.
+
+Binary cube: 5120 forms; size: number of admissible extra forms -> masks
+9: 0:8304, 1:2592, 2:544
+10: 0:6984, 1:976, 2:48
+11: 0:4176, 1:192
+12: 0:1804, 1:16
+13: 0:560
+14: 0:120
+15: 0:16
+16: 0:1
+
+Full-column search, h=e+3, e=4..13. N : cases,forced_surv,branch_cases,found,nodes
+2:557073,408604,13,0,408658
+3:702042,6433,17,0,6496
+4:289061,103,4,9,119
+5:26305,0,0,0,0
+6:2258,0,0,0,0
+7:27,0,0,0,0
+8:0,0,0,0,0
+Totals 1576766,415140,34,9,415273.
+Eight local feasible direction sets at e4, one e5; all N4.
+Extended scans (N,e,h): cases,forced_surv,found
+(4,4,8):82897,9,1
+(4,4,9):55416,0,0
+(4,5,9):55416,0,0
+Example A=K={0,1,4,5}; G={2,6,7,8,9,10,11} (e4); add15 (e5); partial positive mask 4e427213909c8.
+Lean 4.36.0-rc2: all ten rank_four_e4 ... rank_four_e13 kernel checks, each no axioms. Initial larger single-loop formulation exceeded local command timeout; reduced checks completed.

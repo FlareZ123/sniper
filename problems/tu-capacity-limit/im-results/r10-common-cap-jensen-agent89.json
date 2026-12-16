@@ -1,0 +1,56 @@
+{
+  "bases": 5184,
+  "chambers": 551,
+  "class": "R10, all ten equal caps, arbitrary nonnegative common cap",
+  "direct_count_checks": {
+    "checks": [
+      {
+        "assignments": 1,
+        "common_cap": 0,
+        "demands": 1,
+        "status": "PASS"
+      },
+      {
+        "assignments": 1024,
+        "common_cap": 1,
+        "demands": 533,
+        "status": "PASS"
+      },
+      {
+        "assignments": 59049,
+        "common_cap": 2,
+        "demands": 9465,
+        "status": "PASS"
+      }
+    ],
+    "distinct_formula_masks": 8297,
+    "status": "PASS"
+  },
+  "facets": 3714,
+  "forms": 301,
+  "geometry_queue": 0,
+  "internal_facets": 3674,
+  "max_rays": 22,
+  "outside_facets": 40,
+  "psd_matrices": 2744399,
+  "rays": 3669,
+  "runtime": {
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "simplices": 1395,
+  "source_git_blobs": {
+    "r10_capbatchnp89.py": "11112c4286d3c684578a7553fb97a08f3ec2bafc",
+    "r10_caps89.py": "386528a1109682a202eb46957c49574675ed88d0",
+    "r10_chambers89.py": "614a5cb55155595a2c2fa6a428d50f46708987de",
+    "r10_npcheck89.py": "2f80799a829723969d8660d1d0df71987d9d1959",
+    "r10_orient89.py": "88e1fb8618584ff86933f21a245dd624a91d028c",
+    "r10_poly89.py": "ab6db3dd26a1a2b07fdddc3b4eab10b5409ddf85",
+    "r10_uniform89.py": "54f3261f9378f768f742fd0ae38fb491fdb353c7",
+    "r10_uniform_countcheck89.py": "2c541c5aa10d9cc32fdcfb02f29b71a00a9acf83",
+    "r10_uniform_parallel89.py": "8b562e9d73596184645cac701d631c244452ae77",
+    "r10_unique89.py": "5277b671214a0ee867608cf4957f9abcbf1b37d5"
+  },
+  "status": "PASS",
+  "symmetries": 240
+}

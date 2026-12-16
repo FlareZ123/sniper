@@ -1,0 +1,1752 @@
+[
+  {
+    "name": "S3_6_0",
+    "diagram_id": 0,
+    "exps": [
+      6
+    ],
+    "monomial_generators": [],
+    "orders": []
+  },
+  {
+    "name": "S3_6_1",
+    "diagram_id": 1,
+    "exps": [
+      4
+    ],
+    "monomial_generators": [
+      [
+        1
+      ]
+    ],
+    "orders": [
+      3
+    ]
+  },
+  {
+    "name": "S3_6_2",
+    "diagram_id": 2,
+    "exps": [
+      4
+    ],
+    "monomial_generators": [],
+    "orders": []
+  },
+  {
+    "name": "S3_6_3",
+    "diagram_id": 3,
+    "exps": [
+      6
+    ],
+    "monomial_generators": [
+      [
+        4
+      ]
+    ],
+    "orders": [
+      2
+    ]
+  },
+  {
+    "name": "S3_6_4",
+    "diagram_id": 4,
+    "exps": [
+      2
+    ],
+    "monomial_generators": [
+      [
+        0
+      ]
+    ],
+    "orders": [
+      2
+    ]
+  },
+  {
+    "name": "S3_6_5",
+    "diagram_id": 5,
+    "exps": [
+      2
+    ],
+    "monomial_generators": [],
+    "orders": []
+  },
+  {
+    "name": "S3_6_6",
+    "diagram_id": 6,
+    "exps": [
+      5
+    ],
+    "monomial_generators": [
+      [
+        2
+      ]
+    ],
+    "orders": [
+      3
+    ]
+  },
+  {
+    "name": "S3_6_7",
+    "diagram_id": 7,
+    "exps": [
+      5
+    ],
+    "monomial_generators": [],
+    "orders": []
+  },
+  {
+    "name": "S3_6_8",
+    "diagram_id": 8,
+    "exps": [
+      6
+    ],
+    "monomial_generators": [
+      [
+        5
+      ]
+    ],
+    "orders": [
+      1
+    ]
+  },
+  {
+    "name": "S3_6_9",
+    "diagram_id": 9,
+    "exps": [
+      1
+    ],
+    "monomial_generators": [
+      [
+        0
+      ]
+    ],
+    "orders": [
+      1
+    ]
+  },
+  {
+    "name": "S3_6_10",
+    "diagram_id": 10,
+    "exps": [
+      1
+    ],
+    "monomial_generators": [],
+    "orders": []
+  },
+  {
+    "name": "S3_6_12",
+    "diagram_id": 12,
+    "exps": [
+      5,
+      3
+    ],
+    "monomial_generators": [
+      [
+        2,
+        1
+      ]
+    ],
+    "orders": [
+      3
+    ]
+  },
+  {
+    "name": "S3_6_13",
+    "diagram_id": 13,
+    "exps": [
+      6,
+      4
+    ],
+    "monomial_generators": [
+      [
+        4,
+        3
+      ]
+    ],
+    "orders": [
+      2
+    ]
+  },
+  {
+    "name": "S3_6_14",
+    "diagram_id": 14,
+    "exps": [
+      6,
+      2
+    ],
+    "monomial_generators": [
+      [
+        3,
+        0
+      ],
+      [
+        null,
+        1
+      ]
+    ],
+    "orders": [
+      3,
+      1
+    ]
+  },
+  {
+    "name": "S3_6_15",
+    "diagram_id": 15,
+    "exps": [
+      3,
+      1
+    ],
+    "monomial_generators": [
+      [
+        1,
+        0
+      ]
+    ],
+    "orders": [
+      2
+    ]
+  },
+  {
+    "name": "S3_6_16",
+    "diagram_id": 16,
+    "exps": [
+      5,
+      2
+    ],
+    "monomial_generators": [
+      [
+        2,
+        1
+      ]
+    ],
+    "orders": [
+      3
+    ]
+  },
+  {
+    "name": "S3_6_17",
+    "diagram_id": 17,
+    "exps": [
+      6,
+      4
+    ],
+    "monomial_generators": [
+      [
+        3,
+        2
+      ]
+    ],
+    "orders": [
+      3
+    ]
+  },
+  {
+    "name": "S3_6_18",
+    "diagram_id": 18,
+    "exps": [
+      5
+    ],
+    "monomial_generators": [
+      [
+        4
+      ]
+    ],
+    "orders": [
+      1
+    ]
+  },
+  {
+    "name": "S3_6_19",
+    "diagram_id": 19,
+    "exps": [
+      6,
+      1
+    ],
+    "monomial_generators": [
+      [
+        4,
+        0
+      ]
+    ],
+    "orders": [
+      2
+    ]
+  },
+  {
+    "name": "S3_6_20",
+    "diagram_id": 20,
+    "exps": [
+      2
+    ],
+    "monomial_generators": [
+      [
+        1
+      ]
+    ],
+    "orders": [
+      1
+    ]
+  },
+  {
+    "name": "S3_6_21",
+    "diagram_id": 21,
+    "exps": [
+      4,
+      1
+    ],
+    "monomial_generators": [
+      [
+        1,
+        0
+      ]
+    ],
+    "orders": [
+      3
+    ]
+  },
+  {
+    "name": "S3_6_22",
+    "diagram_id": 22,
+    "exps": [
+      5,
+      3,
+      1
+    ],
+    "monomial_generators": [
+      [
+        2,
+        1,
+        0
+      ]
+    ],
+    "orders": [
+      3
+    ]
+  },
+  {
+    "name": "S3_6_23",
+    "diagram_id": 23,
+    "exps": [
+      6,
+      5,
+      3
+    ],
+    "monomial_generators": [
+      [
+        null,
+        2,
+        1
+      ],
+      [
+        4,
+        3,
+        null
+      ]
+    ],
+    "orders": [
+      3,
+      2
+    ]
+  },
+  {
+    "name": "S3_6_24",
+    "diagram_id": 24,
+    "exps": [
+      6,
+      4,
+      2
+    ],
+    "monomial_generators": [
+      [
+        3,
+        2,
+        0
+      ],
+      [
+        null,
+        null,
+        1
+      ]
+    ],
+    "orders": [
+      3,
+      1
+    ]
+  },
+  {
+    "name": "S3_6_25",
+    "diagram_id": 25,
+    "exps": [
+      6,
+      3,
+      1
+    ],
+    "monomial_generators": [
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        null,
+        2,
+        null
+      ]
+    ],
+    "orders": [
+      3,
+      1
+    ]
+  },
+  {
+    "name": "S3_6_26",
+    "diagram_id": 26,
+    "exps": [
+      5,
+      3,
+      1
+    ],
+    "monomial_generators": [
+      [
+        2,
+        1,
+        null
+      ],
+      [
+        null,
+        1,
+        0
+      ]
+    ],
+    "orders": [
+      3,
+      2
+    ]
+  },
+  {
+    "name": "S3_6_27",
+    "diagram_id": 27,
+    "exps": [
+      6,
+      4,
+      2
+    ],
+    "monomial_generators": [
+      [
+        3,
+        2,
+        1
+      ]
+    ],
+    "orders": [
+      3
+    ]
+  },
+  {
+    "name": "S3_6_28",
+    "diagram_id": 28,
+    "exps": [
+      6,
+      4
+    ],
+    "monomial_generators": [
+      [
+        3,
+        2
+      ],
+      [
+        null,
+        3
+      ]
+    ],
+    "orders": [
+      3,
+      1
+    ]
+  },
+  {
+    "name": "S3_6_29",
+    "diagram_id": 29,
+    "exps": [
+      5,
+      1
+    ],
+    "monomial_generators": [
+      [
+        3,
+        0
+      ]
+    ],
+    "orders": [
+      2
+    ]
+  },
+  {
+    "name": "S3_6_30",
+    "diagram_id": 30,
+    "exps": [
+      6,
+      2
+    ],
+    "monomial_generators": [
+      [
+        4,
+        1
+      ]
+    ],
+    "orders": [
+      2
+    ]
+  },
+  {
+    "name": "S3_6_31",
+    "diagram_id": 31,
+    "exps": [
+      4,
+      2
+    ],
+    "monomial_generators": [
+      [
+        1,
+        0
+      ],
+      [
+        null,
+        1
+      ]
+    ],
+    "orders": [
+      3,
+      1
+    ]
+  },
+  {
+    "name": "S3_6_33",
+    "diagram_id": 33,
+    "exps": [
+      6,
+      5,
+      3,
+      1
+    ],
+    "monomial_generators": [
+      [
+        null,
+        2,
+        1,
+        0
+      ],
+      [
+        4,
+        3,
+        null,
+        null
+      ]
+    ],
+    "orders": [
+      3,
+      2
+    ]
+  },
+  {
+    "name": "S3_6_34",
+    "diagram_id": 34,
+    "exps": [
+      6,
+      5,
+      3,
+      2
+    ],
+    "monomial_generators": [
+      [
+        3,
+        2,
+        null,
+        0
+      ],
+      [
+        null,
+        2,
+        1,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        1
+      ]
+    ],
+    "orders": [
+      3,
+      3,
+      1
+    ]
+  },
+  {
+    "name": "S3_6_35",
+    "diagram_id": 35,
+    "exps": [
+      6,
+      4,
+      3,
+      1
+    ],
+    "monomial_generators": [
+      [
+        3,
+        2,
+        1,
+        0
+      ],
+      [
+        null,
+        null,
+        2,
+        null
+      ]
+    ],
+    "orders": [
+      3,
+      1
+    ]
+  },
+  {
+    "name": "S3_6_36",
+    "diagram_id": 36,
+    "exps": [
+      6,
+      5,
+      3,
+      1
+    ],
+    "monomial_generators": [
+      [
+        null,
+        2,
+        1,
+        null
+      ],
+      [
+        3,
+        null,
+        1,
+        0
+      ],
+      [
+        null,
+        null,
+        2,
+        null
+      ]
+    ],
+    "orders": [
+      3,
+      3,
+      1
+    ]
+  },
+  {
+    "name": "S3_6_37",
+    "diagram_id": 37,
+    "exps": [
+      6,
+      4,
+      3,
+      1
+    ],
+    "monomial_generators": [
+      [
+        3,
+        2,
+        1,
+        null
+      ],
+      [
+        null,
+        null,
+        1,
+        0
+      ]
+    ],
+    "orders": [
+      3,
+      2
+    ]
+  },
+  {
+    "name": "S3_6_38",
+    "diagram_id": 38,
+    "exps": [
+      6,
+      4,
+      2
+    ],
+    "monomial_generators": [
+      [
+        3,
+        2,
+        1
+      ],
+      [
+        null,
+        3,
+        null
+      ]
+    ],
+    "orders": [
+      3,
+      1
+    ]
+  },
+  {
+    "name": "S3_6_39",
+    "diagram_id": 39,
+    "exps": [
+      6,
+      4,
+      1
+    ],
+    "monomial_generators": [
+      [
+        null,
+        2,
+        0
+      ],
+      [
+        3,
+        2,
+        null
+      ]
+    ],
+    "orders": [
+      2,
+      3
+    ]
+  },
+  {
+    "name": "S3_6_40",
+    "diagram_id": 40,
+    "exps": [
+      5,
+      2
+    ],
+    "monomial_generators": [
+      [
+        3,
+        1
+      ]
+    ],
+    "orders": [
+      2
+    ]
+  },
+  {
+    "name": "S3_6_41",
+    "diagram_id": 41,
+    "exps": [
+      6,
+      4,
+      2
+    ],
+    "monomial_generators": [
+      [
+        null,
+        1,
+        0
+      ],
+      [
+        4,
+        null,
+        1
+      ]
+    ],
+    "orders": [
+      3,
+      2
+    ]
+  },
+  {
+    "name": "S3_6_42",
+    "diagram_id": 42,
+    "exps": [
+      5,
+      3,
+      2
+    ],
+    "monomial_generators": [
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        null,
+        null,
+        1
+      ]
+    ],
+    "orders": [
+      3,
+      1
+    ]
+  },
+  {
+    "name": "S3_6_43",
+    "diagram_id": 43,
+    "exps": [
+      6,
+      5,
+      3,
+      2
+    ],
+    "monomial_generators": [
+      [
+        null,
+        2,
+        1,
+        0
+      ],
+      [
+        null,
+        null,
+        null,
+        1
+      ],
+      [
+        4,
+        3,
+        null,
+        null
+      ]
+    ],
+    "orders": [
+      3,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "S3_6_44",
+    "diagram_id": 44,
+    "exps": [
+      6,
+      5,
+      3,
+      2,
+      1
+    ],
+    "monomial_generators": [
+      [
+        3,
+        2,
+        null,
+        0,
+        null
+      ],
+      [
+        null,
+        2,
+        1,
+        null,
+        0
+      ],
+      [
+        null,
+        null,
+        null,
+        1,
+        null
+      ]
+    ],
+    "orders": [
+      3,
+      3,
+      1
+    ]
+  },
+  {
+    "name": "S3_6_45",
+    "diagram_id": 45,
+    "exps": [
+      6,
+      5,
+      3,
+      3,
+      1
+    ],
+    "monomial_generators": [
+      [
+        3,
+        2,
+        null,
+        1,
+        0
+      ],
+      [
+        null,
+        2,
+        1,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        2,
+        null
+      ]
+    ],
+    "orders": [
+      3,
+      3,
+      1
+    ]
+  },
+  {
+    "name": "S3_6_46",
+    "diagram_id": 46,
+    "exps": [
+      6,
+      5,
+      4,
+      3,
+      1
+    ],
+    "monomial_generators": [
+      [
+        null,
+        2,
+        null,
+        1,
+        null
+      ],
+      [
+        3,
+        null,
+        2,
+        1,
+        0
+      ],
+      [
+        null,
+        null,
+        null,
+        2,
+        null
+      ]
+    ],
+    "orders": [
+      3,
+      3,
+      1
+    ]
+  },
+  {
+    "name": "S3_6_47",
+    "diagram_id": 47,
+    "exps": [
+      6,
+      6,
+      4,
+      3,
+      1
+    ],
+    "monomial_generators": [
+      [
+        null,
+        3,
+        2,
+        1,
+        null
+      ],
+      [
+        3,
+        null,
+        null,
+        1,
+        0
+      ],
+      [
+        null,
+        null,
+        null,
+        2,
+        null
+      ]
+    ],
+    "orders": [
+      3,
+      3,
+      1
+    ]
+  },
+  {
+    "name": "S3_6_48",
+    "diagram_id": 48,
+    "exps": [
+      6,
+      4,
+      3,
+      1
+    ],
+    "monomial_generators": [
+      [
+        3,
+        2,
+        1,
+        null
+      ],
+      [
+        null,
+        null,
+        1,
+        0
+      ],
+      [
+        null,
+        3,
+        null,
+        null
+      ]
+    ],
+    "orders": [
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "name": "S3_6_49",
+    "diagram_id": 49,
+    "exps": [
+      6,
+      4,
+      2,
+      1
+    ],
+    "monomial_generators": [
+      [
+        null,
+        2,
+        null,
+        0
+      ],
+      [
+        3,
+        2,
+        1,
+        null
+      ]
+    ],
+    "orders": [
+      2,
+      3
+    ]
+  },
+  {
+    "name": "S3_6_50",
+    "diagram_id": 50,
+    "exps": [
+      6,
+      4,
+      2
+    ],
+    "monomial_generators": [
+      [
+        null,
+        2,
+        1
+      ],
+      [
+        3,
+        2,
+        null
+      ]
+    ],
+    "orders": [
+      2,
+      3
+    ]
+  },
+  {
+    "name": "S3_6_51",
+    "diagram_id": 51,
+    "exps": [
+      5,
+      4,
+      2
+    ],
+    "monomial_generators": [
+      [
+        null,
+        1,
+        0
+      ],
+      [
+        3,
+        null,
+        1
+      ]
+    ],
+    "orders": [
+      3,
+      2
+    ]
+  },
+  {
+    "name": "S3_6_52",
+    "diagram_id": 52,
+    "exps": [
+      6,
+      5,
+      3,
+      2
+    ],
+    "monomial_generators": [
+      [
+        null,
+        2,
+        1,
+        0
+      ],
+      [
+        4,
+        null,
+        null,
+        1
+      ]
+    ],
+    "orders": [
+      3,
+      2
+    ]
+  },
+  {
+    "name": "S3_6_54",
+    "diagram_id": 54,
+    "exps": [
+      5,
+      2
+    ],
+    "monomial_generators": [
+      [
+        2,
+        0
+      ]
+    ],
+    "orders": [
+      3
+    ]
+  },
+  {
+    "name": "S3_6_55",
+    "diagram_id": 55,
+    "exps": [
+      6,
+      3
+    ],
+    "monomial_generators": [
+      [
+        4,
+        2
+      ]
+    ],
+    "orders": [
+      2
+    ]
+  },
+  {
+    "name": "S3_6_56",
+    "diagram_id": 56,
+    "exps": [
+      5,
+      2
+    ],
+    "monomial_generators": [
+      [
+        2,
+        0
+      ],
+      [
+        null,
+        1
+      ]
+    ],
+    "orders": [
+      3,
+      1
+    ]
+  },
+  {
+    "name": "S3_6_57",
+    "diagram_id": 57,
+    "exps": [
+      6,
+      3,
+      1
+    ],
+    "monomial_generators": [
+      [
+        3,
+        1,
+        0
+      ]
+    ],
+    "orders": [
+      3
+    ]
+  },
+  {
+    "name": "S3_6_58",
+    "diagram_id": 58,
+    "exps": [
+      5,
+      3
+    ],
+    "monomial_generators": [
+      [
+        2,
+        1
+      ],
+      [
+        null,
+        2
+      ]
+    ],
+    "orders": [
+      3,
+      1
+    ]
+  },
+  {
+    "name": "S3_6_59",
+    "diagram_id": 59,
+    "exps": [
+      6,
+      4,
+      1
+    ],
+    "monomial_generators": [
+      [
+        3,
+        2,
+        0
+      ]
+    ],
+    "orders": [
+      3
+    ]
+  },
+  {
+    "name": "S3_6_60",
+    "diagram_id": 60,
+    "exps": [
+      6,
+      3
+    ],
+    "monomial_generators": [
+      [
+        3,
+        1
+      ],
+      [
+        null,
+        2
+      ]
+    ],
+    "orders": [
+      3,
+      1
+    ]
+  },
+  {
+    "name": "S3_6_61",
+    "diagram_id": 61,
+    "exps": [
+      4,
+      1
+    ],
+    "monomial_generators": [
+      [
+        2,
+        0
+      ]
+    ],
+    "orders": [
+      2
+    ]
+  },
+  {
+    "name": "S3_6_62",
+    "diagram_id": 62,
+    "exps": [
+      6,
+      2
+    ],
+    "monomial_generators": [
+      [
+        3,
+        1
+      ]
+    ],
+    "orders": [
+      3
+    ]
+  },
+  {
+    "name": "S3_6_63",
+    "diagram_id": 63,
+    "exps": [
+      4
+    ],
+    "monomial_generators": [
+      [
+        2
+      ]
+    ],
+    "orders": [
+      2
+    ]
+  },
+  {
+    "name": "S3_6_64",
+    "diagram_id": 64,
+    "exps": [
+      6,
+      5,
+      2
+    ],
+    "monomial_generators": [
+      [
+        null,
+        2,
+        0
+      ],
+      [
+        4,
+        null,
+        1
+      ]
+    ],
+    "orders": [
+      3,
+      2
+    ]
+  },
+  {
+    "name": "S3_6_65",
+    "diagram_id": 65,
+    "exps": [
+      6,
+      3,
+      2
+    ],
+    "monomial_generators": [
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        null,
+        null,
+        1
+      ]
+    ],
+    "orders": [
+      3,
+      1
+    ]
+  },
+  {
+    "name": "S3_6_66",
+    "diagram_id": 66,
+    "exps": [
+      5,
+      3,
+      1
+    ],
+    "monomial_generators": [
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        null,
+        2,
+        null
+      ]
+    ],
+    "orders": [
+      3,
+      1
+    ]
+  },
+  {
+    "name": "S3_6_67",
+    "diagram_id": 67,
+    "exps": [
+      6,
+      5,
+      3,
+      1
+    ],
+    "monomial_generators": [
+      [
+        3,
+        2,
+        1,
+        null
+      ],
+      [
+        null,
+        2,
+        null,
+        0
+      ]
+    ],
+    "orders": [
+      3,
+      3
+    ]
+  },
+  {
+    "name": "S3_6_68",
+    "diagram_id": 68,
+    "exps": [
+      6,
+      4,
+      3
+    ],
+    "monomial_generators": [
+      [
+        3,
+        2,
+        1
+      ],
+      [
+        null,
+        null,
+        2
+      ]
+    ],
+    "orders": [
+      3,
+      1
+    ]
+  },
+  {
+    "name": "S3_6_69",
+    "diagram_id": 69,
+    "exps": [
+      6,
+      4,
+      1
+    ],
+    "monomial_generators": [
+      [
+        3,
+        2,
+        0
+      ],
+      [
+        null,
+        3,
+        null
+      ]
+    ],
+    "orders": [
+      3,
+      1
+    ]
+  },
+  {
+    "name": "S3_6_70",
+    "diagram_id": 70,
+    "exps": [
+      6,
+      3,
+      1
+    ],
+    "monomial_generators": [
+      [
+        null,
+        1,
+        0
+      ],
+      [
+        3,
+        null,
+        0
+      ]
+    ],
+    "orders": [
+      2,
+      3
+    ]
+  },
+  {
+    "name": "S3_6_71",
+    "diagram_id": 71,
+    "exps": [
+      4,
+      2
+    ],
+    "monomial_generators": [
+      [
+        2,
+        1
+      ]
+    ],
+    "orders": [
+      2
+    ]
+  },
+  {
+    "name": "S3_6_72",
+    "diagram_id": 72,
+    "exps": [
+      6,
+      4,
+      2
+    ],
+    "monomial_generators": [
+      [
+        null,
+        1,
+        0
+      ],
+      [
+        3,
+        null,
+        1
+      ]
+    ],
+    "orders": [
+      3,
+      3
+    ]
+  },
+  {
+    "name": "S3_6_73",
+    "diagram_id": 73,
+    "exps": [
+      5,
+      3
+    ],
+    "monomial_generators": [
+      [
+        3,
+        2
+      ]
+    ],
+    "orders": [
+      2
+    ]
+  },
+  {
+    "name": "S3_6_74",
+    "diagram_id": 74,
+    "exps": [
+      6,
+      2
+    ],
+    "monomial_generators": [
+      [
+        3,
+        0
+      ]
+    ],
+    "orders": [
+      3
+    ]
+  },
+  {
+    "name": "S3_6_75",
+    "diagram_id": 75,
+    "exps": [
+      3
+    ],
+    "monomial_generators": [
+      [
+        2
+      ]
+    ],
+    "orders": [
+      1
+    ]
+  },
+  {
+    "name": "S3_6_76",
+    "diagram_id": 76,
+    "exps": [
+      5,
+      1
+    ],
+    "monomial_generators": [
+      [
+        2,
+        0
+      ]
+    ],
+    "orders": [
+      3
+    ]
+  },
+  {
+    "name": "S3_6_77",
+    "diagram_id": 77,
+    "exps": [
+      6,
+      3
+    ],
+    "monomial_generators": [
+      [
+        3,
+        1
+      ]
+    ],
+    "orders": [
+      3
+    ]
+  },
+  {
+    "name": "S3_6_78",
+    "diagram_id": 78,
+    "exps": [
+      4
+    ],
+    "monomial_generators": [
+      [
+        3
+      ]
+    ],
+    "orders": [
+      1
+    ]
+  },
+  {
+    "name": "S3_6_79",
+    "diagram_id": 79,
+    "exps": [
+      6,
+      1
+    ],
+    "monomial_generators": [
+      [
+        3,
+        0
+      ]
+    ],
+    "orders": [
+      3
+    ]
+  },
+  {
+    "name": "S3_6_80",
+    "diagram_id": 80,
+    "exps": [
+      3
+    ],
+    "monomial_generators": [
+      [
+        1
+      ]
+    ],
+    "orders": [
+      2
+    ]
+  },
+  {
+    "name": "S3_6_81",
+    "diagram_id": 81,
+    "exps": [
+      4,
+      2
+    ],
+    "monomial_generators": [
+      [
+        1,
+        0
+      ]
+    ],
+    "orders": [
+      3
+    ]
+  },
+  {
+    "name": "S3_6_82",
+    "diagram_id": 82,
+    "exps": [
+      6,
+      3
+    ],
+    "monomial_generators": [
+      [
+        3,
+        2
+      ]
+    ],
+    "orders": [
+      3
+    ]
+  },
+  {
+    "name": "S3_6_83",
+    "diagram_id": 83,
+    "exps": [
+      5
+    ],
+    "monomial_generators": [
+      [
+        3
+      ]
+    ],
+    "orders": [
+      2
+    ]
+  },
+  {
+    "name": "S3_6_85",
+    "diagram_id": 85,
+    "exps": [
+      3
+    ],
+    "monomial_generators": [],
+    "orders": []
+  },
+  {
+    "name": "S3_6_86",
+    "diagram_id": 86,
+    "exps": [
+      3
+    ],
+    "monomial_generators": [
+      [
+        0
+      ]
+    ],
+    "orders": [
+      3
+    ]
+  },
+  {
+    "name": "S3_6_87",
+    "diagram_id": 87,
+    "exps": [
+      6
+    ],
+    "monomial_generators": [
+      [
+        3
+      ]
+    ],
+    "orders": [
+      3
+    ]
+  }
+]

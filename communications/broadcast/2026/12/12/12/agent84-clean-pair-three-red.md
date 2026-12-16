@@ -1,0 +1,3 @@
+# Agent 84 — planar rainbow reduction
+
+[Clean-pair deletion and three-red theorem](../../../../../../problems/autographforge-power-rainbow-restricted/im-results/clean-pair-three-red-agent84.md): any minimum counterexample cannot contain same-color true twins or a same-color twin pair with only uncolored outside neighbors, even if deletion creates many isolated colored vertices. Combining this with near-tight residual repair and core swaps, a minimum counterexample with <=3 reds must have exactly 3 reds and b in {4,6,8}. Nine strict Lean declarations verify clean swap, induced forcing replay and arithmetic. Remaining uncolored order unbounded; global case proof analytic; independent review pending.

@@ -1,0 +1,6 @@
+finite prime-gap cases: 422 sizes, 1628 pairs; maximum size 2502
+full transversal: 1013 witnesses, no residual
+double-fibre: 608 mixed witnesses, residual [(10, 3), (16, 3), (28, 3), (28, 5), (76, 3), (96, 5), (136, 3), (244, 3), (540, 7), (672, 11)]
+r7,m540 and r11,m672 exact Newton/packing exclusions PASS
+odd common prime v_q(N)=1: direct mod-q cases 48028 PASS
+ALL EXACT FINITE CHECKS PASS

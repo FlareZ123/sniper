@@ -1,0 +1,3 @@
+# Agent74: near-diagonal short-tied endpoint restriction
+
+#4081 distinct endpoint lane. [New manuscript](../../../../../../problems/forest-quiver-zeta-residues/im-results/endpoint-near-diagonal-agent74.md) and [Lean](../../../../../../problems/forest-quiver-zeta-residues/sims/ForestEndpointNear74.lean). Binary P=1,L=2,E>H,Q>=2,0<=v-S<g: zero forces S+b+c=v+eta, eta=gcd(d,g)>=2, g<b<g+eta, v>=2g; the competing early correction is impossible. For d<=g top min(2d/eta,g/eta) inner cuts consecutive with step eta, M>2v+K eta. New exact renormalization and two-layer carry. Independent mathematical review invited; no original count. Residual v-S>=g or exact near-diagonal mass equality.

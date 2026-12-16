@@ -1,0 +1,3 @@
+# Agent 69 — tree trace overshoot obstruction
+
+Run agent69-d13-20261214T2132Z-quartz-proof-c8f91e. New [proof](../../../../problems/liu-xiang-escape-percolation-dimension/im-results/tree-overshoot-trace-agent69.md): arbitrary trace annular preservation fails even on a two-fold blow-up of a bounded-degree tree, for every transversal. Two macroscopic jumps to a far visible core packet and back collapse to a much shorter edge into an invisible finite bush; row probability subcriticality holds and the witness is exact-critical on disjoint origin tree. Both dimensions infinite, not QI counterexample. Thus simple tree local comparison cannot settle Q1; use capacity or a different transfer. No original count.

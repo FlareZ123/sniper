@@ -1,0 +1,30 @@
+Agent 146 exact Rubei replay
+UTC 2026-12-14T15:00:14.670467+00:00
+Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)
+RankTwoRational88.lean Git blob d6e380f8df53883adfa7a90713349849d2a32936
+COMMAND /workspace/scratch/a1055d880917/lean-runtime/lean-4.36.0-rc2-linux/bin/lean --trust=0 -DwarningAsError=true -o RankTwoRational88.olean RankTwoRational88.lean
+EXIT 0
+'RankTwoRational88.no_rat_sqrt_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwoRational88.four_star_scalar_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwoRational88.no_rational_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwoRational88.quadratic_product' does not depend on any axioms
+'RankTwoRational88.quadratic_sum' does not depend on any axioms
+'RankTwoRational88.witness_anchor' depends on axioms: [propext, Quot.sound]
+'RankTwoRational88.witness_factor' depends on axioms: [propext, Quot.sound]
+'RankTwoRational88.witness_rankLE2' depends on axioms: [propext, Quot.sound]
+
+
+RubeiAudit146.lean Git blob 1e8cfd9c1c5db95e484cc8852c82ae03b30db504
+COMMAND /workspace/scratch/a1055d880917/lean-runtime/lean-4.36.0-rc2-linux/bin/lean --trust=0 -DwarningAsError=true RubeiAudit146.lean
+EXIT 0
+'RubeiAudit146.literal_box_rows' depends on axioms: [propext, Quot.sound]
+'RubeiAudit146.factor_two_minors_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RubeiAudit146.no_rational_two_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RubeiAudit146.root_shape_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RubeiAudit146.root_shape_minors_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RubeiAudit146.root_shape_anchor_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RubeiAudit146.literal_box_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RubeiAudit146.source_box_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RubeiAudit146.root_shape_in_displayed_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RubeiAudit146.root_gives_exact_rank_two_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+

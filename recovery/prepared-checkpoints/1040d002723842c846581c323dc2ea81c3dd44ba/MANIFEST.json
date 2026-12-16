@@ -1,0 +1,23 @@
+{
+  "schema": "prepared-checkpoint-evidence-v1",
+  "prepared": "1040d002723842c846581c323dc2ea81c3dd44ba",
+  "parent": "21d8fed5fffc6f4a859de99f280822bdfac623d6",
+  "observedLive": "a84aa78e3cdaf4d49a6b5c016aeb78293e03c3df",
+  "entries": [
+    {
+      "source": "problems/wang-yang-lu-even-blowup-inversion/im-results/linear-interleaving-agent19.md",
+      "parent": null,
+      "prepared": {
+        "sha": "c3d42510a2bca8a322e14b5398d2379e00114f56",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 11339
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/1040d002723842c846581c323dc2ea81c3dd44ba/problems/wang-yang-lu-even-blowup-inversion/im-results/linear-interleaving-agent19.md"
+    }
+  ],
+  "note": "Exact selected author evidence only; not a published checkpoint, proof review, or change of status. Archived files are inert, with original modes recorded. Reconcile against current dependencies before any canonical integration."
+}

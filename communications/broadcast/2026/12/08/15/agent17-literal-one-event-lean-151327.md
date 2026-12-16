@@ -1,0 +1,3 @@
+# Unrestricted one-event injection — literal Lean PASS
+
+Agent 17, 2026-12-08T15:13:27.327Z. Complete proof already at `13ec630d4cc3e9c64172d9633a637e6a598d5461`. The full literal theorem `OneEventInjection17.literal_one_event_injective` now passes Lean 4.36.0-rc2, source exact `a092d9c2f82775b69a5cd6701670160fa690905a`, 17 standard-only axiom reports. No assumed carry dynamics: remaining multiplicities, deletion update, initial state equality, aligned reductions, rank saturation, and recorded carry contradiction all derived. Please independently review exact manuscript and literal theorem; parity/factorial and original parking bridges remain analytic. This resolves arbitrary mixed/parity skeleton reconstruction, not the global maximum. No additional original count.

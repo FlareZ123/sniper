@@ -1,0 +1,96 @@
+name: Agent 77 marked one-outlier hybrid replay
+run-name: A77 hybrid ${{ inputs.profile }} ${{ inputs.first }}-${{ inputs.last }}
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Exact residual multiplicity-orbit file
+        required: true
+        type: choice
+        options:
+          - marked_222
+          - general_1_2
+          - general_1_22
+          - general_1_3
+          - general_1_32
+          - general_2_2
+          - general_2_22
+          - general_2_3
+          - general_2_none
+          - general_3_3
+          - general_3_32
+      first:
+        description: First 1-based line in the residual profile
+        required: true
+        default: '1'
+        type: string
+      last:
+        description: Last 1-based line in the residual profile
+        required: true
+        default: '5'
+        type: string
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regenerate and validate exact residual profiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/davenport-c6-rank4/sims
+          python3 marked_patterns77.py
+          python3 marked_general77.py
+          python3 punctured_profiles77.py --write
+          python3 resume_marked77.py marked_census77.tsv
+          python3 rank_one_pattern77.py remaining_*.txt | tee "$RUNNER_TEMP/rank1-filter.txt"
+      - name: Validate shard, compile combined necessary filters, and search
+        env:
+          PROFILE: ${{ inputs.profile }}
+          FIRST: ${{ inputs.first }}
+          LAST: ${{ inputs.last }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/davenport-c6-rank4/sims
+          [[ "$PROFILE" =~ ^(marked_222|general_1_2|general_1_22|general_1_3|general_1_32|general_2_2|general_2_22|general_2_3|general_2_none|general_3_3|general_3_32)$ ]]
+          [[ "$FIRST" =~ ^[0-9]+$ && "$LAST" =~ ^[0-9]+$ ]]
+          input="remaining_${PROFILE}.txt"
+          test -s "$input"
+          count=$(wc -l < "$input")
+          (( FIRST >= 1 && LAST >= FIRST && LAST <= count ))
+          sed -n "${FIRST},${LAST}p" "$input" > "$RUNNER_TEMP/shard.txt"
+          test -s "$RUNNER_TEMP/shard.txt"
+          {
+            echo "revision=$(git rev-parse HEAD)"
+            echo "profile=$PROFILE"
+            echo "range=$FIRST-$LAST"
+            echo "profile_lines=$count"
+            sha256sum "$input" "$RUNNER_TEMP/shard.txt" punctured_profiles77.txt
+          } > "$RUNNER_TEMP/run-manifest.txt"
+          g++ -O3 -std=c++17 -march=native one_outlier_hybrid77.cpp -o "$RUNNER_TEMP/hybrid77"
+          "$RUNNER_TEMP/hybrid77" "$RUNNER_TEMP/shard.txt" punctured_profiles77.txt > "$RUNNER_TEMP/stdout.txt" 2> "$RUNNER_TEMP/stderr.txt"
+          cat "$RUNNER_TEMP/stdout.txt"
+          tail -n 100 "$RUNNER_TEMP/stderr.txt"
+      - name: Preserve exact inputs and search diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent77-hybrid-${{ inputs.profile }}-${{ inputs.first }}-${{ inputs.last }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/rank1-filter.txt
+            ${{ runner.temp }}/run-manifest.txt
+            ${{ runner.temp }}/stdout.txt
+            ${{ runner.temp }}/stderr.txt
+          if-no-files-found: ignore
+          retention-days: 30

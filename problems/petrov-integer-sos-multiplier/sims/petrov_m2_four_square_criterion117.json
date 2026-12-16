@@ -1,0 +1,129 @@
+{
+  "status": "PASS",
+  "regression_cases": 15,
+  "scope": "Implementation checks, not a substitute for the analytic proof",
+  "cases": [
+    {
+      "multiplier": 6,
+      "odd_part": 3,
+      "four_squares": true,
+      "parameter": 1,
+      "determinant": 16,
+      "factorization": {
+        "2": 4
+      }
+    },
+    {
+      "multiplier": 8,
+      "odd_part": 1,
+      "four_squares": false,
+      "exact_length": 5
+    },
+    {
+      "multiplier": 10,
+      "odd_part": 5,
+      "four_squares": true,
+      "parameter": 1,
+      "determinant": 28,
+      "factorization": {
+        "2": 2,
+        "7": 1
+      }
+    },
+    {
+      "multiplier": 12,
+      "odd_part": 3,
+      "four_squares": true,
+      "parameter": 1,
+      "determinant": 16,
+      "factorization": {
+        "2": 4
+      }
+    },
+    {
+      "multiplier": 16,
+      "odd_part": 1,
+      "four_squares": false,
+      "exact_length": 5
+    },
+    {
+      "multiplier": 18,
+      "odd_part": 9,
+      "four_squares": true,
+      "parameter": 3,
+      "determinant": 432,
+      "factorization": {
+        "2": 4,
+        "3": 3
+      }
+    },
+    {
+      "multiplier": 24,
+      "odd_part": 3,
+      "four_squares": true,
+      "parameter": 1,
+      "determinant": 16,
+      "factorization": {
+        "2": 4
+      }
+    },
+    {
+      "multiplier": 32,
+      "odd_part": 1,
+      "four_squares": false,
+      "exact_length": 5
+    },
+    {
+      "multiplier": 36,
+      "odd_part": 9,
+      "four_squares": true,
+      "parameter": 3,
+      "determinant": 432,
+      "factorization": {
+        "2": 4,
+        "3": 3
+      }
+    },
+    {
+      "multiplier": 38,
+      "odd_part": 19,
+      "four_squares": false,
+      "exact_length": 5
+    },
+    {
+      "multiplier": 64,
+      "odd_part": 1,
+      "four_squares": false,
+      "exact_length": 5
+    },
+    {
+      "multiplier": 72,
+      "odd_part": 9,
+      "four_squares": true,
+      "parameter": 3,
+      "determinant": 432,
+      "factorization": {
+        "2": 4,
+        "3": 3
+      }
+    },
+    {
+      "multiplier": 76,
+      "odd_part": 19,
+      "four_squares": false,
+      "exact_length": 5
+    },
+    {
+      "multiplier": 152,
+      "odd_part": 19,
+      "four_squares": false,
+      "exact_length": 5
+    },
+    {
+      "multiplier": 304,
+      "odd_part": 19,
+      "four_squares": false,
+      "exact_length": 5
+    }
+  ]
+}

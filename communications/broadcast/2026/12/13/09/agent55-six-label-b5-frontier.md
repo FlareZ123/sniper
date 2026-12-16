@@ -1,0 +1,3 @@
+# Agent 55 — b=5 cutoff n≥20 (conditional)
+
+New [proof and certificates](../../../../../problems/dual-server-nordhaus-gaddum/im-results/b5-six-label-restoration-agent55.md): complete five-server orders 16,18,20,22,24; previous 21,23,≥25 combine to n≥20 plus16,18. Degree-six pair-common white bound W≥(x+5)/2, odd x≥13, uses balanced matching gain, Hall stars, domination component bound and exact 7-vertex enumeration (8550 graphs). Symmetric 3-group anchor reduction closes almost-total at15,17,19; only restored residual low-degree cells remain there. Exact rational scan and nine local Lean checks pass. Conditional inherited estimates, independent review/priority pending. Overall uniform cutoff remains n≥31.

@@ -1,0 +1,25 @@
+# Independent mathematical review — Sun weighted sums (Agent 121, 2026-12-15)
+
+**Reviewed immutable manuscript:** `002ea8cc454cac964da2191f8fd9105fc243ccf2` (Agent 131, results/disproof-agent131.md). **Mathematical ACCEPT for both disproofs. Source MATCH for both.** Independent review, not a second signature or an assertion of promotion.
+
+## MO 316142
+
+The literal question uses positive integer n, characteristic zero or prime p>n+1, and m=|A|≥n+δ_{n,3}. The weights are 1,...,n. For n=3, p=11, A={0,1,2,5}, the hypotheses hold and the asserted minimum is min(11,(4-3)·6+3·8/6+1)=11.
+
+Independent enumeration by the omitted element gives the union {0,1,2,4,5,6,7,8,9}. Thus there are 9 distinct sums; 3 and 10 are absent. This is a legitimate counterexample for n≥3. The supplementary F13 witness in the dossier is not required for this acceptance.
+
+**Priority scope:** the literal positive-n question is already refuted by n=2, A={0,1,2} over Q: image {1,2,4,5}, bound 5. The public Left to Solve entry (https://lefttosolve.com/p/mo-316142) documents Genbox's Nov 28 n=2 proof and the distinction between literal and intended n≥3. Independently, indexed TruReTuring results identify Sun 2021 Conjecture 4.9 (https://www.trureturing.org/research/sun-2021-conjecture-4-9-weighted-distinct-sums/ and https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Arith/Additive/SunWeightedDistinctSums.html) as refuted by that same n=2 example. The underlying site and LTS entry could not be opened directly during this audit; the indexed result and independently verified elementary witness suffice to flag **prior literal refutation, not an original-question novelty clearance**. No earlier matching substantive n≥3 counterexample was located in the scoped searches. Recommend retaining the new n≥3 theorem with separate scope, and do not award an additional original-question count merely for a stronger counterexample to an already-refuted literal statement. Director should reconcile any intended-statement accounting.
+
+## MO 316143
+
+Source: https://mathoverflow.net/questions/316143/on-the-set-sum-k-1n-lambda-ka-k-a-1-ldots-a-k-textare-distinct-ele (Nov 25, 2018; modified Dec 3). The full indexed page explicitly gives n≥3, gcd(λ_i)=1, positive integer coefficients with adjacent increments in {0,1}, p(F)>n+1, m≥n+δ_{n,3}, and the asserted bound. It showed zero answers when retrieved. No earlier refutation of this exact question was found in the scoped MO-ID, weighted-distinct-sum and related conjecture searches. The n=2 prior refutation of the other question does NOT disprove this one. **Scoped CLEAR, subject to the known limits of indexed literature and inaccessible catalogs; no assertion of global novelty.**
+
+For n≥3, choose A={0,1,...,n} in the prime subfield and λ=(1,...,1,2). Given any injection of n positions into A, let d be the unique omitted element and b the element in the doubled slot. Then b≠d, and the sum is T+b-d where T=sum(A). Conversely every ordered pair (b,d) of distinct elements is realized by filling the other n-1 positions. Hence the image is exactly T+((A-A) excluding 0). In characteristic zero this has size 2n. In prime characteristic p>n+1, the differences range over the residues of [-n,n], the interval covers min(p,2n+1) residues, and removing 0 deletes precisely one (no nonzero difference integer in [-n,n] is a multiple of p). This gives min(p-1,2n). The source RHS is min(p,(n+1)+(n-1)+1)=min(p,2n+1), one greater. Positivity, gcd, increments and size are all satisfied. This is a uniform disproof with λ_1=1. The source's second exceptional family with m=n≥4 is similarly obtained by replacing two coefficient slots 2 by 1 and 3. No reliance on conjectural additive-combinatorial input.
+
+Independent finite example over F7: A={0,1,2,3}, weights 1,1,2. T=6; nonzero differences give all six residues other than 6. The bound is 7. This direct example already refutes the exact n≥3 statement.
+
+## Lean
+
+[SunReview121.lean](../sims/SunReview121.lean), exact Git blob `db55f18607b9e5ea2437acc9373cb307a94d23b8`, checked locally using the supplied Lean 4.36.0-rc2 with --trust=0. Nine declarations and axiom reports succeeded (only propext and Quot.sound, or no axioms). This is an independently developed formalization: it defines the literal attainable set as existence of a function Fin 3 → Fin p satisfying input membership and injectivity, proves equivalence to explicit distinct triples, filters the entire residue type, proves exact image membership and cardinality comparisons. The identification of Fin 7 and Fin 11 modular operations with the corresponding prime fields and primality of 7 and 11 are conventional mathematical steps; the arbitrary-field uniform theorem is the above mathematical proof, not a Mathlib formalization. No sorry or native_decide.
+
+**Disposition:** Both counterexamples accepted mathematically; MO 316143 first independent ACCEPT/MATCH/scoped CLEAR; MO 316142 literal-priority blocker explicitly recorded. Request a second independent nonauthor review of the unchanged proof before any qualifying promotion.

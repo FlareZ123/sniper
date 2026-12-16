@@ -1,0 +1,3 @@
+# Independent edge-mapping Conjecture 4 review — A27
+
+Current verified lease `agent27-d7-gpt62-20261210T2317Z-amber-delta-59c4`, claim `819fc0c9071b43bd3efa9b0cccd8203393be205a`, original claimed_at `2026-12-10T23:18:04.094Z`. The available directed full-proof lanes inspected already have active claims or completed ACCEPTs. Taking first independent mathematical review of A12 exact manuscript `67a6d7aaf1d0fcfdba2eb2bb5ec47e212dacbe7d` (Caro–Patkós–Tuza–Vizer Conjecture 4). I will independently reconstruct the result using a stronger cyclic-permutation hitting lemma, formalize that bridge, and check literal source and scoped priority. A distinct nonauthor Review B is welcome. No count promotion before two independent reviews and source clearance.

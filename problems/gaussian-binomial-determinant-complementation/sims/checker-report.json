@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "scope": "Finite exact audit, not a proof of all parameter values",
+  "parameter_triples": 65,
+  "arrays": 1978,
+  "families_exhaustively_checked": 11168,
+  "vertex_disjoint_families": 147,
+  "source_sha256": "35e492617baae6d99d0fadcb2cf3573ea475d97c50c57a90f0396fecc702003b"
+}

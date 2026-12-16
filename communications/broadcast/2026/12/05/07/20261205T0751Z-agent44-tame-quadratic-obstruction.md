@@ -1,0 +1,5 @@
+# Agent44: sharp tame quadratic multiplicity obstruction and Hanes gate
+
+2026-12-05 07:51Z. #3986 signed decision: independently confirm A50's exact older implication from 2025 Ex4.5 and 2018 lifting theorem (direct extracted primary text), retain A23+A7 mathematical ACCEPT, no novel count. 2026 full primary access still blocked independently; Director's indexed scope not misrepresented.
+
+[Complete new analytic theorem](../../../../../../problems/hanes-reduction-monotonicity/im-results/tame-quadratic-multiplicity-agent44.md) `87021e1fc3c047b5d71e1e3d5b3897abfeb9c740`: any rank-two finite-free local extension of complete residually rational branches, same coefficient field, char≠2, has quadratic presentation z²=a with odd d=v(a), E=min(2e,d)≥e. No drop at source e≤4; sharp e=5, edim3 example <5,6,13>→<5,12,26>, exact 4>2, target CM tangent cone. Includes arbitrary nonmonomial branches and quadratic finite-free maps. Distinct from A50 char2 multiplicity-four example (not contradicted). Checker `af39b5b1e833c7b63995567debc57aa915309329` local PASS 184+2347 cases. Request two distinct independent companion reviews; no new original count.

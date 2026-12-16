@@ -1,0 +1,569 @@
+{
+  "schema": "sniper-lean-module-audit-v1",
+  "revision": "eeca71ceb3886b4b8a49563d100d611e1a108829",
+  "request_sha256": "aed5344b115ce097885c91f633f212848c3b1ce787f000a5e08f7c033e4a50a1",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "target_module": "BinomialSource130",
+  "declarations": [
+    "BinomialTail130.weighted_pascal",
+    "BinomialTail130.same_column_ratio",
+    "BinomialTail130.source_B_normalization",
+    "BinomialTail130.deleted_product_identity",
+    "BinomialTail130.source_Y_normalization",
+    "BinomialTail130.tail_index_range",
+    "BinomialTail130.tail_last_index"
+  ],
+  "declaration_modules": {
+    "BinomialTail130.weighted_pascal": "BinomialSource130",
+    "BinomialTail130.same_column_ratio": "BinomialSource130",
+    "BinomialTail130.source_B_normalization": "BinomialSource130",
+    "BinomialTail130.deleted_product_identity": "BinomialSource130",
+    "BinomialTail130.source_Y_normalization": "BinomialSource130",
+    "BinomialTail130.tail_index_range": "BinomialSource130",
+    "BinomialTail130.tail_last_index": "BinomialSource130"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": [
+    {
+      "source": "problems/deleted-binomial-kernel-tails/sims/BinomialTail130.lean",
+      "blob": "b3f8b4ecb39d178e299507af80b49e5921bda097",
+      "module": "BinomialTail130",
+      "source_sha256": "4e3820b21aa4c1b5bc1a4e970fc63178b8a16d54557f5c9b5a1ddd71b6c26156",
+      "compile": {
+        "log": "BinomialTail130.compile.log",
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 1.571,
+        "log_sha256": "d5724290bbc5d4c869794b48259315817359351ecdbfba58f2c004dce458d6dd"
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "log": "BinomialTail130.kernel.log",
+        "scope": "module-with-trusted-imports",
+        "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+        "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "arguments": [
+          "--verbose",
+          "BinomialTail130"
+        ],
+        "exit_code": 0,
+        "seconds": 1.218,
+        "log_sha256": "573fb085674ce805ed7e0af2feac6dc06faf3c50a1dd5be63a814647ea5f23da"
+      },
+      "olean_parts_sha256": {
+        "BinomialTail130.olean": "15738ab6e2a8c267e3d55676d594857675bbbce99edbd357ef6d31fc2506692c"
+      }
+    },
+    {
+      "source": "problems/deleted-binomial-kernel-tails/sims/BinomialSource130.lean",
+      "blob": "7363108c8195b09e2aa582cf31910a4e5498c3cd",
+      "module": "BinomialSource130",
+      "source_sha256": "4b5e51a5156db89c703620e26d2b298fb41809ab08e4a1c0e6ccbeb212d835c0",
+      "compile": {
+        "log": "BinomialSource130.compile.log",
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 1.469,
+        "log_sha256": "9b03a21b6131a1f2c3060d5fb48968a016c71c2875cccbd8ab19b376405d3fc3"
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "log": "BinomialSource130.kernel.log",
+        "scope": "module-with-trusted-imports",
+        "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+        "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "arguments": [
+          "--verbose",
+          "BinomialSource130"
+        ],
+        "exit_code": 0,
+        "seconds": 0.816,
+        "log_sha256": "d3972c7b83dd2909a4afc900a94725ecca2d9b49fa9d8abb0086d6d9c0126b6d"
+      },
+      "olean_parts_sha256": {
+        "BinomialSource130.olean": "c9a0d66ab64ba1e295b9c1ab903b29e8d6afbf7a2ec52b27ba4612dd2024ceee"
+      }
+    }
+  ],
+  "generated_sources": {
+    "SniperBundleAudit.lean": "1029a256669ccc5f8be6548aa0b023da3fb0b1b2a7bc2843c774cf1ee21fcaf0",
+    "SniperStatementCheck.lean": "1206e86dbd0f2d89e266c67aa08c93315c766ea4aafed9f4d3a6b28f68b1bb1b"
+  },
+  "status": "statements-match-within-allowlist",
+  "audit": {
+    "log": "audit.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 0.866,
+    "log_sha256": "73762fbaff5918254627b71e6a261354af7dc126946ef65ed3112f6cbd9849ef"
+  },
+  "statement_check": {
+    "log": "statement-check.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 1.267,
+    "log_sha256": "332a52bae3af6c38d859d9383ba22bccbfa9c4f5f271b439a7b33e43b9a5f052"
+  },
+  "results": [
+    {
+      "declaration": "BinomialTail130.weighted_pascal",
+      "type_diagnostic": "BinomialTail130.weighted_pascal : ∀ (n k : Nat),\n  (k + 1) * BinomialTail130.binom (n + 1) (k + 1) = (n + 1) * BinomialTail130.binom n k",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "BinomialTail130.same_column_ratio",
+      "type_diagnostic": "BinomialTail130.same_column_ratio : ∀ (n k : Nat),\n  k ≤ n + 1 → (n + 1 - k) * BinomialTail130.binom (n + 1) k = (n + 1) * BinomialTail130.binom n k",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "BinomialTail130.source_B_normalization",
+      "type_diagnostic": "BinomialTail130.source_B_normalization : ∀ (N a b : Nat),\n  1 ≤ N →\n    a < b →\n      b ≤ N + 1 →\n        BinomialTail130.sourceBNum N a b * (N + 1) ^ 2 =\n          BinomialTail130.uniformBNum N a b * BinomialTail130.sourceBDen N a b",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "BinomialTail130.deleted_product_identity",
+      "type_diagnostic": "BinomialTail130.deleted_product_identity : ∀ (N a b : Nat),\n  a < b →\n    b ≤ N + 1 →\n      (BinomialTail130.prodN (N + 2) fun i => 2 * N + 2 - i) =\n        (2 * N + 2 - a) * (2 * N + 2 - b) * BinomialTail130.deletedProduct N a b",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "BinomialTail130.source_Y_normalization",
+      "type_diagnostic": "BinomialTail130.source_Y_normalization : ∀ (N a b : Nat),\n  1 ≤ N →\n    a < b →\n      b ≤ N + 1 →\n        BinomialTail130.sourceYNum N a b * BinomialTail130.normalizedYDen (N + 1) a b =\n          BinomialTail130.normalizedYNum (N + 1) a b * BinomialTail130.sourceBDen N a b",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "BinomialTail130.tail_index_range",
+      "type_diagnostic": "BinomialTail130.tail_index_range : ∀ (N a k j : Nat),\n  2 ≤ k → a + k ≤ N + 1 → j < N + 2 - a - k → a < a + k + j ∧ a + k + j ≤ N + 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "BinomialTail130.tail_last_index",
+      "type_diagnostic": "BinomialTail130.tail_last_index : ∀ (N a k : Nat),\n  2 ≤ k → a + k ≤ N + 1 → 0 < N + 2 - a - k ∧ a + k + (N + 2 - a - k - 1) = N + 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    }
+  ],
+  "statement_scope": "all",
+  "statement_declarations": [
+    "BinomialTail130.weighted_pascal",
+    "BinomialTail130.same_column_ratio",
+    "BinomialTail130.source_B_normalization",
+    "BinomialTail130.deleted_product_identity",
+    "BinomialTail130.source_Y_normalization",
+    "BinomialTail130.tail_index_range",
+    "BinomialTail130.tail_last_index"
+  ],
+  "named_only_declarations": [],
+  "statement_dependencies": {
+    "BinomialTail130.weighted_pascal": {
+      "source": {
+        "direct": [
+          "BinomialTail130.binom"
+        ],
+        "frontier": [],
+        "nodes": {
+          "BinomialTail130.binom": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.binom._f"
+            ]
+          },
+          "BinomialTail130.binom._f": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.binom.match_1"
+            ]
+          },
+          "BinomialTail130.binom.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [
+          "BinomialTail130.binom"
+        ],
+        "frontier": [],
+        "nodes": {
+          "BinomialTail130.binom": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.binom._f"
+            ]
+          },
+          "BinomialTail130.binom._f": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.binom.match_1"
+            ]
+          },
+          "BinomialTail130.binom.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      }
+    },
+    "BinomialTail130.same_column_ratio": {
+      "source": {
+        "direct": [
+          "BinomialTail130.binom"
+        ],
+        "frontier": [],
+        "nodes": {
+          "BinomialTail130.binom": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.binom._f"
+            ]
+          },
+          "BinomialTail130.binom._f": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.binom.match_1"
+            ]
+          },
+          "BinomialTail130.binom.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [
+          "BinomialTail130.binom"
+        ],
+        "frontier": [],
+        "nodes": {
+          "BinomialTail130.binom": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.binom._f"
+            ]
+          },
+          "BinomialTail130.binom._f": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.binom.match_1"
+            ]
+          },
+          "BinomialTail130.binom.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      }
+    },
+    "BinomialTail130.source_B_normalization": {
+      "source": {
+        "direct": [
+          "BinomialTail130.sourceBDen",
+          "BinomialTail130.sourceBNum",
+          "BinomialTail130.uniformBNum"
+        ],
+        "frontier": [],
+        "nodes": {
+          "BinomialTail130.binom": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.binom._f"
+            ]
+          },
+          "BinomialTail130.binom._f": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.binom.match_1"
+            ]
+          },
+          "BinomialTail130.binom.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "BinomialTail130.sourceBDen": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "BinomialTail130.sourceBNum": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.binom"
+            ]
+          },
+          "BinomialTail130.uniformBNum": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.binom"
+            ]
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [
+          "BinomialTail130.binom"
+        ],
+        "frontier": [],
+        "nodes": {
+          "BinomialTail130.binom": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.binom._f"
+            ]
+          },
+          "BinomialTail130.binom._f": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.binom.match_1"
+            ]
+          },
+          "BinomialTail130.binom.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      }
+    },
+    "BinomialTail130.deleted_product_identity": {
+      "source": {
+        "direct": [
+          "BinomialTail130.deletedProduct",
+          "BinomialTail130.prodN"
+        ],
+        "frontier": [],
+        "nodes": {
+          "BinomialTail130.deletedProduct": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.prodN"
+            ]
+          },
+          "BinomialTail130.fact.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "BinomialTail130.prodN": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.prodN._f"
+            ]
+          },
+          "BinomialTail130.prodN._f": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.fact.match_1"
+            ]
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [
+          "BinomialTail130.prodN"
+        ],
+        "frontier": [],
+        "nodes": {
+          "BinomialTail130.fact.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "BinomialTail130.prodN": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.prodN._f"
+            ]
+          },
+          "BinomialTail130.prodN._f": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.fact.match_1"
+            ]
+          }
+        }
+      }
+    },
+    "BinomialTail130.source_Y_normalization": {
+      "source": {
+        "direct": [
+          "BinomialTail130.normalizedYDen",
+          "BinomialTail130.normalizedYNum",
+          "BinomialTail130.sourceBDen",
+          "BinomialTail130.sourceYNum"
+        ],
+        "frontier": [],
+        "nodes": {
+          "BinomialTail130.binom": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.binom._f"
+            ]
+          },
+          "BinomialTail130.binom._f": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.binom.match_1"
+            ]
+          },
+          "BinomialTail130.binom.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "BinomialTail130.deletedProduct": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.prodN"
+            ]
+          },
+          "BinomialTail130.fact.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "BinomialTail130.normalizedYDen": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "BinomialTail130.normalizedYNum": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.binom",
+              "BinomialTail130.prodN"
+            ]
+          },
+          "BinomialTail130.prodN": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.prodN._f"
+            ]
+          },
+          "BinomialTail130.prodN._f": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.fact.match_1"
+            ]
+          },
+          "BinomialTail130.sourceBDen": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "BinomialTail130.sourceBNum": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.binom"
+            ]
+          },
+          "BinomialTail130.sourceYNum": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.deletedProduct",
+              "BinomialTail130.sourceBNum"
+            ]
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [
+          "BinomialTail130.binom",
+          "BinomialTail130.prodN"
+        ],
+        "frontier": [],
+        "nodes": {
+          "BinomialTail130.binom": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.binom._f"
+            ]
+          },
+          "BinomialTail130.binom._f": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.binom.match_1"
+            ]
+          },
+          "BinomialTail130.binom.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "BinomialTail130.fact.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "BinomialTail130.prodN": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.prodN._f"
+            ]
+          },
+          "BinomialTail130.prodN._f": {
+            "kind": "definition",
+            "local_edges": [
+              "BinomialTail130.fact.match_1"
+            ]
+          }
+        }
+      }
+    },
+    "BinomialTail130.tail_index_range": {
+      "source": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "BinomialTail130.tail_last_index": {
+      "source": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    }
+  },
+  "matched_declarations": [
+    "BinomialTail130.weighted_pascal",
+    "BinomialTail130.same_column_ratio",
+    "BinomialTail130.source_B_normalization",
+    "BinomialTail130.deleted_product_identity",
+    "BinomialTail130.source_Y_normalization",
+    "BinomialTail130.tail_index_range",
+    "BinomialTail130.tail_last_index"
+  ]
+}

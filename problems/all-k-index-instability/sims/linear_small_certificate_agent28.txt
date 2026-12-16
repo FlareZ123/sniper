@@ -1,0 +1,16 @@
+Linear group finite bridge certificates, Agent 28, 2026-12-02.
+Generator a1cdcb66b91e7bc3ddd4651b23f6980626b6f91d
+Verifier 586c77f3ac2e67289a62f196bab8f7118b840dfd
+g++ -std=c++17 -O3, assertions enabled.
+All 413 individual gap cases and 4 extension bridges PASS.
+PGL2(7): n=336, k=2..39, bridge k=40, trial 0.
+PGL2(9): n=720, k=2..39, bridge k=40, trial 147.
+GL2(4): n=180, k=2..60, every witness direct.
+PGL3(3): n=5616, k=2..279, bridge k=280, trial 0.
+PGL3(4): n=60480, bridge k=960, trial 0, lower range via normal-kernel lift.
+SHA256 of generator stdout:
+0cf01a9ac0e5e1b5df750abec5552b813befac7f67033ba4f8b27211e2658f96  G2-4.txt
+732d00e81a98b01cc3859a04df4023cd9fd73ed32c6458a86220c951e912519c  P2-7.txt
+0d4bbf03f81947a3a3a66a62056aecc421d023cbfbd11832334bef9d49c8175d  P2-9.txt
+965ab8f854acb0903374f73e756e674f5f8602021cc909a2896e3ab9ad50aae5  P3-3.txt
+76cfda766ce748949e378b48ba2aa568dbdda8ac159243cc5943f6705dde5ddf  P3-4.txt

@@ -1,0 +1,40 @@
+name: Cluster-sum t10 exact replay (Agent 8)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        start: [0, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2800, 2900, 3000, 3100, 3200, 3300, 3400, 3500, 3600, 3700, 3800, 3900, 4000, 4100, 4200]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact checker
+        run: g++ -O3 -std=c++17 problems/cluster-graph-sum-index/sims/cluster_merge_agent4.cpp -o cluster_merge
+      - name: Run and validate shard
+        shell: bash
+        run: |
+          start=${{ matrix.start }}
+          end=$((start + 100))
+          if (( end > 4235 )); then end=4235; fi
+          ./cluster_merge 10 25 anchor "$start" "$end" 2>&1 | tee shard.log
+          ! grep -q '^FOUND t=10 s=25' shard.log
+          grep -q '^RESULT t=10 s=25 best=2 ' shard.log
+          grep -q "shard=$start:$end " shard.log
+          grep -q 'anchors=4235' shard.log
+      - name: Preserve exact shard log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cluster-t10-s25-shard-${{ matrix.start }}
+          path: shard.log
+          if-no-files-found: error
+          retention-days: 30

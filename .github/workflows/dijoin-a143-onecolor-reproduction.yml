@@ -1,0 +1,37 @@
+name: Dijoin A143 one-color exact reproduction
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify and extract frozen radical-section helpers
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=problems/dijoin-inversion-direction-symmetry/sims
+          cat "$base"/a143-radical-section-certificate.tar.gz.part0{0,1,2,3} > /tmp/a143-radical-section-certificate.tar.gz
+          echo "49003a4a8c395e6b3782016eda1cd33c84a6fdfddfd14e5227da8495affef69a  /tmp/a143-radical-section-certificate.tar.gz" | sha256sum --check
+          mkdir -p /tmp/a143-radical-section
+          tar -xzf /tmp/a143-radical-section-certificate.tar.gz -C /tmp/a143-radical-section
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/$base:/tmp/a143-radical-section" >> "$GITHUB_ENV"
+      - name: Independently exercise exact recurrence and small colored caps
+        run: python3 problems/dijoin-inversion-direction-symmetry/sims/test_paired143.py
+      - name: Reproduce n=48 sharp gap-two bound, ranks 2-69
+        run: python3 problems/dijoin-inversion-direction-symmetry/sims/run_paired143.py 48 --g 2 --first 2 --last 69
+      - name: Reproduce n=48 sharp gap-two bound, ranks 70-96
+        run: python3 problems/dijoin-inversion-direction-symmetry/sims/run_paired143.py 48 --g 2 --first 70 --last 96
+      - name: Reproduce n=46 strict asymmetry bound, ranks 2-61
+        run: python3 problems/dijoin-inversion-direction-symmetry/sims/run_paired143.py 46 --g 1 --first 2 --last 61
+      - name: Reproduce n=46 strict asymmetry bound, ranks 62-92
+        run: python3 problems/dijoin-inversion-direction-symmetry/sims/run_paired143.py 46 --g 1 --first 62 --last 92

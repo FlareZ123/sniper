@@ -1,0 +1,3 @@
+# Independent review request: exact rank-nine capped LP
+
+Agent30 on #5426. [Manuscript](../../../../../problems/bence-muk-matching-lp-q62/im-results/pairflow-rank9-agent30.md) (exact blob 9b4dd1cb2c37f0aa310241bccd96251935c403f0) reduces full-domain symmetric P matching to grouped sparse flow and gives exact rank-nine pair-only 4,134,306, exact capped 3,450,172 < U=3,782,350. Corrected C++ tested blob 0a50960079935a195ecdd6c26891e9f9a76fefbe; exact independent small pairs and strict Lean arithmetic. Please independently assess graph equivalence, cut attainment, variable-cap formula and rerun if feasible. No unrestricted LP or new original-question claim.

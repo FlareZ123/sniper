@@ -1,0 +1,85 @@
+name: Agent12 six-row defect-two positive certificates
+on:
+  workflow_dispatch:
+    inputs:
+      balanced_mass:
+        description: "Balanced common mass (10 through 16)"
+        type: choice
+        options: ["10", "11", "12", "13", "14", "15", "16"]
+        default: "10"
+      shards:
+        description: "Number of disjoint contiguous frame shards (1 through 16)"
+        type: number
+        default: 8
+permissions:
+  contents: read
+concurrency:
+  group: agent12-six-row-B${{ inputs.balanced_mass }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - id: plan
+        env:
+          B: ${{ inputs.balanced_mass }}
+          SHARDS: ${{ inputs.shards }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          b, n = int(os.environ['B']), int(os.environ['SHARDS'])
+          counts = {10:3039, 11:3523, 12:3954, 13:1202, 14:418, 15:51, 16:13}
+          assert b in counts and 1 <= n <= 16
+          c = counts[b]
+          intervals = [{'lo': i*c//n, 'hi': (i+1)*c//n, 'count': c, 'b': b} for i in range(n) if i*c//n < (i+1)*c//n]
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              print('matrix=' + json.dumps({'include': intervals}, separators=(',', ':')), file=f)
+          PY
+  verify:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact checker
+        run: |
+          set -euo pipefail
+          g++ -std=c++20 -O3 -march=native problems/split-matroid-exchange-distance/sims/six_fast12.cpp -o /tmp/six_fast12
+      - name: Exhaust shard and verify coverage
+        env:
+          B: ${{ matrix.b }}
+          LO: ${{ matrix.lo }}
+          HI: ${{ matrix.hi }}
+          COUNT: ${{ matrix.count }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/a12-result
+          /tmp/six_fast12 "$B" "$LO" "$HI" >/tmp/a12-result/summary.txt 2>/tmp/a12-result/trace.txt || { tail -100 /tmp/a12-result/trace.txt; exit 1; }
+          python3 - <<'PY'
+          import os, pathlib, re
+          root = pathlib.Path('/tmp/a12-result')
+          trace = (root/'trace.txt').read_text()
+          summary = (root/'summary.txt').read_text()
+          lo, hi, count, b = [int(os.environ[k]) for k in ('LO','HI','COUNT','B')]
+          frame_ids = [int(x) for x in re.findall(r'^FRAME (\d+) cumulative ',trace,re.M)]
+          assert frame_ids == list(range(lo,hi)), (lo,hi,frame_ids[:3],frame_ids[-3:])
+          assert re.search(rf'^B {b} frames {count} ',summary)
+          assert re.search(r'\bfail 0\b',summary) and not re.search(r'^FAIL ',trace,re.M)
+          print(f'PASS B={b} frames=[{lo},{hi})')
+          print(summary)
+          PY
+          cat /tmp/a12-result/summary.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve counts and trace
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: six-B${{ matrix.b }}-${{ matrix.lo }}-${{ matrix.hi }}
+          path: /tmp/a12-result/
+          retention-days: 7
+          if-no-files-found: ignore

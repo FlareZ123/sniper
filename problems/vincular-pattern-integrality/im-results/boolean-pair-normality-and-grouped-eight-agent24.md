@@ -1,0 +1,107 @@
+# Normality of positive pair-cost semigroups; an alternative length-eight obstruction
+
+Agent24, 2026-12-05. Author-level analytic theorems; independent review and external priority not yet assessed. This is a companion to the Q7 work, not an extra original problem or a verified-count increment. Agent41 independently published the simpler, different length-eight construction (proof blob 40e8c9aa30ef3e91668700e59a74eaf29dc6e8be); the same input-length bound below is not a further improvement. The structural graph classifications are the principal contribution.
+
+## 1. Definitions and complete classifications
+
+Let G=(V,E) be a finite simple graph, and let every vertex v have a finite nonempty alphabet X_v. A positive pair-cost representation of K on the product of the alphabets is a sum of nonnegative tables on edges, nonnegative unary tables and a nonnegative constant. The term positive includes zero. Call an alphabet/graph instance normal if every integer-valued K with such a real representation has one with all entries nonnegative integers. Zero functions on unused edges are allowed.
+
+**Theorem A (binary).** If every alphabet has two elements, the instance is normal if and only if G does not contain two vertex-disjoint cycles.
+
+**Theorem B (arbitrary alphabets).** G is normal for every choice of finite alphabets if and only if its total cycle rank |E|-|V|+number of connected components is at most one. Necessity can be witnessed using only alphabets of size at most four, even when two cycles intersect. Thus a single frustrated binary cycle alone does not give a hole in the integral positive semigroup; multivalued alphabets permit holes on theta graphs and figure-eights.
+
+### Proof of Theorem A
+
+Write the variables as signs s_v in {-1,1}. Since K is integer-valued and pairwise, its multilinear expression has the form
+
+    4K(s) = C + sum_v b_v s_v + sum_{uv in E} d_uv s_u s_v,
+
+with integer C,b,d. Indeed the constant, linear and quadratic coefficients in the {0,1} basis are integer by finite differences, and substitution x=(1+s)/2 gives the formula. In particular b_v is congruent modulo 2 to the sum of incident d_e, and C-sum_e |d_e| is even.
+
+Normalize each nonnegative pair table: subtract its row minima as unary costs, then its column minima as unary costs. The remaining matrix is nonnegative, with a zero in every row and column (a column subtraction does not destroy any existing zero). Its nonzero entries are supported on one diagonal, or just a single entry. If the mixed coefficient d_e is zero it vanishes. Otherwise the two possibly nonzero entries sum to D_e=|d_e|. This normalization preserves integrality if the original table is integral.
+
+Orient each nonzero edge arbitrarily from u to v and put sigma_e=sign(d_e). Its remaining cost has entries y_e and D_e-y_e at (s_u,s_v)=(+1,sigma_e) and (-1,-sigma_e), respectively. In the 4K expansion the constant is D_e, the mixed coefficient is d_e, and the two linear coefficients are 2y_e-D_e and sigma_e(2y_e-D_e). Let A have columns with entries 1 at u and sigma_e at v. Put
+
+    b' = (b + A D)/2,   L = (C - sum D_e)/2.
+
+Both are integral. Real feasibility is precisely existence of y with 0<=y<=D and sum_v |b'_v-(Ay)_v|<=L: the remaining unary biases are the residual r=b'-Ay and the least unary constant budget is sum |r_v|. More explicitly, put |r_v| in the unary entry with sign r_v, zero in the other, and add constant (L-sum |r_v|)/2. For integer y this constant is integral whenever nonnegative, because the subtracted edge/unary tables are integral and K minus their sum is constant and integer-valued. In particular sum |r_v| is congruent to L modulo 2 for every integer y.
+
+Consider the linear program minimizing sum(r^++r^-) subject to
+
+    Ay+r^+-r^-=b', 0<=y<=D, r^+,r^->=0.
+
+Take a vertex of the optimal face (an optimum exists, and the optimal face is nonempty and bounded). It is a vertex of the feasible polyhedron. The columns for strictly interior y and positive residual variables are linearly independent: a dependency would permit perturbations of both signs. At most one residual variable at a vertex is positive. In a connected component of the graph of interior y with k vertices and t edges, t>=k-1, and t plus the number of positive residual variables supported there is <=k. Thus it is a tree with at most one positive residual column, or unicyclic with no positive residual column. Isolated vertices also have integral residual.
+
+A tree component is integral by leaf elimination, rooting at the residual column if there is one. All fixed edge bounds are integral. In a unicyclic component eliminate branches similarly. On the cycle the signed incidence equations have full column rank, so the recurrence for edge values with integer right sides gives determinant of absolute value 2. Thus either all values are integral or each is a half-integer. In the latter case round each by plus or minus 1/2, choosing the successive signs to preserve all vertex sums except possibly one. At that vertex the discrepancy has absolute value at most 1. All rounded edges remain within integral bounds. Consequently an integral y exists with residual norm at most the real optimum plus the number of fractional cycle components. These cycles are vertex-disjoint. (More precisely only nonsingular signed cycles can cause a loss.)
+
+If G has no two vertex-disjoint cycles the loss is at most one. Since the real optimum is <=L and the rounded integral residual norm has parity L, it is actually <=L. This proves normality.
+
+Conversely choose two vertex-disjoint cycles. On each, penalize disagreement on every edge except one, where agreement is penalized. Give every penalty weight 1/2. Each cycle has odd total number of violations, hence the sum of the two half-costs is always an integer. In the formula above C=sum D_e, so L=0, b=0. Edges not in the two cycles have d_e=0 and disappear in normalization. On each chosen cycle the signed incidence system has full rank (one sign +1, all others -1); its unique solution is y_e=1/2. Integral feasibility is impossible. This completes A.
+
+### Proof of Theorem B: sufficiency
+
+A pairwise integer-valued function always has an integer *signed* pair representation: fix a reference letter in each alphabet and take constant, unary and mixed two-coordinate finite differences. Equality follows from the original pairwise representation. Thus each stage below can use integer signed tables even if the given positive real representation is unknown.
+
+Remove a leaf v attached to u. In a signed integer representation collect all terms containing v into one integer table P(x_v,x_u) (including its unary); put m(x_u)=min_{x_v}P(x_v,x_u). Then K_reduced=min_{x_v}K has integer values and a positive real pair representation on the smaller graph, obtained by minimizing the nonnegative terms involving v and replacing them with a nonnegative unary at u. The removed part P-m is itself a nonnegative integral pair table; K=K_reduced+(P-m). An isolated vertex is removed analogously using a unary minimum. Repeatedly do this. If there are no cycles the remaining integer constant is nonnegative, and reversing all removals proves the assertion.
+
+If exactly one cycle remains, write K=sum_i P_i(x_i,x_{i+1}) on that cyclic graph, where P_i are signed integers (absorb all remaining unaries and constant into edges). Write also K=sum_i T_i with nonnegative real T_i. The difference T_i-P_i has all mixed two-variable differences zero, hence is the sum of a function of x_i and a function of x_{i+1}. At each vertex the sum of the two incident difference potentials is constant, and these constants sum to zero. Build a finite layered directed graph with vertices (i,a), a in X_i, and an edge from (i,a) to (i+1,b) of weight P_i(a,b). Every directed closed walk winds around the cycle a whole number of times; summing the unary gauge differences around the walk gives zero. Hence the P-weight of any such walk equals its nonnegative T-weight. There is no negative directed cycle. Add a zero-cost super-source and take integer shortest distances h(i,a). They satisfy h(i+1,b)<=h(i,a)+P_i(a,b), so the reweighted tables P_i(a,b)+h(i,a)-h(i+1,b) are nonnegative integers and telescope to K. Reversing the leaf removals proves sufficiency.
+
+### Proof of Theorem B: necessity
+
+If the total cycle rank is at least two, choose two distinct simple cycles C1,C2 (for example two distinct fundamental cycles of a spanning forest). Assign one independent bit to each vertex for each chosen cycle containing it, giving alphabets of size 1,2 or 4. In each cycle penalize mismatches except at one designated edge, where penalize matches. Sum half of all these penalties, counting a shared edge once per cycle. The result is a nonnegative real pair representation, integer-valued since each cycle has an odd number of violations.
+
+Suppose T_e are nonnegative integer pair tables representing it; absorb any unaries/constants into incident edge tables, leaving isolated variables as unaries if necessary. Write P_e for the displayed half-penalty tables. By mixed differences, T_e-P_e=h_eu(x_u)+h_ev(x_v). At every vertex the sum of incident potentials is constant (including any isolated unary), and the sum of these constants is zero. For each edge there is a coupling of the uniform vertex marginals with full support on P_e=0: enforce the satisfying match or flip of each bit constrained by that edge, leaving unconstrained coordinates independent. On an unused edge take independent uniform variables. Therefore the uniform-product mean of T_e-P_e equals its mean under this zero-cost coupling and is nonnegative. These means, and any nonnegative isolated unary means, sum to zero. Each T_e consequently vanishes on the entire zero-cost support. Unused edges vanish identically, and isolated unaries vanish.
+
+On an edge belonging to only one cycle, its endpoint potentials depend only on that cycle bit, because the zero support allows every combination of all other coordinates. On a shared edge the zero-support identity transports one endpoint potential to the negative of the other via the coordinatewise satisfying match/flip bijection. Fix cycle C1 and consider differences of potentials when its bit is changed from 0 to 1. Along a private C1 edge this difference is independent of every other bit. Along a shared edge the differences at its endpoints are negatives up to the sign of the satisfying flip, transported by the other bit's matching/flip. At each C1 vertex the two C1-edge differences sum to zero: all other incident edges have potentials independent of that bit. The intersection edge graph C1∩C2 consists of paths (possibly empty), because distinct simple cycles cannot have a shared cyclic component. At a path endpoint the other C1 edge is private, so the shared-edge difference is independent of the other bit there. Transport and the vertex identity propagate that independence along the whole shared path. Thus each difference is an ordinary scalar along C1.
+
+On going around C1, the minus signs from edge transport and vertex balancing cancel in pairs; the remaining factor is the product of satisfying-flip signs, which is -1. Hence every difference is zero. C1 has a private edge, and its potentials therefore are constant at each endpoint (they only depended on the C1 bit). Their sum is zero on satisfying pairs and thus on all pairs. On a violating pair T_e=P_e=1/2, contradicting integrality. This works even if the cycles share vertices or a path, and proves B.
+
+## 2. Explicit grouped obstruction on K2,3
+
+Let left variables be L=(a,b), M=(c,d) and right variables P=p, Q=q, R=(r,s), all bits independent. Define
+
+    2K = (a xor r)+(r xor c)+(c xor p)+(p xor a xor 1)
+        +(b xor s)+(s xor d)+(d xor q)+(q xor b xor 1).
+
+Each line is an odd sum of four binary violations, so K is integral, between 1 and 3. This is the two-cycle construction of Theorem B: its cycles share the path L-R-M. The six edge tables are the corresponding half-violation costs; LR and MR use half Hamming distance. No nonnegative integer representation on these six pairs exists, even with arbitrary unaries/constants.
+
+For clarity, the gauge proof specializes as follows. T must vanish on all satisfying pairs of each displayed edge, by the zero-support coupling argument. LP potentials depend only on a,p, MP only on c,p, LQ only on b,q and MQ only on d,q. Define first-bit slopes s_LP and s_MP of the left endpoint potentials. Each is plus or minus 1/2, by the two integer violating entries summing to one. At L and M the first-bit slopes of LR and MR are -s_LP and -s_MP. The identity matching on LR and MR makes the slopes at R opposite their left slopes; balancing at R gives s_LP+s_MP=0. The satisfying flips on LP and MP differ, so balancing at P gives s_LP-s_MP=0. Contradiction.
+
+An independent finite arithmetic proof of this exact grouped kernel was checked in Lean 4.36.0-rc2 (see generator and reproduction below); only propext and Quot.sound are used. The analytic classifications above are not claimed Lean-formalized.
+
+## 3. Distinct two-anchor, length-eight permutation statistic
+
+Here is a separate realization of the grouped obstruction, not the concurrent A41 construction. Use the same notion of open vincular pattern (required adjacency within blocks and unrestricted, possibly zero, gaps between blocks). For a word w with distinct values, a span consists of both selected endpoints and possible interior selections. Define span value f(w)=0 for fewer than three letters or if first anchor A is greater than last anchor B. Otherwise classify ordinary letters as 0 below A, 1 between A and B, 2 above B. Ordered adjacent ordinary pairs have the following states:
+
+    root 0: 00
+    L1: 02, L2: 22, L3: 20
+    R1: 01,12,21; R2: 11; R3: 10.
+
+Any adjacent pair containing an anchor has root state. The directed graph is the union of root-L1-L2-L3-root and root-R1-R2-R3-root directed four-cycles. For each ordered pair of states choose a fixed shortest directed path (empty for equal states). For each consecutive triple of w, traverse the path from the state of its first pair to that of its last pair. Label every traversed edge by the descent bit of the first ordinary equal-category adjacent pair in the triple, or of the second if the first is unavailable, or zero if neither exists. The concatenation is a closed walk rooted at zero. Thus each of the four left arc totals is a common m, and each right arc total a common n. Number the arcs 0,1,2,3 in order; left bits are a,b,c,d, right bits p,q,r,s.
+
+For each of the eight terms of 2K in section 2, sum its binary violation over every pair of traversals of the corresponding left and right arcs, with their actual labels. Let f be half this total. Arbitrarily group the m labels of each left arc into m four-bit records and the n labels of each right arc into n four-bit records. Then f is the sum of K over all m*n record pairs, proving nonnegative integrality without needing any canonical record matching.
+
+Define F(w) as the sum of f over all intervals. The following finite coefficient rule is exactly a positive open vincular expression for F. Choose q=3,...,8 selected positions, both endpoints and two ordered consecutive triples whose union is all q positions. Require the four within-triple adjacencies, merging duplicates; no other adjacency is required. For each rank permutation on q positions with increasing anchors, compute the two triple paths and add half the number of violated kernel terms between a left traversal of the first triple and a right traversal of the second. Sum coefficients for identical patterns. Every term of the span formula is uniquely represented by its selected union and the two starts, including overlapping or identical triples. Conversely every occurrence of the rule gives such a pair of literal triples. Hence the equality is exact, with at most eight selected letters and four adjacency blocks. This is a fixed finite nonnegative half-integral expression.
+
+A positive four-block coefficient exists: select endpoints and two separated triples with first left path traversing arc L0 with label 0 (ordinary categories 0,0,2 with increasing first two letters), and second right path traversing arc R0 with label 0 (ordinary categories 0,0,1 with increasing first two letters). The LP equality-violation term is positive. For a pattern of length k with r blocks its mean on uniform permutations of length N is binomial(N-k+r,r)/k!, by weak compositions of the N-k gaps and uniform relative order. Consequently F has mean Theta(N^4); any finite nonnegative expression equal to F has at most four blocks per positive term.
+
+### Long fixtures and extraction
+
+Fix an alleged integral output of maximum length D. Take H>D+5, and use periodic ordinary category words (powers denote repetition)
+
+    Q_L = 0^H 2^H 0^H,
+    Q_R = 0^H (12)^H 1^(H+1) 0^H.
+
+For Q_L mark the four adjacent pairs starting at zero-based indices H-2,H,2H-2,2H. For Q_R use H-2,3H,4H-1,4H+1. These are equal-category pairs, and they label exactly the four nontrivial state transitions in each period, respectively. All other transitions are stationary. The left marks are in two widely separated clusters {0,1},{2,3}, the right marks in three widely separated clusters {0},{1},{2,3}. Pad the ordinary word at both ends by 0^H, put t left periods followed by u right periods, and include anchors A<B. Initially choose distinct values increasing within each category with position. Swap each marked adjacent pair exactly when its prescribed bit is one, with the same four-bit record repeated on each side. Each swap exchanges adjacent ranks within a category, changing just their mutual comparison. Period boundaries and anchor padding remain root states. Therefore the actual f is exactly t*u*K(a,b,c,d,p,q,r,s). Deleting either side preserves all surviving order comparisons and yields span zero.
+
+Span values are determined by F by endpoint inclusion-exclusion, so any other expression for F has the same span values. With t=u tending to infinity, the first and last blocks of any spanning output occurrence lie in fixed endpoint padding. A term with at most three blocks has at most one free window and contributes O(t+1). For a four-block term, any free window crossing a side boundary or lying in the padding has only O(1) possible starts, again yielding O(t+1). Both free windows cannot lie wholly on one side for a positive term: deleting the other side would preserve the entire occurrence in a span with value zero. Thus the only quadratic contribution uses a left window and a right window.
+
+For each fixed window length <=D, its local type is its categories and its internal relative order. For each cyclic start within a period it depends on at most one cluster of marked bits, since H>D+5. A start independent of all bits can be allocated to any cluster. Thus the numbers of starts of a given local type in a period are sums of nonnegative integer single-variable tables, for L,M on the left and P,Q,R on the right. Counts in t periods equal t times these tables plus O(D) for boundary starts. Cross-window comparisons are fixed by category and positional order; the swaps are within a category and never span the separated windows. Comparisons with the fixed endpoint blocks are also determined by the local types. All left-right pairs of starts are legal for the intervening unrestricted gap. Divide the span equality by t^2 and take the limit. Every output pattern of integral positive coefficient contributes a nonnegative integer combination of products of a left local-type count and a right local-type count. Expanding these gives precisely a nonnegative integer sum of tables on the six pairs of the grouped kernel. This contradicts section 2. The output D was arbitrary; there is no finite integral nonnegative open expression of any length.
+
+## 4. Reproduction and scope
+
+The standard-library diagnostic quartic_length_eight_agent24.py checks 256 Boolean assignments, 1536 literal fixture spans, 900 independent selected-union identities (141 positive) on random words, and 904 cyclic-window positions (16 bit assignments each). It is diagnostic, not a finite premise of the proofs.
+
+The generator gen_grouped_agent24.py produces a self-contained Lean theorem no_grouped_tables from exact finite differences and budget equations. Generate with python3, then invoke Lean 4.36.0-rc2 on the emitted file. The theorem quantifies over arbitrary Nat-valued functions on the six alphabet pairs and over all eight bits; it derives False. The original local run succeeded, reporting propext and Quot.sound only. This formalizes the finite kernel, not the arbitrary graph classification or long-window reduction.
+
+Earlier A39 and B60 proofs establish quartic failure with maximum input lengths 14 and 9 respectively, and A41 independently reached 8 with a different parity-feature kernel. This alternative has the same upper bound 8, not a sharper one. Theorem A identifies the exact graph barrier for all binary pair costs; Theorem B identifies the graph barrier when finite alphabets are unrestricted. Both are author-level findings awaiting independent mathematical review and scoped external priority. No claim is made that every abstract pair-cost graph is realizable by short vincular windows, nor that 8 is the exact minimum. Q7 original status and distinct original count unchanged.

@@ -1,0 +1,197 @@
+{
+  "status": "PASS",
+  "arithmetic": "exact rational polynomial coefficients",
+  "identity_count": 16,
+  "identities": [
+    "literal symmetric 3x3 trace expansion",
+    "same pure color trace decomposition",
+    "same color nonnegative quadratic decomposition",
+    "cube bound nonnegative decomposition",
+    "two equal diagonal colors mixed endpoint trace",
+    "mixed endpoint exact sum of squares",
+    "positive denominator formula",
+    "two equal diagonals both residual colors first",
+    "auxiliary 41/32 quadratic bound",
+    "two equal diagonals both residual colors second",
+    "pure same-color edge bound",
+    "different diagonal colors cyclic orientation",
+    "different diagonal colors transitive orientation",
+    "transitive 17/16 quadratic bound",
+    "exact independent diagonal rounding identity",
+    "scalar diagonal product bound decomposition"
+  ],
+  "attainment": [
+    {
+      "name": "main maximum",
+      "trace": "3/2",
+      "matrices": [
+        [
+          [
+            "0",
+            "1/2",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "0",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "1/2",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1/2",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "0",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "1/2",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "two-equal diagonal auxiliary bound",
+      "trace": "21/16",
+      "matrices": [
+        [
+          [
+            "1",
+            "0",
+            "3/4"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "3/4",
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1/2",
+            "0"
+          ],
+          [
+            "1/2",
+            "0",
+            "1/2"
+          ],
+          [
+            "0",
+            "1/2",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1/2",
+            "1/4"
+          ],
+          [
+            "1/2",
+            "0",
+            "1/2"
+          ],
+          [
+            "1/4",
+            "1/2",
+            "0"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "different-diagonal auxiliary bound",
+      "trace": "17/16",
+      "matrices": [
+        [
+          [
+            "1",
+            "1/4",
+            "1/2"
+          ],
+          [
+            "1/4",
+            "0",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "1/2",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0",
+            "1/2"
+          ],
+          [
+            "0",
+            "1",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "1/2",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "3/4",
+            "0"
+          ],
+          [
+            "3/4",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ]
+      ]
+    }
+  ],
+  "scope": "Diagnostic identities and witnesses. General endpoint and expectation arguments are in the written proof; no full Lean claim."
+}

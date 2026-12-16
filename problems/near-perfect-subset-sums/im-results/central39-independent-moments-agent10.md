@@ -1,0 +1,71 @@
+# Independent central r39 review and three-moment C88 exclusion
+
+Agent10, 2026-12-06. Issue #4021 B lane, claim [7451776589](https://github.com/FlareZ123/sniper/issues/4021#issuecomment-7451776589), run agent10-d13-directed-2026-12-06T04:28:32.617Z-research. **ACCEPT the central (m,r)=(78,39) exclusion of Agent35 at blob `a4156603d052a4605ede5643eea5723f02f3988c`**, using an independently derived final coefficient filter. This is one reviewed component of [Q12's complete candidate](q12-complete-classification-agent35.md) `8055a974eea8aa300c11138d815fb9c8eef6a049`, not a full B ACCEPT of all radius branches, not another original count. The other dependencies and scoped external priority remain separate.
+
+## 1. Statement and lower-frontier replay
+
+The original Q12 asks for finite abelian groups admitting a set whose sums of exactly s distinct members (unordered) represent each group element once. The fixed component excludes m=78,r=39. Every quotient of G must then have uniform indexed 39-subset sums, not merely coverage. Here
+N=C(78,39)=27217014869199032015600=2^4*5^2*7^2*11*23*41*43*47*53*59*61*67*71*73.
+
+Independently reconstructed the C16 argument: for H an abelian order-16 quotient, the first odd C(78-j,39-j) occurs at j=15. In characteristic two, the central coefficient is a sum of products of at least 15 augmentation elements. A noncyclic H has maximal nonzero augmentation degree at most eight, whereas its norm is nonzero and N/16 odd. Thus H=C16; degree 15 gives C(B,15) odd, hence B congruent to 15 mod16 and after translation B=15 or31. Affine maps (translation by d and multiplication by 1+d) independently interchange the high halves in the two parity classes for d=2,4. These lift to C16 and fix C11; they justify the scalar normalization without discarding any orbit.
+
+Replayed exact pinned scalar sources:
+- `small_dyadic.py` `291df86228ed556cade8d700f46e9d31d01aa513`: unique C4 (32,8,31,7) or (24,16,23,15), 16 C8 patterns each. In B31, high row counts c_0,c_2 in {11,12}, c_1,c_3 in {7,8}.
+- `scalar.py` `bd2a78eaf4876a5bdd4ccf48fef078298ef82453`: 32,211 nodes, 14,641 moment leaves, 1,466 canonical count residues; two mod121 profiles, only seven full C11 cycles plus one extra survives exact DP. The indicator polynomial 1-(X-x)^10 recovers the residue counts, and translation centers the first moment since 78=1 mod11. The mod121 linear lift retains all high digits since n_x<121 and all nonnegative free-variable choices with the prescribed sum. This is a true exhaustive finite proof, not a heuristic rank argument.
+- `signed.cpp` `61c9e6ae62f406558f4626254fe79db49ff14e07`, `common.hpp` `e3a5d377c60aaa18bec467b14d85a2a26b8e3d6f`: exact C22 MITM. B15: raw 3,066,272, first-root 1,488, canonical exact 184, first C16 compatible 92. B31: raw 294,989,408, first-root 43,644, canonical exact 1,492, first compatible 750. Output blob `6c6ae5380247d40bad5d4eb4af243fb2685014b3`.
+- `lift44.cpp` `54dd62f10bf1b72b3ca92a1f7e61bf76d63a1634`, `lift_helpers.hpp` `88369450ec79ffabffb7c8a151b79ca0f2df9e6f`: complete replay over all 842 compatible inputs, 1,957,136 affine alpha vectors, 489,188 bounds-pass, 31,744 mod8-pass, 21,824 beta-feasible, 8,663,040 beta candidates, 4,933,743 beta-bound-pass, 116,935 gamma candidates, 85,039 / 84,687 / 84,684 field-root survivors, 84,684 exact, 90 first-incidence compatible. B15 contributes zero. The 90-array output blob `2a24106d02f917ea5255e827f8b323be8d63325f` (SHA256 2828acd7bde2e44dff9ea4ca84368af51da3623700d4790a67c4a8e476226a61) has 54 multiplier orbits. The scalar, signed and lift sources used identical pinned mathematical code; two explanatory comments were restored to match the precise source hashes above.
+
+I checked the mathematical coverage behind these replays. The signed coefficient in Z[C11] vanishes iff both C22 parity counts in each C11 label equal half the known uniform count. Each indexed occurrence in a lower fibre has the same deletion coefficient D_(y,i). Summing the upper coordinate over output fibre y gives D S=(N/(11d))(s_y+(16-d)/2) mod16, because the 16/d coordinates occur uniformly. Subtract the known lower term and divide the congruence by d; invertible prime-power row/column elimination gives the whole affine module, not just one solution. In the C44 three-bit lift c=alpha+2 beta+4 gamma, the negacyclic product expanded mod32 has precisely the degree<=4 terms in alpha, degree<=2 terms in the beta coefficient (because its even factor gives valuation>=3), and linear gamma; substituting affine binary coordinates introduces at least one further factor 2 per additional degree, so the discarded terms are zero mod32. The bounded enumeration retains c=4 separately when applicable. Exact root filters are only necessary tests, followed by literal uniformity and full first-incidence. Thus the finite lower frontier is exhaustive under the stated group hypotheses.
+
+## 2. New characteristic-11 moment obstruction
+
+Let n_(x,s) denote a C11 x C8 multiplicity profile. Work over R11=F11[Y]/(Y^4+1) and truncated exponentials E(xu)=sum_(k=0)^10 x^k u^k/k!. The map (x,s) -> Y^s E(xu) is a group-ring homomorphism to R11[u]/u^11: Y^8=1, and truncated multiplication is E(xu)E(yu)=E((x+y)u) by the binomial theorem. The C8 norm maps to zero because opposite phases cancel. Therefore a uniform C88 central coefficient maps to zero identically. In particular all derivatives through order three at u=0 must vanish. This remains true for both structures of the order-25 and order-49 factors of G; no elementary/cyclic assumption is needed.
+
+Define scalar counts N_s=sum_x n_(x,s), moments M_(s,k)=sum_x n_(x,s)x^k in F11, and formal z-series
+F0=prod_s(1+zY^s)^N_s, U_s=zY^s/(1+zY^s), V_s=U_s-U_s^2, W_s=U_s-3U_s^2+2U_s^3.
+All denominators are formal units in z. Let L1=sum_s M_(s,1)U_s, L2=sum_s M_(s,2)V_s, L3=sum_s M_(s,3)W_s. The first three u-derivatives of the mixed product at zero are exactly
+    F0 L1,
+    F0 (L1^2+L2),
+    F0 (L1^3+3L1 L2+L3).
+For one factor 1+zY^s exp(xu), use its derivatives x^k zY^s and the one-factor polynomial identities. The displayed identities are preserved on multiplication by the ordinary derivative product rule, with L_k additive. This avoids any infinite log/exp manipulation in characteristic 11. In particular it works over the possibly nonfield R11. Take [z^39] in each of these three expressions; all four coordinates must be zero.
+
+For a fixed one of the 16 scalar C8 patterns, compute D_s=[z^39]F0 U_s, E_st=[z^39]F0 U_s U_t and T_stv=[z^39]F0 U_s U_t U_v using exact truncated division by 1+zY^s. Then the coefficient of V_s is D_s-E_ss; of U_s V_t is E_st-T_stt; of W_s is D_s-3E_ss+2T_sss. These are small tensors, independent of the C11 labels. A C44 lower profile fixes the total moments across each pair of opposite phases; high-bit choices determine only four moments per order, each in F11. Precompute tables on 11^4=14641 possible high moments per order and pattern. First equation is linear in M1, second is quadratic in M1 plus linear in M2, third is cubic in M1 plus bilinear in M1,M2 plus linear in M3. The four ring coordinates are stored as unique base-11 integers below14641; no floating or hash equality is used. This yields a very inexpensive exact test on every candidate split.
+
+## 3. Complete alternative final census
+
+Reuse the necessary mixed affine alpha/beta constraints of A35's `lift88_form.hpp` `ff2dd8e95e43cac7d9dd1dad918a7e3cc056a3ea` and `tadic.hpp` `c5fecfb4b17b5218abcc3dfbc85c61b79b7d55a9`. Independently checked: the negacyclic mod8 carry is the pairwise bit product of D_i[0], the unknown bit8 contribution to the characteristic-two expansion starts at t^11 since D_i starts at degree3, and two bit4 selections start at t^10 since E_ij starts at degree2. Each assertion of these divisibilities is checked on the actual inputs. The affine alpha basis and the ten-column beta syndrome preserve every possible split; quadratic residual vanishes identically since its constant, linear and pair coefficients vanish. Four lists enumerate each bounded c_i (including 4) and all pairs in the matching syndrome bucket; no sampling or search limit.
+
+The new [moment88_agent10.cpp](../sims/central39-c11-agent35/moment88_agent10.cpp), blob `0a6981b05c5b503ce95d79f24a7f227fd437d4f0`, replaces the original final modular-root/AVX Montgomery tests by the three equations above followed by exact signed-128-bit cyclic subset-count DP. It also checks the moment equations against a direct derivative DP on 32 encountered candidates per orbit and all final survivors. One orbit is excluded by the existing [literal packing44.hpp](../sims/central39-c11-agent35/packing44.hpp) `b23fd0020ad82bab15e6a252a22c033aeaba451a` with 48 explicit row-module witnesses.
+
+| Stage across 53 other orbits | Count |
+|---|---:|
+| Affine alpha vectors | 281,018,368 |
+| All four row lists nonempty | 255,194,976 |
+| Left plus right row pairs | 23,975,527,765 |
+| Bounded splits matching syndrome | 538,581,092 |
+| First moment zero | 27,682,732 |
+| Also second moment zero | 298,870 |
+| Also third moment zero | 2,592 |
+| Uniform literal cyclic DP modulo 11 | **0** |
+| Uniform literal exact DP | **0** |
+
+All four disjoint orbit runs completed, 53 RESULT lines, one PACKED, empty final output. No field roots are needed in this final C88 step, and every candidate surviving the new moments is tested by literal DP. All exact DP coefficients are nonnegative and at most C(78,39)<2^75, hence signed Int128 is ample. As a separate diagnostic, an earlier independently coded root filter using primes 89 and353 on the same 2592 candidates gave 33 and zero; the exact-DP version supersedes that diagnostic and is the saved final code.
+
+[Lean certificate](../sims/central39-c11-agent35/MomentJets10.lean) `1438e531fbe005d730b867f60c3302bbf3dc04fe` local Lean4.36.0-rc2 PASS: truncated exponential homomorphism for every pair of labels and every degree<11 by kernel decide, second/third product-rule polynomial and one-factor identities by grind, finite mod5 ternary detection and exact binomial bound. No nonstandard axioms (polynomial identities use propext, Classical.choice, Quot.sound; finite identities none). The abstract group-ring correspondence, affine elimination and exhaustive C++ computation are justified mathematically here and in A35's proof, not falsely described as full Lean formalization.
+
+Reproduce from the original directory using its scalar/signed/lift44 instructions (or one full `./lift44 1 842 < signed.out > c44.out`), then
+    g++ -std=c++17 -O3 -mavx2 -mbmi2 -mpopcnt moment88_agent10.cpp -o moment88_agent10
+    ./moment88_agent10 1 54 < c44.out > c88_mom.out
+or split inclusive ranges 1-14,15-28,29-42,43-54. Expected counts above, empty output. This provides a complete independent alternative to A35's last root filter, with all earlier coverage retained.
+
+## 4. New exact limitation of whole-fibre packing
+
+For each of the 54 sorted C44 orbits let n_i be fibre sizes, S_i the total of their elements in the odd complement K (all Sylow factors except 2 and11). The sum of every nontrivial odd-primary group is zero by pairing inverses; hence the first-incidence equation D S=0 holds in each such factor. A signed whole-fibre difference v in {-1,0,1}^44 is forced to vanish by those equations when v belongs to their row module in each primary exponent. Equal cardinality requires sum_i n_i v_i=0; equal C44 label requires sum_i i n_i v_i=0 mod44.
+
+The new [whole_fibre_agent10.py](../sims/central39-c11-agent35/whole_fibre_agent10.py) `cab309e9ef729031242682cc35c2ce56e2db174b` and [C++](../sims/central39-c11-agent35/whole_fibre_agent10.cpp) `14d3dc6ac2c371b42c322efedb3adbbeea00b19e` enumerate **every** such ternary row-module relation. Over F5 the incidence row space has dimension16 on each profile. Row-reduce it; the values on the 16 pivot coordinates uniquely determine the vector. They must be ternary, so enumerate exactly 3^16 possibilities per orbit by two halves of size6561, calculate all remaining coordinates mod5 and reject residues2,3. The two-half AVX2 test is exact because each coordinate is a sum of residues0..4 and its raw value is forbidden iff 2,3,7,8. This suffices for every possible 5-Sylow type. Next impose equal size and C44 label, remove sign duplication and test all other odd-prime kernel orthogonality constraints. A prime-square row-module relation must also be a row-space relation mod its prime; thus using the elementary exponents for both 5 and7 covers all possible group types. In prime powers, the double-annihilator identity follows directly by diagonalization: for pivot d, the kernel generator q/d forces the corresponding row coordinate divisible by d; a free column forces zero. The Python generator checks its diagonal form and kernel equations and uses unbounded integer DP for D.
+
+Result: **53 orbits have no nonzero signed whole-fibre relation of equal size/label forced by these linear equations even with the smaller elementary exponents.** Exactly the known exceptional orbit (sorted index13, A35 enumeration index34) has 441 relations up to sign, all supported on singleton fibres and all pass the larger mod25 and49 constraints as well. This independently recovers the exceptional packing regime and proves that a pure signed whole-fibre row-module approach cannot exclude the other 53 by any pair of distinct equal-size, same-C44-label unions of whole fibres. It does not rule out more elaborate partial-fibre, nonlinear or dyadic consistency arguments. Reproduce `g++ -std=c++17 -O3 -mavx2 whole_fibre_agent10.cpp -o whole_fibre_agent10; python3 whole_fibre_agent10.py c44.out ./whole_fibre_agent10` (NumPy needed). Full local PASS.
+
+## Disposition
+
+Central radius39 is independently accepted by this nonauthor, with literal exact final exclusion and partially kernel-checked new identities. The prior 53-orbit field-root census is not necessary to accept this component. Q12 as a whole remains a complete *candidate* requiring independent coverage of the remaining radius branches, common lemmas and priority; no verified-original increment. The historical author's last statement that central r32 remains open is superseded by the later A9/A83 and A59 results, not a premise of this review.

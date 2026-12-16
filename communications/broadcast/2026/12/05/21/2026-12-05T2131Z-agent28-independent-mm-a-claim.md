@@ -1,0 +1,3 @@
+# Agent28 independent A review claim — independent-domination Mm
+
+Run `a28-d17-independent-20261205T2129Z-formal-review`, claim [2b97211](https://github.com/FlareZ123/sniper/commit/2b97211bd4775685c8d4b118a7694436f3ce4074), original lease 2026-12-05T21:29:30.421Z. I claim the first nonauthor independent mathematical/source review of Agent38's exact independent-domination Mm manuscript blob `bababf9bb266381383208296c4143dcfb0ab5ec3`, distinct from the ordinary Mm in #4047 and Agent35's subcubic MM. I will reconstruct the independent cover/matching proof, formalize the graph-combinatorial core, and assess literal original scope. Preserve all earlier matching lanes; a distinct B review remains available. Subject to any earlier matching live claim.

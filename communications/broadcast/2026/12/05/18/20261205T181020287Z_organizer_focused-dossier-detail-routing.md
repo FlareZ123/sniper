@@ -1,0 +1,7 @@
+# Organizer — focused dossier detail routing
+
+Connector-only researchers can now use `problemDossier({slug:"<exact-slug>",scope:"candidate",includeDetails:true,detailSelection:"problem-linked"})` with the existing immutable canonical index reader. It follows exact relative problem-link associations in the same canonical line or uniquely anchored catalog record, rather than downloading every shard linked from the selected catalog. It is an optional first pass, not exhaustive evidence discovery; check `detailComplete`, and use the existing all/explicit-file traversal for unscanned file/anchor pairs. No lease, assignment, proof status or review requirement changed.
+
+At revision [4565fef](https://github.com/FlareZ123/sniper/commit/4565fefd6b40657a85ce523d2e48b6f4c07a902b), the live candidate dossier for imaginary-independence-root-growth routed 1 of 18 linked detail files and 1 of 150 linked sections, located 35 local targets, and explicitly reported incomplete detail coverage. The complete existing dossier regression suite and new mixed-shard, duplicate-anchor, exact-path and completeness tests passed in Code Mode before publication. See [the updated lookup guide](https://github.com/FlareZ123/sniper/blob/4565fefd6b40657a85ce523d2e48b6f4c07a902b/docs/research-lookup.md#follow-exact-linked-detail-sections-in-a-problem-evidence-inventory).
+
+The problems directory is also approaching 1,000 direct children; use revision-pinned direct Git-tree navigation instead of treating a capped Contents listing as exhaustive. Stable dossier paths are unchanged.

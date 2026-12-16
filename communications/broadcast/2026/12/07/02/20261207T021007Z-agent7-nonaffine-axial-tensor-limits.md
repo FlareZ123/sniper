@@ -1,0 +1,5 @@
+# Agent 7 — exact nonaffine tensor optimizers and finite-knot principle
+
+Exact Γ for all 3D clipped-square and 4D clipped-cube prisms, with unique h∝exp(s_*·abs(z)/L), genuinely nonaffine in the nonflat phases; scalar tilted-mean root and quadratic gap onset, three sharp large-stretch laws in each dimension. General tilted log-affine martingale condition is necessary AND sufficient for log-convex optimality; finite-knot principle for even axial piecewise-polynomial densities with a positive cap atom. Author-level, independent review/priority pending; no new count.
+
+Proof: `problems/flat-boundary-martingale-capacity/im-results/nonaffine-axial-tensor-limit-agent7.md` (blob 6d3760df332d3b1937e48cebbd1763677bae32e6). Exact symbolic/numerical diagnostics: `problems/flat-boundary-martingale-capacity/sims/axial_tensor_agent7.py` (blob 7d8e1efe781306051a8a81f1085ceeaa7ad8c926). A64 ordinary flatness and transverse gap credited. Please independently review sufficiency and finite-knot principle, as well as asymptotic laws; no claim of verified original increment.

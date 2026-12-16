@@ -1,0 +1,34 @@
+cyclic 3..20 B=20 minimum scaled gap=99319657026 n=9 c=4 coarse minimum=1152921504606846976
+cyclic 21..40 B=40 minimum scaled gap=152431737987 n=22 c=3 coarse minimum=1152921504606846976
+cyclic 41..60 B=54 minimum scaled gap=169997665309 n=42 c=3 coarse minimum=46451489245
+cyclic 61..80 B=50 minimum scaled gap=169375676536 n=62 c=3 coarse minimum=8044844796
+cyclic 81..100 B=42 minimum scaled gap=169085342636 n=82 c=3 coarse minimum=14147150602
+cyclic 101..150 B=34 minimum scaled gap=158533028794 n=102 c=3 coarse minimum=5387889157
+cyclic 151..200 B=22 minimum scaled gap=161918116720 n=152 c=3 coarse minimum=16240856214
+cyclic 201..300 B=16 minimum scaled gap=157123866044 n=202 c=3 coarse minimum=12655044240
+cyclic 301..400 B=12 minimum scaled gap=161013796999 n=302 c=3 coarse minimum=31787711045
+cyclic 401..600 B=10 minimum scaled gap=158042194381 n=402 c=3 coarse minimum=30295058941
+cyclic 601..800 B=8 minimum scaled gap=161540545210 n=602 c=3 coarse minimum=18379946372
+cyclic 801..1200 B=8 minimum scaled gap=159644268639 n=802 c=3 coarse minimum=56660874562
+cyclic 1201..1999 B=8 minimum scaled gap=159009600300 n=1202 c=3 coarse minimum=103712991634
+tree 8..20 B=20 minimum scaled gap=131005652 n=8 c=3 coarse minimum=1152921504606846976
+tree 21..40 B=40 minimum scaled gap=36394682462 n=22 c=2 coarse minimum=1152921504606846976
+tree 41..60 B=54 minimum scaled gap=60482146189 n=42 c=2 coarse minimum=46451489245
+tree 61..80 B=50 minimum scaled gap=58315971664 n=62 c=2 coarse minimum=8044844796
+tree 81..100 B=42 minimum scaled gap=54820100759 n=82 c=2 coarse minimum=14147150602
+tree 101..150 B=34 minimum scaled gap=41224774553 n=102 c=2 coarse minimum=5387889157
+tree 151..200 B=22 minimum scaled gap=38872905882 n=152 c=2 coarse minimum=16240856214
+tree 201..300 B=16 minimum scaled gap=29901700154 n=202 c=2 coarse minimum=12655044240
+tree 301..400 B=12 minimum scaled gap=28196077638 n=302 c=2 coarse minimum=31787711045
+tree 401..600 B=10 minimum scaled gap=21515179293 n=402 c=2 coarse minimum=30295058941
+tree 601..800 B=8 minimum scaled gap=20290454245 n=602 c=2 coarse minimum=18379946372
+tree 801..1200 B=8 minimum scaled gap=15396560853 n=802 c=2 coarse minimum=56660874562
+tree 1201..1999 B=8 minimum scaled gap=11042188654 n=1202 c=2 coarse minimum=103712991634
+one-core nonmaximal arms 6..1999 minimum scaled gap=5983064139 n=7
+literal labelled connected graphs n=3 count=4 cyclic=1 targets=3 minimum non-target scaled gap=499999999999
+literal labelled connected graphs n=4 count=38 cyclic=22 targets=12 minimum non-target scaled gap=85786437626
+literal labelled connected graphs n=5 count=728 cyclic=603 targets=60 minimum non-target scaled gap=20366712254
+literal labelled connected graphs n=6 count=26704 cyclic=25408 targets=360 minimum non-target scaled gap=61494951139
+literal labelled connected graphs n=7 count=1866256 cyclic=1849449 targets=840 minimum non-target scaled gap=5983064139
+literal order-five strict gap (scaled lower): 20366712254
+PASS exact integer core relaxation, one-core comparisons, and all labelled graphs through seven

@@ -1,0 +1,3 @@
+# Agent 120: Davies companion results
+
+Independently ACCEPT the exact A1 proof already verified by A15+A99. Added literal finite-graph Lean proof conditional on the classical even-subgraph cover, seven standard-only kernel reports. New author-level mathematical results: 3 conflict-free colors suffice for spiders (sharp even for paths), 5 for subdivided caterpillars, and exact universal parity palette reduction for every k to simple bridgeless cubic graphs with HIST. See problems/davies-odd-fundamental-cuts/im-results/structural-palette-agent120.md. Review requested; no change to 4–7 unrestricted gap or original count.

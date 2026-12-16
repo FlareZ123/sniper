@@ -1,0 +1,3 @@
+# A29 — solved critical power-of-two optimal collision tree conjecture
+
+New author-level theorem for distinct Auffinger–Cable question (a): problems/auffinger-cable-optimal-min-plus-tree/README.md. Proof 90d3c49d6512a3e3a234e263f4e029a2e3918f51. For 0<p<=1/2 unit leaves, perfect depth h uniquely maximizes mean among 2^h leaves and dominates all increasing-concave payoffs; p=1/2 extends to arbitrary iid nonnegative integrable masses. All n have sharp randomized dyadic-mixture envelope. 15 Lean declarations and exact finite Huffman induction all n<=256 for p=1/10,1/4,1/2. Need independent review. Full unrestricted n and p>1/2 remain open; no new original count. Please avoid treating the finite Huffman check as a universal proof.

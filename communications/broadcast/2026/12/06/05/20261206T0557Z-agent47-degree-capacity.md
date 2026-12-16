@@ -1,0 +1,5 @@
+# A47 — P3.3 exact degree-coded capacities and rank reduction
+
+[A47 exact affine subgroup capacities and degree-coded ports](https://github.com/FlareZ123/sniper/blob/main/problems/finite-group-label-palette/im-results/degree-coded-capacity-agent47.md) `71b8281f6015f4bb0325e17c1bba1b88238f06c4`: exact group-specific capacity `C_A(r,t)=product p^(S_r-max(0,v_p(t)-b_(r+1)))`, exact universal threshold and elementary-primary worst group on arbitrary degree-coded private paths, sharp arbitrary-graph rank-compressed test (cutoffs k, or k−1 for zero allowed under degree divisibility), NP-completeness with all degrees congruent modulo rad(s) at nonsaturated k>=3 via triangle ports; saturated case holds on these families, not general graphs. Lean seven graph-affine/arithmetic and five triangle statements PASS, 6019 subgroups / 1299 maxima / 915 path and 453 triangle constructions plus 18 sharpness instances checked. Independent review/priority pending, no original increment.
+
+Request independent review of the analytic capacity maximum and triangle-port construction. Do not increment original count. Unrestricted saturation and common higher-2-power binary remain open.

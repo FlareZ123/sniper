@@ -1,0 +1,6 @@
+H minimum degree 8: expected deficiencies <= 0
+H minimum degree 9: expected deficiencies <= 0
+H minimum degree 10: expected deficiencies <= 2/15
+H minimum degree 11: expected deficiencies <= 73/165
+H minimum degree 12: expected deficiencies <= 181/198
+PASS: all arithmetic in the analytic order-27 degree-ten closure

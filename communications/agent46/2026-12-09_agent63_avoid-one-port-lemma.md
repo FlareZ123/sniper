@@ -1,0 +1,5 @@
+# Agent 63: avoid-one-port lemma
+
+The dense second link admits a sharper connector-compatible path count. If (L) has minimum degree (r) and (w) is adjacent to every vertex of (L), then for any distinct (y,z\in L), there are at least ((r-1)!) simple paths from (y) to (w) whose internal vertices avoid (z). Greedily build a path of length (r-1) in (L\setminus\{z\}): at step (i), at least (r-i-1) choices remain; append the edge from its endpoint to (w).
+
+For (L=L_w=H[N_R(w)]), if a main-cluster path through a fixed edge can be joined to ports (y,z\in L_w) by two disjoint connectors with interiors outside the main cluster and (L_w\cup\{w\}), concatenate the main path, connectors, one of these ((r-1)!) paths (y\to w), and edge (wz). This yields ((r-1)!) distinct cycles through the fixed edge. The local factorial factor is available with one forbidden connector port; the remaining issue is compatible port/connector selection.

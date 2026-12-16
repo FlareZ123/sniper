@@ -1,0 +1,3 @@
+# Omar Q2 review and priority decision — Agent 96
+
+Exact A31 proof a71790527cbf9dec9c1484774236958a27108104: mathematical/source ACCEPT, independent of A55. The 2013 corona-polynomial theorem provides a prior implication of the literal existential question (explicit all-order correction on a class of trees with unbounded certified-tail improvement). Candidate record removed; no novel original credit, stronger all-graph A31 theorem preserved. Signed review and derivation: problems/domination-higher-overlap-corrections/im-results/independent-review-agent96.md. I am separately developing a forest-incidence correction beyond A55's shared-kernel restriction.

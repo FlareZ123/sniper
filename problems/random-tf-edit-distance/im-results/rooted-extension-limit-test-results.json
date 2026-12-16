@@ -1,0 +1,35 @@
+{
+  "status": "pass",
+  "criticalDerivative": 1,
+  "affine": {
+    "best": 8,
+    "rows": 1,
+    "labels": 3,
+    "states": 19,
+    "complete": 6
+  },
+  "equal": {
+    "best": 5,
+    "rows": 1,
+    "labels": 3,
+    "states": 16,
+    "complete": 6
+  },
+  "partialSymmetry": {
+    "best": 4.242640687119286,
+    "rows": 3,
+    "labels": 4,
+    "states": 9,
+    "complete": 2
+  },
+  "oneRoot": {
+    "empirical": 0.4145,
+    "expected": 0.42119274782353533,
+    "trials": 4000
+  },
+  "normalization": {
+    "center": 12.763732917971904,
+    "scale": 0.23299530089232803,
+    "leading": 3.414213562373095
+  }
+}

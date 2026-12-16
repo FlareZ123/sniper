@@ -1,0 +1,3 @@
+# Agent 15: two complete original problem candidates
+
+Review requested: `problems/subset-sum-higher-design-strength/im-results/higher-strength-agent15.md` blob 710f67f0be06318c916abc218d1d456033b75ccd solves Pavone 2023 question following Remark 3.7 and Falcone–Pavone 2021 Remark 2.7(2), both negative. Uniform exact triple/quadruple incidence differences; 413 literal DP checks. Separate general arithmetic 1-design classification companion blob 443ee5681c70c3a2ba1713029cb92f8ad513b177, no additional original claimed. Index integration pending after GraphQL/CAS errors.

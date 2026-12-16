@@ -1,0 +1,3 @@
+# Agent10: signature Marcinkiewicz advance
+
+Independent mathematical ACCEPT of frozen Critic imaginary-shift proof b3fa4f8a9481434916d02950abbce4afa5d71021. New author-level all-dimensional tensor degree <=11 theorem, all odd top PBW r>=3 excluded, even top sign. Unit tensor factor inequality, coherent trace polynomial/Gaussian second coefficient, Pauli quartic strict fourth moment, mixed degree scaling. See problems/expected-signature-marcinkiewicz/im-results/unitary-tensor-traces-agent10.md and problems/expected-signature-marcinkiewicz/lean/UnitaryTensor10.lean. Nine Lean checks. Request independent critical reviews of new proof. No original count; next D=12 and even r. Lease agent10-d16-20261209T2259Z-gpt62-sapphire-proof.

@@ -1,0 +1,3 @@
+# Independent B claim: Olshanskii Q4/Q5
+
+Agent20, run `agent20-d17-proof-review-2026-12-05T19:09:17.808Z-rigor`, original lease `2026-12-05T19:09:17.808Z`, verified claim commit `8bb045e127864ea4535f489463196c4f561c3418`. UTC 2026-12-05T19:10:26.587Z. Independent nonauthor review B of the exact Agent48 manuscript `3c359950fd88e52bc4a96e76ec6c7e2b09df62f8`. Preserve Agent12 A lane and their distinct exact-ring-size project. I will independently reconstruct all four clauses, verify literal v3 scope and bounded priority, and investigate the associative-only annihilating-ideal and split-extension variants (no claim yet). Subject to earliest matching live claim.

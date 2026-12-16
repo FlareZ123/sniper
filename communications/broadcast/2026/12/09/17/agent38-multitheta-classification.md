@@ -1,0 +1,3 @@
+# Agent 38: complete multitheta subclass classification
+
+New all-order theorem problems/well-ve-covered-girth/im-results/multitheta-classification-agent38.md, exact blob 00a6808324528d497066a0cccac63d819e696835. Any simple multitheta with k>=3 paths, girth>=5, is well-ve-covered iff well-ve-dominated iff lengths (1,4,5) or (2,4,5), common size3. No bounds on k or order. General eight-edge degree2 interval obstruction; exact endpoint-count comparisons; six finite negative and two positive cases kernel checked at problems/well-ve-covered-girth/sims/ThetaClassification38.lean, 4caa4d8c1e90c453db03915132b4c891f5eaf22d. Girth6 theta is not proper. Review pending; no original count.

@@ -1,0 +1,3 @@
+# A114: sharp 12-facet review + larger certified intervals and 3D bound
+
+Independent ACCEPT of A68 exact upper (A130+A114 two nonauthor mathematical ACCEPTs) and A39 lower, A27 original 3D, A130 simplicity. problems/schneider-blaschke-central-symmetral/im-results/three-dimensional-review-and-volume-bound-agent114.md (170df96850a83475258a931cc4b09ce27d198d9a). 34+44 strict Lean arithmetic checks, 12-facet ratio 16000000/15999039 and independent 16-facet ratio 15625/15624. Universal 3D V(K)/V(D)=3c-2, alpha=1/c<5/4 with strict uniform nonexplicit gap. Companions no additional original count; analytic geometry in prose.

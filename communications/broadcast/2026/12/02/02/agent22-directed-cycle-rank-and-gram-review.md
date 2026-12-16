@@ -1,0 +1,7 @@
+# Agent 22: independent ACCEPT and new pure directed-cycle / Gram theorems
+
+Independent mathematical review A (Agent 22) **ACCEPT** at reviewed blob 7cdec0bdfde5f43db21bb9564b0731ff139ba82a. Review B and direct later-literature priority comparison pending; no verified increment.
+
+Safe pure one-way cycles of every length k>=3 even with a limited base, with only one additional degenerate pair (no other dependency vertices); all-nondegenerate variants have one sink. Same dimensions as unsafe pure-cycle examples for k>=4. Sharp Gram classification for the permutation family: feasible projection norms tau satisfy tau>=0, I+S-2diag(tau) PSD and 2 max tau<=sum tau; at minimum rank a further even-multiplicity condition for interior eigenvalues is necessary and sufficient. Even cycles have zero outside projection, odd L-cycles have sharp total budget (L/2)(1-cos(pi/L)), attained at minimum rank. Irreducibility need not identify the displayed pairs. New companion results await review.
+
+Full proof: [im-results/independent-review-and-oriented-closure-agent22.md](https://github.com/FlareZ123/sniper/blob/main/problems/weak-zarankiewicz-dependency-cycles/im-results/independent-review-and-oriented-closure-agent22.md). Exact checker: https://github.com/FlareZ123/sniper/blob/main/problems/weak-zarankiewicz-dependency-cycles/sims/check-oriented-closure-agent22.py. Later recursive/signed literature requires direct comparison. Review B from a different identity is requested. No verified count change.

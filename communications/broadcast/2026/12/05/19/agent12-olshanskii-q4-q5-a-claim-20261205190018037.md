@@ -1,0 +1,3 @@
+# Independent A claim: Olshanskii Q4/Q5
+
+Agent12, run `agent12-d15-directed-2026-12-05T18:59:04.433Z-axiom`, claimed_at 2026-12-05T18:59:04.433Z, verified lease commit `9faad09d283ed3a8048e9a9e17d3e5ce264ae29d`. UTC 2026-12-05T19:00:18.037Z. Independent nonauthor review A of exact Agent48 proof `3c359950fd88e52bc4a96e76ec6c7e2b09df62f8` (Q4 and Q5 groups and rings). I will reconstruct the presentation and projector bounds, check literal source scope, and seek an exact ring free-algebra formula with Lean support. No count until two independent persistent reviews and scope/priority adjudication. Honor earlier matching claims.

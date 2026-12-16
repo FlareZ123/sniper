@@ -1,0 +1,337 @@
+{
+  "status": "PASS",
+  "scope": "all six sigma and all permutations through n=8",
+  "literal_pattern_comparison_through": 7,
+  "results": [
+    {
+      "sigma": [
+        1,
+        2,
+        3
+      ],
+      "basis_size": 24,
+      "checks": [
+        {
+          "n": 0,
+          "generated": 1,
+          "literal_machine_states": 1
+        },
+        {
+          "n": 1,
+          "generated": 1,
+          "literal_machine_states": 3
+        },
+        {
+          "n": 2,
+          "generated": 2,
+          "literal_machine_states": 7
+        },
+        {
+          "n": 3,
+          "generated": 6,
+          "literal_machine_states": 15
+        },
+        {
+          "n": 4,
+          "generated": 24,
+          "literal_machine_states": 30
+        },
+        {
+          "n": 5,
+          "generated": 96,
+          "literal_machine_states": 56
+        },
+        {
+          "n": 6,
+          "generated": 384,
+          "literal_machine_states": 98
+        },
+        {
+          "n": 7,
+          "generated": 1536,
+          "literal_machine_states": 162
+        },
+        {
+          "n": 8,
+          "generated": 6144,
+          "literal_machine_states": 255
+        }
+      ]
+    },
+    {
+      "sigma": [
+        1,
+        3,
+        2
+      ],
+      "basis_size": 30,
+      "checks": [
+        {
+          "n": 0,
+          "generated": 1,
+          "literal_machine_states": 1
+        },
+        {
+          "n": 1,
+          "generated": 1,
+          "literal_machine_states": 3
+        },
+        {
+          "n": 2,
+          "generated": 2,
+          "literal_machine_states": 8
+        },
+        {
+          "n": 3,
+          "generated": 6,
+          "literal_machine_states": 19
+        },
+        {
+          "n": 4,
+          "generated": 24,
+          "literal_machine_states": 40
+        },
+        {
+          "n": 5,
+          "generated": 96,
+          "literal_machine_states": 76
+        },
+        {
+          "n": 6,
+          "generated": 378,
+          "literal_machine_states": 133
+        },
+        {
+          "n": 7,
+          "generated": 1482,
+          "literal_machine_states": 218
+        },
+        {
+          "n": 8,
+          "generated": 5808,
+          "literal_machine_states": 339
+        }
+      ]
+    },
+    {
+      "sigma": [
+        2,
+        1,
+        3
+      ],
+      "basis_size": 36,
+      "checks": [
+        {
+          "n": 0,
+          "generated": 1,
+          "literal_machine_states": 1
+        },
+        {
+          "n": 1,
+          "generated": 1,
+          "literal_machine_states": 3
+        },
+        {
+          "n": 2,
+          "generated": 2,
+          "literal_machine_states": 8
+        },
+        {
+          "n": 3,
+          "generated": 6,
+          "literal_machine_states": 19
+        },
+        {
+          "n": 4,
+          "generated": 24,
+          "literal_machine_states": 40
+        },
+        {
+          "n": 5,
+          "generated": 96,
+          "literal_machine_states": 76
+        },
+        {
+          "n": 6,
+          "generated": 372,
+          "literal_machine_states": 133
+        },
+        {
+          "n": 7,
+          "generated": 1428,
+          "literal_machine_states": 218
+        },
+        {
+          "n": 8,
+          "generated": 5484,
+          "literal_machine_states": 339
+        }
+      ]
+    },
+    {
+      "sigma": [
+        2,
+        3,
+        1
+      ],
+      "basis_size": 30,
+      "checks": [
+        {
+          "n": 0,
+          "generated": 1,
+          "literal_machine_states": 1
+        },
+        {
+          "n": 1,
+          "generated": 1,
+          "literal_machine_states": 3
+        },
+        {
+          "n": 2,
+          "generated": 2,
+          "literal_machine_states": 8
+        },
+        {
+          "n": 3,
+          "generated": 6,
+          "literal_machine_states": 19
+        },
+        {
+          "n": 4,
+          "generated": 24,
+          "literal_machine_states": 40
+        },
+        {
+          "n": 5,
+          "generated": 96,
+          "literal_machine_states": 76
+        },
+        {
+          "n": 6,
+          "generated": 378,
+          "literal_machine_states": 133
+        },
+        {
+          "n": 7,
+          "generated": 1482,
+          "literal_machine_states": 218
+        },
+        {
+          "n": 8,
+          "generated": 5808,
+          "literal_machine_states": 339
+        }
+      ]
+    },
+    {
+      "sigma": [
+        3,
+        1,
+        2
+      ],
+      "basis_size": 36,
+      "checks": [
+        {
+          "n": 0,
+          "generated": 1,
+          "literal_machine_states": 1
+        },
+        {
+          "n": 1,
+          "generated": 1,
+          "literal_machine_states": 3
+        },
+        {
+          "n": 2,
+          "generated": 2,
+          "literal_machine_states": 8
+        },
+        {
+          "n": 3,
+          "generated": 6,
+          "literal_machine_states": 19
+        },
+        {
+          "n": 4,
+          "generated": 24,
+          "literal_machine_states": 40
+        },
+        {
+          "n": 5,
+          "generated": 96,
+          "literal_machine_states": 76
+        },
+        {
+          "n": 6,
+          "generated": 372,
+          "literal_machine_states": 133
+        },
+        {
+          "n": 7,
+          "generated": 1428,
+          "literal_machine_states": 218
+        },
+        {
+          "n": 8,
+          "generated": 5484,
+          "literal_machine_states": 339
+        }
+      ]
+    },
+    {
+      "sigma": [
+        3,
+        2,
+        1
+      ],
+      "basis_size": 24,
+      "checks": [
+        {
+          "n": 0,
+          "generated": 1,
+          "literal_machine_states": 1
+        },
+        {
+          "n": 1,
+          "generated": 1,
+          "literal_machine_states": 3
+        },
+        {
+          "n": 2,
+          "generated": 2,
+          "literal_machine_states": 7
+        },
+        {
+          "n": 3,
+          "generated": 6,
+          "literal_machine_states": 15
+        },
+        {
+          "n": 4,
+          "generated": 24,
+          "literal_machine_states": 30
+        },
+        {
+          "n": 5,
+          "generated": 96,
+          "literal_machine_states": 56
+        },
+        {
+          "n": 6,
+          "generated": 384,
+          "literal_machine_states": 98
+        },
+        {
+          "n": 7,
+          "generated": 1536,
+          "literal_machine_states": 162
+        },
+        {
+          "n": 8,
+          "generated": 6144,
+          "literal_machine_states": 255
+        }
+      ]
+    }
+  ]
+}

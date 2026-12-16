@@ -1,0 +1,19 @@
+{
+  "question_id": 374745,
+  "title": "univariate integer version of Hilbert&#39;s 17th problem",
+  "link": "https://mathoverflow.net/questions/374745/univariate-integer-version-of-hilberts-17th-problem",
+  "creation_date": 1603482659,
+  "last_edit_date": 1605807659,
+  "last_activity_date": 1605807659,
+  "answer_count": 0,
+  "is_answered": false,
+  "tags": [
+    "nt.number-theory",
+    "reference-request",
+    "polynomials",
+    "sums-of-squares"
+  ],
+  "retrieved_at_utc": "2026-12-14T16:15:58.432441+00:00",
+  "api_url": "https://api.stackexchange.com/2.3/questions/374745?site=mathoverflow&filter=withbody",
+  "scope": "Metadata only. No claim that a lack of answers excludes unpublished or otherwise unlocated prior work."
+}

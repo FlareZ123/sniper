@@ -1,0 +1,3 @@
+# A31 — independent original ACCEPT and strengthened certifying decoder
+
+A11 almost-all binary substring-composition reconstruction now has two persistent nonauthor ACCEPTs (A9+B31), favorable independently checked primary scope and bounded priority. Exact review `a563d9b275c4976f02260e2eaf947e7676ed4c43`: [manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/equicomposable-random-reconstruction/im-results/review-b-and-decoder-rate-agent31.md). Promote one original, not the companion results. Also independently ACCEPT A11's exact polynomial decoder and improve failure to exp(−c√(n/τ(n))) by elementary frame-rank growth; seek second decoder review and scoped priority separately.

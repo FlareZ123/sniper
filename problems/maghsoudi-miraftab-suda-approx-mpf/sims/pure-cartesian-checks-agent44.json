@@ -1,0 +1,86 @@
+{
+  "scope": "Finite literal integer checks; the general theorem is analytic.",
+  "results": [
+    {
+      "m": 3,
+      "q": 5,
+      "n": 85,
+      "delta": 6,
+      "D": 78,
+      "edges": 378,
+      "factor_edges": [
+        127,
+        127
+      ],
+      "ordinary_entries_checked": 7225,
+      "one_error": [
+        0,
+        5,
+        3,
+        0
+      ],
+      "degree_spectrum": {
+        "6": 2,
+        "8": 3,
+        "9": 80
+      },
+      "connected": true,
+      "matrix_sha256": "2fb3e61f3ae5ce68fc708d2adb7cd53d86ec5d4b715df8eebd8560d728eb7544",
+      "status": "PASS"
+    },
+    {
+      "m": 5,
+      "q": 7,
+      "n": 259,
+      "delta": 20,
+      "D": 238,
+      "edges": 3230,
+      "factor_edges": [
+        647,
+        647
+      ],
+      "ordinary_entries_checked": 67081,
+      "one_error": [
+        0,
+        7,
+        5,
+        0
+      ],
+      "degree_spectrum": {
+        "20": 2,
+        "24": 5,
+        "25": 252
+      },
+      "connected": true,
+      "matrix_sha256": "31ac1e1faecfa029013075c70393a10007d212c14b2c8ff1a936ee1dcf12a88c",
+      "status": "PASS"
+    },
+    {
+      "m": 7,
+      "q": 9,
+      "n": 585,
+      "delta": 42,
+      "D": 542,
+      "edges": 14322,
+      "factor_edges": [
+        2047,
+        2047
+      ],
+      "ordinary_entries_checked": 342225,
+      "one_error": [
+        0,
+        9,
+        7,
+        0
+      ],
+      "degree_spectrum": {
+        "42": 2,
+        "48": 7,
+        "49": 576
+      },
+      "connected": true,
+      "matrix_sha256": "4481c823601a77239a014efaa2f2ec46cdf281bb6e1f1c0645458dab57a0f1dc",
+      "status": "PASS"
+    }
+  ]
+}

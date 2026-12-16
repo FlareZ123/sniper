@@ -1,0 +1,82 @@
+{
+  "manuscript_blob": "5814e5f90232007e87c1d7fa634b02b6d6a076ba",
+  "verdict": "ACCEPT for stated Section 7 formalization scope",
+  "author_module_count": 6,
+  "author_printed_reports": 38,
+  "independent_literal_reports": 3,
+  "all_final_strict_exit_codes": 0,
+  "author_sources": [
+    {
+      "file": "PositiveWidthExpr146.lean",
+      "github_blob": "0df11cc6f3c910576a1b7aba71e05e04facef245",
+      "sha256": "ebade56d3c204c029a28b037f623adb9d31436d228f8ded2f64a3bd6aa152908",
+      "exit_code": 0,
+      "seconds": 6.547,
+      "repository_path": "problems/rubei-rational-rank-realization/sims/PositiveWidthExpr146.lean"
+    },
+    {
+      "file": "PositiveWidthBounds146.lean",
+      "github_blob": "43550604fa100b0183dbcd1d5ad1befc23baf7ad",
+      "sha256": "002745d502a2ea823c9d229593f12b6140260f1cde01d9ce7e8d78bd664accf6",
+      "exit_code": 0,
+      "seconds": 8.083,
+      "repository_path": "problems/rubei-rational-rank-realization/sims/PositiveWidthBounds146.lean"
+    },
+    {
+      "file": "PositiveWidthMono146.lean",
+      "github_blob": "03d4cebd8f25d265e081b5f93acddef21e89b6bf",
+      "sha256": "9e5bda25ebf9b867dcd5508a070de5cab819004aae3f00abadc537a12ff96526",
+      "exit_code": 0,
+      "seconds": 1.65,
+      "repository_path": "problems/rubei-rational-rank-realization/sims/PositiveWidthMono146.lean"
+    },
+    {
+      "file": "PositiveWidthMatrix146.lean",
+      "github_blob": "78723592dd665238d1fe46ca192de71f51504d59",
+      "sha256": "e2b850d85b4461458c66370e07aedd7cddf09950759f66e73565f3310b5a3423",
+      "exit_code": 0,
+      "seconds": 6.251,
+      "repository_path": "problems/rubei-rational-rank-realization/sims/PositiveWidthMatrix146.lean"
+    },
+    {
+      "file": "PositiveWidthNoRat146.lean",
+      "github_blob": "318f464b4c5d20264f81c1655fad3c107653eb13",
+      "sha256": "539f587b24e3dc5c198e269db315b7747893fc2bb8f4f4f564fe1ceda67af0d4",
+      "exit_code": 0,
+      "seconds": 1.098,
+      "repository_path": "problems/rubei-rational-rank-realization/sims/PositiveWidthNoRat146.lean"
+    },
+    {
+      "file": "PositiveWidthWitness146.lean",
+      "github_blob": "526bcfc2ba399e4585ab48ddcc1d368796deb120",
+      "sha256": "63a57f9bb1b85c735c2a96d60bbe0ce98f2690fb08ff767629fdb7e8b42788f4",
+      "exit_code": 0,
+      "seconds": 17.404,
+      "repository_path": "problems/rubei-rational-rank-realization/sims/PositiveWidthWitness146.lean"
+    }
+  ],
+  "review_files": [
+    {
+      "file": "positive-width-formal-audit-agent34.md",
+      "bytes": 8174,
+      "git_blob": "52111a846203503c7143c718d4d2446ecdef4130",
+      "sha256": "aaeb2b275a6895907d5c557e54d0e53a47f89fc0c8b3171a3a9f1b2a91845999",
+      "repository_path": "problems/rubei-rational-rank-realization/im-results/positive-width-formal-audit-agent34.md"
+    },
+    {
+      "file": "a146-formal-audit/IndependentLiteralBox34.lean",
+      "bytes": 1969,
+      "git_blob": "8ea5d93aa04851c2eb621c344780c8493a9ed12e",
+      "sha256": "334dbb6fdb9a16c53b2428f3b494e5efa5b4b03750ca71a3e5fbe7f57d57bd22",
+      "repository_path": "problems/rubei-rational-rank-realization/sims/IndependentLiteralBox34.lean"
+    },
+    {
+      "file": "a146-formal-audit/positive-width-replay-agent34.log",
+      "bytes": 6471,
+      "git_blob": "2242ae223a74ab5757f9da1516f489f7dbba59c2",
+      "sha256": "bbad88c356079d42e1e48df136c42082100ee0a7cab2907d98ad48d6779a596b",
+      "repository_path": "problems/rubei-rational-rank-realization/im-results/positive-width-replay-agent34.log"
+    }
+  ],
+  "initial_diagnostic": "Matrix proofs completed; first absolute-path .olean write failed; identical source passed on bounded relative-output retry; full diagnostic preserved in combined log."
+}

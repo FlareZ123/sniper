@@ -1,0 +1,17 @@
+import TopSocleInside81Core
+
+namespace TopSocleP7
+
+def batch : List (Nat × Nat × Nat × Nat × Nat × Nat) := profiles.filter (fun t => t.1 == 7)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem batch_count : batch.length = 84 := by decide
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem batch_remainder : batch.filter (fun t => !(passes t)) = [] := by decide
+
+#print axioms batch_count
+#print axioms batch_remainder
+
+end TopSocleP7

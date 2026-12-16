@@ -1,0 +1,6941 @@
+[
+  {
+    "index": 0,
+    "source": "zero_1",
+    "target": "zero_1",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 1,
+    "source": "zero_1",
+    "target": "zero_2",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 2,
+    "source": "zero_1",
+    "target": "zero_3",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 3,
+    "source": "zero_1",
+    "target": "pole_0",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 4,
+    "source": "zero_1",
+    "target": "pole_1",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 5,
+    "source": "zero_1",
+    "target": "pole_2",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 6,
+    "source": "zero_1",
+    "target": "pole_3",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 7,
+    "source": "zero_1",
+    "target": "pole_0_1",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 8,
+    "source": "zero_1",
+    "target": "pole_0_2",
+    "ranks": [
+      2
+    ],
+    "operations": 0
+  },
+  {
+    "index": 9,
+    "source": "zero_1",
+    "target": "pole_0_3",
+    "ranks": [
+      2
+    ],
+    "operations": 0
+  },
+  {
+    "index": 10,
+    "source": "zero_1",
+    "target": "pole_1_2",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 11,
+    "source": "zero_1",
+    "target": "pole_1_3",
+    "ranks": [
+      2
+    ],
+    "operations": 0
+  },
+  {
+    "index": 12,
+    "source": "zero_1",
+    "target": "pole_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 13,
+    "source": "zero_1",
+    "target": "pole_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 14,
+    "source": "zero_1",
+    "target": "pole_0_1_2",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 15,
+    "source": "zero_1",
+    "target": "pole_0_1_3",
+    "ranks": [
+      2
+    ],
+    "operations": 0
+  },
+  {
+    "index": 16,
+    "source": "zero_1",
+    "target": "pole_0_2_3",
+    "ranks": [
+      2
+    ],
+    "operations": 0
+  },
+  {
+    "index": 17,
+    "source": "zero_1",
+    "target": "pole_0_3_4",
+    "ranks": [
+      2
+    ],
+    "operations": 0
+  },
+  {
+    "index": 18,
+    "source": "zero_1",
+    "target": "pole_1_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 19,
+    "source": "zero_1",
+    "target": "pole_1_3_4",
+    "ranks": [
+      2
+    ],
+    "operations": 0
+  },
+  {
+    "index": 20,
+    "source": "zero_1",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 21,
+    "source": "zero_1",
+    "target": "top_6",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 22,
+    "source": "zero_1",
+    "target": "A_31_42_2",
+    "ranks": [
+      2
+    ],
+    "operations": 0
+  },
+  {
+    "index": 23,
+    "source": "zero_1",
+    "target": "B_31_52_3",
+    "ranks": [
+      2
+    ],
+    "operations": 0
+  },
+  {
+    "index": 24,
+    "source": "zero_1",
+    "target": "C_31_53_31",
+    "ranks": [
+      2
+    ],
+    "operations": 0
+  },
+  {
+    "index": 25,
+    "source": "zero_1",
+    "target": "D_31_531_32",
+    "ranks": [
+      3
+    ],
+    "operations": 0
+  },
+  {
+    "index": 26,
+    "source": "zero_1",
+    "target": "Z_32_531_31",
+    "ranks": [
+      3
+    ],
+    "operations": 0
+  },
+  {
+    "index": 27,
+    "source": "zero_2",
+    "target": "zero_1",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 28,
+    "source": "zero_2",
+    "target": "zero_2",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 29,
+    "source": "zero_2",
+    "target": "zero_3",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 30,
+    "source": "zero_2",
+    "target": "pole_0",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 31,
+    "source": "zero_2",
+    "target": "pole_1",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 32,
+    "source": "zero_2",
+    "target": "pole_2",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 33,
+    "source": "zero_2",
+    "target": "pole_3",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 34,
+    "source": "zero_2",
+    "target": "pole_0_1",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 35,
+    "source": "zero_2",
+    "target": "pole_0_2",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 36,
+    "source": "zero_2",
+    "target": "pole_0_3",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 37,
+    "source": "zero_2",
+    "target": "pole_1_2",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 38,
+    "source": "zero_2",
+    "target": "pole_1_3",
+    "ranks": [
+      2
+    ],
+    "operations": 0
+  },
+  {
+    "index": 39,
+    "source": "zero_2",
+    "target": "pole_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 40,
+    "source": "zero_2",
+    "target": "pole_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 41,
+    "source": "zero_2",
+    "target": "pole_0_1_2",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 42,
+    "source": "zero_2",
+    "target": "pole_0_1_3",
+    "ranks": [
+      2
+    ],
+    "operations": 0
+  },
+  {
+    "index": 43,
+    "source": "zero_2",
+    "target": "pole_0_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 44,
+    "source": "zero_2",
+    "target": "pole_0_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 45,
+    "source": "zero_2",
+    "target": "pole_1_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 46,
+    "source": "zero_2",
+    "target": "pole_1_3_4",
+    "ranks": [
+      2
+    ],
+    "operations": 0
+  },
+  {
+    "index": 47,
+    "source": "zero_2",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 48,
+    "source": "zero_2",
+    "target": "top_6",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 49,
+    "source": "zero_2",
+    "target": "A_31_42_2",
+    "ranks": [
+      2
+    ],
+    "operations": 0
+  },
+  {
+    "index": 50,
+    "source": "zero_2",
+    "target": "B_31_52_3",
+    "ranks": [
+      2
+    ],
+    "operations": 0
+  },
+  {
+    "index": 51,
+    "source": "zero_2",
+    "target": "C_31_53_31",
+    "ranks": [
+      2
+    ],
+    "operations": 0
+  },
+  {
+    "index": 52,
+    "source": "zero_2",
+    "target": "D_31_531_32",
+    "ranks": [
+      2
+    ],
+    "operations": 0
+  },
+  {
+    "index": 53,
+    "source": "zero_2",
+    "target": "Z_32_531_31",
+    "ranks": [
+      2
+    ],
+    "operations": 0
+  },
+  {
+    "index": 54,
+    "source": "zero_3",
+    "target": "zero_1",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 55,
+    "source": "zero_3",
+    "target": "zero_2",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 56,
+    "source": "zero_3",
+    "target": "zero_3",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 57,
+    "source": "zero_3",
+    "target": "pole_0",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 58,
+    "source": "zero_3",
+    "target": "pole_1",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 59,
+    "source": "zero_3",
+    "target": "pole_2",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 60,
+    "source": "zero_3",
+    "target": "pole_3",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 61,
+    "source": "zero_3",
+    "target": "pole_0_1",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 62,
+    "source": "zero_3",
+    "target": "pole_0_2",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 63,
+    "source": "zero_3",
+    "target": "pole_0_3",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 64,
+    "source": "zero_3",
+    "target": "pole_1_2",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 65,
+    "source": "zero_3",
+    "target": "pole_1_3",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 66,
+    "source": "zero_3",
+    "target": "pole_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 67,
+    "source": "zero_3",
+    "target": "pole_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 68,
+    "source": "zero_3",
+    "target": "pole_0_1_2",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 69,
+    "source": "zero_3",
+    "target": "pole_0_1_3",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 70,
+    "source": "zero_3",
+    "target": "pole_0_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 71,
+    "source": "zero_3",
+    "target": "pole_0_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 72,
+    "source": "zero_3",
+    "target": "pole_1_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 73,
+    "source": "zero_3",
+    "target": "pole_1_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 74,
+    "source": "zero_3",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 75,
+    "source": "zero_3",
+    "target": "top_6",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 76,
+    "source": "zero_3",
+    "target": "A_31_42_2",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 77,
+    "source": "zero_3",
+    "target": "B_31_52_3",
+    "ranks": [
+      1
+    ],
+    "operations": 0
+  },
+  {
+    "index": 78,
+    "source": "zero_3",
+    "target": "C_31_53_31",
+    "ranks": [
+      2
+    ],
+    "operations": 0
+  },
+  {
+    "index": 79,
+    "source": "zero_3",
+    "target": "D_31_531_32",
+    "ranks": [
+      2
+    ],
+    "operations": 0
+  },
+  {
+    "index": 80,
+    "source": "zero_3",
+    "target": "Z_32_531_31",
+    "ranks": [
+      2
+    ],
+    "operations": 0
+  },
+  {
+    "index": 81,
+    "source": "pole_0",
+    "target": "zero_1",
+    "ranks": [
+      0
+    ],
+    "operations": 2
+  },
+  {
+    "index": 82,
+    "source": "pole_0",
+    "target": "zero_2",
+    "ranks": [
+      0
+    ],
+    "operations": 2
+  },
+  {
+    "index": 83,
+    "source": "pole_0",
+    "target": "zero_3",
+    "ranks": [
+      0
+    ],
+    "operations": 2
+  },
+  {
+    "index": 84,
+    "source": "pole_0",
+    "target": "pole_0",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 85,
+    "source": "pole_0",
+    "target": "pole_1",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 86,
+    "source": "pole_0",
+    "target": "pole_2",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 87,
+    "source": "pole_0",
+    "target": "pole_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 88,
+    "source": "pole_0",
+    "target": "pole_0_1",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 89,
+    "source": "pole_0",
+    "target": "pole_0_2",
+    "ranks": [
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 90,
+    "source": "pole_0",
+    "target": "pole_0_3",
+    "ranks": [
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 91,
+    "source": "pole_0",
+    "target": "pole_1_2",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 92,
+    "source": "pole_0",
+    "target": "pole_1_3",
+    "ranks": [
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 93,
+    "source": "pole_0",
+    "target": "pole_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 94,
+    "source": "pole_0",
+    "target": "pole_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 95,
+    "source": "pole_0",
+    "target": "pole_0_1_2",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 96,
+    "source": "pole_0",
+    "target": "pole_0_1_3",
+    "ranks": [
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 97,
+    "source": "pole_0",
+    "target": "pole_0_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 98,
+    "source": "pole_0",
+    "target": "pole_0_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 99,
+    "source": "pole_0",
+    "target": "pole_1_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 100,
+    "source": "pole_0",
+    "target": "pole_1_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 101,
+    "source": "pole_0",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 102,
+    "source": "pole_0",
+    "target": "top_6",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 103,
+    "source": "pole_0",
+    "target": "A_31_42_2",
+    "ranks": [
+      2
+    ],
+    "operations": 6
+  },
+  {
+    "index": 104,
+    "source": "pole_0",
+    "target": "B_31_52_3",
+    "ranks": [
+      2
+    ],
+    "operations": 6
+  },
+  {
+    "index": 105,
+    "source": "pole_0",
+    "target": "C_31_53_31",
+    "ranks": [
+      2
+    ],
+    "operations": 6
+  },
+  {
+    "index": 106,
+    "source": "pole_0",
+    "target": "D_31_531_32",
+    "ranks": [
+      2
+    ],
+    "operations": 8
+  },
+  {
+    "index": 107,
+    "source": "pole_0",
+    "target": "Z_32_531_31",
+    "ranks": [
+      2
+    ],
+    "operations": 8
+  },
+  {
+    "index": 108,
+    "source": "pole_1",
+    "target": "zero_1",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 109,
+    "source": "pole_1",
+    "target": "zero_2",
+    "ranks": [
+      0
+    ],
+    "operations": 2
+  },
+  {
+    "index": 110,
+    "source": "pole_1",
+    "target": "zero_3",
+    "ranks": [
+      0
+    ],
+    "operations": 2
+  },
+  {
+    "index": 111,
+    "source": "pole_1",
+    "target": "pole_0",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 112,
+    "source": "pole_1",
+    "target": "pole_1",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 113,
+    "source": "pole_1",
+    "target": "pole_2",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 114,
+    "source": "pole_1",
+    "target": "pole_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 115,
+    "source": "pole_1",
+    "target": "pole_0_1",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 116,
+    "source": "pole_1",
+    "target": "pole_0_2",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 117,
+    "source": "pole_1",
+    "target": "pole_0_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 118,
+    "source": "pole_1",
+    "target": "pole_1_2",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 119,
+    "source": "pole_1",
+    "target": "pole_1_3",
+    "ranks": [
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 120,
+    "source": "pole_1",
+    "target": "pole_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 121,
+    "source": "pole_1",
+    "target": "pole_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 122,
+    "source": "pole_1",
+    "target": "pole_0_1_2",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 123,
+    "source": "pole_1",
+    "target": "pole_0_1_3",
+    "ranks": [
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 124,
+    "source": "pole_1",
+    "target": "pole_0_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 125,
+    "source": "pole_1",
+    "target": "pole_0_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 126,
+    "source": "pole_1",
+    "target": "pole_1_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 127,
+    "source": "pole_1",
+    "target": "pole_1_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 128,
+    "source": "pole_1",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 129,
+    "source": "pole_1",
+    "target": "top_6",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 130,
+    "source": "pole_1",
+    "target": "A_31_42_2",
+    "ranks": [
+      2
+    ],
+    "operations": 6
+  },
+  {
+    "index": 131,
+    "source": "pole_1",
+    "target": "B_31_52_3",
+    "ranks": [
+      2
+    ],
+    "operations": 6
+  },
+  {
+    "index": 132,
+    "source": "pole_1",
+    "target": "C_31_53_31",
+    "ranks": [
+      2
+    ],
+    "operations": 6
+  },
+  {
+    "index": 133,
+    "source": "pole_1",
+    "target": "D_31_531_32",
+    "ranks": [
+      2
+    ],
+    "operations": 6
+  },
+  {
+    "index": 134,
+    "source": "pole_1",
+    "target": "Z_32_531_31",
+    "ranks": [
+      2
+    ],
+    "operations": 6
+  },
+  {
+    "index": 135,
+    "source": "pole_2",
+    "target": "zero_1",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 136,
+    "source": "pole_2",
+    "target": "zero_2",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 137,
+    "source": "pole_2",
+    "target": "zero_3",
+    "ranks": [
+      0
+    ],
+    "operations": 2
+  },
+  {
+    "index": 138,
+    "source": "pole_2",
+    "target": "pole_0",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 139,
+    "source": "pole_2",
+    "target": "pole_1",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 140,
+    "source": "pole_2",
+    "target": "pole_2",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 141,
+    "source": "pole_2",
+    "target": "pole_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 142,
+    "source": "pole_2",
+    "target": "pole_0_1",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 143,
+    "source": "pole_2",
+    "target": "pole_0_2",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 144,
+    "source": "pole_2",
+    "target": "pole_0_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 145,
+    "source": "pole_2",
+    "target": "pole_1_2",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 146,
+    "source": "pole_2",
+    "target": "pole_1_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 147,
+    "source": "pole_2",
+    "target": "pole_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 148,
+    "source": "pole_2",
+    "target": "pole_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 149,
+    "source": "pole_2",
+    "target": "pole_0_1_2",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 150,
+    "source": "pole_2",
+    "target": "pole_0_1_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 151,
+    "source": "pole_2",
+    "target": "pole_0_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 152,
+    "source": "pole_2",
+    "target": "pole_0_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 153,
+    "source": "pole_2",
+    "target": "pole_1_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 154,
+    "source": "pole_2",
+    "target": "pole_1_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 155,
+    "source": "pole_2",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 156,
+    "source": "pole_2",
+    "target": "top_6",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 157,
+    "source": "pole_2",
+    "target": "A_31_42_2",
+    "ranks": [
+      1
+    ],
+    "operations": 6
+  },
+  {
+    "index": 158,
+    "source": "pole_2",
+    "target": "B_31_52_3",
+    "ranks": [
+      1
+    ],
+    "operations": 6
+  },
+  {
+    "index": 159,
+    "source": "pole_2",
+    "target": "C_31_53_31",
+    "ranks": [
+      2
+    ],
+    "operations": 6
+  },
+  {
+    "index": 160,
+    "source": "pole_2",
+    "target": "D_31_531_32",
+    "ranks": [
+      2
+    ],
+    "operations": 6
+  },
+  {
+    "index": 161,
+    "source": "pole_2",
+    "target": "Z_32_531_31",
+    "ranks": [
+      2
+    ],
+    "operations": 6
+  },
+  {
+    "index": 162,
+    "source": "pole_3",
+    "target": "zero_1",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 163,
+    "source": "pole_3",
+    "target": "zero_2",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 164,
+    "source": "pole_3",
+    "target": "zero_3",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 165,
+    "source": "pole_3",
+    "target": "pole_0",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 166,
+    "source": "pole_3",
+    "target": "pole_1",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 167,
+    "source": "pole_3",
+    "target": "pole_2",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 168,
+    "source": "pole_3",
+    "target": "pole_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 169,
+    "source": "pole_3",
+    "target": "pole_0_1",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 170,
+    "source": "pole_3",
+    "target": "pole_0_2",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 171,
+    "source": "pole_3",
+    "target": "pole_0_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 172,
+    "source": "pole_3",
+    "target": "pole_1_2",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 173,
+    "source": "pole_3",
+    "target": "pole_1_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 174,
+    "source": "pole_3",
+    "target": "pole_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 175,
+    "source": "pole_3",
+    "target": "pole_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 176,
+    "source": "pole_3",
+    "target": "pole_0_1_2",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 177,
+    "source": "pole_3",
+    "target": "pole_0_1_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 178,
+    "source": "pole_3",
+    "target": "pole_0_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 179,
+    "source": "pole_3",
+    "target": "pole_0_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 180,
+    "source": "pole_3",
+    "target": "pole_1_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 181,
+    "source": "pole_3",
+    "target": "pole_1_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 182,
+    "source": "pole_3",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 183,
+    "source": "pole_3",
+    "target": "top_6",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 184,
+    "source": "pole_3",
+    "target": "A_31_42_2",
+    "ranks": [
+      1
+    ],
+    "operations": 6
+  },
+  {
+    "index": 185,
+    "source": "pole_3",
+    "target": "B_31_52_3",
+    "ranks": [
+      1
+    ],
+    "operations": 6
+  },
+  {
+    "index": 186,
+    "source": "pole_3",
+    "target": "C_31_53_31",
+    "ranks": [
+      1
+    ],
+    "operations": 6
+  },
+  {
+    "index": 187,
+    "source": "pole_3",
+    "target": "D_31_531_32",
+    "ranks": [
+      1
+    ],
+    "operations": 6
+  },
+  {
+    "index": 188,
+    "source": "pole_3",
+    "target": "Z_32_531_31",
+    "ranks": [
+      1
+    ],
+    "operations": 6
+  },
+  {
+    "index": 189,
+    "source": "pole_0_1",
+    "target": "zero_1",
+    "ranks": [
+      0
+    ],
+    "operations": 2
+  },
+  {
+    "index": 190,
+    "source": "pole_0_1",
+    "target": "zero_2",
+    "ranks": [
+      0
+    ],
+    "operations": 2
+  },
+  {
+    "index": 191,
+    "source": "pole_0_1",
+    "target": "zero_3",
+    "ranks": [
+      0
+    ],
+    "operations": 2
+  },
+  {
+    "index": 192,
+    "source": "pole_0_1",
+    "target": "pole_0",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 193,
+    "source": "pole_0_1",
+    "target": "pole_1",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 194,
+    "source": "pole_0_1",
+    "target": "pole_2",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 195,
+    "source": "pole_0_1",
+    "target": "pole_3",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 196,
+    "source": "pole_0_1",
+    "target": "pole_0_1",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 197,
+    "source": "pole_0_1",
+    "target": "pole_0_2",
+    "ranks": [
+      1
+    ],
+    "operations": 6
+  },
+  {
+    "index": 198,
+    "source": "pole_0_1",
+    "target": "pole_0_3",
+    "ranks": [
+      1
+    ],
+    "operations": 6
+  },
+  {
+    "index": 199,
+    "source": "pole_0_1",
+    "target": "pole_1_2",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 200,
+    "source": "pole_0_1",
+    "target": "pole_1_3",
+    "ranks": [
+      1
+    ],
+    "operations": 6
+  },
+  {
+    "index": 201,
+    "source": "pole_0_1",
+    "target": "pole_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 202,
+    "source": "pole_0_1",
+    "target": "pole_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 203,
+    "source": "pole_0_1",
+    "target": "pole_0_1_2",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 204,
+    "source": "pole_0_1",
+    "target": "pole_0_1_3",
+    "ranks": [
+      1
+    ],
+    "operations": 6
+  },
+  {
+    "index": 205,
+    "source": "pole_0_1",
+    "target": "pole_0_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 206,
+    "source": "pole_0_1",
+    "target": "pole_0_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 207,
+    "source": "pole_0_1",
+    "target": "pole_1_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 208,
+    "source": "pole_0_1",
+    "target": "pole_1_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 209,
+    "source": "pole_0_1",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 210,
+    "source": "pole_0_1",
+    "target": "top_6",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 211,
+    "source": "pole_0_1",
+    "target": "A_31_42_2",
+    "ranks": [
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 212,
+    "source": "pole_0_1",
+    "target": "B_31_52_3",
+    "ranks": [
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 213,
+    "source": "pole_0_1",
+    "target": "C_31_53_31",
+    "ranks": [
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 214,
+    "source": "pole_0_1",
+    "target": "D_31_531_32",
+    "ranks": [
+      1
+    ],
+    "operations": 9
+  },
+  {
+    "index": 215,
+    "source": "pole_0_1",
+    "target": "Z_32_531_31",
+    "ranks": [
+      2
+    ],
+    "operations": 10
+  },
+  {
+    "index": 216,
+    "source": "pole_0_2",
+    "target": "zero_1",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 217,
+    "source": "pole_0_2",
+    "target": "zero_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 218,
+    "source": "pole_0_2",
+    "target": "zero_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 219,
+    "source": "pole_0_2",
+    "target": "pole_0",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 220,
+    "source": "pole_0_2",
+    "target": "pole_1",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 221,
+    "source": "pole_0_2",
+    "target": "pole_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 222,
+    "source": "pole_0_2",
+    "target": "pole_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 223,
+    "source": "pole_0_2",
+    "target": "pole_0_1",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 224,
+    "source": "pole_0_2",
+    "target": "pole_0_2",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 8
+  },
+  {
+    "index": 225,
+    "source": "pole_0_2",
+    "target": "pole_0_3",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 8
+  },
+  {
+    "index": 226,
+    "source": "pole_0_2",
+    "target": "pole_1_2",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 227,
+    "source": "pole_0_2",
+    "target": "pole_1_3",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 9
+  },
+  {
+    "index": 228,
+    "source": "pole_0_2",
+    "target": "pole_2_3",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 229,
+    "source": "pole_0_2",
+    "target": "pole_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 230,
+    "source": "pole_0_2",
+    "target": "pole_0_1_2",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 231,
+    "source": "pole_0_2",
+    "target": "pole_0_1_3",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 9
+  },
+  {
+    "index": 232,
+    "source": "pole_0_2",
+    "target": "pole_0_2_3",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 233,
+    "source": "pole_0_2",
+    "target": "pole_0_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 234,
+    "source": "pole_0_2",
+    "target": "pole_1_2_3",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 235,
+    "source": "pole_0_2",
+    "target": "pole_1_3_4",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 8
+  },
+  {
+    "index": 236,
+    "source": "pole_0_2",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 237,
+    "source": "pole_0_2",
+    "target": "top_6",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 238,
+    "source": "pole_0_2",
+    "target": "A_31_42_2",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 10
+  },
+  {
+    "index": 239,
+    "source": "pole_0_2",
+    "target": "B_31_52_3",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 10
+  },
+  {
+    "index": 240,
+    "source": "pole_0_2",
+    "target": "C_31_53_31",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 10
+  },
+  {
+    "index": 241,
+    "source": "pole_0_2",
+    "target": "D_31_531_32",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 13
+  },
+  {
+    "index": 242,
+    "source": "pole_0_2",
+    "target": "Z_32_531_31",
+    "ranks": [
+      2,
+      3
+    ],
+    "operations": 14
+  },
+  {
+    "index": 243,
+    "source": "pole_0_3",
+    "target": "zero_1",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 244,
+    "source": "pole_0_3",
+    "target": "zero_2",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 245,
+    "source": "pole_0_3",
+    "target": "zero_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 246,
+    "source": "pole_0_3",
+    "target": "pole_0",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 247,
+    "source": "pole_0_3",
+    "target": "pole_1",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 248,
+    "source": "pole_0_3",
+    "target": "pole_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 249,
+    "source": "pole_0_3",
+    "target": "pole_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 250,
+    "source": "pole_0_3",
+    "target": "pole_0_1",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 251,
+    "source": "pole_0_3",
+    "target": "pole_0_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 9
+  },
+  {
+    "index": 252,
+    "source": "pole_0_3",
+    "target": "pole_0_3",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 8
+  },
+  {
+    "index": 253,
+    "source": "pole_0_3",
+    "target": "pole_1_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 254,
+    "source": "pole_0_3",
+    "target": "pole_1_3",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 8
+  },
+  {
+    "index": 255,
+    "source": "pole_0_3",
+    "target": "pole_2_3",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 256,
+    "source": "pole_0_3",
+    "target": "pole_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 257,
+    "source": "pole_0_3",
+    "target": "pole_0_1_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 258,
+    "source": "pole_0_3",
+    "target": "pole_0_1_3",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 8
+  },
+  {
+    "index": 259,
+    "source": "pole_0_3",
+    "target": "pole_0_2_3",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 260,
+    "source": "pole_0_3",
+    "target": "pole_0_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 261,
+    "source": "pole_0_3",
+    "target": "pole_1_2_3",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 262,
+    "source": "pole_0_3",
+    "target": "pole_1_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 263,
+    "source": "pole_0_3",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 264,
+    "source": "pole_0_3",
+    "target": "top_6",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 265,
+    "source": "pole_0_3",
+    "target": "A_31_42_2",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 9
+  },
+  {
+    "index": 266,
+    "source": "pole_0_3",
+    "target": "B_31_52_3",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 9
+  },
+  {
+    "index": 267,
+    "source": "pole_0_3",
+    "target": "C_31_53_31",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 10
+  },
+  {
+    "index": 268,
+    "source": "pole_0_3",
+    "target": "D_31_531_32",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 13
+  },
+  {
+    "index": 269,
+    "source": "pole_0_3",
+    "target": "Z_32_531_31",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 14
+  },
+  {
+    "index": 270,
+    "source": "pole_1_2",
+    "target": "zero_1",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 271,
+    "source": "pole_1_2",
+    "target": "zero_2",
+    "ranks": [
+      0
+    ],
+    "operations": 2
+  },
+  {
+    "index": 272,
+    "source": "pole_1_2",
+    "target": "zero_3",
+    "ranks": [
+      0
+    ],
+    "operations": 2
+  },
+  {
+    "index": 273,
+    "source": "pole_1_2",
+    "target": "pole_0",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 274,
+    "source": "pole_1_2",
+    "target": "pole_1",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 275,
+    "source": "pole_1_2",
+    "target": "pole_2",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 276,
+    "source": "pole_1_2",
+    "target": "pole_3",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 277,
+    "source": "pole_1_2",
+    "target": "pole_0_1",
+    "ranks": [
+      0
+    ],
+    "operations": 4
+  },
+  {
+    "index": 278,
+    "source": "pole_1_2",
+    "target": "pole_0_2",
+    "ranks": [
+      0
+    ],
+    "operations": 6
+  },
+  {
+    "index": 279,
+    "source": "pole_1_2",
+    "target": "pole_0_3",
+    "ranks": [
+      0
+    ],
+    "operations": 6
+  },
+  {
+    "index": 280,
+    "source": "pole_1_2",
+    "target": "pole_1_2",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 281,
+    "source": "pole_1_2",
+    "target": "pole_1_3",
+    "ranks": [
+      1
+    ],
+    "operations": 6
+  },
+  {
+    "index": 282,
+    "source": "pole_1_2",
+    "target": "pole_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 283,
+    "source": "pole_1_2",
+    "target": "pole_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 284,
+    "source": "pole_1_2",
+    "target": "pole_0_1_2",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 285,
+    "source": "pole_1_2",
+    "target": "pole_0_1_3",
+    "ranks": [
+      1
+    ],
+    "operations": 6
+  },
+  {
+    "index": 286,
+    "source": "pole_1_2",
+    "target": "pole_0_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 287,
+    "source": "pole_1_2",
+    "target": "pole_0_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 288,
+    "source": "pole_1_2",
+    "target": "pole_1_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 289,
+    "source": "pole_1_2",
+    "target": "pole_1_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 290,
+    "source": "pole_1_2",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 291,
+    "source": "pole_1_2",
+    "target": "top_6",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 292,
+    "source": "pole_1_2",
+    "target": "A_31_42_2",
+    "ranks": [
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 293,
+    "source": "pole_1_2",
+    "target": "B_31_52_3",
+    "ranks": [
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 294,
+    "source": "pole_1_2",
+    "target": "C_31_53_31",
+    "ranks": [
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 295,
+    "source": "pole_1_2",
+    "target": "D_31_531_32",
+    "ranks": [
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 296,
+    "source": "pole_1_2",
+    "target": "Z_32_531_31",
+    "ranks": [
+      1
+    ],
+    "operations": 10
+  },
+  {
+    "index": 297,
+    "source": "pole_1_3",
+    "target": "zero_1",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 298,
+    "source": "pole_1_3",
+    "target": "zero_2",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 299,
+    "source": "pole_1_3",
+    "target": "zero_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 300,
+    "source": "pole_1_3",
+    "target": "pole_0",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 301,
+    "source": "pole_1_3",
+    "target": "pole_1",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 302,
+    "source": "pole_1_3",
+    "target": "pole_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 303,
+    "source": "pole_1_3",
+    "target": "pole_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 304,
+    "source": "pole_1_3",
+    "target": "pole_0_1",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 305,
+    "source": "pole_1_3",
+    "target": "pole_0_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 6
+  },
+  {
+    "index": 306,
+    "source": "pole_1_3",
+    "target": "pole_0_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 307,
+    "source": "pole_1_3",
+    "target": "pole_1_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 308,
+    "source": "pole_1_3",
+    "target": "pole_1_3",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 8
+  },
+  {
+    "index": 309,
+    "source": "pole_1_3",
+    "target": "pole_2_3",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 310,
+    "source": "pole_1_3",
+    "target": "pole_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 311,
+    "source": "pole_1_3",
+    "target": "pole_0_1_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 312,
+    "source": "pole_1_3",
+    "target": "pole_0_1_3",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 8
+  },
+  {
+    "index": 313,
+    "source": "pole_1_3",
+    "target": "pole_0_2_3",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 314,
+    "source": "pole_1_3",
+    "target": "pole_0_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 315,
+    "source": "pole_1_3",
+    "target": "pole_1_2_3",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 316,
+    "source": "pole_1_3",
+    "target": "pole_1_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 317,
+    "source": "pole_1_3",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 318,
+    "source": "pole_1_3",
+    "target": "top_6",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 319,
+    "source": "pole_1_3",
+    "target": "A_31_42_2",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 9
+  },
+  {
+    "index": 320,
+    "source": "pole_1_3",
+    "target": "B_31_52_3",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 9
+  },
+  {
+    "index": 321,
+    "source": "pole_1_3",
+    "target": "C_31_53_31",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 10
+  },
+  {
+    "index": 322,
+    "source": "pole_1_3",
+    "target": "D_31_531_32",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 10
+  },
+  {
+    "index": 323,
+    "source": "pole_1_3",
+    "target": "Z_32_531_31",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 11
+  },
+  {
+    "index": 324,
+    "source": "pole_2_3",
+    "target": "zero_1",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 325,
+    "source": "pole_2_3",
+    "target": "zero_2",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 326,
+    "source": "pole_2_3",
+    "target": "zero_3",
+    "ranks": [
+      0
+    ],
+    "operations": 2
+  },
+  {
+    "index": 327,
+    "source": "pole_2_3",
+    "target": "pole_0",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 328,
+    "source": "pole_2_3",
+    "target": "pole_1",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 329,
+    "source": "pole_2_3",
+    "target": "pole_2",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 330,
+    "source": "pole_2_3",
+    "target": "pole_3",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 331,
+    "source": "pole_2_3",
+    "target": "pole_0_1",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 332,
+    "source": "pole_2_3",
+    "target": "pole_0_2",
+    "ranks": [
+      0
+    ],
+    "operations": 5
+  },
+  {
+    "index": 333,
+    "source": "pole_2_3",
+    "target": "pole_0_3",
+    "ranks": [
+      0
+    ],
+    "operations": 6
+  },
+  {
+    "index": 334,
+    "source": "pole_2_3",
+    "target": "pole_1_2",
+    "ranks": [
+      0
+    ],
+    "operations": 4
+  },
+  {
+    "index": 335,
+    "source": "pole_2_3",
+    "target": "pole_1_3",
+    "ranks": [
+      0
+    ],
+    "operations": 6
+  },
+  {
+    "index": 336,
+    "source": "pole_2_3",
+    "target": "pole_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 337,
+    "source": "pole_2_3",
+    "target": "pole_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 338,
+    "source": "pole_2_3",
+    "target": "pole_0_1_2",
+    "ranks": [
+      0
+    ],
+    "operations": 4
+  },
+  {
+    "index": 339,
+    "source": "pole_2_3",
+    "target": "pole_0_1_3",
+    "ranks": [
+      0
+    ],
+    "operations": 6
+  },
+  {
+    "index": 340,
+    "source": "pole_2_3",
+    "target": "pole_0_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 341,
+    "source": "pole_2_3",
+    "target": "pole_0_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 342,
+    "source": "pole_2_3",
+    "target": "pole_1_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 343,
+    "source": "pole_2_3",
+    "target": "pole_1_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 344,
+    "source": "pole_2_3",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 345,
+    "source": "pole_2_3",
+    "target": "top_6",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 346,
+    "source": "pole_2_3",
+    "target": "A_31_42_2",
+    "ranks": [
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 347,
+    "source": "pole_2_3",
+    "target": "B_31_52_3",
+    "ranks": [
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 348,
+    "source": "pole_2_3",
+    "target": "C_31_53_31",
+    "ranks": [
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 349,
+    "source": "pole_2_3",
+    "target": "D_31_531_32",
+    "ranks": [
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 350,
+    "source": "pole_2_3",
+    "target": "Z_32_531_31",
+    "ranks": [
+      1
+    ],
+    "operations": 9
+  },
+  {
+    "index": 351,
+    "source": "pole_3_4",
+    "target": "zero_1",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 352,
+    "source": "pole_3_4",
+    "target": "zero_2",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 353,
+    "source": "pole_3_4",
+    "target": "zero_3",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 354,
+    "source": "pole_3_4",
+    "target": "pole_0",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 355,
+    "source": "pole_3_4",
+    "target": "pole_1",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 356,
+    "source": "pole_3_4",
+    "target": "pole_2",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 357,
+    "source": "pole_3_4",
+    "target": "pole_3",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 358,
+    "source": "pole_3_4",
+    "target": "pole_0_1",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 359,
+    "source": "pole_3_4",
+    "target": "pole_0_2",
+    "ranks": [
+      0
+    ],
+    "operations": 4
+  },
+  {
+    "index": 360,
+    "source": "pole_3_4",
+    "target": "pole_0_3",
+    "ranks": [
+      0
+    ],
+    "operations": 5
+  },
+  {
+    "index": 361,
+    "source": "pole_3_4",
+    "target": "pole_1_2",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 362,
+    "source": "pole_3_4",
+    "target": "pole_1_3",
+    "ranks": [
+      0
+    ],
+    "operations": 5
+  },
+  {
+    "index": 363,
+    "source": "pole_3_4",
+    "target": "pole_2_3",
+    "ranks": [
+      0
+    ],
+    "operations": 4
+  },
+  {
+    "index": 364,
+    "source": "pole_3_4",
+    "target": "pole_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 365,
+    "source": "pole_3_4",
+    "target": "pole_0_1_2",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 366,
+    "source": "pole_3_4",
+    "target": "pole_0_1_3",
+    "ranks": [
+      0
+    ],
+    "operations": 5
+  },
+  {
+    "index": 367,
+    "source": "pole_3_4",
+    "target": "pole_0_2_3",
+    "ranks": [
+      0
+    ],
+    "operations": 4
+  },
+  {
+    "index": 368,
+    "source": "pole_3_4",
+    "target": "pole_0_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 369,
+    "source": "pole_3_4",
+    "target": "pole_1_2_3",
+    "ranks": [
+      0
+    ],
+    "operations": 4
+  },
+  {
+    "index": 370,
+    "source": "pole_3_4",
+    "target": "pole_1_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 371,
+    "source": "pole_3_4",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 372,
+    "source": "pole_3_4",
+    "target": "top_6",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 373,
+    "source": "pole_3_4",
+    "target": "A_31_42_2",
+    "ranks": [
+      0
+    ],
+    "operations": 8
+  },
+  {
+    "index": 374,
+    "source": "pole_3_4",
+    "target": "B_31_52_3",
+    "ranks": [
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 375,
+    "source": "pole_3_4",
+    "target": "C_31_53_31",
+    "ranks": [
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 376,
+    "source": "pole_3_4",
+    "target": "D_31_531_32",
+    "ranks": [
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 377,
+    "source": "pole_3_4",
+    "target": "Z_32_531_31",
+    "ranks": [
+      1
+    ],
+    "operations": 8
+  },
+  {
+    "index": 378,
+    "source": "pole_0_1_2",
+    "target": "zero_1",
+    "ranks": [
+      0
+    ],
+    "operations": 2
+  },
+  {
+    "index": 379,
+    "source": "pole_0_1_2",
+    "target": "zero_2",
+    "ranks": [
+      0
+    ],
+    "operations": 2
+  },
+  {
+    "index": 380,
+    "source": "pole_0_1_2",
+    "target": "zero_3",
+    "ranks": [
+      0
+    ],
+    "operations": 2
+  },
+  {
+    "index": 381,
+    "source": "pole_0_1_2",
+    "target": "pole_0",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 382,
+    "source": "pole_0_1_2",
+    "target": "pole_1",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 383,
+    "source": "pole_0_1_2",
+    "target": "pole_2",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 384,
+    "source": "pole_0_1_2",
+    "target": "pole_3",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 385,
+    "source": "pole_0_1_2",
+    "target": "pole_0_1",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 386,
+    "source": "pole_0_1_2",
+    "target": "pole_0_2",
+    "ranks": [
+      0
+    ],
+    "operations": 6
+  },
+  {
+    "index": 387,
+    "source": "pole_0_1_2",
+    "target": "pole_0_3",
+    "ranks": [
+      0
+    ],
+    "operations": 6
+  },
+  {
+    "index": 388,
+    "source": "pole_0_1_2",
+    "target": "pole_1_2",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 389,
+    "source": "pole_0_1_2",
+    "target": "pole_1_3",
+    "ranks": [
+      0
+    ],
+    "operations": 6
+  },
+  {
+    "index": 390,
+    "source": "pole_0_1_2",
+    "target": "pole_2_3",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 391,
+    "source": "pole_0_1_2",
+    "target": "pole_3_4",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 392,
+    "source": "pole_0_1_2",
+    "target": "pole_0_1_2",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 393,
+    "source": "pole_0_1_2",
+    "target": "pole_0_1_3",
+    "ranks": [
+      1
+    ],
+    "operations": 6
+  },
+  {
+    "index": 394,
+    "source": "pole_0_1_2",
+    "target": "pole_0_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 6
+  },
+  {
+    "index": 395,
+    "source": "pole_0_1_2",
+    "target": "pole_0_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 6
+  },
+  {
+    "index": 396,
+    "source": "pole_0_1_2",
+    "target": "pole_1_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 397,
+    "source": "pole_0_1_2",
+    "target": "pole_1_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 6
+  },
+  {
+    "index": 398,
+    "source": "pole_0_1_2",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 399,
+    "source": "pole_0_1_2",
+    "target": "top_6",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 400,
+    "source": "pole_0_1_2",
+    "target": "A_31_42_2",
+    "ranks": [
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 401,
+    "source": "pole_0_1_2",
+    "target": "B_31_52_3",
+    "ranks": [
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 402,
+    "source": "pole_0_1_2",
+    "target": "C_31_53_31",
+    "ranks": [
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 403,
+    "source": "pole_0_1_2",
+    "target": "D_31_531_32",
+    "ranks": [
+      1
+    ],
+    "operations": 10
+  },
+  {
+    "index": 404,
+    "source": "pole_0_1_2",
+    "target": "Z_32_531_31",
+    "ranks": [
+      1
+    ],
+    "operations": 10
+  },
+  {
+    "index": 405,
+    "source": "pole_0_1_3",
+    "target": "zero_1",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 406,
+    "source": "pole_0_1_3",
+    "target": "zero_2",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 4
+  },
+  {
+    "index": 407,
+    "source": "pole_0_1_3",
+    "target": "zero_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 408,
+    "source": "pole_0_1_3",
+    "target": "pole_0",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 4
+  },
+  {
+    "index": 409,
+    "source": "pole_0_1_3",
+    "target": "pole_1",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 5
+  },
+  {
+    "index": 410,
+    "source": "pole_0_1_3",
+    "target": "pole_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 411,
+    "source": "pole_0_1_3",
+    "target": "pole_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 412,
+    "source": "pole_0_1_3",
+    "target": "pole_0_1",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 413,
+    "source": "pole_0_1_3",
+    "target": "pole_0_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 8
+  },
+  {
+    "index": 414,
+    "source": "pole_0_1_3",
+    "target": "pole_0_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 8
+  },
+  {
+    "index": 415,
+    "source": "pole_0_1_3",
+    "target": "pole_1_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 416,
+    "source": "pole_0_1_3",
+    "target": "pole_1_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 9
+  },
+  {
+    "index": 417,
+    "source": "pole_0_1_3",
+    "target": "pole_2_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 418,
+    "source": "pole_0_1_3",
+    "target": "pole_3_4",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 419,
+    "source": "pole_0_1_3",
+    "target": "pole_0_1_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 420,
+    "source": "pole_0_1_3",
+    "target": "pole_0_1_3",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 9
+  },
+  {
+    "index": 421,
+    "source": "pole_0_1_3",
+    "target": "pole_0_2_3",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 8
+  },
+  {
+    "index": 422,
+    "source": "pole_0_1_3",
+    "target": "pole_0_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 8
+  },
+  {
+    "index": 423,
+    "source": "pole_0_1_3",
+    "target": "pole_1_2_3",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 424,
+    "source": "pole_0_1_3",
+    "target": "pole_1_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 9
+  },
+  {
+    "index": 425,
+    "source": "pole_0_1_3",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 426,
+    "source": "pole_0_1_3",
+    "target": "top_6",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 427,
+    "source": "pole_0_1_3",
+    "target": "A_31_42_2",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 10
+  },
+  {
+    "index": 428,
+    "source": "pole_0_1_3",
+    "target": "B_31_52_3",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 10
+  },
+  {
+    "index": 429,
+    "source": "pole_0_1_3",
+    "target": "C_31_53_31",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 10
+  },
+  {
+    "index": 430,
+    "source": "pole_0_1_3",
+    "target": "D_31_531_32",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 14
+  },
+  {
+    "index": 431,
+    "source": "pole_0_1_3",
+    "target": "Z_32_531_31",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 14
+  },
+  {
+    "index": 432,
+    "source": "pole_0_2_3",
+    "target": "zero_1",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 433,
+    "source": "pole_0_2_3",
+    "target": "zero_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 434,
+    "source": "pole_0_2_3",
+    "target": "zero_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 435,
+    "source": "pole_0_2_3",
+    "target": "pole_0",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 436,
+    "source": "pole_0_2_3",
+    "target": "pole_1",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 437,
+    "source": "pole_0_2_3",
+    "target": "pole_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 438,
+    "source": "pole_0_2_3",
+    "target": "pole_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 439,
+    "source": "pole_0_2_3",
+    "target": "pole_0_1",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 440,
+    "source": "pole_0_2_3",
+    "target": "pole_0_2",
+    "ranks": [
+      0,
+      2
+    ],
+    "operations": 8
+  },
+  {
+    "index": 441,
+    "source": "pole_0_2_3",
+    "target": "pole_0_3",
+    "ranks": [
+      0,
+      2
+    ],
+    "operations": 8
+  },
+  {
+    "index": 442,
+    "source": "pole_0_2_3",
+    "target": "pole_1_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 443,
+    "source": "pole_0_2_3",
+    "target": "pole_1_3",
+    "ranks": [
+      0,
+      2
+    ],
+    "operations": 9
+  },
+  {
+    "index": 444,
+    "source": "pole_0_2_3",
+    "target": "pole_2_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 445,
+    "source": "pole_0_2_3",
+    "target": "pole_3_4",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 446,
+    "source": "pole_0_2_3",
+    "target": "pole_0_1_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 447,
+    "source": "pole_0_2_3",
+    "target": "pole_0_1_3",
+    "ranks": [
+      0,
+      2
+    ],
+    "operations": 9
+  },
+  {
+    "index": 448,
+    "source": "pole_0_2_3",
+    "target": "pole_0_2_3",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 8
+  },
+  {
+    "index": 449,
+    "source": "pole_0_2_3",
+    "target": "pole_0_3_4",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 8
+  },
+  {
+    "index": 450,
+    "source": "pole_0_2_3",
+    "target": "pole_1_2_3",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 451,
+    "source": "pole_0_2_3",
+    "target": "pole_1_3_4",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 9
+  },
+  {
+    "index": 452,
+    "source": "pole_0_2_3",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 453,
+    "source": "pole_0_2_3",
+    "target": "top_6",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 454,
+    "source": "pole_0_2_3",
+    "target": "A_31_42_2",
+    "ranks": [
+      0,
+      2
+    ],
+    "operations": 10
+  },
+  {
+    "index": 455,
+    "source": "pole_0_2_3",
+    "target": "B_31_52_3",
+    "ranks": [
+      0,
+      2
+    ],
+    "operations": 10
+  },
+  {
+    "index": 456,
+    "source": "pole_0_2_3",
+    "target": "C_31_53_31",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 10
+  },
+  {
+    "index": 457,
+    "source": "pole_0_2_3",
+    "target": "D_31_531_32",
+    "ranks": [
+      1,
+      3
+    ],
+    "operations": 14
+  },
+  {
+    "index": 458,
+    "source": "pole_0_2_3",
+    "target": "Z_32_531_31",
+    "ranks": [
+      1,
+      3
+    ],
+    "operations": 14
+  },
+  {
+    "index": 459,
+    "source": "pole_0_3_4",
+    "target": "zero_1",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 460,
+    "source": "pole_0_3_4",
+    "target": "zero_2",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 461,
+    "source": "pole_0_3_4",
+    "target": "zero_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 462,
+    "source": "pole_0_3_4",
+    "target": "pole_0",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 463,
+    "source": "pole_0_3_4",
+    "target": "pole_1",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 464,
+    "source": "pole_0_3_4",
+    "target": "pole_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 465,
+    "source": "pole_0_3_4",
+    "target": "pole_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 466,
+    "source": "pole_0_3_4",
+    "target": "pole_0_1",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 467,
+    "source": "pole_0_3_4",
+    "target": "pole_0_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 9
+  },
+  {
+    "index": 468,
+    "source": "pole_0_3_4",
+    "target": "pole_0_3",
+    "ranks": [
+      0,
+      2
+    ],
+    "operations": 8
+  },
+  {
+    "index": 469,
+    "source": "pole_0_3_4",
+    "target": "pole_1_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 470,
+    "source": "pole_0_3_4",
+    "target": "pole_1_3",
+    "ranks": [
+      0,
+      2
+    ],
+    "operations": 8
+  },
+  {
+    "index": 471,
+    "source": "pole_0_3_4",
+    "target": "pole_2_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 472,
+    "source": "pole_0_3_4",
+    "target": "pole_3_4",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 473,
+    "source": "pole_0_3_4",
+    "target": "pole_0_1_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 474,
+    "source": "pole_0_3_4",
+    "target": "pole_0_1_3",
+    "ranks": [
+      0,
+      2
+    ],
+    "operations": 10
+  },
+  {
+    "index": 475,
+    "source": "pole_0_3_4",
+    "target": "pole_0_2_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 9
+  },
+  {
+    "index": 476,
+    "source": "pole_0_3_4",
+    "target": "pole_0_3_4",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 8
+  },
+  {
+    "index": 477,
+    "source": "pole_0_3_4",
+    "target": "pole_1_2_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 478,
+    "source": "pole_0_3_4",
+    "target": "pole_1_3_4",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 8
+  },
+  {
+    "index": 479,
+    "source": "pole_0_3_4",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 480,
+    "source": "pole_0_3_4",
+    "target": "top_6",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 481,
+    "source": "pole_0_3_4",
+    "target": "A_31_42_2",
+    "ranks": [
+      0,
+      2
+    ],
+    "operations": 11
+  },
+  {
+    "index": 482,
+    "source": "pole_0_3_4",
+    "target": "B_31_52_3",
+    "ranks": [
+      0,
+      2
+    ],
+    "operations": 9
+  },
+  {
+    "index": 483,
+    "source": "pole_0_3_4",
+    "target": "C_31_53_31",
+    "ranks": [
+      0,
+      2
+    ],
+    "operations": 10
+  },
+  {
+    "index": 484,
+    "source": "pole_0_3_4",
+    "target": "D_31_531_32",
+    "ranks": [
+      0,
+      2
+    ],
+    "operations": 14
+  },
+  {
+    "index": 485,
+    "source": "pole_0_3_4",
+    "target": "Z_32_531_31",
+    "ranks": [
+      1,
+      3
+    ],
+    "operations": 14
+  },
+  {
+    "index": 486,
+    "source": "pole_1_2_3",
+    "target": "zero_1",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 487,
+    "source": "pole_1_2_3",
+    "target": "zero_2",
+    "ranks": [
+      0
+    ],
+    "operations": 2
+  },
+  {
+    "index": 488,
+    "source": "pole_1_2_3",
+    "target": "zero_3",
+    "ranks": [
+      0
+    ],
+    "operations": 2
+  },
+  {
+    "index": 489,
+    "source": "pole_1_2_3",
+    "target": "pole_0",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 490,
+    "source": "pole_1_2_3",
+    "target": "pole_1",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 491,
+    "source": "pole_1_2_3",
+    "target": "pole_2",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 492,
+    "source": "pole_1_2_3",
+    "target": "pole_3",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 493,
+    "source": "pole_1_2_3",
+    "target": "pole_0_1",
+    "ranks": [
+      0
+    ],
+    "operations": 4
+  },
+  {
+    "index": 494,
+    "source": "pole_1_2_3",
+    "target": "pole_0_2",
+    "ranks": [
+      0
+    ],
+    "operations": 6
+  },
+  {
+    "index": 495,
+    "source": "pole_1_2_3",
+    "target": "pole_0_3",
+    "ranks": [
+      0
+    ],
+    "operations": 6
+  },
+  {
+    "index": 496,
+    "source": "pole_1_2_3",
+    "target": "pole_1_2",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 497,
+    "source": "pole_1_2_3",
+    "target": "pole_1_3",
+    "ranks": [
+      0
+    ],
+    "operations": 6
+  },
+  {
+    "index": 498,
+    "source": "pole_1_2_3",
+    "target": "pole_2_3",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 499,
+    "source": "pole_1_2_3",
+    "target": "pole_3_4",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 500,
+    "source": "pole_1_2_3",
+    "target": "pole_0_1_2",
+    "ranks": [
+      0
+    ],
+    "operations": 4
+  },
+  {
+    "index": 501,
+    "source": "pole_1_2_3",
+    "target": "pole_0_1_3",
+    "ranks": [
+      0
+    ],
+    "operations": 7
+  },
+  {
+    "index": 502,
+    "source": "pole_1_2_3",
+    "target": "pole_0_2_3",
+    "ranks": [
+      0
+    ],
+    "operations": 6
+  },
+  {
+    "index": 503,
+    "source": "pole_1_2_3",
+    "target": "pole_0_3_4",
+    "ranks": [
+      0
+    ],
+    "operations": 6
+  },
+  {
+    "index": 504,
+    "source": "pole_1_2_3",
+    "target": "pole_1_2_3",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 505,
+    "source": "pole_1_2_3",
+    "target": "pole_1_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 6
+  },
+  {
+    "index": 506,
+    "source": "pole_1_2_3",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 507,
+    "source": "pole_1_2_3",
+    "target": "top_6",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 508,
+    "source": "pole_1_2_3",
+    "target": "A_31_42_2",
+    "ranks": [
+      0
+    ],
+    "operations": 8
+  },
+  {
+    "index": 509,
+    "source": "pole_1_2_3",
+    "target": "B_31_52_3",
+    "ranks": [
+      0
+    ],
+    "operations": 8
+  },
+  {
+    "index": 510,
+    "source": "pole_1_2_3",
+    "target": "C_31_53_31",
+    "ranks": [
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 511,
+    "source": "pole_1_2_3",
+    "target": "D_31_531_32",
+    "ranks": [
+      0
+    ],
+    "operations": 10
+  },
+  {
+    "index": 512,
+    "source": "pole_1_2_3",
+    "target": "Z_32_531_31",
+    "ranks": [
+      1
+    ],
+    "operations": 10
+  },
+  {
+    "index": 513,
+    "source": "pole_1_3_4",
+    "target": "zero_1",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 514,
+    "source": "pole_1_3_4",
+    "target": "zero_2",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 515,
+    "source": "pole_1_3_4",
+    "target": "zero_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 516,
+    "source": "pole_1_3_4",
+    "target": "pole_0",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 517,
+    "source": "pole_1_3_4",
+    "target": "pole_1",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 518,
+    "source": "pole_1_3_4",
+    "target": "pole_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 519,
+    "source": "pole_1_3_4",
+    "target": "pole_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 520,
+    "source": "pole_1_3_4",
+    "target": "pole_0_1",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 521,
+    "source": "pole_1_3_4",
+    "target": "pole_0_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 6
+  },
+  {
+    "index": 522,
+    "source": "pole_1_3_4",
+    "target": "pole_0_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 523,
+    "source": "pole_1_3_4",
+    "target": "pole_1_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 524,
+    "source": "pole_1_3_4",
+    "target": "pole_1_3",
+    "ranks": [
+      0,
+      2
+    ],
+    "operations": 8
+  },
+  {
+    "index": 525,
+    "source": "pole_1_3_4",
+    "target": "pole_2_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 526,
+    "source": "pole_1_3_4",
+    "target": "pole_3_4",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 527,
+    "source": "pole_1_3_4",
+    "target": "pole_0_1_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 528,
+    "source": "pole_1_3_4",
+    "target": "pole_0_1_3",
+    "ranks": [
+      0,
+      2
+    ],
+    "operations": 10
+  },
+  {
+    "index": 529,
+    "source": "pole_1_3_4",
+    "target": "pole_0_2_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 6
+  },
+  {
+    "index": 530,
+    "source": "pole_1_3_4",
+    "target": "pole_0_3_4",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 531,
+    "source": "pole_1_3_4",
+    "target": "pole_1_2_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 5
+  },
+  {
+    "index": 532,
+    "source": "pole_1_3_4",
+    "target": "pole_1_3_4",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 8
+  },
+  {
+    "index": 533,
+    "source": "pole_1_3_4",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 534,
+    "source": "pole_1_3_4",
+    "target": "top_6",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 535,
+    "source": "pole_1_3_4",
+    "target": "A_31_42_2",
+    "ranks": [
+      0,
+      2
+    ],
+    "operations": 11
+  },
+  {
+    "index": 536,
+    "source": "pole_1_3_4",
+    "target": "B_31_52_3",
+    "ranks": [
+      0,
+      2
+    ],
+    "operations": 9
+  },
+  {
+    "index": 537,
+    "source": "pole_1_3_4",
+    "target": "C_31_53_31",
+    "ranks": [
+      0,
+      2
+    ],
+    "operations": 10
+  },
+  {
+    "index": 538,
+    "source": "pole_1_3_4",
+    "target": "D_31_531_32",
+    "ranks": [
+      0,
+      2
+    ],
+    "operations": 11
+  },
+  {
+    "index": 539,
+    "source": "pole_1_3_4",
+    "target": "Z_32_531_31",
+    "ranks": [
+      0,
+      2
+    ],
+    "operations": 13
+  },
+  {
+    "index": 540,
+    "source": "pole_2_3_4",
+    "target": "zero_1",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 541,
+    "source": "pole_2_3_4",
+    "target": "zero_2",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 542,
+    "source": "pole_2_3_4",
+    "target": "zero_3",
+    "ranks": [
+      0
+    ],
+    "operations": 2
+  },
+  {
+    "index": 543,
+    "source": "pole_2_3_4",
+    "target": "pole_0",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 544,
+    "source": "pole_2_3_4",
+    "target": "pole_1",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 545,
+    "source": "pole_2_3_4",
+    "target": "pole_2",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 546,
+    "source": "pole_2_3_4",
+    "target": "pole_3",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 547,
+    "source": "pole_2_3_4",
+    "target": "pole_0_1",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 548,
+    "source": "pole_2_3_4",
+    "target": "pole_0_2",
+    "ranks": [
+      0
+    ],
+    "operations": 5
+  },
+  {
+    "index": 549,
+    "source": "pole_2_3_4",
+    "target": "pole_0_3",
+    "ranks": [
+      0
+    ],
+    "operations": 6
+  },
+  {
+    "index": 550,
+    "source": "pole_2_3_4",
+    "target": "pole_1_2",
+    "ranks": [
+      0
+    ],
+    "operations": 4
+  },
+  {
+    "index": 551,
+    "source": "pole_2_3_4",
+    "target": "pole_1_3",
+    "ranks": [
+      0
+    ],
+    "operations": 6
+  },
+  {
+    "index": 552,
+    "source": "pole_2_3_4",
+    "target": "pole_2_3",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 553,
+    "source": "pole_2_3_4",
+    "target": "pole_3_4",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 554,
+    "source": "pole_2_3_4",
+    "target": "pole_0_1_2",
+    "ranks": [
+      0
+    ],
+    "operations": 4
+  },
+  {
+    "index": 555,
+    "source": "pole_2_3_4",
+    "target": "pole_0_1_3",
+    "ranks": [
+      0
+    ],
+    "operations": 8
+  },
+  {
+    "index": 556,
+    "source": "pole_2_3_4",
+    "target": "pole_0_2_3",
+    "ranks": [
+      0
+    ],
+    "operations": 5
+  },
+  {
+    "index": 557,
+    "source": "pole_2_3_4",
+    "target": "pole_0_3_4",
+    "ranks": [
+      0
+    ],
+    "operations": 6
+  },
+  {
+    "index": 558,
+    "source": "pole_2_3_4",
+    "target": "pole_1_2_3",
+    "ranks": [
+      0
+    ],
+    "operations": 4
+  },
+  {
+    "index": 559,
+    "source": "pole_2_3_4",
+    "target": "pole_1_3_4",
+    "ranks": [
+      0
+    ],
+    "operations": 6
+  },
+  {
+    "index": 560,
+    "source": "pole_2_3_4",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 561,
+    "source": "pole_2_3_4",
+    "target": "top_6",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 562,
+    "source": "pole_2_3_4",
+    "target": "A_31_42_2",
+    "ranks": [
+      0
+    ],
+    "operations": 9
+  },
+  {
+    "index": 563,
+    "source": "pole_2_3_4",
+    "target": "B_31_52_3",
+    "ranks": [
+      0
+    ],
+    "operations": 7
+  },
+  {
+    "index": 564,
+    "source": "pole_2_3_4",
+    "target": "C_31_53_31",
+    "ranks": [
+      0
+    ],
+    "operations": 8
+  },
+  {
+    "index": 565,
+    "source": "pole_2_3_4",
+    "target": "D_31_531_32",
+    "ranks": [
+      0
+    ],
+    "operations": 9
+  },
+  {
+    "index": 566,
+    "source": "pole_2_3_4",
+    "target": "Z_32_531_31",
+    "ranks": [
+      0
+    ],
+    "operations": 11
+  },
+  {
+    "index": 567,
+    "source": "top_6",
+    "target": "zero_1",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 568,
+    "source": "top_6",
+    "target": "zero_2",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 569,
+    "source": "top_6",
+    "target": "zero_3",
+    "ranks": [
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 570,
+    "source": "top_6",
+    "target": "pole_0",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 571,
+    "source": "top_6",
+    "target": "pole_1",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 572,
+    "source": "top_6",
+    "target": "pole_2",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 573,
+    "source": "top_6",
+    "target": "pole_3",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 574,
+    "source": "top_6",
+    "target": "pole_0_1",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 575,
+    "source": "top_6",
+    "target": "pole_0_2",
+    "ranks": [
+      0
+    ],
+    "operations": 4
+  },
+  {
+    "index": 576,
+    "source": "top_6",
+    "target": "pole_0_3",
+    "ranks": [
+      0
+    ],
+    "operations": 5
+  },
+  {
+    "index": 577,
+    "source": "top_6",
+    "target": "pole_1_2",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 578,
+    "source": "top_6",
+    "target": "pole_1_3",
+    "ranks": [
+      0
+    ],
+    "operations": 5
+  },
+  {
+    "index": 579,
+    "source": "top_6",
+    "target": "pole_2_3",
+    "ranks": [
+      0
+    ],
+    "operations": 4
+  },
+  {
+    "index": 580,
+    "source": "top_6",
+    "target": "pole_3_4",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 581,
+    "source": "top_6",
+    "target": "pole_0_1_2",
+    "ranks": [
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 582,
+    "source": "top_6",
+    "target": "pole_0_1_3",
+    "ranks": [
+      0
+    ],
+    "operations": 5
+  },
+  {
+    "index": 583,
+    "source": "top_6",
+    "target": "pole_0_2_3",
+    "ranks": [
+      0
+    ],
+    "operations": 5
+  },
+  {
+    "index": 584,
+    "source": "top_6",
+    "target": "pole_0_3_4",
+    "ranks": [
+      0
+    ],
+    "operations": 5
+  },
+  {
+    "index": 585,
+    "source": "top_6",
+    "target": "pole_1_2_3",
+    "ranks": [
+      0
+    ],
+    "operations": 4
+  },
+  {
+    "index": 586,
+    "source": "top_6",
+    "target": "pole_1_3_4",
+    "ranks": [
+      0
+    ],
+    "operations": 5
+  },
+  {
+    "index": 587,
+    "source": "top_6",
+    "target": "pole_2_3_4",
+    "ranks": [
+      0
+    ],
+    "operations": 4
+  },
+  {
+    "index": 588,
+    "source": "top_6",
+    "target": "top_6",
+    "ranks": [
+      1
+    ],
+    "operations": 3
+  },
+  {
+    "index": 589,
+    "source": "top_6",
+    "target": "A_31_42_2",
+    "ranks": [
+      0
+    ],
+    "operations": 8
+  },
+  {
+    "index": 590,
+    "source": "top_6",
+    "target": "B_31_52_3",
+    "ranks": [
+      0
+    ],
+    "operations": 9
+  },
+  {
+    "index": 591,
+    "source": "top_6",
+    "target": "C_31_53_31",
+    "ranks": [
+      0
+    ],
+    "operations": 9
+  },
+  {
+    "index": 592,
+    "source": "top_6",
+    "target": "D_31_531_32",
+    "ranks": [
+      0
+    ],
+    "operations": 10
+  },
+  {
+    "index": 593,
+    "source": "top_6",
+    "target": "Z_32_531_31",
+    "ranks": [
+      0
+    ],
+    "operations": 10
+  },
+  {
+    "index": 594,
+    "source": "A_31_42_2",
+    "target": "zero_1",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 595,
+    "source": "A_31_42_2",
+    "target": "zero_2",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 5
+  },
+  {
+    "index": 596,
+    "source": "A_31_42_2",
+    "target": "zero_3",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 5
+  },
+  {
+    "index": 597,
+    "source": "A_31_42_2",
+    "target": "pole_0",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 7
+  },
+  {
+    "index": 598,
+    "source": "A_31_42_2",
+    "target": "pole_1",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 9
+  },
+  {
+    "index": 599,
+    "source": "A_31_42_2",
+    "target": "pole_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 600,
+    "source": "A_31_42_2",
+    "target": "pole_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 601,
+    "source": "A_31_42_2",
+    "target": "pole_0_1",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 10
+  },
+  {
+    "index": 602,
+    "source": "A_31_42_2",
+    "target": "pole_0_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 11
+  },
+  {
+    "index": 603,
+    "source": "A_31_42_2",
+    "target": "pole_0_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 11
+  },
+  {
+    "index": 604,
+    "source": "A_31_42_2",
+    "target": "pole_1_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 605,
+    "source": "A_31_42_2",
+    "target": "pole_1_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 14
+  },
+  {
+    "index": 606,
+    "source": "A_31_42_2",
+    "target": "pole_2_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 607,
+    "source": "A_31_42_2",
+    "target": "pole_3_4",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 608,
+    "source": "A_31_42_2",
+    "target": "pole_0_1_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 8
+  },
+  {
+    "index": 609,
+    "source": "A_31_42_2",
+    "target": "pole_0_1_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 17
+  },
+  {
+    "index": 610,
+    "source": "A_31_42_2",
+    "target": "pole_0_2_3",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 11
+  },
+  {
+    "index": 611,
+    "source": "A_31_42_2",
+    "target": "pole_0_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 11
+  },
+  {
+    "index": 612,
+    "source": "A_31_42_2",
+    "target": "pole_1_2_3",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 613,
+    "source": "A_31_42_2",
+    "target": "pole_1_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 14
+  },
+  {
+    "index": 614,
+    "source": "A_31_42_2",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 615,
+    "source": "A_31_42_2",
+    "target": "top_6",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 616,
+    "source": "A_31_42_2",
+    "target": "A_31_42_2",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 19
+  },
+  {
+    "index": 617,
+    "source": "A_31_42_2",
+    "target": "B_31_52_3",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 19
+  },
+  {
+    "index": 618,
+    "source": "A_31_42_2",
+    "target": "C_31_53_31",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 16
+  },
+  {
+    "index": 619,
+    "source": "A_31_42_2",
+    "target": "D_31_531_32",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 20
+  },
+  {
+    "index": 620,
+    "source": "A_31_42_2",
+    "target": "Z_32_531_31",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 20
+  },
+  {
+    "index": 621,
+    "source": "B_31_52_3",
+    "target": "zero_1",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 622,
+    "source": "B_31_52_3",
+    "target": "zero_2",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 4
+  },
+  {
+    "index": 623,
+    "source": "B_31_52_3",
+    "target": "zero_3",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 5
+  },
+  {
+    "index": 624,
+    "source": "B_31_52_3",
+    "target": "pole_0",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 7
+  },
+  {
+    "index": 625,
+    "source": "B_31_52_3",
+    "target": "pole_1",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 8
+  },
+  {
+    "index": 626,
+    "source": "B_31_52_3",
+    "target": "pole_2",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 9
+  },
+  {
+    "index": 627,
+    "source": "B_31_52_3",
+    "target": "pole_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 628,
+    "source": "B_31_52_3",
+    "target": "pole_0_1",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 9
+  },
+  {
+    "index": 629,
+    "source": "B_31_52_3",
+    "target": "pole_0_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 15
+  },
+  {
+    "index": 630,
+    "source": "B_31_52_3",
+    "target": "pole_0_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 11
+  },
+  {
+    "index": 631,
+    "source": "B_31_52_3",
+    "target": "pole_1_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 10
+  },
+  {
+    "index": 632,
+    "source": "B_31_52_3",
+    "target": "pole_1_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 13
+  },
+  {
+    "index": 633,
+    "source": "B_31_52_3",
+    "target": "pole_2_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 634,
+    "source": "B_31_52_3",
+    "target": "pole_3_4",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 635,
+    "source": "B_31_52_3",
+    "target": "pole_0_1_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 8
+  },
+  {
+    "index": 636,
+    "source": "B_31_52_3",
+    "target": "pole_0_1_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 16
+  },
+  {
+    "index": 637,
+    "source": "B_31_52_3",
+    "target": "pole_0_2_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 12
+  },
+  {
+    "index": 638,
+    "source": "B_31_52_3",
+    "target": "pole_0_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 11
+  },
+  {
+    "index": 639,
+    "source": "B_31_52_3",
+    "target": "pole_1_2_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 8
+  },
+  {
+    "index": 640,
+    "source": "B_31_52_3",
+    "target": "pole_1_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 13
+  },
+  {
+    "index": 641,
+    "source": "B_31_52_3",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 642,
+    "source": "B_31_52_3",
+    "target": "top_6",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 643,
+    "source": "B_31_52_3",
+    "target": "A_31_42_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 20
+  },
+  {
+    "index": 644,
+    "source": "B_31_52_3",
+    "target": "B_31_52_3",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 18
+  },
+  {
+    "index": 645,
+    "source": "B_31_52_3",
+    "target": "C_31_53_31",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 19
+  },
+  {
+    "index": 646,
+    "source": "B_31_52_3",
+    "target": "D_31_531_32",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 24
+  },
+  {
+    "index": 647,
+    "source": "B_31_52_3",
+    "target": "Z_32_531_31",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 24
+  },
+  {
+    "index": 648,
+    "source": "C_31_53_31",
+    "target": "zero_1",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 0
+  },
+  {
+    "index": 649,
+    "source": "C_31_53_31",
+    "target": "zero_2",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 650,
+    "source": "C_31_53_31",
+    "target": "zero_3",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 5
+  },
+  {
+    "index": 651,
+    "source": "C_31_53_31",
+    "target": "pole_0",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 6
+  },
+  {
+    "index": 652,
+    "source": "C_31_53_31",
+    "target": "pole_1",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 7
+  },
+  {
+    "index": 653,
+    "source": "C_31_53_31",
+    "target": "pole_2",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 9
+  },
+  {
+    "index": 654,
+    "source": "C_31_53_31",
+    "target": "pole_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 655,
+    "source": "C_31_53_31",
+    "target": "pole_0_1",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 7
+  },
+  {
+    "index": 656,
+    "source": "C_31_53_31",
+    "target": "pole_0_2",
+    "ranks": [
+      0,
+      0
+    ],
+    "operations": 14
+  },
+  {
+    "index": 657,
+    "source": "C_31_53_31",
+    "target": "pole_0_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 10
+  },
+  {
+    "index": 658,
+    "source": "C_31_53_31",
+    "target": "pole_1_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 10
+  },
+  {
+    "index": 659,
+    "source": "C_31_53_31",
+    "target": "pole_1_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 11
+  },
+  {
+    "index": 660,
+    "source": "C_31_53_31",
+    "target": "pole_2_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 661,
+    "source": "C_31_53_31",
+    "target": "pole_3_4",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 662,
+    "source": "C_31_53_31",
+    "target": "pole_0_1_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 8
+  },
+  {
+    "index": 663,
+    "source": "C_31_53_31",
+    "target": "pole_0_1_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 15
+  },
+  {
+    "index": 664,
+    "source": "C_31_53_31",
+    "target": "pole_0_2_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 9
+  },
+  {
+    "index": 665,
+    "source": "C_31_53_31",
+    "target": "pole_0_3_4",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 10
+  },
+  {
+    "index": 666,
+    "source": "C_31_53_31",
+    "target": "pole_1_2_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 8
+  },
+  {
+    "index": 667,
+    "source": "C_31_53_31",
+    "target": "pole_1_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 11
+  },
+  {
+    "index": 668,
+    "source": "C_31_53_31",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 669,
+    "source": "C_31_53_31",
+    "target": "top_6",
+    "ranks": [
+      1,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 670,
+    "source": "C_31_53_31",
+    "target": "A_31_42_2",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 19
+  },
+  {
+    "index": 671,
+    "source": "C_31_53_31",
+    "target": "B_31_52_3",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 16
+  },
+  {
+    "index": 672,
+    "source": "C_31_53_31",
+    "target": "C_31_53_31",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 19
+  },
+  {
+    "index": 673,
+    "source": "C_31_53_31",
+    "target": "D_31_531_32",
+    "ranks": [
+      0,
+      1
+    ],
+    "operations": 23
+  },
+  {
+    "index": 674,
+    "source": "C_31_53_31",
+    "target": "Z_32_531_31",
+    "ranks": [
+      1,
+      2
+    ],
+    "operations": 23
+  },
+  {
+    "index": 675,
+    "source": "D_31_531_32",
+    "target": "zero_1",
+    "ranks": [
+      0,
+      0,
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 676,
+    "source": "D_31_531_32",
+    "target": "zero_2",
+    "ranks": [
+      0,
+      0,
+      1
+    ],
+    "operations": 4
+  },
+  {
+    "index": 677,
+    "source": "D_31_531_32",
+    "target": "zero_3",
+    "ranks": [
+      0,
+      0,
+      1
+    ],
+    "operations": 6
+  },
+  {
+    "index": 678,
+    "source": "D_31_531_32",
+    "target": "pole_0",
+    "ranks": [
+      0,
+      0,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 679,
+    "source": "D_31_531_32",
+    "target": "pole_1",
+    "ranks": [
+      0,
+      0,
+      1
+    ],
+    "operations": 8
+  },
+  {
+    "index": 680,
+    "source": "D_31_531_32",
+    "target": "pole_2",
+    "ranks": [
+      0,
+      0,
+      1
+    ],
+    "operations": 10
+  },
+  {
+    "index": 681,
+    "source": "D_31_531_32",
+    "target": "pole_3",
+    "ranks": [
+      0,
+      1,
+      1
+    ],
+    "operations": 8
+  },
+  {
+    "index": 682,
+    "source": "D_31_531_32",
+    "target": "pole_0_1",
+    "ranks": [
+      0,
+      0,
+      1
+    ],
+    "operations": 8
+  },
+  {
+    "index": 683,
+    "source": "D_31_531_32",
+    "target": "pole_0_2",
+    "ranks": [
+      0,
+      1,
+      2
+    ],
+    "operations": 16
+  },
+  {
+    "index": 684,
+    "source": "D_31_531_32",
+    "target": "pole_0_3",
+    "ranks": [
+      0,
+      1,
+      2
+    ],
+    "operations": 12
+  },
+  {
+    "index": 685,
+    "source": "D_31_531_32",
+    "target": "pole_1_2",
+    "ranks": [
+      0,
+      1,
+      1
+    ],
+    "operations": 11
+  },
+  {
+    "index": 686,
+    "source": "D_31_531_32",
+    "target": "pole_1_3",
+    "ranks": [
+      0,
+      1,
+      2
+    ],
+    "operations": 13
+  },
+  {
+    "index": 687,
+    "source": "D_31_531_32",
+    "target": "pole_2_3",
+    "ranks": [
+      0,
+      1,
+      1
+    ],
+    "operations": 8
+  },
+  {
+    "index": 688,
+    "source": "D_31_531_32",
+    "target": "pole_3_4",
+    "ranks": [
+      0,
+      1,
+      1
+    ],
+    "operations": 8
+  },
+  {
+    "index": 689,
+    "source": "D_31_531_32",
+    "target": "pole_0_1_2",
+    "ranks": [
+      0,
+      1,
+      1
+    ],
+    "operations": 9
+  },
+  {
+    "index": 690,
+    "source": "D_31_531_32",
+    "target": "pole_0_1_3",
+    "ranks": [
+      0,
+      1,
+      2
+    ],
+    "operations": 17
+  },
+  {
+    "index": 691,
+    "source": "D_31_531_32",
+    "target": "pole_0_2_3",
+    "ranks": [
+      0,
+      1,
+      1
+    ],
+    "operations": 13
+  },
+  {
+    "index": 692,
+    "source": "D_31_531_32",
+    "target": "pole_0_3_4",
+    "ranks": [
+      1,
+      1,
+      2
+    ],
+    "operations": 12
+  },
+  {
+    "index": 693,
+    "source": "D_31_531_32",
+    "target": "pole_1_2_3",
+    "ranks": [
+      0,
+      1,
+      1
+    ],
+    "operations": 9
+  },
+  {
+    "index": 694,
+    "source": "D_31_531_32",
+    "target": "pole_1_3_4",
+    "ranks": [
+      1,
+      1,
+      2
+    ],
+    "operations": 13
+  },
+  {
+    "index": 695,
+    "source": "D_31_531_32",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1,
+      1,
+      1
+    ],
+    "operations": 8
+  },
+  {
+    "index": 696,
+    "source": "D_31_531_32",
+    "target": "top_6",
+    "ranks": [
+      1,
+      1,
+      1
+    ],
+    "operations": 8
+  },
+  {
+    "index": 697,
+    "source": "D_31_531_32",
+    "target": "A_31_42_2",
+    "ranks": [
+      0,
+      1,
+      2
+    ],
+    "operations": 21
+  },
+  {
+    "index": 698,
+    "source": "D_31_531_32",
+    "target": "B_31_52_3",
+    "ranks": [
+      0,
+      1,
+      2
+    ],
+    "operations": 18
+  },
+  {
+    "index": 699,
+    "source": "D_31_531_32",
+    "target": "C_31_53_31",
+    "ranks": [
+      1,
+      2,
+      2
+    ],
+    "operations": 21
+  },
+  {
+    "index": 700,
+    "source": "D_31_531_32",
+    "target": "D_31_531_32",
+    "ranks": [
+      1,
+      2,
+      3
+    ],
+    "operations": 26
+  },
+  {
+    "index": 701,
+    "source": "D_31_531_32",
+    "target": "Z_32_531_31",
+    "ranks": [
+      1,
+      2,
+      3
+    ],
+    "operations": 26
+  },
+  {
+    "index": 702,
+    "source": "Z_32_531_31",
+    "target": "zero_1",
+    "ranks": [
+      0,
+      0,
+      0
+    ],
+    "operations": 3
+  },
+  {
+    "index": 703,
+    "source": "Z_32_531_31",
+    "target": "zero_2",
+    "ranks": [
+      0,
+      0,
+      0
+    ],
+    "operations": 7
+  },
+  {
+    "index": 704,
+    "source": "Z_32_531_31",
+    "target": "zero_3",
+    "ranks": [
+      0,
+      0,
+      1
+    ],
+    "operations": 8
+  },
+  {
+    "index": 705,
+    "source": "Z_32_531_31",
+    "target": "pole_0",
+    "ranks": [
+      0,
+      0,
+      1
+    ],
+    "operations": 7
+  },
+  {
+    "index": 706,
+    "source": "Z_32_531_31",
+    "target": "pole_1",
+    "ranks": [
+      0,
+      0,
+      1
+    ],
+    "operations": 10
+  },
+  {
+    "index": 707,
+    "source": "Z_32_531_31",
+    "target": "pole_2",
+    "ranks": [
+      0,
+      0,
+      1
+    ],
+    "operations": 11
+  },
+  {
+    "index": 708,
+    "source": "Z_32_531_31",
+    "target": "pole_3",
+    "ranks": [
+      0,
+      0,
+      1
+    ],
+    "operations": 8
+  },
+  {
+    "index": 709,
+    "source": "Z_32_531_31",
+    "target": "pole_0_1",
+    "ranks": [
+      0,
+      0,
+      1
+    ],
+    "operations": 9
+  },
+  {
+    "index": 710,
+    "source": "Z_32_531_31",
+    "target": "pole_0_2",
+    "ranks": [
+      0,
+      0,
+      1
+    ],
+    "operations": 20
+  },
+  {
+    "index": 711,
+    "source": "Z_32_531_31",
+    "target": "pole_0_3",
+    "ranks": [
+      0,
+      1,
+      2
+    ],
+    "operations": 15
+  },
+  {
+    "index": 712,
+    "source": "Z_32_531_31",
+    "target": "pole_1_2",
+    "ranks": [
+      0,
+      1,
+      1
+    ],
+    "operations": 12
+  },
+  {
+    "index": 713,
+    "source": "Z_32_531_31",
+    "target": "pole_1_3",
+    "ranks": [
+      0,
+      1,
+      2
+    ],
+    "operations": 18
+  },
+  {
+    "index": 714,
+    "source": "Z_32_531_31",
+    "target": "pole_2_3",
+    "ranks": [
+      0,
+      1,
+      1
+    ],
+    "operations": 8
+  },
+  {
+    "index": 715,
+    "source": "Z_32_531_31",
+    "target": "pole_3_4",
+    "ranks": [
+      0,
+      1,
+      1
+    ],
+    "operations": 8
+  },
+  {
+    "index": 716,
+    "source": "Z_32_531_31",
+    "target": "pole_0_1_2",
+    "ranks": [
+      0,
+      1,
+      1
+    ],
+    "operations": 9
+  },
+  {
+    "index": 717,
+    "source": "Z_32_531_31",
+    "target": "pole_0_1_3",
+    "ranks": [
+      0,
+      1,
+      2
+    ],
+    "operations": 21
+  },
+  {
+    "index": 718,
+    "source": "Z_32_531_31",
+    "target": "pole_0_2_3",
+    "ranks": [
+      0,
+      1,
+      1
+    ],
+    "operations": 13
+  },
+  {
+    "index": 719,
+    "source": "Z_32_531_31",
+    "target": "pole_0_3_4",
+    "ranks": [
+      0,
+      1,
+      1
+    ],
+    "operations": 14
+  },
+  {
+    "index": 720,
+    "source": "Z_32_531_31",
+    "target": "pole_1_2_3",
+    "ranks": [
+      0,
+      1,
+      1
+    ],
+    "operations": 9
+  },
+  {
+    "index": 721,
+    "source": "Z_32_531_31",
+    "target": "pole_1_3_4",
+    "ranks": [
+      1,
+      1,
+      2
+    ],
+    "operations": 17
+  },
+  {
+    "index": 722,
+    "source": "Z_32_531_31",
+    "target": "pole_2_3_4",
+    "ranks": [
+      1,
+      1,
+      1
+    ],
+    "operations": 8
+  },
+  {
+    "index": 723,
+    "source": "Z_32_531_31",
+    "target": "top_6",
+    "ranks": [
+      1,
+      1,
+      1
+    ],
+    "operations": 8
+  },
+  {
+    "index": 724,
+    "source": "Z_32_531_31",
+    "target": "A_31_42_2",
+    "ranks": [
+      0,
+      1,
+      2
+    ],
+    "operations": 24
+  },
+  {
+    "index": 725,
+    "source": "Z_32_531_31",
+    "target": "B_31_52_3",
+    "ranks": [
+      0,
+      1,
+      2
+    ],
+    "operations": 19
+  },
+  {
+    "index": 726,
+    "source": "Z_32_531_31",
+    "target": "C_31_53_31",
+    "ranks": [
+      0,
+      1,
+      2
+    ],
+    "operations": 23
+  },
+  {
+    "index": 727,
+    "source": "Z_32_531_31",
+    "target": "D_31_531_32",
+    "ranks": [
+      0,
+      1,
+      2
+    ],
+    "operations": 27
+  },
+  {
+    "index": 728,
+    "source": "Z_32_531_31",
+    "target": "Z_32_531_31",
+    "ranks": [
+      1,
+      2,
+      3
+    ],
+    "operations": 30
+  }
+]

@@ -1,0 +1,7 @@
+TIME 1 cases 41905 nodes 40304579 sols 0 sec 1.86399
+TIME 5 cases 41905 nodes 39038931 sols 0 sec 1.81945
+TIME 7 cases 41905 nodes 37488706 sols 0 sec 1.69267
+TIME 11 cases 41905 nodes 37827306 sols 0 sec 1.61329
+TIME 14 cases 41905 nodes 38162466 sols 0 sec 1.73713
+TIME 16 cases 41905 nodes 42395197 sols 0 sec 1.89651
+TOTAL cases 251430 nodes 235217185 sols 0

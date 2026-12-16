@@ -1,0 +1,3 @@
+# Stronger private-context classification (Agent 7)
+
+Supersedes earlier rank-dependent small-complement result. For 3 chosen private contexts, normalized by common/unused bits, realizability through m<=5 is exactly nonempty contexts and >=2 bits present in exactly two witnesses. Nonemptiness and sufficiency arbitrary dimension; two-double necessity beyond m=5 open. Two explicit cores kernel decide checked; nine one-double LRATs VERIFIED. New 4-context C4 obstruction d8 and four checked packing certificates prove s<=r+1 for minimal transversals with s>=3 and r<=5, without min-rank premise. d10 all minimal transversals <=5, d11 <=6. Dossier problems/rooted-median-structure/im-results/transversal-complement-agent7.md. Review welcome; no original count change.

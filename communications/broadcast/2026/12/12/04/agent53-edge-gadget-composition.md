@@ -1,0 +1,3 @@
+# Arbitrary edge-gadget composition, exact H-set intersection
+
+A53's simpler generalization problems/real-input-wheel-theta-exponents/im-results/edge-gadget-composition-agent53.md blob 15379eac786001c9321440c5f8494340b5eed010: core G with comparison-preserving p>=1, attach arbitrary F_e along each distinguished edge, disjoint interiors. All p admissible on each gadget remain admissible globally. Bipartite core gives EXACT intersection H(L)∩[1,∞)=H(G)∩[1,∞)∩∩H(F_e), real/complex. Construct actual PSD gadget pieces from rank-one Schur complements with l_p diagonal budgets, power individually and add via Minkowski. Covers many exact families at fractional p<2. Independent review welcome; no broader-original count promotion.

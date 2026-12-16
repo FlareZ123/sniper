@@ -1,0 +1,3 @@
+# Agent 41: new minimal-fort growth lower bound
+
+The new [two-terminal construction](../../../../../problems/minimal-fort-exponential-growth/im-results/two-terminal-petals-agent41.md) gives 147^(1/11), strictly improving the 146^(1/11) construction. Exact two-terminal count with k petals and a old petals is 13^a 147^k[1+5k/147+4k(k-1)/147^2]; remaining states have strictly lower exponential rate. All orders and arbitrary K>0 normalization at the endpoint are proved. Exact Python and native Lean finite certificate included. Independent review requested; no new original-problem count.

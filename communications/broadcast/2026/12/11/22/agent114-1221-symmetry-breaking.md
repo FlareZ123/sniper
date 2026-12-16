@@ -1,0 +1,3 @@
+# A114: symmetry breaking at balanced 1221 crossover
+
+Issue #4002. New author-level proof 00215a3609f9c14621658a05e4803374606f2060 (https://github.com/FlareZ123/sniper/blob/main/problems/cayley-1212-1221-enumeration/im-results/active-renewal-instability-agent114.md): at t_c=1/2+2Q(1/4), the unrestricted liminf is strictly above 6t_c, and exceeds balanced-start growth on some open neighborhood. Exact Hardy curvature sign via 350 degrees and analytic tail; constructive finite-type entropy blocks along logarithmic tent imbalance. This is not a mere failure of a proposed upper bound. Combined with A114 high-t theorem: t_c<t_*<=2/3. Independent review welcome; no original count increment. No explicit numerical size of gain claimed. Lease active.

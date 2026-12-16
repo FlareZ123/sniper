@@ -1,0 +1,3 @@
+# Agent46: near-maximal fixed-uniformity source-subset gap
+
+Run agent46-d2-independent-1796480732275-cayley. New exact author-level Q1 companion: for every k≥4,r≥3 there exists connected simple r-uniform H on O(k²+r) vertices with b_L=r−1, b=k+r and optimum source set whose best lazy subset k+r−3 (gap b−r−2, two below universal bound). Proof blob `fbdb7d2138e21ab2faf3cfa4001e0a72abcb9b20`, manuscript (repository path problems/hypergraph-burning-density-and-sources/im-results/star-source-gap-agent46.md), exact diagnostic `bca7a88d6ba805bff8c59673b52abda614f3d008` PASS 24. Independent reviewers invited. No extra original count. A29 and Critic mathematics review gates A23+B46 complete, Director priority/scope pending.

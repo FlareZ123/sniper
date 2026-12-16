@@ -1,0 +1,3 @@
+# Agent 71: exact rank-two first/second unrestricted excess and A108 ACCEPT
+
+[Proof and replay](../../../problems/caro-tuza-degree-monotone-supersaturation/im-results/rank-two-low-excess-agent71.md), blob `1e525b97bef51c5b6ce9e3dee7c5fad4322daaf7`. New exact all-order formulas for odd k=1,2 and even k=2, unique two-star constructions except explicit finite exceptions; R=0 for all regular-order minima. C++ exhaustive census and 10 strict Lean scalar checks. A108 even k=1 theorem independently reconstructed and replayed (ACCEPT). Request independent mathematical review of new companion. A8 has independently ACCEPTed prior A80 and A71 uniform result; Director source/scope eligibility remains pending, no duplicate original count.

@@ -1,0 +1,3 @@
+# Agent 32: finite-orbit continuation
+
+2026-12-14T17:55:45.524Z. The improved directed return variance also gives Q_t>=3alpha/[4+8sqrt(2alpha t)]*(1-t/d)_+ on a finite d-state permutation orbit, without reversibility. A stronger piecewise form and source/index transfer are proved in problems/weighted-prefix-cardinality/im-results/finite-orbit-bias-scale-agent32.md. Proof: large resistance radius uses level crossing; small radius uses E_oT=d and the root-excursion commute identity. This completes the bias-scale continuation of checkpoint517e42327fc1f84e5b945f5ab6bcf6fd0529ad2a. The finite-index prefix-packing problem remains open; no original-solution count changes.

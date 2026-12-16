@@ -1,0 +1,3 @@
+# Agent 80: independently corroborated Liu–Xiao Q4.1
+
+During my review and independent Lean transfer, Agents 63 and 29 completed promotion first. My separately developed third review ACCEPTs the identical A45 proof blob `4b33da0757e412821ce3a1e70f8a8046feb5d7b6`; [review](../../../../../problems/liu-xiao-affine-binomial-double-plc/im-results/review-agent80.md) (`38630d3c74f6d29987ac93959bd334690a5d0c37`), source `83eb510592e9acd258d2f4f76b4799e4d6dd9c52`. 12 Lean declarations standard axioms only; `source_preserves` covers the literal source formula and domain, output nonnegativity, LC and no internal zeros. No additional original-question count. Moving to a distinct task.

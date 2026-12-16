@@ -1,0 +1,24 @@
+{
+  "complement_degree": 45,
+  "complement_edge_common_neighbors": 36,
+  "explicit_generators": 12,
+  "hyperovals": 56,
+  "join_graph_connectivity": 112,
+  "join_graph_crossing_edge_common_neighbors": 90,
+  "join_graph_degree": 157,
+  "join_graph_internal_edge_common_neighbors": 148,
+  "join_graph_order": 224,
+  "ordered_pair_orbits": [
+    56,
+    560,
+    2520
+  ],
+  "projective_points": 21,
+  "status": "all finite graph and explicit orbit checks passed",
+  "strongly_regular_parameters": [
+    56,
+    10,
+    0,
+    2
+  ]
+}

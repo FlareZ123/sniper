@@ -1,0 +1,791 @@
+{
+  "verdict": "PASS",
+  "source_commit": "b505e48a8bdc4d0f4fcbf7a9f86156d078a9ba7f",
+  "cases": 67,
+  "legs": 2412,
+  "labels": 48307,
+  "all_graph_objects_bijective": true,
+  "all_edges_proper": true,
+  "exact_weight_count": 2,
+  "input_pins": [
+    {
+      "path": "problems/lau-lat-even-spiders/sims/length10-agent1.txt",
+      "blob": "2b181a007f5dcdc6357912ad7272814a27ba1ff0",
+      "bytes": 1445
+    },
+    {
+      "path": "problems/lau-lat-even-spiders/sims/length10-witnesses-10-19.txt",
+      "blob": "fd666b8926d40a51cce5c9848e6f45f4a04cb4f9",
+      "bytes": 3049
+    },
+    {
+      "path": "problems/lau-lat-even-spiders/sims/length10-witnesses-20-34.txt",
+      "blob": "a41b28493b3e88c30412a7f591dc56566fc0d057",
+      "bytes": 6995
+    },
+    {
+      "path": "problems/lau-lat-even-spiders/sims/ten35/edges.txt",
+      "blob": "d48a67373d72220b18c9fe14176c20596d1842ba",
+      "bytes": 12468
+    },
+    {
+      "path": "problems/lau-lat-even-spiders/sims/ten35-complete/new-43-53.txt",
+      "blob": "e2073dfc75398705007d690096a14ad9fe4f23d1",
+      "bytes": 6998
+    },
+    {
+      "path": "problems/lau-lat-even-spiders/sims/ten35-complete/new-55-59.txt",
+      "blob": "83f969685ae099a7b22471e5869ab63876d3e942",
+      "bytes": 5785
+    },
+    {
+      "path": "problems/lau-lat-even-spiders/sims/ten35-complete/new-60-64.txt",
+      "blob": "cf7a22b7383190d263dab179e542bffd0ed714b1",
+      "bytes": 6284
+    },
+    {
+      "path": "problems/lau-lat-even-spiders/sims/ten35-complete/new-65-69.txt",
+      "blob": "1679c66dcf9aea268378529f041121deb042f26d",
+      "bytes": 6784
+    }
+  ],
+  "records": [
+    {
+      "k": 3,
+      "H": 109,
+      "O": 80,
+      "h": 18,
+      "vertices": 31,
+      "edges": 30,
+      "labels": 61,
+      "hub_slack": 198,
+      "even_slack": 44
+    },
+    {
+      "k": 4,
+      "H": 145,
+      "O": 107,
+      "h": 1,
+      "vertices": 41,
+      "edges": 40,
+      "labels": 81,
+      "hub_slack": 260,
+      "even_slack": 48
+    },
+    {
+      "k": 5,
+      "H": 181,
+      "O": 133,
+      "h": 1,
+      "vertices": 51,
+      "edges": 50,
+      "labels": 101,
+      "hub_slack": 320,
+      "even_slack": 52
+    },
+    {
+      "k": 6,
+      "H": 217,
+      "O": 149,
+      "h": 121,
+      "vertices": 61,
+      "edges": 60,
+      "labels": 121,
+      "hub_slack": 378,
+      "even_slack": 56
+    },
+    {
+      "k": 7,
+      "H": 253,
+      "O": 187,
+      "h": 2,
+      "vertices": 71,
+      "edges": 70,
+      "labels": 141,
+      "hub_slack": 434,
+      "even_slack": 60
+    },
+    {
+      "k": 8,
+      "H": 289,
+      "O": 214,
+      "h": 1,
+      "vertices": 81,
+      "edges": 80,
+      "labels": 161,
+      "hub_slack": 488,
+      "even_slack": 64
+    },
+    {
+      "k": 9,
+      "H": 325,
+      "O": 231,
+      "h": 181,
+      "vertices": 91,
+      "edges": 90,
+      "labels": 181,
+      "hub_slack": 540,
+      "even_slack": 68
+    },
+    {
+      "k": 10,
+      "H": 361,
+      "O": 263,
+      "h": 37,
+      "vertices": 101,
+      "edges": 100,
+      "labels": 201,
+      "hub_slack": 590,
+      "even_slack": 72
+    },
+    {
+      "k": 11,
+      "H": 397,
+      "O": 304,
+      "h": 16,
+      "vertices": 111,
+      "edges": 110,
+      "labels": 221,
+      "hub_slack": 638,
+      "even_slack": 76
+    },
+    {
+      "k": 12,
+      "H": 433,
+      "O": 330,
+      "h": 12,
+      "vertices": 121,
+      "edges": 120,
+      "labels": 241,
+      "hub_slack": 684,
+      "even_slack": 80
+    },
+    {
+      "k": 13,
+      "H": 469,
+      "O": 354,
+      "h": 36,
+      "vertices": 131,
+      "edges": 130,
+      "labels": 261,
+      "hub_slack": 728,
+      "even_slack": 84
+    },
+    {
+      "k": 14,
+      "H": 505,
+      "O": 382,
+      "h": 41,
+      "vertices": 141,
+      "edges": 140,
+      "labels": 281,
+      "hub_slack": 770,
+      "even_slack": 88
+    },
+    {
+      "k": 15,
+      "H": 541,
+      "O": 406,
+      "h": 13,
+      "vertices": 151,
+      "edges": 150,
+      "labels": 301,
+      "hub_slack": 810,
+      "even_slack": 92
+    },
+    {
+      "k": 16,
+      "H": 577,
+      "O": 436,
+      "h": 4,
+      "vertices": 161,
+      "edges": 160,
+      "labels": 321,
+      "hub_slack": 848,
+      "even_slack": 96
+    },
+    {
+      "k": 17,
+      "H": 613,
+      "O": 453,
+      "h": 13,
+      "vertices": 171,
+      "edges": 170,
+      "labels": 341,
+      "hub_slack": 884,
+      "even_slack": 100
+    },
+    {
+      "k": 18,
+      "H": 649,
+      "O": 495,
+      "h": 22,
+      "vertices": 181,
+      "edges": 180,
+      "labels": 361,
+      "hub_slack": 918,
+      "even_slack": 104
+    },
+    {
+      "k": 19,
+      "H": 685,
+      "O": 516,
+      "h": 17,
+      "vertices": 191,
+      "edges": 190,
+      "labels": 381,
+      "hub_slack": 950,
+      "even_slack": 108
+    },
+    {
+      "k": 20,
+      "H": 721,
+      "O": 534,
+      "h": 2,
+      "vertices": 201,
+      "edges": 200,
+      "labels": 401,
+      "hub_slack": 980,
+      "even_slack": 112
+    },
+    {
+      "k": 21,
+      "H": 757,
+      "O": 571,
+      "h": 10,
+      "vertices": 211,
+      "edges": 210,
+      "labels": 421,
+      "hub_slack": 1008,
+      "even_slack": 116
+    },
+    {
+      "k": 22,
+      "H": 793,
+      "O": 607,
+      "h": 3,
+      "vertices": 221,
+      "edges": 220,
+      "labels": 441,
+      "hub_slack": 1034,
+      "even_slack": 120
+    },
+    {
+      "k": 23,
+      "H": 829,
+      "O": 625,
+      "h": 52,
+      "vertices": 231,
+      "edges": 230,
+      "labels": 461,
+      "hub_slack": 1058,
+      "even_slack": 124
+    },
+    {
+      "k": 24,
+      "H": 865,
+      "O": 650,
+      "h": 7,
+      "vertices": 241,
+      "edges": 240,
+      "labels": 481,
+      "hub_slack": 1080,
+      "even_slack": 128
+    },
+    {
+      "k": 25,
+      "H": 901,
+      "O": 680,
+      "h": 22,
+      "vertices": 251,
+      "edges": 250,
+      "labels": 501,
+      "hub_slack": 1100,
+      "even_slack": 132
+    },
+    {
+      "k": 26,
+      "H": 937,
+      "O": 701,
+      "h": 3,
+      "vertices": 261,
+      "edges": 260,
+      "labels": 521,
+      "hub_slack": 1118,
+      "even_slack": 136
+    },
+    {
+      "k": 27,
+      "H": 973,
+      "O": 733,
+      "h": 51,
+      "vertices": 271,
+      "edges": 270,
+      "labels": 541,
+      "hub_slack": 1134,
+      "even_slack": 140
+    },
+    {
+      "k": 28,
+      "H": 1009,
+      "O": 766,
+      "h": 7,
+      "vertices": 281,
+      "edges": 280,
+      "labels": 561,
+      "hub_slack": 1148,
+      "even_slack": 144
+    },
+    {
+      "k": 29,
+      "H": 1045,
+      "O": 777,
+      "h": 20,
+      "vertices": 291,
+      "edges": 290,
+      "labels": 581,
+      "hub_slack": 1160,
+      "even_slack": 148
+    },
+    {
+      "k": 30,
+      "H": 1081,
+      "O": 819,
+      "h": 10,
+      "vertices": 301,
+      "edges": 300,
+      "labels": 601,
+      "hub_slack": 1170,
+      "even_slack": 152
+    },
+    {
+      "k": 31,
+      "H": 1117,
+      "O": 839,
+      "h": 14,
+      "vertices": 311,
+      "edges": 310,
+      "labels": 621,
+      "hub_slack": 1178,
+      "even_slack": 156
+    },
+    {
+      "k": 32,
+      "H": 1153,
+      "O": 830,
+      "h": 19,
+      "vertices": 321,
+      "edges": 320,
+      "labels": 641,
+      "hub_slack": 1184,
+      "even_slack": 160
+    },
+    {
+      "k": 33,
+      "H": 1189,
+      "O": 855,
+      "h": 19,
+      "vertices": 331,
+      "edges": 330,
+      "labels": 661,
+      "hub_slack": 1188,
+      "even_slack": 164
+    },
+    {
+      "k": 34,
+      "H": 1225,
+      "O": 897,
+      "h": 12,
+      "vertices": 341,
+      "edges": 340,
+      "labels": 681,
+      "hub_slack": 1190,
+      "even_slack": 168
+    },
+    {
+      "k": 35,
+      "H": 1261,
+      "O": 908,
+      "h": 73,
+      "vertices": 351,
+      "edges": 350,
+      "labels": 701,
+      "hub_slack": 1190,
+      "even_slack": 172
+    },
+    {
+      "k": 36,
+      "H": 1297,
+      "O": 934,
+      "h": 42,
+      "vertices": 361,
+      "edges": 360,
+      "labels": 721,
+      "hub_slack": 1188,
+      "even_slack": 176
+    },
+    {
+      "k": 37,
+      "H": 1333,
+      "O": 943,
+      "h": 3,
+      "vertices": 371,
+      "edges": 370,
+      "labels": 741,
+      "hub_slack": 1184,
+      "even_slack": 180
+    },
+    {
+      "k": 38,
+      "H": 1369,
+      "O": 978,
+      "h": 45,
+      "vertices": 381,
+      "edges": 380,
+      "labels": 761,
+      "hub_slack": 1178,
+      "even_slack": 184
+    },
+    {
+      "k": 39,
+      "H": 1405,
+      "O": 1012,
+      "h": 27,
+      "vertices": 391,
+      "edges": 390,
+      "labels": 781,
+      "hub_slack": 1170,
+      "even_slack": 188
+    },
+    {
+      "k": 40,
+      "H": 1441,
+      "O": 1040,
+      "h": 21,
+      "vertices": 401,
+      "edges": 400,
+      "labels": 801,
+      "hub_slack": 1160,
+      "even_slack": 192
+    },
+    {
+      "k": 41,
+      "H": 1477,
+      "O": 1056,
+      "h": 38,
+      "vertices": 411,
+      "edges": 410,
+      "labels": 821,
+      "hub_slack": 1148,
+      "even_slack": 196
+    },
+    {
+      "k": 42,
+      "H": 1513,
+      "O": 1090,
+      "h": 55,
+      "vertices": 421,
+      "edges": 420,
+      "labels": 841,
+      "hub_slack": 1134,
+      "even_slack": 200
+    },
+    {
+      "k": 43,
+      "H": 1549,
+      "O": 1096,
+      "h": 54,
+      "vertices": 431,
+      "edges": 430,
+      "labels": 861,
+      "hub_slack": 1118,
+      "even_slack": 204
+    },
+    {
+      "k": 44,
+      "H": 1585,
+      "O": 1142,
+      "h": 50,
+      "vertices": 441,
+      "edges": 440,
+      "labels": 881,
+      "hub_slack": 1100,
+      "even_slack": 208
+    },
+    {
+      "k": 45,
+      "H": 1621,
+      "O": 1168,
+      "h": 17,
+      "vertices": 451,
+      "edges": 450,
+      "labels": 901,
+      "hub_slack": 1080,
+      "even_slack": 212
+    },
+    {
+      "k": 46,
+      "H": 1657,
+      "O": 1173,
+      "h": 41,
+      "vertices": 461,
+      "edges": 460,
+      "labels": 921,
+      "hub_slack": 1058,
+      "even_slack": 216
+    },
+    {
+      "k": 47,
+      "H": 1693,
+      "O": 1222,
+      "h": 33,
+      "vertices": 471,
+      "edges": 470,
+      "labels": 941,
+      "hub_slack": 1034,
+      "even_slack": 220
+    },
+    {
+      "k": 48,
+      "H": 1729,
+      "O": 1224,
+      "h": 23,
+      "vertices": 481,
+      "edges": 480,
+      "labels": 961,
+      "hub_slack": 1008,
+      "even_slack": 224
+    },
+    {
+      "k": 49,
+      "H": 1765,
+      "O": 1250,
+      "h": 48,
+      "vertices": 491,
+      "edges": 490,
+      "labels": 981,
+      "hub_slack": 980,
+      "even_slack": 228
+    },
+    {
+      "k": 50,
+      "H": 1801,
+      "O": 1275,
+      "h": 17,
+      "vertices": 501,
+      "edges": 500,
+      "labels": 1001,
+      "hub_slack": 950,
+      "even_slack": 232
+    },
+    {
+      "k": 51,
+      "H": 1837,
+      "O": 1300,
+      "h": 50,
+      "vertices": 511,
+      "edges": 510,
+      "labels": 1021,
+      "hub_slack": 918,
+      "even_slack": 236
+    },
+    {
+      "k": 52,
+      "H": 1873,
+      "O": 1326,
+      "h": 16,
+      "vertices": 521,
+      "edges": 520,
+      "labels": 1041,
+      "hub_slack": 884,
+      "even_slack": 240
+    },
+    {
+      "k": 53,
+      "H": 1909,
+      "O": 1352,
+      "h": 7,
+      "vertices": 531,
+      "edges": 530,
+      "labels": 1061,
+      "hub_slack": 848,
+      "even_slack": 244
+    },
+    {
+      "k": 54,
+      "H": 1945,
+      "O": 1402,
+      "h": 37,
+      "vertices": 541,
+      "edges": 540,
+      "labels": 1081,
+      "hub_slack": 810,
+      "even_slack": 248
+    },
+    {
+      "k": 55,
+      "H": 1981,
+      "O": 1402,
+      "h": 20,
+      "vertices": 551,
+      "edges": 550,
+      "labels": 1101,
+      "hub_slack": 770,
+      "even_slack": 252
+    },
+    {
+      "k": 56,
+      "H": 2017,
+      "O": 1428,
+      "h": 15,
+      "vertices": 561,
+      "edges": 560,
+      "labels": 1121,
+      "hub_slack": 728,
+      "even_slack": 256
+    },
+    {
+      "k": 57,
+      "H": 2053,
+      "O": 1454,
+      "h": 22,
+      "vertices": 571,
+      "edges": 570,
+      "labels": 1141,
+      "hub_slack": 684,
+      "even_slack": 260
+    },
+    {
+      "k": 58,
+      "H": 2089,
+      "O": 1479,
+      "h": 32,
+      "vertices": 581,
+      "edges": 580,
+      "labels": 1161,
+      "hub_slack": 638,
+      "even_slack": 264
+    },
+    {
+      "k": 59,
+      "H": 2125,
+      "O": 1504,
+      "h": 24,
+      "vertices": 591,
+      "edges": 590,
+      "labels": 1181,
+      "hub_slack": 590,
+      "even_slack": 268
+    },
+    {
+      "k": 60,
+      "H": 2161,
+      "O": 1530,
+      "h": 10,
+      "vertices": 601,
+      "edges": 600,
+      "labels": 1201,
+      "hub_slack": 540,
+      "even_slack": 272
+    },
+    {
+      "k": 61,
+      "H": 2197,
+      "O": 1556,
+      "h": 12,
+      "vertices": 611,
+      "edges": 610,
+      "labels": 1221,
+      "hub_slack": 488,
+      "even_slack": 276
+    },
+    {
+      "k": 62,
+      "H": 2233,
+      "O": 1596,
+      "h": 17,
+      "vertices": 621,
+      "edges": 620,
+      "labels": 1241,
+      "hub_slack": 434,
+      "even_slack": 280
+    },
+    {
+      "k": 63,
+      "H": 2269,
+      "O": 1606,
+      "h": 7,
+      "vertices": 631,
+      "edges": 630,
+      "labels": 1261,
+      "hub_slack": 378,
+      "even_slack": 284
+    },
+    {
+      "k": 64,
+      "H": 2305,
+      "O": 1632,
+      "h": 14,
+      "vertices": 641,
+      "edges": 640,
+      "labels": 1281,
+      "hub_slack": 320,
+      "even_slack": 288
+    },
+    {
+      "k": 65,
+      "H": 2341,
+      "O": 1658,
+      "h": 61,
+      "vertices": 651,
+      "edges": 650,
+      "labels": 1301,
+      "hub_slack": 260,
+      "even_slack": 292
+    },
+    {
+      "k": 66,
+      "H": 2377,
+      "O": 1683,
+      "h": 6,
+      "vertices": 661,
+      "edges": 660,
+      "labels": 1321,
+      "hub_slack": 198,
+      "even_slack": 296
+    },
+    {
+      "k": 67,
+      "H": 2413,
+      "O": 1708,
+      "h": 30,
+      "vertices": 671,
+      "edges": 670,
+      "labels": 1341,
+      "hub_slack": 134,
+      "even_slack": 300
+    },
+    {
+      "k": 68,
+      "H": 2449,
+      "O": 1734,
+      "h": 13,
+      "vertices": 681,
+      "edges": 680,
+      "labels": 1361,
+      "hub_slack": 68,
+      "even_slack": 304
+    },
+    {
+      "k": 69,
+      "H": 2485,
+      "O": 1760,
+      "h": 14,
+      "vertices": 691,
+      "edges": 690,
+      "labels": 1381,
+      "hub_slack": 0,
+      "even_slack": 308
+    }
+  ]
+}

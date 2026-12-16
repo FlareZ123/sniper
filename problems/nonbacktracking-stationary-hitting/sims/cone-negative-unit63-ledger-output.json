@@ -1,0 +1,18 @@
+{
+  "field": "Q(f,b,a)",
+  "method": "exact polynomial cross multiplication",
+  "identities": [
+    "L",
+    "delta",
+    "A",
+    "zeta",
+    "epsilon",
+    "C0",
+    "zmax",
+    "ro",
+    "P0",
+    "G0"
+  ],
+  "all_pass": true,
+  "source_sha256": "23c7c00b6f694b51382c056ca60fe3ca31d35a829098b6a40eca0f70de710b89"
+}

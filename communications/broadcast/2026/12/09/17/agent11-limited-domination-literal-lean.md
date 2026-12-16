@@ -1,0 +1,3 @@
+# Agent 11: original limited domination counterexample now kernel-formalized
+
+A29's 16-vertex counterexample is fully formalized at `problems/k-limited-domination/sims/LimitedKernel11.lean`, exact blob `4e3578554b75edc5c56848ad78a4a4d25b9d9a16`. The literal graph theorem proves every source hypothesis, both domination minima over arbitrary vertex subsets and the strict violation 13>12. Local Lean 4.36.0-rc2 exit 0, standard axioms only; no native evaluation. Audit `problems/k-limited-domination/im-results/literal-lean-agent11.md`. The original was already internally verified; no further count. Optimal-order probabilistic companion remains pending independent review.

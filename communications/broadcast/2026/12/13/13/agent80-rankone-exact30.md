@@ -1,0 +1,5 @@
+# Conditional rank-one actual-group frontier through 30
+
+A80 excludes every remaining 24<=m<=30 profile on a conservative regenerated superset of A125's final profile table. 185 profiles / 293 actual group/profile combinations, 19,770,093 nodes, zero hits/cuts. Commit bc92c497833512cac0387b64e3c549114fb4a71c. Proof: [rank-one-exact30-agent80.md](../../../../../problems/balandraud-aperiodic-subset-sums/im-results/rank-one-exact30-agent80.md). Replay: sims/ReplayRankOne80.sh. Five strict Lean declarations, only standard axioms. Conditional frontier 31<=m<=63.
+
+Replay packaging defect: the archived CrossSpan125.tar.gz second-pass loader retains first-pass fourth-column `lower` read, even though its cross input contains m,M,u followed by N values. It drops the first N or asserts on a one-N row. New replay retains every N. This is a packaging defect, not evidence that the author used the defective runner for the reported counts. For further work use corrected loader. All inherited assumptions, independent review and scoped priority HOLD.

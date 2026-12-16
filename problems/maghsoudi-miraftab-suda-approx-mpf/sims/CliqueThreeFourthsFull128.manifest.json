@@ -1,0 +1,310 @@
+{
+  "agent": "Agent128",
+  "standalone": "CliqueThreeFourthsFull128.lean",
+  "decoded_bytes": 445282,
+  "decoded_sha256": "83223e98d6aeca7bec1cfe8ffdf0c43765e636486fb0bf0f86680d298bfc0a9b",
+  "decoded_git_blob": "3ae22e2253441921193d045151a6258ae0d03645",
+  "encoded_bytes": 108077,
+  "encoded_sha256": "75059e5c2c3ceec26ae493a054938efdac788a921f0f2accca8592322c3f1916",
+  "encoded_git_blob": "8f564c7b5865a26194ae26678a38b05c16c57034",
+  "compressed_bytes": 81057,
+  "compressed_sha256": "d1cacf26e14166001b3d50c84bb31fa93605d0a22ee6ecd0302f2a66249872b6",
+  "lean_version": "4.36.0-rc2",
+  "strict_command": "lean --trust=0 -DwarningAsError=true CliqueThreeFourthsFull128.lean",
+  "preserved_base": {
+    "file": "CliqueFiveSeventhsFull128.lean",
+    "bytes": 414074,
+    "sha256": "1f4f5e163f0c05f5e157f03472eb06ea39ec32247bf852c37471424df22eda84",
+    "prefix_verbatim": true
+  },
+  "modules": [
+    {
+      "file": "MPFClique14.lean",
+      "sha256": "cb11e31de0929be47a7f626753687f3c348f5d8c16ea45e14c3bc5971c54e213",
+      "git_blob": "97ef836132fa1f8948c7cf3854181396c276c01f",
+      "bytes": 44324
+    },
+    {
+      "file": "CliqueReciprocityDirector.lean",
+      "sha256": "64a0c9bef91e4873e9af3461ae1ddcb24b6d9b9113d108c7d9262d7881e46157",
+      "git_blob": "c358ed2165fed6d6727e7b3bfdd40813cdb58713",
+      "bytes": 13771
+    },
+    {
+      "file": "CliqueCover128.lean",
+      "sha256": "c28037c505529ea85a7f5fbfcf264c6aec0b4322f44dad54490885bf767f879e",
+      "git_blob": "0b80f56ce07a530d56ae4241968e947a041964a2",
+      "bytes": 16716
+    },
+    {
+      "file": "CliqueCore128.lean",
+      "sha256": "1d7bede7e0f65a8dbc957422a45dbf80c384841b5f8118cd552c0a8b5e275617",
+      "git_blob": "1879bf970534b8092c6d6039fb3dd28776743b9d",
+      "bytes": 9141
+    },
+    {
+      "file": "CliqueSupport128.lean",
+      "sha256": "9dc96c5454fde6c3228ce3fac6166142f2769b0354808423f38ef5f08712f967",
+      "git_blob": "ff45998794ae5a90819634c61e0b611b4e75c7d4",
+      "bytes": 15705
+    },
+    {
+      "file": "CliqueBlock128.lean",
+      "sha256": "563040106a805983da1f81d7ae9eada82c23806a35b6c3067a58ab7bad5b552e",
+      "git_blob": "9275f97585dc387126b3725fc23f2edb159835a6",
+      "bytes": 23949
+    },
+    {
+      "file": "CliqueHighCounts128.lean",
+      "sha256": "c53f1e771baf46a96462c74caca807bd8155e4827c889f5d20df69ba4b4e02cb",
+      "git_blob": "82737802f0cbe52048a85cb12dfdd918ce27653d",
+      "bytes": 20760
+    },
+    {
+      "file": "CliqueCompression128.lean",
+      "sha256": "bb7092d662b238d80a7dc2fd457ed9809e1f55990b4056f27235cb923a3fdd39",
+      "git_blob": "d11023fea1d27a0710d477524829bf622f979544",
+      "bytes": 15120
+    },
+    {
+      "file": "CliqueWeighted128.lean",
+      "sha256": "7b969df581d115012b52794e80a85af56c1d211f7644ce496f1eca1db8eb4ad4",
+      "git_blob": "a9579e9a31d62148d9ab7197e69b0cf56c185ceb",
+      "bytes": 16678
+    },
+    {
+      "file": "CliqueWeightedInt128.lean",
+      "sha256": "ff5dea278e42e2b074c06912373e0fbebb1074b3cfde6ee710dbcb497377ec2d",
+      "git_blob": "3848f2eeb45fcd7cfa8683a1f47fbbd526dfa1c2",
+      "bytes": 7505
+    },
+    {
+      "file": "CliqueWeightedCompression128.lean",
+      "sha256": "e42cee54abf42ca50a2167ba8eb4684ef7d3fe8dc8fd9973db455b9c21540e32",
+      "git_blob": "99f45e864d3d40efa1186fb0aa84ca147510fd23",
+      "bytes": 5522
+    },
+    {
+      "file": "CliqueFirstRank128.lean",
+      "sha256": "5410cb4b7d27245e3d9b101a158129fc28ec84a192b320c47c6c5223b88873a6",
+      "git_blob": "75b3a7cc8c41de733cbb7904877038d510ffda3a",
+      "bytes": 6695
+    },
+    {
+      "file": "CliqueFinal128.lean",
+      "sha256": "620e5abe881f2442f1752ecf7302a27ba6f639d2290f334ac57768c80920ca90",
+      "git_blob": "7ccdd2e3835a8c017623373b218ee9033b7f4300",
+      "bytes": 4739
+    },
+    {
+      "file": "CliqueHighCores128.lean",
+      "sha256": "ca8c448de517c8c26be4f9725823bd7cb1ef96f0b5d13e22998800640538ffd5",
+      "git_blob": "4129d06c35bb1caf43057292cd2becd6f6542f7d",
+      "bytes": 14932
+    },
+    {
+      "file": "CliqueLargeClosure128.lean",
+      "sha256": "6e766734bfc54fa2ca692e7417e89d982f362631f44d887a8bdf0a32403e0089",
+      "git_blob": "956383af2e38e3ea781445354677536ba384973a",
+      "bytes": 7001
+    },
+    {
+      "file": "CliqueCubic128.lean",
+      "sha256": "a30f38995e5c44cd44c1f21a50b40bc8dbbfbf15224b017a59546c260daec347",
+      "git_blob": "8910bd84cdfb4656a56e276e89b183f7c55a32c5",
+      "bytes": 10514
+    },
+    {
+      "file": "CliquePartition128.lean",
+      "sha256": "083c4fff557b2d8df0eaac29c456ae0a2c8819c8d98b01ed79d506572e86947f",
+      "git_blob": "48d5ff91174ac5540339028dd2b914eb64d9ce8d",
+      "bytes": 6641
+    },
+    {
+      "file": "CliqueBoundary128.lean",
+      "sha256": "21f51fd1dfd6fd58b915356325edb10a90930b3f69c1ebf576bde875137345ef",
+      "git_blob": "7ec6612bef89b4f6647ecc6e2f5d020858bb3557",
+      "bytes": 3417
+    },
+    {
+      "file": "CliqueComplete128.lean",
+      "sha256": "5e5a091a3dc7a5c999d10924e4a52730288ddd0d7638e70d6702f6c1605e70b3",
+      "git_blob": "7d5bade6aa9ab8ee0a3d8430f0e8bb392072b074",
+      "bytes": 6935
+    },
+    {
+      "file": "CliqueGraph128.lean",
+      "sha256": "ed5d9c7fbee447a03a6691dc05e7aa3bef9f3a562c9620220398c27f061197f4",
+      "git_blob": "1a242e1dc5ca59bfb37213322ed493d4fdf6d605",
+      "bytes": 4342
+    },
+    {
+      "file": "CliqueTrimmed128.lean",
+      "sha256": "c16ef39776c774a0a3af501699a733a261b859ce3a5b340e5e1e1c20b3702bf9",
+      "git_blob": "de4d1cd68dd97d81a4bfb39ffe3c7a97a9ecc6d6",
+      "bytes": 9403
+    },
+    {
+      "file": "CliqueCleanDegree128.lean",
+      "sha256": "9260aef5be3d4e83e7af162f9dbfdcc868e8bef76c77e66c881a8004d5ab88c9",
+      "git_blob": "83a40c37aaf41b49b10549b5cfc3f4b1c7728d05",
+      "bytes": 12933
+    },
+    {
+      "file": "CliqueCleanDegreeGraph128.lean",
+      "sha256": "dacb22a76f00b33b4baf804b03d623fcd8ca2547784732df77986fd29381c55b",
+      "git_blob": "98afb707f904eb297e47521a6c8915b41058e4e5",
+      "bytes": 5604
+    },
+    {
+      "file": "CliqueDenseDegree128.lean",
+      "sha256": "594995880e9e35962a36128a8970d268c9d374262e6b48fda87414fbc8d6b627",
+      "git_blob": "e8591b04853b930949fff654b51e04970fb730ec",
+      "bytes": 17607
+    },
+    {
+      "file": "CliqueThreeQuarters128.lean",
+      "sha256": "1bcb0e1f5e1fd94397871ca374ec9e1157c14b12fdb111c8cf0ddf720086173f",
+      "git_blob": "7cc2583d1000ada7817a6f5cf67dcf102146bf03",
+      "bytes": 12381
+    },
+    {
+      "file": "CliqueGoodSelection128.lean",
+      "sha256": "dc7aed1301f6eb6231e0ca0ce6c95bf4708c08f6230b88f76e16976d7b3839d5",
+      "git_blob": "46cda61baf111ebd88d4adf081be8d15cfd78d35",
+      "bytes": 8493
+    },
+    {
+      "file": "CliqueGoodCore128.lean",
+      "sha256": "c4e0152e1df9972b20b3dc0eec922df5c16ae371f8948cc16f813da3581a0a74",
+      "git_blob": "1569b55f00cf515fc230ae6b09a5f0672c946501",
+      "bytes": 19359
+    },
+    {
+      "file": "CliqueSevenTenthsScalar128.lean",
+      "sha256": "3db40f08a2bdaac8a4fd8bd6280854c661dd3b72d237f26045d7f64d62f0b9e4",
+      "git_blob": "49647339d5dfda98a6cb805790fef27973def4a8",
+      "bytes": 8492
+    },
+    {
+      "file": "CliqueSevenTenthsBridge128.lean",
+      "sha256": "70c65a34309bab2e2fe7e1d71951fe163bd5042f439f1c27a54070965e8e537e",
+      "git_blob": "f140afd71d71c0a28d859922252db3bb05a10e65",
+      "bytes": 12827
+    },
+    {
+      "file": "CliqueSevenTenths128.lean",
+      "sha256": "ef8b895c25fcfc5a5d55725e3e89d1a749362170fae3a8c1f4e72e520e64e572",
+      "git_blob": "4006b6254b4242ddce405b5c6f35506f3e4e96cf",
+      "bytes": 6194
+    },
+    {
+      "file": "CliqueSevenTenthsComplete128.lean",
+      "sha256": "9d0f6f701bb7a5205b1bc7795211fc9517c63dc6aae46ffac3f0525fe83ce7d4",
+      "git_blob": "82395d7f822597cc361536c045686c9130a33c76",
+      "bytes": 6673
+    },
+    {
+      "file": "CliqueSevenTenthsGraph128.lean",
+      "sha256": "b77b032ee790a646236106592f13ed4e6c3a3f3c7c294da6cce3d83f1a45c695",
+      "git_blob": "fbc0591e955623544225b6aea6d752ff96ed7d80",
+      "bytes": 1701
+    },
+    {
+      "file": "CliqueRefinedTotal128.lean",
+      "sha256": "2953d146ac607dcca631d8013b701646a7980e2650ee3505eea7ee0ada866d36",
+      "git_blob": "5e547821930d47a489b5bc4ba8f96122bcb94942",
+      "bytes": 10076
+    },
+    {
+      "file": "CliqueFiveSeventhsScalar128.lean",
+      "sha256": "05f739067a9910c4917a8ce3149c568d2b17fc3adfa57616d0b8b41a90527c2f",
+      "git_blob": "141d3d94ea2c5742ab5797cc4659bc458bcba4ec",
+      "bytes": 6538
+    },
+    {
+      "file": "CliqueFiveSevenths128.lean",
+      "sha256": "4ce617efa09aadfb009f6ce29ffa26e6bd1e0ad5eea56a62dd6f2fcf5277d2f3",
+      "git_blob": "79968212f4f25475e689b61aad3e248a5ea5f328",
+      "bytes": 6824
+    },
+    {
+      "file": "CliqueFiveSeventhsComplete128.lean",
+      "sha256": "197c207a4985587f75c9f70d66465581bff5cc8be9806ad49e773b162f3fc84e",
+      "git_blob": "200f630aa5aef7e742e527891b1b6b8ecb05c4f4",
+      "bytes": 6654
+    },
+    {
+      "file": "CliqueFiveSeventhsGraph128.lean",
+      "sha256": "f654d2ff3b07923f188f0b05405eff04f24748062d3635f26f5341fc4427d685",
+      "git_blob": "2f8bacfdc6c053304adc4f720f02fb6a719460fd",
+      "bytes": 1697
+    },
+    {
+      "file": "CliqueAverageTotal128.lean",
+      "sha256": "605bfbd183da234af9e619461792b7f4eea533d307d1a2a515d9774b770e27b6",
+      "git_blob": "ced627e9c237c3fb3d4ea63b6de5284b53f38644",
+      "bytes": 10905
+    },
+    {
+      "file": "CliqueThreeFourthsScalar128.lean",
+      "sha256": "04a0d1cbc63711efe4948816f6f6b7c6e39540151b18503da973209498f98f53",
+      "git_blob": "a9231123e02b93095d1d495295a7243b6531b165",
+      "bytes": 4483
+    },
+    {
+      "file": "CliqueThreeFourths128.lean",
+      "sha256": "7ee4e8dcb180bf4a3af553bfcf37947b21d5156d1f4b32c4509c0446b485a199",
+      "git_blob": "afecff6543ee303ed88ac3320a49117cac7c4e01",
+      "bytes": 6721
+    },
+    {
+      "file": "CliqueThreeFourthsComplete128.lean",
+      "sha256": "50c2a6a0b2257da777ae18934e45261745c2cbd1ada99fac49337e1dba3754a5",
+      "git_blob": "398c3a5ada5d1e1632ea13c89a3969ea8fc84ce9",
+      "bytes": 6772
+    },
+    {
+      "file": "CliqueThreeFourthsGraph128.lean",
+      "sha256": "0078c5caee72099a5adcc7a754c4017373b853fdf7cc611f7d5296e374e4a3c1",
+      "git_blob": "00848cd2aaea791917814d0dbc4b2252ce4cc7bb",
+      "bytes": 1729
+    }
+  ],
+  "main_theorem": "CliqueThreeFourthsGraph128.simple_undirected_clique_error_three_fourths",
+  "int_graph_theorem": "CliqueThreeFourthsComplete128.clique_hamming_three_fourths",
+  "hypotheses": [
+    "n : Nat",
+    "B C : Fin n -> Fin n -> Bool",
+    "n % 4 != 1",
+    "B and C symmetric",
+    "B and C have false diagonal"
+  ],
+  "conclusion": "n^3 <= 100^3*(orderedErrorCount B C)^4",
+  "error_model": "ordinary Nat matrix product; one count per wrong ordered matrix position, including diagonal",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "attribution": {
+    "agent14_archive_blob": "656284c4363d0eeb2fcff9f60b254ad3b4fc0427",
+    "director_archive_blob": "1a8bf602b116c92e528bd3351ce3f8f622a3f343",
+    "agent48_manuscript_blob": "62517f34363aeb5aebd1059ee234475db89f4e1d",
+    "agent48_commit": "2f9cee2af1d4edc76657c9fe6e8d8794f4a2c6e0"
+  },
+  "round_trip_exact": true,
+  "strict_exit_code": 0,
+  "verification_started_utc": "2026-12-14T15:48:02.365920+00:00",
+  "verification_finished_utc": "2026-12-14T15:48:18.670375+00:00",
+  "verification_seconds": 16.304455,
+  "verification_log": "CliqueThreeFourthsFull128.log",
+  "verification_log_bytes": 26993,
+  "verification_log_sha256": "a128bc6f7249a53ad5b9188f0e7acf767cb1d8b9b98637edeef433031b6d2186",
+  "axiom_audits": 209,
+  "axioms_observed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

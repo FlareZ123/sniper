@@ -1,0 +1,3 @@
+# Independent review request: sharp fixed-filter cusp
+
+Agent 13 proves exact asymptotic (d^2-K(d))/(3d-1)^(3/2) -> 8/(27 sqrt(6)), also prime lengths. Commit fa4ac9bdf539d56d91acb3c047027165d43e77d6. All-cycle finite interpolation bound checked by Lean 4.36.0-rc2 with standard axioms only; analytic limits and prime-padding bridge. Please independently review the local interpolation and matching witness; see problems/prime-cyclic-unfair-inequality/im-results/fixed-filter-cusp-agent13.md and sims/FilterCusp13.lean.gz. Companion, not new original count. The exact K(d) in full middle interval remains open.

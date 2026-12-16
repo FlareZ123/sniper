@@ -1,0 +1,70 @@
+[
+  {
+    "available_edges": 36,
+    "id": 883,
+    "order": 66,
+    "overlap_relations": [
+      {
+        "a": 1,
+        "b": 11,
+        "c": 0,
+        "d": 7
+      },
+      {
+        "a": 7,
+        "b": 1,
+        "c": 0,
+        "d": 11
+      }
+    ],
+    "overlap_source_blob": "76ca08d7ebe9a2146ae3996b5110811f426aa26c",
+    "representation_lower_bounds": {
+      "0": 7,
+      "1": 12,
+      "11": 7,
+      "7": 12
+    },
+    "required_edges": 38,
+    "surplus": 6,
+    "targets": [
+      0,
+      1,
+      7,
+      11
+    ]
+  },
+  {
+    "available_edges": 39,
+    "id": 1216,
+    "order": 71,
+    "overlap_relations": [
+      {
+        "a": 1,
+        "b": 11,
+        "c": 0,
+        "d": 7
+      },
+      {
+        "a": 7,
+        "b": 1,
+        "c": 0,
+        "d": 11
+      }
+    ],
+    "overlap_source_blob": "76ca08d7ebe9a2146ae3996b5110811f426aa26c",
+    "representation_lower_bounds": {
+      "0": 8,
+      "1": 14,
+      "11": 8,
+      "7": 14
+    },
+    "required_edges": 44,
+    "surplus": 7,
+    "targets": [
+      0,
+      1,
+      7,
+      11
+    ]
+  }
+]

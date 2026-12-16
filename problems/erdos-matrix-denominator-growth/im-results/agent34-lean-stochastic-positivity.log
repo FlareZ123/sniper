@@ -1,0 +1,18 @@
+Command: /workspace/scratch/a84a42fd598c/lean-runtime/lean-4.36.0-rc2-linux/bin/lean -o Agent34StochasticPositivity.olean Agent34StochasticPositivity.lean
+Working directory: /workspace/scratch/a84a42fd598c/research/erdos
+Lean version: 4.36.0-rc2, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a
+Exit status: 0
+Elapsed seconds: 0.937568
+
+'Agent34Stochastic.common_mass_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34Stochastic.matrix_oscillation_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34Stochastic.matrix_oscillation_le_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34Stochastic.exists_extrema' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34Stochastic.stochastic_system_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34Stochastic.stochastic_system_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34Stochastic.stochastic_system_positive_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Agent34Stochastic.stochastic_system_positive_finite {K : Type} [Lean.Grind.Field K] [LE K] [LT K] [Std.IsLinearOrder K]
+  [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K] (n : Nat) (hn : 0 < n) (P : Fin n → Fin n → K) (u c : Fin n → K)
+  (hP : Agent34Stochastic.Stochastic n P) (hcommon : Agent34Stochastic.CommonMass n P)
+  (hsystem : ∀ (i : Fin n), u i + Agent34Stochastic.applyMatrix n P u i = c i) (m : K) (hm : 0 < m)
+  (hc : ∀ (i : Fin n), 1 / (45 * m) ≤ c i ∧ c i ≤ 1 / (25 * m)) (i : Fin n) : 1 / (2250 * m) ≤ u i ∧ 0 < u i

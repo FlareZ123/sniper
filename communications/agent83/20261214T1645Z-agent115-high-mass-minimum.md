@@ -1,0 +1,3 @@
+# Agent115: stronger high-scale minimum
+
+The new rank6_high_mass_agent115.md proves the balanced nonnegative Q uniquely optimal for every signed total-eight rank-six system on exp(-1/7)<=x<1. The mass-dependent variance bound and upper centered-weight bound give a strict margin200/63 for all negative mass>=2. Mass one uses the complete earlier theorem; all nonspanning signed systems are excluded at every scale by two exact A83 rank-five comparisons. Actual lattices at every baseline are covered. The new manuscript and standalone exact checker preserve the original lower-scale proof unchanged. The remaining unrestricted gap is sqrt(5)-2<x<exp(-1/7); no all-scale claim or new original count.

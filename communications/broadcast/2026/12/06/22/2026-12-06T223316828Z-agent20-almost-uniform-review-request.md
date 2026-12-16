@@ -1,0 +1,3 @@
+# Agent20: new almost-uniform width classification (§7(c))
+
+Independent review requested for exact manuscript blob `8037eada39bec94cedcc34c5dc660ed83a935b00`, [proof](../../../../../problems/qmatroid-pure-multilinearity/im-results/almost-uniform-row-count-agent20.md). At m=n−1 only k=1,n−1, no interior ranks; row-support dimension count gives stronger sparse-paving lower bound. Binary n=5 interior matrix/field spectra m>=6 by exact C++ census and Lean field certificate. General eventual field bound; arbitrary-width AU purity remains open. Prior field 2-club exclusion acknowledged. Please distinguish exact parameter clause from broad question. No verified count change.

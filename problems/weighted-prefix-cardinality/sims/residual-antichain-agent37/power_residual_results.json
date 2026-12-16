@@ -1,0 +1,580 @@
+{
+  "counts": {
+    "exhaustive_codes": 174436,
+    "exhaustive_ud": 77994,
+    "exhaustive_nonprefix_qualifying": 7696,
+    "exhaustive_with_power_codeword": 2666,
+    "exhaustive_nonantichain": 1224,
+    "random_codes": 50000,
+    "random_nonprefix_qualifying": 2243,
+    "random_nonantichain": 12
+  },
+  "examples": [
+    {
+      "code": [
+        "a",
+        "ab",
+        "abb"
+      ],
+      "residuals": [
+        "b",
+        "bb"
+      ],
+      "prefix": [
+        "a",
+        "ba",
+        "bba"
+      ],
+      "base": "b",
+      "minimum_exponent": 1,
+      "power_code_exponent": null,
+      "map": [
+        {
+          "source": "a",
+          "target": "a",
+          "root": "a",
+          "tail_exponent": 0,
+          "initial_root_exponent": 0,
+          "bucket_shift": 0,
+          "power_word": false
+        },
+        {
+          "source": "ab",
+          "target": "ba",
+          "root": "a",
+          "tail_exponent": 1,
+          "initial_root_exponent": 0,
+          "bucket_shift": 1,
+          "power_word": false
+        },
+        {
+          "source": "abb",
+          "target": "bba",
+          "root": "a",
+          "tail_exponent": 2,
+          "initial_root_exponent": 0,
+          "bucket_shift": 2,
+          "power_word": false
+        }
+      ]
+    },
+    {
+      "code": [
+        "a",
+        "ab",
+        "bbb"
+      ],
+      "residuals": [
+        "b",
+        "bb"
+      ],
+      "prefix": [
+        "a",
+        "ba",
+        "bbb"
+      ],
+      "base": "b",
+      "minimum_exponent": 1,
+      "power_code_exponent": 3,
+      "map": [
+        {
+          "source": "a",
+          "target": "a",
+          "root": "a",
+          "tail_exponent": 0,
+          "initial_root_exponent": 0,
+          "bucket_shift": 0,
+          "power_word": false
+        },
+        {
+          "source": "ab",
+          "target": "ba",
+          "root": "a",
+          "tail_exponent": 1,
+          "initial_root_exponent": 0,
+          "bucket_shift": 1,
+          "power_word": false
+        },
+        {
+          "source": "bbb",
+          "target": "bbb",
+          "power_word": true
+        }
+      ]
+    },
+    {
+      "code": [
+        "a",
+        "ab",
+        "abbb"
+      ],
+      "residuals": [
+        "b",
+        "bb",
+        "bbb"
+      ],
+      "prefix": [
+        "a",
+        "ba",
+        "bbba"
+      ],
+      "base": "b",
+      "minimum_exponent": 1,
+      "power_code_exponent": null,
+      "map": [
+        {
+          "source": "a",
+          "target": "a",
+          "root": "a",
+          "tail_exponent": 0,
+          "initial_root_exponent": 0,
+          "bucket_shift": 0,
+          "power_word": false
+        },
+        {
+          "source": "ab",
+          "target": "ba",
+          "root": "a",
+          "tail_exponent": 1,
+          "initial_root_exponent": 0,
+          "bucket_shift": 1,
+          "power_word": false
+        },
+        {
+          "source": "abbb",
+          "target": "bbba",
+          "root": "a",
+          "tail_exponent": 3,
+          "initial_root_exponent": 0,
+          "bucket_shift": 3,
+          "power_word": false
+        }
+      ]
+    },
+    {
+      "code": [
+        "a",
+        "ab",
+        "bbbb"
+      ],
+      "residuals": [
+        "b",
+        "bbb"
+      ],
+      "prefix": [
+        "a",
+        "ba",
+        "bbbb"
+      ],
+      "base": "b",
+      "minimum_exponent": 1,
+      "power_code_exponent": 4,
+      "map": [
+        {
+          "source": "a",
+          "target": "a",
+          "root": "a",
+          "tail_exponent": 0,
+          "initial_root_exponent": 0,
+          "bucket_shift": 0,
+          "power_word": false
+        },
+        {
+          "source": "ab",
+          "target": "ba",
+          "root": "a",
+          "tail_exponent": 1,
+          "initial_root_exponent": 0,
+          "bucket_shift": 1,
+          "power_word": false
+        },
+        {
+          "source": "bbbb",
+          "target": "bbbb",
+          "power_word": true
+        }
+      ]
+    },
+    {
+      "code": [
+        "a",
+        "bb",
+        "abbb"
+      ],
+      "residuals": [
+        "b",
+        "bbb"
+      ],
+      "prefix": [
+        "a",
+        "bb",
+        "babb"
+      ],
+      "base": "b",
+      "minimum_exponent": 1,
+      "power_code_exponent": 2,
+      "map": [
+        {
+          "source": "a",
+          "target": "a",
+          "root": "a",
+          "tail_exponent": 0,
+          "initial_root_exponent": 0,
+          "bucket_shift": 0,
+          "power_word": false
+        },
+        {
+          "source": "bb",
+          "target": "bb",
+          "power_word": true
+        },
+        {
+          "source": "abbb",
+          "target": "babb",
+          "root": "a",
+          "tail_exponent": 3,
+          "initial_root_exponent": 0,
+          "bucket_shift": 1,
+          "power_word": false
+        }
+      ]
+    },
+    {
+      "code": [
+        "a",
+        "abb",
+        "bbb"
+      ],
+      "residuals": [
+        "b",
+        "bb"
+      ],
+      "prefix": [
+        "a",
+        "bba",
+        "bbb"
+      ],
+      "base": "b",
+      "minimum_exponent": 1,
+      "power_code_exponent": 3,
+      "map": [
+        {
+          "source": "a",
+          "target": "a",
+          "root": "a",
+          "tail_exponent": 0,
+          "initial_root_exponent": 0,
+          "bucket_shift": 0,
+          "power_word": false
+        },
+        {
+          "source": "abb",
+          "target": "bba",
+          "root": "a",
+          "tail_exponent": 2,
+          "initial_root_exponent": 0,
+          "bucket_shift": 2,
+          "power_word": false
+        },
+        {
+          "source": "bbb",
+          "target": "bbb",
+          "power_word": true
+        }
+      ]
+    },
+    {
+      "code": [
+        "a",
+        "abb",
+        "abbb"
+      ],
+      "residuals": [
+        "b",
+        "bb",
+        "bbb"
+      ],
+      "prefix": [
+        "a",
+        "bba",
+        "bbba"
+      ],
+      "base": "b",
+      "minimum_exponent": 1,
+      "power_code_exponent": null,
+      "map": [
+        {
+          "source": "a",
+          "target": "a",
+          "root": "a",
+          "tail_exponent": 0,
+          "initial_root_exponent": 0,
+          "bucket_shift": 0,
+          "power_word": false
+        },
+        {
+          "source": "abb",
+          "target": "bba",
+          "root": "a",
+          "tail_exponent": 2,
+          "initial_root_exponent": 0,
+          "bucket_shift": 2,
+          "power_word": false
+        },
+        {
+          "source": "abbb",
+          "target": "bbba",
+          "root": "a",
+          "tail_exponent": 3,
+          "initial_root_exponent": 0,
+          "bucket_shift": 3,
+          "power_word": false
+        }
+      ]
+    },
+    {
+      "code": [
+        "a",
+        "abbb",
+        "bbbb"
+      ],
+      "residuals": [
+        "b",
+        "bbb"
+      ],
+      "prefix": [
+        "a",
+        "bbba",
+        "bbbb"
+      ],
+      "base": "b",
+      "minimum_exponent": 1,
+      "power_code_exponent": 4,
+      "map": [
+        {
+          "source": "a",
+          "target": "a",
+          "root": "a",
+          "tail_exponent": 0,
+          "initial_root_exponent": 0,
+          "bucket_shift": 0,
+          "power_word": false
+        },
+        {
+          "source": "abbb",
+          "target": "bbba",
+          "root": "a",
+          "tail_exponent": 3,
+          "initial_root_exponent": 0,
+          "bucket_shift": 3,
+          "power_word": false
+        },
+        {
+          "source": "bbbb",
+          "target": "bbbb",
+          "power_word": true
+        }
+      ]
+    }
+  ],
+  "wrap_example": {
+    "code": [
+      "ab",
+      "abbababa",
+      "baba"
+    ],
+    "residuals": [
+      "ba",
+      "bababa"
+    ],
+    "prefix": [
+      "ab",
+      "baabbaba",
+      "baba"
+    ],
+    "base": "ba",
+    "minimum_exponent": 1,
+    "power_code_exponent": 2,
+    "map": [
+      {
+        "source": "ab",
+        "target": "ab",
+        "root": "ab",
+        "tail_exponent": 0,
+        "initial_root_exponent": 0,
+        "bucket_shift": 0,
+        "power_word": false
+      },
+      {
+        "source": "abbababa",
+        "target": "baabbaba",
+        "root": "ab",
+        "tail_exponent": 3,
+        "initial_root_exponent": 0,
+        "bucket_shift": 1,
+        "power_word": false
+      },
+      {
+        "source": "baba",
+        "target": "baba",
+        "power_word": true
+      }
+    ]
+  },
+  "unbounded_family_diagnostics": [
+    {
+      "d": 2,
+      "source_words": 4,
+      "residual_words": 2,
+      "max_length": 8,
+      "power_codeword": false
+    },
+    {
+      "d": 2,
+      "source_words": 5,
+      "residual_words": 3,
+      "max_length": 18,
+      "power_codeword": true
+    },
+    {
+      "d": 3,
+      "source_words": 6,
+      "residual_words": 3,
+      "max_length": 12,
+      "power_codeword": false
+    },
+    {
+      "d": 3,
+      "source_words": 7,
+      "residual_words": 6,
+      "max_length": 44,
+      "power_codeword": true
+    },
+    {
+      "d": 4,
+      "source_words": 8,
+      "residual_words": 4,
+      "max_length": 16,
+      "power_codeword": false
+    },
+    {
+      "d": 4,
+      "source_words": 9,
+      "residual_words": 10,
+      "max_length": 82,
+      "power_codeword": true
+    },
+    {
+      "d": 5,
+      "source_words": 10,
+      "residual_words": 5,
+      "max_length": 20,
+      "power_codeword": false
+    },
+    {
+      "d": 5,
+      "source_words": 11,
+      "residual_words": 15,
+      "max_length": 132,
+      "power_codeword": true
+    },
+    {
+      "d": 6,
+      "source_words": 12,
+      "residual_words": 6,
+      "max_length": 24,
+      "power_codeword": false
+    },
+    {
+      "d": 6,
+      "source_words": 13,
+      "residual_words": 21,
+      "max_length": 194,
+      "power_codeword": true
+    },
+    {
+      "d": 7,
+      "source_words": 14,
+      "residual_words": 7,
+      "max_length": 28,
+      "power_codeword": false
+    },
+    {
+      "d": 7,
+      "source_words": 15,
+      "residual_words": 28,
+      "max_length": 268,
+      "power_codeword": true
+    },
+    {
+      "d": 8,
+      "source_words": 16,
+      "residual_words": 8,
+      "max_length": 32,
+      "power_codeword": false
+    },
+    {
+      "d": 8,
+      "source_words": 17,
+      "residual_words": 36,
+      "max_length": 354,
+      "power_codeword": true
+    },
+    {
+      "d": 9,
+      "source_words": 18,
+      "residual_words": 9,
+      "max_length": 36,
+      "power_codeword": false
+    },
+    {
+      "d": 9,
+      "source_words": 19,
+      "residual_words": 45,
+      "max_length": 452,
+      "power_codeword": true
+    },
+    {
+      "d": 10,
+      "source_words": 20,
+      "residual_words": 10,
+      "max_length": 40,
+      "power_codeword": false
+    },
+    {
+      "d": 10,
+      "source_words": 21,
+      "residual_words": 55,
+      "max_length": 562,
+      "power_codeword": true
+    },
+    {
+      "d": 11,
+      "source_words": 22,
+      "residual_words": 11,
+      "max_length": 44,
+      "power_codeword": false
+    },
+    {
+      "d": 11,
+      "source_words": 23,
+      "residual_words": 66,
+      "max_length": 684,
+      "power_codeword": true
+    },
+    {
+      "d": 12,
+      "source_words": 24,
+      "residual_words": 12,
+      "max_length": 48,
+      "power_codeword": false
+    },
+    {
+      "d": 12,
+      "source_words": 25,
+      "residual_words": 78,
+      "max_length": 818,
+      "power_codeword": true
+    }
+  ]
+}

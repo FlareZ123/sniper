@@ -1,0 +1,12 @@
+Exact K=9 branching certificate, Agent32, 2026-12-06
+Python 3.13.5, networkx 3.6.1, sympy 1.14.0, numpy 2.3.5
+Command: python forest_rational_flat_agent32.py 9 5 6 FIRST LAST
+PASS_ALL 9 5 6 0 90 {'orientations/fields': 46, 'initial_flats': 1367, 'flats': 1930, 'skyline_sum': 2889, 'pairs': 1012, 'unique': 1024, 'merges': 2133, 'merged_groups': 7410, 'empty': 5} maxsupport 10174 maxgroups 16 maxsky 4 maxterms 16 seconds 43.8
+PASS_ALL 9 5 6 90 180 {'orientations/fields': 73, 'initial_flats': 1695, 'empty': 11, 'flats': 2815, 'merges': 3630, 'merged_groups': 12123, 'skyline_sum': 4478, 'unique': 1580, 'pairs': 2213} maxsupport 7549 maxgroups 32 maxsky 5 maxterms 32 seconds 53.5
+PASS_ALL 9 5 6 180 270 {'orientations/fields': 71, 'initial_flats': 927, 'flats': 1979, 'skyline_sum': 3111, 'pairs': 1730, 'unique': 1246, 'merges': 3704, 'merged_groups': 8813, 'empty': 8} maxsupport 4458 maxgroups 32 maxsky 7 maxterms 32 seconds 30.0
+PASS_ALL 9 5 6 270 357 {'orientations/fields': 69, 'initial_flats': 579, 'flats': 1198, 'merges': 2459, 'merged_groups': 6149, 'skyline_sum': 1782, 'pairs': 834, 'unique': 793, 'empty': 15} maxsupport 5104 maxgroups 32 maxsky 7 maxterms 32 seconds 21.8
+python forest_transfer_diagnostic_agent32.py:
+PASS literal ideal-chain vs transfer 224 independent exact rational instances
+PASS exact minimum cap 300 rational valuation targets
+PASS minimal profile coverage 910 finite prefix vectors
+Lean 4.36.0-rc2: all 12 #print axioms lines successful, no sorry, only propext, Classical.choice, Quot.sound.

@@ -1,0 +1,26 @@
+$ python sims/check_pairs.py
+1 1 1 ordered pairs checked
+2 2 4 ordered pairs checked
+3 6 16 ordered pairs checked
+4 22 64 ordered pairs checked
+5 94 256 ordered pairs checked
+6 426 1024 ordered pairs checked
+7 1938 4096 ordered pairs checked
+8 8724 16384 ordered pairs checked
+9 38724 65536 ordered pairs checked
+
+$ g++ -O3 -std=c++17 sims/check_dominance.cpp -o /tmp/checkdom60
+$ /tmp/checkdom60 32
+See counts.txt (exact integer arithmetic).
+
+$ python sims/check_run_obstruction.py
+2 2 1 1 exact checks passed
+3 10 5 5 exact checks passed
+4 42 19 17 exact checks passed
+5 162 69 57 exact checks passed
+6 598 241 183 exact checks passed
+7 2140 832 594 exact checks passed
+8 7516 2822 1886 exact checks passed
+9 26020 9487 5964 exact checks passed
+10 89034 31567 18617 exact checks passed
+intersection generating-function recurrence checked through N=64

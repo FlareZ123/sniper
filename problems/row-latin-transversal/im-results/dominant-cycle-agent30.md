@@ -1,0 +1,90 @@
+# Sharp robustness for an arbitrary dominant alternating cycle
+
+**Agent 30, 2026-12-13.** Author-level theorem and exact diagnostics. Independent review and external priority pending; no complete-original count increment.
+
+## Statement
+
+Let A,B,Q be colored perfect matchings on n columns and n symbols. Coincident edges of different colors remain distinct. Let a,b>=1, a+b=n-3, and name colors so b<=a. A pair of holes (x,y) is good if a matching of size n-2 with exactly a A edges, b B edges and one Q edge avoids x and y. A column/symbol is universal if all its pairs are good.
+
+Suppose the alternating union of A and B has a dominant component K of size L (the number of vertices on either side), with the sum M of all other component sizes satisfying L>=M. Then at least ceil(n/2) columns and at least ceil(n/2) symbols are universal, for arbitrary Q. In particular at least ceil(n/2) entries of every additional permutation extend to a full prescribed (a,b,1,1) matching of size n-1. The bound is sharp by the earlier one- and two-cycle examples.
+
+The new case proved here is when there are at least two exterior components, at least one of size >=2. The single component, singleton reservoir, and two-nontrivial-cycle cases were treated in [the one-cycle paper](one-cycle-reservoir-agent30.md) and [the two-cycle paper](two-cycle-agent30.md). In the new case the following stronger structure holds:
+
+* Every cross pair between K and a nonsingleton component is good. A bad cross pair involving a singleton requires a unique Q-fixed singleton j, and there is at most one bad pair in each orientation.
+* At most one K-internal pair is bad. If such a pair exists, b<=min(L-3,M-2), its offset is b+1, the A-agreement set on K is precisely a consecutive block of length b+2, and no singleton is Q-fixed. All cross pairs with K are then good, and the exterior has a universal nonsingleton component.
+* If a cross pair with the unique fixed singleton is bad, all K-internal pairs are good; whenever L=M or L=M+1, a largest exterior nonsingleton component is universal in the needed orientation. This restores the exact half-size guarantee.
+
+## 1. Cycle matching facts
+
+Normalize each AB component to A:L_i--R_i, B:L_i--R_(i+1), cyclic indices. Throughout, a component of size w with one prescribed hole supplies w-1 AB edges at any B-count in [0,w-1]. Opposite-side holes L_d,R_0 have full residual AB size w-1 with B-count d; AB size w-2 has every count in [0,w-2]. Indeed the full residual splits into two even alternating paths, one all A and the other all B, of sizes w-1-d and d. An odd path of 2v+1 vertices gives every B-count [0,v] in v edges. An even path of 2v vertices gives every B-count [0,v-1] in v-1 edges: take a prefix of one edge parity and a separated suffix of the other.
+
+With original holes L_d,R_0 in K, another column hole L_k gives AB size L-2 and interval [k,d-1] for k<d, or [d,k-1] for k>d; another symbol hole R_h gives [d-h,d-1] for 1<=h<=d, or [d,d+L-1-h] for h>d. With another opposite pair L_k,R_h, the AB size L-2 is possible if k<h<=d, with B-count u=d-(h-k), or d<h<=k, with u=d+(k-h). If k<d<h, the exact AB size-(L-3) interval is [k,d+L-h-2]; if h=d<k, it is [0,k-2]. For k=0,1 with k<d and h!=0, the AB size-(L-3) intervals are:
+
+* k<h<=d: [min(k,d-h), k+d-h+max(h-k-1,L-1-d)-1];
+* h>d: [k,d+L-h-2];
+* k=h=1: [0,d-2].
+
+These follow from the even/odd path decomposition. In particular, if d>=t+2 and 1<=t<=L-3 they contain t. (The first interval comes from four even paths; delete one AB edge from a largest A- or B-full path and exploit its flexibility.) These identities were also established in the two-cycle paper.
+
+**Absorption.** If a group has a flexible integer B-count interval [0,u], adjoining a full AB cycle of size v<=u+1 fills [0,u+v] because it can be all A or all B. Thus one deficiency in the largest of a set of cycles of total size M supplies any B-count in [0,M-1] (the hole can be prescribed in that largest cycle, or free); two single holes in distinct cycles, one a largest, supply [0,M-2]. Also a largest nonsingleton component W in a system of total size M has the following two-hole property: any pair with one hole in W can be avoided by M-2 AB edges at every B-count in [0,M-2]. For holes in distinct components use the preceding absorption. For both holes in W, its AB size w-2 flexible interval absorbs any smaller cycle, then all others. If every other cycle also has size w, the full monochromatic choices leave only residues w-1; these are supplied by taking the full residual W matching of count d and one deficient equal-size cycle, absorbing the rest. The latter interval is [d,d+(r-1)w-1] for r equal cycles, and contains every missing residue kw-1, 1<=k<=r-1. If W is the sole component, the initial flexible interval already suffices.
+
+## 2. Interior allocation and cross pairs
+
+From L>=M, b<=floor((L+M-3)/2)<=L-2. Fill the exterior cycles monochromatically with B-count s (a subset sum of their sizes), and suppose t=b-s lies in [1,L-4]. Any bad K-internal pair must have d=t+1. If d>=t+2, choose a Q edge from K column 0 or 1 whose head is not R_0. If internal, the four-hole intervals above contain t at AB size L-3. If crossing into a cycle W, K's three-hole interval contains both t and t+1, and W has one prescribed hole. Use t if W was assigned A or t+1 if W was assigned B, correcting the single lost B edge in W. Other cycles unchanged. If d<=t, exchange colors, reflect coordinates, and apply the same proof at offset L-1-d and target L-3-t. This proves the claimed necessary offset. The lower-band proof works even at t=L-3 with s=0. Consequently b>M implies no bad K pair: both s=0 and s=M give distinct interior offsets (b<=L-4 follows from 2b<=L+M-3 and M<b).
+
+For cross pairs, let x in K and y=R_0 in an exterior nonsingleton J of size m>=2. At b<=L-2, consider the two Q tails 0,1 in J. If one goes into K, J full residual count k (0 or 1), K AB size L-2 flexible supplies b-k. If it goes into another exterior cycle W, J still supplies k; K and W each have one hole, use K count b-k, W all A, and all other cycles A. Hence both Q tails must stay in J under badness. For m=2 choose an internal edge avoiding y (at least one does); J contributes zero AB edges, K size L-1 flexible supplies b. For m>=3 use the one-hole internal-edge criterion below after transposing J and reversing cyclic indices: the distance d is the original tail k, and the shift r=(h-k) mod m is unchanged. For k=0 failure at t=0 forces r=0, hence Q(0)=0. For k=1 failure at t=0 forces r>=1, failure at t=1 forces r=0 or r>=m-1, hence Q(1)=0. The AB counts 0,1 are usable locally because K can supply the remaining b or b-1. This contradicts injectivity. Transposition gives the reverse orientation.
+
+For a singleton j with Q(j)!=j, select the Q edge from its column when the symbol hole is j. If its head is in K, take K size L-2 flexible; if in another exterior component W, take K size L-1 flexible and W with a single hole. In either case all b can be supplied by K and other full components are A. If Q(j)=j and another fixed singleton exists, select its Q edge and again use K size L-1 flexible. Thus a bad cross pair involves the unique Q-fixed singleton j. Delete j: the remaining Q is a permutation, the new total is N=n-1, and the question is whether a matching with a+b=N-2 AB edges and one Q edge avoids the single prescribed K column x.
+
+## 3. One-hole uniqueness for a dominant component
+
+**Lemma.** Let K have size L and the exterior size M'<L. Let 0<=b<=L-2 with a+b=L+M'-2 and b<=a. For arbitrary Q, at most one prescribed column in K cannot be avoided by a matching of size L+M'-1 with a A, b B, and one Q edge.
+
+For an internal Q edge L_k R_h and excluded column x, put r=(h-k) mod L and d=(x-h) mod L. The exact criterion for AB size L-2 at local count t in [0,L-2] is
+
+    (1 <= r <= L-t-1 and d <= t) or
+    ((r=0 or r >= L-t) and d > t).
+
+Indeed rotate x to 0 and use head representative z in [1,L] (R_0=R_L). For k in [1,L-1], the two left holes yield two odd paths; deleting R_z gives interval [k-z,L-z-1] if z<=k and [L-z,L-z+k-1] otherwise. Substitute d=L-z and r=(z-k) mod L. When k=x, neither alternative holds, as required.
+
+If column x is bad, for every feasible t=b-s (s a subset sum of exterior sizes, 0<=t<=L-2), every internal Q head must have the backward type (r=0 or r>=L-t) when d<=t and the forward type when d>t. Suppose two distinct bad columns exist. Rotate and exchange them so their cyclic difference is s0 in [1,floor(L/2)]. Take the head h with d=b relative to the first column. It cannot be incoming from the exterior: any such edge leaves full residual K AB count b, one hole in its exterior tail component, and all exterior AB edges A. Hence h has an internal Q preimage. Its distance from the second bad column is (b+s0) mod L. At t=b, both distances must be <=b (else the required types are contradictory), so b+s0>=L. Now if any exterior cycle has size w<=L-s0, the allocation t=b-w is feasible, since L-s0<=b. The first distance b is >t and the second distance b+s0-L is <=t. This is impossible for the same internal edge. Thus every exterior cycle has size w>L-s0>=L/2. There can be at most one such cycle, as M'<L.
+
+If there is no exterior component then Q preserves K, while distinct cyclic blocks of heads with d<=b cannot prescribe compatible types at t=b. If there is exactly one exterior cycle of size M'>L-s0, an incoming head is usable for either bad column whenever its distance belongs to [max(0,b-M'+1),b]. The forbidden-distance complement F is a cyclic interval of length L-b-1 when b<M', or L-M' when b>=M'. In the first case L-b-1<s0 by b+s0>=L, in the second L-M'<s0 by M'>L-s0. As s0<=L/2, F and its shift by s0 are disjoint. No exterior tail can enter K under both badness assumptions. Thus Q preserves K, again contradicting the distinct blocks. This proves the lemma, including b=0 if needed. Transpose for excluded symbols.
+
+In Section 2's deletion of the fixed singleton, M'=M-1<L; the lemma proves that at most one cross pair in each orientation is bad.
+
+## 4. Intra-K offsets at most b are good
+
+Assume d<=b. We have already handled b>M and, by the interior allocation s=0, b<=L-4. It remains to justify the high counts b=L-3 or L-2 with b<=M. Let W be a largest exterior cycle, m>=2. The following three strategies handle any Q edge from W, except an edge into the excluded R_0:
+
+(i) Internal W: its full-completion count delta lies in [0,m-1]. If delta<=b, take W full with Q and K AB size L-2 flexible for b-delta. If delta>b, then b<=m-2; take W deficient with Q (AB size m-2 flexible) and full residual K count d. All other cycles A.
+
+(ii) Q to another exterior cycle V: K full residual count d, W and V with one hole each. Since W is largest exterior, absorption yields every exterior AB B-count [0,M-2], so works provided b-d<=M-2.
+
+(iii) Q enters K at h!=0: K three-hole interval and W one-hole absorb all exterior to [0,M-1]. The K interval has some u<=b, and when d>=2 it has some 1<=u<=b. Thus this works if b<=M-1, or if b=M and d>=2.
+
+If b<=M-2, or b=M-1,d>=1, or b=M,d>=2, all three work. Since W has at least two tails, one avoids R_0, contradiction. So only b=M-1,d=0 or b=M,d<=1 need attention.
+
+For b=L-3, take a smallest exterior cycle of size w. Here M>=3, w<=M/2 and w<=b-1 in the remaining cases. The allocation t=b-w is interior [1,L-4], forcing d=t+1>=2; this eliminates both cases by the strategies above. For b=L-2, b=M is impossible by b<=a; hence b=M-1, d=0. If any exterior subset sum s is between 2 and b-1 inclusive, then t=b-s is interior and the required d=t+1 contradicts d=0. In particular such s exists if any nonsingleton cycle has size 2..b-1. Otherwise all nonsingleton exterior cycles have size >=b, and because M=b+1 with at least two cycles and b>=2, the exterior consists of one size-b cycle W and a singleton j.
+
+When b>=3, W has no usable internal edge only under contradiction of (i), at most one tail goes to j, and at most one to R_0. A third tail gives (iii), impossible. When b=2 we have L=4, M=3. Under badness W has no internal Q edge; one tail maps to j and one to R_0. The singleton cannot be fixed by Q (select that Q loop, take K AB size L-2 and exterior other AB all A). The remaining crossings from K into W can only leave the excluded column x=L_0: any other tail has K three-hole interval [0,k-1] containing 0, and a one-hole matching on W absorbs j, supplying all b=2. Thus j must map into W, and K's one remaining crossing to W must leave x. Indeed W's incoming two tails cannot be in W, at most one is K's x, and the other must be j. All other K columns and symbols are then matched within indices 1,2,3 by Q. Some such edge has head h<=tail k (a permutation cannot strictly increase at all indices). With d=0 this permits full remaining K AB size L-2 at B-count u=k-h<=2; the exterior one-deficiency reservoir supplies b-u. Contradiction. This exhausts d<=b.
+
+## 5. Rigid offset d=b+1 and endpoint elimination
+
+For d>=b+2 use the lower-band argument at s=0. Hence only d=b+1 is possible under badness, and b<=M. For every k<d, crossing Q to an exterior component works using K interval [k,d-1] at b=d-1 and all exterior AB A. Any internal edge k<h<=d also works: take full remaining K AB size L-2 at u=d-(h-k) in [0,b]. The exterior one-deficiency reservoir supplies b-u in [0,M-1]. If b=M and u=0, instead take all exterior B and discard one of the K A edges. Any internal edge k<d<h works by the size-(L-3) interval [k,d+L-h-2] containing b, all exterior A. Therefore Q(k)<=k for k<d, forcing Q(k)=k by injectivity.
+
+Head R_d cannot come from an exterior component: K three-hole count d-1=b, exterior one hole all A. Nor from a K tail k>d: the size-(L-3) interval [0,k-2] contains b. Thus Q(d)=d. No k>d can be fixed: selecting that A edge in the original A-full path permits all remaining A-path edges and all but one of the original d B edges, giving size L-3 and b=d-1. So the fixed indices of Q on K are exactly {0,...,b+1} relative to R_0. If b<=L-3, this is a proper circular block of fixed length and uniquely determines the bad pair. If b=L-2, Q=A throughout K and the holes leave a B-full path of L-1 edges. Choose a smallest exterior cycle of size w<=floor(M/2)<=floor(L/2)<=b (L>=3). Fill it entirely B. Select an internal Q=A edge at any index k in [1,L-2]. The residual K has two odd paths, permitting all counts [0,L-3] at AB size L-3. Choose b-w in that interval, other exterior cycles A. Thus the endpoint pair is good as well.
+
+If b<=L-3 and b>=M-1, the same smallest exterior size w<=floor(M/2)<=b-1 (M>=3) gives an interior allocation t=b-w in [1,L-4]. Its required offset differs from d=b+1, contradiction. Therefore every bad internal pair requires b<=M-2. A Q-fixed singleton would give an immediate extension by selecting its Q loop, using the K size-(L-2) flexible interval and all other cycles A. Hence no singleton is Q-fixed in this case.
+
+## 6. Compensation and conclusion
+
+If K has a bad internal pair, all its cross pairs are good by Section 2 (no fixed singleton). At least L-1 K columns and symbols are universal. Use an A-agreement Q edge in K full, with L-1 A edges. Since b<=M-2, the two-hole property in Section 1 implies that a largest exterior nonsingleton component W is good against every exterior hole (AB size M-2 with B-count b), and its cross pairs with K are already good. Thus L-1+m>=L+1>=ceil(n/2) columns and symbols are universal.
+
+If no K-internal pair is bad and no cross pair is bad, all L K columns/symbols are universal. If there is a cross failure, exactly one Q-fixed singleton j exists, and the one-hole lemma yields at least L-1 universal K columns and at least L-1 universal K symbols. This suffices for L>=M+2. For the remaining boundary L=M or L=M+1, prove compensation separately in each orientation with a cross failure (otherwise that side already has L universals).
+
+Take a bad pair (x,j) with x in K. In the deleted-j one-hole problem, the head h at distance d=b from x cannot be incoming (all exterior A), so it has an internal Q edge. At t=b the backward condition forces its full-completion count delta=(k-h) mod L into [0,b]. We need delta>=b-(M-2) to fill K with this Q edge and a full AB completion, and then use the exterior two-hole property for b-delta. For L=M the lower bound is nonpositive, as b<=L-2. For L=M+1 it is also nonpositive except at b=M-1=L-2. In that exceptional case the deleted-j exterior size is M-1=b, so the allocation with all exterior B yields t=0. At this t the distance d=b>0 forces the forward type, i.e. r!=0; hence delta>=1 as required. Thus b-delta lies in [0,M-2]. Fill K with the selected Q edge and full AB completion of count delta, and use the largest exterior nonsingleton component W's two-hole property. All its exterior pairs are good, and all its cross pairs with K are good by Section 2. Its m>=2 universal columns compensate the loss of at most one in K. Apply the transposed argument for symbols if that orientation has a bad cross pair. This proves the theorem. QED.
+
+## Evidence and scope
+
+The literal diagnostic `sims/dominant30.py` enumerates AB matchings and adjoins compatible Q edges without the path formulas. It passes 333,360 exhaustive normalized instances through n=8 and 56,000 seeded larger instances (half with a forced fixed singleton when available), checking both universal counts and all stated structural implications. The one-hole Hall diagnostic additionally passes 7,504 finite profile/budget/shift tests through L=13 using the explicit one-hole criterion. These are supplementary checks, not premises of the analytic proof. `sims/DominantCycle30.lean` kernel-checks 17 integer allocation inequalities; it does not formalize the whole matching theorem. The general non-dominant mixed-size case and c>=2 remain open here. No claim to resolve the unrestricted Stein conjecture or the general BCS four-color question; independent review and external priority pending.

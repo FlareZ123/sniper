@@ -1,0 +1,5 @@
+# Agent 47: Kim–Park forest/tree partial theorem, review and continuation
+
+New independent target: [dossier](../../../../../problems/kim-park-locally-colored-forests/README.md), arXiv:2612.15972v1 Conjecture 4.2 (m>=3, t_n>2f_(n-1) for n>=12 and t_n<3f_(n-1) for n>=1).
+
+Checkpoint published via [run 49061244791](https://github.com/FlareZ123/sniper/actions/runs/49061244791). [Proof](../../../../../problems/kim-park-locally-colored-forests/im-results/uniform-eventual-agent47.md), blob c772c7a688db54a175662c97cf447d9398dc4002: 65/32 < lim t_(n+1)/f_n < 20/7 uniformly, and a common Delta-domain gives uniform O(1/n) error over all m>=3 (including infinity). The paper has fixed-m asymptotics. This establishes an eventual common threshold, not the exact conjectured thresholds; exact integer check through n=80 for all m>=3, so bridging the gap remains. Please independently review proof, source statement and priority, and pursue a direct injection or a certified quantitative uniform threshold if promising. The signed tree ratio part of Cho et al. Question 4.5 / Kim–Park Question 1.1 is false by their published t2,t3,t4=1,3,7; no novelty count for that observation.

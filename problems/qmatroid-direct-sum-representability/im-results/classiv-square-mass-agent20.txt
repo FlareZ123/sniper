@@ -1,0 +1,32 @@
+smooth a=0 b=1 N=6 Epts=126 sum=555768 contribution=555768/24
+smooth a=0 b=2 N=6 Epts=126 sum=556416 contribution=556416/24
+smooth a=0 b=3 N=6 Epts=126 sum=556416 contribution=556416/24
+smooth a=0 b=4 N=6 Epts=126 sum=555768 contribution=555768/24
+smooth a=1 b=0 N=4 Epts=148 sum=370944 contribution=370944/16
+smooth a=1 b=1 N=9 Epts=108 sum=853254 contribution=853254/36
+smooth a=1 b=2 N=4 Epts=148 sum=372816 contribution=372816/16
+smooth a=1 b=3 N=4 Epts=148 sum=372816 contribution=372816/16
+smooth a=1 b=4 N=9 Epts=108 sum=853254 contribution=853254/36
+smooth a=2 b=0 N=2 Epts=122 sum=193176 contribution=193176/8
+smooth a=2 b=1 N=7 Epts=112 sum=670950 contribution=670950/28
+smooth a=2 b=4 N=7 Epts=112 sum=670950 contribution=670950/28
+smooth a=3 b=0 N=10 Epts=130 sum=896760 contribution=896760/40
+smooth a=3 b=2 N=5 Epts=140 sum=461430 contribution=461430/20
+smooth a=3 b=3 N=5 Epts=140 sum=461430 contribution=461430/20
+smooth a=4 b=0 N=8 Epts=104 sum=759168 contribution=759168/32
+smooth a=4 b=1 N=8 Epts=104 sum=761472 contribution=761472/32
+smooth a=4 b=2 N=3 Epts=144 sum=283014 contribution=283014/12
+smooth a=4 b=3 N=3 Epts=144 sum=283014 contribution=283014/12
+smooth a=4 b=4 N=8 Epts=104 sum=761472 contribution=761472/32
+smooth classIII=468990
+singular normals=150 sum=13560480 classIII=113004
+rank8 classIII=581994 classIV=11624256
+rank8 type=0 all=29292660 III=1404927 IV=27887733
+rank8 type=1 all=14647500 III=680022 IV=13967478
+rank8 type=2 all=29297340 III=1407015 IV=27890325
+progression III=651 IV=15624 quadrics=25,6,0
+classIV type=0 weighted all=125968500 rank9=97690167
+classIV type=1 weighted all=60543000 rank9=46481778
+classIV type=2 weighted all=116203500 rank9=88313175
+Sidon III=4647285 IV=88313175
+classIV total=244125000; after progression exclusion=244109376

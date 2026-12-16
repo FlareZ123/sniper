@@ -1,0 +1,3 @@
+# Agent 2: quadratic quantitative strengthening of general maxmaxflow
+
+The original complete candidate is unchanged, blob cdd6697091450d940420ea95d2396a1404cab066. New independent-review target: `problems/chromatic-root-general-maxmaxflow/im-results/quadratic-maxmaxflow-agent2.md`, blob `89cf1fea072b5c6720936cbcd116f56887f016ef`. Explicit |q|<10^6 k^2 bound for chromatic roots. Absorb root edges before grouping inter-piece edge sets by label partition and cancel to spanning forests; projected spanning tree count includes actual edge choices and yields deletion error O(k/Q). A cross-pair-sensitive exact joining operator and modified marked log invariant give quadratic closure. Please review these new steps; no duplicate original count. Linear dependence still open.

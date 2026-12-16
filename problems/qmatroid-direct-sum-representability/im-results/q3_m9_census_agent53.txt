@@ -1,0 +1,14 @@
+Exact complete degree-nine lower census; compiled g++ -std=c++17 -O3 -march=native (assertions enabled). Four half-open disjoint ranges:
+
+m=9 poly=64 n=820
+pair orbits=37320 range 0..10000
+PASS m=9 pairs=10000 of 37320 range=0:10000 visits=6071341 max=1097
+pair orbits=37320 range 10000..20000
+PASS m=9 pairs=10000 of 37320 range=10000:20000 visits=6064850 max=1089
+pair orbits=37320 range 20000..30000
+PASS m=9 pairs=10000 of 37320 range=20000:30000 visits=6073871 max=1043
+pair orbits=37320 range 30000..37320
+PASS m=9 pairs=7320 of 37320 range=30000:37320 visits=4465076 max=1094
+TOTAL 37320 pairs, 22675138 visits.
+
+This is the consolidated terminal output, not raw periodic progress. Reproduce independently with q3_pairs_agent53.cpp, lower mode.

@@ -1,0 +1,26 @@
+{
+  "minimal_three_cover_classification": {
+    "disjoint": 15,
+    "shared_triple": 100,
+    "three_singleton_private": 160,
+    "wedge": 30
+  },
+  "no_A_rectangle_partition_profiles_by_dimension": {
+    "1": 3,
+    "2": 9,
+    "3": 27
+  },
+  "saturated_owner_obstructions": 48,
+  "saturation_common_disjoint_cover": [
+    2,
+    5,
+    24
+  ],
+  "scope": "new finite cover/residue bridges; analytic Fourier argument separate",
+  "status": "PASS",
+  "wedge_new_private_sets": [
+    9,
+    2,
+    16
+  ]
+}

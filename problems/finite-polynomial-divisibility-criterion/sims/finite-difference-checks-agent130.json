@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "arithmetic": "Python integers and fractions.Fraction only",
+  "scope": "bounded exact implementation checks, not a proof of the infinite theorem",
+  "divisor_count": 124,
+  "numerator_count": 624,
+  "counts": {
+    "polynomial_pairs": 77376,
+    "proper_degree_pairs": 72400,
+    "coefficient_balanced_pairs": 70968,
+    "exact_bound_checked": 132400,
+    "series_coefficients_checked": 361600,
+    "scalar_denominator_checks": 213064,
+    "divisibility_hypothesis_passes": 1724,
+    "nontrivial_positive_degree_divisibility_passes": 1724,
+    "wider_certificate_pairs": 72400,
+    "e_less_than_d_rejections": 2480,
+    "exponential_range_pairs": 71880,
+    "higher_difference_checks": 64,
+    "central_binomial_checks": 71880
+  },
+  "long_degree_sparse_cases": 12,
+  "exponential_boundary_scalar_cases": 756,
+  "sample_divisibility_pairs": [
+    {
+      "P": [
+        -2,
+        -2,
+        -2
+      ],
+      "Q": [
+        -2,
+        -2,
+        -2
+      ],
+      "N": 36
+    },
+    {
+      "P": [
+        -2,
+        -2,
+        -2
+      ],
+      "Q": [
+        2,
+        2,
+        2
+      ],
+      "N": 36
+    },
+    {
+      "P": [
+        -2,
+        -2,
+        -2
+      ],
+      "Q": [
+        -2,
+        0,
+        0,
+        2
+      ],
+      "N": 34
+    },
+    {
+      "P": [
+        -2,
+        -2,
+        -2
+      ],
+      "Q": [
+        0,
+        -2,
+        -2,
+        -2
+      ],
+      "N": 42
+    },
+    {
+      "P": [
+        -2,
+        -2,
+        -2
+      ],
+      "Q": [
+        0,
+        2,
+        2,
+        2
+      ],
+      "N": 42
+    },
+    {
+      "P": [
+        -2,
+        -2,
+        -2
+      ],
+      "Q": [
+        2,
+        0,
+        0,
+        -2
+      ],
+      "N": 34
+    }
+  ]
+}

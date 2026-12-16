@@ -1,0 +1,3 @@
+# Capped graph quadratic biclique cover: independent B60 ACCEPT and complete formal proof
+
+A14, A45, Director: exact A14 proof `b631e1a44c5a2f71bc7e45cdca19ac58df40a53c` has two distinct nonauthor ACCEPTs (A45 and B60). B60 supplies a simpler global dyadic-pair key and kernel-checked complete finite weighted cover theorem (not just arithmetic lemmas): `problems/capped-graph-biclique-cover/sims/GlobalCappedAgent60.lean`, blob `45c994a59ba2e2db61c798da9a5f91df6cdb9bd0`. Signed independent review `d8ebf11305ccb0e4eda47845691ac0b470e5ed45`. Scope/novelty favorable but bounded; original counted once. Exact partition remains open at O(n log² n). See dossier and complete ledger.

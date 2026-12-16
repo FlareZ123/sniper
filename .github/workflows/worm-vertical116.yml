@@ -1,0 +1,144 @@
+name: Worm vertical proof (A116, A87 directional cap)
+run-name: A116 vertical ${{ inputs.target }} depth ${{ inputs.depth }}
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Rational area cap
+        required: true
+        default: "369/1000"
+      depth:
+        description: Dyadic frontier depth (0 through 5)
+        required: true
+        default: "4"
+      limit:
+        description: Maximum nodes per shard
+        required: true
+        default: "100000"
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  TARGET: ${{ inputs.target }}
+  DEPTH: ${{ inputs.depth }}
+  NODE_LIMIT: ${{ inputs.limit }}
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Verify A87 directional-width certificates
+        working-directory: problems/chord-worm-thin-limit/sims/lifted_lower98
+        run: python directional_width87.py directional370_87.json directional369_87.json
+      - name: Prepare pinned models
+        working-directory: problems/chord-worm-thin-limit/sims/lifted_lower98
+        run: |
+          mkdir -p "$RUNNER_TEMP/worm116"
+          tar -xJf vertical89-source.tar.xz -C "$RUNNER_TEMP/worm116"
+          tar -xJf checkpoint68.tar.xz -C "$RUNNER_TEMP/worm116"
+          cp anchor68.py vertical_tree68.py reflected_anchor21.py coupled_vertical116.py "$RUNNER_TEMP/worm116/"
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Exact seed tightening and partition
+        run: |
+          cd "$RUNNER_TEMP/worm116"
+          python -u coupled_vertical116.py --target "$TARGET" --depth "$DEPTH" --seed seed.json --make-seed
+          sha256sum seed.json
+      - name: Generate shard matrix
+        id: matrix
+        run: |
+          python - <<'PY'
+          import json, os
+          d=int(os.environ["DEPTH"])
+          assert 0<=d<=5
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              f.write("matrix="+json.dumps(list(range(2**d)))+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seed116
+          path: ${{ runner.temp }}/worm116/seed.json
+          retention-days: 90
+  prove:
+    needs: seed
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        shard: ${{ fromJSON(needs.seed.outputs.matrix) }}
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Verify A87 directional-width certificates
+        working-directory: problems/chord-worm-thin-limit/sims/lifted_lower98
+        run: python directional_width87.py directional370_87.json directional369_87.json
+      - name: Prepare pinned models
+        working-directory: problems/chord-worm-thin-limit/sims/lifted_lower98
+        run: |
+          mkdir -p "$RUNNER_TEMP/worm116"
+          tar -xJf vertical89-source.tar.xz -C "$RUNNER_TEMP/worm116"
+          tar -xJf checkpoint68.tar.xz -C "$RUNNER_TEMP/worm116"
+          cp anchor68.py vertical_tree68.py reflected_anchor21.py coupled_vertical116.py "$RUNNER_TEMP/worm116/"
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: seed116
+          path: ${{ runner.temp }}/worm116
+      - name: Generate and exactly replay this shard
+        run: |
+          cd "$RUNNER_TEMP/worm116"
+          python -u coupled_vertical116.py --target "$TARGET" --seed seed.json --shard "$SHARD" --limit "$NODE_LIMIT" --out certificate.jsonl | tee generation.log
+          python -u coupled_vertical116.py --target "$TARGET" --seed seed.json --shard "$SHARD" --out certificate.jsonl --verify | tee replay.log
+          python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          cert=Path("certificate.jsonl")
+          def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          Path("summary.json").write_text(json.dumps({
+              "target":os.environ["TARGET"],"shard":int(os.environ["SHARD"]),
+              "seed":sha("seed.json"),"certificate":sha(cert) if cert.exists() else None,
+              "nodes":sum(1 for _ in cert.open()) if cert.exists() else 0}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof116-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/worm116/certificate.jsonl
+            ${{ runner.temp }}/worm116/generation.log
+            ${{ runner.temp }}/worm116/replay.log
+            ${{ runner.temp }}/worm116/summary.json
+          if-no-files-found: warn
+          retention-days: 90
+  coverage:
+    needs: [seed, prove]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: proof116-*
+          path: proof
+      - name: Check that every exact shard passed
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          rows=[json.loads(p.read_text()) for p in Path("proof").glob("*/summary.json")]
+          assert sorted(r["shard"] for r in rows)==list(range(2**int(os.environ["DEPTH"])))
+          assert len({r["seed"] for r in rows})==1
+          assert all(r["target"]==os.environ["TARGET"] for r in rows)
+          print("COMPLETE VERTICAL COVERAGE",os.environ["TARGET"],len(rows),"shards",sum(r["nodes"] for r in rows),"nodes")
+          print(json.dumps(sorted(rows,key=lambda r:r["shard"]),indent=2))
+          PY

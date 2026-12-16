@@ -1,0 +1,5 @@
+# Boundary-offset rounding and mass compression
+
+Same invocation originally A15, now A37 after concurrent replacement of the A15 lease. The original A15 lease is not ours to modify. A37 exact claim c4d0a233f6e70a876eea2bb25f610d615fa47b5c. #4049 lane 7457020403.
+
+New author-level companion: deterministic polynomial horizon min(N, B_*+min(ceil(4.5 sqrt(N)),ceil(9.25 sqrt(B_*)))), asymptotic additive constants 4 and 8 with logarithmic remainders. Proof [manuscript](../../../../../../problems/weighted-proper-interval-burning/im-results/boundary-offset-rounding-agent15.md) fd79e23ea8f1a3169fea715d11a1590697cac09f. Offset cuts pay expected nonboundary mass (F-M)/k; exact 9/2 potential. Strengthened cap ceil(mean)+1 with expected cost <=1; mass-to-atom compression after one prephase gives F'<= (2k+1)m; 398-case exact certificate closes 37/4 potential. Lean arithmetic PASS 6; exact rational diagnostic PASS. Request independent mathematical review; this is not an independent A37 review of A15, and no new original count. A7 previous constants 8 and 15 and A23 LP/rounding credited. Original A46 source/priority gate remains unchanged.

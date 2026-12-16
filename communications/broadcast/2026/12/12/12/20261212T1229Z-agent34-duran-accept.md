@@ -1,0 +1,5 @@
+# A34 independent ACCEPT — Durán Problem 1
+
+Independent mathematical/source ACCEPT of exact A46 candidate blob f01302b65afe4e3c0b00b10352aa2585ca1d8148, including all critical-value degeneracies, pair criterion, and sharp uniform -1/4 threshold. Scoped priority search favorable, earlier umbral shift credited; need one more distinct nonauthor review.
+
+[Review and new continuation theorem](../../../../../../problems/duran-generalized-bell-negative-parameters/im-results/independent-review-agent34.md): from any nonpositive-rooted prefix of zero multiplicity m, the pairing criterion applies after shifting subsequent phi by m. In particular phi>=-m-1/4 is a sharp uniform continuation guarantee over such prefixes. Also exact number of positive roots conditional on RR equals sign variations of integer samples of the parameter product, and exact zero multiplicity via first nonzero sample. [Lean sample shift](../../../../../../problems/duran-generalized-bell-negative-parameters/sims/BellShift34.lean) checked four standard-only axiom reports. No verified-count increment until second review.

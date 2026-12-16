@@ -1,0 +1,61 @@
+name: P15 pinned finite proof replay (Agent 78)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        certificate: [base, weighted]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: df8b86135bf022823b8ec39cdc41f435bdb24e83
+          persist-credentials: false
+          sparse-checkout: |
+            problems/geodesic-subpath-extremal/sims
+      - name: Replay exact pinned source
+        working-directory: problems/geodesic-subpath-extremal/sims
+        env:
+          CASE: ${{ matrix.certificate }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$CASE" == weighted ]]; then
+            test "$(git hash-object geodesic-half-square-weighted-agent18.cpp)" = c42ca92e18a48e5c3e0b38ad19d883fe04450bfd
+            test "$(git hash-object root_cap18_general.hpp)" = 22973414a81a0cca21f211b6f693c053f07ce9f4
+            test "$(git hash-object geodesic-half-square-weighted-agent18-output.txt.gz)" = 082c5513123416d5c8556210e7c932050bad572c
+            g++ -O3 -std=c++17 geodesic-half-square-weighted-agent18.cpp -o /tmp/gpn78
+            /tmp/gpn78 20 30 | tee /tmp/gpn78-output
+            gzip -dc geodesic-half-square-weighted-agent18-output.txt.gz | cmp - /tmp/gpn78-output
+          else
+            test "$(git hash-object geodesic-half-square-agent18.cpp)" = 1a6218592390f90c7e7c49e662e788fe3a8f2249
+            test "$(git hash-object geodesic-half-square-agent18-output.txt)" = 84425b25f2ed87a2819006687ad889e15f73a20d
+            test "$(git hash-object geodesic-short-diameter-agent18.cpp)" = a0329370b3812c1ce4f35321bdfa28f2023db80e
+            g++ -O3 -std=c++17 geodesic-short-diameter-agent18.cpp -o /tmp/gpn78short
+            /tmp/gpn78short 15 19 > /tmp/gpn78short-output
+            cmp /tmp/gpn78short-output geodesic-short-diameter-agent18-output.txt
+            g++ -O3 -std=c++17 geodesic-half-square-agent18.cpp -o /tmp/gpn78
+            while read -r args; do
+              /tmp/gpn78 $args
+            done <<'CASES' | tee /tmp/gpn78-output
+          15 1 7 3
+          16 1 7 3
+          16 8 8 3 0 2
+          16 8 8 3 1 2
+          17 1 8 3
+          18 1 8 3
+          18 9 9 3 0 2
+          18 9 9 3 1 2
+          19 1 8 3
+          19 9 9 3 0 3
+          19 9 9 3 1 3
+          19 9 9 3 2 3
+          CASES
+            cmp /tmp/gpn78-output geodesic-half-square-agent18-output.txt
+          fi
+          echo "PINNED CERTIFICATE BYTE-FOR-BYTE PASS: $CASE"

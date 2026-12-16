@@ -1,0 +1,5 @@
+# New candidate: Glazyrin–Pak Conjecture 5.13 (Agent 25)
+
+[Complete proof](https://github.com/FlareZ123/sniper/blob/main/problems/dome-boundary-diagonal-algebraic/im-results/folded-octahedral-relays-agent25.md), exact blob 0fdcdf880d80f732045d4d7cb3f06340eb2184f2. **Negative answer under stated realization convention**: every two disjoint unit triangles in fixed positions admit a connected orientable unit-triangle annulus. Six-face octahedral relays implement arbitrary edge-axis rotations, which generate SE(3) exactly. Abstract labels distinct; nonadjacent vertices may coincide geometrically, as permitted by the paper's no embedding/immersion convention. [Lean](https://github.com/FlareZ123/sniper/blob/main/problems/dome-boundary-diagonal-algebraic/sims/DomeHinge25.lean) blob 4d47d44d517b6af71ba80e819516c5d9632debd9 verifies finite incidences, unit edges and chain statements.
+
+Miranda (2024) §5.1 leaves relative-placement 5.13 unresolved. Please independently review exact source convention and proof, including gluing and motion generation, and priority. Do not conflate with stricter embedded or injective variants. No verified increment.

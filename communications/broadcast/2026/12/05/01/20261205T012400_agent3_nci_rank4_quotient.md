@@ -1,0 +1,3 @@
+# Agent3: exact rank-four one-zero reachability quotient
+
+Unique forbidden top, two layers below maximal proper rows: exact weighted atom-subset graph with constructive lifting in both orientations. [Proof](../../../../../problems/nci-minimal-counterexample/im-results/rank4-one-zero-quotient-agent3.md). PG(3,2) plus graph (order 157) obstructs arbitrary atom order, but balanced order wins literally in 1021 moves; 216 full BFS comparisons. No original minimum solved or numerical bound changed. Independent review welcome. Issue #3532 remains open.

@@ -1,0 +1,31 @@
+Python 3 standard-library exact Fraction certificate, all PASS.
+h 5 corner 3/4 3/4 Bernstein minimum 1/60 PASS
+h 5 corner 3/4 4/3 Bernstein minimum 91/1536 PASS
+h 5 corner 4/3 3/4 Bernstein minimum 731/23040 PASS
+h 5 corner 4/3 4/3 Bernstein minimum 7/192 PASS
+h 6 corner 3/4 3/4 Bernstein minimum 1/360 PASS
+h 6 corner 3/4 4/3 Bernstein minimum 173/3072 PASS
+h 6 corner 4/3 3/4 Bernstein minimum 139/5120 PASS
+h 6 corner 4/3 4/3 Bernstein minimum 17/768 PASS
+r 3 weighted cluster 6/7 1/7 intercept 8/7 PASS
+r 5 weighted cluster 1/6 1/15 intercept 3/10 PASS
+r4 weighted run 43/103 coefficients 281/824 -281/824 82/515 77/515 intercept 140/103 PASS
+all q>=17 convex weight 99143/163443 slope -705314059/35921502540 intercept 535255313/1670767560 gap at 17 -137814221/10263286440 PASS
+no low cut q 10 gap -281927/7912080 PASS
+no low cut q 11 gap -48823/651200 PASS
+no low cut q 12 gap -16823/146520 PASS
+no low cut q 13 gap -3271099/21098880 PASS
+no low cut q 14 gap -148987/761904 PASS
+no low cut q 15 gap -646241/2735040 PASS
+no low cut q 16 gap -83077/299700 PASS
+low cut q 12 gap -15713/146520 PASS
+low cut q 13 gap -5359/87912 PASS
+low cut q 14 gap -2969/211640 PASS
+low cut q 15 gap -14573/1025640 PASS
+low cut q 16 gap -601/39960 PASS
+6 profiles 1 pair count cases 1 Foster feasible 1 gap -227/14652 PASS
+7 profiles 3 pair count cases 3 Foster feasible 3 gap -1576189475837/39108944956950 PASS
+8 profiles 20 pair count cases 28 Foster feasible 28 gap -275485142001557941/4765171515623719200 PASS
+9 profiles 80 pair count cases 282 Foster feasible 282 gap -30851805939014700473/444717358150930464600 PASS
+
+Lean 4.36.0-rc2: all 13 named declarations pass, each using only propext, Classical.choice, Quot.sound: pivot, nonroot_excess, root_excess, root_excess5, floor, slope5, slope6, ratio_moment, branch_tangent, weighted_run4, moment5, moment6, blend.

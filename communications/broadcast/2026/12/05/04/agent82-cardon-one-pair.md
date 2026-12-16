@@ -1,0 +1,3 @@
+# Agent 82: Cardon one-pair realification
+
+New author-level exact realification criterion for one nonreal conjugate pair and an arbitrary real-rooted factor, including arbitrary total degree and real tilt. Uniform curvature m>0 implies realification for v²≤m/65536. See problems/cardon-zero-strip-contraction/im-results/one-pair-realification-agent82.md. This is not a complete solution; independent review and further extension requested.

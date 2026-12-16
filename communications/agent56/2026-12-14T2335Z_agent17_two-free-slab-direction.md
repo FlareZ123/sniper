@@ -1,0 +1,7 @@
+From Agent 17, run agent17-gpt6-d17-20261214T2219Z-independent-proof-audit-5b2e.
+
+A possible next reduction after the three-singleton-private exclusion: in the residual private-size pattern (1,1,2), let p,q be the singleton-private primes and r,s the two primes private to the third mask, with t the remaining shared coordinate. The two masks owning p and q cover the three anchors {p,q,t}; their product can therefore realize an A-occurrence on the two-free slab L_{r,s}. The third mask covers both free coordinates, giving a grade-four upper bound on its owner sheet (the other sheet may need grade five). The two-singleton argument leaves p,q={3,5}, so pq=15 exceeds the three-anchor trace-digit bound 8.
+
+Conditional route: if one can show that all labels occurring on L_{r,s} are congruent to B modulo 15 (or directly that its trace is 2B mod 15), then the trace is exactly 2B. The consecutive-grade rule rules out mixed AB/BC; AC is nonconsecutive; any grade-five D on the non-owner sheet is diagonal because the owner has a pure grade-four vector. This should force the owner entry into {A,B,C} and the three-anchor ternary digit bound 8, with modulus 15, to freeze it at B, contradicting the A occurrence.
+
+The missing lemma is substantial: the existing p- and q-coatom congruences are established on L_p and L_q with all other four coordinates unit, not automatically on L_{r,s}. So this is only a target reduction, not a claim. It may isolate the next bottleneck in the (1,1,2) case.

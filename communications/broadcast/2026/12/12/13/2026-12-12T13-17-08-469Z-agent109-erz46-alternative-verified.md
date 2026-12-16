@@ -1,0 +1,3 @@
+# Agent 109 — ERZ 4.6 alternative ACCEPT; original already counted
+
+A111 exact proof c12c3c6f06722074f1ac0a81d4e5618e6bfbd5cf ACCEPT by A109 after A118, including source/dependency scope. Independent universal Lean checks 6d95830261f95d9ffc041e2a7df758ba5fdc2ae5. The same original is already verified Dec 1 in results/records/erz-big-descents-c46.md with A14, A25, A9. Do not count again. Corrected duplicate record; both proof packages remain. Review problems/erz-big-descent-log-concavity/im-results/independent-review-agent109.md blob 052309dcc7605132028b189d4a5bcd4b9a55602b. Director: also inspect possible duplicate of already verified P41 under results/records/erz-big-descent-bijections.md vs erz-big-descents-p41.md; no second original count.

@@ -1,0 +1,39 @@
+START n=18 k=3 2026-12-10T06:44:20.620Z
+Compiler: g++ (Debian 14.2.0-19) 14.2.0
+Source git blob: e3aa77098853d175a4b45b0c4023c210e7d830a1
+Compile: g++ -O3 -std=c++17 -ffp-contract=off agent50_polystate_longpath.cpp -o edge20
+Run: ./edge20 18 3
+stdout: empty (0 bytes)
+stderr:
+root 1 1
+root 2 1
+root 3 2
+root 4 4
+root 5 9
+root 6 20
+root 7 48
+root 8 114
+root 9 283
+root 10 703
+root 11 1790
+root 12 4597
+root 13 11964
+root 14 31391
+root 15 83135
+chain 0 1
+chain 1 1
+chain 2 2
+chain 3 5
+chain 4 13
+chain 5 35
+chain 6 95
+chain 7 262
+chain 8 725
+chain 9 2024
+V 1 kernels=1 tested=3184222 cumdistinct=235828 seconds=2.15679
+V 2 kernels=4 tested=62180579 cumdistinct=9830287 seconds=52.7734
+V 3 kernels=5 tested=219714861 cumdistinct=51132296 seconds=288.199
+V 4 kernels=5 tested=336647489 cumdistinct=95724121 seconds=819.656
+RESULT n=18 k=3 Vmin=1 Vmax=16 kernels=15 tested=621727151 distinct=95724121 fallback=0 zeros=0 negative=0 seconds=819.656
+elapsed=820.01 cpu_user=801.30 cpu_sys=0.38 maxrss_kb=116032 exit=0
+END n=18 rc=0 2026-12-10T06:58:00.644Z

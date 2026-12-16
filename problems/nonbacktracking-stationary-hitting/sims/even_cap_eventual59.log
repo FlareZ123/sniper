@@ -1,0 +1,4 @@
+Exact symbolic algebra (SymPy, local Python 3): low polynomial 1 positive terms 25; low polynomial 2 positive terms 32; middle threshold and class credit exact expansions PASS; bead quadratic and positive leading gap PASS; two-variable analytic boundary: 2v - (7/2)u + O((u+v)^2) PASS; all checks passed, D0 not evaluated.
+Lean 4.36.0-rc2 --error=hasSorry:
+'NBEvenCapEventual59.low_delta_le_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBEvenCapEventual59.low_weight_le_delta' depends on axioms: [propext, Classical.choice, Quot.sound]

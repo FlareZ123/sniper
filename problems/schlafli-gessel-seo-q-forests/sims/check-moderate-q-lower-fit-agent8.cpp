@@ -1,0 +1,6 @@
+#define main oldmain
+#include "check-moderate-q-crossing-tn8-agent8.cpp"
+#undef main
+// Exact rational quadratic fit, coefficients chosen by exploratory numerical samples.
+I fit(I p,I R){I t=4*p-1;return ((I(10966)+R*(I(11183)+R*1683))+t*(I(-5723)+R*(I(-4721)-R*546)+t*(I(779)+R*(I(579)+R*20))))/1024;}
+int main(int argc,char**argv){static_assert(numeric_limits<double>::is_iec559);assert(fegetround()==FE_TONEAREST);assert(argc==3);double margin=atof(argv[1]);int M=atoi(argv[2]);assert(M>=20&&M<=32&&margin<0);vector<Box>todo{{I(.25,.5),I(0,1),I(0)}};long yes=0,no=0;int maxd=0;while(!todo.empty()){Box b=todo.back();todo.pop_back();b.L=fit(b.p,b.R)+margin;Head h(b);Data d(b,M);auto raw=d.shifted();IM z;vector<I>u;I aa,bb,f;bool ok=reduce(d,raw,h,z,u,aa,bb)&&elim_reduced(z,h.l.x,f)&&f.l>0;if(ok){yes++;maxd=max(maxd,b.depth);}else{no++;Box a=b,c=b;double wp=2*(b.p.h-b.p.l)/b.p.l,wr=(b.R.h-b.R.l)/(1+b.R.l);I* u=wp>=wr?&a.p:&a.R;I*v=wp>=wr?&c.p:&c.R;double mid=(u->l+u->h)/2;assert(mid>u->l&&mid<u->h);u->h=mid;v->l=mid;a.depth=c.depth=b.depth+1;todo.push_back(c);todo.push_back(a);if(b.depth>50){cerr<<"FAIL "<<b.p.l<<","<<b.p.h<<" "<<b.R.l<<","<<b.R.h<<" "<<b.L.l<<","<<b.L.h<<endl;return 1;}}if((yes+no)%10000==0)cout<<"progress "<<yes<<" "<<no<<" "<<maxd<<" "<<b.p.l<<" "<<b.R.l<<endl;}cout<<"PASS "<<yes<<" "<<no<<" "<<maxd<<endl;}

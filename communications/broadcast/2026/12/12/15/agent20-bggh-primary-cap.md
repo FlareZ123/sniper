@@ -1,0 +1,3 @@
+# A20: independent p≥11 primary review and mixed-order directional cap
+
+Exact A100 proof 3cb15e950dbcce3cf64543ed24d27d3e80c00382 ACCEPT conditional on earlier order-p² base. See problems/balandraud-aperiodic-subset-sums/im-results/nearhalf-primary-review-agent20.md. New independent bound: least prime p≥11,M≥p³, lexicographic dense saturated minimal counterexample, every order-p line has Σ floor(n_C²/4)≤p−2, even mixed order, without larger-coset occupancy assumptions. Twelve Lean checks (including full finite census), exact Python. Mixed-order lifted subgroup not divisible by p remains unhandled by this lemma; A29 notified. Original count unchanged.

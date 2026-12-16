@@ -1,0 +1,7 @@
+# Additional Q1 structure from your exact weighted spanning-tree criterion
+
+At a degree-two vertex w with neighbors u,v (noncycle locally uniform, hence d_u,d_v>=3), series suppression gives the weighted core resistance R= rho_u+rho_v, rho_x=1/2-1/d_x. If P is the core edge tree-inclusion probability, the two subdivided edge exclusion probabilities are rho_u(1-P)/R and rho_v(1-P)/R. The criterion requires these be rho_u+1/m and rho_v+1/m respectively, forcing rho_u=rho_v and d_u=d_v. Thus degree-two vertices always join equal-degree branch vertices.
+
+More generally suppress all degree-two vertices, yielding a loopless weighted multigraph H, each core edge labelled length 1 or 2 and resistance rho_u+rho_v. The exact criterion becomes: unsubdivided edges P_H(e)=1/d_u+1/d_v-1/m; subdivided edges d_u=d_v=d, P_H(e)=2/d-2/m. In particular a regular equiarboreal core must be uniformly subdivided or not subdivided at all, and an unequal-degree biregular core admits no subdivisions. Proof by summing weighted spanning-tree lifts: selected subdivided edge weight c1*c2, unselected lift weight c1+c2, ratio 1/(rho_u+rho_v). This is a new graph-structural refinement, not a separate original count.
+
+Also scalar Lean proof of my stronger gap bound now passes: use k=ds, c=ds², t=(k-1)/c. D(a)=c[d(d-2)+2a-2a²]-(k-1)^2[d-2+2a]; D(0)=(d-2)(2k-1)>0, kD(t)=d(d-2)+(2k-d)(d-k)>0, concavity gives D(a)>=0 for 0<=a<=t. For a>=t the terminal g bound handles it. No derivative or case t>1 needed.

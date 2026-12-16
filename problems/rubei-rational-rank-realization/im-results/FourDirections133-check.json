@@ -1,0 +1,143 @@
+{
+  "source": "FourDirections133.lean",
+  "git_blob_sha1": "1dbbca907f526acd37d3b6f5c8b68e8538bb3da9",
+  "sha256": "4c96f7586d5530899efdece526dc69fc1605d1696a37f2dff4775a07fec7f76f",
+  "bytes": 6617,
+  "toolchain": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "arguments": [
+    "--trust=0",
+    "-DwarningAsError=true"
+  ],
+  "exit_code": 0,
+  "declarations": [
+    {
+      "declaration": "FourDirections133.outer_minors_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "FourDirections133.three_direction_vectors_independent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "FourDirections133.four_direction_matrices_independent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "FourDirections133.rank_one_forces_quadratic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "FourDirections133.rank_one_forces_diagonals",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "FourDirections133.witness_factor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "FourDirections133.witness_rankLE1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "FourDirections133.complete_rank_one_parameter_classification",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "FourDirections133.no_rational_square_five",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "FourDirections133.no_rational_rank_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "FourDirections133.roots_satisfy_quadratic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "FourDirections133.root_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "FourDirections133.witness_in_parameter_box",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "FourDirections133.witness_nonzero_anchor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "FourDirections133.ordered_witness_pair",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "scope": [
+    "Literal three-by-three family A+xE11+yE22+zE33+tJ, four independent rank-one directions, and three independent direction vectors.",
+    "Complete arbitrary-commutative-ring classification: all 2-minors vanish iff t*t+3*t+1=0, x=y=-t-1, and z=t+1.",
+    "Universal nonexistence of rational parameters giving rank at most one.",
+    "Explicit outer-product witnesses and nonzero anchor.",
+    "Two ordered-field witness roots and rational parameter-box bounds conditional on a supplied s with s*s=5 and 2<s<3."
+  ],
+  "not_formalized": [
+    "Existence and instantiation of sqrt(5) in Real.",
+    "Corank-one rational-density and rank-compression theorems."
+  ]
+}

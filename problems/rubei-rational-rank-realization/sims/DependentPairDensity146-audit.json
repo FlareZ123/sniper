@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "reviewer": "Agent146",
+  "workflow_run": 49333408274,
+  "workflow_url": "https://github.com/FlareZ123/sniper/actions/runs/49333408274",
+  "job": 151808525243,
+  "revision": "95e0decefaca250f32878469f766fda4f8025729",
+  "module": "problems/rubei-rational-rank-realization/sims/DependentPairDensity146.lean",
+  "module_blob": "580dab58106a1764bd41716c444d7809027fff44",
+  "dependency_blob": "85ceddce28ec7ef2d707e5770a0e4420c3fe9f01",
+  "declaration_count": 10,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "statement_check": "PASS",
+  "strict_endpoint": "Agent146DependentPair.dependent_pair_rational_zeros_with_observations",
+  "artifact_id": 16779182256,
+  "artifact_zip_sha256": "237d4fa6b4f25599ae7a8f31577f24269975d8abe297222c18f98abcfb48e445",
+  "audit_log_sha256": "d418f6a34ecef522f0edd0ac458c8558efd669778777f1ed1613f3cc61322a00",
+  "statement_log_sha256": "73e96560b9c1b2bccde549e9282094a05b88e708fe3929e35df3000b9ca47675",
+  "scope": "Rational-coordinate freezing and ten-variable dependent-pair determinant rational-zero density, plus exact algebraic observation/minor identities. Full matrix-density and dimension classification remain analytic.",
+  "superseded_failed_attempt": {
+    "run": 49332568243,
+    "reason": "Three residual reflexivity goals after simplification, repaired by rfl; no theorem or assumption changes."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "kind": "Recorded Lean workflow result",
+  "workflow_url": "https://github.com/FlareZ123/sniper/actions/runs/49329369145",
+  "workflow_run_id": 49329369145,
+  "workflow_job_id": 151793962134,
+  "lean_version": "4.36.0-rc2",
+  "diagnostic": {
+    "manifest": "manifest.json",
+    "manifest_sha256": "ee7870009f8f26bf94e2c69b90805628f40e77b35da28d39a3200f91a577ce2b",
+    "schema": 1,
+    "source": "problems/cheeger-pareto-polytope/formal/CheegerIncidenceDirector.lean",
+    "source_blob": "101fa089e90002b5182b0d5811b8b9a877e4da35",
+    "claimed_revision": "f308041f071e96db98dcfc818105bed4331e709b",
+    "status": "audited-within-allowlist",
+    "phases": {
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.917
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.716
+      },
+      "audit": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.265
+      }
+    },
+    "cases": [],
+    "outside_allowlist_count": 0,
+    "outside_allowlist": [],
+    "declarations_count": 25
+  },
+  "artifact_id": 16775897618,
+  "artifact_zip_sha256": "5a50d373fbf0a0fd7a1dd57ad304dbfb180e4717151cce18551284ab95bb488a",
+  "allowlist": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "declarations": [
+    "CheegerIncidenceDirector.p_two_cut_profile",
+    "CheegerIncidenceDirector.p_profile_complement",
+    "CheegerIncidenceDirector.p_positive_component_boundary",
+    "CheegerIncidenceDirector.p_half_cheeger",
+    "CheegerIncidenceDirector.quotient_without_hub",
+    "CheegerIncidenceDirector.quotient_with_hub",
+    "CheegerIncidenceDirector.quotient_hub_mass",
+    "CheegerIncidenceDirector.quotient_without_hub_cut",
+    "CheegerIncidenceDirector.quotient_with_hub_cut",
+    "CheegerIncidenceDirector.quotient_hub_mass_cut",
+    "CheegerIncidenceDirector.quotient_complement",
+    "CheegerIncidenceDirector.rooted_rounding_small",
+    "CheegerIncidenceDirector.rooted_rounding_large",
+    "CheegerIncidenceDirector.rooted_rounding_large_mass",
+    "CheegerIncidenceDirector.balanced_error_transfer",
+    "CheegerIncidenceDirector.balanced_hub_crossover",
+    "CheegerIncidenceDirector.half_total_implies_hub_mass",
+    "CheegerIncidenceDirector.fixed_incidence_edge_bound",
+    "CheegerIncidenceDirector.fixed_incidence_subtracted_bound",
+    "CheegerIncidenceDirector.divisor_incidence_bound",
+    "CheegerIncidenceDirector.constructed_edge_count",
+    "CheegerIncidenceDirector.atom_path_edge_count",
+    "CheegerIncidenceDirector.incidence_three_divisible",
+    "CheegerIncidenceDirector.incidence_three_coprime",
+    "CheegerIncidenceDirector.mass_ratio_scaled"
+  ],
+  "scope": "25 supporting scalar implications under the explicit hypotheses in the source; not a formalization of finite graphs, graph-to-cut identities, the universal quotient, component counting, floor-prefix telescoping, or the full real-valued Cheeger theorem."
+}

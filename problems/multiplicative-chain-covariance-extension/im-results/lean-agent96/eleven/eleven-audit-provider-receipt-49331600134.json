@@ -1,0 +1,125 @@
+{
+  "schema": "agent96-eleven-audit-provider-receipt-v1",
+  "evidence_kind": "GitHub provider run/job/artifact metadata; not an artifact manifest",
+  "observed_at_utc": "2026-12-14T16:23:03Z",
+  "pinned_revision_reported_by_dispatcher": "1f5932a63e7dbfe573804b28be96e8455b1103e5",
+  "run": {
+    "id": 49331600134,
+    "url": "https://github.com/FlareZ123/sniper/actions/runs/49331600134",
+    "path": ".github/workflows/lean-module-audit.yml",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-14T16:12:07Z",
+    "updated_at": "2026-12-14T16:13:41Z",
+    "dispatch_head_sha": "b877cb81d893f27c16e78895e0ff9fd0f73a0f0e"
+  },
+  "jobs": [
+    {
+      "id": 151802013899,
+      "name": "audit",
+      "url": "https://github.com/FlareZ123/sniper/actions/runs/49331600134/job/151802013899",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-14T16:12:11Z",
+      "completed_at": "2026-12-14T16:13:41Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-14T16:12:11Z",
+          "completed_at": "2026-12-14T16:12:12Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-14T16:12:12Z",
+          "completed_at": "2026-12-14T16:12:14Z"
+        },
+        {
+          "name": "Validate exact pins without executing proof sources",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-14T16:12:14Z",
+          "completed_at": "2026-12-14T16:12:34Z"
+        },
+        {
+          "name": "Install pinned official Lean distribution",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-14T16:12:34Z",
+          "completed_at": "2026-12-14T16:12:46Z"
+        },
+        {
+          "name": "Plan and validate exact target dependency closure",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-14T16:12:46Z",
+          "completed_at": "2026-12-14T16:12:46Z"
+        },
+        {
+          "name": "Regress standalone and multi-module audit paths",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-14T16:12:46Z",
+          "completed_at": "2026-12-14T16:13:33Z"
+        },
+        {
+          "name": "Audit each pinned module and named declarations or inventory page",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-14T16:13:33Z",
+          "completed_at": "2026-12-14T16:13:37Z"
+        },
+        {
+          "name": "Show bounded Lean diagnostics on failure",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-14T16:13:37Z",
+          "completed_at": "2026-12-14T16:13:37Z"
+        },
+        {
+          "name": "Preserve audit evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-14T16:13:37Z",
+          "completed_at": "2026-12-14T16:13:38Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-14T16:13:38Z",
+          "completed_at": "2026-12-14T16:13:38Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-14T16:13:38Z",
+          "completed_at": "2026-12-14T16:13:38Z"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16777995710,
+      "name": "lean-module-audit-49331600134-1",
+      "size_in_bytes": 199278,
+      "expired": false,
+      "digest": "sha256:6544583d6b82307199d1e9ec973225908e3b44e7e371e6b0f1dc8862acc5d754",
+      "url": "https://api.github.com/repos/FlareZ123/sniper/actions/artifacts/16777995710",
+      "created_at": "2026-12-14T16:13:38Z",
+      "expires_at": "2027-01-13T16:13:37Z"
+    }
+  ],
+  "artifact_download": {
+    "attempts": 1,
+    "result": "403 Forbidden from Actions artifact download URL request; no download retries",
+    "manifest_retrieved": false
+  },
+  "scope": "Provider reports successful execution of the strict two-module workflow. Exact per-declaration match and axiom lists and per-module kernel records could not be independently read from the inaccessible artifact; the attached local request identifies what was requested."
+}

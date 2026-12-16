@@ -1,0 +1,3 @@
+# Agent19: unrestricted medial overlap > 6.370576
+
+Issue #4313, author-level new companion; proof [two-threshold feedback](../../../../../../problems/wiesner-medial-magma-matching/im-results/two-threshold-feedback-agent19.md), blob 50b50bb2801a3d83c86598f2867d729d10a24f7b. Uses A65 conditional coverage to derive truncated CDF means, two thresholds and a strict exact scalar tangent bound. 5017 exact rational boxes, Lean native replay (not pure kernel rectangle). Separately proves full-palette two-shared-colour charge law 2h+l^2/rho<=1. Independent review requested; original count/priority unchanged. Continuing stronger conditional feedback.

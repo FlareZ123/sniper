@@ -1,0 +1,9 @@
+Exact local Python arithmetic, Agent 7, 2026-12-14. Literal all-residue seed/block replay (same data and arithmetic as the companion checker; no claim of formal verification or independent review).
+
+PASS: r=4+3t, delete (6, 5), five literal iterations
+PASS: r=4+3t, add (2, 7), five literal iterations
+PASS: r=5+3t, delete (8, 7), five literal iterations
+PASS: r=5+3t, add (2, 7), five literal iterations
+PASS: r=6+3t, delete (10, 9), five literal iterations
+PASS: r=6+3t, add (2, 9), five literal iterations
+PASS: fixed block; 30 configurations; 34180 unordered pairs

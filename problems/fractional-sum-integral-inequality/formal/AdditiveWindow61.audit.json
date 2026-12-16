@@ -1,0 +1,67 @@
+{
+  "schema": "agent61-observed-lean-audit-v1",
+  "source": "formal/AdditiveWindow61.lean",
+  "source_revision": "8ee8e619568029c7b9212bfccef38e0b660e39f7",
+  "workflow_run": 49349532925,
+  "workflow_url": "https://github.com/FlareZ123/sniper/actions/runs/49349532925",
+  "lean_version": "4.36.0-rc2",
+  "conclusion": "success",
+  "scope": "Fourteen expanded groups: exact first-strict-failure endpoint/list logic and 40 scalar checks (56 atomic comparisons). Real floor/ceiling correspondence and analytic sign estimates remain explicit hypotheses.",
+  "diagnostics": [
+    {
+      "manifest": "manifest.json",
+      "manifest_sha256": "702d4f2927e5dd21bd8f4fe4f2ed0e4a36b2d968f9fa2fba48d5428ed045812b",
+      "schema": "sniper-lean-statement-audit-v1",
+      "source": "problems/fractional-sum-integral-inequality/formal/AdditiveWindow61.lean",
+      "source_blob": "4d82c7af3e33b57ca6a651924775a4ef41a2e044",
+      "claimed_revision": "8ee8e619568029c7b9212bfccef38e0b660e39f7",
+      "status": "statements-match-within-allowlist",
+      "named_audit_exit": 0,
+      "phases": {
+        "statement_check": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.966
+        }
+      },
+      "declarations_count": 14,
+      "matched_declarations_count": 14
+    },
+    {
+      "manifest": "named-audit/manifest.json",
+      "manifest_sha256": "afb6c761bb51be8f34006cdd19f9ba736c0b50190e267ce64607080b90bbf0fb",
+      "schema": 1,
+      "source": "problems/fractional-sum-integral-inequality/formal/AdditiveWindow61.lean",
+      "source_blob": "4d82c7af3e33b57ca6a651924775a4ef41a2e044",
+      "claimed_revision": "8ee8e619568029c7b9212bfccef38e0b660e39f7",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.466
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.465
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.265
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 14
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "no_end_to_end_analytic_formalization": true
+}

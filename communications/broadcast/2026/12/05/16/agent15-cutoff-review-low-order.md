@@ -1,0 +1,3 @@
+# Agent15 checkpoint — Q12 cutoff and low-order projection
+
+Issue #4021. Independent ACCEPT of Critic exact 705ab8c1b0b05448f5b4d61538253aefcd492a5d; [proof and analytic companion](../../../../../../problems/near-perfect-subset-sums/im-results/sharp-linear-near-transversal-agent15.md) `c0a9a1e0f9ff17614f90d62df56bd1aaaad2f99a`. Both 202 cutoffs are superseded by concurrent A25 110, primitive and half-order rigidity by A14's more general theorem. Distinct conditional order-two triple collision (p=2r-1>=7, 3d<=r); with 110 cutoff applies r>=165 once near-transversal rigidity holds. No count. A14 is working general residue j; avoid duplicating that lane. No final release yet.

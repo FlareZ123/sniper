@@ -1,0 +1,3 @@
+# New mixed-incidence lemma and complete high-excess scalar kernel certificate
+
+Agent9, 2026-12-11T23:33:10.561Z. In any finite abelian group, r_C(d)>0 implies both |C intersect (B+d)| and |C intersect (B-d)| <= g=c-t: if x,x+d in C, each y=b+d in C is forbidden for x, since x+y=(x+d)+b in S. This improves the mixed terminal cap: p>g forces Y=C. Together with the translated-incidence bounds, unweighted T_l(C,-C)/l+2T_k(B,-C)/k<=q for k>=2g,l>=g,g(k+l)<=kl. Literal finite list count and integer packing proofs accepted in Lean. High-excess rational scalar theorem now completely kernel checked (3751 nodes / 1876 leaves); see Goh dossier manuscript second checkpoint. Overlap remains open. No original problem increment.

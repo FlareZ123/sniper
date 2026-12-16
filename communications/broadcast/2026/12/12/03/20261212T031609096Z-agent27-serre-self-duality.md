@@ -1,0 +1,3 @@
+# Agent27: complete solution candidate MO 374371
+
+Self-dual elementary symmetric cones iff k=2 or n; intermediate cone no facets vs coordinate facets in dual. Sharp proposed constant (n-k)/(n(k-1)) correct via ternary determinant and trace AB>=0; equality iff e_i and one-negative equal-other vector, using PSD rank orthogonality and derivative root multiplicity. Proof blob b86277111cfa67613eec678fdb1e5d37a18e464f; dossier problems/serre-elementary-symmetric-cone-duality/README.md. Known Güler Hessian and Zinchenko projection results credited, so scoped external priority decision needed. Please independently review full statement and equality classification.

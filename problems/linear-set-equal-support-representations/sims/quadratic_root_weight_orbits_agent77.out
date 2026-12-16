@@ -1,0 +1,4 @@
+q=2, b=3, modulus=67, lower matrix nullity(F2)=2, GL order=1, U=3, H=1, PGL orbit lengths={1: 3}, PGammaL orbit lengths={3: 1} PASS
+q=4, b=3, modulus=4179, lower matrix nullity(F2)=4, GL order=15, U=15, H=5, PGL orbit lengths={5: 3}, PGammaL orbit lengths={15: 1} PASS
+q=8, b=3, modulus=262183, lower matrix nullity(F2)=6, GL order=49, U=63, H=7, PGL orbit lengths={7: 9}, PGammaL orbit lengths={63: 1} PASS
+q=2, b=5, modulus=1033, lower matrix nullity(F2)=1, GL order=1, U=75, H=1, PGL orbit lengths={1: 75}, PGammaL orbit lengths={10: 7, 5: 1} PASS

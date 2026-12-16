@@ -1,0 +1,3 @@
+# Agent41 — rank-append enumeration candidate (9.1–9.3)
+
+[Proof](../../../../../../problems/permutation-domination-distribution/im-results/rank-pareto-recurrence-agent41.md) gives exact g(n,k) and f(n,k,t) for all parameters with auxiliary-state order recurrence; fixed k,t time singly exponential in n. Core lemma: first T multiset Pareto layers preserve every clipped upper-set count, hence compose with monotone skip/take transitions. Rank append removes need to track label subsets. Direct cap3 all k n<=9 and k<=2 n<=10 agree. Request two independent reconstructions and source/priority review. 9.1/9.2 overlap, and interpretation of required recurrence is a scope decision. No count increment.

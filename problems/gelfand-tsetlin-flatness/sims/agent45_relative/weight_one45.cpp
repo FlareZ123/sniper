@@ -1,0 +1,31 @@
+// Exact enumeration of multiplicity-free compressed weight-one JM sectors.
+// g++ -O3 -std=c++20 weight_one45.cpp -o weight_one45
+// Run ./weight_one45 p nmax [nmin]. All integer arithmetic.
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <limits>
+#include <map>
+#include <numeric>
+#include <unordered_map>
+#include <vector>
+using namespace std;
+using U=uint64_t; constexpr int MAX=24; int p;
+int modp(int x){int a=x%p;return a<0?a+p:a;}
+bool dependent(int a,int b){int d=abs(a-b);return d==0||d==1||d==p-1;}
+bool canonical_append(U w,int r,int n){for(int i=1;i<n;i++,w/=p){int s=w%p;if(dependent(s,r))break;if(s>r)return false;}return true;}
+struct State{U word=0;array<int8_t,MAX> b{};array<uint8_t,MAX> sh{};uint8_t len=0;};
+vector<State> nextlevel(const vector<State>& s,int n){vector<State> t;size_t estimate=0;for(auto&a:s){estimate++;for(int i=1;i<=a.len;i++)if(a.sh[i]<a.sh[i-1])estimate++;}t.reserve(estimate);for(auto&a:s)for(int i=0;i<=a.len;i++)if(i==0||a.sh[i]<a.sh[i-1]){int c=int(a.sh[i])-i,r=modp(c),b=(c-r)/p;if(!canonical_append(a.word,r,n))continue;if(n>1&&a.word%p==r&&b<=a.b[n-2])continue;State v=a;v.word=a.word*p+r;v.b[n-1]=b;v.sh[i]++;v.len=max<int>(a.len,i+1);t.push_back(v);}return t;}
+vector<int> residues(U w,int n){vector<int>s(n);for(int i=n-1;i>=0;i--){s[i]=w%p;w/=p;}return s;}
+U class_size(const vector<int>&s){if(p<=3)return 1;int n=s.size();vector<unsigned> pred(n);for(int j=0;j<n;j++)for(int i=0;i<j;i++)if(dependent(s[i],s[j]))pred[j]|=1u<<i;unsigned all=(1u<<n)-1;unordered_map<unsigned,U>memo;auto count=[&](auto&&self,unsigned mask)->U{if(mask==all)return 1;auto it=memo.find(mask);if(it!=memo.end())return it->second;U total=0;for(int j=0;j<n;j++)if(!(mask>>j&1)&&!(pred[j]&~mask))total+=self(self,mask|(1u<<j));memo.emplace(mask,total);return total;};return count(count,0);}
+using Shape=array<uint8_t,MAX>;
+struct Runs{vector<pair<int,int>> r;U M=1;Runs(const vector<int>&s){int n=s.size();for(int i=0;i<n;){int j=i+1;while(j<n&&s[j]==s[i])j++;r.emplace_back(i,j);for(int a=1;a<=j-i;a++)M*=a;i=j;}}};
+int hookweight(const State&s){int w=0;for(int i=0;i<s.len;i++)for(int j=0;j<s.sh[i];j++){int k=i+1;while(k<s.len&&s.sh[k]>j)k++;int hook=s.sh[i]-j+k-i-1;if(hook%p==0)w++;}return w;}
+// Finite abacus: use p-multiple H >= n+p. Pack all runners and move each top bead one step.
+vector<Shape> weightone_shapes(const State&s,int n){int H=((n+p+p-1)/p)*p;vector<int> counts(p);for(int i=0;i<H;i++)counts[((i<MAX?s.sh[i]:0)+H-1-i)%p]++;vector<int> packed;for(int r=0;r<p;r++)for(int k=0;k<counts[r];k++)packed.push_back(r+p*k);vector<Shape> ans;for(int r=0;r<p;r++){auto b=packed;int top=r+p*(counts[r]-1);auto it=find(b.begin(),b.end(),top);assert(it!=b.end());*it+=p;sort(b.begin(),b.end(),greater<int>());Shape q{};int sum=0;for(int i=0;i<H;i++){int a=b[i]-(H-1-i);assert(a>=0);sum+=a;if(i<MAX)q[i]=a;else assert(a==0);}assert(sum==n);ans.push_back(q);}sort(ans.begin(),ans.end(),greater<Shape>());assert(adjacent_find(ans.begin(),ans.end())==ans.end());return ans;}
+int rankmod(vector<vector<int>> a){int r=0;if(a.empty())return 0;int m=a[0].size();for(int j=0;j<m&&r<(int)a.size();j++){int k=r;while(k<(int)a.size()&&!a[k][j])k++;if(k==(int)a.size())continue;swap(a[r],a[k]);int inv=1;while(a[r][j]*inv%p!=1)inv++;for(int t=j;t<m;t++)a[r][t]=a[r][t]*inv%p;for(k=r+1;k<(int)a.size();k++){int x=a[k][j];for(int t=j;t<m;t++)a[k][t]=modp(a[k][t]-x*a[r][t]);}r++;}return r;}
+int main(int argc,char**argv){assert(argc==3||argc==4);p=atoi(argv[1]);int maxn=atoi(argv[2]),minn=argc==4?atoi(argv[3]):1;assert(p>=2&&p<=7&&maxn<MAX);for(int d=2;d<p;d++)assert(p%d);U W=1;for(int i=0;i<maxn;i++){assert(W<=numeric_limits<U>::max()/p);W*=p;}vector<State>s(1);U I0=1,I1=1;for(int n=1;n<=maxn;n++){s=nextlevel(s,n);if(n>=2){U t=I1+(n-1)*I0;I0=I1;I1=t;}if(n<minn)continue;sort(s.begin(),s.end(),[](auto&a,auto&b){return a.word!=b.word?a.word<b.word:a.b<b.b;});U full=0,allw1=0,covered=0,def=0,lower=0,groups=0,allw1g=0,coveredg=0,defg=0,extra=0,extracases=0,components_defect=0,components_groups=0,components_uncovered=0;map<pair<int,int>,U> histogram;for(size_t i=0,k;i<s.size();i=k){k=i+1;while(k<s.size()&&s[k].word==s[i].word)k++;auto w=residues(s[i].word,n);Runs R(w);U orbit=class_size(w),mult=R.M*orbit;int c=k-i;groups++;full+=mult*c;if(hookweight(s[i])!=1)continue;allw1+=mult*c;allw1g++;auto shapes=weightone_shapes(s[i],n);vector<vector<size_t>> at(p);bool mf=true;for(size_t j=i;j<k;j++){auto it=find(shapes.begin(),shapes.end(),s[j].sh);assert(it!=shapes.end());auto&v=at[it-shapes.begin()];v.push_back(j);if(v.size()>1)mf=false;}// Projective multiplicities and connected components of active Brauer-tree edges.
+int last=0,components=0;for(int j=0;j<p;j++){int next=(int)at[j].size()-last;assert(next>=0);if(next&&!last)components++;last=next;}assert(last==0&&components>0);components_defect+=mult*(components-1);if(components>1)components_groups++;if(!mf){components_uncovered+=mult*(components-1);continue;}covered+=mult*c;coveredg++;vector<vector<int>> a;int prev=0;for(int j=0;j<p;j++){int next=(int)at[j].size()-prev;assert(next==0||next==1);if(next){assert(j+1<p&&at[j+1].size()==1);vector<int> row;auto &x=s[at[j][0]],&y=s[at[j+1][0]];for(auto [l,r]:R.r){int v=0;for(int t=l;t<r;t++)v+=int(x.b[t])-int(y.b[t]);row.push_back(modp(v));}a.push_back(row);}prev=next;}assert(prev==0&&2*a.size()==(size_t)c&&!a.empty());int r=rankmod(a),m=a.size();int d=c-1-r;assert(d>=m-1);def+=mult*d;lower+=mult*(m-1);histogram[{m,r}]+=mult;if(d>0)defg++;if(r<m){extra+=mult*(m-r);extracases++;if(extracases<=10){cout<<"EXTRA p="<<p<<" n="<<n<<" word=";for(int j:w)cout<<j;cout<<" M="<<R.M<<" orbit="<<orbit<<" pairs="<<m<<" rank="<<r<<endl;}}}assert(full==I1);cout<<"DONE p="<<p<<" n="<<n<<" I="<<I1<<" points="<<s.size()<<" groups="<<groups<<" weight1="<<allw1<<" weight1groups="<<allw1g<<" covered="<<covered<<" coveredgroups="<<coveredg<<" defect="<<def<<" defectgroups="<<defg<<" structural="<<lower<<" additional="<<extra<<" extra_groups="<<extracases<<" components_defect="<<components_defect<<" components_groups="<<components_groups<<" components_uncovered="<<components_uncovered<<" histogram=";for(auto [mr,num]:histogram)cout<<mr.first<<":"<<mr.second<<":"<<num<<",";cout<<endl;}}

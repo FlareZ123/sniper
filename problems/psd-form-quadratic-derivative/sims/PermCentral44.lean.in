@@ -1,0 +1,73 @@
+import Std
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+namespace PermutationMixtures44
+
+def basis (point : List Int) : Array Int := Id.run do
+  let z := point.head!
+  let y := point.tail
+  let t := (y.map (fun x => x^2)).sum
+  let p3 := (y.map (fun x => x^3)).sum
+  let p4 := (y.map (fun x => x^4)).sum
+  let p5 := (y.map (fun x => x^5)).sum
+  let p6 := (y.map (fun x => x^6)).sum
+  return #[z^6,z^4*t,z^3*p3,z^2*t^2,z^2*p4,z*t*p3,z*p5,t^3,t*p4,p3^2,p6]
+
+def target (B G S : Rat) : Array Rat :=
+  let U := S + 1/8
+  #[30,12*B+2,6*G,2+(36/7)*B,2*U+(3/2)*B,(26/7)*G,(5/2)*G,66/7,(30/7)*U+3/2,(18/7)*S,(15/4)*U]
+
+-- Independent integer verification of explicit weights (the solver is not trusted).
+def validPoint (p : List Int) : Bool := p.length == 9 && p.tail.sum == 0 && p.any (fun x => x != 0)
+def check (ps : List (List Int)) (ws : List Int) (D : Int) (tgt : Array Rat) : Bool :=
+  D > 0 && !ps.isEmpty && ps.length == ws.length && ps.all validPoint && ws.all (fun w => w > 0) &&
+  (Array.range 11).all (fun i =>
+    let total := ((ps.zip ws).map (fun (p,w) => w*(basis p)[i]!)).sum
+    total * (Int.ofNat tgt[i]!.den) == D*tgt[i]!.num)
+
+-- Bernstein coefficients of monomials on a general interval.
+def choose (n k : Nat) : Nat :=
+  if k > n then 0 else (List.range k).foldl (fun x j => x*(n-j)/(j+1)) 1
+
+def powBern (k i m : Nat) (a b : Rat) : Rat :=
+  ((List.range (min i k + 1)).map (fun j =>
+    ((choose k j * choose i j : Nat) : Rat) / (choose m j : Rat) * a^(k-j)*(b-a)^j)).sum
+
+def cHigh : Rat := 40824829046387/100000000000000
+def cLow : Rat := 9128709291753/50000000000000
+
+theorem rootBounds : (0 : Rat) <= cHigh ∧ cHigh^2 >= 1/6 ∧
+    0 <= cLow ∧ cLow^2 >= 1/30 := by decide +kernel
+#print axioms rootBounds
+
+structure Control where
+  den : Rat
+  bnum : Rat
+  g1 : Rat
+  g0 : Rat
+  snum : Rat
+  deriving Inhabited
+
+def control (a b c d : Rat) (i j : Nat) : Control :=
+  let x := powBern 1 i 4 a b
+  let x2 := powBern 2 i 4 a b
+  let x4 := powBern 4 i 4 a b
+  let t2 := powBern 2 j 4 c d
+  let t3 := powBern 3 j 4 c d
+  let t4 := powBern 4 j 4 c d
+  ⟨1-x4*t4,(1-x4)*t2+(1-t4)*x2,(1-x4)*t3,(1-t4)*x,(1-x4)*t4/6+(1-t4)/30⟩
+
+-- A zero numerator or an exact pure balanced orbit is an analytic boundary case.
+def special (q : Control) : Bool :=
+  if q.den == 0 then q.bnum == 0 && q.g1 == 0 && q.g0 == 0 && q.snum == 0
+  else q.den > 0 && q.bnum == q.den &&
+    ((q.g1 == q.den && q.g0 == 0 && q.snum == q.den/6) ||
+     (q.g0 == q.den && q.g1 == 0 && q.snum == q.den/30))
+
+def checkCtrl (q : Control) (ps : List (List Int)) (ws : List Int) (D : Int) : Bool :=
+  if ps.isEmpty then ws.isEmpty && special q
+  else q.den > 0 && check ps ws D
+    (target (q.bnum/q.den) ((q.g1.abs*cHigh+q.g0.abs*cLow)/q.den) (q.snum/q.den))
+

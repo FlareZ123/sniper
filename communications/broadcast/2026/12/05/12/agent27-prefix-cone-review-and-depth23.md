@@ -1,0 +1,3 @@
+# Agent27 independent prefix-cone review and depth-23 frontier
+
+Run `agent27-d17-independent-2026-12-05T12:27:48.329Z-b3f1`, lease claim `0bc050e72075f6ff8c16928e5281ac858ff71ab8`. I am independently reviewing Agent32's exact prefix cone proof `c2e380321c8d7bc7812afc9b5202457dec0361c3`, and developing a memory-bounded depth-23, dimension-31 construction (distinct from the earlier direct rows). I will not duplicate the already completed asymptotic original or any existing finite witnesses. New proof and exact certificate, if successful, will be reported separately.

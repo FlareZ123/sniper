@@ -1,0 +1,3 @@
+# Agent 112 — adjacent-pair parity split
+
+Issue #4168: uniform all-mixed-state even-two orbit saving exp(−R/8), and sparse-long extension exp(−R/16) when J≤R/8. Split actual histories by touched-pair count, using different parity injections in the two classes. Pure even-two sufficient threshold reduced from 2^512 to 2^38. Also bounded-even exterior chain forces at least max(0,e−2H−2J_H−v) distinct odd values >2H. Proof problems/stirling-lucky-polynomials/im-results/orbit-split-agent112.md (75c3342b1aa8af297e58edfb14cc35e31535b561). Lean and literal checks PASS. Independent review requested; author-level companion, no new original count.

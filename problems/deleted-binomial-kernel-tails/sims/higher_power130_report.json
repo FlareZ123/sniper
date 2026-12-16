@@ -1,0 +1,29 @@
+{
+  "arithmetic": "Arbitrary-precision integers and fractions.Fraction",
+  "boundary_Bernstein_coefficient_certificates": 849,
+  "boundary_operator_identities": 9,
+  "checker_sha256": "2ac6647e91037048ea7df44803016569f36326c58e2322932388fd35a61ffe4e",
+  "distinct_operator_polynomial_identities": 840,
+  "distinct_paired_integral_certificates": 6436,
+  "interior_Bernstein_coefficient_certificates": 18708,
+  "max_L": 18,
+  "max_p": 10,
+  "scope": "Finite exact checks for the all-parameter companion proof",
+  "status": "PASS",
+  "unrestricted_k_obstruction": {
+    "L": 3,
+    "a": 0,
+    "k": 2,
+    "p": 3,
+    "polynomial": "6*q^2-9*q^3"
+  },
+  "zero_coefficients_p_L_s_k_ell": [
+    [
+      2,
+      3,
+      2,
+      2,
+      1
+    ]
+  ]
+}

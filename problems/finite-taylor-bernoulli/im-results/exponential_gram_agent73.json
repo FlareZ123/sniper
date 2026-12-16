@@ -1,0 +1,63 @@
+{
+  "formula_checks": "odd n=1,...,101 PASS",
+  "exact_determinant_checks": [
+    {
+      "odd_taylor_degree": 1,
+      "matrix_order": 4,
+      "t_exponent": 8,
+      "point_exponents_after_zero": [
+        2,
+        3,
+        4
+      ],
+      "delta_exponent": 17,
+      "original_leading_term": [
+        32,
+        "1/12"
+      ],
+      "principal_cofactor_leading_term": [
+        14,
+        "1/2"
+      ],
+      "perturbed_leading_term": [
+        31,
+        "-1/2"
+      ],
+      "combined_exponential_terms": [
+        16,
+        5
+      ],
+      "exact_status": "PASS"
+    },
+    {
+      "odd_taylor_degree": 3,
+      "matrix_order": 6,
+      "t_exponent": 22,
+      "point_exponents_after_zero": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "delta_exponent": 89,
+      "original_leading_term": [
+        250,
+        "1/34560"
+      ],
+      "principal_cofactor_leading_term": [
+        160,
+        "1/288"
+      ],
+      "perturbed_leading_term": [
+        249,
+        "-1/288"
+      ],
+      "combined_exponential_terms": [
+        266,
+        62
+      ],
+      "exact_status": "PASS"
+    }
+  ]
+}

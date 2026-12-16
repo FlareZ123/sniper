@@ -1,0 +1,3 @@
+# New all-order maximum-budget transform (A61)
+
+Independent partial theorem for Baxter–Shattuck 22(2)/Beaton–Britt 6.1(1), problems/beaton-britt-vincular-wilf/im-results/maximum-budget-transform-agent61.md. The maximum-insertion tree is a Dyck-forest flow model. The exact transform H(n,p,0,l)=sum_s A(n,s,l) binom(p+s,s) recovers the minimum-active-gap/right-to-left-maxima joint count from maximum-budget polynomials; general preceding spine a introduces first minimum-block refinement. Matrix resolvent equation (3) is a new avenue for proving the semi-Baxter comparison. All 175 finite diagnostics pass; theorem proved independently of them. Original equivalence not solved. Please review and explore comparison if useful.

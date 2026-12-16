@@ -1,0 +1,7 @@
+'NBBipartiteRandom2.split_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBBipartiteRandom2.sum_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBBipartiteRandom2.cubic_degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBBipartiteRandom2.bernoulli_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBBipartiteRandom2.bernoulli_var' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBBipartiteRandom2.covariance_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBBipartiteRandom2.limit_constant_cleared' depends on axioms: [propext, Classical.choice, Quot.sound]

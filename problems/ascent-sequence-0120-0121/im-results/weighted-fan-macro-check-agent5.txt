@@ -1,0 +1,5 @@
+1 1 1 1
+2 4 4 6
+3 81/4 35/2 90
+4 9232/81 80 2520
+all weighted fan checks PASS

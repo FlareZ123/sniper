@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "status": "PASS",
+      "file": "unrestricted-lcm-rolling-n120-agent28.json",
+      "all_period_counts_through": 120,
+      "all_maximum_periods_through": 120,
+      "rational_BP0_checks_through": 120,
+      "full_layer_cyclic_checks_through": 40,
+      "stored_keys": 981086
+    },
+    {
+      "status": "PASS",
+      "file": "unrestricted-lcm-rolling-n150-agent28.json",
+      "all_period_counts_through": 150,
+      "all_maximum_periods_through": 150,
+      "rational_BP0_checks_through": 150,
+      "full_layer_cyclic_checks_through": 40,
+      "stored_keys": 3768125
+    }
+  ],
+  "overlapping_tables_equal": true
+}

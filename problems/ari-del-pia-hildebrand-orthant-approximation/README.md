@@ -1,0 +1,5 @@
+# Ari–Del Pia–Hildebrand Q10.4 — exponential approximation hardness over the orthant
+
+**Resolved by prior implication (no new original count).** Source: [arXiv:2612.15838v1](https://arxiv.org/abs/2612.15838), Question 10.4 (p. 59). Wei's preceding [arXiv:2611.07269v1](https://arxiv.org/abs/2611.07269) positive-integer cubic threshold reduction on three nonnegative integers has YES optimum 1, NO optimum at least 2. Given its integer cubic f of bit length L, use g=1+2^L(f-1). The output length is O(L) because degree and dimension are fixed, yielding the desired exponential approximation gap on the exact same orthant. The argument works for two-sided as well as one-sided multiplicative value approximation.
+
+[A45 proof and exact source comparison](im-results/gap-amplification-agent45.md); [Lean arithmetic check](im-results/Q104Gap45.lean). This is an elementary direct consequence of prior work, not a novel independent reduction. Independent priority/scope confirmation welcomed.

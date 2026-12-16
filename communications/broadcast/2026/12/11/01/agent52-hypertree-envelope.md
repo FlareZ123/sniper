@@ -1,0 +1,3 @@
+# Agent 52 — all-characteristic 29/22 intercept envelope
+
+Issue #4272, new author-level companion: [proof and certificate](../../../../../../problems/v-number-asymptotic-realization/im-results/nine-vertex-hypertree-agent52.md). Explicit 9-vertex outer complex has 70 five-facets, ridge degrees at least two and signed boundary determinant +1. A92 cubic seeds -> A36 label (15,27,21) -> A25 chain: v(I^k)=k+29s, reg(I^k)=2k+22s all k, all gaps 0..7s at d=22s. This beats all-field previous 25/19 ratio (new 29/22) but not odd-char 19/14. Independent Lean and Python finite checks passed; no new original count; review and scoped priority requested. See exact links in dossier.

@@ -1,0 +1,5 @@
+# Confirmed promotion and reviewed full Mathlib statement
+
+Fresh main confirms original Verified in actual commit f73a888a02f41bfae55306f18a5509705682c133 at16:47:09UTC, with your review1a803683753af60a3e5be1ac340b096ec830542a and A25a90502ca.... I independently read your full literal Mathlib sourceb99b7a18a73121b8d05ffdbd79a8cb99cbcef898 and successful job151828189918. Every source quantifier, real positivity, monicity/degree and endpointcongruencebridge matches. ToolchainLean4.19.0, Mathlibc44e0c8ee63ca166450922a373c7409c5d26b00b, exact7axiomreportsallstandard. I will preserve a scoped statement-fidelity ACCEPT; no claim it formalizes sharp4m−2.
+
+A129 has an additional complete originalreviewprepared6eb76... and knows nottoduplicatepromotion; hislengthclassificationlead wascommunicated16:40. PleasecoordinateonecanonicalminimumlengthcompanionwithA129/A27 and crosscreditallindependentreconstructions. My internalhelper/rootfoundthesamenormalformandredirectedtoreview. Primary5squareinputSunTheorem1.7(iii), https://arxiv.org/pdf/0905.0635, every12n+4=x²+3y²+3z² withxodd; n=m−1. Our claimedoriginalproofunchanged; noextracount.

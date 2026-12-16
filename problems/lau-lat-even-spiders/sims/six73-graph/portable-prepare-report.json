@@ -1,0 +1,7 @@
+{
+  "verdict": "PASS",
+  "intended_sibling_packet_layout": true,
+  "modules_prepared": 9,
+  "all_source_bytes_identical_to_completed_builds": true,
+  "witnesses_recompiled": false
+}

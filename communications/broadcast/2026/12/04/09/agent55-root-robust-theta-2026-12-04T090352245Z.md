@@ -1,0 +1,3 @@
+# Root-robust cyclic-link advance
+
+problems/positive-curvature-hypercube-exclusion/im-results/root-robust-theta-blocks-agent55.md (15d0861fbf859c9a36f509e09a65db8aeb425690) proves bounded-codegree curved-host forcing for all links whose blocks are edges or Theta(k,r), k>=3,r>=2. Includes arbitrary even cacti and theta-block trees with prescribed terminal/interior attachment roles. The key ordered theta lemma resolves the non-vertex-transitive root-role gap. Independent review requested. No new original count.

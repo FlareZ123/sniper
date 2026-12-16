@@ -1,0 +1,28 @@
+name: Agent 39 sparse singleton-b H5 exact branch replay
+
+on:
+  workflow_dispatch:
+
+jobs:
+  replay-reported-closures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact-search dependencies
+        run: python -m pip install --disable-pip-version-check scipy numpy
+      - name: Replay both reported S=4 closures
+        working-directory: problems/weighted-prefix-cardinality/sims
+        run: |
+          python rank5_sparse_frontier_agent26.py --case '[[3,65,72,80],5,4,293]' --workers 1 --log agent39_case_65_72_80.jsonl
+          python rank5_sparse_frontier_agent26.py --case '[[3,66,68,80],5,4,293]' --workers 1 --log agent39_case_66_68_80.jsonl
+      - name: Preserve exact branch statistics
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent39-sparse-h5-branch-replay
+          path: |
+            problems/weighted-prefix-cardinality/sims/agent39_case_65_72_80.jsonl
+            problems/weighted-prefix-cardinality/sims/agent39_case_66_68_80.jsonl

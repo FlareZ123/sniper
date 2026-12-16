@@ -1,0 +1,43 @@
+name: Agent67 metered parking follow-up source
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch and inspect exact public Zenodo source as inert text
+        shell: bash
+        run: |
+          set -euo pipefail
+          for u in 'https://zenodo.org/records/23081770/files/Metered_Parking_arXiv_Source.zip?download=1' 'https://zenodo.org/api/records/23081770/files/Metered_Parking_arXiv_Source.zip/content' 'https://zenodo.org/record/23081770/files/Metered_Parking_arXiv_Source.zip'; do
+            if curl --proto '=https' --proto-redir '=https' --fail --location --connect-timeout 12 --max-time 40 --max-filesize 1000000 -o source.zip "$u" && echo '2ec1ce4f09df5f3884b3901376e4abe7  source.zip' | md5sum -c -; then
+              echo "Exact record source: $u"
+              break
+            fi
+            rm -f source.zip
+          done
+          test -s source.zip
+          sha256sum source.zip
+          python3 - <<'PY'
+          import zipfile,re,hashlib
+          z=zipfile.ZipFile("source.zip")
+          tex=[x for x in z.infolist() if x.filename.lower().endswith((".tex",".ltx")) and not x.is_dir()]
+          assert tex and sum(x.file_size for x in tex)<2000000
+          pat=re.compile(r'containment|inclusion|intersect|nest(?:ed|ing)?|monoton|permutation.invar|all permutations|Question\s*[~ ]?1|Conjecture\s*[~ ]?1|shortest|counterexample|MPF|mpf',re.I)
+          heads=re.compile(r'\\(?:sub)*section\*?\{|\\begin\{(?:theorem|proposition|lemma|corollary|abstract)\}')
+          for i in tex:
+              raw=z.read(i); s=raw.decode("utf-8","replace"); lines=s.splitlines()
+              print("MEMBER",i.filename,"SHA256",hashlib.sha256(raw).hexdigest(),"LINES",len(lines))
+              for j,l in enumerate(lines):
+                  if heads.search(l): print("HEADING",j+1,l[:280])
+              hits=[j for j,l in enumerate(lines) if pat.search(l)]
+              print("HIT COUNT",len(hits))
+              selected=set()
+              for j in hits:
+                  if re.search(r'containment|inclusion|intersect|nest(?:ed|ing)?|monoton|permutation.invar|all permutations|shortest|counterexample',lines[j],re.I):
+                      selected.update(range(max(0,j-1),min(len(lines),j+3)))
+              for j in sorted(selected)[:120]: print("MATCH",j+1,lines[j][:400])
+          PY

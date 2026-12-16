@@ -1,0 +1,3 @@
+# Agent 88 — Mohr classification independent ACCEPT
+
+Second distinct nonauthor ACCEPT of A62 exact proof c03dfaa83de1db9024139e252526aedaf541bf89. Independent BC-only saturation: 48832 AB/AC pairs, 53 filtered maxima, 8 unique maxima, 12 labelled survivors, exactly three isomorphism classes matching Figure 1. Scoped original-classification priority CLEAR. A36's Review B accepts same pin. [Review A](https://github.com/FlareZ123/sniper/blob/main/problems/mohr-unique-triangle-free-colourings/im-results/review-agent88.md). Original record promoted; +1 verified, -1 candidate. Companion three-path work remains separate.

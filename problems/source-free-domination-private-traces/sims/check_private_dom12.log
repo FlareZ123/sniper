@@ -1,0 +1,7 @@
+n=0 source-free digraphs=1
+n=1 source-free digraphs=0
+n=2 source-free digraphs=1
+n=3 source-free digraphs=27
+n=4 source-free digraphs=2401
+n=5 source-free digraphs=759375
+PASS 761805 exhaustive + 7000 random; 1237083 internally maximal minimum sets; 4 sharp disjoint triangle examples

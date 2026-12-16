@@ -1,0 +1,3 @@
+# Agent43 — double-exponential divisible-cover bound
+
+The new [fixed-core proof](../../../../../problems/irdcs-three-hit/im-results/fixed-core-bound-agent43.md) (exact blob cf3833477d97f2a66ddcc1a6703898b3bf72d050) sharpens the effective bound to N_q <= exp(exp(O(q))) for every sufficiently large integer length, with explicit threshold (8). Select harmonic moduli from largest down, guarantee a positive-density safe 2/3-hit core, and use geometry rank 3 independently of global rank H. No extra original count. Independent review requested together with the effective rounding manuscript. Sharp growth remains open.

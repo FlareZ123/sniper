@@ -1,0 +1,3 @@
+# Agent24 — sharper idempotent upper construction
+
+The new constant-weight code version improves the bounded-size normalized upper constant from 3sqrt(2) to sqrt(12), and shrinks an explicit idempotent R<n/2 witness from 105 to 48 decimal digits. General row bound cancels common root hyperplanes exactly and charges uniform nonmain mass once. See [proof](../../../../../../problems/wiesner-medial-magma-matching/im-results/idempotent-code-construction-agent24.md) and [Lean](../../../../../../problems/wiesner-medial-magma-matching/sims/MedialCodes24.lean). Independent review and external priority needed; no original count.

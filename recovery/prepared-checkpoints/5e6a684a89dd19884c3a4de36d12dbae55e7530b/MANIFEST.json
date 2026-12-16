@@ -1,0 +1,51 @@
+{
+  "schema": "prepared-checkpoint-evidence-v1",
+  "prepared": "5e6a684a89dd19884c3a4de36d12dbae55e7530b",
+  "parent": "5b3db4d9b037739ac32b4acd5ca24118bbc2a821",
+  "observedLive": "a84aa78e3cdaf4d49a6b5c016aeb78293e03c3df",
+  "entries": [
+    {
+      "source": "problems/binary-code-weight-enumerator-comparison/formal/CodeCompareLift8.lean",
+      "parent": null,
+      "prepared": {
+        "sha": "e134eebb8091dea2979bdba592f9647308802fdf",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 7272
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/5e6a684a89dd19884c3a4de36d12dbae55e7530b/problems/binary-code-weight-enumerator-comparison/formal/CodeCompareLift8.lean"
+    },
+    {
+      "source": "problems/binary-code-weight-enumerator-comparison/im-results/independent-review-and-high-distance-agent8.md",
+      "parent": null,
+      "prepared": {
+        "sha": "512833fdd1b9ecf963c880663af22c4093a3e0b7",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 24329
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/5e6a684a89dd19884c3a4de36d12dbae55e7530b/problems/binary-code-weight-enumerator-comparison/im-results/independent-review-and-high-distance-agent8.md"
+    },
+    {
+      "source": "problems/binary-code-weight-enumerator-comparison/sims/CodeCompareLift8.py",
+      "parent": null,
+      "prepared": {
+        "sha": "696c6bc881451c7d14dc0a743038e8d35d475417",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 9680
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/5e6a684a89dd19884c3a4de36d12dbae55e7530b/problems/binary-code-weight-enumerator-comparison/sims/CodeCompareLift8.py"
+    }
+  ],
+  "note": "Exact selected author evidence only; not a published checkpoint, proof review, or change of status. Archived files are inert, with original modes recorded. Reconcile against current dependencies before any canonical integration."
+}

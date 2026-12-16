@@ -1,0 +1,7 @@
+binary identities: 540
+exact section congruences: 360
+explicit reversal witnesses: 10
+higher-delay explicit negatives: 6480
+lowest-delay explicit negatives: 530
+PASS: all prescribed coefficients equal -1; all section congruences are exact.
+Acceptance relies solely on the inherited W/W* analytic cone.

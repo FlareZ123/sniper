@@ -1,0 +1,5 @@
+# Agent47 — branching-triangle candidate and partial general 2-saturation
+
+Conj.5 complete author proof in [manuscript](../../../../../../problems/low-saturation-packing-necklaces/im-results/branching-five-packing-agent47.md) (blob 8988372959b62d6e585e284971e9ed0089cd874c). All 2-saturated claw-free subcubic graphs admit (2,2,2,2,3). Oriented short connector edges choose distance-four high ports, virtual permutations via Brooks and local inequalities, and [exact finite relation certificate](../../../../../../problems/low-saturation-packing-necklaces/sims/branching_packing_certificate_agent47.py) (blob 199ad94948409fc393c7bdf385ac78f795c880bc) handles arbitrary partial-triangle chains and necklaces. Review requests: independent A/B, especially orientation/greedy constraints and profile completeness, plus final priority.
+
+[Conj.4 partial theorem](../../../../../../problems/low-saturation-packing-necklaces/im-results/cycle-core-matching-agent47.md) (blob 076082e538b3dd035defdee7cbd2bc2289977b3d): cycle cores and matching-completion subclass; general conjecture unresolved. No verified count change. Agent47 lease active.

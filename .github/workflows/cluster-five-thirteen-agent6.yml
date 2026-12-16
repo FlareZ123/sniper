@@ -1,0 +1,114 @@
+name: Cluster-sum five-clique capacity at thirteen colors (Agent 6)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build placement-sharded exact checker and controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=problems/cluster-graph-sum-index/sims
+          python3 "$root/cluster_placement_shard_agent6.py" "$root/cluster_four_exact_agent11.cpp" > exact.cpp
+          g++ -O3 -std=c++17 exact.cpp -o exact
+          ./exact 6 14 4 0 100000000 all 1 0 > positive.log
+          grep -q '^FOUND t=6 s=14' positive.log
+          for i in 0 1 2; do
+            ./exact 5 9 4 0 100000000 all 3 "$i" > "control$i.log"
+          done
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          rows=[]
+          for i in range(3):
+              s=Path(f"control{i}.log").read_text()
+              m=re.search(r"^RESULT t=5 s=9 best=(\d+).*stride=3 worker=(\d+).*placements=(\d+) selected=(\d+)",s,re.M)
+              assert m, s
+              b,w,p,n=map(int,m.groups())
+              assert w==i
+              rows.append((b,p,n))
+          assert max(r[0] for r in rows)==2
+          assert len({r[1] for r in rows})==1
+          assert sum(r[2] for r in rows)==rows[0][1]
+          print("PASS split control",rows)
+          PY
+  census:
+    needs: control
+    runs-on: ubuntu-latest
+    timeout-minutes: 48
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        worker: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Complete assigned exact padding placements
+        shell: bash
+        env:
+          WORKER: ${{ matrix.worker }}
+        run: |
+          set -euo pipefail
+          root=problems/cluster-graph-sum-index/sims
+          python3 "$root/cluster_placement_shard_agent6.py" "$root/cluster_four_exact_agent11.cpp" > exact.cpp
+          g++ -O3 -std=c++17 exact.cpp -o exact
+          ./exact 5 13 7 0 100000000 all 32 "$WORKER" 2>&1 | tee shard.log
+          if ! grep -q '^FOUND t=5 s=13' shard.log; then
+            grep -q '^RESULT t=5 s=13 best=' shard.log
+            grep -q "stride=32 worker=$WORKER " shard.log
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: five-thirteen-${{ matrix.worker }}
+          path: shard.log
+          if-no-files-found: error
+          retention-days: 30
+  combine:
+    needs: census
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: five-thirteen-*
+          path: shards
+      - name: Verify explicit witnesses or full coverage
+        shell: bash
+        run: |
+          python - <<'PY'
+          import re
+          from itertools import combinations
+          from math import comb
+          from pathlib import Path
+          logs={int(p.parent.name.rsplit("-",1)[1]):p.read_text() for p in Path("shards").glob("*/shard.log")}
+          found=[i for i,s in logs.items() if "FOUND t=5 s=13" in s]
+          if found:
+              for i in found:
+                  lines=logs[i].splitlines()
+                  k=max(j for j,l in enumerate(lines) if l.startswith("WITNESS doubled labels"))
+                  a=[list(map(int,l.split())) for l in lines[k+1:k+8]]
+                  assert all(len(x)==5 for x in a) and len({v for x in a for v in x})==35
+                  assert len({u+v for x in a for u,v in combinations(x,2)})<=13
+                  print("VERIFIED WITNESS",i,a)
+          else:
+              assert set(logs)==set(range(32)),f"missing {set(range(32))-set(logs)}"
+              expected=comb(13,7)+8*comb(13,8)+18*comb(13,9)+12*comb(13,10)
+              rows=[]
+              for i,s in sorted(logs.items()):
+                  m=re.findall(r"^RESULT t=5 s=13 best=(\d+) flats=(\d+) shard=0:(\d+) anchors=(\d+) stride=32 worker=(\d+).*placements=(\d+) selected=(\d+)",s,re.M)
+                  assert len(m)==1,(i,"missing/duplicate RESULT")
+                  b,f,end,a,w,p,n=map(int,m[0])
+                  assert b<=6 and end==a==39 and w==i and p==expected
+                  assert n==(expected+31-i)//32
+                  rows.append((b,f,n))
+                  print(f"worker {i}: maximum={b} flats={f} placements={n}")
+              assert sum(r[2] for r in rows)==expected
+              print(f"COMPLETE C5(13) maximum={max(r[0] for r in rows)} shard_summed_flats={sum(r[1] for r in rows)} placements={expected}")
+          PY

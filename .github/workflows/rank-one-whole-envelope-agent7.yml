@@ -1,0 +1,54 @@
+name: Agent 7 rank-one BGGH residual atom filter
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate exact A125 residual and join whole-envelope filter
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/problems/balandraud-aperiodic-subset-sums/sims"
+          mkdir -p "$RUNNER_TEMP/whole7"
+          cd "$RUNNER_TEMP/whole7"
+          for b in PairedSpan125 CrossSpan125 ActualSpan125; do tar xzf "$P/$b.tar.gz"; done
+          # CrossSpan's output omits the lower-bound column that its own input has.
+          # The archived generation of TernaryCross must therefore change its loader.
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('replay-cross.sh')
+          s=p.read_text()
+          needle=" -e 's/\"cross-\"/\"ternary-\"/' CrossSpan125.cpp"
+          assert needle in s
+          s=s.replace(needle," -e 's/int lower,n;s>>p.m>>p.M>>p.u>>lower;/int n;s>>p.m>>p.M>>p.u;/'"+needle)
+          p.write_text(s)
+          PY
+          sh replay-cross.sh
+          sh replay-actual.sh
+          echo '545773c8eb3ee020f511e15d1a2f4b6dd06b0e4be93b14472e18069f4fd74337  actual-24-63.tsv' | sha256sum -c
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror "$P/WholeEnvelope7.cpp" -o whole7
+          ./whole7 < actual-24-63.tsv > residual7.tsv 2> atom7.log
+          tail -n 40 atom7.log
+          echo 'Residual extrema:'
+          awk 'BEGIN{mm=0;mo=0} {if($1>mm) mm=$1;if($2>mo)mo=$2;n+=NF-3} END{print "rows="NR,"N="n,"max_m="mm,"max_M="mo}' residual7.tsv
+          sha256sum residual7.tsv
+          echo "A125_INPUT_GZIP_BASE64_BEGIN"
+          gzip -9c actual-24-63.tsv | base64 -w 4000
+          echo "A125_INPUT_GZIP_BASE64_END"
+          echo "A7_RESIDUAL_GZIP_BASE64_BEGIN"
+          gzip -9c residual7.tsv | base64 -w 4000
+          echo "A7_RESIDUAL_GZIP_BASE64_END"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: exact-rank-one-residuals
+          path: |
+            ${{ runner.temp }}/whole7/actual-24-63.tsv
+            ${{ runner.temp }}/whole7/residual7.tsv
+            ${{ runner.temp }}/whole7/atom7.log
+          retention-days: 7

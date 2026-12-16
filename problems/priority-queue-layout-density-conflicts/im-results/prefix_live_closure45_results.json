@@ -1,0 +1,165 @@
+{
+  "expired_star_family": [
+    {
+      "B_boundary_models": 5,
+      "all_two_list_future_chain_width": 0,
+      "expiry_classes": 3,
+      "future_chain_state_bound": 2,
+      "future_chain_width": 1,
+      "m": 1,
+      "mask_peak": 13,
+      "nonempty_mask_words": 93,
+      "raw_chain_width": 4,
+      "raw_histories_enumerated": 2,
+      "singleton_peak": 8,
+      "singleton_words": 22,
+      "vertices": 8
+    },
+    {
+      "B_boundary_models": 9,
+      "all_two_list_future_chain_width": 0,
+      "expiry_classes": 4,
+      "future_chain_state_bound": 2,
+      "future_chain_width": 1,
+      "m": 2,
+      "mask_peak": 21,
+      "nonempty_mask_words": 429,
+      "raw_chain_width": 6,
+      "raw_histories_enumerated": 4,
+      "singleton_peak": 16,
+      "singleton_words": 62,
+      "vertices": 10
+    },
+    {
+      "B_boundary_models": 17,
+      "all_two_list_future_chain_width": 0,
+      "expiry_classes": 5,
+      "future_chain_state_bound": 2,
+      "future_chain_width": 1,
+      "m": 3,
+      "mask_peak": 29,
+      "nonempty_mask_words": 2037,
+      "raw_chain_width": 8,
+      "raw_histories_enumerated": 8,
+      "singleton_peak": 24,
+      "singleton_words": 178,
+      "vertices": 12
+    },
+    {
+      "B_boundary_models": 33,
+      "all_two_list_future_chain_width": 0,
+      "expiry_classes": 6,
+      "future_chain_state_bound": 2,
+      "future_chain_width": 1,
+      "m": 4,
+      "mask_peak": 37,
+      "nonempty_mask_words": 9861,
+      "raw_chain_width": 10,
+      "raw_histories_enumerated": 16,
+      "singleton_peak": 32,
+      "singleton_words": 518,
+      "vertices": 14
+    },
+    {
+      "B_boundary_models": 513,
+      "all_two_list_future_chain_width": 0,
+      "expiry_classes": 10,
+      "future_chain_state_bound": 2,
+      "future_chain_width": 1,
+      "m": 8,
+      "mask_peak": 69,
+      "nonempty_mask_words": 5898741,
+      "raw_chain_width": 18,
+      "raw_histories_enumerated": 256,
+      "singleton_peak": 64,
+      "singleton_words": 39878,
+      "vertices": 22
+    },
+    {
+      "B_boundary_models": 131073,
+      "all_two_list_future_chain_width": 0,
+      "expiry_classes": 18,
+      "future_chain_state_bound": 2,
+      "future_chain_width": 1,
+      "m": 16,
+      "mask_peak": 133,
+      "nonempty_mask_words": 2289076639701,
+      "raw_chain_width": 34,
+      "raw_histories_enumerated": null,
+      "singleton_peak": 128,
+      "singleton_words": 258411398,
+      "vertices": 38
+    },
+    {
+      "B_boundary_models": 33554433,
+      "all_two_list_future_chain_width": 0,
+      "expiry_classes": 26,
+      "future_chain_state_bound": 2,
+      "future_chain_width": 1,
+      "m": 24,
+      "mask_peak": 197,
+      "nonempty_mask_words": 894071366208078261,
+      "raw_chain_width": 50,
+      "raw_histories_enumerated": null,
+      "singleton_peak": 192,
+      "singleton_words": 1694610773318,
+      "vertices": 54
+    }
+  ],
+  "literal_nonempty_words": 138852,
+  "one_way_SCC_fixture": {
+    "B_expiries": [
+      2,
+      5
+    ],
+    "B_heights": [
+      1,
+      5
+    ],
+    "B_lists": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "P_heights": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "accepted": [
+      false,
+      true
+    ],
+    "global_top_two": [
+      4,
+      2,
+      3,
+      0
+    ],
+    "median_spanning_SCC_classes": 0,
+    "prefixes": [
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        2,
+        0,
+        2
+      ]
+    ],
+    "suffix_color": 2
+  },
+  "random_instances": 180,
+  "satisfiable_B_instances": 122,
+  "scope": "Exact distinct projected-word counts; P--P edges checked separately. The general theorem and unbounded-family formulas are analytic.",
+  "seed": 4540402,
+  "status": "PASS"
+}

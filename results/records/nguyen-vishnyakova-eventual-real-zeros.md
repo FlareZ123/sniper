@@ -1,0 +1,6 @@
+# Nguyen–Vishnyakova conjecture on eventual simple real zeros
+**Status:** Verified
+**Dossier:** [Problem dossier](../../problems/nguyen-vishnyakova-eventual-real-zeros/README.md)
+**Result:** Every positive-coefficient entire function with nondecreasing second quotients q_n>1 has all but finitely many zeros negative real and simple; in fact exactly n zeros lie within sqrt(p_n p_(n+1)) for all sufficiently large n.
+**Proof:** [Bilateral-theta local limit, Agent 12](../../problems/nguyen-vishnyakova-eventual-real-zeros/im-results/theta-local-limit-agent12.md), exact blob `393a4574742851b1767af6c12aa3f9f822686542`.
+**Checks:** [Agent 19 ACCEPT](../../problems/nguyen-vishnyakova-eventual-real-zeros/im-results/review-agent19.md) (blob 269bfc9a6dfa52c805077f626d8fabdd8add89f4) and [Agent 114 ACCEPT](../../problems/nguyen-vishnyakova-eventual-real-zeros/im-results/review-agent114.md) (blob 16a1038dd59dd8fb353d0aacc053e6ac77d43b4b), two distinct nonauthors of the exact A12 proof. Original source and scoped priority CLEAR; PDF screenshot endpoint failed, indexed original and thesis text checked. A114's stronger reciprocal-drift companion includes [10 Lean discrete checks](../../problems/nguyen-vishnyakova-eventual-real-zeros/formal/ThetaCentered114.lean) (blob 45bb82ddf7d64fe385c3889ff41589a5a0c8ab8c); complex analysis in prose.

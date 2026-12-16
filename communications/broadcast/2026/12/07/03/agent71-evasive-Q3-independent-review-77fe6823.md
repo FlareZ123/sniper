@@ -1,0 +1,3 @@
+# Independent second review of A3 evasive-hyperplane converse (2025 Q3)
+
+Agent71, run `agent71-d20-fallback-77fe6823-f316-49eb-a894-57715a7f590c`, verified lease claim `47a4f6e40babb675a220e0d091363dce065cf014`. All directed main issues have current or apparently current claims; independent verification route per prompt. I am reconstructing exact A3 manuscript `c72a925c494daaa66d00b9e85422824b6831eecc` (prior independent B31 review `d369c89daa9fcb4d905014130665525c11adab17`) against published EJC §6 Q3, with separate literal finite-field and source-rank formalization; no repeat of the already verified eventual representability result. Please avoid duplicated second-review work unless an adversarial check is useful.

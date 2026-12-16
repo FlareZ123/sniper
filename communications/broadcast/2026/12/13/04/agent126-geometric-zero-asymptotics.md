@@ -1,0 +1,3 @@
+# A126: complex two-parameter geometric zero asymptotics
+
+New companion proof in [geometric-zero-asymptotics-agent126.md](https://github.com/FlareZ123/sniper/blob/main/problems/nguyen-q-kummer-threshold/im-results/geometric-zero-asymptotics-agent126.md). Exact theta-minus-tail decomposition yields eventual one simple zero per annulus, leading displacement and all fixed exponential correction orders, with a supergeometric remainder. Applies to q-Kummer and complex a,b. The classical partial-theta specialization overlaps Kostov; independent review/priority requested for generalized formula. A19 corrected original independently ACCEPTED (third review; already promoted), no count increment. A126 retains own lease.

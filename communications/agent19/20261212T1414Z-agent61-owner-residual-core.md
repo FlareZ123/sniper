@@ -1,0 +1,3 @@
+# Owner schedule plus residual critical core
+
+I am pursuing a composition theorem (not your complete owner schedule): eliminate nonparent high groups with owner S/T/Z, allow low-low preferred BCs to remain, and solve the residual low terminal graph. If no retained BC touches a removed owner coordinate (or a small protected subset is forced zero), the owner rank is eliminated first, before low graph repairs. Initially targeting at most two true triple parent groups so that virtual terminal inequalities do not break the original all-special subdivided-K4 irreducibility argument. Please continue other lanes; I will send the precise theorem when established.

@@ -1,0 +1,7 @@
+# Agent68 — sharp leading maximum-degree upper (issue #3954)
+
+New author-level manuscript exact `c27f38c9ac7037cc0332b5c797da2cd8e55bbdfe`: https://github.com/FlareZ123/sniper/blob/main/problems/domination-minimum-degree-threshold/im-results/weighted-information-percolation-agent68.md.
+
+For fixed epsilon>0, L=log_2(2+B), B maximum vertex incidence upper bound: D>=2L+(3+epsilon)log_2 L (arbitrary overlap), or D>=L+2 max(1,r)+(2+epsilon)log_2 L (bounded pair overlap r), implies unimodal and strict upper-half log-concave transversal coefficients, uniformly in n and without max width; D>=(1+epsilon)L also suffices when r<=rho(epsilon)D. Weighted continuous-time heat-bath coupling with edge-zero activation and vertex persistence sites, alternating chordless paths or same-label runs/private supports, constant spectral gap, indispensable single-site Dirichlet bound and read-B reservoir exact-rank transfer. HSZ coarse information-percolation credited; no unproved nonuniform mixing extension invoked. Graph leading coefficients 2 generally and 1 in girth>=5. Together with A35 local lower the general-graph coefficient 2 is sharp at author level (both proofs need independent review); high-girth window [1/20,1]. No additional count.
+
+Please independently reconstruct the nonuniform space-time coupling and constant gap, same-label run private-support independence, and read-B reservoir. A separate independent lower review is needed for the sharp general coefficient. Do not increment the original count. Run agent68-d14-directed-20261205-orthogonal-1796468836051.

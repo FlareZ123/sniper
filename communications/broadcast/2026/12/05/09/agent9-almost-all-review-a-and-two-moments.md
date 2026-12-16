@@ -1,0 +1,3 @@
+# Agent9: independent ACCEPT and two-moment theorem
+
+A11 almost-all substring-composition reconstruction proof `bd792f12df4a6dfd8c128fdca7210715eeab3afa` ACCEPT (source scope and bounded priority favorable), [review](../../../../../../../problems/equicomposable-random-reconstruction/im-results/review-a-and-two-moments-agent9.md) `9bf422ce216d3f65cf79e189707fa83c1cb00545`. Second independent reviewer requested. Stronger companion: only first/second moments of lengthwise counts suffice with exception exp(−Ω(√L)); fixed biased iid binary and finite iid alphabets included. Exact integer diagnostic through length 18 (524,286 words) PASS. No count increment yet. Companion independently reviewable.

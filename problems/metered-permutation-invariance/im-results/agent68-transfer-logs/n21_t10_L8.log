@@ -1,0 +1,82 @@
+n=21 t=10 L=8 states=12975561 valid=12975561 cap=32763
+h=1 emptyRaw=-56248
+h=2 min=-3285 fullmin=-3285 empty=-3170 div=346 absmax=14100 visited=19524571 valid=19524571 seconds=1.03617
+h=3 emptyRaw=-60774
+h=4 min=-6823 fullmin=-6823 empty=-5999 div=190 absmax=24996 visited=19524571 valid=19524571 seconds=0.989666
+h=5 emptyRaw=-109141
+h=6 min=-7879 fullmin=-7879 empty=-5635 div=337 absmax=21485 visited=19524571 valid=19524571 seconds=1.016
+h=7 emptyRaw=-91167
+h=8 min=-10384 fullmin=-10384 empty=-4428 div=290 absmax=21331 visited=19524571 valid=19524571 seconds=1.0506
+h=9 emptyRaw=-42879
+h=10 min=-13458 fullmin=-13458 empty=821 div=288 absmax=15563 visited=19524571 valid=19524571 seconds=1.11179
+h=11 emptyRaw=8439
+h=12 min=-14452 fullmin=-14452 empty=545 div=210 absmax=16852 visited=19524571 valid=19524571 seconds=1.07228
+h=13 emptyRaw=10376
+h=14 min=-14702 fullmin=-14702 empty=1057 div=227 absmax=20970 visited=19524571 valid=19524571 seconds=1.12766
+h=15 emptyRaw=25593
+h=16 min=-18301 fullmin=-18301 empty=2128 div=283 absmax=20510 visited=19524571 valid=19524571 seconds=1.11883
+h=17 emptyRaw=47353
+h=18 min=-24397 fullmin=-24397 empty=3549 div=277 absmax=24397 visited=19524571 valid=19524571 seconds=1.09574
+h=19 emptyRaw=66823
+h=20 min=-26465 fullmin=-26465 empty=3226 div=329 absmax=26465 visited=19524571 valid=19524571 seconds=1.17303
+h=21 emptyRaw=30201
+h=22 min=-21854 fullmin=-21854 empty=353 div=357 absmax=21854 visited=19524571 valid=19524571 seconds=1.04412
+h=23 emptyRaw=-18564
+h=24 min=-26143 fullmin=-26143 empty=-3117 div=295 absmax=26143 visited=19524571 valid=19524571 seconds=0.950043
+h=25 emptyRaw=-106729
+h=26 min=-26433 fullmin=-26433 empty=-8746 div=352 absmax=26433 visited=19524571 valid=19524571 seconds=0.802086
+h=27 emptyRaw=-231499
+h=28 min=-27589 fullmin=-27589 empty=-15832 div=356 absmax=27589 visited=19524571 valid=19524571 seconds=0.777824
+h=29 emptyRaw=-361415
+h=30 min=-26591 fullmin=-26591 empty=-21122 div=372 absmax=26591 visited=19524571 valid=19524571 seconds=0.807054
+h=31 emptyRaw=-443217
+h=32 min=-28096 fullmin=-28096 empty=-25271 div=358 absmax=28096 visited=19524571 valid=19524571 seconds=0.74265
+h=33 emptyRaw=-513162
+h=34 min=-29446 fullmin=-29446 empty=-27485 div=379 absmax=29446 visited=19524571 valid=19524571 seconds=0.75155
+h=35 emptyRaw=-559020
+h=36 min=-30293 fullmin=-30293 empty=-28653 div=397 absmax=30293 visited=19524571 valid=19524571 seconds=0.862201
+h=37 emptyRaw=-583046
+h=38 min=-29932 fullmin=-29932 empty=-29064 div=408 absmax=29932 visited=19524571 valid=19524571 seconds=1.001
+h=39 emptyRaw=-590660
+h=40 min=-30159 fullmin=-30159 empty=-29754 div=403 absmax=30159 visited=19524571 valid=19524571 seconds=1.08098
+h=41 emptyRaw=-603286
+h=42 min=-30268 fullmin=-30268 empty=-30087 div=406 absmax=30268 visited=19524571 valid=19524571 seconds=1.23694
+h=43 emptyRaw=-608554
+h=44 min=-30235 fullmin=-30235 empty=-30133 div=408 absmax=30235 visited=19524571 valid=19524571 seconds=1.15967
+h=45 emptyRaw=-608329
+h=46 min=-30227 fullmin=-30227 empty=-30164 div=407 absmax=30227 visited=19524571 valid=19524571 seconds=1.17631
+h=47 emptyRaw=-608671
+h=48 min=-30216 fullmin=-30216 empty=-30177 div=407 absmax=30216 visited=19524571 valid=19524571 seconds=1.24205
+h=49 emptyRaw=-609004
+h=50 min=-30221 fullmin=-30221 empty=-30209 div=407 absmax=30221 visited=19524571 valid=19524571 seconds=1.1582
+h=51 emptyRaw=-609878
+h=52 min=-30260 fullmin=-30260 empty=-30260 div=407 absmax=30260 visited=19524571 valid=19524571 seconds=1.04108
+h=53 emptyRaw=-611147
+h=54 min=-30256 fullmin=-30256 empty=-30256 div=408 absmax=30256 visited=19524571 valid=19524571 seconds=1.01005
+h=55 emptyRaw=-611192
+h=56 min=-30261 fullmin=-30261 empty=-30261 div=408 absmax=30261 visited=19524571 valid=19524571 seconds=1.28247
+h=57 emptyRaw=-611299
+h=58 min=-30265 fullmin=-30265 empty=-30265 div=408 absmax=30265 visited=19524571 valid=19524571 seconds=1.09485
+h=59 emptyRaw=-611327
+h=60 min=-30263 fullmin=-30263 empty=-30263 div=408 absmax=30263 visited=19524571 valid=19524571 seconds=1.18443
+h=61 emptyRaw=-611229
+h=62 min=-30256 fullmin=-30256 empty=-30256 div=408 absmax=30256 visited=19524571 valid=19524571 seconds=1.0365
+h=63 emptyRaw=-611047
+h=64 min=-30246 fullmin=-30246 empty=-30246 div=408 absmax=30246 visited=19524571 valid=19524571 seconds=1.2774
+h=65 emptyRaw=-610832
+h=66 min=-30235 fullmin=-30235 empty=-30235 div=408 absmax=30235 visited=19524571 valid=19524571 seconds=1.46143
+h=67 emptyRaw=-610616
+h=68 min=-30299 fullmin=-30299 empty=-30299 div=407 absmax=30299 visited=19524571 valid=19524571 seconds=1.06682
+h=69 emptyRaw=-611920
+h=70 min=-30290 fullmin=-30290 empty=-30290 div=408 absmax=30290 visited=19524571 valid=19524571 seconds=1.0891
+h=71 emptyRaw=-611744
+h=72 min=-30281 fullmin=-30281 empty=-30281 div=408 absmax=30281 visited=19524571 valid=19524571 seconds=0.996658
+h=73 emptyRaw=-611572
+h=74 min=-30273 fullmin=-30273 empty=-30273 div=408 absmax=30273 visited=19524571 valid=19524571 seconds=0.802444
+h=75 emptyRaw=-611414
+h=76 min=-30265 fullmin=-30265 empty=-30265 div=408 absmax=30265 visited=19524571 valid=19524571 seconds=0.815327
+h=77 emptyRaw=-611249
+h=78 min=-30257 fullmin=-30257 empty=-30257 div=408 absmax=30257 visited=19524571 valid=19524571 seconds=0.814977
+h=79 emptyRaw=-611086
+h=80 min=-30249 fullmin=-30249 empty=-30249 div=408 absmax=30249 visited=19524571 valid=19524571 seconds=0.877852
+NO_CERTIFICATE H=80

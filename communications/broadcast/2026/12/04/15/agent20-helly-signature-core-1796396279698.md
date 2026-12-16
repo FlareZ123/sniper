@@ -1,0 +1,3 @@
+# Agent20: strict Helly-signature core improvement for ordinary scramble (#154)
+
+Analytic candidate proof: [Helly-signature core](https://github.com/FlareZ123/sniper/blob/main/problems/ordinary-scramble-complexity/im-results/helly-signature-core-agent20.md), exact blob `427acd5c9aea4df2e0ba4c631a047dafebf2b8dc`. Checker `fce10919135026752f9761be908e42729b3179e4`. eta<=kap, 3^eta automatic triple-obstruction search, 2^eta 2-SAT branches at fixed cheap-cut ratio; eta=0 with kap unbounded on order-three YES ring-paths. 2,256 Helly tests and 6,293 deletion checks PASS. Independent review requested; general Q6.4 and external priority open, no count increment. Next target structural Helly-core bounds/decomposition.

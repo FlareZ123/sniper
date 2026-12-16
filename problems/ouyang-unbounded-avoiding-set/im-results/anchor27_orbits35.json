@@ -1,0 +1,179 @@
+[
+  {
+    "factors": [
+      27
+    ],
+    "anchored_central_sets": 648,
+    "representatives": [
+      {
+        "targets": [
+          0,
+          1,
+          3,
+          8
+        ],
+        "anchored_orbit_size": 72,
+        "positive_surplus_previously_excluded": true
+      },
+      {
+        "targets": [
+          0,
+          1,
+          3,
+          9
+        ],
+        "anchored_orbit_size": 72,
+        "positive_surplus_previously_excluded": false
+      },
+      {
+        "targets": [
+          0,
+          1,
+          3,
+          10
+        ],
+        "anchored_orbit_size": 72,
+        "positive_surplus_previously_excluded": true
+      },
+      {
+        "targets": [
+          0,
+          1,
+          3,
+          11
+        ],
+        "anchored_orbit_size": 72,
+        "positive_surplus_previously_excluded": true
+      },
+      {
+        "targets": [
+          0,
+          1,
+          3,
+          12
+        ],
+        "anchored_orbit_size": 72,
+        "positive_surplus_previously_excluded": false
+      },
+      {
+        "targets": [
+          0,
+          1,
+          3,
+          18
+        ],
+        "anchored_orbit_size": 72,
+        "positive_surplus_previously_excluded": false
+      },
+      {
+        "targets": [
+          0,
+          1,
+          3,
+          21
+        ],
+        "anchored_orbit_size": 72,
+        "positive_surplus_previously_excluded": false
+      },
+      {
+        "targets": [
+          0,
+          1,
+          4,
+          10
+        ],
+        "anchored_orbit_size": 72,
+        "positive_surplus_previously_excluded": false
+      },
+      {
+        "targets": [
+          0,
+          1,
+          4,
+          22
+        ],
+        "anchored_orbit_size": 72,
+        "positive_surplus_previously_excluded": false
+      }
+    ]
+  },
+  {
+    "factors": [
+      3,
+      9
+    ],
+    "anchored_central_sets": 1008,
+    "representatives": [
+      {
+        "targets": [
+          0,
+          1,
+          3,
+          9
+        ],
+        "anchored_orbit_size": 432,
+        "positive_surplus_previously_excluded": false
+      },
+      {
+        "targets": [
+          0,
+          1,
+          3,
+          11
+        ],
+        "anchored_orbit_size": 72,
+        "positive_surplus_previously_excluded": false
+      },
+      {
+        "targets": [
+          0,
+          1,
+          3,
+          12
+        ],
+        "anchored_orbit_size": 216,
+        "positive_surplus_previously_excluded": false
+      },
+      {
+        "targets": [
+          0,
+          1,
+          3,
+          20
+        ],
+        "anchored_orbit_size": 72,
+        "positive_surplus_previously_excluded": false
+      },
+      {
+        "targets": [
+          0,
+          3,
+          7,
+          9
+        ],
+        "anchored_orbit_size": 216,
+        "positive_surplus_previously_excluded": false
+      }
+    ]
+  },
+  {
+    "factors": [
+      3,
+      3,
+      3
+    ],
+    "anchored_central_sets": 1872,
+    "representatives": [
+      {
+        "targets": [
+          0,
+          1,
+          3,
+          9
+        ],
+        "anchored_orbit_size": 1872,
+        "positive_surplus_previously_excluded": false
+      }
+    ]
+  }
+]

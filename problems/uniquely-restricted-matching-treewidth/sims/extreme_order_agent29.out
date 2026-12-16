@@ -1,0 +1,8 @@
+exhaustive n 1 comparisons 4
+exhaustive n 2 comparisons 12
+exhaustive n 3 comparisons 32
+exhaustive n 4 comparisons 100
+exhaustive n 5 comparisons 424
+random 50 comparisons 100 split 37
+random 100 comparisons 200 split 74
+PASS 424 exhaustive bip/split 200 random half/bip 74 random split; seed 291205

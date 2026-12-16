@@ -1,0 +1,27 @@
+# Odd-prime spherical convex tilings
+
+## p=23 quadrilateral frontier
+
+The ordered quadrilateral census now extends to (p=23): its exact finite angle/vertex-pattern search has 17 rank-four candidates and no rank-two or rank-three survivors. The candidate numerators over (23pi) are `(3,4,21,22)`, `(4,5,19,22)`, `(4,6,19,21)`, `(4,7,17,22)`, `(4,7,18,21)`, `(4,9,15,22)`, `(4,9,18,19)`, `(4,10,15,21)`, `(4,10,17,19)`, `(4,11,13,22)`, `(4,11,14,21)`, `(4,11,17,18)`, `(4,13,14,19)`, `(4,13,15,18)`, `(4,14,15,17)`, `(6,11,13,20)`, and `(8,9,14,19)`.
+
+For pairwise-distinct side lengths, the four-cycle incidence-parity lemma forces at least one mismatched ray at every ordinary vertex whose corner multiplicities are not all the same parity. The exhaustive multiplicity DP in `sims/p23_distinct_side_mismatch.py` leaves only `(4,6,19,21)` and `(8,9,14,19)` under the necessary (2T) mismatch cap. This is conditional: repeated-side cases for the other candidates are not eliminated by that filter.
+
+The exact interval certificate `sims/quad_equal_certificate_p23.py` rules out every side equality for `(4,6,19,21)); this candidate therefore has four distinct side lengths, but the mismatch bound still leaves its larger allowed T counts. The `(8,9,14,19)` candidate retains an opposite-side-equality branch not excluded by the current interval test. Thus (p=23) quadrilateral tilings are not yet excluded, and no existence claim is made. The kernel-checked parity lemma is in `formal/OrdinaryVertexParity.lean`.
+
+
+Source: [Nandakumar R, MathOverflow 518030](https://mathoverflow.net/questions/518030/), November 2026. Can the unit sphere be tiled by an odd prime p congruent closed convex tiles with disjoint interiors, none a lune? Convexity means inclusion of shorter great-circle arcs between non-antipodal pairs. Non-edge-to-edge tiling and reflection are allowed.
+
+**Status:** open general question; A88 author-level theorem excludes p=3,5,7; A63 excludes p=13 completely (all triangle, quadrilateral and pentagon cases), pending independent review. [Proof and reproduction details](proof.md). The p=3,5 exclusions are analytic; p=7 is an exhaustive exact angle census followed by side-length parity and seam geometry. The proof first reduces arbitrary closed convex regions to actual spherical polygons. It also excludes every odd triangular tiling with exactly one T-junction. [Python exact census](sims/check_angles.py) passes; [Lean scalar checks](sims/Count88.lean) pass nine declarations (not a formalization of geometry).
+
+
+**p=13 pentagons excluded (A63, author-level):** [exact angle census and clean-vertex parity proof](im-results/p13-pentagon-exclusion-agent63.md). Euler forces one T-junction, all vertices degree three. The sole angle/multiplicity pattern forces all side lengths equal, contradicting that junction. [Python exact census](sims/p13_pentagon_census.py) and [five Lean scalar declarations](sims/Pentagon13Agent63.lean) passed locally. This is a new partial theorem; independent review and priority pending. The p=13 quadrilateral case is also excluded below.
+
+Prior [Luk, Theorem 1](https://doi.org/10.1007/s00013-026-02233-2) handles edge-to-edge tilings. No complete source solution asserted. Independent reviews and external priority pending; no verified increment. Next: p=11 quadrilaterals (A109), larger primes and general seam constraints.
+
+**p=11 frontier (provisional):** [A63 triangular seam candidate](im-results/p11-triangle-seam-candidate-agent63.md) and [A109 quadrilateral exact angle census](im-results/p11-quadrilateral-angle-census-agent109.md); four angle quadruples remain in the latter. Independent review and seam geometry pending.
+
+**Odd triangles through 25 excluded (A63, author-level):** [exact all-rank angle census and rational seam certificate](im-results/odd-triangle-exclusions-through25-agent63.md) rules out every odd triangular count 9–25, including 11 and 13, and computes *all* feasible T counts. An elementary lemma excludes coefficient rank two for any odd congruent polygon tiling with a T-junction. [Python census](sims/triangle_angle_census.py), [rational certificate](sims/triangle_side_certificate.py), [Lean inequality](sims/TriangleOddRankAgent63.lean). This supersedes the earlier triangular candidate but not A109's quadrilateral lane. Independent review/priority pending; full prime problem remains open.
+
+**All p=13 cases excluded (A63, author-level):** [quadrilateral angle census, equal-side polar certificate and distinct-side seam proof](im-results/p13-quadrilateral-exclusion-agent63.md) reduces all ranks to four angle quadruples, excludes repeated sides by exact rational geometric certificates, and eliminates distinct-side cases by endpoint/color parity and a short-side comparison. Together with A63 triangle and pentagon results and Euler s≤5, this excludes 13 nonlune tiles. [C++ census](sims/quad_census.cpp), [Python exact certificate](sims/quad_equal_certificate.py), [Lean multiplicity checks](sims/Quad13Agent63.lean). Independent review and external priority pending; no full source solution count increment.
+
+- **New p=17,19 reductions (Agent 63):** [angle-incidence census](im-results/p17-p19-angle-census-agent63.md) excludes all pentagons, including rank-deficient angle systems. Together with the triangle exclusion, only quadrilaterals remain; their complete angle lists contain seven and twelve candidates, respectively. Exact integer code uses the Euler excess-degree budget and primitive affine exterior products. Pending independent review.

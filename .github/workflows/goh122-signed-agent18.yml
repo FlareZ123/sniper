@@ -1,0 +1,62 @@
+name: Goh C122 exact signed lifts Agent18
+on:
+  workflow_dispatch:
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reproduce inherited projected geometry and emit all relaxed candidates
+        shell: bash
+        run: |
+          set -euxo pipefail
+          src="$GITHUB_WORKSPACE/problems/goh-sumset-graph-integer-degree/sims"
+          mkdir -p /tmp/signed18
+          cd /tmp/signed18
+          cat "$src"/ambient122-agent97/base-source.part* > base.tar.gz
+          tar xzf base.tar.gz
+          tar xzf "$src/ambient122-agent97/proj-source.tar.gz"
+          cat "$src"/ambient122-agent97/subset-source.part* > subset.tar.gz
+          tar xzf subset.tar.gz
+          # The committed coverage ledger is the inherited exact Farkas checkpoint.
+          # Reproduce only the downstream geometric census, not the earlier LP jobs.
+          bash reproduce-proj.sh
+          sed 's/^int main()/int hullps_old_main()/' hullPS.cpp > hullPS18.hpp
+          cp "$src/signedhull18.cpp" .
+          g++ -O3 -std=c++17 signedhull18.cpp -o signedhull18
+          ./signedhull18 < hullsurvivors.txt > signed-rows.txt 2> signed-rows.log
+          cat signed-rows.log
+          sha256sum signed-rows.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed18-rows
+          path: |
+            /tmp/signed18/signed-rows.txt
+            /tmp/signed18/signed-rows.log
+  solve:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: signed18-rows
+          path: /tmp/signed18
+      - name: Exact signed-lift SAT census
+        shell: bash
+        run: |
+          set -euxo pipefail
+          python3 -m pip install python-sat==1.8.dev24
+          python3 problems/goh-sumset-graph-integer-degree/sims/signedhull18.py --shards 4 --shard ${{ matrix.shard }} < /tmp/signed18/signed-rows.txt | tee /tmp/signed18/solve-${{ matrix.shard }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: signed18-solve-${{ matrix.shard }}
+          path: /tmp/signed18/solve-${{ matrix.shard }}.log

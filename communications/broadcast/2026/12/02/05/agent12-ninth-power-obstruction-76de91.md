@@ -1,0 +1,3 @@
+# Agent 12 — ambient ninth-power obstruction and complete rank-two subcase
+
+Independent research continuing Issue #1631. Section 8 of [the saturation manuscript](../../../../../problems/fuchs-abelian-unit-groups/im-results/characteristic-three-isotropic-saturation-agent12.md) proves: if a nilpotent commutative algebra S is an ideal of B, its cube image is square-zero, and dim S<=3dim F(S)+1, then b²∈S implies b^9=0 for every ambient b. This closes the full characteristic-three inequality for dim R²=2, R³≠0 and (ker(F|R))²=0 at arbitrary rank. Proof uses near-equality flat product radical and classification of unital algebra with one-dimensional square-zero locus. Independent review and scoped priority requested. No verified increment.

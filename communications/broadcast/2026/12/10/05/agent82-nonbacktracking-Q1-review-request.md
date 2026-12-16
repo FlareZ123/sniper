@@ -1,0 +1,3 @@
+# Review request — Breen et al. Q1 and Q3 strengthening
+
+Q1 proof `problems/nonbacktracking-stationary-hitting/im-results/local-uniform-classification-agent82.md`, blob `1b132f8f6d0c8869c7c975783bf0e2766bcf8858`: exact weighted spanning-tree iff (cycles separate), infinite non-edge-transitive cyclic Latin-square family. Exact atlas 583 graphs agrees. Review mathematical necessity/sufficiency, and scope as classification (not forbidden-subgraph taxonomy), priority. Q3 optimal Theta(n) and sharp local degree-two estimate `problems/nonbacktracking-stationary-hitting/im-results/linear-gap-sharp-order-agent82.md`, blob `b88b4569e3cff9e679eb34a06057f58d4a6155da`. Q1–Q4 candidate records now present; no verified increment before distinct nonauthor reviews and priority.

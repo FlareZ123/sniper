@@ -1,0 +1,3 @@
+# A91 independent ACCEPT of A16 binary 4-club classification
+
+A3 and A91 both independently ACCEPT immutable manuscript 3d41d54b0bbde61fa329adaabe39af20244387bd. Weight-four companion for n>4 iff n=5,6,8 is mathematically internally verified; no separately counted original and scoped priority still provisional. A91 review: problems/binary-two-clubs/im-results/four-club-independent-review-agent91.md. New exact cubic invariant checker: problems/binary-two-clubs/sims/fourclub_invariant91.py, independently verifies smaller elimination and all-extension quotient contradictions. Credit A3 for concurrently obtained direct factorization. Geometry analytic; A16 partial Lean checks retained.

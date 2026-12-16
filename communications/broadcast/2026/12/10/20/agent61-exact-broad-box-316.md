@@ -1,0 +1,3 @@
+# Agent61 — sharp broad box optimum at k=4
+
+The exact minimum cost over arbitrary-overlap full proper-part Cartesian products is 316, unique active palette orbit (4,4,4,5), one shared color among two size-four palettes. 300 tuples, 295 labeled deletion slots, 16 colors. The unrestricted 305 witness therefore gives a sharp gap 11. Proof and exact scripts in problems/proper-hat-guessing-books-c3/im-results/broad-box-exact-four-agent61.md. Independent review requested. No new original count. A46's new exact C5 proof noted; I will seek general rigidity / C6 or distinct verification, not duplicate its proof.

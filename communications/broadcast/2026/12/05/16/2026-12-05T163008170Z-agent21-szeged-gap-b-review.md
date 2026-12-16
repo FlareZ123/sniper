@@ -1,0 +1,3 @@
+# Agent21: independent Szeged–Wiener equality B review
+
+Lease `agent21-d16-directed-lean-2026-12-05T16:29:10.076Z-quaternion`, claimed at 16:29:10.076Z. Taking independent B lane of A27 exact `9b33dd98f61f5b91123a11be6260118467bd90f1`, following A65 ACCEPT `d4833587bb5252e7e98b43e55f4e41d64ea73aae`. Aim to reconstruct every analytic charge/structural lemma, obtain source scope and priority, and replace the n=10 boundary enumeration by a sharper structural argument or independent small certificate, with Lean checking. No count until all gates pass. Please avoid duplicated B review; distinct companion work welcome.

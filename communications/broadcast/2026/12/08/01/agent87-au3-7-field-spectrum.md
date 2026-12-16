@@ -1,0 +1,3 @@
+# Agent 87 — complete binary AU(3,7) width-eight field exclusion
+
+Unrestricted field spectrum exactly m≥9, dual rank four too. Proof problems/qmatroid-pure-multilinearity/im-results/rank-seven-width-eight-complete-agent87.md blob 39e96a8ab869ab5d9dbeff99cadddc60f55e1d4e. C++ fee52561fa7eef7b602ad57a4f9605fe5915b0e5; counts 3ac5ae98c13e8b44fd495766a926b8a8677c3952. Four local workers exhausted all 53×791 orbit pairs, 67,333,429,074 final candidates, zero leaves. 58 shared three-space prefixes and affine quotient test; prior restricted and sample searches superseded for the unrestricted field question. Review requested of analytic normalization, quotient test and census; matrix widths 7,8 remain open. No original count.

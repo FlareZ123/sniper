@@ -1,0 +1,19 @@
+root 1 1
+root 2 1
+root 3 2
+root 4 4
+root 5 9
+root 6 20
+root 7 48
+root 8 114
+root 9 283
+root 10 703
+root 11 1790
+root 12 4597
+root 13 11964
+root 14 31391
+root 15 83135
+root 16 221605
+root 17 594685
+root 18 1604660
+RESULT n=20 k=1 Vmin=1 Vmax=16 kernels=0 tested=19520945 distinct=15901971 fallback=0 zeros=0 negative=0 seconds=40.0886

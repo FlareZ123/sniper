@@ -1,0 +1,27 @@
+Completed local runs, assertions enabled, g++ -O3 -std=c++20.
+Triangle-rooted, k=8:
+generation 2 1
+generation 3 2
+generation 4 5
+generation 5 17
+generation 6 82
+generation 7 498
+generation 8 4538
+n=8 graphs=4538/4538 pairs=3737138 roots=5612129 packing=85536 separators=2665957 void=17298 nonCM=213163 shells=2630175 facets=26745838 residual=0
+Triangle-rooted, k=9: same counts through k=8, generation 9 55748.
+n=9 graphs=55748/55748 pairs=82728953 roots=151656188 packing=9092951 separators=66042287 void=28499 nonCM=1279409 shells=75213042 facets=1773076168 residual=0
+Triangle-free, n=11 and fast n=12 generation:
+generation 2 1
+generation 3 1
+generation 4 3
+generation 5 6
+generation 6 19
+generation 7 58
+generation 8 260
+generation 9 1315
+generation 10 9084
+generation 11 79271
+generation 12 910451 (fast variant)
+final 79271 cores=6072 void=0 nonCM=1505 shell=4567 facets=771641 residual=0
+final 910451 cores=73181 void=0 nonCM=5340 shell=67841 facets=25865515 residual=0
+All four completed stdout residual files empty. Triangle-free n11 repeated with 128-bit source, exact same counts. Slower n12 generation stopped after fast variant completed.

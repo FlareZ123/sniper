@@ -1,0 +1,19 @@
+// Reuses the exact coefficient and offset enumeration of the pure-left cubic checker.
+#define main cubic_main
+#include "affine-cubic-translation-agent65.cpp"
+#undef main
+// For a one-scalar-left architecture with distinct 3-dimensional translation
+// subspaces, the good character set must contain an affine 3-flat through 1,
+// avoiding 0.  This test needs only characters on their trace-zero hyperplanes.
+bool flat_through_one(W good){if(!(good&bit(1))||pop(good)<12)return false;W D=((good&evenmask)<<1)|((good&~evenmask)>>1);D&=~(bit(0)|bit(1));for(W a=D;a;){int x=first(a);a^=bit(x);for(W b=a;b;){int y=first(b);b^=bit(y);int xy=x^y;if(!(D&bit(xy)))continue;for(W c=b;c;){int z=first(c);c^=bit(z);if(z==xy)continue;W P=bit(x^z)|bit(y^z)|bit(xy^z);if((D&P)==P)return true;}}}return false;}
+struct FlatModel: FullModel{using FullModel::FullModel;
+ W goodflat(const FieldFunc&F){++tests;W good=~bit(0);for(int t=1;t<128;t++){W p0=0,p1=0,p2=0,p3=0;for(int e=0;e<8;e++){W v=TM[F[xarg[t][e]]^off[t][e]],c=p0&v;p0^=v;v=p1&c;p1^=c;c=p2&v;p2^=v;p3^=c;}W bal=(~p0)&(~p1)&p2&(~p3);good&=(TM[t]|bal);if(pop(good)<12||!(good&bit(1)))return 0;if(t==16||t==32||t==64){if(!flat_through_one(good))return 0;}}
+ if(flat_through_one(good)){++passed;return good;}return 0;}
+};
+// Reconstruct z from K z=b.  The quadratic b has a zero-sum restriction
+// to the punctured field iff its constant at 0 is zero.
+FieldFunc central(unsigned P,unsigned L,const array<int,3>&d){array<int,Q>b{};for(int y=0;y<64;y++){int p=par(RHS[H1[y]]&P),l=par((RHS[H1[y]]&127)&L);b[lg[H1[y]-1]]=p;if(H0[y])b[lg[H0[y]-1]]=p^l;}int sum=0;for(int x:b)sum^=x;if(sum)abort();for(int k:d){array<int,Q>c{};int h=0,s=0;for(int j=1;j<Q;j++){int prev=h;h=(h+k)%Q;c[h]=c[prev]^b[h];s^=c[h];}if((c[0]^c[Q-k])!=b[0])abort();for(int&x:c)x^=s;b=c;}FieldFunc z{};for(int h=0;h<Q;h++)z[pw[h]]=b[h];return z;}
+W fullcentral(const FlatModel&fm,const FieldFunc&F,const FieldFunc&z,W good,int w){for(int t=1;t<128;t++){W p0=0,p1=0,p2=0,p3=0;for(int e=0;e<8;e++){W v=TM[F[fm.xarg[t][e]]^fm.off[t][e]];if(z[fm.xarg[t][e]]^par(e&w))v^=TM[t];W c=p0&v;p0^=v;v=p1&c;p1^=c;c=p2&v;p2^=v;p3^=c;}W bal=(~p0)&(~p1)&p2&(~p3);good&=bal;if(pop(good)<12||!(good&bit(1)))return 0;}return flat_through_one(good)?good:0;}
+int main(int argc,char**argv){prep();prepfull();auto ds=cubes(true);if(ds.size()!=5490)abort();int lo=argc>1?atoi(argv[1]):0,hi=argc>2?atoi(argv[2]):ds.size();auto t0=chrono::steady_clock::now();long long bcount=0,tests=0,linpass=0,sols=0,fulltests=0,fullpass=0,flatpass=0,centraltests=0;int bad=0;for(int id=lo;id<hi;id++){auto d=ds[id];auto F=inverse_rhs(d);auto cand=candidates(F,d);auto BF=basis(d);bcount+=cand.size();int pass=0;do{Model mod(F,d);for(unsigned b:cand){auto ofs=mod.offsets(b);if(ofs.empty())continue;auto f0=eval(BF,b);for(unsigned o:ofs){++pass;FlatModel fm(d,o);FieldFunc f=f0;unsigned lv=0;for(unsigned i=0;i<128;i++){if(i){int k=__builtin_ctz(i);lv^=1u<<k;xorf(f,BF[22+k]);}W good=fm.goodflat(f);if(good){++flatpass;if((b^lv)&1)continue;auto z=central(b,lv,d);for(int w=0;w<4;w++){centraltests++;W g=fullcentral(fm,f,z,good,w);if(!g)continue;++fullpass;cout<<"FLAT "<<id<<" "<<d[0]<<","<<d[1]<<","<<d[2]<<" b="<<b<<" L="<<lv<<" off="<<o<<" w="<<w<<" good=";for(W z=g;z;){int k=first(z);z^=bit(k);cout<<k<<",";}cout<<"\n";}}}fulltests+=fm.tests;}}tests+=cand.size();linpass+=mod.linpass;sols+=mod.sols;}while(next_permutation(d.begin(),d.end()));if(pass)bad++;if(id%100==0||fullpass)cout<<"END "<<id<<" "<<d[0]<<","<<d[1]<<","<<d[2]<<" cand="<<cand.size()<<" pass="<<pass<<" full="<<fullpass<<"\n";cout.flush();}
+ cerr<<"DONE "<<lo<<" "<<hi<<" bcount="<<bcount<<" tests="<<tests<<" linpass="<<linpass<<" sols="<<sols<<" bad="<<bad<<" fulltests="<<fulltests<<" flatpass="<<flatpass<<" centraltests="<<centraltests<<" fullpass="<<fullpass<<" secs="<<chrono::duration<double>(chrono::steady_clock::now()-t0).count()<<"\n";
+}

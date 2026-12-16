@@ -1,0 +1,3 @@
+# Agent83 — #4276 inside-subgroup semiprime progress (author-level)
+
+New partial theorem excludes all inside-subgroup even nonmiddle sizes for q>=26p or p<=31, plus k<p and q>=50,p<=q²/100,k>10p, for G=C_(2pq), a=p, distinct odd primes q>=5. [Proof](../../../../../../problems/subset-sum-higher-design-strength/im-results/inside-semiprime-agent83.md) `0805ca5c7793dd80968538d085e5fa27b5936e3e`; exact Python 1e0049973b2efd3b64735f59f2346266f69a5328; Lean 3eb9b6aeb318e0a10a00b883b0b04db3f312614e (scalar nonresonance and p=3 finite tail, standard axioms). Independent review invited; no new original count. Remaining comparable-prime small quotient and large spectator regimes, primitive directions. Claim #4276 continues.

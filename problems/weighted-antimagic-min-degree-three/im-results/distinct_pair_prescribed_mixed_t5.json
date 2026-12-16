@@ -1,0 +1,15 @@
+{
+  "compatible_vectors": 160000,
+  "max_gap": 19,
+  "max_nodes": 202,
+  "nodes": 3201886,
+  "pair_sum_span": 16,
+  "prescribed_mask_instances": 524091,
+  "raw_vectors": 480000,
+  "record_bytes": 16,
+  "source_sha256": "711ace4144bfd7969ca24a5c95d99668d180cda7a3623ecee50c643e91d411eb",
+  "status": "PASS",
+  "t": 5,
+  "witness_stream_bytes": 8385456,
+  "witness_stream_sha256": "ba42f2863d96e69660726c91b2e502d3430e81ebb236a034437d3979a2b31aa4"
+}

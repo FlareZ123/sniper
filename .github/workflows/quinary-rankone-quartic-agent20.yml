@@ -1,0 +1,99 @@
+name: Quinary degree-nine rank-one quartic census (Agent20)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  curve:
+    strategy:
+      fail-fast: false
+      max-parallel: 24
+      matrix:
+        curve: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact source and four disjoint point ranges
+        shell: bash
+        env:
+          CURVE: ${{ matrix.curve }}
+        run: |
+          set -euo pipefail
+          dir=problems/qmatroid-direct-sum-representability/sims
+          src="$dir/quartic_rankone.cpp"
+          test "$(git rev-parse HEAD:$src)" = 3bd3af7a24244d04ad068f2b25d8f9a09ae9a195
+          test "$(git rev-parse HEAD:$dir/quartic_six_cover.cpp)" = 33328217eb97748e07e08fda76607cdadce62549
+          mkdir -p result
+          git rev-parse HEAD > result/revision.txt
+          git rev-parse HEAD:$src > result/blob.txt
+          g++ -O3 -march=native -std=c++17 "$src" -o /tmp/rankone
+          pids=()
+          for s in 0 1 2 3; do
+            /tmp/rankone "$CURVE" "$s" 4 > "result/shard-$s.log" &
+            pids+=("$!")
+          done
+          for p in "${pids[@]}"; do wait "$p"; done
+          for s in 0 1 2 3; do
+            grep '^TOTAL ' "result/shard-$s.log"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rankone-${{ matrix.curve }}
+          path: result
+          if-no-files-found: error
+          retention-days: 30
+  combine:
+    runs-on: ubuntu-latest
+    needs: curve
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rankone-*
+          path: shards
+      - name: Verify all orbit ranges, counts, and holes
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          P=[216504,216733,216733,216682,217153,217474,217760,217669,217580,217785,108542,108542,108528,108426,108426,108552,108540,108668,108448,108448,72232,72392,54264,54330,36184,36108,36140,27178,9084,6783,2278]
+          T=[31,33,33,34,37,38,40,41,44,45,28,28,32,36,36,36,40,42,48,48,26,36,32,40,32,50,54,48,64,32,64]
+          E=[21,22,22,22,24,24,25,26,28,28,20,20,22,24,24,23,26,27,31,31,19,23,22,24,22,31,35,30,42,22,42]
+          root=Path('shards')
+          assert {p.name for p in root.iterdir()}=={f'rankone-{i}' for i in range(1,32)}
+          totals={k:0 for k in ('total','eligible','excluded','holes','visits')}
+          revisions=set()
+          per=[]
+          for i in range(1,32):
+              d=root/f'rankone-{i}'
+              assert d.joinpath('blob.txt').read_text().strip()=='3bd3af7a24244d04ad068f2b25d8f9a09ae9a195'
+              revisions.add(d.joinpath('revision.txt').read_text().strip())
+              p,t,e=P[i-1],T[i-1],E[i-1]
+              row={'curve':i,'points':p,'T':t,**{k:0 for k in totals}}
+              for j in range(4):
+                  log=d.joinpath(f'shard-{j}.log').read_text()
+                  match=re.findall(r'^TOTAL curve=(\d+) range=(\d+):(\d+) points=(\d+) T=(\d+) total=(\d+) eligible=(\d+) excluded=(\d+) holes=(\d+) visits=(\d+)$',log,re.M)
+                  assert len(match)==1
+                  ci,a,b,pp,tt,total,eligible,excluded,holes,visits=map(int,match[0])
+                  assert (ci,a,b,pp,tt)==(i,p*j//4,p*(j+1)//4,p,t)
+                  assert total==(b-a)*t and eligible==(b-a)*e
+                  assert excluded<=eligible and (excluded==eligible)==(holes==0)
+                  assert len(re.findall(r'^HOLES curve=',log,re.M))==eligible-excluded
+                  for k,v in zip(totals,(total,eligible,excluded,holes,visits)):
+                      totals[k]+=v;row[k]+=v
+              per.append(row)
+          assert len(revisions)==1
+          assert totals['eligible']==89642012
+          out={'source_commit':revisions.pop(),'source_blob':'3bd3af7a24244d04ad068f2b25d8f9a09ae9a195','curve_totals':per,'totals':totals}
+          text=json.dumps(out,indent=2)
+          Path('rankone-summary.json').write_text(text+'\n')
+          print(text)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:f.write('## Exact rank-one quartic aggregate\n\n```json\n'+text+'\n```\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rankone-summary
+          path: rankone-summary.json
+          if-no-files-found: error
+          retention-days: 90

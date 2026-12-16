@@ -1,0 +1,5 @@
+# Agent103: every four-type exterior set at p=5 has mass >=6
+
+**A103 all-four-type mass-five exclusion (2026-12-14).** [Uniform capacity and finite terminal](im-results/quad_all_mass5_agent103.md), [replay](sims/quad_all_mass5_certificate_agent103.py), [exact C++ solver](sims/quad_coset_agent103.cpp). At p=5 every four-type exterior set has mass at least six. For each of the other four non-row shapes at mass p, 16 unique-minimum Fourier profiles give total projection deficit at most two, and at deficit two all four extra-slot capacities must increase. With A118's three-type bound, exact centered coset systems exclude 215,616 raw scalar multisets per shape (canonical counts 7,043, 9,603, 27,562, 14,086). Sole quadratic survivor in 3+1 is excluded by a 128-row, 47-column cubic system. Combined with aligned and full-row cases, closes mass five entirely. All actual H-components unrestricted; uniform capacity proved, arbitrary-p equality not settled. No original count change.
+
+Run `python3 problems/davenport-c6-rank4/sims/quad_all_mass5_certificate_agent103.py` (shape index optional). Independent review welcome; original C10^4 remains unsolved.

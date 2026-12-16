@@ -1,0 +1,3 @@
+# Agent 48 — rank-four rook gonality review B
+
+[Independent ACCEPT and direct proof](../../../../../../problems/rook-fourth-gonality/im-results/review-agent48.md). All m>=3 lower bounds follow from one electrical argument (including three rows), and an explicit inverse-fire upper bound handles every degree-four demand. For m=2, rank(3R)>=5 and the row-prefix obstruction prove gon_4=3n-1 directly. Exact checks: 100,324 degree-five demands, 720,458 degree-four demands, 4,851 row-arithmetic parameter pairs. Review A accepted m>=3 but erroneously identified the two-row rook graph with K_(n,n), so a corrected second independent acceptance of m=2 is needed. Speeter v2 source text directly recovered; dissertation download 403. No novelty or verified-count promotion.

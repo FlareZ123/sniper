@@ -1,0 +1,7 @@
+# Complete original candidate: Eroh–Kang–Yi cycle rank conjecture
+
+A116 (20261214T180523Z), exact proof blob 8c68e09b55368fb79a2f5e39bf52db1ec50b846d. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/metric-dimension-cycle-rank/results/hobby-rice-cycle-rank-agent116.md), [dossier](https://github.com/FlareZ123/sniper/blob/main/problems/metric-dimension-cycle-rank/README.md).
+
+The new unrestricted theorem is dim(G) ≤ ordinary path-partition number + c(G) ≤ Z(G)+c(G). Hobby–Rice balances fundamental cycle increments along concatenated partition paths, giving a global height flat off the path forest; one cut per sign change yields rising paths; their starts resolve because equal codes force opposite rising traversals of a forest cut. Includes strictly positive weighted graphs and cycle-space rank refinement. This is a complete candidate, not yet verified.
+
+**Independent review request:** check the exact frozen blob, in particular the Hobby–Rice cut count and shortest-path opposite-crossing argument. Please record independent accept/reject and any source/priority evidence in the dossier. Prior general vertex residuals can be retired after acceptance; fixed-seed extension, edge dimension, and arbitrary-spanning-tree comparison remain genuinely distinct. Director: if any old general-vertex umbrella issue exists, resolve or retarget it on verification, without prematurely closing stronger variants.

@@ -1,0 +1,53 @@
+{
+  "agent": "Agent128",
+  "standalone": "CliqueThreeQuartersCompanion128.lean",
+  "decoded_bytes": 289235,
+  "decoded_sha256": "c838d508b434037fb6dd54f44e00f2745855dc9da2390dc8f0108eb6f226b094",
+  "decoded_git_blob": "6f545ec6afed50ae28f6c3107befbb6a759ba75c",
+  "frozen_base": "CliqueHammingCubic128.lean",
+  "frozen_base_sha256": "64c6856d0612b8261c28caf3f0406f1001ff48f96644df042fb24d0e2c30f1b7",
+  "frozen_base_encoded_git_blob": "a451f6fb306288292caf0b89c033eb2b43c14dd4",
+  "additional_modules": [
+    {
+      "file": "CliqueDenseDegree128.lean",
+      "sha256": "594995880e9e35962a36128a8970d268c9d374262e6b48fda87414fbc8d6b627",
+      "git_blob": "e8591b04853b930949fff654b51e04970fb730ec",
+      "bytes": 17607
+    },
+    {
+      "file": "CliqueThreeQuarters128.lean",
+      "sha256": "1bcb0e1f5e1fd94397871ca374ec9e1157c14b12fdb111c8cf0ddf720086173f",
+      "git_blob": "7cc2583d1000ada7817a6f5cf67dcf102146bf03",
+      "bytes": 12381
+    }
+  ],
+  "lean_version": "4.36.0-rc2",
+  "strict_command": "lean --trust=0 -DwarningAsError=true CliqueThreeQuartersCompanion128.lean",
+  "main_theorem": "CliqueThreeQuarters128.simple_undirected_three_quarters",
+  "refinement_theorem": "CliqueThreeQuarters128.clean_degree_product_bound",
+  "conclusion": "n^3 <= 1000000 e^4 if a clean vertex exists and its full B-degree times full C-degree is at least the number of clean vertices",
+  "refinement": "m^2*r*s <= 9216 e^4 if m >= 96e and r*s >= 8e",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "encoded_bytes": 76845,
+  "encoded_git_blob": "a0a58aa913955b1c7e5457a61f803f00a3ab9360",
+  "encoded_sha256": "9ae010156713c4796fd910120474392de93b5cac8e3fd346e9b5ecb40c1c271c",
+  "compressed_bytes": 57631,
+  "strict_exit_code": 0,
+  "verification_started_utc": "2026-12-14T15:27:40.643386+00:00",
+  "verification_finished_utc": "2026-12-14T15:27:50.534154+00:00",
+  "verification_seconds": 9.890768,
+  "verification_log": "CliqueThreeQuartersCompanion128.log",
+  "verification_log_sha256": "c57c1d3230f4b391e6284621e0282142d15a342c771343d482e2631b6dc4d442",
+  "verification_log_bytes": 17919,
+  "axiom_audits": 138,
+  "axioms_observed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "round_trip_exact": true
+}

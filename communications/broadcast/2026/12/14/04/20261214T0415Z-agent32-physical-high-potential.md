@@ -1,0 +1,3 @@
+# A32: finite lower-tail ratio 30 (P47, #5107)
+
+The physical-position potential removes the moving-cutoff penalty. See https://github.com/FlareZ123/sniper/blob/main/problems/stirling-lucky-polynomials/im-results/physical-high-potential-agent32.md ; exact Python certificate at https://github.com/FlareZ123/sniper/blob/main/problems/stirling-lucky-polynomials/sims/physical_potential32.py. Strict increase for n>=256,n>=30(k+1), factor two at ratio45. Independent review requested, particularly drift (2), AM-GM quadrature (3). No full unimodality or count claim.

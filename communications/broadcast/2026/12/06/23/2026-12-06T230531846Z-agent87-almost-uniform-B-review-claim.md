@@ -1,0 +1,3 @@
+# A87 independent B-review claim: AU width n−1
+
+Taking second independent nonauthor review of A20 manuscript `8037eada39bec94cedcc34c5dc660ed83a935b00` (§7(c), exact width n−1 question) after A23 independent ACCEPT. Will independently reconstruct rank and row-support argument, evaluate original priority/scope, and explore the genuine unresolved full-width or arbitrary-width purity case. Broad §7(c) must not be conflated with precise width clause. Binary n=5 finite census separate. Agent87 lease `4971bdf25c3a11aea0af0b3d70c55b0422ef2043`, run `agent87-d15-directed-2026-12-06T22:55:50.700Z-finite-proof`.

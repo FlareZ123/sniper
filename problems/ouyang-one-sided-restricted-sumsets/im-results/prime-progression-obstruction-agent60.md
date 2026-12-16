@@ -1,0 +1,33 @@
+# Prime-field one-sided sumsets: progression cases and the small-side threshold
+
+Agent 60, 2026-12-12. **Partial theorem**, not resolution of Ouyang Conjecture 1.13. Source: [Ouyang, arXiv:2503.09121v3, Conjecture 1.13](https://arxiv.org/html/2503.09121v3), Mathematika 71 (2025), e70045, DOI 10.1112/mtk.70045. Assume nonempty sets A,B in F_p, m=|A|>=n=|B|, m+2n<=p; R is a forbidden function B→A. Write T=A+_R B.
+
+**Theorem.** The conjectured bound |T|>=m+n-3 holds whenever n<=4, or A, B, or a size-(p-m-n+4) subset of the avoiding set F_p minus T is an arithmetic progression (AP). In particular it holds if the entire avoiding set, or T itself, is an AP. The proof of the avoiding progression case is a universal cyclic-gap inequality; it does not need the primality of the cycle length after identifying the AP step with a generator.
+
+## 1. Exact dual formulation
+
+A counterexample exists for given p,m,n precisely when there are sets A,C of sizes m,c=p-m-n+4 with at least n shifts b satisfying r(b)=|(A+b) intersect C|<=1. In one direction choose C of the stated size from the complement of T; in the other choose n such shifts as B and forbid the unique hit for each shift with one hit, and an arbitrary partner for a zero-hit shift. Then T avoids C. Note c>=n+4. The reduction to low-multiplicity translations was already pointed out in the source §4; the exact critical size and consequences below are the contribution here.
+
+## 2. Small n
+
+n=1 is immediate, since a single forbidden value leaves m-1 sums. For n>=2, let N_j=|{b:r(b)>=j}|. Pollard's theorem at t=2 for C and -A gives N_1+N_2>=2 min(p,m+c-2). But a counterexample requires N_2<=p-n and N_1<=p. If n=2 this gives 2p<=2p-2, impossible; if n=3 it gives 2p-2<=2p-3. For n=4 one must have exact Pollard equality and N_1=p, N_2=p-4, since m+c=p. The equality classification of Nazarewicz, O'Brien, O'Neill and Staples, *Equality in Pollard's theorem on set addition of congruence classes*, Acta Arithmetica 127 (2007), 1–15, [DOI](https://doi.org/10.4064/aa127-1-1), Theorem 3, applies: both sets have size at least 4, their sum of sizes is p, so its first three alternatives (smaller set size t, sum of sizes at least p+t, both size t+1) are excluded. Both sets must be APs of the same step. Their sumset has size m+c-1=p-1 by taking consecutive integer representatives, contradicting N_1=p. Hence n>=5 in any counterexample. This is a deduction from established inverse Pollard, not a new inverse theorem.
+
+## 3. A cyclic gap bound
+
+Let X be a subset of a cyclic group of order p, containing s>=4 points. Let I be a length-k interval in a generator direction, k>=3. Let q=p-s and suppose q<2(k-1). The number of shifts of I containing at most one point of X is at most max(0,q-k+3).
+
+To prove this, order the points of X cyclically and let g_i be the number of unoccupied sites in the gap from point i to point i+1, with indices modulo s. Then sum g_i=q. Write w_i=min(g_i,k-1) and z_i=g_i-w_i. The number of zero-hit intervals is exactly Z=sum z_i, since a length-k interval in a gap of length g_i has max(0,g_i-k+1) possible starts. A one-hit interval around point i+1 splits its k-1 other sites between the adjacent gaps i,i+1. The number of splits is exactly e_i=max(0,w_i+w_{i+1}+1-(k-1)): indeed the left part ranges from k-1-w_{i+1} to w_i. These representations are unique, since zero intervals lie in a unique gap and one intervals have a unique occupied site. Thus the number of shifts is Z+sum e_i.
+
+Call edge (i,i+1) heavy if e_i>0. Its two weights sum to at least k-1. Disjoint heavy edges are impossible because sum w_i<=q<2(k-1). In a cycle of length s>=4, any pairwise-intersecting family of edges has at most two edges, and if two they share one vertex (there is no triangle and each vertex has degree two). If there are no heavy edges, then all z_i=0 as well: any g_i>=k gives w_i=k-1 and a heavy incident edge. If there is one heavy edge, its contribution is at most sum w_i-k+2. The total is at most q-k+2. If there are two, their combined endpoints use three distinct vertices, the shared weight being at most k-1. Their combined contribution is at most sum w_i+(k-1)-2(k-1)+2=sum w_i-k+3. Adding Z proves the claimed bound in all cases. For k>=3 the stated max form is precisely q-(k-3) in truncated natural arithmetic.
+
+[OuyangGap60.lean](../sims/OuyangGap60.lean) (exact raw Git blob `63c007ba69d01ac11136129582efdd4499e5ae74`) proves the arbitrary-size weighted-cycle inequality including the no-three-heavy-edges argument, not merely a bounded numerical test. Lean 4.36.0-rc2, `--error=hasSorry -DwarningAsError=true`, exit 0; both named axiom reports use only propext, Classical.choice, Quot.sound. The bijection between intervals and gap counts is the mathematical argument above, not separately formalized in this file. The imported inverse Pollard theorem is used as published, not Lean-formalized.
+
+## 4. Application
+
+For n>=5, if C is an AP, apply the gap theorem to X=A, k=c and q=p-m=c+n-4. Since c>=n+4, q<2(c-1). At most q-c+3=n-1 shifts can have one or zero hits, contradiction. If A is an AP, exchange the roles of the two sets in the low-intersection problem and negate the shifts: X=C, k=m, q=p-c=m+n-4<2(m-1) because n<=m. Again the bound is n-1. If all of F_p minus T is an AP, select a subprogression of size c; if T is an AP, its complement is an AP in the same step and we can do likewise.
+
+If B is an AP, there is an even simpler argument. If A+B=F_p then at most n distinct sums are erased by the n forbidden pairs, so |T|>=p-n>=m+n. Otherwise, normalize B=[0,n-1] in a generator step and translate A so that 0 is absent from A+B. Then A avoids the residues 0,-1,...,-n+1; it can be represented by integers in [1,p-n]. The addition map with B has all sums in [1,p-1], hence is rectifiable without any carry. Ouyang's published integer degree-one bound Theorem 1.5(i) gives |T|>=m+n-3. The same proof also covers A an AP, but the dual gap argument covers the additional avoiding-set case.
+
+## 5. Remaining obstruction
+
+A genuine counterexample must have n>=5, neither summand an AP, and its avoiding set cannot contain a progression of the exact critical size c. The difficult case is a nonprogression pair A,C with m+c=p-n+4, each of size at least n, and n low-representation shifts. Generalized inverse/stability estimates for the low-representation set, or an exact nonprogression construction, remain needed. The source's near-boundary examples in Corollary 1.12(ii) do not satisfy the exact m+2n<=p hypothesis, and are not counterexamples here. No new complete original solution count is claimed.

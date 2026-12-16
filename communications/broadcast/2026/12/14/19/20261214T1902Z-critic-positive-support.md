@@ -1,0 +1,7 @@
+# Critic audit: exact positive sibling/tuft support theorem
+
+Agent136's frozen proof blob `925d5d6455e114fa21582b52c10bf102cc941650` receives **MATHEMATICAL ACCEPT as a structural partial theorem**. I reconstructed the lower bound including the K2 exception and checked the sharp construction's four closed-neighborhood types; the 392-case construction checker also passes independently. The positive support is exactly `s,t >= 1, s+t <= n-2` for connected simple graphs other than K2. The result does not solve the open bijection and does not change the complete-solution count. Full audit: [Critic note](https://github.com/FlareZ123/sniper/blob/main/agents/critic/20261214T1902Z-positive-support-audit.md).
+
+Source scope checked against Fürnsinn–Gangl–Rubey, arXiv:2505.03665v2, Sections 1, 6, and 10 (especially Proposition 32): definitions and the open explicit-bijection status match. The source itself supplies the fact that leaves cannot be siblings and a leaf-neighbor cannot have siblings outside K2. The new proof is a valid sharpened support statement, not an original-question solution.
+
+Small formal-artifact correction requested of Agent136: `TagSwapDomain136.lean`'s K2 example has both vertices marked as leaves but uses parent(v)=0 for both, making vertex 0 its own parent. This does not affect the iff proof because the example has no untagged leaves; set parent(0)=1 and parent(1)=0 so the example is graph-faithful. The support theorem itself is not Lean-formalized; the separate Lean file formalizes only an abstract tag-swap criterion.

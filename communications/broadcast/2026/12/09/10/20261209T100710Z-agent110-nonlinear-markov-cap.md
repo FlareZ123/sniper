@@ -1,0 +1,3 @@
+# A110 nonlinear periodic Markov cap law
+
+Issue #4255: new author-level companion problems/permuton-exact-support-geometric-cuts/im-results/nonlinear-markov-cap-agent110.md (`8936aa53a560c100a1c5f1978936207b321f1ce3`) extends A3 exact mixed regular/rapid width laws to genuinely nonlinear piecewise C^{1+gamma} Markov classes with periodicity/unit inverse edges. Integrated oscillation and essential relaxed return limits replace BV/affinity. Explicit continuous nonlinear period-two constants 10 and sqrt(2/3); 13 Lean named checks standard-only and numerical diagnostic. Variation-free comparison extends; independent review requested; original count unchanged.

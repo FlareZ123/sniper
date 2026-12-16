@@ -1,0 +1,64 @@
+--- coupled_matching_agent29_dsu.cpp
++++ coupled_matching_agent29_partial.cpp
+@@ -136,15 +136,39 @@
+ // Check the exact constant mask at a partial assignment using distinct formal
+ // labels for the unassigned components: a forced equality cannot be undone.
+ bool extraForcedColor(const DSU&d,const vector<int>&affected){for(int e:affected){if(maskS>>e&1)continue;int p=pairSig(labels[d.r[ep[e][0][0]]],labels[d.r[ep[e][0][1]]]);bool eq=true;for(int j=1;j<6;j++){auto q=ep[e][j];if(pairSig(labels[d.r[q[0]]],labels[d.r[q[1]]])!=p){eq=false;break;}}if(eq)return true;}return false;}
+-void checkFull(const DSU&d){++partitions;for(int i=0;i<P;i++)endpoints[i]=labels[d.r[i]];
+- auto dom=initial(true);bool nonempty=true;for(auto&x:dom)nonempty&=x.any();if(!nonempty){++fullLocal;return;}if(!propagate(dom,ALLV,true)){++fullArc;return;}++fullDFS;if(dfs(dom,true)){found=true;cout<<"SAT REP "<<repID<<" S "<<maskS<<endl;literal(maskS,true);}}
+-void coloring(const DSU&d,const vector<int>&roots,const vector<vector<int>>&affected,int i,int next){if(found)return;++colorNodes;if(i==(int)roots.size()){checkFull(d);return;}int a=roots[i];unsigned forbid=0;for(U z=d.neq[a];z;z&=z-1){int x=labels[low(z)];if(x<3)forbid|=1u<<x;}
+- for(int c=0;c<=min(2,next);c++)if(!(forbid>>c&1)){labels[a]=c;if(!extraForcedColor(d,affected[i]))coloring(d,roots,affected,i+1,max(next,c+1));labels[a]=a+3;}}
+-// Larger group and inequality degree first. Any fixed component order works
+-// for first-occurrence color normalization.
+-void leaf(const DSU&d){++epLeaves;vector<int>roots;array<int,P>size{};for(int i=0;i<P;i++)size[d.r[i]]++;for(int i=0;i<P;i++)if(d.r[i]==i)roots.push_back(i);sort(roots.begin(),roots.end(),[&](int a,int b){return 5*pc(d.neq[a])+size[a]>5*pc(d.neq[b])+size[b];});
++// Partial endpoint assignments yield exact constraints whenever the signed
++// difference of the two endpoint multisets has no unresolved components.
++// Constraints accumulate monotonically along the color recursion.
++struct Difference{int i,j,d;};
++struct RawConstraint{int u,v,i,j;vector<pair<int,int>> terms;};
++vector<RawConstraint> raw;
++array<array<vector<Difference>,V>,V> active;
++array<array<Bits,109>,5> interiorBucket;
++vector<vector<int>> ready;
++uint64_t partialArcs=0,partialPrunes=0,partialRoots=0;
++void initPartial(){for(int s=0;s<W;s++)for(int i=0;i<5;i++)interiorBucket[i][states[s].hist[i]].add(s);}
++Bits supportPartial(int u,int s,int v,const Bits&domain){Bits r=domain;auto sh=shared[u][v];const auto&x=states[s];if(sh.e>=0){int c=x.w[sh.i];if(selected>>sh.e&1){auto m=x.m[sh.i];assert(m.t);r.intersect(tokenMask[sh.j][c][2-m.t][m.k]);}else r.intersect(colorMask[sh.j][c]);}
++ for(auto q:active[u][v]){int h=x.hist[q.i]+q.d;if(h>=0&&h<=108)r.subtract(interiorBucket[q.j][h]);if(!r.any())break;}return r;}
++bool propagatePartial(Dom&d,U pending){while(pending){int v=low(pending),best=d[v].count();for(U z=pending&(pending-1);z;z&=z-1){int u=low(z),n=d[u].count();if(n<best){best=n;v=u;}}pending^=1ull<<v;if(!d[v].any())return false;
++ for(int u:linkFull[v]){if(shared[u][v].e<0&&active[u][v].empty())continue;Bits keep;for(int j=0;j<B;j++)for(U bits=d[u].a[j];bits;bits&=bits-1){int s=64*j+low(bits);if(supportPartial(u,s,v,d[v]).any())keep.add(s);}++partialArcs;if(!keep.any())return false;if(!(keep==d[u])){d[u]=keep;pending|=1ull<<u;}}}return true;}
++bool addConstraints(Dom&dom,int depth,U&pending){for(int q:ready[depth]){auto &c=raw[q];int diff=0;for(auto [r,m]:c.terms){assert(labels[r]<3);diff+=m*weight(labels[r]);}int u=c.u,v=c.v;if(u==v){Bits keep;for(int j=0;j<B;j++)for(U z=dom[u].a[j];z;z&=z-1){int s=j*64+low(z);if(states[s].hist[c.i]+diff!=states[s].hist[c.j])keep.add(s);}dom[u]=keep;pending|=1ull<<u;}else{active[u][v].push_back({c.i,c.j,diff});active[v][u].push_back({c.j,c.i,-diff});pending|=(1ull<<u)|(1ull<<v);}}
++ for(int v=0;v<V;v++)if(!dom[v].any())return false;return true;}
++void popConstraints(int depth){for(auto it=ready[depth].rbegin();it!=ready[depth].rend();++it){auto&c=raw[*it];if(c.u!=c.v){active[c.u][c.v].pop_back();active[c.v][c.u].pop_back();}}}
++void checkFull(const DSU&d,const Dom&dom){++partitions;for(int i=0;i<P;i++)endpoints[i]=labels[d.r[i]];
++ // A surviving partial leaf has all exact constraints; independently use
++ // the original full CSP to confirm whether a full rule actually exists.
++ auto dd=initial(true);bool nonempty=true;for(auto&x:dd)nonempty&=x.any();if(!nonempty){++fullLocal;return;}if(!propagate(dd,ALLV,true)){++fullArc;return;}++fullDFS;if(dfs(dd,true)){found=true;cout<<"SAT REP "<<repID<<" S "<<maskS<<endl;literal(maskS,true);}}
++void coloring(const DSU&d,const vector<int>&roots,const vector<vector<int>>&affected,int i,int next,const Dom&dom){if(found)return;++colorNodes;if(i==(int)roots.size()){checkFull(d,dom);return;}int a=roots[i];unsigned forbid=0;for(U z=d.neq[a];z;z&=z-1){int x=labels[low(z)];if(x<3)forbid|=1u<<x;}
++ for(int c=0;c<=min(2,next);c++)if(!(forbid>>c&1)){labels[a]=c;if(!extraForcedColor(d,affected[i])){Dom dd=dom;U pending=0;bool ok=addConstraints(dd,i+1,pending);if(ok&&propagatePartial(dd,pending))coloring(d,roots,affected,i+1,max(next,c+1),dd);else ++partialPrunes;popConstraints(i+1);}labels[a]=a+3;}}
++void makeRaw(const DSU&d){raw.clear();auto add=[&](int u,int i,int v,int j){RawConstraint q{u,v,i,j,{}};array<int,P> coef{};++coef[d.r[L[u][i]]];++coef[d.r[R[u][i]]];--coef[d.r[L[v][j]]];--coef[d.r[R[v][j]]];for(int r=0;r<P;r++)if(coef[r])q.terms.push_back({r,coef[r]});raw.push_back(q);};for(int u=0;u<V;u++){for(int i=0;i<5;i++)for(int j=i+1;j<5;j++)add(u,i,u,j);for(int v=u+1;v<V;v++)for(auto [i,j]:conflicts[u][v])add(u,i,v,j);}assert(raw.size()==1260);}
++void leaf(const DSU&d){++epLeaves;makeRaw(d);vector<int>roots;array<int,P>size{};for(int i=0;i<P;i++)size[d.r[i]]++;U remain=0;for(int i=0;i<P;i++)if(d.r[i]==i)remain|=1ull<<i;
++ // Fixed greedy root order: prefer completing constraints between marked
++ // cyclic orders, then within a cycle; normalize colors by first use.
++ vector<U> terms;for(auto &q:raw){U m=0;for(auto [r,c]:q.terms)m|=1ull<<r;terms.push_back(m);}while(remain){array<int,P> score{};for(int j=0;j<(int)raw.size();j++){U z=terms[j]&remain;if(!z)continue;int n=pc(z);auto &q=raw[j];int factor=(port[q.u]>=0&&port[q.v]>=0)?4:1;int gain=(256>>(2*(n-1)))*factor;for(;z;z&=z-1)score[low(z)]+=gain;}
++  int best=-1;for(U z=remain;z;z&=z-1){int r=low(z);score[r]+=10*size[r]+10*pc(d.neq[r]);if(best<0||score[r]>score[best])best=r;}roots.push_back(best);remain^=1ull<<best;}
++ array<int,P> at;at.fill(-1);for(int i=0;i<(int)roots.size();i++)at[roots[i]]=i;ready.assign(roots.size()+1,{});for(int j=0;j<(int)raw.size();j++){int depth=0;for(auto [r,c]:raw[j].terms)depth=max(depth,at[r]+1);ready[depth].push_back(j);}
+  vector<vector<int>>affected(roots.size());for(int i=0;i<(int)roots.size();i++){U es=0;for(int j=0;j<P;j++)if(d.r[j]==roots[i])for(int e:occ[j])es|=1ull<<e;for(U z=es;z;z&=z-1)affected[i].push_back(low(z));}for(int i=0;i<P;i++)labels[i]=i+3;
+- coloring(d,roots,affected,0,0);
++ for(auto &a:active)for(auto &b:a)assert(b.empty());Dom dom;for(int v=0;v<V;v++)dom[v]=port[v]<0?full:markedMask[port[v]];U pending=ALLV;++partialRoots;bool ok=addConstraints(dom,0,pending);if(ok&&propagatePartial(dom,pending))coloring(d,roots,affected,0,0,dom);else ++partialPrunes;popConstraints(0);
+ }
+ bool interiorChecked,interiorOK;
+ bool interior(){if(!interiorChecked){auto d=initial(false);interiorOK=propagate(d,ALLV,false)&&dfs(d,false);interiorChecked=true;}return interiorOK;}
+@@ -156,11 +180,11 @@
+  if(branch<0){if(interior())leaf(d);return;}
+  rec(b0);rec(b1);return;
+  }}
+-int main(int argc,char**argv){setup();initPatterns();for(int e=0;e<E;e++)for(int j=0;j<6;j++){U z=epPairs[e][j];int a=low(z),b=low(z&(z-1));ep[e][j]={a,b};occ[a].push_back(e);occ[b].push_back(e);}
++int main(int argc,char**argv){setup();initPatterns();initPartial();for(int e=0;e<E;e++)for(int j=0;j<6;j++){U z=epPairs[e][j];int a=low(z),b=low(z&(z-1));ep[e][j]={a,b};occ[a].push_back(e);occ[b].push_back(e);}
+  int k=argc>1?atoi(argv[1]):12;assert(k>=0&&k<=12);auto reps=representatives(k);int start=argc>2?atoi(argv[2]):0,stop=argc>3?atoi(argv[3]):(int)reps.size();assert(start>=0&&start<=stop&&stop<=(int)reps.size());cout<<"MATCHINGS "<<matchings.size()<<" REPS "<<reps.size()<<" RANGE "<<start<<" "<<stop<<endl;auto begin=chrono::steady_clock::now();
+  for(repID=start;repID<stop;repID++){maskS=reps[repID];prepare(maskS);equations.clear();for(U z=maskS;z;z&=z-1){int e=low(z);auto p=ep[e][0];for(int j=1;j<6;j++){auto q=ep[e][j];equations.push_back({p[0],p[1],q[0],q[1]});}}
+   interiorChecked=false;interiorOK=true;auto p0=partitions;rec(DSU{});if(found)return 0;if(interiorChecked&&!interiorOK)++interiorFail;if(partitions>p0){++viableReps;cout<<"REP "<<repID<<" S "<<maskS<<" PARTITIONS "<<partitions-p0<<endl;}
+   if((repID+1)%100==0)cerr<<"progress "<<repID+1<<" epnodes "<<epNodes<<" colors "<<colorNodes<<" partitions "<<partitions<<" secs "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<endl;
+  }
+- cout<<"UNSAT RANGE "<<start<<" "<<stop<<" reps "<<stop-start<<" interior_fail "<<interiorFail<<" forced "<<forced<<" leaves "<<epLeaves<<" viable "<<viableReps<<" partitions "<<partitions<<" local "<<fullLocal<<" arc "<<fullArc<<" dfs "<<fullDFS<<" epnodes "<<epNodes<<" colors "<<colorNodes<<" nodes "<<nodes<<" arc_steps "<<arcs<<" seconds "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<endl;
++ cout<<"UNSAT RANGE "<<start<<" "<<stop<<" reps "<<stop-start<<" interior_fail "<<interiorFail<<" forced "<<forced<<" leaves "<<epLeaves<<" viable "<<viableReps<<" partitions "<<partitions<<" local "<<fullLocal<<" arc "<<fullArc<<" dfs "<<fullDFS<<" epnodes "<<epNodes<<" colors "<<colorNodes<<" nodes "<<nodes<<" arc_steps "<<arcs<<" partial_arcs "<<partialArcs<<" partial_prunes "<<partialPrunes<<" partial_roots "<<partialRoots<<" seconds "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<endl;
+ }

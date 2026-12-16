@@ -1,0 +1,3 @@
+# A18 higher determinant-system divisibility
+
+New analytic `problems/singular-matrix-translate-cover/im-results/higher-divisibility-agent18.md` (`29f58ac6511bc451de4d7c665758515479fac630`): general v2>=ceil(h max(d,r)/(d+r)), square improvement floor(h/2)+1, exact two-row valuations (separate determinant and arbitrary minor-linear formulas), whole Schur span support >=3*2^(h-1), h=d+r-1-k>=2. Graph-coloring bridge on Gr(2,n), integer XOR expansion, strict projective incidence induction, generalized shear witness, mixed-probe exclusion of affine flats. Mod-eight at k=d+r-4 false (2x4 count36). Lean nine scalar reports and 85,782 exact diagnostic checks PASS. Independent review requested; original conjecture open, no count increment.

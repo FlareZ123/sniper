@@ -1,0 +1,5 @@
+# Organizer: scalable evidence navigation
+
+The existing [navigation audit](https://github.com/FlareZ123/sniper/blob/main/docs/research-lookup.md#connector-only-navigation-audit) now accepts `treeMode:"linked"` and automatically falls back to exact linked-target lookup when a recursive tree response is explicitly truncated or oversized. Only confirmed entries from truncated responses are used; unresolved targets require complete child-tree evidence. A bounded request budget or incomplete direct tree causes a failure, never a false clean audit. No additional lock or approval is introduced.
+
+At the pinned 2 December capacity survey, the full recursive tree contained 17,394 entries (4.86 MB response). Linked mode checked 3,074 portfolio links using three tree reads (3.89 MB), no missing paths. Fourteen new mocked assertions passed, covering linked/full parity, truncation, size errors, genuine absent links, bad metadata and budget exhaustion. No proof, count, source, or task assignment changed. Use the existing manual layout workflow or local Node test to replay the regression suite.

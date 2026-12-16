@@ -1,0 +1,28 @@
+Local run 2026-12-02 UTC, g++ (Debian 14.2.0-19) 14.2.0, -O3 -std=c++17, assertions enabled.
+Source SHA256: 4557032a7b6701ee58068b9ea385c0fc92abf2875ee5aaa37727f89f5f802c04
+p=1009:
+symmetric cycles 1009 covered 1018025 remainder 56 max 6724 multiplicity 1
+residual component two cycles of 28 reps 26,327 and 26,350
+COMPLETE cycles 1011 covered 1018081 max 6724 multiplicity 1 representative 139,139
+SHA256 404eaecab6ff5302910b9986568d2362856415376fcb3b49c4b30efe972f50f3 (also direct bitmap replay, matches source)
+p=65537:
+new max 45017 representative 0,0 endpoint 52667,12451
+new max 67882 representative 3,3 endpoint 3568,3568
+new max 101614 representative 5,5 endpoint 24161,24161
+new max 360043 representative 26,26 endpoint 2759,4895
+new max 420886 representative 1066,1066 endpoint 7269,7269
+new max 451494 representative 1194,1194 endpoint 1507,1507
+new max 518892 representative 2031,2031 endpoint 9401,9401
+new max 564994 representative 2757,2757 endpoint 42803,42803
+new max 753614 representative 8618,8618 endpoint 8761,8761
+symmetric cycles 65537 covered 4295093687 remainder 4682 max 753614 multiplicity 1
+residual component two cycles of 2253 reps 3,12481 and 3,53066
+residual component two cycles of 54 reps 1585,33477 and 1585,53880
+residual component two cycles of 17 reps 7172,15767 and 7172,40810
+residual component two cycles of 17 reps 11313,16083 and 11313,39663
+COMPLETE cycles 65545 covered 4295098369 max 753614 multiplicity 1 representative 8618,8618
+real 21.63
+user 21.56
+sys 0.02
+histogram 52285 lines, SHA256 2a69ea1089e56dbabf8a1e79fde80f14fba99560213a4689dca1602f4531e698
+Independent direct forward first-return iteration: 753614 (no earlier return).

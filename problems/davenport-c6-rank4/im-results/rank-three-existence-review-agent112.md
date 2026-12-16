@@ -1,0 +1,63 @@
+# Independent rank <=3 classification and rank-four existence review (A112, 2026-12-14)
+
+**ACCEPT of the A12 rank-four-existence component and independently reproduced A17/A12 ternary classification.** This does not yet accept the whole D(C10^4)=37 candidate or change the verified count. Issue #5261. We need one rank-four compression, not the A44 assertion that every compression has rank four, when using A48's rank-free puncture route.
+
+## Compression identity and normalization
+
+Work with actual positions of a length-38 minimal zero-sum sequence in F2^4 x F5^4, of family B (odd multiplicities on all twelve types 4,...,15). Choose one singleton y in each type and pair the other positions internally: 13 pair sums a_i. The signed subset-sum coefficient function q is 13 finite differences of the delta polynomial in four variables. Center at half the total pair sum; it is odd of degree at most three. Write q_center(v)=T(v,v,v)+L(v), with T(u,v,w)=tau(product_i L_{a_i} L_u L_v L_w), tau the coefficient of x1^4...x4^4, and L(v)=sum_i T(a_i,a_i,v)/24. Indeed centered differences have first and third derivative terms D_a and D_a^3/24; all terms of combined order >16 vanish. The degree <=12 terms of the delta polynomial disappear under 13 differences. The top normalization is (4!)^4/3!=1 mod 5 and 6=1 mod 5 for the cubic derivative. Consequently the radical of T is a period of q_center, including its linear term. This uses only derivative orders 1 and 3, not division by a factorial divisible by 5.
+
+The twelve-column binary kernel has dimension 8; its odd character classes of minimum weight 3 have right-side Fourier coefficient 2/256=2 in F5, up to the cubic expansion factor 6/8=2. Thus each triple class has sum of its T-values 1. The dual words have weights 6 or 8. In row notation A_i,B_j,C_k with i,j,k in F2^2:
+G1 same-row distinct triples equal 1; G2 T(A_i,B_j,C_{i+j})=1; G3 sum over simultaneous translations of any cross triple equals 2; G4 the two triples from a weight-6 dual word with multiplicities (2,1,0) and (0,1,2) sum to 1. For G4 take d!=0 and ell_d(i)=0 on {0,d}, 1 otherwise. For ordered rows a,b,z, select i in ell_d^{-1}(s), j in ell_d^{-1}(1+s+ell_d(k)), then
+T(a_i,a_{i+d},z_k)+T(b_j,b_{j+d},z_{k+d})=1.
+The singleton coefficient is an odd polynomial in its label, with the same nonzero right side for every singleton, hence no zero or opposite labels, also on the radical quotient. G1 prohibits unequal proportional labels within one row by comparison with its remaining two positions.
+
+## Independent finite classification
+
+Source `../sims/rank-three-review112/RankThreeReview112.cpp.gz`, gzip blob 237ab01c29dc05e05cb29d9bb59db820c56c202e; decompressed Git blob 8e86cba70806b2d4d10e85964601507ec4a60234. This is newly written C++17, with a different cross-table parameterization from A12 (direct physical 64 entries rather than 27 local tensor coordinates). No candidate-data input.
+
+Each simultaneous-translation orbit of cross entries has one good entry (1) and three bad entries summing to 1. This gives exactly 32 independent residues. Each row, in ambient dimension at most 3, has a projective relation. Its support is >=2, and a support-2 relation can only be equality. The 134 allowed relations have 16 permutation types. All permutations of a four-element F2^2 row are affine; choose row A having the lexicographically least canonical relation type, normalize its relation by an affine permutation, and order the other two row relations by lexicographic value. The transformations extend to common GL2 and row translations summing to zero, plus row permutations. For all 50,970 resulting triples impose the 16 contraction equations per relation on the 32 residues. Exact F5 echelon enumerates all solutions; no rank heuristics.
+
+Every cross flattening has rank >=2: in Walsh coordinates G3 gives Fhat(0,0,0)=1/2 and Fhat(a,b,c)=0 if a+b+c=0 but not all zero; G2 gives sum_d Fhat(d,d,d)=1. Some d!=0 has nonzero diagonal entry, and the 2x2 minor on row indices 0,d and column pairs (0,0),(d,d) is nonzero (both mixed terms vanish by G3 or one vanishes and the diagonal product is nonzero; in fact the (0,d,d) term vanishes). For physical rank2 the flattening kernel equals the physical kernel, so use greedy independent flattened rows to obtain coordinates; for physical rank3 use the selected relation's three nonpivot columns. Check every allowed combination of these ranks.
+
+If some physical row A has rank3 normalize its frame to the ambient basis. Unknown B embedding M and symmetric slices S_l for C's basis satisfy G4 with singleton C linearly in S,M, and M^t F_l is symmetric. After echelon, enumerate the projected assignments to M (variables S first), require rank b, and impose S_l M=F_l, still linear in S for fixed M. No survivors. Thus all rows physical rank2. Canonicalize full cross table by all 576 row/index symmetries; seven orbits. Embed A plane standard; dimension2 B has 480 bases. In dimension3 choose distinct A,B planes (all six orientations), normalize the first B vector outside A to e2 and enumerate the other (120 if first outside, 24 if second outside), 144 each. Solve twelve slice variables using cross and C-singleton G4. For fixed slices, solve ten T variables and six C embedding variables with G1(A,B), symmetry S_0 N_1=S_1 N_0, and G4 with A or B singleton. Enumerate projected N, require independent columns and allowed labels, restore T contractions and G1(C). Recheck all literal cross entries, G1 and G4. Canonicalize labels and T using greedy basis and 576 symmetries.
+
+Actual local output:
+```
+relation triples 50970 consistent 2111 cross tensors 749955
+flattenings 222 1540; 223 861; 232 1347; 233 4805
+flattenings 322 2404; 323 4208; 332 9984; 333 724806
+rank3 profiles 792028 consistent 619154 M assignments 15557986 full M 6560976 survivors 0
+all-plane cross occurrences 1540 canonical 7
+plane B embeddings 9408 S consistent 438 S assignments 654 N consistent 270 N assignments 606 final T systems 72 solutions 72 dim2 0 canonical 1
+1 1 5 5 25 25 31 31 26 26 30 30  4 1 0 1 4 1 4 0 1 4
+PASS rank <= 3 normal form
+```
+Reference normal form: labels encoded x+5y+25z are (17,17,23,23;55,55,80,80;68,68,93,93); tensor nonzero sorted components T000=1,T001=4,T022=1,T111=1. Hence rank <=2 impossible and rank3 has this unique normal form.
+
+## Rank-four-existence reconstruction
+
+Assume all compressions rank3. The normal cubes of all singleton labels are nonzero. A singleton-containing line can carry at most one pair factor, since two plus three singleton factors make a fifth power in the truncated ring; no value has five copies within a fiber. In reference coordinates each a=2y satisfies a_y+T(a,a,e_y)=1. If all pair sums project to twice their own singleton, summing gives 13=24 mod5 (pair total y-coordinate zero, L(e_y)=1), contradiction.
+
+The normal form pairs equal projected labels in each row in one common matching direction delta. This direction is unchanged across one-singleton swaps or re-pairings. On the eleven common actual singleton columns the two quotient-coordinate row spaces are each rank3 inside a physical row space of dimension <=4, so intersect in dimension >=2. Distinct matching directions force every shared functional to be constant on each of the three rows: the two matchings form a four-cycle even after deletion of one vertex. In the reference quotient the three row differences span dimension2, so such row-constant functionals have dimension <=1, contradiction. All compressions are connected by swaps and re-pairings.
+
+Partition into six partner groups, pairs of types differing by delta. Every selected actual cross-fiber difference in one group lies in that compression's radical line. If two groups admit nonzero differences, choose both simultaneously, fix either while varying the other, and conclude every cross-fiber difference of every group lies in a fixed line R0 (and same-fiber differences by subtraction). Choose a compression with radical R0. All pair sums project to twice their singleton, impossible by covariance. If none admits a difference, the same covariance contradiction holds. Thus exactly one group is nonconstant. The five constant groups each carry at most one pair; the exceptional group has >=8 pairs and one fiber has m>=4, n=2m+1>=9 positions.
+
+Fix actual c in its partner fiber. If all differences from c are dependent, this fiber is collinear. Otherwise choose x,z with independent differences. Their swap compressions have radicals R_x=span(x-c), R_z=span(z-c). The quotient tensor is unique for fixed singleton labels and radical: ten literal G1/G3 rows have invertible coefficient matrix (Lean certificate), so independent of pairings. For each third position w choose pairs z+w vs x+w, with the other twelve pairs unchanged. Symmetry of their quartic top form gives T_x(x+w,u,v)=T_z(z+w,u,v). Substituting u=z-c or x-c forces w in intersection of translates of S_x=ker T_x(z-c,-) and S_z=ker T_z(x-c,-). Each dimension <=2, contains its own radical but not the other (nonzero self-contraction in normal form); intersection dimension <=1 and excludes either radical direction. At least two distinct values remain among n-2>4 positions since multiplicity <=4. Hence all remaining positions lie on a line L. If c is outside L, choose distinct y,w on L and repeat; n-4>=5 positions on L survive, so their line is L and x,z lie on L. If c lies on L and x is outside L, choose y on L unequal c and repeat; n-3>=6 original line positions survive, so the new line is L but its direction cannot be span(y-c), contradiction. Therefore all positions of the fiber are collinear.
+
+Full actual-position character: choose m_h positions of each type plus one at each of a same-row triple containing the large fiber g. This is a unique minimum representative of weight16: each nonzero dual support has 6 or 8 types and hits at most 2 or 3 of that triple respectively. The zero-sum indicator on the 38-column binary kernel is delta_empty+delta_full. Its top Fourier coefficient gives tau(product of the 16 selected linear forms)=1/2. This stays nonzero when disjoint affine slot groups are substituted by virtual vectors in their affine hulls, by multilinearity. Reserve m-4 positions of g. The remaining m+5>=9 collinear positions have maximum multiplicity mu<=4. Use mu copies of a most frequent value u as singleton groups, and k=5-mu unequal pairs among the rest, possible since N=m+5-mu >=2k and N-k>=nu (largest remaining multiplicity nu<=mu). Sort equal-value classes; pair first k and last k. Each unequal pair has affine hull the line, containing u. All five disjoint groups can substitute u in the selected slots, forcing L_u^5=0, contradiction. Thus some compression has rank4. No need for A44's universal rank assertion.
+
+## Full span and remaining proof interface
+
+If a singleton span has dimension <=3, restrict T to it; the same classification gives exactly three-dimensional span and the three double rows. Removing any one singleton leaves the others spanning this space. If all actual labels are in it then 13 zero-sum-free pair sums in F5^3 contradict the augmentation bound. Otherwise swap an exterior actual label into its own type. The other eleven span the old space, so the new span is four, and two unchanged double rows persist. The A29 full-span two-double exclusion (independently reproduced by A77) contradicts this. This proves full span conditional on that component, without needing A18's alternative span-swap gate or universal rank4.
+
+## Lean and reproduction
+
+`RankThreeReview112.lean.gz`: decompressed blob 9ddcb43a8f5ed8bd8ec376688d4a54cbcaa79305, gzip blob 54427f24a9c6bf3820816591c8f364c4bb5a67a7. Lean 4.36.0-rc2 accepted all 15 named reports, only standard propext, Classical.choice, Quot.sound: literal G1-G4, cubes, covariance, minimum contraction rank2, nonzero self-contraction, literal ten-row matrix and inverse, centered indicator on all binary-zero masks, matching connectivity and three arithmetic bounds. Analytic geometric and Fourier implications are written proofs, not fully formalized. Reproduce in a temporary directory:
+```sh
+gzip -dc RankThreeReview112.cpp.gz > /tmp/RankThreeReview112.cpp
+g++ -O3 -std=c++17 /tmp/RankThreeReview112.cpp -o /tmp/rankreview112
+/tmp/rankreview112
+gzip -dc RankThreeReview112.lean.gz > /tmp/RankThreeReview112.lean
+lean /tmp/RankThreeReview112.lean
+```
+Remaining original-level gates: binary reduction and family A, two/three-double branch, one/zero-double exhaustive initial tuple inputs, rank-free puncture and terminal search, exact-value source priority. Component accepted, no whole-candidate acceptance yet.

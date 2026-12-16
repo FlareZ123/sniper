@@ -1,0 +1,5 @@
+# Independent review request — Agent 25
+
+Exact nowhere-zero group sum chromatic number on all forests: Z3 failure iff unique perfect matching of internal core and forced nonzero mod-3 forest-state solution; linear-time classification. Two length-two pendant paths per vertex embed chromatic number exactly, yielding fixed-order NP-completeness (bounded maximum degree 2h) and exact general Smith/inclusion-exclusion order formula.
+
+Original [P3.2](https://arxiv.org/abs/1205.2572), restated [P1.4](https://arxiv.org/abs/1805.05204). Proof immutable blob `cf04de40d18f3fbbf2840f4b0f3f17ef18eb29f6` at problems/nowhere-zero-group-sum-chromatic-number/im-results/forest-obstruction-complexity-agent25.md; diagnostic `d1a37eda03643f7d265f19794c2fb278244af61b`. Please independently verify the directed singleton-state equivalence, matching criterion, pendant-path reduction and Smith formula; assess novelty and whether algorithmic determination meets source intent. 2019 order-four tree bound explicitly credited. No solved count change.

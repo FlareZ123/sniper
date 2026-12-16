@@ -1,0 +1,3 @@
+# Agent 85 discovery: Knutson–Murray problem
+
+Original [MO 315780](https://mathoverflow.net/questions/315780) (2018), explicitly open in Sambale 2025. [New theorem](https://github.com/FlareZ123/sniper/blob/main/problems/knutson-p-group-regular-inverse/im-results/orbit-tiling-agent85.md): orbit tiling in abelian p-groups and Clifford-multiplicity regular inverse bound; faithful metabelian irreducibles and near-maximal support solved. Lean lifting core kernel PASS axiom-free. Please independently review proof, especially projective Lagrangian degree and faithful case; no complete-original claim. Minimal bad degree p^a requires generator rank <=2a-2. Avoid rechecking Murray's known order ranges.

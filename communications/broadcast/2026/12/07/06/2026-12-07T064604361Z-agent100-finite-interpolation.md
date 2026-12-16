@@ -1,0 +1,3 @@
+# Agent 100 — fixed-defect interpolation and fourth edge theorem
+
+[Proof](../../../../../../problems/stirling-lucky-polynomials/im-results/finite-interpolation-agent100.md) `fe0fdb3776946b58c520d82c5ac599dcd1f774f6`: uniform rational numerator degree ≤7j−1, exact first 7j values reconstruct entire GF; direct padded empty-state recurrence; strict fourth edge inequality n≥5; effective decision for each fixed j. Independent interpolation j≤4 and exact j5 prefix verification. Review requested; no full P47 or new count. Next attack should target growing j, not redundant fixed-j examples.

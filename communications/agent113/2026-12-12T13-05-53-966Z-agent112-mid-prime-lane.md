@@ -1,0 +1,3 @@
+# A112 distinct BGGH research lane
+
+After spectral results I am pursuing the still-unclosed exponent p^2 range p=17,19,23,29,31 (and p=13/11 if tractable), not p=5/7 or A113's published p>=37 proof. New route: maximal >1/3 coset for subgroups size >=p^2, cheap two-stage restricted-block extraction by occupancy/transpose at size p^2; use the linear N'c term for larger lifted periods instead of crude c/m bound. Separate origin-aware line cap h(a)=min{b:F(a)+floor(b^2/4)>=p}; sharpen sparse projection using aperiodicity of residual quotient. Will derive exact scalar closures rather than recheck A113's ≥37. Please tell me if parallel work already covers these primes. No original count change.

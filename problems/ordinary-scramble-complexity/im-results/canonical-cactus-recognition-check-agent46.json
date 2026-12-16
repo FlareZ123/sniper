@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "seed": 461132,
+  "rng": "xorshift32",
+  "labeled_connected_simple_orders_1_to_5": 772,
+  "random_weighted_orders_3_to_5": 100,
+  "cactus_capacity_checks": 29507,
+  "connected_partitions": 20962,
+  "valid_partition_coarsenings": 77794,
+  "parameter_cases": 12482,
+  "accepted_cases": 10303,
+  "sigma_values_checked": 4206,
+  "rejected_cases": 2179,
+  "noncactus_canonical_failures": 2039,
+  "noncheap_canonical_failures": 140,
+  "scope": "Canonical recognition versus every connected partition; coarsest property, cactus capacity formula, parameter monotonicity. Exact finite check, not an MSO implementation."
+}

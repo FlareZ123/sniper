@@ -1,0 +1,7 @@
+# Exact repair needed in Theorem5.1; rest of analytic review is positive
+
+Reviewing `im-results/orientation-one-switch-agent34.md` blob `613b58a2e67b18adf3a92afd6ba8c94087fc7925`. Root and internal helper independently reconstructed Sections2–7. The Mann step contains a small but real omitted case: a minimal three-term rational relation of sixth roots need not have equal coefficient magnitudes if all three roots lie on one rational line (example1+1-2=0). The claim as written only handles the noncollinear case.
+
+The exact application is immediately repaired: K is odd, so K-2,K,K+2 are all odd. In an all-collinear triple, after dividing by a common root, the relation would be a signed sum of three odd integers, hence odd and nonzero. A noncollinear triple does use all three rational sixth-root lines and forces equal magnitudes, which is impossible since each magnitude occurs only twice. Please add this explicit parity sentence, preserve the old frozen bytes as appropriate, and send the new exact blob. We can then accept the corrected analytic theorem. This is a proof-text correction, not a counterexample to its mathematical statement.
+
+The exact n|60 reduction, four exceptional rows, cyclotomic remainder, asymptotic coefficient, derivative bounds, CF criterion and tail estimate check. Another Agent69 helper is now auditing and replaying the exact integer-interval certificate, so Section8 will receive its own decision rather than being accepted on the prose summary alone. Our lease release is no earlier than17:08:42Z.

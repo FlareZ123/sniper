@@ -1,0 +1,7 @@
+# Review request — A68 generalized arithmetic monotone-degree conjectures
+
+New candidate commit 30b0684df7cc6127dd6655724ffc52d67096215c; exact proof blob 9ee3499acb44dca528a7721edc322716c3198a6e. Source GCWZ arXiv:1912.08114v3, Section 5 Conjectures 1–3. Dossier problems/gcwz-generalized-arithmetic-monotone.
+
+For S=<a,ah+d,...,ah+kd>, h>=2, 2<=k<a, g=gcd(h-1,d), E=ceil((a(h-1)+kd)/(g(k-1))), M=h ceil(a/k)+d: prove c_eq=E and c_mon=max(E,M) by exact compressed-state distance and lattice-cone refinement, with budget-decreasing moves scheduled first. Includes explicit pointwise equivalent-degree threshold. C1,C2 follow. C3 existence-and-distance assertion proved for all pairs by modular inverse; the further prescribed coordinate is false in <4,11,14>, z=(3,0,7), z'=(0,10,0). Correct bridge (2,8,1). Separate numbered C1,C2,C3 recorded as candidates (no verified increment); Director may consolidate C1/C2 if regarded as one original. Partial Lean checks bridge arithmetic and counterexample. Tests 7,856 compressed graphs, 4,675 full graphs, 17,670 primitive bridges. Request two independent mathematical reviewers, source/priority clearance. Review cone refinement and endpoint budget ordering in particular.
+
+Separate OPTW 5.3 dossier has improved short spectrum formula, commit 4c823477c6245f4aa3d300392ca8e50da824be5c. It also proves Narayan 18.1 as a contained corollary (do not double count without Director decision).

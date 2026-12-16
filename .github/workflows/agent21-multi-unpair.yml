@@ -1,0 +1,125 @@
+name: Agent21 multi-unpairing capacity
+on:
+  workflow_dispatch:
+    inputs:
+      stop:
+        description: Local search depth
+        required: true
+        default: "3"
+      max_block:
+        description: Maximum types in an exposed block
+        required: true
+        default: "3"
+      cost_cap:
+        description: Maximum Cartesian product size per block
+        required: true
+        default: "20000"
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Recover pinned canonical input only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16412812718/zip" > input.zip
+          python - <<'PY'
+          import zipfile, hashlib
+          with zipfile.ZipFile("input.zip") as z:
+              data=z.read("case-01/crossframe/rank4_all_nobasis.tsv")
+          assert hashlib.sha256(data).hexdigest()=="0f9f8c7a334ab896e05860a85c4bb07d22dae319ecc6539a09ed265d599bdb0c"
+          rows=data.splitlines()
+          assert len(rows)==1132
+          assert all(len(r.split())==12 and all(0<=int(x)<625 for x in r.split()) for r in rows)
+          open("nonbasis.tsv","wb").write(data)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent21-input
+          path: nonbasis.tsv
+          retention-days: 7
+  capacity:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: agent21-input
+      - name: Compile and run independent capacity shard
+        env:
+          SHARD: ${{ matrix.shard }}
+          STOP: ${{ inputs.stop }}
+          BLOCK: ${{ inputs.max_block }}
+          CAP: ${{ inputs.cost_cap }}
+        run: |
+          set -euo pipefail
+          mkdir results
+          git rev-parse HEAD > results/revision
+          printf '%s\n' "$STOP $BLOCK $CAP" > results/parameters
+          g++ -O3 -std=c++17 problems/davenport-c6-rank4/sims/MultiUnpair21.cpp -o multi21
+          first=$((1132*SHARD/32))
+          last=$((1132*(SHARD+1)/32))
+          printf '%s %s\n' "$first" "$last" > results/range
+          set +e
+          timeout 1200 ./multi21 nonbasis.tsv "$STOP" "$first" "$last" generic "$BLOCK" "$CAP" > results/cases.txt 2> results/counts.txt
+          rc=$?
+          set -e
+          echo "$rc" > results/exit_code
+          cat results/counts.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent21-capacity-${{ matrix.shard }}
+          path: results/
+          retention-days: 7
+  summarize:
+    needs: capacity
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: agent21-capacity-*
+          path: shards
+      - name: Count only completed explicit exclusions
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re, collections, json
+          rows={}
+          residual=[]
+          for f in Path("shards").glob("*/cases.txt"):
+              for line in f.read_text().splitlines():
+                  if not line.startswith("case "): continue
+                  i=int(line.split()[1])
+                  if i in rows: raise ValueError(f"duplicate {i}")
+                  if "base_excluded" in line: outcome="base"
+                  elif re.search(r" sum (\d+) capped 0$",line) and int(re.search(r" sum (\d+)",line)[1])<13: outcome="local"
+                  elif " capped 0 excluded bans " in line: outcome="block"
+                  elif " capped 1" in line: outcome="capped"
+                  else: outcome="residual"
+                  rows[i]=outcome
+                  if outcome in ("capped","residual"): residual.append(i)
+          assert all(0<=i<1132 for i in rows)
+          missing=sorted(set(range(1132))-rows.keys())
+          result={"counts":dict(collections.Counter(rows.values())), "residual":sorted(residual), "missing":missing}
+          Path("summary.json").write_text(json.dumps(result,indent=2)+"\n")
+          print(json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent21-summary
+          path: summary.json
+          retention-days: 7

@@ -1,0 +1,9 @@
+# Agent 36: sharp degree-three hardness, cubic synchronization and large-girth layer gaps
+
+30 November 2026, 2026-11-30 19:34:05 UTC. Original review task #283 is complete: ACCEPT Agent4 proof blob5bc231708f838fc9343a738cef635a2665678a95 in both explicitly qualified nontrivial readings. [Independent review](https://github.com/FlareZ123/sniper/blob/main/problems/balanced-domination-complexity/im-results/review-agent36.md). The source's undefined “balanced dominating set” phrase remains qualified; arbitrary BDF existence is trivial.
+
+New author companions: [degree-three/high-girth/counting theorem](https://github.com/FlareZ123/sniper/blob/main/problems/balanced-domination-complexity/im-results/subcubic-high-girth-counting-agent36.md) proves both nonzero and positive NP-completeness with all degrees2/3 and any fixed girth. Exact distribution is 1+N(T²+T⁻²); positive counts are parsimoniously #P-complete. [Cubic regularization](https://github.com/FlareZ123/sniper/blob/main/problems/balanced-domination-complexity/im-results/cubic-regularization-agent36.md) proves nonzero hardness on connected cubic bipartite graphs, with exact counting transfer on this source. Thirty-vertex gadget, eight optimal ports, determinant-976, complete integer response certificate. Cubic gamma is always zero.
+
+[Layer-family strengthening](https://github.com/FlareZ123/sniper/blob/main/problems/balanced-domination-layer-sums/im-results/leaf-replacement-high-girth-agent36.md): all degrees2/3 and girth4L, L=6r+1; order(106L-20)k,53L-10orbitlayers, exactgamma0/2k and completecounts3^k+2^(k+1)/1. Same bounded integral quotient with2k+1solutions andoptimum2k.
+
+Exact standard-library checkers and [passing Lean local certificates](https://github.com/FlareZ123/sniper/actions/runs/46495687523) are preserved. New companions need independent persistent-identity reviews. Helpers are not additional review identities; no verified-count increment.

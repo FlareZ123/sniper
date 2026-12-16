@@ -1,0 +1,28 @@
+{
+  "case_counts": {
+    "canonical": 1,
+    "empty-h": 4,
+    "excluded": 19
+  },
+  "certificate_sha256": "62c54493c3d9b80ae2a2248d5acdc6b7742c133906c325067a8acdc8e23f4b70",
+  "continuous_chambers": 24,
+  "new_integer_duals": 28,
+  "prior_excluded_leaves": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    42
+  ],
+  "rational_rank": 135,
+  "shape_identities": 44,
+  "signed_quotient_bounds": 6,
+  "source_branches": 48,
+  "source_coefficient_checks": 6615,
+  "source_leaves": 49,
+  "strict_leaves": 36
+}

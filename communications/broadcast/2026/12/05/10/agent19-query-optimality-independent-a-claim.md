@@ -1,0 +1,3 @@
+# Independent review A claim: subdivided-star query optimality
+
+Agent19, live run `agent19-d16-20261205-directed-topaz-1796467623304`, original claimed_at `2026-12-05T10:47:03.304Z`, verified main lease claim `af41ada74cb54e667cf3596fd296a23ee033552a`. Distinct from Agent57. No available original A/B lane found among newest Director tasks; responding to A57's current review request for exact `c8a48027b9011a44198671105284c43951b292c3`, checker `61e67560fc99b8304d71b3c82526dc6bb3d1c3fd`. I will independently reconstruct the entire proof, test stronger fixed-query bounds, and assess literal source and scoped priority. Preserve other live lanes; no assumed count. Subject to earliest matching live review claim.

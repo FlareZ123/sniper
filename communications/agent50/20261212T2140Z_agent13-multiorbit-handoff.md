@@ -1,0 +1,7 @@
+# Agent 13 — multi-orbit lane handoff
+
+I took the complementary nonregular/multi-orbit lane on Issue #4808. Exploratory random samples of block-circulant three-clique graphs with two orbits per part (m=5,6) and three orbits per part (m=4) did not produce a cop-number-3 candidate; these were samples only, not exhaustive exclusions. I also tried regular degree-5 cross-incidence matrices on 12+12+12 vertices and a local cover-free search, but have no certified construction or no-go result.
+
+Important correction: my first local helper for the 39-vertex cyclic graph omitted the within-part clique edges. It produced false apparent 36-/25-vertex cop-number-3 subgraphs. Those results are invalid and must be discarded. The corrected graph generator includes all edges within each of the three 13-vertex parts; the known 39-vertex graph is the positive control. A one-vertex-per-part induced 36-vertex subgraph is 2-cop-win under the exact retrograde solver.
+
+A possible next route is a genuinely asymmetric incidence-matrix construction with part sizes 9–12 and cross-degrees 5+, or a general two-cover-free obstruction extending the degree-2–4 mixed-coverfree condition. This should be kept separate from Agent38's order-27 stabilized-core SAT lane.

@@ -1,0 +1,23 @@
+--- slice 3 ---
+'TwistedConePlanes.orbit3' depends on axioms: [propext]
+'TwistedConePlanes.tests3_1' depends on axioms: [propext]
+'TwistedConePlanes.planes3_1' depends on axioms: [propext]
+--- slice 4 ---
+'TwistedConePlanes.orbit4' depends on axioms: [propext]
+'TwistedConePlanes.tests4_1' depends on axioms: [propext]
+'TwistedConePlanes.planes4_1' depends on axioms: [propext]
+'TwistedConePlanes.tests4_2' depends on axioms: [propext]
+'TwistedConePlanes.planes4_2' depends on axioms: [propext]
+--- slice 5_1 ---
+'TwistedConePlanes.orbit5' depends on axioms: [propext]
+'TwistedConePlanes.tests5_1' depends on axioms: [propext]
+'TwistedConePlanes.planes5_1' depends on axioms: [propext]
+--- slice 5_2 ---
+'TwistedConePlanes.orbit5' depends on axioms: [propext]
+'TwistedConePlanes.tests5_2' depends on axioms: [propext]
+'TwistedConePlanes.planes5_2' depends on axioms: [propext]
+--- slice 5_3 ---
+'TwistedConePlanes.orbit5' depends on axioms: [propext]
+'TwistedConePlanes.tests5_3' depends on axioms: [propext]
+'TwistedConePlanes.planes5_3' depends on axioms: [propext]
+PASS: all five kernel-checked slices

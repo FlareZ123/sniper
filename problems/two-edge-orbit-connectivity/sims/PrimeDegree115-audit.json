@@ -1,0 +1,48 @@
+{
+  "run_id": 49335840749,
+  "job_id": 151817307211,
+  "manifest": "manifest.json",
+  "manifest_sha256": "65a2f967dd8b7dcd6972cabae9404a4b6a40701a966c2a925d7a9d99f2e3655d",
+  "schema": 1,
+  "source": "problems/two-edge-orbit-connectivity/sims/PrimeDegree115.lean",
+  "source_blob": "b64db55bbde607caab94e3ee062b907084ea430e",
+  "claimed_revision": "bce4c16aae84b50a7a840637c5d62acf2df89572",
+  "status": "audited-within-allowlist",
+  "phases": {
+    "compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.225
+    },
+    "kernel_replay": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.171
+    },
+    "audit": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.315
+    }
+  },
+  "cases": [],
+  "outside_allowlist_count": 0,
+  "outside_allowlist": [],
+  "declarations_count": 13,
+  "declarations": [
+    "PrimeDegree115.atom_alternatives37",
+    "PrimeDegree115.atom_alternatives43",
+    "PrimeDegree115.named_alternatives37",
+    "PrimeDegree115.named_alternatives43",
+    "PrimeDegree115.even_walk_count_forces_zero",
+    "PrimeDegree115.complement_14_9_mu_zero",
+    "PrimeDegree115.complement_14_11_mu_zero",
+    "PrimeDegree115.complement_10_7_mu_zero",
+    "PrimeDegree115.complement_16_11_mu_zero",
+    "PrimeDegree115.complement_16_13_mu_zero",
+    "PrimeDegree115.component_divisibility_obstructions",
+    "PrimeDegree115.clique_join_counts",
+    "PrimeDegree115.explicit_clique_join_parameters"
+  ],
+  "scope": "Finite arithmetic support only; graph structure and new exact minima remain analytic."
+}

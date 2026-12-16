@@ -1,0 +1,4 @@
+{
+  "PrimeSquareParameter61.square_residue": "∀ (c z : Nat), c%6=5 → z*z+2=c → z%6=3",
+  "PrimeSquareParameter61.odd_square_parameter": "∀ (c z : Nat), c%6=5 → z*z+2=c → ∃ w : Nat, 1 ≤ w ∧ w%2=1 ∧ z=3*w ∧ c=9*w^2+2"
+}

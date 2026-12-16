@@ -1,0 +1,7 @@
+#include <bits/stdc++.h>
+using namespace std;int n,m,all;vector<int>a,ty;uint64_t cases=0,ok=0;bool found=false;
+bool prop(){for(int t=1;t<=all;t++){int k=__builtin_popcount((unsigned)t);if(k<2)continue;int c=0;for(int s:a)c+=__builtin_popcount((unsigned)(s&t))>=2;if(c<k)return false;}return true;}
+bool match(const vector<int>& p){vector<int> ed(n);for(int i=0;i<n;i++)ed[i]=(1<<p[i])|(1<<p[(i+1)%n]);for(int t=1;t<=all;t++){int c=0;for(int s:a){bool hit=false;for(int j=0;j<n;j++)if((t>>j&1)&&(s&ed[j])==ed[j]){hit=true;break;}c+=hit;}if(c<__builtin_popcount((unsigned)t))return false;}return true;}
+void check(){++cases;if(!prop())return;++ok;vector<int>p(n);iota(p.begin(),p.end(),0);for(int j=n-1;j>=0;j--){if(match(p))return;if(j)swap(p[j],p[j-1]);}found=true;cerr<<"FOUND:";for(int x:a)cerr<<" "<<x;cerr<<"\n";}
+void rec(int p,int lo){if(found)return;if(p==n){check();return;}for(int i=lo;i<(int)ty.size();i++){a[p]=ty[i];rec(p+1,i);}}
+int main(int argc,char**argv){n=atoi(argv[1]);m=n-1;all=(1<<n)-1;set<int>s{all,all^(1<<m)};for(int l=1;l<m;l++)for(int i=0;i<m;i++){int t=0;for(int j=0;j<l;j++)t|=1<<((i+j)%m);s.insert(t|(1<<m));if(l>=2)s.insert(t);}ty.assign(s.begin(),s.end());a.resize(n);if(argc>2){mt19937 gen(1);int L=atoi(argv[2]);while(L--&&!found){for(int& x:a)x=ty[gen()%ty.size()];check();}}else rec(0,0);cerr<<"n="<<n<<" types="<<ty.size()<<" cases="<<cases<<" ok="<<ok<<" found="<<found<<"\n";}

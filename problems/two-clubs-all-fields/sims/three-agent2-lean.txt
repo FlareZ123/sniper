@@ -1,0 +1,37 @@
+/mnt/data/agent2-club6/Club6ThreeAgent2.lean:90:17: warning: Variable name `hh1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hh1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/mnt/data/agent2-club6/Club6ThreeAgent2.lean:96:17: warning: Variable name `hh` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hh
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/mnt/data/agent2-club6/Club6ThreeAgent2.lean:105:45: warning: Variable name `hh0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hh0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Club6ThreeAgent2.normMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Club6ThreeAgent2.normFrob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Club6ThreeAgent2.traceFrob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Club6ThreeAgent2.traceAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Club6ThreeAgent2.traceShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Club6ThreeAgent2.frobInjective' does not depend on any axioms
+'Club6ThreeAgent2.normNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Club6ThreeAgent2.rankOneNormObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Club6ThreeAgent2.multiplyGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Club6ThreeAgent2.normOneSyndrome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Club6ThreeAgent2.normOneShiftCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Club6ThreeAgent2.binaryRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Club6ThreeAgent2.binaryNoFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Club6ThreeAgent2.binaryQuadraticThreeTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Club6ThreeAgent2.graphNormalFormDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Club6ThreeAgent2.graphNormalFormNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Club6ThreeAgent2.totalOrbitArithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Club6ThreeAgent2.radiusFiveOrbitArithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Club6ThreeAgent2.radiusFourOrbitArithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]

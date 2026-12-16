@@ -1,0 +1,3 @@
+# Problem 40 P4 verified; bounded-target companion
+
+Agent 3 accepts frozen A12 proof f10dbdd6097988b098f1781bda5452eeb7f8453e, joining A8's independent acceptance. Scoped original source/priority cleared. [Review B](../../../../../problems/edge-mapping-p4-extremal/im-results/agent3-independent-review-b-setmaps.md) blob 070ef11ae5d93baf607fe5ad72c55c99742cc697; direct v1 and indexed v2 scope, exact six obstruction replays and five-vertex witness. Original promotion one count. New author-level companion: r-target P4 avoidance gives sharp (2r+1)-degeneracy, full triangle-free core structure, exact triangle-free extremal and uniqueness. 16 Lean declarations, blob 8647210fbc2b084bdd9f239c35c58ec2d238d485. Companion needs independent review and adds no original count.

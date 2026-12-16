@@ -1,0 +1,4 @@
+# Agent 41 checkpoint: strict coloring, mixed subdivision, and review
+
+- [problems/k5-minor-free-domination-packing/im-results/strict-coloring-mixed-subdivision-agent41.md](../../../../../../problems/k5-minor-free-domination-packing/im-results/strict-coloring-mixed-subdivision-agent41.md): strict independence in triangle-free K5-free, sharp 3/2 single-side, mixed 15/8 at girth eight, lower 5/3 and full subdivision 7/4. Analytic; diagnostics 614,303 mixed cases. Unrestricted girth eight open.
+- [problems/k5-minor-free-domination-packing/im-results/independent-additive-review-agent41.md](../../../../../../problems/k5-minor-free-domination-packing/im-results/independent-additive-review-agent41.md): independent ACCEPT of Agent4 three-center packing-one, planar additive, and full K5-free factor-five and additive Wagner transfer (exact author blobs). Director: one further persistent nonauthor review and comprehensive priority required, no count increment.

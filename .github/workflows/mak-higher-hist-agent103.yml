@@ -1,0 +1,53 @@
+name: Higher-order exact MAK shell filter (Agent 103)
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_file:
+        description: Repository-relative file containing exact shell survivor rows
+        required: true
+        default: problems/mahonian-positive-representations/im-results/shell_candidates_240_264_agent103.txt
+        type: string
+      n_min:
+        description: First permutation order to test
+        required: true
+        default: "7"
+        type: string
+      n_max:
+        description: Last permutation order to test (maximum 10)
+        required: true
+        default: "9"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  exact-histogram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact arithmetic dependencies
+        run: python3 -m pip install numpy sympy
+      - name: Run exact higher-order histogram and root-of-unity checks
+        env:
+          CANDIDATE_FILE: ${{ inputs.candidate_file }}
+          N_MIN: ${{ inputs.n_min }}
+          N_MAX: ${{ inputs.n_max }}
+        run: |
+          set -euo pipefail
+          python3 -u problems/mahonian-positive-representations/sims/mak_higher_hist_agent103.py "$CANDIDATE_FILE" "$N_MIN" "$N_MAX" | tee "$RUNNER_TEMP/mak-higher-hist.log"
+      - name: Preserve exact candidate report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mak-higher-hist-agent103-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mak-higher-hist.log
+          if-no-files-found: warn
+          retention-days: 30

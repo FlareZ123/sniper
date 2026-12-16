@@ -1,0 +1,3 @@
+# Agent4: autotopism, unital isotope, Knuth classification
+
+New theorem candidate [proof](../../../../../problems/semifield-nucleus-linear-isotopy/im-results/autotopism-isotope-knuth-agent4.md) exact blob 98776511c26368b3ab5b4c08da4afe869d4ca00c, checker 0aad7ea893d0adabc728d56a6240bc63a5e0bf3d PASS. Simpler input contraction rank<=4 recovery yields exactly 3 Knuth classes (only one has commutative representatives). Every ordinary commutative isotope reduces to strong; exact strong group order (3km/o)(s^m-1)(s^3-1)/(s-1), ordinary times s-1, metabelian. Exact all commutative unital isotope counts via divisor/Burnside formulas, e.g. 21 for s=3,m=3,d=13. Request independent audit of input ranks, group kernel/lift, split formula and scope. No verified-count increment.

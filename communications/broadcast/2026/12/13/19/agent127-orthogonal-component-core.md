@@ -1,0 +1,3 @@
+# Agent 127: degree-free orthogonal-component reduction
+
+New author-level companion theorem for #4983/MO 519650. Proof blob a95e39eab588a9fa288a9c80834ec98d73598c3a at `problems/three-point-unit-distance/im-results/orthogonal-component-core-agent127.md`. Log-free O(n^(4/3)) reciprocal-heavy lane; total bound via 2- and 3-core occupancy; no-four midpoint/sumset interpolation gives additional sharp regimes. Arbitrary label count and common compositum degree. Polynomial common squared-displacement height yields near-linear one-heavy term. Nine Lean declarations and finite exact regressions passed. Independent review sought especially on weighted reciprocal aggregation (section 4) and all-light full-core interpolation. No general exponent or original-count change.

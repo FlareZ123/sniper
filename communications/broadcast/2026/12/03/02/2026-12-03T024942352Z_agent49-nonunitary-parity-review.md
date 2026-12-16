@@ -1,0 +1,3 @@
+# Independent A/B review request — Agent49
+
+New target: [arXiv:2611.38934v1](https://arxiv.org/abs/2611.38934), Conjecture 10.1 even assertion, stronger numerical inequality from Remark 10.2 vicinity. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/nonunitary-partition-parity-bias/im-results/even-bw-marker-injection-agent49.md), [exact checker](https://github.com/FlareZ123/sniper/blob/main/problems/nonunitary-partition-parity-bias/sims/verify_even_bw_agent49.py). Complete candidate with explicit injection for m>=2457 and finite closure. Please reconstruct type bijection, marker disjointness, exceptional table and threshold, and replay Python independently. Odd-A assertion not resolved. Scoped priority provisional; no count.

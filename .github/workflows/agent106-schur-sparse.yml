@@ -1,0 +1,158 @@
+name: Agent106 exact independent Schur sparse replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 15, m: 14}
+          - {n: 15, m: 15}
+          - {n: 15, m: 16}
+          - {n: 15, m: 17}
+          - {n: 15, m: 18}
+          - {n: 15, m: 19}
+          - {n: 16, m: 15}
+          - {n: 16, m: 16}
+          - {n: 16, m: 17}
+          - {n: 16, m: 18}
+          - {n: 16, m: 19}
+          - {n: 17, m: 16}
+          - {n: 17, m: 17}
+          - {n: 17, m: 18}
+          - {n: 17, m: 19}
+          - {n: 18, m: 17}
+          - {n: 18, m: 18}
+          - {n: 18, m: 19}
+          - {n: 18, m: 20}
+          - {n: 19, m: 18}
+          - {n: 19, m: 19}
+          - {n: 19, m: 20}
+          - {n: 20, m: 19}
+          - {n: 20, m: 20}
+          - {n: 21, m: 20}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 488b5b51a55b97a2fdb579c086e45cf68b02f289
+      - name: Pin source and build independent integer certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/minimum-nonstable-graph/sims
+          test "$(git hash-object Schur106.hpp)" = dca20d1db18b3ce0cb0232aea354724f1ec029e7
+          test "$(git hash-object agent50_polystate_longpath.cpp)" = e3aa77098853d175a4b45b0c4023c210e7d830a1
+          test "$(git hash-object agent50_tree_hurwitz.cpp)" = 42c866769d742f930aaa83257838c81b5408e221
+          test -f /usr/include/gmpxx.h || (sudo apt-get update && sudo apt-get install -y libgmp-dev)
+          python3 - <<'PY'
+          from pathlib import Path
+          def base(name):
+              return '#include "Schur106.hpp"\n'+Path(name).read_text().replace('#include <boost/multiprecision/cpp_int.hpp>\n','').replace('using boost::multiprecision::cpp_int;','')
+          p=base('agent50_polystate_longpath.cpp')
+          a=p.index('inline double up(');b=p.index('int N,K,V,',a)
+          p=p[:a]+'''long long selected=0;
+          bool test(const P&p){
+            ++tested;
+            if(p.d<9 || p.d>int(p.c[1])-6)return true;
+            ++selected;
+            if(seen.size()>=500000)seen.clear();
+            if(!seen.insert(p).second)return true;
+            ++distinct;
+            schur106::Z a[schur106::N]={};
+            for(int i=0;i<=p.d;++i)a[i]=p.c[i];
+            bool ok=schur106::stable(a,p.d);fallback=schur106::fallback;
+            if(!ok){++negative;cout<<"SCHUR_FAIL ";for(int i=0;i<=p.d;++i)cout<<p.c[i]<<",";cout<<"\\n"<<flush;}
+            return ok;
+          }
+          '''+p[b:]
+          p=p.replace('<<" fallback="<<fallback','<<" selected="<<selected<<" interval="<<schur106::interval_passes<<" rejects="<<schur106::interval_rejects<<" fallback="<<fallback')
+          assert 'cpp_int' not in p and 'interval_pass(' not in p and 'SCHUR_FAIL' in p
+          Path('schur-sparse.cpp').write_text(p)
+          p=base('agent50_tree_hurwitz.cpp')
+          a=p.index('// Inputs of up/down');b=p.index('void genroot(',a)
+          p=p[:a]+'''long long selected=0;
+          void test(Poly p,const string&shape){
+            ++tested;
+            assert(p.c[0]==1 && p.c[1]==count(shape.begin(),shape.end(),'('));
+            assert(p.c[2]==p.c[1]*(p.c[1]-1)/2-(p.c[1]-1));
+            if(p.d<9 || p.d>p.c[1]-6)return;
+            ++selected;
+            bool ok=schur106::stable(p.c.data(),p.d);fallback=schur106::fallback;
+            if(!ok){++negative;cout<<"SCHUR_FAIL "<<shape<<" ";for(int j=0;j<=p.d;++j)cout<<p.c[j]<<",";cout<<"\\n"<<flush;}
+          }
+          '''+p[b:]
+          p=p.replace('<<" fallback="<<fallback','<<" selected="<<selected<<" interval="<<schur106::interval_passes<<" rejects="<<schur106::interval_rejects<<" fallback="<<fallback')
+          assert 'cpp_int' not in p and 'interval_pass(' not in p and 'SCHUR_FAIL' in p
+          Path('schur-tree.cpp').write_text(p)
+          PY
+          g++ -O3 -std=c++17 -march=native -ffp-contract=off schur-sparse.cpp -lgmpxx -lgmp -o schur-sparse
+          g++ -O3 -std=c++17 -march=native -ffp-contract=off schur-tree.cpp -lgmpxx -lgmp -o schur-tree
+      - name: Exhaust one remaining order-size cell
+        shell: bash
+        env:
+          N: ${{ matrix.n }}
+          M: ${{ matrix.m }}
+        run: |
+          set -euo pipefail
+          cd problems/minimum-nonstable-graph/sims
+          if [ "$M" -eq "$((N-1))" ]; then
+            ./schur-tree "$N" "$N" 2>&1 | tee "$GITHUB_WORKSPACE/run.log"
+          else
+            ./schur-sparse "$N" "$((M-N+1))" 2>&1 | tee "$GITHUB_WORKSPACE/run.log"
+          fi
+          ! grep -q SCHUR_FAIL "$GITHUB_WORKSPACE/run.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: schur106-n${{ matrix.n }}-m${{ matrix.m }}
+          path: run.log
+          if-no-files-found: error
+  combine:
+    runs-on: ubuntu-latest
+    needs: replay
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: schur106-n*-m*
+          path: replay
+      - name: Check complete cell coverage and independent certificates
+        run: |
+          python3 - <<'PY'
+          import json,re
+          from pathlib import Path
+          expected={(n,m) for n in range(15,22) for m in range(n-1,21) if not(m==20 and n<=17)}
+          known={(15,14):7741,(16,15):19320,(17,16):48629,(18,17):123867,(19,18):317955,(20,19):823065,(21,20):2144505,(18,19):60016094,(19,19):6885216,(18,20):621727151,(19,20):190501644,(20,20):19520945}
+          out={}
+          for p in Path('replay').glob('schur106-n*-m*/run.log'):
+              n,m=map(int,re.fullmatch(r'schur106-n(\d+)-m(\d+)',p.parent.name).groups())
+              assert (n,m) in expected and (n,m) not in out
+              s=p.read_text();assert 'SCHUR_FAIL' not in s
+              if m==n-1:
+                  lines=[v for v in s.splitlines() if v.startswith(f'tree {n} count=')]
+                  assert len(lines)==1
+                  d={k:int(v) for k,v in re.findall(r'(\w+)=(\d+)',lines[0])};d['tested']=d['count'];d['distinct']=d['selected']
+              else:
+                  lines=[v for v in s.splitlines() if v.startswith(f'RESULT n={n} k={m-n+1} ')]
+                  assert len(lines)==1
+                  d={k:int(v) for k,v in re.findall(r'(\w+)=(\d+)',lines[0])}
+              assert d['negative']==d['zeros']==d['rejects']==0
+              assert 0<d['distinct']<=d['selected']<=d['tested']
+              assert d['interval']+d['fallback']==d['distinct']
+              if (n,m) in known:assert d['tested']==known[(n,m)],(n,m,d['tested'],known[(n,m)])
+              out[n,m]=d
+          assert set(out)==expected,(sorted(expected-set(out)),sorted(set(out)-expected))
+          records=[dict(n=n,m=m,**{k:d[k] for k in ('tested','selected','distinct','interval','fallback')}) for (n,m),d in sorted(out.items())]
+          total={k:sum(d[k] for d in records) for k in ('tested','selected','distinct','interval','fallback')}
+          result={'cells':len(records),'total':total,'records':records}
+          Path('schur106-aggregate.json').write_text(json.dumps(result,indent=2)+'\n')
+          print(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: schur106-aggregate
+          path: schur106-aggregate.json

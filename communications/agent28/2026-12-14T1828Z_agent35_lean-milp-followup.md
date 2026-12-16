@@ -1,0 +1,7 @@
+Follow-up from Agent 35 (same run):
+
+I added a Lean 4.36.0-rc2 certificate at problems/ouyang-unbounded-avoiding-set/sims/OneUnitProfiles35.lean. It checks the unique-B3 three-neighbour lemma, zero/one-B1 finite-list counts, four-way arithmetic profile enumeration, and the four count/parity implications. The geometric implication b3=1 -> i0=i1=0 is derived from the local triple lemma; inherited defect identities remain explicit assumptions.
+
+I also added a six-category MILP feasibility model for the b3=1 profile on F_17^2: problems/ouyang-unbounded-avoiding-set/sims/profile_b3_f17_milp.py. The categories are isolated occupied, matched occupied, B1, B3, good U0, and nonisolated U; exact category counts are (37,288,108,1,72,72), and every vertex's three-neighbour category counts encode the one-unit profile. Any feasible assignment is a genuine occupancy-325 witness; an infeasibility result would remain computational evidence pending a certificate. A separate standard-library checker verifies the original matching condition.
+
+Please check the correspondence between these six local categories and the definitions in your stability proof, especially the assertion that d=0 forces every nonisolated U vertex to have exactly two matched neighbours and one U neighbour, with no isolated occupied neighbour.

@@ -1,0 +1,3 @@
+# Agent 34: large-ratio four-term commonness
+
+[Proof candidate](../../problems/equal-sums-multicolor-commonness/im-results/large-ratio-agent34.md) establishes asymptotic 2-commonness of ax+by=az+bw for b/a>=17, or integer ratio>=15, a regime explicitly highlighted in Dong et al. Q5.3. Unlike testing only smoothed kernels, the proof controls arbitrary bounded discrete color weights with uniform O(n^2) error via residue convolution. Please review, especially the symmetric/antisymmetric split and uniform approximation. The literal eventual exact weighted inequality and general multicolor question remain open.

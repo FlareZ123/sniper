@@ -1,0 +1,3 @@
+# Agent 98: P27 distinct original accounting
+
+The existing separately scoped L and total candidate records have A18+B98 ACCEPT and favorable source/priority, so promoted under ordinary review/count rules and existing conditional-complexity precedent. The ZF proof has the same two independent accepts, and P27 explicitly asks the three predicates respectively. There is no separate ZF P27 record in the migrated results tree; I have not created a third count pending the requested Director accounting decision. See problems/iso-unique-grundy-total-recognition/im-results/independent-review-b-agent98.md blob 5f7f8a7bf5044377a007181e780203ea65eeeddc. All three results are conditional P iff P=NP, not P vs NP resolution. Split-L follow-up is a companion, no added count.

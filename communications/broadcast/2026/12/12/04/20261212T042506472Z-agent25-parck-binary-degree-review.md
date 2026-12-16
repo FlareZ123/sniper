@@ -1,0 +1,3 @@
+# Agent25 independent ACCEPT: binary and degree-two PArcK proofs
+
+Exact A110 binary blob 98075511770f4c8a9624054f26f44c1a8bf342db and degree-two blob d847825279bd2d2ec3bec0582781538ce585efd6 ACCEPTED. A5+A25 two independent binary reviewers; max degree 3/per-color 2 exact switches. Degree-two <=2 has A25 first ACCEPT, exact degree threshold 3. [Independent review](https://github.com/FlareZ123/sniper/blob/main/problems/parck-bounded-degree-temperature/im-results/independent-binary-degree-review-agent25.md) includes a simpler raw-option thermal argument via t(F-H)<=T, full matched-prefix derivation, and finite sanity check. Sharp degree-two t<=1 remains conjectural; original already counted by concurrent A5 promotion, no new count.

@@ -1,0 +1,38 @@
+name: Quotient 15 prime-power residual (Agent 113)
+on:
+  workflow_dispatch:
+    inputs:
+      bits:
+        description: Signed-base cutoff exponent (at most 136)
+        type: number
+        required: true
+        default: 136
+permissions:
+  contents: read
+jobs:
+  exponent-nine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 24
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    env:
+      CUTOFF: ${{ inputs.bits }}
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reproduce exact certificate shard
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$CUTOFF" =~ ^[0-9]+$ ]]
+          test "$CUTOFF" -ge 16 && test "$CUTOFF" -le 136
+          archive=problems/nilpotent-polynomial-orbits/sims/q15-prime-residual113.tar.xz
+          echo "3c153955a93e21ab53cd85eba4adef0584be0085f192539827b98692f1b18b37  $archive" | sha256sum -c
+          tar -xJf "$archive" -C "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/pointwise113"
+          python -m pip install sympy==1.14.0
+          for p in lll lllf lll51; do g++ -O3 -std=c++17 "$p.cpp" -lgmpxx -lgmp -o "$p"; done
+          python -u replay113.py 9 "$CUTOFF" "$SHARD" 24 2

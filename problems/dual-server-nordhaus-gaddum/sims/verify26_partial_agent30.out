@@ -1,0 +1,7 @@
+complete branches: zero common pair, and every pair has >=2 common neighbours
+basic certificates 4 max exact bound 92440000271/7140000000
+singleton certificates 19 max exact bound 1057961236303/81600000000
+centre thresholds [(2, 7), (3, 7), (4, 7), (5, 11), (6, 11), (7, 13), (8, 13)]
+structurally impossible [(2, 0), (2, 1), (3, 0), (4, 0), (5, 0)]
+remaining singleton (degree,high_count,centre_threshold) [(4, 3, 7), (4, 4, 7), (5, 2, 11), (5, 3, 11), (5, 4, 11), (5, 5, 11), (6, 1, 11), (6, 2, 11), (6, 3, 11), (6, 4, 11), (6, 5, 11), (6, 6, 11), (7, 2, 13), (7, 3, 13), (7, 4, 13), (7, 5, 13), (7, 6, 13), (7, 7, 13)]
+PASS: bounded six-server order-26 advance; eighteen singleton rows remain

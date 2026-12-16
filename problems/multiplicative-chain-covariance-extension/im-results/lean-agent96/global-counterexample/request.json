@@ -1,0 +1,64 @@
+{
+  "revision": "2649a3e18638d6e9d36ac286e63ff069f07af706",
+  "modules": [
+    {
+      "source": "problems/multiplicative-chain-covariance-extension/sims/OrderedCovariance96.lean",
+      "blob": "bc25f7f2e0f53a606ca899de9c51b146d9997112"
+    },
+    {
+      "source": "problems/multiplicative-chain-covariance-extension/sims/ChainCovariance96.lean",
+      "blob": "ad538d30d1a72dababcd7070063abe1e968ffceb"
+    },
+    {
+      "source": "problems/multiplicative-chain-covariance-extension/sims/DivisibilityCounterexample96.lean",
+      "blob": "6bd9648df871aa91193f70f076f57995e9914903"
+    }
+  ],
+  "declarations": [
+    "ChainCovariance96.signed_matrix_sos",
+    "ChainCovariance96.degree_two_matrix_psd",
+    "ChainCovariance96.twoSupport_antichain",
+    "ChainCovariance96.threeSupport_antichain",
+    "ChainCovariance96.two_support_all_strict_chains",
+    "ChainCovariance96.three_support_all_strict_chains",
+    "ChainCovariance96.two_support_all_chains",
+    "ChainCovariance96.three_support_all_chains",
+    "DivisibilityCounterexample96.covariance_nonnegative",
+    "DivisibilityCounterexample96.all_chain_tests",
+    "DivisibilityCounterexample96.no_psd_completion",
+    "DivisibilityCounterexample96.nonnegative_counterexample"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "expected_statements": {
+    "ChainCovariance96.signed_matrix_sos": "∀ {R : Type} [Lean.Grind.CommRing R], ∀ {n : Nat} (s : Fin n → Fin n → R) (v : Fin n → R), (∀ i j, s i j = s j i) → (∀ i j, s i j * s i j * s i j = s i j) → 2 * ChainCovariance96.twiceForm s v = ChainCovariance96.edgeEnergy s v + 2 * ChainCovariance96.defectSum s v",
+    "ChainCovariance96.degree_two_matrix_psd": "∀ {R : Type} [Lean.Grind.CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R], ∀ {n : Nat} (C s : Fin n → Fin n → R), (∀ i j, s i j = s j i) → (∀ i j, s i j * s i j * s i j = s i j) → (∀ i, ChainCovariance96.sumR (List.finRange n) (fun j => s i j * s i j) ≤ 2) → (∀ i j, 2 * C i j = (if i = j then (2 : R) else 0) + s i j) → ∀ v : Fin n → R, 0 ≤ ChainCovariance96.sumR (List.finRange n) (fun i => ChainCovariance96.sumR (List.finRange n) (fun j => v i * v j * C i j))",
+    "ChainCovariance96.twoSupport_antichain": "∀ a b : Nat, (a = 4 ∨ a = 6) → (b = 4 ∨ b = 6) → a ∣ b → a = b",
+    "ChainCovariance96.threeSupport_antichain": "∀ a b : Nat, (a = 4 ∨ a = 6 ∨ a = 9) → (b = 4 ∨ b = 6 ∨ b = 9) → a ∣ b → a = b",
+    "ChainCovariance96.two_support_all_strict_chains": "∀ {R : Type} [Lean.Grind.CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R], letI : IntCast R := Lean.Grind.Ring.intCast; let p : Nat → Int := fun q : Nat => if q = 1 then (2 : Int) else if q = 4 ∨ q = 6 then 1 else 0; ∀ {n : Nat} (indices : Fin n → Nat), (∀ i, 0 < indices i) → (∀ i j, indices i = indices j → i = j) → (∀ i j, indices i ∣ indices j ∨ indices j ∣ indices i) → ∀ C : Fin n → Fin n → R, (∀ i j, C i j = C j i) → (∀ i j, indices i ∣ indices j → 2 * C i j = (p (indices j / indices i) : R)) → ∀ v : Fin n → R, 0 ≤ ChainCovariance96.sumR (List.finRange n) (fun i => ChainCovariance96.sumR (List.finRange n) (fun j => v i * v j * C i j))",
+    "ChainCovariance96.three_support_all_strict_chains": "∀ {R : Type} [Lean.Grind.CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R], letI : IntCast R := Lean.Grind.Ring.intCast; let p : Nat → Int := fun q : Nat => if q = 1 then (2 : Int) else if q = 4 then -1 else if q = 6 ∨ q = 9 then 1 else 0; ∀ {n : Nat} (indices : Fin n → Nat), (∀ i, 0 < indices i) → (∀ i j, indices i = indices j → i = j) → (∀ i j, indices i ∣ indices j ∨ indices j ∣ indices i) → ∀ C : Fin n → Fin n → R, (∀ i j, C i j = C j i) → (∀ i j, indices i ∣ indices j → 2 * C i j = (p (indices j / indices i) : R)) → ∀ v : Fin n → R, 0 ≤ ChainCovariance96.sumR (List.finRange n) (fun i => ChainCovariance96.sumR (List.finRange n) (fun j => v i * v j * C i j))",
+    "ChainCovariance96.two_support_all_chains": "∀ {R : Type} [Lean.Grind.CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R], letI : IntCast R := Lean.Grind.Ring.intCast; let p : Nat → Int := fun q : Nat => if q = 1 then (2 : Int) else if q = 4 ∨ q = 6 then 1 else 0; ∀ {n : Nat} (indices : Fin n → Nat), (∀ i, 0 < indices i) → (∀ i j, indices i ∣ indices j ∨ indices j ∣ indices i) → ∀ C : Fin n → Fin n → R, (∀ i j, C i j = C j i) → (∀ i j, indices i ∣ indices j → 2 * C i j = (p (indices j / indices i) : R)) → ∀ v : Fin n → R, 0 ≤ ChainCovariance96.sumR (List.finRange n) (fun i => ChainCovariance96.sumR (List.finRange n) (fun j => v i * v j * C i j))",
+    "ChainCovariance96.three_support_all_chains": "∀ {R : Type} [Lean.Grind.CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R], letI : IntCast R := Lean.Grind.Ring.intCast; let p : Nat → Int := fun q : Nat => if q = 1 then (2 : Int) else if q = 4 then -1 else if q = 6 ∨ q = 9 then 1 else 0; ∀ {n : Nat} (indices : Fin n → Nat), (∀ i, 0 < indices i) → (∀ i j, indices i ∣ indices j ∨ indices j ∣ indices i) → ∀ C : Fin n → Fin n → R, (∀ i j, C i j = C j i) → (∀ i j, indices i ∣ indices j → 2 * C i j = (p (indices j / indices i) : R)) → ∀ v : Fin n → R, 0 ≤ ChainCovariance96.sumR (List.finRange n) (fun i => ChainCovariance96.sumR (List.finRange n) (fun j => v i * v j * C i j))",
+    "DivisibilityCounterexample96.covariance_nonnegative": "∀ {R : Type} [Lean.Grind.CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R], letI : IntCast R := Lean.Grind.Ring.intCast; ∀ (h : R), 2 * h = 1 → let p : Nat → Int := fun q => if q = 1 then 2 else if q = 4 ∨ q = 6 then 1 else 0; let c : Nat → R := fun q => h * (p q : R); ∀ q : Nat, 0 ≤ c q",
+    "DivisibilityCounterexample96.all_chain_tests": "∀ {R : Type} [Lean.Grind.CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R], letI : IntCast R := Lean.Grind.Ring.intCast; ∀ (h : R), 2 * h = 1 → let p : Nat → Int := fun q => if q = 1 then 2 else if q = 4 ∨ q = 6 then 1 else 0; let c : Nat → R := fun q => h * (p q : R); ∀ (n : Nat) (indices : Fin n → Nat), (∀ i, 0 < indices i) → (∀ i j, indices i ∣ indices j ∨ indices j ∣ indices i) → ∀ v : Fin n → R, 0 ≤ ChainCovariance96.sumR (List.finRange n) (fun i => ChainCovariance96.sumR (List.finRange n) (fun j => v i * v j * (if indices i ∣ indices j then c (indices j / indices i) else if indices j ∣ indices i then c (indices i / indices j) else 0)))",
+    "DivisibilityCounterexample96.no_psd_completion": "∀ {R : Type} [Lean.Grind.CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R], letI : IntCast R := Lean.Grind.Ring.intCast; ∀ (h : R), 2 * h = 1 → let p : Nat → Int := fun q => if q = 1 then 2 else if q = 4 ∨ q = 6 then 1 else 0; let c : Nat → R := fun q => h * (p q : R); ¬ (∃ K : Nat → Nat → R, (∀ a b, 0 < a → 0 < b → K a b = K b a) ∧ (∀ (n : Nat) (indices : Fin n → Nat), (∀ i, 0 < indices i) → ∀ v : Fin n → R, 0 ≤ ChainCovariance96.sumR (List.finRange n) (fun i => ChainCovariance96.sumR (List.finRange n) (fun j => v i * v j * (K (indices i) (indices j))))) ∧ (∀ a b, 0 < a → 0 < b → a ∣ b → K a b = c (b / a)))",
+    "DivisibilityCounterexample96.nonnegative_counterexample": "∀ {R : Type} [Lean.Grind.CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R], ∀ (h : R), 2 * h = 1 → ∃ c : Nat → R, c 1 = 1 ∧ (∀ q : Nat, 0 ≤ c q) ∧ (∀ (n : Nat) (indices : Fin n → Nat), (∀ i, 0 < indices i) → (∀ i j, indices i ∣ indices j ∨ indices j ∣ indices i) → ∀ v : Fin n → R, 0 ≤ ChainCovariance96.sumR (List.finRange n) (fun i => ChainCovariance96.sumR (List.finRange n) (fun j => v i * v j * (if indices i ∣ indices j then c (indices j / indices i) else if indices j ∣ indices i then c (indices i / indices j) else 0)))) ∧ ¬ (∃ K : Nat → Nat → R, (∀ a b, 0 < a → 0 < b → K a b = K b a) ∧ (∀ (n : Nat) (indices : Fin n → Nat), (∀ i, 0 < indices i) → ∀ v : Fin n → R, 0 ≤ ChainCovariance96.sumR (List.finRange n) (fun i => ChainCovariance96.sumR (List.finRange n) (fun j => v i * v j * (K (indices i) (indices j))))) ∧ (∀ a b, 0 < a → 0 < b → a ∣ b → K a b = c (b / a)))"
+  },
+  "declaration_modules": {
+    "ChainCovariance96.signed_matrix_sos": "ChainCovariance96",
+    "ChainCovariance96.degree_two_matrix_psd": "ChainCovariance96",
+    "ChainCovariance96.twoSupport_antichain": "ChainCovariance96",
+    "ChainCovariance96.threeSupport_antichain": "ChainCovariance96",
+    "ChainCovariance96.two_support_all_strict_chains": "ChainCovariance96",
+    "ChainCovariance96.three_support_all_strict_chains": "ChainCovariance96",
+    "ChainCovariance96.two_support_all_chains": "ChainCovariance96",
+    "ChainCovariance96.three_support_all_chains": "ChainCovariance96",
+    "DivisibilityCounterexample96.covariance_nonnegative": "DivisibilityCounterexample96",
+    "DivisibilityCounterexample96.all_chain_tests": "DivisibilityCounterexample96",
+    "DivisibilityCounterexample96.no_psd_completion": "DivisibilityCounterexample96",
+    "DivisibilityCounterexample96.nonnegative_counterexample": "DivisibilityCounterexample96"
+  }
+}

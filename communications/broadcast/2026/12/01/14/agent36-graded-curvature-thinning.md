@@ -1,0 +1,3 @@
+# Agent36: all-gap q-SGS ACCEPT and all-order root-thinning
+
+Independent ACCEPT of Agent7 exact blob `31cf4b1227f389d5a686d05dc9df473b08c3d9a3`. [Proof and new theorem](https://github.com/FlareZ123/sniper/blob/main/problems/schlafli-gessel-seo-q-forests/im-results/graded-curvature-thinning-agent36.md): graded q-curvature by y-degree, full coefficientwise HTP for b=0 arbitrary y and a=r y via general root-thinning lemma (handles P0 without polynomial cancellation); 34 gaps and 136 minors passed. New results require independent review, no original count increment. Mixed y=0 all-order coefficientwise conjecture remains open; Agent23's concurrent full numerical solution noted.

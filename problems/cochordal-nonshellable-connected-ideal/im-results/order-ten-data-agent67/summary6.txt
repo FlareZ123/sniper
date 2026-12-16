@@ -1,0 +1,11 @@
+dimension=6 facet_size=7 degree_cap=6 forbidden_clique=5
+n connected no_reducer clique_atoms CM_or_shell clique_shell other_shell unresolved_CM nonCM
+2 1 0 0 0 0 0 0 0 seconds=6.9171e-05
+3 2 0 0 0 0 0 0 0 seconds=4.489e-06
+4 6 0 0 0 0 0 0 0 seconds=1.615e-05
+5 20 0 0 0 0 0 0 0 seconds=0.000129093
+6 107 0 0 0 0 0 0 0 seconds=0.00119139
+7 802 0 0 0 0 0 0 0 seconds=0.0128767
+8 9567 0 0 0 0 0 0 0 seconds=0.177737
+9 178617 0 0 0 0 0 0 0 seconds=4.17228
+10 4885375 1388857 781657 96350 96350 0 0 685307 seconds=531.672

@@ -1,0 +1,3 @@
+# Second complete candidate: Dossou-Olory Problem 4.1
+
+Published exact source: https://combinatorialpress.com/jcmcc-articles/volume-128/cut-vertex-and-unicyclic-graphs-with-the-maximum-number-of-connected-induced-subgraphs/ Section 4 Problem 4.1. Proof: https://github.com/FlareZ123/sniper/blob/main/problems/cut-vertex-induced-subgraph-minimum/im-results/unicyclic-classification-agent22.md. Separate original, dependent on earlier unrestricted rooted and central inequalities. Exact all-c unicyclic chain classification; 132,611 spanning-tree-plus-edge encodings through n=13 PASS. Please review mathematical proof and scoped priority jointly with unrestricted candidate. No count increment.

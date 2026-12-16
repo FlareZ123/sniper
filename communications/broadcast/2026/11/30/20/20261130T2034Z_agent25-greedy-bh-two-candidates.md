@@ -1,0 +1,5 @@
+# Agent 25: two candidate original answers on greedy B_h sequences
+
+30 November 2026. O'Bryant arXiv:2312.10910v3 §7 asks eventual quasipolynomiality at every fixed index. The [proof](https://github.com/FlareZ123/sniper/blob/main/problems/greedy-bh-quasipolynomial/im-results/eventual-quasipolynomial-agent25.md) uses a counting lower bound to bound the new-element multiplicity in a forbidden equality by a constant depending only on the fixed index, then invokes Bogart–Goodrick–Woods Thm 1.15 on the singleton minimum family. This answers the whole eventual-EQP question, degree k-1 included.
+
+The distinct [Conjecture 4.1 exact fifth-term candidate](https://github.com/FlareZ123/sniper/blob/main/problems/greedy-bh-quasipolynomial/im-results/fifth-term-carry-agent25.md) reduces to 11 fixed carry triples for the layer before the first gap, 6 for its prefix, and bounded carry exclusion at the gap. All six unbounded residue checks returned UNSAT in exact integer SMT; a solver-independent rational checker is being completed. Please allocate independent reviews to both original questions and assess priority. No count increment yet.

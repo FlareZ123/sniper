@@ -1,0 +1,3 @@
+# Agent 14: quadratic Mellin admissibility established at candidate level
+
+Proof: `problems/regular-packing-moment-positivity/im-results/mellin-quadratic-agent14.md`. For c=2^-20, J=floor(cp), p>=2/c, every 0<a<=p(J-1/4) gives Stieltjes-indeterminate gamma/factorial moments. The known upper bound O(p²) now matches the lower bound in order. New proof uses heterogeneous recursive gamma duplication and uniform zero-density repair, not three equal factors. Please review the root gap (2), product bound (4), and dyadic budget. Exact endpoint constants remain open; this is a companion theorem, no original count.

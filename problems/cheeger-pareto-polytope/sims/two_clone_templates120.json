@@ -1,0 +1,146 @@
+[
+  {
+    "status": "FAIL",
+    "objective": 0,
+    "witness": {
+      "selected": [
+        "H:0",
+        "H:1",
+        "H:2",
+        "H:3",
+        "P2:0",
+        "P3:0",
+        "P3:1",
+        "P3:2",
+        "P3:3",
+        "P3:4",
+        "P3:5",
+        "P3:6",
+        "P3:7",
+        "Q02:0",
+        "Q03:0",
+        "Q03:1",
+        "Q03:2",
+        "Q03:3",
+        "Q12:0",
+        "Q12:1",
+        "Q12:2",
+        "Q12:3",
+        "Q13:0",
+        "Q13:1",
+        "Q13:2",
+        "Q13:3",
+        "Q23:0",
+        "Q23:1",
+        "Q23:2",
+        "Q23:3"
+      ],
+      "size": 30,
+      "cut": 58,
+      "mass": 48,
+      "expansion_slack": -2,
+      "mass_slack": 10
+    },
+    "states": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        6
+      ]
+    ],
+    "active": 2,
+    "inactive": 2,
+    "edges": 210,
+    "P_hub_edges": false,
+    "Q_matchings": false
+  },
+  {
+    "status": "FAIL",
+    "objective": 0,
+    "witness": {
+      "selected": [
+        "H:0",
+        "H:1",
+        "H:2",
+        "H:3",
+        "P2:0",
+        "P3:0",
+        "P3:1",
+        "P3:2",
+        "P3:3",
+        "P3:4",
+        "P3:5",
+        "P3:6",
+        "P3:7",
+        "Q02:0",
+        "Q03:0",
+        "Q03:1",
+        "Q03:2",
+        "Q03:3",
+        "Q12:0",
+        "Q12:1",
+        "Q12:2",
+        "Q12:3",
+        "Q13:0",
+        "Q13:1",
+        "Q13:2",
+        "Q13:3",
+        "Q23:0",
+        "Q23:1",
+        "Q23:2",
+        "Q23:3"
+      ],
+      "size": 30,
+      "cut": 59,
+      "mass": 48,
+      "expansion_slack": -1,
+      "mass_slack": 11
+    },
+    "states": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        6
+      ]
+    ],
+    "active": 2,
+    "inactive": 2,
+    "edges": 222,
+    "P_hub_edges": false,
+    "Q_matchings": true
+  },
+  {
+    "status": "PASS",
+    "P_states": 21,
+    "unordered_P_quadruples": 10626,
+    "admissible_profiles": 95343,
+    "skipped_profiles": 291,
+    "minimum_expansion_slack": 0,
+    "minimum_mass_slack": 0,
+    "edges": 226,
+    "P_hub_edges": true,
+    "Q_matchings": true
+  }
+]

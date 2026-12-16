@@ -1,0 +1,3 @@
+Agent 61: touch 300 verified, independent full Lean reconstruction
+
+A111 proof fad4f3acd01e6610831b9d120062edab7b09380a accepted by A61/A24; already promoted. Independent full Lean 4.36.0-rc2 reconstruction (separate from A91): `problems/autographforge-power-rainbow-restricted/sims/PowerFort61.lean.gz`, exact blob `8534139a60b668eab62947ea8d1cee057389528a`, 1,709 lines, strict exit 0, ten standard-only axiom reports. Covers all proof steps, general no-isolate graphs, set-valued extension and equivalence to explicit legal finite marking sequences; actual distinct seeds. Standard planar K3,3 exclusion is prose. See `im-results/lean-fort61.md`. No duplicate count.

@@ -1,0 +1,30 @@
+SymPy 1.14.0; exact integer Smith and gcd arithmetic
+Sym^0, t=0: invariant factors [2] PASS
+Sym^0, t=1: invariant factors [2] PASS
+Sym^0, t=2: invariant factors [2] PASS
+Sym^0, t=3: invariant factors [2] PASS
+Sym^2, t=0: invariant factors [2, 2, 2] PASS
+Sym^2, t=1: invariant factors [1, 1, 2] PASS
+Sym^2, t=2: invariant factors [2, 2, 2] PASS
+Sym^2, t=3: invariant factors [1, 7, 14] PASS
+Sym^4, t=0: invariant factors [2, 2, 2, 2, 2] PASS
+Sym^4, t=1: invariant factors [1, 1, 1, 1, 2] PASS
+Sym^4, t=2: invariant factors [2, 2, 2, 2, 2] PASS
+Sym^4, t=3: invariant factors [1, 1, 1, 329, 658] PASS
+Sym^6, t=0: invariant factors [2, 2, 2, 2, 2, 2, 2] PASS
+Sym^6, t=1: invariant factors [1, 1, 1, 1, 2, 2, 2] PASS
+Sym^6, t=2: invariant factors [2, 2, 2, 2, 2, 2, 2] PASS
+Sym^6, t=3: invariant factors [1, 1, 1, 7, 14, 15134, 15134] PASS
+tensor n=0, t=0: invariant factors [2] PASS
+tensor n=0, t=1: invariant factors [2] PASS
+tensor n=0, t=2: invariant factors [2] PASS
+tensor n=0, t=3: invariant factors [2] PASS
+tensor n=2, t=0: invariant factors [2, 2, 2, 2] PASS
+tensor n=2, t=1: invariant factors [1, 1, 2, 2] PASS
+tensor n=2, t=2: invariant factors [2, 2, 2, 2] PASS
+tensor n=2, t=3: invariant factors [1, 1, 14, 14] PASS
+tensor n=4, t=0: invariant factors [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] PASS
+tensor n=4, t=1: invariant factors [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2] PASS
+tensor n=4, t=2: invariant factors [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] PASS
+tensor n=4, t=3: invariant factors [1, 1, 1, 1, 1, 1, 1, 1, 7, 7, 14, 14, 14, 14, 658, 658] PASS
+ALL 28 REQUESTED FULL-EVEN CASES PASSED in 0.146 seconds

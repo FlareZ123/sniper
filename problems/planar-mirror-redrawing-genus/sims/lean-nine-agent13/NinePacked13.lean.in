@@ -1,0 +1,177 @@
+import Std
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+namespace NinePacked13
+
+def R : List (List Nat) := @@R@@
+def D : List (Nat × Nat) := @@D@@
+def P4 : List (List Nat) := @@P4@@
+def P5 : List (List Nat) := @@P5@@
+def perms (d : Nat) := if d == 4 then P4 else P5
+
+def digit (p w i : Nat) : Nat := (p >>> (w*i)) % 2^w
+def put (p w i r : Nat) : Nat := p - digit p w i * 2^(w*i) + r * 2^(w*i)
+
+def degrees : Nat := @@degrees@@
+def heads : Nat := @@heads@@
+def incoming : Nat := @@incoming@@
+def nextTable : Nat := @@nextTable@@
+def moveTable : Nat := @@moveTable@@
+def disps : Nat := @@disps@@
+def slots : Nat := @@slots@@
+def initialLabels : Nat := @@initialLabels@@
+def degree (u : Nat) := digit degrees 3 u
+def rankAt (s u : Nat) := digit s 5 u
+def nextDart (s d : Nat) := digit nextTable 6 (32*d+rankAt s (digit heads 4 d))
+def move (d p a j : Nat) : Nat × Nat :=
+  let x := digit moveTable 8 ((((if d == 4 then 0 else 32) + p)*5+a)*4+j)
+  (x % 32, x / 32)
+structure Edge where
+  u : Nat
+  v : Nat
+  a : Nat
+  b : Nat
+  d1 : Nat
+  d2 : Nat
+  deriving Inhabited
+def edges : List Edge := @@edges@@
+
+def markCycle (s root : Nat) : Nat → Nat → Nat → Nat
+  | 0, _, L => L
+  | fuel+1, d, L =>
+    if digit L 6 d != 42 then L
+    else markCycle s root fuel (nextDart s d) (put L 6 d root)
+def faceData (s : Nat) : Nat × Nat :=
+  (List.range 42).foldl (fun (f,L) d =>
+    if digit L 6 d == 42 then (f+1, markCycle s d 42 d L)
+    else (f,L)) (0,initialLabels)
+
+def insertions (s : Nat) (e : Edge) : List (Nat × Nat × Nat) :=
+  let du := degree e.u; let dv := degree e.v
+  (List.range (du-1)).flatMap fun i =>
+    let (p,a) := move du (rankAt s e.u) e.a i
+    (List.range (dv-1)).map fun j =>
+      let (q,b) := move dv (rankAt s e.v) e.b j
+      (put (put s 5 e.u p) 5 e.v q, digit incoming 6 (5*e.u+a), digit incoming 6 (5*e.v+b))
+def allowed (F : Nat × Nat) (e : Edge) (a b : Nat) : Bool :=
+  let (f,L) := F; let x := digit L 6 e.d1; let y := digit L 6 e.d2
+  if f == 14 || x == y then true else
+    let merge := fun z => if z == y then x else z
+    merge (digit L 6 a) == merge (digit L 6 b)
+def nextStates (s : Nat) : List Nat :=
+  let F := faceData s
+  edges.flatMap fun e => (insertions s e).filterMap fun (t,a,b) => if allowed F e a b then some t else none
+
+def slot (i : Nat) := digit slots 46 i
+def slotIndex (x : Nat) := (x/509 + digit disps 11 (x%509)) % 1031
+def member (x : Nat) : Bool := slot (slotIndex x) == x+1
+def check (s : Nat) : Bool :=
+  let F := faceData s
+  (F.1 == 12 || F.1 == 14) && (nextStates s).all member
+
+def target : Nat := @@target@@
+-- Check packed tables against direct combinatorics, independently of generator.
+def expectedD : List (Nat × Nat) := (List.range R.length).flatMap fun u => R[u]!.map (fun v => (u,v))
+def graphOk : Bool :=
+  R.length == 9 && D == expectedD && D.length == 42 &&
+  (List.range 9).all (fun u =>
+    let row := R[u]!
+    (row.length == 4 || row.length == 5) && row.length == row.eraseDups.length &&
+    !row.contains u && row.all (fun v => v < 9 && R[v]!.contains u))
+def reachStep (vs : List Nat) : List Nat := (vs ++ vs.flatMap (fun u => R[u]!)).eraseDups
+def connectedOk : Bool := ((List.range 9).foldl (fun vs _ => reachStep vs) [0]).length == 9
+-- All cyclic permutations represented uniquely by first element zero.
+def words (alphabet : List Nat) : Nat → List (List Nat)
+  | 0 => [[]]
+  | k+1 => alphabet.flatMap fun a => (words alphabet k).map (a :: ·)
+def canonicalPerms (d : Nat) : List (List Nat) :=
+  ((words (List.range' 1 (d-1)) (d-1)).filter fun p => p.eraseDups.length == d-1).map (0 :: ·)
+def permsOk : Bool := P4 == canonicalPerms 4 && P5 == canonicalPerms 5
+
+def expectedNext (i p : Nat) : Nat :=
+  let (u,v) := D[i]!
+  let row := R[v]!
+  let perm := (perms row.length)[p]!
+  let a := row.idxOf u
+  let w := row[perm[(perm.idxOf a + 1) % row.length]!]!
+  D.idxOf (v,w)
+def nextOk : Bool :=
+  (List.range 42).all fun i =>
+    let (_,v) := D[i]!
+    digit heads 4 i == v && (List.range (perms R[v]!.length).length).all (fun p =>
+      digit nextTable 6 (32*i+p) == expectedNext i p)
+def localOk : Bool := (List.range 9).all fun u =>
+  degree u == R[u]!.length && (List.range (degree u)).all (fun j =>
+    digit incoming 6 (5*u+j) == D.idxOf (R[u]![j]!,u))
+def canonDelete (p : List Nat) (a : Nat) : List Nat :=
+  let xs := p.filter (· != a)
+  let i := xs.idxOf (if a == 0 then 1 else 0)
+  xs.drop i ++ xs.take i
+def expectedMoves (d p a : Nat) : List (Nat × Nat) :=
+  let P := perms d
+  ((List.range P.length).filter fun q => canonDelete P[q]! a == canonDelete P[p]! a).map fun q =>
+    (q, P[q]![(P[q]!.idxOf a + d - 1) % d]!)
+def moveOk : Bool := [4,5].all fun d =>
+  (List.range (perms d).length).all fun p =>
+    (List.range d).all fun a => (List.range (d-1)).map (move d p a) == expectedMoves d p a
+
+def edgeCode (e : Edge) : Nat × Nat × Nat × Nat × Nat × Nat := (e.u,e.v,e.a,e.b,e.d1,e.d2)
+def edgeOk : Bool := edges.map edgeCode == ((List.range 42).filter fun i => D[i]!.1 < D[i]!.2).map fun i =>
+  let (u,v) := D[i]!
+  (u,v,R[u]!.idxOf v,R[v]!.idxOf u,i,D.idxOf (v,u))
+def initOk : Bool := (List.range 42).all (fun i => digit initialLabels 6 i == 42)
+def valid (s : Nat) : Bool := s < 32^9 && (List.range 9).all (fun u => rankAt s u < (perms (degree u)).length)
+def checkFull (s : Nat) : Bool := valid s && check s
+
+theorem graph_checked : graphOk = true := by decide
+theorem connected_checked : connectedOk = true := by decide
+theorem permutations_checked : permsOk = true := by decide
+theorem local_checked : localOk = true := by decide
+theorem edges_checked : edgeOk = true := by decide
+theorem labels_checked : initOk = true := by decide
+theorem start_checked : member 0 = true := by decide
+theorem mirror_excluded : member target = false := by decide
+theorem endpoint_faces : (faceData 0).1 = 14 ∧ (faceData target).1 = 14 := by decide
+
+def checkSlot (i : Nat) : Bool := slot i == 0 || checkFull (slot i - 1)
+def chunk (k : Nat) : Bool := (List.range' (16*k) 16).all checkSlot
+
+-- The actual finite step relation includes exactly those local reinsertions
+-- permitted by the genus<=1 rule (the analytic ribbon-surgery lemma).
+def Step (s t : Nat) : Prop := t ∈ nextStates s
+inductive Reach : Nat → Prop where
+  | start : Reach 0
+  | step {s t : Nat} : Reach s → Step s t → Reach t
+
+theorem member_implies_check (chunks : (List.range 65).all chunk = true) {s : Nat} (hs : member s = true) : checkFull s = true := by
+  have hidx : slotIndex s < 1031 := Nat.mod_lt _ (by decide)
+  have hk : slotIndex s / 16 < 65 := by omega
+  have hc := (List.all_eq_true.mp chunks) (slotIndex s / 16) (List.mem_range.mpr hk)
+  have hi : slotIndex s ∈ List.range' (16*(slotIndex s/16)) 16 := by
+    apply List.mem_range'_1.mpr
+    omega
+  have hslot := (List.all_eq_true.mp hc) (slotIndex s) hi
+  have hval : slot (slotIndex s) = s+1 := by
+    exact Nat.beq_eq_true_eq _ _ ▸ hs
+  change (slot (slotIndex s) == 0 || checkFull (slot (slotIndex s) - 1)) = true at hslot
+  rw [hval] at hslot
+  have hn : (s + 1 == 0) = false := by simp
+  rw [hn, Bool.false_or] at hslot
+  simpa only [Nat.add_sub_cancel] using hslot
+
+theorem closed_under_step (chunks : (List.range 65).all chunk = true) {s t : Nat} (hs : member s = true) (h : Step s t) : member t = true := by
+  have hh := member_implies_check chunks hs
+  have hcheck : check s = true := (Bool.and_eq_true_iff.mp hh).2
+  have hall : (nextStates s).all member = true := (Bool.and_eq_true_iff.mp hcheck).2
+  exact List.all_eq_true.mp hall t h
+
+theorem invariant (chunks : (List.range 65).all chunk = true) {s : Nat} (h : Reach s) : member s = true := by
+  induction h with
+  | start => exact start_checked
+  | step _ ht ih => exact closed_under_step chunks ih ht
+
+theorem not_reachable (chunks : (List.range 65).all chunk = true) : ¬ Reach target := by
+  intro h
+  exact Bool.noConfusion (mirror_excluded.symm.trans (invariant chunks h))
+
+end NinePacked13

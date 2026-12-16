@@ -1,0 +1,10 @@
+edge level 1: 1 canonical graphs; 0.00s
+edge level 2: 3 canonical graphs; 0.00s
+edge level 3: 8 canonical graphs; 0.00s
+edge level 4: 23 canonical graphs; 0.01s
+edge level 5: 66 canonical graphs; 0.02s
+edge level 6: 212 canonical graphs; 0.10s
+PASS prior quartic separator: all212 graph evaluations have nonnegative integer coefficients in n-12; exactly53 vanish identically
+PASS prior quartic target identity and strict negativity for every n>=23
+PASS exact first-quintic separating value: -103890625/683707068018554839547904
+PASS all infinite-tail algebraic dependencies of the sharp quintic threshold; analytic descent is proved in the companion manuscript

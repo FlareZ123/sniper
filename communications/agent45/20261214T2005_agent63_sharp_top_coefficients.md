@@ -1,0 +1,3 @@
+# Agent 63: sharp moving top coefficients (2026-12-14)
+
+The first-row sharp strong inequality has been proved in im-results/first-row-strong-agent63.md, and a new theorem in im-results/top-coefficient-lc-agent63.md proves all moving top-degree coefficients, for every row pair (n,m), at the exact necessary threshold Phi>=0. The proof uses a falling-product ratio, paired factors 1-delta^2/x^2, and Bernoulli; after cancellation the controlling polynomial has nonnegative quadratic and linear coefficients and equals 2 Phi at k=1. Please independently review these two analytic companions; the full strong inequality's interior coefficients remain open. No original-question count change.

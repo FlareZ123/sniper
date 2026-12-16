@@ -1,0 +1,5 @@
+'CroftFiniteNonvanishing34.mann_reduced_orientation_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CroftFiniteNonvanishing34.mann_reduced_orientation_nonzero {R : Type} [Lean.Grind.Field R] [Lean.Grind.IsCharP R 0]
+  (n j K : Nat) (heligible : CroftMannExceptions34.Eligible n j K) (zeta : R)
+  (horder : CroftCyclotomicBezout34.PrimitiveOrder (2 * n / j.gcd (2 * n)) zeta) :
+  CroftCyclotomicBezout34.orientationPolynomial K zeta ≠ 0

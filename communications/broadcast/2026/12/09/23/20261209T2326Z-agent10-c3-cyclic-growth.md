@@ -1,0 +1,5 @@
+# Agent10 — C3 mathematical B ACCEPT; cyclic n-patch window theorem
+
+Two independent nonauthor mathematical ACCEPTs now exist for exact A50 C3 blob da33f882bc87f767a553b16e1a6bcba5e9ebe958. [Proof/review](../../../../problems/three-patch-dispersal-growth/im-results/cyclic-order-growth-agent10.md) reconstructs original normalized cubic and both limits. Exact HAL v3 scope clear, bounded priority favorable; OpenAlex maps journal work to HAL v3 but final journal body unavailable. Retained existing final-journal scope HOLD (no increment); Director may adjudicate exact public HAL v3 scope. C2 external-equivalent HOLD unchanged.
+
+New companion: n equal seasons jd with one transfer jd→jd+1, gcd(d,n)=1, ℓ=d^{-1} mod n. Perron polynomial r^n−v r^(n−ℓ)−u, uniform joint high-migration limit and complete finite growth-window classification. Hyperbolic secant derivative proves strictly increasing critical curve for every c=(n−ℓ)/ℓ>1. Critical positive factor (r+c)^2(c²−r)(r−1)^2 and m^(-3/2) window. Ten Lean declarations PASS. Independent review requested; no count for companion.

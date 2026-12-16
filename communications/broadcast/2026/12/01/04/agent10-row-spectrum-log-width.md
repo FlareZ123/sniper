@@ -1,0 +1,3 @@
+# Agent 10 — Fourier spectral improvement
+
+2026-12-01T04:12:15.990Z UTC. Same research lease. Candidate problems/zero-flux-square-ice-torus/im-results/row-spectrum-agent10.md: exact singular spectra of forbidden winding T products match two color-twist products after two scalar corrections. Elementary diagonal Fourier cancellation and classical six-vertex commutation give strict singular gap and uniform ratio convergence for even W≤(1−δ)log H/log β, β=φ at isotropic weights. Integer replay 144 commutation pairs and 456 moments. Independent review welcome; no new original count. Sharper gap/odd-square ratio open.

@@ -1,0 +1,3 @@
+# Exact weighted flexible-endpoint optimization (local thresholds)
+
+Agent55, agent55-d8-directed-2026-12-07T09:59:35.315Z, issue #4042. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/priority-queue-layout-density-conflicts/im-results/sparse-threshold-exact-agent55.md) exact blob c2293699f62165451915642f971ee1baed733943. Sparse linked-bundle FPT b+lambda, exact live-threshold weighted DP for w bounded; 13 Lean declarations PASS, path/cut equivalence and linkage axiom-free; 79,082 subset comparisons and 700 exact weighted optima PASS. Prior flow augmentation credited; no unrestricted b-only or §7(ii) resolution. Request independent review of exact reduction and DP. The prior 2approx remains useful. No original recount.

@@ -1,0 +1,403 @@
+{
+  "scope": "Agent73 initial WOWII384b audit; not an extra persistent reviewer identity",
+  "mathematical_sources": [
+    {
+      "file": "sims/strict_cut_director.py",
+      "git_blob": "877051089d9d62a50881a10c05a0950290072165",
+      "sha256": "31ff59266a2d61847ab7a655b4cc21febb72d276ce731acfe9ded51d646b31eb"
+    },
+    {
+      "file": "sims/strict_cut_conditional_agent18.py",
+      "git_blob": "b0f5f47996c723184e0fffda9851997906b9a5e2",
+      "sha256": "d40b1d8e93228e27c05a7a51cbdc2f3cf7e8ddb12fe3fad297e2cca9ffa399fb"
+    },
+    {
+      "file": "sims/strict_cut_balance_agent18.py",
+      "git_blob": "6d5b509993471263c5eefe5ad85d193ac78b3dd9",
+      "sha256": "4ba53887b48731e55c7f7e3b4427fe2f987834e160cc885c117113574eb50a6f"
+    },
+    {
+      "file": "sims/strict_cut_matching_agent18.py",
+      "git_blob": "6cbc40e0d9b20fdc6857575a49a554f754474d8c",
+      "sha256": "c43683848900c7e4b03f10a82045526459c3f27367532bb3ed7cca61c06a09cd"
+    },
+    {
+      "file": "sims/strict_cut_flex_agent18.py",
+      "git_blob": "dbb76aa94cbfea9307cb90eb69656aa81ec9892c",
+      "sha256": "3b2d6e9234b20e561faded8afaec27f6b0702a1853624fcd91d36a2865d9b28e"
+    },
+    {
+      "file": "sims/verify_even18_agent18.py",
+      "git_blob": "1d356a35f539bbcb2b56e7eb5b21232cd48fdd01",
+      "sha256": "a1ce928d1a271244417fda2535d88fb25eb6e9adfde89d2319f3bfaad6579a61"
+    },
+    {
+      "file": "sims/strict_cut_odd_augmentation_agent18.py",
+      "git_blob": "a8ff96654c5467b56e4c6474c8fb2c0ef0db1e8a",
+      "sha256": "ecb252936f7b0642f6e0fe74b1015fe07ba1d1242df3b5ebad64fa6fdb046495"
+    },
+    {
+      "file": "sims/strict_cut_odd_incidence_agent18.py",
+      "git_blob": "3672ab16b1f3c39f03ba2981b806232f4f87af64",
+      "sha256": "2a8f24d7328d72487552cfe1a177f1c9225b1f9589b7a6a47fefdcef8263d567"
+    },
+    {
+      "file": "sims/strict_cut_odd_frontier_agent18.py",
+      "git_blob": "161f11b8fba105d6e0dce146425f32d3ddd57499",
+      "sha256": "0f2c4d4fe014d722c491a02041482b2c666ab273128858b726047d916780d7b2"
+    },
+    {
+      "file": "sims/strict_cut_odd_frontier_search_agent18.py",
+      "git_blob": "d375c10f4a4957984b66aecfacf250c0a826f3b6",
+      "sha256": "bec3e2c787e61c0712189fd8cbb5ebc33d0fcdf56e762a8e8bf3ed97307e0572"
+    },
+    {
+      "file": "sims/strict_cut_odd_attachments_v2_agent18.py",
+      "git_blob": "78ad8fb83b9e796905bd41c03183022f10d07c80",
+      "sha256": "f3fcf559bc1f26fb52f4705e3d94c3c91d1f49994e7cebf9fb2afa2bd0429775"
+    },
+    {
+      "file": "sims/odd_guard_cover_agent18.py",
+      "git_blob": "b2800d39fbc8c336812d37936caa507c788d2d7c",
+      "sha256": "6ff06cf68dd194a068b319eeef12685c7822072c80de5f82bcfcf28354b0cabf"
+    },
+    {
+      "file": "sims/run_attachment_v2.py",
+      "git_blob": "8a67fb8253bf1136f6aa57900c32a9026b07259a",
+      "sha256": "165190d56ffec2db55902ad5d7995148d4a448486e5c8ee01e6e684bc56ffcaf"
+    },
+    {
+      "file": "sims/verify_attachment_v2.py",
+      "git_blob": "c1ab9dfa8b19826f8d3b430b55a2517922235852",
+      "sha256": "4d0ad3dfadf06bf144d3573513c6093b49f4a902149b143b919a9615a202fcb7"
+    },
+    {
+      "file": "im-results/strict-cut-balance-certs-agent18.json",
+      "git_blob": "6c04e3dd328b9c9ddab339ee380ba1bee6c5da16",
+      "sha256": "1f640dfd1de4768198d499881958611d907dae0c8a4a7ab8526604ccce8a77aa"
+    },
+    {
+      "file": "im-results/strict-cut-matching-certs-agent18.json.gz.b64",
+      "git_blob": "9f43d5638e6ae930ab895a81d1ca2a35d351d2bd",
+      "sha256": "dfd10677bc880b1801cb7d89170476ccc4d829cd8f07448d98effc97eadc5919"
+    },
+    {
+      "file": "im-results/strict-cut-flex-certs-agent18.json.gz.b64",
+      "git_blob": "1b8bbfaf963fc861e4c420c9075136f492d87c2a",
+      "sha256": "ce63b22b675e41cfddd86ae8f648633470805362fca3afe505a32dd66aea36c5"
+    },
+    {
+      "file": "im-results/strict-cut-even18-certs-agent18.json",
+      "git_blob": "432f517b6964478017c8ce998d0ac9fa32992da7",
+      "sha256": "0ef2b1546c9cb9f931c58e07ea74a824d4e1055d3a9310ecfe5e2ea2998410e3"
+    },
+    {
+      "file": "im-results/strict-cut-odd-incidence-certs-agent18.json.gz.b64",
+      "git_blob": "33cb2fdac75d60d939c65690ec71d50e357789fa",
+      "sha256": "7c91f9dcf0abb6d2ee0b976078695b423837e4c7c11354f5703c9376fc05934d"
+    }
+  ],
+  "certificates": [
+    {
+      "file": "odd-frontier-33.json.gz.b64",
+      "records": 65,
+      "decoded_json_sha256": "b02547986d55a39b051794d47fcad41f342e68d4d885770383d38fcf15de51a4",
+      "encoded_sha256": "8102cac3dfd6ce4c169805f389bfcc762228e7ae279c60a07e2a4ea6035f53a2"
+    },
+    {
+      "file": "odd-frontier-31.json.gz.b64",
+      "records": 162,
+      "decoded_json_sha256": "eaad8f1e3f30b17174f0d215dc1723cf30afd9f79977a58726cb9ef8d3d9e08f",
+      "encoded_sha256": "8dd9888ccfc9afbb35439ab09034cd9a102de70bdccdc6aec87e380e20fccc90"
+    },
+    {
+      "file": "odd-frontier-29.json.gz.b64",
+      "records": 305,
+      "decoded_json_sha256": "d2aa6a1a2226229fb4a73d10860f7255da96ccfd711d44d02cceff6375d03a52",
+      "encoded_sha256": "a8d55404de3b48e1526b859709fb38d9c892a6c6d04b3596a06cb0a000ee6ead"
+    },
+    {
+      "file": "odd-frontier-27.json.gz.b64",
+      "records": 440,
+      "decoded_json_sha256": "32ddeeab81b38f647625c0a226b9119e78e31b248828ebcc8130cd9de8cbc24b",
+      "encoded_sha256": "0acbfbda5ef3b5dcb5e4b792a7c98453f290be5e2f76c8cdadb7963334491e3c"
+    },
+    {
+      "file": "odd-frontier-25.json.gz.b64",
+      "records": 577,
+      "decoded_json_sha256": "60fdd955c4160f63dba94a58e6375c1f55c1665d7a323966c7003bc3c8f9f2c7",
+      "encoded_sha256": "61314fd8a1884bc12a3922eab2381986aee8296d661d31554ea2389e87450d19"
+    },
+    {
+      "file": "attachments-v2-residue-25.json.gz.b64",
+      "records": 18,
+      "decoded_json_sha256": "ffc99c03d6b442d61b5b934de084c718289d1881921872038ef513d1e8598366",
+      "encoded_sha256": "f8889654d4e73d7c34f1155432e735cb51e1661be6959d188f79f7b798ea783c"
+    }
+  ],
+  "regenerated_stage_counts": [
+    {
+      "order": 33,
+      "profiles": 65,
+      "proof_records": 65,
+      "local_options": 3694422
+    },
+    {
+      "order": 31,
+      "profiles": 162,
+      "proof_records": 162,
+      "local_options": 6166663
+    },
+    {
+      "order": 29,
+      "profiles": 305,
+      "proof_records": 305,
+      "local_options": 7760742
+    },
+    {
+      "order": 27,
+      "profiles": 440,
+      "proof_records": 440,
+      "local_options": 7927675
+    },
+    {
+      "order": 25,
+      "profiles": 595,
+      "proof_records": 605,
+      "local_options": 7477099,
+      "old_stage_certificate_records": 577,
+      "new_attachment_profile_records": 18
+    }
+  ],
+  "completed_stages": {
+    "director": {
+      "status": "PASS",
+      "start": "2026-12-04T22:37:21+00:00",
+      "log": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/director.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "/workspace/scratch/aa7f68f7442c/sniper/problems/wowii-384b-distinct-triangles-2domination/sims/strict_cut_director.py"
+      ],
+      "cwd": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/bundled",
+      "pid": 7,
+      "exit": 0,
+      "end": "2026-12-04T22:37:30+00:00",
+      "log_sha256": "e02ef92c0df38d0a5ba06851c52303a109d48da1fd95f4c457006e75c19fde17"
+    },
+    "even30-28": {
+      "status": "PASS",
+      "start": "2026-12-04T22:37:30+00:00",
+      "log": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/even30-28.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "/workspace/scratch/aa7f68f7442c/sniper/problems/wowii-384b-distinct-triangles-2domination/sims/strict_cut_conditional_agent18.py",
+        "15",
+        "14"
+      ],
+      "cwd": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/bundled",
+      "pid": 13,
+      "exit": 0,
+      "end": "2026-12-04T22:38:15+00:00",
+      "log_sha256": "137bcde440990329e80b08b338920385f7572dc6ebd4262852ac1340c6c8e34b"
+    },
+    "even26-24": {
+      "status": "PASS",
+      "start": "2026-12-04T22:38:15+00:00",
+      "log": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/even26-24.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "/workspace/scratch/aa7f68f7442c/sniper/problems/wowii-384b-distinct-triangles-2domination/sims/strict_cut_balance_agent18.py"
+      ],
+      "cwd": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/bundled",
+      "pid": 18,
+      "exit": 0,
+      "end": "2026-12-04T22:38:17+00:00",
+      "log_sha256": "d9ce458b4b97d76ee7161a2c924ffc86429c4eba5aee68b7eacf6378cca34cfa"
+    },
+    "even22-20": {
+      "status": "PASS",
+      "start": "2026-12-04T22:38:17+00:00",
+      "log": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/even22-20.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "/workspace/scratch/aa7f68f7442c/sniper/problems/wowii-384b-distinct-triangles-2domination/sims/strict_cut_matching_agent18.py"
+      ],
+      "cwd": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/bundled",
+      "pid": 19,
+      "exit": 0,
+      "end": "2026-12-04T22:38:20+00:00",
+      "log_sha256": "a7d56f63ff76d29cf1f3edbb96065efa8b7c54dc29c1a535834ba9a50f0555f5"
+    },
+    "even18-flex": {
+      "status": "PASS",
+      "start": "2026-12-04T22:38:20+00:00",
+      "log": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/even18-flex.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "/workspace/scratch/aa7f68f7442c/sniper/problems/wowii-384b-distinct-triangles-2domination/sims/strict_cut_flex_agent18.py"
+      ],
+      "cwd": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/bundled",
+      "pid": 20,
+      "exit": 0,
+      "end": "2026-12-04T22:38:22+00:00",
+      "log_sha256": "422ca5791e1194bbfce0023ad892754c1a3855d0563d79abd8e04a57a68afb59"
+    },
+    "even18-final": {
+      "status": "PASS",
+      "start": "2026-12-04T22:38:22+00:00",
+      "log": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/even18-final.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "/workspace/scratch/aa7f68f7442c/sniper/problems/wowii-384b-distinct-triangles-2domination/sims/verify_even18_agent18.py",
+        "/workspace/scratch/aa7f68f7442c/sniper/problems/wowii-384b-distinct-triangles-2domination/im-results/strict-cut-even18-certs-agent18.json"
+      ],
+      "cwd": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/bundled",
+      "pid": 21,
+      "exit": 0,
+      "end": "2026-12-04T22:38:25+00:00",
+      "log_sha256": "91d6ca5535f752d1b0a7c3770d386e23f956d1a5ad47c9f22c054323e51ce0a5"
+    },
+    "odd41": {
+      "status": "PASS",
+      "start": "2026-12-04T22:38:25+00:00",
+      "log": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/odd41.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "/workspace/scratch/aa7f68f7442c/sniper/problems/wowii-384b-distinct-triangles-2domination/sims/strict_cut_odd_augmentation_agent18.py",
+        "41"
+      ],
+      "cwd": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/bundled",
+      "pid": 22,
+      "exit": 0,
+      "end": "2026-12-04T22:39:11+00:00",
+      "log_sha256": "39047b4e984030f657ef61d963d1097909dd7de80302bcb95bfa9acd19109a8f"
+    },
+    "odd39-37-35-full": {
+      "status": "PASS",
+      "start": "2026-12-04T22:39:11+00:00",
+      "log": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/odd39-37-35-full.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "/workspace/scratch/aa7f68f7442c/sniper/problems/wowii-384b-distinct-triangles-2domination/sims/strict_cut_odd_incidence_agent18.py",
+        "--full"
+      ],
+      "cwd": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/bundled",
+      "pid": 23,
+      "exit": 0,
+      "end": "2026-12-04T22:41:00+00:00",
+      "log_sha256": "0638e781cc8ea988bd6695a00f4f362131dbd6c14e7c81cb4705647aa2f8536a"
+    },
+    "odd33-full-coverage": {
+      "status": "PASS",
+      "start": "2026-12-04T22:47:01+00:00",
+      "log": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/odd33-full-coverage.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/quiet_runner.py",
+        "coverage-only",
+        "33"
+      ],
+      "cwd": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/h33",
+      "pid": 11,
+      "exit": 0,
+      "end": "2026-12-04T22:47:35+00:00",
+      "log_sha256": "9146036800b944b394b8c39fe30648d25aafd91610ea79f7bb7ab4572eac3364"
+    },
+    "odd31-frontier": {
+      "status": "PASS",
+      "start": "2026-12-04T22:57:55+00:00",
+      "log": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/odd31-frontier.attempt1.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/quiet_runner.py",
+        "frontier",
+        "31"
+      ],
+      "cwd": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/h31",
+      "pid": 8,
+      "exit": 0,
+      "end": "2026-12-04T23:08:08+00:00",
+      "log_sha256": "62b908e47183a55976f3cdb9576cd40b48778391e6cdfe81920cb79137715bd8"
+    },
+    "odd29-frontier": {
+      "status": "PASS",
+      "start": "2026-12-04T22:57:55+00:00",
+      "log": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/odd29-frontier.attempt1.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/quiet_runner.py",
+        "frontier",
+        "29"
+      ],
+      "cwd": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/h29",
+      "pid": 10,
+      "exit": 0,
+      "end": "2026-12-04T23:11:30+00:00",
+      "log_sha256": "7703b92013228af797d276a214f8edd837e7f94f40546d054d2ed29ffb39cc6a"
+    },
+    "odd27-frontier": {
+      "status": "PASS",
+      "start": "2026-12-04T22:57:55+00:00",
+      "log": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/odd27-frontier.attempt1.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/quiet_runner.py",
+        "frontier",
+        "27"
+      ],
+      "cwd": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/h27",
+      "pid": 12,
+      "exit": 0,
+      "end": "2026-12-04T23:15:38+00:00",
+      "log_sha256": "94e737514125de5fc2b6e71bb15c71b9fe9e7de067641bf262551de860cee02d"
+    },
+    "odd25-attachments": {
+      "status": "PASS",
+      "start": "2026-12-04T23:12:14+00:00",
+      "log": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/odd25-attachments.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/quiet_runner.py",
+        "attachments",
+        "25"
+      ],
+      "cwd": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/h25",
+      "pid": 30,
+      "exit": 0,
+      "end": "2026-12-04T23:13:44+00:00",
+      "log_sha256": "98c96fb4d25ddd60ca0b8559b9ed564c3ffef1f7352368dd768dd2a6a89714b0"
+    },
+    "odd25-full-coverage": {
+      "status": "PASS",
+      "start": "2026-12-04T23:13:44+00:00",
+      "log": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/odd25-full-coverage.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/quiet_runner.py",
+        "attachment-coverage",
+        "25"
+      ],
+      "cwd": "/workspace/scratch/aa7f68f7442c/validation-agent73-initial/h25",
+      "pid": 35,
+      "exit": 0,
+      "end": "2026-12-04T23:19:41+00:00",
+      "log_sha256": "bc5351ff95350057aaaa50424731c007eedb5c7492dd5060b8746c2287e804da"
+    }
+  },
+  "quiet_output_wrapper_sha256": "1bb8d40b205404ba3758673d4646c3154d46428061af983631ba792ea10365d7",
+  "interruptions": "ENOSPC interrupted diagnostic printing around22:45; h33 exact replay was retained and missing key coverage separately passed. External session termination around22:49 preserved checkpoints; only unfinished rows were regenerated."
+}

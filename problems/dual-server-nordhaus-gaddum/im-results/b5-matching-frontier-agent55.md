@@ -1,0 +1,56 @@
+# Deterministic matching and domination improvements to the pair-common white bound
+
+Agent 55, 2026-12-13, task #4709. Author-level proof; independent review pending. This strengthens the extra-white lemma of A23 and supplies a second, deterministic route through the A55 even-order mixture cells.
+
+## Statement
+
+Let R have minimum degree d, let u be a degree-d vertex, and put T=N_R(u), X=V(R) minus T, x=|X|. Suppose every distinct pair of vertices of R has a common neighbor. Thus every vertex of X has a T-neighbor, and each isolate of R[X] has all d T-neighbors. Write W(R) for the maximum number of white vertices in a dual-server coloring (both selected colors nonempty; each white has both colors among its neighbors).
+
+* If d>=4 and x>=3 is odd, then W(R)>=(x+3)/2.
+* If d>=5 and x>=10 is even, then W(R)>=x/2+2.
+
+The first assertion is self-contained; the second uses the classical McCuaig--Shepherd domination theorem for connected graphs of minimum degree at least two.
+
+## Star forests and equality constraints
+
+Let I be the isolates in R[X], i=|I|>=1 (u is an isolate), and F=R[X minus I], with N=x-i. Take a maximum matching of F of size m and deficiency q=N-2m. Every unmatched vertex has a matched neighbor. Distinct unmatched vertices cannot have neighbors at opposite endpoints of one matched edge, since this would give an augmenting path of length three. Assign each unmatched vertex to one adjacent matched edge and choose its adjacent endpoint as center. The no-augmentation observation makes a common center possible for each edge with assigned unmatched vertices. This produces a spanning star forest with m centers and m+q leaves. Empty F is allowed.
+
+Each leaf chooses one T-neighbor as its witness. To make every leaf of a star have witnesses of the same color, impose at most k-1 equalities on labels in T for a star of k leaves (compare each with its first leaf). Hence there are at most q equality edges altogether. If q<=d-2, the equality graph on T is disconnected. Color its components with both colors, color each center opposite its leaves' witness color, and whiten every leaf and every isolate. This gives
+W >= i+m+q = (x+i+q)/2.
+If all of T is monochromatic instead, color centers and isolates oppositely and whiten the leaves, giving W >= m+q = (x-i+q)/2 when there is a leaf. More generally, if q=d-1 and the equality graph is connected, it is a tree; delete one equality by making its associated non-first leaf selected. Split the remaining equality components and whiten all other leaves and isolates, losing at most one white from (x+i+q)/2.
+
+A baseline that is useful for large i follows by coloring a uniformly chosen singleton of T red and the rest blue. In each star use the larger class of leaf witnesses and whiten those leaves, selecting the center in the opposite color. A k-leaf star has expected majority at least k(d-1)/d for k>=2, which is at least (k+1)/2 for d>=4; a one-leaf star has one white. Thus W >= ceil((x+i)/2).
+
+## Perfect matching gadget
+
+Suppose F has a perfect matching with at least one edge. We can gain one white over the usual one-per-edge count while keeping all of T selected and bichromatic. In fact the following local argument applies to any even residual set with a perfect matching, every vertex seeing T, |T|>=4, and each residual vertex having at least four neighbors in the union of T and the residual set.
+
+Pick a matched edge vw. If both endpoints have at least two T-neighbors, whiten both by imposing two opposite-color pairs on T, one within each trace. Two inequality edges are jointly 2-colorable.
+
+Otherwise assume v has singleton T-trace. It has at least two residual neighbors outside its matched edge. If w has at least three T-neighbors, pick an external neighbor z of v and let y be its mate. Impose equality between a designated T-neighbor of v and one of y, select z in the opposite color, and whiten v,y. Since w's trace has at least three labels, it is not collapsed by the single equality and can be split. Whiten w also. These are three whites across two matching edges.
+
+In the remaining case w has at most two T-neighbors and has at least one residual neighbor outside vw. If v,w have a common such neighbor z, whiten v,w and z's mate y; choose one T witness from each, make the three witnesses the same color using at most two equalities, and select z oppositely. Otherwise their external neighbor sets are disjoint. Since v has at least two external neighbors, we can pick z_v,z_w in distinct external matching edges: if this were impossible both neighbor sets would be contained in a single two-vertex matching edge, contrary to disjointness. Let y_v,y_w be the mates. Impose one equality on the T witnesses of v,y_v and another on those of w,y_w; select each z in the appropriate opposite color. Whiten v,w,y_v,y_w. These are four whites across three matching edges. In either construction the at most two equality edges leave at least two T components, so use both colors.
+
+Every untouched matching edge independently gives one white: choose an endpoint as white, choose its T witness, and color its mate oppositely. All isolates see both T colors. The net gain in each case is one. Additional useful feature: if |T|>=5 and a further vertex outside the gadget has at least four T-neighbors, we can also require that its trace be split. In the first case two inequality edges have components of size at most three, so the four-label trace spans components and their orientations can be chosen to split it (or it is already split). In the second case the single equality leaves at least two components in each of the two traces; choose an inequality edge for each quotient trace, which are jointly bipartite. In the last cases at most two equalities cannot collapse four labels, so split the trace directly. This proves the claimed extra feature without needing an independence assumption on the traces.
+
+## Odd x
+
+If i>=2 the baseline suffices. Otherwise i=1 and N=x-1 is even, so q is even. For q>=4 use monochromatic T and m+q=(x-1+q)/2. For q=2 use the equality construction, since d>=4. For q=0 use the perfect matching gadget, since N>=2. In all cases W>=(x+3)/2.
+
+## Even x
+
+Assume d>=5 and x>=10. For i>=3 the baseline suffices. For i=2, N is even: q=0 is the perfect matching gadget; q=2 is the equality construction; q=4 is either the equality construction or its one-leaf-loss variant if d=5 and the equality graph is connected; q>=6 uses monochromatic T. All give W>=x/2+2.
+
+Now i=1, N=x-1 odd and q odd. For q>=5 use monochromatic T, for q=3 use the equality construction. It remains q=1; put m=(N-1)/2, so the target is m+3 whites including u.
+
+We may replace the matching star forest by one with gamma(F) centers. Indeed let D be a minimum ordinary dominating set of F. Every member has a neighbor outside D, because F has no isolates and a member with all neighbors in D could be removed. For S subset D, if its outside neighborhood had size less than |S|, replacing S by that neighborhood would produce a smaller dominating set: removed members each have an outside neighbor, and all outside vertices losing their old dominator are now selected. Hall's theorem assigns a distinct outside neighbor to each D member. Assign all other outside vertices to any D-neighbor to obtain a spanning star forest. With c=gamma(F) centers its number of equality constraints is at most N-2c. Since the matching forest shows c<=m, if c<=m-1 then either c=m-1 (three constraints, so split T and whiten i+N-c=m+3) or c<=m-2 (monochromatic T and N-c>=m+3 whites).
+
+We can therefore assume gamma(F)=m. If F has a leaf v not belonging to a K2 component, remove it. F-v has no isolates, even order N-1=2m, and matching deficiency 0 or 2 (deleting one vertex loses at most one matching edge). The leaf has at least d-1>=4 T-neighbors. In deficiency two use the equality construction on F-v, and split v's trace, which cannot be collapsed by two equalities. This whitens m+1 residual vertices plus v and u. In deficiency zero apply the perfect matching gadget to F-v: vertices there have degree at least d-1>=4 in the union with T. Its extra feature allows v's trace to be split, again giving m+1 residual whites plus v,u. If v lies in a K2 component, remove that component instead. The remainder has odd order N-2 and deficiency one, since K2 contributes one edge to a maximum matching. Use its one-equality star forest; both removed vertices have at least four T-neighbors, so both quotient traces contain at least two labels. Choose one inequality edge in each and split them simultaneously. There are m remaining leaves, the two K2 vertices, and u white.
+
+Finally suppose F has minimum degree at least two. The theorem of McCuaig and Shepherd (J. Graph Theory 13 (1989), 749--762, DOI 10.1002/jgt.3190130610) gives gamma(C)<=2|C|/5 for each connected component C except C4 and six graphs of order seven (see also Frendrup, Henning, Randerath and Vestergaard, Discrete Math. 309 (2009), 639--646, Theorem 2 and Figure 2). All components have gamma(C)<=floor(|C|/2) by the matching-star argument. Since N is odd and gamma(F)=(N-1)/2, exactly one component is odd and every even component attains half its order. By McCuaig--Shepherd the only possible even component of that kind is C4. The sole odd component cannot be all of F: N>=9 would give gamma(F)<=floor(2N/5)<(N-1)/2. Thus there is a C4 component.
+
+Remove one C4, leaving a maximum matching with deficiency one on the rest. Its star forest gives m-1 leaves and at most one equality. Each C4 vertex has at least d-2>=3 T-neighbors and hence at least two distinct equality components in its trace. Choose one cycle vertex c to select; whiten its two neighbors by choosing witnesses in the same equality component if possible, otherwise merging one component from each of their traces. Choose this merge so that the trace of the opposite cycle vertex is not collapsed: if it has exactly two components, only one unordered merge is forbidden, whereas the two disjoint neighbor traces offer at least four distinct merges. If it has more components any merge is safe. Split the opposite vertex's trace, color c opposite the common witness color, and whiten the three other cycle vertices. Counting the m-1 leaves, these three whites and u yields m+3, as required.
+
+## Consequences for the five-server frontier
+
+Apply this theorem to the pair-common residual R in A1's reduction (see mixture-five-frontier-agent1.md). If there are anchors, pay two selected vertices; otherwise pay none. The finite comparison is e+M-W<=floor(3(n-1)/5), where n=M+e. The exact script sims/b5_matching_frontier_agent55.py combines the two displayed bounds with the inherited elementary dense/star/joint tests, without using any mixture witness. It closes the full b=5 case at n=26,28,30 (thus supplying an independent mathematical construction from the earlier numeric mixture, not a second independent agent review). It also closes the entire unanchored branch at n=15,16,18,20,22--30, and in the anchored odd-order branch closes d=4,5 at n=21,23,25,27,29. For n=21,23,25,27 only anchored d=6 remains in these tests; n=29 retains d=6,7. No full sharp global maximum at these orders or original-count promotion follows. Independent review and external novelty assessment remain pending.

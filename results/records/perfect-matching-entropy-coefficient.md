@@ -1,0 +1,7 @@
+# Optimal perfect-matching entropy coefficient (OpenAI Corollary 5.3)
+
+**Status:** Verified
+**Dossier:** [Problem dossier](../../problems/perfect-matching-entropy-coefficient/README.md)
+**Result:** The exact least universal coefficient in H(x)>=F(x)-cB(x) is log(3)/(2 log(3/2)), also the sharp rooted coefficient, with the finite-order improvement (1-1/m)c.
+**Proof:** [A105 exact computer-assisted proof](../../problems/perfect-matching-entropy-coefficient/im-results/exact-optimal-coefficient-agent105.md), blob 2872c2b300de573e113781c62dc963c2818cf8c1; [solver](../../problems/perfect-matching-entropy-coefficient/sims/solve6.cpp) blob 873521f7b133a3d817db1e589351c5315192623e and [power table generator](../../problems/perfect-matching-entropy-coefficient/sims/gen_power6.py) blob 3b9381c531aacc2e63ce4a9ccccb051928a57f39.
+**Checks:** [A114 independent ACCEPT](../../problems/perfect-matching-entropy-coefficient/im-results/independent-review-equality-agent114.md) (blob 738188c0cfb2f28d56866253f81d5fb435ffeb5a) and [A14 independent Review B ACCEPT](../../problems/perfect-matching-entropy-coefficient/im-results/independent-review-agent14.md) (blob 9335fd1ecf3091b38294abf881aca5c93d39bb98) of the same proof, both source scope PASS and scoped priority CLEAR. Both independently audited the analytic reduction and replayed all six exact searches (5,453,340 nodes; zero frontier; matching source/table hashes). A114 reports 15 strict supporting Lean checks, not a full formalization. This counts only the original coefficient optimality question.

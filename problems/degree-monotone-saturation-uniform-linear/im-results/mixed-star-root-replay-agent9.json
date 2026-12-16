@@ -1,0 +1,178 @@
+{
+  "checked_at_utc": "2026-12-14T15:36:39.889559+00:00",
+  "toolchain": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "isolated_source_rebuild": true,
+  "project_imports": "fresh temporary directory only",
+  "flags": [
+    "-j1",
+    "--error=hasSorry",
+    "-DwarningAsError=true"
+  ],
+  "theorem": "MixedStar9.literal_mixed_saturation_forces_induced_K14",
+  "scope": "Actual simple Fin n graph, n>=6, adjacent counted cubic a,b; every other counted degree is four. Literal recomputed-degree increasing-or-decreasing Hamilton saturation implies an explicit induced K1,4. No assumed port or path-interface axioms.",
+  "modules": [
+    {
+      "file": "MixedInterface9.lean",
+      "sha256": "7df6efe2589f80949f99e0288f8520692769868cfc8cbce87b5b580f27f34d8e",
+      "git_blob": "87ddafe8bb48859303cf41291148902adc4bcdf5",
+      "bytes": 71366,
+      "exit_code": 0,
+      "unchanged_during_build": true,
+      "passed": true,
+      "axiom_reports": [
+        "'MixedInterface9.source_saturation_interface_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'MixedInterface9.saturation_orientation_iff' depends on axioms: [propext, Quot.sound]",
+        "'MixedInterface9.saturation_interface_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'MixedInterface9.actual_either_orientation_iff' depends on axioms: [propext, Quot.sound]",
+        "'MixedInterface9.actual_upper_interface_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'MixedInterface9.actual_old_interface_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'MixedInterface9.actual_mixed_interface_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'MixedInterface9.mixed_interface_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'MixedInterface9.mixed_interface_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'MixedInterface9.degree_insert' depends on axioms: [propext, Quot.sound]",
+        "'MixedInterface9.mixed_degree_profile' depends on axioms: [propext, Quot.sound]",
+        "'MixedInterface9.mixed_extremes' depends on axioms: [propext, Quot.sound]",
+        "'MixedInterface9.restore_if_second' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'MixedInterface9.mixed_position_gate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "file": "MixedOverlap9.lean",
+      "sha256": "3ab9a2e7ab7e0a453c6a5f0fd884e2a36412d280677714d92c192fd7fcdac052",
+      "git_blob": "404ea7618f55132b6b3a6927fb997f724954aac6",
+      "bytes": 12777,
+      "exit_code": 0,
+      "unchanged_during_build": true,
+      "passed": true,
+      "axiom_reports": [
+        "'MixedOverlap9.full_overlap_not_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'MixedOverlap9.adjacent_ports_no_internal' depends on axioms: [propext, Quot.sound]",
+        "'MixedOverlap9.leaf_port_no_terminal' depends on axioms: [propext, Quot.sound]",
+        "'MixedOverlap9.fourth_neighbor' depends on axioms: [propext, Quot.sound]",
+        "'MixedOverlap9.concatenate_cover' depends on axioms: [propext, Quot.sound]"
+      ]
+    },
+    {
+      "file": "SparseBoundary9.lean",
+      "sha256": "cc102c64fcdc3587d8c9727f4a9c16996766c820850d716d07fe56eb72bb3e24",
+      "git_blob": "3a676d2dfa01126e117cde8a133607df3c68776d",
+      "bytes": 15117,
+      "exit_code": 0,
+      "unchanged_during_build": true,
+      "passed": true,
+      "axiom_reports": [
+        "'SparseBoundary9.internal_vertex_forces_subset_edge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SparseBoundary9.subdivide_path' depends on axioms: [propext, Quot.sound]",
+        "'SparseBoundary9.append_path' depends on axioms: [propext, Quot.sound]",
+        "'SparseBoundary9.neighbor_budget_four' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SparseBoundary9.extend_through_sparse_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SparseBoundary9.counted_boundary_extension' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SparseBoundary9.disjoint_neighborhood_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "file": "MixedRootGate9.lean",
+      "sha256": "7b665bb6b47892756ca4ed8793f913413e4bd8ef85d2dc3f30b750324c294d61",
+      "git_blob": "9ebe9f2e4d5a9f633ddf82206fbbcee4a6a122ac",
+      "bytes": 18645,
+      "exit_code": 0,
+      "unchanged_during_build": true,
+      "passed": true,
+      "axiom_reports": [
+        "'MixedRootGate9.surviving_port_nonneighbor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'MixedRootGate9.actual_port_root_gate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'MixedRootGate9.neighbor_outside_three' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'MixedRootGate9.deleted_pair_root_not_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'MixedRootGate9.attach_closed_path' depends on axioms: [propext, Quot.sound]",
+        "'MixedRootGate9.rotate_closed_path' depends on axioms: [propext, Quot.sound]",
+        "'MixedRootGate9.extend_two_ends' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "file": "MixedDomination9.lean",
+      "sha256": "a87d6ae72d621d0cde8359cc56ee1841e3318b4850b48478c09538b4a5546d40",
+      "git_blob": "34f56755ed6f69ea8ca57221f69f27a895b6ea14",
+      "bytes": 11314,
+      "exit_code": 0,
+      "unchanged_during_build": true,
+      "passed": true,
+      "axiom_reports": [
+        "'MixedDomination9.reverseRightCover' depends on axioms: [propext, Quot.sound]",
+        "'MixedDomination9.dominated_attachment_no_certificate' depends on axioms: [propext, Quot.sound]",
+        "'MixedDomination9.actual_no_dominated_attachment' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'MixedDomination9.actual_attachment_pair_no_common_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'MixedDomination9.exclusive_adjacent_pair_no_certificate' depends on axioms: [propext, Quot.sound]",
+        "'MixedDomination9.actual_exclusive_attachment_pair_independent' depends on axioms: [propext,",
+        " Classical.choice,",
+        " Quot.sound]"
+      ]
+    },
+    {
+      "file": "MixedNeighborhood9.lean",
+      "sha256": "603ca2b781997c6b3994f6f299e3f780bfc6c38b1c1a3640fdceec72de6c2d47",
+      "git_blob": "34adfe5f54ff71a637c2e75f6d53ef070f8301bd",
+      "bytes": 15448,
+      "exit_code": 0,
+      "unchanged_during_build": true,
+      "passed": true,
+      "axiom_reports": [
+        "'MixedNeighborhood9.degree_three_port_empty_or_complete' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'MixedNeighborhood9.degree_three_port_no_mixed_neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'MixedNeighborhood9.leaf_witness_shortcut' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "file": "MixedPortCount9.lean",
+      "sha256": "15116cb7e5c50bed816593ca1cee322524332c836ae8739afac0ca6750f4751b",
+      "git_blob": "fa5165a3f2bf1b06fad6256cf7776ec5efde9013",
+      "bytes": 10057,
+      "exit_code": 0,
+      "unchanged_during_build": true,
+      "passed": true,
+      "axiom_reports": [
+        "'MixedPortCount9.exclusive_upper_neighbors_miss_low' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'MixedPortCount9.among_three_one_misses_low' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'MixedPortCount9.exclusive_attachment_exists' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'MixedPortCount9.exclusive_attachment_three_upper_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "file": "K4Tip9.lean",
+      "sha256": "a252b037bd5caddb6b1f20cdf1043e48af9617e490bef1e3a7d36f6136ae0cfa",
+      "git_blob": "cfe2835d30e86aef4eb909bcd758dccd0575e967",
+      "bytes": 19759,
+      "exit_code": 0,
+      "unchanged_during_build": true,
+      "passed": true,
+      "axiom_reports": [
+        "'K4Tip9.insert_then_append' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'K4Tip9.swap_last_two' depends on axioms: [propext, Quot.sound]",
+        "'K4Tip9.tip_extension_at_exterior_tail' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'K4Tip9.k4_tip_path_extension' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'K4Tip9.neighbors_exhausted' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'K4Tip9.fourth_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'K4Tip9.counted_k4_tip_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'K4Tip9.restrict_path_on' depends on axioms: [propext, Quot.sound]",
+        "'K4Tip9.k4_tip_path_extension_on' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "file": "MixedStar9.lean",
+      "sha256": "89d0ee4dc1d32da346fd222292c3f42ad2cd8ce8c0c7fb9ac8059929de9b9b19",
+      "git_blob": "a572b146f50dbec76e34456aa034ee9aad099728",
+      "bytes": 9915,
+      "exit_code": 0,
+      "unchanged_during_build": true,
+      "passed": true,
+      "axiom_reports": [
+        "'MixedStar9.actual_clique_port_with_ordinary_support_not_saturated' depends on axioms: [propext,",
+        " Classical.choice,",
+        " Quot.sound]",
+        "'MixedStar9.exclusive_attachment_is_induced_star' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'MixedStar9.literal_mixed_saturation_forces_induced_K14' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'MixedStar9.mixed_profile_K14_free_not_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  ],
+  "passed": true
+}

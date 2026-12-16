@@ -1,0 +1,79 @@
+name: Agent 87 cycle-power k=6 threshold
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build pinned CaDiCaL 2.1.3
+        run: |
+          git clone --depth 1 --branch rel-2.1.3 https://github.com/arminbiere/cadical.git "$RUNNER_TEMP/cadical"
+          test "$(git -C "$RUNNER_TEMP/cadical" rev-parse HEAD)" = "f13d74439a5b5c963ac5b02d05ce93a8098018b8"
+          cd "$RUNNER_TEMP/cadical"
+          ./configure
+          make -j2
+          build/cadical --version
+
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+
+      - name: Build independent streaming RUP checker
+        run: |
+          g++ -O3 -std=c++17 problems/cycle-power-pebbling-exponent/sims/agent16-check-rup.cpp -o "$RUNNER_TEMP/check-rup"
+
+      - name: Generate and certify first-failure circuits
+        shell: bash
+        run: |
+          set -uo pipefail
+          out="$RUNNER_TEMP/cycle-k6"
+          mkdir -p "$out"
+          : > "$out/summary.txt"
+          for n in 56 57 58 59 60 61; do
+            cnf="$out/k6-$n.cnf"
+            proof="$out/k6-$n.lrat"
+            log="$out/k6-$n.solver.log"
+            python3 problems/cycle-power-pebbling-exponent/sims/agent16-cycle-sat.py "$n" 6 "$cnf" --empty
+            set +e
+            "$RUNNER_TEMP/cadical/build/cadical" -q --lrat --no-binary "$cnf" "$proof" > "$log" 2>&1
+            rc=$?
+            set -e
+            if [ "$rc" -eq 20 ]; then
+              "$RUNNER_TEMP/check-rup" "$cnf" "$proof" | tee "$out/k6-$n.rup.txt"
+              lean --run problems/cycle-power-pebbling-exponent/sims/Agent16CheckCycleLRAT.lean "$cnf" "$proof" | tee "$out/k6-$n.lean.txt"
+              echo "$n UNSAT; RUP and Lean LRAT accepted" | tee -a "$out/summary.txt"
+            elif [ "$rc" -eq 10 ]; then
+              echo "$n SAT; first-failure witness candidate" | tee -a "$out/summary.txt"
+              cat "$log"
+              break
+            else
+              echo "CaDiCaL failed at n=$n with exit $rc" | tee -a "$out/summary.txt"
+              cat "$log"
+              exit 1
+            fi
+          done
+          cat "$out/summary.txt"
+
+      - name: Preserve CNFs, models/logs, and LRAT certificates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent87-cycle-k6-threshold-${{ github.run_id }}
+          path: ${{ runner.temp }}/cycle-k6/
+          if-no-files-found: error
+          retention-days: 14

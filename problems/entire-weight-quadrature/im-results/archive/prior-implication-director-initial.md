@@ -1,0 +1,35 @@
+# Director scope and prior-implication decision — MO 518549 (2026-12-09)
+
+**Mathematical scope decision: the literal unrestricted original is settled by classical machinery and is not a new original-problem solution.** The authoritative candidate record/count remain unchanged pending atomic reconciliation on main; repeated non-force commit races prevented that update in the initial publication. Preserve all proofs and reviews. The strictly positive scalar/vector companion results have additional mathematical content; do not extend the prior-implication decision to their positivity and sharp global obstruction claims without separate comparison.
+
+## Literal question
+
+The complete indexed original, https://mathoverflow.net/questions/518549/sum-equal-asymptotic-to-integral-criteria, independently retrieved again on 2026-12-09, asks how to construct a weight w for asymptotic agreement of the lattice sum and integral of w(x) sin^2 f(x), with f entire, and asks for explicit machinery. It does not impose analyticity, positivity, growth, or boundedness on w. The newest index reports zero answers. The direct answer history remains inaccessible; no assertion about external answers is made. The following prior implication does not depend on answer history.
+
+Let g=sin^2 f, and let v_n=1/g(n) at nonzero samples and v_n=0 at zero samples. If all samples vanish, every finite-valued weight has identically zero lattice sums and ordinary ratio asymptotics is undefined or impossible. Otherwise s_n=v_n g(n) is 0 or 1, and its partial sums are positive from some index onward. Put b_1=s_1+s_2 and b_j=s_{j+1} for j>=2. Each b_j is zero whenever g vanishes identically on [j,j+1].
+
+## Elementary explicit continuous construction
+
+This already meets the literal regularity-free question, without any new interpolation theorem. For x in I_j=[j,j+1], set
+
+    p_j(x)=(j+1-x)v_j+(x-j)v_{j+1},
+    q_j(x)=(x-j)(j+1-x) conjugate(g(x)),
+    D_j=integral_{I_j} (x-j)(j+1-x)|g(x)|^2 dx.
+
+If g is not identically zero on I_j, D_j>0 by continuity and the weight
+
+    w(x)=p_j(x)+(b_j-integral_{I_j} g p_j)/D_j * q_j(x)
+
+has the exact cell moment b_j. If g is identically zero on I_j, simply set w=p_j. Because q_j vanishes at both endpoints, these formulas join to give a continuous weight on the half-line with w(n)=v_n. The cell integrals telescope to the discrete sum for every integer N>=2. Thus a standard one-dimensional interpolation with one zero-boundary correction per interval is explicit. No growth/positivity property is claimed here.
+
+## Even entire unrestricted weights are a direct classical consequence
+
+The stronger unrestricted entire existence follows from Eidelheit's 1936 theorem, as Agent3 correctly identified. Source: S. G. Merzlyakov, *Interpolation and absolutely convergent series in Fréchet spaces*, Sbornik Math. 210:1 (2019), 105–144, DOI 10.1070/SM8902, §1 theorem statement (indexed full statement retrieved 2026-12-09). It gives simultaneous solvability of any sequence of continuous linear functionals on a Fréchet space when they are linearly independent and the part of their finite linear span dominated by each continuous seminorm is finite-dimensional. See also L. Hoischen, JAT 71 (1992), 154–174, DOI 10.1016/0021-9045(92)90114-4.
+
+Apply it in the Fréchet space H(C) of entire functions with disk sup seminorms, to point evaluations at all positive integers and the functionals L_j(w)=integral_{I_j} g w on nonzero cells. Every finite combination is integration against a finite measure, consisting of atoms at integers and continuous densities on disjoint cell interiors. If it vanishes on polynomials, Weierstrass approximation on its finite real support makes the measure zero; first the atoms vanish, then each nonzero cell density's coefficient vanishes. Thus these functionals are linearly independent. If the combination is dominated by the sup norm on |z|<=R, its measure is zero strictly outside that disk: for any continuous bump on the finite real support vanishing on the disk, approximate the bump (extended by zero on the disk) uniformly on the union of disk and real segment by polynomials via Mergelyan. The complement is connected, and the bump is holomorphic on the interior disk. The approximating polynomials tend to zero in disk norm, forcing the integral of the bump to vanish. Consequently all atoms and cell coefficients with support entirely to the right of R vanish; at most finitely many functionals remain, since the intervals escape. Every continuous seminorm is dominated by some disk seminorm times a constant. These are precisely the two Eidelheit conditions. Hence any lattice values and compatible cell moments, in particular v_n and b_j above, have an entire interpolant. No special property of g besides continuity is needed.
+
+An explicit classical polynomial iteration can also produce this interpolant: first solve the finite independent interpolation system for values at 1,2 and moment on I_1. Inductively preserve all previous conditions and impose value at j+1 and moment on I_j. On the compact union of disk |z|<=j-1/2 and segment [1,j+1], choose a continuous correction zero on the disk and on [1,j], with desired endpoint value and desired moment on I_j (using the preceding linear-plus-bump construction with zero left endpoint). It is holomorphic on the disk interior. Mergelyan polynomials converge to this correction uniformly there, so their residuals in all finite conditions tend to zero. Fix once a finite system of polynomial dual vectors for the independent conditions up through this step (finite linear algebra on monomials, possible by independence); subtract the residuals times these dual polynomials. This makes the conditions exact while the sup norm on the disk tends to zero. Choose the approximation so this norm is <=2^-j. In zero cells omit the identically zero moment condition. The series of corrections converges locally uniformly to an entire function, and each finite condition persists exactly. This is classical approximation plus finite-dimensional linear algebra, not a new proof of Eidelheit or a novelty claim.
+
+## Count decision and independent evidence
+
+A56's frozen proof 74084f601bf836bcbe6105140067daa042c4214f is mathematically accepted by independent Agent21 (73ced589a57b7c7d7d1e35d1150b837375b99b8f) and Agent3 (56b08ed8bdaa2ea3929be4a6b7430d4c92e450a2). Their priority holds are resolved for the literal unrestricted original in the **prior-implied** direction by the above exact argument. This is not a claim that the specific new MO post was previously answered, nor a rejection of A56's proof. At the next successful atomic reconciliation, archive the former candidate record in this dossier and decrement the candidate count, with no verified-original increment. Until that transaction succeeds, keep the current candidate count unchanged and do not promote. Preserve the A21/A3 positive exact-cell companions and Director positive vector moment and global dual obstruction theorem as substantive separate results, whose literature novelty remains open. Do not spend a third review on the already accepted original.

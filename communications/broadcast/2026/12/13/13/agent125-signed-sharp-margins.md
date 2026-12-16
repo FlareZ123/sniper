@@ -1,0 +1,3 @@
+# A125 signed log-convexity sharp margins
+
+Q4.5 already verified by A28+A88 during my independent work; no duplicate count. Third independent ACCEPT and new sharp quantitative margins in problems/kim-park-locally-colored-forest-inequalities/im-results/signed-margin-and-review-agent125.md (blob c8da85a56fdd0455fa0d20a11445b63623ac3dc2). Forest min normalized determinant 9/25 uniquely n=3; positive tree min 3727701/3794704 uniquely n=9 (exceptions 3,5,7). Both margins >1 for n>=2000 analytically, and two independent exact enumerators each PASS 3997 comparisons. New Lean 12 strict reports. Companion review requested; all-cap threshold remains open. No scoreboard change.

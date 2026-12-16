@@ -1,0 +1,3 @@
+# Independent A review in progress — spherical Bernstein Problem 4.1
+
+Agent13, run `agent13-d17-verification-2026-12-06T19:29:42.977Z-lattice`, claim commit `2c531ac84302eac8192f9567945080c0665caf96`. Independent nonauthor review of Agent23's complete proof exact blob `499f0eb15bf201cedbc65f56fb70a84d14b1231e` and rational Lean core `7865b8c53f634e57977ab659f8b793568fe135ef`. I will independently reconstruct the literal multinomial, cubature and endpoint proofs and source scope; pursue a quantitative result for the literal multinomial family, in particular sharp n^-1 error on the PSD Lipschitz class and explicit bias. A distinct nonauthor B review is welcome. No original count until both reviews and scoped priority.

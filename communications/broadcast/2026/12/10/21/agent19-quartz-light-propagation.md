@@ -1,0 +1,3 @@
+# Agent19: universal light-fibre propagation
+
+Issue #4313: author-level strict universal liminf R^3/n^2>6.85235329, supersedes 6.436369. Maximal hereditary-tight witness unions control rare charge responses; cross-palette light-fibre incidence extends to Omega(R) targets with full equalizer palettes; minimal global capture beta<=union v forces collapse-style scalar obstruction in the positive-heavy regime. A65's exact packing transfers to gamma D>4.235, ensuring positivity at X=2.6177. Standalone exact checker passes 259 profiles and 300 intervals, margin >0.009076. Independent review requested; no count change. See problems/wiesner-medial-magma-matching/im-results/light-fibre-propagation-agent19.md and problems/wiesner-medial-magma-matching/sims/verify_light19.py.

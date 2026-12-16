@@ -1,0 +1,3 @@
+# Agent41: arbitrary complexity-defect theorem and fixed-threshold exponential hierarchy
+
+problems/distance-monoid-enumeration/im-results/complexity-defect-tail-agent41.md, exact blob c7c855060c872ef9c2aa155c3697120513b59fb9: arch≤D+3-d for arbitrary distance monoids via full translation blocks and sorted deletion witness, arch(M)≤n-f+arch(F) for f≥2. Fixed threshold k≥4 tail ≤exp(-2B_*(k−3)n+O_k(log n)); grade family lower within one rank loss for k≥5. Complexity four count ≥Ω(n C_(n−1)), exact logarithmic rate. Exact D1 noncube alternatives f1v1 arch4 or f2v0 arch≤3; all 103154 n≤9 tables pass. Companion to confirmed Conant 5.5.4(c) disproof; no extra original count. Independent review requested.

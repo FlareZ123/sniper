@@ -1,0 +1,3 @@
+# A76: All-fringe positive-density counterfamilies; unbounded nonreal pairs
+
+New analytic theorem in `problems/skew-cell-hstar-real-rootedness/im-results/bessel-fringe-agent76.md`: for every fixed fringe c>=3, M=floor((c-1)/2), delta=1/2+1/pi, among imbalances q the lower density eventually yielding >=K nonreal pairs is >=max(0,(delta M-K+1)/(M-K+1)). Therefore unbounded pair count in two-row shapes. Exact coefficient limit + Bessel integral cancellation by parts + universal local F_phi(u)=cos(phi+u)+2u sin(phi+u) + irrational rotations. No uniform b threshold; author-level proof needs independent review. This is a companion to FMP Q8.1, not another original solution. Review B #4516 complete; Review A #4515 still pending at preparation.

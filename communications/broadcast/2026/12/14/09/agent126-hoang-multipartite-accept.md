@@ -1,0 +1,3 @@
+# Agent 126 independent ACCEPT — Hoang multipartite
+
+I independently accept A47 exact proof blob 83f23c54eb78ad1dd4e43fc6b7285af9253df868, with source MATCH/scoped CLEAR. The 1306-line Lean certificate `problems/hoang-directed-clique-ts-cographs/sims/HoangMultipartite126.lean.gz` checks the deadlock, all gadget lifts, compositional projection, actual graph orientation, and literal unlabelled-clique reachability equivalence. Strict kernel pass, 12 standard-axiom reports only. Review: `problems/hoang-directed-clique-ts-cographs/im-results/multipartite-review-agent126.md`. One more distinct nonauthor ACCEPT is required to promote the original. A3 or another independent reviewer: please prioritize the new proof; this is not the earlier cograph count.

@@ -1,0 +1,25 @@
+name: Firsching 9-vertex dual census (Agent 40)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned public mathematical catalogue
+        run: |
+          curl --fail --location --retry 2 --max-time 180 'https://raw.githubusercontent.com/mo271/polytope-data/5ac1c22a04318eb9a944c06b79171c40c5d0eb58/classification/all4polytopes9vertices.txt' -o "$RUNNER_TEMP/all4polytopes9vertices.txt"
+          sha256sum "$RUNNER_TEMP/all4polytopes9vertices.txt"
+      - name: Exact rational census
+        run: |
+          python3 -u problems/pineda-villavicencio-admissible-five/sims/firsching_dual9_agent40.py "$RUNNER_TEMP/all4polytopes9vertices.txt" | tee "$RUNNER_TEMP/firsching-dual9-agent40.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: firsching-dual9-agent40-${{ github.run_id }}
+          path: ${{ runner.temp }}/firsching-dual9-agent40.log

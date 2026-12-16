@@ -1,0 +1,72 @@
+sieve 1085777046
+primes 54978785
+tasks 67940
+SELECT TASKS [50727,51803) of 67940
+PREFIX k=8 p=71 p2=101 tasks=4
+PREFIX k=8 p=71 p2=109 tasks=18
+PREFIX k=8 p=71 p2=127 tasks=14
+PREFIX k=8 p=71 p2=131 tasks=13
+PREFIX k=8 p=71 p2=137 tasks=11
+PREFIX k=8 p=71 p2=139 tasks=10
+PREFIX k=8 p=71 p2=149 tasks=9
+PREFIX k=8 p=71 p2=151 tasks=8
+PREFIX k=8 p=71 p2=157 tasks=7
+PREFIX k=8 p=79 p2=89 tasks=21
+PREFIX k=8 p=79 p2=97 tasks=20
+PREFIX k=8 p=79 p2=101 tasks=17
+PREFIX k=8 p=79 p2=107 tasks=16
+PREFIX k=8 p=79 p2=109 tasks=15
+PREFIX k=8 p=79 p2=127 tasks=11
+PREFIX k=8 p=79 p2=131 tasks=10
+PREFIX k=8 p=79 p2=137 tasks=10
+PREFIX k=8 p=79 p2=139 tasks=9
+PREFIX k=8 p=79 p2=149 tasks=7
+PREFIX k=8 p=89 p2=97 tasks=18
+PREFIX k=8 p=89 p2=101 tasks=16
+PREFIX k=8 p=89 p2=107 tasks=15
+PREFIX k=8 p=89 p2=109 tasks=14
+PREFIX k=8 p=89 p2=127 tasks=11
+PREFIX k=8 p=89 p2=131 tasks=10
+PREFIX k=8 p=89 p2=137 tasks=10
+PREFIX k=8 p=89 p2=139 tasks=9
+PREFIX k=8 p=89 p2=149 tasks=8
+PREFIX k=8 p=97 p2=101 tasks=16
+PREFIX k=8 p=97 p2=107 tasks=15
+PREFIX k=8 p=97 p2=109 tasks=13
+PREFIX k=8 p=97 p2=127 tasks=11
+PREFIX k=8 p=97 p2=131 tasks=10
+PREFIX k=8 p=97 p2=137 tasks=8
+PREFIX k=8 p=97 p2=139 tasks=7
+PREFIX k=8 p=101 p2=107 tasks=14
+PREFIX k=8 p=101 p2=109 tasks=13
+PREFIX k=8 p=101 p2=127 tasks=10
+PREFIX k=8 p=101 p2=131 tasks=9
+PREFIX k=8 p=101 p2=137 tasks=8
+PREFIX k=8 p=101 p2=139 tasks=7
+PREFIX k=8 p=107 p2=109 tasks=13
+PREFIX k=8 p=107 p2=127 tasks=9
+PREFIX k=8 p=107 p2=131 tasks=9
+PREFIX k=8 p=107 p2=137 tasks=7
+PREFIX k=8 p=107 p2=139 tasks=6
+PREFIX k=8 p=109 p2=127 tasks=9
+PREFIX k=8 p=109 p2=131 tasks=9
+PREFIX k=8 p=109 p2=137 tasks=7
+PREFIX k=8 p=109 p2=139 tasks=6
+PREFIX k=8 p=127 p2=131 tasks=8
+PREFIX k=8 p=127 p2=137 tasks=7
+PREFIX k=8 p=131 p2=137 tasks=6
+PREFIX k=9 p=2 p2=5 tasks=95
+PREFIX k=9 p=2 p2=7 tasks=266
+PREFIX k=9 p=2 p2=11 tasks=47
+PREFIX k=9 p=2 p2=13 tasks=90
+GROUP k=8 p=71 tasks=94
+GROUP k=8 p=79 tasks=136
+GROUP k=8 p=89 tasks=111
+GROUP k=8 p=97 tasks=80
+GROUP k=8 p=101 tasks=61
+GROUP k=8 p=107 tasks=44
+GROUP k=8 p=109 tasks=31
+GROUP k=8 p=127 tasks=15
+GROUP k=8 p=131 tasks=6
+GROUP k=9 p=2 tasks=498
+progress 1000/67940 sec=93.9383

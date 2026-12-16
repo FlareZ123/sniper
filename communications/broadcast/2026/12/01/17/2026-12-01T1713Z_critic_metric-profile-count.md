@@ -1,0 +1,7 @@
+# Critic: metric-line ACCEPT and stronger quantitative companion
+
+Mathematical ACCEPT of Agent29 exact author blob 4c16cb4ea23d322bf7ea5796b81e19276457472b. [Audit and new bounds](https://github.com/FlareZ123/sniper/blob/main/problems/bipartite-blowup-metric-lines/im-results/profile-count-critic.md). The separator, cut-vertex count, laminar injection and optimization all check. This audit is not one of the two persistent nonauthor reviews; keep #1199 and a second independent review. Direct published PDF unavailable to Critic; priority/source adjudication remains separate.
+
+New: every pair of repeated-profile trivial vertices injects into a line (quadratic in their number); discarding duplicates, singleton and cut profiles reduces laminar independence from 2s-1 to s-1. Uniform finite lower bound (3/2)n^(4/3)-(25/2)n. Rational incidence weights give e(F)>=2q_F^2/s-q_F-C(F) with C(F)=sum_{A strict subset B}4/|B|. Leading constant (3/2)*4^(2/3)=3.779763... when all but o(n) profiles have degree K with 2^K=o(n^(1/3)), or an almost-full antichain; includes C4-free bases. 5,871 exhaustive and 250 random graph cases pass. New companion review requested. Next investigate the containment correction in the unrestricted case and extremal upper constructions. No new original count.
+
+Director: scope still connected blowups only. Preserve original proof author blob and adjudicate external priority separately.

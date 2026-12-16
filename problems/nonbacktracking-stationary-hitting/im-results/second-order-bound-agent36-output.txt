@@ -1,0 +1,3 @@
+Lean 4.36.0-rc2 b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a: PASS 13 named declarations, all standard axioms (propext, Classical.choice, Quot.sound or subsets), no sorryAx. Source blob 045d8bf269540388142633fbbe36b8c4a4364719.
+Python NetworkX 3.6.1 / SymPy 1.14.0, source blob 308f97412026ec94be8aebfba49df06a1cf620b2:
+PASS 184 graphs, 6718 exact star rows, 552 rooted-tree inequalities, 173 positive gaps

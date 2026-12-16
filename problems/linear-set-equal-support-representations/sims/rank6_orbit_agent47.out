@@ -1,0 +1,7 @@
+q 2 primitive [1, 1, 1, 0, 0, 1] orbit counts Counter({(3, 3): 6}) generic 22 subfield 1 spaces 1395 expected 1395
+q 3 primitive [1, 0, 0, 2, 0, 2] orbit counts Counter({(7, 7): 12}) generic 93 subfield 1 spaces 33880 expected 33880
+q 4 primitive [1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1] orbit counts Counter({(13, 13): 20}) generic 276 subfield 1 spaces 376805 expected 376805
+q 5 primitive [2, 3, 1, 4, 1, 3] orbit counts Counter({(21, 21): 30}) generic 655 subfield 1 spaces 2558556 expected 2558556
+q 7 primitive [2, 0, 2, 5, 2, 3] orbit counts Counter({(43, 43): 56}) generic 2457 subfield 1 spaces 48177200 expected 48177200
+q 8 primitive [1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0] orbit counts Counter({(57, 57): 72}) generic 4168 subfield 1 spaces 156087945 expected 156087945
+q 9 primitive [1, 0, 0, 1, 1, 2, 1, 0, 2, 0, 0, 0] orbit counts Counter({(73, 73): 90}) generic 6651 subfield 1 spaces 441826660 expected 441826660

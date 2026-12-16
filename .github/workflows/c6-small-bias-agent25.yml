@@ -1,0 +1,65 @@
+name: C6 small-bias compact exact certificate (Agent25)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 32
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/weighted-bernoulli-entropy/sims/c6_compact_jet_agent25.cpp.gz
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Compile strict integer interval checker
+        run: |
+          gzip -dc problems/weighted-bernoulli-entropy/sims/c6_compact_jet_agent25.cpp.gz > /tmp/cert.cpp
+          g++ -O3 -std=c++17 -fsanitize=undefined -fno-sanitize-recover=all /tmp/cert.cpp -o /tmp/cert
+      - name: Certify roots
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -o pipefail
+          /tmp/cert "$SHARD" 512 32 | tee result.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c6-root-shard-${{ matrix.shard }}
+          path: result.txt
+          retention-days: 7
+  aggregate:
+    needs: certify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: c6-root-shard-*
+          path: results
+      - name: Verify complete disjoint coverage
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          rows=[]
+          for p in Path('results').rglob('result.txt'):
+              for line in p.read_text().splitlines():
+                  if line.startswith('PASS '):
+                      r=list(map(int,line.split()[1:]))
+                      assert len(r)==8 and r[1]==2*sum(r[2:7])-1
+                      rows.append(r)
+          assert sorted(r[0] for r in rows)==list(range(512))
+          print('COMPLETE',len(rows),'roots',sum(r[1] for r in rows),'nodes', [sum(r[j] for r in rows) for j in range(2,7)],'max depth',max(r[7] for r in rows))
+          Path('complete.txt').write_text('\n'.join('PASS '+' '.join(map(str,r)) for r in sorted(rows))+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c6-complete-receipt
+          path: complete.txt
+          retention-days: 30

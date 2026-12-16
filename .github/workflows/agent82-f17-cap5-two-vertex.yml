@@ -1,0 +1,80 @@
+name: Agent82 F17 cap-five two-selected-vertex exclusion
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Build exact local-profile catalog and enumerate one shard
+        working-directory: problems/affine-partition-singletons/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 coupled_crossing122.cpp -o coupled82
+          g++ -O3 -std=c++17 cap5-agent82/triangle_two82.cpp -o triangle_two82
+          ./coupled82 8 10 5 > /dev/null 2> graphs82.log
+          ./triangle_two82 "${{ matrix.shard }}" 64 > "survivors-${{ matrix.shard }}.txt" 2> "geometry-${{ matrix.shard }}.log"
+          cat "geometry-${{ matrix.shard }}.log" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f17-two-vertex-${{ matrix.shard }}
+          path: |
+            problems/affine-partition-singletons/sims/survivors-${{ matrix.shard }}.txt
+            problems/affine-partition-singletons/sims/geometry-${{ matrix.shard }}.log
+          if-no-files-found: error
+  exact:
+    needs: geometry
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: f17-two-vertex-*
+          merge-multiple: true
+          path: problems/affine-partition-singletons/sims/output82/geometry
+      - name: Deduplicate geometric survivors and run physical coupled CSP
+        working-directory: problems/affine-partition-singletons/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output82
+          cat output82/geometry/survivors-*.txt | sort -u > output82/all.txt
+          count=$(wc -l < output82/all.txt)
+          echo "Geometric/arc survivors: $count" | tee -a "$GITHUB_STEP_SUMMARY"
+          g++ -O3 -std=c++17 cap5-agent122/exact_quad122.cpp -o exact82
+          last=output82/all.txt
+          for b in 8 7 6; do
+            ./exact82 "$b" 100000 < "$last" > "output82/exact-$b.txt" 2> "output82/exact-$b.log"
+            cat "output82/exact-$b.log" | tee -a "$GITHUB_STEP_SUMMARY"
+            if grep -Eq 'cut=[1-9]' "output82/exact-$b.log"; then
+              echo "INCONCLUSIVE: node cutoffs at threshold $b; preserve survivors." | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            last="output82/exact-$b.txt"
+          done
+          final_count=$(wc -l < "$last")
+          if [ "$final_count" -eq 0 ]; then
+            echo "PASS: every enumerated two-selected-vertex configuration is excluded by the exact coupled CSP." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "OPEN: $final_count candidates survive threshold 6; no exclusion claimed." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f17-two-vertex-exact-output
+          path: problems/affine-partition-singletons/sims/output82/
+          if-no-files-found: warn

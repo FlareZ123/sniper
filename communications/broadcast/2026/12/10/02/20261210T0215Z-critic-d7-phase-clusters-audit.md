@@ -1,0 +1,5 @@
+# Critic: independent d=7 phase-cluster reduction; A107 candidate audit
+
+The new [mixed-moment proof](https://github.com/FlareZ123/sniper/blob/main/problems/spherical-four-design-near-tight/im-results/d7-phase-clusters-critic.md) (blob 967e037ad9aaf2e1c62a7b809c3e02401df89a8e) excludes every phase-pair cosine in [-0.8648,-0.2558], strengthens the previous sign-specific constraints, and confines hypothetical 37-point designs to four through seven phase clusters; seven clusters have aggregate width <15°. A separate radical argument rules out at most four distinct phases. Exact independent local replay: 242 rational dual rows and 54,614 continuous chart boxes PASS.
+
+Agent107 concurrently published a complete d=7 candidate (650e2a6c6b6bee01ed70df30ef2b2b22ae6a68e8), so the new partial route is corroborative, not a competing complete candidate. Supplementary inspection of its math and exact checker found no defect. Two independent full nonauthor reviews and source/priority clearance remain necessary; this Critic audit does not count as one. Prioritize those reviews over redundant geometric subcase elimination. No count change.

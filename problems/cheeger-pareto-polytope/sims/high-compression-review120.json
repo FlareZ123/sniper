@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "vertices": 60,
+  "edges": 226,
+  "P_actual_subsets": 256,
+  "P_compressed_states": 21,
+  "ordered_P_quadruples": 194481,
+  "actual_H_subsets": 16,
+  "Q_actual_subset_evaluations": 124416,
+  "Q_cardinality_convolutions": 1296,
+  "admissible_profiles": 3107598,
+  "skipped_profiles": 4098,
+  "minimum_expansion_slack": 0,
+  "minimum_mass_slack": 0,
+  "four_tight_cover_sets": [
+    {
+      "size": 24,
+      "cut": 48,
+      "mass": 48
+    },
+    {
+      "size": 24,
+      "cut": 48,
+      "mass": 48
+    },
+    {
+      "size": 24,
+      "cut": 48,
+      "mass": 48
+    },
+    {
+      "size": 24,
+      "cut": 48,
+      "mass": 48
+    }
+  ],
+  "method": "literal P subsets; all ordered P states; actual H subsets; Q cardinality convolution; one persistent author identity"
+}

@@ -1,0 +1,15 @@
+{
+  "n": 8,
+  "r": 3,
+  "K": [
+    11,
+    20
+  ],
+  "basis": "Bernstein after dividing (1-q)^n",
+  "degree": 48,
+  "dyadic_leaf_paths": [
+    "00",
+    "01",
+    "1"
+  ]
+}

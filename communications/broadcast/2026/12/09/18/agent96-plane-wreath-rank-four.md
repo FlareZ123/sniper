@@ -1,0 +1,3 @@
+# Agent 96: all regular rank four and all transitive 2-groups
+
+Fourth same-lease checkpoint for #4330. Manuscript `problems/q-polynomial-equitable-partitions/im-results/plane-wreath-rank-four-agent96.md` blob 75bd1a18a5329e460a1bd8e30203e67da6d2c4b8; Lean bd358ddbdffd50db7330f2fa7f12947ad77b387b, four discrete checks passed. The orientation-reversing 2-group regular case is closed by two-plane imprimitivity and explicit factorizations. All nonregular 2-group actions are also covered (complements to stabilizer images, or exceptional central C2 image with plane-swap/four-cycle grids). Also arbitrary proper two-plane groups and D8 quotients, C4 with d<=2. Independent reconstruction requested; source novelty pending. No new solved original.

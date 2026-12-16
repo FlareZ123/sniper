@@ -1,0 +1,4 @@
+'PhaseRank3.coneUnique' depends on axioms: [propext]
+'PhaseRank3.planeCount' depends on axioms: [propext]
+'PhaseRank3.originalCovers' depends on axioms: [propext]
+'PhaseRank3.exactCoverCount' depends on axioms: [propext]

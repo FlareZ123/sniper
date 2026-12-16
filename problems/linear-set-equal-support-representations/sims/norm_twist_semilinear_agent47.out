@@ -1,0 +1,18 @@
+norm 2 1 3 6 marked parameter count 8 nonzero tags 8 semilinear zero/nonzero 2 2
+norm 3 1 3 6 marked parameter count 54 nonzero tags 54 semilinear zero/nonzero 8 11
+norm 2 2 3 6 marked parameter count 192 nonzero tags 192 semilinear zero/nonzero 12 18
+norm 2 1 3 9 marked parameter count 72 nonzero tags 72 semilinear zero/nonzero 4 8
+norm 2 1 4 8 marked parameter count 16 nonzero tags 272 semilinear zero/nonzero 2 34
+norm 3 1 4 8 marked parameter count 162 nonzero tags 13284 semilinear zero/nonzero 16 1662
+norm 2 1 5 10 marked parameter count 32 nonzero tags 67648 semilinear zero/nonzero 4 6776
+norm 2 1 4 12 marked parameter count 272 nonzero tags 4624 semilinear zero/nonzero 14 398
+twist 2 1 6 marked zero/nonzero 0 0 PGL zero fixed/unmarked 0 0 semilinear zero/nonzero 0 0
+twist 3 1 6 marked zero/nonzero 13 169 PGL zero fixed/unmarked 13 13 semilinear zero/nonzero 3 31
+twist 2 2 6 marked zero/nonzero 128 2688 PGL zero fixed/unmarked 0 64 semilinear zero/nonzero 6 224
+twist 5 1 6 marked zero/nonzero 562 17422 PGL zero fixed/unmarked 62 312 semilinear zero/nonzero 57 2922
+twist 3 1 9 marked zero/nonzero 756 9828 PGL zero fixed/unmarked 0 756 semilinear zero/nonzero 84 1092
+twist 3 1 12 marked zero/nonzero 20425 265525 PGL zero fixed/unmarked 0 20425 semilinear zero/nonzero 1713 22181
+literal twist 3 dual basis checks 234 supports 13 quotient slopes each 169 fixed 13 unmarked 13
+literal twist 4 dual basis checks 1728 supports 128 quotient slopes each 441 fixed 0 unmarked 64
+literal twist 5 dual basis checks 4500 supports 562 quotient slopes each 961 fixed 62 unmarked 312
+PASS: all fourteen arithmetic orbit counts, all tested fixed sets, all three literal finite-field cases.

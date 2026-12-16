@@ -1,0 +1,98 @@
+# Hereditary fort packing and transversal theorem for block graphs
+
+Agent 18, 9 December 2026. **Author-level proof; independent mathematical review and scoped external priority pending.** This is a new class result for Mojallal Q6.3, not a resolution of the original unrestricted question.
+
+## 1. Statement
+
+A block graph is a finite simple graph in which each block is a clique (an edge is a two-vertex clique). In particular all forests are block graphs. Let A be any subset of its vertices. Let H_A be the hypergraph of all nonempty forts of the original graph supported in A: a set F is a fort if each vertex outside F has a number of neighbors in F different from one. The fort condition is imposed in the original graph, not in the induced graph on A. Write tau_A, tau*_A, nu_A for the transversal, fractional transversal (equivalently fractional packing), and disjoint packing numbers of H_A. Empty hypergraphs have all three parameters zero.
+
+**Theorem.** For every block graph and every allowed set A,
+
+    tau_A <= 2 nu_A,
+    tau*_A = tau_A  implies  nu_A = tau_A.
+
+More specifically, whenever H_A is nonempty there is a fort F in H_A and a set H of at most two vertices of F such that every fort in H_A intersecting F meets H. The first bound follows by iterating this stronger local property. The equality conclusion is not obtained merely by rounding a fractional packing; it uses exact minimum-transversal exchanges and a residual equality induction.
+
+With A=V this proves Z<=2 ft unconditionally, and Z*=Z iff ft=Z, for all block graphs. In particular it settles Mojallal Q6.3 for all trees, including trees with arbitrarily many adjacent high-degree vertices, and for arbitrarily large cliques assembled at cut vertices. The bound two is sharp without equality, already on stars with odd leaf count 2k+1: Z=2k and ft=k.
+
+## 2. Rooted regions and partial traces
+
+It suffices to treat connected graphs; the hypergraphs decompose componentwise for all three parameters (each fort's nonempty component trace is itself a fort). Root the block-cut structure at any vertex r. For each vertex v, its vertex region R_v includes v and all descendant blocks rooted at v, but not its parent block. For each descendant block B rooted at its parent attachment p, its branch region R_B consists of all vertices of B other than p and all their descendant vertex regions. These form a nested finite rooted tree of regions. The only possible neighbors of R_B outside it are at p, and the only vertex of R_v with neighbors outside R_v is v. Every vertex outside a proper R_v adjacent to it is adjacent to v alone within the region.
+
+A localized fort in a region is a genuine fort of the whole graph supported in A and contained in that region. A partial trace in R_B is a subset X of A intersect R_B satisfying all outside-vertex tests within R_B, given a prescribed membership bit b of p; no test at p is imposed. If p is outside (b=0), a nonempty partial trace is either a localized fort, or has exactly one selected neighbor at p. The latter is called defective. If b=1, every valid partial trace is nonempty, since otherwise each neighbor of p in R_B would have exactly one selected neighbor. Any global fort's trace in R_B is a partial trace of the corresponding bit. Unions of valid partial traces at a fixed boundary bit are valid: at an outside vertex of the union, the selected-neighbor set is a union of sets of size zero or at least two.
+
+A descendant branch at v is active if it has a nonempty partial trace with v outside. In a branch having no localized fort, every active trace is defective. If two such active branches meet at v, the union of any two of their defective traces is a localized fort in R_v: v is outside and sees exactly two selected neighbors, and all other tests follow from the partial rules and disjoint branch interiors.
+
+## 3. Anchor lemma
+
+**Lemma.** In any branch region R_B with no localized fort, provided there is a nonempty valid partial trace for some boundary bit, there is an anchor vertex a_B belonging to every nonempty valid partial trace in R_B for either bit.
+
+We prove this from the leaves upward. Assume the assertion for the proper descendant branches. We first give a related vertex-region observation. Let v be an interior vertex of B, and suppose R_v contains no localized fort. Then each descendant branch of v has no localized fort, and at most one is active (otherwise the union of two defective traces would be localized in R_v). Any nonempty trace in R_v of a partial trace of the parent block (or of a global fort supported in A) has a common anchor a_v:
+
+* If there is a unique active descendant branch D, use its anchor. When v is outside, every nonempty descendant trace must lie in an active branch, so it lies in D and hits its anchor. When v is selected, every descendant branch has a nonempty trace, including D, so again the anchor is hit.
+* If there is no active descendant branch, any nonempty trace in R_v must contain v; use v as anchor.
+
+The assertion is conditional on existence of a nonempty trace; it is harmless to leave the anchor undefined when no such trace exists. In particular the anchor belongs to A. This observation is independent of the number of selected neighbors in the parent block.
+
+Now let B be a clique rooted at p. Call an interior vertex v selectable if v belongs to A and every descendant branch of v admits a partial trace with v selected. This is precisely the condition needed to select v and fill its own region validly; no test is needed at selected v itself. If two distinct interior vertices were selectable, select both together with their valid descendant traces, and leave all other interior vertices and descendants outside. Each outside vertex of B (including p) sees exactly two selected clique neighbors; all other outside tests are valid. This would be a localized fort in R_B. Hence there is at most one selectable interior vertex.
+
+If p is outside, any nonempty partial trace must select an interior clique vertex. Indeed, if all clique vertices were outside, any nonempty descendant trace would be defective in its unique active branch, giving exactly one selected neighbor at its outside attachment. Thus if a nonempty trace exists for b=0 it selects the unique selectable vertex v (and is defective at p). For b=1, a partial trace either selects that unique v or selects no interior clique vertex. If every nonempty partial trace selects v, take v as anchor. If there is a b=1 trace selecting none of the clique's interior vertices, then every interior vertex is outside and sees p selected. At each such vertex there must therefore be an active descendant branch used to supply an additional selected neighbor. In particular, if a unique selectable v exists, take the anchor of its active descendant branch. All traces selecting v touch that branch, as do all traces selecting no interior vertex (which must have b=1). This anchor is common to all. If there is no selectable vertex, nonempty traces can only have b=1 and select no interior clique vertex; choose the anchor of the unique active branch at any interior vertex, which is necessary in every such trace. This proves the branch anchor lemma. The induction includes a leaf edge and a leaf clique; the same reasoning works if there are no descendants.
+
+## 4. Two-anchor local fort and unconditional bound
+
+Suppose H_A is nonempty. Choose a deepest region containing a localized fort, so every proper child region contains none. There are two types.
+
+**Vertex region R_v.** All its descendant branches have anchors whenever they admit nonempty traces, by Section 3. If at least two branches are active, take the union F of fixed defective traces from any two, and H consisting of their anchors. As above, F is a genuine localized fort. Any fort supported in A intersecting F touches one of those branch regions, so contains its anchor by the lemma. The anchors lie in F.
+
+Otherwise there is no localized fort in a proper vertex region: a localized fort cannot select v because any outside neighbor in the parent block would see v alone; if v is outside, every nonempty descendant trace is defective and requires a second active branch at v. Therefore the only remaining possibility is the root region R_r. There, with fewer than two active branches, every fort supported in A must contain r, since a fort avoiding r would have at least two defective descendant traces. Choose any such fort F and H={r}.
+
+**Branch region R_B.** Every interior vertex region R_v has no localized fort, so the vertex anchor observation of Section 3 applies. In a localized fort supported in R_B, the parent p is outside and cannot see exactly one selected neighbor. Zero selected interior clique vertices is impossible for a nonempty trace, by the same defective-branch argument of Section 3. Thus there are at least two selectable clique vertices. Choose any two, select them and valid descendant traces, and leave all other vertices outside. This gives a localized fort F supported on those two vertex regions, as proved in Section 3. Let H consist of the two corresponding vertex-region anchors a_v. Each lies in F and hits every supported fort touching its region, proving the local property.
+
+Iterate with allowed set A minus F, adding F to a disjoint packing and H to a transversal. Every original fort intersecting an earlier selected F meets its H by the local property at the first such intersection. Once no fort remains, the union of the H sets hits all original forts supported in A. Thus tau_A<=2m<=2 nu_A where m is the number of chosen forts. This is a hereditary, constructive packing-cover ratio, not a bound depending on treewidth or pathwidth.
+
+## 5. Exact equality: normalization and exchange
+
+Assume tau*_A=tau_A=k>0, and fix a fractional packing of weight k. Each positive-weight fort meets every minimum transversal exactly once, and every vertex of any such transversal has load one: sum the hit counts over the packing and use vertex capacities, both inequalities tight.
+
+Use the same deepest-region choice as Section 4. The trivial root case with fewer than two active branches has a one-vertex transversal, so k=1 and one fort suffices. Otherwise there is a family of t>=2 disjoint active regions, each with a common anchor:
+
+* In a vertex region, use all active descendant branch regions, with their defective trace witnesses.
+* In a branch region, use all selectable interior vertex regions, with witnesses selecting their clique vertex and valid descendant traces.
+
+In either case any pair of these witness traces has union a genuine localized fort supported in A, and each trace contains its region's anchor. Every supported fort touching one of these regions contains its anchor. Normalize a minimum transversal C by moving any vertices within each of the t regions to its anchor. This preserves coverage; multiple vertices from the same region would decrease the size, impossible for a minimum transversal. Thus the normalized C contains either t-1 or t of the anchors, since the local pair forts force at most one region to be omitted. Write C_0 for the rest of C, outside all t regions.
+
+### 5.1 Vertex-region exchange and common exterior neighbor
+
+If C omits exactly one anchor j, then for every i the set C_0 union all active anchors except i is also a minimum transversal. Suppose a fort F missed this modified cover for i distinct from j. Since C covers F, it touches region i and no other active region (otherwise it meets their anchors). The attachment v must be outside F, because if selected, every descendant branch is touched. Since v is outside, any nonempty child trace is defective in an active branch, and hence F uses only the one child region i with one selected neighbor of v. Replace its trace by the fixed defective witness in the omitted region j. The fort test at v is unchanged (one neighbor from below), all other outside tests are preserved by partial validity, and the result is nonempty. It misses C: C_0 was avoided and the only touched active region is j. Contradiction. This proves the exchange.
+
+If t>=3 and there are t-1 chosen anchors, the exchanges allow any two anchors in the same minimum transversal, and each anchor in some minimum transversal. Hence no positive packing fort touches two of the t regions, and every anchor has load one. If C contains all t anchors, the same conclusions hold for every t>=2 directly from tightness. We show both situations impossible.
+
+Every positive fort touching a region i then avoids C_0 (use a minimum cover containing its anchor). It touches just that one active child region, and v is outside. There must be a selected neighbor of v outside R_v, to balance the one selected neighbor below. Its trace on the exterior of R_v is valid at every outside vertex except possibly v, because v is outside and no other vertex of the region has exterior neighbors. If it has at least two selected neighbors of v, this exterior trace is a genuine nonempty fort missing C, a contradiction. So it has exactly one. Moreover that selected exterior neighbor is the same for all these positive forts: if two exterior traces had different selected neighbors at v, their union would be valid at every outside exterior vertex and would have at least two selected neighbors at v. It would be a genuine fort missing C_0 and all active anchors, again contradicting C. (At the root there is no exterior neighbor at all.) Thus every one of the t disjoint unit-mass anchor classes would load a single exterior vertex, impossible for t>=2.
+
+Consequently equality in this case requires t=2 and exactly one chosen anchor.
+
+### 5.2 Clique-region exchange and common parent
+
+Let p be the parent attachment of the chosen clique B. Consider any supported fort touching precisely one of the t selectable interior vertex regions, say that of i. No nonselectable clique vertex can be selected in any fort supported in A. There is another selectable vertex j not touched, so it is outside and its descendant trace is empty. If i is selected and p is outside, then j sees exactly one selected neighbor i, impossible. If i and p are both outside, the nonempty trace in i's region must be a unique defective child branch, giving exactly one selected neighbor at i (no selected clique vertex), also impossible. If i is outside and p selected, j sees precisely p, impossible. Therefore every fort touching exactly one selectable region has both p and i selected.
+
+If C omits one anchor j, we can exchange the omitted anchor as before. A fort missed by the modified cover touches only newly omitted region i among selectable regions, so p and i are selected. Replace the whole trace in i's region with the selected-vertex witness in j's region, leaving i and all its descendants outside. Since B is a clique and p remains selected, every outside clique vertex sees the same number of selected clique neighbors; the newly outside i sees p and j (two), and its descendants are empty and valid. All other tests are unaffected. The resulting fort misses the original C, contradiction. Thus all choices of omitted anchor are minimum transversals.
+
+If t>=3 with t-1 chosen, or t>=2 with all chosen, tightness and the exchanges imply that every positive fort touches at most one selectable region, each anchor load one, and their classes are disjoint. The preceding observation forces each of the t unit classes to contain p, violating its capacity. Hence here too equality requires t=2 with exactly one chosen anchor.
+
+## 6. Integral residual induction
+
+We are left in either case with two regions, anchors a,b, and minimum transversals C_0 union {a} and C_0 union {b}. On the positive packing labels, the class containing a equals the class containing b: any fort hitting a must miss C_0 and hence must hit b in the other minimum cover, and conversely. This common class has mass one.
+
+Choose F to be the genuine pair fort made from the two fixed witnesses. It contains both anchors. A positive fort intersects F iff it belongs to that common class: intersection implies touching a chosen region and hence its anchor, and the reverse follows from the anchors lying in F. Remove F from A and discard exactly this class from the fractional packing. The remaining packing has weight k-1 and is supported in A minus F. Meanwhile C_0 is a transversal of that residual hypergraph, because the original cover C_0 union {a} hits it and a is no longer available. Therefore by weak duality the residual integral and fractional transversals both equal k-1.
+
+Induct on k, applying the entire argument to the residual allowed set in the same original graph (the graph is not altered). We obtain k-1 disjoint residual forts, all disjoint from F, giving k in total. The k=0 case is immediate. This proves nu_A=tau_A and completes the theorem.
+
+For disconnected graphs a fort's nonempty component traces are genuine forts supported in the corresponding restricted allowed sets. The three parameters are additive: covers add, and any packing can be projected by assigning each fort to one nonempty component trace. Equality of the sums forces equality componentwise.
+
+## 7. Scope, evidence, and related work
+
+The anchor induction uses only the clique nature of the parent block; the same one-anchor statement is false for arbitrary cactus cycle branches. Explicit obstruction: graph edges 01,04,12,15,23,34 (a five-cycle with a pendant leaf at vertex 1), root p=3, allowed interior set {0,1,2,5}. There is no genuine fort supported in that branch avoiding p, but valid nonempty partial traces for the two p bits include {2,5}, {0,2}, and {0,1,5}, with empty common intersection. Thus an extension to all cacti requires a genuinely new multi-anchor or equality argument.
+
+The proof is analytic and does not rely on finite search. Supporting [Lean certificate](../sims/TreeAnchor18.lean) checks eight local arithmetic/exchange declarations on Lean 4.36.0-rc2 with standard axioms only, no sorryAx. The [diagnostic](../sims/check_block_anchors18.py) enumerated all 98 connected block graphs in the NetworkX graph atlas (order <=7), every allowed mask, and 4,885 nonempty restricted fort hypergraphs. It checked the local two-anchor property and packing/transversal ratio exactly; 3,360 cases already had integer equality, and floating-point LP screening found strict fractional deficit for every case with unequal integer numbers. An independent tree diagnostic on 436 nonisomorphic trees of orders <=11 also passed the explicit greedy construction, with 47 LP-screened equality cases and no strict integral packing gap. LP screening is only a numerical diagnostic, not part of the proof.
+
+Relevant prior literature: Cameron and Li, [On the minimal forts of trees](https://arxiv.org/abs/2512.12874), develop structural/counting results for tree forts, including the two-neighbor condition at outside vertices of a minimal fort; Abiad and Ghasemi Nezhad, [Fort Abundance in Zero Forcing](https://arxiv.org/abs/2609.11754), count forts of trees and block graphs; Cameron, Janssen, Mathew and Zhang, [An approximation algorithm for zero forcing](https://doi.org/10.1016/j.dam.2025.12.013), prove the general pathwidth-dependent bound Z<=(pw+1)ft. Targeted searches on 9 December found these related results but no matching hereditary two-anchor and exact-equality theorem. This is limited search evidence, not certified novelty. The present proof does not rely on their detailed structural characterizations. Mojallal Q6.3 remains open for arbitrary non-block graphs with direct high-degree adjacency. No new original-problem count.

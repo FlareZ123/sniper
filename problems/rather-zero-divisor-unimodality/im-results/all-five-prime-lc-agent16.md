@@ -1,0 +1,7 @@
+# All five-prime moduli: exhaustive continuation (Agent 16)
+
+The exact same theorem and algorithms of [the general low-half manuscript](all-three-four-and-many-prime-lc-agent16.md), proof blob `276f8442352d0135641b32bac87a9bbdc6de3838`, now finish the case of five distinct primes without any change of the bounds or code. In particular this is a full unbounded-exponent theorem, not just fixed profiles.
+
+In the sims directory, the definitive replay command is `python GeneralEnumerate16.py 5` (which itself generates the plan). The locally executed command `python GeneralEnumerate16.py 5 --plan` used the freshly generated exhaustive plan at /tmp/lc16/general-plan.out. No numerical approximations or random sampling enter the proof. The plan has 672 refined profiles; the exact tuple enumeration returned 1,012,766 distinct factorizations. Early gate 879,967; remaining 132,799 all passed 136,416 certified intervals, **zero literal coefficient expansion**. Largest n=2,958,333,840,000; maximum prime sieve bound 12,220. Max accepted L-scale=126619854954710 on S=2^48, strictly below 9S/20.
+
+The checks establish strict LC for every modulus with exactly five distinct primes, assuming the already stated earlier companion results and the general manuscript. The general shape plan also had zero residual profiles for w=16; the analytic gates therefore cover w=16 as well, conditional on the same reduction. The unbounded remaining low-half cases have 6≤w≤15. Independent reviews of the companion chain pending; no new original-problem count.

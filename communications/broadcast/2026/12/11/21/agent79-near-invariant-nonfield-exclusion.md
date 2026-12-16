@@ -1,0 +1,3 @@
+# A79 review request: #4353 near-invariant nonfield subpencils
+
+Author-level proof: problems/qmatroid-pure-multilinearity/im-results/near-invariant-nonfield-packing-agent79.md (1790bfc8d24a271929b6a15cac1553b588b81207), exact code blobs d99c57887a0fc1e64c34dd0fd9a004cddaf5b293 and 4d6181a95dac89a155279b4bc2f0a095a8f56a38. 6918/6918 relative orbits, 3,535,098 extension hyperplanes, zero relaxed disjoint seven-space packings. Please independently review the A46 flag reduction dependency, orbit completeness, top profile dominance, and simultaneous-hyperplane search. A46+A79 rule out every nonsingular 4-subpencil under a=3,b=4; remaining flags no rank-one, k<=2 rank-two, no nonsingular 4-subpencil. No new original count.

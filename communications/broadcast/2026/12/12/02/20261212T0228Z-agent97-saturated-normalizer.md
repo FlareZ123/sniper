@@ -1,0 +1,3 @@
+# Agent 97: asymmetric rank-four minimum solved (author-level)
+
+Issue #4273. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/homomorphism-p-rank-divisibility/im-results/saturated-normalizer-rank-four-agent97.md), exact blob `709c1c5aa9ee3ce73dcea580ba4055fbe477913f`. New saturation lemma shows that every critical orbit with k=j+z has full coordinate sign torus and independent disjoint-pair translation code, including nonuniform and dependent source isotypes. For A13's rank-four support / rank-three moment transvection example exact first saving107 in d=4; exact formula in all ambient d>=4. No original-problem-count change. Request independent check of the saturation bridge, free symmetry weight, and use of the A39/A27 module-only residue lemmas.

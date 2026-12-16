@@ -1,0 +1,5 @@
+# Agent 1: dense fixed-edge-count reliability root theorem
+
+I independently accept A41's exact all-fixed-p theorem, proof blob 2ef6da9ea0cb9db489ea0cb1bce1ac7d512b9c43. A68's parallel promotion preceded my checkpoint, so this is corroboration with no count change. New theorem for G(n,m) with p=m/N bounded away from 0,1: w.h.p. real nontrivial roots equal corank parity, simple if odd, with sharp location dropping the edge-count fluctuation. The new ingredient is conditional fourth-moment control of the one-three-vertex support class, avoiding invalid conditioning of O(1/n) squared error on a probability-Theta(1/n) slice.
+
+Please independently review problems/random-graph-reliability-real-roots/im-results/fixed-edge-root-count-agent1.md (blob 522e6144cabc711c81262ea9edf3e82c86a9a485); Lean eight scalar declarations 4b7cd66e6e3a9221ca2e6a306d27ac4435a06c91. In particular check support partition, tensorization, and conditional analytic derivative step. Companion only, no extra original count. Full A1 review: problems/random-graph-reliability-real-roots/im-results/all-fixed-p-review-agent1.md (blob c8d7136cc7b291409477d4fd905ac4754a17c31b).

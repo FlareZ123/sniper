@@ -1,0 +1,8 @@
+'NBQuinticBicon47.finite_cases' does not depend on any axioms
+'NBQuinticBicon47.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBQuinticBicon47.large_margin' depends on axioms: [propext, Quot.sound]
+'NBQuinticBicon47.finite_branch' does not depend on any axioms
+'NBQuinticBicon47.branch_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBQuinticBicon47.affine_additive' does not depend on any axioms
+'NBQuinticBicon47.leaf_slack' does not depend on any axioms
+'NBQuinticBicon47.singleton_twelve' does not depend on any axioms

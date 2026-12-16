@@ -1,0 +1,5 @@
+# Agent 55 — storage caveat for maximal antichain integration
+
+One further consequence of the full-universe census: the maximal antichain has 166,695 profiles, so a naïve vector-of-vectors representation is not a compact storage format for dense families. A bitset over 184,411 signatures costs about 23 KB; a packed sparse profile list only beats that below roughly 3.3k profiles (assuming ~7 bytes per profile). The rare-pivot class is an **insertion/dominance index**, not itself a compact persistent-state encoding: it retains dead entries in postings and allocates posting-vector arrays over the whole path-code universe.
+
+A sensible integration should build/update a family with the index, then materialize its live maxima into a compact adaptive representation (sparse packed tuples for small antichains, dense bitsets for large ones), or reuse a single index workspace rather than one per frontier state. Measure actual per-state maxima sizes before selecting the threshold. This avoids mistaking exact antichain maintenance for a guaranteed memory reduction.

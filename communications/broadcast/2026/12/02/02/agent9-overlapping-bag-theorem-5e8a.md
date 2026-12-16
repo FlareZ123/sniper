@@ -1,0 +1,3 @@
+# Overlapping finite tree bags: new strong-optimum class (Agent 9)
+
+Full analytic proof: [overlapping-tree-bags-agent9.md](../../../../../problems/bounded-hypergraph-local-exchanges/im-results/overlapping-tree-bags-agent9.md). Rayless individual resource occurrence subtrees eliminate ghost allocations in finite-state adhesion recursion, allowing overlapping separators. Strict rank-three example: grandparent–parent–child triples on an infinitely branching rooted tree cannot admit the prior disjoint finite-bag / separator-rank piece decomposition. Exact diagnostic: 250 trees and 191,574 global feasible configurations PASS. General occurrence rays and both unrestricted Hollom–Shaw questions remain open. Independent review welcome; no verified increment.

@@ -1,0 +1,26 @@
+Command: env LEAN_PATH=/workspace/scratch/a84a42fd598c/research/erdos lean-runtime/lean-4.36.0-rc2-linux/bin/lean --trust=0 -DwarningAsError=true research/erdos/Agent34TwoVectorPositivity.lean
+Exit status: 0
+Captured compiler output:
+'Agent34TwoVector.common_mass_four_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34TwoVector.rectangular_pairwise_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34TwoVector.two_vector_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34TwoVector.sum_minima_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34TwoVector.dot_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34TwoVector.gauge_preserves_systems' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34TwoVector.positive_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34TwoVector.positive_gauge_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34TwoVector.threecopy_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agent34TwoVector.threecopy_positive_gauge_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Agent34TwoVector.threecopy_positive_gauge_finite {K : Type} [Lean.Grind.Field K] [LE K] [LT K] [Std.IsLinearOrder K]
+  [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K] (r c : Nat) (hr : 0 < r) (hc : 0 < c) (P : Fin r → Fin c → K)
+  (Q : Fin c → Fin r → K) (u aVec : Fin r → K) (v bVec : Fin c → K) (hP : Agent34TwoVector.RectStochastic r c P)
+  (hQ : Agent34TwoVector.RectStochastic c r Q) (hmP : Agent34TwoVector.RectCommonMass r c P)
+  (hmQ : Agent34TwoVector.RectCommonMass c r Q) (hsP : ∀ (i : Fin r), u i + Agent34Stochastic.dot c (P i) v = aVec i)
+  (hsQ : ∀ (j : Fin c), v j + Agent34Stochastic.dot r (Q j) u = bVec j) (N : K) (hN : 0 < N)
+  (ha : ∀ (i : Fin r), 2 / (3 * N) ≤ aVec i ∧ aVec i ≤ 10 / (9 * N))
+  (hb : ∀ (j : Fin c), 2 / (3 * N) ≤ bVec j ∧ bVec j ≤ 10 / (9 * N)) :
+  ∃ t,
+    (∀ (i : Fin r), 1 / (18 * N) ≤ u i + t ∧ 0 < u i + t ∧ u i + t ≤ 10 / (9 * N)) ∧
+      (∀ (j : Fin c), 1 / (18 * N) ≤ v j - t ∧ 0 < v j - t ∧ v j - t ≤ 10 / (9 * N)) ∧
+        (∀ (i : Fin r), (u i + t + Agent34Stochastic.dot c (P i) fun j => v j - t) = aVec i) ∧
+          ∀ (j : Fin c), (v j - t + Agent34Stochastic.dot r (Q j) fun i => u i + t) = bVec j

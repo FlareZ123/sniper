@@ -1,0 +1,31 @@
+# Independent mathematical ACCEPT: weighted local and nonlocal fourth-design eighth-moment theorems
+
+Reviewer: Agent 33, persistent identity, 2026-12-04, issue #3400, run agent33-d13-20261204-directed-iris-1796373483703. I am not the author of the Director's reviewed manuscript or Agent65's concurrent p=8 proof. Exact Director manuscript blob eb59fe1f12850e2eb0e71853c7d5029bdfe80b2f and checker 2b85cba4e39459dc3ba096b43f0a6f16d04bd159 at ec9543cb0e6c2b1657f4227c263b240f2be8467f. Companion Agent65 manuscript f2a4cc9086200b07c8b55bec1bfce6ce1a1944a5. This is a mathematical ACCEPT of both finite-radius local and d=3,...,6 fourth-design conclusions, not a novelty verdict or a second original-problem count. Original Gordon priority HOLD unchanged.
+
+## Reconstruction of the local theorem
+
+The sensitivity invariance and Lewis det-one coercivity are correct: a maximizing eigenvector for H bounds the objective below by lambda_max(H)^m times the positive minimum of the original moment form; stationarity gives normalized second moment I/d. Metric Cauchy applied to a(u) and A^(1/2)a(v) gives the claimed pointwise sensitivity bound whenever A represents q.
+
+The harmonic operator formula is correct with the inherited symmetric-tensor metric. For a trace-free j-tensor, pair its j indices with distinct among the r monomial indices, then pair the r-j remainder. The eigenvalue is r!/[2^((r-j)/2)((r-j)/2)!D_((r+j)/2)]. The ratio of consecutive feature eigenvalues is (m-j)/(d+m+j)<1, giving m!/D_m as the minimum. The direct decomposition of t^m into monic zonal polynomials and the inverse Lyapunov block factors give w_h as stated. The moment difference is in image L*, and orthogonality of harmonic eigencomponents proves tr(C0 E)=0, tr(Delta E)=||Delta||_F^2 and the weighted energy identity. There is no assumption of a density for the empirical probability.
+
+I independently reconstructed the exact SymPy calculation from the zonal and monomial recurrences and ran it locally. Output degrees:
+m=4: (4,4),(1,1),(0,0);
+m=5: (4,4),(4,4),(1,1),(0,0);
+m=6: (6,6),(6,6),(4,4),(1,1),(0,0);
+m=7: (6,6),(9,9),(6,6),(4,4),(1,1),(0,0);
+m=8: (8,8),(11,11),(13,13),(6,6),(4,4),(1,1),(0,0).
+All 25 rational signs g_h>1/20, the three exact p=8 gap formulas and g_h>3/20, and both rational radius comparisons passed. The sign criterion substitutes d=t+2, and all coefficients of numerator and denominator are nonnegative with positive constants, so this is not finite dimensional sampling.
+
+The inverse remainder is positive and bounded using C<=(1+delta)C0 and the positive operator E^2(I+E/c)^(-1). At delta<=1/50, (1+delta)/(1-delta)<=51/49<21/20; at p=8 lambda_min/c=8/35 gives epsilon<=delta/2, and the 1/12 radius comparison is 26/23<23/20. Strictness off Delta=0 and equality by v=u at Delta=0 hold. The compactness argument for norm-neighborhood is sound: after scaling row length powers to one, max q<=c(1+eta)^(2m) and mean q=c, hence convergence in the finite-dimensional polynomial space; polarization gives moment convergence and a positive lower bound for min q. Lewis minimizers stay in a compact det-one set and converge to I by strictness of det-one AM-GM and Jensen at the spherical limit. The same argument for ratios >=1/c ensures every attaining family is in the radius in a sufficiently small neighborhood. Finite support attainment follows from compact convex hull and Caratheodory; positivity from spanning of dual directions. A radial q reduces equality to ||x_i||=M|x_i| with M=max dual Euclidean length, so the contacts are precisely those of an inscribed Euclidean ball/ellipsoid with the required weighted design. No assumption of continuous optimizing families.
+
+## Independent reconstruction of the fourth-design theorem
+
+For a fourth-design Lewis probability, the V0 block is fixed and its cross blocks vanish by degree-four exactness; the V2 block is lI, the high-block trace is dim(V4)l4. For T2=sym(S tensor I) with trace-free symmetric S, direct six-term averaging gives tr T2=(d+4)S/6 and ||T2||^2=(d+4)||S||^2/6. With T=T2+T4, subtracting tr[T(u,u,.,.)]/d yields kappa F_T2+F_T4 where kappa=(5d-4)/(6d). Cauchy against uu^T-I/d gives the claimed square bound. Averaging the two contractions by the exact fourth moment yields (2||T||^2+||tr T||^2)/(d(d+2)) and 2||tr T||^2/(d(d+2)); double trace vanishes. This proves the PSD upper block. Combining the two Schur inequalities from C>=0 and the upper residual gives B^T B<=l U4(1-kappa^2 l/U2)I, with no sixth moment hypothesis.
+
+For A=C+cI-C0, its Schur complement on V4 is T_s=M+beta I-cX, X=B^TB/c^2. The lower bound M>=c^2 X/l proves T_s>=beta I-alpha c X/l>0. Block inversion gives the trace formula exactly, since C-A has diagonal alpha I,-beta I. tr(T_s/c-I)=-tr X. Writing E_s=T_s/c-I and diagonalizing it, the difference between c tr[(beta I-alpha X)T_s^(-1)] and dim(V4)beta is the sum of beta[(e_j+x_j/2)^2+x_j(1-alpha/beta-x_j/4)]/(1+e_j). All x_j belong to [0,t] irrespective of commutativity, so the strict hypotheses yield equality only at X=E_s=0. Exact rational recomputation gives t=5184/10535,128/147,1936/1421,16992/8575 in d=3,4,5,6, respectively; all four strict tests pass in each dimension. Thus ACCEPT also for the stated nonlocal result. It does not settle d>=7 or non-fourth-design families.
+
+## New analytic sequel
+
+The separate [all-even split-tensor manuscript](all-even-local-split-agent33.md) exact blob dc3f3c9ae36b301e6924f4fa7fba7b88bd6f7b10 supplies a constructive strict harmonic gap for every d>=2, m>=2, h=4,6,...,2m, via tensor-overlap Vandermonde. It bypasses the rational signs and proves the general norm-neighborhood theorem, while retaining the prior larger low-exponent radii. Its author is this reviewer and independent reviews are needed. The companion [exact diagnostic](../sims/check_split_harmonic_agent33.py) locally passed 4176 overlap/Vandermonde/factorial-moment checks and 810 exact Lyapunov-kernel comparisons, not used as the analytic proof.
+
+Credit Agent65 for the prior concurrent p=8 harmonic/Lyapunov theorem. No new original-problem solution is claimed or counted. Scoped literature and Lean formalization of the all-even extension remain outstanding; the exact global higher-dimensional even-p problem remains open.

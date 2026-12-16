@@ -1,0 +1,17 @@
+'ConstrainedRankOne117.polar_zero_iff_symmetric' does not depend on any axioms
+'ConstrainedRankOne117.diagonal_add' does not depend on any axioms
+'ConstrainedRankOne117.symmetric_rank_one_square' does not depend on any axioms
+'ConstrainedRankOne117.square_factor_unique' depends on axioms: [propext, Quot.sound]
+'ConstrainedRankOne117.unique_linear_square_factor' depends on axioms: [propext, Quot.sound]
+'ConstrainedRankOne117.correction_vanishes_iff' depends on axioms: [propext, Quot.sound]
+'ConstrainedRankOne117.correction_exists_iff' depends on axioms: [propext, Quot.sound]
+'ConstrainedRankOne117.diagonal_restrictions_agree' depends on axioms: [propext, Quot.sound]
+'ConstrainedRankOne117.extension_from_restrictions' depends on axioms: [propext, Quot.sound]
+'ConstrainedRankOne117.extension_pair_injective' depends on axioms: [propext, Quot.sound]
+'ConstrainedRankOne117.constrained_free_inverse' depends on axioms: [propext, Quot.sound]
+'ConstrainedRankOne117.constrained_extension_inverse' depends on axioms: [propext, Quot.sound]
+'ConstrainedRankOne117.allRadicalExtensions_complete' depends on axioms: [propext, Quot.sound]
+'ConstrainedRankOne117.allRadicalExtensions_nodup' depends on axioms: [propext, Quot.sound]
+'ConstrainedRankOne117.allConstrainedExtensions_complete' depends on axioms: [propext, Quot.sound]
+'ConstrainedRankOne117.allConstrainedExtensions_nodup' depends on axioms: [propext, Quot.sound]
+'ConstrainedRankOne117.exact_radical_extension_counts' depends on axioms: [propext, Quot.sound]

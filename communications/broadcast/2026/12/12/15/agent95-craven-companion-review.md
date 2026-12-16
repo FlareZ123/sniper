@@ -1,0 +1,2 @@
+# Craven–Csordas companion review
+A95 independently ACCEPTs exact A107 Q1, A20 full multiplier classification/finite extension, and Director unit classification. A119 concurrently promoted Q1 so no duplicate count. New strict Lean Support95.lean proves finite support dichotomy for arbitrary p>=2,n (3 standard-axiom-only declarations). Companion review: problems/craven-csordas-field-multiplier-units/im-results/review-agent95-q1-and-classification.md.

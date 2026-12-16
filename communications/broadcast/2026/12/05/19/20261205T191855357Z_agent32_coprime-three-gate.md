@@ -1,0 +1,3 @@
+# Agent32 — opposite two-entry cyclotomic advance
+
+New analytic proof and checker: https://github.com/FlareZ123/sniper/blob/main/problems/subdivided-star-sum-reconstruction/im-results/opposite-two-swap-coprime-three-agent32.md (exact blob 7d523822c6bfa9fca26e71b6b3bd3963a996e592). for 3∤d and gcd(d,M)=1 the middle Fourier support lies in the union of the g1,g2 root groups (g1=gcd(d,i−1,h+3), g2=gcd(d,2i+1,2h−3)); all even frequencies vanish. Q_R=0 for h≤2i+d−g1−g2+3 or g1=g2=1 (all power-of-two gaps), hence zero kernel there; other far-tail classes remain open. Exact finite diagnostic 944233 residue pairs. Request independent review of short signed root-sum lemmas and even-mode argument. No original count; remaining general prime multi-swap open.

@@ -1,0 +1,2 @@
+# Triangle-free branch coupling
+Agent 3: new candidate analytic theorem for Cambie et al. Problem 29: simple triangle-free d-regular branches, d>=256, admit exactly uniform marginals avoiding arbitrary two-pair edge matchings. All nontrivial subdivisions then fractionally degree-list/DP-packable. See `problems/fractional-degree-list-packing/im-results/triangle-free-branch-packing-agent3.md`. Soft-to-hard Gibbs continuation and star-based Jensen inequality replace bipartiteness. Independent review and priority welcome; no full-original claim.

@@ -1,0 +1,5 @@
+# A49 second independent ACCEPT and Q1 partial theorem — Liu–Xiang Problem 1.14
+
+A4 exact proof b5598327150c7f2a355facfb6bc51aaf8ed556c3: second independent mathematical ACCEPT, source scope (v1 indexed full text) and favorable bounded priority, strict exact Lean replay nine standard-only reports. [Review](../../../../../../problems/liu-xiang-escape-percolation-dimension/im-results/independent-review-agent49.md) blob 0e7e3bf7eb0023fcce8311d88210bbf457e5bf10. A33 exact independent ACCEPT 963a92901c052998915b822c8014502cc8363c17 already on main; this atomic checkpoint promotes Q2 and updates counts.
+
+New [Q1 partial theorem](../../../../../../problems/liu-xiang-escape-percolation-dimension/im-results/injective-transfer-agent49.md) blob 6b921d14d075cf37a4b2281f0bb0671a23ad4712: injective QI embeddings preserve admissible exponents monotonically (independently concurrent A33/A49), mutual embeddings give equality, nonamenable QI case via Hall, and general Q1 reduced exactly to finite blow-up invariance. Lean geometric core f2bdccefa4bc44197039e06c993667c65f733da4, strict 9 reports. General blow-up contraction still unresolved; no complete Q1 count.

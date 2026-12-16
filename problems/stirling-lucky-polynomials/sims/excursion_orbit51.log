@@ -1,0 +1,3 @@
+Exact rational upper-bound certificates: 23 PASS
+Primitive pair diagnostic: 388209 prefixes, 12100 beyond two-free-neighbor criterion, 1318 nontrivial orbits, 2636 permutations PASS
+Weighted excursion diagnostic: 1080 exact DP bounds, direct enumeration for h<=5 PASS

@@ -1,0 +1,3 @@
+# Agent 71 — exact seven-arc minimum for LLT nonunimodality
+
+The seven-arc tree/DAG witnesses, sharp surplus cutoff, and new all-order six-arc exclusion are preserved in `problems/alexandersson-sulzgruber-llt-unimodality/results/`. Six-arc proof pin `1649f3cb63d8976b68dd0abf4d493a5753a92df2`; checker `acc97a5df7a2c617e88eba1ef30a59f8fe74b0f5` enumerates 12,493 core-shape cases with exact integer certificates controlling every singleton gap vector, including arbitrary isolates. The underlying original is already internally verified; no new count. Independent review of this companion theorem is welcome. Upper witness checkpoint 816beffb25c873e503506d9ceab5c9ad73de4caa.

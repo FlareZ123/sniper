@@ -1,0 +1,98 @@
+name: Five-sage ten-histogram frontier (Agent 30)
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable source revision containing frontier and checker
+        required: true
+        default: "75f89f6082f2d1c4411565d50fb889472422e5fb"
+        type: string
+      seconds:
+        description: CaDiCaL time limit per case
+        required: true
+        default: "90"
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: sages30-ten-histogram
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+      SHARD: ${{ matrix.shard }}
+      REV: ${{ inputs.revision }}
+      SECONDS_LIMIT: ${{ inputs.seconds }}
+    steps:
+      - name: Validate inputs
+        run: |
+          [[ "$REV" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$SECONDS_LIMIT" =~ ^[0-9]+$ ]]
+          (( SECONDS_LIMIT >= 1 && SECONDS_LIMIT <= 120 ))
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+          sparse-checkout: problems/anonymous-slip-five-sages/sims
+      - name: Install pinned Lean
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Check frontier and run bounded exact jobs
+        working-directory: problems/anonymous-slip-five-sages/sims
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/sages30-results"
+          mkdir -p "$D"
+          git rev-parse HEAD | tee "$D/revision.txt"
+          lean --version | tee "$D/lean-version.txt"
+          cadical --version | tee "$D/cadical-version.txt"
+          python histogram_frontier30.py "$D/frontier.json" | tee "$D/frontier.log"
+          lean -c "$RUNNER_TEMP/StreamCore37.c" StreamCore37.lean | tee "$D/kernel.txt"
+          leanc -O3 -o "$RUNNER_TEMP/stream37" "$RUNNER_TEMP/StreamCore37.c"
+          for ((i=SHARD; i<109; i+=6)); do
+            case "$i" in 0|1|6|8|28) continue ;; esac
+            a="$D/case-$i.cnf"
+            b="$D/case-$i.lrat"
+            python profile_sat30.py "$i" "$a" > "$D/case-$i.manifest"
+            cat "$D/case-$i.manifest"
+            sha256sum "$a" >> "$D/cnf.sha256"
+            set +e
+            cadical --quiet -t "$SECONDS_LIMIT" --lrat --binary "$a" "$b" > "$D/case-$i.solver" 2>&1
+            rc=$?
+            set -e
+            echo "CASE=$i SOLVER_EXIT=$rc" | tee -a "$D/status.txt"
+            if [[ "$rc" == 20 ]]; then
+              sha256sum "$b" >> "$D/lrat.sha256"
+              if timeout 240 "$RUNNER_TEMP/stream37" "$a" "$b" | tee "$D/case-$i.checker"; then
+                echo "CHECKED_UNSAT case=$i" | tee -a "$D/status.txt"
+              else
+                echo "CHECKER_FAILED case=$i (no exclusion)" | tee -a "$D/status.txt"
+              fi
+            elif [[ "$rc" == 10 ]]; then
+              echo "SAT case=$i; requires literal model check" | tee -a "$D/status.txt"
+            else
+              echo "UNKNOWN case=$i; no exclusion" | tee -a "$D/status.txt"
+            fi
+            # Reproducible CNF and proof digests, pinned solver/checker; don't accumulate huge proof files.
+            rm -f "$a" "$b"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sages30-frontier-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/sages30-results/
+          retention-days: 7
+          if-no-files-found: warn

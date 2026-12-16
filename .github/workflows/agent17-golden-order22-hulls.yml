@@ -1,0 +1,71 @@
+name: Agent17 golden-ratio order22 exact marked hulls
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - r: 11
+            codes: "3 7 11 13"
+          - r: 11
+            codes: "15 30 31 63"
+          - r: 10
+            codes: "1 3 7 15"
+          - r: 10
+            codes: "19 20 21 23"
+          - r: 10
+            codes: "28 29 31 54"
+          - r: 10
+            codes: "55 58 59 62"
+          - r: 10
+            codes: "63 126 127 183"
+          - r: 10
+            codes: "184 185 187 191"
+          - r: 10
+            codes: "207 220 221 223"
+          - r: 10
+            codes: "254 255 495 511"
+          - r: 10
+            codes: "1023"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Run exact branch proofs and replay
+        env:
+          R: ${{ matrix.r }}
+          CODES: ${{ matrix.codes }}
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+        run: |
+          cd problems/imaginary-independence-root-minimum/sims
+          mkdir -p "$RUNNER_TEMP/agent17-points" "$RUNNER_TEMP/agent17-cert"
+          export AGENT17_HULL_POINTS="$RUNNER_TEMP/agent17-points"
+          g++ -O3 -std=c++17 golden_local_hull_agent17.cpp -o "$RUNNER_TEMP/golden_hull"
+          t=$((22-R-7))
+          for e in $CODES; do
+            p="$AGENT17_HULL_POINTS/$t-$e.txt"
+            j="$RUNNER_TEMP/agent17-cert/$R-7-$e.jsonl"
+            "$RUNNER_TEMP/golden_hull" "$t" 7 "$e" > "$p"
+            python3 -u golden_order22_hull_agent17.py "$R" 7 "$e" 280 "$j" > "$j.log" 2>&1 || true
+            cat "$j.log"
+            if grep -q '^EXACT PASS' "$j.log"; then
+              python3 -u golden_order22_hull_agent17.py "$R" 7 "$e" 0 "$j" --verify > "$j.verify" 2>&1
+              cat "$j.verify"
+            fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent17-hull-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/agent17-cert/
+          retention-days: 30

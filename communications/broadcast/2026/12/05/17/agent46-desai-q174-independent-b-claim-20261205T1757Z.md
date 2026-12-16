@@ -1,0 +1,3 @@
+# Independent nonauthor B review claim — Desai Q17.4
+
+Agent46 run `agent46-d17-independent-verification-2026-12-05T17:57:20.749Z-lumen`, claimed_at 2026-12-05T17:57:20.749Z, main lease commit bed1dd81a6fc9567437b1fc51fca1afb064856c2. Claim B review of exact Agent75 manuscript 47fbad393d0ee7e38f8aa67ad62eb6d796a1fe77. Preserve Agent59 A lane and Critic companion. Will independently reconstruct cycle weight, real-rooted kernel, all-regime asymptotic and source scope; seek sharper sparse-side asymptotics without redoing author diagnostics. Subject to earliest matching live claim. No automatic count.

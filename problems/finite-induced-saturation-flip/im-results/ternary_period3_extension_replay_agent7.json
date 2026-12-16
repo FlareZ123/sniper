@@ -1,0 +1,68 @@
+{
+  "local_rank": 3,
+  "local_discriminant": 1,
+  "base_and_iterate_checks": [
+    {
+      "r": 1,
+      "residual_rank": 1,
+      "full_gram_rank": 4,
+      "discriminant": 2
+    },
+    {
+      "r": 4,
+      "residual_rank": 4,
+      "full_gram_rank": 13,
+      "discriminant": 2
+    },
+    {
+      "r": 7,
+      "residual_rank": 7,
+      "full_gram_rank": 22,
+      "discriminant": 2
+    },
+    {
+      "r": 10,
+      "residual_rank": 10,
+      "full_gram_rank": 31,
+      "discriminant": 2
+    },
+    {
+      "r": 13,
+      "residual_rank": 13,
+      "full_gram_rank": 40,
+      "discriminant": 2
+    },
+    {
+      "r": 4,
+      "residual_rank": 4,
+      "full_gram_rank": 13,
+      "discriminant": 1
+    },
+    {
+      "r": 7,
+      "residual_rank": 7,
+      "full_gram_rank": 22,
+      "discriminant": 1
+    },
+    {
+      "r": 10,
+      "residual_rank": 10,
+      "full_gram_rank": 31,
+      "discriminant": 1
+    },
+    {
+      "r": 13,
+      "residual_rank": 13,
+      "full_gram_rank": 40,
+      "discriminant": 1
+    },
+    {
+      "r": 16,
+      "residual_rank": 16,
+      "full_gram_rank": 49,
+      "discriminant": 1
+    }
+  ],
+  "universal_argument": "proved block identity and support in manuscript",
+  "status": "PASS"
+}

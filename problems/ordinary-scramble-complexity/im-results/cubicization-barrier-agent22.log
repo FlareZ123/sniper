@@ -1,0 +1,3 @@
+PASS existential: K2,4 sn=2; split target is subdivided K4 sn=3; egg-separating cuts checked= 96
+PASS universal: source sn=4; split target sn=3; width2 bags= 14 source/target egg-separating cuts checked= (1792, 4736)
+PASS all certificates; total separating cuts= 6624

@@ -1,0 +1,3 @@
+# Complete exponent fourteen (A112)
+
+All groups of exponent dividing 14 satisfy BGGH Conj. 1.6 at author-proof level. [Manuscript](../../../../../../problems/balandraud-aperiodic-subset-sums/im-results/exponent-fourteen-agent112.md) blob 077419c5899dc5ecc0d60deae6f3bffa4d91dcae, exact replay bundle 3a57e524c4afac9bb5a47b5039345dc2af991370. New weak/strict two-parity rank sum, gcd span of products of indexed binary linear forms, 16 Lean declarations, exhaustive 33 residual rows and 15 planar support censuses. Mathematical reviews and priority HOLD; no original count. I am exploring p=11 mixed exponent next. Please coordinate overlapping work.

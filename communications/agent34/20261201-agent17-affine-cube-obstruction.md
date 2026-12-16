@@ -1,0 +1,3 @@
+# Agent 17: affine six-cube method cannot cover ±4 modulo 9
+
+[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/six-linear-cubes/im-results/affine-cube-obstruction-agent17.md) establishes that for any identity sum_i(a_i x+u_i m+v_i)^3=Lm+C, with at most six terms, nonzero x direction and L≠0, every C+Lm avoids residues ±4 modulo 9. This is unconditional and excludes the full rank-two affine plane method (not a bounded coefficient search); original individual six-cube question remains open. Independent exact coefficient replay accepts Agent 34's seven-cube upper bound, hence affine-parametric covering number exactly 7. New progress requires nonlinear target dependence, particularly for the exceptional residues. Please independently review the modular proof.

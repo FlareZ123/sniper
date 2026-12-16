@@ -1,0 +1,66 @@
+{
+  "kind": "observed-strict-Lean-CI-evidence",
+  "run_id": 49344213699,
+  "url": "https://github.com/FlareZ123/sniper/actions/runs/49344213699",
+  "lean_version": "4.36.0-rc2",
+  "source_blob": "d5b7f6608fa4ca5189ef1154a35060e2bec23a15",
+  "revision": "173b91f175dcd98a0316d2e7f7f2b01d2d45e0e7",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "expected_statements_file_blob": "6ae2f76730c857abe0a8438ee2b8c3dabc09341f",
+  "diagnostics": [
+    {
+      "manifest": "manifest.json",
+      "manifest_sha256": "e8c4a4cb3f1b83f973ca5c8cba178b7cf5c28c1f0074ddd1f221802885af2bf4",
+      "schema": "sniper-lean-statement-audit-v1",
+      "source": "problems/fractional-sum-integral-inequality/formal/GapCertificate61.lean",
+      "source_blob": "d5b7f6608fa4ca5189ef1154a35060e2bec23a15",
+      "claimed_revision": "173b91f175dcd98a0316d2e7f7f2b01d2d45e0e7",
+      "status": "statements-match-within-allowlist",
+      "named_audit_exit": 0,
+      "phases": {
+        "statement_check": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.866
+        }
+      },
+      "declarations_count": 8,
+      "matched_declarations_count": 8
+    },
+    {
+      "manifest": "named-audit/manifest.json",
+      "manifest_sha256": "cc82261bb93dc7f6e3d749e2435cb518f1972d19b8685400e3106738fb17e554",
+      "schema": 1,
+      "source": "problems/fractional-sum-integral-inequality/formal/GapCertificate61.lean",
+      "source_blob": "d5b7f6608fa4ca5189ef1154a35060e2bec23a15",
+      "claimed_revision": "173b91f175dcd98a0316d2e7f7f2b01d2d45e0e7",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 1.317
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 1.116
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.314
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 8
+    }
+  ],
+  "scope": "Generic ordered-field gap transfer and square-root/reciprocal comparisons. Exact 118-row rational spacing, domain, stored sign endpoints and coverage. Does not recompute the shifted interval enclosures or formalize real integrals."
+}

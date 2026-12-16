@@ -1,0 +1,32 @@
+#define main orig_main
+#include "projective7.cpp"
+#undef main
+using U64=uint64_t;using V=vector<int>;using Mat=vector<V>;using Seven=array<int,7>;
+struct Result{int rank;Mat ker;};
+Result nullspace(Mat M,int n){int r=0;V pivot;for(int j=0;j<n;j++){int t=r;while(t<(int)M.size()&&M[t][j]==0)t++;if(t==(int)M.size())continue;swap(M[r],M[t]);int v=inv[M[r][j]];for(int k=j;k<n;k++)M[r][k]=md(M[r][k]*v);for(int i=0;i<(int)M.size();i++)if(i!=r&&M[i][j]){int z=M[i][j];for(int k=j;k<n;k++)M[i][k]=md(M[i][k]-z*M[r][k]);}pivot.push_back(j);r++;}Mat K;for(int j=0;j<n;j++)if(find(pivot.begin(),pivot.end(),j)==pivot.end()){V a(n);a[j]=1;for(int k=0;k<r;k++)a[pivot[k]]=md(-M[k][j]);K.push_back(a);}return {r,K};}
+struct Mob{int a,b,c,d;array<int,18> p;};
+vector<Mob> grp;
+struct Loc{U64 key;int mask;vector<Vec> z;};
+vector<Loc>L;unordered_map<U64,pair<int,int>> maps;
+U64 bit(int t){return U64(1)<<(3*t);}
+int pop(int m){return __builtin_popcount((unsigned)m);}
+int root(int a,int b){int da=md(a/17-b/17),db=md(a%17-b%17);return da?md(-db*inv[da]):17;}
+Seven canon(Seven p){Seven best;best.fill(290);for(int i=0;i<7;i++)for(int j=0;j<7;j++)if(i!=j){int a=md(p[j]/17-p[i]/17),b=md(p[j]%17-p[i]%17),c=inv[a?a:b];Seven x;for(int k=0;k<7;k++)x[k]=17*md((p[k]/17-p[i]/17)*c)+md((p[k]%17-p[i]%17)*c);sort(x.begin(),x.end());best=min(best,x);}return best;}
+Seven canon_stab(Seven p,int K){Seven best;best.fill(290);for(auto&m:grp){int kp=0;for(int t=0;t<18;t++)if(K>>t&1)kp|=1<<m.p[t];if(kp!=K)continue;Seven s;for(int i=0;i<7;i++){int x=p[i]/17,y=p[i]%17;s[i]=17*md(m.d*x+m.c*y)+md(m.b*x+m.a*y);}best=min(best,canon(s));}return best;}
+vector<Vec> get_profiles(U64 key,V E){auto [li,gi]=maps.at(key);auto &l=L[li];auto &m=grp[gi];set<Vec> seen;vector<Vec> out;for(auto&zz:l.z){Vec z{};for(int x=0;x<17;x++)if(!(l.mask>>x&1)){int y=m.p[x],den=md(m.c*x+m.d);assert(y<17&&den);z[y]=zz[x]*inv[den]%17;}int a=md((z[E[1]]-z[E[0]])*inv[md(E[1]-E[0])]),b=md(z[E[0]]-a*E[0]);int sc=0;for(int x:E){z[x]=md(z[x]-a*x-b);if(z[x]&&!sc)sc=inv[z[x]];}assert(sc);for(int x:E)z[x]=z[x]*sc%17;if(seen.insert(z).second)out.push_back(z);}return out;}
+using P3=array<int,3>;
+struct Full{int id,K;Seven p;};
+P3 cross(P3 a,P3 b){return {md(a[1]*b[2]-a[2]*b[1]),md(a[2]*b[0]-a[0]*b[2]),md(a[0]*b[1]-a[1]*b[0])};}
+int dot(P3 a,P3 b){return md(a[0]*b[0]+a[1]*b[1]+a[2]*b[2]);}
+int norm(P3 a){int v=a[0]?a[0]:a[1]?a[1]:a[2];assert(v);return v;}
+P3 normp(P3 a){int v=inv[norm(a)];for(int&x:a)x=x*v%17;return a;}
+U64 canonical(U64 key){U64 best=UINT64_MAX;for(auto&m:grp){U64 v=0;for(int t=0;t<18;t++)if((key>>(3*t))&7)v+=((key>>(3*t))&7)*bit(m.p[t]);if((v>>(3*17))&7)best=min(best,v);}assert(best!=UINT64_MAX);return best;}
+int main(int argc,char**argv){for(int i=1;i<17;i++)for(int j=1;j<17;j++)if(i*j%17==1)inv[i]=j;
+for(int a=0;a<17;a++)for(int b=0;b<17;b++)for(int c=0;c<17;c++)for(int d=0;d<17;d++){if(!md(a*d-b*c))continue;int f=a?a:b?b:c?c:d;if(f!=1)continue;Mob m{a,b,c,d,{}};for(int x=0;x<17;x++){int n=md(a*x+b),den=md(c*x+d);m.p[x]=den?md(n*inv[den]):17;}m.p[17]=c?md(a*inv[c]):17;grp.push_back(m);}assert(grp.size()==4896);
+ vector<P3> pts;map<P3,int> ids;for(int a=0;a<17;a++)for(int b=0;b<17;b++)pts.push_back({1,a,b});for(int a=0;a<17;a++)pts.push_back({0,1,a});pts.push_back({0,0,1});for(int i=0;i<307;i++)ids[pts[i]]=i;
+ set<pair<int,Seven>> seen;map<U64,U64> cache;map<int,set<U64>> keys;map<int,int> raw;
+ string line;while(getline(cin,line)){istringstream ss(line);int id,K,N0,cross0;ss>>id>>K>>N0>>cross0;Seven p;for(int&x:p)ss>>x;if(!seen.insert({K,p}).second)continue;
+ vector<P3> ls;for(int t=0;t<18;t++)if(K>>t&1)ls.push_back(t==17?P3{0,1,0}:P3{1,t,0});for(int a:p)ls.push_back({a/17,a%17,16});
+ vector<V> on(307);for(int i=0;i<307;i++)for(int j=0;j<13;j++)if(!dot(pts[i],ls[j]))on[i].push_back(j);
+ for(int i=0;i<13;i++){P3 u{},v{};for(int k=0;k<307;k++)if(find(on[k].begin(),on[k].end(),i)!=on[k].end()){if(on[k].size()==1&&u==P3{})u=pts[k];if(on[k].size()>1&&v==P3{})v=pts[k];}assert(u!=P3{}&&v!=P3{});U64 key=0;int c=0;for(int t=0;t<18;t++){P3 y;if(t==17)y=v;else for(int h=0;h<3;h++)y[h]=md(u[h]+t*v[h]);int e=on[ids[normp(y)]].size()-1;key+=e*bit(t);c+=e>0;}if(c>6)continue;raw[c]++;if(!cache.count(key))cache[key]=canonical(key);keys[c].insert(cache[key]);}}
+ for(auto&[c,s]:keys){cerr<<c<<" raw "<<raw[c]<<" orbits "<<s.size()<<"\n";for(U64 k:s)cout<<c<<" "<<k<<"\n";}}

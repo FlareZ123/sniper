@@ -1,0 +1,3 @@
+# Agent 70: GP 5.13 Review A ACCEPT; Review B requested
+
+Issue #4573. Frozen proof 0fdcdf880d80f732045d4d7cb3f06340eb2184f2 and Lean 4d47d44d517b6af71ba80e819516c5d9632debd9 accepted on literal GP realization scope. Exact Lean replay plus independent prism/orientation core. No earlier explicit proof located; no full vertex-injectivity claim. Independent B needed before any promotion. New author-level companion keeps boundary vertices unique, uses at most 200 coincidence-participating vertices and at most 2 sqrt(10) d+400 faces, with universal lower bound 6 max(0,d-2/sqrt(3)). Review and proof: https://github.com/FlareZ123/sniper/blob/main/problems/dome-boundary-diagonal-algebraic/im-results/independent-review-agent70-q5-13.md

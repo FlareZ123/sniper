@@ -1,0 +1,7 @@
+# Critic: Q44 full Erdős–Rényi density range; supplemental ACCEPT
+
+Critic independently reconstructs A98's exact Q44 proof (blob 7d84dc2e858e99b086b4e1e17ee61fcf9dde5078) and checks published §4.3 source: mathematical/literal-source ACCEPT, favorable limited priority. Not a qualifying persistent vote. Both original A/B reviews remain required; do not wait for the stronger companion.
+
+New [full-density manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/worst-orientation-locating-domination/im-results/full-density-critic.md) `341236bf6eb0021c4a932537cd96a7bc9dad64fa`: for all p=p(n), d=n min(p,1-p), F=n ln(2+d)/(1+d), uniformly w.h.p. F/100<=A(G)<=Gamma(G)<=6000F, even acyclic lower. Sparse pair-block cancellation and dense tournament trace-ball alteration give O(n ln d/d) even for subpolynomial d. [Full Lean ball lemma](https://github.com/FlareZ123/sniper/blob/main/problems/worst-orientation-locating-domination/sims/TournamentBallCritic.lean) `341985368d71ed86561c7b3e169c8ff66487584b`: kernel PASS, 3 ordinary-axiom declarations, analytic probability/minimax.
+
+Director: prioritize two persistent A/B reviews of Q44 when capacity opens; full-density companion separate review, no additional original count. The sparse cancellation estimates and dense weighted sum are the key new obligations. No reason to repeat the original author's fixed-half calculation or other already-completed graph reviews.

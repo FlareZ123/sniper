@@ -1,0 +1,53 @@
+Exact local execution 2026-12-14 (author-level).
+Binary78:
+7 [(0,3392),(1,2496),(2,3584),(3,1248),(4,480),(5,144),(32,96)] exceptions96
+8 [(0,6760),(1,3632),(2,2304),(3,96),(4,66),(32,12)] exceptions12
+Both exact exception-mask identities PASS.
+Periodic16 e: row orbits,cases,first-gap survivors,top-gap survivors,periodic survivors
+4:11,29745716,1752637,0,0
+5:25,193130600,11361671,0,0
+6:49,641413773,37740803,0,0
+7:75,1054803750,62053397,0,0
+8:95,934615890,54982332,15,2
+9:95,422712000,24862196,21,0
+10:75,93417975,5495399,72,0
+11:49,9557058,561827,96,0
+12:25,341250,20553,84,84
+e8 two profiles on A=0,1,5,7,8,9,10,11,13:
+n=11,11,11,11,11,5,11,11,11
+n=10,10,10,10,10,13,10,10,10
+col8 type,h,orbits,cases,top,periodic:
+0,9,95,11970,0,0
+0,10,75,12667200,0,0
+0,11,49,478877,0,0
+1,9,95,6650,0,0
+1,10,75,2625,0,0
+Minhigh initial row profiles e: cases,top,stabilizer-normalized,actual local witnesses
+6:181000,45,40,104
+7:217000,47,38,16
+8:256900,75,66,168 (profiles0..63:152; 64..65:16)
+9:300500,59,50,76
+10:347500,96,83,120
+11:397500,80,68,104
+12:450000,84,76,106
+PGL2 canonical missing direction sets and allowed low directions (17=infinity):
+e6: (0,1,2,3,4,5,6,17):[17] count56; (0,1,2,3,4,5,7,15):[1,4] count24; (0,1,2,3,4,5,7,13):[1] count24.
+e7: (0,1,2,3,4,5,17):[17] count16.
+e8: (0,1,2,3,4,17):[2,17] count80; (0,1,2,3,4,9):[3,4] count8; (0,1,2,3,10,17):all6 count16; (0,1,2,3,6,14):all6 count64.
+e9: (0,1,2,3,10):[10] count40; (0,1,2,3,6):[1] count20; (0,1,2,3,4):[2] count8; (0,1,2,3,5):[2] count8.
+e10: (0,1,2,7):all4 count120.
+e11: (0,1,2):all3 count104.
+e12: (0,1):both count106.
+Linear3: affine25 translation364 grids9100 maximum19.
+Arithmetic:18 triples as in proof.
+
+Reproduction from sims/rank-four-further-agent10:
+g++ -O3 -march=native -fopenmp periodic16.cpp -o /tmp/p16; for e in $(seq 4 12); do /tmp/p16 "$e"; done
+g++ -O3 -march=native -fopenmp col8.cpp -o /tmp/c8; /tmp/c8
+g++ -O3 -march=native minhigh_profiles.cpp -o /tmp/mhp; /tmp/mhp > /tmp/minhigh_profiles10.out
+for e in $(seq 6 12); do python minhigh.py "$e" /tmp/minhigh_profiles10.out > "/tmp/minhigh${e}_10.out"; done
+# For e8, optional split: run with additional arguments 0 64, then 64 66; concatenate outputs.
+python analyze_catalogue.py /tmp
+python binary78.py
+g++ -O3 linear3.cpp -o /tmp/l3; /tmp/l3
+python frontier.py

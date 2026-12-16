@@ -1,0 +1,19 @@
+#include "model.hpp"
+// Universal extension at fixed class cap 17, tracking all modular exceptions p>256.
+// Preserves the old signed pattern under all quotient relations.
+int k,R;set<ll> exceptional; ll maxfactorarg=0,maxden=0,maxcoord=0;
+void factors(ll g){g=abs(g); if(!g)return;maxfactorarg=max(maxfactorarg,g);for(ll q=2;q<=g/q;q++)if(g%q==0){if(q>256)exceptional.insert(q);while(g%q==0)g/=q;}if(g>256)exceptional.insert(g);}
+// All canonical transformations are safe outside recorded primes.
+void safecanon(const S&a,int dim){for(P x:a)for(ll v:x)maxcoord=max(maxcoord,abs(v));if(dim==1)return;assert(dim==2);ll m=0,g=0;for(int i=0;i<(int)a.size();i++)for(int j=i+1;j<(int)a.size();j++)for(int l=j+1;l<(int)a.size();l++){ll d=abs(det2(sub(a[j],a[i]),sub(a[l],a[i])));if(d){if(!m||d<m)m=d;g=gcd(g,d);}}assert(m&&g&&m%g==0);maxden=max(maxden,m/g);factors(m/g);}
+set<S> out[4],seen[4];ll calls[4],raw[4],projs[4],accepted[4];
+ll egcd(ll a,ll b,ll&x,ll&y){if(!b){x=a>=0?1:-1;y=0;return abs(a);}ll u,v;ll g=egcd(b,a%b,u,v);x=v;y=safe(I(u)-I(a/b)*v);return g;}
+S quotient(S a,P v,int dim){int j=0;while(!v[j])j++;if(j){swap(v[0],v[j]);for(P& x:a)swap(x[0],x[j]);}for(int i=1;i<dim;i++){ll x,y,g=egcd(v[0],v[i],x,y);assert(g);ll u=-v[i]/g,w=v[0]/g;assert(I(x)*w-I(y)*u==1);for(P& z:a){ll p=z[0],q=z[i];z[0]=safe(I(x)*p+I(y)*q);z[i]=safe(I(u)*p+I(w)*q);}v[0]=g;v[i]=0;}assert(abs(v[0])==1);for(P&x:a){for(int i=0;i<dim-1;i++)x[i]=x[i+1];x[dim-1]=0;}return a;}
+void accept(S a,int dim){accepted[dim]++;sort(a.begin(),a.end());P z=a[0];for(P&x:a)x=sub(x,z);ll g=0;for(P x:a)g=gcd(g,gcdp(x));assert(g);factors(g);for(P&x:a)for(ll&y:x)y/=g;if(seen[dim].insert(a).second){safecanon(a,dim);out[dim].insert(canon(a,dim));}}
+void handle(S a,int dim,int oldr){calls[dim]++;S sorted=a;sort(sorted.begin(),sorted.end());if(adjacent_find(sorted.begin(),sorted.end())!=sorted.end())return;S old(a.begin(),a.begin()+k);auto od=dif(old);if((int)od.size()!=oldr)return;auto d=dif(a);int r=d.size();if(r<=R)accept(a,dim);
+ vector<P>nd;for(P x:old)nd.push_back(signnorm(sub(a.back(),x)));sort(nd.begin(),nd.end());nd.erase(unique(nd.begin(),nd.end()),nd.end());vector<P>un;for(P v:nd)if(!binary_search(od.begin(),od.end(),v))un.push_back(v);if(un.empty())return;
+ set<P> dirs;auto rel=[&](P v){if(v==Z)return;ll g=gcdp(v);assert(g);factors(g);if(dim==1)return;for(ll&x:v)x/=g;dirs.insert(signnorm(v));};
+ int t=r>R?R-oldr+1:(int)un.size();assert(t>=1&&t<=(int)un.size());for(int i=0;i<t;i++){for(P v:od){rel(sub(un[i],v));rel(add(un[i],v));}for(int j=0;j<i;j++){rel(sub(un[i],un[j]));rel(add(un[i],un[j]));}}
+ for(P v:dirs){projs[dim]++;handle(quotient(a,v,dim),dim-1,oldr);}}
+void extendmodel(S a,int dim){auto d=dif(a);int oldr=d.size();assert(oldr<=R);set<P>cand,old;for(P x:a)old.insert(mul(x,2));for(P x:a)for(P y:a){cand.insert(add(x,y));for(P z:a)cand.insert(mul(add(x,sub(y,z)),2));}S b(old.begin(),old.end());for(P x:cand){if(old.count(x))continue;b.push_back(x);raw[dim]++;handle(b,dim,oldr);b.pop_back();}
+ if(oldr+k<=R){assert(dim<3);P x=Z;x[dim]=1;b.push_back(x);raw[dim+1]++;handle(b,dim+1,oldr);b.pop_back();}}
+int main(int argc,char**argv){assert(argc==4);ifstream f(argv[1]);k=atoi(argv[2]);R=17;int dim,c[4]={};S a(k);while(f>>dim){c[dim]++;for(P&x:a)for(ll&y:x)f>>y;extendmodel(a,dim);if((c[1]+c[2]+c[3])%5000==0)cerr<<"k="<<k<<" inputs "<<c[1]<<','<<c[2]<<','<<c[3]<<" outputs "<<out[1].size()<<','<<out[2].size()<<','<<out[3].size()<<'\n';}ofstream o(argv[3]);for(int d=1;d<=3;d++)for(S a:out[d]){o<<d;for(P x:a)for(ll v:x)o<<' '<<v;o<<'\n';}for(int d=1;d<=3;d++)cerr<<"k="<<k<<" dim="<<d<<" input="<<c[d]<<" raw="<<raw[d]<<" calls="<<calls[d]<<" projections="<<projs[d]<<" accepts="<<accepted[d]<<" distinct="<<out[d].size()<<'\n';cerr<<"EXTEND PASS k="<<k<<" R="<<R<<" maxfactorarg="<<maxfactorarg<<" maxden="<<maxden<<" maxcoord="<<maxcoord<<" exceptional:";for(ll q:exceptional)cerr<<' '<<q;cerr<<'\n';}

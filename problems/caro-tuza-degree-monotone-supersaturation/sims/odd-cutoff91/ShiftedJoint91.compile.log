@@ -1,0 +1,4 @@
+'ShiftedJoint91.finite_joint_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedJoint91.shifted_totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedJoint91.finite_shifted_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedJoint91.shifted_slope_guard' depends on axioms: [propext, Classical.choice, Quot.sound]

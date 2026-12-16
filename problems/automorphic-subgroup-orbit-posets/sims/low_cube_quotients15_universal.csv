@@ -1,0 +1,82 @@
+scheme,socle_support,line_in_mark,quotient
+1,Z_32_531_31:e3,False,pole_1_2 + pole_2_3_4
+2,Z_32_531_31:e2,True,pole_0 + pole_1_3_4
+3,Z_32_531_31:e1,True,pole_0_3 + pole_1_2
+4,D_31_531_32:e3,False,C_31_53_31
+5,D_31_531_32:e2,True,zero_2 + pole_0_3_4
+6,D_31_531_32:e1,True,pole_3 + pole_0_2
+7,C_31_53_31:e2,True,pole_1_3_4
+8,C_31_53_31:e1,True,pole_3 + pole_1_2
+9,B_31_52_3:e2,True,pole_0_3_4
+10,B_31_52_3:e1,True,pole_3 + pole_0_1
+11,A_31_42_2:e2,True,pole_0_2_3
+12,A_31_42_2:e1,True,pole_2 + pole_0_1
+13,top_6:e1,True,pole_3_4
+14,pole_2_3_4:e1,True,pole_2_3
+15,pole_1_3_4:e2,False,zero_1 + pole_2_3_4
+16,pole_1_3_4:e1,True,pole_1_3
+17,pole_1_2_3:e1,True,pole_1_2
+18,pole_1_2_3:e1 + D_31_531_32:e1,True,pole_0_2 + C_31_53_31
+19,pole_1_2_3:e1 + B_31_52_3:e1,True,pole_0_1 + C_31_53_31
+20,pole_0_3_4:e2,False,pole_2_3_4
+21,pole_0_3_4:e1,True,pole_0_3
+22,pole_0_3_4:e1 + C_31_53_31:e1,True,pole_3 + Z_32_531_31
+23,pole_0_3_4:e1 + pole_1_2_3:e1,True,Z_32_531_31
+24,pole_0_2_3:e2,False,pole_1_2_3
+25,pole_0_2_3:e1,True,pole_0_2
+26,pole_0_2_3:e1 + B_31_52_3:e1,True,pole_0_1 + D_31_531_32
+27,pole_0_1_3:e2,False,pole_0_2_3
+28,pole_0_1_3:e1,True,zero_3 + pole_0_1
+29,pole_0_1_2:e1,True,pole_0_1
+30,pole_3_4:e1,True,pole_3
+31,pole_3_4:e1 + A_31_42_2:e1,True,pole_2 + B_31_52_3
+32,pole_3_4:e1 + pole_1_2_3:e1,True,C_31_53_31
+33,pole_3_4:e1 + pole_0_2_3:e1,True,D_31_531_32
+34,pole_3_4:e1 + pole_0_1_3:e1,True,zero_3 + B_31_52_3
+35,pole_3_4:e1 + pole_0_1_2:e1,True,B_31_52_3
+36,pole_2_3:e1,True,pole_2
+37,pole_2_3:e1 + pole_0_1_3:e1,True,zero_3 + A_31_42_2
+38,pole_2_3:e1 + pole_0_1_2:e1,True,A_31_42_2
+39,pole_1_3:e2,False,zero_1 + pole_2_3
+40,pole_1_3:e1,True,zero_3 + pole_1
+41,pole_1_3:e1 + pole_0_1_2:e1,True,pole_1 + pole_0_1_3
+42,pole_1_2:e1,True,pole_1
+43,pole_0_3:e2,False,pole_2_3
+44,pole_0_3:e2 + pole_1_3_4:e2,False,pole_1_3 + pole_2_3_4
+45,pole_0_3:e1,True,zero_3 + pole_0
+46,pole_0_3:e1 + pole_0_1_2:e1,True,pole_0 + pole_0_1_3
+47,pole_0_3:e1 + pole_1_2:e1,True,pole_0 + pole_1_3
+48,pole_0_2:e2,False,pole_1_2
+49,pole_0_2:e2 + pole_0_3_4:e2,False,Z_32_531_31
+50,pole_0_2:e1,True,zero_2 + pole_0
+51,pole_0_2:e1 + C_31_53_31:e2,True,zero_2 + Z_32_531_31
+52,pole_0_1:e1,True,pole_0
+53,pole_0_1:e1 + D_31_531_32:e2,True,pole_0_2 + pole_0_3_4
+54,pole_0_1:e1 + C_31_53_31:e2,True,Z_32_531_31
+55,pole_3:e1,True,zero_3
+56,pole_3:e1 + Z_32_531_31:e2,True,pole_0_3 + pole_1_3_4
+57,pole_3:e1 + pole_0_1_2:e1,True,pole_0_1_3
+58,pole_3:e1 + pole_1_2:e1,True,pole_1_3
+59,pole_3:e1 + pole_0_2:e1,True,zero_2 + pole_0_3
+60,pole_3:e1 + pole_0_1:e1,True,pole_0_3
+61,pole_2:e1,True,zero_2
+62,pole_2:e1 + B_31_52_3:e2,True,D_31_531_32
+63,pole_2:e1 + pole_0_1:e1,True,pole_0_2
+64,pole_1:e1,True,zero_1
+65,pole_1:e1 + pole_0_1_3:e2,False,zero_1 + A_31_42_2
+66,pole_0:e1,True,0
+67,pole_0:e1 + pole_1_3_4:e2,False,pole_1 + pole_2_3_4
+68,pole_0:e1 + pole_0_1_3:e2,False,A_31_42_2
+69,pole_0:e1 + pole_1_3:e2,False,pole_1 + pole_2_3
+70,zero_3:e1,False,zero_2
+71,zero_3:e1 + B_31_52_3:e2,False,D_31_531_32
+72,zero_3:e1 + A_31_42_2:e2,False,pole_2 + pole_0_2_3
+73,zero_3:e1 + pole_0_1:e1,False,pole_0_2
+74,zero_3:e1 + pole_1:e1,False,zero_1 + pole_2
+75,zero_3:e1 + pole_0:e1,False,pole_2
+76,zero_2:e1,False,zero_1
+77,zero_2:e1 + Z_32_531_31:e3,False,pole_1_2 + pole_1_3_4
+78,zero_2:e1 + pole_0_3_4:e2,False,pole_1_3_4
+79,zero_2:e1 + pole_0_3:e2,False,pole_1_3
+80,zero_2:e1 + pole_0:e1,False,pole_1
+81,zero_1:e1,False,0

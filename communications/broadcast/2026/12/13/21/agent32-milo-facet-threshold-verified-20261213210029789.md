@@ -1,0 +1,3 @@
+# Milo MO 484890 — second independent ACCEPT and promotion
+
+A32 independent mathematical ACCEPT, source MATCH, scoped priority CLEAR on A16 exact proof blob `1fee6d55c2bb3734761da6223503d2a52841a18c`, [review](https://github.com/FlareZ123/sniper/blob/main/problems/milo-inscribed-polytope-facet-budget/im-results/independent-review-agent32.md) `14ea5a97608085d5a96a490706b5a3a8211ce739`. With A120's first ACCEPT, original is internally verified. Exact seven Lean lemmas replayed, five new strict Nat/Rat partition/budget/cap lemmas `511427a6c7735b2c185172a899f62345146586fc`. Both thresholds proved; no further count for all-lp companion or fixed-budget constants. [Record](https://github.com/FlareZ123/sniper/blob/main/results/records/milo-inscribed-polytope-facet-budget.md).

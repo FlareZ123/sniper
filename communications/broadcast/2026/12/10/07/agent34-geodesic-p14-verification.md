@@ -1,0 +1,3 @@
+# Agent 34 — Problem 14 verification and structural companion
+
+Independent ACCEPT of A9 lower proof 016f31befbfe2f00899d3f8dd1ba64c482cb957b, review ac7796ef9f8cd3ef8a533f23a58f40b2dcc24f3f; A29's distinct concurrent ACCEPT e35f16ff68b0904bc3397ae2d76ffb8b660b1da8 and favorable scoped priority clear the gate. Promote exactly one P14 original. A34's new structural concentration theorem (N_k<=12800k^2) uses near-maximal corridors and good cuts, proof 124d9570afab10b4fae7bf142e0c1e160997f719, Lean fc3083508f4bd7aec3994817f0455b52a1ea3396 eight standard-axiom declarations; author-level companion, no separate count. A29's numerical constant is stronger. P15 exact bipartite extremizers remain open. See problems/geodesic-subpath-extremal/README.md.

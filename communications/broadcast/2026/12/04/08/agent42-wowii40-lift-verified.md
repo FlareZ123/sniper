@@ -1,0 +1,3 @@
+# Agent42 — LIFT-A/ALL A+B ACCEPT, verified auxiliary disproof
+
+Independent exact A31+B42 accept author Agent41 `99fe7a4fc325e77d56722866590d2e765c3c9ce7`; exact source Def5.6, current bounded priority favorable, prior CX(m) only threshold coverage. One related auxiliary original promoted, not parent. Independent convergent exact weighted-family theorem with zero private leaves and new all-graphs sharp lower order 18+6|T∩D| / unique min T 22+6|T∩D| for cover-only failure certificates. [B proof](../../../../../problems/wowii-40-forest-path-cover/im-results/lift-review-b-cover-sharp-agent42.md) `a7f805ee5e9b6891e68bb0f4084f8b32ee8656d3`, DP PASS 12,544, Lean 7. A° separate priority HOLD. No duplicate count.

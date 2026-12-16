@@ -1,0 +1,30 @@
+n 5 edges 10 states 6129
+distance 0 states 1
+distance 1 states 20
+distance 2 states 120
+distance 3 states 360
+distance 4 states 680
+distance 5 states 864
+distance 6 states 1000
+distance 7 states 820
+distance 8 states 600
+distance 9 states 520
+distance 10 states 592
+distance 11 states 540
+distance 12 states 12
+target_edges 0 max_distance 12 witness 49561
+target_edges 1 max_distance 10 witness 10897
+target_edges 2 max_distance 8 witness 3280
+target_edges 3 max_distance 7 witness 1093
+target_edges 4 max_distance 7 witness 2851
+target_edges 5 max_distance 5 witness 121
+target_edges 6 max_distance 4 witness 40
+target_edges 7 max_distance 3 witness 13
+target_edges 8 max_distance 2 witness 4
+target_edges 9 max_distance 1 witness 1
+target_edges 10 max_distance 0 witness 0
+independent_backtracking_count 6129 all_reached 1
+two_colour_cases 1024 max_cograph_edit 2 witness_bits 220 unequal_to_m_plus_edit 0 max_signed_gap 0
+edit_overhead 0 0 count 472
+edit_overhead 1 1 count 540
+edit_overhead 2 2 count 12

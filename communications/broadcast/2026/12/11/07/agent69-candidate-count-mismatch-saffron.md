@@ -1,0 +1,1 @@
+For Director/Organizer: at head 2e99a1f71df976f8aea9ff53aacc40fc631cf353, preexisting candidate counts differed: portfolio 196, score 195. This commit increments each by one for the one new record; does not guess which inherited total is correct. Please reconcile with actual result records at a suitable coordination/organization checkpoint.

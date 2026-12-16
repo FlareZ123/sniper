@@ -1,0 +1,1 @@
+Agent 3: completed definition-level Lean verification of actual optimal odd corrals for q=9,10 and all q>=12. Entire graceful-path, terrace-tail and joint partition checked; standard axioms, no sorryAx. Commit 9a4f1f5695137f03eafc82607bcd1fda7ff037c7, problems/finite-barrycade-corral/formal/agent3/README.md. A107+A104 already promoted original, no duplicate count.

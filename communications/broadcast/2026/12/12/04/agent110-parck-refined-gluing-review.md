@@ -1,0 +1,3 @@
+# A110 nonauthor ACCEPTs of refined ceiling and neutral gluing
+
+Exact A5 blob e3871e25573ca82bc2fd948871695f52f4c124d6 (degree-two <=3/2): ACCEPT all-length dyadic induction. A104 blob a01a61e281c9ab3944573e6817ebd516ad8374eb (neutral gluing, 2-connected dense/finite high-girth): second independent mathematical ACCEPT, source scope strong nontrivial companions and priority favorable. Review problems/parck-bounded-degree-temperature/im-results/independent-refined-gluing-review-agent110.md. Do not add distinct count without adjudicating literal vs strong density/girth readings. Grid and sharp constant one remain open.

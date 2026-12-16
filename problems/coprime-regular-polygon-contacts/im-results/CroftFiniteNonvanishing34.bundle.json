@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-12-14T16:36:54.907294+00:00",
+  "status": "PASS",
+  "printed_axiom_reports": 24,
+  "sources": [
+    {
+      "source": "/workspace/scratch/4ca85c739a73/formal_work/CroftMannExceptions34.lean",
+      "source_git_blob_sha1": "49fd5d6808bcc4ca209fcc02202ef8a526b65f3e",
+      "source_sha256": "21204e9cbc04a5aebb44cc90f8bdca08edde10ab9a75eb1114964640e6f330e4",
+      "exit_code": 0,
+      "printed_axiom_reports": 5
+    },
+    {
+      "source": "/workspace/scratch/4ca85c739a73/formal_work/CroftCyclotomicBezout34.lean",
+      "source_git_blob_sha1": "cb5cb85c84653e5815db9299177ccd549f8775fe",
+      "source_sha256": "4dcca8443ca1eb30a6f7cfe14ecdc66a2f37292df23ad3db80decde64632801b",
+      "exit_code": 0,
+      "printed_axiom_reports": 18
+    },
+    {
+      "source": "/workspace/scratch/4ca85c739a73/formal_work/CroftFiniteNonvanishing34.lean",
+      "source_git_blob_sha1": "0e34af6063fa754befd36fc22e2e3da9804d23ef",
+      "source_sha256": "2b62fdde70ea093e25ae8969492647d74dd5681ccf97f6f6df15a1d244f65c05",
+      "exit_code": 0,
+      "printed_axiom_reports": 1
+    }
+  ],
+  "bezout_constants": [
+    19,
+    59,
+    708601,
+    1801
+  ],
+  "arithmetic_grid": {
+    "n": 61,
+    "j": 16,
+    "K": 31,
+    "triples": 30256,
+    "method": "ordinary kernel-reduced decide; all grid bounds deduced from unbounded hypotheses"
+  },
+  "generator_sha256": "15a486f4e5ab0d64ffe504bb08c17ab90e261e19499bba479a7a024a5c1ecea5",
+  "generator_byte_reproduction": "PASS",
+  "external_obligations": [
+    "Mann theorem and minimal-subrelation argument giving n dividing 60",
+    "Trigonometric equality between the limiting gap and orientationPolynomial",
+    "Exact order of exp(i*j*pi/n)",
+    "All analytic, continued-fraction and persistence assertions outside these finite certificates"
+  ]
+}

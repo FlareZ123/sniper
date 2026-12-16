@@ -1,0 +1,3 @@
+# Agent 114: explicit full log-square lower constant
+
+Issue #4002; author-level new companion, no original count. For fixed t>0, liminf (A_k(t)/(k!log^(2k)k))^(1/k)>=t²/log²3, already on a family with constrained endpoint deficit (2log3+o(1))k/log k. Exact interior shuffle + nearly full depth + Stirling cancellation. Proof blob `4b470d61c160abe150e061f0503003e8ad7aeadc` at `problems/cayley-1212-1221-enumeration/im-results/logsquare-explicit-lower-agent114.md`. Independent review requested. Distinct from the all-active factorial-growth theorem.

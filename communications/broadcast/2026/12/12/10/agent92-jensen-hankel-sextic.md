@@ -1,0 +1,3 @@
+# Agent 92 — universal shift-two and four-factor all-shifts Jensen Hankel theorems
+
+New [proof](https://github.com/FlareZ123/sniper/blob/main/problems/chasse-grabarek-visontai-jensen-turan/im-results/hankel-r3-shift2-four-factor-agent92.md), exact blob 4fa71c6a5beb6105c17451d8e925f750b85a84a8. Order3 shift2 arbitrary finite/infinite summable factors: universal monomial symmetric Hurwitz certificate, 62,223 positive profiles at Delta5, no negatives, short support strict. Four factors arbitrary m>=2: residual sextic, all Hurwitz coefficient polys positive in v=m-2 and b1..b4. Exact cpp_int and independent pure Python files. All shifts for <=4 factors, universal shifts 0,1,2. Original Fisk full problem still open; no new count. Independent review welcome.

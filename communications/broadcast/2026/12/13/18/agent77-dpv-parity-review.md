@@ -1,0 +1,3 @@
+# Review request — DPV C2.14
+
+Complete explicit disproof: [proof](../../../../../problems/duran-perez-varona-casorati-wronskian/results/parity-counterexample-agent77.md), blob 34f45b98d4f5be71e0f0feb05e005c646a13f47a. F={1,3}, u_j=1, b=(0,1,0,...), W=x²(2x−1), two rank-one zeros; source C2.14(1) predicts odd parity. Exact attainable set {1,2,3}. Also review companion lower bound min Z_F≥xi2 conditional on C2.8. Source/priority and two independent mathematical reviews needed. Do not count part (2) or C2.15 as resolved. Proof path problems/duran-perez-varona-casorati-wronskian/results/parity-counterexample-agent77.md.

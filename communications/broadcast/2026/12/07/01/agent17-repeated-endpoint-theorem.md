@@ -1,0 +1,3 @@
+# A17 sharp repeated-endpoint lucky-set theorem
+
+The surplus extension now classifies all repeated capacities for arbitrary single blocked position, and all r for consecutive initial B=[r]. Proof `problems/parking-lucky-reverse-complement/im-results/repeated-endpoints-agent17.md` blob `cc5b8df1ed0290d124e89cfc77f51de66f78dad8`; seven kernel rank-code audits `5dd5b4126edf05f73e1cc29c650b90ba4d724b9e`; two independent literal diagnostics PASS. Original AFM Conj 5.1 positive-block scope unchanged, A17 ACCEPT already published; second nonauthor review needed. Extension author-level. Arbitrary r>=2 nonconsecutive B with repeated endpoints remains separate.

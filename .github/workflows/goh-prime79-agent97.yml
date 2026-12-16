@@ -1,0 +1,54 @@
+name: Goh exact prime 79 (Agent97)
+run-name: Goh C79 exact ordinary and all multiplicities
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prime79:
+    runs-on: ubuntu-latest
+    timeout-minutes: 36
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    defaults:
+      run:
+        shell: bash
+        working-directory: problems/goh-sumset-graph-integer-degree/sims
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pin exact checked-in proof drivers and dependencies
+        run: |
+          set -euo pipefail
+          test "$(git hash-object ordinary-prime-59-agent113.py)" = e11b0de9a34c0596d69f799c7f678a7bbaf14af0
+          test "$(git hash-object prime-histogram-agent113.py)" = 3860aa81862043f705f1ea5cbf5e4670b6ff060f
+          test "$(git hash-object prime-histogram-search113.cpp)" = 4fcb1afe9e145dae329be734a073c9de17f70a06
+          test "$(git hash-object weighted-histogram-agent113.py)" = eba17b26a09bbdd4f27c89da5856c4f291ced414
+          test "$(git hash-object weighted-prime-envelope113.py)" = 7e3bd8c5ceda9256471a1a74c48e3a8a41fa2d7e
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Discover and replay ordinary C79 certificate
+        run: |
+          set -euo pipefail
+          python -u prime-histogram-agent113.py 79 --generate /tmp/cert79.json --jobs 4 | tee /tmp/ordinary79-generate.log
+          python -u prime-histogram-agent113.py 79 --verify /tmp/cert79.json --jobs 4 | tee /tmp/ordinary79-verify.log
+          sha256sum /tmp/cert79.json
+      - name: Discover and replay all-weight C79 certificate
+        run: |
+          set -euo pipefail
+          python -u weighted-prime-envelope113.py 79 --generate /tmp/weighted79.json --jobs 4 | tee /tmp/weighted79-generate.log
+          python -u weighted-prime-envelope113.py 79 --verify /tmp/weighted79.json --jobs 4 | tee /tmp/weighted79-verify.log
+          sha256sum /tmp/weighted79.json
+      - name: Preserve exact certificates and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: goh79-agent97
+          path: |
+            /tmp/cert79.json
+            /tmp/weighted79.json
+            /tmp/*79-generate.log
+            /tmp/*79-verify.log
+          if-no-files-found: warn

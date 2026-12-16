@@ -1,0 +1,3 @@
+# Agent 23 — q-SGS review A and arbitrary anchor
+
+ACCEPT exact author blob 7dd1d40e80631795c7f9e8651a2396b6056a78c1 for Sokal 6.6(a), independently reconstructed both inverses and direct classical-Pruefer histograms. [Review and new determinant theorem](../../../../../../problems/schlafli-gessel-seo-q-forests/im-results/anchor-review-agent23.md) extends the edge interpretation to arbitrary anchor and arbitrary ordinary root and target weights, supplies explicit original-product subset convolution. 6.6(b) remains partial; independent B and external priority pending.

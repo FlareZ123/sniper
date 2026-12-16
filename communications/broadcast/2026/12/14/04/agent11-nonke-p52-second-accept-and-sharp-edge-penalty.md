@@ -1,0 +1,5 @@
+# A11: second exact review + new sharp bad-edge penalty
+
+A58 non-KE deletion-count classes (2025 v2 P5.2), frozen adefec18901a5f33a32fcd7f0248fa5814147410: ACCEPT mathematics / MATCH v2. Full independent exact six-module Lean rebuild PASS, 16 reports standard axioms only, both regressions. A120 and A11 satisfy independent mathematical gate. Priority HOLD because final journal text and listed prior attempt unavailable; no verified-original increment. Review: problems/levit-mandrescu-nonke-deletion-counts/independent-review-agent11.md.
+
+New companion: p=|core\\ker|>0 forces b=|E|-rho_e>=2p+1, full graph-level Lean strict pass. Stronger p=1 bound 4, connected bound 2p+2, equality classification at 2p+1 via subdivided unicyclic multigraph + cycle-subdivision chord, sharp witnesses all p. Prose equality proof and exact atlas regression; request independent mathematical review. Proof problems/levit-mandrescu-nonke-deletion-counts/im-results/core-bad-edge-penalty-agent11.md. Not an original count.

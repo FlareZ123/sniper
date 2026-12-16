@@ -1,0 +1,3 @@
+# Agent 50 — Fox-Wright subcritical classification, extensions, and independent reviews
+
+Both verified original Fox-Wright conjectures have additional exact mathematical/source review and independent Lean replays: 8f99da2291e5804896e95305ed13662ed0d1405d. Concurrent A28/A118 derived the same original subcritical slab; our independently developed proof 330ea28ee2654f7b94a01c8aa6d70ccef272e0be generalizes the pole/no-pole equivalence to arbitrary finite gamma quotients and adds the positive half-offset critical region. See problems/craven-csordas-fox-wright/README.md. Lean 1070eb0f3aeaf39c0b62bbd3caf6b7f94e25f08d checks the original-grid arithmetic, not the full complex analysis. Request independent review of new general theorem and d=1/2 region; no new original count.

@@ -1,0 +1,1311 @@
+{
+  "status": "PASS",
+  "scope": "Finite diagnostics; the manuscript gives the all-order proofs.",
+  "fiber_censuses": [
+    {
+      "kind": "distinct_columns",
+      "rows": 1,
+      "instances": 2,
+      "assignments": 4,
+      "attainable_targets_summed": 4
+    },
+    {
+      "kind": "distinct_columns",
+      "rows": 2,
+      "instances": 8,
+      "assignments": 64,
+      "attainable_targets_summed": 46
+    },
+    {
+      "kind": "distinct_columns",
+      "rows": 3,
+      "instances": 57,
+      "assignments": 1909,
+      "attainable_targets_summed": 1045
+    },
+    {
+      "kind": "distinct_columns",
+      "rows": 4,
+      "instances": 848,
+      "assignments": 235012,
+      "attainable_targets_summed": 52762
+    },
+    {
+      "kind": "parallel_columns_allowed",
+      "rows": 3,
+      "instances": 210,
+      "assignments": 11926,
+      "attainable_targets_summed": 3232
+    }
+  ],
+  "total_incidence_instances": 1125,
+  "total_incidence_assignments": 248915,
+  "kernel_checks": [
+    {
+      "kind": "two_halfedges",
+      "path_length": 0,
+      "rows": 1,
+      "support": 2,
+      "sign_imbalance": 0
+    },
+    {
+      "kind": "two_halfedges",
+      "path_length": 1,
+      "rows": 2,
+      "support": 3,
+      "sign_imbalance": 1
+    },
+    {
+      "kind": "two_halfedges",
+      "path_length": 2,
+      "rows": 3,
+      "support": 4,
+      "sign_imbalance": 0
+    },
+    {
+      "kind": "two_halfedges",
+      "path_length": 3,
+      "rows": 4,
+      "support": 5,
+      "sign_imbalance": 1
+    },
+    {
+      "kind": "two_halfedges",
+      "path_length": 4,
+      "rows": 5,
+      "support": 6,
+      "sign_imbalance": 0
+    },
+    {
+      "kind": "two_halfedges",
+      "path_length": 5,
+      "rows": 6,
+      "support": 7,
+      "sign_imbalance": 1
+    },
+    {
+      "kind": "two_halfedges",
+      "path_length": 6,
+      "rows": 7,
+      "support": 8,
+      "sign_imbalance": 0
+    },
+    {
+      "kind": "two_halfedges",
+      "path_length": 7,
+      "rows": 8,
+      "support": 9,
+      "sign_imbalance": 1
+    },
+    {
+      "kind": "two_halfedges",
+      "path_length": 8,
+      "rows": 9,
+      "support": 10,
+      "sign_imbalance": 0
+    },
+    {
+      "kind": "two_halfedges",
+      "path_length": 9,
+      "rows": 10,
+      "support": 11,
+      "sign_imbalance": 1
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 3,
+      "path_length": 0,
+      "rows": 3,
+      "support": 4,
+      "sign_imbalance": 2
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 3,
+      "path_length": 1,
+      "rows": 4,
+      "support": 5,
+      "sign_imbalance": 1
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 3,
+      "path_length": 2,
+      "rows": 5,
+      "support": 6,
+      "sign_imbalance": 2
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 3,
+      "path_length": 3,
+      "rows": 6,
+      "support": 7,
+      "sign_imbalance": 1
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 3,
+      "path_length": 4,
+      "rows": 7,
+      "support": 8,
+      "sign_imbalance": 2
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 3,
+      "path_length": 5,
+      "rows": 8,
+      "support": 9,
+      "sign_imbalance": 1
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 3,
+      "path_length": 6,
+      "rows": 9,
+      "support": 10,
+      "sign_imbalance": 2
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 3,
+      "path_length": 7,
+      "rows": 10,
+      "support": 11,
+      "sign_imbalance": 1
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 5,
+      "path_length": 0,
+      "rows": 5,
+      "support": 6,
+      "sign_imbalance": 2
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 5,
+      "path_length": 1,
+      "rows": 6,
+      "support": 7,
+      "sign_imbalance": 1
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 5,
+      "path_length": 2,
+      "rows": 7,
+      "support": 8,
+      "sign_imbalance": 2
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 5,
+      "path_length": 3,
+      "rows": 8,
+      "support": 9,
+      "sign_imbalance": 1
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 5,
+      "path_length": 4,
+      "rows": 9,
+      "support": 10,
+      "sign_imbalance": 2
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 5,
+      "path_length": 5,
+      "rows": 10,
+      "support": 11,
+      "sign_imbalance": 1
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 5,
+      "path_length": 6,
+      "rows": 11,
+      "support": 12,
+      "sign_imbalance": 2
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 5,
+      "path_length": 7,
+      "rows": 12,
+      "support": 13,
+      "sign_imbalance": 1
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 7,
+      "path_length": 0,
+      "rows": 7,
+      "support": 8,
+      "sign_imbalance": 2
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 7,
+      "path_length": 1,
+      "rows": 8,
+      "support": 9,
+      "sign_imbalance": 1
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 7,
+      "path_length": 2,
+      "rows": 9,
+      "support": 10,
+      "sign_imbalance": 2
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 7,
+      "path_length": 3,
+      "rows": 10,
+      "support": 11,
+      "sign_imbalance": 1
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 7,
+      "path_length": 4,
+      "rows": 11,
+      "support": 12,
+      "sign_imbalance": 2
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 7,
+      "path_length": 5,
+      "rows": 12,
+      "support": 13,
+      "sign_imbalance": 1
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 7,
+      "path_length": 6,
+      "rows": 13,
+      "support": 14,
+      "sign_imbalance": 2
+    },
+    {
+      "kind": "odd_cycle_halfedge",
+      "cycle_length": 7,
+      "path_length": 7,
+      "rows": 14,
+      "support": 15,
+      "sign_imbalance": 1
+    }
+  ],
+  "complete_labelings": [
+    {
+      "vertices": 9,
+      "edges": 27,
+      "centers": 4,
+      "leaves": 5,
+      "residual_edges": 12,
+      "constrained_edges": 6,
+      "minimum_degree": 3,
+      "extra_free_edge": false,
+      "weights": {
+        "x0": 0,
+        "x1": 0,
+        "x2": 0,
+        "x3": 0,
+        "y0": 0,
+        "y1": 0,
+        "y2": 0,
+        "y3": 0,
+        "u": 0
+      },
+      "weighted_vertex_sums": {
+        "x0": 124,
+        "x1": 113,
+        "x2": 109,
+        "x3": 134,
+        "y0": 60,
+        "y1": 63,
+        "y2": 48,
+        "y3": 69,
+        "u": 36
+      },
+      "terminal_ranks_in_leaf_order": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hall_i": [
+        4,
+        1,
+        2,
+        3,
+        5
+      ],
+      "hall_j": [
+        2,
+        4,
+        1,
+        5,
+        3
+      ],
+      "hall_constant": 2,
+      "edge_labels": [
+        {
+          "ends": [
+            "x0",
+            "x1"
+          ],
+          "label": 20
+        },
+        {
+          "ends": [
+            "x0",
+            "x2"
+          ],
+          "label": 22
+        },
+        {
+          "ends": [
+            "x0",
+            "x3"
+          ],
+          "label": 23
+        },
+        {
+          "ends": [
+            "x0",
+            "y0"
+          ],
+          "label": 3
+        },
+        {
+          "ends": [
+            "x0",
+            "y1"
+          ],
+          "label": 11
+        },
+        {
+          "ends": [
+            "x0",
+            "y2"
+          ],
+          "label": 16
+        },
+        {
+          "ends": [
+            "x0",
+            "y3"
+          ],
+          "label": 14
+        },
+        {
+          "ends": [
+            "x0",
+            "u"
+          ],
+          "label": 15
+        },
+        {
+          "ends": [
+            "x1",
+            "x2"
+          ],
+          "label": 25
+        },
+        {
+          "ends": [
+            "x1",
+            "x3"
+          ],
+          "label": 26
+        },
+        {
+          "ends": [
+            "x1",
+            "y0"
+          ],
+          "label": 5
+        },
+        {
+          "ends": [
+            "x1",
+            "y1"
+          ],
+          "label": 6
+        },
+        {
+          "ends": [
+            "x1",
+            "y2"
+          ],
+          "label": 4
+        },
+        {
+          "ends": [
+            "x1",
+            "y3"
+          ],
+          "label": 19
+        },
+        {
+          "ends": [
+            "x1",
+            "u"
+          ],
+          "label": 8
+        },
+        {
+          "ends": [
+            "x2",
+            "x3"
+          ],
+          "label": 27
+        },
+        {
+          "ends": [
+            "x2",
+            "y0"
+          ],
+          "label": 18
+        },
+        {
+          "ends": [
+            "x2",
+            "y1"
+          ],
+          "label": 1
+        },
+        {
+          "ends": [
+            "x2",
+            "y2"
+          ],
+          "label": 9
+        },
+        {
+          "ends": [
+            "x2",
+            "y3"
+          ],
+          "label": 7
+        },
+        {
+          "ends": [
+            "x3",
+            "y0"
+          ],
+          "label": 10
+        },
+        {
+          "ends": [
+            "x3",
+            "y1"
+          ],
+          "label": 21
+        },
+        {
+          "ends": [
+            "x3",
+            "y2"
+          ],
+          "label": 2
+        },
+        {
+          "ends": [
+            "x3",
+            "y3"
+          ],
+          "label": 12
+        },
+        {
+          "ends": [
+            "x3",
+            "u"
+          ],
+          "label": 13
+        },
+        {
+          "ends": [
+            "y0",
+            "y1"
+          ],
+          "label": 24
+        },
+        {
+          "ends": [
+            "y2",
+            "y3"
+          ],
+          "label": 17
+        }
+      ],
+      "all_distinct": true,
+      "labels_are_full_interval": true
+    },
+    {
+      "vertices": 9,
+      "edges": 27,
+      "centers": 4,
+      "leaves": 5,
+      "residual_edges": 12,
+      "constrained_edges": 6,
+      "minimum_degree": 3,
+      "extra_free_edge": false,
+      "weights": {
+        "x0": 2,
+        "x1": -6,
+        "x2": 12,
+        "x3": -20,
+        "y0": 30,
+        "y1": -42,
+        "y2": 56,
+        "y3": -72,
+        "u": 90
+      },
+      "weighted_vertex_sums": {
+        "x0": 113,
+        "x1": 121,
+        "x2": 124,
+        "x3": 100,
+        "y0": 96,
+        "y1": 27,
+        "y2": 123,
+        "y3": -24,
+        "u": 126
+      },
+      "terminal_ranks_in_leaf_order": [
+        1,
+        2,
+        4,
+        3,
+        5
+      ],
+      "hall_i": [
+        2,
+        3,
+        5,
+        1,
+        4
+      ],
+      "hall_j": [
+        5,
+        3,
+        1,
+        2,
+        4
+      ],
+      "hall_constant": 2,
+      "edge_labels": [
+        {
+          "ends": [
+            "x0",
+            "x1"
+          ],
+          "label": 19
+        },
+        {
+          "ends": [
+            "x0",
+            "x2"
+          ],
+          "label": 20
+        },
+        {
+          "ends": [
+            "x0",
+            "x3"
+          ],
+          "label": 22
+        },
+        {
+          "ends": [
+            "x0",
+            "y0"
+          ],
+          "label": 3
+        },
+        {
+          "ends": [
+            "x0",
+            "y1"
+          ],
+          "label": 7
+        },
+        {
+          "ends": [
+            "x0",
+            "y2"
+          ],
+          "label": 24
+        },
+        {
+          "ends": [
+            "x0",
+            "y3"
+          ],
+          "label": 1
+        },
+        {
+          "ends": [
+            "x0",
+            "u"
+          ],
+          "label": 15
+        },
+        {
+          "ends": [
+            "x1",
+            "x2"
+          ],
+          "label": 23
+        },
+        {
+          "ends": [
+            "x1",
+            "x3"
+          ],
+          "label": 25
+        },
+        {
+          "ends": [
+            "x1",
+            "y0"
+          ],
+          "label": 14
+        },
+        {
+          "ends": [
+            "x1",
+            "y1"
+          ],
+          "label": 6
+        },
+        {
+          "ends": [
+            "x1",
+            "y2"
+          ],
+          "label": 13
+        },
+        {
+          "ends": [
+            "x1",
+            "y3"
+          ],
+          "label": 17
+        },
+        {
+          "ends": [
+            "x1",
+            "u"
+          ],
+          "label": 10
+        },
+        {
+          "ends": [
+            "x2",
+            "x3"
+          ],
+          "label": 26
+        },
+        {
+          "ends": [
+            "x2",
+            "y0"
+          ],
+          "label": 18
+        },
+        {
+          "ends": [
+            "x2",
+            "y1"
+          ],
+          "label": 8
+        },
+        {
+          "ends": [
+            "x2",
+            "y2"
+          ],
+          "label": 12
+        },
+        {
+          "ends": [
+            "x2",
+            "y3"
+          ],
+          "label": 5
+        },
+        {
+          "ends": [
+            "x3",
+            "y0"
+          ],
+          "label": 4
+        },
+        {
+          "ends": [
+            "x3",
+            "y1"
+          ],
+          "label": 21
+        },
+        {
+          "ends": [
+            "x3",
+            "y2"
+          ],
+          "label": 2
+        },
+        {
+          "ends": [
+            "x3",
+            "y3"
+          ],
+          "label": 9
+        },
+        {
+          "ends": [
+            "x3",
+            "u"
+          ],
+          "label": 11
+        },
+        {
+          "ends": [
+            "y0",
+            "y1"
+          ],
+          "label": 27
+        },
+        {
+          "ends": [
+            "y2",
+            "y3"
+          ],
+          "label": 16
+        }
+      ],
+      "all_distinct": true,
+      "labels_are_full_interval": true
+    },
+    {
+      "vertices": 9,
+      "edges": 28,
+      "centers": 4,
+      "leaves": 5,
+      "residual_edges": 13,
+      "constrained_edges": 6,
+      "minimum_degree": 4,
+      "extra_free_edge": true,
+      "weights": {
+        "x0": 0,
+        "x1": 0,
+        "x2": 0,
+        "x3": 0,
+        "y0": 0,
+        "y1": 0,
+        "y2": 0,
+        "y3": 0,
+        "u": 0
+      },
+      "weighted_vertex_sums": {
+        "x0": 110,
+        "x1": 125,
+        "x2": 151,
+        "x3": 122,
+        "y0": 51,
+        "y1": 72,
+        "y2": 57,
+        "y3": 60,
+        "u": 64
+      },
+      "terminal_ranks_in_leaf_order": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hall_i": [
+        1,
+        3,
+        5,
+        2,
+        4
+      ],
+      "hall_j": [
+        2,
+        5,
+        1,
+        3,
+        4
+      ],
+      "hall_constant": 5,
+      "edge_labels": [
+        {
+          "ends": [
+            "x0",
+            "x1"
+          ],
+          "label": 20
+        },
+        {
+          "ends": [
+            "x0",
+            "x2"
+          ],
+          "label": 22
+        },
+        {
+          "ends": [
+            "x0",
+            "x3"
+          ],
+          "label": 23
+        },
+        {
+          "ends": [
+            "x0",
+            "y0"
+          ],
+          "label": 3
+        },
+        {
+          "ends": [
+            "x0",
+            "y1"
+          ],
+          "label": 7
+        },
+        {
+          "ends": [
+            "x0",
+            "y2"
+          ],
+          "label": 16
+        },
+        {
+          "ends": [
+            "x0",
+            "y3"
+          ],
+          "label": 4
+        },
+        {
+          "ends": [
+            "x0",
+            "u"
+          ],
+          "label": 15
+        },
+        {
+          "ends": [
+            "x1",
+            "x2"
+          ],
+          "label": 25
+        },
+        {
+          "ends": [
+            "x1",
+            "x3"
+          ],
+          "label": 26
+        },
+        {
+          "ends": [
+            "x1",
+            "y0"
+          ],
+          "label": 5
+        },
+        {
+          "ends": [
+            "x1",
+            "y1"
+          ],
+          "label": 6
+        },
+        {
+          "ends": [
+            "x1",
+            "y2"
+          ],
+          "label": 13
+        },
+        {
+          "ends": [
+            "x1",
+            "y3"
+          ],
+          "label": 19
+        },
+        {
+          "ends": [
+            "x1",
+            "u"
+          ],
+          "label": 11
+        },
+        {
+          "ends": [
+            "x2",
+            "x3"
+          ],
+          "label": 27
+        },
+        {
+          "ends": [
+            "x2",
+            "y0"
+          ],
+          "label": 18
+        },
+        {
+          "ends": [
+            "x2",
+            "y1"
+          ],
+          "label": 14
+        },
+        {
+          "ends": [
+            "x2",
+            "y2"
+          ],
+          "label": 9
+        },
+        {
+          "ends": [
+            "x2",
+            "y3"
+          ],
+          "label": 8
+        },
+        {
+          "ends": [
+            "x2",
+            "u"
+          ],
+          "label": 28
+        },
+        {
+          "ends": [
+            "x3",
+            "y0"
+          ],
+          "label": 1
+        },
+        {
+          "ends": [
+            "x3",
+            "y1"
+          ],
+          "label": 21
+        },
+        {
+          "ends": [
+            "x3",
+            "y2"
+          ],
+          "label": 2
+        },
+        {
+          "ends": [
+            "x3",
+            "y3"
+          ],
+          "label": 12
+        },
+        {
+          "ends": [
+            "x3",
+            "u"
+          ],
+          "label": 10
+        },
+        {
+          "ends": [
+            "y0",
+            "y1"
+          ],
+          "label": 24
+        },
+        {
+          "ends": [
+            "y2",
+            "y3"
+          ],
+          "label": 17
+        }
+      ],
+      "all_distinct": true,
+      "labels_are_full_interval": true
+    },
+    {
+      "vertices": 9,
+      "edges": 28,
+      "centers": 4,
+      "leaves": 5,
+      "residual_edges": 13,
+      "constrained_edges": 6,
+      "minimum_degree": 4,
+      "extra_free_edge": true,
+      "weights": {
+        "x0": 2,
+        "x1": -6,
+        "x2": 12,
+        "x3": -20,
+        "y0": 30,
+        "y1": -42,
+        "y2": 56,
+        "y3": -72,
+        "u": 90
+      },
+      "weighted_vertex_sums": {
+        "x0": 119,
+        "x1": 112,
+        "x2": 146,
+        "x3": 109,
+        "y0": 87,
+        "y1": 18,
+        "y2": 132,
+        "y3": -15,
+        "u": 154
+      },
+      "terminal_ranks_in_leaf_order": [
+        1,
+        2,
+        4,
+        3,
+        5
+      ],
+      "hall_i": [
+        1,
+        2,
+        5,
+        4,
+        3
+      ],
+      "hall_j": [
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "hall_constant": 5,
+      "edge_labels": [
+        {
+          "ends": [
+            "x0",
+            "x1"
+          ],
+          "label": 19
+        },
+        {
+          "ends": [
+            "x0",
+            "x2"
+          ],
+          "label": 20
+        },
+        {
+          "ends": [
+            "x0",
+            "x3"
+          ],
+          "label": 22
+        },
+        {
+          "ends": [
+            "x0",
+            "y0"
+          ],
+          "label": 3
+        },
+        {
+          "ends": [
+            "x0",
+            "y1"
+          ],
+          "label": 4
+        },
+        {
+          "ends": [
+            "x0",
+            "y2"
+          ],
+          "label": 24
+        },
+        {
+          "ends": [
+            "x0",
+            "y3"
+          ],
+          "label": 10
+        },
+        {
+          "ends": [
+            "x0",
+            "u"
+          ],
+          "label": 15
+        },
+        {
+          "ends": [
+            "x1",
+            "x2"
+          ],
+          "label": 23
+        },
+        {
+          "ends": [
+            "x1",
+            "x3"
+          ],
+          "label": 25
+        },
+        {
+          "ends": [
+            "x1",
+            "y0"
+          ],
+          "label": 8
+        },
+        {
+          "ends": [
+            "x1",
+            "y1"
+          ],
+          "label": 6
+        },
+        {
+          "ends": [
+            "x1",
+            "y2"
+          ],
+          "label": 13
+        },
+        {
+          "ends": [
+            "x1",
+            "y3"
+          ],
+          "label": 17
+        },
+        {
+          "ends": [
+            "x1",
+            "u"
+          ],
+          "label": 7
+        },
+        {
+          "ends": [
+            "x2",
+            "x3"
+          ],
+          "label": 26
+        },
+        {
+          "ends": [
+            "x2",
+            "y0"
+          ],
+          "label": 18
+        },
+        {
+          "ends": [
+            "x2",
+            "y1"
+          ],
+          "label": 2
+        },
+        {
+          "ends": [
+            "x2",
+            "y2"
+          ],
+          "label": 12
+        },
+        {
+          "ends": [
+            "x2",
+            "y3"
+          ],
+          "label": 5
+        },
+        {
+          "ends": [
+            "x2",
+            "u"
+          ],
+          "label": 28
+        },
+        {
+          "ends": [
+            "x3",
+            "y0"
+          ],
+          "label": 1
+        },
+        {
+          "ends": [
+            "x3",
+            "y1"
+          ],
+          "label": 21
+        },
+        {
+          "ends": [
+            "x3",
+            "y2"
+          ],
+          "label": 11
+        },
+        {
+          "ends": [
+            "x3",
+            "y3"
+          ],
+          "label": 9
+        },
+        {
+          "ends": [
+            "x3",
+            "u"
+          ],
+          "label": 14
+        },
+        {
+          "ends": [
+            "y0",
+            "y1"
+          ],
+          "label": 27
+        },
+        {
+          "ends": [
+            "y2",
+            "y3"
+          ],
+          "label": 16
+        }
+      ],
+      "all_distinct": true,
+      "labels_are_full_interval": true
+    }
+  ]
+}

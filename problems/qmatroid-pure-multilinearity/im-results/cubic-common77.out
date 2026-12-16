@@ -1,0 +1,7 @@
+q=2 E=64 beta-class pairs=192 good=2 K-dependent=2 independent=0 separated=0 PASS
+q=3 E=729 beta-class pairs=2916 good=94 K-dependent=42 independent=52 separated=52 PASS
+q=4 E=4096 beta-class pairs=20480 good=340 K-dependent=172 independent=168 separated=168 PASS
+q=5 E=15625 beta-class pairs=93750 good=966 K-dependent=470 independent=496 separated=496 PASS
+q=7 E=117649 beta-class pairs=941192 good=4054 K-dependent=2002 independent=2052 separated=2052 PASS
+q=8 E=262144 beta-class pairs=2359296 good=7016 K-dependent=3512 independent=3504 separated=3504 PASS
+q=9 E=531441 beta-class pairs=5314410 good=11566 K-dependent=5742 independent=5824 separated=5824 PASS

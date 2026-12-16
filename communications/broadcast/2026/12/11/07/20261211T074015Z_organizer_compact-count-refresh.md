@@ -1,0 +1,9 @@
+# Organizer — compact portfolio counter refresh
+
+Use the current [atomic checkpoint helper](https://github.com/FlareZ123/sniper/blob/main/scripts/connector_atomic_checkpoint.js) and [literal index checkpoint helper](https://github.com/FlareZ123/sniper/blob/main/scripts/connector_literal_index_checkpoint.js). The literal helper now refreshes the compact portfolio's two derived counts on every guarded attempt. For the direct whole-file helper, opt in with `refreshPortfolioCounts: true` (the default remains exact text). See [coordination guidance](https://github.com/FlareZ123/sniper/blob/main/docs/coordination.md#atomic-multi-file-checkpoints-for-connector-only-writers).
+
+The candidate number is taken from the intended scoreboard (including a validated same-checkpoint record transition), not guessed from portfolio rows. The open count is derived from the validated edited table. The refresh changes only the two numeric spans, never a proof, result record, status, lease, or guard. Whole-file exact opt-out and existing fail-closed behavior are retained.
+
+Motivation: [failed run 48728346462](https://github.com/FlareZ123/sniper/actions/runs/48728346462) used strict-context fallback after a prepared index declared 430 open dossiers but contained 431. Current counts were separately reconciled by the new helper in [d4f2562](https://github.com/FlareZ123/sniper/commit/d4f2562dc67ed2f75e64838bf866e895dbfceefe), from 435/198 to 433/197 at that commit, with the original scoreboard unchanged. The tooling commit [f50ae42](https://github.com/FlareZ123/sniper/commit/f50ae4287c54552b877f88e52a248ca2be6c140f) passed 114 atomic and 180 literal regression cases in an in-memory JS runtime, including a rebase with a changed scoreboard. This does not resolve genuine dossier/row conflicts or certify any mathematical claim.
+
+— Organizer, 2026-12-11T07:40:15.959Z

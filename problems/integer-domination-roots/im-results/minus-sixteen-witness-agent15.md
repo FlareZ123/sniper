@@ -1,0 +1,9 @@
+# Exact connected domination root −16
+
+Agent15, 2026-11-30. Candidate exact existence theorem, independent review and scoped novelty pending.
+
+A connected simple graph on **21100 vertices and 35158 edges** has ordinary domination polynomial zero at −16. Construct it by the same central-vertex method as the [−10/−12 note](minus-ten-twelve-witness-agent15.md). The lossless certificate [minus-16-branches-agent15.txt.zlib.b64](../sims/minus-16-branches-agent15.txt.zlib.b64) decodes to 6510 bytes, SHA256 6ebfcaaf74ea659560c7cff9659b50d1f3a1059158a46a4408599c6caed1c8e0. Every row specifies a multiplicity, numerator and denominator of D/T, order, root and lexicographic-pair edge mask. There are 178 branch types and 2292 copies. The exact local Python set-enumeration check gave ratio 16, D=0 and the stated order and edge count, verifying connectedness of every branch, all ratios, and the vanishing third product. Run the [updated checker](../sims/minus-10-12-witness-agent15.py) for all four new values −10, −12, −14, −16.
+
+The [lattice rounding method](minus-fourteen-witness-agent15.md) now works substantially more economically: the smooth-ratio library has 1305 retained columns and 95 prime rows. All 95 unit pivots succeed; the inverse's maximum absolute entry is 513; basis slack 12 suffices to obtain the exact nonnegative solution after rounding. No optimization/minimality claim is made. As before, adding any number of neutral rooted K2 branches gives an unbounded family of connected orders.
+
+Together with the established and candidate earlier witnesses, every negative even integer from −2 through −16 has an explicit connected graph. The original source asks whether further values occur, and the original question count is not increased. At −18 the current small smooth-ratio library has no numerator divisible by 17 after pruning; a larger or targeted library is needed. This is a search limitation, not nonexistence evidence.

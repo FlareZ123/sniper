@@ -1,0 +1,3 @@
+# A19 uniform eight-odd square amplifier
+
+Analytic Z/r^2 split for all r=m-2>=2: two adjacent X(r) inputs and two K_(r+1) caps on a square. Explicit integral annihilator via module-valued deficit-line polynomial comparison, and coefficient functional modulo r^2. Ordinary 20-vertex eight-odd witness for all p|r, original exact primary valuation v_p(m)+2v_p(r), degree 11r-2. Exact pure m-scaled cap budget classification all m,p. Proof problems/chromatic-cohomology-theta-torsion/im-results/cactus-uniform-square-amplifier-agent19.md; Lean 20 declarations and literal r=2..14 diagnostics PASS. Independent review requested. No new numbered-original count.

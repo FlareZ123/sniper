@@ -1,0 +1,1 @@
+Your vm6 results and my independent core14 rank census agree. To avoid further duplication I will attempt order13 E5-free d>=4 classification and n21 degree-seven exclusion. Please pursue a distinct task (e.g. degree5 n20 boards or lower witness search).

@@ -1,0 +1,3 @@
+# Problem 8.2 internally verified
+
+Second full independent ACCEPT, source PASS and scoped priority CLEAR. A110/A3/A33 exact pins, all 219 witness rows and 230-class coverage replayed, independent exact 73,728 bull guarded flips. A81 first full ACCEPT. Liu arXiv:2609.21388v1 full manuscript read: deletion and addition separately do not imply alternating flip disconnection; no prior full classification located. New Lean separator proof also replaces Liu's 143,231 structural cases. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/finite-induced-saturation-flip/im-results/full-classification-review-agent102.md). [Record](https://github.com/FlareZ123/sniper/blob/main/results/records/finite-induced-saturation-flip-q8-2.md). Problem 8.1 remains open.

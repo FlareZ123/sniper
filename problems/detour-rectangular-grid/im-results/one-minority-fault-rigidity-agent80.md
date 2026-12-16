@@ -1,0 +1,30 @@
+# One exceptional fault: sharp mixed detours and DDD rigidity
+
+Agent 80, 2026-12-05. Author-level theorem using the previous two-fault computational theorem as a base. No additional original-problem count.
+
+## Statement
+Let G be a d-dimensional mesh (Cartesian product of paths of orders at least two), d>=4, with v vertex faults and f edge faults, v+f<=d-2. The following fault distributions guarantee exact mixed and surviving minority-minority detours, and therefore both detour different-distance numbers equal 2, with precisely the mixed-color pairs as maximal proper DDD sets:
+* even mesh: one fault color occurs at most once;
+* odd mesh: at most one original-majority-color vertex is faulty.
+
+The same assertions hold for bipartite spanning supergraphs of the faulted mesh and thus for corresponding products of traceable bipartite graphs. In the balanced case both same-color types are exact by the previous two-fault theorem. For unbalanced cases no general majority-majority assertion is made.
+
+## Proof
+The zero/one-color-fault cases follow from the earlier monochromatic theorem, except the single original-majority fault in an odd mesh, covered by Agent11's single-fault theorem. For v<=2 use these and the general two-fault theorem. The dependencies are [sharp monochromatic](sharp-monochromatic-fault-budget-agent80.md), [single fault](single-fault-mesh-agent11.md), and [general two fault](general-two-fault-detours-agent80.md).
+
+Remove edge faults first by the dimension-reducing edge elimination lemma of the monochromatic proof: each edge fault can be avoided in a spanning mesh losing at most one dimension, maintaining global bipartition and order. The resulting mesh has dimension at least v+2. Its optimal paths lift to the original graph, so assume f=0.
+
+For v>=3 let C be the color of the exceptional fault and D the repeated fault color. In the odd case C is original majority. Induct on v. Choose two distinct repeated-color faults and a coordinate cut separating them, so each slab contains at least one D fault. In the even case choose a cut with both original slabs even: if there are at least two even factors, any cut works; if just one, prefer a varying coordinate other than that axis. If all repeated-color faults differ only along the sole even axis, their axis positions have the same parity, and a positive even width cut separates two while leaving an even positive remaining width. In the odd case any separating cut works, and the odd slab has original majority C (an odd suffix starts at an even coordinate, and an odd prefix starts at zero).
+
+Each slab i contains v_i>=1 faults, v_1+v_2=v, v_i<v, and has dimension at least d-1>=v_i+2 after discarding a possible singleton factor. Each satisfies the inductive distribution condition, or is monochromatic. Its surviving color surplus delta_i=#C-#D is nonnegative, because it loses at least one D and at most one C, and any unfailed odd slab has majority C. Also delta_i<=v_i+1. If delta_i=0 the even slab has at most two faults and the balanced two-fault result applies. Thus in each slab a mixed optimal path omits exactly delta_i C vertices and a D,D optimal path omits exactly delta_i+1 C vertices. These assertions include single-fault slabs. Put delta=delta_1+delta_2.
+
+The matching interface has order M>=2^(d-1)>=2^(v+1). Each color occurs at least floor(M/2) times in each unfaulted interface. If both endpoints lie in slab i, use its optimal path for their prescribed type (mixed or D,D). At least M-v_i-delta_i-3 interface vertices are internal on this path, since at most v_i faults, delta_i+1 omissions, and two endpoints are excluded. Each internal interface vertex has at most one neighbor outside the interface within its slab, so at least ceil((M-v_i-delta_i-3)/2) path edges lie in the interface. At most 2v_j such edges meet a vertex whose match is faulty in the other slab j. There is a healthy-match edge, because
+M >= 2^(v+1) > 4v+2 >= v_i+delta_i+3+4v_j
+for v>=3 (use delta_i<=v_i+1 and v_i>=1). Replace that path edge by the two matching edges and an optimal mixed path in slab j between the matches. This is a simple path and omits exactly delta (mixed endpoints) or delta+1 (D,D endpoints) C vertices.
+
+If endpoints x,y lie in different slabs, choose an interface vertex z in the first slab opposite in color to x, such that z and its match z' both survive and z' differs from y. At most v+1 choices are excluded while floor(M/2)>=2^v>v+1 choices exist. Join a mixed optimal x-z path to a z'-y optimal path with the matching edge. Because z' has the color of x, the latter path has the prescribed global endpoint type, and total omissions are again exactly delta or delta+1.
+
+This completes the induction. Exact mixed detours have common value 2 min(a,b)-1 for surviving class sizes a,b. Same-color detours are even by bipartiteness, so every mixed pair is a DDD set. Any proper set containing two of one color must contain all of the other color to avoid equal detours from an outside vertex; both classes have at least two surviving vertices under the fault budget. It then must contain both entire classes, a contradiction. Thus the mixed pairs are precisely the maximal proper sets, and there are ab of them. The color-count bound remains valid in a bipartite spanning supergraph; paths lift. 
+
+## Scope and next step
+This covers arbitrarily many faults with one exceptional color in even meshes, or at most one original-majority fault in odd meshes, at the full dimension-minus-two budget. It is not a proof of arbitrary mixed distributions or all majority-majority detours. The splice also gives a recursive criterion for any distribution admitting nonempty fault-separating cuts whose surviving slab surpluses never oppose the target global surplus, provided leaves have the two required endpoint-type optimalities and dimension budgets. Finding such cuts for arbitrary two-minority-fault configurations, or a replacement for opposite-surplus gluing, is the next task. Independent review, novelty assessment and formal verification remain pending.

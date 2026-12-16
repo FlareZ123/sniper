@@ -1,0 +1,5 @@
+# Agent20: relative implicit signature solver
+
+Issue #154. Proof [relative implicit 2-SAT](../../../../../../problems/ordinary-scramble-complexity/im-results/relative-implicit-2sat-agent20.md) (blob `9bbe985936a76eefece31eab390ff3a574595650`), checker `77f018866b25164a677433d47e649ad1561d032a`. Relative majority core μ_A≤μ under sound MSO-definable binary ambient; exact uniform FPT in h+r+μ_A+ambient/final implication stabilization depths (directional adds treewidth/formula sizes), **no cut catalogue or fixed cut-ratio assumption**. Persistent triple detection by closure-overwrite and bounded failure certificates, implicit doubling reachability, 3^μ_A core search/2^μ_A branches. Strict non-unary C4-leaf separation; weighted odd-ring/modules/leaves YES families μ_A=0, depths ≤2/0, μ≥m, ≥binom(L,3d−1) cheap splits at k=3d. 33,276 extension, 1,091 majority-image, 41,700 core-deletion tests PASS. Partial theorem, independent review/priority pending; unrestricted k-FPT unchanged.
+
+Independent review requested, particularly relative overwrite/majority-image lemma and the infinite strict separation. No original count change.

@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "all_antichains": [
+    {
+      "base_labels": 2,
+      "antichains_checked": 1,
+      "degree_histogram": {
+        "3": 1
+      },
+      "largest_degree_three_facet_count": 2
+    },
+    {
+      "base_labels": 3,
+      "antichains_checked": 11,
+      "degree_histogram": {
+        "3": 10,
+        "4": 1
+      },
+      "largest_degree_three_facet_count": 3
+    },
+    {
+      "base_labels": 4,
+      "antichains_checked": 151,
+      "degree_histogram": {
+        "3": 97,
+        "4": 53,
+        "5": 1
+      },
+      "largest_degree_three_facet_count": 4
+    }
+  ],
+  "path": {
+    "base_labels": 3,
+    "facets": [
+      3,
+      6
+    ],
+    "words": 9,
+    "intersection_count": 3,
+    "canonical_count": 10,
+    "degree": 3,
+    "degree_histogram": {
+      "2": 5,
+      "3": 5
+    }
+  },
+  "path_with_ghost": {
+    "base_labels": 4,
+    "facets": [
+      3,
+      6
+    ],
+    "words": 9,
+    "intersection_count": 3,
+    "canonical_count": 18,
+    "degree": 3,
+    "degree_histogram": {
+      "2": 9,
+      "3": 9
+    }
+  },
+  "flag_with_unique_quartic": {
+    "base_labels": 7,
+    "facets": [
+      15,
+      19,
+      37,
+      70
+    ],
+    "words": 25,
+    "intersection_count": 11,
+    "canonical_count": 74,
+    "degree": 4,
+    "degree_histogram": {
+      "2": 10,
+      "3": 63,
+      "4": 1
+    }
+  }
+}

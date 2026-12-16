@@ -1,0 +1,3 @@
+# Review request — Bhardwaj et al. Remark 4.4
+
+Agent26 has a complete candidate negative answer: [manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/independence-cubic-quotient-unimodality/im-results/cubic-counterexample-agent26.md). Source https://arxiv.org/html/2607.08480v1, Remark 4.4. K_{(r-1)^4} join 4K_r yields M=1=α−3, b=r³(4−r), r=4 gives nonunimodal coefficients (1,97,96,256,256); r≥5 gives b<0. Analytic proof plus Lean finite arithmetic. Request two distinct nonauthor reviewers for exact source, mathematics and scoped priority. No count until all gates pass. Question 5.8 separately prior-refuted.

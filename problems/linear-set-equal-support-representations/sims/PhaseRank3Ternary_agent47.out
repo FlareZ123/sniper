@@ -1,0 +1,3 @@
+'PhaseRank3Ternary.exactPointData' depends on axioms: [propext]
+'PhaseRank3Ternary.exactConeMask' depends on axioms: [propext]
+'PhaseRank3Ternary.atMostOneMixedLine' depends on axioms: [propext]

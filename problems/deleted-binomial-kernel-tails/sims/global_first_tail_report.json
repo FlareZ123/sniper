@@ -1,0 +1,67 @@
+{
+  "status": "pass",
+  "arithmetic": "exact integers and fractions.Fraction",
+  "source_N_range": [
+    1,
+    20
+  ],
+  "source_pair_terms": 1770,
+  "exact_identity_cases": 20,
+  "integral_L_range": [
+    2,
+    100
+  ],
+  "integral_sign_cases": 99,
+  "unique_equality_N": 1,
+  "small_rows": [
+    {
+      "N": 1,
+      "global_tail": "0",
+      "negative_individual_first_tails": 1,
+      "integral": "0"
+    },
+    {
+      "N": 2,
+      "global_tail": "12",
+      "negative_individual_first_tails": 1,
+      "integral": "1/60"
+    },
+    {
+      "N": 3,
+      "global_tail": "240",
+      "negative_individual_first_tails": 2,
+      "integral": "1/140"
+    },
+    {
+      "N": 4,
+      "global_tail": "10080",
+      "negative_individual_first_tails": 2,
+      "integral": "1/210"
+    },
+    {
+      "N": 5,
+      "global_tail": "544320",
+      "negative_individual_first_tails": 2,
+      "integral": "1/308"
+    },
+    {
+      "N": 6,
+      "global_tail": "37920960",
+      "negative_individual_first_tails": 3,
+      "integral": "19/8008"
+    },
+    {
+      "N": 7,
+      "global_tail": "3217294080",
+      "negative_individual_first_tails": 3,
+      "integral": "31/17160"
+    },
+    {
+      "N": 8,
+      "global_tail": "322767244800",
+      "negative_individual_first_tails": 3,
+      "integral": "311/218790"
+    }
+  ],
+  "scope": "Finite support for the proved general integral identity; no exhaustive-proof claim."
+}

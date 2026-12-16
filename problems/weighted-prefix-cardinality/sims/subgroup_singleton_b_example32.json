@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "examples": [
+    {
+      "source": [
+        "b",
+        "aab",
+        "aabaaaab",
+        "aaaabaaaab"
+      ],
+      "ud": true,
+      "core": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "divided_literal_set": [
+        "ab",
+        "abaaaab",
+        "aaabaaaab"
+      ],
+      "source_deficit": "29786/59049",
+      "divided_deficit": "14893/19683"
+    },
+    {
+      "source": [
+        "b",
+        "baa",
+        "baabaaaa",
+        "baaaabaaaa"
+      ],
+      "ud": true,
+      "core": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "divided_literal_set": [
+        "ab",
+        "abaaaab",
+        "aaabaaaab"
+      ],
+      "source_deficit": "29786/59049",
+      "divided_deficit": "14893/19683"
+    }
+  ],
+  "scope": "Exact source, subgroup and normalization diagnostic; scalar packing theorem used analytically."
+}

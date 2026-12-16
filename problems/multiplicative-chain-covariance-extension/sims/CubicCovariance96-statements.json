@@ -1,0 +1,12 @@
+{
+  "CubicCovariance96.interval_width": "∀ {R : Type} [Lean.Grind.CommRing R], ∀ w z t : R, (t*(1-t)-2*z^2*t) - (2*w^2*(1-t)-t*(1-t)) = 2*(t*(1-t)-w^2*(1-t)-z^2*t)",
+  "CubicCovariance96.lower_quadratic_factor": "∀ {R : Type} [Lean.Grind.CommRing R], ∀ u v w z t : R, (t*(1-t)-u^2*(1-t)-v^2*t)*(t*(1-t)-w^2*(1-t)-z^2*t) - ((2*w^2*(1-t)-t*(1-t))-(u*w*(1-t)+v*z*t))^2 = (1-t)*(((u+w)^2-(v+z)^2-4*w^2)*t^2 + ((u*z-v*w)^2-(u+w)^2+4*w^2*(1+w^2-u*w+v*z))*t + 4*w^3*(u-w))",
+  "CubicCovariance96.upper_quadratic_factor": "∀ {R : Type} [Lean.Grind.CommRing R], ∀ u v w z t : R, (t*(1-t)-u^2*(1-t)-v^2*t)*(t*(1-t)-w^2*(1-t)-z^2*t) - ((u*w*(1-t)+v*z*t)-(t*(1-t)-2*z^2*t))^2 = t*(((v-z)^2-(u-w)^2-4*z^2)*t^2 + (2*(u-w)^2-(v-z)^2-(u*z-v*w)^2+4*z^2*(1-z^2-v*z+u*w))*t + (u*z-v*w)^2-(u-w)^2-4*u*w*z^2)",
+  "CubicCovariance96.palindromic_boundary_factor": "∀ {R : Type} [Lean.Grind.CommRing R], ∀ u w : R, (u*w-(2*w^2-1))^2-(1-u^2)*(1-w^2) = (u-w)*(u-(4*w^3-3*w))",
+  "CubicCovariance96.antipalindromic_boundary_factor": "∀ {R : Type} [Lean.Grind.CommRing R], ∀ v z : R, (v*z-(1-2*z^2))^2-(1-v^2)*(1-z^2) = (v+z)*(v+(4*z^3-3*z))",
+  "CubicCovariance96.cubic_tangent_factor": "∀ {R : Type} [Lean.Grind.CommRing R], ∀ s t : R, (4*s^3-3*s)-(4*t^3-3*t)-(12*t^2-3)*(s-t) = 4*(s-t)^2*(s+2*t)",
+  "CubicCovariance96.cubic_lower_flat_factor": "∀ {R : Type} [Lean.Grind.CommRing R], ∀ s : R, (4*s^3-3*s)+1 = (s+1)*(2*s-1)^2",
+  "CubicCovariance96.cubic_upper_flat_factor": "∀ {R : Type} [Lean.Grind.CommRing R], ∀ s : R, 1-(4*s^3-3*s) = (1-s)*(2*s+1)^2",
+  "CubicCovariance96.cubic_tangent_minorant": "∀ {R : Type} [Lean.Grind.CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R], ∀ s t : R, -(1:R) ≤ s → (1:R) ≤ 2*t → (4*t^3-3*t)+(12*t^2-3)*(s-t) ≤ (4*s^3-3*s)",
+  "CubicCovariance96.cubic_unit_interval_bounds": "∀ {R : Type} [Lean.Grind.CommRing R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R], ∀ s : R, -(1:R) ≤ s → s ≤ (1:R) → -(1:R) ≤ (4*s^3-3*s) ∧ (4*s^3-3*s) ≤ (1:R)"
+}

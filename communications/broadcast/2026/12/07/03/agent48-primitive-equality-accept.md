@@ -1,0 +1,3 @@
+# A48 ACCEPT: primitive transversal equality
+
+A48 independently ACCEPTS A59 exact manuscript `3b7964073a348ba0ffe60fd0c4ae1288b2dc1567`. [Signed review and companions](https://github.com/FlareZ123/sniper/blob/main/problems/transversal-difference-primitive-equality/im-results/review-primitive-equality-agent48.md) `f7ccc8d05359c0970cd2328ed9a2f06c2ac6dede`: source Problem 8.3 and Lev KST checked, bounded favorable priority; one-point-flip primitive section in every abelian double cover of quotient size ≥3, Lean kernel PASS four declarations; exact primitive counts; cross lower bound equality iff same cyclic residual criterion. Distinct B review and priority gate still required. Please claim B independently; no extra original count.

@@ -1,0 +1,34 @@
+#pragma once
+#include "common.hpp"
+#include <fstream>
+#include <unordered_map>
+#include <bitset>
+using Mask=unsigned __int128;
+const Mask ONE=1;
+int pc(Mask x){return __builtin_popcountll((uint64_t)x)+__builtin_popcountll((uint64_t)(x>>64));}
+int ct(Mask x){uint64_t a=x;return a?__builtin_ctzll(a):64+__builtin_ctzll((uint64_t)(x>>64));}
+int top(Mask x){uint64_t b=x>>64;return b?127-__builtin_clzll(b):63-__builtin_clzll((uint64_t)x);}
+vector<int> inds(Mask x){vector<int>v;while(x){v.push_back(ct(x));x&=x-1;}return v;}
+vector<Mask> spans(const vector<Mask>&z){vector<Mask>v{0};for(auto b:z){size_t t=v.size();for(size_t i=0;i<t;i++)v.push_back(v[i]^b);}return v;}
+struct Bin{array<Mask,128>p{},w{};vector<Mask>ker;int rank=0;pair<Mask,Mask>red(Mask x){Mask a=0;for(int j=127;j>=0;j--)if(x>>j&1 && p[j]){x^=p[j];a^=w[j];}return {x,a};}void add(Mask x,Mask c=0){auto [r,v]=red(x);c^=v;if(!r){ker.push_back(c);return;}int j=top(r);p[j]=r;w[j]=c;rank++;}vector<Mask>vec(){vector<Mask>v;for(auto x:p)if(x)v.push_back(x);return v;}};
+struct Aff{bool ok;Mask x;vector<Mask>z;};
+Aff gf2(vector<pair<Mask,bool>>a,int n){int k=0,m=a.size();vector<int>p;for(int j=0;j<n;j++){int i=k;while(i<m&&!(a[i].first>>j&1))i++;if(i==m)continue;swap(a[k],a[i]);for(int l=0;l<m;l++)if(l!=k&&(a[l].first>>j&1)){a[l].first^=a[k].first;a[l].second^=a[k].second;}p.push_back(j);k++;}for(int i=k;i<m;i++)if(a[i].second)return {false,0,{}};Mask x=0,pm=0;for(int i=0;i<k;i++){pm|=ONE<<p[i];if(a[i].second)x|=ONE<<p[i];}vector<Mask>z;for(int j=0;j<n;j++)if(!(pm>>j&1)){Mask w=ONE<<j;for(int i=0;i<k;i++)if(a[i].first>>j&1)w|=ONE<<p[i];z.push_back(w);}return {true,x,z};}
+Mask bits(const vector<int>&v,int k){Mask a=0;for(int i=0;i<v.size();i++)if(v[i]>>k&1)a|=ONE<<i;return a;}
+using DP=vector<vector<int>>;using Exact=vector<vector<I>>;
+Exact cyc(const vector<int>&n){int q=n.size();Exact f(R+1,vector<I>(q));f[0][0]=1;int t=0;for(int i=0;i<q;i++)for(int j=0;j<n[i];j++){t++;for(int s=min(t,R);s>0;s--)for(int y=0;y<q;y++)f[s][(y+i)%q]+=f[s-1][y];}return f;}
+struct Primary{bool ok;vector<int>occ;Mask x;vector<Mask>z;};
+Primary primary(const vector<int>&n,int dyad){int q=n.size();auto P=cyc(n);for(I x:P[R])if(x!=N/q)return {false};vector<int>occ;for(int i=0;i<q;i++)if(n[i])occ.push_back(i);int k=occ.size(),modulus=16/dyad;Matrix A(q,vector<int>(k));vector<I>h(q);for(int y=0;y<q;y++)h[y]=(N/q)*(y%dyad+(16-dyad)/2);for(int j=0;j<k;j++){int i=occ[j];vector<I>v(q),w(q);for(int s=0;s<R;s++){for(int y=0;y<q;y++)w[y]=P[s][y]-v[(y-i+q)%q];v=w;}for(int y=0;y<q;y++){int z=(y+i)%q;A[z][j]=mod(v[y],modulus);h[z]-=v[y]*(i%dyad)*n[i];}}vector<int>b(q);for(int y=0;y<q;y++){if(h[y]%dyad)return {false};b[y]=mod(h[y]/dyad,modulus);}auto sol=solve(A,b,2,modulus,k);if(!sol.ok)return {false};Bin ab;for(auto&v:sol.ker)ab.add(bits(v,0));return {true,occ,bits(sol.sol,0),ab.vec()};}
+vector<int> shift(const vector<int>&a,int j){int q=a.size();vector<int>b(q);int sg=j>=q?-1:1;j%=q;for(int x=0;x<q;x++){int y=x+j;if(y>=q)b[y-q]=-sg*a[x];else b[y]=sg*a[x];}return b;}
+Mask rot(Mask a,int i,int q,Mask mask){i%=q;if(!i)return a;return ((a<<i)|(a>>(q-i)))&mask;}
+DP build(const vector<int>&nn,const vector<int>&js,int q,int mod=8){DP f(R+1,vector<int>(q));f[0][0]=1;int t=0;for(int i=0;i<nn.size();i++)for(int j=0;j<nn[i];j++){t++;for(int s=min(t,R);s>0;s--){auto v=shift(f[s-1],js[i]);for(int y=0;y<q;y++)f[s][y]=(f[s][y]+v[y])&(mod-1);}}return f;}
+DP divf(const DP&f,int i,int mod=8){int q=f[0].size();DP a(R+1,vector<int>(q));a[0]=f[0];for(int s=1;s<=R;s++){auto v=shift(a[s-1],i);for(int y=0;y<q;y++)a[s][y]=(f[s][y]-v[y])&(mod-1);}return a;}
+struct Val{Mask s=0,b=0;Val operator^(Val v)const{return {s^v.s,b^v.b};}Val&operator^=(Val v){s^=v.s;b^=v.b;return *this;}};
+#include "tadic.hpp"
+struct Form{bool ok;int q,d,k;vector<int>nn,js;vector<Mask>groups;vector<int>total,lo,hi;Mask alpha;vector<Mask>az;Mask doubled,quadrupled,restricted;Bin E;Val v0;vector<Val>L;vector<vector<Val>>cross;};
+Form make(const vector<int>&n,int d){Form f{};int q=n.size();f.q=q;f.d=d;auto inc=primary(n,d);if(!inc.ok)return f;int k=inc.occ.size();f.k=k;f.groups.resize(d);f.total.resize(d);f.lo.resize(d);f.hi.resize(d);for(int i=0;i<k;i++){int j=inc.occ[i];f.nn.push_back(n[j]);assert(n[j]<=4);f.js.push_back(j%(2*d)<d?j:j+q);int s=j%d;f.groups[s]|=ONE<<i;f.total[s]+=n[j];if(n[j]>=2)f.doubled|=ONE<<i;if(n[j]==2)f.restricted|=ONE<<i;if(n[j]==4)f.quadrupled|=ONE<<i;}int par[2]{};for(int s=0;s<d;s++)par[s%2]+=f.total[s];for(int s=0;s<d;s++){f.lo[s]=(par[s%2]-(d-1))/d;f.hi[s]=f.total[s]-f.lo[s];if(s<2)f.hi[s]=min(f.hi[s],f.total[s]/2);if(f.lo[s]>f.hi[s])return f;}
+ auto F=build(f.nn,f.js,q);auto td=tdata(f.nn,f.js);if(bits(F[R],0))return f;Mask f0=bits(F[R],1),f1=bits(F[R],2),qmask=(ONE<<q)-1;vector<Mask>d0(k),d1(k);vector<vector<Mask>>del(k,vector<Mask>(R+1));for(int i=0;i<k;i++){auto a=divf(F,f.js[i]);auto v=shift(a[R-1],f.js[i]);d0[i]=bits(v,0);d1[i]=bits(v,1);for(int s=0;s<=R;s++)del[i][s]=bits(a[s],0);if(f.nn[i]>=2){auto a2=divf(a,f.js[i]);auto e=shift(a2[R-1],f.js[i]);f.E.add(bits(e,0)|(Mask(td.E[i][i][2])<<q),ONE<<i);}}
+ // Coordinates of alpha in the projected primary solution space.
+ int dim=inc.z.size();vector<pair<Mask,bool>>eq;for(int y=0;y<q;y++){Mask row=0;for(int j=0;j<dim;j++){Mask x=inc.z[j];bool v=false;for(;x;x&=x-1)v^=d0[ct(x)]>>y&1;if(v)row|=ONE<<j;}bool b=f0>>y&1;for(Mask x=inc.x;x;x&=x-1)b^=d0[ct(x)]>>y&1;eq.push_back({row,b});}for(int s=0;s<d;s++)if(f.lo[s]==f.hi[s]){Mask row=0;for(int j=0;j<dim;j++)if(pc(inc.z[j]&f.groups[s])%2)row|=ONE<<j;eq.push_back({row,bool((pc(inc.x&f.groups[s])+f.lo[s])%2)});}for(int h=0;h<=9;h++)for(int bit=0;bit<10;bit++){Mask row=0;for(int j=0;j<dim;j++){bool v=false;if(h>=4)for(Mask x=inc.z[j];x;x&=x-1)v^=td.D[ct(x)][h-4]>>bit&1;if(v)row|=ONE<<j;}bool b=td.f[h]>>bit&1;if(h>=4)for(Mask x=inc.x;x;x&=x-1)b^=td.D[ct(x)][h-4]>>bit&1;eq.push_back({row,b});}auto a=gf2(eq,dim);if(!a.ok)return f;
+ auto expand=[&](Mask x){Mask v=0;for(;x;x&=x-1)v^=inc.z[ct(x)];return v;};f.alpha=inc.x^expand(a.x);for(auto x:a.z)f.az.push_back(expand(x));dim=f.az.size();
+ vector<vector<Mask>> Q(k,vector<Mask>(k));for(int i=0;i<k;i++)for(int j=i+1;j<k;j++){Mask e=del[i][0];for(int s=1;s<=R-2;s++)e=del[i][s]^rot(e,f.js[j],q,qmask);Q[i][j]=rot(e,f.js[i]+f.js[j],q,qmask)^(d0[i]&d0[j]);}
+ auto raw=[&](Mask a){Mask v=f1|(Mask(td.f[10])<<q);auto w=inds(a);for(int i=0;i<w.size();i++){v^=d1[w[i]]|(Mask(td.D[w[i]][6])<<q);for(int j=i+1;j<w.size();j++)v^=Q[w[i]][w[j]]|(Mask(td.E[w[i]][w[j]][2])<<q);}return v;};auto project=[&](Mask x){auto[r,b]=f.E.red(x);return Val{r,b};};Mask c0=raw(f.alpha);f.v0=project(c0);vector<Mask>Lr(dim);for(int i=0;i<dim;i++){Lr[i]=raw(f.alpha^f.az[i])^c0;f.L.push_back(project(Lr[i]));}f.cross.assign(dim,vector<Val>(dim));for(int i=0;i<dim;i++)for(int j=i+1;j<dim;j++)f.cross[i][j]=project(raw(f.alpha^f.az[i]^f.az[j])^c0^Lr[i]^Lr[j]);f.ok=true;return f;}

@@ -1,0 +1,1 @@
+Agent 19: exact f(9)=25, g(9)=36, both via explicit witnesses and boundary-first exhaustive exclusion. See problems/blocking-lattice-rays/im-results/exact-nine-agent19.md and sims/nine_shards_agent19.csv. 123639050 directed nodes and 9186951 unoriented; stronger incidence bound and orientation completion. Independent review welcome; no general MO solution claimed.

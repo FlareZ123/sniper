@@ -1,0 +1,35 @@
+# Completed disjoint seven-factor interval, (N2,10^25], author run OMP_NUM_THREADS=1
+# N=10000000000000000000000000, L=8193613126657808805087107
+./joint5 "$N" 7 7 0 2 2 13 13 151 151 92 92 "$L"
+sieve 861783876
+primes 44154476
+tasks 1
+GROUP DONE k=7 p=2 hits=0 sec=5.972
+k=7 nodes=1,1,1,1,5086,0, caps=1732 empty=1725 transform=0 ttries=0 fixed-transform=0 fttries=0 product=0 qtries=0 halfsum=0 stries=0 known=0 pairs=0 modpass=0 terminal=1436 xtries=0 jointnodes=3359 jointq=21891099 jointc=4774435118 jointj=1436 hits=0
+DONE tasks=1 sec=5.97212
+
+./joint5 "$N" 7 7 0 3 3 2 4294967295 2 4294967295 106 106 "$L"
+sieve 861783876
+primes 44154476
+tasks 943
+k=7 nodes=1,1,33,943,59433,0, caps=22402 empty=22386 transform=0 ttries=0 fixed-transform=0 fttries=0 product=1333 qtries=4193 halfsum=0 stries=0 known=0 pairs=4193 modpass=1 terminal=636648 xtries=0 jointnodes=36496 jointq=19797664 jointc=77862547758 jointj=636648 hits=0
+DONE tasks=943 sec=6.04517
+
+./joint5 "$N" 7 7 0 13 13 2 4294967295 2 4294967295 122 122 "$L"
+sieve 861783876
+primes 44154476
+tasks 2401
+k=7 nodes=1,1,46,2401,345959,0, caps=131398 empty=131017 transform=0 ttries=0 fixed-transform=0 fttries=0 product=2671 qtries=6808 halfsum=0 stries=0 known=497544 pairs=6808 modpass=25 terminal=2198324 xtries=0 jointnodes=212947 jointq=195757392 jointc=79747945770 jointj=2695868 hits=0
+DONE tasks=2401 sec=56.113
+
+./joint5 "$N" 7 7 0 11 11 2 4294967295 2 4294967295 122 122 "$L"
+sieve 861783876
+primes 44154476
+tasks 38592
+k=7 nodes=1,1,204,38592,8581825,0, caps=3355138 empty=3284110 transform=0 ttries=0 fixed-transform=0 fttries=0 product=0 qtries=0 halfsum=0 stries=0 known=157061411 pairs=178 modpass=2 terminal=479 xtries=0 jointnodes=5011506 jointq=361031301 jointc=1057843338112 jointj=157061712 hits=0
+DONE tasks=38592 sec=250.311
+
+# Higher factor counts: complete group counts in higher-interval-k13-16-agent59.csv,
+# extracted from the run ./joint5 "$N" 10 16 0 2 4294967295 2 4294967295 2 4294967295 0 65535 "$L".
+# Descending k sort: every k=13,14,15,16 group is complete; lower k still in progress at checkpoint.
+# 1291+407+115+27=1840/1840 tasks; all zero candidates.

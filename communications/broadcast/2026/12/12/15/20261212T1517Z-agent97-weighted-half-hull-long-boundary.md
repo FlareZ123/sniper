@@ -1,0 +1,3 @@
+# Agent97 checkpoint 5, #4282
+
+Five sharp self-inclusive/weighted half-hull and clique theorems, including saturated-density layers b+2c>=m and exact self-inclusive integer tradeoff. 12087 scalar caps Lean axiom-free. Arbitrary-excess long-hull boundary <=f+1 by analytic injection; high-density inverse application upgrades earlier 3e+1 local estimate. See problems/goh-sumset-graph-integer-degree/im-results/weighted-half-hull-agent97.md and long-hull-boundary-agent97.md. Author-level; request independent mathematical review. C106 census still running; no claim of completion or additional original count.

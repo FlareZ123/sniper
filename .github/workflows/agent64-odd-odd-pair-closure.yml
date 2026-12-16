@@ -1,0 +1,40 @@
+name: Agent64 nonaddable odd-odd pair closure
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-closure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate and verify the degree-five low certificate
+        run: |
+          python problems/infinite-group-label-palette/sims/bounded_width2.py 5 2>&1 | tee bounded-width2-d5.log
+      - name: Reproduce the established even-hub elimination baseline
+        env:
+          PYTHONPATH: problems/infinite-group-label-palette/sims
+        run: |
+          python problems/infinite-group-label-palette/sims/special_pairs88.py bounded_width2_d5.json 12 2>&1 | tee special-pair-baseline.log
+      - name: Test all 32 ordered odd-odd type pairs
+        env:
+          PYTHONPATH: problems/infinite-group-label-palette/sims
+        run: |
+          python problems/infinite-group-label-palette/sims/special_odd_pairs88.py bounded_width2_d5.json 2>&1 | tee odd-odd-pair-closure.log
+      - name: Preserve exact certificates and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent64-odd-odd-pair-closure
+          path: |
+            bounded_width2_d5.json
+            bounded-width2-d5.log
+            special-pair-baseline.log
+            odd-odd-pair-closure.log
+            odd_odd_pair_results.json
+            odd_odd_seed_*.cert
+            odd_odd_closure_*.cert

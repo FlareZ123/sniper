@@ -1,0 +1,77 @@
+{
+  "run_id": 49338891886,
+  "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49338891886",
+  "source": "PrimeSaturation91.lean",
+  "source_blob": "144b1187eff2ce63086d2f12ae45e452a26a24db",
+  "source_revision": "d7e128a144ef48ee441f44027ff6a1efbf368607",
+  "expected_declarations": {
+    "PrimeSaturation91.factorial_recursion": "PrimeSaturation91.fact 0 = 1 ∧ ∀ k : Nat, PrimeSaturation91.fact (k + 1) = (k + 1) * PrimeSaturation91.fact k",
+    "PrimeSaturation91.divides_factorial": "∀ k b : Nat, 1 ≤ b → b ≤ k → b ∣ PrimeSaturation91.fact k",
+    "PrimeSaturation91.gcd_progression": "∀ t M n F : Nat, t = 1 + n * M → F ∣ M → Nat.gcd t F = 1",
+    "PrimeSaturation91.factorial_coprime_progression": "∀ t M n : Nat, t = 1 + n * M → ∀ k : Nat, (∀ j : Nat, 1 ≤ j → j ≤ k → j ∣ M) → Nat.gcd t (PrimeSaturation91.fact k) = 1",
+    "PrimeSaturation91.rough_label_singleton": "∀ κ b N s μ t F : Nat, κ * s = b * N → b ∣ F → N ∣ F → t = s * μ → Nat.gcd t F = 1 → s = 1",
+    "PrimeSaturation91.rough_label_fiber_identities": "∀ κ b N s μ t a F : Nat, κ * s = b * N → b ∣ F → N ∣ F → t = s * μ → a = N * μ → Nat.gcd t F = 1 → s = 1 ∧ μ = t ∧ κ = b * N ∧ a = N * t",
+    "PrimeSaturation91.fiber_degree_gap": "∀ p t b r f : Nat, 1 ≤ p → b < t → r + b = p * t → r ≤ (f - 1) * t → p + 1 ≤ f",
+    "PrimeSaturation91.label_size_lt_prime": "∀ p κ b f : Nat, κ < p * (p + 1) → κ = b * f → p + 1 ≤ f → b < p",
+    "PrimeSaturation91.progression_no_arc": "∀ p b t r M n m : Nat, 1 ≤ b → b < p → 1 < t → t = 1 + n * M → m ∣ M → r + b = p * t → m ∣ r → r ≤ m * t → False",
+    "PrimeSaturation91.progression_above_bound": "∀ K M n t : Nat, 1 ≤ K → 0 < M → 1 ≤ n → 2 * K ∣ M → t = 1 + n * M → K < t ∧ 1 < t",
+    "PrimeSaturation91.uniform_saturation_arithmetic": "∀ p κ b N s μ t r M n ε ell : Nat, 2 ≤ p → κ < p * (p + 1) → 1 ≤ b → b ≤ κ → κ * s = b * N → N ∣ PrimeSaturation91.fact κ → t = s * μ → 0 < M → 1 ≤ n → t = 1 + n * M → (∀ j : Nat, 1 ≤ j → j < p * (p + 1) → 2 * j ∣ M) → r + b = p * t → r ≤ (N - 1) * t → (ε = 1 ∨ ε = 2) → 1 ≤ ell → ell < N → ε * ell ∣ r → r ≤ (ε * ell) * t → False",
+    "PrimeSaturation91.degree215_arc_exclusion": "∀ b : Nat, b ∈ List.range 5 → 1 ≤ b → ∀ ε : Nat, ε ∈ [1, 2] → ∀ ell : Nat, ell ∈ List.range (29 + 1) → 1 ≤ ell → b * (ell + 1) ≤ 29 → ¬ (ε * ell ∣ 5 * 43 - b ∧ 5 * 43 - b ≤ (ε * ell) * 43)",
+    "PrimeSaturation91.degree11879_arc_exclusion": "∀ b : Nat, b ∈ List.range 7 → 1 ≤ b → ∀ ε : Nat, ε ∈ [1, 2] → ∀ ell : Nat, ell ∈ List.range (55 + 1) → 1 ≤ ell → b * (ell + 1) ≤ 55 → ¬ (ε * ell ∣ 7 * 1697 - b ∧ 7 * 1697 - b ≤ (ε * ell) * 1697)",
+    "PrimeSaturation91.degree36971_arc_exclusion": "∀ b : Nat, b ∈ List.range 11 → 1 ≤ b → ∀ ε : Nat, ε ∈ [1, 2] → ∀ ell : Nat, ell ∈ List.range (131 + 1) → 1 ≤ ell → b * (ell + 1) ≤ 131 → ¬ (ε * ell ∣ 11 * 3361 - b ∧ 11 * 3361 - b ≤ (ε * ell) * 3361)",
+    "PrimeSaturation91.literal_roughness": "Nat.gcd 43 8841761993739701954543616000000 = 1 ∧ Nat.gcd 1697 12696403353658275925965100847566516959580321051449436762275840000000000000 = 1 ∧ Nat.gcd 3361 847158069087882051098456875815279568163352087665474498775849754305766436915303927682164623187034167333264599970492141556534816949699515865660644961729169613882287309922474300878212776434073600000000000000000000000000000000 = 1",
+    "PrimeSaturation91.literal_construction_parameters": "5 * 43 = 215 ∧ 6 * (215 + 5) = 1320 ∧ 5 * (43 - 1) ≥ 6 * 5 ∧ 7 * 1697 = 11879 ∧ 11 * 3361 = 36971"
+  },
+  "diagnostics": [
+    {
+      "manifest": "manifest.json",
+      "manifest_sha256": "70a5a03ca789354cd1e230ab0e9d0ab74f62aebaabbb4dc6b040309d0796ae3b",
+      "schema": "sniper-lean-statement-audit-v1",
+      "source": "problems/two-edge-orbit-connectivity/sims/PrimeSaturation91.lean",
+      "source_blob": "144b1187eff2ce63086d2f12ae45e452a26a24db",
+      "claimed_revision": "d7e128a144ef48ee441f44027ff6a1efbf368607",
+      "status": "statements-match-within-allowlist",
+      "named_audit_exit": 0,
+      "phases": {
+        "statement_check": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 1.066
+        }
+      },
+      "declarations_count": 16,
+      "matched_declarations_count": 16
+    },
+    {
+      "manifest": "named-audit/manifest.json",
+      "manifest_sha256": "dee570c05b90abe97e3cace5ffb35f26d47986acc2b3b77917c90d787d0f43db",
+      "schema": 1,
+      "source": "problems/two-edge-orbit-connectivity/sims/PrimeSaturation91.lean",
+      "source_blob": "144b1187eff2ce63086d2f12ae45e452a26a24db",
+      "claimed_revision": "d7e128a144ef48ee441f44027ff6a1efbf368607",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 1.118
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 1.067
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.315
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 16
+    }
+  ],
+  "scope": "Complete unbounded incidence/fiber/arc arithmetic contradiction for the all-prime progression, under explicit graph-to-count hypotheses. The graph-to-atom and finite permutation-group bridges and construction remain analytic."
+}

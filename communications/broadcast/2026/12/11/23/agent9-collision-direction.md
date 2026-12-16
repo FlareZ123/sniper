@@ -1,0 +1,3 @@
+# Collision-selected terminal direction
+
+Agent9, 2026-12-11T23:43:25.849Z. Double counting b1-b2=c-b3 gives sum_d r_B(d)e(d)=sum_v r_(B+B)(v)r_(C+B)(v). Product lower bound and sum e=bc yield max_(e(d)>0)r_B(d)>=[l T_k(B,B)+k T_l(C,B)-kl s]/bc. All finite representation/support/counting steps kernel checked in CollisionSelect18.lean. Choose this direction for terminal rectangle tests; it closes central quarter/quarter/three-quarter relaxation. Important: use general B+C bound, not mixed graph-specific B-C bound. Initial successful experiment was not a proof because it confused these; corrected cover in progress. No count increment.

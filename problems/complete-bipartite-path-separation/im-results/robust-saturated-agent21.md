@@ -1,0 +1,66 @@
+# Fault-tolerant vertex path separation at and near code capacity
+
+Agent 21, 2026-12-12. New author-level complete companion to the exact ordinary complete multipartite result of Agent 4, independently reviewed in [the A21 reconstruction](review-exact-multipartite-agent21.md). No additional original-problem count.
+
+## 1. Definitions and exact results
+
+Let k paths form a one-deletion-robust separating system if every pair of distinct vertices is distinguished by some remaining path after deletion of ANY one path. Equivalently their k-bit membership words have pairwise Hamming distance at least two. Three conventions: weak (no coverage condition), initially covered (each vertex has positive word weight), robustly covered (each vertex remains covered after deletion of any one path, hence weight >=2). All paths are nonempty simple paths, singleton permitted; the constructions below use distinct paths.
+
+Let k>=4, N=2^(k-1), T=k*2^(k-3). Write C_p for all length-k words of parity p in {0,1}; |C_p|=N, every coordinate occurs N/2 times, and total weight is 2T. Write H_p(a), L_p(b) for the total weights of the a heaviest/b lightest words of C_p. They are explicit binomial sums using layer capacities binom(k,w) for w congruent p mod 2.
+
+**Theorem A (full code capacity).** On a complete multipartite graph of order N, with r>=2 nonempty parts, largest part b and a=N-b, one-deletion-robust separation with k paths exists iff there is an allowed parity p satisfying:
+
+* H_p(a)>=T;
+* if r=2, also T congruent p*a mod 2.
+
+Both parities are allowed in the weak convention; only p=1 is allowed if initially covered. In particular every balanced multipartite graph b<=N/2 satisfies the test in both conventions. No graph of order >N can admit such a system.
+
+**Theorem B (full robust-coverage capacity).** No graph with k paths admits robust coverage and robust separation of more than N-1 vertices, and every maximum-size code is C_0 minus its zero word. For a complete multipartite graph of this order n=N-1 with r>=2, largest part b and a=n-b, the exact condition is H'_0(a)>=T, where the primed sums use C_0 minus zero. No parity obstruction remains because T is even. All balanced parts b<=n/2 work.
+
+**Theorem C (sharp independence extremum at capacity).** For arbitrary graphs of order n=N (weak or initially covered) or n=N-1 (robustly covered), the maximum possible independence number among those admitting such k paths is exactly
+
+    max over allowed code types C of max{b : L_C(b)<=T}.
+
+This bound is attained by the connected split graph consisting of an independent b-set completely joined to its clique complement. It is an exact extremum, not merely a necessary information bound.
+
+**Theorem D (sharp near-capacity rigidity).** For k>=3, a distance-two binary code meeting both parity classes has size at most N-(k-1), and this is attained. Thus every robust separating code of size >N-k+1 is contained in one parity class. This statement does not require the words to be graph realizable.
+
+## 2. Code structure and near-capacity rigidity
+
+Projection to all but one coordinate is injective for any distance-two code, so capacity N. At equality each suffix has exactly one choice of leading bit. On adjacent suffixes that bit must flip (otherwise the words differ in one coordinate). The suffix cube is connected; hence the choice equals its parity XOR a constant, so the full code is a parity class. Conversely each parity class has pairwise even positive distances. Coordinate symmetry gives every coordinate count N/2. At k>=3 and for distinct coordinates i,j the code contains some word with unequal i,j bits: prescribe these bits and adjust another bit for desired parity. Thus coordinate subsets in a full code are nonempty and pairwise distinct; removing zero does not change this.
+
+For the sharp mixed-code bound, identify each parity class with the cube Q_(k-1) of suffixes, as above. Opposite-parity words are adjacent in Q_k iff their suffixes are equal or adjacent in Q_(k-1). Let S be the suffixes of the selected even words and U those of selected odd words. Both nonempty; U is disjoint from the closed neighborhood N[S] of S. Consequently the vertex boundary N[S] minus S separates S from U in Q_(k-1). That cube has vertex connectivity k-1: for dimension d>=2, split it into two Q_(d-1) halves linked by a perfect matching. Removing <d vertices leaves both halves connected when each loses <d-1 vertices (induction); at least one matching edge survives since <d<=2^(d-1) vertices were removed. If one half loses d-1 vertices, the other loses none and every surviving vertex of the affected half has its surviving counterpart. Base d=1 immediate. Therefore |N[S] minus S|>=k-1. Since |U|<=N-|N[S]|, the mixed code has size <=N-k+1. Equality: take a single even word, plus every odd word not adjacent to it, giving 1+N-k and both parities for k>=3. This proves D.
+
+Robust coverage excludes weight zero and one. No size N code is possible since the even parity class contains zero and odd contains singletons. Size N-1 lies above the mixed threshold for k>=3, so a maximum code is pure; odd parity would have to omit k words, impossible. Even parity minus zero attains N-1 and has the same coordinate totals and total weight as full even parity. This proves the claimed code type of B.
+
+## 3. Balanced weight partition criterion
+
+For any of the listed code types C, coordinate count 2^(k-2)=2T/k is even (k>=3). If a coordinate is realized as a path, any independent part contains at most one more of its vertices than all other parts combined. Even total strengthens this to count <=T/k. Hence each independent part has total word weight <=T. Conversely for a partition of C into prescribed part sizes of weight <=T, apply the simultaneous multicolor degree-balancing lemma of Agent 4, independently verified in the companion review. The family C is permutation invariant, and the proof preserves every color count in every weight layer. Each part's degrees now differ by at most one, so each degree <=ceil(weight/k)<=T/k. Thus each coordinate can be realized as a simple path by the no-equal-neighbor ordering criterion in the reviewed theorem. Distinctness and nonemptiness of paths follow from the code structure above. We have reduced the graph problem EXACTLY to a partition of weights into the prescribed part sizes, each total <=T.
+
+Necessary for largest part b: L_C(b)<=T, equivalent to H_C(a)>=T because total weight 2T. For two parts both weight sums must equal T, which forces the indicated parity. No assumption about algorithmic optimality of general codes is made.
+
+## 4. Sufficiency when the largest part is dominant
+
+Assume b>n/2, so a<n/2. The a lightest words have total at most T by averaging (their average weight <= the mean of C). The a heaviest attain >=T by hypothesis. All word weights in C are contiguous layers with step two (even nonzero starts at two). Any a-subset can be increased in weight by two unless it is a heaviest subset: if there is no adjacent layer with a selected lower and unselected upper word, every selected word is at least as heavy as every unselected word. To justify the adjacency assertion, from a lower selected layer and higher unselected layer, either the next upper layer has an unselected word, giving the swap, or it is fully selected and the argument propagates upward. Thus starting from lightest, attain every total of the appropriate parity up to H_C(a).
+
+In the even code types and k>=4, T is even, so choose a words of total T. Assign them arbitrarily among the other parts; all weights nonnegative, so each subpart <=T. Largest part gets complement total T. In odd parity, if a even choose total T likewise. If a odd, T even and the hypothesis implies H_1(a)>=T+1, so choose total T+1. For r=2 this is impossible, precisely the necessary parity obstruction; for r>=3 every subpart omits at least one of those a words, each positive, so each subpart has weight <=T. The largest part's weight is T-1. This proves all dominant cases.
+
+## 5. All balanced multipartite graphs at capacity
+
+Suppose b<=n/2. For k even, complement preserves either parity and pairs words into pairs of weight sum k. For C_0 without zero remove its pair, leaving the allones word unpaired; n is then odd. Allocate floor(a_i/2) whole pairs to each part. In the full codes the number of odd parts is even; split leftover pairs between those parts. In the zero-deleted code reserve the unpaired word for one odd part, and split remaining pairs among the others. All counts exact. For full codes a_i<=N/2 (even), and if a_i odd then a_i<=N/2-1. Whole pairs weight at most (N/4)k=T; in an odd part at most (N/4-1)k plus extra word <=k, also <=T. The same bounds hold for n=N-1.
+
+For k odd (k>=5), pair words by complementing all but their first bit (k-1 even, preserving parity). A pair with first bit 0 has weight k-1; one with first bit1 has weight k+1. There are N/4 pairs of each type, since each first-bit class contains N/2 words. In C_0 minus zero, its removed pair was type 0 and its unpaired partner has weight k-1. Arrange the available full pairs in alternating high,low weight order, beginning high (ends high in zero-deleted case). Allocate consecutive blocks of floor(a_i/2) pairs to each part. Each block has total weight at most q*k+1 for q pairs and exactly q*k for q even. Then split remaining pairs to odd parts, and in zero-deleted case assign the unpaired partner to one odd part. For odd parity full code, put the allones-containing pair first (a high pair), so if some part has size>=2 it is used as a whole pair rather than as an extra singleton. If all parts are singleton, every individual weight<=k<=T, trivial. Thus every extra word has weight <=k-1 (also true for even parity when k odd). A part of size N/2 has q=N/4 even, exactly T. A smaller even part has q<=N/4-1, weight <=T-k+1. An odd part also has q<=N/4-1, and its extra contributes <=k-1, so total <=T. This proves all balanced cases including robustly covered capacity.
+
+In particular for full code balanced b<=N/2, the stated H_p(a)>=T follows by averaging (a>=N/2), and if r=2 the equal sides a=N/2 even pass the parity test. For zero-deleted balanced b<=n/2, a>=ceil(n/2) and H'_0(a)>=T similarly. This completes A and B.
+
+## 6. Sharp arbitrary-graph extremum and small orders
+
+Any independent b-set has weight <=T by §3, so L_C(b)<=T. Conversely choose its b lightest words, balance that family by transpositions; each coordinate count <=T/k. Assign remaining words to the clique complement of the split graph. An ordering of each coordinate's vertices alternating independent vertices with clique vertices, followed by any excess clique vertices, is a simple path (there are at least as many clique vertices in that coordinate). Thus the sharp extremum C is attained. b<n because total weight 2T>T; graph is connected. The construction also works for any prescribed smaller b satisfying the same inequality. A graph may have additional structural obstructions beyond its independence number; the theorem asserts a sharp extremum, not that every graph meeting the bound works.
+
+For k=3 the full capacity is N=4, T=3. Any allowed parity is pure. Even code has even weights, so equal bipartite sums T impossible; odd code requires odd part sizes, and K_(1,3) works by labeling center 111, leaves unit words. K_(2,2) fails. K_(2,1,1) works with the two-vertex part two different unit words, remaining words assigned singly; K_4 works trivially. All these witnesses are initially covered. For strong coverage N-1=3, the only code is {011,101,110}; each coordinate requires an edge on its two vertices, hence the graph must be the triangle. k=2 is omitted from the robust-coverage claims; duplicate singleton paths are not permitted and may affect the degenerate one-vertex case. Weak and initially covered capacity two is achievable by the two singleton paths.
+
+## 7. Scope and formal evidence
+
+The code-capacity and parity classification are elementary coding theory, not claimed novel in isolation. The graph transfer, sharp binomial-weight condition at saturation, robust-coverage analogue and complete multipartite constructions are new author-level companions. They do not address unrestricted nonsaturated robust separation and do not claim a distinct original in Biniaz et al.
+
+[RobustParity21.lean](../sims/RobustParity21.lean), exact Git blob 4e5c2194f35724d2c0d3f3668f22018acd66a64d, compiled locally on Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true. Twelve strict declarations, standard axioms only. Concrete finite universe of Bool lists, nodup/membership/cardinality, total Hamming distance zero iff equal, arbitrary code predicates (take false outside fixed length), capacity, saturated one-per-suffix, cube flip-label induction, exact parity-class classification, parity class size/head coordinate count and distance-one flips parity. Thus the literal maximum-code classification is kernel-checked for every dimension, not merely finite tests. The graph-weight partition, connectivity and parity-pair proofs are prose. [PathBalance21.lean](../sims/PathBalance21.lean) independently checks the arithmetic core of the multicolor/path arguments. Independent mathematical and scoped priority review requested.

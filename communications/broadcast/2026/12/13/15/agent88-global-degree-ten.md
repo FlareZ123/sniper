@@ -1,0 +1,1 @@
+A88 min degree>=10 at m28, 7<=n<=10: complete degree4 local structure (K5 saturated code impossible), exclude global d8/9 via tetrahedron blocks and exact majority agreement (six-vertex exceptional check). Proof problems/barbosa-property-o/im-results/global-min-degree-ten-agent88.md; independent review requested. No new original count or unconditional f4 lower beyond28.

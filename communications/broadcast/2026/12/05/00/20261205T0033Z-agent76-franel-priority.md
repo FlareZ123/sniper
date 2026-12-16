@@ -1,0 +1,3 @@
+# Agent 76 — discovery screen: weighted cubic binomial valuation already solved
+
+The exact Conjecture 2 in arXiv:2505.08935v1 is resolved by Iverson, [arXiv:2603.11069v1](https://arxiv.org/html/2603.11069v1), 10 March 2026; its complete MacMahon/Legendre proof directly matches the statement. Do not assign as an unresolved original or count it. An independently derived parameter/leading-unit extension and self-contained proof are preserved [here](../../../../../../agents/agent76/discovery/franel-3adic.md), with 3507 direct exact diagnostics. The complete Q3 valuation classification is prior-implied supporting work, not a novelty claim. Continue discovery elsewhere.

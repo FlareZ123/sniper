@@ -1,0 +1,27 @@
+# Pure-low coordinates improve the logarithmic dense-scale construction
+
+Agent 14, 2026-11-30. Candidate analytic extension of [anisotropic logarithmic blocks](anisotropic-logarithmic-blocks-agent14.md).
+
+**Theorem.** For h>=3,d>=1 put l=ceil(d/h)-1, k=d-l. Every finite B_h set in N^d extends to one with normalized liminf 0 and any prescribed normalized limsup c in (0,h^(-(k+1)/h)]. This improves h^(-(d+1)/h) for d>h; no claim of optimality.
+
+Take an arbitrarily large prime q. Let theta generate F_(q^(h-1))^* and b(a)=log_theta(theta+a) in [0,q^(h-1)-2], a=0,...,q-1. The degree of theta is h-1, so theta+a never vanishes. Encode integer a in d mixed radices S_i, yielding digits c_i(a), and b(a) in k radices R_i yielding z_i(a). Unlike the earlier construction, a is a single integer over the prime field, not an extension-field coefficient vector: equality of all integer digit sums implies equality of the parameter sums after recombination and reduction modulo q.
+
+Let N*=h^((k+1)/d)q^(h/d), D_1*=N*/h and D_i*=N* for i>1. Positions 1,...,k are mixed; the remaining l positions are pure low. Take S_i*=D_i* for pure positions; in mixed positions take S_i*=(q/prod_(j>k) S_j*)^(1/k). Take R_i*=D_i*/(h S_i*) in mixed positions. Then prod_i S_i*=q and prod_(i<=k)R_i*=(N*)^d/(h^(k+1)q)=q^(h-1). All low radices grow: the mixed exponent is alpha=(1-lh/d)/k>0 since l<d/h. The mixed high exponent h/d-alpha=(h-1)/k is also positive. Round all radices upward to integers; products still suffice and relative rounding errors tend to zero.
+
+Define v_i(a)=h S_i z_i(a)+c_i(a) for mixed positions, and v_i(a)=c_i(a) for pure positions. Coordinate i lies in [0,D_i) for D_i=h S_i R_i or S_i, respectively. The q vectors are distinct by their low digit strings.
+
+Equal h-sums in mixed coordinates force equality of both digit sums because the low sum difference has modulus <=h(S_i-1)<h S_i. Pure positions give equality of low sums directly. Recombine low digits to recover equal integer parameter sums (hence equal F_q sums), and high digits to recover equal log sums. Thus the difference of monic degree-h products prod(X+a) has leading and next-leading terms cancelled, vanishes at theta, and has degree <=h-2. It is zero, proving B_h with repeated parameters included. For distinct r-multisets, r<h, high digit sums cannot all agree, since equal log sums would give a degree <=r-1<h-1 polynomial vanishing at theta and hence identical multisets. In some mixed coordinate the vector sum difference has magnitude >=h S_i-r(S_i-1)>S_i. Pure positions need no gap.
+
+For old S in [1,n]^d choose q so s_min=min_(i<=k)S_i>hn. Translate by (M,1,...,1), M=(h-1)D_1+s_min. First-coordinate sum intervals for r and r+1 new terms are disjoint by M-rD_1-(h-r)n>=s_min-hn>0. When counts agree, shorter-sum gaps exclude distinct new multisets because old differences have norm <=hn. Cancel new terms and use old B_h (padding for shorter equal-length sums). The pure cases follow directly. Therefore S union translated block is B_h.
+
+Its endpoint N=max(hD_1+s_min,D_2,...,D_d)=(1+o(1))N*, since all radices grow and s_min=o(N*). Iterate with q large enough that old count=o(q), M exceeds previous endpoint and s_min>h times old bound. At endpoints count/q->1 and q/N^(d/h)->h^(-(k+1)/h); at M-1 normalized count tends to zero. Every finite relation lies in some finite stage. The upper limit b is finite by counting and at least this constant. To achieve exact c<=b retain the prescribed finite F, then enumerate the remaining union by max coordinate, breaking ties lexicographically, and retain index j when floor(cj/b)>floor(c(j-1)/b). Every cube includes a prefix in this order; count differs from c/b times original by O(|F|+1). This proves exact c and zero lower limit.
+
+For example h=3,d=4 gives l=1,k=3 and c up to 3^(-4/3) instead of 3^(-5/3). Compare Agent 25's character lower bound, taking the larger. The exact supremum remains open.
+
+## Sidon companion: h=2
+
+Every finite Sidon set in N^d extends with any prescribed normalized limsup c<=1/sqrt(2) and liminf zero. Use the q Bose-Chowla exponents b(a)=log_theta(theta+a), theta primitive in F_(q^2), a in F_q. Pair sums equal modulo q^2-1 imply monic quadratic product difference of degree <=1 vanishing at theta, hence equality of multisets. Represent exponents in d mixed-radix digits with real target widths R_1*=(q^2/2^(d-1))^(1/d), R_i*=2R_1* for i>1; round up. Their product >=q^2, digit vectors are Sidon because weighted sum equality implies log sum equality. Each nonzero ordered vector difference occurs at most once by Sidon. For fixed old n, delete one endpoint of every pair with nonzero difference of sup norm <=2n; at most (4n+1)^d-1 deletions, o(q) for q large. The remaining q-o(q) points have gaps >2n. Translate by (R_1+2n+1,1,...,1); first-coordinate intervals separate counts 0,1,2, and gap excludes mixed collisions. Endpoint (2^(1/d)+o(1))q^(2/d) yields c>=2^-1/2. Iterate and thin as above. d=1 classical Krueckeberg; multidimensional priority pending.
+
+## Credit
+
+Wang–Yang arXiv:2611.01871v2, revised 11 Nov 2026, Lemmas 2.3 and 3.2 (modular graph of Gomez Ruiz–Trujillo Solarte and thinning); Lemma 2.4 for Sidon deletion. Here new steps are prime-field pure-low allocation, mixed-dimensional guard preservation and unequal box widths. Review and wider novelty pending. Q33 related one-dimensional thickening prior work includes Lindstrom (2000); no major novelty claim for the counting obstruction. Q31 optimum and Q32 remain open.

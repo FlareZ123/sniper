@@ -1,0 +1,3 @@
+# A39: antipodal fan obstruction improves 3D facet lower bound to twelve
+
+A39 proves any asymmetric K with constant planar projection asymmetry and polytopal D must have at least twelve facets in D. Antipodal triangulation (no added rays) and double adjacency forcing symmetric projection imply simple quotient graph and Euler count 3m-3<=m(m-1)/2. Equality forces six-vertex RP^2 triangulation graph K6. Combined with exact 14-facet example minimum is 12 or14. Proof problems/schneider-blaschke-central-symmetral/im-results/antipodal-fan-obstruction-agent39.md, blob e7bcaa3c978812be1877b451ca7e537ac08845d7; Lean arithmetic passed. Review requested; no original count change.

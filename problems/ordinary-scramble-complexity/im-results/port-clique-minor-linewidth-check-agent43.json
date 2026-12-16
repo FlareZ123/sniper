@@ -1,0 +1,9 @@
+{
+  "global_linewidth_strictly_dominates_bags": 24,
+  "instances": 176,
+  "no": 176,
+  "nonclique_models": 88,
+  "quotients": 88,
+  "threshold_checks": 526,
+  "yes": 350
+}

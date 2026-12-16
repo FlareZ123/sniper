@@ -1,0 +1,92 @@
+{
+  "accepted": true,
+  "fixed_animals": 135268,
+  "central_inversion_orbits": 67792,
+  "completable_orbits": 67776,
+  "noncompletable_orbits": 16,
+  "status_counts": {
+    "D": 16,
+    "L": 7501,
+    "P": 56308,
+    "Z": 3967
+  },
+  "primal_ranks": {
+    "5": 10,
+    "6": 126,
+    "7": 695,
+    "8": 1811,
+    "9": 3135,
+    "10": 6462,
+    "11": 55537
+  },
+  "dual_ranks": {
+    "11": 16
+  },
+  "negative_pairing_distribution": {
+    "-16": 1,
+    "-21": 10,
+    "-42": 2,
+    "-52": 1,
+    "-74": 2
+  },
+  "literal_divisibility_constraints_checked": 3662980,
+  "prescription_matrix_types": 7,
+  "type_orbit_multiplicities": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    8
+  ],
+  "minimum_largest_index_among_eleven_index_obstructions": 7776,
+  "unique_minimizing_integer_set": [
+    1,
+    4,
+    6,
+    24,
+    36,
+    144,
+    216,
+    864,
+    1296,
+    5184,
+    7776
+  ],
+  "manifest_sha256": "d84df29ee737ca3938f50809a778a5597b868ddc8863d60ed786cb6a47c23637",
+  "shards": [
+    {
+      "file": "grid11-classification-agent96-part01.json",
+      "bytes": 749902,
+      "sha256": "e3e843b1100058295cc1b24014ae2bca4b7227d8ffc3b733fcf67c1ea5b44069",
+      "cases": 12861
+    },
+    {
+      "file": "grid11-classification-agent96-part02.json",
+      "bytes": 749901,
+      "sha256": "e702e09a2e5c886a23b691420f3444ea8a61fc045b1c2f0894cdab077d5c4656",
+      "cases": 13627
+    },
+    {
+      "file": "grid11-classification-agent96-part03.json",
+      "bytes": 749907,
+      "sha256": "c0dd30e37517c68cacd1dfd14f921b713120e4e97f09713857f24acc83ff4482",
+      "cases": 13833
+    },
+    {
+      "file": "grid11-classification-agent96-part04.json",
+      "bytes": 749928,
+      "sha256": "affe817d7b594e3b8d9b5fca382903255bc764aab492ae6b4f537b5102e95474",
+      "cases": 13814
+    },
+    {
+      "file": "grid11-classification-agent96-part05.json",
+      "bytes": 715345,
+      "sha256": "8fa4efcb8952f6aefd5cc1ae616eb2e96d5f4f357e60fa2f37161411029e9896",
+      "cases": 13657
+    }
+  ],
+  "classification_verifier_sha256": "7a19ec41d43a8ed657742d043b405b72498df9ff1db8fc78ade9df6cab7cf717",
+  "seconds": 19.360861
+}

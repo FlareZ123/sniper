@@ -1,0 +1,66 @@
+=== SpiderSix6 ===
+source_git_blob: 161477c554b2f7959e0eea312c98e00dcb665697
+flags: --trust=0 --error=hasSorry -DwarningAsError=true -j1
+'SpiderSix6.cutoff_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpiderSix6.no_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpiderSix6.exact_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== GraphModel73 ===
+source_git_blob: ef2f9c1de9686befae6eeef1940f4fd3a2f6580d
+flags: --trust=0 --error=hasSorry -DwarningAsError=true -j1
+'SixGraph73.source_graph_exact_two6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGraph73.force_row_parity' depends on axioms: [propext, Quot.sound]
+'SixGraph73.source_graph_two_iff_literal' depends on axioms: [propext, Quot.sound]
+
+=== ObjectColumnsSix73 ===
+source_git_blob: 691c162e273752a291e3971dfd54348d96f9b99a
+flags: --trust=0 --error=hasSorry -DwarningAsError=true -j1
+'SixGraph73.objects_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGraph73.mem_objects_iff_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGraph73.objects_length' depends on axioms: [propext, Quot.sound]
+
+=== GraphObjects73 ===
+source_git_blob: ed3d7f01227a1ce3f50e778c69f9a57500bcf29d
+flags: --trust=0 --error=hasSorry -DwarningAsError=true -j1
+'SixGraph73.total_labeling_iff_actual_object_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGraph73.weight_eq_own_plus_incident' depends on axioms: [propext, Quot.sound]
+'SixGraph73.edge_mem_incident_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGraph73.adjacency_iff_actual_edge' depends on axioms: [propext]
+'SixGraph73.incident_edges_valid' depends on axioms: [propext, Quot.sound]
+
+=== WeightMinimum73 ===
+source_git_blob: cd3403c380cfad6dbeaebd2e85cdcf2f8a79b30e
+flags: --trust=0 --error=hasSorry -DwarningAsError=true -j1
+'SixGraph73.graph_two_iff_exact_weight_count_two' depends on axioms: [propext, Quot.sound]
+'SixGraph73.two_le_weight_count' depends on axioms: [propext, Quot.sound]
+'SixGraph73.exact_source_two_weight_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGraph73.source_chromatic_classification_of_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== GraphFidelity73 ===
+source_git_blob: afeaa3c985f401e3d03f885c9cdb6a80f04ffe51
+flags: --trust=0 --error=hasSorry -DwarningAsError=true -j1
+'SixGraph73.actual_weight_count_iff_encoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGraph73.actual_chromatic_number_iff_encoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGraph73.encode_object_label' depends on axioms: [propext, Quot.sound]
+'SixGraph73.encode_weight' depends on axioms: [propext, Quot.sound]
+'SixGraph73.encode_total_labeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== UpperLabelsSix73 ===
+source_git_blob: 748ce49e6db2ce81d957f715cdea01601e5fba49
+flags: --trust=0 --error=hasSorry -DwarningAsError=true -j1
+'SixGraph73.UpperThree.label_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== UpperThreeSix73 ===
+source_git_blob: 6726ea023ffa4e900df8e5d82cece8ecd8fb1e24
+flags: --trust=0 --error=hasSorry -DwarningAsError=true -j1
+'SixGraph73.UpperThree.has_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGraph73.source_chromatic_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== ExactChromaticSix73 ===
+source_git_blob: 721220226180a1d4a5d4d6f62557f5f09a7314fe
+flags: --trust=0 --error=hasSorry -DwarningAsError=true -j1
+'SixGraph73.actual_source_chromatic_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGraph73.actual_exact_chromatic_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGraph73.actual_exact_chromatic_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGraph73.actual_two_weight_labeling_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+

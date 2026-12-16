@@ -1,0 +1,54 @@
+name: Agent25 exact quaternary degree-nine census
+run-name: A25 q4m9 complete pair-cover census
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cover:
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile pinned exact checker
+        run: |
+          set -euxo pipefail
+          src=problems/qmatroid-direct-sum-representability/sims/q4_pairs_agent25.cpp
+          test "$(git hash-object "$src")" = 93594f5338ddbf856425c54e822949af1c252380
+          g++ -std=c++17 -O3 -march=native "$src" -o cover4
+      - name: Exhaust half-open shard in disjoint worker ranges
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          total=1060262
+          start=$((total*SHARD/32))
+          end=$((total*(SHARD+1)/32))
+          workers=$(nproc)
+          if (( workers>4 )); then workers=4; fi
+          pids=()
+          for ((i=0;i<workers;i++)); do
+            lo=$((start+(end-start)*i/workers))
+            hi=$((start+(end-start)*(i+1)/workers))
+            ./cover4 "$lo" "$hi" >"output/part-$i.txt" 2>"output/part-$i.log" &
+            pids+=("$!")
+          done
+          ok=1
+          for p in "${pids[@]}"; do wait "$p" || ok=0; done
+          cat output/part-*.txt
+          if (( !ok )); then tail -n 40 output/part-*.log; exit 1; fi
+          test "$(grep -h -c '^PASS q=4 m=9 ' output/part-*.txt | awk '{s+=$1} END{print s}')" = "$workers"
+          printf 'SHARD PASS %s %s %s %s\n' "$SHARD" "$start" "$end" "$workers" | tee output/shard.txt
+      - name: Preserve exact range summaries and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q4m9-shard-${{ matrix.shard }}
+          path: output/
+          retention-days: 7

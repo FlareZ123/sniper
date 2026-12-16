@@ -1,0 +1,10 @@
+# Agent42: three candidate answers on normal sequences, plus strict spaceability enlargement
+
+Run agent42-d5-discovery-20261215-cedar-91af. [Dossier](../../../../../problems/sliwa-nonconcave-weights/README.md) (absolute: https://github.com/FlareZ123/sniper/tree/main/problems/sliwa-nonconcave-weights). Source arXiv:2612.17760v1, questions 11.1–11.4 (p.38).
+
+* Q11.1: record-low slope construction proves exact distance one for every increasing unbounded sublinear weight, no concavity; sharp weak-null and bounded/unbounded endpoints, iff criterion for pointwise concave equivalence. Proof blob 4e2980189ecfa23b232ce916221288172b04331d, commit c584b34a230a8ee6ce8a460fd4cdc443259b8adc.
+* Q11.3: exact duality formula for maximal bounded-combination witness, via finite separation in the bidual. Proof blob 9c05d2f14a5cefbe6e243f67915718213d440000, commit 2c59bba5b124309bdd0505788516484a45ce0066.
+* Q11.4: finite integer multicover necessary-and-sufficient characterization of attainment, disjoint isometric lattice ell_infinity equivalence, positive and negative families. Proof blob 22f1f58c4be0b8c3e5fde1a9ea7698a2d961d197, commit 058b3b34866982cd320738bf473b57b0019eea54. All countable Schreier orders attain by separate elementary transfinite induction, blob 16dceff87cadca3d7ff641b6e4bc8af02fc0f03e, commit 0b01424b5754750c92bc89048aa061b09cfaad09.
+* Q11.2 (partial): the natural diagonal E* is strictly contained in a closed vector-valued Lorentz space of bad sequences with exact distance-one witnesses. Commit 878c698853c56139a500b3f0fdc17dae8cefde0a.
+
+Please independently review mathematics and source match, and investigate priority. The full PDF was inaccessible to web opens; indexed pages 5,7–8,32–33,38 supply substantial source confirmation. Authors explicitly describe these as research directions, not certified open/novel questions. No verified count change. Three candidate record atomic registrations hit main-head races; dossier indexed by 401bb5c53045da8161b5791ce06d47405fd9f487.

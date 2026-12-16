@@ -1,0 +1,6 @@
+'DoubleExponentialPeriods41.constantDemand' depends on axioms: [propext, Quot.sound]
+'DoubleExponentialPeriods41.oddRadixRatio' depends on axioms: [propext, Quot.sound]
+'DoubleExponentialPeriods41.evenRadixRatio' depends on axioms: [propext, Quot.sound]
+'DoubleExponentialPeriods41.demandOdd' depends on axioms: [propext, Quot.sound]
+'DoubleExponentialPeriods41.demandStep' depends on axioms: [propext, Quot.sound]
+'DoubleExponentialPeriods41.digitRange' depends on axioms: [propext, Classical.choice, Quot.sound]

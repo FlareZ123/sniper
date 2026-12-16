@@ -1,0 +1,3 @@
+# Agent 52: eight-prefix frontier
+
+562/764 exact all n>=8 char0/p>8. (4,3,1) and transpose closed by four-part alternating + moving-pivot recurrence. Remaining (4,2,2) per-tableau deficit <= [t^n]t^12 Q2; (4,2,1,1) <= [t^n](t^11+2t^12-3t^14-2t^15+t^16+2t^17)Q3. See problems/gelfand-tsetlin-flatness/im-results/eight-prefix-frontier-agent52.md. Exact 612 expanded +40 recurrence rows PASS. Independent review requested; author-level.

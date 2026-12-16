@@ -1,0 +1,532 @@
+{
+  "scope": "Source-only reproducibility bundle for completed portions of the E_J=4 all-far-L-bipartite necessary-constraint exploration; not an exhaustive E_J=4 exclusion.",
+  "completed_pattern_count": 12,
+  "total_pattern_count": 15,
+  "completed_patterns": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+  ],
+  "interrupted_patterns": [
+    11,
+    13,
+    14
+  ],
+  "interrupted_at_utc": "2026-12-14T16:21:16Z",
+  "interruption_source": "Root invocation execution record; no terminal completion report exists for these three patterns.",
+  "source_pins": {
+    "repository": "FlareZ123/sniper",
+    "a81_original_archive_git_blob": "f47cb515df8d16aa62d958e42994e6a055fd127f",
+    "a81_all_marked_delta_git_blob": "bc8547205cdb61866982a25bec883068b83decd6",
+    "a81_all_marked_delta_sha256": "81ad9f66d8dae915e5f675ac3d0010e99642d56faf0df56cd30331b05b3a8ea7",
+    "materialized_archive_sha256": "147acdff514ad5af2ac5743059629b891f56c913fcb41c51e3b4d6439f650dc7",
+    "materialized_delta_sha256": "81ad9f66d8dae915e5f675ac3d0010e99642d56faf0df56cd30331b05b3a8ea7",
+    "a39_port_peeling_git_blob": "adcf24d33d9911d405330b014f327d887406699c"
+  },
+  "source_sha256": {
+    "shapes.py": "3343e8b473d3cf6e15c0358907a029143f25fb59b97dfc6eb91191cf78c7bd8f",
+    "dedup.py": "974b1ad61fcdde62203cb2a430d246cad25d11654027726ff9bc5062d3397aea",
+    "local.cpp": "dd971b6795a701a7f90b75a3330ebb548209389e17344994eb90e764638d257d",
+    "global_four.cpp": "638a578250a6d6574e6ee8f501398c0080019517839d2367dd18ba83212d26b8"
+  },
+  "local_bounds": {
+    "connector_excess_e": "0 <= e <= 4",
+    "internal_rank_r": "0 <= r <= 2",
+    "b": "1 <= b <= 6-2r; additionally b+2r<=e+2",
+    "c": "0 <= c <= max(0,2b-2+2r)",
+    "ports_k": "b <= k <= 9",
+    "connector_charges_p": "p=2k-b+2r-2-e; 0<=p<=min(7,k,2(k-b))",
+    "high_uncharged_ports_h": "h<=e locally; total h<=4 globally",
+    "global_connector_charges": "total p<=7",
+    "active_zero_excess": "e=0,p=0 pieces omitted from active library; at most two charged zero pieces in active patterns",
+    "internal_degree_surplus": "sum_v max(deg_J(v)-2,0)<=4",
+    "far_leaf_bound_inherited": "c + number of far leaves <= 2b-2+2r for nonsingleton connectors",
+    "far_containing_filter": "L_J bipartite, tested without hubs or marked edges; far leaves preserve parity",
+    "far_only_plans": "m+2l<=5, l<=2; l=2 implies m=0, l=1 implies m<=3",
+    "global_bitset_capacity": 96
+  },
+  "local_generation": {
+    "role_shapes": 3368,
+    "port_partitions": 200044586,
+    "hue_assignments": 213634431,
+    "pre_emit_passed_counter": 356681,
+    "emitted_labeled_types": 45468,
+    "symmetry_classes": 13068,
+    "classes_by_excess": {
+      "0": 14,
+      "1": 111,
+      "2": 550,
+      "3": 2382,
+      "4": 10011
+    }
+  },
+  "completed_reports": [
+    {
+      "id": 0,
+      "excess_pattern": [
+        4
+      ],
+      "pattern": 0,
+      "exit": 0,
+      "seconds": 0.095,
+      "summary": "PATTERN 0 combos 10011 attempts 0 matches 0 finals 122 corepass 0 linktests 0 rankpass 0 c6pass 0 leafpass 0 optimistic 0 choicecalls 0 survivors 0\n"
+    },
+    {
+      "id": 1,
+      "excess_pattern": [
+        4,
+        0
+      ],
+      "pattern": 1,
+      "exit": 0,
+      "seconds": 0.181,
+      "summary": "PATTERN 1 combos 92430 attempts 5068 matches 5050 finals 3647 corepass 0 linktests 0 rankpass 0 c6pass 0 leafpass 0 optimistic 0 choicecalls 0 survivors 0\n"
+    },
+    {
+      "id": 2,
+      "excess_pattern": [
+        4,
+        0,
+        0
+      ],
+      "pattern": 2,
+      "exit": 0,
+      "seconds": 0.573,
+      "summary": "PATTERN 2 combos 211200 attempts 19704 matches 45107 finals 14003 corepass 0 linktests 0 rankpass 0 c6pass 0 leafpass 0 optimistic 0 choicecalls 0 survivors 0\n"
+    },
+    {
+      "id": 3,
+      "excess_pattern": [
+        3,
+        1
+      ],
+      "pattern": 3,
+      "exit": 0,
+      "seconds": 0.305,
+      "summary": "PATTERN 3 combos 197358 attempts 31009 matches 30833 finals 27012 corepass 2 linktests 2 rankpass 2 c6pass 2 leafpass 2 optimistic 0 choicecalls 0 survivors 0\n"
+    },
+    {
+      "id": 4,
+      "excess_pattern": [
+        3,
+        1,
+        0
+      ],
+      "pattern": 4,
+      "exit": 0,
+      "seconds": 25.356,
+      "summary": "PATTERN 4 combos 1212201 attempts 1662499 matches 2807378 finals 817628 corepass 0 linktests 0 rankpass 0 c6pass 0 leafpass 0 optimistic 0 choicecalls 0 survivors 0\n"
+    },
+    {
+      "id": 5,
+      "excess_pattern": [
+        3,
+        1,
+        0,
+        0
+      ],
+      "pattern": 5,
+      "exit": 0,
+      "seconds": 49.11,
+      "summary": "PATTERN 5 combos 1798743 attempts 3792761 matches 9503327 finals 2883906 corepass 0 linktests 0 rankpass 0 c6pass 0 leafpass 0 optimistic 0 choicecalls 0 survivors 0\n"
+    },
+    {
+      "id": 6,
+      "excess_pattern": [
+        2,
+        2
+      ],
+      "pattern": 6,
+      "exit": 0,
+      "seconds": 0.414,
+      "summary": "PATTERN 6 combos 109710 attempts 17835 matches 21079 finals 18447 corepass 0 linktests 0 rankpass 0 c6pass 0 leafpass 0 optimistic 0 choicecalls 0 survivors 0\n"
+    },
+    {
+      "id": 7,
+      "excess_pattern": [
+        2,
+        2,
+        0
+      ],
+      "pattern": 7,
+      "exit": 0,
+      "seconds": 14.487,
+      "summary": "PATTERN 7 combos 663754 attempts 1178794 matches 2142923 finals 664919 corepass 0 linktests 0 rankpass 0 c6pass 0 leafpass 0 optimistic 0 choicecalls 0 survivors 0\n"
+    },
+    {
+      "id": 8,
+      "excess_pattern": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "pattern": 8,
+      "exit": 0,
+      "seconds": 57.329,
+      "summary": "PATTERN 8 combos 974130 attempts 3723658 matches 9201655 finals 2743877 corepass 0 linktests 0 rankpass 0 c6pass 0 leafpass 0 optimistic 0 choicecalls 0 survivors 0\n"
+    },
+    {
+      "id": 9,
+      "excess_pattern": [
+        2,
+        1,
+        1
+      ],
+      "pattern": 9,
+      "exit": 0,
+      "seconds": 22.685,
+      "summary": "PATTERN 9 combos 1574930 attempts 2685163 matches 4135850 finals 1567499 corepass 502 linktests 4596 rankpass 4596 c6pass 4596 leafpass 4596 optimistic 30 choicecalls 60 survivors 0\n"
+    },
+    {
+      "id": 10,
+      "excess_pattern": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "pattern": 10,
+      "exit": 0,
+      "seconds": 1082.204,
+      "summary": "PATTERN 10 combos 6922230 attempts 64365540 matches 161803791 finals 68552518 corepass 0 linktests 0 rankpass 0 c6pass 0 leafpass 0 optimistic 0 choicecalls 0 survivors 0\n"
+    },
+    {
+      "id": 12,
+      "excess_pattern": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "pattern": 12,
+      "exit": 0,
+      "seconds": 246.079,
+      "summary": "PATTERN 12 combos 1705233 attempts 14127968 matches 30098634 finals 13782649 corepass 3814 linktests 223750 rankpass 156310 c6pass 156310 leafpass 155326 optimistic 2508 choicecalls 5016 survivors 0\n"
+    }
+  ],
+  "generated_output_hashes": {
+    "shapes.txt": {
+      "bytes": 159904,
+      "sha256": "d9cdc6bfcc3ce2d5630eef27ffce517ea5017a391f2483ee7bf44abe0fd63249"
+    },
+    "local.txt": {
+      "bytes": 2359531,
+      "sha256": "3dbeeebdc4c7eae7cf98937438f54d0e674e0b7bbb673467399f42807f917e4d"
+    },
+    "types.txt": {
+      "bytes": 686152,
+      "sha256": "e1e3c9c4cff57fa2b808d653a044293027868eaac88bcc27958914666b24b36f"
+    },
+    "shapes.log": {
+      "bytes": 1034,
+      "sha256": "1bbd8c7ae1835675c88d4a2762050204fba326bdbd719f9e723b1e8ce32a67ca"
+    },
+    "local.log": {
+      "bytes": 2135,
+      "sha256": "106e17d5faf4da075384653e43fe018a547895803c7a224924d662aef162b599"
+    },
+    "cores0.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "surv0.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "all0.log": {
+      "bytes": 148,
+      "sha256": "f17428631d4ae2d49f437353e089c296654c072647111b351347b68baeeb2a44"
+    },
+    "cores1.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "surv1.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "all1.log": {
+      "bytes": 155,
+      "sha256": "488021e8546dd05e1a110503116dc021abb00df4b329170434e833f1fe223435"
+    },
+    "cores2.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "surv2.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "all2.log": {
+      "bytes": 159,
+      "sha256": "27f43a1eb51c5d61064a43512ba1ee7d676b8a7379aafc8ed7c96de98a448b52"
+    },
+    "cores3.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "surv3.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "all3.log": {
+      "bytes": 159,
+      "sha256": "2a6eb2426126543b8e321fd0346138beacb946138de3fd8fffe3f0a2b0d513df"
+    },
+    "cores4.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "surv4.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "all4.log": {
+      "bytes": 165,
+      "sha256": "4453816dce2227bcbc3fbc7edc01929622575fea779427a6465ebf6607d741b9"
+    },
+    "cores5.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "surv5.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "all5.log": {
+      "bytes": 166,
+      "sha256": "12916252d4172716061577c9fa94d9db93f2151d4aff8edc43e83b6c07d49fd5"
+    },
+    "cores6.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "surv6.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "all6.log": {
+      "bytes": 159,
+      "sha256": "ef81d50fc318df3e41b2c52f8a52a590518bf2a67f3584e8ed215b51b3b34199"
+    },
+    "cores7.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "surv7.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "all7.log": {
+      "bytes": 164,
+      "sha256": "b0609fee3d8a8a30b74bd06d64fc6e8820256c663ee35d25b1b8fa7128a1c1c7"
+    },
+    "cores8.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "surv8.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "all8.log": {
+      "bytes": 165,
+      "sha256": "8193e85107aea7962f947f9c012c5ea84163984238e213b70a6b31fdce090a9d"
+    },
+    "cores9.txt": {
+      "bytes": 6324,
+      "sha256": "09e6a7b4e5408beba1aa5a89c20d77503364739f008ad4d72f1352bf1a984e88"
+    },
+    "surv9.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "all9.log": {
+      "bytes": 182,
+      "sha256": "cdd7a8bd341aa231f03a9cf047bcd80703f9061ff4dc2ffd6df10e20798bfa9c"
+    },
+    "cores10.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "surv10.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "all10.log": {
+      "bytes": 171,
+      "sha256": "e4a44dd0dbe0088ec5f97abc5128ddaa88fe6280c6bf845a3f7bcda89c2302b9"
+    },
+    "cores12.txt": {
+      "bytes": 586644,
+      "sha256": "bf8ac0e4bd898ab69f737fae2b7417092f1c8a702743b85bdaddc7336f5b881e"
+    },
+    "surv12.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "all12.log": {
+      "bytes": 199,
+      "sha256": "0c7a9169671e24f73e8990f5ef89863d85045443732298918cdf661424bfb522"
+    }
+  },
+  "limitations": [
+    "Only patterns 0 through 10 and 12 completed; patterns 11,13,14 were interrupted.",
+    "Zero survivors in completed necessary-constraint searches do not establish exhaustive E_J=4 coverage.",
+    "No independent final-stage oracle was run for this new E_J=4 exploration.",
+    "The analytic all-L theorem is a separate argument; this exploration is not its computational proof."
+  ],
+  "active_patterns": [
+    {
+      "id": 0,
+      "excess_multiset": [
+        4
+      ],
+      "status": "completed"
+    },
+    {
+      "id": 1,
+      "excess_multiset": [
+        4,
+        0
+      ],
+      "status": "completed"
+    },
+    {
+      "id": 2,
+      "excess_multiset": [
+        4,
+        0,
+        0
+      ],
+      "status": "completed"
+    },
+    {
+      "id": 3,
+      "excess_multiset": [
+        3,
+        1
+      ],
+      "status": "completed"
+    },
+    {
+      "id": 4,
+      "excess_multiset": [
+        3,
+        1,
+        0
+      ],
+      "status": "completed"
+    },
+    {
+      "id": 5,
+      "excess_multiset": [
+        3,
+        1,
+        0,
+        0
+      ],
+      "status": "completed"
+    },
+    {
+      "id": 6,
+      "excess_multiset": [
+        2,
+        2
+      ],
+      "status": "completed"
+    },
+    {
+      "id": 7,
+      "excess_multiset": [
+        2,
+        2,
+        0
+      ],
+      "status": "completed"
+    },
+    {
+      "id": 8,
+      "excess_multiset": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "status": "completed"
+    },
+    {
+      "id": 9,
+      "excess_multiset": [
+        2,
+        1,
+        1
+      ],
+      "status": "completed"
+    },
+    {
+      "id": 10,
+      "excess_multiset": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "status": "completed"
+    },
+    {
+      "id": 11,
+      "excess_multiset": [
+        2,
+        1,
+        1,
+        0,
+        0
+      ],
+      "status": "interrupted"
+    },
+    {
+      "id": 12,
+      "excess_multiset": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "status": "completed"
+    },
+    {
+      "id": 13,
+      "excess_multiset": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "status": "interrupted"
+    },
+    {
+      "id": 14,
+      "excess_multiset": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "status": "interrupted"
+    }
+  ]
+}

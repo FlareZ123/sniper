@@ -1,0 +1,206 @@
+{
+  "cases": [
+    {
+      "parameter_a": 3,
+      "cycle_length": 4,
+      "vertices": 12,
+      "edges": 36,
+      "degree": 6,
+      "connectivity": 6,
+      "generator_count": 4,
+      "subgroup_vertex_orbit_sizes": [
+        12
+      ],
+      "subgroup_edge_orbit_sizes": [
+        12,
+        24
+      ],
+      "edge_common_neighbor_counts": {
+        "within_layer": [
+          3
+        ],
+        "consecutive_layers": [
+          2
+        ]
+      },
+      "two_layer_deletion_component_sizes": [
+        3,
+        3
+      ],
+      "checked_cuts_by_size": [
+        1,
+        12,
+        66,
+        220,
+        495,
+        792
+      ],
+      "total_checked_cuts": 1586,
+      "elapsed_seconds": 0.001,
+      "result": "PASS"
+    },
+    {
+      "parameter_a": 4,
+      "cycle_length": 4,
+      "vertices": 16,
+      "edges": 72,
+      "degree": 9,
+      "connectivity": 8,
+      "generator_count": 5,
+      "subgroup_vertex_orbit_sizes": [
+        16
+      ],
+      "subgroup_edge_orbit_sizes": [
+        24,
+        48
+      ],
+      "edge_common_neighbor_counts": {
+        "within_layer": [
+          6
+        ],
+        "consecutive_layers": [
+          4
+        ]
+      },
+      "two_layer_deletion_component_sizes": [
+        4,
+        4
+      ],
+      "checked_cuts_by_size": [
+        1,
+        16,
+        120,
+        560,
+        1820,
+        4368,
+        8008,
+        11440
+      ],
+      "total_checked_cuts": 26333,
+      "elapsed_seconds": 0.023,
+      "result": "PASS"
+    },
+    {
+      "parameter_a": 5,
+      "cycle_length": 4,
+      "vertices": 20,
+      "edges": 120,
+      "degree": 12,
+      "connectivity": 10,
+      "generator_count": 6,
+      "subgroup_vertex_orbit_sizes": [
+        20
+      ],
+      "subgroup_edge_orbit_sizes": [
+        40,
+        80
+      ],
+      "edge_common_neighbor_counts": {
+        "within_layer": [
+          9
+        ],
+        "consecutive_layers": [
+          6
+        ]
+      },
+      "two_layer_deletion_component_sizes": [
+        5,
+        5
+      ],
+      "checked_cuts_by_size": [
+        1,
+        20,
+        190,
+        1140,
+        4845,
+        15504,
+        38760,
+        77520,
+        125970,
+        167960
+      ],
+      "total_checked_cuts": 431910,
+      "elapsed_seconds": 0.396,
+      "result": "PASS"
+    },
+    {
+      "parameter_a": 3,
+      "cycle_length": 5,
+      "vertices": 15,
+      "edges": 45,
+      "degree": 6,
+      "connectivity": 6,
+      "generator_count": 4,
+      "subgroup_vertex_orbit_sizes": [
+        15
+      ],
+      "subgroup_edge_orbit_sizes": [
+        15,
+        30
+      ],
+      "edge_common_neighbor_counts": {
+        "within_layer": [
+          3
+        ],
+        "consecutive_layers": [
+          2
+        ]
+      },
+      "two_layer_deletion_component_sizes": [
+        3,
+        6
+      ],
+      "checked_cuts_by_size": [
+        1,
+        15,
+        105,
+        455,
+        1365,
+        3003
+      ],
+      "total_checked_cuts": 4944,
+      "elapsed_seconds": 0.005,
+      "result": "PASS"
+    },
+    {
+      "parameter_a": 3,
+      "cycle_length": 6,
+      "vertices": 18,
+      "edges": 54,
+      "degree": 6,
+      "connectivity": 6,
+      "generator_count": 4,
+      "subgroup_vertex_orbit_sizes": [
+        18
+      ],
+      "subgroup_edge_orbit_sizes": [
+        18,
+        36
+      ],
+      "edge_common_neighbor_counts": {
+        "within_layer": [
+          3
+        ],
+        "consecutive_layers": [
+          2
+        ]
+      },
+      "two_layer_deletion_component_sizes": [
+        3,
+        9
+      ],
+      "checked_cuts_by_size": [
+        1,
+        18,
+        153,
+        816,
+        3060,
+        8568
+      ],
+      "total_checked_cuts": 12616,
+      "elapsed_seconds": 0.016,
+      "result": "PASS"
+    }
+  ],
+  "all_cases_pass": true
+}

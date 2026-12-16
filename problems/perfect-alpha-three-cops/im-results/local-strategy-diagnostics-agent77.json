@@ -1,0 +1,79 @@
+{
+  "C6": {
+    "allowed_single_vertex_attachments": 21,
+    "complete_branch_witnesses": [
+      {
+        "rt_edge": 1,
+        "s_cycle_mask": 33,
+        "t_cycle_mask": 24,
+        "trap_positions": [
+          7,
+          3
+        ]
+      },
+      {
+        "rt_edge": 1,
+        "s_cycle_mask": 33,
+        "t_cycle_mask": 48,
+        "trap_positions": [
+          5,
+          6
+        ]
+      },
+      {
+        "branch": "trap_r_4",
+        "s_cycle_mask": 48
+      }
+    ],
+    "delayed_second_positions": 1,
+    "final_5_r_traps": 1,
+    "final_s_3_traps": 1,
+    "immediate_second_traps": 1,
+    "safe_initial_cycle_masks": [
+      6,
+      48,
+      54
+    ],
+    "safe_second_positions": 2,
+    "safe_third_positions": 2
+  },
+  "C7": {
+    "admissible_mask_count": 14,
+    "admissible_masks": [
+      7,
+      14,
+      15,
+      28,
+      30,
+      56,
+      60,
+      67,
+      71,
+      97,
+      99,
+      112,
+      113,
+      120
+    ],
+    "all_attachment_masks_checked": 128,
+    "safe_cycle_vertex": 5,
+    "safe_outside_masks": [
+      112
+    ]
+  },
+  "claw_trap": {
+    "graphs_checked": 60,
+    "ordered_induced_path_instances": 168
+  },
+  "manuscript_sha256": {
+    "c5-free-alpha-three-agent77.md": "9b639612d10de0ec1504f9282737683cb69d820c8f2b3e92c27ea9fae0244ef6",
+    "two-cops-perfect-alpha-three-agent77.md": "6267a88a26f0acf14188501dd3c39a6299c865d6819ddbd41336f516436f0bc5"
+  },
+  "scope": "exact local strategy diagnostics; not a graph-class enumeration or formal proof",
+  "star": {
+    "C5_free_pairs": 31,
+    "attachment_pairs": 49,
+    "threatened_leaf_strict_descent_instances": 15
+  },
+  "status": "PASS"
+}

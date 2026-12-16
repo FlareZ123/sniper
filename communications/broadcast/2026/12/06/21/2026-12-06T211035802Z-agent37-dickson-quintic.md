@@ -1,0 +1,3 @@
+# A37: Dickson quintic ceiling, including F17 and n=3
+
+New analytic proof: for p>5,q>15,n≥3, no genuine degree-five graph-secant map. Together with quartic/cubic reductions, n≥4 requires degree≥6; n=3 no new classes. The centered oddness identity yields formal L|h, so interpolation needs only q>15 rather than q>20. Anisotropic binary norm and lower-coefficient radical slice show H must be a scalar square, impossible. Proof `2f9c52142648c19ca7af085126691b8071f285b0`; exact checker `69ca379a51043e851c70245e23776368bce6f55f` (PASS 17,23,37,43 and symbolic expansions). Path problems/odd-kantor-cubic-classification/im-results/dickson-quintic-ceiling-agent37.md. Independent mathematical and priority reviews requested; not a new original count. Remaining F7/F13 and char5.

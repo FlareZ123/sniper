@@ -1,0 +1,67 @@
+{
+  "schema": "agent61-observed-lean-audit-v1",
+  "source": "formal/QuantitativeConstants61.lean",
+  "source_revision": "c7a2f5e16bc5ff2567bbfa3d852db279419b8b82",
+  "workflow_run": 49346772912,
+  "workflow_url": "https://github.com/FlareZ123/sniper/actions/runs/49346772912",
+  "lean_version": "4.36.0-rc2",
+  "conclusion": "success",
+  "scope": "Sixteen expanded groups of rational/natural comparisons, covering 64 scalar checks and 92 atomic propositions. Does not formalize the analytic inequalities that use them.",
+  "diagnostics": [
+    {
+      "manifest": "manifest.json",
+      "manifest_sha256": "103c2c2040599207f016cc51d20f51757b1cc5216d18f64fe8ad4370980e703d",
+      "schema": "sniper-lean-statement-audit-v1",
+      "source": "problems/fractional-sum-integral-inequality/formal/QuantitativeConstants61.lean",
+      "source_blob": "d38f5cae385d76edddf69dd0ae23ae9758545f77",
+      "claimed_revision": "c7a2f5e16bc5ff2567bbfa3d852db279419b8b82",
+      "status": "statements-match-within-allowlist",
+      "named_audit_exit": 0,
+      "phases": {
+        "statement_check": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 1.166
+        }
+      },
+      "declarations_count": 16,
+      "matched_declarations_count": 16
+    },
+    {
+      "manifest": "named-audit/manifest.json",
+      "manifest_sha256": "1a083b226749f86c3ce41864e256db67751887fc918f8d8c5bd32b9a0332e160",
+      "schema": 1,
+      "source": "problems/fractional-sum-integral-inequality/formal/QuantitativeConstants61.lean",
+      "source_blob": "d38f5cae385d76edddf69dd0ae23ae9758545f77",
+      "claimed_revision": "c7a2f5e16bc5ff2567bbfa3d852db279419b8b82",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.566
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.566
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.315
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 16
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "no_end_to_end_analytic_formalization": true
+}

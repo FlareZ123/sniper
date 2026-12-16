@@ -1,0 +1,25 @@
+N=6416126252574496763933 k=6..16 sieve=93647190 primes=5415902 workers=5
+START k=6 tasks=465
+DONE k=6 tasks=465/465 nodes=26496 term=24992 feasible=24992 x=13743964 t=0 Q=8236860 crt=466 empty=0 recover=0 factor_trials=0 candidates=0 sec=0.346753
+START k=7 tasks=25950
+CANDIDATE k=7 c=122 n=6416126252574496763933 p=17,41,127,277,4549,20323,2830433
+DONE k=7 tasks=25950/25950 nodes=74808295 term=64385231 feasible=64384312 x=2558935 t=0 Q=5245212 crt=2586369 empty=1892621 recover=328625 factor_trials=126608355 candidates=1 sec=17.3252
+START k=8 tasks=12314
+DONE k=8 tasks=12314/12314 nodes=221622619 term=181182348 feasible=181180598 x=22613 t=0 Q=307105 crt=17953288 empty=13571366 recover=2730425 factor_trials=2943463809 candidates=0 sec=75.016
+START k=9 tasks=5650
+DONE k=9 tasks=5650/5650 nodes=102169580 term=39622698 feasible=39622476 x=0 t=0 Q=3092 crt=50388689 empty=46036821 recover=2411516 factor_trials=2007701350 candidates=0 sec=107.738
+START k=10 tasks=3754
+DONE k=10 tasks=3754/3754 nodes=43085135 term=1020366 feasible=1020362 x=0 t=0 Q=5 crt=38139635 empty=34387859 recover=2084805 factor_trials=435131149 candidates=0 sec=122.931
+START k=11 tasks=1473
+DONE k=11 tasks=1473/1473 nodes=7328282 term=1 feasible=1 x=0 t=0 Q=0 crt=9184791 empty=7568515 recover=682522 factor_trials=55423600 candidates=0 sec=125.791
+START k=12 tasks=400
+DONE k=12 tasks=400/400 nodes=674081 term=2238 feasible=2236 x=0 t=0 Q=0 crt=1505098 empty=1043910 recover=216515 factor_trials=7187265 candidates=0 sec=126.126
+START k=13 tasks=84
+DONE k=13 tasks=84/84 nodes=113187 term=97264 feasible=97137 x=0 t=0 Q=0 crt=268817 empty=228612 recover=13614 factor_trials=224412 candidates=0 sec=126.203
+START k=14 tasks=17
+DONE k=14 tasks=17/17 nodes=1350 term=586 feasible=584 x=0 t=0 Q=0 crt=1946 empty=1330 recover=146 factor_trials=1143 candidates=0 sec=126.204
+START k=15 tasks=2
+DONE k=15 tasks=2/2 nodes=48 term=0 feasible=0 x=0 t=0 Q=0 crt=0 empty=0 recover=0 factor_trials=0 candidates=0 sec=126.204
+START k=16 tasks=0
+DONE k=16 tasks=0/0 nodes=13 term=0 feasible=0 x=0 t=0 Q=0 crt=0 empty=0 recover=0 factor_trials=0 candidates=0 sec=126.204
+ALL DONE tasks=50109/50109 candidates=1 sec=126.204

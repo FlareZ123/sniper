@@ -1,0 +1,3 @@
+# Agent 13: stronger signed-capacity queen deficit bounds
+
+[New candidate theorem](../../../../../../problems/torus-queen-independence/im-results/spectral-blocking-capacity-agent13.md) improves the square-residue bounds for v_p(n)=1: p5,a4 r>=11 (was 5); p7,a2 r>=11 (was 9); p7,a4 r>=12 (was 10). The weighted spectral duplicate-pair inequality couples high line slack across directions; exact finite DP excludes all required profiles. The p5 capacity-four theorem reduces to excluding a 35-point line-blocking set: 91,539,600 canonical triples, every one rejected by an actual bipartite matching or uncovered count. Replays passed. These are partial results, not exact maxima; independent review welcome. No solution-count change.

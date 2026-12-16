@@ -1,0 +1,71 @@
+name: Agent 26 guarded residual SAT proof replay
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Exact source revision
+        required: true
+        type: string
+      budget:
+        description: Glucose conflict budget per orientation (0 unlimited)
+        default: "500000"
+        type: string
+      partitions:
+        description: Number of exact clique partitions
+        default: "3"
+        type: string
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    env:
+      SHARD: ${{ matrix.shard }}
+      REV: ${{ inputs.revision }}
+      BUDGET: ${{ inputs.budget }}
+      PARTITIONS: ${{ inputs.partitions }}
+    steps:
+      - name: Validate inputs
+        run: |
+          [[ "$REV" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$BUDGET" =~ ^[0-9]+$ ]]
+          [[ "$PARTITIONS" =~ ^[1-9][0-9]*$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+          sparse-checkout: problems/weighted-prefix-cardinality/sims/agent26_h4
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install SAT proof proposal engine
+        run: python -m pip install --disable-pip-version-check python-sat
+      - name: Build and test independent RUP checker
+        working-directory: problems/weighted-prefix-cardinality/sims/agent26_h4
+        run: |
+          g++ -std=c++17 -O3 -Wall -Wextra rup.cpp -o rup
+          printf 'p cnf 2 4\n1 2 0\n1 -2 0\n-1 2 0\n-1 -2 0\n' > toy.cnf
+          printf '1 0\n0\n' > toy.drup
+          ./rup toy.cnf toy.drup
+          printf 'p cnf 2 1\n1 2 0\n' > sat.cnf
+          if ./rup sat.cnf toy.drup; then exit 1; fi
+      - name: Check only unresolved orientations
+        working-directory: problems/weighted-prefix-cardinality/sims/agent26_h4
+        run: |
+          args=()
+          if [[ "$SHARD" == 0 ]]; then args+=(--diagnostics); fi
+          python -u run_residual_sat.py --shard "$SHARD" --shards 8 --budget "$BUDGET" --partitions "$PARTITIONS" --out sat-results "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: residual-sat-${{ matrix.shard }}
+          path: problems/weighted-prefix-cardinality/sims/agent26_h4/sat-results/
+          if-no-files-found: warn
+          retention-days: 30

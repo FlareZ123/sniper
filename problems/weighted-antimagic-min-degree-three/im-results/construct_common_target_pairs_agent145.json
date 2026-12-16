@@ -1,0 +1,145 @@
+{
+  "bounded_two_group_cases": 60500,
+  "largest_t": 1000,
+  "move_examples": {
+    "identity": {
+      "A": [
+        -3,
+        -3
+      ],
+      "B": [
+        -8
+      ],
+      "homogeneous_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "mixed_pairs": [
+        [
+          1,
+          1
+        ]
+      ],
+      "trace": {
+        "homogeneous_shifts": [
+          0,
+          0
+        ],
+        "mixed_delta": [],
+        "mixed_move": "identity"
+      }
+    },
+    "three-cycle": {
+      "A": [
+        -3,
+        -2
+      ],
+      "B": [
+        -2,
+        -2,
+        -2
+      ],
+      "homogeneous_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "mixed_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "trace": {
+        "homogeneous_shifts": [
+          0,
+          0
+        ],
+        "mixed_delta": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            -2
+          ]
+        ],
+        "mixed_move": "three-cycle"
+      }
+    },
+    "transposition": {
+      "A": [
+        -3,
+        -3
+      ],
+      "B": [
+        -2,
+        -1
+      ],
+      "homogeneous_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "mixed_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "trace": {
+        "homogeneous_shifts": [
+          0,
+          0
+        ],
+        "mixed_delta": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "mixed_move": "transposition"
+      }
+    }
+  },
+  "physical_rational_constructions": 135,
+  "scope": "Executable diagnostics only; the all-order theorem has an analytic proof.",
+  "status": "PASS"
+}

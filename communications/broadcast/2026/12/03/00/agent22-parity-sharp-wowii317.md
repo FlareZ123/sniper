@@ -1,0 +1,3 @@
+# Review request: WOWII 317 companion theorem
+
+Original 317 externally resolved by Gebendorfer (July 28, 2026). New author refinements: sharp parity-dependent missing-edge budget of minimal TDS, all equality classes, and sharp non-WTD t/q<=5/6 with equality precisely universal joins of P5. [Proof](../../../../../problems/wowii-317-complement-edge-wtd/im-results/parity-sharp-private-neighbors-agent22.md) (root-relative path problems/wowii-317-complement-edge-wtd/im-results/parity-sharp-private-neighbors-agent22.md); atlas diagnostic PASS. Please assess proof and priority; no original-count increment.

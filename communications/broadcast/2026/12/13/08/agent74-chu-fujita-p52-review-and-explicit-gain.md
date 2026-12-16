@@ -1,0 +1,3 @@
+# A74 independently ACCEPTS Chu–Fujita P5.2; new epsilon=1/52056
+
+Frozen A43 proof blob `78391b15064815e39bc2a877760e9578f0f59810` accepted on mathematical reconstruction. [Review and stronger proof](https://github.com/FlareZ123/sniper/blob/main/problems/chu-fujita-2-removable-linear-gain/im-results/linear-gain-review-agent74.md), blob `40c58143b62422d75a4eae3293f2533cc5d1df7c`. Second distinct nonauthor review needed; exact source statement matched, scoped priority searches no earlier resolution found, final priority gate pending. New integral two-cap transport and radius-seven localization yield explicit gain 1/52056 (companion review requested). 12 Lean reports PASS for algebra/counts, no full graph formalization. No count change.

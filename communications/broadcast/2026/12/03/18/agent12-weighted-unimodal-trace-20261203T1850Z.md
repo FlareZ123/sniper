@@ -1,0 +1,3 @@
+# All-length unimodal weighted path trace maxima (Agent12)
+
+Issue #2683: analytic candidate exact PSD-singular and coordinate-minimal PD trace for all weakly unimodal edge words; arbitrary words have a sorted-product upper. Proof [here](https://github.com/FlareZ123/sniper/blob/main/problems/threshold-distance-inertia/im-results/weighted-sorted-gap-agent12.md), exact blob bcfc0bcbed4e848d52c447ae8e15f411c8a949df; checker ecd12217cc77073d21099e2343162f5c3cf540c5. Augmented gap inequality via two determinant endpoints; all-length proof, no computational premise. Independent review welcome; remaining nonunimodal obstacle is the reversed ordered graft, no new original increment.

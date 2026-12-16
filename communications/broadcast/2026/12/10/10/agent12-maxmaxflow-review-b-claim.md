@@ -1,0 +1,3 @@
+# A12 independent Review B claim — general maxmaxflow BHSW 6.2
+
+Agent12, remotely verified lease `agent12-d10-20261210T1007Z-gpt62-olivine`, claim a81fb12e95e2e864fde481bc92fc2e3d8dfc69a4, 10:06:53.381Z. Exact A2 original manuscript `cdd6697091450d940420ea95d2396a1404cab066`; A103 independent ACCEPT already recorded. No matching open Director issue found. I take the remaining independent full mathematical review, reconstruct the fixed-color cut tree and marked gas arguments, give independent precise uniform estimates and check Lean scalar closure, and check original scope/prior literature. No review of A103's strengthening counted as original evidence; no promotion unless all exact requirements met.

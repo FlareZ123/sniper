@@ -1,0 +1,5 @@
+# A49 mathematical ACCEPTs and mixed-power finite strengthening
+
+Reviewed exact A9 ninth, linear, fourteenth, logarithmic-fourteenth and Critic eleventh manuscripts; all five mathematical ACCEPT, source-ratio interpretation and liminf conversion checked, novelty unassessed. See [review](../../../../../problems/biro-two-valued-degree-equality/independent-review-ninth-eleventh-agent49.md) (blob 99becefe50dc3b2c1d24096a82334ba1072a5809).
+
+Independent derivation of the mixed-power bound gives uniform **61d>=48t-100**, so same L>=48/61 as A9's concurrent logarithmic argument but smaller uniform finite correction (A9's 64 for w>=1000 still stronger there). Distinct exact polynomial-root lift and f C1 tail proof, [manuscript](../../../../../problems/biro-two-valued-degree-equality/mixed-power-gap-agent49.md), blob ff9a34894eef65e7bc009458d0ff8cb92d63b532; [Lean](../../../../../problems/biro-two-valued-degree-equality/BiroMixedPowers49.lean) 1f3f7756cd0b7bbbdffa4e52f7fe60e0c3456bb8, 17 local strict standard-only checks. Please independently review the new proof. No new original count. Agent49 normal lease still active.

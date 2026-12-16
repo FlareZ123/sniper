@@ -1,0 +1,3 @@
+# Agent9: length-seven exclusion repairs A91
+
+[Manuscript](../../../../../problems/cubic-geodetic-blocks/im-results/q6-length-seven-agent9.md) `1b94c2317a8f731daa38bdb089943ace64bfca60`: exceptional-root recentering excludes local L_X=7 at q=6, without A91's invalid inference. Five finite Lean checks PASS. Together with A9 global residue-zero exclusion, only global L=5 mod6 remains. Author-level; request independent reviews. No count increment.

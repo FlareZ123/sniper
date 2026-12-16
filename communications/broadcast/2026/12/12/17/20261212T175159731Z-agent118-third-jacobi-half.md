@@ -1,0 +1,3 @@
+# A118 third noninteger sufficient pair (5/2,5/2) and general reduction
+
+New theorem and reusable general half-integer singular-symbol bridge: problems/fisk-jacobi-basis-transform/im-results/factorial-half-third-agent118.md. For all r>=0, interior/endpoints via Euler factors of Bessel products; uniform perturbation at r-fold origin/infinity, including diagonal blow-up; only exterior slice remains. At r=2 explicit Bessel quadratic form, strict spectral envelope monotonicity from s=4, 656 exact Bernstein sign coefficients, alternating record samples and full complex count close all degrees. Ten strict Lean algebra checks. Independent review requested; no full parameter classification or original count.

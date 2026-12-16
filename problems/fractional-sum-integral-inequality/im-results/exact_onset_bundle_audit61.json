@@ -1,0 +1,193 @@
+{
+  "schema": "agent61-observed-exact-onset-bundle-audit-v1",
+  "repository": "FlareZ123/sniper",
+  "run_id": 49350892901,
+  "job_id": 151871696697,
+  "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49350892901",
+  "revision": "c420205965af7759401448b266463cde9d9fd27a",
+  "workflow": ".github/workflows/lean-module-audit.yml",
+  "conclusion": "success",
+  "completed_by": "2026-12-14T17:45:29Z",
+  "observation_source": "GitHub Actions MCP single-job bounded logs (tail120), plus GitHub run metadata",
+  "lean_version": "4.36.0-rc2",
+  "declarations": [
+    "ExactOnset61.strict_integer_signs",
+    "ExactOnset61.power_input_coverage",
+    "ExactOnset61.parameters"
+  ],
+  "axioms_by_declaration": {
+    "ExactOnset61.strict_integer_signs": [],
+    "ExactOnset61.power_input_coverage": [],
+    "ExactOnset61.parameters": []
+  },
+  "expected_json_blob": "7faa02698c6fe158121f8d71abb9324989d61841",
+  "python_source_blob": "ac22caffb94723bde6f59ff2fe300d6f4cba45cb",
+  "artifact": {
+    "id": 16791720868,
+    "url": "https://github.com/FlareZ123/sniper/actions/runs/49350892901/artifacts/16791720868",
+    "sha256": "372a9318f5757d432f214bfc81fcda458c3a00e31b8042f1b88ecd10d53088cd",
+    "bytes": 624730
+  },
+  "diagnostics": [
+    {
+      "manifest": "manifest.json",
+      "manifest_sha256": "db7c6c3497b5cc07fc7d8c47a811926c5604fccf62daa7d146e5c5cf74a0c176",
+      "schema": "sniper-lean-module-audit-v1",
+      "revision": "c420205965af7759401448b266463cde9d9fd27a",
+      "request_sha256": "8b983bf8e0a1f0c12e150f9816f02f569cdb3c7a9f6176bec14a1b0d963c33a0",
+      "target_module": "OnsetAll61",
+      "status": "statements-match-within-allowlist",
+      "statement_scope": "all",
+      "module_count": 8,
+      "phases": {
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.766
+        },
+        "inventory": {
+          "status": "not-run"
+        },
+        "statement_check": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.916
+        }
+      },
+      "declarations_count": 3,
+      "matched_declarations_count": 3,
+      "named_only_declarations_count": 0,
+      "outside_allowlist_count": 0,
+      "outside_allowlist": []
+    },
+    {
+      "manifest": "manifest.json",
+      "module": "OnsetArithmetic61",
+      "source": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetArithmetic61.lean",
+      "blob": "c98b0375bce72453330a4423d0721901bc481ab4",
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.466
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.465
+      }
+    },
+    {
+      "manifest": "manifest.json",
+      "module": "OnsetPowersA61",
+      "source": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetPowersA61.lean",
+      "blob": "81d956a1065cd92c42be2cd1ebb886f9342d2c0d",
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 11.742
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 11.742
+      }
+    },
+    {
+      "manifest": "manifest.json",
+      "module": "OnsetPowersB61",
+      "source": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetPowersB61.lean",
+      "blob": "d250ab9d4610b0a67f64458a1cfffa337092708b",
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 11.894
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 11.843
+      }
+    },
+    {
+      "manifest": "manifest.json",
+      "module": "OnsetPowersC61",
+      "source": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetPowersC61.lean",
+      "blob": "358591fa6451fa346c6ee919e39ea3b3e9043260",
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 12.193
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 11.742
+      }
+    },
+    {
+      "manifest": "manifest.json",
+      "module": "OnsetPowersD61",
+      "source": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetPowersD61.lean",
+      "blob": "fd984ed29c2123e76bb40a1e782b90a86fa91756",
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 11.842
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 12.143
+      }
+    },
+    {
+      "manifest": "manifest.json",
+      "module": "OnsetEtaPositive61",
+      "source": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetEtaPositive61.lean",
+      "blob": "a9bc53091e8430e3a49a113ebac4014f01ddcc75",
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 3.924
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 4.274
+      }
+    },
+    {
+      "manifest": "manifest.json",
+      "module": "OnsetEtaNegative61",
+      "source": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetEtaNegative61.lean",
+      "blob": "640fe4681532298e8911446dd20e424f8bcd5ef2",
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 3.823
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 3.974
+      }
+    },
+    {
+      "manifest": "manifest.json",
+      "module": "OnsetAll61",
+      "source": "problems/fractional-sum-integral-inequality/sims/exact_onset_modules/OnsetAll61.lean",
+      "blob": "fca842d024f4e6ef5a68ee0a586f4108a0d47297",
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 2.169
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 2.319
+      }
+    }
+  ],
+  "scope": "Entire exact integer coefficient/sign evaluator for a=500001/1000000, n=10816562869 and10816562870. Four modules prove all256 power-checkpoint equalities by ordinary kernel reduction; two prove the actual128-term Euler transforms using only those equalities; the final module recomputes beta, coefficients, leading powers, uniform error radii and both strict rational margins. All8 custom modules individually compiled/replayed with trusted standard imports. Three expanded strict statements matched; no user axioms. Analytic power/eta/beta enclosure soundness, original-integral normalization, uniform remainder and first-failure transfer remain explicit separate proofs."
+}

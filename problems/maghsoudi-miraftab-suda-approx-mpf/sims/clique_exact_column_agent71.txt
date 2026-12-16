@@ -1,0 +1,40 @@
+PREPARED n=1 first_factor_orbits=1
+RESULT n=1 labelled_graphs=1 first_factor_orbits=1 search_nodes=2 first_factors_searched=1 first_factors_excluded_by_column_bound=0 certified_representative_pairs=1 minimum=0 minimizing_representative_pairs=1 minimizing_labelled_pairs=1 B_mask=0 C_mask=0 seconds=0.000109946
+B edges:
+C edges:
+errors:
+PREPARED n=2 first_factor_orbits=2
+RESULT n=2 labelled_graphs=2 first_factor_orbits=2 search_nodes=9 first_factors_searched=2 first_factors_excluded_by_column_bound=0 certified_representative_pairs=4 minimum=2 minimizing_representative_pairs=3 minimizing_labelled_pairs=3 B_mask=0 C_mask=0 seconds=9.945e-06
+B edges:
+C edges:
+errors: (0,1):0 (1,0):0
+PREPARED n=3 first_factor_orbits=4
+RESULT n=3 labelled_graphs=8 first_factor_orbits=4 search_nodes=8 first_factors_searched=1 first_factors_excluded_by_column_bound=3 certified_representative_pairs=32 minimum=3 minimizing_representative_pairs=1 minimizing_labelled_pairs=1 B_mask=7 C_mask=7 seconds=1.1727e-05
+B edges: 0-1 0-2 1-2
+C edges: 0-1 0-2 1-2
+errors: (0,0):2 (1,1):2 (2,2):2
+PREPARED n=4 first_factor_orbits=11
+RESULT n=4 labelled_graphs=64 first_factor_orbits=11 search_nodes=76 first_factors_searched=4 first_factors_excluded_by_column_bound=7 certified_representative_pairs=704 minimum=4 minimizing_representative_pairs=10 minimizing_labelled_pairs=48 B_mask=12 C_mask=51 seconds=5.2389e-05
+B edges: 0-3 1-2
+C edges: 0-1 0-2 1-3 2-3
+errors: (0,3):0 (1,2):0 (2,1):0 (3,0):0
+PREPARED n=5 first_factor_orbits=34
+RESULT n=5 labelled_graphs=1024 first_factor_orbits=34 search_nodes=6 first_factors_searched=1 first_factors_excluded_by_column_bound=33 certified_representative_pairs=34816 minimum=0 minimizing_representative_pairs=1 minimizing_labelled_pairs=12 B_mask=220 C_mask=803 seconds=0.000270277
+B edges: 0-3 0-4 1-2 1-4 2-3
+C edges: 0-1 0-2 1-3 2-4 3-4
+errors:
+PREPARED n=6 first_factor_orbits=156
+RESULT n=6 labelled_graphs=32768 first_factor_orbits=156 search_nodes=793 first_factors_searched=7 first_factors_excluded_by_column_bound=149 certified_representative_pairs=5111808 minimum=4 minimizing_representative_pairs=1 minimizing_labelled_pairs=180 B_mask=1884 C_mask=14471 seconds=0.00245586
+B edges: 0-3 0-4 0-5 1-3 1-5 2-3 2-4
+C edges: 0-1 0-2 0-3 1-4 2-5 3-4 3-5
+errors: (0,0):1 (0,3):2 (3,0):2 (3,3):1
+PREPARED n=7 first_factor_orbits=1044
+RESULT n=7 labelled_graphs=2097152 first_factor_orbits=1044 search_nodes=7247 first_factors_searched=25 first_factors_excluded_by_column_bound=1019 certified_representative_pairs=2189426688 minimum=5 minimizing_representative_pairs=1 minimizing_labelled_pairs=1260 B_mask=42233 C_mask=71463 seconds=0.421103
+B edges: 0-1 0-4 0-5 0-6 1-2 1-3 1-6 2-5 3-4
+C edges: 0-1 0-2 0-3 0-6 1-4 1-5 1-6 2-4 3-5
+errors: (0,0):2 (0,1):3 (1,0):3 (1,1):2 (6,6):2
+PREPARED n=8 first_factor_orbits=12346
+RESULT n=8 labelled_graphs=268435456 first_factor_orbits=12346 search_nodes=342140 first_factors_searched=1495 first_factors_excluded_by_column_bound=10851 certified_representative_pairs=3314104139776 minimum=8 minimizing_representative_pairs=1257 minimizing_labelled_pairs=1169490 B_mask=2022008 C_mask=140583945 seconds=125.016
+B edges: 0-4 0-5 0-6 0-7 1-4 1-6 1-7 2-4 2-5 2-7 3-4 3-5 3-6
+C edges: 0-1 0-4 1-5 2-3 2-6 3-7 4-5 6-7
+errors: (0,0):1 (1,4):0 (2,7):0 (3,6):0 (4,4):1 (5,0):0 (6,3):0 (7,2):0

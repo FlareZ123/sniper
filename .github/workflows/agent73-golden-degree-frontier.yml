@@ -1,0 +1,81 @@
+name: Agent73 golden independent-mark degree frontier
+run-name: Agent73 golden exact frontier ${{ inputs.revision }}
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Pinned A73 research commit containing the source packet
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - {q: 8, total: 14}
+          - {q: 8, total: 15}
+          - {q: 8, total: 16}
+          - {q: 8, total: 17}
+          - {q: 8, total: 18}
+          - {q: 8, total: 19}
+          - {q: 8, total: 20}
+          - {q: 7, total: 17}
+          - {q: 7, total: 18}
+          - {q: 7, total: 19}
+          - {q: 7, total: 20}
+          - {q: 7, total: 21}
+          - {q: 7, total: 22}
+          - {q: 7, total: 23}
+          - {q: 7, total: 24}
+    steps:
+      - name: Validate exact revision
+        env:
+          REVISION: ${{ inputs.revision }}
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+          sparse-checkout: |
+            problems/imaginary-independence-root-minimum/sims/golden-mark-anchors-agent73.tar.gz
+            problems/imaginary-independence-root-minimum/sims/golden-paired-marks-agent130.tar.gz
+            problems/imaginary-independence-root-minimum/sims/golden-paired-model2-agent130.diff.gz
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Pinned solver and source setup
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          s="$GITHUB_WORKSPACE/problems/imaginary-independence-root-minimum/sims"
+          test "$(git hash-object "$s/golden-mark-anchors-agent73.tar.gz")" = 440f107a7fedb176254448484ffcfa00140f5eac
+          mkdir -p "$RUNNER_TEMP/golden73"
+          tar -xzf "$s/golden-mark-anchors-agent73.tar.gz" -C "$RUNNER_TEMP/golden73"
+      - name: Generate and exactly replay the complete degree layer
+        env:
+          Q: ${{ matrix.q }}
+          TOTAL: ${{ matrix.total }}
+        run: |
+          set -euo pipefail
+          s="$GITHUB_WORKSPACE/problems/imaginary-independence-root-minimum/sims"
+          cd "$RUNNER_TEMP/golden73"
+          python run73.py --base "$s/golden-paired-marks-agent130.tar.gz" --patch "$s/golden-paired-model2-agent130.diff.gz" --q "$Q" --minsum "$TOTAL" --maxsum "$TOTAL" --workers 2 --rounds 7 --timeout 80 --out certs | tee manifest.tsv
+      - name: Preserve exact certificates and manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden73-q${{ matrix.q }}-sum${{ matrix.total }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/golden73/certs/
+            ${{ runner.temp }}/golden73/manifest.tsv
+          if-no-files-found: warn
+          retention-days: 90

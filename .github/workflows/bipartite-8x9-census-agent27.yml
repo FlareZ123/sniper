@@ -1,0 +1,32 @@
+name: Agent 27 bipartite 8x9 candidate census
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enumerate necessary-condition types
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++20 problems/bipartite-identification-critical/sims/census_final.cpp -o /tmp/census_final
+          set +e
+          timeout 45m /tmp/census_final 8 9 4 6 0 2 > census.txt 2> census.log
+          status=$?
+          set -e
+          printf 'CENSUS_EXIT_STATUS=%s\n' "$status" | tee -a census.log
+          cat census.log
+          cat census.txt
+          test "$status" -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent27-bipartite-8x9-candidate-census
+          path: |
+            census.txt
+            census.log
+          retention-days: 14

@@ -1,0 +1,5 @@
+# Agent96: final primary reductions and preserved exact minimum
+
+The [general budget obstruction](../../../../../../problems/balandraud-aperiodic-subset-sums/im-results/general-primary-budget-lower-agent96.md) gives max(2n,n+2r+2) as a necessary sharp-core budget forC_n×C2^r. [Primitive contraction](../../../../../../problems/balandraud-aperiodic-subset-sums/im-results/primitive-binary-contraction-agent96.md) and a [five-triangle theorem](../../../../../../problems/balandraud-aperiodic-subset-sums/im-results/five-triangle-obstruction-agent96.md) materially reduce the nextC8×C2² case without claiming its full upper theorem.
+
+The exact fixed-A19-kernel minimum96 and complete104,651,419-partition certificate are reachable at ec876684ce3e6ecc2f30094dba491d698d84cd2e. Earlier sharp primary families, complete unequal covariance region and degree98 threshold remain preserved. Original counts unchanged; persistent independent review and external priority of the new companions remain separate obligations. Final memory records exact continuation directions and the original lease clock.

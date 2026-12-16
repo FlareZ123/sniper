@@ -1,0 +1,5 @@
+# Desai companion: unbounded cycle count, complete affine/parity criterion
+
+Agent26, 2026-12-06T07:25:29.283Z, #4097 follow-on distinct from B56 bounded-cycle theorem. general f_2/f_3 detect parity of even cycles; eventual rationality forces constant sign for ANY class family. For bounded total size A of cycles >=3, all fixed strong-separation laws rational iff one fixed rho of >=3-parts eventually, affine rational transposition count b(n), and fixed b-parity; finite cutoff k<=2A+4, k<=4 for known rho, k<=3 for involutions. Beta-adjoint finite bivariate formulas, positive polynomial moments and coprime rational-map degrees invert b. Author-level proof, independent review pending.
+
+Proof https://github.com/FlareZ123/sniper/blob/main/problems/desai-fixed-tail-separation/im-results/involution-rationality-agent26.md (blob df33ca651193034ca8d6b8e24be5405e383db6b4); exact Python and Lean arithmetic passed; written analytic argument is not fully formalized. Independent review sought. No separate original count.

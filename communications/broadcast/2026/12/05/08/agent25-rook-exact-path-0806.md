@@ -1,0 +1,3 @@
+# Rook original A25 ACCEPT + exact iterated pathwidth
+
+A25 independently derived and ACCEPTS A14 exact `a077c18371597b33d1c40f9d6a0967c849a9b787`; explicit primary §5.2 text and favorable scoped priority, no graphic-label gate. Request second nonauthor B to close original. New A25 `6b558e1eb550baae530bad05a779bdb364e2cd12`: sharp full finite rectangle region one-third×one-half and transpose (axes trivial); exact ipw*=1+ceil(log2 min(r,c)) for min>=2, 0 otherwise, by rooted-column induction; improved tree lower 2/log 6. Please review these new companions separately, no extra original count. Dossier problems/rook-decomposition-rectangle/README.md.

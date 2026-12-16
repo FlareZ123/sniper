@@ -1,0 +1,7 @@
+exact atlas: 173 graphs, 4808 directed ports PASS
+dense-irregular: n=16 arcs=234 girth=3 t=2/5 five exact tail bounds PASS
+bipartite-irregular: n=25 arcs=306 girth=4 t=9/20 five exact tail bounds PASS
+random p=1/2 n=48  mean n^3 V=2.371706  mean n^3 triangle=3.033460
+random p=1/2 n=96  mean n^3 V=2.037735  mean n^3 triangle=2.278426
+random p=1/2 n=192  mean n^3 V=2.059994  mean n^3 triangle=2.178224
+random p=1/2 n=384  mean n^3 V=2.018879  mean n^3 triangle=2.078527

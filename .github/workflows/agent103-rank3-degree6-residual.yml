@@ -1,0 +1,99 @@
+name: Agent103 rank-three degree-six residual exclusion
+run-name: A103 residual degree six ${{ inputs.revision }}
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable research source and completed-pass ledger revision
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  exclude:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    env:
+      REV: ${{ inputs.revision }}
+      SHARD: ${{ matrix.shard }}
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - name: Validate revision
+        run: '[[ "$REV" =~ ^[0-9a-f]{40}$ ]]'
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+          sparse-checkout: problems/relative-packing-symbolic-powers
+      - name: Install pinned Lean distribution
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+      - name: Compile exact frozen-profile and pair-capacity engine
+        run: |
+          set -euxo pipefail
+          S="$GITHUB_WORKSPACE/problems/relative-packing-symbolic-powers/sims"
+          L="$RUNNER_TEMP/lean-$LEAN_VERSION-linux"
+          "$L/bin/lean" --version
+          "$L/bin/cadical" --version
+          mkdir -p "$RUNNER_TEMP/a103" "$RUNNER_TEMP/a103-results"
+          cd "$RUNNER_TEMP/a103"
+          gzip -dc "$S/rank3-degree6-exclude-agent103.cpp.gz" >exclude-pair.cpp
+          gzip -dc "$S/rank3-degree6-profiles-agent103.cpp.gz" >profiles.cpp
+          gzip -dc "$S/rank3-degree6-cover-share103.cpp.gz" >rank3-degree6-cover-share103.cpp
+          tar -xzf "$S/rank3-degree6-pair-share103.tar.gz"
+          patch -o pairs.cpp rank3-degree6-cover-share103.cpp <pair-share103.patch
+          g++ -O3 -std=c++17 profiles.cpp -o profiles
+          g++ -O3 -std=c++17 pairs.cpp "$L/lib/lean/libcadical.a" -L"$L/lib" -Wl,-rpath,"$L/lib" -lc++ -lc++abi -lunwind -o pairsat
+          ./profiles 6 3 >m3.txt
+          ./profiles 6 4 >m4.txt
+          test "$(head -n1 m3.txt)" = 14402
+          test "$(head -n1 m4.txt)" = 15254
+          python3 "$S/resume103.py" "$S" --out pending
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          jobs = [(m, int(x)) for m in (3, 4)
+                  for x in Path(f'pending/pending-t6-m{m}.txt').read_text().split()
+                  if m == 4 or int(x) % 5 != 0]
+          # Local workers have m=3, i divisible by 5 only. All other
+          # pending cases are partitioned exactly once by round robin.
+          shard = int(os.environ['SHARD'])
+          Path('jobs.tsv').write_text(''.join(f'{m} {i}\n' for m, i in jobs[shard::16]))
+          print(f'A103_SHARD {shard} {len(jobs[shard::16])} of {len(jobs)}')
+          PY
+      - name: Bounded residual exclusion (PASS only on completed UNSAT)
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/a103"
+          export OUT="$RUNNER_TEMP/a103-results"
+          cp jobs.tsv "$OUT/jobs.tsv"
+          git -C "$GITHUB_WORKSPACE" rev-parse HEAD >"$OUT/revision.txt"
+          workers=$(nproc)
+          if [ "$workers" -gt 4 ]; then workers=4; fi
+          xargs -r -n2 -P "$workers" bash -c '
+            m=$1; i=$2
+            CROSS_PENDING103="pending$m.txt" timeout 130 ./pairsat "$i" 6000 <"m$m.txt" >"$OUT/$m-$i.out" 2>"$OUT/$m-$i.err"
+            rc=$?
+            if [ "$rc" -eq 0 ] && grep -q "^PASS $i " "$OUT/$m-$i.out"; then
+              echo "A103_PASS $m $i"
+            else
+              echo "A103_HOLD $m $i $rc"
+            fi
+          ' _ <jobs.tsv | tee "$OUT/ledger.log"
+          sort "$OUT/ledger.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a103-residual-${{ matrix.shard }}
+          path: ${{ runner.temp }}/a103-results
+          retention-days: 7
+          if-no-files-found: warn

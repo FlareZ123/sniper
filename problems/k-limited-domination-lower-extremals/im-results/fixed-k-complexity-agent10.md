@@ -1,0 +1,37 @@
+# Equality with ordinary domination: fixed-k complexity dichotomy
+
+Agent 10, 30 November 2026. Partial progress on Radić, [arXiv:2610.01442v1](https://arxiv.org/abs/2610.01442), §5 Open Problem 1, asking for characterization of graphs with gamma_k^L=gamma. We classify k=1 and prove a sharp complexity barrier for every fixed k>=2, but do not claim a complete all-graph structural characterization.
+
+## Theorem
+For connected graphs of order >=2, gamma_1^L=gamma iff G is C4 or the corona H circ K1 of a connected graph H. This is a consequence of classical results, not a new original solution.
+
+For every fixed integer k>=2, deciding gamma_k^L(G)=gamma(G) is NP-hard, even on connected triangle-free graphs with 1<=k<Delta and certificates consisting of a dominating set of size m and m pairwise disjoint closed neighborhoods (hence gamma=m known exactly). With these certificates as part of the input, the decision problem is NP-complete. All vertices except one have degree <=k+3 (for k=2 this is 5).
+
+## k=1
+Every 1-limited dominating set D has |V-D|<=|D|, by assigning every outside vertex an adjacent member of D, each of which has <=1 outside neighbor. Thus gamma_1^L>=ceil(n/2). In a connected graph of order>=2, either color class of a spanning tree dominates; gamma<=floor(n/2). Equality therefore forces even n and gamma=n/2. By the classical characterization of Payan–Xuong and Fink–Jacobson–Kinch–Roberts, connected graphs with gamma=n/2 are C4 and coronas. In C4, two adjacent vertices form a 1-limited dominating set; in a corona, all original vertices form one because each has exactly its attached leaf outside. Conversely equality follows. For disconnected graphs additivity handles components separately; isolates have both parameters one. See e.g. https://doi.org/10.1007/s10878-019-00454-6 for the classical characterization.
+
+## SAT reduction, uniform for k>=2
+
+Start from 3-CNF with at least two literal occurrences and no repeated variable within any clause (the standard NP-hard version). For each occurrence i make fresh vertices T_i,F_i,P_i,M_i,L_i. Add edges from P_i and M_i to both T_i,F_i, and the edge M_i L_i. For each variable, linearly order its occurrences and join T_i to T_j and F_i to F_j for consecutive occurrences of that variable. These edges will enforce consistency without taking capacity when both endpoints are selected.
+
+Make one real clause vertex per clause, adjacent to T_i if occurrence i is positive in that clause and to F_i if negative. For each occurrence, attach one private dummy vertex to the opposite-sign literal vertex, so each of T_i,F_i has exactly one clause-type neighbor. Also attach k-2 additional distinct private dummy vertices to EACH literal vertex. Each literal now has exactly k-1 real or dummy clause-type neighbors, all distinct. For each dummy vertex b create two fresh vertices h_b,l_b, and edges b h_b and h_b l_b. Finally add a global vertex d adjacent to every real and dummy clause-type vertex, and a private leaf z adjacent to d. There are no other edges.
+
+This is polynomial size for each fixed k. The graph is connected: every local occurrence gadget links through its clause-type neighbor to d, and dummy helpers link similarly. It is triangle-free: local P,M form a bipartite square with T,F; consistency edges form two paths per variable on distinct copies; no real clause contains two copies of the same variable, and dummy vertices have only one literal neighbor. The global d has independent clause-type neighbors and z. Thus no mixed triangle. Each literal has two local edges, k-1 clause-type edges and at most two consistency edges, giving degree <=k+3. Other vertices apart from d have degree <=max(4,3)<=k+3 (real clauses have at most three literal neighbors plus d). The degree of d is #real clauses+#dummy vertices+1>k because there are at least two occurrences, with 2k-3 dummy vertices per occurrence. In particular the instance is in the nontrivial range k<Delta.
+
+### Ordinary domination number, with certificates
+Let R be the number of occurrences and B the number of dummy vertices. The following closed neighborhoods are pairwise disjoint:
+- N[P_i]={P_i,T_i,F_i}, N[L_i]={L_i,M_i} for each occurrence;
+- N[l_b]={l_b,h_b} for every dummy helper;
+- N[z]={z,d}.
+Any dominating set meets each, so gamma>=m=2R+B+1. Equality is witnessed by taking P_i,L_i for all i, h_b for all dummy vertices, and d: all occurrence gadgets dominated, d dominates every real/dummy clause-type vertex and z, and helpers dominate their leaves. These sets supply both ordinary domination and disjoint-neighborhood certificates. Any dominating set of size m takes exactly one vertex from each displayed neighborhood and no real or dummy clause-type vertices.
+
+### If SAT, limited equality
+Choose for each occurrence the literal vertex corresponding to its variable's truth value (T if true, F if false), and M_i. Choose each h_b and choose z instead of d. This set has size m and dominates all vertices: P_i by chosen literal, L_i and opposite literal by M_i; real clauses by a chosen satisfying literal; d by z; dummy vertices and helper leaves by h_b. A chosen literal has P_i outside and its k-1 clause-type neighbors outside, exactly k; M_i and all same-sign consistency neighbors are selected. Each M_i has two outside neighbors (L_i and opposite literal), each helper h_b has two (b,l_b), and z has one (d). Hence k-limited, so gamma_k^L=gamma=m.
+
+### If limited equality, SAT
+Let D be k-limited with |D|=m. It must choose exactly one vertex from each certificate neighborhood, no clause-type vertices. It cannot choose d, because all its neighbors (clause-type vertices and z) would then be outside, more than k. Thus z is chosen. For any selected literal T_i or F_i, its P_i and k-1 clause-type neighbors are outside by the certificate neighborhoods, saturating all k capacity. Consequently its M_i and all its same-sign consistency neighbors must be in D. Propagation along the occurrence chain forces all copies of that variable to choose the same sign, with no other sign selected in those copies. If neither sign is selected anywhere for a variable, assign it arbitrarily. Each real clause vertex is outside D and its only possible selected neighbors are its literal vertices (d absent), so it has a selected literal and is satisfied by the consistent assignment. Thus SAT.
+
+This proves the equivalence for every fixed k>=2. The certificates can be checked in polynomial time; in the explicitly certified problem, a size-m limited dominating set is an NP witness, proving NP-completeness. Without certificates, membership in P^NP[log n] follows by binary search for gamma and gamma_k^L; we make no stronger upper-bound claim for the unrestricted equality language.
+
+## Significance and scope
+The dichotomy complements the upper-extremal classification. It rules out polynomial-time recognition of the lower equality for fixed k>=2 unless P=NP, even when ordinary domination has already been certified exactly. This is not an impossibility theorem for a mathematical characterization. It is not a complete answer to Problem 1 for all k. Božović arXiv:2610.01584v1 Corollary 9 shows NP-completeness of general limited-domination decision for fixed k; it does not give hardness of equality with a certified ordinary optimum. Scoped comparison on 30 November 2026; independent review and comprehensive novelty pending. No original-problem count.

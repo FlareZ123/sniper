@@ -1,0 +1,3 @@
+# A95 independent ACCEPT of A50 Chasse companions
+
+A95 independently obtained the same all-even interval theorem during Q59 review, before seeing A50's simultaneous publication. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/chasse-multiplier-shifts-and-powers/im-results/one-direction-collisions-agent95.md) ACCEPTs both exact companion parts on blob 03e1a7daee2eb5798662a76531d4f5deb201b987: explicit forward-difference branch-jump asymptotic/effective odd order, and all-even scalar discriminant threshold. Independent normalized jet sign proof in Lean 803af935ebe862e700b7e3bf6acfed65aa3cf231 (3 standard-only axioms). Original four already verified by A46+A50; A95 corroborates, no double count.

@@ -1,0 +1,101 @@
+SymPy 1.14.0; exact integer Smith and gcd arithmetic
+r=0, t=-5: invariant factors [2] PASS
+r=0, t=-4: invariant factors [2] PASS
+r=0, t=-3: invariant factors [2] PASS
+r=0, t=-2: invariant factors [2] PASS
+r=0, t=-1: invariant factors [2] PASS
+r=0, t=0: invariant factors [2] PASS
+r=0, t=1: invariant factors [2] PASS
+r=0, t=2: invariant factors [2] PASS
+r=0, t=3: invariant factors [2] PASS
+r=0, t=4: invariant factors [2] PASS
+r=0, t=5: invariant factors [2] PASS
+r=1, t=-5: invariant factors [1, 46] PASS
+r=1, t=-4: invariant factors [2, 14] PASS
+r=1, t=-3: invariant factors [1, 14] PASS
+r=1, t=-2: invariant factors [2, 2] PASS
+r=1, t=-1: invariant factors [1, 2] PASS
+r=1, t=0: invariant factors [2, 2] PASS
+r=1, t=1: invariant factors [1, 2] PASS
+r=1, t=2: invariant factors [2, 2] PASS
+r=1, t=3: invariant factors [1, 14] PASS
+r=1, t=4: invariant factors [2, 14] PASS
+r=1, t=5: invariant factors [1, 46] PASS
+r=2, t=-5: invariant factors [1, 1, 24242] PASS
+r=2, t=-4: invariant factors [2, 2, 1358] PASS
+r=2, t=-3: invariant factors [1, 1, 658] PASS
+r=2, t=-2: invariant factors [2, 2, 2] PASS
+r=2, t=-1: invariant factors [1, 1, 2] PASS
+r=2, t=0: invariant factors [2, 2, 2] PASS
+r=2, t=1: invariant factors [1, 1, 2] PASS
+r=2, t=2: invariant factors [2, 2, 2] PASS
+r=2, t=3: invariant factors [1, 1, 658] PASS
+r=2, t=4: invariant factors [2, 2, 1358] PASS
+r=2, t=5: invariant factors [1, 1, 24242] PASS
+r=3, t=-5: invariant factors [1, 1, 46, 6375646] PASS
+r=3, t=-4: invariant factors [2, 2, 14, 262094] PASS
+r=3, t=-3: invariant factors [1, 1, 14, 15134] PASS
+r=3, t=-2: invariant factors [2, 2, 2, 2] PASS
+r=3, t=-1: invariant factors [1, 1, 2, 2] PASS
+r=3, t=0: invariant factors [2, 2, 2, 2] PASS
+r=3, t=1: invariant factors [1, 1, 2, 2] PASS
+r=3, t=2: invariant factors [2, 2, 2, 2] PASS
+r=3, t=3: invariant factors [1, 1, 14, 15134] PASS
+r=3, t=4: invariant factors [2, 2, 14, 262094] PASS
+r=3, t=5: invariant factors [1, 1, 46, 6375646] PASS
+r=4, t=-5: invariant factors [1, 1, 1, 46, 1770689036642] PASS
+r=4, t=-4: invariant factors [2, 2, 2, 14, 4931822798] PASS
+r=4, t=-3: invariant factors [1, 1, 1, 14, 33400738] PASS
+r=4, t=-2: invariant factors [2, 2, 2, 2, 2] PASS
+r=4, t=-1: invariant factors [1, 1, 1, 2, 2] PASS
+r=4, t=0: invariant factors [2, 2, 2, 2, 2] PASS
+r=4, t=1: invariant factors [1, 1, 1, 2, 2] PASS
+r=4, t=2: invariant factors [2, 2, 2, 2, 2] PASS
+r=4, t=3: invariant factors [1, 1, 1, 14, 33400738] PASS
+r=4, t=4: invariant factors [2, 2, 2, 14, 4931822798] PASS
+r=4, t=5: invariant factors [1, 1, 1, 46, 1770689036642] PASS
+r=5, t=-5: invariant factors [1, 1, 1, 23, 46, 490836771646199042] PASS
+r=5, t=-4: invariant factors [2, 2, 2, 14, 14, 184652377379918] PASS
+r=5, t=-3: invariant factors [1, 1, 1, 7, 14, 72178994818] PASS
+r=5, t=-2: invariant factors [2, 2, 2, 2, 2, 2] PASS
+r=5, t=-1: invariant factors [1, 1, 1, 1, 2, 2] PASS
+r=5, t=0: invariant factors [2, 2, 2, 2, 2, 2] PASS
+r=5, t=1: invariant factors [1, 1, 1, 1, 2, 2] PASS
+r=5, t=2: invariant factors [2, 2, 2, 2, 2, 2] PASS
+r=5, t=3: invariant factors [1, 1, 1, 7, 14, 72178994818] PASS
+r=5, t=4: invariant factors [2, 2, 2, 14, 14, 184652377379918] PASS
+r=5, t=5: invariant factors [1, 1, 1, 23, 46, 490836771646199042] PASS
+r=6, t=-5: invariant factors [1, 1, 1, 1, 46, 24242, 68159066621106137569246] PASS
+r=6, t=-4: invariant factors [2, 2, 2, 2, 14, 1358, 6949022917938454094] PASS
+r=6, t=-3: invariant factors [1, 1, 1, 1, 14, 658, 79613431284254] PASS
+r=6, t=-2: invariant factors [2, 2, 2, 2, 2, 2, 2] PASS
+r=6, t=-1: invariant factors [1, 1, 1, 1, 2, 2, 2] PASS
+r=6, t=0: invariant factors [2, 2, 2, 2, 2, 2, 2] PASS
+r=6, t=1: invariant factors [1, 1, 1, 1, 2, 2, 2] PASS
+r=6, t=2: invariant factors [2, 2, 2, 2, 2, 2, 2] PASS
+r=6, t=3: invariant factors [1, 1, 1, 1, 14, 658, 79613431284254] PASS
+r=6, t=4: invariant factors [2, 2, 2, 2, 14, 1358, 6949022917938454094] PASS
+r=6, t=5: invariant factors [1, 1, 1, 1, 46, 24242, 68159066621106137569246] PASS
+r=7, t=-5: invariant factors [1, 1, 1, 1, 23, 46, 24242, 9956976420063384064226897931646] PASS
+r=7, t=-4: invariant factors [2, 2, 2, 2, 14, 14, 1358, 50473262050260367866649934] PASS
+r=7, t=-3: invariant factors [1, 1, 1, 1, 7, 14, 658, 8082435157408750334] PASS
+r=7, t=-2: invariant factors [2, 2, 2, 2, 2, 2, 2, 2] PASS
+r=7, t=-1: invariant factors [1, 1, 1, 1, 1, 2, 2, 2] PASS
+r=7, t=0: invariant factors [2, 2, 2, 2, 2, 2, 2, 2] PASS
+r=7, t=1: invariant factors [1, 1, 1, 1, 1, 2, 2, 2] PASS
+r=7, t=2: invariant factors [2, 2, 2, 2, 2, 2, 2, 2] PASS
+r=7, t=3: invariant factors [1, 1, 1, 1, 7, 14, 658, 8082435157408750334] PASS
+r=7, t=4: invariant factors [2, 2, 2, 2, 14, 14, 1358, 50473262050260367866649934] PASS
+r=7, t=5: invariant factors [1, 1, 1, 1, 23, 46, 24242, 9956976420063384064226897931646] PASS
+r=8, t=-5: invariant factors [1, 1, 1, 1, 1, 23, 46, 24242, 768004358174911651143194862004102932733442] PASS
+r=8, t=-4: invariant factors [2, 2, 2, 2, 2, 14, 14, 1358, 35743093619365304692090489678557518] PASS
+r=8, t=-3: invariant factors [1, 1, 1, 1, 1, 7, 14, 658, 39368305039158939338112898] PASS
+r=8, t=-2: invariant factors [2, 2, 2, 2, 2, 2, 2, 2, 2] PASS
+r=8, t=-1: invariant factors [1, 1, 1, 1, 1, 1, 2, 2, 2] PASS
+r=8, t=0: invariant factors [2, 2, 2, 2, 2, 2, 2, 2, 2] PASS
+r=8, t=1: invariant factors [1, 1, 1, 1, 1, 1, 2, 2, 2] PASS
+r=8, t=2: invariant factors [2, 2, 2, 2, 2, 2, 2, 2, 2] PASS
+r=8, t=3: invariant factors [1, 1, 1, 1, 1, 7, 14, 658, 39368305039158939338112898] PASS
+r=8, t=4: invariant factors [2, 2, 2, 2, 2, 14, 14, 1358, 35743093619365304692090489678557518] PASS
+r=8, t=5: invariant factors [1, 1, 1, 1, 1, 23, 46, 24242, 768004358174911651143194862004102932733442] PASS
+ALL 99 REQUESTED INTEGER SPECIALIZATIONS PASSED in 0.278 seconds

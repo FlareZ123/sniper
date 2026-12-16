@@ -1,0 +1,124 @@
+name: Stirling occupancy order-24 exact fibre bound
+run-name: Stirling occupancy n24 (${{ inputs.shard_count }} shards)
+on:
+  workflow_dispatch:
+    inputs:
+      shard_count:
+        description: Number of initial shards to run (128 completes the partition)
+        required: true
+        type: choice
+        default: "128"
+        options:
+          - "1"
+          - "8"
+          - "32"
+          - "64"
+          - "128"
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      shards: ${{ steps.matrix.outputs.shards }}
+    steps:
+      - name: Select exactly the requested initial shards
+        id: matrix
+        env:
+          SHARD_COUNT: ${{ inputs.shard_count }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os
+          count = int(os.environ["SHARD_COUNT"])
+          if count not in (1, 8, 32, 64, 128):
+              raise SystemExit(f"invalid shard count: {count}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("shards=" + json.dumps(list(range(count)), separators=(",", ":")), file=out)
+          PY
+  shard:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 32
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build, verify the canonical rank, and exhaust this shard
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/stirling-lucky-polynomials/sims
+          g++ -O3 -std=c++17 canonical_rank14.cpp -o canonical_rank14
+          ./canonical_rank14
+          python3 make_seeded24.py
+          g++ -O3 -std=c++17 seeded_threshold24.cpp -o seeded_threshold24
+          ./seeded_threshold24 24 19 3 128 "${{ matrix.shard }}" 2>&1 | tee "n24-shard-${{ matrix.shard }}.log"
+      - name: Preserve exact shard transcript
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: n24-shard-${{ matrix.shard }}
+          path: problems/stirling-lucky-polynomials/sims/n24-shard-${{ matrix.shard }}.log
+          if-no-files-found: warn
+          retention-days: 30
+  aggregate:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download completed shard transcripts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: n24-shard-*
+          path: n24-logs
+          merge-multiple: true
+        continue-on-error: true
+      - name: Verify the requested partition
+        env:
+          SHARD_COUNT: ${{ inputs.shard_count }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          expected = int(os.environ["SHARD_COUNT"])
+          files = list(Path("n24-logs").glob("n24-shard-*.log"))
+          rx = re.compile(r"^n=24 threshold=479001600 shards=128 shard=(\d+) ambiguous_roots=(\d+) selected=(\d+) seedtested=(\d+) seedpruned=(\d+) peak=(\d+) tested=(\d+) pruned=(\d+) PASS$")
+          rows = {}
+          for path in files:
+              m = rx.fullmatch(path.read_text().splitlines()[-1].strip())
+              if not m:
+                  raise SystemExit(f"missing exact terminal PASS in {path}")
+              row = tuple(map(int, m.groups()))
+              shard, roots, selected, seedtested, seedpruned, peak, tested, pruned = row
+              if shard in rows or shard >= expected:
+                  raise SystemExit(f"duplicate or unrequested shard {shard}")
+              rows[shard] = row
+          missing = sorted(set(range(expected)) - set(rows))
+          if missing:
+              raise SystemExit(f"missing shard transcripts: {missing[:20]} (total {len(missing)})")
+          root_counts = {r[1] for r in rows.values()}
+          if len(root_counts) != 1:
+              raise SystemExit(f"inconsistent global root counts: {root_counts}")
+          selected_total = sum(r[2] for r in rows.values())
+          roots = next(iter(root_counts))
+          if expected == 128 and selected_total != roots:
+              raise SystemExit(f"partition is not exhaustive: selected={selected_total}, roots={roots}")
+          print(f"PASS: {expected}/{expected} shards; selected={selected_total}; global ambiguous roots={roots}")
+          print(f"seedtested={sum(r[3] for r in rows.values())}; seedpruned={sum(r[4] for r in rows.values())}")
+          print(f"tested={sum(r[6] for r in rows.values())}; pruned={sum(r[7] for r in rows.values())}")
+          PY
+      - name: Preserve aggregate summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: n24-aggregate
+          path: n24-logs
+          if-no-files-found: warn
+          retention-days: 30

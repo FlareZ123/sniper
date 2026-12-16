@@ -1,0 +1,389 @@
+import HubModules8
+
+set_option warningAsError true
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+
+namespace HubFamily8
+open HubModules8
+
+/-- Actual vertices of a paired-hub-module graph, with distinct sorts. -/
+inductive Vertex (C M : Type) where
+  | center : C → Vertex C M
+  | hub : M → Bool → Vertex C M
+  | body : M → B → Vertex C M
+  deriving DecidableEq
+
+open Vertex
+variable {C M : Type}
+
+/-- Each hub belongs to the special vertex given by endpoint; its other
+neighbors are its mate and the matching parity half of its own body. -/
+def Adj (endpoint : M → Bool → C) : Vertex C M → Vertex C M → Prop
+  | center c, hub m p => endpoint m p = c
+  | hub m p, center c => endpoint m p = c
+  | hub m p, hub n q => m = n ∧ p ≠ q
+  | hub m p, body n x => m = n ∧ parity x = p
+  | body n x, hub m p => m = n ∧ parity x = p
+  | body m x, body n y => m = n ∧ bodyAdj x y = true
+  | _, _ => False
+
+abbrev Selection (C M : Type) := Vertex C M → Bool
+
+def Dominates (e : M → Bool → C) (S : Selection C M) : Prop :=
+  ∀ v, S v = true ∨ ∃ w, S w = true ∧ Adj e v w
+
+def Total (e : M → Bool → C) (S : Selection C M) : Prop :=
+  ∀ v, ∃ w, S w = true ∧ Adj e v w
+
+def Restrained (e : M → Bool → C) (S : Selection C M) : Prop :=
+  ∀ v, S v = false → (∃ w, S w = true ∧ Adj e v w) ∧ (∃ w, S w = false ∧ Adj e v w)
+
+theorem total_dom {e : M → Bool → C} {S : Selection C M} (h : Total e S) : Dominates e S :=
+  fun v => Or.inr (h v)
+
+theorem restrained_dom {e : M → Bool → C} {S : Selection C M} (h : Restrained e S) : Dominates e S := by
+  intro v
+  cases hv : S v
+  · exact Or.inr (h v hv).1
+  · exact Or.inl rfl
+
+theorem body_symm : ∀ x y : B, bodyAdj x y = bodyAdj y x := by decide
+
+theorem body_irrefl : ∀ x : B, bodyAdj x x = false := by decide
+
+theorem adj_symm (e : M → Bool → C) : ∀ v w, Adj e v w → Adj e w v := by
+  intro v w h
+  cases v <;> cases w <;> simp [Adj] at h ⊢
+  · exact h
+  · exact h
+  · exact ⟨h.1.symm, Ne.symm h.2⟩
+  · exact h
+  · exact h
+  · exact ⟨h.1.symm, by rw [body_symm]; exact h.2⟩
+
+theorem adj_irrefl (e : M → Bool → C) : ∀ v, ¬ Adj e v v := by
+  intro v
+  cases v <;> simp [Adj, body_irrefl]
+
+def selectedBody (S : Selection C M) (m : M) : List B :=
+  (List.finRange 12).filter (fun x => S (body m x))
+
+def moduleVertices (m : M) : List (Vertex C M) :=
+  hub m false :: hub m true :: (List.finRange 12).map (body m)
+
+def vertices (cs : List C) (ms : List M) : List (Vertex C M) :=
+  cs.map center ++ ms.flatMap moduleVertices
+
+def card (cs : List C) (ms : List M) (S : Selection C M) : Nat :=
+  (vertices cs ms).countP S
+
+def cost (S : Selection C M) (m : M) : Nat :=
+  boolCount (S (hub m false)) + boolCount (S (hub m true)) + (selectedBody S m).length
+
+def isAffected (S : Selection C M) (m : M) : Bool :=
+  affected (S (hub m false)) (S (hub m true))
+
+theorem missing_hub_cover (e : M → Bool → C) (S : Selection C M) (h : Dominates e S) (m : M) :
+    ∀ x : B, (if parity x then S (hub m true) else S (hub m false)) = false → covers (selectedBody S m) x := by
+  intro x hx
+  have hm : S (hub m (parity x)) = false := by
+    cases hpar : parity x <;> simpa [hpar] using hx
+  rcases h (body m x) with hs | ⟨w, hw, hadj⟩
+  · exact ⟨x, List.mem_filter.mpr ⟨List.mem_finRange x, hs⟩, Or.inl rfl⟩
+  · cases w with
+    | center c => exact False.elim hadj
+    | hub n p =>
+      rcases hadj with ⟨en, ep⟩
+      subst n
+      subst p
+      rw [hm] at hw
+      contradiction
+    | body n y =>
+      rcases hadj with ⟨en, ey⟩
+      subst n
+      exact ⟨y, List.mem_filter.mpr ⟨List.mem_finRange y, hw⟩, Or.inr ey⟩
+
+theorem module_cost_literal (e : M → Bool → C) (S : Selection C M) (h : Dominates e S) (m : M) :
+    2 ≤ cost S m :=
+  module_cost _ _ _ (missing_hub_cover e S h m)
+
+/-- An affected cheap module requires at least one selected endpoint center. -/
+theorem cheap_module_center (e : M → Bool → C) (S : Selection C M) (h : Restrained e S) (m : M)
+    (ha : isAffected S m = true) (hcost : cost S m ≤ 2) :
+    ∃ p : Bool, S (center (e m p)) = true := by
+  obtain ⟨hl,hr,p,hp⟩ := cheap_module _ _ _ (missing_hub_cover e S (restrained_dom h) m) ha hcost
+  have hu : S (hub m (!p)) = false := by cases p <;> simp [hl,hr]
+  obtain ⟨w,hw,hadj⟩ := (h (hub m (!p)) hu).1
+  cases w with
+  | center c =>
+    change e m (!p) = c at hadj
+    exact ⟨!p,hadj ▸ hw⟩
+  | hub n q =>
+    rcases hadj with ⟨hn,hq⟩
+    subst n
+    cases q <;> simp [hl,hr] at hw
+  | body n x =>
+    rcases hadj with ⟨hn,hq⟩
+    subst n
+    have hx : x ∈ selectedBody S m := List.mem_filter.mpr ⟨List.mem_finRange x,hw⟩
+    have he := hp x hx
+    rw [he] at hq
+    cases p <;> contradiction
+
+theorem module_card (S : Selection C M) (m : M) :
+    (moduleVertices m).countP S = cost S m := by
+  simp [moduleVertices, cost, List.countP_cons, List.countP_map, selectedBody,
+    boolCount, ← List.countP_eq_length_filter, Function.comp_def]
+  omega
+
+theorem card_formula (cs : List C) (ms : List M) (S : Selection C M) :
+    card cs ms S = cs.countP (fun c => S (center c)) + (ms.map (cost S)).sum := by
+  rw [card, vertices, List.countP_append, List.countP_map, List.countP_flatMap]
+  simp only [Function.comp_def, module_card]
+
+def expensive (S : Selection C M) (m : M) : Bool := decide (3 ≤ cost S m)
+
+theorem sum_cost_lower (e : M → Bool → C) (S : Selection C M) (h : Dominates e S) (ms : List M) :
+    2 * ms.length + ms.countP (expensive S) ≤ (ms.map (cost S)).sum := by
+  induction ms with
+  | nil => simp
+  | cons m ms ih =>
+    have hm := module_cost_literal e S h m
+    simp only [List.length_cons, List.countP_cons, List.map_cons, List.sum_cons]
+    by_cases hc : 3 ≤ cost S m <;> simp [expensive,hc] <;> omega
+
+theorem dom_lower (e : M → Bool → C) (cs : List C) (ms : List M) (S : Selection C M)
+    (h : Dominates e S) : 2 * ms.length ≤ card cs ms S := by
+  have hm := sum_cost_lower e S h ms
+  rw [card_formula]
+  omega
+
+def expensiveEndpoints (e : M → Bool → C) (S : Selection C M) (ms : List M) : List C :=
+  (ms.filter (expensive S)).flatMap (fun m => [e m false,e m true])
+
+theorem endpoint_count (e : M → Bool → C) (S : Selection C M) (ms : List M) :
+    (expensiveEndpoints e S ms).length = 2 * ms.countP (expensive S) := by
+  unfold expensiveEndpoints
+  rw [List.length_flatMap, List.countP_eq_length_filter]
+  generalize ms.filter (expensive S) = xs
+  induction xs with
+  | nil => simp
+  | cons x xs ih => simp at ih ⊢; omega
+
+theorem centers_partition (cs : List C) (S : Selection C M) :
+    cs.length = cs.countP (fun c => S (center c)) + (cs.filter (fun c => !S (center c))).length := by
+  induction cs with
+  | nil => simp
+  | cons c cs ih =>
+    cases h : S (center c) <;> simp [h, ih] <;> omega
+
+/-- All hubs form a total dominating set. -/
+def allHubs : Selection C M
+  | hub _ _ => true
+  | _ => false
+
+theorem all_hubs_total (e : M → Bool → C) (incident : ∀ c : C, ∃ m p, e m p = c) : Total e allHubs := by
+  intro v
+  cases v with
+  | center c => obtain ⟨m,p,h⟩ := incident c; exact ⟨hub m p, rfl, h⟩
+  | hub m p => exact ⟨hub m (!p), rfl, rfl, by cases p <;> decide⟩
+  | body m x => exact ⟨hub m (parity x), rfl, rfl, rfl⟩
+
+theorem all_hubs_card (cs : List C) (ms : List M) : card cs ms (allHubs : Selection C M) = 2*ms.length := by
+  rw [card_formula]
+  simp only [allHubs, List.countP_false, Function.const_apply]
+  have hm : ∀ m : M, cost (allHubs : Selection C M) m = 2 := by
+    intro m; simp [cost, allHubs, boolCount, selectedBody]
+  induction ms with
+  | nil => simp
+  | cons m ms ih => simp [hm] at *; omega
+
+/-- The selected center set and the side of the cheap pair in each chosen module. -/
+def restrainedWitness (cent : C → Bool) (choose : M → Option Bool) : Selection C M
+  | center c => cent c
+  | hub m _ => (choose m).isNone
+  | body m x => match choose m with
+    | none => false
+    | some p => (bodyPair p).contains x
+
+theorem body_has_neighbor : ∀ x : B, ∃ y : B, bodyAdj x y = true := by decide
+
+theorem restrained_witness (e : M → Bool → C) (cent : C → Bool) (choose : M → Option Bool)
+    (chosen : ∀ c : C, cent c = false → ∃ m p, (choose m).isSome = true ∧ e m p = c)
+    (unchosen : ∀ c : C, cent c = false → ∃ m p, choose m = none ∧ e m p = c)
+    (opp : ∀ m p, choose m = some p → cent (e m (!p)) = true) :
+    Restrained e (restrainedWitness cent choose) := by
+  intro v hv
+  cases v with
+  | center c =>
+    obtain ⟨m,p,hm,he⟩ := chosen c hv
+    obtain ⟨n,q,hn,hf⟩ := unchosen c hv
+    refine ⟨⟨hub n q, by simp [restrainedWitness,hn], hf⟩, ⟨hub m p, ?_, he⟩⟩
+    cases hch : choose m <;> simp_all [restrainedWitness]
+  | hub m p =>
+    cases hm : choose m with
+    | none => simp [restrainedWitness,hm] at hv
+    | some q =>
+      refine ⟨?_,⟨hub m (!p),by simp [restrainedWitness,hm],rfl,by cases p <;> decide⟩⟩
+      by_cases hp : p = q
+      · subst q
+        obtain ⟨y,hy,hpar⟩ := pair_meets_half p
+        exact ⟨body m y,by simp [restrainedWitness,hm,hy],rfl,hpar⟩
+      · have he : p = !q := by cases p <;> cases q <;> simp at hp ⊢
+        subst p
+        exact ⟨center (e m (!q)),opp m q hm,rfl⟩
+  | body m x =>
+    cases hm : choose m with
+    | none =>
+      obtain ⟨y,hy⟩ := body_has_neighbor x
+      exact ⟨⟨hub m (parity x),by simp [restrainedWitness,hm],rfl,rfl⟩,
+        ⟨body m y,by simp [restrainedWitness,hm],rfl,hy⟩⟩
+    | some p =>
+      have hx : x ∉ bodyPair p := by simpa [restrainedWitness,hm] using hv
+      obtain ⟨y,hy,hd⟩ := pair_dominates p x
+      have hadj : bodyAdj x y = true := hd.resolve_left (by intro h; exact hx (h ▸ hy))
+      obtain ⟨z,hz,haz⟩ := body_nonisolate_after_pair p x hx
+      exact ⟨⟨body m y,by simp [restrainedWitness,hm,hy],rfl,hadj⟩,
+        ⟨body m z,by simp [restrainedWitness,hm,hz],rfl,haz⟩⟩
+
+theorem pair_filter_count : ∀ p : Bool, ((List.finRange 12).filter (fun x => decide (x ∈ bodyPair p))).length = 2 := by decide
+
+theorem witness_module_cost (cent : C → Bool) (choose : M → Option Bool) (m : M) :
+    cost (restrainedWitness cent choose) m = 2 := by
+  cases hm : choose m with
+  | none => simp [cost,boolCount,restrainedWitness,hm,selectedBody]
+  | some p => simp [cost,boolCount,restrainedWitness,hm,selectedBody,pair_filter_count]
+
+theorem witness_card (cs : List C) (ms : List M) (cent : C → Bool) (choose : M → Option Bool) :
+    card cs ms (restrainedWitness cent choose) = 2*ms.length + cs.countP cent := by
+  rw [card_formula]
+  change cs.countP cent + (ms.map (cost (restrainedWitness cent choose))).sum = 2*ms.length + cs.countP cent
+  induction ms with
+  | nil => simp
+  | cons m ms ih =>
+    simp only [List.map_cons, List.sum_cons, List.length_cons, witness_module_cost]
+    omega
+
+#print axioms adj_symm
+#print axioms adj_irrefl
+#print axioms missing_hub_cover
+#print axioms cheap_module_center
+#print axioms module_cost_literal
+#print axioms dom_lower
+#print axioms all_hubs_total
+#print axioms all_hubs_card
+#print axioms restrained_witness
+#print axioms witness_card
+
+/-- An injective image of a nodup list is nodup. -/
+theorem map_nodup {A B' : Type} (f : A → B') (hf : Function.Injective f)
+    {xs : List A} (hx : xs.Nodup) : (xs.map f).Nodup := by
+  apply List.pairwise_map.mpr
+  exact hx.imp (fun hne he => hne (hf he))
+
+theorem module_vertices_nodup (m : M) : (moduleVertices m : List (Vertex C M)).Nodup := by
+  simp only [moduleVertices, List.nodup_cons, List.mem_cons, List.mem_map]
+  refine ⟨?_, ?_, ?_⟩
+  · simp
+  · simp
+  · apply map_nodup (body m) _ (List.nodup_finRange 12)
+    intro x y he
+    injection he
+
+def modLabel : Vertex C M → Option M
+  | center _ => none
+  | hub m _ => some m
+  | body m _ => some m
+
+theorem member_module_label (m : M) (v : Vertex C M) (h : v ∈ moduleVertices m) : modLabel v = some m := by
+  simp only [moduleVertices, List.mem_cons, List.mem_map] at h
+  rcases h with h | h | ⟨x,hx,h⟩
+  · subst v; rfl
+  · subst v; rfl
+  · subst v; rfl
+
+theorem vertices_nodup (cs : List C) (ms : List M) (hc : cs.Nodup) (hm : ms.Nodup) :
+    (vertices cs ms).Nodup := by
+  rw [vertices, List.nodup_append]
+  refine ⟨map_nodup center (by intro a b h; injection h) hc, ?_, ?_⟩
+  · apply List.pairwise_flatMap.mpr
+    refine ⟨fun m _ => module_vertices_nodup m, ?_⟩
+    apply hm.imp
+    intro m n hne x hx y hy he
+    have hl := member_module_label m x hx
+    have hr := member_module_label n y hy
+    rw [he, hr] at hl
+    exact hne (Option.some.inj hl).symm
+  · intro a ha b hb he
+    obtain ⟨c,_,rfl⟩ := List.mem_map.mp ha
+    obtain ⟨m,_,hb⟩ := List.mem_flatMap.mp hb
+    subst b
+    have h := member_module_label m (center c) hb
+    contradiction
+
+theorem vertices_complete (cs : List C) (ms : List M) (hc : ∀ c : C, c ∈ cs) (hm : ∀ m : M, m ∈ ms) :
+    ∀ v : Vertex C M, v ∈ vertices cs ms := by
+  intro v
+  cases v with
+  | center c => exact List.mem_append_left _ (List.mem_map.mpr ⟨c,hc c,rfl⟩)
+  | hub m p =>
+    apply List.mem_append_right _
+    apply List.mem_flatMap.mpr
+    refine ⟨m,hm m,?_⟩
+    cases p <;> simp [moduleVertices]
+  | body m x =>
+    apply List.mem_append_right _
+    exact List.mem_flatMap.mpr ⟨m,hm m,by simp [moduleVertices]⟩
+
+theorem vertices_length (cs : List C) (ms : List M) : (vertices cs ms).length = cs.length + 14*ms.length := by
+  simp only [vertices, List.length_append, List.length_map, List.length_flatMap]
+  congr 1
+  induction ms with
+  | nil => simp
+  | cons m ms ih => simp [moduleVertices] at ih ⊢; omega
+
+/-- A list certificate for degree: an exact duplicate-free enumeration of
+all open neighbours, with its cardinality. -/
+def Degree (e : M → Bool → C) (v : Vertex C M) (d : Nat) : Prop :=
+  ∃ ns : List (Vertex C M), ns.Nodup ∧ ns.length = d ∧ ∀ w, w ∈ ns ↔ Adj e v w
+
+def hubNeighbours (e : M → Bool → C) (m : M) (p : Bool) : List (Vertex C M) :=
+  center (e m p) :: hub m (!p) ::
+    ((List.finRange 12).filter (fun x => parity x == p)).map (body m)
+
+def bodyNeighbours (m : M) (x : B) : List (Vertex C M) :=
+  hub m (parity x) :: ((List.finRange 12).filter (bodyAdj x)).map (body m)
+
+theorem hub_degree (e : M → Bool → C) (m : M) (p : Bool) : Degree e (hub m p) 8 := by
+  refine ⟨hubNeighbours e m p, ?_, ?_, ?_⟩
+  · simp only [hubNeighbours, List.nodup_cons, List.mem_cons, List.mem_map]
+    refine ⟨by simp, by simp, ?_⟩
+    apply map_nodup (body m) (by intro x y h; injection h)
+    exact List.Nodup.sublist List.filter_sublist (List.nodup_finRange 12)
+  · simp only [hubNeighbours, List.length_cons, List.length_map, parity_degree]
+  · intro w
+    cases w with
+    | center c => simp [hubNeighbours, Adj]; exact eq_comm
+    | hub n q => cases p <;> cases q <;> simp [hubNeighbours, Adj] <;> exact eq_comm
+    | body n x => simp [hubNeighbours, Adj, and_comm]
+
+theorem body_degree_literal (e : M → Bool → C) (m : M) (x : B) : Degree e (body m x) 8 := by
+  refine ⟨bodyNeighbours m x, ?_, ?_, ?_⟩
+  · simp only [bodyNeighbours, List.nodup_cons, List.mem_map]
+    refine ⟨by simp, ?_⟩
+    apply map_nodup (body m) (by intro a b h; injection h)
+    exact List.Nodup.sublist List.filter_sublist (List.nodup_finRange 12)
+  · simp only [bodyNeighbours, List.length_cons, List.length_map, body_degree]
+  · intro w
+    cases w with
+    | center c => simp [bodyNeighbours, Adj]
+    | hub n p => simp [bodyNeighbours, Adj]; intro _; exact eq_comm
+    | body n y => simp [bodyNeighbours, Adj, and_comm]
+
+#print axioms vertices_nodup
+#print axioms vertices_complete
+#print axioms vertices_length
+#print axioms hub_degree
+#print axioms body_degree_literal
+end HubFamily8

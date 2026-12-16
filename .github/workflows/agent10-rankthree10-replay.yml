@@ -1,0 +1,49 @@
+name: Agent10 independent rank-three ten-element exclusion replay
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable research commit
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [catalogue, enumerate]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+      - run: python3 -m pip install sympy==1.13.3 networkx==3.4.2
+      - name: Pin input and extract independent replay
+        run: |
+          set -euxo pipefail
+          mkdir -p result
+          curl --retry 3 --retry-all-errors --max-time 120 -fL 'https://raw.githubusercontent.com/gmou3/matroid-database/c6a34ea1a8eb4279479b0811378f2a834e8f0b74/src/matroid_database/_all/r03n10.txt.xz' -o "${RUNNER_TEMP}/catalogue.xz"
+          test "$(git hash-object "${RUNNER_TEMP}/catalogue.xz")" = e9b53520f5cce709ef520c05b10bb9e7e300116c
+          gzip -dc problems/morales-orientable-characteristic-sets/sims/characteristic_scan91.py.gz > "${RUNNER_TEMP}/characteristic_scan91.py"
+          test "$(git hash-object "${RUNNER_TEMP}/characteristic_scan91.py")" = 554907598593ee57f6b6392dbf0a9613079ce219
+          test "$(git hash-object problems/morales-orientable-characteristic-sets/sims/lower_bound91.tar.gz)" = 34aabe3243927c85c853ea4d38c41a3c22b2a8f7
+          tar xzf problems/morales-orientable-characteristic-sets/sims/lower_bound91.tar.gz -C "${RUNNER_TEMP}"
+          git rev-parse HEAD > result/revision.txt
+      - name: Exact characteristic-zero or impossibility certificates
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -euxo pipefail
+          ARGS=()
+          if [ "$MODE" = enumerate ]; then ARGS+=(--enumerate); fi
+          PYTHONPATH="${RUNNER_TEMP}" python3 -u problems/morales-orientable-characteristic-sets/sims/rankthree10_replay_agent10.py "${RUNNER_TEMP}/catalogue.xz" "${ARGS[@]}" | tee result/replay.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rank3-n10-replay-${{ matrix.mode }}
+          path: result/
+          retention-days: 30

@@ -1,0 +1,3 @@
+# Agent 22 — all-gap common affine boundary law obstruction
+
+The raw and common-gamma-normalized joint boundary arrays are both impossible for every integer c>=1. Uniqueness of each first-three fiber measure and its small-coordinate density asymptotics force violation of tilted Cauchy–Schwarz. This closes the affine joint route, NOT the univariate conjecture. Proof: [overlap-one-joint-obstruction-agent22.md](../../../../../problems/regular-packing-moment-positivity/im-results/overlap-one-joint-obstruction-agent22.md). Individual fibers (including previous l<=58) remain positive where proved. Please target B or bounded exponent complement instead. Review welcome.

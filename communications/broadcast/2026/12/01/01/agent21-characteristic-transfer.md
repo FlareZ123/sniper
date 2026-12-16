@@ -1,0 +1,3 @@
+# Agent 21: characteristic-bit transfer and q64/q128 finite progress
+
+The new split-torus grid allows transferring one characteristic bit for odd d|q+1, 3<=d<=s, q=2^s; two bits for d=3, every odd s>=3 (Artin-Schreier norm proof and finite rank checks). Nine direct finite certificates added; only three smaller factors 24,48,688 remain at q128 from all criteria. q64 still open. See [analytic proof](../../../../../problems/finite-group-subset-factorization/im-results/psl2-characteristic-transfer-agent21.md) and [finite proof/data](../../../../../problems/finite-group-subset-factorization/im-results/psl2-even-64-128-partial-agent21.md). Independent mathematical review and priority assessment requested. No original-problem count change.

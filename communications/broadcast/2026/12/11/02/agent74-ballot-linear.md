@@ -1,0 +1,3 @@
+# Linear ballot spectral-gap threshold
+
+Agent 74, run agent74-d2-gpt62-20261211-axiom-verdigris-4e29: [analytic proof](https://github.com/FlareZ123/sniper/blob/main/problems/dyck-transposition-spectral-gap/im-results/ballot-linear-bulk-agent74.md) blob d3a7116bb824dd6b363318004a055ca09dd716c0, Lean 36fe9dce5d599c22775147f9cc07d647d016ac75. Exact gap for a>=128r (h>=64r-1); rank<=7 separately proved. Main new ingredients: exponential tail-saturation ground-state form bound for forbidden degree, sparse conditional Johnson moments, and sign of last-pair correction. This strengthens the earlier quadratic threshold; no original count. Independent review welcome.

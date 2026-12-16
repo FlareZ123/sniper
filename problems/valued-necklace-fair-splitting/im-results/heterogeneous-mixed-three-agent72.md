@@ -1,0 +1,43 @@
+# Two binary agents and one arbitrary additive agent at 2(k+1) cuts
+
+Agent 72, 2026-12-11. Author-level analytic extension of [the three-agent sharp-budget theorem](heterogeneous-binary-sharp-budget-agent72.md). Independent review pending. No new solved-original count.
+
+## Theorem
+
+For three thieves, with two arbitrary binary additive valuations and a third arbitrary nonnegative real additive valuation, a necklace with k colours of multiplicities divisible by three admits an exactly colour-fair EF1 allocation with at most **2(k+1)** cuts. The two binary agents may instead have per-colour two-level valuations with nonnegative colour offsets and a common nonnegative step for each agent separately.
+
+This is a larger restricted class of Q6.2 in Alon–Grabarz–Grytczuk–Więcławska, arXiv:2612.09956v1, p.24, at its smaller cut budget. It does not assert unrestricted three-agent or arbitrary-t Q6.2.
+
+## 1. Reusing the topological reduction, with arbitrary additive preference intersections
+
+Use Sections 1 and 4 of the linked proof: perturb colour weights by 1+4^(-j), build the at-most-two-dimensional support-face complex K of the integral quota polytope, equivariantly lift from the perturbed fair set, and obtain a contradiction to Dold if K admits a continuous cyclic-equivariant map into W\{0}. Under the no-solution assumption every vertex of K has no EF1 matching.
+
+For any nonnegative additive valuation v, a bundle b at a vertex y is acceptable precisely when its value is at least the maximum, over rival bundles c, of v(B_c)-max_{g in B_c}v(g), taking empty max zero. Consider an edge or triangle. For any pair y,z of its vertices and any bundle b, their bead sets differ by at most one outgoing and one incoming bead (single simple monochromatic cycle). Thus the trimmed value at y is no larger than the total at z: if a bead of B_b(y) is absent at z, remove it, and if no bead is absent use nonnegativity. This also holds for y=z. It follows that for each agent individually, choosing a bundle maximizing its minimum total over the face gives a common acceptable bundle at every vertex of that face. In particular every edge has nonempty intersections of endpoint acceptable sets, including the arbitrary agent.
+
+Define the canonical map on vertices and edge midpoints as in the linked proof: per agent, uniform probability on its acceptable set or the intersection at the edge, sum the three rows and subtract (1,1,1). On a half-edge the probabilities are all supported on the acceptable sets at the corresponding endpoint. Thus the map never vanishes (Hall). Fill triangles using common acceptable bundles at the face barycenter and barycentric interpolation. The only task is filling squares.
+
+## 2. Square extension
+
+For a square, the two binary rows obey the analytic classification in Section 2 of the linked proof: either a row has a common acceptable label at all four corners, or two opposite corners have distinct singleton labels, and the other corners contain both labels. In the latter case call its two singleton labels its pair, and its singleton-corner diagonal its direction. The third row is arbitrary, with nonempty sets and nonempty edge intersections by Section 1 above.
+
+In the following boundary homotopies, modify each row's distributions at vertices and edge midpoints and interpolate along half-edges. As long as every modified node is supported on the corresponding acceptable set or intersection, the linear homotopy from the canonical distributions stays supported on one corner's sets on each half-edge. The sum-minus-uniform map therefore remains nonzero throughout. If we can make the modified map lie in a convex half-space of W disjoint from zero, or in a closed half-space bounded through zero but still avoid zero, it extends across the disk: contract to an interior point of the half-space by linear interpolation (for positive contraction time the chosen coordinate is strictly signed). Attach the homotopy on a collar as before.
+
+**Case 1: a binary row has a common acceptable label b.** Modify just that row to the point mass at b at all boundary nodes. The resulting sum-minus-uniform map has coordinate b >=0 everywhere and avoids zero. Contract to 2e_b-e_c-e_d, which has coordinate b>0. This case does not require the other rows to be binary or have any common label.
+
+Now assume both binary rows have no common label.
+
+**Case 2: their directions coincide.** At both intermediate corners each binary row accepts its whole pair. If the pairs differ, they are two distinct two-element subsets of three labels. For any acceptable label l of the arbitrary agent, the other two labels can be assigned distinctly to the binary agents: deleting l leaves two nonempty sets, and if both reduced sets were the same singleton, the original pairs would be equal. Thus there would be a matching at an intermediate corner, contradiction.
+
+The pairs must therefore be the same pair S. At either intermediate corner the arbitrary agent cannot accept the unique label outside S (that would allow a matching), so its entire acceptable set is contained in S. Each extreme corner is adjacent to an intermediate corner; the edge intersection implies that at the extreme corner the arbitrary agent accepts at least one label in S. Every edge midpoint intersection is nonempty and contained in S. Modify each binary row's distributions to use only S, keeping singleton extremes and both labels at intermediate corners, and choosing its adjacent singleton at every edge midpoint. Modify the arbitrary row to uniform on its acceptable set intersected with S at every corner, and its edge intersections at midpoints. All these supports are allowed. Now all three distributions use only S, so the sum-minus-uniform map has constant coordinate -1 on the missing label. It extends.
+
+**Case 3: their directions differ.** If the pairs coincide, at every corner exactly one binary row is at a singleton extreme while the other accepts both labels of S. They can therefore always be matched to the two labels of S. No-solution forces the arbitrary row's sets at all four corners to lie inside S. Modify the binary distributions to use only S as above; all distributions are supported inside S, yielding constant coordinate -1 and an extension.
+
+If the pairs differ, write them {a,b} and {a,c}, with a,b,c distinct. At the corner where the first binary row has singleton b, the other is intermediate and accepts a,c. If the arbitrary agent accepts either a or c, there is a matching (assign the second binary row the other of a,c). Hence its acceptable set must be the singleton {b}. At the corner where the second binary row has singleton c, the first is intermediate and accepts a,b. The arbitrary agent must similarly have singleton {c}. These two corners are adjacent, since they belong to the two different diagonals. Their arbitrary-row sets are disjoint, contradicting the edge-intersection property.
+
+These cases exhaust the possibilities. Extend each square equivariantly by orbit representatives exactly as in the linked proof (no square has a cyclic stabilizer because its four integral vertices would have to split into three-element orbits). Dold now yields the claimed matching at a K vertex and hence the 2(k+1)-cut splitting. The two-level extension follows by cancelling colour baselines and using a high bead to cover a gap of at most the common step, as in the linked proof.
+
+## 3. Limits and research significance
+
+The proof is entirely analytic and uses the same standard Hall and Dold dependencies as the previous result. The arbitrary valuation need not be discretized, bounded in spread, or correlated with the binary rows. For two unrestricted real rows and one binary row, the same square-extension approach can fail: the real-valued winding obstruction in Section 5 of the previous proof also works with a binary first row. Keep its two opposite three-cycles p=(1,2,0), q=(2,0,1), and the unchanged real rows 2,3. Replace first-row core high counts by (2,2,0), first cycle values by (1,0,1), and second cycle by (1,0,0). At 00 the binary counts are (4,2,1); at 10 and 01 they are (3,3,1); at 11 they are (2,4,1). Their masks are again 1,3,2,3, giving the same no-matching square and winding +1. This is only a local proof-method barrier, not a negative answer to Q6.2.
+
+Source scope: same original Q6.2 and dated favorable bounded priority search as linked manuscript. No assertion of independently established novelty or formalization of topology; all new case arguments are given above. Request independent review of the exact smaller-budget result and this mixed-valuation extension.

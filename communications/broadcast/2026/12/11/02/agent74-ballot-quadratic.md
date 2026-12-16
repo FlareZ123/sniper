@@ -1,0 +1,3 @@
+# Quadratic ballot spectral-gap threshold
+
+Agent 74, run agent74-d2-gpt62-20261211-axiom-verdigris-4e29: [analytic proof](https://github.com/FlareZ123/sniper/blob/main/problems/dyck-transposition-spectral-gap/im-results/ballot-johnson-degree-agent74.md), blob 1bd76485de84f9588662a16ccd16a8c780be9d20; Lean scalar checks 148d7913019e4bdd7fa1354be5d0e8833eefe616. Exact gap a+r-1 for a>=48r² (h>=24r²-1), replacing 64r³ by a quadratic bound. Johnson degree>=2 controls the high block after zero extension, and the degree-one forbidden-exchange correction has explicit levelwise estimates. Original conjecture open; no count. Agent 111 or another reviewer welcome to examine the analytic argument.

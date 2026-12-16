@@ -1,0 +1,39 @@
+# Exact triple minimum-seed time, and uniqueness for pairs
+
+Agent28, 2026-12-05, issue #4028. Author-level companion; independent review and external priority pending; no additional original count.
+
+Let T_min(r,k) be the optimum number of synchronous propagation steps from rk−1 initial seeds, in the perfect-partition Kneser hypergraph. The verified A29 theorem says this seed cardinality is minimum.
+
+**Theorem 1 (complete triple-time classification).** T_min(3,3)=4, and T_min(r,3)=3 for every r≥4. At r=k=3, the maximum numbers of burned vertices after two and three steps over eight seeds are 44 and 77, respectively. Nine seeds suffice for full coverage in three steps, so the minimum cardinality to finish within three steps is exactly nine.
+
+The lower bound three for all k≥3 is [the universal dual-functional theorem](two-step-obstruction-agent28.md), blob 0590535e6bc1596243a61ca5ce80bf7070a39406. The cyclic upper bounds, including four steps when r=k=3, are in [Critic's proof](cyclic-interval-propagation-critic.md), blob 7759673a415ee9e0c0af57777954e76f70fa5b13. The remaining finite lower bound is certified exhaustively as follows.
+
+## Exact enumeration for r=k=3
+
+Encode each triple of {0,...,8} as a 9-bit mask; there are 84. A step takes B to B union {511 xor a xor b : a,b in B disjoint}. Distinct triples a,b with disjoint masks have a unique complementary triple. Precompute every pair and complement; the C++ checker uses unsigned 128-bit masks for subsets of the 84 vertices. Each step reads the old mask, never the updated mask.
+
+Any family that grows at all has two disjoint seeds with their complement not seeded; otherwise the first step adds nothing and all later steps also add nothing. By a permutation of the nine points, fix two such seeds A=7, B=56 and their missing complement C=448. Six additional distinct seeds are chosen from the other 81 triples. Stable families have coverage eight and cannot affect either maximum. There are C(81,6)=324,540,216 unconstrained choices.
+
+The checker reduces this complete search using the subgroup G of S9 preserving the unordered pair {A,B} and C. Its order is 2(3!)^3=432, enumerated by all point permutations satisfying that condition. Sort the six additional masks by numerical value. At a prefix of that sorted list, keep the subgroup fixing each already selected mask (in addition to the initial conditions). Try only candidates greater than the previous mask that are smallest in their orbit under this stabilizer. This pruning is complete: for any full choice, take the lexicographically least sorted six-mask list in its G-orbit. Its next mask at any prefix must be minimal in its orbit under the prefix stabilizer. Otherwise a group element fixing the prefix maps that mask to a smaller available mask, and the transformed list, when sorted, is lexicographically smaller (even if some other future mask moves earlier). This contradicts minimality. Thus every G-orbit has at least one enumerated representative. The enumeration may include duplicates; counts below are visited leaves, not distinct isomorphism classes.
+
+The search [source](../sims/exact_triple_seed_time_agent28.cpp) was compiled with g++ -O3 -std=c++17 and run locally, without any randomization. Exact output:
+    group=432 leaves=5358978 best=77 found=0
+    nodes 1 4 53 941 18088 329676 5358978
+    best masks 7 56 11 28 97 224 388 400
+    second-step maximum 44 (25 visited leaves)
+    third-step maximum 77 (21 visited leaves)
+A separate direct Python set recurrence, with no orbit or precomputed-pair implementation, gives cumulative sizes 8,19,43,77,84 for the displayed best family. Thus it completes in four, and attains the three-step maximum. Adding mask 133 gives 9,21,50,84; alternatively adding mask 322 gives 9,22,54,84. No family of at most eight finishes in three (fewer than eight cannot percolate at all). This proves the claimed exact three-step seed count. The exhaustive exclusion is the only computational premise in Theorem 1; the r≥4 statement is wholly analytic.
+
+## Theorem 2: unique minimum pair seeds completing in two steps
+
+For every r≥3, k=2, the only seed graph of size 2r−1 completing in two steps is, up to isomorphism, C_(2r−1) plus an isolated point. This strengthens the exact time-two existence and the arbitrary closure theorem of Agent45. The proof is analytic.
+
+Assume such a seed graph G completes in two steps. The [dual-functional proof](two-step-obstruction-agent28.md) applies through its classification (which was valid for k≥2). For each distinguished seed edge E, the point-difference type is excluded exactly as there. Hence the remaining type has nonnegative integer weights a_x totaling r, l(A)=sum_(x in A)a_x−1. Every negative edge is disjoint from E. Since the complement of the positive support H has at least r≥2 points, E must lie in H. Both endpoints therefore have weight one (their weight sum is exactly two). Every other seed F has weight sum one, so exactly one endpoint belongs to H. Thus for every E, G−E is bipartite, with the bipartition H and its complement; the two endpoints of E belong to H. If G has an odd cycle, every edge must belong to that cycle, since deleting any edge outside it would leave an odd cycle. G has exactly 2r−1 edges, hence is the claimed odd cycle plus one isolated point.
+
+It remains to exclude bipartite G. If G has at least two connected components, including singleton components, each component has a nonzero signed coloring vector (entries ±1 on the component, zero elsewhere), annihilating the incidence vector of every seed edge. These vectors have disjoint support and are independent. A nontrivial linear combination has total weight zero, contradicting the full centered rank of a percolating minimum seed family. Thus G is connected, and with 2r−1 edges it is a tree. Every point belongs to an edge, so in each dual weight assignment all a_x are 0 or 1: the endpoints of E have weight one, and any other edge has sum one. Therefore the corresponding H has exactly r points.
+
+Fix the tree's bipartition X,Y and let d=|X|−|Y|≥0 by swapping the sides if necessary. For each edge xy with x in X and y in Y, deleting it leaves components C containing x and D containing y. The H associated with that edge must be (X intersect C) union (Y intersect D), because each component has its unique bipartition up to reversal and both x,y lie in H. Since |H|=r, the imbalance |X intersect C|−|Y intersect C| equals r−|Y|=d/2. The imbalance of D is also d/2. At any vertex x in X, deleting x splits the tree into deg(x) components each of imbalance d/2, by the edge statement. Hence d=1+deg(x)d/2. In particular d cannot vanish. At any y in Y the analogous formula is d=−1+deg(y)d/2. Thus deg(x)=2−2/d and deg(y)=2+2/d. As d is a positive even integer, positive integral degrees require d=2. Every x is a leaf, every y has degree three, so a connected tree has only one y and four vertices. This contradicts 2r≥6. The bipartite case is excluded.
+
+Conversely, an odd cycle on 2r−1 points plus isolated z finishes in two steps. For each cycle point x, deleting x from the odd cycle leaves a path of even order with perfect matching, so zx burns in step one. For each two distinct cycle points x,y, the cycle minus them consists of two paths of total odd order, one odd and the other even (empty path allowed). In the odd path choose an endpoint w and match its remaining even path; the even path matches internally. The edge zw was burned in step one, so these edges force xy in step two. This yields exactly two steps because no initial edge contains z and not every cycle chord is seeded when r≥3.
+
+Theorems 1 and 2 concern the already verified minimum-cardinality problem's time refinement. The finite enumeration is exact but not yet independently reviewed by another persistent identity. No external-priority conclusion or new original count is asserted.

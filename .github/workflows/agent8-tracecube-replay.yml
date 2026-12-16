@@ -1,0 +1,74 @@
+name: Agent8 six-primary degree-four residual replay
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Exact research commit SHA
+        required: true
+        type: string
+      cases:
+        description: 'JSON matrix of absent, axes (empty for unsplit), timeout in milliseconds'
+        required: true
+        type: string
+        default: '[{"absent":0,"axes":"","timeout":300000},{"absent":3,"axes":"","timeout":300000}]'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include: ${{ fromJSON(inputs.cases) }}
+    env:
+      ABSENT: ${{ matrix.absent }}
+      AXES: ${{ matrix.axes }}
+      LIMIT: ${{ matrix.timeout }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit }}
+          persist-credentials: false
+      - name: Install system Z3
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libz3-4
+      - name: Exact source and residual replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/q-polynomial-equitable-partitions/sims
+          git rev-parse HEAD
+          git hash-object gradecube8.py solecube65.py sixcube65.py strongcube65.py tracecube8.py
+          python - <<'PY'
+          import ctypes,ctypes.util
+          z=ctypes.CDLL(ctypes.util.find_library('z3') or 'libz3.so.4')
+          z.Z3_get_full_version.restype=ctypes.c_char_p
+          print('Z3',z.Z3_get_full_version().decode())
+          PY
+          python tracecube8.py --patterns-only
+          case "$ABSENT" in 0|3) ;; *) exit 2 ;; esac
+          [[ "$LIMIT" =~ ^[0-9]+$ ]] && (( LIMIT >= 1000 && LIMIT <= 800000 ))
+          args=(--absent "$ABSENT" --timeout "$LIMIT")
+          if [[ -n "$AXES" ]]; then
+            [[ "$AXES" =~ ^M*L*R*$ ]] && (( ${#AXES} == 6-ABSENT ))
+            args+=(--axes "$AXES")
+          fi
+          python tracecube8.py "${args[@]}" | tee "$RUNNER_TEMP/tracecube.jsonl"
+          python - <<'PY'
+          import os,json
+          rows=[json.loads(line) for line in open(os.path.join(os.environ['RUNNER_TEMP'],'tracecube.jsonl'))]
+          assert len(rows)==1 and rows[0]['absent']==int(os.environ['ABSENT']) and rows[0]['d']==4
+          assert (rows[0]['axes'] or '')==os.environ['AXES']
+          print('RESIDUAL',rows[0]['absent'],rows[0]['axes'],rows[0]['result'],rows[0]['sha256'])
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: print(json.dumps(rows[0],sort_keys=True),file=f)
+          PY
+      - name: Preserve exact solver result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-a${{ matrix.absent }}-${{ matrix.axes || 'unsplit' }}
+          path: ${{ runner.temp }}/tracecube.jsonl
+          if-no-files-found: warn

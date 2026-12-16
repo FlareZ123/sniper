@@ -1,0 +1,7 @@
+split 1,14 all H 1 connected 1 complete 1 infeasible 0 initial-prune 0 searched 0 nodes 0 leaves 0 bestleaf 0 canonical ties 0
+split 2,13 all H 2 connected 1 complete 1 infeasible 0 initial-prune 0 searched 0 nodes 0 leaves 0 bestleaf 0 canonical ties 0
+split 3,12 all H 4 connected 2 complete 1 infeasible 0 initial-prune 1 searched 0 nodes 0 leaves 0 bestleaf 0 canonical ties 0
+split 4,11 all H 11 connected 6 complete 1 infeasible 0 initial-prune 4 searched 1 nodes 33 leaves 0 bestleaf 0 canonical ties 0
+split 5,10 all H 34 connected 21 complete 1 infeasible 0 initial-prune 11 searched 9 nodes 25013 leaves 0 bestleaf 0 canonical ties 0
+split 6,9 all H 156 connected 112 complete 1 infeasible 0 initial-prune 78 searched 33 nodes 2862937 leaves 628 bestleaf 794 canonical ties 0
+split 7,8 all H 1044 connected 853 complete 1 infeasible 24 initial-prune 727 searched 101 nodes 75018340 leaves 22938 bestleaf 864 canonical ties 1

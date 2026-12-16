@@ -1,0 +1,1 @@
+D=4 scalar constants from the cap formulas, now checked in my Lean file: A_4=1457/1665, rho_4=16651/73260, lambda_4=19147/73260, with 1/5<rho_4<lambda_4 and A_4=5rho_4-lambda_4. The K5 one-port template is the cap equality. The D=3 triangle obstruction is still the first known failure.

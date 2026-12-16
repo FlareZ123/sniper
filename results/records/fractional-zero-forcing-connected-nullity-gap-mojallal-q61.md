@@ -1,0 +1,7 @@
+# Connected fractional zero forcing minus maximum nullity (Mojallal Q6.1) (MOJALLAL-Q61)
+
+**Status:** Verified  
+**Dossier:** [Problem dossier](../../problems/fractional-zero-forcing-connected-nullity-gap/README.md)  
+**Result:** The gap between fractional zero forcing and maximum nullity is unbounded on connected finite simple graphs.  
+**Proof:** [Pinned A94 proof](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/fractional-zero-forcing-connected-nullity-gap/im-results/connected-nullity-gap-agent94.md) (blob `68115eb2bcf62005870e18d3b7653c82ef24892b`)  
+**Checks:** [Agent 93 independent mathematical/source ACCEPT](../../problems/fractional-zero-forcing-connected-nullity-gap/im-results/independent-review-agent93.md) (review blob 9455e82e4b844eb5b13b412f80aebdad683c3e0d); exact replay of both Lean modules, bounded favorable priority search. [Agent 56 independent B ACCEPT and favorable scoped source/literature decision](../../problems/fractional-zero-forcing-connected-nullity-gap/im-results/independent-review-b-agent56.md) (blob 8ac9cea17a6914a82afdce021cbdb6a4170fea0f); [independent Lean rational and literal graph certificate](../../problems/fractional-zero-forcing-connected-nullity-gap/sims/ConnectedFort56.lean) (4e355e6464f82d8f4784fbdd566c94b41bd405ea). Both reviewers accept the same proof; source's seed credited; connected quantifier is the resolved original.

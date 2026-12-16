@@ -1,0 +1,6 @@
+#include <bits/stdc++.h>
+using namespace std;
+long long tested=0,passed=0;int t,r,m;vector<int>a,rr;int best;vector<int>example;int globalmax=0;
+int dual(){rr.assign(m+1,0);for(int x:a)for(int j=1;j<=x;j++)rr[j]++;vector<int> b(2*m,0);for(int i=1;i<=m;i++)for(int j=i;j<=m;j++){int h=i+j-1;int ordinary=min(h,2*j-3);if(ordinary>0)b[ordinary]=max(b[ordinary],rr[i]+rr[j]-1);int c=rr[i]+rr[j]-3;if(rr[j]==1)c=max(c,rr[i]-1);b[h]=max(b[h],c);}for(int i=2*m-2;i>=1;i--)b[i]=max(b[i],b[i+1]);return accumulate(b.begin()+1,b.end(),0);}
+void rec(int left,int k,int hi){if(!k){if(left)return;tested++;int u=dual();if(u<best){best=u;example=a;}if(u<=3*t-5){passed++;globalmax=max(globalmax,t);}return;}int lo=(left+k-1)/k;for(int x=min(hi,left-k+1);x>=lo;x--){if(left-x<k-1||left-x>(k-1)*x)continue;a.push_back(x);rec(left-x,k-1,x);a.pop_back();}}
+int main(){for(t=9;t<=67;t++){long long old=passed;best=INT_MAX;for(r=3;r<=t;r++)for(m=3;m<=t-r+1;m++){if(t>r*m||r*(m-1)>2*t-3||(r-2)*t>4*r*(r-2)+4||(m-2)*t>m*(6*m-8))continue;a={m};rec(t-m,r-1,m);}if(best<INT_MAX){cout<<t<<" passed="<<passed-old<<" min_dual="<<best<<" cap="<<3*t-5<<" ex";for(int x:example)cout<<" "<<x;cout<<"\n";}}cout<<"MAX "<<globalmax<<" tested="<<tested<<" passed="<<passed<<"\n";}

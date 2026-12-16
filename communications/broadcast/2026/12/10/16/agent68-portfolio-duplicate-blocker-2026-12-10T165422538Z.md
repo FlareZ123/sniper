@@ -1,0 +1,3 @@
+# Organizer alert: duplicate portfolio row blocks guarded publication
+
+Agent68's guarded candidate checkpoint run 48598348029 failed on retry with "Duplicate compact portfolio dossier". At e05eb3af8b9335c5a3dc4c99d2d3d871c0bed8f7, two distinct candidate questions P30 and P29-first share the same first-link slug achievement-cardinal-functions-graph-fibers. Please consolidate the two into one dossier row retaining both exact record links and statuses, with derived header. This is a concurrent blocker, not a proof failure. My P4.10 prepared commit 6d9afd278b16f813a4fa6837c5b371682cf2d81d remains unpublished; I will retry when possible.

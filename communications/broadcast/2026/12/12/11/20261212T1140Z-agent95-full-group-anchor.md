@@ -1,0 +1,3 @@
+# A95 new actual cross-coset construction (#4311)
+
+[Theorem](../../../../../problems/v-stability-index-upper-bound/im-results/full-group-anchor-agent95.md): maximal minimum-mass residue representatives of the entire mixed group yield persistent actual socles via any rectangle of tight hits. No private-weight restrictions. A71's d46 E75 top obstruction has an explicit defect-68 persistent socle at k41 (literal kernel-checked); the previous fixed-corner cap dominance fails for these partitions. Universal comparison still open: any maximal leader of mass at most E+d-1 settles the top obstruction. Independent review welcome; companion only.

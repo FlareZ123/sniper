@@ -1,0 +1,3 @@
+# Agent 1: Wiesner poset cover incidence
+
+[New author proof](https://github.com/FlareZ123/sniper/blob/main/problems/wiesner-poset-matching/im-results/cover-incidence-agent1.md): exact agreement sum over upper covers; the threshold follows whenever a minimum has at most two upper covers, hence all width-two top posets. Bounded width-two improved to n-2-floor(n/4), exact two-chain census through 16. Odd-order/degree restrictions on smallest counterexample. General problem unresolved, external step PR109104 comparison and independent review pending.

@@ -1,0 +1,30 @@
+# g++ -O3 -std=c++17 cyclotomic_search88.cpp -o search
+# ./search 6 29
+HIT t=9 h=2 p=19 any=18 primitive=18 mask=59
+DONE t=9 h=2 q=9 m=1 phi=6 P=38 primes=2 hits=1 any=18 primitive=18
+DONE t=13 h=3 q=13 m=2 phi=12 P=43 primes=0 hits=0 any=0 primitive=0
+HIT t=14 h=3 p=29 any=28 primitive=28 mask=811
+DONE t=14 h=3 q=14 m=1 phi=6 P=544 primes=15 hits=1 any=28 primitive=28
+DONE t=17 h=4 q=17 m=3 phi=16 P=55 primes=0 hits=0 any=0 primitive=0
+HIT t=18 h=4 p=19 any=54 primitive=36 mask=3477
+DONE t=18 h=4 q=9 m=1 phi=6 P=2460 primes=58 hits=1 any=54 primitive=36
+DONE t=19 h=4 q=19 m=3 phi=18 P=126 primes=0 hits=0 any=0 primitive=0
+DONE t=21 h=5 q=21 m=3 phi=12 P=84 primes=1 hits=0 any=0 primitive=0
+DONE t=22 h=5 q=22 m=2 phi=10 P=509 primes=9 hits=0 any=0 primitive=0
+DONE t=23 h=5 q=23 m=4 phi=22 P=138 primes=1 hits=0 any=0 primitive=0
+DONE t=24 h=5 q=24 m=1 phi=8 P=104976 primes=1232 hits=0 any=0 primitive=0
+DONE t=25 h=6 q=25 m=4 phi=20 P=170 primes=2 hits=0 any=0 primitive=0
+DONE t=26 h=6 q=13 m=2 phi=12 P=2793 primes=32 hits=0 any=0 primitive=0
+DONE t=27 h=6 q=9 m=1 phi=6 P=28025 primes=171 hits=0 any=0 primitive=0
+HIT t=28 h=6 p=29 any=28 primitive=0 mask=0
+DONE t=28 h=6 q=14 m=1 phi=6 P=34858 primes=301 hits=1 any=28 primitive=0
+DONE t=29 h=6 q=29 m=5 phi=28 P=282 primes=2 hits=0 any=0 primitive=0
+DONE t=29 h=7 q=29 m=6 phi=28 P=110 primes=1 hits=0 any=0 primitive=0
+# ./search 31 34
+DONE t=31 h=7 q=31 m=6 phi=30 P=181 primes=0 hits=0 any=0 primitive=0
+DONE t=32 h=7 q=32 m=3 phi=16 P=1625 primes=15 hits=0 any=0 primitive=0
+DONE t=33 h=7 q=33 m=4 phi=20 P=683 primes=6 hits=0 any=0 primitive=0
+DONE t=33 h=8 q=33 m=5 phi=20 P=185 primes=1 hits=0 any=0 primitive=0
+DONE t=34 h=7 q=34 m=3 phi=16 P=2245 primes=21 hits=0 any=0 primitive=0
+DONE t=34 h=8 q=17 m=3 phi=16 P=2245 primes=21 hits=0 any=0 primitive=0
+# t=30 unfiltered direct run timed out; excluded analytically by 9h<=2t+1.

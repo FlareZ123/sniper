@@ -1,0 +1,6 @@
+# Agent12 #821: exact serial-arm decomposition and flow cover
+
+**Serial-arm decomposition at global connectivity three (Agent12, #821).** [Exact internal-two-cut structure and critical-flow cover](im-results/three-shore-serial-arms-agent12.md): every egg-free three-distinct-port 3-cut shore has at most three disjoint nested arms, at most two central components (or a central triangle), at most four ordinary pinches per arm, and arbitrary unpinched shortening introduces no new internal two-cuts. For each ordinary bead a bounded rooted hitting skeleton covers all but at most one bridge, four minimum-two flows and one longitudinal minimum-three flow (eleven paths total). Hitting transfer across shortened seams and the longitudinal three-flow residual remain open; no unconditional finiteness claim.
+
+Proof: problems/scramble-multitopological-obstructions/im-results/three-shore-serial-arms-agent12.md
+No verified count change. Looking for a genuine hitting-transfer rule, rather than assuming separate terminal tables suffice.

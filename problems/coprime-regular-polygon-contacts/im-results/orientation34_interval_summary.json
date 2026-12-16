@@ -1,0 +1,1554 @@
+{
+  "status": "PASS_EXACT_BOUNDED_CERTIFICATE",
+  "precision": 220,
+  "scale": "10^220",
+  "pi_interval_int": [
+    "31415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679821480865132823066470938446095505822317253594081284811174502841027019385211055596446229489549303819644288109756659333084",
+    "31415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679821480865132823066470938446095505822317253594081284811174502841027019385211055596446229489549303819644288109756659335720"
+  ],
+  "pi_construction": "16*atan(1/5)-4*atan(1/239)",
+  "atan5_terms": 156,
+  "atan239_terms": 46,
+  "trig_terms": 66,
+  "trig_remainder_bound_units": 1,
+  "checked_convergents_per_K": 100,
+  "checked_lower_convergent_residue_cases": 24402,
+  "excluded_by_exact_cf_inequality": 24400,
+  "excluded_by_exact_negative_initial_comparison": 2,
+  "uniform_certified_j_strict_upper_bound": "1039499203593202178106386070185283997417594",
+  "reconstructed_case_transcript_sha256": "fb03cefc16bcf6e9d1e49e85fff916a4793a05cd4c9819c2b0ed5f2f7c22b809",
+  "scope": "Given paper one-switch and lower-convergent necessity theorems, persistence holds for every hard-regime instance with listed K and j below its stated omitted-convergent denominator. Not an all-K or all-j claim; no full Lean claim.",
+  "cases": [
+    {
+      "K": 5,
+      "certified_j_strict_upper_bound": "21713893283814966680166408948808623344584122697397",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 96
+    },
+    {
+      "K": 7,
+      "certified_j_strict_upper_bound": "650668468269472670810440808864682870982458000896167",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 9,
+      "certified_j_strict_upper_bound": "353917667630072879113407864913617177621425573847600140",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 11,
+      "certified_j_strict_upper_bound": "28696814218476469970852496449348080394396389461",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 13,
+      "certified_j_strict_upper_bound": "2420956896280162697643257166116338209402129582681500",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 15,
+      "certified_j_strict_upper_bound": "349642995468345438310456123166669116126573747136356349508723",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 17,
+      "certified_j_strict_upper_bound": "38702357737456245964143646943714214710308568310877043",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 19,
+      "certified_j_strict_upper_bound": "72845944254588572632880086314598180808059202315",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 21,
+      "certified_j_strict_upper_bound": "686549747626944155533795920314728481844311979615487",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 23,
+      "certified_j_strict_upper_bound": "100648562640551057669403303643902549005901474181189",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 25,
+      "certified_j_strict_upper_bound": "29579493703387168797119852411276654953281979645023",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 27,
+      "certified_j_strict_upper_bound": "23889857533833504322351333201861400392148105597761394",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 29,
+      "certified_j_strict_upper_bound": "25175214416379729056249988481105611120582768836311",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 31,
+      "certified_j_strict_upper_bound": "1039499203593202178106386070185283997417594",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 33,
+      "certified_j_strict_upper_bound": "26260762029745161044528724403871155523166222392557600",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 35,
+      "certified_j_strict_upper_bound": "1237830882574724580789691001871055348753508265159",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 37,
+      "certified_j_strict_upper_bound": "753748680734049415893247593915925317308388630624877849679",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 39,
+      "certified_j_strict_upper_bound": "184985318516027548790838804439335773891983693834629373",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 41,
+      "certified_j_strict_upper_bound": "212327994766345622592991170308989467908769969010288525",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 43,
+      "certified_j_strict_upper_bound": "9415274117076560253734105846235424298635825280459689",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 45,
+      "certified_j_strict_upper_bound": "2222910863067844926597388371815597783284436482461750921",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 47,
+      "certified_j_strict_upper_bound": "81415278958493757559175707743064756929884992830123771917",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 49,
+      "certified_j_strict_upper_bound": "150976545821447342390504125495354109429622450534005",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 51,
+      "certified_j_strict_upper_bound": "50586681544065368530614854663584106945179161555",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 53,
+      "certified_j_strict_upper_bound": "166159841685598796493465526326471400621632997110737",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 55,
+      "certified_j_strict_upper_bound": "248438372741302964014435456115601970426079971570674",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 57,
+      "certified_j_strict_upper_bound": "126468529092621857133711250986127543887236695552053",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 59,
+      "certified_j_strict_upper_bound": "1255940235347681395080344048683761429546491841871749",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 61,
+      "certified_j_strict_upper_bound": "4896578861254612527022592757404310049945354023047",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 63,
+      "certified_j_strict_upper_bound": "3438405034109079550429647240158893058465645211",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 65,
+      "certified_j_strict_upper_bound": "1944504052415661313981566733020601321715510135909",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 67,
+      "certified_j_strict_upper_bound": "11561253952582895709636679078784303765517839007776793339",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 69,
+      "certified_j_strict_upper_bound": "524314844874613448717306492712287921711500385663",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 71,
+      "certified_j_strict_upper_bound": "383990879875133097325783844220042053519077056462317",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 73,
+      "certified_j_strict_upper_bound": "4322220896822415471769171812004359008172410608030719102025",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 75,
+      "certified_j_strict_upper_bound": "9046664665136155521835756171263947473408732659999677",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 77,
+      "certified_j_strict_upper_bound": "10740012774901536039169531977938462596128644407696306",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 79,
+      "certified_j_strict_upper_bound": "3560082729986934533568978845775386192452698416477390300",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 81,
+      "certified_j_strict_upper_bound": "204800448689435444647363923405648530073358401899",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 83,
+      "certified_j_strict_upper_bound": "16970124682006293989116470982616318174305242784255542818",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 85,
+      "certified_j_strict_upper_bound": "57713966300313557024846837241340829213046399006672614455793",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 87,
+      "certified_j_strict_upper_bound": "1762110360841397214120125261790746048412782539",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 89,
+      "certified_j_strict_upper_bound": "61562432539664723869284819437389036609091284022698",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 91,
+      "certified_j_strict_upper_bound": "6064523973134478534954185087853955966597257668316506538302923",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 93,
+      "certified_j_strict_upper_bound": "53649722300828507869720796229702403687634900470615",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 95,
+      "certified_j_strict_upper_bound": "7765980387373824671468215760830460425958715426990019",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 97,
+      "certified_j_strict_upper_bound": "8066653508804870485465760876220619731462821118917237",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 99,
+      "certified_j_strict_upper_bound": "545880376743287291130973528466997970854756766167035044",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 101,
+      "certified_j_strict_upper_bound": "4872109010663505367761812759736410907043287678178787873",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 103,
+      "certified_j_strict_upper_bound": "47817926242153250418330044429285151435412110962591703038",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 105,
+      "certified_j_strict_upper_bound": "10663508072086825392266040305341188065906768554589985410",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 107,
+      "certified_j_strict_upper_bound": "63983504141322165606002979771920159724054205646714741968",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 109,
+      "certified_j_strict_upper_bound": "165962071589602078193278287545200015782454069994374597",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 111,
+      "certified_j_strict_upper_bound": "391944426872723817918641456554764317929701120388184625",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 113,
+      "certified_j_strict_upper_bound": "1913703458109414524731693057964148633275399196467",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 115,
+      "certified_j_strict_upper_bound": "15820605014162682885436755674311630826741341002992501931",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 117,
+      "certified_j_strict_upper_bound": "753596694352379806826303147824387045627355169106484",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 119,
+      "certified_j_strict_upper_bound": "344221052113846223712654012062649080011528193045850",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 121,
+      "certified_j_strict_upper_bound": "441811243352778003128249408213817606691756177685701",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 123,
+      "certified_j_strict_upper_bound": "127184435010066841060453745709560946504389868311089676",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 125,
+      "certified_j_strict_upper_bound": "340572903691146068517384622261466332183473955656582428181",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 127,
+      "certified_j_strict_upper_bound": "15740637953469734358616154516043474351547732993864",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 129,
+      "certified_j_strict_upper_bound": "21735269402728582602851734790916440729690967128267666492",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 131,
+      "certified_j_strict_upper_bound": "716449243300176304706428486268219384111610552231588933",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 133,
+      "certified_j_strict_upper_bound": "19020771737203918179318391734221748136583892959039574220481",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 135,
+      "certified_j_strict_upper_bound": "19172969637567948701199744651396805474808983762566162416",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 137,
+      "certified_j_strict_upper_bound": "9454875107402569221370426198976553875709839297174",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 139,
+      "certified_j_strict_upper_bound": "287965730015997190027666833277318914700376147308473",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 141,
+      "certified_j_strict_upper_bound": "216631565875453423754128034571810553495236911438507705",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 143,
+      "certified_j_strict_upper_bound": "8840503802495182683805705075411417211553529816058",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 145,
+      "certified_j_strict_upper_bound": "8303764266445006883439276483950706741824153466",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 147,
+      "certified_j_strict_upper_bound": "144642709833991878568275268603579439734772940747",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 149,
+      "certified_j_strict_upper_bound": "35180642859760821709391779045729745146345683438378",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 151,
+      "certified_j_strict_upper_bound": "1409508839193699789574716551480749866758673229917926415074928",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 153,
+      "certified_j_strict_upper_bound": "152148102630845728708454918465174091062700555185653403050088305514422",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 155,
+      "certified_j_strict_upper_bound": "1786385310914231980687305016366911829243190762857320",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 157,
+      "certified_j_strict_upper_bound": "667082754688395240157049836948952189696972835900945",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 159,
+      "certified_j_strict_upper_bound": "78914270911031008227630830712808548503646373261356",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 161,
+      "certified_j_strict_upper_bound": "5267118833202685732593894420492643975999465326320",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 163,
+      "certified_j_strict_upper_bound": "112904534911695886353285061394320595692789998813684103475",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 165,
+      "certified_j_strict_upper_bound": "292943649573555028790629177319923477834220989034072457620287",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 167,
+      "certified_j_strict_upper_bound": "131014629485320747721618924025257928001471082595505297509266",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 169,
+      "certified_j_strict_upper_bound": "63794087483177516514626437992256213165731923339007385484",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 171,
+      "certified_j_strict_upper_bound": "77010682419835035648891139183234591788102174711360507246639",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 173,
+      "certified_j_strict_upper_bound": "40107058817004182271843886508450749242032146631141",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 175,
+      "certified_j_strict_upper_bound": "1856979728507619343496360435595955743305672665",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 177,
+      "certified_j_strict_upper_bound": "7635241312248947762813711488975670013562800004302789722677",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 179,
+      "certified_j_strict_upper_bound": "9036576338103658680027735130695401933519267092620444142928734",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 181,
+      "certified_j_strict_upper_bound": "1856801114628804800448981595183461651232010838098029224277",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 183,
+      "certified_j_strict_upper_bound": "14614101455620890491444160201581320032968526065087",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 185,
+      "certified_j_strict_upper_bound": "1758256289596154214127813307664042357285761900410979",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 187,
+      "certified_j_strict_upper_bound": "3404286666187609841341949329162288305588969727657",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 189,
+      "certified_j_strict_upper_bound": "535898460312082327765035309278583065536593912249547089153",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 191,
+      "certified_j_strict_upper_bound": "155850174359734782677719624277505781594724947843215441662",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 193,
+      "certified_j_strict_upper_bound": "34242986794240117784712755036574091983020236936165349",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 195,
+      "certified_j_strict_upper_bound": "5773124336104739072938114103440604469716276277624047",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 197,
+      "certified_j_strict_upper_bound": "32943999448967671255548941528917100172350183390865892117436",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 199,
+      "certified_j_strict_upper_bound": "20056990298024208213859742799331229866478491540",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 201,
+      "certified_j_strict_upper_bound": "699531660386273807276179286884546741766135002245",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 203,
+      "certified_j_strict_upper_bound": "19952594699920904590672405259404437326947040224395617",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 205,
+      "certified_j_strict_upper_bound": "120085452288231383679955512740194639620344920267310991286",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 207,
+      "certified_j_strict_upper_bound": "476866892482465012697057974902435359284069711243529",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 209,
+      "certified_j_strict_upper_bound": "213306925795528412714208177531158133517808433635864027",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 211,
+      "certified_j_strict_upper_bound": "25712103603065028333654797466305361904314873069963878601",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 213,
+      "certified_j_strict_upper_bound": "231860312845087795165864774043114709227197417916321674",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 215,
+      "certified_j_strict_upper_bound": "3126792691437466712976782999234255332732659238337",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 217,
+      "certified_j_strict_upper_bound": "481800008154262698433361935033361977248752004977",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 219,
+      "certified_j_strict_upper_bound": "831547392488324838617008613062938250212155322417821347522",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 221,
+      "certified_j_strict_upper_bound": "3256522603663114815824184269501235329817213384218968233907",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 223,
+      "certified_j_strict_upper_bound": "415769726577153824276023123043304901145789837",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 225,
+      "certified_j_strict_upper_bound": "58428941749967613777071844287826169327888834322",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 227,
+      "certified_j_strict_upper_bound": "691311891613052845079545518645314001201367509171403312913",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 229,
+      "certified_j_strict_upper_bound": "604249300017947492649984486988166344469358885204027775",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 231,
+      "certified_j_strict_upper_bound": "14506299548668274750399785168351150432971379",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 233,
+      "certified_j_strict_upper_bound": "197151990758470270504119150567504492451478823132",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 235,
+      "certified_j_strict_upper_bound": "1037255759174253474274403978271926795931847712795631918847",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 237,
+      "certified_j_strict_upper_bound": "21549078503267540667171174764915805510834452843463940936117",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 239,
+      "certified_j_strict_upper_bound": "513059191822654579677502460137572634878745106572373",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 241,
+      "certified_j_strict_upper_bound": "11887847552345746108827069038998056638632409573770351",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 243,
+      "certified_j_strict_upper_bound": "32004686495892674231116032597371916952410953480543",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 245,
+      "certified_j_strict_upper_bound": "27031651343127370538204002894077677825405630814766",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 247,
+      "certified_j_strict_upper_bound": "26458791564200725168248488805701455791790245314457",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 249,
+      "certified_j_strict_upper_bound": "297595246009164190685437683881077719045040828337",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 251,
+      "certified_j_strict_upper_bound": "15887210369140387098237723010663473294240338735196077",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 253,
+      "certified_j_strict_upper_bound": "353394189118348027490819729815461474777962812323527926033",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 255,
+      "certified_j_strict_upper_bound": "6272711645819536941078156299144947006726120968373877",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 257,
+      "certified_j_strict_upper_bound": "56255108414920933483026683727150244081035301227771",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 259,
+      "certified_j_strict_upper_bound": "2562177082612996649885397203302390239194091883055013085509375",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 261,
+      "certified_j_strict_upper_bound": "8458160875736837777775683119349797605002752231312167409198633",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 263,
+      "certified_j_strict_upper_bound": "130255780055346591771190536328873199902753868668274421",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 265,
+      "certified_j_strict_upper_bound": "769113800195871231060145471617527328732261628923088500030931",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 267,
+      "certified_j_strict_upper_bound": "979023713861613946372249644307951197607530342263664451",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 269,
+      "certified_j_strict_upper_bound": "406444764550142441204896467106373876298850214470955824201",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 271,
+      "certified_j_strict_upper_bound": "4439515336246425650725521899859558266174037431976",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 273,
+      "certified_j_strict_upper_bound": "190077335266977796423405810145914926201858148903",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 275,
+      "certified_j_strict_upper_bound": "2224793667031989283942162705201294192312900200801811",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 277,
+      "certified_j_strict_upper_bound": "1191075355473961385557189348311085694637486391274081",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 279,
+      "certified_j_strict_upper_bound": "1518837759279128044236955705875132205347735241653",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 281,
+      "certified_j_strict_upper_bound": "401181937521963916154148606579069091845039982795865580985",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 283,
+      "certified_j_strict_upper_bound": "587085907973412293416600776622940529560669308809325",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 285,
+      "certified_j_strict_upper_bound": "391868366058005643423876279875390080413072119636355925556",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 287,
+      "certified_j_strict_upper_bound": "713278133339441033597936488716762068823399856591193",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 289,
+      "certified_j_strict_upper_bound": "532080317089061693681090153609772475287918217647237941932275181",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 291,
+      "certified_j_strict_upper_bound": "21301926217558754768149409247910475631416725579061924196224",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 293,
+      "certified_j_strict_upper_bound": "2430762677554458019118383855249011398755906685896781141406382",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 295,
+      "certified_j_strict_upper_bound": "1524620344869214573325357995416255744232373612570399",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 297,
+      "certified_j_strict_upper_bound": "85604001626398836564407823080350259984633227004",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 299,
+      "certified_j_strict_upper_bound": "45037017798758712647239691109867460308239574771331",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 301,
+      "certified_j_strict_upper_bound": "65270462860992419877714828471231885781055813214295",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 303,
+      "certified_j_strict_upper_bound": "7030418143800762387999218872977468288688712899685175453677",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 305,
+      "certified_j_strict_upper_bound": "646710965317076060657778232665754323257212923042711825",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 307,
+      "certified_j_strict_upper_bound": "699840541505717448695448557407363792553904098243725069028",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 309,
+      "certified_j_strict_upper_bound": "66878574020955086407436457391884131382213422611692161",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 311,
+      "certified_j_strict_upper_bound": "15279306935530329593917877925340436913432996742599935793",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 313,
+      "certified_j_strict_upper_bound": "246317508504975857035344383261113764727788614275435215620",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 315,
+      "certified_j_strict_upper_bound": "123790306059695642952950763870249671792987222083",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 317,
+      "certified_j_strict_upper_bound": "147176699161709124428619261617309098914832578332318",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 319,
+      "certified_j_strict_upper_bound": "54964143823391892284085512224656042516856184",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 321,
+      "certified_j_strict_upper_bound": "14731903476266841528033340916867901287043592009",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 323,
+      "certified_j_strict_upper_bound": "5182819693094801755423017294417328851029500664065371750",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 325,
+      "certified_j_strict_upper_bound": "30735896415654160049606159995196158499821496779401501715",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 327,
+      "certified_j_strict_upper_bound": "462304405894413436929040059913557512894265481343718879",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 329,
+      "certified_j_strict_upper_bound": "19800798965220424209001270496469136023572314053986564411",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 331,
+      "certified_j_strict_upper_bound": "150907178370145644985890233804560607999510192566613",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 333,
+      "certified_j_strict_upper_bound": "23513506105830185047060295737642922623691485521782413",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 335,
+      "certified_j_strict_upper_bound": "506214840422875995533095712611021320490254120125655879",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 337,
+      "certified_j_strict_upper_bound": "215595438000697538251501411872731141426205518244442197",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 339,
+      "certified_j_strict_upper_bound": "2841733782037390971732598211989119313085056849214",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 341,
+      "certified_j_strict_upper_bound": "349962657716936019675222264613244211388276067104814227655",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 343,
+      "certified_j_strict_upper_bound": "3652170736223740110932092460258563110330793902611354",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 345,
+      "certified_j_strict_upper_bound": "33384851489218031613206073018318558436696433753",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 347,
+      "certified_j_strict_upper_bound": "1132797524033178937525335463762208868128598906678523",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 349,
+      "certified_j_strict_upper_bound": "10498119850151319968248157910677928392769524111267",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 351,
+      "certified_j_strict_upper_bound": "38858620589804825557042088651861049265840829926687",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 353,
+      "certified_j_strict_upper_bound": "564013751615352125658991980634003503863352495609959",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 355,
+      "certified_j_strict_upper_bound": "290761175387652244766552143877968715724133642695483866",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 357,
+      "certified_j_strict_upper_bound": "228591341448994188737523504405233912378588808852452",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 359,
+      "certified_j_strict_upper_bound": "66479372915887833562988695720833268280847825881506265",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 361,
+      "certified_j_strict_upper_bound": "29714789089217545497144260465891001889940885857283",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 363,
+      "certified_j_strict_upper_bound": "3427216229577695929563434374105476300668129681577284760898",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 365,
+      "certified_j_strict_upper_bound": "7331457268181029737485515671778700362148567991018042",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 367,
+      "certified_j_strict_upper_bound": "32956318378242950225667306687117714052724494031399395093",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 369,
+      "certified_j_strict_upper_bound": "9980340631567601829812144771712954940274799546644",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 371,
+      "certified_j_strict_upper_bound": "46604206826424851470308191979003414590372811020",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 373,
+      "certified_j_strict_upper_bound": "706263541651268883819606271010324667890960696509807929358",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 375,
+      "certified_j_strict_upper_bound": "942850299631482313804836828816435670892061078028056107969087333",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 377,
+      "certified_j_strict_upper_bound": "10267098696832481971888603863591202017701824361119019",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 379,
+      "certified_j_strict_upper_bound": "106968953650576252660491897174980277601624380842355893341",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 381,
+      "certified_j_strict_upper_bound": "37370055275549676113811477082541810330807627186379071617",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 383,
+      "certified_j_strict_upper_bound": "2012770053088133867697632175962438228064180984450593",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 385,
+      "certified_j_strict_upper_bound": "27992911474884070416563085756372721881594758386988421",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 387,
+      "certified_j_strict_upper_bound": "23757036560673679057854246119227972566407023892417178377",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 389,
+      "certified_j_strict_upper_bound": "852757386594847705869743931813507648298248853575674442",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 391,
+      "certified_j_strict_upper_bound": "3568179366715505578194930056966464819232510117282",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 393,
+      "certified_j_strict_upper_bound": "1300878592166226953149637927037176652103731120224973",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 395,
+      "certified_j_strict_upper_bound": "37904951139685621288857148312582245479387692442621255024",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 397,
+      "certified_j_strict_upper_bound": "1454240869747259755333448697355290553865487046208",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 399,
+      "certified_j_strict_upper_bound": "9223367185891083194077230636287915585281208613449463381",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 401,
+      "certified_j_strict_upper_bound": "359220276912021320225188409083221841978374496393768341",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 403,
+      "certified_j_strict_upper_bound": "1041130466109670297095437248194344963207208605381516",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 405,
+      "certified_j_strict_upper_bound": "10617269350827651413792267326542528744459749580237055321",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 407,
+      "certified_j_strict_upper_bound": "1656322016253528576842709370995883149723647028860100430742108",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 409,
+      "certified_j_strict_upper_bound": "73776198227734728593030911078419208240511324689117670643",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 411,
+      "certified_j_strict_upper_bound": "442994465333054258323145348327942041452320561330328789",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 413,
+      "certified_j_strict_upper_bound": "244352392499338278138022100259944281041593579416723928807",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 415,
+      "certified_j_strict_upper_bound": "42474993328436897381066331446633921606794811796738054167",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 417,
+      "certified_j_strict_upper_bound": "447064788023523834738758452015196993780958915188518130750153",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 419,
+      "certified_j_strict_upper_bound": "13825577917990167003173808552876696648817655854716001",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 421,
+      "certified_j_strict_upper_bound": "3709372131786954994971801766562398238703010185236381",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 423,
+      "certified_j_strict_upper_bound": "1397632543931837892788016233211886746690761703753588739",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 425,
+      "certified_j_strict_upper_bound": "170528317567997450087377609921239707836524358771760",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 427,
+      "certified_j_strict_upper_bound": "347374809871280986053366128137581444503042333676571",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 429,
+      "certified_j_strict_upper_bound": "1003957648338860502478288580789209646380484131310932",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 431,
+      "certified_j_strict_upper_bound": "369594636615777587078076887629892746490195825621444183",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 433,
+      "certified_j_strict_upper_bound": "110169559935218420506707949899633473139207735464",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 435,
+      "certified_j_strict_upper_bound": "6247870250530759196565089980779206727923215024",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 437,
+      "certified_j_strict_upper_bound": "205859144083266663719932978170400811140646777153006319",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 439,
+      "certified_j_strict_upper_bound": "256391406475438331225292895075234882317011378091907",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 441,
+      "certified_j_strict_upper_bound": "270466815857563974958494796744456135543647390031969",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 443,
+      "certified_j_strict_upper_bound": "1528824438151388311231860800552183329851643101816407",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 445,
+      "certified_j_strict_upper_bound": "108643137269200015838799907809290522301141337906589",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 447,
+      "certified_j_strict_upper_bound": "217679159084180090874088911760728949486328916884961",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 449,
+      "certified_j_strict_upper_bound": "27026528572312764724489952592931460595223645684360048",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 451,
+      "certified_j_strict_upper_bound": "3772004342020836631895251578156095549989996733442793",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 453,
+      "certified_j_strict_upper_bound": "899208905441710465489018825262830480792616725123244744611",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 455,
+      "certified_j_strict_upper_bound": "187980974601331772890264317763980431759945856041711",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 457,
+      "certified_j_strict_upper_bound": "47106505797130746220625137630860784134877701442976575736779256",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 459,
+      "certified_j_strict_upper_bound": "82944500169423987728489518042468647406525119967170",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 461,
+      "certified_j_strict_upper_bound": "319260171420625146524836367475745399612313334336633649",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 463,
+      "certified_j_strict_upper_bound": "2551994544444283451376820773860285513750711036727783",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 465,
+      "certified_j_strict_upper_bound": "1591380457898934050269841867878272906825630771789081",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 467,
+      "certified_j_strict_upper_bound": "451782485167576744521016860207979752722572714593933779",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 469,
+      "certified_j_strict_upper_bound": "7873737550286870553871608266605529684866085115810283",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 471,
+      "certified_j_strict_upper_bound": "727847784343183345549578430884044922424711359196187717",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 473,
+      "certified_j_strict_upper_bound": "14533380859096193136771183793379688274198647797281",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 475,
+      "certified_j_strict_upper_bound": "1909677242779732650089272050840199702783749716027319643",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 477,
+      "certified_j_strict_upper_bound": "1409878286146834076658615985771412128823609010521",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 479,
+      "certified_j_strict_upper_bound": "8987101191680324350389567700006957362957095133767850615",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 481,
+      "certified_j_strict_upper_bound": "134720582625695665302630434073712402585335101119881212429",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 483,
+      "certified_j_strict_upper_bound": "19341727170099416750582840148139443669529998987182785",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 485,
+      "certified_j_strict_upper_bound": "40839238849696892264458961893170055798220123627475449431",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 487,
+      "certified_j_strict_upper_bound": "593870963167980900849210560222872502718805248142590213",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 489,
+      "certified_j_strict_upper_bound": "28144499665343773028131243805409424841480347521196",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 491,
+      "certified_j_strict_upper_bound": "533171158048779714457747695591142686728716739543893",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 493,
+      "certified_j_strict_upper_bound": "83659955246669340516435671986759217380336951519218454",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 495,
+      "certified_j_strict_upper_bound": "1191822423344417596597760215099750744529736325406",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 497,
+      "certified_j_strict_upper_bound": "51668973976090631431980639624895775890172460511577502332",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 499,
+      "certified_j_strict_upper_bound": "22775323980460075829596678746716282014247038597724",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    },
+    {
+      "K": 501,
+      "certified_j_strict_upper_bound": "121427693239889824816883839988558615769980562178826913072167",
+      "checked_lower_convergents": 49,
+      "excluded_by_exact_cf_inequality": 98
+    }
+  ],
+  "exact_fallbacks": [
+    {
+      "K": 5,
+      "h": "1",
+      "j": "2",
+      "m": "5",
+      "n": "9",
+      "i": "1",
+      "sigma": 1,
+      "g0_interval_int": [
+        "-265167096193735584799675907093888679363959728564993267084073518402541220653968266605041964166478544679012079949479170983583343828252785708453284409698198679457210533752647362091041853670813269227665596492941307666536097",
+        "-265167096193735584799675907093888679363959728564993267084073518402541220653968266605041964166478544679012079949479170983583343828252785708453284409698198679457210533752647362091041853670813269227665596492941307666533141"
+      ],
+      "g_interval_int": [
+        "-255494487385708866543247827857354927116558610214059791853583331189959096806032560610167033552412231864151558086658248679213786367483352824173064037705094864593619017255503451425078939934052974140139167790469897600279048",
+        "-255494487385708866543247827857354927116558610214059791853583331189959096806032560610167033552412231864151558086658248679213786367483352824173064037705094864593619017255503451425078939934052974140139167790469897600274523"
+      ]
+    },
+    {
+      "K": 5,
+      "h": "1",
+      "j": "2",
+      "m": "4",
+      "n": "9",
+      "i": "1",
+      "sigma": -1,
+      "g0_interval_int": [
+        "-265167096193735584799675907093888679363959728564993267084073518402541220653968266605041964166478544679012079949479170983583343828252785708453284409698198679457210533752647362091041853670813269227665596492941307666536097",
+        "-265167096193735584799675907093888679363959728564993267084073518402541220653968266605041964166478544679012079949479170983583343828252785708453284409698198679457210533752647362091041853670813269227665596492941307666533141"
+      ],
+      "g_interval_int": [
+        "-250027016098215610860360611799291744438061116602369281986341014777778798828628208255723889739946835894901588970264082183566778048195816958686696721763316515969456661132737585063158365771283268258668428025875614858853745",
+        "-250027016098215610860360611799291744438061116602369281986341014777778798828628208255723889739946835894901588970264082183566778048195816958686696721763316515969456661132737585063158365771283268258668428025875614858849317"
+      ]
+    }
+  ],
+  "initial_recorded_seconds": 1.0832967579999604
+}

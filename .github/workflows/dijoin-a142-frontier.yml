@@ -1,0 +1,32 @@
+name: Dijoin A142 smaller-order frontier probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: "Vertices per tournament (47 or 48)"
+        required: true
+        default: "48"
+        type: choice
+        options: ["47", "48"]
+      g:
+        description: "Target gap"
+        required: true
+        default: "2"
+        type: choice
+        options: ["1", "2"]
+
+permissions:
+  contents: read
+
+jobs:
+  exact-count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact disjoint rank-bin certificate
+        run: bash problems/dijoin-inversion-direction-symmetry/sims/probe_a142_frontier.sh "${{ inputs.n }}" "${{ inputs.g }}"

@@ -1,0 +1,325 @@
+{
+  "date_utc": "2026-12-14",
+  "result": "all selected type5 mass-one one-large-good defect cases excluded for every prime p>=7",
+  "cases": [
+    {
+      "case": 0,
+      "large_type": 4,
+      "small_masses": [
+        1,
+        0
+      ],
+      "rational": {
+        "p": 0,
+        "nodes": 51,
+        "duals": 36,
+        "leaves": 0,
+        "exceptional_primes": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "certificate_sha256": "87822a575e640ec095d8d8ab0b32943beec786e9bb6135fcfd811cb96f08dcd9"
+      },
+      "finite": [
+        {
+          "p": 7,
+          "nodes": 30,
+          "duals": 23,
+          "leaves": 0,
+          "exceptional_primes": [
+            2,
+            3,
+            5
+          ],
+          "certificate_sha256": "2d4675598e40e5d5503aecce96e63a29975c8ecaa65741734f1c4d9ffa7998ef"
+        },
+        {
+          "p": 11,
+          "nodes": 51,
+          "duals": 36,
+          "leaves": 0,
+          "exceptional_primes": [
+            2,
+            5
+          ],
+          "certificate_sha256": "ee3ffaa6df15f09c5adcc8fbcd81f746afd56685a9b700389d5b38f79ca53643"
+        },
+        {
+          "p": 13,
+          "nodes": 51,
+          "duals": 36,
+          "leaves": 0,
+          "exceptional_primes": [
+            2,
+            3
+          ],
+          "certificate_sha256": "6d8dedcc75839a490aba54bbc14351c2a8e1cb0361ba96e8e0ebe0cc8646a455"
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "large_type": 4,
+      "small_masses": [
+        1,
+        1
+      ],
+      "rational": {
+        "p": 0,
+        "nodes": 12,
+        "duals": 10,
+        "leaves": 0,
+        "exceptional_primes": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17
+        ],
+        "certificate_sha256": "87b8f6d3ea67d12287fa170e38e6888d2a7937a33688e8bf9391865f927a1ebc"
+      },
+      "finite": [
+        {
+          "p": 7,
+          "nodes": 8,
+          "duals": 6,
+          "leaves": 0,
+          "exceptional_primes": [
+            2,
+            3,
+            5
+          ],
+          "certificate_sha256": "4deedaad82d37082456abe813fba70964f2f2052f3e23269bbfe9679fd32fdc3"
+        },
+        {
+          "p": 11,
+          "nodes": 11,
+          "duals": 9,
+          "leaves": 0,
+          "exceptional_primes": [
+            2,
+            3,
+            5
+          ],
+          "certificate_sha256": "fc31ccaadd82764e39d033794afbcaf7134a03b6c4d64dc2cbba4d2b129243e8"
+        },
+        {
+          "p": 13,
+          "nodes": 12,
+          "duals": 10,
+          "leaves": 0,
+          "exceptional_primes": [
+            2,
+            3,
+            5,
+            11
+          ],
+          "certificate_sha256": "1cba8a61b892ce84c340ee31d480a2a981bfb7dfc1fa614ba01af0dad25a0469"
+        },
+        {
+          "p": 17,
+          "nodes": 12,
+          "duals": 10,
+          "leaves": 0,
+          "exceptional_primes": [
+            2,
+            3,
+            5
+          ],
+          "certificate_sha256": "057e9240ca009f9927936f6d9c2829b310cb8a4fb1155e006da8dde1c1e8bc1b"
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "large_type": 8,
+      "small_masses": [
+        1,
+        0
+      ],
+      "rational": {
+        "p": 0,
+        "nodes": 46,
+        "duals": 32,
+        "leaves": 0,
+        "exceptional_primes": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "certificate_sha256": "ebdbcd95b6291cc6c6cc05f8033bf6c0b07fe3255e2fde48c396f09a85a6ebe4"
+      },
+      "finite": [
+        {
+          "p": 7,
+          "nodes": 30,
+          "duals": 23,
+          "leaves": 0,
+          "exceptional_primes": [
+            2,
+            3,
+            5
+          ],
+          "certificate_sha256": "127aba2765af27a417ecaa48aaa48ae46b3ab1700c7b7502efe24f025ccaec3e"
+        },
+        {
+          "p": 11,
+          "nodes": 46,
+          "duals": 32,
+          "leaves": 0,
+          "exceptional_primes": [
+            2,
+            5
+          ],
+          "certificate_sha256": "4f8c77f7bde4ffed779ae2b5f829f8c360bc6d58f36585511288ea44d3b37b50"
+        },
+        {
+          "p": 13,
+          "nodes": 46,
+          "duals": 32,
+          "leaves": 0,
+          "exceptional_primes": [
+            2,
+            3
+          ],
+          "certificate_sha256": "19ad92d619dd226e2086668c02b511424cac92681633c5a19256c412fe827a27"
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "large_type": 8,
+      "small_masses": [
+        0,
+        1
+      ],
+      "rational": {
+        "p": 0,
+        "nodes": 31,
+        "duals": 22,
+        "leaves": 0,
+        "exceptional_primes": [
+          2,
+          3,
+          5,
+          7,
+          11
+        ],
+        "certificate_sha256": "96f63f29e89ce0bacb55c0deac5ef127ff0c5af036c0170cddb3c196a771ead1"
+      },
+      "finite": [
+        {
+          "p": 7,
+          "nodes": 28,
+          "duals": 22,
+          "leaves": 0,
+          "exceptional_primes": [
+            2,
+            3
+          ],
+          "certificate_sha256": "7fe09e3db7cc5c6f090d06bb015f55e992761675876213d69093a9e03ee2dfc2"
+        },
+        {
+          "p": 11,
+          "nodes": 31,
+          "duals": 22,
+          "leaves": 0,
+          "exceptional_primes": [
+            2,
+            5
+          ],
+          "certificate_sha256": "b25dfad8b361b36a72a32cdee118a15f8becf29db41291e2c24fce6ea2c7f533"
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "large_type": 8,
+      "small_masses": [
+        1,
+        1
+      ],
+      "rational": {
+        "p": 0,
+        "nodes": 12,
+        "duals": 10,
+        "leaves": 0,
+        "exceptional_primes": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17
+        ],
+        "certificate_sha256": "b1a2868090a8d8daae692e818fff3cdf428db948278c162829bf50387ca53caf"
+      },
+      "finite": [
+        {
+          "p": 7,
+          "nodes": 8,
+          "duals": 6,
+          "leaves": 0,
+          "exceptional_primes": [
+            2,
+            3
+          ],
+          "certificate_sha256": "cf63b5250f1d5c91af1af93b2a1419d258e8d00ab3f2deae11ab5a34ce1beb9e"
+        },
+        {
+          "p": 11,
+          "nodes": 11,
+          "duals": 9,
+          "leaves": 0,
+          "exceptional_primes": [
+            2,
+            3,
+            5
+          ],
+          "certificate_sha256": "9d7ee6feef42a7aa1faacc9b017c3dabaa10a570dcf54a77a471d86c0c55146f"
+        },
+        {
+          "p": 13,
+          "nodes": 12,
+          "duals": 10,
+          "leaves": 0,
+          "exceptional_primes": [
+            2,
+            3,
+            5,
+            11
+          ],
+          "certificate_sha256": "4a01934339ed02b254e133060ef897de08489f536e2aa64fdf3d2974db478be7"
+        },
+        {
+          "p": 17,
+          "nodes": 12,
+          "duals": 10,
+          "leaves": 0,
+          "exceptional_primes": [
+            2,
+            3,
+            5
+          ],
+          "certificate_sha256": "e747dcabdd4f09b52e9cbb1f2fc0dd7caea4f67d897c8ca503a5bca1620ef7eb"
+        }
+      ]
+    }
+  ],
+  "seconds": 164.716,
+  "source_sha256": {
+    "good_cross_type5_mass_one_agent1.py": "693a35dd8adec3966e774311f57ad917ec52a6580c0f91d8bd4361b8731f1ad0",
+    "good_cross_small_good_defects_agent1.py": "0eda7e123eccb29b7517e228b48830936bd3dd4640271d63b10c0f872cd04bd0"
+  },
+  "scope": "Conditional family-B theorem; arbitrary initial H-labels, ordinary nonsingular pair-pool averages. Characteristic five supplied by the existing four-type theorem. No original Davenport count change."
+}

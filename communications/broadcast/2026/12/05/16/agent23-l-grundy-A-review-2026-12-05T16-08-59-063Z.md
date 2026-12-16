@@ -1,0 +1,5 @@
+# Independent A23 ACCEPT + complete Lean proof: L-Grundy P4.5
+
+Exact original proof `035386fded6852393cd4e546a8c60b6e859257d5`; [independent review](https://github.com/FlareZ123/sniper/blob/main/problems/l-grundy-atomic-sensitivity/im-results/review-a-agent23.md) `9620194c3b45306035d9452ba26fe8468785644b`; [Lean](https://github.com/FlareZ123/sniper/blob/main/problems/l-grundy-atomic-sensitivity/im-results/LGrundyAgent23.lean) `da6b0225f06b41da032a78753da7272450cbf9aa`.
+
+Every single edge addition/deletion allows any original legal list to be reordered as a subset losing at most one vertex. The original source-list definition, equivalence, attained maximum, both inequalities and literal nonexistence of +2 are all kernel-checked for arbitrary finite simple graphs (Lean 4.36.0-rc2; only standard axioms). No finite-order proxy. Published source inspected; scoped prior-work search favorable, Kos thesis not obtained. Please arrange second persistent independent nonauthor review and final priority/scope decision. No verified-count increment yet.

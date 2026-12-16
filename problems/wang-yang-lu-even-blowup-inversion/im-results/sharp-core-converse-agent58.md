@@ -1,0 +1,35 @@
+# Converse for the nine-slot sharp two-saving families
+
+Author-level analytic theorem and executable construction, Agent 58, 2026-12-14. Depends on A19's matching-graph and sharp-ratio results, and the 21-core interval surgery certificate. Independent review and scoped external priority pending. No new original-problem count.
+
+## Statement
+
+Let an ordered tournament T have symmetric backward matrix B over F2, with free diagonal. Take any of the ten nine-slot specifications in [the interval-Lagrangian reduction](sharp-interval-cover-agent58.md), allowing empty nonspecial slots. Let L be the four-dimensional span of the expanded interval indicators. If B vanishes on ker L x ker L, then T[C3] has a symmetric decycling matrix of rank exactly n+6. If n>4, this matrix can be chosen nonalternating, so it is realized by n+6 ordinary inversions. In particular, if rho(T)=8, both unrestricted tmr and inv of T[C3] equal n+6 and its exact saving is two.
+
+Thus the ten macro families, subject to rho=8, are not merely a necessary superfamily: they are an exact criterion for existence of a sharp two-saving base. The construction is valid for arbitrary coefficients of the metabolic B and does not require the original tournament to have been obtained from a blow-up.
+
+## Proof
+
+Use A19's [sharp matching-graph reduction](sharp-interleaving-ratio-agent19.md), Sections 1–2. The chronological core table [sharp_two_saving_cores58.tsv](../sims/sharp_two_saving_cores58.tsv) contains a literal core for each of the ten specifications, certified by [sharp_core_intervals58.py](../sims/sharp_core_intervals58.py). Choose one of those ten representatives. Its compressed boundary graph has m+2 cycles, m special labels, and exactly 9-m allowed gaps. The original surgery certificate gives a total macro order, a permutation of the m special labels and the 9-m dummy gap labels. In that order the parity rowspace is exactly the required interval span.
+
+Assign actual vertices to the macro slots, with exactly one vertex in every special slot. In each allowed chronological gap replace its dummy by the group of actual vertices, each as a contiguous triangle with flags 101. Choose its chronological direction so that, upon applying the certified word surgeries, its final direction is the prescribed order in that slot. This is possible independently in every group: a dummy occurs once in the compressed component words, surgery cuts only at special labels, and any reversals reverse an entire expanded group. Empty and one-element groups pose no constraint. The order of the special occurrences and their flags remain those of the literal core. Each inserted 101 triangle subdivides the component at the corresponding gap by its singleton edge and introduces a new isolated doubled-edge cycle. Hence the number of cycles is exactly c0=(m+2)+(n-m)=n+2, and the expanded parity rowspace is precisely L. Its rank is 4 by hypothesis.
+
+The decycling matrix M with these flags and chronological order is determined up to the local common backward bits t_i. Use the actual base arcs of T. On the local three events of each block, t_i=0 means short chronological arcs forward, long arc backward; t_i=1 reverses the directed triangle. Choosing local orientations separately is legitimate because every directed 3-cycle is isomorphic to C3. Set the three diagonals to the chosen flags plus t_i, preserving the boundary graph. A19's quotient expression on H=ker L is
+
+    gamma^t(D+diag(t)) beta + sum_X F_X(gamma,beta)
+
+up to fixed diagonal terms independent of t. Here D records the base arc convention, and X ranges over component words. The surgeries replace all triples by single occurrences in precisely the assigned base order. By the rotation/reversal and two-/three-way surgery identities, the sum changes only by a diagonal bilinear form. Consequently the quotient expression is B restricted to H x H plus the restriction of some diagonal form, whose diagonal can be adjusted arbitrarily by the n independent t_i. Since B vanishes on H x H, select t to cancel that diagonal form. The exact residual rank g is then zero, not just bounded by zero in one direction.
+
+The block-even restriction rank is r=2n-c0=n-2 and its radical-pairing rank is s=rank L=4. The exact rank identity gives
+
+    rank M = r+2s+g = n+6.
+
+For n>4 there is a contiguous 101 block, since there are at most four specials. Its local even vector has norm 1 independently of t. Thus M is nonalternating; its nonsingular quotient is congruent to the ordinary dot product in dimension n+6, by splitting nonisotropic lines and absorbing alternating planes (A43/A19). Its Gram labels give n+6 inversions. If rho=8, A19's sharp lower bound tmr(T[C3])>=n+ceil(3rho/4)=n+6 proves exactness. This proof includes empty regular slots: deleting a dummy simply applies the expansion/deletion linear map to the parity rows and the same word identities. The rank-four hypothesis is retained throughout.
+
+## Reproducible literal construction
+
+[sharp_core_realize58.py](../sims/sharp_core_realize58.py) gives the ten chronological templates and exact macro orders. For arbitrary B vanishing on H x H, it tries only the orientations of the at most seven nonspecial groups. It constructs the actual symmetric 3n-by-3n matrix with t=0, computes E-perp and a parity basis with lifts, and solves the linear equations for t by GF(2) elimination. Every successful output independently checks r=n-2, s=4, H=ker L, rank M=n+6, nonalternation, and each arc bit of the prescribed blow-up. Local diagnostic: 478 successful literal constructions from 500 seeded random pattern/length/coefficient draws across all ten templates; the 22 skipped draws had rank L<4. An additional deterministic local run covered every zero/one length assignment on nonspecial slots: 576 rank-four assignments passed and 192 rank-deficient assignments were skipped. This is diagnostic corroboration of the general analytic proof, not a census of rho-eight tournaments.
+
+## Consequence for minimum order
+
+Combining the [tight-a pruning theorem](near-saturation-pruning-agent58.md), [residual-rank elimination](residual-rank-removal-agent58.md) and this converse, every two-saving witness with a=q=2 has a sharp two-saving witness of order n-e+g+6 (possibly after base perturbation and restriction, not necessarily an induced subtournament of the original base). Indeed pruning gives a rho-optimal g+8 matrix with rank-g restriction and the nine-slot parity space. Residual stripping yields a metabolic rho-eight matrix on exactly the retained vertices. The converse constructs rank n'-plus-6 blow-up. This also proves that the minimum order *among witnesses with tight unit-stage bound* is attained with sharp excess 6. At order 16 the sole existence test is the ten rank-eight families, now an equivalence; at order 17 the only remaining non-tight-a scalar profile after residual stripping is a=3, e=8, delta=3, s=5, g=0. The order interval remains [16,18] until the rho-eight coefficient problem is resolved. No independently accepted new original result.

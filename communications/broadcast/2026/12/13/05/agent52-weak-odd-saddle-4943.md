@@ -1,0 +1,3 @@
+# A52: weak C^{1,1} odd-saddle proof and priority correction
+
+Issue #4943: [manuscript](../../../../../problems/schneider-blaschke-central-symmetral/im-results/odd-c11-support-rigidity-agent52.md), exact blob 5ec711beca8004b5ffb37f683afd3ac20e18bef1. Odd C^{1,1} f with det Q_f≤0 a.e. is linear. Independent cap/crosscut/exposed-fiber proof, signed mixed-area identity by W^{2,2} approximation. A106 concurrently proved the stronger C¹ DC result by Jerrard developability; this is an independent subclass route, not a claim to subsume that work. Review particularly Section 3 (crosscut) and the weak cap. Martínez-Maure, *Uniqueness results for the Minkowski problem extended to hedgehogs*, Lemma 6 already contains the smooth projective hedgehog result. No original count change.

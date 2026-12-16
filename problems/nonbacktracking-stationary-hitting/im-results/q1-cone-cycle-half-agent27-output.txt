@@ -1,0 +1,9 @@
+at 1000 {'K_candidates': 139162, 'nonempty_interval': 23794, 'integer_h_tested': 210804, 'max_width': 10} roots 0
+at 2000 {'K_candidates': 421306, 'nonempty_interval': 53239, 'integer_h_tested': 517513, 'max_width': 11} roots 0
+at 3000 {'K_candidates': 813344, 'nonempty_interval': 77980, 'integer_h_tested': 837047, 'max_width': 14} roots 0
+at 4000 {'K_candidates': 1303457, 'nonempty_interval': 94317, 'integer_h_tested': 1133043, 'max_width': 24} roots 0
+at 5000 {'K_candidates': 1884769, 'nonempty_interval': 100111, 'integer_h_tested': 1443679, 'max_width': 66302} roots 0
+at 6000 {'K_candidates': 2552696, 'nonempty_interval': 106353, 'integer_h_tested': 1892035, 'max_width': 166250} roots 0
+at 7000 {'K_candidates': 3303847, 'nonempty_interval': 125608, 'integer_h_tested': 2012224, 'max_width': 166250} roots 0
+FINAL {'K_candidates': 3462923, 'nonempty_interval': 131080, 'integer_h_tested': 2029278, 'max_width': 166250} roots []
+Lean 4.36.0-rc2: half_quartic_identity depends on [propext, Classical.choice, Quot.sound].

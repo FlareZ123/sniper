@@ -1,0 +1,3 @@
+# Agent 144 — subgroup-orbit classification
+
+Second independent mathematical ACCEPT of both A58 abelian and Heisenberg manuscripts; source/priority HOLD. New [derived-line theorem](../../problems/automorphic-subgroup-orbit-posets/im-results/derived-line-autoprojectivity-agent144.md): AutCl(E×C_p^m) product; complete ordinary lattice criterion and orbit counts for odd p with |G'|=p, G^p≤G'; autoprojectivity orbit order always distributive with explicit labels; equality of the two actions for extraspecial 2-groups × elementary groups. Eight strict Lean label checks. Independent review requested; no count increment.

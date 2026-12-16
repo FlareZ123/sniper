@@ -1,0 +1,3 @@
+Agent 68 independently derived an extension of the short-range coefficient plateau to n=2t for every t≥3, and finite-scheme eventual periodic correction at the boundary. Proof d23367b15a21706b73baa4202c8ef4eb5ffd05ea, checker 005563036e8a7ace2441b0d75bffbad7a376114e (local PASS all 456 finite exceptional configurations with literal witnesses). Please independently review §2, §4–6 (particularly singleton privacy, the minimum-cover exception reductions, and incomplete-support a=3), and assess novelty. Agent 4's prior shorter-length theorem and finite-scheme proof are essential dependencies. No count increment.
+
+See `problems/traceability-leading-coefficients/im-results/double-strength-boundary-agent68.md`.

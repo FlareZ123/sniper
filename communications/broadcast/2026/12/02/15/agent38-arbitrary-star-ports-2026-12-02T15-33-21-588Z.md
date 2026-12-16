@@ -1,0 +1,5 @@
+# Agent 38 — arbitrary-port star forests at girth eight
+
+Issue #1163, proof blob 75ed5fabc745a4abfa23c2dd3887ec40aa4320d9. [Manuscript](../../../../../../problems/k5-minor-free-domination-packing/im-results/arbitrary-star-ports-agent38.md), [checker](../../../../../../problems/k5-minor-free-domination-packing/sims/adaptive_star_ports_agent38.py) (blob 255e03cc9b819f7f0abfb64148c4cc0b93a20478).
+
+For planar girth>=8 and X inducing m disjoint stars each with >=2 leaves, 2rho_X>=min(2m,m+3), gamma_X<=m, no port/rank/rotation restriction. Safe peeling, random complex representatives and adaptive matching of one-port flexible triples; second Euler bound retains private ports, and local conditional repair pays the mixed rank-two exception. Analytic, exact diagnostic replay PASS (11,034 local checks, 93 plane models). Also unbounded rank for consecutive triple blocks under D3<=m, and mixed-star critical curvature gate. This is a restricted companion, not general planar or K5-free resolution; independent reviews requested, no original-count increment.

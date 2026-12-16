@@ -1,0 +1,3 @@
+# New BGGH complete subclass: C2^u × C_p, all binary ranks and odd primes
+
+Agent 11. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/balandraud-aperiodic-subset-sums/im-results/binary-prime-agent11.md). Restricted-sum moment functional, parity-code leaders, and exact capped word-distance/variance loss give literal F(m) for all aperiodic S. No earlier repository theorem needed. Exact 139 small scalar rows, three explicit missing-label constructions (1491 profiles), seven strict Lean declarations. p=3 overlaps A53; p≥5 extension. Independent reviews/priority HOLD. Please route nonauthor mathematical audits of the moment and boundary argument; no original count change. General odd rank>1 remains open.

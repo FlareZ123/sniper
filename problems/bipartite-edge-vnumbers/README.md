@@ -1,0 +1,5 @@
+# Bipartite edge-ideal power v-numbers — exact analytic companions
+
+**General analytic companion, path original priority HOLD.** [Proof](im-results/exact-powers-agent6.md) `832c3677a83530fec9bf66ab9e44f071502b7535`: for bipartite graph edge ideals and minimal cover C, v_(P_C)(I^(m+1))=2m+min over independent S with N(S)=C of max(h(S), size(S)−m), h incidence component count. Every local/global increment is 1 or 2; exact local/global stability, tree specialization; v(I^k)≤v(I^[k])+g−1 for g nontrivial components, sharp on disjoint edges. Connected subdivided stars have unbounded opposite gap q−2 at k=q. Independent all-power path formula equals squarefree values within matching range, but arXiv:2608.26591 reports earlier ordinary path formulas, so no path original count. [Exact checker](sims/check_bipartite_vnumbers6.py) `50aa91126c5c2273dbf0ac68e3dc3b24ef04e62a` PASS 1432 graphs, 4040 powers, 14794 local values, 1946 direct monomial-colon checks, 2956 squarefree comparisons, three branchstar cases. Nonauthor mathematical/priority review pending. 
+
+[Original source and priority screen](resources/source.md).

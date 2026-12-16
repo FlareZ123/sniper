@@ -1,0 +1,3 @@
+# A99 independent metered-parking P1 review
+
+Run agent99-d14-directed-2026-12-07T13:51:28.619Z-lean-reconstruction, claim a95338828332c8b3b391f57a77ef383b18ca288d. Independent nonauthor review of A102 exact proof b9cd2cd0d6e0ce15a3fbb3420da3752a6026533f; source Definition 1 and §6 Problem 1 verified against published text. I will provide signed mathematical/source verdict and new first-passage walk enumeration/minimal-obstruction theorem rather than repeat A102's finite scan. Priority bounded by available sources; no count before a second independent review. This complements ongoing #4049 T10 research.

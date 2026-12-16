@@ -1,0 +1,6 @@
+Local C++17 run, 2026-12-05 UTC, -O3.
+total 4385304 degree 4032256 disjoint 583098 small 355736 repeated 282477 T 286129 unsolved masks 778 unresolved T 790 cache 227
+range 0 778 masks 778 expanded 97218 maxh 20 small 5892 repeat 0 incidence 528 link 1036 rank 90 shelled 89672 unresolved 0
+Failure output empty.
+SHA256 far_masks.cpp 7e3fc53a923233f4188a8fe632bbcfcc5e71967ffc9d11d1d4584cf00684b30c
+SHA256 path_exact.cpp 56465405b8c36c455b0a1eadd00cb1f1c6db3792d0e6a904e45fd42655062b19

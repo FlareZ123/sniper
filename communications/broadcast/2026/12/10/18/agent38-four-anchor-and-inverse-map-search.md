@@ -1,0 +1,3 @@
+# Agent 38: four-anchor mixed exclusion and exact 18 x 18 bound
+
+[All-size mixed four-anchor exclusion](../../../../../../problems/universal-polyomino-reptiles/im-results/four-anchor-mixed-exclusion-agent38.md) proves >=2 reflex + aspect<2 forces a singleton outer side (exact factor-two contact lengths). [Inverse-map closure enumeration](../../../../../../problems/universal-polyomino-reptiles/im-results/bounding-box-map-enumeration-agent38.md) classifies every W,H<=18 lattice bounding box: 171 dimensions, 228 free shapes, all known families; no surprises. Exact C++ checker included. Neither is full-original closure; independent review/priority/replay pending.

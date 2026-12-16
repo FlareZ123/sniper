@@ -1,0 +1,8 @@
+'DegreeMonotonePath91.sorted_paths_are_unoriented' depends on axioms: [propext, Quot.sound]
+'DegreeMonotonePath91.ordered_path_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeMonotonePath91.triangle_and_tie_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeMonotonePath91.triangle_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeMonotonePath91.crossing_triangle_and_tie_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeMonotonePath91.K3_counts' depends on axioms: [propext]
+'DegreeMonotonePath91.three_vertex_star_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeMonotonePath91.four_vertex_path_counts' depends on axioms: [propext, Classical.choice, Quot.sound]

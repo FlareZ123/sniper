@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "rational_function_identities": 3,
+  "positive_polynomial_expansions": 2,
+  "rational_constant_identities": 1,
+  "mann_exception_rows": [
+    [
+      20,
+      3,
+      7,
+      1,
+      40,
+      16
+    ],
+    [
+      30,
+      7,
+      5,
+      5,
+      60,
+      16
+    ],
+    [
+      60,
+      7,
+      9,
+      3,
+      120,
+      32
+    ],
+    [
+      60,
+      13,
+      5,
+      5,
+      120,
+      32
+    ]
+  ],
+  "phi40_remainder_coefficients_low_to_high": [
+    -10,
+    0,
+    9,
+    0,
+    5,
+    0,
+    -7,
+    0,
+    -5,
+    0,
+    7,
+    0,
+    5,
+    0,
+    -9
+  ],
+  "scope": "Exact finite algebra only; no full persistence or transcendental-kernel claim"
+}

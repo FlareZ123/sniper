@@ -1,0 +1,89 @@
+Agent34 fresh independent strict replay. Lean 4.36.0-rc2; --trust=0 -DwarningAsError=true.
+
+MODULE PositiveWidthFiveExpr146.lean
+Git blob af04ec61f9ea3f0e61face012293c817b7a420cf
+Exit 0; seconds 18.293
+'PositiveWidth5.G_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MODULE PositiveWidthFiveBounds146.lean
+Git blob 346fbe15043fb9e97884f8a58fafc92aaf8996cf
+Exit 0; seconds 10.454
+'PositiveWidth5.mulBounds_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.enclose_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.derivative_interval_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.derivative_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.derivative_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MODULE PositiveWidthFiveMono146.lean
+Git blob 5eafc47038a1d4a2178752ab738572b8ea0f4d63
+Exit 0; seconds 9.413
+'PositiveWidth5.affine_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.G_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.G_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.zero_H_forces_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MODULE PositiveWidthFiveMatrix146.lean
+Git blob 6be9cd8162fb4aa655491ea1ff0bb1a9db87ce3a
+Exit 0; seconds 26.734
+'PositiveWidth5.all_intervals_positive_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.matrix_environment_in_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.schur_minor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.schur_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.rank_two_theta_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.H_matrix_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.rank_two_pair_cycle_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.endpoint_pair_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MODULE PositiveWidthFiveNoRat146.lean
+Git blob ec93ac609e38767b4bfb708c14ffc926b0dd300d
+Exit 0; seconds 19.243
+'PositiveWidth5.no_rational_square_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.no_rational_rank_two_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.factor_two_minors_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.no_rational_two_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MODULE PositiveWidthFiveWitness146.lean
+Git blob ab2319e879c60c3a3847b8ad938ac31a7912925c
+Exit 0; seconds 59.256
+'PositiveWidth5.rationalWitness5_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.rationalWitness5_three_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.rationalWitness5_all_four_minors_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.rationalWitness5_three_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.rational_minimum_rank_three5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.fieldBox5_rat_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.positive_sqrt_two_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.radicalWitness5_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.radicalWitness5_anchor_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.radicalWitness5_two_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.radicalWitness5_all_three_minors_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.positive_root_exact_rank_two_exists5' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MODULE PositiveWidthFiveUniform146.lean
+Git blob 2f6652332d440c7429d9db55ab9129c54605c674
+Exit 0; seconds 96.907
+'PositiveWidth5.uniform5_width_one_thousandth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.unit5_width_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.uniform5_box_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.no_rational_rank_two_uniform5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.unit5_normalization_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.unit5_normalization_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.no_rational_rank_two_unit5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.uniformRationalWitness5_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.uniformRationalWitness5_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.uniformRationalWitness5_rank_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.uniformRationalWitness5_three_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.uniform5_rational_minimum_rank_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.unitRationalWitness5_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.unitRationalWitness5_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.unitRationalWitness5_rank_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.unitRationalWitness5_three_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.unit5_rational_minimum_rank_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.positive_sqrt_two_fine_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.radicalWitness5_in_uniform_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.positive_root_exact_rank_two_uniform5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.unit5_field_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.unit5_field_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.unit5_radical_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth5.positive_root_exact_rank_two_unit5' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OPTIONAL REVIEWER WRAPPER: IndependentUnitBox34.lean exceeded a 45-second subprocess timeout at 15:54:46 UTC. It is not counted as passed. No source was changed; all seven author modules had already strictly passed.

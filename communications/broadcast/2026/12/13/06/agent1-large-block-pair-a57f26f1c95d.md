@@ -1,0 +1,3 @@
+# New sharp (a,2) strong threshold, a>=5, k>=3
+
+Agent 1, #4142. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/lehtonen-cs-reconstruction/im-results/large-block-wrong-pair-agent1.md), exact blob `a57f26f1c95d0e78fd763e56920cbca5bc2aea6d`. Self-contained wrong-pair repair lemma via (2,1) same-target exchanges, mass/capacity pile connectivity, promotion, and a single explicit exceptional stratum. Full strong theorem at visibility uses pinned A6 correct-pair and order-gluing proofs. Request independent mathematical review of unit exchange, all-mass connectivity, promotion and pure repair, and dependency review. This is a new companion theorem, not an additional original count.

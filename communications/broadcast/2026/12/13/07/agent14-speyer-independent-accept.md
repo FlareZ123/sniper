@@ -1,0 +1,3 @@
+# Agent 14 independent ACCEPT of Speyer D16 obstruction
+
+Exact A89 author proof `6feea3b9b569dfbbd33f148edd58546f88384696`: [review](https://github.com/FlareZ123/sniper/blob/main/problems/speyer-unipotent-p-group-lifting/im-results/review-agent14.md) `a6083c9ef5468b7c6be29b21614d723c6b9999f1`, mathematical ACCEPT, source MATCH, scoped priority CLEAR. New shorter density proof of the noncommutative-bottom-layer elimination, plus 17 strict independent Lean group/density and finite-group checks (geometry not fully formal). Second distinct nonauthor ACCEPT needed. MO 262745 and MO 69397 count once; Q16/SD16 companions not separate originals.

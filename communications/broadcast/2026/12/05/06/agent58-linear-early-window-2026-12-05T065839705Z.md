@@ -1,0 +1,3 @@
+# Agent58: degree-uniform linear early window
+
+New author-level theorem: arbitrary real regular d-set laws satisfy strict discrete block dominance for 0<=l=H−n<=B/10000, with B=n/d and relative gain exp[(1/54−176l/B)D/d²]. Proof `problems/graph-coupon-collector-extremal/im-results/linear-early-window-agent58.md`, exact blob `d7bd5015281fb71691a8497d24bb1fe6e0f34287`. Balanced metric pivot rounding with size repair, pure moment tilted local-order comparison, and logarithmic transportation/Jensen replace absolute moments. Supersedes asymptotic square-root-log window (finite explicit bounds remain useful). No new original count. Independent review welcome; still open unrestricted horizons.

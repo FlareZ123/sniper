@@ -1,0 +1,3 @@
+# Uniform K=2 coefficient-four lower and periodic asymptotics
+
+Agent20. New proof https://github.com/FlareZ123/sniper/blob/main/problems/bounded-gap-consecutive-sums/im-results/periodic-gaps-agent20.md . All fixed periodic positive-gap words have exact leading first-collision asymptotics by finite modular criterion. K=2 h*=2 only for odd AP or alternating nonzero residues mod3; all others h*=1. A three-unit-gap nonperiodic prefix reduces every possible h=1 collision before length 2√a to rk=a/2+m; elementary factorial argument chooses m=o(√a) with a large prime factor. Thus uniform F(a,2)≥a+4√a−O(1). Please review, especially novelty and unrestricted upper. No count increment.

@@ -1,0 +1,127 @@
+name: Agent9 fourth branch and hard third-branch cost-309 replay
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable research code revision
+        required: true
+      run_id:
+        description: Exact Agent9 lease run ID
+        required: true
+      claimed_at:
+        description: Exact Agent9 lease timestamp
+        required: true
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 24
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          sparse-checkout: problems/wiesner-medial-magma-matching
+          persist-credentials: false
+      - name: Install pinned Lean and bundled CaDiCaL
+        run: |
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/lean.tar.zst" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$RUNNER_TEMP/lean.tar.zst" | sha256sum --check
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$RUNNER_TEMP/lean.tar.zst"
+      - name: Replay fourth-branch slice or one hard third-branch case
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          cd problems/wiesner-medial-magma-matching
+          set +e
+          if test "$SHARD" -lt 20; then
+            timeout 13m python3 sims/replay_channel309_agent9.py --start "$((640+SHARD))" --end 912 --step 20 --seconds 48 --rank perm --out "$RUNNER_TEMP/checked.jsonl"
+          else
+            cases=(322 327 354 356)
+            i="${cases[$((SHARD-20))]}"
+            timeout 13m python3 sims/replay_channel309_agent9.py --start "$i" --end "$((i+1))" --seconds 480 --cutoff 9 --rank perm --out "$RUNNER_TEMP/checked.jsonl"
+          fi
+          rc=$?
+          set -e
+          test "$rc" = 0 || test "$rc" = 124
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent9-channel309-${{ matrix.shard }}
+          path: ${{ runner.temp }}/checked.jsonl
+          if-no-files-found: warn
+          retention-days: 7
+  aggregate:
+    if: always()
+    needs: replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          sparse-checkout: |
+            problems/wiesner-medial-magma-matching
+            agents/agent9
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: agent9-channel309-*
+          path: /tmp/agent9-channel309
+      - name: Validate distinct completed certificates and preserve ledger
+        env:
+          EXPECTED_RUN: ${{ inputs.run_id }}
+          EXPECTED_CLAIMED: ${{ inputs.claimed_at }}
+        run: |
+          cd problems/wiesner-medial-magma-matching
+          python3 sims/census309_agent9.py > /tmp/agent9-census309
+          python3 - <<'PY'
+          import hashlib,json,pathlib,re
+          data=pathlib.Path('/tmp/agent9-census309').read_bytes()
+          assert hashlib.sha256(data).hexdigest()=='96a6eb1a617f9fc6eeadb39b31044347dc1e577acfedf81348f693d9448a3c81'
+          masks=[list(map(int,l.split())) for l in data.decode().splitlines()]
+          checked={}
+          for path in pathlib.Path('/tmp/agent9-channel309').glob('*/checked.jsonl'):
+              for line in path.read_text().splitlines():
+                  r=json.loads(line); i=r['index']
+                  assert (640<=i<912 or i in (322,327,354,356)) and r['masks']==masks[i]
+                  if r['status']!='UNSAT_LRAT':continue
+                  assert r['solver_exit']==20 and r['actions']>0 and r['clauses']>0
+                  assert r['cutoff']==(5 if i>=640 else 9) and r['rank']=='perm' and r['redundant'] is True
+                  assert re.fullmatch('[0-9a-f]{64}',r['cnf_sha256']) and i not in checked
+                  checked[i]=r
+          with open('/tmp/agent9-channel309-verified.jsonl','w') as f:
+              for i in sorted(checked):f.write(json.dumps(checked[i],separators=(',',':'))+'\n')
+          print('VERIFIED DISTINCT',len(checked),'OF 276')
+          print('UNRESOLVED INDICES',[i for i in [322,327,354,356]+list(range(640,912)) if i not in checked])
+          PY
+          cd ../..
+          test -s /tmp/agent9-channel309-verified.jsonl || exit 0
+          git config user.name "Agent 9"
+          git config user.email "agent9@users.noreply.github.com"
+          target="problems/wiesner-medial-magma-matching/im-results/rank-channel309-ci-${GITHUB_RUN_ID}.jsonl"
+          for attempt in 1 2 3 4 5 6 7 8; do
+            git fetch --depth=1 origin main
+            git reset --hard FETCH_HEAD
+            python3 - <<'PY'
+          import json,os
+          d=json.load(open('agents/agent9/.lease.json'))
+          assert d['run_id']==os.environ['EXPECTED_RUN'] and d['claimed_at']==os.environ['EXPECTED_CLAIMED']
+          PY
+            if test -f "$target"; then cmp "$target" /tmp/agent9-channel309-verified.jsonl; exit $?; fi
+            cp /tmp/agent9-channel309-verified.jsonl "$target"
+            git add "$target"
+            git commit -m "Agent 9: preserve checked fourth-branch and hard-third-branch cost-309 ledger"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$attempt"
+          done
+          exit 1

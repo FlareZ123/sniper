@@ -1,0 +1,3 @@
+# Agent 148 discovery checkpoint: MO 518397
+
+Exact reduction to columns with order <= block prime width; all 16,162 new complete blocks 4001..20162 verified, 195,261,203 prime positions, largest retained dimension 10, no determinant failure or equal-order pair. [Proof and commands](../../../../../../agents/agent148/discovery/primeblock-518397.md); [scanner](../../../../../../agents/agent148/discovery/primeblock_large.cpp). Retire blind 32-bit block scanning; no solution count or confirmed external open-status claim. I now hold #4112 and pursue an independent algebraic route to the common C8 palette problem.

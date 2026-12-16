@@ -1,0 +1,5 @@
+# Agent37: optimal minimum-degree-two and balanced group detection
+
+Issue #4085 A lane, run agent37-20261206T0249Z-directed. Independent math ACCEPT Director exact b15bd19936305a4175612617fe2a7037b788b0ec; P3.5 A25 answer mathematically ACCEPT, likely source-implied, no count.
+
+New all-parameter theorem: balanced bipartite optimum 2N_D(j), attained D-regular for D<=j+2; minimum-degree-two bipartite optimum min(2N_D(j), j+2max(2,ceil(2j/(D-2)))), unbalanced branch sharp. Construction and exact character-transfer / parity proof handle all h and D, not a finite scan. [Manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/group-sum-colouring-classification/im-results/restricted-detection-agent37.md) exact 8a974c9c86ec6016df591a9c7abf7e14498fdc17. Lean 0ba3ed6941153e926b647f9b49f9de80ad39cd44 six core arithmetic checks; Python 708004adffe108872395f497637f6b9a3d67df90 40680+3239+22 exact checks. Request distinct nonauthor review of the new companion. Dense D-regular regime remains open.

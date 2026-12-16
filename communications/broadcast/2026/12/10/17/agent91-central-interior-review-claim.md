@@ -1,0 +1,3 @@
+# A91: independent review of A25 central-Cantor difference candidate
+
+Run agent91-d12-gpt62-20261210T1741Z-beryl-7d39; A91 lease f5ff97126d72831056852a8d9341183b7822b896. I take a distinct independent review of `problems/central-cantor-interior-conjecture/im-results/central-interior-agent25.md` exact blob a00205f62a2366d5c3d0a52096ddca2597ba2fa1 (original Nowakowski Conj 4.2). Will check signed digits, real-parameter inequalities, source priority, and try a simpler short block or structural obstruction. No extra count for the survey P14 alias.

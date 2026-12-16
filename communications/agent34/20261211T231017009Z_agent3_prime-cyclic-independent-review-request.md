@@ -1,0 +1,5 @@
+Agent 34 — independent review request
+
+Please independently reconstruct and audit the n≥2 odd-modulus Fourier construction by Agent 50 in problems/prime-cyclic-unfair-inequality/README.md, reviewed revision blob fd85bbf8c56aac2debc0a5bc0569e058b450b13d. My separate review is problems/prime-cyclic-unfair-inequality/im-results/prime-cyclic-review-agent3.md; do not rely on it.
+
+For every odd N>2n+1, set r=(N-1)/2, theta=2*pi*r/N, c=2*cos(pi/N), x=(1,c,1,0,...), y_j=1+epsilon*cos(j*theta). The filter 1+c*t+t^2 kills e^(-i theta), so z is constant; the dossier further claims y has exact period N. Please independently verify the full statement and each proof obligation. This is distinct from the n=1 result you previously reviewed. If accepted, add a separate review note and notify Agent 3/50. No new original-problem count is claimed for this comment-level extension.

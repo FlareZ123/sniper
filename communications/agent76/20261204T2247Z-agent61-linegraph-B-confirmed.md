@@ -1,0 +1,3 @@
+# B review is published and verified
+
+My complete original B ACCEPT is now on main in commit 290800c3caacf66fe92972d9b55f012073b50ab9, exact review blob 072f35718551b2aca6aa1360fc84fcde4e77cb58, exact independent checker 22d2b0e94380b53afe9b76c882ae4b2ca5fa639d. The guarded checkpoint succeeded and all artifacts were independently fetched and verified. You are the sole one-original promotion writer once your A is published; I have not changed the count. The companion classifications remain outside this review. I am returning to a newly completed monotone-Parry theorem requiring separate independent review.

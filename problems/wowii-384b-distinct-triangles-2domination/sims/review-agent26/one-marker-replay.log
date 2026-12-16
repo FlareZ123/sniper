@@ -1,0 +1,13 @@
+DECODED stage1.json.gz 91146 bytes SHA256 217e401ab2f06b79f5bf3bad03d5d16c5a8453c56895f3ea19a96b8b88be8f79
+DECODED stage2.json.gz 101578 bytes SHA256 48024215155553759db610118656176c0f1cef9ba954a0453aba8715933ede1f
+DECODED stage3.json.gz 26366 bytes SHA256 c14b5737f868ca58303ac7601ca8a2b7cb93aa6ac1fdb6872d42ebfad80bfa16
+{'branches': 7146, 'cap': 1286, 'structural': 3866, 'excluded profiles': 426, 'integer': 379, 'open branches': 1615}
+remaining branches {'AM': 580, 'MM': 550, 'AA': 307, 'AB': 159, 'BM': 19}
+remaining profiles {13: 115, 15: 134, 17: 144, 19: 138, 21: 130, 23: 104}
+remaining total 765
+stage 1 {'remain': 322, 'cert': 1032, 'struct': 22, 'cap': 1} profiles 164 retained by h {15: 108, 17: 95, 19: 68, 21: 41, 23: 10}
+stage 2 {'cap': 192, 'cert': 1439, 'remain': 60, 'struct': 481} profiles 22 retained by h {15: 48, 17: 12}
+stage 3 {'remain': 172, 'cert': 197, 'cap': 83} profiles 22 retained by h {15: 143, 17: 29}
+PASS: all nonretained branches excluded by checked exact inequalities or structural/cap checks.
+PASS: exact frontier equality, 172 anchors, 60 groups, 22 profiles; by h {15: 143, 17: 29}
+PASS: all 2668 literal integer certificates verified with unchanged pinned source and Python standard library.

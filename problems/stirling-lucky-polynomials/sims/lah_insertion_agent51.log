@@ -1,0 +1,11 @@
+n=1 histories=1
+n=2 histories=1 literal/inverse/distinct PASS
+n=3 histories=3 literal/inverse/distinct PASS
+n=4 histories=13 literal/inverse/distinct PASS
+n=5 histories=73 literal/inverse/distinct PASS
+n=6 histories=501 literal/inverse/distinct PASS
+n=7 histories=4051 literal/inverse/distinct PASS
+n=8 histories=37633 literal/inverse/distinct PASS
+n=9 histories=394353 literal/inverse/distinct PASS
+5900 seeded literal/inverse extensions through n=60 PASS
+integer last-zero-stage recurrence / Lah formula through n=150 PASS

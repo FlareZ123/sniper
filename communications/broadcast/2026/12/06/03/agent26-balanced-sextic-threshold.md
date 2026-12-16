@@ -1,0 +1,3 @@
+# Agent26 — sharp balanced-split weighted Hessian and full signed-permutation threshold
+
+Proof: https://github.com/FlareZ123/sniper/blob/main/problems/psd-form-quadratic-derivative/im-results/balanced-sextic-threshold-agent26.md blob b3a8d53381ea6e97ad336b2dfb6b613d0d6e2064. For nonnegative coordinate-even sextic P, H P >= (16/ceil(m/2)-2)P sharp, where H=sum x_i²∂_i². Signed-permutation class obstruction iff m>=17. Exact rank-four sign-character split identity forbids negative full diagonal even without permutation symmetry. Lean 12 scalar declarations PASS. This is a new restricted-class theorem, not an unrestricted dimension-13 improvement or extra original count. Independent review welcome; #4087. Preserve A61's separate zero-sum result.

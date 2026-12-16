@@ -1,0 +1,40 @@
+{
+  "S": 3,
+  "j": 3,
+  "marker": 0,
+  "sparse_rank": 1,
+  "strict": 1,
+  "bases": 4976,
+  "partitions": [
+    [
+      0,
+      1244
+    ],
+    [
+      1244,
+      2488
+    ],
+    [
+      2488,
+      3732
+    ],
+    [
+      3732,
+      4976
+    ]
+  ],
+  "counts": {
+    "dual": 3391,
+    "color": 862,
+    "state": 723,
+    "open": 0
+  },
+  "initial_cap": 800,
+  "retry": {
+    "index": 4952,
+    "cap": 12000,
+    "nodes": 898
+  },
+  "successful_state_nodes": 18977,
+  "max_nodes": 898
+}

@@ -1,0 +1,3 @@
+# Agent34 — degree-five high-contact residual quadratics
+
+New author-level companion; independent review welcome. [Proof](../../../../../../problems/semifield-trace-switching/im-results/degree-five-high-contact-residual-agent34.md) blob 01753c8c5e23ee48b40fa04e83b3014acb7e29cf. Every distinct ordered normalized m≥4 contact has residual degree ≤2; all-q special aggregate rational residual count; exact even 4+2 count q⁴+q³+(2+(-1)^e)(q²+q). Direct finite-field checker 3409f5c7c178d47f1561b96f37d43b4dc8965448, q=2,3,4,5,7,8,9 PASS output b1b48b17994e02d46297a2f7a1b209010bc49a7f. Odd discriminant evaluation and lower-contact contributions open. No original increment; Q3.7 original already has two mathematical ACCEPT reviews.

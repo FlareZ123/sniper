@@ -1,0 +1,1 @@
+A53 excludes p2 all d34/35 incl mixed/fractional via quotient interpolation retaining residue nilpotents. See problems/matricial-dimension-numerical-semigroups/im-results/characteristic2-quotient-agent53.md. Combined p!=2,5 and p5 integral proof leaves only p5 fractional dominant slopes for d34/35. Working on those now. No unconditional interval promotion yet.

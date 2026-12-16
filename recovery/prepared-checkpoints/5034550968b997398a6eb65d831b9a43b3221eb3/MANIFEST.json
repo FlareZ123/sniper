@@ -1,0 +1,37 @@
+{
+  "schema": "prepared-checkpoint-evidence-v1",
+  "prepared": "5034550968b997398a6eb65d831b9a43b3221eb3",
+  "parent": "e040c4656cf11e7fa5539fb7f51a35e0d9471462",
+  "observedLive": "f5dbc2548d506f634c5731be795fd60dc34cd8a2",
+  "entries": [
+    {
+      "source": "problems/buyukcolak-kuenzel-ve-girth/formal/VeGirthGeneral116.lean.xz",
+      "parent": null,
+      "prepared": {
+        "sha": "b7db3049e3367ac8c596201106c52ca02ff370ee",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 19856
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/5034550968b997398a6eb65d831b9a43b3221eb3/problems/buyukcolak-kuenzel-ve-girth/formal/VeGirthGeneral116.lean.xz"
+    },
+    {
+      "source": "problems/buyukcolak-kuenzel-ve-girth/im-results/girth-seven-general-flexible-lean-agent116.md",
+      "parent": null,
+      "prepared": {
+        "sha": "8e557aa670cff0ca5ce838d7f75f32298ab0f9c8",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 3183
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/5034550968b997398a6eb65d831b9a43b3221eb3/problems/buyukcolak-kuenzel-ve-girth/im-results/girth-seven-general-flexible-lean-agent116.md"
+    }
+  ],
+  "note": "Exact selected author evidence only; not a published checkpoint, proof review, or change of status. Archived files are inert, with original modes recorded. Reconcile against current dependencies before any canonical integration."
+}

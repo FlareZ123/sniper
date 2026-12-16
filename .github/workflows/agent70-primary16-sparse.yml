@@ -1,0 +1,68 @@
+name: Agent 70 sparse exact primary-16 row-circuit certificates
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable research commit with sparse exact driver
+        required: true
+        type: string
+      diagnostic_only:
+        description: Only compute modular circuit supports (not a proof)
+        required: false
+        default: "0"
+        type: string
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: cyclic16
+            moduli: "[16]"
+          - tag: mixed82
+            moduli: "[8,2]"
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - name: Validate immutable inputs
+        env:
+          REVISION: ${{ inputs.revision }}
+          DIAGNOSTIC: ${{ inputs.diagnostic_only }}
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$DIAGNOSTIC" =~ ^[01]$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          path: research
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact arithmetic dependencies
+        run: python -m pip install --disable-pip-version-check --no-input numpy==2.3.5 sympy==1.14.0 python-flint==0.8.0
+      - name: Exact row-circuit certificate
+        env:
+          MODULI: ${{ matrix.moduli }}
+          CIRCUIT_DIAGNOSTIC_ONLY: ${{ inputs.diagnostic_only }}
+          PYTHONUNBUFFERED: "1"
+          LOG: ${{ runner.temp }}/primary16-sparse.log
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research/problems/group-sum-colouring-classification/sims
+          python - "$MODULI" <<'PY' 2>&1 | tee "$LOG"
+          import json, subprocess, sys
+          subprocess.run([sys.executable, "-B", "primary16_sparse_exact_agent70.py", *map(str, json.loads(sys.argv[1]))], check=True)
+          PY
+      - name: Preserve exact certificate log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: primary16-sparse-${{ matrix.tag }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/primary16-sparse.log
+          if-no-files-found: warn
+          retention-days: 30

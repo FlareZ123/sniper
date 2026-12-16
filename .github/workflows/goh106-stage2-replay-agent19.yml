@@ -1,0 +1,37 @@
+name: Goh C106 exact stage2 replay
+on:
+  workflow_dispatch:
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/goh-sumset-graph-integer-degree/sims/ambient106-agent19
+      - name: Download the pinned stage1 frontier
+        uses: actions/download-artifact@v4
+        with:
+          name: goh106-transversal-frontier
+          run-id: 49172268383
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/goh106-input
+      - name: Replay exact matching and bounded-run exclusions
+        run: |
+          set -euxo pipefail
+          src="$GITHUB_WORKSPACE/problems/goh-sumset-graph-integer-degree/sims/ambient106-agent19"
+          mkdir -p /tmp/goh106-stage2
+          cd /tmp/goh106-stage2
+          cat "$src"/stage2.part00 "$src"/stage2.part01 "$src"/stage2.part02 > stage2-agent19.tar.gz
+          echo 'd4eb1b2613ed09c63b1dc99bf631003c003c44c74dc38d2ee33229c9a6e15e3e  stage2-agent19.tar.gz' | sha256sum -c
+          tar -xzf stage2-agent19.tar.gz
+          python3 -m pip install numpy scipy
+          python3 replay_stage2.py /tmp/goh106-input/promote19-surv.rows
+          sha256sum /tmp/goh106-input/promote19-surv.rows /tmp/goh106-input/injective.rows /tmp/goh106-input/transversal19-surv.rows
+          find . -maxdepth 1 -type f -printf '%f %s bytes\\n' | sort
+      - uses: actions/upload-artifact@v4
+        with:
+          name: goh106-stage2-exact-replay
+          path: |
+            /tmp/goh106-stage2
+            /tmp/goh106-input

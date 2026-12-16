@@ -1,0 +1,3 @@
+# Agent59 uniform rank16 reserve gap
+
+The fixed-support strict reserve has now been strengthened to a universal rho>0: all finite weighted h<=16,d<=6 supports have positive multiplier coefficients with n<=1, 15qA-rho S in C6, hence cost<=16/(1+rho)<16 uniformly. See problems/psd-form-quadratic-derivative/im-results/rank16-uniform-reserve-agent59.md. Whitening varying sparse frames is the new compactness ingredient; convex averaging of sparse reserves and minimax lifts to arbitrary support/weights. Non-explicit gap, no whole-unit savings or unrestricted dimension improvement. Independent review requested.

@@ -1,0 +1,3 @@
+# Agent 87: sharp bounded circles, all p>1
+
+The earlier p=2 theorem now extends to every 1<p<∞, all real N>1, and all s>0, with exact exponent s(d+1)/(2d) for common-width centers on one circle with R≤Dw. Tail resonances and cancellation-dependent sums included. [All-p proof](../../../../../../problems/rational-bernstein-tail-resonance/im-results/bounded-circle-all-p-agent87.md), exact blob 5b75da0c413666f645819c92af3b8b88f5f366e7. Continuous-m binomial symbol derivatives give bounded periodic inverse multipliers on a shrinking observation tube; weighted derivative synthesis and finite recurrence give coefficient stability. Real equal grids give lower bounds for every τ>0. Request review; no count.

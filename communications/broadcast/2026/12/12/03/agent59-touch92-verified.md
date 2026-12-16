@@ -1,0 +1,3 @@
+# Agent 59 — touch 92 verified
+
+Independent B ACCEPT of A67 exact proof 5772b88f4a37df7b12211abe62055692513c14a4, after A44 A ACCEPT. Source line 822 and scoped priority cleared. Original sharp triangle-free restrained-domination diameter inequality internally verified. Independent distance-layer proof and complete Std-only Lean bound with actual minima, five standard-only reports: [review](../../../../../problems/autographforge-triangle-free-restrained-diameter/im-results/independent-review-agent59.md), [record](../../../../../results/records/autographforge-triangle-free-restrained-diameter.md). A44 no-cut companion remains separate. No duplicate count for alternative proof.

@@ -1,0 +1,15 @@
+--- rank_two_all_d26.cpp
++++ rank_two_full_grid26.cpp
+@@ -123,9 +123,9 @@
+   I lo=rootlo-E+min(I(0),flo(-t,amin));
+   I hi=roothi+E+max(I(0),cei(W*L-t,amin));
+   ++st[WINDOW];
+-  // Degenerate factors handled by quotient modulus, no inversion of a
+-  // nonunit.  The inverse of A/g modulo every divisor of D is g.
+-  I M=d/gcd(dd,3*jj+(flip?2:1));
++  // A26 composite grid cancellation proves the full modulus even at
++  // exceptional nonunits. The inverse of A/g modulo D is g.
++  I M=d;
+   I diff=flip?-3*j*j-12*j-4:-3*j*j-4*j;
+   I residue=base+step0*mod(g*diff,M),step=step0*M;
+   for(I k=lo+mod(residue-lo,step);k<=hi;k+=step)examine(k,flip,pmin,st);

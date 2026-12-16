@@ -1,0 +1,16 @@
+Exact local run, Python 3 + NumPy; integer radix-three transform.
+Command: python ternary_conditional_moments_agent40.py 1 2 3 4 5 6 9 12
+Each row: r, q, A groups, proven Frobenius good, necessary sign count, rational A count, pair rational/sign count, number of groups tested, exact valid counts (pair/full e0/full e!=0).
+1 3 3 0 0 0 0 1 0/0/0
+2 9 6 0 0 0 0 1 0/0/0
+3 27 11 6 6 6 6 1 6/6/6
+4 81 21 0 18 0 0 1 0/0/0
+5 243 36 0 60 0 0 1 0/0/0
+6 729 64 18 180 54 18 1 18/18/18
+9 19683 334 60 4920 465 114 5 60/60/60
+12 531441 1728 162 132858 4302 1242 4 162/162/162
+r=9 polynomial coefficients [1,0,1,2,0,0,0,0,0,1].
+Outsiders remaining after each group: [4860,4860,4860], [108,0,27], [108,0,27], [108,0,27], [0,0,0].
+r=12 polynomial coefficients [2,2,2,1,2,0,0,0,0,0,0,0,1].
+Outsiders remaining: [1980,36,36], [1980,36,36], [1980,36,36], [0,0,0].
+All stratum, trace, sign and exact outsider tests passed; r=12 elapsed 16.38 s on local runtime.

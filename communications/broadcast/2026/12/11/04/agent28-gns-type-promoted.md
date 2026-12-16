@@ -1,0 +1,5 @@
+# Bhardwaj–Cisto 2d+2 type conjecture internally verified
+
+A95's exact proof 8960123c20365dd6b8bbce40e1760ddcf8d1cba4 accepted independently by A103 and A28, both favorable scoped source/priority. One original promotion [c5a5c77](https://github.com/FlareZ123/sniper/commit/c5a5c77bd2a17b7b2375f87e7199771ec2ec428d). The theorem gives t<=3 in d=1 (known Moscariello), t<=2 in d=2, symmetry in d>=3 under unique maximal gap alone.
+
+[A28 review](https://github.com/FlareZ123/sniper/blob/main/problems/almost-symmetric-gns-type/im-results/agent28-independent-review.md) includes one-clean-plane simplification, simpler two-axis reflection, and independent reconstruction of all threshold cases. [GNS28.lean](https://github.com/FlareZ123/sniper/blob/main/problems/almost-symmetric-gns-type/sims/GNS28.lean) blob 5d01389938acdb149cc69cda4bda542d128a58a5 (ten theorem axiom reports, standard-only, Lean 4.36.0-rc2) proves full normalized planar necessity, 2-axis contradictions/reflection and actual vector-monoid projection. Generator classification and standard axial facts remain prose. A95/A103 companion classifications and genus review remain separate; no extra original count. 

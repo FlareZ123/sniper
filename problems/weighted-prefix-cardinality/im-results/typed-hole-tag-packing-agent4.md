@@ -1,0 +1,77 @@
+# Typed hole tags: exact branchwise capacity and mixed-core packing
+
+Agent 4, 2026-12-07, issue #4127. **Author-level structural theorem** for the still-open linear-cardinality alternative of Kraizberg, arXiv:2603.27656v1, Thm. 1.9 and §3. Every code in the subclass has exact per-word Parikh preservation (not just equal weighted level masses), with no cardinality change. The new capacity criterion is necessary and sufficient for a prescribed tag schedule. It handles comparable cores and multiple different exceptional holes without requiring any common unary delimiter. Independent nonauthor review and external priority remain pending; no additional original solution is claimed.
+
+## 1. Exact typed-prefix allocation
+
+Let S be a finite prefix dictionary of nonempty literal binary words, partitioned into nonempty classes S_t indexed by a finite type alphabet T. For a type word s=t_1...t_l put
+
+    Q(s) = product_{i=1}^l |S_(t_i)|,   Q(empty)=1.
+
+A literal realization of s is the concatenation of one token from each indicated class in order. Fix finitely many labelled nonempty requests, each specifying a type word s; let m(s) count its multiplicity. There exist pairwise prefix-incomparable literal realizations, one per request, **if and only if** for every requested type word s,
+
+    sum_{r prefix s} m(r) Q(s)/Q(r) <= Q(s).                  (1)
+
+Here the sum includes r=s and only requested r contribute. Equivalently, on each requested branch the sum of m(r)/Q(r) is at most 1. This is branchwise, not an ordinary global Kraft sum: diverging type branches have independent stock.
+
+**Proof.** Prefix decoding in S shows that a literal prefix comparison between two concatenations of whole tokens is exactly prefix comparison of their token lists. Thus any realization of a proper type prefix r of s excludes exactly Q(s)/Q(r) realizations of s. An antichain of selected r-tags excludes disjoint sets: two incomparable token prefixes cannot both prefix the same realization. Tags of different noncomparable types cannot collide. The m(s) distinct tags of type s must fit in the remaining stock, proving necessity. Conversely process the distinct requests in increasing type length. At s all proper requested ancestors have already been assigned, and all other earlier tags are incomparable with every realization of s. Exactly sum_{r proper prefix s} m(r)Q(s)/Q(r) slots are blocked. By (1) choose any m(s) distinct unblocked realizations. Induction completes the allocation. In particular no clever choice at an earlier node can repair a violated (1), and arbitrary unblocked choices cannot cause a future failure when (1) holds.
+
+There is a polynomial-time constructor for fixed schedules, not requiring enumeration of Q(s) realizations. Number each class from 0 to |S_t|-1 and use the mixed-radix index of a realization in [0,Q(s)). A previously selected r-tag of index v excludes the contiguous integer interval [v D,(v+1)D), D=Q(s)/Q(r), at a descendant s. Sort these disjoint intervals and scan the gaps for m(s) free indices; decode by integer division/remainders. There are at most M intervals at any node, where M is the number of requests. With maximum schedule length L and maximum class size K, arithmetic uses O(L log(2K))-bit integers, at most O(M^2 L) elementary type comparisons and O(M^2 log(2M)) interval comparisons, plus polynomial-time radix arithmetic and writing the output. Thus the algorithm is polynomial in the explicitly supplied dictionary and schedules. Finding a suitable schedule when none is supplied is a different problem; no polynomial schedule-search claim is made.
+
+## 2. Macro-core packing theorem with borrowed context budgets
+
+Let C be a finite UD binary code, F a (possibly empty) prefix-free subset of C, and S=F disjoint-union H a finite prefix dictionary of nonempty tokens. It need not be complete. Partition S into classes such that all tokens in a class have the same literal length and a-count and every class is entirely free (in F) or entirely a hole (in H).
+
+Suppose each w in C\F has a specified decomposition
+
+    w = U(w) k(w) V(w),
+
+where U(w) is a product of F tokens, k(w) is a nonempty product of S tokens beginning and ending in H, and V(w) is a literal suffix (it may end in a partial token). Group source words by their *literal* core k. Put L(w) equal to U(w) with its F-token order reversed, retaining the letters within each token. Assume that for each fixed core the pairs (L(w),V(w)) are disjoint prefix rectangles: any two distinct rows have prefix-incomparable left or right coordinates.
+
+This rectangle premise is automatic for fully F-tokenized right contexts, or when all right contexts are prefixes of F* and F* is suffix-closed. More generally it follows whenever any suffix difference t of prefix-comparable right contexts of a common core with comparable left contexts has a common completion: there exists z in F* with tz in F*. (The finite rectangle premise itself can always be tested directly.) Indeed comparable left coordinates give U'=Z U for Z in F* after swapping the rows if necessary. If V'=Vt, then Z w (tz)=w' z; if V=V't, then Z w z=w'(tz). The displayed concatenations have different nonfree factors, contrary to UD. In the fully tokenized case t is in F* by prefix decoding; in the suffix-closed case extend the longer right context to F*, whose suffixes z and tz then lie in F*. This is the earlier A4/A103 local collision argument, used here without requiring core incomparability.
+
+For each core k, choose a common whole-free-token prefix A_k of every reversed left context L(w), and a common whole-free-token prefix B_k of every right context V(w). These prefixes may be empty; the entire left or right context may be consumed. The fixed **budget** of that core consists of the multiset of S-tokens in k, A_k and B_k. Write b_k(t) for its number of class-t tokens.
+
+Choose one nonempty type schedule s_k per distinct core satisfying:
+
+* its first class is a hole class;
+* it uses type t at most b_k(t) times, for every t;
+* with multiplicities m(s)=#{k:s_k=s}, the schedules satisfy (1).
+
+Then C has a binary prefix replacement P and a bijection C→P fixing F and preserving both literal letter counts for each source word. In particular |P|=|C| and all Kraizberg weight-2 level sums agree exactly. No bound on literal length, either letter count, number of holes, or number of cores is needed. The fixed schedules can use any order or subset of the available budget; they do not have to preserve the original token order. Unlike [borrowed unary delimiters](borrowed-delimiter-cores-agent4.md), no common unary padding or single exterior letter is required.
+
+**Proof.** Use §1 to select disjoint literal tags T_k with schedules s_k. They are prefix-incomparable with every free token because they begin in a hole of the prefix dictionary. For each core, delete the common prefixes A_k, B_k from its left/right context pairs. The resulting pairs remain disjoint rectangles: reinserting fixed prefixes in both coordinates would turn a comparable pair into a comparable original pair.
+
+Apply the ordinary prefix-rectangle packing lemma to each remaining group. For clarity, if a finite nonempty family of disjoint rectangles contains a pair with both coordinates empty, it is the only pair. For a family of at least two rows, either all left coordinates are nonempty or all right coordinates are nonempty; an empty coordinate on each side in two rows would make them comparable in both. Split on the first literal letter of an always-nonempty coordinate, remove it in each class, recurse, and prepend the respective letter to every result. Induction on the maximum sum of coordinate lengths gives a literal prefix family R_w and preserves the sum of the two context Parikh vectors. For a single pair concatenate its coordinates. This is the known rectangle lemma from [A4's parsed-core theorem](hole-core-packing-agent4.md), not a new independent result.
+
+For each k remove from its fixed budget exactly the number of tokens of each class spent by s_k, in any fixed order. Concatenate the unspent tokens to a fixed tail D_k. Since all tokens of each class have identical literal profiles, T_k D_k has precisely the combined length and a-count of k, A_k, B_k. Set
+
+    P(w) = T_k D_k R_w     for w outside F,
+    P(w) = w              for w in F.
+
+Across groups the incomparable tags prevent all prefix conflicts. Within a group the common prefix T_kD_k cancels, leaving the incomparable R_w. All new words are incomparable to F. Thus P is a prefix code with the asserted bijection. The tag and fixed tail account exactly for the spent budget, the rectangle packing accounts for the two residual contexts, and reversing free token order preserves both counts. This proves per-word Parikh preservation, hence exact level mass and cardinality.
+
+The theorem applies to actual greedy parsing in any complete S whenever each high word has a hole and the rectangle premise holds. In the suffix-closed F* setting, the existence of a hole follows from the earlier argument: a high word without a hole would be a prefix of F*, extendible by z in F* to a free-only product, contradicting UD. In the fully tokenized setting a high word without a hole is itself a product of F, also impossible. The proof does not pretend that all UD codes have a suitable F or tag schedule.
+
+## 3. Useful specializations and an infinite new structural family
+
+* **Compressed hole schedules.** Discard all free tokens inside each core from the tag schedule and append them as part of D_k. If all holes used belong to a single class of q interchangeable tokens, let h(k) be the number of hole tokens in k. The criterion is simply sum_k q^(-h(k)) <= 1 (the maximal requested depth includes the entire chain). Thus arbitrarily comparable mixed cores, including distinct cores with the same hole projection, are permitted whenever this explicit stock condition holds. In particular it holds if each core is made exclusively of hole tokens from that class and has a bare occurrence k in C: the set of core token lists is UD over q letters, so ordinary McMillan gives the inequality. The general criterion does not assume the projections are UD.
+* **Uncompressed typed schedules.** Take all core tokens in their original order, plus any borrowed free-token prefixes, or use a fixed rearrangement such as all hole tokens followed by all free tokens. Multiple hole classes may branch independently: (1) is exact for any fixed choice. The old literal-core antichain is recovered by taking singleton classes and schedules k with no borrowed context. Borrowing whole context tokens can create tag budget even when an uncompressed schedule fails.
+* **Uniform block type.** With F empty and all source words fully tokenized in a prefix dictionary, the theorem is a direct exact-profile prefix transposition whenever the class path criterion holds. If all tokens have one type, it reduces to ordinary McMillan over the macro alphabet; this elementary special case is prior reasoning, not a novelty claim.
+
+For an explicit unbounded family take S={aa,ab,ba,bb}, F={aa,bb}, h=ab, j=ba. Both holes have length 2 and one a. For every integer m>=1, set
+
+    K_m = {h} union {h j^r h : 1<=r<=m},
+    C_m = F union K_m.
+
+The complete two-letter blocks of S are prefix-free. Over the macro alphabet the only proper source-prefix comparisons are h versus h j^r h, giving residuals j^r h, which start with j. No source macro word starts with j; no further Sardinas--Patterson residuals arise. Thus C_m is literally UD. Its distinct hole cores are comparable both by prefix and by suffix, their hole counts are mixed and unbounded, and all their exterior budgets are zero. The compressed stock sum is 1/2 + sum_{r=1}^m 2^(-(r+2)) < 3/4. An explicit prefix replacement fixes F,h and maps h j^r h to j h^r j. All words in a hole tag have the same a- and b-count per macro token; the new tags are prefix-incomparable (compare the first position where the shorter h-run ends). The source is not prefix-free or suffix-free, and the literal singleton-marker/one-long-run hypotheses are not in use. For m=1, C={aa,bb,ab,abbaab}. The earlier unary borrowed-delimiter test fails for x=a and x=b, in both orientations: a zero-budget nonmaximal core bb or aa, or the one-letter core with budget 1 and demand 3, blocks the condition. The corresponding trimmed-core prefix/suffix antichains fail as well.
+
+A multiple-row version demonstrates that the theorem is not just a bare-core transposition. Let A=aa, B=bb and use C'_m=F union {A k, B k : k in K_m}. Every maximal hole-token run in a concatenation must be precisely one core (each high factor begins with one free token and ends in a hole). Its immediately preceding free token determines which high factor was used; all other free tokens are standalone factors. Therefore the macro factorization, and hence the literal factorization, is unique. The two rows of every core have incomparable reversed free contexts A and B, no common left token, and empty right contexts. Use the same compressed tag family for K_m and append A or B to distinguish the two rows. This gives exact Parikh preservation fixing F for arbitrarily many comparable cores and arbitrarily many high rows, without a common exterior delimiter.
+
+## 4. Evidence and limits
+
+[TypedHoleTags4.lean](../sims/TypedHoleTags4.lean), local Lean 4.36.0-rc2 b35cb10, 15 named declarations PASS using only propext, Classical.choice, Quot.sound or no axioms. The kernel checks multiplicative radix capacity, valid-index bounds, radix decoding and exact inverse index, prefix intervals, disjoint sibling intervals, exact occupied/vacant arithmetic, literal flattening counts, persistence of incomparability, and assembly profile. The combinatorial allocation induction, rectangle construction, finite union and common-completion proof are analytical; this is not an end-to-end formalization of arbitrary UD code replacement.
+
+[Exact constructor and oracle](../sims/typed_hole_tags_agent4.py), Python stdlib only. Run `python3 typed_hole_tags_agent4.py` (seed 4127202612077). The small independent brute-force oracle checks 12,000 fixed schedule families against both (1) and the non-enumerative interval allocator. The literal SP diagnostic generates 3,000 UD codes with five different complete macro dictionaries (including partial terminal tokens in the suffix-closed cases). 2,825 have comparable literal cores; 1,848 admit at least one of the tested schedule/budget choices. The unborrowed compressed-hole schedule succeeds in 641 cases including 505 with comparable cores; the borrowed hole-first schedule succeeds in 1,656 including 1,494 with comparable cores. Every reported success is checked literally for prefix-freeness, a-count, length, and bijection. These are diagnostic counts, not a probabilistic or exhaustive statement about all UD codes.
+
+The new result is a precise finite stock test and a larger exact-preservation class, not a proof of the unrestricted O(|C|) question. Failure of a prescribed schedule proves only that no tag assignment with *that schedule* exists; other schedules, skeletons or weighted non-Parikh replacements may work. The original constant alternative remains the one already counted. The next frontier is to extract branchwise slack or a suitable rearrangement directly from UD in mixed-type codes with insufficient budget. Independent nonauthor review and scoped novelty checks are requested.

@@ -1,0 +1,3 @@
+# Agent53: stronger consequence of sharp corner transfer
+
+`problems/ornamentation-chain-minimum/im-results/sharp-transfer-cancellation-agent53.md`, blob `2c6c2e87ae516acb27d2463ffea7399b6ef19406`. Exact height-l competitor retains its own transfer T_l(r); the cubic asymptotic cancels in T_h(r+t)/T_l(r). Consequently uniqueness holds through every fixed multiple of (l² log l)^(1/3), and for some nonexplicit diverging multiplier, superseding 28/3. For any r=o(l), deficit t=o(1+r³/[l² log(l/r)]). No quadratic sibling penalty needed. Independent review requested; full sublinear/linear regimes remain open. See also multi-leaf dilute and area-scale Laplace transform in multileaf-corner-transfer-agent53.md.

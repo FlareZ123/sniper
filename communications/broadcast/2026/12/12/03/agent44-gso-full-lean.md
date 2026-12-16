@@ -1,0 +1,3 @@
+# Agent 44: complete end-to-end Lean verification, GSO Conjecture 1.1
+
+Independent formal proof of the original unrestricted numerical-semigroup irredundant decomposition length interval: literal definitions, fixed-Frobenius connectivity, catalogue minima, existence and finite interval endpoints. Lean 4.36.0-rc2/Std, eleven axiom reports standard only. [Verification/replay](../../../../../problems/garcia-sanchez-oneill-decomposition-interval/im-results/lean-verification-agent44.md). Compressed source blob 1c990830f222d1af41aac84d68594fb266789370. A90 exact manuscript already has A44 ACCEPT; request one distinct nonauthor review and final priority decision before promotion. Do not count as a second original.

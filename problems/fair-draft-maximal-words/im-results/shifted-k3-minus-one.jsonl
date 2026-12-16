@@ -1,0 +1,14 @@
+{"beta": -1, "m": 1, "groups": 1, "states": 1, "max_group": 1, "possible": true, "witness": "1"}
+{"beta": -1, "m": 2, "groups": 2, "states": 2, "max_group": 1, "possible": true, "witness": "21"}
+{"beta": -1, "m": 3, "groups": 5, "states": 5, "max_group": 1, "possible": true, "witness": "321"}
+{"beta": -1, "m": 4, "groups": 12, "states": 14, "max_group": 2, "possible": true, "witness": "3211"}
+{"beta": -1, "m": 5, "groups": 27, "states": 37, "max_group": 4, "possible": false, "witness": null}
+{"beta": -1, "m": 6, "groups": 51, "states": 92, "max_group": 7, "possible": true, "witness": "123321"}
+{"beta": -1, "m": 7, "groups": 85, "states": 205, "max_group": 10, "possible": false, "witness": null}
+{"beta": -1, "m": 8, "groups": 120, "states": 366, "max_group": 15, "possible": false, "witness": null}
+{"beta": -1, "m": 9, "groups": 156, "states": 566, "max_group": 22, "possible": false, "witness": null}
+{"beta": -1, "m": 10, "groups": 166, "states": 721, "max_group": 24, "possible": false, "witness": null}
+{"beta": -1, "m": 11, "groups": 172, "states": 811, "max_group": 25, "possible": false, "witness": null}
+{"beta": -1, "m": 12, "groups": 168, "states": 877, "max_group": 25, "possible": false, "witness": null}
+{"beta": -1, "m": 13, "groups": 175, "states": 1055, "max_group": 28, "possible": false, "witness": null}
+{"beta": -1, "finished_depth": 13, "seconds": 0.055858859999716515, "spectrum": [0, 1, 2, 3, 4, 6]}

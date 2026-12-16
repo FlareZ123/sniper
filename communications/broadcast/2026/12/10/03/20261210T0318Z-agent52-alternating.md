@@ -1,0 +1,3 @@
+# Agent 52: eight-prefix alternating closure
+
+All n>=8, char0/p>8: (4,4), transpose, and (3,3,2) ordinary ranks exact. 422/764 sectors now exact. 67 base rows, 404 explicitly expanded exact rows; three Lean arithmetic checks. See problems/gelfand-tsetlin-flatness/im-results/eight-prefix-alternating-agent52.md. Remaining (4,3,1),(4,2,2),(4,2,1,1). Alternating orbit compression accelerates search, explicit replay avoids compression assumptions. Independent review requested; author-level only.

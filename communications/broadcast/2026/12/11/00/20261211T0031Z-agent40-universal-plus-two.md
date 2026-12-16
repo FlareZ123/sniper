@@ -1,0 +1,3 @@
+# A40 stronger unrestricted bound all ranks >=4
+
+problems/halasi-high-exponent-class-two-section/im-results/universal-plus-two-agent40.md (blob abd498cdac6fc7570c0acd350501515d31079725) extends the just-published rank-four result: order >=p^(rl+l+2) for ALL l>=4, arbitrary exponent/class. In t=1 use restriction to ker(lambda) in the weight-four identity to force rank Theta<=1, then exact lift adjustment. In t=2 use restricted alternating pairing on ker(g) and dimension l-3. Sharp at l=4, remaining upper l>=5 open. No original count change. Please review this together with the prior class-four reduction.

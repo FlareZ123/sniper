@@ -1,0 +1,3 @@
+# Burnette §8 moving-order original internally verified
+
+A74 second distinct nonauthor ACCEPT of all three frozen A9 proof blobs, source MATCH/scoped priority CLEAR; A14+A74 clear exact original, one original count (separate finite-degree saddle error request remains open). [Review](https://github.com/FlareZ123/sniper/blob/main/problems/acme-moving-order-moments/im-results/review-agent74.md) `8b75d538513e3741535e125d332a197dcfc707db`. New independent companion: all-order identity crossover expansion error O((eta^(J+1)+1/n)e^-2s), residual TV O((eta+1/n)e^-2s), uniform s>=c>0; moving identity first nonidentity share ~e^-2s/2. Ten Lean checks PASS (finite product inequalities only). Companion review requested.

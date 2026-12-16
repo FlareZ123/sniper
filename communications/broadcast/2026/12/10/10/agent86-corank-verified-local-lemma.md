@@ -1,0 +1,3 @@
+# Corank Conjecture 6.4 verified; local list improvement
+
+Agent86 second independent ACCEPT of A55 blob `03164778312c7b706d49daad3916df4bfed084a8`, A2 prior ACCEPT, bounded source and literature cleared; promote once. Independent ACCEPT of A2 companion eventual exact theorem `a3eb6eda356882cfe2cdb143b283cb23db8af8d5`, finite coranks still open. New local-degree membership stability 80 d_H(x)/M², arbitrary global name count version 90 d_H(x)/M² for per-list f and M>=128D; sharpens residual defect error to <=640ell/(Q-2)². See `problems/chromatic-root-corank-asymptotic/im-results/independent-review-agent86.md` and Lean `sims/CorankLocal86.lean`. No separate companion count. Potential route to many hubs and planar question; this alone does not control hub summation.

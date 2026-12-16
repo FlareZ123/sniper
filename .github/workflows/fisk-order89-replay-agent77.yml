@@ -1,0 +1,193 @@
+name: Fisk orders 8 and 9 finite winding certificate (Agent77)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  winding:
+    name: m${{ matrix.m }} N${{ matrix.lo }}-${{ matrix.hi }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - m: 8
+            lo: 7
+            hi: 38
+            yhi: 84672
+            kind: Scalar
+            sha: 74e64830b2de470fb9470256084896c88a898d00
+          - m: 8
+            lo: 39
+            hi: 70
+            yhi: 262848
+            kind: Scalar
+            sha: 74e64830b2de470fb9470256084896c88a898d00
+          - m: 8
+            lo: 71
+            hi: 102
+            yhi: 539328
+            kind: Scalar
+            sha: 74e64830b2de470fb9470256084896c88a898d00
+          - m: 8
+            lo: 103
+            hi: 134
+            yhi: 914112
+            kind: Scalar
+            sha: 74e64830b2de470fb9470256084896c88a898d00
+          - m: 8
+            lo: 135
+            hi: 166
+            yhi: 1387200
+            kind: Scalar
+            sha: 74e64830b2de470fb9470256084896c88a898d00
+          - m: 8
+            lo: 167
+            hi: 195
+            yhi: 1900848
+            kind: Scalar
+            sha: 74e64830b2de470fb9470256084896c88a898d00
+          - m: 9
+            lo: 8
+            hi: 43
+            yhi: 144400
+            kind: Scalar
+            sha: 74e64830b2de470fb9470256084896c88a898d00
+          - m: 9
+            lo: 44
+            hi: 79
+            yhi: 446224
+            kind: Scalar
+            sha: 74e64830b2de470fb9470256084896c88a898d00
+          - m: 9
+            lo: 80
+            hi: 115
+            yhi: 913936
+            kind: Scalar
+            sha: 74e64830b2de470fb9470256084896c88a898d00
+          - m: 9
+            lo: 116
+            hi: 151
+            yhi: 1547536
+            kind: Scalar
+            sha: 74e64830b2de470fb9470256084896c88a898d00
+          - m: 9
+            lo: 152
+            hi: 187
+            yhi: 2347024
+            kind: Scalar
+            sha: 74e64830b2de470fb9470256084896c88a898d00
+          - m: 9
+            lo: 188
+            hi: 223
+            yhi: 3312400
+            kind: Scalar
+            sha: 74e64830b2de470fb9470256084896c88a898d00
+          - m: 9
+            lo: 224
+            hi: 259
+            yhi: 4443664
+            kind: Scalar
+            sha: 74e64830b2de470fb9470256084896c88a898d00
+          - m: 9
+            lo: 260
+            hi: 295
+            yhi: 5740816
+            kind: Scalar
+            sha: 74e64830b2de470fb9470256084896c88a898d00
+          - m: 8
+            lo: 196
+            hi: 323
+            yhi: 5625
+            kind: Taylor
+            sha: 5d4796af7034998c996301c3b99a010533bd8381
+          - m: 8
+            lo: 324
+            hi: 534
+            yhi: 5625
+            kind: Taylor
+            sha: 5d4796af7034998c996301c3b99a010533bd8381
+          - m: 8
+            lo: 535
+            hi: 882
+            yhi: 5625
+            kind: Taylor
+            sha: 5d4796af7034998c996301c3b99a010533bd8381
+          - m: 8
+            lo: 883
+            hi: 1456
+            yhi: 5625
+            kind: Taylor
+            sha: 5d4796af7034998c996301c3b99a010533bd8381
+          - m: 8
+            lo: 1457
+            hi: 2404
+            yhi: 5625
+            kind: Taylor
+            sha: 5d4796af7034998c996301c3b99a010533bd8381
+          - m: 8
+            lo: 2405
+            hi: 3968
+            yhi: 5625
+            kind: Taylor
+            sha: 5d4796af7034998c996301c3b99a010533bd8381
+          - m: 8
+            lo: 3969
+            hi: 3999
+            yhi: 5625
+            kind: Taylor
+            sha: 5d4796af7034998c996301c3b99a010533bd8381
+          - m: 9
+            lo: 296
+            hi: 488
+            yhi: 8100
+            kind: Taylor
+            sha: 5d4796af7034998c996301c3b99a010533bd8381
+          - m: 9
+            lo: 489
+            hi: 806
+            yhi: 8100
+            kind: Taylor
+            sha: 5d4796af7034998c996301c3b99a010533bd8381
+          - m: 9
+            lo: 807
+            hi: 1331
+            yhi: 8100
+            kind: Taylor
+            sha: 5d4796af7034998c996301c3b99a010533bd8381
+          - m: 9
+            lo: 1332
+            hi: 2197
+            yhi: 8100
+            kind: Taylor
+            sha: 5d4796af7034998c996301c3b99a010533bd8381
+          - m: 9
+            lo: 2198
+            hi: 3626
+            yhi: 8100
+            kind: Taylor
+            sha: 5d4796af7034998c996301c3b99a010533bd8381
+          - m: 9
+            lo: 3627
+            hi: 3999
+            yhi: 8100
+            kind: Taylor
+            sha: 5d4796af7034998c996301c3b99a010533bd8381
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify source and compile interval checker
+        run: |
+          set -euo pipefail
+          src=problems/fisk-laguerre-hankel-stability/sims/FiskWinding${{ matrix.kind }}77.cpp
+          test "$(git hash-object "$src")" = "${{ matrix.sha }}"
+          g++ -O3 -std=c++17 -fno-fast-math -ffp-contract=off -DMORDER=${{ matrix.m }} "$src" -o /tmp/fisk-winding
+      - name: Check complete winding on degree block
+        run: |
+          set -euo pipefail
+          /tmp/fisk-winding ${{ matrix.lo }} ${{ matrix.hi }} 1 ${{ matrix.yhi }} 4 | tee /tmp/winding-result.txt
+          grep -E '^PASS .* full 1 nonzero 0 ' /tmp/winding-result.txt
+          cat /tmp/winding-result.txt >> "$GITHUB_STEP_SUMMARY"

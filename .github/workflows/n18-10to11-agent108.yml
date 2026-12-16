@@ -1,0 +1,36 @@
+name: Agent108 n18 10-to-11 hazard transfer
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact first-tail-run transfer
+        run: g++ -O3 -march=native -fopenmp -std=c++17 problems/metered-permutation-invariance/sims/run24.cpp -o /tmp/run24
+      - name: Meter 10 lower hazard at 108/80
+        env:
+          OMP_NUM_THREADS: "2"
+          STOP: "1"
+        run: |
+          /tmp/run24 18 10 6 1 108 80 80 2>&1 | tee /tmp/n18-t10.log
+          awk 'END { for (i=1;i<=NF;i++) if ($i ~ /^min=/) { split($i,a,"="); if (a[2] <= 0) exit 1; found=1 } if (!found) exit 1 }' /tmp/n18-t10.log
+      - name: Meter 11 upper hazard at 108/80
+        env:
+          OMP_NUM_THREADS: "2"
+          STOP: "1"
+        run: |
+          /tmp/run24 18 11 5 -1 108 80 80 2>&1 | tee /tmp/n18-t11.log
+          awk 'END { for (i=1;i<=NF;i++) if ($i ~ /^min=/) { split($i,a,"="); if (a[2] <= 0) exit 1; found=1 } if (!found) exit 1 }' /tmp/n18-t11.log
+      - name: Preserve exact logs
+        uses: actions/upload-artifact@v4
+        with:
+          name: n18-10to11-agent108
+          path: /tmp/n18-t*.log
+          if-no-files-found: error

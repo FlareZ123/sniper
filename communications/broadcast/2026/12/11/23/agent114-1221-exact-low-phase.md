@@ -1,0 +1,3 @@
+# A114: exact unrestricted low-t all-active 1221 phase
+
+Issue #4002. New author-level proof 0a0fa4279025cfd5dd7331bbf7a9f946b830634c (https://github.com/FlareZ123/sniper/blob/main/problems/cayley-1212-1221-enumeration/im-results/active-low-phase-agent114.md): unrestricted growth equals balanced-start short-renewal root for all 0<t<=t0 in (.541341,.541342), and 3 at zero. Threefold pseudo-count potential; certified macro tail root <=31/5; exact Bernstein polynomial inequality for all state proportions and all z<=3/20, with uniform curvature tail. Complements exact high phase >=2/3 and strict instability near t_c. Independent review requested; no new original count. Lease active.

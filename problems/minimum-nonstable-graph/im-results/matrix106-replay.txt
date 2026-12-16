@@ -1,0 +1,206 @@
+17 10 0 3 nodes=813636 matrices=746382 accepted=656421 distinct=12878 gmp=0 ext=1 bad=0 complete=1
+17 10 0 4 nodes=9854450 matrices=7781858 accepted=6496165 distinct=279806 gmp=0 ext=1 bad=0 complete=1
+17 10 0 5 nodes=7662810 matrices=5691164 accepted=4628812 distinct=392664 gmp=0 ext=1 bad=0 complete=1
+17 10 0 6 nodes=2997553 matrices=2118908 accepted=1708244 distinct=197802 gmp=0 ext=1 bad=0 complete=1
+17 10 0 7 nodes=789111 matrices=526532 accepted=427750 distinct=47124 gmp=0 ext=1 bad=0 complete=1
+17 10 0 8 nodes=145019 matrices=88453 accepted=74436 distinct=6905 gmp=0 ext=1 bad=0 complete=1
+17 10 0 9 nodes=16557 matrices=9176 accepted=8223 distinct=678 gmp=0 ext=1 bad=0 complete=1
+17 10 0 10 nodes=924 matrices=387 accepted=387 distinct=79 gmp=0 ext=1 bad=0 complete=1
+17 10 1 3 nodes=772572 matrices=639118 accepted=11338522 distinct=100980 gmp=0 ext=21 bad=0 complete=1
+17 10 1 4 nodes=3912385 matrices=2926763 accepted=47166480 distinct=783049 gmp=0 ext=21 bad=0 complete=1
+17 10 1 5 nodes=2744127 matrices=1953686 accepted=28068983 distinct=902380 gmp=0 ext=21 bad=0 complete=1
+17 10 1 6 nodes=1081448 matrices=746872 accepted=9579030 distinct=441916 gmp=0 ext=21 bad=0 complete=1
+17 10 1 7 nodes=325211 matrices=218373 accepted=2405010 distinct=103431 gmp=0 ext=21 bad=0 complete=1
+17 10 1 8 nodes=73513 matrices=49018 accepted=437436 distinct=14020 gmp=0 ext=21 bad=0 complete=1
+17 10 1 9 nodes=11975 matrices=7676 accepted=42751 distinct=1284 gmp=0 ext=21 bad=0 complete=1
+17 10 1 10 nodes=1019 matrices=635 accepted=1853 distinct=83 gmp=0 ext=21 bad=0 complete=1
+17 10 2 3 nodes=476500 matrices=361990 accepted=62612711 distinct=278064 gmp=0 ext=210 bad=0 complete=1
+17 10 2 4 nodes=1340673 matrices=929956 accepted=141062474 distinct=1266754 gmp=0 ext=210 bad=0 complete=1
+17 10 2 5 nodes=818809 matrices=540453 accepted=71975803 distinct=1267221 gmp=0 ext=210 bad=0 complete=1
+17 10 2 6 nodes=320352 matrices=203668 accepted=23736771 distinct=552036 gmp=0 ext=210 bad=0 complete=1
+17 10 2 7 nodes=96380 matrices=60560 accepted=6015801 distinct=124247 gmp=0 ext=210 bad=0 complete=1
+17 10 2 8 nodes=23215 matrices=14040 accepted=967137 distinct=16914 gmp=0 ext=210 bad=0 complete=1
+17 10 2 9 nodes=3615 matrices=2088 accepted=79013 distinct=1581 gmp=0 ext=210 bad=0 complete=1
+17 10 2 10 nodes=339 matrices=192 accepted=4008 distinct=95 gmp=0 ext=210 bad=0 complete=1
+17 10 3 3 nodes=223946 matrices=155508 accepted=163185173 distinct=432558 gmp=0 ext=1330 bad=0 complete=1
+17 10 3 4 nodes=406287 matrices=258055 accepted=232107816 distinct=1351284 gmp=0 ext=1330 bad=0 complete=1
+17 10 3 5 nodes=229196 matrices=136680 accepted=105292527 distinct=1188625 gmp=0 ext=1330 bad=0 complete=1
+17 10 3 6 nodes=87030 matrices=50701 accepted=33780509 distinct=481133 gmp=0 ext=1330 bad=0 complete=1
+17 10 3 7 nodes=27459 matrices=15323 accepted=7728636 distinct=100047 gmp=0 ext=1330 bad=0 complete=1
+17 10 3 8 nodes=6360 matrices=3390 accepted=1019575 distinct=13324 gmp=0 ext=1330 bad=0 complete=1
+17 10 3 9 nodes=1035 matrices=524 accepted=83445 distinct=1235 gmp=0 ext=1330 bad=0 complete=1
+17 10 3 10 nodes=91 matrices=47 accepted=4970 distinct=64 gmp=0 ext=1330 bad=0 complete=1
+17 10 4 3 nodes=82815 matrices=51954 accepted=234337623 distinct=414897 gmp=0 ext=5985 bad=0 complete=1
+17 10 4 4 nodes=112473 matrices=63237 accepted=236075285 distinct=1012038 gmp=0 ext=5985 bad=0 complete=1
+17 10 4 5 nodes=57609 matrices=30776 accepted=97378200 distinct=803613 gmp=0 ext=5985 bad=0 complete=1
+17 10 4 6 nodes=22546 matrices=11437 accepted=28766278 distinct=301532 gmp=0 ext=5985 bad=0 complete=1
+17 10 4 7 nodes=6884 matrices=3303 accepted=5528375 distinct=57662 gmp=0 ext=5985 bad=0 complete=1
+17 10 4 8 nodes=1632 matrices=742 accepted=663897 distinct=7217 gmp=0 ext=5985 bad=0 complete=1
+17 10 4 9 nodes=237 matrices=105 accepted=57363 distinct=596 gmp=0 ext=5985 bad=0 complete=1
+17 10 4 10 nodes=65 matrices=32 accepted=12807 distinct=26 gmp=0 ext=5985 bad=0 complete=1
+17 10 5 3 nodes=26814 matrices=14604 accepted=210048279 distinct=276856 gmp=0 ext=20349 bad=0 complete=1
+17 10 5 4 nodes=27447 matrices=13474 accepted=158754807 distinct=558976 gmp=0 ext=20349 bad=0 complete=1
+17 10 5 5 nodes=13823 matrices=6302 accepted=59769461 distinct=410157 gmp=0 ext=20349 bad=0 complete=1
+17 10 5 6 nodes=5222 matrices=2239 accepted=15533021 distinct=136370 gmp=0 ext=20349 bad=0 complete=1
+17 10 5 7 nodes=1632 matrices=653 accepted=2644980 distinct=23379 gmp=0 ext=20349 bad=0 complete=1
+17 10 5 8 nodes=345 matrices=135 accepted=291968 distinct=2505 gmp=0 ext=20349 bad=0 complete=1
+17 10 5 9 nodes=96 matrices=32 accepted=42641 distinct=173 gmp=0 ext=20349 bad=0 complete=1
+17 10 5 10 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=20349 bad=0 complete=1
+17 10 6 2 nodes=805 matrices=333 accepted=14672652 distinct=3479 gmp=0 ext=54264 bad=0 complete=1
+17 10 6 3 nodes=7078 matrices=3350 accepted=123920216 distinct=132754 gmp=0 ext=54264 bad=0 complete=1
+17 10 6 4 nodes=6233 matrices=2571 accepted=74915390 distinct=233942 gmp=0 ext=54264 bad=0 complete=1
+17 10 6 5 nodes=2938 matrices=1113 accepted=25225467 distinct=150535 gmp=0 ext=54264 bad=0 complete=1
+17 10 6 6 nodes=1158 matrices=408 accepted=6176642 distinct=41956 gmp=0 ext=54264 bad=0 complete=1
+17 10 6 7 nodes=309 matrices=101 accepted=837016 distinct=5705 gmp=0 ext=54264 bad=0 complete=1
+17 10 6 8 nodes=105 matrices=31 accepted=126199 distinct=560 gmp=0 ext=54264 bad=0 complete=1
+17 10 6 9 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=54264 bad=0 complete=1
+17 10 6 10 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=54264 bad=0 complete=1
+17 10 7 2 nodes=427 matrices=227 accepted=22374354 distinct=4058 gmp=0 ext=116280 bad=0 complete=1
+17 10 7 3 nodes=1767 matrices=672 accepted=50214463 distinct=51264 gmp=0 ext=116280 bad=0 complete=1
+17 10 7 4 nodes=1275 matrices=426 accepted=24857119 distinct=72277 gmp=0 ext=116280 bad=0 complete=1
+17 10 7 5 nodes=598 matrices=182 accepted=8210951 distinct=37572 gmp=0 ext=116280 bad=0 complete=1
+17 10 7 6 nodes=203 matrices=59 accepted=1734045 distinct=6757 gmp=0 ext=116280 bad=0 complete=1
+17 10 7 7 nodes=92 matrices=26 accepted=320953 distinct=813 gmp=0 ext=116280 bad=0 complete=1
+17 10 7 8 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=116280 bad=0 complete=1
+17 10 7 9 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=116280 bad=0 complete=1
+17 10 7 10 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=116280 bad=0 complete=1
+17 10 8 2 nodes=161 matrices=64 accepted=10254461 distinct=2516 gmp=0 ext=203490 bad=0 complete=1
+17 10 8 3 nodes=331 matrices=96 accepted=12697589 distinct=16055 gmp=0 ext=203490 bad=0 complete=1
+17 10 8 4 nodes=233 matrices=62 accepted=6441718 distinct=17201 gmp=0 ext=203490 bad=0 complete=1
+17 10 8 5 nodes=98 matrices=25 accepted=2074010 distinct=5017 gmp=0 ext=203490 bad=0 complete=1
+17 10 8 6 nodes=61 matrices=16 accepted=659097 distinct=666 gmp=0 ext=203490 bad=0 complete=1
+17 10 8 7 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=203490 bad=0 complete=1
+17 10 8 8 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=203490 bad=0 complete=1
+17 10 8 9 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=203490 bad=0 complete=1
+17 10 8 10 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=203490 bad=0 complete=1
+17 10 9 2 nodes=37 matrices=9 accepted=2100645 distinct=1087 gmp=0 ext=293930 bad=0 complete=1
+17 10 9 3 nodes=67 matrices=15 accepted=2922255 distinct=4202 gmp=0 ext=293930 bad=0 complete=1
+17 10 9 4 nodes=33 matrices=7 accepted=1247955 distinct=2460 gmp=0 ext=293930 bad=0 complete=1
+17 10 9 5 nodes=28 matrices=6 accepted=821610 distinct=362 gmp=0 ext=293930 bad=0 complete=1
+17 10 9 6 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=293930 bad=0 complete=1
+17 10 9 7 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=293930 bad=0 complete=1
+17 10 9 8 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=293930 bad=0 complete=1
+17 10 9 9 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=293930 bad=0 complete=1
+17 10 9 10 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=293930 bad=0 complete=1
+17 10 10 2 nodes=8 matrices=1 accepted=331506 distinct=331 gmp=0 ext=352716 bad=0 complete=1
+17 10 10 3 nodes=8 matrices=1 accepted=331506 distinct=645 gmp=0 ext=352716 bad=0 complete=1
+17 10 10 4 nodes=8 matrices=1 accepted=331506 distinct=105 gmp=0 ext=352716 bad=0 complete=1
+17 10 10 5 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=352716 bad=0 complete=1
+17 10 10 6 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=352716 bad=0 complete=1
+17 10 10 7 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=352716 bad=0 complete=1
+17 10 10 8 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=352716 bad=0 complete=1
+17 10 10 9 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=352716 bad=0 complete=1
+17 10 10 10 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=352716 bad=0 complete=1
+17 11 0 4 nodes=993931 matrices=858914 accepted=756938 distinct=45282 gmp=0 ext=1 bad=0 complete=1
+17 11 0 5 nodes=1806676 matrices=1477930 accepted=1266046 distinct=180046 gmp=209 ext=1 bad=0 complete=1
+17 11 0 6 nodes=1140000 matrices=901225 accepted=764476 distinct=165807 gmp=4380 ext=1 bad=0 complete=1
+17 11 0 7 nodes=496925 matrices=381523 accepted=324718 distinct=73168 gmp=8404 ext=1 bad=0 complete=1
+17 11 0 8 nodes=165665 matrices=123489 accepted=106572 distinct=20402 gmp=5348 ext=1 bad=0 complete=1
+17 11 0 9 nodes=40467 matrices=28693 accepted=25304 distinct=3943 gmp=1578 ext=1 bad=0 complete=1
+17 11 0 10 nodes=6428 matrices=4221 accepted=3906 distinct=512 gmp=240 ext=1 bad=0 complete=1
+17 11 0 11 nodes=537 matrices=313 accepted=313 distinct=72 gmp=20 ext=1 bad=0 complete=1
+17 11 1 4 nodes=506464 matrices=415450 accepted=5387154 distinct=175589 gmp=5 ext=15 bad=0 complete=1
+17 11 1 5 nodes=706669 matrices=549012 accepted=6854412 distinct=475312 gmp=4564 ext=15 bad=0 complete=1
+17 11 1 6 nodes=425482 matrices=319029 accepted=3848043 distinct=396510 gmp=23459 ext=15 bad=0 complete=1
+17 11 1 7 nodes=184226 matrices=134961 accepted=1581523 distinct=159877 gmp=27521 ext=15 bad=0 complete=1
+17 11 1 8 nodes=64450 matrices=46075 accepted=508944 distinct=41538 gmp=14605 ext=15 bad=0 complete=1
+17 11 1 9 nodes=17759 matrices=12442 accepted=124787 distinct=7611 gmp=3858 ext=15 bad=0 complete=1
+17 11 1 10 nodes=3592 matrices=2470 accepted=20341 distinct=947 gmp=542 ext=15 bad=0 complete=1
+17 11 1 11 nodes=384 matrices=254 accepted=1297 distinct=75 gmp=44 ext=15 bad=0 complete=1
+17 11 2 3 nodes=11619 matrices=8408 accepted=748368 distinct=6323 gmp=0 ext=105 bad=0 complete=1
+17 11 2 4 nodes=223319 matrices=171158 accepted=15298729 distinct=280896 gmp=526 ext=105 bad=0 complete=1
+17 11 2 5 nodes=250623 matrices=180996 accepted=15544408 distinct=593350 gmp=20373 ext=105 bad=0 complete=1
+17 11 2 6 nodes=140804 matrices=98357 accepted=8130316 distinct=465577 gmp=50262 ext=105 bad=0 complete=1
+17 11 2 7 nodes=61122 matrices=41628 accepted=3276848 distinct=182904 gmp=46578 ext=105 bad=0 complete=1
+17 11 2 8 nodes=21972 matrices=14624 accepted=1074610 distinct=43871 gmp=18982 ext=105 bad=0 complete=1
+17 11 2 9 nodes=6502 matrices=4262 accepted=272314 distinct=8054 gmp=4829 ext=105 bad=0 complete=1
+17 11 2 10 nodes=1273 matrices=792 accepted=35288 distinct=1078 gmp=737 ext=105 bad=0 complete=1
+17 11 2 11 nodes=147 matrices=87 accepted=2087 distinct=82 gmp=57 ext=105 bad=0 complete=1
+17 11 3 3 nodes=10563 matrices=8705 accepted=3402104 distinct=11322 gmp=0 ext=455 bad=0 complete=1
+17 11 3 4 nodes=84494 matrices=59356 accepted=22852892 distinct=255379 gmp=3007 ext=455 bad=0 complete=1
+17 11 3 5 nodes=79376 matrices=52704 accepted=19347378 distinct=450118 gmp=33738 ext=455 bad=0 complete=1
+17 11 3 6 nodes=43148 matrices=27625 accepted=9590361 distinct=331695 gmp=59039 ext=455 bad=0 complete=1
+17 11 3 7 nodes=18958 matrices=11796 accepted=3858093 distinct=125898 gmp=44234 ext=455 bad=0 complete=1
+17 11 3 8 nodes=7177 matrices=4378 accepted=1287473 distinct=29497 gmp=15485 ext=455 bad=0 complete=1
+17 11 3 9 nodes=2088 matrices=1213 accepted=273592 distinct=5378 gmp=3694 ext=455 bad=0 complete=1
+17 11 3 10 nodes=424 matrices=228 accepted=29814 distinct=742 gmp=577 ext=455 bad=0 complete=1
+17 11 3 11 nodes=44 matrices=23 accepted=1791 distinct=54 gmp=47 ext=455 bad=0 complete=1
+17 11 4 3 nodes=7680 matrices=5389 accepted=6412027 distinct=16228 gmp=3 ext=1365 bad=0 complete=1
+17 11 4 4 nodes=27753 matrices=17454 accepted=20063563 distinct=158375 gmp=7174 ext=1365 bad=0 complete=1
+17 11 4 5 nodes=22884 matrices=13643 accepted=14670734 distinct=240261 gmp=32439 ext=1365 bad=0 complete=1
+17 11 4 6 nodes=12182 matrices=6960 accepted=7004323 distinct=164383 gmp=44900 ext=1365 bad=0 complete=1
+17 11 4 7 nodes=5527 matrices=3084 accepted=2839292 distinct=59466 gmp=26790 ext=1365 bad=0 complete=1
+17 11 4 8 nodes=2078 matrices=1096 accepted=834474 distinct=13824 gmp=8635 ext=1365 bad=0 complete=1
+17 11 4 9 nodes=625 matrices=305 accepted=149545 distinct=2550 gmp=1976 ext=1365 bad=0 complete=1
+17 11 4 10 nodes=109 matrices=50 accepted=14283 distinct=312 gmp=264 ext=1365 bad=0 complete=1
+17 11 4 11 nodes=33 matrices=16 accepted=3093 distinct=21 gmp=18 ext=1365 bad=0 complete=1
+17 11 5 3 nodes=3440 matrices=2088 accepted=5605464 distinct=12052 gmp=125 ext=3003 bad=0 complete=1
+17 11 5 4 nodes=7867 matrices=4346 accepted=10905544 distinct=71874 gmp=6846 ext=3003 bad=0 complete=1
+17 11 5 5 nodes=5878 matrices=3039 accepted=7033705 distinct=94017 gmp=20462 ext=3003 bad=0 complete=1
+17 11 5 6 nodes=3174 matrices=1586 accepted=3376250 distinct=59323 gmp=22493 ext=3003 bad=0 complete=1
+17 11 5 7 nodes=1440 matrices=680 accepted=1257521 distinct=19496 gmp=10770 ext=3003 bad=0 complete=1
+17 11 5 8 nodes=568 matrices=244 accepted=330243 distinct=4754 gmp=3395 ext=3003 bad=0 complete=1
+17 11 5 9 nodes=149 matrices=61 accepted=48788 distinct=738 gmp=623 ext=3003 bad=0 complete=1
+17 11 5 10 nodes=48 matrices=16 accepted=7314 distinct=90 gmp=83 ext=3003 bad=0 complete=1
+17 11 5 11 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=3003 bad=0 complete=1
+17 11 6 3 nodes=1229 matrices=622 accepted=2793395 distinct=7121 gmp=240 ext=5005 bad=0 complete=1
+17 11 6 4 nodes=1946 matrices=903 accepted=3756622 distinct=26103 gmp=4019 ext=5005 bad=0 complete=1
+17 11 6 5 nodes=1407 matrices=618 accepted=2333162 distinct=29287 gmp=8778 ext=5005 bad=0 complete=1
+17 11 6 6 nodes=728 matrices=300 accepted=1028655 distinct=15259 gmp=6975 ext=5005 bad=0 complete=1
+17 11 6 7 nodes=354 matrices=133 accepted=370653 distinct=4735 gmp=2940 ext=5005 bad=0 complete=1
+17 11 6 8 nodes=119 matrices=40 accepted=78447 distinct=946 gmp=763 ext=5005 bad=0 complete=1
+17 11 6 9 nodes=50 matrices=15 accepted=14368 distinct=156 gmp=143 ext=5005 bad=0 complete=1
+17 11 6 10 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=5005 bad=0 complete=1
+17 11 6 11 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=5005 bad=0 complete=1
+17 11 7 3 nodes=336 matrices=139 accepted=817143 distinct=3080 gmp=199 ext=6435 bad=0 complete=1
+17 11 7 4 nodes=423 matrices=162 accepted=875315 distinct=8043 gmp=1563 ext=6435 bad=0 complete=1
+17 11 7 5 nodes=281 matrices=99 accepted=486073 distinct=6936 gmp=2297 ext=6435 bad=0 complete=1
+17 11 7 6 nodes=156 matrices=49 accepted=212363 distinct=2928 gmp=1444 ext=6435 bad=0 complete=1
+17 11 7 7 nodes=66 matrices=19 accepted=68977 distinct=659 gmp=483 ext=6435 bad=0 complete=1
+17 11 7 8 nodes=39 matrices=11 accepted=21993 distinct=126 gmp=110 ext=6435 bad=0 complete=1
+17 11 7 9 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=6435 bad=0 complete=1
+17 11 7 10 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=6435 bad=0 complete=1
+17 11 7 11 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=6435 bad=0 complete=1
+17 11 8 2 nodes=21 matrices=5 accepted=31275 distinct=16 gmp=0 ext=6435 bad=0 complete=1
+17 11 8 3 nodes=77 matrices=25 accepted=147474 distinct=1052 gmp=74 ext=6435 bad=0 complete=1
+17 11 8 4 nodes=79 matrices=22 accepted=119808 distinct=1890 gmp=340 ext=6435 bad=0 complete=1
+17 11 8 5 nodes=50 matrices=13 accepted=66480 distinct=1223 gmp=389 ext=6435 bad=0 complete=1
+17 11 8 6 nodes=25 matrices=6 accepted=28629 distinct=320 gmp=188 ext=6435 bad=0 complete=1
+17 11 8 7 nodes=21 matrices=5 accepted=19407 distinct=63 gmp=53 ext=6435 bad=0 complete=1
+17 11 8 8 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=6435 bad=0 complete=1
+17 11 8 9 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=6435 bad=0 complete=1
+17 11 8 10 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=6435 bad=0 complete=1
+17 11 8 11 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=6435 bad=0 complete=1
+17 11 9 2 nodes=7 matrices=1 accepted=4945 distinct=20 gmp=0 ext=5005 bad=0 complete=1
+17 11 9 3 nodes=12 matrices=2 accepted=9890 distinct=277 gmp=15 ext=5005 bad=0 complete=1
+17 11 9 4 nodes=12 matrices=2 accepted=9890 distinct=283 gmp=29 ext=5005 bad=0 complete=1
+17 11 9 5 nodes=7 matrices=1 accepted=4945 distinct=98 gmp=37 ext=5005 bad=0 complete=1
+17 11 9 6 nodes=7 matrices=1 accepted=4945 distinct=20 gmp=16 ext=5005 bad=0 complete=1
+17 11 9 7 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=5005 bad=0 complete=1
+17 11 9 8 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=5005 bad=0 complete=1
+17 11 9 9 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=5005 bad=0 complete=1
+17 11 9 10 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=5005 bad=0 complete=1
+17 11 9 11 nodes=1 matrices=0 accepted=0 distinct=0 gmp=0 ext=5005 bad=0 complete=1
+
+AGG 10 0 8 22280060 16962860 14000438 937936 0
+AGG 10 1 8 8922250 6542141 99040065 2347143 0
+AGG 10 2 8 3079883 2112947 306453718 3506912 0
+AGG 10 3 8 981404 620228 543202651 3568270 0
+AGG 10 4 8 284261 161586 602819828 2597581 0
+AGG 10 5 8 75380 37439 447085157 1408416 0
+AGG 10 6 9 18628 7907 245873582 568931 0
+AGG 10 7 9 4365 1592 107711885 172741 0
+AGG 10 8 9 888 263 32126875 41455 0
+AGG 10 9 9 170 37 7092465 8111 0
+AGG 10 10 9 30 3 994518 1081 0
+AGG 11 0 8 4650629 3776308 3248273 489232 20179
+AGG 11 1 8 1909026 1479693 18326501 1257459 74598
+AGG 11 2 9 717381 520312 44382968 1582135 142344
+AGG 11 3 9 246272 166028 60643498 1210083 159821
+AGG 11 4 9 78871 47997 51991334 655420 122199
+AGG 11 5 9 22565 12060 28564829 262344 64797
+AGG 11 6 9 5835 2631 10375302 83607 23858
+AGG 11 7 9 1304 479 2481864 21772 6096
+AGG 11 8 10 277 76 413073 4564 1044
+AGG 11 9 10 50 7 34615 698 97
+PASS 183 43279529 32452594 2626863439 20725891 615033 seconds 65.8

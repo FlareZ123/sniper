@@ -1,0 +1,91 @@
+name: Agent145 order-23 r12 q8 three-mark high-edge sweep
+
+on:
+  workflow_dispatch:
+    inputs:
+      lo:
+        description: Minimum number of Q-to-mark edges
+        required: true
+        default: '5'
+        type: string
+      hi:
+        description: Maximum number of Q-to-mark edges
+        required: true
+        default: '24'
+        type: string
+      rounds:
+        description: Exact projection rounds per branch
+        required: true
+        default: '8'
+        type: string
+      timeout:
+        description: Solver proposal timeout per branch in seconds
+        required: true
+        default: '90'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        mark_graph: [0, 1, 3, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install discovery dependencies
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin and extract generic marked-family model
+        shell: bash
+        run: |
+          set -euo pipefail
+          sims=problems/imaginary-independence-root-minimum/sims
+          test "$(git hash-object "$sims/golden_mark_family_v2107.py.gz")" = "41f18b8bb67b58fcdc6c74840788b433ce124fd4"
+          work="$RUNNER_TEMP/agent145-r12-q8-${{ matrix.mark_graph }}"
+          mkdir -p "$work"
+          gzip -dc "$sims/golden_mark_family_v2107.py.gz" > "$work/model.py"
+          python -m py_compile "$work/model.py"
+          git rev-parse HEAD > "$work/source-revision.txt"
+      - name: Generate the exact high-edge family certificate
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+          LO: ${{ inputs.lo }}
+          HI: ${{ inputs.hi }}
+          ROUNDS: ${{ inputs.rounds }}
+          SOLVER_TIMEOUT: ${{ inputs.timeout }}
+          MARK_GRAPH: ${{ matrix.mark_graph }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/agent145-r12-q8-$MARK_GRAPH"
+          python -u "$work/model.py" --r 12 --q 8 --d 3 --lo "$LO" --hi "$HI" --edges "$MARK_GRAPH" --rounds "$ROUNDS" --timeout "$SOLVER_TIMEOUT" --out "$work/certificate.json"
+          python -u "$work/model.py" --check "$work/certificate.json"
+          python - "$work/certificate.json" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          print("CERTIFICATE_KEYS", sorted(d))
+          for k,v in d.items():
+              if isinstance(v,(int,float,str,bool)) or v is None:
+                  print("SUMMARY",k,v)
+              elif isinstance(v,(list,dict)):
+                  print("SUMMARY",k,"length",len(v))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent145-r12-q8-mark-${{ matrix.mark_graph }}
+          path: ${{ runner.temp }}/agent145-r12-q8-${{ matrix.mark_graph }}/
+          if-no-files-found: warn
+          retention-days: 30

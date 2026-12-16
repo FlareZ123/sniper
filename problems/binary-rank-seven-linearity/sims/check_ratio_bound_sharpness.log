@@ -1,0 +1,5 @@
+field_inverse_certificate=PASS; nonzero_elements=63
+A= [0, 1, 2, 3, 16, 17, 18, 19]
+B= [0, 1, 2, 3, 48, 49, 50, 51]
+common_nonidentity_ratios= [2, 3, 4, 5, 8, 9, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 24, 25, 32, 33, 36, 37, 38, 39, 40, 41, 42, 43, 46, 47, 48, 49, 50, 51, 54, 55, 56, 57, 60, 61, 62, 63]
+distinct_ratios=42; scalar_aligners=0; sharp_two_class_bound=PASS

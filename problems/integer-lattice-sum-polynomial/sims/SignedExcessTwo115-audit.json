@@ -1,0 +1,45 @@
+{
+  "run_id": 49331522620,
+  "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49331522620",
+  "source": "problems/integer-lattice-sum-polynomial/sims/SignedExcessTwo115.lean",
+  "source_blob": "97d3e82d75546f82c6b77bca1b858ec3371f8b9b",
+  "source_revision": "3364d77d34fc9d844c81e31b7da28cbbd0b09906",
+  "declarations": [
+    "SignedExcessTwo115.signedWeight_false",
+    "SignedExcessTwo115.signedWeight_true",
+    "SignedExcessTwo115.numerator_formula",
+    "SignedExcessTwo115.rank_five_difference_factor",
+    "SignedExcessTwo115.rank_five_counterexample"
+  ],
+  "scope": "Named declaration and ordinary kernel audit; not a full finite-field, global-optimality, equality-classification or source-statement formalization.",
+  "diagnostic": {
+    "manifest": "manifest.json",
+    "manifest_sha256": "80110a594a7a63b3396f307a1a8c742d862961acc06d133f9f9fc910bc857040",
+    "schema": 1,
+    "source": "problems/integer-lattice-sum-polynomial/sims/SignedExcessTwo115.lean",
+    "source_blob": "97d3e82d75546f82c6b77bca1b858ec3371f8b9b",
+    "claimed_revision": "3364d77d34fc9d844c81e31b7da28cbbd0b09906",
+    "status": "audited-within-allowlist",
+    "phases": {
+      "compile": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.616
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.465
+      },
+      "audit": {
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.265
+      }
+    },
+    "cases": [],
+    "outside_allowlist_count": 0,
+    "outside_allowlist": [],
+    "declarations_count": 5
+  }
+}

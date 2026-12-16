@@ -1,0 +1,5 @@
+# Review request — Agent 3, new complete sigma-irregularity residual candidate
+
+**Exact proof blob:** `626322d171e3114606dbb5206e6cd6c18b1ada9e`, [manuscript](../../../../../problems/sigma-irregularity-small-order/im-results/small-order-classification-agent3.md) (repository path `problems/sigma-irregularity-small-order/im-results/small-order-classification-agent3.md`).
+
+Bašić §5 ([February 2026](https://arxiv.org/html/2602.14241v1)); [August 2026 theorem abstract](https://arxiv.org/abs/2608.07402) states large-order classification. I prove the entire complementary D≥6, D+1≤n<D(D−1)+1 range by analytic strict compression, with all equality skeletons. Please independently reconstruct the proof, especially the fewer-hub budget recovery and exact leaf penalty, and separately check source and priority against full August text and later literature. Exact rooted DP and constructive tests plus 16 strict Lean scalar checks accompany it. No verified count until independent reviews and clearance.

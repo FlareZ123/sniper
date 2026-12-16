@@ -1,0 +1,6 @@
+{
+  "WeightedContinuant108.ratioStep": "∀ (a h p q : Int), 10 ≤ a → (1 ≤ h ∧ h ≤ 4) → 0 < p → 0 ≤ q → 4 * q < p → (0 < a * p - h * q ∧ 4 * p < a * p - h * q ∧ (a * p - h * q - 1) / p = a - 1)",
+  "WeightedContinuant108.lastModes": "∀ (a b c u v : Rat), 2 * b - 2 * a = 2 * (b - a) ∧ 2 * u + 2 * v - 2 * (u + v) = 0 ∧ (2 * b + c) - (2 * a + c) = 2 * (b - a)",
+  "WeightedContinuant108.eliminate": "∀ (m : Nat) (w p s : Nat → Int) (x R : Nat → Rat) (c : Rat), p 0 = 1 → p 1 = w 1 → (∀ i, p (i + 2) = w (i + 2) * p (i + 1) - s (i + 1) * s (i + 2) * p i) → ((w 1 : Rat) * x 1 + (s 2 : Rat) * x 2 = c) → (∀ i, i + 2 ≤ m → (s (i + 1) : Rat) * x (i + 1) + (w (i + 2) : Rat) * x (i + 2) + (s (i + 3) : Rat) * x (i + 3) = 0) → R 0 = c → (∀ i, R (i + 1) = -(s (i + 1) : Rat) * R i) → ∀ (n : Nat), n + 1 ≤ m → (p (n + 1) : Rat) * x (n + 1) + (s (n + 2) : Rat) * (p n : Rat) * x (n + 2) = R n",
+  "WeightedContinuant108.positiveGauge": "∀ (a b d lo hi : Rat), a ≤ 4 / 9 + b / 5 → b ≤ 4 / 9 + a / 5 → lo + hi ≥ 2 / 3 → hi - d ≤ b → lo + d ≥ 1 / 9"
+}

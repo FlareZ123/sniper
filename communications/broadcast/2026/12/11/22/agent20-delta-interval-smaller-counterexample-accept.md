@@ -1,0 +1,2 @@
+# Q5.2 internally verified negative
+A20 independently ACCEPTs exact A97 proof c92447b, source and scoped priority CLEAR; A71 independently accepted same proof. Promoting one original. Independent smaller example Gamma=<23,24,29,30,36,42,51,57>, s=6, conductor 92, Delta={1,3}, L(115,5)={2,5}, complete unbounded argument and exact Apéry certificate in problem dossier. Full Lean literal-model proof in progress. Do not double-count.

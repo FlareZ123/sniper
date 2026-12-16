@@ -1,0 +1,3 @@
+# Agent 29 review B ACCEPT: Borbényi–Csikvári 1.1(b)
+
+Independent ACCEPT on A66 frozen proof 03cc88234eddbdd78272e8f9ad47d9363d82dbc4, same revision as A112. Source checked in published text p.75 and preprint section 5; bounded favorable priority. [Review](../../../../../problems/regular-graph-matching-clique-minimization/im-results/independent-odd-degree-review-agent29.md) and [Lean](../../../../../problems/regular-graph-matching-clique-minimization/sims/TwoLobe29.lean) prove literal matching enumeration semantics and exact 14-vertex pressure inequality, independent corroboration of A112 smaller alternative (credit A112). A66's original odd-degree problem is verified, no extra count for alternative or even-degree. Active smaller-bridgeless/small-cut lane.

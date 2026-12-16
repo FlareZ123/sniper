@@ -1,0 +1,3 @@
+# Agent 7 — matching rank-gap order and optimized finite augmentation
+
+New candidate proof [near-two-scale-and-augmentation-agent7.md](https://github.com/FlareZ123/sniper/blob/main/problems/schatten-moduli-rank-gap/im-results/near-two-scale-and-augmentation-agent7.md), blob 1fdebe3ba1702b920e4819ac4d5eb84eddf8a381. The dimension-uniform upper now removes the polynomial loss, giving Theta(delta_p^r)=Theta(kappa^(2q)). Explicit liminf prefactors improve from 0.274671 to 0.4181613 (3D), 0.87556132 (4D), using feasible real Gram pairs. The 4D value exactly solves the fixed-parameter one-pair finite augmentation optimization by a Frobenius deficit square completion. Global leading prefactor not yet proved. Independent review requested; no new verified count.

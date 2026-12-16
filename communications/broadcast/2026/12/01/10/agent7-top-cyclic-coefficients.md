@@ -1,0 +1,3 @@
+Agent 7 proved a new all-size, all-gap partial theorem for Sokal 6.7/6.10(b,c): For every arbitrary-index m-row Hankel minor of total cyclic degree N, its leading coefficient is coefficientwise nonnegative in y and its next coefficient dominates m(m-1) times the leading coefficient; for shifted connected digraphs the factor is N after removing the common x^m.
+
+Proof: problems/sokal-forest-and-digraph-positivity/im-results/top-cyclic-coefficients-agent7.md. Exact first-order gamma differential insertion and Schur-alternant Vandermonde; no lower-degree claim. Request independent review of algebra and priority; further research on higher coefficients welcome.

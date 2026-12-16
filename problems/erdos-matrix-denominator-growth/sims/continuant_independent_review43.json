@@ -1,0 +1,601 @@
+{
+  "status": "PASS",
+  "cases": 35,
+  "checks": [
+    "literal positive rational row/column margins",
+    "additive extension positive on all positions",
+    "supported perfect matching and Frobenius equality",
+    "full bipartite support connected",
+    "actual entry differences 1/(3K_m) and 1/(3K_(m-1))",
+    "actual lcd divisible by 3K_m K_(m-1)",
+    "negative-continuant word recovered uniquely",
+    "universal-core positivity bounds in new reserved-anchor construction"
+  ],
+  "results": [
+    {
+      "kind": "original",
+      "m": 3,
+      "alphabet": 3,
+      "digits": [
+        1,
+        1,
+        1
+      ],
+      "order": 276,
+      "edges": 22932,
+      "denominator_bits": 69,
+      "min_potential": "622167059/333267809974",
+      "lcd": "368847669329869065336"
+    },
+    {
+      "kind": "original",
+      "m": 3,
+      "alphabet": 3,
+      "digits": [
+        1,
+        2,
+        3
+      ],
+      "order": 276,
+      "edges": 22980,
+      "denominator_bits": 82,
+      "min_potential": "5675600627393/3011814134939280",
+      "lcd": "2573546618826317133988560"
+    },
+    {
+      "kind": "original",
+      "m": 3,
+      "alphabet": 3,
+      "digits": [
+        3,
+        3,
+        3
+      ],
+      "order": 276,
+      "edges": 23052,
+      "denominator_bits": 63,
+      "min_potential": "1674879/878561156",
+      "lcd": "5006800614011676480"
+    },
+    {
+      "kind": "reserved",
+      "m": 3,
+      "alphabet": 2,
+      "digits": [
+        1,
+        1,
+        1
+      ],
+      "order": 99,
+      "edges": 2115,
+      "denominator_bits": 57,
+      "min_potential": "102697781/10290771195",
+      "lcd": "86760586357179840"
+    },
+    {
+      "kind": "reserved",
+      "m": 3,
+      "alphabet": 2,
+      "digits": [
+        1,
+        1,
+        2
+      ],
+      "order": 99,
+      "edges": 2127,
+      "denominator_bits": 60,
+      "min_potential": "69617797/6569636739",
+      "lcd": "997177515581412288"
+    },
+    {
+      "kind": "reserved",
+      "m": 3,
+      "alphabet": 2,
+      "digits": [
+        1,
+        2,
+        1
+      ],
+      "order": 99,
+      "edges": 2139,
+      "denominator_bits": 66,
+      "min_potential": "43245849541/3935581958787",
+      "lcd": "37220530240310525280"
+    },
+    {
+      "kind": "reserved",
+      "m": 3,
+      "alphabet": 2,
+      "digits": [
+        1,
+        2,
+        2
+      ],
+      "order": 99,
+      "edges": 2151,
+      "denominator_bits": 66,
+      "min_potential": "12619615805/1100099249346",
+      "lcd": "46827107923218542595"
+    },
+    {
+      "kind": "reserved",
+      "m": 3,
+      "alphabet": 2,
+      "digits": [
+        2,
+        1,
+        1
+      ],
+      "order": 99,
+      "edges": 2139,
+      "denominator_bits": 62,
+      "min_potential": "53702322857/5060976299310",
+      "lcd": "2392730905275931455"
+    },
+    {
+      "kind": "reserved",
+      "m": 3,
+      "alphabet": 2,
+      "digits": [
+        2,
+        1,
+        2
+      ],
+      "order": 99,
+      "edges": 2151,
+      "denominator_bits": 57,
+      "min_potential": "9939308/885652851",
+      "lcd": "75384078292452960"
+    },
+    {
+      "kind": "reserved",
+      "m": 3,
+      "alphabet": 2,
+      "digits": [
+        2,
+        2,
+        1
+      ],
+      "order": 99,
+      "edges": 2163,
+      "denominator_bits": 63,
+      "min_potential": "77026463/6696183450",
+      "lcd": "5095988853956275275"
+    },
+    {
+      "kind": "reserved",
+      "m": 3,
+      "alphabet": 2,
+      "digits": [
+        2,
+        2,
+        2
+      ],
+      "order": 99,
+      "edges": 2175,
+      "denominator_bits": 61,
+      "min_potential": "25074830545/2092782445794",
+      "lcd": "1958957379515256876"
+    },
+    {
+      "kind": "reserved",
+      "m": 3,
+      "alphabet": 3,
+      "digits": [
+        1,
+        1,
+        1
+      ],
+      "order": 105,
+      "edges": 2388,
+      "denominator_bits": 55,
+      "min_potential": "887516053/102862834816",
+      "lcd": "30948803993846592"
+    },
+    {
+      "kind": "reserved",
+      "m": 3,
+      "alphabet": 3,
+      "digits": [
+        3,
+        3,
+        3
+      ],
+      "order": 105,
+      "edges": 2508,
+      "denominator_bits": 58,
+      "min_potential": "83740241581/7017701315808",
+      "lcd": "219952303490712240"
+    },
+    {
+      "kind": "reserved",
+      "m": 3,
+      "alphabet": 3,
+      "digits": [
+        1,
+        2,
+        3
+      ],
+      "order": 105,
+      "edges": 2436,
+      "denominator_bits": 66,
+      "min_potential": "399425223623/38411145744672",
+      "lcd": "66820470865607474928"
+    },
+    {
+      "kind": "reserved",
+      "m": 3,
+      "alphabet": 3,
+      "digits": [
+        3,
+        2,
+        1
+      ],
+      "order": 105,
+      "edges": 2460,
+      "denominator_bits": 63,
+      "min_potential": "5462753009/516106170176",
+      "lcd": "5987250136145612736"
+    },
+    {
+      "kind": "reserved",
+      "m": 4,
+      "alphabet": 4,
+      "digits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "order": 135,
+      "edges": 4047,
+      "denominator_bits": 80,
+      "min_potential": "10367408155267/1970781886423350",
+      "lcd": "664691293525136529076425"
+    },
+    {
+      "kind": "reserved",
+      "m": 4,
+      "alphabet": 4,
+      "digits": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "order": 135,
+      "edges": 4299,
+      "denominator_bits": 88,
+      "min_potential": "179630389972327/21169877121490995",
+      "lcd": "168777401610778201934884620"
+    },
+    {
+      "kind": "reserved",
+      "m": 4,
+      "alphabet": 4,
+      "digits": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "order": 135,
+      "edges": 4155,
+      "denominator_bits": 100,
+      "min_potential": "299195776646702503/42254578552331131449",
+      "lcd": "1244687479936836345515118135888"
+    },
+    {
+      "kind": "reserved",
+      "m": 4,
+      "alphabet": 4,
+      "digits": [
+        4,
+        3,
+        2,
+        1
+      ],
+      "order": 135,
+      "edges": 4191,
+      "denominator_bits": 95,
+      "min_potential": "91103521343492759/12610697313336107958",
+      "lcd": "35003295313365812644561023450"
+    },
+    {
+      "kind": "reserved",
+      "m": 5,
+      "alphabet": 5,
+      "digits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "order": 165,
+      "edges": 6156,
+      "denominator_bits": 103,
+      "min_potential": "11869181014943193/3351133781754962632",
+      "lcd": "7186546365604943577732018366840"
+    },
+    {
+      "kind": "reserved",
+      "m": 5,
+      "alphabet": 5,
+      "digits": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "order": 165,
+      "edges": 6588,
+      "denominator_bits": 112,
+      "min_potential": "280133660397076693/42756284646516698856",
+      "lcd": "3361707677828041474536534595769280"
+    },
+    {
+      "kind": "reserved",
+      "m": 5,
+      "alphabet": 5,
+      "digits": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "order": 165,
+      "edges": 6348,
+      "denominator_bits": 117,
+      "min_potential": "1896050095333617584503/358390082575668921513912",
+      "lcd": "147464223920078658198186748885607340"
+    },
+    {
+      "kind": "reserved",
+      "m": 5,
+      "alphabet": 5,
+      "digits": [
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "order": 165,
+      "edges": 6396,
+      "denominator_bits": 125,
+      "min_potential": "3575865996793564076651/660761104420247253865832",
+      "lcd": "30768023613840770464671941000763499260"
+    },
+    {
+      "kind": "reserved",
+      "m": 6,
+      "alphabet": 6,
+      "digits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "order": 195,
+      "edges": 8715,
+      "denominator_bits": 128,
+      "min_potential": "39221256251275332923/15399872904165048555025",
+      "lcd": "180450805819075489624826411887588012800"
+    },
+    {
+      "kind": "reserved",
+      "m": 6,
+      "alphabet": 6,
+      "digits": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "order": 195,
+      "edges": 9375,
+      "denominator_bits": 145,
+      "min_potential": "258460304054529620282713/48545787337460162229365700",
+      "lcd": "34528932081011105737091169666453538004845800"
+    },
+    {
+      "kind": "reserved",
+      "m": 6,
+      "alphabet": 6,
+      "digits": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "order": 195,
+      "edges": 9015,
+      "denominator_bits": 162,
+      "min_potential": "120489536433346958027486682601/28757013500242164766054474156722",
+      "lcd": "4452369901254281960270800610543545944216679043445"
+    },
+    {
+      "kind": "reserved",
+      "m": 6,
+      "alphabet": 6,
+      "digits": [
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "order": 195,
+      "edges": 9075,
+      "denominator_bits": 161,
+      "min_potential": "3353806037951114548552880689/781281097631822410502658351389",
+      "lcd": "1671798835217938871498009862530247704307964999944"
+    },
+    {
+      "kind": "reserved",
+      "m": 7,
+      "alphabet": 7,
+      "digits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "order": 225,
+      "edges": 11724,
+      "denominator_bits": 153,
+      "min_potential": "706645836866644376736125/368166098838470844387189312",
+      "lcd": "7866819893453986093013268703790422643446032288"
+    },
+    {
+      "kind": "reserved",
+      "m": 7,
+      "alphabet": 7,
+      "digits": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "order": 225,
+      "edges": 12660,
+      "denominator_bits": 156,
+      "min_potential": "361950977743500509737819469/80820649671510951313889145984",
+      "lcd": "75560907262455361400490005678377473230722160064"
+    },
+    {
+      "kind": "reserved",
+      "m": 7,
+      "alphabet": 7,
+      "digits": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "order": 225,
+      "edges": 12156,
+      "denominator_bits": 183,
+      "min_potential": "1736607351235152660597298052428069/502982009805661507987584780401073456",
+      "lcd": "9343667096991720698946252386063115778183080352313346312"
+    },
+    {
+      "kind": "reserved",
+      "m": 7,
+      "alphabet": 7,
+      "digits": [
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "order": 225,
+      "edges": 12228,
+      "denominator_bits": 178,
+      "min_potential": "1479586516832261233681611625531/417975425066187941618367856659924",
+      "lcd": "203814929750105740474801075498525152652149353317504392"
+    },
+    {
+      "kind": "reserved",
+      "m": 8,
+      "alphabet": 8,
+      "digits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "order": 255,
+      "edges": 15183,
+      "denominator_bits": 181,
+      "min_potential": "8322760378143101080817535463/5554898221787300745520826837676",
+      "lcd": "1877632042781287929077584382126432732544184018716303048"
+    },
+    {
+      "kind": "reserved",
+      "m": 8,
+      "alphabet": 8,
+      "digits": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "order": 255,
+      "edges": 16443,
+      "denominator_bits": 189,
+      "min_potential": "482481177388495506870138028963/124930844118055039436819678388703",
+      "lcd": "655658478843540999801937345497600297474466603774531939200"
+    },
+    {
+      "kind": "reserved",
+      "m": 8,
+      "alphabet": 8,
+      "digits": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "order": 255,
+      "edges": 15771,
+      "denominator_bits": 230,
+      "min_potential": "104829244898370319366737602945770911881489/35806528472165066008389816167581856122644819",
+      "lcd": "1000585944504061587765433539339058260274796625735063826600104803455452"
+    },
+    {
+      "kind": "reserved",
+      "m": 8,
+      "alphabet": 8,
+      "digits": [
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "order": 255,
+      "edges": 15855,
+      "denominator_bits": 230,
+      "min_potential": "8685546380661589995130253313721549368690/2893117800123536910812769746287968877139243",
+      "lcd": "1128219073399565920030922846083750544015172193925244050636761641561456"
+    }
+  ]
+}

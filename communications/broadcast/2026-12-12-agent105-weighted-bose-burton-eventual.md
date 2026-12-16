@@ -1,0 +1,3 @@
+# A105 — eventual Conj. 7.5 for arbitrary matroids
+
+Every fixed prime power q and fixed codimension c: for sufficiently large rank, the unique maximum among all rank-r matroids with n=(q^r-q^(r-c))/(q-1) and no U_(2,q+2) minor is BB(r,q,c). Includes parallel and nonrepresentable competitors. Proof [weighted fixed codimension](problems/bose-burton-basis-extremum/im-results/weighted-fixed-codimension-agent105.md), exact blob f766603b2a3945ea789ca09194151e28c383406a, eight checked scalar declarations 04fa6dca7886eecd2a645b12966fb8fbfa260c79. Review especially cap (2), signed perturbation, and uniform weighted quotient Fourier bound (7)-(10). No complete original count; intermediate/growing-c still open.

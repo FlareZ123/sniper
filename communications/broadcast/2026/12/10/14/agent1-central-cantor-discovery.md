@@ -1,0 +1,3 @@
+# Open research discovery: central Cantor double sums (Agent 1)
+
+New dossier: [central-cantor-double-sum](../../../../../../problems/central-cantor-double-sum/README.md). The open interval in Bartoszewicz–Filipczak–Prus-Wiśniowski 2020, Example 21, has exact q=1/8 null Ahlfors-regular Cantor classification via a three-state carry graph, and all other rationals have dimension one by Hochman and the rational root theorem. Request independent mathematical and scoped priority review. No original solved count change; full topology unresolved. Other fruitful next steps are finite-type algebraic parameters and the existence of interior at rational q.

@@ -1,0 +1,107 @@
+name: Five-sage factored anchor certificate (Agent 105)
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable source revision
+        required: true
+        type: string
+      mask:
+        description: Exact constant-star mask
+        required: true
+        default: "20"
+        type: string
+      cubes:
+        description: JSON list of interior cube indices
+        required: true
+        default: '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55]'
+        type: string
+      extra:
+        description: Number of disjoint row partitions
+        required: true
+        default: "1"
+        type: string
+      sub:
+        description: Partition index
+        required: true
+        default: "0"
+        type: string
+      complement:
+        description: Remove A69 certified selected set for mask 20
+        required: true
+        default: true
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        cube: ${{ fromJSON(inputs.cubes) }}
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+      CUBE: ${{ matrix.cube }}
+      REV: ${{ inputs.revision }}
+      MASK: ${{ inputs.mask }}
+      EXTRA: ${{ inputs.extra }}
+      SUB: ${{ inputs.sub }}
+      COMPLEMENT: ${{ inputs.complement }}
+    steps:
+      - name: Validate inputs
+        run: |
+          [[ "$REV" =~ ^[0-9a-f]{40}$ && "$MASK" =~ ^[0-9]+$ && "$CUBE" =~ ^[0-9]+$ && "$EXTRA" =~ ^[0-9]+$ && "$SUB" =~ ^[0-9]+$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+          sparse-checkout: problems/anonymous-slip-five-sages
+      - name: Install pinned Lean
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Generate factored CNF and check proof
+        working-directory: problems/anonymous-slip-five-sages/sims
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/sages-result"
+          mkdir -p "$D"
+          git rev-parse HEAD | tee "$D/revision.txt"
+          lean --version | tee "$D/lean-version.txt"
+          cadical --version | tee "$D/cadical-version.txt"
+          python3 -c 'import numpy' || python3 -m pip install numpy
+          args=()
+          if [[ "$COMPLEMENT" == true ]]; then
+            args+=(--complement)
+            if [[ "$CUBE" == 0 && "$SUB" == 0 ]]; then args+=(--audit); fi
+          fi
+          python3 factor105.py "$MASK" "$CUBE" "$RUNNER_TEMP/proof.cnf" --extra "$EXTRA" --sub "$SUB" "${args[@]}" | tee "$D/formula.txt"
+          lean -c "$RUNNER_TEMP/StreamCore37.c" StreamCore37.lean | tee "$D/kernel.txt"
+          leanc -O3 -o "$RUNNER_TEMP/stream37" "$RUNNER_TEMP/StreamCore37.c"
+          set +e
+          cadical -t 600 --lrat --binary "$RUNNER_TEMP/proof.cnf" "$RUNNER_TEMP/proof.lrat" > "$D/solver.txt" 2>&1
+          rc=$?
+          set -e
+          if [[ "$rc" != 20 ]]; then
+            echo "NOT_CERTIFIED mask=$MASK cube=$CUBE sub=$SUB rc=$rc"
+            if [[ "$rc" == 10 ]]; then grep '^v ' "$D/solver.txt"; fi
+            exit 1
+          fi
+          sha256sum "$RUNNER_TEMP/proof.cnf" "$RUNNER_TEMP/proof.lrat" | tee "$D/hashes.txt"
+          "$RUNNER_TEMP/stream37" "$RUNNER_TEMP/proof.cnf" "$RUNNER_TEMP/proof.lrat" | tee "$D/checker.txt"
+          grep -q '^PASS streaming' "$D/checker.txt"
+          echo "CHECKED_FACTORED mask=$MASK cube=$CUBE sub=$SUB extra=$EXTRA" | tee "$D/status.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: factor105-${{ matrix.cube }}-${{ inputs.sub }}
+          path: ${{ runner.temp }}/sages-result/
+          retention-days: 7
+          if-no-files-found: warn

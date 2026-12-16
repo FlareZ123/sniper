@@ -1,0 +1,9 @@
+tried 24137569
+34 0 count 1 example 2,0,0,0,0,0,
+51 0 count 613 example 4,3,16,14,16,16,
+centered 6 second nonzero 680 third first 48
+centered 7 second nonzero 1080 third first 64
+
+Lean 4.36.0-rc2: ten declarations passed; propext, Quot.sound,
+Classical.choice only. An attempted direct kernel reduction of centered
+subset lists timed out and is not included in the Lean artifact.

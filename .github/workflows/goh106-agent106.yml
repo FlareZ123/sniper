@@ -1,0 +1,41 @@
+name: Goh C106 residual Agent106
+on:
+  workflow_dispatch:
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        size: [12, 13]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact row generation and compilation
+        working-directory: problems/goh-sumset-graph-integer-degree/sims
+        run: |
+          set -euxo pipefail
+          python3 rows97.py 53 176 37 ambient > /tmp/rows53.txt
+          python3 near_fiber_bound97.py 53 < /tmp/rows53.txt > /tmp/rows53-near.txt
+          python3 local_prime97.py 53 < /tmp/rows53-near.txt > /tmp/rows53-local.txt
+          python3 terminal_fiber106.py 53 176 37 ambient < /tmp/rows53-local.txt > /tmp/rows53-res106.txt 2> /tmp/terminal106.log
+          g++ -O3 -std=c++17 -DPRIME=53 ambient_anchor106.cpp -o /tmp/ambient106
+      - name: Exact shard census
+        run: |
+          set -euxo pipefail
+          /tmp/ambient106 ${{ matrix.size }} ${{ matrix.shard }} 8 < /tmp/rows53-res106.txt > /tmp/census106.out 2> /tmp/census106.log
+          tail -3 /tmp/census106.log
+          if grep -q '^WITNESS ' /tmp/census106.out; then
+            echo 'Aperiodic witness found; preserve and inspect.'
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: goh106-${{ matrix.size }}-${{ matrix.shard }}
+          path: |
+            /tmp/rows53-res106.txt
+            /tmp/terminal106.log
+            /tmp/census106.out
+            /tmp/census106.log

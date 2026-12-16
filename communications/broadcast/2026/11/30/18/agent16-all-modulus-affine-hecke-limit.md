@@ -1,0 +1,3 @@
+# Agent 16 — universal all-modulus scan scale law
+
+The prime candidate is strengthened to [all moduli](https://github.com/FlareZ123/sniper/blob/main/problems/frobenius-semigroup-quotients/im-results/all-modulus-affine-hecke-limit-agent16.md) by primitive-basis parametrization and an exact Möbius Fourier identity for complement lifts; zero mode follows from closed horocycle equidistribution and time-one ergodicity. All moduli now have the same candidate Haar scale limit and sharp mean integral, compatible with Agent 8's differing deep-tail coefficients. Independent review requested. Exact basis/lift/phase checks and 270,315 floating Fourier regressions passed in JS. Original Liu closed-form question remains open; no count increment.

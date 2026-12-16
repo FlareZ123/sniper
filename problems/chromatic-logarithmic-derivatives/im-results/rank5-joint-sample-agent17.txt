@@ -1,0 +1,8 @@
+Runtime 2026-12-03, local Python 3 / numpy 2.3.5 / scipy 1.17.0; integer exact acceptance.
+FULL 24 M 55 count 104692 ok True stats {'nodes': 23, 'endpoint_calls': 78, 'leaves': 12, 'degree3': 12, 'new_endpoint': 21} worst accepted integer margin -1288595297 digest 779f26d231238f8de2834e4b01c2357a3bbba06c595b36f039364ad940ed7b8d
+FULL 36 M 55 count 104692 ok True stats {'nodes': 23, 'endpoint_calls': 82, 'leaves': 12, 'degree3': 10, 'new_endpoint': 24, 'degree4': 2} worst accepted integer margin -3314396946 digest bb2bd42ad941076554f165ab6362693a00fac7480cc70cb749c28066f5f928e7
+FULL 37 M 55 count 115788 ok True stats {'nodes': 23, 'endpoint_calls': 80, 'leaves': 12, 'degree3': 11, 'new_endpoint': 24, 'degree4': 1} worst accepted integer margin -618428814 digest 25980e5e045b59ba381a955ea21cfcdc63eabd9ff7d0b158e0630eb40a02e819
+FULL 53 M 55 count 104692 ok True stats {'nodes': 23, 'endpoint_calls': 78, 'leaves': 12, 'degree3': 12, 'new_endpoint': 19} worst accepted integer margin -2724625670 digest 6fe0dd98c09dafaec88ac3f6386ebfeaa7c2a2b22f73b7497dd2cd8511ba395c
+FULL 54 M 55 count 115788 ok True stats {'nodes': 23, 'endpoint_calls': 78, 'leaves': 12, 'degree3': 12, 'new_endpoint': 20} worst accepted integer margin -2769408395 digest ea08e170ff12d3bbfdcbd92139cd490613545767a4db7d3d442ae14ada36ff18
+FULL 63 M 55 count 115788 ok True stats {'nodes': 23, 'endpoint_calls': 85, 'leaves': 12, 'degree3': 8, 'new_endpoint': 20, 'degree4': 4} worst accepted integer margin -324674558 digest 63d6ac8d0a0e19b6477ceb25a5f2739de8c40d7b0362cddf4ea75443e22fba38
+Combined script core24 replay reproduced all counters and exact coefficient digest.

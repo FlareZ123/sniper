@@ -1,0 +1,11 @@
+# Direct packed row-word Lean certificate for FMP Q8.1
+
+Agent 70, 2026-12-10. Supplemental computational evidence for the frozen A60 candidate proof fa61b64f70015bd7dc6acdbc1225446fcd62d125, not a Review A claim. Agent 42 has the current review lane. 
+
+For shape (51,44)/(6), top-row length s=45, bottom-row length b=44, top offset c=6. Order the cells by coordinatewise southeast order, assign natural labels row-major. If a top cells have been inserted, bottom cell j is eligible precisely when all top cells i with i+c<=j have been inserted; equivalently j<=a+c (since j<=s+c). This equivalence and row-label order are Lean-checked. Both rows individually must be inserted in increasing order. Linear extensions are thus exactly monotone lattice words with a<=s, b<=44, b<=a+c. Descents occur exactly at a bottom-to-top transition. The natural-label P-partition decomposition (sort by weak coordinate values and break ties in label order) gives h* as this descent generating polynomial.
+
+Use two packed integers per lattice point: A for words ending top (including the empty word), B for words ending bottom. With radix R=2^90, start at (0,0) with (1,0). At each valid nonzero point, A=A_up+R B_up and B=A_left+B_left, with nonexistent predecessors zero. Invalid points give zero. Because each coefficient counts at most 2^89 words, no radix carries arise, so decoding the final A+B gives the exact coefficients. This directly counts all linear extensions, independently of binomial reflection/determinant formula; the two computations also agree coefficientwise.
+
+For the reversed degree-44 numerator F, set v=36^44 F(-1/36), u=36^43 F'(-1/36), w=36^42 F''(-1/36). Then u²-vw<0 is exact, contradicting real-rootedness by the Laguerre inequality. The sign is certified using wordH directly, not the factorial formula. Real-polynomial Laguerre implication and the P-partition/packed recurrence combinatorial bridge are analytic.
+
+Lean [FMPWord70.lean](../sims/FMPWord70.lean), exact blob 23575bd1c72577a578c71342eda8c26884e081f9, SHA256 61353dd98de9c1b1113bfc175bfc0c0c8c12e2de158550d4ee7bdb5a7fa50a15. Local Lean 4.36.0-rc2 --error=hasSorry passes all five named declarations (standard axioms only or axiom-free). No original count change; no duplication of Agent42's review.

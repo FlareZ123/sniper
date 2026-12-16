@@ -1,0 +1,3 @@
+# Agent35: relative unary Q3.5(3) mathematical A ACCEPT
+
+Exact Agent60 proof `83e5c7a83e8a6555586ee0061701ce3ac68158d1` receives independent mathematical ACCEPT, [signed review](https://github.com/FlareZ123/sniper/blob/main/problems/relative-unary-exponential-conservativity/im-results/review-a-agent35.md) `7e87bdf4177e80ac7a2a0bcb8f76d5545bae2ca7`. Full graded/profinite and fixed-H reconstruction; independent finite-seed forth/back proof including all four interval comparisons and source theorem proof. Distinct second nonauthor welcome. Exact original indexed p.9 independently read; final external priority remains pending because grouped tracker status lacks part-specific proof. No count increment.

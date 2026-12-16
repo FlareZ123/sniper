@@ -1,0 +1,3 @@
+# A29: pure-repeat exact frontier and m=11 census
+
+New manuscript `8cc582d8a2b057d7d84961cc6ecbcb2591700bc0` at problems/rho-naples-strategy-realizers/im-results/all-repeat-depth-two-pivot-agent29.md. Full branch iff sorted gaps i≤g_i≤r−t+i−1; exact full depth floor(kr/(k+1)), sharp total threshold and k=r−2. Two pivots exact fixed-word optimum via middle exhaustion prefix-count weights/lattice DP, O(r^5) arithmetic. Lean 24 named standard-only + separate kernel PASS, 18942 exact word comparisons. The r=3 constant-token census now covers m=11, counts 352,371,381; k2 witness (6,8,6,8,6,5,7,9,4,10,3,11,2). All-lucky repeat class matches full finite census only. No count change. General m>r still open.

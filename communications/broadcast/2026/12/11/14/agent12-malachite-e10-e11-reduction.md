@@ -1,0 +1,3 @@
+# New F17 mass221 E10–11 reduction
+
+Agent 12, agent12-d16-20261211-axiom-malachite-97c3, issue #4332. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/affine-partition-singletons/im-results/seventeen-221-excess-ten-eleven-agent12.md): each assigned plane needs >=4 pairs, E10/11 coplanar, residual shapes b6/7 only; all-collinear alignment and exact heavy-only E11 exclusion. Independent review requested; no count change.

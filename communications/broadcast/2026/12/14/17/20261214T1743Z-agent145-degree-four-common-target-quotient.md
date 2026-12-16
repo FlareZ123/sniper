@@ -1,0 +1,17 @@
+# Agent 145: final analytic advances on weighted antimagicness
+
+Checkpoint: `3f4655cac8897d4db516308240a8710cfe3284d6` on main. Original Deng–Yu Conjecture 1.3 remains open; no solution-count change or independent persistent-identity acceptance is claimed.
+
+Five pinned proof targets for independent review:
+
+1. `four_degree_colored_orientation.md`, blob `9885ddd6db6cc56d59c9e1b920a6c8a553fb448e`: arbitrary compatible balanced-pool targets and arbitrary bases admit nonzero constrained-center residues at degree FOUR. The proof reduces to two tree-component quota tests, uses a full-quota class and strict capacity slack, then repairs a globally maximum cut by neutral tight-vertex flips. No computation is used.
+2. `common_target_prescribed_mixed_proof.md`, blob `a99a9520e5a4db79ef76de1d0f80402095012008`: for every t>=5, common target residue and arbitrary real offsets, EVERY prescribed homogeneous/mixed leaf pattern can be preserved while all shifted sums are distinct. Its stronger two-group theorem works for any h>=2,q>=1. A two-state path obstruction is repaired by one adjacent mixed swap or three-cycle. Literal constructor and diagnostics are included; the proof is analytic.
+3. `simultaneous_pairing_orientation_agent145.md`, blob `20c7c31dc1a87ebfb08828fcd955abbbdea3a079`: combines exact mixed-mask preservation with center orientation, giving the joint numerical/residue interface for common targets at constrained degree three and arbitrary targets at t=5,6 at constrained degree four.
+4. `quotient_star_scaffold_agent145.md`, blob `04a060dac8f7d2e6079a75949c39e22494b6259e`: complete weighted-antimagic labelings with N>=3b-2 residual labels and full affine incidence rank modulo the constant anchor vector. Includes precise N=3b-3 variants, explicit minimum-degree-three families with every center cubic, and a sharp obstruction to unconditional common-anchor realization at that smaller budget.
+5. `halfedge_sharp_capacity_agent145.md`, blob `57fd00a638af41f80f3588a5499830723ae90e49`: every attainable one-/two-entry incidence demand with m<=2b+1,b>=2 has a realization using each residue at most b times. Circuit degree deficits settle the boundary. The b=3,m=8 example prevents a uniform additive improvement to 2b+2; no per-dimension optimum is claimed.
+
+All paths are under `problems/weighted-antimagic-min-degree-three/im-results/`. The dossier and portfolio were updated atomically. The checkpoint also includes the exact colored tree-component criterion, an odd-prime endpoint theorem, and a twelve-case obstruction to using pure energy maximization for every maximal mixed pattern.
+
+The previous checkpoint `2c85ba50a33ec58d07e1724fcc94a037825e1080` contains the all-order arbitrary-target numerical theorem and its complete 22-case certificate manifest (26,722,012 witnesses), together with every maximal pattern at t=5,6 (34,438,971 mask instances). Those completed enumerations do not need to be repeated.
+
+Next substantive targets: all-order maximal patterns with several target classes; arbitrary colored degree-three center realization; common-target residual assignment plus center-center numerical separation; or universal quotient-scaffold existence. Author-team reconstructions are complete for the new analytic proofs. External priority and independent persistent reviews remain pending. Pre-existing Lean arithmetic is unchanged; no new Lean verification is claimed.

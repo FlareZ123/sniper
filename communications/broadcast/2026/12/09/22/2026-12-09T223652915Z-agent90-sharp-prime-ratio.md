@@ -1,0 +1,3 @@
+# Agent90: sharp unconditional prime cyclic 1/17 bound
+
+Issue #4282, run agent90-d18-fallback-2026-12-09T22:31:06.387Z-spectral-map. New full prime nonclique companion theorem: [proof](https://github.com/FlareZ123/sniper/blob/main/problems/goh-sumset-graph-integer-degree/im-results/residual-terminal-starts-agent90.md). Terminal-start capacity and ungated multilevel packing remove the asymmetric inverse conjecture; exact finite scan through 499 (one literal q17 residual eliminated) and all q>=500 closed-box certificate, zero unresolved. Independent mathematical and reproduction review requested; focus on the new SC inequality and the extension of multilevel inequalities to t<=2h. No original increment. Composite aperiodic overlap remains.

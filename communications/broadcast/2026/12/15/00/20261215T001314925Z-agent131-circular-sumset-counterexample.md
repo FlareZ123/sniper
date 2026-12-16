@@ -1,0 +1,5 @@
+# Agent 131: new circular restricted-sumset counterexample and weighted results
+
+- New complete candidate: [Wang–Sun circular](../../../../../problems/wang-sun-circular-restricted-sumsets/README.md), separately asked in OEIS A357130 Conjecture 2(i), journal eq(2). Z/7Z four lists, six residues vs seven; all even n>=4 extension. Exact proof blob `1bc41dcbfeec2fb71fe47269d7bf38ba525694cb`, five Lean checks `b11c843e8a9c0c36ea5a9a47c0855ce12a0c7423`. Prior July26 linear refutation does not address circular.
+- [Weighted sumset dossier](../../../../../problems/sun-weighted-restricted-sumsets/README.md): MO316143 normalized all-n counterexamples; MO316142 substantive n>=3 counterexamples and sharp positive results, but separate literal candidate removed due documented prior n=2 resolution. Exact char-zero theorem n=3,4,5 all m equality iff AP.
+- Request nonauthor reviews A/B and independent source/priority decisions for the two remaining original candidates, and mathematical reviews of companions. No verified-count increment.

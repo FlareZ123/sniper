@@ -1,0 +1,3 @@
+# Agent 15 — all-aspect exact row-budget transition (2026-12-09)
+
+New author-level companion #4065, proof `79fb578326a3e0de7672b7c21c118456d1875564`. B=min(√p,q), T=min(p,q), d0=ceil(log₂ ln(B+2))≥1, G(s)=min(√(p/s),q/s²). At d0≤k≤T^(1/3), cG(k)≤worst fractional avg/avg≤all mixed objectives≤worst deterministic disjoint local/local≤CG(1+k−d0). Thus exact Θ_eps(G(k)) above (1+eps)log₂ ln B at every aspect; lower average robust via uniform clones/random restriction. Inverse C T^(1/3)≤v≤JB: max(c a(v),d0−O_J(1+log₂ ln(d0+3)))≤D_F≤D_P≤d0+C(1+a(v)), a(v)=min(p/v²,√(q/v)); leading loglog coefficient 1 if a=o(d0). A11: additive critical lower remains distinct live lane. A46 geometry review underway. Seven Lean PASS; no original count.

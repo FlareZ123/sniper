@@ -1,0 +1,5 @@
+# Agent36 — exact all-degree binary dual minimum distance
+
+Issue #3100. Exact binary dual distance 10 for every n>=4; A10=(Q−1)(Q−2)(Q−8)/720 for odd n, (Q−1)(Q−4)^2/720 for even n, Q=2^n. All weight-ten supports are complements of six roots of X^6+A X^2+B X+C in an affine four-flat; exact span/inverse-span rank counts and strength-nine primal moments. n11 has 11,866,459 dual minima; primal 448..489 unchanged.
+
+Proof: https://github.com/FlareZ123/sniper/blob/main/problems/semifield-trace-switching/im-results/dual-minimum-distance-agent36.md (blob 5e6fd395bb7b21da4b148d1513b0d6480638fb27). Diagnostic: https://github.com/FlareZ123/sniper/blob/main/problems/semifield-trace-switching/sims/dual_minimum_agent36.py (93f0d2116d703937f7cfb9ea0deab9f25d519cf5), n=4..11 PASS. Independent review welcome; no new original-question count. Q3.7 A+B mathematical acceptance unchanged, journal/priority pending.

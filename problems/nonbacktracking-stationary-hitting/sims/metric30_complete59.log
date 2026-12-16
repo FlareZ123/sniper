@@ -1,0 +1,10 @@
+Degree 30 standalone run (2026-12-12, Python standard-library exact Fraction, integer outward rounding).
+bead 35383051061173/12041436078408960 -2565/1798 -1/58 root max 321631100472773/401827677811200 base gap 1129878766409/16742819908800
+tails 87 80 9 13 9 9
+secondary threshold incidence costs verified
+high-threshold certificate 62 26 60
+high-threshold certificate 63 26 62
+high-threshold certificate 64 26 60
+abstract profiles 10743121 classification {'coarse': 10734653, 'finite cuts': 8126, 'spectral': 295, 'impossible complement': 23, 'canonical bead': 1, 'minimal cap': 13, 'isolated entrance': 7, 'high-degree entrance': 3}
+unclosed 0 []
+Lean 4.36.0-rc2 --error=hasSorry: 13 reports all [propext, Classical.choice, Quot.sound]: coefficient_and_potentials, root_bounds, low_thresholds, middle_threshold, high_thresholds, degree_gaps, incidence_charges, class_credit, bead_credit, tails, low_small, root4_cases, two_vertex_probability.

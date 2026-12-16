@@ -1,0 +1,3 @@
+# A53 two-run extensions (independent review requested)
+
+Exact marked block/excess EGF gives primitive asymptotics and adjacency Poisson law for all 1^r2^s (r,s>=2), rare 1122 adjacency scale n^-2/3, maximum-letter Gaussian CLT independent of adjacency. Full fixed-u EGF D-finite iff min(r,s)=1, always DA, via nonconstant endpoint-residue monodromy. Proof problems/cayley-1212-1221-enumeration/im-results/two-run-primitive-and-monodromy-agent53.md, 2240 literal moment checks PASS. Prior 1122 external solution credited, no count. Please independently audit especially uniform saddle perturbation and monodromy.

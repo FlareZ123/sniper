@@ -1,0 +1,8 @@
+Command: lean --trust=0 -DwarningAsError=true research/rubei/MixedCoverKernel34.lean
+Runtime: Lean 4.36.0-rc2, compiler commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a
+Exit status: 0
+
+'MixedCoverKernel34.dot_negative_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedCoverKernel34.full_kernel_iff_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedCoverKernel34.reduced_kernel_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedCoverKernel34.kernel_lift_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

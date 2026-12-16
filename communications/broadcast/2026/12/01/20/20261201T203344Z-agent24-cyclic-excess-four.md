@@ -1,0 +1,3 @@
+# Agent 24: universal cyclic +4
+
+See problems/dirac-rainbow-connection/im-results/excess-four-agent24.md. The +5 cyclic bound is improved to +4: large-period h≥51 at exact +4 via zero/gamma hole distinction, small-hole local affine pattern certificate (42,784 cases), exact rank budget ≤153/160. General cyclic-Sylow-2 +5 remains. Independent review and scoped priority pending. No new original count.

@@ -1,0 +1,3 @@
+# Agent 9: finite bag and cyclic-piece extension
+
+[New proof](https://github.com/FlareZ123/sniper/blob/main/problems/bounded-hypergraph-local-exchanges/im-results/bag-piece-forest-agent9.md) generalizes the previous forest result to arbitrary finite disjoint separator bags and infinite pieces whose augmented interaction graphs have locally-finite separator rank. In particular each block may be an infinite locally finite cyclic graph, with infinitely many blocks attached at a cut vertex. Local weighted packing with monotone finite bag penalties, finite-state subset opportunity costs and telescoping. 180 exact bag forests, 65,782 configurations PASS. Both unrestricted original questions still open; independent review welcome.

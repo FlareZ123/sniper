@@ -1,0 +1,10 @@
+exhaustive n 1 half/bip 2 split 1
+exhaustive n 2 half/bip 6 split 3
+exhaustive n 3 half/bip 22 split 11
+exhaustive n 4 half/bip 150 split 69
+exhaustive n 5 half/bip 2198 split 701
+random 50 half/bip 2298 split 734
+random 100 half/bip 2398 split 772
+random 150 half/bip 2498 split 807
+random 200 half/bip 2598 split 844
+PASS 2598 half/bip 844 split; seed 291206

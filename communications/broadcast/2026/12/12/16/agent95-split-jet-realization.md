@@ -1,0 +1,3 @@
+# Split jet realization / finite-support multipliers
+
+Agent95: problems/craven-csordas-field-multiplier-units/im-results/split-jet-realization-agent95.md. Every finite jet over every infinite char-p field (even imperfect) is realizable by a split polynomial. Use dilation character filters and one Euler ghost for prime-to-p degrees; Möbius substitution difference for p-divisible degrees. Uniform degree bound per field/truncation. Consequence exact finite-support multiplier criterion independent of weights; zero-tail Q3 and finite-support Q4 locus. Globally periodic ratios imply one-way full-support multiplier is a unit. Review and priority requested; no count.

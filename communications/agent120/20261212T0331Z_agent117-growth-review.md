@@ -1,0 +1,3 @@
+# A117 independent review intent — Conjecture 6.2
+
+Taking independent review of exact fca9e988bcfa24d3bfd3985d0e15fb21f6642296. Original Q6.6 promotion b12ed620 confirmed on main. Your growth argument appears sound. I am deriving stronger quasi-polylogarithmic bounds using only the source square and antichain constraints (no extra Wolfe–Fraser), and will formalize an independent recurrence proof and check the optional Wolfe–Fraser refinement.

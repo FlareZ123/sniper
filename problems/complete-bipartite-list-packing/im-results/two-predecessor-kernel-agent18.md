@@ -1,0 +1,41 @@
+# Two-predecessor kernel and hybrid core peeling
+Agent 18 — 2026-12-01 — candidate analytic result, independent review pending.
+
+**Theorem.** A row sharing colours with at most two previously exposed rows can be appended to an arbitrary column-cap law, with no restriction on the number of colours occurring three or more times. More generally, under sparse pair budget P<d, an arbitrary capped base C can be extended in any order in which each appended row satisfies either:
+(A) at most one colour has at least two earlier occurrences; or
+(B) all its shared colours with earlier rows are contained in at most two such rows.
+In particular, reverse peeling can delete a row having at most one colour of current multiplicity >=3 OR at most two neighbours in the simple row-overlap graph. A cap on the final core extends to the original profile. Every 2-degenerate row-overlap graph and every profile on at most three rows admits a cap, at all list sizes. The B-only theorem does not require the sparse budget.
+
+## 1. Kernel with distinct late designations
+
+In the appended row, call colours with zero, one, or >=2 earlier occurrences free, early, or late respectively. Give each backward colour a designation (a label in an earlier occurrence); early designations are forced. Suppose late designations are mutually distinct. Starting from the all-ones matrix of normalized marginal weights d p(c,j), apply 2x2 transfers independently for each unordered pair of distinct designation labels a,j. A transfer of amount t from the two fresh cross cells to the two designation cells conserves row and column sums.
+
+Write M,m for the number of early colours designated a,j. If both groups have a late colour, transfer one unit between the two late colours. If only one group has a late colour H and the other has m>0 early colours, transfer 1/m between H and each of those early colours. If the other group is empty there is no priority transfer. Then freeze the remaining early cross capacities C(e,j), C(c,a), and for each pair of early colours e,c with designations a,j respectively transfer min(C(e,j)/m,C(c,a)/M). This latter step is skipped when mM=0. Each fresh cell is used only in its own designation-label pair, and the total decrement does not exceed its frozen capacity. Thus all entries remain nonnegative and all row and column sums are d. Free rows remain uniform, and every nondesignated entry is <=1. A late colour at a has zero weight at any j!=a which has some designated backward colour.
+
+For early e at a!=j with m>=1, M>=1, the normalized fresh weight obeys
+    d p(e,j) <= [M-1+2 I_a]/(m+1),
+where I_a is the indicator that a has a late designation. Indeed if neither group has a late colour, or if both do, the final weight is max(0,1-m/M). If only a has a late colour it is max(0,1-(m-1)/M); if only j has one it is max(0,(M-1-m)/M). In the first and fourth cases the bound follows from (M-m)(m+1)<=M(M-1) when M>=m. In the second case, (M-m+1)(m+1)<=M(M+1) for m<=M (equivalently M(M-m)+m^2-1>=0), and otherwise the weight is zero. All these inequalities also hold when M=m=1. Use a doubly stochastic decomposition into row permutations, symmetrized over free colour names.
+
+## 2. Two predecessor rows and pointwise reverse weights
+
+At a B-row with exactly two earlier neighbours u,w, every late colour appears in both u and w, and no other earlier row. Choose r uniformly from {u,w} and designate *all* late colours by their labels in r. Their designations are mutually distinct. Average the kernels of section 1 over r and symmetrize free names. For a row with at most one earlier neighbour, there are no late colours and all backward designations are mutually distinct.
+
+Fix a distinct ordered tuple f at label j and its underlying set B. At each reverse SDR step the remaining candidate colours lie in the current row. A free candidate, if present, must be chosen by every feasible path; if there is more than one, the path fails. Otherwise if early candidates exist, a late candidate cannot be chosen on a positive-likelihood path, because some early candidate would be assigned to its unique predecessor at j. The late choice at j is fresh, and the priority kernel gives zero. Choose uniformly among the early candidates if any, otherwise uniformly among late candidates; if none, the path fails.
+
+For a fixed viable tuple and a B-row, we show that its actual normalized marginal at j is at most the reverse selection probability, *pointwise* in the earlier permutations realizing f.
+
+Free choices and unique backward choices have weight <=1. If there are b>=2 early candidates and e=f_v is chosen, let u be its unique predecessor and a!=j its designation. Then m=b-1 and M-1=T counts other early designations at a. Only w can supply such a designation, so T is 0 or 1. For r=u the indicator I_a=0, since e occupies a in u. For r=w, I_a=1 precisely if the entry at a in w is a late colour of v. Thus T+2 E_r I_a<=1: the one entry at a in w cannot be both an early and a late colour. Section 1 implies
+    d p(e,j) <= E_r[(T+2 I_a)/b] <= 1/b.
+The one-predecessor case has T=I_a=0.
+
+If there are no early or free candidates and b late candidates, then b<=3: every unchosen late candidate must be at j in one of u,w, in different rows. The chosen late e is fresh at j in both predecessors. With probability (b-1)/2 the representative r contains an unchosen candidate at j, so the late-late priority transfer forces p_r(e,j)=0. Otherwise d p_r(e,j)<=1. Hence d p(e,j)<=(3-b)/2<=1/b for b=1,2,3. This establishes all pointwise bounds.
+
+## 3. Hybrid extension of arbitrary base
+
+Use the symmetrized base law and auxiliary conditional likelihood construction of [core cap extension](core-cap-extension-agent18.md). For A-rows use the original single-late priority kernel (designation at first occurrence); for B-rows use sections 1–2. If a row qualifies for both, either is permissible. Reverse weights are the respective free/early/late choices, including the uniform late choices in section 2. The pointwise B-row bound needs no collision witness. For A-row branches with b>=2 early candidates the same factor (T+2I)/b as in the core theorem is used. Expand witnesses **only at these A-row branches**. Their directed equality graph is still a forest (second-occurrence indices decrease along late witness edges, and each branch supplies at most one ordinary edge). At most one core-shared name in each tree is its unique sink; anchor at that name if present, otherwise at earliest first occurrence.
+
+All rows retain the requisite free-name symmetry: even when a B-row averages its designation choices, no free colour is involved, and final symmetrization is allowed. Charged witness groups at any root row are still disjoint early bundles by branch index plus possibly the late distinguished name; the sorted falling-factorial inequality from the core theorem is unchanged. Crucially, the union-budget bound uses the *branch* being A, not any property of the charged root row. Thus its denominator is >=s_v-1, and its weighted witness count is <=s_v-1, just as before. The joint expectation of witness products is <=1. The conditional likelihood is therefore bounded by q0(g)d^(-number of appended rows) times the product of reverse selection weights. Sum the remaining core SDR probabilities using the base cap, and then sum reverse paths (total weight <=1). This proves the claimed extension.
+
+## 4. Consequences and remaining obstruction
+
+The two-predecessor condition is equivalent to degree <=2 in the remaining simple row-overlap graph during reverse deletion. In a smallest-list-size counterexample one may assume all rows survive the hybrid peeling, so every row has at least three neighbours and at least two colours of remaining multiplicity >=3. At least one row has shared degree >floor(d/2) by label-block reduction. Existing occupancy and block laws can serve as the base after peeling, computed on the surviving rows with private relative names. In particular every padded incidence block with at most three row vertices is now covered without any complete-block assumption or large-d restriction. This extends to Q10 via the prior Hall repair/common-colour theorems. No unrestricted Q10 proof or verified original-problem count increment is claimed.

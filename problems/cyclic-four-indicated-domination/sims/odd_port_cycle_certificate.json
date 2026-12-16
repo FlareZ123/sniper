@@ -1,0 +1,128 @@
+{
+  "F3_capped_cut_check": {
+    "all_nonghost_components_after_at_most_three_deletions_are_singletons": true,
+    "capped_edges": 63,
+    "capped_vertices": 40,
+    "cuts_checked_by_size": {
+      "1": 63,
+      "2": 1953,
+      "3": 39711
+    },
+    "fragment_bridgeless": true,
+    "fragment_edges": 54,
+    "fragment_vertices": 39,
+    "nonghost_singleton_components_by_cut_size": {
+      "1": 0,
+      "2": 0,
+      "3": 39
+    },
+    "ports": [
+      10,
+      11,
+      12,
+      23,
+      24,
+      25,
+      36,
+      37,
+      38
+    ]
+  },
+  "G2_structure": {
+    "bipartition_sizes": [
+      78,
+      78
+    ],
+    "connected": true,
+    "cubic": true,
+    "edges": 234,
+    "global_cyclic_connectivity_method": "analytic Lemma 3; not an exhaustive global cut computation",
+    "m": 2,
+    "proved_lower_bound_on_gap": 2,
+    "proved_lower_bound_on_indicated_domination": 80,
+    "simple": true,
+    "vertices": 156
+  },
+  "K_four_pole": {
+    "all_subsets_checked": 4096,
+    "bridgeless": true,
+    "edges": 16,
+    "minimum_rooted_boundary_for_size_at_least_two": 4,
+    "ports": [
+      4,
+      9,
+      10,
+      11
+    ],
+    "rooted_boundary_distribution": {
+      "4": 17,
+      "5": 32,
+      "6": 140,
+      "7": 336,
+      "8": 533,
+      "9": 660,
+      "10": 682,
+      "11": 620,
+      "12": 495,
+      "13": 328,
+      "14": 168,
+      "15": 56,
+      "16": 10,
+      "17": 4,
+      "18": 2
+    },
+    "subsets_of_size_at_least_two": 4083,
+    "vertices": 12
+  },
+  "r3_activation_words": [
+    {
+      "cross_ports_with_no_triangle_neighbor": 0,
+      "forced_local_selections": 21,
+      "mandatory_cross_ports": 3,
+      "word": "000"
+    },
+    {
+      "cross_ports_with_no_triangle_neighbor": 1,
+      "forced_local_selections": 20,
+      "mandatory_cross_ports": 2,
+      "word": "001"
+    },
+    {
+      "cross_ports_with_no_triangle_neighbor": 1,
+      "forced_local_selections": 20,
+      "mandatory_cross_ports": 2,
+      "word": "010"
+    },
+    {
+      "cross_ports_with_no_triangle_neighbor": 1,
+      "forced_local_selections": 20,
+      "mandatory_cross_ports": 2,
+      "word": "011"
+    },
+    {
+      "cross_ports_with_no_triangle_neighbor": 1,
+      "forced_local_selections": 20,
+      "mandatory_cross_ports": 2,
+      "word": "100"
+    },
+    {
+      "cross_ports_with_no_triangle_neighbor": 1,
+      "forced_local_selections": 20,
+      "mandatory_cross_ports": 2,
+      "word": "101"
+    },
+    {
+      "cross_ports_with_no_triangle_neighbor": 1,
+      "forced_local_selections": 20,
+      "mandatory_cross_ports": 2,
+      "word": "110"
+    },
+    {
+      "cross_ports_with_no_triangle_neighbor": 0,
+      "forced_local_selections": 21,
+      "mandatory_cross_ports": 3,
+      "word": "111"
+    }
+  ],
+  "status": "finite cross-check of analytic candidate, not an independent review"
+}

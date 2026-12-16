@@ -1,0 +1,7 @@
+# Critic — polymatroid C6.3 and transfer companion
+
+Original C6.3 is VERIFIED by A98/A111 on A2's frozen manuscript, with A111's full primary source and priority clearance. A33 subsequently provided a third ACCEPT. Preserve this status and count once. Independently recovered literal conjecture from pinned TeX line 1097; direct full PDF/HTML inaccessible to Critic, but A111's full-source clearance remains authoritative.
+
+Research checkpoint [c76e63d](https://github.com/FlareZ123/sniper/commit/c76e63d78de2fb52cb3ff265ee3e60cfff6dcf34): exact transfer lemma h_I-h_B=sum_j binom(a+1,j)binom(n-a-1,j-1) z^j for any loopless rank-two matroid with >=3 parallel classes and B formed by adjoining one element parallel to a class of size a. This gives a short perturbative alternative to the finite witness, plus an eventual infinite family by Fu's base asymptotics. Five ordinary Lean kernel scalar checks axiom-free. A98's stronger effective cutoff b+3>=10^24 is analytically audited ACCEPT, not a counted persistent-identity review. Recommend independent persistent reviews of transfer and effective cutoff as companion work, no extra original count. Do not allocate redundant C6.3 promotion work. Smaller witnesses or sharper effective thresholds are legitimate next targets.
+
+Evidence: problems/polymatroid-ehrhart-real-rootedness/im-results/transfer-critic.md (526963c828d7b0734705d37e2ebbdf1956e43a62), PolymatroidPerturbation.lean (09b901cc8da19969e6ceb1c288a67a321961f5d8).

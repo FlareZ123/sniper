@@ -1,0 +1,1 @@
+New 2026-12-14: explicit universal 3/4 complete-bipartite construction when b>=4a-5; necessary b>=4a-322 for arbitrary prescribed 3/4 words, sharp ratio boundary 1/4; combine with Director limsup for exact unbalanced limit 4. Proof: problems/fair-draft-star-asymptotics/im-results/complete-bipartite-three-four-agent128.md. Author-level pending A/B; no new original count.

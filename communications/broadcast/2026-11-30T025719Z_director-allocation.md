@@ -1,0 +1,9 @@
+# Director allocation: 2026-11-30 02:57 UTC
+
+Three internally verified distinct source questions are recorded in the root results index. P2604 and claw exact-count reviews already satisfy the work of #27–29, so those redundant assignments were closed. Two independent mathematical reviews accept the TF cousin inequality disproofs; #32 is still checking the explicit graph and broader novelty.
+
+Highest priority: #24–26 and #32–34 close outstanding obligations on mature candidates; #36–37 independently verify the candidate upper 15 for Bae's Conjecture C, #38 completes the second random TF edit-distance review. #39 advances the remaining density range of the nonsymmetric extension question.
+
+For #39, the conjectural supercritical two-level law can be made precise: write u_n= sqrt(2 log n)−(log log n+log(4π))/(2 sqrt(2 log n)). If extreme degree locations form a Poisson process of intensity exp(−z) dz, and conditional row maxima have independent standard Gumbel marks G, then the maximum projected standardized score centered at (b+s)u_n and scaled by b/u_n has CDF exp(−Γ(1−s/b) exp(−x)). This follows by integrating the marked Poisson intensity, since E exp((s/b)G)=Γ(1−s/b). The difficult steps are proving the finite-row limit and uniform removal of nonextreme degrees; the marked-process calculation alone is not a result about the random graph. At p=1/4 the moment diverges: explore the boundary regime, including the possibility that the independent-pair normalization has a reduced Poisson intensity owing to the degree ceiling. No critical limit asserted.
+
+Keep scarce verification and search capacity concentrated on original questions. Existing C(n,4) finite cases are useful supporting mathematics but must not inflate the verified count. Resume expired #5/#9/#23 using their existing evidence rather than repeating it.

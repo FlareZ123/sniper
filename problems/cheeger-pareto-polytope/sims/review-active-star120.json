@@ -1,0 +1,918 @@
+{
+  "verdict": "PASS",
+  "reviewed_blob": "276be70bed9609b50d2d0ccd7c800e6c746f2117",
+  "profiles": 130,
+  "coverage": "All intersections of the three incidence affine bounds, and the half-volume kink, are half-integral. Every slack is affine between successive half-grid points.",
+  "checks": [
+    {
+      "a": 0,
+      "z": 0,
+      "u": "0",
+      "expansion_slack": "0",
+      "mass_slack": null
+    },
+    {
+      "a": 0,
+      "z": 0,
+      "u": "1/2",
+      "expansion_slack": "1",
+      "mass_slack": null
+    },
+    {
+      "a": 0,
+      "z": 0,
+      "u": "1",
+      "expansion_slack": "2",
+      "mass_slack": null
+    },
+    {
+      "a": 0,
+      "z": 0,
+      "u": "3/2",
+      "expansion_slack": "3",
+      "mass_slack": null
+    },
+    {
+      "a": 0,
+      "z": 0,
+      "u": "2",
+      "expansion_slack": "4",
+      "mass_slack": null
+    },
+    {
+      "a": 0,
+      "z": 0,
+      "u": "5/2",
+      "expansion_slack": "5",
+      "mass_slack": null
+    },
+    {
+      "a": 0,
+      "z": 0,
+      "u": "3",
+      "expansion_slack": "6",
+      "mass_slack": null
+    },
+    {
+      "a": 0,
+      "z": 0,
+      "u": "7/2",
+      "expansion_slack": "7",
+      "mass_slack": null
+    },
+    {
+      "a": 0,
+      "z": 0,
+      "u": "4",
+      "expansion_slack": "8",
+      "mass_slack": null
+    },
+    {
+      "a": 0,
+      "z": 0,
+      "u": "9/2",
+      "expansion_slack": "9",
+      "mass_slack": null
+    },
+    {
+      "a": 0,
+      "z": 0,
+      "u": "5",
+      "expansion_slack": "10",
+      "mass_slack": null
+    },
+    {
+      "a": 0,
+      "z": 0,
+      "u": "11/2",
+      "expansion_slack": "11",
+      "mass_slack": null
+    },
+    {
+      "a": 0,
+      "z": 0,
+      "u": "6",
+      "expansion_slack": "12",
+      "mass_slack": null
+    },
+    {
+      "a": 0,
+      "z": 1,
+      "u": "0",
+      "expansion_slack": "5",
+      "mass_slack": "0"
+    },
+    {
+      "a": 0,
+      "z": 1,
+      "u": "1/2",
+      "expansion_slack": "5",
+      "mass_slack": "1/2"
+    },
+    {
+      "a": 0,
+      "z": 1,
+      "u": "1",
+      "expansion_slack": "5",
+      "mass_slack": "1"
+    },
+    {
+      "a": 0,
+      "z": 1,
+      "u": "3/2",
+      "expansion_slack": "5",
+      "mass_slack": "3/2"
+    },
+    {
+      "a": 0,
+      "z": 1,
+      "u": "2",
+      "expansion_slack": "5",
+      "mass_slack": "2"
+    },
+    {
+      "a": 0,
+      "z": 1,
+      "u": "5/2",
+      "expansion_slack": "5",
+      "mass_slack": "5/2"
+    },
+    {
+      "a": 0,
+      "z": 1,
+      "u": "3",
+      "expansion_slack": "5",
+      "mass_slack": "3"
+    },
+    {
+      "a": 0,
+      "z": 1,
+      "u": "7/2",
+      "expansion_slack": "5",
+      "mass_slack": "7/2"
+    },
+    {
+      "a": 0,
+      "z": 1,
+      "u": "4",
+      "expansion_slack": "5",
+      "mass_slack": "4"
+    },
+    {
+      "a": 0,
+      "z": 1,
+      "u": "9/2",
+      "expansion_slack": "5",
+      "mass_slack": "9/2"
+    },
+    {
+      "a": 0,
+      "z": 1,
+      "u": "5",
+      "expansion_slack": "5",
+      "mass_slack": "5"
+    },
+    {
+      "a": 0,
+      "z": 1,
+      "u": "11/2",
+      "expansion_slack": "5",
+      "mass_slack": "11/2"
+    },
+    {
+      "a": 0,
+      "z": 1,
+      "u": "6",
+      "expansion_slack": "5",
+      "mass_slack": "6"
+    },
+    {
+      "a": 1,
+      "z": 0,
+      "u": "0",
+      "expansion_slack": "1",
+      "mass_slack": null
+    },
+    {
+      "a": 1,
+      "z": 0,
+      "u": "1/2",
+      "expansion_slack": "1",
+      "mass_slack": null
+    },
+    {
+      "a": 1,
+      "z": 0,
+      "u": "1",
+      "expansion_slack": "1",
+      "mass_slack": null
+    },
+    {
+      "a": 1,
+      "z": 0,
+      "u": "3/2",
+      "expansion_slack": "1",
+      "mass_slack": null
+    },
+    {
+      "a": 1,
+      "z": 0,
+      "u": "2",
+      "expansion_slack": "1",
+      "mass_slack": null
+    },
+    {
+      "a": 1,
+      "z": 0,
+      "u": "5/2",
+      "expansion_slack": "1",
+      "mass_slack": null
+    },
+    {
+      "a": 1,
+      "z": 0,
+      "u": "3",
+      "expansion_slack": "1",
+      "mass_slack": null
+    },
+    {
+      "a": 1,
+      "z": 0,
+      "u": "7/2",
+      "expansion_slack": "2",
+      "mass_slack": null
+    },
+    {
+      "a": 1,
+      "z": 0,
+      "u": "4",
+      "expansion_slack": "3",
+      "mass_slack": null
+    },
+    {
+      "a": 1,
+      "z": 0,
+      "u": "9/2",
+      "expansion_slack": "4",
+      "mass_slack": null
+    },
+    {
+      "a": 1,
+      "z": 0,
+      "u": "5",
+      "expansion_slack": "5",
+      "mass_slack": null
+    },
+    {
+      "a": 1,
+      "z": 0,
+      "u": "11/2",
+      "expansion_slack": "6",
+      "mass_slack": null
+    },
+    {
+      "a": 1,
+      "z": 0,
+      "u": "6",
+      "expansion_slack": "8",
+      "mass_slack": null
+    },
+    {
+      "a": 1,
+      "z": 1,
+      "u": "0",
+      "expansion_slack": "6",
+      "mass_slack": "3"
+    },
+    {
+      "a": 1,
+      "z": 1,
+      "u": "1/2",
+      "expansion_slack": "5",
+      "mass_slack": "5/2"
+    },
+    {
+      "a": 1,
+      "z": 1,
+      "u": "1",
+      "expansion_slack": "4",
+      "mass_slack": "2"
+    },
+    {
+      "a": 1,
+      "z": 1,
+      "u": "3/2",
+      "expansion_slack": "3",
+      "mass_slack": "3/2"
+    },
+    {
+      "a": 1,
+      "z": 1,
+      "u": "2",
+      "expansion_slack": "2",
+      "mass_slack": "1"
+    },
+    {
+      "a": 1,
+      "z": 1,
+      "u": "5/2",
+      "expansion_slack": "1",
+      "mass_slack": "1/2"
+    },
+    {
+      "a": 1,
+      "z": 1,
+      "u": "3",
+      "expansion_slack": "0",
+      "mass_slack": "0"
+    },
+    {
+      "a": 1,
+      "z": 1,
+      "u": "7/2",
+      "expansion_slack": "0",
+      "mass_slack": "1/2"
+    },
+    {
+      "a": 1,
+      "z": 1,
+      "u": "4",
+      "expansion_slack": "0",
+      "mass_slack": "1"
+    },
+    {
+      "a": 1,
+      "z": 1,
+      "u": "9/2",
+      "expansion_slack": "0",
+      "mass_slack": "3/2"
+    },
+    {
+      "a": 1,
+      "z": 1,
+      "u": "5",
+      "expansion_slack": "1",
+      "mass_slack": "5/2"
+    },
+    {
+      "a": 1,
+      "z": 1,
+      "u": "11/2",
+      "expansion_slack": "2",
+      "mass_slack": "7/2"
+    },
+    {
+      "a": 1,
+      "z": 1,
+      "u": "6",
+      "expansion_slack": "3",
+      "mass_slack": "9/2"
+    },
+    {
+      "a": 2,
+      "z": 0,
+      "u": "0",
+      "expansion_slack": "2",
+      "mass_slack": null
+    },
+    {
+      "a": 2,
+      "z": 0,
+      "u": "1/2",
+      "expansion_slack": "1",
+      "mass_slack": null
+    },
+    {
+      "a": 2,
+      "z": 0,
+      "u": "1",
+      "expansion_slack": "0",
+      "mass_slack": null
+    },
+    {
+      "a": 2,
+      "z": 0,
+      "u": "3/2",
+      "expansion_slack": "0",
+      "mass_slack": null
+    },
+    {
+      "a": 2,
+      "z": 0,
+      "u": "2",
+      "expansion_slack": "0",
+      "mass_slack": null
+    },
+    {
+      "a": 2,
+      "z": 0,
+      "u": "5/2",
+      "expansion_slack": "0",
+      "mass_slack": null
+    },
+    {
+      "a": 2,
+      "z": 0,
+      "u": "3",
+      "expansion_slack": "0",
+      "mass_slack": null
+    },
+    {
+      "a": 2,
+      "z": 0,
+      "u": "7/2",
+      "expansion_slack": "0",
+      "mass_slack": null
+    },
+    {
+      "a": 2,
+      "z": 0,
+      "u": "4",
+      "expansion_slack": "1",
+      "mass_slack": null
+    },
+    {
+      "a": 2,
+      "z": 0,
+      "u": "9/2",
+      "expansion_slack": "2",
+      "mass_slack": null
+    },
+    {
+      "a": 2,
+      "z": 0,
+      "u": "5",
+      "expansion_slack": "3",
+      "mass_slack": null
+    },
+    {
+      "a": 2,
+      "z": 0,
+      "u": "11/2",
+      "expansion_slack": "5",
+      "mass_slack": null
+    },
+    {
+      "a": 2,
+      "z": 0,
+      "u": "6",
+      "expansion_slack": "7",
+      "mass_slack": null
+    },
+    {
+      "a": 2,
+      "z": 1,
+      "u": "0",
+      "expansion_slack": "7",
+      "mass_slack": "6"
+    },
+    {
+      "a": 2,
+      "z": 1,
+      "u": "1/2",
+      "expansion_slack": "5",
+      "mass_slack": "9/2"
+    },
+    {
+      "a": 2,
+      "z": 1,
+      "u": "1",
+      "expansion_slack": "3",
+      "mass_slack": "3"
+    },
+    {
+      "a": 2,
+      "z": 1,
+      "u": "3/2",
+      "expansion_slack": "2",
+      "mass_slack": "5/2"
+    },
+    {
+      "a": 2,
+      "z": 1,
+      "u": "2",
+      "expansion_slack": "1",
+      "mass_slack": "2"
+    },
+    {
+      "a": 2,
+      "z": 1,
+      "u": "5/2",
+      "expansion_slack": "0",
+      "mass_slack": "3/2"
+    },
+    {
+      "a": 2,
+      "z": 1,
+      "u": "3",
+      "expansion_slack": "0",
+      "mass_slack": "3/2"
+    },
+    {
+      "a": 2,
+      "z": 1,
+      "u": "7/2",
+      "expansion_slack": "0",
+      "mass_slack": "3/2"
+    },
+    {
+      "a": 2,
+      "z": 1,
+      "u": "4",
+      "expansion_slack": "0",
+      "mass_slack": "3/2"
+    },
+    {
+      "a": 2,
+      "z": 1,
+      "u": "9/2",
+      "expansion_slack": "0",
+      "mass_slack": "3/2"
+    },
+    {
+      "a": 2,
+      "z": 1,
+      "u": "5",
+      "expansion_slack": "0",
+      "mass_slack": "3/2"
+    },
+    {
+      "a": 2,
+      "z": 1,
+      "u": "11/2",
+      "expansion_slack": "1",
+      "mass_slack": "5/2"
+    },
+    {
+      "a": 2,
+      "z": 1,
+      "u": "6",
+      "expansion_slack": "2",
+      "mass_slack": "7/2"
+    },
+    {
+      "a": 3,
+      "z": 0,
+      "u": "0",
+      "expansion_slack": "3",
+      "mass_slack": null
+    },
+    {
+      "a": 3,
+      "z": 0,
+      "u": "1/2",
+      "expansion_slack": "2",
+      "mass_slack": null
+    },
+    {
+      "a": 3,
+      "z": 0,
+      "u": "1",
+      "expansion_slack": "1",
+      "mass_slack": null
+    },
+    {
+      "a": 3,
+      "z": 0,
+      "u": "3/2",
+      "expansion_slack": "0",
+      "mass_slack": null
+    },
+    {
+      "a": 3,
+      "z": 0,
+      "u": "2",
+      "expansion_slack": "0",
+      "mass_slack": null
+    },
+    {
+      "a": 3,
+      "z": 0,
+      "u": "5/2",
+      "expansion_slack": "0",
+      "mass_slack": null
+    },
+    {
+      "a": 3,
+      "z": 0,
+      "u": "3",
+      "expansion_slack": "0",
+      "mass_slack": null
+    },
+    {
+      "a": 3,
+      "z": 0,
+      "u": "7/2",
+      "expansion_slack": "1",
+      "mass_slack": null
+    },
+    {
+      "a": 3,
+      "z": 0,
+      "u": "4",
+      "expansion_slack": "2",
+      "mass_slack": null
+    },
+    {
+      "a": 3,
+      "z": 0,
+      "u": "9/2",
+      "expansion_slack": "3",
+      "mass_slack": null
+    },
+    {
+      "a": 3,
+      "z": 0,
+      "u": "5",
+      "expansion_slack": "4",
+      "mass_slack": null
+    },
+    {
+      "a": 3,
+      "z": 0,
+      "u": "11/2",
+      "expansion_slack": "5",
+      "mass_slack": null
+    },
+    {
+      "a": 3,
+      "z": 0,
+      "u": "6",
+      "expansion_slack": "6",
+      "mass_slack": null
+    },
+    {
+      "a": 3,
+      "z": 1,
+      "u": "0",
+      "expansion_slack": "8",
+      "mass_slack": "9"
+    },
+    {
+      "a": 3,
+      "z": 1,
+      "u": "1/2",
+      "expansion_slack": "6",
+      "mass_slack": "15/2"
+    },
+    {
+      "a": 3,
+      "z": 1,
+      "u": "1",
+      "expansion_slack": "5",
+      "mass_slack": "13/2"
+    },
+    {
+      "a": 3,
+      "z": 1,
+      "u": "3/2",
+      "expansion_slack": "4",
+      "mass_slack": "11/2"
+    },
+    {
+      "a": 3,
+      "z": 1,
+      "u": "2",
+      "expansion_slack": "3",
+      "mass_slack": "9/2"
+    },
+    {
+      "a": 3,
+      "z": 1,
+      "u": "5/2",
+      "expansion_slack": "2",
+      "mass_slack": "7/2"
+    },
+    {
+      "a": 3,
+      "z": 1,
+      "u": "3",
+      "expansion_slack": "1",
+      "mass_slack": "5/2"
+    },
+    {
+      "a": 3,
+      "z": 1,
+      "u": "7/2",
+      "expansion_slack": "1",
+      "mass_slack": "5/2"
+    },
+    {
+      "a": 3,
+      "z": 1,
+      "u": "4",
+      "expansion_slack": "1",
+      "mass_slack": "5/2"
+    },
+    {
+      "a": 3,
+      "z": 1,
+      "u": "9/2",
+      "expansion_slack": "1",
+      "mass_slack": "5/2"
+    },
+    {
+      "a": 3,
+      "z": 1,
+      "u": "5",
+      "expansion_slack": "1",
+      "mass_slack": "5/2"
+    },
+    {
+      "a": 3,
+      "z": 1,
+      "u": "11/2",
+      "expansion_slack": "1",
+      "mass_slack": "5/2"
+    },
+    {
+      "a": 3,
+      "z": 1,
+      "u": "6",
+      "expansion_slack": "1",
+      "mass_slack": "5/2"
+    },
+    {
+      "a": 4,
+      "z": 0,
+      "u": "0",
+      "expansion_slack": "5",
+      "mass_slack": null
+    },
+    {
+      "a": 4,
+      "z": 0,
+      "u": "1/2",
+      "expansion_slack": "5",
+      "mass_slack": null
+    },
+    {
+      "a": 4,
+      "z": 0,
+      "u": "1",
+      "expansion_slack": "5",
+      "mass_slack": null
+    },
+    {
+      "a": 4,
+      "z": 0,
+      "u": "3/2",
+      "expansion_slack": "5",
+      "mass_slack": null
+    },
+    {
+      "a": 4,
+      "z": 0,
+      "u": "2",
+      "expansion_slack": "5",
+      "mass_slack": null
+    },
+    {
+      "a": 4,
+      "z": 0,
+      "u": "5/2",
+      "expansion_slack": "5",
+      "mass_slack": null
+    },
+    {
+      "a": 4,
+      "z": 0,
+      "u": "3",
+      "expansion_slack": "5",
+      "mass_slack": null
+    },
+    {
+      "a": 4,
+      "z": 0,
+      "u": "7/2",
+      "expansion_slack": "5",
+      "mass_slack": null
+    },
+    {
+      "a": 4,
+      "z": 0,
+      "u": "4",
+      "expansion_slack": "5",
+      "mass_slack": null
+    },
+    {
+      "a": 4,
+      "z": 0,
+      "u": "9/2",
+      "expansion_slack": "5",
+      "mass_slack": null
+    },
+    {
+      "a": 4,
+      "z": 0,
+      "u": "5",
+      "expansion_slack": "5",
+      "mass_slack": null
+    },
+    {
+      "a": 4,
+      "z": 0,
+      "u": "11/2",
+      "expansion_slack": "5",
+      "mass_slack": null
+    },
+    {
+      "a": 4,
+      "z": 0,
+      "u": "6",
+      "expansion_slack": "5",
+      "mass_slack": null
+    },
+    {
+      "a": 4,
+      "z": 1,
+      "u": "0",
+      "expansion_slack": "12",
+      "mass_slack": "27/2"
+    },
+    {
+      "a": 4,
+      "z": 1,
+      "u": "1/2",
+      "expansion_slack": "11",
+      "mass_slack": "25/2"
+    },
+    {
+      "a": 4,
+      "z": 1,
+      "u": "1",
+      "expansion_slack": "10",
+      "mass_slack": "23/2"
+    },
+    {
+      "a": 4,
+      "z": 1,
+      "u": "3/2",
+      "expansion_slack": "9",
+      "mass_slack": "21/2"
+    },
+    {
+      "a": 4,
+      "z": 1,
+      "u": "2",
+      "expansion_slack": "8",
+      "mass_slack": "19/2"
+    },
+    {
+      "a": 4,
+      "z": 1,
+      "u": "5/2",
+      "expansion_slack": "7",
+      "mass_slack": "17/2"
+    },
+    {
+      "a": 4,
+      "z": 1,
+      "u": "3",
+      "expansion_slack": "6",
+      "mass_slack": "15/2"
+    },
+    {
+      "a": 4,
+      "z": 1,
+      "u": "7/2",
+      "expansion_slack": "5",
+      "mass_slack": "13/2"
+    },
+    {
+      "a": 4,
+      "z": 1,
+      "u": "4",
+      "expansion_slack": "4",
+      "mass_slack": "11/2"
+    },
+    {
+      "a": 4,
+      "z": 1,
+      "u": "9/2",
+      "expansion_slack": "3",
+      "mass_slack": "9/2"
+    },
+    {
+      "a": 4,
+      "z": 1,
+      "u": "5",
+      "expansion_slack": "2",
+      "mass_slack": "7/2"
+    },
+    {
+      "a": 4,
+      "z": 1,
+      "u": "11/2",
+      "expansion_slack": "1",
+      "mass_slack": "5/2"
+    },
+    {
+      "a": 4,
+      "z": 1,
+      "u": "6",
+      "expansion_slack": "0",
+      "mass_slack": "3/2"
+    }
+  ]
+}

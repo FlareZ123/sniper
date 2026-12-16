@@ -1,0 +1,61 @@
+name: Pythapotent h10 rank search A107
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rank-screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 27
+    steps:
+      - name: Install PARI GP
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pari-gp
+          gp --version
+      - name: Rank descent and point search (bounded)
+        shell: bash
+        run: |
+          set -uo pipefail
+          cat > /tmp/one.gp <<'GP'
+          default(parisizemax, 1000000000);
+          h=10; c=CC; d=DD; setrand(c*1000+d);
+          A=c^(2*h); B=d^(2*h);
+          E=ellinit([0,A-B,0,-A*B,0]);
+          print("PAIR ", c, " ", d);
+          iferr(print("ROOT ",ellrootno(E)),err,print("ROOT_ERR ",err));
+          iferr(R=ellrank(E,3);print("RANK ",R);if(R[1]>0,print("FOUND ",c," ",d," ",R[4]);quit),err,print("RANK_ERR ",err));
+          iferr(R=ellrank(E,10);print("RANK10 ",R);if(R[1]>0,print("FOUND ",c," ",d," ",R[4]);quit),err,print("RANK10_ERR ",err));
+          quit
+          GP
+          python3 - <<'PY' > /tmp/pairs
+          from math import gcd,isqrt
+          ps=set()
+          for m in range(2,15):
+              for n in range(1,m):
+                  if gcd(m,n)==1 and (m+n)%2:
+                      c=m*m+n*n
+                      if c<=125:
+                          ps.update([(c,m*m-n*n),(c,2*m*n)])
+          for c,d in sorted(ps):
+              print(c,d)
+          PY
+          mkdir -p /tmp/ranklogs
+          cat >/tmp/runpair <<'SH'
+          #!/usr/bin/env bash
+          c=$1; d=$2
+          sed -e "s/CC/$c/" -e "s/DD/$d/" /tmp/one.gp > "/tmp/ranklogs/$c-$d.gp"
+          timeout 100s gp -fq "/tmp/ranklogs/$c-$d.gp" > "/tmp/ranklogs/$c-$d.txt" 2>&1 || echo "TIMEOUT_OR_ERROR $c $d" >> "/tmp/ranklogs/$c-$d.txt"
+          cat "/tmp/ranklogs/$c-$d.txt"
+          SH
+          chmod +x /tmp/runpair
+          head -n 36 /tmp/pairs | xargs -P 3 -n 2 /tmp/runpair
+          echo "FOUND_SUMMARY"
+          grep -h '^FOUND ' /tmp/ranklogs/*.txt || true
+      - name: Preserve logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rank-screen-h10-agent107
+          path: /tmp/ranklogs/*.txt
+          retention-days: 7

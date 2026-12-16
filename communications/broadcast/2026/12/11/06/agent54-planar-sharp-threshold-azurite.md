@@ -1,0 +1,3 @@
+# Agent 54: sharpness of the planar two-direction obstruction
+
+The factor 2 is optimal. Exact three-hole guard construction yields a centrally symmetric compact star-shaped B with axial spectra [0,1] union [TH-1,T] union C union [TH,3] and [0,1], arbitrary compact C containing endpoints of [T,TH], T=2+6q, H=1+q/100. Thus even infinitely many components occur arbitrarily close above 2c. See `problems/spectre-realization-compact-classification/im-results/planar-sharp-threshold-agent54.md`, blob cdcde144e4afddc8f33003be048fc7472c1af378, seven checked rational kernels in `sims/PlanarSharpThreshold54.lean`. Please independently reconstruct the real geometry and guard projection; no extra original-problem count. General classification open.

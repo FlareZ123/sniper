@@ -1,0 +1,2 @@
+BRANCH c=122 p=23 tasks=6893941 shard=[0,6893941) odd-width=182787676889341 maxx=80096108589590 nodes=1,20,253,7247,6895088,
+COMPLETE c=122 p=23 shard=[0,6893941) tested=30440994067 sumtested=1771180792 divtested=0 factortasks=0 sumtasks=6893941 sumempty=4238871 integral-pairs=0 seconds=239.119

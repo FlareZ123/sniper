@@ -1,0 +1,3 @@
+# Agent 10 — sparse-prefix large-row TP2
+
+Issue #1303: proved all order-two minors of B* and B at n>=H>=3200, arbitrary displacement and gaps. New localized numerator diamond–Abel lemma does not constrain radius of unused numerator roots; strong factorial absorption and exact continuous two-row certificate. Proof [here](https://github.com/FlareZ123/sniper/blob/main/problems/schlafli-gessel-seo-q-forests/im-results/prefix-sparse-tp2-agent10.md), exact C++ replay [here](https://github.com/FlareZ123/sniper/blob/main/problems/schlafli-gessel-seo-q-forests/sims/prefix_sparse_tp2_agent10.cpp). Independent review welcomed. Higher orders and finite exceptional H still open; no original count claim.

@@ -1,0 +1,111 @@
+--- coupled_matching_agent29_dsu.cpp
++++ coupled_matching_agent29_joint.cpp
+@@ -6,6 +6,7 @@
+ #include <chrono>
+ #include <cstdint>
+ #include <cstdlib>
++#include <deque>
+ #include <iostream>
+ #include <limits>
+ #include <map>
+@@ -136,16 +137,75 @@
+ // Check the exact constant mask at a partial assignment using distinct formal
+ // labels for the unassigned components: a forced equality cannot be undone.
+ bool extraForcedColor(const DSU&d,const vector<int>&affected){for(int e:affected){if(maskS>>e&1)continue;int p=pairSig(labels[d.r[ep[e][0][0]]],labels[d.r[ep[e][0][1]]]);bool eq=true;for(int j=1;j<6;j++){auto q=ep[e][j];if(pairSig(labels[d.r[q[0]]],labels[d.r[q[1]]])!=p){eq=false;break;}}if(eq)return true;}return false;}
+-void checkFull(const DSU&d){++partitions;for(int i=0;i<P;i++)endpoints[i]=labels[d.r[i]];
+- auto dom=initial(true);bool nonempty=true;for(auto&x:dom)nonempty&=x.any();if(!nonempty){++fullLocal;return;}if(!propagate(dom,ALLV,true)){++fullArc;return;}++fullDFS;if(dfs(dom,true)){found=true;cout<<"SAT REP "<<repID<<" S "<<maskS<<endl;literal(maskS,true);}}
+-void coloring(const DSU&d,const vector<int>&roots,const vector<vector<int>>&affected,int i,int next){if(found)return;++colorNodes;if(i==(int)roots.size()){checkFull(d);return;}int a=roots[i];unsigned forbid=0;for(U z=d.neq[a];z;z&=z-1){int x=labels[low(z)];if(x<3)forbid|=1u<<x;}
+- for(int c=0;c<=min(2,next);c++)if(!(forbid>>c&1)){labels[a]=c;if(!extraForcedColor(d,affected[i]))coloring(d,roots,affected,i+1,max(next,c+1));labels[a]=a+3;}}
+-// Larger group and inequality degree first. Any fixed component order works
+-// for first-occurrence color normalization.
+-void leaf(const DSU&d){++epLeaves;vector<int>roots;array<int,P>size{};for(int i=0;i<P;i++)size[d.r[i]]++;for(int i=0;i<P;i++)if(d.r[i]==i)roots.push_back(i);sort(roots.begin(),roots.end(),[&](int a,int b){return 5*pc(d.neq[a])+size[a]>5*pc(d.neq[b])+size[b];});
+- vector<vector<int>>affected(roots.size());for(int i=0;i<(int)roots.size();i++){U es=0;for(int j=0;j<P;j++)if(d.r[j]==roots[i])for(int e:occ[j])es|=1ull<<e;for(U z=es;z;z&=z-1)affected[i].push_back(low(z));}for(int i=0;i<P;i++)labels[i]=i+3;
+- coloring(d,roots,affected,0,0);
++// Joint CSP: 24 cyclic words, 120 full seating words, endpoint equality
++// components, and the 100 six-seat histogram all-different constraints.
++constexpr int NS=120, NC=100, NVAR=V+NS+P+NC;
++int seatVar(int s){return V+s;}int epVar(int r){return V+NS+r;}int cliqueVar(int v){return V+NS+P+v;}
++struct JState{Dom cy;array<Bits,NS> se;array<unsigned,P> ep;array<unsigned,NS> hm,pm;};
++array<Bits,27> seatTriple;
++array<array<Bits,27>,5> cycleTriple;
++array<Bits,21> seatHist;
++array<Bits,6> seatPair;
++array<int,W> seatH,seatP;
++array<array<int,5>,W> cycleT;
++array<array<int,5>,NS> seatViews;
++array<vector<int>,NC> cliques;
++struct JArc{int to,n;array<Bits,9> src,dst;};
++array<vector<JArc>,NS> seatArcs;
++array<vector<pair<int,int>>,P> groupSeats;
++array<int,NS> groupL,groupR;
++array<Bits,8> posMasks[5];
++array<int,NS> seatWeight;
++array<int,V> cycleWeight;
++array<int,P> epWeight;
++uint64_t jNodes=0,jArcs=0,jHall=0,jCuts=0,jFailures=0,jLeaves=0,jUnknown=0;
++uint64_t maxNodes=0,repNodes=0;
++int mode=0;
++const DSU* jointD;
++bool intersects(const Bits&a,const Bits&b){return (a.a[0]&b.a[0])||(a.a[1]&b.a[1])||(a.a[2]&b.a[2])||(a.a[3]&b.a[3]);}
++void unite(Bits&a,const Bits&b){for(int i=0;i<B;i++)a.a[i]|=b.a[i];}
++int triCode(int a,int b,int c){return 9*a+3*b+c;}
++void initJoint(){for(int s=0;s<W;s++){auto w=states[s].w;int h=0;for(int c:w)h+=weight(c);seatH[s]=histID[h];assert(seatH[s]>=0);seatHist[seatH[s]].add(s);seatP[s]=epID[weight(w[0])+weight(w[4])];seatPair[seatP[s]].add(s);seatTriple[triCode(w[1],w[2],w[3])].add(s);for(int i=0;i<5;i++){int t=triCode(w[i],w[(i+1)%5],w[(i+2)%5]);cycleT[s][i]=t;cycleTriple[i][t].add(s);}}
++ for(int i=0;i<5;i++)for(int m=0;m<8;m++)for(int c=0;c<3;c++)if(m>>c&1)unite(posMasks[i][m],colorMask[i][c]);
++ for(int v=0;v<V;v++)for(int i=0;i<5;i++){int s=5*v+i;seatViews[s]=views[v][i];for(int a:seatViews[s])cliques[a].push_back(s);}for(auto&c:cliques)assert(c.size()==6);
++ int n=0;for(int s=0;s<NS;s++)for(int t=s+1;t<NS;t++){vector<pair<int,int>> common;for(int i=0;i<5;i++)for(int j=0;j<5;j++)if(seatViews[s][i]==seatViews[t][j])common.push_back({i,j});if(common.empty())continue;++n;assert(common.size()<=2);
++  JArc a,b;a.to=t;b.to=s;a.n=b.n=common.size()==1?3:9;for(int z=0;z<a.n;z++){a.src[z]=full;a.dst[z]=full;int c=z;for(auto[i,j]:common){a.src[z].intersect(colorMask[i][c%3]);a.dst[z].intersect(colorMask[j][c%3]);c/=3;}b.src[z]=a.dst[z];b.dst[z]=a.src[z];}seatArcs[s].push_back(move(a));seatArcs[t].push_back(move(b));}assert(n==1260);
+ }
++struct Queue{deque<int> q;array<bool,NVAR> in{};void push(int v){if(!in[v]){in[v]=true;q.push_back(v);}}int pop(){int v=q.front();q.pop_front();in[v]=false;return v;}};
++unsigned project(const Bits&d,const Bits* masks,int n){unsigned m=0;for(int i=0;i<n;i++)if(intersects(d,masks[i]))m|=1u<<i;return m;}
++Bits maskUnion(const Bits*masks,unsigned m){Bits b;for(U z=m;z;z&=z-1)unite(b,masks[low(z)]);return b;}
++bool setCy(JState&d,Queue&q,int v,Bits b){b.intersect(d.cy[v]);if(!b.any()){++cycleWeight[v];++jFailures;return false;}if(!(b==d.cy[v])){d.cy[v]=b;q.push(v);}return true;}
++bool setSeat(JState&d,Queue&q,int s,Bits b){b.intersect(d.se[s]);if(!b.any()){++seatWeight[s];++jFailures;return false;}if(!(b==d.se[s])){d.se[s]=b;q.push(seatVar(s));unsigned h=project(b,seatHist.data(),21),p=project(b,seatPair.data(),6);if(h!=d.hm[s]){d.hm[s]=h;for(int x:seatViews[s])q.push(cliqueVar(x));}if(p!=d.pm[s]){d.pm[s]=p;for(int x:seatViews[s])if(x>=P)q.push(cliqueVar(x));}}return true;}
++bool setEP(JState&d,Queue&q,int r,unsigned m){m&=d.ep[r];if(!m){++epWeight[r];++jFailures;return false;}if(m!=d.ep[r]){d.ep[r]=m;q.push(epVar(r));}return true;}
++bool processCycle(JState&d,Queue&q,int v){for(int i=0;i<5;i++){unsigned m=project(d.cy[v],cycleTriple[i].data(),27);if(!setSeat(d,q,5*v+i,maskUnion(seatTriple.data(),m)))return false;}
++ for(auto[u,e]:adjacency[v]){auto sh=shared[v][u];Bits allow;if(selected>>e&1){for(int c=0;c<3;c++)for(int t=0;t<2;t++)for(int k=0;k<3;k++)if(intersects(d.cy[v],tokenMask[sh.i][c][t][k]))unite(allow,tokenMask[sh.j][c][1-t][k]);}else{unsigned m=project(d.cy[v],colorMask[sh.i].data(),3);allow=posMasks[sh.j][m];}if(!setCy(d,q,u,allow))return false;}return true;}
++bool processSeat(JState&d,Queue&q,int s){int v=s/5,i=s%5;unsigned m=project(d.se[s],seatTriple.data(),27);if(!setCy(d,q,v,maskUnion(cycleTriple[i].data(),m)))return false;
++ if(!setEP(d,q,groupL[s],project(d.se[s],colorMask[0].data(),3))||!setEP(d,q,groupR[s],project(d.se[s],colorMask[4].data(),3)))return false;
++ for(auto&a:seatArcs[s]){int t=a.to;Bits keep;for(int z=0;z<a.n;z++){Bits b=d.se[s];b.intersect(a.src[z]);if(!b.any())continue;int h=seatH[b.first()];b.subtract(seatHist[h]);Bits c=a.dst[z];if(!b.any())c.subtract(seatHist[h]);unite(keep,c);}++jArcs;if(!setSeat(d,q,t,keep))return false;}return true;}
++bool processEP(JState&d,Queue&q,int r){unsigned m=d.ep[r];for(auto[s,pos]:groupSeats[r])if(!setSeat(d,q,s,posMasks[pos][m]))return false;if(__builtin_popcount(m)==1)for(U z=jointD->neq[r];z;z&=z-1){int t=low(z);if(!setEP(d,q,t,7u^m))return false;}return true;}
++bool processClique(JState&d,Queue&q,int v){auto&ss=cliques[v];assert(ss.size()==6);unsigned small=0;array<unsigned,6> forbid{};for(int i=0;i<6;i++)if(__builtin_popcount(d.hm[ss[i]])<=6)small|=1u<<i;
++ if(small){++jHall;for(unsigned sub=small;sub;sub=(sub-1)&small){unsigned h=0;for(U z=sub;z;z&=z-1)h|=d.hm[ss[low(z)]];int a=__builtin_popcount(h),b=__builtin_popcount(sub);if(a<b){++jFailures;++seatWeight[ss[low(sub)]];return false;}if(a==b)for(int i=0;i<6;i++)if(!(sub>>i&1))forbid[i]|=h;}
++  for(int i=0;i<6;i++)if(forbid[i]&d.hm[ss[i]]){++jCuts;Bits b=d.se[ss[i]];b.subtract(maskUnion(seatHist.data(),forbid[i]));if(!setSeat(d,q,ss[i],b))return false;}}
++ if(v>=P){int e=v-P;if(selected>>e&1){unsigned m=63;for(int s:ss)m&=d.pm[s];if(!m){++jFailures;return false;}for(int s:ss)if(!setSeat(d,q,s,maskUnion(seatPair.data(),m)))return false;}else{unsigned one=0;int fixed=0,last=-1;bool diff=false;for(int s:ss){unsigned m=d.pm[s];if(__builtin_popcount(m)==1){if(!one)one=m;else if(one!=m)diff=true;++fixed;}else last=s;}if(!diff&&fixed==6){++jFailures;return false;}if(!diff&&fixed==5){Bits b=d.se[last];b.subtract(maskUnion(seatPair.data(),one));if(!setSeat(d,q,last,b))return false;}}}return true;}
++bool jProp(JState&d,Queue&q){while(!q.q.empty()){int x=q.pop();if(x<V){if(!processCycle(d,q,x))return false;}else if(x<V+NS){if(!processSeat(d,q,x-V))return false;}else if(x<V+NS+P){if(!processEP(d,q,x-V-NS))return false;}else if(!processClique(d,q,x-V-NS-P))return false;}return true;}
++// Branch over a projection of a variable or over a small complete word
++// domain. Every projection is an exhaustive disjoint partition of the domain.
++struct Branch{int type=-1,v=-1,p=-1;unsigned m=0;int count=1000;double score=-1;};
++void consider(Branch&b,int type,int v,int p,unsigned m,int cnt,double impact){if(cnt<2||cnt>8)return;double score=impact/(cnt-1);if(score>b.score){b={type,v,p,m,cnt,score};}}
++Branch choose(const JState&d){Branch b;
++ for(int r=0;r<P;r++)if(jointD->r[r]==r){int n=__builtin_popcount(d.ep[r]);double impact=4+groupSeats[r].size()+pc(jointD->neq[r])*2+epWeight[r];consider(b,0,r,-1,d.ep[r],n,impact);}
++ for(int e=0;e<E;e++){auto[v,i]=incidence[e][0];unsigned m=project(d.cy[v],colorMask[i].data(),3);int n=__builtin_popcount(m);auto[u,j]=incidence[e][1];consider(b,1,v,i,m,n,10+cycleWeight[v]+cycleWeight[u]);}
++ for(int v=0;v<V;v++){int n=d.cy[v].count();consider(b,2,v,-1,0,n,20+cycleWeight[v]*2);}
++ for(int s=0;s<NS;s++){int n=__builtin_popcount(d.hm[s]);consider(b,3,s,-1,d.hm[s],n,9+seatWeight[s]);n=d.se[s].count();consider(b,4,s,-1,0,n,14+seatWeight[s]);}
++ return b;}
++int jDFS(const JState&d){if(maxNodes&&repNodes>=maxNodes)return -1;++repNodes;++jNodes;Branch b=choose(d);if(b.type<0){for(int v=0;v<V;v++){assert(d.cy[v].count()==1);solution[v]=d.cy[v].first();}for(int i=0;i<P;i++){unsigned m=d.ep[jointD->r[i]];assert(__builtin_popcount(m)==1);endpoints[i]=low(m);}found=true;cout<<"SAT REP "<<repID<<" S "<<maskS<<endl;literal(maskS,true);return 1;}
++ bool unknown=false;auto attempt=[&](int c){JState next=d;Queue q;bool ok=false;if(b.type==0)ok=setEP(next,q,b.v,1u<<c);else if(b.type==1)ok=setCy(next,q,b.v,colorMask[b.p][c]);else if(b.type==2){Bits x;x.add(c);ok=setCy(next,q,b.v,x);}else if(b.type==3)ok=setSeat(next,q,b.v,seatHist[c]);else{Bits x;x.add(c);ok=setSeat(next,q,b.v,x);}if(ok&&jProp(next,q)){int r=jDFS(next);if(r==1)return true;if(r<0)unknown=true;}return false;};
++ if(b.type==2||b.type==4){auto&x=b.type==2?d.cy[b.v]:d.se[b.v];for(int j=0;j<B;j++)for(U z=x.a[j];z;z&=z-1){if(attempt(64*j+low(z)))return 1;if(unknown)return -1;}}else for(U z=b.m;z;z&=z-1){if(attempt(low(z)))return 1;if(unknown)return -1;}return 0;}
++void leaf(const DSU&d){++epLeaves;++jLeaves;jointD=&d;for(auto&x:groupSeats)x.clear();seatWeight.fill(1);cycleWeight.fill(1);epWeight.fill(1);JState a;Queue q;
++ for(int r=0;r<P;r++)a.ep[r]=7;for(int v=0;v<V;v++)a.cy[v]=port[v]<0?full:markedMask[port[v]];
++ int v=0;while(v<V&&port[v]<0)v++;if(v==V)v=0;a.cy[v].intersect(normalized);
++ for(int s=0;s<NS;s++){int l=d.r[seatViews[s][0]],r=d.r[seatViews[s][4]];groupL[s]=l;groupR[s]=r;groupSeats[l].push_back({s,0});groupSeats[r].push_back({s,4});a.se[s]=full;if(l==r){Bits b;for(int c=0;c<3;c++){Bits x=colorMask[0][c];x.intersect(colorMask[4][c]);unite(b,x);}a.se[s]=b;}if(d.neq[l]>>r&1){Bits b;for(int c=0;c<3;c++){Bits x=colorMask[0][c];x.subtract(colorMask[4][c]);unite(b,x);}a.se[s].intersect(b);}a.hm[s]=project(a.se[s],seatHist.data(),21);a.pm[s]=project(a.se[s],seatPair.data(),6);}
++ for(int v=0;v<V;v++)q.push(v);for(int s=0;s<NS;s++)q.push(seatVar(s));for(int r=0;r<P;r++)if(d.r[r]==r)q.push(epVar(r));for(int v=0;v<NC;v++)q.push(cliqueVar(v));if(jProp(a,q)){int z=jDFS(a);if(z<0)++jUnknown;}}
+ bool interiorChecked,interiorOK;
+ bool interior(){if(!interiorChecked){auto d=initial(false);interiorOK=propagate(d,ALLV,false)&&dfs(d,false);interiorChecked=true;}return interiorOK;}
+ void rec(DSU d){if(found)return;++epNodes;while(true){bool changed=false;int branch=-1;DSU b0,b1;for(int i=0;i<(int)equations.size();i++){auto q=equations[i];int a=d.r[q.a],b=d.r[q.b],c=d.r[q.c],e=d.r[q.d];if(pairSig(a,b)==pairSig(c,e))continue;
+@@ -156,11 +216,11 @@
+  if(branch<0){if(interior())leaf(d);return;}
+  rec(b0);rec(b1);return;
+  }}
+-int main(int argc,char**argv){setup();initPatterns();for(int e=0;e<E;e++)for(int j=0;j<6;j++){U z=epPairs[e][j];int a=low(z),b=low(z&(z-1));ep[e][j]={a,b};occ[a].push_back(e);occ[b].push_back(e);}
+- int k=argc>1?atoi(argv[1]):12;assert(k>=0&&k<=12);auto reps=representatives(k);int start=argc>2?atoi(argv[2]):0,stop=argc>3?atoi(argv[3]):(int)reps.size();assert(start>=0&&start<=stop&&stop<=(int)reps.size());cout<<"MATCHINGS "<<matchings.size()<<" REPS "<<reps.size()<<" RANGE "<<start<<" "<<stop<<endl;auto begin=chrono::steady_clock::now();
+- for(repID=start;repID<stop;repID++){maskS=reps[repID];prepare(maskS);equations.clear();for(U z=maskS;z;z&=z-1){int e=low(z);auto p=ep[e][0];for(int j=1;j<6;j++){auto q=ep[e][j];equations.push_back({p[0],p[1],q[0],q[1]});}}
++int main(int argc,char**argv){setup();initPatterns();initJoint();for(int e=0;e<E;e++)for(int j=0;j<6;j++){U z=epPairs[e][j];int a=low(z),b=low(z&(z-1));ep[e][j]={a,b};occ[a].push_back(e);occ[b].push_back(e);}
++ int k=argc>1?atoi(argv[1]):12;if(argc>4)maxNodes=strtoull(argv[4],nullptr,10);assert(k>=0&&k<=12);auto reps=representatives(k);int start=argc>2?atoi(argv[2]):0,stop=argc>3?atoi(argv[3]):(int)reps.size();assert(start>=0&&start<=stop&&stop<=(int)reps.size());cout<<"MATCHINGS "<<matchings.size()<<" REPS "<<reps.size()<<" RANGE "<<start<<" "<<stop<<endl;auto begin=chrono::steady_clock::now();
++ for(repID=start;repID<stop;repID++){maskS=reps[repID];repNodes=0;prepare(maskS);equations.clear();for(U z=maskS;z;z&=z-1){int e=low(z);auto p=ep[e][0];for(int j=1;j<6;j++){auto q=ep[e][j];equations.push_back({p[0],p[1],q[0],q[1]});}}
+   interiorChecked=false;interiorOK=true;auto p0=partitions;rec(DSU{});if(found)return 0;if(interiorChecked&&!interiorOK)++interiorFail;if(partitions>p0){++viableReps;cout<<"REP "<<repID<<" S "<<maskS<<" PARTITIONS "<<partitions-p0<<endl;}
+   if((repID+1)%100==0)cerr<<"progress "<<repID+1<<" epnodes "<<epNodes<<" colors "<<colorNodes<<" partitions "<<partitions<<" secs "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<endl;
+  }
+- cout<<"UNSAT RANGE "<<start<<" "<<stop<<" reps "<<stop-start<<" interior_fail "<<interiorFail<<" forced "<<forced<<" leaves "<<epLeaves<<" viable "<<viableReps<<" partitions "<<partitions<<" local "<<fullLocal<<" arc "<<fullArc<<" dfs "<<fullDFS<<" epnodes "<<epNodes<<" colors "<<colorNodes<<" nodes "<<nodes<<" arc_steps "<<arcs<<" seconds "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<endl;
++ cout<<(jUnknown?"UNKNOWN RANGE ":"UNSAT RANGE ")<<start<<" "<<stop<<" reps "<<stop-start<<" interior_fail "<<interiorFail<<" forced "<<forced<<" leaves "<<epLeaves<<" viable "<<viableReps<<" partitions "<<partitions<<" local "<<fullLocal<<" arc "<<fullArc<<" dfs "<<fullDFS<<" epnodes "<<epNodes<<" colors "<<colorNodes<<" nodes "<<nodes<<" arc_steps "<<arcs<<" joint_nodes "<<jNodes<<" joint_arcs "<<jArcs<<" joint_hall "<<jHall<<" joint_cuts "<<jCuts<<" joint_failures "<<jFailures<<" joint_leaves "<<jLeaves<<" joint_unknown "<<jUnknown<<" seconds "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<endl;
+ }

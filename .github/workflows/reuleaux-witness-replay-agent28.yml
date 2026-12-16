@@ -1,0 +1,41 @@
+name: Reuleaux exact witness replay (Agent28)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the exact frozen source and data
+        run: |
+          set -eux
+          git rev-parse HEAD
+          cd problems/reuleaux-distance-energy
+          test "$(git hash-object im-results/dual-certificate-agent7.md)" = d752a4a5c6128e7c726502cba0d1215131c32d72
+          test "$(git hash-object sims/verify.py)" = 69c07eddabc474c12906c744efac5acf33ec6173
+          test "$(git hash-object sims/witness-0.b64)" = c4639f2b7c123407bb363ba4cd97e5460e187d33
+          test "$(git hash-object sims/witness-1.b64)" = e5c18c21544b4fd5d0f990bdf6b1b10603c1ff23
+          test "$(git hash-object sims/witness-2.b64)" = 7ee761df95497dd619a90a0955b57735fa6e1c1c
+          test "$(git hash-object sims/witness-3.b64)" = 27cda5931b33967638edb2d0c98f44ae4c2feaff
+          test "$(git hash-object sims/witness-4.b64)" = b0e092731fc48bab4cae0b726812f3abd70a443c
+          test "$(git hash-object sims/witness-5.b64)" = 381850c6c87d8f42e338a3ff034280020037d7c1
+          test "$(git hash-object sims/gap_kernel_critic.py)" = 3dc6c2c152317ca96e9b6b60f8fefc7d064f8d87
+      - name: Replay frozen integer certificates
+        run: |
+          set -o pipefail
+          python3 --version
+          python3 -I -u problems/reuleaux-distance-energy/sims/verify.py | tee witness.log
+          python3 -I -u problems/reuleaux-distance-energy/sims/gap_kernel_critic.py | tee kernel.log
+      - name: Preserve exact-run output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reuleaux-agent28-replay
+          path: |
+            witness.log
+            kernel.log

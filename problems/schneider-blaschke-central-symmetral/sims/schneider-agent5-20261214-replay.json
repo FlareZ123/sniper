@@ -1,0 +1,221 @@
+{
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "results": [
+    {
+      "path": "analysis_subcritical/SpectralOverlap5.lean",
+      "blob": "4fda0f341c65c1af65d749b9a6ecd1eb5263b688",
+      "exit": 0,
+      "command": [
+        "/workspace/scratch/e446212be987/lean-dist/lean-4.36.0-rc2-linux/bin/lean",
+        "--error=hasSorry",
+        "-DwarningAsError=true",
+        "/workspace/scratch/e446212be987/analysis_subcritical/SpectralOverlap5.lean"
+      ],
+      "stdout": "'SpectralOverlap5.small_upper_eigenvalue_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SpectralOverlap5.deficit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SpectralOverlap5.square_completion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SpectralOverlap5.determinant_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SpectralOverlap5.cubic_margin_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SpectralOverlap5.literal_determinant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SpectralOverlap5.determinant_threshold_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "path": "symmetry/HopfFiber5.lean",
+      "blob": "8fd7d956b082e838c3da9a42b1be852dfa9d39a2",
+      "exit": 0,
+      "command": [
+        "/workspace/scratch/e446212be987/lean-dist/lean-4.36.0-rc2-linux/bin/lean",
+        "--error=hasSorry",
+        "-DwarningAsError=true",
+        "/workspace/scratch/e446212be987/symmetry/HopfFiber5.lean"
+      ],
+      "stdout": "'HopfFiber5.schurDet' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfFiber5.zeroGap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfFiber5.jacobianGap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfFiber5.complexCoefficientReal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfFiber5.complexCoefficientImag' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfFiber5.mixedCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfFiber5.positiveCount' depends on axioms: [propext, Quot.sound]\n'HopfFiber5.transverseCount' depends on axioms: [propext, Quot.sound]\n'HopfFiber5.atLeastThree' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "path": "research/HopfMoment5.lean",
+      "blob": "b604d1072c9ae9d35c30c14e4880912033ca6554",
+      "exit": 0,
+      "command": [
+        "/workspace/scratch/e446212be987/lean-dist/lean-4.36.0-rc2-linux/bin/lean",
+        "--error=hasSorry",
+        "-DwarningAsError=true",
+        "/workspace/scratch/e446212be987/research/HopfMoment5.lean"
+      ],
+      "stdout": "'HopfMoment5.sigmaTwo_re' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfMoment5.sigmaTwo_im' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfMoment5.moment_average' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfMoment5.moment_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfMoment5.c0_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfMoment5.polynomial_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfMoment5.weight_three_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfMoment5.weight_three_discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfMoment5.variance_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "path": "research/HopfAllWeight5.lean",
+      "blob": "63476688e7b2b1c9c8042e31a382f4914ab36d11",
+      "exit": 0,
+      "command": [
+        "/workspace/scratch/e446212be987/lean-dist/lean-4.36.0-rc2-linux/bin/lean",
+        "--error=hasSorry",
+        "-DwarningAsError=true",
+        "/workspace/scratch/e446212be987/research/HopfAllWeight5.lean"
+      ],
+      "stdout": "'HopfAllWeight5.shifted_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfAllWeight5.lower_coefficient_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfAllWeight5.negative_half_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfAllWeight5.coefficient_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfAllWeight5.lower_coefficient_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfAllWeight5.negative_half_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfAllWeight5.nonnegative_half_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfAllWeight5.shifted_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfAllWeight5.pi_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "path": "analysis_subcritical/spectral_overlap_agent5.py",
+      "blob": "e413f871f9becce18496d787bdcaefd3506fefd7",
+      "exit": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/e446212be987/analysis_subcritical/spectral_overlap_agent5.py"
+      ],
+      "stdout": "PASS: eleven exact multivariate polynomial identities.\nGeometric compact-gradient and spectral-overlap proof remains analytic.\n",
+      "stderr": ""
+    },
+    {
+      "path": "analysis_subcritical/a6_elliptic_barrier_check.py",
+      "blob": "232178d35ffdbf5ad12050704fc353c00b760093",
+      "exit": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/e446212be987/analysis_subcritical/a6_elliptic_barrier_check.py"
+      ],
+      "stdout": "PASS: exact obstruction, all four spectral bounds, robust margins,\n      independent-scaling identities, and nonorthogonal congruence.\nnegative quadratic form: -123580665219311/455645250000000000\nrobust extreme-eigenvalue sum bound: -120375/8\n",
+      "stderr": ""
+    },
+    {
+      "path": "symmetry/SchneiderHopfFiber5.py",
+      "blob": "15b3ee8666d943f3f59ace9391c3cd8873e06419",
+      "exit": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/e446212be987/symmetry/SchneiderHopfFiber5.py"
+      ],
+      "stdout": "PASS 12 exact algebraic checks\n - Schur gauge\n - curvature shear\n - gauge determinant\n - weight-two equation\n - mixed zero-weight equation\n - real-part polarization\n - zero-fiber gap\n - zero-fiber Jacobian\n - weight-three orientation example\n - positive zero companion\n - commutator sign\n - second-derivative compatibility\n",
+      "stderr": ""
+    },
+    {
+      "path": "geometric/SchneiderHopfCircle5.py",
+      "blob": "e98e32ee8006950e65310b8f5a96ad8c05db918e",
+      "exit": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/e446212be987/geometric/SchneiderHopfCircle5.py"
+      ],
+      "stdout": "t=0: determinant factor cos(theta)*(4*x**2 - 3); d=5\nt=2: determinant factor cos(theta)*(4*x**2 + 5); d=13\nt=-1: determinant factor cos(theta)*(4*(x - 1)*(x + 1)); d=4\nt=1: determinant factor cos(theta)*(4*x**2); d=4\nPASS cubic conversion, complex discriminant, determinant, four strict-negative fiber jets\nPASS general p-phase determinant, positive-zero phase alignment, positive discriminant factor\n",
+      "stderr": ""
+    },
+    {
+      "path": "research/HopfMoment5.py",
+      "blob": "4448e77e0ae24c294b3b8db41428292f5c0023e1",
+      "exit": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/e446212be987/research/HopfMoment5.py"
+      ],
+      "stdout": "PASS: universal complex curvature identity, all-weight rationalization,\n      polynomial positivity certificate, and variance sign check.\nPASS: independent exact audit of all parent weight-three identities.\n",
+      "stderr": ""
+    },
+    {
+      "path": "symmetry/HopfCubic5.lean",
+      "blob": "0f22e3ca81997668d36d8b20a35a18b65060779b",
+      "exit": 0,
+      "command": [
+        "/workspace/scratch/e446212be987/lean-dist/lean-4.36.0-rc2-linux/bin/lean",
+        "--error=hasSorry",
+        "-DwarningAsError=true",
+        "/workspace/scratch/e446212be987/symmetry/HopfCubic5.lean"
+      ],
+      "stdout": "'HopfCubic5.dividedNull' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfCubic5.gaugeJet' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfCubic5.schurMinus' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfCubic5.schurPlus' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfCubic5.densityExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfCubic5.momentSum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfCubic5.coercivityDifference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfCubic5.rationalFailure' does not depend on any axioms\n'HopfCubic5.positiveGaugeRatio' does not depend on any axioms\n'HopfCubic5.negativeJetContradiction' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "path": "geometric/SchneiderWeakCubic5.lean",
+      "blob": "3097d8294fdf5e8dd94e0062627ac12cdd70dccf",
+      "exit": 0,
+      "command": [
+        "/workspace/scratch/e446212be987/lean-dist/lean-4.36.0-rc2-linux/bin/lean",
+        "--error=hasSorry",
+        "-DwarningAsError=true",
+        "/workspace/scratch/e446212be987/geometric/SchneiderWeakCubic5.lean"
+      ],
+      "stdout": "'SchneiderWeakCubic5.polar_coefficient_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SchneiderWeakCubic5.complex_null_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SchneiderWeakCubic5.ode_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SchneiderWeakCubic5.integrating_factor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SchneiderWeakCubic5.q_denominator_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SchneiderWeakCubic5.divergent_integrand_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SchneiderWeakCubic5.even_determinant_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SchneiderWeakCubic5.scalar_coefficient_positivity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SchneiderWeakCubic5.divergent_integrand_numerator_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "path": "symmetry/HopfCubic5.py",
+      "blob": "72e044ea62d92c420f77265000e1baa5291b0bfe",
+      "exit": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/e446212be987/symmetry/HopfCubic5.py"
+      ],
+      "stdout": "PASS general cubic harmonicity\nPASS general cubic P image\nPASS general cubic QP eigenvalue\nPASS general cubic highest weight\nPASS canonical p\nPASS canonical u\nPASS canonical v\nPASS canonical w\nPASS exact divided self-null equation\nPASS canonical first derivative\nPASS forced negative ell\nPASS positive Schur minus\nPASS positive Schur plus\nPASS exact J integral\nPASS exact absolute-value bound\nPASS exact coercivity difference\nPASS rational J\nPASS rational bound\nPASS strict rational failure\n19 exact checks passed\n",
+      "stderr": ""
+    },
+    {
+      "path": "geometric/SchneiderWeakCubic5.py",
+      "blob": "845501e05d82a906418356c9378ac59a6bab51b1",
+      "exit": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/e446212be987/geometric/SchneiderWeakCubic5.py"
+      ],
+      "stdout": "PASS cosine determinant coefficient\nPASS sine determinant coefficient\nPASS difference gives the weak cubic ODE\nPASS holomorphic cubic cosine angular-sign invariance\nPASS holomorphic cubic sine angular-sign invariance\nPASS ODE coefficient polynomials\nPASS independent complex-null reduction\nPASS integrating-factor logarithmic derivative\nPASS positive zeroth-order coefficient\nPASS actual integrating-factor derivative\nPASS positive divergent-integrand factor\nPASS mixed-area factor three\nAll twelve exact scalar/matrix checks passed.\n",
+      "stderr": ""
+    },
+    {
+      "path": "geometric/SchneiderContactJets5.py",
+      "blob": "e12f784d75403fe4dfd5c456fb72ea44e563bf6d",
+      "exit": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/e446212be987/geometric/SchneiderContactJets5.py"
+      ],
+      "stdout": "PASS full symmetric third jets; residual and all three first derivatives\nPASS relative eigenvalue derivatives (eps,-eps,eps)\nPASS strict contact Hessian for m>1 and semidefinite C at contact\n",
+      "stderr": ""
+    },
+    {
+      "path": "research/HopfCompatibility5.py",
+      "blob": "60c3fefe6cf732d79315924cd4b3d0cb4c0c693d",
+      "exit": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/e446212be987/research/HopfCompatibility5.py"
+      ],
+      "stdout": "PASS: 22 exact symbolic compatibility identities\n",
+      "stderr": ""
+    },
+    {
+      "path": "symmetry/HopfQuinticRigidity5.lean",
+      "blob": "8debad236efa96a981ea000516b016dfd6c4e1ea",
+      "exit": 0,
+      "command": [
+        "/workspace/scratch/e446212be987/lean-dist/lean-4.36.0-rc2-linux/bin/lean",
+        "--error=hasSorry",
+        "-DwarningAsError=true",
+        "/workspace/scratch/e446212be987/symmetry/HopfQuinticRigidity5.lean"
+      ],
+      "stdout": "'HopfQuinticRigidity5.secondJetBridge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfQuinticRigidity5.factorExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfQuinticRigidity5.quintupleNull' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfQuinticRigidity5.quintupleJet' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfQuinticRigidity5.purePowerCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfQuinticRigidity5.purePowerJet' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfQuinticRigidity5.cubicConstraint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfQuinticRigidity5.zeroBranch' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfQuinticRigidity5.parameterRelations' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfQuinticRigidity5.fullFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HopfQuinticRigidity5.quintupleContradiction' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "path": "symmetry/HopfQuinticRigidity5.py",
+      "blob": "30691f38dd31d2bbef55b4e29e99bd0d7a024709",
+      "exit": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/e446212be987/symmetry/HopfQuinticRigidity5.py"
+      ],
+      "stdout": "PASS: 34 exact quintic-rigidity identities\n",
+      "stderr": ""
+    },
+    {
+      "path": "analysis_subcritical/HopfSeptic5.py",
+      "blob": "5e7f64c50dd5b3359d6bf624ed64cff1802e6a3c",
+      "exit": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/e446212be987/analysis_subcritical/HopfSeptic5.py"
+      ],
+      "stdout": "PASS: exact septic ladder, scaling, two elimination certificates, rational ideal equality, 3+4 factorization and root-five ratio\n",
+      "stderr": ""
+    }
+  ],
+  "scope": "Exact published-source replay. Unchanged successful reports retained; new or changed files replayed. Geometry and analysis remain in the manuscripts.",
+  "lean_named_declarations": 64,
+  "python_checkers": 11
+}
+

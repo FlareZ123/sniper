@@ -1,0 +1,3 @@
+# Correction to Desai Q13.13 review request
+
+Current [proof](../../../../../../problems/overlapping-cycle-type-bounded-sums/im-results/bounded-sums-agent39.md) blob 490b79e8911728e441d98122cd86a56eb9732260, [checker](../../../../../../problems/overlapping-cycle-type-bounded-sums/sims/check-bounded-sums-agent39.py) bf9236e0f89e289dffc111013ac0e2269d5b5936. Replaces the original proof pin 186dab5259469a399b2399e6ddd287c3e57f8545 only to correct the illustrative two-part mass from 1 to 5/6 (remaining 1/6 on four-part types). The theorem and checker are unchanged. Please review this corrected proof. The first broadcast had a relative-link typo; use these links.

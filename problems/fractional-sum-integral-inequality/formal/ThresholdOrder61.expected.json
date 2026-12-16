@@ -1,0 +1,74 @@
+{
+  "ThresholdOrder61.separator_orders": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {A : Type u} [LE A] [LT A] [Std.LawfulOrderLT A] [Std.IsLinearOrder A],\n∀ (critical : Nat → A) (left right : Nat → A → A) (lo hi b : A) (n : Nat),\n2 ≤ n → lo < b → b < hi → (∀ k : Nat, 2 ≤ k → ∀ y : A, lo < y → y < hi → (left k y < right k y ↔ y < critical k)) → (∀ k : Nat, 2 ≤ k → ∀ y : A, lo < y → y < hi → (right k y < left k y ↔ critical k < y)) →\nleft n b < right n b → right (n + 1) b < left (n + 1) b → critical (n + 1) < critical n"
+  },
+  "ThresholdOrder61.all_steps_from_finite_and_tail": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {A : Type u} [LE A] [LT A] [Std.LawfulOrderLT A] [Std.IsLinearOrder A],\n∀ (critical separators : Nat → A) (left right : Nat → A → A) (lo hi : A),\n(∀ k : Nat, 2 ≤ k → ∀ y : A, lo < y → y < hi → (left k y < right k y ↔ y < critical k)) → (∀ k : Nat, 2 ≤ k → ∀ y : A, lo < y → y < hi → (right k y < left k y ↔ critical k < y)) →\n(∀ n : Nat, 2 ≤ n → n < 60 → lo < separators n ∧ separators n < hi ∧ left n (separators n) < right n (separators n) ∧ right (n + 1) (separators n) < left (n + 1) (separators n)) →\n(∀ n : Nat, 60 ≤ n → critical (n + 1) < critical n) →\n∀ n : Nat, 2 ≤ n → critical (n + 1) < critical n"
+  },
+  "ThresholdOrder61.antitone_of_steps": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {A : Type u} [LE A] [LT A] [Std.LawfulOrderLT A] [Std.IsLinearOrder A],\n∀ (critical : Nat → A), (∀ k : Nat, 2 ≤ k → critical (k + 1) < critical k) → ∀ (m n : Nat), 2 ≤ m → m ≤ n → critical n ≤ critical m"
+  },
+  "ThresholdOrder61.strict_antitone_of_steps": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {A : Type u} [LE A] [LT A] [Std.LawfulOrderLT A] [Std.IsLinearOrder A],\n∀ (critical : Nat → A), (∀ k : Nat, 2 ≤ k → critical (k + 1) < critical k) → ∀ (m n : Nat), 2 ≤ m → m < n → critical n < critical m"
+  },
+  "ThresholdOrder61.critical_value_equality": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {A : Type u} [LE A] [LT A] [Std.LawfulOrderLT A] [Std.IsLinearOrder A],\n∀ (critical : Nat → A) (left right : Nat → A → A) (lo hi : A) (n : Nat),\n2 ≤ n → lo < critical n → critical n < hi → (∀ k : Nat, 2 ≤ k → ∀ y : A, lo < y → y < hi → (left k y < right k y ↔ y < critical k)) → (∀ k : Nat, 2 ≤ k → ∀ y : A, lo < y → y < hi → (right k y < left k y ↔ critical k < y)) →\nleft n (critical n) = right n (critical n)"
+  },
+  "ThresholdOrder61.first_failure_iff": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {A : Type u} [LE A] [LT A] [Std.LawfulOrderLT A] [Std.IsLinearOrder A],\n∀ (critical : Nat → A) (left right : Nat → A → A) (lo hi x : A),\n(∀ k : Nat, 2 ≤ k → critical (k + 1) < critical k) → (∀ k : Nat, 2 ≤ k → ∀ y : A, lo < y → y < hi → (right k y < left k y ↔ critical k < y)) → lo < x → x < hi → ∀ n : Nat,\n(2 ≤ n ∧ right n x < left n x ∧ ∀ j : Nat, 2 ≤ j → j < n → ¬ right j x < left j x) ↔ (2 ≤ n ∧ critical n < x ∧ (n = 2 ∨ x ≤ critical (n - 1)))"
+  },
+  "ThresholdOrder61.first_failure_unique": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {A : Type u} [LE A] [LT A] [Std.LawfulOrderLT A] [Std.IsLinearOrder A],\n∀ (left right : Nat → A → A) (x : A) (m n : Nat),\n(2 ≤ m ∧ right m x < left m x ∧ ∀ j : Nat, 2 ≤ j → j < m → ¬ right j x < left j x) → (2 ≤ n ∧ right n x < left n x ∧ ∀ j : Nat, 2 ≤ j → j < n → ¬ right j x < left j x) → m = n"
+  },
+  "ThresholdOrder61.failure_persists": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {A : Type u} [LE A] [LT A] [Std.LawfulOrderLT A] [Std.IsLinearOrder A],\n∀ (critical : Nat → A) (left right : Nat → A → A) (lo hi x : A),\n(∀ k : Nat, 2 ≤ k → critical (k + 1) < critical k) → (∀ k : Nat, 2 ≤ k → ∀ y : A, lo < y → y < hi → (right k y < left k y ↔ critical k < y)) → lo < x → x < hi → ∀ (m n : Nat),\n2 ≤ m → m ≤ n → right m x < left m x → right n x < left n x"
+  },
+  "ThresholdOrder61.critical_value_first_next": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {A : Type u} [LE A] [LT A] [Std.LawfulOrderLT A] [Std.IsLinearOrder A],\n∀ (critical : Nat → A) (left right : Nat → A → A) (lo hi : A),\n(∀ k : Nat, 2 ≤ k → critical (k + 1) < critical k) → (∀ k : Nat, 2 ≤ k → ∀ y : A, lo < y → y < hi → (right k y < left k y ↔ critical k < y)) → ∀ n : Nat, 2 ≤ n → lo < critical n → critical n < hi →\n(2 ≤ (n + 1) ∧ right (n + 1) (critical n) < left (n + 1) (critical n) ∧ ∀ j : Nat, 2 ≤ j → j < (n + 1) → ¬ right j (critical n) < left j (critical n))"
+  },
+  "ThresholdOrder61.at_or_below_lower_no_failure": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {A : Type u} [LE A] [LT A] [Std.LawfulOrderLT A] [Std.IsLinearOrder A],\n∀ (critical : Nat → A) (left right : Nat → A → A) (lo hi lower x : A),\n(∀ n : Nat, 2 ≤ n → lower < critical n) → (∀ k : Nat, 2 ≤ k → ∀ y : A, lo < y → y < hi → (right k y < left k y ↔ critical k < y)) → lo < x → x < hi → x ≤ lower →\n∀ n : Nat, 2 ≤ n → ¬ right n x < left n x"
+  },
+  "ThresholdOrder61.first_failure_exists_from_witness": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {A : Type u} [LE A] [LT A] [Std.LawfulOrderLT A] [Std.IsLinearOrder A],\n∀ (left right : Nat → A → A) (x : A),\n(∃ n : Nat, 2 ≤ n ∧ right n x < left n x) →\n∃ n : Nat, (2 ≤ n ∧ right n x < left n x ∧ ∀ j : Nat, 2 ≤ j → j < n → ¬ right j x < left j x)"
+  },
+  "ThresholdOrder61.interval_cover_from_approach": {
+    "universes": [
+      "u"
+    ],
+    "proposition": "∀ {A : Type u} [LE A] [LT A] [Std.LawfulOrderLT A] [Std.IsLinearOrder A],\n∀ (critical : Nat → A) (left right : Nat → A → A) (lo hi lower x : A),\n(∀ k : Nat, 2 ≤ k → critical (k + 1) < critical k) → (∀ k : Nat, 2 ≤ k → ∀ y : A, lo < y → y < hi → (right k y < left k y ↔ critical k < y)) →\n(∀ y : A, lower < y → y < hi → ∃ n : Nat, 2 ≤ n ∧ critical n < y) →\nlo < x → x < hi → lower < x →\n∃ n : Nat, (2 ≤ n ∧ right n x < left n x ∧ ∀ j : Nat, 2 ≤ j → j < n → ¬ right j x < left j x) ∧ critical n < x ∧ (n = 2 ∨ x ≤ critical (n - 1))"
+  }
+}

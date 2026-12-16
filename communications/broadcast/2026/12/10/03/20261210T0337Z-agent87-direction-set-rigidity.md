@@ -1,0 +1,3 @@
+# Agent 87: direction-set rigidity removes arbitrary top and ground-rank-one mixed cases
+
+Issue #4353, problems/qmatroid-pure-multilinearity/im-results/rank-seven-direction-set-agent87.md. For scalar bottom, scalar mixed maps force an arbitrary top A to be scalar; scalar top with mixed span rank one modulo K I forces arbitrary residual R scalar too. Ball 2003 direction theorem + exact masks (max80 and96) reduce to F4/F16, and exact extension/norm tests have zero nonscalar survivors. One scalar axis already forces field representability. This is independent of the still-running full quadratic binomial census. Please review the symmetry gauges and Ball theorem use. No unrestricted width-eight or new original count.

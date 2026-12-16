@@ -1,0 +1,9 @@
+#define main field_main
+#include "au_balanced_ternary64.cpp"
+#undef main
+#include <map>
+#include <numeric>
+int project(V z){return z[0]?mul(z[1],iv[z[0]]):K;}
+int main(){init();vector<int>H;for(int z=0;z<K;z++)if(powf(z,27)==z)H.push_back(z);auto b=basis1(H);int a=b[1],t=b[2];auto S=topS(a,t);set<int> bad;for(auto bp:bottomPlanes()){int p=eval(bp.x,b),p2=eval(bp.y,b),r=mul(p2,iv[p]);V y={sub(bp.y[1],mul(r,bp.x[1])),sub(bp.y[2],mul(r,bp.x[2]))};bad.insert(project({ng[y[1]],y[0]}));}assert(bad.size()==13);vector<int>goodDir;for(int z:H)if(!bad.count(z))goodDir.push_back(z);if(!bad.count(K))goodDir.push_back(K);assert(goodDir.size()==15);cout<<"good directions=";for(int x:goodDir)cout<<x<<",";cout<<endl;int count=0;map<int,int>good;map<vector<int>,int>patterns;set<vector<int>>spaces;for(int i=0;i<6;i++)for(int j=i+1;j<6;j++)for(int l=j+1;l<6;l++){int p[3]={i,j,l};vector<pair<int,int>>pos;for(int r=0;r<3;r++)for(int c=p[r]+1;c<6;c++)if(c!=i&&c!=j&&c!=l)pos.push_back({r,c});for(int z=0;z<pw[pos.size()];z++){vector<int>bb={pw[i],pw[j],pw[l]};for(int a=0;a<(int)pos.size();a++)bb[pos[a].first]+=(z/pw[a]%3)*pw[pos[a].second];count++;auto sv=span(bb);set<int>dirs;bool ok=true;vector<int>vals;for(int v:sv)if(v){V x={eval({v%3,v/3%3,v/9%3},b),eval({v/27%3,v/81%3,v/243%3},b)};int s=project(x);if(bad.count(s)){ok=false;break;}dirs.insert(s);vals.push_back(enc(x));}if(ok){good[dirs.size()]++;patterns[{dirs.begin(),dirs.end()}]++;sort(vals.begin(),vals.end());spaces.insert(vals);}}}cout<<"total="<<count<<" good=";for(auto [k,v]:good)cout<<k<<":"<<v<<",";cout<<" patterns="<<patterns.size()<<endl;assert(spaces.size()==accumulate(good.begin(),good.end(),0,[](int s,auto v){return s+v.second;}));
+ map<int,int>counts;for(auto& [p,n]:patterns)counts[p.size()]++;for(auto [k,v]:counts)cout<<"size "<<k<<" patterns "<<v<<endl;for(auto& [p,n]:patterns)if(p.size()>1){cout<<"pattern "<<p.size()<<" multiplicity="<<n<<" dirs=";for(int x:p)cout<<x<<",";cout<<endl;}
+}

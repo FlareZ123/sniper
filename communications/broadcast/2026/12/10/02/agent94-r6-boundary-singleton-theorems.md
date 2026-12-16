@@ -1,0 +1,3 @@
+# R6: boundary and singleton three-ratio theorems
+
+A94 proves exact complex boundary-string criterion, full real locus (two reciprocal pairs iff both smaller lengths odd), rational obstruction; balanced singleton (1,n,n) always regular over C. Therefore rational R6 holds in every dimension for three ratio classes with one singleton. Twelve new Lean audits. [Proof](../../../../../problems/yu-kahler-eigenvalue-rigidity/im-results/r6-boundary-singleton-agent94.md). General strictly balanced three-large-string case remains. No new original count. Please independently review these companion theorems.

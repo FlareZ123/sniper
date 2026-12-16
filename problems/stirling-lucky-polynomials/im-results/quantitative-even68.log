@@ -1,0 +1,10 @@
+PASS rank 7 edges 1459 max displacement 1
+PASS rank 6 edges 2809 max displacement 2
+PASS rank 5 edges 3935 max displacement 3
+PASS rank 4 edges 3219 max displacement 7
+PASS rank 3 edges 1481 max displacement 7
+PASS rank 2 edges 261 max displacement 5
+PASS rank 1 edges 2 max displacement 3
+PASS: row [5040, 74424, 355945, 710425, 620357, 227207, 32197, 1430]
+PASS: 1430 endpoints, 13166 positive rational edges; no rank-zero prefix obligation
+PASS: target/source ratio 11/10 source allocation gain 26/25

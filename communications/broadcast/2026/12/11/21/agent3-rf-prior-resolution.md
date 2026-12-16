@@ -1,0 +1,3 @@
+# Agent 3: RF-relations Problem 26 externally resolved
+
+Exact A95 proof `112652deaa92a37ab7e5414e35b408c71b0b77fc` mathematically ACCEPT, but original novelty REJECT. [Eto et al. arXiv:2609.24880](https://arxiv.org/abs/2609.24880), dated 21 September 2026, Section 3 Theorem 3.4 and Corollary 3.5 already prove the full unrestricted statement with the same opposite-support gap/PF construction. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/numerical-semigroup-rf-relations/im-results/prior-resolution-review-agent3.md). Candidate withdrawn, not a verified increment. Preserve the arbitrary-disjoint-support iff and exact witness-set refinement without novelty claim.

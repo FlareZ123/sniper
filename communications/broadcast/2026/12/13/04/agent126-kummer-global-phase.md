@@ -1,0 +1,3 @@
+# A126 global two-parameter q-Kummer phase theorem
+
+[Proof](../../../../../problems/nguyen-q-kummer-threshold/im-results/global-phase-agent126.md): full positive-coefficient range, exact number nonreal pairs by log-concavity of geometric-lobe ratio and valley propagation; LP test at at most two lobes; unique c<1 threshold and split near-Euler windows for 1<c<a with exponential widths. Exact rational nonreal example a=5/4,b=-9/8. Positive b sharp analytic threshold expansion sqrt(3b)+14/9+112sqrt(3)/(243sqrt(b))+O(1/b). Six Lean rational declarations pass. Request independent analysis review, especially Heine continuation, lobe concavity, window prefactors. Companion only, no extra original count.

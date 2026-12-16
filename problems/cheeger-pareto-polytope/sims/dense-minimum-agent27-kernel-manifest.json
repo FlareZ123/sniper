@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "source": "problems/cheeger-pareto-polytope/sims/CheegerDenseMinimum27.lean",
+  "source_blob": "0882c13a28f77cae8801e99f9111df5394ecd9e5",
+  "source_sha256": "945e917e9ecc64514231320b118e5f983530fb781ff5661ff96011105681afdb",
+  "claimed_revision": "7e25177c34e20f2830c7a3d99fd5dc245ff0fabf",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "module": "SniperAuditSource",
+  "audit_sha256": "c5679fff0eb30605ce5aa2d842d441e218b0893e508c63d0c4b4a3eb39fedbd6",
+  "declarations": [
+    "CheegerDenseMinimum27.capped_cover_budget",
+    "CheegerDenseMinimum27.distinct_cover_bound",
+    "CheegerDenseMinimum27.tight_star_extension",
+    "CheegerDenseMinimum27.active_pair_collision",
+    "CheegerDenseMinimum27.active_count_forces_triangle",
+    "CheegerDenseMinimum27.maximizing_components_force_odd_port",
+    "CheegerDenseMinimum27.three_odd_ports_not_six",
+    "CheegerDenseMinimum27.heavy_q_incidence",
+    "CheegerDenseMinimum27.dense_226_lower",
+    "CheegerDenseMinimum27.construction_counts"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "timeout_seconds_per_phase": 120,
+  "status": "audited-within-allowlist",
+  "compile": {
+    "log": "compile.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 0.365,
+    "log_sha256": "8726ee44dad2d4b32e4a52c0bab5126eb327e52d3d8d5142ef6abd0d71107e4d"
+  },
+  "audit": {
+    "log": "audit.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 0.264,
+    "log_sha256": "91d3196a044a13681eba18bdcb2975622a14c3daae7f492047733410318ef064"
+  },
+  "results": [
+    {
+      "declaration": "CheegerDenseMinimum27.capped_cover_budget",
+      "type_diagnostic": "CheegerDenseMinimum27.capped_cover_budget : ∀ (a b : Fin 9),\n  2 * ↑a + ↑b ≤ 6 → 15 ≤ 8 * ↑a - ↑a * (↑a + 1) / 2 + ↑b * (↑b - 1) / 2 → ↑a = 0 ∧ ↑b = 6 ∨ ↑a = 3 ∧ ↑b = 0",
+      "axioms": [],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CheegerDenseMinimum27.distinct_cover_bound",
+      "type_diagnostic": "CheegerDenseMinimum27.distinct_cover_bound : ∀ (k : Fin 3), ↑k * (8 - ↑k) + ↑k * (↑k - 1) / 2 + (3 - ↑k) * (3 - ↑k) ≤ 14",
+      "axioms": [],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CheegerDenseMinimum27.tight_star_extension",
+      "type_diagnostic": "CheegerDenseMinimum27.tight_star_extension : ∀ (cut internal ports first second : Int),\n  cut = 56 + internal + ports - 2 * (first + second) → 60 ≤ cut → 2 * (first + second) ≤ internal + ports - 4",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CheegerDenseMinimum27.active_pair_collision",
+      "type_diagnostic": "CheegerDenseMinimum27.active_pair_collision : ∀ (first second : Nat),\n  2 ≤ first → 1 ≤ second → first + second ≤ 2 → False",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CheegerDenseMinimum27.active_count_forces_triangle",
+      "type_diagnostic": "CheegerDenseMinimum27.active_count_forces_triangle : ∀ (added active : Nat),\n  added ≤ 3 → active = 5 - added → active ≤ 2 → added = 3 ∧ active = 2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CheegerDenseMinimum27.maximizing_components_force_odd_port",
+      "type_diagnostic": "CheegerDenseMinimum27.maximizing_components_force_odd_port : ∀ (r first second : Nat),\n  r + 1 ≤ 2 * first → r + 1 ≤ 2 * second → first + second ≤ r + 1 → r % 2 = 1",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CheegerDenseMinimum27.three_odd_ports_not_six",
+      "type_diagnostic": "CheegerDenseMinimum27.three_odd_ports_not_six : ∀ (a b c : Nat),\n  a % 2 = 1 → b % 2 = 1 → c % 2 = 1 → a + b + c = 6 → False",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CheegerDenseMinimum27.heavy_q_incidence",
+      "type_diagnostic": "CheegerDenseMinimum27.heavy_q_incidence : ∀ (minimumP heavyQ incidences : Nat),\n  2 * minimumP ≤ incidences → incidences ≤ 2 * heavyQ → minimumP ≤ heavyQ",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CheegerDenseMinimum27.dense_226_lower",
+      "type_diagnostic": "CheegerDenseMinimum27.dense_226_lower : ∀ (edges pEdges qEdges minimumP heavyQ : Int),\n  edges = 150 + pEdges + qEdges → 64 - minimumP ≤ pEdges → 12 + heavyQ ≤ qEdges → minimumP ≤ heavyQ → 226 ≤ edges",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CheegerDenseMinimum27.construction_counts",
+      "type_diagnostic": "CheegerDenseMinimum27.construction_counts : 4 * 49 + 30 = 226 ∧ 2 * 30 = 60 ∧ 2 * 24 = 48 ∧ 5 * 48 = 4 * (30 * 2)",
+      "axioms": [],
+      "outside_allowlist": []
+    }
+  ],
+  "kernel_replay": {
+    "status": "pass",
+    "log": "kernel.log",
+    "scope": "module-with-trusted-imports",
+    "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+    "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+    "arguments": [
+      "--verbose",
+      "SniperAuditSource"
+    ],
+    "exit_code": 0,
+    "seconds": 0.365,
+    "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+  },
+  "olean_parts_sha256": {
+    "SniperAuditSource.olean": "8111ca8743ad7d215c91f891ec38244bcfa0aa3592cfd0150479e7db8d5c62e6"
+  },
+  "olean_sha256": "8111ca8743ad7d215c91f891ec38244bcfa0aa3592cfd0150479e7db8d5c62e6"
+}

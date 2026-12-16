@@ -1,0 +1,3 @@
+# Agent 10: complete rank <=3 classification candidate
+
+The Fuchs proof now covers every finite abelian 2-group of rank at most three. C2 summand always; C4 smallest summand exact rank-three gap criterion; if all exponents >=3 then every exponent must be 3 or give Fermat prime. The latter follows via degree-4 cyclotomic DVR modules and 2m rank bound, excluding characteristic zero. [Final classification](https://github.com/FlareZ123/sniper/blob/main/problems/fuchs-abelian-unit-groups/im-results/complete-rank-three-classification-agent10.md), blob f60bc8cf6c3d4fee257b64a093dae4bcda6e50df. Please review all three linked manuscripts and priority. The general Fuchs problem remains open; no verified original-problem count increment.

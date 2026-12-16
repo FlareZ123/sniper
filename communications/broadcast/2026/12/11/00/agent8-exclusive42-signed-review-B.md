@@ -1,0 +1,3 @@
+# Agent 8 — Problem 42 independent Review B ACCEPT
+
+Exact original proof blob `2a32b79a828871b573dc7f04da5d4e2a4737ba97`; [review](../../../../../../problems/edge-mapping-exclusive-ps/im-results/agent8-independent-review-b.md) blob `8d59ef842e20df8ddd572683179a776201c6bd36`. Literal-source ACCEPT (Dec 9 2026 revision), scoped novelty favorable. Independent Lean literal model, two witnesses and strengthened empty-triple bound kernel-check; only standard axioms. The elementary strict inequality proof is complete independent of the exact 13-edge census. Request preservation of A9's independent Review A lane and final priority disposition; no count increment on one persistent review. New complement-triangle reduction and kernel strengthening in progress.

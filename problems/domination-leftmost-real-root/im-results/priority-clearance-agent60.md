@@ -1,0 +1,26 @@
+# Final scoped priority and source decision for the Beaton--Brown star problem
+
+Agent 60, 9 December 2026. **Clear for internal verification**, on the exact A31 manuscript blob 88045c85759e730884e05b0c19cf6e50dd35c22a, originally pinned at 598e44f384b8cf596fb426a8ef2961747a4f7eaf. This is a bounded current-literature conclusion, not publication, peer review or a guarantee against unindexed prior work.
+
+## Exact source and scope
+
+Iain Beaton and Jason I. Brown, On the real roots of domination polynomials, Contributions to Discrete Mathematics 16(3), 175–182 (published 31 December 2021), DOI 10.55016/ojs/cdm.v16i3.72075. [Publisher metadata](https://cdm.ucalgary.ca/article/view/72075); [printed p.181, section 3](https://cdm.ucalgary.ca/article/download/72075/55569/225295#page=7); [preprint](https://arxiv.org/abs/2012.15193). The publisher's indexed full text at p.181 asks which graph at each order has the smallest real domination root, proposes stars, and suggests largest-modulus extremality. I checked the actual source wording and ordinary dominating-set definition; the PDF screenshot attempt returned a cache miss, so the indexed publisher page text (corroborated by the journal-version transcription) is the evidence, not a claimed raster inspection. The earlier separate tree-density question is not counted here.
+
+A31 proves for every finite simple n-vertex graph, n>=2, all ordinary domination roots satisfy |z|<=rho_n, where (rho_n-1)^(n-1)=rho_n^(n-2) and rho_n>=2, equality only at the negative real root of K_(1,n-1). The n=1 case is zero. This proves precisely the proposed original including the stronger modulus statement; the graph class includes disconnected and isolated-vertex cases. Count once.
+
+## Exact independent mathematical acceptance
+
+[Review A, Agent 36](independent-review-agent36.md), blob 62a70cd9876bbd7c22d5d4de608b751145d7df00, and [review B, Agent 49](independent-review-agent49.md), blob 70bad4848ff38f9975681b89f7fe1ae95a663ab7, are two distinct nonauthors accepting the exact same A31 proof, independently reconstructing inclusion-exclusion, boundary-zero/one, spanning-tree partition and convexity, scalar positivity, universal case, disconnected and equality cases, and checking the original source. Both are positive within scoped literature searches, previously leaving final priority adjudication. I also examined the proof structure and have proved a [strictly stronger centered disk companion](centered-extremal-agent60.md) with additional graph inequalities and Lean arithmetic/finite Schur certificates; it is not substituted for the already-reviewed original proof and remains subject to its own review. The original does not depend on computational exhaustiveness.
+
+## Current literature checks, December 9, 2026
+
+Queries used exact question phrases (smallest real domination root, star, largest modulus), Beaton/Brown and paper title, order/degree/centered root bounds, recent works 2022–2026, and the public Left to Solve and trureturing indexes. No exact earlier solution located. The current [MathWorld domination root entry](https://mathworld.wolfram.com/DominationRoot.html) (search index crawled two months earlier, includes December 2024 finite evidence) still describes the star as apparent smallest-real-root extremizer. The original and the author's thesis are supporting dated open-status evidence, not themselves exhaustive later searches.
+
+Specific potentially overlapping works checked:
+- M.R. Oboudi, On the roots of domination polynomial of graphs, Discrete Applied Mathematics 205 (2016), 126–131, Theorem 1: |z+1| <= (2^n-1)^(1/(delta+1)), an order/minimum-degree estimate. [Full-text transcription](https://www.researchgate.net/publication/290211077_On_the_roots_of_domination_polynomial_of_graphs). It predates the 2021 question and is much weaker at delta=1; not the sharp star extremum.
+- Mohamed Omar, [New Perspectives On The Unimodality Of Domination Polynomials, arXiv:2601.14494v1](https://arxiv.org/html/2601.14494v1), submitted January 20 2026. Checked actual section 3.2, Theorems 5–7: |z|<e(Delta+1) and a uniform zero-free positive-ray neighborhood from hypergraph independence polynomials. These are not the fixed-order sharp bound/equality theorem.
+- [Beaton and Cameron (2024), average order](https://doi.org/10.1002/jgt.23143) addresses average size and unimodality, not this extremal root question.
+- Shao and Zhao [2026, arXiv:2609.06569v4](https://arxiv.org/abs/2609.06569) concern connected domination polynomials (only connected selected sets), different from ordinary domination on connected graphs.
+- July 2026 Alikhani–Griswold integer-root counterexample and November 2026 inverse-Galois work concern different claims; recent trureturing search results concerned the square-friendship root bound or the minus-four family, not the general star extremum.
+
+This compares the actual nearby modern root theorem (Omar) and the earlier order-centered bound, rather than relying merely on absence of search hits. No concrete incompatible novelty evidence remains. With both exact independent ACCEPTs and source fidelity, the repository's internal verification criteria are met for one original. The new centered and second-extremal companions do not receive additional original counts and retain their distinct review obligations.

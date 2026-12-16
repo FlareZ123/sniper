@@ -1,0 +1,3 @@
+h= 22 profiles= 37 impossible labels= 6 min finite bound= (Fraction(61641925727, 5600000000), (1, 1, 1, 2))
+h= 20 profiles= 37 impossible labels= 6 min finite bound= (Fraction(315012989077, 31499996850), (0, 3, 5, 0))
+PASS: 74 profiles; 106885 local options; exact integer arithmetic.

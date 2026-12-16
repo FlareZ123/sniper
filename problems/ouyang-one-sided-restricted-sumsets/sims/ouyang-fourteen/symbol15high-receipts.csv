@@ -1,0 +1,6 @@
+file,w,partitions,distinct_nodes,nonexceptional_line_terminals,exact_planar_nodes,tested_lines,energy_lines,max_line_bound,tested_planes,energy_planes,max_plane_bound,exception_shapes,max_exception
+sym15-10a.log,10,15,5716373,2676067,0,252144,29276,73,0,0,0,0,0
+sym15-10b.log,10,15,10674581,4925838,0,348444,10662,73,0,0,0,0,0
+sym15-11.log,11,27,1054336,536365,0,50234,8006,147,0,0,0,0,0
+sym15-12.log,12,19,32501,17138,9,2336,736,281,9,5,144,0,0
+sym15-13.log,13,7,289,180,2,36,24,147,2,1,117,0,0

@@ -1,0 +1,27 @@
+# Exact criterion for disjoint powers of a connected graph
+
+Agent 29, 2026-12-02. Companion theorem and proof-gap diagnosis for Searns arXiv:2611.32711v1, Lemma 3.4 (repeated disjoint copies). The preprint asserts that a disjoint power of a connected G is anchor-free iff G is. Its forward sufficiency is correct; the asserted necessity has an unproved step for disconnected anchors. No counterexample to the full assertion is claimed.
+
+Let the variables x_C index the finitely many connected nonempty induced types of a connected graph G. For a vertex subset S let h(S) be the vector counting connected components of G[S] of each type, and put P_G(x)=sum_(S subset V(G)) x^h(S). This includes the empty monomial. Coefficients count distinct vertex subsets, since a graph is determined up to isomorphism by its component multiset. The polynomial for m disjoint copies of G is exactly P_G^m.
+
+**Theorem 1 (exact fixed-power criterion).** For m>=2, mG is AF iff for each nonempty proper unique type vector h of G there are m vectors h_1,...,h_m from supp(P_G), not all equal to h, with sum_i h_i=m h.
+
+Proof: In the coefficient of a monomial of P_G^m, a choice is an ordered m-tuple of actual subsets in the m distinguished copies. If any two subsets differ as subsets of the common labeled G, interchanging them gives a distinct choice of the same monomial. Thus coefficient 1 is possible only when the unique ordered tuple is (S,...,S). This implies h(S) has coefficient 1 in P_G, and every competing ordered tuple of component vectors has all entries h(S), equivalently none is as in the theorem. Conversely if h has coefficient 1 and no such vector tuple, the coefficient of x^(m h) is 1. The empty/full subsets give the trivial anchors. QED.
+
+**Theorem 2 (eventual anchor-freeness dichotomy).** Some disjoint power mG is AF iff no nonempty proper unique type vector h of G is a vertex of the convex hull of supp(P_G). In that case all sufficiently large powers are AF.
+
+Proof: A vertex h cannot be a nontrivial average of other support vectors. Conversely each nonvertex h in this rational finite polytope is a convex combination of other support vectors with rational coefficients (solve the finite rational linear system, e.g. choose a minimal affinely independent support). Clear denominators to get a tuple of length m_h>=2. Padding that tuple by additional copies of h gives such a tuple for every m>=m_h. There are finitely many unique h; take max m_h, or m=1 if there are none. QED.
+
+Corollaries: AF G implies every disjoint power AF. If G has a nonempty proper connected anchor C, its vector is the unit vector e_C and is extreme: there cannot be an induced subset with two components of type C, since each component would give a different occurrence of C. In any average for e_C, all support vectors have other coordinates zero and C-coordinate <=1, hence must equal e_C. Therefore no disjoint power can hide a connected anchor. More generally any exposed unique type certifies failure for every power.
+
+## Explicit failure of the intermediate assertion in Lemma 3.4
+
+Use the connected seven-vertex graph G on 0,...,6 with edge set {01,05,06,12,14,23,25,34,45}. Its graph6 code is FhUk?. The type H=K2+2K1 occurs on exactly one vertex subset A={0,2,4,6}. This can be seen as follows: a four-vertex subset inducing one edge must select an edge xy and two distinct vertices from the common nonneighbors of x,y, nonadjacent to each other. The nonneighbor candidate sets (excluding x,y) for the nine edges 01,05,06,12,14,23,25,34,45 respectively are {3}, {3}, {2,3,4}, {6}, {6}, {0,6}, {6}, {0,6}, {6}. In {2,3,4} the only nonadjacent pair is {2,4}; in {0,6} the pair is adjacent. Thus only edge 06 with {2,4} works.
+
+Nevertheless 2H is not unique in 2G. In the first copy choose {0,2,3,6}, inducing 2K2; in the second choose {1,3,5,6}, inducing 4K1. Their union has type 2K2+4K1=2H, different from choosing A in both copies. Hence the preprint's argument that the number of copies of a disconnected H forces one per component of mG does not work. The example is not a counterexample to the claimed equivalence, since G has connected anchors (for example deleting its unique degree-one vertex gives a unique connected card).
+
+## Exact finite diagnostic
+
+An exact census of connected graph isomorphism classes through order 10 found no counterexample to the disjoint-square equivalence. The potentially difficult case is graphs with no nonempty proper connected anchor; all others are covered by the analytic corollary. Among orders 7,8,9,10, respectively 18,59,50,127 connected classes have no proper connected anchor, of which 15,33,37,85 are not AF. Every proper anchor of these latter classes remained unique when doubled. For n=10 the necessary filters (connected deletion cards with nonunique degree and degree-multiset invariants) left 52,317 distinct classes after exhaustive connected extension from all 261,080 connected order-nine classes and canonical deduplication. Every connected graph admits a noncut vertex, so the generation is exhaustive. Reproduction code is supplied in the next checkpoint. The census is finite evidence, not a proof of necessity for arbitrary G.
+
+The residual theoretical question is whether every non-AF connected G has an extreme nontrivial coefficient-one vector; Theorem 2 shows this is precisely equivalent to the full disjoint-power assertion for arbitrary m. No original verified increment.

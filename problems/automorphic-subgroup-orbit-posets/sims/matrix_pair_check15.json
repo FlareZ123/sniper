@@ -1,0 +1,18 @@
+{
+  "kernel_engine_exhaustive_checks": 120,
+  "scalar_pair_hom_comparisons": 722,
+  "matrix_pair_hom_comparisons": 82,
+  "structured_large_endomorphism_spaces": 16,
+  "intertwiner_dimension_histogram": {
+    "1": 83,
+    "0": 710,
+    "2": 15,
+    "4": 4,
+    "9": 4,
+    "3": 4
+  },
+  "all_exact_modular_projection_checks": "PASS",
+  "all_capacity_and_p5_containment_checks": "PASS",
+  "seed": 15122026,
+  "seconds": 21.701
+}

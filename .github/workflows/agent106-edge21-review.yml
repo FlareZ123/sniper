@@ -1,0 +1,180 @@
+name: Agent106 independent 20-edge frontier replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  boxes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {n: 14, r: 6}
+          - {n: 14, r: 7}
+          - {n: 14, r: 8}
+          - {n: 15, r: 6}
+          - {n: 15, r: 7}
+          - {n: 15, r: 8}
+          - {n: 15, r: 9}
+          - {n: 16, r: 6}
+          - {n: 16, r: 7}
+          - {n: 16, r: 8}
+          - {n: 16, r: 9}
+          - {n: 16, r: 10}
+          - {n: 17, r: 6}
+          - {n: 17, r: 7}
+          - {n: 17, r: 8}
+          - {n: 17, r: 9}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a51e077c5c7ea1ded337a2bd73b64966f3542c81
+          persist-credentials: false
+          sparse-checkout: problems/minimum-nonstable-graph
+      - name: Replay exact pinned certificate and boxes
+        env:
+          N: ${{ matrix.n }}
+          R: ${{ matrix.r }}
+        run: |
+          set -euxo pipefail
+          cd problems/minimum-nonstable-graph
+          test "$(git hash-object sims/edge20-box-agent66.cpp)" = 494c80d7328b824c2456b94c3bd726cf3fb8c8f1
+          test "$(git hash-object sims/edge20-dual-replay-agent66.py)" = c56ce5d3638c1e20a972a333ebd13700d0584e1b
+          test "$(git hash-object im-results/edge20-dual-certs-agent66.a.b64)" = 217b94257564d2c81f76722f39ec2b6f79608447
+          test "$(git hash-object im-results/edge20-dual-certs-agent66.b.b64)" = a7329d0e09fb67256d8409664c2f5385b4c3f8d2
+          g++ -O3 -std=c++17 -Wall -Wextra sims/edge20-box-agent66.cpp -lgmpxx -lgmp -o /tmp/box
+          python3 sims/edge20-dual-replay-agent66.py im-results/edge20-dual-certs-agent66.a.b64 im-results/edge20-dual-certs-agent66.b.b64 /tmp/cuts | tee /tmp/dual.log
+          grep -Fx 'EXACT CERTIFICATES VALIDATED 284' /tmp/dual.log
+          : > /tmp/boxes.log
+          cutfile="/tmp/cuts/$N-$R.cuts"
+          if [ "$N-$R" = "16-10" ]; then
+            for e in $(seq 0 10); do
+              /tmp/box "$N" "$R" "$cutfile" 0 "$e" | tee -a /tmp/boxes.log
+            done
+            test "$(grep -c 'bad=0 complete=1' /tmp/boxes.log)" = 11
+          else
+            if [ -f "$cutfile" ]; then
+              /tmp/box "$N" "$R" "$cutfile" 0 | tee /tmp/boxes.log
+            else
+              /tmp/box "$N" "$R" | tee /tmp/boxes.log
+            fi
+            test "$(grep -c 'bad=0 complete=1' /tmp/boxes.log)" = 1
+          fi
+          cat /tmp/boxes.log >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: box-${{ matrix.n }}-${{ matrix.r }}
+          path: |
+            /tmp/dual.log
+            /tmp/boxes.log
+          if-no-files-found: warn
+  matrices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {r: 10, e: 0}
+          - {r: 10, e: 1}
+          - {r: 10, e: 2}
+          - {r: 10, e: 3}
+          - {r: 10, e: 4}
+          - {r: 10, e: 5}
+          - {r: 10, e: 6}
+          - {r: 10, e: 7}
+          - {r: 10, e: 8}
+          - {r: 10, e: 9}
+          - {r: 10, e: 10}
+          - {r: 11, e: 0}
+          - {r: 11, e: 1}
+          - {r: 11, e: 2}
+          - {r: 11, e: 3}
+          - {r: 11, e: 4}
+          - {r: 11, e: 5}
+          - {r: 11, e: 6}
+          - {r: 11, e: 7}
+          - {r: 11, e: 8}
+          - {r: 11, e: 9}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a51e077c5c7ea1ded337a2bd73b64966f3542c81
+          persist-credentials: false
+          sparse-checkout: problems/minimum-nonstable-graph
+      - name: Exact full partition replay
+        env:
+          R: ${{ matrix.r }}
+          E: ${{ matrix.e }}
+        run: |
+          set -euxo pipefail
+          cd problems/minimum-nonstable-graph
+          test "$(git hash-object sims/edge20-matrix-agent66.cpp)" = 579fff729e2c16ee2d8c3b7bddfe9834ea6a0821
+          g++ -O3 -std=c++17 -Wall -Wextra sims/edge20-matrix-agent66.cpp -lgmpxx -lgmp -o /tmp/matrix
+          t=$((17-R))
+          lo=$(((20-E+t-1)/t))
+          : > /tmp/matrices.log
+          for D in $(seq "$lo" "$R"); do
+            /tmp/matrix 17 "$R" "$E" "$D" "$D" | tee -a /tmp/matrices.log
+          done
+          test "$(grep -c 'bad=0 complete=1' /tmp/matrices.log)" = "$((R-lo+1))"
+          cat /tmp/matrices.log >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: matrix-${{ matrix.r }}-${{ matrix.e }}
+          path: /tmp/matrices.log
+          if-no-files-found: warn
+  combine:
+    runs-on: ubuntu-latest
+    needs: [boxes, matrices]
+    if: always()
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: evidence
+      - name: Check coverage, completion and exact aggregate totals
+        run: |
+          set -euxo pipefail
+          python3 - <<'PY'
+          import pathlib,re
+          root=pathlib.Path("evidence")
+          boxrows=[]
+          for n in range(14,18):
+            for r in range(6,n-5):
+              if (n,r) in {(17,10),(17,11)}: continue
+              p=root/f"box-{n}-{r}"/"boxes.log"
+              rows=[x for x in p.read_text().splitlines() if x.startswith("n=")]
+              assert len(rows)==(11 if (n,r)==(16,10) else 1),(n,r,rows)
+              assert all(x.startswith(f"n={n} r={r} ") and "bad=0 complete=1" in x for x in rows)
+              boxrows+=rows
+          assert len(boxrows)==26
+          mrows=[]
+          for r in (10,11):
+            t=17-r
+            for e in range(21-r):
+              p=root/f"matrix-{r}-{e}"/"matrices.log"
+              rows=[x for x in p.read_text().splitlines() if x.startswith("n=")]
+              lo=(20-e+t-1)//t
+              assert len(rows)==r-lo+1
+              for D,x in zip(range(lo,r+1),rows):
+                assert x.startswith(f"n=17 r={r} e={e} D={D}:{D} ") and x.endswith("bad=0 complete=1"),x
+              mrows+=rows
+          assert len(mrows)==183
+          keys=["nodes","matrices","accepted","distinct"]
+          counts=[sum(int(re.search(rf"\b{k}=(\d+)",x)[1]) for x in mrows) for k in keys]
+          assert counts==[53059934,36666311,2626863439,20725891],counts
+          print("PASS 26 exact box runs; 183 exact matrix partitions",dict(zip(keys,counts)))
+          pathlib.Path("agent106-replay.txt").write_text("\n".join(boxrows+mrows)+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent106-exact-replay
+          path: agent106-replay.txt
+          if-no-files-found: error

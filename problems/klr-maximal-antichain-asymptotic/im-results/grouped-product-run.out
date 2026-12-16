@@ -1,0 +1,12 @@
+base 3 7 labels 28 tuples 42
+base 4 5 labels 10 tuples 20
+base 5 11 labels 66 tuples 110
+base 6 7 labels 21 tuples 42
+base 7 29 labels 464 tuples 812
+base 8 17 labels 136 tuples 272
+explicit 3 7 2 n 203 edges 7840 cliques 1764 all edges covered
+explicit 4 5 2 n 120 edges 3300 cliques 400 all edges covered
+explicit 6 7 2 n 336 edges 30429 cliques 1764 all edges covered
+finite coefficient violation 5 1009 20 n digits 61 (e-t)/n^2 0.21298738546671886 threshold 0.20833333333333334
+finite coefficient violation 6 101 8 n digits 17 (e-t)/n^2 0.27221867426374363 threshold 0.2222222222222222
+finite coefficient violation 7 101 8 n digits 17 (e-t)/n^2 0.30221350832364224 threshold 0.22916666666666666

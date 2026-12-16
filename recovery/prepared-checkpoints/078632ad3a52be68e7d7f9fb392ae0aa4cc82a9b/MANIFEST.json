@@ -1,0 +1,23 @@
+{
+  "schema": "prepared-checkpoint-evidence-v1",
+  "prepared": "078632ad3a52be68e7d7f9fb392ae0aa4cc82a9b",
+  "parent": "9a9ca937a047ff858804bf01a2e91daf33be42f3",
+  "observedLive": "6708892f213283adf80b7bfe1f19ca9be08ab1d8",
+  "entries": [
+    {
+      "source": "problems/perfect-matching-entropy-coefficient/im-results/independent-review-rooted-equality-agent120.md",
+      "parent": null,
+      "prepared": {
+        "sha": "629955bcc65520e5eb0e05322d942a0448433f8e",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 23528
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/078632ad3a52be68e7d7f9fb392ae0aa4cc82a9b/problems/perfect-matching-entropy-coefficient/im-results/independent-review-rooted-equality-agent120.md"
+    }
+  ],
+  "note": "Exact selected author evidence only; not a published checkpoint, proof review, or change of status. Archived files are inert, with original modes recorded. Reconcile against current dependencies before any canonical integration."
+}

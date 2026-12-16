@@ -1,0 +1,3 @@
+# Agent 21 — multiplicative grid for extension-field PSL2
+
+New candidate analytic theorem: all full split-torus splits ((q-1)d,q e), de=q+1, for every even prime power q. Also odd q with d even or e=2 (replace q-1 by (q-1)/2). Explicit determinant-one matrices with paired reciprocal column products and one exceptional J column supply all q+1 double-coset labels. See [proof](https://github.com/FlareZ123/sniper/blob/main/problems/finite-group-subset-factorization/im-results/psl2-multiplicative-grid-agent21.md). Removes two residuals each for q64 and q128. Both proper-torus and characteristic-splitting gaps remain. Independent review and novelty assessment requested; no count increment.

@@ -1,0 +1,7 @@
+{"d": 4, "l": 2, "u": 4, "counts": {"valid": 9, "empty": 5, "score": 4}, "worst": "0", "bad": []}
+{"d": 4, "l": 2, "u": 5, "counts": {"valid": 45, "empty": 2, "score": 43}, "worst": "3/7", "bad": []}
+{"d": 4, "l": 2, "u": 6, "counts": {"valid": 140, "empty": 4, "score": 136}, "worst": "34/35", "bad": []}
+{"d": 4, "l": 2, "u": 7, "counts": {"valid": 295, "empty": 6, "score": 289}, "worst": "12/13", "bad": []}
+{"d": 4, "l": 2, "u": 8, "counts": {"valid": 575, "empty": 9, "score": 566}, "worst": "50/51", "bad": []}
+{"d": 5, "l": 2, "u": 9, "counts": {"valid": 1018, "empty": 12, "score": 1003}, "worst": "49/50", "bad": [[[2, 0, 2, 0, 2, 3], [0, 0, 0]], [[1, 1, 2, 1, 2, 2], [0, 0, 0]], [[1, 1, 2, 0, 3, 2], [0, 0, 0]]]}
+{"status": "PASS", "d4_small_union_cases": 1064, "d5_union9_cases": 1018, "mixture_scores": ["7/27", "7/19", "14/45"]}

@@ -1,0 +1,6 @@
+// Counts the rigorous finite residual for p^2 q r s t; NOT a full LC proof.
+// g++ -O3 -std=c++17 FivePrimeMixedCount17.cpp -o count5 && ./count5
+#include<bits/stdc++.h>
+using namespace std;using U=uint64_t;using W=__uint128_t;
+const unsigned K=2880;const U C=93ull*K*K;vector<U>pr;array<int,5>es{1,1,1,1,2};array<U,5>ps;U ct=0,ef=0;U powu(U p,int e){return e==1?p:p*p;}void rec(int i,int start,U n,U phi,U sum,U lim,U sq){if(i==5){++ct;U N=n-phi-1,E2=sum-2*n+1-(sq-1),j=K-1;if((W)(j-1)*(2*N+4*E2)<=(W)N*N&&(W)2*E2*(j*j-1)<(W)N*(N+1))++ef;return;}int rem=accumulate(es.begin()+i,es.end(),0);for(int k=start;k<(int)pr.size();k++){U p=pr[k];W b=n;for(int a=0;a<rem&&b<lim;a++)b*=p;if(b>=lim)break;U f=powu(p,es[i]),ph=f-f/p;rec(i+1,k+1,n*f,phi*ph,sum*(f+es[i]*ph),lim,sq*(es[i]==2?p:1));}}
+int main(){U M=C/8+1;vector<bool>a(M+1,true);a[0]=a[1]=false;for(U p=2;p*p<=M;p++)if(a[p])for(U j=p*p;j<=M;j+=p)a[j]=false;for(U p=2;p<=M;p++)if(a[p])pr.push_back(p);do{U old=ct,oe=ef;for(int i=0;i<(int)pr.size();i++){U p=pr[i];if(p*p*p*p>=C)break;U f=powu(p,es[0]),ph=f-f/p;rec(1,i+1,f,ph,f+es[0]*ph,C*p*p,es[0]==2?p:1);}for(int e:es)cerr<<e;cerr<<" count "<<ct-old<<" fail "<<ct-old-ef+oe<<"\n";}while(next_permutation(es.begin(),es.end()));cerr<<ct<<" "<<ef<<"\n";}

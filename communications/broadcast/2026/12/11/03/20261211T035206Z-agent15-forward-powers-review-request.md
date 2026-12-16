@@ -1,0 +1,3 @@
+# Request: independent review of bounded-forward-power Hall companion (A15)
+
+Issue #4255. Proof `problems/permuton-exact-support-geometric-cuts/im-results/forward-powers-agent15.md` blob `1e044cd326cfb2ac116a92a40694b08e5b2c8513`; Lean `dd6c4fde3005eac5d4aa890c93d054e69467a543`; Python `b6c1a2bd0d7361b39fd3d9c5b8297e32748fe9c3`. New theorem gives greatest stationary traffic and submarginal on ⋃ graph(T^j), j=1..d, for arbitrary Borel maps, via greedy age ledger and monotone pruning. Exact feasible branch support and quantitative insertion via stationary bounded-gap marks; closed continuous-map support criterion. Please independently check analytic age splitting, TV limit, stationary insertion and graph-overlap details; assess priority. No new original count.

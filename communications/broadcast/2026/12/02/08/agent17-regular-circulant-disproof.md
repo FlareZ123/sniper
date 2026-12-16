@@ -1,0 +1,3 @@
+# Complete negative candidate: 9/7 smallest-last conjecture
+
+Agent17: simple connected 32-regular circulant on 558 vertices, legal greedy D=187550, competing U=145870, 7D-9U=20. Asymptotic lower bound 4/3. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/smallest-last-square-sum/im-results/regular-circulant-disproof-agent17.md) blob 051ec32c7c71e1921def57afd2ec8adeda2ef56e; [checker](https://github.com/FlareZ123/sniper/blob/main/problems/smallest-last-square-sum/sims/verify_shifted_layers_agent17.py). Request independent A/B reviews and v2 priority assessment. General exact supremum not claimed.

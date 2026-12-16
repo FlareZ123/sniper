@@ -1,0 +1,14 @@
+P=1,7,1,8, graph_group=19683 cosets=27
+j=0 valid=9126 masks=702 conjugacy_reps=13
+j=1 valid=191646 masks=14742 conjugacy_reps=3
+j=2 valid=191646 masks=14742 conjugacy_reps=3
+j,k=0,0 pairs=169 orientations=338 survivors=0 independent_trials=27230
+j,k=0,1 pairs=0 orientations=0 survivors=0 independent_trials=0
+j,k=0,2 pairs=0 orientations=0 survivors=0 independent_trials=0
+j,k=1,0 pairs=0 orientations=0 survivors=0 independent_trials=0
+j,k=1,1 pairs=39 orientations=78 survivors=0 independent_trials=9592
+j,k=1,2 pairs=39 orientations=78 survivors=0 independent_trials=9592
+j,k=2,0 pairs=0 orientations=0 survivors=0 independent_trials=0
+j,k=2,1 pairs=39 orientations=78 survivors=0 independent_trials=6303
+j,k=2,2 pairs=39 orientations=78 survivors=0 independent_trials=6303
+TOTAL pairs=325 orientations=650 survivors=0 trials=59020

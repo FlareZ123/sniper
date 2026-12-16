@@ -1,0 +1,63 @@
+# Generic trim-support obstruction and improved all-rank thresholds
+
+Agent 1, 2026-12-06, issue #4060. **Author-level analytic companion, independent mathematical review and scoped priority pending.** This improves the [previous cascade](rank-compression-cascade-agent1.md) without a new original count. The exact length-nine and length-ten triangular lower bounds and unrestricted Petrov conjecture remain open.
+
+## 1. Theorems
+
+Let H be finite-dimensional over any field F, f in H^(tensor n) have nonzero canonical exterior image, and W_k be the sum of all length-k consecutive window supports obtained by contraction on complementary slots; w_k=dim W_k. For k>=2 and n>=k+r, we prove w_k>=r+1 under the following improved length thresholds:
+
+- r=5: n>=11 (previously 12).
+- r=6: n>=19 (previously 26).
+- r>=7: n>=r(r-3) (previously (r-1)^2+1).
+
+The [rank-four theorem](consecutive-rank-four-cutoff-eight-agent1.md) gives n>=7 and the [rank-three result](rank-three-support-agent1.md) gives n>=k+3; these remain unchanged. Consequently for n>=28 take R=floor((3+sqrt(9+4n))/2), for 19<=n<=27 take R=6, and for 11<=n<=18 take R=5. The improved lower bound on D(f)=sum_k w_k is
+    D(f)>=(R+2)n-(R+1)(R+2)/2.
+For example at n=11,19,28 this gives 56,124,216 respectively, versus 51,112,196 from the preceding cascade. The strictly upper triangular upper bound n(n+1)/2 is unchanged. The same bound applies to associative A with A^(n+1)=0 failing s_n and to the largest member of any generating family of that variety, by the product-tensor reduction in the preceding cascade. This is a top-degree theorem, not the unrestricted standard-identity conjecture.
+
+## 2. Saturated overlap setup and earlier inequalities
+
+Extend scalars to an infinite algebraically closed field, preserving ranks and the nonzero exterior image. Replace H by the joint one-slot marginal of f; d=dim H>=n. If the preceding-rank obstruction holds for n-1 (it does at each threshold here), assuming w_k<=r forces w_k=r: each length-(n-1) end block admits a contraction with nonzero exterior image, hence its length-k window sum has dimension at least r. Both end-block sums thus equal W=W_k. All relative one-slot marginals of W equal H, by shifting these equal sums one slot as in Section 2 of the preceding cascade. For U=W_(k+1), both end-trim spans are W and both end-slot marginals are H. U lies in (H tensor W) intersect (W tensor H). Its first flattenings H*->W have rank <=r-1: otherwise a full suffix W would give last flattening rank d>r.
+
+For a p-dimensional P<=W, let L be the first marginal of U modulo P, E=H/L, pi:H->E, e=dim E, and T=(pi tensor id_W)(U)<=E tensor P, m=dim T. Its first marginal is E. Put V=H^(tensor(k-1)), C=span of last contractions of T in E tensor V, c=dim C<=r; C<=pi_first(W). Write D<=Hom(P,V) for the space of last contraction maps, t=dim D (last marginal dimension of P). The evaluation M:T tensor P*->E is onto, with kernel dimension pm-e. A basis of C chosen from actual individual contractions has first flattening ranks at most p; hence e<=pc and e<=pm. If every last trim of P has rank at most p-1, e<=(p-1)c. If some delta0 is injective on P, then m<=c. The previous cascade proved
+    c >= (e-(p-1)m)t.                         (1)
+For completeness, under M tensor id_V the image of T tensor D is C; a family of at most pm-e first-coordinate slices separates ker M, hence separates its tensor extension. Each slice of T tensor D belongs to D. Thus the kernel on T tensor D has dimension at most (pm-e)t, yielding (1). When pi_first(W) is injective, the last marginal of T is H: any last contraction annihilating T also annihilates U, since the trim of U belongs to W and has zero pi_first projection. In particular if c=r, the last marginal of T is H.
+
+The Atkinson–Lloyd semi-primitive range bound (de Seguins Pazzis, arXiv:1306.5722v2, Theorem 3.8 and semi-primitive definition; see previous manuscript) gives a line quotient lowering upper rank q by at least one whenever a reduced matrix space of maps L*->W/P has dim L>q(q+1)/2. Here the quotient space is reduced by the definitions and the full suffix-trim span W. If P has dimension p and quotient upper rank at most q=r-1-p, then dim L>=d-pr. These are precisely the stages of the preceding cascade. A zero upper rank with W/P nonzero is impossible.
+
+## 3. New generic-trim and equal-dimension lemmas
+
+**Generic right-marginal estimate.** Suppose every individual last contraction of T has first-flattening rank at most s. Let B be the aggregate right marginal of C (in V), b=dim B. Then
+    b <= s(c+1)-e.                            (2)
+Choose a basis C_i of C from individual contractions and let E_i be its first marginal, dim E_i<=s. Lift each C_i to E_i tensor V in the external direct sum of the E_i. Their sum with all nonzero coefficients has right marginal exactly B, since the first summands are disjoint. The addition map direct-sum E_i -> E is onto with kernel dimension <=sc-e. There exists an individual contraction (id tensor delta)u with all basis coefficients nonzero: each coordinate of this bilinear map T x D -> C is a nonzero polynomial by the definition of C, so their product is nonzero and the field is infinite. Its lift has right rank b; projection loses at most sc-e, whereas its rank is <=s. This gives (2). Let P' be the aggregate suffix marginal of T, a subspace of P. Since all trims of T have right support in B, P'<=B tensor H, so its last marginal (which equals that of T) has dimension <=p b. In particular if c=r, then
+    d <= p b.                                 (3)
+No generic rank assumption on the full T space is needed.
+
+**Equal-dimension trim lemma.** If delta0:P->V is injective and m=c, then delta0 identifies T with C. If T contains a tensor of full suffix rank p, its every trim has right marginal in delta0(P), hence delta(P)<=delta0(P) for every delta in D. Thus P<=delta0(P) tensor H and t<=p^2. When c=r this contradicts d>p^2. If T has no full-rank tensor, every individual trim has rank <=p-1, so (2) applies with s=p-1 even if delta0 is injective.
+
+**Repeated-support lemma.** In the equal-dimension trim situation, assume pi_first(W)=C and let S<=T be the inverse image of pi_first(P) under delta0. Let Q be its aggregate suffix marginal in P. For every delta in D, delta(Q)<=delta0(P) since every trim of S belongs to C. If Q=P, then delta0(P) is the aggregate right marginal of pi_first(P). Let J be the last marginal of P, dim J=t. Inductively, if P lies in H^(tensor(k-j)) tensor J^(tensor j), 1<=j<=k-1, the right marginal of pi_first(P) has its last j factors in J. It equals delta0(P), and every delta(P) is contained in it, so P has its last j+1 factors in J. Thus P<=J^(tensor k). Its projected first marginal has dimension at most t. On the other hand the image of S tensor P* under M has dimension at least p dim S-(pm-e). Therefore the case Q=P is impossible whenever
+    p dim S-(pm-e)>t.                         (4)
+In particular if dim S>pm-e, some u in S has full rank p: otherwise a basis u_i of S and nonzero alpha_i with M(u_i tensor alpha_i)=0 would give dim S independent kernel tensors. This suffices for Q=P. The same proof works when Q is smaller, provided delta(Q)<=delta0(Q) and pi_first(Q) has right marginal delta0(Q); then Q<=J^(tensor k).
+
+## 4. Rank five, d>=11
+
+By the preceding rank-four theorem and Section 2 assume W has dimension five. The initial upper rank four yields a line quotient P (d>10). If dim L<=6, then e>=5; e<=c<=5 forces e=c=5. Some trim is injective on the line, m=e=5, and (1) gives t<=1. Since c=5 gives injectivity on W, d<=t, contradiction. Otherwise compress to p=2, quotient upper rank <=2.
+
+If dim L<=3 then e>=8; since e>c, a trim delta0 is injective, hence e<=2m and m<=c<=5. If m=5, c=5, (1) gives t<=1, contradiction. If m=4 then e=8, c=4 or 5 and t<=1. Injective projection on W is impossible as before, so c=4 and pi_first(W)=C has kernel dimension one. In Section 3, dim S>=p-1=1 and pm-e=0, hence Q=P and (4) holds (2>t). Contradiction.
+
+Otherwise compress to p=3, quotient upper rank <=1, output dimension two. The standard rank-one dichotomy (sum of two rank-one maps with independent covectors and images has rank two) and full joint image force L to be a line. Thus e=d-1>=10. If no trim is injective, then e<=2c<=10, so e=10,c=5. From (2) b<=2, and (3) gives d<=6, impossible. With an injective trim, 4<=m<=c<=5. If m=c=5 and T has a full-rank tensor, the equal-dimension lemma gives d<=9; otherwise all trims have rank<=2 and (2)–(3) give d<=6. If m=4, (1) gives t<=2 and pm-e<=2; injectivity on W is again impossible. Hence c=4, m=c, pi_first(W)=C with kernel dimension one. Here dim S>=2.
+
+If Q=P, then (4) holds because 3 dim S-(12-e)>=4>t. If Q is proper, M annihilates S tensor Q^perp, of dimension at least 2. Since ker M has dimension <=2, necessarily dim S=2, dim Q=2, e=10 and ker M=S tensor Q^perp. Here Q^perp is a line in P*. For the trim map on T tensor D its kernel is exactly S tensor [D intersect (Q^perp tensor V)], by choosing a complement of S in T. The latter intersection has dimension <=t-1 because delta0 is injective and does not kill Q. Hence c>=4t-2(t-1)=2t+2, forcing t=1. The evaluation S tensor Q*->E is injective (extend Q* using a complement of Q, and use the exact kernel), so every nonzero u in S has full suffix rank two on Q. Moreover all trims of S belong to delta0(S)? Not necessarily, so we justify containment directly: for any delta and u in S nonzero, its trim lies in C=delta0(T), say delta0(u') for u' in T. The first marginal of u lies in E_S=M(S tensor P*), a 4-dimensional subspace. By injectivity of M on the complementary summand (T/S) tensor P*, and the exact kernel S tensor Q^perp, any u' whose first marginal lies in E_S must belong to S. Thus delta0(u') has right marginal in delta0(Q). As u has full rank two on Q, delta(Q)<=delta0(Q). Since dim Q=2 and pi_first(W) has kernel one, some q0 in Q has nonzero first projection; it equals delta0(u0) for nonzero u0 in S, and has right marginal delta0(Q). Therefore pi_first(Q) has that aggregate right marginal. Apply the smaller-Q repeated-support lemma: Q<=J^(tensor k) with dim J=1, impossible for dim Q=2. This excludes every branch.
+
+## 5. Ranks six and higher
+
+Let r=6 and d>=19, or r>=7 and d>=r(r-3). The preceding rank theorem at length n-1 holds by induction, including rank five above. In the cascade for 0<=p<=r-4, q=r-1-p>=3,
+    pr+q(q+1)/2 <= (r-4)r+6 < d.
+Indeed the first inequality follows by subtracting and factoring twice the difference as (q-3)(2r-q-4). Hence reach p=r-3, upper rank <=2. If dim L<=3, then e>=d-3>(r-3)(r-1)=p(r-1)>(p-1)r. This forces an injective trim and m=c=r, and (1) gives t<=r<d, contradicting injection on W. Otherwise reach p=r-2, upper rank <=1 and output dimension two; the rank-one dichotomy gives dim L=1 and e=d-1.
+
+Write s=p-1=r-3. In both regimes e>s(r-1). If no trim injects, e<=sc forces c=r. Equation (2) gives b<=s+sr-e<=p (for r=6 the sharper b<=3 holds), and (3) yields d<=p^2<d. If a trim injects, e<=pm, m<=c<=r and e>p(r-2) force m=r-1 or r. For m=c=r, the equal-dimension lemma gives either d<=p^2 or all trim ranks <=s, and again (2)–(3) contradict d>p^2. For m=r-1, (1) gives t<p: r=6 uses e>=18 and e-3m>=3, t<=2; r>=7 uses e-(r-3)(r-1)>=r-4 and (r-4)(r-2)>r. If pi_first(W) is injective this contradicts d<=t. Otherwise c=m=r-1, its kernel has dimension one, and pi_first(W)=C. Now dim S>=p-1=r-3 while pm-e<=2 at r=6 and <=3 at r>=7, so dim S>pm-e. Hence Q=P and (4) holds, since p dim S-(pm-e)>=p+(p-1)(dim S-1)>t (also directly pm-e<dim S). This exhausts the cascade and proves the theorem.
+
+The final profile sum follows exactly as in the previous cascade: w_1>=n, w_n=1, and w_k>=min(R+1,n-k+1) for 2<=k<n, using the improved monotone thresholds and the earlier low-rank theorems. Summing yields the formula in Section 1.
+
+## 6. Verification scope and next obligations
+
+[Lean arithmetic core](../sims/RankTrimAgent1.lean), exact locally checked blob 81ed8fbecc8face2d0b7a71217a39d0e486a4210: Lean 4.36.0-rc2 with Std, nine kernel-checked declarations, only standard axioms (propext, Classical.choice, Quot.sound). Tensor geometry, the rank-space input and variety reduction remain analytic; this is not end-to-end formalization. Novelty is an author-level improvement over the repository's earlier theorem; independent review and external priority are requested. For n=9,10, rank four semi-primitive borderline and the line-compression low-margin cases require additional structural arguments; do not infer triangular bounds from this result alone.

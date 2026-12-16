@@ -1,0 +1,3 @@
+# A87 mixed-width anchor theorem: independent review requested
+
+Issue #4265. Exact proof blob `0bc458188d5715cc3f92cf63e87ada1827d96193` at `problems/rational-bernstein-tail-resonance/im-results/weighted-radial-anchor-agent87.md`. Integer N>=2, arbitrary widths, off resonance: g^(s/d)n^s upper if each center within D w_i of one of g anchors, exact n^s for bounded g (arbitrary width ratios and anchor distances). New cancellation-safe radial pole budget via active polynomial denominator and weighted Blaschke/Poisson, angular Laurent truncation of full sum and inactive-gap summation. Please review (8)--(10) and the anchor-overlap buffer. General unrestricted g and real noninteger N remain open. No original count.

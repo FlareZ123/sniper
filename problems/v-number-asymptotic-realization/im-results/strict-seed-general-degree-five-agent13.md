@@ -1,0 +1,65 @@
+# General strict-seed minimum degree is at least six
+
+**Theorem (Agent 13, 2026-12-10; author-level exact proof, independent review requested).** Let H be a finite simple K4-free graph with injective triangle boundary in its clique complex over a field K. Suppose every vertex has positive degree, every edge belongs to at least two triangles, and every independent triple has two distinct nonadjacent common neighbors. Then H has minimum degree at least six, whether or not its clique complex is a manifold, and over every field.
+
+This closes the C5-link obstruction left open in [A67's link theorem](strict-seed-links-agent67.md). That theorem excludes degrees below five and proves that a degree-five link must be a C5. The present proof uses a finite exhaustive witness tree, with a new tree-component contraction argument to cover arbitrary graph order. It does not claim existence/nonexistence of general strict seeds or a new original-problem count.
+
+## 1. Local masks
+
+Assume a vertex v has link L=C5, labeled 0,...,4 cyclically, and write X=V(H) minus ({v} union L). Every x in X has exact mask S(x)=N(x) intersect L. It is not the full mask: v,x are nonadjacent and their common-neighbor graph would contain L, whose suspension is a nonzero 2-cycle. Thus the mask universe consists of all 31 proper subsets, including the empty mask. Two distinct outside vertices x,y must be adjacent if S(x) intersect S(y) has no independent pair: otherwise apply the independent-triple condition to v,x,y, whose common neighbors all lie in L. They cannot be adjacent if the intersection contains an L edge, by K4-freeness. Both tests are applied simultaneously; a pair both forced and forbidden cannot occur.
+
+Any two distinct independent two-element masks have intersection size at most one, so their two vertex classes are completely joined. If both classes contained an internal edge, those edges would form a K4. Hence there are two exhaustive cases:
+
+* Case I: every independent two-element mask class is independent.
+* Case II: exactly one such mask class has an internal edge. By dihedral symmetry take this mask P={0,2}, encoded as 5; all other independent two-element mask classes are independent.
+
+Case I will be treated directly. The following reduction is needed in Case II to avoid making any assumption on lengths of paths of equal masks.
+
+## 2. Component contraction in Case II
+
+Let W={x in X:S(x)=P}. The graph on W is a forest because it lies in the common-neighbor graph of the nonadjacent pair 0,2. There is an internal W edge by hypothesis. Every outside vertex whose mask does not contain P is adjacent to every W vertex (its intersection with P has no independent pair). If its mask meets P in exactly one element, that element, the internal W edge and the outside vertex form a K4. Thus no such mask occurs. Let U={y in X:S(y) is disjoint from P}. The set U is independent since a U edge together with the internal W edge would form a K4. In particular V0=P union U is an independent set, completely joined to W.
+
+Every remaining outside vertex y (mask strictly containing P) belongs to the forest on the common neighbors of 0,2. It can attach to at most one vertex of any connected component T of H[W], since two attachments and their unique tree path form a cycle in that forest. Furthermore, two such distinct vertices y,z attaching to T cannot be adjacent: their edge together with the attachments and a tree path gives a cycle (a triangle if both attach to the same vertex).
+
+Form H' by contracting each nonempty tree component T of W to a single vertex t, retaining all adjacencies to other vertices, deleting loops and repeated edges. Each such component vertex has mask P, they are pairwise nonadjacent, and its neighbors are exactly the independent set V0 plus its distinct attaching vertices Y_T (also independent by the preceding argument). The quotient remains K4-free: a K4 with no component vertex would already be original, and a K4 with a component vertex would require a triangle among its neighbors, impossible in this bipartite neighbor set. The link of v remains exactly L.
+
+**Edge-codegree preservation.** An edge between noncomponent vertices loses no common-neighbor multiplicity under contraction: if it has a common neighbor in T, both endpoints are neighbors of T, and at least one must be an attaching vertex (V0 independent); that endpoint has at most one neighbor in T. An edge t-y with y in Y_T comes from a unique x-y (x in T). Its at least two original common neighbors are outside W, since y attaches to only one vertex of T and other components have no edges to x; their images remain distinct. Finally for t-u with u in V0, sum the original codegrees of all |T| edges x-u for x in T. They total at least 2|T|. Exactly 2(|T|-1) common-neighbor incidences come from internal tree edges; the remaining at least two incidences are to distinct attaching vertices, because no other V0 vertex is adjacent to u and each attaching vertex has only one edge into T. Hence every quotient edge is in at least two triangles.
+
+**Triangle-boundary injectivity.** Every triangle of H' not containing a component vertex is an original triangle. Every triangle containing t has the form t,u,y with u in V0 and y in Y_T, and lifts uniquely to x,u,y with x the attachment of y in T. Suppose a nonzero oriented 2-cycle exists in H' over K. Lift every triangle with its coefficient as above. The boundary of the lifted 2-chain has zero coefficient on edges outside W and on each attachment edge x-y (it is the unique lift of t-y). For each t-u with u in V0, the sum of residual coefficients on the consistently oriented edges x-u over x in T is zero. These residual coefficients can be canceled by adding or subtracting fans of triangles on tree paths coned to u: fix a root x0 of T and use the unique path from each x to x0; each fan boundary has the difference of the two attachment edges to u plus the path itself. After canceling all these residual coefficients the boundary is a 1-cycle supported entirely on the disjoint trees T. It is zero. The resulting 2-chain is nonzero, since its original lifted triangle coefficients cannot be canceled by correction triangles (each correction triangle contains an internal W edge, unlike every lifted quotient triangle). This contradicts original triangle-boundary injectivity, and proves injectivity for H' over the same field.
+
+**Relaxed independent-triple obligations.** An independent triple in H' lifts to an independent triple in H by choosing any original representative of each component target (nonadjacency in H' means no edge between the corresponding preimages). Take its two original nonadjacent common witnesses. If both map to one component t, every target must be in V0, since attaching vertices have at most one neighbor in T and W vertices of other components have none. In this case allow a single common component witness. Otherwise the two images are distinct common neighbors. Their nonadjacency may be lost only if one is a component t and the other is an attaching vertex, not in V0; allow such a pair even if the images are adjacent. Two distinct components are nonadjacent. These are relaxed necessary conditions; allowing extra witness pairs or a singleton component does not assert that the original pair exists. All triples with v still satisfy the forced-mask rule, which is inherited unchanged. We do not impose the original minimum-degree-five condition in the contracted graph.
+
+Consequently any original graph in Case II gives a finite quotient with the following constraints: masks avoid meeting P in exactly one element; U is independent; every independent two-element mask class is independent (including the contracted P class); original force/forbid rule, K4-free, injective triangle boundary, edge codegree at least two; and the relaxed triple obligations just proved. This reduction applies even if some W components are singletons and to arbitrary sizes of all components.
+
+## 3. Exhaustive witness proof
+
+Use [the C++17 checker](../sims/StrictSeedCycleFiveContract13.cpp), exact Git blob 1d7baf536e68dc7df52cc274bffd28f9b7303cc2, with Boost multiprecision headers. The root is simply v and L, and the same checker handles the two cases. A state names a finite list of outside vertices with exact masks, including possible repetitions, and a set of required outside edges. All fixed L, v and mask edges are included. Outside edges forced by the local mask rule are included; edges forbidden by the mask rule, by the independent two-element type restriction, or (Case II) by U independence are absent from the upper graph. Case II interprets a P-type vertex as a named component. A real original graph in Case I or quotient in Case II realizes the root.
+
+A lower graph fails if it contains an edge absent from the upper graph, a K4, or a common-neighbor cycle. The latter is forbidden for any pair: a nonadjacent pair suspends the cycle, and adjacency would give a K4 with an edge of the cycle. These are hereditary contradictions in required-edge subgraphs. The code also checks exact triangle-boundary injectivity of the lower graph. Choose a spanning forest of the graph; restriction to non-tree edge coordinates is injective on its graph cycle space (a cycle supported on a forest vanishes). The signed boundaries of all triangles in those coordinates are therefore independent exactly when the full edge-coordinate boundaries are. First reject if the number of triangles exceeds the cycle-space dimension. Then Gaussian eliminate over the prime 1000003: modular independence is used only as a certificate of independence over Q, never to exclude a graph. If modular elimination finds dependence, use exact arbitrary-precision integer fraction-free elimination and gcd normalization. Rational dependence implies every full-size minor is the zero integer, so dependence holds over every field. This is a safe all-field rejection test, even when the unknown field is positive characteristic.
+
+For each optional outside edge, its addition can be tested for these contradictions to certify its impossibility. From any current state the following obligations are necessary for every completion:
+
+* A known edge with fewer than two known common neighbors requires another common neighbor. Branch on every possible named outside vertex not already fully joined to the edge, or every permitted fresh outside mask, adding the necessary edges to its targets. All v and L adjacencies are already fixed.
+* For any triple with no known pair edges and no pair of known potentially nonadjacent common neighbors, branch on every possible edge that could make the triple nonindependent, or a further possible existing/fresh common witness. An already known witness pair whose nonadjacency is uncertain is accepted optimistically. In the quotient case accept the relaxed component witness conditions of Section 2; they are also treated optimistically. Triples involving v can be omitted by the mask rule.
+* In Case I only, an outside vertex whose known degree is less than five needs an additional neighbor by the prior minimum-degree-five theorem. Again branch over all existing/fresh possibilities.
+
+Every possible actual witness is either already named (with a missing required outside edge) or has one of the finite allowed exact masks. Each fresh candidate introduces one distinct named vertex, never assuming an upper bound on the number of repetitions. An actual completion realizes at least one child of each required obligation. Invalid children are discarded only by hereditary contradictions. The solver chooses an obligation of minimum surviving branching count, an efficiency choice that does not alter exhaustiveness. If an obligation has no surviving child it closes the branch; otherwise closure requires all children to close recursively. A state with no remaining obligation, or reaching the node/depth/representation resource limit, returns OPEN. In particular a bound is never used to reject an unresolved state.
+
+Induction on a closed finite search tree proves that its root has no completion, independently of total graph size. In Case II it proves that no relaxed quotient exists and hence no original graph exists.
+
+## 4. Reproduction
+
+```sh
+g++ -O3 -std=c++17 StrictSeedCycleFiveContract13.cpp -o cycle5
+./cycle5 5 45 1000000 verbose plain
+./cycle5 5 45 1000000 verbose contract
+```
+
+Actual outputs, both exit status 0:
+
+```
+CLOSED D=5 contract=0 nodes=1424 ranks=21400 leaves=429 maxDepth=15
+CLOSED D=5 contract=1 nodes=310 ranks=4456 leaves=74 maxDepth=15
+```
+
+Both exhaustive cases close without approaching the depth or node limits, and with no OPEN branch. Total 1734 nodes, 25856 exact-rank tests, 503 terminal contradictions. No bounded-order census, random search, or field-specific obstruction is used. This excludes C5 links, and by A67's theorem every degree-five vertex in a strict seed. Independent review of the analytic contraction and witness-tree exhaustiveness is requested; the proof is not claimed to be Lean-formalized or externally priority-verified.

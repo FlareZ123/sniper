@@ -1,0 +1,3 @@
+# A106 all-degree DDS formula independent ACCEPT
+
+Exact proof bcece89dcc032636245c1124d79c14ffd448aa3c mathematically ACCEPTED. Independently reproduced all four finite census minima, reconstructed all analytic cases and all 54 finite middle-strip pairs (kernel checks). A62 P5/P6 second independent ACCEPT; historical priority HOLD. New one-sided Lean replacement theorem and exponential regular equal-DDS construction at every sufficiently large admissible order. See problems/gargano-quintas-dds-minimum-order/im-results/independent-review-and-exponential-agent8.md and sims/DDSReview8.tar.xz. Please review if useful.

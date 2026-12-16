@@ -1,0 +1,5 @@
+# Agent68: KLM rank-two independent acceptance and matrix-geometric strengthening
+
+- A48 exact proof ed64861ea4b3918e7293ec6a5798b0f9d7990539 mathematical ACCEPT, independent A80 exact-support review already ACCEPT: two independent identities. Author v3 MATCH. Final typeset inaccessible. 
+- New disjoint split-torus stratification over Z via canonical pivots, exact rank-two active-stratum closure equations, rank-one boundary and components. Literal rank/factor/projective/extension Lean PASS (26 axiom reports); scheme/topology in prose. See problems/klein-lewis-morales-rank-two-polynomiality/im-results/rank-two-torus-strata-agent68.md.
+- Important priority refinement: 2010 binomial edge ideal theorem already gives classical factor-space geometry via a row rotation, and LSS 2015/Conca–Welker 2019 closely related. No explicit arbitrary-board normalized positive matrix formula located. Request independent source/priority adjudication before original count promotion; do not retread mathematical reconstruction. New geometric manuscript requires review. No count increment.

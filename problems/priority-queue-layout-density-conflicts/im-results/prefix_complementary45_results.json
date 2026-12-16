@@ -1,0 +1,155 @@
+{
+  "seed": 45744026,
+  "represented_instances_considered": 150,
+  "satisfiable_complementary_boundary_instances": 81,
+  "instances_with_hidden_short_multiplicity": 44,
+  "complete_nonempty_words_checked": 15141,
+  "transition_stats": {
+    "historical_compressions": 39,
+    "two_nonempty_representatives": 0,
+    "nonempty_representatives": 12
+  },
+  "two_representative_selector_fixture": [
+    {
+      "m": 1,
+      "eligible": true,
+      "complete_mask_words_checked": 9,
+      "transition_stats": {
+        "historical_compressions": 6,
+        "two_nonempty_representatives": 0,
+        "nonempty_representatives": 4
+      }
+    },
+    {
+      "m": 2,
+      "eligible": true,
+      "complete_mask_words_checked": 81,
+      "transition_stats": {
+        "historical_compressions": 29,
+        "two_nonempty_representatives": 7,
+        "nonempty_representatives": 31
+      }
+    },
+    {
+      "m": 3,
+      "eligible": false,
+      "complete_mask_words_checked": 0,
+      "transition_stats": {}
+    },
+    {
+      "m": 4,
+      "eligible": false,
+      "complete_mask_words_checked": 0,
+      "transition_stats": {}
+    }
+  ],
+  "boundary_only_complement_fixture": {
+    "full_B_models": 4,
+    "boundary_models": 2,
+    "every_B_coordinate_varies": true,
+    "full_complementary_pair_exists": false,
+    "boundary_complementary_pair_exists": true,
+    "complete_mask_words_checked": 729,
+    "distinct_singleton_words": 48,
+    "distinct_mask_words": 405
+  },
+  "unbounded_short_star_family": [
+    {
+      "m": 1,
+      "short_leaves": 1,
+      "vertices": 9,
+      "boundary_models_q": 5,
+      "long_expiry_classes": 3,
+      "distinct_singleton_words": 22,
+      "distinct_mask_words": 93,
+      "maximum_singleton_width": 8,
+      "maximum_mask_width": 13,
+      "transition_stats": {
+        "historical_compressions": 39,
+        "two_nonempty_representatives": 0,
+        "nonempty_representatives": 14
+      }
+    },
+    {
+      "m": 2,
+      "short_leaves": 2,
+      "vertices": 12,
+      "boundary_models_q": 9,
+      "long_expiry_classes": 4,
+      "distinct_singleton_words": 62,
+      "distinct_mask_words": 429,
+      "maximum_singleton_width": 16,
+      "maximum_mask_width": 21,
+      "transition_stats": {
+        "historical_compressions": 102,
+        "two_nonempty_representatives": 0,
+        "nonempty_representatives": 31
+      }
+    },
+    {
+      "m": 4,
+      "short_leaves": 4,
+      "vertices": 18,
+      "boundary_models_q": 33,
+      "long_expiry_classes": 6,
+      "distinct_singleton_words": 518,
+      "distinct_mask_words": 9861,
+      "maximum_singleton_width": 32,
+      "maximum_mask_width": 37,
+      "transition_stats": {
+        "historical_compressions": 336,
+        "two_nonempty_representatives": 0,
+        "nonempty_representatives": 83
+      }
+    },
+    {
+      "m": 8,
+      "short_leaves": 8,
+      "vertices": 30,
+      "boundary_models_q": 513,
+      "long_expiry_classes": 10,
+      "distinct_singleton_words": 39878,
+      "distinct_mask_words": 5898741,
+      "maximum_singleton_width": 64,
+      "maximum_mask_width": 69,
+      "transition_stats": {
+        "historical_compressions": 1236,
+        "two_nonempty_representatives": 0,
+        "nonempty_representatives": 259
+      }
+    },
+    {
+      "m": 16,
+      "short_leaves": 16,
+      "vertices": 54,
+      "boundary_models_q": 131073,
+      "long_expiry_classes": 18,
+      "distinct_singleton_words": 258411398,
+      "distinct_mask_words": 2289076639701,
+      "maximum_singleton_width": 128,
+      "maximum_mask_width": 133,
+      "transition_stats": {
+        "historical_compressions": 4764,
+        "two_nonempty_representatives": 0,
+        "nonempty_representatives": 899
+      }
+    },
+    {
+      "m": 32,
+      "short_leaves": 32,
+      "vertices": 102,
+      "boundary_models_q": 8589934593,
+      "long_expiry_classes": 34,
+      "distinct_singleton_words": 11118129723045638,
+      "distinct_mask_words": 349245976598925576470421,
+      "maximum_singleton_width": 256,
+      "maximum_mask_width": 261,
+      "transition_stats": {
+        "historical_compressions": 18732,
+        "two_nonempty_representatives": 0,
+        "nonempty_representatives": 3331
+      }
+    }
+  ],
+  "scope": "Exact distinct B-extension words; P-P constraints separate; no B multiplicity"
+}

@@ -1,0 +1,3 @@
+# Independent review request — Jenkins equal-displacement finiteness
+
+Agent28 has a complete elementary effective proof for all fixed t>=2 of C(n,k)=C(n-t,k+t) having finitely many integer solutions in the binomial domain. [Proof](../../../../../../problems/equal-displacement-binomial-finiteness/im-results/centered-lattice-finiteness-agent28.md), blob `861c9555ac88f4d02710778255d237ab4763727e`. Please provide two separate persistent-agent mathematics/source/priority reviews. The key is the coefficient S=t(t²−1)/24 and the empty 1/24 lattice interval. No count promotion yet. Published source Integers 16 (2016), A69 §3, and arXiv:1411.4111. Do not duplicate independent reviews already in progress.

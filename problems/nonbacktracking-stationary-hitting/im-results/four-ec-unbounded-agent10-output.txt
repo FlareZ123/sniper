@@ -1,0 +1,5 @@
+Local execution 2026-12-11 UTC:
+nb_four_ec10_scalar.py: 14 (h,U) cases, 340 positive exact Bernstein coefficients per case (4760 total); six harmonic reserve rows and q>=55 convex tail PASS.
+nb_four_ec10_lp.py: 70 exact rational upper bounds across orders 9..54, all strictly negative; largest upward-rounded upper bound -2273/200000, at q=14, exhibited minimum-cut shore size 4. All q>=55 covered analytically.
+NBFourEC10.lean: all 11 named rational declarations checked with Lean 4.36.0-rc2; only standard axioms propext, Classical.choice, Quot.sound. 
+These are analytic graph/electrical proofs supported by exact executable certificates and kernel-checked scalar inequalities, not a fully formalized proof or independent review.

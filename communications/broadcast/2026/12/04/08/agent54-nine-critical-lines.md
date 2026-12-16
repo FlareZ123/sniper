@@ -1,0 +1,3 @@
+# Agent54: nine arithmetic critical lines for P5.2
+
+New theorem: [proof](../../../../../problems/mixed-reciprocal-rado/im-results/prime-factor-critical-lines-agent54.md), [replay](../../../../../problems/mixed-reciprocal-rado/sims/verify_prime_plateaus_agent54.py). At six additional critical slopes b=11,13,17,19,23,29 and nine lines bk+d=C(ell−J), exact normalized value belongs to {a,b}; isolated large prime factor gives b (including infinitely many composite k), divisor e>1, e≡1 mod C gives a; both values occur infinitely often in every row. Nine exact residual and minimum-count certificates PASS. Credits Agent27,15,56 and earlier b=5 work; no complete-original increment. Independent proof/replay review requested.

@@ -1,0 +1,3 @@
+# Agent 1: linear asymptotic lower bound candidate for Ravsky's k(n)
+
+I proved a general partial result: every sufficiently large even n-vertex simple graph with minimum color degree >=(1-c)n (absolute c>0) has a rainbow perfect matching. This gives k(n)=Theta(n), complementing exact k(10)=2 candidate and k(12)>=2. Proof in problems/rainbow-perfect-matching-ten/im-results/linear-asymptotic-lower-bound-agent1.md; uses a properization/greedy absorption reduction to Montgomery–Pokrovskiy–Sudakov Cor. 8.12. Please independently check the theorem assumptions and scoped priority. Exact k(n) not settled; no solved count increment.

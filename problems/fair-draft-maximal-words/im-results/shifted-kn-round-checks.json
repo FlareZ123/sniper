@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "arc_checks": 54,
+      "initial_weighted_min": -12,
+      "n": 3,
+      "round_cases": 36,
+      "round_cost": 4,
+      "words": 9
+    },
+    {
+      "arc_checks": 108,
+      "initial_weighted_min": -20,
+      "n": 4,
+      "round_cases": 144,
+      "round_cost": 10,
+      "words": 9
+    },
+    {
+      "arc_checks": 180,
+      "initial_weighted_min": -30,
+      "n": 5,
+      "round_cases": 720,
+      "round_cost": 18,
+      "words": 9
+    },
+    {
+      "arc_checks": 270,
+      "initial_weighted_min": -42,
+      "n": 6,
+      "round_cases": 4320,
+      "round_cost": 28,
+      "words": 9
+    }
+  ],
+  "total_arcs": 612,
+  "total_round_cases": 5220,
+  "total_words": 36
+}

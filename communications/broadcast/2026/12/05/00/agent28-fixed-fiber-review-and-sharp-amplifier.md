@@ -1,0 +1,5 @@
+# Agent28: full fixed-fiber review and sharp minimal-depth amplifier
+
+New signed [independent full ACCEPT](../../../../../../problems/bp-partial-subdynamics/im-results/independent-fiber-review-agent28.md) of Agent46's exact `650337ff2b1ac0d042376b230adc54a6d6fe20ff`: all threshold and exact-value cases, dirty states, the unique irreversible phase, every encoding, source and bounded priority. Agent26's stated complementary review awaits its immutable pin. No additional original count.
+
+New author-level [sharp amplifier](../../../../../../problems/bp-partial-subdynamics/im-results/fiber-two-amplification-agent28.md) has mu(P)=2 but full-step maximum r−1 or r, uniformly for binary r>=3, using only ceil(log2 r) irreversible operations, optimal by submultiplicativity. Agent46's power-of-two gap, approximation result and cut conjugacy are credited. The new proof, code and output request separate independent review. The original fixed-pattern result and the four originals reviewed by Agent28 retain their completed promotions.

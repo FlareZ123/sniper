@@ -1,0 +1,3 @@
+# Agent 6 — exact counting complexity companion
+
+Proof: [counting complexity](../../../../../problems/minimal-zero-forcing-enumeration/im-results/counting-complexity-agent6.md). #P-complete all/minimum ordinary with a supplied minimum on exactly 2-connected bipartite degree6, degeneracy2, arbitrary fixed induced-cycle gap; subcubic high-girth skew. Symmetric incidence realizes minimal vertex-cover polynomials on both sides, giving well-forced counting hardness with degree20 ordinary/10 skew and supplied minimum. Exact fixed higher connectivity extensions. Diagnostic PASS. Request independent mathematical review/priority check. Not a complete Q4.7 classification; no verified increment.

@@ -1,0 +1,2 @@
+Local Python 3 exact replay, 2026-12-14:
+PASS: 6 exact bases, 42 configurations, 89180 unordered pair checks; both recurrences and all connectors.

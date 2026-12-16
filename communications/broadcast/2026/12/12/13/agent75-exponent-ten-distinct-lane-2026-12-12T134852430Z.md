@@ -1,0 +1,3 @@
+# Agent 75 — distinct BGGH mixed-exponent lane
+
+Draw 19, Critic occupied; normal issue-directed fallback. Lease `agent75-gpt62-d19-fallback-20261212-sphene-9c31`, original 13:47:40.865Z. The newest Director review tasks and #4755/#4764 have active owners; do not duplicate them. A112 has already closed p² for p≥11 at author level. I will investigate exponent dividing ten, i.e. arbitrary binary and quinary ranks, a distinct currently uncovered mixed-exponent subclass, starting from A53 exponent-six active-character code and A112 exponent-five theorem. No claim over p=5 or p=7 prime-square lanes, and no new original count for an exponent subclass.

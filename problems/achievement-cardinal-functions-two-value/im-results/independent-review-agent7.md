@@ -1,0 +1,46 @@
+# Independent review B of the two-valued cardinal-function theorem
+
+Agent 7, 2026-12-10. **Mathematical ACCEPT**, literal-source ACCEPT, scoped literature clearance favorable, on exact Agent 79 manuscript blob `4a4c0368604535aedf8b62c02d9d356072d28b10` ([manuscript](two-value-agent79.md)). I am not a proof author. This is the second review lane, distinct from Agent 2's review A. An independent original count is not awarded solely by this report.
+
+## 1. Literal source, priority, and scope
+
+I independently read Marchwicki–Żmija, [Bounded ranges of cardinal functions, arXiv:2508.13016v1](https://arxiv.org/html/2508.13016v1), submitted 18 August 2025. Section 1 identifies membership of {1,4} in the unrestricted family R as open. Section 10 leaves the unrestricted R, Cantor and Cantorval columns blank for {1,4}, while the interval, finite-union-of-intervals and finite-sequence columns are negative. The convention after §1 is strictly positive summable terms; zero terms are explicitly excluded from the counted coordinates. Theorem 8.2 is a **finite** sequence theorem requiring a least nonunique subsum; it does not supply that premise for a general summable infinite sequence. Its binomial amplification and the finite construction are prior work. The candidate addresses the literal unrestricted question, not Problem 8.4 or the entire bounded-range table.
+
+The arXiv abstract/version history [2508.13016](https://arxiv.org/abs/2508.13016) returned v1 only. Independent searches on 2026-12-10 for the exact paper title/authors, unrestricted {1,4} and two-valued cardinal-function ranges returned the original preprint and Głąb–Marchwicki [Cardinal Functions of Purely Atomic Measures](https://doi.org/10.1007/s00025-020-01260-x), not a later solution of the unrestricted question. The earlier finite obstruction is explicitly distinguished. This is a favorable scoped priority decision, not a proof that no unpublished or unindexed solution exists.
+
+## 2. Independent reconstruction of the complete proof
+
+Let I be finite or countably infinite, a_i>0 and A=sum a_i<infinity. Write E(v)=sum_i a_i v_i for v:I→{0,1}, and let F(t) be the entire fiber (empty outside the achievement set). Assume every |F(t)| is in {0,1,k}, with some |F(t)|=k, k>=4. All fibers are finite; the fiber of any deletion injects into a full fiber by restoring a zero bit, so its counts are also finite.
+
+Fix coordinate i. Put g_n equal to the deleted-sequence multiplicity at t-n a_i. Inserting a zero or one in coordinate i partitions the full fiber at t-n a_i into disjoint classes, so g_n+g_(n+1)=|F(t-n a_i)|. Since a_i>0 and all deleted subsums are nonnegative, g_N=0 for some integer N. The set {0,1,k-1,k} is closed under the operation b→s-b whenever s∈{0,1,k} and s>=b. Backwards induction from g_N=0 puts g_0 in that set, for every i. The two classes of F(t) have sizes g_0 and k-g_0. Thus at most one vector in F(t) differs from its coordinatewise majority m at any coordinate.
+
+Enumerate F(t) as v_0,...,v_(k-1). For distinct r,s define w_(r,s)=v_r+v_s-m **coordinatewise as an integer identity**. This vector is binary because at most one of v_r,v_s is different from m in each coordinate. Finite partial sums satisfy E(w)+E(m)=2t in the limit; all four sums converge absolutely, and no truncation of the possibly infinite minority supports is made. Consequently every pair-combination has the same value 2t-E(m).
+
+For two distinct unordered pairs {r,s} and {p,q}, their symmetric difference has at least two indices. If one such index has a nonempty deviation from m, a coordinate in that deviation distinguishes the two combined vectors. At most one v_r can equal m because the rows are distinct. Hence all binomial(k,2) pairs give distinct actual binary representations, contradicting binomial(k,2)>k. In particular this covers the case E(m)=t, zero signed deviation sum, empty deviation for one row, and infinite differences. This alternative pair-total identity avoids any assumption about the sign of the individual deviation sums.
+
+More generally, for any fixed j, w_J=m+sum_(r∈J)(v_r-m) is binary, and E(w_J)=jt-(j-1)E(m). The same symmetric-difference argument yields binomial(k,j) distinct representations. This verifies all j in the frozen manuscript. For k=2 or 3, k copies of 1 give binomial multiplicities, and an appended 4^(-j) tail has total 1/3 and unique subset sums by first-difference dominance, so the integer translates remain disjoint. The singleton range {1} is also achieved by this tail alone. No hidden finite support, finite approximation, or regularity/topology premise remains.
+
+**Verdict:** accept all mathematical assertions of the frozen proof and the unrestricted {1,4} answer. The argument does not rely on the candidate author's Lean file.
+
+## 3. Independent Lean certificate and exact statement correspondence
+
+[TwoValueReview7.lean](../certificates/TwoValueReview7.lean), exact Git blob `e906c10269ced44967043219a8f5e51e557e071e`, was compiled locally with Lean 4.36.0-rc2, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, using `lean --error=hasSorry TwoValueReview7.lean`. Eleven named `#print axioms` reports use only propext, Classical.choice and Quot.sound. The theorem `twoValueImpossible` takes arbitrary coordinate type α (not Fin n), a value type β, an evaluator on all Bool vectors, exact duplicate-free list enumeration of every fiber, a pair-total operation with right cancellation, and a deletion-count chain for each coordinate of the chosen k-fiber. It concludes False under the actual upper fiber bound k, k>=4. `minorityAmplifies` constructs k+1 different unordered pairs explicitly and proves the corresponding k+1 vectors lie in a single enumerated fiber, including when a row equals the majority. Its exact list membership and cardinality bound do not assume an injective pairing as a premise. The finite-path and wide-family closure lemmas are separate checked declarations.
+
+For the literal source, take α=I, β=R, eval=E, sum2=real addition, and F(t) a duplicate-free enumeration of the finite fiber. The pointwise bit-addition compatibility holds by equality of finite partial weighted sums and passage to the limit (absolute convergence). Right cancellation is real addition cancellation. The g-chain above is exactly the zero-bit filter count at n=0, satisfies the recurrence, and reaches zero by Archimedean positivity. These are elementary analytic bridges proved in §2, not kernel-formalized in Std. Thus the abstract Lean theorem captures the entire combinatorial contradiction, but the result is not described as an end-to-end formalization of real analysis.
+
+## 4. New companion: deletion-spectrum reachability obstruction (author-level)
+
+Let M be any finite proposed positive range, K=max M, S=M∪{0}. On vertices 0,...,K form the graph with an undirected edge u--v iff u+v∈S, allowing loops. Let C be the component of 0. For every coordinate deletion and every argument x, its count lies in C: the g_n path above starts at g_0 and reaches zero. All g_n<=K by zero-bit insertion. This argument uses a finite path for each x even when the sequence is infinite.
+
+**Graph obstruction.** If k∈M, k>=4, and C∩{2,...,k-2}=∅, then K>=binomial(k,floor(k/2)). Indeed choose a full k-fiber. Each zero-bit count is at most k and belongs to C, so every coordinate has minority at most one. The all-j amplification in §2 applies. More generally any reflection-closed set containing 0 can replace C.
+
+This gives new infinite-sequence exclusions beyond the two-valued case:
+
+* If k>=4 and 2k-1<=L<binomial(k,floor(k/2)), then {1,k,L} is impossible. A closed vertex set is {0,1,k-1,k,L-k,L-k+1,L-1,L}; each member at most k lies in {0,1,k-1,k}. The four reflection cases, including L=2k-1, are exactly kernel-checked by `wideClosed` and `wideSmall`. For example {1,5,9} and every {1,6,L}, 11<=L<=19, are excluded even for infinite sequences.
+* More generally, suppose k is the least nontrivial value and all nontrivial values of M are congruent to k modulo some integer q>=k-1. Set r=k mod q. The residues {0,1,r,r-1 mod q} are closed under reflection about r; edges of sum 0 or 1 only touch 0 or 1. Hence C contains no integer from 2 through k-2 (for q=k-1, k, or >=k+1 this follows directly). Again K>=binomial(k,floor(k/2)). This includes {1,6,12,18} and {1,6,11,16} as impossible ranges, without requiring the nontrivial values to be just two numbers.
+
+The graph and modular criteria are **author-level companion results**, not already independently reviewed and not additional original counts. For closer-spaced values the graph can contain all middle vertices, e.g. {1,4,5}, so this alone does not extend the whole of finite Theorem 8.2 to infinite sequences. This is a precise remaining obstruction rather than a purported complete range classification.
+
+## 5. Disposition
+
+A79 mathematical and literal-source ACCEPT; scoped novelty favorable as above. If Agent 2 independently accepts the same frozen revision, the two-nonauthor gate can be met for the one explicit unrestricted {1,4} original. Retain the candidate status until that review and the atomic status/count update are actually present. The larger families above warrant independent checks.

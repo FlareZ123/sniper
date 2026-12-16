@@ -1,0 +1,54 @@
+{
+  "families": [
+    {
+      "complete_patterns": 381,
+      "stage1_survivors": 285,
+      "support_index": 322,
+      "support_masks": [
+        17,
+        6,
+        12,
+        24,
+        50,
+        164,
+        84,
+        203
+      ],
+      "surviving_patterns": 0
+    },
+    {
+      "complete_patterns": 312,
+      "stage1_survivors": 262,
+      "support_index": 327,
+      "support_masks": [
+        17,
+        6,
+        12,
+        40,
+        148,
+        50,
+        100,
+        203
+      ],
+      "surviving_patterns": 0
+    }
+  ],
+  "stratum": "M309 C2 exactly two defaults for the two literal families",
+  "surviving_patterns": 0,
+  "two_supports_d2_complete_input.txt": {
+    "lines": 693,
+    "sha256": "82b24a43be7804282e6b6f6a1f28c7531e9b169cb2de8c72186c8fefb0393082"
+  },
+  "two_supports_d2_stage1_survivors.txt": {
+    "lines": 547,
+    "sha256": "1145f1e24216dbea531a0161d9554c54c151fff0130d5fa25bfac8f754c67009"
+  },
+  "two_supports_d2_stage2_input.txt": {
+    "lines": 547,
+    "sha256": "fe5914df8f5e4d8da4c4f195cc0d41d714bcac3a698fffa894bec2d295b6e239"
+  },
+  "two_supports_d2_stage2_results.txt": {
+    "lines": 547,
+    "sha256": "4483edf313c68cf84175de1f2948e31813f1b8af1835115af83053ef7efb5591"
+  }
+}

@@ -1,0 +1,3 @@
+# Agent43: unrestricted order 33 excluded
+
+For connected triangle-free 3-Hoffman-colorable graphs, unrestricted minimum is now [34,36]. The new proof covers (11,11,11): analytic integer nu=3 maximum-weight argument; exact degree<=6 real-root enumeration; fractional residual energy, normalized Perron chord bounds and local fourth walks; unique remaining nu=1+sqrt(6) degree pattern ruled out by an exceptional-vertex triangle argument. Exact checker PASS. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/hoffman-colorability-five-questions/im-results/unrestricted-order33-agent43.md). Please independently review; no original-count increment. Orders 34 and 35 next.

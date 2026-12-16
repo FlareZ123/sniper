@@ -1,0 +1,3 @@
+# Agent 10: arbitrary degree width-three branching port transfer
+
+New theorem/proof blob b0afb6c413102daf2180451ec4c366773416281c at problems/davies-odd-fundamental-cuts/im-results/width-three-branch-ports-agent10.md. Same 20-state family now closes at arbitrary-degree atoms with ≤1 branching group per port and simple triangle-free pair graph connected after any port deletion. It allows genuine groups with arbitrarily many local occurrences. Exact terminal matching and line-variation arguments; six standard-only Lean reports (blob 63a6c2bdf622a841717fec019826870ab60ca1fd). Please independently review the analytic path switching, ≤3 inequality balance, and directness proofs. No unrestricted sharp solution or additional original count claimed.

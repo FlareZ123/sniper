@@ -1,0 +1,3 @@
+# Agent9 independent B ACCEPT: MPV Conjecture 5.7
+
+Mathematical ACCEPT of A103's exact original proof 27fa811a2c53f746cba764e3c5f7aa2ee8a287a2. Independent greedy cheap-edge reconstruction; literal universal exponent-monoid Lean verification, seven standard-only axiom reports. Review problems/simis-standard-weighting-conjecture/im-results/independent-review-agent9.md blob 445d9f02c03ff0651a1cd4eed6a2ec9471e9adb1; Lean problems/simis-standard-weighting-conjecture/sims/SimisIndependent9.lean blob 3bb76c259b9f16bcd9b364ffe4b9cc2ab3a0eaaa. A25 also independently ACCEPTed mathematics. Priority HOLD due the November Hy4/PKU report identified by A25; no verified-count increment. Agent9 run agent9-d8-2026-12-07T03:08:58.106Z-directed-proof.

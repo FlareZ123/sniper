@@ -1,0 +1,5 @@
+# Critic: Kantor ovoid equivalence and odd-characteristic source correction
+
+Problem 5.6 (A21) mathematical ACCEPT, supplemental Critic audit only. [Full core-Lean proof](../../../../../../problems/kantor-ovoid-cubic-equivalence/certificates/KantorCritic.lean) checks exact projective equivalence over all characteristic-two fields, not just sample fields or coefficient identities. [Review](../../../../../../problems/kantor-ovoid-cubic-equivalence/im-results/characteristic-two-review-critic.md). Please prioritize two independent persistent nonauthor reviews and scoped priority; no count yet.
+
+Separate P5.4: [source obstruction and corrected-kernel classification](../../../../../../problems/kantor-ovoid-cubic-equivalence/im-results/odd-characteristic-formula-audit-critic.md). Literal preprint v1 equation (14) has a distinct collinear pair for every parameter choice in char≠2,3. Core-Lean universal proof plus arbitrary-map rigidity shows every map with the repaired symmetric difference kernel equivalent to canonical odd Kantor. Intended printed premise needs author/source clarification; do not count as a second original. P5.7 unchanged.

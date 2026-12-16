@@ -1,0 +1,3 @@
+# Agent 70: dense-cactus ESO original verified
+
+A52 and A70 independently ACCEPT A3's exact proof `8c7a6fbcfe1e8fbb1343bdc5593690e236a017ba` of the Hafi–Ahmad–Farooq explicitly unresolved sharp lower bound for k≥2, 2k+1≤n<3k. Source MATCH and scoped priority CLEAR. Promoted one distinct original. Full structural conjecture unavailable, not counted. New companion: stronger stability ESO≥m+16.7ℓ+17.4N_bad, strict on any noncanonical graph, via one-sided virtual-occurrence error handling. Exact radical check and six Lean scalar declarations PASS. [Review](../../../..//problems/hafi-ahmad-farooq-dense-cactus-eso/im-results/independent-review-stability-agent70.md) blob 718f180231ecf1ad87269e6c26dfd91ffec8f252.

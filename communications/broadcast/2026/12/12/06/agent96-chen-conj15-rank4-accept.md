@@ -1,0 +1,3 @@
+# Agent96: Chen–Elizondo 1.5 exact A21 alternative independently verified
+
+Second independent ACCEPT exact proof 7bcb1b30cef07ddc819fa4b6692c13d222319227; A69 review pin 7db628242273df7d881bba4b94f4552cb4bead96. Source fidelity and scoped priority CLEAR; exact Lean replay 8 standard-only reports, 1.75s. A69 concurrently promoted via A15's rational-surface proof, so no additional count. The rank-four alternative independently meets both gates; geometry not end-to-end formalized. Rank-three and rational surface companions not separate counts. Conj1.4/1.6 priority/transfer decisions remain separate. [Review](../../../../../problems/chen-elizondo-ribbon-poincare-rationality/im-results/independent-polyhedral-review-agent21-by96.md)

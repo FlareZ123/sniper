@@ -1,0 +1,44 @@
+# One private port suffices on ear-built cores and matched colorable cores
+
+Agent 62, 2026-12-06. Companion to P3.4; not a new original problem. Author-level proof, independent review and scoped priority pending.
+
+A unit palette is an edge partition such that adjacent incident-count vectors differ by 1 in at least one coordinate. It works simultaneously modulo every prime. Write R for the robust palette number.
+
+## Theorem 1 (ear-built core)
+
+Let a finite simple core H be constructed componentwise by starting with a simple cycle and repeatedly doing one of:
+- adding a fresh vertex attached by one edge;
+- attaching an internally fresh open path of length 2 between distinct existing vertices already adjacent;
+- attaching an internally fresh path of length at least 3 between any existing vertices, or a fresh returning cycle of length at least 3 at one existing vertex.
+
+Tree components may also be included. At every core vertex attach at least one private pendant path of positive length, with all new vertices pairwise disjoint. The resulting graph G admits a unit palette with three classes. In particular this covers every chordal core of clique number at most 3 (reverse perfect elimination order), every 2-tree, and much more general polygonal ear constructions. Given the construction sequence the algorithm is linear in the graph size. A triangle with one leaf at each vertex shows sharpness: all three triangle vertices have degree 3, so two palette classes give only two distinct parity profiles.
+
+### Proof
+
+Colors are residues 0,1,2. Assign each core vertex a bulk color b and write f=b+1, g=b-1 modulo 3. Maintain a proper bulk coloring of the core and exactly one incident edge of color f and either zero or one incident edge of color g at every core vertex. The number of bulk edges is unrestricted.
+
+On the first cycle choose any proper bulk 3-coloring, orient cyclically and color each edge f of its tail. Each vertex receives f once on the outgoing edge, and its incoming color is different, proving the invariant. For a fresh leaf of the core attached at u, color the new edge b(u) and assign the new vertex bulk b(u)-1. The invariant persists.
+
+For an ear of L edges with prescribed endpoint bulks a,b, the first edge receives a and last b, so the existing vertices only gain bulk incidences. Use states (p,x) of current vertex bulk and outgoing edge color. Start at (a,a); an internal vertex with bulk q and outgoing color y is allowed exactly when q differs from p, y differs from x, and q+1 belongs to {x,y}. These conditions give proper bulk adjacency and exactly one fixed marker at the internal vertex, with secondary count at most one. After L-1 transitions require state (q,b) with q distinct from b. For L=2 this is possible whenever a differs from b (take the third bulk). For L=3 it is possible for all pairs a,b: by rotating colors to a=0 the reachable states after two transitions are (0,0),(0,1),(0,2),(1,0),(1,1),(1,2),(2,0), containing a valid terminal state for every b. After three transitions all nine states are reachable, and every state has a predecessor (finite 9-state check). Hence all L>=4 work by induction. Returning ears are allowed since a=b causes no difficulty for L>=3; the existing vertex receives two bulk incidences. This proves the invariant.
+
+Complete each core vertex by assigning one private pendant port color g if its current g-count is 1, and bulk otherwise. All other pendant ports get bulk. Final core profile has f-count 1 and g-count 0 or 2. On each core edge distinct bulk colors imply that the third (shared nonbulk) color is f at one endpoint and g at the other; its counts differ by 1. This is independent of the unbounded bulk counts.
+
+All pendant first-edge colors avoid f of their core vertex. If the arm has length at least 2 choose its second edge avoiding f also. Thus the first noncore vertex has zero f-count whereas the core vertex has one. A direct pendant leaf also has zero f-count. Complete longer arms greedily with edge color x_(i+2) different from x_i. Adjacent internal degree-two profiles differ by the two unshared edge colors and hence have a unit coordinate; the last degree-two vertex and leaf differ by exactly the additional incident edge. This completes the proof on non-tree components. A tree core with private pendant paths remains a tree, for which the known three-class unit construction in this dossier applies. The ear invariant is only claimed on cycle-containing components.
+
+The ear DP uses nine states per position, hence linear time, with backtracking. The attached arms are filled independently. Arbitrarily many additional private arms do not alter the marked coordinates.
+
+## Theorem 2 (perfect matching)
+
+Let H have a perfect matching and a proper k-coloring (k>=3). Attach at least one private pendant path at each vertex as above. Assume exactly one private arm per vertex, or that all additional arms at vertices assigned the red choice below have length at least 2. Then G has a unit palette with k colors when k>=3. Use palette red plus k-1 other colors, one designated background. Color the matching red and all other core edges background. Associate the k proper vertex colors with the k possible colors of the first edge of one special private arm; all other private ports get background. The core profiles have one red from matching, plus one count in the chosen special color and background in every remaining incidence. For adjacent distinct choices, if either choice is red then red differs by 1, and otherwise some nonbackground nonred special count differs by 1. If the special choice is red then core red count is 2 and a red port sees red count 1 at its leaf or first internal vertex (choose its second edge nonred). Otherwise core red count is 1 and all ports are nonred, and choose second edges nonred. For other background arms of a red-choice core choose the second edge red (these arms have length at least 2). The first noncore vertex then has red count 1. Under the stated restriction the construction gives unit separation on every arm, and distance-two greedy completion is available with k>=3. In particular one arm suffices on every 3-colorable core with a perfect matching, including non-ear-built cores. A triangular prism with one leaf per vertex gives sharpness by its even-degree triangles and characteristic two.
+
+## Limits of this invariant (not a counterexample to R<=3)
+
+Allow the ear invariant's secondary core count to be 0,1,2 (still fixed marker 1), with one private arm completing it. It does NOT extend to all two-terminal series-parallel cores by keeping the same globally cyclic marker orientation.
+
+Construct a simple TTSP core between s,t with direct edge st, six internally disjoint branches of type L and six reversed branches of type R. Type L consists of three internally disjoint 2-edge paths from s to a fresh w, then edge wt. Type R is the reverse. All branches have private interiors. In any putative invariant assignment, adjacent bulks differ. Suppose b(t)=b(s)+1 (otherwise reverse the roles). Write a=b(s). A type-L branch cannot have both terminal port counts exclusively bulk: if w has bulk a, each of the three two-edge paths must use a nonbulk incidence at w, since two equal edge colors at their internal vertex cannot give fixed-marker count 1. The final edge at w has color a+1, also nonbulk, violating the total nonbulk capacity 3. If w has bulk a-1 (the only other possibility), its fixed marker is a; the final edge has color a+1, and no path can contribute color a at w because its other edge at s already has color a. Thus w cannot have its mandatory fixed marker. Each of six L branches therefore consumes at least one nonbulk terminal incidence. The direct edge st consumes at least one more, whereas s and t together have total capacity at most 6. Contradiction. The opposite bulk ordering uses the six R branches.
+
+This is an exact 85-edge obstruction only to this chosen marker invariant, not to the underlying palette question. The complete robust three-palette question on arbitrary decorated partial 2-trees remains open. The next direction is to allow noncyclic marker orientations and profiles with both nonbulk coordinates equal to 1.
+
+## Evidence and scope
+
+The accompanying Lean file establishes the all-length finite-state path lemma, reconstruction of walks, shared-marker unit separation, and private-port completion. The graph induction and matching construction are analytic as above. No new original count. The ear construction complements the existing A54 two-port direct-core theorem by using only one private arm, including a direct leaf; the perfect-matching construction uses a different invariant. External priority of these companion statements and independent review remain pending.

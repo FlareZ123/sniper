@@ -1,0 +1,27 @@
+Lean version 4.36.0-rc2 commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a.
+Frozen source Git hashes: NBLeverageCritic.lean 79ab46020ccf70e7a34b1638a668f61b1043d764; nb_leverage_critic.py c7a07ff371d45b2b679d271f3fcc10664e7d4eb2.
+Frozen Lean: 8 declarations, all [propext, Classical.choice, Quot.sound], PASS.
+NetworkX 3.6.1, SymPy 1.14.0:
+Exact graph-atlas graphs (order <= 7, min degree >= 3): 173 PASS
+d=3, k=3, n=22: exact boundary contributions and global bounds PASS; gap=1.24187
+d=3, k=5, n=30: exact boundary contributions and global bounds PASS; gap=1.99198
+d=5, k=3, n=32: exact boundary contributions and global bounds PASS; gap=1.6331
+d=7, k=3, n=42: exact boundary contributions and global bounds PASS; gap=1.84651
+ring d=3, k=10, n=40: exact terminal/global lower bounds PASS; gap=0.724336
+ring d=4, k=10, n=50: exact terminal/global lower bounds PASS; gap=1.47165
+ring d=6, k=10, n=70: exact terminal/global lower bounds PASS; gap=2.34158 (separate replay following batch timeout)
+
+New NBLocalShares2.lean Git blob 04f9fcbe4715da6f2255a0bad8041e6424206279:
+edge_refined, sum_edge_refined, endpoint_ge_share, vertex_weight, sum_vertex_weight,
+refined_foster, min_degree_bound, correction, uniform_bound, equal_other_ports,
+cap_centered, tree_count: all 12 PASS, [propext, Classical.choice, Quot.sound].
+New nb_local_shares2.py Git blob bf4659b10cf3d83a17a89055b8c107de4a0c393f:
+atlas 173 PASS
+hub-caps 3 1 13 PASS normalized gap 0.21539914124197412
+hub-caps 3 2 28 PASS normalized gap 0.4116464548467944
+hub-caps 3 3 58 PASS normalized gap 0.5691917759057185
+hub-caps 4 1 21 PASS normalized gap 0.34496290859927226
+hub-caps 4 2 65 PASS normalized gap 0.6186294172799363
+hub-caps 5 1 31 PASS normalized gap 0.44543713041585403
+hub-caps 6 1 43 PASS normalized gap 0.5224851070646572
+hub-caps 7 1 57 PASS normalized gap 0.5823673886154841

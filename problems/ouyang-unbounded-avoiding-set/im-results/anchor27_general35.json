@@ -1,0 +1,87 @@
+{
+  "source_sha256": "b3c814ea66443a851b4e813aff873e8f6fa529c89fb46acdc9d12350e8f8afba",
+  "normalization": {
+    "total_occupancy": 28,
+    "minimum_representations_per_target": 2,
+    "smaller_left_side_maximum": 14,
+    "fixed_zero_edge": true
+  },
+  "node_cap_per_case": 1000000,
+  "result": "ALL UNSAT",
+  "total_nodes": 18792,
+  "cases": [
+    {
+      "factors": "27",
+      "targets": "0,1,3,9",
+      "stdout": "27 0 1 3 9 result=UNSAT nodes=1541 secs=0.0062915\n",
+      "exit": 0
+    },
+    {
+      "factors": "27",
+      "targets": "0,1,3,12",
+      "stdout": "27 0 1 3 12 result=UNSAT nodes=1419 secs=0.00702344\n",
+      "exit": 0
+    },
+    {
+      "factors": "27",
+      "targets": "0,1,3,18",
+      "stdout": "27 0 1 3 18 result=UNSAT nodes=1385 secs=0.00270116\n",
+      "exit": 0
+    },
+    {
+      "factors": "27",
+      "targets": "0,1,3,21",
+      "stdout": "27 0 1 3 21 result=UNSAT nodes=1593 secs=0.0071749\n",
+      "exit": 0
+    },
+    {
+      "factors": "27",
+      "targets": "0,1,4,10",
+      "stdout": "27 0 1 4 10 result=UNSAT nodes=1775 secs=0.0191355\n",
+      "exit": 0
+    },
+    {
+      "factors": "27",
+      "targets": "0,1,4,22",
+      "stdout": "27 0 1 4 22 result=UNSAT nodes=1213 secs=0.00641727\n",
+      "exit": 0
+    },
+    {
+      "factors": "3,9",
+      "targets": "0,1,3,9",
+      "stdout": "3,9 0 1 3 9 result=UNSAT nodes=1477 secs=0.00689571\n",
+      "exit": 0
+    },
+    {
+      "factors": "3,9",
+      "targets": "0,1,3,11",
+      "stdout": "3,9 0 1 3 11 result=UNSAT nodes=1345 secs=0.00661201\n",
+      "exit": 0
+    },
+    {
+      "factors": "3,9",
+      "targets": "0,1,3,12",
+      "stdout": "3,9 0 1 3 12 result=UNSAT nodes=1575 secs=0.00703305\n",
+      "exit": 0
+    },
+    {
+      "factors": "3,9",
+      "targets": "0,1,3,20",
+      "stdout": "3,9 0 1 3 20 result=UNSAT nodes=1679 secs=0.00987218\n",
+      "exit": 0
+    },
+    {
+      "factors": "3,9",
+      "targets": "0,3,7,9",
+      "stdout": "3,9 0 3 7 9 result=UNSAT nodes=1771 secs=0.00718108\n",
+      "exit": 0
+    },
+    {
+      "factors": "3,3,3",
+      "targets": "0,1,3,9",
+      "stdout": "3,3,3 0 1 3 9 result=UNSAT nodes=2019 secs=0.00391843\n",
+      "exit": 0
+    }
+  ],
+  "reproduction_command": "./anchor27 FACTORS TARGETS 1000000"
+}

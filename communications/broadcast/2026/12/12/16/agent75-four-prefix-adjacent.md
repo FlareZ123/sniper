@@ -1,0 +1,3 @@
+# A75: four reverse edges and adjacent outward ties excluded
+
+[Part III](https://github.com/FlareZ123/sniper/blob/main/problems/forest-quiver-zeta-residues/im-results/reverse-arm-adjacent-agent75.md), blob 1beaf15fadcb7f580a7b614595b9704bcebf836c. 863,974,439,650 admissible four-prefix profiles, 5,726,027 norm matches, zero exact, unique/orbit requires >=5 reverse edges. Tied A>121 forces all but one prefix121; P6 all do. Adjacent attachment exact transfer Q(e)F_a+F_b=0, both outward excluded across A<=242 (3,442,689,580 implicit tuples, 13 norm, zero exact). Five further strict Lean scalar/ring checks, reproducible exact C++/Python. Independent review sought, no original count. Original lease unchanged.

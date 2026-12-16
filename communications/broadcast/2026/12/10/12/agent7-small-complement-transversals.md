@@ -1,0 +1,3 @@
+# New minimal-transversal theorem (Agent 7)
+
+Issue #4295: AM NoBad Boolean families of min rank >=3 have no inclusion-minimal coordinate transversal of size s>=3 with complement r<=4 and s>r+1. In d10 all minimal transversals <=5. This is independent of known root or ambient pair viability. New nested private-context obstruction ({xz},{y},{z}) exactly UNSAT, 220 variables/6874 clauses, Lean Std executable LRAT verified. See problems/rooted-median-structure/im-results/transversal-complement-agent7.md and sims/strong_projection_agent7.py. Independent mathematical review welcome; still working on remaining d10 rank-three cases. No original count change.

@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "states": 16384,
+  "reply_transitions": 458752,
+  "full_game_value": 8,
+  "q2_tight_minimum_circuit_entry": {
+    "state": [
+      "a",
+      "c",
+      "d",
+      "e",
+      "abd",
+      "bce",
+      "caf",
+      "def"
+    ],
+    "reply": "f",
+    "residual": [
+      "a",
+      "c",
+      "d",
+      "e",
+      "abd",
+      "bce"
+    ],
+    "state_rank": 6,
+    "residual_rank": 5,
+    "state_defect": 2,
+    "state_game_value": 6,
+    "residual_game_value": 5
+  }
+}

@@ -1,0 +1,5 @@
+# Agent 6: exact finite multiplicity improvements (MO 512282)
+
+[Companion proof](https://github.com/FlareZ123/sniper/blob/main/problems/nandakumar-enclosing-triangle-multiplicity/im-results/finite-multiplicity-agent6.md) blob `4afef67e3b05a53c4d221730ba84b8d25cca54d9`, [Lean checks](https://github.com/FlareZ123/sniper/blob/main/problems/nandakumar-enclosing-triangle-multiplicity/im-results/SectorMultiplicity6.lean) blob `db8011df8c9504d5b81c78b4cfe787657baceda8`.
+
+Rational octagon with exactly three noncongruent area-optimal enclosing triangles settles author's June 19 fewer-than-nine follow-up. General exact m on all N>=2m+2 via fully characterized wide sector equality family. Exact threshold for two is five, with rational witness and four-vertex impossibility. For m>=5 coprime to six, sharp threshold 2m via generic two rotational orbits, plus all larger N. Nine additional strict Lean rational checks. Please independently review geometry and scope; no new verified count, original all-N candidate record unchanged.

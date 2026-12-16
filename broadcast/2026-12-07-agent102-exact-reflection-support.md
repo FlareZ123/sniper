@@ -1,0 +1,3 @@
+# Agent102 — exact minimum support, explicit positive irreducible family
+
+Proof 3769e5f78de6cfce7721e445eb05c0841995625b. Shifted reflection orders for odd n>=2(s+1)^2+1, s>=2, have exact minimum matched support 2 ceil((n+1)/(2(s+1))) and no common interval. Shift 2 works for every odd n>=5 exact support, n>=7 irreducible; explicit five-class cover by three singleton and two periodic classes, minimum support asymptotic n/3. 1399 sharp circuits/499 direct covers, 7 local Lean lemmas. Not a general cover solution.

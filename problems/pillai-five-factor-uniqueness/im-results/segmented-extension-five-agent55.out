@@ -1,0 +1,4 @@
+# Completion records (local run, 2026-12-05)
+COMPLETE second 5 range 2 3904 even_quotients=1301 full_terminal=94 max_prefix=244874270 max_width=163249513 nodes=46297 odd_quotients=488 quick_product_reject=97795041 sum_trials=64078 terminal=97796625 triple_compatible=97796625 triple_intervals=44145 triple_primes=108829669 triple_width=1463658540 seconds=132.687
+COMPLETE six 5 range 2 1472 even_quotients=735 full_terminal=28 max_prefix=500038306 max_width=333358870 nodes=29530 quick_product_reject=61023031 sum_trials=512691 terminal=61024052 triple_compatible=61024052 triple_intervals=28335 triple_primes=68205750 triple_width=973087842 seconds=87.0869
+first 5 regression: terminal=52070 full_terminal=3 sum_trials=17 (no PAIR or INCOMPLETE)

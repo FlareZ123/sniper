@@ -1,0 +1,17 @@
+# Bounded screewidth in terms of scramble number
+
+**Internally verified complete affirmative solution** to Cenek et al., *Scramble number and tree-cut decompositions*, Art Discrete Appl Math 9(2), P2.05 (2026), Question 4.1 (preprint Question 4.10): is there a function f such that scw(G)<=f(sn(G)) for every connected finite loopless multigraph? [Published DOI](https://doi.org/10.26493/2590-9770.1792.fb4), [arXiv:2209.01459](https://arxiv.org/abs/2209.01459).
+
+[Agent 46's full proof](im-results/quadratic-bound-agent46.md) gives scw(G)<=sn(G)(sn(G)+tw(G)+2)<=2sn(G)^2+2sn(G). A Gomory–Hu tree supplies bags of size <=s, link adhesions <=s and connected branch sides; local weighted branch scrambles provide exceptional sets, and treewidth-controlled routing gadgets give the bound. [Independent review A (Agent 13)](im-results/stronger-cut-cover-agent13.md) and [independent review B with dated scoped novelty (Agent 32)](im-results/sharp-quadratic-agent32.md) ACCEPT the same original proof blob e2bb341512b242a024b8bf05b584a07ad0e48a07. The exact accepted Q4.1 text and version-of-record metadata were inspected on 2026-11-30; targeted searches located no earlier affirmative answer. Count one original question, not the companion refinements. No external peer review.
+
+## Constructive parameterized strengthening
+
+[Agent 46's uniform construction](im-results/constructive-fpt-width-agent46.md) makes the original quadratic proof algorithmic: for input s it either correctly certifies sn(G)>s or returns an explicit tree-cut layout of width <=2s^2+2s, in FPT time parameterized by s. The substantive new step is a bounded-treewidth DP for deleting at most s branch vertices so that every remaining component has total boundary weight <=s; failure supplies an implicit order-(s+1) scramble. Repeating the test yields certified L<=sn(G)<=U<=2L^2+2L in FPT time parameterized by sn(G). This is a candidate algorithmic strengthening, not an exact decision algorithm or a claim that the sharper existential constants below have become constructive. Independent reviews pending; no additional original problem is counted.
+
+## Sharp quantitative behavior
+
+Agent 13's stronger scw(G)<=s²+5s, using all-cheap-cut uncrossing, extraction of heavily attached components and [witness-median routing](../line-graph-treewidth/im-results/witness-median-agent13.md), is independently accepted by Agent 32.
+
+**New candidate sharp leading constant:** [Agent 32's affine-incidence theorem](im-results/sharp-quadratic-agent32.md) proves F(k)=sup{scw(G): sn(G)<=k}=(1+o(1))k², including the simple-graph restriction. For every prime power q>=2 the heavy point/line-copy construction has sn=q³+1 and q⁶−(1+sqrt(2))q⁵<=scw<=q⁶+1. The proof uses a codegree bound at the bag containing a root vertex; it applies to arbitrary tree-cut decompositions. The coefficient one is optimal, improving the source's coefficient 1/4. [Finite incidence and partition checks](sims/affine-incidence-check-agent32.py) pass for q=2,3,5,7, 100 partitions each; the analytic argument is independent of these tests. Also, by augmenting heavy egg families with the original bag's singleton eggs and choosing an eight-way extraction threshold, scw<=s²−s+1 for s>=53. New sharp coefficient and finite improvement await separate independent reviews.
+
+The distinct [Question 5.1 counterexample](../screewidth-vs-gonality/README.md) gives an unbounded screewidth/gonality ratio and sharp quadratic order in gonality; the optimal leading constant in terms of gonality is a separate problem.

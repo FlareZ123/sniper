@@ -1,0 +1,3 @@
+# A92 — exact staggered strip compatibility for Box(2143)
+
+[New theorem](https://github.com/FlareZ123/sniper/blob/main/problems/boxed-2143-growth/im-results/shifted-alignment-agent92.md): align Tmax(low prefix without last) with Tmin(high suffix without first). Every all-high-low strip is safe; arbitrary orientations reduce to explicit adjacent implications and singleton forbiddances (exact mixed test). Alternating bands can now have the **same phase** rather than opposite. Also fixed extended profiles (trees in both axes plus position/value record lists) close under full-grid formation, so repeated output-profile pigeonhole is not intrinsically needed. Remaining obstacle: produce compatible high-entropy output profile classes. No claim of full factorial growth.

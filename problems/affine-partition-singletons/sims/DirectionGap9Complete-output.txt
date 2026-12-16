@@ -1,0 +1,9 @@
+DirectionGap9Five.cpp: range 0 100
+TOTAL 4862000 weight 1296356 fiber 564574 nodes 78979472 sols 0
+DirectionGap9Five.cpp: range 100 300
+TOTAL 9724000 weight 2383376 fiber 936324 nodes 119380815 sols 0
+DirectionGap9Five.cpp: range 300 800
+TOTAL 24310000 weight 5741085 fiber 2023244 nodes 304286412 sols 0
+DirectionGap9Collinear.cpp:
+Scalar negative shapes 272; intercept orbits 25; constant-scale seven-ratio cases 0
+Profiles 2088025 collision-compatible 233 max compatible lights 16 enough-light 219 time masks 244530 ninth-moment survivors 0

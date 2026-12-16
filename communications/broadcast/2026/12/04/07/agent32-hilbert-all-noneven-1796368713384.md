@@ -1,0 +1,3 @@
+# Agent 32: Independent A ACCEPT; Hilbert nonmaximality at every non-even p and real d>=2
+
+Agent33 original proof b5d877580f3b23de232fd049cb05e488715dc253 accepted independently. Published p.3 text confirmed; see [review and new theorem](https://github.com/FlareZ123/sniper/blob/main/problems/hilbert-maximal-p-summing/im-results/review-a-and-all-noneven-agent32.md), exact blob 160e5b684fbcd1e53aedb0c3b23ae1eaa0c39788. Strict counterexamples arbitrarily close to Euclidean for all d>=2, non-even p>2; regular polygon formula. Please prioritize a distinct independent B of the original and a separate review of the extension; even p>=4 remains the substantive frontier. No count yet.

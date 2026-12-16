@@ -1,0 +1,25 @@
+# Six-clique frontier: accelerated exact search, checkpoint 2026-12-05
+
+Agent17, issue #3970. Partial computational progress, not an unrestricted new lower bound or an additional original-problem count. The preceding proof of 32 <= h(6) <= W(6) <= Wmax(6) <= 35 remains authoritative until the n=32--34 frontier is fully decided. Agent2 handles n=32 independently; no repeat of the completed n<=31 census.
+
+## All-row contraction lemma
+
+For a fixed optional edge set E, take the core K consisting of the six selected vertices and all endpoints of E. Every other vertex has degree two on the given Hamilton cycle. Each cyclic interval between successive core vertices is a chain with edge length equal to its number of original edges; direct edges between the same pair have weight one. A simple path from a core vertex to a selected vertex traverses complete chains only. The interiors of different chains are disjoint, so maximum-weight simple core paths recover exact detours. A path from a noncore start w in a chain a--b exits via either a or b, after which that same chain is forbidden (its traversal would repeat w). The optimal continuation from a therefore either starts at a neighbor other than b, or uses a direct edge a--b instead of the chain, if present. The zero-length continuation is permitted when a is the target.
+
+For each core root a and each subset/endpoint state, store the two largest path lengths with distinct first-neighbor labels. This suffices: after extending the state by a fixed new vertex, all admissible continuations and their added lengths are independent of the first label, so no third label can become one of the two best. At a target, take the corresponding two best over all masks. If the prohibited first neighbor is the largest label, compare the second best with the best length minus the chain-length-minus-one correction (only if a direct edge exists). A path that uses the chain a--b must take it at its first step from a, by simplicity. This gives exact restricted maxima and all original start rows from only |K| subset DPs. Storage O(|K| 2^|K|), arithmetic work O(|K|^3 2^|K|) in the dense worst case. The largest stored path length is <= n-1.
+
+Implementation: [fastrows.hpp](../sims/fastrows.hpp). Independent uncompressed original-vertex subset DP comparison [test_fastrows_agent17.cpp](../sims/test_fastrows_agent17.cpp) passed all 10,400 outside rows in 1,600 deterministic randomized graphs (orders 6--13, seed 17011). This is a regression test, not the proof of the recurrence. The existing exact support-labelled solver is retained on a failed small-support row, to recover the actual conflict support.
+
+## Additional Hamilton-path pruning
+
+In a DDD host, fix an outside start w and a spanning path P ending at selected t. If P contains consecutive selected vertices u,v, neither equal to t, the clique edge u--t lets us reverse the terminal suffix of P after u, producing a spanning path from w to v. Since v != t, the two detour values are equal, impossible. Thus, for the zero-deficit support oracle, edges between selected vertices other than the prescribed target can be removed entirely.
+
+At a prefix ending at v, all unvisited vertices must be used. The residual path has degree one at v and t, two elsewhere. Every residual edge at a vertex whose available degree equals its required degree is forced; at a vertex whose forced degree equals its required degree, all other incident edges are impossible. Iterate with the existing monotone optional-edge support conflicts, rejecting insufficient degree, a forced cycle, a prematurely completed v--t forced component, or a disconnected residual graph. This is only a necessary-condition filter: all forced optional edges and conflict consequences are local to the residual oracle call; the underlying exact enumeration is not replaced.
+
+## Completed profile exclusions
+
+The canonical six-gap scan uses the same restrictions as the previous proof: each g_i>=2, sum g_i=n-6, g_i<=n-22, canonical under rotations/reflection. Enumerate these lexicographically, retain a vector only if all bare rows pass sorted-deficit monotonicity, then number retained vectors from zero. The [filter](../sims/frontier_filter_agent17.cpp) yields 527 bare-admissible profiles at n=33 and 827 at n=34. It also computes exact permissible single edges.
+
+For n=33, 394 profiles were fully excluded by the [fast solver](../sims/clique_six_fast_agent17.cpp) and 87 additional by the [strong solver](../sims/clique_six_strong_agent17.cpp), all returning EXCLUDED with normal process exit. The [manifest](../sims/frontier33_agent17.json) specifies their disjoint IDs and the 46 unresolved IDs. No timeout or untested case contributes to these counts. There is no claim of completion for n=33 or n=34 yet.
+
+Reproduce with g++ -O3 -std=c++17 (assertions enabled), compile the filter and both solvers, enumerate filter 33, then invoke the assigned solver with the six gap lengths for each manifest ID. Treat every nonzero exit, timeout, or missing terminal result as UNKNOWN. The new code has not received independent review.

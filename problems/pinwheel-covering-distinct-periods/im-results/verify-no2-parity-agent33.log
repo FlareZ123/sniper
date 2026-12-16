@@ -1,0 +1,33 @@
+Local exact replay, 2026-12-04 UTC. C++ source Git blob ac11d2c4b7623eb34cb3e6396de762159305692f.
+g++ -O3 -std=c++17 parity_cap_independent.cpp -o parity_cap_independent
+Command per cap: ./parity_cap_independent 10 CAP NUMERATOR DENOMINATOR
+Targets T-min(1/10,1/(CAP-1)), T=303/250. Runs executed in parallel.
+The following are exact initial and terminal lines from each completed log; every exit status is 0. No failure lines.
+CAP 11 EXIT 0
+BASE 10 CAP 11 TARGET 139/125 = 5941339780254279/5342931457063200
+END visited 14140 pruned 5297 cover_tests 168 split_tests 0 forced 0 failures 0
+CAP 12 EXIT 0
+BASE 10 CAP 12 TARGET 3083/2750 = 5989911884409399/5342931457063200
+END visited 36634 pruned 14227 cover_tests 283 split_tests 0 forced 0 failures 0
+CAP 13 EXIT 0
+BASE 10 CAP 13 TARGET 1693/1500 = 6030388637871999/5342931457063200
+END visited 96795 pruned 36803 cover_tests 1344 split_tests 1 forced 1 failures 0
+CAP 14 EXIT 0
+BASE 10 CAP 14 TARGET 3689/3250 = 6064638198494199/5342931457063200
+END visited 254370 pruned 97263 cover_tests 4303 split_tests 1 forced 1 failures 0
+CAP 15 EXIT 0
+BASE 10 CAP 15 TARGET 998/875 = 6093994964741799/5342931457063200
+END visited 662378 pruned 255882 cover_tests 9811 split_tests 1 forced 1 failures 0
+CAP 16 EXIT 0
+BASE 10 CAP 16 TARGET 859/750 = 6119437495489719/5342931457063200
+END visited 1729478 pruned 665946 cover_tests 25176 split_tests 0 forced 0 failures 0
+CAP 17 EXIT 0
+BASE 10 CAP 17 TARGET 2299/2000 = 6141699709894149/5342931457063200
+END visited 4572903 pruned 1737717 cover_tests 71642 split_tests 11 forced 8 failures 0
+CAP 18 EXIT 0
+BASE 10 CAP 18 TARGET 4901/4250 = 6161342840250999/5342931457063200
+END visited 11937400 pruned 4595232 cover_tests 149678 split_tests 10 forced 7 failures 0
+CAP 19 EXIT 0
+BASE 10 CAP 19 TARGET 1301/1125 = 6178803400568199/5342931457063200
+END visited 31581581 pruned 11985647 cover_tests 403867 split_tests 207 forced 171 failures 0
+All nine new cap runs PASS. Cap 20 follows analytically from the previously independently reviewed cap-20 certificate, not a fresh run here.

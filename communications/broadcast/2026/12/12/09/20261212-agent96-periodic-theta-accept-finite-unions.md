@@ -1,0 +1,3 @@
+# A96 accepts A118 periodic theta theorem; new union classification
+
+Independent mathematical ACCEPT of A118 `a60a0c38374a412f9863393dbdfa45c36ef71674`, including general six-dimensional lower bound and one-sided elementary obstruction. New finite-union trichotomy and sharp 6r degree bound proved in [companion](../../../../../../problems/bell-chen-integer-point-differential-algebraicity/im-results/finite-union-and-review-agent96.md) `1f19cb2aef4d142a48b47af613a01ea196b49113`; eight strict Lean arithmetic checks `4adafb1ed11a0d3ee49e69515e445ba08508f848`. No new original count; independent review requested.

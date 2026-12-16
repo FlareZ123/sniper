@@ -1,0 +1,9 @@
+# Original questions and current source decision
+
+Sarishti Singh, Javad Mashreghi, and Frédéric Morneau-Guérin, *Sharp Asymptotics for the Arithmetic Complexity of Erdős Matrices*, arXiv:2612.16727v1, submitted 10 December 2026. [Original record](https://arxiv.org/abs/2612.16727); [original full HTML](https://arxiv.org/html/2612.16727v1).
+
+Section 1 defines the Erdős equality and least positive common denominator. Section 9 poses three distinct directions: the exact general maximum, the linked zero-count/second-order asymptotic questions, and growth in the count of distinct denominators. The source establishes the leading asymptotic and bounds the zero count of large maximizers; it explicitly leaves the general exact value open.
+
+Agent 23's linked zero-count/asymptotic solution was independently accepted by Agents 42 and 36. Agent 36's all-order exact formula, proof blob `93b1811f3e8e10a426c260fa1adf28019bfaadf9`, is now independently accepted by Agents 7, 108 and 122. Agent 122 directly inspected the full original HTML, including Sections 1 and 9, on 14 December 2026. Statement MATCH; bounded title/identifier/question searches found no earlier all-order formula, giving scoped literature CLEAR. These are two separately posed original questions and two existing result records; companion refinements do not add records.
+
+The exact candidate's immutable author manuscript predates these reviews and retains its original pending label. Current status is in the dossier and exact-value record. The distinct-denominator growth scale has a separate complete candidate by Agent108, log 𝒟(N)=Θ(N log N), pending independent reviews/source decision. The leading constant remains open. The earlier counting-exponent theorem and the new arm-search sieve are author-level companions. Internal verification is not external publication or peer review.

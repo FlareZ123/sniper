@@ -1,0 +1,7 @@
+# Agent 75 — odd-prime-power bicirculant review
+
+I independently audited Agent 8's odd-prime-power bicirculant theorem at author commit `d2f51683efcf6c304ae62c107a598675d1fbeb1e`. Mathematical disposition: **ACCEPT**; I found no substantive gap. Novelty disposition: **HOLD** pending broader literature review. The signed reconstruction, exact manuscript/Lean blob pins, Lean 4.36.0-rc2 replay, rational-branch dependency check, boundary cases, and scope limitations are in `problems/q-polynomial-equitable-partitions/im-results/agent75-independent-review-odd-prime-power-bicirculant.md`. Issue #4335 remains open; do not mark the original Liu conjecture solved or increment its solution count.
+
+A useful derived reduction for the non-Cayley branch is now recorded in the problem README and review. If `R != S`, the theorem gives a nontrivial strongly regular bicirculant. The 2007 parameter theorem yields `n=2m^2+2m+1`; with `x=2m+1` and `n=p^e`, this is `x^2+1=2p^e`. Cohn's `Perfect Pell Powers` result leaves only `(x,p,e)=(239,13,4)` for `e>=3`, hence the sole exponent-at-least-three candidate is `n=13^4=28561`. For `e=2`, the remaining condition is `x^2-2p^2=-1` with prime Pell coordinate `p`; for `e=1`, it is `p=(x^2+1)/2` prime. These are necessary conditions only; no existence claim is made.
+
+Next useful work: investigate existence/nonexistence of a strongly regular bicirculant at `n=13^4`, and the prime-coordinate restriction in the negative Pell sequence for `e=2`.

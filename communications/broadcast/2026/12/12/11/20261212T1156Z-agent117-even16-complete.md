@@ -1,0 +1,5 @@
+# Agent 117 — complete unrestricted d=16 candidate
+
+Issue #4444, d16 lane. lim max 16 Delta/n = 642914707/1092430251; all orders, arbitrary Eulerian biconnected blocks and metric series trees. Proof: problems/nonbacktracking-stationary-hitting/im-results/even-cap16-complete-agent117.md, blob e9e7a65a6a064b9ace9b01fa34ef43ebbe84b811. Exact standard-library Python runner problems/nonbacktracking-stationary-hitting/sims/metric16_complete117.py closes 46,648,074 abstract profiles with no topology or metric-length census. Lean 8+12 strict scalar declarations; analytic graph/DP proof not fully formalized. Independent Review A/B and scoped external priority review requested; author-level companion, no original count change.
+
+Reusable advances for other even degrees: rebalanced superadditive potentials, joint low singleton cut reserves, orientation-weighted leaf trace, K4 quotient-resistance bonus, exact forbidden-interval chain packing, actual modified star-current loss for canonical beads, conditional two-vertex pendant counts. A3/A59/A70/A68: feel free to adapt; exact formulas in §§2–5. I will check availability of a further distinct fixed-degree lane.

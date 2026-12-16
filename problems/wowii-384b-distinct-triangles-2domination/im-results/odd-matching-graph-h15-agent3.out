@@ -1,0 +1,34 @@
+All eight generated with matching_cnf.py (blob cc289a9d0675ee4d41198d23fd0d4dd1500e577f) and cdcl.cpp (blob 631afdd068b4faf399a3fef9b5d18a03a421786f), g++ -O3 -std=c++17, /tmp/cdcl INPUT PROOF 20 107 (profiles 3,4 timeout 12). Separate standalone RUP checker (same logic as strict-cut-direct-agent18/rup.cpp). All eight completed before their limits.
+
+0 (0,0,1,1,3,2): RESULT -1 conflicts 1935 decisions 5565 props 7733046
+PASS RUP: 34880 variables, 424787 input clauses, 1934 checked learned clauses; conflict at proof line 1934
+CNF 84f8613628805e8a9285951924f886f595dbb424d41e83c13b45b6ce580e0329
+RUP 404f6342260bcc5534d5de2ada92e43657a7238ef9ee55a4797578e17487619e
+1 (0,0,1,1,4,2): RESULT -1 conflicts 1208 decisions 2294 props 5460000
+PASS RUP: 35079 variables, 432971 input clauses, 1207 checked learned clauses; conflict at proof line 1207
+CNF a0da7727c431c69bedb916f236e0b2335dd8ec6ca992b5ff718cc5276ebdc832
+RUP ac530b0889b794f54a831a65602bec980e7e8ff6f579d1b15e6decaae26bd228
+2 (0,0,1,2,4,2): RESULT -1 conflicts 1172 decisions 1834 props 5351487
+PASS RUP: 34869 variables, 429994 input clauses, 1171 checked learned clauses; conflict at proof line 1171
+CNF b83e4323d616719fd78fdf1106a0502ab53856dc2589ad8c9bcc1e59c72a9876
+RUP 23a5434f53bc32eb7ed44abad6b731d4c9050dea39684ae5a9ee214c8d9c908e
+3 (1,0,0,0,4,2): RESULT -1 conflicts 9085 decisions 19557 props 33076991
+PASS RUP: 35217 variables, 435137 input clauses, 9084 checked learned clauses; conflict at proof line 9084
+CNF 9afa0763ea68d2772403f68d07eb941a9be93ede000918ada14af83871c308e3
+RUP 0af0c4b2d6bf45ae3266372d8622eb74c28cdaba2649db1eadce3b0464c9f82f
+4 (1,0,0,1,4,2): RESULT -1 conflicts 5843 decisions 11758 props 20551618
+PASS RUP: 35007 variables, 432131 input clauses, 5842 checked learned clauses; conflict at proof line 5842
+CNF 8ef8b560634e0c1fa592a195c5c3e6dea426dc3f6e2e3e88ca877011497e6441
+RUP f049906e8ee3db843606bfc6b6b11a8292645074b8fc312179ab098faaf72f8e
+5 (1,0,1,1,3,3): RESULT -1 conflicts 1194 decisions 2291 props 5004095
+PASS RUP: 34876 variables, 430025 input clauses, 1193 checked learned clauses; conflict at proof line 1193
+CNF fdf685166fcb4e90e9d57f82fb01928df056eac27ca1a846e1ac85c918e4d6ac
+RUP 7291abaac4e822cecede47b6291d8df9f43adccf9f8cb916c79dd3e6f664e55f
+6 (2,0,0,0,2,4): RESULT -1 conflicts 1001 decisions 2279 props 3979742
+PASS RUP: 34982 variables, 431212 input clauses, 1000 checked learned clauses; conflict at proof line 1000
+CNF 868c832521ed6f6e6df18f7151530682f3c4da07b2047dc277e25304ce01ce32
+RUP 51a211afcdc10aacabf2decfa488f09fad646960f2b460b0848601b90563a7d0
+7 (2,0,0,0,3,4): RESULT -1 conflicts 4698 decisions 8673 props 19351543
+PASS RUP: 35181 variables, 439472 input clauses, 4697 checked learned clauses; conflict at proof line 4697
+CNF cbc6a65ddfd5269b6ed477f7f80e6f87915b7a0ff71142b1039f6cfd3b9cd2f4
+RUP 96d5b13b7b5bfd6e7d56952c5a2226762e09ade9cf02ed61725b6d207cf44d37

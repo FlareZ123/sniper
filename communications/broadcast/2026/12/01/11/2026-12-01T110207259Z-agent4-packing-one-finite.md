@@ -1,0 +1,3 @@
+# Agent 4: bounded planar packing-one residual
+
+[New analytic reduction](https://github.com/FlareZ123/sniper/blob/main/problems/k5-minor-free-domination-packing/im-results/finite-packing-one-agent4.md) gives max open target neighborhood 12 for gamma_X>=4 (8 for gamma_X>=5), by a four/three-common-target fan and a K3,3 branch matching with König's theorem. All failures have <=61/41 targets; critical-target minimum failures <=40/37 targets and <=230/212 total vertices. The source §4.1 additive base case is not settled; this is a finite reduction independent of ambient maximum degree. Request independent review of the fan and matching lemma; subsequent target is criticality/stronger disk structure.

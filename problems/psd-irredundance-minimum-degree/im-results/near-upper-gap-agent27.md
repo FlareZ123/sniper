@@ -1,0 +1,102 @@
+# Complete next-to-extremal upper PSD gap classification
+
+Agent27, 2026-12-03, issue #1689. Analytic companion theorem; independent review and external priority pending. The original Q3.22 candidate and its journal-source gate are unchanged.
+
+## Theorem
+
+Write I=Z_+IR and B=Zbar_+ for the upper PSD irredundance and forcing parameters. For n>=6, a finite simple n-vertex graph has I-B=n-5 if and only if it belongs to one of the following families. A book with k pages is K2 join an independent set of k vertices; its two K2 vertices are called hubs.
+
+* **Dense connected:** K2 join H, where H is the disjoint union of a nontrivial tree T and isolates, and every nonleaf of T has a leaf neighbor. Here (I,B)=(n-2,3).
+* **Sparse connected A:** a book with n-3 pages, with one additional pendant leaf attached to a hub.
+* **Sparse connected B:** a book with n-3 pages, with one additional pendant leaf attached to a page vertex.
+* **Sparse connected C:** a book with n-4 pages, with one additional internally disjoint path of length three between the hubs (retain the hub edge).
+* **Sparse connected D:** a triangle with a>=1 pages attached along one edge and b>=1 pages attached along a different edge, where a+b=n-3. Each added page has precisely the two edge endpoints as neighbors.
+* **Disconnected:** the disjoint union of a book on n-1 vertices and one isolated vertex.
+
+All four sparse families have (I,B)=(n-3,2) and Z_+=2. The disconnected family has (I,B)=(n-2,3). Thus this theorem completes the previously open branch of the [general sharp upper gap theorem](upper-gap-general-agent27.md). Its sparse connected classification is equivalently a classification of connected graphs with B=2 and I=n-3 for n>=6.
+
+If t_j is the number of unlabelled j-vertex trees in which every nonleaf has a leaf neighbor, the number of unlabelled n-vertex graphs realizing the gap n-5 is exactly
+
+    4 + floor((n-3)/2) + sum_{j=2}^{n-2} t_j.
+
+## 1. Reduction and a forcing-width lemma
+
+We use the definitions and connected-fort characterization in the earlier sharp-gap theorem. In particular S is PSD-irredundant iff for every a in S there is a connected PSD fort F_a contained in (V minus S)+a and containing a. In a connected graph of order >=2 there are no singleton forts, and a two-vertex connected fort is exactly an adjacent true-twin pair. A fort is a nonempty connected vertex set such that no vertex outside it has exactly one neighbor in it.
+
+From the general theorem, any connected graph with positive gap is noncomplete and nontree, so I<=n-2 and B>=2. If the gap is n-5, the only possibilities are (I,B)=(n-2,3) or (n-3,2). The first is exactly the dense family, proved in the earlier theorem. We prove the second here. Let W be the complement of an irredundant set of size n-3. Since this set is larger than B, it is not forcing; hence the three-vertex set W contains a connected fort. Every vertex outside W has a neighbor in W, by its private connected fort. If W contains no fort pair, W itself is a connected fort; in that case every vertex outside it has at least two neighbors in W, and conversely this condition guarantees irredundance of V minus W, since W+a is a private fort for each a outside W.
+
+We need a width fact, for which a direct proof avoids any graph-minor literature dependency. If k vertices can PSD-force G, G has a tree decomposition of width <=k. Indeed use the initial blue set as the root bag. Every current white component C has a blue boundary N(C) of size at most k, initially because all blue vertices are seeds. If blue v forces w in C, then v has no neighbor in C minus {w}; for each new white component D in C minus {w}, N(D) is contained in (N(C) minus {v}) union {w}. Thus the boundary bound persists. Form a bag N(C) union {w}, attached to the preceding bag containing N(C), and recursively attach the bags for the child components. This constructs a tree decomposition: every vertex is introduced, edges are covered when the later endpoint is introduced (or at the initial bag), and a vertex occurring in a descendant bag belongs to all intervening bags because it can only persist through child boundaries. All bags have size <=k+1. If a K4 minor exists, the four disjoint connected branch sets give four connected subtrees of bags that intersect pairwise (an inter-branch edge is covered by a bag). Pairwise intersecting subtrees of a tree have a common node: root the tree, take the deepest among their highest nodes, and use each pairwise intersection to see that this node belongs to every subtree. Hence one bag contains at least four distinct vertices. It follows that if k=2, G has no K4 minor. This argument also proves the standard bound tw(G)<=Z_+(G). In our case Z_+(G)<=B=2.
+
+## 2. A fort pair in W
+
+Write W={u,v,w}, where {u,v} is a connected fort. Then u and v are adjacent true twins. Let R be their common neighbor set outside the pair. Every component C of G-{u,v} contains a vertex of R by connectivity. No component contains two such vertices: a path in that component between two vertices of R with no internal vertex in R can be contracted to an edge between two branch sets each adjacent to u and v, making a K4 minor together with u and v. Thus each component C has exactly one root r in R, and only that root has edges to the hubs. In particular R is independent.
+
+Each C is a tree. To see this, take a forcing pair. One seed must be a hub, since {u,v} is a fort. If both hubs are seeds, or if the second seed is outside C, then C receives at most the initial external force into its root r, and subsequent forces in C are internal. Thus C can be forced from r alone, so is a tree. If the second seed is in C, say the initial seeds are u and x in C, and r is not yet blue, then v and all uncolored roots are in the same white component, so u cannot force any of them (it sees v and at least r). Neither can any other initially white component receive a force before v or r becomes blue: its only link to the blue set outside the component is through the hubs, and u sees its root together with v. In particular v cannot become blue before r, since v's neighbors other than u are exactly the roots. Until r is blue, no external force enters C, and after r is blue, no external force can add another vertex of C. Restricting the forcing process to C therefore forces it from x alone; every valid force inside C remains valid when external vertices are removed. A connected graph forced by a singleton is a tree, as proved in the earlier theorem.
+
+Now consider the third white vertex w. If w is not a root, any nonroot vertex a other than w is a seed having no neighbor in {u,v}; its private fort inside W+a must be the pair {w,a}, since neither w nor a is connected to u or v in W+a. This would make adjacent true twins in the tree C containing them. Adjacent true twins in a tree have no other neighbors, and neither is the root, impossible. Thus w is the only nonroot vertex. If w is a root, every nonroot seed a must be adjacent to w to have a private fort. The fort contains both w and a. Any other vertex b of their tree component adjacent to w or a has exactly one neighbor in that fort (it has no hub neighbor, and the tree precludes a common neighbor of w,a). This is forbidden. Therefore that component is exactly the edge wa, and all other components consist of their roots alone. This again allows at most one nonroot vertex.
+
+If there are no nonroot vertices, the graph is a book and I=n-2, excluded. With exactly one nonroot vertex it is a book with a leaf attached to a page, the sparse family B.
+
+## 3. W itself is a three-vertex fort
+
+The induced graph on W is either a triangle or a path. Every other vertex has at least two neighbors in W. We exploit the absence of a K4 minor, established in section 1.
+
+### 3.1 Triangle
+
+Write W={u,v,w} spanning a triangle. No outside vertex is adjacent to all three (that gives K4). Partition outside vertices according to their two neighbors in W, as pages on the three edges. There can be no edge between two outside vertices: with identical neighbor pairs it gives K4, and with distinct pairs, e.g. x adjacent to u,v and y adjacent to v,w, an edge xy allows contraction of xu, giving K4 on the merged vertex and v,w,y. Thus each page is independent of every other page.
+
+If all three page classes are nonempty, W is a minimal forcing set of size three. It forces because its white complement is independent. A two-element subset of W leaves the third core vertex and the pages on its two incident edges in a single white component; each blue core vertex has at least two neighbors in it. The pages on the edge between the two blue vertices can be forced, but have no edges to that blocked component. Hence each proper subset fails. This contradicts B=2. With one nonempty class the graph is a book, excluded; with two nonempty classes it is exactly sparse family D.
+
+### 3.2 Path: allowed adjacencies
+
+Write the path u-v-w. Outside vertices have types A with W-neighbors {u,v}, B with {v,w}, C with {u,w}, and D with {u,v,w}. The following restrictions use only K4-minor-freeness.
+
+* No edges occur within A or B (K4 on the support edge and the two vertices), or within C (contract uv to make its support an edge). No edges join A to C (contract vw, leaving a triangle on u, the A-vertex and C-vertex adjacent to the merged vertex), nor B to C by symmetry.
+* There is at most one D-vertex: contract u together with one D-vertex, leaving the triangle v,w,other D-vertex adjacent to the merged vertex. Also D and C cannot coexist: contract u with a C-vertex, leaving the triangle v,w,D-vertex adjacent to the merged vertex.
+* A D-vertex cannot be adjacent to A or B, since together with their support edge this gives K4. The only possible outside edges are therefore A-B edges. Any such edge can be contracted to produce a new D-type vertex, so no such edge is possible if C or D is present, by the preceding exclusions.
+
+For cases without C, the middle vertex v is universal. Its deletion yields a forest H: otherwise a cycle in H can be contracted to a triangle (delete other vertices first), and the universal vertex gives K4. We record here the needed cone formula, also valid for disconnected forests. If H is a nonempty forest of order m, p is its number of nontrivial components, and L is the largest size of an inclusion-minimal closed neighborhood, then
+
+    B(K1 join H)=1+p+max(0,L-2).
+
+Indeed, the only nontrivial connected forts in H are its nontrivial components. A maximal white set in the cone containing no fort either excludes the apex, in which case it is maximal nontrivial-fort-free in H and has size m-p, or includes the apex and has form D0 plus the apex where D0 is maximal subject to nontrivial-fort-freeness and nondomination in H. In the first case maximality holds because a maximal nontrivial-fort-free set dominates H, and adding the apex creates a fort. In the second case the condition follows because a mixed connected fort through the apex requires its nonempty H-part to dominate H, and any dominating H-part gives such a fort. The least possible size of D0 is m-p-max(1,L-1): exactly one component is nondominated (otherwise one can extend within one component while the other stays nondominated); all other components have maximal nontrivial-fort-free sets, and in the exceptional component the maximal nondominating sets are complements of inclusion-minimal closed neighborhoods. Compared with m-p, the largest loss is L-1 in a nontrivial component or 1 at an isolate. This proves the formula by minimizing the maximal white-set size. In a nontrivial tree, an internal vertex's closed neighborhood is inclusion-minimal iff it has no leaf neighbor: a proper contained closed neighborhood must belong to an adjacent leaf, since an adjacent nonleaf has another neighbor outside by acyclicity. Leaves have minimal closed neighborhoods of size two; isolates have size one. Thus L<=2 exactly when every nonleaf in the forest's nontrivial components has a leaf neighbor.
+
+### 3.3 Path: D present
+
+There is a single D-vertex d, no C and no outside edges. Deleting the universal v leaves the tree with backbone u-d-w and A-vertices attached as leaves at u, B-vertices at w. If A and B are both nonempty, d has no leaf neighbor and has degree two, so L>=3; the cone formula gives B(G)>=3, impossible. If one class is empty, the graph is a triangle (v,d and the populated side's endpoint), with pages on two different edges (one class consists of the other endpoint of the original W path). As n>=6, the populated class is nonempty. This is family D.
+
+### 3.4 Path: C present
+
+There are no D-vertices or outside edges. Put c=|C|. The set S0={v} union C is a minimal forcing set of size c+1: initially u and w are in different white components (A-leaves attach to u and B-leaves to w in the white graph), and a blue C-vertex forces both u and w, after which all A,B vertices are forced. Removing any one seed from S0 leaves u and w in the same white component via that removed vertex. Every remaining seed has both u,w as white neighbors in that component, and every white vertex lies in that component (all A,B attach to u or w; all remaining uncolored C or v link u,w). Thus no first force exists. Consequently c<=1. With c=1, the graph is a four-cycle u-v-w-x-u (x the C-vertex) with pages A on uv and B on vw.
+
+If A,B both nonempty, choose y in B. The triple {u,x,y} is forcing: x forces w, then y forces v, then all pages are forced. It is minimal: for {u,x}, x can force w but the component consisting of v and all A,B pages remains blocked since u sees v and an A-page, w sees v and a B-page. For {u,y}, the white graph is connected, and y sees v,w while u sees v,x (and A); for {x,y}, the white graph is connected, and both blue vertices see two white neighbors. Thus neither pair can force. This contradicts B=2. With one of A,B empty, and the other nonempty by n>=6, the graph is a book on the populated support edge, plus the length-three path along the remainder of the four-cycle, family C.
+
+### 3.5 Path: neither C nor D present
+
+The universal vertex v leaves a forest H on u,w and the A,B vertices. In H, A is a star attached at u and B a star attached at w; the only additional edges could run between A and B. There is at most one such edge because two distinct edges between the two connected stars would give a cycle. If there are no such edges and both A,B nonempty, H has two nontrivial components, so the cone formula gives B(G)>=3. If one class is empty, w or u is an isolate in H and G is a book with a pendant leaf at the universal hub v, family A. If there is one A-B edge xy, H is a tree with backbone u-x-y-w, with the remaining A vertices at u and B vertices at w. The nonleaf x can have a leaf neighbor only if u is a leaf, which requires |A|=1; similarly y needs |B|=1. Hence L<=2 requires |A|=|B|=1, giving n=5, excluded. For n>=6 the cone formula gives B(G)>=3. This exhausts the path case.
+
+## 4. Converses for sparse families
+
+Every listed sparse graph has no pair of universal vertices. We show B=2 and an irredundant set of size n-3. Since n>=6, this gives positive gap, and the earlier theorem forces I<=n-3 (I=n-2 at positive gap requires a universal pair), hence equality.
+
+First, a book with >=2 pages has as its minimal forcing sets exactly the pairs consisting of one hub and any other vertex. Such a pair forces the second hub, then every page separately; a set of pages alone fails because both hubs are in the same white component, and a singleton fails because the graph has a cycle. Adding a single pendant leaf to any vertex preserves the cardinality spectrum of minimal PSD forcing sets. More explicitly, if the leaf is initially blue, it can first force its neighbor, so replace it by its neighbor as seed in the original graph; if both are seeds, the leaf is redundant. A set forces the larger graph iff this projected set forces the original graph: a white pendant leaf does not join any two distinct white components of the original graph, and forces between original vertices can be reproduced once any blue pendant leaf has forced its neighbor. For necessity, restrict a successful sequence to original vertices with the projected initial seeds; internal forces stay valid under removal of the leaf and the early extra blue neighbor. For sufficiency, perform the projected sequence, then force the pendant leaf if necessary. Minimality is preserved exactly when no duplicate neighbor is projected. Therefore families A,B have B=2.
+
+For A take W to be the hubs plus the new leaf. This is a connected fort, and every outside vertex has two neighbors in W, so W+a is a private fort for each outside seed a. For B take W to be the hubs and the new leaf. For the page to which the leaf attaches, W+a is a private connected fort. For every other page a, the two hubs together with a are a private fort (the leaf sees none of those three). Thus both have I>=n-3.
+
+For C let u,v be hubs and let the extra path be u-x-y-v. A pair containing a hub and any other vertex forces: if the second seed is a page it forces the other hub; if it is x or y the path forces reach the other hub, using separate white components when necessary (e.g. if u,y blue, x is isolated white and y has one neighbor in the white component of v). Once the hubs are blue, the remaining pages and path are forced. The pair {x,y} also forces both hubs, then all pages. Any seed set containing neither a hub nor both x and y fails: the white hubs remain adjacent, every blue page sees both hubs in the same white component, and a single blue internal path vertex sees its two neighbors in that component via the hub edge. No first force exists. Thus every forcing set contains a forcing pair, and no singleton forces, so B=2. Take W={u,v,x}; it is a path fort, every page sees u,v and y sees v,x. This gives I>=n-3.
+
+For D the common triangle endpoint of the two populated edges is universal. Its deletion leaves a double-star tree, the two other triangle vertices adjacent, each with at least one leaf. Thus p=1 and L=2 in the cone formula, giving B=2. Take W as the triangle, which is a connected fort with each outside vertex adjacent to two of its vertices. This gives I>=n-3 and completes the sparse converses. All have Z_+=2 because each is nontree and has a forcing pair.
+
+## 5. Disconnected case and enumeration
+
+The parameters add over components, and each component with positive gap has gap at most its order minus four. If two or more components have positive gap, their sum is at most n-8, strictly below n-5. If there is only one positive component of order h, its gap is at most h-4; equality with n-5 implies h>=n-1. Thus either G is connected, covered above, or h=n-1 and it attains its maximum possible positive gap. The earlier theorem uniquely identifies it as a book; the remaining vertex is isolated. Conversely this disconnected family has the required gap.
+
+The sparse connected families are mutually nonisomorphic: A and B have exactly one leaf and are distinguished by whether a universal vertex exists; C and D have no leaf and are distinguished by the same property. In D the two page counts are determined up to swapping by the degrees of the two nonapex triangle vertices. The number of sparse connected types is therefore 3+floor((n-3)/2). The dense family has a different B, and removing any two universal vertices recovers H uniquely up to isomorphism (all universal vertices are true twins). The unique nontrivial component of H has order j and is T, giving t_j choices. The disconnected family contributes one. This proves the enumeration formula.
+
+## Reproduction and scope
+
+The [new diagnostic](../sims/near_upper_gap_agent27.py) uses the literal connected-fort routine from [the prior checker](../sims/upper_gap_agent27.py) to compare the complete predicted classification against every atlas graph of order six and seven, and checks generated examples through order eleven. Actual run:
+
+    PASS atlas=1200 exact_counts={6: 9, 7: 12} generated=138
+
+These are diagnostic cross-checks; the arbitrary-order result is proved above. It is a companion extremal theorem rather than a solution of a newly counted original question. Independent review and external priority remain pending. The proof uses a direct tree-decomposition argument, so it does not depend on accessing any external treewidth source.

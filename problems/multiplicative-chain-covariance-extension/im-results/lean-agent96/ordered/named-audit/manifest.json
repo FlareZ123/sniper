@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "source": "problems/multiplicative-chain-covariance-extension/sims/OrderedCovariance96.lean",
+  "source_blob": "bc25f7f2e0f53a606ca899de9c51b146d9997112",
+  "source_sha256": "3b754a9ca4293478df213ab6117de27a82c44ff5b4d603972848d5c0925f3180",
+  "claimed_revision": "3efb49fe0ef629b427b40d591e26bca0bfd3cb97",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "module": "SniperAuditSource",
+  "audit_sha256": "dd4b666fa5c6fb2c54cc592313459676f747bbba66215d2df09592f27dc369ca",
+  "declarations": [
+    "OrderedCovariance96.twelve_literal_indices",
+    "OrderedCovariance96.twelve_integer_certificate",
+    "OrderedCovariance96.twelve_trace_identity",
+    "OrderedCovariance96.twelve_no_psd_completion",
+    "OrderedCovariance96.eight_literal_indices",
+    "OrderedCovariance96.eight_integer_certificate",
+    "OrderedCovariance96.eight_trace_identity",
+    "OrderedCovariance96.eight_no_psd_completion"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "timeout_seconds_per_phase": 120,
+  "status": "audited-within-allowlist",
+  "compile": {
+    "log": "compile.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 0.615,
+    "log_sha256": "d6796b68a5328e6d1b325807ab92ac2e6fce313a71e53b2dad96ff48cfc09a59"
+  },
+  "audit": {
+    "log": "audit.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 0.265,
+    "log_sha256": "44b5d84888e14d1faa649e0e64b46ec59f0cbfbbf79e6b86f440c782d902609c"
+  },
+  "results": [
+    {
+      "declaration": "OrderedCovariance96.twelve_literal_indices",
+      "type_diagnostic": "OrderedCovariance96.twelve_literal_indices : List.map OrderedCovariance96.indices12 (List.finRange 12) =\n  [2, 3, 12, 18, 72, 108, 432, 648, 2592, 3888, 15552, 23328]",
+      "axioms": [],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "OrderedCovariance96.twelve_integer_certificate",
+      "type_diagnostic": "OrderedCovariance96.twelve_integer_certificate : OrderedCovariance96.integerCertificate OrderedCovariance96.indices12\n    OrderedCovariance96.twoSupport OrderedCovariance96.a12 OrderedCovariance96.b12 =\n  -4",
+      "axioms": [
+        "propext"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "OrderedCovariance96.twelve_trace_identity",
+      "type_diagnostic": "@OrderedCovariance96.twelve_trace_identity : ∀ {R : Type} [inst : Lean.Grind.CommRing R] [inst_1 : LE R] [inst_2 : LT R]\n  [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] (C : Fin 12 → Fin 12 → R),\n  OrderedCovariance96.Symmetric C →\n    OrderedCovariance96.MatchesDivisibility OrderedCovariance96.indices12 OrderedCovariance96.twoSupport C →\n      ((OrderedCovariance96.quadratic C fun i => ↑(OrderedCovariance96.a12 i)) +\n          OrderedCovariance96.quadratic C fun i => ↑(OrderedCovariance96.b12 i)) =\n        -2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "OrderedCovariance96.twelve_no_psd_completion",
+      "type_diagnostic": "@OrderedCovariance96.twelve_no_psd_completion : ∀ {R : Type} [inst : Lean.Grind.CommRing R] [inst_1 : LE R]\n  [inst_2 : LT R] [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R]\n  (C : Fin 12 → Fin 12 → R),\n  OrderedCovariance96.Symmetric C →\n    OrderedCovariance96.MatchesDivisibility OrderedCovariance96.indices12 OrderedCovariance96.twoSupport C →\n      ¬OrderedCovariance96.PositiveSemidefinite C",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "OrderedCovariance96.eight_literal_indices",
+      "type_diagnostic": "OrderedCovariance96.eight_literal_indices : List.map OrderedCovariance96.indices8 (List.finRange 8) =\n  [2, 3, 12, 18, 72, 108, 432, 648]",
+      "axioms": [],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "OrderedCovariance96.eight_integer_certificate",
+      "type_diagnostic": "OrderedCovariance96.eight_integer_certificate : OrderedCovariance96.integerCertificate OrderedCovariance96.indices8\n    OrderedCovariance96.threeSupport OrderedCovariance96.a8 OrderedCovariance96.b8 =\n  -4",
+      "axioms": [
+        "propext"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "OrderedCovariance96.eight_trace_identity",
+      "type_diagnostic": "@OrderedCovariance96.eight_trace_identity : ∀ {R : Type} [inst : Lean.Grind.CommRing R] [inst_1 : LE R] [inst_2 : LT R]\n  [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] (C : Fin 8 → Fin 8 → R),\n  OrderedCovariance96.Symmetric C →\n    OrderedCovariance96.MatchesDivisibility OrderedCovariance96.indices8 OrderedCovariance96.threeSupport C →\n      ((OrderedCovariance96.quadratic C fun i => ↑(OrderedCovariance96.a8 i)) +\n          OrderedCovariance96.quadratic C fun i => ↑(OrderedCovariance96.b8 i)) =\n        -2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "OrderedCovariance96.eight_no_psd_completion",
+      "type_diagnostic": "@OrderedCovariance96.eight_no_psd_completion : ∀ {R : Type} [inst : Lean.Grind.CommRing R] [inst_1 : LE R]\n  [inst_2 : LT R] [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R]\n  (C : Fin 8 → Fin 8 → R),\n  OrderedCovariance96.Symmetric C →\n    OrderedCovariance96.MatchesDivisibility OrderedCovariance96.indices8 OrderedCovariance96.threeSupport C →\n      ¬OrderedCovariance96.PositiveSemidefinite C",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    }
+  ],
+  "kernel_replay": {
+    "status": "pass",
+    "log": "kernel.log",
+    "scope": "module-with-trusted-imports",
+    "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+    "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+    "arguments": [
+      "--verbose",
+      "SniperAuditSource"
+    ],
+    "exit_code": 0,
+    "seconds": 0.465,
+    "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+  },
+  "olean_parts_sha256": {
+    "SniperAuditSource.olean": "ceb03cd5b5857129a40a14620275f21dd3cb30b55f51e5094b5eedd5ead3d5c7"
+  },
+  "olean_sha256": "ceb03cd5b5857129a40a14620275f21dd3cb30b55f51e5094b5eedd5ead3d5c7"
+}

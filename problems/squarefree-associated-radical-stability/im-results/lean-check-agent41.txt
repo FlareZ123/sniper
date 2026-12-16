@@ -1,0 +1,11 @@
+Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)
+Original source exact blob 0dbb1554acd19051ea917bbffae9d7e77d051742: six declarations PASS on independent local replay; only standard axioms.
+'CoverProjection41.radical_colorable' depends on axioms: [propext, Quot.sound]
+'ThreeCycleRadical41.budget_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCycleRadical41.shape3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactRadical41.uniform_cost_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactRadical41.uniform_fixed_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JoinProjection41.radical_join_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactWitness41.fixed_witness_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactWitness41.exact_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+No sorryAx or custom axioms in these reported dependencies. All new code hashes match the locally compiled sources.

@@ -1,0 +1,25 @@
+{
+  "file": "ShiftedJoint91.lean",
+  "bytes": 4496,
+  "sha256": "7e43eeecc049563cd94ac88e79177693a6fc15961c0e6a6f89854904720f2515",
+  "git_blob": "cd1c0b34272ac31760170070ada4f6caa1417bf5",
+  "lean_version": "4.36.0-rc2",
+  "official_lean_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "strict_compile_command": "lean --error=hasSorry -DwarningAsError=true -o ShiftedJoint91.olean ShiftedJoint91.lean",
+  "strict_compile_exit_code": 0,
+  "kernel_command": "leanchecker --verbose ShiftedJoint91",
+  "kernel_exit_code": 0,
+  "axiom_reports": 4,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "Finite harmonic charge including zero pairs, shifted high-degree finite-family bound including zero total, and residual slope guard. Imports JointCharge91.",
+  "source_dependency": {
+    "file": "JointCharge91.lean",
+    "bytes": 4864,
+    "sha256": "f2b8686a3824d823c309003d9f74c85d4298a1145dab1c3b031400db02c34511",
+    "git_blob": "ef46699dce340083ec2ad4eac68e82b79e52edef"
+  }
+}

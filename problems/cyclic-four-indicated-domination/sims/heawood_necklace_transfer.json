@@ -1,0 +1,172 @@
+{
+  "all_three_tables_sha256": "3c091194219e3f91a8351440f77f6898469006783001ec28e9163848811aa1c6",
+  "boundary_state_statuses": {
+    "0": "untouched",
+    "1": "port dominated",
+    "2": "port selected; closed neighborhood dominated"
+  },
+  "graph": {
+    "edges": [
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        10,
+        4
+      ],
+      [
+        10,
+        9
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        11,
+        8
+      ],
+      [
+        12,
+        6
+      ],
+      [
+        12,
+        7
+      ],
+      [
+        13,
+        11
+      ],
+      [
+        13,
+        12
+      ]
+    ],
+    "incoming": 10,
+    "outgoing": 13,
+    "vertices": 14
+  },
+  "initial_boundary_value": 8,
+  "initial_internal_value": 7,
+  "integer_cost_scale": 2,
+  "nine_initial_states": [
+    {
+      "boundary_value_scaled2": 16,
+      "credited_plus_input_scaled2": 15,
+      "credited_value_scaled2": 15,
+      "incoming_status": 0,
+      "outgoing_status": 0
+    },
+    {
+      "boundary_value_scaled2": 14,
+      "credited_plus_input_scaled2": 14,
+      "credited_value_scaled2": 14,
+      "incoming_status": 0,
+      "outgoing_status": 1
+    },
+    {
+      "boundary_value_scaled2": 14,
+      "credited_plus_input_scaled2": 14,
+      "credited_value_scaled2": 14,
+      "incoming_status": 0,
+      "outgoing_status": 2
+    },
+    {
+      "boundary_value_scaled2": 14,
+      "credited_plus_input_scaled2": 15,
+      "credited_value_scaled2": 14,
+      "incoming_status": 1,
+      "outgoing_status": 0
+    },
+    {
+      "boundary_value_scaled2": 14,
+      "credited_plus_input_scaled2": 15,
+      "credited_value_scaled2": 14,
+      "incoming_status": 1,
+      "outgoing_status": 1
+    },
+    {
+      "boundary_value_scaled2": 14,
+      "credited_plus_input_scaled2": 15,
+      "credited_value_scaled2": 14,
+      "incoming_status": 1,
+      "outgoing_status": 2
+    },
+    {
+      "boundary_value_scaled2": 14,
+      "credited_plus_input_scaled2": 14,
+      "credited_value_scaled2": 13,
+      "incoming_status": 2,
+      "outgoing_status": 0
+    },
+    {
+      "boundary_value_scaled2": 14,
+      "credited_plus_input_scaled2": 14,
+      "credited_value_scaled2": 13,
+      "incoming_status": 2,
+      "outgoing_status": 1
+    },
+    {
+      "boundary_value_scaled2": 12,
+      "credited_plus_input_scaled2": 13,
+      "credited_value_scaled2": 12,
+      "incoming_status": 2,
+      "outgoing_status": 2
+    }
+  ],
+  "optimal_fresh_credited_first_indications": [
+    4,
+    9,
+    13
+  ],
+  "proved_asymptotic_ratio_upper_bound": "15/28 < 7/13",
+  "proved_necklace_upper_bound": "ceil(15*r/2) for r>=2",
+  "states_per_table": 16384,
+  "status": "author-level exact transfer obstruction; not a solution of Question 5.1"
+}

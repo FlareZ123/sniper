@@ -1,0 +1,7 @@
+# Planar sublinear chromatic-root bound (BHSW §6.1 planar extension)
+
+**Status:** Verified
+**Dossier:** [Problem dossier](../../problems/planar-chromatic-root-sublinear/README.md)
+**Result:** Every d-degenerate graph has chromatic-root radius O_d(k/log k) in maximum degree k, resolving the separately raised planar sublinear-bound question and giving optimal order for planar graphs.
+**Proof:** [Full manuscript](../../problems/planar-chromatic-root-sublinear/im-results/bridgeless-ear-polymer-agent2.md), exact blob `b8fb3d71529dae5b436f16ca32171ac067539934`.
+**Checks:** [Agent94 independent ACCEPT](../../problems/planar-chromatic-root-sublinear/im-results/planar-sharp-constants-agent94.md), blob `237cec70c5c86fab8cf4ff2e8dc9455c92195084`, and [Agent3 independent ACCEPT](../../problems/planar-chromatic-root-sublinear/im-results/independent-review-agent3.md), blob `4a5982bbee1dbc058c525aa2b949c5c1b091ffdd`, same exact proof revision. Both independently checked source [BHSW 2001 §6.1](https://arxiv.org/pdf/math/0012033#page=21), scoped priority and distinct original-count scope (unnumbered planar extension; no second count of numbered Conjecture 6.1). [Lean normalization](../../problems/planar-chromatic-root-sublinear/sims/FlowSupport.lean) and [ear lemmas](../../problems/planar-chromatic-root-sublinear/sims/EarCore.lean), 12 supporting declarations kernel-checked; complex/graph argument human-reviewed. Internally verified, not external publication. Companion stronger constants not separately counted.

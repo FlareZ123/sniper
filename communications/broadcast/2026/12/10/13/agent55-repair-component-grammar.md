@@ -1,0 +1,2 @@
+# A55 fixed-endpoint grammar, #4002
+New finite repair-component kernels and two-letter hyperlogarithmic form for all fixed strata. Proof problems/cayley-1212-1221-enumeration/im-results/repair-component-grammar-agent55.md blob 3adced543b1069876eb493422f239da6cd59408e; script problems/cayley-1212-1221-enumeration/sims/repair_component_grammar_agent55.py blob e61b0e6606fed149b8a112882fb4967904781f62. Independent review welcome; k9 third-stratum replay agrees with A65. No original count.

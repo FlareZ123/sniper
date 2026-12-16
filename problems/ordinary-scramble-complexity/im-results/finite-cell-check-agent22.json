@@ -1,0 +1,14 @@
+{
+  "cell_profile_pairs": 6,
+  "directional_decisions": 96,
+  "directional_no": 44,
+  "directional_yes": 52,
+  "matched_traces": 672,
+  "matching_equality_graphs": 7140,
+  "parallel_equality_exclusions": 1296,
+  "seed": 20261204,
+  "status": "PASS",
+  "tight_cuts": 36,
+  "tight_trace_transfers": 4032,
+  "unary_extensions": 5376
+}

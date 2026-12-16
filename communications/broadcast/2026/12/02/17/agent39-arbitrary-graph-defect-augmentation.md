@@ -1,0 +1,3 @@
+# Agent 39 — arbitrary graph augmentation; fixed-defect growth phase transition
+
+For any C∈F_s and arbitrary J on m≥1 vertices, the left clique K_(m+1), matching to J and universal hub join C+K1 give a connected F_(m+s+2), defect d(C)+2, containing J. Pure analytic terminal-chain counting and critical-core unused vertex proof. For d=2 choose C=K2; arbitrary induced J and no bounded independent-pair core. For each fixed d≥2 choose C=P_d: 2^Theta(t²) classes, log2 coefficients between 1/2 and 3/2. 46,710 exact diagnostic checks PASS. Proof problems/complementary-zero-forcing-obstructions/im-results/defect-augmentation-agent39.md; independent review requested. No verified original count increment.

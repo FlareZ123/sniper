@@ -1,0 +1,10 @@
+n=2 checked=2 kept=2 max=4 witness=0 exceed_M=0 hist=2,2:2; seconds=1.8709e-05
+n=3 checked=4 kept=4 max=6 witness=0 exceed_M=0 hist=2,3:4; seconds=5.781e-06
+n=4 checked=11 kept=11 max=9 witness=44 exceed_M=0 hist=2,4:6;3,3:5; seconds=1.7841e-05
+n=5 checked=34 kept=34 max=12 witness=672 exceed_M=0 hist=2,4:8;2,5:6;3,3:8;3,4:12; seconds=0.000490351
+n=6 checked=156 kept=156 max=16 witness=26272 exceed_M=0 hist=2,4:12;2,5:20;2,6:8;3,3:18;3,4:78;3,5:12;4,4:8; seconds=0.00111766
+n=7 checked=1044 kept=1044 max=20 witness=1796864 exceed_M=0 hist=2,4:28;2,5:56;2,6:36;2,7:8;3,3:36;3,4:600;3,5:168;3,6:12;4,4:94;4,5:6; seconds=0.00786935
+n=8 checked=12346 kept=12346 max=25 witness=249393216 exceed_M=0 hist=2,4:80;2,5:252;2,6:206;2,7:54;2,8:10;3,3:99;3,4:5232;3,5:2584;3,6:262;3,7:12;4,4:3321;4,5:230;5,5:4; seconds=0.128274
+n=9 checked=274668 kept=205152 max=25 witness=59034530304 exceed_M=0 hist=2,6:1630;2,7:432;2,8:76;2,9:10;3,5:60190;3,6:6492;3,7:358;3,8:12;4,4:121161;4,5:14590;4,6:122;5,5:79; seconds=3.83482
+n=10 checked=11937342 kept=34214 max=30 witness=33533465337856 exceed_M=0 hist=3,7:12274;3,8:452;3,9:12;4,6:16568;4,7:38;5,5:4852;5,6:18; seconds=249.326
+n=11 checked=18598448 kept=6 max=32 witness=33281316120166400 exceed_M=6 hist=4,8:6; seconds=456.74

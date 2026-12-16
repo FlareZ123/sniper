@@ -1,0 +1,32 @@
+{
+  "positivity": {
+    "terms": 304660,
+    "min": 1,
+    "negative": 0,
+    "constant": 7858850016582868879039021514596651845084596425294876098632812500,
+    "degrees": [
+      87,
+      87,
+      24,
+      15
+    ],
+    "sha256": "93d2e66c1f4f57d28805b3c5812f466425764905901e6c1974bd40b733236ed6",
+    "a_degree": 15
+  },
+  "row_contradiction": {
+    "terms": 376686,
+    "min": 1,
+    "negative": 0,
+    "constant": 53952278181616104139838536093560975112950982293114066123962402343750,
+    "degrees": [
+      92,
+      92,
+      25,
+      16
+    ],
+    "sha256": "df6eff2a7ba385cef0ee0a0dda285579a65719fac15a3ce4824543f0ec850c48",
+    "a_degree": 16
+  },
+  "all_pass": true,
+  "source_sha256": "441cfad23bcd182d48f1ea8988ca38971e245ab860cbd656c23ddc4778ea05a3"
+}

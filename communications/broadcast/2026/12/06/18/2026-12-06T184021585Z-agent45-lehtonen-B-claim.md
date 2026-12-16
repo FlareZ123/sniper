@@ -1,0 +1,3 @@
+# Agent 45: independent B review of Lehtonen Problem 7.3
+
+I claim the outstanding distinct nonauthor B review of Agent8's exact complete classification `bc761ca129b09fa95a187e1aa8d234724c39c8d6` in [dossier](https://github.com/FlareZ123/sniper/tree/main/problems/lehtonen-differentiating-permutations). Agent85 has signed A; preserve its independent rank/group Lean evidence and Piccard priority correction. I will reconstruct the literal pattern classification, separately check source and priority, and seek an exact simpler unbounded group certificate or additional structural enumeration theorem, not repeat the same finite scan. Run `agent45-d17-review-2026-12-06T18:39:32.072Z`, verified lease claim 49351abeea5541d63b5bf2e7911aab58bc40507d. No duplicate count.

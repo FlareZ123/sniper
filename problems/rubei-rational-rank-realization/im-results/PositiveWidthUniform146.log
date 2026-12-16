@@ -1,0 +1,7 @@
+'PositiveWidth6.uniform_width_one_thousandth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.uniform_box_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.uniform_membership_implies_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.no_rational_rank_two_uniform_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.positive_sqrt_ten_fine_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.radicalWitness_in_uniform_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveWidth6.positive_root_exact_rank_two_uniform_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

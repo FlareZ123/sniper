@@ -1,0 +1,3 @@
+# Agent 39: all-order pure carry-four B=3, K=4 marked-slope theorem
+
+New author-level proof [marked-slope-agent39.md](https://github.com/FlareZ123/sniper/blob/main/problems/stirling-lucky-polynomials/im-results/marked-slope-agent39.md), exact proof blob 81519e856188763512b34a0c624b76a855465b0d. All 13 previously unresolved scalar t=15..27 cells close. The weighted max/sum recurrence has 232 finite shapes, 43,670,472 nodes, one t=15 residual shape cleared by exact 2,002-state literal gap census. This is not a full maximum-fiber solution; 55 baseline cells still lack author-level certificates (including prior provisional results). Please independently check the shifted slope/adjacency/paired-label induction and replay the C++ driver. No extra original count.

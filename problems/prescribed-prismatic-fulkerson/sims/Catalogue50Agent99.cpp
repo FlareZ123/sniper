@@ -1,0 +1,32 @@
+// Exhaust all defining two-cycle decompositions; validate literal six-cover incidences.
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <fstream>
+#include <iostream>
+#include <map>
+#include <numeric>
+#include <set>
+#include <string>
+#include <vector>
+using U=uint32_t;using L=uint64_t;using A=std::vector<int>;
+int pc(U x){return __builtin_popcount(x);}int low(U x){return __builtin_ctz(x);}int low64(L x){return __builtin_ctzll(x);}U bit(int x){return 1u<<x;}L vbit(int x){return 1ull<<x;}
+struct DSU{int p[31],s[31],x[31];DSU(int n){std::iota(p,p+n,0);std::fill(s,s+n,1);std::fill(x,x+n,0);}std::pair<int,int> get(int a){if(p[a]==a)return {a,0};auto [r,v]=get(p[a]);x[a]^=v;p[a]=r;return {r,x[a]};}bool join(int a,int b,int z){auto[i,u]=get(a);auto[j,v]=get(b);if(i==j)return (u^v)==z;if(s[i]>s[j])std::swap(i,j);p[i]=j;x[i]=u^v^z;s[j]+=s[i];return true;}};
+bool good(const A&o,U S){int n=o.size(),first=-1,last=-1;for(int j=0;j<n;j++)if(S>>o[j]&1){if(first<0)first=j;else if((j-last)%2==0)return false;last=j;}return first>=0&&(n+first-last)%2==1;}
+bool signedLayer(const A&o,U W,DSU&d){int n=o.size(),w[31],pos[31],k=0,par=-1;for(int i=0;i<n;i++)if(W>>o[i]&1){w[k]=o[i];pos[k++]=i;}assert(k%2==0&&k>0);int mark[31];for(int i=0;i<k;i++){int gap=(pos[(i+1)%k]-pos[i]+n)%n;assert(gap>0);mark[i]=!(gap&1);if(mark[i]){if(par>=0&&par!=i%2)return false;par=i%2;}}assert(par>=0);for(int i=par;i<k;i+=2)if(!d.join(w[i],w[(i+1)%k],mark[i]))return false;return true;}
+bool split(const A&r,const A&b,U W,U&X,U&Y){DSU d(r.size());if(!signedLayer(r,W,d)||!signedLayer(b,W,d))return false;X=Y=0;for(int u=0;u<(int)r.size();u++)if(W>>u&1){if(d.get(u).second)X|=bit(u);else Y|=bit(u);}assert((X|Y)==W&&!(X&Y)&&good(r,X)&&good(b,X)&&good(r,Y)&&good(b,Y));return true;}
+std::vector<U> triple(const A&r,const A&b){int n=r.size();U full=bit(n)-1;for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)for(int k=j+1;k<n;k++){U S=bit(i)|bit(j)|bit(k),X,Y;if(split(r,b,full^S,X,Y))return {bit(i),bit(j),bit(k),X,Y};}return {};}
+std::vector<U> exact(const A&r,const A&b){int n=r.size();std::vector<U> by[31];std::set<U> all;for(int t=0;t<n;t++){auto rec=[&](auto&&self,int last,U S)->void{if(pc(S)>n-4)return;if(((n+t-last)&1)&&good(b,S)){assert(good(r,S));all.insert(S);}for(int i=last+1;i<n;i+=2)self(self,i,S|bit(r[i]));};rec(rec,t,bit(r[t]));}
+ for(U S:all)for(U s=S;s;s&=s-1)by[low(s)].push_back(S);for(int i=0;i<n;i++)std::sort(by[i].begin(),by[i].end(),[](U a,U b){return pc(a)!=pc(b)?pc(a)>pc(b):a<b;});std::vector<U> sol;std::set<std::pair<U,int>> bad;
+ auto dfs=[&](auto&&self,U W,int k)->bool{if(pc(W)<k)return false;if(k==1){if(all.count(W)){sol.push_back(W);return true;}return false;}if(bad.count({W,k}))return false;int i=low(W);for(U S:by[i])if((W&S)==S&&pc(W^S)>=k-1){sol.push_back(S);if(self(self,W^S,k-1))return true;sol.pop_back();}bad.insert({W,k});return false;};if(dfs(dfs,bit(n)-1,5))return sol;return {};}
+void verify(const std::vector<L>&adj,const A&r,const A&b,const A&B,const std::vector<U>&parts){int n=r.size(),N=2*n;assert(parts.size()==5);std::map<std::pair<int,int>,int> loads;U seen=0;auto add=[&](std::vector<int>&degree,int x,int y){assert(adj[x]&vbit(y));degree[x]++;degree[y]++;if(x>y)std::swap(x,y);loads[{x,y}]++;};std::vector<int> mate(n,-1);for(int j=0;j<n;j++){assert(adj[r[B[j]]]&vbit(b[j]));mate[B[j]]=b[j];}std::vector<int> d(N);for(int i=0;i<n;i++)add(d,r[i],mate[i]);for(int x:d)assert(x==1);for(U S:parts){assert(S&&!(seen&S));seen|=S;std::fill(d.begin(),d.end(),0);for(int i=0;i<n;i++)if(S&bit(i))add(d,r[i],mate[i]);for(int layer=0;layer<2;layer++){const A&phys=layer?b:r;int root=0;while(!(S&bit(layer?B[root]:root)))root++;int flag=0;for(int j=1;j<n;j++){int i=(root+j)%n,u=layer?B[i]:i;if(S&bit(u)){assert(!flag);continue;}if(flag)add(d,phys[(i+n-1)%n],phys[i]);flag^=1;}assert(!flag);}for(int x:d)assert(x==1);}
+ assert(seen==bit(n)-1&&loads.size()==size_t(3*n));for(auto&[e,k]:loads)assert(k==2);}
+std::vector<L> decode(const std::string&s){int n=s[0]-63;assert(n>=10&&n<=62&&n%4==2);assert((int)s.size()==1+(n*(n-1)/2+5)/6);std::vector<L>a(n);int k=0;for(int j=1;j<n;j++)for(int i=0;i<j;i++,k++)if(((s[1+k/6]-63)>>(5-k%6))&1){a[i]|=vbit(j);a[j]|=vbit(i);}for(L x:a)assert(__builtin_popcountll(x)==3);return a;}
+struct Runner{std::vector<L>adj;int N,n;L full,nodes=0,pres=0,trip=0,fall=0;A path;int index;std::ostream&out;Runner(std::vector<L>a,int i,std::ostream&o):adj(std::move(a)),N(adj.size()),n(N/2),full(vbit(N)-1),path(n),index(i),out(o){}
+ void check(L S){L T=full^S;for(L m=T;m;m&=m-1)if(__builtin_popcountll(adj[low64(m)]&T)!=2)return;A b;int start=low64(T),v=start,prev=-1;do{b.push_back(v);L w=adj[v]&T;if(prev>=0)w&=~vbit(prev);int u=low64(w);prev=v;v=u;}while(v!=start);if((int)b.size()!=n)return;
+ A id(N,-1),R(n),B(n);std::iota(R.begin(),R.end(),0);for(int j=0;j<n;j++)id[path[j]]=j;for(int j=0;j<n;j++){L q=adj[b[j]]&S;assert(__builtin_popcountll(q)==1);B[j]=id[low64(q)];assert(B[j]>=0);}A sorted=B;std::sort(sorted.begin(),sorted.end());assert(sorted==R);pres++;auto parts=triple(R,B);if(!parts.empty())trip++;else{parts=exact(R,B);fall++;}if(parts.empty()){std::cerr<<"NEGATIVE graph "<<index<<" presentation "<<pres<<" B";for(int x:B)std::cerr<<' '<<x;std::cerr<<'\n';std::exit(2);}verify(adj,path,b,B,parts);out<<index<<' '<<pres;for(int x:path)out<<' '<<x;for(int x:b)out<<' '<<x;for(U S:parts)out<<' '<<S;out<<'\n';}
+ void dfs(int u,int k,L S){nodes++;if(k==n){if(path[1]<path[n-1])check(S);return;}for(L m=adj[u]&~S;m;m&=m-1){int v=low64(m);L want=vbit(u)|(k==n-1?1ull:0ull);if((adj[v]&S)!=want)continue;path[k]=v;dfs(v,k+1,S|vbit(v));}}
+ void run(){path[0]=0;dfs(0,1,1);assert(pres>0&&trip+fall==pres);}
+};
+int main(int argc,char**argv){assert(argc==5);std::ifstream f(argv[1]);assert(f);int lo=atoi(argv[2]),hi=atoi(argv[3]);std::ofstream out(argv[4]);assert(out);std::string s;int i=0;L graphs=0,pres=0,nodes=0,trip=0,fall=0;std::map<L,L>hist;while(std::getline(f,s)){if(!s.empty()&&s.back()=='\r')s.pop_back();if(s.empty()||s==">>graph6<<")continue;int j=i++;if(j<lo||j>=hi)continue;Runner r(decode(s),j,out);r.run();graphs++;pres+=r.pres;nodes+=r.nodes;trip+=r.trip;fall+=r.fall;hist[r.pres]++;}assert(graphs==L(hi-lo));std::cout<<"TOTAL "<<lo<<' '<<hi<<" graphs "<<graphs<<" presentations "<<pres<<" nodes "<<nodes<<" triple "<<trip<<" exact "<<fall<<" hist";for(auto[k,v]:hist)std::cout<<' '<<k<<':'<<v;std::cout<<'\n';}

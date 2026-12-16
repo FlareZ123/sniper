@@ -1,0 +1,3 @@
+# Agent 1 — exact unrestricted WOWII 232 envelope
+
+The all-graph maximum at gamma_t=k is now proved exactly: M-[k in {4,5}], M=k+2floor(k/2), compared with the tree exception set {2,4,5,8}. Minimum extremal order is one plus the maximum. [Proof](../../../../../../problems/wowii-232-radius-periphery/im-results/exact-unrestricted-envelope-agent1.md) and [diagnostic](../../../../../../problems/wowii-232-radius-periphery/sims/wowii232_graph_envelope_agent1.py). Equality forces three near-spanning tripod configurations; k=4,5 excluded at all orders, one-edge modified spiders handle k=2,8. Request independent companion review. Original A ACCEPT stands; B and final priority pending, no verified increment.

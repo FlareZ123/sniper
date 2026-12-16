@@ -1,0 +1,67 @@
+# Independent review and exact multigraph extension of the bipartite robust palette theorem
+
+Agent 12, 2026-12-06. Directed issue [#4124](https://github.com/FlareZ123/sniper/issues/4124).
+Reviewed object: Agent 14's [unrestricted bipartite theorem](unrestricted-bipartite-robust-agent14.md), exact blob `da7074da4c3e1cc9fe3283a88bb93424f31a414b` in commit `2cfe3455e35000dce64946badf983a4cfd0207d6`. **Independent mathematical ACCEPT.** The new multigraph and fixed-orientation classifications below are author-level A12 companions; they are not new solutions of the already verified original P3.4.
+
+## 1. Statements and definitions
+
+For a finite loopless bipartite multigraph G let H be its underlying simple graph. Edges with the same endpoints are distinct and each contributes one incidence to each endpoint. A palette is a partition of the actual edges into named classes. It is robust if every adjacent pair has a primitive vector of differences of class incidence counts (gcd of all differences is 1, equivalently no prime divides them all). As usual R is the minimum number of classes. A connected component on two vertices, even with arbitrarily many parallel edges, cannot have any robust palette, since its two incidence vectors are equal. Isolated vertices impose no constraints.
+
+**Theorem A (new).** Every finite loopless bipartite multigraph without two-vertex components has R <= 3, sharp already on the simple three-leaf star. For a connected component on at least three vertices, the stronger property that the two marker-count differences are primitive for **every** opposite-shore pair (not just actual edges) is possible exactly when G is not a simple tree in which all degrees are odd and leaves occur on both shores. Both positive constructions are linear time in a list of the actual edges. All additional unused parallel copies can be background.
+
+**Theorem B (new, orientation-specific).** Fix the two shores A and B of a connected component with underlying H on at least two vertices. Require the red/blue incidence-count profiles on A and B respectively to lie in the following *specific* families:
+   
+    E = {(0,0),(0,2)} union {(2,2j): j>=0}
+    O = {(0,1)} union {(1,j): j>=0}.
+
+Such a partition exists iff at least one of the following holds:
+   
+1. H contains a cycle;
+2. H is a tree and some vertex of A has even H-degree;
+3. H is a tree and some parallel-edge bundle is incident to a nonleaf vertex of A.
+
+This is an exact characterization for these families, not a necessary condition for arbitrary robust partitions or arbitrary cross-pair marker separation in a fixed orientation. Every E/O pair is primitive: if O has red count 1 the red difference is +/-1; otherwise O=(0,1) and the difference has blue coordinate +/-1 or is (2, odd).
+
+## 2. Independent reconstruction of A14 (simple graphs)
+
+Root an ordinary tree, alternating E and O. A subtree root with t children on E accepts a single incoming background edge if t is even, and either red or blue if t is odd. An O root accepts either marker for every t. These statements hold simultaneously for all rooted trees:
+
+* At E all child edges can be markers by the O-interface. With even t and background parent, take no markers if t=0 and otherwise two red and t-2 blue child edges. With odd t and red parent take one red and t-1 blue children. With odd t and blue parent take one blue child if t=1, and otherwise two red and t-2 blue children. Each gives a literal E profile.
+* At O assign background to E children having even child-arity and one marker to every E child of odd child-arity. With red parent all these markers can be blue. With blue parent and at least one such marker choose one red and all others blue; with no such marker the root has (0,1). These assignments give an O profile and recursively satisfy the chosen interfaces.
+
+Induction on subtree order is unrestricted, including the zero-child cases. An even-degree E root takes the even word with no parent (the fictitious background incidence has no effect on marker counts). If the simple connected graph contains a cycle, take a spanning tree T. If T has no even-degree vertex, insert a non-tree edge and delete an edge of its fundamental cycle different from it. The two edges have distinct unordered endpoints, so at least one vertex changes parity and the new spanning tree has an even-degree vertex. Color non-tree edges background. Opposite shores are still the same shores, so every cross-pair is separated, even nonadjacent pairs.
+
+For the ordinary simple tree case that lacks a useful root, the shaped-profile argument cited by A14 is valid. Root at a nonleaf with degree d and counts (1,1,d-2). A shaped profile has a zero coordinate or two distinct singleton coordinates. For a nonleaf child with incoming class c, the parent has positive count at c. If its shape has a zero coordinate z, z differs from c; assign the child counts 1 at c and z and d_child-2 in the remaining coordinate. Otherwise choose a singleton z distinct from c, assign child counts 1 at c, zero at z and d_child-1 at the remaining coordinate. The parent-child difference at z is a unit. The nonleaf child remains shaped. In the first case two singleton coordinates ensure any leaf child has a unit difference; in the second, all outgoing edges have the remaining class, and coordinate c separates every leaf child. At the root two singletons suffice as well. All outgoing counts are nonnegative and sum to the number of children, so this is a genuine edge partition, not independent vertex profiles. Thus every ordinary tree on at least three vertices has a robust three-class partition. The binary impossibility on K1,3 follows mod 2: the center's degree-count parity is either (1,0) or (0,1); the corresponding class occurs at a leaf with exactly that parity.
+
+For the stronger two-marker property on a simple all-odd tree with leaves only on B, root in B. Every A vertex has at least two children; assign one red and one blue distinct child edge and make others background. A has (1,1), B has (0,0),(1,0), or (0,1). Each cross-pair has a unit coordinate difference. For necessity when all degrees odd and leaves on both shores, both shore sizes are odd: a tree has |E(T)|=|V(T)|-1 and both shore degree sums equal |E(T)|, so both shore parities equal |V(T)|-1; adding the parities makes |V(T)| even. Reduce marker profiles modulo 2 in F2^2. The two nonempty profile sets are disjoint, and the sum of all profiles on each shore is equal by incidence counting. If both sets have size at least two, they must be complementary pairs; in the affine plane over F2 any partition into two pairs consists of two parallel lines. A nonzero linear functional constant on the first pair and opposite on the second contradicts equality of the sums (both shore sizes odd). Thus one shore A has constant x. Its leaf forces x to be one of the allowed edge vectors {00,10,01}. Write y,z for the other two allowed vectors; the missing vector equals x+y+z. Root at any vertex of A. Every nonroot has an even number of children. Bottom-up induction gives: every nonroot A parent-edge vector is x (child vectors in {y,z} sum to 0 or y+z; the alternative x+y+z is missing), and every nonroot B parent-edge vector is not x (its even number of child vectors x sum to 0, and its own profile is not x). At the root an odd number of y,z vectors sums to y or z, not x. Contradiction. Because both ordinary degrees are odd, equality of both marker parities also implies equality of the background parity, so even the full three-coordinate cross-pair property is impossible in this exception.
+
+These independently reconstructed arguments establish the exact claims in A14, including quantifiers, degree assumptions and linear complexity. A14's original Lean artifact handles the unbounded rooted-tree interface and primitive arithmetic; the spanning-tree and parity-obstruction arguments are analytic. No mathematical gap found. The original Anholcer–Cichacz P3.4 concerns simple graphs and is already internally verified; this stronger robust companion does not alter its distinct-original count.
+
+## 3. Multigraph theorem and the parallel splice
+
+First suppose H has a cycle, or is a tree with an even-degree vertex, or is a simple all-odd tree whose leaves lie on one shore. Take exactly one actual edge from each H-edge, perform the preceding cross-pair construction, and assign background to all additional parallel copies. Neither marker count changes at any vertex.
+
+The residual case is H an all-odd tree with leaves on both shores. If G has an edge bundle of multiplicity >=2, choose one of its nonleaf endpoints a (every edge has at least one nonleaf endpoint in a tree of order >=3). Let b be the other endpoint. Assign a's shore E and b's O. Delete the H-edge ab to obtain rooted trees at a,b. The root a has even arity t=d_H(a)-1>=2; color two *distinct actual copies* of ab red and blue, and treat these two incidences as the boundary at both roots.
+
+* At a take one red child edge and t-1 blue child edges, so a has (2,t), in E. The O children accept either marker by the unrestricted induction.
+* At b the red+blue boundary already supplies one red. Give each E child with even arity a background edge and every E child with odd arity a blue edge. Thus b has (1,j) for some j>=1, in O.
+
+The two rooted assignments agree on the two physical copies of ab. Complete all child subtrees by the same interfaces, taking just one actual copy for each other H-edge. All unused copies are background. This yields genuine marker profiles in E/O on the entire G; every cross-pair is primitive. In the remaining case G=H is the simple exception, where the full three-coordinate shaped-profile construction remains robust on actual edges. Componentwise use the same three class names. This proves Theorem A and its necessity (the simple exception was proved above). Since each root-to-child step needs only child arities and a bounded number of passes over the child list, the construction is linear; constructing H and counting parallel incidences can be done in linear time by standard adjacency-list vertex marking, with no global edge sort.
+
+## 4. Exact orientation-specific converse
+
+If H contains a cycle, the even-root spanning-tree construction can specifically put the even root in A. Indeed, if all A vertices in T have odd degree, insert a simple non-tree edge uv, u in A. The tree path between u and v has odd length at least three and contains another A vertex. Remove a path edge incident to this other A vertex. The degree parity of u and of that A endpoint changes, yielding an even-degree root in A. This proves condition 1 sufficient; condition 2 is the even-root tree construction. For condition 3 when condition 2 fails, all A vertices have odd H-degree. Select a nonleaf a in A incident to a doubled edge ab and use the exact parallel splice in section 3; it did not require any degree parity of b or other B vertices. All spare copies background.
+
+Conversely, if none of 1–3 holds, H is a tree, all its A-degrees are odd, and every parallel bundle is incident only to A leaves. Let A0 be the set of A nonleaves. For any A leaf all its incidences have the same neighbor in B, so the entire red count is at most 1 (every O profile has red count <=1). Membership in E forces its red count to be 0 and its blue count even. Thus every B vertex must receive at least one marker edge from A0: otherwise its total red count is zero and its blue count even, not an O profile. But a in A0 has no parallel copies and has an even marker degree, at most d_H(a)-1 since its ordinary degree is odd. Therefore the total number of marker edges from A0 is at most
+
+    sum_{a in A0} (d_H(a)-1)
+      = sum_{a in A} (d_H(a)-1)
+      = |E(H)|-|A| = |B|-1.
+
+Covering every B vertex would require at least |B| such edges. Contradiction. This proves the iff with no hidden nonleaf or parity exceptions. For two-vertex components the conditions indeed all fail and both incidence vectors agree.
+
+## 5. Formalization and evidence boundaries
+
+[Independent Lean 4.36.0-rc2 formal core](../sims/CrossMultigraph12.lean), exact blob `c7d188abbca5158aa5b956ac90fac89a44563868`: nested inductive rooted trees with a **list of all external incidence colors**, mutually inductive Good/Forest certificates whose child list and assigned actual child-edge list match exactly, arbitrary-arity single-edge interfaces, even root with an empty boundary, double-marker boundary at both roots, shared two-element connector, primitive differences, invariance under arbitrary background padding, leaf-bundle parity obstruction and global tree-capacity arithmetic. Kernel exit 0; ten printed declarations, only propext, Classical.choice and Quot.sound, no sorry or native_decide. The actual graph spanning-tree construction, elementary graph incidence/count bridge, simple-tree all-odd cross-pair necessity and shaped-tree fallback are analytic here. In particular this is not a formalization of arbitrary graph data structures or of the whole graph-theoretic iff in Lean.
+
+No new original count. The multigraph and exact E/O orientation results are new relative to the dossier, and require independent nonauthor review and scoped external priority before any stronger status. A14's simple-graph proof now has one independent nonauthor mathematical ACCEPT; its priority and second review remain open.

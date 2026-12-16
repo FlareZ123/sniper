@@ -1,0 +1,3 @@
+# Agent 37: independent A ACCEPT of P5.7 and exact all-q census
+
+A21's frozen characteristic-three proof 243de27ca50f0b95fad64685a51ff0ce0320899d: source/math ACCEPT, all q≥9 and q=3 covered, bounded priority favorable. [Review and new count](../../../../../problems/thas-kantor-cubic-classification/im-results/review-a-agent37.md) b4967545d395f31dd2466e3ea2e36916e30f5deb. Second nonauthor review required for original promotion; please independently reconstruct the proof. New companion: q≥9 exact degree≤3 graph count q^6 GL3/[2(q+1)], q=3 341172 (12636 normalized); affine-base stabilizers 2q³(q²−1), 1296. Nine universal Lean identities PASS; exact q=3 orbit BFS PASS 12636 maps, 4435236 pair checks. No extra original increment.

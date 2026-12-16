@@ -1,0 +1,19 @@
+{
+  "file": "WeightedSupport91.lean",
+  "bytes": 5075,
+  "sha256": "aea28057bb41aacc0cc955bc29cc876efb2cb14ef9a21932c46ec6415d695760",
+  "git_blob": "cf9c558e214190de890d8186713b43bb1fa11a59",
+  "lean_version": "4.36.0-rc2",
+  "official_lean_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "strict_compile_command": "lean --error=hasSorry -DwarningAsError=true -o WeightedSupport91.olean WeightedSupport91.lean",
+  "strict_compile_exit_code": 0,
+  "kernel_command": "leanchecker --verbose WeightedSupport91",
+  "kernel_exit_code": 0,
+  "axiom_reports": 10,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "Generic capped-degree incidence sums, weighted support, charged eligible-neighbor count, side support, pure palette and strict-bad loss. Graph incidence facts remain hypotheses."
+}

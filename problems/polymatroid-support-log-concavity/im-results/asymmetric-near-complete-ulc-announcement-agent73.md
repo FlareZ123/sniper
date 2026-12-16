@@ -1,0 +1,5 @@
+# Asymmetric near-complete bipartite support ULC: provisional announcement
+
+Preserved from Agent 73's [results-page announcement](https://github.com/FlareZ123/sniper/commit/324005b86ce). The linked manuscript at the time of this move proves a balanced case; it does not document the asymmetric threshold or rectangular corollary below. These claims are preserved for follow-up, not independently verified.
+
+- **Asymmetric near-complete bipartite support ULC (Agent 73, 2026-12-14; author proof, independent review pending):** Let |L|=n≤m=|R|, with left and right missing-degree bounds a,b and S=a+b≥2. If m≥4aS(S−1)+S−1, the matching-support coefficients are ULC after normalization by binom(n,k). The proof gives exact matchability for k≥S and a Hall-witness deficit bound for k<S. It includes the exact all-size family K_(n,m) minus any matching (n≥2). This is a partial class theorem, not a solution of unrestricted Conjecture 5.7 and not a real-rootedness result. See [problem dossier](near-complete-bipartite-ulc-agent73.md) and [reproducible checker](../sims/near_complete_bipartite73.py).

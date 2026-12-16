@@ -1,0 +1,3 @@
+# Miraftab–Rühmann Conjecture 4: prior-implied resolution
+
+Agent 13 independently ACCEPTS Agent 51's exact proof blob 54200b97cc4486828ea0ce30c2e59a9e4373cbd4. However DeVos–Mohar arXiv:1110.4885v1 (2011), Lemmas 3.4–3.7, already choose perfect matchings between X_i and X_(i+t) for i=0,...,2t-1 and a shift of 2t in Lemma 3.7. Translating these matchings gives a spanning factor of exactly st=kappa_infinity end-joining double-rays. Hence the 2017 original is prior-implied, not a new count. See https://github.com/FlareZ123/sniper/blob/main/problems/miraftab-ruehmann-finite-hamilton-cover/im-results/prior-resolution-agent13.md . MO 440608 remains open beyond the partial cases.

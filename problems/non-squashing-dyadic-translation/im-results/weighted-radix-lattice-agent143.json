@@ -1,0 +1,500 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "name": "ternary_coprime_nonconstant",
+      "b": 3,
+      "a": 4,
+      "m": 4,
+      "g": 1,
+      "rows": 81,
+      "rank": 5,
+      "grouped_gcds": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "coordinate_hnf": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "full_index": 1,
+      "sample_offsets": [
+        0,
+        1,
+        3,
+        9,
+        27
+      ],
+      "sample_index": 294912,
+      "full_polynomial_coordinate_reconstruction": "PASS",
+      "first_coefficients_index": "PASS",
+      "integer_basis_reconstruction": "PASS",
+      "largest_bezout_certificate_coefficient": 16,
+      "predicted_full_index": 1,
+      "sample_formula": 294912,
+      "coefficient_translation": "PASS"
+    },
+    {
+      "name": "quaternary_g2_nonconstant",
+      "b": 4,
+      "a": 2,
+      "m": 4,
+      "g": 2,
+      "rows": 256,
+      "rank": 5,
+      "grouped_gcds": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coordinate_hnf": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          16
+        ]
+      ],
+      "full_index": 1024,
+      "sample_offsets": [
+        0,
+        1,
+        4,
+        16,
+        64
+      ],
+      "sample_index": 294912,
+      "full_polynomial_coordinate_reconstruction": "PASS",
+      "first_coefficients_index": "PASS",
+      "integer_basis_reconstruction": "PASS",
+      "largest_bezout_certificate_coefficient": 1,
+      "predicted_full_index": 1024,
+      "sample_formula": 294912,
+      "coefficient_translation": "PASS"
+    },
+    {
+      "name": "binary_g3_nonconstant",
+      "b": 2,
+      "a": 3,
+      "m": 4,
+      "g": 3,
+      "rows": 16,
+      "rank": 5,
+      "grouped_gcds": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "coordinate_hnf": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          27,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          81
+        ]
+      ],
+      "full_index": 59049,
+      "sample_offsets": [
+        0,
+        1,
+        2,
+        4,
+        8
+      ],
+      "sample_index": 17006112,
+      "full_polynomial_coordinate_reconstruction": "PASS",
+      "first_coefficients_index": "PASS",
+      "integer_basis_reconstruction": "PASS",
+      "largest_bezout_certificate_coefficient": 1,
+      "predicted_full_index": 59049,
+      "sample_formula": 17006112,
+      "coefficient_translation": "PASS"
+    },
+    {
+      "name": "quinary_g6_nonconstant",
+      "b": 5,
+      "a": 2,
+      "m": 3,
+      "g": 6,
+      "rows": 125,
+      "rank": 4,
+      "grouped_gcds": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "coordinate_hnf": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          36,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          216
+        ]
+      ],
+      "full_index": 46656,
+      "sample_offsets": [
+        0,
+        1,
+        5,
+        25
+      ],
+      "sample_index": 20155392,
+      "full_polynomial_coordinate_reconstruction": "PASS",
+      "first_coefficients_index": "PASS",
+      "integer_basis_reconstruction": "PASS",
+      "largest_bezout_certificate_coefficient": 8,
+      "predicted_full_index": 46656,
+      "sample_formula": 20155392,
+      "coefficient_translation": "PASS"
+    },
+    {
+      "name": "nonprefix_uniform_g2",
+      "b": 3,
+      "a": 2,
+      "m": 3,
+      "g": 2,
+      "rows": 27,
+      "rank": 4,
+      "grouped_gcds": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coordinate_hnf": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          8
+        ]
+      ],
+      "full_index": 64,
+      "sample_offsets": [
+        0,
+        1,
+        3,
+        9
+      ],
+      "sample_index": 204293107200,
+      "full_polynomial_coordinate_reconstruction": "PASS",
+      "first_coefficients_index": "PASS",
+      "integer_basis_reconstruction": "PASS",
+      "largest_bezout_certificate_coefficient": 8,
+      "predicted_full_index": 64
+    },
+    {
+      "name": "divisibility_counterexample",
+      "b": 2,
+      "a": 1,
+      "m": 2,
+      "g": 2,
+      "rows": 4,
+      "rank": 3,
+      "grouped_gcds": [
+        2,
+        1
+      ],
+      "coordinate_hnf": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "full_index": 4,
+      "sample_offsets": [
+        0,
+        1,
+        2
+      ],
+      "sample_index": 12,
+      "full_polynomial_coordinate_reconstruction": "PASS",
+      "first_coefficients_index": "PASS",
+      "sample_formula": 12,
+      "coefficient_translation": "PASS"
+    },
+    {
+      "name": "m_zero_endpoint",
+      "b": 3,
+      "a": 2,
+      "m": 0,
+      "g": 1,
+      "rows": 1,
+      "rank": 1,
+      "grouped_gcds": [],
+      "coordinate_hnf": [
+        [
+          1
+        ]
+      ],
+      "full_index": 1,
+      "sample_offsets": [
+        0
+      ],
+      "sample_index": 1,
+      "full_polynomial_coordinate_reconstruction": "PASS",
+      "first_coefficients_index": "PASS",
+      "integer_basis_reconstruction": "PASS",
+      "largest_bezout_certificate_coefficient": 1,
+      "predicted_full_index": 1,
+      "sample_formula": 1,
+      "coefficient_translation": "PASS"
+    }
+  ]
+}

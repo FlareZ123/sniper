@@ -1,0 +1,12 @@
+{
+  "SymmetricFullMiddleWedge61.two_power_capacity": "∀ (k : Nat), k+1 ≤ 2^k",
+  "SymmetricFullMiddleWedge61.six_power_capacity": "∀ (k : Nat), (k+1)^2*(k+2) ≤ 2*6^k",
+  "SymmetricFullMiddleWedge61.root_constants": "(958/64-1 : Rat)>12 ∧ (127/1915 : Rat)<1/10 ∧\n    (((39/10)^2-2)/2 : Rat)>5 ∧\n    (1000*1916^2 : Nat)<2*6^127 ∧\n    (9/4 : Rat)<6^63",
+  "SymmetricFullMiddleWedge61.multiplier_bounds": "(2/(2-1/320)^3 : Rat)<13/50 ∧\n    (641/640 : Rat)*(13/50)^2/4<9/500 ∧\n    (1/(3-2/320)^4 : Rat)<3/200 ∧\n    (1/(3-2/320-1/640) : Rat)<8/23",
+  "SymmetricFullMiddleWedge61.kernel_bounds": "(1+1/640^2+2*(641/640)/1915^2 : Rat)<101/100 ∧\n    (3*(641/640) : Rat)<31/10 ∧\n    (2*(641/640) : Rat)<21/10 ∧\n    (2+1/320 : Rat)<21/10 ∧\n    (1-2/320-3*(641/640)/1915 : Rat)>0 ∧\n    (3-1/320-(1/320)^2-4*(641/640)/1915 : Rat)>0 ∧\n    (1-1/320-(1/320)^2-6*(641/640)/1915 : Rat)>9/10 ∧\n    (1-2/320-2/1915 : Rat)>9/10 ∧\n    (1+(641/640)/1915^2 : Rat)<101/100 ∧\n    (641/640 : Rat)<21/20 ∧\n    (2-2/320-(1/320)^2-2*(641/640)/1915 : Rat)>0 ∧\n    (2-2/320-(2+1/320)/1915 : Rat)>0 ∧\n    (5-8/320-3/640 : Rat)>0 ∧\n    (1-12/320-6*(1/320)^2-30*(641/640)/1915 : Rat)>0",
+  "SymmetricFullMiddleWedge61.positive_reserves": "(9/500 : Rat)*2*3*(21/10)<3/10 ∧\n    (1/2-1/3200-17/150 : Rat)>1/3 ∧\n    (15/23-(7/25)*(8/23)/1000 : Rat)>3/5 ∧\n    (1-7/125-83/300 : Rat)>3/5 ∧\n    (9/40-(4/25+19/100)/3 : Rat)>1/10",
+  "SymmetricFullMiddleWedge61.cross_kernel": "∀ (m r t s : Rat), (2*m-r+2)*(m+1)*t*(t+s)-m*(m+1)*(t+s)*(t-2*s)+(r-1)*(m+1)*t*(t-2*s)-(r-1)*(2*m-r+2)*t*(t-s)=(m^2-2*m*r+4*m+r^2-3*r+3)*t^2+(3*m^2-m*r+5*m-r^2+2)*t*s+2*m*(m+1)*s^2",
+  "SymmetricFullMiddleWedge61.square_kernel": "∀ (m r t s : Rat), (2*m-r+2)*(t+s)-(r-1)*(t-2*s)=(2*m-2*r+3)*t+(2*m+r)*s",
+  "SymmetricFullMiddleWedge61.last_kernel": "∀ (m r t s : Rat), m*(m+1)*(t+s)^2-2*(r-1)*(m+1)*t*(t+s)+(r-1)^2*t*(t-s)=(m^2-2*m*r+3*m+r^2-4*r+3)*t^2+(2*m^2-2*m*r+4*m-r^2+1)*t*s+m*(m+1)*s^2",
+  "SymmetricFullMiddleWedge61.quartic_kernel": "∀ (m r A : Rat), 6*((2*m^2-2*m*r+4*m-r^2+1)*A-2*m*(m+1))-(11*A+18)*m*(m+1)=A*(m^2-12*m*r+13*m-6*r^2+6)-30*m*(m+1)"
+}

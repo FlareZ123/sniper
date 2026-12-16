@@ -1,0 +1,43 @@
+{
+  "checks": [
+    "Every attainable capped root profile and its total residual multiplicity",
+    "Minimum cost, minimum-cost multiplicity, and canonical actual retained witness",
+    "Full/downward/upward cost and witness-count summaries",
+    "Full/down/up change polynomials from cap=original_gamma+1",
+    "Optional exact-gamma spectrum from a separate cap=n pass where needed",
+    "Empty-child complete deletion cost and all-zero deletion weights"
+  ],
+  "counts": {
+    "all_zero_weight_cases": 111,
+    "change_polynomials_compared": 1662,
+    "dp_states": 35503,
+    "graphs": 554,
+    "induced_residuals": 18699,
+    "objective_summaries_compared": 1662,
+    "polynomial_coefficients_compared": 5181,
+    "root_profile_states_compared": 5259,
+    "selected_sets": 176008
+  },
+  "default_scope": "XP capped profiles suffice for weighted stability, multiplicities, and all three change polynomials",
+  "exact_gamma_spectrum_scope": "The optional richer cap=n pass is not claimed XP in original gamma",
+  "execution": "Exact source executed in one Python process",
+  "labeled_cographs_by_order_0_to_5": [
+    1,
+    1,
+    2,
+    8,
+    52,
+    472
+  ],
+  "rational_weight_case": "PASS",
+  "sampled_cographs_by_order": {
+    "6": 6,
+    "7": 6,
+    "8": 6
+  },
+  "scope": "Small exact reference checks; no general performance certificate",
+  "seed": 170717,
+  "source_path": "problems/strong-domination-stability/sims/cograph-profile-counting-agent17.py",
+  "source_sha256": "00742a140f5bac25f364f4cbcb133e2a9d3d12d6267ce1c2b28ceec6d55c2954",
+  "status": "PASS"
+}

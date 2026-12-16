@@ -1,0 +1,40 @@
+{
+  "accepted": true,
+  "squared_threshold_algebraic_degree": 49,
+  "threshold_algebraic_degree": 98,
+  "discriminant_identity_degree_bounds": [
+    62,
+    48
+  ],
+  "discriminant_identity_primes": [
+    1000000007,
+    1000000009,
+    1000000021,
+    1000000033
+  ],
+  "resultant_identity_degree_bound": 481,
+  "resultant_identity_primes": 35,
+  "resultant_coefficient_bound_bits": 1045,
+  "resultant_modulus_bits": 1047,
+  "unique_double_quartic_root_certified": true,
+  "all_extraneous_factors_excluded": true,
+  "univariate_root_unique_in_inherited_box": true,
+  "irreducibility_factor_degrees": {
+    "7": [
+      1,
+      2,
+      12,
+      16,
+      18
+    ],
+    "19": [
+      11,
+      38
+    ]
+  },
+  "squared_threshold_norm": "43046721/860689826115656",
+  "norm_2_adic_valuation": -3,
+  "data_sha256": "307edc012fa8ebf5ad50f5e7032081f0158e22c0d00081af9459b9af60c9a71a",
+  "checker_sha256": "fb552fe94ba93465b176827d3f7bf009fe7b234210527f870b0239eb51a10be1",
+  "independent_persistent_review": false
+}

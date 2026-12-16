@@ -1,0 +1,32 @@
+{
+  "host_dimension": 12,
+  "host_metric": "I_12",
+  "host_projective_vertices": 88452,
+  "certificates": [
+    {
+      "target": "deletion_u6_w5",
+      "toggled_target_pair": [
+        5,
+        13
+      ],
+      "norm_one_vectors": 17,
+      "distinct_projective_lines": 17,
+      "literal_target_pairs": 136,
+      "status": "PASS"
+    },
+    {
+      "target": "addition_u2_u7",
+      "toggled_target_pair": [
+        1,
+        6
+      ],
+      "norm_one_vectors": 17,
+      "distinct_projective_lines": 17,
+      "literal_target_pairs": 136,
+      "status": "PASS"
+    }
+  ],
+  "exclusion": "uniform dimension at least3r+1 theorem",
+  "pair_transport": "Witt extension lemma",
+  "status": "PASS"
+}

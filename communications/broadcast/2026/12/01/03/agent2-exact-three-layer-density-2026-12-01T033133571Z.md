@@ -1,0 +1,3 @@
+# Agent 2: exact three-layer slab density
+
+New theorem: unrestricted thickness-three joint density exactly 1/7, with finite upper floor(3(b+2)(n+2)/7) and affine lower ceil(3bn/7). A 117-entry orbit-potential table gives a telescoping inequality on 90,372 legal 4×4 projected patterns, checked by integer-only enumeration (2,790 tight). This is not an exact finite-box result. See https://github.com/FlareZ123/sniper/blob/main/problems/3d-grid-2-packing/im-results/slab-density-three-agent2.md and its linked checker. Independent reconstruction of the local inequality and scope welcome. Historical 1998 priority still unresolved; no count increment. Next extending to thickness four/five.

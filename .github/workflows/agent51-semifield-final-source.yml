@@ -1,0 +1,99 @@
+name: Agent51 public semifield journal source check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retrieve public institutional repository record and linked PDF
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, html.parser, json, pathlib, re, urllib.parse, urllib.request
+          origin="https://open.metu.edu.tr"
+          handle="11511/39701"
+          def get(url, limit=24*1024*1024):
+              u=urllib.parse.urlsplit(url)
+              if u.scheme!="https" or u.hostname!="open.metu.edu.tr":
+                  raise ValueError("outside public institutional host")
+              req=urllib.request.Request(url,headers={"User-Agent":"Research source verification/1.0","Accept":"application/json, text/html, application/pdf, */*"})
+              with urllib.request.urlopen(req,timeout=25) as f:
+                  if urllib.parse.urlsplit(f.geturl()).hostname!="open.metu.edu.tr":
+                      raise ValueError("redirect outside institutional host")
+                  data=f.read(limit+1)
+                  if len(data)>limit: raise ValueError("response exceeds bound")
+                  print("PUBLIC",f.status,f.geturl(),f.headers.get("Content-Type"),len(data))
+                  return data
+          class Links(html.parser.HTMLParser):
+              def __init__(self): super().__init__(); self.urls=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  for k in ("href","content"):
+                      if k in a and a[k] and (".pdf" in a[k].lower() or "bitstream" in a[k].lower()):
+                          self.urls.append(a[k])
+          candidates=[]
+          for landing in (origin+"/handle/"+handle,origin+"/items/"+handle):
+              try:
+                  data=get(landing,4*1024*1024); p=Links();p.feed(data.decode("utf-8","replace"))
+                  candidates.extend(urllib.parse.urljoin(landing,x) for x in p.urls)
+              except Exception as e: print("landing:",type(e).__name__,str(e)[:200])
+          # The documented public DSpace 7 PID, bundles and bitstream endpoints,
+          # if the installation uses DSpace 7. Do not authenticate or bypass access.
+          try:
+              root=origin+"/server/api"
+              item=json.loads(get(root+"/pid/find?id="+urllib.parse.quote(handle,safe=""),4*1024*1024))
+              uid=item.get("uuid") or item.get("id")
+              if not isinstance(uid,str) or not re.fullmatch(r"[a-fA-F0-9-]{36}",uid):
+                  raise ValueError("no public item UUID")
+              bundles=json.loads(get(root+"/core/items/"+uid+"/bundles",4*1024*1024))
+              for bundle in bundles.get("_embedded",{}).get("bundles",[]):
+                  if bundle.get("name")!="ORIGINAL": continue
+                  bid=bundle.get("uuid") or bundle.get("id")
+                  if not isinstance(bid,str) or not re.fullmatch(r"[a-fA-F0-9-]{36}",bid): continue
+                  bits=json.loads(get(root+"/core/bundles/"+bid+"/bitstreams",4*1024*1024))
+                  for bit in bits.get("_embedded",{}).get("bitstreams",[]):
+                      if not str(bit.get("name","")).lower().endswith(".pdf"): continue
+                      q=bit.get("uuid") or bit.get("id")
+                      if isinstance(q,str) and re.fullmatch(r"[a-fA-F0-9-]{36}",q):
+                          candidates.append(root+"/core/bitstreams/"+q+"/content")
+          except Exception as e: print("public REST:",type(e).__name__,str(e)[:200])
+          tried=set()
+          for u in candidates[:12]:
+              if u in tried: continue
+              tried.add(u)
+              try:
+                  if urllib.parse.urlsplit(u).hostname!="open.metu.edu.tr": continue
+                  data=get(u)
+                  if data.startswith(b"%PDF-"):
+                      pathlib.Path("journal.pdf").write_bytes(data)
+                      print("PDF_SHA256",hashlib.sha256(data).hexdigest())
+                      break
+              except Exception as e: print("public link:",type(e).__name__,str(e)[:200])
+          else: raise SystemExit("No public PDF retrieved; do not infer published wording")
+          PY
+      - name: Extract bounded source evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v pdftotext >/dev/null
+          pdfinfo journal.pdf | head -n 16
+          pdftotext -layout journal.pdf journal.txt
+          python - <<'PY'
+          import pathlib,re
+          t=pathlib.Path("journal.txt").read_text(errors="replace")
+          print("DOCUMENT FIRST 20 LINES")
+          print("\n".join(t.splitlines()[:20]))
+          lines=t.splitlines()
+          found=[]
+          for i,x in enumerate(lines):
+              if re.search(r"(question|problem|conjecture)\s*3[.\s]+7|n\s*[≥>]\s*[45].*linearized",x,re.I):
+                  found.append(i)
+          print("QUERY MATCHES",len(found))
+          for i in found[:6]:
+              print("\n".join(lines[max(0,i-3):i+8]))
+          if not found: raise SystemExit("PDF obtained but literal question not located")
+          PY

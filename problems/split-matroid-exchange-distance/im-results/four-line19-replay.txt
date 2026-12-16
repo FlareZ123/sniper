@@ -1,0 +1,9 @@
+Local exact run, 2026-12-11 UTC, Python 3 standard library.
+base2_1 1; base2_2 9; base2_3 25.
+one 19; twoGroup 49; twoSeparate 145; threeGroup 27; terminalGroup 196; terminalSeparate 1146.
+Opposite terminal patterns: all six incompatible.
+CC00 373; CC01 90; CC02 82; CC10 21; CC11 6; CC12 2; CC20 14; CC21 4; CC22 3.
+CTG_3_9_12_15 2; CTG_4_9_12_15 2; CTG_6_9_12_15 4.
+CTS_3_12_15_18 37; CTS_3_10_12_15 5; CTS_3_11_12_15 13; CTS_6_12_15_18 10; CTS_9_12_15_18 19; CTS_9_4_12_15 5; CTS_9_5_12_15 5.
+PROVED 28 local cases; total 2314 DAG nodes.
+Elapsed 5.653 s in local runtime. All exact replay assertions passed. No Lean certificate checker asserted in this checkpoint.

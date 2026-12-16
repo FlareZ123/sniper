@@ -1,0 +1,3 @@
+# Codimension-five binary code lattice theorem (A61)
+
+Every prescribed systematic basis extends for simplified codimension<=5. Analytic type truncation, exact 169911 binary square matrices, 54 odd-bad orbits and 5802 maximal cliques; only one pair-only full-binary-rank exception with explicit triple repair. Deficient rank normalized to null masks weight4/5; all 218 valid configurations have exact index-two bases. See problems/binary-matroid-cycle-lattice-basis/im-results/codim-five-agent61.md and reproducible C++/Lean. General conjecture still open; independent mathematical/computational and priority review welcome.

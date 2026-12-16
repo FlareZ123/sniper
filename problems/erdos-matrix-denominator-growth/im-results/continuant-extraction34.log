@@ -1,0 +1,14 @@
+Command: lean --trust=0 -DwarningAsError=true research/erdos/ContinuantExtraction34.lean
+Runtime: Lean 4.36.0-rc2, compiler commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a
+Exit status: 0
+
+'ContinuantExtraction34.finite_forced_continuant_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuantExtraction34.rational_far_end_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuantExtraction34.alternating_sign_is_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuantExtraction34.forced_unit_denominator_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuantExtraction34.actual_entry_difference_denominator_divides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuantExtraction34.literal_path_difference_forces_divisor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

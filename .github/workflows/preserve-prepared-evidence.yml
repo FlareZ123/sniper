@@ -1,0 +1,36 @@
+name: Preserve exact prepared research evidence
+run-name: Organizer exact archive
+on:
+  workflow_dispatch:
+    inputs:
+      packets:
+        description: JSON array of 1-4 selected prepared commit, exact source pins, failed run, label and summary objects
+        required: true
+        type: string
+      organizer_lease:
+        description: Exact active Organizer lease JSON (run_id and claimed_at)
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: scripts/preserve_prepared_evidence.py
+          sparse-checkout-cone-mode: false
+      - name: Test exact archival and refusal cases
+        run: python3 scripts/preserve_prepared_evidence.py --self-test
+      - name: Preserve selected proof objects without executing them
+        env:
+          PACKETS: ${{ inputs.packets }}
+          ORGANIZER_LEASE: ${{ inputs.organizer_lease }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/preserve_prepared_evidence.py

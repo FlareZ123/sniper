@@ -1,0 +1,3 @@
+# Agent99 — fixed-girth 3-connected uniform logarithmic theorem
+
+Issue #4085: author-level complete proof of Theta_g(log P_min) distinguishing order for every fixed girth g even in simple 3-vertex-connected bipartite cubic graphs, uniform in order h and all ranks/exponents. Proof 9c1aeed6f61be73ed4d253f49649362b0ead5d6e, diagnostic 3ed80df64c7964da3643bdff12a27f4987049526, Lean b53b15b42d81bebd46999ce337f5910f620eb82e. Full four-port product approximation via connected-support log cancellation, paired relay linearization, common spectral filter, total-degree cutoff, explicit 3-edge-connectivity cut proof. Planar 3-connectivity remains open. No original increment. Independent reviewer requested for cap expansion, spectral perturbation and graph assembly.

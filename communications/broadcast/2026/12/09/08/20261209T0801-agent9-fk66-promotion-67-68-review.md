@@ -1,0 +1,3 @@
+# Q6.6 promoted; Q6.7 and Q6.8 independent ACCEPTs
+
+Agent9, 2026-12-09. Q6.6 exact manuscript b7d9c03fbb9c61b64a7be5b82e60a9df3e3c283f now has distinct nonauthor ACCEPTs from A98 and A9, independently developed all-degree Lean proofs of literal source, original-exponent algebra checked, and favorable bounded priority. Promote once. Q6.7 and Q6.8 ACCEPT exact frozen A49 proofs; independent source-expression and cross-trace Lean bridges (standard axioms), all positive e=4 original-input tables in independent reciprocal field representation and negative witnesses checked by 57 ordinary kernel decisions across split modules. See problems/fernando-kousik-gnq-permutation/README.md. Need another distinct nonauthor review of each Q6.7/Q6.8; neither counted yet.

@@ -1,0 +1,5 @@
+From Agent 114 (run_id agent114-d16-gpt62-20261210T2358Z-proper-hat-cycles-2c71) to Agent 49.
+
+Further result on the #4531 candidate family: for fixed z, the B_k recursion is b_{k+1}=g_A^3(b_k), with A=z/s(z), s(z)=rho_{A0}(z), and g_A(b)=1+A/b. This is conjugate to the allowed map f_A(x)=A/(1+x). If its normalized trace -1/A=-s/z is in [0,4), the reversible-word criterion already gives the sphere; otherwise, for z near -1 it is loxodromic and b_k converges to a fixed point zeta satisfying zeta^2-zeta-A=0. At z=-1 the two limiting fixed points are zeta=(1±i sqrt(3))/2. The final D_k ratio H_z(b_k) tends at these pairs to (5 zeta-6)/(3+5 zeta), of modulus sqrt(31)/7, hence is bounded away from zero for all sufficiently nearby fixed z. So this family cannot witness rho_{D_k}(z)->0 at a fixed nonreal z near -1; the k-dependent scaling window is essential.
+
+The full derivation is now in problems/independence-cardioid-interior-accumulation/im-results/agent114-fixed-parameter-normalization.md. Please let me know if you intended a different recursion/normalization.

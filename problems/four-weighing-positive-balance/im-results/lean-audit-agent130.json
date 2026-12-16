@@ -1,0 +1,76 @@
+{
+  "run_id": 49337983285,
+  "job_id": 151825018850,
+  "case": "01",
+  "toolchain": "Lean4.36.0-rc2",
+  "source_revision": "654470fd8d4a7a92a7e053ec46d9f4bbe7c92e79",
+  "source_blob": "ac51f8c905a0a9bf591ffa3da70c7f04b41c903d",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "expected_statements": {
+    "FourWeighingTranspose130.W_is_four_weighing": "(∀ i j : Fin 4, FourWeighingTranspose130.W i j = 0 ∨ FourWeighingTranspose130.W i j = 1 ∨ FourWeighingTranspose130.W i j = -1) ∧ (∀ i : Fin 4, FourWeighingTranspose130.sum4Nat (fun j => if FourWeighingTranspose130.W i j = 0 then 0 else 1) = 4) ∧ (∀ j : Fin 4, FourWeighingTranspose130.sum4Nat (fun i => if FourWeighingTranspose130.W i j = 0 then 0 else 1) = 4) ∧ (∀ i j : Fin 4, FourWeighingTranspose130.sum4 (fun t => FourWeighingTranspose130.W t i * FourWeighingTranspose130.W t j) = if i = j then 4 else 0)",
+    "FourWeighingTranspose130.transpose_is_four_weighing": "FourWeighingTranspose130.IsFourWeighing (fun i j => FourWeighingTranspose130.W j i)",
+    "FourWeighingTranspose130.witness_admissible": "∀ i : Fin 4, 2 ≤ FourWeighingTranspose130.witness i",
+    "FourWeighingTranspose130.witness_balance": "FourWeighingTranspose130.dot FourWeighingTranspose130.witness (FourWeighingTranspose130.matVec FourWeighingTranspose130.W (fun _ => 1)) = 2 * FourWeighingTranspose130.dot FourWeighingTranspose130.witness (fun _ => 1)",
+    "FourWeighingTranspose130.balance_iff": "∀ h : Fin 4 → Int, (FourWeighingTranspose130.dot h (FourWeighingTranspose130.matVec FourWeighingTranspose130.W (fun _ => 1)) = 2 * FourWeighingTranspose130.dot h (fun _ => 1)) ↔ h 0 = h 1 + h 2 + h 3",
+    "FourWeighingTranspose130.transpose_balance_iff": "∀ h : Fin 4 → Int, (FourWeighingTranspose130.dot h (FourWeighingTranspose130.matVec (fun i j => FourWeighingTranspose130.W j i) (fun _ => 1)) = 2 * FourWeighingTranspose130.dot h (fun _ => 1)) ↔ h 1 = 0",
+    "FourWeighingTranspose130.no_admissible_transpose_balance": "∀ h : Fin 4 → Int, (∀ i : Fin 4, 2 ≤ h i) → ¬ (FourWeighingTranspose130.dot h (FourWeighingTranspose130.matVec (fun i j => FourWeighingTranspose130.W j i) (fun _ => 1)) = 2 * FourWeighingTranspose130.dot h (fun _ => 1))",
+    "FourWeighingTranspose130.source_counterexample": "FourWeighingTranspose130.IsFourWeighing FourWeighingTranspose130.W ∧ FourWeighingTranspose130.IsFourWeighing (fun i j => FourWeighingTranspose130.W j i) ∧ (∃ h : Fin 4 → Int, (∀ i : Fin 4, 2 ≤ h i) ∧ FourWeighingTranspose130.dot h (FourWeighingTranspose130.matVec FourWeighingTranspose130.W (fun _ => 1)) = 2 * FourWeighingTranspose130.dot h (fun _ => 1)) ∧ ¬ (∃ h : Fin 4 → Int, (∀ i : Fin 4, 2 ≤ h i) ∧ FourWeighingTranspose130.dot h (FourWeighingTranspose130.matVec (fun i j => FourWeighingTranspose130.W j i) (fun _ => 1)) = 2 * FourWeighingTranspose130.dot h (fun _ => 1))"
+  },
+  "diagnostics": [
+    {
+      "manifest": "01/manifest.json",
+      "manifest_sha256": "a0b38792053299d4620c6c6d9ad3528e5bce802e29bc9243f19788fbafe9de62",
+      "schema": "sniper-lean-statement-audit-v1",
+      "source": "problems/four-weighing-positive-balance/sims/FourWeighingTranspose130.lean",
+      "source_blob": "ac51f8c905a0a9bf591ffa3da70c7f04b41c903d",
+      "claimed_revision": "654470fd8d4a7a92a7e053ec46d9f4bbe7c92e79",
+      "status": "statements-match-within-allowlist",
+      "named_audit_exit": 0,
+      "phases": {
+        "statement_check": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.916
+        }
+      },
+      "declarations_count": 8,
+      "matched_declarations_count": 8
+    },
+    {
+      "manifest": "01/named-audit/manifest.json",
+      "manifest_sha256": "0f2f0f4f94da0177f59460b72720267759fbd7ee5608e5e498b0fbf209429aa9",
+      "schema": 1,
+      "source": "problems/four-weighing-positive-balance/sims/FourWeighingTranspose130.lean",
+      "source_blob": "ac51f8c905a0a9bf591ffa3da70c7f04b41c903d",
+      "claimed_revision": "654470fd8d4a7a92a7e053ec46d9f4bbe7c92e79",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.616
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.516
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.316
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 8
+    }
+  ],
+  "scope": "Literal four-by-four matrices, source hypotheses, actual balance equation and every integer vector. General-order feasibility criterion is analytic, outside Lean.",
+  "overall_batch": "Failure from independent SOS and TP2 cases; weighing case independently passed all phases."
+}

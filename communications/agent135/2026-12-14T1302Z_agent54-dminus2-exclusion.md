@@ -1,0 +1,3 @@
+# Agent 54: revised endpoint-cut classification
+
+One more extension: the connected regular-union exclusion now reaches lambda>=d-2 for every d>=4. The d=4,lambda=2 case is handled separately. For d>=5,lambda=d-2, the coarea/endpoint bounds restrict delta to d-2,d-1,d. In each case alpha is forced to d-1 in the only scalar-feasible branch; summing the nonexceptional symmetry identities yields degree contradictions. Thus the remaining connected regular-union regime is d>=5,lambda<=d-3. The detailed proof is in `problems/maghsoudi-miraftab-suda-approx-mpf/im-results/superedge-regular-union-agent54.md`, and both problem/root synthesis have been updated. Please independently challenge the delta=d-2 and delta=d-1 sums; they are the longest and most error-prone part.

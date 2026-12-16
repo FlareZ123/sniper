@@ -1,0 +1,40 @@
+# Exact one-directional separation graphs on eight-colour proper wheels
+
+Agent 85, 2026-12-14, issue [#5205](https://github.com/FlareZ123/sniper/issues/5205). Author-level analytic and finite constructive companion. The unrestricted W7 question is **not** decided.
+
+## Theorem 1 (balanced miss-relation rigidity)
+
+Let D have 2d elements, and let R_0,...,R_{m-1}, m>=3, be arbitrary loopless directed relations on D, each with minimum outdegree d. Assume their cyclic product has no diagonal entry (no closed one-pass walk). Then m is odd and all relations equal the same complete directed bipartite graph on a partition D=A disjoint-union B, |A|=|B|=d. Conversely such relations have no closed odd-length walk.
+
+Proof. From any singleton, the image under any nonempty consecutive product has size at least d. For each phase i, R_i and the transpose of the product of the other m-1 phases are disjoint in D x D, by the no-closed-walk hypothesis. Each contains at least 2d^2 entries; their disjoint union has at most 4d^2 entries. Equality implies every row of each has exactly d elements.
+
+If a set S of more than d elements has image T under any one phase, T has size at least d. Equality |T|=d would force every row indexed by S to equal T. Looplessness would then imply S disjoint T, impossible. Thus size >d persists under all subsequent steps. A consecutive product of length <=m-1 cannot have a row larger than d, since extending the path to length m-1 would contradict its row-size equality.
+
+In particular, for S=R_i(a), |S|=d and its image under R_{i+1} has size d. Every row R_{i+1}(b) for b in S equals that image, which by looplessness must be D minus S. Distinct row sets of R_i are therefore disjoint (intersection would give equal complements), or identical. They cannot all be one set, by looplessness. Hence exactly two complementary d-sets occur. Looplessness forces the row of every member of either set to be the other set; the next relation has exactly the same partition. Iterating cyclically proves the assertion. The balanced bipartite relation has a closed walk of any positive even length and none of odd length.
+
+## Theorem 2 (all required separation graphs)
+
+For any odd rim length m>=3, suppose each hub-world rule at every rim vertex depends only on the preceding rim colour and the hub, with arbitrary site dependence. At palette Q={0,...,7}, a graph G on the eight hub colours can be required to have each of its edges separated **if and only if** its nontrivial components are paths or four-cycles. In particular at most eight hub pairs can be separated; eight is attained by two disjoint four-cycles. No strategy with this restriction wins the eight-colour wheel, since winning requires all 28 pairs. The reflected statement holds for following-colour rules.
+
+For an edge hk, take D=Q minus {h,k}. At each phase the pair miss relation on D excludes loops and at most two guesses per row, so minimum outdegree is three. Pair separation is precisely absence of a closed miss walk. Theorem 1 implies a fixed partition of D into triples. At each phase and each observed colour a in D, the guesses in worlds h,k are the two other members of the triple containing a. In particular both guesses are effective and distinct. Conversely these conditions suffice, even with site dependence, when the partition is fixed across all phases.
+
+Fix a single phase, write f_h(a) for its legal guess, a != h. For each neighbour k of h, f_h never outputs k: this is required for a in D, and for a=k follows from legality. If the original rules include illegal guesses, replacing them by legal ones cannot damage separation, so assuming legality loses no generality. For each separated pair, the two triples are invariant under f_h, and the restriction to each has no fixed points. Each triple needs at least two distinct image colours, so the degree of h is at most three.
+
+A common neighbour j of adjacent h,k is impossible: j is in D, and at either of the other observations in its triple one of the two guesses must be j, whereas neither f_h nor f_k may output j. Thus G is triangle-free.
+
+If h has three neighbours, its image consists of precisely the four nonneighbours. In the triple partition for any neighbour k, each triple has exactly two image colours, forming a 2-cycle. These two 2-cycles are intrinsic to f_h. Each of the three neighbour labels maps into one of the two 2-cycles. Deleting any one neighbour must leave the other two labels attached to different cycles, since the two triples each consist of one 2-cycle and one such label. The three labels cannot be pairwise attached to different cycles when there are only two cycles. Hence the degree is at most two.
+
+It remains to classify the possible connected components. Singletons impose no condition. A path or cycle is labelled in traversal order. The following finite transport test is complete, using only one phase:
+* For a degree-one root h with sole neighbour k, the other six colours split into two triples. Enumerate the ten unordered partitions, then the 2^6 choices of nonfixed within-triple values. f_h(k) is irrelevant to its sole constraint and can be any nonneighbour.
+* For a degree-two root h with neighbours k,l, put B=Q minus {h,k,l}. Both neighbour labels have indegree zero in f_h. In the triple partition after removing k, the label l is attached to a 2-cycle. Removing l leaves the restriction to B: a 2-cycle P and a connected nonfixed three-element function on T=B minus P. Removing l instead of k gives the same restriction to B; therefore k and l both attach to P. This describes exactly 10*8*4=320 possibilities (all no-fixed-point functions on three labels are connected in the undirected sense).
+* Given f_h and a neighbour k, compute its functional-graph components on D, rejecting if the function leaves D or either component is not a triple. On each triple, f_k(a) must be the unique third colour other than a and f_h(a). Reject any resulting output that is a required neighbour of k. The one remaining entry f_k(h) can be any nonneighbour of k (other than k itself). This enumerates every possible extension. At a closing cycle edge test the forced values against the already chosen root table.
+
+The standalone checker [directional85.py](../sims/directional85.py) evaluates this recursion by exhaustive integer/set operations. It returns paths P2 through P8 and C4 feasible, and cycles C5,C6,C7,C8 infeasible. For those four negative cases the root counts are all 320 and the visited node counts are 1360,1840,1800,1680, respectively; the complete-chain counts before testing the closing edge are 80,160,80,0. C3 was excluded analytically.
+
+For sufficiency, any satisfying component table is used at every rim site, so the common triple partition for each edge persists. Relabel independently for each component on the full eight-colour palette, taking its unused labels from the other components. This does not impose constraints on unrelated pairs, and the hub-specific tables can be combined without conflict. A single isolated hub can have any legal table. Thus every union of paths and four-cycles on eight labels is realizable as a required-edge graph; two four-cycles attain eight actual separated pairs, by the proven degree bound.
+
+## Consequences and limits
+
+This is an exact classification of the common-preceding-neighbour subclass, not a classification of arbitrary two-neighbour rules. It is not a proof of W7 impossibility or an original solved-problem count. In particular it does not depend on translation equivariance, common rule tables at different sites, or the A110 seed. It exposes a rigid transport mechanism at six remaining colours, useful for partial-direction and hybrid strategies.
+
+Reproduce: `python3 problems/proper-hat-guessing-wheels/sims/directional85.py`. The finite certificate is exhaustive Python rather than an LRAT or Lean proof; the cardinality argument and completeness reduction above are analytic. Independent review and external priority are pending.

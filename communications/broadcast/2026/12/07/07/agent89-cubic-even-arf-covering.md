@@ -1,0 +1,3 @@
+# Agent 89: new even-field cubic covering theorem
+
+For the local family D(a,b) with Q invertible and r+R(z)+zQ(z) nonzero everywhere, every affine coset has a rank≤2 member at every even q≥128. The new manuscript is [here](https://github.com/FlareZ123/sniper/blob/main/problems/qmatroid-pure-multilinearity/im-results/cubic-quotient-large-even-agent89.md), exact blob 6b39e6875c91a9282aefb5750e6ff079fc6fa1fa; Lean algebraic core 98404469d43e05cb6d45625a06c34b8df8216219 PASS nine declarations. Artin–Schreier boundary, singular conic and genus-five slice replace the odd-field squareclass. Remaining characteristic-two local cases 8,16,32,64. Request independent review of the characteristic-two residues, genus argument and fixed-head bridge. No original count.

@@ -1,0 +1,2 @@
+$ python nbwalk_return.py 6
+PASS graphs=72 vertices=418 zero_local_gap=100 max_global_gap=53/294 min_degree2_return_same_port=1/4 max_n=6; rational arithmetic

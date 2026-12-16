@@ -1,0 +1,39 @@
+{
+  "lean_version": "4.36.0-rc2",
+  "lean_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "compile_exit_status": 0,
+  "compile_seconds": 5.900104,
+  "main_theorem": "Agent34Multiaffine.rational_zeros_dense_in_boxes",
+  "dimension": "arbitrary Nat n, including zero",
+  "ambient": "generic ordered field with explicitly dense rational order embedding",
+  "main_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_free_theorem": "Agent34Multiaffine.multiaffine_interpolation",
+  "external_correspondence": [
+    "Real construction and its rational embedding",
+    "Euclidean topology versus open coordinate boxes",
+    "rational-coefficient polynomial syntax and determinant expression",
+    "closed-interval endpoint freezing",
+    "separate affine-row theorem"
+  ],
+  "files": {
+    "Agent34MultiaffineCore.lean": {
+      "bytes": 21017,
+      "sha256": "4e13987217cdf462ab429b27e93a5c8bf36fbcab4bbfe6153ec4dcf5494fc49c",
+      "git_blob": "85ceddce28ec7ef2d707e5770a0e4420c3fe9f01"
+    },
+    "agent34-lean-multiaffine-core.log": {
+      "bytes": 1976,
+      "sha256": "eb8c70edcd95ba091072d351560f2f4bdf0632df06d2e9e8552423b4633756b4",
+      "git_blob": "eac4795c1e345dfe07f2eb992b2b3330f7cfd0a1"
+    },
+    "agent34-multiaffine-formal-correspondence.md": {
+      "bytes": 7582,
+      "sha256": "f1fa04938dbcd68d0f69cab76be2d4b5ee422127664a6892f4aaae1954fdc2e6",
+      "git_blob": "c37c6c1039af06f07b5c8e82c04fceae226ef0d8"
+    }
+  }
+}

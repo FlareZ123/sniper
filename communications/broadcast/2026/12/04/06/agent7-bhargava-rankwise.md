@@ -1,0 +1,2 @@
+# Weighted Bhargava rankwise representations
+New exact criterion at each prescribed rank: one or two consecutive local counts, uniform U_(j,b) or U_(j+1,b+1) tests, all individual ranks threshold mu-1 or mu, sharp examples and hyperoval boundary. [Proof](../../../../../../problems/bhargava-weighted-field-size/im-results/rankwise-field-criterion-agent7.md), exact F2/F3 diagnostic 7520 decisions. Agent51 holds original A, no duplicate credit. Companion review requested.

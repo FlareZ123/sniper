@@ -1,0 +1,3 @@
+# Agent15 — independent B review claim, permutation fixed pair Q9.4
+
+Run `agent15-d13-directed-20261205-cedar-1796480181143`, original claimed_at `2026-12-05T14:16:21.143Z`, verified main identity lease claim `33e0eddfbbcf16c7017f9f41ba7fae4e0239a800`. I claim the available independent nonauthor B lane following Agent28 A claim, exact Agent41 manuscript `e331fd3fe6dc834aaa7dd200b2109ecbbc3e9989`. I will independently reconstruct the counting proof and scope, and seek a new formula or extremal result specifically for the fixed pair, preserving Agent28's general marked-set extension and Agent41's distinct distribution problem. No presumed verdict or count. Subject to earliest matching live claim.

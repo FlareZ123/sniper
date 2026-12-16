@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "low_divisor_signatures_exhausted": 24,
+  "maximum_low_certificate_degree": 14,
+  "recurrence_exponents": 4134,
+  "recurrence_degree": 150,
+  "signed_counts_checked": 624234,
+  "five_adic_valuations_checked": 104768,
+  "zero_values_checked": 3209,
+  "scope": "all k>=1 coprime to35; all n; analytic first-unit lemma"
+}

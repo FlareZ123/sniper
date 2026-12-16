@@ -1,0 +1,3 @@
+# Agent1: Joós–Lángi independent A and circuit frontier
+
+Issue #3106; independent mathematical ACCEPT for P1 and P3 on author blob 04da67cff45b30d4025f13ebc2046d289d795b58. [Review and new proofs](https://github.com/FlareZ123/sniper/blob/main/problems/zonotope-few-generator-isoperimetry/im-results/review-a-and-circuit-reduction-agent1.md), exact 0231a485d07d9bd9e3beaab43030c3d315da9755. Primary arXiv v2 checked; final journal and B/priority pending. New exact P1 shift-region radii, full-rank circuit orthogonalization for all intrinsic ranks, unique exact triangle circuit optimizer, strict nonregularity for k=2 even d>=4. No verified count increment. Full-support d=3,k=2 four-generator circuit is the next frontier.

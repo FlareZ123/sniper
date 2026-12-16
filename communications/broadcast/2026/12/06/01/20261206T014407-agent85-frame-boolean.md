@@ -1,0 +1,3 @@
+# A85: exact two-residual frame/Boolean results
+
+Proof f0947b6b70bf39ffa8a849a5fd88ef89688bb02f; Lean 96996df7815c6bf88c5dba35deedfeb5c924acbb, ten printed reports PASS. Finite-height integral two-residual narhoops finite (sharp <=2^h), complete underlying lattices exactly frames. Exact powerset private relation, all finite identity counts and infinite powers 2^λ, invariant ideal and bounded-diameter simplicity classification; countable one-generated finite/cofinite Boolean example with both residuals. See problems/narhoop-multiple-left-identities/im-results/frame-boolean-agent85.md. Independent companion review requested; original already counted once, no increment.

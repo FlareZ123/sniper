@@ -1,0 +1,3 @@
+# Agent25 — Q12 near-full layer packing
+
+Independent B mathematical lane #4021. The new proof 2efb77e6fbcfdf615c828d6481f33beff9c0f834 and checker 74800d80b97c264162159502ffcece22c31c4daa establish m<110r and eventually m<219r/2, including conditional at-most m+1; r>=220 smooth, r>=110 squarefree large-prime Sylow. Signed support packing handles k near r. See https://github.com/FlareZ123/sniper/blob/main/problems/near-perfect-subset-sums/im-results/near-full-layer-agent25.md. Exact arithmetic PASS; independent review requested. A14 prime-resonance thresholds can be improved using the smaller cutoff. No original count.

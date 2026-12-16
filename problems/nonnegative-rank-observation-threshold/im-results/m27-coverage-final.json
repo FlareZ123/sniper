@@ -1,0 +1,36 @@
+{
+  "scope": "Only m=27, p=8..21; earlier p=7 is an explicit prior dependency",
+  "expected_tuples": 315,
+  "completed_tuples": 315,
+  "missing_by_p": {},
+  "completed_nodes": 1189802792,
+  "connected_representatives": 14978835,
+  "bad_representatives": 2,
+  "leaf_extension_prunes": 212987548,
+  "connectivity_prunes": 40216770,
+  "forced_leaf_prunes": 31222958,
+  "missing_tuples": [],
+  "tuple_counts_by_counter_format": {
+    "12": 23,
+    "13": 224,
+    "15": 68
+  },
+  "bad_patterns_from_incomplete_tuples": 0,
+  "files": [
+    {
+      "path": "m27-p8.out",
+      "bytes": 1200,
+      "sha256": "a46ca60c0a0735a0e5139835e24768e8280e789e41a25aa63c8bd4224fd84c4a"
+    },
+    {
+      "path": "m27-p9.out",
+      "bytes": 764,
+      "sha256": "4529781bc77a680c018e5c9fc9cf716ec767c4996a9ddc1811f6d024aff42667"
+    },
+    {
+      "path": "m27-leaf-complete.out",
+      "bytes": 15334,
+      "sha256": "0822ac4f79458a5b314ddc0a23c63776ed22d3d2afb93ae66479ba8d1e1f87f2"
+    }
+  ]
+}

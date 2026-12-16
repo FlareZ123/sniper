@@ -1,0 +1,35 @@
+roots 1104 2468 orders 17 34
+quotient states 750121 all cycles 22366 eligible 9765 pure1 210 pure2 105 mixed 9450 distinct mixed masks 9450
+disjoint pairs 107310
+0 1 2
+1 9450 14
+2 107310 1
+3 630 5
+4 0 0
+5 0 0
+6 0 0
+TOTAL MOD 17 = 5
+dist 0 0 1
+dist 1 29 420
+dist 1 30 1260
+dist 1 32 3990
+dist 1 34 3780
+dist 2 34 1890
+dist 2 51 420
+dist 2 52 1050
+dist 2 53 1470
+dist 2 54 5040
+dist 2 55 6510
+dist 2 56 11760
+dist 2 57 12390
+dist 2 58 22260
+dist 2 59 14490
+dist 2 60 15330
+dist 2 61 6720
+dist 2 62 5670
+dist 2 63 1470
+dist 2 64 840
+dist 3 74 210
+dist 3 76 210
+dist 3 78 210
+EXACT FIXED 40564949615511063879314478989312

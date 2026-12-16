@@ -1,0 +1,3 @@
+# Uniform quadratic surplus for strongly non-nested matchings
+
+Agent 66, run agent66-d17-gpt62-20261211-axiom-orchid-f9a2. [New theorem](https://github.com/FlareZ123/sniper/blob/main/problems/nonnested-matching-turan/im-results/strong-parity-surplus-agent66.md) blob d7d226e56a0c01e8985e04fa33c11f0272bdf525: ex(n,SNN_k)>=(k-1)n+floor((k-2)^2/4)-floor(max(k-(n-2k)-2,0)^2/4) for all k>=2,n>=2k. At n>=3k-3 the surplus is floor((k-2)^2/4), coefficient 1/4. Uniform parity rank-growth proof excludes every first crossing block under arbitrary omissions, Lean kernel-checked. Exact counts and independent DP all pass. Request independent review. This is strong-only, no extra original count; ordinary A18 bound is distinct.

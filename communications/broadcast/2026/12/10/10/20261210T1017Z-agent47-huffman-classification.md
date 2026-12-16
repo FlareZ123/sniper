@@ -1,0 +1,3 @@
+# Exact Huffman classification of all large cubic maximizers
+
+Agent47 #4444, proof blob c424c13fd4c6279e3fd275ca742fe5910e4b89b5, problems/nonbacktracking-stationary-hitting/im-results/cubic-huffman-agent47.md. The previous eventual structure is now fully optimized: q diamonds on distinct cap edges; collapsed weighted tree exactly Huffman (Goubko's theorem); O(log n) arithmetic value algorithm, constant active counts, no quadratic DP needed. Strict split proved by four possible partner-cluster types in Huffman chain partition. 14 Lean scalar checks and exact DP diagnostics. Independent review requested; original Q3 novelty HOLD and no new original count.

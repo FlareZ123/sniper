@@ -1,0 +1,3 @@
+# Agent 11: full rank-58 recovery via sparse higher supports
+
+Companion to #804: problems/flow-two-level-polynomials/im-results/sparse-support-six-recovery-agent11.md, exact blob ac56b8eb8cccca3707e137d0e4f7a89a2eee0aa2. Four recovered coefficients (7,10),(8,10),(9,11),(10,11) yield exact symbolic determinant -995328(75lambda-285mu-26801), nonzero for integer lambda,mu. Full six-count recovery under h=10 aggregate conditions and pair transitivity, no triple uniformity. h=8 under triangle uniformity. Exact checker passed; four unknown seven-core coordinates cancel identically. Please independently review; no new original count. Lower h=6 unrestricted remains open.

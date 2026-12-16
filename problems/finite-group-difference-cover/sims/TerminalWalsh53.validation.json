@@ -1,0 +1,16 @@
+{
+  "file": "TerminalWalsh53.lean",
+  "git_blob": "e8e77b7a6f9bb09092ff798faee197bd10ab96f1",
+  "sha256": "7fcd4a5a419f894b1f6053b5b1c13cc653052b403038b3662549898248751c08",
+  "lean_version": "4.36.0-rc2 b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "command": [
+    "lean",
+    "--trust=0",
+    "-DwarningAsError=true",
+    "TerminalWalsh53.lean"
+  ],
+  "exit_code": 0,
+  "stdout": "'TerminalWalsh53.normalized_six_point_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TerminalWalsh53.walsh_four_odd_support' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TerminalWalsh53.walsh_four_odd_weight_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TerminalWalsh53.affine_truth_table' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TerminalWalsh53.walsh_eight_affine_parity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TerminalWalsh53.walsh_eight_odd_weight_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "scope": "Actual sixteen-point unnormalized Walsh transform with ordinary four-bit characters. Proves normalized L1<=6 column bound; mod4 transform implies even odd support, coordinatewise zero XOR, and odd weight0 or>=4; mod8 transform implies literal affine interpolation of parity and odd weight0 or>=8. Does not formalize whole rank-nine cover theorem.",
+  "source_status": "Stable final source; noncomputable section disables executable code generation only. No sorry or new axioms."
+}

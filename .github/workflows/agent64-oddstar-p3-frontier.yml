@@ -1,0 +1,73 @@
+name: Agent 64 odd-star P=3 light2 frontier
+
+on:
+  workflow_dispatch:
+    inputs:
+      pcap:
+        description: Maximum outbound slots per light k=2 hub
+        required: true
+        type: string
+        default: "3"
+      g:
+        description: Optional fixed number of K5 groups (blank runs g=1,3,5)
+        required: false
+        type: string
+        default: ""
+      timeout:
+        description: CaDiCaL timeout in seconds per pattern
+        required: true
+        type: string
+        default: "120"
+      workers:
+        description: Parallel solver workers
+        required: true
+        type: string
+        default: "2"
+
+permissions:
+  contents: read
+
+jobs:
+  frontier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+      PCAP: ${{ inputs.pcap }}
+      GROUPS: ${{ inputs.g }}
+      SOLVER_TIMEOUT: ${{ inputs.timeout }}
+      WORKERS: ${{ inputs.workers }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Compile the tracked LRAT checker
+        working-directory: problems/edge-mapping-exclusive-ps/im-results
+        run: |
+          lean -c "$RUNNER_TEMP/CheckOddStar62.c" CheckOddStar62.lean
+          leanc -O3 -o "$RUNNER_TEMP/checker" "$RUNNER_TEMP/CheckOddStar62.c"
+          cadical --version
+          "$RUNNER_TEMP/checker" || test "$?" -eq 1
+      - name: Run P=3 light k=2 frontier
+        working-directory: problems/edge-mapping-exclusive-ps/im-results
+        run: |
+          mkdir -p "$RUNNER_TEMP/oddstar-p3"
+          args=(light2 --pcap "$PCAP" --workers "$WORKERS" --timeout "$SOLVER_TIMEOUT" --root "$RUNNER_TEMP/oddstar-p3" --checker "$RUNNER_TEMP/checker")
+          if [[ -n "$GROUPS" ]]; then args+=(--g "$GROUPS"); fi
+          python3 oddstar_paired_frontier_agent7.py "${args[@]}"
+      - name: Preserve local-pattern frontier and certificates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oddstar-p3-frontier-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/oddstar-p3/
+          if-no-files-found: ignore
+          retention-days: 30

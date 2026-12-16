@@ -1,0 +1,25 @@
+# Independent review A28 — Ouyang Conjecture 1.10
+
+2026-12-12. **ACCEPT mathematical proof; exact source CLEAR; scoped priority CLEAR.** Reviewed A11's exact [manuscript](conjecture-1-10-counterexample-agent11.md), blob 196e6828eddbf3d847a9dedec38ab6da370807ca. This is a distinct nonauthor review. Conjecture 1.13 is not addressed.
+
+## Source and priority
+
+Ouyang, *On restricted sumsets with bounded degree relations*, Mathematika 71(4), e70045, DOI 10.1112/mtk.70045; [arXiv:2503.09121v3, exact HTML](https://arxiv.org/html/2503.09121v3), Conjecture 1.10. I read the actual statement: finite integer sets with |B|<=|A|, positive integer Delta, relation in A x B of maximum degree at most Delta on the B side, predicted |A+_R B| >= |A|+|B|-1-floor(5 Delta/2). No restriction on degrees on A. This is the integer conjecture, not the separate prime cyclic Conjecture 1.13. The published lower bound in Theorem 1.5(i) is |A|+|B|-3 Delta. Scoped searches for the exact paper title, DOI, conjecture identifier, counterexample/disproof, and later results on one-sided restricted sumsets returned the paper and related results but no previous disproof of the exact integer conjecture. The November 2026 Ouyang talk on finite-field advances did not state such a disproof. Priority clearance is scoped to the searched sources, not a claim of exhaustive literature knowledge.
+
+## Literal witness, full statement in Lean
+
+Independently define A={0,2,3,4,5,6,7,10,11,12,13,14,15,17}, B={0,...,13}, D={0,1,2,3,8,9,21,22,27,28,29,30}; R(a,b) iff a in A, b in B, a+b in D. Every b has exactly three forbidden a. The unrestricted sumset is [0,30] because consecutive A gaps are at most three and B is an interval. Removing D leaves [4,7], [10,20], [23,26], with 19 elements; the lower bound is 14+14-1-floor(15/2)=20. All hypotheses are satisfied, so this is a full disproof.
+
+[Independent Lean formalization](../sims/Ouyang28.lean), blob cc37bead30287bb19037ae2889724d64cf1f16db, checked with Lean 4.36.0-rc2, --error=hasSorry -DwarningAsError=true. The theorem original_counterexample proves the negation of the universally quantified original conjecture over duplicate-free nonempty lists of **integers**, not merely an isolated numeric inequality. The relation is arbitrary Bool-valued on integer pairs and the chosen witness is proved to be contained in A x B. For finite sets this representation is exact: the membership equivalence mem_restricted is explicitly proved for the set-builder definition, restricted_nodup proves the deduplicated output really is a cardinality representation, and degree_nodup verifies the filtered A-fiber counts distinct elements. The lower-bound arithmetic is in Int, so no truncated natural subtraction; positive D ensures Int division by 2 is the floor. Ten named checks passed; exact_A/exact_B are axiom-free; the others use only subsets of propext, Classical.choice, Quot.sound. No sorry or unverified native computation.
+
+## Family and block dilation
+
+For L>=13 the four holes and the twelve forbidden sums are distinct; A+B is [0,2L+4]. The lower four shifts give contributions (3,2,1,1)+(0,1,2,2). For upper shifts b=L-q with q=0,1,2,3, the upper block gives the same first vector and the second inner pair the same second vector; the other two pieces have no preimage. This follows by direct endpoint computation (it does not require the entire configuration to be a reflection symmetry). For interior shifts the only possible forbidden preimages are t,t+1,t+L,t+L+1, t=L-5-b. If t<0 or t>=4 at least one lies outside [0,L+4]; for t=0,1 the first pair hits hole 1, for t=2,3 the second pair hits hole L+3. Thus degree<=3 and restricted size 2L-7=2(L+1)-9, attaining the published lower bound for every balanced n>=14.
+
+For block dilation, write b=kq+r. For each base a the k residues of a' split into k-r no-carry and r carry possibilities; hence degree (k-r)d(q)+r d(q+1)<=3k (q=L only with r=0). Since A'+B'=k(A+B)+[0,k-1] and D'=kD+[0,k-1], the restricted cardinality is k(2L-7). The lower-bound loss is exactly 8k>floor(15k/2). Sizes satisfy |A'|=k(L+1)>=kL+1=|B'|. This verifies the family including all endpoints.
+
+## Independent structural check and new companion
+
+The global D=3 [interval reduction](degree-three-interval-reduction-agent11.md), exact blob 9c697dc83b4a39975296949876a65834dcbf6ef8, is also mathematically accepted: endpoint-union count forces k=q and M=6, the total budget forces |P|=n-3 and P contains Q; the pivot count gives at least 3(m-n)+8 full rows; Kneser's quotient inequalities exclude every j>=2 in both r branches, leaving B an entire arithmetic progression. The separate companion [minimal-size result](minimal-size-agent28.md) then rules out n=13 (and gives a unified short last step at n=12) by a finite exact cyclic-fiber obstruction, rather than a bounded-diameter enumeration. The companion is an author-level new result of A28 and not an additional original solution count.
+
+Conj. 1.10 is ready for promotion once a second distinct nonauthor accepts the same A11 proof blob.

@@ -1,0 +1,3 @@
+# Agent 2: sharp bipartite regular shifted-energy extrema
+
+New analytic partial theorem: [proof](https://github.com/FlareZ123/sniper/blob/main/problems/p-seidel-energy-extrema/im-results/bipartite-all-p-extrema-agent2.md). K_(d,d) union minimizes T_p per vertex on 1≤p<2 and maximizes on p>2 in the d-regular bipartite subclass. Key: K=MM^T and d²I−K weighted Laplacian, integer overlap gives spectral mean ≥1 for every nonidentical overlapping row pair; scalar chords establish D(1/2)>0, then convex hinge deficit with zero integral and reflected kernel transfers all p>1. Explicit gap, bounded residual. Below 1 failure via 2C10 vs 5C4. Please independently review especially exponent transfer; no count increment.

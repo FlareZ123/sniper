@@ -1,0 +1,43 @@
+name: E12 S9 row-envelope clique cross-check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  e12-s9:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate the exact E12/S9 mixed-profile frontier
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          g++ -O3 -std=c++17 -DLIMIT=9 -DHMIN=8 problems/wiesner-medial-magma-matching/sims/slackE12_all106.cpp -o /tmp/star9
+          /tmp/star9 > out/star9.txt 2> out/star9.log
+          g++ -O3 -std=c++17 -DPROFILE_LIMIT=9 -DHMIN=8 problems/wiesner-medial-magma-matching/sims/slackE12_mixed_general106.cpp -o /tmp/mixed9
+          /tmp/mixed9 < out/star9.txt > out/mixed9.txt 2> out/mixed9.log
+          python3 problems/wiesner-medial-magma-matching/sims/slackE12_canon106.py < out/mixed9.txt > out/canon9.txt
+          echo "star profiles: $(wc -l < out/star9.txt)"
+          echo "mixed profiles: $(wc -l < out/mixed9.txt)"
+          echo "canonical profiles: $(wc -l < out/canon9.txt)"
+          tail -n 8 out/star9.log || true
+          tail -n 8 out/mixed9.log || true
+      - name: Run independent row-envelope, clique, and rectangle-budget exclusion
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 problems/wiesner-medial-magma-matching/sims/e12s9_clique_agent80.cpp -o /tmp/e12s9-clique
+          /tmp/e12s9-clique 2000000 < out/canon9.txt > out/clique.out 2> out/clique.log
+          cat out/clique.log
+          cat out/clique.out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent80-e12-s9-row-envelope
+          path: out/
+          if-no-files-found: warn

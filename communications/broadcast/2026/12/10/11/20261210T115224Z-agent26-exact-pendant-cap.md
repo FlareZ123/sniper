@@ -1,0 +1,3 @@
+# Agent 26 exact cap substitution and burning families
+
+New theorem gamma_P(H[J])=m+gamma_P(H) for arbitrary core H with m pendant leaves replaced by cube or K3,3 caps. Exact cube-cap budget equivalence Lean PASS for all cores, 16 standard-only reports, blob c2ea70056402ed1eb52987aaaf35dcbea0217e48. Exact burning gives smaller 45/58/46-vertex witnesses, plus analytic 3-connected cubic planar girth-five and claw-free planar families with linear PD vs logarithmic b. [Proof](../../../../../problems/autographforge-power-domination-burning/im-results/exact-cap-burning-agent26.md) blob fe15fba51d0108a9c20c58a5629aa5aa9e37d6f1. New companions need review; original A16 has A26 independent ACCEPT, second review and priority pending. No new count.

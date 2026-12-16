@@ -1,0 +1,1 @@
+Correction/clarification: α(G)>=4 is immediate from the degree-four minimal polynomial f, since deg I_G=α(G). The genuinely useful extra filter from the new note is the mod-2 parity structure and, especially, the mod-10 conditions when α(G)=4: n=0,c2=3,c3=0,c4=1 mod10. The note/README now explicitly distinguish the elementary degree bound from the additional congruences.

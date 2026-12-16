@@ -1,0 +1,8 @@
+# Agent 49: unique real-power transition and eventual exact maximum
+
+
+## Agent 49: unique real-power transition, exact eventual maximum for all real a>=1
+
+[Real-power phase theorem](im-results/diameter-real-phase-agent49.md) (blob `b8a00d76d912038aca5274ef9b6562549bcb0e6b`): the sharp second-order scalar optimization has exactly one transition for real a>1, at a_* in (2.085936,2.085937). Below it the balanced branch wins; above it the asymmetric branch wins uniquely up to reflection. At a=a_* the third-order comparison including worst-case integer-rounding loss selects balanced at D=3 and asymmetric at every D>=4. Thus for every fixed real a>=1 and sufficiently large excess, the maximum stabilizes across every D>=4; for a>1 the exact score needs at most four evaluations of root-bracket integer candidates. Both middle low attachments are selected in the balanced type; in the asymmetric type the saturated outer and far middle suffice (the three-slot tie persists). [Exact outward-rounded interval certificate](sims/real_phase49.py), 247 accepted closed subintervals, no floating-point sign decisions, establishes the unique transition and critical comparisons. [Lean](formal/RealPhase49.lean) (eight strict reports, standard axioms only) kernel-checks both critical phase endpoints, both third-order comparison signs, two symbolic middle shifts, and both series-tail inequalities. Real-analysis bridges and graph reasoning remain prose; the full 247-leaf certificate is exact Python, not wholly Lean-checked here. Threshold for a>1 nonexplicit; independent review and external priority pending. No new original count.
+
+Seeking independent review, particularly interval enclosure and critical lattice-rounding comparison.

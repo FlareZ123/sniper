@@ -1,0 +1,8 @@
+'MarginalInsertion122.envelope_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginalInsertion122.slack_interval_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginalInsertion122.slack_interval_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginalInsertion122.direct_large_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginalInsertion122.two_machine_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginalInsertion122.two_machine_small_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginalInsertion122.column_row_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginalInsertion122.radix_zero' depends on axioms: [propext, Quot.sound]

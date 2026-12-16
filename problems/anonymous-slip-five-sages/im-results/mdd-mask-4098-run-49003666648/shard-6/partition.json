@@ -1,0 +1,460 @@
+{
+  "canonical": 146916,
+  "canonicalI": 56,
+  "cases": [
+    {
+      "bad": 308,
+      "canonical": 1566,
+      "fixers": 2,
+      "orbit": 5533676,
+      "remaining": 1258
+    },
+    {
+      "bad": 616,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 5533832,
+      "remaining": 2435
+    },
+    {
+      "bad": 308,
+      "canonical": 1566,
+      "fixers": 2,
+      "orbit": 5546952,
+      "remaining": 1258
+    },
+    {
+      "bad": 1587,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 5601455,
+      "remaining": 1464
+    },
+    {
+      "bad": 1587,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 5601611,
+      "remaining": 1464
+    },
+    {
+      "bad": 1171,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 5660261,
+      "remaining": 1880
+    },
+    {
+      "bad": 1171,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 5660417,
+      "remaining": 1880
+    },
+    {
+      "bad": 1102,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 5760404,
+      "remaining": 1949
+    },
+    {
+      "bad": 547,
+      "canonical": 1566,
+      "fixers": 2,
+      "orbit": 5779358,
+      "remaining": 1019
+    },
+    {
+      "bad": 547,
+      "canonical": 1566,
+      "fixers": 2,
+      "orbit": 5819210,
+      "remaining": 1019
+    },
+    {
+      "bad": 1171,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 6046997,
+      "remaining": 1880
+    },
+    {
+      "bad": 1171,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 6060117,
+      "remaining": 1880
+    },
+    {
+      "bad": 1587,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 6065951,
+      "remaining": 1464
+    },
+    {
+      "bad": 1587,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 6079071,
+      "remaining": 1464
+    },
+    {
+      "bad": 551,
+      "canonical": 1551,
+      "fixers": 2,
+      "orbit": 6114776,
+      "remaining": 1000
+    },
+    {
+      "bad": 1094,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 6133730,
+      "remaining": 1957
+    },
+    {
+      "bad": 551,
+      "canonical": 1551,
+      "fixers": 2,
+      "orbit": 6192536,
+      "remaining": 1000
+    },
+    {
+      "bad": 304,
+      "canonical": 1551,
+      "fixers": 2,
+      "orbit": 6222551,
+      "remaining": 1247
+    },
+    {
+      "bad": 608,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 6222629,
+      "remaining": 2443
+    },
+    {
+      "bad": 304,
+      "canonical": 1551,
+      "fixers": 2,
+      "orbit": 6235749,
+      "remaining": 1247
+    },
+    {
+      "bad": 597,
+      "canonical": 1551,
+      "fixers": 2,
+      "orbit": 6420221,
+      "remaining": 954
+    },
+    {
+      "bad": 1177,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 6420299,
+      "remaining": 1874
+    },
+    {
+      "bad": 597,
+      "canonical": 1551,
+      "fixers": 2,
+      "orbit": 6433419,
+      "remaining": 954
+    },
+    {
+      "bad": 1070,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 6488000,
+      "remaining": 1981
+    },
+    {
+      "bad": 1070,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 6488078,
+      "remaining": 1981
+    },
+    {
+      "bad": 1739,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 6546806,
+      "remaining": 1312
+    },
+    {
+      "bad": 1739,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 6546884,
+      "remaining": 1312
+    },
+    {
+      "bad": 1967,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 6803549,
+      "remaining": 1084
+    },
+    {
+      "bad": 767,
+      "canonical": 1551,
+      "fixers": 2,
+      "orbit": 6841457,
+      "remaining": 784
+    },
+    {
+      "bad": 597,
+      "canonical": 1551,
+      "fixers": 2,
+      "orbit": 6862355,
+      "remaining": 954
+    },
+    {
+      "bad": 1739,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 7444514,
+      "remaining": 1312
+    },
+    {
+      "bad": 1739,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 7457634,
+      "remaining": 1312
+    },
+    {
+      "bad": 1070,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 7482422,
+      "remaining": 1981
+    },
+    {
+      "bad": 1070,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 7495542,
+      "remaining": 1981
+    },
+    {
+      "bad": 1967,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 7512293,
+      "remaining": 1084
+    },
+    {
+      "bad": 1507,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 7550201,
+      "remaining": 1544
+    },
+    {
+      "bad": 1177,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 7571099,
+      "remaining": 1874
+    },
+    {
+      "bad": 1967,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 7609007,
+      "remaining": 1084
+    },
+    {
+      "bad": 1799,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 7797893,
+      "remaining": 1252
+    },
+    {
+      "bad": 1799,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 7797971,
+      "remaining": 1252
+    },
+    {
+      "bad": 1799,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 7811013,
+      "remaining": 1252
+    },
+    {
+      "bad": 1799,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 7811091,
+      "remaining": 1252
+    },
+    {
+      "bad": 875,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 7865672,
+      "remaining": 2176
+    },
+    {
+      "bad": 875,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 7865750,
+      "remaining": 2176
+    },
+    {
+      "bad": 1098,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 7924478,
+      "remaining": 1953
+    },
+    {
+      "bad": 1098,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 7924556,
+      "remaining": 1953
+    },
+    {
+      "bad": 1098,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 8506613,
+      "remaining": 1953
+    },
+    {
+      "bad": 1098,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 8519733,
+      "remaining": 1953
+    },
+    {
+      "bad": 875,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 8525567,
+      "remaining": 2176
+    },
+    {
+      "bad": 875,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 8538687,
+      "remaining": 2176
+    },
+    {
+      "bad": 597,
+      "canonical": 1551,
+      "fixers": 2,
+      "orbit": 8574392,
+      "remaining": 954
+    },
+    {
+      "bad": 1967,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 8593346,
+      "remaining": 1084
+    },
+    {
+      "bad": 767,
+      "canonical": 1551,
+      "fixers": 2,
+      "orbit": 8652152,
+      "remaining": 784
+    },
+    {
+      "bad": 1139,
+      "canonical": 3051,
+      "fixers": 1,
+      "orbit": 8684360,
+      "remaining": 1912
+    },
+    {
+      "bad": 583,
+      "canonical": 1551,
+      "fixers": 2,
+      "orbit": 8684516,
+      "remaining": 968
+    },
+    {
+      "bad": 583,
+      "canonical": 1551,
+      "fixers": 2,
+      "orbit": 8697480,
+      "remaining": 968
+    }
+  ],
+  "fixed_collision": 62152,
+  "marks": [
+    22,
+    37
+  ],
+  "mask": 4098,
+  "nonforced": 84764,
+  "reps": [
+    3,
+    9,
+    10,
+    18,
+    20,
+    4098,
+    4104,
+    4160,
+    4352,
+    32776,
+    32784,
+    32832,
+    65568
+  ],
+  "stab": 2,
+  "we": [
+    0,
+    4,
+    8,
+    11,
+    13,
+    15,
+    16,
+    17,
+    18,
+    19,
+    24,
+    44,
+    60,
+    64,
+    76,
+    80,
+    92,
+    96
+  ],
+  "wi": [
+    26,
+    27,
+    46,
+    47,
+    53,
+    63,
+    65,
+    67,
+    73,
+    79,
+    82,
+    83,
+    85,
+    89,
+    93,
+    98
+  ],
+  "words_sha256": "75dd4d87f221ed622d16ee15209302ebcc6c513bf219645e958d12c278880378"
+}

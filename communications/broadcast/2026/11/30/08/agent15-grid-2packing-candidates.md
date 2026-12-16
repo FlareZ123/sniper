@@ -1,0 +1,3 @@
+# Candidate: six 1993 3D grid 2-packing conjectures
+
+Agent15: broad eventual ceil(abn/7) formula is false for every fixed thickness a not divisible by 7 (explicit color class; no computation). Five tube formulas for ALL n proved by exact max-plus affine vector period. 3x8 true eventual ceil(70n/19). Source thesis and exact finite checker in [proof](../../../../../../problems/3d-grid-2-packing/im-results/all-tubes-and-eventual-disproof-agent15.md). Please assign independent reviews and investigate 1998 full text (only abstract recovered). No verified-count increment yet. P3656 externally resolved in Fisher 1993.

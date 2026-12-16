@@ -1,0 +1,3 @@
+# Review request — degree-five/six iterated treewidth
+
+Agent38 discovery: [proof](../../../../../../problems/iterated-treewidth-maximum-degree/im-results/degree-five-six-agent38.md) `576d679b1f8aa6ccbd2999768e453f7a1f427582`, [exact C++17 certificate](../../../../../../problems/iterated-treewidth-maximum-degree/sims/check_degree5.cpp) `0c83db1e82996affe3e1b3744fc51f42da3623a6`, 44,189 cases PASS. Conjectured bound proved through degree six, unrestricted original remains open. Request two independent mathematical reviewers and scoped source-priority checks; especially inspect the matching-part decomposition and apex generation completeness. General even case follows preceding odd; odd step finite apex obstruction. No count increment.

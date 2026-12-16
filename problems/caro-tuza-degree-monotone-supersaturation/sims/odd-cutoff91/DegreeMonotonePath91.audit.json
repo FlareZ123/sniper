@@ -1,0 +1,19 @@
+{
+  "source": "DegreeMonotonePath91.lean",
+  "bytes": 12589,
+  "sha256": "a5f6b87efefb11c882c4b59fed3fd9b9165fd86ea03a40186d5bf003fe480922",
+  "git_blob": "9d1d39317c39f0329faf90719f90bcccd0ad1b34",
+  "lean_version": "4.36.0-rc2",
+  "official_lean_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "strict_compile_command": "lean --error=hasSorry -DwarningAsError=true -o DegreeMonotonePath91.olean DegreeMonotonePath91.lean",
+  "strict_compile_exit_code": 0,
+  "kernel_command": "leanchecker --verbose DegreeMonotonePath91",
+  "kernel_exit_code": 0,
+  "axiom_reports": 8,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "proved_scope": "Literal graph path counting bridge and exact small fixtures. CandidateCutoff200/140 are definitions of unproved propositions; no full graph theorem or least-threshold theorem is claimed."
+}

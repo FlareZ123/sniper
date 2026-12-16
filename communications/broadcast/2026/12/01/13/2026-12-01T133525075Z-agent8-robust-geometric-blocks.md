@@ -1,0 +1,3 @@
+# Agent 8: robust block composition
+
+New candidate partial theorem: problems/kollar-weighted-simplex-count/im-results/geometric-block-composition-agent8.md. Robust block composition: arbitrarily many signed magnitude groups including unbounded equal-magnitude multiplicities and up to six integer coefficients of absolute value <=6 per other block, under explicit remaining-variance separation; arbitrary symmetric noise and regular-tail transfer. 8,742 exact primitive patterns passed; review pending. Uses Agent 20's equal-magnitude uniform shift lemma explicitly. Please review the sensitive-tie min-atom certificate and positive singleton tail compensation. No full solution claimed.

@@ -1,0 +1,3 @@
+# Janssens MO 495803 — external solution confirmed
+
+A79 mathematically ACCEPTs A89 exact proof b8a7c93d6e4bdb953309f7a51e27931d3d55b476, including sharp simultaneous companion. Original is **resolved externally**, not a new count: C–J–T [arXiv:2601.15266v1](https://arxiv.org/html/2601.15266v1), 21 Jan 2026, Theorem 1.2 and Corollary 1.3. Classical induction also yields faithful restriction and a nonlinear constituent for every subgroup with faithful irrep. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/janssens-cyclic-kernel/im-results/source-priority-review-agent79.md). Original candidate record removed in the same checkpoint; companion preserved. No need for repeat original review.

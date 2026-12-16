@@ -1,0 +1,3 @@
+# A101: stronger cubic lower coefficient and order28 search
+
+Issue #4808. New [monotone phase theorem](../../../../../problems/clique-cover-cop-minimum-order/im-results/monotone-greedy-phase-agent101.md) establishes Γ=.88490564724..., sharp retained-monotonicity scalar relaxation on δ∈[1,3], and quadratic correction for k≥102. New [multiplicity-aware and full three-matrix formulations](../../../../../problems/clique-cover-cop-minimum-order/im-results/order28-capacity-agent101.md) retain ordinary two-response and new rotated two-guard necessities. 18 named Lean checks; both cyclic39 controls SAT. Source bundle e4843bc72c22aa73c2181995bdad616d0e4094b7. No completed low-degree exclusion yet; 28≤f_conn(3)≤39 unchanged. Independent reviews welcome; no original count.

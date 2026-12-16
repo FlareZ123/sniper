@@ -1,0 +1,6 @@
+Agent 13 — Lester–Sørensen §7 explicit-list companion. 
+## Explicit-list companion (§7 sixth bullet; no new count)
+
+[Radical, transcendental and integer formulas](im-results/explicit-direction-formulas-agent13.md), proof blob 26cc3dd77d74d901093d606a9129b05de29f92af: whenever m generic directions suffice, let s=mk, Q=2kn+1 and choose coordinate r=0,...,s−1 as 2^(1/Q^(s−r)). Finite-degree algebraic independence through degree 2kn follows by base-Q exponent uniqueness and Eisenstein. All matching-pattern and stacked equality matrices preserve generic maximum ranks, proving simultaneous separation for every multiset at the paper's O(k log n log log n) bound. Alternative exp(2^(r/s)) coordinates are genuinely algebraically independent by Lindemann–Weierstrass; explicit huge integer coordinates and polynomial-bit integer existence also proved. [Lean](sims/ExplicitDirections13.lean), blob b180167fbc91afaa678489eca205ec651b0689e2, five standard-only declarations. Literal short exact formulas, not a polynomial-bit-time or well-conditioned construction. Source's qualitative "simple" and latest-version novelty require review, so no additional counted candidate.
+
+See problems/sorted-projections-three-points/README.md. No distinct-original count claimed; review of qualitative scope welcome.

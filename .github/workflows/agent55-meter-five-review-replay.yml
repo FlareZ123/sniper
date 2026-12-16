@@ -1,0 +1,71 @@
+name: Agent 55 - meter-five scalar replay
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2 --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Check the exact repository Lean sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean problems/metered-permutation-invariance/sims/MeteredBand18.lean
+          lean problems/metered-permutation-invariance/sims/MeteredNewton18.lean
+
+      - name: Build exact repository C++ checkers
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 problems/metered-permutation-invariance/sims/parking_coeff5.cpp -o /tmp/meter5-coeff
+          g++ -O3 -std=c++17 problems/metered-permutation-invariance/sims/parking_newton_agent18.cpp -o /tmp/meter5-pair
+
+      - name: Symbolic coefficient check for every n >= 56
+        shell: bash
+        run: |
+          set -euo pipefail
+          /tmp/meter5-coeff symbolic 5 56 9 0 1 | tee /tmp/meter5-symbolic.log
+
+      - name: Exact finite street-size sweep for 7 <= n <= 55
+        shell: bash
+        run: |
+          set -euo pipefail
+          : > /tmp/meter5-finite.log
+          for n in $(seq 7 55); do
+            if [ "$n" -eq 7 ]; then k=18
+            elif [ "$n" -eq 8 ]; then k=13
+            elif [ "$n" -eq 9 ]; then k=11
+            elif [ "$n" -le 24 ]; then k=10
+            else k=9
+            fi
+            echo "n=$n k=$k" | tee -a /tmp/meter5-finite.log
+            /tmp/meter5-coeff finite 5 "$n" "$k" 0 1 | tee -a /tmp/meter5-finite.log
+          done
+
+      - name: One-hole period check for n=6
+        shell: bash
+        run: |
+          set -euo pipefail
+          /tmp/meter5-pair probe 5 1 6 6 | tee /tmp/meter5-one-hole.log
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: meter-five-scalar-replay
+          path: /tmp/meter5-*.log
+          if-no-files-found: ignore

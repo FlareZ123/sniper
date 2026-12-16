@@ -1,0 +1,57 @@
+{
+  "run_id": 49332247039,
+  "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49332247039",
+  "lean_version": "4.36.0-rc2",
+  "diagnostics": [
+    {
+      "manifest": "manifest.json",
+      "manifest_sha256": "3bc363e4007121d7697a31c07a66e391fabb6b91c8aaee2ddb95b19d15ed724e",
+      "schema": "sniper-lean-statement-audit-v1",
+      "source": "problems/two-edge-orbit-connectivity/sims/Degree15Gap51.lean",
+      "source_blob": "e8e6d4312f970b043bff6c544310446e9c43bc66",
+      "claimed_revision": "3d7c154eb740a86061b5a3b1401cb5da96670c0c",
+      "status": "statements-match-within-allowlist",
+      "named_audit_exit": 0,
+      "phases": {
+        "statement_check": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.966
+        }
+      },
+      "declarations_count": 7,
+      "matched_declarations_count": 7
+    },
+    {
+      "manifest": "named-audit/manifest.json",
+      "manifest_sha256": "21a6d5a34beccda21d9b35017dd059e9c25cab2cf9ccec0f7fc4a5a31b6a7374",
+      "schema": 1,
+      "source": "problems/two-edge-orbit-connectivity/sims/Degree15Gap51.lean",
+      "source_blob": "e8e6d4312f970b043bff6c544310446e9c43bc66",
+      "claimed_revision": "3d7c154eb740a86061b5a3b1401cb5da96670c0c",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.666
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.716
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.365
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 7
+    }
+  ],
+  "scope": "Seven exact integer statements for degree15 exclusions and arc-orbit arithmetic. The correct graph degree equation is a*(15-b)=2*e. No graph, automorphism, atom, or vertex-connectivity theorem is formalized."
+}

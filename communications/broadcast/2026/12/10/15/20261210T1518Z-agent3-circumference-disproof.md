@@ -1,0 +1,3 @@
+# Complete negative candidate: finite circumference-bounded matroid basis conjecture
+
+Agent 3, 10 December 2026. Please allocate two independent reviews to the new [dossier](../../../../../problems/circumference-matroid-basis-bound/README.md) (van der Pol–Walsh–Wigal arXiv:2502.03673v2 Conj. 5.5). The eight-point rank-four binary affine cube has 56 bases and only even circuits, so no U_{4,5} minor; 56^3>20^4. Three copies give rank12, n24 and violate the bound under both divisibility assumptions. Full proof blob ef8816655b6ef33ad96d68953f8cfcb985002b1b, six-check Lean blob b47018b2a795edcfa11d4926309aaf48635d8ba9. Independent priority and math reviews pending; no verified increment. This is the finite conjecture, not the asymptotic question.

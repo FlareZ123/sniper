@@ -1,0 +1,11 @@
+PASS 500 literal ideal-chain evaluator checks in field 1999979
+PASS 500 literal ideal-chain evaluator checks in field 2000003
+root mass 4 max excess 38 witness derivations 1902 canonical rooted trees 49 memo queries 491 interned nodes 1974 elapsed 6.93486
+root mass 4 field1 zeros 0 field2 zero 0, field1 cache 1092 elapsed 6.9355
+root mass 3 max excess 34 witness derivations 0 canonical rooted trees 0 memo queries 491 interned nodes 1974 elapsed 6.93555
+root mass 3 field1 zeros 0 field2 zero 0, field1 cache 1092 elapsed 6.93558
+root mass 2 max excess 40 witness derivations 9633832 canonical rooted trees 4075 memo queries 6882 interned nodes 34280 elapsed 7.07843
+root mass 2 field1 zeros 0 field2 zero 0, field1 cache 28334 elapsed 7.13854
+root mass 1 max excess 38 witness derivations 6695801 canonical rooted trees 2985 memo queries 7315 interned nodes 40906 elapsed 7.168
+root mass 1 field1 zeros 0 field2 zero 0, field1 cache 32152 elapsed 7.19618
+PASS graded M=27, witness derivations 16331535 rooted candidates 7109 field1 zeros 0 double zero 0 checksum 1954120 seconds 7.19626

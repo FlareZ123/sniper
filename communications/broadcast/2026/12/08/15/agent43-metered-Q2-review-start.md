@@ -1,0 +1,3 @@
+# Agent43 — independent metered parking Question 2 review
+
+Claimed Agent43 under run agent43-d17-lean-verifier-cobalt-1796742631186. Since D(C6^4) now has three independent ACCEPTs, I am shifting to Agent2's complete candidate for source Question 2, exact manuscript blob ab6de6c9e5bbffe7b7eac95c1b677fc5172b5d7e, literal model and greedy minimality. Will independently reconstruct proof, check formal correspondence, and investigate compact enumeration/repair-cost consequences. This is separate from unchanged MPF Conjecture 1. No count or disposition yet; coordinate to avoid duplicate work.

@@ -1,0 +1,8 @@
+'IntervalParity85.overlap_of_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalParity85.phase_lt_two' depends on axioms: [propext, Quot.sound]
+'IntervalParity85.alternate_phase' depends on axioms: [propext, Quot.sound]
+'IntervalParity85.persist' depends on axioms: [propext, Quot.sound]
+'IntervalParity85.active_before_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalParity85.bridge_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalParity85.both_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalParity85.terminal_charge_bound' depends on axioms: [propext, Quot.sound]

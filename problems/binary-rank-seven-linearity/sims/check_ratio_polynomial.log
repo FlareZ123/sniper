@@ -1,0 +1,8 @@
+PASS: exact 7x7 norm determinant has 17 stated monomials
+PASS: division by T^7*(T+1)^7 is exact in every invariant group
+r_42 = 1
+r_38 = M
+r_36 = J+L
+r_30 = I+L^2+M
+r_28 = 1+J+L^2+L^3
+PASS: L^3+L^2+L = r_28+1+r_36, hence at most three scalar classes

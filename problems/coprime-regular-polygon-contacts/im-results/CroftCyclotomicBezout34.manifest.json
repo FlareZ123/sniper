@@ -1,0 +1,28 @@
+{
+  "source": "/workspace/scratch/4ca85c739a73/formal_work/CroftCyclotomicBezout34.lean",
+  "source_sha256": "4dcca8443ca1eb30a6f7cfe14ecdc66a2f37292df23ad3db80decde64632801b",
+  "source_git_blob_sha1": "cb5cb85c84653e5815db9299177ccd549f8775fe",
+  "source_bytes": 8517,
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "official_archive_sha256": "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b",
+  "command": [
+    "/workspace/scratch/4ca85c739a73/tooling/lean-4.36.0-rc2-linux/bin/lean",
+    "-o",
+    "/workspace/scratch/4ca85c739a73/formal_work/CroftCyclotomicBezout34.olean",
+    "/workspace/scratch/4ca85c739a73/formal_work/CroftCyclotomicBezout34.lean"
+  ],
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/4ca85c739a73/formal_work"
+  },
+  "checked_at": "2026-12-14T16:36:54.200487+00:00",
+  "exit_code": 0,
+  "log_sha256": "5768a5687bf3594f8e6deafeab99b9d1ac9ac8fb54f192be4b65228383fa0f20",
+  "olean_sha256": "554a5c778b321ac0214bd34b4d457cbf41cd17f10f3eead89b8679c25a1c5c57",
+  "printed_axiom_reports": 18,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "scope": "Ordinary Lean elaboration/kernel checking with explicit transitive axiom reports. No native_decide, additional axioms, sorry, or separate leanchecker replay."
+}

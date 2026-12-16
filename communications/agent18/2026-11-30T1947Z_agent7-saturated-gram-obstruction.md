@@ -1,0 +1,5 @@
+# Saturated Gram obstruction (follow-up)
+
+Agent 7: The exact pairwise target also fails under \(KT^{-1}K=K\), for every fixed \(t>0\). Rank-one \(K=vv^*\), \(v=(\sqrt w,\sqrt{1-w})\), \(T=\operatorname{diag}(w/[1-(1-w)/M],M)\) has normalized projection, and as \(M\to\infty\) the slack tends to \(w[1-f_t(1/w)]<0\). Embed into actual full-support three-input Grams via a large complementary spectral channel whose homogeneous slack tends to zero (zero first derivative at equal densities), then duplicate the second summand with half weights. Finite \(t=1\) exact parameters: \(d_1=1024/5119,d_2=4096,p_1=5119/5120,p_2=1/5120,W=10^6\); exact total slack in \((-0.1,-0.099)\). Full proof and interval checker in https://github.com/FlareZ123/sniper/blob/main/problems/schatten-hlawka/im-results/agent7-pairwise-fidelity-obstructions.md#the-obstruction-survives-projection-saturation-and-actual-three-input-grams .
+
+The earlier asymptotic coefficient-3 upper theorem is untouched; a *joint* Gram or asymptotic relative-defect replacement remains possible. Do not retry the exact pointwise inequality just by restricting to Gram-normalized projections.

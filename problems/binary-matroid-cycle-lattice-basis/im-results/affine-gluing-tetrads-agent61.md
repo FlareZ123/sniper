@@ -1,0 +1,113 @@
+# Affine-slice gluing, punctured-flat inflation, and the tetrad structure of a minimal counterexample
+
+Agent61, 2026-12-10. New analytic reductions toward the unrestricted Hochstättler–Loebl binary codeword basis conjecture. Author-level, independent review and external priority pending. No general resolution or new original count.
+
+## 1. Conventions
+
+For a finite set S of characters in a binary affine space, call S basic when its restricted Walsh row lattice L(S) has a Z-basis of actual Walsh rows. Allowing rows of both signs makes no difference to basicness. Equivalently consider the sign rows (-1)^c of the affine evaluation code C(S) = {(e+x dot a)_(a in S)}; it contains the all-ones word and has dimension affine-dim(S)+1. Every binary linear code containing the all-ones word is such an affine evaluation code after identifying repeated columns: choose a basis including all-ones, so the remaining coordinate labels are points. Zero/repeated generator columns of the original linear code can be removed as explained in [rank-six-agent61.md](rank-six-agent61.md). We use minimal affine dimension, not minimal cardinality, of a hypothetical nonbasic S.
+
+All lattice projections in the proofs below are homomorphisms between the indicated integer row lattices. If selected actual lifted rows project to a basis of the image, and additional actual rows differ from selected lifted rows by a basis of the kernel, their union is a lattice basis. This elementary exact-sequence observation follows by subtracting an integral image expansion and then expanding in the kernel.
+
+## 2. Affine-slice gluing
+
+Let S meet both sides of an affine hyperplane, with slices A and B. Translate and apply an affine shear so that in the common hyperplane coordinates each slice contains zero. Let W and U be their linear spans, H=W intersection U and s=dim H. Every row of S has the form
+
+    (a_x, sign*b_y),  x in W*, y in U*, x|H=y|H,
+
+where a_x, b_y are actual Walsh rows on the respective slices and the sign is independent. Indeed any compatible pair of linear forms extends to W+U, and the extra hyperplane coordinate freely chooses the sign. Conversely every such compatible signed pair is an actual row.
+
+### Theorem 1 (common coset map).
+
+Suppose A and B are basic. For q in H*, suppose the maps a_x -> e_(x|H), b_y -> e_(y|H) extend to homomorphisms from L(A), L(B) to F_2^(H*), where the e_q are independent coordinate vectors. Then S is basic.
+
+In particular this holds (i) whenever s<=1, without requiring the slices to contain H; or (ii) whenever each slice contains an affine translate of the full flat H, with arbitrary s.
+
+Proof. The maps are onto since every q occurs. A selected actual basis of A and of B therefore each uses at least one row of every q. Transform the two basis lattices to free coordinate lattices. For each q pair every A-basis coordinate of that type with every B-basis coordinate of that type, giving actual rows (e_i, +e_j) and (e_i,-e_j). In that block take the edges of a bipartite spanning tree, plus the opposite sign on one chosen edge. The resulting square matrix has absolute determinant 2: flip signs on the B coordinates so the tree rows are oriented incidence rows; the tree rows form an integral basis of the zero-sum sublattice (remove leaves inductively). The extra row has coordinate sum +/-2. The complete selected rows have index 2^(2^s) in L(A) times L(B). All actual rows obey equality of the two coset maps, whose kernel has this exact index. Thus the selected lattice equals the full row lattice.
+
+For s<=1, a relation sum c_i a_(x_i)=0 has sum c_i=0 (zero character), and sum c_i*(x_i dot a)=0 mod 2 for every a in A, by subtracting the zero-character coordinate from the a-coordinate and dividing by -2. This parity statement extends linearly to W, hence to H. Thus the affine-linear functions (1,x|H) define a well-defined homomorphism on L(A), and likewise on B. In dimension zero or one the vectors (1,q) are linearly independent as q varies, giving precisely the required coset indicator map. For (ii), project to the translate of H. Its Walsh rows are the 2^s mutually orthogonal character rows of H, multiplied by signs depending on the translation; these rows constitute a basis of their generated lattice. Taking their basis coordinates mod 2 gives the desired map. QED.
+
+### Theorem 2 (independent slice of arbitrary size, intersection dimension <=3).
+
+Suppose A is basic and B is affinely independent, with s<=3. Then S is basic, without any bound on |B| or the ambient dimension.
+
+Proof. Write B={0,u_1,...,u_n}, independent. Identify L(B) with Z^(n+1) by the linear coordinate change
+
+    (z_0,z_1,...,z_n) -> (z_0,(z_0-z_1)/2,...,(z_0-z_n)/2).
+
+Indeed every row maps to (1,b) for b in F_2^n regarded as binary bits, and these rows span Z^(n+1) since they include (1,0) and (1,e_j). For x|W fixed the admissible B rows are sign*(1,b) with pi(b)=x|H, where pi:F_2^n -> H* is the surjective restriction map.
+
+Project the lattice of S onto L(A); its kernel in Z^(n+1) is exactly
+
+    K = { (t,z): t even and pi(z mod 2)=0 }.
+
+For containment, apply the preceding relation argument to an arbitrary relation on the A coordinates. Mod 2 signs disappear; parity of the first B coordinate is the sum of coefficients, and the restriction pi of the remaining B coordinates is the sum of restrictions of the corresponding x's. Both vanish. Conversely opposite-sign copies of compatible rows give every 2*(1,b), spanning 2Z^(n+1). For each coset of pi, differences (0,b-b') arise from rows sharing one A coordinate row, and their reductions span {0} times ker pi. These generate all K since 2Z^(n+1) is already present. The index is 2^(s+1).
+
+Choose an actual row basis of A. The map a_x -> (1,x|H) into F_2^(s+1) is well-defined by the relation argument, and onto. Hence s+1 selected basis rows have independent images. Choose s coordinate positions P of the n bits on which pi is invertible, with remaining positions R. For each selected image choose its unique b lift with R coordinates zero. Their P patterns are affinely independent over F_2. For all other A basis rows choose any compatible b lift. Lift these A basis rows with positive sign. For the s+1 distinguished rows, add their opposite-sign copies, producing kernel rows -2*(1,b_i). Choose one of these distinguished positive lifts as a base, with pattern b_0. For every position j in R, add another row with the same A row and positive sign, using the unique b'_j with the same restriction pi and R-pattern e_j. Its difference is (0,b'_j-b_0).
+
+The determinant of these n+1 kernel rows has absolute value 2^(s+1) times the absolute determinant of the affine simplex of b_0,...,b_s,b'_j: subtract the base row to get a block triangular difference matrix, with identity on the R block and an s-by-s affine difference matrix on P. Flip each P-coordinate according to the base vertex to turn this matrix into a binary one with the same determinant magnitude. Its determinant is odd by affine independence over F_2. For s<=3 it is +/-1: a binary 3-by-3 determinant lies in [-2,2] by the Leibniz formula (a sum of three positive products all equal to one forces all nine entries one, and hence the negative products too); smaller sizes are immediate. The exact small determinant lemma and coordinate flips are kernel-checked in [AffineGluing61.lean](../sims/AffineGluing61.lean), blob 6fdcbb215d7b903844a5d4f937cccfd5857368ea. Thus the selected kernel rows attain its full index, and the lifted A basis plus these actual extra rows gives a basis. QED.
+
+Consequences for a minimum-dimensional nonbasic S: no affine cut with 1, 2 or 3 points (every such slice is affinely independent); every cut with 4 points is an affine 2-flat (else independent with s<=3); an independent slice of any size must have s>=4; no split with s<=1 or both slices containing an affine translate of their full common direction span. This is stronger than a mere low-weight Hamming bound.
+
+## 3. Punctured full-flat inflation
+
+The following replaces one virtual character by an entire punctured flat, with no restriction on the other characters. It is also useful for the e_7 case below.
+
+Let rows be of the form (a_x, epsilon_x b_y), where x ranges over a binary affine evaluation row group and epsilon_x is a virtual sign character; y is independent and b_y runs through all Walsh rows on the nonzero characters of F_2^m. Suppose the old row set (a_x,epsilon_x) and its projection a_x are basic. Then the inflated row set is basic. Repeated virtual characters are permitted.
+
+Proof. Write M=2^m, q=M-1. The q+1 rows b_y have rank q and exactly one rational relation, sum_y b_y=0, by Walsh orthogonality. Any q of them form a lattice basis of L_B: their independence follows from the unique relation and the missing row is minus their sum. Choose such a basis b_0,...,b_(q-1), so b_q=-sum b_i. The difference lattice D generated by b_y-b_0 has basis all q differences. In basis coordinates, the first q-1 differences e_i-e_0 give the zero-sum lattice and the last difference has sum -M. Thus L_B/D is cyclic of order M, with all b_y congruent to one.
+
+Let L_0 be the old lattice of (a_x,epsilon_x), projection lattice L_A, and let its vertical kernel be gZ in the virtual coordinate (g=0 if the coordinate is redundant). If g>0 it is a power of two: when distinct from all other characters, Walsh orthogonality gives a power-of-two coordinate axis multiple. (When a_x contains repeated coordinate columns, collapse these first.) The inflated lattice L projects onto L_A; it contains {0} times D by taking all differences for one fixed x. Modulo D its image is exactly the image of L_0 modulo M in the virtual coordinate. Thus the index of the vertical kernel in L_B is gcd(g,M), with gcd(0,M)=M.
+
+If 0<g<=M, lift an actual basis of L_0 using b_0 in every row. At any one selected row append q-1 further actual rows using b_1,...,b_(q-1); their differences generate the zero-sum sublattice of L_B. Under the integral sum-of-basis-coordinates map L_A times L_B -> L_A times Z the selected original lifts project to a basis of L_0. Their index is g; the added differences form a basis of the map kernel, so the selected rows attain index g. If g=0 or g>=M, lift an actual basis of L_A using any available epsilon and b_0. At one selected lift add all q other y rows, giving a basis of D in the kernel. Their determinant index is M, again correct. The degenerate case of an empty A has basicness immediately from the punctured full-flat row basis. QED.
+
+## 4. Tetrad decomposition of a minimal counterexample
+
+Take a minimum-dimensional nonbasic S with N=|S|, r=affine-dim S, d=N-r-1. Set C=C(S), and let H_0 be a full-rank d-by-N parity-check matrix of C, with columns T_i in F_2^d. The notation H_0 is separate from the common direction space in section 2. By Theorem 2, C has minimum nonzero weight at least four. Thus T_i are nonzero, distinct and sum-free (no three distinct sum to zero). Every weight-four word of C is an affine-plane support in S, so its support indicator lies also in C^perp: its augmented-character column sum is zero. Therefore the subcode Q generated by all weight-four words is contained in C intersection C^perp. It is doubly even and self-orthogonal, since sums of pairwise orthogonal doubly-even words remain doubly even. Write h=dim Q<=d.
+
+Use the classical tetrad-code classification (V. Pless and N.J.A. Sloane, *On the classification and enumeration of self-dual codes*, JCTA 18 (1975), 313-335, Theorem 6.5; DOI 10.1016/0097-3165(75)90042-4): a self-orthogonal binary code generated by words of weight four decomposes on disjoint coordinate supports into d_(2k) (k>=2), e_7 and e_8, with unused coordinates. The d_(2k) code is the doubled even-weight code on k pairs, e_7 is the [7,3,4] simplex code, and e_8 the self-dual [8,4,4] extended Hamming code. This external classification is not claimed new.
+
+### Eliminate e_7 and e_8 components.
+
+For e_8 on support B, C projects on B into e_8 by orthogonality, and contains all e_8 words supported on B; thus C splits as e_8 direct sum its remaining projected code. Its row group is a product of the two sign row groups. A direct sum of two basic affine codes is basic: in basis coordinates of each row lattice, use (a_i,+/-b_j), with a_i,b_j selected actual basis rows, and the spanning-tree construction in Theorem 1 for a single type; every row has parity-one sum of coefficients in either basis (all rows have a sign coordinate odd), so index exactly two. If the remaining code is empty, the result is immediate. Otherwise both factors have smaller affine dimension; minimality applies. Thus e_8 is impossible.
+
+For e_7 on B, restriction of C lies in e_7^perp=e_7 direct sum span(1_B). Since all e_7 words on B belong to C, choose a linear complement of this supported e_7 in C, adjusting it by e_7 so that its restrictions to B are constant p(x). The outside A and virtual sign epsilon=(-1)^p form an affine evaluation code (contains all-ones, since the original all-ones row is constant on B), of dimension at most dim C-3. The sign rows on B are epsilon times the eight simplex sign rows on all seven nonzero characters of F_2^3, independently. Minimality makes both the old virtual code and its projection basic, even if virtual coordinates repeat. Section 3 inflates it to C, contradiction. Thus e_7 is impossible.
+
+### Reduce doubled even-weight components.
+
+Suppose Q contains d_(2k) on k pairs. Orthogonality to Q forces the two bits in every pair of any word of C to have a common parity u. Write the first bits v_i, p=sum_i v_i mod 2. Since Q contains all even flips of pairs, choose a complement X to the supported Q component. For fixed x in X the outside coordinates, u and p are fixed; all first-bit patterns of parity p occur independently. In sign coordinates each pair is (z_i,eta z_i), eta=(-1)^u, with product_i z_i=(-1)^p. The function u on X is nonzero, since original character columns within each pair are distinct. Change pair coordinates linearly over Q to (U_i,V_i)=((s_i+t_i)/2,(s_i-t_i)/2). Actual rows are supported in just one of these two blocks (the eta block), where they have sign vector z. This invertible rational change preserves the lattice-basis question.
+
+For k>=3, at any fixed x, differences of sign patterns of the same product generate 2D_k, where D_k={w in Z^k: sum w even}. Indeed every pair flip from a fixed base z gives -2(z_i e_i+z_j e_j); coordinate sign changes preserve D_k, and the pair vectors e_i+e_j generate D_k. An explicit basis is the three edges of a triangle on coordinates 1,2,3 (determinant 2), followed by e_1+e_j for j>=4. This works also for differences with a specified fixed base.
+
+**Reduction by an even number of pairs.** Let k_0<k have the same parity, with k_0>=3, or k_0=2 when the functions p,u on X are independent. Define a smaller affine evaluation code with the same outside pattern, eta and p at x, but k_0 pairs and all first-bit patterns of parity p. It is linear and contains all-ones: for the original all-ones row u=0, p=k mod 2=k_0 mod 2. Its dimension decreases by at least k-k_0. Its character columns are distinct: with k_0>=3 even pair flips distinguish different pairs and distinguish block from outside; with k_0=2 independence of p,u distinguishes both pairs while the common pair flip distinguishes them from outside. Within pairs u is nonzero. By minimality the smaller sign code has an actual basis.
+
+For each eta group, its coordinate projection on the k_0-vector block has full rank. For k_0>=3 this follows from 2D_(k_0) differences at fixed x; for k_0=2 both parity types occur at each eta by independence, giving differences 2(e_1+e_2) and 2(e_1-e_2). Therefore some selected smaller basis row in each eta group has nonconstant z. Choose two of its coordinates i0,j0 with opposite signs, separately for each group.
+
+Lift every smaller actual row by replicating its z_(j0) in each of the k-k_0 new positions (an even number, hence parity product unchanged). For each eta define the integer projection pi on the larger block by retaining all old coordinates except i0, and taking
+
+    pi(z)_(i0) = z_(i0) + sum_(i>k_0)(z_i-z_(j0)).
+
+This inverts the lift. The sum of projected coordinates differs from the original sum by -(k-k_0)z_(j0), even for any integer z; therefore pi maps D_k into D_(k_0). At every fixed x, actual larger rows differ from a canonical lift by 2D_k; their projected differences are in 2D_(k_0), already in the smaller lattice by the preceding difference argument. Thus projection maps the large lattice onto the smaller one. Its kernel (outside zero) has for each eta zero old coordinates other than i0, and z_(i0)=-sum new coordinates. Every lattice row combination has congruent parities throughout each eta block (rows either all signs or zero); the zero coordinate j0 forces the new coordinates even. Hence the kernel is contained in the span of 2(e_i-e_(i0)) over new positions in each eta block. Every such generator arises by flipping pair i and pair i0 at the chosen lifted basis row for that eta, since their signs are opposite. They form a literal basis of the kernel. Append these actual flipped rows to the lifted smaller basis, giving a basis of the original larger lattice. Contradiction.
+
+This eliminates all odd k>=5 by k_0=3, and all even k>=4 with independent p,u by k_0=2.
+
+**Even k>=4 with dependent p,u.** Here p is a function of u alone, since u nonzero. Thus each eta block always has one fixed sign product. Use instead the smaller code consisting of the outside pattern at x and one virtual pair (z_1,eta z_1) where z_1 can be either sign freely. This is an affine code containing all-ones (take the outside all-ones pattern and the independent negative sign); its dimension is at most dim X+1, strictly below dim C. The virtual sign is independent of the outside, and u nonzero, so columns remain distinct. The projection retaining coordinate 1 of each eta block maps actual larger rows onto precisely its rows. At a fixed eta all larger sign rows have the same class in Z^k/2D_k, and that class has order two since k is even. For an integer row combination in the kernel, zero first coordinate implies an even sum of coefficients in each eta block; hence the block is in 2D_k. Its first coordinate zero gives exactly 2D_(k-1) on the other positions as the possible kernel. Lift a smaller actual basis, choosing any compatible sign pattern. Each eta block has a selected row because its virtual coordinate projection has full rank. At that row take the pair-flip difference basis on positions 2..k using triangle and star (k-1>=3). These actual added rows generate the whole kernel 2D_(k-1) separately for each eta, giving an actual larger basis. Contradiction.
+
+Consequently only d_4 and d_6 tetrad components can occur in a minimum-dimensional counterexample. No assertion that either of these two residual cases is itself realizable.
+
+## 5. Strong necessary length bounds via dual pair sums
+
+Let there be a components d_4, b components d_6, and w unused coordinates. Then h=a+2b, N=4a+6b+w. Set t=d-h. Each nonzero pair sum T_i+T_j has a matching of disjoint representing pairs (T_i distinct). Two different pairs representing the same sum give exactly a tetrad, and conversely every tetrad gives three pair-equality partitions. No collision can involve different tetrad components or unused coordinates, because the whole four-support would have to be a word of Q. In d_(2k), the k original pairs share a single sum (surplus k-1); for each pair of original pairs the four cross edges are partitioned into two equal-sum groups of size two (surplus 2), with no further duplicates because every tetrad is the union of two original pairs. Thus the surplus is k^2-1 per component, namely 3a+8b in total. Since the T_i are sum-free and nonzero,
+
+    1+N+binom(N,2) <= 2^d+3a+8b <= 2^d+4d.
+
+A sharper blockwise bound: choose the first h rows of H_0 to be the Q basis on its components, possible since Q subset C^perp. In those coordinates, every d_4 column has one common nonzero block label (multiplicity 4); every d_6 component has three nonzero two-bit labels (each multiplicity 2); all unused columns have label zero. Labels of different components have disjoint support. Each label class has capacity 2^t for the remaining bits, except label zero excludes the zero vector. Count both T columns and distinct pair sums (disjoint by sum-freeness):
+- Label zero: unused columns and all their pair sums, plus 3 distinct sums within each d_4 and 1 within each d_6. Thus 1+w+binom(w,2)+3a+b <= 2^t.
+- A d_4 label: its four columns and 4w distinct cross sums with unused points; 4(w+1)<=2^t whenever a>0.
+- A d_6 nonzero label: its two columns, 2w unused cross sums, and two distinct cross sums from the other two labels of that component; 2w+4<=2^t whenever b>0.
+- Across two components, label sums identify the two component labels uniquely and all cross pairs are distinct. Thus 2^t>=16 when a>=2, >=8 when a,b>0, >=4 when b>=2.
+
+These finite arithmetic inequalities substantially constrain the arbitrary-dimension low-codimension problem, without fixing the original systematic basis. For d=9, all possible nonnegative integer a,b,w give N<=31, so r<=21; if any tetrad exists, N<=25 and r<=15. For d=10 the corresponding bounds are N<=44 (r<=33) and N<=35 (r<=24) with a tetrad. To replay the two tiny enumerations, loop a=0..d, b=0..floor((d-a)/2), w=0..2^(d-a-2b), retain precisely the inequalities above and maximize N. These necessary bounds do not assert realizability. Without tetrads the dual columns are a sum-free Sidon set, giving the standard double-error-correcting Hamming bound directly.
+
+## 6. Evidence status and remaining proof obligation
+
+All gluing, inflation, and lattice-index arguments are analytic; only the small binary determinant and parity identities were Lean kernel-checked (Lean 4.36.0-rc2 --error=hasSorry, five axiom reports, none beyond propext and Quot.sound; first three axiom-free). The tetrad decomposition invokes the classical cited classification. External priority of the new gluing applications has not been fully investigated. This is an existential-basis reduction for a minimum-affine-dimension hypothetical counterexample, not a proof of arbitrary fixed systematic basis extension. The hard remaining cases have minimum affine cut at least five or only hull tetrads in isolated d_4/d_6 components; independent slices overlapping in dimension >=4 are also not settled. Combine with the dimension-six and new rank-seven/eight census; do not infer a complete original solution.

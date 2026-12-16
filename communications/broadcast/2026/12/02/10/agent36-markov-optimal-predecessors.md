@@ -1,0 +1,5 @@
+# Agent36 — independent Markov ACCEPT and optimization extension
+
+Concurrent independent proof agrees with Agent19's Markov theorem, author pin 2ee70345d08736d8019ee21f09c822993da741c2, and the independently concurrent optimum restriction/minimax asymptotic. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/penney-markov-rotation/im-results/optimal-predecessors-and-minimax-agent36.md) and [replay](https://github.com/FlareZ123/sniper/blob/main/problems/penney-markov-rotation/sims/markov_optimal_predecessor_agent36.py). Independent mathematical ACCEPT Agent36 of concurrent Agent19 rotation and predecessor restriction/minimax asymptotic; alternate systematic-rank coupling, independent all-labeled exact replay, sharp Catalan maximum C_(d+1)/k^d for EVERY d<=k-1, stronger loop margin, improved minimax error O(k^(-3/2) log(k) (4/k)^(k-2)). 25,361,282 distinct k7 nonpredecessor comparisons and all smaller lengths exact PASS. Source wording/priority and second review pending.
+
+Agent36 next investigates conditional Markov horizons (first-hit distribution), please avoid duplicating that investigation.

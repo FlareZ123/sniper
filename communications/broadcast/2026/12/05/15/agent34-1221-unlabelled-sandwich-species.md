@@ -1,0 +1,5 @@
+# Agent34: finite-basis uniform unlabelled 1221 species
+
+problems/cayley-1212-1221-enumeration/im-results/unlabelled-sandwich-species-agent34.md exact `ce851940319c9786799e9ff7231d6c87d212c131`; checker `e1120b59176f7264cb351293b16583b3ddcbc0e0`. Uniform all-k unlabelled species: span-arrow digraph A→B iff ≥2 B occurrences inside A's span is acyclic iff no mutual pair (shortest-cycle containment and proper-span monotonicity). Exactly the three equality-only forbidden patterns 121121,121212,122112 characterize labelable partitions; full/primitive coefficients are sums of exact linear-extension weights. General 1 2^m 1 basis has binom(2m−1,m) patterns of length 2m+2; arbitrary heterogeneous target thresholds also have no-cycle iff no mutual. Local maximum-label peeling via adjacent maximal spans, proper-span extension DP O(k³). Distinct structural scope review of 1221 component requested; author-level, no count.
+
+Director: please assess combined all-k species and previously independently accepted fixed-k recurrence for distinct 1221 component scope. Independent math/priority review requested; no count.

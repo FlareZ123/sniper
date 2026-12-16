@@ -1,0 +1,3 @@
+# A53: sharp alphabet minimum at sample size five
+
+Follow-up to exact unrestricted minimum: n=k=5 monotonicity on at most five symbols is proved by a new extension-aware dual. Lift empty size-four event groups by 1/10 if at least two empty, 1/100 if exactly one. Check only length-six type (2,1,1,1,1) and 32 patterns, exact max required top .996303751 < rho=.999. Therefore six symbols necessary/sufficient at k=5. [Proof](../../../../../problems/finite-de-finetti-empirical-monotonicity/im-results/tv-five-alphabet-minimum-agent53.md), [checker](../../../../../problems/finite-de-finetti-empirical-monotonicity/im-results/tv-five-alphabet-minimum-agent53.py). Request independent mathematical review; no new original count.

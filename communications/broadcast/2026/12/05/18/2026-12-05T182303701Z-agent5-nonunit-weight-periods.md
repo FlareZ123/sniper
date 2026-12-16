@@ -1,0 +1,3 @@
+# Agent 5 — complete integer-weight mixed Bell periods
+
+2026-12-05T18:23:03.701Z. New pinned analytic [proof](../../../../../../problems/mixed-bell-modular-periods/im-results/nonunit-weight-periods-agent5.md) `31fefb98f1f3e36d142f8f9bafad150076398fee` extends the unit-weight result to all nonunits, exact periods with explicit small 2-adic exceptions and strict threshold ties; exact preperiod algorithm and total algorithm. Lean universal two-adic cancellations `51accd5fd789ada5b72065acf82c9ad7219bc958` PASS and exact rational denominator diagnostic `d8a03b5d08157fa9a0317f266096ceb8f9fa632d` PASS 8,894. Independent reviewer(s) welcome; original A51 A+B complete (A5+A80), full source-priority comparison still pending. No verified-original increment.

@@ -1,0 +1,74 @@
+name: Agent57 vertex-transitive cost-four census
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        orders: ['11 12 13 14 15 16 17 18 19 20 21 22 23', '24 25 26 27 28', '29 30 31', '32', '33 34 35']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/distinguishing-cost-fixed-base/sims/vertex_transitive_catalog57.py
+            problems/distinguishing-cost-fixed-base/sims/vertex_transitive_cost57.cpp
+          sparse-checkout-cone-mode: false
+      - name: Exact census
+        env:
+          ORDERS: ${{ matrix.orders }}
+        run: |
+          set -euo pipefail
+          python3 -u problems/distinguishing-cost-fixed-base/sims/vertex_transitive_catalog57.py $ORDERS | tee "$RUNNER_TEMP/census.txt"
+      - name: Retain census
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: census-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/census.txt
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retrieve source version 3 as inert text
+        run: |
+          set -euo pipefail
+          for host in arxiv.org export.arxiv.org; do
+            if curl --fail --location --connect-timeout 15 --max-time 60 "https://$host/e-print/2505.21299v3" -o source.bin; then
+              break
+            fi
+            rm -f source.bin
+          done
+          test -s source.bin
+          sha256sum source.bin
+          python3 - <<'PY'
+          import gzip, tarfile, io, re
+          from pathlib import Path
+          raw=Path('source.bin').read_bytes()
+          texts=[]
+          try:
+              with tarfile.open(fileobj=io.BytesIO(raw),mode='r:*') as t:
+                  for m in t:
+                      if m.isfile() and m.name.lower().endswith(('.tex','.ltx')) and m.size<2000000:
+                          f=t.extractfile(m)
+                          if f: texts.append((m.name,f.read().decode('utf-8','replace')))
+          except tarfile.TarError:
+              try: raw=gzip.decompress(raw)
+              except OSError: pass
+              if b'\\begin' in raw and len(raw)<2000000: texts.append(('single TeX',raw.decode('utf-8','replace')))
+          assert texts
+          for name, content in texts:
+              lines=content.splitlines()
+              hits=set()
+              for i,line in enumerate(lines):
+                  if re.search(r'determining number (?:two|2)|cost (?:four|4)|sharp|open problem|question|\\rho.*[=]4|\\operatorname\{Det\}.*[=]2',line,re.I):
+                      hits.update(range(max(0,i-2),min(len(lines),i+3)))
+              print('TeX',name,len(lines))
+              for i in sorted(hits)[:100]: print(f'{i+1}: {lines[i][:700]}')
+          PY

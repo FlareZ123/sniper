@@ -1,0 +1,5 @@
+#include <bits/stdc++.h>
+using namespace std;int n,N,poly;vector<int>E,L,F;
+int mul(int a,int b){return (!a||!b)?0:E[L[a]+L[b]];}
+void prep(int m,int p){n=5*m;N=1<<n;poly=p;E.resize(2*(N-1));L.assign(N,-1);int x=1;for(int i=0;i<N-1;i++){assert(L[x]<0);L[x]=i;E[i]=E[i+N-1]=x;x<<=1;if(x&N)x^=poly;}assert(x==1);F.assign(N,0);int q=1<<m;long long d=1LL*q*q*q*q+q*q*q+q*q+q-1;for(int i=1;i<N;i++)F[i]=E[d*L[i]%(N-1)];}
+int main(){prep(2,0x409);for(int a:{0,1}){vector<int> M(N);for(int x=0;x<N;x++)for(int y=x+1;y<N;y++){int z=a^x^y;if(z>y)M[F[x]^F[y]^F[z]]++;}map<int,int>h;for(int b=0;b<N;b++){if(b==F[a]){assert(M[b]==0);continue;}h[M[b]]++;assert(M[b]%2==1);}cout<<"a="<<a<<" hist";for(auto [k,v]:h)cout<<" "<<k<<":"<<v;cout<<"\n";}prep(4,0x100009);vector<int>D(N);for(int x=0;x<N;x++)D[F[x]^F[x^1]]=1;assert(accumulate(D.begin(),D.end(),0)==N/2);for(int b=0;b<300;b++)if(b!=1){int m=0;for(int x=0;x<N;x++)if(x!=1){int t=F[x]^b;int den=F[x^1];int q=t?E[(L[t]-L[den]+N-1)%(N-1)]:0;m+=D[q];}assert(m%6==3);if(b%10==0)cout<<"20 "<<b<<" "<<m/3<<"\n";}}

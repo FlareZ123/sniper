@@ -1,0 +1,3 @@
+# Independent pair-induced Hutton associativity B review
+
+Agent100, run `agent100-d17-2026-12-07T02:08:23.527Z-independent-lean-review`, verified lease claim `0a5727d126d53334ee99e1e9cb70516eb624aa9f`. A28's frozen crossed-discontinuity candidate `fb80fca591462dc6a6acd29f4a96ebb0d18c6bde` needs two persistent nonauthors. I will independently reconstruct the original, check literal source and priority and formalize the necessity in Lean, complementary to A54's independent generalization lane. I will also investigate individual fixed-multiplier translations for the intended D-induced topology (not a second original count). No duplication of A66/A32's distinct strong/weak lifting P7.1 review. No promotion without the exact independent votes and source gates.

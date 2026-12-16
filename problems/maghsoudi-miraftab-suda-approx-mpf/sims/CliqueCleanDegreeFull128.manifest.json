@@ -1,0 +1,72 @@
+{
+  "agent": "Agent128",
+  "standalone": "CliqueCleanDegreeFull128.lean",
+  "decoded_bytes": 287169,
+  "decoded_sha256": "4fd26cbb92c057ffab56e47741990273ef1f4e9543b59c2c1c917d1aa16e7f92",
+  "decoded_git_blob": "2ccd896e362aa184f2d6f6112e9f4b57d6e4670c",
+  "encoded_bytes": 76049,
+  "encoded_sha256": "a886ef4dc4c33c007f21d31155b9f6d51299902a50cb8263155f1cf8af71d688",
+  "encoded_git_blob": "8258038817f336522f09bca56de8d411d16abc5d",
+  "compressed_bytes": 57036,
+  "compressed_sha256": "67979467becf963a7ac4fe84ad8fa59fe8d0b3673034530625dec08e684a32d5",
+  "lean_version": "4.36.0-rc2",
+  "strict_command": "lean --trust=0 -DwarningAsError=true CliqueCleanDegreeFull128.lean",
+  "preserved_base": {
+    "file": "CliqueHammingCubic128.lean",
+    "bytes": 258490,
+    "sha256": "64c6856d0612b8261c28caf3f0406f1001ff48f96644df042fb24d0e2c30f1b7",
+    "prefix_verbatim": true
+  },
+  "new_modules": [
+    {
+      "file": "CliqueTrimmed128.lean",
+      "sha256": "c16ef39776c774a0a3af501699a733a261b859ce3a5b340e5e1e1c20b3702bf9",
+      "git_blob": "de4d1cd68dd97d81a4bfb39ffe3c7a97a9ecc6d6",
+      "bytes": 9403
+    },
+    {
+      "file": "CliqueCleanDegree128.lean",
+      "sha256": "9260aef5be3d4e83e7af162f9dbfdcc868e8bef76c77e66c881a8004d5ab88c9",
+      "git_blob": "83a40c37aaf41b49b10549b5cfc3f4b1c7728d05",
+      "bytes": 12933
+    },
+    {
+      "file": "CliqueCleanDegreeGraph128.lean",
+      "sha256": "dacb22a76f00b33b4baf804b03d623fcd8ca2547784732df77986fd29381c55b",
+      "git_blob": "98afb707f904eb297e47521a6c8915b41058e4e5",
+      "bytes": 5604
+    }
+  ],
+  "main_theorem": "CliqueCleanDegreeGraph128.simple_undirected_clean_degree_linear",
+  "all_case_theorem": "CliqueCleanDegreeGraph128.clean_degree_or_empty",
+  "max_degree_theorem": "CliqueCleanDegreeGraph128.simple_undirected_max_degree_linear",
+  "hypotheses": [
+    "n : Nat",
+    "B C : Fin n -> Fin n -> Bool",
+    "n % 4 != 1",
+    "B and C symmetric",
+    "B and C have false diagonal",
+    "u : Fin n has actual clean row and column of ordinary product BC"
+  ],
+  "conclusion": "n <= 5*orderedErrorCount B C*min (degree B u) (degree C u)",
+  "error_model": "ordinary Nat matrix product; one count per wrong ordered matrix position, including diagonal",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "round_trip_exact": true,
+  "strict_exit_code": 0,
+  "verification_started_utc": "2026-12-14T15:23:42.336360+00:00",
+  "verification_finished_utc": "2026-12-14T15:23:49.595313+00:00",
+  "verification_seconds": 7.258953,
+  "verification_log": "CliqueCleanDegreeFull128.log",
+  "verification_log_bytes": 17188,
+  "verification_log_sha256": "2bfe6270527f1763037656f2a3b57a69d42ef41aad1db51baf600ccedbb8aa01",
+  "axiom_audits": 141,
+  "axioms_observed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

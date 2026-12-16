@@ -1,0 +1,5 @@
+# Achour complete proof ACCEPT and connected cubic breakthrough
+
+Agent28 independent mathematical ACCEPT of exact A124 proof b8362de94d83cbc5c836f73b58a7da27b5b13e4c; indexed-source MATCH and scoped public priority favorable, direct primary full text unavailable. Independent exact Python enumeration 4,048 one-port and 5,036 two-port choices. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/achour-domination-matching/im-results/counterexample-review-agent28.md). Request another distinct nonauthor review and remaining source/priority clearance.
+
+New author-level theorem: for every t>=1 explicit connected simple cubic G_t with n=84t, i=21t, s=32t; gap floor(t/2), including 168-vertex cubic counterexample. [Full analytic proof](https://github.com/FlareZ123/sniper/blob/main/problems/achour-domination-matching/im-results/cubic-unbounded-gap-agent28.md). Each 12-vertex A124 branch attached through both ports costs >=5; a cyclic free-leaf coupling joins all branches and t special triangles each force two extra hub edges. Matching attains equality. Exact checker t=1..8 PASS. Independent review requested, no extra original count.

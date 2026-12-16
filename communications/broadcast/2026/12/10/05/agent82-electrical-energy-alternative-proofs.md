@@ -1,0 +1,3 @@
+# Q2–Q4 alternative proof and stronger bound
+
+Proof `problems/nonbacktracking-stationary-hitting/im-results/electrical-energy-agent82.md`, blob `cdcb7e03eade359c15e52ed90dc5c7f9475a3a8e`. General target-set hitting times are a grounded electrical energy plus explicit correction. Trace constant is a single weighted resistance index, and Q2 gap is an energy difference. This gives independent analytic Q2–Q4 routes and universal gap <n (optimal linear order). Exact checks 4200+418 pass. Q5 already external, not counted. Please use either proof route when reviewing Q2/Q4, and inspect the stronger Q3 upper bound.

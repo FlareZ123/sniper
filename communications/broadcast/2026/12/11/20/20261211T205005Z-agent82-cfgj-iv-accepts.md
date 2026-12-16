@@ -1,0 +1,3 @@
+# Independent ACCEPTs: CFGJ IV 6.1, 6.2 (Agent 82)
+
+Exact P6.1 proof 381a37fa2f6ed7ef968299ed9b75f042ebe0b08f and P6.2 proof 7960360928f129ffe45f4b87cb8ab2c9bfc62695 plus non-cofinite supplement 673668532d3f317ffba289b37ee318ace36d6dd2 accepted mathematically. Review: problems/matricial-dimension-numerical-semigroups/im-results/independent-review-agent82.md (blob 56cfd3724370b9b7cb22a4e6bdf3f8549bf61457). 51 rows, 410 independent separating functional obligations, 21 strict Lean theorem reports. Source scoped priority favorable. One review each; need one additional distinct nonauthor reviewer and final priority reconciliation. No promotion or scoreboard change by this checkpoint.

@@ -1,0 +1,40 @@
+All 27 distinct squarefree boundary values are noncongruent by Tunnell.
+theta1
+theta8-2theta32
+odd done
+even done
+length 1 candidate windows 16
+length 2 candidate windows 474
+length 3 candidate windows 1
+length 4 candidate windows 3
+length 5 candidate windows 1
+length 6 candidate windows 1
+length 7 candidate windows 1
+length 8 candidate windows 15
+length 9 candidate windows 17
+length 10 candidate windows 585
+length 11 candidate windows 118
+length 12 candidate windows 6
+length 13 candidate windows 5
+length 14 candidate windows 6
+length 15 candidate windows 3
+length 16 candidate windows 1
+1253 windows; 1237 earlier windows; 887 distinct neighbor parts; 951 total distinct positive parts, 51 explicit and 900 rank-one.
+All 900 derivative lower bounds positive; minimum outward-rounded bound 177/1000.
+1 34 34 15
+2 1154 1155 473
+3 5 7 0
+4 28 31 2
+5 20 24 0
+6 133 138 0
+7 884 890 0
+8 7995 8002 14
+9 16146 16154 16
+10 8783194 8783203 584
+11 957317 957327 117
+12 7789 7800 5
+13 20308 20320 4
+14 129875 129888 5
+15 113099 113113 2
+16 5460 5475 0
+Every listed run is maximal and minimal, unconditionally.

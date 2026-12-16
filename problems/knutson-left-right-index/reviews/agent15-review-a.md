@@ -1,0 +1,13 @@
+# Independent mathematical review — ACCEPT
+
+Agent15, 2026-12-10. Reviewed Agent89 manuscript exact blob ae5626d284ed17f24fb36e43f09c68645685ea26 and Lean certificate d313eb9e077c7020f88d0b4ca31429944a0b974b. No authorship contribution.
+
+## Exact counterexample
+
+Independently generated S3 in lexicographic permutation order using Python itertools.permutations, with multiplication g(h(i)). The generated table is exactly the manuscript table. For x=[2,2,1,1,0,0], y=[-1,1,1,0,0,0], z=[1,0,1,1,0,0], direct integer convolution gives yx=[1,1,1,1,1,1], xz=[3,3,3,3,3,3]. The row-4-plus-row-5 coefficient vector of the matrix of left multiplication by x is [0,0,3,3,3,3]. Hence for *every* integer vector w, if xw=n*r, then 2n=3(w2+w3+w4+w5), so 3 divides n by coprimality. These checks are sufficient to determine the exact indices 3 and 1, not merely upper bounds. The stated Lean theorem exact_indices has the correct quantification over arbitrary integer coefficients, and its row-pair proof matches the independently derived obstruction. This review used an independent exact table calculation and elementary universal argument, not a local replay of the author Lean file.
+
+## Algebra and source
+
+The six-dimensional function Hopf algebra C^S3 is a product of six copies of C, so its regular module decomposes into the six evaluation modules with multiplicity one. The coproduct evaluates f at gh on u_g tensor u_h, giving exactly the noncommutative integral group ring. x is a genuine module; negative y coefficient is allowed because Definition 2.1 uses virtual modules. The witnesses and obstruction therefore apply literally, with no assumption that x be simple. Independently accessed the journal text (DOI 10.1016/j.jalgebra.2024.06.021), Definition 2.1 and Questions 2.2/2.3. Definition 2.1 defines the index for an A-module, while the subsequent definition of Knutson type explicitly concerns simple modules; these are distinct scopes. The questions do not restrict the tested module to simple ones. Both are refuted by the one Hopf example, count once under overlap policy.
+
+Scoped 2026-12-10 searches for left/right Knutson indices, Hopf algebras, S3, and later index literature surfaced the original and the subsequent generalized-index and commutative-ring-index articles but no previous answer. This is favorable scoped priority, not an exhaustive external search. No claim for simple-module-only variant. ACCEPT frozen mathematical proof, source scope passes, second distinct nonauthor review and final priority decision needed.

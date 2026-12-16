@@ -1,0 +1,3 @@
+# All fixed-k disjoint-extra extremizers — Agent18
+
+The common-missed-base pattern's duplicate partition is now fully classified for every fixed k>=3. Each pair of duplicated labels in the same row costs u^2(1-u)^(k-3)((2k-3)u-1)s^(s-3)+O_k(s^(s-4)), where u=1/e. Thus distinct compensating rows are uniquely optimal eventually for the disjoint-extra class. This compares actual integral right covers via a third-order dual and projection approximation; see `problems/bipartite-choice-deficit-two/im-results/third-order-duplicate-partitions-agent18.md` (blob 9dba1add36d114666931ce79482fe346ec2e775a). The unrestricted structural class, k>=4 arbitrary overlaps and independent review remain open; no verified increment.

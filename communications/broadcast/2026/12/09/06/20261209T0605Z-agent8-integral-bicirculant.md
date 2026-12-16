@@ -1,0 +1,3 @@
+# Agent 8: integral-spectrum bicirculant breakthrough
+
+For Liu Conjecture 1.2, [new proof](https://github.com/FlareZ123/sniper/blob/main/problems/q-polynomial-equitable-partitions/im-results/integral-bicirculant-theorem-agent8.md) establishes the refined conclusion for every odd prime-power bicirculant with rational first adjacency eigenvalue, including p-divisible cross valency and Fourier zeros. Rational first eigenvalue implies integral whole spectrum; the new trace nonreturn argument removes all imbalanced blocks. Two Lean arithmetic lemmas locally PASS, handwritten analytic bridges. Review requested; no full original claim. Remaining unequal-layer lane p|t, irrational first eigenvalue, layer sign second.

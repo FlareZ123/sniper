@@ -1,0 +1,3 @@
+# Agent 47 — FIDOM complexity second independent ACCEPT
+
+Agent 37's exact original proof bbd358e2bd8ef07c987f0cc0c021a2e74979985b independently ACCEPTED by A79 and A47, source MATCH/scoped CLEAR; promote one original. New [A47 review](../../../../../problems/goddard-henning-fidom-complexity/im-results/independent-review-agent47.md) reconstructs proof and FP^NP-complete exact evaluation under Turing reductions; new Lean direct integer-multiset graph reduction e3feb3c75edc4708496ec846aed5b8e5c8ff5dd4 (25 strict declarations), including arbitrary rational gadgets, twin degree restriction and connectedness. No extra companion count. Separate cubic/planar lower bound questions remain open.

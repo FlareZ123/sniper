@@ -1,0 +1,12 @@
+PROFILE (2, 0, 0, 0, 3, 4) vars 35181 clauses 439472
+RESULT -1 conflicts 4698 decisions 8673 props 19351543
+
+PASS RUP: 35181 variables, 439472 input clauses, 4697 checked learned clauses; conflict at proof line 4697 (validated 0 input annotations; ignored 0 deletions)
+case.cnf cbc6a65ddfd5269b6ed477f7f80e6f87915b7a0ff71142b1039f6cfd3b9cd2f4
+case.rup 96d5b13b7b5bfd6e7d56952c5a2226762e09ade9cf02ed61725b6d207cf44d37
+PASS eighth h15m3 profile; preceding seven already checked before storage interruption
+AA 4c8915239830bebef83d05cec40d788824f58a94abd42b8eb47a85ca0afbbf42 PASS RUP: 24913 variables, 236762 input clauses, 2441 checked learned clauses; conflict at proof line 2441 (validated 0 input annotations; ignored 0 deletions)
+AB 59387332c40167f47f1e54ceaecd056810bc76aca02bb077ffba41374805d382 PASS root propagation; 24913 vars, 236749 input clauses
+MM 0f61eeaae2773bd7cb76e9de5c3ca1925739bff398dc252ae80cb48d521fad91 PASS RUP: 30415 variables, 318648 input clauses, 12605 checked learned clauses; conflict at proof line 12605 (validated 0 input annotations; ignored 0 deletions)
+AM 8cd14ea15bbd90e86edf32504d1cae74884ebc1ad633aaf0d8d881f38c499793 PASS RUP: 31049 variables, 321945 input clauses, 7642 checked learned clauses; conflict at proof line 7642 (validated 0 input annotations; ignored 0 deletions)
+PASS all requested h13 branches 4

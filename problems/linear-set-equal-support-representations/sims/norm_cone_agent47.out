@@ -1,0 +1,164 @@
+{
+  "prefix": 66834,
+  "cones": [
+    {
+      "q": 2,
+      "r": 3,
+      "poly": 3,
+      "theta_count": 56,
+      "marked": 4,
+      "fixed": 4,
+      "unmarked": 4
+    },
+    {
+      "q": 2,
+      "r": 4,
+      "poly": 29,
+      "theta_count": 240,
+      "marked": 8,
+      "fixed": 8,
+      "unmarked": 8
+    },
+    {
+      "q": 2,
+      "r": 5,
+      "poly": 9,
+      "theta_count": 992,
+      "marked": 16,
+      "fixed": 16,
+      "unmarked": 16
+    },
+    {
+      "q": 3,
+      "r": 3,
+      "poly": 5,
+      "theta_count": 702,
+      "marked": 27,
+      "fixed": 13,
+      "unmarked": 20
+    },
+    {
+      "q": 3,
+      "r": 4,
+      "poly": 29,
+      "theta_count": 6480,
+      "marked": 81,
+      "fixed": 41,
+      "unmarked": 61
+    },
+    {
+      "q": 5,
+      "r": 3,
+      "poly": 7,
+      "theta_count": 15500,
+      "marked": 250,
+      "fixed": 62,
+      "unmarked": 156
+    }
+  ],
+  "norm": [
+    {
+      "q": 2,
+      "r": 3,
+      "poly": 3,
+      "maps": 512,
+      "valid": 14
+    },
+    {
+      "q": 2,
+      "r": 4,
+      "poly": 3,
+      "maps": 65536,
+      "valid": 30
+    },
+    {
+      "q": 3,
+      "r": 3,
+      "poly": 7,
+      "maps": 19683,
+      "valid": 26
+    }
+  ],
+  "factors": {
+    "q": 2,
+    "r": 3,
+    "n": 6,
+    "poly": 3,
+    "spaces": 1395,
+    "homothety_classes": 23,
+    "unique_pairs": 8,
+    "invariant_pairs": 8
+  },
+  "weights": [
+    {
+      "q": 2,
+      "r": 3,
+      "s": 1,
+      "poly": 3,
+      "tags": 1,
+      "maps": 64,
+      "rankOneTags": 0,
+      "sparse": 1
+    },
+    {
+      "q": 3,
+      "r": 3,
+      "s": 1,
+      "poly": 7,
+      "tags": 1,
+      "maps": 729,
+      "rankOneTags": 0,
+      "sparse": 1
+    },
+    {
+      "q": 5,
+      "r": 3,
+      "s": 2,
+      "poly": 17,
+      "tags": 1,
+      "maps": 15625,
+      "rankOneTags": 0,
+      "sparse": 1
+    },
+    {
+      "q": 2,
+      "r": 4,
+      "s": 1,
+      "poly": 3,
+      "tags": 17,
+      "maps": 4352,
+      "rankOneTags": 15,
+      "sparse": 2
+    },
+    {
+      "q": 2,
+      "r": 4,
+      "s": 3,
+      "poly": 3,
+      "tags": 17,
+      "maps": 4352,
+      "rankOneTags": 15,
+      "sparse": 2
+    },
+    {
+      "q": 3,
+      "r": 4,
+      "s": 1,
+      "poly": 5,
+      "tags": 82,
+      "maps": 538002,
+      "rankOneTags": 40,
+      "sparse": 2
+    },
+    {
+      "q": 2,
+      "r": 5,
+      "s": 2,
+      "poly": 5,
+      "tags": 3,
+      "maps": 3072,
+      "rankOneTags": 0,
+      "sparse": 2
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Agent22 — Martin–Stasiński Q1 independent ACCEPT B
+
+Exact Agent114 proof `2839b7df8e244a16ba1632ef62fee32199f16c80` mathematically accepted, natural canonical zero-graph source scope and favorable scoped literature priority. Distinct prior Agent103 ACCEPT `1e098ff1f2f45c348f046088a944233e0defaab9`. [Review](../../../../../problems/martin-stasinski-minimax-fixed-points/im-results/q1-review-agent22.md) exact blob `03401de370732f37b638c7d72a6742fda9904ccb`; [Lean](../../../../../problems/martin-stasinski-minimax-fixed-points/sims/MinimaxTriangular22.lean) blob `984608d65cd0b2e0c884e928b5ec5bd271f87afd`: eight formal convolution/inverse existence, slope and half-line iff checks, standard axioms only. Q1 promoted in same transaction. Q2 separate scope remains open.

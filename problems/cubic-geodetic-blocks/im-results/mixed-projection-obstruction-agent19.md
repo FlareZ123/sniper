@@ -1,0 +1,67 @@
+# Eight-class ordinary-edge projection: adjacent triangles require q>=36
+
+Agent19, 2026-12-09; Issue #4131. Author-level analytic partial theorem for Etgar–Linial §4(2), not an unrestricted classification, no original-count increment. Strengthens [the q>=28 obstruction](mixed-defect-cycle-obstruction-agent19.md) (blob dcc8199cbe28e0340102135f2343b116e001b903) by a different cycle-projection argument which is not a finite graph census.
+
+**Theorem.** In any finite simple cubic 2-connected geodetic graph G having distinct adjacent triangles, the number q of ordinary–ordinary edges is at least 36. Here ordinary means lying in no triangle. With u edges joining distinct triangles, q≡u mod3; in particular u=1 implies q>=37. The proof gives an eight-class projection of the entire ordinary induced graph, an exact cell incidence congruence, and restrictions on alternative paired cycle systems, all valid without an order/diameter bound.
+
+We use the triangle-sector and paired-junction theorems with their exact A32 independent acceptance (pins in the earlier manuscript), Etgar–Linial's 3-connectivity theorem (EJC 116 (2024), 103886, Theorem 1.1), and the all-depth boundary description and J>=6 of the q>=28 proof. The new argument does not need the earlier q<=27 symmetric-difference proof or depth-five/six exclusions.
+
+## 1. Eight classes and cut parity, at every occupied depth
+
+Fix distinct adjacent triangles X,Y with bridge ports x0,y0 and their usual sectors A_i,B_j and junction sets E_X,E_Y. For i,j=1,2 let C_ij=A_i intersection B_j, the equal-depth cells. Put R_j=A_0 intersection B_j, S_i=A_i intersection B_0, the outward regions. Every ordinary vertex belongs to exactly one of the eight sets
+
+  E_X in B_1 together with R_1;
+  C_11;
+  E_Y in A_1 together with S_1;
+  C_12;
+  E_X in B_2 together with R_2;
+  C_22;
+  E_Y in A_2 together with S_2;
+  C_21.
+
+Call their indices 0 through 7 in this cyclic order. This list contains no A_0 intersection B_0 ordinary vertex: the bridge gate identity gives the exclusion. All E_X and E_Y vertices are ordinary. Every edge between different classes lies in the ordinary paired cycle system F of X,Y. Indeed each E_X neighbor in a nonbridge sector is a paired cell root, and its sole remaining neighbor belongs to its R_j class; the symmetric statement holds at E_Y. A cell root has exactly its two outside junction neighbors and one neighbor in its cell; all other cell vertices have no outside edges. All other ordinary edges stay in their own sector intersection because sector crossings are only the triangle edges, which are not ordinary edges. In particular every edge of the ordinary induced graph D either stays in one class or connects consecutive cyclic classes along F.
+
+F consists of disjoint simple cycles of lengths divisible by eight and at least sixteen. On each component the classes occur periodically in one of the two cyclic orders (the paired label alternation proves this). Every vertex of F has precisely two F edges; all other edges incident to it stay in its own class. Let J=|E_X|=|E_Y|, even and >=6. Then |F|=4J edges, with J/2 edges of F crossing each successive class boundary. These facts apply when there are multiple junction depths and/or multiple cycle components.
+
+Let F' be the ordinary paired cycle system of any adjacent triangle pair. Write b_i for the number of its edges crossing class i to class i+1 mod8 relative to F. Crossing the cut given by class i uses b_(i-1)+b_i edges, which is even because every vertex has even degree in F'. Hence all b_i have the same parity. Also sum b_i=|F' intersection F| is even, either by alternating parity of consecutive classes or by the closed-walk cut parity across the union of even classes. Consequently m=|F' minus F| is even, and in fact each individual component of F' uses an even number of edges outside F (each component's length is divisible by eight). An excursion along F' using only edges outside F remains in one class, and an arc along F joining equal classes has length divisible by eight.
+
+If J=6 and F' omits all three vertices of a fixed class on F, both boundaries incident to that class have b=0. All the other six b_i are even and at most J/2=3, hence at most two each. Thus F' uses at most twelve edges of F. Since F' has at least 24 edges, it must use at least twelve edges outside F. This parity obstruction allows arbitrarily complex excursions and does not rely on metric shortest paths.
+
+## 2. Cell degree residue
+
+For any cell C_ij let r be its root count, o its ordinary vertex count including roots, t its count of whole triangles (every triangle meeting the cell is contained in it), q_i the ordinary–ordinary edges internal to the cell, u_i the edges joining distinct triangles internal to it, and v_i the ordinary–triangle external edges internal to it. Each ordinary root has degree one in the cell; other ordinary vertices have degree three. Each contracted triangle has three external incidences all staying in the cell. Hence
+
+    3o = 2r + 2q_i + v_i,
+    3t = 2u_i + v_i,
+
+and q_i+r≡u_i mod3. The four q_i count mutually disjoint sets of edges outside F. This residue applies even at mixed junction depths. With r=4, if u_i=0 then q_i>=2. With r=3, if u_i=0 then q_i≡0 mod3. In the latter case all roots are at the common height (when J=6 there is one occupied depth), so a cell with q_i=u_i=0 is impossible by the pure-cell phase/maximum argument of the preceding manuscript, section 5.
+
+Recall also that any cell component containing a nonroot must contain at least three roots by 3-connectivity, and a root-only component is exactly one edge. Thus for r=3 the cell is connected and has interior. For r=4, any edge between two roots isolates them as a component, and the other two roots must likewise form a root-only component. In particular any r=4 cell with an edge between roots contains at least two ordinary edges outside F.
+
+## 3. Under q<=35, no adjacent pair has J=8
+
+Assume q<=35. All pairs have J=6 or 8, since 4J<=q. Suppose one pair has J=8 and use its system F of 32 edges as reference. Only s=q-32<=3 ordinary edges lie outside F. For any other adjacent pair let F' be its system (24 or 32 edges). By the evenness in section 1, m=|F' minus F| is 0 or 2.
+
+Suppose m=2. Both extra edges must be in the same component of F' (each component has an even number of extra edges). That component has length divisible by eight and at least 16, so it also uses F edges. Its two extra edges are either a consecutive two-edge excursion with endpoints on F in one class, or two individual extra edges each joining F vertices in one class. In the first case, the remaining F arc joins equal classes and has length divisible by eight, which is impossible since the component length would be 2 mod8. In the second case, an individual extra edge joining F vertices must join two cell roots in the same cell: odd classes contain roots and even classes contain independent junctions of the same triangle. For r=4, any cell with such an edge costs at least two extra edges as just proved. Since s<=3, both single-edge excursions must belong to the same cell. The remaining F arcs then each join that same class, so their total length is divisible by eight, again giving component length 2 mod8. This exhausts m=2.
+
+Thus F' is a union of components of F. F has either one 32-cycle or two 16-cycles (all components have length >=16 divisible by eight). There is no 24-edge union. It follows that every adjacent pair has J=8 and the identical F.
+
+Suppose now another pair Z,W lies inside one of the reference cells A. In the common F, each component consists of their alternating junctions and cell roots, all at the same occupied depth for Z,W. Let H be their minimum occupied depth. On a component of depth H, the Z-junctions occur every four cycle steps, and the roots of A every eight. There is a Z-junction e outside A on such a component, since its Z-junction count is strictly larger than its A-root count. Every root r of A lies on F and satisfies d(r,Z)>=H-2, by the Z,W gate identities at the occupied depth of its own component (which is >=H).
+
+The three geodesics from e to the ports of Z are internally disjoint and use all three first edges, by the triangle-sector theorem. Each must enter A at one of its roots. The entry prefix is at most two edges because d(r,Z)>=H-2 and the full path has length H. Consider the two paths starting in the two cycle directions along F at e. Entry after one or two steps must follow the chosen direction of that component: the only outside neighbors of a root of A are its two F neighbors. But roots of A are spaced eight steps apart in that component, so the two directions cannot both hit a root within two steps. Contradiction. Therefore no reference cell contains an internal TT edge. Each has four roots, so section 2 requires q_i>=2 in each. Consequently q>=32+8=40, contradicting q<=35. This proves that under the assumed budget all adjacent pairs must have J=6.
+
+## 4. With J=6, each reference cell requires at least three ordinary edges
+
+All adjacent pairs now have one occupied depth, and their paired systems are single 24-cycles. Use one as reference F. There are s=q-24<=11 ordinary edges outside F. Fix one of its three-root cells A. Suppose q_i<=2 in A. By the degree residue and pure-cell impossibility in section 2, A contains an adjacent triangle pair Z,W, with its own 24-cycle F' and common junction depth H.
+
+There is no ordinary path inside A between distinct roots of length one or two. The roots have internal degree one, so a direct root-root edge would disconnect that two-root component; the cell is connected with three roots. A common cell neighbor cannot have depth below the roots (every descending path toward x_i exits through a root of their common height), or equal to them (every vertex at root height is a root and has internal degree one). A common neighbor one level above would have two descending neighbors toward x_i. These exhaust possibilities by the edge distance bound. Thus any root-to-root internal path has length >=3. A simple cycle F' using any ordinary edge inside A must either be entirely inside A (impossible since q_i<=2) or contain an internal excursion between distinct roots of A; this too is impossible because q_i<=2. Hence any vertex of F' in A is a root of A traversed via its two outside edges (the two reference F edges). There are at most three such vertices, so at least three of the six Z-junctions on F' lie outside A.
+
+**Transit-root lemma.** No root of A can belong to F' under these conditions. Suppose r does. Each outside Z-junction e has three internally disjoint geodesics to the three ports of Z, one in each of its sectors after the initial e. Each path must enter A at a root. Since there are exactly three roots and the paths are internally disjoint, all three roots occur as first entries, one per path. In particular e has a geodesic prefix of length one or two ending at r through one of its two outside neighbors, since d(r,Z)>=H-2 on F'. There are at most two distinct Z-junctions admitting such prefixes: if r is a Z-junction, its two F' neighbors are paired roots, each having exactly one Z-junction neighbor, namely r, so none other can reach r this way. If r is a W-junction, its two F' neighbors are paired roots with exactly one Z-junction neighbor each, yielding at most two. If r is a paired root of Z,W, its F' neighbors are a Z- and a W-junction; the Z-junctions are independent and there is no Z-junction–W-junction edge, so only its one Z-junction neighbor can reach it this way. All cases use exact all-depth pairing, not an assumption that F' is an induced cycle. The at-least-three outside Z-junctions contradict this at-most-two bound. Hence F' avoids all three roots of A.
+
+But these roots comprise all vertices of F in A's class. F' therefore uses at most twelve F edges by section 1, and needs at least twelve edges outside F, contradicting s<=11. This proves q_i>=3 in every cell. Their twelve additional ordinary edges imply q>=24+12=36, contradicting q<=35 and completing the proof.
+
+## 5. Formal verification, limits, and next frontier
+
+[Lean support](../sims/MixedProjection19.lean) exact blob 1832cb339570d5c9eb086432d9de64906a3dfeea passes Lean 4.36.0-rc2 with bundled Std. Sixteen named declarations print only propext and Quot.sound. In particular the cut parity theorem is for actual arbitrary finite walks over Fin 8; the singleton and parity identities are proved by induction over walks, with literal finite permitted-edge identities checked using kernel decide (not native_decide). The budget theorem, cell congruence, equal-class arcs and two-extra obstruction are also kernel checked. The mapping from the graph to these eight classes, geometric root-cut and transit-root arguments, and graph counting remain analytic. The earlier supporting certificate is unchanged. No claim of an end-to-end Lean proof or independent verification is made.
+
+The next remaining budget is q>=36 (q>=37 if exactly one TT edge), with J=6 or 8 for q<40. A low-budget J=6 cell containing at most two ordinary edges forces another paired 24-cycle omitting its entire root class, which needs at least twelve edges outside the reference system. The outward regions also have degree constraints, and alternative cycles can be analyzed by within-class excursions. The original classification/finiteness problem remains open; independent mathematical review and scoped external priority pending.

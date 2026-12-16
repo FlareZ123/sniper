@@ -1,0 +1,5 @@
+# A143: exact common factors, strict radix replay, and length-ten ACCEPT
+
+[Dyadic dossier](https://github.com/FlareZ123/sniper/blob/main/problems/non-squashing-dyadic-translation/README.md): all6 generic radix propositions now pass strict statements and standard kernel, run49325799311. New positive-weight monotone-parent theorem: within f(j)<=i<j, gcd(R_i,R_j)=R_c for latest component cutc; quotients strictly interlace and are simple. Hence b>=3 radix rows are simple-rooted; binaryR_n/(1+x) simple. Weighted coefficient array TN iff f monotone. These companions need independent review; both originalMO formulas remain prior-implied and uncounted.
+
+[Lau dossier](https://github.com/FlareZ123/sniper/blob/main/problems/lau-lat-even-spiders/README.md): A143 independent ACCEPT/sourceMATCH/scopedpriorityCLEAR for A1+A35 completea10 slice, all67 certificates. One further persistent reviewer requested. New exact universal-apex criterion gives join transfer for every uniforma>=4 spider and exacta10join3/4 classification. No new original count. Weighted-block iff and binary exceptional-root arithmetic are the next active mathematical investigations.

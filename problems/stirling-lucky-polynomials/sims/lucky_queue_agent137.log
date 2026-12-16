@@ -1,0 +1,18 @@
+reflection checks: 702
+truncated Poisson checks: 10000
+predicted mu=0.306852819440, variance=0.079441541680
+n=500 reps=100 burn=10000 decimal_retries=0
+  mean luck/n true finite burnin: 0.31488000 0.31326000 0.30620000
+  variance/n true finite burnin martingale: 0.06837657 0.06661232 0.06175758 0.05923208
+  mean mismatch true-finite finite-burnin true-burnin: 3.3900 3.5300 6.0800
+  terminal martingale remainder RMS=5.1878, mean max error=7.0612
+n=2000 reps=100 burn=10000 decimal_retries=0
+  mean luck/n true finite burnin: 0.30939000 0.30896000 0.30668000
+  variance/n true finite burnin martingale: 0.07539980 0.07139071 0.07075273 0.07155634
+  mean mismatch true-finite finite-burnin true-burnin: 4.1800 4.5600 7.6600
+  terminal martingale remainder RMS=5.9006, mean max error=9.3771
+n=8000 reps=100 burn=16000 decimal_retries=0
+  mean luck/n true finite burnin: 0.30766250 0.30750875 0.30695500
+  variance/n true finite burnin martingale: 0.07733965 0.07644761 0.07705939 0.07758796
+  mean mismatch true-finite finite-burnin true-burnin: 5.1700 4.4300 8.7200
+  terminal martingale remainder RMS=6.6443, mean max error=11.4400

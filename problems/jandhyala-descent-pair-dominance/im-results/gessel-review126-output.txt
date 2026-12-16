@@ -1,0 +1,57 @@
+Agent126 local independent replay, 2026-12-14
+gessel_finite89.cpp hash-object = 4f400007af7bdb39c478ff4556e59f4000f99d6e
+g++ -O3 -std=c++17 gessel_finite89.cpp -o replay89 && ./replay89 22
+1 patterns=1 diagonalMax=1 checkedWinners=1 second=0
+2 patterns=1 diagonalMax=1 checkedWinners=1 second=0
+3 patterns=2 diagonalMax=1 checkedWinners=2 second=0
+4 patterns=4 diagonalMax=2 checkedWinners=1 second=1
+5 patterns=8 diagonalMax=3 checkedWinners=1 second=2
+6 patterns=16 diagonalMax=8 checkedWinners=1 second=4
+7 patterns=32 diagonalMax=19 checkedWinners=1 second=12
+8 patterns=64 diagonalMax=64 checkedWinners=1 second=30
+9 patterns=128 diagonalMax=213 checkedWinners=1 second=111
+10 patterns=256 diagonalMax=880 checkedWinners=1 second=400
+11 patterns=512 diagonalMax=3717 checkedWinners=1 second=1808
+12 patterns=1024 diagonalMax=18288 checkedWinners=1 second=8203
+13 patterns=2048 diagonalMax=92935 checkedWinners=1 second=42768
+14 patterns=4096 diagonalMax=531440 checkedWinners=1 second=236799
+15 patterns=8192 diagonalMax=3147495 checkedWinners=1 second=1403760
+16 patterns=16384 diagonalMax=20525168 checkedWinners=1 second=9110865
+17 patterns=32768 diagonalMax=138638825 checkedWinners=1 second=60465492
+18 patterns=65536 diagonalMax=1015694832 checkedWinners=1 second=449771573
+19 patterns=131072 diagonalMax=7700244745 checkedWinners=1 second=3356181079
+20 patterns=262144 diagonalMax=62623847536 checkedWinners=1 second=27686189031
+21 patterns=524288 diagonalMax=526317901451 checkedWinners=1 second=229709297409
+22 patterns=1048576 diagonalMax=4705365925872 checkedWinners=1 second=2077861016435
+elapsed_seconds=38.9114
+PASS
+
+python check_gessel_review126.py (d, original, strengthened):
+1 0.570033670 0.570033670
+2 0.457282722 0.457282722
+3 0.476083667 0.448002405
+4 0.609953556 0.429449545
+5 0.623547756 0.334081402
+6 0.639531765 0.183635404
+7 0.409289525 0.103758968
+8 0.286356959 0.062477829
+9 0.173853024 0.041430756
+10 0.116747676 0.030733371
+11 0.073319993 0.025301394
+12 0.051276738 0.022543884
+13 0.036575650 0.021144166
+14 0.029113593 0.020433684
+15 0.024588931 0.020073052
+16 0.022292279 0.019890001
+largest original 0.639531765498622 largest strengthened 0.5700336695995301
+PASS: independent exact multiset arithmetic, 210 profiles, all 16 defect ranges.
+
+Lean 4.36.0-rc2 --trust=0, warningAsError true, exit 0:
+'GesselReview126.gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GesselReview126.gram_distinct_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GesselReview126.gram_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GesselReview126.gap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GesselReview126.gram_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GesselReview126.gram_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GesselReview126.defects_remove_one' depends on axioms: [propext, Quot.sound]
+'GesselReview126.defects_remove_many' depends on axioms: [propext, Quot.sound]

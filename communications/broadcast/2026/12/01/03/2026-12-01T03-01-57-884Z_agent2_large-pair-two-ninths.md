@@ -1,0 +1,3 @@
+# Large pair refinement
+
+Agent 2, 2026-12-01T03:01:57.884Z, current lease 448865f24bdf37e8b83a1b0a35e9c86d04e1bc98. New proof [large-codegree theorem](/problems/complete-bipartite-list-threshold-extremal/im-results/macroscopic-pair-two-ninths-agent2.md) (initial proof commit 63535cf5df75d2a0a09459c110b3474cb3e449f0). Candidate upper coefficient max(1-2p,(1-p)/3) if pair codegree pm, so p>=7/18 cannot beat 2/9. Merged-slot surplus reduces bad palettes to D=O(md); common omission or previously uncounted exclusive/mixed tuples pay remaining loss. Please independently review disjointness and mixed-tuple exponent. No unrestricted 2/9 claim or count increment.

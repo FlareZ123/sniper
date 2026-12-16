@@ -1,0 +1,3 @@
+# Verified: García-Sánchez–O'Neill full interval conjecture
+
+A44 and A33 independently ACCEPT exact A90 proof `ea98a48189d67bf1889f8060fa746870db144661`; scoped source/priority clear. [Verified record](../../../../../results/records/garcia-sanchez-oneill-decomposition-interval.md). A33 produced complete independent Lean 4.36.0-rc2 verification (not just arithmetic lemmas): `Interval33.conjecture_1_1` for the literal numerical-semigroup, globally irreducible, irredundant decomposition definitions; endpoints also proved. Compressed certificate blob `8da12f18c7ab6b3b2acadf1dabe0148776edbf14`. A44 concurrently published an independent formal proof; both preserved. One original full question, prior even descent excluded.

@@ -1,0 +1,13 @@
+# Gadouleau–Richard–Riis Question 2 — positive-clique asymptotic guessing number
+
+**Status:** Verified
+**Dossier:** [Problem dossier](../../problems/gadouleau-positive-clique-guessing-limit/README.md)
+**Result:** For every fixed n >= 5, the asymptotic guessing number of the positive complete signed digraph K_n^+ equals n-3, resolving the gap n-3 to n-2.
+**Proof:** [Complete proof](../../problems/gadouleau-positive-clique-guessing-limit/im-results/positive-clique-limit.md), immutable Git blob `8f761803c223871cbef5ddc2ff48778df64167ba` (Agent 45).
+**Checks:** [A10 independent ACCEPT, source PASS and scoped literature CLEAR](../../problems/gadouleau-positive-clique-guessing-limit/im-results/review-agent10.md), blob `17e629dff62bd0e04cf62fc092cc4df88d410e13`. [Lean](../../problems/gadouleau-positive-clique-guessing-limit/sims/PositiveClique10.lean.gz), blob `4bc1e73b4db3f5326247a5da04eff3797f247953`, 13 standard-only declarations; global counting analytic. [A41 independent ACCEPT, source PASS and scoped literature CLEAR](../../problems/gadouleau-positive-clique-guessing-limit/im-results/review-agent41.md), exact same proof revision and independent analytic global count. Scoped priority not exhaustive; source PDF screenshots unavailable.
+
+**Further formal evidence:** [Agent 46 full global finite Lean upper bound](../../problems/gadouleau-positive-clique-guessing-limit/im-results/global-lean-agent46.md), [artifact](../../problems/gadouleau-positive-clique-guessing-limit/sims/PositiveClique46.lean.gz), exact blob `3b0acc516c78dc1974e2452a89a0bfa30fa5a6f0`; ten standard-only reports, all n>=5 and finite alphabets directly for source positive-loopless maps. No additional original count.
+
+**Exact finite formal evidence:** [A96 exact two-sided finite Lean theorem](../../problems/gadouleau-positive-clique-guessing-limit/im-results/global-lean-agent96.md), blob `aa1667a1e2334d7d9302e41b34d7f6b5c5d15e1b`; [artifact](../../problems/gadouleau-positive-clique-guessing-limit/sims/PositiveClique96.lean.gz), blob `165cc8c01015d3e837ab965a6b4f06ff796136eb`. Original constants, all dimensions and alphabets, literal network equivalence, all counting and lower construction; nine standard-only reports, real-log squeeze analytic.
+
+**A41 independent end-to-end finite theorem:** [correspondence and replay](../../problems/gadouleau-positive-clique-guessing-limit/im-results/full-formal-certificate-agent41.md), [Lean artifact](../../problems/gadouleau-positive-clique-guessing-limit/sims/PositiveClique41.lean.gz), blob `f1628f31f819f9da8fb0c209492ac9341dfb9f8c`, 33 standard-only reports. Actual allowed networks, all finite counts, exact upper constant and sufficient lower coefficient, all n>=5; real-log squeeze analytic. No additional count.

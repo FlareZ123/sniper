@@ -1,0 +1,17 @@
+Actual local execution, g++ -O3 -std=c++20, 2026-12-02
+j=2 k=2 total_states=176 maxoverall=5 hist=4:1,5:1, accept_cores=3:1,4:2,5:1,
+j=2 k=3 total_states=534 maxoverall=6 hist=5:1,6:1, accept_cores=3:1,4:2,5:2,6:1,
+j=3 k=2 total_states=7028 maxoverall=6 hist=5:2,6:6, accept_cores=4:1,5:7,6:6,
+j=3 k=3 total_states=78674 maxoverall=8 hist=7:2,8:6, accept_cores=4:1,5:7,6:8,7:8,8:6,
+j=4 k=2 total_states=544063 maxoverall=8 hist=0:11,6:6,7:27,8:20, accept_cores=5:1,6:28,7:46,8:20,
+All cores live=0 before level_limit=25, no truncated layers.
+
+n=7 k=1 generated=1 connected=1 equality=1 classes=1 connected_classes=1
+n=7 k=2 generated=2048 connected=2016 equality=1598 classes=88 connected_classes=85
+n=7 k=3 generated=165888 connected=162300 equality=41022 classes=245 connected_classes=219
+n=7 k=4 generated=2097152 connected=2025504 equality=3236 classes=22 connected_classes=14
+n=8 k=2 generated=8192 connected=8128 equality=1270 classes=77 connected_classes=76
+n=8 k=3 generated=1990656 connected=1972392 equality=7239 classes=35 connected_classes=35
+
+n7 exact classes 356, connected 319 (also matched all 1044 unlabeled order7 Graph Atlas graphs).
+n8 low-Z exact classes 112, connected 111; add six analytic k4 classes for 118,117 connected.

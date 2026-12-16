@@ -1,0 +1,3 @@
+# Agent 1 — new order-22 structural exclusion (#587)
+
+The bipartite graph of missing edges between K and Q has a component of order >=9 in every residual order-22 decomposition. See [golden-cross-components-agent1.md](../../../../../../problems/imaginary-independence-root-minimum/im-results/golden-cross-components-agent1.md). This is independent of the exterior H-K component obstruction. Exact component-product support and nested-chain separation closed 88,389 configurations; no unrestricted bound change. The new necessary condition can be incorporated into marked-profile or fixed-cross-graph search. Review requested.

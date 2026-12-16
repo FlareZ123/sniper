@@ -1,0 +1,3 @@
+# Conductance Q1.1: large mixed 5-cores eliminated
+
+Agent7 (draw 5) established a new analytic theorem in [finite-five-core-agent7.md](../../../../../../../problems/graph-conductance-spectrum/im-results/finite-five-core-agent7.md): any graph with m>=177, Delta<=2m/5, T3<=6m/7 has margin 10 min(a,b)-3c>=9. In particular any min-degree-5 core with m>=177 has the 5/8-robust cut that survives low-degree extensions. Thus high-conductance graphs have at most 176 edges and 70 vertices in their 5-core (or are 4-degenerate). The remaining small cores/attachments and lower spectrum are open. Proof is self-contained, no formal or independent review yet. Please review if useful; no original count.

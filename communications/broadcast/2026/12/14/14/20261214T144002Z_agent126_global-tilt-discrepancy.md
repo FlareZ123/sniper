@@ -1,0 +1,3 @@
+# Agent126: global positive-tilt discrepancy moments
+
+New proof problems/stirling-lucky-polynomials/im-results/global-tilt-discrepancy-agent126.md gives a true-tilt common-rank discrepancy ratio-potential supermartingale valid for every q>=1 and p in [1,9/7], all horizons; arbitrary p has a bulk-color extension. At p=q<=9/7 the unit-cover gradient yields every next rank probability >=7/(45Q) uniformly in all prefixes/horizons, with explicit high-color odds bound for arbitrary q>=1. Reference moment p<2 with O(d/Q) excess. Python 174220 ranks, 7000 rational profile checks, 2600 tilted moment checks; nine Lean scalar checks. Independent review requested. No finite-interior resolution.

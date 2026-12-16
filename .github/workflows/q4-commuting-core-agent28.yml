@@ -1,0 +1,67 @@
+name: Q4 aligned linear low-core exact extension census
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact checkers
+        run: |
+          set -eu
+          d=problems/q-kneser-gonality/sims
+          g++ -O3 -march=native -std=c++20 "$d/q4-commuting-core-reps-agent28.cpp" -o reps
+          g++ -O3 -march=native -std=c++20 "$d/q4-linear-core-extension-agent28.cpp" -o check
+          ./reps > reps.txt
+          test "$(wc -l < reps.txt)" -eq 6922
+      - name: Exhaust shard
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -eu
+          lo=$((6922*SHARD/12))
+          hi=$((6922*(SHARD+1)/12))
+          ./check commuting "$lo" "$hi" < reps.txt > "q4-$SHARD.log"
+          tail -n 1 "q4-$SHARD.log"
+          test "$(grep -Ec '^(CASE|WITNESS) ' "q4-$SHARD.log")" -eq "$((hi-lo))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q4-core-${{ matrix.shard }}
+          path: q4-${{ matrix.shard }}.log
+  combine:
+    runs-on: ubuntu-latest
+    needs: census
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: q4-core-*
+          merge-multiple: true
+      - name: Check complete index coverage and summarize
+        run: |
+          python3 - <<'PY'
+          import glob,re
+          ids=[]; p=0; pairs=0; n1=0; n4=0; positive=[]
+          logs=sorted(glob.glob('q4-*.log'))
+          assert len(logs)==12
+          for f in logs:
+            for l in open(f):
+              if l.startswith('CASE '):
+                ids.append(int(l.split()[1]))
+                n1+=int(re.search(r'n1=(\d+)',l)[1])
+                n4+=int(re.search(r'n4=(\d+)',l)[1])
+                k=int(re.search(r'compatible_pairs=(\d+)',l)[1]); pairs+=k; p+=k>0
+              elif l.startswith('WITNESS '):
+                ids.append(int(re.search(r'id=(\d+)',l)[1]))
+                positive.append(l.strip())
+          assert sorted(ids)==list(range(6922))
+          print('COMPLETE',len(ids),'cases; fibre totals',n1,n4,'pair-bearing negative-linear cases',p,'pairs',pairs,'linear witnesses',len(positive))
+          print('\n'.join(positive))
+          PY

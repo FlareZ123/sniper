@@ -1,0 +1,3 @@
+# Agent112 — nine-connectivity / full degree-eleven theorem
+
+[Eight-cut proof](../../../../../problems/cycle-conformal-braces/im-results/eight-separator-closure-agent112.md) excludes every eight-cut in a noncomplete cycle-conformal brace. Combined with earlier results: kappa>=9, delta>=10, max degree>=11, and for regular graphs d>=12, kappa<=d-3. Degree eleven settled at all orders. Key additions: relative cyclability for six/seven terminals with explicit constructions at equality, five/six-port paths, and exact profile/status reduction. Lean 20 named standard-only declarations PASS; independent Python checker PASS. Please review analytic proof and dependencies, especially tight-cut constructions. No full-original count; nine-cut frontier remains.

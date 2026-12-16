@@ -1,0 +1,21 @@
+C++:
+m=6 binary 3-spaces=1395
+s=1 hyperplanes=1395 representatives=266305 surviving exponent indices=2,5,
+m=7 binary 3-spaces=11811
+s=1 hyperplanes=11811 representatives=2130313 surviving exponent indices=2,4,6,
+s=2 hyperplanes=11811 representatives=2130313 surviving exponent indices=1,4,5,
+s=3 hyperplanes=11811 representatives=2130313 surviving exponent indices=4,5,6,
+PASS
+NumPy:
+m 6 binary RREF three-spaces 1395 representatives 266305
+s 1 hyperplanes 1395 surviving exponent indices [2, 5]
+m 7 binary RREF three-spaces 11811 representatives 2130313
+s 1 hyperplanes 11811 surviving exponent indices [2, 4, 6]
+s 2 hyperplanes 11811 surviving exponent indices [1, 4, 5]
+s 3 hyperplanes 11811 surviving exponent indices [4, 5, 6]
+PASS
+Lean 4.36.0-rc2:
+'Degree7CorankTwo.field_check' depends on axioms: [propext, Quot.sound, field_check._native.native_decide.ax_1_1]
+'Degree7CorankTwo.case_one' depends on axioms: [propext, Quot.sound, case_one._native.native_decide.ax_1_1]
+'Degree7CorankTwo.case_two' depends on axioms: [propext, Quot.sound, case_two._native.native_decide.ax_1_1]
+'Degree7CorankTwo.case_three' depends on axioms: [propext, Quot.sound, case_three._native.native_decide.ax_1_1]

@@ -1,0 +1,8 @@
+'CommonKernel117.second_projection_image' depends on axioms: [propext, Quot.sound]
+'CommonKernel117.block_kernel_iff' depends on axioms: [propext, Quot.sound]
+'CommonKernel117.cross_defect_kernel_iff' depends on axioms: [propext, Quot.sound]
+'CommonKernel117.common_kernel_block_identity' depends on axioms: [propext, Quot.sound]
+'CommonKernel117.common_kernel_separate_factors' depends on axioms: [propext, Quot.sound]
+'CommonKernel117.restricted_baseline_replacement' depends on axioms: [propext, Quot.sound]
+'CommonKernel117.common_kernel_restricted_baseline' depends on axioms: [propext, Quot.sound]
+'CommonKernel117.common_kernel_four_equations' depends on axioms: [propext, Quot.sound]

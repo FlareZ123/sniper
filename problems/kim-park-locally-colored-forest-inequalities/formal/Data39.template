@@ -1,0 +1,157 @@
+import Bridge39
+
+namespace Signed39
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+
+def F (n : Nat) : Nat := if n <= 201 then
+@@FT@@
+ else 0
+
+def T (n : Nat) : Nat := if n <= 201 then
+@@TT@@
+ else 0
+
+def D (n : Nat) : Nat := if n <= 201 then
+@@DT@@
+ else 0
+
+def recGood (n : Nat) : Bool := decide (RecAt F T D n)
+
+theorem rec1 : (List.range' 1 10).all recGood = true := by decide +kernel
+
+theorem rec11 : (List.range' 11 10).all recGood = true := by decide +kernel
+
+theorem rec21 : (List.range' 21 10).all recGood = true := by decide +kernel
+
+theorem rec31 : (List.range' 31 10).all recGood = true := by decide +kernel
+
+theorem rec41 : (List.range' 41 10).all recGood = true := by decide +kernel
+
+theorem rec51 : (List.range' 51 10).all recGood = true := by decide +kernel
+
+theorem rec61 : (List.range' 61 10).all recGood = true := by decide +kernel
+
+theorem rec71 : (List.range' 71 10).all recGood = true := by decide +kernel
+
+theorem rec81 : (List.range' 81 10).all recGood = true := by decide +kernel
+
+theorem rec91 : (List.range' 91 10).all recGood = true := by decide +kernel
+
+theorem rec101 : (List.range' 101 10).all recGood = true := by decide +kernel
+
+theorem rec111 : (List.range' 111 10).all recGood = true := by decide +kernel
+
+theorem rec121 : (List.range' 121 10).all recGood = true := by decide +kernel
+
+theorem rec131 : (List.range' 131 10).all recGood = true := by decide +kernel
+
+theorem rec141 : (List.range' 141 10).all recGood = true := by decide +kernel
+
+theorem rec151 : (List.range' 151 10).all recGood = true := by decide +kernel
+
+theorem rec161 : (List.range' 161 10).all recGood = true := by decide +kernel
+
+theorem rec171 : (List.range' 171 10).all recGood = true := by decide +kernel
+
+theorem rec181 : (List.range' 181 10).all recGood = true := by decide +kernel
+
+theorem rec191 : (List.range' 191 10).all recGood = true := by decide +kernel
+
+theorem rec201 : (List.range' 201 1).all recGood = true := by decide +kernel
+
+theorem tableRec (n : Nat) (hp : 0<n) (hn : n≤201) : RecAt F T D n := by
+  have h : recGood n = true := by
+
+    by_cases h1 : n < 11
+    · exact List.all_eq_true.mp rec1 n (List.mem_range'_1.mpr ⟨by omega, h1⟩)
+
+    by_cases h11 : n < 21
+    · exact List.all_eq_true.mp rec11 n (List.mem_range'_1.mpr ⟨by omega, h11⟩)
+
+    by_cases h21 : n < 31
+    · exact List.all_eq_true.mp rec21 n (List.mem_range'_1.mpr ⟨by omega, h21⟩)
+
+    by_cases h31 : n < 41
+    · exact List.all_eq_true.mp rec31 n (List.mem_range'_1.mpr ⟨by omega, h31⟩)
+
+    by_cases h41 : n < 51
+    · exact List.all_eq_true.mp rec41 n (List.mem_range'_1.mpr ⟨by omega, h41⟩)
+
+    by_cases h51 : n < 61
+    · exact List.all_eq_true.mp rec51 n (List.mem_range'_1.mpr ⟨by omega, h51⟩)
+
+    by_cases h61 : n < 71
+    · exact List.all_eq_true.mp rec61 n (List.mem_range'_1.mpr ⟨by omega, h61⟩)
+
+    by_cases h71 : n < 81
+    · exact List.all_eq_true.mp rec71 n (List.mem_range'_1.mpr ⟨by omega, h71⟩)
+
+    by_cases h81 : n < 91
+    · exact List.all_eq_true.mp rec81 n (List.mem_range'_1.mpr ⟨by omega, h81⟩)
+
+    by_cases h91 : n < 101
+    · exact List.all_eq_true.mp rec91 n (List.mem_range'_1.mpr ⟨by omega, h91⟩)
+
+    by_cases h101 : n < 111
+    · exact List.all_eq_true.mp rec101 n (List.mem_range'_1.mpr ⟨by omega, h101⟩)
+
+    by_cases h111 : n < 121
+    · exact List.all_eq_true.mp rec111 n (List.mem_range'_1.mpr ⟨by omega, h111⟩)
+
+    by_cases h121 : n < 131
+    · exact List.all_eq_true.mp rec121 n (List.mem_range'_1.mpr ⟨by omega, h121⟩)
+
+    by_cases h131 : n < 141
+    · exact List.all_eq_true.mp rec131 n (List.mem_range'_1.mpr ⟨by omega, h131⟩)
+
+    by_cases h141 : n < 151
+    · exact List.all_eq_true.mp rec141 n (List.mem_range'_1.mpr ⟨by omega, h141⟩)
+
+    by_cases h151 : n < 161
+    · exact List.all_eq_true.mp rec151 n (List.mem_range'_1.mpr ⟨by omega, h151⟩)
+
+    by_cases h161 : n < 171
+    · exact List.all_eq_true.mp rec161 n (List.mem_range'_1.mpr ⟨by omega, h161⟩)
+
+    by_cases h171 : n < 181
+    · exact List.all_eq_true.mp rec171 n (List.mem_range'_1.mpr ⟨by omega, h171⟩)
+
+    by_cases h181 : n < 191
+    · exact List.all_eq_true.mp rec181 n (List.mem_range'_1.mpr ⟨by omega, h181⟩)
+
+    by_cases h191 : n < 201
+    · exact List.all_eq_true.mp rec191 n (List.mem_range'_1.mpr ⟨by omega, h191⟩)
+
+    exact List.all_eq_true.mp rec201 n (List.mem_range'_1.mpr ⟨by omega, by omega⟩)
+
+  exact of_decide_eq_true h
+
+theorem baseF : F 0 = 1 := by decide +kernel
+theorem baseT : T 0 = 0 := by decide +kernel
+theorem baseD : D 0 = 0 := by decide +kernel
+
+def crossH (n : Nat) : Prop := T (n+2)*F n > T (n+1)*F (n+1)
+def crossFT (n : Nat) : Prop := F (n+1)*T n > F n*T (n+1)
+instance (n : Nat) : Decidable (crossH n) := inferInstanceAs (Decidable (_ > _))
+instance (n : Nat) : Decidable (crossFT n) := inferInstanceAs (Decidable (_ > _))
+def crossGood (n : Nat) : Bool := decide ((n ≠ 0 → n ≠ 2 → crossH n) ∧ (n ≠ 0 → n ≠ 2 → n ≠ 4 → n ≠ 6 → crossFT n))
+theorem crossCheck : (List.range 200).all crossGood = true := by decide +kernel
+theorem tableCross (n : Nat) (hn : n<200) : (n ≠ 0 → n ≠ 2 → crossH n) ∧ (n ≠ 0 → n ≠ 2 → n ≠ 4 → n ≠ 6 → crossFT n) := by
+  exact of_decide_eq_true (List.all_eq_true.mp crossCheck n (List.mem_range.mpr hn))
+theorem exceptions : T 2*F 0 = T 1*F 1 ∧ T 4*F 2+1 = T 3*F 3 ∧ F 3*T 2+1 = F 2*T 3 ∧ F 5*T 4+14 = F 4*T 5 ∧ F 7*T 6+279 = F 6*T 7 := by decide +kernel
+
+theorem semanticCross (f t d : Nat → Nat) (hf0 : f 0=1) (ht0 : t 0=0) (hd0 : d 0=0)
+    (hr : ∀ n, 0<n → n≤201 → RecAt f t d n) (n : Nat) (hn : n<200) :
+    (n ≠ 0 → n ≠ 2 → t (n+2)*f n > t (n+1)*f (n+1)) ∧
+    (n ≠ 0 → n ≠ 2 → n ≠ 4 → n ≠ 6 → f (n+1)*t n > f n*t (n+1)) := by
+  have hu := recurrence_unique f t d F T D 201 (hf0.trans baseF.symm) (ht0.trans baseT.symm) (hd0.trans baseD.symm) hr tableRec
+  have h := tableCross n hn
+  unfold crossH crossFT at h
+  rw [(hu n (by omega)).1, (hu n (by omega)).2.1, (hu (n+1) (by omega)).1, (hu (n+1) (by omega)).2.1, (hu (n+2) (by omega)).2.1]
+  exact h
+#print axioms tableRec
+#print axioms tableCross
+#print axioms exceptions
+#print axioms semanticCross
+end Signed39

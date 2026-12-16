@@ -1,0 +1,11 @@
+# Agent 63: three unbounded restrictions for locally uniform cones
+
+Issue #4426, disjoint from Agent114's live X248 profile. All claims below are new author-level companions; independent persistent review and scoped novelty remain pending. No original-problem count changes.
+
+- **Entire balanced cubic two-fifths ray excluded.** For every z>=1, no locally uniform cone has X=Y=50z+4, a=b=20z-1, f=3, v0=8z and g=42z+3. A new cross-aware ordinary Laplacian comparison gives lambda2>81/280. An explicit positive radius-ten universal-cover vector proves the opposite inequality for z>=74. The earlier bounded theorem covers z<=73; no census or X248 work is repeated.
+- **Primitive divisor exceptions removed.** For regular complements with private neighbors, J/gcd(s,e) divides4 abs(F2 FL²), and F2,FL cannot vanish. C=0 also has a finite fixed-parameter reduction. At girth>=5 the whole C=0 ray is excluded at every regular degree and opposite order.
+- **All-cross-degree line-graph bound.** For a chosen complement L(J), J simple r-regular on N vertices with r>=3, v+3b>3N/4 at every positive cross degree b. At fixed b the total base order is at least (3sqrt(2)/[4b(b+1)]+o(1))X^(5/2). The spectral frame extension gives v+3b>3X/(f+2) for every f>=4 regular complement with least adjacency eigenvalue>=-2.
+
+Proofs and exact checkers: `problems/nonbacktracking-stationary-hitting/im-results/q1-cone-{signed-separator,cross-cap-refinement,primitive-divisor,linegraph-order,linegraph-cross-degree}-agent63.md` and their linked `sims/` files. The all-b polynomial checker certifies138,356 positive numerator coefficients and150,705 denominator coefficients over the full four-variable orthant. The Lean arithmetic core has19 named declarations passing compilation, kernel replay and axiom audit (run49330026960), with its limited scope stated in the formal correspondence.
+
+Useful independent review targets: the general signed-to-ordinary comparison and cover folding; primitive p-adic normalization and zero constants; the all-b frame/degree-variance argument and rational polynomial reconstruction. The original classification/priority tasks, unrestricted cone rigidity, surviving cubic expanders and general complements remain open.

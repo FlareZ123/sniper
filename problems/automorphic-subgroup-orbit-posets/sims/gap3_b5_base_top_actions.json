@@ -1,0 +1,6930 @@
+[
+  {
+    "name": "S3_6_1",
+    "exps": [
+      4
+    ],
+    "socle_dimension": 1,
+    "end_socle_image_rank": 1,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_2",
+    "exps": [
+      4
+    ],
+    "socle_dimension": 1,
+    "end_socle_image_rank": 1,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_3",
+    "exps": [
+      6
+    ],
+    "socle_dimension": 1,
+    "end_socle_image_rank": 1,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_4",
+    "exps": [
+      2
+    ],
+    "socle_dimension": 1,
+    "end_socle_image_rank": 1,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_5",
+    "exps": [
+      2
+    ],
+    "socle_dimension": 1,
+    "end_socle_image_rank": 1,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_6",
+    "exps": [
+      5
+    ],
+    "socle_dimension": 1,
+    "end_socle_image_rank": 1,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_7",
+    "exps": [
+      5
+    ],
+    "socle_dimension": 1,
+    "end_socle_image_rank": 1,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_8",
+    "exps": [
+      6
+    ],
+    "socle_dimension": 1,
+    "end_socle_image_rank": 1,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_9",
+    "exps": [
+      1
+    ],
+    "socle_dimension": 1,
+    "end_socle_image_rank": 1,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_10",
+    "exps": [
+      1
+    ],
+    "socle_dimension": 1,
+    "end_socle_image_rank": 1,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_12",
+    "exps": [
+      5,
+      3
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_13",
+    "exps": [
+      6,
+      4
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_14",
+    "exps": [
+      6,
+      2
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_15",
+    "exps": [
+      3,
+      1
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_16",
+    "exps": [
+      5,
+      2
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_17",
+    "exps": [
+      6,
+      4
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_18",
+    "exps": [
+      5
+    ],
+    "socle_dimension": 1,
+    "end_socle_image_rank": 1,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_19",
+    "exps": [
+      6,
+      1
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_20",
+    "exps": [
+      2
+    ],
+    "socle_dimension": 1,
+    "end_socle_image_rank": 1,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_21",
+    "exps": [
+      4,
+      1
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_22",
+    "exps": [
+      5,
+      3,
+      1
+    ],
+    "socle_dimension": 3,
+    "end_socle_image_rank": 4,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0,
+      2
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_23",
+    "exps": [
+      6,
+      5,
+      3
+    ],
+    "socle_dimension": 3,
+    "end_socle_image_rank": 4,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      2,
+      1
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_24",
+    "exps": [
+      6,
+      4,
+      2
+    ],
+    "socle_dimension": 3,
+    "end_socle_image_rank": 4,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      2,
+      1
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_25",
+    "exps": [
+      6,
+      3,
+      1
+    ],
+    "socle_dimension": 3,
+    "end_socle_image_rank": 4,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      2,
+      1
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_26",
+    "exps": [
+      5,
+      3,
+      1
+    ],
+    "socle_dimension": 3,
+    "end_socle_image_rank": 4,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      2,
+      1
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_27",
+    "exps": [
+      6,
+      4,
+      2
+    ],
+    "socle_dimension": 3,
+    "end_socle_image_rank": 4,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0,
+      2
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_28",
+    "exps": [
+      6,
+      4
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_29",
+    "exps": [
+      5,
+      1
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_30",
+    "exps": [
+      6,
+      2
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_31",
+    "exps": [
+      4,
+      2
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_33",
+    "exps": [
+      6,
+      5,
+      3,
+      1
+    ],
+    "socle_dimension": 4,
+    "end_socle_image_rank": 7,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      2,
+      1,
+      5
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_34",
+    "exps": [
+      6,
+      5,
+      3,
+      2
+    ],
+    "socle_dimension": 4,
+    "end_socle_image_rank": 7,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      5,
+      3,
+      2
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_35",
+    "exps": [
+      6,
+      4,
+      3,
+      1
+    ],
+    "socle_dimension": 4,
+    "end_socle_image_rank": 7,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      2,
+      1,
+      5
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_36",
+    "exps": [
+      6,
+      5,
+      3,
+      1
+    ],
+    "socle_dimension": 4,
+    "end_socle_image_rank": 7,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      3,
+      4,
+      2
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_37",
+    "exps": [
+      6,
+      4,
+      3,
+      1
+    ],
+    "socle_dimension": 4,
+    "end_socle_image_rank": 7,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      2,
+      1,
+      5
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_38",
+    "exps": [
+      6,
+      4,
+      2
+    ],
+    "socle_dimension": 3,
+    "end_socle_image_rank": 4,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      2,
+      1
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_39",
+    "exps": [
+      6,
+      4,
+      1
+    ],
+    "socle_dimension": 3,
+    "end_socle_image_rank": 4,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      2,
+      1
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_40",
+    "exps": [
+      5,
+      2
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_41",
+    "exps": [
+      6,
+      4,
+      2
+    ],
+    "socle_dimension": 3,
+    "end_socle_image_rank": 4,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      2,
+      1
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_42",
+    "exps": [
+      5,
+      3,
+      2
+    ],
+    "socle_dimension": 3,
+    "end_socle_image_rank": 4,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      2,
+      1
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_43",
+    "exps": [
+      6,
+      5,
+      3,
+      2
+    ],
+    "socle_dimension": 4,
+    "end_socle_image_rank": 7,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      5,
+      3,
+      2
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_44",
+    "exps": [
+      6,
+      5,
+      3,
+      2,
+      1
+    ],
+    "socle_dimension": 5,
+    "end_socle_image_rank": 10,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      6,
+      8,
+      2,
+      null
+    ],
+    "uniserial_flag_certified": false,
+    "full_upper_dimension": false,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_45",
+    "exps": [
+      6,
+      5,
+      3,
+      3,
+      1
+    ],
+    "socle_dimension": 5,
+    "end_socle_image_rank": 10,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      6,
+      7,
+      null,
+      5
+    ],
+    "uniserial_flag_certified": false,
+    "full_upper_dimension": false,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_46",
+    "exps": [
+      6,
+      5,
+      4,
+      3,
+      1
+    ],
+    "socle_dimension": 5,
+    "end_socle_image_rank": 10,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      8,
+      null,
+      2,
+      6
+    ],
+    "uniserial_flag_certified": false,
+    "full_upper_dimension": false,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_47",
+    "exps": [
+      6,
+      6,
+      4,
+      3,
+      1
+    ],
+    "socle_dimension": 5,
+    "end_socle_image_rank": 10,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      null,
+      8,
+      2,
+      6
+    ],
+    "uniserial_flag_certified": false,
+    "full_upper_dimension": false,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_48",
+    "exps": [
+      6,
+      4,
+      3,
+      1
+    ],
+    "socle_dimension": 4,
+    "end_socle_image_rank": 7,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      3,
+      4,
+      2
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_49",
+    "exps": [
+      6,
+      4,
+      2,
+      1
+    ],
+    "socle_dimension": 4,
+    "end_socle_image_rank": 7,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      2,
+      1,
+      5
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_50",
+    "exps": [
+      6,
+      4,
+      2
+    ],
+    "socle_dimension": 3,
+    "end_socle_image_rank": 4,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      2,
+      1
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_51",
+    "exps": [
+      5,
+      4,
+      2
+    ],
+    "socle_dimension": 3,
+    "end_socle_image_rank": 4,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      2,
+      1
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_52",
+    "exps": [
+      6,
+      5,
+      3,
+      2
+    ],
+    "socle_dimension": 4,
+    "end_socle_image_rank": 7,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      2,
+      1,
+      5
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_54",
+    "exps": [
+      5,
+      2
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_55",
+    "exps": [
+      6,
+      3
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_56",
+    "exps": [
+      5,
+      2
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_57",
+    "exps": [
+      6,
+      3,
+      1
+    ],
+    "socle_dimension": 3,
+    "end_socle_image_rank": 4,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0,
+      2
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_58",
+    "exps": [
+      5,
+      3
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_59",
+    "exps": [
+      6,
+      4,
+      1
+    ],
+    "socle_dimension": 3,
+    "end_socle_image_rank": 4,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0,
+      2
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_60",
+    "exps": [
+      6,
+      3
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_61",
+    "exps": [
+      4,
+      1
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_62",
+    "exps": [
+      6,
+      2
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_63",
+    "exps": [
+      4
+    ],
+    "socle_dimension": 1,
+    "end_socle_image_rank": 1,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_64",
+    "exps": [
+      6,
+      5,
+      2
+    ],
+    "socle_dimension": 3,
+    "end_socle_image_rank": 4,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      2,
+      1
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_65",
+    "exps": [
+      6,
+      3,
+      2
+    ],
+    "socle_dimension": 3,
+    "end_socle_image_rank": 4,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      2,
+      1
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_66",
+    "exps": [
+      5,
+      3,
+      1
+    ],
+    "socle_dimension": 3,
+    "end_socle_image_rank": 4,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      2,
+      1
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_67",
+    "exps": [
+      6,
+      5,
+      3,
+      1
+    ],
+    "socle_dimension": 4,
+    "end_socle_image_rank": 7,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      2,
+      1,
+      5
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_68",
+    "exps": [
+      6,
+      4,
+      3
+    ],
+    "socle_dimension": 3,
+    "end_socle_image_rank": 4,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      2,
+      1
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_69",
+    "exps": [
+      6,
+      4,
+      1
+    ],
+    "socle_dimension": 3,
+    "end_socle_image_rank": 4,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      2,
+      1
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_70",
+    "exps": [
+      6,
+      3,
+      1
+    ],
+    "socle_dimension": 3,
+    "end_socle_image_rank": 4,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      2,
+      1
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_71",
+    "exps": [
+      4,
+      2
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_72",
+    "exps": [
+      6,
+      4,
+      2
+    ],
+    "socle_dimension": 3,
+    "end_socle_image_rank": 4,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      2,
+      1
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_73",
+    "exps": [
+      5,
+      3
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_74",
+    "exps": [
+      6,
+      2
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_75",
+    "exps": [
+      3
+    ],
+    "socle_dimension": 1,
+    "end_socle_image_rank": 1,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_76",
+    "exps": [
+      5,
+      1
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_77",
+    "exps": [
+      6,
+      3
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_78",
+    "exps": [
+      4
+    ],
+    "socle_dimension": 1,
+    "end_socle_image_rank": 1,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_79",
+    "exps": [
+      6,
+      1
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_80",
+    "exps": [
+      3
+    ],
+    "socle_dimension": 1,
+    "end_socle_image_rank": 1,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_81",
+    "exps": [
+      4,
+      2
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_82",
+    "exps": [
+      6,
+      3
+    ],
+    "socle_dimension": 2,
+    "end_socle_image_rank": 2,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [
+      0
+    ],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_83",
+    "exps": [
+      5
+    ],
+    "socle_dimension": 1,
+    "end_socle_image_rank": 1,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_85",
+    "exps": [
+      3
+    ],
+    "socle_dimension": 1,
+    "end_socle_image_rank": 1,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_86",
+    "exps": [
+      3
+    ],
+    "socle_dimension": 1,
+    "end_socle_image_rank": 1,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "S3_6_87",
+    "exps": [
+      6
+    ],
+    "socle_dimension": 1,
+    "end_socle_image_rank": 1,
+    "upper_triangular": true,
+    "common_diagonal": true,
+    "adjacent_unit_witnesses": [],
+    "uniserial_flag_certified": true,
+    "full_upper_dimension": true,
+    "matrices": [
+      [
+        [
+          1
+        ]
+      ]
+    ]
+  }
+]

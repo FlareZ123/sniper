@@ -1,0 +1,64 @@
+{
+  "families": [
+    {
+      "complete_patterns": 288,
+      "final_survivors": 4,
+      "stage1_survivors": 214,
+      "support_index": 354,
+      "support_masks": [
+        17,
+        18,
+        36,
+        136,
+        176,
+        42,
+        88,
+        199
+      ]
+    },
+    {
+      "complete_patterns": 294,
+      "final_survivors": 1,
+      "stage1_survivors": 223,
+      "support_index": 356,
+      "support_masks": [
+        17,
+        6,
+        132,
+        40,
+        28,
+        176,
+        100,
+        203
+      ]
+    }
+  ],
+  "pre640_d2_residual_five.txt": {
+    "lines": 5,
+    "sha256": "863989f9a7d38995a3836b4bb0115758e81df727d395441c7cde9598b936b4a0"
+  },
+  "status": "complete bounded reduction; five projection survivors remain",
+  "supports354_356_d2_complete_input.txt": {
+    "lines": 582,
+    "sha256": "3f3893da5580bf0464e25e177fefd10f4cbc1f62bc9442d37a26a37c097eb209"
+  },
+  "supports354_356_d2_stage1_survivors.txt": {
+    "lines": 437,
+    "sha256": "40c71fb5d6d5eafe6a160ba20f7060593d2a14e12f5ef3c6d1e3ae3e859d3016"
+  },
+  "supports354_356_d2_stage2_input.txt": {
+    "lines": 437,
+    "sha256": "01c4d790f361ed038a987b36441462a4affe00e1c5b78abb6c5733d0147bbc3d"
+  },
+  "supports354_356_d2_stage2_results.txt": {
+    "lines": 437,
+    "sha256": "7d80e01ba5ba7fe4a1b739e14fc60ca8455a069f6323767507d5112a5a115a55"
+  },
+  "survivor_bounds": [
+    12,
+    12,
+    12,
+    11,
+    12
+  ]
+}

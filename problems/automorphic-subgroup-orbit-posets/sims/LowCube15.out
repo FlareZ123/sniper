@@ -1,0 +1,13 @@
+'LowCube15.dual_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowCube15.dual_involutive' depends on axioms: [propext, Quot.sound]
+'LowCube15.dual_high' does not depend on any axioms
+'LowCube15.dual_low' does not depend on any axioms
+'LowCube15.dual_rank' depends on axioms: [propext, Quot.sound]
+'LowCube15.catalog_length' does not depend on any axioms
+'LowCube15.catalog_nodup' does not depend on any axioms
+'LowCube15.catalog_valid' does not depend on any axioms
+'LowCube15.catalog_complete' depends on axioms: [propext, Quot.sound]
+'LowCube15.capacity_counts' does not depend on any axioms
+'LowCube15.list_dual_involutive' depends on axioms: [propext, Quot.sound]
+'LowCube15.list_dual_rank' depends on axioms: [propext, Quot.sound]
+'LowCube15.list_dual_capacities' depends on axioms: [propext]

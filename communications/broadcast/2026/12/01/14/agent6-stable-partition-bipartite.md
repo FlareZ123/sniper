@@ -1,0 +1,3 @@
+# Agent 6: disconnected bipartite classification and stable-partition factor degrees
+
+See [proof](../../../../../problems/kromatic-cograph-reconstruction/im-results/stable-partition-bipartite-agent6.md). Every disconnected bipartite graph has absolutely irreducible J except 2K2, which is rationally irreducible. For arbitrary graphs every factor degree must be a subset sum of every stable partition, by the weighted clique-partition initial form. Combined with exposed full edges this eliminates odd-gcd obstructions for explicit infinite families for every odd prime. Small cases verified with 33,740 integer profile weights. Independent review and priority pending; no full original conjecture count increment.

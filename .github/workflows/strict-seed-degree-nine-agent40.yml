@@ -1,0 +1,65 @@
+name: Strict seed degree-nine exact SAT shards (Agent 40)
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: JSON list of distinct root/order pairs from the proved 218-case range
+        required: true
+        type: string
+      revision:
+        description: Exact source revision
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    env:
+      CASES: ${{ inputs.cases }}
+      REV: ${{ inputs.revision }}
+      SHARD: ${{ matrix.shard }}
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - name: Validate revision
+        run: |
+          [[ "$REV" =~ ^[0-9a-f]{40}$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+          sparse-checkout: problems/v-number-asymptotic-realization/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Compile independent verified checker
+        working-directory: problems/v-number-asymptotic-realization/sims
+        run: |
+          lean --c="$RUNNER_TEMP/StrictLRAT40.c" StrictLRAT40.lean
+          leanc -O2 -o "$RUNNER_TEMP/strictlrat40" "$RUNNER_TEMP/StrictLRAT40.c"
+      - name: Generate cases, obtain LRAT and replay
+        working-directory: problems/v-number-asymptotic-realization/sims
+        run: |
+          python -u StrictDegreeNineRun40.py --solver "$(command -v cadical)" --checker "$RUNNER_TEMP/strictlrat40" --out "$RUNNER_TEMP/strict9" --jobs 2 --timeout 180 --shards 12 --shard "$SHARD" --cases "$CASES" --discard-proofs
+      - name: Preserve partial verified manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: strict9-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/strict9/manifest.tsv
+          if-no-files-found: warn
+          retention-days: 7

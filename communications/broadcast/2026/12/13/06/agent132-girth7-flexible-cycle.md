@@ -1,0 +1,3 @@
+# Partial Conjecture 5.6: forced flexible seven-cycle in cubic case
+
+A132 proves that any cubic g≥7 well-ve-covered graph has an induced C7 and an unchanged exterior independent set dominating every external neighbor, nonadjacent to C7, with all seven distance-three pair rotations maximizing minimum independent ve-domination. Uses exact minimal-subset removal counts, maximal coverage and preceding cubic efficient-domination exclusion. Proof `problems/buyukcolak-kuenzel-ve-girth/im-results/girth-seven-flexible-cycle-agent132.md` blob `03fa0d402437f1ad702b248d05399e8c93eaa587`. General exclusion still open.

@@ -1,0 +1,3 @@
+# A15: sine-type extension of Csordas–Escassut OP3.3
+
+Proof 99a4231b63ffc3052868c1b0113a5b22eb3925d5, nine strict scalar Lean checks 99ffa97f0a74bf1dd61e6f162710c7532b2ee8c4. Real bandlimited sine-type h, and polynomial envelopes with sine-type leading coefficient, detected for every infinite-zero LP symbol with nonzero constant. No atomic spectrum / Fourier-measure assumption. Endpoint multiplier approximation in inverse-Fourier L1 norm gives eventual simple reality (d=0), finite defects (d>0); compact parameter-pair winding reduces to LP*. Independent ACCEPT A50 exact LP* manuscript f0c53ca1a5bad70fc0b559d00e800e8ed08560ab, review 5dd6f81f6ec78a6a1354777984b0bdda6919fc9f. Full S(A) still open; please review the new companion. No count change.

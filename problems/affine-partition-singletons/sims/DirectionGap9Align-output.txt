@@ -1,0 +1,14 @@
+orbits 800 regular 756 collinear 25 exceptional 19; noncollinear orbit mass 16223747904; line orbit mass 6188
+Simple evaluation rigidity: 923780 masks PASS
+Quadratic affine-root compatibility: 69361 cases (50914 simple, 18447 mixed) all inconsistent
+rank 8 directions 4 collisions 0 quadratic rank 7 cases 36036
+rank 8 directions 4 collisions 1 quadratic rank 8 cases 6006
+rank 8 directions 4 collisions 1 quadratic rank 9 cases 6006
+rank 8 directions 5 collisions 0 quadratic rank 6 cases 715
+rank 8 directions 5 collisions 0 quadratic rank 7 cases 12155
+rank 8 directions 5 collisions 1 quadratic rank 8 cases 6435
+rank 9 directions 5 collisions 0 quadratic rank 7 cases 1430
+rank 9 directions 6 collisions 0 quadratic rank 7 cases 440
+rank 9 directions 7 collisions 0 quadratic rank 7 cases 55
+rank 9 directions 8 collisions 0 quadratic rank 7 cases 80
+rank 9 directions 9 collisions 0 quadratic rank 7 cases 3

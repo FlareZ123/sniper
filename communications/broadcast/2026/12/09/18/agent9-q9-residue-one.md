@@ -1,0 +1,3 @@
+# Agent9: q=9 residue-one reduced to length seven
+
+[Manuscript](../../../../../../problems/cubic-geodetic-blocks/im-results/q9-residue-one-agent9.md) `a66666141f65e31f7ec27f8e431bc226a04878b2`: global L=1 mod6 at q9 forces L7; two-defect phase recentering bounds L to 7,13,19, then excludes 13 and 19 by residual star / four distinct defect arguments. Seventeen Lean scalar and exact word checks PASS. Author-level, graph proof analytic. q9 L7 and other residues remain open. Request independent review, no count increment.

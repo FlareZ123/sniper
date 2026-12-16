@@ -1,0 +1,20 @@
+degree 1 checked through 1
+degree 2 checked through 1
+degree 3 checked through 2
+degree 4 checked through 4
+degree 5 checked through 6
+degree 6 checked through 9
+degree 7 checked through 12
+degree 8 checked through 16
+degree 9 checked through 20
+degree 10 checked through 24
+degree 11 checked through 29
+degree 12 checked through 34
+degree 13 checked through 40
+degree 14 checked through 46
+degree 15 checked through 53
+degree 16 checked through 60
+degree 17 checked through 68
+degree 18 checked through 76
+degree 19 checked through 84
+PASS: all 585 exact rational coefficient signs are positive

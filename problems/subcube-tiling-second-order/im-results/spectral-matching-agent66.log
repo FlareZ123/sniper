@@ -1,0 +1,22 @@
+exact Hermite/resolvent and walk-event checks: 300 on 20 regular labelled graphs
+family D max D^2 pressure-error max D^2 occupancy-error max D^2 microcanonical-error
+clique        8 2.5915433 2.4972400 1.3169305
+bipartite     8 0.7943952 0.4364591 1.2255769
+tripartite    8 0.5073941 0.9412449 0.7401780
+switched      8 1.2583637 0.9501608 0.3351817 weighted-gap-residual=29.1345030
+clique       16 1.0190910 1.6294409 2.6073249
+bipartite    16 0.6784493 0.4645646 1.2514792
+tripartite   16 0.2159685 0.2656446 1.3239449
+switched     16 0.7964010 1.2131127 0.4575444 weighted-gap-residual=27.6404578
+clique       32 0.1815495 0.2374852 1.8779304
+bipartite    32 0.5973355 0.3537665 1.6966764
+tripartite   32 0.3554961 0.1050356 1.3313539
+switched     32 0.1742861 0.2111005 0.5703165 weighted-gap-residual=6.5982219
+clique       64 0.1176344 0.0337533 1.6585620
+bipartite    64 0.5708144 0.3210163 1.7014323
+tripartite   64 0.3518273 0.1109646 1.1171791
+switched     64 0.1177226 0.0337897 0.5081424 weighted-gap-residual=0.3995371
+clique      128 0.1165740 0.0334922 1.7869402
+bipartite   128 0.5595089 0.3084167 1.5667896
+tripartite  128 0.3489262 0.1111783 1.1181002
+switched    128 0.1165979 0.0335012 0.5412854 weighted-gap-residual=0.3947914

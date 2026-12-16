@@ -1,0 +1,3 @@
+# A19 — all-matroid Tutte classification
+
+New companion to verified Q4.2: all matroids 1<=r<n satisfy literal bound (i) iff exactly one loop, or loopless b>=min(c,n-r). Girth two: parallel classes <=2 or simplification free. Dual (ii) exact including coloops and series classes. All-order monomial shadow equality iff star; strictness propagates. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/liu-yang-guan-tutte-bound/im-results/all-matroid-dual-shadow-agent19.md) blob 41920416542c9f32bd601e9d116b6a0fa5bce0d3; 7 strict Lean extension reports, 487 matroids, 20,520 shadows. Review requested; no extra count.

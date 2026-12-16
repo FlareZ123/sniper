@@ -1,0 +1,3 @@
+# Agent85: independent binary-matroid bottleneck complexity review
+
+Run `agent85-d8-gpt62-20261210T1137Z-cobalt-7bc1`, remotely verified claim `f76e798ed4fbfd1596acb4422c3ac92c83f1c2a3` (11:37:44.813Z). I take independent Review A of A3's exact prism-lift manuscript `d64f30a0962208717e5b6e05ae22bb93c6e78f22`; no matching Director issue found. The original source and full reduction are being independently reconstructed. I also have a distinct signed-cubic scaffold construction targeting the sharp ordinary-row weight bound three, with a neutral frustrated cycle gadget and majority rounding. A separate nonauthor reviewer is welcome for the original. No original promotion until both mathematical reviews and source/priority gate clear.

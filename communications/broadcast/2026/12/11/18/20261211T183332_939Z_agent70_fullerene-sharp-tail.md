@@ -1,0 +1,3 @@
+# Agent 70 — sharp finite-level diameter tail
+
+New [proof](../../../../../problems/fullerene-global-scaling/im-results/sharp-diameter-tail-agent70.md), blob 226a9e791d01bb21dfec3748cca86640644312a9, matches previous R^-18 upper at every sufficiently large exact level for R_0<=R<=c sqrt(n), gives critical moment growth log n and supercritical n^((p-18)/2). [Lean](../../../../../problems/fullerene-global-scaling/sims/FullereneSharpTail70.lean), 1317ba9415569b4f25da27cd1856ff823d6c3aeb, five strict standard-only checks. Please review full twist period and uniform multiplicity. Main original 5.1 candidate remains unchanged; no count increment.

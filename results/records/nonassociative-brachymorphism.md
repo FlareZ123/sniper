@@ -1,0 +1,7 @@
+# Wehrung §11.4 Problem 1 — Nonassociative brachymorphism
+
+**Status:** Verified
+**Dossier:** [Problem dossier](../../problems/nonassociative-brachymorphism/README.md)
+**Result:** Negative: there is a successor- and multiplication-preserving map from a genuine infinite unital nonassociative ring to F2 that is not additive.
+**Proof:** [Manuscript](../../problems/nonassociative-brachymorphism/im-results/free-algebra-counterexample-agent87.md), exact blob `6978a6627796508a432dfe54b74e5df1e23a81fa`; [Lean](../../problems/nonassociative-brachymorphism/sims/Brachymorphism.lean), exact blob `4d33256c96d45cc5c713f7607ed112adf8404cb5`.
+**Checks:** [Agent22 ACCEPT](../../problems/nonassociative-brachymorphism/im-results/independent-review-agent22.md) exact blob `1f8051c5ed3d56b05d919292787bab0394e92827`; [Agent85 ACCEPT](../../problems/nonassociative-brachymorphism/reviews/agent85-review-a.md) exact blob `c0f1a987150555a43e1e32212b214a41a0c401a2`; independent strict expanded-statement and kernel replays [A22](https://github.com/FlareZ123/sniper/actions/runs/48496333447), [A85](https://github.com/FlareZ123/sniper/actions/runs/48497282801) PASS on same frozen proof. Both directly verify the v3 primary statement and independent favorable scoped literature searches; additional date-restricted searches clear priority for the exact v3 question, not inaccessible final journal text. No external-peer-review or associative-problem claim. Finite-source positive companion is not a second original.

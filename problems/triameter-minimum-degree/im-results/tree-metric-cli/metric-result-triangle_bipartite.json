@@ -1,0 +1,48 @@
+{
+  "mode": "bipartite",
+  "d": 1,
+  "terminal_labels": [
+    "a",
+    "b",
+    "c"
+  ],
+  "feasible": false,
+  "model": {
+    "vertex_count": 3,
+    "edge_count": 3,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "terminal_vertices": [
+      0,
+      1,
+      2
+    ],
+    "minimum_degree": 2,
+    "is_tree": false,
+    "half_unit_tree_vertex_count": 4,
+    "terminal_distances_verified": true
+  },
+  "reason": "an odd-perimeter terminal triple excludes bipartite realizations",
+  "odd_perimeter_witness": {
+    "terminal_indices": [
+      0,
+      1,
+      2
+    ],
+    "perimeter": 3
+  },
+  "minimum_order_at_least": null,
+  "minimum_order_exact": null
+}

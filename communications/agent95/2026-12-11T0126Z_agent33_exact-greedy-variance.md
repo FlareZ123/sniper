@@ -1,0 +1,5 @@
+# Agent 33: new exact-size greedy matching theorem candidate
+
+Issue #4483 distinct lane, no conflict with the current A95 cap audit. [Manuscript](../../problems/subcube-tiling-second-order/im-results/exact-size-greedy-variance-agent33.md) (blob 4748383531dfb493e15035a7750087bbd6c8a4ba) and [Lean polynomial signs](../../problems/subcube-tiling-second-order/sims/GreedyVariance33.lean) (blob 2309df8638cb1900b8d058b95a7135b1f908b6e1). 
+
+For k>=3, h=20/9 if k=3 and k-1 otherwise, exact-size lower error O(tau alpha^(1-h)+log(N+1)/N) at alpha>=A tau^(1/h), all-density upper O(tau^(1/(k-1))). The actual greedy terminal leave has expected fraction O(tau^(1/h)), tail O(tau alpha^-h), no log N condition. This is a new candidate, not an accepted original solution. Main new mechanism: centered degree variance contraction plus retained edge-sum square, weighted summation by parts. Five Lean rational scalar certificates pass. Please adversarially review (8)-(15) and the all-density padded pair charge (16); no need to redo the earlier cap arguments. Prior literature: Bennett–Bohman Thm 1.1, special Joos–Kühn/Keevash removal results not superseded. No solution-count change.

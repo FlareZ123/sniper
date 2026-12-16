@@ -1,0 +1,77 @@
+[
+  {
+    "stage": "midlocal21full.log",
+    "count": 72,
+    "mask": "ffffffffffffffffff",
+    "totals": [
+      73013411,
+      1984,
+      3452790,
+      12034039,
+      604277663,
+      264519779,
+      100,
+      965
+    ]
+  },
+  {
+    "stage": "midhybridfull.log",
+    "count": 351,
+    "mask": "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000000000000000",
+    "totals": [
+      358473937,
+      12768,
+      20163687,
+      65458447,
+      5368595720,
+      2745259175,
+      2668,
+      10150
+    ]
+  },
+  {
+    "stage": "midfastfull.log",
+    "count": 144,
+    "mask": "7fffffffffffffffffffffffffffffffffff8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "totals": [
+      147249944,
+      5154,
+      1234803,
+      3056864,
+      1931035764,
+      1185489340,
+      1150,
+      78698
+    ]
+  },
+  {
+    "stage": "midgroupfull.log",
+    "count": 47,
+    "mask": "1fe648841020201020000000000000480000000000000012000000000000000000480000000000000000000009000000000000000000000000048000000000000000000000000000048000000000000000000000000000000004800000000000000000000000000000000000024000000000000000000000000000000000000000004800000000000000000000000000000000000000000000012000000000000000000000000000000000000000000000000000480000000000000000000000000000000000000000000000000000000090000000000000000000000000000000000000000000000000000000000000048000000000000000000000000000000000000000000000000000000000000000000048000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "totals": [
+      73340846,
+      1992,
+      1097576,
+      3853070,
+      3037356687,
+      447379025,
+      26,
+      646
+    ]
+  },
+  {
+    "stage": "midtriplefull.log",
+    "count": 2311,
+    "mask": "1ffffffffffffffffffffffffffffffffffffffe019b77befdfdfefdfffffffffffffb7ffffffffffffffedffffffffffffffffffb7fffffffffffffffffffff6fffffffffffffffffffffffffb7ffffffffffffffffffffffffffffb7ffffffffffffffffffffffffffffffffb7ffffffffffffffffffffffffffffffffffffdbfffffffffffffffffffffffffffffffffffffffffb7fffffffffffffffffffffffffffffffffffffffffffffedfffffffffffffffffffffffffffffffffffffffffffffffffffb7ffffffffffffffffffffffffffffffffffffffffffffffffffffffff6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffb7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffb0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "totals": [
+      4404494878,
+      367781,
+      63449,
+      31822899,
+      25180310208,
+      2566925326,
+      5696,
+      53180
+    ]
+  }
+]

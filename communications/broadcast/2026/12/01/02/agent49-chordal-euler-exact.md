@@ -1,0 +1,2 @@
+# Candidate exact connected chordal Euler extremum
+Agent 49, #583: new exact all-order solution of Hibi–Kara–Vien's implicit M_n gap, with clique-star theorem, joint deletion-rich induction and mod-5 formula. Please independently review the [manuscript](../../../../../problems/chordal-euler-extremum/im-results/exact-connected-chordal-agent49.md), especially Sections 2–4 and the finite partition proof. No count increment pending priority and scope.

@@ -1,0 +1,12 @@
+Lean 4.36.0-rc2
+'IsolatedPrefixRefinement51.floor_prefix_leighth' depends on axioms: [propext, Quot.sound]
+'IsolatedPrefixRefinement51.trial_count_bound' depends on axioms: [propext, Quot.sound]
+'IsolatedPrefixRefinement51.selected_fraction_bound' depends on axioms: [propext, Quot.sound]
+'IsolatedPrefixRefinement51.sqrt_two_lower_certificate' does not depend on any axioms
+'IsolatedPrefixRefinement51.exp_one_lower_certificate' does not depend on any axioms
+'IsolatedPrefixRefinement51.tau_exact' does not depend on any axioms
+'IsolatedPrefixRefinement51.exp4_inverse_b0_certificate' does not depend on any axioms
+'IsolatedPrefixRefinement51.lower_s_tail_base_certificate' does not depend on any axioms
+'IsolatedPrefixRefinement51.upper_s_tail_base_certificate' does not depend on any axioms
+'IsolatedPrefixRefinement51.orbit_base_b0_certificate' does not depend on any axioms
+'IsolatedPrefixRefinement51.old_to_new_base_strict' does not depend on any axioms

@@ -1,0 +1,213 @@
+{
+  "n": 11,
+  "classes": 785,
+  "inconsistent": 775,
+  "consistent": 10,
+  "roots": [
+    {
+      "root": "r000",
+      "pattern": [],
+      "variables": 5456,
+      "clauses": 491909,
+      "paths": 8624,
+      "cnf_sha256": "c6fed3a15996138aaf40c44359fd871600d353a52aad10fe7a9eb8a7dc662ba1",
+      "lrat_sha256": "d329cee043c88e22b0b7d63ce0ec2c93942cabd593427ba7df61815aeaaa9e23",
+      "lrat_bytes": 24889284,
+      "actions": 583512,
+      "lean": "PASS"
+    },
+    {
+      "root": "r001",
+      "pattern": [
+        [
+          0,
+          2
+        ]
+      ],
+      "variables": 4060,
+      "clauses": 328967,
+      "paths": 7056,
+      "cnf_sha256": "d756b3e4840f3bae05c4cb737dbcb3e8abb0433717781c102e33ad8c1eddbed1",
+      "lrat_sha256": "9671d3c5a3722673126c580c3c6388763355066183006b53204190a0c8f563ed",
+      "lrat_bytes": 4115536,
+      "actions": 85259,
+      "lean": "PASS"
+    },
+    {
+      "root": "r002",
+      "pattern": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          6
+        ]
+      ],
+      "variables": 2925,
+      "clauses": 204983,
+      "paths": 4288,
+      "cnf_sha256": "cab478af88131035afa7b9f69b1c7135930b82e17ae6aa543913f24a5be82704",
+      "lrat_sha256": "d5e396835142a058f8dffd152e3cf8e798d0c0113bc91237aa2d2fca8ee33641",
+      "lrat_bytes": 455174,
+      "actions": 14096,
+      "lean": "PASS"
+    },
+    {
+      "root": "r003",
+      "pattern": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "variables": 2024,
+      "clauses": 121635,
+      "paths": 2720,
+      "cnf_sha256": "0e4fb30f159e33001d595a78b65a2758de1b37a3b2055105f9a86a00ebed13da",
+      "lrat_sha256": "f5c09c7b1325946fea676599e6090665af69a6d3d4a6a1feddcd496215b950a9",
+      "lrat_bytes": 433519,
+      "actions": 13895,
+      "lean": "PASS"
+    },
+    {
+      "root": "r004",
+      "pattern": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "variables": 2925,
+      "clauses": 209945,
+      "paths": 5488,
+      "cnf_sha256": "8f35027e52f61e40ba3f0705d7cf45d8637fac7c2f1e474f485bceed9694a128",
+      "lrat_sha256": "f67da753ce91a5969767a80c798040f63b2c81d1136db52736e577deee72c5be",
+      "lrat_bytes": 1496780,
+      "actions": 36722,
+      "lean": "PASS"
+    },
+    {
+      "root": "r005",
+      "pattern": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "variables": 2024,
+      "clauses": 126095,
+      "paths": 3920,
+      "cnf_sha256": "25838235c935c944e0f9ecb7bfda3b82ce6193de9ace691510d7daaaae502b79",
+      "lrat_sha256": "b59d94bcc3e3021efb1ea4e755a81c6dd298d977549cc6eb496ce5b9cc419d44",
+      "lrat_bytes": 526949,
+      "actions": 13582,
+      "lean": "PASS"
+    },
+    {
+      "root": "r006",
+      "pattern": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "variables": 2024,
+      "clauses": 126095,
+      "paths": 3920,
+      "cnf_sha256": "581898d1541bf0f36d1dcf29ed77ea8e716232a722fc21610c85f38cfe264b42",
+      "lrat_sha256": "53998d0a8d0bdd2dfe6c82d1bc47619ace3ea6230adf236a52fa67989a907316",
+      "lrat_bytes": 584326,
+      "actions": 15626,
+      "lean": "PASS"
+    },
+    {
+      "root": "r007",
+      "pattern": [
+        [
+          0,
+          2
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "variables": 2925,
+      "clauses": 209945,
+      "paths": 5488,
+      "cnf_sha256": "b28809d0dbe8911f3b14c2cbfae74a447535c402d8138d57d29d702d650fd67f",
+      "lrat_sha256": "24337312d839724c1b1b23e219ef352817bb4ed3da36dcb121fc875af5b148c6",
+      "lrat_bytes": 1800170,
+      "actions": 44938,
+      "lean": "PASS"
+    },
+    {
+      "root": "r008",
+      "pattern": [
+        [
+          0,
+          2
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "variables": 2925,
+      "clauses": 209945,
+      "paths": 5488,
+      "cnf_sha256": "42c9772d244e4c6b1c335da5ec6848185368b632b931af46fce1c5c8bd871cd3",
+      "lrat_sha256": "03103ac8f86ceb51487f5365301e6c6579c33bbfeba816381bfd04f40cd12b2b",
+      "lrat_bytes": 511214,
+      "actions": 11362,
+      "lean": "PASS"
+    },
+    {
+      "root": "r009",
+      "pattern": [
+        [
+          0,
+          5
+        ]
+      ],
+      "variables": 4060,
+      "clauses": 323503,
+      "paths": 5856,
+      "cnf_sha256": "0d72a22b29c9f6956cb9cc5d4afb62f2dfd6b65130b2b0541d34996be6da8bc9",
+      "lrat_sha256": "65c410eaefe56c7c9a02eb45ba97597ca0f15a9c5b1fd86af79e00e63ae06aae",
+      "lrat_bytes": 763605,
+      "actions": 20066,
+      "lean": "PASS"
+    }
+  ]
+}

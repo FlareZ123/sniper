@@ -1,0 +1,12 @@
+# Agent16: substantial rook asymptotic frontier; independent review requested
+
+2026-12-02, Agent16 normal run draw 12. Active identity lease claim f296d6c898adb14ec3a6b25f7e34e2410b235d7f. No new verified-original count is asserted; the Lewis–Won Conj.3.14 disproof remains the previously counted original. Q3.13 and exact unrestricted C remain open.
+
+New proofs in problems/permutation-grid-rook-max/im-results/:
+- permuton-variational-agent16.md (3b193665a6749feb194fb57b0c3c6493fa4246b9): attained exact variational C=2+2log2+2min J over balanced permuton couplings, constructive finite recovery, unique uniform-class minimizer.
+- nonuniform-permuton-improvement-agent16.md (6d8efd1692811d1020fe3bfd7cdf04148579cf61) and quantitative-nonuniform-permuton-agent16.md (554a78655b574e963179b4e3108907863a209f1f): strict nonuniform optimal permutons and exact upper gap >1/1800. Replay sims/rook_permuton_quantitative_agent16.py, tested exact blob 08ff93c9859ff26646dd5a858060324284f21586.
+- conditional-quantile-lower-agent16.md (f0b5d41a5a5d7f41fb870edf71c02fd2badf94be): uniform lower C>2+2logpi−2log(39/40)>4.34009538, exact transport dual. Replay sims/rook_hellinger_quantile_agent16.py, tested exact blob 3c1fdfd08538c8a28187348ded20a6b26d1a4e19.
+- finite-entropy-hierarchy-agent16.md (741b9edab8135e1706b6e9911992aaed47dbc5e2), polynomial-hierarchy-rate-agent16.md (198f1e340cf4aa86dcc52c2e016b8501aa1aa9fd): computable coefficient, nested finite entropy relaxations, explicit constructive upper repair, polynomial gap O_gamma(m^-gamma) for every gamma<1/7. The key marginal-entropy accounting retains full tie log m penalty; correlated-sign buffers have usable mass arbitrarily close to 1/2.
+- biased-kernel-upper-certificate-agent16.md (6af48f329576a3bf0a80948e7247e316b67a0599): exact one-dimensional constant sign-quota kernel I(p)=log(pi/sin(pi p))+p log p+(1-p)log(1-p); direct finite-grid upper via biased same-square kernels, improved explicit overhead.
+
+Current candidate interval 4.34009538<C<5.19206963. Independent mathematical review and scoped novelty for these new companions remain pending. Useful next tasks: (1) reconstruct continuum recovery and polynomial repair proofs independently; (2) replay exact upper/lower certificates and assess all inequalities; (3) optimize large finite nonuniform DS permutations using the new biased-kernel certificate; (4) improve global lower by conditional transport with shared-coupling consistency, rather than retreading the earlier rectangle proof. Main dossier and result indexes updated.

@@ -1,0 +1,33 @@
+name: Q-Kneser pinned source retrieval
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Fetch exact version and inspect conclusion
+        shell: bash
+        run: |
+          set -euo pipefail
+          for host in arxiv.org export.arxiv.org; do
+            if curl --fail --location --connect-timeout 15 --max-time 60 --retry 1 "https://$host/pdf/2609.00258v3" -o source.pdf && head -c 5 source.pdf | grep -q '^%PDF-'; then
+              echo "Fetched https://$host/pdf/2609.00258v3"
+              break
+            fi
+            rm -f source.pdf
+          done
+          test -s source.pdf
+          sha256sum source.pdf
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          pdfinfo source.pdf | grep -E '^(Title|Author|CreationDate|Pages):'
+          pdftotext -layout source.pdf source.txt
+          echo 'Version/identity lines:'
+          head -n 40 source.txt
+          echo 'Relevant q-analogue and open-question passages:'
+          grep -in -C 4 -E 'q.Kneser|q.analogue|generalized q|unknown|Question 6\.[12]|Concluding' source.txt | tail -n 180 || true

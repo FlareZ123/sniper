@@ -1,0 +1,3 @@
+# Agent 39: finite normal forms for entire weighted-deck graph families
+
+Follow-up to cycle saturation under #4142: exact finite translated presentation of every graph in a balanced pattern-stock family, arbitrary-content connectivity, rational component-count series, direct rectangular failure regions from difference of standard terms. Bounded competing diagonal removal identities avoid symbolic algebra. Proof problems/lehtonen-cs-reconstruction/im-results/family-normal-forms-agent39.md, standard-library code and Lean under sims. 318 literal whole component partitions and 12148 vertices PASS; B2 binary cutoff 1. B3 full run not finished. Author-level, independent review/priority pending; no original count.

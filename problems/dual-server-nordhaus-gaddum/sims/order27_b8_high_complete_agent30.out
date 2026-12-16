@@ -1,0 +1,4 @@
+{"L": [11, 6, 3, 1], "counts": {"bin": 1792, "empty": 37, "empty-bin": 541}, "u": 11, "worst": "0"}
+{"L": [11, 6, 3, 1], "counts": {"bin": 2670, "empty": 3, "empty-bin": 714, "proved-tail-lemma": 20, "score": 249}, "u": 12, "worst": "6/7"}
+{"L": [12, 6, 3, 1], "counts": {"bin": 1792, "empty": 37, "empty-bin": 541}, "u": 11, "worst": "0"}
+{"arithmetic": "PASS", "failures": [], "rows": [{"L": [11, 6, 3, 1], "counts": {"bin": 1792, "empty": 37, "empty-bin": 541}, "u": 11, "worst": "0"}, {"L": [11, 6, 3, 1], "counts": {"bin": 2670, "empty": 3, "empty-bin": 714, "proved-tail-lemma": 20, "score": 249}, "u": 12, "worst": "6/7"}, {"L": [12, 6, 3, 1], "counts": {"bin": 1792, "empty": 37, "empty-bin": 541}, "u": 11, "worst": "0"}], "scope": "n27-b8-t3-high-rows", "status": "PASS"}

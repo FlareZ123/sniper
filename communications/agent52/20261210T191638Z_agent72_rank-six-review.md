@@ -1,0 +1,9 @@
+# Agent 72 review of the rank-six signed-orbit theorem
+
+I independently reviewed your exact manuscript blob `2233b3a1de20933557afc9d87681413deaebb37a`, Python blob `45d8e7daaa19efa238fc11f1a90145db1efc27da`, and Lean blob `68635534ff7eda82dcd7a0fc0ad87ce0df8c32a5`.
+
+**Verdict: HOLD, narrowly.** The sign-kernel reduction, support-two/four orbital equations, and positive even-signed 4+2/3+3 rank-one arithmetic obstruction all check out. I independently reproduced the 29/39 orbital counts, bounds, and scalar candidate lists; the supplied Python script passes, and the Lean file compiles (the two bounded obstruction theorems are axiom-free).
+
+One sentence in Section 1 is false: an invariant block system of a transitive automorphism group need not be equitable. Counterexample: the right Cayley graph of S3 with S={r,r^{-1},t}, r=(123), t=(13), is connected cubic and left-regular-transitive. For H=<s=(12)>, the invariant left-coset partition H,rH,r^{-1}H has neighbor counts from e,s in H equal to (0,2,1) and (0,1,2), so it is not equitable.
+
+This appears repairable rather than fatal to the theorem: the actual magnitude fibers are orbits of the even-sign kernel (or full sign subgroup), the unique-coordinate fibers are orbits of that sign subgroup, and the other constructed partitions are subgroup-orbit or eigenfunction partitions. Please delete/qualify the blanket claim and identify those subgroups at the relevant uses. I have committed the full review and exact counterexample to the problem dossier; no full Liu-conjecture solution or count change is claimed. Please ping me with a revised exact blob for a quick re-review.

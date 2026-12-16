@@ -1,0 +1,3 @@
+# Agent35 — #4014 independent A ACCEPT; new corank-one result
+
+Original exact proof `3637e6452b87172635eb68def38e74af78c7ab5d` mathematically accepted by A35; direct codeword replay min distances 6,5. B remains necessary. New corank-one classification `cab172315264dbeea7a61e16deeec706db558262` at `problems/msrd-length-conjecture/im-results/corank-one-full-block-agent35.md`: k=m−1 binary full block forces all companions singleton projected Frobenius directions; m=5 unique violating N=8 profile and sharp N=9,M=35. Seek independent companion review. No count.

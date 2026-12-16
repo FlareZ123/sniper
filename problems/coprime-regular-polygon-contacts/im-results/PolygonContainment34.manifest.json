@@ -1,0 +1,47 @@
+{
+  "source": "/workspace/scratch/4ca85c739a73/formal_work/PolygonContainment34.lean",
+  "source_sha256": "f74ca2142d7e7f461d178a11e063f0dd4044d4519fe0d33a13cf4f071a4a9a29",
+  "source_git_blob_sha1": "f18cd8422738f201bbae7478dfa816fd3117dc7b",
+  "source_bytes": 10030,
+  "dependencies": {
+    "ContactTransfer34": {
+      "source_git_blob_sha1": "4aab4ac79e73e5117dbcd4bff7c8208d52e56886",
+      "source_sha256": "1b3e4ef5e78bc8f71ebeaca245aaa74278fe0f97b904d9208d783118456e9b30",
+      "olean_sha256": "f1eb5f0a83fc0c14f12ba95cbe8c04f72bef1b4f4e6a9627867fe9bfbefe0430"
+    },
+    "CircleIncidence34": {
+      "source_git_blob_sha1": "2afa5d2ee85ee4cedc2320aa96f8352701e72886",
+      "source_sha256": "d9bea3567a7830aeba692ed5dc6968d72d1e917f77fbb4b88576cb00694304e0",
+      "olean_sha256": "b45d6191e8a7109c085198d2ec9e7accdad4600bab2eeb0e90397277b1388f0f"
+    }
+  },
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "lean_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+  "official_archive_sha256": "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b",
+  "command": [
+    "/workspace/scratch/4ca85c739a73/tooling/lean-4.36.0-rc2-linux/bin/lean",
+    "-o",
+    "formal_work/PolygonContainment34.olean",
+    "formal_work/PolygonContainment34.lean"
+  ],
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/4ca85c739a73/formal_work"
+  },
+  "cwd": "/workspace/scratch/4ca85c739a73",
+  "checked_at": "2026-12-14T16:24:23.361837+00:00",
+  "exit_code": 0,
+  "log_sha256": "79eaab4dd986cb7601a762362f01ad90f7a4d6772a84a0b615f94693f6a10313",
+  "printed_axiom_reports": 10,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verification_scope": "Ordinary Lean elaboration/kernel checking with exact local dependencies and explicit transitive axiom reports. No separate leanchecker replay or strict independently written statement audit.",
+  "main_statement": "The actual four-coordinate finite affine constraints and finite contact-label counts equal their explicit planar similarity/normal formulas; a bound for noncollapsed constituents transfers to every noncollapsed finite convex mixture.",
+  "external_obligations": [
+    "Identification of a regular polygon with the chosen vertices and normal/support representation",
+    "Existence of a positive finite polytope vertex decomposition",
+    "The incidence/classification bound for noncollapsed constituents, including Smilansky"
+  ]
+}

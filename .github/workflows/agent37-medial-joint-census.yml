@@ -1,0 +1,47 @@
+name: Agent37 order-17 joint heavy-profile census
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/wiesner-medial-magma-matching/sims/medial_joint37.cpp
+          sparse-checkout-cone-mode: false
+      - name: Compile pinned exact search
+        run: |
+          src=problems/wiesner-medial-magma-matching/sims/medial_joint37.cpp
+          test "$(git hash-object "$src")" = 46c5e82017a4b38ff72a1f440746476e07e7980b
+          g++ -O3 -march=native -std=c++17 "$src" -o joint37
+      - name: Bounded census shard
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -o pipefail
+          mkdir result
+          lo=$((600 + 2950 * SHARD / 32))
+          hi=$((600 + 2950 * (SHARD + 1) / 32))
+          printf 'range=%s:%s\nsource=46c5e82017a4b38ff72a1f440746476e07e7980b\nlimit=50000\n' "$lo" "$hi" > result/meta.txt
+          set +e
+          timeout 540 ./joint37 "$lo" "$hi" 50000 > result/residual.txt 2> result/search.log
+          status=$?
+          set -e
+          echo "exit=$status" >> result/meta.txt
+          cat result/meta.txt
+          tail -10 result/search.log
+          cat result/residual.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: joint37-${{ matrix.shard }}
+          path: result
+          retention-days: 30

@@ -1,0 +1,11 @@
+q=2, n=9, a=3, b=3, primitive_poly=529, slopes=403, multiplicities={1: 385, 7: 18}, cores={3: (64, 64), 9: (1, 1)}
+q=2, n=12, a=3, b=4, primitive_poly=4179, slopes=3209, multiplicities={1: 3072, 7: 129, 15: 8}, cores={2: (1, 1), 3: (512, 512), 4: (1, 1), 6: (1, 1), 12: (1, 1)}
+q=2, n=12, a=4, b=3, primitive_poly=4179, slopes=3615, multiplicities={1: 3583, 15: 30, 31: 2}, cores={2: (256, 256), 3: (1, 1), 4: (256, 256), 6: (1, 1), 12: (1, 1)}
+q=2, n=15, a=3, b=5, primitive_poly=32771, slopes=25647, multiplicities={1: 24547, 7: 1035, 15: 65}, cores={3: (4096, 4096), 5: (1, 1), 15: (1, 1)}
+q=2, n=15, a=5, b=3, primitive_poly=32771, slopes=30787, multiplicities={1: 30721, 31: 66}, cores={3: (1, 1), 5: (1024, 1024), 15: (1, 1)}
+q=2, n=16, a=4, b=4, primitive_poly=65581, slopes=57873, multiplicities={1: 57344, 15: 513, 31: 16}, cores={2: (4096, 4096), 4: (4096, 4096), 8: (1, 1), 16: (1, 1)}
+q=2, n=18, a=3, b=6, primitive_poly=262183, slopes=205249, multiplicities={1: 196464, 7: 8262, 15: 523}, cores={2: (4, 4), 3: (32768, 32768), 6: (1, 1), 9: (1, 1), 18: (1, 1)}
+q=2, n=18, a=6, b=3, primitive_poly=262183, slopes=254079, multiplicities={1: 253951, 63: 126, 127: 2}, cores={2: (4096, 4096), 3: (4096, 4096), 6: (4096, 4096), 9: (1, 1), 18: (1, 1)}
+q=3, n=9, a=3, b=3, primitive_poly=19747, slopes=9181, multiplicities={2: 9126, 26: 55}, cores={3: (729, 729), 9: (1, 1)}
+q=4, n=9, a=3, b=3, primitive_poly=262183, slopes=84693, multiplicities={3: 84565, 63: 126, 255: 2}, cores={3: (4096, 4096), 9: (1, 1)}
+PASS: independent exact field, slope-multiplicity, and intrinsic-core diagnostics.

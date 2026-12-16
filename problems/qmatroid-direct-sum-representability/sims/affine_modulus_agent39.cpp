@@ -1,0 +1,31 @@
+#include <bits/stdc++.h>
+using namespace std;using U=uint64_t;
+int n,m;mt19937_64 rng(39);uint64_t nodes=0,budget=1000000,leaves=0,irtests=0;bool cutoff=false;U answer=0;
+int deg(U x){return x?63-__builtin_clzll(x):-1;}
+U rem(U a,U b){int d=deg(b);while(a&&deg(a)>=d)a^=b<<(deg(a)-d);return a;}
+U gcd(U a,U b){while(b){U c=rem(a,b);a=b;b=c;}return a;}
+U modmul(U a,U b,U p){U c=0,top=1ull<<m;while(b){if(b&1)c^=a;b>>=1;a<<=1;if(a&top)a^=p;}return c;}
+bool irred(U f){U x=2;for(int j=1;j<=m/2;j++){x=modmul(x,x,f);if(gcd(x^2,f)!=1)return false;}return true;}
+bool smallirred(U f){int d=deg(f);for(U g=2;g<(1ull<<(d/2+1));g++)if(!rem(f,g))return false;return true;}
+struct Sys{array<U,64> row{};U mask=0;int r=0;U reduce(U x)const{while(x&mask){int j=deg(x&mask);x^=row[j];}return x;}
+ bool add(U x){x=reduce(x);if(x<=1)return x==0;int j=deg(x);row[j]=x;mask|=1ull<<j;r++;return true;}
+ U sol(U free)const{U x=free&~mask&((1ull<<m)-2);for(int j=1;j<m;j++)if(row[j]&&(__builtin_parityll(row[j]&x)^(row[j]&1)))x|=1ull<<j;return x;}};
+struct Clause{array<U,8> a{};int r=0;bool operator<(const Clause&o)const{return a<o.a;}bool operator==(const Clause&o)const{return a==o.a;}};
+// Canonical RREF over variables. Return -1 for a tautology, 0 for an empty clause.
+int canonical(Clause& c,const Sys& s){array<U,8>piv{};int r=0;for(int i=0;i<c.r;i++){U x=s.reduce(c.a[i]);for(int j=0;j<r;j++)if((x>>deg(piv[j]))&1)x^=piv[j];if(x==1)return -1;if(!x)continue;int d=deg(x);for(int j=0;j<r;j++)if((piv[j]>>d)&1)piv[j]^=x;piv[r++]=x;sort(piv.begin(),piv.begin()+r,greater<U>());}c.a=piv;c.r=r;return r;}
+U fix(U x){U y=x&((1ull<<m)-1);return y^((x>>m)&1);}
+// all clauses satisfied on this affine subspace, choose irreducible p by exact small enumeration or samples.
+bool finish(const Sys&s){leaves++;int f=m-1-s.r;vector<int>free;for(int j=1;j<m;j++)if(!(s.mask>>j&1))free.push_back(j);assert((int)free.size()==f);U count=f<13?(1ull<<f):8192;U x=0;for(U i=0;i<count;i++){if(f<13){if(i)x^=1ull<<free[__builtin_ctzll(i)];}else x=rng();U p=s.sol(x)|(1ull<<m)|1;irtests++;if(irred(p)){answer=p;return true;}}if(f>=13)cutoff=true;return false;}
+// Eliminate unit equations, then branch on the most frequently shared nonzero row-space form.
+bool dpll(vector<Clause> C,Sys s){if(++nodes>budget){cutoff=true;return false;}for(;;){bool unit=false;vector<Clause>D;D.reserve(C.size());for(auto c:C){int r=canonical(c,s);if(r<0)continue;if(!r)return false;if(r==1){if(!s.add(c.a[0]^1))return false;unit=true;}else D.push_back(c);}C.swap(D);if(C.empty())return finish(s);if(!unit)break;}
+ sort(C.begin(),C.end());C.erase(unique(C.begin(),C.end()),C.end());int minr=8;for(auto&c:C)minr=min(minr,c.r);unordered_map<U,int> score;score.reserve(C.size()*4);U best=0;int high=-1;for(auto &c:C){if(c.r>minr+1||c.r>4)continue;U a[16]{};int weight=1<<(4-c.r);for(int j=1;j<(1<<c.r);j++){a[j]=a[j&(j-1)]^c.a[__builtin_ctz(j)];int w=(score[a[j]]+=weight);if(w>high){high=w;best=a[j];}}}if(!best)best=C[0].a[0];
+ Sys t=s;assert(t.add(best^1));if(dpll(C,t))return true;if(nodes>budget)return false;assert(s.add(best));return dpll(C,s);}
+vector<U> span2(const vector<U>&B){vector<U>S{0};for(U b:B){int sz=S.size();for(int i=0;i<sz;i++)S.push_back(b^S[i]);}sort(S.begin(),S.end());return S;}
+bool poly_good(const vector<U>&S){for(U b:S)if(b)for(U c:S)if(c>b&&c<(b^c))if(max(deg(b),deg(c))-deg(gcd(b,c))<n)return false;return true;}
+vector<U> nullforms(U b,U c,int d){U piv[64]{};int r=0;for(U a:{b,c})for(int i=0;i<n;i++){U x=a<<i;while(x){int j=deg(x);if(piv[j])x^=piv[j];else{piv[j]=x;r++;break;}}}assert(r==2*n);vector<U>ns;for(int j=0;j<d;j++)if(!piv[j]){U y=1ull<<j;for(int i=0;i<d;i++)if(piv[i]&&__builtin_parityll(piv[i]&y))y|=1ull<<i;ns.push_back(y);}return ns;}
+bool build(const vector<U>&S,vector<Clause>&C,int small){for(U b:S)if(b)for(U c:S)if(c>b&&c<(b^c)){int d=n+max(deg(b),deg(c));if(d<=m)continue;auto ns=nullforms(b,c,d);assert(ns.size()==size_t(d-2*n));for(int h=1;h<(1<<(d-m));h++){Clause cl;cl.r=ns.size();for(int j=0;j<cl.r;j++){U mask=0;for(int k=0;(h>>k);k++)if(h>>k&1)mask^=ns[j]>>k;cl.a[j]=fix(mask);}int r=canonical(cl,Sys{});if(r<0)continue;if(!r)return false;C.push_back(cl);}}
+ for(int d=1;d<=small;d++)for(U f=(1ull<<d)|1;f<(1ull<<(d+1));f+=2)if(smallirred(f)){Clause cl;cl.r=d;U x=1;for(int j=0;j<=m;j++){for(int k=0;k<d;k++)if(x>>k&1)cl.a[k]^=1ull<<j;x=rem(x<<1,f);}for(int k=0;k<d;k++)cl.a[k]=fix(cl.a[k]);int r=canonical(cl,Sys{});if(r<0)continue;if(!r)return false;C.push_back(cl);}sort(C.begin(),C.end());C.erase(unique(C.begin(),C.end()),C.end());return true;}
+bool check(U p,const vector<U>&S){for(U b:S)if(b)for(U c:S)if(c>b&&c<(b^c)){U piv[64]{};int r=0;for(U a:{b,c})for(int i=0;i<n;i++){U x=rem(a<<i,p);while(x){int j=deg(x);if(piv[j])x^=piv[j];else{piv[j]=x;r++;break;}}}if(r!=2*n)return false;}return true;}
+int main(int argc,char**argv){n=atoi(argv[1]);m=2*n+1;int count=atoi(argv[2]);if(argc>3)rng.seed(stoull(argv[3]));if(argc>4)budget=stoull(argv[4]);int mode=argc>5?atoi(argv[5]):0,small=argc>6?atoi(argv[6]):5;vector<U>B;uint64_t trials=0,passes=0,solved=0,cut=0,totalnodes=0;U mask=(1ull<<n)-1;for(int i=0;i<count;i++){do{trials++;if(mode==1){U f=(rng()&mask)|(1ull<<n);B={1,f,(f<<1)^(rng()&63),(f<<2)^(rng()&63),(f<<3)^(rng()&63)};}else if(mode==2){B={1};for(int j=0;j<4;j++)B.push_back((1ull<<(n+j))^(rng()&mask));}else if(mode==3){U low=1+(rng()%mask);B={low};for(int j=0;j<4;j++)B.push_back((1ull<<(n+j))^(rng()&mask));}else{U f=(rng()&mask)|(1ull<<n);B={1,f,(f<<1)^52,(f<<2)^22,(f<<3)^56};}}while(!poly_good(span2(B)));passes++;
+ auto S=span2(B);vector<Clause>C;if(!build(S,C,small)){if(i<5)cerr<<"empty clause\n";continue;}nodes=leaves=irtests=0;cutoff=false;bool ok=dpll(C,Sys{});totalnodes+=nodes;cut+=cutoff;if(!cutoff)solved++;if(ok){assert(irred(answer)&&check(answer,S));cout<<"FOUND n="<<n<<" p="<<hex<<answer<<dec<<" B=";for(U b:B)cout<<b<<",";cout<<" sample="<<i<<" trials="<<trials<<" nodes="<<nodes<<" irtests="<<irtests<<endl;return 0;}if(i<5||i%100==99)cerr<<"n="<<n<<" i="<<i<<" trials="<<trials<<" C="<<C.size()<<" nodes="<<nodes<<" cut="<<cutoff<<" leaves="<<leaves<<" irtests="<<irtests<<endl;
+ }cout<<"NO n="<<n<<" pass="<<passes<<" trials="<<trials<<" exact="<<solved<<" cut="<<cut<<" nodes="<<totalnodes<<endl;}

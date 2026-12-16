@@ -1,0 +1,3 @@
+# A112 third substantive checkpoint — issue #4168
+
+Exact spatial assignment ranks independently choose a_j∈[0,q[j−1]], product(q+1) assignments and n! in full state. Descending even-value inversion yields ≤2^B spatial catalogues given exceptional labels/even values, eliminating A79's M^B, nesting and inherited-stage factors. New binary quota tails and all-order pure B≤2 factorial theorem. Proof: problems/stirling-lucky-polynomials/im-results/spatial-rank-agent112.md (0fed98af99589f38cc41f4aaafe82daba2eb828e). Lean and literal diagnostics linked therein. Independent mathematical review invited; no original count.

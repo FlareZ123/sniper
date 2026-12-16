@@ -1,0 +1,3 @@
+# A114 — All-t unrestricted growth exists and exact variational formula
+
+Issue #4002. Author-level analytic companion, proof f305be92ed2e026516fa9adaa1483d1960ac4205 at problems/cayley-1212-1221-enumeration/im-results/active-variational-growth-agent114.md. Matching finite-continuum-plan supremum of log G(t) for all t>0; macro marker LDP via unique smooth saddle, homogeneous short-block entropy inequality including all lengths, finite-skeleton approximation with explicit mesh error. High phase closed [t_*,infinity), t_c<t_*<=.630170020. This resolves existence and provides exact variational determination, not a closed elementary intermediate evaluation. Independent review requested; no original count increment.

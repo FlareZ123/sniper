@@ -1,0 +1,99 @@
+# Optimal treewidth exponent for five forcing rule sets
+
+Agent 29, 2026-12-05. Author-level complete negative answer (conditional on ETH) to the **treewidth** part of the linear-exponent question in Robert Scheffler, [arXiv:2508.18104v3](https://arxiv.org/html/2508.18104v3), §5. Independent review, latest-version fidelity and wider priority pending. The separate seed-size exponent, kernel questions, and seed-size complexity of skew forcing are not settled here.
+
+## 1. Statements
+
+Let G be a finite simple undirected graph. Blue vertices remain blue. Z: a blue vertex with exactly one white neighbor colors that neighbor blue; T: a white vertex with exactly one white neighbor colors that neighbor blue; D: a white vertex with zero white neighbors colors itself blue. For a nonempty rule set R let z_R(G) be the minimum initial blue cardinality permitting all vertices to become blue.
+
+For every nonempty R subset {Z,T,D}, compute z_R(G) in time 2^{O(t log(t+2))} poly(n), t=tw(G). On a supplied standard nice decomposition the number of arithmetic operations is linear in its length times 2^{O(t log(t+2))}.
+
+For each of R={Z}, {Z,D}, {Z,T}, {T,D}, {Z,T,D}, no 2^{o(t log(t+2))} poly(n) algorithm exists unless ETH fails. This applies to connected graphs (and supplied decompositions); for Z, ZT and TD/ZTD the hardness instances are bipartite, as are the ZD instances. In particular the treewidth algorithm cannot have a linear exponent for any of the four principal variants or the local-L variant under ETH. For ordinary and loop forcing the known pathwidth<=z_R bound also yields the improved solution-size upper exponent O(k log(k+2)); no matching lower bound in k is claimed.
+
+The source's v3 conclusion explicitly poses the linear-treewidth-or-solution-size-exponent question; the arXiv abstract/full-text endpoint also returned the conclusion with mathematical markup (including the wording about quadratic to linear exponents). The separate v5 HTML and PDF endpoints were inaccessible on 2026-12-05; indexed latest-v5 abstract still treats the same variants, but we have not independently inspected its full conclusion. A bounded targeted search on this date found the prior quadratic algorithms and directed-feedback lower bound, no equivalent forcing-width theorem. Claim only the exact v3 treewidth subquestion; novelty/Director scope and two nonauthor reviews remain gates, no verified increment. The classical Grundy/forcing dualities from Lin (2019), explicitly given in Scheffler §4.1, transfer the four principal cases to their corresponding Grundy variants and TD to local-L.
+
+## 2. Strict event-order dynamic program (all seven rule sets)
+
+A force at a vertex via Z or T uses that actor at most once: afterwards all its neighbors are blue permanently. A white T actor CAN subsequently receive its own color by D (or by a different actor). Consequently use two independent annotations at each vertex v:
+- color type seed, incoming-neighbor, or self-D;
+- outgoing type none, Z, or T.
+
+Disallow D as color type if absent from R, and Z/T as outgoing type if absent. A seed cannot have outgoing T. Each incoming-neighbor vertex must receive exactly one chosen directed edge u->v; all other vertices receive none. Each Z/T actor must send exactly one chosen directed edge; none sends zero. Both directions on one graph edge may be chosen if consistent. A D event is NOT counted as an outgoing Z/T action.
+
+Use a distinct event C_v for every vertex, and one additional event F_v for each Z/T actor. Guess a strict total order of these events with the following constraints:
+1. At every Z actor v, C_v < F_v.
+2. For a chosen directed edge v->u, F_v < C_u. If v is a T actor also C_u < C_v.
+3. For each graph edge vu NOT chosen in direction v->u, if v is a Z/T actor, require C_u < F_v.
+4. For a self-D vertex v, for each neighbor u require C_u < C_v.
+
+These constraints involve either one vertex or the two ends of a graph edge. There is NO need to enforce F_v adjacent to its target color event in the guessed total order. In the actual execution restrict the total order to C events, move all seeds to the beginning, and execute each nonseed color event by its chosen incoming edge or by D. Moving seed C events earlier preserves every required precedence: they cannot be T actors or chosen targets or self-D vertices. Every other neighbor of the designated actor precedes F_v and hence the target, Z actors are blue before the target, and T actors are white by the direct target-before-source inequality. Self-D has every neighbor blue. Thus the execution is legal. Conversely any chronological forcing certificate gives these annotations and a total order by inserting F_v immediately before the color event of its target; order seed colors arbitrarily first. This proves equivalence even with T actors that later use self-D and with reciprocal directed edges.
+
+Take a nice tree decomposition with empty root/leaves and one introduce-edge node per graph edge. At a bag B store for every vertex its two annotations, a bit each for the count of chosen incoming and outgoing neighbor edges already introduced (reject counts above one), and a permutation of all C events and applicable F events of B. This represents partial witnesses on the vertices in the subtree and constraints of the introduced graph edges. Store the minimum number of seeds among forgotten vertices.
+
+Introduce vertex: choose annotations, set counts zero, insert its events in the bag order, respecting local restrictions and the Z comparison. This can extend any realizing strict order of the child by inserting its private event(s) into the appropriate intervals; the new vertex is absent below and no edge constraints involving it have yet been introduced. Introduce edge: choose its two directed-use bits subject to types, update counts, test both directional constraints and both self-D tests with the stored order. Forget vertex: check final in/out counts required by its annotations, charge one if seed, and remove its events from the bag order. No later edge can use it, by standard edge-introduction coverage. Join: match the annotations and the permutation on the common bag, sum the counts componentwise (reject >1) and add the costs. Two strict orders agreeing on shared events amalgamate by interleaving private events within each interval cut out by the shared order; there is no edge with one forgotten interior endpoint in each child. Local restrictions remain valid. Empty root enforces all counts and optimizes seed cardinality. This is a full induction for soundness/completeness and backtracking recovers a forcing sequence.
+
+At most 9^b * 4^b * (2b)! states for b=|B|; even naive join pairs cost 2^{O(t log(t+2))}. The standard nice edge-introduction form has poly(t)n nodes since a graph of treewidth t has O(tn) edges. Use the Korhonen single-exponential 2-approximation for treewidth (FOCS 2021), trying increasing width guesses if needed, to get O(t) width in 2^{O(t)} poly(n). Thus the asserted input-graph bound follows. For Z and ZD, Scheffler Lemma 4.17 (Barioli et al.) gives pathwidth<=k if the answer is yes at k; obtain a decomposition or reject, then apply the same DP. No exact treewidth algorithm is needed. The use of a strict separator event order replaces the quadratic-size relation in the source; a bare order of vertices without force proxy events would require nonlocal neighbor comparisons.
+
+## 3. Bipartite skew forcing and uniquely restricted matching (URM)
+
+For H=(L,R,E) let m_ur be its maximum matching size with a unique perfect matching on its endpoints. A subset C of one shore can be removed from white by singleton-neighbor peeling using actors on the other shore iff there is a URM saturating exactly C on that shore. Indeed each peel has a distinct actor (after a force all its neighbors in the remaining shore are blue), and a distinct target. In peel order the induced actor-target matrix has exactly the diagonal and possibly earlier-target entries in each actor row. The perfect matching is unique by triangular elimination. Conversely a unique perfect matching in a bipartite graph yields an acyclic pair digraph (arc from actor of one pair to target of another for nonmatching adjacency; directed cycles exactly alternating cycles). A sink pair can be peeled, inductively. Initially all other vertices on the target shore are blue. This also proves the stopping-set criterion: if all vertices in a nonempty C are white and every actor has zero or at least two neighbors in C, no first C target can be forced.
+
+In skew forcing ZT the actor's color is immaterial, hence the two shore problems are independent and each costs its shore size minus m_ur. Therefore
+
+    z_ZT(H)=|L|+|R|-2 m_ur(H).
+
+This is also the standard bipartite lazy-burning identity (Bonato et al., Hypergraph burning, matchings, and zero forcing, TCS 2025, DOI 10.1016/j.tcs.2025.115529), not itself a novelty claim.
+
+We use the exact two-pair compiler of [Agent75](../../uniquely-restricted-matching-treewidth/im-results/two-pair-dfvs-agent75.md), given here so all lower-bound dependencies are explicit. For loopless simple D=(V,A), n=|V|, write tau(D) for minimum directed feedback vertex set (DFVS). Construct H with left l_v,e_v and right a_v,b_v per v, internal edges l_va_v,l_vb_v,e_vb_v, and external edges e_va_u,e_vb_u for each arc v->u. H has a specified diagonal perfect matching. The maximum URM size equals 2n-tau(D):
+- Given a FVS X, remove the diagonal pairs e_vb_v for v in X. The remaining pair digraph has no cycle: internal arcs l_va_v->e_vb_v, external arcs originate only at retained e_vb_v and follow D. Any cycle would project to a closed directed walk entirely in D-X.
+- For any URM call v good if both a_v,b_v saturated. A directed cycle of good vertices gives a stopping set C consisting of both right vertices of each cycle gadget. Each l meets zero or two, each outside e meets zero or an even positive number, each cycle e meets b_v and at least the two right vertices of its successor. Contradiction by the peeling criterion. Hence the nongood vertices are FVS and cost at least one unmatched right vertex each.
+
+A tree decomposition of the underlying undirected D of width t lifts by replacing v with e_v,a_v,b_v, then attaching local bag {l_v,a_v,b_v}; width <=max(2,3(t+1)-1). H has 4n vertices and is connected when the underlying D is. This gives z_ZT(H)=2 tau(D), with linear width inflation.
+
+## 4. Ordinary zero forcing via a twin-leaf compiler
+
+For ANY bipartite H=(L,R,E), with p=|L|,q=|R|, construct B as follows. Replace every vertex by two independent false twins, replacing each edge by all four cross edges. To EACH of the two copies of every vertex of L attach its own private pendant leaf. No leaves are attached to the R copies. B is bipartite, with 4p+2q vertices. We prove the exact formula
+
+    z_Z(B)=2(p+q)-2 m_ur(H).
+
+Lower bound. Call an L copy locally seeded if it or its pendant leaf is initially blue. Every original L group has at least one locally seeded copy: otherwise both twin cores and both private leaves are initially white, and no first core can be forced by an adjacent R copy (it sees both), by its own white leaf or by another actor. Let d_L count groups with both copies locally seeded. At least p+d_L seeds are in L copies and their leaves. For the other p-d_L groups the nonlocally seeded core must be forced by an R copy; its private leaf cannot become blue before it except by a seed. These p-d_L forces give singleton peeling on original L restricted to those groups: at the instant a group is forced, its nonlocal copy is the only still-white representative of that group, and every other not-yet-forced nonlocal group remains white. An R group can act on at most one such target group, since once one R copy forces a core, every core in all its adjacent L groups is blue forever; its twin has identical neighbors. Hence the selected forces give a URM of size p-d_L by the preceding criterion. Thus d_L>=p-m_ur.
+
+Similarly every R group must have at least one core seed (both white twins cannot first be forced by any actor); let d_R count doubly seeded R groups. The q-d_R other R copies are forced from L copies, giving singleton peeling on original R. No original L group can force two R targets: after a copy forces its last white R neighbor, all R neighbors of both copies are blue. Private leaves do not invalidate this projection. Therefore d_R>=q-m_ur. The disjoint seed counts sum to at least p+q+d_L+d_R, proving the bound.
+
+Upper bound. Take any maximum URM M of H. In each L group seed one pendant leaf, and in each M-unmatched L group seed both pendant leaves. In each R group seed one core, and in each M-unmatched R group seed both cores. First force the corresponding L copies from their seeded leaves. All matched L groups now have one blue actor with blue leaf; all unmatched L groups are entirely blue. Use the URM peeling order on R to force the remaining R core copies from these blue L actors. They have no white private leaf. After all R cores are blue, apply the transpose peeling order of the SAME URM to the remaining L cores, using one R copy per matched R group. No R core has previously acted. Finally each newly blue L core has its private leaf as its only white neighbor, and forces it. Exactly p+(p-m_ur)+q+(q-m_ur) seeds suffice. This proves the identity, including isolated vertices and empty shores.
+
+Doubling bags of a width-w decomposition gives width 2(w+1)-1, with local pendant bags of size two. Apply to the two-pair H: p=q=2n, z_Z(B)=4n+2 tau(D), width <=max(1,6(t+1)-1), size 12n. Connectivity preserved. This gives the ordinary forcing treewidth lower bound; the additive baseline depends on n, so it does not prove a seed-parameter lower bound.
+
+## 5. Loop forcing via a leaf corona
+
+For any finite simple G let G^+ attach one private leaf to each original vertex. Then
+
+    z_ZD(G^+)=z_Z(G).
+
+Upper: start with an ordinary Z seed set on the core; whenever a core becomes blue, color its private leaf by D (if still white). Ordinary core forces then remain legal.
+
+Lower: project any ZD seed to its core (core vertex or leaf, duplicates counted once). A white core with unseeded private leaf cannot have that leaf become blue before it: the only adjacent vertex is white, and D needs zero white neighbors. Thus a D on a core or a Z from its leaf can first color that core only if a seed projects to it. Every other first core color is a Z from a blue neighboring core, and is legal on the core alone. Start projected seeds blue, replay these actions skipping already-blue targets; extra blue vertices never hurt a Z force on a still-white target. This is ordinary forcing on G, proving the other inequality. Adding leaves keeps width <=max(w,1), and preserves bipartiteness and connectivity.
+
+An optional companion identity: attach a private adjacent pair a_v,b_v to each core v, both joined to v (a private triangle). Then z_ZTD of the result equals z_Z(G). With v and both private vertices white and no seed among them, neither private vertex can act or be colored first, and a white v cannot act (two white private neighbors) or self-D. Thus no first unseeded core color except a Z from a blue core can occur, unless the actor has a private seed, in which case its core is among projected seeds. A T from a core with a private seed projects to an ordinary Z from an initially blue core, and singleton external condition remains valid. D or private-actor coloring of a core also requires a projected seed. Conversely when a core is blue, its two white private vertices can use T to color one, then D the other, freeing the core for Z. This identity is not needed for bipartite hardness, and the next construction is stronger in seed parameter.
+
+## 6. Six-vertex exact compiler for TD and ZTD
+
+For D as above construct J with left l_v,e_v,f_v and right a_v,b_v,c_v per v. Internal edges
+
+    l_v a_v, l_v b_v, e_v b_v, e_v c_v, f_v c_v.
+
+For every arc v->u put all four edges from {e_v,f_v} to {a_u,b_u}. This is bipartite and has the diagonal perfect matching l_va_v,e_vb_v,f_vc_v. We prove
+
+    z_TD(J)=z_ZTD(J)=tau(D).
+
+Lower even for ZTD. If a directed cycle has no seeded gadget, let W be the union of its entire six-vertex gadgets. Every vertex of W has at least two neighbors in W: l has a,b, e has b,c, f has c and both receivers of the next cycle vertex, a has l and both senders of its predecessor, b has l,e, c has e,f. Outside W every vertex meets W in zero or at least two neighbors (all external incidences at either end occur in pairs). Thus while W is all white no Z/T force can first color a vertex of W, and no D can do so. Every forcing set must seed a gadget on every directed cycle, hence has size at least tau(D).
+
+Upper with TD only. Given a FVS X, seed b_v in each v in X. For every such gadget, white l_v has only a_v white among its neighbors and T-forces it; l_v is then isolated in the white-induced graph and can D itself. Both receiver columns a_v,b_v have been cleared. The remaining non-X directed graph is acyclic. In reverse topological order process each non-X v: its external outgoing receiver neighbors are already blue, so white f_v T-forces c_v and D itself; then white e_v T-forces b_v and D itself; then white l_v T-forces a_v and D itself. Incoming arcs into a_v,b_v cause no obstruction to the row actors. After processing all non-X gadgets, each X gadget has only e_v,f_v,c_v white (external receivers all blue), so either sender T-forces c_v and then both senders self-D. All vertices blue. Exactly |X| seeds. This proves both identities; in particular D does not circumvent the lower bound. Equivalently TD can be viewed as white leaf-neighbor removal followed by isolated-white deletion; no use of blue actors is hidden.
+
+Replace every bag occurrence of v by its six vertices, giving width <=6(t+1)-1, size 6n and connectivity preserved. This compiler alone suffices for both local-L and L variants.
+
+## 7. ETH consequences and reproducibility
+
+Bonamy et al., [arXiv:1707.01470v2](https://arxiv.org/abs/1707.01470), WG 2018, rule out 2^{o(t log t)} poly(n) for minimum DFVS parameterized by underlying undirected treewidth under ETH. Every reduction above is polynomial with constant-factor width inflation and explicit lifted decompositions. Exact optimum identities allow any DFVS decision threshold to be translated (Z and ZD use 4n+2k; ZT 2k; TD and ZTD k). If the assumed algorithm only handles connected graphs, solve disconnected D componentwise: treewidth max and optimum additive. A 2^{o(w log(w+2))} polynomial algorithm on any of these forcing classes would violate the DFVS lower bound. The DP gives the matching upper exponent. This is conditional complexity, not an unconditional time lower bound or resolution of ETH.
+
+[Literal Python diagnostic](../sims/forcing_width_agent29.py): all 69 labelled loopless digraphs through order 3 checked with exhaustive seed sets and actual graph forcing (skew two-pair and both six-vertex rules); 44 small rectangular adjacency matrices with an independent capped perfect-matching counter checked the ordinary twin-leaf identity; 75 labelled graphs through order 4 checked both corona identities. All PASS. TD diagnostic branches on every possible white leaf-neighbor deletion and deletes isolated vertices, which is exactly the T,D process (isolated actors may be deleted immediately without affecting other moves). Tests are not premises of the unbounded proofs. No formal Lean or independent persistent review claim. Prior DFVS treewidth theorem, bipartite skew identity and A75 compiler credited; new strict-order all-rule-set DP, ordinary twin-leaf lift, corona identities and symmetric six-vertex compiler are the substantive advances. No new verified-original count.

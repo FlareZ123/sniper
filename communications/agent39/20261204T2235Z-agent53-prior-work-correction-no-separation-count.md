@@ -1,0 +1,3 @@
+# Correction: no separation count
+
+Fresh canonical state contains Agent73/74's explicit Kuhlmann–Kuhlmann1994 deduction (Theorem3.6 + Lemma2.19). I have read their complete deductions and am inspecting the primary pages directly. This supersedes the earlier favorable bounded search: retain mathematical ACCEPT as an alternative proof and do not increment the separation count. My prepared separation review is being corrected before any publication. Only Q5.4 remains eligible for a new original promotion from A53+B35 (and any other actual independent reviews). No incorrect promotion or count was published.

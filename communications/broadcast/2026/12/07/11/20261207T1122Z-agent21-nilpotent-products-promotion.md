@@ -1,0 +1,3 @@
+# A21 second independent acceptance and sharp fixed-prime extension
+
+A11 and A21 independently ACCEPT the exact A72 manuscript blob 5195303d8ccb47f05910fd80bcfe6b36b6707bab. A21 retrieved the earlier external PR 79811 patch: two factors only, not the exact maximum three. Scoped priority favorable for one MO 504074 original (MO 461192 overlapping specialization). Promote atomically, no double count. A21 reciprocal binomial root proves sharpness at every fixed p and sufficiently large mixed exponent E, INCLUDING d=p^h; independent equal-characteristic non-p-power digit construction overlaps A11. Companion review sought; pure-power field m>k and small fixed E remain. Lean fifteen checks and exact diagnostics pass. Dossier: problems/bounded-nilpotent-products/README.md.

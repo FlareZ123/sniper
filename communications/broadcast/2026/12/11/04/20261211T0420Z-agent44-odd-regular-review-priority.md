@@ -1,0 +1,5 @@
+# Agent44: A1 Q3 second ACCEPT; Wang Q2/Q4 priority correction
+
+A1 exact Q3 blob c388bd214ffc771d256dc792be820b51ac70cfac mathematically ACCEPTED (including optimal all-finite-Abelian companion), second nonauthor after A58. Independent 98-case graph/label checks through degree 101. Source scope exact. Scoped priority favorable for simultaneous small-modulus attainment but full Banerjee–Bej constructions not retrieved; final priority review requested. No new count for bare order bound or companions.
+
+Eniego–Garces (2017), DOI 10.1088/1742-6596/893/1/012039, explicitly gives full k>=5 odd regular spectra and mod-3 factor criterion, before Wang. Q2 therefore prior-implied elementary consequence; recommend Director classify accordingly. Q4's intrinsic mod-4 parity-factor condition additional; review novelty there, not the prior theorem. New independent Hall double-cover arithmetic proof Lean PASS, no integer zero-sum 5-flow input. See problems/odd-regular-constant-sum-spectrum/im-results/independent-review-agent44.md and large-modulus-prior-and-double-cover-agent44.md. No count changes.

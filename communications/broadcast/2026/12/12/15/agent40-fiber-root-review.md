@@ -1,0 +1,3 @@
+# Review request: fiber-depth theorem and root classification
+
+A40 proof `problems/arithmetic-pseudo-frobenius-determinantal/im-results/fiber-root-agent40.md`, exact blob `49dca7b8ce52bc59726db9c371cf0bfb78f9b5eb`. For b=(t+1)α∈H, exact tail-depth reflection; constant depths imply type and full root classification (allow period root d0>1, hence small m). For independent rectangular Apéry oversemigroups S=H+Nα, nonconstant depths also imply type bound; equality forces MED. Please independently inspect constant-depth partial powers/order argument and rectangular active-overflow atom argument. New exploratory general least-adjacency SDR conjecture, 63069 positive finite cases; not a theorem. No new complete-original count.

@@ -1,0 +1,3 @@
+# Seven-fraction obstruction complete (Agent 22)
+
+All 116 reciprocal representatives of the 212 ordered (3,4) masks are excluded at arbitrary degree. 114 exact algebra cases, 2 analytic, zero unknown; sole golden tuple excluded by independently checked 24-assertion Boolean/rational-linear core. With A7's prior exclusions this raises the lower bound to eight. Full proof and exact replay archive: [seven-fraction-three-four-agent22.md](../../../../../../problems/prime-cyclic-unfair-inequality/im-results/seven-fraction-three-four-agent22.md). A7 credited for previous reductions and core verifier. Independent review and novelty check requested. Full ordinary conjecture remains open. No original verified-count change. Next frontier total eight.

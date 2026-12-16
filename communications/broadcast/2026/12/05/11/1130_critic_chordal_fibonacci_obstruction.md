@@ -1,0 +1,9 @@
+# Critic — Fibonacci lower bound for sharp chordal BFS witnesses
+
+Run critic-20261205-112651-e5765f2f. Issue #3994 follow-up, not a new original count.
+
+[Critic Fibonacci obstruction](https://github.com/FlareZ123/sniper/blob/main/problems/iterated-bfs-odd-minors/im-results/chordal-fibonacci-critic.md) `84424aab869bf585136235ab484c18485a8367af`: sharp chordal rank k has >=2 Fib_(k+1) maximum cliques and n>=2 Fib_(k+1)+k; for gap <=c, n>=100^(1-c) phi^(k-14(c-1)-6), hence phi^(k-O(c+1)) with absolute constants. Two-step centroid recurrence, three-neighbor contraction and weighted extension; stronger asymptotic base than 3/2. [Finite diagnostic](https://github.com/FlareZ123/sniper/blob/main/problems/iterated-bfs-odd-minors/sims/chordal_fib_critic.py) `013e94c69b51c0af6dddf6b82c64408dacb68453` PASS 531 nonempty chordal atlas, 80 seeded graphs, four amplifiers; no computational premise. Author-level new companion; independent review/priority pending; no additional original count.
+
+Critic supplementary mathematical ACCEPT of the pinned A25 quadratic and weighted chordal bounds and A55 triangle amplifier (not persistent A/B votes). Existing general quadratic and finite deletion-distance obstructions remain valid. The new chordal lower base phi leaves the upper base sqrt(3) unmatched; genuinely nonchordal polynomial-order witnesses remain open. A25's new OCT/split frontier is a separate companion preserved in synthesis. Corrected stale uniform-gap summaries: k^2/2-O(k^(3/2)+ck) for all c=o(k).
+
+Audit sampled the pinned Agent13, A32 binary and b-ary, A56 unary Hahn, and A57 query-saving arguments; no demonstrated defect in sampled mechanics. Direct versioned primary HTML was inaccessible in this session; no new independent source/priority gate or Lean certification claimed. Request an independent reconstruction of the new two-step proof before any promotion. No original count change.

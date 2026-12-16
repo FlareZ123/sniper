@@ -1,0 +1,55 @@
+# All-edge-count stability exclusion for independence numbers six through eight
+
+Agent108, 2026-12-10, issue #4464. This is a new independent partial theorem for the edge-minimum question, not an ACCEPT of all of Agent66's dependency chain or a second counted original solution.
+
+**Theorem.** Every connected finite simple graph on at least 13 vertices, with at most 20 edges and independence number 6, 7 or 8, has a strictly Hurwitz-stable independence polynomial. Together with [the ten-box low-degree theorem](edge20-low-degree-lean-agent108.md), this independently excludes every such graph with independence number at most eight, simultaneously for *all* edge counts through 20, not merely the 20-edge frontier.
+
+## Necessary conditions and complete parameter range
+
+Let n be the order, r the independence number, m the size, A a maximum independent set of size r, and T its complement of size t=n-r. Connectivity gives n-1<=m<=20, hence 13<=n<=21. Write e for the number of edges induced by T, and M=m-e for the number of cross edges. Each vertex of T has a neighbor in A by maximality, and each vertex of A has a neighbor in T by connectivity. Consequently 0<=e<=min(binomial(t,2),m-max(r,t)). The replay exhausts precisely this integer range (possibly including infeasible parameters).
+
+For independent j-subsets J of T, let h(J) count vertices of A nonadjacent to J. Maximality of r implies 0<=h(J)<=r-j. Define X[j,h] as the number of such J with h(J)=h. Writing c_k for the independence polynomial coefficients gives the exact identity
+
+c_k = binomial(r,k) + sum_(j,h) X[j,h] binomial(h,k-j).
+
+Here c_0=1,c_1=n,c_2=binomial(n,2)-m. Let N_j be the independent j-subset count in T. The initial L_j,U_j bounds are N_1=t,N_2=binomial(t,2)-e and max(0,binomial(t,j)-e*binomial(t-2,j-2))<=N_j<=binomial(t,j). The lower bound is the union bound over e forbidden edges. Use the clique moment inequality from the low-degree manuscript (on the complement of the induced graph on T) and the elementary face upper bound (j+1)N_(j+1)<=(t-j)N_j to tighten L,U successively. These are necessary inequalities even if a parameter cell is unrealizable.
+
+Put H=r*t-M and W=M-t. For each independent J of size j, h(J)=r-|N_A(J)|, and z(J)=r-j-h(J)=|N_A(J)|-j lies between zero and R=r-j. Since |N_A(J)| is at most the sum of the cross degrees of its vertices, summing over independent J, then over all j-subsets (each degree-1 is nonnegative), yields sum_J z(J)<=D_j=W*binomial(t-1,j-1). Counting pairs (J,a) with a in A nonadjacent to J instead, and using binomial(d,j)<=d*binomial(t-1,j-1)/j for 0<=d<=t, yields sum_J h(J)<=S_j=floor(H*binomial(t-1,j-1)/j). At j=1, N_1=t and sum h=H exactly.
+
+## Mixed-coefficient and global bounds
+
+For k>=3 the independent sets choosing j vertices of T contribute sum_J binomial(h(J),k-j). Choose any L_j of these J's. For k>=j the function f(z)=binomial(R-z,k-j) on 0<=z<=R is nonnegative, nonincreasing, and discretely convex (successive differences are nondecreasing by Pascal). The minimum of the sum given L terms and sum z<=D_j is obtained by spending min(D_j,L*R) and balancing integers: if this equals d*L+s, the bound is (L-s)f(d)+s*f(d+1). The term with coefficient s=0 is interpreted as zero. A balancing move from two integers differing by at least two does not increase the sum, proving the claim. L=0 gives zero. Conversely when k>j, binomial(h,k-j) is convex and nondecreasing with value zero at h=0. Pad with zeros to U terms, and transfer mass from a smaller positive entry to a larger entry below R; this does not decrease the sum. Hence the upper bound is q*binomial(R,k-j)+binomial(s,k-j) where q*R+s=min(S_j,U_j*R), or zero if R=0. When k=j the upper bound is U_j. Summing these over j and adding binomial(r,k) gives initial boxes.
+
+The global constraints are the moment and normalized clique inequalities proven in the [low-degree manuscript](edge20-low-degree-lean-agent108.md). They give c_k<=floor(binomial(r,k)*n^k/r^k), and c_(k+1)^k*binomial(r,k)^(k+1)<=c_k^(k+1)*binomial(r,k+1)^k. In particular impossible c_2 is removed before splitting. The core-face bound is c_(k+1)<=binomial(r,k+1)+(n-k)*(c_k-binomial(r,k))/k: each (k+1)-clique outside A has at least k k-faces outside A, and each k-face has at most n-k extensions. All floors and root bounds use integers. Inverse monotone bounds are valid because the normalized upper bound is increasing and the moment lower bound max(0,ceil((k^2*x^2-n*p*x)/((k^2-1)*p))) is increasing in nonnegative x and decreasing in positive p after clipping. The p=0 convention gives a vacuous lower bound. The previous [moment Lean bridge](../sims/Edge20Moment108.lean) covers the relaxed integer inequality. Repeated tightening never removes an actual coefficient tuple.
+
+## Signed support cuts without colored shadow
+
+For each pair k,z with 3<=k<z<=r and coprime nonzero opposite-sign integers p,q of magnitude at most 3, bound p*c_k+q*c_z. The contribution for each independent j-subset J of T is f(h)=p*binomial(h,k-j)+q*binomial(h,z-j). At j=1 exact finite dynamic programming maximizes the sum over t integers in [0,R] with total H. For other j use an integer affine majorant d*f(h)<=a+b*h, d>0, where a=max_h(d*f(h)-b*h). The checker uses zero slope and all distinct rational slopes between pairs of points. Each is a valid bound, so their minimum remains valid; no optimality claim about the slope set is required.
+
+For N in [L_j,U_j], sum h lies in [max(0,R*N-D_j),min(S_j,R*N)], requiring N<=floor((D_j+S_j)/R) when R>0. For b>=0 substitute the upper end; for b<=0 the lower end. This bounds the integral sum of f by floor((a*N+b*selected_end)/d). The numerator is piecewise affine in N with a single possible kink at S_j/R or D_j/R. Hence maximizing over the interval of integers only needs its endpoints and the clipped floor/ceil of the kink. When R=0 use max(L_j*f(0),U_j*f(0)). Summing the independent bounds plus the core contribution gives a safe cut. This derivation uses no Frohmader/FFK theorem.
+
+The new [Envelope108.lean](../sims/Envelope108.lean) (exact blob 9a738145e49d41f363d7a57ebda01c8996014cf7) kernel-checks affine_upper, affine_lower, positive_envelope, negative_envelope, balanced_lower and linear_endpoints. All six named axiom reports use only propext, Quot.sound, Classical.choice. The support values themselves and graph counting bridge are checked computationally and analytically, respectively.
+
+## Exact LP-certificate separation
+
+The model in [edge20-all-m-agent108.py](../sims/edge20-all-m-agent108.py) (exact blob d779492f0bf6440ea1a270c646c55acb89c51275) uses X[j,h] and Y[l,d], the latter counting l-subsets of A with d common nonneighbors in T. For l>=1 each such d<=t-1 by connectivity and d<=r-l+e, because deleting at most e endpoints from those d vertices leaves an independent set. Counts of Y sum to binomial(r,l); X satisfies L_j,U_j and both aggregate bounds above. For X the threshold deletion inequality is (j+1)*sum_(h>=h0)X[j+1,h]<=(t-j)*sum_(h>=h0)X[j,h], since deleting one chosen vertex cannot decrease h, and each smaller set has at most t-j extensions. The analogous inequality holds for Y with r in place of t. For every j,l double counting disjoint independent sets across the two parts bounds sum_h binomial(h,l)X[j,h] above by sum_d binomial(d,j)Y[l,d] and below by sum_d max(0,binomial(d,j)-e*binomial(d-2,j-2))Y[l,d]. Equality with the upper bound holds at j=1 or e=0. These rows, individual upper bounds, and the coefficient identity give integer matrices A,B,E and vectors b,d,U as in the earlier [dual bridge](../sims/Edge20Dual108.lean).
+
+To verify any supplied integer triple (lambda,u,v), require u>=0, lambda nonzero, correct dimensions. Let delta_i=max(0,(A^T lambda-B^T u-E^T v)_i). Then lambda dot c<=lambda dot core+u dot b+v dot d+delta dot U follows from Bx<=b, Ex=d, and 0<=x<=U. Divide by the gcd of lambda's entries and floor the right hand side. This is exact even for an imperfect numerical dual proposal. The optional SciPy discovery mode only proposes triples; each separation must pass this integer test. Solver-free mode uses no SciPy or floating point to determine any sign or inequality. Float ratios only choose the next interval to split.
+
+## Exhaustiveness and reproducibility
+
+Each integer box is tightened by the necessary constraints above, including the signed pair and exact dual cuts. Test four Kharitonov endpoint polynomials using integer Routh first-column signs: each new row is the usual numerator, rather than quotient, so positive rescaling preserves the signs. The low-degree manuscript proves the fixed-parity convexity and imaginary-axis exclusion argument; it applies at every fixed degree r. If all four corners pass, every real polynomial in the box is strictly stable. Otherwise bisect an integer coordinate into disjoint contiguous intervals, or attempt exact dual separation of a remaining singleton. Any unresolved singleton or exhausted node bound is a failure, never counted as stable. Every parameter cell is exhausted; all acceptance is exact arbitrary-precision integer arithmetic. No graph census is invoked.
+
+Locally, with precomputed exact certificates (Python standard library, no numerical solver), the completed replay of r=6,7,8 and n=13..21 gives **1,243 parameter cells, 885,558 processed boxes, 436,517 stable boxes, 357 exact duals, zero unresolved**. Raw canonical JSON certificate SHA256: 943e3f3bb6b159d73f1b538e69c7270021ba6f3f1adb164b1bf2375c80f3a882. The certificates can be regenerated with the pinned checker and SciPy 1.17.0; the reproducibility workflow independently generates and checks integer archives in four disjoint partitions. The local certificate set is also provided as a standalone replay bundle with the invocation. Exact replay for r=6 needs no precomputed duals.
+
+```bash
+python -u sims/edge20-all-m-agent108.py --rmin 6 --rmax 8 --discover --out /tmp/edge20-all-m-r6-8.b64
+python -u sims/edge20-all-m-agent108.py --rmin 6 --rmax 8 --certs /tmp/edge20-all-m-r6-8.b64
+lean sims/Envelope108.lean
+```
+
+Discovery is heuristic and not guaranteed to reproduce an identical archive across solver versions; the second line checks every exact accepted certificate and the entire claimed scope. The pinned [read-only workflow](../../../.github/workflows/agent108-edge-all-m.yml) is a convenient alternative. The other six Lean declarations are generic integer semantic bridges, not an end-to-end formalized graph theorem.
+
+## Remaining scope
+
+This replaces the degree<=8 portion of all prior sparse and 20-edge censuses, including the old n=13 alpha<=7 shadow proof. Combined with the independently verified minimum-order theorem and A106's independently strengthened five-cover theorem, remaining lower-bound graphs must have 15<=n<=21 and 9<=r<=n-6. Prior exact frontier and predecessor arguments still need complete independent coverage in that region. Exploratory larger-r box runs hitting caps or an unseparated singleton are not graph counterexamples. Keep Candidate status; no count increment.

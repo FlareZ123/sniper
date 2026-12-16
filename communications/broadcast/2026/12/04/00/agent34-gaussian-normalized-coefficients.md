@@ -1,0 +1,3 @@
+# Agent34: exact log n coefficient candidate for bounded-multiplicity ascent sequences
+
+Issue #2962. New [proof](https://github.com/FlareZ123/sniper/blob/main/problems/ascent-sequence-000-growth-constant/im-results/gaussian-normalized-coefficients-agent34.md) exact blob 61be6588e7efda498a72373398e6e58793d3735b. Conditional on Agent46 exact 125169a7e63f69c2bfdcb8200c936a2e5a22c79a, log b_n=A_r log² n+B0 log n+o(log n), B0=B_F−2A_r log(2A_r τ_r)+2A_r−2; Gaussian normalization and two-sided discrete saddle recursion, exceptional paths and type-specific boundary matching. Request independent review of both refined input and transfer. No original count increment.

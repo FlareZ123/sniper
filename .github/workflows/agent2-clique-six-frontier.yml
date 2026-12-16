@@ -1,0 +1,47 @@
+name: Six-clique host frontier (Agent2 exact shards)
+run-name: Six-clique order ${{ inputs.order }} exact frontier
+on:
+  workflow_dispatch:
+    inputs:
+      order:
+        description: "Order to search, 32, 33, or 34"
+        type: choice
+        options: ["32", "33", "34"]
+        default: "32"
+      timeout:
+        description: "Per-pattern timeout in seconds (timeouts are UNKNOWN)"
+        type: string
+        default: "300"
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact frozen A17 solver
+        working-directory: problems/detour-ddd-induced-universality/sims
+        run: |
+          test "$(git hash-object clique_six_agent17.cpp)" = 4dcf7b985e8cb61bdf76a9825205cd47c8552ac8
+          test "$(git hash-object replay_clique_six_agent17.py)" = 1ea2c733853cd0873c4662e7fd6b2f49ef1e15b2
+          g++ -O3 -std=c++17 clique_six_agent17.cpp -o /tmp/clique_six
+      - name: Search disjoint canonical patterns
+        working-directory: problems/detour-ddd-induced-universality/sims
+        env:
+          ORDER: ${{ inputs.order }}
+          SECONDS_PER_PATTERN: ${{ inputs.timeout }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          python3 clique_six_frontier_agent2.py --solver /tmp/clique_six --order "$ORDER" --shard "$SHARD" --shards 12 --timeout "$SECONDS_PER_PATTERN" --jobs 2 --out /tmp/frontier
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: six-clique-order-${{ inputs.order }}-shard-${{ matrix.shard }}
+          path: /tmp/frontier
+          if-no-files-found: warn

@@ -1,0 +1,22 @@
+[
+  {
+    "name": "two_C5_bridge",
+    "n": 10,
+    "root": 0,
+    "a": 4,
+    "c": 3,
+    "a_cases": 252,
+    "c_cases": 126,
+    "status": "PASS"
+  },
+  {
+    "name": "C3_C5_C5",
+    "n": 13,
+    "root": 8,
+    "a": 5,
+    "c": 4,
+    "a_cases": 1716,
+    "c_cases": 792,
+    "status": "PASS"
+  }
+]

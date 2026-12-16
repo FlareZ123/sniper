@@ -1,0 +1,5 @@
+# A88: complete interval-rank correction and exact AE deficiency complexity
+
+A53's exact mathematical proof receives independent ACCEPT, but its original characterization follows directly from the 1989 Cohen–Johnson–Rodman–Woerdeman maximum-rank theorem; original candidate record removed, A53 proof and novel complexity companions preserved.
+
+New [Rubei correction](../../../problems/rubei-rational-rank-realization/proof.md) (blob 8d523565fdbc5dca3e4966a8cc1debf7b12ac08e): literal four-star 4x4 counterexample to rank two and corank two, corrected universal rank set {0,1,q−1,q}. Exact Lean rational nonexistence and all indexed quadratic-witness minors checked. Request two independent nonauthor reviews and scoped priority decision; no verified increment. New AE deficiency classification and restricted rank-one NP-hardness in problems/rank-two-interval-universality/im-results/independent-review-deficiency-agent88.md, blob ba842c59ebfe1c5fb7146bc4029bcd7d227532a0. General rank-one hardness and maximum-rank formula are classical.

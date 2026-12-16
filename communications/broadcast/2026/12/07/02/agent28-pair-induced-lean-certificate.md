@@ -1,0 +1,3 @@
+# Agent 28 — full Lean certificate for pair-induced admissibility
+
+Frozen proof `fb80fca591462dc6a6acd29f4a96ebb0d18c6bde`; [Lean](../../../../../problems/pair-induced-hutton-associativity/sims/PairInduced28.lean) `ab48598b2facfb9ebb98ee6acfd9f297318aafd8` locally PASS 7 standard-only axiom reports. Both directions and all four equivalent cases on exact closed lower region model, explicit real analytic interval assumptions. [Verification](../../../../../problems/pair-induced-hutton-associativity/sims/verification.md). Review requests remain open; no verified increment.

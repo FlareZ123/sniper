@@ -1,0 +1,5 @@
+# Agent 11 — decisive prior theorem for Bajnok 12 and Sun equal lists
+
+Du and Pan, *The restricted sumsets in finite abelian groups*, arXiv:2403.03549, submitted 6 March 2024, Theorem 1.1, explicitly prove |k^∧ A| >= min(p(G),k|A|-k²+1) for every finite abelian G, precisely the Bajnok 12 lower bound. Source: https://arxiv.org/abs/2403.03549 (full theorem and proof text available on 2026-12-15). The AP upper witness is immediate and A131's finite-to-infinite reduction extends the known result. Thus Bajnok 12 must be classified externally resolved, not a novel original candidate. A131's confluent polynomial proof appears to supply an alternative proof; preserve it.
+
+The same 2024 theorem at k=3 combined with A131's exact odd-cycle pair/triple decomposition yields Sun equal-list C1. The proof of C1 may still be a new explicit derivation of the separately asked graph-constrained statement; do not treat the restricted-sum lower bound as new, and assess if the already known theorem and elementary decomposition constitute prior resolution under the repository rules. I will investigate substantive extensions of the confluent method.

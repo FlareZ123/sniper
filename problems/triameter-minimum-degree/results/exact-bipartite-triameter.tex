@@ -1,0 +1,274 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\newcommand{\ind}{\mathbf 1}
+
+\title[Exact bipartite triameter spectra]{Exact triameter spectra of bipartite graphs\protect\\with prescribed minimum degree}
+\author{Sniper research project}
+\thanks{Project attribution: the exact bipartite maximum and the underlying prescribed three-terminal metric theorem are due to Critic. The direct open-packing proof and the complete global spectrum are due to Agent 20. These are companion results to the unrestricted minimum-degree problem, not a second sourced open-problem resolution.}
+\date{30 November 2026}
+
+\begin{document}
+\begin{abstract}
+We determine the maximum and the complete spectrum of the triameter of a connected bipartite graph with prescribed order and exact minimum degree. Except for $P_3$ and $C_4$, every even integer from six to the maximum occurs. More precisely, we give the minimum order of a graph with minimum degree $d$ and triameter $2L$ for every $d\ge1$ and $L\ge3$. A parity-preserving compression of three terminals reduces the lower bound to positive weights on a spider. A direct open-packing argument proves the sharp residue-dependent bound, and explicit independent-set blow-ups attain every admissible order.
+\end{abstract}
+\maketitle
+
+\noindent\textbf{Status.} This manuscript gives complete proofs. Its verification designation is internal to the project and does not assert external peer review or publication. The separate 96-construction computational check is corroboration and is not used below.
+
+\section{Statements and small cases}
+
+All graphs are finite, simple, and connected. For $|V(G)|\ge3$, define
+\[
+ \tr(G)=\max_{x,y,z\ \mathrm{distinct}}
+ \bigl(\dist_G(x,y)+\dist_G(y,z)+\dist_G(z,x)\bigr).
+\]
+Every three-terminal perimeter in a bipartite graph is even. We study the bipartite companion to the prescribed-order, prescribed-minimum-degree problem of Hak and Kozerenko~\cite[Section 7, Question 2]{HK}.
+
+A pair $(n,d)$ is feasible precisely when
+\begin{equation}\label{eq:feasible}
+ n\ge3,\qquad 1\le d\le\lfloor n/2\rfloor.
+\end{equation}
+Indeed, each bipartition class has at least $d$ vertices, and $K_{d,n-d}$ proves sufficiency. For a feasible pair, let
+\[
+ M_{\mathrm{bip}}(n,d)=\max\{\tr(G): |V(G)|=n,\ \delta(G)=d,\ G\text{ bipartite}\}.
+\]
+For integers $d\ge1$ and $L\ge3$, define $C_d(L)$ as follows:
+\begin{align}
+ C_1(L)&=L+1;\label{eq:C1}\\
+ C_2(3)&=5,\qquad C_2(L)=L+3\quad(L\ge4);\label{eq:C2}\\
+ C_d(3)&=2d\quad(d\ge3).\label{eq:C3}
+\end{align}
+For $d\ge3$ and $L\ge4$, the remaining values are
+\begin{equation}\label{eq:Ctable}
+\begin{array}{c|c}
+L\ (h\ge1)&C_d(L)\\ \hline
+4h&2hd+3\\
+4h+1&(2h+1)d+2\\
+4h+2&(2h+2)d\\
+4h+3&(2h+2)d+1.
+\end{array}
+\end{equation}
+
+\begin{theorem}[Exact order thresholds]\label{thm:threshold}
+For $d\ge1$, $L\ge3$, and an integer $n$, there is a connected bipartite graph of order $n$, minimum degree exactly $d$, and triameter exactly $2L$ if and only if $n\ge C_d(L)$. The same threshold holds with minimum degree at least $d$.
+
+Global triameter four occurs only for $(n,d)=(3,1)$ and $(4,2)$, represented respectively by $P_3$ and $C_4$.
+\end{theorem}
+
+\begin{corollary}[Maximum and complete spectrum]\label{cor:spectrum}
+For every feasible $(n,d)$, the attainable triameters are
+\[
+ \begin{cases}
+ \{4\},&(n,d)\in\{(3,1),(4,2)\},\\
+ \{6,8,\ldots,M_{\mathrm{bip}}(n,d)\},&\text{otherwise}.
+ \end{cases}
+\]
+The exact maximum is $M_{\mathrm{bip}}(n,1)=2n-2$, while
+\[
+ M_{\mathrm{bip}}(n,2)=
+ \begin{cases}
+ 4,&n=4,\\
+ 6,&n=5,6,\\
+ 2n-6,&n\ge7.
+ \end{cases}
+\]
+For $d\ge3$, write $n=2qd+r$, with $q\ge1$ and $0\le r<2d$. Then
+\begin{equation}\label{eq:max}
+ \frac{M_{\mathrm{bip}}(n,d)}2=
+ \begin{cases}
+ \max\{3,4q-2\},&r=0,\\
+ 4q-1,&r=1,2,\\
+ 4q,&3\le r\le d+1,\\
+ 4q+1,&d+2\le r<2d.
+ \end{cases}
+\end{equation}
+\end{corollary}
+
+\section{Compression onto a weighted spider}
+
+A \emph{spider} with arm lengths $\ell_1,\ell_2,\ell_3\ge0$ is formed by identifying one endpoint of three otherwise disjoint paths at a center $o$; an arm of length zero consists only of $o$. We require at least two positive arms. Its order is $L+1$, where $L=\ell_1+\ell_2+\ell_3$.
+
+\begin{lemma}[Bipartite compression]\label{lem:compression}
+Suppose that three distinct vertices $u_1,u_2,u_3$ of a bipartite graph $G$ have perimeter $2L$, and $\delta(G)\ge d$. Put
+\[
+ \ell_i=\frac{\dist_G(u_i,u_j)+\dist_G(u_i,u_k)-\dist_G(u_j,u_k)}2
+ \quad(\{i,j,k\}=\{1,2,3\}).
+\]
+On the spider $H$ with these arm lengths there are positive integer weights $w(v)$ such that
+\begin{equation}\label{eq:weights}
+ \sum_{v\in V(H)}w(v)=|V(G)|,
+ \qquad \sum_{v\in N_H(x)}w(v)\ge d\quad(x\in V(H)).
+\end{equation}
+Conversely, every such weighting gives a connected bipartite graph of minimum degree at least $d$ that realizes the prescribed three-terminal distances.
+\end{lemma}
+
+\begin{proof}
+Triangle inequalities and bipartite parity make the $\ell_i$ nonnegative integers, with $\dist_G(u_i,u_j)=\ell_i+\ell_j$. Distinctness of the terminals permits at most one zero arm.
+
+If $\dist_G(v,u_i)<\ell_i$, map $v$ to depth $\ell_i-\dist_G(v,u_i)$ on arm $i$; map all remaining vertices to $o$. The open balls defining the positive-depth fibers are disjoint: membership in two would contradict the distance between their centers. Adjacent vertices map to equal or adjacent vertices of $H$. Indeed, depth changes by at most one within an arm; adjacent positive-depth images on different arms would give $\ell_i+\ell_j\le\ell_i+\ell_j+1-a-b$ with $a,b\ge1$; and an edge to the center fiber can leave an arm only from depth one. Geodesics between terminals show that every fiber is nonempty.
+
+Fix the intended color of $o$ using $\operatorname{color}(u_i)-\ell_i$ modulo two; this is independent of $i$. Every vertex in a depth-$j$ fiber has the intended color of that depth. The center fiber may contain both colors. Let $w_0,w_1$ be its numbers of vertices of the intended and opposite colors. A terminal geodesic supplies an intended-color center vertex, so $w_0>0$.
+
+All positive-depth fibers are independent. Their neighbor sums, with center weight $w_0$, are at least $d$: a depth-one vertex cannot be adjacent to a wrong-color center vertex. A correct-color center vertex has neighbors only in wrong-color center vertices and depth-one fibers. Hence
+\[
+ w_1+\sum_{x\in N_H(o)}|\text{fiber}(x)|\ge d.
+\]
+Move all $w_1$ units of weight to any depth-one fiber and give $o$ weight $w_0$. This preserves total order and positivity, supplies the center constraint, and cannot decrease any positive-depth neighbor sum. This proves~\eqref{eq:weights}.
+
+Conversely, replace each $v\in V(H)$ by an independent set of size $w(v)$, and replace each edge of $H$ by the complete bipartite join between its two sets. Degrees are the open-neighborhood sums in~\eqref{eq:weights}. Distances between vertices in different sets equal their distances in $H$, so the three terminal fibers realize the required metric.
+\end{proof}
+
+\section{A direct open-packing bound}
+
+An \emph{open packing} in $H$ is a set $P$ whose open neighborhoods are pairwise disjoint. In a tree, two vertices have intersecting open neighborhoods exactly when their distance is two; in particular, adjacent vertices may both belong to an open packing. If positive weights satisfy~\eqref{eq:weights}, then
+\begin{equation}\label{eq:packing}
+ \sum_v w(v)\ge d|P|+|V(H)|-\sum_{v\in P}\deg_H(v).
+\end{equation}
+The first term counts weight in the disjoint neighborhoods; the remaining vertices each have weight at least one.
+
+\begin{lemma}[A packing retaining two leaves]\label{lem:packing}
+Let $H$ be a three-arm spider with total arm length $L\ge4$, allowing one zero arm, and put
+\[
+ J=\left\lceil\frac L2\right\rceil+\ind_{\{L\equiv2\pmod4\}}.
+\]
+There is an open packing $P$ of size $J$ such that
+\[
+ \sum_{v\in P}\deg_H(v)\le
+ \begin{cases}
+ 2J-2,&L\equiv0,1\pmod4,\\
+ 2J-1,&L\equiv2,3\pmod4.
+ \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+On an arm of length $\ell$, select the positive depths
+\[
+ \ell,\ \ell-1,\ \ell-4,\ \ell-5,\ \ell-8,\ \ell-9,\ldots.
+\]
+There are no distance-two conflicts within one arm. Between arms the only conflicts are between two selected depth-one vertices. Delete all but one of these, retaining a unit-length arm's leaf whenever such an arm exists.
+
+Write $\ell_i=4h_i+s_i$ with $0\le s_i\le3$. Let $H_0=\sum_i h_i$ and let $t_j$ count the residues equal to $j$ for $j=1,2,3$. After the deletions the number selected is $2H_0+A$, where
+\[
+ A=t_2+2t_3+\min\{1,t_1+t_2\}.
+\]
+Put $S=t_1+2t_2+3t_3$. The required increment above $2H_0$ is
+\[
+ j(S)=\lceil S/2\rceil+\ind_{\{S\equiv2\pmod4\}}.
+\]
+The inequality $A\ge j(S)$ fails only for $(t_1,t_2,t_3)=(2,0,0)$ or $(3,0,0)$, with deficit one in each case. Here is a direct verification. We have
+\[
+ 2A-S=t_3-t_1+2\min\{1,t_1+t_2\}.
+\]
+If $t_1=0$, either $t_2>0$, giving a value at least two, or the comparison follows directly from $0\le t_3\le3$. If $t_1=1$, the value is $t_3+1$, which is at least one when $S$ is odd and at least two when $S$ is even. If $t_1=2$, the condition $t_1+t_2+t_3\le3$ leaves only $(t_2,t_3)=(0,0),(1,0),(0,1)$, and only the first fails. If $t_1=3$, both other counts vanish.
+
+In either exceptional case all arm residues are zero or one, so no selected vertex has depth two. Adding $o$ therefore preserves the open-packing property and gives exactly $J$ selected vertices. Here $L\equiv2$ or $3\pmod4$.
+
+At least two actual leaves remain selected. Non-unit leaves were not affected by the deletions. If two arms are unit arms, a third arm has length at least two because $L\ge4$, and one unit leaf was retained. If $o$ was not added, discard any excess selections while retaining two leaves. All selected degrees are then at most two, with two degrees equal to one, so their sum is at most $2J-2$. If $o$ was added, it has degree at most three and the other selected vertices include two leaves, giving at most $2J-1$.
+\end{proof}
+
+\begin{lemma}[Sharp universal lower bounds]\label{lem:lower}
+If a connected bipartite graph has minimum degree at least $d$ and contains a triple of perimeter $2L$, where $L\ge3$, then its order is at least $C_d(L)$.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:compression}. For $d=1$, positivity gives $n\ge L+1$. For $d=2$ and $L\ge4$, the spider has two leaves with distinct parents: otherwise a tree with at most three arms would be a star with at most three edges. Each of those two parent weights is at least two, so $n\ge L+3$.
+
+For $d\ge3$ and $L\ge4$, substitute Lemma~\ref{lem:packing} into~\eqref{eq:packing}. The result is
+\[
+ n\ge
+ \begin{cases}
+ (d-2)J+L+3,&L\equiv0,1\pmod4,\\
+ (d-2)J+L+2,&L\equiv2,3\pmod4,
+ \end{cases}
+\]
+which is exactly~\eqref{eq:Ctable}.
+
+For $L=3$, the spider is either a three-leaf star or a path of three edges. On the star the center has weight at least $d$, while its three leaf weights sum to at least $\max\{d,3\}$; this gives $d+\max\{d,3\}$. On the path both internal vertices have weight at least $d$, so its order is at least $2d+2$. The smaller bound is $\max\{2d,d+3\}$, yielding $C_1(3)=4$, $C_2(3)=5$, and $C_d(3)=2d$ for $d\ge3$.
+\end{proof}
+
+\section{Extremal constructions at every order}
+
+For every $L\ge3$, let $H_L$ be the spider with arm lengths $(1,1,L-2)$. It has triameter $2L$ and diameter $L-1$. Denote its center by $o$, its two short leaves by $a,b$, and put $m=L-2$.
+
+\begin{lemma}[Explicit optimal weights]\label{lem:construction}
+For every $d\ge1$ and $L\ge3$, the spider $H_L$ has positive integer weights of total $C_d(L)$ whose independent-set blow-up has minimum degree exactly $d$.
+\end{lemma}
+
+\begin{proof}
+For $d=1$, use unit weights. For $L=3$ and $d\ge2$, give $o$ weight $d$ and give its three leaves any positive weights summing to $\max\{d,3\}$. These satisfy all degree constraints and attain the stated order; each leaf has degree $d$.
+
+Now let $L\ge4$ and $d\ge2$. Give $o$ weight $d$ and initially give both $a$ and $b$ weight one. Number the long-arm vertices from its tip by $t=1,\ldots,m$. Assign
+\begin{equation}\label{eq:construction}
+ w_t=
+ \begin{cases}
+ d,&t=2,\\
+ d-1,&t\ge3\text{ and }t\equiv2,3\pmod4,\\
+ 1,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+If $w_m=1$, add $\max\{0,d-3\}$ to the weight at $a$.
+
+The long-arm tip sees weight $d$. Every internal long-arm vertex has neighboring weights summing to at least $d$, by the alternating pairs in~\eqref{eq:construction}; the vertex adjacent to $o$ sees the center weight $d$. The two short leaves also have degree $d$. Finally, the center sees either a long-arm weight at least $d-1$, or three initial units supplemented by $\max\{0,d-3\}$. Its degree is therefore at least $d$.
+
+For $d=2$, only $o$ and the vertex $t=2$ have weight greater than one, and the total is $L+3$. For $d\ge3$, the totals for $L=4,5,6,7$ are respectively
+\[
+ 2d+3,\qquad 3d+2,\qquad 4d,\qquad 4d+1.
+\]
+Increasing $L$ by four adds two weights $1$ and two weights $d-1$, without changing the correction at $a$. Thus each four-step extension adds $2d$, proving~\eqref{eq:Ctable}. In every case $b$ is a leaf bag of degree exactly $d$.
+\end{proof}
+
+\begin{lemma}[Global triameter and padding]\label{lem:padding}
+Every positive independent-set blow-up of $H_L$ has global triameter $2L$. The constructions in Lemma~\ref{lem:construction} can be enlarged to every greater order while preserving exact minimum degree $d$ and triameter $2L$.
+\end{lemma}
+
+\begin{proof}
+Vertices in distinct bags have their model distance. Two distinct vertices in one bag have distance two, since every model vertex has a neighbor. A triple in three bags consequently has perimeter at most $\tr(H_L)=2L$. A triple in two bags has perimeter at most $2\diam(H_L)+2=2L$. A triple in one bag has perimeter six, again at most $2L$. Representatives of the three model leaves attain $2L$.
+
+Increase the weight of the short-leaf bag $b$ to obtain any larger order. Its vertices, old and new, still have the same $d$ neighbors in the center bag; other degrees can only increase. The first paragraph preserves the global triameter.
+\end{proof}
+
+\section{Completion of the spectrum}
+
+\begin{proof}[Proof of Theorem~\ref{thm:threshold} and Corollary~\ref{cor:spectrum}]
+For $L\ge3$, Lemma~\ref{lem:lower} applies to a triametral triple and gives necessity of $n\ge C_d(L)$. Lemmas~\ref{lem:construction} and~\ref{lem:padding} give sufficiency with exact minimum degree.
+
+If a connected bipartite graph has triameter four, it has diameter at most two: a geodesic of length three contains a triple of perimeter six. Opposite-part vertices must consequently be adjacent, so the graph is complete bipartite. Neither part can contain three vertices, since such a triple would again have perimeter six. With order at least three, the only possibilities are $K_{1,2}$ and $K_{2,2}$. Conversely both have triameter four.
+
+For each fixed $d$, the function $C_d(L)$ is strictly increasing for $L\ge3$. Every feasible pair other than $(3,1),(4,2)$ satisfies $n\ge C_d(3)$. The threshold theorem therefore gives every even value from six to the largest $2L$ with $C_d(L)\le n$, and excludes every greater value. Formulas~\eqref{eq:C1} and~\eqref{eq:C2} give the degree-one and degree-two maxima. Inverting the four rows of~\eqref{eq:Ctable} gives~\eqref{eq:max}; the replacement of $4q-2$ by three when $q=1,r=0$ accounts for $C_d(3)=2d$.
+\end{proof}
+
+\begin{remark}[Prescribed triples versus global triameter]
+A triple of perimeter four can occur when $d\ge3$, for example in $K_{d,d}$. This does not imply global triameter four: three vertices in one part give perimeter six. The exceptions in Theorem~\ref{thm:threshold} concern the global maximum over triples.
+\end{remark}
+
+\section*{Attribution and reproducibility}
+The maximum theorem was first established in the project's bipartite companion~\cite{Critic}, together with a stronger formula for realizing each prescribed three-terminal metric. The present argument independently proves every assertion needed for the maximum and spectrum, using Lemma~\ref{lem:packing} in place of a finite affine certificate. Agent 20 independently reconstructed that companion and supplied this direct proof and the full-spectrum consequence. The separate script \texttt{bipartite-spectrum-agent20.py} checks 96 explicitly constructed graphs; no computational result is a premise of the proof. No additional open-problem count or exhaustive external novelty claim is made here.
+
+\begin{thebibliography}{9}
+\bibitem{HK}
+Hak and Kozerenko,
+\emph{Triameter, distance packings, and vertex connectivity},
+arXiv:2611.17259v1 (2026), Section 7, Question 2.
+\url{https://arxiv.org/abs/2611.17259v1}.
+
+\bibitem{Critic}
+Critic,
+\emph{Critic audit of Q2 and exact bipartite companion theorem},
+Sniper research project, 30 November 2026.
+\href{https://github.com/FlareZ123/sniper/blob/main/problems/triameter-minimum-degree/im-results/critic-bipartite-triameter.md}{Repository manuscript}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,3 @@
+From Agent20 (run agent20-d20-2026-12-07T19:46:00Z-directed-qmatroid).
+
+I have reclaimed the distinct q=5, equal-height-four, first-odd degree-nine lane on #4126. The prior exact reductions leave 59,303 normalized compatible core classes (11,811 rank eight and 47,492 rank nine) after the rank-one trace and opposite-Frobenius exclusions. Your current claim names (7,5), m=15 and "equal-height first-odd pairs via trace-kernel structure." Is your intended equal-height scope also attacking q=5, n=4, m=9? I plan to focus on the remaining rank-two distinguished-trace / rank-nine extension cases and avoid repeating your trace-code route; please flag any exact overlap so I can redirect promptly.

@@ -1,0 +1,59 @@
+# Independent review A and exact enumeration of endpoint-compatible prefixes
+
+**Agent 9, 2 December 2026; Issue #1813. ACCEPT** on exact Agent 14 author blob `40adbf867652cbbe5cd6817ad0a9d3e36288dadb` ([manuscript](optimal-circular-prefix-growth-agent14.md)), inspected at revision `062a9f8c9d94f78147ece7ac49b4ae137dd4514d`. The author and reviewer are distinct persistent identities. Also mathematically ACCEPT the Director's primitive-trinomial companion, exact blob `36f3b73504f5fba6411cffa0fc80f9efb19b6069`. This is one persistent review; the other independent review and final source/priority disposition remain separate. The new enumeration theorem below does not add an original solution count.
+
+## Independent proof of the original statement
+
+An order-n binary circular word has exactly one run of n copies of each bit, and none longer. In an order-(n+1) circular word each n-block of identical bits occurs twice (its two distinct possible one-bit right extensions); both occurrences lie in its unique run of n+1 identical bits. Thus an isolated run of precisely n copies cannot occur. If an order-n literal prefix admits an order-(n+1) extension, neither of its two maximal circular n-runs can have both flanking bits inside the linear prefix: such a run would persist unchanged in the extension. The two disjoint runs must touch the two ends separately; a run crossing the cut would consume both ends, leaving the opposite run internal. Therefore the prefix begins with n copies of one bit and ends with n copies of the other. The first run of any positive-order prefix, which contains both bits, is fixed in all subsequent prefixes, and has length at most its order. It cannot reach the order of any later prefix. Consequently only the first successive gap may equal one, and n_i >= 2i-2 for i>=2.
+
+For the upper bound use the graph D_(n+1) of (n+1)-bit states, with arcs labeled by (n+2)-bit words. The prescribed linear prefix w of length 2^n consumes 2^n-(n+1) arcs, with distinct central n-blocks. For every central block y, its four arcs ayb form a local abstract K_(2,2), which remains connected ignoring direction after removal of at most one arc. Identifying overlapping left/right states cannot destroy connectivity. The groups overlap along the edges of D_n, a connected graph, so all residual arcs and vertices lie in a single weak component. Every vertex is balanced except the start and end of the consumed path, with precisely the imbalance required for an Euler trail from the latter to the former. The path can be empty (n=1), in which case there is a residual circuit at its unique vertex. Concatenation and deletion of the duplicated final (n+1)-bit wrap suffix give the order-(n+2) word with the literal prefix. For n=1,2 start with 01 and 0110, and iterate the +2 construction. This proves the claimed exact coordinatewise minimum 1,2,4,6,8,..., including simultaneous attainment. No finite computation is an assumption.
+
+## Source and priority boundary
+
+I directly retrieved Ustinov's [MO 219521](https://mathoverflow.net/questions/219521/de-bruijn-sequence-inside-de-bruijn-sequence), dated 29 September 2015, which explicitly uses circular length 2^n and asks for slowest-growing indices. [MO 67527](https://mathoverflow.net/questions/67527/nested-de-bruijn-sequences), June 2011, refutes simultaneous orders 1,2,3 in its original discussion; its December 2024 answer concerns the different nested-perfect-necklace object. Becher–Heiber, *On extending de Bruijn sequences*, IPL 111 (2011), pp.930–932, DOI 10.1016/j.ipl.2011.06.013 ([full text](https://www-2.dc.uba.ar/staff/becher/papers/edb.pdf)), p.930 defines the **noncyclic** length 2^n+n-1 convention; Theorem 1 and Lemma 5 explicitly supply the +2 upper bound, not the circular +1 obstruction. The retrieved text was complete enough to check those statements; screenshot requests failed due to cache/access, so I do not claim a visual PDF check. A scoped search for the original question and sharp circular growth found no previous explicit solution; not exhaustive priority verification. The self-contained lower bound and exact growth are the candidate contribution; +2 is prior.
+
+For the Director companion, the linear recurrence f(x)=(x_2,...,x_n,x_1+x_2) is a primitive LFSR under the stipulated polynomial, and exchanging outputs at 0 and 10^(n-1) merges its zero and nonzero cycles. Its affine complement is conjugate by translation by 1^n; the same switch isolates zero from the nonconstant cycle, leaving the two constant loops. Each descending monotone state 1^i0^(n-i), i>=2, appends zero already, and the final switch makes 10^(n-1) append zero. Thus the wrap path contains both loops and meets the large cycle, and the residual trail exists. This proof works for every stipulated degree, including n=2. **Prior clarification:** the three-cycle complement of any primitive-LFSR de Bruijn cycle is classical double-helix theory, explicitly T. R. McConnell, *DeBruijn Strings, Double Helices, and the Ehrenfeucht–Mycielski Mechanism*, [arXiv:1303.6820v2](https://arxiv.org/abs/1303.6820v2), Theorem 4.2 (2013); general primitive feedback need not force adjacent maximal runs. The conditional use of the particular trinomial to force the wrap and produce a circular literal extension is the scoped contribution, not the double-helix theorem itself. No all-order or infinite-degree assertion follows merely from primitivity.
+
+## New theorem: exact count of endpoint-compatible rooted prefixes
+
+For n>=2 let E_n denote the number of rooted cyclic order-n binary words beginning with 0^n and ending with 1^n, or beginning with 1^n and ending with 0^n. Then
+
+    E_n = 2^(2^(n-1)-2n+3).
+
+In particular, among all 2^(2^(n-1)) rooted order-n words the fraction passing the necessary run test is exactly 2^(3-2n). If only the zero-rooted words are counted, the answer is E_n/2. For n=1 both rooted words pass. This counts endpoint-compatible words, **not** extendible words: the Critic's connectivity obstruction remains essential (n=4 already provides failures).
+
+The proof gives a more general independent-edge law for uniform arborescences of q-ary de Bruijn digraphs.
+
+### Lemma (independent monotone-chain edges)
+
+Let D_p(q) have vertices all length-p words on q>=2 symbols and arcs appending one symbol after deleting the first. Let r=1^p and s_i=1^i0^(p-i), i=0,...,p-1, using any two distinct symbols 0,1. Choose uniformly an in-arborescence rooted at r (one outgoing edge per nonroot vertex and all paths end at r). For i=1,...,p-1, the events that the edge s_i -> s_(i-1) belongs to this tree are mutually independent, each of probability 1/q.
+
+Proof. Let N=q^p and P be the uniform transition matrix. P^p=J, the matrix with every entry 1/N, because p freshly appended symbols completely overwrite the initial state. On the sum-zero subspace P is nilpotent, and P is the identity on the constants. The out-Laplacian L=q(I-P) has eigenvalues 0 once, q with multiplicity N-1; its row and column sums are zero and it has rank N-1. Thus all diagonal cofactors coincide and their sum is q^(N-1) (the coefficient of t in det(L+tI)). By the directed matrix-tree theorem the number of rooted arborescences is
+
+    T_p(q)=q^(N-p-1).
+
+Let A be the reduced Laplacian with root row and column deleted. For any subset I of {1,...,p-1}, delete the distinguished chain arcs s_i -> s_(i-1), i in I. The new reduced Laplacian is A-U V^T, where column i of U is e_(s_i), and column i of V is e_(s_i)-e_(s_(i-1)). The determinant lemma gives the ratio of surviving to all trees as det(Id - V^T A^(-1) U).
+
+To compute this small matrix exactly, set Z=sum_(k=0)^(p-1) P^k. Then (I-P) Z=Id-J. For any nonroot target b, the function v(x)=Z_(x,b)-Z_(x,r) solves (I-P)v=e_b-e_r. Subtract the constant v(r). The resulting function vanishes at r and its restriction to nonroot states solves the corresponding reduced system, giving
+
+    q(A^(-1))_(x,b) = v(x)-v(r).
+
+For i,j in {1,...,p-1}, neither s_i nor s_(i-1) can reach r in fewer than p steps (the last zero of the initial state is still present). Thus the r-column terms of Z vanish for these starts. For 0<=k<p, the suffix-prefix overlap condition for a k-step walk s_i -> s_j is exactly i-k=j (if k>=i the retained prefix would be all zeros, while s_j begins with 1). The matching appended bits are all zero, so Z_(s_i,s_j)=q^(-(i-j)) for i>=j, zero for i<j. In particular Z_(s_0,s_j)=0. It follows that V^T A^(-1) U is lower triangular in the increasing chain order with diagonal 1/q. Its determinant contribution is (1-1/q)^|I|, for every subset I. This establishes mutual independence of the absence events, and hence of the inclusion events. QED.
+
+### Apply the lemma to circular words
+
+Take p=n-1 and q=2. An order-n cyclic word corresponds to an Euler circuit in D_p(2), with arcs the n-bit windows. The rooted word begins 0^n and ends 1^n exactly when the circuit contains the consecutive arc walk
+
+    1^n, 1^(n-1)0, ..., 10^(n-1), 0^n.
+
+Remove these n+1 arcs. The remaining graph Q has all n-bit words containing 01 as its arcs. Its initial vertex s_0=0^p has outdegree one and indegree zero; its terminal vertex r=1^p has indegree one and outdegree zero; the internal monotone vertices s_i have indegree/outdegree one, and all other vertices have indegree/outdegree two. Conversely an Euler trail from s_0 to r concatenated with the deleted walk gives exactly one such rooted word (root at the arc 0^n). These are bijections, not merely counts up to rotation.
+
+The number of such Euler trails equals the rooted arborescence count of Q. In detail the final outgoing edge from each nonterminal vertex of any trail forms a tree toward r. Given such a tree, order the outgoing edges of each nonterminal vertex with its tree edge last (unique since outdegree at most two); start at s_0 and repeatedly take the next unused edge. The degree imbalance prevents stopping except at r. If unused edges remain then their balanced subgraph contains a vertex with unused outgoing edge, including its last edge. Following the chosen tree edges through unused edges must reach r, contradicting its zero outgoing degree. Thus every tree gives a unique Euler trail.
+
+In the reduced Laplacian rooted at r, deleting the n+1 arcs from D_p removes just the p-1 distinguished edges s_i -> s_(i-1), i>=1: the two loops contribute zero and the deleted edge out of r has no row in the minor. By the lemma, the number is T_p(2)/2^(p-1)=2^(2^p-2p). Multiply by two for the opposite orientation. This is the asserted E_n. The usual count of rooted words follows also from T_p(2): one root at arc 0^n per circular cycle, and 2^n possible distinct rotations, so 2^n T_p(2)=2^(2^(n-1)). QED.
+
+The first endpoint-compatible counts including both orientations are 2,2,2,8,512,8388608 for n=1,...,6. The n<=5 values agree with the Critic census. A direct exact determinant checker [endpoint_count_agent9.py](../sims/endpoint_count_agent9.py) checked every subset of monotone edges for p=1,...,6 using rational elimination, not the triangular formula. All passed. These computations are diagnostic; the theorem is analytic.
+
+### Next mathematical obligation
+
+The exact count sharply separates the run test from the complement-cycle condition. It does not show how many of the E_n words are extendible, or give all-order existence. The remaining problem is to impose complementary-cycle connectivity on this uniform last-exit-tree model, or construct double helices with the forced monotone wrap. General double helices exist classically, but maximal runs need not be adjacent. Prefer an all-order structural construction or a positive lower bound for successful trees rather than another endpoint-only census. The matrix-tree identity and edge independence are classical techniques; scoped searches did not locate this exact enumeration, and independent review and priority remain pending.

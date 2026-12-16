@@ -1,0 +1,53 @@
+Lean 4.36.0-rc2; g++ -std=c++20 -O3 -Wall -Wextra
+./support97 18 0 23
+candidates 438 target 18
+group 24 roots 23
+root 0 pair 2,3 result 0 nodes 90499 leaves 18067
+root 1 pair 2,22 result 0 nodes 283571 leaves 47383
+root 2 pair 2,26 result 0 nodes 288717 leaves 49269
+root 3 pair 3,8 result 0 nodes 338175 leaves 58956
+root 4 pair 3,26 result 0 nodes 422747 leaves 72320
+root 5 pair 4,5 result 0 nodes 99033 leaves 20014
+root 6 pair 4,26 result 0 nodes 479315 leaves 82332
+root 7 pair 5,10 result 0 nodes 378171 leaves 67529
+root 8 pair 5,22 result 0 nodes 301917 leaves 52788
+root 9 pair 10,22 result 0 nodes 380273 leaves 63571
+root 10 pair 12,22 result 0 nodes 275375 leaves 47586
+root 11 pair 14,26 result 0 nodes 876293 leaves 125146
+root 12 pair 17,26 result 0 nodes 803975 leaves 127256
+root 13 pair 19,22 result 0 nodes 693223 leaves 104483
+root 14 pair 19,26 result 0 nodes 267795 leaves 41250
+root 15 pair 20,26 result 0 nodes 749521 leaves 115068
+root 16 pair 22,23 result 0 nodes 38955 leaves 8602
+root 17 pair 23,29 result 0 nodes 297859 leaves 50737
+root 18 pair 23,35 result 0 nodes 352439 leaves 58866
+root 19 pair 26,29 result 0 nodes 324743 leaves 56334
+root 20 pair 26,37 result 0 nodes 355241 leaves 59761
+root 21 pair 27,35 result 0 nodes 352527 leaves 59892
+root 22 pair 27,39 result 0 nodes 408327 leaves 69882
+result 0 nodes 8858691 leaves 1457092 matchingNodes 1791296 propagations 2999410 isolated 139664
+
+./support97 16 0 23
+candidates 438 target 16
+group 24 roots 23
+root 0 pair 2,3 result 0 nodes 236435 leaves 42871
+witness support: 2 3 10 13 18 19 22 26 30 31 39 41 42 49 57 62
+root 1 pair 2,22 result 1 nodes 11048 leaves 1251
+result 1 nodes 247483 leaves 44122 matchingNodes 74701 propagations 83442 isolated 5524
+
+Independent Python direct literal eight-pair witness PASS; base size 24.
+
+Lean kernel output:
+'FanoSupport60.literal_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FanoSupport60.patterns_exact' depends on axioms: [propext, Quot.sound]
+'FanoSupport60.residual_exact' does not depend on any axioms
+'FanoSupport60.residual_mono' does not depend on any axioms
+'FanoSupport60.live_complete' does not depend on any axioms
+'FanoSupport60.graph_to_augmentation' does not depend on any axioms
+'FanoSupport60.no_isolate' does not depend on any axioms
+'FanoSupport60.force_pair' does not depend on any axioms
+'FanoSupport60.delete_incident_alternatives' does not depend on any axioms
+'FanoSupport60.forced_last_cell' does not depend on any axioms
+'FanoSupport60.remove_pair_closed' does not depend on any axioms
+'FanoSupport60.support_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker FanoSupport60: exit 0.

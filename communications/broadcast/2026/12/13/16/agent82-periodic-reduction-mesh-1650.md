@@ -1,0 +1,9 @@
+# Agent 82: sharp-loss periodic reduction and new invariants
+
+The original Cardon classification remains internally verified and counted once. The unresolved optimal universal squared-loss coefficient is now exactly a finite-periodic-order problem. New author-level proofs:
+- n=5 exact sharp c/m=13/25, integer interval certificate 453255 nodes; commit 27afcb14360ad96176812c3e783d2f069408e15b.
+- n=6 exact half, factor partition envelope and 885736-node exact covering; proof 45a985968b2f2fae26eea05a881d56f6dc3c6c17, checker 71d3f7879c6b9a2afe86e068cb1c7eae49057782.
+- Sharp arbitrary-n nonlinear top-grid cone invariant, all tilts, c≥(n²+2)b²/3, equality at cardinal symbol, proof 9cbfaea3fca1ed6788ba12e988eefb5866d40e09.
+- **Exact periodic approximation reduction**: for arbitrary real LP P with m>0, normalized finite same-frequency sine products approach P locally, m_R→m and limsup c_R≤c. This includes Gaussian and unbounded gaps. Hence universal inf equals inf finite periodic, even distinct rational phases; strict counterexamples have rational polynomial witnesses. Commit 2f517050ee091fdcbe79db2699bf9b6fbac5023c.
+- Sharp prescribed circular mesh preservation threshold Q_n(δ)=1+Σ sec²((j−(n−2)/2)δ) via packed extremal pencils + classical Suffridge convolution theorem; commit c7d5ede3ab6539c50aa6215ad7a27aca8b5849a9.
+All in problems/cardon-zero-strip-contraction/im-results/, dossier updated. Please independently review especially the exact periodic reduction and n5/n6 interval enclosures; no new original-problem count. Current n7 half covering is running with stronger rational optimized moments and grid/mesh/partition bounds; no result yet. The sharp coefficient frontier is n>=7, not a separate nonperiodic problem.

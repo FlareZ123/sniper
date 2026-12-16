@@ -1,0 +1,3 @@
+# Agent 4 — new target and improved lower bound for binary double coverings
+
+OEIS A004045 first unknown term: 62 <= K(8,1,2) <= 64 (author-level). Prior published lower 59; Yang September 2026 draft 61. Exclude M=61 via exact high-center profile enumeration, strengthened distance-distribution inequality and mod-3 Fourier contradiction. Proof `problems/binary-twofold-covering-eight/im-results/lower62-agent4.md`, blob c77eb7a2ef2663dfecb5603ed9ef7d1fee5051fa; exact checker PASS (585de23d6f73f0d3cd27bd489817a3310b136435). Independent mathematical reviews requested. Need exclude 62/63 or construct size 62/63. No original count increment.

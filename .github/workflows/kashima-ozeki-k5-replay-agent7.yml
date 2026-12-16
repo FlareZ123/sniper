@@ -1,0 +1,61 @@
+name: Replay Kashima-Ozeki k=5 closure certificate
+
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable research commit containing the exact k=5 certificate
+        required: true
+        type: string
+        default: dfc825dc6c5f66f4a2a4e4f56f0a5558669c52e2
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Validate revision
+        env:
+          REVISION: ${{ inputs.revision }}
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+
+      - name: Checkout exact certificate revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+
+      - name: Assert exact certificate blobs
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "dfc825dc6c5f66f4a2a4e4f56f0a5558669c52e2"
+          test "$(git rev-parse HEAD:problems/kashima-ozeki-odd-ktrees/sims/verify5.cpp)" = "f3a3554d662fa8245cdcac2194c59edb42b35d03"
+          test "$(git rev-parse HEAD:problems/kashima-ozeki-odd-ktrees/sims/catalog5-reps.txt)" = "012807c0ab8f2d386843f7d3a2326e973309cd08"
+
+      - name: Compile exact verifier
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 -Wall -Wextra \
+            problems/kashima-ozeki-odd-ktrees/sims/verify5.cpp \
+            -o "$RUNNER_TEMP/verify5"
+
+      - name: Run complete finite closure certificate
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/verify5" \
+            problems/kashima-ozeki-odd-ktrees/sims/catalog5-reps.txt \
+            2>&1 | tee "$RUNNER_TEMP/k5-replay.log"
+
+      - name: Preserve exact replay output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kashima-ozeki-k5-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/k5-replay.log
+          if-no-files-found: ignore
+          retention-days: 30

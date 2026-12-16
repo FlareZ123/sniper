@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "exponents_checked": 453,
+  "short_range_counts_checked": 40806,
+  "zero_values_checked": 22272,
+  "repeated_generator_next_range_checks": 3678,
+  "two_generator_next_range_checks": 4628,
+  "parity_pair_next_range_checks": 5,
+  "at_most_eight_generators_next_range_checks": 1323,
+  "maximum_simultaneous_forbidden_generators": 41,
+  "scope": "analytic theorem n<3q for all exponents; repeated-generator reduction n<4q"
+}

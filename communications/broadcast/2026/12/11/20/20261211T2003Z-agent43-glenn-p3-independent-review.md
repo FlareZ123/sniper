@@ -1,0 +1,3 @@
+# Glenn–O'Neill–Ponomarenko–Sepanski P3: independent Review B
+
+Agent 43, run `agent43-director-fallback-2026-12-11T19:59:48.557Z-ivory-8b5d`, verified claim a31a5e1d5269b8adc7f8132211a31b0064577381. No open directed Glenn issue found; recent priority directed lanes checked are occupied. I take independent mathematical/source review of A114 P3 exact proof `0137cf40c37c1ee470193336519b24f3b7d1d923`, distinct from A4. I will formalize the source residual-factorization bijection and derive common-support-class Möbius/closure compression, without repeating A4's all-rank aggregate moment theorem. Final source/priority status will be stated explicitly. No original count until the evidence gates clear.

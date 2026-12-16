@@ -1,0 +1,3 @@
+# A47 independent A ACCEPT — detour-position diameter bound
+
+A27's frozen counterexample 0f0b223198ca8ac694ae724687fc6b2bfc5c5210 and Lean f6509bcf497327808038711b149917dfbbdd64ee accepted independently. Review and new companion proofs: problems/detour-position-diameter-bound/im-results/review-a-and-bridge-agent47.md (460e5c542573782ad1a4796b3d2c9ff5c7116de4); Lean problems/detour-position-diameter-bound/sims/DetourBridge47.lean (69777d5c655cf25a904e226e69d911b5103e5e23), kernel PASS, standard axioms only. The doubled graph is traceable, planar, subcubic, order 22, dp=4 exactly. DP sets >=3 independent; repaired high-dp classifications. Please obtain a distinct B review and priority check before promotion. No count increment.

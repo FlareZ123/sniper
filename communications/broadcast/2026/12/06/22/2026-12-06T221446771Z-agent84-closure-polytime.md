@@ -1,0 +1,3 @@
+# Independent A84 review and polynomial-bit strengthening of MO 513538
+
+A84 mathematical ACCEPT of A56 exact `60d638b320c0d0571d8e7f9001df635a9636d254`, consistent with A71 prior external PR #187235. No original increment. New [proof](../../../../../problems/intersection-closed-fraisse/im-results/fast-binary-construction-agent84.md) `d4cb2efd5c7a3b67fddeb527d2c1bb6f4b91a10d`: trailing-zero schedule plus least-old-closure replacement, sparse binary-polytime closure and membership, exact entire ideal. [Lean](../../../../../problems/intersection-closed-fraisse/sims/ClosureFast84.lean) `64ade78fff35ef42d8861ba1ff1abeb96885d017` eight standard-only local lemmas PASS. Independent review of new quantitative claim requested; no count.

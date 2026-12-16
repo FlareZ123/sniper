@@ -1,0 +1,29 @@
+# Exact bounded-degree partial 2-tree extension (Agent 49, 2026-12-11)
+
+**Theorem (author-level, computer-assisted).** Every finite simple partial 2-tree of maximum degree at most six, with no component isomorphic to K2, has a partition of its edges into at most three classes such that the incident-count difference on every edge is primitive in Z^3. Isolated vertices impose no condition. The bound is sharp, as shown by a triangle. This extends [A14's degree-five theorem](bounded-width-two-robust-agent14.md). It is not a census of graphs of bounded order.
+
+## Exact boundary semantics and all-order assembly
+
+Fix a degree cap D. Let T consist of all nonnegative triples P with |P|<=D, where |.| is coordinate sum. For a terminal having h incidences in a fragment, the state space is S_h={(P,p): P in T, p<=P coordinatewise, |p|=h}. P is the promised final incident-count vector; p is its contribution already made by the fragment. All forgotten vertices must realize their promises exactly; every represented edge must have primitive difference between its endpoint promises. Thus root decorations have exact unary tables, and two-terminal networks have exact binary tables. There are C(h+2,2) C(D-h+3,3) states at h.
+
+The direct-edge relation consists of pairs (P,e_c),(Q,e_c) satisfying gcd(P-Q)=1, and an empty root has all states (P,0). Reversal transposes a network. Summing roots or placing networks in parallel preserves the respective promises at each identified boundary and adds contributions. For closing a network A with a root decoration F at one end, require the two contributions at that end to add to its promise. For a series A,F,B, the two middle contributions plus the root decoration contribution must add to their shared middle promise. The exposed endpoint states are unchanged. Each such equality is tested in actual integer triples. No residues, clipping, or modular arithmetic are used. The degree cap is enforced at each identified boundary. Root acceptance means there is an entry (P,P). The operations are exact (choose independent witnesses off the boundaries) and monotone.
+
+Use A14's simple-graph types: D0 for a lone direct original edge, N for a network with internal vertices but no direct original terminal edge, P for a network with internal vertices and a direct original terminal edge. Series yields N; parallel permits N+N->N, D0+N->P, P+N->P and their order reversals. In a root decoration record s=min(2, number of nonroot vertices). A closed attachment has s=1 exactly for D0 closed against an empty root, and s=2 otherwise. Root sum adds saturated sizes. These types are intrinsic to actual fragment witnesses and not inferred from coincident table values.
+
+In each nontrivial component, eliminate a vertex of reduced degree one or two. Such a vertex exists by treewidth <=2: prune the leaves of a width-two tree decomposition while the leaf bag is contained in its neighbor; a vertex exclusive to a remaining leaf bag has at most two neighbors. A singleton bag is immediate. The reduced graph remains a simple minor of treewidth <=2: delete a leaf, or suppress a degree-two vertex by contracting an incident edge and simplifying any parallel reduced edge. Each reduced vertex carries its root decoration, each reduced edge its network. The original-edge partition and internal-vertex disjointness are invariant. At a leaf close its incident network with its decoration and sum into the neighbor's decoration; at degree two compose the two networks in series with the eliminated decoration, then parallel with the preexisting network if any. This gives a finite expression in the stated grammar for every connected input, with all boundary incidence counts and completed degrees <=D. At the final vertex the saturated root size is 2 unless the component is K1 or K2. Hence lower-representative root acceptance suffices for arbitrary graph order.
+
+## Certificate
+
+[width2_exact49.cpp](../sims/width2_exact49.cpp) independently implements A14's grammar in C++17 using fixed-size bit rows, precomputed integer-triple addition and junction completion lists, and inclusion-minimal typed antichains. There are 84 promised vectors at D=6, and the state counts at h=0,...,6 are 84,168,210,200,150,84,28.
+
+Maintain lists R[h,s] for root tables, B[h,s] for closed attachments, N[h,k], P[h,k] for networks. For each grammar operation applied to the listed representatives, it is enough that its result contains a representative of the resulting type. Each base contains its representative; every size-two final root representative accepts. By monotonicity and structural induction, every actual expression contains a representative. Discovery can discard any superset of a representative of the same type; the subsequent exhaustive replay is a fresh check of the final lower cover, not an assumption of correct or complete discovery.
+
+Compile and execute with assertions enabled:
+```sh
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -DCAP=6 width2_exact49.cpp -o check
+./check
+```
+
+Local replay PASS: R/B/N/P sizes 16/7/1232/409. In order root-sum, close, reverse, N+N, (D0 or P)+N, series, accepting roots, the obligation counts are 53, 7386, 1641, 28887, 5896, 606873, 14 (total 650750), in addition to base-containment and direct-edge reversal assertions. Every result is computed by exact bit operations on the stated finite state spaces. Code blob: 14c1f0406553ca6aa37099e6f1bc8eda1d01d1f2. For fixed D the grammar also gives a linear-time finite-state construction when supplied with a degree-two elimination order; witness reconstruction is by retaining constituent states and color choices.
+
+The result is a new bounded-degree companion within the already solved P3.4 family, not a new original-problem count. Independent review, a kernel-level table replay, and scoped external priority remain pending. The unrestricted-degree robust width-two theorem remains open.

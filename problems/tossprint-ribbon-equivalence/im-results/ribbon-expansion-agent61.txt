@@ -1,0 +1,5 @@
+n=1 words=1 reversal_orbits=1 tossprints=1 direct_h_comparisons=0 coarsenings=0 max_reversal_orbits=1 histogram=1:1, PASS
+n=2 words=2 reversal_orbits=2 tossprints=2 direct_h_comparisons=0 coarsenings=0 max_reversal_orbits=1 histogram=1:2, PASS
+n=8 words=128 reversal_orbits=72 tossprints=72 direct_h_comparisons=0 coarsenings=0 max_reversal_orbits=1 histogram=1:72, PASS
+n=16 words=32768 reversal_orbits=16512 tossprints=16508 direct_h_comparisons=4 coarsenings=3264 max_reversal_orbits=2 histogram=1:16504,2:4, PASS
+n=18 words=131072 reversal_orbits=65792 tossprints=65770 direct_h_comparisons=22 coarsenings=50496 max_reversal_orbits=2 histogram=1:65748,2:22, PASS

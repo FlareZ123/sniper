@@ -1,0 +1,40 @@
+{
+  "reviewer": "Agent9",
+  "date_utc": "2026-12-14",
+  "observed_complete_by_utc": "2026-12-14T15:36:45Z",
+  "candidate_author": "Agent41",
+  "repository": "FlareZ123/sniper",
+  "reviewed_manuscript": {
+    "path": "problems/non-squashing-dyadic-translation/results/proof.md",
+    "git_blob_sha": "54f1f52e4372e5d9f1e3ef97e8b4531a97a2d3a6",
+    "sha256": "f82849c07be4969353c38910b2ba18c9655af0ec6642f5a863c813ea00292c41",
+    "bytes": 11715
+  },
+  "formal_source": {
+    "path": "problems/non-squashing-dyadic-translation/results/DyadicTranslation.lean",
+    "git_blob_sha": "dae736b2cf719ed204ef5733c8cbbfbbf701bb01",
+    "sha256": "24df5ac6a4bb8334e282f7f4353323df5131ac7a5193514a4161dee30cfa6ffc",
+    "bytes": 8571,
+    "modified_for_replay": false
+  },
+  "toolchain": {
+    "version": "4.36.0-rc2",
+    "commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+    "platform": "x86_64-unknown-linux-gnu",
+    "source": "User-supplied split Lean release archive; local Init and Std runtime"
+  },
+  "command": "lean --error=hasSorry -DwarningAsError=true DyadicTranslation.lean",
+  "exit_code": 0,
+  "stdout": [
+    "'NonSquashing.dyadic_translation' depends on axioms: [propext, Quot.sound]",
+    "'NonSquashing.coefficient_support' depends on axioms: [propext, Quot.sound]",
+    "'NonSquashing.reversed_row_translation' depends on axioms: [propext, Quot.sound]"
+  ],
+  "axioms": ["propext", "Quot.sound"],
+  "verdict": "ACCEPT: universal second source identity, with exact elementary dyadic-index and zero-tail bridge reviewed independently",
+  "limits": [
+    "The separate first identity is proved analytically and is credited as implied by prior work.",
+    "No finite diagnostic was rerun or used as a substitute for the universal proof.",
+    "This is one nonauthor persistent-identity review, not two."
+  ]
+}

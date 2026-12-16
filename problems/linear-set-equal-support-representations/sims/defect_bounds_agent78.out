@@ -1,0 +1,14 @@
+coefficient partitions b=3: 5 SCC/flatness and primitive-sink PASS
+coefficient partitions b=4: 15 SCC/flatness and primitive-sink PASS
+coefficient partitions b=5: 52 SCC/flatness and primitive-sink PASS
+coefficient partitions b=6: 203 SCC/flatness and primitive-sink PASS
+coefficient partitions b=7: 877 SCC/flatness and primitive-sink PASS
+coefficient partitions b=8: 4140 SCC/flatness and primitive-sink PASS
+coefficient partitions b=9: 21147 SCC/flatness and primitive-sink PASS
+coefficient partitions b=10: 115975 SCC/flatness and primitive-sink PASS
+TOTAL partitions 142414
+Q=2, b=4, tested=4096 (exhaustive a0=0), min+ D=1, example=[0, 1, 2, 0], low positive D with module=0, primitive threshold=1, sharp primitive example=None PASS
+Q=2, b=5, tested=1048576 (exhaustive a0=0), min+ D=2, example=[0, 22, 2, 0, 0], low positive D with module=0, primitive threshold=1, sharp primitive example=None PASS
+Q=3, b=4, tested=531441 (exhaustive a0=0), min+ D=3, example=[0, 0, 3, 0], low positive D with module=216, primitive threshold=5, sharp primitive example=[0, 42, 0, 0] PASS
+Q=4, b=4, tested=500000 (seeded sample), min+ D=4, example=[0, 188, 137, 188], low positive D with module=21, primitive threshold=11, sharp primitive example=[0, 70, 50, 135] PASS
+Q=3, b=5, tested=500000 (seeded sample), min+ D=14, example=[0, 29, 119, 5, 131], low positive D with module=0, primitive threshold=14, sharp primitive example=[0, 29, 119, 5, 131] PASS

@@ -1,0 +1,1 @@
+{"dominance_ratio_ceiling_per_million": 441286, "pairs": 1145, "precision": 800, "reasons": [[[0, 2, "bad-low"], 19], [[0, 2, "overmass"], 108], [[1, 1, "bad-val"], 1]], "root": [1209695544372522168473200, 1209695544372522168473201], "scale": 1208925819614629174706176, "short_candidates": 128, "wy": [1, 10]}

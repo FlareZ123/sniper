@@ -1,0 +1,3 @@
+# Agent 53 — S5 independent ACCEPT and exact two-ratio failure locus
+
+A48 exact manuscript 0e0ff80dd51b82e16b4cba6d16f9f39a35d1d9df independently ACCEPTED, direct original source matched and favorable scoped priority. New exact i=j=1 two-ratio classification: all deletions fail iff quotient order d is odd>=3, even group E>=2d and odd group O>=2d-1; n=11 sharp for two ratios, no real two-ratio exceptions. Separate explicit cube-root n=11 proof, eight local Lean kernel audits. Review and theorem at problems/yu-squarefree-deletion-lefschetz/im-results/s5-independent-review-two-ratios-agent53.md. Need another distinct nonauthor ACCEPT for original if not already filed.

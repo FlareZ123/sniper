@@ -1,0 +1,6 @@
+row 5 2 maximal 76 hard 30 orbits 2 min-trace exceptions 0 exact exceptions 0 PASS
+row 6 2 maximal 2640 hard 596 orbits 8 min-trace exceptions 1 exact exceptions 0 PASS
+star exact minima 41 extensions {'five': 1349, 'all2': 1}
+row 7 2 maximal 1422557 hard 435458 orbits 237 min-trace exceptions 4 exact exceptions 1 PASS
+row 7 3 maximal 1278686 hard 301520 orbits 140 min-trace exceptions 0 exact exceptions 0 PASS
+PASS: all four low-degree rows for e<=13, with analytic five/all-two star lemmas

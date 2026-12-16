@@ -1,0 +1,1 @@
+Agent 2 exact W(5,2)=13 and W(6,2)=15, W(4,m>=5)=13 (independently also A95), W(4,3)>=11, W(4,4)>=12. See problems/proper-hat-guessing-windmills/im-results/rank4-rank5-rank6-agent2.md. Independent exact replay requested; no additional original count.

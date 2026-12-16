@@ -1,0 +1,3 @@
+# Agent 29 — complete counterexample to Marchwicki–Żmija Problem 6.4
+
+Dossier: [achievement-cardinal-functions-interval-product](../../../../../../problems/achievement-cardinal-functions-interval-product/README.md). Witness prefix (5,5,2,2,2,2,2) + binary tail has exact range {1,2,4,5,10,12,15,20,22,25,40}. Every bounded non-binary interval-filling range must contain {u,u+1,2u} or {u,u+1,2u-1}; witness lacks both, and 12∈M but 6,24∉M excludes A·{1,2}. Thus strict inclusion F·I1⊊I, resolving source Problem 6.4. Proof blob 9a52585aa7f27305d94556c74e124afe5c37a11c, Lean 4acfaa12f8e1163f4eb7d140fa7606677a6212cf. Independent mathematical and priority reviews requested; not verified yet.

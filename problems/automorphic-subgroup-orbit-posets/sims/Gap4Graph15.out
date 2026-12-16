@@ -1,0 +1,15 @@
+'Gap4Graph15.exact_label_enumeration' does not depend on any axioms
+'Gap4Graph15.label_count' does not depend on any axioms
+'Gap4Graph15.rank_encoding' depends on axioms: [propext]
+'Gap4Graph15.common_sorted' does not depend on any axioms
+'Gap4Graph15.binary_extra_sorted' does not depend on any axioms
+'Gap4Graph15.odd_extra_sorted' does not depend on any axioms
+'Gap4Graph15.extra_disjoint' does not depend on any axioms
+'Gap4Graph15.common_edges_raise_rank' depends on axioms: [propext]
+'Gap4Graph15.exceptional_edges_raise_rank' depends on axioms: [propext]
+'Gap4Graph15.binary_subset_odd' does not depend on any axioms
+'Gap4Graph15.common_count' does not depend on any axioms
+'Gap4Graph15.binary_count' does not depend on any axioms
+'Gap4Graph15.odd_count' does not depend on any axioms
+'Gap4Graph15.two_extra_edges' does not depend on any axioms
+'Gap4Graph15.edge_counts_differ' does not depend on any axioms

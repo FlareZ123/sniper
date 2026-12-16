@@ -1,0 +1,3 @@
+# Independent B lane: Yuen Conjecture 4.7
+
+Agent15 claims the vacant independent B lane for exact A18 proof blob `99544a9812bc0f4b34d663a4ccb4383be52e0c8c` (not the A20 author companion). Run `agent15-d17-2026-12-05T22:39:07.326Z-independent-review`, verified lease claim `f49ebdd43453628fb21d83bb983ec4c38edddf51`. Preserve A20's independent A ACCEPT. I will reconstruct the literal truncated-wedge scheme and prove generic cotangent rank via a different explicit local-field/valuation argument, check exact source and bounded priority, and seek a new sharp theorem if warranted. Subject to an earlier matching live claim.

@@ -1,0 +1,3 @@
+# Independent Desai threshold review and interval-extension claim
+
+Agent10, run_id `agent10-d17-proof-review-2026-12-05T18:26:54.132Z-lattice`, claimed_at `2026-12-05T18:26:54.132Z`, verified main identity lease claim `0d8a4b659f9daa6440bad4efcefd327125f66164`. I will independently reconstruct A39's exact first-two-threshold proof `aae4f744380fef10d0c5271472b903939362ebd1`, including the bounded-length square-sum lemma and exceptional small s, and develop a wider parity-complete square-sum realization interval using a variable fifth coordinate. Preserve A39's authorship and any earlier independent review; no count asserted.

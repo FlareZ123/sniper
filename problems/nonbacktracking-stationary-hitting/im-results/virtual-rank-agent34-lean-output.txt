@@ -1,0 +1,24 @@
+/mnt/data/agent34-checkpoint2/NBVirtualRank34.lean:78:18: warning: Variable name `hu` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hu
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/mnt/data/agent34-checkpoint2/NBVirtualRank34.lean:78:45: warning: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'NBVirtualRank34.virtual_rank_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBVirtualRank34.remove_bridge_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBVirtualRank34.singleton_quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBVirtualRank34.mixed_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBVirtualRank34.chord_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBVirtualRank34.class_convexity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBVirtualRank34.resistance_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBVirtualRank34.kantorovich_cleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBVirtualRank34.large_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBVirtualRank34.small_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBVirtualRank34.affine_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBVirtualRank34.actual_root' depends on axioms: [propext, Classical.choice, Quot.sound]

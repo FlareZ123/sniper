@@ -1,0 +1,59 @@
+name: Q1 cone u11 squared-modulus census (Agent 10)
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Exact research commit containing the checker
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+      - name: Install nauty
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y nauty
+      - name: Exact census and disconnected component maximization
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p census10
+          git rev-parse HEAD | tee census10/revision.txt
+          dpkg-query -W nauty | tee census10/nauty.txt
+          g++ -O3 -std=c++17 problems/nonbacktracking-stationary-hitting/sims/cubic_lift10.cpp -o /tmp/cubic_lift10
+          for n in 6 8 10 12 14 16 18 20 22; do
+            nauty-geng -q -c -t -d3 -D3 "$n" | /tmp/cubic_lift10 97 9409 8092 "$n" | tee "census10/n$n.txt"
+          done
+          python3 - <<'PY' | tee census10/summary.txt
+          import re
+          from pathlib import Path
+          # Connected triangle-free cubic counts independently tabulated at
+          # https://houseofgraphs.org/Cubic
+          counts=dict(zip(range(6,23,2),[1,2,6,22,110,792,7805,97546,1435720]))
+          mx={}
+          for n,count in counts.items():
+              rows=Path(f'census10/n{n}.txt').read_text().splitlines()
+              assert int(re.search(r'total=(\d+)',rows[0])[1])==count
+              hist=[tuple(map(int,re.fullmatch(r'nullity=(\d+) modp=(\d+) deep=(\d+)',row).groups())) for row in rows[1:]]
+              assert sum(a for _,a,b in hist)==sum(b for _,a,b in hist)==count
+              mx[n]=max(k for k,a,b in hist if b)
+          dp={0:0}
+          for n in range(2,23,2):
+              options=[dp[n-k]+v for k,v in mx.items() if n-k in dp]
+              if options: dp[n]=max(options)
+          print('connected deep-nullity maxima:',mx)
+          print('all 22-vertex cubic triangle-free graphs: max deep nullity',dp[22])
+          print('u11 gate:', 'EXCLUDED' if dp[22]<4 else 'SURVIVES')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cone-u11-census
+          path: census10

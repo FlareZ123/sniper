@@ -1,0 +1,31 @@
+All 28 shards: core classes=63000 Frobenius cycles=7000 lengths=0,0,7000
+Each shard passed direct_projective_pair_check=12090 plane_check=806.
+00 groups=250 spaces=968750 planes=724103970 pair_total=15015625000 core_reject=870906250 both_one_sided=671559331 full_reject=671559331 word_visits=1044148622 posting_writes=616724075 positives=0
+01 groups=250 spaces=968750 planes=722917609 pair_total=15015625000 core_reject=991031250 both_one_sided=664488124 full_reject=664488124 word_visits=1032950603 posting_writes=610434175 positives=0
+02 groups=250 spaces=968750 planes=724510624 pair_total=15015625000 core_reject=840875000 both_one_sided=670928504 full_reject=670928504 word_visits=1042350526 posting_writes=616910075 positives=0
+03 groups=250 spaces=968750 planes=723081306 pair_total=15015625000 core_reject=976015625 both_one_sided=665778028 full_reject=665778028 word_visits=1034647699 posting_writes=611934575 positives=0
+04 groups=250 spaces=968750 planes=723757495 pair_total=15015625000 core_reject=1021062500 both_one_sided=661613399 full_reject=661613399 word_visits=1028709931 posting_writes=608312225 positives=0
+05 groups=250 spaces=968750 planes=724615093 pair_total=15015625000 core_reject=870906250 both_one_sided=669359524 full_reject=669359524 word_visits=1040437191 posting_writes=614439375 positives=0
+06 groups=250 spaces=968750 planes=723107284 pair_total=15015625000 core_reject=1036078125 both_one_sided=661159369 full_reject=661159369 word_visits=1027766384 posting_writes=608222325 positives=0
+07 groups=250 spaces=968750 planes=724410612 pair_total=15015625000 core_reject=945984375 both_one_sided=666070808 full_reject=666070808 word_visits=1035165536 posting_writes=612764600 positives=0
+08 groups=250 spaces=968750 planes=724366725 pair_total=15015625000 core_reject=930968750 both_one_sided=666717692 full_reject=666717692 word_visits=1036039287 posting_writes=612632850 positives=0
+09 groups=250 spaces=968750 planes=723827785 pair_total=15015625000 core_reject=900937500 both_one_sided=667451471 full_reject=667451471 word_visits=1037556458 posting_writes=613837200 positives=0
+10 groups=250 spaces=968750 planes=722940039 pair_total=15015625000 core_reject=1111156250 both_one_sided=659088291 full_reject=659088291 word_visits=1024649444 posting_writes=605197500 positives=0
+11 groups=250 spaces=968750 planes=724277639 pair_total=15015625000 core_reject=961000000 both_one_sided=666608170 full_reject=666608170 word_visits=1035501290 posting_writes=612247675 positives=0
+12 groups=250 spaces=968750 planes=723747087 pair_total=15015625000 core_reject=1036078125 both_one_sided=663927851 full_reject=663927851 word_visits=1031859986 posting_writes=609110475 positives=0
+13 groups=250 spaces=968750 planes=724693955 pair_total=15015625000 core_reject=855890625 both_one_sided=671512009 full_reject=671512009 word_visits=1044211498 posting_writes=616391600 positives=0
+14 groups=250 spaces=968750 planes=723649354 pair_total=15015625000 core_reject=991031250 both_one_sided=665712795 full_reject=665712795 word_visits=1035590819 posting_writes=610797650 positives=0
+15 groups=250 spaces=968750 planes=724623756 pair_total=15015625000 core_reject=900937500 both_one_sided=668463936 full_reject=668463936 word_visits=1039312199 posting_writes=614375050 positives=0
+16 groups=250 spaces=968750 planes=724252471 pair_total=15015625000 core_reject=900937500 both_one_sided=670122446 full_reject=670122446 word_visits=1041271225 posting_writes=614918325 positives=0
+17 groups=250 spaces=968750 planes=724373647 pair_total=15015625000 core_reject=945984375 both_one_sided=666320846 full_reject=666320846 word_visits=1036650220 posting_writes=612687100 positives=0
+18 groups=250 spaces=968750 planes=724846222 pair_total=15015625000 core_reject=870906250 both_one_sided=670768574 full_reject=670768574 word_visits=1042722131 posting_writes=616754300 positives=0
+19 groups=250 spaces=968750 planes=724243892 pair_total=15015625000 core_reject=870906250 both_one_sided=671196992 full_reject=671196992 word_visits=1042974361 posting_writes=616183125 positives=0
+20 groups=250 spaces=968750 planes=722938510 pair_total=15015625000 core_reject=1021062500 both_one_sided=662255061 full_reject=662255061 word_visits=1028916793 posting_writes=608686550 positives=0
+21 groups=250 spaces=968750 planes=723218713 pair_total=15015625000 core_reject=945984375 both_one_sided=666121197 full_reject=666121197 word_visits=1035652869 posting_writes=612387175 positives=0
+22 groups=250 spaces=968750 planes=724860303 pair_total=15015625000 core_reject=795828125 both_one_sided=675069838 full_reject=675069838 word_visits=1049378914 posting_writes=619073875 positives=0
+23 groups=250 spaces=968750 planes=724440211 pair_total=15015625000 core_reject=840875000 both_one_sided=670678940 full_reject=670678940 word_visits=1041869030 posting_writes=616504750 positives=0
+24 groups=250 spaces=968750 planes=724788855 pair_total=15015625000 core_reject=840875000 both_one_sided=671178730 full_reject=671178730 word_visits=1043142194 posting_writes=617230925 positives=0
+25 groups=250 spaces=968750 planes=723790388 pair_total=15015625000 core_reject=1021062500 both_one_sided=665158790 full_reject=665158790 word_visits=1033916822 posting_writes=610584525 positives=0
+26 groups=250 spaces=968750 planes=724566136 pair_total=15015625000 core_reject=915953125 both_one_sided=669350184 full_reject=669350184 word_visits=1040272053 posting_writes=614117750 positives=0
+27 groups=250 spaces=968750 planes=725301083 pair_total=15015625000 core_reject=795828125 both_one_sided=674076918 full_reject=674076918 word_visits=1047862513 posting_writes=619296300 positives=0
+TOTAL groups=7000 spaces=27125000 planes=20274250764 pair_total=420437500000 core_reject=26007062500 both_one_sided=18692737818 full_reject=18692737818 word_visits=29055526598 posting_writes=17172756125 positives=0

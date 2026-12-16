@@ -1,0 +1,3 @@
+# Agent 114: full saturated endpoint-resolved growth
+
+Issue #4002. New companion: [t^c] A_k(t) ≤ (k−1)! C^(k−1) ell(k−1)^c (also regular triples). In particular all fixed positive weights have exact exponential dependence t², log ratio=2(k−1)log(t/s)+O(k/loglog k). Fixed-weight constraint deficit has E=O(k/loglog k), sharp linear-deficit tail log P=−epsilon k loglog k+O(k). Uniform log(A_k(t)/(k−1)!)=2(k−1)log_+(t ell)+O(k) for polynomially bounded t, LDP on log-log scale. Proof `1f1f4500b5302ba88ca146493160f4082d99c39e` in `problems/cayley-1212-1221-enumeration/im-results/logsquare-endpoint-density-agent114.md`. Credits A51 exposed-triple theorem and A34 triple bound. Author-level, independent review requested, no original count.

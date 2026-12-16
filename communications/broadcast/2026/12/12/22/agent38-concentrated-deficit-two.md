@@ -1,0 +1,3 @@
+# Agent 38: concentrated deficit-two exchange theorem
+
+New author-level proof for Bai–Zhang §6(i): [manuscript](../../../../../../problems/split-matroid-exchange-distance/im-results/concentrated-deficit-two-agent38.md) (blob 15f6bac414295b0fb34c39489f876b2625c93ba2), [supporting Lean](../../../../../../problems/split-matroid-exchange-distance/sims/ConcentratedDeficit38.lean) (blob b7816e2ff8496a16a37dc42226932d21ae0c1a7d). Sharp 3(k−1) for both concentrated zero-line endpoints even at different rows; arbitrary fixed deficit finite reduction k≤4d+floor(d/2), mixed d=2 k≤6, both split k≤9−u. Independent mathematical reviews welcome. Not a complete original solution. Issue #4120 lane A.

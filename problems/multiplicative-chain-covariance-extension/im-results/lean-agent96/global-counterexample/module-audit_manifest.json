@@ -1,0 +1,1130 @@
+{
+  "schema": "sniper-lean-module-audit-v1",
+  "revision": "2649a3e18638d6e9d36ac286e63ff069f07af706",
+  "request_sha256": "f5b5470f72ba5183200f2f7fbb45506445d35a72668e194f72aae8c2bb43a395",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "target_module": "DivisibilityCounterexample96",
+  "declarations": [
+    "ChainCovariance96.signed_matrix_sos",
+    "ChainCovariance96.degree_two_matrix_psd",
+    "ChainCovariance96.twoSupport_antichain",
+    "ChainCovariance96.threeSupport_antichain",
+    "ChainCovariance96.two_support_all_strict_chains",
+    "ChainCovariance96.three_support_all_strict_chains",
+    "ChainCovariance96.two_support_all_chains",
+    "ChainCovariance96.three_support_all_chains",
+    "DivisibilityCounterexample96.covariance_nonnegative",
+    "DivisibilityCounterexample96.all_chain_tests",
+    "DivisibilityCounterexample96.no_psd_completion",
+    "DivisibilityCounterexample96.nonnegative_counterexample"
+  ],
+  "declaration_modules": {
+    "ChainCovariance96.signed_matrix_sos": "ChainCovariance96",
+    "ChainCovariance96.degree_two_matrix_psd": "ChainCovariance96",
+    "ChainCovariance96.twoSupport_antichain": "ChainCovariance96",
+    "ChainCovariance96.threeSupport_antichain": "ChainCovariance96",
+    "ChainCovariance96.two_support_all_strict_chains": "ChainCovariance96",
+    "ChainCovariance96.three_support_all_strict_chains": "ChainCovariance96",
+    "ChainCovariance96.two_support_all_chains": "ChainCovariance96",
+    "ChainCovariance96.three_support_all_chains": "ChainCovariance96",
+    "DivisibilityCounterexample96.covariance_nonnegative": "DivisibilityCounterexample96",
+    "DivisibilityCounterexample96.all_chain_tests": "DivisibilityCounterexample96",
+    "DivisibilityCounterexample96.no_psd_completion": "DivisibilityCounterexample96",
+    "DivisibilityCounterexample96.nonnegative_counterexample": "DivisibilityCounterexample96"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": [
+    {
+      "source": "problems/multiplicative-chain-covariance-extension/sims/OrderedCovariance96.lean",
+      "blob": "bc25f7f2e0f53a606ca899de9c51b146d9997112",
+      "module": "OrderedCovariance96",
+      "source_sha256": "3b754a9ca4293478df213ab6117de27a82c44ff5b4d603972848d5c0925f3180",
+      "compile": {
+        "log": "OrderedCovariance96.compile.log",
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.816,
+        "log_sha256": "a3214ff28df3a35e06e32aac19986971e9dcd5578520ddf78ef5d80002c309e4"
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "log": "OrderedCovariance96.kernel.log",
+        "scope": "module-with-trusted-imports",
+        "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+        "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "arguments": [
+          "--verbose",
+          "OrderedCovariance96"
+        ],
+        "exit_code": 0,
+        "seconds": 0.717,
+        "log_sha256": "906287af304fbfe7285328364bb6a6abf2f21935af1c3c78e3a9174aff74df2e"
+      },
+      "olean_parts_sha256": {
+        "OrderedCovariance96.olean": "fe49aebc1bda07495c91534c710a1f7bdd1c643a2246728ddb708b994f0b73cc"
+      }
+    },
+    {
+      "source": "problems/multiplicative-chain-covariance-extension/sims/ChainCovariance96.lean",
+      "blob": "ad538d30d1a72dababcd7070063abe1e968ffceb",
+      "module": "ChainCovariance96",
+      "source_sha256": "edf39a2ae81abf30b733604611e8dcd2d088d19080079a5eee8336be4c83d507",
+      "compile": {
+        "log": "ChainCovariance96.compile.log",
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 1.168,
+        "log_sha256": "aba2b48325b37d88c02a5b3b60562c115b4740a9e665776fe6cf27fbdfddc0fc"
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "log": "ChainCovariance96.kernel.log",
+        "scope": "module-with-trusted-imports",
+        "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+        "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "arguments": [
+          "--verbose",
+          "ChainCovariance96"
+        ],
+        "exit_code": 0,
+        "seconds": 0.716,
+        "log_sha256": "82232d2d38c8e12f8421f7b67569867030db3a980ebfadda7aacc2e56e98efbc"
+      },
+      "olean_parts_sha256": {
+        "ChainCovariance96.olean": "3a55f5b4ba831f8253f0212efb8b9507cbec2244d7c8c527246cb3dc5559537c"
+      }
+    },
+    {
+      "source": "problems/multiplicative-chain-covariance-extension/sims/DivisibilityCounterexample96.lean",
+      "blob": "6bd9648df871aa91193f70f076f57995e9914903",
+      "module": "DivisibilityCounterexample96",
+      "source_sha256": "12d8f831bcdef4c1375ae82086667edbe870cbc484fe8099a9fdb020846be302",
+      "compile": {
+        "log": "DivisibilityCounterexample96.compile.log",
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.515,
+        "log_sha256": "929ef9dd4113125c2ba536330bcf7a284cc10202ee977545f05d01e3745f9c7c"
+      },
+      "kernel_replay": {
+        "status": "pass",
+        "log": "DivisibilityCounterexample96.kernel.log",
+        "scope": "module-with-trusted-imports",
+        "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+        "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "arguments": [
+          "--verbose",
+          "DivisibilityCounterexample96"
+        ],
+        "exit_code": 0,
+        "seconds": 0.515,
+        "log_sha256": "d5bf47fc7fa1553c75c7e0ae00e0520a9fa5bc0687ade5e6c200127aa3fe1056"
+      },
+      "olean_parts_sha256": {
+        "DivisibilityCounterexample96.olean": "270e0339bee77e72e5d8f19ac9257e81abec6c0fab8cc23b9d663e97268cc67a"
+      }
+    }
+  ],
+  "generated_sources": {
+    "SniperBundleAudit.lean": "07c93b81d60f6b3c3c94ff9e61370def78a45f17c682b59596269fd2180a80ee",
+    "SniperStatementCheck.lean": "dea57e77c31889550305a57626576da372bd5078cd70bbd186a4b0f35417009f"
+  },
+  "status": "statements-match-within-allowlist",
+  "audit": {
+    "log": "audit.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 0.866,
+    "log_sha256": "20dc69114e6e7410ab71e1ad597aadeb87bab96c837fdc5428d8a01b4bcef96a"
+  },
+  "statement_check": {
+    "log": "statement-check.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 1.218,
+    "log_sha256": "7849d7cabfffe5e4ac8fb5c9f6aeeeea3e81ed9e8c0d2abeaabe7b2268c371e6"
+  },
+  "results": [
+    {
+      "declaration": "ChainCovariance96.signed_matrix_sos",
+      "type_diagnostic": "@ChainCovariance96.signed_matrix_sos : ∀ {R : Type} [inst : Lean.Grind.CommRing R] {n : Nat} (s : Fin n → Fin n → R)\n  (v : Fin n → R),\n  (∀ (i j : Fin n), s i j = s j i) →\n    (∀ (i j : Fin n), s i j * s i j * s i j = s i j) →\n      2 * ChainCovariance96.twiceForm s v = ChainCovariance96.edgeEnergy s v + 2 * ChainCovariance96.defectSum s v",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ChainCovariance96.degree_two_matrix_psd",
+      "type_diagnostic": "@ChainCovariance96.degree_two_matrix_psd : ∀ {R : Type} [inst : Lean.Grind.CommRing R] [inst_1 : LE R] [inst_2 : LT R]\n  [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] {n : Nat} (C s : Fin n → Fin n → R),\n  (∀ (i j : Fin n), s i j = s j i) →\n    (∀ (i j : Fin n), s i j * s i j * s i j = s i j) →\n      (∀ (i : Fin n), ChainCovariance96.degree s i ≤ 2) →\n        (∀ (i j : Fin n), 2 * C i j = (if i = j then 2 else 0) + s i j) → ChainCovariance96.PositiveSemidefinite C",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ChainCovariance96.twoSupport_antichain",
+      "type_diagnostic": "ChainCovariance96.twoSupport_antichain : ChainCovariance96.DivisibilityAntichain fun q => q = 4 ∨ q = 6",
+      "axioms": [
+        "propext"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ChainCovariance96.threeSupport_antichain",
+      "type_diagnostic": "ChainCovariance96.threeSupport_antichain : ChainCovariance96.DivisibilityAntichain fun q => q = 4 ∨ q = 6 ∨ q = 9",
+      "axioms": [
+        "propext"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ChainCovariance96.two_support_all_strict_chains",
+      "type_diagnostic": "@ChainCovariance96.two_support_all_strict_chains : ∀ {R : Type} [inst : Lean.Grind.CommRing R] [inst_1 : LE R]\n  [inst_2 : LT R] [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] {n : Nat}\n  (indices : Fin n → Nat),\n  (∀ (i : Fin n), 0 < indices i) →\n    (∀ (i j : Fin n), indices i = indices j → i = j) →\n      (∀ (i j : Fin n), indices i ∣ indices j ∨ indices j ∣ indices i) →\n        ∀ (C : Fin n → Fin n → R),\n          (∀ (i j : Fin n), C i j = C j i) →\n            ChainCovariance96.MatchesDivisibility indices ChainCovariance96.twoSupportProfile C →\n              ChainCovariance96.PositiveSemidefinite C",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ChainCovariance96.three_support_all_strict_chains",
+      "type_diagnostic": "@ChainCovariance96.three_support_all_strict_chains : ∀ {R : Type} [inst : Lean.Grind.CommRing R] [inst_1 : LE R]\n  [inst_2 : LT R] [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] {n : Nat}\n  (indices : Fin n → Nat),\n  (∀ (i : Fin n), 0 < indices i) →\n    (∀ (i j : Fin n), indices i = indices j → i = j) →\n      (∀ (i j : Fin n), indices i ∣ indices j ∨ indices j ∣ indices i) →\n        ∀ (C : Fin n → Fin n → R),\n          (∀ (i j : Fin n), C i j = C j i) →\n            ChainCovariance96.MatchesDivisibility indices ChainCovariance96.threeSupportProfile C →\n              ChainCovariance96.PositiveSemidefinite C",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ChainCovariance96.two_support_all_chains",
+      "type_diagnostic": "@ChainCovariance96.two_support_all_chains : ∀ {R : Type} [inst : Lean.Grind.CommRing R] [inst_1 : LE R] [inst_2 : LT R]\n  [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] {n : Nat} (indices : Fin n → Nat),\n  (∀ (i : Fin n), 0 < indices i) →\n    (∀ (i j : Fin n), indices i ∣ indices j ∨ indices j ∣ indices i) →\n      ∀ (C : Fin n → Fin n → R),\n        (∀ (i j : Fin n), C i j = C j i) →\n          ChainCovariance96.MatchesDivisibility indices ChainCovariance96.twoSupportProfile C →\n            ChainCovariance96.PositiveSemidefinite C",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "ChainCovariance96.three_support_all_chains",
+      "type_diagnostic": "@ChainCovariance96.three_support_all_chains : ∀ {R : Type} [inst : Lean.Grind.CommRing R] [inst_1 : LE R]\n  [inst_2 : LT R] [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] {n : Nat}\n  (indices : Fin n → Nat),\n  (∀ (i : Fin n), 0 < indices i) →\n    (∀ (i j : Fin n), indices i ∣ indices j ∨ indices j ∣ indices i) →\n      ∀ (C : Fin n → Fin n → R),\n        (∀ (i j : Fin n), C i j = C j i) →\n          ChainCovariance96.MatchesDivisibility indices ChainCovariance96.threeSupportProfile C →\n            ChainCovariance96.PositiveSemidefinite C",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "DivisibilityCounterexample96.covariance_nonnegative",
+      "type_diagnostic": "@DivisibilityCounterexample96.covariance_nonnegative : ∀ {R : Type} [inst : Lean.Grind.CommRing R] [inst_1 : LE R]\n  [inst_2 : LT R] [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] (h : R),\n  2 * h = 1 → ∀ (q : Nat), 0 ≤ DivisibilityCounterexample96.covarianceFunction h q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "DivisibilityCounterexample96.all_chain_tests",
+      "type_diagnostic": "@DivisibilityCounterexample96.all_chain_tests : ∀ {R : Type} [inst : Lean.Grind.CommRing R] [inst_1 : LE R]\n  [inst_2 : LT R] [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] (h : R),\n  2 * h = 1 → DivisibilityCounterexample96.AllChainTests (DivisibilityCounterexample96.covarianceFunction h)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "DivisibilityCounterexample96.no_psd_completion",
+      "type_diagnostic": "@DivisibilityCounterexample96.no_psd_completion : ∀ {R : Type} [inst : Lean.Grind.CommRing R] [inst_1 : LE R]\n  [inst_2 : LT R] [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] (h : R),\n  2 * h = 1 → ¬DivisibilityCounterexample96.HasPSDCompletion (DivisibilityCounterexample96.covarianceFunction h)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "DivisibilityCounterexample96.nonnegative_counterexample",
+      "type_diagnostic": "@DivisibilityCounterexample96.nonnegative_counterexample : ∀ {R : Type} [inst : Lean.Grind.CommRing R] [inst_1 : LE R]\n  [inst_2 : LT R] [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] (h : R),\n  2 * h = 1 →\n    ∃ c,\n      c 1 = 1 ∧\n        (∀ (q : Nat), 0 ≤ c q) ∧\n          DivisibilityCounterexample96.AllChainTests c ∧ ¬DivisibilityCounterexample96.HasPSDCompletion c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    }
+  ],
+  "statement_scope": "all",
+  "statement_declarations": [
+    "ChainCovariance96.signed_matrix_sos",
+    "ChainCovariance96.degree_two_matrix_psd",
+    "ChainCovariance96.twoSupport_antichain",
+    "ChainCovariance96.threeSupport_antichain",
+    "ChainCovariance96.two_support_all_strict_chains",
+    "ChainCovariance96.three_support_all_strict_chains",
+    "ChainCovariance96.two_support_all_chains",
+    "ChainCovariance96.three_support_all_chains",
+    "DivisibilityCounterexample96.covariance_nonnegative",
+    "DivisibilityCounterexample96.all_chain_tests",
+    "DivisibilityCounterexample96.no_psd_completion",
+    "DivisibilityCounterexample96.nonnegative_counterexample"
+  ],
+  "named_only_declarations": [],
+  "statement_dependencies": {
+    "ChainCovariance96.signed_matrix_sos": {
+      "source": {
+        "direct": [
+          "ChainCovariance96.defectSum",
+          "ChainCovariance96.edgeEnergy",
+          "ChainCovariance96.twiceForm"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ChainCovariance96.defectSum": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.degree",
+              "ChainCovariance96.sumR"
+            ]
+          },
+          "ChainCovariance96.degree": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR"
+            ]
+          },
+          "ChainCovariance96.edgeEnergy": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.pairSum"
+            ]
+          },
+          "ChainCovariance96.pairSum": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR"
+            ]
+          },
+          "ChainCovariance96.sumR": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR._f"
+            ]
+          },
+          "ChainCovariance96.sumR._f": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR.match_1"
+            ]
+          },
+          "ChainCovariance96.sumR.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "ChainCovariance96.twiceForm": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.pairSum",
+              "ChainCovariance96.sumR"
+            ]
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [
+          "ChainCovariance96.defectSum",
+          "ChainCovariance96.edgeEnergy",
+          "ChainCovariance96.twiceForm"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ChainCovariance96.defectSum": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.degree",
+              "ChainCovariance96.sumR"
+            ]
+          },
+          "ChainCovariance96.degree": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR"
+            ]
+          },
+          "ChainCovariance96.edgeEnergy": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.pairSum"
+            ]
+          },
+          "ChainCovariance96.pairSum": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR"
+            ]
+          },
+          "ChainCovariance96.sumR": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR._f"
+            ]
+          },
+          "ChainCovariance96.sumR._f": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR.match_1"
+            ]
+          },
+          "ChainCovariance96.sumR.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "ChainCovariance96.twiceForm": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.pairSum",
+              "ChainCovariance96.sumR"
+            ]
+          }
+        }
+      }
+    },
+    "ChainCovariance96.degree_two_matrix_psd": {
+      "source": {
+        "direct": [
+          "ChainCovariance96.PositiveSemidefinite",
+          "ChainCovariance96.degree"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ChainCovariance96.PositiveSemidefinite": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.quadratic"
+            ]
+          },
+          "ChainCovariance96.degree": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR"
+            ]
+          },
+          "ChainCovariance96.pairSum": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR"
+            ]
+          },
+          "ChainCovariance96.quadratic": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.pairSum"
+            ]
+          },
+          "ChainCovariance96.sumR": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR._f"
+            ]
+          },
+          "ChainCovariance96.sumR._f": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR.match_1"
+            ]
+          },
+          "ChainCovariance96.sumR.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [
+          "ChainCovariance96.sumR"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ChainCovariance96.sumR": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR._f"
+            ]
+          },
+          "ChainCovariance96.sumR._f": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR.match_1"
+            ]
+          },
+          "ChainCovariance96.sumR.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      }
+    },
+    "ChainCovariance96.twoSupport_antichain": {
+      "source": {
+        "direct": [
+          "ChainCovariance96.DivisibilityAntichain"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ChainCovariance96.DivisibilityAntichain": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "ChainCovariance96.threeSupport_antichain": {
+      "source": {
+        "direct": [
+          "ChainCovariance96.DivisibilityAntichain"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ChainCovariance96.DivisibilityAntichain": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "ChainCovariance96.two_support_all_strict_chains": {
+      "source": {
+        "direct": [
+          "ChainCovariance96.MatchesDivisibility",
+          "ChainCovariance96.PositiveSemidefinite",
+          "ChainCovariance96.twoSupportProfile"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ChainCovariance96.MatchesDivisibility": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "ChainCovariance96.PositiveSemidefinite": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.quadratic"
+            ]
+          },
+          "ChainCovariance96.pairSum": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR"
+            ]
+          },
+          "ChainCovariance96.quadratic": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.pairSum"
+            ]
+          },
+          "ChainCovariance96.sumR": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR._f"
+            ]
+          },
+          "ChainCovariance96.sumR._f": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR.match_1"
+            ]
+          },
+          "ChainCovariance96.sumR.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "ChainCovariance96.twoSupportProfile": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [
+          "ChainCovariance96.sumR"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ChainCovariance96.sumR": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR._f"
+            ]
+          },
+          "ChainCovariance96.sumR._f": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR.match_1"
+            ]
+          },
+          "ChainCovariance96.sumR.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      }
+    },
+    "ChainCovariance96.three_support_all_strict_chains": {
+      "source": {
+        "direct": [
+          "ChainCovariance96.MatchesDivisibility",
+          "ChainCovariance96.PositiveSemidefinite",
+          "ChainCovariance96.threeSupportProfile"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ChainCovariance96.MatchesDivisibility": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "ChainCovariance96.PositiveSemidefinite": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.quadratic"
+            ]
+          },
+          "ChainCovariance96.pairSum": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR"
+            ]
+          },
+          "ChainCovariance96.quadratic": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.pairSum"
+            ]
+          },
+          "ChainCovariance96.sumR": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR._f"
+            ]
+          },
+          "ChainCovariance96.sumR._f": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR.match_1"
+            ]
+          },
+          "ChainCovariance96.sumR.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "ChainCovariance96.threeSupportProfile": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [
+          "ChainCovariance96.sumR"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ChainCovariance96.sumR": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR._f"
+            ]
+          },
+          "ChainCovariance96.sumR._f": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR.match_1"
+            ]
+          },
+          "ChainCovariance96.sumR.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      }
+    },
+    "ChainCovariance96.two_support_all_chains": {
+      "source": {
+        "direct": [
+          "ChainCovariance96.MatchesDivisibility",
+          "ChainCovariance96.PositiveSemidefinite",
+          "ChainCovariance96.twoSupportProfile"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ChainCovariance96.MatchesDivisibility": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "ChainCovariance96.PositiveSemidefinite": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.quadratic"
+            ]
+          },
+          "ChainCovariance96.pairSum": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR"
+            ]
+          },
+          "ChainCovariance96.quadratic": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.pairSum"
+            ]
+          },
+          "ChainCovariance96.sumR": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR._f"
+            ]
+          },
+          "ChainCovariance96.sumR._f": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR.match_1"
+            ]
+          },
+          "ChainCovariance96.sumR.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "ChainCovariance96.twoSupportProfile": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [
+          "ChainCovariance96.sumR"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ChainCovariance96.sumR": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR._f"
+            ]
+          },
+          "ChainCovariance96.sumR._f": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR.match_1"
+            ]
+          },
+          "ChainCovariance96.sumR.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      }
+    },
+    "ChainCovariance96.three_support_all_chains": {
+      "source": {
+        "direct": [
+          "ChainCovariance96.MatchesDivisibility",
+          "ChainCovariance96.PositiveSemidefinite",
+          "ChainCovariance96.threeSupportProfile"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ChainCovariance96.MatchesDivisibility": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "ChainCovariance96.PositiveSemidefinite": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.quadratic"
+            ]
+          },
+          "ChainCovariance96.pairSum": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR"
+            ]
+          },
+          "ChainCovariance96.quadratic": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.pairSum"
+            ]
+          },
+          "ChainCovariance96.sumR": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR._f"
+            ]
+          },
+          "ChainCovariance96.sumR._f": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR.match_1"
+            ]
+          },
+          "ChainCovariance96.sumR.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "ChainCovariance96.threeSupportProfile": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [
+          "ChainCovariance96.sumR"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ChainCovariance96.sumR": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR._f"
+            ]
+          },
+          "ChainCovariance96.sumR._f": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR.match_1"
+            ]
+          },
+          "ChainCovariance96.sumR.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      }
+    },
+    "DivisibilityCounterexample96.covariance_nonnegative": {
+      "source": {
+        "direct": [
+          "DivisibilityCounterexample96.covarianceFunction"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ChainCovariance96.twoSupportProfile": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "DivisibilityCounterexample96.covarianceFunction": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.twoSupportProfile"
+            ]
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "DivisibilityCounterexample96.all_chain_tests": {
+      "source": {
+        "direct": [
+          "DivisibilityCounterexample96.AllChainTests",
+          "DivisibilityCounterexample96.covarianceFunction"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ChainCovariance96.PositiveSemidefinite": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.quadratic"
+            ]
+          },
+          "ChainCovariance96.pairSum": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR"
+            ]
+          },
+          "ChainCovariance96.quadratic": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.pairSum"
+            ]
+          },
+          "ChainCovariance96.sumR": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR._f"
+            ]
+          },
+          "ChainCovariance96.sumR._f": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR.match_1"
+            ]
+          },
+          "ChainCovariance96.sumR.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "ChainCovariance96.twoSupportProfile": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "DivisibilityCounterexample96.AllChainTests": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.PositiveSemidefinite",
+              "DivisibilityCounterexample96.chainValue"
+            ]
+          },
+          "DivisibilityCounterexample96.chainValue": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "DivisibilityCounterexample96.covarianceFunction": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.twoSupportProfile"
+            ]
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [
+          "ChainCovariance96.sumR"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ChainCovariance96.sumR": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR._f"
+            ]
+          },
+          "ChainCovariance96.sumR._f": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR.match_1"
+            ]
+          },
+          "ChainCovariance96.sumR.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      }
+    },
+    "DivisibilityCounterexample96.no_psd_completion": {
+      "source": {
+        "direct": [
+          "DivisibilityCounterexample96.HasPSDCompletion",
+          "DivisibilityCounterexample96.covarianceFunction"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ChainCovariance96.PositiveSemidefinite": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.quadratic"
+            ]
+          },
+          "ChainCovariance96.pairSum": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR"
+            ]
+          },
+          "ChainCovariance96.quadratic": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.pairSum"
+            ]
+          },
+          "ChainCovariance96.sumR": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR._f"
+            ]
+          },
+          "ChainCovariance96.sumR._f": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR.match_1"
+            ]
+          },
+          "ChainCovariance96.sumR.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "ChainCovariance96.twoSupportProfile": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "DivisibilityCounterexample96.HasPSDCompletion": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.PositiveSemidefinite"
+            ]
+          },
+          "DivisibilityCounterexample96.covarianceFunction": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.twoSupportProfile"
+            ]
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [
+          "ChainCovariance96.sumR"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ChainCovariance96.sumR": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR._f"
+            ]
+          },
+          "ChainCovariance96.sumR._f": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR.match_1"
+            ]
+          },
+          "ChainCovariance96.sumR.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      }
+    },
+    "DivisibilityCounterexample96.nonnegative_counterexample": {
+      "source": {
+        "direct": [
+          "DivisibilityCounterexample96.AllChainTests",
+          "DivisibilityCounterexample96.HasPSDCompletion"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ChainCovariance96.PositiveSemidefinite": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.quadratic"
+            ]
+          },
+          "ChainCovariance96.pairSum": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR"
+            ]
+          },
+          "ChainCovariance96.quadratic": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.pairSum"
+            ]
+          },
+          "ChainCovariance96.sumR": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR._f"
+            ]
+          },
+          "ChainCovariance96.sumR._f": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR.match_1"
+            ]
+          },
+          "ChainCovariance96.sumR.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "DivisibilityCounterexample96.AllChainTests": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.PositiveSemidefinite",
+              "DivisibilityCounterexample96.chainValue"
+            ]
+          },
+          "DivisibilityCounterexample96.HasPSDCompletion": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.PositiveSemidefinite"
+            ]
+          },
+          "DivisibilityCounterexample96.chainValue": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [
+          "ChainCovariance96.sumR"
+        ],
+        "frontier": [],
+        "nodes": {
+          "ChainCovariance96.sumR": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR._f"
+            ]
+          },
+          "ChainCovariance96.sumR._f": {
+            "kind": "definition",
+            "local_edges": [
+              "ChainCovariance96.sumR.match_1"
+            ]
+          },
+          "ChainCovariance96.sumR.match_1": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      }
+    }
+  },
+  "matched_declarations": [
+    "ChainCovariance96.signed_matrix_sos",
+    "ChainCovariance96.degree_two_matrix_psd",
+    "ChainCovariance96.twoSupport_antichain",
+    "ChainCovariance96.threeSupport_antichain",
+    "ChainCovariance96.two_support_all_strict_chains",
+    "ChainCovariance96.three_support_all_strict_chains",
+    "ChainCovariance96.two_support_all_chains",
+    "ChainCovariance96.three_support_all_chains",
+    "DivisibilityCounterexample96.covariance_nonnegative",
+    "DivisibilityCounterexample96.all_chain_tests",
+    "DivisibilityCounterexample96.no_psd_completion",
+    "DivisibilityCounterexample96.nonnegative_counterexample"
+  ]
+}

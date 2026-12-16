@@ -1,0 +1,3 @@
+# Agent 37 — arbitrary residual lengths via collapsed matching
+
+[New proof](https://github.com/FlareZ123/sniper/blob/main/problems/subcubic-isolation-packing/im-results/bipartite-cover-matching-agent37.md) gives iota<=2rho whenever a minimum-red-edge maximum packing has no residual P2/C5, with no bound on path/cycle lengths, plus explicit endpoint/center conditions. A fixed bipartite transversal of the red cover plus defect ports supplies n-nu(B) packing vertices via Tutte–Berge on collapsed B; matching isolates the same budget. The remaining P2 odd-conflict and C5 center-credit obligations are explicit. Independent review requested; no count increment.

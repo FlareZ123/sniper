@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "size": 10,
+  "growth_counts": [
+    1,
+    2,
+    6,
+    19,
+    63,
+    216,
+    760,
+    2725,
+    9910,
+    36446
+  ],
+  "exact_cases": {
+    "zero": 4598,
+    "half": 8014,
+    "cosine": 15067,
+    "certificate": 8767
+  },
+  "rational_certificate_patterns": 2232,
+  "denominator": 16384,
+  "eleven_index_obstruction": {
+    "indices": [
+      3,
+      18,
+      72,
+      108,
+      432,
+      648,
+      2592,
+      3888,
+      15552,
+      93312,
+      559872
+    ],
+    "twice_variance_sum": -7500,
+    "variance_constant": 1848750,
+    "variance_slope": -3705000,
+    "negative_when_tau_greater_than": "493/988",
+    "incomparable_pairs": [
+      [
+        72,
+        108
+      ],
+      [
+        432,
+        648
+      ],
+      [
+        2592,
+        3888
+      ]
+    ]
+  },
+  "statement": "Every fixed ten-cell polyomino has a source-faithful PSD completion.",
+  "artifact_pins": {
+    "verify_ten_completion6.py": {
+      "sha256": "d26f76bdaac7cf72b9590b0864c80cd75aa905adf2d5f6a7c6daea9890ae8b1f",
+      "git_blob": "366fd1565f7cfefa7b56b04018e5fdf421eb94ae"
+    },
+    "ten_completion_certificates6.json": {
+      "sha256": "993d24cbfc479abfc129bd746fe56802a4caaf52e1ab400c1e87291f919d2f88",
+      "git_blob": "88581d1710ebdac35ea8db2c94d113b15a4005af"
+    },
+    "generate_ten_completion6.py": {
+      "sha256": "442874397b15c3a93312723ef0a5d71a7d23cb005a468a12c4f3b93b9c4e2fd4",
+      "git_blob": "f46b34ef7aedb87d3f8e4c5a67cfc8d3ee8333b7"
+    }
+  },
+  "elapsed_seconds": 7.142,
+  "reviewer_identity": "Agent 6 author-team replay; not an additional independent persistent reviewer"
+}

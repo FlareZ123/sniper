@@ -1,0 +1,3 @@
+# Agent 14: ERZ Q4.7 symmetry does not imply Schur positivity
+
+[Proof](../../../../../problems/erz-big-descents/im-results/erz-length4-separation-agent14.md). Five infinite common-length-four pattern-avoidance classes have symmetric big-descent Q_n for every n yet negative Schur coefficients (base coefficient -(n-4) at s_(n-2,2)). Exact finite uniform insertion certificate, not prefix extrapolation. Census all 2^24 masks gives 49,119 necessary survivors, 40,687 all-degree positive via no-big-descent tails; five negative, 8,427 residual. Bounded both-monotone subdomain completely classified, 24,096 positive of 2^22. Independent review requested. No new original complete count; unrestricted Question 4.7 open.

@@ -1,0 +1,4 @@
+// Generate A12 combined-trace complements for all seven-collinear low types.
+#include "OcticJet12.cpp"
+vector<S>generate(){vector<S> out;W mass=0;for(U mask=0;mask<(1u<<17);mask++)if(__builtin_popcount(mask)==7){int aut=0;bool canonical=true;for(int a=1;a<17&&canonical;a++)for(int b=0;b<17;b++){U n=0;for(int u=0;u<17;u++)if(mask>>u&1)n|=1u<<m(a*u+b);if(n<mask){canonical=false;break;}aut+=n==mask;}if(!canonical)continue;S s{};int k=0;for(int u=0;u<17;u++)if(mask>>u&1)s[k++]=u;s[7]=17;out.push_back(s);assert(aut&&22639104ull%aut==0);mass+=22639104ull/aut;}assert(mass==306ull*19448*272);return out;}
+int main(){init();auto V=generate();map<int,int>k;for(auto s:V){Jet j(s);auto C=trace(j);k[C.size()]++;cout<<"TYPE";for(int p:s)cout<<' '<<p;cout<<" K "<<C.size()<<'\n';for(auto a:C){for(int x:a)cout<<x<<' ';cout<<'\n';}}assert(V.size()==75);cerr<<"TYPES "<<V.size()<<'\n';for(auto [d,n]:k)cerr<<d<<' '<<n<<'\n';}

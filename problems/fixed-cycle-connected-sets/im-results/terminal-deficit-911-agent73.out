@@ -1,0 +1,19 @@
+Agent73 local exact census and DP, 2026-12-05
+D10 complete covered: (9,6)44 (9,12)560 (10,12)2816; total3420.
+D11 adds (11,6)64 (11,10)128 (11,12)5376; total8988.
+D9 irreducible rmin counts 3:3,4:5,5:3; D10 none; D11 4:6,5:8,6:2.
+D<=8 irreducibles in ear census: D8,p6 count2.
+Abstract overlap minima j1..4: 14,13,11,11; profiles match 16 hardcoded entries.
+D9/10 DP atom subdivision cases 1074.
+D9 s0..6: 37/16,9/4,35/16,67/32,65/32,65/32,129/64.
+D10 s0..5: 115/64,115/64,115/64,115/64,115/64,227/128.
+D9 s0 active tail 9/4; three-diamond no-tail 3621/2048.
+D9 raw r3,4,5,6 subdivision counts 3,23,98,312; maxima 11/4,41/16,37/16,2; two ordered winners each.
+D9 r5 winning edges ((0,2),(0,3),(1,2),(1,3),(1,3),(2,3)), lengths (2,1,1,2,2,1), and reversal.
+C-8 literal checks C6..12: 7 PASS.
+D11 s2,3,4: 263/128; s5:519/256; s6 infeasible.
+D11 full coefficient maxima with two extra root twins, s2,3,4: 263/32,263/16,263/8.
+Constant maxima: 523/64,1003/64,263/8.
+C-9 candidate literal checks C8..12: 5 PASS.
+Local logs git blob hashes: D10 census fa2af036bd94033719f50b1fb039a441bf80cc79; D11 census 426af26ffff0d9062b85527b4d2ab8d3b0546ae8; D9/10 DP 5c2250971176b63d3e9040a114815706159b0f5b.
+C-9 global claim NOT made: s3,4 with exterior cycles >=3 remain.

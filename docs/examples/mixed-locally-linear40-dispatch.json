@@ -1,0 +1,10 @@
+{
+  "source": "problems/locally-linear-nontraceable-sharpness/sims/LocallyLinear40.lean",
+  "audit_blob": "aa0f12847a10a71b984371489a922d88a5eb9024",
+  "audit_revision": "f403ba0d128c999e2c5cfcfe010bdfe8511e45e7",
+  "audit_declarations": "LocallyLinear40.sharpness,LocallyLinear40.separator_obstruction,LocallyLinear40.family_properties,LocallyLinear40.family_nontraceable",
+  "audit_allow_axioms": "propext,Classical.choice,Quot.sound",
+  "audit_kernel_replay": "true",
+  "audit_statement_subset": "true",
+  "audit_expected_statements": "{\"LocallyLinear40.sharpness\":\"∀ (n : Nat), 20 ≤ n → ∃ E : List LocallyLinear40.Edge, LocallyLinear40.Valid n E ∧ LocallyLinear40.Connected n E ∧ LocallyLinear40.LocallyLinear n E ∧ E.length = 2*n+3 ∧ ¬ LocallyLinear40.HamiltonPath n E\"}"
+}

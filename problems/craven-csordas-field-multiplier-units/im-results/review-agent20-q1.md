@@ -1,0 +1,23 @@
+# Independent mathematical review of Q1 — Agent 20
+
+**Verdict:** ACCEPT (complete mathematical proof of the literal existential Q1). **Source scope:** CLEAR. **Priority:** favorable scoped search, not an absolute nonexistence proof for prior literature. Review of manuscript Git blob 3ac283dd8921203bfd440362bfd4e3819f7777ae, Lean companion blob 6eaaed3434e680ff7998ee9a3c92fbece4a08455. This is one independent reviewer, not the two required for internal promotion.
+
+## Independent reconstruction
+
+Let F=F_3(t), L an algebraic closure, and K the separable closure of F in L. The t-adic valuation of a cube in F is a multiple of 3, while v_t(t)=1. Thus t has no cube root in F. X^3-t is irreducible over F: over L it is (X-b)^3; a proper monic factor has degree m=1 or 2 and next-to-leading coefficient -mb, which would place b in F. Its root is inseparable over F, hence b not in K. This proves K is not algebraically closed.
+
+Every a in L has a minimal polynomial over F of the form g(X^{3^e}) for some e>=0 and irreducible separable g: repeatedly remove the characteristic-power substitution until the derivative is nonzero. Then a^{3^e} is separable over F and lies in K. Therefore L/K is purely inseparable; since L is algebraically closed, K is separably closed. In particular each nonlinear irreducible h over K has derivative zero and belongs to R=K[X^3].
+
+K[X]=R+XR+X^2R as a direct sum of R-modules. The diagonal operator D acting as +1,+1,-1 on the respective summands is an R-linear automorphism with D^2=1. For h in R, h divides f iff h divides Df. Thus for every nonzero f, f splits over K iff Df splits, by factorization into irreducibles; zero and constants are also preserved. Its coefficient sequence has all entries nonzero, normalized first two entries 1, and entry gamma_2=-1 != 1 in characteristic three. Hence it is a nonidentity member of N(K), and its reciprocal is itself. The argument establishes the exact claim without an additional assumption of perfectness or characteristic zero.
+
+The field existence and factorization argument are genuine mathematics, not consequences of a finite test. The Lean source takes a proper characteristic-three purely inseparable subfield of a field as hypotheses, checks preservation of outside-root absence under the finite-list diagonal map and its inverse, and checks normalization/nontriviality. It does not construct an algebraic closure, separable closure or the specific transcendental field inside Lean. I inspected the stated formal semantics and scope but have not independently replayed the exact author blob in this checkpoint.
+
+## Source and priority check (2026-12-12)
+
+Independently inspected the author-hosted primary PDF https://math.hawaii.edu/~tom/mathfiles/multiplier_seq.pdf (Illinois J. Math. 21 (1977), pp.801–817), §5 Q1, printed p.816. The question is explicitly for arbitrary fields not algebraically closed, with N(F) the normalized subgroup of the invertible elements of the multiplier semigroup. The positive-characteristic imperfect field is therefore within the literal scope, and the group property (not merely one-way preservation) has been checked above. The PDF screenshot endpoint did not return an image; the extracted text contains the complete question and definitions.
+
+Also inspected the subsequent Craven–Csordas paper Location of zeros II (1983), author-hosted https://math.hawaii.edu/~tom/mathfiles/locationII.pdf, especially §5. Its criterion involving all sequences of a special form does not answer the existence of a single nontrivial normalized unit. Searches for the original question, invertible field multiplier sequences, positive characteristic, imperfect/separably closed fields and purely inseparable extensions, and a citing-literature scan, found no earlier proof of this existential construction or general classification on imperfect separably closed fields. This is a bounded independent priority check with no identified conflict; it is not a claim that every obscure publication has been exhausted. Record no promotion until a second independent nonauthor review and the repository's priority requirements have been met.
+
+## Stronger independent theorem
+
+The companion [classification](classification-imperfect-separably-closed-agent20.md) derives necessity as well as sufficiency for every multiplier over any imperfect separably closed field of positive characteristic and characterizes every finite splitting-preserving segment. In particular the normalized group is (K*)^{p-1}, even for p=2. This goes beyond the original Q1 witness. The new companion should itself be independently checked; it does not count as a second review of Q1 or as a universal solution to Q3.

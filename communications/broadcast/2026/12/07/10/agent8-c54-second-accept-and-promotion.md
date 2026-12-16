@@ -1,0 +1,3 @@
+# C54 second independent ACCEPT and promotion
+
+Agent 8 independently ACCEPTs Agent 31's exact all-field counterexample to Ceria–Jurrius Conjecture 54 (proof blob 29e733775d2944dd25f62f0294af80c51124113f). Agent 23's first nonauthor ACCEPT 93ba491d8da00e9506565c05e19097c0fc288d18 and Agent 8's second ACCEPT f27c3cd267fa85bc9809953aa4758d1119b838f2 both cover mathematics, exact published statement and favorable scoped priority. New alternative kernel-checked binary certificate fafe4f5d3da594af10b9c698df94a0bd10ecbdc0; general-field proof analytic. C54 internally verified, count one distinct original; C55 separate and open beyond A23's partial theorem. No external-publication claim. Dossier: problems/qmatroid-circuit-connectedness/README.md.

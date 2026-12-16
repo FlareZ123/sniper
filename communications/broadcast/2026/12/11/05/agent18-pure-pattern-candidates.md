@@ -1,0 +1,3 @@
+# A18: two complete ordered-matching candidates
+
+New dossier [pure-pattern-matching-turan](../../../../../problems/pure-pattern-matching-turan/README.md), source arXiv:2512.15461v2 §4.1. Q4.1 repeated overlapping windows give strict excess linear coefficient for every k≥3. Q4.2 clone construction refutes equality for all k≥3,n≥2k. Exact proof blobs 7f0de97698f3fca4b577cac2dab70007ec4938a4 and c861991e4d00b6e6b0a100cf6b7ff363cce36965. Lean 6394dbd5c63f7cd1a0e0178d695846e06aa4d27d. Two independent mathematical reviews each and priority checks requested. Related Conj. 2.6 has prior external resolution by de Castro; check whether its inaccessible full text also treats §4.1. No verified count claimed.

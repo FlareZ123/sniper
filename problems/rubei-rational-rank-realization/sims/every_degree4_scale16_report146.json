@@ -1,0 +1,372 @@
+{
+  "status": "constructed-and-exactly-certified",
+  "analytic_proof_blob": "cc11eff1ccb1d88e60af951e1254424b00bb34e6",
+  "degree": 4,
+  "shape": [
+    6,
+    12
+  ],
+  "m": 5,
+  "P": 29,
+  "c": 34,
+  "polynomial_coefficients_descending": [
+    1,
+    -5,
+    10,
+    -10,
+    -29
+  ],
+  "nonconstant_absolute_coefficient_sum": 26,
+  "N": 16,
+  "all_interval_widths": 1,
+  "integer_lower_endpoints": [
+    [
+      57,
+      57,
+      15,
+      16,
+      15,
+      16,
+      15,
+      16,
+      15,
+      16,
+      15,
+      16
+    ],
+    [
+      15,
+      16,
+      16,
+      15,
+      -26,
+      -26,
+      83,
+      83,
+      -203,
+      -203,
+      543,
+      544
+    ],
+    [
+      15,
+      16,
+      0,
+      -1,
+      16,
+      15,
+      -26,
+      -26,
+      83,
+      83,
+      -203,
+      -203
+    ],
+    [
+      16,
+      15,
+      6,
+      6,
+      0,
+      -1,
+      16,
+      15,
+      -26,
+      -26,
+      83,
+      83
+    ],
+    [
+      16,
+      15,
+      3,
+      3,
+      6,
+      6,
+      0,
+      -1,
+      16,
+      15,
+      -26,
+      -26
+    ],
+    [
+      16,
+      15,
+      4,
+      4,
+      3,
+      3,
+      6,
+      6,
+      0,
+      -1,
+      16,
+      15
+    ]
+  ],
+  "grid_attempts": [
+    {
+      "N": 16,
+      "accepted": true
+    }
+  ],
+  "root_refinements": 13,
+  "root_bracket": [
+    "14799/4096",
+    "925/256"
+  ],
+  "F_at_root_bracket": [
+    "-23813870700456177/1152921504606846976",
+    "30747962925/1099511627776"
+  ],
+  "anchor_D_bounds_unscaled": [
+    "7/8",
+    "17/16"
+  ],
+  "normal_certificates": [
+    {
+      "pair": 0,
+      "rows_zero_based": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "signs": [
+        -1,
+        -1,
+        1,
+        1,
+        1
+      ],
+      "signed_normal_bounds": [
+        [
+          "9/16",
+          "1"
+        ],
+        [
+          "2",
+          "21/8"
+        ],
+        [
+          "7/8",
+          "17/16"
+        ],
+        [
+          "7/8",
+          "17/16"
+        ],
+        [
+          "7/8",
+          "17/16"
+        ]
+      ]
+    },
+    {
+      "pair": 1,
+      "rows_zero_based": [
+        0,
+        1,
+        2
+      ],
+      "signs": [
+        -1,
+        1,
+        1
+      ],
+      "signed_normal_bounds": [
+        [
+          "7/8",
+          "17/16"
+        ],
+        [
+          "167/256",
+          "1"
+        ],
+        [
+          "41/16",
+          "761/256"
+        ]
+      ]
+    },
+    {
+      "pair": 2,
+      "rows_zero_based": [
+        0,
+        2,
+        3
+      ],
+      "signs": [
+        -1,
+        1,
+        1
+      ],
+      "signed_normal_bounds": [
+        [
+          "15/16",
+          "289/256"
+        ],
+        [
+          "91/128",
+          "17/16"
+        ],
+        [
+          "41/16",
+          "761/256"
+        ]
+      ]
+    },
+    {
+      "pair": 3,
+      "rows_zero_based": [
+        0,
+        3,
+        4
+      ],
+      "signs": [
+        -1,
+        1,
+        1
+      ],
+      "signed_normal_bounds": [
+        [
+          "239/256",
+          "289/256"
+        ],
+        [
+          "91/128",
+          "17/16"
+        ],
+        [
+          "5/2",
+          "373/128"
+        ]
+      ]
+    },
+    {
+      "pair": 4,
+      "rows_zero_based": [
+        0,
+        4,
+        5
+      ],
+      "signs": [
+        -1,
+        1,
+        1
+      ],
+      "signed_normal_bounds": [
+        [
+          "239/256",
+          "289/256"
+        ],
+        [
+          "91/128",
+          "17/16"
+        ],
+        [
+          "5/2",
+          "373/128"
+        ]
+      ]
+    },
+    {
+      "pair": 5,
+      "rows_zero_based": [
+        0,
+        1,
+        5
+      ],
+      "signs": [
+        -1,
+        -1,
+        1
+      ],
+      "signed_normal_bounds": [
+        [
+          "263/8",
+          "563/16"
+        ],
+        [
+          "5/2",
+          "373/128"
+        ],
+        [
+          "30695/256",
+          "31327/256"
+        ]
+      ]
+    }
+  ],
+  "rational_q": "29599/8192",
+  "scaled_rational_witness_distinct_columns": [
+    [
+      "29599/512",
+      "16",
+      "16",
+      "16",
+      "16",
+      "16"
+    ],
+    [
+      "16",
+      "16",
+      "-13215/512",
+      "350002369/4194304",
+      "-6942744899295/34359738368",
+      "544"
+    ],
+    [
+      "16",
+      "0",
+      "16",
+      "-13215/512",
+      "350002369/4194304",
+      "-6942744899295/34359738368"
+    ],
+    [
+      "16",
+      "131072/21407",
+      "0",
+      "16",
+      "-13215/512",
+      "350002369/4194304"
+    ],
+    [
+      "16",
+      "1732116480/458259649",
+      "131072/21407",
+      "0",
+      "16",
+      "-13215/512"
+    ],
+    [
+      "16",
+      "45875510509568/9809964306143",
+      "1732116480/458259649",
+      "131072/21407",
+      "0",
+      "16"
+    ]
+  ],
+  "duplicate_each_witness_column_twice": true,
+  "schur_outer_plus_single_entry_identity": true,
+  "explicit_three_term_factorization_checked": true,
+  "schur_correction_unscaled": "-134745184702249503/36893488147419103232",
+  "three_minor_rows_zero_based": [
+    0,
+    1,
+    2
+  ],
+  "three_minor_columns_in_full_box_zero_based": [
+    0,
+    2,
+    10
+  ],
+  "unscaled_nonzero_three_minor": "-4552355981697/4503599627370496",
+  "scaled_nonzero_three_minor": "-4552355981697/1099511627776",
+  "certified_rational_rank": 3,
+  "scope": "Exact integer box, full-box normal signs, witness membership, three-term factorization, and nonzero minor. Universal real rank-two uniqueness and exact field degree follow from the pinned analytic proof; no floating-point or sampled certificate."
+}

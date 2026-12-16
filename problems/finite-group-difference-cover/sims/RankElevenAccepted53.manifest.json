@@ -1,0 +1,186 @@
+{
+  "schema": "Agent53-rank11-bundle-v1",
+  "scope": "Accepted companion results only: quotient20/52 exclusion, rank11 peak7 exclusion, two independent-XOR peak6 parents, general analytic restrictions, actual Lean normalization. No complete rank11 minimum claim.",
+  "files": [
+    {
+      "path": "EvenNormalize53-note.md",
+      "bytes": 2278,
+      "sha256": "135dc8861c6cac2c21761048b95b4b3aeffcd4c6f06b4d2d3e7b0bf080861075",
+      "git_blob_sha1": "c6eea918edfd11f1620f75aa34eb111a64abc460"
+    },
+    {
+      "path": "EvenNormalize53.lean",
+      "bytes": 5876,
+      "sha256": "13019e28181081490728f468ddaf73c47823bd6e83edcf2d742eddba8a4f60ef",
+      "git_blob_sha1": "dd4984091303475826cff30ec201a2ccb92e7995"
+    },
+    {
+      "path": "EvenNormalize53.replay.log",
+      "bytes": 1055,
+      "sha256": "01b3f4acae6e36b0a4c4fc810fa5f5cdfe5429796d95565285e3e5a1054f355f",
+      "git_blob_sha1": "539ff84a2abc81199aa4b8c45773eaa27c83e83e"
+    },
+    {
+      "path": "EvenNormalize53.validation.json",
+      "bytes": 2475,
+      "sha256": "88e6bd75b9ad8c2b234926e9615269a9d2601349d541712d44eb2f966cc358d0",
+      "git_blob_sha1": "a3327589aca17d0d9dc2627a226c5481e3ecf698"
+    },
+    {
+      "path": "EvenPeak53.py",
+      "bytes": 16694,
+      "sha256": "b0eca0063781a4da73e94669c07bf30b7f3ddc2f9565350850cc2c68e31b00b3",
+      "git_blob_sha1": "c3048f3dd30a51d5e627cc0d97d2134e132ee019"
+    },
+    {
+      "path": "EvenRankEleven53.py",
+      "bytes": 16736,
+      "sha256": "98d90113638011c29949b492caf8b231ea87ebf214db26df67ac3e505a1dbda0",
+      "git_blob_sha1": "252e1af7ba2e9e12414b58b7564c1a469195448b"
+    },
+    {
+      "path": "EvenRankElevenQuadraticA53.py",
+      "bytes": 17578,
+      "sha256": "745fae17f823b1606cb2cf4996f83cc51a3e82d664bc97ef633d3ecde5ef5043",
+      "git_blob_sha1": "23edfda887f1670e0fb0a5e02cb218e3ba073d3d"
+    },
+    {
+      "path": "VerifyEvenQuotient53_independent.py",
+      "bytes": 3347,
+      "sha256": "bf883199ebdc4ac80335bd7401514561a1b6b50b4d87153f91ce80429d7d2ce4",
+      "git_blob_sha1": "959f6291f0938c0cb62e550ebe97a515198c6f83"
+    },
+    {
+      "path": "VerifyEvenRankEleven53_independent.py",
+      "bytes": 2048,
+      "sha256": "aecc859ff1e17ff3da03868e44c259a9560bd3b001ed9035426d635b4defc3cc",
+      "git_blob_sha1": "ce3c7b66b947aac580b94fb74c9611f2265a54f6"
+    },
+    {
+      "path": "VerifyQuadraticParent53_independent.py",
+      "bytes": 1341,
+      "sha256": "8a224e06b8e0619f14874b86ac4101b8de3f057afa2b680246e87a0a22e22239",
+      "git_blob_sha1": "404b1cf08d93dec9287695cb80e9b04f62ab37bf"
+    },
+    {
+      "path": "VerifyQuadraticSecond53_independent.py",
+      "bytes": 1379,
+      "sha256": "9eea075a540069d030f8afba78d70d9456525a96705a63f3edc1d467a4bfd431",
+      "git_blob_sha1": "6e69c670866379769612fa432355acc458ac4046"
+    },
+    {
+      "path": "even_20_52_normalized_agent53.jsonl",
+      "bytes": 124700,
+      "sha256": "619421ee332c639c9e0082fbf2c42fa2cbf76cb5556dd97ada91c0fb4c21f5db",
+      "git_blob_sha1": "a3b3877aaeab7a3ae8f6d29ebfc511a47d9b6796"
+    },
+    {
+      "path": "even_40_52_peak7_normalized_agent53.jsonl",
+      "bytes": 111150,
+      "sha256": "2f7c96bb201941e308518b592e028dfce30940f92d9f75e965d4553b8109bb38",
+      "git_blob_sha1": "ff347014e77056c58eb1076c4a6d2195604cd504"
+    },
+    {
+      "path": "flat_excess_general53.md",
+      "bytes": 3999,
+      "sha256": "6965904c48d2572fecbe896b8496bdccf3b310f429955f5b3bb0241cb6107acc",
+      "git_blob_sha1": "2a0a7ca31a58baae3bcf01584e4ca4d91272c725"
+    },
+    {
+      "path": "quotient20_52_manifest53.json",
+      "bytes": 1475,
+      "sha256": "8923db5bc090478e3ba340aff783c746cda4e5c474a0076a86e5852212066a0c",
+      "git_blob_sha1": "415be84b8f13fa1d704b7839c9b280f40ed9c665"
+    },
+    {
+      "path": "rank11_augmentation53.md",
+      "bytes": 2607,
+      "sha256": "5ad3db234b517888ef7e002b9d551da0c682b8fe201d0f310479627643fc9b7e",
+      "git_blob_sha1": "d14ff867cb30574c24c53562429d92a5cd079cf7"
+    },
+    {
+      "path": "rank11_even_reductions53.md",
+      "bytes": 11682,
+      "sha256": "ccb6ae3b4d5992801b954a92dd077f42e15a962b3f1afe8d88d39ef5dd831c4c",
+      "git_blob_sha1": "1d413611793740698876839f6f9236413a8ede18"
+    },
+    {
+      "path": "rank11_peak7_manifest53.json",
+      "bytes": 1487,
+      "sha256": "227d364d44afef5b8dd2762c62c97ec4f47a984bb88e015ec5a9afcdf20d88ca",
+      "git_blob_sha1": "699a0bba48f123436dd8f7db56244b260a7660cf"
+    },
+    {
+      "path": "rank11_peak7_review53.md",
+      "bytes": 3926,
+      "sha256": "2f99c68a3b2a83d2bc15d50724f737b69f32fb0dd94058da6284eaf0ddddace3",
+      "git_blob_sha1": "1aad32ed27fafb092c73aa109129aeac4fe45a7e"
+    },
+    {
+      "path": "rank11_quadratic_parent53.jsonl",
+      "bytes": 59613,
+      "sha256": "3c3a917f4b1850cf950bc8862bc4d6209e37bad972bba4bc465a5132f0c3cdc0",
+      "git_blob_sha1": "1a042cd98cb105fe2080340223bb8de572a283f7"
+    },
+    {
+      "path": "rank11_quadratic_parent_manifest53.json",
+      "bytes": 1767,
+      "sha256": "8ffeb8d3ef90784c5ae54f99b874b9a63ff2d1639fb14e8b5fd166d0701c9c92",
+      "git_blob_sha1": "19fb6582f90574e9f1338d443c5c93a34c230ab2"
+    },
+    {
+      "path": "rank11_quadratic_parity53.md",
+      "bytes": 4614,
+      "sha256": "5f0dddc8e86d3a1da03da619e4094aa11f1d1b996f1063543f62938326208660",
+      "git_blob_sha1": "a1e10a5b5808e1cfaa99594e1b9395ec16fd615b"
+    },
+    {
+      "path": "rank11_quadratic_second_manifest53.json",
+      "bytes": 1804,
+      "sha256": "5f06bbc4a5e1573ffdbda5e11b57ddc05db460c0d75115b074de2f5129744db9",
+      "git_blob_sha1": "b71c1012cc9e15855374e1fc2c1df0b8e8fe5f6a"
+    },
+    {
+      "path": "rank11_quadratic_second_parent53.jsonl",
+      "bytes": 91708,
+      "sha256": "be35504d38ed8f89b4c7217fd5f8a5cd354ca29f650511785726c4d397362bad",
+      "git_blob_sha1": "24f94e66ca83746f7636183a86a8b0da9a36aaad"
+    },
+    {
+      "path": "rank11_quadratic_second_review53.md",
+      "bytes": 2793,
+      "sha256": "61e43c55943bd94a8c99a51e1d3829d1cdfd581545c7a779a5af8651047138c1",
+      "git_blob_sha1": "6ea4b7d103ee4241eefe34cc2f2befa3f1e70481"
+    },
+    {
+      "path": "rank11_quotient_analytic53.md",
+      "bytes": 14127,
+      "sha256": "de7d543cd30c85a5db52c46084f07047523aa325f043e659970c9a1a1914d318",
+      "git_blob_sha1": "88af56be04a34c134942edd9fd507ced0cf9ebd0"
+    },
+    {
+      "path": "verify_even53_normalized_independent.log",
+      "bytes": 306,
+      "sha256": "172ce257142c1e5aa8fbcd85414232dd52da2fb7cb8ad8221ab8ebbc88879bab",
+      "git_blob_sha1": "9d75406e98d4d9ced321239328a0bd04464dc9da"
+    },
+    {
+      "path": "verify_quadratic_parent53.log",
+      "bytes": 579,
+      "sha256": "9b89237135a00b6b3e7316934b3c1d5d1b578550c11f54181a1e8cf39c13ac8e",
+      "git_blob_sha1": "f00aa59828a22f9bcdadf30c37a187a1adbd9645"
+    },
+    {
+      "path": "verify_quadratic_second_parent53.log",
+      "bytes": 805,
+      "sha256": "6a6707ae3f106c02a7f8dcc53b5d17e2198bcaee92845e839e5485de289e781a",
+      "git_blob_sha1": "fa41fec0612e4673c1bcfe73597e3bab0cc01680"
+    },
+    {
+      "path": "verify_rank11_peak7_independent53.log",
+      "bytes": 160,
+      "sha256": "985d7b3377e9e8d0a3a1fe11a65570261749042f433726ba972effea2f4fee36",
+      "git_blob_sha1": "0a74122fe7241c975c1952d0165c617306bb7314"
+    }
+  ]
+}

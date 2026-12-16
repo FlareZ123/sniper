@@ -1,0 +1,93 @@
+name: Fano weighted response partitions (A106)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  partition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - case: 39
+            lo: 2
+            hi: 32
+          - case: 39
+            lo: 32
+            hi: 64
+          - case: 39
+            lo: 64
+            hi: 96
+          - case: 39
+            lo: 96
+            hi: 128
+          - case: 54
+            lo: 2
+            hi: 32
+          - case: 54
+            lo: 32
+            hi: 64
+          - case: 54
+            lo: 64
+            hi: 96
+          - case: 54
+            lo: 96
+            hi: 128
+          - case: 69
+            lo: 17
+            hi: 32
+          - case: 69
+            lo: 32
+            hi: 64
+          - case: 69
+            lo: 64
+            hi: 96
+          - case: 69
+            lo: 96
+            hi: 128
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wiesner-medial-magma-matching/sims/FanoWeighted106.cpp.gz
+            problems/wiesner-medial-magma-matching/sims/FanoConfig106.py
+            problems/wiesner-medial-magma-matching/sims/FanoStarSkeleton20.py
+          sparse-checkout-cone-mode: false
+      - name: Replay partition
+        shell: bash
+        env:
+          CASE: ${{ matrix.case }}
+          LO: ${{ matrix.lo }}
+          HI: ${{ matrix.hi }}
+        run: |
+          set -eu
+          src="problems/wiesner-medial-magma-matching/sims"
+          test "$(git hash-object "$src/FanoWeighted106.cpp.gz")" = 020cb132fd9f8056ec734027e7b4f2ce822eb15a
+          test "$(git hash-object "$src/FanoStarSkeleton20.py")" = 35ca8725f6a63b784e7832db4d86358af29ad85d
+          gzip -dc "$src/FanoWeighted106.cpp.gz" > solver.cpp
+          test "$(git hash-object solver.cpp)" = c52126debcb594252ff34d5250a6b9ac12f6b09d
+          g++ -O3 -march=native -std=c++17 solver.cpp -o solver
+          python "$src/FanoConfig106.py" "$CASE" > case.txt
+          set +e
+          timeout 25m ./solver case.txt 7 "$LO" "$HI" 0 > results.txt 2> search.log
+          status=$?
+          set -e
+          cat results.txt
+          grep '^root ' search.log || true
+          tail -10 search.log
+          echo "case $CASE interval [$LO,$HI) status $status" >> "$GITHUB_STEP_SUMMARY"
+          cat results.txt >> "$GITHUB_STEP_SUMMARY"
+          test "$status" = 0
+          grep -q 'leaves=0 cutoff=0' results.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fano-${{ matrix.case }}-${{ matrix.lo }}-${{ matrix.hi }}
+          path: |
+            case.txt
+            results.txt
+            search.log
+          retention-days: 7

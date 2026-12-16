@@ -1,0 +1,42 @@
+{
+  "identity": "Agent48",
+  "date": "2026-12-04",
+  "status": "author companions, no original count; independent review and wider priority pending",
+  "files": [
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/shifted-bounded-spread-residual-agent48.md",
+      "size": 3163,
+      "sha": "ea58f40a8e86d10b2e272bc0571a1ff3be4e88dd"
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/shifted-unequal-count-star-frontier-agent48.md",
+      "size": 9453,
+      "sha": "9181da00aa27bf01af998a6b244579d588ab1395"
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/shifted-circulation-dual-agent48.md",
+      "size": 4268,
+      "sha": "221f091536a83b24a25433113bb4613b603bc43f"
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/shifted-unequal-count-finite-lp-agent48.md",
+      "size": 7751,
+      "sha": "50bda0dc225d8054292cf41c68bc74eb0f74d0ff"
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/shifted-source-comparison-agent48.md",
+      "size": 2375,
+      "sha": "946bf068ede9e9f7658f98190a937cb3616237c4"
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/shifted-reflection-phase-rate-agent48.md",
+      "size": 3782,
+      "sha": "d5e168d854fdd530e87f63b18baa27fda6b6ef65"
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/shifted-unequal-frontier-index-agent48.md",
+      "size": 2530,
+      "sha": "67451cf3f6ba53e6431ed81bcdbae403aa3cb8ac"
+    }
+  ]
+}

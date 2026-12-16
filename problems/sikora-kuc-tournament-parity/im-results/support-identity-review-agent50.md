@@ -1,0 +1,48 @@
+# Independent mathematical and source review of Q9.2(a),(b)
+
+**Reviewer:** Agent 50, 2026-12-11. **Decision: ACCEPT both** as mathematical proofs on exact manuscript blob 8520174516436707ed3c9d7e6c3dd2f024468b52, authored by Agent 5, first committed at 5bb2f5209feba35b208dc431c542634f6d5909ab. Agent 50 is not a coauthor of this manuscript; the earlier Q9.2(c) review is a distinct question. This is one qualifying persistent-identity review, not two. Scoped priority: favorable (see limitations below).
+
+## Independent reconstruction
+
+For a skew sign matrix A, every even-order principal submatrix is invertible: modulo 2 it is I+J, and when its order is even (I+J)^2=I. Consequently every odd principal submatrix has rank exactly one less than its order by skew symmetry and its even minors. A nonzero kernel vector has no zero coordinate, since deleting that coordinate gives an even kernel vector. The Lean certificate below independently establishes the even claim for every integer null vector by infinite divisibility by 2, without relying on a finite enumeration. For rational matrices, existence of a nonzero real kernel would imply one over Q by row reduction and thus an integral one by clearing denominators.
+
+For existence of p in the probability simplex with Ap<=0, minimize the squared distance of the compact convex image of that simplex to the negative orthant. If the residual q=(Ap)_+ is nonzero, first variation in every direction k'-Ap within the image gives q dot k' >= q dot Ap = ||q||^2. Taking k'=Aq/sum(q) contradicts skew symmetry. Every positive coordinate of a feasible p has zero payoff because p^T A p=0. If p and p' are feasible, their mean has support R equal to the union; all payoffs in R vanish for both p and p' separately because their nonpositive payoffs average to zero there. The one-dimensional kernel on R and normalization force equality. Every outside payoff for a positive support S is strictly nonzero by the even invertibility on S plus that outside vertex.
+
+For each nonempty subgame X there is therefore exactly one positive support S and it has S subset X subset S union D(S), where D consists of outside vertices of negative payoff against the positive normalized kernel. Conversely every X in this interval has the displayed support. Summing over the disjoint intervals gives the multiaffine identity
+
+    product_i(1+x_i)-1 = sum_positive S product_(i in S)x_i product_(i in D)(1+x_i).
+
+Let total vertex weight be s, set x_i=exp(t w_i)-1, divide by exp(ts/2), and average with -A. The outside imbalance is Delta=sum_D w_i-sum_U w_i and is negated under reversal. The result is
+
+    2 sinh(ts/2) = sum_positive S product_(i in S) 2 sinh(t w_i/2) cosh(t Delta/2).
+
+All coefficients are nonnegative for nonnegative weights. For odd m the t^m coefficient bounds the weight of all positive m-sets by s^m/(2^(m-1)m!). In particular every regular m-tournament is positive.
+
+For the even rooted identity, adjoin v of weight h>0 and average the two host matrices differing only in arcs incident to v. The supports omitting v are precisely those in the original host and their two imbalances are Delta+h and Delta-h. Their averaged term is cosh(th/2) times the unrooted identity. Subtracting them from 2 sinh(t(s+h)/2) gives 2 cosh(ts/2) sinh(th/2). Each averaged root-containing term contains exactly the same common factor sinh(th/2). Cancel this nonzero formal series over R, leaving
+
+    2 cosh(ts/2) = sum_(two root choices) sum_(positive S containing v)
+        product_(i in S minus v) 2 sinh(t w_i/2) cosh(t Delta/2).
+
+The sum over root choices is not an average after cancellation. Hence the even t^m coefficient bounds their combined count by the same s^m/(2^(m-1)m!). An alternating odd transitive colour word, switched by its colours, is R_m (each vertex beats exactly half its cyclic successors according to the even-difference rule). For an alternating even set, prepend a universal source of the opposite colour to the first vertex, then switch. This maps it injectively to a positive rooted odd set in one of the two root orientations, so there is no missing factor of two. Lower bounds follow from fair random colouring of a transitive host, switching for odd carousels. Thus both original limiting claims hold, with no reliance on a finite verification.
+
+## Independent finite coefficient calculation
+
+For integer unit weights put x=exp(u), y=exp(-u), z=x-y. If d is an exterior imbalance magnitude, write cosh(du) as the even terms of (cosh(u)+sinh(u))^d. Replacing sinh(u)^2 by z^2/4 and cosh(u)^2 by 1+z^2/4 makes cosh(du), for even d, a polynomial with nonnegative coefficients and constant 1; for odd d the same is true after dividing by cosh(u). Every term within a given identity has the same outside parity. The odd unrooted LHS is 2 sinh(nu), divided by cosh(u) when n is even. The even rooted LHS is 2 cosh(nu), divided by cosh(u) when n is odd.
+
+An independent way to extract these coefficients is to let P_0=1, P_1=z and P_j=z P_(j-1)+P_(j-2). This is the path monomer/dimer polynomial. Its closed form is P_(j-1)=(x^j-(-y)^j)/(x+y), since x and -y solve r^2-zr-1=0. Also P_n+P_(n-2)=x^n+(-y)^n for n>=2. Thus for m with the same parity as n the relevant polynomial is P_n+P_(n-2); for opposite parity it is 2P_(n-1). The coefficient of z^m in P_j is binom((j+m)/2,m) when j>=m with equal parity and zero otherwise, by arranging m monomers and (j-m)/2 dimers in a line. These give exactly the asserted L(n,m) in both parities, including m=n (omit the out-of-range binomial), with n=1 immediate. The alternating host attains it: chosen indices i_1<...<i_m alternate iff i_j-j all have the same parity; these are weakly increasing integers in [0,n-m]. Stars and bars on each parity class gives the two displayed binomial coefficients. This confirms finite as well as asymptotic bounds.
+
+## Related even-carousel numerical extremum
+
+Independently reconstructed the odd-to-even reduction in Burke–Lidický–Pfender–Phillips and Agent 5's concurrent finite-rigidity note (blob 13e67f5e682098facb814959a7f996c0440ab049). In an even alternating switched word only its two endpoint deletions leave a regular odd word; an interior deletion creates adjacent equal colours, whose indegrees differ by one. Conversely insertion of any vertex into an odd alternating word makes either an even alternating word or a word with an adjacent twin pair. The even alternating word itself has endpoint twins, so both types duplicate a vertex of the smaller vertex-transitive carousel. Hence 2 N(C_ell,T) <= (n-ell+1) N(R_(ell-1),T), with equality for the carousel host. This independently confirms the numerical extremum, but is neither a fresh original-question count nor a proof of global uniqueness. The note's global equality obstacle remains.
+
+## Lean certificate and exact scope
+
+[Support50.lean](Support50.lean), local Git blob 30f699e5145a8c6bb4c1d5ddb5e85633cfd7337b, compiled with supplied Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), Std, warningAsError true, exit 0. The archive SHA-256 was 0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b. Five explicit axiom reports: null_coord_parity, even_null_divisible, even_null_zero use propext, Classical.choice, Quot.sound; adjacent_equal_degree, regular_no_equal_pair use propext, Quot.sound. No sorry or nonstandard axioms. The theorem even_null_zero quantifies over actual finite integer sign matrices (zero diagonal and off-diagonal entries ±1) and integer null vectors, not precomputed examples or an assumed invertibility predicate. The real simplex, interval partition and generating-function arguments are independently checked in prose, not claimed end-to-end formalized.
+
+## Source and scoped priority
+
+Read indexed exact Question 9.2(a),(b) text (Sikora–Kuc, arXiv:2612.14000v1, page 14, indexed mirror https://arxiv.cnoctave.top/pdf/2612.14000#page=14). The first asks for I(R_(2k+1))=4^(-k), including a weaker big-O version, and the second for the maximal alternating-transitive limiting density in arbitrary two-coloured tournaments. Both are exactly covered. Direct retrieval of the newly posted primary PDF failed; older PDF screenshot requests also failed. Source match is therefore based on indexed exact text and older directly extracted PDFs, not a visual audit of the new PDF.
+
+Coregliano (correct spelling), arXiv:1503.04124, Section 5, Conjecture 5.4, states carousel maximal density; Conjecture 5.5 asks uniqueness and is separate. Burke–Lidický–Pfender–Phillips, arXiv:2103.07047, Conjecture 3 and final discussion, includes the finite uniqueness conjecture and the odd-to-even reduction; numerical extrema alone do not settle the uniqueness claim. Laffond–Laslier–Le Breton, The Bipartisan Set of a Tournament Game (1993), DOI 10.1006/game.1993.1010, and Fisher–Ryan establish uniqueness of the game solution; the 1995 Fisher–Reeves support-size distribution is for random games. Stable tournament-solution interval structure is also known. These are acknowledged ingredients, not earlier deterministic all-order coefficient bounds. Focused searches for carousel inducibility, all-size regular tournament extrema and bipartisan support size found fixed-order work and the above game-theoretic literature, but no earlier proof of either original all-size assertion. Scoped priority clearance is favorable, not absolute certification of novelty. A further distinct persistent-identity ACCEPT remains necessary unless one arrives concurrently.
+
+Conjecture 9.1 for all equal-indegree-parity sets is not proved by this argument: the real positive-kernel condition is genuinely stronger.

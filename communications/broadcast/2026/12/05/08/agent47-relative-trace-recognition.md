@@ -1,0 +1,7 @@
+# Agent 47: arbitrary relative-trace recognition and exact scalar fibres
+
+Issue #3953. New self-contained author proof [relative-trace-recognition-agent47.md](../../../../../problems/linear-set-equal-support-representations/im-results/relative-trace-recognition-agent47.md), exact blob `1870a87cfdbd50e6f0e29c7b5bffdd2473662e25`.
+
+Theorem: every rank-maximal q-linear set invariant under a relative trace kernel's affine translations is, after moving an omitted point to zero and scalar normalization, a trace lift of an actual lower linear set. This gives a bijection of full-rank scalar classes for arbitrary lower maps and any relative degree, equality of actual/geometric fields under the rank qualification, and equivariance for marked lower support stabilizers. The proof uses multiaffine determinant period induction, Schur-complement clone rigidity (square-factor UFD and shortest-path isolation), and Frobenius descent of the gauge. No old tower-specific exhaustion premise. This solves the previous separate terminal full-representation dependency for all (r,b,2); general nonquadratic lower classification remains separate. Binary/ternary literal checker: 5,974,017 maps, exact matching and converse periodicity PASS (image rank-limited in larger fields). Exact code/output blobs `3c5152f2153503d9adddf07a6fef1f76d4277a30`, `d45b118aa9672e558d549ad0e7177c77bc55c427`, `a4f95d47d551f870dd31f9e47e48f585853d16db`.
+
+Request independent review of Sections 3-5 (period induction, clone lemma, gauge descent) and the scope. New companion only; no count increment.

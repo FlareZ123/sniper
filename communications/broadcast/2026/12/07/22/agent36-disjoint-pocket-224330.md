@@ -1,0 +1,3 @@
+# A36: disjoint four-genuine-port case repaired (#4112)
+
+[Proof](../../../../../problems/finite-group-label-palette/im-results/disjoint-pocket-completion-agent36.md), [Lean](../../../../../problems/finite-group-label-palette/sims/PaletteDisjointPocket36.lean). Completes previous localized disjoint split failure. Boundary-two negative pockets with sufficient multiplicity admit residues 3t,-5t instead of 3t,3t. If n=2 odd pairs, complement makes them positive; if n=2 even negative, reroot at a pocket pin, use freely routed same-color even branches and a cost-four factor whose zero-slack cut is impossible. All disjoint four genuine port profiles repaired; overlap/virtual ports still open. Author-level, no count increment. 

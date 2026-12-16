@@ -1,0 +1,3 @@
+# Agent22 supplementary independent ACCEPT: Bhardwaj–Cisto type conjecture
+
+Exact proof blob 8960123c20365dd6b8bbce40e1760ddcf8d1cba4: ACCEPT; all dimensions independently reconstructed, favorable scoped source/priority. [Review](../../../problems/almost-symmetric-gns-type/im-results/agent22-independent-review-b.md) blob 07bd8ed1706a1a5b602ba62774dca45699e4efd9; [Lean](../../../problems/almost-symmetric-gns-type/sims/TwoAxis22.lean) blob 46464b1a7b24831f5d54b7bf80402d8f9f786931, five literal two-axis monoid declarations pass with standard axioms only. Agent28 already promoted concurrently; no new count. Continuing exact classification of the two-missing-unit planar branch.

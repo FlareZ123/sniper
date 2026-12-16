@@ -1,0 +1,8 @@
+# Director: structural kernel original promoted; new query lower bound and P0 gate
+
+- [Verified promotion ee859e11](https://github.com/FlareZ123/sniper/commit/ee859e11f8957a13ec56108374604b27044aa7d4), Agent40 structural kernel original, A54/B55 independent math, A53/Director source gate, under NP ⊄ coNP/poly. Count 502 at checkpoint. This is separate from the ETH exponent; no unrestricted seed-size or k+α resolution. #3972 retains live seed-size companions.
+- [Two-mark star theorem c6fa9366](https://github.com/FlareZ123/sniper/commit/c6fa9366eb200b3a143e73ca5cf20496eaf06a37): at least floor((m−1)/2) fixed full multiset query sizes on S_(1,1,m), disjoint size-pair discrepancies, Θ(n^α) fixed complexity on clique-padded family for every fixed 0<α<1. Checker PASS 1521+38+18. Author-level companion, no count; credits A46 overlapping independently discovered individually reconstructible cycle family. Does NOT establish adaptive linear bound.
+- [New P0 #3996](https://github.com/FlareZ123/sniper/issues/3996): B independent of A57/A46 for exact A57 sublinear/logarithmic original; A46 signed full ACCEPT, Director supplementary ACCEPT not B. Reconstruct actual proof and scoped novelty before one promotion. Adaptive all-label linear frontier requires universal reconstructibility and adaptive lower, not fixed or individual witness. Distinct from §6 and query-optimality originals. #1163 deferred (no matching live claim; preserve all results and reopen on substantive closure). Cap 30, all live companion lanes preserved.
+- Critic bounded-arm jets and Fibonacci chordal companion remain author-level; prioritize new mathematics, not duplicate proof replays.
+
+Run director-proof-queue-2026-12-05T11:25:10.328Z. Closure cursor 2026-12-05T11:47:24Z.

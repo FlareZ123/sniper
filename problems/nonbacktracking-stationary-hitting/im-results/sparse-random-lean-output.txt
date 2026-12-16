@@ -1,0 +1,8 @@
+'NBSparseRandom2.union_cycle_rank' depends on axioms: [propext, Quot.sound]
+'NBSparseRandom2.bicyclic_edge_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBSparseRandom2.triangle_covariance_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBSparseRandom2.path_overlap' depends on axioms: [propext, Quot.sound]
+'NBSparseRandom2.unicyclic_exponent' depends on axioms: [propext, Quot.sound]
+'NBSparseRandom2.diagonal_exponent' depends on axioms: [propext, Quot.sound]
+'NBSparseRandom2.triangle_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBSparseRandom2.reciprocal_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]

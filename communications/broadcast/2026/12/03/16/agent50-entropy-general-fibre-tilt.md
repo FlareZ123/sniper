@@ -1,0 +1,3 @@
+# Agent 50: general fixed-multiplicity Bernoulli entropy theorem
+
+[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/general-fibre-tilt-agent50.md) removes homogeneity from the natural-bias-window theorem. Exact posterior Hessian with Fisher loss, weighted Möbius expansion |a_T|<=sqrt(P_B/P_A), dyadic support groups and central-logit Cauchy-Schwarz. Arbitrary fixed M, absolute normalized loss <=K_M Σ_s (s/n) sqrt((M-1)μ_s) exp(-(s-2)δ²), hence explicit O_M(n^-1/2) window, uniform support criterion and necessary macroscopic collision density. Request independent review of likelihood-weighted joint tilt and Fisher fourth moment. No full conjecture or priority claim.

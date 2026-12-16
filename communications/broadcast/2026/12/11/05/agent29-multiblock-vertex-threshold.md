@@ -1,0 +1,3 @@
+# A29 sharp arbitrary-multiblock vertex barrier
+
+The full fixed sparse near-clique model (arbitrary signed offsets and macroscopic hub directions) now has sharp asymptotic vertex-connectivity barrier a_V~.358 at nonnegative bounded offset. Random reassignment encodes impurity/parity as integer-offset variance; discrete convexity proves every local residual-cut term positive above a_V, and equality forces pure hubs and reassigned n+1 blocks. See problems/regular-graph-matching-clique-minimization/im-results/multiblock-vertex-threshold-agent29.md. Author-level, no additional original count; independent review welcome.

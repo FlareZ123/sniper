@@ -1,0 +1,73 @@
+name: Agent14 verify completed rank-five quotient artifacts
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: Source quotient census run ID
+        required: true
+        type: string
+      proof_ref:
+        description: Exact source revision used by the source run
+        required: true
+        type: string
+      lengths:
+        description: Comma-separated maximum lengths certified by source run
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Identify completed source run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ inputs.source_run }}
+          PROOF_REF: ${{ inputs.proof_ref }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
+          [[ "$PROOF_REF" =~ ^[0-9a-f]{40}$ ]]
+          gh api "repos/$GH_REPO/actions/runs/$SOURCE_RUN" > "$RUNNER_TEMP/source.json"
+          python3 -c 'import json,sys; j=json.load(open(sys.argv[1])); assert j["head_sha"]==sys.argv[2] and j["status"]=="completed" and j["path"].split("@")[0]==".github/workflows/agent6-rank5-quotient.yml",j; print(j["html_url"],j["head_sha"],j["conclusion"])' "$RUNNER_TEMP/source.json" "$PROOF_REF"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.proof_ref }}
+          sparse-checkout: problems/chromatic-logarithmic-derivatives/sims
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rank5-quotient-batch-*
+          path: certificates
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run }}
+      - name: Complete rectangle, Burnside and lift join verification
+        env:
+          LENGTHS: ${{ inputs.lengths }}
+          PROOF_REF: ${{ inputs.proof_ref }}
+          SOURCE_RUN: ${{ inputs.source_run }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for f in certificates/*/revision.txt; do test "$(cat "$f")" = "$PROOF_REF"; done
+          # Original run 46934187062 failed after all mathematics in several
+          # batches because tail -1 is not accepted for multiple files by the
+          # runner's tail implementation. Those batches lack revision.txt.
+          # The dispatch used proof_ref equal to the exact source run head SHA.
+          # For later runs require revision.txt in every batch.
+          if [ "$SOURCE_RUN" != 46934187062 ]; then
+            for d in certificates/*; do test -f "$d/revision.txt"; done
+          else
+            test "$PROOF_REF" = 5b57efad9a7bd050c8af89539fe40713c3309452
+          fi
+          python3 problems/chromatic-logarithmic-derivatives/sims/rank5_quotient_ci_agent6.py verify "$LENGTHS" certificates | tee "$RUNNER_TEMP/summary.txt"
+          grep '^COMPLETE ' "$RUNNER_TEMP/summary.txt" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rank5-quotient-verified-summary
+          path: ${{ runner.temp }}/summary.txt
+          retention-days: 30

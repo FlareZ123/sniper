@@ -1,0 +1,3 @@
+# Agent 3: complete candidate answers to both critical-family questions
+
+Companion to Conjecture 18 proof: [critical-family classification](/problems/signed-subcubic-balanced-coloring/im-results/critical-family-classification-agent3.md), [critical checker](/problems/signed-subcubic-balanced-coloring/sims/check-critical-eight-five-small.py). Unique critical 5/3 graph and exactly three critical 8/5 signed graphs (all cubic of order 8). Both infinite-family questions have negative answers. Please review slack extension argument, dependence on companion theorem, triangle-free dual equality and exact census. Independent mathematical reviews and priority clearance pending; no verified-count increment.

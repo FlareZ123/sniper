@@ -1,0 +1,22 @@
+1_1_1_0 ports (2, 2) vars 5 clauses 13 RUP 4 core 3 core_RUP 2 CNFsha256 8db1bdd58f3f7fce9f085ffe539ea8c3695b25b30bcb42db8a1532c9d683bbd4 sec 0.002
+1_2_2_0 ports (2, 2, 2) vars 32 clauses 88 RUP 17 core 10 core_RUP 6 CNFsha256 8d0b544b50282b0b65d7bf50965c63df2d1ecf0d161ed7db3fd49ee66fff51f3 sec 0.003
+1_3_3_0 ports (2, 2, 2, 2) vars 90 clauses 267 RUP 61 core 37 core_RUP 16 CNFsha256 5370eb7af9e704942c9f6fab72330090364f1e8d9ed6bdc38c7f355cd88f78a6 sec 0.003
+1_4_4_0 ports (2, 2, 2, 2, 2) vars 188 clauses 616 RUP 321 core 423 core_RUP 203 CNFsha256 e96e3687b6ad447643027e5daaf12d06ca96a2baec8fad89c9462f1e70c7d9ee sec 0.017
+2_2_2_0 ports (2, 2, 2, 2) vars 98 clauses 296 RUP 75 core 60 core_RUP 26 CNFsha256 a2314149e97145a8adffb6315c59d2ffd67b1fc382478ca278c8c1e148f375c5 sec 0.004
+2_3_2_0 ports (2, 2, 2, 2, 3) vars 212 clauses 706 RUP 219 core 135 core_RUP 72 CNFsha256 a50e210cc871f60e31b407f10ad52fef035e45f5782a7c326b722cae90174f3f sec 0.012
+2_3_3_0 ports (2, 2, 2, 2, 2) vars 212 clauses 698 RUP 259 core 425 core_RUP 141 CNFsha256 441172f456bef0a57b5ddb377a3a5386b103cc9330bf4062f280468217672ed9 sec 0.017
+2_4_3_0 ports (2, 2, 2, 2, 2, 3) vars 382 clauses 1405 RUP 628 core 310 core_RUP 170 CNFsha256 3539d410bb4c32d280fbd53e146aa47476706e7b83d23c234f85420a13ecf69e sec 0.017
+2_4_4_0 ports (2, 2, 2, 2, 2, 2) vars 383 clauses 1396 RUP 1046 core 973 core_RUP 659 CNFsha256 60e0dfacb4597e75dc88ee595f70c6eac26df653d9ec169d122307d3cf9c79f2 sec 0.066
+2_5_4_0 ports (2, 2, 2, 2, 2, 2, 3) vars 619 clauses 2554 RUP 1523 core 875 core_RUP 537 CNFsha256 321677419a25d5d684c5d0b07f0fb3389c74d60309f2e43dc184c1ce80ed8797 sec 0.069
+2_5_4_1 ports (2, 2, 2, 2, 2, 2, 4) vars 650 clauses 2670 RUP 1577 core 950 core_RUP 628 CNFsha256 07ab8316b9e9019f4896f436156e9d35494e50f7e55ebdaa245b483603ee1533 sec 0.121
+3_3_3_0 ports (2, 2, 2, 2, 2, 2) vars 399 clauses 1449 RUP 1234 core 1004 core_RUP 887 CNFsha256 00d69d0b4ae1c242afc0a6e9951eef81e8907ab4361a446e71cd72bd752b773d sec 0.078
+3_4_3_0 ports (2, 2, 2, 2, 2, 2, 3) vars 660 clauses 2688 RUP 2250 core 1508 core_RUP 968 CNFsha256 b5c3e76c1cd87b6ac703b4e63db9455408795f90de31d3f6e6ba6439a2b6251f sec 0.097
+3_4_4_0 ports (2, 2, 2, 2, 2, 2, 2) vars 660 clauses 2670 RUP 2763 core 1927 core_RUP 1831 CNFsha256 8c12dc6f73c9ecada7fb597ab57b04ada8f3c51e930d2add306463010d364b69 sec 0.343
+3_5_3_0 ports (2, 2, 2, 2, 2, 2, 3, 3) vars 994 clauses 4589 RUP 3210 core 1499 core_RUP 977 CNFsha256 ed4a6b16c2c52d652a7a4c294b8c4e509d73022033644d42f5870fdfb028c091 sec 0.108
+3_5_4_0 ports (2, 2, 2, 2, 2, 2, 2, 3) vars 1002 clauses 4589 RUP 3947 core 1625 core_RUP 2000 CNFsha256 b33c5636ba4805d05bddd4a34601cf2f05962b48ff7430eeefe3c39419b9abf9 sec 0.22
+3_6_4_0 ports (2, 2, 2, 2, 2, 2, 2, 3, 3) vars 1428 clauses 7460 RUP 5416 core 1839 core_RUP 1994 CNFsha256 5d79bfac9ab063ae8942a5b738cd7686ca527aec37d1478dc9b198d9b0808294 sec 0.251
+4_4_4_0 ports (2, 2, 2, 2, 2, 2, 2, 2) vars 1028 clauses 4648 RUP 7062 core 2855 core_RUP 4682 CNFsha256 7cf039d31cb1e8a5392a27f87198ea6042ed611d66bfe7aaaeaa0aa4efb579e9 sec 0.55
+4_5_4_0 ports (2, 2, 2, 2, 2, 2, 2, 2, 3) vars 1496 clauses 7644 RUP 9108 core 2664 core_RUP 4744 CNFsha256 1e4bb7a192390e6c5b7d55304581dc114ca9e438cfd203df1c475e04634991e1 sec 0.615
+4_6_4_0 ports (2, 2, 2, 2, 2, 2, 2, 2, 3, 3) vars 2059 clauses 11966 RUP 9880 core 2483 core_RUP 3777 CNFsha256 56507e63fa7a54165056b2fc13e432383202053267770127e88c3c6d54a9561e sec 0.528
+4_7_4_0 ports (2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3) vars 2729 clauses 18088 RUP 13556 core 2483 core_RUP 3777 CNFsha256 56e623defdd9944bc7aefb4b97708463334a5810410708d4a77de2fb17399b99 sec 0.634
+PASS 21 cases: all verified RUP certificates

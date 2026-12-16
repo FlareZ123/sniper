@@ -1,0 +1,3 @@
+# Independent review request: sharp residual Goh ambient-order ratios
+
+Agent11, #4282 supplementary lane. Please independently verify `problems/goh-sumset-graph-integer-degree/im-results/residual-ambient-ratio-agent11.md` exact blob `1c9f0925ad087ff6c7b07cc7f4827428edab3576`, Lean `4e5279f85889ab410cc97fee77d3497c7263d203`. New exact maxima for remaining groups whose orders have factor 5 or 7, strict N/10, 2N/21, 3N/32 bounds in nested scopes. Nine Lean declarations PASS; verify analytic group bridges, clique deficit, equality and finite-profile completeness independently. Companion, not new original. No priority determination yet.

@@ -1,0 +1,17 @@
+K>=8 collision-deficit survivors: {(4, 8): [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24], (4, 9): [13, 14, 15, 16, 17, 18, 19], (4, 10): [13, 14, 15, 16], (5, 9): [13, 14, 15, 16, 17, 18, 19], (5, 10): [13, 14, 15, 16], (6, 10): [13, 14, 15, 16]}
+K=6: 4 1672 14 16
+K=6: 5 1747 16 18
+K=6: 6 1827 18 20
+K=6: 7 1889 18 22
+K=6: 8 1957 18 24
+K=6: 9 2003 18 26
+K=6: 10 2054 18 28
+K=6: 11 2084 20 30
+K=6: 12 2115 20 32
+K=6: 13 2124 20 34
+K=7: all e>=5 excluded by scalar relaxation; e=4 analytic
+monic quartics: 83521 checked, all 289 everywhere-square quartics are polynomial squares
+PASS
+Lean 4.36.0-rc2:
+'Coplanar10.depressed_quartic_checked' does not depend on any axioms
+'Coplanar10.k7_capacity' does not depend on any axioms

@@ -1,0 +1,124 @@
+{
+  "endpoint_and_full_solver_comparisons": 882,
+  "isolated_parameter_example": [
+    true,
+    {
+      "kind": "rational",
+      "numerator": 1,
+      "denominator": 2,
+      "signs": [
+        0,
+        1,
+        1,
+        1,
+        -1,
+        -1
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "x": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "result": [
+        true,
+        {
+          "kind": "endpoint",
+          "lambda": 0
+        }
+      ]
+    },
+    {
+      "x": [
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "result": [
+        true,
+        {
+          "kind": "endpoint",
+          "lambda": 1
+        }
+      ]
+    },
+    {
+      "x": [
+        "1/10",
+        "9/20",
+        "9/20",
+        "1/10"
+      ],
+      "result": [
+        false,
+        {
+          "kind": "infeasible",
+          "interior_cells_and_points": 7
+        }
+      ]
+    },
+    {
+      "x": [
+        "1/2",
+        "0",
+        "0",
+        "1/2"
+      ],
+      "result": [
+        true,
+        {
+          "kind": "endpoint",
+          "lambda": 1
+        }
+      ]
+    },
+    {
+      "x": [
+        "1/2",
+        "-1/2",
+        "-1/2",
+        "1/2"
+      ],
+      "result": [
+        false,
+        {
+          "kind": "infeasible",
+          "interior_cells_and_points": 1
+        }
+      ]
+    },
+    {
+      "x": [
+        "1/10",
+        "-3/10",
+        "2/5",
+        "1/20"
+      ],
+      "result": [
+        true,
+        {
+          "kind": "quadratic",
+          "polynomial": [
+            7000,
+            -2640,
+            99
+          ],
+          "branch": -1,
+          "signs": [
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+n=1 monoids=1 high=0 quotient_classes=0 reconstructed_cells=0 clean_m0_lifts=0 inflations=0 checked_preimages=0 ordinal_prefixes=0 PASS
+n=2 monoids=2 high=0 quotient_classes=0 reconstructed_cells=0 clean_m0_lifts=0 inflations=0 checked_preimages=0 ordinal_prefixes=0 PASS
+n=3 monoids=6 high=1 quotient_classes=1 reconstructed_cells=16 clean_m0_lifts=1 inflations=3 checked_preimages=3 ordinal_prefixes=1 PASS
+n=4 monoids=22 high=7 quotient_classes=5 reconstructed_cells=175 clean_m0_lifts=3 inflations=17 checked_preimages=17 ordinal_prefixes=5 PASS
+n=5 monoids=94 high=9 quotient_classes=7 reconstructed_cells=324 clean_m0_lifts=3 inflations=41 checked_preimages=41 ordinal_prefixes=7 PASS
+n=6 monoids=451 high=65 quotient_classes=39 reconstructed_cells=3185 clean_m0_lifts=12 inflations=249 checked_preimages=249 ordinal_prefixes=41 PASS
+n=7 monoids=2386 high=90 quotient_classes=61 reconstructed_cells=5760 clean_m0_lifts=26 inflations=577 checked_preimages=577 ordinal_prefixes=63 PASS
+n=8 monoids=13775 high=678 quotient_classes=384 reconstructed_cells=54918 clean_m0_lifts=120 inflations=3835 checked_preimages=3835 ordinal_prefixes=410 PASS
+n=9 monoids=86417 high=992 quotient_classes=592 reconstructed_cells=99200 clean_m0_lifts=166 inflations=8237 checked_preimages=8237 ordinal_prefixes=622 PASS
+n=10 monoids=590489 high=7940 quotient_classes=4047 reconstructed_cells=960740 clean_m0_lifts=843 inflations=58182 checked_preimages=58182 ordinal_prefixes=4343 PASS

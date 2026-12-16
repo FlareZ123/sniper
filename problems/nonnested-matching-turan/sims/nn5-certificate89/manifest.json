@@ -1,0 +1,96 @@
+{
+  "description": "Agent 89 ordinary NN5 deficit-three exact certificates",
+  "cases": [
+    {
+      "name": "s0",
+      "theory": [
+        "nn5-s0.theory.b64"
+      ],
+      "proof": [
+        "nn5-s0.proof.part01.xz.b64",
+        "nn5-s0.proof.part02.xz.b64",
+        "nn5-s0.proof.part03.xz.b64",
+        "nn5-s0.proof.part04.xz.b64"
+      ],
+      "theory_sha256": "025503bc3e6f293681907b37f5485b14e19aa10b737ef7b75b6b85d4f32d82e1",
+      "proof_sha256": "debfa2e6b2ba9303f43eed352480fb4582976b695a48ce9629b8249e32879f77",
+      "hypotheses": 633,
+      "chains": 3379,
+      "arithmetic_cycles": 10600,
+      "crossings": 0,
+      "angles": 0,
+      "rup_additions": 35569
+    },
+    {
+      "name": "s1",
+      "theory": [
+        "nn5-s1.theory.b64"
+      ],
+      "proof": [
+        "nn5-s1.proof.part01.xz.b64",
+        "nn5-s1.proof.part02.xz.b64"
+      ],
+      "theory_sha256": "dc0ec9dc3b28f8ed39f094532ee830ddf2ab963ac1a1f044bc90b365993e9fa7",
+      "proof_sha256": "f0ad23e2f681e87a34d0f1b12e761a3dfd241d1903e4684dce5a561f1a45da6e",
+      "hypotheses": 717,
+      "chains": 5209,
+      "crossings": 2609,
+      "angles": 2738,
+      "arithmetic_cycles": 7499,
+      "rup_additions": 30900
+    },
+    {
+      "name": "s2",
+      "theory": [
+        "nn5-s2.theory.b64"
+      ],
+      "proof": [
+        "nn5-s2.proof.part01.xz.b64",
+        "nn5-s2.proof.part02.xz.b64"
+      ],
+      "theory_sha256": "127521942b6aaaf3c5fef591f09f70230eb00db033c17ff70b5323cf475dd762",
+      "proof_sha256": "4bbafebf0cafa7f10cb07915f6e513f260b7498b36a05755007793ebd797d09c",
+      "hypotheses": 713,
+      "chains": 5058,
+      "crossings": 3004,
+      "angles": 2868,
+      "arithmetic_cycles": 6165,
+      "rup_additions": 22956
+    },
+    {
+      "name": "s3-nonstar",
+      "theory": [
+        "nn5-s3-nonstar.theory.b64"
+      ],
+      "proof": [
+        "nn5-s3-nonstar.proof.part01.xz.b64"
+      ],
+      "theory_sha256": "d1454f0a6d71c50a8d0bd8b713cd5a8e30a1eecf0c99c6826279e7d5ae085caf",
+      "proof_sha256": "ed49d2c4f6f002862102fa233a21bf938d14cd8d27522117e3208adffe3d1a1a",
+      "hypotheses": 509,
+      "chains": 942,
+      "arithmetic_cycles": 498,
+      "crossings": 0,
+      "angles": 0,
+      "rup_additions": 4154
+    },
+    {
+      "name": "s3-pure",
+      "theory": [
+        "nn5-s3-pure.theory.b64"
+      ],
+      "proof": [
+        "nn5-s3-pure.proof.part01.xz.b64",
+        "nn5-s3-pure.proof.part02.xz.b64"
+      ],
+      "theory_sha256": "749fcc1570f8ae4e32439fabc4d6c11ac217fe1554f0e7bf20f3b072304bc5ca",
+      "proof_sha256": "732d0796d6620c6ce847b6efe5c40924d31f0ae6c8b7c3e2871c9b877f396671",
+      "hypotheses": 563,
+      "chains": 11963,
+      "arithmetic_cycles": 1232,
+      "crossings": 0,
+      "angles": 0,
+      "rup_additions": 16949
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Agent 30 — strengthened snub-square identifying-code lower bound
+
+Independent research, 2026-12-03. Exact integer lower bound 7297549583/22935000000 > 7/22, compared with our earlier 0.3149994 and upper 9/28. Full overlap-pattern potentials plus a finite gluing obstruction exclude a radius-12 ball composed solely of 346 low-charge patterns. See [proof](../../../../../../problems/snub-square-identifying-density/im-results/full-overlap-gluing-agent30.md) and [checker](../../../../../../problems/snub-square-identifying-density/sims/full_overlap_gluing_agent30.py). Independent A/B review welcomed; external November 29 bound comparison pending. Not an original solution; no verified increment.

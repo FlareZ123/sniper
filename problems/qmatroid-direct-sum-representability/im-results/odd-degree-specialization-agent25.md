@@ -1,0 +1,53 @@
+# Odd-degree normal form and exact degree-eleven specialization censuses
+
+Agent25, 2026-12-06. Companion to Alfarano–Jurrius–Neri–Zullo §5 first bullet (DOI 10.5070/C66165691); independent mathematical review and priority pending. No new original-problem count. The unrestricted septenary degree-eleven question remains open.
+
+## 1. Odd-degree normal form (all prime powers)
+
+Let F=F_q, K=F_(q^(2d+1)), d>=1, and alpha of degree 2d+1. Every scalar class of two-dimensional F-subspaces of K has a unique primitive polynomial pencil in F[X]_{<=d}, evaluated at alpha. Primitive means the gcd of the two basis polynomials is 1, independent of basis; uniqueness is as a subspace, not as an ordered basis.
+
+Indeed write the plane as span_F(u,v), and impose lambda*u, lambda*v in span_F(1,alpha,...,alpha^d). Each membership imposes d homogeneous F-linear equations on lambda in K, so the common solution space has dimension at least 1. For a nonzero lambda the two products remain independent. Lift to polynomials of degree <=d, divide their common monic gcd (nonzero at alpha), and take the resulting primitive plane. For injectivity, scalar equivalence of evaluated planes implies a fractional linear relation over F between ratios of their respective bases. Cross-multiplication has degree <=2d, strictly below the degree of alpha; hence it is a polynomial identity, and the two polynomial planes differ by multiplication by an element of F(X)^*. Write that scalar in reduced numerator/denominator form. Its denominator divides both basis polynomials of the first primitive plane, so is constant; its numerator divides both polynomials of the second, so also constant. This proves uniqueness.
+
+There are (q^(2d+1)-q)/(q^3-q) = 1+q^2+...+q^(2d-2) such primitive pencils. One proof: scalar classes correspond to PGL(2,q) orbits of nonconstant ratios in K. Any nonidentity stabilizer would give a nonzero polynomial relation of degree <=2, impossible for an element outside F because 2d+1 is odd. The orbit size is q^3-q.
+
+In degree 11 this gives a modulus-independent finite universe of 1+q^2+q^4+q^6+q^8 pencils. A rationally bad family stays bad after specialization provided the plane dimensions are unchanged and denominators are nonzero: a nonzero determinant coefficient tensor in the rational product kernel remains in the specialized product kernel. The determinant criterion is proved in [four-height-two-agent25.md](four-height-two-agent25.md), including the independent-transversal argument. Thus, for fixed A=span(1,X), B=span(1,X^2), and a good primitive cubic C, a successful degree-eleven fourth plane has a primitive polynomial representative of degree **exactly five**: at most five by the normal form and at least five by the [rational sum-degree obstruction](quotient-incidence-agent46.md), since 1+2+3+4=10. This reduces the complete finite fourth-plane search, for each fixed such triple, to a rational candidate list independent of the irreducible modulus.
+
+## 2. Exact rational fourth-plane candidate list
+
+Use the quotient notation and incidence equivalence of [A46](quotient-incidence-agent46.md). For clarity, Q(U,V) consists of all nonzero u/v modulo F^*, u in U, v in V. Write C=span(P,Q), T=Q(A,B), R=Q(AP+AQ,BP+BQ). If A+tB has dimension four, it contains a scaled C iff t belongs to R; equivalently the linear map (x,y,x',y') -> xP+x'Q-t(yP+y'Q) has a nonzero kernel, where x,x' in A and y,y' in B. For t not in T, decomposition in A+tB is unique, so the two components cannot simultaneously vanish unless the relation is trivial. In particular every four-space containing scalar copies of A,B,C can be normalized to contain A and tB. For t in T, W0=A+tB is three-dimensional and contains no scalar C because the triple is good. An extension containing a scalar C must meet it in a line; all extensions are W0+F(w*c'/c), where w is a projective point of W0, c a projective point of C, and c' any independent vector in C. Conversely all these extensions contain the indicated scaled C. The resulting list covers all obstructions, including cases with lower-cardinality bad subfamilies (any such failure can be extended to a four-space by appending scaled planes meeting a chosen point).
+
+For t=u/v written with monic coprime polynomials, clear denominators in the first case to obtain span(v,Xv,u,X^2u). In the second, clear the additional denominator c. All displayed polynomial spaces have maximum degree <=6. Divide each four-space by its common polynomial gcd, take high-pivot reduced echelon form, and deduplicate. Enumerate all (q^2+1)(q^2+q+1) two-subspaces of each four-space, reduce each by its own gcd, and mark the resulting primitive pencil if its degree is <=5. This covers precisely the rationally obstructed classes. For pivots i<j, the unique high-pivot echelon pair is monic with deg P=i, deg R=j, coefficient of X^i in R zero. There are q^(i+j-1) such pairs before imposing gcd=1. The program checks the independent primitive-class count from §1 and checks that every unmarked primitive pair has j=5.
+
+Exact computations, base-q integer coefficient coding (constant coefficient least significant):
+
+| q | C raw pair | |T| | |R| | four-space visits | distinct normalized spaces | primitive pencils | good fourth pencils |
+|---|---|---:|---:|---:|---:|---:|---:|
+|5|176,34|36|24096|30756|28826|406901|197|
+|7|1469,1493|64|159440|188560|181931|5884901|762|
+
+The fixed C are good by the prior cubic anisotropy criterion. The known quinary degree-eleven witness's fourth pair occurs in its list as (866,3138). The septenary optimal rational family of the earlier manuscript occurs as (4770,18075). The counts are complete over the bounded primitive universe, not sampled fourth ratios. Reproduce with [rational_fourth.cpp](../sims/rational_fourth.cpp), compile using -O3 -march=native -std=c++17 -DPRIME=5 or 7, and execute with the two C codes as arguments; stdout contains the complete good list.
+
+## 3. Exact determinant image method for one rational family
+
+Suppose four primitive polynomial pencils have bases (P_i,R_i), where R_i monic of degree d_i, deg P_i<d_i, and sum d_i=11. Assume the rational product kernel contains no nonzero determinant tensor. Then specialization at a root of a monic irreducible f of degree 11 fails **if and only if**
+
+f = det(diag(R_i)+diag(P_i)M) for some M in Mat_4(F).
+
+Proof. The rational product tensor map sends the sixteen basis tensors to products of one basis polynomial from each pencil. Only the all-high choice has degree 11 and it is monic. A nonzero determinant tensor in the specialized kernel must map to a nonzero constant multiple of f: mapping to zero is ruled out by rational goodness. Normalize that multiple to 1. Its high-row matrix is invertible, since its determinant is the coefficient of X^11. Right-multiply all rows by the inverse of this matrix, obtaining precisely the determinant formula. Conversely every such M gives a nonzero determinant tensor mapping to f, and hence a failure at a root. This characterizes the failure image also for arbitrary monic polynomials f as a polynomial identity, though reducible moduli do not define the target field.
+
+### Exhaustive image algorithm
+
+Write M=D+N with D diagonal and N zero-diagonal. Conjugation of N by an invertible diagonal matrix preserves all principal minors, and leaves D unchanged. For each of the 4^6 directed zero/nonzero edge patterns, fix a spanning forest of its undirected support. On each forest edge choose one nonzero entry and normalize it to 1 by diagonal conjugation (solve along the forest, no consistency cycles). Enumerate all nonzero values on the remaining supported entries. This covers all zero-diagonal principal-minor signatures. Each signature consists of six 2-minors (-N_ij*N_ji), four 3-minors (two oriented cycles), and the 4-minor (three matching products minus six directed 4-cycle products). The code deduplicates signatures exactly by base-q integer code, and uses the same table to reject every projective rational kernel tensor after swapping bases so a nonzero coefficient is all-high, normalizing and eliminating diagonal entries by variable translations.
+
+Set h_i=R_i+D_ii P_i. The principal-minor expansion is
+det(diag(R)+diag(P)M) = product h_i + sum_(|S|>=2) det(N_S) product_(i in S) P_i product_(i not in S) h_i.
+All summands have degree <=9 except the leading product. Partition all diagonal choices by the X^10 coefficient, and enumerate every signature for every diagonal. Two tabulated partial sums of 5 and 6 signature digits give the remaining ten coefficients, with exact componentwise modular arithmetic. A bitset marks every monic polynomial in the image. No early truncation or random search. Irreducibility of unmarked degree-eleven polynomials is checked by absence of roots in F and X^(q^11)=X modulo f; since 11 is prime these are equivalent to irreducibility.
+
+### Complete results
+
+Raw pairs are bases, not ratios. Polynomial codes are base q, coefficient of X^0 first.
+
+* q=5: (1,5),(1,25),(176,34),(9384,4715). 3,817,729 gauge matrices, 1,711,005 distinct signatures, all 156 projective rational kernel tensors rejected. All 48,828,125 monic degree-eleven polynomials examined. **Exactly one outside the determinant image**, lower coefficient code 27914974, and it is irreducible. All other monic polynomials belong to the image. Hence the earlier witness is the unique successful monic degree-eleven specialization of this fixed rational family.
+* q=7: (1,7),(1,49),(1469,1493),(24097,77450). 64,091,121 gauge matrices, 30,502,759 distinct signatures, all 400 projective rational kernel tensors rejected. All seven X^10 slices of 282,475,249 polynomials each examined, total **1,977,326,743** monic polynomials; zero outside the determinant image. Hence this particular rationally good family cannot specialize successfully at any irreducible degree-eleven modulus.
+
+Reproduce with [specialization_agent25.cpp](../sims/specialization_agent25.cpp), compile as g++ -O3 -march=native -fopenmp -std=c++17 -DPRIME=5 (or 7), then OMP_NUM_THREADS=4 ./a.out; optional arguments select contiguous X^10 slices. Complete outputs: q5 total unmarked 1, irreducible 1; q7 total unmarked 0, irreducible 0. Computations are exact C++, not an end-to-end Lean proof. Neither negative result eliminates arbitrary rational quadruples or general finite-field representations. Section 1 applies for every odd extension degree, and §2 supplies the remaining finite candidate universe for the fixed triples. The next step is a shared three-pencil determinant-image table to test all those remaining fourth pencils at once.

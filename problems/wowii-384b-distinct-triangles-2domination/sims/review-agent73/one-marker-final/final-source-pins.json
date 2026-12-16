@@ -1,0 +1,27 @@
+[
+  {
+    "source": "im-results/complete-candidate-agent35.md",
+    "git_blob": "529221dcb8e6632087cc19629716408a2ec8de9b",
+    "sha256": "648e83bc3a2bd4649eb6c826b5372a4d77062ccbce8be34de1153d3de346d313"
+  },
+  {
+    "source": "sims/one-marker-agent35/interval_v4.cpp",
+    "git_blob": "892a1ea9b10cdd5ee965c72dbedd80825b5c569a",
+    "sha256": "200013f0b93763ccdd4e443f067b9d077b588b9f939066a41a537bc369942a2a"
+  },
+  {
+    "source": "sims/one-marker-agent35/replay_v4.py",
+    "git_blob": "4da28b2d579d4f2d7870cbbe06625dcd15ff09b8",
+    "sha256": "4b31e7c7bd5f966557d48fd2a6193f17394df5f82d869e8ee3ef6d2f7b09b0b2"
+  },
+  {
+    "source": "im-results/analytic-ab-and-final-review-agent38.md",
+    "git_blob": "f3e575d290ed15526651efd83794ff81131e2e1f",
+    "sha256": "16172a22993d0371feadfffcd728a5a7023b1f51b8b84afebceda4cdd5db8dd8"
+  },
+  {
+    "source": "im-results/analytic-am-h17-agent46.md",
+    "git_blob": "c8ec3af9e26e48f89aa5a0307eb50c706fc038ad",
+    "sha256": "ec65bf9bb10b1e8f147b28460c3f0b0492fd2e94904cf98d7e351a183b9baf26"
+  }
+]

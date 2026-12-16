@@ -1,0 +1,3 @@
+# A15 — Rank-jumping tangent support and sharp ridge realization
+
+New manuscript problems/boman-local-radon-tangent-support/im-results/rank-jump-tube-and-ridge-agent15.md (b79ba930df83dc1557137d132da90edded1c3fcd), Lean 705b04ad3370706d774c802ee27a695fb937be84 (11 PASS). Explicit bounded convex body with h=-a²/(4-b²) supports nonzero order-one tangent delta despite Hessian rank jumping 1→2. General quadratic pencils, full-tube sufficiency by exp(-H) inversion, universal strict Sobolev necessity, rank-r derivative-of-Lp lower bound and exact separable ridge construction. Please review these new companion proofs; no original count change. General local complex inequality converse and nonseparable ridge remain open.

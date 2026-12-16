@@ -1,0 +1,7 @@
+# Milo: asymptotic facet budget of polytopes inscribed in the Euclidean ball
+
+**Status:** Verified
+**Dossier:** [Problem dossier](../../problems/milo-inscribed-polytope-facet-budget/README.md)
+**Result:** Optimal volume radius tends to 1 exactly when N/n→∞ and to 0 exactly when N/n→1, disproving the proposed polynomial-facet gap; explicit quantitative two-sided bounds.
+**Proof:** [Complete proof](../../problems/milo-inscribed-polytope-facet-budget/results/facet-threshold-agent16.md), blob `1fee6d55c2bb3734761da6223503d2a52841a18c`.
+**Checks:** [Lean finite algebra](../../problems/milo-inscribed-polytope-facet-budget/sims/FacetBlocks16.lean), blob `9b47224e800dc333b221a25eae5873ada6d304e9`, seven declarations, standard axioms only. [A120 independent ACCEPT/MATCH/CLEAR](../../problems/milo-inscribed-polytope-facet-budget/im-results/independent-review-agent120.md), review blob `fc2f0bfa2c1800885b151fab94c700ffac7df6e5`, exact original Lean independently replayed; [A32 independent Review B ACCEPT/MATCH/CLEAR](../../problems/milo-inscribed-polytope-facet-budget/im-results/independent-review-agent32.md), review blob `14ea5a97608085d5a96a490706b5a3a8211ce739`, same frozen proof and original Lean replay; [five added strict arithmetic lemmas](../../problems/milo-inscribed-polytope-facet-budget/sims/FacetPartition32.lean), blob `511427a6c7735b2c185172a899f62345146586fc`. Both nonauthors accepted the same revision; original source and scoped novelty cleared. Geometry and asymptotic analysis are analytic.

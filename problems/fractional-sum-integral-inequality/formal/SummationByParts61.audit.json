@@ -1,0 +1,67 @@
+{
+  "schema": "agent61-observed-lean-audit-v1",
+  "source": "formal/SummationByParts61.lean",
+  "source_revision": "c43a672d4f3046cd34a5d263d68a7a52913523cc",
+  "workflow_run": 49348690834,
+  "workflow_url": "https://github.com/FlareZ123/sniper/actions/runs/49348690834",
+  "lean_version": "4.36.0-rc2",
+  "conclusion": "success",
+  "scope": "Six universal field identities: exact cell sum, summation by parts, endpoint substitution and evaluator-loop correspondence, including n=2; analytic interpretation is explicit and outside Lean.",
+  "diagnostics": [
+    {
+      "manifest": "manifest.json",
+      "manifest_sha256": "b9b53bd7e2155d21fb2d813acc7d4eb260109ae0812198752ef10c1b1ade1343",
+      "schema": "sniper-lean-statement-audit-v1",
+      "source": "problems/fractional-sum-integral-inequality/formal/SummationByParts61.lean",
+      "source_blob": "fd4c04d142a37e0bfac08192b0e819d769d61fd9",
+      "claimed_revision": "c43a672d4f3046cd34a5d263d68a7a52913523cc",
+      "status": "statements-match-within-allowlist",
+      "named_audit_exit": 0,
+      "phases": {
+        "statement_check": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.916
+        }
+      },
+      "declarations_count": 6,
+      "matched_declarations_count": 6
+    },
+    {
+      "manifest": "named-audit/manifest.json",
+      "manifest_sha256": "76feb400ef55b7f7aab7a8280a512e17af2e6885d59c2220bc1a2de3b6bf8c53",
+      "schema": 1,
+      "source": "problems/fractional-sum-integral-inequality/formal/SummationByParts61.lean",
+      "source_blob": "fd4c04d142a37e0bfac08192b0e819d769d61fd9",
+      "claimed_revision": "c43a672d4f3046cd34a5d263d68a7a52913523cc",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.465
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.465
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.315
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 6
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "no_end_to_end_analytic_formalization": true
+}

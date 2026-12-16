@@ -1,0 +1,46 @@
+n 15 split 1,14 profiles 14,1 U 120
+n 15 split 2,13 profiles 91,14 U 237
+n 15 split 3,12 profiles 364,91 U 386
+n 15 split 4,11 profiles 1001,364 U 541
+n 15 split 5,10 profiles 2002,1001 U 663
+n 15 split 6,9 profiles 3003,2002 U 721
+n 15 split 7,8 profiles 3432,3003 U 783
+n 15 D4 U 783 L 864 split 7,8 EXCLUDED
+n 16 split 1,15 profiles 15,1 U 136
+n 16 split 2,14 profiles 105,15 U 277
+n 16 split 3,13 profiles 455,105 U 468
+n 16 split 4,12 profiles 1365,455 U 653
+n 16 split 5,11 profiles 3003,1365 U 823
+n 16 split 6,10 profiles 5005,3003 U 905
+n 16 split 7,9 profiles 6435,5005 U 975
+n 16 split 8,8 profiles 6435,6435 U 1072
+n 16 D4 U 1072 L 1231 split 8,8 EXCLUDED
+n 17 split 1,16 profiles 16,1 U 153
+n 17 split 2,15 profiles 120,16 U 324
+n 17 split 3,14 profiles 560,120 U 562
+n 17 split 4,13 profiles 1820,560 U 779
+n 17 split 5,12 profiles 4368,1820 U 998
+n 17 split 6,11 profiles 8008,4368 U 1119
+n 17 split 7,10 profiles 11440,8008 U 1238
+n 17 split 8,9 profiles 12870,11440 U 1322
+n 17 D4 U 1322 L 1760 split 8,9 EXCLUDED
+n 18 split 1,17 profiles 17,1 U 171
+n 18 split 2,16 profiles 136,17 U 374
+n 18 split 3,15 profiles 680,136 U 660
+n 18 split 4,14 profiles 2380,680 U 947
+n 18 split 5,13 profiles 6188,2380 U 1183
+n 18 split 6,12 profiles 12376,6188 U 1373
+n 18 split 7,11 profiles 19448,12376 U 1560
+n 18 split 8,10 profiles 24310,19448 U 1608
+n 18 split 9,9 profiles 24310,24310 U 1717
+n 18 D4 U 1717 L 2514 split 9,9 EXCLUDED
+n 19 split 1,18 profiles 18,1 U 190
+n 19 split 2,17 profiles 153,18 U 428
+n 19 split 3,16 profiles 816,153 U 761
+n 19 split 4,15 profiles 3060,816 U 1130
+n 19 split 5,14 profiles 8568,3060 U 1380
+n 19 split 6,13 profiles 18564,8568 U 1667
+n 19 split 7,12 profiles 31824,18564 U 1903
+n 19 split 8,11 profiles 43758,31824 U 2010
+n 19 split 9,10 profiles 48620,43758 U 2080
+n 19 D4 U 2080 L 3628 split 9,10 EXCLUDED

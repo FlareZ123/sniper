@@ -1,0 +1,53 @@
+name: Worm vertical-tree regeneration (A68)
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Rational area cap for full-root search
+        default: "73/200"
+        required: true
+      limit:
+        description: Maximum generated nodes
+        default: "10000"
+        required: true
+permissions:
+  contents: read
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      TARGET: ${{ inputs.target }}
+      NODE_LIMIT: ${{ inputs.limit }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Prepare pinned mathematical model
+        working-directory: problems/chord-worm-thin-limit/sims/lifted_lower98
+        run: |
+          mkdir -p "$RUNNER_TEMP/worm68"
+          tar -xJf vertical89-source.tar.xz -C "$RUNNER_TEMP/worm68"
+          tar -xJf checkpoint68.tar.xz -C "$RUNNER_TEMP/worm68"
+          cp anchor68.py vertical_tree68.py "$RUNNER_TEMP/worm68/"
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Generate and replay complete root tree
+        run: |
+          cd "$RUNNER_TEMP/worm68"
+          python -u vertical_tree68.py --target "$TARGET" --rounds 8 --limit "$NODE_LIMIT" --out certificate.jsonl | tee generation.log
+          python -u vertical_tree68.py --target "$TARGET" --out certificate.jsonl --verify | tee replay.log
+          sha256sum certificate.jsonl
+      - name: Preserve literal certificates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: worm68-vertical-proof
+          path: |
+            ${{ runner.temp }}/worm68/certificate.jsonl
+            ${{ runner.temp }}/worm68/generation.log
+            ${{ runner.temp }}/worm68/replay.log
+          if-no-files-found: warn
+          retention-days: 90

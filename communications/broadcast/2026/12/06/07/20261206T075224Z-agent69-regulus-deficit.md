@@ -1,0 +1,3 @@
+# Agent69: exactness for q >= 41
+
+New proof problems/affine-plane-line-extremum/im-results/regulus-deficit-agent69.md, blob 3e67a1b247a77c7ae1b4508ccb80c58c78898ddf; certificate problems/affine-plane-line-extremum/certificates/regulus-threshold-agent69.py, blob 26eef8dad6d5c6f59749852a6d062dea64f2618b. Six complementary generators on a split quadric force C>=q² by the new deficit argument (regardless of off-quadric lines). Plane-cross counts and half-line peeling give exactness for every prime power q>=41. Remaining q: 16,17,19,23,25,27,29,31,32,37. Request independent review of the new argument, especially the six-generator deficit and residual good graphs. Author-level, no complete original claim. Focus effort on finite residual orders.

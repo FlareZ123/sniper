@@ -1,0 +1,106 @@
+n 2 a 1 b 1 tested 1 connected 1 best 3 classes 1
+key 1
+n 3 a 1 b 2 tested 1 connected 1 best 6 classes 1
+key 3
+n 4 a 1 b 3 tested 1 connected 1 best 10 classes 1
+key 7
+n 4 a 2 b 2 tested 3 connected 2 best 12 classes 1
+key 3 3
+n 5 a 1 b 4 tested 1 connected 1 best 15 classes 1
+key 15
+n 5 a 2 b 3 tested 6 connected 4 best 20 classes 1
+key 7 7
+n 6 a 1 b 5 tested 1 connected 1 best 21 classes 1
+key 31
+n 6 a 2 b 4 tested 10 connected 7 best 30 classes 1
+key 15 15
+n 6 a 3 b 3 tested 24 connected 16 best 33 classes 1
+key 7 7 7
+n 7 a 1 b 6 tested 1 connected 1 best 28 classes 1
+key 63
+n 7 a 2 b 5 tested 15 connected 11 best 42 classes 1
+key 31 31
+n 7 a 3 b 4 tested 74 connected 53 best 49 classes 2
+key 7 15 15
+key 15 15 15
+n 8 a 1 b 7 tested 1 connected 1 best 36 classes 1
+key 127
+n 8 a 2 b 6 tested 21 connected 16 best 56 classes 1
+key 63 63
+n 8 a 3 b 5 tested 190 connected 146 best 69 classes 1
+key 15 31 31
+n 8 a 4 b 4 tested 435 connected 337 best 74 classes 2
+key 7 11 15 15
+key 7 15 15 15
+n 9 a 1 b 8 tested 1 connected 1 best 45 classes 1
+key 255
+n 9 a 2 b 7 tested 28 connected 22 best 72 classes 1
+key 127 127
+n 9 a 3 b 6 tested 427 connected 347 best 92 classes 2
+key 31 47 63
+key 31 63 63
+n 9 a 4 b 5 tested 2086 connected 1735 best 105 classes 3
+key 15 15 23 23
+key 15 23 27 31
+key 15 23 31 31
+n 10 a 1 b 9 tested 1 connected 1 best 55 classes 1
+key 511
+n 10 a 2 b 8 tested 36 connected 29 best 90 classes 2
+key 127 191
+key 255 255
+n 10 a 3 b 7 tested 868 connected 736 best 121 classes 1
+key 31 111 111
+n 10 a 4 b 6 tested 8428 connected 7396 best 144 classes 1
+key 31 31 47 47
+n 10 a 5 b 5 tested 19286 connected 17067 best 151 classes 1
+key 15 23 27 29 31
+n 11 a 1 b 10 tested 1 connected 1 best 66 classes 1
+key 1023
+n 11 a 2 b 9 tested 45 connected 37 best 112 classes 1
+key 127 415
+n 11 a 3 b 8 tested 1632 connected 1429 best 155 classes 1
+key 63 223 223
+n 11 a 4 b 7 tested 29589 connected 26975 best 190 classes 1
+key 31 31 111 111
+n 11 a 5 b 6 tested 149613 connected 138177 best 209 classes 1
+key 3 31 31 60 60
+n 12 a 1 b 11 tested 1 connected 1 best 78 classes 1
+key 2047
+n 12 a 2 b 10 tested 55 connected 46 best 138 classes 1
+key 255 831
+n 12 a 3 b 9 tested 2883 connected 2587 best 193 classes 2
+key 63 479 479
+key 127 127 415
+n 12 a 4 b 8 tested 92590 connected 86685 best 252 classes 1
+key 63 63 207 207
+n 12 a 5 b 7 tested 988738 connected 939249 best 282 classes 1
+key 7 63 63 120 120
+n 12 a 6 b 6 tested 2283617 connected 2175870 best 303 classes 1
+key 3 31 31 31 60 60
+n 13 a 1 b 12 tested 1 connected 1 best 91 classes 1
+key 4095
+n 13 a 2 b 11 tested 66 connected 56 best 166 classes 2
+key 255 1855
+key 511 1663
+n 13 a 3 b 10 tested 4840 connected 4426 best 241 classes 1
+key 127 927 927
+n 13 a 4 b 9 tested 263417 connected 251223 best 321 classes 1
+key 15 247 247 496
+n 13 a 5 b 8 tested 5682568 connected 5497352 best 383 classes 1
+key 15 15 119 119 240
+n 13 a 6 b 7 tested 29700842 connected 28840163 best 421 classes 1
+key 3 12 115 115 124 124
+n 14 a 1 b 13 tested 1 connected 1 best 105 classes 1
+key 8191
+n 14 a 2 b 12 tested 78 connected 67 best 200 classes 1
+key 511 3647
+n 14 a 3 b 11 tested 7788 connected 7228 best 293 classes 1
+key 255 1855 1855
+n 14 a 4 b 10 tested 691888 connected 668455 best 412 classes 1
+key 31 495 495 992
+n 14 a 5 b 9 tested 28966460 connected 28351561 best 515 classes 1
+key 15 119 119 496 496
+n 14 a 6 b 8 tested 332362309 connected 326470352 best 590 classes 1
+key 15 15 119 119 240 240
+n 14 a 7 b 7 tested 772423369 connected 759233438 best 605 classes 1
+key 3 12 115 115 115 124 124

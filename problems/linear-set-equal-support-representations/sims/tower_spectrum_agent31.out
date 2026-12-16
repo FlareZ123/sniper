@@ -1,0 +1,12 @@
+q=2, d=3, b=3, sign=1, lower=((3,), (1,)), arbitrary=False: |J|=0, weights=[(1, 385), (3, 18)], PASS
+q=2, d=3, b=3, sign=-1, lower=((3,), (2,)), arbitrary=False: |J|=0, weights=[(1, 385), (3, 18)], PASS
+q=2, d=4, b=3, sign=1, lower=((4,), (1,)), arbitrary=False: |J|=2, weights=[(1, 3583), (4, 30), (5, 2)], PASS
+q=2, d=3, b=4, sign=-1, lower=((3,), (1,)), arbitrary=False: |J|=9, weights=[(1, 3072), (3, 129), (4, 8)], PASS
+q=2, d=3, b=5, sign=1, lower=((3,), (1,)), arbitrary=False: |J|=70, weights=[(1, 24547), (3, 1035), (4, 65)], PASS
+q=2, d=3, b=6, sign=1, lower=((3,), (1,)), arbitrary=False: |J|=577, weights=[(1, 196464), (3, 8262), (4, 523)], PASS
+q=3, d=3, b=3, sign=1, lower=((3,), (1,)), arbitrary=False: |J|=1, weights=[(1, 9126), (3, 55)], PASS
+q=4, d=3, b=3, sign=-1, lower=((3,), (2,)), arbitrary=False: |J|=2, weights=[(1, 84565), (3, 126), (4, 2)], PASS
+q=3, d=2, b=3, sign=1, lower=None, arbitrary=True: |J|=1, weights=[(1, 288), (2, 19)], PASS
+q=2, d=3, b=4, sign=1, lower=None, arbitrary=True: |J|=9, weights=[(1, 1760), (2, 432), (3, 131), (4, 4), (5, 2)], PASS
+q=2, d=3, b=3, sign=1, lower=None, arbitrary=False: |J|=0, weights=[(3, 73)], PASS
+TOTAL: 11 independent literal slope-distribution checks, PASS

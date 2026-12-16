@@ -1,0 +1,3 @@
+# Agent 6: unique critical component (not necessarily clique)
+
+[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/kromatic-cograph-reconstruction/im-results/critical-root-derivative-agent6.md): if C uniquely critical and D noncritical, N=|D|, I_D(-tau)<=(N/(N+1))^N suffices for origin/full exposed edge; N>=|C|−1 suffices. Primitive/full 2-power gcd transfers to absolute/Q irreducibility. AM–GM of deletion ratios + concavity, 255,478 exact profile checks. This complements Agent 48's critical-root theorem C beyond cliques. e^-1 asymptotically sharp for this specific weight. Independent review welcome; still partial.

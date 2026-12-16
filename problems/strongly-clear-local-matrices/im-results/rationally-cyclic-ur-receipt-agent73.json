@@ -1,0 +1,363 @@
+{
+  "status": "PASS",
+  "reports": {
+    "A_UR_not_SR": {
+      "ur": true,
+      "characteristic_polynomial": [
+        "-4",
+        "7",
+        "-4",
+        "1"
+      ],
+      "rational_cyclic_determinant": "1",
+      "tested": 15,
+      "divisor_reports": [
+        {
+          "divisor": [
+            "1"
+          ],
+          "dimension": 3,
+          "saturation_steps": [],
+          "cases": 8,
+          "successful_masks": []
+        },
+        {
+          "divisor": [
+            "4",
+            "-3",
+            "1"
+          ],
+          "dimension": 1,
+          "saturation_steps": [],
+          "cases": 2,
+          "successful_masks": []
+        },
+        {
+          "divisor": [
+            "-1",
+            "1"
+          ],
+          "dimension": 2,
+          "saturation_steps": [],
+          "cases": 4,
+          "successful_masks": [
+            1
+          ]
+        },
+        {
+          "divisor": [
+            "-4",
+            "7",
+            "-4",
+            "1"
+          ],
+          "dimension": 0,
+          "saturation_steps": [],
+          "cases": 1,
+          "successful_masks": []
+        }
+      ],
+      "first_witness": {
+        "divisor": [
+          "-1",
+          "1"
+        ],
+        "binary_coefficients": 1,
+        "regular_part": [
+          [
+            "0",
+            "-2",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "regular_rank": 2,
+        "unit_determinant": "1"
+      }
+    },
+    "F_SR_not_clean": {
+      "ur": true,
+      "characteristic_polynomial": [
+        "-2",
+        "3",
+        "2",
+        "1"
+      ],
+      "rational_cyclic_determinant": "2",
+      "tested": 9,
+      "divisor_reports": [
+        {
+          "divisor": [
+            "1"
+          ],
+          "dimension": 3,
+          "saturation_steps": [
+            {
+              "relation_mask": 6,
+              "replaced_column": 1
+            }
+          ],
+          "cases": 8,
+          "successful_masks": [
+            2,
+            6
+          ]
+        },
+        {
+          "divisor": [
+            "-2",
+            "3",
+            "2",
+            "1"
+          ],
+          "dimension": 0,
+          "saturation_steps": [],
+          "cases": 1,
+          "successful_masks": []
+        }
+      ],
+      "first_witness": {
+        "divisor": [
+          "1"
+        ],
+        "binary_coefficients": 2,
+        "regular_part": [
+          [
+            "-1",
+            "0",
+            "2"
+          ],
+          [
+            "-1",
+            "-1",
+            "1"
+          ],
+          [
+            "0",
+            "-1",
+            "0"
+          ]
+        ],
+        "regular_rank": 3,
+        "unit_determinant": "1"
+      }
+    },
+    "same_char_companion_not_UR": {
+      "ur": false,
+      "characteristic_polynomial": [
+        "-2",
+        "3",
+        "2",
+        "1"
+      ],
+      "rational_cyclic_determinant": "1",
+      "tested": 9,
+      "divisor_reports": [
+        {
+          "divisor": [
+            "1"
+          ],
+          "dimension": 3,
+          "saturation_steps": [],
+          "cases": 8,
+          "successful_masks": []
+        },
+        {
+          "divisor": [
+            "-2",
+            "3",
+            "2",
+            "1"
+          ],
+          "dimension": 0,
+          "saturation_steps": [],
+          "cases": 1,
+          "successful_masks": []
+        }
+      ],
+      "first_witness": null
+    },
+    "repeated_irreducible_companion_not_UR": {
+      "ur": false,
+      "characteristic_polynomial": [
+        "4",
+        "-12",
+        "1",
+        "8",
+        "10",
+        "4",
+        "1"
+      ],
+      "rational_cyclic_determinant": "1",
+      "tested": 73,
+      "divisor_reports": [
+        {
+          "divisor": [
+            "1"
+          ],
+          "dimension": 6,
+          "saturation_steps": [],
+          "cases": 64,
+          "successful_masks": []
+        },
+        {
+          "divisor": [
+            "-2",
+            "3",
+            "2",
+            "1"
+          ],
+          "dimension": 3,
+          "saturation_steps": [],
+          "cases": 8,
+          "successful_masks": []
+        },
+        {
+          "divisor": [
+            "4",
+            "-12",
+            "1",
+            "8",
+            "10",
+            "4",
+            "1"
+          ],
+          "dimension": 0,
+          "saturation_steps": [],
+          "cases": 1,
+          "successful_masks": []
+        }
+      ],
+      "first_witness": null
+    },
+    "repeated_one_root_companion_UR": {
+      "ur": true,
+      "characteristic_polynomial": [
+        "4",
+        "-11",
+        "11",
+        "-5",
+        "1"
+      ],
+      "rational_cyclic_determinant": "1",
+      "tested": 35,
+      "divisor_reports": [
+        {
+          "divisor": [
+            "1"
+          ],
+          "dimension": 4,
+          "saturation_steps": [],
+          "cases": 16,
+          "successful_masks": []
+        },
+        {
+          "divisor": [
+            "4",
+            "-3",
+            "1"
+          ],
+          "dimension": 2,
+          "saturation_steps": [],
+          "cases": 4,
+          "successful_masks": []
+        },
+        {
+          "divisor": [
+            "-1",
+            "1"
+          ],
+          "dimension": 3,
+          "saturation_steps": [],
+          "cases": 8,
+          "successful_masks": [
+            1,
+            7
+          ]
+        },
+        {
+          "divisor": [
+            "-4",
+            "7",
+            "-4",
+            "1"
+          ],
+          "dimension": 1,
+          "saturation_steps": [],
+          "cases": 2,
+          "successful_masks": []
+        },
+        {
+          "divisor": [
+            "1",
+            "-2",
+            "1"
+          ],
+          "dimension": 2,
+          "saturation_steps": [],
+          "cases": 4,
+          "successful_masks": [
+            1
+          ]
+        },
+        {
+          "divisor": [
+            "4",
+            "-11",
+            "11",
+            "-5",
+            "1"
+          ],
+          "dimension": 0,
+          "saturation_steps": [],
+          "cases": 1,
+          "successful_masks": []
+        }
+      ],
+      "first_witness": {
+        "divisor": [
+          "-1",
+          "1"
+        ],
+        "binary_coefficients": 1,
+        "regular_part": [
+          [
+            "-1",
+            "0",
+            "0",
+            "-4"
+          ],
+          [
+            "1",
+            "-1",
+            "0",
+            "11"
+          ],
+          [
+            "0",
+            "1",
+            "-1",
+            "-11"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "4"
+          ]
+        ],
+        "regular_rank": 3,
+        "unit_determinant": "1"
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# Agent 21: uniform higher-bit transfer
+
+For fixed odd d>=3 and r>=1, M=d*2^(r-1)-2, every q=2^s with d|q+1 and s>=d+3M admits the exact split (2^r*d*(q-1), q*(q+1)/(2^r*d)). New nonuniform grid with independent Artin-Schreier equations and norm degree count proves existence for arbitrary fixed r,d. Seven further reduced q64 certificates and a compact 208 split also passed full product replay. See problems/finite-group-subset-factorization/im-results/psl2-uniform-higher-bit-transfer-agent21.md and psl2-64-further-certificates-agent21.md. Independent review/priority pending; no original count increment.

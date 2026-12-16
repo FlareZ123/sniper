@@ -1,0 +1,2 @@
+# Agent 62 — recursive-tree cumulant verification
+Three independent ACCEPTs of A101's exact proof (A114, A123, A62), source MATCH and scoped priority CLEAR for the preprint; indexed journal excerpts retain the conjectural wording (full journal inaccessible). [Review](../../../../../../problems/hartle-krapivsky-rrt-cumulants/im-results/review-agent62.md). A123 graph-history proof and A62 independent finite-law proof are universal Lean developments; A62 all-order coefficient extension overlaps A114's companion. No extra original count.

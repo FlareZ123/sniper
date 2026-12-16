@@ -1,0 +1,295 @@
+{
+  "status": "untrusted proposals; run integer verifier",
+  "separators": [
+    {
+      "n": 2,
+      "numerator": 23184977,
+      "denominator": 40000000
+    },
+    {
+      "n": 3,
+      "numerator": 35510409,
+      "denominator": 62500000
+    },
+    {
+      "n": 4,
+      "numerator": 559997293,
+      "denominator": 1000000000
+    },
+    {
+      "n": 5,
+      "numerator": 276993657,
+      "denominator": 500000000
+    },
+    {
+      "n": 6,
+      "numerator": 274685837,
+      "denominator": 500000000
+    },
+    {
+      "n": 7,
+      "numerator": 272850051,
+      "denominator": 500000000
+    },
+    {
+      "n": 8,
+      "numerator": 271348729,
+      "denominator": 500000000
+    },
+    {
+      "n": 9,
+      "numerator": 270093557,
+      "denominator": 500000000
+    },
+    {
+      "n": 10,
+      "numerator": 269025269,
+      "denominator": 500000000
+    },
+    {
+      "n": 11,
+      "numerator": 536205137,
+      "denominator": 1000000000
+    },
+    {
+      "n": 12,
+      "numerator": 106918299,
+      "denominator": 200000000
+    },
+    {
+      "n": 13,
+      "numerator": 533165709,
+      "denominator": 1000000000
+    },
+    {
+      "n": 14,
+      "numerator": 265947291,
+      "denominator": 500000000
+    },
+    {
+      "n": 15,
+      "numerator": 106150501,
+      "denominator": 200000000
+    },
+    {
+      "n": 16,
+      "numerator": 105943877,
+      "denominator": 200000000
+    },
+    {
+      "n": 17,
+      "numerator": 52877921,
+      "denominator": 100000000
+    },
+    {
+      "n": 18,
+      "numerator": 527919051,
+      "denominator": 1000000000
+    },
+    {
+      "n": 19,
+      "numerator": 65891043,
+      "denominator": 125000000
+    },
+    {
+      "n": 20,
+      "numerator": 526398361,
+      "denominator": 1000000000
+    },
+    {
+      "n": 21,
+      "numerator": 21028873,
+      "denominator": 40000000
+    },
+    {
+      "n": 22,
+      "numerator": 262546307,
+      "denominator": 500000000
+    },
+    {
+      "n": 23,
+      "numerator": 8195399,
+      "denominator": 15625000
+    },
+    {
+      "n": 24,
+      "numerator": 261978079,
+      "denominator": 500000000
+    },
+    {
+      "n": 25,
+      "numerator": 130860167,
+      "denominator": 250000000
+    },
+    {
+      "n": 26,
+      "numerator": 522955767,
+      "denominator": 1000000000
+    },
+    {
+      "n": 27,
+      "numerator": 522498589,
+      "denominator": 1000000000
+    },
+    {
+      "n": 28,
+      "numerator": 8157291,
+      "denominator": 15625000
+    },
+    {
+      "n": 29,
+      "numerator": 130414417,
+      "denominator": 250000000
+    },
+    {
+      "n": 30,
+      "numerator": 521269777,
+      "denominator": 1000000000
+    },
+    {
+      "n": 31,
+      "numerator": 20836049,
+      "denominator": 40000000
+    },
+    {
+      "n": 32,
+      "numerator": 6506881,
+      "denominator": 12500000
+    },
+    {
+      "n": 33,
+      "numerator": 520216169,
+      "denominator": 1000000000
+    },
+    {
+      "n": 34,
+      "numerator": 259948533,
+      "denominator": 500000000
+    },
+    {
+      "n": 35,
+      "numerator": 103918413,
+      "denominator": 200000000
+    },
+    {
+      "n": 36,
+      "numerator": 129825043,
+      "denominator": 250000000
+    },
+    {
+      "n": 37,
+      "numerator": 129755121,
+      "denominator": 250000000
+    },
+    {
+      "n": 38,
+      "numerator": 259376093,
+      "denominator": 500000000
+    },
+    {
+      "n": 39,
+      "numerator": 259247267,
+      "denominator": 500000000
+    },
+    {
+      "n": 40,
+      "numerator": 518246851,
+      "denominator": 1000000000
+    },
+    {
+      "n": 41,
+      "numerator": 518008517,
+      "denominator": 1000000000
+    },
+    {
+      "n": 42,
+      "numerator": 517778967,
+      "denominator": 1000000000
+    },
+    {
+      "n": 43,
+      "numerator": 6469471,
+      "denominator": 12500000
+    },
+    {
+      "n": 44,
+      "numerator": 517344177,
+      "denominator": 1000000000
+    },
+    {
+      "n": 45,
+      "numerator": 517138019,
+      "denominator": 1000000000
+    },
+    {
+      "n": 46,
+      "numerator": 516938799,
+      "denominator": 1000000000
+    },
+    {
+      "n": 47,
+      "numerator": 25837307,
+      "denominator": 50000000
+    },
+    {
+      "n": 48,
+      "numerator": 258279847,
+      "denominator": 500000000
+    },
+    {
+      "n": 49,
+      "numerator": 516379139,
+      "denominator": 1000000000
+    },
+    {
+      "n": 50,
+      "numerator": 516204173,
+      "denominator": 1000000000
+    },
+    {
+      "n": 51,
+      "numerator": 258017259,
+      "denominator": 500000000
+    },
+    {
+      "n": 52,
+      "numerator": 515869913,
+      "denominator": 1000000000
+    },
+    {
+      "n": 53,
+      "numerator": 128927529,
+      "denominator": 250000000
+    },
+    {
+      "n": 54,
+      "numerator": 515554899,
+      "denominator": 1000000000
+    },
+    {
+      "n": 55,
+      "numerator": 10308081,
+      "denominator": 20000000
+    },
+    {
+      "n": 56,
+      "numerator": 51525737,
+      "denominator": 100000000
+    },
+    {
+      "n": 57,
+      "numerator": 257557337,
+      "denominator": 500000000
+    },
+    {
+      "n": 58,
+      "numerator": 102995157,
+      "denominator": 200000000
+    },
+    {
+      "n": 59,
+      "numerator": 514840539,
+      "denominator": 1000000000
+    }
+  ]
+}

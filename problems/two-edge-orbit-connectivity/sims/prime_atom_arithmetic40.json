@@ -1,0 +1,385 @@
+[
+  {
+    "p": 37,
+    "source_lower": 27,
+    "attained_kappa": 32,
+    "checked_below": [
+      {
+        "kappa": 27,
+        "rows": [],
+        "verdict": "no atom factor meets degree bounds"
+      },
+      {
+        "kappa": 28,
+        "rows": [
+          {
+            "a": 14,
+            "m": 2,
+            "r": 9,
+            "s": 4,
+            "possible_mu": [],
+            "verdict": "excluded: complement common-neighbor count"
+          }
+        ],
+        "verdict": "all factors excluded"
+      },
+      {
+        "kappa": 29,
+        "rows": [],
+        "verdict": "no atom factor meets degree bounds"
+      },
+      {
+        "kappa": 30,
+        "rows": [
+          {
+            "a": 10,
+            "m": 3,
+            "r": 7,
+            "s": 2,
+            "possible_mu": [],
+            "verdict": "excluded: complement common-neighbor count"
+          },
+          {
+            "a": 15,
+            "m": 2,
+            "r": 7,
+            "s": 7,
+            "verdict": "excluded: odd degree sum"
+          }
+        ],
+        "verdict": "all factors excluded"
+      },
+      {
+        "kappa": 31,
+        "rows": [],
+        "verdict": "no atom factor meets degree bounds"
+      }
+    ],
+    "scope": "Arithmetic necessary conditions only; graph attainer proved separately"
+  },
+  {
+    "p": 43,
+    "source_lower": 31,
+    "attained_kappa": 33,
+    "checked_below": [
+      {
+        "kappa": 31,
+        "rows": [],
+        "verdict": "no atom factor meets degree bounds"
+      },
+      {
+        "kappa": 32,
+        "rows": [
+          {
+            "a": 16,
+            "m": 2,
+            "r": 11,
+            "s": 4,
+            "possible_mu": [],
+            "verdict": "excluded: complement common-neighbor count"
+          }
+        ],
+        "verdict": "all factors excluded"
+      }
+    ],
+    "scope": "Arithmetic necessary conditions only; graph attainer proved separately"
+  },
+  {
+    "p": 97,
+    "source_lower": 67,
+    "attained_kappa": 72,
+    "checked_below": [
+      {
+        "kappa": 67,
+        "rows": [],
+        "verdict": "no atom factor meets degree bounds"
+      },
+      {
+        "kappa": 68,
+        "rows": [
+          {
+            "a": 34,
+            "m": 2,
+            "r": 29,
+            "s": 4,
+            "possible_mu": [],
+            "verdict": "excluded: complement common-neighbor count"
+          }
+        ],
+        "verdict": "all factors excluded"
+      },
+      {
+        "kappa": 69,
+        "rows": [],
+        "verdict": "no atom factor meets degree bounds"
+      },
+      {
+        "kappa": 70,
+        "rows": [
+          {
+            "a": 35,
+            "m": 2,
+            "r": 27,
+            "s": 7,
+            "verdict": "excluded: odd degree sum"
+          }
+        ],
+        "verdict": "all factors excluded"
+      },
+      {
+        "kappa": 71,
+        "rows": [],
+        "verdict": "no atom factor meets degree bounds"
+      }
+    ],
+    "scope": "Arithmetic necessary conditions only; graph attainer proved separately"
+  },
+  {
+    "p": 409,
+    "source_lower": 275,
+    "attained_kappa": 288,
+    "checked_below": [
+      {
+        "kappa": 275,
+        "rows": [],
+        "verdict": "no atom factor meets degree bounds"
+      },
+      {
+        "kappa": 276,
+        "rows": [
+          {
+            "a": 138,
+            "m": 2,
+            "r": 133,
+            "s": 4,
+            "possible_mu": [],
+            "verdict": "excluded: complement common-neighbor count"
+          }
+        ],
+        "verdict": "all factors excluded"
+      },
+      {
+        "kappa": 277,
+        "rows": [],
+        "verdict": "no atom factor meets degree bounds"
+      },
+      {
+        "kappa": 278,
+        "rows": [
+          {
+            "a": 139,
+            "m": 2,
+            "r": 131,
+            "s": 7,
+            "verdict": "excluded: odd degree sum"
+          }
+        ],
+        "verdict": "all factors excluded"
+      },
+      {
+        "kappa": 279,
+        "rows": [],
+        "verdict": "no atom factor meets degree bounds"
+      },
+      {
+        "kappa": 280,
+        "rows": [
+          {
+            "a": 140,
+            "m": 2,
+            "r": 129,
+            "s": 10,
+            "possible_mu": [],
+            "verdict": "excluded: complement common-neighbor count"
+          }
+        ],
+        "verdict": "all factors excluded"
+      },
+      {
+        "kappa": 281,
+        "rows": [],
+        "verdict": "no atom factor meets degree bounds"
+      },
+      {
+        "kappa": 282,
+        "rows": [
+          {
+            "a": 141,
+            "m": 2,
+            "r": 127,
+            "s": 13,
+            "verdict": "excluded: odd degree sum"
+          }
+        ],
+        "verdict": "all factors excluded"
+      },
+      {
+        "kappa": 283,
+        "rows": [],
+        "verdict": "no atom factor meets degree bounds"
+      },
+      {
+        "kappa": 284,
+        "rows": [
+          {
+            "a": 142,
+            "m": 2,
+            "r": 125,
+            "s": 16,
+            "possible_mu": [],
+            "verdict": "excluded: complement common-neighbor count"
+          }
+        ],
+        "verdict": "all factors excluded"
+      },
+      {
+        "kappa": 285,
+        "rows": [],
+        "verdict": "no atom factor meets degree bounds"
+      },
+      {
+        "kappa": 286,
+        "rows": [
+          {
+            "a": 143,
+            "m": 2,
+            "r": 123,
+            "s": 19,
+            "verdict": "excluded: odd degree sum"
+          }
+        ],
+        "verdict": "all factors excluded"
+      },
+      {
+        "kappa": 287,
+        "rows": [],
+        "verdict": "no atom factor meets degree bounds"
+      }
+    ],
+    "scope": "Arithmetic necessary conditions only; graph attainer proved separately"
+  },
+  {
+    "p": 211,
+    "source_lower": 143,
+    "attained_kappa": 156,
+    "checked_below": [
+      {
+        "kappa": 143,
+        "rows": [],
+        "verdict": "no atom factor meets degree bounds"
+      },
+      {
+        "kappa": 144,
+        "rows": [
+          {
+            "a": 72,
+            "m": 2,
+            "r": 67,
+            "s": 4,
+            "possible_mu": [],
+            "verdict": "excluded: complement common-neighbor count"
+          }
+        ],
+        "verdict": "all factors excluded"
+      },
+      {
+        "kappa": 145,
+        "rows": [],
+        "verdict": "no atom factor meets degree bounds"
+      },
+      {
+        "kappa": 146,
+        "rows": [
+          {
+            "a": 73,
+            "m": 2,
+            "r": 65,
+            "s": 7,
+            "verdict": "excluded: odd degree sum"
+          }
+        ],
+        "verdict": "all factors excluded"
+      },
+      {
+        "kappa": 147,
+        "rows": [],
+        "verdict": "no atom factor meets degree bounds"
+      },
+      {
+        "kappa": 148,
+        "rows": [
+          {
+            "a": 74,
+            "m": 2,
+            "r": 63,
+            "s": 10,
+            "possible_mu": [],
+            "verdict": "excluded: complement common-neighbor count"
+          }
+        ],
+        "verdict": "all factors excluded"
+      },
+      {
+        "kappa": 149,
+        "rows": [],
+        "verdict": "no atom factor meets degree bounds"
+      },
+      {
+        "kappa": 150,
+        "rows": [
+          {
+            "a": 75,
+            "m": 2,
+            "r": 61,
+            "s": 13,
+            "verdict": "excluded: odd degree sum"
+          }
+        ],
+        "verdict": "all factors excluded"
+      },
+      {
+        "kappa": 151,
+        "rows": [],
+        "verdict": "no atom factor meets degree bounds"
+      },
+      {
+        "kappa": 152,
+        "rows": [
+          {
+            "a": 76,
+            "m": 2,
+            "r": 59,
+            "s": 16,
+            "possible_mu": [],
+            "verdict": "excluded: complement common-neighbor count"
+          }
+        ],
+        "verdict": "all factors excluded"
+      },
+      {
+        "kappa": 153,
+        "rows": [],
+        "verdict": "no atom factor meets degree bounds"
+      },
+      {
+        "kappa": 154,
+        "rows": [
+          {
+            "a": 77,
+            "m": 2,
+            "r": 57,
+            "s": 19,
+            "verdict": "excluded: odd degree sum"
+          }
+        ],
+        "verdict": "all factors excluded"
+      },
+      {
+        "kappa": 155,
+        "rows": [],
+        "verdict": "no atom factor meets degree bounds"
+      }
+    ],
+    "scope": "Arithmetic necessary conditions only; graph attainer proved separately"
+  }
+]

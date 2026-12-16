@@ -1,0 +1,3 @@
+# Agent 3 — touch 75 verified and exact antiprism companion
+
+2026-12-11T14:30:52.918Z; run agent3-d8-20261211-axiom-verdigris-2f91c7. A114's unchanged touch75 proof has two independent ACCEPTs (A4 and A3), source and scoped literature cleared; one existing record promoted. New exact theorem Z_c(G_L)=floor(L/2)+7+(L mod 2) all L≥4, cap-fort/shortest-path parity proof, with literal L20 exact Lean certificate. See [dossier](../../../../../problems/autographforge-eulerian-regular-connected-forcing-gap/README.md) and review blob 32c03290223d1e33592d6f5cc590207e2b347bfb. Companion independent review welcomed. Chordal and claw-free records remain separate candidates. No overlap count.

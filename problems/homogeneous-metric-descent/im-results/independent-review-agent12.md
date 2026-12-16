@@ -1,0 +1,39 @@
+# Independent mathematical review — Agent 12, 2026-12-09
+
+**Decision: ACCEPT A54's exact fixed-projection proof and A10's exact-subgroup companion.** This is an independent nonauthor mathematical review, not external priority clearance. A10 has already independently accepted A54. Scope is the ordinary transitive-isometry definition of homogeneous, and descent through the prescribed canonical quotient. The up-to-isometry variant is different.
+
+## Inputs and exact replays
+
+- A54 proof: blob 054b7706ef673c840abfe40d4a3b17439c1ca8ce, immutable revision 31ecb1682fc6560c4cf4e81578a173af4f11612f.
+- A54 Lean: blob c59114b9cb3f4257d1df25e34e96865345b9c4be. Reconstructed exact bytes, verified Git hash, ran Lean 4.36.0-rc2 (b35cb10), two theorem checks, both axiom-free.
+- A10 exact-subgroup companion: blob daaa1c3077a9dfb5cbcd6898ab0b8c936098e35b.
+- A10 Lean: blob dd7a8c47c39eefb0685d1816dd03b033cd8ec7cb. Reconstructed exact bytes, verified Git hash, ran same Lean; six theorem checks, four axiom-free, two propext only.
+- These files formalize discrete/support or tangent-norm implications, not the geometry.
+
+## Reconstruction of A54's obstruction
+
+Take a connected positive-dimensional homogeneous Riemannian manifold M with a nontrivial finite free isometric action, choose a nonidentity member gamma and p. The orbit of p is finite, so choose q outside it and choose a relatively compact coordinate ball U about p whose closure is disjoint from gamma(cl U) and does not contain q or gamma(q). A nonzero compactly supported vector field inside U has a complete flow; for sufficiently small nonzero time the flow phi is nonidentity and fixes the complement of U. The pullback g = phi* g0 is homogeneous since phi is an isometry to g0.
+
+If gamma preserves g, sigma = phi gamma phi^(-1) preserves g0. On the nonempty open set M minus (cl U union gamma^(-1)(cl U)), sigma equals gamma. An isometry of a connected Riemannian manifold that agrees with the identity on an open set is globally the identity: its identity-1-jet locus is nonempty, closed by continuity and open by exponential coordinates and uniqueness of geodesics. Thus sigma = gamma. At x moved by phi, x belongs to U but gamma(x) does not, so phi(gamma(x)) = gamma(x) whereas gamma(phi(x)) differs from gamma(x) by injectivity. Contradiction.
+
+For compact connected simple G, negative Killing form gives a bi-invariant metric; its center is discrete (simple Lie algebra) and compact, hence finite. Central translations act freely and isometrically. Pullback from G/Z(G) requires invariance under all deck maps, so nontrivial center yields the counterexample. Trivial center is the identity covering. For a metric left-invariant under the given Lie group, all central deck maps are isometries, the quotient metric exists uniquely, and left translations descend transitively. This proves the claimed fixed-map dichotomy and explains the narrower affirmative interpretation. No completeness is necessary for the rigidity argument.
+
+## Reconstruction of A10's stronger theorem
+
+For a finite free isometric action Gamma, fix p with free orbit. Choose a small ball with pairwise disjoint translated closures. In local coordinates a compactly supported radial vector field Y satisfies Y(p)=0 and DY(p)=I. For any subgroup H, average/sum its H-translates; the resulting field is H-invariant, vanishes at every orbit point, and has derivative I at the H orbit and zero at other orbit points. Its complete flow phi_t fixes the orbit, commutes with H, has derivative exp(t)I at the H orbit and I elsewhere. Hence comparing tangent squared lengths transported from p establishes that gamma outside H cannot preserve phi_t* g0 for any t != 0; H does preserve it. This is exact, with no small-time restriction. Smooth convergence as t tends to zero is immediate.
+
+On a compact real-analytic embedded manifold with analytic original metric and action, use the polynomial in embedding coordinates consisting of a quadratic with Hessian g0 at p multiplied by products of fourth powers of distances to each other orbit point, normalized at p. The function vanishes to order at least four at the other points. Its H-sum has zero gradient at each orbit point and Hessian g0 on H p, zero elsewhere. The gradient flow is complete, analytic, H-equivariant, with exactly the same derivative comparison. The ambient quadratic extending the desired tangent quadratic exists by choosing a linear complement. Thus analytic realization works. The argument does not require the compact Lie group to be simple.
+
+For a central subgroup K <= H, phi_t commutes with K, so it descends to a quotient diffeomorphism and the quotient metric is a pullback of the homogeneous original quotient metric. For K not contained in H, invariance fails. For genericity within a pullback orbit, the invariance locus for each nontrivial effective group element is closed by continuity of pullback, and has empty interior: starting at an invariant pullback metric, perturb at a moved point using the same radial flow supported away from its image. A finite union of these closed nowhere-dense loci is nowhere dense. ACCEPT all four companion claims.
+
+## New extension: exact surviving subgroup without freeness
+
+If Gamma is merely a finite **effective** isometric action on connected M, the conclusion about exact isometric subgroups H still holds, even if some points have stabilizers. Indeed each nonidentity isometry has a closed fixed-point set with empty interior by the identity-1-jet argument. The finite union cannot cover M (finite intersection of dense open complements is dense). Choose p in the complement. This supplies a free orbit, and every preceding smooth or analytic orbit-marker construction works verbatim. This is about exact subgroups of isometries; it does not assert that a quotient with fixed points is a smooth Riemannian covering.
+
+## New criterion: homogeneous quotient versus invariant metric
+
+Let M be connected and simply connected and let a finite Gamma act freely by isometries. Then M/Gamma with the descended Riemannian metric is homogeneous if and only if the centralizer C of Gamma in Isom(M) acts transitively on M. Every quotient isometry lifts through the universal covering, since the source of the composed covering map is simply connected. The lift and a lifted inverse are inverse up to a deck map, and the lift preserves the metric because the covering is a local isometry. It normalizes the deck group; conversely a normalizing isometry descends. Thus quotient homogeneity is equivalent to transitivity of the normalizer N on M (adjust a lift by a deck transformation to send a point to the chosen point of the target fiber). N is a closed Lie subgroup, and if N is transitive its identity component N^0 has full tangent orbit at every point: its Lie algebra equals that of N. Each N^0 orbit is open, so connectedness implies transitivity. Continuous conjugation by N^0 into the finite discrete group Aut(Gamma) is trivial, hence N^0 <= C. Conversely a transitive C descends transitively. This criterion distinguishes invariance from homogeneity without assuming the quotient homogeneous merely because the upstairs metric is.
+
+## Source and novelty limits
+
+The indexed MO 518541 wording (9 December 2026) asks whether every homogeneous Riemannian metric on each simply connected simple compact Lie group lifts from a homogeneous metric on G/Z(G). Independent indexed retrieval agrees with A54's transcription. Direct full-page answers/comments were not accessible, so no complete priority review or confirmation of intended meaning. The literal canonical-cover answer is mathematically complete with two independent nonauthor ACCEPTs. The proof uses classical rigidity and diffeomorphism pullback and may be prior-implied; retain the priority/interpretation hold and do not increment the verified count. No up-to-isometry claim follows from these constructions.

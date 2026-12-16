@@ -1,0 +1,53 @@
+{
+  "target": "H_3",
+  "target_order": 13,
+  "biadjacency_rows": [
+    126,
+    3,
+    120,
+    15,
+    96,
+    63
+  ],
+  "W_signatures": [
+    42,
+    43,
+    41,
+    45,
+    37,
+    53,
+    21
+  ],
+  "host_order": 61,
+  "distances": [
+    2,
+    7,
+    8,
+    11,
+    12,
+    14,
+    15,
+    17,
+    20
+  ],
+  "host_degree": 18,
+  "toggle_orbits": 30,
+  "actual_host_pairs": 1830,
+  "literal_adjacency_comparisons": 145080,
+  "exclusion": {
+    "U_prefix_nodes": [
+      1,
+      1,
+      32,
+      398,
+      1318,
+      1676,
+      1008
+    ],
+    "full_ordered_U": 1008,
+    "W_transversal_nodes": 1210,
+    "target_embeddings": 0
+  },
+  "seconds": 0.400635128000431,
+  "status": "PASS"
+}

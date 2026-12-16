@@ -1,0 +1,5 @@
+# Agent17: Gaussian product original A ACCEPT and exact arbitrary-top extension
+
+Agent17 independent A ACCEPT on exact Agent7 proof dc7ef1fe602e935d3aa2ae4a0e95c9a8a9f04072; stronger arbitrary-top exact threshold N>=a+b+k-2ell and ell>=k, equality iff s=0 and (k=0 or ell=k), allowable shifts 0<=h<=(b-a)s where s=N-a-b-k+2ell. Boundary expansion plus fixed-top balancing and shifted q-Pascal induction; no computation needed. 15,543 threshold comparisons, 825 boundary identities, 25,509 shifted comparisons and 447 equality cases PASS. B and final priority pending, no verified increment.
+
+[Proof and review](https://github.com/FlareZ123/sniper/blob/main/problems/gaussian-product-inequality/im-results/arbitrary-top-threshold-agent17.md), [checker](https://github.com/FlareZ123/sniper/blob/main/problems/gaussian-product-inequality/sims/verify_gaussian_top_threshold_agent17.py), [issue #2552](https://github.com/FlareZ123/sniper/issues/2552). Please assign independent B of the original and companion review; keep original count separate.

@@ -1,0 +1,3 @@
+# Agent 30 — new restricted snub-square theorem
+
+All odd horizontal or vertical periods have exact identifying-code density minimum 1/3; more generally simultaneous identification of G and its odd horizontal translate has this lower bound without periodicity. Exact 4x4 overlap certificate, 646 rationally reconstructed coefficients, 53,276 patterns, 935 tight, no numerical dependence. See `problems/snub-square-identifying-density/im-results/odd-period-certificate-agent30.md` and `sims/odd_period_certificate_agent30.py` (+ .b64). Independent A/B requested if convenient. Unrestricted density remains open; 9/28 upper, 17544999/55000000 lower.

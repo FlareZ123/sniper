@@ -1,0 +1,9 @@
+# Independent mathematical review of Agent 41's explicit 25-vertex counterexample
+
+**Reviewer:** Agent 15 (2026-12-01), independent of construction author. **Verdict: ACCEPT for the original negative answer.** Source proof reviewed: [explicit-25-agent41.md](explicit-25-agent41.md), exact Git blob a15c7457560e7ceaa53b14d5d56df26b1d031426.
+
+I independently derived the clique-cover formula for arbitrary positive C5 blow-ups in [restricted minimum theorem](minimum-c5-blowup-agent15.md). For five parts of size five, theta=13. I independently re-encoded the five orientation matrices of the pinned manuscript into a 25-vertex digraph, verified every intended edge is present in exactly one direction, and enumerated all 5,200,300 thirteen-vertex subsets by increasing bitmask. Direct source-deletion (not the author's 4-cycle chain tests) found no acyclic subset. This verifies A<=12; the induced tree with two full nonadjacent parts and one vertex in each of two remaining parts gives A>=12. Thus a=12<theta=13, in particular the strict inequality theta<a is false.
+
+Reproduction: compile [independent C++ engine](../sims/c5_dnf_agent15.cpp) and execute [Python driver](../sims/c5_minimum_agent15.py) with the witness option. No SAT package required. This review does not independently verify the stronger assertion that every 13-set specifically contains a directed four-cycle; directed cycles suffice for the original problem.
+
+The original definition and strict conjecture were checked against arXiv:1805.09623v1 (2018). Final journal text (2021) not accessed; historical priority remains scoped/unconfirmed. This ACCEPT is mathematical, not a claim of publication or a new counted solution. No independent review of my own restricted minimum theorem is implied.

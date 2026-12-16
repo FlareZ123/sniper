@@ -1,0 +1,1233 @@
+{
+  "even": [
+    {
+      "k": 3,
+      "profile": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "e191dce9e1b2b02d974a4e9e3c751fe12634ae74f5405e0d2dd6975af1e2451d",
+      "proof_sha256": "7dd888d37f3c99c3e38b6f792edb2c35ec120288097dd043d81087c3f4ec7ab1",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 512 variables, 3160 input clauses, 8 checked learned clauses; conflict at proof line 3440 (validated 3068 input annotations; ignored 364 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 3,
+      "profile": [
+        1,
+        1,
+        0,
+        2
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "3bb24ccdd8c210d878c1e3fc34f0d3d4761c21dc00b8545534009b33072fd426",
+      "proof_sha256": "2c15d0be1aa1514d646785d7c104a2f69b75278ee8ce9cadd4e4b12964c36d62",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 515 variables, 3206 input clauses, 14 checked learned clauses; conflict at proof line 3523 (validated 3121 input annotations; ignored 388 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 3,
+      "profile": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "49bc9d799a9c5a3d1c19bc786396d90bbb0d56f4c99a89d6b6f088fe835242d1",
+      "proof_sha256": "e868eab11c0ca9c92ad551efc5bb55b4ac7fe8dc8261ed73b2cd6664533903a9",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 517 variables, 3204 input clauses, 13 checked learned clauses; conflict at proof line 3336 (validated 3116 input annotations; ignored 207 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 3,
+      "profile": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "2fdaf8de64340d899e844374ee2edd52ec547087a29db236702f81cfd9d0c24e",
+      "proof_sha256": "233bab872439baefb03344793b4def95ba5816a7de16fe86f18c201b7f1150ab",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 520 variables, 3247 input clauses, 17 checked learned clauses; conflict at proof line 3553 (validated 3166 input annotations; ignored 370 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 4,
+      "profile": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "mode": "n",
+      "branch": null,
+      "cnf_sha256": "e35cb567aeded24e33b7ead992188fadbbb35976103f0739246a1c652c7ef87c",
+      "proof_sha256": "4627644aef0b19cca285c0925f764c42eacef74574964e316717243f306d17c9",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 1494 variables, 11546 input clauses, 166 checked learned clauses; conflict at proof line 15379 (validated 11456 input annotations; ignored 3757 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 4,
+      "profile": [
+        0,
+        2,
+        3,
+        0
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "beca9f5c797157910ef0e2d16933b120d281cacbcfad4edb3499cab64a835be7",
+      "proof_sha256": "98c9f5ed9e258d2ec6dd900173f3c13fd0f62c1db7f1fbe858043e58353e7ba8",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 1508 variables, 11934 input clauses, 410 checked learned clauses; conflict at proof line 14853 (validated 11436 input annotations; ignored 3007 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 4,
+      "profile": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "cb912a0e5a0299c0ce9e2df3532e683f7d3e37967d62783fd0720178474f022e",
+      "proof_sha256": "db729070de3285aca45796357aa4687748fa22acb93aa6a8209092d90aa59eac",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 1462 variables, 11272 input clauses, 54 checked learned clauses; conflict at proof line 11519 (validated 10817 input annotations; ignored 648 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 4,
+      "profile": [
+        1,
+        1,
+        0,
+        2
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "579d934bf4444adfad965985470f1de76f237d9a171f63e37a5c0d1a7c2d88d5",
+      "proof_sha256": "179d3165d6278671f0eb4f1a9e5d758294d4223cec2b5d15d1d028fd39eb7d14",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 1473 variables, 11459 input clauses, 148 checked learned clauses; conflict at proof line 12981 (validated 11072 input annotations; ignored 1761 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 4,
+      "profile": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "abb1a286dcd99e92b0871aa5487317b96bdce75b129253dfcb3b0a9eeb9ed4c4",
+      "proof_sha256": "235b0adcfb7138faf42cc944dad510841a8d92b990c8b7146a23bd2f97274a24",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 1478 variables, 11507 input clauses, 221 checked learned clauses; conflict at proof line 12799 (validated 11126 input annotations; ignored 1452 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 4,
+      "profile": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "3b151f5641037206a0942e3d8efabcb8a33e77665b872578b09f4be50d9be5e4",
+      "proof_sha256": "4fb6c356d1ea4cc262f66301dc8c22b357e5ae560005fa9ece33f7f228569377",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 1487 variables, 11680 input clauses, 215 checked learned clauses; conflict at proof line 13295 (validated 11365 input annotations; ignored 1715 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 4,
+      "profile": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "820e8ad77252cd30ea77cb4c77fd494b6eb64d24252702accb2a7a4caa3211bd",
+      "proof_sha256": "4cec3fae392909996f5d7ce1263f318acad46a6d145e926ebd64e2b5adc7b7c8",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 1430 variables, 11025 input clauses, 74 checked learned clauses; conflict at proof line 11196 (validated 10243 input annotations; ignored 879 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 4,
+      "profile": [
+        1,
+        2,
+        0,
+        2
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "bdb0b38b36d0a03c460780f05cccf11efc8653fd20b68e5ba13c4d24c38a535a",
+      "proof_sha256": "e4fe545b22e4dab63fdc885cbb4f1b60a9ab6dea03d9c7c5a906bdf72beb3a1e",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 1441 variables, 11219 input clauses, 88 checked learned clauses; conflict at proof line 12083 (validated 10507 input annotations; ignored 1488 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 4,
+      "profile": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "6f76625266ddf7849056a3618643cc68317415de27d419f550aff673d5ab17d1",
+      "proof_sha256": "34cc377765f744b5126ca52ad34bfdaa57716e10175e0765ad533a478726440d",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 1443 variables, 11216 input clauses, 162 checked learned clauses; conflict at proof line 11489 (validated 10434 input annotations; ignored 893 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 4,
+      "profile": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "9e48963797beb3cb04b5ea5e8a8fde7597f4984b75e7d38d8131db0a302fc833",
+      "proof_sha256": "3b01d5f62f5a78d8c3ee8ae0529405a13721775a492cc2925bba3828554207bd",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 1452 variables, 11397 input clauses, 98 checked learned clauses; conflict at proof line 12291 (validated 10685 input annotations; ignored 1508 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 4,
+      "profile": [
+        1,
+        2,
+        2,
+        0
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "b5ec1cb9d353420512e0955b9c21f16133124a22dcc9096f51cc3ef632dbe853",
+      "proof_sha256": "63cd20c38875092969fce89c65aa9415085cd2c9a499f358405dc6308ce55703",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 1438 variables, 11170 input clauses, 139 checked learned clauses; conflict at proof line 11299 (validated 10310 input annotations; ignored 850 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 4,
+      "profile": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "8f9d5c61e5b138f1d5fc853618f778b3d46c42031c6c2bc5a2d445adaa67f664",
+      "proof_sha256": "87e90ad3a39e99ad872980c62fe433253e0a8e7db0d9c177a33da1ee26c1dfdf",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 1452 variables, 11389 input clauses, 199 checked learned clauses; conflict at proof line 11788 (validated 10607 input annotations; ignored 982 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 4,
+      "profile": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "6452a2bd120ee14597d6fe8aa59df7b63bf0a9715e747f8dd538999135951a93",
+      "proof_sha256": "ef1fb402d27e70996e1003ef6bb38f161108dbf9a88d44fc25ec5475838e1fc5",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 1461 variables, 11586 input clauses, 66 checked learned clauses; conflict at proof line 12461 (validated 10874 input annotations; ignored 1521 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 4,
+      "profile": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "49f8c6a038ff21c6da79cd691243790e16825df939067526226b495a18127982",
+      "proof_sha256": "912900347a632db8b5c292ea8fb45c6058b8c579277333d6993652d14d322811",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 1476 variables, 11675 input clauses, 282 checked learned clauses; conflict at proof line 12865 (validated 10815 input annotations; ignored 1768 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 4,
+      "profile": [
+        1,
+        2,
+        3,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "1180dba3a9a867b9810e23176cc71d50b701f3cf32ab9fc9fbd90b6fc82a7cc7",
+      "proof_sha256": "8d10ec797adcf9724c6d276277c6b8db6b5df5bcbf00dc8c50d606bf2faccf05",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 1487 variables, 11862 input clauses, 365 checked learned clauses; conflict at proof line 15071 (validated 11080 input annotations; ignored 3626 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 4,
+      "profile": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "mode": "n",
+      "branch": null,
+      "cnf_sha256": "b1ce4ad5f639c957bb85e287ca426f41b20b477c9111c7c2b2e6be2e57e5cf53",
+      "proof_sha256": "b6fd6e5a02640eaa264c0e37ff51e1413acea276fc666d65d42eabdca93ddb9c",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 1495 variables, 12056 input clauses, 218 checked learned clauses; conflict at proof line 13958 (validated 11344 input annotations; ignored 2396 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 5,
+      "profile": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "d59152f4767e4fc893f9423a0e0a7f3f58297f22b060689076011606c01f9f35",
+      "proof_sha256": "e3e0ef8f1da6f1e462a9eb5daa229abb9a3f025425bee6abd11d66dc7691cc54",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 3145 variables, 30284 input clauses, 593 checked learned clauses; conflict at proof line 32373 (validated 29071 input annotations; ignored 2709 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 5,
+      "profile": [
+        0,
+        2,
+        3,
+        0
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "7e98fe9618d06403de67c47476ef86fa1609cdae132717d0629e5d50c6689d4d",
+      "proof_sha256": "eb1c26331a50c811758f4001bf7eb410e1861271bd1fdb33ac13e39820f6f032",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 3206 variables, 31414 input clauses, 1015 checked learned clauses; conflict at proof line 37027 (validated 30207 input annotations; ignored 5805 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 5,
+      "profile": [
+        0,
+        3,
+        4,
+        0
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "139a009daf0f941e0b7d2de260ed6ce69d508c0c69e1cb191f495c42757261fa",
+      "proof_sha256": "3bce52afc0218630f2e05a538c3429089364dae2224eeeca56ca9e0b3636bbdd",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 3267 variables, 32704 input clauses, 772 checked learned clauses; conflict at proof line 38210 (validated 30770 input annotations; ignored 6668 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 5,
+      "profile": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "523dac659d73a8787b562b108a8c8e09f3a388feef1fd7697f0ee18e098043e5",
+      "proof_sha256": "ec67a7eff1ffeb21f62759cc41225b1636df8b27b81bd926d017a021d54bbf95",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 3123 variables, 29777 input clauses, 146 checked learned clauses; conflict at proof line 30152 (validated 28743 input annotations; ignored 1263 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 5,
+      "profile": [
+        1,
+        1,
+        0,
+        2
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "1cdce25598def00b5c28b8775633d904e567a33b44ec4877836098cc6aa29857",
+      "proof_sha256": "3f4004153d3cf5710008d1e16ad78d9a5254b6ebb99d817db5855960dc0ab885",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 3151 variables, 30386 input clauses, 364 checked learned clauses; conflict at proof line 34847 (validated 29578 input annotations; ignored 4905 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 5,
+      "profile": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "a09e0e258e2cb379345c89c2acc39d0c205fd012e174f04cb2f53444e4c90e2d",
+      "proof_sha256": "d58dc7799c635eb7e861f7d5aa016c513c4a7d83365644d8ffe61cf3ff137e8b",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 3167 variables, 30701 input clauses, 961 checked learned clauses; conflict at proof line 39773 (validated 29915 input annotations; ignored 8897 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 5,
+      "profile": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "mode": "n",
+      "branch": null,
+      "cnf_sha256": "ddf4bd33fc69021db487f407a42df7b26098cd4aed56e06944f0bbf3e9aa07bc",
+      "proof_sha256": "3d6fd38017ece20437dcb6a76ebe4c483264390fab341d977a14282e9c347174",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 3191 variables, 31248 input clauses, 932 checked learned clauses; conflict at proof line 38746 (validated 30679 input annotations; ignored 7135 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 5,
+      "profile": [
+        1,
+        2,
+        0,
+        2
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "0243d013bf4a68f1cd5e8c682b63d429bee944cac88514cb9335c88f88ca9ad7",
+      "proof_sha256": "82f7c857aebf0aedaa5322839e6b63c3d00d2a562e56a65108f90ba81bb0cb91",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 3101 variables, 29931 input clauses, 300 checked learned clauses; conflict at proof line 34321 (validated 28327 input annotations; ignored 5694 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 5,
+      "profile": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "aeba80f3e89f123e3c645b167ec7d9df1d791e9bf1c3b16a5e8f65bc17bc460d",
+      "proof_sha256": "49705aa9a0a7b55cf12ac7ae2a80b137c27bed2f9f0152cd92b1a78484d5dad6",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 3067 variables, 29196 input clauses, 320 checked learned clauses; conflict at proof line 30158 (validated 27198 input annotations; ignored 2640 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 5,
+      "profile": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "a7093c448be2970f31434a91249ff4e61b1a9d345f9c68221ffcb4309d8a1e96",
+      "proof_sha256": "f518627595eceea4a38694fcb342330f853497a1a56316932066fcea50d0fb43",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 3111 variables, 30108 input clauses, 466 checked learned clauses; conflict at proof line 30917 (validated 28364 input annotations; ignored 2087 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 5,
+      "profile": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "mode": "n3",
+      "branch": null,
+      "cnf_sha256": "5a814ba721328da353f729431ad1749bab7a22e98872e4c17f49e94db8d9ee0b",
+      "proof_sha256": "0b80fe01299398e7b33f434d52462d49461c7a051011ea308ca87f512fc6eb77",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 3135 variables, 30655 input clauses, 691 checked learned clauses; conflict at proof line 34361 (validated 29053 input annotations; ignored 4617 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 5,
+      "profile": [
+        1,
+        2,
+        2,
+        0
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "b04b7defa710aea9e1f00d0f08e1283522a1ae56d43b9d7d1077ba4b9b058d89",
+      "proof_sha256": "cb63acb7afc9567e6facfcdca69e8acd6aefcebe8d2222e70dd55e487656510f",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 3095 variables, 29801 input clauses, 492 checked learned clauses; conflict at proof line 30191 (validated 27812 input annotations; ignored 1887 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 5,
+      "profile": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "0e4192990c0bfebb9cc202bce6fec0201c93feebb9882b7aca48b1cc462095fb",
+      "proof_sha256": "808143daf97467f16189a043565a880578703b3fd24f6e9e307646e5d8e631f6",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 3135 variables, 30655 input clauses, 1552 checked learned clauses; conflict at proof line 34873 (validated 28911 input annotations; ignored 4410 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 5,
+      "profile": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "mode": "n",
+      "branch": null,
+      "cnf_sha256": "7cace3e46c892dcf18504eab54b8d472238c00e222443261e97c1739cdf21d46",
+      "proof_sha256": "0dcd81b7799e9d68505de40a5fed541aa9d51abd77a79835db4160931ce2fcc7",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 3159 variables, 31232 input clauses, 1000 checked learned clauses; conflict at proof line 35660 (validated 29630 input annotations; ignored 5030 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 5,
+      "profile": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "f609a8230cc278c6814394503c96e0abf90e0022c92bbecc0aacbe0049047fe7",
+      "proof_sha256": "2b777977b32d0bd1741a5a9c42c14134a26f599960063a0dcb2db5733463cff1",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 3156 variables, 30931 input clauses, 674 checked learned clauses; conflict at proof line 32274 (validated 28949 input annotations; ignored 2651 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 5,
+      "profile": [
+        1,
+        2,
+        3,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "9841c399f17c97c60a78fd100d654514aa22e16a8d78c045cc13fbfd09b9a214",
+      "proof_sha256": "89c2baf57accbffe022ee5ca65251cf2b7d8f0cf4ad2e0b27434dc6a0197f31d",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 3190 variables, 31688 input clauses, 1932 checked learned clauses; conflict at proof line 34496 (validated 29944 input annotations; ignored 2620 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 5,
+      "profile": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "mode": "s3",
+      "branch": null,
+      "cnf_sha256": "63f98e81850e0afc65291e22bf514eacdd738efaa53d0c981e6fce5bb04dc3ee",
+      "proof_sha256": "206b1d9191a9931e9d03e92c1c1c8ef1ac274e4e00ff7afd28558f905261efb0",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 3212 variables, 32274 input clauses, 1198 checked learned clauses; conflict at proof line 34343 (validated 28999 input annotations; ignored 4146 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 5,
+      "profile": [
+        1,
+        2,
+        4,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "d3abe98367185238f9cc80059974a03aa7e201a1fa395f0d4b99da9a4283ec79",
+      "proof_sha256": "a2cb6f4f76a47a92202f45b810577533e72a94e12ade76a9c0a8833c6f4b9d91",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 3308 variables, 33602 input clauses, 2695 checked learned clauses; conflict at proof line 39913 (validated 31858 input annotations; ignored 5360 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 5,
+      "profile": [
+        1,
+        2,
+        4,
+        2
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "a527a8fca30e86348354106e366c5b4d83b7b69c62826cab53ae35a97f73e7ed",
+      "proof_sha256": "d6768f7c85e6898ea412ca388c49bd6a86792af58f96e4bf68e6be459e4f3a84",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 3326 variables, 34125 input clauses, 787 checked learned clauses; conflict at proof line 44303 (validated 32523 input annotations; ignored 10993 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 6,
+      "profile": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "b5f46757ace27508b7c31917d1df23cc35d5dde7b47ccbb91e3c9e2462ba0d3f",
+      "proof_sha256": "576e6eab6ec173639160c6f1f7102f76ac9ce210234048df5ae330bbf4b8768c",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 5959 variables, 70637 input clauses, 3796 checked learned clauses; conflict at proof line 81341 (validated 68099 input annotations; ignored 9446 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 6,
+      "profile": [
+        0,
+        2,
+        3,
+        0
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "8589e95fe62e68022fa61e8e5e5bc2abee5a4a29d2589afb0f6e44760614c97b",
+      "proof_sha256": "fed31d84dc4f4c36bbd1e0b2ccf1bcc3ec42987004c2c4494a4e71823a9b3a3f",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 6048 variables, 72857 input clauses, 11422 checked learned clauses; conflict at proof line 107417 (validated 70321 input annotations; ignored 25674 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 6,
+      "profile": [
+        0,
+        3,
+        3,
+        0
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "3ca9c44487a4e662f2df64e0ca6cf15df2ae08cb6190d6df55116b24ba8b0a46",
+      "proof_sha256": "a393a3b2688a9501a553600c1b7600a52e37716e587ba5e6fe874ff4b1e1fa36",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 5951 variables, 71712 input clauses, 3659 checked learned clauses; conflict at proof line 90616 (validated 67714 input annotations; ignored 19243 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 6,
+      "profile": [
+        0,
+        3,
+        4,
+        0
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "ffc5219a8e98794ef4fe500745d6511e1b9c8764ae596dbbe43f71c60c9e6000",
+      "proof_sha256": "1d949ed04531c4c06e0704285435f89067f334f147fed012dc8940061352d2b9",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 6100 variables, 75044 input clauses, 3842 checked learned clauses; conflict at proof line 96515 (validated 71052 input annotations; ignored 21621 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 6,
+      "profile": [
+        0,
+        3,
+        5,
+        0
+      ],
+      "mode": "n",
+      "branch": null,
+      "cnf_sha256": "b1e57b884261705731a52b6d687d44d1235b98b5337185a55d5be86c8f891b9c",
+      "proof_sha256": "2e6b14e34c03e8ce67ddccf0d4953e905a10c76c70194f4515ea0dfb87ebe13e",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 6339 variables, 80099 input clauses, 9324 checked learned clauses; conflict at proof line 97892 (validated 76114 input annotations; ignored 12454 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 6,
+      "profile": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "c1356a14d7cf8d4052acb061915bb61cef7a41edcce1ca8f8f22da1d1fc86429",
+      "proof_sha256": "64acdf78faeb4ff54592fbb78bed77dd53ce4c5ed9a35d0ff4284475ba3c3b4f",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 5917 variables, 69395 input clauses, 603 checked learned clauses; conflict at proof line 86595 (validated 67382 input annotations; ignored 18610 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 6,
+      "profile": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "05560adfa30a2afca42a5135f1518e0f48bbefffde46eb3c348bd6e1d05b6266",
+      "proof_sha256": "0fe2c3707207399755887428849c6f8f3fd5b721ae02241d73472e148f99b532",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 5995 variables, 71462 input clauses, 1426 checked learned clauses; conflict at proof line 82482 (validated 70035 input annotations; ignored 11021 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 6,
+      "profile": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "6a0679e0aca3653913a9fc6f8c44606f7f92b39df769e83864e4d53e23e8b907",
+      "proof_sha256": "68e25dca6951eb46c21ed3e9f34970845fa454f5c1fb626eec437ed6c60b1730",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 6039 variables, 72767 input clauses, 2260 checked learned clauses; conflict at proof line 93243 (validated 71634 input annotations; ignored 19349 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 6,
+      "profile": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "bf520f57b105ecb052a765e161e564e6880f28da308d9e98879ceb87c830bcb7",
+      "proof_sha256": "2c515f1ca3dbcfe2ca3fc1ba0a8be3926ec03e7e3b1ccf8479612fab9c9011e4",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 5823 variables, 68308 input clauses, 255 checked learned clauses; conflict at proof line 67477 (validated 64253 input annotations; ignored 2969 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 6,
+      "profile": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "4ce0c4cd2a33d907b84242f41363fee0e2fb3bbe6897475a3a1527e13070dbce",
+      "proof_sha256": "c113176902f956e6043604143e5fc107ec9383946ffc54237270304cc0f58d70",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 5901 variables, 70359 input clauses, 1286 checked learned clauses; conflict at proof line 72294 (validated 66898 input annotations; ignored 4110 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 6,
+      "profile": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "de14d0219e13d4b96421874af491d9ade7f619ae29c011a19bb2d1732fb5af3f",
+      "proof_sha256": "f4bb091e1593718a7bb1a383c48a9695c2de517aa4158e16ba1be86440f3038d",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 5945 variables, 71664 input clauses, 3118 checked learned clauses; conflict at proof line 91481 (validated 68583 input annotations; ignored 19780 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 6,
+      "profile": [
+        1,
+        2,
+        2,
+        0
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "4538feae2498b5715d88e3d170ee018b4b2c8a7f3f344805429ff88e4f1640bf",
+      "proof_sha256": "e0da864f4a22af0e158d76dd33e3ee72d6a4bfc3ec959cf186be6b09fc619c01",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 5873 variables, 69701 input clauses, 2271 checked learned clauses; conflict at proof line 73029 (validated 65655 input annotations; ignored 5103 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 6,
+      "profile": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "48899bdaeb63a16395fa5606e7af6ec97fcbcea780d7696c4b301ac2ca09f3c2",
+      "proof_sha256": "905826c3e31bd99bab273ea337d318527fcac3db7447e8e6adad62e374a12192",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 5945 variables, 71664 input clauses, 8468 checked learned clauses; conflict at proof line 102145 (validated 68203 input annotations; ignored 25474 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 6,
+      "profile": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "7e58a756cb894cc4571bdae61032e036a5816e4ecf9e6cfdb96a51921cd7b349",
+      "proof_sha256": "2ffb5e1826004aca0710fe1dc6f03d7a837474ed2dfc642d7e50a84adf3d26e1",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 5989 variables, 73017 input clauses, 5413 checked learned clauses; conflict at proof line 90301 (validated 69936 input annotations; ignored 14952 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 6,
+      "profile": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "e449607d6e3bdd6d840026bfc97474500f1d7f9cc6864c296cd8d7933ec7db7a",
+      "proof_sha256": "ac66b75f73d3c8415806a72ec0524f92eacb85b6f8e08114e72ad4ee265fc83b",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 5962 variables, 71921 input clauses, 11802 checked learned clauses; conflict at proof line 103285 (validated 67881 input annotations; ignored 23602 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 6,
+      "profile": [
+        1,
+        2,
+        3,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "560b9cffa47c33be6b215e2d3446c2aa9ce30ec53cf34e89b03e1c7aaeb9d67a",
+      "proof_sha256": "13a8d9aaadab271715048cb962b1fd25f4dd378411a1ef25a484d42fa1daa744",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 6026 variables, 73739 input clauses, 13809 checked learned clauses; conflict at proof line 112539 (validated 70278 input annotations; ignored 28452 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 6,
+      "profile": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "f25cd457cf33174b0db8a4e3ab0e7c1bc62ffbe8b9f346b4a4d3a1d4b027b996",
+      "proof_sha256": "e53c749405d39dcf73083fa1ac94a9dd4786a8aa14c708bd50faf093d6104b90",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 6068 variables, 75084 input clauses, 4843 checked learned clauses; conflict at proof line 90766 (validated 72003 input annotations; ignored 13920 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 6,
+      "profile": [
+        1,
+        2,
+        4,
+        1
+      ],
+      "mode": "s13",
+      "branch": null,
+      "cnf_sha256": "8a9183d572d55d9b16be3729a84879af7b19f5b43dd146dcc4400c77048a39ed",
+      "proof_sha256": "2c154874098a41d69f60029fc69c3cf6e89b5742f156e71aa3f3bf9c69807f58",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 6171 variables, 77079 input clauses, 4964 checked learned clauses; conflict at proof line 86860 (validated 69988 input annotations; ignored 11908 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 6,
+      "profile": [
+        1,
+        2,
+        4,
+        2
+      ],
+      "mode": "n7",
+      "branch": null,
+      "cnf_sha256": "c6e35460a87e531ce55d249db78b700d15fd64105a56378da33b8a64d1297b7b",
+      "proof_sha256": "c0a1627314a7a2fe7f723236b28b7ab4396477b964473838db3c18c8e74b0018",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 6209 variables, 78334 input clauses, 3093 checked learned clauses; conflict at proof line 97372 (validated 75253 input annotations; ignored 19026 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 7,
+      "profile": [
+        0,
+        2,
+        3,
+        0
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "2e29c5993caf6b87892719f4eb5c6898d764dda13dd600a788daf8a9fd8957cf",
+      "proof_sha256": "dd4474637cfcdd73e7af174dcf7a07ed0ddf93aa9cd727940c6619427e360050",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 10164 variables, 151047 input clauses, 21606 checked learned clauses; conflict at proof line 191687 (validated 146331 input annotations; ignored 23750 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 7,
+      "profile": [
+        0,
+        3,
+        3,
+        0
+      ],
+      "mode": "n",
+      "branch": null,
+      "cnf_sha256": "6e84f375c404f8c02a394a0e61bb54b42b399153ba04e268f16aec3c7a371ac1",
+      "proof_sha256": "79a863be220ac13eab0c9c93c56508ec71d9c65f3898496923e47947c24d9a9c",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 10021 variables, 149178 input clauses, 9736 checked learned clauses; conflict at proof line 173802 (validated 141852 input annotations; ignored 22214 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 7,
+      "profile": [
+        0,
+        3,
+        4,
+        0
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "a266160fb56ac8be5624a91f76c7cbdf223efaa682c31aae95b235ea2fdda17f",
+      "proof_sha256": "ab1b5b7aa97583b23a76b9c39cbd6e101ceb57c07e387dd8bf2bd3c3ef256728",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 10229 variables, 154930 input clauses, 7963 checked learned clauses; conflict at proof line 188364 (validated 147623 input annotations; ignored 32778 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 7,
+      "profile": [
+        0,
+        3,
+        5,
+        0
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "49c64eddf9d287bb37c178fd95e5b3f9747b7d0a4e00e50a594be8e2173bbb24",
+      "proof_sha256": "06934b383171a8331fd2c04170f8fb0650c2b9a88129e758a8de03d02f02f861",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 10542 variables, 163059 input clauses, 10152 checked learned clauses; conflict at proof line 186508 (validated 155764 input annotations; ignored 20592 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 7,
+      "profile": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "fcff89bdb36b27e90302452770cb6a987f2b2beb1f44f1d6935fe7a89875fffc",
+      "proof_sha256": "92ecbb83777287b9a9b993b9e7d9b988078b7032df61351b7e061f6722d08362",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 9982 variables, 147344 input clauses, 2578 checked learned clauses; conflict at proof line 150292 (validated 141172 input annotations; ignored 6542 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 7,
+      "profile": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "mode": "n",
+      "branch": null,
+      "cnf_sha256": "c73f86b972fe41252d3aa4ad67ff579f197552a80f92894ebd87cc053e9333f9",
+      "proof_sha256": "e91e1e1b05625a6d21680ead62341c9e5ff24d72d38c274bfccd45f7901c99d9",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 10055 variables, 150017 input clauses, 11497 checked learned clauses; conflict at proof line 186964 (validated 144413 input annotations; ignored 31054 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 7,
+      "profile": [
+        1,
+        2,
+        2,
+        0
+      ],
+      "mode": "s13",
+      "branch": null,
+      "cnf_sha256": "3b80c5ba97b72968f8a65280b74a9128e45ba3838904e7edb43c2c42f3b2accf",
+      "proof_sha256": "3a2f35f847d460ba092fc32854af0d669ce82f441354537d5d376671ac6baeea",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 9892 variables, 145435 input clauses, 4032 checked learned clauses; conflict at proof line 150502 (validated 138255 input annotations; ignored 8215 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 7,
+      "profile": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "mode": "n",
+      "branch": null,
+      "cnf_sha256": "db9592a87df4f0296a0ed9c00672a0bd3b36431837aebb6993bb54e87adf4003",
+      "proof_sha256": "36d20ac087bb9d668fc4fee3a1c6f975f2ff56513dde1e5880bd7273107e48e5",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 10055 variables, 150017 input clauses, 34646 checked learned clauses; conflict at proof line 210754 (validated 143845 input annotations; ignored 32263 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 7,
+      "profile": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "mode": "n29",
+      "branch": null,
+      "cnf_sha256": "af5e8616c9787917e90d9a3b492d212040a85bbbab3d2a1bd5fdc4bee5d46ca5",
+      "proof_sha256": "a4609127c016a0c34dc8b44f995445a63830c7b9878534ff3864210ab3f9aee7",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 10128 variables, 152760 input clauses, 33222 checked learned clauses; conflict at proof line 233568 (validated 147156 input annotations; ignored 53190 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 7,
+      "profile": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "f5cc163f9bea6ddf382c202af6a59d459b2a3cb09a5aedb40f7d67623539216e",
+      "proof_sha256": "dee6ea6d2c8e34446e8ce934ed52654bb2c48839352b3379ac9a9e2f38158dfa",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 10049 variables, 149649 input clauses, 38833 checked learned clauses; conflict at proof line 255674 (validated 142269 input annotations; ignored 74572 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 7,
+      "profile": [
+        1,
+        2,
+        3,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "378b58b1184696008e8ac37d34acb86ae3b095b161028c2434bcd39fdb8bce6f",
+      "proof_sha256": "01a2e8fd6a5c739a16248d310a6ae5909d28d73c396f595fe06d79f34983f19f",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 10188 variables, 153916 input clauses, 33638 checked learned clauses; conflict at proof line 231681 (validated 147744 input annotations; ignored 50299 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 7,
+      "profile": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "mode": "d",
+      "branch": 0,
+      "cnf_sha256": "564b7721bf9f2159547baac481c3215db6d07c4587125e420ca2604f6fa25cd4",
+      "proof_sha256": "7963528b676afceecc0d7ffe6cd8e53f3a9e2ca5ba3413a6f48a15bbee457537",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 10255 variables, 156636 input clauses, 20303 checked learned clauses; conflict at proof line 236490 (validated 151032 input annotations; ignored 65155 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 7,
+      "profile": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "mode": "n11",
+      "branch": 1,
+      "cnf_sha256": "f9eedf3daacd020e45740b8a88c7c24d04d442797f269f46c68e6393a8ee4eb7",
+      "proof_sha256": "377b9d518b8df1c8b307c4493a712ca618408af22c5c0b44b8c787547c76951e",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 10255 variables, 156636 input clauses, 7702 checked learned clauses; conflict at proof line 212936 (validated 151032 input annotations; ignored 54202 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 7,
+      "profile": [
+        1,
+        2,
+        4,
+        1
+      ],
+      "mode": "n",
+      "branch": null,
+      "cnf_sha256": "a132e550516c5954ab97929553e57821ffb3fb0681129c8b5a5b98ed83f973a9",
+      "proof_sha256": "7012a6ca05a1ad3418de42baf52638f49a8873592e5b847844cae1e129a44106",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 10380 variables, 159522 input clauses, 18325 checked learned clauses; conflict at proof line 208540 (validated 153350 input annotations; ignored 36865 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 8,
+      "profile": [
+        0,
+        2,
+        3,
+        0
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "a21ba02043a7854f2d1d67ee7ffd36ca86901e117e1c21d5bac6942a2ddcb0d3",
+      "proof_sha256": "34701f49eb012e85935b87ba40d686d5c9e67eed8f3d1386b9f1362f68e27bce",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 16174 variables, 293073 input clauses, 81574 checked learned clauses; conflict at proof line 531314 (validated 285009 input annotations; ignored 164731 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 8,
+      "profile": [
+        0,
+        3,
+        4,
+        0
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "f61cf080b3632ea5d1ba75b9e4182aeea77d7c1d01eff37b33bfa5b14f818e30",
+      "proof_sha256": "fef431a81263ceb8feed3657c0cdcd105e8c0288d8801cb7ef2a7bf9c56114b1",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 16268 variables, 299552 input clauses, 42735 checked learned clauses; conflict at proof line 366236 (validated 287096 input annotations; ignored 36405 deletions)",
+      "checker_stderr": ""
+    }
+  ],
+  "leaf": [
+    "PASS 13 2 (0, 0, 0, 1, 4, 0) z CNF d291862c13ac4ab8f0194ec4b8860accb79335dd09abc2d49a247c2598daaec1 proof 339f6e1692251eb44c6c9583c085c9a9863f1ea4a190538f732104c2e2200733 original learned count 10988 PASS RUP: 11061 variables, 130433 input clauses, 10988 checked learned clauses; conflict at proof line 188316 (validated 130331 input annotations; ignored 46997 deletions)",
+    "PASS 13 2 (0, 0, 0, 1, 5, 0) z CNF e2b1b3d8370fefb24522c73b0cc0c9be8167d297a836c21f6d122dad1ba56327 proof 7153ce7bbd25b7f3a6477cfbbc6ed8febd173d90d6cde7284b4f60de91713ef1 original learned count 4566 PASS RUP: 11110 variables, 131038 input clauses, 4566 checked learned clauses; conflict at proof line 153283 (validated 130938 input annotations; ignored 17779 deletions)",
+    "PASS 13 2 (0, 0, 1, 0, 2, 2) z CNF 5732b1e20ef5acd258ca9fc98222d561ce6fbb49011f3ec7cadde431d527f6a6 proof c17e72127eb8f09227c12def9e7641118c7626431050d105307e29179634ddca original learned count 2817 PASS RUP: 11083 variables, 130623 input clauses, 2817 checked learned clauses; conflict at proof line 155719 (validated 132470 input annotations; ignored 20432 deletions)",
+    "PASS 13 2 (0, 0, 1, 0, 3, 1) z CNF f7680a305b96dae6ed1fa866131db4f152c3e879f3d22533a226644075f3a004 proof 3e7d3290bde10b332baf2f3066631ec9a318aa538b09844e218451d978bbaa42 original learned count 3359 PASS RUP: 11125 variables, 131176 input clauses, 3359 checked learned clauses; conflict at proof line 169772 (validated 132576 input annotations; ignored 33837 deletions)",
+    "PASS 13 2 (0, 0, 1, 0, 4, 1) c CNF f01e8cb224154f872bd017014aa46343bb0dcac850ddd37a22d545f9d2c2ff25 proof 0a3c285ecb957a313caccd0122bb24b609f4e623cf8a8a69aaffd426fb45482a original learned count 1040 PASS RUP: 11176 variables, 131786 input clauses, 1040 checked learned clauses; conflict at proof line 1040 (validated 0 input annotations; ignored 0 deletions)",
+    "PASS 13 2 (0, 0, 1, 1, 2, 2) z CNF 96c73cb981e336c12ce83640bc2cc793d905cce4a5c1e6980adbcf3728303acf proof 9be7f8d70780318707803f27a0db626259735e902cbe7a6da8d43b691b3a5ff4 original learned count 860 PASS RUP: 10968 variables, 128882 input clauses, 860 checked learned clauses; conflict at proof line 154520 (validated 130802 input annotations; ignored 22858 deletions)",
+    "PASS 13 2 (0, 0, 1, 1, 3, 1) z CNF 14ad1b97a465970102330596fe1bb201fdb68e85305b475af6011f36e95d1f66 proof 5bef9d25fa244210a68b90f158c76e864f53a7353d2eb5e706ebba42cce76324 original learned count 4891 PASS RUP: 11009 variables, 129428 input clauses, 4891 checked learned clauses; conflict at proof line 164018 (validated 130771 input annotations; ignored 28356 deletions)",
+    "PASS 13 2 (0, 0, 1, 1, 3, 2) c CNF 5b51561f412bfd077a622d26cb9fcdc215610557037003c05f4bd46e836fb59c proof 5b95441e8f56f45ddab74c1974e7ff33cbcb6ce95a0dec63dc9b530314951e5b original learned count 959 PASS RUP: 11019 variables, 129460 input clauses, 959 checked learned clauses; conflict at proof line 959 (validated 0 input annotations; ignored 0 deletions)",
+    "PASS 13 2 (0, 0, 1, 1, 4, 0) z CNF 50c3bb3a93460e4990791c0c8f130b7e6914c9584c45adb0a1bea03a6608efc0 proof 8a0f04f55c964a30b742bb886456007b624509b9fe1506dac28d53bf065b76a1 original learned count 2189 PASS RUP: 11048 variables, 130003 input clauses, 2189 checked learned clauses; conflict at proof line 161634 (validated 129883 input annotations; ignored 29562 deletions)",
+    "PASS 13 2 (0, 0, 1, 1, 4, 1) c CNF 55872bf39439deb407514509a5cb9d3b79caf9b4ecaea046abe05b10a11b9ea3 proof 6e799f804bf1cf7d5d5c23fcca21b819ac5887f791bf10ed987ee2abc6104b9c original learned count 1359 PASS RUP: 11059 variables, 130031 input clauses, 1359 checked learned clauses; conflict at proof line 1359 (validated 0 input annotations; ignored 0 deletions)",
+    "PASS 13 2 (0, 0, 1, 1, 4, 2) c CNF cd1801dfb01db217368a348a7531061986aedabf882b4a8cbfb62292c23c8974 proof 00e23857af1e0bba58f50a48be148be8fe61797504bad8037441380eac3dad27 original learned count 1035 PASS RUP: 11070 variables, 130061 input clauses, 1035 checked learned clauses; conflict at proof line 1035 (validated 0 input annotations; ignored 0 deletions)",
+    "PASS 13 2 (0, 0, 2, 1, 2, 2) c CNF 5e664e9c63825d9adae6e93bb25faf3a18dcae0e78d7813c327d7e7af04f05d8 proof c4341adcb4dc0243981a255cbbc0418fdb74c908f774ba5619726350dd77475d original learned count 648 PASS RUP: 10929 variables, 128076 input clauses, 648 checked learned clauses; conflict at proof line 648 (validated 0 input annotations; ignored 0 deletions)",
+    "PASS 13 2 (0, 0, 2, 1, 2, 3) z CNF 3d039dfa3cf263e4c7c53b1c08f0637e4534b5f3be80d9c387a77ecde759ba39 proof 192205847825a87c4c02b633ccf938b4d4530326b572de2d0a400e8ba5ce1edd original learned count 538 PASS RUP: 10939 variables, 128120 input clauses, 538 checked learned clauses; conflict at proof line 158859 (validated 127875 input annotations; ignored 30446 deletions)",
+    "PASS 13 2 (0, 0, 2, 1, 3, 1) c CNF aa4389aff5daeb7e90c8ebac1249930ec4aa0c2150b03a3d4eb62e0f995f4b44 proof d0252badd00a768813c8aed464127fb0c51567611b833182a23a87eb2a7ccb16 original learned count 622 PASS RUP: 10970 variables, 128638 input clauses, 622 checked learned clauses; conflict at proof line 622 (validated 0 input annotations; ignored 0 deletions)",
+    "PASS 13 2 (0, 0, 2, 1, 3, 2) z CNF bf987aa8573506e442887e922d4cc66f959632618f3f9951f60024fab80d75b4 proof c590f622b14aed9fe9242d1264cb48eb2b42aa5046114db3b1a1f08e21cbd1bd original learned count 600 PASS RUP: 10981 variables, 128670 input clauses, 600 checked learned clauses; conflict at proof line 161187 (validated 128443 input annotations; ignored 32144 deletions)",
+    "PASS 13 2 (0, 0, 2, 1, 3, 3) z CNF 41e6474b5b4215fa9e8b07b670a8e0f2a2bbd0041e8385d222c0f196a107a6f9 proof ff281ceaeaf915a04ec4b971023ff44357c9f7f06a67003908aa6fc53157e66e original learned count 912 PASS RUP: 10992 variables, 128712 input clauses, 912 checked learned clauses; conflict at proof line 159286 (validated 128484 input annotations; ignored 29890 deletions)",
+    "PASS 13 2 (0, 1, 0, 1, 2, 1) z CNF 8c92ce6bc025a5ff38cbe31ea30c0a0deb53d80075f1e9ae8c634cf5f5d3ca4f proof 5dabd26805142a1b0fcebbe73736f3e4ac52884f0b7b84f0127775054ec7a1fa original learned count 426 PASS RUP: 10915 variables, 128280 input clauses, 426 checked learned clauses; conflict at proof line 148231 (validated 127512 input annotations; ignored 20293 deletions)",
+    "PASS 13 2 (0, 1, 0, 1, 3, 1) c CNF 0a87d64e8259a8790d27a6539b339c68a24ad8e6c0171288f4209fdee64643d9 proof 4a0fb03a64a99376d30ea69737aa2fa82f706ea296165e2343328452f6fdbdbd original learned count 1643 PASS RUP: 10965 variables, 128856 input clauses, 1643 checked learned clauses; conflict at proof line 1643 (validated 0 input annotations; ignored 0 deletions)",
+    "PASS 13 2 (0, 1, 0, 1, 4, 0) z CNF 53c8ed5e58c6455b8e6f701abfb1a9f27c15ea01c44afd7f027d3db5e0841291 proof 10b0d9b42c6e3b6b50bd6df65415062eec2428822e68d11324d26761fbc995b4 original learned count 17130 PASS RUP: 11004 variables, 129431 input clauses, 17130 checked learned clauses; conflict at proof line 175145 (validated 127268 input annotations; ignored 30747 deletions)",
+    "PASS 13 2 (0, 1, 1, 1, 2, 2) z CNF 2152dc0e6545c270536da3bd264d8ba2337ae6a10aea04b83352b376ac9022ac proof 581d27397c154565e373ed141409d637dd3072a63c9f9130ae7f4e6429ad2991 original learned count 354 PASS RUP: 10885 variables, 127498 input clauses, 354 checked learned clauses; conflict at proof line 153359 (validated 125209 input annotations; ignored 27796 deletions)",
+    "PASS 13 2 (0, 1, 1, 1, 2, 3) z CNF e3e3f998ac7035c130a6ad96973341b88668e38fdc6dc117bddfb1a031bdf683 proof 2955a4bc2112aec6ce75ff49494383ddd521548a37840ded0a6a2451fa787206 original learned count 157 PASS RUP: 10895 variables, 127542 input clauses, 157 checked learned clauses; conflict at proof line 153204 (validated 125252 input annotations; ignored 27795 deletions)",
+    "PASS 13 2 (0, 1, 1, 1, 3, 1) z CNF fc1b45a3b1e3656657b66d6aa854d90a2655e2e3ae6edd25e98311394b20152f proof e3f2017766da1c4e4ac0907d1bac5035d513e2d768c8661d571b488cbb74384f original learned count 243 PASS RUP: 10926 variables, 128060 input clauses, 243 checked learned clauses; conflict at proof line 153870 (validated 125788 input annotations; ignored 27839 deletions)",
+    "PASS 13 2 (0, 1, 1, 1, 3, 2) c CNF cc7e19aa2f0efae382a29a022519dfe6824a0c8aaaca4972270e2b681213b75a proof 9b49dde8d2f6b85fbe99400ae4a2b9b217a4c20c484ba9f9becd82cded0673ca original learned count 189 PASS RUP: 10937 variables, 128092 input clauses, 16 checked learned clauses; conflict at proof line 16 (validated 0 input annotations; ignored 0 deletions)",
+    "PASS 13 2 (1, 0, 0, 0, 2, 2) c CNF 3216f6b38dc62d234b9055e80b5000e88ed458b48b639ef21b9384d75ab55db7 proof 58714b401f527f798c8389a1a2df43a17c32dfa94cf7cc8db54e237f0edf827a original learned count 645 PASS RUP: 11006 variables, 129878 input clauses, 645 checked learned clauses; conflict at proof line 645 (validated 0 input annotations; ignored 0 deletions)",
+    "PASS 13 2 (1, 0, 0, 0, 3, 1) z CNF fe9a9c4742028cf35fcc6b313793b72c32fd62160df7331b7c447feadcaf7634 proof ac6fa896c028cb8d6b85940fc3ff4dd4d356423e0f921ce76f80a25df73878ff original learned count 10025 PASS RUP: 11049 variables, 130440 input clauses, 10025 checked learned clauses; conflict at proof line 167884 (validated 131819 input annotations; ignored 26040 deletions)",
+    "PASS 13 2 (1, 0, 0, 0, 3, 2) c CNF 1e3a3571948aabd1e07e1825e5ab10d7bdf861e869921d790c4b6708255f0cf3 proof 229416ddeb8edbc71760a1a2efd9cf73834f4a44f9678a4493d80a8c367c99de original learned count 4000 PASS RUP: 11058 variables, 130453 input clauses, 4000 checked learned clauses; conflict at proof line 4000 (validated 0 input annotations; ignored 0 deletions)",
+    "PASS 13 2 (1, 0, 0, 0, 4, 1) c CNF 94972602954a62975ee0a6aff553455bc1dedc52f00ac1389ea98fb000431d3a proof e7b32a19c8ee46b948a83748ab14cbb2999088b0de3d55a84e62b77630d964ba original learned count 3622 PASS RUP: 11100 variables, 131040 input clauses, 3622 checked learned clauses; conflict at proof line 3622 (validated 0 input annotations; ignored 0 deletions)",
+    "PASS 13 2 (1, 0, 0, 0, 4, 2) c CNF 820d6b6cc99af5868c34f2c97ed3ca3ef6d98093ae1bc152aa6afd16d47821de proof 1021fcf2815adc6da03175b79304da46a17128bf543f39d8f1463a5c182dbda4 original learned count 3245 PASS RUP: 11110 variables, 131051 input clauses, 3245 checked learned clauses; conflict at proof line 3245 (validated 0 input annotations; ignored 0 deletions)",
+    "PASS 13 2 (1, 0, 1, 0, 1, 3) z CNF 02b9fd2e4776abc689531baf8377faeb44ebcf35a2e3c0165db346d2a005ffcf proof 4afd432c20471cda55f73a2e277ef4fec891af1348a717b16572c7ab3c85af60 original learned count 4231 PASS RUP: 10952 variables, 128880 input clauses, 4231 checked learned clauses; conflict at proof line 164737 (validated 128699 input annotations; ignored 31807 deletions)",
+    "PASS 13 2 (1, 0, 1, 0, 2, 2) z CNF 1d0c9619d8d83c614d99e1f8d8bf8149ed04d1821c7803c4d65976c4ba95adef proof 4bfee81a47ecfefe5ec77303ae74b457b8cb7be13c425330253228fcd8953d4d original learned count 5379 PASS RUP: 10996 variables, 129435 input clauses, 5379 checked learned clauses; conflict at proof line 162481 (validated 129270 input annotations; ignored 27832 deletions)",
+    "PASS 13 2 (1, 0, 1, 0, 2, 3) z CNF c1f303c5fa8d9100f5aaac0b611e6613912f7ebada56e0eafea3c9e2eb91de37 proof a13d1153048749a2767d5872b91deeeee73428f856829e20fd41d69d15875e2b original learned count 938 PASS RUP: 11005 variables, 129459 input clauses, 938 checked learned clauses; conflict at proof line 154228 (validated 129294 input annotations; ignored 23996 deletions)",
+    "PASS 13 2 (1, 0, 1, 0, 3, 1) z CNF bf63f959eedb52d628e0d0e1c46bd6352f40d0d7aa19c1834f0379c5eec85bcc proof 3929fa37aef7aac258ce77dc396db9d7ac2e8c674368c1a4ade9125db72381fe original learned count 923 PASS RUP: 11038 variables, 130009 input clauses, 923 checked learned clauses; conflict at proof line 156305 (validated 129852 input annotations; ignored 25530 deletions)",
+    "PASS 13 2 (1, 0, 1, 0, 3, 2) z CNF 70851eb7205333ea667532152d85391875ba30a6d8ca0909ab89674eee60aedf proof 1c9d29af7a074ed96dc4b3ec7a6413fd4507e92526dca189aaa80359b69cb914 original learned count 1520 PASS RUP: 11048 variables, 130030 input clauses, 1520 checked learned clauses; conflict at proof line 166836 (validated 129873 input annotations; ignored 35443 deletions)",
+    "PASS 13 2 (1, 0, 1, 0, 3, 3) z CNF 82849c698f0ce1fbe647d6a90f30f6e78e4663ea80d469ffc7371e9cb4cc7896 proof a3cf3f7a96f270ccddba9fc6c96a96732a1ad30350f81a00ae6469b7f9c941da original learned count 1558 PASS RUP: 11058 variables, 130046 input clauses, 1558 checked learned clauses; conflict at proof line 150734 (validated 129889 input annotations; ignored 19287 deletions)",
+    "PASS 13 2 (1, 1, 0, 0, 1, 2) z CNF e02a970bea2e54ba1cc32708256453e4ac50f23baa2ad9842b0b93db876618fd proof 9af18d8fda0bce213483a7102132012e9360087274e8649adca5f66e53e5019a original learned count 545 PASS RUP: 10900 variables, 128283 input clauses, 545 checked learned clauses; conflict at proof line 137801 (validated 125859 input annotations; ignored 11397 deletions)",
+    "PASS 13 2 (1, 1, 0, 0, 2, 2) z CNF 1e84455bd2f981289b1c3febecccc32b771f52563a45fcf51af501450e30d28f proof c905312d33d770b11b7a534e966b4fe9c7b94aa41bc259321bb07bee5a40bdb6 original learned count 687 PASS RUP: 10952 variables, 128863 input clauses, 687 checked learned clauses; conflict at proof line 149802 (validated 126455 input annotations; ignored 22660 deletions)",
+    "PASS 13 1 (0, 0, 0, 0, 3, 0) z CNF af21b13ff7cf1c0569952f90514fdaab4e74eee5ba01431181b82dc87d67bb6e proof 2e155a9a8dd13e4e284fd24dff56e17c156a68d564833a3422293028d5241d17 original learned count 46061 PASS RUP: 13966 variables, 176792 input clauses, 46061 checked learned clauses; conflict at proof line 318675 (validated 176781 input annotations; ignored 95833 deletions)",
+    "PASS 13 1 (0, 0, 0, 0, 4, 0) c CNF baf89f58ee0c5ef7bb96644316c870e5a7f6a31d60863453a582a9ad2531c39f proof 2257157a979c7c48b35f52042f6810b3b8668e92633ca44269d67fc0d456690f original learned count 33185 PASS RUP: 14005 variables, 176988 input clauses, 33185 checked learned clauses; conflict at proof line 33185 (validated 0 input annotations; ignored 0 deletions)",
+    "PASS 13 1 (0, 0, 0, 0, 5, 0) c CNF 696dd31625220d3f1323dc139b8b08534ee3c262c36249fcb2824e89089dfdb5 proof cffd3c2004e41524b72f607ac763e30eca15ab3b5d673789fbf5efe2f1eafb7a original learned count 46739 PASS RUP: 14044 variables, 177176 input clauses, 46739 checked learned clauses; conflict at proof line 46739 (validated 0 input annotations; ignored 0 deletions)",
+    "PASS 13 1 (0, 0, 0, 1, 3, 0) z CNF 78e1e1b789a4f2fa8e947afca86ae5dad9f61fcba6bb650261dbe2c1a9d806c1 proof 49e86e3c12ce31c4efd3e31fbaaa4f8626c64417e581eb6797d83062aad07dfe original learned count 7638 PASS RUP: 13853 variables, 175041 input clauses, 7638 checked learned clauses; conflict at proof line 244418 (validated 175006 input annotations; ignored 61774 deletions)",
+    "PASS 13 1 (0, 0, 0, 1, 4, 0) z CNF 4f30765828e244fe3fec200bc7f364c0533664d82ff4821c4babac7ceb6dde83 proof fe9a4036f34fce944f995cade5f7bf0eb4471620abaea1e87eaa033051f36a12 original learned count 53115 PASS RUP: 13892 variables, 175237 input clauses, 53115 checked learned clauses; conflict at proof line 295070 (validated 175194 input annotations; ignored 66761 deletions)",
+    "PASS 13 1 (0, 0, 0, 1, 5, 0) z CNF 8b06170b59e3541ff6519c20e46d9ee7a4da49ee517286c4ff4172c773862b42 proof 0fd4e288969245b4adba7bbb5f9635391e0d47c2e850932547301fafd6fe645d original learned count 74496 PASS RUP: 13931 variables, 175427 input clauses, 74496 checked learned clauses; conflict at proof line 318623 (validated 175378 input annotations; ignored 68749 deletions)",
+    "PASS 13 1 (0, 0, 0, 2, 3, 0) z CNF 80fe7625592ae8c302ed8b108641f2ac17d3aab81e947f1121d29bee590adbf0 proof 20e1772f5f5d804bec7ae4e33b700f4a6ed829db90e973f3c0a57820e55978fc original learned count 762 PASS RUP: 13742 variables, 173317 input clauses, 762 checked learned clauses; conflict at proof line 199770 (validated 170499 input annotations; ignored 28509 deletions)"
+  ]
+}

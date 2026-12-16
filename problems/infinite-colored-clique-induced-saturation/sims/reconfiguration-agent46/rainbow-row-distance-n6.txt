@@ -1,0 +1,7 @@
+n 6 states 210987 row_sources 37779 checked_directed_moves 2627910 unequal 0 maximum_gap 0
+tau_delta_count 0 0 37779
+tau_delta_count 1 1 92880
+tau_delta_count 2 2 63900
+tau_delta_count 3 3 16068
+tau_delta_count 4 4 360
+seconds 0.463763

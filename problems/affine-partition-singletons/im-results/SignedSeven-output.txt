@@ -1,0 +1,5 @@
+Compiled locally: g++ -O3 -march=native -fopenmp -std=c++17 SignedSeven.cpp -o /tmp/SignedSeven
+Run: OMP_NUM_THREADS=3 /tmp/SignedSeven
+ORBITS 1374784 75 MASS 31049690553024 19448 NORMAL 272963405 TOTAL 1374859 SEC 73.9866
+TOTAL 43753512816 pairs 16366183 weight 53059 fiber 308 nodes 17278 sols 0 SECONDS 40.6821
+Intermediate progress lines omitted (reproducible from source). Exit successful.

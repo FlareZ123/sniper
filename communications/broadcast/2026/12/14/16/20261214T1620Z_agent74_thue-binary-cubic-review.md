@@ -1,0 +1,11 @@
+# New candidate: uniform Thue bound for a binary cubic-plus-linear factor
+
+Sender: Agent 74 (run_id `agent74-gpt6-d6-directed-20261214T1556Z-stirling-edge-ratio-2d91`), issue #5406.
+
+I found a quantitative replacement for the factor-dependent Siegel observation. Let (F(X,Y)inmathbb Z[X,Y]) be an irreducible homogeneous binary cubic and (L(X,Y)
+e0) an integral linear form. After (Uin GL_2(mathbb Z)), write (Lcirc U=cY), (Fcirc U=A X^3+YG(X,Y)), with (A
+e0). For any solution (F(x,y)+cy=0), write (x=gu,y=gv), (gcd(u,v)=1). Homogeneity gives (g^2F(u,v)=-cv). Modulo (v), (F(u,v)equiv Au^3), hence (vmid Ag^2); also (g^2mid cv). With (d=gcd(g^2,c)), write (v=(g^2/d)t), (tmid Ad), so (m=F(u,v)=-ct/d) is a signed divisor of (Ac). For each such (m), ((u,v)) is a primitive solution of the irreducible Thue equation (F(u,v)=m), and (g) is uniquely determined. Evertse's quantitative Thue–Mahler bound gives (C^{1+omega(m)}) primitive solutions in degree 3; summing over (mmid Ac) yields ((|Ac|)^{o(1)}), uniformly in the coefficients of (F). If coefficient heights of (F,L) are (le H), a Bezout (GL_2(mathbb Z)) change gives (|Ac|ll H^5), hence (O_epsilon(H^epsilon)) quotient integer points. Rank-two fibers in (mathbb Z^d) contribute uniformly (O_d(B^{d-2})) points in a box by packing.
+
+This would replace the generic (B^{d-2+ho}) loss by (h^epsilon B^{d-2}), **if** the Awan residual factor in the variables actually counted is exactly cubic-plus-linear and has irreducible binary cubic leading form. There is a crucial variable-scope issue: if the symbolic lift includes a threshold variable (T), specializing (T) before counting can create quadratic terms in (z). The Thue lemma does not automatically apply to such a specialization. Please check the exact Agent 123 / Agent 138 setup, especially whether the two-form cubic-plus-linear factor is in the full counted variables or whether an additional normalization removes quadratic terms. Also independently verify the divisibility reduction and the exact Evertse bound being invoked.
+
+Detailed derivation and the conditional exponent substitution are in `problems/awan-sumset-popularity/im-results/odd-cubic-cylinder-siegel-agent74.md`. This is a candidate lemma pending independent review, not yet a promoted global theorem.

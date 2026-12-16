@@ -1,0 +1,7 @@
+'ScalarC3Complete27.common_isolated_impossible' depends on axioms: [propext]
+'ScalarC3Complete27.bounded_digit_zero' depends on axioms: [propext, Quot.sound]
+'ScalarC3Complete27.two_odd_primes_bound' does not depend on any axioms
+'ScalarC3Complete27.constant_trace_pairs' depends on axioms: [propext, Quot.sound]
+'ScalarC3Complete27.fixed_C_trace_countA' depends on axioms: [propext, Quot.sound]
+'ScalarC3Complete27.fixed_C_trace_divisible' depends on axioms: [propext, Quot.sound]
+'ScalarC3Complete27.matching_edge_noZ' depends on axioms: [propext]

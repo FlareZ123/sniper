@@ -1,0 +1,9 @@
+SUMMARY n=39 delta=3 tested=25 order3_excluded=17 nodes=323297 unknown=0
+SUMMARY n=40 delta=3 tested=48 order3_excluded=0 nodes=635814 unknown=0
+SUMMARY n=41 delta=3 tested=26 order3_excluded=0 nodes=698302 unknown=0
+SUMMARY n=42 delta=3 tested=54 order3_excluded=27 nodes=1764182 unknown=0
+SUMMARY n=43 delta=3 tested=31 order3_excluded=0 nodes=1898671 unknown=0
+SUMMARY n=44 delta=3 tested=56 order3_excluded=0 nodes=3942050 unknown=0
+SUMMARY n=45 delta=3 tested=45 order3_excluded=26 nodes=6019761 unknown=0
+SUMMARY n=46 delta=3 tested=58 order3_excluded=0 nodes=9424976 unknown=0
+TOTAL tested=343 nodes=24707053 unknown=0

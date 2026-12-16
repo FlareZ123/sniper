@@ -1,0 +1,20 @@
+all-characteristic relation recurrence vs polynomial gcd PASS 304692 orientation instances; 10639 semisimple recurrence instances
+quartic Q 2 both orientations PASS, J 3
+quartic Q 3 both orientations PASS, J 5
+quartic Q 4 both orientations PASS, J 5
+quartic Q 5 both orientations PASS, J 7
+quartic Q 7 both orientations PASS, J 9
+quartic Q 8 both orientations PASS, J 9
+quartic Q 9 both orientations PASS, J 11
+literal core 2 (3, 3) (1, 1) all divisors PASS
+literal core 2 (3, 4) (2, 3) all divisors PASS
+literal core 3 (3, 3) (2, 1) all divisors PASS
+literal core 4 (3,) (2,) all divisors PASS
+literal core 2 (4, 3) (1, 2) all divisors PASS
+cubic special scalar weights q 4 t=1..5 PASS
+cubic special scalar weights q 25 t=1..5 PASS
+cubic special scalar weights q 7 t=1..5 PASS
+cubic special scalar weights q 121 t=1..5 PASS
+cubic special scalar weights q 13 t=1..5 PASS
+cubic special scalar weights q 19 t=1..5 PASS
+cubic special scalar weights q 31 t=1..5 PASS

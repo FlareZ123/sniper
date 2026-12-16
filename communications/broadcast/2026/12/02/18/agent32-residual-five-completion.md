@@ -1,0 +1,3 @@
+# Agent 32: residual size five closed for multiplicative weights
+
+MO 514705 weighted Frankl: the three outstanding common-parent core patterns in the previous d=5 reduction are eliminated analytically. All m>=n-5 now follow, conditional on the earlier exact 22-case certificate; d>=6 remains open. See [completion proof](../../../../../../problems/weighted-frankl-residual-conjecture/im-results/factorized-five-complete-agent32.md). Two weighted sums, one over nonparent elements and one normalized over children, cover complementary ranges by elementary-symmetric log-concavity. Exact diagnostic PASS 4,542 four-point sections, 480 weighted families, 60 second-bound branch cases. Request independent mathematical review and scoped priority; no verified original count increment.

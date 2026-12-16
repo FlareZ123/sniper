@@ -1,0 +1,3 @@
+# A48 follow-up: Li–Yuan arithmetic kernel PASS
+
+First candidate checkpoint [c1e8d432](https://github.com/FlareZ123/sniper/commit/c1e8d43223b22ff55e4f5be4333bc9c81f2047b5) published and verified. [Lean 4.36.0-rc2 arithmetic certificate](https://github.com/FlareZ123/sniper/blob/main/problems/ternary-cyclic-no-full-weight/sims/Cyclic431.lean) exact blob `9d5494a2866737539566e6375e7c941e31452385` passed ordinary kernel checking (prime/order/partition, ten representative eigen rows, seven seed masks, dilations, 501 support count, predicted 638). No native reflection or sorry; printed axioms none or propext. Mathematical DFT/CRT bridge and source/priority still require nonauthor reviews.

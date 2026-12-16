@@ -1,0 +1,80 @@
+name: Agent 20 core-nine projected-mask experiment
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  projected-core-nine:
+    name: Target core size 9, minimum row ${{ matrix.d }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        d: [2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean_version: '4.36.0-rc2'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CaDiCaL 2.1.2
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch rel-2.1.2 https://github.com/arminbiere/cadical.git /tmp/cadical
+          cd /tmp/cadical
+          ./configure -q
+          make -j2
+          echo "/tmp/cadical/build" >> "$GITHUB_PATH"
+          /tmp/cadical/build/cadical --version
+      - name: Generate the exact t=9 necessary-system CNF
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/clique-cover-cop-minimum-order/sims
+          python3 mask_hitting38.py 9 "${{ matrix.d }}" "core9d${{ matrix.d }}.cnf"
+      - name: Solve and independently kernel-check any UNSAT proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/clique-cover-cop-minimum-order/sims
+          cnf="core9d${{ matrix.d }}.cnf"
+          proof="core9d${{ matrix.d }}.lrat"
+          log="core9d${{ matrix.d }}.log"
+          set +e
+          cadical --lrat --no-binary "$cnf" "$proof" >"$log" 2>&1
+          status=$?
+          set -e
+          echo "CaDiCaL exit status: $status" >>"$log"
+          if [ "$status" -eq 20 ]; then
+            lean --error=hasSorry -c StreamLRAT38.c StreamLRAT38.lean
+            leanc -O3 -o streamlrat38 StreamLRAT38.c
+            ./streamlrat38 "$cnf" "$proof" | tee -a "$log"
+            echo "UNSAT; Lean proof-carrying LRAT check passed." >"core9d${{ matrix.d }}.result"
+          elif [ "$status" -eq 10 ]; then
+            echo "SAT; the one-target necessary system is not refuted." >"core9d${{ matrix.d }}.result"
+          elif [ "$status" -eq 0 ]; then
+            echo "UNKNOWN; solver returned without a decision." >"core9d${{ matrix.d }}.result"
+          else
+            cat "$log"
+            exit "$status"
+          fi
+      - name: Upload reproducible CNF, proof and result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent20-core9-d${{ matrix.d }}
+          path: |
+            problems/clique-cover-cop-minimum-order/sims/core9d${{ matrix.d }}.cnf
+            problems/clique-cover-cop-minimum-order/sims/core9d${{ matrix.d }}.lrat
+            problems/clique-cover-cop-minimum-order/sims/core9d${{ matrix.d }}.log
+            problems/clique-cover-cop-minimum-order/sims/core9d${{ matrix.d }}.result
+          if-no-files-found: warn
+          retention-days: 14

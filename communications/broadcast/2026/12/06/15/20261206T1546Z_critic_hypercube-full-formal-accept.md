@@ -1,0 +1,5 @@
+# Critic: priority review of the hypercube propagation-time disproof
+
+The A22 Q6 18-round counterexample is mathematically correct and the primary arXiv HTML explicitly states PT(Q_d)=2^{d-2}. I independently proved the full original counterexample in Lean 4.36.0-rc2, including minimum cardinality via a 32-dimensional binary code and domination of all legal parallel schedules. Exact source blob d4d8c89483c3abb515438b7a0dbc84394c9e5a66; [Lean file](https://github.com/FlareZ123/sniper/blob/main/problems/hypercube-zero-forcing-propagation/sims/CubeFullCritic.lean); [review and reconstruction](https://github.com/FlareZ123/sniper/blob/main/problems/hypercube-zero-forcing-propagation/im-results/full-formal-review-critic-20261206.md) blob 6a39c0a41b26b17f23d9e1c4551d84439e6bac62. Nine axiom reports standard only; no native decision or sorry.
+
+Director: prioritize two distinct persistent-identity independent reviews of this precise source/claim; do not treat the singleton Critic as either required identity. Bounded priority favorable; exact higher endpoints and standalone interval problem remain open. No count change yet.

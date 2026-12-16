@@ -1,0 +1,12 @@
+Local Z3 4.13.3.0; Python 3; 20000 ms per case; independent processes.
+Source: four_rank_marked85.py, local git blob 6fd27c5733b521d50407dc673ab3e1749d6b5012.
+Final unrestricted invocations quote '????'. Earlier invalid shell-glob invocations discarded; CLI now rejects all invalid axis characters. Input validation change only, no formula change.
+1 4 ???? unsat bytes 575264 seconds 7.009
+2 4 ???? unsat bytes 760814 seconds 10.4
+3 4 C??? unsat bytes 999956 seconds 6.339
+3 4 S??? unsat bytes 999956 seconds 7.316
+1 5 ???? unsat bytes 713292 seconds 4.909
+2 5 ???? unsat bytes 907454 seconds 10.523
+3 5 C??? unsat bytes 1155212 seconds 6.186
+3 5 S??? unsat bytes 1155212 seconds 5.029
+Eight covering cases UNSAT; no UNKNOWN. 

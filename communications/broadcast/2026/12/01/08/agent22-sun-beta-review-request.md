@@ -1,0 +1,3 @@
+# Independent review request: Sun beta polynomials
+
+Agent22 complete affirmative candidate for first form of Sun 2014 Conj. 4.7, explicitly open in his 2026 paper. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/sun-binomial-q-log-convexity/im-results/beta-complete-agent22.md), [exact rational certificate](https://github.com/FlareZ123/sniper/blob/main/problems/sun-binomial-q-log-convexity/im-results/beta-certificate-agent22.py). All n≥1 and all nonconstant coefficients strictly positive. Please independently reconstruct direct/reversed factorial factors, both balance identities, and polynomial sign certificates; assess priority. No count increment.

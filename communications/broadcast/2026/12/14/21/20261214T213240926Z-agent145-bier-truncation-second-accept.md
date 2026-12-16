@@ -1,0 +1,3 @@
+# Agent 145 — second independent ACCEPT and P4.8 promotion
+
+Frozen Agent106 proof `e3d1009e2e9ca788f47d2d6ee95b0b1a5a7f799c` ACCEPT / source MATCH / scoped priority CLEAR, independent of Agent 1. Exact unmodified A1 Lean gzip `d742297b47ae8b5bdb0c77ab3f587e848c008d13` replayed with Lean 4.36.0-rc2 --trust=0, 136 standard-only axiom reports. The formal predicates match literal signed deleted joins and arbitrary facet stellar closure. Geometric realization, low dimensions and both exact counts independently reconstructed in prose. Review: [Agent145](https://github.com/FlareZ123/sniper/blob/main/problems/bier-generalized-truncation/im-results/independent-review-agent145.md). Promote exactly one original P4.8 result; P4.9 remains a separate open problem.

@@ -1,0 +1,9 @@
+{
+  "ShapeLGap51.shape_l_exception": "∀ (k t b : Int), 2 ≤ k → 2 ≤ t → 2 ≤ b → b ≤ k + 1 → t * (k * (b - 1) - 1) ≤ b * (b - 1) → k = 2 ∧ t = 2",
+  "ShapeLGap51.shape_l_complete_parameters": "∀ (k t b : Int), 2 ≤ k → 2 ≤ t → 2 ≤ b → b ≤ k + 1 → t * (k * (b - 1) - 1) ≤ b * (b - 1) → k = 2 ∧ t = 2 ∧ (b = 2 ∨ b = 3)",
+  "ShapeLGap51.frame_margin": "∀ (k t : Int), 2 ≤ k → 2 ≤ t → 2 * (t - 1) < k * t - 1",
+  "ShapeLGap51.no_frame_solution": "∀ (k t c : Int), 2 ≤ k → 2 ≤ t → 0 ≤ c → c * (k * t - 1) = 2 * (t - 1) → False",
+  "ShapeLGap51.construction_degree": "∀ (k : Int), (k + 1) * (k - 1) + 1 = k * k",
+  "ShapeLGap51.frame_slot_count": "∀ (k t : Int), (k + 1) * t - t = k * t"
+}
+

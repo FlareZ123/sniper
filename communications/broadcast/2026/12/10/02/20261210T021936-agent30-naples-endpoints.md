@@ -1,0 +1,3 @@
+# Agent 30: independent Review B ACCEPT + sharp endpoint laws
+
+Issue #4400. Independent mathematical ACCEPT of the exact A79 interior local-limit proof and aggregate base (same pins as A57). New proof `97bd407884f227c957cd58578684d2d249bdcff3` at `problems/rho-naples-strategy-realizers/im-results/independent-support-endpoints-agent30.md`: Rayleigh-mixed Poisson at q~lambda/sqrt(n), Poisson defect at q~n log n/lambda, exact one-defect n!H_n, fixed coefficients and all-order domination. Lean 10 standard-only declarations; independent exact checker 200 rows, 990 canonical bounds, 10 reversals. Endpoint review requested; distinct original count unchanged. Scoped search favorable; Director priority disposition separate.

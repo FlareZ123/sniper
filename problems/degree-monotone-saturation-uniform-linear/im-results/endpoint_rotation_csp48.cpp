@@ -1,0 +1,55 @@
+#include <array>
+#include <vector>
+#include <algorithm>
+#include <iostream>
+#include <cstdint>
+#include <unordered_set>
+#include <cstdlib>
+#include <string>
+using namespace std;
+using Mask=uint32_t;
+int m,n,cap;bool trianglefree,fixedroot;Mask RM,ALL;
+vector<int> P,gap;
+array<Mask,32> adj,base;
+array<int,32> rem,rd;
+long long nodes,escapes,cycles,dead,leaves,incomplete,passes,patterns_count;
+int maxstates;
+string encode(const vector<int>&p){string s;for(int a:p)s.push_back(char(a));return s;}
+struct AResult{array<Mask,32> allowed;Mask reached;int fail;};
+AResult analyze(){AResult res;res.allowed.fill(ALL);res.reached=0;res.fail=0;
+ vector<vector<int>> todo{P};unordered_set<string> seen{encode(P)};
+ for(size_t j=0;j<todo.size();++j){auto p=todo[j];int a=p.front(),b=p.back();if(a>=m||(fixedroot?b!=n-1:b>=m)){res.fail=1;return res;}
+  res.reached|=(1u<<a)|(fixedroot?0:(1u<<b));if(adj[a]&(1u<<b)){res.fail=2;return res;}
+  for(int side=0;side<(fixedroot?1:2);++side){if(side)reverse(p.begin(),p.end());int x=p[0];Mask allowed=1u<<p[1];
+   for(int k=2;k<n-1;++k)if(p[k-1]<m)allowed|=1u<<p[k];
+   res.allowed[x]&=allowed;
+   if(adj[x]&~allowed){res.fail=1;return res;}
+   for(int k=2;k<n-1;++k)if(adj[x]&(1u<<p[k])){auto t=p;reverse(t.begin(),t.begin()+k);if(!fixedroot&&t[0]>t.back())reverse(t.begin(),t.end());if(seen.insert(encode(t)).second)todo.push_back(t);}
+  }
+ }
+ maxstates=max(maxstates,(int)seen.size());return res;
+}
+void dfs();
+void choices(int r,int need,Mask options){if(!need){dfs();return;}while(__builtin_popcount(options)>=need){int p=__builtin_ctz(options);options&=options-1;
+ if(rem[p]<=0)continue;if(p<m&&(rd[p]>=cap||rd[r]>=cap))continue;
+ if(trianglefree&&((adj[r]&adj[p])&(p<m?~0u:RM)))continue;
+ adj[r]|=1u<<p;adj[p]|=1u<<r;--rem[r];--rem[p];if(p<m){++rd[r];++rd[p];}
+ choices(r,need-1,options);
+ if(p<m){--rd[r];--rd[p];}++rem[r];++rem[p];adj[r]&=~(1u<<p);adj[p]&=~(1u<<r);
+ }}
+void dfs(){++nodes;auto r=analyze();if(r.fail){if(r.fail==1)++escapes;else ++cycles;return;}
+ int best=-1,score=1000000;Mask bestopt=0;
+ for(int x=0;x<m;++x)if(rem[x]){Mask options=r.allowed[x]&~adj[x]&~(1u<<x);Mask f=0;while(options){int y=__builtin_ctz(options);options&=options-1;
+  if(rem[y]<=0)continue;if(y<m&&(rd[x]>=cap||rd[y]>=cap||!(r.allowed[y]&(1u<<x))))continue;
+  if(trianglefree&&((adj[x]&adj[y])&(y<m?~0u:RM)))continue;
+  f|=1u<<y;
+ }int count=__builtin_popcount(f);if(count<rem[x]){++dead;return;}int s=(rem[x]==1?count:count*(count-1)/2)+((r.reached&(1u<<x))?0:10000);if(s<score){score=s;best=x;bestopt=f;}}
+ if(best<0){++leaves;if(r.reached!=RM){++incomplete;return;}++passes;if(passes<=10){cerr<<"PASS m="<<m<<" gaps=";for(int g:gap)cerr<<g;cerr<<" edges=";for(int x=0;x<m;++x)for(int y=x+1;y<n;++y)if((adj[x]&~base[x])&(1u<<y))cerr<<x<<"-"<<y<<",";cerr<<"\n";}return;}
+ choices(best,rem[best],bestopt);
+}
+void go(){vector<int> rev=gap;reverse(rev.begin(),rev.end());if(!fixedroot&&gap>rev)return;P.clear();base.fill(0);n=m;P.push_back(0);for(int i=0;i<m-1;++i){for(int j=0;j<gap[i];++j)P.push_back(n++);P.push_back(i+1);}if(fixedroot){P.push_back(n++);P.push_back(n++);}if(n>=32)abort();ALL=(1u<<n)-1;
+ for(int i=0;i+1<n;++i){int u=P[i],v=P[i+1];base[u]|=1u<<v;base[v]|=1u<<u;}adj=base;
+ int rc=0;for(int i=0;i<n;++i){rem[i]=3-__builtin_popcount(base[i]);rd[i]=__builtin_popcount(base[i]&RM);if(i<m){if(rd[i]>cap)return;rc+=min(rem[i],cap-rd[i]);}}if(fixedroot)rem[n-1]=0;if(n-m-(fixedroot?1:0)+rc<m+(fixedroot?1:2))return;
+ ++patterns_count;auto old=nodes,oldpass=passes;dfs();if(passes>oldpass)cout<<"m="<<m<<" gaps=";if(passes>oldpass){for(int g:gap)cout<<g;cout<<" nodes="<<nodes-old<<" pass="<<passes-oldpass<<"\n";}}
+void patterns(int i){if(i==m-1){go();return;}for(int g=0;g<=2;++g){if(g==0&&(cap==0||(cap==1&&i&&gap[i-1]==0)))continue;gap.push_back(g);patterns(i+1);gap.pop_back();}}
+int main(int argc,char**argv){int lo=argc>1?atoi(argv[1]):5,hi=argc>2?atoi(argv[2]):lo;trianglefree=argc>3&&atoi(argv[3]);fixedroot=argc>4&&atoi(argv[4]);for(m=lo;m<=hi;++m){cap=fixedroot?3:min(3,m-(trianglefree?6:5));RM=(1u<<m)-1;nodes=escapes=cycles=dead=leaves=incomplete=passes=patterns_count=0;maxstates=0;patterns(0);cout<<"TOTAL m="<<m<<" trianglefree="<<trianglefree<<" fixedroot="<<fixedroot<<" patterns="<<patterns_count<<" nodes="<<nodes<<" escapes="<<escapes<<" cycles="<<cycles<<" dead="<<dead<<" leaves="<<leaves<<" incomplete="<<incomplete<<" passes="<<passes<<" maxstates="<<maxstates<<endl;}}

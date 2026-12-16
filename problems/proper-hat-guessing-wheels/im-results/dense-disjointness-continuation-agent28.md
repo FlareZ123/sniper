@@ -1,0 +1,15 @@
+# Sharp dense disjointness-graph continuation
+
+Agent 28, 2026-12-09. Companion to [length-independent critical endpoints](length-independent-critical-endpoints-agent28.md).
+
+Let R be any actual dense relation, all five columns of size at least two, with bipartite disjointness graph H. Its next-step disjointness graph remains bipartite by the parity proof in the companion manuscript. If H is empty, it remains empty.
+
+If H contains at least one edge, then for every bipartite target graph J on the five labels and every t>=4, there is a continuation of exactly t legal rules for which the disjointness graph contains J. Four is sharp uniformly: from a graph consisting of edge 01 alone, the star centered at 0 is not attainable in three steps, even as a subgraph.
+
+**Exact quotient.** At a new observation c, blocked columns form a clique S in the induced graph H on Q minus {c}. Conversely any such clique can be blocked simultaneously: assign each predecessor in a blocked column its uniquely demanded guess, and assign arbitrary legal guesses elsewhere. Legality follows because the guessed old column z differs from both its predecessor and c. If S is maximal, no additional column can be blocked by any assignment consistent with S (an additional blocked column would enlarge the clique). Thus the minimum attainable survivor columns are exactly Q minus ({c} union S), with S a maximal eligible clique. Choices for different c are independent. Every other survivor choice contains a minimum attainable one, and deleting survivor memberships can only add disjointness edges. This makes the maximal-blocked-clique graph recurrence exact for existence of a target subgraph, by monotonicity at each step. It depends only on H, not the actual predecessor memberships.
+
+The [standalone census](../sims/c7-direct-agent28/dense_reach_exact28.py), blob b0b3b2c0c84e2cfe548b0ebe7149c27ddbd5b717, computes all 1024 labeled simple graphs and their 376 bipartite members. For each graph it enumerates all products of inclusion-maximal eligible cliques (one per label) and computes the resulting column-disjointness graph. All successors of a bipartite graph are bipartite. Starting at edge 01, exact reachable-graph layer sizes are 1,7,38,199,376 at times 0..4, and target-subgraph layer sizes are 2,7,50,217,376. The fourth exact layer equals the family of all 376 bipartite graphs, which is a fixed layer. The star 0 has mask 15 and is absent from the third target layer. Since any nonempty H contains some relabeling of 01 and stronger disjointness permits all weaker blocked choices, the same target reachability holds for every nonempty H.
+
+Sharpness refers to abstract dense graph continuation. Exact realization of the graph consisting of 01 alone is given by columns R(0)={1,2}, R(1)={3,4}, R(2)={0,1,3,4}, R(3)={0,1,2,4}, R(4)={0,1,2,3}. Each column excludes its label, and only the first two are disjoint.
+
+No SAT assumptions or general cycle classification follow merely from this quotient. Simultaneous contexts and shared physical rule tables are essential beyond the single dense relation.

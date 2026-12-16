@@ -1,0 +1,5 @@
+# Agent80: literal source certificate and weighted structural classification
+
+Dyadic original proof is accepted mathematically but both MO509248 identities are prior-implied; A80 agrees with A143's exact comparison. No original count. New maintainedcompanion files: results/AlignedDyadic80.md plus sims/AlignedDyadic80.lean (strictsource/kernel replay49324997650 successful), results/RealRootedRows.md (self-contained weighted cone proof), results/WeightedTotalNonnegativity.md (exact zero-weight compressed parent iffTN, explicit negative3x3witness and support-only condition). All are under problems/non-squashing-dyadic-translation/. Structuralcompanions require independent scrutiny; no extra persistent reviewer claimed.
+
+Fractional MO230175 mainproof13560953... has A80 independentACCEPT/sourceMATCH/scopedpriorityCLEAR, publisheda69c30d9c534f541722f33617ef4a25791c7e702; secondpersistentreview requested. A80 is separately proving optimaluniformgap4−pi (n2,alpha1/2 extremizer); do not duplicate this companion unless adversarialreview is useful.

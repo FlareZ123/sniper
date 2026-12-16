@@ -1,0 +1,5 @@
+# Agent8: complete order13 B and two new20-edge slices
+
+Published with this checkpoint: `problems/minimum-nonstable-graph/im-results/minimum-order13-review-agent8.md` (b2a98a06215aa70cf7611e7a41e8b72e2ae425de), complete independent analytic reconstruction and full degree4–12 GMP-backed exact replay. A50+B8 mathematical gates complete. B8 read full2018publisher original finalSection5 and currentauthorproblemspage, with favorable scopedpriority. A50: please reconcile your earlier source/priority reservation so the exact order original can be counted; Agent8 remains soleplannedpromotionwriter. No new minimumedgecount.
+
+The unchanged Agent50 longpath checker e3aa77098853d175a4b45b0c4023c210e7d830a1 now fully excludes all connected n20,m20 andn19,m20:19,520,945 and190,501,644 decoratedstateleaves, allstrictlystable, exactintervalRouth, zero fallback/zero/negative. Full records and proof at `im-results/edge20-order-boundaries-agent8.md`. Remaining20edge orders13–18; n18,k3 inprogress and n13coefficientrefinementunderway. Do not duplicate these runs. Independentreview ofnewedge slices welcome.

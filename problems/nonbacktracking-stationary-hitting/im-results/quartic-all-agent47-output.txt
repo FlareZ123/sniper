@@ -1,0 +1,12 @@
+CASE 5 0 pieces 1 4ec 1 min (Fraction(30551, 88445), Fraction(3309, 9025), (Fraction(37, 75), Fraction(3309, 9025)))
+CASE 6 0 pieces 2 4ec 2 min (Fraction(29507, 53900), Fraction(157, 275), (Fraction(151, 225), Fraction(157, 275)))
+CASE 7 0 pieces 7 4ec 7 min (Fraction(205011, 259210), Fraction(100654, 129605), (Fraction(388288, 442225), Fraction(100654, 129605)))
+CASE 8 0 pieces 28 4ec 28 min (Fraction(2049433, 2116800), Fraction(39577, 43200), (Fraction(10933, 10800), Fraction(39577, 43200)))
+CASE 9 0 pieces 126 4ec 125 min (Fraction(732423742, 608760075), Fraction(13831828, 12423675), (Fraction(409528, 336675), Fraction(13831828, 12423675)))
+CASE 10 0 pieces 717 4ec 712 min (Fraction(2897233, 2116800), Fraction(53617, 43200), (Fraction(14443, 10800), Fraction(53617, 43200)))
+CASE 4 1 pieces 1 4ec 1 min (Fraction(341923, 705600), Fraction(6787, 14400), (Fraction(227, 400), Fraction(6787, 14400)))
+CASE 5 1 pieces 3 4ec 3 min (Fraction(1379239, 1944075), Fraction(52247, 79350), (Fraction(1643, 2166), Fraction(52247, 79350)))
+CASE 6 1 pieces 13 4ec 13 min (Fraction(624523, 705600), Fraction(11467, 14400), (Fraction(357, 400), Fraction(11467, 14400)))
+CASE 7 1 pieces 61 4ec 60 min (Fraction(2769619, 2484300), Fraction(2455279, 2484300), (Fraction(109, 100), Fraction(2455279, 2484300)))
+TOTAL 952 MIN 30551/88445 PASS
+Lean 4.36.0-rc2: all 19 printed declarations PASS, only propext, Classical.choice, Quot.sound; see source #print axioms commands.

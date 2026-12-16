@@ -1,0 +1,61 @@
+q=3 p=3 n=1 normalized=12,2,3 failures=12,2,3 witness0=(2,2,2;0,0;1) witness1=(1,2,0;0,0;1) witness2=(2,2,0;0,0;2)
+q=5 p=5 n=1 normalized=48,5,6 failures=48,5,6 witness0=(4,2,4;0,0;2) witness1=(4,2,0;0,0;2) witness2=(3,2,0;0,0;2)
+q=7 p=7 n=1 normalized=84,8,9 failures=84,8,3 witness0=(6,3,6;0,0;3) witness1=(4,3,0;0,0;3) witness2=(6,0,0;0,0;2)
+q=9 p=3 n=2 normalized=160,11,12 failures=160,11,0 witness0=(8,4,8;0,0;3) witness1=(6,4,0;5,0;3)
+q=11 p=11 n=1 normalized=220,14,15 failures=218,12,0 witness0=(10,2,10;0,0;3) witness1=(9,2,0;3,6;3)
+q=13 p=13 n=1 normalized=336,17,18 failures=325,7,0 witness0=(12,2,12;0,9;3) witness1=(12,0,0;0,0;2)
+q=17 p=17 n=1 normalized=576,23,24 failures=368,3,0 witness0=(16,3,16;2,0;3) witness1=(16,0,0;0,0;3)
+q=19 p=19 n=1 normalized=684,26,27 failures=240,0,0 witness0=(18,2,18;12,3;3)
+q=23 p=23 n=1 normalized=1012,32,33 failures=70,0,0 witness0=(21,1,1;20,14;3)
+q=25 p=5 n=2 normalized=1248,35,36 failures=22,2,0 witness0=(22,5,7;7,16;3) witness1=(23,0,0;0,0;3)
+q=27 p=3 n=3 normalized=1404,38,39 failures=0,0,0
+q=29 p=29 n=1 normalized=1680,41,42 failures=0,0,0
+q=31 p=31 n=1 normalized=1860,44,45 failures=0,0,0
+q=37 p=37 n=1 normalized=2736,53,54 failures=0,0,0
+q=41 p=41 n=1 normalized=3360,59,60 failures=0,0,0
+q=43 p=43 n=1 normalized=3612,62,63 failures=0,0,0
+q=47 p=47 n=1 normalized=4324,68,69 failures=0,0,0
+q=49 p=7 n=2 normalized=4800,71,72 failures=0,0,0
+q=53 p=53 n=1 normalized=5616,77,78 failures=0,0,0
+q=59 p=59 n=1 normalized=6844,86,87 failures=0,0,0
+q=61 p=61 n=1 normalized=7440,89,90 failures=0,0,0
+q=67 p=67 n=1 normalized=8844,98,99 failures=0,0,0
+q=71 p=71 n=1 normalized=9940,104,105 failures=0,0,0
+q=73 p=73 n=1 normalized=10656,107,108 failures=0,0,0
+q=79 p=79 n=1 normalized=12324,116,117 failures=0,0,0
+q=81 p=3 n=4 normalized=13120,119,120 failures=0,0,0
+q=83 p=83 n=1 normalized=13612,122,123 failures=0,0,0
+q=89 p=89 n=1 normalized=15840,131,132 failures=0,0,0
+q=97 p=97 n=1 normalized=18816,143,144 failures=0,0,0
+q=101 p=101 n=1 normalized=20400,149,150 failures=0,0,0
+q=103 p=103 n=1 normalized=21012,152,153 failures=0,0,0
+q=107 p=107 n=1 normalized=22684,158,159 failures=0,0,0
+q=109 p=109 n=1 normalized=23760,161,162 failures=0,0,0
+q=113 p=113 n=1 normalized=25536,167,168 failures=0,0,0
+q=121 p=11 n=2 normalized=29280,179,180 failures=0,0,0
+q=125 p=5 n=3 normalized=31248,185,186 failures=0,0,0
+q=127 p=127 n=1 normalized=32004,188,189 failures=0,0,0
+q=131 p=131 n=1 normalized=34060,194,195 failures=0,0,0
+q=137 p=137 n=1 normalized=37536,203,204 failures=0,0,0
+q=139 p=139 n=1 normalized=38364,206,207 failures=0,0,0
+q=149 p=149 n=1 normalized=44400,221,222 failures=0,0,0
+q=151 p=151 n=1 normalized=45300,224,225 failures=0,0,0
+q=157 p=157 n=1 normalized=49296,233,234 failures=0,0,0
+q=163 p=163 n=1 normalized=52812,242,243 failures=0,0,0
+q=167 p=167 n=1 normalized=55444,248,249 failures=0,0,0
+q=169 p=13 n=2 normalized=57120,251,252 failures=0,0,0
+q=173 p=173 n=1 normalized=59856,257,258 failures=0,0,0
+q=179 p=179 n=1 normalized=63724,266,267 failures=0,0,0
+q=181 p=181 n=1 normalized=65520,269,270 failures=0,0,0
+q=191 p=191 n=1 normalized=72580,284,285 failures=0,0,0
+q=193 p=193 n=1 normalized=74496,287,288 failures=0,0,0
+q=197 p=197 n=1 normalized=77616,293,294 failures=0,0,0
+q=199 p=199 n=1 normalized=78804,296,297 failures=0,0,0
+q=211 p=211 n=1 normalized=88620,314,315 failures=0,0,0
+q=223 p=223 n=1 normalized=99012,332,333 failures=0,0,0
+q=227 p=227 n=1 normalized=102604,338,339 failures=0,0,0
+q=229 p=229 n=1 normalized=104880,341,342 failures=0,0,0
+q=233 p=233 n=1 normalized=108576,347,348 failures=0,0,0
+q=239 p=239 n=1 normalized=113764,356,357 failures=0,0,0
+q=241 p=241 n=1 normalized=116160,359,360 failures=0,0,0
+TOTAL 1997676,9501,9561 FAIL 1547,50,12 LAST 25,25,7

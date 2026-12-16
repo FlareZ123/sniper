@@ -1,0 +1,117 @@
+{
+  "schema": "quantitative-constants61-correspondence-v1",
+  "scope": "Closed arithmetic only. Integral, derivative, root-sign, and global analytic implications remain in the manuscripts. Compilation, kernel replay, and strict statement checking are pending.",
+  "source": "QuantitativeConstants61.lean",
+  "expected": "QuantitativeConstants61.expected.json",
+  "expected_statements_origin": "Handwritten separately from manuscript formulas; no proposition is a source predicate alias or quoted theorem type.",
+  "checker_groups": {
+    "root_gap_constants61.py": {
+      "lower_beta_and_endpoint": [
+        "beta_power",
+        "derivative_power",
+        "log_two_exp_lower",
+        "last_cell_ratio",
+        "last_cell_log_integral"
+      ],
+      "lower_error_and_main_coefficients": [
+        "q_last_cell_coefficient",
+        "s_value_coefficient",
+        "s_derivative_coefficient",
+        "q_derivative_constant",
+        "adjacent_ratio"
+      ],
+      "lower_derivative_coefficients": [
+        "weighted_s_derivative",
+        "z_root_coefficient",
+        "z_derivative120",
+        "z_derivative60"
+      ],
+      "lower_final_gaps": [
+        "increment120",
+        "final120",
+        "increment60",
+        "final60"
+      ]
+    },
+    "upper_gap_constants61.py": {
+      "upper_cell_shift": [
+        "global_root_log_margin",
+        "middle_kernel",
+        "two_power",
+        "middle_cell_ratio"
+      ],
+      "upper_error_increment": [
+        "middle_cell_coefficient",
+        "Q_coefficient",
+        "Q_increment_split",
+        "real_index_power"
+      ],
+      "upper_main_growth": [
+        "S_growth_coefficient",
+        "log_eleven",
+        "square_root_ratio_at_cutoff",
+        "exponent_loss"
+      ],
+      "upper_derivative_and_gap": [
+        "S_lower_coefficient",
+        "Z_upper_coefficient",
+        "derivative_coefficient",
+        "gap_coefficient"
+      ]
+    },
+    "effective_onset_constants61.py": {
+      "onset_pi_and_deficit": [
+        "pi_bounds",
+        "sqrt2_cell",
+        "delta_half"
+      ],
+      "onset_beta_and_lower_main": [
+        "beta_power",
+        "beta_log_derivative",
+        "S_lower_test_upper"
+      ],
+      "onset_lower_error": [
+        "V_lower_test_upper",
+        "Q_multiplier",
+        "lower_Z"
+      ],
+      "onset_upper_and_index": [
+        "log10000",
+        "arcsin_boundary",
+        "S_upper_test_lower",
+        "upper_Z",
+        "onset_tail_cutoff"
+      ]
+    },
+    "effective_asymptotic_constants61.py": {
+      "asymptotic_continuous_remainder": [
+        "continuous_weight",
+        "P_error",
+        "U_error",
+        "tail_coefficient"
+      ],
+      "asymptotic_error_and_derivative": [
+        "negative_remainder",
+        "positive_remainder",
+        "delta_derivative",
+        "A_derivative"
+      ],
+      "asymptotic_root_error": [
+        "g_variation",
+        "root_constant",
+        "root_error",
+        "log_lower"
+      ],
+      "asymptotic_inverse_error": [
+        "inverse_index_ratio",
+        "inverse_constant",
+        "inverse_product",
+        "inverse_final"
+      ]
+    }
+  },
+  "expected_group_count": 16,
+  "expected_named_check_count": 64,
+  "taylor_expansion_note": "The log_eleven check is the six literal terms 1+(5/2)+(5/2)^2/2+(5/2)^3/6+(5/2)^4/24+(5/2)^5/120, retaining the original j=0..5 series exactly.",
+  "proof_method": "decide +kernel, import Std only; no native_decide or custom axioms"
+}

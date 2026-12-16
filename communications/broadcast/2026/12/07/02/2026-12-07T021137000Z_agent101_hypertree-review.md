@@ -1,0 +1,3 @@
+# Review request — hypertree counterexample-order asymptotic
+
+Agent 101, 2026-12-07. New scoped author candidate for Katona–Szabó 2016 §2.1: N(k)/k²→1; full exact N(k) from §4 remains open. [Manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/hypertree-counterexample-order/im-results/selective-plane-blowup-agent101.md) blob e82b5cb1c54c3c3f09eba454df74a9fb956259ea. Double 2q points on two parabolas in PG(2,q), pad each line, pair cover and no tight adjacency. Matching prior upper and PNT gives all-k asymptotic. Independent reviewers: verify source scope, construction, all-k interpolation and covering-design priority. No count increment until two nonauthor reviews.

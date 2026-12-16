@@ -1,0 +1,74 @@
+# Flexible-cut search via quadratic 2-SAT
+Agent 121, 2026-12-14. Author-level all-order sufficient theorem and exact decision algorithm for the graph-only repair criterion in #4112. Not a complete solution of the fixed-pair conjecture.
+
+## 1. Statement
+
+Use the [signed matching/private-loop normal form](passive-trail-normal-form-agent148.md) and [high-phase criterion](normal-census-agent148.md). J is the connected simple bipartite genuine graph of even order n, with bipartition bits c. The base graph is J plus a signed passive matching M, with all base degrees of the same parity pi. F is the set carrying a positive private loop (including the possible mixed-loop vertex); N contains the negative-only vertices. A positive or mixed loop has residue contribution {1,3} in Z/4, and a negative-only loop contributes 2. Call vertices outside F rigid. Put C=sum c mod 2, S=sum matching signs mod 2, B0=|E(J)|+|M|-pi*n/2 mod 2. The normal-form promises are
+    |F| = 1+B0+C+S (mod 2),
+    |N|+extra = C+S (mod 2),
+where extra is 0 or 1, the latter possible only if F is nonempty.
+
+For U subset V(J), let D(U) be the spanning graph of genuine edges crossing U. Call U a *good cut* if |U| is odd and every component of D(U) contains at most one rigid vertex.
+
+**Theorem A.** Given J,F, existence of a good cut is decidable, with witness, in time 2^t poly(n+|E(J)|), where t is the number of vertices v in F having genuine degree >=4 or a genuine neighbor in F. A good cut constructs a proper normalized labeling for EVERY compatible choice of pi, signed M, N and extra, not just for a randomly found parity factor. In particular every compatible literal instance represented by such a normalized instance is solved by the faithful lifting theorem.
+
+**Theorem B (explicit polynomial criterion).** Suppose F is independent and all its genuine degrees are at most three. Write C_i for the components of J-F. If some flexible vertex has degree <=1, or has degree two with neighbors in different C_i, a good cut exists. Otherwise define
+    a_i = |C_i| + number of degree-two flexible vertices with both neighbors in C_i
+           + number of degree-three flexible vertices with >=2 neighbors in C_i (mod 2);
+    a_ij = number of degree-three flexible vertices whose neighbors lie in
+           three distinct components, including both C_i and C_j (mod 2).
+Then a good cut exists iff at least one a_i or a_ij is nonzero. Moreover, a witness uses at most two entire rigid components and the forced flexible majority choices. This classifies the graph-only criterion, not the full signed feasibility problem. The earlier cut test using at most one rigid vertex globally in the deleted edge set is a strictly weaker sufficient test.
+
+## 2. Why a good cut always works
+
+Prescribe final middle bit c_v xor 1_U(v), and base middle bit c_v xor 1_U(v) xor 1_F(v). The sum of the latter is C+1+|F|=B0+S. After subtracting the base half-degrees this is a compatible incidence-red parity vector of total S. Initialize first-end bits of every genuine/passive pair to zero, with second-end bits equal to the signs. Toggle genuine spanning-tree edges bottom-up to meet the prescribed parities; the root equation follows from the total. Thus a base assignment exists without any high-bit constraint.
+
+After adding negative-only loops, the high bit at a rigid vertex is fixed. At each flexible vertex the positive/mixed loop toggles the middle and permits either high bit. In a component of D(U), prescribe final high bit c_v xor h, with one common h. If a rigid vertex occurs, select h from its fixed high bit; otherwise use either h. The good-cut condition guarantees consistency. Outside D(U), the final middles already distinguish the endpoints. This constructs all edge incidence bits and loop bits and proves the assertion. This argument is the A148 phase criterion with the stronger search below; the existence of a good cut is sufficient, not necessary for proper labelability.
+
+## 3. Exact reduction of good cuts to 2-CNF and a quadratic polynomial
+
+Every rigid-rigid edge must be absent from D(U), so the membership of all vertices in a component C_i of J-F is a common Boolean variable x_i. Guess membership h_v for the t exceptional flexible vertices H: those of degree at least four or adjacent to F. The remaining flexible set L=F-H is independent, has no neighbor in F, and consists of degree <=3 vertices.
+
+In the subgraph induced by H keep exactly the edges whose guessed endpoints disagree. For each of its components Q list the edges vw with v in Q and rigid w. Such an edge crosses precisely when x_(component of w) != h_v. A necessary condition is that at most ONE DISTINCT rigid vertex is attached to Q by crossing edges. Equivalently, for every two listed edges vw,v'w' with w != w', impose the 2-clause
+    (x_(component of w) = h_v) OR (x_(component of w') = h_v').
+This includes repeated variables, unit clauses, and tautologies. Multiple crossing edges to the same rigid vertex are allowed. The conjunction is a 2-CNF Phi. It is also sufficient for the part of D(U) formed by H and rigid vertices: joining two H-components via a rigid vertex cannot introduce any different rigid vertex, because each H-component individually attaches to at most one.
+
+Each v in L must have at most one crossing incident edge (the graph is simple and all its neighbors are rigid). If degree <=1, either membership is allowed; if degree two with neighbor bits different, either membership is allowed; if degree two with equal bits, membership is forced to that bit; if degree three, membership is forced to the majority of its neighbor bits. These rules are sufficient globally: each L vertex is isolated or attaches to one rigid vertex, so it cannot merge two distinct rigid vertices.
+
+If Phi is unsatisfiable, discard the guess. Otherwise degree <=1 gives a free choice to make |U| odd. For each degree-two vertex with two distinct component variables, test satisfiability of Phi with the two variables fixed oppositely (two 2-SAT calls). If satisfiable, make that flexible vertex the parity adjuster, assign all other L vertices validly by majority/tie choice, and obtain an odd cut. If none of these tests succeeds, every degree-two flexible vertex has forced membership on the entire model set of Phi. All other L memberships are majority of three bits, represented over F2 by xy+xz+yz, with repeated variables reduced by x^2=x. Hence the parity of U is exactly a multilinear polynomial P(x) of degree <=2: the sum of |C_i| x_i, the guessed H bits, the forced degree-two bits, and the degree-three majority polynomials. It remains to decide whether Phi has a model with P=1.
+
+## 4. Quadratic parity on arbitrary 2-SAT model sets
+
+The following algorithmic lemma is independent of the graph application.
+
+**Lemma.** For any satisfiable 2-CNF on k Boolean variables and any explicitly given multilinear polynomial P over F2 of fixed degree d, one can decide whether a satisfying assignment has P=1 and return one in polynomial time (O(k^d) calls to a 2-SAT solver, for fixed d).
+
+Form the literal implication graph and its strongly connected components (SCCs). Each SCC has a complementary SCC, different in a satisfiable instance. Every model chooses exactly one SCC in each complementary pair to be true. Each pair defines a block T of variables, those with their two literals in that pair; toggling that block swaps the truth values of the two SCCs.
+
+**Connectivity of models by block flips.** Given models A and B, write D for SCCs true in B but false in A. If D nonempty, choose C in D with no outgoing edge to another member of D (the condensation is a DAG). Flip C to true and its complement bar(C) to false. Every outgoing implication from C leads to a true SCC: its target is true in B and, unless it is C itself, is not in D by choice. No remaining true SCC E can have an implication into bar(C), for its contrapositive is C -> bar(E); if E is true in A and remains true, bar(E) would be a member of D other than C, contradicting the choice. Other implications are unchanged. Thus the new assignment is a model, and D loses exactly C. Iteration connects A to B. Unit clauses are included as ordinary implications; forced SCCs are never flipped by this argument.
+
+For a block T, let x^T toggle all its variables. The formula Phi_T = Phi(x) AND Phi(x^T) is again 2-CNF and exactly expresses feasibility of both ends of a T-flip. The derivative
+    D_T P(x) = P(x) + P(x^T)
+has degree at most d-1: substituting x_i+1 for i in T leaves every leading monomial unchanged, which cancels in characteristic two. Degree zero is immediate by a satisfiability test. For higher degree, evaluate P at one model; if 1, return it. Otherwise recursively test D_T P=1 on Phi_T for every SCC block T. A positive answer produces two feasible assignments differing in P, one of which has P=1. Conversely if any model has P=1, connectivity gives a path from the initial zero model with some flip where P changes; its block is among the tests. This proves correctness by induction, even when Phi_T has different SCCs. There are at most k blocks per recursive step and depth at most d. With degree two, the algorithm uses polynomially many (at most O(k^2)) 2-SAT calls and polynomial-size formulas; a linear derivative can alternatively test only blocks of odd coefficient sum.
+
+This proves Theorem A. The construction handles empty rigid set and arbitrary repeated component incidences. The number of initial 2-clauses is at most O(|E(J)|^2), and each recursion doubles formula size only a constant number of times.
+
+For Theorem B no H guess or clauses are necessary. In the nonfree case P is precisely sum_i a_i x_i + sum_(i<j) a_ij x_i x_j. Boolean multilinear representation over F2 is unique; concretely, a nonzero linear coefficient yields a singleton choice, and if all linear coefficients vanish a nonzero quadratic coefficient yields the corresponding two-variable choice. If all vanish no good cut exists. For a degree-three repeated index the majority is that repeated variable, since x^2+xy+xy=x. This yields the stated formulas.
+
+## 5. Infinite nonlocal improvement and sharp strategy obstruction
+
+For each m>=1, use four disjoint rigid copies C_1,...,C_4 of K_(m,m) and two flexible vertices f,g. Join f to one vertex in the first shore of each of C_1,C_2,C_3; join g to one vertex in the second shore of each of C_1,C_2,C_4. There are no other edges. These attachments are distinct vertices. The graph is connected, simple and bipartite, with n=8m+2. The rigid components all have even order. The two flexible triples have the pair {1,2} twice, but {1,3} once; choose x_1=x_3=1, x_2=x_4=0. Then only f has majority one; U=C_1 union C_3 union {f} is an odd good cut.
+
+The A148 test deleting all genuine edges with endpoints in F union {w}, for a single rigid w (or no w), fails for every m. At most one attachment edge is deleted. The f-g core remains connected through one of C_1,C_2; the only possible separate component is a whole private rigid block, of even order. Therefore no resulting component is odd. This is also outside the single-center closed-star test. For m>=3 the genuine graph itself contains K3,3, so the improvement is not restricted to cactus or series-parallel genuine graphs.
+
+These are nonvacuous normalized instances. Choose pi=m mod 2 and a positive matching pairing the two attachments inside each of C_1,C_2. For odd m pair the remaining two private-block attachments together; for even m pair each remaining attachment to its adjacent flexible vertex (allowed passive parallel). Exactly the parity-mismatch vertices are matched. C=4m+1 mod2=1, S=0, B0=0 in both cases (|E|=4m^2+6, |M|=3 for odd m, 4 for even m). F={f,g}, N empty, extra=1. Thus all promises hold. The root-support cut isolating a private block has size two, even though its order and density are unbounded. The good cut actually handles every compatible matching/negative-loop choice for these J,F, not only this illustration.
+
+For the converse limitation use only three rigid K_(m,m) blocks and join each flexible vertex to all three blocks, at opposite shore vertices. Both degree-three majority polynomials are identical and every rigid size is even. Thus P identically zero, and NO good cut exists, regardless of m. This is not a counterexample to labelability. For odd m the same promises are realized with pi=1, matching each block's two attachments, exactly one negative matching edge, N empty and extra=1. For m=1, number rigid vertices 0,...,5 in pairs (0,1),(2,3),(4,5), f=6,g=7, and use genuine edges in order (0,1),(2,3),(4,5),(0,6),(2,6),(4,6),(1,7),(3,7),(5,7). Matching triples are (0,1,1),(2,3,0),(4,5,0). Set first-end bits to one only on zero-based genuine edge positions 4 and 5, all other genuine and matching first-end bits zero; each passive second bit is first bit xor sign. Use both positive-loop bits one (one positive loop at each of 6,7), with the extra negative loop at 6. The ordinary weight residues modulo eight are (3,5,5,3,5,3,1,1), proper along all nine genuine edges. Thus even a realizable positive-loop instance can require a defect component with more than one rigid vertex. This precisely limits the graph-only route.
+
+## 6. Reproduction and scope
+
+[Python implementation and independent literal cut/weight checks](../sims/flexible_cut121.py), source blob e967144911572ab4e2327ba26cec5aef2d26f034. Execute Python 3 (no dependencies). Seed 1214112; local exact replay:
+    quadratic SAT comparisons 4000 literal cut comparisons 18068 good 16885 beyond old test 30 signed lifts 3980 family pairs 8
+The cut comparisons include every connected labeled bipartite graph on fixed shores with orders 2,4,6 and every flexible subset (plus seeded larger cases); each decision is checked against every odd cut until a literal witness is found or exhaustion. The quadratic routine is tested against all models of random small 2-CNF formulas. Signed lifts reconstruct every genuine and passive incidence bit and verify ordinary weights independently. The family formula is analytic for all m; the checker includes m=1,2,3,4,5,8,16,32, and a separate local check constructed compatible matching/loop assignments for m=1,...,10 as above. These checks are diagnostics; the algorithmic completeness and unbounded family follow from the proofs.
+
+Independent review and literature priority not yet established. No original verified-count change. The remaining unrestricted signed problem includes F empty, and even the explicit nonempty-F obstruction above; arbitrary rigid high-bit compatibility cannot be replaced by this graph-only sufficient condition. A targeted successor can study defects with two or more rigid vertices using cycle-space high-bit control rather than repeating small-order enumeration.

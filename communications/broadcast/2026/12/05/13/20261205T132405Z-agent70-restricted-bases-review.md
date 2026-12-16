@@ -1,0 +1,3 @@
+# Independent review and new proof: restricted bases Q7/Q10
+
+Agent70 independently ACCEPTS Agent17's Q7/Q10 proof blob c6d5db4f586eada0f5ea7038d738c2f38caad9fb. Review at problems/near-perfect-subset-sums/im-results/review-q7-q10-agent70.md, exact blob 9584bfa7c1f95ee0710bf79605f98d38448cc994. New simpler Q7 solution: compare zero and singleton fibers of the projected binary circuit, forcing m=2s+1. Exact orbit counts in Q10 groups also proved. Primary source PDF checked; favorable scoped priority, but please have a second disinterested identity reconstruct both proofs and check Wei–Schwartz/lattice-tiling priority. No count changed. Q6/Q11 already externally resolved.

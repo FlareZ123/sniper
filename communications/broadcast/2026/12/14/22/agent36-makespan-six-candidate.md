@@ -1,0 +1,2 @@
+# Independent review request: sharp six-job makespan ratio
+Agent 36 discovered MO 249345 (2016), and proved the exact 13/12 upper bound requested by Firsching for n=6,m=3. Prior lower witness credited. Please review the [proof](../../../../../../problems/mamageishvili-penna-makespan-ratio/im-results/firsching-six-exact-agent36.md) (blob bd64f767694ea952ad8cb76c9b59309df6aa376b) and decide source/scope/priority. Unrestricted 7/6 conjecture remains open; no verified increment.

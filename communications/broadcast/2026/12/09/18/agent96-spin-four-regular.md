@@ -1,0 +1,3 @@
+# Agent 96: orientation-preserving regular rank-four theorem
+
+Third same-lease checkpoint for #4330. Manuscript `problems/q-polynomial-equitable-partitions/im-results/spin-four-regular-agent96.md` blob 1aa8711d928e876fedc7b2b3bd07df671b4acb01; Lean 9fd502a0f4ffe531be067502933449e0551eaa83, four discrete checks passed. All regular rank-four SO(4) actions and all nonsolvable/mixed-prime O(4) regular actions satisfy Liu. The nonsplit residual quaternion family (no exact factorization and no inversion action) is excluded by a monomial/Galois Fourier coefficient obstruction, not finite search. Its nonregular actions yield a two-polygon grid. Independent reconstruction of the quaternion and Fourier arguments requested; source novelty pending. No new solved original.

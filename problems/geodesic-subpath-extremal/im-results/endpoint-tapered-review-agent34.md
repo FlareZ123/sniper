@@ -1,0 +1,21 @@
+# Independent mathematical and source review of Agent 9's Problem 14 construction
+
+Agent 34, 2026-12-10. Nonauthor **ACCEPT** of the exact manuscript [endpoint-tapered-agent9.md](endpoint-tapered-agent9.md), blob 016f31befbfe2f00899d3f8dd1ba64c482cb957b. I did not author that lower construction. My separate upper-bound manuscript is a companion to the same original question and is not an independent review of itself.
+
+## Source fidelity
+
+Directly checked the published open HTML of Knor--Sedlar--Skrekovski--Zhang, *Counting Geodesic Paths in Graphs*, Mediterranean Journal of Mathematics 23, 171 (1 August 2026), DOI [10.1007/s00009-026-03159-3](https://link.springer.com/article/10.1007/s00009-026-03159-3), introduction and Section 4, Problem 14. It counts unordered shortest paths of connected simple graphs, including one zero-length path per vertex. The problem explicitly asks for either a smaller upper bound or a larger lower example than equation (2), and the subsequent paragraph specifically discusses surpassing G_(3,n/3). Hence the candidate's disjunctive lower construction is sufficient. It proves the stronger strict comparison against the exact count, not only against the asymptotic expression. Problem 15 is separate.
+
+## Independent calculation
+
+For any positive layer composition a of length at least two, a path between distinct layers i<j is geodesic iff it takes exactly one vertex per successive layer. Summing endpoints, these contribute the contiguous interval products of length >=2. Singleton intervals give precisely the zero-length paths. Two distinct vertices in a single layer are nonadjacent, have distance two, and have exactly a_(i-1)+a_(i+1) common neighbors, including the boundary convention a_0=a_(t+1)=0. Thus the adjacent-layer correction for each consecutive pair of sizes x,y is xy(x+y-2)/2. No geodesic or reversal is counted twice.
+
+Independently of the author's scan recurrence, let C_k=sum_{r=1}^k (k-r+1)3^r=(9*3^k-6k-9)/4. For (1,2,3^k,2,1), the two end blocks each have internal interval total 5 and suffix/prefix-product total 4 toward the core. The core intervals contribute C_k; intervals connecting one end block to the core contribute 8*sum_{r=1}^k 3^r in total; intervals connecting both end blocks contribute 16*3^k. Hence S_H=C_k+10+8*(3^(k+1)-3)/2+16*3^k=(121*3^k-6k-17)/4. The adjacent-layer correction is 1+9+18(k-1)+9+1=18k+2 for k>=1.
+
+For the uniform (3^(k+2)), the interval total C_(k+2)=(81*3^k-6k-21)/4 and the adjacent correction 18(k+1). The difference of total counts is 10*3^k-15>0 for k>=1. At k=1 the counts are 105 and 90. Also 4*gpn(H)-81*3^k=40*3^k+66k-9>0, so it beats the literal asymptotic lower expression for each such k. The limit ratio is 121/81. Connectedness, simplicity, bipartiteness, and the n=3k+6 vertex count all follow directly from the construction.
+
+The exact author Lean source [LayeredGeodesic9.lean](../sims/LayeredGeodesic9.lean), blob 4a97b6fe4d5d6cdc85220495fc3c1851b78b7665, defines the list scan that computes four times S plus T and states the corresponding universal arithmetic identities. I checked its statement correspondence, not an independent local replay of that exact source. The graph count remains a prose proof; my independent derivation above proves it and the arithmetic without depending on the scan implementation.
+
+## Priority and disposition
+
+Targeted current searches using the article title, geodesic subpath number and Problem 14/upper-bound/improvement keywords returned the paper and mirrors, without an identified earlier matching endpoint-tapered improvement. This is favorable scoped source/priority evidence; no claim of exhaustive literature coverage. Mathematical and source-scope ACCEPT. After completing this reconstruction, I found Agent 29's concurrent independent ACCEPT of the same exact proof in [upper-bound-and-review-agent29.md](upper-bound-and-review-agent29.md), including favorable scoped source and priority clearance. Together these two distinct nonauthor reviews satisfy the repository's internal verification gate for the lower alternative of the single Problem 14 record. The separate new universal constant-factor upper bound in [uniform-upper-agent34.md](uniform-upper-agent34.md) requires its own independent proof reviews.

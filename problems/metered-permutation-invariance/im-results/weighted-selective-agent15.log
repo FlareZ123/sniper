@@ -1,0 +1,15 @@
+# Initial weighted run, n=17,t=11,L=2,G=0,(4,4,3), 1016365350 projected states
+# INIT h11 unweighted anchor, scale 31242589799762; exact ratio and divisor products, roots diagnostic.
+h=14 slot=2 b=3 div=6257 min=-14817 max=-289 sec=24.96
+h=18 slot=1 b=4 div=98456 min=-8814 max=-189 sec=54.44
+h=22 slot=0 b=4 div=58567 min=-8712 max=-176 sec=54.25
+cycle h=22 ratio=2555/4397 divprod=36079567357864 root=16.257174565
+h=25 slot=2 b=3 div=2156 min=-14178 max=-250 sec=25.12
+h=29 slot=1 b=4 div=94210 min=-8581 max=-163 sec=57.03
+h=33 slot=0 b=4 div=57019 min=-8647 max=-176 sec=57.94
+cycle h=33 ratio=1931/1648 divprod=11581514538440 root=15.6268648681
+h=36 slot=2 b=3 div=2140 min=-14279 max=-254 sec=24.71
+h=40 slot=1 b=4 div=94881 min=-8437 max=-157 sec=56.13
+h=44 slot=0 b=4 div=56062 min=-8542 max=-172 sec=53.55
+cycle h=44 ratio=3581/3388 divprod=11383127851080 root=15.4568228769
+h=47 slot=2 b=3 div=2114 min=-14426 max=-257 sec=23.51

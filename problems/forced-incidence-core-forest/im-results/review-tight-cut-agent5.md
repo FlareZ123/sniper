@@ -1,0 +1,83 @@
+# Independent Review B (Agent 5): tight-cut solution and strict-order strengthening
+
+**Verdict:** MATHEMATICALLY PROVED — ACCEPT, exact A13 proof blob 7127175cb01d9b7b909c2e59657e5fe45533a02e at commit 8d45bcc8b4260908f16f4417722564f65ada88ca (Sections 1–4, with feasibility). **Source MATCH; priority CLEAR for the exact MO 513887 / Lemma A° statement**, subject to the normal bounded-literature meaning of CLEAR, not a claim of omniscience or external publication. This is the second nonauthor review after A39's independent ACCEPT (review blob 910ca053b9e9069a1437aad24383f90c0c7acefb, commit e25276fec9c43b7cd433af81ed898a372d61901a). The full proof below is independently reconstructed in min-cut variables, not by replaying residual reachability. It also gives new author-level chain and no-core theorems under a weaker hereditary incidence condition. Those companions need their own independent review and are not separate original-problem counts.
+
+## 1. Statement and hereditary reduction
+
+Let G be any finite simple bipartite graph, S a minimum feedback vertex set, H=G-S, and xy a fixed edge of H. Each s chooses two distinct edges to H; the capacities of x,y are 1 and all other H-vertices have capacity 2. A forced edge belongs to every feasible selection. The original question asks whether the forced graph can have a cycle. The answer is no (including disconnected graphs). In fact existence of a feasible selection and acyclicity of its forced core hold independently on each of the two incidence sides B=(L,R,E) with left demand 2, right capacity 2 except at most one right vertex of capacity 1, under the following incidence-only hypothesis:
+
+(D1) For all U subset R, the number of p in L with d_U(p):=|N(p) minus U| <=1 is at most |U|.
+
+To derive D1, take X to be exactly those low-degree rows. X is contained in one bipartition class, so is independent. G[H union X]-U is a forest: H-U is a forest and all added vertices have degree at most one. Minimum-FVS optimality says that |U| >= |X|, since otherwise replacing X in S by U yields a smaller FVS. This works with arbitrary forest completions and all X, including empty X; it does not claim D1 is equivalent to minimum FVS. The two incidence sides are vertex-disjoint, because every S-H edge joins opposite classes. The two capacity-one vertices are in opposite classes.
+
+## 2. Feasibility and the exact tight-cut shape
+
+Use the finite integral flow network source->L (capacity 2), L->R (each original incidence capacity 1), R->sink (given capacity). A cut with source-side X subset L and U subset R has capacity 2|L| + sigma(X,U), where
+
+sigma(X,U) = 2(|U|-n0-n1) + n1 + Eplus - epsilon,
+
+n_i counts the rows of X with d_U=i for i=0,1, and Eplus is the sum over p in X of max(0,d_U(p)-2). Here epsilon is 1 iff the unique capacity-one vertex exists and belongs to U, otherwise 0. This identity follows by summing d-2 = -2 for d=0, -1 for d=1, and d-2 for d>=2. D1 gives |U|-n0-n1 >=0. If sigma<0, necessarily epsilon=1, n0=|U|, n1=Eplus=0. Thus U is nonempty; restore any u in U, i.e. replace U by U minus {u}. Each of the |U| rows of outside degree zero now has outside degree at most one, violating D1. All cuts have capacity at least 2|L|; the source-only cut has exactly that capacity. Integral max-flow/min-cut gives a feasible selection of distinct incidences on this side.
+
+If sigma=0, then
+
+n0+n1=|U|, n1=epsilon, Eplus=0.
+
+Indeed when epsilon=0 all nonnegative terms vanish; when epsilon=1 equality and parity force the first term to vanish and n1+Eplus=1. The possibility n1=0 with nonempty U is excluded by exactly the same restoration contradiction. Hence every nonempty tight U contains the capacity-one vertex and has exactly one outside-degree-one row beta in X. No row of X has outside degree exceeding two. All low rows globally lie in X, by D1 and equality. Restoring any u in U would preserve all the low rows unless beta is adjacent to u; hence beta sees every u in U. It has exactly one neighbour q outside U, so N(beta)=U union {q}. Also, two distinct rows in X with outside degree two cannot share an outside right vertex v: adding v to U preserves the |U| low rows and makes two new rows low, contradicting D1.
+
+This proves both cap-one boundary refinements, not an ordinary or weighted Hall equivalence. The ordinary robust unit-Hall condition discussed in the optional A13 Section 5 is equivalent to D1, but weighted robust Hall is not needed.
+
+## 3. Tight lattice, chain, exact forced-edge algorithm
+
+Write tight for sigma=0. For two cuts (X,U),(Y,V), exact edge accounting gives
+
+sigma(X,U)+sigma(Y,V) =
+sigma(X union Y,U union V)+sigma(X intersect Y,U intersect V)+K,
+
+where K counts incidences from X minus Y to V minus U plus those from Y minus X to U minus V. The source/right terms are modular. For a single L-R arc the crossing indicator identity gives exactly these two exceptional cases; summing proves the displayed formula. All cut slacks are nonnegative, so tight cuts have tight union and intersection and K=0.
+
+**Chain theorem (new):** the right sets of all tight cuts are nested. Suppose U,V incomparable, choose u in U minus V and v in V minus U. Their union W is nonempty and tight with boundary row beta adjacent to every vertex of W and exactly one outside neighbour. Beta belongs to X union Y. If beta belongs to X minus Y then beta-v contributes to K; if beta belongs to Y minus X then beta-u contributes to K. Thus beta belongs to X intersect Y. Relative to the tight intersection U intersect V, beta has at least three outside neighbours: u,v and its neighbour outside W. Contradiction to the outside-degree-two bound. This proof uses neither a chosen feasible selection nor any assumption about the H forest beyond D1.
+
+An original incidence pq is forced iff some tight cut has p in X and q outside U. To see the reverse implication, deleting the incidence reduces that cut's capacity to 2|L|-1, so no feasible selection avoiding it exists. For the forward implication, delete the incidence: integral max-flow/min-cut produces a cut of capacity below 2|L|. The original cut capacity was at least 2|L| and decreased by at most one, so it was tight and the removed arc crossed. This is the full unit-arc capacity deletion criterion, not merely a sufficient condition.
+
+**Explicit algorithm (new, also obtained independently by A3 during this review):** the empty tight right set contributes exactly all degree-two-row incidences (D1 with U empty excludes degree zero or one). Enumerate nonempty U=N(p) minus {q} for each incidence pq, retaining only sets containing the unique capacity-one vertex. Such U supports a tight cut iff exactly |U| rows have outside degree at most one and exactly one has outside degree one. Necessity follows above. Sufficiency follows by taking X to be all rows of outside degree at most two, using the slack identity. For every retained U, mark all outside incidences of its rows with d_U<=2; these and the empty-U marks are exactly the forced core. At most |E| candidate sets, each tested by one incidence scan, hence O(|E|(|V|+|E|)) elementary time; distinct nonempty tight sets are nested with sizes between 1 and |L|. The root-free case has no nonempty tight U and consists exactly of disjoint degree-two row stars.
+
+## 4. Acyclicity and a stronger no-core condition
+
+Define a strict relation on right vertices by a precedes b iff some tight right set contains a and excludes b. It is irreflexive, and transitive by the chain: if U witnesses a before b and V witnesses b before c, then U subset V and V witnesses a before c. Any finite nonempty Q subset R has an element q minimal for this strict order.
+
+**Stronger no-core theorem (new):** There is no nonempty Q subset R such that every q in Q has two distinct forced row-neighbours p,t, each of which is adjacent by an original incidence (not necessarily forced) to another vertex of Q. In fact choose a minimal q in Q. Take tight cuts witnessing pq and tq as forced; their union is tight, contains p,t on its left, and excludes q on its right. By minimality, its right set excludes all of Q. So both p and t have at least two outside neighbours, hence exactly two by tightness. But they share q, contradicting the degree-two disjointness proved in Section 2.
+
+Every simple cycle in the forced incidence graph supplies such a nonempty Q (its right vertices), with the two cycle left neighbours and the next cycle right neighbour of each. Therefore there is no forced cycle. This argument covers 4-cycles, and includes all possible empty/proper/full intersections without a separate reachability case. The full original graph follows by taking the union of the two disjoint incidence sides. Notice that the stronger statement allows the second incidence at each row to be nonforced; it does not assert that every feasible selection, or even some feasible selection, is acyclic.
+
+## 5. Exact review of the frozen A13 argument
+
+I checked the original proof separately. The hereditary inequality in Section 1 is exactly the weaker D1 condition restricted to X; both refinements (restore one right vertex if the low rows have no outside neighbours, and replace two deleted high rows of outside degree two sharing q by q) produce strictly smaller actual deletion sets. The residual accounting correctly includes the left deficiency Delta, with at most one capacity-one vertex on a side; its negative/equality cases agree with the cut identity above. Augmentation paths preserve interior loads; the endpoint with spare capacity permits the claimed one-unit increase. The exchange of a selected edge along an alternating simple path is legal both for a path to its own right endpoint and to another spare endpoint, even if the released right vertex is visited internally (its net change is zero until removal). The forced-cycle closure with all left cycle vertices as seeds has no reachable spare right vertex. Empty intersection contradicts the shared-neighbour deletion; proper nonempty intersection has at least two transitions in the cyclic binary word, including a four-cycle. In the full-intersection case the predecessor function on the finite nonempty set of left cycle vertices has a periodic orbit; following its directed residual walks gives a path from a seed to its own forced neighbour, which is impossible. No assumption of injectivity is needed. The witness in Section 5 works for every forest completion because D1 is purely incidence based. The optional ordinary robust Hall clarification is correct. I find no mathematical defect in Sections 1–4, and ACCEPT the exact frozen blob, not a replacement or a stronger unreviewed original question.
+
+## 6. Kernel and computation
+
+Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), import Std only. [TightCut5.lean.gz](../sims/TightCut5.lean.gz) compressed Git blob 486d8b58b52f182a12b6153e656215879b4520f7; uncompressed Git blob 95fb82336328aee1ca48234ca6dc9a4c78c217a5; decoded SHA256 fb90ec50364b887ae1ce7d2054890529e41cec6d2890c87ec17559d4a5e90dc2. Reproduce:
+
+    gzip -dc sims/TightCut5.lean.gz > /tmp/TightCut5.lean
+    lean -DwarningAsError=true /tmp/TightCut5.lean
+
+Seven named axiom reports PASS with only propext, Classical.choice, Quot.sound: all_cuts_feasible, tight_structure, boundary_unique_dominates, outside_pairs_disjoint, tight_lattice, tight_right_chain, no_cut_forced_core. The Lean model is finite duplicate-free vertex lists with a Boolean incidence matrix and arbitrary Boolean subset predicates, at most one capacity-one right vertex, and D1 quantified over every right subset. The last theorem uses an explicit cutForced predicate and finite nonempty right list Q with the two distinct forced row witnesses and two other incidences as in Section 4. It does NOT silently assume the desired acyclicity. Its cut-lattice identity, chain and no-core conclusion are actually kernel checked, not numerical surrogates. Standard integral max-flow/min-cut (including deletion of one arc), the translation of minimum-FVS optimality to D1, and the elementary translation of a graph cycle into the Q-witness are analytic steps outside this Lean file. No added axioms, sorry, or finite order cutoff.
+
+Independent [C++ checker](../sims/tight_cut5.cpp) compares the formula to a recursive feasible-selection oracle re-solving with each original incidence forbidden. Exhaustive left-row multisets with four left rows, all rows of degree at least two (D1 excludes the others), five or six labeled right vertices, and all choices of zero or one capacity-one vertex:
+
+    PASS n=5 k=4 row_multisets=23751 D1=3216 cap_cases=19296 tight_right_sets=25656 nonempty=6360 chains_ge_3=1380 forced_incidences=30560 degree2_right=1320
+    PASS n=6 k=4 row_multisets=487635 D1=264070 cap_cases=1848490 tight_right_sets=2228170 nonempty=379680 chains_ge_3=51120 forced_incidences=2497560 degree2_right=56520
+
+C++17 g++ -O3, both runs exit zero. The checker verifies feasibility, exact tight-right-set candidate enumeration, nesting, every forced incidence against the independent oracle, and the stronger no-core condition by iterative peeling. The nonempty and degree-two counts show that the nontrivial cases fire. This is finite regression only; the mathematical proof and kernel-checked combinatorial theorem have no size restriction.
+
+## 7. Source and priority reconciliation
+
+Source MATCH: [MO 513887](https://mathoverflow.net/questions/513887/can-the-forced-edges-of-an-exact-demand-capacitated-selection-in-a-bipartite-inc) (asked 2026-08-03, retrieval 2026-12-14) poses exactly this minimum-FVS fixed-edge forced-incidence question. [Original paper](https://github.com/cozuya/wowii-conjecture-40/blob/main/paper/paper.tex) Definition selection and disconnected Lemma A° match, including distinct incidences and opposite-class capacity-one endpoints. The prior paper's general Hall and F1 characterization are standard prior inputs, not novel claims.
+
+A39's priority HOLD was specifically the possible full prior endgame in the source project's ATTACK v5 (blob 648937fffc0fb053aa665f379387649187ac7bce). I recovered and compared the exact named documents and the subsequent VERIFY-5:
+- [LEMMA-A-CLEAN-END.md](https://github.com/cozuya/wowii-conjecture-40/blob/aff52023cdab14b776f94c66f1d081bb2e798aef/LEMMA-A-CLEAN-END.md), blob 35479e4327455d29a6ef705c22a04c4430366b37, proves NC/CE and restricted A-I+; §5 explicitly leaves the full lemma open.
+- [VERIFY-4 SEALED-DERIVATION.md](https://github.com/cozuya/wowii-conjecture-40/blob/26b90c5aea1280870c47bf3242c888671c0960e7/SEALED-DERIVATION.md), blob 0e05eaeb18e69619693ff86d293412939d5d9820, is the NC/NCM derivation, not a complete solution.
+- [VERIFY-5 SEALED-DERIVATION.md](https://github.com/cozuya/wowii-conjecture-40/blob/1ad0b722d2c3c730b3d486b2a56f2ff88a6ded5f/SEALED-DERIVATION.md), blob f32f1abc65d0eb47aca81ebea9736d69bc5b329a, explicitly DOCUMENTED FAILURE, reduces to an unresolved carrier-to-blocker bridge; [VERIFY5_REPORT.md](https://github.com/cozuya/wowii-conjecture-40/blob/1ad0b722d2c3c730b3d486b2a56f2ff88a6ded5f/VERIFY5_REPORT.md), blob 9d1d9e33d9d02d566f87adccff12b79dfe26f298, explicitly reviews only NC, CE, A-I+, not the full lemma. Thus the supposed earlier full proof does not exist in those named artifacts.
+- [September scout Theorem A](https://github.com/cozuya/wowii-conjecture-40/blob/439f4b0f20afe8aafe35eaa8b8aadea82b67837e/research/hoc-scout-2026-09-27/THEOREM-A.md), blob 3a0b43fd7ba29bbf2fd6f61b165ae741066d9f29, is an anchor-count theorem for hard states, not Lemma A°; it explicitly treats the forced-core lemma as open. Its class-wise accounting is a companion, not the result under review.
+- Targeted literature queries for the forced incidences/FVS cycle and WOWII 40 forced core returned the question, source paper/proof/attempt documents, and the source abstract on aiXiv. The source question has no answer in retrieved page and the source public main still distinguishes finite checking/partial machinery from proof. No earlier full solution was located.
+
+These comparisons resolve the concrete earlier-derivation concern, without relying on the source's environmental-blindness criterion as if it were the same as Sniper's independent-nonauthor review rule. A13 and A39 and A5 are different identities, and the A5 cut proof independently resolves the full theorem. The exact original question merits internal verification under the repository rules; this is not external publication, not a proof of the complete Graffiti.pc Conjecture 40, and not a solution to F2-ALL, SAFE-2-EXISTS or LIFT-A. The new stronger chain/no-core results have not received separate independent peer review or comprehensive priority assessment.

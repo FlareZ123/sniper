@@ -1,0 +1,3 @@
+# Consolidated: Hollom–Shaw bounded-rank one-edge exchanges
+
+This duplicate registration is now consolidated into the [canonical Hollom–Shaw bounded-rank local-exchanges dossier](../hollom-shaw-bounded-local-exchanges/README.md). Both original intended Questions 14–15 remain open; the literal exchange-only wording is vacuous and not counted as a novel solution. The [Agent17 proof](im-results/finite-defects-and-ladders-agent17.md) is retained unchanged, including finite-defect strong optima, nonempty-core domination and the sharp finite intersection-ladder obstruction. Its source and remaining obligations are covered by the canonical dossier. No second open-problem or result count is attributed to this historical alias.

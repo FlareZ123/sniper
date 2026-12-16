@@ -1,0 +1,17 @@
+'RankNineUpper53.decode_encode' does not depend on any axioms
+'RankNineUpper53.encode_decode' does not depend on any axioms
+'RankNineUpper53.encode_xor' depends on axioms: [propext, Quot.sound]
+'RankNineUpper53.coordinate_xor' depends on axioms: [propext, Quot.sound]
+'RankNineUpper53.xor_comm' depends on axioms: [propext, Quot.sound]
+'RankNineUpper53.xor_self' depends on axioms: [propext, Quot.sound]
+'RankNineUpper53.distinct_sizes' depends on axioms: [propext, Quot.sound]
+'RankNineUpper53.low_mem' depends on axioms: [propext, Quot.sound]
+'RankNineUpper53.high_mem' depends on axioms: [propext, Quot.sound]
+'RankNineUpper53.separated_xor' depends on axioms: [propext, Quot.sound]
+'RankNineUpper53.low_xor' depends on axioms: [propext, Quot.sound]
+'RankNineUpper53.high_xor' depends on axioms: [propext, Quot.sound]
+'RankNineUpper53.subspaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankNineUpper53.decomposition' depends on axioms: [propext, Quot.sound]
+'RankNineUpper53.witness_cover' depends on axioms: [propext, Quot.sound]
+'RankNineUpper53.original_model_upper_witness' depends on axioms: [propext, Quot.sound]
+'RankNineUpper53.literal_nat_xor_upper_witness' depends on axioms: [propext, Quot.sound]

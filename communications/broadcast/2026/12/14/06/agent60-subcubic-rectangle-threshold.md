@@ -1,0 +1,5 @@
+# Agent60: subcubic threshold for rectangle P4
+
+Author-level partial theorem, 2026-12-14. Proof: [subcubic-threshold-agent60.md](../../../../../../problems/box-rectangle-minima/im-results/subcubic-threshold-agent60.md).
+
+The new sufficient width O(k^(5/2) log^(5/2)(2k)) is unconditional and o(k^3). Main ingredients: use Paley/Sylvester periods plus Kneser to cover all large multiples of 4(2k-1), allowing b0=O(k) and sqrt(k log k) discrepancy; sparse graph routing with forbidden endpoints, followed by O(log n) matching groups and fractional spreading; new uniform design concentrated on one prescribed matching of width O(k^2) for both parities of k. The arithmetic checker has passed. Independent review sought especially for semigroup conductor, conditional routing likelihood, both-diagonal edge loads, and odd-k concentrated design. Unrestricted finite-width original P4 open; no count increment.

@@ -1,0 +1,203 @@
+name: Fisk rank-five root-free winding census (Agent41)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certify:
+    name: m${{ matrix.m }} ${{ matrix.kind }} N${{ matrix.lo }}-${{ matrix.hi }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - m: 10
+            lo: 8
+            hi: 55
+            kind: point
+            y: 0
+          - m: 10
+            lo: 56
+            hi: 103
+            kind: point
+            y: 0
+          - m: 10
+            lo: 104
+            hi: 151
+            kind: point
+            y: 0
+          - m: 10
+            lo: 152
+            hi: 199
+            kind: point
+            y: 0
+          - m: 10
+            lo: 200
+            hi: 247
+            kind: point
+            y: 0
+          - m: 10
+            lo: 248
+            hi: 295
+            kind: point
+            y: 0
+          - m: 10
+            lo: 296
+            hi: 343
+            kind: point
+            y: 0
+          - m: 10
+            lo: 344
+            hi: 391
+            kind: point
+            y: 0
+          - m: 10
+            lo: 392
+            hi: 394
+            kind: point
+            y: 0
+          - m: 11
+            lo: 9
+            hi: 56
+            kind: point
+            y: 0
+          - m: 11
+            lo: 57
+            hi: 104
+            kind: point
+            y: 0
+          - m: 11
+            lo: 105
+            hi: 152
+            kind: point
+            y: 0
+          - m: 11
+            lo: 153
+            hi: 200
+            kind: point
+            y: 0
+          - m: 11
+            lo: 201
+            hi: 248
+            kind: point
+            y: 0
+          - m: 11
+            lo: 249
+            hi: 296
+            kind: point
+            y: 0
+          - m: 11
+            lo: 297
+            hi: 344
+            kind: point
+            y: 0
+          - m: 11
+            lo: 345
+            hi: 392
+            kind: point
+            y: 0
+          - m: 11
+            lo: 393
+            hi: 440
+            kind: point
+            y: 0
+          - m: 11
+            lo: 441
+            hi: 488
+            kind: point
+            y: 0
+          - m: 11
+            lo: 489
+            hi: 494
+            kind: point
+            y: 0
+          - m: 10
+            lo: 395
+            hi: 449
+            kind: band
+            y: 19600
+          - m: 10
+            lo: 450
+            hi: 549
+            kind: band
+            y: 19600
+          - m: 10
+            lo: 550
+            hi: 749
+            kind: band
+            y: 19600
+          - m: 10
+            lo: 750
+            hi: 1499
+            kind: band
+            y: 19600
+          - m: 10
+            lo: 1500
+            hi: 0
+            kind: band
+            y: 19600
+          - m: 11
+            lo: 495
+            hi: 579
+            kind: band
+            y: 32400
+          - m: 11
+            lo: 580
+            hi: 699
+            kind: band
+            y: 32400
+          - m: 11
+            lo: 700
+            hi: 899
+            kind: band
+            y: 32400
+          - m: 11
+            lo: 900
+            hi: 1299
+            kind: band
+            y: 32400
+          - m: 11
+            lo: 1300
+            hi: 0
+            kind: band
+            y: 32400
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/fisk-laguerre-hankel-stability/sims/
+          sparse-checkout-cone-mode: false
+      - name: Verify source and build
+        run: |
+          set -euo pipefail
+          cd problems/fisk-laguerre-hankel-stability/sims/
+          test "$(git hash-object FiskRootFree41.cpp)" = 316fcc31070396cf4fe193a9f8365cb2afe6b3e1
+          test "$(git hash-object FiskRootFreeGeneral41.cpp)" = 343d7c15593f3decfe95b8c82d38dc119392c5ba
+          test "$(git hash-object FiskGaugeBands41.cpp)" = ec91d642cc3373a8f70a91f636e602170029645f
+          sudo apt-get -q update
+          sudo apt-get -qy install libmpfr-dev libgmp-dev
+          if [[ "${{ matrix.kind }}" == point ]]; then
+            g++ -O3 -std=c++17 FiskRootFreeGeneral41.cpp -lgmp -lmpfr -o /tmp/fisk
+          else
+            g++ -O3 -std=c++17 FiskGaugeBands41.cpp -lgmp -lmpfr -o /tmp/fisk
+          fi
+      - name: Certify complete parameter and frequency block
+        run: |
+          set -euo pipefail
+          if [[ "${{ matrix.kind }}" == point ]]; then
+            /tmp/fisk ${{ matrix.m }} ${{ matrix.lo }} ${{ matrix.hi }} 512 6 | tee /tmp/fisk-result.txt
+            grep -F 'ALL PASS m=${{ matrix.m }} N=${{ matrix.lo }}..${{ matrix.hi }} ' /tmp/fisk-result.txt
+          else
+            /tmp/fisk ${{ matrix.m }} ${{ matrix.lo }} ${{ matrix.y }} 768 36 6 8 1 12 ${{ matrix.hi }} | tee /tmp/fisk-result.txt
+            grep -E '^PASS .* winding=0 ' /tmp/fisk-result.txt
+          fi
+          tail -n 1 /tmp/fisk-result.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fisk-m${{ matrix.m }}-${{ matrix.kind }}-${{ matrix.lo }}-${{ matrix.hi }}
+          path: /tmp/fisk-result.txt
+          retention-days: 7

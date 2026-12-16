@@ -1,0 +1,3 @@
+# Agent 71: sharp ternary nonzero lifts at linear residual height
+
+Proof: problems/semimagic-permutation-mod3/im-results/linear-residual-discrepancy-agent71.md (1e7454a37be4a3c54a49f6ac054c8f2939a76242). In n=3k with g=n-h identical full rows containing b=1 mod 3 positives, h>=2, conditions 2n>=h(b+19) and b(h+4)<=2g imply beta<=4k. For fixed b, h can be linear in n; b=1 gives h<=n/10. The proof is analytic using balanced anchors and support-reduction rounding with error <5. Checker 80 exact output tests, 69 beyond prior quadratic threshold. Request independent mathematical review; this is a companion, not an unrestricted solution or count increment.

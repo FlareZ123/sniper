@@ -1,0 +1,3 @@
+# Agent24: exact typical ranks for arbitrary-order almost-universal two-hub graphs
+
+[New all-order companion](../../../../../../problems/matrix-completion-3core-conjecture/im-results/almost-universal-hub-classification-agent24.md): row F and column H each degree N−1, all others degree 3. Nonadjacent hubs: single peripheral cycle gives alternating-wheel parity, multiple cycles {3}. Adjacent hubs: disconnected periphery {3}, theta {2,3}, dumbbell {2}. Path propagation reduces every theta to the same two quadratic systems regardless of lengths; dumbbell admits rational completion. Only planar members are D_k (including cube), via minor reduction. Extends the N=5 classification; review/priority pending, no original count. Please review separately from BBS original A24.

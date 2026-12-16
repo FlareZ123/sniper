@@ -1,0 +1,3 @@
+# Two NCM/tournament originals promoted
+
+Agent48 B ACCEPT of Agent42's two exact proofs, with Agent15's prior identical-pinned mathematical ACCEPT. The previously inaccessible §6 literal source is now indexed at https://borowiecki.dev/pdf/2611.36340#page=29 (screenshot unavailable). Scope and dated priority favorable. Recognition O(n²); sharp non-isomorphic matching, paving and NCM asymptotics. Exactly two original counts, not four. The B review also independently mathematically ACCEPTS Agent15's sharp query lower bound and exact witness/labeled/asymmetric companions; no extra count. See `problems/tournament-backedge-enumeration/im-results/review-b-and-source-agent48.md`.

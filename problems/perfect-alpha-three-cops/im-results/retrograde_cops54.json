@@ -1,0 +1,268 @@
+{
+  "python": "3.12.16",
+  "independent_of_author_code": true,
+  "scope": "Exact finite diagnostics; no all-graph theorem inferred",
+  "failures": [],
+  "solver_sanity": [
+    {
+      "graph": "C4",
+      "one_cop": false,
+      "two_cops": true
+    },
+    {
+      "graph": "C5",
+      "one_cop": false,
+      "two_cops": true
+    },
+    {
+      "graph": "C6",
+      "one_cop": false,
+      "two_cops": true
+    },
+    {
+      "graph": "C7",
+      "one_cop": false,
+      "two_cops": true
+    },
+    {
+      "graph": "C8",
+      "one_cop": false,
+      "two_cops": true
+    },
+    {
+      "graph": "C9",
+      "one_cop": false,
+      "two_cops": true
+    },
+    {
+      "graph": "Petersen",
+      "two_cops": false
+    }
+  ],
+  "atlas": [
+    {
+      "order": 1,
+      "connected_unlabeled": 1,
+      "alpha_le3": 1,
+      "alpha_le3_C5_free": 1,
+      "alpha_le3_C5_C7_free": 1,
+      "two_cop_wins": 1,
+      "maximum_best_start_capture_plies": 0
+    },
+    {
+      "order": 2,
+      "connected_unlabeled": 1,
+      "alpha_le3": 1,
+      "alpha_le3_C5_free": 1,
+      "alpha_le3_C5_C7_free": 1,
+      "two_cop_wins": 1,
+      "maximum_best_start_capture_plies": 0
+    },
+    {
+      "order": 3,
+      "connected_unlabeled": 2,
+      "alpha_le3": 2,
+      "alpha_le3_C5_free": 2,
+      "alpha_le3_C5_C7_free": 2,
+      "two_cop_wins": 2,
+      "maximum_best_start_capture_plies": 1
+    },
+    {
+      "order": 4,
+      "connected_unlabeled": 6,
+      "alpha_le3": 6,
+      "alpha_le3_C5_free": 6,
+      "alpha_le3_C5_C7_free": 6,
+      "two_cop_wins": 6,
+      "maximum_best_start_capture_plies": 1
+    },
+    {
+      "order": 5,
+      "connected_unlabeled": 21,
+      "alpha_le3": 20,
+      "alpha_le3_C5_free": 19,
+      "alpha_le3_C5_C7_free": 19,
+      "two_cop_wins": 19,
+      "maximum_best_start_capture_plies": 1
+    },
+    {
+      "order": 6,
+      "connected_unlabeled": 112,
+      "alpha_le3": 98,
+      "alpha_le3_C5_free": 91,
+      "alpha_le3_C5_C7_free": 91,
+      "two_cop_wins": 91,
+      "maximum_best_start_capture_plies": 3
+    },
+    {
+      "order": 7,
+      "connected_unlabeled": 853,
+      "alpha_le3": 628,
+      "alpha_le3_C5_free": 517,
+      "alpha_le3_C5_C7_free": 516,
+      "two_cop_wins": 517,
+      "maximum_best_start_capture_plies": 3
+    }
+  ],
+  "atlas_target_total": 637,
+  "atlas_main_target_total": 636,
+  "atlas_target_result_sha256": "823aca10c60f8200a51fe5c2212b7939d502c9292f41f5f24acd2a3c282bd1c1",
+  "cycle_attachment_checks": [
+    {
+      "cycle_order": 6,
+      "outside_vertices": 0,
+      "raw_unordered_attachment_cases": 1,
+      "feasible_labeled_cases": 1,
+      "feasible_isomorphism_classes": 1,
+      "one_vertex_feasible_masks": [
+        3,
+        6,
+        7,
+        12,
+        14,
+        24,
+        27,
+        28,
+        33,
+        35,
+        45,
+        48,
+        49,
+        54,
+        56
+      ],
+      "two_cop_wins": 1,
+      "maximum_best_start_capture_plies": 1
+    },
+    {
+      "cycle_order": 6,
+      "outside_vertices": 1,
+      "raw_unordered_attachment_cases": 64,
+      "feasible_labeled_cases": 15,
+      "feasible_isomorphism_classes": 3,
+      "one_vertex_feasible_masks": [
+        3,
+        6,
+        7,
+        12,
+        14,
+        24,
+        27,
+        28,
+        33,
+        35,
+        45,
+        48,
+        49,
+        54,
+        56
+      ],
+      "two_cop_wins": 3,
+      "maximum_best_start_capture_plies": 1
+    },
+    {
+      "cycle_order": 6,
+      "outside_vertices": 2,
+      "raw_unordered_attachment_cases": 4160,
+      "feasible_labeled_cases": 141,
+      "feasible_isomorphism_classes": 18,
+      "one_vertex_feasible_masks": [
+        3,
+        6,
+        7,
+        12,
+        14,
+        24,
+        27,
+        28,
+        33,
+        35,
+        45,
+        48,
+        49,
+        54,
+        56
+      ],
+      "two_cop_wins": 18,
+      "maximum_best_start_capture_plies": 1
+    },
+    {
+      "cycle_order": 7,
+      "outside_vertices": 0,
+      "raw_unordered_attachment_cases": 1,
+      "feasible_labeled_cases": 1,
+      "feasible_isomorphism_classes": 1,
+      "one_vertex_feasible_masks": [
+        7,
+        14,
+        15,
+        28,
+        30,
+        56,
+        60,
+        67,
+        71,
+        97,
+        99,
+        112,
+        113,
+        120
+      ],
+      "two_cop_wins": 1,
+      "maximum_best_start_capture_plies": 3
+    },
+    {
+      "cycle_order": 7,
+      "outside_vertices": 1,
+      "raw_unordered_attachment_cases": 128,
+      "feasible_labeled_cases": 14,
+      "feasible_isomorphism_classes": 2,
+      "one_vertex_feasible_masks": [
+        7,
+        14,
+        15,
+        28,
+        30,
+        56,
+        60,
+        67,
+        71,
+        97,
+        99,
+        112,
+        113,
+        120
+      ],
+      "two_cop_wins": 2,
+      "maximum_best_start_capture_plies": 3
+    },
+    {
+      "cycle_order": 7,
+      "outside_vertices": 2,
+      "raw_unordered_attachment_cases": 16512,
+      "feasible_labeled_cases": 126,
+      "feasible_isomorphism_classes": 13,
+      "one_vertex_feasible_masks": [
+        7,
+        14,
+        15,
+        28,
+        30,
+        56,
+        60,
+        67,
+        71,
+        97,
+        99,
+        112,
+        113,
+        120
+      ],
+      "two_cop_wins": 13,
+      "maximum_best_start_capture_plies": 3
+    }
+  ],
+  "elapsed_seconds": 5.563,
+  "status": "PASS",
+  "script_sha256": "15523c6c0e09b950ed6a752b89aced49ed516e9026b6d83207be4aec9c750968"
+}

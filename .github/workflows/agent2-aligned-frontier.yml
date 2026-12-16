@@ -1,0 +1,43 @@
+name: Agent 2 aligned continuous frontier slabs
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certify:
+    name: ${{ matrix.box.kind }} p=${{ matrix.box.plo }}-${{ matrix.box.phi }} R=${{ matrix.box.rlo }}-${{ matrix.box.rhi }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        box:
+          - {kind: wide, plo: '0.515625', phi: '0.53125', rlo: '1', rhi: '1.5'}
+          - {kind: wide, plo: '0.515625', phi: '0.53125', rlo: '1.5', rhi: '2'}
+          - {kind: wide, plo: '0.53125', phi: '0.546875', rlo: '1', rhi: '1.5'}
+          - {kind: wide, plo: '0.53125', phi: '0.546875', rlo: '1.5', rhi: '2'}
+          - {kind: wide, plo: '0.546875', phi: '0.5625', rlo: '1', rhi: '1.5'}
+          - {kind: wide, plo: '0.546875', phi: '0.5625', rlo: '1.5', rhi: '2'}
+          - {kind: mixed, plo: '0.640625', phi: '0.65625', rlo: '0', rhi: '0.5'}
+          - {kind: mixed, plo: '0.640625', phi: '0.65625', rlo: '0.5', rhi: '1'}
+          - {kind: mixed, plo: '0.65625', phi: '0.671875', rlo: '0', rhi: '0.5'}
+          - {kind: mixed, plo: '0.65625', phi: '0.671875', rlo: '0.5', rhi: '1'}
+          - {kind: mixed, plo: '0.671875', phi: '0.6875', rlo: '0', rhi: '0.5'}
+          - {kind: mixed, plo: '0.671875', phi: '0.6875', rlo: '0.5', rhi: '1'}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build pinned certificate
+        working-directory: problems/schlafli-gessel-seo-q-forests/sims
+        run: |
+          set -euo pipefail
+          python3 build-centered-crossing-extension-agent2.py check-centered-crossing-wide-more-agent2.cpp /tmp/extended.cpp
+          python3 build-moving-frontier-agent2.py /tmp/extended.cpp /tmp/moving.cpp
+          python3 build-aligned-frontier-agent2.py /tmp/moving.cpp /tmp/aligned.cpp
+          python3 build-jacobi-frontier-agent2.py /tmp/aligned.cpp /tmp/aligned-jacobi.cpp
+          g++ -std=c++17 -O3 -ffp-contract=off -fno-fast-math /tmp/aligned-jacobi.cpp -o /tmp/aligned-jacobi
+      - name: Certify complete continuous rectangle
+        run: |
+          set -euo pipefail
+          /tmp/aligned-jacobi ${{ matrix.box.plo }} ${{ matrix.box.phi }} ${{ matrix.box.rlo }} ${{ matrix.box.rhi }} 0 1.125 | tee /tmp/frontier.log
+          grep -E '^PASS [0-9]+ [0-9]+ [0-9]+ [0-9]+ [0-9]+$' /tmp/frontier.log

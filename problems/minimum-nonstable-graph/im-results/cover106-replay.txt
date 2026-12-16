@@ -1,0 +1,55 @@
+13 12 nodes=7317 matrices=3623 accepted=12594 distinct=866 gmp=0 bad=0 complete=1
+13 13 nodes=16709 matrices=9419 accepted=73829 distinct=2602 gmp=0 bad=0 complete=1
+13 14 nodes=34763 matrices=21743 accepted=277381 distinct=5105 gmp=0 bad=0 complete=1
+13 15 nodes=66246 matrices=44924 accepted=830135 distinct=7862 gmp=0 bad=0 complete=1
+13 16 nodes=116416 matrices=84334 accepted=2120983 distinct=10480 gmp=0 bad=0 complete=1
+13 17 nodes=190146 matrices=145408 accepted=4773362 distinct=12472 gmp=0 bad=0 complete=1
+14 13 nodes=11038 matrices=5672 accepted=17843 distinct=1581 gmp=1 bad=0 complete=1
+14 14 nodes=26382 matrices=15329 accepted=109258 distinct=5402 gmp=1 bad=0 complete=1
+14 15 nodes=57978 matrices=37125 accepted=427876 distinct=11343 gmp=0 bad=0 complete=1
+14 16 nodes=117534 matrices=81593 accepted=1334235 distinct=18869 gmp=0 bad=0 complete=1
+13 18 nodes=289122 matrices=230663 accepted=9635226 distinct=13659 gmp=0 bad=0 complete=1
+14 17 nodes=221831 matrices=164743 accepted=3565053 distinct=26711 gmp=0 bad=0 complete=1
+13 19 nodes=409450 matrices=337530 accepted=17652179 distinct=13761 gmp=0 bad=0 complete=1
+14 18 nodes=389060 matrices=304850 accepted=8450073 distinct=33599 gmp=0 bad=0 complete=1
+15 14 nodes=15945 matrices=8428 accepted=24778 distinct=2775 gmp=18 bad=0 complete=1
+15 15 nodes=39683 matrices=23556 accepted=156514 distinct=10316 gmp=27 bad=0 complete=1
+15 16 nodes=91157 matrices=59601 accepted=631837 distinct=23573 gmp=26 bad=0 complete=1
+15 17 nodes=194627 matrices=137952 accepted=2036360 distinct=41639 gmp=26 bad=0 complete=1
+13 20 nodes=542481 matrices=457923 accepted=29573042 distinct=13319 gmp=0 bad=0 complete=1
+14 19 nodes=634508 matrices=518568 accepted=18104622 distinct=38425 gmp=0 bad=0 complete=1
+15 18 nodes=386874 matrices=292654 accepted=5651101 distinct=63087 gmp=19 bad=0 complete=1
+16 15 nodes=22268 matrices=12022 accepted=33303 distinct=4519 gmp=226 bad=0 complete=1
+16 16 nodes=57307 matrices=34721 accepted=216432 distinct=18435 gmp=706 bad=0 complete=1
+16 17 nodes=136714 matrices=91135 accepted=898317 distinct=45014 gmp=1377 bad=0 complete=1
+16 18 nodes=303181 matrices=218408 accepted=2981602 distinct=85655 gmp=1879 bad=0 complete=1
+15 19 nodes=715460 matrices=570075 accepted=13978687 distinct=83988 gmp=14 bad=0 complete=1
+14 20 nodes=965733 matrices=814825 accepted=35424170 distinct=40804 gmp=0 bad=0 complete=1
+17 16 nodes=30341 matrices=16730 accepted=44206 distinct=7106 gmp=1560 bad=0 complete=1
+17 17 nodes=80316 matrices=49603 accepted=293608 distinct=30800 gmp=7331 bad=0 complete=1
+16 19 nodes=626420 matrices=480465 accepted=8537902 distinct=137432 gmp=2304 bad=0 complete=1
+17 18 nodes=197100 matrices=133480 accepted=1246084 distinct=80587 gmp=21317 bad=0 complete=1
+15 20 nodes=1236737 matrices=1026022 accepted=31367924 distinct=101613 gmp=13 bad=0 complete=1
+18 17 nodes=40365 matrices=22691 accepted=57245 distinct=10559 gmp=4783 bad=0 complete=1
+17 19 nodes=449544 matrices=328134 accepted=4231706 distinct=162539 gmp=47244 bad=0 complete=1
+18 18 nodes=109405 matrices=68670 accepted=388776 distinct=48986 gmp=23692 bad=0 complete=1
+16 20 nodes=1211434 matrices=976395 accepted=21827777 distinct=194756 gmp=2300 bad=0 complete=1
+19 18 nodes=52671 matrices=30110 accepted=73287 distinct=15311 gmp=9625 bad=0 complete=1
+18 19 nodes=274365 matrices=188330 accepted=1683605 distinct=135278 gmp=71551 bad=0 complete=1
+19 19 nodes=145347 matrices=92521 accepted=506194 distinct=74156 gmp=49183 bad=0 complete=1
+20 19 nodes=67438 matrices=39129 accepted=92223 distinct=21331 gmp=16150 bad=0 complete=1
+17 20 nodes=960430 matrices=744301 accepted=12407707 distinct=278169 gmp=85881 bad=0 complete=1
+21 20 nodes=85217 matrices=50083 accepted=114933 distinct=29257 gmp=24581 bad=0 complete=1
+20 20 nodes=189519 matrices=122069 accepted=647299 distinct=108225 gmp=84401 bad=0 complete=1
+18 20 nodes=642193 matrices=473682 accepted=5828661 distinct=288994 gmp=164039 bad=0 complete=1
+19 20 nodes=372189 matrices=258295 accepted=2227186 distinct=215307 gmp=152242 bad=0 complete=1
+AGG 12 1 7317 3623 12594 866 0
+AGG 13 2 27747 15091 91672 4183 1
+AGG 14 3 77090 45500 411417 13282 19
+AGG 15 4 186175 117627 1447828 34040 253
+AGG 16 5 412755 276979 4347693 78463 2292
+AGG 17 6 863999 611532 11623945 167195 13517
+AGG 18 7 1727413 1278835 28426149 340884 56532
+AGG 19 8 3322532 2554752 64787118 666910 186446
+AGG 20 9 6205933 4923595 139418699 1270444 513457
+PASS 45 seconds 9.5

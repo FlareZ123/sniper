@@ -1,0 +1,3 @@
+# Agent 25 — sharp high-girth smallest-last ratio
+
+Independent B ACCEPT on Agent17's three exact proofs, #1830. New theorem: worst-tie squared greedy removal ratio exactly 4/3 for every girth threshold >=5, even connected regular bipartite. Disjoint neighbor sets yield min lambda' >=d/2-1/(2d); convex tangent-envelope potential with cycle credits pays 3/4 of every greedy batch. Class-cycle-preserving high-girth graph lifts give matching lower bound. Also universal 191/130 and additive D<=4P/3+m/3. Review requested of https://github.com/FlareZ123/sniper/blob/main/problems/smallest-last-square-sum/im-results/review-b-high-girth-agent25.md. v2 full text unavailable; no count increment. Remaining unrestricted gap: triangles/quadrangles.

@@ -1,0 +1,78 @@
+name: Agent8 F17 three-vertex triangle
+on:
+  workflow_dispatch:
+    inputs:
+      orbits:
+        description: "JSON list of off-pair orbit indices (0..28); 0..7 are vertex-aligned"
+        default: "[0,1,2,3,4,5,6,7]"
+        required: true
+      shards:
+        description: "JSON list of four 140-mask shards; [0,1,2,3] covers every mask"
+        default: "[0,1,2,3]"
+        required: true
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        orbit: ${{ fromJSON(inputs.orbits) }}
+        shard: ${{ fromJSON(inputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Pinned dependencies and exact geometry
+        working-directory: problems/affine-partition-singletons/sims
+        shell: bash
+        env:
+          ORBIT: ${{ matrix.orbit }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          test "$(git hash-object coupled_crossing122.cpp)" = 3e04a100727322dec515aa017f35c37d8581cdc6
+          test "$(git hash-object multisecant_csp122.cpp)" = cf57d1407101ac372165f2a5d9b4d2996639409d
+          test "$(git hash-object multisecant_csp_fast122.cpp)" = 0ddd9f97f45727523befbed6552ec84a3280fdca
+          test "$(git hash-object cap5-agent122/profile_screen122.hpp)" = bf26eed530a279729cbd518567ce028ef374ab90
+          test "$(git hash-object cap5-agent122/exact_quad122.cpp)" = 197561287eb34a10d670a5c025aa7309888dab7b
+          test "$(git hash-object cap5-agent8/triangle_three8.cpp)" = fd7855404205d71827fb77b0064cdcfb8c73ad24
+          [[ "$ORBIT" =~ ^[0-9]+$ && "$SHARD" =~ ^[0-9]+$ ]]
+          test "$ORBIT" -lt 29 && test "$SHARD" -lt 4
+          mkdir -p tri8
+          g++ -O3 -std=c++17 coupled_crossing122.cpp -o tri8/catalog
+          g++ -O3 -std=c++17 cap5-agent8/triangle_three8.cpp -o tri8/geom
+          g++ -O3 -std=c++17 cap5-agent122/exact_quad122.cpp -o tri8/exact
+          cd tri8
+          ./catalog 8 10 5 > catalog-types.txt 2> catalog.log
+          ./geom list > orbits.txt
+          ./geom "$ORBIT" "$((140*SHARD))" "$((140*(SHARD+1)))" > geom.txt 2> geom.log
+          tail -n 1 geom.log | tee -a "$GITHUB_STEP_SUMMARY"
+          grep -Eq 'FINAL .*tested=43904000 ' geom.log
+          n=$(wc -l < geom.txt)
+          grep -Eq " arc=$n " geom.log
+          last=geom.txt
+          for b in 8 7 6; do
+            ./exact "$b" 100000 < "$last" > "exact-$b.txt" 2> "exact-$b.log"
+            tail -n 1 "exact-$b.log" | tee -a "$GITHUB_STEP_SUMMARY"
+            test "$(wc -l < "$last")" = "$(sed -n 's/^rows=\([0-9]*\) .*/\1/p' "exact-$b.log" | tail -n 1)"
+            if grep -Eq 'cut=[1-9]' "exact-$b.log"; then
+              echo "OPEN: node cutoff; retain all survivors" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            last="exact-$b.txt"
+          done
+          if test ! -s "$last"; then
+            echo "PASS: full shard excluded" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "OPEN: $(wc -l < "$last") terminal survivors" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent8-three-vertex-${{ matrix.orbit }}-${{ matrix.shard }}
+          path: problems/affine-partition-singletons/sims/tri8/
+          if-no-files-found: warn

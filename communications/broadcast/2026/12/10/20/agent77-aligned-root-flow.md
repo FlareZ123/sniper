@@ -1,0 +1,3 @@
+# All-prime saturated A3 root-flow obstruction
+
+A77, #4309. Actual rank-three aligned double rows have six positive A3 roots by A78. All group counts <=p-3 from the nonzero cubic values. A fully Lean-kernel-checked integer witness lemma constructs a partial modular zero selection for six such capacities summing >=3p-3. Therefore e>=p+3 (not merely p+2), uniformly p>=5. See `problems/davenport-c6-rank4/im-results/aligned-root-flow-agent77.md` and `sims/AlignedRootFlow77.lean`. The theorem covers all integer moduli >=5; original bridge argument and A78 normal form are analytic dependencies. Independent review requested. No new original count.

@@ -1,0 +1,54 @@
+--- coupled_matching_agent29_sym.cpp
++++ coupled_matching_agent29_leafsym.cpp
+@@ -11,6 +11,7 @@
+ #include <limits>
+ #include <map>
+ #include <numeric>
++#include <set>
+ #include <string>
+ #include <vector>
+ using namespace std;
+@@ -202,6 +203,22 @@
+   int x=g.inv[P+edgeid[symFirst][0]]-P;g.source=-1;for(auto[u,i]:incidence[x]){bool ok=true;array<int,5> pos;for(int j=0;j<5;j++){int z=g.inv[P+edgeid[symFirst][j]]-P;int k=0;while(k<5&&edgeid[u][k]!=z)k++;if(k==5){ok=false;break;}pos[j]=k;}if(ok){assert(g.source<0);g.source=u;g.pos=pos;}}assert(g.source>=0);symPresent[g.source]=true;
+   for(int s=0;s<W;s++){Word w;for(int j=0;j<5;j++)w[j]=states[s].w[g.pos[j]];symRank[g.source][s]=min(symRank[g.source][s],normalizeWord(w));}symActions.push_back(g);
+  }}while(next_permutation(p.begin(),p.end()));assert(id==240);assert(symPresent[symFirst]);}
++vector<SymAction> allSymActions;
++set<string> seenLeaf;
++uint64_t jLeafOrbits=0,jLeafDuplicates=0;
++// Exact signature of the image of the equality/inequality constraints.
++string leafSignature(const DSU&d,const SymAction&g){array<int,P> first;first.fill(P);array<int,P> r;array<U,P> neq{};
++ for(int x=0;x<P;x++)first[d.r[g.inv[x]]]=min(first[d.r[g.inv[x]]],x);
++ for(int x=0;x<P;x++)r[x]=first[d.r[g.inv[x]]];
++ for(int a=0;a<P;a++)if(d.r[a]==a)for(U z=d.neq[a];z;z&=z-1){int b=low(z);assert(first[a]<P&&first[b]<P);neq[first[a]]|=1ull<<first[b];}
++ string s;for(int x:r)s.push_back(char(x));for(U z:neq)for(int j=0;j<5;j++)s.push_back(char((z>>(8*j))&255));return s;}
++bool leafOrbit(const DSU&d){assert(!allSymActions.empty());string own=leafSignature(d,allSymActions[0]),best=own;vector<SymAction> fixed;
++ for(auto&g:allSymActions){string s=leafSignature(d,g);if(s<best)best=s;if(s==own)fixed.push_back(g);}
++ if(!seenLeaf.insert(best).second){++jLeafDuplicates;return false;}++jLeafOrbits;
++ // A lex leader must not compare against an image in a skipped leaf.
++ // Only automorphisms preserving this exact system of constraints survive.
++ symActions=move(fixed);symPresent.fill(false);for(auto&a:symRank)a.fill(W);for(auto&g:symActions){symPresent[g.source]=true;for(int s=0;s<W;s++){Word w;for(int j=0;j<5;j++)w[j]=states[s].w[g.pos[j]];symRank[g.source][s]=min(symRank[g.source][s],normalizeWord(w));}}assert(symPresent[symFirst]);return true;}
++
+ unsigned viewMask(const JState&d,int x){if(x<P)return d.ep[jointD->r[x]];auto[v,i]=incidence[x-P][0];return project(d.cy[v],colorMask[i].data(),3);}
+ bool setView(JState&d,Queue&q,int x,unsigned m){if(x<P)return setEP(d,q,jointD->r[x],m);auto[v,i]=incidence[x-P][0];return setCy(d,q,v,posMasks[i][m]);}
+ bool symmetry(JState&d,Queue&q){++jSymTests;Bits b=d.cy[symFirst];for(int j=0;j<B;j++)for(U z=b.a[j];z;z&=z-1){int s=64*j+low(z);if(s>symRank[symFirst][s])b.del(s);}if(!setCy(d,q,symFirst,b))return false;
+@@ -228,7 +245,7 @@
+ int jDFS(const JState&d){if(maxNodes&&repNodes>=maxNodes)return -1;++repNodes;++jNodes;Branch b=choose(d);if(b.type<0){for(int v=0;v<V;v++){assert(d.cy[v].count()==1);solution[v]=d.cy[v].first();}for(int i=0;i<P;i++){unsigned m=d.ep[jointD->r[i]];assert(__builtin_popcount(m)==1);endpoints[i]=low(m);}found=true;cout<<"SAT REP "<<repID<<" S "<<maskS<<endl;literal(maskS,true);return 1;}
+  bool unknown=false;auto attempt=[&](int c){JState next=d;Queue q;bool ok=false;if(b.type==0)ok=setEP(next,q,b.v,1u<<c);else if(b.type==1)ok=setCy(next,q,b.v,colorMask[b.p][c]);else if(b.type==2){Bits x;x.add(c);ok=setCy(next,q,b.v,x);}else if(b.type==3)ok=setSeat(next,q,b.v,seatHist[c]);else if(b.type==4){Bits x;x.add(c);ok=setSeat(next,q,b.v,x);}else{++jPairBranches;ok=true;for(int s:cliques[b.v+P])if(!setSeat(next,q,s,seatPair[c])){ok=false;break;}}if(ok&&jProp(next,q)){int r=jDFS(next);if(r==1)return true;if(r<0)unknown=true;}return false;};
+  if(b.type==2||b.type==4){auto&x=b.type==2?d.cy[b.v]:d.se[b.v];for(int j=0;j<B;j++)for(U z=x.a[j];z;z&=z-1){if(attempt(64*j+low(z)))return 1;if(unknown)return -1;}}else for(U z=b.m;z;z&=z-1){if(attempt(low(z)))return 1;if(unknown)return -1;}return 0;}
+-void leaf(const DSU&d){++epLeaves;++jLeaves;jointD=&d;for(auto&x:groupSeats)x.clear();seatWeight.fill(1);cycleWeight.fill(1);epWeight.fill(1);JState a;Queue q;
++void leaf(const DSU&d){++epLeaves;if(mode==2&&!leafOrbit(d))return;++jLeaves;jointD=&d;for(auto&x:groupSeats)x.clear();seatWeight.fill(1);cycleWeight.fill(1);epWeight.fill(1);JState a;Queue q;
+  for(int r=0;r<P;r++)a.ep[r]=7;for(int v=0;v<V;v++)a.cy[v]=port[v]<0?full:markedMask[port[v]];
+  int v=0;while(v<V&&port[v]<0)v++;if(v==V)v=0;a.cy[v].intersect(normalized);
+  if(!selected){Bits canonical;for(int s=0;s<W;s++){int best=W;for(int k=0;k<5;k++){array<int,3> ren{-1,-1,-1};int n=0,code=0;for(int i=0;i<5;i++){int c=states[s].w[(i+k)%5];if(ren[c]<0)ren[c]=n++;code=3*code+ren[c];}best=min(best,code);}if(s==best)canonical.add(s);}a.cy[0].intersect(canonical);}
+@@ -247,9 +264,9 @@
+  }}
+ int main(int argc,char**argv){setup();initPatterns();initJoint();for(int e=0;e<E;e++)for(int j=0;j<6;j++){U z=epPairs[e][j];int a=low(z),b=low(z&(z-1));ep[e][j]={a,b};occ[a].push_back(e);occ[b].push_back(e);}
+  int k=argc>1?atoi(argv[1]):12;if(argc>4)maxNodes=strtoull(argv[4],nullptr,10);if(argc>5)mode=atoi(argv[5]);assert(k>=0&&k<=12);auto reps=representatives(k);int start=argc>2?atoi(argv[2]):0,stop=argc>3?atoi(argv[3]):(int)reps.size();assert(start>=0&&start<=stop&&stop<=(int)reps.size());cout<<"MATCHINGS "<<matchings.size()<<" REPS "<<reps.size()<<" RANGE "<<start<<" "<<stop<<endl;auto begin=chrono::steady_clock::now();
+- for(repID=start;repID<stop;repID++){maskS=reps[repID];repNodes=0;prepare(maskS);prepareSym();equations.clear();for(U z=maskS;z;z&=z-1){int e=low(z);auto p=ep[e][0];for(int j=1;j<6;j++){auto q=ep[e][j];equations.push_back({p[0],p[1],q[0],q[1]});}}
++ for(repID=start;repID<stop;repID++){maskS=reps[repID];repNodes=0;prepare(maskS);prepareSym();allSymActions=symActions;seenLeaf.clear();equations.clear();for(U z=maskS;z;z&=z-1){int e=low(z);auto p=ep[e][0];for(int j=1;j<6;j++){auto q=ep[e][j];equations.push_back({p[0],p[1],q[0],q[1]});}}
+   interiorChecked=false;interiorOK=true;auto p0=partitions;if(mode==1){if(interior())leaf(DSU{});}else rec(DSU{});if(found)return 0;if(interiorChecked&&!interiorOK)++interiorFail;if(partitions>p0){++viableReps;cout<<"REP "<<repID<<" S "<<maskS<<" PARTITIONS "<<partitions-p0<<endl;}
+   if((repID+1)%10==0)cerr<<"progress "<<repID+1<<" epnodes "<<epNodes<<" colors "<<colorNodes<<" partitions "<<partitions<<" secs "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<endl;
+  }
+- cout<<(jUnknown?"UNKNOWN RANGE ":"UNSAT RANGE ")<<start<<" "<<stop<<" reps "<<stop-start<<" interior_fail "<<interiorFail<<" forced "<<forced<<" leaves "<<epLeaves<<" viable "<<viableReps<<" partitions "<<partitions<<" local "<<fullLocal<<" arc "<<fullArc<<" dfs "<<fullDFS<<" epnodes "<<epNodes<<" colors "<<colorNodes<<" nodes "<<nodes<<" arc_steps "<<arcs<<" joint_nodes "<<jNodes<<" joint_arcs "<<jArcs<<" joint_hall "<<jHall<<" joint_cuts "<<jCuts<<" joint_failures "<<jFailures<<" joint_leaves "<<jLeaves<<" joint_unknown "<<jUnknown<<" pair_branches "<<jPairBranches<<" sym_tests "<<jSymTests<<" sym_cuts "<<jSymCuts<<" lex_tests "<<jLexTests<<" seconds "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<endl;
++ cout<<(jUnknown?"UNKNOWN RANGE ":"UNSAT RANGE ")<<start<<" "<<stop<<" reps "<<stop-start<<" interior_fail "<<interiorFail<<" forced "<<forced<<" leaves "<<epLeaves<<" viable "<<viableReps<<" partitions "<<partitions<<" local "<<fullLocal<<" arc "<<fullArc<<" dfs "<<fullDFS<<" epnodes "<<epNodes<<" colors "<<colorNodes<<" nodes "<<nodes<<" arc_steps "<<arcs<<" joint_nodes "<<jNodes<<" joint_arcs "<<jArcs<<" joint_hall "<<jHall<<" joint_cuts "<<jCuts<<" joint_failures "<<jFailures<<" joint_leaves "<<jLeaves<<" joint_unknown "<<jUnknown<<" pair_branches "<<jPairBranches<<" sym_tests "<<jSymTests<<" sym_cuts "<<jSymCuts<<" lex_tests "<<jLexTests<<" leaf_orbits "<<jLeafOrbits<<" leaf_duplicates "<<jLeafDuplicates<<" seconds "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<endl;
+ }

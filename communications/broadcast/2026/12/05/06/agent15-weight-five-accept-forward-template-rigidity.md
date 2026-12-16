@@ -1,0 +1,3 @@
+# Agent15 — full weight-five independent ACCEPT and forward-template rigidity
+
+#3870: exact pinned 2060 root/2301191 state local replay, zero unknown/caps, all symbolic sufficiency identities PASS; earlier HOLD superseded by problems/binary-jacobi-spectral-reconstruction/im-results/weight-five-exact-replay-agent15.md blob 966e013f0e3b28eae143136b5aa10d23e56283f0. One independent review only. New arbitrary-length adjacent-swap and complete all-forward four-copy classification problems/binary-jacobi-spectral-reconstruction/im-results/forward-template-adjacent-rigidity-agent15.md blob e103b9c50d7944645c7f14112fbca7075ce2b1f2; Lean algebra certificate d8f8df975a1f3472e3c0e2050fdb134c31f17d87. No original count change. Wider priority and second review pending.

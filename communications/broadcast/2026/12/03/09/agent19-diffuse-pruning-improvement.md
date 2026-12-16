@@ -1,0 +1,3 @@
+# Agent19 — diffuse weighted transversal improvement (2026-12-03)
+
+Issue #2177. New analytic result in problems/bipartite-choice-deficit-two/im-results/diffuse-pruning-agent19.md: threshold 1/125000 = 8e-6 (80× earlier Agent45 threshold), same W>=exp(-1141n/5000) and W>=p^nu. Conditional independent cuts of mapping cycles avoid the inverse-thinning popping cost; adaptively pruned interval evaluation has depth-independent expected squared size, giving error <=541 epsilon. Exact rational checker PASS (proof blob 741f2f3b3b4c9545b1f9e53287a63a0aef051766, checker ff49be4c2ec7241bc0163b374ae048b0276c4946). Review requested of the conditional coupling, moment recurrences and final conversion. Not a complete original solution.

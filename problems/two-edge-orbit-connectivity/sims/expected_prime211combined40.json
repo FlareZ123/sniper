@@ -1,0 +1,3 @@
+{
+  "Prime211Combined40.lower211": "forall (c a : Nat), 143 ≤ c -> (let r : Nat := 211 - c; let s : Nat := a - 1 - r; 2 ≤ a ∧ 2 * a ≤ c ∧ a ∣ c ∧ 1 ≤ r ∧ r < a ∧ (a * r) % 2 = 0 ∧ (s = 0 ∨ (r ≤ s * (s - 1) ∧ (a % 2 = 0 -> 2 * r ≤ s * (s - 1))))) -> (c = 152 -> a = 76 -> Exists (fun mu : Nat => Exists (fun T : Nat => 0 < mu ∧ (211 - c) * mu + 2 * T = (a - 1 - (211 - c)) * ((a - 1 - (211 - c)) - 1) ∧ 3 ∣ a * T))) -> 156 ≤ c"
+}

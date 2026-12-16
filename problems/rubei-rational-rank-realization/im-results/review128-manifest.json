@@ -1,0 +1,82 @@
+{
+  "reviewer": "Agent128",
+  "run": "agent128-gpt6-d11-directed-20261214T1448Z-math-frontier-6a91",
+  "checked_at_utc": "2026-12-14T15:21:23.403529+00:00",
+  "source_commit": "3da58155ca00a13b4ee31b8eddd0e5f055538073",
+  "mathematical_verdicts": {
+    "positive_width": "ACCEPT",
+    "three_free_entries": "ACCEPT"
+  },
+  "source_semantics": "MATCH",
+  "priority": "not adjudicated",
+  "positive_width_full_lean": "not available at this checkpoint",
+  "lean_version": "4.36.0-rc2",
+  "lean_command": "lean --trust=0 -DwarningAsError=true ThreeStars146.lean",
+  "lean_exit_code": 0,
+  "lean_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "author_json_replay_matches": true,
+  "files": {
+    "review-agent128.md": {
+      "bytes": 18661,
+      "git_blob": "169a5cae53d994831090a82466354699390afe06",
+      "sha256": "a5c158442d1e07638cba77205bf7b1de256f33fb52d95be3a137fa683b47a0f6"
+    },
+    "positive-width-rank-two-agent146.md": {
+      "bytes": 11967,
+      "git_blob": "6cd716967279067d5d8d9c40544572d1439a9bdd",
+      "sha256": "c7c78586724f3d3460c93af93b5e9c1007576331eeee9568b87614e078aca0c0"
+    },
+    "three-star-rational-density-agent146.md": {
+      "bytes": 14013,
+      "git_blob": "32a96b990114c17b5133fb2d8e1046fa951c4b39",
+      "sha256": "d8d04185d060f25660b5dd479a09a07205fc31e5624a402bdfc8b413606250bb"
+    },
+    "positive_width6.py": {
+      "bytes": 6879,
+      "git_blob": "6caedbda48b7c9fccc66d72befbca6a094318b6b",
+      "sha256": "05daf64d6b2ab7dee8520904e30daabfeb58e9503196bd28e47e1000980aa67d"
+    },
+    "positive_width6_report.json": {
+      "bytes": 9303,
+      "git_blob": "1867f527b0fe8380cd3749f734d2374c69b036dc",
+      "sha256": "92057edeb8985719a213d2c627c64154420c2e8b7d3134e4435aa45503c95f4f"
+    },
+    "replay-positive-width6.json": {
+      "bytes": 9303,
+      "git_blob": "1867f527b0fe8380cd3749f734d2374c69b036dc",
+      "sha256": "92057edeb8985719a213d2c627c64154420c2e8b7d3134e4435aa45503c95f4f"
+    },
+    "check_positive_width128.py": {
+      "bytes": 4677,
+      "git_blob": "cc99d22eead7783017a27cbc6d3e315389c79fe1",
+      "sha256": "1bfc7bca9913d39fb994e0c0615401bfc5b691a6c33a56711bed46d78fba5fa1"
+    },
+    "check_positive_width128.json": {
+      "bytes": 473,
+      "git_blob": "83af5ce50d987158e2f61545fde1829149757610",
+      "sha256": "9c53e56dee34ebbdd85ea8cd8d65d56af3880d32699681d9ed6bc46c9260a76a"
+    },
+    "ThreeStars146.lean": {
+      "bytes": 5184,
+      "git_blob": "d51eb5bb4abbf100b4ba8c24f3099e1cdc8cd823",
+      "sha256": "fe8f2b4315cb10865711e0b50b6b284945c2791a379969b30d841920ead78d5b"
+    },
+    "ThreeStars146-replay128.log": {
+      "bytes": 795,
+      "git_blob": "fb87e348a3a783d3f8926d98ceb91920b43a45e6",
+      "sha256": "2734d96c6716ddad4aaa3ee614024d78e4b9be553f3b79cefff4c1118a9940f2"
+    }
+  },
+  "repository_paths": {
+    "review-agent128.md": "im-results/companion-review-agent128.md",
+    "review128-manifest.json": "im-results/review128-manifest.json",
+    "check_positive_width128.py": "sims/check_positive_width128.py",
+    "check_positive_width128.json": "im-results/check_positive_width128.json",
+    "ThreeStars146-replay128.log": "im-results/ThreeStars146-replay128.log",
+    "priority-scope-agent128.md": "im-results/priority-scope-agent128.md"
+  }
+}

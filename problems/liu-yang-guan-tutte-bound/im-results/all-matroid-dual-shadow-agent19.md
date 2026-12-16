@@ -1,0 +1,53 @@
+# Agent 19 — all-matroid coefficient criterion, duality, and all-order shadow rigidity
+
+2026-12-12. Companion to the verified original Q4.2, not a second original count. The original source is Liu–Yang–Guan, arXiv:2610.34985v1, Thm 1.7(i),(ii), pp. 5–6. This extension includes all ranks 1 <= r <= n-1, all nonnegative k, and 0 <= t <= 1, even when the exclusion hypotheses of those displayed formulas fail.
+
+## 1. Complete criterion without simplicity or nonuniformity
+
+Let g be the girth, c the number of g-circuits, m=n-r. Use precisely the source's signed binomial convention: B(a,j)=0 unless 0<=j<=a. Write F(k,t) for the printed right side of Theorem 1.7(i), including both exceptional corrections. Then:
+
+* If M has loops, the all-k, all-t inequality holds iff M has exactly one loop.
+* If M is loopless, put d=g-1 and b=sum over rank-d flats X of B(|X|-1,d). The all-k, all-t inequality holds iff b>=min(c,m). This includes parallel elements, rank one, and uniform matroids.
+* In particular, if g=2, the criterion is equivalent to either every parallel class has size at most two, or the simplification is a free matroid (number of parallel classes equals r). In g>=2, the excluded uniform restriction occurs iff b<c. Thus on that class the criterion is b>=m.
+
+Proof. Retain the notation u_i=B(m+i-1,i), S_s(l)=B(m+l,l+1)-B(m-s+l,l+1), i=r-k, s=min(c,m). The signed-binomial identities from the exact Q4.2 proof and the A19 Lean certificate are valid for all d>=0. In particular at t=0 the bound is u_i-S_s(i-d) for i>=d, and u_i for i<d. At t=1 it is u_i-S_s(i-d-1) for i>=d+1, equals u_i at i=d, and is at least u_i for i<d. For negative i the actual coefficients vanish.
+
+For every matroid the independence complex is pure shellable and CM over an infinite field. Use the specified n-element ground set, including ghost vertices for loops. Its Stanley–Reisner ring uses n variables (a ghost contributes a degree-one generator); the l.s.o.p. has r independent linear forms and the Artinian quotient admits a homogeneous initial monomial ideal in m variables. Thus its h-polynomial is z^r T_M(z^(-1),1), with h_i=u_i for i<g and h_g=u_g-c whenever g<=r. The ordinary disjoint-multiplier shadow bound applies also in degree D=1. It follows that t=1 always satisfies the printed inequality; if g=r+1, all i<=r already lie below the first missing degree, so no shadow argument above r is necessary.
+
+For a loopless matroid, the NBC complex is pure shellable CM with the same ground-set convention (a parallel element may be a ghost). Its h-polynomial is z^r T_M(z^(-1),0). The least broken-circuit degree is d=g-1. Every d-set is independent; every rank-d flat X restricts to U_(d,|X|), also when d=r and X is the whole ground set of a uniform matroid. Its smallest broken circuits are exactly the d-subsets omitting min X. Distinct closures separate the contributions, yielding b as stated. At i=d (necessarily d<=r) the h-entry is u_d-b, while the printed bound is u_d-s. Hence necessity. If b>=s, the same monomial shadow lemma applied in degree d>=1 gives the bound at every i>=d, and equality at i<d. This establishes t=0. The differences c-b=sum_X B(|X|-1,d+1) are nonnegative, with a positive term iff the forbidden restriction occurs. For g=2, b=n-p, where p is the number of parallel classes, c=sum B(class size,2). If all classes have size <=2 then c=b; otherwise c>b, so the criterion is n-p>=n-r, equivalent to p=r since p>=r.
+
+For a matroid with c>=1 loops, g=1, d=0 and c<=m. Every coefficient of T_M(x,0) vanishes by the factor y^c. At k=r the printed right side at t=0 is 1-c, so c>=2 is impossible. For c=1 and every i>=0, Pascal gives u_i-S_1(i)=0; for i<0, u_i=0. Thus the t=0 bound is identically zero when c=1, and all inequalities hold. In all cases, each fixed x-coefficient is a polynomial in t with nonnegative coefficients, hence convex on [0,1]. Its values at both endpoints are bounded by the affine expression F(k,t) iff all t are bounded. QED.
+
+The case of g=2 gives explicit failures, e.g. U_(1,3) direct sum U_(2,3) has n=6,r=3,c=3,b=2; and explicit passes, e.g. any rank-one matroid without loops, even with arbitrarily many parallel elements. The loop criterion supplies a separate full boundary classification.
+
+## 2. Literal dual criterion, including all coloops and series classes
+
+Write h for maximum hyperplane size, H for its count. The literal source Thm 1.7(ii) right side is the same as Thm 1.7(i) with (n,r,g,c) replaced by (n,n-r,n-h,H), **including** the signed binomial boundaries and both theta corrections. This follows termwise by B(a,j)=B(a,a-j), valid for all integers a,j under the source convention; when a<0 both sides vanish, and when j<0 or j>a both sides also vanish. The two correction hypotheses n<=(n-r)+H and k=(n-r)-(n-h)+1 or +2 are precisely r<=H and k=h-r+1 or +2. This was checked against the actual printed expressions (p.5 and p.6 indexed text, https://borowiecki.dev/pdf/2610.34985#page=5 and #page=6, direct PDF screenshot retrieval unavailable in the review environment). The polynomial identity T_M(t,y)=T_(M*)(y,t) supplies the dual bridge.
+
+Therefore for **any** M with 1<=r<n the literal all-k, all-t bound of Thm 1.7(ii) holds iff:
+* M has coloops and exactly one of them; or
+* M has no coloops, and with g*=n-h and b*=sum over rank-(g*-1) flats of M* of B(|X|-1,g*-1), one has b*>=min(H,r).
+
+If h<=n-3 and M has a contraction isomorphic to U_(2,n-h+1), the latter reduces to b*>=r: that contraction is precisely the forbidden uniform restriction of M*. When h=n-2, the dual girth-two classification says either every parallel class of M* has size at most two or its simplification is free. This is a companion dual reformulation, not an additional original question count.
+
+## 3. Exact equality and strictness of the shadow estimate at EVERY positive order
+
+Let U be any s distinct degree-D monomials in m variables, D>=1, 1<=s<=m. For l>=1, their l-step upper shadow Q_l(U) satisfies
+
+    |Q_l(U)| >= B(m+l,l+1)-B(m-s+l,l+1).
+
+Equality holds iff U={p x_j : j in J}, where p is a common degree-(D-1) monomial and J is a set of s distinct variables. This upgrades A19's first-step rigidity to every positive order.
+
+Proof. Use the original disjoint multiplier proof. For the jth selected generator, forbid one coordinate in which each earlier generator has greater exponent; products using only the remaining variables are fresh and give at least B(m-j+l,l) terms. The sum is the asserted bound. If a pair u,v has lcm of degree at least D+2, order them first. Choose a coordinate a where u exceeds v and a coordinate b where v exceeds u; the total deficits of v relative to u are at least two. The monomial v*x_a*x_b^(l-1) is not divisible by u (it repairs only one deficit unit), and lies outside the second family's forbidden-a products. It cannot occur in later families because those exclude all multiples of v. Hence strictness for every l>=1.
+
+If three generators have a common degree-(D+1) successor w, order them first. They are w/x_a,w/x_b,w/x_c for three distinct coordinates. For the third generator, forbidding just c excludes divisibility by both earlier generators. This yields B(m-2+l,l) terms instead of B(m-3+l,l), strictly more because m>=s>=3 and l>=1. Thus equality requires every pair to have a degree-(D+1) common successor and no triple to have one. For s=1 this is vacuous and every monomial is a star. For s>=2 write the first two as p*x_a and p*x_b. Any other generator not divisible by p has a coordinate c deficient relative to p. Pair adjacency to both first generators forces it to be p*x_a*x_b/x_c: in exponent notation its two single-unit transfers must delete the same c and add b or a, respectively. Then the three divide p*x_a*x_b, contradiction. Thus all generators have common p and each is p times one distinct variable. Conversely star multiples are precisely p times degree-(l+1) monomials using at least one of the variables in J, and their count is exactly the binomial difference.
+
+For an arbitrary monomial ideal I with A>=s degree-D monomials, equality in the resulting Hilbert deficit bound at D+l, l>=1, holds iff A=s, those degree-D monomials form a star, and I contains no extra monomial in degrees D through D+l beyond that star ideal. Indeed if a chosen s-set is not a star, its shadow is already strict. Otherwise any extra monomial q in those degrees outside the star ideal survives outside under multiplication to degree D+l: if a coordinate of p is deficient in q, multiply in a different coordinate (m=1 cannot have such an extra monomial); if p divides q, then q/p has positive degree supported outside J, and multiplying in one of those variables keeps q outside. The converse is immediate. Consequently strict deficit at any positive order propagates to all higher orders, and equality at any positive order forces equality at all earlier positive orders. In particular the Tutte bound, whenever valid, cannot have equality at any later index once this endpoint shadow has a strict deficit. This statement concerns the Artinian initial ideal and does not claim that every possible star is realizable by a matroid.
+
+## 4. Certificates and reproducibility
+
+* `sims/TutteExt19.lean.gz`: compressed blob e0809b3cd280873be83f0bf5c30d505e5f9d3b82, uncompressed blob 50b0e530da497f685c7395deb1e13e56614f5732. Seven strict kernel axiom reports, all standard-only. Includes all-integer binomial symmetry, exact literal dual printed expression and signed boundary equivalence, the identically-zero t=0 bound for a single loop, the exact 1-c top coefficient, and loop endpoint iff (explicit t=1 hypothesis).
+* Reproduce in a temporary directory with Lean 4.36.0-rc2: decompress Tutte19.lean.gz and TutteExt19.lean.gz, run `lean --error=hasSorry -o Tutte19.olean Tutte19.lean`, then `LEAN_PATH=. lean --error=hasSorry TutteExt19.lean`. The two certificates have 10 and 7 reports respectively. The CM/duality bridges and all-order shadow rigidity proof remain analytic.
+* `sims/tutte_ext19_check.py.gz`: compressed blob 90593abb3104670e08e48be369f2455d37799100, uncompressed 437d3910812a78e5d954137e4edc47710e589bf0. Exact complete base-family enumeration for 2<=n<=5, 1<=r<n: 487 labeled matroids, including 104 failing/167 passing girth-one and 10 failing/151 passing girth-two, all other girths passing. For each, the literal endpoint bounds, structural criterion and signed dual equality were checked. Also exhaustively checks 20,520 positive-order shadows (1<=m<=4, 1<=D<=3, 1<=s<=m, 1<=l<=3). The finite tests corroborate the unbounded proofs.
+
+Status: author-level companions, review requested, no verified-count increment. Original Q4.2 remains internally verified.

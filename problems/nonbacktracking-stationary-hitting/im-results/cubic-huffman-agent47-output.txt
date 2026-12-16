@@ -1,0 +1,5 @@
+Python exact checks (fixed seed 47):
+Huffman equals independent DP at every compatible even order 10..248 PASS
+split strict for 4997 tested L=3..4999; L=2 tie PASS
+1000 exact batch comparisons + 24 huge compressed counts PASS; max steps/bit length 8192/4099 max steps 8192
+All 14 Lean 4.36.0-rc2 declarations compiled, standard axioms only.

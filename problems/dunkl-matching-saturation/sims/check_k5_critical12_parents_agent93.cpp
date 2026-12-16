@@ -1,0 +1,7 @@
+#define main generate_main
+#include "check_k5_canon_agent93.cpp"
+#undef main
+// P is a 10-vertex complement of a 3-connected graph with a 3-cut.
+// A cut leaving 8 (resp. 7) vertices is a spanning complement biclique.
+bool parent3(const Adj&a){bool cut=false;for(int i=0;i<10;i++){if(pc(a[i])==6)cut=true;for(int j=i+1;j<10;j++){U s=a[i]&a[j];int d=pc(s);if(d>=6)return false;if(d==5)cut=true;if(d<4)continue;for(int k=j+1;k<10;k++){U t=s&a[k];int c=pc(t);if(c>=5)return false;if(c==4){cut=true;for(int l=k+1;l<10;l++)if(pc(t&a[l])>=4)return false;}}}}return cut;}
+int main(int argc,char**argv){if(argc!=4)return 1;long long start=stoll(argv[1]),end=stoll(argv[2]);ifstream in("maxdeg6_n9.bin",ios::binary);if(!in)return 2;in.seekg(start*8);unordered_set<V> types;long long parents=0,calls=0,eligible=0;for(V x;parents<end-start&&in.read((char*)&x,8);){parents++;Adj a=decode(x,9);U avail=0;for(int i=0;i<9;i++)if(pc(a[i])<6)avail|=1u<<i;for(U s=avail;;s=(s-1)&avail){if(pc(s)<=6){calls++;Adj b=a;b[9]=s;for(U t=s;t;t&=t-1)b[low(t)]|=1u<<9;if(parent3(b)){eligible++;types.insert(canon(b,10));}}if(!s)break;}}assert(parents==end-start);vector<V> out(types.begin(),types.end());sort(out.begin(),out.end());ofstream f(argv[3],ios::binary);f.write(reinterpret_cast<const char*>(out.data()),out.size()*8);cout<<"range="<<start<<":"<<end<<" calls="<<calls<<" eligible="<<eligible<<" distinct="<<out.size()<<endl;}

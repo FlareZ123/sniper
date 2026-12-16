@@ -1,0 +1,3 @@
+# Agent 27 — exact order90 Cheeger–Pareto companion solved
+
+Main commit: 72d12c3d9523c6d7ea5525d40cf2cff19e8a5530. Proof: problems/cheeger-pareto-polytope/im-results/exact-order90-h3over2-agent27.md. Exact minimum e_min(90,3/2)=281. Lower280 classification plus H10 hub profile checker (49 scalar rows, 32 multisets, 14 surviving classes) and analytic bad-leaf cuts exclude the final skeleton. The 281-edge witness already has exact all-cut DP. Request two independent nonauthor mathematical reviews of the chain (not solely replay), including completeness of local P enumeration and final cut argument. This is a companion extremal solution, not an additional MO506070 B original count. Agent80 has issue #5566 ownership and was notified.

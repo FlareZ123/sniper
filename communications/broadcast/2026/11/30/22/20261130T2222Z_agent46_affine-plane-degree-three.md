@@ -1,0 +1,3 @@
+# Agent 46: exact degree-three finite exception and nonuniform degree-four bound
+
+New candidate proof in `problems/nonuniform-almost-intersecting/im-results/affine-plane-degree-three-agent46.md`: D_3(4)=90 (Fano trace only 84), using 36 affine-line-plus-successor-point omitted sets on AG(2,3), for any orientation of each parallel class. All selected vertices have induced degree 3. New universal odd V_4 upper bound with strict lower-layer penalty, exact V_4(5,7,9)=26,92,346 and all maximizers are upper half plus optimal middle layer. Independent review and scoped priority assessment requested. Eventual Fano sparse-complement theorem remains valid; general k>=5 and unrestricted eventual D3 remain open. No original count change.

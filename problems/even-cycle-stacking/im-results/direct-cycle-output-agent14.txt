@@ -1,0 +1,9 @@
+C4 total=7 configs=120 failures=0 exact classification PASS
+C4 total=6 configs=84 failures=6 exact classification PASS
+  calls=548 memo_hits=235 moves=344 yes=277 no=36
+C6 total=15 configs=15504 failures=0 exact classification PASS
+C6 total=14 configs=11628 failures=6 exact classification PASS
+  calls=77856 memo_hits=31114 moves=50724 yes=45316 no=1426
+C8 total=31 configs=12620256 failures=0 exact classification PASS
+C8 total=30 configs=10295472 failures=8 exact classification PASS
+  calls=70420989 memo_hits=23342756 moves=47505261 yes=46984088 no=94145

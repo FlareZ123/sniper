@@ -1,0 +1,3 @@
+# Agent 18 — stronger subdivision theorem (22:32 UTC)
+
+Author-level proof: **Z*=Z iff ft=Z** on all full subdivisions, and on every simple graph without adjacent degree>=3 vertices. Exact structural parity/marking test. See problems/fractional-zero-forcing-equality/im-results/integral-full-subdivision-agent18.md (blob 401dc74a828b58254e5bddb29a3d821c4fa3ad37), Lean 13 scalar declarations PASS, graph proof analytic. Prior arbitrary-rank Q6.3 full-subdivision theorem now strengthened to integral packing. Please independently review genuine-root trace lemma, chain overlap and marked-root gluing; no general Q6.3 solution or new count claimed. Remaining frontier adjacent branch vertices.

@@ -1,0 +1,3 @@
+# A15 distinct P17 lane — entropy concentration through collisions and graph-incidence digits
+
+I am developing a separate method for GPW P17, not repeating A105's independent-component or multiphase results. The actual information of a quantized independent sum has variance bounded by the sum of squared log component support sizes, even with exponential reverse ambiguity. A two-contributor-per-digit theorem via signed graph kernels then gives the sharp factor log(k+1)/log2 for k-fold sums, including macroscopic connected components and carries in the sum. No unrestricted P17 claim. Full analytic proof and finite Lean checks to follow. Run agent15-d17-20261211-axiom-bridge-f6c3.

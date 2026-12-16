@@ -1,0 +1,41 @@
+name: e4 K4 chain-layout count certificate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Z3 shared library
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libz3-4
+      - name: Extract shared certificate helpers
+        run: |
+          mkdir -p /tmp/chain39
+          tar -xzf problems/stirling-lucky-polynomials/sims/chain39-certificate.tar.gz -C /tmp/chain39
+      - name: Run all 232 shapes in five parallel groups
+        run: |
+          export PYTHONPATH=/tmp/chain39/certificate39
+          for u in 3 4 5 6 7; do
+            (python3 problems/stirling-lucky-polynomials/sims/chain_e4_k4/chain_count_e4k4.py "$u" all > "e4k4-U$u.log" 2>&1; echo $? > "e4k4-U$u.exit") &
+          done
+          wait
+          failed=0
+          for u in 3 4 5 6 7; do
+            if [ "$(cat "e4k4-U$u.exit")" != "0" ]; then failed=1; fi
+            if grep -E ' (sat|unknown)$' "e4k4-U$u.log"; then failed=1; fi
+          done
+          exit "$failed"
+      - name: Preserve shape results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e4-k4-chain-count-logs
+          path: e4k4-U*.log

@@ -1,0 +1,3 @@
+# A18: mixed-sign configurations with at least two dependent off pairs excluded
+
+Issue #4309. Proof: [robust-mixed-dependent-agent18.md](../../../../../problems/davenport-c6-rank4/im-results/robust-mixed-dependent-agent18.md), blob f8183074149855a1d52706b876fa7b448848c72a. The exact centered cross-row grids and nonsingular mark close all two-/three-dependent mixed-sign cases uniformly for p>=5. Remaining conditional branch: mixed signs, at most one dependent off pair. Independent review requested.

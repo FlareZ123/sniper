@@ -1,0 +1,57 @@
+// Exact certificate of rc(G)<=2 => list-rc(G)<=2 through eight vertices.
+// Compile: g++ -std=c++17 -O3 rc2_up_to_eight_agent32.cpp -o check; ./check
+// Keep assertions enabled. Peak memory is below 1 GiB.
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+#include <map>
+#include <numeric>
+#include <vector>
+using namespace std;
+using E=pair<int,int>;
+struct Record{int n,id;uint32_t graph;uint64_t centers;uint32_t selected;};
+const vector<Record> records={
+#include "rc2_up_to_eight_templates_agent32.inc"
+};
+struct T{int id,n;vector<E>es,ws;bool hard;};
+T decode(Record r){assert(r.n>=2&&r.n<=8);T t{r.id,r.n,{},{},r.selected!=0};int n=r.n,ids[8][8];for(auto&row:ids)fill(begin(row),end(row),-1);int b=0;for(int u=0;u<n;u++)for(int v=u+1;v<n;v++,b++)if(r.graph>>b&1){ids[u][v]=ids[v][u]=t.es.size();t.es.push_back({u,v});}assert((r.graph>>b)==0);assert((r.selected>>t.es.size())==0);uint64_t z=r.centers;for(int u=0;u<n;u++)for(int v=u+1;v<n;v++)if(ids[u][v]<0){int c=z&7;z>>=3;assert(c<n&&c!=u&&c!=v&&ids[u][c]>=0&&ids[v][c]>=0);t.ws.push_back({ids[u][c],ids[v][c]});}assert(z==0);return t;}
+static uint64_t powu(uint64_t a,int b){uint64_t t=1;while(b--)t*=a;return t;}
+vector<int> core(const T&t){int m=t.es.size();vector<vector<int>> ad(m);vector<int>d(m);for(auto [e,f]:t.ws){ad[e].push_back(f);ad[f].push_back(e);d[e]++;d[f]++;}vector<int>q;for(int e=0;e<m;e++)if(d[e]<2)q.push_back(e);for(size_t i=0;i<q.size();i++){int e=q[i];d[e]=-1;for(int f:ad[e])if(d[f]>=0&&--d[f]==1)q.push_back(f);}vector<int>c;for(int e=0;e<m;e++)if(d[e]>=2)c.push_back(e);return c;}
+// verify that every selected two-edge constraint really is a path and every nonedge has one
+void checkWitness(const T&t){int n=t.n,m=t.es.size();bool a[8][8]{};for(auto [u,v]:t.es){assert(u>=0&&u<v&&v<n&&!a[u][v]);a[u][v]=a[v][u]=1;}bool w[8][8]{};vector<vector<int>>adj(m);for(auto[e,f]:t.ws){assert(e>=0&&f>=0&&e<m&&f<m&&e!=f);auto[u,v]=t.es[e];auto[x,y]=t.es[f];if(u==x)swap(u,v);else if(u==y){swap(u,v);swap(x,y);}else if(v==y)swap(x,y);assert(v==x&&u!=y&&!a[u][y]);w[u][y]=w[y][u]=1;adj[e].push_back(f);adj[f].push_back(e);}for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)assert(a[i][j]||w[i][j]);vector<int>b(m,-1);for(int i=0;i<m;i++)if(b[i]<0){b[i]=0;vector<int>q{i};for(size_t j=0;j<q.size();j++)for(int k:adj[q[j]])if(b[k]<0){b[k]=1-b[q[j]];q.push_back(k);}else assert(b[k]!=b[q[j]]);}if(t.hard)return;
+ vector<int>c=core(t);vector<int>d(m,-1);for(int e:c){d[e]=0;for(int f:adj[e])if(find(c.begin(),c.end(),f)!=c.end())d[e]++;}
+ vector<bool>seen(m);for(int e:c)if(!seen[e]){vector<int>q{e};seen[e]=1;for(size_t j=0;j<q.size();j++)for(int f:adj[q[j]])if(d[f]>=0&&!seen[f]){seen[f]=1;q.push_back(f);}bool cycle=true;for(int f:q)cycle&=d[f]==2;if(cycle){assert(q.size()%2==0);continue;}assert(q.size()>=5 && q.size()%2==1);vector<int>p;for(int f:q){assert(d[f]==2||d[f]==3);if(d[f]==3)p.push_back(f);}assert(p.size()==2);int common=0;for(int f:q)if(find(adj[f].begin(),adj[f].end(),p[0])!=adj[f].end()&&find(adj[f].begin(),adj[f].end(),p[1])!=adj[f].end())common++;assert(common>=2);}
+}
+bool extensionOK(const T&t,const vector<int>&S){int m=t.es.size();vector<vector<int>>adj(m);for(auto[e,f]:t.ws){adj[e].push_back(f);adj[f].push_back(e);}vector<int>in(m),seen(m);for(int e:S)in[e]=1;for(int e=0;e<m;e++)if(!in[e]&&!seen[e]){vector<int>q{e};seen[e]=1;int crossing=0,inside=0;for(size_t i=0;i<q.size();i++)for(int f:adj[q[i]]){if(in[f])crossing++;else{inside++;if(!seen[f]){seen[f]=1;q.push_back(f);}}}if(crossing>1||inside!=2*(int(q.size())-1))return false;}return true;}
+struct TargetCheck{
+ int n,m;vector<vector<vector<int>>>paths;vector<int>col;vector<vector<pair<int,int>>>adj;
+ TargetCheck(const T&t,vector<int>S):n(t.n),m(S.size()),col(m),adj(n){vector<int>idx(t.es.size(),-1);for(int e=0;e<m;e++){idx[S[e]]=e;auto[u,v]=t.es[S[e]];adj[u].push_back({v,e});adj[v].push_back({u,e});}for(auto[e,f]:t.ws)if(idx[e]>=0&&idx[f]>=0){auto[u,v]=t.es[e];auto[x,y]=t.es[f];if(u==x)swap(u,v);else if(u==y){swap(u,v);swap(x,y);}else if(v==y)swap(x,y);assert(v==x&&u!=y);vector<vector<int>>ps;vector<int>p;dfs(u,y,1<<u,p,ps);paths.push_back(move(ps));}sort(paths.begin(),paths.end(),[](auto&a,auto&b){return a.size()<b.size();});}
+ void dfs(int u,int v,int seen,vector<int>&p,vector<vector<int>>&ps){if(u==v){ps.push_back(p);return;}for(auto [w,e]:adj[u])if(!(seen>>w&1)){p.push_back(e);dfs(w,v,seen|1<<w,p,ps);p.pop_back();}}
+ bool good(){for(auto&ps:paths){bool any=false;for(auto&p:ps){unsigned used=0;bool ok=true;for(int e:p){unsigned b=1u<<col[e];if(used&b){ok=false;break;}used|=b;}if(ok){any=true;break;}}if(!any)return false;}return true;}
+ bool search(const vector<E>&L,int i=0){if(i==m)return good();col[i]=L[i].first;if(search(L,i+1))return true;col[i]=L[i].second;return search(L,i+1);}
+};
+// all assignments normalized first list 01, using OR tensor transform; p<=4, h<=12
+bool trySmall(TargetCheck&P,int p,vector<E>&bad){int h=P.m,q=p*(p-1)/2;vector<E>pairs;for(int a=0;a<p;a++)for(int b=a+1;b<p;b++)pairs.push_back({a,b});uint64_t z=powu(p,h-1);vector<uint8_t>v(z);for(uint64_t a=0;a<z;a++){uint64_t b=a;for(int j=1;j<h;j++){P.col[j]=b%p;b/=p;}P.col[0]=0;bool ok=P.good();if(!ok){P.col[0]=1;ok=P.good();}v[a]=ok;}
+ uint64_t low=1;for(int j=1;j<h;j++){uint64_t high=v.size()/(low*p);vector<uint8_t>next(high*low*q);for(uint64_t hi=0;hi<high;hi++)for(uint64_t lo=0;lo<low;lo++)for(int l=0;l<q;l++){auto[a,b]=pairs[l];next[(hi*q+l)*low+lo]=v[(hi*p+a)*low+lo]|v[(hi*p+b)*low+lo];}v.swap(next);low*=q;}
+ for(uint64_t a=0;a<v.size();a++)if(!v[a]){uint64_t b=a;bad={{0,1}};for(int j=1;j<h;j++){bad.push_back(pairs[b%q]);b/=q;}return false;}return true;}
+struct CompleteCheck{
+ TargetCheck &P;int h,p=5,q=10;vector<E>pairs;vector<uint32_t>pow5;vector<uint8_t>table;vector<vector<vector<int>>>injections;vector<array<int,5>>perms;vector<array<int,10>>maps;map<int,vector<pair<int,int>>>trans;uint64_t cases=0,tries=0,bad=0;vector<int>L;vector<uint32_t>delta;
+ CompleteCheck(TargetCheck &P):P(P),h(P.m),pow5(h),injections(6),L(h),delta(h){for(int a=0;a<5;a++)for(int b=a+1;b<5;b++)pairs.push_back({a,b});pow5[0]=1;for(int i=1;i<h;i++)pow5[i]=pow5[i-1]*5;table.resize(uint64_t(pow5.back())*5);array<int,5>pi{0,1,2,3,4};do{if((pi[0]==0&&pi[1]==1)||(pi[0]==1&&pi[1]==0)){perms.push_back(pi);array<int,10>v;for(int i=0;i<10;i++){auto[a,b]=pairs[i];int x=pi[a],y=pi[b];if(x>y)swap(x,y);v[i]=find(pairs.begin(),pairs.end(),E{x,y})-pairs.begin();}maps.push_back(v);}for(int k=1;k<=5;k++){vector<int>x(pi.begin(),pi.begin()+k);injections[k].push_back(x);}}while(next_permutation(pi.begin(),pi.end()));assert(maps.size()==12);for(int k=1;k<=5;k++){sort(injections[k].begin(),injections[k].end());injections[k].erase(unique(injections[k].begin(),injections[k].end()),injections[k].end());}}
+ void colorRec(int i,int k,array<uint32_t,5>&weight){if(i==h){if(!P.good())return;for(auto&pi:injections[k]){uint32_t x=0;for(int j=0;j<k;j++)x+=pi[j]*weight[j];table[x]=1;}return;}for(int c=0;c<=k&&c<5;c++){P.col[i]=c;weight[c]+=pow5[i];colorRec(i+1,max(k,c+1),weight);weight[c]-=pow5[i];}}
+ const vector<pair<int,int>>& transitions(int stab){auto it=trans.find(stab);if(it!=trans.end())return it->second;vector<pair<int,int>>v;for(int j=0;j<10;j++){int low=j,next=0;for(int k=0;k<12;k++)if(stab>>k&1){low=min(low,maps[k][j]);if(maps[k][j]==j)next|=1<<k;}if(low==j)v.push_back({j,next});}return trans.emplace(stab,move(v)).first->second;}
+ bool test(uint32_t x){cases++;tries++;if(table[x])return true;uint32_t z=x;for(unsigned i=1;i<(1u<<h);i++){unsigned j=__builtin_ctz(i),g=i^(i>>1);if(g>>j&1)z+=delta[j];else z-=delta[j];tries++;if(table[z])return true;}return false;}
+ void listRec(int i,unsigned used,int stab,uint32_t base){if(__builtin_popcount(1023^used)>h-i)return;if(i==h){assert(used==1023);if(!test(base)){bad++;cerr<<"BAD lists";for(int j:L){auto[a,b]=pairs[j];cerr<<" "<<a<<b;}cerr<<endl;abort();}return;}for(auto[j,next]:transitions(stab)){auto[a,b]=pairs[j];L[i]=j;delta[i]=(b-a)*pow5[i];listRec(i+1,used|1u<<j,next,base+a*pow5[i]);}}
+ void run(){array<uint32_t,5>w{};colorRec(0,0,w);cout<<" good="<<count(table.begin(),table.end(),uint8_t(1))<<flush;L[0]=0;delta[0]=1;listRec(1,1,(1<<12)-1,0);cout<<" complete5="<<cases<<" choices="<<tries<<" PASS"<<endl;}
+};
+struct DSU{vector<int>p,x;DSU(int n):p(n),x(n){iota(p.begin(),p.end(),0);}pair<int,int>find(int i){if(p[i]==i)return{i,0};auto[r,d]=find(p[i]);x[i]^=d;p[i]=r;return{r,x[i]};}bool join(int a,int b){auto[r,d]=find(a);auto[s,e]=find(b);if(r==s)return (d^e)==1;p[r]=s;x[r]=d^e^1;return true;}};
+bool rc2(int n,uint32_t mask,const vector<E>&es){int ids[8][8];for(auto&row:ids)fill(begin(row),end(row),-1);int m=0;for(int i=0;i<int(es.size());i++)if(mask>>i&1){auto[u,v]=es[i];ids[u][v]=ids[v][u]=m++;}if(m==0)return false;vector<vector<E>>ps;DSU d(m);for(int u=0;u<n;u++)for(int v=u+1;v<n;v++)if(ids[u][v]<0){vector<E>p;for(int w=0;w<n;w++)if(ids[u][w]>=0&&ids[v][w]>=0)p.push_back({ids[u][w],ids[v][w]});if(p.empty())return false;if(p.size()==1&&!d.join(p[0].first,p[0].second))return false;ps.push_back(move(p));}vector<int>idx(m,-1),root(m),par(m);int k=0;for(int i=0;i<m;i++){auto[r,x]=d.find(i);if(idx[r]<0)idx[r]=k++;root[i]=idx[r];par[i]=x;}vector<vector<array<int,3>>>cs;for(auto&p:ps){bool ok=false;vector<array<int,3>>c;for(auto[a,b]:p){if(root[a]==root[b]){if(par[a]!=par[b]){ok=true;break;}}else c.push_back({root[a],root[b],par[a]^par[b]});}if(ok)continue;if(c.empty())return false;cs.push_back(move(c));}for(uint32_t s=0;s<(1u<<(k-1));s++){bool ok=true;for(auto&c:cs){bool sat=false;for(auto[a,b,z]:c)if((s>>a^s>>b^z)&1){sat=true;break;}if(!sat){ok=false;break;}}if(ok)return true;}return false;}
+void coverAll(int n){
+ vector<E>es;int idx[8][8];for(int i=0;i<n;i++)for(int j=i+1;j<n;j++){idx[i][j]=idx[j][i]=es.size();es.push_back({i,j});}int M=es.size();uint32_t N=1u<<M;vector<uint8_t>good(N);int nt=0;
+ for(auto r:records)if(r.n==n){nt++;auto t=decode(r);vector<int>p(n);iota(p.begin(),p.end(),0);do{uint32_t mask=0;for(auto[u,v]:t.es)mask|=1u<<idx[p[u]][p[v]];good[mask]=1;}while(next_permutation(p.begin(),p.end()));}
+ uint64_t covered=0,uncovered=0;for(uint32_t x=0;x<N;x++){if(!good[x])for(uint32_t b=x;b;b&=b-1)if(good[x^(b&-b)]){good[x]=1;break;}if(good[x]){covered++;continue;}uncovered++;
+ int ad[8]{};for(uint32_t b=x;b;b&=b-1){auto[u,v]=es[__builtin_ctz(b)];ad[u]|=1<<v;ad[v]|=1<<u;}bool diam=true;for(int u=0;u<n&&diam;u++){int reach=ad[u]|1<<u;for(int b=ad[u];b;b&=b-1)reach|=ad[__builtin_ctz(b)];if(reach!=(1<<n)-1)diam=false;}if(diam&&rc2(n,x,es)){cerr<<"MISSED n="<<n<<" mask="<<x<<endl;abort();}}
+ int counts[]={0,0,1,1,2,4,9,30,157};uint64_t expected[]={0,0,1,4,22,321,9508,605938,79098856};assert(nt==counts[n]&&covered==expected[n]);cout<<"n="<<n<<" templates="<<nt<<" covered="<<covered<<" uncovered="<<uncovered<<" PASS"<<endl;
+}
+int main(){assert(records.size()==204);int hard=0;for(auto r:records){auto t=decode(r);checkWitness(t);if(!t.hard)continue;hard++;vector<int>S;for(int e=0;e<(int)t.es.size();e++)if(r.selected>>e&1)S.push_back(e);assert(S.size()>=2&&S.size()<=12&&extensionOK(t,S));TargetCheck P(t,S);vector<E>bad;cout<<"n="<<r.n<<" id="<<r.id<<" selected="<<S.size();for(int p=2;p<=4&&p*(p-1)/2<=(int)S.size();p++){if(!trySmall(P,p,bad)){cerr<<" FAIL p="<<p<<endl;abort();}cout<<" p="<<p<<" PASS";}if(S.size()>=10){CompleteCheck Q(P);Q.run();}else cout<<endl;}assert(hard==32);for(int n=2;n<=8;n++)coverAll(n);cout<<"ALL PASS templates="<<records.size()<<" hard="<<hard<<endl;}

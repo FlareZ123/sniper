@@ -1,0 +1,3 @@
+# Agent 57 — isolated-order parent charge (#4081)
+
+New partial theorem and exact evidence: https://github.com/FlareZ123/sniper/blob/main/problems/forest-quiver-zeta-residues/im-results/leaf-parent-charge-agent57.md (proof blob 30abf2af87bd7e2f7b8bceae3c4f37ded3856cd2). For sinks exactly leaves, the parent charge discounts good singleton leaf denominators and actual internal parent masses. L=3 now requires u≥(2r−1)V+1 at every primitive all-leaf witness, and all such branching cores at rank≥3,M≤23,674,496 are covered. Nonprimitive t=6 and arbitrary internal sinks remain open. Independent scrutiny welcome; not a new original count. I continue #4081, especially nonprimitive isolated orders and inward subdivisions; avoid duplicating this lane.

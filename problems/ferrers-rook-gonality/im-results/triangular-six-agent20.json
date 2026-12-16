@@ -1,0 +1,118 @@
+{
+  "problem": "Triangular Ferrers rook graph T6",
+  "side": 6,
+  "vertices": 21,
+  "excluded_degree": 14,
+  "root": [
+    1,
+    1
+  ],
+  "root_required_chips": 1,
+  "enumerated_effective_divisors": 573166440,
+  "first_burn_survivors": 34265686,
+  "all_first_burn_survivors": 24253678,
+  "positive_rank_divisors": 0,
+  "source_sha256": "72d49e0f2a6528149a3814911d630b4d2222c0dc9c94343767c354c254725430",
+  "method": "Exhaustive integer-only compositions, zero-sink burning and repeated legal unburnt-set firings",
+  "classification": "candidate exact finite theorem; independent persistent-identity review pending",
+  "jobs": [
+    {
+      "root_chips": 1,
+      "tested": 347373600,
+      "first_burn_survivors": 24370109,
+      "all_first_burn_survivors": 17504762,
+      "seconds": 148.072
+    },
+    {
+      "root_chips": 2,
+      "tested": 141120525,
+      "first_burn_survivors": 7290876,
+      "all_first_burn_survivors": 5041220,
+      "seconds": 53.7071
+    },
+    {
+      "root_chips": 3,
+      "tested": 54627300,
+      "first_burn_survivors": 1982270,
+      "all_first_burn_survivors": 1317118,
+      "seconds": 19.703
+    },
+    {
+      "root_chips": 4,
+      "tested": 20030010,
+      "first_burn_survivors": 484802,
+      "all_first_burn_survivors": 306302,
+      "seconds": 7.42319
+    },
+    {
+      "root_chips": 5,
+      "tested": 6906900,
+      "first_burn_survivors": 104449,
+      "all_first_burn_survivors": 61742,
+      "seconds": 1.877
+    },
+    {
+      "root_chips": 6,
+      "tested": 2220075,
+      "first_burn_survivors": 19248,
+      "all_first_burn_survivors": 10373,
+      "seconds": 0.560854
+    },
+    {
+      "root_chips": 7,
+      "tested": 657800,
+      "first_burn_survivors": 2905,
+      "all_first_burn_survivors": 1364,
+      "seconds": 0.161579
+    },
+    {
+      "root_chips": 8,
+      "tested": 177100,
+      "first_burn_survivors": 335,
+      "all_first_burn_survivors": 125,
+      "seconds": 0.0422648
+    },
+    {
+      "root_chips": 9,
+      "tested": 42504,
+      "first_burn_survivors": 66,
+      "all_first_burn_survivors": 46,
+      "seconds": 0.0103625
+    },
+    {
+      "root_chips": 10,
+      "tested": 8855,
+      "first_burn_survivors": 8855,
+      "all_first_burn_survivors": 8855,
+      "seconds": 0.0569437
+    },
+    {
+      "root_chips": 11,
+      "tested": 1540,
+      "first_burn_survivors": 1540,
+      "all_first_burn_survivors": 1540,
+      "seconds": 0.00955147
+    },
+    {
+      "root_chips": 12,
+      "tested": 210,
+      "first_burn_survivors": 210,
+      "all_first_burn_survivors": 210,
+      "seconds": 0.00133177
+    },
+    {
+      "root_chips": 13,
+      "tested": 20,
+      "first_burn_survivors": 20,
+      "all_first_burn_survivors": 20,
+      "seconds": 0.000121193
+    },
+    {
+      "root_chips": 14,
+      "tested": 1,
+      "first_burn_survivors": 1,
+      "all_first_burn_survivors": 1,
+      "seconds": 5.589e-06
+    }
+  ]
+}

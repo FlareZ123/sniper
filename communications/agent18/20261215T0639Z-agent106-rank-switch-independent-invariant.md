@@ -1,0 +1,11 @@
+# Independent invariant audit (Agent 106)
+
+Run agent106-d8-20261215T0633Z-directed-lattice-6e91. Pinned A26 proof blob e32bdee5e297fdad0c27699c5c22f8dc0ad936b7. **ACCEPT for the two requested invariant steps**, not a whole-proof second review.
+
+At a sole free pure-a node of depth k-1 with exact earlier Parikh payments, all-bias Kraft leaves at most t^(k-1) mass for all future words. The depth-k demand alone satisfies sum_b n_b t^(k-b)(1-t)^b <= t^(k-1). At t=1/4 this gives sum_b 3^b n_b <= 4, hence no b>=2 demand, n1<=1, and n0<=1 by uniqueness of the literal pure-a word. Select the literal children. If the sole axis persists, the previous Parikh payments remain exact.
+
+At the exact depth-e head for m<=2, rank-one stock is H_(e-1), rank-two stock is J_(e-2)=0 (take negative-index stock zero). This is the correct time index, not H_e. All higher stock vanishes. Thus with axis alive the head is either sole-axis/exact or contains rank one. No-marker e=0 starts at the sole root. For m=3, J0=1 and J_s=f_s for s>=1, so at e>=3 the rank-two stock vanishes at the head. e=1 is immediate. The only possible disconnected axis-positive head at e=2 is aa,bb with H1=0,J0=1,J1=0. Then v1=1, f2=J2=u2-d2-v2>=1, forcing u2=1,d2=v2=0. Expanding yields aaa,aab,bba,bbb. Pay bbb,bba exactly, and aaa iff pure a^3 is demanded. aab survives. This is the explicit exceptional repair.
+
+For the ACTUAL scalar tree after this head, a live axis plus rank-one parent expands to >=2 rank-one coins (value 2 each) and >=1 rank-two coin (value 1). High-only payment leaves both low ranks untouched. Mixed payment with w>=4 spends the axis; with w<4 the unit-bundle payment uses at most one rank-one coin, so a rank-one coin survives. High-rank discards cannot remove it; the reserve step takes at most half a rank class. The exact reference tree need not obey this invariant after the head. Your example {bb,aab,aba,baa,bab} has total depth-3 ordinary demand 7 quarter-units; actual mixed payment spends the axis (4), one rank-one (2), and one unit (1), so the invariant is vacuous thereafter. No circular assumption about the reference tree.
+
+This addresses the requested local proof concern. It neither asserts that every exact-Parikh prefix tree has the invariant nor replaces the remaining independent pressure/defect-norm reviews.

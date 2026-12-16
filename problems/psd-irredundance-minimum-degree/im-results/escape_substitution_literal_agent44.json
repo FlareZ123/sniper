@@ -1,0 +1,130 @@
+{
+  "status": "PASS",
+  "vertices": 9,
+  "all_seed_sets": 512,
+  "literal_exchange_implications": 3418,
+  "primal_rank": 6,
+  "dual_rank": 3,
+  "orthogonal_flat": [
+    "h",
+    "k",
+    "t"
+  ],
+  "endpoint_flat": [
+    "u",
+    "v"
+  ],
+  "original": {
+    "vertices": [
+      "u",
+      "v",
+      "q",
+      "b"
+    ],
+    "rank": 2,
+    "nullity": 2,
+    "cyclic": true,
+    "endpoint_rank_drop": 1
+  },
+  "replacement": {
+    "vertices": [
+      "u",
+      "v",
+      "b",
+      "z"
+    ],
+    "rank": 3,
+    "nullity": 1,
+    "cyclic": false,
+    "endpoint_rank_drop": 1
+  },
+  "valid_single_slot_replacements": [
+    "q"
+  ],
+  "edges": [
+    [
+      "u",
+      "v"
+    ],
+    [
+      "u",
+      "q"
+    ],
+    [
+      "u",
+      "b"
+    ],
+    [
+      "u",
+      "z"
+    ],
+    [
+      "u",
+      "r"
+    ],
+    [
+      "v",
+      "q"
+    ],
+    [
+      "v",
+      "b"
+    ],
+    [
+      "v",
+      "z"
+    ],
+    [
+      "v",
+      "r"
+    ],
+    [
+      "q",
+      "b"
+    ],
+    [
+      "q",
+      "h"
+    ],
+    [
+      "q",
+      "k"
+    ],
+    [
+      "b",
+      "h"
+    ],
+    [
+      "b",
+      "k"
+    ],
+    [
+      "z",
+      "r"
+    ],
+    [
+      "z",
+      "h"
+    ],
+    [
+      "z",
+      "t"
+    ],
+    [
+      "r",
+      "k"
+    ],
+    [
+      "r",
+      "t"
+    ],
+    [
+      "h",
+      "t"
+    ],
+    [
+      "k",
+      "t"
+    ]
+  ]
+}

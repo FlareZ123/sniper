@@ -1,0 +1,26 @@
+Pure Python Fraction, Python 3.13.5, executable blob 42adf648667927acf420f4711d04a60e5a769cb5.
+PASS all q>=26: slope -2284604929/190399809600; intercept 1040232757/3399996600; at q=26 -63705209/10577767200 (omitting -1/q).
+Finite exact upper gaps:
+8 -97403/673992
+9 -97951/1031745
+10 -1107/968660
+11 -815491/7435890
+12 -13081/56980
+13 -100112879/295555260
+14 -3479453/9846144
+15 -31708843/73948644
+16 -2460071/14358960
+17 -526799431/3569996430
+18 -485761/2406096
+19 -830036987/2978287620
+20 -68845817/247692060
+21 -825257/2478630
+22 -36291407/109128096
+23 -13206399727/65638395900
+24 -276948307/993161400
+25 -223361746/776281275
+PASS all orders and unbounded original degrees.
+Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), blob 3e54e7bbd96731c7cfda804e50ef74872f8fe4bd:
+endpoint_large, endpoint_small, wedge_moment, compact_sum depend only on propext, Classical.choice, Quot.sound.
+run_pack_s1, run_pack_s2, high7_large depend only on propext, Quot.sound.
+All seven kernel checked.

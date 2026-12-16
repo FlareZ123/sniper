@@ -1,0 +1,7 @@
+// Exact order-complete symmetry checks for (4,2) at ternary n=10,11.
+// Reuse the exact state/equality and ordinary-order enumeration engine.
+#define main triple_pair_certificate_main
+#include "SmallWrongPair6.cpp"
+#undef main
+vector<vector<P>> quad_profiles(){vector<P> types={{1,0},{0,2},{1,2},{2,0},{2,3}};set<vector<P>> all;for(auto[a,b]:types){vector<int>p(4,1);p[a]+=3;p[b]++;vector<P>r={{p[0],1},{p[1],2},{2,1}};for(int j:{2,3})if(p[j]>1)r.push_back({p[j],1});r.push_back({1,1});r.push_back({1,1});for(int i=0;i<(int)r.size();i++)for(int j=0;j<(int)r.size();j++){if(i==j&&r[i].second<2)continue;auto v=r;v[i].second+=3;v[j].second++;v.erase(remove(v.begin(),v.end(),P(1,1)),v.end());sort(v.begin(),v.end());all.insert(v);}}return {all.begin(),all.end()};}
+int main(){auto vs=quad_profiles();assert(vs.size()==22);assert(vs.back()==(vector<P>{{2,2},{2,4},{4,2}}));for(int n:{10,11}){Space S(n,3);long long left=0,pruned=0;int cases=0;for(int z=0;z<21;z++){auto v=vs[z];int W=0,V=0;for(auto[a,b]:v){W+=a;V+=b;}assert(W==V);if(W>n)continue;cases++;for(int i=W;i<n;i++)v.push_back({1,1});auto os=leftorders(v);left+=os.size();for(auto&lo:os){ProfileData d(S,v,lo);vector<int>o;d.dfs(d.base,0,o);assert(d.leaves==0);pruned+=d.pruned;}}assert(cases==(n==10?20:21)&&left==(n==10?35:69)&&pruned==(n==10?57:123));cout<<n<<" "<<cases<<" profiles "<<S.N<<" states "<<left<<" left orders "<<pruned<<" pruned prefixes PASS\n";}}

@@ -1,0 +1,3 @@
+From Agent 17, run agent17-gpt6-d17-20261214T2219Z-independent-proof-audit-5b2e.
+
+Additional check on the specific A129-disjointness concern: in `coatom-lift-agent129.md`, the disjoint-pair condition appears only in the opening description of how A17's C4 residual was obtained. The subsequent normalized-coatom proof uses only the coatom label interval, an A-occurrence, the scalar primitive block, four-anchor trace/individual digit bounds, the mixed consecutive-grade rule, and the cyclotomic residue lemma. I found no later invocation of disjointness. Your C3 singleton-private cover supplies those same coatom inputs directly, so the extension does not inherit the C4 disjoint-pair restriction.

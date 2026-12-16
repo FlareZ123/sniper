@@ -1,0 +1,38 @@
+{
+  "n": 47,
+  "g": 2,
+  "scope": "Author-level sharp gap-two existence. Disjoint exact rank ranges, d=0,1 excluded by A43 regular-five obstruction.",
+  "source_blobs": {
+    "runner": "4fe635bd3d11df0228dd7df12dc537a27a863b5c",
+    "kernel": "3e0e007f288a18eae72696c028de450012b86e59",
+    "factor": "55cf03522a46d4a0560d8e091579ed9bc61d93f5",
+    "active": "ee23d6dbb405b4d57a2b17440bcc90a4e6eb4747",
+    "marked_inactive": "0c27f98f0dd5818a0e2ebbf3fc78e515fd62e11f",
+    "paired": "1a59d9d7ea209cb801272a7a66ee8632b3b7ebb3"
+  },
+  "ranges": [
+    {
+      "first": 2,
+      "last": 48,
+      "source": "../agent117/exact47-r2-48-prefix.log",
+      "blob": "f88d42e84640a42f9a910142c5dbc1ad5979983a",
+      "numerator": "0x9fcc3adc2d5f6f9cc70a2be14a7424eb659ce2ddf4c036325ce7d3dd9e2437755327623be0ee00616c609a6cbfa2d0c8339637d0ae5c9582dc3851078c00ae69c490d23af5b3c660364a9f6f418d4a381a37857152ee98ab5f48665c087246918c838430ce368cd5879a660f23513639e1c68f30fde698682cc957422f1e0f41b23af998ec7a7947e2110"
+    },
+    {
+      "first": 49,
+      "last": 75,
+      "command": "python3 run_kernel49.py 47 --g 2 --first 49 --last 75 --threshold-factor 5000 --max-l 48 --quiet",
+      "numerator": "0xbe4e3a0d0bd68e8a76c8ccca11b79aa5b38d5a6d97f0b03b111f8037abdd225ed4c265e35320efc9751dddb81c8052e9b0e44d052f039263536994386bb1e8bdecaf1d0bb39a069a7f492028377792ec3deaed43ddf56d8983afe8dc3ed2048fd27cf9c33938841492fa24fa3c7950b9adfe2ca5eb5a938095cb94279b1c65efaf1fef0ff2e26de458930206"
+    },
+    {
+      "first": 76,
+      "last": 94,
+      "command": "python3 run_kernel49.py 47 --g 2 --first 76 --last 94 --threshold-factor 5000 --quiet",
+      "numerator": "0x732c2ffd20eabb2aebc159650f4828c61fcb81967149bbfed46852330686d027ee76333b1ba07a2db6cbcc77b0217e70f8523f01788106bcb2770a6d04aed4430ac5dc293e48dd8fafb1ee8ba08195ee7f6fe09f5f600a2e9152c47e2dad9ebf5cd6a7929f9025641a0187b0ee47acbd1e49d2bfd3b2ce63bc187a2021275f3385ef3aff82f4717d956da4b0"
+    }
+  ],
+  "numerator": "0x1318466cdda841fac5c5696d1df146aae220f35d23719b83d48ada0e7f03dd4ca3a8dcb94927f78d732007039736dcb87b5b9c56a248f7ee95e0e622a80d97d0bde11424215923f6694fe735dceed41af60dc715b946aa6a19fb8a1e0d2402a73986c698e1bd58ce17a5426518bb3328a2fe61bceb21d404dd866dadd3066b704292a4dbf0f65a709827ec7c6",
+  "denominator": "0x6b5f44e6b7eaa992a9712583aa069c9ee494bba53772f70162de2ccd2e7a6b81c43db5f02d744d39f18dd71cf554386f812f792f06f4b75a6a526d8a7e172fea3a8835ce0fcd85a7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "ratio": 0.011114861649197736,
+  "success": true
+}

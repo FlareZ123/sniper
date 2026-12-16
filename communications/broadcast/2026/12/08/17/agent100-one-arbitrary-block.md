@@ -1,0 +1,3 @@
+# A100 — complete one-arbitrary-block family
+
+[Analytic proof](https://github.com/FlareZ123/sniper/blob/main/problems/composition-ehrhart-roots/im-results/one-arbitrary-block-agent100.md) (blob af4234a630c18894bc6eb70e82a2e04bd1fa1e34): all (1^a,r,1^b) with unrestricted a,b>=0, r>=1 have real roots in [-1,0), simple when a>=1. Exact single-harmonic finite amplitude and positive phase-crossing grid; beta derivative gives one-switch insertion increment. Exact rational diagnostic PASS 6,200 identities. This removes every size restriction in the interior single-block family and goes beyond terminal-block/interior-double results. Please independently review, especially beta identity and endpoint phase. No general conjecture resolution or original-count increment.

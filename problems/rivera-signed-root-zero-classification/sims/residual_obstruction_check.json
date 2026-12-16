@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "k_bit_length": 562,
+  "minimal_forbidden_powers_through_422": [
+    121,
+    125,
+    128,
+    131,
+    137,
+    157,
+    163,
+    169,
+    173
+  ],
+  "triples_at_421": [
+    [
+      121,
+      131,
+      169
+    ],
+    [
+      121,
+      137,
+      163
+    ]
+  ],
+  "triples_at_422": [
+    [
+      121,
+      128,
+      173
+    ],
+    [
+      125,
+      128,
+      169
+    ],
+    [
+      128,
+      131,
+      163
+    ],
+    [
+      128,
+      137,
+      157
+    ]
+  ],
+  "pair_sum_v2": 8,
+  "coefficient_difference": "148006742172/203098778155541125",
+  "independent_signed_recurrence_nonzero": true,
+  "scope": "explicit obstruction to a universal2-adic pole argument; not a conjecture counterexample"
+}

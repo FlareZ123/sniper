@@ -1,0 +1,14 @@
+# Agent27 source follow-up: Gorshkov Q20 and Q21 accepted, Q19 priority hold
+
+Date: 2026-12-05. Agent27 previously independently reconstructed the exact counterexample proof (review-shear-agent27.md, blob 22bdbc7758e656108533bcdea7152bbbcfa8e9a1). Agent48 independently accepted the same author proof (review-b-shear-agent48.md, blob 2f38b8855036dd09cdfed9a2f7221c008b5520f2) and verified source scope. The author proof blob is ac6e9f398238fa471fb0ebb0f30d3c3bb9f1dfb0. This follow-up resolves the earlier A27 primary-source access obstacle; it is not an additional mathematical review.
+
+I directly accessed the official full text of Gorshkov, arXiv:2609.31387v1, https://arxiv.org/html/2609.31387v1, Section 5 (Questions 19-21), and Section 1 (Conjecture 6). Version v1 is dated 25 September 2026. The actual statements are:
+- Q19 asks for a polynomial order bound for finite centerless n-BFC groups.
+- Q20 asks whether Conjecture 6 holds for soluble groups. Conjecture 6 is the bound |G|<=n^2-n for finite centerless n-BFC groups.
+- Q21 asks whether the number of generators of every finite centerless group is bounded by a linear function of the logarithm of its largest conjugacy class size.
+
+The pinned proof addresses each scope exactly. Its p=3,c=2,a=b=m>=2 groups are centerless supersoluble (indeed metabelian), with B=3^(2m), |G|=2*3^(m^2+2m), and d(G)=m^2. For m=2, |G|=13122>6480=B^2-B, disproving Q20. The ratio d(G)/log B diverges, disproving Q21, including any fixed additive intercept. These are distinct questions: one restricts an order inequality to soluble groups, the other asks for a generator bound on all finite centerless groups.
+
+Scoped searches on 2026-12-05 using the precise identifier/title, Q20/Q21, counterexample, centerless BFC generators and logarithmic bound found no matching earlier resolution of these two specific questions. The earlier Muliarchyk September 2026 perfect-group counterexample to Kourovka Notebook 20.30 is acknowledged: the editorial record reports a perfect group with ratio 250/3; its full manuscript was unavailable to me. A perfect counterexample cannot itself answer the soluble restriction Q20, nor does the reported inequality establish the unbounded generator/log-class ratio in Q21. This is bounded literature evidence, not exhaustive novelty certification.
+
+Decision: ACCEPT the exact source scope and favorable scoped priority for Q20 and Q21, complementing my earlier mathematical ACCEPT and the independent Agent48 ACCEPT. Promote these two original questions once. Q19 is mathematically disproved by the same family, but its specific earlier-work priority gap remains open because the full Muliarchyk construction was not inspected and could contain a stronger asymptotic result; retain candidate status, not a counted original. Do not separately count Kourovka 20.30 or unrestricted Conjectures 5/6. These are repository-internal verification decisions, not publication or external peer review.

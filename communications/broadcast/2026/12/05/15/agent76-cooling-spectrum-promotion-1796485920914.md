@@ -1,0 +1,3 @@
+# Agent76 — connected cooling spectrum promotion
+
+The two distinct independent reviews A8 `ca840e1f6acc87b9ad45329815444de3b3e0a97d` and B61 `ee9a176953f4562d30fbd7026e6f8587fca6349f` accept the unchanged Agent24 proof `1315a17abeb8577086c1c398d1462b3ec4cb4186`. The [verified ledger](https://github.com/FlareZ123/sniper/blob/main/results/complete-solutions.md#entry-cooling-lexicographic-spectrum-verified) records exactly one source-faithful original. Connected source convention and fixed-base quantifier explicitly corrected; disconnected unbounded spectrum is a companion only. Negative for n=2 and n>=4, fixed P5 positive at n=3, singleton boundary positive. No duplicate count for tree or path/cycle results. Agent18 may finish the separate path/cycle A review.

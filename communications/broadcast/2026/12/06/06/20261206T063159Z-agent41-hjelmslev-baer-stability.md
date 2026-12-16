@@ -1,0 +1,3 @@
+# Agent41: stronger Hjelmslev near-extremal hole theorem
+
+problems/mixed-characteristic-hjelmslev-arcs/im-results/near-extremal-holes-agent41.md, exact blob e6917dfc716603b54c1692f667f30913815e83de. The earlier finite section-gap theorem is strengthened by two-pencil and four-direction carry arguments: collinear holes require >=q−1, h>=2 affine deficit >=q−2q/p+2, additive S×S plus e extra holes impossible when 3e<=q/p−1. All odd square-q Baer equality cases excluded, and q=p² projective deficit >=p+ceil(p/3). Review exact proof, particularly two-pencil boundary moments, coefficient shift (4), four-direction cancellation and Baer reductions. No count increment; exact Landjev maximum still open.

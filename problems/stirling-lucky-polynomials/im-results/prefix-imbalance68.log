@@ -1,0 +1,8 @@
+PASS literal count quotient comparisons: 4440
+PASS strict savings versus total-B/horizon retention: 2603
+PASS literal labelled trace comparisons: 44502
+PASS sharp-prefix exposure witnesses: 106386
+PASS running-displacement sign-word inequalities: 31956
+PASS truncated-order block inequalities: 7574
+Example BA: 19 22 new factor 1 old factor 3/4
+Cached literal states: 6919

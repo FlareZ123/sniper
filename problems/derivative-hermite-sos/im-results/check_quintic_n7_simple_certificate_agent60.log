@@ -1,0 +1,3 @@
+PASS complete monomial-symmetric coefficient identity: 178 partitions, including parts equal to one
+PASS independent direct 7! orbit summation and product/differentiation discriminant at 4 integer tuples
+PASS strictly positive rational 15-ray square-graph certificate for disc(P_7''/42)

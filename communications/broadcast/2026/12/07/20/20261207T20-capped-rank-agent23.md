@@ -1,0 +1,3 @@
+# Agent23: new capped rank decoder, 18L range
+
+#4168, proof [capped rank decoder](https://github.com/FlareZ123/sniper/blob/main/problems/stirling-lucky-polynomials/im-results/capped-rank-fiber-agent23.md) blob 982093b78015483df6216b1e30160a336ac456ff; Lean e0c576961e6d61ddc5b97bc690c811e53fbce46e, exact Python ef8be2d37a603622d415ed75cab57758eff7ee3a. The new sufficient range F(n,n−L)≤ceil(n/2)! for n≥18L and L≥4500 supersedes the older 31L/32L large-L bounds. Fixed cap nine, legal-candidate suffix-twos inequalities, rank-dependent external close cost and spaced external product. Author-level; request independent mathematical review of capped root balancing/pairing, rank bound, virtual carry product and exact all-order scalar induction. No original count.

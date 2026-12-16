@@ -1,0 +1,66 @@
+--- coupled_matching_agent29_fast.cpp
++++ coupled_matching_agent29_dsu.cpp
+@@ -112,13 +112,55 @@
+   for(int v=0;v<V;v++)for(int i=0;i<5;i++)for(int u=v;u<V;u++)for(int j=0;j<5;j++){if(u==v&&j<=i)continue;bool clash=false;for(int a:views[v][i])for(int b:views[u][j])clash|=a==b;assert(!clash||Hh[v][i]!=Hh[u][j]);}
+   cout<<"FULL RULE VERIFIED\n";}
+ }
+-struct Tot{uint64_t reps=0,interiorFail=0,forcedFail=0,endpointFail=0,epReps=0,scalar=0,pairs=0,partitions=0,local=0,arc=0,dfs=0,sat=0;};
+-int main(int argc,char**argv){setup();initPatterns();int k=argc>1?atoi(argv[1]):12;assert(k>=1&&k<=12);auto reps=representatives(k);int start=argc>2?atoi(argv[2]):0,stop=argc>3?atoi(argv[3]):(int)reps.size();assert(start>=0&&start<=stop&&stop<=(int)reps.size());bool interiorFirst=argc>4?atoi(argv[4])!=0:true;cout<<"MATCHINGS "<<matchings.size()<<" REPS "<<reps.size()<<" RANGE "<<start<<" "<<stop<<" INTERIOR_FIRST "<<interiorFirst<<endl;Tot t;auto begin=chrono::steady_clock::now();
+- for(int z=start;z<stop;z++){U S=reps[z];++t.reps;prepare(S);bool interiorChecked=false,interiorOK=true;auto interior=[&](){if(!interiorChecked){auto d=initial(false);interiorOK=propagate(d,ALLV,false)&&dfs(d,false);interiorChecked=true;}return interiorOK;};
+-  if(interiorFirst&&!interior()){++t.interiorFail;continue;}int rank;auto Uu=indicators(S,rank);t.scalar+=Uu.size();U forced=ALLE;for(auto&a:Uu)forced&=a.constant;if(forced!=S){++t.forcedFail;continue;}uint64_t pcount=0;bool found=false;for(size_t i=0;i<Uu.size();i++){auto a=Uu[i];for(size_t j=i;j<Uu.size();j++){auto b=Uu[j];if(a.m&b.m)continue;U c=ALLP^a.m^b.m;if(c<b.m)continue;++t.pairs;if((a.constant&b.constant)!=S)continue;++pcount;++t.partitions;
+-    if(!interior())continue;for(int i=0;i<P;i++)endpoints[i]=a.m>>i&1?0:b.m>>i&1?1:2;auto d=initial(true);bool nonempty=true;for(auto&x:d)nonempty&=x.any();if(!nonempty){++t.local;continue;}if(!propagate(d,ALLV,true)){++t.arc;continue;}++t.dfs;if(dfs(d,true)){++t.sat;cout<<"SAT REP "<<z<<" S "<<S<<" MASKS "<<a.m<<" "<<b.m<<" "<<c<<endl;literal(S,true);return 0;}}}
+-  if(!pcount)++t.endpointFail;else{++t.epReps;if(!interiorOK)++t.interiorFail;cout<<"REP "<<z<<" S "<<S<<" GF2_RANK "<<rank<<" SCALAR "<<Uu.size()<<" PARTITIONS "<<pcount<<" INTERIOR "<<interiorOK<<endl;}
+-  if((z+1)%100==0)cerr<<"progress "<<z+1<<" nodes "<<nodes<<" arcs "<<arcs<<" partitions "<<t.partitions<<" secs "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<endl;
++// Independent endpoint enumeration by disjoint multiset-equality branches.
++// A direct orientation takes precedence. The crossed branch additionally
++// requires the first pair to have distinct colors, so the two branches
++// cover each actual partition exactly once.
++struct Eq{int a,b,c,d;};
++array<array<Pair,6>,E> ep;
++vector<Eq> equations;
++struct DSU{
++ array<int,P> r;array<U,P> neq{};
++ DSU(){iota(r.begin(),r.end(),0);}
++ bool join(int a,int b){a=r[a];b=r[b];if(a==b)return true;if(neq[a]>>b&1)return false;if(a>b)swap(a,b);
++  for(int &x:r)if(x==b)x=a;for(U z=neq[b];z;z&=z-1){int v=low(z);neq[v]=(neq[v]&~(1ull<<b))|(1ull<<a);}neq[a]|=neq[b];neq[b]=0;return true;}
++ bool distinct(int a,int b){a=r[a];b=r[b];if(a==b)return false;neq[a]|=1ull<<b;neq[b]|=1ull<<a;return true;}
++};
++uint64_t epNodes=0,colorNodes=0,forced=0,epLeaves=0,partitions=0,fullArc=0,fullDFS=0,fullLocal=0,viableReps=0,interiorFail=0;
++bool found=false;
++int repID;U maskS;
++array<int,P> labels;
++array<vector<int>,P> occ;
++int pairSig(int a,int b){if(a>b)swap(a,b);return a*(P+3)+b;}
++bool extraForced(const DSU&d){for(U z=ALLE^maskS;z;z&=z-1){int e=low(z),p=pairSig(d.r[ep[e][0][0]],d.r[ep[e][0][1]]);bool eq=true;for(int j=1;j<6;j++){auto q=ep[e][j];if(pairSig(d.r[q[0]],d.r[q[1]])!=p){eq=false;break;}}if(eq)return true;}return false;}
++// Check the exact constant mask at a partial assignment using distinct formal
++// labels for the unassigned components: a forced equality cannot be undone.
++bool extraForcedColor(const DSU&d,const vector<int>&affected){for(int e:affected){if(maskS>>e&1)continue;int p=pairSig(labels[d.r[ep[e][0][0]]],labels[d.r[ep[e][0][1]]]);bool eq=true;for(int j=1;j<6;j++){auto q=ep[e][j];if(pairSig(labels[d.r[q[0]]],labels[d.r[q[1]]])!=p){eq=false;break;}}if(eq)return true;}return false;}
++void checkFull(const DSU&d){++partitions;for(int i=0;i<P;i++)endpoints[i]=labels[d.r[i]];
++ auto dom=initial(true);bool nonempty=true;for(auto&x:dom)nonempty&=x.any();if(!nonempty){++fullLocal;return;}if(!propagate(dom,ALLV,true)){++fullArc;return;}++fullDFS;if(dfs(dom,true)){found=true;cout<<"SAT REP "<<repID<<" S "<<maskS<<endl;literal(maskS,true);}}
++void coloring(const DSU&d,const vector<int>&roots,const vector<vector<int>>&affected,int i,int next){if(found)return;++colorNodes;if(i==(int)roots.size()){checkFull(d);return;}int a=roots[i];unsigned forbid=0;for(U z=d.neq[a];z;z&=z-1){int x=labels[low(z)];if(x<3)forbid|=1u<<x;}
++ for(int c=0;c<=min(2,next);c++)if(!(forbid>>c&1)){labels[a]=c;if(!extraForcedColor(d,affected[i]))coloring(d,roots,affected,i+1,max(next,c+1));labels[a]=a+3;}}
++// Larger group and inequality degree first. Any fixed component order works
++// for first-occurrence color normalization.
++void leaf(const DSU&d){++epLeaves;vector<int>roots;array<int,P>size{};for(int i=0;i<P;i++)size[d.r[i]]++;for(int i=0;i<P;i++)if(d.r[i]==i)roots.push_back(i);sort(roots.begin(),roots.end(),[&](int a,int b){return 5*pc(d.neq[a])+size[a]>5*pc(d.neq[b])+size[b];});
++ vector<vector<int>>affected(roots.size());for(int i=0;i<(int)roots.size();i++){U es=0;for(int j=0;j<P;j++)if(d.r[j]==roots[i])for(int e:occ[j])es|=1ull<<e;for(U z=es;z;z&=z-1)affected[i].push_back(low(z));}for(int i=0;i<P;i++)labels[i]=i+3;
++ coloring(d,roots,affected,0,0);
++}
++bool interiorChecked,interiorOK;
++bool interior(){if(!interiorChecked){auto d=initial(false);interiorOK=propagate(d,ALLV,false)&&dfs(d,false);interiorChecked=true;}return interiorOK;}
++void rec(DSU d){if(found)return;++epNodes;while(true){bool changed=false;int branch=-1;DSU b0,b1;for(int i=0;i<(int)equations.size();i++){auto q=equations[i];int a=d.r[q.a],b=d.r[q.b],c=d.r[q.c],e=d.r[q.d];if(pairSig(a,b)==pairSig(c,e))continue;
++ DSU x=d,y=d;bool ok0=x.join(a,c)&&x.join(b,e);bool ok1=y.distinct(a,b)&&y.join(a,e)&&y.join(b,c);
++ if(!ok0&&!ok1)return;if(ok0!=ok1){d=ok0?x:y;changed=true;break;}if(branch<0){branch=i;b0=x;b1=y;}}
++ if(changed)continue;
++ if(extraForced(d)){++forced;return;}
++ if(branch<0){if(interior())leaf(d);return;}
++ rec(b0);rec(b1);return;
++ }}
++int main(int argc,char**argv){setup();initPatterns();for(int e=0;e<E;e++)for(int j=0;j<6;j++){U z=epPairs[e][j];int a=low(z),b=low(z&(z-1));ep[e][j]={a,b};occ[a].push_back(e);occ[b].push_back(e);}
++ int k=argc>1?atoi(argv[1]):12;assert(k>=0&&k<=12);auto reps=representatives(k);int start=argc>2?atoi(argv[2]):0,stop=argc>3?atoi(argv[3]):(int)reps.size();assert(start>=0&&start<=stop&&stop<=(int)reps.size());cout<<"MATCHINGS "<<matchings.size()<<" REPS "<<reps.size()<<" RANGE "<<start<<" "<<stop<<endl;auto begin=chrono::steady_clock::now();
++ for(repID=start;repID<stop;repID++){maskS=reps[repID];prepare(maskS);equations.clear();for(U z=maskS;z;z&=z-1){int e=low(z);auto p=ep[e][0];for(int j=1;j<6;j++){auto q=ep[e][j];equations.push_back({p[0],p[1],q[0],q[1]});}}
++  interiorChecked=false;interiorOK=true;auto p0=partitions;rec(DSU{});if(found)return 0;if(interiorChecked&&!interiorOK)++interiorFail;if(partitions>p0){++viableReps;cout<<"REP "<<repID<<" S "<<maskS<<" PARTITIONS "<<partitions-p0<<endl;}
++  if((repID+1)%100==0)cerr<<"progress "<<repID+1<<" epnodes "<<epNodes<<" colors "<<colorNodes<<" partitions "<<partitions<<" secs "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<endl;
+  }
+- cout<<"UNSAT RANGE "<<start<<" "<<stop<<" reps "<<t.reps<<" interior_fail "<<t.interiorFail<<" forced_fail "<<t.forcedFail<<" endpoint_fail "<<t.endpointFail<<" endpoint_reps "<<t.epReps<<" scalar "<<t.scalar<<" pairs "<<t.pairs<<" partitions "<<t.partitions<<" local "<<t.local<<" arc "<<t.arc<<" dfs "<<t.dfs<<" sat "<<t.sat<<" nodes "<<nodes<<" arc_steps "<<arcs<<" seconds "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<endl;
++ cout<<"UNSAT RANGE "<<start<<" "<<stop<<" reps "<<stop-start<<" interior_fail "<<interiorFail<<" forced "<<forced<<" leaves "<<epLeaves<<" viable "<<viableReps<<" partitions "<<partitions<<" local "<<fullLocal<<" arc "<<fullArc<<" dfs "<<fullDFS<<" epnodes "<<epNodes<<" colors "<<colorNodes<<" nodes "<<nodes<<" arc_steps "<<arcs<<" seconds "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<endl;
+ }

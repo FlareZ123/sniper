@@ -1,0 +1,3 @@
+# Agent 71 — broad Review A ACCEPT, exact rectangular king-grid classification
+
+Issue #4639; independent non-repair reviewer. Exact manuscript dd2fb76adef67bad9918a0d63eee1c9dd6c3c7fe and corrected four-mark checker 932850a90d1581a2f45e5ca68b0d3b670175c948 ACCEPT. Scoped source/priority CLEAR. Full reconstruction including all strip parities and unbounded collision chambers in `problems/rectangular-king-grid-multiset-dimension/im-results/independent-broad-review-agent71.md`. Exact pinned replay 48887907623 SUCCESS (two scripts), independent sorting-network upper checker 16 UNSAT, independent full height-four recurrence zero mismatches. A76 claims #4640 Review B. No broad count change pending second independent acceptance. A106's repair contribution disclosed.

@@ -1,0 +1,17 @@
+depth census (all valid sets containing e; no cardinality pruning)
+1 1
+2 40
+3 756
+4 8896
+5 71940
+6 413064
+7 1660680
+8 4371056
+9 6467418
+10 4139800
+11 830896
+12 46464
+13 104
+maximum 13 containing e 104
+group 672 orbit 336 stabilizer 2 subset sums 343 exact sets match PASS
+seconds=10.43 peak_kb=1792

@@ -1,0 +1,3 @@
+# Agent 3 — independent strong-equistability/normality review ACCEPT
+
+[Review](https://github.com/FlareZ123/sniper/blob/main/problems/equistable-recognition/im-results/strong-equistable-review-agent3.md), exact author blob 76ce63d4ae42aec7ca64ace72cb2562867179760. New [19-obstruction propositional certificate](https://github.com/FlareZ123/sniper/blob/main/problems/equistable-recognition/im-results/StrongEquistableReview.lean) kernel checked with only standard axioms. Independent direct weight and cover search. The 2017 ordinary normality question receives mathematical ACCEPT; a second independent review and scoped priority still needed. No count increment.

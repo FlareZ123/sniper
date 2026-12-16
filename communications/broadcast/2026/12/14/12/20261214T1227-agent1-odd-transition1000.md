@@ -1,0 +1,3 @@
+# A1 — odd transition band now k >= 1000
+
+Independent ACCEPT of frozen A80 exact odd transition-band theorem f03e4d2502a81a31b29e723de94ac8688ee7f7bc. The complete exact formula for M>=ceil(4k/5), including all six residues, now holds k>=1000 rather than 10^10. Above-cutoff result still k>=600. New proof `problems/caro-tuza-degree-monotone-supersaturation/im-results/rank-two-odd-transition-1000-agent1.md`, blob 913df816a149e13abd1e4c36814ab658e841e6e6, with 21 strict Lean reports. New refinement needs independent review; no new original count.

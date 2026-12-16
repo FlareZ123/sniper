@@ -1,0 +1,286 @@
+{
+  "lean_version": "4.36.0-rc2",
+  "allowed_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "scope": "Actual matching conditions and filtered occupation/edge counts. Equality, sharpness, stability and extra-arbitrary-label corollary are analytic unless explicitly included below.",
+  "runs": [
+    {
+      "run": 49343958059,
+      "source": "AllCyclicTernaryCleanGap129.lean",
+      "diagnostics": [
+        {
+          "manifest": "manifest.json",
+          "manifest_sha256": "65456f85ed33e2fbe9c9f6e49a07ba79cac714e7acf9e7685c9bcf28fc06d8e7",
+          "schema": "sniper-lean-statement-audit-v1",
+          "source": "problems/ouyang-unbounded-avoiding-set/sims/AllCyclicTernaryCleanGap129.lean",
+          "source_blob": "509154e79e1c1a5835f1367321f96a038bf58155",
+          "claimed_revision": "67f48739d23e4cd9822b02d91f6399c08dab2102",
+          "status": "statements-match-within-allowlist",
+          "named_audit_exit": 0,
+          "phases": {
+            "statement_check": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 1.169
+            }
+          },
+          "declarations_count": 11,
+          "matched_declarations_count": 11
+        },
+        {
+          "manifest": "named-audit/manifest.json",
+          "manifest_sha256": "bc60d3eb37d0b9064d170fba31130de2a1b68bf352fab3aa7989bd622b34f1c9",
+          "schema": 1,
+          "source": "problems/ouyang-unbounded-avoiding-set/sims/AllCyclicTernaryCleanGap129.lean",
+          "source_blob": "509154e79e1c1a5835f1367321f96a038bf58155",
+          "claimed_revision": "67f48739d23e4cd9822b02d91f6399c08dab2102",
+          "status": "audited-within-allowlist",
+          "phases": {
+            "compile": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 0.966
+            },
+            "kernel_replay": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 0.766
+            },
+            "audit": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 0.365
+            }
+          },
+          "cases": [],
+          "outside_allowlist_count": 0,
+          "outside_allowlist": [],
+          "declarations_count": 11
+        }
+      ]
+    },
+    {
+      "run": 49345057648,
+      "source": "AllTernaryEndpoint129.lean",
+      "diagnostics": [
+        {
+          "manifest": "manifest.json",
+          "manifest_sha256": "f8fd3c39d3b1ada1be4fe33b05546c13cee39a37059aac592d79b23c5fe8e100",
+          "schema": "sniper-lean-statement-audit-v1",
+          "source": "problems/ouyang-unbounded-avoiding-set/sims/AllTernaryEndpoint129.lean",
+          "source_blob": "dedb687ebe1bc6784b03ff6783367cccd050abc1",
+          "claimed_revision": "0d0e07b056c60fb979d3196505baec07748c4179",
+          "status": "statements-match-within-allowlist",
+          "named_audit_exit": 0,
+          "phases": {
+            "statement_check": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 0.867
+            }
+          },
+          "declarations_count": 2,
+          "matched_declarations_count": 2
+        },
+        {
+          "manifest": "named-audit/manifest.json",
+          "manifest_sha256": "f6e5fc9212f489aefadd6e31b0f09bea4c5e69d32721fee86183c1869c82ca81",
+          "schema": 1,
+          "source": "problems/ouyang-unbounded-avoiding-set/sims/AllTernaryEndpoint129.lean",
+          "source_blob": "dedb687ebe1bc6784b03ff6783367cccd050abc1",
+          "claimed_revision": "0d0e07b056c60fb979d3196505baec07748c4179",
+          "status": "audited-within-allowlist",
+          "phases": {
+            "compile": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 0.716
+            },
+            "kernel_replay": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 0.615
+            },
+            "audit": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 0.315
+            }
+          },
+          "cases": [],
+          "outside_allowlist_count": 0,
+          "outside_allowlist": [],
+          "declarations_count": 2
+        }
+      ]
+    },
+    {
+      "run": 49346310267,
+      "source": "AllTernaryUnitCount129.lean",
+      "diagnostics": [
+        {
+          "manifest": "manifest.json",
+          "manifest_sha256": "eaeec399be93b15e0ae03f315e7588283c12aff9572c50de8df984242f2fb0f3",
+          "schema": "sniper-lean-statement-audit-v1",
+          "source": "problems/ouyang-unbounded-avoiding-set/sims/AllTernaryUnitCount129.lean",
+          "source_blob": "570d142c4973a251b28f8b5af97fd89788dd6bbd",
+          "claimed_revision": "90ca1738ee46111b63cf3dc2404a51bcb3750626",
+          "status": "statements-match-within-allowlist",
+          "named_audit_exit": 0,
+          "phases": {
+            "statement_check": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 0.917
+            }
+          },
+          "declarations_count": 3,
+          "matched_declarations_count": 3
+        },
+        {
+          "manifest": "named-audit/manifest.json",
+          "manifest_sha256": "b4ca29d0a4328d65636074c9ec9798dc4d6960c18ccf0947e5bd7d7f3e0b42e4",
+          "schema": 1,
+          "source": "problems/ouyang-unbounded-avoiding-set/sims/AllTernaryUnitCount129.lean",
+          "source_blob": "570d142c4973a251b28f8b5af97fd89788dd6bbd",
+          "claimed_revision": "90ca1738ee46111b63cf3dc2404a51bcb3750626",
+          "status": "audited-within-allowlist",
+          "phases": {
+            "compile": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 1.469
+            },
+            "kernel_replay": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 0.967
+            },
+            "audit": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 0.315
+            }
+          },
+          "cases": [],
+          "outside_allowlist_count": 0,
+          "outside_allowlist": [],
+          "declarations_count": 3
+        }
+      ]
+    },
+    {
+      "run": 49346819091,
+      "source": "AllTernaryDensity129.lean",
+      "diagnostics": [
+        {
+          "manifest": "manifest.json",
+          "manifest_sha256": "c6f9f12b84f49aa74ff17d95a7bfc400741d7c828866cf5c50f0e163985807dd",
+          "schema": "sniper-lean-statement-audit-v1",
+          "source": "problems/ouyang-unbounded-avoiding-set/sims/AllTernaryDensity129.lean",
+          "source_blob": "e6e96ba530ada3e396306154686e45de9bce7f0a",
+          "claimed_revision": "73cdaa167b521ee0787bd65a3e3d9a453fb3625b",
+          "status": "statements-match-within-allowlist",
+          "named_audit_exit": 0,
+          "phases": {
+            "statement_check": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 1.167
+            }
+          },
+          "declarations_count": 16,
+          "matched_declarations_count": 16
+        },
+        {
+          "manifest": "named-audit/manifest.json",
+          "manifest_sha256": "984e826ddcf26c7f439cd11e595427d141eba2f47ad3c64322da1e65906e0cf3",
+          "schema": 1,
+          "source": "problems/ouyang-unbounded-avoiding-set/sims/AllTernaryDensity129.lean",
+          "source_blob": "e6e96ba530ada3e396306154686e45de9bce7f0a",
+          "claimed_revision": "73cdaa167b521ee0787bd65a3e3d9a453fb3625b",
+          "status": "audited-within-allowlist",
+          "phases": {
+            "compile": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 1.418
+            },
+            "kernel_replay": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 0.867
+            },
+            "audit": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 0.315
+            }
+          },
+          "cases": [],
+          "outside_allowlist_count": 0,
+          "outside_allowlist": [],
+          "declarations_count": 16
+        }
+      ]
+    },
+    {
+      "run": 49349608248,
+      "source": "AllTernaryRepresentations129.lean",
+      "diagnostics": [
+        {
+          "manifest": "manifest.json",
+          "manifest_sha256": "7927a1e2243085603de72434f1f7a36ee481afbc57d5d9d74dc1b7330bb59d0a",
+          "schema": "sniper-lean-statement-audit-v1",
+          "source": "problems/ouyang-unbounded-avoiding-set/sims/AllTernaryRepresentations129.lean",
+          "source_blob": "223fe435e086dc3d8b250cc26e3d62b71998018e",
+          "claimed_revision": "f4466f8dfac5ccb61b1fb3946fc395657126b99d",
+          "status": "statements-match-within-allowlist",
+          "named_audit_exit": 0,
+          "phases": {
+            "statement_check": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 1.066
+            }
+          },
+          "declarations_count": 10,
+          "matched_declarations_count": 10
+        },
+        {
+          "manifest": "named-audit/manifest.json",
+          "manifest_sha256": "a16ee614465b877248157737fffe0de8a786003986f183c2bcd959193390f644",
+          "schema": 1,
+          "source": "problems/ouyang-unbounded-avoiding-set/sims/AllTernaryRepresentations129.lean",
+          "source_blob": "223fe435e086dc3d8b250cc26e3d62b71998018e",
+          "claimed_revision": "f4466f8dfac5ccb61b1fb3946fc395657126b99d",
+          "status": "audited-within-allowlist",
+          "phases": {
+            "compile": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 2.626
+            },
+            "kernel_replay": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 1.418
+            },
+            "audit": {
+              "status": "pass",
+              "exit_code": 0,
+              "seconds": 0.314
+            }
+          },
+          "cases": [],
+          "outside_allowlist_count": 0,
+          "outside_allowlist": [],
+          "declarations_count": 10
+        }
+      ]
+    }
+  ]
+}

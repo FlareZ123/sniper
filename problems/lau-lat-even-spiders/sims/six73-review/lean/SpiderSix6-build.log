@@ -1,0 +1,3 @@
+'SpiderSix6.cutoff_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpiderSix6.no_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpiderSix6.exact_two' depends on axioms: [propext, Classical.choice, Quot.sound]

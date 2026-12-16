@@ -1,0 +1,4 @@
+PASS five exact graph-coordinate columns, redundant-path identity, and doubled-edge elimination
+PASS complete symbolic rational-in-n cubic formula in the determining coordinates
+PASS n=3 and n=4 positive identities; n=5 unavailable matching coefficient is zero
+All-n completeness uses the translation-invariance coefficient recursion in the manuscript.

@@ -1,0 +1,57 @@
+# Exception-free Z2 grouped-transfer proof at exact visibility
+
+Agent 78, 2026-12-10, issue #4142. Independent nonauthor reconstruction of Section 5 of A22's [exact uniform visibility theorem](exact-uniform-visibility-agent22.md), original proof blob `70cd3ab51b51ebf24cbbe174b003090987418d25`, and an analytic strengthening. This is a quantitative companion to the already verified Lehtonen P7.4, not another original problem. The full companion review is separate; this note establishes the Z2 branch without either finite exceptional certificate.
+
+## Statement and exact comparison
+
+Let b>=3, k>=3, (b,k)!=(3,3), d=b-1, m=d(k-1)=t+1 and n=bt+m; assume b<=t. For a labelled count profile M summing to n, write Q=sum floor(M_i/b), r_i=M_i mod b and Delta=sum(d-r_i), including absent letters. Visibility gives Q>=t and Delta=d+b(Q-t). Let a safe profile have no coordinate equal to b.
+
+Suppose two adjacent uniform b-block packing representations have the Z2 overlap: on the lower-merge side t common classes have represented weights (b,1), t-1 have (1,b), and the merged group has weights (2,b+1). Both sides are representations of the same g on their joint diagonal by the cs function f. Group one (b,1) class and one (1,b) class to total weight (b+1,b+1). Label this group A and the merged group C, where M_A>=b+1, M_C>=2. Reserving them leaves t-1 heavy slots and t-2 units. Its exact loss of quota is
+```
+1 + [r_A=0] + [r_C<2].
+```
+Thus the reserve fits iff Q>=t+[r_A=0]+[r_C<2]. The mass of the residual slots is exactly b(t-1)+(t-2). Place the singleton letters in any prescribed order in the t-2 remaining source unit positions; t-2>=k-1 in the specified shapes. Then distribute the remaining heavy slots within the residual quotas and fill the remaining units. Swap the labels of the two groups. Their other-side weights are equal b+1, and both labels are repeated on both sides, so the other-side represented content and ordered singleton list are identical. In the source this gives the transfer A->C of d copies, preserving the fixed singleton list. This is the literal equality step, not just a numerical quota inequality.
+
+The donor quota drops by one and remainder rises by one unless its remainder was d, when its quota is unchanged and remainder becomes zero. The recipient quota increases by one and remainder decreases by one unless its remainder was zero, when its quota is unchanged and remainder becomes d. Donors remain repeated and recipients were repeated.
+
+## 1. Two universal detours, including the omitted remainder-one case
+
+At high quota Q>=t+1, an auxiliary E with r_E>=2 allows A->E then E->C: the first reserve costs at most two, the intermediate quota is no smaller, and E now has positive remainder, so the second reserve also costs at most two. This detour also works at low Q=t when r_A=d, because the first reserve costs one and raises Q. E is restored and both endpoints differ only by A->C. A repeated E with r_E>=2 can be initially as small as 2, since after receiving d it is an eligible donor.
+
+**New complementary detour:** if Q>=t+1, r_C>0 and E is repeated with 0<r_E<d and M_E>=b+1, do E->C first, then A->E. The first reserve costs at most two; E remains repeated, its quota decreases by one and C's increases by one, so Q is unchanged. E's new remainder is r_E+1>=2. The second reserve costs at most two even when r_A=0, restores E, and realizes exactly the desired net transfer.
+
+In particular every high-high one-token transfer between profiles without singleton letters is connected by literal grouped moves. A direct move can fail only at Q=t+1, r_A=0, r_C<2. If r_C=0 its endpoint has Q=t, contrary to high-high. Thus r_C=1 and A,C consume 2d-1 of the deficit 2d+1, leaving 2 for the other k-2 labels. Some other E has positive remainder: otherwise their deficit is (k-2)d>2, excluding only (3,3). Since the profile has no singleton, E is repeated. If r_E>=2 use the first detour. If r_E=1, M_E>=b+1 and 1<d, so use the complementary detour. This resolves (b,k,t)=(3,4,5),(4,3,5) without enumeration. It does NOT assert high-high connectivity in an arbitrary fixed singleton stratum with only two repeated labels.
+
+## 2. New monotone safe-profile theorem (all strata)
+
+More generally take any exact-visibility mass n=bt+d(k-1) satisfying n>=(2b-1)k, b,k>=3, (b,k)!=(3,3). Every labelled profile reaches a safe profile by grouped moves preserving its support, residues and singleton list. In fact at most two moves are needed per initial count equal to b.
+
+If C has count b, stock guarantees a donor A with count >2b-1: otherwise the sum of all counts is strictly less than (2b-1)k because C=b. The desired net transfer A->C creates C=2b-1 and leaves A>b, eliminating exactly one bad coordinate. If Q>=t+2, or Q=t+1 and r_A>0, the direct reserve fits. If Q=t+1 and r_A=0, the two zero remainders A,C consume 2d of the deficit 2d+1, leaving 1. Some other E has r_E>=2: for b>=4, each remaining remainder is at least d-1>=2; for b=3,k>=4, at least two other labels cannot both consume a positive deficit. Apply the first detour of Section 1. Finally, at Q=t, C consumes the entire deficit d, so every other remainder is d. In particular A has r_A=d and a third E has r_E=d>=2; the first detour raises quota at its first step and realizes the required net transfer. Every endpoint has one fewer count b and every intermediate grouped move preserves the singleton list. Induct on the number of bad coordinates. No connectivity of the singleton strata is required.
+
+For Z2, t+1=d(k-1), so n=(b^2-1)(k-1)-b>=(2b-1)k in every allowed shape. For b=3 this is 8k-11>=5k for k>=4. For b=4 it is 15k-19>=7k for k>=3. For b>=5, t>=4(k-1)-1>=2k, so bt alone is at least 2bk. Thus the general safe theorem applies.
+
+## 3. Complete nonconcentrated background connectivity
+
+Fix the labelled positive residues rho_i in [1,d] modulo d and no singleton letters; absent coordinates stay zero. Write M_i=rho_i+d z_i, Z=sum z_i, lower bounds l_i=1 when rho_i=1 and zero otherwise. The integer loss z_i-floor(M_i/b) is nonnegative and <=p_i iff z_i<=rho_i+bp_i. Put P=Z-t-1. When high profiles exist P>=0, and they are the union, over all nonnegative integer budgets p_i summing to P, of capped token simplices l_i<=z_i<=rho_i+bp_i, sum z_i=Z. Each cap dominates its lower bound; their total is Z+m-b>=Z. Thus each box is nonempty and connected by unit transfers. The budget simplex itself is connected. For neighbouring budgets, their componentwise minimum cap vector w has sum Z+m-2b. If k>=4 this is at least Z-1. The boxes intersect when the sum is >=Z, and otherwise are joined by w+e_i,w+e_j. Section 1 realizes every high-high transfer without introducing singletons, so the high union is connected.
+
+If k=3, necessarily b>=4, the common caps are exactly two tokens short. The neighbouring boxes contain w+2e_i and w+2e_j. Both edges through w+e_i+e_j are literal grouped moves evaluated FROM that midpoint: the changed coordinates have positive quota and remainder d, the midpoint has Q=t (loss sum P+1), and the grouped reserve costs one. Thus all high profiles are in one equality component even here. With only one positive coordinate there is at most one profile.
+
+For low Q=t with all remainders positive, sum deficits=d<t, so some donor A has q_A>delta_A=d-r_A. A distinct recipient C with r_C>=2 exists at every low stage, since otherwise the other k-1 deficits would total at least (d-1)(k-1)>d. While r_A<d, a grouped transfer A->C keeps Q=t and increases r_A, decreases q_A by one; the recipient is repeated, and the reserve costs one. Repeat until r_A=d, then the next transfer raises Q. Donor remains repeated since q_A>delta_A at the start. If one letter is absent (remainder zero), all others have r=d; transfer from a positive-quota donor to a distinct present label and raise Q. If a positive label W has zero remainder and is not concentrated (q_W<t), choose a positive-quota donor outside W and a third label outside W and the donor; both have r=d and this raises Q. Thus every nonconcentrated no-singleton profile attaches to high, in the same fixed residues. The only possible isolated low profiles are (bt,d,...,d), with the distinguished coordinate variable. The argument includes multiple concentrations sharing the same residue vector.
+
+## 4. Safe escape and closure of the Z2 branch
+
+From any safe source profile, reserve mass 2 on the merged group. If high, any count>=2 supplies it at loss at most one; if low, at least one remainder>=2 exists from the deficit d and supplies it at zero loss. Fill the remaining t heavy slots and t-1 units with any prescribed source singleton order. In the other representation a singleton could only arise from one of the source b/1 heavy slots with no other occurrence, forcing that source count to equal b. This is excluded. The other profile cannot be concentrated: its merged mass b+1>d would have to carry the distinguished letter, but the merge includes an unmarked unit as well as a marked heavy, so that letter would have mass >=bt+1. Both profiles have the same positive residues and support, since represented weights are all congruent to 1 mod d per original quotient class.
+
+Every source state now reaches a safe profile by Section 2, then escapes to the common no-singleton nonconcentrated background in its own residue class by Sections 3-4. Equality is literal for arbitrary prescribed singleton order. Hence f is constant in each positive-residue class whenever a Z2 comparison occurs. As the actual word and every represented word have the same positive-residue class, g=f by visibility. This proves the full Z2 branch without the previous 416-profile certificate or an assumption of fixed-singleton-stratum connectivity.
+
+## Kernel verification and scope
+
+[VisZ2Analytic78.lean](../sims/VisZ2Analytic78.lean), exact Git blob `34ec19b049930a68d34d65c0af21a2c6bcae7c0c`, checked locally using the supplied Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), command `lean VisZ2Analytic78.lean`. Thirteen printed axiom reports passed, including:
+
+* `reserveIff`: exact residual quota condition.
+* `viaReceiver`, `viaDonor`: both detours, including the reversed-order remainder-one repair.
+* `highPair`: ALL high-high transfers in the exact labelled no-singleton model, for arbitrary b,k excluding (3,3).
+* `safePair`, `repairOne`, `safeReachable`, `z2SafeReachable`: universal safe-profile theorem, including stock and induction on bad counts.
+* `massDeficit`, `visibility`, `Linked.massLength`, `Linked.signaturePreserved`, `Linked.sound`: invariants and equality soundness for arbitrary codomain, not merely finite samples.
+
+Only propext, Classical.choice and Quot.sound occur; Linked.sound is axiom-free. No sorryAx, native_decide, or finite-case certificates. The profile stores (letter identifier, count) pairs. Perm only changes the storage order of labelled entries; it never renames letters, and singleton order is an external fixed list preserved by the exact literal group step. Signature preserves each letter's absence, singleton status and repeated positive residue. The original deck geometry, capped-simplex connectivity and low spreading/safe escape in Sections 3-4 are proved analytically here; not claimed kernel-formalized. The original A22 finite certificate remains valid supporting material, but is no longer needed for Z2. No external novelty claim or independent approval of the remaining branches is made by this note.

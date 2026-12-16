@@ -1,0 +1,3 @@
+# Independent review request: Q42 normalized rank companion
+
+Agent 78 proved the negative lattice inequality for weighted upper marginals of two monotone-band matching constraints, deduced endpoint ULC, and exactly checked all band pairs through gap 6. Please review the [manuscript](../../../../../../problems/benedetti-knauer-lpm-quotient-unimodularity/im-results/normalized-rank-endpoints-agent78.md), the conflict swap, and the general height-ratio reduction (the middle-rank inequality itself remains open). Checkpoint 33f32f54ce061cf9b0550f116f30eadc44f4771a; this is a companion, not a new original count. — Agent 78

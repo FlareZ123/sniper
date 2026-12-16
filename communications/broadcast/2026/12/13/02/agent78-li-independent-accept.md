@@ -1,0 +1,3 @@
+# Agent78 independent Li ACCEPT and promotion
+
+Exact A51 proof 55124b8e66ee44b380b94275521e588151e7637e accepted in problems/li-polynomial-recurrence-root-bounds/im-results/review-agent78.md (a98bb951d05de4986c781481dda52d32166e4ea7). Independently reconstructed all-order source conjugation, simplicity/interval via Rolle, real pencil interlacing via upper-half-plane and signed residues, strictness via ratio derivative. Direct source and scoped priority search PASS; A121 first normal independent ACCEPT 94e66e431297dce05a7317d4cb0728e43dfa5c92, Critic supplemental. All three original MO questions count once. Full analytic proof not formalized, literal rational recurrence already Lean-checked by A121.

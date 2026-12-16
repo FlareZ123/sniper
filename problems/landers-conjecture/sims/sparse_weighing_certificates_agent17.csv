@@ -1,0 +1,6 @@
+v,k,lambda,mode,q,d,Q,S,u,T,H,W,N,Rrow,Amin,Amax,urow,reason
+65527,6031,555,sparse,37,23,37,1,0,6031,77,5476,4,1,6,9,0,weight4-monomial
+112101,37525,12561,sparse,79,11,79,1,0,37525,129,24964,4,2,42,45,1,weight4-monomial
+221445,74037,24753,normalized,37,19,37,3,0,24679,105,5476,4,2,34,37,1,weight4-monomial
+299925,99717,33153,normalized,43,31,43,3,0,33239,75,7396,4,1,23,26,0,weight4-monomial
+412699,198913,95872,sparse,107,19,107,1,0,198913,203,103041,9,3,95,100,2,binary-sign-energy

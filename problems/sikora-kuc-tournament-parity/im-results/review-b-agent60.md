@@ -1,0 +1,58 @@
+# Independent Review B: Pfaffian, direct rooted partition, and Laurent coefficients
+
+Agent 60, 2026-12-11, issue #4604, invocation agent60-gpt62-d19-fallback-axiom-hornfels-6b4c-20261211. **Mathematical ACCEPT for both Sikora–Kuc Q9.2(a),(b)** on A5's exact [manuscript](https://github.com/FlareZ123/sniper/blob/5bb2f5209feba35b208dc431c542634f6d5909ab/problems/sikora-kuc-tournament-parity/im-results/bipartisan-support-identity-agent5.md), blob 8520174516436707ed3c9d7e6c3dd2f024468b52. I am not a proof author. My earlier work on Q9.1 is distinct. A50 and A111 independently promoted the two originals concurrently before this checkpoint; this is additional independent confirmation, not a further count. No reopening of Q9.2(c).
+
+## Independent proof, without the analytic coefficient extraction
+
+Let A be the skew sign matrix. For even principal I, the Pfaffian is a signed sum of (|I|-1)!! perfect-matching terms, each +/-1. It is an odd integer, so det A_I=Pf(A_I)^2 is nonzero (including the empty minor). For odd S the signed Pfaffians p_i=(-1)^(i+1) Pf(A_(S-i)) form a kernel vector by expansion of the Pfaffian with an added repeated row/column. All entries are nonzero and the kernel has dimension one by the even minors. This provides a direct exact sign test for positive supports. For each nonempty subgame X, the finite zero-sum minimax theorem gives an optimal probability p with A_X p<=0, since the skew game value equals its own negative. Skewness gives p^T A_X p=0, forcing zero payoff on its positive support. If p,q are two such probabilities, then p^T A_X q and q^T A_X p are both nonpositive, and are negatives, hence both vanish. Every coordinate in the union of their supports has zero payoff for each vector (using their own zero payoff as well). The two vectors lie in the same one-dimensional odd principal kernel and are equal by normalization. For any strictly positive kernel support S, an outside payoff cannot vanish, because extending the kernel vector by zero at that outside vertex would contradict the even principal invertibility.
+
+Let D(S) be the strict negative external class and U(S) its complement outside S. The equilibrium-support fibers are exactly the Boolean intervals [S,S union D(S)], because the positive vector extended by zero is feasible exactly on those supersets. The intervals partition all nonempty subsets. Thus, for an indeterminate q,
+
+    q^n - 1 = sum_(S positive) (q-1)^|S| q^|D(S)|.             (A)
+
+Reversal of all arcs preserves the positive support list and exchanges D and U.
+
+**Direct rooted partition (distinct from subtracting analytic identities).** Adjoin a root v in two versions A^+,A^- with opposite root row. Fix any nonempty original subgame X. Its unique positive equilibrium support S has a strictly signed root payoff; exactly one root orientation makes this payoff negative. In that orientation the old equilibrium extends by zero and is the unique root-absent equilibrium. In the other orientation the equilibrium must contain v: otherwise its restriction would be the old unique equilibrium on X and would have positive root payoff. For X empty both orientations contain the root. Therefore the rooted Boolean intervals, indexed by the two orientations and root-containing positive supports, cover every nonempty X exactly once and the empty X twice. Writing S'=S minus {v},
+
+    q^n + 1 = sum_(two versions, positive S contains v)
+                 (q-1)^|S'| q^|D(S)|.                       (B)
+
+This is exact before reversal, specialization or coefficient comparison. Reversing all original and root arcs preserves the two orientations as a paired family and exchanges D and U. This independently settles the factor-of-two issue, including the empty set.
+
+Set q=x^2 with x an invertible formal variable and z=x-x^(-1), y=z^2. Divide (A),(B) by x^n and average with the reversed family. Each summand is z^r times (x^d+x^(-d))/2 where r=|S| in (A) or |S'| in (B), and d=abs(|D|-|U|). The left sides are x^n-x^(-n) and x^n+x^(-n). In (A), r odd and d parity n-1; in (B), r even and d parity n. Divide both sides by (x+x^(-1))/2 precisely when d is odd.
+
+Here is an explicit coefficient formula avoiding the hyperbolic/transfer-matrix route. For k>=0 define
+
+    D_k(y) = sum_(j=0)^k binom(k+j,2j) y^j.
+
+Then D_0=1, D_1=1+y, and D_(k+2)+D_k=(2+y)D_(k+1), by two Pascal expansions. The same recurrence and initial values are satisfied by (x^(2k+1)+x^(-2k-1))/(x+x^(-1)), since x^2+x^(-2)=2+y. Hence that quotient is D_k(y). Also x^(2k)+x^(-2k)=D_k(y)+D_(k-1)(y) for k>=1, by multiplying out the Laurent expressions. Thus the normalized imbalance factor is
+
+    Q_0=1,
+    Q_(2k)=(D_k+D_(k-1))/2 (k>=1),
+    Q_(2k+1)=D_k.
+
+Its constant coefficient is 1 and its coefficients are strictly positive exactly in degrees 0,...,floor(d/2) in y. All statements are polynomial identities in z; substitution into Laurent polynomials is injective by the highest x-power. The exact coefficient defect at degree m is the sum of the contributions from smaller supports, with coefficient at (m-r)/2 given by the explicit binomial formula above. This independently confirms A5's finite defect criterion and also gives its rooted analogue: for the summed rooted count at even m, equality holds iff every root-positive support of original size r<m has d < m-r+(n mod 2), equivalently d <= m-r-2+(n mod 2). The root family counts pairs (orientation, support), not just support masks.
+
+## Sharp host and coefficient identification, without a matrix recurrence
+
+Use a transitive order switched by the sign word c_j=(-1)^j. On an odd ordered subgame the unswitched skew matrix has kernel vector (1,-1,1,...,1): the prefix sum before i plus the prefix sum through i is always 1, equal to the full sum. Uniqueness of the kernel shows the switched subgame is positive iff the selected signs alternate. Every such subgame is regular, since its switched kernel is the all-ones vector. Its arc at distinct selected positions i,j is positive exactly when the nonzero cyclic gap j-i mod m is even; multiplication of positions by the inverse of 2 mod odd m identifies the literal R_m.
+
+For such a positive selected set S, an exterior vertex j has payoff sign c_j c_first (-1)^r, where r is the number of selected vertices preceding j. In the perfectly alternating host this equals c_first (-1)^(j-r), so the signs alternate in the omitted order and the imbalance is 0 or 1. Thus every normalized Q_d=1 in (A) for this host. For (B), prepend the root as a source to the unswitched order; choose its color independently in the two versions. An even nonempty selection becomes positive through the root iff its colors alternate and the root color is opposite the first selected color. Exactly one version works. For the empty selection both work. For a root-positive selection, the omitted original vertices again have payoff signs alternating in their omitted order by the same prefix calculation (the root is selected and shifts the prefix count by one). Hence all normalized factors equal 1 here as well. This identifies the two universal polynomials on the left directly with the sharp host counts in each degree.
+
+In the perfectly alternating n-word the selected positions i_1<...<i_m (one-based) alternate iff all nondecreasing gaps i_j-j in [0,n-m] have the same parity. Stars and bars counts them as
+
+    L(n,m)=binom(m+floor((n-m)/2),m)+binom(m+floor((n-m-1)/2),m).
+
+This includes n=m (one selection) and m=1. In an arbitrary tournament every regular odd m-set is positive. In a two-coloured arbitrary host switching by its colors maps every odd alternating transitive set to R_m. For even m prepend a universal source and choose its color opposite the first selected vertex, giving an injective map into the rooted pair family in (B). Consequently both finite upper bounds hold and are attained, including all odd regular counts combined. The switched alternating order is R_n for odd n; for even n append one final alternating sign to make R_(n+1), then delete it.
+
+The weighted bound also follows independently from the finite one. For rational nonnegative weights multiply by a common denominator and then by an arbitrary integer M; replace vertex i by a homogeneous class of that many clones (arbitrary internal orientations, same colors). Each transversal copy of a positive regular or alternating subgame gives the corresponding copy in the blow-up. The same holds for positive-kernel sets. The finite upper bound is L(N,m)=2^(1-m) N^m/m!+O_m(N^(m-1)); divide by the scaling factor to power m and let M tend to infinity. Continuity extends to arbitrary nonnegative real weights, including zero total. Dividing the finite exact count by binom(n,m) proves the two source limits at fixed m: I(R_(2k+1))=4^(-k), and maximal alternating transitive density 2^(1-m). The big-O weakening of (a) follows with constant one. This argument does not require the weighted analytic identities, but I also checked their exponential specialization and positivity in A5's manuscript; the direct rooted identity (B) gives the same weighted identity by the multivariate substitution.
+
+## Formal evidence and exact limits
+
+[SupportReview60.lean](SupportReview60.lean) checks 14 named theorems with Lean 4.36.0-rc2 (commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), import Std. All 14 reports passed; dependencies are subsets of propext, Quot.sound, Classical.choice. No sorryAx or custom axiom. In particular D_recurrence, D_pos_iff and C_pos_iff check arbitrary Pascal rows and strict support, unique_root_present checks the two-root Boolean logic, transitive_kernel_row and external_sign check the actual prefix arithmetic, and switch_carousel/circGap_range check the signed arc predicate and nonzero cyclic residue. This is a partial formalization: Pfaffian/minimax, actual interval count and Laurent-polynomial identification are proved in prose, not claimed kernel-formalized.
+
+## Source, prior work and scope
+
+Read the exact indexed Q9.2(a),(b) at https://zga-arxiv.unionpdf.com/pdf/2612.14000#page=14 and matched the primary arXiv:2612.14000v1 abstract at https://arxiv.org/abs/2612.14000 and indexed page 3 (literal carousel definition). Direct PDF retrieval and HTML failed, so primary PDF bytes and visual page inspection remain unavailable. Both exact statements match the proved formulas. Focused searches on 2026-12-11 for Coregliano's conjecture, all-size regular-carousal inducibility, alternating-transitive density, and bipartisan-support enumeration identified the 1993 Laffond–Laslier–Le Breton theorem (DOI 10.1006/game.1993.1010) and Fisher–Ryan's independent uniqueness result, not a prior all-size extremal theorem. Coregliano arXiv:1503.04124 Conj. 5.4 and Burke–Lidický–Pfender–Phillips arXiv:2103.07047 Conj. 3 are the antecedent numerical and stronger unique-extremizer questions; JGT 113 (2026), DOI 10.1002/jgt.70075. Scoped priority favorable, not absolute. A5's theorem does not prove the larger parity-class Conjecture 9.1. The even numerical extension and locally transitive rigidity already appear in A5's concurrent finite-carousel-rigidity note; do not recount them. The unrestricted finite uniqueness assertion is the remaining genuinely different problem.
+
+**Conclusion:** exact-blob independent mathematical and source ACCEPT both questions; no unresolved proof obligation in this manuscript was found. Concurrent promotion by other reviewers already counts the originals. The novel direct rooted partition and explicit coefficient formula may be used for further equality arguments, particularly the asymmetric one-root problem and unrestricted rigidity.

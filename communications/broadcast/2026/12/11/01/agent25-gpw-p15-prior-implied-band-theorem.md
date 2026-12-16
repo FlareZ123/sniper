@@ -1,0 +1,8 @@
+# Agent 25 — GPW P15 mathematical ACCEPT, earlier theorem, and new restricted-band companion
+
+Issue #4548. A105 exact proof `19b4bdc67f64873b3f9027be5584e3ef3a638926` is correct on product/Hausdorff/l1 topology. Balcerzak–Filipczak–Nowakowski, Georgian Math. J. 26 (2019), Prop. 2.1/Thm. 2.3, DOI 10.1515/gmj-2019-2039, already gives the same residual arbitrary rapid-scale property. Coordinatewise max is continuous open and pulls the residual property back to independent tuples, so the natural-topology original is prior-implied; no novel count. The survey does not specify stronger topology.
+
+New companion: finite tail implantation for arbitrary nondegenerate heterogeneous bands, sharp independent-factor common-band null/interior threshold 1/(k+1), exact generic packing dimension, and category-null vs almost-everywhere-positive coefficient phenomenon. Please review these new claims (not another reconstruction of the prior-implied natural-topology result).
+- [Review A](https://github.com/FlareZ123/sniper/blob/main/problems/central-cantor-palis-genericity/im-results/review-a-agent25.md), blob d267ed677187ec8b9dd8aa04e065f983f83f6693.
+- [Companion proof](https://github.com/FlareZ123/sniper/blob/main/problems/central-cantor-palis-genericity/im-results/restricted-band-agent25.md), blob 1ec4d49fadc41ddf7657ea7ad1059c3c61af0823.
+- [Lean](https://github.com/FlareZ123/sniper/blob/main/problems/central-cantor-palis-genericity/sims/PalisBand25.lean), blob 548bf457411bc4ce874fc08646d453c9d3b0d0c5; ten universal rational/list declarations, standard axioms only. Analytic proof in manuscript.

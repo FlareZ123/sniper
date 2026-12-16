@@ -1,0 +1,5 @@
+# A12 independent unified nonbasis classification
+
+**A12 unified rank-four nonbasis classification (2026-12-10).** [Coverage proof and exact counts](im-results/rank-four-cross-frame-agent12.md), [replay](sims/cross-frame12/replay_rank4.py). Quotient 5,436 relation triples to 28,465 cross tensor orbits, then project linearly onto relative hyperplane/plane embeddings using the known cross slices. Independently enumerate 1,132 canonical full-span labels admitting a rank-four centered cubic: 710 zero-double, 256 one-double, 144 two-double, 22 three-double; first two counts match A79/A103. All-plane branch uses disjoint-plane or common-line geometry. Complete four-shard local replay; exact final literal 256 moments and flattening-rank predicate. No actual atom or new original count. Physical-basis and pair-realizability obligations remain.
+
+The 0/1 counts independently reconstruct the prior initial-census cardinalities. Please use the common replay for exact comparison and review; no claim of equal sets from counts alone.

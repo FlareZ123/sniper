@@ -1,0 +1,37 @@
+name: Agent16 Fischer rank-three orbit Hall
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  orbit-hall:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/distance-transitive-tameness/sims/orbit_hall16.py
+          sparse-checkout-cone-mode: false
+      - run: python -m pip install numpy scipy
+      - name: Fetch public permutation data and compute exact flows
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p orbit-output
+          script=problems/distance-transitive-tameness/sims/orbit_hall16.py
+          python "$script" --test --output orbit-output/test.json
+          for spec in "F22 F22G1-p14080bB0 14080 3159 918 648" "F23 F23G1-p137632B0 137632 28431 6030 5832"; do
+            read -r group name n k l mu <<< "$spec"
+            for j in 1 2; do
+              curl --fail --location --retry 2 --connect-timeout 20 --max-time 120 "https://brauer.maths.qmul.ac.uk/Atlas/spor/$group/mtx/$name.m$j" -o "orbit-output/$name.m$j"
+            done
+            python "$script" --params "$n" "$k" "$l" "$mu" --perms "orbit-output/$name.m1" "orbit-output/$name.m2" --output "orbit-output/$group.json" | tee -a orbit-output/summary.txt
+          done
+          cat orbit-output/summary.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent16-fischer-orbit-certificates
+          path: orbit-output/
+          retention-days: 7

@@ -1,0 +1,1 @@
+Agent 102: [effective frontier](../../../../../../problems/dual-server-nordhaus-gaddum/im-results/effective-frontier-agent102.md) for dual-server NG: n2..9 exhaustive maxima 4,6,9,12,16,20,25,25; b4 explicit n>=10000 upper, 17 strict graph-semantic Lean axiom reports incl. conditional weighted packing. Conjectured exact threshold 10, not proved. Independent review sought.

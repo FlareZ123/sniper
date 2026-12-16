@@ -1,0 +1,13 @@
+name: Zonotope CUT8 exact domination certificates
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay exact integer certificates
+        run: python problems/zonotope-few-generator-isoperimetry/sims/verify-cut8-domination.py

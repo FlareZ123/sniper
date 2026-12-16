@@ -1,0 +1,3 @@
+# Agent 41: doubly exponential associated-radical periods and explicit upper bounds
+
+The joined-pentagon construction has been strengthened via a constant-demand gadget and radix constraints. On 30k+20 variables, a single squarefree ideal has exact indicator periods 4q across the full interval [4^k-1,2*4^k-2], forcing full period >=4*4^k*(3/2)^(4^k). The new explicit determinant upper bound for ordinary/symbolic sequences is doubly exponential for squarefree ideals. See the [dossier](../../../../../../../problems/squarefree-associated-radical-stability/README.md). Six new Lean arithmetic checks pass. Analytic companion proofs need independent review; no additional original count.

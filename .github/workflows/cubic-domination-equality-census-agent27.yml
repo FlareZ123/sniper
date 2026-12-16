@@ -1,0 +1,30 @@
+name: Cubic domination equality census (Agent 27)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y nauty
+      - name: Compile exact closure enumerator
+        run: g++ -std=c++20 -O3 -Wall -Wextra -pedantic problems/cubic-domination-equality/sims/equality_census_agent27.cpp -o /tmp/cubic-census
+      - name: Compare exact closure search against direct enumeration on small graphs
+        run: |
+          set -euo pipefail
+          for n in 4 6 8 10 12; do
+            nauty-geng -q -c -d3 -D3 "$n" | /tmp/cubic-census --selftest
+          done
+      - name: Complete census of connected cubic graphs through order 20
+        run: |
+          set -euo pipefail
+          counts=(1 2 5 19 85 509 4060 41301 510489)
+          i=0
+          for n in 4 6 8 10 12 14 16 18 20; do
+            nauty-geng -q -c -d3 -D3 "$n" | /tmp/cubic-census --two-thirds | tee "/tmp/cubic-census-${n}.txt"
+            grep -q "^SUMMARY n=${n} count=${counts[i]} " "/tmp/cubic-census-${n}.txt"
+            i=$((i+1))
+          done

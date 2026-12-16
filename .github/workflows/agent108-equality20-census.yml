@@ -1,0 +1,112 @@
+name: Agent 108 order-20 locally linear equality classification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  census:
+    name: Order-20 equality census shard ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Patch the exact pinned order-19 enumerator
+        run: |
+          set -euo pipefail
+          python3 problems/locally-linear-nontraceable-sharpness/sims/extend_equality20.py "$RUNNER_TEMP/EqualityCensus20.cpp"
+          g++ -O3 -std=c++17 -march=native "$RUNNER_TEMP/EqualityCensus20.cpp" -o "$RUNNER_TEMP/equality20"
+      - name: Enumerate every order-20 maximal mask
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -uo pipefail
+          mkdir -p evidence
+          set +e
+          "$RUNNER_TEMP/equality20" 12 20 20 "$SHARD" 16 1 2>&1 | tee "evidence/shard-$SHARD.log"
+          status=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$status" > "evidence/shard-$SHARD.status"
+          if [ "$status" -gt 2 ]; then exit "$status"; fi
+      - name: Preserve exact shard evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: equality20-shard-${{ matrix.shard }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 90
+
+  combine:
+    runs-on: ubuntu-latest
+    needs: census
+    if: always()
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: equality20-shard-*
+          path: evidence
+          merge-multiple: true
+      - name: Validate the complete census and aggregate the obstruction result
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          logs = sorted(Path("evidence").glob("shard-*.log"))
+          statuses = sorted(Path("evidence").glob("shard-*.status"))
+          if len(logs) != 16 or len(statuses) != 16:
+              raise SystemExit(f"expected 16 completed shards, got {len(logs)} logs and {len(statuses)} statuses")
+          total_nontraceable = 0
+          total_obstructed = 0
+          for log in logs:
+              text = log.read_text()
+              status = int(log.with_suffix(".status").read_text().strip())
+              if status != 0:
+                  raise SystemExit(f"{log}: executable exit status {status}")
+              if "COUNTEREXAMPLE" in text:
+                  raise SystemExit(f"{log}: nontraceable graph without the component obstruction")
+              lines = [line for line in text.splitlines() if line.startswith("DONE ")]
+              if len(lines) != 1:
+                  raise SystemExit(f"{log}: missing unique DONE summary")
+              match = re.search(r"nontraceable=(\d+) obstruction=(\d+) found=(\d+)$", lines[0])
+              if not match or match.group(3) != "0":
+                  raise SystemExit(f"{log}: malformed or failed summary: {lines[0]}")
+              nt, ob = int(match.group(1)), int(match.group(2))
+              if nt != ob:
+                  raise SystemExit(f"{log}: {nt} nontraceable masks but only {ob} obstruction witnesses")
+              total_nontraceable += nt
+              total_obstructed += ob
+          if total_nontraceable == 0:
+              raise SystemExit("the known nontraceable family was not encountered")
+          summary = (
+              f"shards={len(logs)}\n"
+              f"nontraceable maximal masks={total_nontraceable}\n"
+              f"all have separator obstruction={total_obstructed == total_nontraceable}\n"
+              "counterexamples outside the obstruction=0\n"
+          )
+          Path("equality20-summary.txt").write_text(summary)
+          print(summary)
+          with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write("## Order-20 equality census\n\n" + summary.replace("\n", "  \n"))
+          PY
+      - name: Preserve combined evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: equality20-combined-evidence
+          path: |
+            equality20-summary.txt
+            evidence/
+          if-no-files-found: warn
+          retention-days: 90

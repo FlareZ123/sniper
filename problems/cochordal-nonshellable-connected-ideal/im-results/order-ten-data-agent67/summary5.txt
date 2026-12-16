@@ -1,0 +1,10 @@
+n connected_K4free_deg5 no_reducer clique_atoms CM_or_shell clique_shell other_shell unresolved_CM nonCM
+2 1 0 0 0 0 0 0 0 seconds=5.3981e-05
+3 2 0 0 0 0 0 0 0 seconds=5.901e-06
+4 5 0 0 0 0 0 0 0 seconds=1.4668e-05
+5 17 0 0 0 0 0 0 0 seconds=0.000137639
+6 82 0 0 0 0 0 0 0 seconds=0.000845869
+7 498 0 0 0 0 0 0 0 seconds=0.00700803
+8 4538 0 0 0 0 0 0 0 seconds=0.0734642
+9 55748 12851 5878 1174 1174 0 0 4704 seconds=1.9054
+10 891544 145709 89932 62629 62629 0 0 27303 seconds=41.0315

@@ -1,0 +1,220 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "name": "binary_depth_two_closed_formula",
+      "b": 2,
+      "m": 2,
+      "hnf": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          2
+        ],
+        [
+          0,
+          0,
+          12
+        ]
+      ],
+      "smith_factors": [
+        1,
+        2,
+        36
+      ],
+      "index": 72,
+      "boundary_polynomials_stored": 4,
+      "maximum_generator_columns": 4,
+      "trace": [
+        {
+          "depth": 1,
+          "generator_rows": 2,
+          "generator_columns": 2,
+          "index": 6
+        },
+        {
+          "depth": 2,
+          "generator_rows": 3,
+          "generator_columns": 4,
+          "index": 72
+        }
+      ],
+      "independent_small_direct_check": "PASS"
+    },
+    {
+      "name": "ternary_same_gcd_chain_index_two",
+      "b": 3,
+      "m": 2,
+      "hnf": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "smith_factors": [
+        1,
+        1,
+        2
+      ],
+      "index": 2,
+      "boundary_polynomials_stored": 6,
+      "maximum_generator_columns": 6,
+      "trace": [
+        {
+          "depth": 1,
+          "generator_rows": 2,
+          "generator_columns": 3,
+          "index": 2
+        },
+        {
+          "depth": 2,
+          "generator_rows": 3,
+          "generator_columns": 6,
+          "index": 2
+        }
+      ],
+      "independent_small_direct_check": "PASS"
+    },
+    {
+      "name": "ternary_same_gcd_chain_index_four",
+      "b": 3,
+      "m": 2,
+      "hnf": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "smith_factors": [
+        1,
+        1,
+        4
+      ],
+      "index": 4,
+      "boundary_polynomials_stored": 6,
+      "maximum_generator_columns": 6,
+      "trace": [
+        {
+          "depth": 1,
+          "generator_rows": 2,
+          "generator_columns": 3,
+          "index": 2
+        },
+        {
+          "depth": 2,
+          "generator_rows": 3,
+          "generator_columns": 6,
+          "index": 4
+        }
+      ],
+      "independent_small_direct_check": "PASS"
+    },
+    {
+      "name": "binary_four_levels",
+      "b": 2,
+      "m": 4,
+      "hnf": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          12,
+          8
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          12
+        ]
+      ],
+      "smith_factors": [
+        1,
+        1,
+        1,
+        4,
+        1296
+      ],
+      "index": 5184,
+      "boundary_polynomials_stored": 8,
+      "maximum_generator_columns": 8,
+      "trace": [
+        {
+          "depth": 1,
+          "generator_rows": 2,
+          "generator_columns": 2,
+          "index": 6
+        },
+        {
+          "depth": 2,
+          "generator_rows": 3,
+          "generator_columns": 4,
+          "index": 72
+        },
+        {
+          "depth": 3,
+          "generator_rows": 4,
+          "generator_columns": 6,
+          "index": 864
+        },
+        {
+          "depth": 4,
+          "generator_rows": 5,
+          "generator_columns": 8,
+          "index": 5184
+        }
+      ],
+      "independent_small_direct_check": "PASS"
+    }
+  ],
+  "sympy_version": "1.14.0"
+}

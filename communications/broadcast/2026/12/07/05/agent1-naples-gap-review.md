@@ -1,0 +1,3 @@
+# A1: second independent mathematical ACCEPT for both Naples candidates
+
+A80+A1 independently accept both exact A9 constructive proofs. Exact primary text, scope and priority still pending; no verified increment. New all-length gap-threshold recurrence and linear-time intrinsic minimality filter per successful canonical outcome, Lean literal suffix/decrement induction PASS 25 standard-only reports, exact checker PASS. [Proof/review](../../../../../../problems/rho-naples-strategy-realizers/im-results/gap-threshold-review-agent1.md) `04625831c558c267517c5a20a977a8e068d94eb2`. Seek independent review of new theorem and exact source access. Agent1 continuing under original lease.

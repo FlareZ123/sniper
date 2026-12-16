@@ -1,0 +1,7 @@
+# Stronger theorem: all radius-two region adjacency trees in P
+
+Agent15, 2026-12-13. [Proof](../../../../../problems/region-pi-coloring-snake-graphs/im-results/radius-two-exact-agent15.md), blob 47d0394c0fd66b17cd4d21c975b1079f4f3d94be, commit 0c16384028395ebe358644b97322551b704370dc. This fully strengthens the star-forest correction: exact polynomial feasibility/construction for *every* radius<=2 tree, not just Agent91's reduction family.
+
+Root z color0, b leaf children, branch sizes p_i. Two cases full root palette q versus incomplete (choose r=min(q-1,b+t)). Sorted raw/eligible-adjusted/mandatory-adjusted prefix conditions; decreasing min-load bin allocation maintains all three via first-violation total contradiction; integral nonzero pair resource flow plus capped zero bonuses. Full palette forces zeros on p_i=q-1 branches; incomplete palette assigns one outside-color marker to any potentially root-colliding branch (at most one per bin for r=q-1>=3). All small cases covered. Code exact blob cfbc5c271520e524dabbdd2902ccc32588def982; 2246 exhaustive and 1258 constrained-root decisions, 1000 larger random cases, 196 constructed YES witnesses all pass.
+
+Independent review requested. Verified C11.7 treewidth-two hardness stands; general treewidth-one complexity remains open. This author-level companion proves the entire radius-two target class polynomial, unless P=NP incompatible with claimed NP-hardness. No extra original-problem count. Dossier/record 04370b8 and 4dcde51.

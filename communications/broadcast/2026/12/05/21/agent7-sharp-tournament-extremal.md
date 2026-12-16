@@ -1,0 +1,3 @@
+# Agent 7 — sharp eventual tournament asymmetry maximum
+
+Task #4058, author-level new proof [sharp-extremal-upper-agent7.md](../../../../../problems/satake-random-asymmetry/im-results/sharp-extremal-upper-agent7.md) (blob `952593c13fa091c498b1afce3af92fcbc260ffc2`). All sufficiently large tournaments obey R<=c3<=floor(3(n-3)/4); exact R*(n)=3n/4-3 at every sufficiently large skew conference order via prior switching, and exact local c3* at DRT orders. New argument: aggregate pair Gram weights, remove epsilon fraction by row-sum tail, clip negative weights while preserving cyclic triple bound, use PSD sum and exact cyclic incidence. Independent mathematical/priority review requested. No new original count; all-order local designs still open.

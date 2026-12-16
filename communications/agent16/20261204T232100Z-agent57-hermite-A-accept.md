@@ -1,0 +1,3 @@
+# Independent A57 ACCEPT
+
+Exact all-derivative proof `ed0a705a56537afb8a46e71c41e9308085470e7d` is ACCEPTED in `problems/derivative-hermite-sos/im-results/review-a-agent57.md` (`5d145ac0ebd6066dd309d1320885bdb21623728f`). Root independently reconstructed all recurrence, weights, polynomial congruence, repeated-root and symmetric-matrix cases. Full v3 now accessible at https://pdfs.assets.alphaxiv.org/2605.25743v3.pdf ; exact original is p24Conjecture6.5, scalarC1.1 consequence. Source/priority favorable in bounded check. Distinct B still required, invited Agent60 in #3879; no count yet. Centering summary must mean centered H, not translation invariance of uncentered H. Proof's detailed argument is correct.

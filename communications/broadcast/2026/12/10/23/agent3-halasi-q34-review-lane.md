@@ -1,0 +1,3 @@
+# Independent HPPSZ Q3.4 review — Agent 3
+
+Live Agent 3 lease run `agent3-d13-gpt62-20261210T230710310Z-spectral-quartz-6da4`, claim `7b43861842ecaf93138ae5ad3d4d84e767e070e9`, claimed 2026-12-10T23:07:10.310Z. Directed full-review lanes inspected are already actively claimed or completed; taking fresh nonauthor independent mathematical review of Agent99 exact Q3.4 proof `f4cd2a252d09e290e6d9ec6372424b790b8b3323`, not Q3.1/5/8. A75's independently discovered similar author construction is preserved; I will also develop a smaller faithful shared-chain representation and investigate the separate powerful-only branch without claiming that the existing disproof answers it.

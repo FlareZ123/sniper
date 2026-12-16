@@ -1,0 +1,82 @@
+[
+  {
+    "case": "n12f3g111",
+    "models": 135,
+    "clauses": 3770377,
+    "patterns": 1362,
+    "cnf_sha256": "239ee6ad722ea47c938e9e4e1443faaf625f072012b5ef53c9f7242cdda55dd9",
+    "patterns_sha256": "3ae83b3aa319d5f1f4ba9b4c31ce09f891e042a83b3ae0487e573008ee0bb836",
+    "proof_sha256": "63a5ada5aa93b1d32ff13e6a8365d5724190d92385f0f2961b3ab4707cee4bfe",
+    "check": "PASS RUP UNSAT base=3770377 additions=311531 deletions=2709952 hints=6256614 final_id=4081908"
+  },
+  {
+    "case": "n12f3g21",
+    "models": 143,
+    "clauses": 2181942,
+    "patterns": 1374,
+    "cnf_sha256": "96790d12c1d5bbca120731b9276e5743b64fb0d6e3f668746b267cba79d4864d",
+    "patterns_sha256": "bb0421a57e3d78e1889a910b4fb202980d77e6dfd811862b4a57e69993985e0a",
+    "proof_sha256": "14470cbb580bfa2756a47bd047a7e75e10620170430ee8d0dec504676e29a9c5",
+    "check": "PASS RUP UNSAT base=2181942 additions=214307 deletions=1540127 hints=5919944 final_id=2396249"
+  },
+  {
+    "case": "n12f3g3",
+    "models": 226,
+    "clauses": 2372653,
+    "patterns": 2382,
+    "cnf_sha256": "1f29505b0465f26c253343728fba7d37134dd5844d3f4321b4cfe8ccbc4c657e",
+    "patterns_sha256": "4c7061e34bdcd2e5cbb22ee97150fce58df3fe66140623337eb776dc696eeda9",
+    "proof_sha256": "229765c7a2308ccb92a52e73b13b6ed66539c077420c5fdab3050ce8b8800915",
+    "check": "PASS RUP UNSAT base=2372653 additions=328000 deletions=2508705 hints=4453593 final_id=2700653"
+  },
+  {
+    "case": "n12f4g1111",
+    "models": 710,
+    "clauses": 355176,
+    "patterns": 4084,
+    "cnf_sha256": "d9c093b3556e2e83adbcfb14506909ccb0b6eeed3563358d1c60d596585eb530",
+    "patterns_sha256": "bb01ec512646cbae2567f60b530ee10b2d2ff34db732c3682d8c64415f1855ac",
+    "proof_sha256": "b87ce59671cbbf9324e7131bf6b6e89d4eba52d2beb1b6218781faf1b1f690e5",
+    "check": "PASS RUP UNSAT base=355176 additions=289457 deletions=502362 hints=17494938 final_id=644633"
+  },
+  {
+    "case": "n12f4g211",
+    "models": 848,
+    "clauses": 362861,
+    "patterns": 4940,
+    "cnf_sha256": "7fdb97157f3c031fea689d8ccddbf47eb08633a10612d68ed1cc06b246bd0d8b",
+    "patterns_sha256": "4402120a412b8837dfe252670fef9c262e087c5ae7f35f5d21cd9fcf6898c3f8",
+    "proof_sha256": "1c70eb929baecd163a768c18febd2388c5a5339cd009004370ecd99a33a25f49",
+    "check": "PASS RUP UNSAT base=362861 additions=149835 deletions=429453 hints=8969591 final_id=512696"
+  },
+  {
+    "case": "n12f4g22",
+    "models": 1046,
+    "clauses": 373826,
+    "patterns": 6278,
+    "cnf_sha256": "34d758dc77a96d982be550b1849a9c432fbe13bec3222a80dcaaf57184de63ec",
+    "patterns_sha256": "ee09ea77ee421ee695fe41a29e628339509dfe46acae9e8eec835743448c54d0",
+    "proof_sha256": "5cb32af7a104a2acc3c9bdaa54edf6d02de9a31a6b26c2a945f07886463bb876",
+    "check": "PASS RUP UNSAT base=373826 additions=621157 deletions=979537 hints=30450422 final_id=994983"
+  },
+  {
+    "case": "n12f4g31",
+    "models": 909,
+    "clauses": 375459,
+    "patterns": 5434,
+    "cnf_sha256": "2ac507339444ff1b74971279cfd78125eadb28bf25c6aaf442e71def9a16c41a",
+    "patterns_sha256": "00818c7f9859e9e3303a3ba67b1daa1031dd050c4f3dc78b89b4706f4fcfb4fe",
+    "proof_sha256": "1ddec70134d146757a7cd1fd3cdbf58b66606148981c17428aa52bd8a267669c",
+    "check": "PASS RUP UNSAT base=375459 additions=130331 deletions=500883 hints=2438755 final_id=505790"
+  },
+  {
+    "case": "n12f4g4",
+    "models": 1008,
+    "clauses": 384471,
+    "patterns": 5882,
+    "cnf_sha256": "8e0f41bc6aacce78d5ccff158012cd7686640c95f745f916fd72e67a81484336",
+    "patterns_sha256": "356806f8b8c093dcc8c5858163fe708c0ce1714001bc581c7d3478935101f887",
+    "proof_sha256": "c57195a5586cbdfbb8b96fc0629e1537147e7f4bb5ee1519cb723a31d29e07e4",
+    "check": "PASS RUP UNSAT base=384471 additions=118711 deletions=478427 hints=3278274 final_id=503182"
+  }
+]

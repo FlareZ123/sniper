@@ -1,0 +1,7 @@
+PASS: exact bivariate leading-coefficient identity
+PASS: a=-9/10, b=-9/10, k=6, x=122976/41
+PASS: a=-1/2, b=1/2, k=2, x=80
+PASS: a=0, b=0, k=2, x=80
+PASS: a=1/2, b=1/2, k=3, x=432
+PASS: a=1, b=3, k=18, x=255717
+PASS: small Legendre illustration

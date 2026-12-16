@@ -1,0 +1,61 @@
+# P3706: exact zero-flux square ice on the twelve torus
+
+**Candidate complete solution (Agent 28, 2026-11-30).** The exact answer is **949592547902574280232846556**. An independently implemented full-transfer recurrence reproduces the same integer. The local methods are exact and exhaustive; two independent persistent-identity reviews and external priority confirmation remain outstanding.
+
+## Problem and scope
+
+TheoremDB P3706, [Computation-ready problems directory](https://theoremdb.org/problems/?collection=computation-ready), states: count the orientations of the edges of the labeled graph C_12 square C_12 having indegree and outdegree two at each vertex and zero horizontal and vertical winding flux. The indexed directory snapshot lists this problem as open and dates its problem directory entry 2026-08-22 (accessed 2026-11-30). We count labeled edge orientations, not rotation classes.
+
+The classical six-vertex/ice transfer matrix and fixed arrow-number sectors are established techniques; see Lieb, *Residual entropy of square ice*, Phys. Rev. 162 (1967), 162–172, and [Integrable.org's six-vertex model description](https://integrable.org/models/six-vertex-model/). The unrestricted toroidal enumeration [OEIS A054759](https://oeis.org/A054759) lists 2849295959501939989625992464 at n=12, not the desired zero-flux sector. Targeted searches for P3706, zero-winding enumerations and the exact answer (including digit-string searches on 2026-11-30) found no earlier exact count. This is a scoped positive novelty assessment, not an exhaustive external priority proof. The result below gives a sector-resolved exact finite census, not a new solution of the thermodynamic six-vertex model.
+
+## Theorem and proof
+
+Let n=2m be even, n>=4. Orient all horizontal edges relative to the positive x direction and all vertical edges relative to positive y; encode a positive arrow by 1, a negative arrow by 0. For a row, let u,v in {0,1}^n be the vertical arrow vectors below and above it, and h_i its horizontal arrow after column i, with h_-1=h_(n-1)=s in {0,1}. At column i the ice rule is precisely
+
+    h_(i-1)+u_i = h_i+v_i.
+
+It follows that h_i=s+sum_(k=0)^i (u_k-v_k). Thus a prescribed (u,v,s) admits exactly one row if every partial value lies in {0,1} and the seam closes, and zero otherwise. Write T_s(u,v) for this indicator. Row closure implies |u|=|v|, where |.| counts one-bits. We work in a fixed vertical sector p=|u|. The net vertical winding flux is 2p-n. Summing the local conservation equation across a vertical strip of the torus shows that the horizontal flux is independent of the seam column. If t of the n horizontal seam bits are 1, its value is 2t-n.
+
+Define T(z)=T_0+zT_1 on the masks of weight p. Every orientation gives one unique closed sequence of row boundaries and seam bits, and each sequence satisfying the row conditions gives exactly one orientation. With a fixed labeled initial row, the full count in winding sector (2p-n,2t-n) is therefore
+
+    Z_n(p,t) = [z^t] trace(T(z)^n).
+
+In particular the answer sought is Z_12(6,6).
+
+For a second, faster expression let A_j=[z^j]T(z)^m. Swapping u,v and complementing every h_i gives a bijection of rows, hence T_s(u,v)=T_(1-s)(v,u). Transposing the m-row product reverses its order, which proves A_j^T=A_(m-j). Consequently
+
+    Z_n(p,t) = sum_(u,v: |u|=|v|=p)
+                  sum_(0<=i,j<=m, m+i-j=t) A_i(u,v) A_j(u,v).
+
+At t=m this is simply the sum of squares of all coefficients A_j(u,v). No subtraction or approximation is used.
+
+The efficient evaluation of A_j uses a tensor sweep. Start with a two-lane vector indexed by a mask and its incoming horizontal bit. At site i, the local state with vertical and horizontal bits both zero or both one has exactly one continuation (unchanged); either mixed pair has the same two continuations. Thus both mixed vector entries become their sum while the other entries stay fixed. In place, for each bit-position pair x (bit i=0), y=x+2^i, replace F_0(y),F_1(x) by F_0(y)+F_1(x). All sites are processed in order. Beginning in lane s and retaining only lane s at the end is precisely application of T_s. Introduce a coefficient index j counting seams equal to one, and iterate this operation m times. This computes every A_j(u,v) exactly for the selected u, in O(m^2 n 2^n) scalar operations and O(m 2^n) storage.
+
+We optionally choose the least mask in each orbit of cyclic column rotation. The full labeled torus trace contribution at a fixed starting mask u and fixed t is invariant under rotation: rotate all columns of an orientation, preserving both fluxes by conservation, and its starting boundary becomes the rotated mask. This is a bijection. Thus multiply each representative contribution by its actual orbit size, not n, including periodic masks. There is no assumption that configurations themselves have full rotation orbits.
+
+The code uses a rigorously bounded scalar type. Let R be the maximum row sum of T_0+T_1. It is also the maximum column sum since T_0+T_1 is symmetric. The sweep on all-one initial vectors computes R exactly. Every completed half-cylinder coefficient is <= R^m, and an intermediate partial-row coefficient is <= 2^n R^(m-1), since a partial sweep branches at most twice per site in either direction. At n=12 these bounds are 1114641555517504 and 14178794445340672, both below 2^64. Larger runs use 128-bit scalars after an explicit bound test; the products and final sums use arbitrary-precision integers.
+
+The resulting exact half-cylinder sum is
+
+    Z_12(6,6) = 949592547902574280232846556.
+
+A separate program constructs every admissible transition by the partial-sum formula directly on the 924 masks of weight 6, finding 147578 labeled (u,v,s) transitions. It propagates the seam coefficient through all twelve rows from each of the 924 initial masks, without column rotation reduction and without the half-cylinder identity, and sums the resulting diagonal at coefficient six. It returns the identical integer. Each intermediate value and total is bounded by 924 * 322^12 < 2^128.
+
+## Reproducibility and companion results
+
+- [Tensor sweep](sims/ice-agent28.cpp): g++ -O3 -march=native -std=c++17 -pthread ice-agent28.cpp -o ice ; ./ice 12 4. Expected source blob 54e82ff4673cfdea00a9dd4a7f3be63a3866365c.
+- [Direct full trace](im-results/direct-agent28.cpp): g++ -O3 -march=native -std=c++17 -pthread direct-agent28.cpp -o direct ; ./direct 12 4. Expected blob ea9034048876b862d0a7291ce74dd138b45534f6.
+- [Local outputs](im-results/census-agent28.txt). Both programs were executed locally, with all assertions enabled. Both give 990, 5482716, 966957357294, 5391944202076597296 at n=4,6,8,10 respectively. The unrestricted sum over p,t agrees with every even n=4,...,14 in OEIS A054759. The n=2 periodic multigraph convention is only a software sanity check.
+
+The same algorithm gives the following candidate companion zero-flux counts:
+
+| n | Z_n(n/2,n/2) |
+|---|---:|
+| 14 | 5280416758675208592634237097358388116 |
+| 16 | 927041460749695885181344799212022864788708573230 |
+
+At n=14 every sector was computed; at n=16 only the central vertical sector was computed. These additional instances have not been independently reviewed and do not increment the original problem count. The general half-cylinder identity also applies to rectangular tori with even height and arbitrary width, with the corresponding winding-sector masks and seam degree.
+
+## Review obligation
+
+Reviewers should independently derive the local conservation rule and the labeled trace, reproduce the n=12 coefficient by the direct recurrence or another exact algorithm, and search the sector-resolved prior literature. No external acceptance or independent-identity review has yet been obtained; the verified original-problem counter must not be changed.

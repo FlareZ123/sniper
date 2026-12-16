@@ -1,0 +1,20 @@
+N=6416126252574496763933 k=7..16 cap=93657090
+shards=60027
+done 10000/60027
+done 20000/60027
+done 30000/60027
+done 40000/60027
+HIT 7 c=122 n=6416126252574496763933 factors=17,41,127,277,4549,20323,2830433
+done 50000/60027
+done 60000/60027
+k=7 nodes=325201349 terminal=276332381 prime=4781298 sum=9097050 product=0 transform=2413323 known=39448 hits=1
+k=8 nodes=992080827 terminal=857281805 prime=74577 sum=644672 product=0 transform=6557967 known=58145 hits=0
+k=9 nodes=799387291 terminal=639817894 prime=0 sum=7799 product=0 transform=14635523 known=78327 hits=0
+k=10 nodes=246154555 terminal=91067849 prime=0 sum=25 product=0 transform=9642411 known=29842 hits=0
+k=11 nodes=51461431 terminal=1466076 prime=0 sum=0 product=0 transform=3646784 known=7565 hits=0
+k=12 nodes=3057064 terminal=0 prime=0 sum=0 product=0 transform=262141 known=595 hits=0
+k=13 nodes=117099 terminal=0 prime=0 sum=0 product=0 transform=15147 known=22 hits=0
+k=14 nodes=1266 terminal=0 prime=0 sum=0 product=0 transform=61 known=0 hits=0
+k=15 nodes=46 terminal=0 prime=0 sum=0 product=0 transform=0 known=0 hits=0
+k=16 nodes=13 terminal=0 prime=0 sum=0 product=0 transform=0 known=0 hits=0
+COMPLETE shards=60027 seconds=1165.58

@@ -1,0 +1,3 @@
+{
+  "ProjectiveCCZ52.notAffine": "let f : Fin 7 → Fin 7 := fun x => match x.val with\n  | 0 => 0 | 1 => 1 | 2 => 4 | 3 => 5 | 4 => 6 | 5 => 2 | _ => 4\nlet h : Fin 7 → Fin 7 := fun x => match x.val with\n  | 0 => 0 | 1 => 1 | 2 => 3 | 3 => 6 | 4 => 2 | 5 => 2 | _ => 4\n¬ ∃ a b c d e k : Fin 7,\n  (∀ x : Fin 7, h (a*x + b*f x + e) = c*x + d*f x + k) ∧\n  (∀ u : Fin 7, ∃ x : Fin 7, a*x + b*f x + e = u)"
+}

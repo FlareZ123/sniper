@@ -1,0 +1,30 @@
+{
+  "CliqueFiberRigidity19.equivariant_edgeTransitive_rigidity": {
+    "universes": [
+      "u",
+      "v",
+      "w"
+    ],
+    "proposition": "∀ {V : Type u} {W : Type v} {G : Type w}\n (f : V → W) (actV : G → V → V) (actW : G → W → W),\n (∀ x y a b, x ≠ y → a ≠ b →\n   ∃ g, (actV g x = a ∧ actV g y = b) ∨ (actV g x = b ∧ actV g y = a)) →\n (∀ g x, f (actV g x) = actW g (f x)) → (∀ x y, f x = f y) ∨ (∀ x y, f x = f y → x = y)"
+  },
+  "CliqueFiberRigidity19.no_two_fat_fibers": {
+    "universes": [
+      "u",
+      "v",
+      "w"
+    ],
+    "proposition": "∀ {V : Type u} {W : Type v} {G : Type w}\n (f : V → W) (actV : G → V → V) (actW : G → W → W),\n (∀ x y a b, x ≠ y → a ≠ b →\n   ∃ g, (actV g x = a ∧ actV g y = b) ∨ (actV g x = b ∧ actV g y = a)) →\n (∀ g x, f (actV g x) = actW g (f x)) → ¬ ∃ x₁ x₂ y₁ y₂, x₁ ≠ x₂ ∧ y₁ ≠ y₂ ∧ f x₁ = f x₂ ∧ f y₁ = f y₂ ∧ f x₁ ≠ f y₁"
+  },
+  "CliqueFiberRigidity19.counting_bound": {
+    "universes": [],
+    "proposition": "∀ a b r d : Nat, 2 ≤ a → a*b = d → d = r+b → r ≤ a-1 → b ≤ 1"
+  },
+  "CliqueFiberRigidity19.counting_equality": {
+    "universes": [],
+    "proposition": "∀ a b r d : Nat, 2 ≤ a → 0 < b → a*b = d → d = r+b → r ≤ a-1 → b = 1 ∧ a = d"
+  },
+  "CliqueFiberRigidity19.counting_equality_positive_degree": {
+    "universes": [],
+    "proposition": "∀ a b r d : Nat, 2 ≤ a → 0 < d → a*b = d → d = r+b → r ≤ a-1 → b = 1 ∧ a = d"
+  }
+}

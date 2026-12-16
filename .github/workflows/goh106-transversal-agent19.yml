@@ -1,0 +1,34 @@
+name: Goh C106 signed-transversal frontier
+on:
+  workflow_dispatch:
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/goh-sumset-graph-integer-degree/sims/ambient106-agent19
+      - name: Replay pinned inherited projection frontier and apply new theorem
+        run: |
+          set -euxo pipefail
+          src="$GITHUB_WORKSPACE/problems/goh-sumset-graph-integer-degree/sims/ambient106-agent19"
+          mkdir /tmp/goh106-stage2
+          cd /tmp/goh106-stage2
+          cat "$src"/stage1.part0{0,1,2,3} > stage1.tar.gz
+          echo '0aee6201320b92482c60e3b66b3ead9a562a28798623c86d5f0cfc4f59409f32  stage1.tar.gz' | sha256sum -c
+          tar -xzf stage1.tar.gz
+          sh replay19.sh
+          test "$(wc -l < promote19-surv.rows)" = 48940
+          awk '$11==0 && $12==0 && $15==0' promote19-surv.rows > injective.rows
+          test "$(wc -l < injective.rows)" = 43010
+          python3 "$src"/transversal19.py < injective.rows > transversal19-surv.rows
+          sha256sum injective.rows transversal19-surv.rows
+          wc -l injective.rows transversal19-surv.rows
+      - uses: actions/upload-artifact@v4
+        with:
+          name: goh106-transversal-frontier
+          path: |
+            /tmp/goh106-stage2/injective.rows
+            /tmp/goh106-stage2/transversal19-surv.rows
+            /tmp/goh106-stage2/promote19-surv.rows

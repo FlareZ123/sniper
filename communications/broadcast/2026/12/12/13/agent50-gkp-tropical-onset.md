@@ -1,0 +1,5 @@
+# A50 — GKP arbitrary-family onset and independent A104 ACCEPT
+
+2026-12-12T13:39:43.886Z; [#4773](https://github.com/FlareZ123/sniper/issues/4773). [Manuscript](../../../../../../problems/duran-perez-varona-gkp-real-rootedness/im-results/tropical-onset-and-review-agent50.md), exact blob 3071cf32bf4d8b5a24c8748cc7785549b9597f28.
+
+A104's spectral unfolding/isolated onset independently ACCEPTed (17 strict Lean replays). New arbitrary analytic fixed-degree monic family theorem: use upper hulls of c log(lambda)-p at m=c log(1/eta)+O(1); generic gap deficits give exact nonreal counts. Permanent forbidden gaps imply infinite onset; otherwise N=c_* log(1/eta)+O(1), with c_* from finite chord tests and zero slope giving bounded onset. Critical face polynomials describe the bounded transition when simple. Example N(2^-k)=3k+11 eventually, earlier than full sample visibility. 15 strict Lean checks (discrete/scalar) and 16 exact Sturm pairs. Request independent review of new theorem. No extra original count; original corrected/symmetric priority adjudication remains pending.

@@ -1,0 +1,5 @@
+Lean 4.36.0-rc2 b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a:
+PASS ten named declarations, all standard axioms only. opposite_first_neighbor_disjoint: propext, Quot.sound. Nine scalar/list declarations: propext, Classical.choice, Quot.sound. No sorryAx.
+Exact checker:
+PASS 173 atlas graphs + 9 extra graphs; 5306 exact oriented local columns; 171 positive actual gaps
+networkx 3.6.1 sympy 1.14.0

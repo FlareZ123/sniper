@@ -1,0 +1,70 @@
+TARGET A6 48 rank 6 ambient types 14
+A2 A6 B2 / A3 A1 
+A6 / 
+G lists 20196 candidate H 28017 surviving 2 max-options 26791 support nodes 9
+TARGET A7 63 rank 7 ambient types 17
+A2 A5 A7 B2 / A5 A3 A1 
+A2 A6 B2 B4 / B3 A3 A1 
+A2 A6 B2 C4 / C3 A3 A1 
+A2 A6 B2 D5 / B3 A4 A1 
+A2 A7 B2 / A3 A1 
+A6 B4 / B3 
+A6 C4 / C3 
+A7 / 
+G lists 228101 candidate H 595673 surviving 8 max-options 877443 support nodes 178
+TARGET B5 55 rank 5 ambient types 17
+A3 B5 G2 / B3 A2 
+A3 C5 G2 / C3 A2 
+B2 B4 B5 G2 / B4 B3 A1 
+B2 B4 C5 G2 / C4 B3 A1 
+B2 B5 C4 G2 / B4 C3 A1 
+B2 B5 G2 / B3 A1 
+B2 C4 C5 G2 / C4 C3 A1 
+B2 C5 G2 / C3 A1 
+B5 / 
+C5 / 
+G lists 20215 candidate H 21276 surviving 10 max-options 14010 support nodes 41
+TARGET C5 55 rank 5 ambient types 17
+A3 C5 G2 / B3 A2 
+B2 C5 G2 / B3 A1 
+B5 / 
+C5 / 
+G lists 20215 candidate H 21276 surviving 4 max-options 11558 support nodes 18
+TARGET B6 78 rank 6 ambient types 23
+A3 B6 G2 / B3 A2 
+A3 C6 G2 / C3 A2 
+B2 B4 B5 B6 G2 / B5 B4 B3 A1 
+B2 B4 B5 C6 G2 / C5 B4 B3 A1 
+B2 B4 B6 C5 G2 / B5 C4 B3 A1 
+B2 B4 B6 G2 / B4 B3 A1 
+B2 B4 C5 C6 G2 / C5 C4 B3 A1 
+B2 B4 C6 G2 / C4 B3 A1 
+B2 B5 B6 C4 G2 / B5 B4 C3 A1 
+B2 B5 B6 G2 / B5 B3 A1 
+B2 B5 C4 C6 G2 / C5 B4 C3 A1 
+B2 B5 C6 G2 / C5 B3 A1 
+B2 B5 F4 / B4 A1 
+B2 B5 F4 G2 / B4 G2 A1 
+B2 B6 C4 C5 G2 / B5 C4 C3 A1 
+B2 B6 C4 G2 / B4 C3 A1 
+B2 B6 C5 G2 / B5 C3 A1 
+B2 B6 G2 / B3 A1 
+B2 C4 C5 C6 G2 / C5 C4 C3 A1 
+B2 C4 C6 G2 / C4 C3 A1 
+B2 C5 C6 G2 / C5 C3 A1 
+B2 C5 F4 / C4 A1 
+B2 C5 F4 G2 / C4 G2 A1 
+B2 C6 G2 / C3 A1 
+B6 / 
+C6 / 
+G lists 368705 candidate H 493581 surviving 26 max-options 495419 support nodes 205
+TARGET C6 78 rank 6 ambient types 23
+A3 C6 G2 / B3 A2 
+B2 B4 C6 G2 / B4 B3 A1 
+B2 B6 C5 G2 / B5 B3 A1 
+B2 C4 C6 G2 / B4 C3 A1 
+B2 C5 C6 G2 / C5 B3 A1 
+B2 C6 G2 / B3 A1 
+B6 / 
+C6 / 
+G lists 368705 candidate H 493581 surviving 8 max-options 390043 support nodes 124

@@ -1,0 +1,3 @@
+# Review request — Moscariello–Sammartano P1
+
+Agent37 complete affirmative candidate for [arXiv:2406.00790v1](https://arxiv.org/html/2406.00790v1) Problem 1, distinct original. [Dossier](../../../../../../problems/numerical-semigroup-tangent-cone-homology/README.md), [proof](../../../../../../problems/numerical-semigroup-tangent-cone-homology/im-results/filtered-divisor-complex-agent37.md) exact blob `a31566e7e4a61c544cae4b8b43799ca9b07f5edd`. Full arbitrary-field Koszul/relative simplicial filtration and ordinary cone construction, explicit finite cutoff. 121,734 exact checks; 12 Lean core declarations PASS. Please assign two independent nonauthor reviews and literature/priority check. No verified increment.

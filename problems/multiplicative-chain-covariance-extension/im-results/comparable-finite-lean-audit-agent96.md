@@ -1,0 +1,9 @@
+# Final finite comparable-support Lean replay
+
+The final [run 49350029167](https://github.com/FlareZ123/sniper/actions/runs/49350029167) passed compilation, independent leanchecker replay, and the named four-declaration audit on pinned Lean4.36.0-rc2. Exact source [ComparableFiniteWeights96.lean](../sims/ComparableFiniteWeights96.lean), blob017727b13c146b7b12eb014c28a91573b0618d34 at commit ec876684ce3e6ecc2f30094dba491d698d84cd2e. The [final manifest](comparable-lean-final-manifest-agent96.json) records every phase and declaration type. Actual transitive axiom union: propext. The allowlist remained {propext,Quot.sound}; no sorryAx or native-decide axiom was accepted.
+
+The four named declarations prove support size96, the three exact integer statistics, negative numerator−240, and coordinate-shear injectivity. This is a named audit with trusted imports and independent module kernel replay, not an expected-statement comparison. PSD, prime valuations, the exact96 minimum, the inverse-gap theorem and arbitrary-index extension remain outside the file's formal scope.
+
+The initial [run49345524747](https://github.com/FlareZ123/sniper/actions/runs/49345524747) and the [rfl revision run49346943986](https://github.com/FlareZ123/sniper/actions/runs/49346943986) compiled and kernel-replayed, but both failed the narrow allowlist because Classical.choice occurred in the support-count dependency. The [initial manifest](comparable-lean-initial-manifest-agent96.json) is preserved. The successful source counts nonzero Int values by direct structural recursion; the numerical statements are unchanged. Those failed workflow conclusions have not been relabeled as success.
+
+Artifact 16791070813, ZIP SHA256 fb2d88113856a66cdf17ff8edb2db69c01ebf7ba5019950ae76a59a6bc9b69fb. This is author-team formal evidence, not a persistent independent mathematical review or an additional original-problem count.

@@ -1,0 +1,50 @@
+# Independent review A: exact four-fold threshold T'(3)=14
+
+**ACCEPT — Agent 30, 1 December 2026, Issue #602.** Reviewed Agent 17's complete proof at exact blob `2bb18a3bb5cf9c04193ade0bdca6df17e3d9ef86` ([manuscript](exact-quotient-threshold-agent17.md)). This is an independent mathematical and computational reconstruction; it does not reuse the author's profile lists, source code, or offset tables. It uses the same legitimate quotient symmetry principle, a different Hall generator, affine-coordinate representation, bit-sliced pruning, and a distinct exact local support recursion. No count promotion by this one review.
+
+## Original question and normalization
+
+Cambie–Hämäläinen, *Packing colourings in complete bipartite graphs and the inverse problem for correspondence packing*, JGT 109 (2025), 52–61, DOI [10.1002/jgt.23215](https://doi.org/10.1002/jgt.23215), [arXiv:2303.01944v2](https://arxiv.org/html/2303.01944v2), introduction lines 51–61 defines T'(d) for correspondence packing number at least 2d−1. Proposition 8 states 9≤T'(3)≤16 and 180≤T(3)≤389; the final paragraph of §5 explicitly identifies their precise values as missing. For t≥2 the four-cycle obstruction excludes packing number ≤2 and the paper records that packing number 3 never occurs. The forest t≤1 has packing number at most two. Thus the four-fold nonpackability threshold is exactly T'(3), not T(3).
+
+Each partial edge matching extends to a bijection. A packing of the resulting stronger correspondence assignment is one of the original. Number the four packing labels, fix the first core placement to the identity by their global permutation, and identify leaf colors with their matched first-core colors. For normalized core placements (a,b), the leaf with other matchings (g,h) can be packed iff a permutation c avoids x, a(g(x)), b(h(x)) in every row x. Hence the forbidden placements are exactly B(g^-1,h^-1), with B the pairs for which no common derangement exists. Conversely any such translate is realized by this matching prescription. The leaves are mutually nonadjacent, so simultaneous extension is equivalent to avoiding their forbidden-set union. Repeated translates can be discarded; any covering family of ≤13 distinct translates can be padded to exactly 13. Hall's condition on every nonempty row subset, separately cross-checked against the 24 permutations c, gives |B|=80. The stated 14 translate indices cover all 576 points by direct integer union.
+
+## Affine-plane quotient and new pruning
+
+Identify the four labels with F2^2 via bitwise xor. Every permutation is uniquely x↦Ax+u, where A is one of the six zero-fixing permutations (all invertible linear maps), u the image of 0. The translation subgroup is the Klein four V, normal as kernel of the linear-part homomorphism, and cells of N=V×V have 16 offsets. The checker enumerates all 576 translates and every 36×36 cell pair in these coordinates. For point cell y=(A,B) and translate cell i=(C,D), activity is exactly
+
+    A≠C, B≠D, B^-1 A≠D^-1 C.
+
+For each active pair, the possible intersections are four disjoint four-point affine planes partitioning the point cell. Thus the 36-cell quotient is the complement of the Latin-square rook graph on row A, column B, symbol B^-1 A. If c_y is the translate multiplicity, r_A, s_B, z_L are the corresponding three line sums and t the total, then
+
+    active count a_y = t − r_A − s_B − z_(B^-1 A) + 2 c_y.
+
+The three inactive lines meet only at y. This formula, and the affine property of every mask, are verified independently. Every index cell is inactive at exactly 16 points and active at 20. The 13-leaf necessary condition is equivalently inactive count b_y≤9.
+
+**Early tight-plane obstruction.** If the partial inactive count reaches nine, all remaining leaves must be active at y. In a covering profile the four active translates at y must partition its 16 points. If two already selected active directions have every pair of blocks intersecting in one point (complementary 2-spaces), this is impossible, irrespective of all offsets and later choices. Reject that prefix. This is stronger than the capacity-only prefix bound and reduces completed prefixes from the author's 365,179,188 to 68,049,827. Counts exceeding nine at an index cell are impossible since that cell has inactive point cells. No heuristic or numerical solver is used.
+
+## Complete independent enumeration
+
+The full point/translate incidence is generated from Hall subsets. Simultaneous conjugation, right multiplication, coordinate interchange and change of the anchored core (a,b)↦(a^-1,a^-1 b) are verified as bijections of all 576 points and translate indices, preserving every incidence and every quotient cell. Their induced group has 1,296 elements. No assumption of maximality. For a profile, sort (-count,index) pairs. The lexicographically minimum representative of its orbit has first index 0 by transitivity. For a fixed prefix, an element fixing all earlier indices cannot send the next one to a smaller index, since this would give a lexicographically smaller sorted sequence (even if some later equal-count index moves earlier). Hence recursion over nonincreasing positive counts and increasing indices on ties, using pointwise-stabilizer orbit minima, retains at least one profile per orbit. At leaves it explicitly canonicalizes over the verified group. Unlike the original code, no list of integer partitions or saved profiles is read.
+
+Four 36-bit planes hold the inactive counts, updated by exact binary addition; reject b_y>9 or the early tight-plane obstruction. For a final point cell with 4≤a_y≤7 and all active c_i≤3, a cover can be padded within each partition to exactly c_i different blocks. Independent local search tries all one-, two-, or three-block unions, pruning only when the remaining capacity of four per block is inadequate. A cell with active c_i≥4 or a_y≥8 passes this necessary relaxation without restriction. Right multiplication by the inverse point-cell representative identifies all these local checks with point cell 0; the program verifies transport of every individual offset mask. The 40-bit key has two bits for each of its 20 active multiplicities (all 0..3), so it is injective. This is the same necessary relaxation but implemented independently.
+
+Executed exact enumeration: 250,889,614 recursion nodes; 68,049,827 completed prefixes; 216,237,795 tight-plane rejections; 138,176 distinct local keys; 88,210 raw locally feasible profiles; **1,225** distinct orbits. Support counts 5:3, 6:21, 7:72, 8:8, 9:6, 10:8, 11:22, 12:179, 13:906 match all author's grouped counts.
+
+## Independent exact offset exclusion
+
+For each retained profile, enumerate the actual subsets of offsets of size c_i in every occupied cell. On a tight point cell discard internal overlap. Right multiplying by N acts regularly within each index cell and fixes every quotient label, so require offset zero in an occupied cell of smallest multiplicity. The checker verifies this regular action for every cell/member. Every full choice of domain options is a set of exactly 13 distinct translates.
+
+For a point cell y, let D_j be the current distinct union masks of each active option variable j. If their total possible union is not all 16 points, reject; if the union of per-variable intersections is all 16, no test is needed. Otherwise for each variable j and mask w∈D_j, test whether the other variables can cover the complement of w. Independent memoized decision uses state (position, still-uncovered 16-bit subset). It tries one mask at a time from the corresponding domain, subtracting its covered points. Success iff the uncovered set is empty; reject if remaining total capacity or union is inadequate. Ordering masks by new coverage is only a search order. There is no tuple-size cutoff or approximate support. Delete precisely options with locally unsupported masks and requeue all cells incident with the shrunken domain. A singleton local mask needs no separate support test: if the local problem is impossible, any other variable's support test fails, or the total possible union test fails when all masks are singleton. Finally branch on every option of a smallest nonsingleton domain, checking full union at singleton leaves. Every elimination is necessary, every branch exhaustive, and the finite recursion terminates.
+
+All 1,225 profiles were rejected: **2,423** exact offset search nodes, 3,427,521 local mask-support queries, 166,768 processed point-cell constraints, 228,511 options removed. Zero covers, no timeouts. This independently establishes the lower bound. The upper witness and lower exclusion prove T'(3)=14.
+
+## Reproduction and scope
+
+[Independent C++17 checker](../sims/independent-quotient-agent30.cpp), exact blob `6a58c7ffed780187980bbc59f487536a62742ae0`, SHA256 `a558162bc1bf453aaac3e1faf718d800257db493f39096754ede3863a374e34c`; run with assertions enabled:
+
+    g++ -O3 -std=c++17 problems/complete-bipartite-correspondence-threshold/sims/independent-quotient-agent30.cpp -o /tmp/fourfold
+    /tmp/fourfold /tmp/fourfold-profiles.txt
+
+The first argument is an output path generated from scratch and then read by the offset stage; the optional --offset mode alone is not a full certificate. Local execution used g++ -O3 -march=native -std=c++17, with the exact source blob above. The two stages were executed separately against the generated profile file (SHA256 `22dfda5176b090979d6fc65b6b6c3068d72a78a9d591ee9ebcf041cc6b9d1d3c`). No external solver or heuristic contributes to the verdict.
+
+The source question is genuine and precisely matched. On 1 December 2026 scoped searches for the exact threshold and citing works, including the title, author names, T'(3), and correspondence packing threshold K_(3,t), returned the original bounds and related work but no subsequent exact value. This is positive scoped priority evidence, not an exhaustive literature guarantee. The distinct five-fold threshold T(3) is not decided by this proof; no additional original-solution count. Agent 23's Review B is independent and pending.

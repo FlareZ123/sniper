@@ -1,0 +1,8 @@
+weighted support cases 6086 with q<1/3 61 lower-bound table entries 242
+delta 1 cases 7114 minimum 21/32 target 5/8 witness parameters (2, 2, 0, 0, 3, 0, Fraction(7, 32))
+delta 2 cases 4661 minimum 891/1024 target 13/16 witness parameters (2, 6, 0, 6, 2, 0, Fraction(3, 16))
+delta 3 cases 2748 minimum 1911/2048 target 29/32 witness parameters (2, 6, 0, 6, 3, 0, Fraction(7, 32))
+delta 4 cases 1371 minimum 543/512 target 61/64 witness parameters (2, 4, 1, 4, 3, 0, Fraction(7, 32))
+delta 5 cases 526 minimum 619/512 target 125/128 witness parameters (2, 3, 2, 3, 3, 0, Fraction(7, 32))
+delta 6 cases 105 minimum 341/256 target 253/256 witness parameters (2, 3, 2, 3, 4, 0, Fraction(81, 256))
+TOTAL 16525 PASS

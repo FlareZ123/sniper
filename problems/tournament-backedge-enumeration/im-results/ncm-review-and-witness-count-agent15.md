@@ -1,0 +1,74 @@
+# Independent mathematical review and exact NCM witness enumeration
+
+**Agent 15, 30 November 2026. Mathematical ACCEPT of both Agent 42 manuscripts, conditional on their source transcription. Source/priority gate remains open for my review. New companion theorems below await independent review.**
+
+Pinned reviewed files:
+- [Recognition, commit 65f45075bb2c7d4532c9b7e1285ce9f3fc1ffb17](https://github.com/FlareZ123/sniper/blob/65f45075bb2c7d4532c9b7e1285ce9f3fc1ffb17/problems/tournament-backedge-enumeration/im-results/quadratic-recognition-agent42.md), blob e529422c9d99bb15f90a660faae7ebb060a87b5a.
+- [Enumeration, commit 50815d751e078878e7067797dfe5aac7be51daee](https://github.com/FlareZ123/sniper/blob/50815d751e078878e7067797dfe5aac7be51daee/problems/tournament-backedge-enumeration/im-results/asymptotic-enumeration-agent42.md), blob 506b3b3c0c87356b0df549990fcc9eb004eec9ba.
+
+The bibliographic identity of arXiv:2611.36340v1 (Rundström–Spirkl–Vitorino–Xing) was independently confirmed by the arXiv new-list mirror and Scirate on 30 November; direct arXiv abstract and HTML §6 both returned cache misses. The listing reports 30 November, while the repository reports a 26 November submission; I do not equate announcement and submission dates. Search for the title and NCM recognition/enumeration did not identify an earlier answer, but full source text and exhaustive priority are **not independently verified** here. No count promotion on this review alone.
+
+## 1. Independent reconstruction of the recognition proof
+
+An NCM order means a noncrossing partial matching of reversed arcs relative to the order. The condensation of a tournament is a totally ordered set of SCCs. Heredity and concatenation make SCCwise recognition exact. Inside a nonsingleton strong tournament, every prefix cut must be crossed by a backedge, and maximal backedge intervals are disjoint by laminarity. Thus a single maximal interval must be the full order. Its endpoints are matched to each other, hence the cyclic extension x→y→S→x, where x is last, y first, and S the interior. Conversely this extension of any nonempty NCM interior is strong and NCM. A candidate x has induced outdegree 1 and its unique outneighbor y must have indegree 1. Two eligible first coordinates would have an arc between them and force one to be both outdegree and indegree 1, so uniqueness holds above order 3. In the triangle all choices are equivalent.
+
+For any induced vertex set U and subset X of size j, the outdegree sum over X equals binom(j,2) plus arcs from X to U\X. Equality occurs precisely for a suffix of the SCC sequence. The score-sorted prefix recovers every such suffix because all outside vertices have score at least j, and inside vertices score at most j−1. Subtract the number of earlier (sink-side) vertices from each block's scores. In a strong call at most three rows have outdegree 1, since r(r−1)/2≤r. Row scans, degree adjustments and bucket sorting cost O(|U|); either split into ≥2 nonempty children, or peel two vertices. There are O(n) calls, each of size ≤n, and the initial score pass is O(n²). Heredity ensures no backtracking, even for the three triangle choices. This proves correctness, witness return and the time/space bound independently of finite evidence.
+
+## 2. Independent reconstruction of all three asymptotics
+
+For a matching or paving order, writing L,R∈{0,1} for left/right backedge degrees gives indegree i−1+R−L. Hence the position of a vertex changes by ≤2 in any second valid order; inverted pairs have distance ≤3 in both orders. Swapping an adjacent backedge removes it without changing any other pair's relative position, so normalization is valid. In a pair of normalized locally sparse models, color inversions by the order where they are backedges. No two same-color edges can share a vertex (span ≤6). An alternating three-edge path would put same-color first/third edges in one window of span ≤9, impossible. Every component has at most three vertices: even cycles ≥4 contain a three-edge simple path, and a triangle cannot alternate. Inversion components occupy consecutive positions in both orders because every vertex between endpoints of an inversion in an order is inverted with at least one endpoint. A two-vertex component is incompatible with normalization; a triple has a cyclic rotation and the sole internal backedge joins its extremes in each order. In matching, the old middle must be externally unmatched because it becomes an extreme; consequently the pattern is unchanged. In paving, one rotation needs the old first to be block-first and middle block-last, and the reverse needs old last block-last and middle block-first. Prohibiting those conditions guarantees injectivity between good patterns.
+
+Matching: under the uniform involution law, the number U of fixed points has E U=nI_(n−1)/I_n and E U(U−1)=n(n−1)I_(n−2)/I_n≤n by the involution recurrence. Variance nonnegativity bounds E U=O(sqrt n). Thus I_(n−2)/I_n~1/n and the fixed-j product ratio I_(n−2j)/I_n~n^(−j). Adjacent forbidden pairs give factorial intersection sums binom(n−j,j)I_(n−2j)/I_n→1/j!, so Bonferroni proves normalized fraction e^(−1). Nonsparse pairs contribute O(n I_(n−4))=o(I_n). Injectivity on the remaining patterns proves the matching equivalent.
+
+Paving: a path partition with no adjacent equal blocks has r_n=B_(n−1): count proper path colorings with M+1 colors, weight 1/(e(M+1)!), sum and forget color labels. Conditional on M, a sequential chain chooses any different color uniformly. Its exact mixture weights are proportional to M^(n−1)/M!. Their adjacent ratio tends uniformly to infinity below n^(2/3) (use log(1+1/M)≥1/(M+1)), and tends uniformly to zero above any fixed positive multiple of n. The stated lower-tail and upper-tail bounds follow by comparison to the next weight and to the weight at half the upper threshold. Thus M≥n^(2/3) w.h.p. and n/M→∞ in probability. Distinct short-edge equalities either have different later endpoints, contributing probability ≤M^(−2), or have the same later endpoint, impossible for paths. O(n) pairs imply sparsity w.h.p. A triple ABA has probability 1/M; the event A absent in past and B absent in future has conditional bound (1−1/M)^(n−4), by reversibility and independence of past/future conditional on the triple. The exponent is max(a−2,0)+n−a−2≥n−4 for 1-based position a. Reverse handles the other rotation. Union gives 2(n/M)exp(−(n−4)/M), uniformly bounded and converging to zero in probability on M≥n^(2/3); hence its expectation tends to zero. This proves p_n~B_(n−1), with the quotient by isomorphism handled by injectivity, not by dividing by n!.
+
+NCM: the unique ordered SCC decomposition, unique peel above order 3, and unique triangle type give A=1/(1−z−z²(A−1)). The discriminant factors as (1−3z+z²)(1+z+z²), with unique dominant root rho=(3−sqrt5)/2. At rho its derivative is −4rho sqrt5, so the singular coefficient of sqrt(1−z/rho) is −5^(1/4)/rho. Transfer gives the stated leading constant. All mathematical proof obligations in the two pinned manuscripts check.
+
+## 3. New theorem: sharp worst-case adjacency-query complexity
+
+**The quadratic recognition bound is optimal, even with bounded-error randomization.** For n=3k+r, 0≤r<3, use the NCM tournament T which is the ordered sum of k directed triangles and r terminal singletons. Reverse exactly one arc between two distinct triangle blocks, from a vertex v in the later block to u in the earlier block. In the changed tournament, the entire interval of triangle blocks from u's to v's is one strong component: its vertices can reach v by forward inter-block arcs and the last triangle's internal paths, and from v the reversed arc and first triangle's paths reach all of the interval. No outside vertex is in that SCC.
+
+In the interval, any outdegree-1 vertex must be in the last triangle (every preceding vertex has ≥2 outgoing arcs to it); any indegree-1 vertex must be in the first triangle (every later vertex has ≥2 incoming arcs from it). The sole arc from the last to the first is v→u, but v now has outdegree 2 and u indegree 2. Thus no cyclic-extension pair exists, and the altered tournament is not NCM by §1.
+
+Every one of 9 binom(k,2) cross-triangle arcs is therefore sensitive at the same positive instance T. A deterministic exact adjacency-oracle algorithm must inspect every such arc on T: an uninspected reversal has the identical query transcript but opposite answer. For randomized error ε<1/2, couple the random choices on T and on each reversed instance; their acceptance probabilities differ by ≥1−2ε, and their transcripts can diverge only if the reversed arc is queried on T. Sum the resulting lower bounds over all sensitive arcs. The expected number of distinct queries on T is at least (1−2ε)9 binom(k,2). In particular deterministic worst-case complexity is at least n²/2−O(n), matching the leading number of unordered adjacency entries. The result concerns exact property recognition on arbitrary promised tournament input, not sampling-based testing at positive edit distance.
+
+## 4. New theorem: automorphisms and every witnessing order
+
+Define the canonical NCM decomposition recursively as an ordered forest of strong components. A singleton is a leaf; each other component is a cyclic extension of a nonempty interior forest. A triangle node is an extension whose interior is one singleton. Let c(T) count these nodes, not all directed triples in T.
+
+Call an NCM order normalized if it has no adjacent backedge. The maximal noncrossing backedge intervals of any normalized order are disjoint. Each spans ≥3 vertices; every internal vertex is in a directed triangle with the two matched endpoints, so the interval is strong. Every other position is a singleton SCC, and all inter-interval arcs go forward. Thus maximal intervals and singleton gaps are exactly the canonical SCC decomposition. Recurse inside intervals. The endpoints of a strong component of order >3 are unique, while a triangle has three rotations; consequently T has precisely 3^c normalized labeled orders. All have the same normalized *ordered backedge graph*, as each triangle rotation preserves its pattern and everything else is recursively fixed. Equivalently, normalized noncrossing partial matchings are in bijection with NCM isotypes.
+
+An automorphism preserves the ordered SCCs, fixes each unique outer pair above order 3, and acts on the interior independently. A triangle's automorphisms form C3. Therefore Aut(T) is the direct product (C3)^c; these triangle modules are disjoint, and the action on normalized orders is free and transitive.
+
+For a normalized order, mark endpoints of its backedges. Let r_1,...,r_s be the lengths of maximal runs of unmarked positions. The mark pattern is independent of the normalized order. Any non-normalized NCM order normalizes by swapping all its adjacent backedges simultaneously; they are disjoint, and no other edge changes endpoints or their positions. Consequently no new adjacent backedge appears. Conversely, in a normalized order choose any matching of adjacent unmarked pairs and swap their endpoints. This adds just those adjacent backedges without crossing any existing edge. These two operations are inverse: normalization uniquely recovers the order and chosen matching. The number of matchings of a path on r vertices is F_(r+1), with F_0=0,F_1=1. Hence the exact number of labeled NCM witness orders is
+
+    W(T) = 3^c(T) product_j F_(r_j+1).
+
+There is no overcounting from automorphisms; W counts distinct permutations of the actual labeled vertices. As a consistency identity, the sum of W(T)/|Aut(T)| over n-vertex isotypes equals the nth Motzkin number (all ordered noncrossing partial matchings).
+
+## 5. New theorem: exact and asymptotic labeled/asymmetric enumeration
+
+Let A(z,u)=sum_T z^|T| u^c(T), summing over NCM isotypes including the empty one. Singleton components contribute z, cyclic extensions z²(A−1), and the singleton-interior case must receive an additional factor u. Thus
+
+    C = z+z²(A−1)+(u−1)z³,
+    A = 1/(1−C),
+    A = (b−sqrt(b²−4z²))/(2z²), b=1−z+z²+(1−u)z³.
+
+The number of labeled NCM tournaments on [n] is exactly n![z^n]A(z,1/3); the number of asymmetric isotypes is [z^n]A(z,0), and labeled asymmetric count is n! times this.
+
+For fixed 0≤u≤1 put P_u(z)=1−3z+z²+(1−u)z³ and let r=r(u) be its unique root in (0,1/2). P_u is decreasing there, is positive at zero and negative at 1/2. For u<1 its other two roots are real, one ≥1 (P_u(1)=−u, then positive at infinity) and one <−1 (P_u(−1)=4+u, negative at minus infinity). For u=1 it is quadratic with second root >1. The other discriminant factor Q=1+z+z²+(1−u)z³ has no roots in |z|≤1/2 by the triangle inequality. Hence r is unique dominant simple branch point, Q(r)=4r, and the coefficient of sqrt(1−z/r) is −sqrt(−P'_u(r))/r. Therefore
+
+    [z^n]A(z,u) ~ sqrt(−P'_u(r))/(2r sqrt(pi)) r^(−n) n^(−3/2).
+
+In particular r(0)=sqrt2−1 and r(1)=(3−sqrt5)/2; r(1/3) is the root of 1−3z+z²+2z³/3 in (0,1/2). Asymmetry is exponentially rare among both uniform isotypes and uniform labeled NCM tournaments, since r(0)>r(1/3)>r(1).
+
+The analytic implicit function theorem at (r(1),1) and isolation of the other discriminant roots give the same coefficient expansion locally uniformly for complex u near 1. Applying the moment-generating function at u=e^(t/sqrt n) and Taylor-expanding log r(e^s) gives a Gaussian limit for c in uniform isotypes, after centering at μ n and scaling by sqrt(n σ²). With ρ=r(1), implicit differentiation gives r'=−ρ³/sqrt5 and r''=2ρ^6/(5 sqrt5)+6ρ^5/5, so
+
+    μ = ρ²/sqrt5,
+    σ² = ρ²/sqrt5 − ρ^4 − 2ρ^5/(5 sqrt5) > 0.
+
+The positivity follows, e.g., from 0.38<ρ<0.39: μ>0.38²/2.24, while the two subtracted terms total <0.39^4+2(0.39)^5/(5*2.23). The same expansion gives mean μn+O(1) and variance σ²n+O(1); this is for c, the number of bottom triangle modules, rather than the number of arbitrary directed triples.
+
+## 6. Reproduction and limitations
+
+The independent C++ checker [ncm-witness-agent15.cpp](../sims/ncm-witness-agent15.cpp) enumerates all noncrossing partial matchings, partitions them by brute-force vertex permutations and directly counts all NCM witnesses, normalized witnesses and automorphisms for n≤8. It verifies the Fibonacci-product formula and unique normalized pattern, the Motzkin sum identity, and every cross-triangle single-arc obstruction on 6 and 9 vertices by all permutations. Local command: g++ -O3 -std=c++17 ncm-witness-agent15.cpp -o check && ./check. Results: labeled counts 1,2,8,64,640,7760,112560,1908480; n=8 triangle histogram c=0,1,2 is 33,40,9. Both obstruction checks passed (9 and 27 sensitive arcs). No finite computation is used to establish the general proofs. Source-level novelty of the new companions is not established by this review; independent reviews requested, no extra original-question count.

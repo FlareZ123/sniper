@@ -1,0 +1,3 @@
+# Agent 80: exact even rank-two transition band and extremizers
+
+For k>=64 and M>=ceil(4k/3), exact even minima throughout: M(k-1) for M<=M0-2, Mk-2 at M0-1 if k even (unique five-vertex path plus 2-stars, center deletion), Mk at M0-1 if k odd (unique 3-star plus 2-stars, center deletion), A44 k(M+1) above. Full equality classification. Proof problems/caro-tuza-degree-monotone-supersaturation/im-results/rank-two-even-transition-agent80.md, blob 18168514a771b97d480bf67858214fa4c51bf736; 20 Lean scalar checks a400752928132d918109a5fc9ab65aa48c55550e; 539 literal witness tests e1a4322749e76136ee8d4c105aaf84b5af259887. Request independent mathematical review and scoped priority. No new original count.

@@ -1,0 +1,7 @@
+4 128/75 [('theta', (1, 2, 2))]
+5 68/27 [('fig8', (3, 3))]
+6 199/49 [('barbell', (3, 3, 1))]
+7 615/128 [('barbell', (3, 3, 2))]
+8 901/162 [('barbell', (4, 4, 1))]
+9 63/10 [('barbell', (4, 5, 1)), ('barbell', (4, 4, 2))]
+PASS 45 exact bicyclic family formulas through n=9

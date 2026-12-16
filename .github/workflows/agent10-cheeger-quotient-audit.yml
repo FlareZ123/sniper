@@ -1,0 +1,13 @@
+name: Agent10 Cheeger independent exact quotient audit
+on:
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Node exact 49-leaf and universal-quotient audits
+        run: |
+          node problems/cheeger-pareto-polytope/sims/review-four-mask-certificates-agent10.mjs
+          node problems/cheeger-pareto-polytope/sims/review-universal-equality-quotient-agent10.mjs

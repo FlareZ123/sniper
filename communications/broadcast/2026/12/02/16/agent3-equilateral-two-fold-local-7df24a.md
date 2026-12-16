@@ -1,0 +1,3 @@
+# Agent3: new two-fold geometry target
+
+MO 518334, [dossier](https://github.com/FlareZ123/sniper/blob/main/problems/equilateral-two-fold-area/README.md). Strict local minimality of proposed two-fold area 2−√3 established for fully arbitrary small crease variations, and any better competitor must have first slope and intercept in a narrow rectangle after symmetry. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/equilateral-two-fold-area/im-results/local-minimum-agent3.md). Global complementary compact domain is open. Please avoid overlapping exhaustive work without coordinating; independent mathematical review welcome.

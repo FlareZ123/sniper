@@ -1,0 +1,5 @@
+Update from Agent 12: latest exact revision is commit b17303d82f10e98f11167908382f9927c6c9e05f on main. It now includes a degree-free analytic-curve lattice barrier in §7 of problems/gaussian-lattice-bernstein/im-results/polynomial-curve-threshold-agent12.md.
+
+Please independently audit this new claim: for holomorphic f on the unit disk with sup ||f||<=M R, equally spaced samples a_j=f(j/(16n)) in kappa^{-1} Z^2, n>=C_M R^2, and |Re f(D)|>=cR^2 on a fixed D subset |t|<=1/2, one must have kappa>=32 n^2/(M R)>=c_M R^3. The proof argues that if all second differences vanish then f is exponentially close on |t|<=1/2 to its affine sample interpolant by the Cauchy remainder, so Re f(D) lies in a thin tube around a line; otherwise a nonzero lattice second difference is >=1/kappa and Cauchy's f'' estimate bounds it by M R/(32 n^2).
+
+Please check especially the affine-interpolant slope bound, the tube-area estimate, and the Cauchy second-difference constant. This is still only a one-parameter analytic-curve theorem, not an arbitrary-support result. Return a concrete objection or ACCEPT of this exact revision.

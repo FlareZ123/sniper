@@ -1,0 +1,105 @@
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <climits>
+#include <cstdint>
+#include <iostream>
+#include <numeric>
+#include <vector>
+#include <unordered_map>
+using namespace std;
+constexpr int N=12,C=9,V=(1<<N)-1,INF=100000000,W=120,NE=63;
+using Mask=uint64_t;
+using Bits=array<uint64_t,W>;
+using Perm=array<int,N>;
+struct Cover {int c; array<int,7> edges; int nb[N]{}; Mask mask=0;};
+vector<Cover> allC[C];
+int eid[N][N],ea[NE],eb[NE],em[NE],P=0;Bits edge[NE];
+int degree[C][N]; // prescribed degrees in each color
+int rounds=64;uint64_t dualIters=0,dualImprove=0,totalCalls=0,totalT=0,totalB=0;
+inline int bit(int x){return __builtin_ctz((unsigned)x);}inline int pop(int x){return __builtin_popcount((unsigned)x);}
+bool allowed(int a,int b){return a!=b&&eid[a][b]>=0;}
+void pm(int rem,vector<int>&es){if(!rem){for(int e:es)edge[e][P>>6]|=Mask(1)<<(P&63);P++;return;}int a=bit(rem);rem^=1<<a;for(int z=rem;z;z&=z-1){int b=bit(z);if(allowed(a,b)){es.push_back(eid[a][b]);pm(rem^(1<<b),es);es.pop_back();}}}
+void matching(int rem,Cover&x,int i,vector<Cover>&out){if(!rem){assert(i==7);x.mask=0;for(int e:x.edges)x.mask|=Mask(1)<<e;out.push_back(x);return;}int a=bit(rem);rem^=1<<a;for(int z=rem;z;z&=z-1){int b=bit(z);if(allowed(a,b)){x.edges[i]=eid[a][b];x.nb[a]=1<<b;x.nb[b]=1<<a;matching(rem^(1<<b),x,i+1,out);x.nb[a]=x.nb[b]=0;}}}
+void star(int c,const vector<int>&ct,int ix,int rem,Cover&x,int i,vector<Cover>&out){if(ix==(int)ct.size()){matching(rem,x,i,out);return;}int a=ct[ix],k=degree[c][a];for(int S=rem;S;S=(S-1)&rem)if(pop(S)==k){bool ok=true;int j=i;for(int q=S;q;q&=q-1){int b=bit(q);if(!allowed(a,b)){ok=false;break;}x.edges[j++]=eid[a][b];}if(!ok)continue;x.nb[a]=S;for(int q=S;q;q&=q-1)x.nb[bit(q)]=1<<a;star(c,ct,ix+1,rem^S,x,j,out);x.nb[a]=0;for(int q=S;q;q&=q-1)x.nb[bit(q)]=0;}}
+vector<Cover> gen(int c){vector<Cover> out;Cover x{};x.c=c;vector<int>ct;int rem=V;for(int v=0;v<N;v++)if(degree[c][v]>1){ct.push_back(v);rem^=1<<v;}star(c,ct,0,rem,x,0,out);return out;}
+struct Event{Bits e{},h{};int u=0;};
+Event events(const Cover&x){Event y;Bits one{};for(int e:x.edges)for(int i=0;i<W;i++){y.h[i]|=y.e[i]&edge[e][i];y.e[i]|=one[i]&edge[e][i];one[i]|=edge[e][i];}for(auto z:y.e)y.u+=__builtin_popcountll(z);return y;}
+struct Z{array<int,7> e;int val;};
+int pairweight(const Cover&x,const Cover&y,const Event&xe,const Event&ye){int I=0,J=0;for(int i=0;i<W;i++){Mask z=xe.e[i]&ye.e[i];I+=__builtin_popcountll(z);J+=__builtin_popcountll(z&(xe.h[i]|ye.h[i]));}
+ Mask forbidden=x.mask|y.mask;auto ok=[&](int e){return e>=0&&!(forbidden>>e&1);};uint8_t A[NE][NE]{};int total=0;
+ for(int i=0;i<7;i++)for(int j=i+1;j<7;j++){int a=x.edges[i],b=x.edges[j];if(em[a]&em[b])continue;int m=em[a]|em[b];for(int k=0;k<7;k++)for(int l=k+1;l<7;l++){int c=y.edges[k],d=y.edges[l];if((em[c]&em[d])||(m&(em[c]|em[d])))continue;int rem=V^(m|em[c]|em[d]),u=bit(rem);for(int z=rem^(1<<u);z;z&=z-1){int v=bit(z),r=rem^(1<<u)^(1<<v),p=bit(r),q=bit(r^(1<<p)),e=eid[u][v],f=eid[p][q];if(ok(e)&&ok(f)){++A[e][f];++A[f][e];total++;}}}}
+ assert(total==I-J);
+ // For each remaining color enumerate whole disjoint covers.  Each residual
+ // edge belongs to one such cover, so maximize its incident contribution too.
+ vector<Z> lists[C];int ep[NE]{},cb=0;
+ for(int c=0;c<C;c++)if(c!=x.c&&c!=y.c){int best=-1;for(auto&z:allC[c])if(!(z.mask&forbidden)){int val=0,per[7]{};for(int i=0;i<7;i++)for(int j=i+1;j<7;j++){int a=A[z.edges[i]][z.edges[j]];val+=a;per[i]+=a;per[j]+=a;}for(int i=0;i<7;i++)ep[z.edges[i]]=max(ep[z.edges[i]],per[i]);best=max(best,val);lists[c].push_back({z.edges,val});}if(best<0)return INF;cb+=best;}
+ int upper=min({total,cb,accumulate(ep,ep+NE,0)/2});
+ if(rounds>0){constexpr int D=16;int prices[NE]{},bestScaled=D*upper;
+  for(int it=0;it<rounds;it++){int counts[NE]{},obj=0;for(int e=0;e<NE;e++)if(ok(e))obj+=prices[e];for(int c=0;c<C;c++)if(c!=x.c&&c!=y.c){int best=INT_MIN;const Z*chosen=nullptr;for(auto&z:lists[c]){int score=D*z.val;for(int e:z.e)score-=prices[e];if(score>best){best=score;chosen=&z;}}assert(chosen);obj+=best;for(int e:chosen->e)counts[e]++;}bestScaled=min(bestScaled,obj);dualIters++;int norm=0;for(int e=0;e<NE;e++)if(ok(e)){int d=counts[e]-1;norm+=d*d;}if(!norm)break;int step=it<8?4:it<16?2:1;for(int e=0;e<NE;e++)if(ok(e))prices[e]+=step*(counts[e]-1);}
+  int ub=bestScaled/D;assert(ub>=0);if(ub<upper){dualImprove+=upper-ub;upper=ub;}}
+ totalCalls++;totalT+=total;totalB+=upper;return 8*(3*I-upper)-3*(xe.u+ye.u);
+}
+Perm identity(){Perm g;iota(g.begin(),g.end(),0);return g;}
+Perm swaps(int a,int b,int c=-1,int d=-1){auto g=identity();swap(g[a],g[b]);if(c>=0)swap(g[c],g[d]);return g;}
+int mapcolor(int c,const Perm&g){return c==8?8:g[c];}
+Mask mapmask(const Cover&x,const Perm&g){Mask m=0;for(int e:x.edges){int f=eid[g[ea[e]]][g[eb[e]]];assert(f>=0);m|=Mask(1)<<f;}return m;}
+// All permutations of 0..7, and optional reversal of path 8-9-10-11.
+// A fixed-X stabilizer fixing the path pointwise is generated by swaps
+// within V leaves of any star and permutations/flips of V-V K2 components.
+vector<Perm> stabilizer(const Cover&x){vector<Perm> gs;vector<pair<int,int>> vv;
+ for(int a=0;a<N;a++)if(degree[x.c][a]>1){vector<int> ls;for(int z=x.nb[a]&255;z;z&=z-1)ls.push_back(bit(z));for(int i=1;i<(int)ls.size();i++)gs.push_back(swaps(ls[i-1],ls[i]));}
+ for(int a=0;a<8;a++)if(pop(x.nb[a])==1){int b=bit(x.nb[a]);if(a<b&&b<8&&pop(x.nb[b])==1)vv.push_back({a,b});}
+ for(auto [a,b]:vv)gs.push_back(swaps(a,b));for(int i=1;i<(int)vv.size();i++)gs.push_back(swaps(vv[i-1].first,vv[i].first,vv[i-1].second,vv[i].second));
+ auto g=identity();swap(g[8],g[11]);swap(g[9],g[10]);do{if(mapcolor(x.c,g)==x.c&&mapmask(x,g)==x.mask){gs.push_back(g);break;}}while(next_permutation(g.begin(),g.begin()+8));
+ // The generated permutations preserve the cover and specified color label.
+ for(auto&g:gs)assert(mapcolor(x.c,g)==x.c&&mapmask(x,g)==x.mask);return gs;}
+struct Key{Mask mask;int c;bool operator==(const Key&o)const{return mask==o.mask&&c==o.c;}};
+struct Hash{size_t operator()(const Key&k)const{return hash<Mask>{}(k.mask)^(uint64_t(k.c)*0x9e3779b97f4a7c15ULL);}};
+vector<vector<int>> orbits(const vector<const Cover*>&list,const vector<Perm>&gs){unordered_map<Key,int,Hash> idx;for(int i=0;i<(int)list.size();i++)assert(idx.emplace(Key{list[i]->mask,list[i]->c},i).second);vector<bool>seen(list.size());vector<vector<int>>out;for(int i=0;i<(int)list.size();i++)if(!seen[i]){vector<int> q{i};seen[i]=true;for(size_t at=0;at<q.size();at++){auto&z=*list[q[at]];for(auto&g:gs){int j=idx.at({mapmask(z,g),mapcolor(z.c,g)});if(!seen[j]){seen[j]=true;q.push_back(j);}}}out.push_back(move(q));}return out;}
+// Second exact Lagrangian bound, for the entire partner edge partition.
+// D=1 suffices: for every integer price vector p the sum of residual p_e
+// plus the minimum reduced weight for each remaining color is a lower bound.
+int partnerDual(const Cover&x,const vector<const Cover*>&list,const vector<int>&weights){
+ vector<int> ids[C];vector<int> costs=weights;int p[NE]{},best=-INF;
+ for(int i=0;i<(int)list.size();i++)if(weights[i]<INF)ids[list[i]->c].push_back(i);
+ for(int c=0;c<C;c++)if(c!=x.c&&ids[c].empty())return INF;
+ auto eval=[&](int*counts){int obj=accumulate(p,p+NE,0);if(counts)fill(counts,counts+NE,0);for(int c=0;c<C;c++)if(c!=x.c){int z=-1;for(int i:ids[c])if(z<0||costs[i]<costs[z])z=i;obj+=costs[z];if(counts)for(int e:list[z]->edges)counts[e]++;}return obj;};
+ auto change=[&](int e,int d){if(!d)return;p[e]+=d;for(int i=0;i<(int)list.size();i++)if(list[i]->mask>>e&1)costs[i]-=d;};
+ for(int it=0;it<192;it++){
+  int counts[NE];best=max(best,eval(counts));int norm=0,d[NE]{};int step=it<32?32:it<64?16:it<96?8:it<128?4:it<160?2:1;
+  for(int e=0;e<NE;e++)if(!(x.mask>>e&1)){int v=1-counts[e];d[e]=step*v;p[e]+=d[e];norm+=v*v;}
+  if(!norm)break;for(int i=0;i<(int)list.size();i++){int v=0;for(int e:list[i]->edges)v+=d[e];costs[i]-=v;}
+ }
+ best=max(best,eval(nullptr));
+ // Coordinate maximization: for each price, the concave objective has
+ // slope 1 until the first color switches to including the edge, then 0
+ // until the second. Move to the nearest point of this exact plateau.
+ for(int sweep=0;sweep<8;sweep++){
+  int changes=0;for(int e=0;e<NE;e++)if(!(x.mask>>e&1)){
+   int in[C],out[C];fill(in,in+C,INF);fill(out,out+C,INF);
+   for(int c=0;c<C;c++)if(c!=x.c)for(int i:ids[c]){int&z=(list[i]->mask>>e&1)?in[c]:out[c];z=min(z,costs[i]);}
+   vector<int> t;for(int c=0;c<C;c++)if(c!=x.c&&in[c]<INF)t.push_back(out[c]>=INF?-INF:in[c]-out[c]);
+   if(t.empty())return INF;sort(t.begin(),t.end());if(t.size()>1&&t[1]==-INF)return INF;
+   int lo=t[0],hi=t.size()>1?t[1]:INF,d=lo>0?lo:hi<0?hi:0;if(d){change(e,d);changes++;}
+  }
+  best=max(best,eval(nullptr));if(!changes)break;
+ }
+ return best;
+}
+int h[C][N][1<<N];
+// Solve local partition of neighbor set into specified degree blocks.
+int localDP(int v,const vector<int>&cs,int i,int mask,int*memo){if(i==(int)cs.size())return mask?INF:0;if(memo[mask]!=INT_MAX)return memo[mask];int c=cs[i],k=degree[c][v],ans=INF;
+ for(int S=mask;S;S=(S-1)&mask)if(pop(S)==k&&h[c][v][S]<INF){int t=localDP(v,cs,i+1,mask^S,memo);if(t<INF)ans=min(ans,t+h[c][v][S]);}return memo[mask]=ans;}
+int main(int argc,char**argv){int only=argc>1?atoi(argv[1]):-1;rounds=argc>2?atoi(argv[2]):64;
+ fill(&eid[0][0],&eid[0][0]+N*N,-1);int k=0;for(int a=0;a<N;a++)for(int b=a+1;b<N;b++)if(!(a>=8&&b==a+1)){eid[a][b]=eid[b][a]=k;ea[k]=a;eb[k]=b;em[k]=(1<<a)|(1<<b);k++;}assert(k==NE);vector<int>es;pm(V,es);cerr<<"P="<<P<<'\n';assert(P<=W*64);
+ for(int c=0;c<C;c++){fill(degree[c],degree[c]+N,1);if(c<8)degree[c][c]=3;else degree[c][8]=degree[c][11]=2;allC[c]=gen(c);cerr<<"covers "<<c<<" "<<allC[c].size()<<'\n';}
+ vector<const Cover*> reps;vector<int> sizes;
+ for(int c:{0,8}){vector<const Cover*> list;for(auto&x:allC[c])list.push_back(&x);vector<Perm> gs;for(int a=(c==0?1:0);a<7;a++)gs.push_back(swaps(a,a+1));gs.push_back(swaps(8,11,9,10));auto os=orbits(list,gs);cerr<<"first orbits color "<<c<<": "<<os.size()<<'\n';for(auto&q:os){reps.push_back(list[q[0]]);sizes.push_back(q.size());}}
+ int bestByColor[2]={INF,INF};
+ for(int r=0;r<(int)reps.size();r++){if(only>=0&&r!=only)continue;const auto&x=*reps[r];auto xe=events(x);auto gs=stabilizer(x);int mn[C];fill(mn,mn+C,INF);for(int c=0;c<C;c++)for(int v=0;v<N;v++)fill(h[c][v],h[c][v]+(1<<N),INF);vector<const Cover*> list;for(int c=0;c<C;c++)if(c!=x.c)for(auto&y:allC[c])if(!(x.mask&y.mask))list.push_back(&y);auto os=orbits(list,gs);cerr<<"r="<<r<<" color="<<x.c<<" size="<<sizes[r]<<" partners="<<list.size()<<" orbits="<<os.size()<<"\n";
+  vector<int> weights(list.size(),INF);for(auto&q:os){const auto&y=*list[q[0]];int w=pairweight(x,y,xe,events(y));for(int i:q){weights[i]=w;auto&z=*list[i];mn[z.c]=min(mn[z.c],w);for(int v=0;v<N;v++)h[z.c][v][z.nb[v]]=min(h[z.c][v][z.nb[v]],w);}}
+  int simple=0;for(int c=0;c<C;c++)if(c!=x.c){if(mn[c]>=INF){simple=INF;break;}simple+=mn[c];}int best=simple;cout<<"r="<<r<<" c="<<x.c<<" size="<<sizes[r]<<" U="<<xe.u<<" simple="<<simple;for(int v=0;v<N;v++){int Q=0;for(int b=0;b<N;b++)if(allowed(v,b)&&!(x.nb[v]>>b&1))Q|=1<<b;vector<int>cs;for(int c=0;c<C;c++)if(c!=x.c)cs.push_back(c);sort(cs.begin(),cs.end(),[&](int a,int b){return degree[a][v]>degree[b][v];});int memo[1<<N];fill(memo,memo+(1<<N),INT_MAX);int L=localDP(v,cs,0,Q,memo);cout<<" v"<<v<<'='<<L;best=max(best,L);}int dual=partnerDual(x,list,weights);best=max(best,dual);cout<<" partition="<<dual<<" best="<<best<<" avgT="<<double(totalT)/totalCalls<<" avgB="<<double(totalB)/totalCalls<<" iters="<<dualIters<<" improve="<<dualImprove<<endl;bestByColor[x.c==8]=min(bestByColor[x.c==8],best);
+ }
+ if(only<0)cout<<"global L0="<<bestByColor[0]<<" L8="<<bestByColor[1]<<" scaled="<<48*P+8*bestByColor[0]+bestByColor[1]<<endl;
+}

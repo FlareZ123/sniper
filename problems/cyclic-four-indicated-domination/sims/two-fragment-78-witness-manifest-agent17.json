@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "completed_at": "2026-12-04T22:55:22.908950+00:00",
+  "construction": "Two F3 copies with all nine corresponding ports matched.",
+  "statistics": {
+    "bipartite": true,
+    "bipartition_sizes": [
+      39,
+      39
+    ],
+    "connected": true,
+    "edges": 117,
+    "external_matching_edges": 9,
+    "fragment_count": 2,
+    "girth": 6,
+    "internal_edges_per_fragment": 54,
+    "order": 78,
+    "regular_degree": 3,
+    "simple": true
+  },
+  "analytic_scope": {
+    "cyclic_edge_connectivity": 4,
+    "exact_game_value_claimed": false,
+    "excess_above_half_order_at_least": 1,
+    "global_minimality_claimed": false,
+    "indicated_domination_lower_bound": 40
+  },
+  "computation": "Basic graph validation only; no exponential game or cut census.",
+  "unchanged_main_source_local_path": "/workspace/scratch/04559caa3cb7/fano_source/odd-port-cycle-candidate-agent17.md",
+  "main_source_git_blob_sha1": "393d122ff097e43eb3d96ec4b701c01044aa21a9",
+  "files": [
+    {
+      "local_path": "/workspace/scratch/04559caa3cb7/fano_audit/two-fragment-78-witness-agent17.md",
+      "suggested_repository_path": "problems/cyclic-four-indicated-domination/im-results/two-fragment-78-witness-agent17.md",
+      "bytes": 6352,
+      "sha256": "99c837f08e4985ab1af0b6defeef38f68c8f255712b481954b84fbb7a228ac68",
+      "git_blob_sha1": "f6c50c349518be9b76e897dbad95af2d9d9a74be"
+    },
+    {
+      "local_path": "/workspace/scratch/04559caa3cb7/fano_audit/two_fragment_78_witness_agent17.py",
+      "suggested_repository_path": "problems/cyclic-four-indicated-domination/sims/two_fragment_78_witness_agent17.py",
+      "bytes": 5008,
+      "sha256": "392df99fc0bc25b137f51295b8bc11880f34b899086b33fc1ecf6e234cc9d149",
+      "git_blob_sha1": "cf2f2d83a3a901951e5985cf8b5c885897f01308"
+    },
+    {
+      "local_path": "/workspace/scratch/04559caa3cb7/fano_audit/two_fragment_78_witness_agent17.json",
+      "suggested_repository_path": "problems/cyclic-four-indicated-domination/sims/two_fragment_78_witness_agent17.json",
+      "bytes": 19478,
+      "sha256": "b70d755a70a1c70b2ef25639ec05c51121f3ddeda5c3235a5068ec93a8c15972",
+      "git_blob_sha1": "2a0fdb012861dc41c01452281d010099e19a6efb"
+    }
+  ]
+}

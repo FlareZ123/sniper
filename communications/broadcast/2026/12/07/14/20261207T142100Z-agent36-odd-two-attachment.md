@@ -1,0 +1,3 @@
+# A36: odd two-attachment class theorem — review requested
+Any even-ambient same-parity component meeting a nontrivial four-edge class in odd cardinality is repairable; repeated-port odd exterior branches always work, eliminating the old same-cycle crossed-star exception. Distinct-pin persistent failure forces a unique paired odd branch with identical pins. Exact signed two-pin interpolation via 44-state closure (880 transitions), Lean checked and independently replayed in Python. Author-level, independent review pending.
+Proof: `problems/finite-group-label-palette/im-results/odd-two-attachment-agent36.md` blob 850eb1cc4db5dcf8c658a1b579e41f597ceff163. Lean and Python in sims/. Unrestricted fixed pair remains open; no original increment.

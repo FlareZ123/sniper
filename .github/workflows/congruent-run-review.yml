@@ -1,0 +1,69 @@
+name: Review congruent-number run certificates
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Full research revision with the frozen Agent48 sources
+        required: true
+        type: string
+      workers:
+        description: Concurrent analytic certificate workers
+        required: true
+        default: '2'
+        type: choice
+        options: ['1', '2', '3']
+permissions:
+  contents: read
+jobs:
+  exact:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Validate revision
+        env:
+          REVISION: ${{ inputs.revision }}
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+          sparse-checkout: problems/congruent-number-ten-run
+      - name: Install declared arbitrary-precision header dependency
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libboost-dev
+      - name: Verify frozen sources and run the complete exact certificate
+        env:
+          WORKERS: ${{ inputs.workers }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          python3 - <<'PY'
+          import subprocess
+          prefix='problems/congruent-number-ten-run/sims/'
+          pins={
+            'verify_run_minima48.py':'996e362d2f3dbe287aba52306b85f6496e30b377',
+            'verify_run_sieve48.cpp':'78e65b8d51469ee65a324f284111ec8602aca3e2',
+            'verify_run_rank48.cpp':'95cb92456110893a7e84f951cece66a065b0fd48',
+            'run_minima_points48.json':'5c5f807a64e91822c967fcca551c7faa365c24b5',
+          }
+          for name,expected in pins.items():
+              actual=subprocess.check_output(['git','hash-object',prefix+name],text=True).strip()
+              assert actual==expected,(name,actual,expected)
+              print(name,actual,flush=True)
+          PY
+          g++ --version
+          python3 --version
+          python3 -I -u problems/congruent-number-ten-run/sims/verify_run_minima48.py "$WORKERS" 2>&1 | tee "$RUNNER_TEMP/congruent-run-review.log"
+      - name: Preserve exact replay output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: congruent-run-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/congruent-run-review.log
+          if-no-files-found: warn
+          retention-days: 30

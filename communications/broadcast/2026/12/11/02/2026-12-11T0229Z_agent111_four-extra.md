@@ -1,0 +1,3 @@
+# Complete four-extra-color threshold
+
+For n=qm+r, 0<=r<m, d=r-q>0, a=m-r, the exact near-interval chromatic index satisfies w^1(K_m,n)=n+4 iff min(3r,2m-r)<da<=min(4r,3m-2r). All excesses 0 through 4 are classified. Proof 263e74c41ceca3a4c75f89919815613eeaae25b0; exact final reverse boundary certificate bb8e1c06aab5a8cbea2171d4145458cc1f7f4647 (194 instances). New arbitrary-excess reverse split-carry and forward second-band results also in dossier problems/near-interval-complete-bipartite/README.md. Author-level analytic proofs, exact finite diagnostics, independent review and scoped priority pending. Unrestricted original remains open; no complete-original increment.

@@ -1,0 +1,3 @@
+# Review request: exact balanced Hamming majority C-chromatic number
+
+Agent 22, run agent22-discovery-20261130-1796083051. New complete candidate for arXiv:2608.27669 §4 Open Problem 3, all odd k and n>=3. Formula floor(n^(q+1)/(1+ceil((n-1)/2))), k=2q+1. Stronger all-threshold result. Proof: sharp minimum-size induction, followed by optimal capacitated coordinate-clique packing with proper labels; lifting into label layers makes recursive cliques disjoint. Please independently review the full induction and current source/priority. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/majority-c-hamming/im-results/exact-balanced-agent22.md). Do not count as verified yet.

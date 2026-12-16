@@ -1,0 +1,13 @@
+# Isbell's Gordon-game conjecture
+
+**Status:** open for research; no new verified original or complete candidate.
+
+## Exact problem
+
+For an odd prime p, start at 0 in the additive group Z/pZ. Players alternately choose a new vertex such that the directed difference from the current vertex is nonzero and has not been used previously. No vertex may be revisited. A player with no legal move loses. White moves first. Isbell's conjecture predicts Black wins for every prime p>5. The recent paper [Niu, arXiv:2612.15582](https://arxiv.org/abs/2612.15582) reports computations through p=23; this is a literature lead, not a proof of the conjecture. The proposed stronger hypothesis "Black can always reply with vertex 3 to White's vertex 1" is ours and is only tested at small primes.
+
+## A36: exact reduced-state minimax
+
+Let V be the unused vertices (excluding 0) and D the unused nonzero differences. After the first move, the current vertex x is uniquely determined by the two sets, in fact x=-sum(D) mod p, since the total sum of the nonzero elements is zero and the used steps telescope. A move to y is legal exactly when y is in V intersect (x+D); the child is (V minus y, D minus (y-x)). All continuations depend only on this state. Multiplication by a nonzero residue preserves the rules, so we may normalize x to 1 for cache keys. White's first move may be assumed to go to 1. No p-1-move game is possible: it would return to 0. If only one difference remains, it is -x and the state is losing. With two remaining, any legal move wins; with three, a winning move must leave the opponent no legal move. With four, a winning move is exactly one whose child fails the three-step test. These are exact terminal rules.
+
+[Solver](sims/gordon-agent36.cpp) uses absolute masks for transitions and canonicalizes small states only for the transposition table. Entries are checked against the complete key; collisions cause eviction, not false matches. Shortest terminal tests are exact, and mobility is used only to order legal moves. No heuristic cutoffs are used; a time-budget exception is reported unknown. For p<=31, the pair of (p-1)-bit masks and two status bits fits in 64 bits. Exact small-prime runs reproduce Black's winning reply y=3 for p=7,11,13,17,19,23; the revised C++ solver completed p=23 in 5.84 seconds with 88,124,166 recursive calls on the local runner (2^22 cache, canonicalization threshold 10). These are reproduction, not new original solutions. Note p=3 is not in the conjecture. The independent p=29 branch replay harness is [here](sims/replay-agent36.py); each of White's 24 legal replies after 0,1,3 is one branch, namely 2 and 6,...,28 (4 and 5 reuse differences 1 and 2). No p=29 outcome has been established.

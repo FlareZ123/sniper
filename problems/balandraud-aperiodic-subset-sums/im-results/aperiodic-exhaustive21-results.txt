@@ -1,0 +1,115 @@
+GROUP 3 nodes=2 completed=1 maxm=1 min: 1:2
+GROUP 2 2 nodes=1 completed=1 maxm=0 min:
+GROUP 4 nodes=3 completed=1 maxm=2 min: 1:2 2:3
+GROUP 5 nodes=6 completed=1 maxm=2 min: 1:2 2:3
+GROUP 6 nodes=6 completed=1 maxm=3 min: 1:2 2:3 3:5
+GROUP 7 nodes=16 completed=1 maxm=3 min: 1:2 2:3 3:5
+GROUP 2 2 2 nodes=1 completed=1 maxm=0 min:
+GROUP 2 4 nodes=9 completed=1 maxm=4 min: 1:2 2:3 3:6 4:7
+GROUP 8 nodes=19 completed=1 maxm=4 min: 1:2 2:3 3:5 4:7
+GROUP 3 3 nodes=16 completed=1 maxm=4 min: 1:2 2:4 3:7 4:8
+GROUP 9 nodes=33 completed=1 maxm=4 min: 1:2 2:3 3:5 4:7
+GROUP 10 nodes=40 completed=1 maxm=4 min: 1:2 2:3 3:5 4:7
+GROUP 11 nodes=91 completed=1 maxm=5 min: 1:2 2:3 3:5 4:7 5:10
+GROUP 2 6 nodes=43 completed=1 maxm=5 min: 1:2 2:3 3:5 4:8 5:11
+GROUP 12 nodes=88 completed=1 maxm=5 min: 1:2 2:3 3:5 4:7 5:10
+GROUP 13 nodes=198 completed=1 maxm=5 min: 1:2 2:3 3:5 4:7 5:10
+GROUP 14 nodes=209 completed=1 maxm=6 min: 1:2 2:3 3:5 4:7 5:10 6:13
+GROUP 15 nodes=342 completed=1 maxm=6 min: 1:2 2:3 3:5 4:7 5:10 6:13
+GROUP 2 2 2 2 nodes=1 completed=1 maxm=0 min:
+GROUP 2 2 4 nodes=66 completed=1 maxm=6 min: 1:2 2:3 3:6 4:7 5:14 6:15
+GROUP 2 8 nodes=252 completed=1 maxm=6 min: 1:2 2:3 3:5 4:7 5:12 6:15
+GROUP 4 4 nodes=297 completed=1 maxm=6 min: 1:2 2:3 3:6 4:7 5:14 6:15
+GROUP 16 nodes=465 completed=1 maxm=6 min: 1:2 2:3 3:5 4:7 5:10 6:13
+GROUP 17 nodes=859 completed=1 maxm=6 min: 1:2 2:3 3:5 4:7 5:10 6:13
+GROUP 3 6 nodes=532 completed=1 maxm=7 min: 1:2 2:3 3:5 4:8 5:13 6:16 7:17
+GROUP 18 nodes=810 completed=1 maxm=7 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17
+GROUP 19 nodes=1696 completed=1 maxm=7 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17
+GROUP 2 10 nodes=968 completed=1 maxm=7 min: 1:2 2:3 3:5 4:7 5:12 6:16 7:19
+GROUP 20 nodes=1762 completed=1 maxm=7 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17
+GROUP 21 nodes=2773 completed=1 maxm=7 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17
+GROUP 22 nodes=3396 completed=1 maxm=8 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21
+GROUP 23 nodes=6018 completed=1 maxm=8 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21
+GROUP 2 2 6 nodes=1053 completed=1 maxm=7 min: 1:2 2:3 3:5 4:8 5:11 6:19 7:23
+GROUP 2 12 nodes=3551 completed=1 maxm=8 min: 1:2 2:3 3:5 4:7 5:10 6:16 7:20 8:23
+GROUP 24 nodes=5732 completed=1 maxm=8 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21
+GROUP 5 5 nodes=8178 completed=1 maxm=7 min: 1:2 2:3 3:6 4:9 5:14 6:19 7:23
+GROUP 25 nodes=10439 completed=1 maxm=8 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21
+GROUP 26 nodes=11339 completed=1 maxm=8 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21
+GROUP 3 3 3 nodes=3238 completed=1 maxm=7 min: 1:2 2:4 3:7 4:8 5:16 6:25 7:26
+GROUP 3 9 nodes=11722 completed=1 maxm=8 min: 1:2 2:3 3:5 4:7 5:13 6:16 7:19 8:25
+GROUP 27 nodes=17157 completed=1 maxm=9 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26
+GROUP 2 14 nodes=12130 completed=1 maxm=8 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:20 8:24
+GROUP 28 nodes=20016 completed=1 maxm=9 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26
+GROUP 29 nodes=33300 completed=1 maxm=9 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26
+GROUP 30 nodes=30339 completed=1 maxm=9 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26
+GROUP 31 nodes=56441 completed=1 maxm=9 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26
+GROUP 2 2 2 2 2 nodes=1 completed=1 maxm=0 min:
+GROUP 2 2 2 4 nodes=1636 completed=1 maxm=8 min: 1:2 2:3 3:6 4:7 5:14 6:15 7:30 8:31
+GROUP 2 2 8 nodes=13992 completed=1 maxm=8 min: 1:2 2:3 3:5 4:7 5:12 6:15 7:26 8:29
+GROUP 2 4 4 nodes=16212 completed=1 maxm=8 min: 1:2 2:3 3:6 4:7 5:14 6:15 7:30 8:31
+GROUP 2 16 nodes=37522 completed=1 maxm=9 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:20 8:24 9:30
+GROUP 4 8 nodes=38975 completed=1 maxm=10 min: 1:2 2:3 3:5 4:7 5:12 6:15 7:22 8:26 9:30 10:31
+GROUP 32 nodes=59059 completed=1 maxm=10 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31
+GROUP 33 nodes=83779 completed=1 maxm=10 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31
+GROUP 34 nodes=96895 completed=1 maxm=10 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31
+GROUP 35 nodes=144942 completed=1 maxm=10 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31
+GROUP 2 18 nodes=95280 completed=1 maxm=10 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:24 9:30 10:35
+GROUP 3 12 nodes=108292 completed=1 maxm=10 min: 1:2 2:3 3:5 4:7 5:10 6:16 7:17 8:25 9:31 10:35
+GROUP 6 6 nodes=75020 completed=1 maxm=9 min: 1:2 2:3 3:5 4:8 5:11 6:16 7:17 8:31 9:35
+GROUP 36 nodes=145522 completed=1 maxm=10 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31
+GROUP 37 nodes=246952 completed=1 maxm=10 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31
+GROUP 38 nodes=253861 completed=1 maxm=11 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37
+GROUP 39 nodes=353019 completed=1 maxm=11 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37
+GROUP 2 2 10 nodes=107318 completed=1 maxm=9 min: 1:2 2:3 3:5 4:7 5:12 6:16 7:19 8:30 9:37
+GROUP 2 20 nodes=263448 completed=1 maxm=11 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:24 9:30 10:34 11:39
+GROUP 40 nodes=390750 completed=1 maxm=11 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37
+GROUP 41 nodes=612035 completed=1 maxm=11 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37
+GROUP 42 nodes=567509 completed=1 maxm=11 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37
+GROUP 43 nodes=944399 completed=1 maxm=11 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37
+GROUP 2 22 nodes=650246 completed=1 maxm=11 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:30 10:36 11:42
+GROUP 44 nodes=963797 completed=1 maxm=12 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37 12:43
+GROUP 3 15 nodes=975724 completed=1 maxm=11 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:19 8:25 9:31 10:37 11:43
+GROUP 45 nodes=1274772 completed=1 maxm=12 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37 12:43
+GROUP 46 nodes=1468622 completed=1 maxm=12 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37 12:43
+GROUP 47 nodes=2169338 completed=1 maxm=12 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37 12:43
+GROUP 2 2 2 6 nodes=106493 completed=1 maxm=9 min: 1:2 2:3 3:5 4:8 5:11 6:19 7:23 8:42 9:47
+GROUP 2 2 12 nodes=664967 completed=1 maxm=10 min: 1:2 2:3 3:5 4:7 5:10 6:15 7:20 8:23 9:38 10:45
+GROUP 2 24 nodes=1418211 completed=1 maxm=12 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:30 10:34 11:42 12:47
+GROUP 4 12 nodes=1440419 completed=1 maxm=12 min: 1:2 2:3 3:5 4:7 5:10 6:15 7:20 8:23 9:30 10:34 11:42 12:47
+GROUP 48 nodes=2039166 completed=1 maxm=12 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37 12:43
+GROUP 7 7 nodes=2769880 completed=1 maxm=10 min: 1:2 2:3 3:5 4:9 5:14 6:19 7:28 8:37 9:45 10:47
+GROUP 49 nodes=3175554 completed=1 maxm=12 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37 12:43
+GROUP 5 10 nodes=2750059 completed=1 maxm=12 min: 1:2 2:3 3:5 4:7 5:14 6:19 7:23 8:31 9:36 10:41 11:46 12:48
+GROUP 50 nodes=3198610 completed=1 maxm=12 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37 12:43
+GROUP 51 nodes=4372050 completed=1 maxm=13 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37 12:43 13:50
+GROUP 2 26 nodes=3371331 completed=1 maxm=12 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:30 10:36 11:42 12:48
+GROUP 52 nodes=4829354 completed=1 maxm=13 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37 12:43 13:50
+GROUP 53 nodes=6972759 completed=1 maxm=13 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37 12:43 13:50
+GROUP 3 3 6 nodes=2494285 completed=1 maxm=10 min: 1:2 2:3 3:5 4:8 5:13 6:16 7:17 8:34 9:51 10:53
+GROUP 3 18 nodes=5159704 completed=1 maxm=13 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:25 9:31 10:37 11:43 12:49 13:53
+GROUP 54 nodes=6548949 completed=1 maxm=13 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37 12:43 13:50
+GROUP 55 nodes=9708200 completed=1 maxm=13 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37 12:43 13:50
+GROUP 2 2 14 nodes=3446246 completed=1 maxm=11 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:20 8:24 9:38 10:46 11:53
+GROUP 2 28 nodes=7162595 completed=1 maxm=13 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:34 11:42 12:48 13:55
+GROUP 56 nodes=10041122 completed=1 maxm=13 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37 12:43 13:50
+GROUP 57 nodes=13359506 completed=1 maxm=13 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37 12:43 13:50
+GROUP 58 nodes=14652464 completed=1 maxm=14 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37 12:43 13:50 14:57
+GROUP 59 nodes=20642665 completed=1 maxm=14 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37 12:43 13:50 14:57
+GROUP 2 30 nodes=13664983 completed=1 maxm=13 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:36 11:42 12:48 13:56
+GROUP 60 nodes=18895131 completed=1 maxm=14 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37 12:43 13:50 14:57
+GROUP 61 nodes=29166367 completed=1 maxm=14 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37 12:43 13:50 14:57
+GROUP 62 nodes=29401249 completed=1 maxm=14 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37 12:43 13:50 14:57
+GROUP 3 21 nodes=29939246 completed=1 maxm=14 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:25 9:31 10:37 11:43 12:49 13:55 14:62
+GROUP 63 nodes=37265565 completed=1 maxm=14 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37 12:43 13:50 14:57
+GROUP 2 2 2 2 2 2 nodes=1 completed=1 maxm=0 min:
+GROUP 2 2 2 2 4 nodes=168427 completed=1 maxm=10 min: 1:2 2:3 3:6 4:7 5:14 6:15 7:30 8:31 9:62 10:63
+GROUP 2 2 2 8 nodes=3485544 completed=1 maxm=10 min: 1:2 2:3 3:5 4:7 5:12 6:15 7:26 8:29 9:58 10:61
+GROUP 2 2 4 4 nodes=3848106 completed=1 maxm=10 min: 1:2 2:3 3:6 4:7 5:14 6:15 7:30 8:31 9:62 10:63
+GROUP 2 2 16 nodes=14981382 completed=1 maxm=12 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:20 8:24 9:30 10:46 11:54 12:61
+GROUP 2 4 8 nodes=14946200 completed=1 maxm=12 min: 1:2 2:3 3:5 4:7 5:12 6:15 7:22 8:26 9:30 10:31 11:62 12:63
+GROUP 2 32 nodes=29545896 completed=1 maxm=14 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:42 12:48 13:56 14:63
+GROUP 4 4 4 nodes=14996248 completed=1 maxm=10 min: 1:2 2:3 3:6 4:7 5:14 6:15 7:30 8:31 9:62 10:63
+GROUP 4 16 nodes=29249387 completed=1 maxm=14 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:20 8:24 9:30 10:31 11:42 12:50 13:58 14:63
+GROUP 8 8 nodes=28395259 completed=1 maxm=12 min: 1:2 2:3 3:5 4:7 5:12 6:15 7:22 8:26 9:30 10:31 11:61 12:63
+GROUP 64 nodes=41042769 completed=1 maxm=14 min: 1:2 2:3 3:5 4:7 5:10 6:13 7:17 8:21 9:26 10:31 11:37 12:43 13:50 14:57

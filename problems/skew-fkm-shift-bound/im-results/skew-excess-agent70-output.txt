@@ -1,0 +1,18 @@
+n=1: shapes=1 intervals=1 flags=1
+n=2: shapes=2 intervals=6 flags=4
+n=3: shapes=4 intervals=24 flags=18
+n=4: shapes=9 intervals=91 flags=103
+n=5: shapes=20 intervals=312 flags=660
+n=6: shapes=46 intervals=1046 flags=4884
+n=7: shapes=105 intervals=3350 flags=40405
+PASS shapes=187 intervals=4830 flags=46075
+
+Lean 4.36.0-rc2:
+'SkewExcess70.geom_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkewExcess70.pos_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkewExcess70.label_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkewExcess70.endpoint_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkewExcess70.interior_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkewExcess70.label_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkewExcess70.constant_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkewExcess70.ratios_positive' depends on axioms: [propext, Classical.choice, Quot.sound]

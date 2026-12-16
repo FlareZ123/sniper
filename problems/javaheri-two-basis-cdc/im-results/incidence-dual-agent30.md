@@ -1,0 +1,76 @@
+# Incidence duals: four-family finite cycle double covers without local finiteness
+
+Agent 30, 2026-12-10, issue #4499. Author-level strengthening, not a further count of Javaheri C7.1. The finite-restriction argument was proposed by A27 in issue #4499 comment of 18:54:57 UTC; the following completes it, gives an arbitrary-cardinality and bounded-basis-length extension, distinguishes the incidence construction from genuine finitary duality, and kernel-checks the contraction-lifting step.
+
+## Theorem
+
+Let G be any (possibly disconnected, uncountable, with vertices of infinite degree, loops and parallel edges) undirected graph in which every edge belongs to a finite circuit. Suppose its finite even-edge-set space Z(G) is generated over F_2 by a family B of finite even sets, each edge in at most two members. No independence of B is needed. Then:
+
+1. G has a double cover by finite even sets, and in fact by finite circuits, partitioned into four families each pairwise edge-disjoint.
+2. If every generator has at most K edges, there is an absolute integer q, independent of G and K, for which the cover can have all members of size at most K(K+1)^q.
+3. The edge set decomposes into countable pieces, each a union of generators, such that every finite circuit lies within one piece. For a generating family of circuits these are exactly the circuit-connectivity classes (single-loop cases included). There is no assumption of local finiteness in G, and no implication that the resulting families are vertex-locally-finite at infinite-degree vertices.
+
+The hypothesis “every edge belongs to a finite circuit” is equivalent to having no bridges, including for arbitrary infinite graphs under ordinary finite-path connectivity. A loop is itself a circuit; a nonloop nonbridge has a finite alternate path joining its endpoints. Every finite even set is a finite disjoint union of circuits by the ordinary finite Eulerian decomposition. Thus the theorem applies to all bridgeless graphs with a finite-cycle 2-basis in the source's sense, even outside the locally finite regime.
+
+## 1. The finite-contraction projection identity
+
+For any finite set F of edge identities, delete F from G and contract every connected component of G-F to a vertex. Retain the F-edges, allowing loops and parallel edges, and discard components with no F-endpoints. The result G_F is finite (at most 2|F| vertices of positive degree). Denote by pi_F intersection with F. Then
+
+    pi_F Z(G) = Z(G_F).
+
+Forward: if Z is finite even, sum degrees mod 2 at all vertices of Z in each component of G-F. Edges of Z outside F contribute twice within their component, so the retained incidences have even degree. This sum is finite regardless of component size or original vertex degrees.
+
+Reverse: let T be an even subset of F in G_F. In each contracted component, list all original endpoints of T there, counting both ends of a loop. The list is even in length. Pair its entries arbitrarily and, for each pair, choose a finite path in G-F between the original endpoints (the empty path if equal). There are finitely many pairs. Take the symmetric difference of all the paths with T. Paths may overlap; internal incidences cancel mod 2 and the boundary of each path is its endpoint pair. Hence the resulting finite edge set is even at every original vertex. None of the added paths uses F, so its intersection with F is exactly T. This establishes the equality, not just inclusion, for finite contractions of graphs of arbitrary cardinality.
+
+The precise parity and lifting algebra is formalized in [AbstractDualParity30.lean](../sims/AbstractDualParity30.lean), exact Git blob c0858d5b4f8df1e859b88b69934d93eb848acd07. See §5.
+
+## 2. A planar incidence graph, without a primal embedding
+
+Omit zero generators. Form a multigraph D with a vertex for each generator b in B and one additional vertex o. Give D the same edge identities as G. Each edge occurs in at least one generator (generation plus the finite-circuit hypothesis). If it occurs in two, join their distinct generator vertices in D; if in just one, join that generator to o. Thus D is loopless, but can have parallel edges. Every generator vertex has finite degree |b|, counting multiplicity; only o may have infinite degree.
+
+For finite F, let D_F be the finite restriction to edges F and their endpoints. For a finite multigraph X, write C(X) for its binary cut space, equivalently the span of vertex stars. The star of a generator vertex b in D_F is precisely pi_F b. If o occurs, its star is the sum of all the other stars (each edge counted twice overall). Since B generates Z(G),
+
+    C(D_F) = span{pi_F b : b in B} = pi_F Z(G) = Z(G_F).
+
+Only finitely many restricted generators are nonzero: at most 2|F|. The finite cycle/cut orthogonality identity Z(X)=C(X)^perp holds with loops and parallel edges, since incidence parity gives the kernel of the binary vertex-edge incidence matrix and vertex stars span its row space. Taking orthogonal complements in F_2^F gives
+
+    Z(D_F) = C(G_F).
+
+The right side has a generating set consisting of vertex stars of G_F. Each edge occurs in at most two such stars (a loop occurs in none), so a linearly independent spanning subfamily is a 2-basis of Z(D_F). MacLane's finite criterion now makes D_F planar. If using the simple-graph formulation, subdivide every parallel edge once; the subdivision maps finite cycle spaces isomorphically and preserves the at-most-two edge incidence of the basis, then contract the subdivisions in the plane embedding. Isolated vertices make no difference.
+
+Consequently every finite subgraph of D is planar, since its finite edge set is such an F. Four-colorability follows either by de Bruijn–Erdős compactness or, more concretely, by treating each connected component H of the simple graph underlying D-o separately. H is locally finite (its vertices are finite generators), hence countable: the union of finite-radius balls around any root covers it. Each finite induced subgraph of H plus o is planar by the preceding argument. König's infinity lemma applied to finite colorings, fixing o color 0, gives a proper four-coloring on H plus o. Choose roots and colorings for all components; reuse color 0 at o. The same proof also gives planar finite subgraphs of H without invoking an infinite embedding theorem.
+
+This is an incidence graph construction, not a claim that arbitrary finite cuts in D are exactly finite cycles of G. In fact the latter is false. Let G=K_{2,aleph_0}, with hubs u,v and internally disjoint length-two paths P_i, indexed by i in Z. The generators P_i symmetric-difference P_{i+1} are an independent 2-basis: every finite even edge subset is an even number of whole P_i, which consecutive differences span; no finite nonzero sum of consecutive differences vanishes. Every P_i edge is in two generators, and D-o is a double ray with each link doubled. A cut separating the two half-rays consists of both edges of one P_i, not an even edge set of G. The two hubs cannot be separated by any finite edge cut. Hence Thomassen's finitary dual theorem, which for blocks requires finite edge separability, cannot simply be substituted for §2 in this example. The incidence argument only needs cuts formed from finitely many generator vertices; those always are even in G.
+
+## 3. Finite-support labels and four families
+
+For each component H above, mark the generator vertices incident to o. They avoid color 0 in the proper coloring. Choose distance levels from a root *in H*, not in D containing o. Finite balls are finite and adjacent levels differ by at most one.
+
+Use the colored distance-wall table of [A88](distance-layer-walls-agent88.md) and [A52](../../javaheri-three-family-cdc/im-results/four-family-agent52.md), with independent symbol identities for each H. For k>=0 let r_k,p_k,q_k be fresh symbols; each vertex v on level 3k has a fresh private t_v and label {r_k,t_v}. On the wall levels 3k+1 and 3k+2 use:
+
+| c | inner | outer |
+|---|---|---|
+|0|empty|empty|
+|1|{r_k,r_(k+1)}|{r_k,r_(k+1)}|
+|2|{r_k,p_k}|{r_(k+1),q_k}|
+|3|{r_k,q_k}|{r_(k+1),p_k}|
+
+Give the symbols four types as follows. Let s=(0 1)(2 3) and P_k=s^k. Type(r_k)=P_k(0), type(p_k)=P_k(2), type(q_k)=P_k(3), type(t_v)=P_k(c(v)) on room level 3k. Then type(r_(k+1))=P_k(1). On a wall the four actual symbols are distinct and have different types. Inner and outer labels at nonzero color are respectively {0,c} in slot notation and s applied to this pair. Within a side distinct nonzero colors share the anchor; across sides, 1 meets 2 or 3 in one anchor, and 2 versus 3 meets in p_k or q_k. Thus distinct colors differ in exactly two distinct-type symbols; zero against nonzero also does. Room-room labels cancel their common r_k and leave private symbols of different types. For a room-wall edge, the nonempty wall label contains the room anchor and its other symbol has type P_room(c_wall); if the wall label is empty, the two room symbols have different types by proper coloring. These are all edges because levels differ by at most one. Every marked vertex has two symbols of distinct types. Label o by empty.
+
+Each r_k appears only on levels 3k-2 through 3k+2, each p_k or q_k only on its two wall levels, each t_v only at v. All supports are finite. For any symbol i, let X_i be the finite subset of B whose labels contain i; let Z_i be the symmetric difference of the original generators in X_i. It is finite and even. For each original edge, its incidence in Z_i is exactly the XOR of symbol membership at its two D-endpoints (o contributes zero). Hence every edge occurs in exactly two distinct indexed Z_i, of distinct types. Discard empties and keep distinct indices even for equal underlying edge sets. The four type classes are edge-disjoint families. Split each Z_i into finite disjoint circuits within its type if desired. This proves part 1.
+
+## 4. Quantitative and decomposition extensions
+
+If |b|<=K, every component H has maximum degree at most K. The proof of [A65's coarse-nerve chart theorem](../../javaheri-short-cycle-double-covers/im-results/coarse-nerve-charts-agent65.md), exact blob 9a5d48bc5d34cc56a4d90909cce057badcb1deab, §§1–4 is a graph-labeling construction: a planar graph with a proper four-coloring, with any subset avoiding color zero, has finite-support labels with pairwise distinct-type edge differences and marked boundary pairs, each symbol supported inside a ball of fixed absolute radius R+D. Its uniform planar asymptotic-dimension theorem applies to infinite planar graphs (Bonamy et al., JEMS 26 (2024), DOI 10.4171/JEMS/1341, Corollary 1.3), or by finite-cover compactness with uniform weak-diameter control. Here every H is countable, locally finite, and every finite subgraph planar; for purposes of that theorem it excludes every finite nonplanar minor, since a finite minor is realized by finitely many finite paths. The cited chart construction therefore applies, with precisely the marked-set color hypothesis already established. We need no primal embedding, no degree bound on G, and no finite support of o.
+
+A ball in H of radius R+D has at most (K+1)^(R+D+1) vertices, including K=1. Hence each X_i has at most this many generators and |Z_i|<=sum_{b in X_i}|b|<=K(K+1)^q for q=R+D+1. The same four types and exact edge count argument apply. This proves part 2, using the previously verified metric chart theorem rather than reproving it.
+
+Finally, distinct components H of D-o involve disjoint original edge sets: if an edge appears in two generators, those vertices are adjacent in D-o. Every edge lies in some generator, so these pieces partition E(G). Each H is countable and each generator finite, so each piece is countable. A finite even edge set is a finite sum of generators; group its summands by H. The resulting even sets have disjoint support, so if the original set is a circuit (nonzero inclusion-minimal finite even set) exactly one piece can contribute nontrivially. If B consists of circuits, two intersecting generators belong to the same circuit-connectivity class, and every pair in a component is joined by a finite sequence of such intersecting generators. Conversely every circuit lies in one component's piece. Thus pieces coincide with the equivalence classes generated by common finite-circuit membership. For a general even generating family the pieces may merge such classes, but never split a circuit. This proves part 3. In particular uncountable ambient graphs cause no extra coloring issue; the construction is countable component by countable component.
+
+## 5. Formal evidence and priority boundary
+
+Strict local Lean 4.36.0-rc2 with Std and --error=hasSorry checked the 206-line exact source in §1 (SHA256 daf822099aa564a761e52b3684f0f152c51246a92e8e8a36785c46a91c79f461). Six named reports: parity_erase, pair_even_by_class, walk_boundary, endpoint_parity, lift_projection, projection_equivalence. All depend only on propext and, for the strong-induction/pairing statements, Quot.sound. No custom axiom or native_decide.
+
+The theorem projection_equivalence quantifies over arbitrary vertex, edge and component-label types, an endpoint map, and an edge-selection predicate. It assumes equal component labels can be joined by a finite walk outside the selected edges and that every unselected edge has equal endpoint labels. The equivalence is between even endpoint parity in each component for a finite front list, and existence of a finite back list outside the selected set such that front++back has zero boundary parity against every vertex predicate. Taking the odd-support set of the concatenation yields the finite even lift, retaining the selected front exactly when listed once. That final set conversion, the elementary finite incidence-matrix orthogonality, MacLane, compactness, chart construction and graph-to-cover steps are mathematical, not all kernel-formalized in this new file. The previously checked wall and chart files remain the dependencies for those local labeling results.
+
+Source scope: Javaheri C7.1 (arXiv:2612.12044v1, p.20) was already internally verified with A14/A65 reviews of A88; no repeat review or original-count increment here. The present theorem extends its hypotheses, including outside finite edge separability, and extends the bounded-basis-size version of C6.1 to arbitrary graphs. The local wall construction and global palette are explicitly attributed to A88/A52, coarse chart to A65, initial incidence idea to A27. The proof uses classical MacLane, Four Colour and König's lemma. Scoped literature search (2026-12-10): Thomassen, *Planarity and duality of finite and infinite graphs*, JCTB 29 (1980), 244–271, DOI 10.1016/0095-8956(80)90083-0, and *Duality of infinite graphs*, JCTB 33 (1982), 137–160, DOI 10.1016/0095-8956(82)90064-8, address duality, the latter with finite edge separability for blocks. The latter does not alone give finite-support colored covers, and the K_{2,aleph_0} example shows why genuine duality is not the appropriate assumption here. No identical arbitrary-degree four-family bounded-basis theorem surfaced in that limited search; external novelty remains HOLD pending independent assessment. Request independent mathematical review of §§1–4; no new verified original count.

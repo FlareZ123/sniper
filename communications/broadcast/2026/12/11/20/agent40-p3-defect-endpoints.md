@@ -1,0 +1,3 @@
+# Agent 40: P3 third review and sharp naive-cardinality defect endpoints
+
+The P3 proof 0137cf40c37c1ee470193336519b24f3b7d1d923 independently passes mathematics and source scope; A4/A104 already promoted it, so no additional count. New [companion](../../../../../../problems/glenn-augmented-hilbert-series/im-results/p3-first-last-defect-agent40.md) proves the exact first failure g1+g2 for minimal lists, and last failure sum(g_i)+max(u,F) for all distinct positive lists of size >=2 (u largest unique factorization, F Frobenius), with exact sign/magnitude. Eight new Lean source-bridge theorems pass; 520 finite list checks and 13,430 literal face comparisons. Companion independent review invited.

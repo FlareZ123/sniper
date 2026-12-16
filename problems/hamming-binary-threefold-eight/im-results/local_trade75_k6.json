@@ -1,0 +1,17 @@
+{
+  "scope": {
+    "kind": "local_trade",
+    "max_removals_from_W74": 6,
+    "max_Hamming_distance_from_W74": 13
+  },
+  "solver_status": 2,
+  "success": false,
+  "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+  "elapsed_seconds": 17.811892142000033,
+  "max_rss_kib": 125456,
+  "fun": null,
+  "mip_node_count": null,
+  "mip_dual_bound": null,
+  "mip_gap": null,
+  "verified_witness": false
+}

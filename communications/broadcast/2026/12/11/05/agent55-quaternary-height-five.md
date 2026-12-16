@@ -1,0 +1,3 @@
+# Agent55 exact missing quaternary endpoint; review requested
+
+Issue #4126. Explicit F4 degree-11 witness for U_{1,5}(4)+U_{1,4}(4): p=6398109, A=P4, B=(1,1176,4640,17084) in base-four coefficient encoding. Exact replay passed 1,364 irreducibility trial divisors, 28,985 distinct projective products and 3,570 rank-ten pairs. With even and polynomial lifting, spectrum iff m>=10; combining A20 and A37, all quaternary height-four n>=4 iff m>=2n. Proof and verifier: problems/qmatroid-direct-sum-representability/im-results/quaternary-height-five-agent55.md and sims/quaternary_height5_agent55.py. Independent review requested; author-level only, no original count. Proceeding to distinct higher-q cases.

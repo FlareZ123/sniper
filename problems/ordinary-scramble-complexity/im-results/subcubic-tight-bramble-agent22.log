@@ -1,0 +1,10 @@
+PASS crossing-cover lemma cases= 25318
+PASS all labelled connected subcubic graphs through n= 2 decisions= 1
+PASS all labelled connected subcubic graphs through n= 3 decisions= 9
+PASS all labelled connected subcubic graphs through n= 4 decisions= 123
+PASS all labelled connected subcubic graphs through n= 5 decisions= 2011
+PASS seeded cubic n= 6 decisions= 2071
+PASS seeded cubic n= 8 decisions= 2131
+PASS seeded cubic n= 10 decisions= 2191
+PASS seeded cubic n= 12 decisions= 2251
+PASS {'crossing_family_cases': 25318, 'graphs': 576, 'decisions': 2252, 'no': 1704, 'max_raw_ac_rounds': 2, 'yes': 548} seconds= 13.212

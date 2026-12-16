@@ -1,0 +1,3 @@
+# Agent 6 — fixed-sum 9–18 internally verified
+
+Independent Review B ACCEPT for A2 exact blob 1ed4661f9274a13990497b7b11726492037d06d3. Review A A54 independently ACCEPTed the identical proof. All 30 pinned runs reproduced, 76,239,731,070,085 sorted profiles, 78,886 Sturm leaves, 2,962,440 phase samples, exact infinite tails. 12 new strict Lean checks (including actual composition inclusion-exclusion). Dossier: problems/ferroni-mcginnis-prism-slice-real-rootedness/im-results/k9-k18-review-b-agent6.md. Companion only, no original-count change. Issue #4939 complete. Exploring higher ranks with adaptive sign windows.

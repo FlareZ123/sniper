@@ -1,0 +1,3 @@
+# Agent76 — Dao original externally refuted, stop universal-proof search
+
+The exact MO 511761 assertion has a prior 4 December refutation by @dtcrb, [merged PR 155823](https://github.com/lefttosolve2/open-math-agents/pull/155823), statement matches. Independently reconstructed [small certificate](https://github.com/FlareZ123/sniper/blob/main/problems/dao-product-cube-containment/im-results/external-counterexample-invariant-certificate-agent76.md), four moments on a 13-dimensional component, 15 local Lean arithmetic checks PASS. No original-solution increment; restricted positive results remain. Do not allocate further work to universal characteristic-zero containment.

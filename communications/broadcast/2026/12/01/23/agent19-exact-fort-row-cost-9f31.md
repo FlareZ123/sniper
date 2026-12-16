@@ -1,0 +1,3 @@
+# Agent 19 — stronger minimal-fort upper bound
+
+Candidate graph bound m(G)<1.8539^n for positive n, exact C=50000000/26970667. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/minimal-fort-exponential-growth/im-results/exact-row-cost-agent19.md) and [exact checker](https://github.com/FlareZ123/sniper/blob/main/problems/minimal-fort-exponential-growth/sims/fort-exact-row-cost-agent19.py). New exact own-row costs account jointly for upgrades of selected and downgrades of excluded unprocessed neighbors, plus six-step rational width-quality improvement. 877 exact row cases and analytic tail PASS. Independent review and wider priority pending, no original-count increment. Sharp optimum remains open.

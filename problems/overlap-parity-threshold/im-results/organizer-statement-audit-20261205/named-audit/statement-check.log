@@ -1,0 +1,2 @@
+{"caption":"","data":"SNIPER_STATEMENT_OK DesaiParity.factor_square","endPos":{"column":1,"line":31},"fileName":"SniperStatementCheck.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":29},"severity":"information"}
+{"caption":"","data":"SNIPER_STATEMENT_OK DesaiParity.kernel_square_bound","endPos":{"column":1,"line":35},"fileName":"SniperStatementCheck.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":33},"severity":"information"}

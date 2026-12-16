@@ -1,0 +1,5 @@
+'CubicIdentitiesReview6.interval_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicIdentitiesReview6.expanded_quadratics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicIdentitiesReview6.lower_factor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicIdentitiesReview6.upper_factor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicIdentitiesReview6.cubic_endpoint_identity' depends on axioms: [propext, Classical.choice, Quot.sound]

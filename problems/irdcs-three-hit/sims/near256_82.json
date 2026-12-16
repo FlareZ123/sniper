@@ -1,0 +1,651 @@
+{
+  "n": 256,
+  "seed": 95,
+  "energy": 9,
+  "selected": [
+    [
+      45,
+      45
+    ],
+    [
+      66,
+      11
+    ],
+    [
+      102,
+      39
+    ],
+    [
+      78,
+      46
+    ],
+    [
+      81,
+      3
+    ],
+    [
+      57,
+      17
+    ],
+    [
+      64,
+      5
+    ],
+    [
+      104,
+      15
+    ],
+    [
+      37,
+      6
+    ],
+    [
+      55,
+      30
+    ],
+    [
+      58,
+      37
+    ],
+    [
+      68,
+      47
+    ],
+    [
+      72,
+      16
+    ],
+    [
+      80,
+      14
+    ],
+    [
+      92,
+      65
+    ],
+    [
+      93,
+      58
+    ],
+    [
+      43,
+      32
+    ],
+    [
+      54,
+      13
+    ],
+    [
+      79,
+      73
+    ],
+    [
+      107,
+      7
+    ],
+    [
+      46,
+      40
+    ],
+    [
+      63,
+      50
+    ],
+    [
+      98,
+      60
+    ],
+    [
+      35,
+      31
+    ],
+    [
+      40,
+      19
+    ],
+    [
+      67,
+      12
+    ],
+    [
+      70,
+      52
+    ],
+    [
+      83,
+      33
+    ],
+    [
+      91,
+      71
+    ],
+    [
+      96,
+      4
+    ],
+    [
+      34,
+      23
+    ],
+    [
+      36,
+      20
+    ],
+    [
+      39,
+      25
+    ],
+    [
+      41,
+      22
+    ],
+    [
+      44,
+      18
+    ],
+    [
+      47,
+      29
+    ],
+    [
+      48,
+      41
+    ],
+    [
+      50,
+      48
+    ],
+    [
+      51,
+      10
+    ],
+    [
+      52,
+      26
+    ],
+    [
+      53,
+      28
+    ],
+    [
+      56,
+      54
+    ],
+    [
+      59,
+      38
+    ],
+    [
+      60,
+      27
+    ],
+    [
+      62,
+      49
+    ],
+    [
+      65,
+      42
+    ],
+    [
+      69,
+      51
+    ],
+    [
+      73,
+      55
+    ],
+    [
+      74,
+      70
+    ],
+    [
+      75,
+      34
+    ],
+    [
+      76,
+      53
+    ],
+    [
+      77,
+      72
+    ],
+    [
+      84,
+      9
+    ],
+    [
+      85,
+      82
+    ],
+    [
+      86,
+      83
+    ],
+    [
+      87,
+      68
+    ],
+    [
+      90,
+      36
+    ],
+    [
+      94,
+      2
+    ],
+    [
+      100,
+      8
+    ],
+    [
+      101,
+      1
+    ],
+    [
+      103,
+      24
+    ],
+    [
+      117,
+      21
+    ]
+  ],
+  "missing": [
+    35,
+    44,
+    105,
+    168,
+    210,
+    212
+  ],
+  "overlap": [
+    [
+      128,
+      2
+    ],
+    [
+      227,
+      2
+    ],
+    [
+      255,
+      2
+    ]
+  ],
+  "reports": [
+    {
+      "round": 0,
+      "fixed": 55,
+      "free_rows": 13,
+      "points": 37,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 1,
+      "fixed": 56,
+      "free_rows": 8,
+      "points": 28,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 2,
+      "fixed": 41,
+      "free_rows": 79,
+      "points": 86,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 3,
+      "fixed": 40,
+      "free_rows": 92,
+      "points": 91,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 4,
+      "fixed": 29,
+      "free_rows": 434,
+      "points": 145,
+      "status": "HighsModelStatus.kTimeLimit",
+      "energy": 9
+    },
+    {
+      "round": 5,
+      "fixed": 50,
+      "free_rows": 20,
+      "points": 52,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 6,
+      "fixed": 58,
+      "free_rows": 6,
+      "points": 22,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 7,
+      "fixed": 52,
+      "free_rows": 20,
+      "points": 50,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 8,
+      "fixed": 41,
+      "free_rows": 106,
+      "points": 94,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 9,
+      "fixed": 40,
+      "free_rows": 78,
+      "points": 85,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 10,
+      "fixed": 23,
+      "free_rows": 713,
+      "points": 161,
+      "status": "HighsModelStatus.kTimeLimit",
+      "energy": 9
+    },
+    {
+      "round": 11,
+      "fixed": 43,
+      "free_rows": 71,
+      "points": 89,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 12,
+      "fixed": 58,
+      "free_rows": 6,
+      "points": 22,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 13,
+      "fixed": 50,
+      "free_rows": 21,
+      "points": 53,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 14,
+      "fixed": 43,
+      "free_rows": 84,
+      "points": 87,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 15,
+      "fixed": 35,
+      "free_rows": 207,
+      "points": 114,
+      "status": "HighsModelStatus.kTimeLimit",
+      "energy": 9
+    },
+    {
+      "round": 16,
+      "fixed": 20,
+      "free_rows": 839,
+      "points": 168,
+      "status": "HighsModelStatus.kTimeLimit",
+      "energy": 9
+    },
+    {
+      "round": 17,
+      "fixed": 43,
+      "free_rows": 59,
+      "points": 80,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 18,
+      "fixed": 58,
+      "free_rows": 6,
+      "points": 22,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 19,
+      "fixed": 57,
+      "free_rows": 8,
+      "points": 25,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 20,
+      "fixed": 48,
+      "free_rows": 26,
+      "points": 58,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 21,
+      "fixed": 35,
+      "free_rows": 169,
+      "points": 110,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 22,
+      "fixed": 28,
+      "free_rows": 396,
+      "points": 140,
+      "status": "HighsModelStatus.kTimeLimit",
+      "energy": 9
+    },
+    {
+      "round": 23,
+      "fixed": 45,
+      "free_rows": 63,
+      "points": 79,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 24,
+      "fixed": 58,
+      "free_rows": 6,
+      "points": 22,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 25,
+      "fixed": 51,
+      "free_rows": 22,
+      "points": 51,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 26,
+      "fixed": 44,
+      "free_rows": 59,
+      "points": 76,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 27,
+      "fixed": 31,
+      "free_rows": 270,
+      "points": 119,
+      "status": "HighsModelStatus.kTimeLimit",
+      "energy": 9
+    },
+    {
+      "round": 28,
+      "fixed": 25,
+      "free_rows": 555,
+      "points": 154,
+      "status": "HighsModelStatus.kTimeLimit",
+      "energy": 9
+    },
+    {
+      "round": 29,
+      "fixed": 50,
+      "free_rows": 25,
+      "points": 54,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 30,
+      "fixed": 58,
+      "free_rows": 6,
+      "points": 22,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 31,
+      "fixed": 55,
+      "free_rows": 12,
+      "points": 37,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 32,
+      "fixed": 47,
+      "free_rows": 44,
+      "points": 68,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 33,
+      "fixed": 34,
+      "free_rows": 217,
+      "points": 122,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 34,
+      "fixed": 24,
+      "free_rows": 706,
+      "points": 160,
+      "status": "HighsModelStatus.kTimeLimit",
+      "energy": 9
+    },
+    {
+      "round": 35,
+      "fixed": 46,
+      "free_rows": 49,
+      "points": 71,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 36,
+      "fixed": 58,
+      "free_rows": 6,
+      "points": 22,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 37,
+      "fixed": 48,
+      "free_rows": 42,
+      "points": 63,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 38,
+      "fixed": 49,
+      "free_rows": 22,
+      "points": 55,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 39,
+      "fixed": 29,
+      "free_rows": 341,
+      "points": 136,
+      "status": "HighsModelStatus.kTimeLimit",
+      "energy": 9
+    },
+    {
+      "round": 40,
+      "fixed": 28,
+      "free_rows": 420,
+      "points": 142,
+      "status": "HighsModelStatus.kTimeLimit",
+      "energy": 9
+    },
+    {
+      "round": 41,
+      "fixed": 46,
+      "free_rows": 49,
+      "points": 71,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 42,
+      "fixed": 56,
+      "free_rows": 10,
+      "points": 32,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 43,
+      "fixed": 47,
+      "free_rows": 33,
+      "points": 71,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 44,
+      "fixed": 41,
+      "free_rows": 96,
+      "points": 95,
+      "status": "HighsModelStatus.kOptimal",
+      "energy": 9
+    },
+    {
+      "round": 45,
+      "fixed": 30,
+      "free_rows": 310,
+      "points": 133,
+      "status": "HighsModelStatus.kTimeLimit",
+      "energy": 9
+    }
+  ],
+  "seconds": 23.01304964000002,
+  "minimum_hits": 3,
+  "maximum_hits": 14,
+  "classification": "near-assignment only; six uncovered points and three points of multiplicity two, not a cover"
+}

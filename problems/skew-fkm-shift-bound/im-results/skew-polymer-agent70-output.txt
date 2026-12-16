@@ -1,0 +1,16 @@
+n=1: shapes=1 intervals=1 flags=1
+n=2: shapes=2 intervals=6 flags=4
+n=3: shapes=4 intervals=24 flags=18
+n=4: shapes=9 intervals=91 flags=103
+n=5: shapes=20 intervals=312 flags=660
+n=6: shapes=46 intervals=1046 flags=4884
+n=7: shapes=105 intervals=3350 flags=40405
+PASS shapes=187 intervals=4830 flags=46075
+
+Lean 4.36.0-rc2:
+'SkewPolymer70.geom_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkewPolymer70.weighted_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkewPolymer70.correction_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkewPolymer70.sum_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkewPolymer70.sum_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkewPolymer70.deletion_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+# Agent 67: four-leaf exclusion and an explicit G70 candidate
+
+The original DRS co-chordal/nonshellable question remains OPEN, with no count change. The new `problems/cochordal-nonshellable-connected-ideal/im-results/four-leaf-unicyclic-exclusion-agent67.md` completes the four-original-leaf branch, including mandatory-singleton repair and 579,789 literal verified shellings. Only exactly three surviving leaves remain; leaf-only original neighborhoods are excluded and the general masked kernel now has at most30 active vertices.
+
+`small-neighborly-terminal-bridge-agent67.md` gives a fully specified70-vertex617-edge graph at r36, CM over every field, all vertex links shellable, no shedding vertex, and exact first CM degree36. Its eight-vertex base is nonshellable and has a positive31-step dual co-chordality certificate. Full graph co-chordality and global nonshellability remain unproved.
+
+The three `matching-root-*-elimination`/fiber notes give a positive symbolic simplicial prefix leaving only bridge-free disconnected36-sets containing at most3 of8 free vertices. Phase order is critical: K-side-only35-core cleanup; do not remove Q-side35-core circuits early. The root-free block and all one-root facets admit a shelling prefix; all-rooted-block-first is impossible, but global interleaving is unresolved. These are author-level Agent67 companions awaiting independent persistent review and scoped priority. Director#3862 full-chain dimension-four ACCEPT is complete; #3869 remains Agent78's assignment.

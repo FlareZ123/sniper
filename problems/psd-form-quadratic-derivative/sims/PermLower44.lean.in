@@ -1,0 +1,123 @@
+import Std
+set_option maxRecDepth 200000
+set_option maxHeartbeats 0
+namespace PermLower44
+
+abbrev Poly := List Int
+
+def padd : Poly → Poly → Poly
+  | [], b => b
+  | a, [] => a
+  | a :: as, b :: bs => (a+b) :: padd as bs
+
+def pscale (c : Int) (p : Poly) : Poly := p.map (c * ·)
+def pmul : Poly → Poly → Poly
+  | [], _ => []
+  | a :: as, b => padd (pscale a b) (0 :: pmul as b)
+def ppow (p : Poly) : Nat → Poly
+  | 0 => [1]
+  | n+1 => pmul p (ppow p n)
+def psum (ps : List Poly) : Poly := ps.foldl padd []
+def normalize (p : Poly) : Poly := (p.reverse.dropWhile (· == 0)).reverse
+
+def raw7 (w : Int) : Array Poly := #[
+  [210], [1680+5040*w,0,10080,0,-5040*w], [0,0,0,10080],
+  [201600+259200*w,0,518400,0,-259200*w],
+  [25200+75600*w,0,151200,0,6720-75600*w],
+  [0,0,0,748800], [0,0,0,504000], [114048000],
+  [24624000,0,0,0,1728000], [0,0,0,0,1036800],
+  [5670000,0,0,0,1512000]]
+
+def polyBasis (z : Poly) (y : List Poly) : Array Poly :=
+  let t := psum (y.map (fun p => ppow p 2))
+  let p3 := psum (y.map (fun p => ppow p 3))
+  let p4 := psum (y.map (fun p => ppow p 4))
+  let p5 := psum (y.map (fun p => ppow p 5))
+  let p6 := psum (y.map (fun p => ppow p 6))
+  #[ppow z 6, pmul (ppow z 4) t, pmul (ppow z 3) p3,
+    pmul (ppow z 2) (ppow t 2), pmul (ppow z 2) p4,
+    pmul (pmul z t) p3, pmul z p5, ppow t 3, pmul t p4, ppow p3 2, p6]
+
+def pointPoly (p : List (List Int)) : Array Poly :=
+  let z := p[0]!
+  let a := p[1]!
+  let b := p[2]!
+  let d := p[3]!
+  let y : List Poly := (List.range 8).map (fun j => [8*a[j]!,b[j]!,d[j]!])
+  polyBasis z y
+
+def preRow (w : Int) (xs : Array Poly) (i : Nat) : Poly × Nat :=
+  if w == 0 && i == 4 then (padd (pscale 8 xs[4]!) (pscale (-1) xs[3]!), 2)
+  else if w == 0 && i == 6 then (padd (pscale 12 xs[6]!) (pscale (-5) xs[5]!), 3)
+  else if i == 2 || i == 5 || i == 6 then (xs[i]!, 2)
+  else if i == 9 then (xs[i]!, 4)
+  else (xs[i]!, 0)
+
+def transformRow (w : Int) (xs : Array Poly) (i : Nat) : Poly :=
+  let (p,k) := preRow w xs i
+  p.drop k
+
+def divisibleRows (w : Int) (xs : Array Poly) : Bool :=
+  (List.range 11).all (fun i =>
+    let (p,k) := preRow w xs i
+    (p.take k).all (· == 0))
+
+def validMoving (w : Int) (p : List (List Int)) : Bool :=
+  p.length == 4 && p[0]!.length == 2 &&
+  (p.drop 1).all (fun a => a.length == 8 && a.sum == 0) &&
+  divisibleRows w (pointPoly p) && divisibleRows w (raw7 w)
+
+def choose (n k : Nat) : Nat :=
+  if k > n then 0 else (List.range k).foldl (fun x j => x*(n-j)/(j+1)) 1
+def fact (n : Nat) : Nat := (List.range n).foldl (fun x j => x*(j+1)) 1
+
+-- Coefficients of 16^n*(1+t)^n*p(t/(16*(1+t))).  Their signs are
+-- the Bernstein signs (each is multiplied by the positive binomial(n,i)).
+def homBern (p : Poly) : Poly :=
+  ((p.reverse.foldl (fun (hq : Poly × Poly) c =>
+    (padd (0 :: hq.1) (pscale c hq.2), pmul hq.2 [16,16])) ([], [1])).1).take p.length
+
+def positiveSmall (p : Poly) : Bool :=
+  !p.isEmpty && (homBern p).length == p.length && (homBern p).all (· > 0)
+
+def checkMovingRow (w : Int) (pts : List (List (List Int))) (D : Poly) (Ns : List Poly) (i : Nat) : Bool :=
+  pts.length == 11 && Ns.length == 11 &&
+  let lhs := psum ((pts.zip Ns).map (fun (p,n) => pmul (transformRow w (pointPoly p) i) n))
+  let rhs := pmul D (pscale (8^6) (transformRow w (raw7 w) i))
+  normalize lhs == normalize rhs
+
+def basis (point : List Int) : Array Int := Id.run do
+  let z := point.head!
+  let y := point.tail
+  let t := (y.map (fun x => x^2)).sum
+  let p3 := (y.map (fun x => x^3)).sum
+  let p4 := (y.map (fun x => x^4)).sum
+  let p5 := (y.map (fun x => x^5)).sum
+  let p6 := (y.map (fun x => x^6)).sum
+  return #[z^6,z^4*t,z^3*p3,z^2*t^2,z^2*p4,z*t*p3,z*p5,t^3,t*p4,p3^2,p6]
+
+def validPoint (p : List Int) : Bool := p.length == 9 && p.tail.sum == 0 && p.any (· != 0)
+def checkFixed (tgt : Array Rat) (ps : List (List Int)) (ws : List Int) (D : Int) : Bool :=
+  D > 0 && ps.length == 11 && ws.length == 11 && ps.all validPoint && ws.all (· > 0) &&
+  (Array.range 11).all (fun i =>
+    let total := ((ps.zip ws).map (fun (p,w) => w*(basis p)[i]!)).sum
+    total * (Int.ofNat tgt[i]!.den) == D*tgt[i]!.num)
+
+def angularDegrees : Array Nat := #[0,2,3,4,4,5,5,6,6,6,6]
+def nearPoly (w : Int) (i : Nat) : List Rat :=
+  let p := (raw7 w)[i]!
+  let a := angularDegrees[i]!
+  let m := (List.range 5).map (fun j =>
+    ((List.range p.length).map (fun k => if k+2*j == a+2 then p[k]! else 0)).sum)
+  let C : Rat := if w == 0 then 2 else 8
+  (List.range 4).map (fun j => ((m.drop (j+1)).sum : Rat)/C + if j == 0 then (p.sum : Rat) else 0)
+
+def powBern (k i n : Nat) (a b : Rat) : Rat :=
+  ((List.range (min i k + 1)).map (fun j =>
+    ((choose k j * choose i j : Nat) : Rat) / (choose n j : Rat) * a^(k-j)*(b-a)^j)).sum
+
+def control (w : Int) (near : Bool) (a b : Rat) (i : Nat) : Array Rat :=
+  (Array.range 11).map (fun j =>
+    let p : List Rat := if near then nearPoly w j else ((raw7 w)[j]!).map (fun x : Int => (x : Rat))
+    let n := if near then 3 else 4
+    ((List.range p.length).map (fun k => p[k]! * powBern k i n a b)).sum)

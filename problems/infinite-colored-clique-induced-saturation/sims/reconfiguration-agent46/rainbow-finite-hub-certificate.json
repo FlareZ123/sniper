@@ -1,0 +1,58 @@
+{
+  "S": 1048576,
+  "block_sizes": [
+    8388608,
+    1048576,
+    1048576
+  ],
+  "vertices": 10485760,
+  "initially_used_colours": [
+    1,
+    2,
+    3
+  ],
+  "fresh_target_colour": 4,
+  "walsh_dimensions": [
+    23,
+    20,
+    20
+  ],
+  "depth_checks": [
+    {
+      "size": 1048576,
+      "exact_ceiling_log_three_halves": 35,
+      "three_to_depth": 50031545098999707,
+      "size_times_two_to_depth": 36028797018963968,
+      "three_to_previous": 16677181699666569,
+      "size_times_two_to_previous": 18014398509481984
+    },
+    {
+      "size": 8388608,
+      "exact_ceiling_log_three_halves": 40,
+      "three_to_depth": 12157665459056928801,
+      "size_times_two_to_depth": 9223372036854775808,
+      "three_to_previous": 4052555153018976267,
+      "size_times_two_to_previous": 4611686018427387904
+    }
+  ],
+  "sqrt_eight_cubed_check": {
+    "left": 512,
+    "right": 529,
+    "strict": true
+  },
+  "S_three_halves": 1073741824,
+  "epsilon_strict_upper": 265751101440,
+  "twice_epsilon_strict_upper": 531502202880,
+  "internal_pair_counts": [
+    35184367894528,
+    549755289600,
+    549755289600
+  ],
+  "cross_pair_count": 18691697672192,
+  "total_pair_count": 54975576145920,
+  "two_m": 109951152291840,
+  "spread_excess_strictly_greater_than": 18253086720,
+  "integer_spread_excess_at_least": 18253086721,
+  "integer_spread_at_least": 109969405378561,
+  "result": "PASS"
+}

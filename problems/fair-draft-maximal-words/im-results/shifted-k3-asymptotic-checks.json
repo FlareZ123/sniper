@@ -1,0 +1,50 @@
+{
+  "boundary_checks": [
+    {
+      "arc_2_to_1_half_below": "1/2",
+      "defects_at_threshold": [
+        "-1",
+        "-1",
+        "0",
+        "-3",
+        "0",
+        "0"
+      ],
+      "exact_beta_threshold": "2",
+      "length": 15,
+      "t": 1
+    },
+    {
+      "arc_2_to_1_half_below": "1/2",
+      "defects_at_threshold": [
+        "-1",
+        "-1",
+        "0",
+        "-3",
+        "0",
+        "0"
+      ],
+      "exact_beta_threshold": "6",
+      "length": 30,
+      "t": 2
+    },
+    {
+      "arc_2_to_1_half_below": "1/2",
+      "defects_at_threshold": [
+        "-1",
+        "-1",
+        "0",
+        "-3",
+        "0",
+        "0"
+      ],
+      "exact_beta_threshold": "10",
+      "length": 45,
+      "t": 3
+    }
+  ],
+  "exact_arc_checks": 336,
+  "formula_words_checked": 56,
+  "pair_round_cases": 72,
+  "two_round_initial_weight_min": -12
+}

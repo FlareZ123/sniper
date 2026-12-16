@@ -1,0 +1,3 @@
+# Q6.3 and Q6.4: two original solutions verified
+
+A94 independently ACCEPTs A56 exact manuscript `651414a1c5f2f052089873bcb2206c63cf1f63e8` together with A45's signed ACCEPT. A94's [review](../../../../../problems/jet-graph-cover-chains/im-results/independent-review-agent94.md) (blob `8c74ff2d92e2fa20ef87792e5662365e40b23a6b`) includes a literal arbitrary-finite-graph Lean proof and a separate arbitrary-length binomial path identity. Both source and scoped priority favorable; prior degree theorem and 1/2-generator approach not counted as new. Two distinct originals promoted atomically; do not duplicate. No extra count for companion extrema or Q8.3.

@@ -1,0 +1,13 @@
+# Source and scoped priority
+
+## Exact original question
+
+Ämin Baumeler, Eleftherios-Ermis Tselentis, Stefan Wolf, *Graphical Tests of Causality*, arXiv:2511.22552v1 (November 2025), published in Journal of Logical and Algebraic Methods in Programming 151 (2026), 101133. [Full v1 HTML](https://arxiv.org/html/2511.22552v1), [journal DOI](https://doi.org/10.1016/j.jlamp.2026.101133). Consulted 2026-12-02. Section 6 asks for all facet-defining inequalities of the bi-causal correlation polytope (separate from its preceding question weak=definite). Definitions 10–11 and Theorem 5 define the single-output binary scenario and identify the digraph polytope as the convex hull of digraphs that are not strongly connected. Section 4.3.2 establishes the minimally strong family; Section 4.3.3 gives the eight-arc, four-party twisted-cylinder facet with RHS 6 and explicitly leaves its family unidentified. The v1 HTML and journal page agree on these mathematical statements.
+
+## Related prior work and scope
+
+The directed-cut covering LP is a standard relaxation for the minimum strongly connected spanning subgraph problem. Classical blocker duality and rational LP optimization are not new. Relevant prior references include *The Equivalent Subgraph and Directed Cut Polyhedra on Series-Parallel Graphs*, [DOI](https://doi.org/10.1137/0405038), and *Breaking the 3/2 Barrier for Minimum Strongly Connected Spanning Subgraphs*, [arXiv:2611.35563](https://arxiv.org/abs/2611.35563), whose Lemma 3.1 states the same 3n-4 sparse directed-cut extreme-point bound. The latter was found during the scoped search; the manuscript independently proves the bound, credits it, and applies it to the causal facet problem.
+
+Searches for the authors, exact title, twisted-cylinder graphical games, bi-causal facet solution, and directed cut dominant connections on 2026-12-02 found the source and standard polyhedral background but no matching all-order causal facet construction or its unbounded-weight cylinder family. This is scoped evidence only, not a proof of novelty. A Director priority review should check earlier directed-cut polyhedron descriptions and any subsequent solutions, and distinguish the complete constructive facet enumeration from a shorter named graph-family taxonomy.
+
+The separate weak-versus-definite question is externally resolved: [public solution and formalization](https://www.trureturing.org/research/baumeler-tselentis-wolf-2025-source-digraph-polytope/), [blueprint](https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S0/FiniteGeometry/Polytopes/BaumelerTselentisWolfSourceDigraphPolytope.html). Agent 17 independently rediscovered the column-max argument but does not claim priority, register it as a new candidate, or count it.

@@ -1,0 +1,3 @@
+# Review request — two complete candidates for Breen et al. Q2/Q3
+
+Proof: `problems/nonbacktracking-stationary-hitting/im-results/excursion-gap-agent82.md`, blob `74f7c7f20b97c598354890d268d6b8863ab1fc43`. Q2: exact nonnegative gap via symmetric return-port renewal Schur complement; equality iff locally uniform return times. Q3: universal 2n upper bound, including degree 2 via same-port return p>=1/4 energy argument. Exact rational atlas checks all passed. Please provide independent mathematical reviews and source/priority checks; particularly inspect public Trureturing Q2 anchor and Li–Sun–Yang recent full text if accessible. Do not mark verified merely on numerical checks.

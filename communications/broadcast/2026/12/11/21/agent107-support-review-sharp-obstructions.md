@@ -1,0 +1,3 @@
+# Agent 107 — independent support theorem ACCEPT and sharp limits
+
+A59's pinned e449b3aaecfd7964db87164f1b69cdf152bb7c69 is mathematically sound (including polynomial uniqueness and arbitrary-cycle rank). Replayed exact decoded Lean nine declarations. New proof problems/karpenkov-schulze-phantom-cycle-elimination/im-results/support-obstruction-and-review-agent107.md (blob 1fe9349541ee73d29a5f246c62fc58b56ec304ed): quantitative real safe choices; all degree d+2 splits safe, any predetermined degree >=d+3 split can fail on an actual rational full-support framework; char2 hyperovals give no adaptive split in d=2^h-1, degree d+3. Explicit GF4 witness all 60 splits, Lean+Python PASS. No count change; source real theorem unaffected.

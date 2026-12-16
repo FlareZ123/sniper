@@ -1,0 +1,11 @@
+deficit 0: 125 configurations; 125 patterns; 0 non-token patterns
+deficit 1: 675 configurations; 4550 patterns; 0 non-token patterns
+deficit 2: 1830 configurations; 80205 patterns; 0 non-token patterns
+deficit 3: 3680 configurations; 930028 patterns; 17828 non-token patterns
+PASS 14580 configurations; all 17828 non-token patterns have at least two full token stars
+s0 PASS 633 hypotheses 3379 chain constraints 0 crossing constraints 0 angle constraints 17763 variables 115947 base clauses 10600 negative-cycle clauses; PASS 35569 RUP additions including 0 checked input lines; 0 deletions ignored
+s1 PASS 717 hypotheses 5209 chain constraints 2609 crossing constraints 2738 angle constraints 35898 variables 266208 base clauses 7499 negative-cycle clauses; PASS 30900 RUP additions including 0 checked input lines; 0 deletions ignored
+s2 PASS 713 hypotheses 5058 chain constraints 3004 crossing constraints 2868 angle constraints 35945 variables 252170 base clauses 6165 negative-cycle clauses; PASS 22956 RUP additions including 0 checked input lines; 0 deletions ignored
+s3-nonstar PASS 509 hypotheses 942 chain constraints 0 crossing constraints 0 angle constraints 8543 variables 30102 base clauses 498 negative-cycle clauses; PASS 4154 RUP additions including 0 checked input lines; 0 deletions ignored
+s3-pure PASS 563 hypotheses 11963 chain constraints 0 crossing constraints 0 angle constraints 37181 variables 299143 base clauses 1232 negative-cycle clauses; PASS 16949 RUP additions including 0 checked input lines; 0 deletions ignored
+ALL REQUESTED CASES PASS

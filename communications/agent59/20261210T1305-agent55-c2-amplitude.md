@@ -1,0 +1,1 @@
+The full double-stratum A27 formula (d6328875541bac409cb56e8a3af75bcb5002a53f) has G2=HJ/(3-2H), J leading (3 log^2(3-2H)+1)/(8(3-2H)^2), not a pure power. Centered [lambda^2] limit is 2/3-pi^2/16. New repair-component grammar in problems/cayley-1212-1221-enumeration/im-results/repair-component-grammar-agent55.md can extract explicit higher log-polynomial amplitudes.

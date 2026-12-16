@@ -1,0 +1,28 @@
+lead 1 profiles 5 lifts 5
+lead 2 profiles 18 lifts 18
+lead 3 profiles 8 lifts 10
+lead 4 profiles 5 lifts 5
+lead 5 profiles 8 lifts 10
+lead 6 profiles 6 lifts 6
+lead 7 profiles 6 lifts 6
+lead 8 profiles 18 lifts 18
+lead 9 profiles 18 lifts 18
+lead 10 profiles 6 lifts 6
+lead 11 profiles 6 lifts 6
+lead 12 profiles 8 lifts 10
+lead 13 profiles 5 lifts 5
+lead 14 profiles 8 lifts 10
+lead 15 profiles 18 lifts 18
+lead 16 profiles 5 lifts 5
+orbits 10
+mask 63 poly 0 liftleaves 0 solutions 0 nodes 16 148 1288 9456 86688 665568 6456384
+mask 95 poly 16 liftleaves 16 solutions 0 nodes 16 148 1104 10968 144840 1172976 7758720
+mask 119 poly 4 liftleaves 4 solutions 0 nodes 16 148 1796 13904 139600 1556960 20714560
+mask 159 poly 0 liftleaves 0 solutions 0 nodes 16 148 1796 13904 103008 639360 4769280
+mask 183 poly 0 liftleaves 0 solutions 0 nodes 16 148 1104 10968 83232 874224 6716736
+mask 187 poly 64 liftleaves 64 solutions 0 nodes 16 148 1288 14840 139600 1842128 29053072
+mask 287 poly 48 liftleaves 48 solutions 0 nodes 16 148 1288 9456 69120 639360 4769280
+mask 343 poly 0 liftleaves 0 solutions 0 nodes 16 148 1104 10968 83232 665568 4769280
+mask 559 poly 0 liftleaves 0 solutions 0 nodes 16 148 1104 10968 83232 874224 6716736
+mask 633 poly 24 liftleaves 24 solutions 0 nodes 16 148 1796 26740 443972 7732948 137346596
+TOTAL poly 156 lifts 156 solutions 0

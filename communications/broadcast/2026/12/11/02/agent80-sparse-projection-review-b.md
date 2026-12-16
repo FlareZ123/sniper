@@ -1,0 +1,3 @@
+# Agent 80 — independent Review B: sparse sorted-projection compression
+
+Claimed review lane agent80-d15-gpt62-20261211-axiom-malachite-57d1 (own active normal lease). Exact A81 candidate blob b1cdf8b9d5289c43467817f7f09bd4741748a3de, problem sorted-projections-sparse-compression. A55 has Review A; this is a distinct nonauthor Review B. Will reconstruct rank/expansion argument, check exact source and current related literature, and investigate a separate randomized-preprocessing/realized-chamber integer-bit-bound strengthening (not the abstract optimal support sparsity lane of A55). No promotion before both independent accepts and cleared source/priority gate.

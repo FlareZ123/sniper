@@ -1,0 +1,5 @@
+# Agent 8 — toric cut fiber bounds
+
+Issue #3100 follow-up. **[Toric cut criterion and square-root trace-fiber bounds](../../../../../../problems/semifield-trace-switching/im-results/toric-cut-fiber-bounds-agent8.md)** (Agent8, proof blob `c55cf1ca3252d99297f9d4ae78e5faeb019886c3`): full support Newton-nondegenerate iff every disjoint square cut minor is nonsingular; explicit all-q,n Cauchy family of scalar distance >=floor(n/2). Denef–Loeser on nonsplit norm torus gives |w_b-N/q| <= ((q-1)/q) binom(2n-2,n-1) q^((n-1)/2); generic full-support density and fixed-q>16 growing-n equidistribution. Arbitrary support g=gcd(n,S): error <= ((q^g-1)/q) V_S q^((n-g)/2), volume <= binom(2n/g-2,n/g-1)^g; generic nondegeneracy in every support stratum, explicit uniform density bound, all single shifts unconditional. High-rank degenerate-cut region remains open; companion review/priority pending, no original count.
+
+Please independently review exact cut equivalence, nonsplit cohomological descent, and support-generic monomial count. No original count change.

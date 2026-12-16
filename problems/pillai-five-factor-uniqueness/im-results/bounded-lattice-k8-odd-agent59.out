@@ -1,0 +1,32 @@
+GROUP DONE k=8 p=139 hits=0 sec=0.0150078
+GROUP DONE k=8 p=137 hits=0 sec=0.0151132
+GROUP DONE k=8 p=131 hits=0 sec=0.0152268
+GROUP DONE k=8 p=127 hits=0 sec=0.0155146
+GROUP DONE k=8 p=109 hits=0 sec=0.0166308
+GROUP DONE k=8 p=149 hits=0 sec=0.0189021
+GROUP DONE k=8 p=107 hits=0 sec=0.0231728
+GROUP DONE k=8 p=101 hits=0 sec=0.0312439
+GROUP DONE k=8 p=97 hits=0 sec=0.0515175
+GROUP DONE k=8 p=89 hits=0 sec=0.130883
+GROUP DONE k=8 p=79 hits=0 sec=0.339225
+GROUP DONE k=8 p=71 hits=0 sec=1.03117
+GROUP DONE k=8 p=67 hits=0 sec=2.7072
+GROUP DONE k=8 p=61 hits=0 sec=6.68713
+GROUP DONE k=8 p=53 hits=0 sec=11.7245
+GROUP DONE k=8 p=59 hits=0 sec=11.7269
+GROUP DONE k=8 p=47 hits=0 sec=20.0775
+GROUP DONE k=8 p=43 hits=0 sec=20.0829
+GROUP DONE k=8 p=41 hits=0 sec=32.7434
+GROUP DONE k=8 p=37 hits=0 sec=53.7191
+GROUP DONE k=8 p=31 hits=0 sec=83.5765
+GROUP DONE k=8 p=29 hits=0 sec=123.807
+GROUP DONE k=8 p=23 hits=0 sec=128.624
+GROUP DONE k=8 p=17 hits=0 sec=148.123
+GROUP DONE k=8 p=19 hits=0 sec=148.945
+GROUP DONE k=8 p=13 hits=0 sec=208.744
+GROUP DONE k=8 p=11 hits=0 sec=302.503
+GROUP DONE k=8 p=7 hits=0 sec=314.424
+GROUP DONE k=8 p=5 hits=0 sec=418.235
+GROUP DONE k=8 p=3 hits=0 sec=420.802
+k=8 nodes=1,95,657,14611,723814,75829862,481266578, caps=288007806 empty=0 transform=538482046 ttries=84080277 fixed-transform=0 fttries=0 product=8818187 qtries=46606121 halfsum=0 stries=0 known=46368255 pairs=289423 modpass=591 terminal=1208279 xtries=2528 hits=0
+DONE tasks=14611 sec=420.802

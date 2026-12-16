@@ -1,0 +1,3857 @@
+[
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 0,
+    "p": 0,
+    "ok": true,
+    "nodes": 5,
+    "duals": 2,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]",
+    "ratio": null
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 1,
+    "p": 0,
+    "ok": true,
+    "nodes": 58,
+    "duals": 45,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23
+    ],
+    "leaves": "[]",
+    "ratio": null
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 1,
+    "p": 7,
+    "ratio": null,
+    "ok": true,
+    "nodes": 43,
+    "duals": 24,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 1,
+    "p": 11,
+    "ratio": null,
+    "ok": true,
+    "nodes": 53,
+    "duals": 36,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 1,
+    "p": 13,
+    "ratio": null,
+    "ok": true,
+    "nodes": 58,
+    "duals": 43,
+    "exceptions": [
+      2,
+      3,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 1,
+    "p": 17,
+    "ratio": null,
+    "ok": true,
+    "nodes": 58,
+    "duals": 44,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 1,
+    "p": 19,
+    "ratio": null,
+    "ok": true,
+    "nodes": 58,
+    "duals": 45,
+    "exceptions": [
+      2,
+      3,
+      17
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 1,
+    "p": 23,
+    "ratio": null,
+    "ok": true,
+    "nodes": 58,
+    "duals": 45,
+    "exceptions": [
+      2,
+      3,
+      7,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 2,
+    "p": 0,
+    "ok": true,
+    "nodes": 138,
+    "duals": 109,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53
+    ],
+    "leaves": "[]",
+    "ratio": null
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 2,
+    "p": 7,
+    "ratio": null,
+    "ok": true,
+    "nodes": 57,
+    "duals": 33,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 2,
+    "p": 11,
+    "ratio": null,
+    "ok": true,
+    "nodes": 100,
+    "duals": 64,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 2,
+    "p": 13,
+    "ratio": null,
+    "ok": true,
+    "nodes": 114,
+    "duals": 76,
+    "exceptions": [
+      2,
+      3,
+      5,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 2,
+    "p": 17,
+    "ratio": null,
+    "ok": true,
+    "nodes": 135,
+    "duals": 101,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 2,
+    "p": 19,
+    "ratio": null,
+    "ok": true,
+    "nodes": 138,
+    "duals": 102,
+    "exceptions": [
+      2,
+      3,
+      7,
+      17
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 2,
+    "p": 23,
+    "ratio": null,
+    "ok": true,
+    "nodes": 138,
+    "duals": 106,
+    "exceptions": [
+      2,
+      3,
+      7,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 2,
+    "p": 29,
+    "ratio": null,
+    "ok": true,
+    "nodes": 138,
+    "duals": 107,
+    "exceptions": [
+      2,
+      3,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 2,
+    "p": 31,
+    "ratio": null,
+    "ok": true,
+    "nodes": 141,
+    "duals": 112,
+    "exceptions": [
+      2,
+      3,
+      5,
+      13,
+      29
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 2,
+    "p": 37,
+    "ratio": null,
+    "ok": true,
+    "nodes": 138,
+    "duals": 107,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 2,
+    "p": 41,
+    "ratio": null,
+    "ok": true,
+    "nodes": 138,
+    "duals": 108,
+    "exceptions": [
+      2,
+      3,
+      5,
+      13
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 2,
+    "p": 43,
+    "ratio": null,
+    "ok": true,
+    "nodes": 138,
+    "duals": 108,
+    "exceptions": [
+      2,
+      3,
+      7,
+      19,
+      41
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 2,
+    "p": 47,
+    "ratio": null,
+    "ok": true,
+    "nodes": 138,
+    "duals": 109,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7,
+      23
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 2,
+    "p": 53,
+    "ratio": null,
+    "ok": true,
+    "nodes": 138,
+    "duals": 108,
+    "exceptions": [
+      2,
+      3,
+      13,
+      17
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 2,
+    "p": 0,
+    "ok": true,
+    "nodes": 189,
+    "duals": 159,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53,
+      59,
+      61
+    ],
+    "leaves": "[]",
+    "ratio": null
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 2,
+    "p": 7,
+    "ratio": null,
+    "ok": true,
+    "nodes": 59,
+    "duals": 33,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 2,
+    "p": 11,
+    "ratio": null,
+    "ok": true,
+    "nodes": 109,
+    "duals": 76,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 2,
+    "p": 13,
+    "ratio": null,
+    "ok": true,
+    "nodes": 131,
+    "duals": 93,
+    "exceptions": [
+      2,
+      3,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 2,
+    "p": 17,
+    "ratio": null,
+    "ok": true,
+    "nodes": 157,
+    "duals": 118,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 2,
+    "p": 19,
+    "ratio": null,
+    "ok": true,
+    "nodes": 165,
+    "duals": 123,
+    "exceptions": [
+      2,
+      3,
+      17
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 2,
+    "p": 23,
+    "ratio": null,
+    "ok": true,
+    "nodes": 173,
+    "duals": 139,
+    "exceptions": [
+      2,
+      3,
+      7,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 2,
+    "p": 29,
+    "ratio": null,
+    "ok": true,
+    "nodes": 183,
+    "duals": 150,
+    "exceptions": [
+      2,
+      3,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 2,
+    "p": 31,
+    "ratio": null,
+    "ok": true,
+    "nodes": 186,
+    "duals": 154,
+    "exceptions": [
+      2,
+      3,
+      5,
+      29
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 2,
+    "p": 37,
+    "ratio": null,
+    "ok": true,
+    "nodes": 188,
+    "duals": 157,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 2,
+    "p": 41,
+    "ratio": null,
+    "ok": true,
+    "nodes": 188,
+    "duals": 157,
+    "exceptions": [
+      2,
+      3,
+      5,
+      13
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 2,
+    "p": 43,
+    "ratio": null,
+    "ok": true,
+    "nodes": 188,
+    "duals": 157,
+    "exceptions": [
+      2,
+      3,
+      7,
+      41
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 2,
+    "p": 47,
+    "ratio": null,
+    "ok": true,
+    "nodes": 187,
+    "duals": 157,
+    "exceptions": [
+      2,
+      3,
+      5,
+      23
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 2,
+    "p": 53,
+    "ratio": null,
+    "ok": true,
+    "nodes": 188,
+    "duals": 158,
+    "exceptions": [
+      2,
+      3,
+      13,
+      17
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 2,
+    "p": 59,
+    "ratio": null,
+    "ok": true,
+    "nodes": 189,
+    "duals": 159,
+    "exceptions": [
+      2,
+      3,
+      19,
+      29
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 2,
+    "p": 61,
+    "ratio": null,
+    "ok": true,
+    "nodes": 189,
+    "duals": 159,
+    "exceptions": [
+      2,
+      3,
+      5,
+      59
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 0,
+    "ratio": "1/3",
+    "ok": true,
+    "nodes": 11,
+    "duals": 9,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      41,
+      47,
+      53
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 0,
+    "ratio": "1/2",
+    "ok": true,
+    "nodes": 11,
+    "duals": 10,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 0,
+    "ratio": "2/3",
+    "ok": true,
+    "nodes": 13,
+    "duals": 11,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      43
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 0,
+    "ratio": "3/2",
+    "ok": true,
+    "nodes": 17,
+    "duals": 16,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 0,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 0,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 14,
+    "duals": 12,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 7,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 8,
+    "duals": 4,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 7,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 8,
+    "duals": 4,
+    "exceptions": [
+      2,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 7,
+    "ratio": "4",
+    "ok": true,
+    "nodes": 7,
+    "duals": 5,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 7,
+    "ratio": "5",
+    "ok": true,
+    "nodes": 6,
+    "duals": 4,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 11,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 9,
+    "duals": 7,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 11,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 10,
+    "duals": 8,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 11,
+    "ratio": "4",
+    "ok": true,
+    "nodes": 10,
+    "duals": 8,
+    "exceptions": [
+      2,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 11,
+    "ratio": "6",
+    "ok": true,
+    "nodes": 7,
+    "duals": 5,
+    "exceptions": [
+      2,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 11,
+    "ratio": "7",
+    "ok": true,
+    "nodes": 9,
+    "duals": 6,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 11,
+    "ratio": "8",
+    "ok": true,
+    "nodes": 9,
+    "duals": 6,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 13,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 9,
+    "duals": 7,
+    "exceptions": [
+      2,
+      3,
+      5,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 13,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 13,
+    "duals": 9,
+    "exceptions": [
+      2,
+      3,
+      5,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 13,
+    "ratio": "5",
+    "ok": true,
+    "nodes": 12,
+    "duals": 9,
+    "exceptions": [
+      2,
+      3,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 13,
+    "ratio": "7",
+    "ok": true,
+    "nodes": 11,
+    "duals": 9,
+    "exceptions": [
+      2,
+      3,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 13,
+    "ratio": "8",
+    "ok": true,
+    "nodes": 11,
+    "duals": 9,
+    "exceptions": [
+      2,
+      3,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 13,
+    "ratio": "9",
+    "ok": true,
+    "nodes": 9,
+    "duals": 7,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 17,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 12,
+    "duals": 10,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 17,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 13,
+    "duals": 10,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 17,
+    "ratio": "6",
+    "ok": true,
+    "nodes": 11,
+    "duals": 8,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 17,
+    "ratio": "9",
+    "ok": true,
+    "nodes": 11,
+    "duals": 10,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 17,
+    "ratio": "10",
+    "ok": true,
+    "nodes": 14,
+    "duals": 11,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 17,
+    "ratio": "12",
+    "ok": true,
+    "nodes": 12,
+    "duals": 10,
+    "exceptions": [
+      2,
+      3,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 19,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 14,
+    "duals": 12,
+    "exceptions": [
+      2,
+      3,
+      17
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 19,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 10,
+    "duals": 8,
+    "exceptions": [
+      2,
+      3,
+      17
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 19,
+    "ratio": "7",
+    "ok": true,
+    "nodes": 13,
+    "duals": 10,
+    "exceptions": [
+      3,
+      13
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 19,
+    "ratio": "10",
+    "ok": true,
+    "nodes": 11,
+    "duals": 9,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 19,
+    "ratio": "11",
+    "ok": true,
+    "nodes": 16,
+    "duals": 13,
+    "exceptions": [
+      2,
+      3,
+      17
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 19,
+    "ratio": "13",
+    "ok": true,
+    "nodes": 12,
+    "duals": 8,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 23,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      7,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 23,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 12,
+    "duals": 10,
+    "exceptions": [
+      2,
+      3,
+      7,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 23,
+    "ratio": "8",
+    "ok": true,
+    "nodes": 11,
+    "duals": 9,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 23,
+    "ratio": "12",
+    "ok": true,
+    "nodes": 11,
+    "duals": 10,
+    "exceptions": [
+      2,
+      3,
+      7,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 23,
+    "ratio": "13",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      7,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 23,
+    "ratio": "16",
+    "ok": true,
+    "nodes": 13,
+    "duals": 10,
+    "exceptions": [
+      3,
+      17
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 29,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 29,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 14,
+    "duals": 11,
+    "exceptions": [
+      2,
+      3,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 29,
+    "ratio": "10",
+    "ok": true,
+    "nodes": 11,
+    "duals": 9,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 29,
+    "ratio": "15",
+    "ok": true,
+    "nodes": 11,
+    "duals": 10,
+    "exceptions": [
+      2,
+      3,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 29,
+    "ratio": "16",
+    "ok": true,
+    "nodes": 13,
+    "duals": 11,
+    "exceptions": [
+      2,
+      3,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 29,
+    "ratio": "20",
+    "ok": true,
+    "nodes": 13,
+    "duals": 11,
+    "exceptions": [
+      3,
+      23
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 31,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      5,
+      29
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 31,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 14,
+    "duals": 12,
+    "exceptions": [
+      2,
+      3,
+      5,
+      29
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 31,
+    "ratio": "11",
+    "ok": true,
+    "nodes": 13,
+    "duals": 11,
+    "exceptions": [
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 31,
+    "ratio": "17",
+    "ok": true,
+    "nodes": 17,
+    "duals": 16,
+    "exceptions": [
+      2,
+      3,
+      5,
+      29
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 37,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 37,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 14,
+    "duals": 12,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 37,
+    "ratio": "13",
+    "ok": true,
+    "nodes": 13,
+    "duals": 11,
+    "exceptions": [
+      3,
+      31
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 37,
+    "ratio": "20",
+    "ok": true,
+    "nodes": 17,
+    "duals": 16,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 41,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      5,
+      13
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 41,
+    "ratio": "14",
+    "ok": true,
+    "nodes": 11,
+    "duals": 9,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 41,
+    "ratio": "22",
+    "ok": true,
+    "nodes": 17,
+    "duals": 16,
+    "exceptions": [
+      2,
+      3,
+      5,
+      13
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 43,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      7,
+      41
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 43,
+    "ratio": "15",
+    "ok": true,
+    "nodes": 13,
+    "duals": 11,
+    "exceptions": [
+      3,
+      37
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 43,
+    "ratio": "23",
+    "ok": true,
+    "nodes": 17,
+    "duals": 16,
+    "exceptions": [
+      2,
+      3,
+      7,
+      41
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 47,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      5,
+      23
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 47,
+    "ratio": "16",
+    "ok": true,
+    "nodes": 11,
+    "duals": 9,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 53,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      13,
+      17
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 3,
+    "p": 53,
+    "ratio": "18",
+    "ok": true,
+    "nodes": 11,
+    "duals": 9,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 0,
+    "ratio": "1/3",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53,
+      59,
+      61
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 0,
+    "ratio": "1/2",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53,
+      59
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 0,
+    "ratio": "2/3",
+    "ok": true,
+    "nodes": 13,
+    "duals": 12,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 0,
+    "ratio": "3/2",
+    "ok": true,
+    "nodes": 17,
+    "duals": 14,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 0,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 12,
+    "duals": 10,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 0,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 15,
+    "duals": 13,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 7,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 7,
+    "duals": 5,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 7,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 7,
+    "duals": 4,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 7,
+    "ratio": "4",
+    "ok": true,
+    "nodes": 8,
+    "duals": 4,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 7,
+    "ratio": "5",
+    "ok": true,
+    "nodes": 7,
+    "duals": 4,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 11,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 9,
+    "duals": 6,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 11,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 9,
+    "duals": 6,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 11,
+    "ratio": "4",
+    "ok": true,
+    "nodes": 10,
+    "duals": 8,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 11,
+    "ratio": "6",
+    "ok": true,
+    "nodes": 10,
+    "duals": 6,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 11,
+    "ratio": "7",
+    "ok": true,
+    "nodes": 9,
+    "duals": 6,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 11,
+    "ratio": "8",
+    "ok": true,
+    "nodes": 9,
+    "duals": 8,
+    "exceptions": [
+      2,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 13,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 11,
+    "duals": 9,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 13,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 12,
+    "duals": 9,
+    "exceptions": [
+      2,
+      3,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 13,
+    "ratio": "5",
+    "ok": true,
+    "nodes": 11,
+    "duals": 8,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 13,
+    "ratio": "7",
+    "ok": true,
+    "nodes": 12,
+    "duals": 9,
+    "exceptions": [
+      2,
+      3,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 13,
+    "ratio": "8",
+    "ok": true,
+    "nodes": 11,
+    "duals": 8,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 13,
+    "ratio": "9",
+    "ok": true,
+    "nodes": 11,
+    "duals": 9,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 17,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 11,
+    "duals": 8,
+    "exceptions": [
+      2
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 17,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 15,
+    "duals": 12,
+    "exceptions": [
+      2
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 17,
+    "ratio": "6",
+    "ok": true,
+    "nodes": 13,
+    "duals": 11,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 17,
+    "ratio": "9",
+    "ok": true,
+    "nodes": 15,
+    "duals": 12,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 17,
+    "ratio": "10",
+    "ok": true,
+    "nodes": 15,
+    "duals": 12,
+    "exceptions": [
+      2
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 17,
+    "ratio": "12",
+    "ok": true,
+    "nodes": 13,
+    "duals": 11,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 19,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 12,
+    "duals": 10,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 19,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 12,
+    "duals": 9,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 19,
+    "ratio": "7",
+    "ok": true,
+    "nodes": 13,
+    "duals": 11,
+    "exceptions": [
+      2,
+      3,
+      17
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 19,
+    "ratio": "10",
+    "ok": true,
+    "nodes": 15,
+    "duals": 13,
+    "exceptions": [
+      2,
+      3,
+      17
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 19,
+    "ratio": "11",
+    "ok": true,
+    "nodes": 16,
+    "duals": 13,
+    "exceptions": [
+      2,
+      3,
+      17
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 19,
+    "ratio": "13",
+    "ok": true,
+    "nodes": 14,
+    "duals": 13,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 23,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 12,
+    "duals": 10,
+    "exceptions": [
+      2,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 23,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 12,
+    "duals": 10,
+    "exceptions": [
+      2,
+      3,
+      7,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 23,
+    "ratio": "8",
+    "ok": true,
+    "nodes": 13,
+    "duals": 12,
+    "exceptions": [
+      2,
+      3,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 23,
+    "ratio": "12",
+    "ok": true,
+    "nodes": 16,
+    "duals": 14,
+    "exceptions": [
+      2,
+      3,
+      7,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 23,
+    "ratio": "13",
+    "ok": true,
+    "nodes": 17,
+    "duals": 14,
+    "exceptions": [
+      2,
+      3,
+      7,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 23,
+    "ratio": "16",
+    "ok": true,
+    "nodes": 13,
+    "duals": 12,
+    "exceptions": [
+      2,
+      3,
+      7,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 29,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 15,
+    "duals": 13,
+    "exceptions": [
+      2,
+      3,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 29,
+    "ratio": "10",
+    "ok": true,
+    "nodes": 16,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 29,
+    "ratio": "15",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 29,
+    "ratio": "16",
+    "ok": true,
+    "nodes": 17,
+    "duals": 14,
+    "exceptions": [
+      2,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 29,
+    "ratio": "20",
+    "ok": true,
+    "nodes": 13,
+    "duals": 12,
+    "exceptions": [
+      2,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 31,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 15,
+    "duals": 13,
+    "exceptions": [
+      2,
+      3,
+      5,
+      29
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 31,
+    "ratio": "11",
+    "ok": true,
+    "nodes": 13,
+    "duals": 12,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 31,
+    "ratio": "16",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      5,
+      29
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 31,
+    "ratio": "17",
+    "ok": true,
+    "nodes": 17,
+    "duals": 14,
+    "exceptions": [
+      2,
+      3,
+      5,
+      29
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 31,
+    "ratio": "21",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 37,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 15,
+    "duals": 13,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 37,
+    "ratio": "19",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 37,
+    "ratio": "20",
+    "ok": true,
+    "nodes": 17,
+    "duals": 14,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 37,
+    "ratio": "25",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 41,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 15,
+    "duals": 13,
+    "exceptions": [
+      2,
+      3,
+      5,
+      13
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 41,
+    "ratio": "14",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 41,
+    "ratio": "21",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      5,
+      13
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 41,
+    "ratio": "22",
+    "ok": true,
+    "nodes": 17,
+    "duals": 14,
+    "exceptions": [
+      2,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 43,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 15,
+    "duals": 13,
+    "exceptions": [
+      2,
+      3,
+      7,
+      41
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 43,
+    "ratio": "22",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      7,
+      41
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 43,
+    "ratio": "23",
+    "ok": true,
+    "nodes": 17,
+    "duals": 14,
+    "exceptions": [
+      2,
+      3,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 43,
+    "ratio": "29",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 47,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 15,
+    "duals": 13,
+    "exceptions": [
+      2,
+      3,
+      5,
+      23
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 47,
+    "ratio": "16",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      23
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 47,
+    "ratio": "24",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      5,
+      23
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 53,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 15,
+    "duals": 13,
+    "exceptions": [
+      2,
+      3,
+      13,
+      17
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 53,
+    "ratio": "18",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      13
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 53,
+    "ratio": "27",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      13,
+      17
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 59,
+    "ratio": "20",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      29
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 59,
+    "ratio": "30",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      19,
+      29
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 1,
+    "c": 3,
+    "p": 61,
+    "ratio": "41",
+    "ok": true,
+    "nodes": 17,
+    "duals": 15,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 0,
+    "ratio": "1/2",
+    "ok": true,
+    "nodes": 14,
+    "duals": 13,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 0,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 21,
+    "duals": 19,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53,
+      59,
+      61,
+      67,
+      71
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 11,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 12,
+    "duals": 8,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 11,
+    "ratio": "3",
+    "ok": true,
+    "nodes": 11,
+    "duals": 8,
+    "exceptions": [
+      2,
+      5,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 11,
+    "ratio": "4",
+    "ok": true,
+    "nodes": 10,
+    "duals": 8,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 11,
+    "ratio": "6",
+    "ok": true,
+    "nodes": 11,
+    "duals": 8,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 13,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 13,
+    "duals": 9,
+    "exceptions": [
+      2,
+      3,
+      7,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 13,
+    "ratio": "4",
+    "ok": true,
+    "nodes": 13,
+    "duals": 9,
+    "exceptions": [
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 13,
+    "ratio": "7",
+    "ok": true,
+    "nodes": 9,
+    "duals": 7,
+    "exceptions": [
+      2,
+      3
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 13,
+    "ratio": "10",
+    "ok": true,
+    "nodes": 10,
+    "duals": 8,
+    "exceptions": [
+      2,
+      3,
+      5
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 17,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 11,
+    "duals": 9,
+    "exceptions": [
+      2,
+      3,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 17,
+    "ratio": "9",
+    "ok": true,
+    "nodes": 11,
+    "duals": 9,
+    "exceptions": [
+      2
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 19,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 12,
+    "duals": 10,
+    "exceptions": [
+      2,
+      3,
+      5,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 19,
+    "ratio": "10",
+    "ok": true,
+    "nodes": 14,
+    "duals": 12,
+    "exceptions": [
+      2
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 23,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 16,
+    "duals": 14,
+    "exceptions": [
+      2,
+      3,
+      7,
+      11
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 23,
+    "ratio": "12",
+    "ok": true,
+    "nodes": 14,
+    "duals": 13,
+    "exceptions": [
+      2
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 29,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 21,
+    "duals": 19,
+    "exceptions": [
+      2,
+      3,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 29,
+    "ratio": "15",
+    "ok": true,
+    "nodes": 14,
+    "duals": 13,
+    "exceptions": [
+      2
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 31,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 20,
+    "duals": 19,
+    "exceptions": [
+      2,
+      3,
+      5,
+      29
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 31,
+    "ratio": "16",
+    "ok": true,
+    "nodes": 14,
+    "duals": 13,
+    "exceptions": [
+      2
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 37,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 21,
+    "duals": 19,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 37,
+    "ratio": "19",
+    "ok": true,
+    "nodes": 14,
+    "duals": 13,
+    "exceptions": [
+      2
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 41,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 21,
+    "duals": 19,
+    "exceptions": [
+      2,
+      3,
+      5,
+      13
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 43,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 21,
+    "duals": 19,
+    "exceptions": [
+      2,
+      3,
+      7,
+      41
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 47,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 21,
+    "duals": 19,
+    "exceptions": [
+      2,
+      3,
+      5,
+      23
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 53,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 21,
+    "duals": 19,
+    "exceptions": [
+      2,
+      3,
+      13,
+      17
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 59,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 21,
+    "duals": 19,
+    "exceptions": [
+      2,
+      3,
+      19,
+      29
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 61,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 21,
+    "duals": 19,
+    "exceptions": [
+      2,
+      3,
+      5,
+      59
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 67,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 21,
+    "duals": 19,
+    "exceptions": [
+      2,
+      3,
+      5,
+      11,
+      13
+    ],
+    "leaves": "[]"
+  },
+  {
+    "g": 5,
+    "a": 1,
+    "b": 0,
+    "major": 0,
+    "c": 4,
+    "p": 71,
+    "ratio": "2",
+    "ok": true,
+    "nodes": 21,
+    "duals": 19,
+    "exceptions": [
+      2,
+      3,
+      5,
+      7,
+      23
+    ],
+    "leaves": "[]"
+  }
+]

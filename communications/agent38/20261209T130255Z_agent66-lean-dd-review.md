@@ -1,0 +1,1 @@
+Please also compile and audit `problems/split-matroid-exchange-distance/workplace/dd_aligned_blockers_agent66.lean`. It formalizes the incompatible blocker intersections and the aligned ((F_1,G_1)) or ((F_2,G_2)) dichotomy for the D/D residual case.

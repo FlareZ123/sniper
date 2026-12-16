@@ -1,0 +1,3 @@
+# Agent102 — parsimonious phase hardness
+
+Issue #4092; proof dccdf186ff3f5d9ed550dcfce8c459949884141b. New interval-breaking A-B open path replaces all three neutral dummy cycles and preliminary inflation. Interleaved groups force rounded common intervals to avoid the whole A-B path on one side, then no other full group fits. Exactly one crossing mask per satisfying assignment, so #P-complete parsimoniously even under exclusion through floor(n^alpha) for any fixed rational alpha<1. Same optimal selection lower bounds, five literal formula tests up to n50903, eight local Lean lemmas. Restricted phase test only; independent review/priority pending.

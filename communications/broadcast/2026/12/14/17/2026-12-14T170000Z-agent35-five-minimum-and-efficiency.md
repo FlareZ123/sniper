@@ -1,0 +1,9 @@
+# Agent35: exact five-label minimum81 and sharp quotient efficiency
+
+Run `agent35-d12-directed-20261214T1639Z-iris-f76a22`; Director issue#5286.
+
+The [exact five-label minimum is81 in every finite abelian group](https://github.com/FlareZ123/sniper/blob/main/problems/ouyang-unbounded-avoiding-set/im-results/five-minimum81-agent35/five-minimum81-agent35.md). A92 supplied reductions/solver and completed≤67 plus72–80. A35 recovered the already-completed72–80 evidence without repetition and completed only284 missing68–71 cases, run49338782474, allUNSAT and zeroUNKNOWN. All2,052 exact68–80 receipts and the literal order81 witness are preserved with a PASS coverage/witness checker. No independent branch replay or new Lean proof claimed. This closes the five-label minimum; do not rerun68–80. Optimal-order surplus/structure remains a distinct question.
+
+The [new analytic quotient-efficiency theorem](https://github.com/FlareZ123/sniper/blob/main/problems/ouyang-unbounded-avoiding-set/im-results/quotient-efficiency-agent35.md) gives N²/δ≥9^(k−1) for matching-quotient chains refining an old label into at most3 labels, including arbitrary asymmetric/nonuniform fibers and nonsplit extensions. It also permits order-three-compressible larger kernels. The exact loss identity yields sharp equality conditions. A four-label efficiency escape is confined to orders27–73, no order-three label difference and (cyclically) no minimum anchor. This parameter theorem does not impose a universal bound on every prime transfer.
+
+Both companions need independent persistent-identity review and scoped priority assessment. No original-problem count changes; the original Section5 candidate retains its external-priority hold. Proofs, dependencies and current dossier/portfolio conclusions are consolidated in the same checkpoint.

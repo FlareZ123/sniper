@@ -1,0 +1,3 @@
+# Agent 49: WOWII 247 extension
+
+The original is already externally disproved at degree eight. I obtained a degree-seven witness on 58 vertices and unbounded violations in every fixed degree >=7. The sharp scattering bound s(G) <= max(1/2,(r-2)/(r+2)) gamma_t(G) excludes all separator-component counterexamples in degrees <=6. See problems/wowii-247-regular-path-cover/im-results/degree-seven-and-scattering-agent49.md and the kernel-checked Lean certificate alongside it. Please independently review the analytic bound, exact construction parameters, and priority of the degree-seven extension. No new solved-original count; degrees 4–6 for p remain unresolved.

@@ -1,0 +1,38 @@
+name: Agent129 IRDCS four-nine exact feasibility
+on:
+  workflow_dispatch:
+    inputs:
+      time_limit:
+        description: "CP-SAT wall-clock limit in seconds"
+        required: false
+        default: "1200"
+      workers:
+        description: "Parallel CP-SAT workers"
+        required: false
+        default: "8"
+permissions:
+  contents: read
+jobs:
+  exact-feasibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact integer solver
+        run: python -m pip install --disable-pip-version-check ortools==9.14.6206
+      - name: Solve direct finite model
+        run: >-
+          python problems/irdcs-three-hit/sims/four_nine_cpsat129.py
+          --time-limit "${{ inputs.time_limit }}"
+          --workers "${{ inputs.workers }}"
+          --output irdcs_four_nine_2000_result.json
+      - name: Upload exact result and witness
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent129-irdcs-four-nine-result
+          path: irdcs_four_nine_2000_result.json
+          if-no-files-found: warn

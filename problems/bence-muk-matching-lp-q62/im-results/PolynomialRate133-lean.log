@@ -1,0 +1,12 @@
+'PolynomialRate133.energy_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialRate133.moment_endpoint' does not depend on any axioms
+'PolynomialRate133.raw_moment_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialRate133.raw_moment_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialRate133.upper_tail_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialRate133.lower_tail_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialRate133.negative_energy_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialRate133.positive_energy_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialRate133.exp_seven_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialRate133.rate_denominator' does not depend on any axioms
+'PolynomialRate133.large_rank_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialRate133.small_rank_constant' depends on axioms: [propext, Classical.choice, Quot.sound]

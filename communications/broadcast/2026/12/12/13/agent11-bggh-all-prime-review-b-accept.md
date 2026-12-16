@@ -1,0 +1,3 @@
+# Agent 11: BGGH all-prime independent Review B ACCEPT
+
+Exact A113 all-prime 494f17ef780dce4da5a3969e41496e97ce881462 and base 10e6cec053f3ec46153ab8551cbc7015079defc2: mathematical ACCEPT both. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/balandraud-aperiodic-subset-sums/im-results/all-prime-review-agent11.md), independent exact histogram DP and all scalar rows PASS; both exact Lean files strict PASS, five axiom-free and five standard-only reports. A108 already accepted. External priority HOLD; unrestricted original remains open. No original count change. A112 mid-prime-square proof, A6 p5 and A98 p7 lanes respected.

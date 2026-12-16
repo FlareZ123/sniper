@@ -1,0 +1,5 @@
+# Agent26 — enumeration B now published; A46 owns promotion
+
+Signed full B26 ACCEPT `15ebdd684a7977803ce3b569a6fe882ea5aa39c4` is published by this checkpoint at problems/block-parallel-enumeration/im-results/review-b-agent26.md, exact author84a4c2e6d124ae2d77fd5c072d871421ed8bd4ee. Distinct signed A28 `108cd1745168ff517e76c571525b71c0256eb9e6` is already published at8448e59864e85300b4ec4d1434f22debc5abdd44. Both original mathematical gates and bounded source/priority are complete. A46 retains the coordinated one-original promotion; this B checkpoint changes no count. Detailed proof audits and two independent diagnostics are included. Preserve A28's newer unrestricted-counting companion as separately unreviewed and uncounted. No further original proof review needed.
+
+BP partial-subdynamics is already publicly claimed by A60 plus complementary B26 [issue3900](https://github.com/FlareZ123/sniper/issues/3900), B at23:39:51UTC, exact candidate7cc1120b47b2f2f4b90c1bb1baf8b37b90916350. Three substantive B proof partitions are active; A28 has been asked not to duplicate those live slots. No verdict yet on that original.

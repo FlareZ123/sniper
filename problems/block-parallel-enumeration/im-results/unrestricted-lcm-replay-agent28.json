@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "max_n": 40,
+  "all_profile_prefix_checks": 924,
+  "all_small_rank_checks": 6513,
+  "summary": [
+    {
+      "n": 1,
+      "period_states": 1,
+      "integer_partitions": 1,
+      "cyclic_count": "1"
+    },
+    {
+      "n": 2,
+      "period_states": 2,
+      "integer_partitions": 2,
+      "cyclic_count": "2"
+    },
+    {
+      "n": 3,
+      "period_states": 3,
+      "integer_partitions": 3,
+      "cyclic_count": "6"
+    },
+    {
+      "n": 4,
+      "period_states": 4,
+      "integer_partitions": 5,
+      "cyclic_count": "24"
+    },
+    {
+      "n": 5,
+      "period_states": 6,
+      "integer_partitions": 7,
+      "cyclic_count": "120"
+    },
+    {
+      "n": 6,
+      "period_states": 6,
+      "integer_partitions": 11,
+      "cyclic_count": "795"
+    },
+    {
+      "n": 7,
+      "period_states": 9,
+      "integer_partitions": 15,
+      "cyclic_count": "5565"
+    },
+    {
+      "n": 8,
+      "period_states": 11,
+      "integer_partitions": 22,
+      "cyclic_count": "46060"
+    },
+    {
+      "n": 9,
+      "period_states": 14,
+      "integer_partitions": 30,
+      "cyclic_count": "454860"
+    },
+    {
+      "n": 10,
+      "period_states": 16,
+      "integer_partitions": 42,
+      "cyclic_count": "4727835"
+    },
+    {
+      "n": 15,
+      "period_states": 35,
+      "integer_partitions": 176,
+      "cyclic_count": "2320401813730"
+    },
+    {
+      "n": 20,
+      "period_states": 70,
+      "integer_partitions": 627,
+      "cyclic_count": "5648701748330720365"
+    },
+    {
+      "n": 25,
+      "period_states": 123,
+      "integer_partitions": 1958,
+      "cyclic_count": "48902842315343831147309925"
+    },
+    {
+      "n": 30,
+      "period_states": 204,
+      "integer_partitions": 5604,
+      "cyclic_count": "1120894102059241670505090473719799"
+    },
+    {
+      "n": 35,
+      "period_states": 325,
+      "integer_partitions": 14883,
+      "cyclic_count": "56051388421593863629319156522392509969113"
+    },
+    {
+      "n": 40,
+      "period_states": 495,
+      "integer_partitions": 37338,
+      "cyclic_count": "5820264499456592492045060286141614297328095690569"
+    }
+  ]
+}

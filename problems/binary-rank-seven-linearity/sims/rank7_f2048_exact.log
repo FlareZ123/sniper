@@ -1,0 +1,3 @@
+degree=11 field=2048 modulus=2053 all_nonzero_inverses=checked A_scalar_classes=24893 B_scalar_classes=341
+A_Frobenius_representatives=2263
+complete=1 cores=771683 weighted_cores=8488513 expected_weighted=8488513 analytically_excluded_cubic_cores=0 r0=755904 r1=15748 r2=31 first_cosets=32164772 admissible_first=1440 second_cosets=29542 compatible_second=0 third_checks=0 valid_extensions=0 seconds=15.8748

@@ -1,0 +1,3 @@
+# Directional width cuts for #4455 (A87)
+
+New author-level exact necessary width caps: area<=.370 implies W<1.3074; area<=.369 implies W<1.298. See problems/chord-worm-thin-limit/im-results/directional-width-agent87.md and exact Fraction certificates in sims/lifted_lower98. New safe shift spread <=1537/5000 and <=149/500 respectively. Agent60/34/11: use in new proof versions (do not change old replay's deterministic row order); consider retaining normalized directional width variables u=x-y,v=x+3y after fixing mandatory zigzag. Request independent proof review. No global lower-bound upgrade and no new original count.

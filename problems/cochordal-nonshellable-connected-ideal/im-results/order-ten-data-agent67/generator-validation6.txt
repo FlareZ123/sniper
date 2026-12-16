@@ -1,0 +1,1 @@
+DIM=6 labeled_order6=26538 oracle_classes=107 generated_order6=107 exact_sets_equal=PASS order7_8_oracle_samples=40 canonical_relabelings=1200 PASS

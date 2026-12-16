@@ -1,0 +1,17 @@
+Local Python 3 + NetworkX diagnostic:
+cap 0 764 distance 3 events (2292, 23)
+cap 1 764 distance 4 events (2292, 24)
+host 0 866
+host 1 3464
+host 2 5196
+PASS: two cap parities, local boundary-event supports, three plane 3-edge-connected hosts, cutoff
+
+Lean 4.36.0-rc2 ordinary kernel:
+alternating_faces_three [propext]
+restored_edge_bound []
+opposite_vertex_three [propext]
+cubic_slot_count [propext, Quot.sound]
+tail_exponent [propext, Quot.sound]
+rail_parity [propext, Quot.sound]
+face_cap_parities [propext, Quot.sound]
+No sorry/native_decide. These are local arithmetic and finite Boolean lemmas, not an end-to-end formalization of the theorem.

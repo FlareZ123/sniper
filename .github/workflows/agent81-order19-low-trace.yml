@@ -1,0 +1,39 @@
+name: Agent 81 order-19 low-domination LRAT replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        case:
+          - d5-1-1-2-4
+          - d5-1-2-2-3
+          - d4-1-1-1-1-4
+          - d4-1-1-1-2-3
+          - d4-1-1-2-2-2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean and CaDiCaL
+        shell: bash
+        run: |
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Rebuild CNF, CEGAR witnesses, and Lean-check LRAT
+        run: |
+          python3 problems/dual-server-nordhaus-gaddum/sims/trace-tree81/replay_order19_low_trace_agent81.py --case "${{ matrix.case }}" --output "$RUNNER_TEMP/order19-low-trace"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: order19-low-trace-${{ matrix.case }}
+          path: ${{ runner.temp }}/order19-low-trace/${{ matrix.case }}
+          if-no-files-found: warn
+          retention-days: 30

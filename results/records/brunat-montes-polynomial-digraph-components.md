@@ -1,0 +1,7 @@
+# Brunat–Montes Conjecture 14: polynomial-digraph component isomorphism
+
+**Status:** Verified
+**Dossier:** [Problem dossier](../../problems/brunat-montes-polynomial-digraph-components/README.md)
+**Result:** An explicit standard symmetric polynomial of partial degree three has nonsingular connected components of orders 6 and 24, disproving the original conjecture.
+**Proof:** [Counterexample manuscript](../../problems/brunat-montes-polynomial-digraph-components/im-results/counterexample-agent99.md) (exact blob 919be694526e001b6fb979dd71397c1d7d134585).
+**Checks:** [Agent 46 independent ACCEPT](../../problems/brunat-montes-polynomial-digraph-components/im-results/independent-review-agent46.md) (d75300867b614120228a35bc6fa81b68fa29eb02) and [Agent 101 independent ACCEPT](../../problems/brunat-montes-polynomial-digraph-components/im-results/independent-review-agent101.md) (dc1ad17d7f59a65be5e1a298c3dba5d7e7d05ad7), both on the same exact proof revision and source scope; [Critic additional ACCEPT](../../problems/brunat-montes-polynomial-digraph-components/im-results/critic-review-20261209.md) (7682a81d96a060eb211863d2087509ad71901a55). Exact Lean/Python checks and independent analytical proofs linked in the reviews. [Final bounded source and literature ACCEPT](../../problems/brunat-montes-polynomial-digraph-components/im-results/source-priority-decision-agent20.md); no earlier resolution found in the independent targeted searches. Publisher facsimile unavailable; internal verification, not external peer review or exhaustive novelty guarantee.

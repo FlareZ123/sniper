@@ -1,0 +1,14 @@
+'CroftOuterCutoff34.denominator_lower_bound' depends on axioms: [propext, Quot.sound]
+'CroftOuterCutoff34.outer_side_lower_bound' depends on axioms: [propext, Quot.sound]
+'CroftOuterCutoff34.outside_old_certificate_lower_bound' depends on axioms: [propext, Quot.sound]
+'CroftOuterCutoff34.small_outer_side_in_old_range' depends on axioms: [propext, Quot.sound]
+'CroftOuterCutoff34.cutoff_arithmetically_sharp' does not depend on any axioms
+CroftOuterCutoff34.small_outer_side_in_old_range (K h j n : Nat) (hodd : K % 2 = 1) (hh : 1 ≤ h)
+  (hratio : K * h < 3 * j) (hn : n + h = K * j) (hnsmall : n ≤ 84502) : K ≤ 501
+'CroftOuterCutoff34.denominator_lower_bound_99_40' depends on axioms: [propext, Quot.sound]
+'CroftOuterCutoff34.outer_side_lower_bound_99_40' depends on axioms: [propext, Quot.sound]
+'CroftOuterCutoff34.outside_old_certificate_lower_bound_99_40' depends on axioms: [propext, Quot.sound]
+'CroftOuterCutoff34.small_outer_side_in_old_range_99_40' depends on axioms: [propext, Quot.sound]
+'CroftOuterCutoff34.cutoff_99_40_arithmetically_sharp' does not depend on any axioms
+CroftOuterCutoff34.small_outer_side_in_old_range_99_40 (K h j n : Nat) (hodd : K % 2 = 1) (hh : 1 ≤ h)
+  (hratio : 40 * K * h < 99 * j) (hn : n + h = K * j) (hnsmall : n ≤ 102610) : K ≤ 501

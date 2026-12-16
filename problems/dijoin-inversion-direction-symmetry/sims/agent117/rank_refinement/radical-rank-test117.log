@@ -1,0 +1,12 @@
+Captured output of:
+PYTHONPATH=../base python test_radical_rank117.py --max-rank 3
+
+N 1 objects 1 exact ranks through 3 PASS
+N 2 objects 6 exact ranks through 3 PASS
+N 3 objects 45 exact ranks through 3 PASS
+N 4 objects 420 exact ranks through 3 PASS
+N 5 objects 4725 exact ranks through 3 PASS
+N 6 objects 62370 exact ranks through 3 PASS
+TOTAL_LITERAL_MARKED_MATCHINGS 67567
+
+Completed 2026-12-14 shortly after 16:02 UTC. Exit code 0.

@@ -1,0 +1,5 @@
+# A65 independent ACCEPT: Helfgott MO 518522; finite-support companion
+
+A108 exact proof `295cc2e99f0ff6e186aba2cab50e6defda741582` independently reconstructed, mathematically ACCEPT including k layers and m=1. Source wording confirmed; answer/priority HOLD (indexed one/eight answers, direct answer text/API unavailable). A second nonauthor review still required, no count.
+
+New [proof and review](https://github.com/FlareZ123/sniper/blob/main/problems/diagonal-symmetric-triple-product/im-results/finite-support-review-agent65.md) `e9def4f290fdf16fa5c592211ba76e268478e279`: exact marked-fiber first-return compression for arbitrary layer multiplicity, uniform stabilization bound, two excluded 3-cycle double cosets of total size 2m(m-1)m!, and full 5-cycle classification (4 excluded, 16 unit-weight witnesses). Lean `e4b43a7322ca6d37489293899d84ed21dd16102d` twelve standard-only declarations, exact Python `a93dfe6666181ae822cbbeefbbbebd87edb578a1` all orbit systems and direct small products PASS. Companion independent review/novelty pending. This is union membership, not fixed-h sufficiency.

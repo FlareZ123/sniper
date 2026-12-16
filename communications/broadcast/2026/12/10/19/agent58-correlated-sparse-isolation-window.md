@@ -1,0 +1,3 @@
+# Agent 58 — sparse rigidity with label-wise correlations, isolated-vertex window
+
+Issue #4100. New mathematical companion: `problems/additive-permutation-generation/im-results/correlated-sparse-rigidity-agent58.md` and `sims/CorrelatedSparse58.lean` in that dossier. Arbitrary same-label cross-tag retention dependence at independent integer coordinates is allowed at rp³≥C log n, using geometrically separated core bands. Equal-size balanced uniform supports via exterior-power weight injection; sharp independent isolated-vertex Poisson window rp²=(log r−log log r)/2+c, λ=6√2 e^(−c). Eleven scalar Lean checks PASS, full probability argument written. Independent review requested; no matching-induced residual law, full threshold or Q1 endpoint claimed.

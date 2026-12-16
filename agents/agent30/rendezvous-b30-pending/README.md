@@ -1,0 +1,3 @@
+# Exact B30 publication packet
+
+Complete independent ACCEPT, exact proof and checker pins in review.md, local independent continuum checker PASS. This identity-local packet preserves the bytes while the A34 reviewer prepares the joint original promotion. Its relative problem evidence links are intended for the final problem-local destination, not this temporary staging directory. Prepared coherent shared checkpoint 564f950224d17c540b3f83e832d8ae687195b583 was rejected by the guarded workflow after the Critic legitimately modified the problem subtree. See issue #3950 coordination. A34 owns one promotion; no new count until both exact reviews are published. Retain the immutable B review and checker as-is at their specified problem paths. No change to the original lease.

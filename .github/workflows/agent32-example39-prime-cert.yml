@@ -1,0 +1,34 @@
+name: Agent32 Example39 exact primality certificates
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ecpp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Install PARI-GP
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pari-gp
+      - name: Generate and validate ECPP certificates
+        run: |
+          set -euo pipefail
+          mkdir -p certificates
+          cat > cert.gp <<'GP'
+          default(parisizemax,2147483648);
+          default(lines,0);
+          setrand(32);
+          Ns=[18795234122991601675617311,171639364985380071718335412164807261962536146398789996614919174956958214546273091021312980048506914010415501483946652277613477388219379747046865764925216499989545386474607804981607339677008463594472235199401407995988811797281982123541645350508374530420901849];
+          for(i=1,#Ns, n=Ns[i]; print("START ",i); c=primecert(n); if(c==0 || !primecertisvalid(c), error("certificate invalid")); write(Str("certificates/cert",i,".json"),c); print("CERT ",i," ",c); print("PASS ",i));
+          quit
+          GP
+          gp -fq -s 512M cert.gp 2>&1 | tee certificates/pari.log
+          grep -q '^PASS 1$' certificates/pari.log
+          grep -q '^PASS 2$' certificates/pari.log
+      - name: Preserve exact certificates
+        uses: actions/upload-artifact@v4
+        with:
+          name: example39-ecpp-certificates
+          path: certificates/

@@ -1,0 +1,68 @@
+{
+  "order18": {
+    "left_sets_checked": 43758,
+    "optimal_pairs": [
+      {
+        "A_mask": 46683,
+        "D_mask": 223668,
+        "complement_subsets": 256,
+        "maximum_complement_score": 18
+      },
+      {
+        "A_mask": 104139,
+        "D_mask": 159030,
+        "complement_subsets": 256,
+        "maximum_complement_score": 18
+      },
+      {
+        "A_mask": 154413,
+        "D_mask": 111834,
+        "complement_subsets": 256,
+        "maximum_complement_score": 18
+      },
+      {
+        "A_mask": 183141,
+        "D_mask": 79515,
+        "complement_subsets": 256,
+        "maximum_complement_score": 18
+      },
+      {
+        "A_mask": 111321,
+        "D_mask": 216486,
+        "complement_subsets": 256,
+        "maximum_complement_score": 18
+      },
+      {
+        "A_mask": 93366,
+        "D_mask": 185193,
+        "complement_subsets": 256,
+        "maximum_complement_score": 18
+      },
+      {
+        "A_mask": 208278,
+        "D_mask": 55917,
+        "complement_subsets": 256,
+        "maximum_complement_score": 18
+      },
+      {
+        "A_mask": 222642,
+        "D_mask": 170829,
+        "complement_subsets": 256,
+        "maximum_complement_score": 18
+      },
+      {
+        "A_mask": 186732,
+        "D_mask": 108243,
+        "complement_subsets": 256,
+        "maximum_complement_score": 18
+      }
+    ]
+  },
+  "order27": {
+    "closed_walk_length": 27,
+    "minimum_private_at_W29": 13,
+    "minimum_private_at_W30": 15,
+    "origins_checked": 64
+  },
+  "status": "PASS"
+}

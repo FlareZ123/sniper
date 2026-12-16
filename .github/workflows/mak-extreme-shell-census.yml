@@ -1,0 +1,48 @@
+name: Exact narrow MAK macro-shell census
+on:
+  workflow_dispatch:
+    inputs:
+      q_min:
+        description: First integral macro-norm shell (multiple of 24)
+        required: true
+        default: "240"
+        type: string
+      q_max:
+        description: Last integral macro-norm shell (multiple of 24)
+        required: true
+        default: "240"
+        type: string
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact arithmetic dependencies
+        run: python3 -m pip install numpy sympy
+      - name: Run pinned full-class exact census
+        env:
+          Q_MIN: ${{ inputs.q_min }}
+          Q_MAX: ${{ inputs.q_max }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 --version
+          g++ --version
+          git rev-parse HEAD
+          python3 -u problems/mahonian-positive-representations/sims/mak_extreme_shell_agent7.py "$Q_MIN" "$Q_MAX" 2>&1 | tee "$RUNNER_TEMP/mak-extreme-shell.log"
+      - name: Preserve exact census output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mak-extreme-shell-${{ inputs.q_min }}-${{ inputs.q_max }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/mak-extreme-shell.log
+          if-no-files-found: warn
+          retention-days: 30

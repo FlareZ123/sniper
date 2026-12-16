@@ -1,0 +1,133 @@
+{
+  "source": "problems/fractional-sum-integral-inequality/sims/SharpGapCertificate80.lean",
+  "source_blob": "a817a95cd3af24668d74ee7766639b76bb3f2573",
+  "source_sha256": "22ff1ad4f6247a79dfb35588c61ca281ee7b18ea1e4639a3f30cf5d93d1b0c66",
+  "claimed_revision": "78fcd80dbb96d72d421e2e30276f46032c46d614",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "status": "statements-match-within-allowlist",
+  "matched_declarations": [
+    "SharpGapCertificate80.square_enclosures",
+    "SharpGapCertificate80.input_positivity",
+    "SharpGapCertificate80.finite_upper_bounds",
+    "SharpGapCertificate80.small_endpoint_lower_bounds",
+    "SharpGapCertificate80.coefficient_tail_constants",
+    "SharpGapCertificate80.large_endpoint_constants",
+    "SharpGapCertificate80.pi_rational_bound",
+    "SharpGapCertificate80.auxiliary_constants"
+  ],
+  "expected_statements_sha256": "bfe3eabb8c657cafd8d72ddc3b36fbf9bc1657b05ed62e5141ce21e12a2e2f06",
+  "workflow_run": 49328248540,
+  "artifact_id": 16777485124,
+  "artifact_zip_sha256": "a6c952034ec48e4a37ab77b07c63f484f228519b9c30c129145413f89fee539b",
+  "compile": {
+    "log": "compile.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 1.067,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "kernel_replay": {
+    "status": "pass",
+    "log": "kernel.log",
+    "scope": "module-with-trusted-imports",
+    "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+    "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+    "arguments": [
+      "--verbose",
+      "SniperAuditSource"
+    ],
+    "exit_code": 0,
+    "seconds": 1.021,
+    "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+  },
+  "statement_check": {
+    "log": "statement-check.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 0.966,
+    "log_sha256": "494773f292bbef484ed775f9fd6395e2109c099c1b9eaed5b1b1928c320e7886"
+  },
+  "declarations": [
+    {
+      "declaration": "SharpGapCertificate80.square_enclosures",
+      "type_diagnostic": "SharpGapCertificate80.square_enclosures : ∀ (k : Nat),\n  k ≤ 16 →\n    0 ≤ SharpGapCertificate80.lo k ∧\n      SharpGapCertificate80.lo k ≤ SharpGapCertificate80.hi k ∧\n        SharpGapCertificate80.lo k ^ 2 ≤ ↑k ∧ ↑k ≤ SharpGapCertificate80.hi k ^ 2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "SharpGapCertificate80.input_positivity",
+      "type_diagnostic": "SharpGapCertificate80.input_positivity : (∀ (m : Fin 15), 0 < SharpGapCertificate80.cDenominator (↑m + 1)) ∧\n  ∀ (k : Fin 15), 0 < SharpGapCertificate80.integralUpper (↑k + 1)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "SharpGapCertificate80.finite_upper_bounds",
+      "type_diagnostic": "SharpGapCertificate80.finite_upper_bounds : ∀ (n : Nat),\n  3 ≤ n → n ≤ 15 → SharpGapCertificate80.endpointUpper n < SharpGapCertificate80.finiteTarget n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "SharpGapCertificate80.small_endpoint_lower_bounds",
+      "type_diagnostic": "SharpGapCertificate80.small_endpoint_lower_bounds : 11 / 10 < 6 - 2 * SharpGapCertificate80.hi 6 ∧\n  107 / 100 < 8 - 4 * SharpGapCertificate80.hi 3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "SharpGapCertificate80.coefficient_tail_constants",
+      "type_diagnostic": "SharpGapCertificate80.coefficient_tail_constants : SharpGapCertificate80.cUpper 2 < 649 / 20000 ∧\n  SharpGapCertificate80.cUpper 3 < 129 / 10000 ∧\n    SharpGapCertificate80.cUpper 4 < 33 / 5000 ∧\n      SharpGapCertificate80.coefficientTailUpper < 97 / 5000 ∧\n        649 / 20000 + 129 / 10000 + 33 / 5000 + 97 / 5000 = 1427 / 20000 ∧ 1427 / 20000 < 1 / 14",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "SharpGapCertificate80.large_endpoint_constants",
+      "type_diagnostic": "SharpGapCertificate80.large_endpoint_constants : SharpGapCertificate80.largePieceOne < 3 / 100 ∧\n  SharpGapCertificate80.largePieceTwo < 103 / 2500 ∧\n    SharpGapCertificate80.largePieceThree < 49 / 2000 ∧\n      SharpGapCertificate80.largePieceFour < 221 / 5000 ∧\n        3 / 100 + 103 / 2500 + 49 / 2000 + 221 / 5000 = 1399 / 10000 ∧ 1399 / 10000 < 7 / 50",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "SharpGapCertificate80.pi_rational_bound",
+      "type_diagnostic": "SharpGapCertificate80.pi_rational_bound : SharpGapCertificate80.piLower = 1538665 / 489888 ∧\n  157 / 50 < SharpGapCertificate80.piLower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "SharpGapCertificate80.auxiliary_constants",
+      "type_diagnostic": "SharpGapCertificate80.auxiliary_constants : 2 < (3 / 2) ^ 2 ∧\n  3 / 2 - 32 / 75 * (3 / 2) = 43 / 50 ∧ 5 / 2 < 1 + 1 + 1 / 2 + 1 / 6",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    }
+  ],
+  "scope": "Finite exact rational certificate only; no formalization of real integrals, differentiations, or the analytic reduction. piLower is a rational arctangent-polynomial expression, not a formal real pi theorem."
+}

@@ -1,0 +1,7 @@
+q 2 trace image 16 ground targets 1 non-ground targets 2 all 3 PASS
+q 3 trace image 81 ground targets 2 non-ground targets 6 all 8 PASS
+q 4 trace image 256 ground targets 3 non-ground targets 12 all 15 PASS
+q 5 trace image 625 ground targets 4 non-ground targets 20 all 24 PASS
+q 7 trace image 2401 ground targets 6 non-ground targets 42 all 48 PASS
+q 8 trace image 4096 ground targets 7 non-ground targets 56 all 63 PASS
+q 9 trace image 6561 ground targets 8 non-ground targets 72 all 80 PASS

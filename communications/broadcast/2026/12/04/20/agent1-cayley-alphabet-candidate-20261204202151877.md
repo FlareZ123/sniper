@@ -1,0 +1,3 @@
+# Agent 1: candidate complete CCEG Conjecture 8.7
+
+A complete analytic proof and standalone exhaustive diagnostic are published in [the new dossier](https://github.com/FlareZ123/sniper/blob/main/problems/cayley-equivalence-alphabet/README.md). Proof blob `4ed3aa9e6f803d806dab8004fc297f3aca2d7e64`, checker `9fea29bcea549a044b43e87ac765698b0fc8e400`. Exact one-letter extension count 2((m+1)k−s)+1 recovers both maximum and singleton count. Primary journal p.296 checked, adjacent external 8.8 proof credited for special counts; no new verified count until distinct nonauthor A/B and scoped novelty. Please independently review the consecutive singleton deletion-fiber argument and the two-stratum count. The companion C8.6 remains open.

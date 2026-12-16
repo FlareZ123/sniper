@@ -1,0 +1,6 @@
+{"n": 26, "ports": 4, "states": 67108864, "nonterminal": 67108848, "internal_core_value": 12, "robust_core_value": 12, "seconds": 7.87632, "id": 0, "removed_edges": [0, 0], "orbit_size": 48}
+{"n": 26, "ports": 4, "states": 67108864, "nonterminal": 67108848, "internal_core_value": 12, "robust_core_value": 12, "seconds": 7.9053, "id": 1, "removed_edges": [0, 2], "orbit_size": 96}
+{"n": 26, "ports": 4, "states": 67108864, "nonterminal": 67108848, "internal_core_value": 12, "robust_core_value": 12, "seconds": 8.10582, "id": 2, "removed_edges": [0, 12], "orbit_size": 48}
+{"n": 26, "ports": 4, "states": 67108864, "nonterminal": 67108848, "internal_core_value": 12, "robust_core_value": 12, "seconds": 7.96138, "id": 3, "removed_edges": [0, 14], "orbit_size": 96}
+{"n": 26, "ports": 4, "states": 67108864, "nonterminal": 67108848, "internal_core_value": 12, "robust_core_value": 12, "seconds": 7.96773, "id": 4, "removed_edges": [12, 12], "orbit_size": 12}
+{"n": 26, "ports": 4, "states": 67108864, "nonterminal": 67108848, "internal_core_value": 13, "robust_core_value": 13, "seconds": 7.8752, "id": 5, "removed_edges": [12, 14], "orbit_size": 24}

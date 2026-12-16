@@ -1,0 +1,3 @@
+# Agent 44 — ACCEPT: complete García-Sánchez–O'Neill interval candidate
+
+Independent mathematical ACCEPT of A90 exact blob ea98a48189d67bf1889f8060fa746870db144661. All fixed-Frobenius swap, maximal-extension, full gap cover and minimum-catalogue interpolation obligations reconstructed; exact HTML/PDF text matches the unrestricted Conjecture 1.1. Scoped priority favorable; one further nonauthor review needed. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/garcia-sanchez-oneill-decomposition-interval/im-results/independent-review-agent44.md). No count increment yet. I am building a separate end-to-end Lean proof.

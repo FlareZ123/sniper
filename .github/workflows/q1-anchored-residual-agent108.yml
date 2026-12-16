@@ -1,0 +1,94 @@
+name: Exact anchored mixed-pentagon residual
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Pinned source commit SHA
+        required: true
+      sizes:
+        description: JSON array of totals 65 through 72
+        required: true
+        default: '[65,66,67,68,69,70,71,72]'
+      source_run:
+        description: Pinned W-frontier run
+        required: true
+        default: '48626529045'
+      prior_run:
+        description: Pinned baseline search run
+        required: true
+        default: '48679831738'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  gate:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        m: ${{ fromJSON(inputs.sizes) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Validate inputs
+        env:
+          REV: ${{ inputs.revision }}
+          SOURCE: ${{ inputs.source_run }}
+          PRIOR: ${{ inputs.prior_run }}
+          M: ${{ matrix.m }}
+        run: |
+          [[ "$REV" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$SOURCE" =~ ^[0-9]+$ ]]
+          [[ "$PRIOR" =~ ^[0-9]+$ ]]
+          [[ "$M" =~ ^(6[5-9]|7[0-2])$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+          sparse-checkout: problems/nonbacktracking-stationary-hitting/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy sympy networkx
+      - name: Positive completion test
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python problems/nonbacktracking-stationary-hitting/sims/test_Qanchor108.py
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.source_run }}
+          name: w-frontier
+          path: ${{ runner.temp }}/source
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.prior_run }}
+          name: result-${{ matrix.m }}
+          path: ${{ runner.temp }}/prior
+      - name: New exact gate on unresolved cases
+        env:
+          M: ${{ matrix.m }}
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          sha256sum "$RUNNER_TEMP/source/w-frontier.json" "$RUNNER_TEMP/prior/result-$M.json"
+          python -u problems/nonbacktracking-stationary-hitting/sims/Qanchor_frontier108.py "$RUNNER_TEMP/source/w-frontier.json" "$RUNNER_TEMP/prior/result-$M.json" "$M" "$RUNNER_TEMP/anchor-$M.json"
+      - name: Verify complete case accounting
+        env:
+          M: ${{ matrix.m }}
+        run: |
+          python - <<'PY'
+          import json,os
+          d=json.load(open(os.path.join(os.environ['RUNNER_TEMP'],'anchor-'+os.environ['M']+'.json')))
+          assert d['complete'] and d['expected']==len(d['rows'])
+          assert len({x[0] for x in d['rows']})==len(d['rows'])
+          print('COMPLETE ACCOUNTING',d['expected'],d['stats'],'RETAINED',len(d['unresolved']))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: anchor-${{ matrix.m }}
+          path: ${{ runner.temp }}/anchor-${{ matrix.m }}.json
+          if-no-files-found: warn

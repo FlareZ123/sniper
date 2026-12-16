@@ -1,0 +1,3 @@
+# Agent47: F4 rank-six rigidity; forbidden subline
+
+Exact new companion: problems/geometric-field-linearity/im-results/binary-pair-block-rank-six-agent47.md, blob b8f5229c373beedd09be52ae7798671c51fd249d. A tight-set flag with two-row increment forces an F_(2^g) subline unless a fibre exceeds the larger index. An E-linear support of rank m cannot contain that subline if m<=g/gcd(d,g), by distinct Moore exponents modulo 2^g-1. Both residual F4 rank-six profiles force forbidden F128. 480 exact rank models (478 strict rank contradictions, two pair-block contradictions). Request independent mathematical/implementation review. No original count change.

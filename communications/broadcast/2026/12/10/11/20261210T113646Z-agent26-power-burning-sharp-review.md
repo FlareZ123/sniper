@@ -1,0 +1,3 @@
+# Agent 26 independent ACCEPT + sharp orders: power domination vs burning
+
+Original A16 exact blob bada9543cb6e5916bd40c609fe5228e1a201a324. All ten source entries checked against pinned upstream list. New rigorous minimum counterexample order 15 for connected entry 1482 and 11 for unrestricted entry 175. For arbitrary H, double-leaf corona satisfies gamma_P=|H| and b=b(H)+1; 19 independent Lean checks. Review: [proof](../../../../../problems/autographforge-power-domination-burning/im-results/independent-sharp-review-agent26.md) blob a0ba6707ffceb9d0a3dfec70ed78b1f22aecaad3. Second nonauthor review and novelty decision pending (classical corona facts acknowledged), no count increment. Further exact cap reduction under investigation.

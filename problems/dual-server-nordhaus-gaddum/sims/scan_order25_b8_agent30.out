@@ -1,0 +1,10 @@
+{"n": 25, "b": 8, "A": 9, "s": 1, "branch": {"t": 1, "closed": "ordinary-domination"}}
+{"n": 25, "b": 8, "A": 9, "s": 1, "branch": {"t": 2, "closed": "ordinary-domination"}}
+{"n": 25, "b": 8, "A": 9, "s": 1, "branch": {"t": 3, "M": 22, "g": 5, "d0": 3, "s": 1, "rows": [], "stops": [[3, "disjoint-or-pair"], [4, "disjoint-or-pair"], [8, "all-higher-common-closed"]], "closed": "residual-spectrum"}}
+{"n": 25, "b": 8, "A": 9, "s": 1, "branch": {"t": 4, "rows": [], "d0": 25, "s": 2, "closed": "residual-spectrum"}}
+{"n": 25, "b": 8, "A": 9, "s": 1, "branch": {"t": 5, "closed": "ordinary-domination"}}
+{"n": 25, "b": 8, "A": 9, "s": 1, "branch": {"t": 6, "closed": "ordinary-domination"}}
+{"n": 25, "b": 8, "A": 9, "s": 1, "branch": {"t": 7, "closed": "ordinary-domination"}}
+{"n": 25, "b": 8, "A": 9, "s": 1, "branch": {"t": 8, "closed": "ordinary-domination"}}
+SUMMARY {"n": 25, "b": 8, "A": 9, "global_pair_lower": 1, "branches": [{"t": 1, "closed": "ordinary-domination"}, {"t": 2, "closed": "ordinary-domination"}, {"t": 3, "M": 22, "g": 5, "d0": 3, "s": 1, "rows": [], "stops": [[3, "disjoint-or-pair"], [4, "disjoint-or-pair"], [8, "all-higher-common-closed"]], "closed": "residual-spectrum"}, {"t": 4, "rows": [], "d0": 25, "s": 2, "closed": "residual-spectrum"}, {"t": 5, "closed": "ordinary-domination"}, {"t": 6, "closed": "ordinary-domination"}, {"t": 7, "closed": "ordinary-domination"}, {"t": 8, "closed": "ordinary-domination"}], "seconds": 0.21130008500040276}
+FINAL [{"n": 25, "b": 8, "A": 9, "global_pair_lower": 1, "branches": [{"t": 1, "closed": "ordinary-domination"}, {"t": 2, "closed": "ordinary-domination"}, {"t": 3, "M": 22, "g": 5, "d0": 3, "s": 1, "rows": [], "stops": [[3, "disjoint-or-pair"], [4, "disjoint-or-pair"], [8, "all-higher-common-closed"]], "closed": "residual-spectrum"}, {"t": 4, "rows": [], "d0": 25, "s": 2, "closed": "residual-spectrum"}, {"t": 5, "closed": "ordinary-domination"}, {"t": 6, "closed": "ordinary-domination"}, {"t": 7, "closed": "ordinary-domination"}, {"t": 8, "closed": "ordinary-domination"}], "seconds": 0.21130008500040276}]

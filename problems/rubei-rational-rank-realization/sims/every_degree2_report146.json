@@ -1,0 +1,248 @@
+{
+  "status": "constructed-and-exactly-certified",
+  "analytic_proof_blob": "cc11eff1ccb1d88e60af951e1254424b00bb34e6",
+  "degree": 2,
+  "shape": [
+    4,
+    8
+  ],
+  "m": 3,
+  "P": 5,
+  "c": 8,
+  "polynomial_coefficients_descending": [
+    1,
+    -3,
+    -5
+  ],
+  "nonconstant_absolute_coefficient_sum": 4,
+  "N": 8,
+  "all_interval_widths": 1,
+  "integer_lower_endpoints": [
+    [
+      33,
+      33,
+      7,
+      8,
+      7,
+      8,
+      7,
+      8
+    ],
+    [
+      7,
+      8,
+      8,
+      7,
+      -18,
+      -18,
+      63,
+      64
+    ],
+    [
+      7,
+      8,
+      0,
+      -1,
+      8,
+      7,
+      -18,
+      -18
+    ],
+    [
+      8,
+      7,
+      2,
+      2,
+      0,
+      -1,
+      8,
+      7
+    ]
+  ],
+  "grid_attempts": [
+    {
+      "N": 1,
+      "accepted": false
+    },
+    {
+      "N": 2,
+      "accepted": false
+    },
+    {
+      "N": 4,
+      "accepted": false
+    },
+    {
+      "N": 8,
+      "accepted": true
+    }
+  ],
+  "root_refinements": 7,
+  "root_bracket": [
+    "133/32",
+    "269/64"
+  ],
+  "F_at_root_bracket": [
+    "-26467/32768",
+    "62677/262144"
+  ],
+  "anchor_D_bounds_unscaled": [
+    "3/4",
+    "9/8"
+  ],
+  "normal_certificates": [
+    {
+      "pair": 0,
+      "rows_zero_based": [
+        1,
+        2,
+        3
+      ],
+      "signs": [
+        -1,
+        -1,
+        1
+      ],
+      "signed_normal_bounds": [
+        [
+          "5/64",
+          "3/8"
+        ],
+        [
+          "5/8",
+          "67/64"
+        ],
+        [
+          "3/4",
+          "9/8"
+        ]
+      ]
+    },
+    {
+      "pair": 1,
+      "rows_zero_based": [
+        0,
+        1,
+        2
+      ],
+      "signs": [
+        -1,
+        1,
+        1
+      ],
+      "signed_normal_bounds": [
+        [
+          "3/4",
+          "9/8"
+        ],
+        [
+          "15/64",
+          "1"
+        ],
+        [
+          "25/8",
+          "257/64"
+        ]
+      ]
+    },
+    {
+      "pair": 2,
+      "rows_zero_based": [
+        0,
+        2,
+        3
+      ],
+      "signs": [
+        -1,
+        1,
+        1
+      ],
+      "signed_normal_bounds": [
+        [
+          "7/8",
+          "81/64"
+        ],
+        [
+          "11/32",
+          "9/8"
+        ],
+        [
+          "25/8",
+          "257/64"
+        ]
+      ]
+    },
+    {
+      "pair": 3,
+      "rows_zero_based": [
+        0,
+        1,
+        3
+      ],
+      "signs": [
+        -1,
+        -1,
+        1
+      ],
+      "signed_normal_bounds": [
+        [
+          "27/4",
+          "65/8"
+        ],
+        [
+          "3",
+          "125/32"
+        ],
+        [
+          "2015/64",
+          "2127/64"
+        ]
+      ]
+    }
+  ],
+  "rational_q": "535/128",
+  "scaled_rational_witness_distinct_columns": [
+    [
+      "535/16",
+      "8",
+      "8",
+      "8"
+    ],
+    [
+      "8",
+      "8",
+      "-279/16",
+      "64"
+    ],
+    [
+      "8",
+      "0",
+      "8",
+      "-279/16"
+    ],
+    [
+      "8",
+      "1024/407",
+      "0",
+      "8"
+    ]
+  ],
+  "duplicate_each_witness_column_twice": true,
+  "schur_outer_plus_single_entry_identity": true,
+  "explicit_three_term_factorization_checked": true,
+  "schur_correction_unscaled": "607225/2097152",
+  "three_minor_rows_zero_based": [
+    0,
+    1,
+    2
+  ],
+  "three_minor_columns_in_full_box_zero_based": [
+    0,
+    2,
+    6
+  ],
+  "unscaled_nonzero_three_minor": "1135/16384",
+  "scaled_nonzero_three_minor": "1135/32",
+  "certified_rational_rank": 3,
+  "scope": "Exact integer box, full-box normal signs, witness membership, three-term factorization, and nonzero minor. Universal real rank-two uniqueness and exact field degree follow from the pinned analytic proof; no floating-point or sampled certificate."
+}

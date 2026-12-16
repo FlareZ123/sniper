@@ -1,0 +1,15 @@
+q 2 spaces 1395
+t 1 norm 1 holes 0 covering_spaces 465
+t zero holes 1
+chart2/3 no holes; chart4 one; total 2 PASS
+q 3 spaces 33880
+t 1 norm 1 holes 0 covering_spaces 9561
+t 3 norm 2 holes 1 covering_spaces 11738
+t zero holes 365
+chart2/3 no holes; chart4 one; total 730 PASS
+q 4 spaces 376805
+t 1 norm 1 holes 0 covering_spaces 62793
+t 2 norm 70 holes 1 covering_spaces 62932
+t 3 norm 71 holes 1 covering_spaces 67957
+t zero holes 2731
+chart2/3 no holes; chart4 one; total 5462 PASS

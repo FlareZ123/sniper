@@ -1,0 +1,10 @@
+{
+  "SignedCarry61.local_carry_identity": "∀ (A c q r t u v M : Int), c = A*q+r → A*u = (A-1)*t+v → c*u*M = r*u*M+(A-1)*q*t*M+q*v*M",
+  "SignedCarry61.euclidean_coefficients": "∀ (c A : Int), 0 < A → c = A*(c/A)+c%A ∧ 0 ≤ c%A ∧ c%A ≤ A-1",
+  "SignedCarry61.shifted_euclidean_carry": "∀ (A c t s M : Int), 0 < A → 0 ≤ c%A ∧ c%A ≤ A-1 ∧ c*(t+s)*M = (c%A)*(t+s)*M+(A-1)*(c/A)*t*M+(c/A)*(t+A*s)*M",
+  "SignedCarry61.weighted_row_capacity": "∀ (A D : Nat) (es : List (Nat × Nat)), (∀ e ∈ es, e.1 < A) → SignedCarry61.weightSum es ≤ D → SignedCarry61.weightedSum es ≤ (A-1)*D",
+  "SignedCarry61.radix_numerator_bound": "∀ (A : Nat) (rs : List Nat), (∀ r ∈ rs, r < A) → SignedCarry61.radixNumerator A rs < A^rs.length",
+  "SignedCarry61.integer_top_rounding": "∀ (D h N : Int), 0 < D → N < D → 0 ≤ D*h+N → 0 ≤ h",
+  "SignedCarry61.integer_reserve_rounding": "∀ (D h N B : Int), 0 < D → N ≤ D*B → D*B ≤ D*h+N → 0 ≤ h",
+  "SignedCarry61.top_endpoint_from_digits": "∀ (A : Nat) (rs : List Nat) (h : Int), 0 < A → (∀ r ∈ rs, r < A) → 0 ≤ ((A^rs.length : Nat) : Int)*h+(SignedCarry61.radixNumerator A rs : Int) → 0 ≤ h"
+}

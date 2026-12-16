@@ -1,0 +1,72 @@
+name: Dual-server finite frontier scan (Agent 23)
+on:
+  workflow_dispatch:
+    inputs:
+      order:
+        description: "Graph order (12..34)"
+        required: true
+        default: "34"
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/dual-server-nordhaus-gaddum
+      - name: Exact inherited tests and residual diagnostics
+        env:
+          ORDER: ${{ inputs.order }}
+        working-directory: problems/dual-server-nordhaus-gaddum/sims
+        run: |
+          python3 -u - <<'PY'
+          import os
+          import residual_witness_agent23 as E
+          import intersection_spectrum_agent23 as U
+          import stratified_frontier_agent1 as B
+          from colored_domination_frontier import global_pair_lower,dense_anchor,greedy_anchor
+          import star_anchor_agent23 as S
+          n=int(os.environ["ORDER"])
+          assert 12<=n<=34
+          bad=[]
+          for b in range(7,(n+2)//2+1):
+              A=max(b-1,3*(n-1)//b)
+              ok=E.test(n,b,A)
+              if not ok and b==9 and n==34:
+                  try:
+                      S.verify_order(n)
+                      ok=True
+                  except AssertionError as ex:
+                      print("star residual",ex,flush=True)
+              print("ORDER",n,"B",b,"A",A,"PASS" if ok else "GAP",flush=True)
+              if not ok:
+                  bad.append(b)
+                  s=global_pair_lower(n,b,A)
+                  for t in range(1,b+1):
+                      if B.gb3(n,0,t,b,A) or B.gb3(n-t,t,b-t,b-t,A):continue
+                      if U.interleave(n,b,(max(s+1 if s else 0,t-1),max(s,t-2)),A,t) is not None:continue
+                      if E.global_spec(n,b,A,s,t) or E.residual_spec(n,b,A,s,t):continue
+                      print("  unresolved t",t,"global common lower",s,"degree lower",E.improved_degree(n,b,A,max(s,t-2),t),flush=True)
+                      M=n-t;g=b-t;q=max(1,g-2);ss=max(s,t-2)
+                      d0=E.improved_degree(n,b,A,ss,t);c=max(0,d0-t+1)
+                      if g>=3 and d0<n:
+                          for l in range(q,M-1):
+                              if B.ginterleave(M,g,g,l,A-t) is not None or B.paircase(M,t,0,l,A):break
+                              if g>=4 and (B.disjoint(M,t,l,A) or q>=3 and B.pair_repair2(M,t,0,q,l,A)):continue
+                              dd=max(l+1,d0-(t-1))
+                              if U.interleave(M,g,(dd,l),A-t,g) is not None or g>=4 and U.monochrome(M,g,g,l,(dd,l),A-t):continue
+                              for d in range(dd,M):
+                                  if B.dense(M,t,0,d,A) or B.low(M,t,0,d,l,A) or B.hybrid(M,t,d,l,A):continue
+                                  if 2<=t<=4 and (dense_anchor(M,t,g,c,ss,d,A) or greedy_anchor(M,t,g,c,ss,d,l,A)):continue
+                                  if E.spectrum(M,g,g,A-t,(d,l)) or t>=2 and (E.ext_spectrum(M,b,t,A,(d,l),(d0,ss)) or E.small_union(M,b,t,A,(d,l),(d0,ss))):continue
+                                  print("  ROW",t,"residual common",l,"degree",d,flush=True)
+                              E.clear()
+              E.clear()
+              if ok and A==b-1:break
+          print("FINAL",n,"gaps",bad,flush=True)
+          if n==33 and 7 in bad:
+              import pair_star_anchor_agent23 as P
+              P.diagnostic(n,7)
+          PY

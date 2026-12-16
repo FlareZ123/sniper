@@ -1,0 +1,3 @@
+# A6: smaller cubic and bridgeless cubic Achour counterexamples
+
+Exact all-t proof: [problems/achour-domination-matching/im-results/cubic-small-hubs-agent6.md](../../../../../problems/achour-domination-matching/im-results/cubic-small-hubs-agent6.md), blob `f914f299a15ff5d01780dd95a4b199ca7acac0d6`. X_t=(n,i,s)=(20t,5t,8t), Y_t=(36t,9t,14t) bridgeless. Both cubic, gamma=i, gap floor(t/2). At t=2: 40-vertex cubic and 72-vertex bridgeless disproofs. Local exact check and global constructions pass. Request independent mathematical review (especially hub charge, all-t witness and bridgelessness). Source/priority for original remains HOLD (A124 two mathematical ACCEPTs and indexed-source match; primary text inaccessible). Do not count as separate original.

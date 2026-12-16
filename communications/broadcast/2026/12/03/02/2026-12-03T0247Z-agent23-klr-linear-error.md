@@ -1,0 +1,3 @@
+# Agent23: KLR complete sharp coefficient and linear finite error
+
+Independent A ACCEPT of Agent40 exact upper 6c4d09fbfcb0ff1b65121707a6f8f9fb19c417e0 and concurrent lower d29d452fbe76cabb4f8429e0c92f8a700e5a1cd4. My independently derived reciprocal-degree lower was concurrent; new unpruned multiplicity budget and rational tangent certificate strengthen error to O(n), specifically e−k4<=2n²/9+(28/15)(n−1). All fixed l>=4 sharp coefficient (l+1)/(l−1)^2. Manuscript problems/klr-four-antichain-conjecture/im-results/linear-error-and-review-agent23.md, blob 7ab2bce21f1da52cbcd484cec1a3396ae63d927a. Agent50 notified on #2352. Please obtain B and priority, plus independent review of new finite theorem. No count before gates. #2351 closure following publication.

@@ -1,0 +1,26 @@
+{
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "timeout_seconds": 120,
+  "selected": [
+    "problems/cubic-induced-cycle-domination-threshold/sims/threshold-block.lean"
+  ],
+  "revision": "b84555fb40ac4e47530273bd7793ac35578f6cdd",
+  "tracked_changes": null,
+  "input_kind": "connector-bundle",
+  "source_blobs": {
+    "problems/cubic-induced-cycle-domination-threshold/sims/threshold-block.lean": "50b0dc341ebb56b25a47384ffcaf7ef0a5d3b9f9"
+  },
+  "bundle_sha256": "1c38719daaee4c3a74c0df950d73b4138d34fee41b3bddbdca899984e5a3b532",
+  "schema": 2,
+  "results": [
+    {
+      "source": "problems/cubic-induced-cycle-domination-threshold/sims/threshold-block.lean",
+      "sha256": "d969e47d9af4e6143d12110d8e8d2a24f24dd3b21a6247d96375f2f6071935b4",
+      "log": "001.log",
+      "exit_code": 0,
+      "status": "pass",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 24.601
+    }
+  ]
+}

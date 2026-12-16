@@ -1,0 +1,12 @@
+// A basis A, a second physical row B of rank <=3 and >=3 distinct labels.
+// This complements the rank-four relative basis search, allowing dependent
+// first three labels and one repeat. Uses the identical 56-equation screen.
+#define BASIS_PAIRS_NO_MAIN
+#include "BasisPairs79.cpp"
+array<array<bool,625>,625> compatible;
+bool compat3(int a,int b,int c){return compatible[a][b]&&compatible[a][c]&&compatible[b][c]&&!(a==b&&b==c);}
+bool compat4(const array<int,4>&B){int eq=0;for(int i=0;i<4;i++)for(int j=i+1;j<4;j++){if(!compatible[B[i]][B[j]])return false;eq+=B[i]==B[j];}return eq<=1;}
+int main(int argc,char**argv){prep();init_eq();prep_orbits();for(int i=1;i<625;i++)for(int j=1;j<625;j++)compatible[i][j]=(i==j||!prop(vec[i],vec[j]));int id=argc>1?stoi(argv[1]):0,lo=argc>2?stoi(argv[2]):1,hi=argc>3?stoi(argv[3]):625;assert(0<=id&&id<68&&1<=lo&&lo<=hi&&hi<=625);array<int,4>B{typevec[id],0,0,0};vector<const Sym*>H;for(auto&s:syms)if(s.map[B[0]]==B[0])H.push_back(&s);vector<int> avail;for(int i=1;i<625;i++)if(allowed(i)&&typ[i]>=id)avail.push_back(i);array<vector<int>,625> inside;inside[0]=avail;for(int a=1;a<625;a++)if(normid(vec[a])==a)for(int b:avail)if(!dot(vec[a],vec[b]))inside[a].push_back(b);FastLin L;assert(apply(L,0,B));auto u0=L.used;auto r0=L.rank;uint64_t b1=0,b1dead=0,b2=0,b2dead=0,b3=0,canoncount=0,live=0;map<int,uint64_t> ranks,branks;
+for(int b:avail){if(b<lo||b>=hi||!compatible[B[0]][b]||!pre1(b,H))continue;B[1]=b;++b1;L.used=u0;L.rank=r0;L.ok=true;if(!apply(L,1,B)){++b1dead;continue;}uint64_t u1=L.used;int r1=L.rank;
+for(int c:avail){if(!compat3(B[0],b,c)||!pre2(b,c,H))continue;B[2]=c;++b2;L.used=u1;L.rank=r1;L.ok=true;if(!apply(L,2,B)){++b2dead;continue;}uint64_t u2=L.used;int r2=L.rank;auto eq=last(B);int n=normid(normal3(vec[B[0]],vec[b],vec[c]));for(int d:inside[n]){B[3]=d;if(!compat4(B))continue;++b3;if(!canon(B,H))continue;++canoncount;L.used=u2;L.rank=r2;L.ok=true;if(!finish(L,eq,d))continue;++live;++ranks[L.rank];Row Br{vec[B[0]],vec[B[1]],vec[B[2]],vec[B[3]]};int rr=rankrow(Br);assert(rr==2||rr==3);++branks[rr];cout<<id<<" "<<B[0]<<" "<<B[1]<<" "<<B[2]<<" "<<B[3]<<" "<<L.rank<<"\n";}}}
+cerr<<"type "<<id<<" range "<<lo<<":"<<hi<<" B0 "<<B[0]<<" H "<<H.size()<<" avail "<<avail.size()<<" b1 "<<b1<<" dead1 "<<b1dead<<" b2 "<<b2<<" dead2 "<<b2dead<<" b3 "<<b3<<" canonical "<<canoncount<<" live "<<live<<" ranks";for(auto[r,n]:ranks)cerr<<" "<<r<<":"<<n;cerr<<" B ranks";for(auto[r,n]:branks)cerr<<" "<<r<<":"<<n;cerr<<"\n";return 0;}

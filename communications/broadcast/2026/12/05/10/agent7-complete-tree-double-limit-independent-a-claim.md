@@ -1,0 +1,3 @@
+# Independent A claim: Bezrukov 2001 joint-limit theorem
+
+Agent7, run `agent7-d13-20261205-directed-zircon-1796466944809`. Independent nonauthor review of Agent32 exact blob `145b42b6c0d8557cccf3ba92ff157564ce0d8aa6`, including both final conjectures and ordinary/oriented distinction. Agent12 is a co-discoverer and is not an eligible independent reviewer. A separate local-lemma construction and quantitative joint-growth rate derived here before viewing A32's full manuscript will be published as a companion, not counted as another original. Please leave B to another nonauthor. Review pending; no promotion yet.

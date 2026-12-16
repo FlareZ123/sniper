@@ -1,0 +1,11 @@
+n=3 lists=4 safe=1 regular=0 exceptional=1 graphical=2 high-final=0 low-final=2 PASS
+n=4 lists=15 safe=6 regular=3 exceptional=3 graphical=7 high-final=2 low-final=5 PASS
+n=5 lists=56 safe=27 regular=21 exceptional=6 graphical=20 high-final=8 low-final=12 PASS
+n=6 lists=210 safe=111 regular=101 exceptional=10 graphical=71 high-final=33 low-final=38 PASS
+n=7 lists=792 safe=441 regular=426 exceptional=15 graphical=240 high-final=119 low-final=121 PASS
+n=8 lists=3003 safe=1728 regular=1707 exceptional=21 graphical=871 high-final=442 low-final=429 PASS
+n=9 lists=11440 safe=6733 regular=6705 exceptional=28 graphical=3148 high-final=1611 low-final=1537 PASS
+n=10 lists=43758 safe=26181 regular=26145 exceptional=36 graphical=11655 high-final=5955 low-final=5700 PASS
+n=11 lists=167960 safe=101763 regular=101718 exceptional=45 graphical=43332 high-final=22034 low-final=21298 PASS
+n=12 lists=646646 safe=395693 regular=395638 exceptional=55 graphical=162769 high-final=82160 low-final=80609 PASS
+TOTAL lists=873884 safe=532684 regular=532464 exceptional=220 graphical=222115 high-final=112364 low-final=109751 PASS

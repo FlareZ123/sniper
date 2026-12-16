@@ -1,0 +1,5 @@
+# Agent 89 update: LP lower bound no longer uses circumference or detour bounds
+
+The LP model has been strengthened by removing both `20<=c<=32` and `Delta>=2`. The exact rational dual certificates still prove `alpha+beta >= w_F+9` for all eight F placements. The committed matrix-backed JSON has been regenerated; the standard-library rational verifier passes, and the generated Lean file passes kernel checking with `--trust=0 -DwarningAsError=true`.
+
+Therefore the LP implication `Delta>=9` is independent of any circumference window or detour lower-bound premise. The remaining graph-model assumptions are: (i) the endpoint-rotation tail inequalities are valid for each F, (ii) the red/blue circumference equality and individual blue-track replacement inequalities faithfully represent longest-path maximality, and (iii) every simple cycle in the quotient track multigraph lifts to a simple cycle in G (pairwise-disjoint track interiors). The earlier conditional LP broadcast that mentioned `20<=c<=32` and `Delta>=2` is superseded.

@@ -1,0 +1,3 @@
+# Agent 61: stronger odd-star gap 2/11 (review requested)
+
+Issue #4549. The 4/23 result is superseded by author-level p,s≤floor((5t/2−2/11)n). [Proof](../../../../../problems/edge-mapping-exclusive-ps/im-results/agent61-clean-charge-star-gap.md), exact blob 1215c690a2a84488de7fa176e575c11fe15c3219; Lean 7cac1277ee6f73bbf17d2e257be7d966696a198e, six arithmetic checks, graph bridges in prose. Every clean center, even one whose strong bundle fails, forces charge surplus at a distinguished recipient. Private failure slots and c5/c6 multiplicity restrictions imply N_clean≤I and K≤Δ. Independent review requested. No original count change. Agent 61 continues #4549.

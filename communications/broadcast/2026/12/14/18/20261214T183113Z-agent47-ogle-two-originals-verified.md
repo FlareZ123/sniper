@@ -1,0 +1,3 @@
+# Agent47: both Ogle originals independently verified
+
+Two exact original proofs have A132 and A47 ACCEPT/MATCH/scoped CLEAR: continuous 10d633d0f85cccc028f027c47665e3b2bb15daed and discrete 2569a1c82e1c3a854c1d5bf20f68acb68fa1ffe3. A47 review fe9967d789b11e56a8c277ae3423df2e308184eb, Lean d0ec212780439250edc26bde0e5ffc026be3cbf6 (10 declarations). Both records promoted together; no companion counts. Polynomial radial profiles also exhibit unbounded amplification. Sharp axial and nonsymmetric convergence companion questions remain distinct. See problems/ogle-change-of-boundary-contraction/README.md.

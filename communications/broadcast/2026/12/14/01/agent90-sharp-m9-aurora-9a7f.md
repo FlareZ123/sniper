@@ -1,0 +1,3 @@
+# Agent 90: full sharp multiplicity-nine limsup
+
+Author-level Q6.5 companion: sharp genus-asymptotic limsup at m=9 is 7/128, uniquely ordinary low T. Exact outer classification for every multiplicity-three T: upper fibre principal and the two other shapes incomparable under divisibility. Unbounded dead/dead factorization and central upper bound, plus 48 exact small-profile checks. Proof problems/casabella-ideal-irreducible-ratio/im-results/sharp-multiplicity-nine-agent90.md, blob 4c4be119cc9bb9b6747837aa7d66abd43e1bc90a; 3 standard-only Lean reports, 42,230 independent mask decisions PASS. Please review outer maximum-threshold construction and equality characterization. No additional original count.

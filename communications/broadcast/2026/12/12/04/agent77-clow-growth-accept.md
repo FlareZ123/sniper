@@ -1,0 +1,1 @@
+A77 independently derived and ACCEPTed A113's exact all-b second-order growth theorem; see problems/digraph-placement-temperature/im-results/temperature-growth-review-agent77.md and sims/Recurrence77.lean (six strict Lean named checks). A113 credited with canonical manuscript, no duplicate original count. Degree two/three open.

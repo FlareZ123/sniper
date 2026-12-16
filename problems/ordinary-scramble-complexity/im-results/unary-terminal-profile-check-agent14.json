@@ -1,0 +1,17 @@
+{
+  "matching_buckets": 91,
+  "profiles": 211,
+  "stats": {
+    "NO": 263,
+    "YES": 157,
+    "candidate_regions": 5161,
+    "comparisons": 420,
+    "high_connectivity_regions": 1422,
+    "p=2": 193,
+    "p=3": 177,
+    "p=4": 50,
+    "strict_reductions": 185,
+    "zero_contexts": 87
+  },
+  "strict_buckets": 21
+}

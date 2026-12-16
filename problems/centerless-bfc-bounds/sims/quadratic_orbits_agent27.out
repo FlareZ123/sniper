@@ -1,0 +1,28 @@
+q=4 a=1 GL_order=3 classes=3 orbits=[1, 1]
+q=2 a=1 GL_order=1 classes=1 orbits=[1, 1]
+a=1: semilinear orbit counts by rank [1, 1]
+  b=1: total=2, metabelian=2, nonmetabelian=0
+  b=2: total=2, metabelian=2, nonmetabelian=0
+  b=3: total=2, metabelian=2, nonmetabelian=0
+  b=4: total=2, metabelian=2, nonmetabelian=0
+q=4 a=2 GL_order=180 classes=15 orbits=[1, 3, 3, 1]
+q=2 a=2 GL_order=6 classes=3 orbits=[1, 3, 3, 1]
+a=2: semilinear orbit counts by rank [1, 3, 3, 1]
+  b=1: total=4, metabelian=2, nonmetabelian=2
+  b=2: total=7, metabelian=3, nonmetabelian=4
+  b=3: total=8, metabelian=3, nonmetabelian=5
+  b=4: total=8, metabelian=3, nonmetabelian=5
+q=4 a=3 GL_order=181440 classes=60 orbits=[1, 4, 15, 34, 15, 4, 1]
+q=2 a=3 GL_order=168 classes=6 orbits=[1, 4, 15, 28, 15, 4, 1]
+a=3: semilinear orbit counts by rank [1, 4, 15, 31, 15, 4, 1]
+  b=1: total=5, metabelian=2, nonmetabelian=3
+  b=2: total=20, metabelian=3, nonmetabelian=17
+  b=3: total=51, metabelian=4, nonmetabelian=47
+  b=4: total=66, metabelian=4, nonmetabelian=62
+q=4 a=4 GL_order=2961100800 classes=252 orbits=[1, 6, 68, 7514, 421166, 1670995, 421166, 7514, 68, 6, 1]
+q=2 a=4 GL_order=20160 classes=14 orbits=[1, 6, 54, 604, 3566, 6709, 3566, 604, 54, 6, 1]
+a=4: semilinear orbit counts by rank [1, 6, 61, 4059, 212366, 838852, 212366, 4059, 61, 6, 1]
+  b=1: total=7, metabelian=2, nonmetabelian=5
+  b=2: total=68, metabelian=3, nonmetabelian=65
+  b=3: total=4127, metabelian=4, nonmetabelian=4123
+  b=4: total=216493, metabelian=5, nonmetabelian=216488

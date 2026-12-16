@@ -1,0 +1,37 @@
+{
+  "all_pass": true,
+  "prime": 97,
+  "profile": {
+    "X": 8,
+    "f": 5,
+    "b": 3,
+    "p": 205,
+    "Y": 544,
+    "g": 133,
+    "v0": 410,
+    "d": 207,
+    "e": 414
+  },
+  "opposite_diagonal": "2372911/564921216",
+  "opposite_edge": "1017431/564921216",
+  "schur_eigenvalue": "1945333836/9239965",
+  "valuations": {
+    "Go": -1,
+    "c": 0,
+    "ci": 0,
+    "Do": 1,
+    "W": 0,
+    "schur_eigenvalue": 1
+  },
+  "triple_count": 56,
+  "zero_product_axis_triples": 40,
+  "degree_bipartite_contradiction": [
+    820,
+    544
+  ],
+  "degree_two_components_contradiction": [
+    822,
+    544
+  ],
+  "source_sha256": "701e047a6d77f85bcba57c4f014e2d588a9976008994e81d19459f1b375b83dd"
+}

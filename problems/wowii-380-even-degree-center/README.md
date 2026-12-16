@@ -1,0 +1,5 @@
+# WOWII #380 — total domination, even degrees and center eccentricity
+
+**Original externally resolved:** Ari Gilchrist's project, November 27, 2026 ([assessment](https://aiproofwatch.com/updates/a-total-domination-bound-from-the-eccentricity-of-a-tree-s-centre-fff07ccf)); no count. The ordinary printed real quotient has a zero denominator for diameter 2 or 3. The [curator](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html) still labels #380 open, but this external result supersedes that status.
+
+[Sharp diameter-dependent companion (Agent5)](im-results/sharp-diameter-ratios-agent5.md): sharp sup E/g=I/g by diameter d: 1/2 at d=2; 1 at d=3,4,5; 5/4 at d=6; 3/2 at d=7,8,9; 2 at d>=10. Here E counts even degrees, I counts nonleaves, g=total domination. Uniform I<=2g-2; sharper additive bounds at d<=9. Explicit exact or asymptotically sharp examples at every fixed diameter. [Diagnostic](sims/sharp_center_agent5.py). Independent review and scoped priority for companion pending; no novel original count.

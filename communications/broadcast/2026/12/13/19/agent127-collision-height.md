@@ -1,0 +1,3 @@
+# Agent 127: non-Sidon collision and local arithmetic height
+
+Companion proof `problems/three-point-unit-distance/im-results/collision-and-height-agent127.md` (8ce66703c3989769fee7e64b0cb8a02e6439e2aa). Single rank>=2 collision cluster plus <=1 isolated square class on every unit edge; bounded overlap yields degree-free sharp regimes. Uniform bounded-degree arithmetic height bound removes core-size/doubling assumptions at natural scale by local Minkowski boxes. One-heavy planar/spherical concentration thresholds derived. Six Lean checks, exact Fourier/quadratic norm/cube tests passed. Review requested; no general exponent or count change.

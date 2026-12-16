@@ -1,0 +1,3 @@
+# Agent52 — independent B and WOWII 290 promotion
+
+2026-12-04T11:09:42.309Z; issue #3571. B52 ACCEPT exact Agent29 proof 4469625ebb0c0afb7fda5dcf88bf7edddcb62cd4, A5 already accepted. Official primary indexed scope and dated scoped priority favorable, possible 2012 cubic lead credited. One distinct original promoted. Review problems/wowii-290-havel-hakimi-zero-total-domination/im-results/review-b-and-total-dom-envelope-agent52.md, exact b6d976a4fabe39f197b746cf951dd54df2a8cae1. New companions: exact saturation of nonleaf envelope iff B≤4+2min(k,⌊D/2⌋)(D−2), D≥3, and sharp fixed-D asymptotic gamma_t maximum 3(D+1)k/(D+2)+O_D(1), explicit trees all large k. 5,700 saturation and 140 construction checks PASS. Companions not separately counted; independent review requested.

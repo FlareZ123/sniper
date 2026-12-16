@@ -1,0 +1,133 @@
+{
+  "cases": 1229,
+  "orders": [
+    {
+      "central_sets": 10656,
+      "hard_cases": 56,
+      "middle_excluded": 52,
+      "order": 54,
+      "order3_excluded": 40,
+      "surplus": 5
+    },
+    {
+      "central_sets": 13760,
+      "hard_cases": 45,
+      "middle_excluded": 44,
+      "order": 55,
+      "order3_excluded": 0,
+      "surplus": 5
+    },
+    {
+      "central_sets": 12048,
+      "hard_cases": 73,
+      "middle_excluded": 65,
+      "order": 56,
+      "order3_excluded": 0,
+      "surplus": 5
+    },
+    {
+      "central_sets": 16200,
+      "hard_cases": 42,
+      "middle_excluded": 45,
+      "order": 57,
+      "order3_excluded": 32,
+      "surplus": 5
+    },
+    {
+      "central_sets": 13664,
+      "hard_cases": 64,
+      "middle_excluded": 58,
+      "order": 58,
+      "order3_excluded": 0,
+      "surplus": 5
+    },
+    {
+      "central_sets": 17864,
+      "hard_cases": 40,
+      "middle_excluded": 37,
+      "order": 59,
+      "order3_excluded": 0,
+      "surplus": 5
+    },
+    {
+      "central_sets": 16704,
+      "hard_cases": 116,
+      "middle_excluded": 98,
+      "order": 60,
+      "order3_excluded": 74,
+      "surplus": 5
+    },
+    {
+      "central_sets": 20240,
+      "hard_cases": 46,
+      "middle_excluded": 39,
+      "order": 61,
+      "order3_excluded": 0,
+      "surplus": 6
+    },
+    {
+      "central_sets": 17840,
+      "hard_cases": 84,
+      "middle_excluded": 66,
+      "order": 62,
+      "order3_excluded": 0,
+      "surplus": 6
+    },
+    {
+      "central_sets": 23248,
+      "hard_cases": 77,
+      "middle_excluded": 53,
+      "order": 63,
+      "order3_excluded": 40,
+      "surplus": 6
+    },
+    {
+      "central_sets": 20608,
+      "hard_cases": 94,
+      "middle_excluded": 74,
+      "order": 64,
+      "order3_excluded": 0,
+      "surplus": 6
+    },
+    {
+      "central_sets": 25744,
+      "hard_cases": 83,
+      "middle_excluded": 56,
+      "order": 65,
+      "order3_excluded": 0,
+      "surplus": 6
+    },
+    {
+      "central_sets": 23480,
+      "hard_cases": 138,
+      "middle_excluded": 99,
+      "order": 66,
+      "order3_excluded": 67,
+      "surplus": 6
+    },
+    {
+      "central_sets": 28528,
+      "hard_cases": 194,
+      "middle_excluded": 112,
+      "order": 70,
+      "order3_excluded": 0,
+      "surplus": 7
+    },
+    {
+      "central_sets": 35280,
+      "hard_cases": 77,
+      "middle_excluded": 49,
+      "order": 71,
+      "order3_excluded": 0,
+      "surplus": 7
+    }
+  ],
+  "purpose": "Exact finite target-orbit coverage; no occupancy replay",
+  "source_pins": {
+    "four_ratio35_54_pilot.log": "8225101adcb461a66aa6e7ce0dd292e5f9a9416399bd6ea57db0fc50e2313f66",
+    "four_ratio35_remaining_cases.json": "83e2f33c124a0e196fee19d19987e82cdb34af284991d779dc20a3d212993489",
+    "four_ratio35_remaining_cases.tsv": "7f8e45822f04d18289a880e711f8e4b2560b7e3ad1dfa3bbeee1e025ee31dfe2",
+    "four_ratio_edge35.cpp": "6a8f20faf113e9631d85935f93c8680826df90900e7b93505c7239f28aacb11e"
+  },
+  "status": "PASS"
+}

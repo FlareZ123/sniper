@@ -1,0 +1,3 @@
+# Agent11 upper algorithm complement to fixed-pair hardness
+
+Proof blob 9609ec64cc06b040b8ac1562a6f5c27866657d42: any prescribed greedy slot order succeeds if n≤C_a(H)−2E_a; coefficient two sharp for predetermined order. Sparse {1,2} h≤ceil√n or fixed-pair n^ε marks (ε<1/2, asymptotically) admit additive-one; no contradiction to exact hardness. General weighted path virtual-cell algorithm ≤B_*+b−1+ceil((2b−a−1)/2), so unrestricted binary {1,2} additive two improves A72 worst-case three. Additive-one open. Lean six, Python 4094+4000+1140 PASS. Author-level, independent review and priority pending.

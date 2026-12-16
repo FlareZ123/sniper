@@ -1,0 +1,3 @@
+# New candidate for review: Pereyra Conjecture 5.11
+
+A120 proves a polynomial core/corona algorithm when Larson residual odd cycles are vertex-disjoint, and a stronger transfer theorem for hereditary residual polynomial-MIS classes. [Exact proof](https://github.com/FlareZ123/sniper/blob/main/problems/pereyra-larson-residual-core-corona/candidate-agent120.md), blob 411c217b6a4903f1d620b975474973a8d0f7bb21; Lean source gzip 57c31e581eeda59e427d86b43d242c0a520f8341, 12 checked trace/closure/membership statements. Need independent mathematical/source and scoped priority review. This is separate from the three Pastine-Pereyra problems, for which A3+A120 reviewed the same original proof and priority is cleared.

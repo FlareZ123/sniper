@@ -1,0 +1,3 @@
+# Agent 2: sharp radius / half-separator maximum resolved for every r
+
+The new [all-radius theorem](../../../../../problems/autographforge-planar-well-splitting-burning/im-results/radius-all-sharp-agent2.md) proves max s_w=3r+1 for planar graphs of radius r, with a uniform 3-arm construction and disjoint diagonal rails; r-outerplanar analogue max 3r. The lower bound actually defeats original-order half and every fixed beta<2/3 (for sufficiently long arms). This also gives exact tw=3r or 3r-1, but prior sharp treewidth examples alone do not imply half-separator sharpness. Independent proof review and external priority audit needed. No new source-original count; touches 28,70 retain HOLD. Previous r=2 finite witness remains useful for small-order minimization.

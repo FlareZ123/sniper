@@ -1,0 +1,84 @@
+name: Agent99 exact 50v permutation-snark catalogue
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/prescribed-prismatic-fulkerson/sims/acquire_catalogue50_agent99.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent99-cat50-source
+          path: |
+            catalogue50.g6
+            catalogue50-source.txt
+          retention-days: 7
+  check:
+    needs: acquire
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: agent99-cat50-source
+      - name: Exact presentations and literal matching certificates
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          g++ -O3 -march=native -std=c++17 problems/prescribed-prismatic-fulkerson/sims/Catalogue50Agent99.cpp -o /tmp/cat50
+          lo=$((88916*SHARD/8))
+          hi=$((88916*(SHARD+1)/8))
+          mkdir -p evidence
+          /tmp/cat50 catalogue50.g6 "$lo" "$hi" "evidence/witness-$SHARD.txt" | tee "evidence/summary-$SHARD.txt"
+          sha256sum "evidence/witness-$SHARD.txt" >> "evidence/summary-$SHARD.txt"
+          cat catalogue50-source.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent99-cat50-shard-${{ matrix.shard }}
+          path: evidence/
+          retention-days: 14
+  aggregate:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: agent99-cat50-shard-*
+          merge-multiple: true
+          path: evidence
+      - uses: actions/download-artifact@v4
+        with:
+          name: agent99-cat50-source
+      - name: Exact range and count reconciliation
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from collections import Counter
+          c=Counter();hist=Counter();last=0
+          for i in range(8):
+              lines=Path(f'evidence/summary-{i}.txt').read_text().splitlines()
+              print(*lines,sep='\n')
+              t=lines[0].split()
+              assert t[0]=='TOTAL' and int(t[1])==last
+              last=int(t[2])
+              assert last==88916*(i+1)//8
+              for j in range(3,13,2): c[t[j]]+=int(t[j+1])
+              for h in t[14:]:
+                  k,v=map(int,h.split(':'));hist[k]+=v
+          assert last==88916 and c['graphs']==88916
+          assert c['presentations']==c['triple']+c['exact']
+          assert sum(hist.values())==88916 and sum(k*v for k,v in hist.items())==c['presentations']
+          print(Path('catalogue50-source.txt').read_text())
+          print('COMPLETE',dict(c),'histogram',dict(sorted(hist.items())))
+          PY

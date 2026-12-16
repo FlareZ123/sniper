@@ -1,0 +1,12 @@
+Command: ['/workspace/scratch/a84a42fd598c/lean-runtime/lean-4.36.0-rc2-linux/bin/lean', '--trust=0', '-DwarningAsError=true', 'Envelope34.lean']
+'ErdosEnvelope34.rational_envelope_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosEnvelope34.rational_envelope_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosEnvelope34.beta_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosEnvelope34.constant_normalization_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosEnvelope34.symmetric_difference_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosEnvelope34.error_coefficient_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosEnvelope34.remainder_box_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosEnvelope34.decoding_interval_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Exit: 0
+Elapsed seconds: 29.69549894599959

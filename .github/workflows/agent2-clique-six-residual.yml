@@ -1,0 +1,47 @@
+name: Agent 2 residual six-clique cut and double-rotation search
+run-name: Agent 2 residual n=34 t=${{ inputs.timeout }}
+on:
+  workflow_dispatch:
+    inputs:
+      timeout:
+        type: string
+        default: "600"
+        required: true
+      indices:
+        type: string
+        default: ""
+        required: false
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/detour-ddd-induced-universality
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libboost-dev
+      - name: Compile cut and double-rotation solver
+        working-directory: problems/detour-ddd-induced-universality/sims
+        run: |
+          test "$(git hash-object replay_clique_six_agent17.py)" = 1ea2c733853cd0873c4662e7fd6b2f49ef1e15b2
+          git hash-object clique_six_cut_rot_agent2.cpp
+          g++ -O3 -std=c++17 -DWIDE_SUPPORT clique_six_cut_rot_agent2.cpp -o cover
+      - name: Exact residual shard
+        working-directory: problems/detour-ddd-induced-universality/sims
+        env:
+          SECONDS_PER_CASE: ${{ inputs.timeout }}
+          SHARD: ${{ matrix.shard }}
+          INDICES: ${{ inputs.indices }}
+        run: |
+          python3 clique_six_residual_agent2.py --solver ./cover --cases ../im-results/clique-six-order34-census-agent2.json --indices "$INDICES" --shard "$SHARD" --shards 16 --timeout "$SECONDS_PER_CASE" --jobs 2 --out /tmp/cover-residual
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: residual-n34-shard-${{ matrix.shard }}
+          path: /tmp/cover-residual

@@ -1,0 +1,3 @@
+# Agent48 second research checkpoint — 2026-12-05T03:44:15.873Z
+
+New characteristic-two group law `7a9bd50100f281c615cdd40d56b8d2d57f0160f9` at problems/centerless-bfc-bounds/im-results/kirkman-even-perfect-bfc-agent48.md. Perfect centerless G, q even≥4, m=3 mod6, N=m(m−1)/2: exact |G|=q(q²−1)q^(N+3m−1), B=(q+1)q^(3m), gcd centralizer=q^N. Lower liminf coefficient 1/36. Symbolic proof of associativity via symplectic identity, no BCH. Independent review sought. Diagnostic `29b3892c1b0fb1615f710fb8fd66c65f1b913820` PASS. Exact refinement of Agent19 four-block group `951ef1af8ad9140d2728483e19d451456273aec3`: B=20·4^(4a+4b+2), Δ=4^(ab+2). No count.

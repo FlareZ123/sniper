@@ -1,0 +1,30 @@
+'LiftedFourDirections133.M34_bottom_row' depends on axioms: [propext, Quot.sound]
+'LiftedFourDirections133.column_addition_exposes_literal_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiftedFourDirections133.border_three_minor_eq_core_two_minor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiftedFourDirections133.all_three_minors_force_all_core_two_minors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiftedFourDirections133.literal_rankLE2_forces_core_rankLE1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiftedFourDirections133.no_rational_rankLE2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiftedFourDirections133.witness_two_row_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiftedFourDirections133.sum_two_products_has_zero_three_minors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiftedFourDirections133.witness_rankLE2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiftedFourDirections133.complete_lifted_parameter_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiftedFourDirections133.witness_two_minor_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiftedFourDirections133.witness_two_minor_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiftedFourDirections133.first_and_last_rows_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiftedFourDirections133.every_parameter_has_nonzero_two_minor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiftedFourDirections133.witness_exact_rank_two_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiftedFourDirections133.two_ordered_exact_rank_two_witnesses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

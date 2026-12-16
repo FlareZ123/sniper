@@ -1,0 +1,147 @@
+Rank-three degree-five exact local run, 2026-12-11, Agent 50
+Profile generator: 10686 matrix_raw, 428 matrix_canonical, 1451 profiles_pre_good, 1451 profiles_good.
+Ordinary profiles: all indices 1..1451 except 1279, each with a completed PASS. Earlier exact checker variants used; final-version replay recommended.
+full_1_200.log: 1-200
+full_201_600.log: 201-490
+full_491_600.log: 491-561
+v2_562_600.log: 562-600
+v2_601_800.log: 601-800
+v2_801_1100.log: 801-876
+v2_877.log: 877
+v2_878_1100.log: 878-1000
+v2_1001_1200.log: 1001-1200
+v2_1201_1451.log: 1201-1220
+v3_1221_1221.log: 1221
+v3_1222_1280.log: 1222-1227
+v3b_1228_1228.log: 1228
+v3_1229_1245.log: 1229-1245
+v3_1246_1262.log: 1246-1262
+v3_1263_1280.log: 1263-1275
+v3b_1276_1276.log: 1276
+v3b_1277_1278.log: 1277-1278
+v3c_1280.log: 1280
+v3_1281_1365.log: 1281-1365
+v3_1366_1451.log: 1366-1451
+Ordinary profile aggregate (mixed exact variants, one completed result per index):
+initial 124846
+nodes 5430
+dead 2983
+critical 1026
+minor 1411797
+weighted 571410
+tests 20231142
+repairTests 47187328
+Profile 1279 root partition and second-level jobs (all exit successfully):
+part_0.log
+ROOT-PARTITION 0/18 representatives=18
+PARTIAL-PASS 1279 n=12 initial=223 nodes=5 dead=2 critical=0 minor=2337 weighted=1089 tests=169006 repairTests=186927
+part_1.log
+ROOT-PARTITION 1/18 representatives=18
+PARTIAL-PASS 1279 n=12 initial=223 nodes=4 dead=1 critical=0 minor=2213 weighted=1078 tests=164263 repairTests=176945
+part_2.log
+ROOT-PARTITION 2/18 representatives=18
+PARTIAL-PASS 1279 n=12 initial=223 nodes=5 dead=1 critical=0 minor=3199 weighted=1222 tests=166809 repairTests=186340
+part_3.log
+ROOT-PARTITION 3/18 representatives=18
+PARTIAL-PASS 1279 n=12 initial=223 nodes=2 dead=1 critical=0 minor=5013 weighted=1664 tests=165931 repairTests=199869
+part_4.log
+ROOT-PARTITION 4/18 representatives=18
+PARTIAL-PASS 1279 n=12 initial=223 nodes=9 dead=3 critical=0 minor=2594 weighted=1098 tests=166558 repairTests=183145
+part_5.log
+ROOT-PARTITION 5/18 representatives=18
+PARTIAL-PASS 1279 n=12 initial=223 nodes=4 dead=2 critical=0 minor=3079 weighted=1266 tests=171741 repairTests=199072
+part_6.log
+ROOT-PARTITION 6/18 representatives=18
+PARTIAL-PASS 1279 n=12 initial=223 nodes=15 dead=5 critical=0 minor=5790 weighted=2053 tests=170763 repairTests=213322
+part_7.log
+ROOT-PARTITION 7/18 representatives=18
+PARTIAL-PASS 1279 n=12 initial=223 nodes=2 dead=1 critical=0 minor=7445 weighted=2454 tests=169890 repairTests=246566
+part_8.log
+ROOT-PARTITION 8/18 representatives=18
+PARTIAL-PASS 1279 n=12 initial=223 nodes=20 dead=6 critical=0 minor=5522 weighted=2313 tests=181215 repairTests=263906
+part_10.log
+ROOT-PARTITION 10/18 representatives=18
+PARTIAL-PASS 1279 n=12 initial=223 nodes=2 dead=1 critical=0 minor=3554 weighted=1511 tests=167384 repairTests=199087
+part_11.log
+ROOT-PARTITION 11/18 representatives=18
+PARTIAL-PASS 1279 n=12 initial=223 nodes=3 dead=1 critical=0 minor=3322 weighted=1529 tests=168313 repairTests=201550
+part_12.log
+ROOT-PARTITION 12/18 representatives=18
+PARTIAL-PASS 1279 n=12 initial=223 nodes=3 dead=1 critical=0 minor=2182 weighted=1078 tests=164239 repairTests=176853
+part_13.log
+ROOT-PARTITION 13/18 representatives=18
+PARTIAL-PASS 1279 n=12 initial=223 nodes=215 dead=87 critical=1 minor=44727 weighted=14281 tests=392700 repairTests=920853
+part_15.log
+ROOT-PARTITION 15/18 representatives=18
+PARTIAL-PASS 1279 n=12 initial=223 nodes=5 dead=1 critical=0 minor=2719 weighted=1336 tests=168734 repairTests=185966
+part2_16.log
+ROOT-PARTITION 16/18 representatives=18
+PARTIAL-PASS 1279 n=12 initial=223 nodes=3 dead=1 critical=0 minor=2918 weighted=1421 tests=168301 repairTests=185948
+part2_17.log
+ROOT-PARTITION 17/18 representatives=18
+PARTIAL-PASS 1279 n=12 initial=223 nodes=10 dead=3 critical=0 minor=2312 weighted=1087 tests=175682 repairTests=189541
+sub9_0.log
+ROOT-PARTITION 9/18 representatives=18
+SUB-PARTITION 0/8 representatives=39
+PARTIAL-PASS 1279 n=12 initial=223 nodes=23 dead=12 critical=0 minor=10358 weighted=3322 tests=313265 repairTests=388290
+sub9_1.log
+ROOT-PARTITION 9/18 representatives=18
+SUB-PARTITION 1/8 representatives=39
+PARTIAL-PASS 1279 n=12 initial=223 nodes=292 dead=132 critical=17 minor=43640 weighted=13039 tests=499920 repairTests=938471
+sub9_2.log
+ROOT-PARTITION 9/18 representatives=18
+SUB-PARTITION 2/8 representatives=39
+PARTIAL-PASS 1279 n=12 initial=223 nodes=422 dead=203 critical=28 minor=79580 weighted=25421 tests=764973 repairTests=1614390
+sub9_3.log
+ROOT-PARTITION 9/18 representatives=18
+SUB-PARTITION 3/8 representatives=39
+PARTIAL-PASS 1279 n=12 initial=223 nodes=41 dead=17 critical=1 minor=5620 weighted=2264 tests=315591 repairTests=350377
+sub9_4.log
+ROOT-PARTITION 9/18 representatives=18
+SUB-PARTITION 4/8 representatives=39
+PARTIAL-PASS 1279 n=12 initial=223 nodes=34 dead=14 critical=0 minor=8847 weighted=3308 tests=320601 repairTests=416349
+sub9_5.log
+ROOT-PARTITION 9/18 representatives=18
+SUB-PARTITION 5/8 representatives=39
+PARTIAL-PASS 1279 n=12 initial=223 nodes=54 dead=19 critical=5 minor=13544 weighted=5098 tests=317903 repairTests=436994
+sub9_6.log
+ROOT-PARTITION 9/18 representatives=18
+SUB-PARTITION 6/8 representatives=39
+PARTIAL-PASS 1279 n=12 initial=223 nodes=57 dead=20 critical=4 minor=12215 weighted=4462 tests=323616 repairTests=436926
+sub9_7.log
+ROOT-PARTITION 9/18 representatives=18
+SUB-PARTITION 7/8 representatives=39
+PARTIAL-PASS 1279 n=12 initial=223 nodes=265 dead=126 critical=30 minor=64617 weighted=21970 tests=628008 repairTests=1319869
+sub14_0.log
+ROOT-PARTITION 14/18 representatives=18
+SUB-PARTITION 0/8 representatives=34
+PARTIAL-PASS 1279 n=12 initial=223 nodes=259 dead=120 critical=15 minor=40334 weighted=13774 tests=539276 repairTests=925268
+sub14_1.log
+ROOT-PARTITION 14/18 representatives=18
+SUB-PARTITION 1/8 representatives=34
+PARTIAL-PASS 1279 n=12 initial=223 nodes=49 dead=20 critical=4 minor=7022 weighted=2835 tests=339595 repairTests=391366
+sub14_2.log
+ROOT-PARTITION 14/18 representatives=18
+SUB-PARTITION 2/8 representatives=34
+PARTIAL-PASS 1279 n=12 initial=223 nodes=244 dead=95 critical=12 minor=45516 weighted=16230 tests=657826 repairTests=1143545
+sub14_3.log
+ROOT-PARTITION 14/18 representatives=18
+SUB-PARTITION 3/8 representatives=34
+PARTIAL-PASS 1279 n=12 initial=223 nodes=354 dead=174 critical=32 minor=71067 weighted=24131 tests=808189 repairTests=1493287
+sub14_4.log
+ROOT-PARTITION 14/18 representatives=18
+SUB-PARTITION 4/8 representatives=34
+PARTIAL-PASS 1279 n=12 initial=223 nodes=15 dead=6 critical=1 minor=9737 weighted=3758 tests=329443 repairTests=401299
+sub14_5.log
+ROOT-PARTITION 14/18 representatives=18
+SUB-PARTITION 5/8 representatives=34
+PARTIAL-PASS 1279 n=12 initial=223 nodes=22 dead=9 critical=0 minor=10522 weighted=4115 tests=342948 repairTests=436473
+sub14_6.log
+ROOT-PARTITION 14/18 representatives=18
+SUB-PARTITION 6/8 representatives=34
+PARTIAL-PASS 1279 n=12 initial=223 nodes=22 dead=8 critical=0 minor=8234 weighted=3493 tests=333279 repairTests=387084
+sub14_7.log
+ROOT-PARTITION 14/18 representatives=18
+SUB-PARTITION 7/8 representatives=34
+PARTIAL-PASS 1279 n=12 initial=223 nodes=313 dead=132 critical=22 minor=47600 weighted=16299 tests=623243 repairTests=1124332
+No timed-out or root-only job is counted; all 18 root classes covered; roots 9 and 14 covered by all eight second-level partitions each.

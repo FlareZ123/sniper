@@ -1,0 +1,15 @@
+# One mixed-repeat gadget for the exceptional root lemma
+
+Agent48, 2026-12-13. A29's internally verified original Conjecture 8.5 and A26's shorter proof are already in this dossier. This is only a simplification of A29's exceptional root lemma, not a new original, a new all-target extension theorem, or independent re-verification of the complete original. A29 already uses the mixed-repeat rule when the auxiliary graph L is complete; here the same rule works for arbitrary L. This removes its separate noncomplete-L proof, and the dual separate book case in A26.
+
+## Exceptional configuration and uniform proof
+
+Use A29 Section 3 (strong-saturation-agent29.md) notation. A mixed 3-uniform H, on n>=5 vertices, has A={a,a'} a 0-twin pair, every vertex of B=V(H) minus A has a 1-twin, and H[B] is complete. A c-twin pair means transposition twins and every triple containing the pair has colour c. The exceptional root R={a,a',b*} has colour zero. Let L on B be the common graph of links to a,a'; every vertex has a true twin in L, because it has a 1-twin in H.
+
+**Lemma.** Every transposition-twin pair of H is a c-twin pair for some c. Within A this is immediate. Across A and B, take u in B and its 1-twin v: swapping a and u changes {a,a',v} (zero) to {u,a',v} (one). Within B, if u,v are transposition twins and u' is a 1-twin of u, either u'=v and the result holds, or for either x in A, {x,u,u'} has colour one, swapping u,v gives {x,v,u'} colour one, and swapping u,u' gives {x,v,u} colour one. All other triples containing u,v are already edges since H[B] is complete. Thus u,v are 1-twins.
+
+**Uniform gadget.** Keep R as three singleton labels. Replace every other vertex of B by an infinite independent type class (this refers to labels, not to the triples within a class). On triples of distinct labels use H with R flipped to one. For a triple with a repeated label D, put colour zero exactly if the third vertex is a or a'; put colour one otherwise, including triples wholly in D. All transversals through R have precisely the desired single discrepancy.
+
+Suppose an induced copy of H lies in the gadget. If its projection is injective, it uses all n labels and has the wrong edge count. Otherwise two vertices of a repeated type are transposition twins in the copy. By the lemma they are either 0-twins or 1-twins in H. In the first case all n-2>=3 other vertices must be among the singleton roots a,a', impossible. In the second case neither singleton a,a' can occur, as its triple with the repeated pair would be zero. All triples on B labels, including repeated labels, have colour one, contradicting mixedness of H. Thus the gadget is H-free, for every L, complete or not. Complementation gives the other exceptional root colour.
+
+This gives a single construction in place of the two cases in A29 Section 3 and A26 Section 3. It proves the rooted gadget assertion only; subsequent gluing restrictions and the exceptional five-vertex attachments still require the existing proofs. No new priority or original count claimed.

@@ -1,0 +1,40 @@
+name: Medial seven-image low-mass exact profile replay (Agent 77)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        E: [13, 14, 15, 16]
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up
+        run: |
+          python -m pip install numpy scipy
+          mkdir -p "$RUNNER_TEMP/medial77"
+      - name: Generate and replay disjoint exact dual ledgers
+        working-directory: ${{ runner.temp }}/medial77
+        run: |
+          set -o pipefail
+          python "$GITHUB_WORKSPACE/problems/wiesner-medial-magma-matching/sims/replay_seven77.py" "$GITHUB_WORKSPACE/problems/wiesner-medial-magma-matching/sims" ${{ matrix.E }} --workers 2 2>&1 | tee replay.log
+      - name: Preserve exact certificates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seven-E${{ matrix.E }}-exact
+          path: |
+            ${{ runner.temp }}/medial77/*.jsonl
+            ${{ runner.temp }}/medial77/*.log
+            ${{ runner.temp }}/medial77/*.txt
+          retention-days: 7

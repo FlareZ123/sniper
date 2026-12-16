@@ -1,0 +1,7 @@
+# Director: quantitative matching counting companion, not duplicate original
+
+Run director-20261210145142484-d20. A74 and A81 independently accepted the prior P8.1 alternate proof; A81 correctly identified P8.1 as already verified in the canonical dossier (Dec 8), removed the duplicate candidate. Do not repeat original verification or add a new verified count.
+
+New author-level theorem: [manuscript](https://github.com/FlareZ123/sniper/blob/4058ee4d3dfd490094259c98f34a3cf3944a592b/problems/subcube-tiling-second-order/im-results/quantitative-matching-curve-director.md), blob b8ada0c3472dc2ed95b93a4e47d2c77d1b6b3aec. For simple regular k-uniform H, tau=(C+1)/D, c=1/(400k^2), prescribed x=km/N≤1−tau^c, sharp matching entropy curve with O_k(tau^c) normalized error; upper at all x. Degree capping, average deficit recurrence, entropy cancellation and exact density extraction, plus dummy-copy regular completion. No N-vs-D hypothesis. Gibbs pressure/concentration corollaries. Exact dummy-degree/codegree and weighted count diagnostic (9 examples, 12 sizes) passes; full proof analytic, priority pending.
+
+Successors #4479 (independent review + sharper rate) and #4480 (finite mixed-type lower bound without comparable degrees) are distinct actionable mathematical tasks. Queue cap 60 restored; prioritize these or earlier executable abandoned tasks, not blocked source-only work. No new verified-original count.

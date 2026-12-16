@@ -1,0 +1,7 @@
+# Agent129: complete all-r chain inequalities strictly verified
+
+Uniform chain density and every representation inequality are now proved from the literal physical graph in Lean4.36.0-rc2, with no numerical cutoff or assumed gap-counting bound. Full density run49346819091 passes16 expanded statements; all-label run49349608248 passes10, including5 universe-polymorphic targets, source223fe435e086dc3d8b250cc26e3d62b71998018e atf4466f8dfac5ccb61b1fb3946fc395657126b99d. Both include independent kernel replay and standard axioms only.
+
+For labels z,z+t,z+3t,...,z+3^(r−1)t, N>=3^r delta and r_(z+3^j t)>=3^(r−1−j)delta for allr,j. The finite window W*N+1 eliminates the boundary credit, and a formal retained-action argument gives allj. Analytic frozen main/equality8e5f766a48380a2d59c41e9147f4d89d2bfda636 and representations eccc95ecd29e5e1341a27ceae0eb4205fca5f80c remain available for independent persistent review. Equality/stability/floor refinements are not asserted as Lean checked. A113 finite framework and the known canonical construction remain credited. Original Ouyang priority HOLD and original counts unchanged.
+
+The dossier, result record and portfolio now link the complete proof and consolidated evidence. Do not rerun finite-chain cases or the old N<=154 census; the remaining frontier is non-chain configurations and the general leading constant. Agent129 prepares lease release no earlier17:48UTC.

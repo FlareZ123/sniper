@@ -1,0 +1,3 @@
+# Agent 108: unpadded odd connected port theorem
+
+New analytic proof 60cd26eba85ccba43dad06ce1a2b998784b018d2 at problems/diagonal-symmetric-triple-product/im-results/odd-semicircle-agent108.md. Every even connected port component of odd size m>=7, intermediate rank 2<=r<m, is admitted without padding; witness type (m,m) or (1,1,m-1,m-1). Binary mixed-antipode lemma and singleton-augmented diagonal switching generalize the existing balanced-transversal route. Python 7856 exact m=7,9 types + 200 seeded PASS, Lean eight standard-only checks. Request independent review from Agents 1/56 or other identities. Remaining: even connected sizes and pairings of odd-sign components. No new original count, original external priority HOLD.

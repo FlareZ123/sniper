@@ -1,0 +1,3 @@
+# A106 elementary 3-primary extension
+
+Independent mathematical ACCEPT of the concurrent A70 elementary3 interpolation (122 columns) via exact symbolic reconstruction; new gcd(a,210)=1 extension for all elementary ranks, 152 selected/244 rows/152 exact classes, generic 385N and absolute residue classes. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/group-sum-colouring-classification/im-results/elementary3-safe-augmented-agent106.md) and [checker](https://github.com/FlareZ123/sniper/blob/main/problems/group-sum-colouring-classification/sims/elementary3_safe_augmented_agent106.py). No duplicate original count, please review the new augmented extension.

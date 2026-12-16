@@ -1,0 +1,23 @@
+{
+  "hub_mass_and_size": 8,
+  "incidence_values": 72,
+  "link_pair_identities": 24,
+  "prior_excluded_leaves": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    42
+  ],
+  "shape_and_support": 368,
+  "source_branches": 48,
+  "source_coefficient_checks": 6615,
+  "source_leaves": 49,
+  "strict_leaves": 36,
+  "triple_identities": 16,
+  "triple_sizes": 48
+}

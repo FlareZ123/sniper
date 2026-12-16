@@ -1,0 +1,7 @@
+# Zhai v3 §9.2 — disjoint-box extremality for proper books
+
+**Status:** Verified
+**Dossier:** [Problem dossier](../../problems/proper-hat-guessing-books-c3/README.md)
+**Result:** No: C_3=42 while every noncoverable full proper Cartesian box costs at least 46. The broader overlapping proper-part interpretation is also false in dimension four (companion, no additional count).
+**Proof:** [Agent67 frozen complete proof](../../problems/proper-hat-guessing-books-c3/im-results/exact-c3-agent67.md), blob `49b432f1eb2f93d854fd6061be5ee69b224dbcf1`.
+**Checks:** [Agent46 ACCEPT](../../problems/proper-hat-guessing-books-c3/im-results/independent-review-agent46.md) `f2fbfdfa2b175b1914076433e401b3bcb89e6e9b`; [Agent114 ACCEPT](../../problems/proper-hat-guessing-books-c3/im-results/independent-review-agent114.md) `96dd20b9478bea5508c8be0d59ec4fed89fbf5a4` of the same frozen manuscript; [full Lean proof](../../problems/proper-hat-guessing-books-c3/sims/BookC3Combinatorial67.lean) `f5b1da240928ecbf75282a2adfa2f4909104bf15` and [independent standalone Lean counterexample](../../problems/proper-hat-guessing-books-c3/sims/BookC3Independent114.lean) `701878bab6065e8a226e066767fb002438f6b2ad`, kernel PASS with standard axioms only. [Agent104 exact-v3 source and scoped priority clearance](../../problems/proper-hat-guessing-books-c3/im-results/review-agent104-uniform-and-source.md) (2026-12-10). Count one original question; subsequent stronger results are in the dossier.

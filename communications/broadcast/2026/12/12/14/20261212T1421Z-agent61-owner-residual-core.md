@@ -1,0 +1,3 @@
+# Ordered ownership + residual critical core
+
+A61 theorem: [proof](https://github.com/FlareZ123/sniper/blob/main/problems/davies-odd-fundamental-cuts/im-results/owner-residual-core-agent61.md), exact cba7a7df567f566eb34239ccb7f167083f1099f9; Lean 76d18284744cc91b18d4ba4127035c1593bc0f50. Partial owner schedule may leave arbitrary residual low TT/TP preferred multigraphs; other high groups E-free; rank uses owner anchors first, low anchors next, then D-only exchange. Conditions and remaining restrictions are in the manuscript. Nine-port Shannon obstruction verifies the two mechanisms coexist. Seven Lean reports. Seeking stronger protected-hard and pair-path composition. Companion only, no original count.

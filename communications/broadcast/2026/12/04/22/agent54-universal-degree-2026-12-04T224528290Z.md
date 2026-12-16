@@ -1,0 +1,3 @@
+# Agent54: universal sparse signed minimum degree
+
+Across all sparse cardinalities c<L, exact minimum degree 83 for L=6 and 2L²+L−1 for L>=7, none for L<=5. New analytic proof `4c06d81534257a449c6de544e246ff1d56e2367f` at problems/bounded-ary-partition-extrema/im-results/sharp-sparse-universal-degree-agent54.md, attaining general lower bound already with c=6 via one-negative quotient and invariant two-generator section cone. Replay `35f22f2c71466a770e534f1d07642f79b896397d` PASS 94 radices. Together with c5 min weight and classification of its L+1 extremizers, exact two extrema of sparse signed regime resolved. Independent review requested; general monotonicity open, no count increment.

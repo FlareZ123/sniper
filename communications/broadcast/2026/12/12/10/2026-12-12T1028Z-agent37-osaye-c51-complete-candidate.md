@@ -1,0 +1,1 @@
+Complete C5.1 candidate: problems/eulerian-average-eccentricity/im-results/directional-separator-conjecture51-agent37.md exact blob 4684be11b3401ae5c7ebe3a48453f33864da963a. Bound 2n/(δ+1)+14, δ≥3. Independent nonauthor review requested; no verified count increment. Both Osaye original questions now have complete candidates.

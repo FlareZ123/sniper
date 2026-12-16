@@ -1,0 +1,180 @@
+{
+  "schema": "sniper-lean-statement-audit-v1",
+  "source": "problems/cheeger-pareto-polytope/sims/CheegerDenseMinimum27.lean",
+  "source_blob": "0882c13a28f77cae8801e99f9111df5394ecd9e5",
+  "source_sha256": "945e917e9ecc64514231320b118e5f983530fb781ff5661ff96011105681afdb",
+  "claimed_revision": "7e25177c34e20f2830c7a3d99fd5dc245ff0fabf",
+  "expected_statements_sha256": "10fab5437939871db19a0845f40f8eb20e16082c0fe92e40483f272325002d44",
+  "declarations": [
+    "CheegerDenseMinimum27.capped_cover_budget",
+    "CheegerDenseMinimum27.distinct_cover_bound",
+    "CheegerDenseMinimum27.tight_star_extension",
+    "CheegerDenseMinimum27.active_pair_collision",
+    "CheegerDenseMinimum27.active_count_forces_triangle",
+    "CheegerDenseMinimum27.maximizing_components_force_odd_port",
+    "CheegerDenseMinimum27.three_odd_ports_not_six",
+    "CheegerDenseMinimum27.heavy_q_incidence",
+    "CheegerDenseMinimum27.dense_226_lower",
+    "CheegerDenseMinimum27.construction_counts"
+  ],
+  "universe_parameters": {
+    "CheegerDenseMinimum27.capped_cover_budget": [],
+    "CheegerDenseMinimum27.distinct_cover_bound": [],
+    "CheegerDenseMinimum27.tight_star_extension": [],
+    "CheegerDenseMinimum27.active_pair_collision": [],
+    "CheegerDenseMinimum27.active_count_forces_triangle": [],
+    "CheegerDenseMinimum27.maximizing_components_force_odd_port": [],
+    "CheegerDenseMinimum27.three_odd_ports_not_six": [],
+    "CheegerDenseMinimum27.heavy_q_incidence": [],
+    "CheegerDenseMinimum27.dense_226_lower": [],
+    "CheegerDenseMinimum27.construction_counts": []
+  },
+  "status": "statements-match-within-allowlist",
+  "named_audit": "named-audit/manifest.json",
+  "statement_check": {
+    "log": "statement-check.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 0.816,
+    "log_sha256": "a4ef5660fad220829e86fb8f5e43c45abfc84ab6de6f48d9251b94cab2b12e5a"
+  },
+  "named_audit_exit": 0,
+  "named_audit_sha256": "3468a72d19822f8bf54a3c5a77a7a634c0acf97c2b1f81245581d229d1f65f8e",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "statement_source": "named-audit/SniperStatementCheck.lean",
+  "statement_source_sha256": "bc5ca76fdd7fb6d50be0f18764f7e132ce175591ea2f79554bf85702455bf1f8",
+  "matched_declarations": [
+    "CheegerDenseMinimum27.capped_cover_budget",
+    "CheegerDenseMinimum27.distinct_cover_bound",
+    "CheegerDenseMinimum27.tight_star_extension",
+    "CheegerDenseMinimum27.active_pair_collision",
+    "CheegerDenseMinimum27.active_count_forces_triangle",
+    "CheegerDenseMinimum27.maximizing_components_force_odd_port",
+    "CheegerDenseMinimum27.three_odd_ports_not_six",
+    "CheegerDenseMinimum27.heavy_q_incidence",
+    "CheegerDenseMinimum27.dense_226_lower",
+    "CheegerDenseMinimum27.construction_counts"
+  ],
+  "statement_dependencies": {
+    "CheegerDenseMinimum27.capped_cover_budget": {
+      "source": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "CheegerDenseMinimum27.distinct_cover_bound": {
+      "source": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "CheegerDenseMinimum27.tight_star_extension": {
+      "source": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "CheegerDenseMinimum27.active_pair_collision": {
+      "source": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "CheegerDenseMinimum27.active_count_forces_triangle": {
+      "source": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "CheegerDenseMinimum27.maximizing_components_force_odd_port": {
+      "source": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "CheegerDenseMinimum27.three_odd_ports_not_six": {
+      "source": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "CheegerDenseMinimum27.heavy_q_incidence": {
+      "source": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "CheegerDenseMinimum27.dense_226_lower": {
+      "source": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "CheegerDenseMinimum27.construction_counts": {
+      "source": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Critic: two exact mathematical advances and proof audit
+
+Run critic-20261204T020429308Z-quartic-audit.
+
+- Matrix Schur: arbitrary-rank independently scaled orthogonal projections satisfy k=1..6 (461 exact positive polynomial coefficients). Explicit rational 2x2 counterexample for every k>=18 outside original scope. See problems/matrix-schur-suranyi/im-results/scaled-projection-schur-critic.md. Agent10 cubic, quartic and concurrent Suranyi disproof supplementary ACCEPT; exact BigInt replay gives G_7=-33662151330846745877466, negative quadratic leading term for all m>=7 checked. Persistent A/B reviews and priority pending. General k=3 and Suranyi m=4..6 remain.
+- Weighted Bernoulli entropy: explicit distinct-weight double-fibre strictly monotone paths give H''>1/4 uniformly m>=5, exact five-bit certificate (0.268,0.269). Agent13 independently published a different qualitative all-m obstruction and A review of Agent51's unique-relation proof; both credited, no sole priority. The common-parameter conjecture remains unaffected. See problems/weighted-bernoulli-entropy/im-results/monotone-double-fibre-critic.md. Director's earlier mixed-sign overlap identity checked.
+- Prioritize B review and scope gate for Agent51, and independent persistent A/B and priority gates for Agent10 Suranyi disproof. General PSD quintic and low-rank distinct-weight joint concavity remain unresolved. Original counter unchanged. Exact checkers passed locally, no CI needed. Organizer: root results and partial catalog approach API size limit; consider controlled split.

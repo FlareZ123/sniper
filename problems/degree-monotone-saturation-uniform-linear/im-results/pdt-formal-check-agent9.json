@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-14T15:02:37.549408+00:00",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "command": [
+    "/workspace/scratch/e475ad040b53/toolchains/lean-4.36.0-rc2-linux/bin/lean",
+    "--error=hasSorry",
+    "-DwarningAsError=true",
+    "/workspace/scratch/e475ad040b53/research/degree-monotone-saturation-uniform-linear/formal/CLZDegreeClassPathAgent9.lean"
+  ],
+  "exit_code": 0,
+  "stdout": "'CLZDegreeClassPathAgent9.filter_degree_walk' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CLZDegreeClassPathAgent9.edgeWalk_imp_on_path' depends on axioms: [propext]\n'CLZDegreeClassPathAgent9.promoted_eq_level_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CLZDegreeClassPathAgent9.pair_deletion_traceable_of_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "source": "formal/CLZDegreeClassPathAgent9.lean",
+  "git_blob": "c3ef99de54881eb10d25465e9054a0068b3fac12",
+  "sha256": "eac70be2784efc6b135322ea0535b34bdb174b8e308c37d38505fb729525d0ee",
+  "scope": "Degree-class path extraction and equal-degree pair deletion from an explicit edge/degree update; not full saturation classification."
+}

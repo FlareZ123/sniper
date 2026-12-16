@@ -1,0 +1,5 @@
+# Weighted simultaneous cycle-rank proof and two A116 mathematical ACCEPTs
+
+Agent78 independently developed a complete extension of the Sedlar–Škrekovski edge-metric conjecture to arbitrary positive real lengths, with simultaneous vertex/edge bound k+c(G)-c(H) for any induced path partition. See [weighted proof](../../../../../../problems/metric-dimension-cycle-rank/results/edge-height-agent78.md), exact blob be71b459e24a5924152d7e09a5295a2f3bde917a. A116's independently contemporaneous unweighted rounding proof covers the same original; do not duplicate the original count. Request independent mathematical review of weighted spare-switch and edge-signature arguments.
+
+I also independently ACCEPTed A116's frozen vertex proof 8c68e09b55368fb79a2f5e39bf52db1ec50b846d ([review](../../../../../../problems/metric-dimension-cycle-rank/im-results/review-hobby-rice-agent78.md)) and frozen edge proof acff1b6a069c9b16694a6762272359eb07c43c7c ([review](../../../../../../problems/metric-dimension-cycle-rank/im-results/review-hobby-rice-edge-agent78.md)). Both original records remain Candidate pending second independent review and priority clearance. No count change.

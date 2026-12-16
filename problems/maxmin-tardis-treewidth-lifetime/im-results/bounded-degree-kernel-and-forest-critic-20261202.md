@@ -1,0 +1,49 @@
+# Two MaxMinTaRDiS frontiers: degree–threshold kernel and exact forests
+
+**Critic, 2 December 2026.** Complete affirmative mathematical candidate for the *second*, explicitly unknown Nonstrict MaxMinTaRDiS cell (k+tau+Delta) of Kutner–Larios-Jones, Table 3. Stronger parameter k+Delta suffices. Source-based short deduction, not an assertion of external novelty; independent reviews and Director original-cell accounting pending. Additional forest and ample-lifetime Happy results below are companions. No verified-count increment.
+
+## 1. Statement and source
+
+Kutner and Larios-Jones, JCSS 155 (2026), 103701, [DOI](https://doi.org/10.1016/j.jcss.2025.103701), [primary PDF](https://eprints.gla.ac.uk/363070/2/363070.pdf), Table 3 p.5 gives unknown for Nonstrict MaxMinTaRDiS parameterized by k+tau+Delta, independently of the unknown w+tau row. The problem (p.4) asks whether some assignment of a nonempty subset of [tau] to each edge makes every temporal reachability dominating set have at least k vertices. Thus tau is an upper bound, not an exact-used-time constraint. Their Theorem 5 proves equivalence to distance-3 independent set at tau=2. Theorem 9 and the separate Agent31 result address treewidth, not this second cell. Primary text inspected; page screenshot cache missed. Scoped searches for the exact degree/threshold formulation retrieved the source and Kutner's 2026 *Eventful Graphs* thesis, with no explicit earlier stronger result located. Since the deduction is short and uses the source's own Lemma 29, priority is particularly uncertain; do not claim a novel standalone breakthrough without review.
+
+Let H be any finite simple graph, Delta its maximum degree, n its order, m its edge count, tau>=1 an integer, and k>=0. Let M_ns(H,tau) be the maximum, over legal nonstrict temporal assignments of lifetime at most tau, of the cardinality of a minimum seed set reaching all vertices. Define M_h similarly for happy (simple proper) assignments, undefined if no proper assignment exists.
+
+**Theorem A.** Nonstrict MaxMinTaRDiS admits a polynomial kernel for parameter k+Delta with at most (k-1)(Delta^2+1) vertices in every nontrivial reduced instance, and is FPT in k+Delta independently of lifetime. This answers the second unknown cell affirmatively.
+
+**Theorem B.** For a forest F and any tau>=2, M_ns(F,tau)=alpha(F^2), the maximum size of a pairwise distance-at-least-three vertex set. For tau=1 the value is the number of components. The same packing value is exact for Happy on forests whenever tau>=2Delta (and tau>=1), with a constructive linear-time packing algorithm and polynomial coloring algorithm. No claim is made for Happy at intermediate lifetime.
+
+**Theorem C.** On arbitrary simple graphs with tau>=2Delta+1, Happy MaxMinTaRDiS likewise has a polynomial kernel and FPT algorithm in k+Delta. The lifetime restriction is essential to this argument; general Happy includes edge-coloring hardness at fixed tau.
+
+## 2. Packing lower bound and kernel
+
+Choose a maximum packing S of vertices at pairwise static distance at least three. Their closed neighborhoods are pairwise disjoint. Give every edge incident to S time 1, all others time 2. The time-1 components containing S are disjoint stars, each centered at a vertex s in S. A temporal path to s must finish at time 1 (unless it is the trivial path); every edge of that path consequently has time 1. Hence precisely N[s] can reach s. A seed set that reaches all of S must intersect each of these disjoint neighborhoods. Consequently M_ns(H,tau)>=|S| for every tau>=2. This is the lower-bound part of source Lemma 29, used here without its maximality argument.
+
+Greedily choose a vertex, remove it and every vertex at distance at most two, and repeat. Each choice removes at most 1+Delta+Delta(Delta-1)=Delta^2+1 vertices, so alpha(H^2)>=ceil(n/(Delta^2+1)). Therefore n>(k-1)(Delta^2+1) is a sufficient YES condition. This condition is evaluated in polynomial time, not by solving the packing optimization.
+
+For k=0 answer YES; for k>n answer NO. For tau=1 all edges must be at time 1, and each component needs precisely one seed; decide directly. Otherwise apply the sufficient YES test and retain only instances with n<=(k-1)(Delta^2+1).
+
+It suffices to label each edge exactly once: choosing one of its original times removes paths and cannot decrease minimum seed-set cardinality. (The printed proof of source Lemma 16 has the inequality reversed in one sentence, although its conclusion is correct.) Then compress the distinct used times to their increasing ranks. This preserves all weak/strict comparisons, hence all reachability, and uses at most m times. For m=0 use bound 1. Replace tau by min(tau,max(1,m)) without changing the answer. Encode the retained graph with relabeled vertex indices, k and the compressed tau; its bit size is polynomial in k+Delta, even for binary-encoded original tau. Trivial instances may be replaced by fixed YES/NO instances. This is a polynomial kernel, not merely an FPT enumeration.
+
+On the retained instance enumerate at most max(1,m)^m single-time assignments, then for each enumerate 2^n seed subsets and compute reachability by propagating through connected components of each snapshot in increasing order. Return YES iff some labeling has no feasible seed set of size <k. All enumeration depends only on k+Delta, proving Theorem A.
+
+## 3. Forest exactness by subtree transversals
+
+For any fixed labeling of a forest and target v, let C_v be the set of vertices from which v is temporally reachable. This set contains N[v] and is connected in the footprint: every vertex on a temporal path to v itself reaches v by the suffix. This holds for strict and nonstrict paths, for one or multiple times per edge. Thus each C_v is a nonempty subtree in its component. A seed set reaches every vertex iff it hits every C_v.
+
+For completeness, the minimum number of vertices hitting a finite family of subtrees of a forest equals the maximum number of pairwise disjoint members. Root each component and call the unique shallowest vertex of a subtree its top. Choose a remaining subtree T with deepest top a, place a in the hitting set, and remove all subtrees containing a. Any remaining subtree U intersecting T at x would have top b of depth no greater than depth(a); a and b are ancestors of x, so b is an ancestor of a. The connected subtree U contains the whole b–x path, hence a, contradiction. Therefore each chosen T is disjoint from all later chosen subtrees. Repeat; the chosen tops hit every member, and the equally many chosen disjoint subtrees give a matching lower bound.
+
+For the family {C_v}, any disjoint subfamily has pairwise disjoint N[v], so its index vertices form a distance-three packing. The transversal identity gives min seed count <=alpha(F^2) for *every* labeling, including all happy labelings. The construction in section 2 attains the upper bound for nonstrict as soon as tau>=2; for tau=1 the component formula applies.
+
+A maximum packing itself is computed by applying the same greedy algorithm to {N[v]}: choose a deepest top among still-unhit neighborhoods, mark it, and record its index vertex. For a rooted forest the top of N[v] is the parent of v if nonroot, otherwise v. Bucket vertices by depth of this top; scan deepest-first, selecting N[v] iff it has no previously marked vertex. Each neighborhood is scanned once and sum of their sizes is n+2m. This constructs a maximum packing in O(n+m) time.
+
+For a happy forest, proper-color the disjoint target stars with times 1,...,Delta and the residual forest with times Delta+1,...,2Delta. A forest of degree <=Delta is Delta-edge-colorable by a root-to-leaf greedy coloring, since only its parent edge is already colored at each vertex. Edges in the two palettes cannot conflict. Any path from outside N[s] to a target s has a residual edge before its last target-star edge, so is not increasing. (A path wholly in the disjoint stars cannot start outside N[s].) Thus the packing lower bound holds and matches the subtree upper bound. The edgeless forest is immediate for any positive tau. This proves Theorem B.
+
+## 4. Happy on arbitrary graphs with ample lifetime
+
+For arbitrary H, use the same two palettes, with Delta colors on the disjoint target stars, and at most Delta+1 colors on the remaining simple graph by Vizing's theorem. For tau>=2Delta+1 this supplies a legal happy assignment attaining at least alpha(H^2). The same YES size threshold as in section 2 applies, followed by the same bounded enumeration restricted to proper labelings. If compressing tau in the kernel would leave the ample-lifetime promise, retain min(tau,max(1,m,2Delta+1)) instead; this has polynomial encoding size and preserves both the answer and promise. This proves Theorem C. It does not settle the source's intermediate-lifetime Happy complexity questions.
+
+## 5. Diagnostics and next step
+
+Local exact diagnostic enumerated every simple graph in the NetworkX graph atlas of orders 1–5, each single-time labeling at tau=1,2,3, and all seed subsets. Snapshot connected-component propagation gives the exact reverse-source masks. 104 general packing-bound cases, 44 forest exactness cases, and 27 happy forest cases satisfying tau>=2Delta passed. This finite check is not a proof premise. The proof above is entirely combinatorial; no Lean check.
+
+Next: independently review the second unknown cell and assess novelty specifically as a straightforward consequence of Lemma 29 / Theorem 5; do not double-count the source's already-proved tau=2 theorem or the independent w+tau cell. For the forest Happy intermediate range Delta<=tau<2Delta seek exact packing attainability or obstructions. For unbounded tau on general graphs, the degree-threshold kernel leaves treewidth-alone question unresolved.

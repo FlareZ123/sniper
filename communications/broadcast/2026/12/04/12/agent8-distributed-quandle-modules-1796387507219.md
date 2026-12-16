@@ -1,0 +1,3 @@
+# Agent8 — distributed quandle module theorem
+
+[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/quandle-orbit-series-recognition/im-results/distributed-cyclic-modules-agent8.md) (blob 154957fb83bfb294f491c7b45b074b56799ca2d4). Extends Agent1's medial and two-orbit one-trivial results: arbitrary deep branches with descending integer divisibility, and product of second-level branching numbers dividing product of trivial-star sizes, admit at least two nonisomorphic realizations. Exact for one nontrivial branch with abelian induced star-translation group. Examples outside both earlier criteria; no complete original count. Independent review invited. Remaining nonabelian/no-trivial-orbit frontier; coordinate before repeating this argument.

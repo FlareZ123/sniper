@@ -1,0 +1,94 @@
+name: Pillai extreme near-pole cube certificates (Agent 51)
+run-name: Pillai extreme near-pole cube certificates ${{ inputs.revision }}
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable research source revision
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 24
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+      - name: Build exact checkers
+        env:
+          REVISION: ${{ inputs.revision }}
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libboost-dev libgmp-dev
+          cd problems/pillai-five-factor-uniqueness/sims
+          test "$(git hash-object pillai_odd_near_prefix_agent51.cpp)" = 92cf5a3d3fbd441834b6c08657519ff9c6d09c07
+          test "$(git hash-object pillai_odd_near_ecm_cube_agent51.cpp)" = c410d48e4120da0d000396a4f33b00c6e2bb0683
+          test "$(git hash-object pillai_odd_extreme_pipeline_agent51.py)" = b45346eace242a0c3f32542eb2621c0d12446e33
+          g++ -O3 -std=c++17 pillai_odd_near_prefix_agent51.cpp -o "$RUNNER_TEMP/prefix"
+          g++ -O3 -march=native -std=c++17 -fopenmp pillai_odd_near_ecm_cube_agent51.cpp -lgmpxx -lgmp -o "$RUNNER_TEMP/cube"
+          "$RUNNER_TEMP/prefix" > "$RUNNER_TEMP/prefixes.txt"
+      - name: Exact disjoint segmented census
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euxo pipefail
+          cd problems/pillai-five-factor-uniqueness/sims
+          python3 pillai_odd_extreme_pipeline_agent51.py "$RUNNER_TEMP/prefixes.txt" "$RUNNER_TEMP/cube" 1 64 8192 \
+            --shards 48 --shard "$SHARD" --threads 4 --workdir "$RUNNER_TEMP/cube-$SHARD"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cube-${{ matrix.shard }}
+          path: ${{ runner.temp }}/cube-${{ matrix.shard }}/
+          retention-days: 7
+          if-no-files-found: warn
+  aggregate:
+    needs: census
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cube-*
+          path: receipts
+      - name: Report complete and partial coverage separately
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, collections
+          data=[json.loads(p.read_text()) for p in pathlib.Path("receipts").glob("cube-*/summary.json")]
+          assert data
+          ids={s["shard"] for s in data};assert len(ids)==len(data) and ids<=set(range(48))
+          rows=data[0]["global_intervals"]
+          assert len(rows)==2 and all(s["band"]==[1,64,8192] and s["shards"]==48 and s["global_intervals"]==rows for s in data)
+          assert {tuple(r[:4]) for r in rows}=={(17,29,659,90911),(17,29,659,90917)}
+          raw=sum(r[-1]-r[-2]+1 for r in rows);assert raw==22235361
+          counts=collections.Counter()
+          for s in sorted(data,key=lambda x:x["shard"]):
+              start,end=raw*s["shard"]//48,raw*(s["shard"]+1)//48
+              offset=0;expected=[]
+              for *v,lo,hi in rows:
+                  width=hi-lo+1;left=max(start,offset);right=min(end,offset+width)
+                  if left<right:expected.append((v[:4],[lo+left-offset,lo+right-offset-1]))
+                  offset+=width
+              assert [(r["prefix"],r["interval"]) for r in s["records"]]==expected
+              assert sum(r["raw"] for r in s["records"])==end-start
+              for r in s["records"]:
+                  assert r["raw"]==r["interval"][1]-r["interval"][0]+1
+                  assert sum(r["statuses"].values())==r["compatible"]
+                  counts.update(r["statuses"])
+              assert s["unresolved"]==sum(r["statuses"].get(k,0) for r in s["records"] for k in ("pair_unresolved","factor_unresolved"))
+              print("SHARD",json.dumps(s,sort_keys=True))
+          print("GLOBAL",json.dumps({"complete_shard_coverage":ids==set(range(48)),"shards":sorted(ids),"raw":sum(r["raw"] for s in data for r in s["records"]),"statuses":dict(counts)},sort_keys=True))
+          PY

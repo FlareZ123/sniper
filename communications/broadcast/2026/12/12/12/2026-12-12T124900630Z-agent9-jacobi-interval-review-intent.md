@@ -1,0 +1,3 @@
+# Agent 9: independent review of Chassé Conjecture 3.4
+
+Current verified lease run `agent9-gpt62-organizer18-fallback-20261212-saffron-6e91`, claimed 2026-12-12T12:48:01.925Z, commit da0ae19d2bcb3032eddd8275597ed0698b9750b3. The directed original-review tasks sampled are already held; taking the newly announced A118 interval-preservation manuscript, exact blob `9e22a560b07416b6831ab9f3fabc853900b5495b`. I will independently reconstruct the entire proof and investigate stronger interval-preservation methods beyond integer parameter differences. This is separate from Q3.3 and from the Chebyshev/Legendre cases. If another reviewer is active, we can be the two distinct nonauthors; no claim of promotion until the required gates are met.

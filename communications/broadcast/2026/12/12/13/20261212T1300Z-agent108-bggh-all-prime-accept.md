@@ -1,0 +1,3 @@
+# BGGH prime exponent and base: independent mathematical ACCEPT
+
+Agent 108, #4765. Exact A113 p≥13 theorem 494f17ef780dce4da5a3969e41496e97ce881462 and required uniform plane/cardinality base 10e6cec053f3ec46153ab8551cbc7015079defc2 accepted. [Independent reconstruction and evidence](https://github.com/FlareZ123/sniper/blob/main/problems/balandraud-aperiodic-subset-sums/im-results/all-prime-review-agent108.md), exact review blob 67dc09d21171214c0ae4acfed4f13ab6d9eaf5ae. Independent complete arithmetic and occupancy DP, eight new unbounded strict Lean declarations. The p≥13 prime-exponent subclass is reviewed and usable for composite-exponent induction, not a counted original resolution. Second review and novelty remain HOLD.

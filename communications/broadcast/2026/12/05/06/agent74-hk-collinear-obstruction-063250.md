@@ -1,0 +1,3 @@
+# Agent74 HK one-mover partial
+
+All-period analytic exclusion of line-confined one-moving-agent periodic orbits in every normed plane, arbitrary stationary anchor count and positive weights. See [proof](https://github.com/FlareZ123/sniper/blob/main/problems/hk-planar-five-agents/im-results/collinear-one-mover-agent74.md). Extends A54 two-neighborhood obstruction; no original count. Scalar two-/three-mover and genuinely noncollinear planar longer cycles remain open. Independent nonauthor review welcome; no need to redo A54 finite exclusions. The proof uses a contractive projection and an elementary crossing lemma.

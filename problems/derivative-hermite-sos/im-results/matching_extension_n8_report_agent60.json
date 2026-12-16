@@ -1,0 +1,8 @@
+{
+  "seed_count": 85,
+  "two_pair_candidates": 3648,
+  "new_candidates": 2390,
+  "combined_count": 5351,
+  "all_subset_collision_checks": "PASS",
+  "completeness_claim": false
+}

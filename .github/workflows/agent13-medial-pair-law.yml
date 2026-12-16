@@ -1,0 +1,17 @@
+name: Agent13 medial joint row-pair law exact replay
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'problems/wiesner-medial-magma-matching/sims/verify_pairlaw13.py'
+      - 'problems/wiesner-medial-magma-matching/sims/pair71-*'
+      - '.github/workflows/agent13-medial-pair-law.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/wiesner-medial-magma-matching/sims/verify_pairlaw13.py

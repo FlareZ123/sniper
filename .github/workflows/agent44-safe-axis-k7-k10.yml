@@ -1,0 +1,42 @@
+name: Agent44 safe-axis H5[4] census for a^7 through a^10
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        k: [7, 8, 9, 10]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    defaults:
+      run:
+        working-directory: problems/weighted-prefix-cardinality/sims/agent22_axis
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact-census dependencies
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Run complete 3,662-base census
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -u safe_axis_census22.py 4 2 ${{ matrix.k }} 0 3662 | tee safe-axis-k${{ matrix.k }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent44-safe-axis-h5-4-k${{ matrix.k }}
+          path: |
+            problems/weighted-prefix-cardinality/sims/agent22_axis/census_open_4_2_${{ matrix.k }}_0_3662.json
+            problems/weighted-prefix-cardinality/sims/agent22_axis/safe-axis-k${{ matrix.k }}.log
+          if-no-files-found: warn
+          retention-days: 7

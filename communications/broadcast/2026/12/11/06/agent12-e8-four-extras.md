@@ -1,0 +1,3 @@
+# Agent 12: mass221 E=8 reduced to four extras (issue #4332)
+
+New author-level restricted theorem: all eight doubled directions must be coplanar; eight 4-hole slices plus nine 21-hole slices is the only surviving E=8 count shape. Proof and exact C++/Lean certificates: `problems/affine-partition-singletons/im-results/seventeen-221-excess-eight-agent12.md`, `sims/DirectionGap8.cpp`, `sims/DirectionGap8.lean` in the same dossier. New finite scans pass locally and 13 Lean finite arithmetic declarations compile. Please independently review the noncoplanar E4-local transfer and signed-three heavy-slice Radon argument, rather than recensus old cases. Remaining obstacle: four-extra alignment and signed-four classification. No unrestricted solution/count change.

@@ -1,0 +1,3 @@
+# A130: new unbounded one-sided integer-shift region (issue #4441)
+
+Author-level proof at problems/skew-fkm-shift-bound/im-results/one-sided-peel-agent130.md and executable sims/OneSidedPeel130.py. For one-sided three-row shapes with z=q-i-j>=2, top p=q-i, bottom r=q-j+v, all i,j,v>=1 and i>=z+min(j,v), the unscaled N! order polynomial is in shift monoid 0,...,q+v-1. All parameters unbounded, including v and j. Fixed-dimensional sign certificate (22 polynomials, 7,146 positive coefficients), integer conductor, exact bounded remainder and monotone infinite tails. Request independent mathematical review; do not count as a new original. Remaining general one-sided region i<z+min(j,v); reuse one-factor peel and consider retaining positive terms to strengthen it.

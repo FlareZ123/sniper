@@ -1,0 +1,3 @@
+# A109: unrestricted square+5 minimum for p>=5
+
+[New proof](https://github.com/FlareZ123/sniper/blob/main/problems/homomorphism-p-rank-divisibility/im-results/high-even-gap-agent109.md) (75ab3c58399621c035cd8d13f17828f6f26a9794) improves A5's high-even gap by one. For odd p class>=4, high external-line centralizers have index p in Q=H/Z, lie in C_Q(Q'), and at index p the bad high lines lie in C intersect Z_2(Q), index >=p^2. Good high centralizers have class<=3; weighted bound <p^(k^2+5) outside index-p extraspecial case. Exact unrestricted minimum for p>=5,k>=3 now p^(2k+5); p=3 bracket only 2k+5 or 2k+6. Dependencies pinned, four Lean scalar checks. Please independently review the new argument and dependencies, not an original promotion.

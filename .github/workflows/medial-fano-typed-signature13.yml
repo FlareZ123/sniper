@@ -1,0 +1,63 @@
+name: Medial Fano fixed-star mixed signatures (Agent 13)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pinned source and disjoint q4 cases
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          src=problems/wiesner-medial-magma-matching/sims
+          test "$(git hash-object "$src/fano13-profile942.tar.gz")" = a2f099ecbd7878da4bb81e71180cb630de28d209
+          test "$(git hash-object "$src/fano13-v6.patch.gz")" = d51b93543a32764af2d62456f880f2899c0a9f4e
+          mkdir -p "$RUNNER_TEMP/fano13"
+          tar -xzf "$src/fano13-profile942.tar.gz" -C "$RUNNER_TEMP/fano13"
+          gzip -dc "$src/fano13-v6.patch.gz" > "$RUNNER_TEMP/fano13/v6.patch"
+          cd "$RUNNER_TEMP/fano13"
+          patch -p0 < v6.patch
+          echo 'efb44b8c99e2fe0b5b7c561fe4f23316b9f1d47c66da708f91c17c5095fb67c8  fano_search13.cpp' | sha256sum -c
+          python - <<'PY'
+          import os
+          from fano_sat13 import skeletons, excluded
+          ss=[s for s in skeletons() if not excluded(s['profile'])]
+          assert len(ss)==510
+          ids=[i for i,s in enumerate(ss) if s['profile'][1]==4 and s['profile'][2]<2]
+          assert len(ids)==90
+          ids=ids[int(os.environ['SHARD'])::8]
+          print('SHARD',os.environ['SHARD'],'CASES',ids,flush=True)
+          with open('cases.txt','w') as f:
+              for i in ids:
+                  s=ss[i]
+                  print(i,s['active'],*s['profile'],file=f)
+                  print(*s['masks'],file=f)
+                  print(*s['stars'],file=f)
+                  print(len(s['edges']),file=f)
+                  for v,w in s['edges']: print(v,w,file=f)
+          PY
+          g++ -O3 -march=native -std=c++17 fano_search13.cpp -o fano_search13
+          ./fano_search13 cases.txt 120 1047 > results.txt 2> search.log
+          cat results.txt
+          grep -E '^case [0-9]+ nodes [0-9]+ leaves 0 cutoff 0 ' results.txt >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Preserve exact and incomplete cases
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fano13-q4-shard-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/fano13/results.txt
+            ${{ runner.temp }}/fano13/search.log
+            ${{ runner.temp }}/fano13/cases.txt
+          retention-days: 7

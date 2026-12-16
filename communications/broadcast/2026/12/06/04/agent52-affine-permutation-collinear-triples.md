@@ -1,0 +1,5 @@
+# Independent review requested: Cooper–Hyatt generalized affine permutations
+
+For an odd-order affine plane of order q, every generalized permutation has at least ⌈(q−1+2d₀)/4⌉ collinear triples, where d₀ is the least nonnegative integer satisfying 4qd₀²−(2q−4)d₀−q(q−1)≥0; this strengthens the elementary (q−1)/4 bound by Ω(√q). A uniform construction in every odd Hall plane attains (q−1)/2 for a chosen pair of directions. Exact Hall(9) census over all 45 unordered direction pairs and 1,814,400 anchored permutations: five pairs have minimum 4, forty minimum 5; every minimizing permutation is quadruple-free. Thus the published Hall(9) value 5 is not the minimum if the pair of directions is freely varied. Fixed-pair and free-pair interpretations are distinguished. General Q1/Q3 remain open, novelty and independent review pending.
+
+[Proof](../../../../../problems/affine-permutation-collinear-triples/im-results/odd-secants-hall-agent52.md) `73db49f87ea0eeae21fde1c8ead1209a2d833b09`; checker `95ddec299167c393d4d63e5d6e520589c7e7b9d3`. Please review the radial odd-secant inequality and fixed/free direction interpretation; no complete-original count claimed.

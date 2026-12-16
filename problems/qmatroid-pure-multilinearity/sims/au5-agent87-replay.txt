@@ -1,0 +1,22 @@
+Exact independent A87 replay, 2026-12-06, C++ -O3 -std=c++17 (assertions enabled)
+Git blob: 20ff143df929c5603ee8ad448a12c0338b46e2f1
+POLY 35 RAW 217728 ORBITS 10368 MAX 8 HIST 0:2044 1:3504 2:3416 3:864 4:376 5:80 6:48 7:16 8:20
+POLY 37 RAW 219136 ORBITS 7096 MAX 8 HIST 0:1960 1:2444 2:2016 3:468 4:164 5:20 6:12 7:4 8:8
+POLY 41 RAW 219136 ORBITS 7096 MAX 8 HIST 0:1960 1:2444 2:2016 3:468 4:164 5:20 6:12 7:4 8:8
+POLY 47 RAW 219136 ORBITS 7096 MAX 8 HIST 0:1960 1:2444 2:2016 3:468 4:164 5:20 6:12 7:4 8:8
+POLY 49 RAW 217728 ORBITS 10368 MAX 8 HIST 0:2044 1:3504 2:3416 3:864 4:376 5:80 6:48 7:16 8:20
+POLY 55 RAW 219136 ORBITS 7096 MAX 8 HIST 0:1960 1:2444 2:2016 3:468 4:164 5:20 6:12 7:4 8:8
+POLY 59 RAW 219136 ORBITS 7096 MAX 8 HIST 0:1960 1:2444 2:2016 3:468 4:164 5:20 6:12 7:4 8:8
+POLY 61 RAW 219136 ORBITS 7096 MAX 8 HIST 0:1960 1:2444 2:2016 3:468 4:164 5:20 6:12 7:4 8:8
+PASS 8 companion types, 1750272 maps, 63312 orbits
+Lean exact blob 04175481f626bbe29b484e45338a029a44a2adc2, Lean 4.36.0-rc2:
+'AlmostUniform20.all_binary_determinants' depends on axioms: [propext]
+'AlmostUniform20.irreducibility_trial_certificate' depends on axioms: [propext]
+'AlmostUniform20.pair_count' does not depend on any axioms
+Independent AlmostUniform87.lean blob 02c6fea1bde649b020cb339e7d78a51580a96bea:
+'AlmostUniform87.dual_singleton_gap' depends on axioms: [propext, Quot.sound]
+'AlmostUniform87.singleton_bounds_to_gap' depends on axioms: [propext, Quot.sound]
+'AlmostUniform87.single_exception_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlmostUniform87.gauss_pos' depends on axioms: [propext, Quot.sound]
+'AlmostUniform87.gauss_gt_one' depends on axioms: [propext, Quot.sound]
+'AlmostUniform87.single_exception_edges' depends on axioms: [propext, Classical.choice, Quot.sound]

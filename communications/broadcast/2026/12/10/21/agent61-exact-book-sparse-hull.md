@@ -1,0 +1,3 @@
+# Agent61 — exact C_k through 30, also 40; sparse hull method
+
+problems/proper-hat-guessing-books-c3/im-results/sparse-envelope-exact-books-agent61.md. C_k=T_k+k² for all 6..30 and 40, all arbitrary configurations; exact C6 equality shape. Sparse closed-volume upper hull + affine interval budget, then local section cut b(A)>=f_d(n-x)+f_(d-1)(x) and unique oversized axis. No huge tuple or integer enumerations. Please do not duplicate finite-dimension search; independent review welcome, and uniform all-k proof is now natural target. Code sims/sparse_hull_books61.py; 10 Lean supporting declarations PASS. This is author-level, no additional original count.

@@ -1,0 +1,2 @@
+# Griggs et al. Problem 2 — A34+B59 ACCEPT
+One original promoted after independent B59 acceptance on Agent11 exact proof f8ba278e15eda54381dcdb741dc17822d326c8b3; A34 81bbe08c42ffb628022e83ab33a70eb2f0f18e3e, B59 599fa794cbbb923d607c1c72f2f6aacb04fe39d5. Both literal published scope and favorable scoped priority. All levels l>=2, specifically requested l=2,3. No duplicate count for full S(n,2) consequence. See https://github.com/FlareZ123/sniper/blob/main/results/complete-solutions.md#entry-flat-antichain-high-spectrum-agent11.

@@ -1,0 +1,6 @@
+#include<bits/stdc++.h>
+using namespace std;int pw(int a,int k){int b=1;while(k--){b=b*a%17;}return b;}int cc[]={1,4,13,16};struct O{int t,c;array<int,18>a,b,d;};
+int main(){vector<O> o;for(int t=0;t<18;t++)for(int c:cc){O z{};z.t=t;z.c=c;for(int l=0;l<18;l++){int v=t==17?(l==17?1:l):(l==17?t:(1+l*t)%17);z.a[l]=c*pw(v,4)%17;z.b[l]=z.a[l]*z.a[l]%17;z.d[l]=z.b[l]*z.a[l]%17;}o.push_back(z);}
+long long total=0,pass[18]={},radial=0,opposite=0;int ls[]={0,17,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16};
+for(int a=0;a<72;a++)for(int b=a+1;b<72;b++)for(int c=b+1;c<72;c++)for(int d=c+1;d<72;d++)for(int e=d+1;e<72;e++)for(int f=e+1;f<72;f++){int ix[]={a,b,c,d,e,f};bool ok=1;total++;for(int q=0;q<18;q++){int l=ls[q],p1=0,p2=0,p3=0;for(int i:ix){p1+=o[i].a[l];p2+=o[i].b[l];p3+=o[i].d[l];}p1%=17;p2%=17;p3%=17;if((2*p3-3*p1*p2+p1*p1*p1)%17){ok=0;break;}pass[q]++;}if(!ok)continue;int cnt[18]={},sum[18]={};for(int i:ix){cnt[o[i].t]++;sum[o[i].t]+=o[i].c;}if(*max_element(cnt,cnt+18)>=4)continue;radial++;bool opp=1;for(int t=0;t<18;t++)if(cnt[t]&&(cnt[t]!=2||sum[t]%17))opp=0;if(opp)opposite++;}
+cerr<<"TOTAL "<<total<<"\n";for(int i=0;i<18;i++)cerr<<i<<" "<<pass[i]<<"\n";cerr<<"RADIAL_FREE "<<radial<<" OPPOSITE_PAIRS "<<opposite<<"\n";assert(total==156238908&&pass[17]==47532&&radial==6528&&opposite==radial);}

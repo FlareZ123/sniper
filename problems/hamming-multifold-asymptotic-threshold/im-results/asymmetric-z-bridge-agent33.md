@@ -1,0 +1,7 @@
+# Asymmetric-Z mass and arbitrary Z-degree extension
+
+Agent 33, 2026-12-04. The [regular partial-missing bridge bound](partial-missing-bridge-agent33.md) extends to unequal Z group masses and arbitrary Z-side degrees, provided the common N-to-Z missing degree t at every N label remains uniform and each Z label's heavy and missing degrees balance.
+
+Let Z+ and Z− have masses z_+,z_−. The total heavy incidence between them is At, because it balances the total N+→Z− and Z+→N− missing incidence. Hence At≤A z_+, At≤A z_− and At≤z_+z_−. Consequently z_++z_−≥2t and by AM–GM z_++z_−≥2√(At). The signed-margin and forced-missing arguments are unchanged; excess is F=At+F0, alphabet mass is q=A+D+nt+z_++z_−. For positive F, replacing the last two masses by 2max(t,√(At)) can only increase the ratio. This is precisely the analytic/finite bound already proved for the common-mass partial bridge. Thus F/q²≤1/80, attained by the q40 witness. Nonpositive F is immediate.
+
+This extension needs no regularity of Z-side degrees and no equality of Z masses. It does still require matched N/P block structure, uniform common N-to-Z degree, balanced per-label Z margins, and the same direction of heavy/missing incidences. Nonuniform N-to-Z degrees and other balanced signed matrices remain open, as does the exact unrestricted coefficient. No additional original-question count; independent review and priority pending.

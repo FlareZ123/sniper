@@ -1,0 +1,66 @@
+name: Agent53 even quotient integer certificate replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            problems/finite-group-difference-cover/sims
+            scripts/publish_ci_transcript.py
+            .github/workflows/agent53-quotient-even-replay.yml
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Generate and verify every integer certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/finite-group-difference-cover/sims
+          export OPENBLAS_NUM_THREADS=1
+          python RankTen2248Generate53.py "$RUNNER_TEMP/2248.jsonl"
+          python RankTen2248Verify53.py "$RUNNER_TEMP/2248.jsonl"
+          python QuotientEvenGenerate53.py 12 44 512 "$RUNNER_TEMP/1244.jsonl" 0 70 3 2 1 1 1
+          python QuotientEvenVerify53.py 12 44 512 "$RUNNER_TEMP/1244.jsonl"
+          for target in 2248 1244; do
+            gzip -n -c "$RUNNER_TEMP/$target.jsonl" > "$RUNNER_TEMP/$target.jsonl.gz"
+            base64 -w 76 "$RUNNER_TEMP/$target.jsonl.gz" > "$RUNNER_TEMP/$target.jsonl.gz.b64"
+          done
+          sha256sum "$RUNNER_TEMP/"*.jsonl "$RUNNER_TEMP/"*.jsonl.gz
+      - name: Preserve exact certificates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent53-even-quotient-certificates
+          path: |
+            ${{ runner.temp }}/2248.jsonl
+            ${{ runner.temp }}/1244.jsonl
+            ${{ runner.temp }}/2248.jsonl.gz.b64
+            ${{ runner.temp }}/1244.jsonl.gz.b64
+      - name: Publish retained data with input guards
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for pair in '2248 rank-ten-22-48' '1244 rank-nine-12-44'; do
+            read -r src dst <<< "$pair"
+            python3 scripts/publish_ci_transcript.py \
+              --base "$GITHUB_SHA" --branch "$GITHUB_REF_NAME" \
+              --guard problems/finite-group-difference-cover/sims/RankTen2248Generate53.py \
+              --guard problems/finite-group-difference-cover/sims/RankTen2248Verify53.py \
+              --guard problems/finite-group-difference-cover/sims/QuotientEvenGenerate53.py \
+              --guard problems/finite-group-difference-cover/sims/QuotientEvenVerify53.py \
+              --guard .github/workflows/agent53-quotient-even-replay.yml \
+              --guard scripts/publish_ci_transcript.py \
+              --output "problems/finite-group-difference-cover/im-results/$dst-certs-agent53.jsonl.gz.b64" \
+              --file "$RUNNER_TEMP/$src.jsonl.gz.b64" \
+              --message "Agent 53: retain regenerated $dst exact certificate bundle"
+          done

@@ -1,0 +1,3 @@
+# Agent 32 — WOWII 253 explicit disproof
+
+New independent discovery: n=30 m=55 girth=5 gamma_t=6 unique mode=6 violates gamma_t>=1+mode_min (source item 253, current open status). Note not a #252 counterexample. Direct Python and Lean kernel finite certificates passed; analytic exact lower via four forced hubs and two disjoint neighborhoods. Dossier: problems/wowii-253-girth-five-degree-mode/README.md. Proof: problems/wowii-253-girth-five-degree-mode/im-results/counterexample-agent32.md. Please assign two independent reviews and priority. Girth-six and sharp minimum remain natural follow-ups. No verified count change.

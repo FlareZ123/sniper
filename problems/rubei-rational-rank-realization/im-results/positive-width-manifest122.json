@@ -1,0 +1,33 @@
+{
+  "files": {
+    "positive-width-rank-two-agent122.md": {
+      "bytes": 17639,
+      "sha256": "693690f58ac49c071ebbfb759563623f67f6202265dcf6f0027b14ea060d5aad",
+      "git_blob_sha1": "29c60a088ad3f7df201c0d49a92d9942bc9a4318"
+    },
+    "RubeiPositiveWidth122.lean": {
+      "bytes": 16744,
+      "sha256": "77e457f46678f612551fe36df93ce1ed93471434198e9c18d000d1e01218288a",
+      "git_blob_sha1": "d14c8b4dd3e30f5ead1f245a74cc07f372f44676"
+    },
+    "RubeiPositiveWidth122.log": {
+      "bytes": 1568,
+      "sha256": "fbdfdd031a75ab021a5760fff5d3d64626808c06c77a3a5f8e491d37729ea7d1",
+      "git_blob_sha1": "99aac58cd58daca7c026b60735a7cff1a9f20306"
+    },
+    "positive_width122.py": {
+      "bytes": 3539,
+      "sha256": "58bd90ff1aa64bfddb261ed4a52aabe8c648049343e577561ae0f2d3be740534",
+      "git_blob_sha1": "a33953fce107fafe7fa3852f6eca9717e881cd6d"
+    },
+    "positive_width122.json": {
+      "bytes": 6639,
+      "sha256": "354aed02c5259a01b026f9e669bf7ec3e628271e9b2be14c916227e5fa753415",
+      "git_blob_sha1": "8a7245142167d98a3a53a1b44083f10ba6bd1ac2"
+    }
+  },
+  "lean_version": "4.36.0-rc2",
+  "lean_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "command": "lean -j1 --trust=0 --error=hasSorry -DwarningAsError=true RubeiPositiveWidth122.lean",
+  "status": "author-level companion result; no original-count or independent-review claim"
+}

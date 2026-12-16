@@ -1,0 +1,9 @@
+import SniperAuditSource
+#check @ThresholdBlock.finite_certificate
+#print axioms ThresholdBlock.finite_certificate
+#check @ThresholdBlock.bound_for_mask
+#print axioms ThresholdBlock.bound_for_mask
+#check @ThresholdBlock.cycle_witness
+#print axioms ThresholdBlock.cycle_witness
+#check @ThresholdBlock.dom_witnesses
+#print axioms ThresholdBlock.dom_witnesses

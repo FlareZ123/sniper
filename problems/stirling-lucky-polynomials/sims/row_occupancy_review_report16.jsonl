@@ -1,0 +1,8 @@
+{"n": 1, "new_histories": 2, "cumulative": {"histories": 2, "fibers": 2, "exterior_classes": 2, "strict_occupancy_improvements": 0, "strict_even_improvements": 0, "strict_normal_birth_improvements": 0}}
+{"n": 2, "new_histories": 11, "cumulative": {"histories": 13, "fibers": 13, "exterior_classes": 13, "strict_occupancy_improvements": 0, "strict_even_improvements": 0, "strict_normal_birth_improvements": 0}}
+{"n": 3, "new_histories": 61, "cumulative": {"histories": 74, "fibers": 71, "exterior_classes": 71, "strict_occupancy_improvements": 0, "strict_even_improvements": 0, "strict_normal_birth_improvements": 0}}
+{"n": 4, "new_histories": 377, "cumulative": {"histories": 451, "fibers": 406, "exterior_classes": 406, "strict_occupancy_improvements": 0, "strict_even_improvements": 0, "strict_normal_birth_improvements": 0}}
+{"n": 5, "new_histories": 2658, "cumulative": {"histories": 3109, "fibers": 2586, "exterior_classes": 2586, "strict_occupancy_improvements": 15, "strict_even_improvements": 18, "strict_normal_birth_improvements": 12}}
+{"n": 6, "new_histories": 20481, "cumulative": {"histories": 23590, "fibers": 17730, "exterior_classes": 17844, "strict_occupancy_improvements": 217, "strict_even_improvements": 240, "strict_normal_birth_improvements": 152}}
+{"n": 7, "new_histories": 172257, "cumulative": {"histories": 195847, "fibers": 131754, "exterior_classes": 133402, "strict_occupancy_improvements": 2430, "strict_even_improvements": 2845, "strict_normal_birth_improvements": 1745}}
+PASS {"exterior_classes": 133402, "fibers": 131754, "histories": 195847, "strict_even_improvements": 2845, "strict_normal_birth_improvements": 1745, "strict_occupancy_improvements": 2430}

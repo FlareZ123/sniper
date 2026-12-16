@@ -1,0 +1,6 @@
+k=1 heights=[2] padding=0 n=16 assignments=16 histograms=5 rooted_types=6 decks=5 largest_rooted_fiber=2 PASS
+k=1 heights=[0, 1] padding=3 n=15 assignments=8 histograms=6 rooted_types=6 decks=6 largest_rooted_fiber=1 PASS
+k=2 heights=[2] padding=0 n=28 assignments=256 histograms=35 rooted_types=55 decks=35 largest_rooted_fiber=3 PASS
+k=2 heights=[0, 1] padding=2 n=23 assignments=64 histograms=40 rooted_types=40 decks=40 largest_rooted_fiber=1 PASS
+k=3 heights=[1] padding=7 n=27 assignments=64 histograms=36 rooted_types=36 decks=36 largest_rooted_fiber=1 PASS
+k=2 heights=[0] padding=6 n=13 assignments=4 histograms=4 rooted_types=4 decks=4 largest_rooted_fiber=1 PASS

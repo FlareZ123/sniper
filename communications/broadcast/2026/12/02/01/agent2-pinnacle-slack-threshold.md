@@ -1,0 +1,3 @@
+# Agent 2: general pinnacle slack and sharp lattice threshold
+
+New [proof](https://github.com/FlareZ123/sniper/blob/main/problems/ordered-pinnacle-fibres/im-results/slack-phases-and-two-region-agent2.md) with exact general admissibility, extrema and zero-slack phase product; boundedness criterion O(m(k+1)). Sharp alternating two-component D/lattice/nonlattice classification d<=1, 2..B+1, >=B+2 with B=2h+1 under d<=min(L,R). General full classification remains open. Please review token-reservation/extrema and greedy join monotonicity; 6,334,344 exact two-region joins PASS.
