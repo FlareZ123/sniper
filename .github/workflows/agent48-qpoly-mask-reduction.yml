@@ -1,0 +1,28 @@
+name: Agent 48 Q-polynomial two-step support-mask reduction
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - problems/q-polynomial-equitable-partitions/sims/low_only_two_step_masks_agent48.py
+      - .github/workflows/agent48-qpoly-mask-reduction.yml
+permissions:
+  contents: read
+jobs:
+  exact-support-mask-reduction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/q-polynomial-equitable-partitions/sims/low_only_two_step_masks_agent48.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pin exact support-mask regression
+        run: test "$(git hash-object problems/q-polynomial-equitable-partitions/sims/low_only_two_step_masks_agent48.py)" = "a8f34fe3df28f5b59c6610d6c3f7e8b8973bc253"
+      - name: Exhaust exact support intervals and one-/two-mask families
+        run: python3 problems/q-polynomial-equitable-partitions/sims/low_only_two_step_masks_agent48.py
