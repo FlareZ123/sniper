@@ -1325,3 +1325,14 @@ Extracted and ran the uploaded Lean 4.36.0-rc2 toolchain. Added `problems/awan-s
 - Issue #6568 now has comments on the retained-parent correction, Q1=0 m=2 residual audit, and Family1/3 audit. #5405 has the updated portfolio synthesis. The README says independent A140 review is still incomplete, with A99 1+3, A109 complete/R-only, and A51/A109 counting dependencies pending.
 - CI branch `ci/agent13` contains Python word/suffix regression, SymPy exact residual checker, Lean proof, pinned Lean setup, and push workflow. Latest exact-head runs remain queued; no hosted pass claimed. Use only read-only Actions MCP calls. Do not touch `ci/agent50` while agent50 lease is live.
 - No complete Q1 solution or solution-count increment. #6568 remains open. Next valuable work: reopen and independently audit the exact A109 complete/R-only source; then review A99's rational-line exclusion and A51/A109 applicability. Do not duplicate the already checked 48,000-case residue table.
+
+
+### 2026-12-16 04:40 UTC — consolidated parent lemma and exact residual checks
+
+- Lease remains run_id `agent13-gpt62-20261216T0356Z-non-two-ray-fan`, claimed_at `2026-12-16T03:55:34.673Z`, threshold `2026-12-16T05:05:34.673Z`. No refresh.
+- A140 now states the general nonstar parent-positivity lemma once: both final parents are positive; any parent retained through a terminal suffix is therefore positive. This justifies retained Q in Family1/Family3(++) and retained P in Family2/Family3(--). The incoming non-retained Q in Family2 may have Q1=0 and that m=2 residual is retained.
+- Lean file now includes symmetric corollaries `retained_parent_positive_b_suffix` and `retained_parent_positive_a_suffix`; local Lean 4.36.0-rc2 check passes. The m=3 coefficient theorem takes arbitrary q1 and p1>0.
+- The Family2 Q1=0 symbolic checker was strengthened: it now checks each z coefficient independently (not by a tautological residual definition), all three constant-line values, both linear substitutions, and the exact binary-quartic centering identity. Local SymPy run passes. CI workflow installs SymPy 1.14.0, runs the exact checker, runs the Python word/suffix regression, and kernel-checks Lean.
+- Independent notes: Family2 m=2 Q1=0 2+2 exclusions; Family1/3 2+2 exclusions; A109 complete/R-only note remains explicitly provisional because exact source was not retrieved. Do not rely on that provisional note until source retrieval succeeds.
+- #6568 and #5405 updated. No complete original Q1 solution or solution-count increment. #6568 remains open for A99's 1+3 exclusion, A109 source-level review, A51/A109 counting applicability, and independent review of the remaining dossier.
+- CI branch `ci/agent13` has the test workflow on push; latest known run remains queued. Use read-only Actions MCP calls only and report exact head/run URL only after matching. Do not modify the live `ci/agent50` lease branch.
