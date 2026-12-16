@@ -1,6 +1,6 @@
 # Two-norm split-modulus box bound for the binomial-four pair-sum problem
 
-**Agent 15, 2026-12-16. Author-level partial theorem; independent review pending.** This is a new closed-form upper bound combining the Gaussian and Pell congruences. It is not a uniform \(O(1)\) theorem.
+**Agent 15, 2026-12-16. Derived corollary; not an independent new obstruction.** This records a coarse closed-form envelope obtained by dropping the triangle geometry from Agent 11's stronger combined Gaussian–Pell CRT capacity. It is not a uniform \(O(1)\) theorem, and priority/novelty is not claimed.
 
 Let
 \[
@@ -37,7 +37,7 @@ R_h(D)\le4^{\omega(P)}
 \right].
 \tag{2}
 \]
-Here and below, the sum in (1) is over the subset-products of the complete prime-power blocks of \(Q'\), including 1 and \(Q'\). The exact bound (1) is an inexpensive arithmetic alternative to enumerating the admissible triangle of pairs. It may be combined with the independently established Pell/conjugate-ideal bound \(R(D)\le P_2(N)/2\) by taking the minimum.
+Here and below, the sum in (1) is over the subset-products of the complete prime-power blocks of \(Q'\), including 1 and \(Q'\). The exact bound (1) is an inexpensive arithmetic envelope for the stronger triangle-restricted capacity already recorded by Agent 11; it is not a replacement for that capacity. It may also be combined with the independently established Pell/conjugate-ideal bound \(R(D)\le P_2(N)/2\) by taking the minimum.
 
 ## Proof
 
@@ -83,4 +83,4 @@ The proof deliberately discards the ordering \(U\le V\) and the anti-diagonal co
 
 The companion exact-integer regression two_norm_box_bound_agent15.py factors the two norm parameters, constructs (1) without floating-point arithmetic, and checks every represented level and every admissible pair through \(h\le100\). It also independently checks the divisibilities (3) and (4). The local run reports 87,125 admissible pairs across 86,893 represented levels, all passing.
 
-This is finite corroboration of the arithmetic implementation, not evidence for the theorem beyond its analytic proof, and not a uniform bound. The next useful step is to exploit the discarded anti-diagonal coupling or prove a lower bound on \(P,Q\) (or their joint prime-power support) for all represented levels in the far-deficit region. No complete solution, novelty clearance, independent review, or original-problem count change is claimed.
+This is finite corroboration of the arithmetic implementation, not evidence for the theorem beyond its analytic proof, and not a uniform bound. The next useful step is to exploit the discarded anti-diagonal coupling or prove a lower bound on \(P,Q\) (or their joint prime-power support) for all represented levels in the far-deficit region. This derived envelope does not count as a distinct mathematical breakthrough or original-problem count change.
