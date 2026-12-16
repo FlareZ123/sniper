@@ -23,6 +23,13 @@ def check_budget(alpha, beta, j1, c, eta):
     return gamma, h, exponent_per_k, low_per_k
 
 
+def compatibility_ratio(alpha, j1, c, c0, power, eta):
+    beta = c0 * eta**power
+    gamma = alpha * (-math.log1p(-beta)) / j1
+    required_rhs = gamma / (8.0 * math.exp(2.0) * math.log(2.0))
+    return c * eta / required_rhs
+
+
 def poisson_atoms(mu):
     e = math.exp(-mu)
     return (e, e * mu * mu / 2.0, e * mu, e * mu**3 / 6.0)
@@ -49,12 +56,19 @@ def main():
             minimum = min(minimum, *vals)
             atom_checks += 1
         assert minimum > 0.0
+    power_checks = 0
+    for power in (2, 4, 8):
+        ratios = [compatibility_ratio(0.5, 4, 1.0, 0.1, power, eta)
+                  for eta in (1e-2, 1e-3, 1e-4)]
+        assert ratios[1] > ratios[0] * 5.0
+        assert ratios[2] > ratios[1] * 5.0
+        power_checks += len(ratios)
     for k in (1, 2, 7, 31, 100, 1000):
         for h in (0.001, 0.01, 0.1, 0.25):
             nmax = math.ceil(h * k) - 1
             for n in range(max(0, nmax + 1)):
                 assert 2.0**n <= math.exp(h * k * math.log(2.0)) * (1.0 + 1e-12)
-    print(f"PASS: {checked} parameter combinations; {atom_checks} Poisson-atom samples; low-count weight bound.")
+    print(f"PASS: {checked} fixed-beta parameter combinations; {atom_checks} raw Poisson-atom samples; {power_checks} eta-power obstruction checks; low-count weight bound.")
 
 
 if __name__ == "__main__":
