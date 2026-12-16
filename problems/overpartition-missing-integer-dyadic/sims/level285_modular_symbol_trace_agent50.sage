@@ -67,6 +67,7 @@ for d in divs:
     level_data[d] = (ss_count, cusp_count, traces_d)
 
 print("divisor_level_odd_ray_moments_mod256")
+sector_cumulative = {}
 for t in sorted(targets):
     moments = {}
     for d in divs:
@@ -95,6 +96,10 @@ for t in sorted(targets):
             total += (-1) ** (len(Sset) - len(Tset)) * term
         sectors[tuple([3, 5, 19][i] for i in sorted(Tset))] = total % 32
     print("t", t, "ordinary_split_sector_class_number_sums_mod32", sectors)
+    sector_cumulative[t] = {
+        mask: sectors[tuple([3, 5, 19][i] for i in range(3) if (mask >> i) & 1)]
+        for mask in range(8)
+    }
 
 
 # Independent reduced-form audit of the Deuring point-count formula.
@@ -102,7 +107,7 @@ for t in sorted(targets):
 # invariant-line dictionary, against the modular-symbol point counts.
 import sys
 sys.path.insert(0, "problems/overpartition-missing-integer-dyadic/sims")
-from test_deuring_trace_bridge_agent50 import direct_ordinary_moments
+from test_deuring_trace_bridge_agent50 import direct_ordinary_moments, direct_sign_sectors
 
 audit_targets = (1, 3, 5, 7, 9, 15, 17)
 for t in audit_targets:
@@ -114,3 +119,26 @@ for t in audit_targets:
         assert point_count == direct[d] % 256, (
             "Deuring/modular-symbol mismatch", t, d, point_count, direct[d])
     print("PASS direct reduced-form Deuring vs X0(d) point counts mod256, t", t)
+
+# Exact-order inversion is checked independently in each of the eight
+# local Frobenius split sectors, not merely after summing all sectors.
+direct_cumulative = {t: direct_sign_sectors(t) for t in audit_targets}
+exact_trace = {}
+exact_direct = {}
+for t in audit_targets:
+    lower = [d for d in audit_targets if d < t and t % d == 0]
+    exact_trace[t] = {}
+    exact_direct[t] = {}
+    for mask in range(8):
+        exact_trace[t][mask] = (
+            sector_cumulative[t][mask]
+            - sum(exact_trace[d][mask] for d in lower)
+        ) % 32
+        exact_direct[t][mask] = (
+            direct_cumulative[t][mask]
+            - sum(exact_direct[d][mask] for d in lower)
+        )
+        assert exact_trace[t][mask] == exact_direct[t][mask] % 32, (
+            "exact-order Deuring sector mismatch", t, mask,
+            exact_trace[t][mask], exact_direct[t][mask])
+    print("PASS exact-order eight-sector trace vs direct forms mod32, t", t)
