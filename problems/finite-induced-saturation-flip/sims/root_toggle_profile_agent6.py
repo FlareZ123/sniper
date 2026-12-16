@@ -148,6 +148,28 @@ class RootToggleProfileTests(unittest.TestCase):
                 common_b = n // 4 - s
                 self.assertGreaterEqual(common_b, threshold)
 
+    def test_low_pair_common_row_profile_spectrum(self):
+        from math import comb
+        for t in range(2, 101):
+            n_distinct = 2 * t - 2
+            n_same = 2 * t - 1
+            distinct_counts = [
+                4 * comb(n_distinct, a) * 3 ** (n_distinct - a)
+                for a in range(n_distinct + 1)
+            ]
+            same_counts = [
+                comb(n_same, a) * 3 ** (n_same - a)
+                for a in range(n_same + 1)
+            ]
+            self.assertEqual(sum(distinct_counts), 4 ** (2 * t - 1))
+            self.assertEqual(sum(same_counts), 4 ** (2 * t - 1))
+            for a, count in enumerate(distinct_counts):
+                self.assertGreater(count, 0)
+                self.assertEqual(2 * t + 2 * a, 6 * t - 2 * (2 * t - a))
+            for a, count in enumerate(same_counts):
+                self.assertGreater(count, 0)
+                self.assertEqual(2 * t + 2 * a, 6 * t - 2 * (2 * t - a))
+
     def test_tight_endpoint_role_table(self):
         for t in range(2, 101):
             q, m = 6 * t, 12 * t - 2
