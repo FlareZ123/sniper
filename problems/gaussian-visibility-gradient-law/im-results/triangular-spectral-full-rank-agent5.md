@@ -8,6 +8,8 @@ MathOverflow Question 508304 asks whether the expected normalized Hausdorff meas
 
 ## Theorem
 
+Throughout, the spectral convention is r(t)=integral exp(i xi t) mu(dxi), so Var(g'(0))=integral xi^2 mu(dxi).
+
 Let n >= 1. Let g_0,...,g_{n-1} be independent centered stationary real Gaussian processes with compactly supported atomless spectral measures and Var(g_j'(0))=1. Suppose the spectral measure of g_0 is absolutely continuous, mu_0(dxi)=rho_0(xi) dxi with rho_0 in L1, and rho_0 is positive almost everywhere on a nonempty interval. Fix any nonvertical direction with horizontal unit vector e and vertical-to-horizontal slope m != 0. Choose an orthogonal coordinate change R whose first horizontal axis is e, and define, in rotated coordinates y=R^T x,
   H_lambda(x) = lambda^{-1} g_0(lambda y_1)
                 + sum_{j=2}^n g_{j-1}(y_j).
