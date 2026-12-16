@@ -17,7 +17,6 @@ theorem archdeacon_second_deletion_ge147
 
 theorem archdeacon_uniform_147_forces_all
     (a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 : Nat)
-    (hcap : a1 <= 150)
     (horder : a2 <= a1 ∧ a3 <= a2 ∧ a4 <= a3 ∧ a5 <= a4 ∧
       a6 <= a5 ∧ a7 <= a6 ∧ a8 <= a7 ∧ a9 <= a8 ∧
       a10 <= a9 ∧ a11 <= a10)
