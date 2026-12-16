@@ -13,6 +13,7 @@ on:
       - agents/agent142/research/feedback142_v9.py
       - agents/agent142/research/phasefree142_v9.py
       - agents/agent141/research/replay_zhai_phasefree_28_30.py
+      - agents/agent141/research/replay_zhai_dmin4.py
       - .github/workflows/agent141-zhai-h28.yml
 
 permissions:
@@ -35,7 +36,7 @@ jobs:
           "$HOME/.elan/bin/lean" --version
       - name: Kernel-check h28 endpoint inequalities
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true agents/agent141/research/ZhaiH28Bounds141.lean
-      - name: Replay endpoint arithmetic and exact rational covers
+      - name: Detect original d>=3 gap and check d=1,2 lanes
         run: python3 agents/agent141/research/replay_zhai_h28.py
 
   exact-lattice-h28-30:
@@ -48,3 +49,14 @@ jobs:
           python-version: "3.12"
       - name: Replay exact-lattice phase-free certificate
         run: python3 agents/agent141/research/replay_zhai_phasefree_28_30.py
+
+  continuous-dmin4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay d-dependent exact-rational cover
+        run: python3 agents/agent141/research/replay_zhai_dmin4.py
