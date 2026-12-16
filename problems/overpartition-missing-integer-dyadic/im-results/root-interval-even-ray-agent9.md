@@ -84,7 +84,7 @@ B_{2k}\equiv
 C_a(T;L_1,U_1)+C_a(T;L_2,U_2)+C_a(T;L_3,U_3)
 \right)\pmod2.
 $$
-The three intervals are disjoint shell branches, so this is an exact decomposition, not an approximation or sampling scheme.
+The three intervals represent the three shell indicators and are counted with multiplicity modulo 2; in particular the common boundary x=T in S1 and S2 is deliberately counted twice and cancels. This is an exact indicator decomposition, not an approximation or sampling scheme.
 
 ## Exact 2-adic layer refinement
 
