@@ -205,6 +205,38 @@ As \(\lambda\downarrow0\), continuity gives
 \]
 Since \(g_0'(0)\sim N(0,1)\), it differs from \(1\) almost surely. Eventually \(g_0'(\lambda x_1)-1\) has one strict sign throughout the interval, so every fibre is strictly monotone and every graph point is visible. Thus \(Q_\lambda^{(n)}\to1\) a.s.; bounded convergence gives \(\mathbb E Q_\lambda^{(n)}\to1\). Together with the high-frequency strict loss, this supplies two finite frequencies with identical \(N(0,I_n)\) gradient law and different expected normalized visible proportions.
 
+## 7. Extension to every positive viewing slope
+
+The same unconditional denominator proof is not tied to slope one. Fix any \(m>0\) and take
+\[
+\omega_m=(e_1,m)/\sqrt{1+m^2},\qquad F_m(t)=g_0(t)-mt.
+\]
+Use the event
+\[
+E_m(t)=\{F_m(t+1)>F_m(t),\quad F_m(t+2)<F_m(t)\}.
+\]
+It has positive probability \(p_m\). Indeed, put
+\(\varepsilon_m=\min(1/16,m/4)\). The open cube of radius \(\varepsilon_m\) about \((0,m+1,0)\) lies inside \(E_m(0)\): the two differences have margins
+\[
+F_m(1)-F_m(0)>1-2\varepsilon_m\ge7/8,\qquad
+F_m(2)-F_m(0)<-2m+2\varepsilon_m\le-3m/2<0.
+\]
+The same nondegenerate Gaussian three-point vector is used, so \(p_m>0\). The covariance lower eigenvalue \(\lambda_*=712854/15341875\) derived above gives the explicit bound
+\[
+p_m\ge
+\frac{(2\varepsilon_m)^3}{(2\pi)^{3/2}\sqrt{27}}
+\exp\!\left(
+-\frac{\varepsilon_m^2+(m+1+\varepsilon_m)^2+\varepsilon_m^2}
+{2\lambda_*}
+\right)>0.
+\]
+On \(E_m(t)\), the intermediate value theorem gives \(v\in(t+1,t+2)\) with \(F_m(v)=F_m(t)\), exactly the ray/graph intersection for \(\omega_m\). The terminal-safe restriction and the denominator \(D_\perp\) are unchanged. Therefore
+\[
+\limsup_{\lambda\to\infty}\mathbb E Q_{\lambda,m}^{(n)}
+\le1-\frac{p_m}{m_n}<1.
+\]
+At low frequency the fibre derivative is \(g_0'(\lambda x_1)-m\), which has a fixed strict sign for all sufficiently small \(\lambda\) almost surely because \(g_0'(0)\) has a continuous standard-normal law. Thus \(\mathbb E Q_{\lambda,m}^{(n)}\to1\), and the same finite-frequency separation holds for every fixed \(m>0\). Negative slopes follow by reflecting the field vertically, which preserves the \(N(0,I_n)\) gradient law.
+
 **Review boundary:** the proof establishes this companion high/low-frequency separation for the specified product-domain and direction. It does not settle external novelty or the priority of the original MathOverflow question. No original solution-count increment is justified.
 
 ## Reproducibility
