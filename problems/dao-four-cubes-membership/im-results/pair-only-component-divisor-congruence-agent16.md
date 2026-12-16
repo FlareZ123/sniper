@@ -20,7 +20,7 @@ Write \(L_i\cdot L_j=kp+Q\), where \(k\in\{14,15,16\}\) and \(\deg Q=16-k\le2\).
 \]
 The support of \(c_Q\) lies over \(Q\), but **one must not assert \(c_Q\le\deg Q\) for a singular component**: distinct branches of the normalization over one point can each contribute to the common divisor. For a component with at most \(b\) branches over each point of \(Q\), the local inequality on each branch gives \(c_Q\le b\deg Q\).
 
-For a repeated component through \(p\) of multiplicity \(r\ge2\), each contact order to \(L_i,L_j\) is at most \(k/r<k\). The local contact-equality lemma for the two smooth quartic branches with mutual contact \(k\) makes the orders equal branch by branch, so the common-divisor contribution over \(p\) is the full contact \(m_p=I_p(R,L_i)=I_p(R,L_j)\). For a simple component through \(p\), the A51 contact-gap theorem gives \(m_p=1\) on both quartics.
+For a repeated component through \(p\) of multiplicity \(r\ge2\), equality of its contact orders to \(L_i,L_j\) follows from the local contact-equality lemma provided the local pair-sum budget is \(I_p(P_{ij},L_i)=k\) (for example, \(A_j(p)\ne0\)); then \(rI_p(R,L_i)\le k\), so each branch order is \(<k\). If \(A_j(p)\) may vanish, the actual budget is \(k+3I_p(A_j,L_i)\), and the cube relation alone gives only congruence modulo three; contact equality needs a separate argument. The weighted global residual congruence below does not rely on this equality. For simple components through \(p\), use the A51 contact-gap theorem with its stated hypotheses; it gives \(m_p=1\) on both quartics.
 
 ## Consequences for simple components
 
