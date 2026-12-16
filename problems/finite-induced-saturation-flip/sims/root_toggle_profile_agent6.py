@@ -113,23 +113,17 @@ class RootToggleProfileTests(unittest.TestCase):
                             self.assertEqual(forced,
                                              row_profile - q + 2 * active_planes)
 
-    def test_punctured_frame_overlap(self):
+    def test_punctured_subset_row_distance_count(self):
         for t in range(2, 101):
             q, plane_count = 6 * t, 2 * t
             for active_planes in range(plane_count + 1):
-                # If the omitted mask's plane is active, every plane
-                # contributes one or three selected adjacencies: q-2k.
-                active_omitted = q - 2 * active_planes
-                if active_planes > 0:
-                    self.assertGreaterEqual(active_omitted, 2 * t)
-                # If the omitted plane is inactive, one selected
-                # adjacency is lost from q-2k, and k <= 2t-1.
-                if active_planes < plane_count:
-                    inactive_omitted = q - 2 * active_planes - 1
-                    self.assertGreaterEqual(inactive_omitted, 2 * t)
-            # At maximal row distance every plane is active, so the
-            # omitted vertex is also adjacent and T_v has exactly 2t.
-            self.assertEqual(q - 2 * plane_count, 2 * t)
+                common_in_full_root_neighborhood = q - 2 * active_planes
+                common_after_omitting_one_column = common_in_full_root_neighborhood - 1
+                self.assertGreaterEqual(common_in_full_root_neighborhood, 2 * t)
+                self.assertGreaterEqual(common_after_omitting_one_column, 2 * t - 1)
+            # At maximal row distance, the punctured count can be 2t-1;
+            # it must not be incorrectly promoted to a 2t bound.
+            self.assertEqual(q - 2 * plane_count - 1, 2 * t - 1)
 
     def test_tight_endpoint_role_table(self):
         for t in range(2, 101):
