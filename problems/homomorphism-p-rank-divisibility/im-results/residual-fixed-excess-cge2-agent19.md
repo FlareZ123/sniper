@@ -19,7 +19,7 @@ under the critical order cap |H|<=3^(2k+7). The established vector-derived machi
 3. For a fixed rank h in a stratum, the number of primitives is at most 3^{M_2(c_h)}, where c_h=c+2(s-h).
 4. If q=0, the group is in the scalar-derived centralizer case and the all-cost coefficient envelope is G(c)=max(F(c),M_2(c-1)).
 
-Here M_d is the degree-d Macaulay raise, and G is the central-derived all-cost envelope from the pinned A6 synthesis. These are imported prior lemmas, not reproved in this note.
+Here M_d is the degree-d Macaulay raise. The all-rank tuple/stratum construction and one-rank-per-stratum argument are given in Section 2 of [the residual fixed-excess zero/one note](residual-fixed-excess-agent19.md); the M_3(q) shadow count is the A6 vector-derived lemma. Within a stratum, H_L has class at most three and C_L'<=Z. Applying the A6 central-derived count with the new rank-h marking gives 3^{M_2(c_h-h_0+1)}<=3^{M_2(c_h)}, where 3^{h_0}=|C_{H_L}(A_h)^{E_0}| and h_0>=1. The q=0 case instead uses A109's class-at-most-three total-cost envelope G(c), after verifying that the whole group has class at most three. These are imported prior lemmas, not reproved in this note.
 For clarity, write T_m=m(m+1)/2. For n>=1, let m be maximal with T_m<=n and put v=n-T_m (so 0<=v<=m). Then
 \[
 M_2(n)=\binom{m+2}{3}+\binom{v+1}{2},\qquad
@@ -28,7 +28,7 @@ and G(n)=max(F(n),M_2(n-1)); set all three functions to zero at n=0. M_3 is the 
 
 ## Case q=0
 
-Then K=K^E, so C'<=Z and the central-derived all-cost bound gives
+Since q=0, K=K^E and every x_i acts trivially on K. Hence all maps b_i vanish; the spanning identity span_i b_i(K)=B from Section 1 of the c=0,1 note forces B=0, so t=0, s=e and c=l. Also, for c_1,c_2 in C, their commutator lies in A and is fixed by E: each E-action changes c_1,c_2 by elements of A, which is central in C. Thus C'<=A^E=Z. Together with [C,E]<=A and [A,H]<=Z, this makes H class at most three. The central-derived rank theorem then puts every primitive at rank s, so A109's class-three total-cost envelope G(c) gives
 
 \[
 |a(H)|\le 3^{s^2+G(c)}.
