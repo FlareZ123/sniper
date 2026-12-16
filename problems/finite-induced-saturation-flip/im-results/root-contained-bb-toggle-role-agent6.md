@@ -30,29 +30,25 @@ For completeness, the profile cap |P_b| <= q-1 used to define “tight” is its
 
 The three consequences follow from the shore relation of the toggled pair. An added edge forces opposite shores; a deleted edge leaves a nonedge, so the endpoints may be on the same shore or opposite nonincident shores, but any tight endpoint must still be a row. This proves the theorem.
 
-## Boundary refinement: a tight row profile must meet a q-2-profile column
+## Quantitative row-distance/profile-overlap theorem
 
-Suppose an endpoint u in B is tight, |P_u| = q-1, and the other endpoint v is represented by a target column with |P_v| = q-2. The preceding equality case forces S_x = S minus P_v. The target rows representing x and u are distinct. Their binary-plane incidence words differ on at least two masks, so they have at most q-2 common neighbors among the q columns adjacent to x. In host notation,
-`|P_u intersect S_x| = |P_u minus P_v| <= q-2`.
-Since |P_u| = q-1, at least one element of P_u lies in P_v. Therefore P_u intersect P_v is nonempty.
+The same argument gives a general bound for any root-containing witness in which u is a B endpoint represented by a target row and v is a B endpoint represented by a target column. Let p_u = |P_u|, p_v = |P_v|, and let k be the number of binary planes on which the target row u differs from the row x. Necessarily k >= 1.
 
-Thus a root-containing witness with a tight row endpoint and a q-2-profile column endpoint forces their separator profiles to intersect. In particular, if such a pair has disjoint profiles, an addition witness must avoid x; a deletion witness containing x cannot put the q-2-profile endpoint on the column shore.
+The q columns adjacent to x are exactly S_x. In each active plane exactly two of the three mask coordinates change, so the two target rows x and u have exactly q-2k common neighbors among S_x. Therefore `|P_u intersect S_x| = q-2k` and, for R = S minus S_x, `|P_u intersect R| = p_u-q+2k`. Here |R| = q-2.
 
-## Quantitative row-distance refinement
+Because v is a target column, it is nonadjacent to every vertex in S_x, so P_v is a subset of R and p_v <= q-2. The set R minus P_v has only q-2-p_v vertices. At most that many elements of P_u intersect R can avoid P_v. Hence
+`|P_u intersect P_v| >= max(0, p_u+p_v+2k-2q+2)`.
+Also p_u >= q-2k and p_v <= q-2.
 
-The same argument gives a stronger bound that depends on the Hamming distance of the two target rows. Let k be the number of binary planes on which the row representing u differs from the row representing x; then k >= 1. In each active plane exactly two of the three mask coordinates change, so u and x have exactly q-2k common neighbors among S_x. Consequently
-`|P_u intersect S_x| = q-2k`.
+**Exact boundary case p_v=q-2.** Then R=P_v, so
+`|P_u intersect P_v| = p_u-q+2k`.
+For a tight row endpoint p_u=q-1 this is exactly 2k-1.
 
-Put R = S minus S_x. Then |R| = q-2 and P_v is a subset of R. If p = |P_v| and r = |P_u intersect P_v|, the part R minus P_v has only q-2-p vertices. Since exactly 2k-1 elements of P_u lie in R, at least
-`2k-1-(q-2-p) = p+2k-q+1`
-of them must lie in P_v. Therefore
-`|P_u intersect P_v| >= max(0, p+2k-q+1)`.
+**Punctured-frame strengthening from the root-addition witness.** For every v in B, the induced C_t in G+xv has x on the row shore and v on the column shore. The q-1 other neighbors of x in that copy are a set T_v of q-1 vertices in S minus P_v, one mask from each mask except one. In each of the 2t binary planes, T_v contains either all three masks or two independent masks. When p_v=q-2, S minus P_v has exactly q vertices and the B-B witness forces S_x=S minus P_v, so T_v is all but one vertex of S_x. Any row u has at least one adjacency among T_v in each binary plane: a full three-mask plane contributes either three or one, and the punctured plane's two independent masks contribute at least one. Thus
+`|P_u intersect T_v| >= 2t`.
+If k=2t, then |P_u intersect S_x|=2t, so the omitted vertex of S_x outside T_v cannot be adjacent to u and |P_u intersect T_v|=2t exactly.
 
-At the boundary p=q-2 this becomes the sharp necessary bound
-`|P_u intersect P_v| >= 2k-1`,
-not merely nonempty intersection. Thus the farther apart the two target rows x and u are in the binary-plane code, the larger the separator-profile overlap required of the column endpoint v. For p <= q-2k-1 the inequality forces no positive overlap; this identifies exactly where this particular count stops helping.
-
-This is the first point where the target's minimum row distance strengthens the pure cardinality argument. It is still only a necessary pairwise compatibility condition: nonempty intersection does not construct a witness, and disjoint profiles do not rule out a row-row deletion witness.
+These constraints identify where the root can still participate in a B-B witness. They do not prove that the root-avoiding additions or row-row deletions are impossible. The overlap bound is vacuous when p_u+p_v+2k <= 2q-2. No complete solution or solution-count change is claimed.
 
 ## What this does and does not resolve
 
