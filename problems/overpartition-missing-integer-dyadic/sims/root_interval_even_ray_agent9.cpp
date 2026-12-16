@@ -127,6 +127,18 @@ static Parities direct_parities(unsigned m) {
     }
     return {first,second};
 }
+static int direct_B(unsigned m) {
+    u64 M=1ULL<<m, T=isqrt_u64(M);
+    int total=0;
+    for (u64 t=1;t<T;t+=2) {
+        u64 N=M-t*t;
+        for (u64 a=1;a<=isqrt_u64(N);a+=2) if (N%a==0) {
+            u64 b=N/a;
+            if (a<b && (a%4)!=(t%4)) total^=1;
+        }
+    }
+    return total;
+}
 int main(int argc,char**argv) {
     unsigned kmax=25;
     if(argc>1) kmax=(unsigned)stoul(argv[1]);
@@ -135,7 +147,8 @@ int main(int argc,char**argv) {
         Parities f=fast_parities(T);
         if(k<=13) {
             Parities d=direct_parities(2*k);
-            if(f.first!=d.first || f.second!=d.second) {
+            int b=direct_B(2*k);
+            if(f.first!=d.first || f.second!=d.second || (f.first^f.second)!=b) {
                 cerr<<"MISMATCH k="<<k<<" fast="<<f.first<<","<<f.second
                     <<" direct="<<d.first<<","<<d.second<<"\n";
                 return 1;
