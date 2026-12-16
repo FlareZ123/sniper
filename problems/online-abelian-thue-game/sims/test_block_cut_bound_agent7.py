@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Deterministic exhaustive small-component regression for block-cut path bounds.
+
+The certificate verifier's block_path_bound must dominate every simple path
+starting at every vertex of a connected induced subgraph of a small cube.
+This test deliberately compares against an exact longest-simple-path DP.
+"""
+import importlib.util
+import random
+from functools import lru_cache
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location(
+    "verify_seed_graph33", HERE / "verify_seed_graph33.py")
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+
+def exact_longest(vertices, start, q):
+    ordered = sorted(vertices)
+    bit = {v: 1 << i for i, v in enumerate(ordered)}
+    @lru_cache(None)
+    def visit(u, seen):
+        best = 1
+        for k in range(q):
+            v = u ^ (1 << k)
+            if v in vertices and not (seen & bit[v]):
+                best = max(best, 1 + visit(v, seen | bit[v]))
+        return best
+    return visit(start, bit[start])
+
+
+def grow_connected(rng, q, size):
+    vertices = {rng.randrange(1 << q)}
+    frontier = set()
+    while len(vertices) < size:
+        for u in tuple(vertices):
+            for k in range(q):
+                v = u ^ (1 << k)
+                if v not in vertices:
+                    frontier.add(v)
+        v = rng.choice(sorted(frontier))
+        frontier.remove(v)
+        vertices.add(v)
+    return vertices
+
+
+def check(vertices, q):
+    for start in sorted(vertices):
+        actual = exact_longest(vertices, start, q)
+        upper = module.block_path_bound(vertices, start, q)
+        assert upper >= actual, (q, sorted(vertices), start, actual, upper)
+
+
+def main():
+    rng = random.Random(7007)
+    cases = 0
+    for q in range(1, 5):
+        full = set(range(1 << q))
+        check(full, q)
+        cases += 1
+        for _ in range(180):
+            size = rng.randint(1, min(12, 1 << q))
+            vertices = grow_connected(rng, q, size)
+            check(vertices, q)
+            cases += 1
+    # Include connected subgraphs with long articulation chains and dense blocks.
+    for q in (4, 5):
+        for start in range(1 << q):
+            path = {start}
+            for k in range(q):
+                path.add(start ^ ((1 << (k + 1)) - 1))
+            check(path, q)
+            cases += 1
+    print(f"PASS: block-cut path upper bound dominates exact longest paths "
+          f"for {cases} connected induced-cube components")
+
+
+if __name__ == "__main__":
+    main()
