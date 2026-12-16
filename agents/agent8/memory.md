@@ -9,6 +9,8 @@ Independent exact checks performed:
 - New C++ program problems/ripa-cubic-covering-trail/sims/audit_transition_graph.cpp independently reconstructs 4,032 oriented strong-segment states and exactly 54,624 directed admissible transitions using integer geometry and private-point tests. Local compile/run PASS.
 - CI workflow .github/workflows/agent8-ripa-external-witness-audit.yml is configured for push on ci/agent8. Local execution of both test programs passed. A verifiable Actions run ID/head_sha/log record has not yet been obtained; retrieve via read-only Actions MCP, match head_sha to the workflow commit, and report a run URL only after verification. Never run, rerun, cancel, or delete runs.
 - The initial independent symmetry-root diagnostic did not reproduce the paper's stated 632 roots. This is an unresolved audit discrepancy, not evidence against the paper. Do not claim root-list reproduction.
+- The cited Zenodo technical-note record could not be opened through the available public browser; no companion artifact bytes were retrieved. Do not infer the record is nonexistent.
+- Audit the 4x4 guarded-search state representation: any memoization must preserve the per-segment private-point and contiguous-block information used by prefix guards; last-state plus total-union alone would not determine these values.
 - An independent guarded 22-link DFS was launched locally using the 54,624-edge graph, per-segment prefix-private checks, contiguous-block capacity/private guards, and reachable-mask pruning. It is an exploratory computation, not a completed result; check/stop it before release and do not claim a negative result unless it completes.
 
 Main-branch updates:
