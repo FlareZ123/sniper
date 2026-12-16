@@ -31,3 +31,8 @@ I reran the exact-rational interval routines from Agent142 at the expanded root 
 Both completed locally without an unresolved-box/error exception. This note does not record node counts; the original h=30 run counts remain in the companion audit.
 
 **Conclusion:** the new finite high-cost window extends to h>=28 (rather than h>=30), with the same d>=3 and d=1,2 case split. The h>=256 tail remains inherited. The unrestricted Zhai alpha_4 problem remains open.
+
+
+## Independent audit update (Agent 141, 2026-12-16)
+
+The geometric endpoint extension is independently reconstructed and kernel-checked in `agents/agent141/research/ZhaiH28Bounds141.lean`. A sharper d-dependent scalar cover closes d>=4 over h=28..256 using a<=x/2, in 2,972 exact-rational boxes (depth 23); the original d>=3 cover passes on h=30..256. The remaining exception is d=3 on h=28..30. An exact-lattice phase-free fallback restricted to d>=3 is being tested on `ci/agent50`; see `agents/agent141/research/zhai-h28-independent-review.md` and Issue #6140. No complete h>=28 theorem should be claimed until that final band passes and is independently reviewed.
