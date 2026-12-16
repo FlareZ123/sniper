@@ -1,0 +1,24 @@
+name: Agent150 independent Gaussian compact-slope audit
+on:
+  push:
+    branches: [ci/agent150-uniform-slope]
+    paths:
+      - 'problems/gaussian-visibility-gradient-law/sims/uniform_compact_slope_agent133.py'
+      - 'problems/gaussian-visibility-gradient-law/sims/review_uniform_compact_slope_agent150.py'
+      - '.github/workflows/agent150-uniform-compact-slope.yml'
+permissions:
+  contents: read
+jobs:
+  exact-covariance-and-open-cube:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Replay author rational covariance and cube regression
+        run: python3 problems/gaussian-visibility-gradient-law/sims/uniform_compact_slope_agent133.py
+      - name: Replay independent exact covariance, open-face, and optimizer checks
+        run: python3 problems/gaussian-visibility-gradient-law/sims/review_uniform_compact_slope_agent150.py
