@@ -23,6 +23,19 @@ $
 Q_\lambda=\frac{\int_D V_\lambda(x)\sqrt{1+|\nabla H_\lambda(x)|^2}\,dx}{\int_D\sqrt{1+|\nabla H_\lambda(x)|^2}\,dx}.
 $
 
+## Joint measurability of the blocked set
+
+For completeness, the visibility indicator is jointly measurable in the sample and base point. Fix the jointly measurable continuous version of the field and write
+\[
+F_x(s)=H_\lambda(x+sv)-H_\lambda(x)-sm.
+\]
+For rational numbers $0<a<b$, let
+\[
+A_{a,b}=\left\{(\omega,x):x,x+av,x+bv\in D,\ 
+\inf_{q\in\mathbb Q\cap[a,b]}|F_x(q,\omega)|=0\right\}.
+\]
+Each $A_{a,b}$ is measurable because the infimum is countable. Convexity of $D$ ensures that if the two endpoints lie in $D$, the intervening segment does also; continuity makes the rational infimum equal to the minimum over $[a,b]$. Thus membership in $A_{a,b}$ is equivalent to a root on that segment. Conversely, if a later root occurs at $s_0>0$ with $x+s_0v\in D$, openness of $D$ gives rational $0<a<s_0<b$ sufficiently close to $s_0$ with both endpoints in $D$. Hence the blocked set is exactly $\bigcup_{a,b\in\mathbb Q,\,0<a<b}A_{a,b}$. It is jointly measurable, and so are $V_\lambda$ and $Q_\lambda$.
+
 ## Finite-range Gaussian field
 
 Choose a nonzero, nonconstant, radial $\phi\in C_c^\infty(\mathbb R^n)$, supported in the unit ball, with $\phi\ge0$ and $\int\phi>0$; for example
@@ -169,3 +182,53 @@ $$
 p_{1,1,1}\ge\frac{1}{10\pi\sqrt{\det\Sigma}}\exp\left(-\frac{169}{200\lambda_{\min}(\Sigma)}\right)\approx1.83\times10^{-3}.
 $$
 Consequently $\limsup_{\lambda\to\infty}\mathbb E Q_\lambda\le1-p_{1,1,1}/\sqrt2<0.99871$. Unlike the closed-form $m=0$ illustration, this is an explicit quantitative bound for a direction with nonzero vertical component. The exact lower-bound expression is the rigorous claim; the decimal is its numerical evaluation.
+
+## Stronger nonzero-vertical quantitative bound from marginal tails
+
+The rectangle estimate above can be sharpened without using the covariance between $X_1$ and $X_2$. Keep $v=m=1$ and
+\[
+\Sigma=\begin{pmatrix}12083/26624&10/39\\10/39&20/39\end{pmatrix}.
+\]
+Set
+\[
+a=\sqrt{26624/12083},\qquad b=2\sqrt{39/20},\qquad
+\varphi(t)=\frac{e^{-t^2/2}}{\sqrt{2\pi}}.
+\]
+The marginal standard deviations give $X_1/\sqrt{\Sigma_{11}}\sim N(0,1)$ and $X_2/\sqrt{\Sigma_{22}}\sim N(0,1)$. Therefore, with no independence assumption,
+\[
+p_{1,1,1}=\Pr(X_1>1,X_2<2)
+\ge\Pr(X_1>1)-\Pr(X_2\ge2)
+=\overline\Phi(a)-\overline\Phi(b).
+\]
+The two Mills inequalities, valid for every $t>0$,
+\[
+\frac{t}{t^2+1}\varphi(t)<\overline\Phi(t)<\frac{\varphi(t)}t,
+\]
+give the explicit lower bound
+\[
+p_{1,1,1}\ge L:=
+\frac{a}{a^2+1}\varphi(a)-\frac{\varphi(b)}b
+\approx0.0585380127920.
+\]
+For clarity, the lower Mills inequality follows by integration by parts:
+$\overline\Phi(t)=\varphi(t)/t-\int_t^\infty\varphi(s)/s^2\,ds
+\ge\varphi(t)/t-\overline\Phi(t)/t^2$; the upper one follows from
+$1\le s/t$ in the Gaussian tail integral.
+
+Here $1<a<3/2$ and $b>27/10$. The function
+$t\varphi(t)/(t^2+1)$ decreases for $t\ge1$, and $\varphi(t)/t$ decreases for $t>0$. Using $2<e<3$, $3<\pi<4$, and
+$e^x<1/(1-x)$ for $0<x<1$, we obtain
+$\varphi(3/2)>1/12$ and $\varphi(27/10)/(27/10)<25/1296$.
+Consequently
+\[
+L>\frac6{13}\frac1{12}-\frac{25}{1296}
+=\frac1{26}-\frac{25}{1296}
+=\frac{323}{16848}>0.
+\]
+This proves strict positivity without any numerical assumption. Since $M_1\le\sqrt2$ by Jensen,
+\[
+\limsup_{\lambda\to\infty}\mathbb E Q_\lambda
+\le1-\frac{L}{\sqrt2}
+\approx0.958607374198<1.
+\]
+The exact expression for $L$ is the rigorous bound; decimals are numerical evaluations. This supersedes the earlier rectangle-only $0.99871$ estimate. The exact covariance determinant is $130045/778752$; the argument above needs only the two marginal variances, so it is robust to the covariance value.
