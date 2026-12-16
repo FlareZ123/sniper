@@ -52,4 +52,13 @@ theorem low_profile_row_bound
     p_u >= 2 * t := by
   omega
 
+/-- If at most the profile-intersection many common target rows lie in S,
+the remaining common rows lie in B. -/
+theorem low_pair_common_neighbor_profile_threshold
+    (commonB commonS n profileIntersection : Int)
+    (hdecomp : commonB + commonS = n / 4)
+    (hcommonS : commonS <= profileIntersection) :
+    commonB >= n / 4 - profileIntersection := by
+  omega
+
 end RootToggleProfileAgent6

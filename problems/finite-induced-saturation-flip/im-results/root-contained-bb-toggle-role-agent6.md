@@ -49,6 +49,24 @@ For a tight row endpoint p_u=q-1 this is exactly 2k-1.
 Thus a B vertex with profile size below 2t can only occupy the column shore in an x-containing B-B witness. If u and v both have profile size below 2t and uv is a nonedge, their addition witness has uv as an edge and therefore needs opposite shores; neither endpoint can be the row. Hence every such low-low nonedge addition witness must avoid x. In particular, this applies to empty-profile pairs in the pointed construction.
 
 
+## Low-low edge-deletion common-neighborhood dichotomy and profile spectrum
+
+Suppose u,v in B both have profiles below 2t and uv is an edge. If a witness in G-uv contains x, neither endpoint can be a row, so both are target columns. Since x is a row nonadjacent to both, u and v are the unique opposite-sign columns for two distinct masks m,n. Any two distinct nonzero masks are linearly independent over F_2, so the two target columns have exactly N/4 common target rows. These rows are pairwise nonadjacent. Any of them lying in S must belong to P_u intersect P_v, so at most r=|P_u intersect P_v| can lie in S; x is not one of them. Therefore
+`alpha(G[N_G(u) intersect N_G(v) intersect B]) >= N/4-r`.
+All these B common neighbors are target-row vertices, hence have profile at least 2t.
+
+The exact distribution of these N/4 common rows is as follows. If m,n lie in distinct binary planes, each constrained plane has two nonzero solutions and there are 2t-2 free planes. If exactly a free planes have zero difference vector, the count is
+`4 * binom(2t-2,a) * 3^(2t-2-a)`.
+If m,n lie in the same binary plane, the two independent constraints have one nonzero solution and there are 2t-1 free planes; the count is
+`binom(2t-1,a) * 3^(2t-1-a)`.
+Both distributions sum to N/4.
+
+In either case, a row with a inactive free planes has k=2t-a active planes and exactly q-2k=2t+2a neighbors among S_x. Thus its profile is at least 2t+2a. For each a, subtracting r from the corresponding count gives a lower bound for an independent B common-neighbor set with profile at least 2t+2a (when positive). In particular, at least
+`4^(2t-1) - 4*3^(2t-2) - r`
+of the common B neighbors have profile at least 2t+2, using the smaller of the two cases.
+
+Consequently, a low-low edge with no independent common-neighbor set in B of size N/4-r must have a deletion witness avoiding x. Combined with the low-low nonedge addition result, both toggles of such a pair are root-avoiding. This is a necessary condition, not a contradiction for arbitrary hosts.
+
 ## Punctured-frame pitfall
 
 The root-addition witness for xv does provide a punctured frame T_v of q-1 S-columns, but it does not yield a 2t lower bound on |P_u intersect T_v|. In the one punctured binary plane, the two remaining independent mask forms can both evaluate to 1 on a nonzero row difference, giving zero selected adjacencies in that plane. The other 2t-1 full planes each contribute at least one, so the only universal lower bound is 2t-1. This is already implied by the direct row-distance count |P_u intersect T_v| = q-2k-epsilon, with epsilon in {0,1}, because q-2k-1 >= 2t-1 for k <= 2t. No additional frame restriction is claimed.
