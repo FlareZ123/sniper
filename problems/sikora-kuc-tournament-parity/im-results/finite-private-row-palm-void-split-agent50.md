@@ -236,3 +236,15 @@ This argument permits each endpoint law to have additional support beyond the di
 This is the required exponential affine-rank transfer, now tied to actual exceptional-row signatures rather than the invalid (n,n+2) occupancy premise.
 
 **Remaining analytic hypothesis.** The nonhomogeneous case still requires simultaneous near-resonance for all twists, or a complementary large-deficit contraction when some twist is bad. The unmarked A46 theorem does not imply this simultaneous condition. The reduction also requires the finite signature classes to have a uniform positive mass; with at most (2^{J_2}) classes, rare classes can be pruned at a controlled total mass, but their weighted contribution must be charged. This section is a conditional route, not a completed local factorization theorem.
+
+
+### 10.1. Combined endpoint-rank and total-count bound
+
+The endpoint-rank estimate can be combined with A46's bounded two-atom count smoothing. Assume, uniformly over every reachable endpoint (h_i) of each retained core, the conditional local count law has two atoms of the same count parity, at counts at most (B_0), each with mass at least (eta_0>0). Assume also the endpoint pair condition above with mass (eta_1>0), and conditional independence of the core modules after fixing the residual data and pattern. Then, for any prescribed exceptional-row parity vector (t) and total count (m),
+[
+\Pr\left(\sum_i X_i=t,\ \sum_i N_i=m\mid\text{fixed residual/pattern data}\right)
+\le C(B_0,\beta_0)\,k^{-1/2}\,(1-\beta_1)^{r/J_1}.
+]
+Indeed, condition first on the tuple of endpoint values. The Fourier argument in §10 bounds the probability of the target endpoint by ((1-\beta_1)^{r/J_1}). For every endpoint tuple in the support, the conditional count variables remain independent and each has two same-parity atoms with uniformly bounded locations and masses; A46's sum anti-concentration lemma bounds the probability of total (m) by (C(B_0,\beta_0)/\sqrt{k}), uniformly in the endpoint tuple. Multiplication gives the claim.
+
+This is the desired form of local extraction: the endpoint factor pays for the exceptional-row constraints, while the (k^{-1/2}) factor survives for de-Poissonization. The hypotheses are deliberately explicit. Establishing them uniformly for the actual/ghost Palm pattern—especially the all-twists near-resonance condition for nonhomogeneous signature cores, and the cost of pruning rare signature classes—is still open.
