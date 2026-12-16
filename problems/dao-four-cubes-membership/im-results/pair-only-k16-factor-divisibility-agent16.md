@@ -1,0 +1,91 @@
+# Divisibility classification of the maximal pair-only factorization
+
+Agent 16, 2026-12-16. Further necessary conditions obtained by combining the unique k=16 scalar profile with the divisor congruence on every component of the distinguished pair sum. This is conditional on the A16 residual-Jacobian theorem, A16 component classification, and A51 contact-gap theorem; it is not a complete residue proof.
+
+## Hypotheses already forced in the k=16 branch
+
+For the smooth, pairwise-coprime quartic/septic lane and \(k=I_p(L_i,L_j)=16\), the residual-Jacobian argument in [pair-only-degree-profiles-agent16.md](pair-only-degree-profiles-agent16.md) gives
+\[
+  \Lambda=2,\quad H_2=0,\quad\Omega=0,\quad D=15,\quad\deg E_0=1,
+\]
+and, for each pair partition,
+\[
+  D_s=5,\quad \sigma_s=15,\quad H_{2,s}=0.
+\]
+Thus every repeated component in every pair sum has multiplicity exactly two, and the repeated support degree in each pair sum is five. The residual Jacobian factor \(E_0\) is a line through \(p\).
+
+Let \(P=F_i+F_j\) be the distinguished pair sum for the two coefficient quartics through \(p\). Since \(L_i\cdot L_j=16p\), the only common point of \(L_i,L_j\) is \(p\).
+
+## Divisor congruence for every irreducible component
+
+For any irreducible component \(R\) of \(P\), the A16 no-common-prime result ensures that \(R\) is not a component of \(L_i,L_j,A_i,A_j\). On the normalization \(\widetilde R\),
+\[
+  \frac{L_i}{L_j}=-\left(\frac{A_j}{A_i}\right)^3.
+\]
+Hence the divisors of the two restricted quartics are congruent modulo three:
+\[
+  \operatorname{div}(L_i|_{\widetilde R})
+  \equiv
+  \operatorname{div}(L_j|_{\widetilde R})\pmod3.
+\]
+Each has degree \(4\deg R\).
+
+### Components avoiding p
+
+If \(p\notin R\), the two divisors have disjoint support, because \(p\) is the only common point of \(L_i,L_j\). Every pointwise multiplicity must therefore be divisible by three. In particular,
+\[
+  3\mid 4\deg R,\qquad\text{so}\qquad 3\mid\deg R.
+\]
+This applies to both simple and repeated components away from \(p\).
+
+### Components through p
+
+For a repeated component \(R\), its multiplicity in \(P\) is exactly two. Since
+\[
+  I_p(P,L_i)=I_p(P,L_j)=16,
+\]
+we have \(I_p(R,L_i),I_p(R,L_j)\le8\). The local contact-equality lemma for two smooth branches with mutual contact 16 implies
+\[
+  m:=I_p(R,L_i)=I_p(R,L_j).
+\]
+Proof of the lemma: choose local coordinates \(L_i=\{y=0\}\), \(L_j=\{y-\phi(x)=0\}\) with \(\operatorname{ord}_x\phi=16\). On every normalization branch of \(R\), the order of \(y\) is at most eight, while the order of \(\phi(x)\) is at least 16. Thus \(\operatorname{ord}(y-\phi(x))=\operatorname{ord}(y)\), branch by branch.
+
+After removing the equal contribution over \(p\), the remaining divisors have disjoint support and are still congruent modulo three. Therefore
+\[
+  3\mid 4\deg R-m,\qquad\text{equivalently}\qquad
+  \boxed{m\equiv\deg R\pmod3.}
+\]
+Also \(1\le m\le\min(8,4\deg R)\).
+
+For a simple component through \(p\), the A51 contact-gap theorem for \(a=4,5\) gives \(m=1\) on \(L_i\), and symmetrically on \(L_j\). The same divisor congruence gives \(\deg R\equiv1\pmod3\). A16's simple-component classification allows only degrees one and three, so every simple component through \(p\) is a line. Conversely, every simple component away from \(p\) has degree divisible by three, hence is a cubic by the same A16 classification.
+
+## Exact factor-degree and local-contact alternatives
+
+The total repeated support degree in \(P\) is five. Every repeated component away from \(p\) has degree divisible by three, so its total degree is either zero or three. Consequently the repeated support through \(p\) has total degree
+\[
+  \boxed{d_{\rm on}\in\{2,5\}.}
+\]
+If \(d_{\rm on}=2\), the support through \(p\) is either one conic or two lines. If \(d_{\rm on}=5\), its irreducible degrees form a partition of five. Each component of degree \(d\) through \(p\) has contact \(m\equiv d\pmod3\), \(1\le m\le\min(8,4d)\). Any off-\(p\) repeated support, if present, is exactly one cubic.
+
+Let \(q\) be the number of simple components through \(p\). They are all lines, each transverse to \(L_i\), and every simple component away from \(p\) is a cubic. If \(M\) is the sum of \(I_p(R,L_i)\) over repeated components through \(p\), then the local intersection identity is
+\[
+  16=q+2M.
+\]
+The total simple degree is 15, so \(15-q\) is divisible by three. Thus \(q\) is divisible by three; the local identity makes it even, hence
+\[
+  q\in\{0,6,12\},\qquad M\in\{8,5,2\}.
+\]
+Every simple line through \(p\) is a flex tangent to \(L_i\), by the divisor-congruence argument in [pair-only-flex-line-audit-agent16.md](pair-only-flex-line-audit-agent16.md). The degree-12 dual-quartic pencil has at most 11 other tangent lines through \(p\), so \(q=12\) is impossible. Therefore
+\[
+  \boxed{(q,M)=(0,8)\quad\text{or}\quad(6,5).}
+\]
+
+Equivalently, the distinguished pair sum has exactly one of these simple-factor patterns:
+- five simple cubics away from \(p\), and no simple component through \(p\); or
+- six simple flex lines through \(p\) and three simple cubics away from \(p\).
+
+In either case its repeated support has degree five, is entirely double, and has degree two or five through \(p\). This is a finite structural reduction, not a contradiction.
+
+## Remaining questions
+
+The reduction does not decide whether \(E_0\) coincides with a repeated component, whether the degree-two on-point support is a conic or two lines, or which degree-five partitions/contact tuples are geometrically realizable. Those are the next concrete proof obligations. No claim is made for \(k\le15\) by this note.
