@@ -5,87 +5,68 @@
 
 int main() {
   {
-    const I H = I::rat(1, 4);
-    const I J = I::rat(23, 100);
-    const I a = I::rat(3, 5);
-    const I B = I::rat(1, 2500);
-    const I C = I::rat(401, 2500);
-
-    try {
-      minheight135(H, J, a);
-    } catch (Reject e) {
-      std::cerr << "unexpected earlier rejection in lower-secant witness: " << e.reason << "\n";
-      return 1;
-    }
+    const I H = I::rat(1, 4), J = I::rat(23, 100), a = I::rat(3, 5);
+    const I B = I::rat(1, 2500), C = I::rat(401, 2500);
+    minheight135(H, J, a);
+    bool rejected = false;
     try {
       singleton135(H, J, a, C, B);
     } catch (Reject e) {
-      if (std::string(e.reason) == "root-free skew secant") {
-        std::cout << "PASS: lower skew-secant witness rejected without m0/lambda bisection\n";
-      } else {
-        std::cerr << "unexpected lower-secant rejection stage: " << e.reason << "\n";
-        return 2;
+      if (std::string(e.reason) != "root-free skew secant") {
+        std::cerr << "wrong lower-secant rejection stage: " << e.reason << "\n";
+        return 1;
       }
+      rejected = true;
     }
+    if (!rejected) {
+      std::cerr << "FAIL: exact lower-secant witness passed\n";
+      return 2;
+    }
+    std::cout << "PASS: lower skew-secant witness rejected without m0/lambda bisection\n";
   }
 
   {
-    // Synthetic stationary data: Q=57/1000, B=529/10000,
-    // a=151/250, C=(1-a)^2+B=52429/250000.
-    // It passes the product, chord and smaller-height caps, but violates
-    // the necessary upper skew secant by a large exact rational margin.
-    const I H = I::rat(19, 50);
-    const I J = I::rat(3, 20);
-    const I a = I::rat(151, 250);
-    const I B = I::rat(529, 10000);
-    const I C = I::rat(52429, 250000);
-
-    try {
-      minheight135(H, J, a);
-    } catch (Reject e) {
-      std::cerr << "unexpected earlier rejection in upper-secant witness: " << e.reason << "\n";
-      return 3;
-    }
+    // Q=57/1000; this violates the fixed x=29/100 upper secant.
+    const I H = I::rat(19, 50), J = I::rat(3, 20), a = I::rat(151, 250);
+    const I B = I::rat(529, 10000), C = I::rat(52429, 250000);
+    minheight135(H, J, a);
+    bool rejected = false;
     try {
       singleton135(H, J, a, C, B);
     } catch (Reject e) {
-      if (std::string(e.reason) == "root-free upper skew secant") {
-        std::cout << "PASS: upper skew-secant witness passes prior caps and is rejected root-free\n";
-        return 0;
+      if (std::string(e.reason) != "root-free upper skew secant") {
+        std::cerr << "wrong fixed-grid rejection stage: " << e.reason << "\n";
+        return 3;
       }
-      std::cerr << "unexpected upper-secant rejection stage: " << e.reason << "\n";
+      rejected = true;
+    }
+    if (!rejected) {
+      std::cerr << "FAIL: exact fixed-grid upper-secant witness passed\n";
       return 4;
     }
-    std::cerr << "FAIL: exact rational upper-secant witness passed the filter\n";
-    return 5;
+    std::cout << "PASS: upper skew-secant witness passes prior caps and is rejected root-free\n";
   }
 
   {
-    // Lower-Q witness: the 29/100 bound is too weak, but x=1/4 is valid.
-    // Q=39/1000 < q(1/4)=1/25 and f(1/4)-a=1/200.
-    const I H = I::rat(3, 10);
-    const I J = I::rat(13, 100);
-    const I a = I::rat(109, 200);
-    const I B = I::rat(289, 10000);
-    const I C = I::rat(9437, 40000);
-
-    try {
-      minheight135(H, J, a);
-    } catch (Reject e) {
-      std::cerr << "unexpected earlier rejection in dynamic-grid witness: " << e.reason << "\\n";
-      return 6;
-    }
+    // Q=39/1000: x=29/100 is too weak, but x=1/4 is valid.
+    const I H = I::rat(3, 10), J = I::rat(13, 100), a = I::rat(109, 200);
+    const I B = I::rat(289, 10000), C = I::rat(9437, 40000);
+    minheight135(H, J, a);
+    bool rejected = false;
     try {
       singleton135(H, J, a, C, B);
     } catch (Reject e) {
-      if (std::string(e.reason) == "root-free upper skew secant") {
-        std::cout << "PASS: rational threshold grid rejects lower-Q witness beyond the fixed 29/100 gate\\n";
-        return 0;
+      if (std::string(e.reason) != "root-free upper skew secant") {
+        std::cerr << "wrong adaptive-grid rejection stage: " << e.reason << "\n";
+        return 5;
       }
-      std::cerr << "unexpected dynamic-grid rejection stage: " << e.reason << "\\n";
-      return 7;
+      rejected = true;
     }
-    std::cerr << "FAIL: dynamic-grid witness passed the upper skew-secant filter\\n";
-    return 8;
+    if (!rejected) {
+      std::cerr << "FAIL: adaptive-grid lower-Q witness passed\n";
+      return 6;
+    }
+    std::cout << "PASS: rational threshold grid rejects lower-Q witness beyond fixed 29/100 gate\n";
   }
+  return 0;
 }
