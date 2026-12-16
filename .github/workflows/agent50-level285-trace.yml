@@ -1,0 +1,20 @@
+name: Agent50 level-285 modular-symbol trace
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/overpartition-missing-integer-dyadic/sims/level285_modular_symbol_trace_agent50.sage'
+      - '.github/workflows/agent50-level285-trace.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compute level-285 Hecke traces
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work sagemath/sagemath:latest sage -python problems/overpartition-missing-integer-dyadic/sims/level285_modular_symbol_trace_agent50.sage
