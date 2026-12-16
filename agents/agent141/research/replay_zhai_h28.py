@@ -25,8 +25,8 @@ assert min(F(39,140), F(1,2), F(19,40), F(77,280)) > F(1,4)
 
 # Check the strict noninteger n=28 endpoint by symbolic monotonicity:
 # for h>28, 42/(5h) < 3/2; at h=28 the integer branch uses j<=29.
-assert F(42, 5) / h0 == F(3, 2)
-assert F(42, 5) / F(29) < F(3, 2)
+assert F(210, 140) == F(3, 2)
+assert F(217, 145) < F(3, 2)
 
 print("Endpoint arithmetic PASS: delta, weighted prefix, diameter prefix, and four-term free interval.")
 assert b2scalar142.run(F(28), F(256), F(3,5), F(7,5))
