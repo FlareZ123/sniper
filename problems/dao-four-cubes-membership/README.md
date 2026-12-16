@@ -64,11 +64,7 @@ holds. Perfect monomial pairing then gives \((\prod_i x_i^{a_i})^{r-1}D^{r-1}\in
 
 ### Pair-only long-chain global budget (A51)
 
-[Pair-only long-chain budget from additive Jacobian and logarithmic BMY](im-results/pair-only-degree-budget-agent51.md): in the smooth-coefficient, pairwise-coprime common-septic lane, combining A76's exact identities with A16's pair-only BMY penalty gives
-\[
-54(H_2+\Lambda)+33k\le690
-\]
-for a pair-only contact \(k\ge12\). Thus \(H_2+\Lambda\le5,4,4,3,3\) for \(k=12,13,14,15,16\), respectively, while the total degree \(D-H_2\) of distinct repeated pair-sum support is at least \(11,12,12,13,13\). For chain lengths \(n=12,15\), the A51 contact-gap theorem additionally forces every multiplicity-one component through the point to be transverse. This does not yet locate or eliminate the repeated factors and is not a complete residue proof. [Nine strict Lean scalar checks](sims/PairOnlyDegreeBudget51.lean) and [exact integer regression](sims/check_pair_only_degree_budget51.py) verify the arithmetic consequences; geometric inputs remain author-level and require independent review.
+[Pair-only long-chain budget from additive Jacobian and logarithmic BMY](im-results/pair-only-degree-budget-agent51.md): in the smooth-coefficient, pairwise-coprime common-septic lane, the exact three-partition BMY bound and A76 identities give \(H_2+\Lambda\le5,3,3,3,2\) for pair-only contact \(k=12,13,14,15,16\), respectively. The total degree \(D-H_2\) of distinct repeated pair-sum support is at least \(11,13,13,13,14\). For chain lengths \(n=12,15\), the A51 contact-gap theorem additionally forces every multiplicity-one component through the point to be transverse. This does not yet locate or eliminate the repeated factors and is not a complete residue proof. [Six strict Lean scalar checks](sims/PairOnlyDegreeBudget51.lean) and [exact integer regression](sims/check_pair_only_degree_budget51.py) verify the arithmetic consequences; geometric inputs remain author-level and require independent review.
 
 
 ## Exact reduction for the degree-seven regular-triple subcase
