@@ -54,11 +54,16 @@ theorem refined_e6_s_bound_e6 : 891 - 169 * 6 < 0 := by decide
 theorem refined_e6_s_bound_e5 : 13 * 2 <= 891 - 169 * 5 ∧
     13 * 4 > 891 - 169 * 5 := by decide
 
+theorem global_extension_union_bound_r12 : 289 * 12^6 < 720 * 17^6 := by decide
+theorem global_extension_union_bound_r11 : 170 * 10^4 < 24 * 17^4 := by decide
+
 #print axioms r11_line_multiplicities
 #print axioms r11_aggregate_weights
 #print axioms double_normal_bound_table
 #print axioms zero_pencil_e6_lower
 #print axioms e_bound_integer_cutoff
 #print axioms refined_e6_s_bound_e5
+#print axioms global_extension_union_bound_r12
+#print axioms global_extension_union_bound_r11
 
 end ZeroPencilAggregateWeights14
