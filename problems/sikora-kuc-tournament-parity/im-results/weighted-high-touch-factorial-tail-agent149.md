@@ -121,3 +121,23 @@ The activation undercount has mass at most (\sqrt2 e^{-k_0/8}), since activation
 Hence, **conditional on** (a) uniformity of the existing overfull-row/local finite-row atom estimates for shrinking (\theta_0), and (b) the final contradiction requiring only rank (\Omega(k_0)), this produces a valid mesoscopic extraction. It does not establish a positive-fraction rank (\Omega(K_0)); that stronger statement is unnecessary only if the downstream parity bound is exponential in the obtained rank.
 
 This is a genuine parameter re-optimization, but it closes the exceptional-set gate only if the downstream parity argument needs rank (\Omega(k)), and (k\to\infty) faster than \(\log m\) is sufficient to beat the optimizer mass. It does **not** prove the stronger requested rank (\Omega(K_0)). Two checks remain before promoting it: (i) verify the local finite-row atom and overfull-row tail uniformly for the shrinking activation parameter; (ii) verify that the final contradiction requires only rank (\Omega(m^{1/3})), not a positive fraction of all (K_0\asymp m) cores.
+
+
+## Exact incidence-rank defect proof (Agent 8)
+
+The rank estimate used above has a short proof that does not require a separate graph-component argument. Let (V) be the (k)-element set of active cores and let (mathcal C) be the multiset of residual-label supports (S_ysubseteq V). Form the incidence matrix (M) over (mathbb F_2), with one column (1_{S_y}) for each residual label. Let (I) be the number of zero rows (cores touched by no residual label), and put
+[
+T=sum_{y:,|S_y|ge2}inom{|S_y|}{2}.
+]
+Then
+[
+oxed{operatorname{rank}_{mathbb F_2}(M)ge k-I-T.}
+]
+
+**Proof by adjoining columns.** Start with no columns, so the inequality is equality. Suppose a new column has support (S), size (s), and meets (a) rows that were zero in all preceding columns. If (a=0), the rank cannot decrease, (I) is unchanged, and the penalty (T) increases by (inom{s}{2}) (zero for (s=1)); hence the claimed lower bound cannot become harder to satisfy. If (age1), the new column is linearly independent of all preceding columns, because every preceding column is zero on each of those (a) rows. Thus rank increases by one and (I) decreases by (a). For (s=1), necessarily (a=1); for (s=2), (ale2) and (a-inom{s}{2}le1); for (sge3),
+[
+a-inom{s}{2}le s-inom{s}{2}=rac{s(3-s)}2le0.
+]
+In every case the rank increase is at least the increase (a-inom{s}{2}) in (k-I-T). Induction proves the bound, including repeated columns and arbitrary support sizes.
+
+This proves the exact inequality needed for the mesoscopic route: on the event (max_y d(y)le2), every non-singleton support has size two and (T=T_B). The rank conclusion then reduces to controlling isolated active cores (I) and the two-star budget (T_B); the lemma itself makes no claim that either is small. A standard-library exact regression exhausts every simple hypergraph on up to four vertices and checks 40,000 seeded multihypergraphs on 8 and 16 vertices, in addition to the induction-step inequalities for all support sizes through 64. Source: `sims/rank_defect8.py`; push-triggered CI is configured on `ci/agent8`.
