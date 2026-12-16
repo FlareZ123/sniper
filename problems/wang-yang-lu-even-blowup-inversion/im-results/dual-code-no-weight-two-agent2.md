@@ -1,20 +1,16 @@
 # Dual-code no-weight-two refinement of the pair-sum matching obstruction (Agent 2)
 
-**Status:** rigorous additional necessary condition for the rank-eight pair-sum matching search. It is not a family exclusion or a solution of the order-16/17 question. The new CI branch adds the condition to the SAT search; that solver experiment remains pending.
+**Status:** rigorous dual characterization and a redundant SAT propagation cut for the rank-eight pair-sum matching search. It is not a family exclusion or a solution of the order-16/17 question. The exact matching semantics already imply the theorem; the explicit clauses expose this consequence to the SAT solver and provide an independent audit of the quotient encoding.
 
 ## Theorem
 
-Let M=[Z U] be an n x 8 matrix over F_2 of full column rank, with Z consisting of four columns. Define the pair-sum graph by declaring ij an edge exactly when e_i+e_j belongs to col(M). Assume this graph is a matching with m edges.
+Let M be an n x 8 matrix over F_2 of full column rank. Define the pair-sum graph by declaring ij an edge exactly when e_i+e_j belongs to col(M). Assume this graph is a matching with m edges.
 
-Collapse each matching pair {i,j} to one class and retain every unmatched coordinate as a singleton. There are d=m+(n-2m)=n-m classes. For each nonzero a in F_2^4, define the collapsed parity vector v(a) in F_2^d as follows:
-- At a pair class {i,j}, its coordinate is a dot (z_i+z_j).
-- At a singleton class {u}, its coordinate is a dot z_u.
+Collapse each matching pair {i,j} to one class and retain every unmatched coordinate as a singleton. There are d=m+(n-2m)=n-m classes. For each coefficient vector a in F_2^8, define the collapsed parity vector v(a) in F_2^d:
+- At a pair class {i,j}, its coordinate is a dot (M_i+M_j), where M_i is row i of M.
+- At a singleton class {u}, its coordinate is a dot M_u.
 
-Here z_i is row i of Z. Then:
-
-**For every nonzero a in F_2^4, the Hamming weight of v(a) is not 2.**
-
-This supplements the previously established rank bound: the span of the four-bit pair differences z_i+z_j has dimension at most 8-m. The new condition also includes singleton coordinates and excludes weight-two vectors among all 15 nonzero linear combinations of the collapsed Z-columns.
+Then the image of the induced map a -> v(a) is a binary linear code C of dimension 8-m, and **C has no vector of Hamming weight two**. In particular, every one of the 255 nonzero linear combinations of the eight columns of M has collapsed weight different from two. Restricting a to the first four Z-coordinates gives the earlier 15 Z-only tests.
 
 ## Proof
 
@@ -32,33 +28,33 @@ The kernel C=ker(Gbar) therefore has dimension
 
 It contains no vector of weight two: if e_p+e_q belonged to C, then the p-th and q-th distinct columns of Gbar would be equal.
 
-For any a in F_2^4, the vector Za belongs to col(M), so GZa=0. Grouping this equation by the repeated-column classes gives
+For any a in F_2^8, the vector Ma belongs to col(M), so GMa=0. Grouping this equation by the repeated-column classes gives
 
     Gbar * v(a) = 0.
 
-Hence v(a) belongs to C. A nonzero a with weight(v(a))=2 would produce a forbidden weight-two vector of C. This proves the theorem.
+Hence v(a) belongs to C. Conversely, the eight columns of M span col(M), and quotienting by the m-dimensional span of the matching pair vectors leaves dimension 8-m. Therefore the collapsed columns span all of C, so the induced map has image exactly C. The theorem follows.
 
-The argument uses only full column rank, exact pair-sum membership, and the matching property. It holds for every order and every full-rank split with four distinguished Z-columns.
+The argument uses only full column rank, exact pair-sum membership, and the matching property. It holds for every order.
 
 ## Exact SAT form
 
-For fixed nonzero a, the weight of v(a) is exactly
+The committed SAT cut currently applies the theorem to the four Z-columns. For fixed nonzero a in F_2^4, the weight of the Z-only v(a) is exactly
 
     sum over selected edges ij: [a dot (z_i+z_j) = 1]
     + sum over unmatched vertices u: [a dot z_u = 1].
 
-The SAT patch represents an unmatched vertex by the exact Boolean complement of its incident selected matching edges. It then forbids exactly two true summands: for every pair of summand literals x,y, add the clause
+The patch represents an unmatched vertex by the exact Boolean complement of its incident selected matching edges. It then forbids exactly two true summands: for every pair of summand literals x,y, add the clause
 
     not x OR not y OR (OR of every other summand).
 
-Constant-true pair memberships are simplified explicitly. This clause family is equivalent to saying the sum is not two; it is not a one-sided or heuristic approximation.
+Constant-true pair memberships are simplified explicitly. This clause family is equivalent to saying the sum is not two; it is not a one-sided or heuristic approximation. These clauses are logically redundant with the exact pair-membership plus matching constraints, but may improve propagation by exposing the dual-code consequence directly. Extending the same cut to the four U-columns and mixed Z/U combinations remains an untested next step.
 
 The implementation is in sims/matching_support_agent2_dual.py; the independent matrix regression is sims/verify_dual_code_no_weight_two_agent2.py. The push-filtered workflow is .github/workflows/agent2-dual-code-pair-sum.yml on ci/agent50, with the A58 shape generator pinned to 745033e68cc50def49b246640aa5d2eb5f195b07 and both order-specific shape hashes checked before the solver run.
 
 ## Reproducibility and scope
 
-- Local deterministic regression passed 512 constructed full-rank matrices with exactly 5, 6, 7, or 8 matching edges (64 per order/edge count).
-- A further 512 seeded random full-rank matrices were checked; 507 had a matching pair-sum graph, and all 507 passed the no-weight-two test.
-- The CI workflow adds the same independent regression and applies the exact SAT clauses to the 2,841 order-16 and 4,368 order-17 normalized shapes in 16 shards. At the initial check, the workflow was queued on exact head 074d89b297a2ce39a01e39cad5c82520a81e6f97; no solver outcome is claimed.
+- Local deterministic regression passed 512 constructed full-rank matrices with exactly 5, 6, 7, or 8 matching edges (64 per order/edge count), checking all 255 nonzero M-combinations.
+- A further 512 seeded random full-rank matrices were checked; 507 had a matching pair-sum graph, and all 507 passed all 255 tests.
+- The CI workflow adds the independent matrix regression and applies the exact Z-only SAT clauses to the 2,841 order-16 and 4,368 order-17 normalized shapes in 16 shards. The latest exact-head workflow run is recorded separately in the issue handoff; no solver outcome or shape exclusion is claimed.
 
-This is a necessary-condition refinement only. A surviving SAT assignment is not a tournament witness, and an UNSAT shard must still be interpreted with the exact source pin and exhaustive-shard coverage. No original-problem solution count or [16,18] interval change follows from this theorem alone.
+This is a dual characterization and propagation experiment only. A surviving SAT assignment is not a tournament witness, and an UNSAT shard must still be interpreted with the exact source pin and exhaustive-shard coverage. No original-problem solution count or [16,18] interval change follows from this theorem alone.
