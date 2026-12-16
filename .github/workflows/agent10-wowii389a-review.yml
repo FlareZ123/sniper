@@ -1,0 +1,27 @@
+name: Agent 10 WOWII 389a cut-aware proof regression
+
+on:
+  push:
+    branches:
+      - ci/agent10
+    paths:
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/audit_cut_aware_bounds_agent10.py'
+      - '.github/workflows/agent10-wowii389a-review.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-rational-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run exact rational proof-lemma regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 problems/wowii-389a-degree-quartile-2domination/sims/audit_cut_aware_bounds_agent10.py
