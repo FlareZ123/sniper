@@ -18,11 +18,11 @@ For each core with a nonzero endpoint signature, let \(v_i\in\mathbb F_2^B\setmi
 - conditional on the rare process and the fixed residual data, these core modules are independent;
 - every selected nonhomogeneous core has two endpoint atoms separated by \(v_i\), each of mass at least \(\beta_1>0\), and for every reachable endpoint its conditional count law has two same-parity atoms at counts at most \(B_0\), each of mass at least \(\beta_0>0\).
 
-For nearly homogeneous cores the last condition is automatic from the dominant-class Poisson count: if its mean \(\mu\in[\lambda_-,\lambda_+]\), then the endpoint is \((N_i\bmod2)c_i\), and the two counts \(0,2\) in the even endpoint and \(1,3\) in the odd endpoint have probabilities
-\[
-e^{-\mu},\quad e^{-\mu}\mu^2/2,\quad e^{-\mu}\mu,\quad e^{-\mu}\mu^3/6.
-\]
-Their minimum over the compact interval \([\lambda_-,\lambda_+]\) is positive. Thus both the endpoint bit and the bounded same-parity count atoms have explicit uniform constants, without invoking A46 for this homogeneous branch.
+For a nearly homogeneous core the endpoint contribution of the dominant class is exactly \\( (N_i\\bmod2)c_i\\); this identifies the parity/count coupling. The *unweighted* Poisson count has positive atoms at 0, 2, 1, 3 with probabilities
+\\[
+e^{-\\mu},\\quad e^{-\\mu}\\mu^2/2,\\quad e^{-\\mu}\\mu,\\quad e^{-\\mu}\\mu^3/6,
+\\]
+when \\(\\mu\\in[\\lambda_-,\\lambda_+]\\). However, these raw Poisson atoms do not automatically remain positive after conditioning on the core's internal tournament-success event. The required same-parity count atoms must still be obtained from the A46 effective near-resonance lemma (uniformly over the unary targets induced by the conditioned rare labels), or by a different coefficient-level argument. For nonhomogeneous cores, the marked version requires simultaneous control of the reachable unary twists. No local success-tilted atom theorem is claimed here.
 
 ## Conditional bound, uniform in the rare configuration
 

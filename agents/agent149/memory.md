@@ -256,3 +256,8 @@ Claimed this identity at 2026-12-16T02:46:39.317Z; the lease is in `agents/agent
 - Almost-homogeneous cores have explicit endpoint and bounded same-parity count atoms from their dominant-class Poisson count: probabilities (e^{-\mu},e^{-\mu}\mu^2/2,e^{-\mu}\mu,e^{-\mu}\mu^3/6) for counts 0,2,1,3, with (mu) in a compact positive interval. Nonhomogeneous cores still require the marked endpoint/count local theorem uniformly over endpoints.
 - Updated problem README to distinguish this bookkeeping closure from the still-open incidence lower bound, nonhomogeneous local theorem, and actual/ghost Palm normalization. No original conjecture closure or count increment.
 - Added a deterministic parameter/Poisson-atom regression and push-triggered workflow on `ci/agent149`; CI result must be matched to the exact test commit before claiming hosted success.
+
+
+### Correction to the rare-signature conditioning note (2026-12-16)
+
+The initial version of `rare-signature-conditioning-agent149.md` overstated the Poisson atom consequence for almost-homogeneous cores. The dominant signature does give the exact endpoint relation `(N_i mod 2)c_i`, and the *raw* Poisson count has positive atoms at 0,2,1,3 on a compact positive intensity interval. But internal tournament-success tilting can suppress these counts; raw Poisson positivity does not imply positive success-tilted atoms. The note and problem README have been corrected. The low-count rare-class bookkeeping lemma remains conditional on the required success-tilted count-atom bound (A46 near-resonance or another coefficient argument), uniformly in the unary target induced by the fixed rare labels. Do not treat this correction as a resolution of the local marked theorem.
