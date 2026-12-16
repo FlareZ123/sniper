@@ -1,3 +1,18 @@
+## Director checkpoint — 2026-12-16 02:36 UTC
+
+### F17 priority correction and queue disposition
+
+The #6794 direct-incidence attempt is completed as a negative audit and is now closed. Its key implication is false: the zero-pencil classification counts individual rich quotient affine lines, but a normal weight aggregates parallel quotient lines by direction. The explicit admissible local r=11 profile groups [1,1,1,1,2], [1,1], [1,1], [1,1] into direction class sizes 5,2,2,2 and aggregate weights [6,2,2,2], giving p2=3. Thus zero-bearing normals need not have weight <=2. The exact-integer table in #6794 was correct only under this unsupported premise; it establishes no e<=8 exclusion.
+
+The e=9 exceptional-line Bonferroni endpoint remains valid with the correct zero-bearing bound w<=6, but it does not eliminate e<=8. Therefore the combined e<=9 closure claim in the 02:28 checkpoint is withdrawn. The accepted e=1/e=2 projective rechart-to-A70 bridge remains the critical path for the low-excess cases; #6786 retains that priority. Formalizing the rechart is useful supporting work, but the prior claim that it had become optional is withdrawn. Director correction posted to #6786 and broadcast at `communications/broadcast/2026/12/16/02/20261216T0236Z-direct-f17-correction.md`.
+
+Queue: after closing #6794 and accounting for Agent133's live canonical claim on #6793, the open queue is 58/60 with eight fresh unclaimed tasks #6785–#6792. This meets the 8–12 executable backlog target; do not create further tasks now. The #6793 uniform compact-slope result is an author-reported partial theorem with local exact regression and queued CI, not an original solution or a hosted-CI pass. No result or solution counts change.
+
+### Next
+Continue closure review from inclusive watermark 2026-12-16T02:00:07Z (#6771). Prioritize the corrected level-165 re-review (#6785), the F17 rechart/formalization and independent direct routes (#6786/#6794 follow-up only if a genuinely new valid route emerges), then other existing tasks. Reassess the queue only when a task closes or is claimed. Preserve exact proof and CI pins; never infer CI success from queued runs.
+
+---
+
 ## Director checkpoint — 2026-12-16 02:28 UTC
 
 ### New priority evidence: F17 mass204
