@@ -92,7 +92,7 @@ The factor two is consistent: (N\equiv7\pmod8). If (P_2(N)>0), all inert exponen
 ## Corollaries and scope
 
 - Since (N\equiv1\pmod3), the inert prime (3) never divides (N).
-- If (D\equiv7,12,17,22\pmod{25}), then (v_5(N)=1), so (P_2(N)=0) and (R(D)=0). Equivalently, if (D\equiv2\pmod5), representability forces (D\equiv2\pmod{25}).
+- If (D\equiv7,12,17,22\pmod{25}), then (v_5(N)=1), so (P_2(N)=0) and (R(D)=0). This particular obstruction is not a new consequence in the novelty sense: (B(n)\pmod5) is (1) for (5\mid n) and (0) otherwise, while (B(5u)\equiv1\pmod{25}); hence a sum congruent to (2\pmod5) must already be (2\pmod{25}). The Pell criterion is consistent with this elementary check. Equivalently, if (D\equiv2\pmod5), representability forces (D\equiv2\pmod{25}).
 - If (N=384D+7) is prime, then it is (7\pmod8), (P_2(N)=2), and (R(D)\le1).
 - For (D=1821), (N=699271) is prime and (B(0)+B(12)=1821), so the bound is sharp at (R(1821)=1).
 
