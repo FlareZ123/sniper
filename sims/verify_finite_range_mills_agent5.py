@@ -10,8 +10,8 @@ from pathlib import Path
 
 manuscript = Path("problems/gaussian-visibility-gradient-law/im-results/finite-range-isotropic-visibility-agent5.md").read_text()
 assert "Joint measurability of the blocked set" in manuscript
-assert r"\\frac{323}{16848}" in manuscript
-assert r"\\approx0.958607374198" in manuscript
+assert r"\frac{323}{16848}" in manuscript
+assert r"\approx0.958607374198" in manuscript
 
 var1 = Fraction(12083, 26624)
 var2 = Fraction(20, 39)
