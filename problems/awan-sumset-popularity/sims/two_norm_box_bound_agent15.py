@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Exact regression for the two-norm split-modulus box bound."""
-from collections import Counter
 from functools import lru_cache
 
 @lru_cache(None)
@@ -26,6 +25,8 @@ def inert_radical(n, prime_test):
     result = 1
     for p, e in factor(n):
         if prime_test(p):
+            if p == 5 and e != 2:
+                return None
             if e & 1:
                 return None
             result *= p ** (e // 2)
@@ -49,7 +50,8 @@ def box_bound(h, D):
             return 0, P, Q
     c = 5 if Q % 5 == 0 else 1
     Qp = Q // c
-    L = (h + 99) // 100\n    T = 2 * (h - L)
+    L = (h + 99) // 100
+    T = 2 * (h - L)
     total = 0
     for A in block_subset_products(Qp):
         MU = P * c * A
