@@ -40,7 +40,8 @@ def local_patterns(factors):
     def visit(i, through, outside, contact):
         if i == len(factors):
             n1 = 16 - contact
-            if through and 0 <= n1 <= 4:
+            repeated_transverse_lines = sum(1 for r, c, m in through if c == 1 and m == 1)
+            if through and 0 <= n1 <= 4 and n1 + repeated_transverse_lines <= 4:
                 out.add((n1, tuple(through), tuple(outside)))
             return
         r, c = factors[i]
