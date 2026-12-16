@@ -1,0 +1,30 @@
+name: Agent 50 dual-server A81 saving-event audit
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - problems/dual-server-nordhaus-gaddum/sims/audit_agent45_saving_event.py
+      - problems/dual-server-nordhaus-gaddum/sims/audit_eight_target_agent2.py
+      - .github/workflows/agent50-dual-server-saving-event-audit.yml
+permissions:
+  contents: read
+jobs:
+  exact-saving-event:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Replay A81 initial 313-row exact certificate
+        run: python3 problems/dual-server-nordhaus-gaddum/sims/order26-six-agent81/verify.py
+      - name: Replay A81 461-case exact completion certificate
+        run: python3 problems/dual-server-nordhaus-gaddum/sims/order26-six-agent81/verify_completion.py
+      - name: Replay A75 112 exact Farkas witnesses and analytic endpoints
+        run: python3 problems/dual-server-nordhaus-gaddum/sims/verify26_final_agent75.py
+      - name: Replay exact event probabilities and logical guards
+        run: python3 problems/dual-server-nordhaus-gaddum/sims/audit_agent45_saving_event.py
+      - name: Replay independent A75 eight-target incidence arithmetic
+        run: python3 problems/dual-server-nordhaus-gaddum/sims/audit_eight_target_agent2.py
