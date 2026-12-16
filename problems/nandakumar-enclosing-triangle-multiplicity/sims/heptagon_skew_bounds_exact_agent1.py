@@ -100,8 +100,31 @@ def lower_secant_adaptive_witness():
     assert smaller_height_below(H, J, a, F(231, 1000)) == F(519669, 3788402500)
     print("PASS adaptive-grid lower-Q lower-secant exact witness")
 
+
+def upper_secant_pi_witness():
+    H, J, a = F(1, 4), F(1, 16), F(2, 5)
+    Q, B, C, product_margin, chord_margin = common(H, J, a)
+    x = F(29, 100)
+    Pi = 4 * Q**2 + (a**2 + 18 * a - 27) * Q + 4 * a**3
+    deriv = (2 * a + 18) * Q + 12 * a**2
+    assert Pi == -F(6387, 128000)
+    assert deriv == F(1771, 800)
+    assert Q < q(x)
+    upper = (4 * x / (1 + x)**2 - Q) * (-Pi) / deriv
+    assert upper == F(1545140911, 100595066880)
+    assert B - upper == F(1991404409, 100595066880) > 0
+    # The coarser x=1/4 upper-grid bound does not reject this datum.
+    xu = F(1, 4)
+    upper_grid = (4 * xu / (1 + xu)**2 - Q) * (f(xu) - a)
+    assert upper_grid == F(2997, 32000) and B < upper_grid
+    assert product_margin == F(3955581, 32768000)
+    assert chord_margin == F(9924163011, 262144000000)
+    assert smaller_height_below(H, J, a, F(1, 7)) == F(9, 1792)
+    print("PASS derivative upper-secant exact witness")
+
 if __name__ == "__main__":
     lower_secant_witness()
     upper_secant_fixed_witness()
     upper_secant_adaptive_witness()
     lower_secant_adaptive_witness()
+    upper_secant_pi_witness()
