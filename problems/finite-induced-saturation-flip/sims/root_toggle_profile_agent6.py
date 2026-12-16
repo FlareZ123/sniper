@@ -139,6 +139,15 @@ class RootToggleProfileTests(unittest.TestCase):
                     self.assertLess(profile_u, minimum_row_profile)
                     self.assertLess(profile_v, minimum_row_profile)
 
+    def test_low_pair_common_neighbor_threshold(self):
+        for t in range(2, 101):
+            n, q = 16 ** t, 6 * t
+            threshold = n // 4 - (2 * q - 2)
+            self.assertGreater(threshold, 0)
+            for s in (0, 2 * q - 2):
+                common_b = n // 4 - s
+                self.assertGreaterEqual(common_b, threshold)
+
     def test_tight_endpoint_role_table(self):
         for t in range(2, 101):
             q, m = 6 * t, 12 * t - 2
