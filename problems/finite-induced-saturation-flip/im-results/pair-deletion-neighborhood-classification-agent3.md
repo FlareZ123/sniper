@@ -27,6 +27,17 @@ d_X(x)=\lambda+\mathbf1_{xu\in E(X)}+\mathbf1_{xw\in E(X)}
 \]
 This proves the claims. \(\square\)
 
+
+## Corollary — exact constraints on the admissible-pair graph
+
+For \(x\in V(X)\), put \(q_x=d_X(x)-\lambda\in\{0,1,2\}\). Equation (1) says that every admissible pair \(uw\) avoiding \(x\) has exactly \(q_x\) endpoints adjacent to \(x\). Thus:
+
+- If \(q_x=0\), every vertex in \(N_X(x)\) has exactly one admissible partner, namely \(x\).
+- If \(q_x=2\), every vertex outside \(N_X(x)\cup\{x\}\) has exactly one admissible partner, namely \(x\).
+- If \(q_x=1\), the graph \(P-x\) is bipartite with bipartition \(N_X(x)\) and \(V(X)\setminus(N_X(x)\cup\{x\})\).
+
+In particular, if \(d_X(x)=\lambda+1\) for every \(x\), then \(P-x\) is bipartite for every vertex. Consequently \(P\) is either bipartite or an odd cycle: if \(P\) has an odd cycle, deleting any vertex outside it would leave an odd cycle, so that cycle must span \(V(P)\); any chord would create a proper odd cycle, so no chord exists. The exhaustive regression checks all three local constraints, and checks the bipartite-or-odd-cycle conclusion whenever all degrees are \(\lambda+1\).
+
 ## Application to induced-saturated hosts
 
 Let \(H\) be \(k\)-regular and suppose every neighbourhood \(H[N_H(a)]\) is \(\lambda\)-regular, with \(0<\lambda<k-1\). If a finite \(H\)-induced-saturated graph \(G\) has a vertex \(v\) of degree \(k+2\), put \(X=G[N_G(v)]\).
