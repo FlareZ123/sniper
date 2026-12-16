@@ -7,7 +7,7 @@ import C6LeafSupport74
 #check PrincipalFoundation74.common_in_four
 #check PrincipalFoundation74.anchor_reserve
 #check PrincipalFoundation74.ordinary_charge_budget
-#check PrincipalFoundation74.three_principal_budgets
+#check PrincipalFoundation74.raw_scalar_bad_budgets
 #check PrincipalFoundation74.positive_candidates
 #check PrincipalReserve20.total_defect
 #check PrincipalReserve20.offsets
