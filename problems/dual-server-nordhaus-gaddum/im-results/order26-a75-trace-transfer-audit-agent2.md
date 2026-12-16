@@ -133,6 +133,12 @@ For completeness, the low-server rows have short direct arguments under the two-
 
 If `r(G)=26`, then for any edge `uv`, the coloring with red set `{u}` and blue set `V(G)\\{u,v}` would be a 25-vertex dual-server set whenever `v` had a neighbor other than `u`. Hence every neighbor of every vertex has degree one; reversing the ordered pair shows both endpoints of every edge have degree one. Thus G is a matching plus isolated vertices. In its complement, any matched pair is a two-color dual-server set, because every other vertex is adjacent to both endpoints. Therefore `r( complement G )≤2`. Consequently, if the opposite parameter is at least three, `r(G)≤25`. This independently supports the table's `b=3, a≤25` row. It does not verify the b=4..8 rows, which rely on the other pinned investigations.
 
+### Two elementary rows of the order-26 product table
+
+For completeness, the low-server rows have short direct arguments under the two-color definition used by the repair recurrence (every vertex outside the selected union must see both colors). The row with the opposite parameter equal to two is bounded by the trivial r(G) <= 26, since selecting all vertices leaves no unselected vertex.
+
+If r(G)=26, then for any edge uv, the coloring with red set {u} and blue set V(G)\\{u,v} would be a 25-vertex dual-server set whenever v had a neighbor other than u. Hence every neighbor of every vertex has degree one; reversing the ordered pair shows both endpoints of every edge have degree one. Thus G is a matching plus isolated vertices. In its complement, any matched pair is a two-color dual-server set, because every other vertex is adjacent to both endpoints. Therefore r(complement G) <= 2. Consequently, if the opposite parameter is at least three, r(G) <= 25. This independently supports the table's b=3, a<=25 row. It does not verify the b=4..8 rows, which rely on the other pinned investigations.
+
 ## 7. Scoped verdict and remaining obligations
 
 **ACCEPT:** the A144 transfer to arbitrary dominating triples, the consequent strengthened pair-codegree condition, the exact incidence arithmetic in A75's eight-target lemma, and the graph semantics of A75's row-type matrix/Farkas criterion. Also **ACCEPT** the A81 nontriangle-special occupancy step conditional on its cited earlier partner/star lemmas.
