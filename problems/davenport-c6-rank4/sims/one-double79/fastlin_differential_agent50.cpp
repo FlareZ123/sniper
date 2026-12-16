@@ -44,42 +44,116 @@ static bool same_state(const FastLin& fast, const Lin<40>& scalar,
   return true;
 }
 
+static R5 pack(const std::array<uint8_t, 41>& row) {
+  R5 out;
+  for (int j = 0; j <= 40; ++j) if (row[j]) out.put(j, row[j]);
+  return out;
+}
+
+// Reconstruct the 56 affine equations in scalar arrays, independently of
+// the packed cross/prod tables used by makerow().
+static std::array<uint8_t, 41> scalar_makerow(
+    Equation z, const std::array<int, 4>& B) {
+  std::array<uint8_t, 41> row{};
+  if (z.kind == 0) {
+    bil(row, 10 * z.k, e(z.i), vec[B[z.j]]);
+    row[40] = 1;
+  } else if (z.kind == 1) {
+    auto [i, j] = pairidx(z.d, z.s);
+    bil(row, 10 * z.k, e(i), e(j));
+    bil(row, 10 * (z.k ^ z.d), vec[B[z.i]], vec[B[z.j]]);
+    row[40] = 1;
+  } else {
+    for (int s = 0; s < 4; ++s)
+      bil(row, 10 * (z.k ^ s), e(s), vec[B[z.j ^ s]]);
+    row[40] = 2;
+  }
+  return row;
+}
+
 int main() {
   prep();
+  init_eq();
   uint64_t systems = 0, rows = 0;
-  // Include exact boundary cases before the generated systems.
-  for (int rhs = 0; rhs < 5; ++rhs) {
-    FastLin fast;
-    Lin<40> scalar;
-    R5 row;
-    std::array<uint8_t, 41> plain{};
-    row.put(40, rhs);
-    plain[40] = static_cast<uint8_t>(rhs);
-    const bool a = fast.add(row), b = scalar.add(plain);
-    if (a != b || !same_state(fast, scalar, systems, 0)) return 1;
-    ++systems;
-  }
 
+  // First compare the actual 56 G2/G3/G4 equation constructors and solve
+  // every resulting system with both packed and scalar echelon routines.
   for (uint64_t s = 0; s < 2500; ++s) {
+    std::array<int, 4> B{};
+    for (int& x : B) x = 1 + static_cast<int>(next_u32() % 624);
     FastLin fast;
     Lin<40> scalar;
-    const int count = 1 + static_cast<int>(next_u32() % 80);
-    for (int step = 0; step < count; ++step) {
-      R5 packed;
-      std::array<uint8_t, 41> plain{};
-      for (int j = 0; j <= 40; ++j) {
-        int value = static_cast<int>(next_u32() % 5);
-        plain[j] = static_cast<uint8_t>(value);
-        if (value) packed.put(j, value);
+    uint64_t step = 0;
+    for (int k = 0; k < 4; ++k) {
+      for (const Equation z : eqs[k]) {
+        const R5 packed = makerow(z, B);
+        const auto plain = scalar_makerow(z, B);
+        for (int j = 0; j <= 40; ++j) {
+          if (packed.get(j) != plain[j]) {
+            std::cerr << "equation-construction mismatch at system "
+                      << s << " step " << step << " coefficient " << j
+                      << "\n";
+            return 1;
+          }
+        }
+        const bool fp = fast.add(packed);
+        const bool sp = scalar.add(plain);
+        ++rows;
+        if (fp != sp || !same_state(fast, scalar, s, step)) return 1;
+        ++step;
       }
-      const bool fp = fast.add(packed);
-      const bool sp = scalar.add(plain);
-      ++rows;
-      if (fp != sp || !same_state(fast, scalar, s + 5, step)) return 1;
     }
     ++systems;
   }
+
+  // Then exercise all 40 pivots, 40 dependent rows, and a forced contradiction
+  // in consistent systems with a known solution and shuffled coordinate rows.
+  for (uint64_t s = 0; s < 2500; ++s) {
+    std::array<uint8_t, 40> solution{};
+    for (auto& x : solution) x = static_cast<uint8_t>(next_u32() % 5);
+    std::vector<std::array<uint8_t, 41>> equations;
+    equations.reserve(81);
+    for (int i = 0; i < 40; ++i) {
+      std::array<uint8_t, 41> row{};
+      row[i] = 1;
+      row[40] = solution[i];
+      equations.push_back(row);
+    }
+    for (int q = 0; q < 40; ++q) {
+      std::array<uint8_t, 41> row{};
+      int rhs = 0;
+      for (int j = 0; j < 40; ++j) {
+        row[j] = static_cast<uint8_t>(next_u32() % 5);
+        rhs = (rhs + row[j] * solution[j]) % 5;
+      }
+      row[40] = static_cast<uint8_t>(rhs);
+      equations.push_back(row);
+    }
+    for (size_t i = equations.size(); i > 1; --i) {
+      size_t j = next_u32() % i;
+      std::swap(equations[i - 1], equations[j]);
+    }
+    FastLin fast;
+    Lin<40> scalar;
+    uint64_t step = 0;
+    for (const auto& row : equations) {
+      const bool fp = fast.add(pack(row));
+      const bool sp = scalar.add(row);
+      ++rows;
+      if (fp != sp || !same_state(fast, scalar, s + 2500, step) || !fp)
+        return 1;
+      ++step;
+    }
+    std::array<uint8_t, 41> bad{};
+    bad[40] = 1;
+    const bool fp = fast.add(pack(bad));
+    const bool sp = scalar.add(bad);
+    ++rows;
+    if (fp || sp || !same_state(fast, scalar, s + 2500, step)) return 1;
+    ++systems;
+  }
   std::cout << "PASS: " << systems << " systems, " << rows
-            << " generated row insertions; packed pivots, affine RHS, "
-               "contradictions, rank, and conversion agree exactly.\n";
+            << " row insertions; all 56 source equations per generated B, "
+               "all 40 pivots, dependent rows, affine RHS, contradictions, "
+               "rank, and conversion agree exactly.\n";
 }
