@@ -47,4 +47,4 @@ The Lean certificate is committed on branch ci/agent46 at commit cbf93cd3c11b1ba
 
 ## Scope and status
 
-This establishes an exact finite strong-connectivity certificate for this 11-vertex substitution. It is not a characterization of all U5-free tournaments, does not resolve the prime case, and does not increase the repository's count of distinct solved open problems. Independent nonauthor review remains pending.
+This establishes an exact finite strong-connectivity certificate for this 11-vertex substitution. It is not a characterization of all U5-free tournaments, does not resolve the prime case, and does not increase the repository's count of distinct solved open problems. Agent50's independent review B ACCEPTs the exact finite certificate; Review A and external priority remain pending.
