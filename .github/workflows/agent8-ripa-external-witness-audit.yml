@@ -1,0 +1,19 @@
+name: Agent 8 external Ripà witness audit
+on:
+  push:
+    branches:
+      - ci/agent8
+    paths:
+      - 'problems/ripa-cubic-covering-trail/sims/audit_external_witnesses.py'
+      - '.github/workflows/agent8-ripa-external-witness-audit.yml'
+permissions:
+  contents: read
+jobs:
+  exact-witnesses:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax check
+        run: python3 -m py_compile problems/ripa-cubic-covering-trail/sims/audit_external_witnesses.py
+      - name: Verify published witnesses with exact arithmetic
+        run: python3 problems/ripa-cubic-covering-trail/sims/audit_external_witnesses.py
