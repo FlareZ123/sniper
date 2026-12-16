@@ -112,6 +112,27 @@ theorem retained_parent_positive_b_suffix (pre : List Bool) (m : Nat)
   rw [hkeep] at h
   exact h.1
 
+theorem run_true_replicate_preserves_q (n : Nat) (p q : V2) :
+    (run (List.replicate n true) p q).2 = q := by
+  induction n generalizing p q with
+  | zero => rfl
+  | succ n ih =>
+      rw [List.replicate_succ]
+      exact ih (vadd p q) q
+
+theorem retained_parent_positive_a_suffix (pre : List Bool) (m : Nat)
+    (ha : List.contains (pre ++ List.replicate m true) true = true)
+    (hb : List.contains (pre ++ List.replicate m true) false = true) :
+    Pos (run pre (1, 0) (0, 1)).2 := by
+  have h := nonstar_final_parents_positive (pre ++ List.replicate m true) ha hb
+  have hkeep : (run (pre ++ List.replicate m true) (1, 0) (0, 1)).2 =
+      (run pre (1, 0) (0, 1)).2 := by
+    rw [run_append]
+    exact run_true_replicate_preserves_q m (run pre (1, 0) (0, 1)).1
+      (run pre (1, 0) (0, 1)).2
+  rw [hkeep] at h
+  exact h.2
+
 theorem m3_coefficient_positive_for_any_incoming_Q (p1 q1 : Nat) (hp1 : 0 < p1) :
     (q1 + 3 * p1) ^ 4 > q1 ^ 4 := by
   have hbase : q1 < q1 + 3 * p1 :=
@@ -120,4 +141,5 @@ theorem m3_coefficient_positive_for_any_incoming_Q (p1 q1 : Nat) (hp1 : 0 < p1) 
 
 #print axioms nonstar_final_parents_positive
 #print axioms retained_parent_positive_b_suffix
+#print axioms retained_parent_positive_a_suffix
 #print axioms m3_coefficient_positive_for_any_incoming_Q
