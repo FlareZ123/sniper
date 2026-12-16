@@ -37,6 +37,19 @@ at each pole and no more than two from either component. -/
 /-- Equal component signatures can also be met with odd total boundary
 incidence counts at both poles: three selected incidences at each pole.
 This alternative allocation changes both pole low-bit parities together. -/
+/-- For two components with m incidences to each pole, equal component
+signatures always admit an allocation with odd total selected incidence
+count 2m-1 at each pole. -/
+theorem equal_component_parities_allow_odd_pole_totals_general
+    (m q₀ q₁ : Nat) (hm : 1 ≤ m) (hq₀ : q₀ < 2) (hq₁ : q₁ < 2) (heq : q₀ = q₁) :
+    ∃ x₀ y₀ x₁ y₁ : Nat,
+      x₀ ≤ m ∧ y₀ ≤ m ∧ x₁ ≤ m ∧ y₁ ≤ m ∧
+      x₀ + x₁ = 2 * m - 1 ∧ y₀ + y₁ = 2 * m - 1 ∧
+      (x₀ + y₀) % 2 = q₀ ∧ (x₁ + y₁) % 2 = q₁ := by
+  by_cases h : q₀ = 0
+  · refine ⟨m - 1, m - 1, m, m, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega
+  · refine ⟨m - 1, m, m, m - 1, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega
+
 theorem equal_component_parities_allow_odd_pole_totals
     (q₀ q₁ : Nat) (hq₀ : q₀ < 2) (_hq₁ : q₁ < 2) (heq : q₀ = q₁) :
     ∃ x₀ y₀ x₁ y₁ : Nat,
