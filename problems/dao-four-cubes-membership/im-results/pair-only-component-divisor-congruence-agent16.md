@@ -45,11 +45,10 @@ Summing the component congruence with multiplicities \(r_R\) gives
 \[
   \sum_R r_R\deg G_R\equiv\sum_R r_R\deg R=25\equiv1\pmod3.
 \]
-The common divisor is supported on \(L_i\cap L_j=kp+Q\). Over \(p\), branchwise contact equality gives the weighted common-divisor contribution
+The common divisor is supported on \(L_i\cap L_j=kp+Q\). Over \(p\), on each normalization branch the two orders differ by a multiple of three. Replacing the order of \(L_i\) by the pointwise minimum with the order of \(L_j\) therefore changes the sum by a multiple of three. Hence the weighted common-divisor contribution \(G_p\) satisfies
 \[
-  \sum_{R\ni p}r_R\,m_p(R)
-    =I_p(P_{ij},L_i)
-    =k+3I_p(A_j,L_i)\equiv k\pmod3.
+  G_p\equiv I_p(P_{ij},L_i)
+       =k+3I_p(A_j,L_i)\equiv k\pmod3.
 \]
 Consequently the total common-divisor degree over \(Q\) satisfies
 \[
