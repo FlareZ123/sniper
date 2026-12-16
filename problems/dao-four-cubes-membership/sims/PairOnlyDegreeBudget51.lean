@@ -92,7 +92,7 @@ theorem k13_cubic_upper (n3 : Nat)
     (hdegree : 13 + 2 * n3 <= 19) : n3 <= 3 := by omega
 
 theorem k13_cubic_after_parity (n3 : Nat)
-    (hbound : n3 <= 3) (hparity : n3 != 3) : n3 <= 2 := by omega
+    (hbound : n3 <= 3) (hparity : Not (n3 = 3)) : n3 <= 2 := by omega
 
 theorem k12_cubic_upper (n3 : Nat)
     (hdegree : 12 + 2 * n3 <= 21) : n3 <= 4 := by omega
