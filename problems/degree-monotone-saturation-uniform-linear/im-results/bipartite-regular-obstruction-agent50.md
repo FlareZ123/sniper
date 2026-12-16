@@ -37,6 +37,20 @@ Finally, K_(1,3) has no Hamilton path. Every nonedge is a pair of leaves u,v, an
 
 The proof uses only the maximum independent-set size of a path and the alternating-side property of bipartite paths. It applies to all bipartite graphs, not just regular or connected ones.
 
+## Theorem 3 — exact disconnected classification
+
+If an endpoint-saturated graph H is disconnected, then H is exactly K_1 ∪ K_(n−1).
+
+**Proof.** H cannot have three or more components: for any vertices u,v in different components, deleting either one leaves at least two nonempty components, so neither deletion graph has a Hamilton path. Thus H has exactly two components. If both have at least two vertices, the same argument applies to a cross-component nonedge. Hence one component is a singleton {x}. If the other component B has a nonedge uv, then deleting either u or v leaves x isolated and at least one vertex of B, again precluding a Hamilton path. Thus B is complete. Conversely K_1 ∪ K_(n−1) is endpoint-saturated: its only nonedges join the isolated vertex x to a clique vertex u, and H−x is a clique with a Hamilton path ending at u. QED.
+
+## Theorem 4 — a cut vertex must be universal
+
+If a connected endpoint-saturated graph H has a cut vertex x, then x is universal.
+
+**Proof.** Let C_1,...,C_t, t≥2, be the components of H−x. A singleton component {u} is adjacent to x by connectedness. Suppose a vertex u in a component C_i of size at least two is not adjacent to x. Since H−x is disconnected, it has no Hamilton path. The endpoint-saturation condition for the nonedge xu therefore requires H−u to have a Hamilton path ending at x. Deleting that endpoint x would give a Hamilton path in H−{u,x}. But H−{u,x} still contains a vertex of C_i−u and every vertex of another component C_j, with no edges between those sets; it is disconnected. Contradiction. Hence x is adjacent to every vertex of every non-singleton component, and also to each singleton component. Thus x is universal. QED.
+
+**Corollary.** Any connected endpoint-saturated graph with maximum degree at most n−2 is 2-connected. Any endpoint-saturated graph with maximum degree Δ and n>Δ+2 is connected (the disconnected exception has maximum degree n−2), and if n>Δ+1 it has no cut vertex. These restrictions are general; they do not establish 3-connectivity except where stronger hypotheses are available.
+
 ## Consequence for degree-monotone saturation
 
 Agent 55's exact-diagonal reduction shows that a large linear-density n-saturated family with a nontraceable degree class would yield a bounded-degree endpoint-saturated ordinary graph. Theorem 2 rules out every bipartite graph as the large member of that route, not merely balanced regular graphs or a particular hypotraceable example. Theorem 1 also constrains non-bipartite candidates: their independence number is at most \(\lfloor n/2\rfloor+1\), and their vertex-cover number is at least \(\lceil n/2\rceil-1\).
