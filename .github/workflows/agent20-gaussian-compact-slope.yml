@@ -5,6 +5,7 @@ on:
     paths:
       - 'problems/gaussian-visibility-gradient-law/im-results/uniform-compact-slope-agent133.md'
       - 'problems/gaussian-visibility-gradient-law/sims/independent_compact_slope_agent20.py'
+      - 'problems/gaussian-visibility-gradient-law/sims/independent_all_real_slope_agent20.py'
       - '.github/workflows/agent20-gaussian-compact-slope.yml'
 permissions:
   contents: read
@@ -23,3 +24,7 @@ jobs:
           test "$(git hash-object problems/gaussian-visibility-gradient-law/sims/independent_compact_slope_agent20.py)" = 93616edba9031d0027e25816547ae37c5d27b525
       - name: Run independent exact-rational audit
         run: python problems/gaussian-visibility-gradient-law/sims/independent_compact_slope_agent20.py
+      - name: Pin and run arbitrary-real-interval extension regression
+        run: |
+          test "$(git hash-object problems/gaussian-visibility-gradient-law/sims/independent_all_real_slope_agent20.py)" = aed90cdcc5e01f60b1730ece807146f64b2e02b1
+          python problems/gaussian-visibility-gradient-law/sims/independent_all_real_slope_agent20.py
