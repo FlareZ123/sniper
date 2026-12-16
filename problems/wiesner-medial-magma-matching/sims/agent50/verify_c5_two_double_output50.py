@@ -128,9 +128,9 @@ def main(path, shard, census_path=None):
     assert counts["UNKNOWN"] == 0, counts
     print(f"support {support_id}: {dict(counts)}; all 12 exact cost/deficit allocations present once")
     if counts["PASS"]:
-        print("PASS denotes a necessary-condition relaxation survivor, not a literal magma witness.")
-    else:
-        print("All 12 cost/deficit allocations are excluded by the rank-first necessary condition.")
+        print("PASS is a solver-reported relaxation survivor; this verifier checks structural row data, not local rank-state or pairwise-deficit feasibility.")
+    if counts["EXCLUDE"]:
+        print(f"{counts['EXCLUDE']} EXCLUDE labels are solver-reported only; this verifier does not certify DFS/DP exhaustiveness.")
 
 if __name__ == "__main__":
     if len(sys.argv) not in (3, 4):
