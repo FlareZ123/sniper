@@ -1,0 +1,31 @@
+name: Agent 50 WOWII 389a degree-priority audit
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - problems/wowii-389a-degree-quartile-2domination/sims/check_priority_389a_agent13.py
+      - problems/wowii-389a-degree-quartile-2domination/sims/test_priority_389a_agent50.py
+      - problems/wowii-389a-degree-quartile-2domination/formal/Quartile389a.lean
+      - .github/workflows/agent50-wowii-389a-priority.yml
+permissions:
+  contents: read
+jobs:
+  exact-priority-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Independently enumerate local sampling identities
+        run: python3 problems/wowii-389a-degree-quartile-2domination/sims/test_priority_389a_agent50.py
+      - name: Replay exact five-quartile Fraction certificate
+        run: python3 problems/wowii-389a-degree-quartile-2domination/sims/check_priority_389a_agent13.py
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check arithmetic companion and reject sorry
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/wowii-389a-degree-quartile-2domination/formal/Quartile389a.lean
