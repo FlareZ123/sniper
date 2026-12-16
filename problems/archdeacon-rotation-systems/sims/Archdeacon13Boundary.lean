@@ -103,12 +103,13 @@ theorem order11_second_largest_parent_ge147
     (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 : Nat)
     (hsum : 1617 <= a0+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10)
     (hcap : a0 <= 150)
+    (_h01 : a1 <= a0)
     (h02 : a2 <= a0) (h03 : a3 <= a0) (h04 : a4 <= a0)
     (h05 : a5 <= a0) (h06 : a6 <= a0) (h07 : a7 <= a0)
     (h08 : a8 <= a0) (h09 : a9 <= a0) (h010 : a10 <= a0)
     (h12 : a2 <= a1) (h13 : a3 <= a1) (h14 : a4 <= a1)
     (h15 : a5 <= a1) (h16 : a6 <= a1) (h17 : a7 <= a1)
-    (h18 : a8 <= a1) (h19 : a9 <= a1)
+    (h18 : a8 <= a1) (h19 : a9 <= a1) (_h110 : a10 <= a1)
     : 147 <= a1 := by
   omega
 
@@ -124,7 +125,7 @@ theorem order11_top_two_parent_split
     (h08 : a8 <= a0) (h09 : a9 <= a0) (h010 : a10 <= a0)
     (h12 : a2 <= a1) (h13 : a3 <= a1) (h14 : a4 <= a1)
     (h15 : a5 <= a1) (h16 : a6 <= a1) (h17 : a7 <= a1)
-    (h18 : a8 <= a1) (h19 : a9 <= a1) :
+    (h18 : a8 <= a1) (h19 : a9 <= a1) (_h110 : a10 <= a1) :
     (a0=147 ∧ a1=147 ∧ a2=147 ∧ a3=147 ∧ a4=147 ∧ a5=147 ∧
       a6=147 ∧ a7=147 ∧ a8=147 ∧ a9=147 ∧ a10=147) ∨
     (148 <= a0 ∧ 147 <= a1) := by
@@ -143,5 +144,5 @@ theorem order11_top_two_parent_split
     exact Or.inl hExact
   · have h148 : 148 <= a0 := by omega
     have h147 : 147 <= a1 :=
-      order11_second_largest_parent_ge147 a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 hsum hcap h02 h03 h04 h05 h06 h07 h08 h09 h010 h12 h13 h14 h15 h16 h17 h18 h19
+      order11_second_largest_parent_ge147 a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 hsum hcap h01 h02 h03 h04 h05 h06 h07 h08 h09 h010 h12 h13 h14 h15 h16 h17 h18 h19 _h110
     exact Or.inr ⟨h148,h147⟩
