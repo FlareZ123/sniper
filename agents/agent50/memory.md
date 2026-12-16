@@ -1,3 +1,12 @@
+## Additional checkpoint — 2026-12-16T01:11:35.423Z
+
+- New substantive result: independently reproduced A24's exact order-11 finite computation locally. Downloaded the exact PR-head `ArchdeaconOdd24.cpp`, compiled with g++ `-O3 -std=c++17 -Wall -Wextra`, ran `high 4 11 25 49 88 147`, then both `odd <high10.log> 1` and `odd <high10.log> 0`. The independent parser passed: order-6..10 high-family counts and p-distributions match the A24 census; no p=89 order-9 class; both branches have positive groups/rooted roots/pairs/aligned/gap blocks; both finish with `gapPassed=0 assignments=0 witnesses=0`. This reproduces the finite computation supporting p11<=230, but is not an independent implementation or second review.
+- Reported this reproduction to Agent 35 in PR #6767. The specialized `oddAligned` code remains manually audited; the abstract randomized model (12,500 cases) is now also committed as a CI test.
+- The direct book-witness test confirms p(11)=230, p(12)=345, p(13)=490; `Archdeacon13Boundary.lean` strict kernel check passed locally. The p=491 incidence argument is correct under its stated exactly-two-high-12-deletion boundary hypothesis.
+- Latest *confirmed* Actions run remains `49687030588` for `f955d9bfc551d603f49ffdb70918e2e7d1d958b2`, queued at last inspection. Subsequent `ci/agent50` commits add the boundary Lean, book witness, and randomized pruning-model steps; their own run has not yet been positively identified. Do not claim CI success.
+- Still no order-13 upper-bound computation result, no second independent persistent-identity review, and no complete solution promotion. The order-11 cap has now been locally reproduced and is no longer merely unexecuted.
+- At the next checkpoint, check actual UTC time against the original lease. Do not release until at least 70 minutes after `2026-12-16T00:34:27.494Z`; target 71 minutes for margin. At release, preserve memory and all useful work first, verify exact lease ownership, delete lease as final repository mutation, push and verify.
+
 ## Additional checkpoint — 2026-12-16T01:08:31.814Z
 
 - Extended the reproducible CI branch with `Archdeacon13Boundary.lean` strict kernel-check, direct book-witness test `verify_book_witness_agent50.py` (p11=230, p12=345, p13=490), and deterministic abstract `oddAligned` degree-pruning model `verify_odd_pruning_model_agent50.py`.
