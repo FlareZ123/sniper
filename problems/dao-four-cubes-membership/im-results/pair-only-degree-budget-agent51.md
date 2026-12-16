@@ -54,13 +54,13 @@ Combining (1) and (2) with \(2S\le3T\) gives the sharper exact bounds:
 
 Since \(2D+\Lambda=32\), \(\Lambda\) is even. Also \(D-H_2\) is exactly the total degree of the distinct repeated pair-sum components: a component of multiplicity \(r\ge2\) and degree \(c\) contributes \((r-1)c-(r-2)c=c\). Therefore:
 
-| \(k\) | \(H_2+\Lambda\) | \(D-H_2\) |
-|---:|---:|---:|
-| 12 | \(\le5\) | \(\ge11\) |
-| 13 | \(\le3\) | \(\ge13\) |
-| 14 | \(\le3\) | \(\ge13\) |
-| 15 | \(\le3\) | \(\ge13\) |
-| 16 | \(\le2\) | \(\ge14\) |
+| \(k\) | \(H_2+\Lambda\) | \(D-H_2\) | each partition's \(D_s\) |
+|---:|---:|---:|---:|
+| 12 | \(\le5\) | \(\ge11\) | \(\ge2\) |
+| 13 | \(\le3\) | \(\ge13\) | \(\ge3\) |
+| 14 | \(\le3\) | \(\ge13\) | \(\ge3\) |
+| 15 | \(\le3\) | \(\ge13\) | \(\ge3\) |
+| 16 | \(\le2\) | \(\ge14\) | \(\ge4\) |
 
 There is also a lower bound on the smallest of the three simple degrees. Since \(S-T=\sigma_{(3)}\), \(S\ge43\), and the bounds above give \(T\le32,31,30\) for \(k\ge12, k\ge13, k=16\), respectively, one obtains
 \[
@@ -68,6 +68,8 @@ There is also a lower bound on the smallest of the three simple degrees. Since \
  \sigma_{(3)}\ge13
 \]
 in those three ranges. Thus **each** of the three pair partitions carries at least 11, 12, or 13 degrees of simple components, respectively; the budget is not achieved by concentrating all simple degree in one partition.
+
+For each partition \(s\), its degree identity is \(25+H_{2,s}=\sigma_s+2D_s\). Since \(\sigma_s\le\sigma_{(1)}\le T-\sigma_{(3)}\), the same bounds give \(\sigma_s\le21,19,17\) in the three ranges. Hence every partition separately has \(D_s\ge2,3,4\), respectively. In particular, all three pair-sum divisors must contain repeated factors in the long-chain case; the repeated excess cannot be concentrated in only one or two partitions.
 
 Thus the longest pair-only chains force at least 11–14 degrees of distinct repeated support across the three pair sums, while the combined excess-above-double and Jacobian slack is at most 5–2. The integer divisibility of \(m\) and the presence of three pair partitions are essential: the coarser estimate \(m\ge2S\) loses one or two units in several contact orders.
 
