@@ -93,15 +93,18 @@ def main():
 
     c8 = nx.cycle_graph(8)
     c8_instances = 0
+    exceptional_count = 0
     for bits in range(1 << 8):
         marks = {i for i in range(8) if (bits >> i) & 1}
         b8 = exceptional_c8(marks)
+        exceptional_count += b8
         special = int(bool(marks))
         lhs = 12 * marked_gamma(c8, marks)
         rhs = weight(c8, marks) - 2 * special + b8
         if lhs > rhs:
             raise AssertionError(("C8", marks, lhs, rhs))
         c8_instances += 1
+    assert exceptional_count == 8
     assert marked_gamma(c8, {0, 2, 5}) == 3
     assert weight(c8, {0, 2, 5}) == 37
     print(
