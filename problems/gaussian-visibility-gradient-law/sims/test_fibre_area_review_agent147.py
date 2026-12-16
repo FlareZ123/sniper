@@ -30,7 +30,7 @@ class FibreAreaReviewTests(unittest.TestCase):
             rhs = 0.5 * abs(x - y)
             self.assertLessEqual(lhs, rhs + 2e-14)
 
-    def test_covariance_determinant_and_explicit_blocker_constant(self):
+    def test_explicit_blocker_constant_from_symmetric_covariance_block(self):
         # Alternating Taylor bounds imply 2.5242<b<2.5248 and
         # 1.3638<c<1.3641 for b=3 sin(1), c=3 sin(2)/2.
         sin1_lo = Fraction(1) - Fraction(1, 6) + Fraction(1, 120) - Fraction(1, 5040)
@@ -45,13 +45,14 @@ class FibreAreaReviewTests(unittest.TestCase):
         self.assertLess(sin2_hi, Fraction(9094, 10000))
         b_lo, b_hi = 3 * Fraction(8414, 10000), 3 * Fraction(8416, 10000)
         c_lo, c_hi = Fraction(3, 2) * Fraction(9092, 10000), Fraction(3, 2) * Fraction(9094, 10000)
-        det_min = 27 - 6 * b_hi * b_hi + 2 * b_hi * b_hi * c_lo - 3 * c_lo * c_lo
-        dc_min = 2 * b_lo * b_lo - 6 * c_hi
-        self.assertGreater(det_min, Fraction(11, 20))
-        self.assertGreater(dc_min, 0)
-        self.assertLess(4 * b_lo * (c_hi - 3), 0)
-        exponent = Fraction(83, 16) * Fraction(405, 22)
-        self.assertEqual(exponent, Fraction(33615, 352))
+        self.assertGreater(b_lo, c_hi)
+        q_min = 9 + 3 * c_lo - 2 * b_hi * b_hi
+        lambda_min = q_min / (6 + c_hi)
+        self.assertEqual(q_min, Fraction(1069281, 3125000))
+        self.assertEqual(lambda_min, Fraction(712854, 15341875))
+        self.assertGreater(lambda_min, Fraction(46, 1000))
+        exponent = Fraction(83, 16) / (2 * lambda_min)
+        self.assertEqual(exponent, Fraction(1273375625, 22811328))
 
     @staticmethod
     def chi_moment(n, steps=200000, upper=200.0):
