@@ -116,7 +116,7 @@ def main(path, shard, census_path=None):
                             inc[target] += 1
                             cap = 2 if target == double_colour else (1 if incoming[target] else 0)
                             assert inc[target] <= cap, "row exceeds an incoming-group capacity"
-                    assert not (inc[double_colour] and ((out >> double_colour) & 1)), "row has same-colour in/out"
+                    assert all(not inc[z] or not ((out >> z) & 1) for z in range(8)), "row has same-colour in/out"
                     assert inc[double_colour] != 1, "row uses a forbidden singleton at the double colour"
                     assert (tag != 0) == (inc[double_colour] == 2), "tag does not match the two-arc group"
         else:
