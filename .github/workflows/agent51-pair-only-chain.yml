@@ -10,6 +10,7 @@ on:
       - 'problems/dao-four-cubes-membership/sims/check_pair_only_chain51.py'
       - 'problems/dao-four-cubes-membership/sims/PairOnlyDegreeBudget51.lean'
       - 'problems/dao-four-cubes-membership/sims/check_pair_only_degree_budget51.py'
+      - 'problems/dao-four-cubes-membership/sims/enumerate_k16_local_patterns51.py'
       - '.github/workflows/agent51-pair-only-chain.yml'
 permissions:
   contents: read
@@ -26,6 +27,7 @@ jobs:
             problems/dao-four-cubes-membership/sims/check_pair_only_chain51.py
             problems/dao-four-cubes-membership/sims/PairOnlyChain51.lean
             problems/dao-four-cubes-membership/sims/check_pair_only_degree_budget51.py
+            problems/dao-four-cubes-membership/sims/enumerate_k16_local_patterns51.py
             problems/dao-four-cubes-membership/sims/PairOnlyDegreeBudget51.lean
             .github/actions/setup-pinned-lean
             lean-toolchain
@@ -35,6 +37,7 @@ jobs:
         run: |
           python3 -u check_pair_only_chain51.py
           python3 -u check_pair_only_degree_budget51.py
+          python3 -u enumerate_k16_local_patterns51.py
       - uses: ./.github/actions/setup-pinned-lean
       - name: Strict scalar kernel checks
         working-directory: problems/dao-four-cubes-membership/sims

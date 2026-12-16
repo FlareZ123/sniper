@@ -74,15 +74,15 @@ theorem flex_count_conflict_14 (n1 : Nat)
     (hneeded : 12 <= n1) (hflex : n1 <= 11) : False := by omega
 
 theorem no_repeat_14 (n1 n3 : Nat)
-    (hcontact : 14 = n1 + n3) (hline : n1 <= 5)
+    (hcontact : 14 = n1 + n3) (hline : n1 <= 4)
     (hdegree : 14 + 2 * n3 <= 19) : False := by omega
 
 theorem no_repeat_15 (n1 n3 : Nat)
-    (hcontact : 15 = n1 + n3) (hline : n1 <= 5)
+    (hcontact : 15 = n1 + n3) (hline : n1 <= 4)
     (hdegree : 15 + 2 * n3 <= 19) : False := by omega
 
 theorem no_repeat_16 (n1 n3 : Nat)
-    (hcontact : 16 = n1 + n3) (hline : n1 <= 5)
+    (hcontact : 16 = n1 + n3) (hline : n1 <= 4)
     (hdegree : 16 + 2 * n3 <= 17) : False := by omega
 
 theorem k13_cubic_lower (n1 n3 : Nat)
@@ -98,18 +98,22 @@ theorem k12_cubic_upper (n3 : Nat)
     (hdegree : 12 + 2 * n3 <= 21) : n3 <= 4 := by omega
 
 theorem k16_repeated_contact_min (n1 repeated : Nat)
-    (hcontact : 16 = n1 + repeated) (hline : n1 <= 5) :
-    11 <= repeated := by omega
+    (hcontact : 16 = n1 + repeated) (hline : n1 <= 4) :
+    12 <= repeated := by omega
 
 theorem flex_polar_bound (n : Nat)
     (hbezout : 2 + 2 * n <= 12) : n <= 5 := by omega
 
 theorem no_repeat_12 (n1 n3 : Nat)
-    (hcontact : 12 = n1 + n3) (hline : n1 <= 6)
+    (hcontact : 12 = n1 + n3) (hline : n1 <= 5)
     (hdegree : 12 + 2 * n3 <= 21) : False := by omega
 
 theorem no_repeat_13 (n1 n3 : Nat)
-    (hcontact : 13 = n1 + n3) (hline : n1 <= 6)
+    (hcontact : 13 = n1 + n3) (hline : n1 <= 5)
     (hdegree : 13 + 2 * n3 <= 19) : False := by omega
+
+theorem no_all_repeated_transverse_lines (n1 m1 excess : Nat)
+    (hcontact : 16 = n1 + m1 + excess)
+    (hjoint : n1 + m1 <= 4) (hexcess : excess <= 7) : False := by omega
 
 end PairOnlyDegreeBudget51
