@@ -61,14 +61,21 @@ For a zero point P, put `Q(P)=sum_{u through P} w_u^2`. Since the aggregate weig
 - in the r=11 case, Q(P)<=62, with equality at (6,5,1).
 
 Thus `E6(P)=sum_{u through P}w_u(6-w_u)=72-Q(P)>=10` at every zero point. Let Z be the zero-point set, so |Z|=295-18e. Because all normal weights lie in [0,6], every line contribution w(6-w) is nonnegative, and each line contains at most 18 zero points. Therefore
-`18 E6 = 18 sum_u w_u(6-w_u) >= sum_{P in Z} E6(P) >= 10(295-18e)`,
+`18 E6 >= sum_{P in Z} E6(P) >= 10(295-18e)`,
 or `E6 >= 5(295-18e)/9`.
 
-On the other hand, A104's exact identity and J<=14 give
+A104's exact identity and J<=14 give
 `E6=948-187e+17(J-S)<=1186-187e-17S`.
-Combining yields
-`18(1186-187e-17S)>=10(295-18e)`,
-hence `13S<=891-169e`. Since S>=0, this forces e<=5. It also sharpens the remaining cases: for e=5, S is even and S<=2. If S=0, all zero pencils are r=12 and E6>=205, so E6=13+17J forces J in {12,14}. If S=2, there is exactly one double-bearing normal; the zero-pencil lower bound gives E6>=197, while E6=17J-21 and J<=14 force J=14. These are reductions, not exclusions of e=5 or of e=0,...,4.
+Combining with the preceding lower bound yields
+`9199 >= 1593e+153S`.
+Since S>=0, this independently forces e<=5.
+
+There is a sharper S bound. Let N11 be the number of zero points whose pencil has r=11. Such a point lies on a double-bearing normal; each double-bearing normal contributes at least 2 to S, and at most one such normal passes through a zero point. Hence N11<=18(S/2)=9S. At an r=12 zero point, Q<=54 and E6(P)>=18; at an r=11 zero point, E6(P)>=10. Therefore
+`sum_{P in Z}E6(P)>=18(N0-N11)+10N11>=18N0-72S`,
+so `E6>=N0-4S=295-18e-4S`.
+Combining with the same A104 upper bound gives
+`13S<=891-169e`.
+In particular, for e=5, S is even and S<=2. If S=0, all zero pencils are r=12 and E6>=205, so E6=13+17J forces J in {12,14}. If S=2, there is exactly one double-bearing normal; the zero-pencil lower bound gives E6>=197, while E6=17J-21 and J<=14 force J=14. These are reductions, not exclusions of e=5 or of e=0,...,4.
 
 ## 5. Reproducibility and status
 
