@@ -16,7 +16,12 @@ This is a distinct candidate forbidden graph for Bonamy–Groenland–Johnston�
 
 Fix any unordered pair \(uv\subseteq V(G-x)\). Toggle \(uv\) in \(G\). By induced saturation, the toggled graph contains an induced copy of \(P_4\dot\cup K_1\). Its four-vertex path cannot use \(x\), because \(x\) remains isolated and every vertex of a path has positive degree within the path. Thus that path lies entirely in the toggled graph \((G-x)\pm uv\). This holds for every pair \(uv\), regardless of whether the isolated component of the copy uses \(x\). Therefore \(G-x\) is \(P_4\)-free and every single edge toggle creates an induced \(P_4\): it is a finite \(P_4\)-induced-saturated graph. Martin and Smith proved that no such finite graph exists, a contradiction. \(\square\)
 
-This rules out isolated vertices only. It gives no bound on positive degrees and does not address universal vertices.
+This rules out isolated vertices in every host.
+
+
+## Additional minimal-host restriction: no universal vertex
+
+If any finite \(H\)-induced-saturated host exists, choose one of minimum order. Such a host has no universal vertex. Indeed, if \(x\) were universal, then after toggling any pair \(uv\) outside \(x\), the required induced copy of \(H=P_4\dot\cup K_1\) cannot use \(x\): within a five-vertex copy, \(x\) would have degree four, whereas \(\Delta(H)=2\). Hence every toggle of a pair in \(G-x\) creates \(H\) inside \(G-x\), while \(G-x\) is itself \(H\)-free. This contradicts the minimum order of \(G\). Thus a minimum-order host, if one exists, has all degrees in \([1,n-2]\). This does not exclude such a host.
 
 ## Exact finite census
 
