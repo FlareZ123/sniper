@@ -105,7 +105,7 @@ If \(R\) meets a common point \(q\ne p\) of \(L_i,L_j\), the two intersection or
 
 Distinct lines through \(p\) cannot share a residual common point. By (4), at most five lines of type 1 occur; there are at most \(\lfloor B/3\rfloor\) lines of type 2. Hence
 \[
- N_1\le 5+\left\lfloor\frac{16-k}{3}\right\rfloor.    \tag{5}
+ N_1\le4+\left\lfloor\frac{16-k}{3}\right\rfloor.    \tag{5}
 \]
 
 ### Excluding every no-repeated-through-\(p\) case
