@@ -104,5 +104,5 @@ Let \(t=I_p(T_pC,C)\in\{2,3,4\}\) be the tangent-line contact order of the smoot
 \[
   12\ge (t-1)+2N.
 \]
-Consequently \(N\le5\) uniformly, and \(N\le4\) if \(p\) is a hyperflex point of \(C\). The contact \(t\) is not determined solely by \(I_p(L_i,L_j)=16\); do not infer hyperflex without an additional argument.
+Consequently \(N\le5\) uniformly, and \(N\le4\) if \(p\) is a hyperflex point of \(C\). The relation \(4K_C\sim16p\) obtained from \(I_p(L_i,L_j)=16\) cannot simply be divided by four in \(\operatorname{Pic}(C)\), because 4-torsion may intervene; a separate argument is needed before inferring hyperflex.
 
