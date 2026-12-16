@@ -54,6 +54,33 @@ def verify_collapsed_code(columns: list[int], n: int,
             if (a >> bit) & 1:
                 value ^= col
         assert value.bit_count() != 2, (n, edges, a, value)
+
+def canonical_section(columns: list[int], n: int) -> list[int]:
+    """Choose the free-coordinate representatives of the four quotient U columns."""
+    pivots = [0] * n
+    for col in columns[:4]:
+        x = col
+        while x:
+            h = x.bit_length() - 1
+            if pivots[h]:
+                x ^= pivots[h]
+            else:
+                pivots[h] = x
+                break
+    free = [i for i in range(n) if not pivots[i]]
+    assert len(free) == n - 4
+    out = list(columns[:4])
+    for col in columns[4:]:
+        reduced = col
+        for h in range(n - 1, -1, -1):
+            if ((reduced >> h) & 1) and pivots[h]:
+                reduced ^= pivots[h]
+        quotient = sum(((reduced >> i) & 1) << j for j, i in enumerate(free))
+        representative = sum(((quotient >> j) & 1) << i for j, i in enumerate(free))
+        out.append(representative)
+    return out
+
+
 def inverse_columns(rng: random.Random) -> list[int]:
     while True:
         cols = [rng.getrandbits(8) for _ in range(8)]
@@ -113,6 +140,10 @@ def selftest() -> None:
             except ValueError: continue
             assert len(edges) <= 8
             verify_collapsed_code(cols, n, edges)
+            canonical = canonical_section(cols, n)
+            assert rank(canonical, n) == 8
+            assert pair_edges(canonical, n) == edges
+            verify_collapsed_code(canonical, n, edges)
             random_matching += 1
     print(f"PASS: {constructed} constructed m=5..8 cases; {random_matching} random full-rank matching cases; all 255 nonzero M-combinations avoid collapsed weight two")
 
