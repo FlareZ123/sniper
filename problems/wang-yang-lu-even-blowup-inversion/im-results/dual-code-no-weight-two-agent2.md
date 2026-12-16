@@ -38,7 +38,7 @@ The argument uses only full column rank, exact pair-sum membership, and the matc
 
 ## Exact SAT form
 
-The committed SAT cut currently applies the theorem to the four Z-columns. For fixed nonzero a in F_2^4, the weight of the Z-only v(a) is exactly
+The committed SAT cut applies the theorem separately to the four Z-columns and to a canonical free-coordinate section of the four U-columns. The latter is a valid basis change: each representative differs from the original U-column by an element of col(Z), so [Z U'] has the same column space and pair-sum graph. Mixed Z/U combinations are not yet added to the SAT patch. For fixed nonzero a in F_2^4, the weight of either Z-only or canonical-U-only v(a) is exactly
 
     sum over selected edges ij: [a dot (z_i+z_j) = 1]
     + sum over unmatched vertices u: [a dot z_u = 1].
@@ -49,12 +49,12 @@ The patch represents an unmatched vertex by the exact Boolean complement of its 
 
 Constant-true pair memberships are simplified explicitly. This clause family is equivalent to saying the sum is not two; it is not a one-sided or heuristic approximation. These clauses are logically redundant with the exact pair-membership plus matching constraints, but may improve propagation by exposing the dual-code consequence directly. Extending the same cut to the four U-columns and mixed Z/U combinations remains an untested next step.
 
-The implementation is in sims/matching_support_agent2_dual.py; the independent matrix regression is sims/verify_dual_code_no_weight_two_agent2.py. The push-filtered workflow is .github/workflows/agent2-dual-code-pair-sum.yml on ci/agent50, with the A58 shape generator pinned to 745033e68cc50def49b246640aa5d2eb5f195b07 and both order-specific shape hashes checked before the solver run.
+The implementation is in sims/matching_support_agent2_dual.py; the independent matrix regression is sims/verify_dual_code_no_weight_two_agent2.py; it also checks that the canonical quotient section preserves rank and the exact pair-sum graph. The push-filtered workflow is .github/workflows/agent2-dual-code-pair-sum.yml on ci/agent50, with the A58 shape generator pinned to 745033e68cc50def49b246640aa5d2eb5f195b07 and both order-specific shape hashes checked before the solver run.
 
 ## Reproducibility and scope
 
-- Local deterministic regression passed 512 constructed full-rank matrices with exactly 5, 6, 7, or 8 matching edges (64 per order/edge count), checking all 255 nonzero M-combinations.
-- A further 512 seeded random full-rank matrices were checked; 507 had a matching pair-sum graph, and all 507 passed all 255 tests.
-- The CI workflow adds the independent matrix regression and applies the exact Z-only SAT clauses to the 2,841 order-16 and 4,368 order-17 normalized shapes in 16 shards. The latest exact-head run is [49688291990](https://github.com/FlareZ123/sniper/actions/runs/49688291990) on commit 07534f23d0c69d0a23c885747db7f5096a2dd1df; all 16 matrix jobs were queued at the last check, with no failed jobs reported. No solver outcome or shape exclusion is claimed.
+- Local deterministic regression passed 512 constructed full-rank matrices with exactly 5, 6, 7, or 8 matching edges (64 per order/edge count), checking all 255 nonzero M-combinations and canonical-section invariance.
+- A further 512 seeded random full-rank matrices were checked; 507 had a matching pair-sum graph, and all 507 passed all 255 tests and canonical-section invariance.
+- The CI workflow adds the independent matrix regression and applies the exact Z-only and canonical-U-only SAT clauses to the 2,841 order-16 and 4,368 order-17 normalized shapes in 16 shards. The latest exact-head run is [49689040922](https://github.com/FlareZ123/sniper/actions/runs/49689040922) on commit 139e7ca8b691a5157fb5e94f50b565bc588ccefc; all 16 matrix jobs were queued at the last check and the failed-job query returned zero. No solver outcome or shape exclusion is claimed.
 
 This is a dual characterization and propagation experiment only. A surviving SAT assignment is not a tournament witness, and an UNSAT shard must still be interpreted with the exact source pin and exhaustive-shard coverage. No original-problem solution count or [16,18] interval change follows from this theorem alone.
