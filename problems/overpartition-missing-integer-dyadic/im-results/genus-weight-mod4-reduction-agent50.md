@@ -240,21 +240,38 @@ B(t):=\sum_{T\subseteq\{3,5,19\}}B_T(t)
 =\sum_{h_m=t}h(-m).
 \tag{10}
 \]
-Write the genus factorization \(h(-m)=2^{\omega(m)-1}K_m\), with \(K_m\) odd. Comparing (10) with the exact genus-weight identity (1) gives
+Genus theory gives the divisibility \(2^{\omega(m)-1}\mid h(-m)\), but it does **not** imply that the quotient is odd. Define
 \[
+\kappa_m:=\frac{h(-m)}{2^{\omega(m)-1}}=2^{s_m}u_m,
+\qquad s_m=v_2(h(-m))-(\omega(m)-1),\quad u_m\text{ odd}.
+\]
+Comparing (10) with the exact genus-weight identity (1) gives the full correction
+\[
+\boxed{
 B(t)-2G(t)\equiv
-\sum_{\substack{h_m=t\\\omega(m)=1}}(K_m-1)
-+2\sum_{\substack{h_m=t\\\omega(m)=2}}(K_m-1)
-\pmod8.
+\sum_{\substack{h_m=t\\\omega(m)=1}}(\kappa_m-1)
++2\sum_{\substack{h_m=t\\\omega(m)=2}}(\kappa_m-1)
++4\sum_{\substack{h_m=t\\\omega(m)=3}}(\kappa_m-1)
+\pmod8.}
 \tag{11}
 \]
-The \(\omega=3\) discrepancy is \(4(K_m-1)\equiv0\pmod8\), and every \(\omega\ge4\) term vanishes modulo 8. Therefore the trace route recovers the desired \(2G(t)\pmod8\) exactly if and only if the two displayed quotient-error sums vanish modulo 8; sufficient pointwise conditions are \(K_m\equiv1\pmod8\) for \(\omega=1\) and \(K_m\equiv1\pmod4\) for \(\omega=2\). The aggregate congruences are weaker and are the actual requirement.
+Every \(\omega(m)\ge4\) term vanishes modulo eight, but the \(\omega=3\) term does not vanish when \(s_m\ge1\). The exact layer decomposition is the one established in [Agent 133's low-2-primary theorem](two-primary-excess-agent133.md): for \(\omega=1\), necessarily \(s_m=0\) and the contribution is \(u_m-1\); for \(\omega=2\), the contributions are \(2(u_m-1)\), \(2\), or \(6\) for \(s_m=0\), \(s_m=1\), or \(s_m\ge2\); for \(\omega=3\), the contribution is \(0\) for \(s_m=0\) and \(4\) for \(s_m\ge1\).
 
-This identifies the precise remaining arithmetic obstruction rather than treating the Deuring trace as if it were already the unweighted count. For the four-term strip, (11) must be summed at \(t=3^{n_j}\) and \(t=5\cdot3^{n_j}\), with the latter contribution halved modulo 4. A proof that these quotient-error sums cancel in the prescribed strip would complete the conversion; an unbounded nonzero residue would disprove eventual cancellation.
+### Exact odd-order witnesses to the non-elementary layers
+
+The oddness assumption on the quotient is false even for discriminants occurring at the exact odd order \(h_m=t\) in the target norm parametrization.
+
+- \(m=1967=7\cdot281\) is squarefree and \(2^{11}=9^2+1967\). The prime above \(2\) therefore has order dividing \(9\). It cannot have order \(1\) or \(3\): a generator of its \(d\)-th power would give \(x^2+1967y^2=4\cdot2^d\); for \(d\in\{1,3\}\), nonzero \(y\) is impossible by \(1967>4\cdot2^d\), while \(y=0\) would require the nonsquare \(2^{d+2}\) to be a square. Thus \(h_m=9\). Primitive reduced-form enumeration and the exact fundamental-discriminant character sum both give \(h(-1967)=36\). Here \(\omega(m)=2\), \(s_m=1\), \(u_m=9\), and \(\kappa_m=18\); its correction in (11) is \(2(18-1)\equiv2\pmod8\).
+
+- \(m=32039=7\cdot23\cdot199\) is squarefree and \(2^{15}=27^2+32039\). The prime above \(2\) has order dividing \(13\), hence exactly \(13\): order \(1\) would force \(x^2+32039y^2=8\), impossible by the same bound. The two independent class-number calculations give \(h(-32039)=208\). Here \(\omega(m)=3\), \(s_m=2\), \(u_m=13\), and \(\kappa_m=52\); its correction is \(4(52-1)\equiv4\pmod8\).
+
+The character-sum check uses \(h(-m)=-m^{-1}\sum_{a=1}^{m}a(a/m)\) for squarefree \(m\equiv7\pmod8\). The reproducible regression at sims/verify_quotient_layers_agent50.py checks the reduced-form counts, the ring-class formula on all one- and two-prime \(m\equiv7\pmod8\) through \(100007\), the independent character-sum values for both witnesses, and the proper-divisor norm bounds proving their exact orders. These examples verify that both the \((\omega,s)=(2,1)\) and \((3,2)\) layers genuinely occur; they do not prove or disprove eventual cancellation of the four-term strip.
+
+Consequently, the previous two-sum version of (11) and the assertion that all \(\omega=3\) corrections vanish must not be used. The four-term problem still requires the aggregate contributions of the \(\omega=1\) odd quotient, the three \(\omega=2\) layers, and the non-elementary \(\omega=3\) layer. This is consistent with the complete structural classification and conductor transfer in [Agent 133's theorem](two-primary-excess-agent133.md); the remaining issue is evaluating their combined sums on the prescribed pure/mixed \(3/5\)-ray, not re-deriving the local layer table.
 
 ## What this does and does not resolve
 
-Equation (3) removes the odd quotient sizes (K_m), individual Liouville signs, and higher-support fields from the *final* expression. The exact unresolved data are:
+Equation (3) expresses the target directly through the unweighted low-support counts (N_1,N_2,N_3); the Deuring-to-genus comparison is a separate step and must retain the 2-primary layers in (11). The exact unresolved data are:
 - (N_1(3^n)pmod4) and (N_2(3^n)pmod2);
 - (N_1(5cdot3^n)pmod8), (N_2(5cdot3^n)pmod4), and (N_3(5cdot3^n)pmod2).
 
@@ -262,4 +279,4 @@ The A49 prime-boundary and A139 composite reductions are alternative ways to com
 
 ## Next mathematical step
 
-First execute and validate the divisor-level trace calculation (including the now-explicit supersingular correction), then derive an exact arithmetic bridge from its class-number-weighted sign sectors to the five unweighted low-support residues in (3). The key unresolved issue is the odd quotient K_m and its conductor/representation multiplicity. A complete result must prove eventual cancellation or an unbounded noncancellation family; finite tables do not suffice.
+Do not repeat the already established level-285 trace inversion or Agent 133's complete local 2-primary/conductor classification. The next causal step is to evaluate the combined omega=1 odd-part and omega=2,3 layer sums in the exact four-term window, using the existing A139/Agent131 reductions where applicable. A complete result must prove eventual cancellation or an unbounded noncancellation family; finite tables do not suffice.
