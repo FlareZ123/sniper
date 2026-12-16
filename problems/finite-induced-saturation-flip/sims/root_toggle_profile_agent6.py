@@ -170,6 +170,39 @@ class RootToggleProfileTests(unittest.TestCase):
                 self.assertGreater(count, 0)
                 self.assertEqual(2 * t + 2 * a, 6 * t - 2 * (2 * t - a))
 
+    def test_low_pair_profile_spectrum_exhaustive_small_t(self):
+        from itertools import product
+        from math import comb
+        for t in range(2, 5):
+            planes = 2 * t
+            for same_plane in (True, False):
+                free_count = planes - (1 if same_plane else 2)
+                observed = [0] * (free_count + 1)
+                for states in product(range(4), repeat=planes):
+                    # state bits encode (x,y) in F_2^2.
+                    if same_plane:
+                        if states[0] != 3:  # x=1 and y=1
+                            continue
+                        free_states = states[1:]
+                    else:
+                        if (states[0] & 1) != 1 or (states[1] & 1) != 1:
+                            continue
+                        free_states = states[2:]
+                    inactive = sum(state == 0 for state in free_states)
+                    observed[inactive] += 1
+                if same_plane:
+                    expected = [
+                        comb(free_count, a) * 3 ** (free_count - a)
+                        for a in range(free_count + 1)
+                    ]
+                else:
+                    expected = [
+                        4 * comb(free_count, a) * 3 ** (free_count - a)
+                        for a in range(free_count + 1)
+                    ]
+                self.assertEqual(observed, expected)
+                self.assertEqual(sum(observed), 4 ** (2 * t - 1))
+
     def test_tight_endpoint_role_table(self):
         for t in range(2, 101):
             q, m = 6 * t, 12 * t - 2
