@@ -8,6 +8,20 @@ The earlier 14-term and 16-term signed combinations reproduced the fractional sh
 
 Exhausting all (inom{10}{5}=252) five-subsets for each placement gives 75 admissible profiles. Every admissible profile contains type 13 when (C=\{5,8\}), and type 9 when (C=\{5,12\}). Hence no affine combination of admissible profiles can reproduce the full fractional target: its doubled total coefficient is 2, while its forced-type doubled marginal is 3. This obstruction rules out that *full-marginal* route, not every incidence-only combination.
 
+This forced-type claim also has a short double-counting proof, independent of enumerating all 252 profiles. For (C=\{5,8\}), use
+\[
+H_2=\{6,7,10,11,14,15\},\quad
+H_5=\{4,6,9,11,12,14\},\quad
+H_7=\{4,7,9,10,12,15\}.
+\]
+Each set has size 6 and avoids (C), so its gap is (6-2|P\cap H_w|). Every one of the nine noncommon types other than 13 occurs in exactly two of these three sets. If a five-subset (P) omitted 13, its three intersection sizes would sum to (2\cdot5=10); nonnegative gaps would force each to be at most 3, giving a sum at most 9, a contradiction. For (C=\{5,12\}), the analogous witness sets are
+\[
+H_2=\{6,7,10,11,14,15\},\quad
+H_{13}=\{4,6,8,10,13,15\},\quad
+H_{15}=\{4,7,8,11,13,14\}.
+\]
+They avoid (C), have size 6, and every noncommon type other than 9 occurs exactly twice. The same (10>9) count forces (9\in P). The Python and Lean enumerations additionally verify the exact count of 75 admissible profiles and the prior signed-list defects.
+
 ## New admissible incidence-only combinations
 
 Write
