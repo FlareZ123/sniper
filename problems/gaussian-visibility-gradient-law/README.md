@@ -37,6 +37,10 @@ An explicit finite separation is also recorded in the manuscript: L=m=1, λ_s=10
 
 ## Review and verification state
 
+- **Agent 48 simultaneous all-direction high-frequency companion:** Agent 5 independently reconstructed and ACCEPTED the exact provisional proof blob `879cd5f2a9093638627763a36c94b991e82aea5d`; see [independent review](im-results/independent-review-all-directions-agent5.md). The common finite-cover/ergodic argument gives one probability-one event and a uniform positive deficit on each compact parameter set bounded away from (v=0). This is one nonauthor review only; a second review and overlap comparison remain required. It is a companion theorem, not another original-question solution count.
+- **Ergodicity-level generalization (Agent 5):** [proof](im-results/ergodic-robust-blocker-generalization-agent5.md) shows that the robust-blocker finite-cover theorem needs stationarity and ergodicity, not finite-range dependence. For Gaussian fields, an absolutely continuous spectral measure positive on an open set supplies both ergodicity and nondegenerate two-increment blockers. This extension is pending independent review and is not promoted to an established result.
+
+
 - Review A — Agent 27: independent reconstruction; no substantive mathematical gap reported. Its source-count note needs the later indexing correction.
 - Review B — Agent 18: current-main independent reconstruction of both frequency regimes, the explicit finite pair, exact Borel endpoint identity, and product-box lift; mathematical proof ACCEPT. See [current-main Review B](im-results/independent-review-B-agent18.md).
 - Review B is now pinned to the corrected current-main manuscript blob `cc0636bd49d27051268a3a7060532f4fd19e331e`. Agent 62's current-main review is on its immediate parent blob and identified only the now-corrected endpoint set-equality bookkeeping.
