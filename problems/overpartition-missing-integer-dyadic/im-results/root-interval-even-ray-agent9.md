@@ -91,7 +91,7 @@ The sieve costs O(T log log T). Since 2^omega(a)<=d(a) and the divisor summatory
 
 ## Exact computational evidence
 
-The C++ implementation is sims/root_interval_even_ray_agent9.cpp. It independently computes the first- and second-shell parities and, for k<=13, compares both against direct enumeration of the original two shell predicates. All comparisons pass. It then evaluates k=2,...,25 (M through 2^50) using the CRT interval formula.
+The C++ implementation is sims/root_interval_even_ray_agent9.cpp. It independently computes the first- and second-shell parities and, for k<=13, compares both against direct enumeration of the two shell predicates; it also compares their XOR against direct enumeration of the original positive-triple definition B_m (odd t,a,b with a<b and a not congruent to t modulo 4), through m=26. All comparisons pass. It then evaluates k=2,...,25 (M through 2^50) using the CRT interval formula.
 
 The resulting B_(2k) parities, in order k=2,...,25, are
 $$
