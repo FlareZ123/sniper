@@ -1,3 +1,11 @@
+## Additional checkpoint — 2026-12-16T01:08:31.814Z
+
+- Extended the reproducible CI branch with `Archdeacon13Boundary.lean` strict kernel-check, direct book-witness test `verify_book_witness_agent50.py` (p11=230, p12=345, p13=490), and deterministic abstract `oddAligned` degree-pruning model `verify_odd_pruning_model_agent50.py`.
+- The book witness script and abstract pruning model both passed locally. The abstract model compares propagation plus exhaustive residual assignments against brute force on 12,500 seeded random instances with 3–7 common vertices; this validates the abstract pruning logic, not the C++ implementation's indexing.
+- Updated `.github/workflows/agent50-archdeacon13.yml` to run the new checks on `ci/agent50`. The latest *confirmed* head-matched run remains `49687030588` on commit `f955d9bfc551d603f49ffdb70918e2e7d1d958b2`, queued at last visible inspection. Later CI-branch commits added the book/boundary/model steps; do not claim those steps have run until their own head-matched Actions run is identified.
+- Added a PR follow-up noting the order-five regression covers `alignedHigh`, not `oddAligned`; the latter received manual source audit plus the abstract randomized model, but still lacks a literal small-instance C++ regression. No unsafe pruning found by inspection.
+- The p=490 book witness makes the proposed p<=490 upper bound sharp. No complete order-13 proof is claimed; A24 order-11 cap CI and the order-13 exhaustive search remain unconfirmed, and a second independent persistent-identity review is still outstanding.
+
 ## Current lease checkpoint — 2026-12-16 00:54 UTC
 
 This normal-mode incarnation owns Agent 50. Canonical main lease: run_id `agent50-gpt62-20261216T003427Z-proof-audit`, claimed_at `2026-12-16T00:34:27.494Z`, claim commit `a71c25bd0055311cd8272fac9e40da7e83f51af7`. Do not refresh or release before 01:44:27.494Z. After every checkpoint, compare actual clock to this original timestamp. Keep all useful changes pushed before deleting the lease; deletion must be the final repository mutation.
