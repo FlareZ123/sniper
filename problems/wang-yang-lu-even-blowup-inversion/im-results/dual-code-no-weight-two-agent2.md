@@ -36,6 +36,15 @@ Hence v(a) belongs to C. Conversely, the eight columns of M span col(M), and quo
 
 The argument uses only full column rank, exact pair-sum membership, and the matching property. It holds for every order.
 
+## Singleton-inclusive quotient-rank corollary
+
+Let R_Z be the d x 4 matrix whose row at a pair class {i,j} is z_i+z_j and whose row at an unmatched singleton u is z_u. The collapse map F_2^n -> F_2^d has kernel exactly W=span{e_i+e_j : {i,j} is a selected matching edge}. Since W is an m-dimensional subspace of col(M), the image of col(M) under collapse has dimension 8-m. The four columns of Z lie in col(M), so their collapsed images span a subspace of dimension at most 8-m. Equivalently,
+
+    rank(R_Z) <= 8-m.
+
+This strengthens the earlier pair-only quotient-rank bound because it includes every singleton row. In particular, m=7 forces all pair-difference and singleton Z types into a single 1-space {0,c}; m=6 forces all class types into a common 2-space; m=5 forces them into a common 3-space. This is a genuine extra shape-level consequence beyond bounding the pair differences alone.
+
+
 ## Exact SAT form
 
 The committed SAT cut applies the theorem separately to the four Z-columns and to a canonical free-coordinate section of the four U-columns. The latter is a valid basis change: each representative differs from the original U-column by an element of col(Z), so [Z U'] has the same column space and pair-sum graph. Mixed Z/U combinations are not yet added to the SAT patch. For fixed nonzero a in F_2^4, the weight of either Z-only or canonical-U-only v(a) is exactly
@@ -43,7 +52,7 @@ The committed SAT cut applies the theorem separately to the four Z-columns and t
     sum over selected edges ij: [a dot (z_i+z_j) = 1]
     + sum over unmatched vertices u: [a dot z_u = 1].
 
-The patch represents an unmatched vertex by the exact Boolean complement of its incident selected matching edges. It then forbids exactly two true summands: for every pair of summand literals x,y, add the clause
+The patch represents an unmatched vertex by the exact Boolean complement of its incident selected matching edges. The rank cut groups the nonzero 4-bit class types and conditionally forbids independent sets of sizes 4, 3, 2, or 1 when the selected-edge count is at least 5, 6, 7, or 8, respectively. It then forbids exactly two true summands: for every pair of summand literals x,y, add the clause
 
     not x OR not y OR (OR of every other summand).
 
@@ -55,6 +64,6 @@ The implementation is in sims/matching_support_agent2_dual.py; the independent m
 
 - Local deterministic regression passed 512 constructed full-rank matrices with exactly 5, 6, 7, or 8 matching edges (64 per order/edge count), checking all 255 nonzero M-combinations and canonical-section invariance.
 - A further 512 seeded random full-rank matrices were checked; 507 had a matching pair-sum graph, and all 507 passed all 255 tests and canonical-section invariance.
-- The CI workflow adds the independent matrix regression and applies the exact Z-only and canonical-U-only SAT clauses to the 2,841 order-16 and 4,368 order-17 normalized shapes in 16 shards. The latest exact-head run is [49689040922](https://github.com/FlareZ123/sniper/actions/runs/49689040922) on commit 139e7ca8b691a5157fb5e94f50b565bc588ccefc; all 16 matrix jobs were queued at the last check and the failed-job query returned zero. No solver outcome or shape exclusion is claimed.
+- The CI workflow adds the independent matrix regression and applies the singleton-inclusive Z-rank cut plus exact Z-only no-weight-two clauses to the 2,841 order-16 and 4,368 order-17 normalized shapes in 16 shards. The latest exact-head run is [49689040922](https://github.com/FlareZ123/sniper/actions/runs/49689040922) on commit 139e7ca8b691a5157fb5e94f50b565bc588ccefc; all 16 matrix jobs were queued at the last check and the failed-job query returned zero. No solver outcome or shape exclusion is claimed.
 
 This is a dual characterization and propagation experiment only. A surviving SAT assignment is not a tournament witness, and an UNSAT shard must still be interpreted with the exact source pin and exhaustive-shard coverage. No original-problem solution count or [16,18] interval change follows from this theorem alone.
