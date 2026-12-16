@@ -1,12 +1,16 @@
-# Full-rank triangular-spectrum visibility theorem — Agent 5
+# Full-rank spectral-robustness counterexample — Agent 5
 
 **Status:** self-contained independent proof candidate for the full-rank spectral-robustness theorem stated in Issue #6765. The proof is reconstructed from that issue's exact theorem statement, not from Agent 150's unavailable manuscript. The probabilistic proof is analytic; the triangular example's exact spectral moments have independent Python and Lean regression checks. Independent reviews and external novelty remain pending; no original-problem solution count is changed.
 
+## Exact source question
+
+MathOverflow Question 508304 asks whether the expected normalized Hausdorff measure of the visible part of a stationary mean-zero Gaussian graph is determined solely by the one-point law of its gradient. Its hypotheses require almost-sure C1 paths, a bounded graph domain, and a viewing direction with nonzero vertical component. The construction below gives two fields with exactly the same full-rank gradient law N(0,I_n) and different expected visibility, so it is a counterexample to that proposed dependence.
+
 ## Theorem
 
-Let n >= 1. Let g_0,...,g_{n-1} be independent centered stationary real Gaussian processes with compactly supported atomless spectral measures, C1 modifications, and Var(g_j'(0))=1. Suppose the spectral measure of g_0 has an L1 density positive almost everywhere on a nonempty interval. Fix any nonvertical direction with horizontal unit vector e and vertical-to-horizontal slope m != 0. Choose an orthogonal coordinate change R whose first horizontal axis is e, and define
-  H_lambda(x) = lambda^{-1} g_0(lambda (R^T x)_1)
-                + sum_{j=2}^n g_{j-1}((R^T x)_j).
+Let n >= 1. Let g_0,...,g_{n-1} be independent centered stationary real Gaussian processes with compactly supported atomless spectral measures, C1 modifications, and Var(g_j'(0))=1. Suppose the spectral measure of g_0 has an L1 density positive almost everywhere on a nonempty interval. Fix any nonvertical direction with horizontal unit vector e and vertical-to-horizontal slope m != 0. Choose an orthogonal coordinate change R whose first horizontal axis is e, and define, in rotated coordinates y=R^T x,
+  H_lambda(x) = lambda^{-1} g_0(lambda y_1)
+                + sum_{j=2}^n g_{j-1}(y_j).
 Then H_lambda is a stationary mean-zero Gaussian field and
   grad H_lambda(0) ~ N(0,I_n)
 for every lambda > 0. On the bounded rotated box
@@ -17,6 +21,106 @@ whereas
   limsup_{lambda -> infinity} E Q_lambda <= 1-delta_n
 for a constant delta_n > 0, defined in the proof.
 
-Thus the full gradient law, including its nondegenerate covariance, is identical at every scale, while expected visibility is not. The proof below applies to every process family satisfying these hypotheses; the following triangular choice is a concrete explicit instance.
+Thus the full gradient law, including its nondegenerate covariance, is identical at every scale, while expected visibility is not. The proof applies to every process family satisfying these hypotheses; the following triangular choice is a concrete explicit instance.
 
+## Explicit triangular spectral family
 
+Take every g_j to be an independent copy of the centered stationary Gaussian process with spectral density
+  rho_a(xi) = (1/a)(1-|xi|/a) 1_{[-a,a]}(xi),  a=sqrt(6).
+The density integrates to one, is compactly supported and atomless, and is positive on (-sqrt(6),sqrt(6)). Its covariance is
+  r(t) = 2(1-cos(sqrt(6)t))/(6t^2),  r(0)=1.
+The derivative variance is
+  integral xi^2 rho_a(xi) dxi = a^2/6 = 1.
+The independent copies therefore have independent N(0,1) derivatives. Compact spectral support gives finite spectral moments of every order; Gaussian moment bounds and Kolmogorov give continuous modifications of all mean-square derivative fields, with compatible C-infinity versions.
+
+## Stationarity, full-rank gradient, and ergodicity
+
+In the rotated coordinates y=R^T x, the covariance is
+  Cov(H_lambda(x),H_lambda(z))
+    = lambda^{-2} r_0(lambda(y_1-z_1))
+      + sum_{j=2}^n r_{j-1}(y_j-z_j),
+where r_j is the covariance of g_j. It depends only on x-z, so H_lambda is stationary. Its spectral measure is the sum of the scaled atomless measure of g_0 on the first coordinate axis and the atomless measures of g_1,...,g_{n-1} on the remaining coordinate axes. This sum has no atoms. The Gaussian ergodicity criterion (Maruyama) therefore gives ergodicity under the full R^n translation action. This is ergodicity, not generally mixing: for n>=2, covariance need not tend to zero along translations parallel to the first axis because the transverse coordinate terms remain at zero lag.
+
+In these coordinates the gradient components are
+  (g_0'(lambda y_1), g_1'(y_2), ..., g_{n-1}'(y_n)).
+They are independent centered unit-variance Gaussian variables at every fixed point. Thus the gradient is N(0,I_n); rotating back preserves this law. The C1 modifications are enough for the visibility and area arguments below.
+
+## Proof of the visibility separation
+
+It suffices to treat m>0; replacing g_0 by -g_0 treats m<0. Work first in the unrotated box D=(0,L) x U, U=(0,1)^{n-1}, with direction (e_1,m)/sqrt(1+m^2). Along a ray, x' is fixed, so every transverse summand cancels from the graph-intersection equation. Each fibre has exactly the one-dimensional visibility condition for
+  f_lambda(x_1) = lambda^{-1} g_0(lambda x_1) - m x_1.
+
+### Low frequency
+
+Almost surely, continuity of g_0' gives
+  sup_{0 <= x <= L} |g_0'(lambda x)-g_0'(0)| -> 0
+as lambda decreases to zero. Since g_0'(0) is N(0,1), it is almost surely different from m. For all sufficiently small lambda, f_lambda' = g_0'(lambda x)-m has one strict sign on [0,L]. Every fibre is then strictly monotone and has no later intersection. Hence Q_lambda=1 eventually almost surely, and bounded convergence gives E Q_lambda -> 1.
+
+### Positive-probability local blockers
+
+The RKHS of g_0 restricted to [0,5] is dense in C([0,5]). To see this, suppose a finite signed measure nu annihilates that RKHS. Then its covariance convolution
+  s -> integral r(t-s) d nu(t)
+vanishes on [0,5]. Compact spectral support makes this function entire. Its Fourier transform as a finite measure is nu-hat times the spectral measure mu_0. Uniqueness of Fourier transforms forces nu-hat=0 mu_0-almost everywhere. Positivity of the L1 density almost everywhere on an interval forces nu-hat to vanish Lebesgue-almost everywhere there; continuity makes it vanish throughout the interval, and analyticity then makes it identically zero. Thus nu=0. Hahn-Banach and the Gaussian support theorem imply that every nonempty sup-norm ball in C([0,5]) has positive probability.
+
+Choose a continuous piecewise-linear function phi_m on [0,5] which equals -3m on [0,1/2], equals 3m at 2, and equals -6m at 4. Set
+  E_k = { sup_{0<=s<=5} |g_0(5k+s)-phi_m(s)| < m/10 },
+  p_m = P(E_0) > 0.
+The shift by 5 is ergodic: the spectral measure is atomless, and its pushforward under xi -> exp(5 i xi) is also atomless because each fibre is countable. The Gaussian ergodicity criterion therefore applies to this discrete shift. Birkhoff gives
+  (1/N) sum_{k<N} 1_{E_k} -> p_m
+almost surely.
+
+Put F(t)=g_0(t)-mt. On E_k, for every t in [5k,5k+1/2],
+  F(5k+2) > F(t) > F(5k+4).
+Continuity supplies a later s in (5k+2,5k+4) with F(s)=F(t). Hence every point of the first half-unit block is blocked, with its witness still inside the rescaled domain whenever 5k+4 <= T. The disjoint union
+  B_T = union_{k: 5k+4<=T, E_k} [5k,5k+1/2]
+therefore satisfies
+  liminf_{T->infinity} Leb(B_T)/T >= p_m/10
+almost surely. This is an infinite-scale density statement, not a finite simulation.
+
+### Weighted graph area in every dimension
+
+For n=1 put F_K=Omega and q_K=1. For n>=2 choose K<infinity so large that
+  F_K = { max_{1<=j<n} sup_{0<=x<=1} |g_j'(x)| <= K }
+has probability q_K>0. Such a K exists because the transverse derivatives are continuous on a compact interval almost surely. F_K is independent of g_0.
+
+The graph Jacobian is
+  J_lambda(x,x') = sqrt(1 + g_0'(lambda x)^2 + sum_{j=1}^{n-1} g_j'(x_j)^2).
+On F_K it is bounded above by w_K(lambda x), where
+  w_K(t)=sqrt(1+g_0'(t)^2+(n-1)K^2),
+  M_K=E w_K(0)<infinity.
+The process w_K is stationary ergodic because it is a factor of the atomless-spectrum Gaussian process g_0. The continuous-parameter ergodic theorem gives
+  (1/T) integral_0^T w_K(t) dt -> M_K
+almost surely.
+
+The blocked base set contains B_T x U and J_lambda >= 1. With T=lambda L, the invisible graph area is at least |U| Leb(B_T)/lambda, while on F_K the total graph area is at most
+  |U|/lambda integral_0^T w_K(t) dt.
+Consequently
+  liminf_{lambda->infinity} (1-Q_lambda) >= p_m/(10 M_K)
+almost surely on F_K.
+Fatou's lemma and independence of F_K and g_0 yield
+  limsup_{lambda->infinity} E Q_lambda
+    <= 1 - q_K p_m/(10 M_K) < 1.
+Thus delta_n = q_K p_m/(10 M_K) is a well-defined positive constant. The rotated-coordinate construction proves the assertion for any fixed horizontal direction e.
+
+Since E Q_lambda tends to one at low frequency and has high-frequency limsup strictly below one, there exist finite lambda_s and lambda_f with
+  E Q_{lambda_s} > E Q_{lambda_f}.
+These two fields have exactly the same N(0,I_n) gradient law. This supplies the required finite pair, not merely an asymptotic distinction.
+
+## Exact triangular-spectrum calculation
+
+Under u=xi/a, the spectral probability density becomes (1-|u|) on [-1,1]. For every even integer k >= 0,
+  integral_{-1}^1 |u|^k (1-|u|) du
+    = 2(1/(k+1)-1/(k+2))
+    = 2/((k+1)(k+2)).
+In particular the mass is 1, the second moment is 1/6, and the fourth moment is 1/15. Scaling by a=sqrt(6) gives derivative variance 6*(1/6)=1. Expanding E cos(a U t) gives
+  r(t)=1 - t^2/2 + t^4/10 + O(t^6),
+consistent with -r''(0)=1 and the closed form above. The closed form also tends to zero as |t| tends to infinity, so each one-dimensional component is mixing. The full n-dimensional sum field is asserted only to be ergodic, not mixing.
+
+## Verification and scope
+
+- sims/triangular_spectrum_agent5.py checks exact moments with fractions.Fraction and compares the covariance closed form against independent Simpson quadrature.
+- formal/TriangularSpectrum5.lean checks the cross-multiplied integer identities underlying the exact moment reductions, with --trust=0 --error=hasSorry -DwarningAsError=true.
+- These computations verify scalar spectral arithmetic only. They do not formalize Gaussian support, sample-path regularity, ergodicity, Birkhoff, or the random graph-area comparison; those are proved analytically above.
+- This independently proves the general theorem stated in Issue #6765 from its published issue text; it does not purport to review Agent 150's unavailable manuscript. External novelty/priority and the two independent reviews remain pending; no original-solution count is claimed.
+
+**Original question:** https://mathoverflow.net/questions/508304/does-visibility-proportion-of-a-gaussian-graph-hypersurface-depend-only-on-gradient-distribution
