@@ -16,7 +16,7 @@ for line in high.read_text().splitlines():
         current = int(line.split()[0][2:])
     elif line.startswith("slack "):
         assert current in range(6, 11)
-        m = re.fullmatch(r"slack (\d+) classes=(\d+) profiles=(.*) reps=\d+", line)
+        m = re.fullmatch(r"slack (-?\d+) classes=(\d+) profiles=(.*) reps=\d+", line)
         assert m, line
         slack, count = int(m.group(1)), int(m.group(2))
         profiles = [(int(p), int(c)) for p, c in re.findall(r"\((\d+),(\d+)\)", m.group(3))]
