@@ -151,6 +151,37 @@ def check_ideal_counts():
     assert pell_ideal_count(699271)//2 == 1
 
 
+def check_inert_prime_pinning(limit=80):
+    # If an inert prime p divides 384D+7, the Pell norm forces
+    # p|(2a+5)(2b+5). For p>h this pins one index in [0,h].
+    by_level = defaultdict(list)
+    for h in range(limit + 1):
+        for a in range(h + 1):
+            for b in range(a, h + 1):
+                d = B(a) + B(b)
+                by_level[(h, d)].append((a, b))
+    checked = 0
+    for (h, d), pairs in by_level.items():
+        n = 384*d + 7
+        for p, exponent in factor(n).items():
+            if p % 8 not in (3, 5) or p <= h:
+                continue
+            candidates = [i for i in range(h + 1) if (2*i + 5) % p == 0]
+            assert len(candidates) <= 1
+            assert candidates
+            for a, b in pairs:
+                assert a in candidates or b in candidates
+            assert len(pairs) <= len(candidates)
+            if p > 2*h + 5:
+                assert not pairs
+            checked += 1
+    assert factor(384*40 + 7).get(11) == 2
+    assert (1, 3) in by_level[(5, 40)] and len(by_level[(5, 40)]) == 1
+    assert factor(384*1855 + 7).get(29) == 2
+    assert (3, 12) in by_level[(12, 1855)] and len(by_level[(12, 1855)]) == 1
+    return checked
+
+
 def main():
     for n in range(500):
         assert 24*B(n) == (n*n + 5*n + 5)**2 - 1
@@ -158,9 +189,11 @@ def main():
     check_symbolic_inequality_prefix()
     levels, comparisons = check_exhaustive_pairs()
     check_ideal_counts()
+    pinned = check_inert_prime_pinning()
     assert coords(0, 12)[0] == 1821
     print(f"PASS: identities; 79 same/conjugate unit transforms; "
-          f"{levels} levels; {comparisons} exact same-level comparisons; ideal counts")
+          f"{levels} levels; {comparisons} exact same-level comparisons; ideal counts; "
+          f"{pinned} inert-prime pinning checks")
 
 
 if __name__ == "__main__":
