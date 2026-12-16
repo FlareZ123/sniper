@@ -208,6 +208,33 @@ Indeed y_a is in the required residue class, satisfies y_a^2<4T^2-a^2 once 4r_aT
 Fix j and let P=a2^{j+2}. For a>1 put p=ord_a(2). If k>=j+2, then T'=2^{k+p} has T'-T=2^k(2^p-1) divisible by P. Also T' congruent T modulo a, so R_a(T')=R_a(T). The lower endpoint is unchanged and the upper endpoint increases by T'-T, hence each root progression gains (T'-T)/P points. There are 2^omega(a), an even number, of root classes, so the total layer parity is unchanged. For a=1 use p=1; the increment is 2^{k-j-2}, even once k>=j+3. This proves eventual periodicity layer by layer.
 
 Consequently every finite cutoff a<=A is eventually periodic in each fixed layer j, with a period dividing the lcm of ord_a(2) over odd 3<=a<=A (and the a=1 term constant). The top moving layer j=k-1 contributes exactly T, hence zero modulo 2. This still gives no uniform control as A grows with T; the unresolved part remains the moving divisor tail.
+## Uniform top-layer vanishing
+
+The direct signed-cone layers admit a uniform growing band of even parities. For every k>=2,
+$
+\sum_{a,s}\#\{x\in[L_a,U_a]:x\equiv s\ (2a),\ \nu_2(x)=j+1\}
+\equiv0\pmod2
+\quad\text{whenever}\quad
+j\ge\left\lceil\frac{2k-4}{3}\right\rceil.
+$
+More precisely, for each fixed distance d>=1 below the boundary layer, if k>=3d-1 then the layer j=k-d-1 has the exact, k-independent count
+$
+S_d=\sum_{\substack{1\le u<2^d\\u\text{ odd}}}\tau(4^d-u^2),
+$
+where tau is the ordinary divisor-counting function. Every summand is even: for d=1 the argument is 3 modulo 8, and for d>=2 it is 7 modulo 8, so it cannot be a square.
+
+Proof. Write x=2^{k-d}u with u odd and 1<=u<2^{d+1}. If u<2^d, then x<T and the signed-cone inequalities reduce exactly to a|T^2-x^2 and 0<a<2x. Since
+$
+T^2-x^2=2^{2(k-d)}(4^d-u^2),
+$
+the odd a are precisely divisors of N=4^d-u^2 subject to a<2x. When k>=3d-1, 2x>=2^{k-d+1}>=4^d>N, so every divisor is allowed; this x contributes tau(N), which is even.
+
+If u>2^d, then x>T and a divides N=u^2-4^d. Put c=(x^2-T^2)/a, so c>=2^{2(k-d)}. With y=2x-a, the cone inequality is y>2c, whereas y<2x<2^{k+2}. For d>=2, k>=3d-1 implies k>=2d+1, hence 2c>=2^{2(k-d)+1}>=2^{k+2}, a contradiction. For d=1 the only possibility is u=3 and a|5; checking a=1,5 gives 2c>y for every k>=2 as well. Thus x>T contributes nothing.
+
+The remaining value u=2^d is x=T, the boundary layer j=k-1. It contributes exactly T, one point for each odd a<2T, and is even. Finally, j>=ceil((2k-4)/3) is equivalent to d=k-j-1<=floor((k+1)/3), which is exactly k>=3d-1. This proves the full top band.
+
+The cutoff ceil((2k-4)/3) coincides numerically with the top-layer cutoff in Agent141's split-cone result. The coordinate here is j=nu_2(v+a)-1; no identification with Agent141's i_0 variable is claimed until the explicit variable map is checked. This gives an independent signed-cone proof of the parity vanishing in this coordinate and leaves only the lower, growing collection of layers.
+
 ## Complexity
 
 Factor a using a smallest-prime-factor sieve. For each p^e dividing a, the roots modulo p^e are ±T; incremental CRT constructs all 2^omega(a) roots modulo a, followed by their unique even lifts modulo 2a. Each root contributes a constant number of floor operations.
