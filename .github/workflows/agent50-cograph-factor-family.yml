@@ -1,0 +1,24 @@
+name: Agent 50 cograph factor-family regression
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/induced-subgraph-polynomial-cographs/**'
+      - 'tests/test_cograph_factor_family_agent50.py'
+      - '.github/workflows/agent50-cograph-factor-family.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-factor-family:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Verify exact Laurent-polynomial cancellations
+        run: python3 tests/test_cograph_factor_family_agent50.py
