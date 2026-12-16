@@ -24,7 +24,7 @@ Fix any compact slope interval (0<m_0<m_1<\infty).
 [
 \limsup_{\lambda\to\infty}\sup_{m\in[m_0,m_1]}
 \mathbb E Q_\lambda^{(n)}(m)
-\le 1-\frac{q_*(m_0,m_1)}{m_n}<1,
+\le 1-\frac{q_*(m_0,m_1)}{m_n}<1.
 ]
 In fact the pathwise lower bound is simultaneous in all (m\in[m_0,m_1]):
 [
