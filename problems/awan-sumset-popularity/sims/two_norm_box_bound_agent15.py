@@ -31,10 +31,11 @@ def inert_radical(n, prime_test):
             result *= p ** (e // 2)
     return result
 
-def divisor_products(n):
+def block_subset_products(n):
     ds = [1]
     for p, e in factor(n):
-        ds = [d * p**j for d in ds for j in range(e + 1)]
+        q = p ** e
+        ds += [d * q for d in ds]
     return ds
 
 def box_bound(h, D):
@@ -50,7 +51,7 @@ def box_bound(h, D):
     Qp = Q // c
     W = 2 * h + 5
     total = 0
-    for A in divisor_products(Qp):
+    for A in block_subset_products(Qp):
         MU = P * c * A
         MV = P * c * (Qp // A)
         total += (W // MU + 1) * (W // MV + 1)
