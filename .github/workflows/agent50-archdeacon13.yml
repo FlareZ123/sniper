@@ -8,6 +8,8 @@ on:
       - 'problems/archdeacon-rotation-systems/sims/ArchdeaconOdd24.cpp'
       - 'problems/archdeacon-rotation-systems/sims/Archdeacon13Threshold.lean'
       - 'problems/archdeacon-rotation-systems/sims/Archdeacon13Boundary.lean'
+      - 'problems/archdeacon-rotation-systems/sims/Archdeacon15ChainAudit6.lean'
+      - 'problems/archdeacon-rotation-systems/sims/verify_order15_chain_agent6.py'
       - 'problems/archdeacon-rotation-systems/sims/verify_book_witness_agent50.py'
       - 'problems/archdeacon-rotation-systems/sims/archdeacon13_exact.sh'
       - 'problems/archdeacon-rotation-systems/sims/verify_pair_gluing_agent35.cpp'
@@ -35,6 +37,10 @@ jobs:
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/archdeacon-rotation-systems/sims/Archdeacon13Threshold.lean
       - name: Kernel-check boundary incidence arithmetic
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/archdeacon-rotation-systems/sims/Archdeacon13Boundary.lean
+      - name: Independently kernel-check order-14/15 parent implications
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/archdeacon-rotation-systems/sims/Archdeacon15ChainAudit6.lean
+      - name: Independently audit all order-6 through order-15 cuts
+        run: python3 problems/archdeacon-rotation-systems/sims/verify_order15_chain_agent6.py
       - name: Verify sharp book witnesses through order 13
         run: python3 problems/archdeacon-rotation-systems/sims/verify_book_witness_agent50.py
       - name: Exhaustively verify pair gluing and order-13 high family
