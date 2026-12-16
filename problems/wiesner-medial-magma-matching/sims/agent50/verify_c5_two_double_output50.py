@@ -88,6 +88,7 @@ def main(path, shard, census_path=None):
                     tag_union |= tag
                 assert tag_union == 3, "the two distinct double-group tags are not both used"
             else:
+                assert census_path is None, "census-backed witness verification requires explicit tag masks"
                 masks, roles, restored, deltas = zip(*parsed)
             assert all(0 <= mask < (1 << 14) for mask in masks)
             assert all(0 <= role <= 8 for role in roles)
