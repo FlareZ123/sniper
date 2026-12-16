@@ -106,3 +106,6 @@ Let \(t=I_p(T_pC,C)\in\{2,3,4\}\) be the tangent-line contact order of the smoot
 \]
 Consequently \(N\le5\) uniformly, and \(N\le4\) if \(p\) is a hyperflex point of \(C\). The relation \(4K_C\sim16p\) obtained from \(I_p(L_i,L_j)=16\) cannot simply be divided by four in \(\operatorname{Pic}(C)\), because 4-torsion may intervene; a separate argument is needed before inferring hyperflex.
 
+
+For context, if \(C=L_i\) is a smooth plane quartic, then \(K_C\simeq\mathcal O_C(1)\). The divisor \(L_j|_C=16p\) therefore gives \(4K_C\sim16p\). This says \(K_C-4p\) is 4-torsion, not automatically trivial; the hyperflex conclusion \(K_C\sim4p\) requires showing that torsion class vanishes.
+
