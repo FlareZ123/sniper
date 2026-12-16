@@ -173,7 +173,8 @@ def check_inert_prime_pinning(limit=80):
                 assert all(a % 5 == 0 and b % 5 == 0 for a, b in pairs)
             else:
                 assert pow(5, (p - 1)//2, p) == 1
-                q = p ** ((exponent + 1)//2)
+                assert exponent % 2 == 0
+                q = p ** (exponent//2)
             inert_product *= q
             candidates = [i for i in range(h + 1) if (2*i + 5) % q == 0]
             r = (q - 5) // 2
