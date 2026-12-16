@@ -228,9 +228,9 @@ A_S(t)=q+1-\operatorname{Tr}\!\left(T_{2^t}\mid S_2(\Gamma_0(d))\right)-2^{\omeg
 \]
 Thus the eight modular-symbol traces at levels \(d\mid285\), together with their explicit supersingular corrections \(SS_d(t)\), determine all eight ordinary class-number-weighted sign sectors. The ordinary trace \(u\) and its negative are the two quadratic twists of the same ordinary \(j\)-invariant; twisting multiplies Frobenius by \(-1\) and does not change its invariant lines, so the coarse \(X_0(d)\)-point contribution is counted once per \(H(\Delta)\), not twice.
 
-Equation (7) is not yet the desired unweighted \(N_r(t)\) sector count. The Deuring weights include the odd class-number quotient \(K_m\), and the supersingular correction \(SS_d(t)\) still has to be evaluated explicitly for each \(d\mid285\). This is a concrete route to the CM sign-sector sums, with the remaining conversion and finite correction clearly separated.
+Equation (7) is not yet the desired unweighted \(N_r(t)\) sector count. The Deuring weights carry the odd class-number quotient \(K_m\) together with conductor/representation multiplicities, so an exact conversion to the unweighted norm-row census remains open. The supersingular correction is no longer an unknown: (8)–(9) reduce it to eight small \(T_2\)-traces at \(t=1\). This is a concrete route to the CM sign-sector sums, with the remaining conversion clearly separated.
 
-Independence and the required higher-modulus sector congruences still need proof; this construction alone does not extend the 16-sector theorem.
+The sign-sector inversion (7) is exact once the divisor-level traces are evaluated. The remaining higher-modulus congruences and conversion to unweighted low-support counts still need proof; this construction alone does not extend the 16-sector theorem.
 
 ## What this does and does not resolve
 
@@ -242,4 +242,4 @@ The A49 prime-boundary and A139 composite reductions are alternative ways to com
 
 ## Next mathematical step
 
-Find an exact count or pairing for the five low-support residues in (3), preferably directly from the norm rows (u^2+m v^2=2^{t+2}), or prove an infinite family where their displayed combination is (2pmod4). Avoid repeating finite tables.
+First execute and validate the divisor-level trace calculation (including the now-explicit supersingular correction), then derive an exact arithmetic bridge from its class-number-weighted sign sectors to the five unweighted low-support residues in (3). The key unresolved issue is the odd quotient K_m and its conductor/representation multiplicity. A complete result must prove eventual cancellation or an unbounded noncancellation family; finite tables do not suffice.
