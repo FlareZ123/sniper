@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Exact parameter census for four-type lift-linear obstructions over F_p."""
 
+
 def certificates(p):
     out = []
-    for u in range(1, p - 1):
+    for u in range(1, p - 1):  # A=-uC; omit u=p-1, where A=C.
         for t in range(2, p):
             for r in range(1, p):
                 s = p - r * t
