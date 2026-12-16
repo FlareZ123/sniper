@@ -24,7 +24,7 @@ The density integrates to one, is compactly supported and atomless, and is posit
   r(t) = 2(1-cos(sqrt(6)t))/(6t^2),  r(0)=1.
 The derivative variance is
   integral xi^2 rho_a(xi) dxi = a^2/6 = 1.
-The independent copies therefore have independent N(0,1) derivatives.
+The independent copies therefore have independent N(0,1) derivatives. More generally, compact spectral support gives finite spectral moments of every order. The mean-square derivative fields consequently have continuous modifications by Gaussian moment bounds and Kolmogorov; compatible versions give a C-infinity modification. In particular, all gradient suprema on the compact transverse intervals used below are finite almost surely.
 
 ## Proof of the visibility separation
 
