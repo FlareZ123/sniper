@@ -30,7 +30,7 @@ so the translated quartic has zero cubic and nonzero linear coefficient. Thus th
 Write H(A,X)=sum_l (k_l X-l_l A)^4 with integers k_l>l_l>=1.
 
 - If delta=0 (so alpha=beta=0), the full restriction has Y-degree three with leading coefficient -4A. A 2+2 factorization would have Y-degrees 1 and 2, and the linear factor's Y coefficient must be a nonzero scalar multiple of A. Write it as A Y+C(A,X). If A divides C, then A divides the whole quartic, contradicting F|_{A=0}=H(0,X) != 0. If A does not divide C, then at A=0 the linear factor is a nonzero polynomial in X, while the quadratic factor retains a nonzero Y^2 coefficient; their product cannot equal F|_{A=0}=H(0,X), which is independent of Y. Hence no 2+2 factorization.
-- If delta=1, alpha=1, the symmetric argument uses X in place of A.
+- If delta=1, alpha=1, the symmetric argument uses X in place of A; at X=0 the restriction is (1+J)A^4, also nonzero and independent of Y.
 - If delta=1, alpha=0, set t=Y+A+X. Then
   `-F0=t^4-12AX t^2+12AX(A+X)t+(1-beta)X^4-(A+X)^4`.
   Adding -H gives a depressed monic quartic with linear coefficient 12AX(A+X). A 2+2 factorization has form `(t^2+Lt+C)(t^2-Lt+D)`, so `L(D-C)=12AX(A+X)`; L is proportional to A, X, or A+X.
