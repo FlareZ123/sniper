@@ -15,14 +15,14 @@ Define the inert norm products
 P=\prod_{r\equiv3\ (4)}r^{v_r(m)/2},\qquad
 Q=\prod_{p\equiv3,5\ (8)}p^{v_p(N)/2}.
 \]
-If any displayed inert valuation is odd, or if any prime \(r\mid P\) has \((5/r)=-1\), then \(R_h(D)=0\). For a represented level, the \(p=5\) factor of \(Q\), if present, is exactly 5. Set \(c=5\) if \(5\mid Q\), and \(c=1\) otherwise; put \(Q'=Q/c\), \(k=\omega(Q')\), and let \(s(Q')=\prod_{p\mid Q'}(1+1/q_p)\), where \(q_p=p^{v_p(N)/2}\) is the complete prime-power block in \(Q'\).
+If any displayed inert valuation is odd, or if any prime \(p\mid P Q\), \(p\ne5\), has \((5/p)=-1\), then \(R_h(D)=0\). If \(5\mid N\) but \(v_5(N)\ne2\), then \(R_h(D)=0\); otherwise the \(p=5\) factor of \(Q\), if present, is exactly 5. Set \(c=5\) if \(5\mid Q\), and \(c=1\) otherwise; put \(Q'=Q/c\), \(k=\omega(Q')\), and let \(s(Q')=\prod_{p\mid Q'}(1+1/q_p)\), where \(q_p=p^{v_p(N)/2}\) is the complete prime-power block in \(Q'\).
 
 Then
 \[
 \boxed{
 R_h(D)\le
 4^{\omega(P)}
-\sum_{A\mid Q'}
+\sum_{A\in\mathcal S(Q')}
 \left(1+\left\lfloor\frac{T}{PcA}\right\rfloor\right)
 \left(1+\left\lfloor\frac{T}{Pc(Q'/A)}\right\rfloor\right).
 }

@@ -70,6 +70,7 @@ The one-apex frozen construction in [transitive-sum-frozen9-agent25.md](transiti
 Run:
 
     python3 problems/u5-free-acyclic-token-sliding/sims/ts3_one_child_exhaustive_agent149.py
+    python3 problems/u5-free-acyclic-token-sliding/sims/ts3_c3_capacity_classification_agent149.py
     g++ -O3 -std=c++17 problems/u5-free-acyclic-token-sliding/sims/ts3_prime_host_exhaustive_agent149.cpp -o /tmp/ts3-prime-hosts
     /tmp/ts3-prime-hosts
     g++ -O3 -std=c++17 problems/u5-free-acyclic-token-sliding/sims/ts3_prime_host_order8_agent149.cpp -o /tmp/ts3-prime-hosts-eight
