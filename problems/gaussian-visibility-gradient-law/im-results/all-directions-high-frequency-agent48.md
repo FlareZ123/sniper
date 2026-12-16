@@ -37,7 +37,7 @@ X2^v(y)=G(y+2v)-G(y)
 E_(v,m)(y)={X1^v(y)>m, X2^v(y)<2m}.
 ```
 
-For each theta0=(v0,m0) in K_r, the two-time increment vector is a nondegenerate Gaussian, so P(E_theta0(0))>0. Since G has C1 paths, the random variable
+For each theta0=(v0,m0) in K_r, the two-time increment vector is a nondegenerate Gaussian, so P(E_theta0(0))>0. Indeed the convolution field has spectral density |hat(phi)|^2 strictly positive near frequency 0 because hat(phi)(0)=integral(phi)>0. For v0!=0, any nonzero linear combination of the two increment kernels, alpha(e^(i xi dot v0)-1)+beta(e^(2i xi dot v0)-1), is not identically zero on a neighborhood of 0; its spectral L2 norm is therefore positive. Since G has C1 paths, the random variable
 
 ```
 L_r(y)=sup_{z in closed_ball(y, 2r+1)} |grad G(z)|
