@@ -14,6 +14,13 @@ def tight_endpoint_may_be_column(profile_size, q, m):
     return m - profile_size >= q
 
 
+def admissible_add_profile_roles(profile_u, profile_v, q, t):
+    candidates = (("row", "column"), ("column", "row"))
+    return tuple(
+        (u_role, v_role) for u_role, v_role in candidates
+        if (profile_u >= 2 * t if u_role == "row" else profile_u <= q - 2)
+        and (profile_v >= 2 * t if v_role == "row" else profile_v <= q - 2)
+    )
 def admissible_roles(toggle, tight_u, tight_v):
     """Role pairs forced by the toggled adjacency and the profile lemma."""
     if toggle == "add":
@@ -202,6 +209,21 @@ class RootToggleProfileTests(unittest.TestCase):
                     ]
                 self.assertEqual(observed, expected)
                 self.assertEqual(sum(observed), 4 ** (2 * t - 1))
+
+    def test_profile_threshold_addition_role_table(self):
+        for t in range(2, 101):
+            q = 6 * t
+            for profile_u in range(q):
+                for profile_v in range(q):
+                    roles = admissible_add_profile_roles(profile_u, profile_v, q, t)
+                    if profile_u < 2 * t and profile_v < 2 * t:
+                        self.assertEqual(roles, ())
+                    if profile_u < 2 * t <= profile_v <= q - 2:
+                        self.assertEqual(roles, (("column", "row"),))
+                    if profile_v < 2 * t <= profile_u <= q - 2:
+                        self.assertEqual(roles, (("row", "column"),))
+                    if profile_u == q - 1 and profile_v == q - 1:
+                        self.assertEqual(roles, ())
 
     def test_tight_endpoint_role_table(self):
         for t in range(2, 101):
