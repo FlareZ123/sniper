@@ -1,4 +1,4 @@
-# Agent 41 audit: a corrected equal-signature balanced 2+2 witness
+# Agent 41 audit: finite equal-signature balanced 2+2 witnesses
 
 ## Scope
 
@@ -9,28 +9,29 @@ This is a finite construction and reproducibility correction for the balanced se
 The original `check_balanced_equal_signature149.py` had three independent defects:
 
 1. Its compressed-core edge list omitted `(8,9)`, although the physical path `[8,21,9]` is present. The list therefore has 19 edges but asserts `len(H)==20`, so the script fails before checking the compressed core.
-2. Vertex 16 has `N[16]=F[16]=1), a mixed private loop, but the residue calculation substitutes `2*N[16]=2`. A flexible/mixed loop contributes `L=1` or `L=3`, not the rigid negative-loop value 2.
+2. Vertex 16 has `N[16]=F[16]=1`, a mixed private loop, but the residue calculation substitutes `2*N[16]=2`. A flexible/mixed loop contributes `L=1` or `L=3`, not the rigid negative-loop value 2.
 3. The purported component signatures were calculated using only the compressed hubs `{0,1,4,5}` and `{6,7,8,9}`, omitting all degree-two subdivision vertices. The full components after deleting poles 2 and 3 are:
    - (C_0=\{0,1,4,5,10,11,12,13,14,15\});
    - (C_1=\{6,7,8,9,16,17,18,19,20,21\}).
    With the original mask, the true signatures are ((q_0,q_1)=(1,0)), not ((1,1)).
 
-## Corrected equal-signature construction
+## Corrected finite witnesses
 
-The Agent 41 checker makes three corrections:
-- restores compressed edge `(8,9)`;
-- flips the original incidence bit at edge index 13, namely `(14,2)`, changing the mask from `4292818687` to `4292810495`;
-- computes the flexible-loop residue using an allowed value (L_{16}\in\{1,3\}), and computes component signatures over all physical vertices.
+The Agent 41 checker restores compressed edge `(8,9)`, includes every physical subdivision vertex in the component sums, and uses the allowed mixed-loop contribution at vertex 16.
 
-The resulting construction has:
+The original incidence mask is `4292818687`. Two nearby masks give both equal-signature cases:
+
+- **Equal zero signature:** flip edge index 13, `(14,2)`, giving mask `4292810495`. The full signatures are (q_0=q_1=0). The labeling is proper for (L_{16}=1); (L_{16}=3) fails exactly edge `(16,7)`.
+- **Equal one signature:** flip edge indices 12 and 17, `(4,14)` and `(2,7)`, giving mask `4292683519`. The full signatures are (q_0=q_1=1). The labeling is proper for both allowed values (L_{16}=1) and (L_{16}=3).
+
+Both corrected witnesses have:
 - 22 vertices and 32 genuine edges;
 - both compatibility equations satisfied;
 - a compressed 10-hub, 20-edge core with minimum nontrivial cut 4;
 - two components after deleting poles 2 and 3, each with boundary size 4 and two incidences at each pole;
-- true full-component signatures (q_0=q_1=0);
-- a proper labeling for the allowed mixed-loop value (L_{16}=1), with exact residue vector `[2,2,3,3,1,0,2,1,2,2,1,1,2,2,2,1,3,1,3,3,3,3]).
+- proper residue labels on every genuine edge.
 
-The other allowed value (L_{16}=3) fails exactly edge `(16,7)`. Thus this is a genuine finite equal-signature balanced 2+2 witness after correction. It does not settle the (q_0=q_1=1) case or the general boundary-response/gluing problem.
+This supplies finite examples for both equal-signature parity states. It does not prove that every balanced 2+2 separator can be glued, and it does not discharge the general high-bit boundary-response obligation.
 
 ## Reproduction
 
@@ -38,4 +39,4 @@ The other allowed value (L_{16}=3) fails exactly edge `(16,7)`. Thus this is a g
 python3 problems/finite-group-label-palette/sims/check_balanced_equal_signature149_agent41.py
 ```
 
-The push-triggered workflow reruns the strict Lean arithmetic, odd-split incidence replay, unequal-signature witness, and corrected equal-signature witness.
+The push-triggered workflow reruns the strict Lean arithmetic, odd-split incidence replay, unequal-signature witness, and both corrected equal-signature witnesses.
