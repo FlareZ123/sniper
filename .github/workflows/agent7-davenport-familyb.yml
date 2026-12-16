@@ -1,0 +1,26 @@
+name: Agent 7 Davenport family-B terminal bridge
+on:
+  push:
+    branches:
+      - ci/agent7-davenport
+    paths:
+      - 'problems/davenport-c6-rank4/sims/OriginalDavenport42.lean'
+      - 'problems/davenport-c6-rank4/sims/Compression42.lean'
+      - 'problems/davenport-c6-rank4/sims/TerminalBridge42.lean'
+      - 'problems/davenport-c6-rank4/sims/FamilyBTerminalAgent7.lean'
+      - 'problems/davenport-c6-rank4/sims/check_family_b_terminal_agent7.sh'
+      - '.github/workflows/agent7-davenport-familyb.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  kernel-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check original statement, compression, terminal bridge, and composition
+        run: bash problems/davenport-c6-rank4/sims/check_family_b_terminal_agent7.sh
