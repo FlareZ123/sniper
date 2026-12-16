@@ -102,7 +102,7 @@ theorem familyB_row_exclusion_of_list
     (S : Quotient96.V)
     (hD : D = domain.map pairVecToQ)
     (hS : S = pairVecToQ (neg5 (oddSum ys)))
-    (hF : ∀ x, x ∈ Fbad ↔
+    (hF : ∀ x, x ∈ Fbad →
       familyBPairBad (neg5 (oddSum ys)) ys (pairQToVec x))
     (hrow : ∀ l : List Quotient96.V, l.length = 13 →
       (∀ x ∈ l, x ∈ D) → Quotient96.total l = S →
@@ -117,7 +117,12 @@ theorem familyB_row_exclusion_of_list
   exact hrow l hl
     (by simpa [hD] using hmem)
     (by simpa [hS] using htotal)
-    (by simpa [Quotient96.FullGood, hF] using hgood)
+    (by
+      intro s hs hne hbad
+      have h := hgood s hs hne
+      rcases hbad with hz | hf
+      · exact h (Or.inl hz)
+      · exact h (Or.inr (hF _ hf)))
 
 theorem pair_sums_witness (l : List MeetPairs79.V) {x : MeetPairs79.V}
     (hx : x ∈ MeetPairs79.sums l) :
