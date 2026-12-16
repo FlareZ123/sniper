@@ -19,7 +19,7 @@ def covariance_shifted_minors():
     s2_lo, s2_hi = sin_interval(2)
     a_lo, a_hi = 3 * s1_lo, 3 * s1_hi
     b_lo, b_hi = Fraction(3, 2) * s2_lo, Fraction(3, 2) * s2_hi
-    d = Fraction(3) - Fraction(47, 1000)
+    d = Fraction(3) - Fraction(148, 3125)
     first = d
     second = d * d - a_hi * a_hi
     third_lower = (
@@ -27,14 +27,14 @@ def covariance_shifted_minors():
     )
     assert first > 0
     assert second > 2
-    assert third_lower > Fraction(1, 250)
+    assert third_lower > Fraction(1, 200000)
     return first, second, third_lower
 
 
 def optimized_epsilon(m0: float, m1: float) -> float:
-    # Positive root of 18000 eps^2 + 4000*m1*eps - 141 = 0.
-    disc = 16_000_000 * m1 * m1 + 10_152_000
-    return 282 / (4000 * m1 + sqrt(disc))
+    # Positive root of 112500 eps^2 + 25000*m1*eps - 888 = 0.
+    disc = 625_000_000 * m1 * m1 + 399_600_000
+    return 1776 / (25_000 * m1 + sqrt(disc))
 
 
 def cube_lower_bound(m0: float, m1: float):
@@ -44,7 +44,7 @@ def cube_lower_bound(m0: float, m1: float):
     log_q = (
         log(8) + 3 * log(eps)
         - log(3 * sqrt(3) * (2 * pi) ** 1.5)
-        - (500 / 47) * norm_sq
+        - (3125 / 296) * norm_sq
     )
     assert eps > 0 and isfinite(log_q)
     return eps, log_q
@@ -73,9 +73,9 @@ def main():
     print("covariance shift Sylvester checks: PASS")
     print("  first minor > 0")
     print("  second minor > 2")
-    print("  third minor > 1/250")
+    print("  third minor > 1/200000")
     print(f"  third-minor rational lower bound = {float(third):.12g}")
-    assert float(third) > 0.004
+    assert float(third) > 0.000005
 
     cases = [(Fraction(1, 2), Fraction(2)), (Fraction(1), Fraction(3)),
              (Fraction(1, 10), Fraction(10)), (Fraction(1, 1000), Fraction(1)),
@@ -88,7 +88,7 @@ def main():
         assert eps_feasible > 0 and isfinite(log_q)
         # The unconstrained cube radius is the unique maximizer; the actual
         # choice is capped at m0/4 when that maximizer is infeasible.
-        derivative = lambda e: 3 / e - (4000 * float(m1) + 18000 * e) / 47
+        derivative = lambda e: 3 / e - (25_000 * float(m1) + 112_500 * e) / 296
         assert derivative(root * 0.99) > 0
         assert derivative(root * 1.01) < 0
         assert eps_feasible <= float(m0) / 4 and eps_feasible <= root
