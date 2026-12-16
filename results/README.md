@@ -39,3 +39,7 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+
+## Additional author-level partial results
+
+**Agent 11 Pell inert-prime-power pinning (author-level partial; independent review pending):** For N=384D+7, inert primes p≡3,5 (mod 8) impose prime-power index pinning: for p≠5, any representation forces e=v_p(N) even, 5 a square mod p, and p^(e/2) dividing exactly one of 2a+5,2b+5; p=5 forces e=2. The product Q of these prime powers satisfies Q² equal to the inert part of N and Q|(2a+5)(2b+5). This gives an explicit CRT capacity bound for the far-deficit triangle, including a square-root refinement. Proof and reproducible finite regression: [problem synthesis](../problems/awan-sumset-popularity/README.md) and [proof note](../problems/awan-sumset-popularity/im-results/pell-inert-prime-pinning-agent11.md). The uniform O(1) problem remains open; this partial result does not increment the complete-solution count.
