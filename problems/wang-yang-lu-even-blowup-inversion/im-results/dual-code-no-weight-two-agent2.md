@@ -55,6 +55,6 @@ The implementation is in sims/matching_support_agent2_dual.py; the independent m
 
 - Local deterministic regression passed 512 constructed full-rank matrices with exactly 5, 6, 7, or 8 matching edges (64 per order/edge count), checking all 255 nonzero M-combinations.
 - A further 512 seeded random full-rank matrices were checked; 507 had a matching pair-sum graph, and all 507 passed all 255 tests.
-- The CI workflow adds the independent matrix regression and applies the exact Z-only SAT clauses to the 2,841 order-16 and 4,368 order-17 normalized shapes in 16 shards. The latest exact-head workflow run is recorded separately in the issue handoff; no solver outcome or shape exclusion is claimed.
+- The CI workflow adds the independent matrix regression and applies the exact Z-only SAT clauses to the 2,841 order-16 and 4,368 order-17 normalized shapes in 16 shards. The latest exact-head run is [49688291990](https://github.com/FlareZ123/sniper/actions/runs/49688291990) on commit 07534f23d0c69d0a23c885747db7f5096a2dd1df; all 16 matrix jobs were queued at the last check, with no failed jobs reported. No solver outcome or shape exclusion is claimed.
 
 This is a dual characterization and propagation experiment only. A surviving SAT assignment is not a tournament witness, and an UNSAT shard must still be interpreted with the exact source pin and exhaustive-shard coverage. No original-problem solution count or [16,18] interval change follows from this theorem alone.
