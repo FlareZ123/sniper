@@ -44,11 +44,11 @@ Also p_u >= q-2k and p_v <= q-2.
 `|P_u intersect P_v| = p_u-q+2k`.
 For a tight row endpoint p_u=q-1 this is exactly 2k-1.
 
-**Punctured-frame strengthening from the root-addition witness.** For every v in B, the induced C_t in G+xv has x on the row shore and v on the column shore. The q-1 other neighbors of x in that copy are a set T_v of q-1 vertices in S minus P_v, one mask from each mask except one. In each of the 2t binary planes, T_v contains either all three masks or two independent masks. When p_v=q-2, S minus P_v has exactly q vertices and the B-B witness forces S_x=S minus P_v, so T_v is all but one vertex of S_x. Any row u has at least one adjacency among T_v in each binary plane: a full three-mask plane contributes either three or one, and the punctured plane's two independent masks contribute at least one. Thus
-`|P_u intersect T_v| >= 2t`.
-If k=2t, then |P_u intersect S_x|=2t, so the omitted vertex of S_x outside T_v cannot be adjacent to u and |P_u intersect T_v|=2t exactly.
+## Punctured-frame pitfall
 
-These constraints identify where the root can still participate in a B-B witness. They do not prove that the root-avoiding additions or row-row deletions are impossible. The overlap bound is vacuous when p_u+p_v+2k <= 2q-2. No complete solution or solution-count change is claimed.
+The root-addition witness for xv does provide a punctured frame T_v of q-1 S-columns, but it does not yield a 2t lower bound on |P_u intersect T_v|. In the one punctured binary plane, the two remaining independent mask forms can both evaluate to 1 on a nonzero row difference, giving zero selected adjacencies in that plane. The other 2t-1 full planes each contribute at least one, so the only universal lower bound is 2t-1. This is already implied by the direct row-distance count |P_u intersect T_v| = q-2k-epsilon, with epsilon in {0,1}, because q-2k-1 >= 2t-1 for k <= 2t. No additional frame restriction is claimed.
+
+The overlap inequality is a necessary pairwise compatibility condition, not a construction or contradiction. In particular it does not rule out root-avoiding addition witnesses or row-row deletion witnesses; the bound is vacuous when p_u+p_v+2k <= 2q-2. No complete solution or solution-count change is claimed.
 
 ## What this does and does not resolve
 
