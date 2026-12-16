@@ -49,10 +49,18 @@ def grow_connected(rng, q, size):
 
 
 def check(vertices, q):
+    global pair_improvements
     for start in sorted(vertices):
         actual = exact_longest(vertices, start, q)
         upper = module.block_path_bound(vertices, start, q)
+        pair_upper = module.pair_block_path_bound(vertices, start, q)
         assert upper >= actual, (q, sorted(vertices), start, actual, upper)
+        assert pair_upper >= actual, (q, sorted(vertices), start, actual, pair_upper)
+        if pair_upper < upper:
+            pair_improvements += 1
+
+
+pair_improvements = 0
 
 
 def main():
@@ -75,8 +83,9 @@ def main():
                 path.add(start ^ ((1 << (k + 1)) - 1))
             check(path, q)
             cases += 1
-    print(f"PASS: verifier block-cut path upper bound dominates exact longest paths "
-          f"for {cases} connected induced-cube components")
+    print(f"PASS: verifier scalar and pair-specific block-cut bounds dominate exact "
+          f"longest paths for {cases} connected components; pair-specific improvements "
+          f"at {pair_improvements} starts")
     # Compile and execute the production C++ block_component_bound itself
     # against an independent exact longest-path oracle.
     with tempfile.TemporaryDirectory() as tmp:
