@@ -45,6 +45,10 @@ For h=78 and (a,b)=(45,78), D=1960936. Exact factorization gives m=12D+1=2353123
 
 This h=78 example also beats both separate ideal-divisor estimates: P_1(m)=4 and P_2(N)=4, so each separate bound is greater than 1, whereas the combined CRT capacity is 1.
 
+### Mixed CRT example beating both separate ideal bounds
+
+A further search found h=78, (a,b)=(45,78), D=1960936. Here P=11, Q=19, P_1(m)=4, and P_2(N)=4; hence both separate ideal-divisor bounds exceed 1, while the combined CRT capacity is 1, with sole coordinate pair (95,161). Exact factorizations: m=23531233=11^2·113·1721; N=752999431=19^2·863·2417.
+
 ## Scope
 
 This complements the Gaussian inert-prime route based on p|12D+1; the p≡5 (mod 8) case here is split in Q(i), so that route does not cover it. The result is conditional partial progress, not a uniform O(1) bound or a complete solution of Awan Q1.
