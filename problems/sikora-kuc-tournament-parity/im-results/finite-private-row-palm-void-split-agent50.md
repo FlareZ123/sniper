@@ -144,3 +144,34 @@ The following gates remain before this is a theorem for #6610:
 - the final affine-rank restoration must absorb the omitted rows and discarded cores.
 
 No claim is made that these gates are already discharged, and no conclusion about Conjecture 9.1 or the original solution count changes.
+
+
+## 7. Exact weighted Poisson void identity (Agent 8)
+
+The global void split admits an absolute weighted estimate, not merely the relative tilted-pool likelihood. Let the base candidate pool be a marked Poisson process on (X\times S) with intensity
+[
+\rho\,d\mu(x)\,p(ds),
+]
+and let each point of mark (s) receive multiplicative weight (w(s)>0). For a measurable forbidden region (U\subseteq X), let (Z_X(E)) denote the expectation of the product of point weights times the indicator of an event (E) on the realized configuration. Let (E_{X\setminus U}) be the same event evaluated on the remaining configuration, with all fixed outside data retained. Independence of Poisson restrictions gives the exact identity
+[
+\boxed{
+Z_X\big(E\cap\{\Pi(U\times S)=0\}\big)
+=e^{-\rho\mu(U)}Z_{X\setminus U}(E_{X\setminus U}).
+}
+]
+Indeed, the restriction to (U\times S) is independent of the restriction to ((X\setminus U)\times S); the void probability is (e^{-\rho\mu(U)}), and on the void event the product of weights from (U\times S) is the empty product (1). No tilted-mark normalization is left over. For separate independent actual and ghost pools of intensities (ho_A\mu) and (ho_G\mu), if both must be void on (U), the factor is (e^{-(\rho_A+\rho_G)\mu(U)}); if only one pool is forbidden, use its own intensity.
+
+In the actual/ghost convention with point weights (2) (actual) and (1) (ghost), the product weight is exactly (2^{N_A}). Thus, provided the universal Poissonized estimate
+[
+Z_{X'}(E_{X'})=\mathbb E_{X'}[2^{N_A}\mathbf1_{E_{X'}}]\le\sqrt2
+]
+holds uniformly for the restricted host (X'=X\setminus U) with its induced tournament and retained fixed outside marks, the absolute bound is
+[
+\boxed{
+\mathbb E[2^{N_A}\mathbf1_E\mathbf1_{\{\Pi(U\times S)=0\}}]
+\le\sqrt2\,e^{-\rho\mu(U)}.
+}
+]
+For the pattern in Section 2, take (U=\bigsqcup_i F_i(B,f)), so (mu(U)=Q). The branch (Q\ge cK) is then (O(e^{-\rho cK})) in the (V)-weighted measure, while the (Q<cK) branch retains at least (K/2) cores of allowed mass at least (delta/2), as already shown in Section 3.
+
+**Scope condition.** The universal estimate must apply after restriction to (X\setminus U), including any fixed anchors and their induced unary targets. If the original parity event contains additional constraints on deleted fixed vertices that cannot be represented as allowed unary marks on the remaining process, the displayed (sqrt2) bound is not justified; retain the exact identity but leave the restricted partition function unevaluated. The void identity itself is unconditional and does not assume independence of the adaptive private regions: it is applied only after conditioning on the full residual sample and fixing the pattern ((B,f)), so (U) is then deterministic.
