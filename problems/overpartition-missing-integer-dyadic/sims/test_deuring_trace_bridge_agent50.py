@@ -29,7 +29,7 @@ def legendre(a, p):
 
 
 def direct_ordinary_moments(t):
-    """Return Deuring ordinary moments indexed by squarefree d|285."""
+    """Return Deuring ordinary moments indexed by squarefree d|285 (audit v2)."""
     assert t > 0 and t % 2 == 1
     q = 1 << t
     moments = {1: 0, 3: 0, 5: 0, 15: 0, 19: 0, 57: 0, 95: 0, 285: 0}
