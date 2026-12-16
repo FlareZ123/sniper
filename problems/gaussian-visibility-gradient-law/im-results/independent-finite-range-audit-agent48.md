@@ -2,7 +2,7 @@
 
 **Exact audited PR head:** `233b5005fb3091c1dfe6593a182ef9a407066eee`.
 
-**Verdict: ACCEPT for the stated finite-range companion theorem and its one-dimensional quantitative specialization.** I found no substantive gap in the finite-range construction, the general fixed-direction argument, or the m=1 numerical bound. This is not a novelty/priority determination and does not add a second solution count for the original MathOverflow question.
+**Verdict: ACCEPT for the stated finite-range companion theorem and its one-dimensional quantitative specialization.** I found no substantive gap in the finite-range construction, the general fixed-direction argument, or the m=1 numerical bound. One exposition obligation remains: the manuscript defines the visibility indicator and its area integral without spelling out joint measurability. The countable-interval argument below resolves this directly and should be incorporated before the manuscript is promoted. This is not a novelty/priority determination and does not add a second solution count for the original MathOverflow question.
 
 ## Finite-range construction
 
@@ -31,6 +31,17 @@ to vanish on an interval around zero. Analyticity and the infinitely many values
 ## High-frequency ergodic step
 
 At location y, both J(y)=sqrt(1+|grad G(y)|^2) and 1_E(y)J(y) depend only on white noise in B_(1+2|v|)(y): the gradient uses the kernel around y, and the two increments use kernels around y+v and y+2v. Consequently these local factors are stationary and finite-range dependent, with dependence radius at most 2(1+2|v|). In particular they are ergodic. The eroded rectangles have side lengths lambda-2|v_i|, are Følner, and lose only a vanishing fraction of volume. The multiparameter ergodic theorem applies to both integrable factors. The area-ratio, IVT crossing, and reverse-Fatou steps then give the claimed strict high-frequency expected loss. Low-frequency convergence follows from uniform convergence of the continuous gradient on the shrinking compact set lambda*D and the nondegeneracy of grad G(0) dot v-m.
+
+## Visibility measurability lemma
+
+For a fixed continuous sample path H and fixed v,m, put
+`F(x,s)=H(x+s v)-H(x)-s m`. For rational 0<a<b, define
+```
+A_(a,b) = {x in D:
+  x+a v in D, x+b v in D,
+  inf_{q rational in [a,b]} |F(x,q)| = 0 }.
+```
+Since D=(0,1)^n is convex, the endpoint conditions imply x+s v in D for every s in [a,b]. Continuity in s makes the rational infimum equal to the minimum over [a,b]. Thus x is in A_(a,b) exactly when there is a root in that interval. Conversely, if a root exists at some s0>0 with x+s0 v in D, openness of D gives a neighborhood of s0 whose ray segment stays in D; choose rational 0<a<s0<b in that neighborhood. Therefore the blocker set is exactly the countable union of A_(a,b) over rational 0<a<b. For a jointly measurable continuous random-field version, each infimum is a countable infimum of measurable functions of (omega,x), and the endpoint constraints are open. Hence the blocker set, V_lambda, and the area integrand are jointly measurable; Q_lambda is a well-defined random variable. This closes the only presentation-level proof obligation I found.
 
 ## One-dimensional exact specialization
 
