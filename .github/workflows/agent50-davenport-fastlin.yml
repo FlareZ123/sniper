@@ -1,0 +1,39 @@
+name: Agent 50 Davenport packed F5 elimination differential audit
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/davenport-c6-rank4/sims/one-double79/fastlin_differential_agent50.cpp'
+      - 'problems/davenport-c6-rank4/sims/one-double79/BasisPairs79.cpp'
+      - 'problems/davenport-c6-rank4/sims/one-double79/ContractionOneDouble79.cpp'
+      - 'problems/davenport-c6-rank4/sims/one-double79/TwoBasis79.lean'
+      - 'problems/davenport-c6-rank4/sims/one-double79/LinearSound79.lean'
+      - 'problems/davenport-c6-rank4/sims/one-double79/LinearEquivalence79.lean'
+      - 'problems/davenport-c6-rank4/sims/one-double79/BitSliced79.lean'
+      - '.github/workflows/agent50-davenport-fastlin.yml'
+permissions:
+  contents: read
+jobs:
+  differential:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and run packed-versus-scalar F5 differential test
+        run: |
+          set -euo pipefail
+          cd problems/davenport-c6-rank4/sims/one-double79
+          g++ -O2 -std=c++17 -Wall -Wextra -pedantic fastlin_differential_agent50.cpp -o /tmp/fastlin-differential
+          /tmp/fastlin-differential
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel-check the arithmetic and row-space bridge
+        run: |
+          set -euo pipefail
+          cd problems/davenport-c6-rank4/sims/one-double79
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o /tmp/TwoBasis79.olean TwoBasis79.lean
+          LEAN_PATH=/tmp lean --trust=0 --error=hasSorry -DwarningAsError=true -o /tmp/LinearSound79.olean LinearSound79.lean
+          LEAN_PATH=/tmp lean --trust=0 --error=hasSorry -DwarningAsError=true -o /tmp/LinearEquivalence79.olean LinearEquivalence79.lean
+          LEAN_PATH=/tmp lean --trust=0 --error=hasSorry -DwarningAsError=true -o /tmp/BitSliced79.olean BitSliced79.lean
