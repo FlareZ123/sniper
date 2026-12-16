@@ -212,7 +212,7 @@ Consequently every finite cutoff a<=A is eventually periodic in each fixed layer
 
 Factor a using a smallest-prime-factor sieve. For each p^e dividing a, the roots modulo p^e are ±T; incremental CRT constructs all 2^omega(a) roots modulo a, followed by their unique even lifts modulo 2a. Each root contributes a constant number of floor operations.
 
-The sieve costs O(T log log T). Since 2^omega(a)<=d(a) and the divisor summatory function satisfies sum_{a<=T} d(a)=O(T log T), the complete algorithm costs O(T log T) arithmetic operations and O(T) memory. This replaces the direct two-variable scan over v and a by an exact root-interval calculation.
+The sieve costs O(T log log T). Since 2^omega(a)<=d(a) and sum_{a<=2T}d(a)=O(T log T), the direct signed-cone total count costs O(T log T) arithmetic operations and O(T) memory. Evaluating all k+1 valuation layers adds a factor O(log T), for O(T log^2 T) arithmetic operations and O(T) memory. The alternative positive-v shell evaluator uses a<T and has the same O(T log T) total-count bound. Both replace the direct two-variable scan by exact root-interval calculations.
 
 ## Exact computational evidence
 
@@ -224,7 +224,7 @@ $$
 $$
 For the four even-exponent entries that form the square-ray part of an original eight-consecutive-B_m window, the computed four-entry window parities for k=2,...,22 are 0,1,1,1,1,1,1,0,1,1,0,0,1,1,0,1,1,1,0,1,0; nonzero starts are k=3,4,5,6,7,8,10,11,14,15,17,18,19,21. These are finite exact computations only; they neither establish nor refute eventual cancellation.
 
-The push-only workflow agent9-overpartition-root-interval.yml on ci/agent9 compiles and runs the evaluator through k=25. The new [2-adic layer regression](../sims/square_ray_2adic_layers_agent9.py) checks 24,570 interval/layer comparisons through k=13 and compares every layer of both shell branches against direct enumeration of the original shell predicates. Its push-triggered workflow is agent9-square-ray-layers.yml. The scalar congruence equivalence is kernel-checked in [SquareRayLayersAgent9.lean](../sims/SquareRayLayersAgent9.lean), with only propext and Quot.sound reported. The full CRT root enumeration, shell inequalities and periodicity argument remain in the prose proof, not claimed formalized. These are exact finite checks; no infinite-tail inference is made.
+The push-only workflow agent9-overpartition-root-interval.yml on ci/agent9 compiles and runs the alternative shell evaluator through k=25. The [shell-layer regression](../sims/square_ray_2adic_layers_agent9.py) checks 24,570 interval/layer comparisons through k=13 against both direct shell predicates. The new [signed-cone root-interval regression](../sims/signed_Bstar_root_interval_agent9.py) checks 903,978 root-class/layer progressions through k=13; it compares every exact layer count and total count against literal signed triples, and the total against the positive smaller-cone count B_m. Its push-triggered workflow is agent9-square-ray-layers.yml. The scalar congruence equivalence is kernel-checked in [SquareRayLayersAgent9.lean](../sims/SquareRayLayersAgent9.lean), with only propext and Quot.sound reported. The full CRT root enumeration, interval equivalence and periodicity argument remain in the prose proof, not claimed formalized. These are exact finite checks; no infinite-tail inference is made.
 
 ## Remaining mathematical obligation
 
