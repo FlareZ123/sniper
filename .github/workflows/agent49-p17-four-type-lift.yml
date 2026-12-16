@@ -1,0 +1,19 @@
+name: Agent 49 p17 four-type lift certificates
+
+on:
+  push:
+    branches:
+      - ci/agent49
+
+permissions:
+  contents: read
+
+jobs:
+  exact-certificate-census:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay exact F17 parameter certificates
+        run: python3 problems/sun-rank-two-lifted-zero-sums/sims/check_four_type_lift_certificates_agent49.py
