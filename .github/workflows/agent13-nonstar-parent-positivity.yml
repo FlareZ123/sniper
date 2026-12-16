@@ -8,11 +8,15 @@ on:
 jobs:
   exact-parent-positivity:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Check all two-type Farey words through length 12
+      - name: Run exhaustive exact update-word regression
         run: python problems/awan-sumset-popularity/sims/test_nonstar_parent_positivity_agent13.py
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check the nonstar parent theorem
+        run: lean problems/awan-sumset-popularity/sims/NonstarParents13.lean
