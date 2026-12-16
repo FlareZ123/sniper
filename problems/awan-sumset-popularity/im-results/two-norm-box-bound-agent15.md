@@ -8,7 +8,7 @@ B(n)=\binom{n+4}{4},\quad R_h(D)=\#\{(a,b):h/100\le a\le b\le h,\ a+b>h,\ B(a)+B
 \]
 and put
 \[
-U=2a+5,\quad V=2b+5,\quad W=2h+5,\quad m=12D+1,\quad N=384D+7.
+U=2a+5,\quad V=2b+5,\quad T=2h+5,\quad m=12D+1,\quad N=384D+7.
 \]
 Define the inert norm products
 \[
@@ -23,8 +23,8 @@ Then
 R_h(D)\le
 4^{\omega(P)}
 \sum_{A\mid Q'}
-\left(1+\left\lfloor\frac{W}{PcA}\right\rfloor\right)
-\left(1+\left\lfloor\frac{W}{Pc(Q'/A)}\right\rfloor\right).
+\left(1+\left\lfloor\frac{T}{PcA}\right\rfloor\right)
+\left(1+\left\lfloor\frac{T}{Pc(Q'/A)}\right\rfloor\right).
 }
 \tag{1}
 \]
@@ -32,8 +32,8 @@ In particular, expanding the floors gives the simpler (weaker) bound
 \[
 R_h(D)\le4^{\omega(P)}
 \left[
-2^k+\frac{2W}{cP}s(Q')
-+\left(\frac WP\right)^2\frac{2^k}{cQ}
+2^k+\frac{2T}{cP}s(Q')
++\left(\frac TP\right)^2\frac{2^k}{cQ}
 \right].
 \tag{2}
 \]
@@ -64,11 +64,11 @@ Fix an assignment of each prime-power factor of \(Q'\) to one of \(U,V\), and wr
 \[
 PcA\mid U,\qquad Pc(Q'/A)\mid V,
 \]
-while (3) supplies at most \(2^{\omega(P)}\) compatible residue classes for each coordinate modulo its respective modulus. The \(p=5\) factor is included in both moduli. Every coordinate lies in \([0,W]\), so a fixed residue class modulo \(M\) contains at most \(1+\lfloor W/M\rfloor\) possible values. Thus this assignment contributes at most
+while (3) supplies at most \(2^{\omega(P)}\) compatible residue classes for each coordinate modulo its respective modulus. The \(p=5\) factor is included in both moduli. Every coordinate lies in \([0,T]\), so a fixed residue class modulo \(M\) contains at most \(1+\lfloor T/M\rfloor\) possible values. Thus this assignment contributes at most
 \[
 4^{\omega(P)}
-\left(1+\left\lfloor\frac{W}{PcA}\right\rfloor\right)
-\left(1+\left\lfloor\frac{W}{Pc(Q'/A)}\right\rfloor\right).
+\left(1+\left\lfloor\frac{T}{PcA}\right\rfloor\right)
+\left(1+\left\lfloor\frac{T}{Pc(Q'/A)}\right\rfloor\right).
 \]
 Summing over all \(A\mid Q'\) proves (1). Dropping floors and expanding, using the complement involution on subset-products and
 \[
