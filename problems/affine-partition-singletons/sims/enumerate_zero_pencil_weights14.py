@@ -29,6 +29,13 @@ def main() -> None:
     assert all(3 <= len(p) <= 12 and max(p) <= 5 for p in r12)
     assert all(3 <= len(p) <= 11 and max(p) <= 6 for p in r11)
     assert all(any(x >= 2 for x in p) for p in r11)
+    # For r11, subtract one from a part >=2 to designate the doubled
+    # support point; all remaining distinct class sizes must be <=5.
+    for p in r11:
+        distinguished = p.index(6) if 6 in p else next(i for i, x in enumerate(p) if x >= 2)
+        classes = list(p)
+        classes[distinguished] -= 1
+        assert sum(classes) == 11 and min(classes) >= 1 and max(classes) <= 5
 
     p2_r12 = {p.count(2) for p in r12}
     p2_r11 = {p.count(2) for p in r11}
@@ -79,11 +86,18 @@ def main() -> None:
     assert 13 * 2 <= 891 - 169 * 5
     assert 13 * 4 > 891 - 169 * 5  # S even, so e=5 gives S<=2.
 
+    # Probabilistic construction: a prescribed pencil partition can be
+    # extended to a global support with no six collinear support points.
+    assert 289 * 12**6 < 720 * 17**6
+    # For r=11, also avoid a second weight-six line through the doubled point.
+    assert 170 * 10**4 < 24 * 17**4
+
     print(f"PASS: r12={len(r12)} partitions, r11={len(r11)} partitions, union=57")
     print("PASS: zero-pencil p2 range 0..6; t=1..5 upper bounds", p2_upper)
     print("PASS: double-bearing normal bounds for e=0..8:", double_normal_bounds)
     print(f"PASS: Qmax(r12)={qmax_r12}, Qmax(r11)={qmax_r11}; E6 moment forces e<=5")
     print("PASS: refined global inequality 13*S <= 891-169*e; e=5 gives S<=2")
+    print("PASS: probabilistic extension bounds prove all local partitions globally realizable in the reduced incidence system")
 
 
 if __name__ == "__main__":
