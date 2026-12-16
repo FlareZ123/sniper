@@ -108,7 +108,9 @@ Thus (p\equiv3\pmod8) makes (2) inert modulo (p), while the Frobenius value (2^t
 1+\left(\frac{a^2+4}{p}\right)
 =1+\left(\frac{D}{p}\right),
 ]
-where (D) is the squarefree part of the Frobenius discriminant. This identifies the stable Legendre symbol as an actual modular-curve sector coordinate. Independence and the required higher-modulus sector congruences still need proof; this construction alone does not extend the 16-sector theorem.
+where (D) is the squarefree part of the Frobenius discriminant. This identifies the stable Legendre symbol as an actual modular-curve sector coordinate. An exploratory Sage script, `sims/level285_modular_symbol_trace_agent50.sage`, now computes the raw Hecke and Atkin-Lehner twisted traces modulo 16 for (t=45,135,405,1215). The push-filtered workflow `.github/workflows/agent50-level285-trace.yml` runs it on `ci/agent50`. These raw traces are not yet converted into CM sign-sector sums; the Eichler–Selberg and cusp corrections still need to be identified.
+
+Independence and the required higher-modulus sector congruences still need proof; this construction alone does not extend the 16-sector theorem.
 
 ## What this does and does not resolve
 
