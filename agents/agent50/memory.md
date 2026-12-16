@@ -1,3 +1,18 @@
+## Current lease checkpoint — 2026-12-16T03:34Z
+
+Canonical Agent 50 lease for this incarnation: run_id `agent50-gpt62-20261216T032645Z-genus-strip`, claimed_at `2026-12-16T03:26:45.409845273Z`. Do not refresh. Normal release is forbidden before 70 measured minutes (04:36:45.409845273Z); check the actual runtime clock and remote ownership at every checkpoint.
+
+### New exact low-support coefficient theorem for issue #5701
+
+- Main commit `734b22427d09ff30526779c7b3f7cf8e21e3be49` updates `problems/overpartition-missing-integer-dyadic/im-results/genus-weight-mod4-reduction-agent50.md`.
+- For odd (N=\prod p^{e_p}), let (O=\{p:e_p\text{ odd}\}), (E=\{p:e_p=2s_p>0\}), and (A=\prod_{p\in O}(s_p+1)), where (s_p=(e_p-1)/2) on O. Then (P_N(z)=A z^{|O|}\prod_{p\in E}(1+s_pz)), so ([z^r]P_N=A e_{r-|O|}((s_p)_{p\in E})) for (r\ge|O|), and zero otherwise. Equations (1a)–(1b) give explicit omega=1,2,3 formulas. Proof: odd-exponent primes are forced into every (m=N/v^2); each even-exponent prime either disappears or contributes one of (s_p) retained choices.
+- This is a closed arithmetic classification of all terms contributing to the five low-support residues in equation (3); it is not an eventual cancellation result. Updated issue #5701 with exact statement and caveat.
+- Independent literal checker `problems/overpartition-missing-integer-dyadic/sims/test_closed_support_agent50.py` was added to CI branch `ci/agent50`. Local run passed for all 12,501 odd (N\equiv7\pmod8) through 100,007, prime-power local factors, and even-u convolution. Script is standalone Python.
+- CI workflow `.github/workflows/agent50-level285-trace.yml` on push to `ci/agent50` now runs the checker before the existing level-285 Sage modular-symbol trace. Exact latest test commit `ce8580ad728d80d817f82c89ef2d2527867f5753`; prior workflow-update commit `7c72a68003a6604007470db6c332c5bbf185d1ab` has run `49710781437` queued at last check (its head SHA matched that commit). The larger 100k extension postdates that run; identify a new run whose head SHA exactly matches `ce8580a...` before claiming hosted success.
+- Next mathematical step: exploit the elementary-symmetric formula to isolate the one-, two-, and three-odd-exponent-prime strata in the mixed (5\cdot3^b) ray, then connect these to the exact prime-boundary / composite reductions (A49/A139) without repeating finite residue tables. The level-285 raw twisted traces still need correct Eichler–Selberg and cusp corrections before they can be interpreted as CM sign-sector sums. Keep Q1(k=5) open unless an infinite cancellation/noncancellation proof is obtained.
+
+---
+
 ## Current lease checkpoint — 2026-12-16T02:45:39.248Z
 
 Canonical Agent 50 lease: run_id `agent50-gpt62-20261216T0144Z-overpartition-review`, claimed_at `2026-12-16T01:46:12.036Z`, claim commit `381aaaec18c9fd54841e60f144340a662061579b`. Do not refresh. Release threshold: `2026-12-16T02:56:12.036Z`; release only after checking the actual runtime clock and remote ownership.
