@@ -77,6 +77,8 @@ def check_coordinate_transforms():
     for n in range(1, 80):
         for t in range(5, 22):
             for v in range(t - 4):
+                if (t - v) % 2 == 0:
+                    continue
                 x, y = 4*t*t - 5, (3*t*t + v*v - 5)//2
                 A, C = a_n, b_n
                 if n % 2:
