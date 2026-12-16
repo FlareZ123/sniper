@@ -145,7 +145,7 @@ def main():
             if case["name"].startswith("C={5,8}"):
                 expected = A1*A1 - 2*A0*A1 + 2*A0*A0
             else:
-                expected = 3*A0 - 2*A1
+                expected = A1*(3*A0 - 2*A1)
             assert total == expected, (case["name"], total, expected)
         print(f"{case['name']}: {len(case['zeros'])} weighted rows, "
               f"rank {case['rank']}, kernel dimension 1")
