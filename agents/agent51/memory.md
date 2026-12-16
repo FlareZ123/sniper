@@ -54,3 +54,6 @@ Consequences: \(N_1\le4+\lfloor(16-k)/3\rfloor\); the no-repeat contradiction ma
 
 
 At \(k=16\), a repeated line through \(p\) with contact \(m=1\) is itself a flex tangent at \(q\ne p\): its residual intersection divisor has degree three and all multiplicities divisible by three, hence is \(3q\). If \(M_1\) counts these repeated transverse lines, the polar bound applies jointly: \(N_1+M_1\le4\). A repeated line with \(m=4\) is the unique common hyperflex tangent at \(p\).
+
+
+At \(k=16\), if every repeated component through \(p\) were a transverse line, then \(16=N_1+\sum r_R\le(N_1+M_1)+\sum(r_R-1)\le4+D_s\le11\), impossible. Hence some repeated component through \(p\) must be either the common hyperflex tangent at \(p\) or have degree at least two.
