@@ -5,7 +5,13 @@ The mathematical input is Sigma_11=12083/26624 and Sigma_22=20/39.
 No independence assumption is made: P(X1>1, X2<2) >= P(X1>1)-P(X2>=2).
 """
 from fractions import Fraction
-from math import erf, erfc, exp, pi, sqrt
+from math import erfc, exp, pi, sqrt
+from pathlib import Path
+
+manuscript = Path("problems/gaussian-visibility-gradient-law/im-results/finite-range-isotropic-visibility-agent5.md").read_text()
+assert "Joint measurability of the blocked set" in manuscript
+assert r"\\frac{323}{16848}" in manuscript
+assert r"\\approx0.958607374198" in manuscript
 
 var1 = Fraction(12083, 26624)
 var2 = Fraction(20, 39)
