@@ -1,0 +1,41 @@
+name: Agent 149 independent audit of anchorless parent certificate
+
+on:
+  push:
+    branches:
+      - ci/agent149
+    paths:
+      - .github/workflows/agent149-anchorless-parent-review.yml
+      - problems/u5-free-acyclic-token-sliding/sims/independent_parent_review_agent149.py
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check out the exact author revision under review
+        uses: actions/checkout@v4
+        with:
+          ref: cbf93cd3c11b1badfb71142c67b6c7d496261bca
+          path: source
+          persist-credentials: false
+      - name: Pin source hashes
+        run: |
+          echo "401214741784bc89df4949beb4403b852e6ebb5bac3fc473f160f2ed807af930  source/problems/u5-free-acyclic-token-sliding/sims/AnchorlessParent46.lean" | sha256sum --check
+          echo "c4eb9f68b2ce77c6619c17298d74f596dae2bc8ea73c98bb9bffea006f95e92b  source/problems/u5-free-acyclic-token-sliding/sims/check_anchorless_parent46.py" | sha256sum --check
+      - name: Independently reconstruct the substitution and slide graph
+        run: python3 problems/u5-free-acyclic-token-sliding/sims/independent_parent_review_agent149.py
+      - name: Replay author's independent exact checker
+        run: python3 source/problems/u5-free-acyclic-token-sliding/sims/check_anchorless_parent46.py
+      - name: Strict Lean kernel check of pinned certificate
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true source/problems/u5-free-acyclic-token-sliding/sims/AnchorlessParent46.lean
