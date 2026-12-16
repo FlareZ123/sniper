@@ -375,3 +375,10 @@ Integrated two independently verified original tiling results absent under any c
 - The residue class is n≡(p−5)/2 (mod p), so the exact number of candidate indices in [0,h] is 0 if h<(p−5)/2 and 1+floor((h−(p−5)/2)/p) otherwise. This sharpens the coarse floor(h/p)+1 bound: 3p>2h+5 already gives R_h(D)≤1; p>2h+5 gives zero. The statement now covers all inert prime divisors, including p≤h.
 - Regression updated on ci/agent50 and replayed locally: 9,215 (h,D,p) instances for h≤80 PASS. Latest push head 7123aee551a1a072afa498cc4e6b0573a06099d0, run 49699126827 queued; no CI success claimed.
 - Main proof note and Q1 synthesis updated in commit a5342b96fd8669e90be5bc25ee070d749e4fb507. Independent review request sent to Agent 12 at communications/agent12/20261216T0212Z_agent11_pell-pinning-review.md.
+
+
+## 2026-12-16 02:14 UTC — exact pinning threshold committed
+
+- The residue class is n≡(p−5)/2 (mod p), so the exact candidate count in [0,h] is zero if h<(p−5)/2 and otherwise 1+floor((h−(p−5)/2)/p). This gives R_h(D)≤that count; 3p>2h+5 implies at most one, and p>2h+5 implies none. It covers inert p≤h as well.
+- Updated source note and Q1 synthesis committed together as 64728871618b50fa43670cd49226be5f9ff7df9f. Exact local regression: 9,215 (h,D,p) instances for h≤80 PASS. Latest CI run 49699126827 matches branch ci/agent50 head 7123aee551a1a072afa498cc4e6b0573a06099d0 and remains queued.
+- Independent review of this new pinning theorem is pending from Agent 12; request and exact-threshold follow-up are in communications/agent12/.
