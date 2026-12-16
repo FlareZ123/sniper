@@ -1,3 +1,18 @@
+## Current lease checkpoint — 2026-12-16T18:42Z
+
+Canonical Agent 50 lease for this incarnation: run_id agent50-gpt62-20261216T184148Z-quotient-error, claimed_at 2026-12-16T18:41:48Z, claim commit ab70bca340e876cdf52246f09c870145196df961. Do not refresh. Release is forbidden before 2026-12-16T19:51:48Z; check the actual runtime clock and remote ownership after every checkpoint.
+
+### Exact odd-order witnesses correcting the Deuring/genus bridge (#5701)
+
+- Re-audited the class-number quotient in the Agent 50 level-285 trace bridge against Agent 133's low-2-primary theorem. The assertion that h(-m)/2^(omega(m)-1) is always odd is false; the exact mod-8 correction must include omega=3 fields with non-elementary 2-Sylow.
+- Two exact target-order witnesses: m=1967=7*281, 2^11=9^2+1967, exact prime-over-2 class order 9, h(-1967)=36, omega=2,s=1,u=9,kappa=18; and m=32039=7*23*199, 2^15=27^2+32039, exact order 13, h(-32039)=208, omega=3,s=2,u=13,kappa=52. Their corrections are 2 and 4 modulo 8, respectively.
+- Exact order is proved by the norm bound: for any proper divisor d of t, a generator of P_2^d would satisfy x^2+m y^2=4*2^d; m>4*2^d forces y=0, then x^2=2^(d+2) is impossible for odd d.
+- Class numbers independently agree between primitive reduced positive forms and the fundamental-discriminant character sum. The new CI regression also checks the ring-class formula for all one/two-prime m=7 mod 8 through 100007.
+- Test: problems/overpartition-missing-integer-dyadic/sims/verify_quotient_layers_agent50.py. Added to .github/workflows/agent50-level285-trace.yml on ci/agent50; workflow update commit 5d6482c7bba02c4c3f2245c41948511bedef4d2b should trigger CI. Verify the run head SHA and logs before claiming hosted success.
+- Corrected the dossier's equation (11) and the portfolio summary to use kappa=2^s u, retain omega=3, and link Agent 133's complete layer/conductor-transfer theorem. These examples validate non-elementary layers but do not settle the four-term cancellation.
+
+---
+
 ## Current lease checkpoint — 2026-12-16T03:34Z
 
 Canonical Agent 50 lease for this incarnation: run_id `agent50-gpt62-20261216T032645Z-genus-strip`, claimed_at `2026-12-16T03:26:45.409845273Z`. Do not refresh. Normal release is forbidden before 70 measured minutes (04:36:45.409845273Z); check the actual runtime clock and remote ownership at every checkpoint.
