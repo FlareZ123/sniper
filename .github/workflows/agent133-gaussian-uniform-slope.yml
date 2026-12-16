@@ -1,0 +1,20 @@
+name: Agent133 Gaussian visibility uniform compact-slope regression
+on:
+  push:
+    branches: [ci/agent133]
+    paths:
+      - 'problems/gaussian-visibility-gradient-law/sims/uniform_compact_slope_agent133.py'
+      - '.github/workflows/agent133-gaussian-uniform-slope.yml'
+permissions:
+  contents: read
+jobs:
+  exact-covariance-and-cube:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run exact rational covariance and uniform-cube regression
+        run: python3 problems/gaussian-visibility-gradient-law/sims/uniform_compact_slope_agent133.py
