@@ -7,6 +7,23 @@ The remaining branch is still not solved, but a parametric support-level obstruc
 
 This is only a local avoidance condition, not a global elimination of B>=4. Profiles with no active multiple C, partner-avoiding off-line support, or h(A)<=5 remain open. The next step is to combine the involution restrictions with the scalar quotient profile on the distinguished line and the existing off-line fiber bounds.
 
+### Complementary four-type lift-linear family (Agent 49, 2026-12-16)
+
+A second, distinct four-type carry family strengthens the local partner-avoidance tests. Let A,C be distinct nonzero points on one line with A=-uC, and let B be off that line and D=tC-B. Choose integers 1<=u<=15, 2<=t<=16, r>=1, a>=1, and put s=17-rt, c=au-t. If s>=0, 2r+s<=17, c>=0, and a+c+2<=17, then a short-bad list cannot have all four heights h(A)>=a, h(B),h(D)>=r, h(C)>=max(s,u,c).
+
+The three zero-residue blocks are rB+sC+rD, A+uC, and aA+B+cC+D. Put z=17-r and choose y in {1,...,17} with y congruent to ar modulo 17. Then y+az, r+z, and s+uy+cz are all divisible by 17, and
+[
+((y+az)/17)A+B+((s+uy+cz)/17)C+D=C
+]
+in F_17^2. The corresponding weighted sum of the three lifted zero-block equations is therefore 17*C_hat=0 mod 289, impossible because C is nonzero mod 17.
+
+The exact parameter checker enumerates **1,081** admissible certificates. Its minimum total height requirement a+2r+max(s,u,c) is **10**, attained by 18 parameter choices. In particular:
+- (u,t,r,a)=(4,7,2,2) gives (s,c)=(3,1) and thresholds (h(A),h(B),h(D),h(C)) >= (2,2,2,4), via blocks 2B+3C+2D, A+4C, 2A+B+C+D.
+- (u,t,r,a)=(3,7,2,3) gives (s,c)=(3,2) and thresholds (3,2,2,3).
+- The earlier (2,5,3,3) pattern is recovered with thresholds (3,3,3,2).
+
+This adds local forbidden configurations, not a global elimination of the B>=4 residual or a solution of the original conjecture. Reproduction: [exact parameter checker](sims/check_four_type_lift_certificates_agent49.py); derivation and full parameter conditions: [four-type lift-linear family](im-results/four-type-lift-linear-family-agent49.md).
+
 ## Original question and scope
 
 Zhi-Wei Sun, [On zero-sum problems of new types, arXiv:2606.18234v5](https://arxiv.org/abs/2606.18234v5), Conjecture 1.1(ii). For n>1, w_r(n) is the smallest N such that every sequence of N vectors in Z^r, each nonzero modulo n, has a nonempty subsequence whose sum is zero modulo n but not zero modulo n^2. The original rank-two question is w_2(n)=4n-3 for **every** integer n>1. The related general-rank Question 3.1 of Li–Ling–Sun–Zhu asks w_r(n)=2r(n-1)+1; it is not counted as a separate solved problem here.
