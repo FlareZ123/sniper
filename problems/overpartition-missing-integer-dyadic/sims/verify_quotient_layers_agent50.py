@@ -99,7 +99,6 @@ def main():
     check_fundamental_examples()
     checked = 0
     support_counts = {1: 0, 2: 0}
-    quotient_residues = {1: set(), 2: set()}
     for m in range(7, 100_008, 8):
         factors = factorization(m)
         if len(factors) > 2:
@@ -110,23 +109,28 @@ def main():
         omega = len(factors)
         genus_factor = 1 << (omega - 1)
         assert actual_h % genus_factor == 0
-        K = actual_h // genus_factor
-        assert K >= 1, (m, factors, actual_h, K)
         support_counts[omega] += 1
-        quotient_residues[omega].add(K % 8)
         checked += 1
 
     # These are exact-order discriminants, not merely arbitrary m == 7 mod 8.
-    witnesses = ((1967, 9, 9, 18), (32039, 13, 27, 52))
+    witnesses = ((1967, 9, 9, 2), (32039, 13, 27, 4))
     for m, t, u, expected_K in witnesses:
         factors = factorization(m)
+        assert m % 8 == 7 and all(e == 1 for _, e in factors)
         assert len(factors) == (2 if m == 1967 else 3)
         assert all(all(p % d for d in range(2, isqrt(p) + 1)) for p, _ in factors)
         assert u * u + m == 4 * (1 << t)
         h = reduced_class_number(-m)
-        K = h // (1 << (len(factors) - 1))
-        assert h % (1 << (len(factors) - 1)) == 0
-        assert K == expected_K and K % 2 == 0, (m, h, K)
+        genus_factor = 1 << (len(factors) - 1)
+        assert h % (t * genus_factor) == 0
+        K = h // (t * genus_factor)
+        v2_h = (h & -h).bit_length() - 1
+        s = v2_h - (len(factors) - 1)
+        odd_part = h >> v2_h
+        u_odd = odd_part // t
+        assert (h & -h) == (1 << (len(factors) - 1 + s))
+        assert K == expected_K and K % 2 == 0, (m, h, t, K)
+        assert K == (1 << s) * u_odd and u_odd == 1, (m, s, u_odd, K)
         assert fundamental_class_number_character_sum(m) == h
         # If a proper divisor d of t generated the prime above 2, then
         # x^2 + m*y^2 = 4*2^d with y != 0, forcing m <= 4*2^d.
@@ -136,8 +140,8 @@ def main():
                 assert (d + 2) % 2 == 1
 
     print(f"PASS: {checked} one/two-prime m == 7 mod 8 discriminants; ring class formula matches primitive reduced-form counts.")
-    print(f"support_counts={support_counts}; K_mod8={ {k: sorted(v) for k, v in quotient_residues.items()} }")
-    print("EXACT_ODD_ORDER_WITNESSES: m=1967,t=9,h=36,K=18,s=1,omega=2; m=32039,t=13,h=208,K=52,s=2,omega=3")
+    print(f"support_counts={support_counts}")
+    print("EXACT_ODD_ORDER_WITNESSES: m=1967,t=9,h=36,K=2,s=1,u=1,omega=2; m=32039,t=13,h=208,K=4,s=2,u=1,omega=3")
 
 
 if __name__ == "__main__":
