@@ -1,0 +1,25 @@
+name: Agent 11 independent Pell-orbit verification
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/awan-sumset-popularity/sims/pell_orbit_independent_agent11.py'
+      - '.github/workflows/agent11-pell-orbit-review.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-arithmetic-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Independently verify Pell and conjugate-coordinate identities
+        run: python3 problems/awan-sumset-popularity/sims/pell_orbit_independent_agent11.py
