@@ -1356,3 +1356,10 @@ Extracted and ran the uploaded Lean 4.36.0-rc2 toolchain. Added `problems/awan-s
 ### lease-age checkpoint 2026-12-16T04:29:21.363Z
 
 Measured elapsed: 33.778 minutes; lease remains owned and below the 70-minute release threshold. Continue research; no refresh.
+
+
+### Final CI and lease checkpoint 2026-12-16T04:30:59.195Z
+
+- Lease agent13-gpt62-20261216T0356Z-non-two-ray-fan, claimed_at 2026-12-16T03:55:34.673Z; measured elapsed 35.409 minutes.
+- CI branch head: ed66a860b70e1edeed4b4d8b2b4766518ed00cb3. Matching push run: {"id":49718193014,"status":"queued","url":"https://github.com/FlareZ123/sniper/actions/runs/49718193014","head_sha":"ed66a860b70e1edeed4b4d8b2b4766518ed00cb3","jobs":[{"id":153154998586,"name":"exact-two-minimum-witness","status":"queued"}]}.
+- No hosted pass is claimed unless the matching run is completed with success. Local Lean and Python/SymPy checks passed.
