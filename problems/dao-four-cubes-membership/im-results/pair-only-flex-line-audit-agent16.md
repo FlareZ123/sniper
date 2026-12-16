@@ -96,3 +96,13 @@ The cusp multiplicity is essential: counting only distinct points of the dual cu
 ## Scope
 
 This proves only that a repeated component of the distinguished pair sum must pass through \(p\) when \(a=4,5\) and \(k=14,15,16\). It does not classify that repeated component, locate the other repeated support, or settle \(k\le13\). The A16 surface/Kummer classification and A51 contact-gap theorem remain author-level geometric inputs requiring independent review.
+
+
+## Refinement according to the tangent contact at p
+
+Let \(t=I_p(T_pC,C)\in\{2,3,4\}\) be the tangent-line contact order of the smooth quartic \(C=L_i\) at \(p\). The corresponding point of the dual curve has multiplicity at least \(t-1\): it is smooth for \(t=2\), a cusp of multiplicity at least two for \(t=3\), and a higher cusp of multiplicity at least three for \(t=4\). Thus if \(N\) counts other distinct flex tangent lines through \(p\),
+\[
+  12\ge (t-1)+2N.
+\]
+Consequently \(N\le5\) uniformly, and \(N\le4\) if \(p\) is a hyperflex point of \(C\). The contact \(t\) is not determined solely by \(I_p(L_i,L_j)=16\); do not infer hyperflex without an additional argument.
+
