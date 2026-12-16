@@ -84,7 +84,7 @@ vanishes on [0,5]. Compact spectral support makes this function entire. Its Four
 Choose a continuous piecewise-linear function phi_m on [0,5] which equals -3m on [0,1/2], equals 3m at 2, and equals -6m at 4. Set
   E_k = { sup_{0<=s<=5} |g_0(5k+s)-phi_m(s)| < m/10 },
   p_m = P(E_0) > 0.
-Because mu_0 has an L1 density, its covariance r_0(t) tends to zero as |t| tends to infinity by the Riemann-Lebesgue lemma. A stationary Gaussian process whose covariance tends to zero is mixing, so its shift by 5 is mixing and in particular ergodic. Birkhoff therefore applies to the event sequence E_k. Birkhoff gives
+Because mu_0 has an L1 density, its covariance r_0(t) tends to zero as |t| tends to infinity by the Riemann-Lebesgue lemma. A stationary Gaussian process whose covariance tends to zero is mixing: for any two finite collections of time evaluations, all cross-covariances between one collection and a translate of the other tend to zero, so the joint Gaussian characteristic function factors in the limit; a monotone-class argument extends this from cylinder events to the path sigma-field. Thus the shift by 5 is mixing and in particular ergodic. Birkhoff therefore applies to the event sequence E_k. Birkhoff gives
   (1/N) sum_{k<N} 1_{E_k} -> p_m
 almost surely.
 
