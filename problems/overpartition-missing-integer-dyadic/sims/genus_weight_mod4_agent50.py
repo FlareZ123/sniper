@@ -143,6 +143,9 @@ for t in TS:
     for r in (1, 2, 3):
         exact_counts[t][r] = cum_counts[t][r] - sum(exact_counts[d][r] for d in divisors(t) if d < t)
     if t > 1:
+        assert (poly_counts[1] - 1) % 2 == 0, (t, poly_counts)
+        h_hat = (poly_counts[1] - 1) // 2 + poly_counts[2] + 2 * poly_counts[3]
+        assert H[t] % 4 == h_hat % 4, (t, H[t] % 4, h_hat % 4)
         assert exact_weight[t] == 2 * G[t], (t, exact_weight[t], G[t])
         n1, n2, n3 = (exact_counts[t][r] for r in (1, 2, 3))
         assert n1 % 2 == 0, (t, n1)
