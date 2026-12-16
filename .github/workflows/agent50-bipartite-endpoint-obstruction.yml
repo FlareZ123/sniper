@@ -17,14 +17,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
       - name: Check finite regular bipartite endpoint instances
         run: python3 tests/test_bipartite_endpoint_obstruction_agent50.py
-      - name: Install Lean 4.36.0-rc2
-        uses: leanprover/lean-action@v1
-        with:
-          lean_version: '4.36.0-rc2'
+      - uses: ./.github/actions/setup-pinned-lean
       - name: Kernel-check the alternating-side lemma
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/degree-monotone-saturation-uniform-linear/formal/CLZBipartiteObstruction50.lean
