@@ -184,7 +184,7 @@ For squarefree \(d\mid285\), a cyclic subgroup of order \(d\) is the product of 
 \tag{6}
 \]
 
-This gives an exact inversion at the *class-number-weighted* level. Let \(P=\{3,5,19\}\). For \(S\subseteq P\), let \(A_S(t)\) be the ordinary-point contribution to \(X_0(\prod_{p\in S}p)(\mathbb F_{2^t})\), after removing cusps and supersingular points. Let \(B_T(t)\) be the sum of the ordinary Deuring weights \(H(\Delta)\) over discriminants whose split-prime set in \(P\) is exactly \(T\). By (6),
+This gives an exact inversion at the *class-number-weighted* level. Let \(P=\{3,5,19\}\), \(q=2^t\), and \(\Delta_u=u^2-4q\) for odd \(u>0\) with \(u^2<4q\). Write \(\mathcal H(\Delta_u)\) for the Deuring Hurwitz class number. Deuring's theorem identifies \(\mathcal H(\Delta_u)\) with the number of ordinary \(j\)-invariants over \(\mathbb F_q\) whose two quadratic twists have traces \(u\) and \(-u\). In characteristic 2 the unique supersingular \(j\)-invariant is \(0\); after its fiber and the cusps are removed, every remaining elliptic curve has automorphism group \(\{\pm1\}\), acting trivially on cyclic subgroups. For \(S\subseteq P\), let \(A_S(t)\) be the ordinary-point contribution to \(X_0(\prod_{p\in S}p)(\mathbb F_q)\), after removing cusps and supersingular points. Let \(B_T(t)\) be the sum of \(\mathcal H(\Delta_u)\) over \(u\) whose split-prime set \(\{p\in P:(\Delta_u/p)=1\}\) is exactly \(T\). By (6),
 \[
 A_S(t)=2^{|S|}\sum_{T\supseteq S}B_T(t),
 \qquad
