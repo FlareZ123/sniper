@@ -9,6 +9,8 @@ on:
       - 'problems/davenport-c6-rank4/sims/agent4_nonzero_singleton_profiles.py'
       - 'problems/davenport-c6-rank4/sims/profile_lp_certificates_agent4.py'
       - 'problems/davenport-c6-rank4/sims/profile_admissibility_audit_agent4.py'
+      - 'problems/davenport-c6-rank4/sims/profile_incidence_cancellation_agent4.py'
+      - 'problems/davenport-c6-rank4/sims/ProfileIncidenceCancellationAgent4.lean'
       - 'problems/davenport-c6-rank4/sims/ProfileAdmissibilityAgent4.lean'
       - 'problems/davenport-c6-rank4/im-results/affine-profile-cancellation-agent4.md'
       - 'problems/davenport-c6-rank4/sims/ProfileLPAgent4.lean'
@@ -34,6 +36,10 @@ jobs:
         run: python3 problems/davenport-c6-rank4/sims/agent4_nonzero_singleton_profiles.py
       - name: Verify exact rational primal and dual certificates
         run: python3 problems/davenport-c6-rank4/sims/profile_lp_certificates_agent4.py
+      - name: Verify admissible incidence cancellations
+        run: python3 problems/davenport-c6-rank4/sims/profile_incidence_cancellation_agent4.py
+      - name: Kernel-check admissible incidence cancellations
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/davenport-c6-rank4/sims/ProfileIncidenceCancellationAgent4.lean
       - name: Kernel-check admissible-profile enumeration
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/davenport-c6-rank4/sims/ProfileAdmissibilityAgent4.lean
       - name: Kernel-check rational certificates

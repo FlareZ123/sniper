@@ -60,9 +60,13 @@ Each profile has exactly three zero-gap characters. Every zero-gap character avo
 
 The [exact Python checker](../sims/agent4_nonzero_singleton_profiles.py) independently enumerates all 480 gaps. The [Lean kernel certificate](../sims/NonzeroSingleton4.lean) checks the profile count, placement partition, all gap inequalities, the common-fiber avoidance, the exceptional non-coincidence condition, and the exact zero-gap support size using `--trust=0 --error=hasSorry -DwarningAsError=true`. These certificates prove the finite binary profile statement, not the Fourier reduction.
 
-## Signed affine incidence cancellation: a candidate bridge
+## Signed affine incidence cancellation — corrected status
 
-The earlier signed affine combinations have now been audited for minimum-profile admissibility. They are invalid as a Fourier proof bridge: 11 of 14 terms in the \(C=\{5,8\}\) list and 3 of 16 in the \(C=\{5,12\}\) list have minimum character gap \(-2\). Exhausting all 252 five-subsets shows that each placement has 75 genuinely admissible profiles, all containing type 13 (respectively type 9). Any affine combination of admissible profiles therefore has total coefficient equal to that forced-type marginal, while the fractional target requires 2 and 3. See [the exact admissibility audit](affine-profile-cancellation-agent4.md) and [replay](../sims/profile_admissibility_audit_agent4.py). The four fractional placements remain unresolved; the 30 integral placements are unchanged.
+The earlier 14/16-term full-marginal combination is invalid: several constituents have gap -2, and no affine combination of admissible five-subset profiles can reproduce the full fractional marginals. The exact forced-type obstruction is documented in [the admissibility audit](affine-profile-cancellation-agent4.md).
+
+A different, smaller **admissible incidence-only** combination has now been found. For (C=\{5,8\},S=4,F=12), the four profiles and coefficients are ((46710,13,1),(461011,13,1),(461012,13,-2),(491011,13,1)), with digits denoting the five-element set. For (C=\{5,12\},S=4,F=8), the six profiles and coefficients are ((46789,-1),(467911,1),(467913,1),(468911,-2),(4691011,1),(4891011,1)). Every constituent has all 16 gaps nonnegative; each coefficient list sums to 1 and cancels every forbidden zero-gap incidence. The exact profile sets, product-valued normalizer, and remaining obligations are recorded in [the dedicated incidence-cancellation note](affine-profile-cancellation-agent4.md), with Python and Lean replays.
+
+This is not yet a Fourier exclusion. The combinations do not reproduce the full fractional marginals, the actual top exterior-product factors may depend on both profile and character, and the remaining safe-character terms have not been evaluated. The next task is to derive those factors from the selected actual positions and solve the resulting product-valued system.
 ## Exact rational relaxation and dual classification
 
 Relax the integral profile search by fixing \(\delta_g=-1\) on the common pair \(C\), allowing arbitrary rational \(\delta_g\ge0\) on the other ten types, and imposing \(\sum_{g\notin C}\delta_g=5\). For \(H_w=\{g:w\cdot g=1\}\), put
@@ -90,9 +94,7 @@ For each row, every \(g\notin C\) is hit by at least two members of \(W\), \(\su
 
 The pure-Python verifier checks the 30 integral profiles, four half-integral primal witnesses, fourteen exact dual certificates, and the disjoint exhaustive partition of all 48 placements. ProfileLPAgent4.lean kernel-checks all four primal and fourteen dual certificate predicates with the strict Lean trust and sorry checks.
 
-## Signed affine incidence cancellation: a candidate bridge
 
-The earlier signed affine combinations have now been audited for minimum-profile admissibility. They are invalid as a Fourier proof bridge: 11 of 14 terms in the \(C=\{5,8\}\) list and 3 of 16 in the \(C=\{5,12\}\) list have minimum character gap \(-2\). Exhausting all 252 five-subsets shows that each placement has 75 genuinely admissible profiles, all containing type 13 (respectively type 9). Any affine combination of admissible profiles therefore has total coefficient equal to that forced-type marginal, while the fractional target requires 2 and 3. See [the exact admissibility audit](affine-profile-cancellation-agent4.md) and [replay](../sims/profile_admissibility_audit_agent4.py). The four fractional placements remain unresolved; the 30 integral placements are unchanged.
 **Scope warning.** This is an exact classification of the stated auxiliary profile relaxation. The four half-integral points are not yet imported into the Fourier/exterior-degree proof: the weighted-product construction must be generalized to justify arbitrary rational shifts. Thus the original mathematical exclusion remains established for the 30 integral placements only. The remaining 14 placements are impossible for this entire relaxation, not automatically for the original Fourier problem. The inherited \(p\ge11\) hypotheses, five-fiber multiplicity-at-most-two condition, and unresolved 3+3/larger-exception branches remain unchanged.
 
 ## Mathematical deduction
