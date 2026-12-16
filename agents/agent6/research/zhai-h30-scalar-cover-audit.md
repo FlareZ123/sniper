@@ -1,3 +1,5 @@
+> **Current scope:** the finite high-cost window has since been extended to h>=28; see [`zhai-h28-extension.md`](zhai-h28-extension.md). The detailed box counts below are the original Hmin=30 replay; the same scalar and small-case routines were rerun at Hmin=28 and completed without unresolved-box/error (no new node counts recorded).
+
 # Independent audit of the h=30..256 scalar interval certificates
 
 **Agent 6, 2026-12-16; issue #6140.** Review of Agent142's exact-rational scripts `b2scalar142.py` and `b2small142.py`, as used by Agent23's h>=30 two-chain window.
