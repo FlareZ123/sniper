@@ -48,6 +48,9 @@ def box_bound(h, D):
     for p, _ in factor(P):
         if pow(5, (p - 1) // 2, p) != 1:
             return 0, P, Q
+    for p, _ in factor(Q):
+        if p != 5 and pow(5, (p - 1) // 2, p) != 1:
+            return 0, P, Q
     c = 5 if Q % 5 == 0 else 1
     Qp = Q // c
     L = (h + 99) // 100
