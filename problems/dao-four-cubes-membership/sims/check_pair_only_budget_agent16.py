@@ -109,9 +109,9 @@ def main():
     feasible_local = set()
     for q in range(16):
         for repeated_contact in range(9):
-            if 16 == q + 2 * repeated_contact and (15 - q) % 3 == 0 and q <= 11:
+            if 16 == q + 2 * repeated_contact and (15 - q) % 3 == 0 and q <= 5:
                 feasible_local.add((q, repeated_contact))
-    assert feasible_local == {(0, 8), (6, 5)}, feasible_local
+    assert feasible_local == {(0, 8)}, feasible_local
 
     feasible_onpoint = set()
     for onpoint_degree in range(1, 6):
@@ -119,7 +119,7 @@ def main():
             if onpoint_degree + offpoint_degree == 5 and offpoint_degree % 3 == 0:
                 feasible_onpoint.add(onpoint_degree)
     assert feasible_onpoint == {2, 5}, feasible_onpoint
-    print(f"PASS: {total} ordered simple-degree triples; unique residual-Jacobian k=16 profile; exact local patterns {sorted(feasible_local)}")
+    print(f"PASS: {total} ordered simple-degree triples; unique residual-Jacobian k=16 profile; five-flex-line local pattern {sorted(feasible_local)}")
     
 
 if __name__ == "__main__":
