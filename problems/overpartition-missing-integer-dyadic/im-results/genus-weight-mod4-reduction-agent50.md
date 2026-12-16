@@ -67,6 +67,18 @@ In particular, no enumeration of square divisors or polynomial convolution is ne
 \]
 Here [condition] is 1 when the condition holds and 0 otherwise. This follows because every odd-exponent prime is forced to remain in m=N/v^2, while an even-exponent prime either disappears (constant term 1) or remains with s_p choices (linear term s_p z). Thus the five unresolved residues in (3) are supported only on norm remainders with at most three odd-exponent prime factors; the remaining multiplicity is an elementary symmetric weight on even-exponent primes. This is an exact classification, not an asymptotic estimate or a cancellation result.
 
+There is also a residue-class constraint specific to the norm rows. Since (N=2^{t+2}-u^2\equiv7\pmod8), and every even power of an odd prime is 1 modulo 8, the product of the prime bases in (O) satisfies
+\[
+\prod_{p\in O}p\equiv7\pmod8.
+\]
+The remaining even-exponent primes do not affect (m=N/v^2\pmod8): they either disappear or retain an even exponent. Consequently the three possible support signatures contributing to (1b) are exactly:
+- one odd-exponent prime (p\equiv7\pmod8), with zero, one, or two retained even-exponent prime choices;
+- two odd-exponent primes (p,q) with (pq\equiv7\pmod8), with zero or one retained even-exponent prime choice;
+- three odd-exponent primes (p,q,r) with (pqr\equiv7\pmod8), with no retained even-exponent prime choice.
+
+This makes the low-support reduction a prime-product problem in the fixed residue class 7 modulo 8, rather than an unrestricted search over all square-divisor rows. It is still a classification of summands, not an estimate for their aggregate.
+
+
 ## Modulo-four consequence
 
 Write (N_r=N_r(t)). Since (1) gives
