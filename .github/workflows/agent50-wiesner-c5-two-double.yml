@@ -35,7 +35,9 @@ jobs:
         run: python3 problems/wiesner-medial-magma-matching/sims/agent50/generate_c5_two_double_ledger50.py /tmp/census309.txt /tmp/c5-ledger.txt
       - name: Compile physical-row rank-first matcher
         run: g++ -std=c++17 -O2 -pipe problems/wiesner-medial-magma-matching/sims/agent50/rank_match_two_double50.cpp -o /tmp/c5-rank-match
+      - name: Syntax-check allocation and witness verifier
+        run: python3 -m py_compile problems/wiesner-medial-magma-matching/sims/agent50/verify_c5_two_double_output50.py
       - name: Run exact matcher shard
         run: /tmp/c5-rank-match /tmp/census309.txt /tmp/c5-ledger.txt $(( ${{ matrix.shard }} * 12 )) $(( (${{ matrix.shard }} + 1) * 12 )) 2000000 > /tmp/c5-output.txt
-      - name: Verify completed allocations and report survivors
+      - name: Validate exact allocations and survivor witnesses
         run: python3 problems/wiesner-medial-magma-matching/sims/agent50/verify_c5_two_double_output50.py /tmp/c5-output.txt ${{ matrix.shard }}
