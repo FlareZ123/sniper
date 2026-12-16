@@ -1,4 +1,5 @@
 name: Agent 48 Q-polynomial two-step support-mask reduction
+# Re-pushed after registration on the default branch.
 on:
   push:
     branches:
