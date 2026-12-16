@@ -53,17 +53,17 @@ for comp in (C0, C1):
 B = [((D[v] // 2) + N[v]) % 2 for v in range(len(colors))]
 assert B[0] == B[1] == 0 and B[2] == B[3] == 1
 assert N[16] == F[16] == 1
-valid = []
+outcomes = {}
 for mixed_L in (1, 3):
     L = [2 * N[v] if F[v] == 0 else mixed_L for v in range(len(colors))]
     R = [(D[v] // 2 + red[v] + L[v]) % 4 for v in range(len(colors))]
-    bad = [(u, v, R[u]) for u, v in edges if R[u] == R[v]]
-    if not bad:
-        valid.append((mixed_L, R))
-assert len(valid) == 1 and valid[0][0] == 1, valid
-assert valid[0][1] == expected
+    bad = [(u, v) for u, v in edges if R[u] == R[v]]
+    outcomes[mixed_L] = (R, bad)
+assert outcomes[1][1] == [], outcomes[1][1]
+assert outcomes[1][0] == expected, outcomes[1][0]
+assert outcomes[3][1] == [(16, 7)], outcomes[3][1]
 print("PASS: compatible 22-vertex equal-signature balanced 2+2 instance")
 print("PASS: compressed core is 4-edge-connected with balanced 2+2 separator")
 print("PASS: allowed mixed-loop value L=1 gives a proper literal labeling")
 print("PASS: alternate allowed value L=3 fails exactly edge (16,7)")
-print("component signature q0=q1=1; residues:", valid[0][1])
+print("component signature q0=q1=1; residues:", outcomes[1][0])
