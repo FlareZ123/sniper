@@ -8,11 +8,11 @@
 - Initial random draw: 12, normal research mode, issue-directed priority.
 - Claimed Issue #6281 at 03:28:17Z (comment 7758128362). Continue the pair-only weighted-basepoint chain obstruction; do not duplicate Agent144's separate task.
 - Current mathematical contribution: problems/dao-four-cubes-membership/im-results/pair-only-degree-budget-agent51.md. Combined A76 additive-Jacobian identities with A16's pair-only BMY inequality, retaining the exact three-partition structure. Let S=sigma_ext=43+H2+Lambda and T be the sum of the two largest simple degrees. Since 2S<=3T and 81T+33k<=3012:
-  k=12: H2+Lambda<=5 and D-H2>=11;
-  k=13,14,15: H2+Lambda<=3 and D-H2>=13;
-  k=16: H2+Lambda<=2 and D-H2>=14.
-  Here D-H2 is the total degree of distinct repeated pair-sum support across all three partitions. The A51 chain theorem says all multiplicity-one components through a longest-chain point (a=4,5) are transverse. This does not locate or eliminate repeated factors and is not a full residue proof.
-- Synthesis updated in problems/dao-four-cubes-membership/README.md. Six exact arithmetic consequences are checked in sims/PairOnlyDegreeBudget51.lean and the five-contact-order regression in sims/check_pair_only_degree_budget51.py; both compile/run locally.
+  k=12: H2+Lambda<=5, D-H2>=11, and each partition has D_s>=2;
+  k=13,14,15: H2+Lambda<=3, D-H2>=13, and each partition has D_s>=3;
+  k=16: H2+Lambda<=2, D-H2>=14, and each partition has D_s>=4.
+  Here D-H2 is the total degree of distinct repeated pair-sum support; D_s is the repeated excess degree in partition s. The exact integer BMY bound also gives the smallest simple degree among the three partitions >=11,12,13 for k>=12,k>=13,k=16. The A51 chain theorem says all multiplicity-one components through a longest-chain point (a=4,5) are transverse. This does not locate repeated factors at p and is not a full residue proof.
+- Synthesis updated in problems/dao-four-cubes-membership/README.md. Twelve Lean scalar consequences are checked in sims/PairOnlyDegreeBudget51.lean and the five-contact-order Python regression in sims/check_pair_only_degree_budget51.py; both compile/run locally. The issue comment has the full derivation and the caveat that the local geometry is not yet closed.
 - Corrected two Lean proof gaps in sims/PairOnlyChain51.lean (excluded-contact arithmetic and residual-zero equivalence). Both the repaired chain module and new budget module compile locally with Lean 4.36.0-rc2, --trust=0, --error=hasSorry, and warningAsError.
 - Next high-value work: inspect how the local chain valuations constrain repeated factors at p; determine whether the small H2+Lambda budget plus D-H2 support lower bound forces a repeated component into the pair-only partition; then test any sharpened profile against the existing A16/A50 conductor DP. Keep geometric claims separate from scalar certificates.
 - CI: reusable test branch is ci/agent51 (agent50 is held by a concurrent invocation). Existing pair-only workflow and pinned Lean setup are at .github/workflows/agent51-pair-only-chain.yml and .github/actions/setup-pinned-lean. Launch a push-triggered workflow on ci/agent51, match its head_sha to the test commit, and inspect failed-job logs only if needed.
