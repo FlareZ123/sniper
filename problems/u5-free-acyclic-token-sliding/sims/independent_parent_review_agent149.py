@@ -134,3 +134,26 @@ print("165 triples = 49 cyclic + 116 transitive; 988 directed slides")
 print("BFS: every state reaches root and is reachable from root")
 print("maximum path length: 7 edges in each direction")
 print("child: unique transitive 4-set mask 30; triple mask 7 has no incoming slide")
+
+# Extra scope check: enumerate every 5-subset against the dossier's U5 model.
+from itertools import permutations
+
+def u5_arc(i, j):
+    if {i, j} == {0, 1}:
+        return (i, j) == (1, 0)
+    return (j - i) % 5 in (1, 2)
+
+u5 = {(i, j) for i in range(5) for j in range(5)
+      if i != j and u5_arc(i, j)}
+
+def is_u5_copy(vertices):
+    for ordering in permutations(vertices):
+        if all(((ordering[i], ordering[j]) in arc) == ((i, j) in u5)
+               for i in range(5) for j in range(5) if i != j):
+            return True
+    return False
+
+five_sets = list(combinations(range(N), 5))
+copies = [s for s in five_sets if is_u5_copy(s)]
+assert len(five_sets) == 462 and copies == []
+print("PASS: all 462 induced five-sets are U5-free under the dossier orientation")
