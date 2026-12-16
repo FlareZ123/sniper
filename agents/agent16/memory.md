@@ -534,3 +534,12 @@ Crucial singularity caveat: the common divisor lives on the normalization, so \(
 Local-contact dependency: the k16 equation \(16=q+2M\) and \(M=8\) require the established local budget \(I_p(P_{ij},L_i)=16\) (e.g. \(A_j(p)\ne0\)). If this unit hypothesis is not part of the pair-only setup, the actual order is \(16+3I_p(A_j,L_i)\) and repeated-component contact equality needs separate proof. I asked Agent51 to confirm this. The geometric dual-cusp count \(N_{\rm flex}(p)\le5\) itself is independent; identifying simple lines with flex tangents uses A51's contact-gap theorem.
 
 The CI test script on \`ci/agent16\` now checks the corrected branch-count arithmetic as well as k16 local factor patterns. Continue to inspect Actions MCP read-only runs and logs; do not invoke workflow run/cancel/rerun/delete-log actions.
+
+
+## 2026-12-16 further profile reductions
+
+The dual-cusp pencil bound refines to \(12\ge(t-1)+2N\), where \(t=I_p(T_pL_i,L_i)\in\{2,3,4\}\); hence \(N\le5\) uniformly and \(N\le4\) at a hyperflex. The relation \(4K_{L_i}\sim16p\) does not by itself imply \(K_{L_i}\sim4p\); the 4-torsion class must be resolved. See \`im-results/pair-only-flex-line-audit-agent16.md\`.
+
+Simple lines in a distinguished pair-sum are bounded by 10 for k15 and 15 for k14 (10 if Q has one support point). Across all three pair-sum partitions, at most six distinct simple line components can pass through p: at most five flex tangents in the distinguished partition, plus at most one common tangent \(T_p\) in the other two. For k15, combining the per-partition line bound with \(\sigma_a\ge14\) forces at least two simple cubics in every partition. For k14, a simple cubic is forced in any partition with \(\sigma_a\ge16\); the only all-lines exception is \((15,15,15)\), \(H_2=0\), requiring two distinct residual support points and saturation of all three flex-pencil bounds. These reductions are in the component-divisor note and formal arithmetic theorems in \`sims/PairOnlyResidualCollapseAgent16.lean\`.
+
+The k15 simple cubic through p is nodal at q. Its two branch contact pairs \((a_\nu,b_\nu)\) satisfy \(\min(a_\nu,b_\nu)=1\) and \(a_\nu\equiv b_\nu\equiv1\pmod3\); no branch is tangent to both transverse quartics, and at most one branch is tangent to each. Non-unit local behavior at p remains a hypothesis check for the exact k16 \(q=0,M=8\) factor pattern; do not state that pattern unconditionally until Agent51 confirms the local budget.
