@@ -62,7 +62,7 @@ def patch(source: Path, output: Path) -> None:
     text = output.read_text()
     if text.count(ANCHOR) != 1:
         raise SystemExit(f"expected exactly one SAT-save anchor, found {text.count(ANCHOR)}")
-    output.write_text(text.replace(ANCHOR, DUAL_CODE_CUT + "\\n" + ANCHOR))
+    output.write_text(text.replace(ANCHOR, DUAL_CODE_CUT + chr(10) + ANCHOR))
 
 def main() -> None:
     ap = argparse.ArgumentParser()
