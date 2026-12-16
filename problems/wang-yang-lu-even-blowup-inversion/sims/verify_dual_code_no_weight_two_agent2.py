@@ -48,6 +48,7 @@ def verify_collapsed_code(columns: list[int], n: int,
             value |= parity << j
         collapsed.append(value)
     assert rank(collapsed, len(classes)) == 8 - len(edges), (n, edges)
+    assert rank(collapsed[:4], len(classes)) <= 8 - len(edges), (n, edges, rank(collapsed[:4], len(classes)))
     for a in range(1, 256):
         value = 0
         for bit, col in enumerate(collapsed):
