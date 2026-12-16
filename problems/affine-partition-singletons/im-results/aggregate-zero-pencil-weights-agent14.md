@@ -74,7 +74,7 @@ Now define `w(L)=sum_{P in L}t(P)` and set e=0. The line identity holds by defin
 `sum_{L through X}w(L)=12+17t(X)`,
 because each unit of support away from X is counted on exactly one line through X, whereas mass at X is counted on all 18 lines. Thus both global incidence identities hold. Every zero point lies outside the selected support; since every line contains at most five distinct support points and there are 11 or 12 support points, at least three directions are positive. The projected line multiplicities are globally ten 1s plus one 2 (r=11), or twelve 1s (r=12), and all class caps hold.
 
-Consequently, all 56 r=11 and all 47 r=12 local aggregate partitions are globally realizable in this reduced projective incidence system. This settles the local-versus-global question at the level of the normal-weight incidence equations. It does **not** show that these systems lift to the original affine 3-space C-function or the 204-point configuration; that stronger realization problem remains open.
+Consequently, all 56 r=11 and all 47 r=12 local aggregate partitions are globally realizable in this reduced projective incidence system. This settles the local-versus-global question at the level of the two incidence equations plus the local class caps and one-double-per-normal restriction. It does **not** enforce every additional A104 global moment restriction (in particular the J<=14 bound); the r=11 construction can create a full pencil of double-bearing normals, so its admissibility under those stronger moments is not established. Nor does it show that these systems lift to the original affine 3-space C-function or the 204-point configuration; those stronger realization problems remain open.
 
 ## 5. A local E6 moment consequence
 
