@@ -108,6 +108,20 @@ The dual curve of a smooth plane quartic has degree \(4(4-1)=12\). The pencil of
 
 This is a local reduction, not a full exclusion. It uses the A16 line/cubic classification, the A51 contact gap, the exact three-partition budget, the divisor congruence on a simple line, and the Plücker degree of the dual quartic. The argument does not yet classify the repeated component or handle \(k=12,13,14\).
 
+
+### The \(k=14,a=4\) no-repeated-through-\(p\) exception
+
+The same line-divisor argument gives a sharp residual candidate at \(k=14,a=4\). Here the total residual intersection \(L_i\cdot L_j-k\) away from \(p\) is \(2\). A simple line through \(p\) cannot pass through any of those residual common points: if its intersection orders with \(L_i,L_j\) there are congruent modulo \(3\), the possible equal orders \(1,2\) leave residual degree \(2,1\); two distinct simple common points leave residual degree \(1\); and order \(3\) at one point would force common intersection multiplicity at least \(3\). Thus every simple line through \(p\) is again a flex tangent to \(L_i\), and there are at most \(12\).
+
+If no repeated component passes through \(p\), write \(14=N_1+N_3\). The global simple-degree bound \(\sigma_p\le19\) gives \(N_3\le2\), while the flex bound gives \(N_1\le12\). Hence \(N_3=2,N_1=12\). If \(\sigma_p=19\), \(T\le31\) forces the other two degrees to be \(12,12\), so \(S=43\); this is impossible because \(H_2=\Lambda=0\) would make every \(\sigma_s\) odd. Thus \(\sigma_p=18\). The other two degrees lie between \(12\) and \(13\); their sum cannot be \(24\) because \(S\ge43\), and cannot be \(25\) because \(S=43\) again forces all simple degrees odd. Hence they are \(13,13\), so \(S=44\), \(H_2=1\), and \(\Lambda=0\). The per-partition degree identities then force \(D_p=4,D_{s_2}=D_{s_3}=6\), with \(H_{2,p}=1,H_{2,s_2}=H_{2,s_3}=0\). The only remaining no-repeated-through-\(p\) profile is
+\[
+ (\sigma_p,\sigma_{s_2},\sigma_{s_3})=(18,13,13),\quad
+ H_2=1,\quad \Lambda=0,\quad
+ (D_p,D_{s_2},D_{s_3})=(4,6,6),\quad
+ (H_{2,p},H_{2,s_2},H_{2,s_3})=(1,0,0).
+\]
+In this exceptional profile the \(p\)-partition has exactly \(12\) simple lines through \(p\), all flex tangents to \(L_i\), and two simple cubics through \(p\). The two cubics must use the residual common-intersection support to satisfy the mod-\(3\) divisor congruence. This candidate is not yet excluded. Thus for \(k=14,a=4\), either a repeated component passes through \(p\), or this one explicitly described simple-only profile occurs.
+
 ## What remains open
 
 The inequality does not locate the repeated factors at \(p\), nor does it exclude a configuration in which many simple components pass transversely through \(p\) while the repeated support is elsewhere. The exact unresolved task is to combine the local pair-only chain valuations with the location and multiplicity of the repeated components and the residual Jacobian factor. In particular, do not infer that every repeated component through \(p\) is ruled out by the simple-branch contact gap: that theorem applies to multiplicity-one components.
