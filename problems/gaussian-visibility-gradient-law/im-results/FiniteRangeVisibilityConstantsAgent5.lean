@@ -75,3 +75,13 @@ theorem mills_margin_reduced_fraction :
 theorem mills_positive_rational_certificate :
     323 * 16848 > 0 := by
   decide
+
+/-- Rational comparison used in the squared-exponential threshold bound. -/
+theorem squared_exponential_threshold_rational :
+    8 * 72 < 47 * 13 := by
+  decide
+
+/-- Rational comparison proving the explicit squared-exponential Mills margin is positive. -/
+theorem squared_exponential_mills_margin_rational :
+    45 * 281 > 61 * 200 := by
+  decide
