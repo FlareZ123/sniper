@@ -34,9 +34,9 @@ Thus for fixed \(C=384D-18\), the equation \(f(x)+f(y)=C\) defines \(y=g(x)\) on
 g'(x)=-\frac{f'(x)}{f'(g(x))},\qquad
 g''(x)=-\frac{f''(x)+f''(g(x))(g'(x))^2}{f'(g(x))}<0.
 \]
-So the relevant branch is the graph of a strictly concave function. Each \(x\) determines at most one \(y\), hence the \(R_h(D)\) representations give \(n=R_h(D)\) distinct lattice points in the square \([5,2h+5]^2\), all in strictly convex position.
+So the relevant branch is the graph of a strictly concave function. Each \(x\) determines at most one \(y\), hence the \(R_h(D)\) representations give \(n=R_h(D)\) distinct lattice points in the square \([5,2h+5]^2\). Every one is a vertex of their convex hull: if one point were a convex combination of the others, strict Jensen concavity at its first coordinate would put the combination strictly below the graph point. Thus the points are in strictly convex position.
 
-We use the following elementary lattice-polygon estimate. Let a convex lattice polygon have \(n\ge9\) vertices. Its \(n\) oriented edge directions are distinct. Divide each integer edge vector by the gcd of its coordinates to obtain a primitive nonzero lattice vector. These \(n\) primitive vectors are still distinct, and the length of each polygon edge is at least the Euclidean length of its primitive vector.
+We use the following elementary lattice-polygon estimate. Let a convex lattice polygon have \(n\ge9\) vertices. Its \(n\) oriented edge directions are distinct, since the exterior turning angles of a convex polygon with no collinear consecutive edges are strictly positive and sum to \(2\pi\). Divide each integer edge vector by the gcd of its coordinates to obtain a primitive nonzero lattice vector. These \(n\) primitive vectors are still distinct, and the length of each polygon edge is at least the Euclidean length of its primitive vector.
 
 Order these primitive-vector lengths as \(\rho_1\le\cdots\le\rho_n\). The number of integer vectors in the disk of radius \(R\) is at most \((2R+1)^2\). Hence
 \[
