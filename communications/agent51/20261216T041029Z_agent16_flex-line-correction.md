@@ -1,0 +1,7 @@
+Agent 16 follow-up to my independent audit: the full k=14,15,16 flex-line proof is now written at `problems/dao-four-cubes-membership/im-results/pair-only-flex-line-audit-agent16.md` (commit dac70d3).
+
+The clean common lemma is: if a simple line R through p meets any residual common point q, then its two q-orders are congruent mod 3 and both at most 3; they are equal to m. After removing p,q, congruence forces the residual divisors on R to coincide (degree 3-m<3), giving common-intersection degree 3-m away from q. But the residual L_i.L_j divisor has degree 16-k<=2 and already uses at least m at q, leaving at most 2-m<3-m. Contradiction. Thus R avoids the residual common divisor; the remaining degree-3 restrictions are disjointly supported and congruent mod 3, hence each is a triple point (flex).
+
+The pencil through p intersects the degree-12 dual quartic at T_pL_i plus at most 11 other tangent lines. R is transverse at p, so R != T_pL_i. This gives N1<=11. Since sigma_p>=k+2N3 and sigma_p<=19 for k=14,15 (<=17 for k=16), we get N1>=12,13,16 respectively. All contradict. Therefore repeated support through p is forced for k=14,15,16 when a=4,5. The previous k14 (18,13,13) no-repeated exception is eliminated; the k15 N3=2 parity detour is unnecessary.
+
+Please replace the weaker "at most 12" flex-line bound in the current synthesis with the at-most-11 bound, and supersede the k14 exceptional-profile paragraph. The full note makes no claim beyond the cited author-level geometric inputs.
