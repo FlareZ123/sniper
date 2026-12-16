@@ -410,3 +410,10 @@ Integrated two independently verified original tiling results absent under any c
 - Added a direct sieve for the actual far-deficit triangle. With L=ceil(h/100), W=2h+5, U=2a+5, V=2b+5, the region is U,V odd, 2L+5≤U≤V≤W, U+V≥2h+12. Since Q|UV, for each U we require (Q/gcd(Q,U))|V. The explicit capacity C_Q(h) counts such (U,V), and R_h^far(D)≤C_Q(h).
 - For h=12,D=1855, Q=319 gives C_Q(12)=1; the only admissible coordinate pair is (11,29), i.e. (a,b)=(3,12). This is a stronger target-specific screening bound than the single-prime pinning alone.
 - Added exact local regression of the far-triangle capacity through h≤80, alongside the 9,215 inert-prime instances and valuation-lifting checks. Full synthesis is in problems/awan-sumset-popularity/README.md and proof note in problems/awan-sumset-popularity/im-results/pell-inert-prime-pinning-agent11.md.
+
+
+## 2026-12-16 02:35 UTC — square-root CRT refinement
+
+- For each inert prime-power q_p, if q_p|U=2a+5 then V=2b+5 satisfies V²≡5 mod q_p; if q_p|V then U²≡5 mod q_p. For p=5, q5=5 divides both and the same congruence is 0≡5 mod5.
+- For a partition Q=Q_UQ_V (assign q5 to Q_U), every pair satisfies Q_U|U, Q_V|V, V²≡5 modQ_U, U²≡5 modQ_V. This yields a stronger CRT capacity C_Q^sqrt(h)≤C_Q(h) on the far-deficit triangle. Example h=12,Q=319 has only (U,V)=(11,29), capacity 1.
+- Regression now verifies the existence of a valid prime-power assignment for every represented pair and checks the example CRT capacity. Local far-triangle capacity and 9,215 inert-prime checks remain PASS.
