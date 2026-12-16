@@ -133,3 +133,21 @@ theorem high_chain_largest_parent_covers_previous_cut :
     4 >= 4 ∧ 11 >= 10 ∧ 24 >= 24 ∧ 48 >= 48 ∧
     87 >= 86 ∧ 145 >= 144 ∧ 227 >= 227 ∧ 340 >= 340 := by
   decide
+
+
+/-- The order-14 deletion identity propagates the order-13 cap 490 exactly.
+If all fourteen 13-point deletions have p<=490, then 10*p(R)<=14*490,
+so the order-14 planar-quartet count is at most 686. -/
+theorem order14_cap_from_order13_deletions
+    (p d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 : Nat)
+    (hdel : 10 * p = d0+d1+d2+d3+d4+d5+d6+d7+d8+d9+d10+d11+d12+d13)
+    (h0 : d0 <= 490) (h1 : d1 <= 490) (h2 : d2 <= 490)
+    (h3 : d3 <= 490) (h4 : d4 <= 490) (h5 : d5 <= 490)
+    (h6 : d6 <= 490) (h7 : d7 <= 490) (h8 : d8 <= 490)
+    (h9 : d9 <= 490) (h10 : d10 <= 490) (h11 : d11 <= 490)
+    (h12 : d12 <= 490) (h13 : d13 <= 490) : p <= 686 := by
+  omega
+
+/-- C(14,4)-H(14)=1001-315=686: this is exactly Archdeacon's order-14 target. -/
+theorem order14_planar_cap_is_archdeacon_target : 1001 - 315 = 686 := by
+  decide
