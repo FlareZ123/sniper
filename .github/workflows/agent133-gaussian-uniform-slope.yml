@@ -4,6 +4,7 @@ on:
     branches: [ci/agent133]
     paths:
       - 'problems/gaussian-visibility-gradient-law/sims/uniform_compact_slope_agent133.py'
+      - 'problems/gaussian-visibility-gradient-law/im-results/FibreMeasurabilityAgent133.lean'
       - '.github/workflows/agent133-gaussian-uniform-slope.yml'
 permissions:
   contents: read
@@ -18,3 +19,6 @@ jobs:
           python-version: '3.11'
       - name: Run exact rational covariance and uniform-cube regression
         run: python3 problems/gaussian-visibility-gradient-law/sims/uniform_compact_slope_agent133.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check countable measurability closure
+        run: lean problems/gaussian-visibility-gradient-law/im-results/FibreMeasurabilityAgent133.lean
