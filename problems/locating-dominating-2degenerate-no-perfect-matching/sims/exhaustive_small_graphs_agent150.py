@@ -4,8 +4,8 @@
 Requires NetworkX 3.x. The graph-atlas portion exhausts all connected,
 isolate-free, twin-free graphs on at most seven vertices and separately counts
 the 2-degenerate subclass. A seeded sample extends the 2-degenerate search to
-orders 8--15. A separate 14-vertex example has no perfect matching but does
-have an LD-partition.
+orders 8--15. Explicit examples test even-order matching deficiency and the
+failure of a naive maximum-cut argument.
 """
 from collections import Counter
 import random
@@ -132,6 +132,32 @@ def check_even_order_no_matching_example():
     return matching, partition
 
 
+def check_max_cut_counterexample():
+    graph = nx.Graph()
+    graph.add_edges_from([(0, 1), (0, 3), (0, 4), (1, 2), (2, 3), (3, 4)])
+    assert nx.is_connected(graph) and twin_free(graph) and two_degenerate(graph)
+    vertices = sorted(graph)
+    best = -1
+    maximum_cuts = []
+    for mask in range(1, 1 << len(vertices), 2):
+        first = {vertices[i] for i in range(len(vertices)) if (mask >> i) & 1}
+        second = set(vertices) - first
+        cut_size = sum(1 for u, v in graph.edges if (u in first) != (v in first))
+        if cut_size > best:
+            best, maximum_cuts = cut_size, [(first, second)]
+        elif cut_size == best:
+            maximum_cuts.append((first, second))
+    assert best == 5 and len(maximum_cuts) == 2
+    assert not any(
+        is_locating_dominating(graph, first) and is_locating_dominating(graph, second)
+        for first, second in maximum_cuts
+    )
+    first, second = {0, 3}, {1, 2, 4}
+    assert is_locating_dominating(graph, first)
+    assert is_locating_dominating(graph, second)
+    return best, maximum_cuts, first, second
+
+
 def main():
     all_counts, all_deficient, deg2_counts, deg2_deficient = check_graph_atlas()
     print("connected isolate-free twin-free graph atlas:")
@@ -152,6 +178,10 @@ def main():
     print(f"  maximum matching size: {len(matching)}")
     print(f"  LD part A: {sorted(first)}")
     print(f"  LD part B: {sorted(second)}")
+    best, cuts, first, second = check_max_cut_counterexample()
+    print("maximum-cut is not sufficient: PASS")
+    print(f"  5-vertex example has {len(cuts)} maximum cuts of size {best}, neither LD")
+    print(f"  smaller LD cut: {sorted(first)} | {sorted(second)}")
 
 
 if __name__ == "__main__":
