@@ -87,7 +87,7 @@ These are upper bounds on distinct irreducible line components, not on their mul
 
 ## Consequence for the global simple-degree profiles
 
-Combining the established scalar collapse \(S=\sigma_1+\sigma_2+\sigma_3=45+H_2\), \(H_2\in\{0,1\}\), with the top-two bound \(\sigma_1+\sigma_2\le31\) and \(\sigma_1\le\sigma_2\le\sigma_3\), the only possible sorted profiles are
+Combining the established scalar collapse \(S=\sigma_1+\sigma_2+\sigma_3=45+H_2\), \(H_2\in\{0,1\}\), with the top-two bound \(\sigma_2+\sigma_3\le31\) and \(\sigma_1\le\sigma_2\le\sigma_3\), the only possible sorted profiles are
 \[
   H_2=0:\ (14,14,17),\ (14,15,16),\ (15,15,15);
   \qquad
