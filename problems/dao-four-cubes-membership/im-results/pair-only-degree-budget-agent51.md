@@ -128,7 +128,7 @@ Here \(L_i,L_j\) meet only at \(p\). For any irreducible component \(R\) of the 
 \[
  m_i\equiv m_j\equiv c\pmod3.                         \tag{6}
 \]
-Every simple component through \(p\) has \(m_i=1\) by the contact gap. Its degree is \(1\) or \(3\) by A16, and (6) forces degree \(1\). Hence all simple components through \(p\) are lines, all flex tangents to \(L_i\) away from \(p\). The polar bound gives \(N_1\le5\). Consequently the repeated components through \(p\), counted with their divisor multiplicities, contribute
+Every simple component through \(p\) has \(m_i=1\) by the contact gap. Its degree is \(1\) or \(3\) by A16, and (6) forces degree \(1\). Hence all simple components through \(p\) are lines, all flex tangents to \(L_i\) away from \(p\). The polar bound gives \(N_1\le5\). If \(p\) itself is a flex of \(L_i\), the polar intersection multiplicity at \(p\) is at least \(3\), improving this to \(N_1\le4\). Consequently the repeated components through \(p\), counted with their divisor multiplicities, contribute
 \[
  R_{\mathrm{rep}}=16-N_1\ge11
 \]
