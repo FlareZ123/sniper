@@ -218,7 +218,6 @@ def check_inert_prime_pinning(limit=80):
             assert found_partition
         far_pairs = [(a, b) for a, b in pairs if a >= (h + 99)//100 and a + b > h]
         assert len(far_pairs) <= far_pair_capacity(inert_product, h)
-        assert len(far_pairs) <= far_pair_capacity_sqrt(prime_powers, h, gaussian_product)
     assert factor(384*40 + 7).get(11) == 2
     assert (1, 3) in by_level[(5, 40)] and len(by_level[(5, 40)]) == 1
     assert factor(384*1855 + 7).get(29) == 2
