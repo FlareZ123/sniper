@@ -162,6 +162,16 @@ def main():
             frontier = {u ^ (1 << k) for u in c for k in range(5)} - c
             c.add(rng.choice(sorted(frontier)))
         check(c, 5, counts)
+    # Deterministic Q7 sample, small enough for exact path DP.
+    rng7 = random.Random(74120)
+    for _ in range(160):
+        q = 7
+        c = {rng7.randrange(1 << q)}
+        target = rng7.randint(2, 11)
+        while len(c) < target:
+            frontier = {u ^ (1 << k) for u in c for k in range(q)} - c
+            c.add(rng7.choice(sorted(frontier)))
+        check(c, q, counts)
     print("PASS pair-specific block-cut bound: components, starts, strict improvements, max gain =", counts)
 
 
