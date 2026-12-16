@@ -97,6 +97,11 @@ def crt_signed_B_layers(T, k):
     return out, exact_total, checks
 
 
+def divisor_count(n):
+    r = isqrt(n)
+    return sum(1 if d * d == n else 2 for d in range(1, r + 1) if n % d == 0)
+
+
 def main():
     checks = 0
     for k in range(2, 14):
@@ -107,9 +112,16 @@ def main():
         assert direct_total == crt_total, (k, direct_total, crt_total)
         positive_total = positive_B_count(T)
         assert direct_total == positive_total, (k, direct_total, positive_total)
+        threshold = (2 * k - 4 + 2) // 3
+        assert all(n % 2 == 0 for n in crt_layers[threshold:]), (k, threshold, crt_layers)
+        for d in range(1, (k + 1) // 3 + 1):
+            j = k - d - 1
+            stabilized = sum(divisor_count(4 ** d - u * u)
+                             for u in range(1, 2 ** d, 2))
+            assert crt_layers[j] == stabilized, (k, d, j, crt_layers[j], stabilized)
         checks += count
-        print(f"k={k}: B_m layers={crt_layers}; exact signed/positive count={crt_total} PASS")
-    print(f"PASS: {checks} exact root-class/layer progressions; full signed and positive counts agree")
+        print(f"k={k}: B_m layers={crt_layers}; exact count={crt_total}; top band >= {threshold} PASS")
+    print(f"PASS: {checks} exact root-class/layer progressions; top-distance stabilization checks pass")
 
 
 if __name__ == "__main__":
