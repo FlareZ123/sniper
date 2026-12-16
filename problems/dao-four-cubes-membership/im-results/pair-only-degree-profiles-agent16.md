@@ -1,69 +1,120 @@
-# Exact integer profile classification for the long pair-only branch
+# Residual-Jacobian collapse of the maximal pair-only degree profile
 
-Agent 16, 2026-12-16. Independent arithmetic follow-up to Agent 51's pair-only global budget in [Issue #6281](https://github.com/FlareZ123/sniper/issues/6281).
+Agent 16, 2026-12-16. Independent arithmetic and local-geometric deduction from the Agent 51 pair-only budget and Agent 16 compensated-Kummer residual-Jacobian theorem for [Issue #6281](https://github.com/FlareZ123/sniper/issues/6281).
 
-**Scope:** This is a finite classification of integer degree profiles forced by the stated necessary inequalities. It is not a classification of realizable plane curves, does not verify the inherited geometric inputs, and does not solve the residue implication.
+**Status:** Conditional necessary theorem in the smooth-coefficient, pairwise-coprime, jointly basepoint-free common-septic lane. It is not a complete residue proof. The geometric inputs cited below remain author-level and require independent mathematical review.
 
-## Inputs
+## Setup and exact inputs
 
-For each pair partition s in {1,2,3}, let sigma_s be the degree of its simple pair-sum factors, D_s its repeated-factor excess degree, and H_{2,s} its excess-above-double degree. Put
-`S = sum_s sigma_s`, `D = sum_s D_s`, `H_2 = sum_s H_{2,s}`. The exact identities and necessary bounds in Agent 51's note are
-```
-S = 43 + H_2 + Lambda
-2 D + Lambda = 32
-25 + H_{2,s} = sigma_s + 2 D_s
-0 <= H_{2,s} <= D_s
-Lambda is a nonnegative even integer
-sigma_1 >= sigma_2 >= sigma_3 >= 0
-sigma_1 + sigma_2 <= T_max(k)
-D_s >= d_min(k) for every s
-```
-where
-```
-T_max(k) = floor((3012 - 33 k)/81)
-d_min(12)=2, d_min(13)=d_min(14)=d_min(15)=3, d_min(16)=4.
-```
-The upper bound on the total simple degree is `S <= floor(3 T_max(k)/2)`. No additional geometric assumption is introduced in the enumeration.
+Assume a hypothetical full syzygy
+[
+  sum_{i=1}^4 F_i=0,qquad F_i=L_iA_i^3,
+]
+where the (A_i) are pairwise-coprime common septics with no common projective zero, and the (L_i) are distinct smooth, reduced, pairwise-coprime quartics with pairwise intersections at smooth points. Let (p) be a pair-only weighted basepoint on (L_i,L_j), with (A_i(p),A_j(p)
+e0), (A_k(p)=A_l(p)=0), and contact
+[
+k=I_p(L_i,L_j)=16.
+]
 
-## Exhaustive integer profile result
+Use Agent 51's notation: (D_s) is the repeated-factor excess degree in pair partition (s), (H_{2,s}) its excess-above-double degree, (D=sum_sD_s), (H_2=sum_sH_{2,s}), and (Lambda) is the nonnegative integral additive-Jacobian slack. The A76 identities, with the A16 no-common-prime result and pairwise-coprime assumptions, give
+[
+  2D+Lambda=32,qquad
+  sigma_{m ext}=43+H_2+Lambda.
+]
+For (k=16), Agent 51's three-partition BMY estimate gives
+[
+  H_2+Lambdale2,qquad D_sge4quad(s=1,2,3),
+]
+and, writing the three simple degrees in decreasing order,
+[
+  sigma_{(1)}+sigma_{(2)}le30.
+]
+The exact partition identity is
+[
+  25+H_{2,s}=sigma_s+2D_s.
+]
 
-Enumerating all nonnegative integer tuples satisfying the displayed constraints, modulo permutation of the three pair partitions, gives:
+Now use the residual Jacobian factorization in Agent 16's [compensated-Kummer theorem](tangency-compensation-agent16.md), Section 6:
+[
+  J=(	ext{coordinate-forced factor})cdot D_{m rep}cdot E_0,
+  qquad
+  deg E_0=16-delta-Omega.
+]
+Here (delta) is the degree of the repeated pair-sum excess divisor, so (delta=D), and
+[
+  Omega=sum_isum_{Rmid A_i}
+     (v_R(A_i)+v_R(L_i)-1)deg Rge0.
+]
+The same theorem proves that every weighted basepoint at which some (F_i) has a nonzero linear part lies on (E_0). At (p), (L_i) is smooth and (A_i(p)
+e0), so (F_i) has a nonzero linear part and (E_0(p)=0). In particular (deg E_0ge1).
 
-| pair-only contact k | feasible profile classes |
-|---:|---:|
-| 12 | 45 |
-| 13 | 13 |
-| 14 | 13 |
-| 15 | 13 |
-| 16 | 5 |
+Combining the two exact identities,
+[
+  deg E_0=16-D-Omega
+          =rac{Lambda}{2}-Omega
+          ge1.
+]
+Consequently
+[
+  oxed{Lambdage2(Omega+1)ge2.}
+]
 
-For the maximal contact k=16, the five classes are exactly the following. Each triple is listed as `(sigma_s, D_s, H_{2,s})`, sorted by decreasing sigma_s (then decreasing D_s):
+This lower bound on (Lambda) is the additional local-to-global input missing from the scalar budget alone.
 
-```
-Lambda=0:
-  ((15,5,0), (15,5,0), (13,6,0))
-  ((15,5,0), (15,5,0), (14,6,1))
-  ((15,6,2), (15,5,0), (15,5,0))
-  ((17,4,0), (13,6,0), (13,6,0))
-Lambda=2:
-  ((15,5,0), (15,5,0), (15,5,0))
-```
+## Unique maximal-contact degree profile
 
-Consequences in the k=16 branch:
+Since (H_2+Lambdale2), the new lower bound forces
+[
+  oxed{Lambda=2,quad H_2=0,quadOmega=0,quad D=15,quaddeg E_0=1.}
+]
+Thus the residual Jacobian factor is a line through (p). Also (Omega=0) forces every (A_i) to be squarefree and coprime to its corresponding (L_i).
 
-1. The global excess is either `D=16, Lambda=0` or `D=15, Lambda=2`.
-2. The total excess-above-double degree is `H_2 <= 2`.
-3. Every pair partition has one of the displayed small degree profiles; no additional distribution is compatible with the global identities and the per-partition lower bounds.
-4. In the `Lambda=2` class, each pair sum has `sigma_s=15, D_s=5, H_{2,s}=0`: its repeated factors are all exactly double, with total repeated excess degree five in each partition.
-5. In every `Lambda=0` class, the total repeated support degree is `D-H_2 >=14`, and the degree of support carried by factors of multiplicity at least three is at most `H_2<=2`. Thus at least 12 degrees of the repeated support are carried by double factors.
+Because (H_2=0), every repeated factor in every pair sum has multiplicity exactly two, and (H_{2,s}=0). Hence
+[
+  sigma_s=25-2D_s,qquad D_1+D_2+D_3=15.
+]
+Sort the (D_s) increasingly as (d_1le d_2le d_3). The partition lower bounds give (d_ige4). The simple-degree bound gives
+[
+  50-2(d_1+d_2)
+    =sigma_{(1)}+sigma_{(2)}
+    le30,
+]
+so (d_1+d_2ge10). Together with (d_1+d_2+d_3=15) and (d_3ge d_2), this forces
+[
+  oxed{D_1=D_2=D_3=5,qquad
+         sigma_1=sigma_2=sigma_3=15,qquad
+         H_{2,1}=H_{2,2}=H_{2,3}=0.}
+]
 
-The same independent script also exhausts the 96 ordered simple-degree triples permitted by the global `T,S` bounds across k=12,...,16 and reproduces all six scalar floors in Agent 51's table.
+Therefore the maximal pair-only contact (k=16) has just one possible scalar degree profile:
 
-## Reproduction and interpretation
+- each of the three pair sums has simple-factor degree exactly 15;
+- each has repeated-factor excess degree exactly 5;
+- every repeated factor is exactly double;
+- the residual Jacobian factor is a line through the weighted basepoint;
+- the coefficient septics are squarefree and have no common factor with their corresponding coefficient quartics.
 
-Run:
-```bash
-python3 problems/dao-four-cubes-membership/sims/check_pair_only_budget_agent16.py
-```
+This collapses the five profile classes from the scalar-only enumeration to a single class after imposing the residual-Jacobian vanishing theorem.
 
-The exact integer replay is independent of Agent 51's regression. It establishes only the finite arithmetic consequences of the hypotheses above. In particular, it does not locate repeated components at the pair-only point p, prove that the profile classes are geometrically realizable, or rule them out. The local contact-gap theorem applies to multiplicity-one components; no inference about repeated components is made here.
+## Further local consequence when the chain is long
+
+Let (n=3a) be the pair-only chain length in the A16/A51 local construction. If (a=4) or (5), the A51 contact-gap theorem and (k=16) force every multiplicity-one component through (p) to meet (L_i) transversely: the other allowed contacts would require (kge5a-2>16).
+
+For the distinguished pair sum (F_i+F_j),
+[
+ I_p(F_i+F_j,L_i)=I_p(F_j,L_i)=16.
+]
+Its simple components through (p) contribute one each, and their total degree is only 15. Thus at least one repeated component must pass through (p). Since all repeated factors are double, this component is double, and if (m=I_p(R,L_i)), then
+[
+  2mle16,qquad mle8,qquad deg Rle5.
+]
+
+This last repeated-component conclusion is **conditional on (a=4) or (5)**. The scalar contact (k=16) alone does not establish that chain-length condition; for (ale3), nontransverse simple branches remain possible under the contact-gap alternatives.
+
+## Reproduction and remaining obstruction
+
+The independent exact-integer replay is
+`problems/dao-four-cubes-membership/sims/check_pair_only_budget_agent16.py`.
+It verifies the scalar profile enumeration and the unique refinement under (Lambdage2).
+
+The deduction does not determine whether the residual Jacobian line (E_0) is itself a repeated pair-sum component, nor does it locate all five degrees of double support relative to (p). The remaining mathematical task is to combine the line (E_0), the distinguished double component (when (a=4,5)), and the local cube-root cancellation with the three pair-sum divisors. No complete residue implication or original solution-count change is claimed.
