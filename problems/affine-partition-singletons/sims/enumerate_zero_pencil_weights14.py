@@ -34,6 +34,10 @@ def main() -> None:
     p2_r11 = {p.count(2) for p in r11}
     assert p2_r12 == set(range(7))
     assert p2_r11 == set(range(7))
+    qmax_r12 = max(sum(x * x for x in p) for p in r12)
+    qmax_r11 = max(sum(x * x for x in p) for p in r11)
+    assert qmax_r12 == 54
+    assert qmax_r11 == 62
     witnesses = {
         0: (4, 4, 4),
         1: (5, 5, 2),
@@ -65,9 +69,17 @@ def main() -> None:
         double_normal_bounds.append(min(by_disjoint_zero_sets, by_collision_mass))
     assert double_normal_bounds == [24, 25, 25, 26, 27, 29, 29, 25, 21]
 
+    # Every zero pencil has E6(P)=72-sum(w_i^2)>=10.
+    # Combine 18*E6 >= 10*(295-18e) with E6 <= 1186-187e.
+    assert 18 * (1186 - 187 * 6) < 10 * (295 - 18 * 6)
+    assert 18 * (1186 - 187 * 7) < 10 * (295 - 18 * 7)
+    assert 18 * (1186 - 187 * 8) < 10 * (295 - 18 * 8)
+    assert 9199 >= 1593 * 5 and 9199 < 1593 * 6
+
     print(f"PASS: r12={len(r12)} partitions, r11={len(r11)} partitions, union=57")
     print("PASS: zero-pencil p2 range 0..6; t=1..5 upper bounds", p2_upper)
     print("PASS: double-bearing normal bounds for e=0..8:", double_normal_bounds)
+    print(f"PASS: Qmax(r12)={qmax_r12}, Qmax(r11)={qmax_r11}; E6 moment forces e<=5")
 
 
 if __name__ == "__main__":
