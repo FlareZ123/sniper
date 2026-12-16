@@ -49,6 +49,22 @@ For a tight row endpoint p_u=q-1 this is exactly 2k-1.
 Thus a B vertex with profile size below 2t can only occupy the column shore in an x-containing B-B witness. If u and v both have profile size below 2t and uv is a nonedge, their addition witness has uv as an edge and therefore needs opposite shores; neither endpoint can be the row. Hence every such low-low nonedge addition witness must avoid x. In particular, this applies to empty-profile pairs in the pointed construction.
 
 
+## Profile spectrum in a root-containing low-low edge deletion
+
+Suppose u,v in B have profiles below 2t, uv is an edge, and a deletion witness in G-uv contains x. Both endpoints must be target columns, and because they are nonadjacent to x they are the opposite-sign columns for two distinct masks m,n. The N/4 common target rows are indexed by row differences delta satisfying the two affine mask equations.
+
+There are two cases.
+
+- **m,n in distinct binary planes.** Each constrained plane has two solutions, both nonzero; the remaining n=2t-2 planes are free. If exactly a of these free planes have zero difference vector, there are
+`4 * binom(2t-2,a) * 3^(2t-2-a)`
+common target rows with exactly a inactive planes.
+- **m,n in the same binary plane.** The two distinct nonzero forms are independent, so their two equations have one solution, necessarily nonzero; the remaining n=2t-1 planes are free. The corresponding count is
+`binom(2t-1,a) * 3^(2t-1-a)`.
+
+In either case the constrained planes are active, so a row with a inactive free planes has k=2t-a active planes in total. Its number of neighbors among S_x is q-2k=2t+2a. Hence every such B-row has profile at least 2t+2a. The displayed counts sum to N/4 in their respective cases.
+
+At most r=|P_u intersect P_v| of the common target rows can lie in S. Therefore, for each a, subtracting r from the corresponding count gives a lower bound on the size of an independent common-neighbor set in B whose vertices all have profile at least 2t+2a (when the bound is positive). This refines the aggregate N/4-r bound into a profile distribution. It is still a necessary condition, not a contradiction.
+
 ## Punctured-frame pitfall
 
 The root-addition witness for xv does provide a punctured frame T_v of q-1 S-columns, but it does not yield a 2t lower bound on |P_u intersect T_v|. In the one punctured binary plane, the two remaining independent mask forms can both evaluate to 1 on a nonzero row difference, giving zero selected adjacencies in that plane. The other 2t-1 full planes each contribute at least one, so the only universal lower bound is 2t-1. This is already implied by the direct row-distance count |P_u intersect T_v| = q-2k-epsilon, with epsilon in {0,1}, because q-2k-1 >= 2t-1 for k <= 2t. No additional frame restriction is claimed.
