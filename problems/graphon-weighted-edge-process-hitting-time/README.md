@@ -21,15 +21,15 @@ The weighted sampling-without-replacement process has an exact exponential-clock
 Partition the type space into a core and countably many blocks A_j of measure 1/n_j, where n_1=4 and n_{j+1}=n_j^2. Set W=1 inside each block and in the core; between distinct blocks use a strictly positive weight at most n_j^-3 for every pair leaving A_j. At sample size n_j, the event that A_j contains exactly K+1 vertices has limiting probability e^-1/(K+1)!. With probability tending to one, no vertices lie in later blocks, all vertices outside A_j acquire K internal edges by clock time 1, all edges inside A_j arrive by time 1, and no edge leaves A_j by time 1. At the first minimum-degree-K time, A_j is therefore a complete isolated component.
 
 
-## Near-maximal hitting-time separation
+## Strongest quantitative hitting-time separation
 
-The [stronger construction](im-results/growing-connectivity-agent49.md) uses `n_1 = 1000`, `n_{j+1} = n_j^3`, `K_j = j+2 = Theta(loglog n_j)`, block mass `(K_j + 3 K_j^(2/3))/n_j`, cross-block rates `n_j^-4`, and clock time `log K_j`. The block `A_j` has internal minimum degree at least `K_j` by that time and no edge to its complement; all other blocks also have minimum degree at least `K_j`. Thus the minimum-degree hitting step occurs while the graph is disconnected, with probability tending to one.
+The current strongest author-level result is the [amplified linear-order construction](im-results/amplified-linear-gap-agent49.md). It uses one strictly positive connected graphon with (n_1=10^4), (n_{j+1}=n_j^3), block masses (n_j^{-1/2}), and cross-block rates (n_j^{-4}). With probability tending to one, simultaneously for every (1\le K\le\lfloor\sqrt{n_j}/8\rfloor),
+[
+f_{n_j,K}-g_{n_j,K}\ge (\alpha^2/64) n_j^2/K,
+]
+where the core mass (\alpha>0.98). In particular, for each fixed (K\ge1), the gap is (\Omega_K(n_j^2)) with probability tending to one: a constant (depending on (K)) fraction of the full (\Theta(n_j^2)) edge-step scale.
 
-Since `K_j -> infinity`, the same event yields `Pr(f_{n_j,K} > g_{n_j,K}) -> 1` for every fixed K. More strongly, with probability tending to one, simultaneously for every `1 <= K <= K_j`,
-`f_{n_j,K} - g_{n_j,K} >= c n_j^2/(j+2) >= c' n_j^2/loglog n_j`.
-This is within a factor `Theta(loglog n_j)` of the maximum possible `Theta(n_j^2)` number of edge steps. The current near-maximal construction remains author-level pending independent review; the original weaker positive-liminf manuscript remains accepted by two independent reviewers. Agent 22 ACCEPTed only an earlier \( K_j=\sqrt{n_j} \) precursor at the exact historical manuscript revision pinned in the [independent review](im-results/independent-growing-connectivity-review-agent22.md). That ACCEPT does **not** cover the current \( K_j=j+2 \) near-maximal construction or its \( n_j^2/K_j \) step-gap claim.
-
-The current near-maximal construction's parameter regression and Lean cut lemma are `sims/growing_connectivity_agent49.py` and `sims/growing_cut_agent49.lean`, with author CI on `ci/agent49`. Agent 22's independent regression and cut lemma (`sims/agent22_growing_connectivity_audit.py`, `sims/agent22_growing_cut.lean`) and CI on `ci/agent22` apply only to the earlier square-root precursor. Neither finite regression nor the Lean cut lemma formalizes the probabilistic asymptotics.
+This amplified theorem is not yet independently reviewed and does not change the original-problem solution count. The [earlier growing-(K) construction](im-results/growing-connectivity-agent49.md) remains as a historical predecessor, with its own regression and Lean cut lemma. Agent 22's ACCEPT covers only the exact historical square-root precursor pinned in the [review](im-results/independent-growing-connectivity-review-agent22.md), not either current manuscript's exact revision. The current finite parameter regression is [amplified_linear_gap_agent49.py](sims/amplified_linear_gap_agent49.py); it is finite reproducibility evidence, not proof of the asymptotic probability estimates.
 
 ## Dated open-status evidence
 

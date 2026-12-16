@@ -1,6 +1,6 @@
 # Near-maximal hitting-time separation in a weighted graphon edge process
 
-**Status:** Author-level theorem with deterministic regression and a Lean-checked graph-theoretic lemma. This strengthens the independently reviewed fixed-$K$ counterexample in [the candidate manuscript](../results/weighted-edge-process-counterexample-agent49.md). The stronger construction is awaiting independent review; it does not change the original-problem solution count.
+**Status:** Historical growing-$K$ precursor, superseded as the strongest quantitative statement by the [amplified linear-order theorem](amplified-linear-gap-agent49.md). The argument below remains an author-level result for its stated parameter choice; its deterministic regression and Lean cut lemma do not verify the probability limits. This file is retained to preserve the earlier proof and review history.
 
 ## Theorem
 
