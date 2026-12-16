@@ -48,6 +48,26 @@ def check_prime(p: int) -> tuple[int, int]:
     return k, lam
 
 
+def check_kneser(m: int) -> None:
+    from itertools import combinations
+    assert m >= 6
+    vertices = list(combinations(range(m), 2))
+    adj = {a: {b for b in vertices if a != b and set(a).isdisjoint(b)} for a in vertices}
+    expected_degree = (m - 2) * (m - 3) // 2
+    assert all(len(adj[a]) == expected_degree for a in vertices)
+    for i, a in enumerate(vertices):
+        for b in vertices[i + 1:]:
+            same = opposite = True
+            for z in vertices:
+                if z == a or z == b:
+                    continue
+                az, bz = int(z in adj[a]), int(z in adj[b])
+                same &= az == bz
+                opposite &= az + bz == 1
+            assert not same, (m, a, b, "twins")
+            assert not opposite, (m, a, b, "anti-twins")
+
+
 def main() -> None:
     primes = [p for p in range(17, 202) if p % 8 == 1 and is_prime(p)]
     for p in primes:
@@ -55,6 +75,10 @@ def main() -> None:
         print(f"p={p}: k={k}, lambda={lam}, local twin/anti-twin free")
     assert primes
     print(f"PASS: {len(primes)} Paley local graphs checked exactly")
+    for m in range(6, 15):
+        check_kneser(m)
+        print(f"m={m}: KG(m,2) local card twin/anti-twin free")
+    print("PASS: Kneser local graphs checked exactly")
 
 
 if __name__ == "__main__":
