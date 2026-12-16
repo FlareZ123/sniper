@@ -10,10 +10,10 @@ not a claim that the 966 concrete row certificates have all been replayed.
 namespace DavenportExact42
 
 /-- The extra forbidden pair sums, excluding zero and the full pair total. -/
-def familyBPairBad (ps ys : List CRTVec) (x : Vec 5) : Prop :=
+def familyBPairBad (S : Vec 5) (ys : List CRTVec) (x : Vec 5) : Prop :=
   ∃ v : List CRTVec, v.Sublist ys ∧ v ≠ [] ∧ v ≠ ys ∧
     zeroSum (v.map Prod.fst) ∧
-    (x = neg5 (oddSum v) ∨ x = add5 (oddSum ps) (oddSum v))
+    (x = neg5 (oddSum v) ∨ x = add5 S (oddSum v))
 
 /-- The coordinate tuple used by the independent quotient-profile checker. -/
 def pairVecToQ (x : Vec 5) : Quotient96.V := (x 0, x 1, x 2, x 3)
@@ -100,13 +100,14 @@ theorem pair_nonempty_sums_witness (l : List MeetPairs79.V)
 the forbidden singleton targets used by the quotient-profile checker. The
 full 13-term sum is allowed; every proper nonempty sublist avoids zero and
 every extra forbidden target. -/
-theorem familyB_pair_good (ps ys : List CRTVec)
+theorem familyB_pair_good (ps ys : List CRTVec) (S : Vec 5)
     (ha : atomCRT (ps++ys))
     (hp : ∀ x ∈ ps, x.1 = (fun _ => 0))
     (hy : ys ≠ [])
-    (hlen : ps.length = 13) :
+    (hlen : ps.length = 13)
+    (hS : oddSum ps = S) :
     MeetPairs79.Good (ps.map (fun x => pairVecToQ x.2))
-      (fun q => familyBPairBad ps ys (pairQToVec q)) := by
+      (fun q => familyBPairBad S ys (pairQToVec q)) := by
   intro q hq
   obtain ⟨u, hu, hune, ht⟩ :=
     pair_nonempty_sums_witness (ps.map (fun x => pairVecToQ x.2)) hq
@@ -135,7 +136,11 @@ theorem familyB_pair_good (ps ys : List CRTVec)
           zeroSum (w.map Prod.fst) ∧
           (oddSum v = neg5 (oddSum w) ∨
             oddSum v = add5 (oddSum ps) (oddSum w)) := by
-        simpa [hval] using hb
+        obtain ⟨w, hw, hwne, hwneq, hwb, htarget⟩ := hb
+        refine ⟨w, hw, hwne, hwneq, hwb, ?_⟩
+        rcases htarget with h | h
+        · exact Or.inl (by simpa [hval] using h)
+        · exact Or.inr (by simpa [hval, ← hS] using h)
       exact hnot (Or.inr (Or.inr hb'))
   · have hvfull : v = ps := hv.eq_of_length (by omega)
     subst v
@@ -150,7 +155,7 @@ theorem familyB_pair_good (ps ys : List CRTVec)
       apply hforbid
       simpa only [List.append_nil, List.map_append] using
         (oddSum_eq_zero ps).mp hz
-    have hpsbad : ¬ familyBPairBad ps ys (oddSum ps) := by
+    have hpsbad : ¬ familyBPairBad S ys (oddSum ps) := by
       intro hb
       obtain ⟨w, hw, hwne, hwneq, hwb, htarget⟩ := hb
       rcases htarget with htarget | htarget
@@ -158,8 +163,10 @@ theorem familyB_pair_good (ps ys : List CRTVec)
           ha hp (List.Sublist.refl ps) hw hwb
           (by simp [hpsne]) (Or.inr hwneq)
         exact hforbid (oddSum_neg_zero ps w htarget)
-      · have hwzero : oddSum w = (fun _ => 0) :=
-          add5_cancel_left (oddSum ps) (oddSum w) htarget.symm
+      · have htarget' : oddSum ps = add5 (oddSum ps) (oddSum w) := by
+          simpa [← hS] using htarget
+        have hwzero : oddSum w = (fun _ => 0) :=
+          add5_cancel_left (oddSum ps) (oddSum w) htarget'.symm
         have hforbid := proper_pair_selection_forbidden ps ys [] w
           ha hp (List.nil_sublist ps) hw hwb
           (by simpa using hwne) (Or.inl (by simp [hpsne]))
@@ -171,7 +178,7 @@ theorem familyB_pair_good (ps ys : List CRTVec)
         simpa [hval, pairQToVec_zero] using he
       exact hpszero hzero
     · intro hb
-      have hb' : familyBPairBad ps ys (oddSum ps) := by
+      have hb' : familyBPairBad S ys (oddSum ps) := by
         simpa [hval] using hb
       exact hpsbad hb'
 
@@ -191,17 +198,12 @@ theorem familyB_quotient_no_atom
     (hf : ∀ f ∈ fs, ValidFiber f)
     (hdomain : ∀ b : List CRTVec, b.length = 2 →
       (blockSumCRT b).2 ∈ domain)
-    (hrow : ∀ (ps ys : List CRTVec),
-      (∀ x ∈ ps, x.1 = (fun _ => 0)) →
-      ys ≠ [] →
-      ps.length = 13 →
-      (∀ x ∈ ps, x.2 ∈ domain) →
-      ∀ l : List Quotient96.V, l.length = 13 →
-        (∀ x ∈ l, x ∈ domain.map pairVecToQ) →
-        Quotient96.total l = pairVecToQ (oddSum ps) →
-        Quotient96.FullGood
-          (fun x => familyBPairBad ps ys (pairQToVec x)) l →
-        False) :
+    (hrow : ∀ l : List Quotient96.V, l.length = 13 →
+      (∀ x ∈ l, x ∈ domain.map pairVecToQ) →
+      Quotient96.total l = pairVecToQ (neg5 (oddSum (fs.map Prod.snd))) →
+      Quotient96.FullGood
+        (fun x => familyBPairBad (neg5 (oddSum (fs.map Prod.snd)))
+          (fs.map Prod.snd) (pairQToVec x)) l → False) :
     False := by
   obtain ⟨blocks, hblockslen, _hperm, hpair, hcompressed⟩ :=
     familyB_compression xs fs ha hlen hf12 hp hf
@@ -221,20 +223,22 @@ theorem familyB_quotient_no_atom
     intro x hx
     obtain ⟨b, hb, rfl⟩ := List.mem_map.mp (by simpa [ps] using hx)
     exact hdomain b (hpair b hb).1
+  have hsingleton := singleton_total ps ys hcompressed hbin
+  have hS : oddSum ps = neg5 (oddSum ys) := hsingleton.2
   let l := ps.map (fun x => pairVecToQ x.2)
   have hllen : l.length = 13 := by simp [l, hpslen]
   have hmem : ∀ x ∈ l, x ∈ domain.map pairVecToQ := by
     intro x hx
     obtain ⟨y, hy, rfl⟩ := List.mem_map.mp (by simpa [l] using hx)
     exact List.mem_map.mpr ⟨y.2, hdom y hy, rfl⟩
-  have htotalQ : Quotient96.total l = pairVecToQ (oddSum ps) := by
-    simpa [l] using pairVecToQ_oddSum ps
-  have hgood := familyB_pair_good ps ys hcompressed hbin hys hpslen
+  have htotalQ : Quotient96.total l = pairVecToQ (neg5 (oddSum ys)) := by
+    simpa [l, hS] using pairVecToQ_oddSum ps
+  have hgood := familyB_pair_good ps ys (neg5 (oddSum ys))
+    hcompressed hbin hys hpslen hS
   exact Adapter96.transfer (domain.map pairVecToQ)
-    (fun x => familyBPairBad ps ys (pairQToVec x))
-    (pairVecToQ (oddSum ps))
-    (hrow ps ys hbin hys hpslen hdom)
-    l hllen hmem
+    (fun x => familyBPairBad (neg5 (oddSum ys)) ys (pairQToVec x))
+    (pairVecToQ (neg5 (oddSum ys)))
+    hrow l hllen hmem
     ((Adapter96.total_eq l).symm.trans htotalQ)
     hgood
 
